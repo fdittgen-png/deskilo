@@ -8,6 +8,8 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuanti
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/help/help_anchors_money.dart';
+import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -83,7 +85,12 @@ class _GoodsWithCustomerSectionState extends ConsumerState<GoodsWithCustomerSect
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: AppSpacing.md),
-        Text(l10n.goodsWithCustomerTitle, style: Theme.of(context).textTheme.titleMedium),
+        Row(
+          children: [
+            Expanded(child: Text(l10n.goodsWithCustomerTitle, style: Theme.of(context).textTheme.titleMedium)),
+            HelpDot(l10n.goodsWithCustomerTitle, anchor: MoneyHelpAnchor.moneyInvoiceGoodsCancelled),
+          ],
+        ),
         for (final (i, g) in goods.indexed) ...[
           ListTile(
             key: ValueKey('goods-with-customer-${g.lineId}'),

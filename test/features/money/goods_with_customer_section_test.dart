@@ -5,6 +5,7 @@
 import 'dart:io' show SocketException;
 
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/features/money/presentation/goods_back_seam.dart';
 import 'package:deskilo/features/money/presentation/goods_with_customer_section.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_invoice_screen.dart';
@@ -122,6 +123,12 @@ void main() {
     expect(find.textContaining('INV-7'), findsOneWidget);
     expect(find.byKey(_again), findsOneWidget);
     expect(find.byKey(_back), findsOneWidget);
+  });
+
+  testWidgets('the list carries the help symbol of its guide section', (tester) async {
+    await pump(tester);
+    final help = tester.widget<HelpDot>(find.byType(HelpDot));
+    expect(help.anchor, 'user.money.invoices.goods-cancelled');
   });
 
   testWidgets('without goods, and on a server of before, nothing stands there', (tester) async {

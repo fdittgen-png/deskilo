@@ -2,6 +2,7 @@
 //
 // Marking an invoice erroneous asks where its goods are: what is chosen beforehand, when the button waits, a list that
 // cannot be read, a server of before, and that exactly the answers seen are given back.
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoice_void_dialog.dart';
 import 'package:deskilo/features/money/providers/goods_with_customer_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -113,6 +114,12 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('the question about the goods carries the help symbol of its guide section', (tester) async {
+    await _open(tester, _Port([_mugs('l-1')]));
+    final help = tester.widget<HelpDot>(find.byType(HelpDot));
+    expect(help.anchor, 'user.money.invoices.goods-cancelled');
+  });
 
   testWidgets('large text fits', (tester) async {
     await _open(tester, _Port([_mugs('l-1', onDelivery: true)]), textScale: 2);

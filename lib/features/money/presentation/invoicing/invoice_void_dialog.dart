@@ -6,6 +6,8 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/help/help_anchors_money.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/ui/async_read_body.dart' show ReadFailureBanner;
@@ -70,7 +72,12 @@ class _InvoiceVoidDialogState extends ConsumerState<InvoiceVoidDialog> {
             const LinearProgressIndicator(key: ValueKey('invoice-void-goods-reading')),
           ] else if (goods.isNotEmpty) ...[
             const FormGap(),
-            Text(l10n.invoiceVoidGoodsTitle, style: Theme.of(context).textTheme.titleSmall),
+            Row(
+              children: [
+                Expanded(child: Text(l10n.invoiceVoidGoodsTitle, style: Theme.of(context).textTheme.titleSmall)),
+                HelpDot(l10n.invoiceVoidGoodsTitle, anchor: MoneyHelpAnchor.moneyInvoiceGoodsCancelled),
+              ],
+            ),
             for (final g in goods) ..._question(g),
             const FormGap.small(),
             Text(
