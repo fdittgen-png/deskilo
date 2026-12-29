@@ -141,7 +141,7 @@ void main() {
           (state: LinkedDeliveryState.otherBusiness, business: 'Bureau Nord'),
           'Not delivered: the invoice belongs to Bureau Nord and goes to no other business',
         ),
-        ((state: LinkedDeliveryState.ended, business: 'Bureau Nord'), 'Does not go to Bureau Nord: the link has ended'),
+        ((state: LinkedDeliveryState.ended, business: 'Bureau Nord'), 'Does not go to Bureau Nord: the link has ended. Send it another way, for example as a PDF.'),
         (
           (state: LinkedDeliveryState.choose, business: ''),
           'Not delivered: choose on the invoice which business it goes to',
@@ -184,7 +184,7 @@ void main() {
       testWidgets('a credit note whose link has ended says with whom', (tester) async {
         server.delivered['inv-0'] = deliveredTo('Bureau Sud');
         await openInvoice(tester, width, soldTo('c-1', credits: 'inv-0'), [linkTo('c-1', 'Bureau Nord')]);
-        expect(find.text('Does not go to Bureau Sud: the link has ended'), findsOneWidget);
+        expect(find.text('Does not go to Bureau Sud: the link has ended. Send it another way, for example as a PDF.'), findsOneWidget);
         expect(find.textContaining('Send to'), findsNothing);
       });
     });

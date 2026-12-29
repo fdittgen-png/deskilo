@@ -68,6 +68,16 @@ class LinkedInvoiceDelivery {
   /// The day it was refused, in the seller's calendar, and the reason as plain text; null and empty otherwise.
   final DateTime? refusedOn;
   final String refusedReason;
+
+  /// This delivery with [reason] as the reason it was refused for; everything else kept.
+  LinkedInvoiceDelivery withReason(String reason) => LinkedInvoiceDelivery(
+    at,
+    businessId: businessId,
+    business: business,
+    became: became,
+    refusedOn: refusedOn,
+    refusedReason: reason,
+  );
 }
 
 /// The confirmed links by which something made out to one customer can go, and the business whose link has [ended], which
