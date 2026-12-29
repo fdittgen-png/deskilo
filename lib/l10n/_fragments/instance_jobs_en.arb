@@ -256,6 +256,10 @@
   "@instanceJobNameEinvoiceReceive": {
     "description": "Diagnostics, Jobs, and the check of the installation: what the job einvoice-receive does, as the name of its row."
   },
+  "instanceJobNameMoveBefore": "Empty what was kept to undo a wrong arrival after a move",
+  "@instanceJobNameMoveBefore": {
+    "description": "Server page, list of nightly jobs: the job that deletes, after thirty days, the values from before somebody took over a member record after a business moved"
+  },
   "instanceJobNameTakeOnValues": "Empty old files brought from another system",
   "@instanceJobNameTakeOnValues": {
     "description": "Diagnostics, Jobs, and the check of the installation: what the job take-on-values does, as the name of its row."

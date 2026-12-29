@@ -1870,6 +1870,10 @@ Your business came to this server from another one. With the code of the old ser
 
 If you still had to be admitted before the move, you go on waiting here. After ten wrong codes in an hour you have to wait an hour. A paused membership has no code: ask the owner.
 
+**If the business gave you a code itself,** type it in the same place. It is good for seven days. With it you are a member again, but your stars, favourites and other personal things wait: type your code of the old server here as well, and they come too.
+
+If a page says that the business has ended this membership and you think that is a mistake, ask the business.
+
 <!-- anchor: user.workspace.settings.public-page -->
 ### Public workspace page
 

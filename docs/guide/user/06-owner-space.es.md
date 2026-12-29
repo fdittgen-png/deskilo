@@ -1870,6 +1870,10 @@ Su negocio llegó a este servidor desde otro. Con el código del servidor anteri
 
 Si antes de la mudanza todavía tenían que admitirle, sigue esperando aquí. Después de diez códigos erróneos en una hora tiene que esperar una hora. Una membresía en pausa no tiene código: pregunte al propietario.
 
+**Si el propio negocio le ha dado un código,** escríbalo en el mismo lugar. Vale durante siete días. Con él vuelve a ser miembro, pero sus estrellas, sus favoritos y otras cosas personales esperan: escriba aquí también su código del servidor anterior y llegarán.
+
+Si una página dice que el negocio ha terminado esta afiliación y cree que es un error, pregunte al negocio.
+
 <!-- anchor: user.workspace.settings.public-page -->
 ### Página pública del espacio
 
