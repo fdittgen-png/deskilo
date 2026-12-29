@@ -28,5 +28,7 @@ final stockInvalidations = [
   // So does the form for goods after its save, whose uses, sizes and group stand on the item's page.
   InvalidationContribution(const ['item_codes'], [
     stockRegistryWalkProvider, stockItemSettingsProvider, stockItemVariantsProvider, stockItemGroupNameProvider,
+    // a group made since the page was opened has its name there too
+    stockItemGroupListProvider,
   ]),
 ];
