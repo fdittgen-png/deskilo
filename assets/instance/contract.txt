@@ -5969,7 +5969,7 @@ routine public.business_move_people_columns() -> TABLE(table_name text, column_n
 routine public.business_move_people_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:fdca8b06448c
 routine public.business_move_person(p_rooms uuid[], p_old uuid, OUT account uuid, OUT last_move uuid, OUT last_old uuid) -> record | function | definer | stable | exec: | body:20d4570bdbf9
 routine public.business_move_person_more(p_member uuid, p_how text) -> jsonb | function | definer | stable | exec: | body:e4112b683d3d
-routine public.business_move_personal_back(p_move uuid, p_old uuid, p_who uuid) -> void | function | definer | volatile | exec: | body:d6fa8c7d7d13
+routine public.business_move_personal_back(p_move uuid, p_old uuid, p_who uuid) -> void | function | definer | volatile | exec: | body:dc9b2f6ae2f2
 routine public.business_move_place(p_pass text, p_business uuid, p_label text, p_country text, p_key text) -> jsonb | function | definer | volatile | exec: | body:d099354dc22a
 routine public.business_move_place_problem(p_place uuid, p_server uuid, p_rooms uuid[]) -> text | function | definer | stable | exec: | body:a693df9bcf4f
 routine public.business_move_places_fill(p_move uuid, p_old uuid, p_who uuid) -> void | function | definer | volatile | exec: | body:45f0418519c7
@@ -7149,7 +7149,7 @@ routine public.item_effective_core(p_item_id uuid) -> jsonb | function | definer
 routine public.item_effective_settings_v1(p_workspace_id uuid, p_item_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c61b9fa74b83
 routine public.item_enough_for(p_item_id uuid, p_variant_id uuid) -> bigint | function | definer | stable | exec:service_role | body:235f051266a1
 routine public.item_group_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:dab6df7c13a7
-routine public.item_group_assign_core(p_workspace_id uuid, p_me uuid, p_request_id uuid, p_item_id uuid, p_expected integer, p_group_id uuid, p_dry boolean) -> jsonb | function | definer | volatile | exec:service_role | body:49189b5b2b06
+routine public.item_group_assign_core(p_workspace_id uuid, p_me uuid, p_request_id uuid, p_item_id uuid, p_expected integer, p_group_id uuid, p_dry boolean) -> jsonb | function | definer | volatile | exec:service_role | body:ab5e7e53a657
 routine public.item_group_assign_v1(p_workspace_id uuid, p_request_id uuid, p_item_id uuid, p_expected_revision integer, p_group_id uuid, p_apply boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:47ed274ddf48
 routine public.item_group_business_default(p_workspace_id uuid, p_param text) -> jsonb | function | definer | stable | exec:service_role | body:fd0417b42e4d
 routine public.item_group_check_value(p_workspace_id uuid, p_param text, p_value jsonb) -> void | function | definer | stable | exec:service_role | body:a555b109aec7
@@ -7162,8 +7162,10 @@ routine public.item_group_lock(p_ids uuid[], p_exclusive boolean) -> void | func
 routine public.item_group_param_finance(p_param text) -> boolean | function | invoker | immutable | exec:service_role | body:848e0b7b8e8c
 routine public.item_group_param_kind(p_param text) -> text | function | invoker | immutable | exec:service_role | body:a1ce5604c46d
 routine public.item_group_params() -> text[] | function | invoker | immutable | exec:service_role | body:c7af1f781739
+routine public.item_group_preview_row(p_item services, p_param text, p_what text, p_old jsonb[], p_new jsonb[], p_reason text) -> jsonb | function | invoker | immutable | exec:service_role | body:d3c15bc77f93
+routine public.item_group_preview_rows(p_workspace_id uuid, p_rows jsonb[]) -> jsonb | function | definer | stable | exec:service_role | body:fdffed8f5abb
 routine public.item_group_receive_values(p_item_id uuid) -> TABLE(receive_unit text, receive_num bigint, receive_den bigint) | function | definer | stable | exec:service_role | body:f96b60d921a4
-routine public.item_group_save_core(p_workspace_id uuid, p_me uuid, p_request_id uuid, p_group_id uuid, p_expected integer, p_body jsonb, p_params jsonb, p_dry boolean) -> jsonb | function | definer | volatile | exec:service_role | body:595893ba1f17
+routine public.item_group_save_core(p_workspace_id uuid, p_me uuid, p_request_id uuid, p_group_id uuid, p_expected integer, p_body jsonb, p_params jsonb, p_dry boolean) -> jsonb | function | definer | volatile | exec:service_role | body:1c4f2d238460
 routine public.item_group_save_v1(p_workspace_id uuid, p_request_id uuid, p_group_id uuid, p_expected_revision integer, p_body jsonb, p_apply boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:72cbd8667efa
 routine public.item_group_unit_values(p_item_id uuid) -> TABLE(sale_unit text, sale_num bigint, sale_den bigint, sale_price bigint, purchase_unit text, purchase_num bigint, purchase_den bigint) | function | definer | stable | exec:service_role | body:80790331a108
 routine public.item_groups_depth() -> trigger | function | invoker | volatile | exec:service_role | body:d4c86b15b62f

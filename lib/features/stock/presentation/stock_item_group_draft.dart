@@ -10,7 +10,7 @@ import 'stock_item_form_setup.dart';
 
 /// What the group field of the form needs.
 class StockItemGroupSetup {
-  const StockItemGroupSetup({required this.groups, this.effective, this.costs, this.mayPrices = false});
+  const StockItemGroupSetup({required this.groups, this.effective, this.costs, this.mayPrices = false, this.move});
 
   /// The groups of the business.
   final StockFormRead<ItemGroup> groups;
@@ -23,6 +23,9 @@ class StockItemGroupSetup {
 
   /// Whether the person may see and change what an item costs and sells for.
   final bool mayPrices;
+
+  /// Reads what moving the stored item to a group would change; null for a new item, which changes nothing.
+  final Future<GroupAssigned> Function(String? groupId)? move;
 
   /// Why the group is not known; null when it is.
   Object? get error => groups.error ?? effective?.error;

@@ -44050,6 +44050,10 @@
   "@itemGroupHomeZone": {
     "description": "#4361 G12 proposals: the home zone a group proposes to an item"
   },
+  "itemGroupItemUnnamed": "An item",
+  "@itemGroupItemUnnamed": {
+    "description": "An item whose name the server did not send."
+  },
   "itemGroupKeyColour": "Quick-key colour (#rrggbb)",
   "@itemGroupKeyColour": {
     "description": "#4366 item groups: the till parameters"
@@ -44136,6 +44140,10 @@
   "@itemGroupReasonDepth": {
     "description": "#4361 G12 item groups: itemGroupReasonDepth"
   },
+  "itemGroupReasonDimension": "its packs are counted in another kind of unit",
+  "@itemGroupReasonDimension": {
+    "description": "Why an item cannot change: stands after a colon."
+  },
   "itemGroupReasonGroupUnknown": "This group does not exist.",
   "@itemGroupReasonGroupUnknown": {
     "description": "#4361 G12 item groups: itemGroupReasonGroupUnknown"
@@ -44159,6 +44167,14 @@
   "itemGroupReasonNotOverridable": "This setting cannot be given its own value.",
   "@itemGroupReasonNotOverridable": {
     "description": "#4361 G12 item groups: itemGroupReasonNotOverridable"
+  },
+  "itemGroupReasonOther": "the server gave no reason this version knows",
+  "@itemGroupReasonOther": {
+    "description": "Why an item cannot change, for a reason of a newer server: stands after a colon."
+  },
+  "itemGroupReasonTagPerPiece": "it has a tag per piece, which needs tracking by piece",
+  "@itemGroupReasonTagPerPiece": {
+    "description": "Why an item cannot change: stands after a colon."
   },
   "itemGroupReceiveFactor": "One received unit makes (of the inventory unit)",
   "@itemGroupReceiveFactor": {
@@ -44184,6 +44200,66 @@
   "@itemGroupRoundingNone": {
     "description": "#4361 G12 finance parameters of an item group"
   },
+  "itemGroupRowCannot": "{subject} cannot change: {reason}",
+  "@itemGroupRowCannot": {
+    "description": "An item (or a setting) the change cannot reach, and why.",
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "itemGroupRowChangesHidden": "{subject} changes; the value is shown only to people who may see the finances",
+  "@itemGroupRowChangesHidden": {
+    "description": "An item (or a setting) that changes, without the values, for whoever may not see the finances.",
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "itemGroupRowKeeps": "{subject} keeps its own: {value}",
+  "@itemGroupRowKeeps": {
+    "description": "An item (or a setting) that keeps its own value although the group changes.",
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "itemGroupRowKeepsHidden": "{subject} keeps its own value",
+  "@itemGroupRowKeepsHidden": {
+    "description": "The same without the value, for whoever may not see the finances.",
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "itemGroupRowsMore": "{count, plural, one{and 1 more} other{and {count} more}}",
+  "@itemGroupRowsMore": {
+    "description": "How many items a long list does not name.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemGroupRowsShowAll": "{count, plural, one{Show 1} other{Show all {count}}}",
+  "@itemGroupRowsShowAll": {
+    "description": "The button that opens the whole list of items of one setting.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "itemGroupSaleFactor": "What one of it makes of the inventory unit (sale)",
   "@itemGroupSaleFactor": {
     "description": "#4479 what one sale unit makes of the inventory unit"
@@ -44207,25 +44283,6 @@
   "itemGroupSetOwn": "Set its own",
   "@itemGroupSetOwn": {
     "description": "#4479 an item takes its own unit against its group"
-  },
-  "itemGroupSkippedLine": "{item}: {parameter} ({reason})",
-  "@itemGroupSkippedLine": {
-    "description": "#4361 G12 item groups: itemGroupSkippedLine",
-    "placeholders": {
-      "item": {
-        "type": "String"
-      },
-      "parameter": {
-        "type": "String"
-      },
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
-  "itemGroupSkippedTitle": "Not reached",
-  "@itemGroupSkippedTitle": {
-    "description": "#4361 G12 item groups: itemGroupSkippedTitle"
   },
   "itemGroupSoldByWeight": "Sold by weight",
   "@itemGroupSoldByWeight": {
@@ -92645,6 +92702,19 @@
         "example": "View finances"
       }
     }
+  },
+  "stockItemGroupMoveChanges": "{count, plural, =0{Changing the group changes no setting.} one{Changing the group changes 1 setting.} other{Changing the group changes {count} settings.}}",
+  "@stockItemGroupMoveChanges": {
+    "description": "In the form of a stored item, under the group: how many settings the change of its group changes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockItemGroupMoveShow": "Show what changes",
+  "@stockItemGroupMoveShow": {
+    "description": "Opens the list of the settings the move to another group changes."
   },
   "stockItemGroupMoved": "“{group}” was changed or deleted meanwhile. Nothing was saved. What you typed is still here and the values of the group were read again. Check them and save again.",
   "@stockItemGroupMoved": {

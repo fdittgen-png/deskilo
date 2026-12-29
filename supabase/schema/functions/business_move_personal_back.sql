@@ -10,15 +10,21 @@ declare
   v record; v_columns text; v_where text; v_record jsonb; v_other record;
 begin
   -- the rows behind another one first
-  for v in select w.id, w.workspace_id, w.table_name, w.record, w.done_how, l.column_name, l.columns
+  for v in select w.id, w.workspace_id, w.table_name, w.record, w.done_how, l.column_name, l.columns, l.belongs, l.behind, l.behind_column,
+                   (select b.column_name from public.business_move_people_columns() b where b.table_name = l.behind and b.how = 'waits') as behind_person
              from public.moved_rows_waiting w join public.business_move_people_columns() l on l.table_name = w.table_name and l.how = 'waits'
             where w.move_id = p_move and w.old_user_id = p_old and w.done_at is not null order by (l.behind is not null) desc, w.id loop
     v_record := null;
     if v.done_how = 'placed' then
       select string_agg(format('%L, t.%I::text', c, c), ', ') into v_columns from unnest(v.columns) c where c <> 'workspace_id' and c is distinct from v.column_name;
-      select string_agg(format('t.%I::text = $1 ->> %L', k, k), ' and ') into v_where from jsonb_object_keys(v.record) k;
+      select string_agg(format('t.%I::text = $2 ->> %L', k, k), ' and ') into v_where
+        from pg_catalog.pg_index i join pg_catalog.pg_attribute a on a.attrelid = i.indrelid and a.attnum = any (i.indkey), lateral (select a.attname as k) n
+       where i.indrelid = format('public.%I', v.table_name)::regclass and i.indisprimary;
+      v_where := v_where || format(' and (%s) and ', v.belongs)
+        || case when v.column_name is not null then format('t.%I = $3', v.column_name)
+                else format('exists (select 1 from public.%I b where b.id = t.%I and b.%I = $3)', v.behind, v.behind_column, v.behind_person) end;
       begin
-        execute format('delete from public.%I t where %s returning jsonb_build_object(%s)', v.table_name, v_where, coalesce(v_columns, '')) into v_record using v.record;
+        execute format('delete from public.%I t where %s returning jsonb_build_object(%s)', v.table_name, v_where, coalesce(v_columns, '')) into v_record using v.workspace_id, v.record, p_who;
       exception when sqlstate '22000' or sqlstate '23000' or sqlstate 'P0000' or sqlstate 'DK000' then
         v_record := null;
       end;
