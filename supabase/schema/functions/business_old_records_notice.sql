@@ -5,4 +5,4 @@ CREATE OR REPLACE FUNCTION public.business_old_records_notice()
  LANGUAGE sql
  IMMUTABLE
  SET search_path TO ''
-AS $function$ select interval '7 days' $function$
+AS $function$ select make_interval(days => 7) $function$

@@ -6004,14 +6004,14 @@ routine public.business_old_files(p_rooms uuid[]) -> TABLE(bucket text, name tex
 routine public.business_old_files_claim_v1(p_lease_seconds integer) -> TABLE(lease_token uuid, files jsonb) | function | definer | volatile | exec:service_role | body:863310f596c4
 routine public.business_old_records_after(p_from timestamp with time zone, p_least integer) -> timestamp with time zone | function | definer | stable | exec: | body:640147b0522a
 routine public.business_old_records_answer_v1(p_workspace_id uuid, p_yes boolean, p_name text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:84c66adc3d93
-routine public.business_old_records_begin(p_departure uuid) -> boolean | function | definer | volatile | exec: | body:1bf5f25fa06e
+routine public.business_old_records_begin(p_departure uuid) -> boolean | function | definer | volatile | exec: | body:1cb5f88e112a
 routine public.business_old_records_count(p_rooms uuid[]) -> bigint | function | definer | stable | exec: | body:1041cdc856df
 routine public.business_old_records_departure(p_main uuid) -> business_departures | function | definer | stable | exec: | body:0d261212c7bc
-routine public.business_old_records_file_done_v1(p_workspace_id uuid, p_lines bigint) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6f7707d0b7de
+routine public.business_old_records_file_done_v1(p_workspace_id uuid, p_lines bigint) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:9364efb8de65
 routine public.business_old_records_file_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:edcfdf4b3912
-routine public.business_old_records_go(p_rows integer, p_seconds integer) -> jsonb | function | definer | volatile | exec:service_role | body:6f91518a48cb
+routine public.business_old_records_go(p_rows integer, p_seconds integer) -> jsonb | function | definer | volatile | exec:service_role | body:6d8d8cc34405
 routine public.business_old_records_lines(p_rooms uuid[]) -> jsonb | function | definer | stable | exec: | body:1e7e086e0db3
-routine public.business_old_records_notice() -> interval | function | invoker | immutable | exec: | body:a42d4adf17b6
+routine public.business_old_records_notice() -> interval | function | invoker | immutable | exec: | body:be4d66605094
 routine public.business_old_records_owner(p_workspace_id uuid) -> uuid | function | definer | stable | exec: | body:594ea54ca665
 routine public.business_old_records_push(p_departure uuid, p_about text) -> void | function | definer | volatile | exec: | body:217cd31c9395
 routine public.business_old_records_recipients_v1(p_departure uuid, p_about text) -> jsonb | function | definer | volatile | exec:service_role | body:1e0399d87fc0
@@ -6033,7 +6033,7 @@ routine public.business_receivables_summary_v1(p_workspace_id uuid) -> jsonb | f
 routine public.business_records_hold(p_table text, p_condition text, p_rooms uuid[]) -> boolean | function | definer | stable | exec: | body:fe974535f756
 routine public.business_records_judged() -> TABLE(table_name text, condition text, reason text) | function | invoker | immutable | exec: | body:f72a9758f339
 routine public.business_records_order() -> TABLE(place integer, table_name text, condition text) | function | definer | stable | exec: | body:1ce44e6615e4
-routine public.business_records_piece(p_rooms uuid[], p_rows integer, p_until timestamp with time zone) -> jsonb | function | definer | volatile | exec: | body:10c0a660035a
+routine public.business_records_piece(p_rooms uuid[], p_rows integer, p_until timestamp with time zone) -> jsonb | function | definer | volatile | exec: | body:1b3e0bf6b81c
 routine public.business_records_triggers_off(p_table text, p_holding text[]) -> text[] | function | definer | volatile | exec: | body:629e2f1b46d6
 routine public.business_records_unjudged() -> text[] | function | definer | stable | exec: | body:c92419d41dc5
 routine public.business_rest_guard() -> trigger | function | definer | volatile | exec:service_role | body:df94d4c3fe37
@@ -6044,6 +6044,9 @@ routine public.business_rest_note(p_businesses uuid[], p_action text, p_detail j
 routine public.business_rest_obstacles(p_businesses uuid[]) -> jsonb | function | definer | stable | exec:service_role | body:a02691d5d321
 routine public.business_rest_rooms(p_workspace_id uuid) -> uuid[] | function | definer | stable | exec:service_role | body:c75e7225bbfe
 routine public.business_rest_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e8b3c533eb8a
+routine public.business_secrets_go(p_rooms uuid[]) -> void | function | definer | volatile | exec: | body:af14bd33056b
+routine public.business_secrets_judged() -> TABLE(function_name text, goes text, reason text) | function | invoker | immutable | exec: | body:e164f32c22fd
+routine public.business_secrets_unjudged() -> text[] | function | definer | stable | exec: | body:d5090315d077
 routine public.business_shared_left(p_one uuid, p_other uuid, p_rooms uuid[]) -> boolean | function | definer | stable | exec: | body:8c1892387472
 routine public.business_shared_records_go() -> trigger | function | definer | volatile | exec: | body:20713ef430d5
 routine public.businesses_of_row(p_table text, p_row jsonb) -> uuid[] | function | definer | stable | exec:service_role | body:130bff8c83ae

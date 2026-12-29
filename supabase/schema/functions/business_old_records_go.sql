@@ -24,7 +24,7 @@ begin
   for r in select x.departure_id from public.business_old_records x where x.goes_at <= now() and x.began_at is null order by x.goes_at loop
     begin
       if public.business_old_records_begin(r.departure_id) then v_state := 'began'; end if;
-    exception when others then
+    exception when sqlstate 'DKR25' or sqlstate 'DKR26' or lock_not_available or deadlock_detected or integrity_constraint_violation then
       -- the server is busy: the next minute tries again, and the next business is not kept waiting
       update public.business_old_records set trouble = sqlerrm where departure_id = r.departure_id;
     end;

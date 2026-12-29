@@ -34,7 +34,7 @@ begin
       exit when v_gone >= p_rows or clock_timestamp() > p_until;
       begin
         v_on := public.business_records_triggers_off(t.table_name, v_holding || c_shared);
-        -- the keys of links lie in the vault: they go with the row that names them
+        -- the secrets of links have a name of chance: they go with the row that names them
         for v_do in select a.attname from pg_catalog.pg_attribute a where a.attrelid = format('public.%I', t.table_name)::regclass
                                                                      and a.attname like '%secret\_id' and a.atttypid = 'uuid'::regtype and not a.attisdropped loop
           execute format('select array_agg(%I) from public.%I where %s', v_do, t.table_name, t.condition) into v_keys using p_rooms;

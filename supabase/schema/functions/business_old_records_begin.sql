@@ -25,6 +25,10 @@ begin
     update public.business_old_records set trouble = 'tables nobody judged: ' || array_to_string(public.business_records_unjudged(), ', ') where departure_id = p_departure;
     return false;
   end if;
+  if public.business_secrets_unjudged() <> '{}' then
+    update public.business_old_records set trouble = 'secrets nobody judged: ' || array_to_string(public.business_secrets_unjudged(), ', ') where departure_id = p_departure;
+    return false;
+  end if;
   -- what came after the file was saved: the owner reads it first
   if r.file_waived_at is null and public.business_old_records_count(v_rooms) > coalesce(r.file_lines, 0) then
     update public.business_old_records set trouble = 'more was noted since the owner saved the file' where departure_id = p_departure;
@@ -41,6 +45,8 @@ begin
   set constraints all immediate;
   foreach v_do in array v_on loop execute v_do; end loop;
   delete from public.business_move_codes where departure_id = p_departure;
+  -- before the rows: afterwards nobody knows after which connections they were named
+  perform public.business_secrets_go(v_rooms);
   perform public.business_move_note('old_records_begin', jsonb_build_object('business', d.business_id, 'address', d.to_address));
   return true;
 end

@@ -124,6 +124,29 @@ end $do$;
 update public.billing_party_links set state = 'revoked', revoked_at = now() where id = pg_temp.u(501);
 update public.party_links set state = 'revoked', revoked_at = now() where id = pg_temp.u(502);
 
+-- keys of every kind, for the business that moves and for the other one of the same owner
+insert into public.sites (id, workspace_id, name) select pg_temp.u(600 + n), pg_temp.u(n), 'Issuer' from unnest(array[101, 105]) n;
+insert into public.accounting_connections (id, workspace_id, issuer_site_id, target_id, auth_kind)
+select pg_temp.u(700 + n), pg_temp.u(n), pg_temp.u(600 + n), 'fixture', 'token' from unnest(array[101, 105]) n;
+insert into public.payment_credentials (workspace_id, provider, config) select pg_temp.u(n), 'stripe', '{"key": "fixture-payment"}' from unnest(array[101, 105]) n;
+insert into public.remote_link_invitations (workspace_id, link_id, generation, side, supplier_id, member_id, request_id, ticket_secret_id, expires_at)
+select pg_temp.u(n), gen_random_uuid(), 1, 'seller', null, (select m.id from public.members m where m.workspace_id = pg_temp.u(n) and m.is_owner and m.status = 'active'), gen_random_uuid(),
+       vault.create_secret('fixture-ticket', 'fixture-ticket-' || n), now() + interval '1 day' from unnest(array[101, 105]) n;
+do $do$ declare n int; begin
+  foreach n in array array[101, 105] loop
+    perform vault.create_secret('fixture-value', public.accounting_secret_name(pg_temp.u(700 + n), 'access_token'));
+    perform vault.create_secret('fixture-value', public.einvoice_secret_name(pg_temp.u(n), 'api_key'));
+    perform vault.create_secret('fixture-value', public.counter_tse_secret_name(pg_temp.u(n), 'api_key'));
+    perform vault.create_secret('fixture-value', public.counter_journal_key_secret_name(pg_temp.u(n)));
+    perform vault.create_secret('fixture-value', public.purchase_order_mail_secret_name(pg_temp.u(n)));
+  end loop;
+end $do$;
+-- the secrets in the vault that belong to the business n: by the names built from it, and the one its invitation names
+create or replace function pg_temp.secrets(n int) returns bigint language sql as $f$
+  select count(*) from vault.secrets s where s.name = 'fixture-ticket-' || n
+      or strpos(s.name, pg_temp.u(n)::text) > 0 or strpos(s.name, pg_temp.u(700 + n)::text) > 0
+$f$;
+
 -- how many rows each table holds of the business n, leaving out what is empty
 create or replace function pg_temp.held(n int) returns jsonb language plpgsql as $f$
 declare r record; v bigint; o jsonb := '{}';
@@ -172,6 +195,12 @@ create table public.zz_new_thing (id int, business uuid);
 create table public.zz_new_link (workspace_id uuid, partner_workspace_id uuid);
 select is(public.business_records_unjudged(), '{zz_new_link,zz_new_thing}', 'a table nobody decided about is named');
 drop table public.zz_new_thing, public.zz_new_link;
+select is(public.business_secrets_unjudged(), '{}', 'somebody decided about every secret');
+select is((select count(*) from public.business_secrets_judged() j where not exists (select 1 from pg_proc p where p.pronamespace = 'public'::regnamespace
+  and p.proname = j.function_name and p.prosrc ~ 'vault\.create_secret')), 0::bigint, 'and the list names only functions that store one');
+create function public.zz_new_secret() returns uuid language sql as $f$ select vault.create_secret('fixture-value', 'zz') $f$;
+select is(public.business_secrets_unjudged(), '{zz_new_secret}', 'a function that stores a new kind of secret is named');
+drop function public.zz_new_secret();
 
 -- ── before the question ──
 select is(pg_temp.answer(1, true), 'ERR DKR27 not_moved', 'a business that has not moved is not asked about');
@@ -206,7 +235,7 @@ select is(pg_temp.answer(1, true), 'ERR DKR27 not_moved', 'without the receipt o
 update public.business_departures set copied_at = released_at, ended_at = now(), ended_how = 'handed_back' where id = pg_temp.u(901);
 select is(pg_temp.answer(1, true), 'ERR DKR27 not_moved', 'nor after a hand-back');
 update public.business_departures set ended_at = null, ended_how = null where id = pg_temp.u(901);
-insert into public.business_late_payments (workspace_id, provider, number, kind, by_itself, arrived_on) values (pg_temp.u(101), 'stripe', 'fixture-late', 'refund', false, current_date);
+insert into public.business_late_payments (workspace_id, provider, number, kind, by_itself, arrived_on) values (pg_temp.u(101), 'stripe', 'fixture-late', 'refund', false, pg_temp.today());
 select is(pg_temp.answer(1, true), 'ERR DKR27 file_first', 'a late payment is saved first');
 select is(pg_temp.as_user(1, format('select public.business_old_records_file_v1(%L)::text', pg_temp.u(101)))::jsonb #>> '{late_payments,0,number}', 'fixture-late', 'the file holds it');
 select is(pg_temp.asks(1, format('public.business_old_records_file_done_v1(%L, 1)::text', pg_temp.u(101))), 'asks', 'the owner saved it');
@@ -225,7 +254,7 @@ update public.business_old_records set asks_at = now();
 select pg_temp.asks(1, format('public.business_old_records_file_done_v1(%L, 1)::text', pg_temp.u(101)));
 select is(pg_temp.answer(1, true), 'agreed', 'yes again');
 update public.business_old_records set goes_at = now();
-insert into public.business_late_payments (workspace_id, provider, number, kind, by_itself, arrived_on) values (pg_temp.u(101), 'stripe', 'fixture-later', 'refund', false, current_date);
+insert into public.business_late_payments (workspace_id, provider, number, kind, by_itself, arrived_on) values (pg_temp.u(101), 'stripe', 'fixture-later', 'refund', false, pg_temp.today());
 select public.business_old_records_go();
 select is((select began_at from public.business_old_records), null, 'something came after the file was saved: nothing begins');
 select pg_temp.asks(1, format('public.business_old_records_file_done_v1(%L, null)::text', pg_temp.u(101)));
@@ -234,6 +263,7 @@ select pg_temp.asks(1, format('public.business_old_records_file_done_v1(%L, null
 create temp table before as select pg_temp.held(102) as buyer, pg_temp.held(105) as same_owner, pg_temp.held(101) as seller, pg_temp.partner() as partner;
 insert into storage.objects (bucket_id, name) values ('floor-plans', pg_temp.u(101) || '/plan.png'), ('floor-plans', pg_temp.u(102) || '/plan.png');
 select ok((select count(*) from before, jsonb_object_keys(seller)) > 20, 'the business has rows in many tables');
+select is(pg_temp.secrets(101), 6::bigint, 'and six secrets in the vault');
 select is(public.business_old_records_go(40) ->> 'state', 'rows', 'a first piece');
 select is((select rows_gone from public.business_old_records), 40::bigint, 'of so many rows');
 select is((select done_at from public.business_old_records), null, 'it is not done after a part');
@@ -255,6 +285,11 @@ select set_config('storage.allow_delete_query', 'true', true);
 delete from storage.objects where name = pg_temp.u(101) || '/plan.png';
 select is(public.business_old_records_go() ->> 'state', 'done', 'done with the last file');
 select is(public.business_old_records_go() ->> 'state', 'nothing', 'and nothing after that');
+
+select is(pg_temp.secrets(101), 0::bigint, 'no secret of the business is left in the vault');
+select is(pg_temp.secrets(105), 6::bigint, 'every secret of the other business is');
+select is((select array_agg(p.workspace_id) from public.payment_credentials p where p.workspace_id in (pg_temp.u(101), pg_temp.u(105))), array[pg_temp.u(105)],
+  'the payment keys went with their row, and those of the other business did not');
 
 -- ── what stays ──
 select is(pg_temp.held(102), (select buyer from before), 'the partner has every row it had, table by table');

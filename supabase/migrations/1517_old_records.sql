@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- risk: behavioural
+-- risk: transforming
 -- apps: additive
 -- (new functions; an app of the last release never asks for them. The keys of shared orders to a business are replaced by a trigger.)
 --
@@ -249,6 +249,35 @@ begin
   return v_on;
 end
 $fn$;
+-- Every function that puts a secret into the vault, and how the secret goes with its business.
+create function public.business_secrets_judged()
+returns table (function_name text, goes text, reason text) language sql immutable set search_path = '' as $fn$
+  values ('accounting_store_secret', 'by_name', 'named after the connection to an accounting service'),
+    ('counter_journal_key_store_v1', 'by_name', 'named after the business'),
+    ('counter_tse_connect_v1', 'by_name', 'named after the business'),
+    ('einvoice_store_secret', 'by_name', 'named after the business'),
+    ('save_business_mail_sender_v1', 'by_name', 'named after the business'),
+    ('remote_link_secret_put', 'by_row', 'a row of a link names it in a column that ends with secret_id'),
+    ('operator_set_federation_key', 'stays', 'belongs to the server')
+$fn$;
+-- The functions that put a secret into the vault and that nobody judged. While one is here, nothing goes.
+create function public.business_secrets_unjudged()
+returns text[] language sql stable security definer set search_path = '' as $fn$
+  select coalesce(array_agg(p.proname::text order by p.proname), '{}') from pg_catalog.pg_proc p
+   where p.pronamespace = 'public'::regnamespace and p.prosrc ~* '(vault\s*\.\s*create_secret\s*\(|insert\s+into\s+vault\s*\.\s*secrets)'
+     and p.proname not in (select j.function_name from public.business_secrets_judged() j)
+$fn$;
+-- Deletes the secrets of the rooms that no row points to, while the connections they are named after are still here. Compared by the start
+-- of the name, letter by letter: in a pattern an underscore would match anything.
+create function public.business_secrets_go(p_rooms uuid[])
+returns void language sql security definer set search_path = '' as $fn$
+  delete from vault.secrets s using (
+    select public.accounting_secret_name(c.id, '') as start from public.accounting_connections c where c.workspace_id = any (p_rooms)
+    union all
+    select n.start from unnest(p_rooms) r cross join lateral (values (public.einvoice_secret_name(r, '')), (public.counter_tse_secret_name(r, '')),
+      (public.counter_journal_key_secret_name(r)), (public.purchase_order_mail_secret_name(r))) n(start)) x
+   where starts_with(s.name, x.start)
+$fn$;
 -- Deletes up to [p_rows] rows of the rooms, not beyond the time [p_until]. How many went, whether some are left, and what stood in the way.
 create function public.business_records_piece(p_rooms uuid[], p_rows integer, p_until timestamptz)
 returns jsonb language plpgsql security definer set search_path = '' as $fn$
@@ -280,7 +309,7 @@ begin
       exit when v_gone >= p_rows or clock_timestamp() > p_until;
       begin
         v_on := public.business_records_triggers_off(t.table_name, v_holding || c_shared);
-        -- the keys of links lie in the vault: they go with the row that names them
+        -- the secrets of links have a name of chance: they go with the row that names them
         for v_do in select a.attname from pg_catalog.pg_attribute a where a.attrelid = format('public.%I', t.table_name)::regclass
                                                                      and a.attname like '%secret\_id' and a.atttypid = 'uuid'::regtype and not a.attisdropped loop
           execute format('select array_agg(%I) from public.%I where %s', v_do, t.table_name, t.condition) into v_keys using p_rooms;
@@ -317,9 +346,10 @@ end
 $fn$;
 
 -- ── 4. the question and the answer ──────────────────────────────────────────────────────────────────────────────────
--- How long before a step the people are told: seven days before the question, and between the yes and the deletion.
+-- How long before a step the people are told: seven days before the question, and between the yes and the deletion. A promise to people,
+-- the same on every server, so no setting shortens it.
 create function public.business_old_records_notice()
-returns interval language sql immutable set search_path = '' as $fn$ select interval '7 days' $fn$;
+returns interval language sql immutable set search_path = '' as $fn$ select make_interval(days => 7) $fn$;
 -- When the question comes, counted from [p_from]. After a no it is a day later at least.
 create function public.business_old_records_after(p_from timestamptz, p_least integer default 0)
 returns timestamptz language sql stable security definer set search_path = '' as $fn$
@@ -431,6 +461,7 @@ returns jsonb language plpgsql security definer set search_path = '' as $fn$
 declare
   r public.business_old_records := public.business_old_records_take(p_workspace_id);
 begin
+  perform public.business_move_owner_require(p_workspace_id);
   update public.business_old_records set file_lines = p_lines, file_at = case when p_lines is not null then now() end,
          file_waived_at = case when p_lines is null then now() end where departure_id = r.departure_id;
   return public.business_old_records_v1(p_workspace_id);
@@ -576,6 +607,10 @@ begin
     update public.business_old_records set trouble = 'tables nobody judged: ' || array_to_string(public.business_records_unjudged(), ', ') where departure_id = p_departure;
     return false;
   end if;
+  if public.business_secrets_unjudged() <> '{}' then
+    update public.business_old_records set trouble = 'secrets nobody judged: ' || array_to_string(public.business_secrets_unjudged(), ', ') where departure_id = p_departure;
+    return false;
+  end if;
   -- what came after the file was saved: the owner reads it first
   if r.file_waived_at is null and public.business_old_records_count(v_rooms) > coalesce(r.file_lines, 0) then
     update public.business_old_records set trouble = 'more was noted since the owner saved the file' where departure_id = p_departure;
@@ -592,6 +627,8 @@ begin
   set constraints all immediate;
   foreach v_do in array v_on loop execute v_do; end loop;
   delete from public.business_move_codes where departure_id = p_departure;
+  -- before the rows: afterwards nobody knows after which connections they were named
+  perform public.business_secrets_go(v_rooms);
   perform public.business_move_note('old_records_begin', jsonb_build_object('business', d.business_id, 'address', d.to_address));
   return true;
 end
@@ -640,7 +677,7 @@ begin
   for r in select x.departure_id from public.business_old_records x where x.goes_at <= now() and x.began_at is null order by x.goes_at loop
     begin
       if public.business_old_records_begin(r.departure_id) then v_state := 'began'; end if;
-    exception when others then
+    exception when sqlstate 'DKR25' or sqlstate 'DKR26' or lock_not_available or deadlock_detected or integrity_constraint_violation then
       -- the server is busy: the next minute tries again, and the next business is not kept waiting
       update public.business_old_records set trouble = sqlerrm where departure_id = r.departure_id;
     end;
@@ -709,6 +746,12 @@ revoke execute on function public.business_records_order() from public, anon, au
 comment on function public.business_records_order() is 'The tables whose rows go, children before parents.';
 revoke execute on function public.business_records_triggers_off(text, text[]) from public, anon, authenticated, service_role;
 comment on function public.business_records_triggers_off(text, text[]) is 'Switches the refusals of posted records off for one deletion and says how they come on again.';
+revoke execute on function public.business_secrets_judged() from public, anon, authenticated, service_role;
+comment on function public.business_secrets_judged() is 'Every function that stores a secret, and how the secret goes with a business that moved.';
+revoke execute on function public.business_secrets_unjudged() from public, anon, authenticated, service_role;
+comment on function public.business_secrets_unjudged() is 'The functions that store a secret and that nobody decided about: while there is one, nothing is deleted.';
+revoke execute on function public.business_secrets_go(uuid[]) from public, anon, authenticated, service_role;
+comment on function public.business_secrets_go(uuid[]) is 'Deletes the secrets that are named after a business or its connections.';
 revoke execute on function public.business_records_piece(uuid[], integer, timestamptz) from public, anon, authenticated, service_role;
 comment on function public.business_records_piece(uuid[], integer, timestamptz) is 'Deletes a piece of a business that moved, in one short transaction.';
 revoke execute on function public.business_records_hold(text, text, uuid[]) from public, anon, authenticated, service_role;
