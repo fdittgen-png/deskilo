@@ -41,7 +41,7 @@ begin
   if p_return_id is null or p_kind is null or p_kind not in ('customer', 'supplier', 'correction') then
     raise exception 'a return has an identity and a kind: customer, supplier or correction' using errcode = 'DKG07';
   end if;
-  if v_at > now() + interval '5 minutes' then raise exception 'a command is not in the future' using errcode = 'DKG07'; end if;
+  if v_at > now() + make_interval(mins => 5) then raise exception 'a command is not in the future' using errcode = 'DKG07'; end if;
 
   -- every line is well formed before anything is read or locked
   for e in select value from jsonb_array_elements(p_lines) loop

@@ -71,10 +71,12 @@ $function$;
 revoke execute on function public.invoice_goods_answers_check(uuid, uuid, jsonb) from public, anon, authenticated;
 
 -- ── invoiced again ─────────────────────────────────────────────────────────
-alter table public.standalone_invoice_drafts add column goods_of_invoice_id uuid references public.invoices (id) on delete restrict;
+alter table public.standalone_invoice_drafts add column goods_of_invoice_id uuid,
+  add constraint standalone_invoice_drafts_goods_of foreign key (workspace_id, goods_of_invoice_id) references public.invoices (workspace_id, id) on delete restrict;
+-- audience: all row readers (whoever may read the draft: the people who issue and who read the finances)
 comment on column public.standalone_invoice_drafts.goods_of_invoice_id is
   'The cancelled invoice whose goods the customer kept and this draft invoices again; its lines keep their line ids.';
-create index standalone_invoice_drafts_goods_of on public.standalone_invoice_drafts (goods_of_invoice_id) where goods_of_invoice_id is not null;
+create index standalone_invoice_drafts_goods_of_idx on public.standalone_invoice_drafts (goods_of_invoice_id) where goods_of_invoice_id is not null;
 
 -- The lines of a new invoice whose goods the customer kept from the cancelled one: they come back to the place they left and
 -- leave it again for the new invoice in the same moment, the same lots and pieces, so no shelf changes and everything that
@@ -220,6 +222,7 @@ drop function if exists public.void_invoice(uuid);
 drop function if exists public.request_invoice_void(uuid, text);
 drop function if exists public.request_invoice_void_v1(uuid, uuid, text);
 
+-- restates 0975
 create or replace FUNCTION public.invoice_goods_return(p_workspace_id uuid, p_actor uuid, p_invoice_id uuid, p_lines text[] DEFAULT NULL::text[], p_return uuid DEFAULT NULL::uuid)
  RETURNS integer
  LANGUAGE plpgsql
@@ -293,6 +296,7 @@ end
 $function$;
 revoke execute on function public.invoice_goods_return(uuid, uuid, uuid, text[], uuid) from public, anon, authenticated;
 
+-- restates 1442
 create or replace FUNCTION public.void_invoice(p_invoice_id uuid, p_goods jsonb DEFAULT NULL::jsonb)
  RETURNS void
  LANGUAGE plpgsql
@@ -360,6 +364,7 @@ $function$;
 revoke execute on function public.void_invoice(uuid, jsonb) from public, anon;
 grant execute on function public.void_invoice(uuid, jsonb) to authenticated;
 
+-- restates 0181
 create or replace FUNCTION public.request_invoice_void(p_invoice_id uuid, p_reason text DEFAULT ''::text, p_goods jsonb DEFAULT NULL::jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -369,9 +374,9 @@ AS $function$
 declare v_inv public.invoices; v_actor public.members; v_id uuid; v_payload jsonb;
 begin
   select * into v_inv from public.invoices where id = p_invoice_id;
-  if v_inv.id is null then raise exception 'unknown invoice'; end if;
+  if v_inv.id is null then raise exception 'unknown invoice' using errcode = 'DKB02'; end if;
   v_actor := public.my_active_member(v_inv.workspace_id);
-  if not public.has_permission(v_inv.workspace_id, 'issueInvoices') then raise exception 'not allowed to void invoices'; end if;
+  if not public.has_permission(v_inv.workspace_id, 'issueInvoices') then raise exception 'not allowed to void invoices' using errcode = 'DKN01'; end if;
   perform public.invoice_goods_answers_check(v_inv.workspace_id, p_invoice_id, p_goods);
   v_payload := jsonb_build_object('invoice_id', p_invoice_id, 'number', v_inv.number, 'amount_cents', abs(v_inv.total_cents), 'reason', left(coalesce(p_reason, ''), 300))
     || case when p_goods is null then '{}'::jsonb else jsonb_build_object('goods', p_goods) end;
@@ -387,6 +392,7 @@ end $function$;
 revoke execute on function public.request_invoice_void(uuid, text, jsonb) from public, anon;
 grant execute on function public.request_invoice_void(uuid, text, jsonb) to authenticated;
 
+-- restates 0463
 create or replace FUNCTION public.request_invoice_void_v1(p_invoice_id uuid, p_request_id uuid, p_reason text DEFAULT ''::text, p_goods jsonb DEFAULT NULL::jsonb)
  RETURNS jsonb
  LANGUAGE sql
@@ -398,6 +404,7 @@ $function$;
 revoke execute on function public.request_invoice_void_v1(uuid, uuid, text, jsonb) from public, anon;
 grant execute on function public.request_invoice_void_v1(uuid, uuid, text, jsonb) to authenticated;
 
+-- restates 0463
 create or replace FUNCTION public.financial_subject_command_v1(p_kind text, p_invoice_id uuid, p_request_id uuid, p_text text, p_part jsonb DEFAULT NULL::jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -456,6 +463,7 @@ end;
 $function$;
 revoke execute on function public.financial_subject_command_v1(text, uuid, uuid, text, jsonb) from public, anon, authenticated;
 
+-- restates 1299
 create or replace FUNCTION public.apply_validated_decision_0181()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -517,7 +525,7 @@ begin
 end $function$;
 revoke execute on function public.apply_validated_decision_0181() from public, anon;
 
--- restates 0867: 2 of 185 lines change
+-- restates 0867: 3 of 185 lines change
 create or replace FUNCTION public.stock_return_v1(p_workspace_id uuid, p_request_id uuid, p_return_id uuid, p_kind text, p_lines jsonb, p_occurred_at timestamp with time zone DEFAULT NULL::timestamp with time zone)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -559,7 +567,7 @@ begin
   if p_return_id is null or p_kind is null or p_kind not in ('customer', 'supplier', 'correction') then
     raise exception 'a return has an identity and a kind: customer, supplier or correction' using errcode = 'DKG07';
   end if;
-  if v_at > now() + interval '5 minutes' then raise exception 'a command is not in the future' using errcode = 'DKG07'; end if;
+  if v_at > now() + make_interval(mins => 5) then raise exception 'a command is not in the future' using errcode = 'DKG07'; end if;
 
   -- every line is well formed before anything is read or locked
   for e in select value from jsonb_array_elements(p_lines) loop

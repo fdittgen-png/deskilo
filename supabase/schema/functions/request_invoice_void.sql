@@ -9,9 +9,9 @@ AS $function$
 declare v_inv public.invoices; v_actor public.members; v_id uuid; v_payload jsonb;
 begin
   select * into v_inv from public.invoices where id = p_invoice_id;
-  if v_inv.id is null then raise exception 'unknown invoice'; end if;
+  if v_inv.id is null then raise exception 'unknown invoice' using errcode = 'DKB02'; end if;
   v_actor := public.my_active_member(v_inv.workspace_id);
-  if not public.has_permission(v_inv.workspace_id, 'issueInvoices') then raise exception 'not allowed to void invoices'; end if;
+  if not public.has_permission(v_inv.workspace_id, 'issueInvoices') then raise exception 'not allowed to void invoices' using errcode = 'DKN01'; end if;
   perform public.invoice_goods_answers_check(v_inv.workspace_id, p_invoice_id, p_goods);
   v_payload := jsonb_build_object('invoice_id', p_invoice_id, 'number', v_inv.number, 'amount_cents', abs(v_inv.total_cents), 'reason', left(coalesce(p_reason, ''), 300))
     || case when p_goods is null then '{}'::jsonb else jsonb_build_object('goods', p_goods) end;
