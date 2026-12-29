@@ -344,6 +344,21 @@ insert into keep values ('dan', pg_temp.new_code(3, 107));
 select is(pg_temp.conf(18, pg_temp.kept('dan')), 'yes New live', 'somebody comes for Dan');
 select is((select first_name || ' ' || last_name from public.profiles where id = pg_temp.u(18)), 'Dan Old', 'and the empty fields of the profile are filled');
 update public.profiles set last_name = 'Mine' where id = pg_temp.u(18);
+savepoint foreign_notes;
+select is(pg_temp.conf(18, 'code7'), 'yes New live', 'the code of the old server brings what is personal');
+-- notes of the copy that name what is not his: the record of another person, one of another business, and a key that is only half there
+insert into public.workspace_favorites (user_id, workspace_id)
+select pg_temp.u(n), pg_temp.shop(s) from (values (18, 'New live'), (16, 'New live'), (18, 'New shop')) f(n, s) on conflict do nothing;
+insert into public.moved_rows_waiting (move_id, workspace_id, table_name, old_user_id, record, done_at, done_how)
+select pg_temp.u(41), pg_temp.shop('New live'), 'workspace_favorites', pg_temp.u(57), r, now(), 'placed'
+  from (values (jsonb_build_object('user_id', pg_temp.u(16), 'workspace_id', pg_temp.shop('New live'))),
+               (jsonb_build_object('user_id', pg_temp.u(18), 'workspace_id', pg_temp.shop('New shop'))),
+               (jsonb_build_object('workspace_id', pg_temp.shop('New live')))) x(r);
+select is(pg_temp.undo(3, 107), 'true', 'the owner ends it, with notes that name rows of others');
+select is((select string_agg(right(user_id::text, 2) || case when workspace_id = pg_temp.shop('New live') then ' live' else ' test' end, ', ' order by user_id, workspace_id = pg_temp.shop('New live'))
+             from public.workspace_favorites where user_id in (pg_temp.u(16), pg_temp.u(18))), right(pg_temp.u(16)::text, 2) || ' live, ' || right(pg_temp.u(18)::text, 2) || ' test, ' || right(pg_temp.u(18)::text, 2) || ' live',
+  'a note takes back a row of this person in this business, told by its whole key, and no other');
+rollback to savepoint foreign_notes;
 select is(pg_temp.undo(3, 107), 'true', 'the owner ends it');
 select is((select first_name || '/' || last_name from public.profiles where id = pg_temp.u(18)), '/Mine', 'what was filled goes, what the person changed since stays');
 select is((select identity ->> 'first_name' from public.managed_identities where member_id = pg_temp.u(107)), 'Dan', 'and the business has its own words about Dan again');
