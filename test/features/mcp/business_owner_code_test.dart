@@ -19,9 +19,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../features/me/me_app.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
-import '../../features/me/me_app.dart';
 
 Finder _key(String key) => find.byKey(ValueKey(key));
 
