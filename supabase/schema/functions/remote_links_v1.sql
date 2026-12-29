@@ -7,8 +7,7 @@ CREATE OR REPLACE FUNCTION public.remote_links_v1(p_workspace_id uuid)
  SET search_path TO 'public'
 AS $function$
 declare
-  v_sides text[] := array(select s.side from (values ('buyer', 'managePurchases'), ('seller', 'manageBillingCustomers')) s(side, right_key)
-                           where public.is_member_of(p_workspace_id) and public.has_permission(p_workspace_id, s.right_key));
+  v_sides text[] := public.remote_link_sides(p_workspace_id);
 begin
   if public.mcp_is_delegated() or cardinality(v_sides) = 0 then
     raise exception 'not allowed to read the links' using errcode = 'DKN01';

@@ -1,0 +1,3 @@
+# restates my_waiting_v1 (1492) and remote_links_v1 (1495) from their snapshots (supabase/schema/functions, pg_get_functiondef of
+# the replayed schema), which carry every patch; against them the change is who asks for the rights: remote_link_sides,
+# remote_order_sides and remote_waiting. pgTAP 969 runs both.
