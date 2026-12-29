@@ -34,6 +34,7 @@ begin
     execute format('delete from public.%I where workspace_id = %L', t.name, '$WS');
   end loop;
 end \$\$;
+delete from storage.objects where name like '$WS/%';
 delete from public.workspaces where id = '$WS';
 delete from public.platform_admins where user_id = '$OPERATOR';
 delete from public.profiles where id in ('$OWNER', '$OPERATOR');
@@ -169,4 +170,31 @@ for level in 'repeatable read' serializable; do
   ends "$level, with a view of today: written" first 0
 done
 is 'nothing of an older view was written' "select count(*) from public.levels where workspace_id = '$WS' and name = 'older';" 0
+# The files follow the same rule as the rows: a file that began before is there when the rest begins, one that comes meanwhile is refused,
+# and a view older than the rest writes none.
+sql "insert into public.members (workspace_id, user_id, status, is_owner)
+select '$WS', '$OWNER', 'active', true
+ where not exists (select 1 from public.members m where m.workspace_id = '$WS' and m.user_id = '$OWNER');"
+as_owner="set role authenticated; select set_config('request.jwt.claims', '{\"sub\":\"$OWNER\",\"role\":\"authenticated\",\"aal\":\"aal2\"}', false) is null;"
+put() { echo "insert into storage.objects (bucket_id, name) values ('floor-plans', '$WS/$1');"; }
+hold 'read committed' "$as_owner $(put before)"
+beside "$rest"
+until_it_waits
+touch "$DIR/go"
+ends 'a file that began before ends well' first 0
+ends 'the rest waited for the file' second 0 '^answer 2'
+sql "$wake" > /dev/null
+hold 'read committed' "$rest reset role;"
+beside "$as_owner $(put meanwhile)"
+until_it_waits
+touch "$DIR/go"
+ends 'the rest begins before the file' first 0 '^answer 2'
+ends 'a file that comes meanwhile is refused' second 3 'DKR24'
+sql "$wake" > /dev/null
+hold 'repeatable read' "$as_owner select count(*) from public.workspaces;" "$(put older)"
+sql "$rest" > /dev/null
+touch "$DIR/go"
+ends 'a file with an older view is refused' first 3 'DKR25'
+sql "$wake" > /dev/null
+is 'one file was written' "select string_agg(name, ',') from storage.objects where name like '$WS/%';" "$WS/before"
 echo 'business rest: every order of two connections ends as it has to'

@@ -64,6 +64,7 @@ class Lists:
         self.changes = {name.strip(): how for how, names, _ in self._lines('changes') for name in names.split(',')}
         self.keeps_person = {name.strip() for names, _ in self._lines('keeps') for name in names.split(',')}
         self.parents = {name: decision for name, decision in self._decisions('parents').items()}
+        self.paths = self._lines('paths')
         self.lifted = [name for name, decision in self._decisions('counters').items() if decision == 'lifted']
 
     def block(self, tag):
@@ -187,7 +188,7 @@ class Database:
     """One database, reached by the address of the environment or by a command that runs psql beside it."""
 
     def __init__(self, command=None):
-        self.env = {k: v for k, v in os.environ.items() if k not in (ADDRESS, 'PGHOSTADDR', 'PGSERVICE', 'PGOPTIONS')}
+        self.env = {k: v for k, v in os.environ.items() if k not in (ADDRESS, 'BUSINESS_MOVE_SERVICE_KEY', 'PGHOSTADDR', 'PGSERVICE', 'PGOPTIONS')}
         if command:
             if '://' in command or re.search(r'(password|host|hostaddr)\s*=', command, re.I):
                 raise CannotLook(f'--psql is for a command, not for an address; the address goes into {ADDRESS}')

@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """out: writes one business to a new folder. See scripts/business_move.py for how it is called."""
+from datetime import timedelta
 import hashlib
 import json
 import re
@@ -7,6 +8,9 @@ import time
 import uuid
 
 from lib.business_copy import COLUMNS, PERSON, READ_ONLY, CannotLook, Refused, answers, computed, fingerprint, in_a_copy, lists, literal, new_folder, parts_of, quoted
+from lib.business_files import ADDRESS, KEY, Service, moment_of
+from lib.business_move_files import after_the_rest, enough_room, fetch_all, note_missing
+from lib.business_move_look import MANIFEST
 
 
 
@@ -35,6 +39,7 @@ def facts(rule, business):
     left = ', '.join(f'{literal(table)}, (select count(*) from public.{quoted(table)} where ({rule.of_business(table, businesses)}) and ({condition}))'
                      for table, condition in rule.left.items())
     return businesses, f"""select jsonb_build_object(
+  'now', now(),
   'schema', (select max(version) from public.deskilo_schema_version),
   'server', public.installation_id(),
   'columns', {COLUMNS},
@@ -51,7 +56,8 @@ def facts(rule, business):
   'sequences', (select coalesce(jsonb_object_agg(sequencename, coalesce(last_value, 0)), '{{}}') from pg_catalog.pg_sequences where schemaname = 'public'),
   'files', (select coalesce(jsonb_object_agg(bucket_id, n), '{{}}') from (
     select bucket_id, count(*) as n from storage.objects
-     where bucket_id <> 'avatars' and split_part(name, '/', 1) = any(select unnest({businesses})::text) group by bucket_id) f)
+     where bucket_id <> 'avatars' and replace(lower(btrim(split_part(name, '/', 1), '{{}}')), '-', '') = any(select replace(b::text, '-', '') from unnest({businesses}) b)
+     group by bucket_id) f)
 )::text;"""
 
 
@@ -135,12 +141,19 @@ def read_rows(answer, parts, folder, search):
     return held
 
 
-def report(folder, manifest, unsought, seconds):
-    """Says what lies in the folder, what does not, and when to delete it."""
+def report(folder, manifest, missing, unsought, seconds):
+    """Says what lies in the folder, what does not, and when to delete it. [missing] are the lines about files that are not there."""
     filled = [t for t in manifest['tables'].values() if t['rows']]
     size = sum(f.stat().st_size for f in folder.rglob('*') if f.is_file())
     print(f"{folder}: {len(manifest['businesses'])} business(es), {sum(t['rows'] for t in filled)} rows of {len(filled)} tables, {size} bytes, {seconds:.1f} s")
-    print(f"Not in it: {sum(manifest['files_not_here'].values())} files (plans, pictures, bank statements, invoices), keys, codes, devices and sign-ins.")
+    if manifest['files'] is None:
+        print(f"The files are missing: {sum(manifest['files_not_here'].values())} (plans, pictures, bank statements, invoices). "
+              f'They come along when {ADDRESS} and {KEY} are given.')
+    else:
+        print(f"{len(manifest['files'])} files of the business are in it, {sum(f['size'] for f in manifest['files'])} bytes.")
+    for line in missing:
+        print(f'  to know: {line}')
+    print('Not in it: keys, codes, devices and sign-ins, and the pictures people have of themselves or gave to a group.')
     for table, rows in manifest['left_behind'].items():
         if rows:
             print(f'{table}: {rows} rows stay behind and are set up again on the new server.')
@@ -152,13 +165,15 @@ def report(folder, manifest, unsought, seconds):
 
 def out(db, business, path):
     """Copies the business to the new folder [path] and says what lies there."""
-    start, rule = time.monotonic(), lists()
+    start, rule, service = time.monotonic(), lists(), Service.of_environment()
     businesses, question = facts(rule, business)
     mark = lambda name: f"\\echo '\\\\@{name}'\n"
     with new_folder(path) as folder:
         with db.session(READ_ONLY + mark('facts') + question + '\nrollback;\n') as answer:
             known = part(answer, 'facts')
         may_go(rule, known)
+        if service:
+            enough_room(service, known['businesses'], folder)
         parts = questions(rule, known, businesses)
         (folder / 'tables').mkdir(mode=0o700)
         rooms = 'array[' + ', '.join(map(literal, known['businesses'])) + ']::uuid[]'
@@ -167,7 +182,7 @@ def out(db, business, path):
         with db.session(READ_ONLY + mark('facts') + question + '\n' + mark('secrets') + SECRETS + '\n' +
                         mark('answers') + asked + '\n' + ''.join(
                 f'{mark(table)}copy ({query}) to stdout;\n' for table, _, _, query in parts) + mark('end') + 'rollback;\n') as answer:
-            now = part(answer, 'facts')
+            now, asked_at = part(answer, 'facts'), time.monotonic()
             if any(now[k] != known[k] for k in ('schema', 'columns', 'businesses', 'stops', 'owner') if k in known):
                 raise CannotLook('the server changed while it was read: start again')
             search = Search(part(answer, 'secrets'))
@@ -176,14 +191,25 @@ def out(db, business, path):
         if search.found:
             raise Refused(*(f'{name} holds a value this server keeps as a secret: take it out there, change the key, then copy again'
                             for name in sorted(search.found)))
+        buckets = service.buckets() if service else {}
+        files, listed_at, missing = None, None, []
+        if service:
+            files, listing, began = fetch_all(service, now['businesses'], folder, now['files'], buckets)
+            # By the clock of the database, which also says when the rest began.
+            moment = moment_of(now['now']) + timedelta(seconds=began - asked_at)
+            listed_at = moment.strftime('%Y-%m-%dT%H:%M:%SZ')
+            missing = note_missing(rule, folder, held, files) + after_the_rest(listing, now['at_rest'], f'{moment:%Y-%m-%dT%H:%M:%SZ}')
         manifest = {
-            'format': 2, 'owner': now.get('owner'), 'answers': said, 'made_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'server': now['server'], 'schema': now['schema'],
+            'files': files, 'buckets': buckets, 'files_listed_at': listed_at, 'format': 3, 'owner': now.get('owner'), 'answers': said, 'made_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'server': now['server'], 'schema': now['schema'],
             'fingerprint': fingerprint(now['columns']), 'columns': now['columns'], 'businesses': now['businesses'],
-            'sequences': now['sequences'], 'files_not_here': now['files'], 'left_behind': now['left'], 'tables': held,
+            'sequences': now['sequences'], 'files_not_here': {} if service else now['files'], 'left_behind': now['left'], 'tables': held,
             # Who rested when this was read, and the tables that grow at rest all the same: a comparison of two copies expects
             # no other difference. A copy of a business that did not rest is a rehearsal: what is written afterwards is missing in it.
             'at_rest': now['at_rest'], 'written_at_rest': now['written_at_rest'],
         }
+        said = json.dumps(manifest, indent=1, sort_keys=True)
+        if len(said) > MANIFEST:
+            raise CannotLook('the business has more files than a manifest holds')
         with open(folder / 'manifest.json', 'x') as file:
-            json.dump(manifest, file, indent=1, sort_keys=True)
-        report(folder, manifest, search.unsought, time.monotonic() - start)
+            file.write(said)
+        report(folder, manifest, missing, search.unsought, time.monotonic() - start)
