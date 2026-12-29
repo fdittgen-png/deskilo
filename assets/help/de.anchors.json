@@ -414,6 +414,7 @@
   "user.money.legal.insurance": "Berufshaftpflicht",
   "user.money.legal.special-mentions": "Besondere Angaben",
   "user.money.vat.regime": "Steuerregime",
+  "user.money.vat.small-business-limit": "Die Grenze für Kleinunternehmer",
   "user.money.vat.flat-rate": "Pauschalregelung in Italien",
   "user.money.vat.reverse-charge": "Reverse-Charge für EU-Unternehmen",
   "user.money.vat.vies": "USt-IdNr.-Prüfung (VIES)",

@@ -33586,6 +33586,12 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get exportSheetNameSettingValues;
 
+  /// exportSheetName: the label for case 'small_business_till_told'.
+  ///
+  /// In en, this message translates to:
+  /// **'Limits passed by the till'**
+  String get exportSheetNameSmallBusinessTillTold;
+
   /// exportSheetName: the label for case 'take_on_batches', the files brought from another system.
   ///
   /// In en, this message translates to:
@@ -100978,7 +100984,7 @@ abstract class AppLocalizations {
   /// #2868 setup questions: a small-business VAT limit from the tax reference data
   ///
   /// In en, this message translates to:
-  /// **'{effect, select, immediate{The small-business VAT exemption ends on the supply that takes the net turnover of the year past {limit}.} other{The small-business VAT exemption ends with the year whose net turnover passes {limit}.}}'**
+  /// **'{effect, select, immediate{The small-business VAT exemption ends when the net turnover of the year passes {limit}.} goods_immediate{If your business sells goods: the small-business VAT exemption ends when the net turnover of the year passes {limit}.} goods_next_year{If your business sells goods: the small-business VAT exemption ends with the year whose net turnover passes {limit}.} other{The small-business VAT exemption ends with the year whose net turnover passes {limit}.}}'**
   String setupObligationThreshold(String effect, String limit);
 
   /// #2868 setup questions: a reference row nobody confirmed
@@ -103057,35 +103063,125 @@ abstract class AppLocalizations {
   /// **'Addresses, the levels at each, and who calls which home'**
   String get sitesSubtitle;
 
-  /// #3767 The small-business threshold notice, followed by the advice to check the figure when the limit is not the confirmed one.
+  /// The year before passed the limit that ends the exemption at once
+  ///
+  /// In en, this message translates to:
+  /// **'{measures, select, services{Your turnover from services in {year} was {turnover} without VAT. On {day} it passed the limit of {limit} for services.} other{Your turnover in {year} was {turnover} without VAT. On {day} it passed the limit of {limit}.}} The exemption for small businesses has ended, but your business is still set as exempt here.'**
+  String smallBusinessEndedOnDay(
+    String measures,
+    String year,
+    String turnover,
+    String day,
+    String limit,
+  );
+
+  /// The year before passed the limit, so the exemption ended with that year
+  ///
+  /// In en, this message translates to:
+  /// **'{measures, select, services{Your turnover from services in {year} was {turnover} without VAT. On {day} it passed the limit of {limit} for services.} other{Your turnover in {year} was {turnover} without VAT. On {day} it passed the limit of {limit}.}} The exemption for small businesses ended with that year, but your business is still set as exempt here.'**
+  String smallBusinessEndedWithYear(
+    String measures,
+    String year,
+    String turnover,
+    String day,
+    String limit,
+  );
+
+  /// The name of the guide's section behind the question mark beside the notice
+  ///
+  /// In en, this message translates to:
+  /// **'The limit for small businesses'**
+  String get smallBusinessHelpTitle;
+
+  /// The small-business threshold notice, followed by the advice to check the figure when the limit is not the confirmed one.
   ///
   /// In en, this message translates to:
   /// **'{message} This limit is the last one verified: check the current figure with your tax office.'**
   String smallBusinessMessageUnconfirmed(String message);
 
-  /// #2440 small-business threshold: smallBusinessNearImmediate
+  /// The turnover is close to the limit that ends the exemption on the day it is passed
   ///
   /// In en, this message translates to:
-  /// **'Your net turnover this year ({turnover}) is close to the limit of {limit}. Passing it ends the exemption on the very supply that passes it.'**
-  String smallBusinessNearImmediate(String turnover, String limit);
+  /// **'{measures, select, services{Your turnover from services this year is {turnover} without VAT, close to the limit of {limit} for services.} other{Your turnover this year is {turnover} without VAT, close to the limit of {limit}.}} The exemption for small businesses ends from the day this limit is passed.'**
+  String smallBusinessNearImmediate(
+    String measures,
+    String turnover,
+    String limit,
+  );
 
-  /// #2440 small-business threshold: smallBusinessNearNextYear
+  /// The turnover is close to the limit that ends the exemption with the year
   ///
   /// In en, this message translates to:
-  /// **'Your net turnover this year ({turnover}) is close to the small-business limit of {limit}. If the year ends above it, the exemption ends with this year.'**
-  String smallBusinessNearNextYear(String turnover, String limit);
+  /// **'{measures, select, services{Your turnover from services this year is {turnover} without VAT, close to the limit of {limit} for services.} other{Your turnover this year is {turnover} without VAT, close to the limit of {limit}.}} If the year ends above it, the exemption for small businesses ends with this year.'**
+  String smallBusinessNearNextYear(
+    String measures,
+    String turnover,
+    String limit,
+  );
 
-  /// #2440 small-business threshold: smallBusinessPassedImmediate
+  /// Up to three receipts or invoices, each with its amount, that the turnover leaves out, and how many more there are
   ///
   /// In en, this message translates to:
-  /// **'Your net turnover this year ({turnover}) has passed the limit of {limit}: the exemption has ended, so charge VAT from the supply that passed it.'**
-  String smallBusinessPassedImmediate(String turnover, String limit);
+  /// **'Not in your turnover of {year}: {documents}{more, plural, =0{} one{ and 1 more} other{ and {more} more}}. They are in another currency or do not say what was sold.'**
+  String smallBusinessNotCounted(String year, String documents, int more);
 
-  /// #2440 small-business threshold: smallBusinessPassedNextYear
+  /// The turnover passed the limit that ends the exemption on the day it is passed
   ///
   /// In en, this message translates to:
-  /// **'Your net turnover this year ({turnover}) has passed the small-business limit of {limit}: the exemption ends with this year, so charge VAT from the new year.'**
-  String smallBusinessPassedNextYear(String turnover, String limit);
+  /// **'{measures, select, services{Your turnover from services this year is {turnover} without VAT. On {day} it passed the limit of {limit} for services.} other{Your turnover this year is {turnover} without VAT. On {day} it passed the limit of {limit}.}} The exemption for small businesses ended with that. Ask your tax office from which sale you charge VAT.'**
+  String smallBusinessPassedImmediate(
+    String measures,
+    String turnover,
+    String day,
+    String limit,
+  );
+
+  /// The turnover passed the limit that ends the exemption with the year
+  ///
+  /// In en, this message translates to:
+  /// **'{measures, select, services{Your turnover from services this year is {turnover} without VAT. On {day} it passed the limit of {limit} for services.} other{Your turnover this year is {turnover} without VAT. On {day} it passed the limit of {limit}.}} The exemption for small businesses ends with this year: charge VAT from the new year.'**
+  String smallBusinessPassedNextYear(
+    String measures,
+    String turnover,
+    String day,
+    String limit,
+  );
+
+  /// Told once: only the sales of the till took the turnover past this limit
+  ///
+  /// In en, this message translates to:
+  /// **'The sales of the till now count towards the small-business limit. With them, your turnover passed {limit} on {day}.'**
+  String smallBusinessTillNews(String limit, String day);
+
+  /// Button that confirms having read that the till's sales count
+  ///
+  /// In en, this message translates to:
+  /// **'I have read this'**
+  String get smallBusinessTillNewsRead;
+
+  /// Shown while the server does not count the till's sales
+  ///
+  /// In en, this message translates to:
+  /// **'The turnover for the small-business limit does not include the sales of the till yet.'**
+  String get smallBusinessTillNotCounted;
+
+  /// How much of the turnover just named was sold at the till; the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} of it comes from the till.'**
+  String smallBusinessTillPart(String amount);
+
+  /// The turnover could not be read; a button Try again stands beside it
+  ///
+  /// In en, this message translates to:
+  /// **'Your turnover for the small-business limit is not known, because it could not be read.'**
+  String get smallBusinessUnknown;
+
+  /// The part of the services whose invoices do not say goods or services; the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} counts as services because the invoices do not say what they sold.'**
+  String smallBusinessUnsaid(String amount);
 
   /// What was decided alone
   ///
