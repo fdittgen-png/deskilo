@@ -62,15 +62,17 @@ typedef _Pair = (CounterpartLine?, CounterpartLine?);
 List<_Pair> _paired(CounterpartTerms was, CounterpartTerms now, Map<String, String> matches) {
   final left = [...now.lines];
   CounterpartLine? take(bool Function(CounterpartLine) test) {
-    final at = left.indexWhere(test);
-    return at < 0 ? null : left.removeAt(at);
+    final found = left.where(test).firstOrNull;
+    left.remove(found);
+    return found;
   }
 
   final byId = {
     for (final l in was.lines) l: take((x) => x.id == l.id || matches[l.id] == x.id || matches[x.id] == l.id),
   };
   return [
-    for (final MapEntry(key: l, value: found) in byId.entries) (l, found ?? take((x) => x.description == l.description)),
+    for (final MapEntry(key: l, value: found) in byId.entries)
+      (l, found ?? take((x) => x.description == l.description)),
     for (final l in left) (null, l),
   ];
 }
