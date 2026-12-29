@@ -14310,6 +14310,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String counterpartWhyPriceCost(
+    String line,
+    String was,
+    String now,
+    String limit,
+  ) {
+    return 'Der Preis von $line geht von $was auf $now. Bei der zuerst gesendeten Menge macht das mehr aus als die $limit, die Sie von selbst übernehmen.';
+  }
+
+  @override
   String counterpartWhyQuantity(
     String line,
     String was,
@@ -14317,6 +14327,16 @@ class AppLocalizationsDe extends AppLocalizations {
     String limit,
   ) {
     return 'Die Menge von $line geht von $was auf $now. Das ist mehr als die $limit, die Sie von selbst übernehmen.';
+  }
+
+  @override
+  String counterpartWhyQuantityCost(
+    String line,
+    String was,
+    String now,
+    String limit,
+  ) {
+    return 'Die Menge von $line geht von $was auf $now. Beim zuerst gesendeten Preis macht das mehr aus als die $limit, die Sie von selbst übernehmen.';
   }
 
   @override
@@ -36273,7 +36293,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String linkAutoAcceptHint(String business) {
-    return 'Anfangs ausgeschaltet. Ist es eingeschaltet, wird eine Bestellung von $business oder eine Änderung daran angenommen, ohne dass jemand eine Taste drückt. Ein Angebot wartet immer auf einen Menschen. Nichts wird von selbst bestätigt. Was nicht übernommen werden kann, wartet auf Sie.';
+    return 'Anfangs ausgeschaltet. Ist es eingeschaltet, wird eine Bestellung von $business angenommen, ohne dass jemand eine Taste drückt, ebenso eine Änderung daran innerhalb der Grenze, die Sie festlegen. Bei jeder anderen Änderung werden Sie gefragt. Ein Angebot wartet immer auf einen Menschen. Nichts wird von selbst bestätigt. Was nicht übernommen werden kann, wartet auf Sie.';
   }
 
   @override
@@ -36300,23 +36320,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get linkAutoLimitMeasure =>
-      'Gemessen wird an der Bestellung, wie sie zuerst gesendet wurde, nach oben und nach unten. Die Prozente gelten für die Summe und für Menge und Preis jeder Zeile, der Betrag nur für die Summe. Lassen Sie beides leer, werden Sie bei jeder Änderung gefragt. Bei anderer Währung, anderem Artikel, anderer Variante oder Einheit und bei einer Zeile, die dazukommt oder wegfällt, werden Sie immer gefragt.';
+      'Gemessen wird an der Bestellung, wie sie zuerst gesendet wurde, nach oben und nach unten. Die Prozente gelten für die Summe und für Menge und Preis jeder Zeile. Der Betrag gilt für die Summe und Zeile für Zeile für das, was ein neuer Preis und eine neue Menge mehr oder weniger kosten. Lassen Sie beides leer, werden Sie bei jeder Änderung gefragt. Bei anderer Währung, anderem Artikel, anderer Variante oder Einheit und bei einer Zeile, die dazukommt oder wegfällt, werden Sie immer gefragt.';
 
   @override
   String get linkAutoLimitNone =>
       'Es ist keine Grenze gesetzt: Bei jeder Änderung einer Zeile oder eines Preises werden Sie gefragt.';
 
   @override
-  String get linkAutoLimitNotice =>
-      'Neu: Bei Änderungen verknüpfter Bestellungen werden Sie jetzt gefragt, denn die Grenze beginnt bei 0 %. Hier legen Sie fest, was von selbst übernommen wird.';
+  String linkAutoLimitNotice(String limit) {
+    return 'Neu: Bei Änderungen verknüpfter Bestellungen werden Sie jetzt gefragt, denn die Grenze beginnt bei $limit. Hier legen Sie fest, was von selbst übernommen wird.';
+  }
 
   @override
   String get linkAutoLimitPercentField => 'Bis zu wie viel Prozent';
-
-  @override
-  String linkAutoLimitPercentValue(String percent) {
-    return '$percent %';
-  }
 
   @override
   String get linkAutoLimitPercentWrong =>

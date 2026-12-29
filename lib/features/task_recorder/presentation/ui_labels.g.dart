@@ -3917,7 +3917,6 @@ Map<String, _Getter> _part5() => {
   'libraryVisibilityPublic': (l) => l.libraryVisibilityPublic,
   'lineAskPrice': (l) => l.lineAskPrice,
   'lineNumberNotDigits': (l) => l.lineNumberNotDigits,
-  'linkAutoLimitNotice': (l) => l.linkAutoLimitNotice,
   'linkedAccountsLinked': (l) => l.linkedAccountsLinked,
   'linkedBusinessNoRightCustomer': (l) => l.linkedBusinessNoRightCustomer,
   'linkedBusinessNoRightSupplier': (l) => l.linkedBusinessNoRightSupplier,

@@ -6,8 +6,11 @@
 --
 --   * At its own link a business says up to how many percent, and up to which amount in the currency of the order, a change of a
 --     linked order is taken over by itself. Without either, every change of a line or of a price waits for a person.
---   * Measured against the order as it was first sent, so many small changes do not add up unseen: the net total by the percent and
---     by the amount, and the quantity and the price of every line by the percent. The amount alone looks at the total alone.
+--   * Measured against the order as it was first sent, so many small changes do not add up unseen: the net total by the
+--     percent and by the amount, and every line by both too: its quantity and its price by the percent, and by the amount what its new
+--     price costs or saves for the quantity first sent and what its new quantity does at the price first sent. So a higher price with a
+--     smaller quantity that gives the same total asks, with an amount alone as well.
+--   * The total is what the lines give here. A total that is said and that its lines do not give is not compared: it asks.
 --   * Another currency, item, variant or unit, a line that comes or goes, and whatever cannot be compared wait, whatever the limit.
 --   * A change of the day alone, a cancellation and an order that comes for the first time go on as before.
 --   * A link that has the switch on keeps it, with 0 percent, and a notice that stays until somebody who may set it confirms it.
@@ -28,7 +31,7 @@ alter table public.billing_party_links
 comment on column public.billing_party_links.auto_limit_percent is
   'Up to how many percent of the order as it was first sent a change is taken over by itself; null gives no such limit. With auto_limit_cents null too, every change waits.';
 comment on column public.billing_party_links.auto_limit_cents is
-  'Up to which amount, in the smallest unit of the order''s currency, its net total may differ from the order as it was first sent; null gives no such limit.';
+  'Up to which amount, in the smallest unit of the order''s currency, its net total, and what the new price or the new quantity of one line comes to, may differ from the order as it was first sent; null gives no such limit.';
 comment on column public.billing_party_links.auto_limit_notice is
   'Whether it still has to be said that changes ask since the limit came, on a link that was switched on before. Ends when somebody confirms it or sets a limit.';
 -- audience: all row readers of the side that owns the link (the other side has no access to the row)
@@ -39,7 +42,7 @@ alter table public.party_links
 comment on column public.party_links.auto_limit_percent is
   'Up to how many percent of the order as it was first sent a change is taken over by itself; null gives no such limit. With auto_limit_cents null too, every change waits.';
 comment on column public.party_links.auto_limit_cents is
-  'Up to which amount, in the smallest unit of the order''s currency, its net total may differ from the order as it was first sent; null gives no such limit.';
+  'Up to which amount, in the smallest unit of the order''s currency, its net total, and what the new price or the new quantity of one line comes to, may differ from the order as it was first sent; null gives no such limit.';
 comment on column public.party_links.auto_limit_notice is
   'Whether it still has to be said that changes ask since the limit came, on a link that was switched on before. Ends when somebody confirms it or sets a limit.';
 -- read through counterparts_v1 alone, by the side that answers
@@ -131,8 +134,9 @@ begin
   end if;
   if v_percent is null and v_cents is null then return jsonb_build_object('asks', 'no_limit'); end if;
   if p_terms ->> 'currency' is distinct from v_first ->> 'currency' then return v_limit || jsonb_build_object('asks', 'currency'); end if;
-  v_was := (v_first ->> 'net_cents')::numeric;
-  v_now := (p_terms ->> 'net_cents')::numeric;
+  -- what the lines cost, worked out here; what the terms say of it has to be the same
+  select sum(round((e ->> 'quantity')::numeric * (e ->> 'unit_price_cents')::numeric)) into v_was from jsonb_array_elements(v_first -> 'lines') e;
+  select sum(round((e ->> 'quantity')::numeric * (e ->> 'unit_price_cents')::numeric)) into v_now from jsonb_array_elements(p_terms -> 'lines') e;
   if p_terms - c_terms <> v_first - c_terms or f.terms is null and f.state not in ('none', 'draft') then
     return v_limit || jsonb_build_object('asks', 'unknown');
   end if;
@@ -148,18 +152,22 @@ begin
       return v_limit || jsonb_build_object('asks', 'unknown', 'line', x.now ->> 'description');
     end if;
   end loop;
-  if v_was is null or v_now is null then return v_limit || jsonb_build_object('asks', 'unknown'); end if;
+  if v_was is null or v_now is null or v_was is distinct from (v_first ->> 'net_cents')::numeric or v_now is distinct from (p_terms ->> 'net_cents')::numeric then
+    return v_limit || jsonb_build_object('asks', 'unknown');
+  end if;
   if abs(v_now - v_was) * 100 > v_was * v_percent or abs(v_now - v_was) > v_cents then
     return v_limit || jsonb_build_object('asks', 'total', 'was', v_was, 'now', v_now,
       'over', case when abs(v_now - v_was) * 100 > v_was * v_percent then 'percent' else 'cents' end);
   end if;
-  for x in select c.was, c.now, k.key from public.interworkspace_compared(p_order, v_first_side, v_first, p_side, p_terms) c
-           cross join (values (1, 'unit_price_cents'), (2, 'quantity')) k(n, key) order by k.n loop
+  -- each of the two of a line by itself, in money with the other as it was first sent: a dearer price is not made up for by fewer pieces
+  for x in select c.was, c.now, k.key, (c.was ->> k.times)::numeric as times from public.interworkspace_compared(p_order, v_first_side, v_first, p_side, p_terms) c
+           cross join (values (1, 'unit_price_cents', 'quantity'), (2, 'quantity', 'unit_price_cents')) k(n, key, times) order by k.n loop
     v_was := (x.was ->> x.key)::numeric;
     v_now := (x.now ->> x.key)::numeric;
-    if abs(v_now - v_was) * 100 > v_was * v_percent then
+    if abs(v_now - v_was) * 100 > v_was * v_percent or abs(v_now - v_was) * x.times > v_cents then
       return v_limit || jsonb_build_object('asks', case x.key when 'quantity' then 'quantity' else 'price' end, 'line', x.now ->> 'description',
-        'was', trim_scale(v_was), 'now', trim_scale(v_now), 'over', 'percent');
+        'was', trim_scale(v_was), 'now', trim_scale(v_now),
+        'over', case when abs(v_now - v_was) * 100 > v_was * v_percent then 'percent' else 'cents' end);
     end if;
   end loop;
   return v_limit;
@@ -231,6 +239,7 @@ begin
   return v_row;
 end;
 $function$;
+revoke execute on function public.interworkspace_take_over(uuid, uuid) from public, anon, authenticated;
 
 -- A wish that waits follows the terms its purchase order has by now; why it waits is weighed again with them.
 -- restates 1437
@@ -253,6 +262,7 @@ as $function$
     state = case when n.done then 'applied' else c.state end, agreed_at = case when n.done then coalesce(c.agreed_at, now()) else c.agreed_at end,
     answered_at = case when n.done then now() end from n join public.interworkspace_orders o on o.id = n.order_id where n.id = c.id;
 $function$;
+revoke execute on function public.interworkspace_wish_follows(uuid, jsonb) from public, anon, authenticated;
 
 -- ── the setting ─────────────────────────────────────────────────────────────────────────────────────────
 

@@ -1,4 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The limit of a link as the app reads it: a percent is only taken with one decimal, the Demo weighs a change of a linked
+// order as the server does (percent, amount, line by line, against the order as first sent), and whoever is asked reads the
+// reason with the figures and the limit it passes.
 import 'package:deskilo/core/demo/data/fake_counterpart_limits.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/features/money/domain/counterpart.dart';
@@ -44,12 +48,44 @@ void main() {
     expect(_weigh(_terms(5, 10500), five, own: _terms(5, 10400))?.asks, isNull, reason: 'the order as sent is the measure');
   });
 
+  test('an amount alone looks at each line in money too', () {
+    const hundred = LinkAutoLimit(cents: 10000);
+    WeighedChange? then(num quantity, int price) => weighDemoChange(
+      first: _terms(10, 5000),
+      own: _terms(10, 5000),
+      asked: _terms(quantity, price),
+      matches: const {},
+      limit: hundred,
+    );
+    final swap = then(5, 10000)!;
+    expect((swap.asks, swap.line, swap.overAmount), (LimitReason.price, 'Oak desk', true), reason: 'the total is the same');
+    expect(then(15, 4000)?.asks, LimitReason.quantity);
+    expect(then(8, 6000)?.asks, isNull, reason: 'both exactly at the amount');
+    expect(then(8, 6001)?.asks, LimitReason.price);
+    expect(
+      limitReasonWords(AppLocalizationsEn(), AppFormat.fallback, swap, currency: 'EUR'),
+      allOf(contains('Oak desk'), contains('For the quantity first sent')),
+    );
+  });
+
+  test('a total that its lines do not give is not measured', () {
+    final said = CounterpartTerms.fromJson({
+      'reference': 'A',
+      'currency': 'EUR',
+      'net_cents': 50000,
+      'lines': [
+        {'id': 'l1', 'description': 'Oak desk', 'quantity': '5', 'unit_price_cents': 10100},
+      ],
+    });
+    expect(_weigh(said, five)?.asks, LimitReason.unknown);
+  });
+
   test('whoever is asked reads why', () {
     final weighed = WeighedChange.of(
       JsonReader.of({'percent': 5, 'asks': 'total', 'was': 50000, 'now': 75000, 'over': 'percent'}, context: 'test'),
     );
     final words = limitReasonWords(AppLocalizationsEn(), AppFormat.fallback, weighed!, currency: 'EUR')!;
-    expect(words, allOf(startsWith('The total rises from'), contains('500'), contains('750'), contains('more than the 5 %')));
+    expect(words, allOf(startsWith('The total rises from'), contains('500'), contains('750'), contains('more than the 5%')));
     expect(WeighedChange.of(null), isNull);
   });
 }

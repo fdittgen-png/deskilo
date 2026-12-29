@@ -1,12 +1,11 @@
 {
-  "linkAutoLimitPercentValue": "{percent} %",
   "linkAutoLimitBoth": "{percent} und {amount}",
   "linkAutoLimitNone": "Es ist keine Grenze gesetzt: Bei jeder Änderung einer Zeile oder eines Preises werden Sie gefragt.",
   "linkAutoLimitSome": "Eine Änderung bis {limit} wird von selbst übernommen. Bei einer größeren werden Sie gefragt.",
   "linkAutoLimitSet": "Grenze festlegen",
   "linkAutoLimitSeen": "Verstanden",
-  "linkAutoLimitNotice": "Neu: Bei Änderungen verknüpfter Bestellungen werden Sie jetzt gefragt, denn die Grenze beginnt bei 0 %. Hier legen Sie fest, was von selbst übernommen wird.",
-  "linkAutoLimitMeasure": "Gemessen wird an der Bestellung, wie sie zuerst gesendet wurde, nach oben und nach unten. Die Prozente gelten für die Summe und für Menge und Preis jeder Zeile, der Betrag nur für die Summe. Lassen Sie beides leer, werden Sie bei jeder Änderung gefragt. Bei anderer Währung, anderem Artikel, anderer Variante oder Einheit und bei einer Zeile, die dazukommt oder wegfällt, werden Sie immer gefragt.",
+  "linkAutoLimitNotice": "Neu: Bei Änderungen verknüpfter Bestellungen werden Sie jetzt gefragt, denn die Grenze beginnt bei {limit}. Hier legen Sie fest, was von selbst übernommen wird.",
+  "linkAutoLimitMeasure": "Gemessen wird an der Bestellung, wie sie zuerst gesendet wurde, nach oben und nach unten. Die Prozente gelten für die Summe und für Menge und Preis jeder Zeile. Der Betrag gilt für die Summe und Zeile für Zeile für das, was ein neuer Preis und eine neue Menge mehr oder weniger kosten. Lassen Sie beides leer, werden Sie bei jeder Änderung gefragt. Bei anderer Währung, anderem Artikel, anderer Variante oder Einheit und bei einer Zeile, die dazukommt oder wegfällt, werden Sie immer gefragt.",
   "linkAutoLimitPercentField": "Bis zu wie viel Prozent",
   "linkAutoLimitAmountField": "Bis zu welchem Betrag",
   "linkAutoLimitPercentWrong": "Geben Sie Prozente zwischen 0 und 100 mit höchstens einer Nachkommastelle ein.",
@@ -20,5 +19,7 @@
   "counterpartWhyTotalDown": "Die Summe sinkt von {was} auf {now}. Das ist mehr als die {limit}, die Sie von selbst übernehmen.",
   "counterpartWhyPrice": "Der Preis von {line} geht von {was} auf {now}. Das ist mehr als die {limit}, die Sie von selbst übernehmen.",
   "counterpartWhyQuantity": "Die Menge von {line} geht von {was} auf {now}. Das ist mehr als die {limit}, die Sie von selbst übernehmen.",
+  "counterpartWhyPriceCost": "Der Preis von {line} geht von {was} auf {now}. Bei der zuerst gesendeten Menge macht das mehr aus als die {limit}, die Sie von selbst übernehmen.",
+  "counterpartWhyQuantityCost": "Die Menge von {line} geht von {was} auf {now}. Beim zuerst gesendeten Preis macht das mehr aus als die {limit}, die Sie von selbst übernehmen.",
   "counterpartWhyUnknown": "Es hat sich etwas geändert, das keine Grenze misst. Danach werden Sie immer gefragt."
 }

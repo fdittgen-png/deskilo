@@ -6891,7 +6891,7 @@ routine public.interworkspace_terms_change(p_old jsonb, p_new jsonb) -> jsonb | 
 routine public.interworkspace_told(p_workspace_id uuid, p_id uuid, p_change_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:0d9a32f2b28f
 routine public.interworkspace_variant_named(p_item uuid, p_name text) -> uuid | function | definer | stable | exec:service_role | body:acaf7ee7abe7
 routine public.interworkspace_variant_text(p_line jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:549e61d3e1c6
-routine public.interworkspace_weigh(p_order interworkspace_orders, p_side text, p_terms jsonb, p_limit jsonb) -> jsonb | function | definer | stable | exec:service_role | body:3f18c33cab57
+routine public.interworkspace_weigh(p_order interworkspace_orders, p_side text, p_terms jsonb, p_limit jsonb) -> jsonb | function | definer | stable | exec:service_role | body:7986c8a6f103
 routine public.interworkspace_wish_follows(p_order_id uuid, p_terms jsonb) -> void | function | definer | volatile | exec:service_role | body:8f03cf2f37d0
 routine public.interworkspace_writer(p_workspace_id uuid) -> void | function | definer | stable | exec:service_role | body:932ec6aa50e4
 routine public.invitation_preview(p_code text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0fc4c09e55ef

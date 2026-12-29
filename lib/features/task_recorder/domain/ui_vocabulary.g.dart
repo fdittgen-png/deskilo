@@ -19333,7 +19333,6 @@ const Set<String> uiLabelKeys = {
   'linkAutoLimitAmountField',
   'linkAutoLimitMeasure',
   'linkAutoLimitNone',
-  'linkAutoLimitNotice',
   'linkAutoLimitPercentField',
   'linkAutoLimitPercentWrong',
   'linkAutoLimitSeen',

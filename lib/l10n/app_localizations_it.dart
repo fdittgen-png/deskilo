@@ -14281,6 +14281,16 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String counterpartWhyPriceCost(
+    String line,
+    String was,
+    String now,
+    String limit,
+  ) {
+    return 'Il prezzo di $line passa da $was a $now. Per la quantità inviata la prima volta supera il limite di $limit che riprende da solo.';
+  }
+
+  @override
   String counterpartWhyQuantity(
     String line,
     String was,
@@ -14288,6 +14298,16 @@ class AppLocalizationsIt extends AppLocalizations {
     String limit,
   ) {
     return 'La quantità di $line passa da $was a $now. È più del limite di $limit che riprende da solo.';
+  }
+
+  @override
+  String counterpartWhyQuantityCost(
+    String line,
+    String was,
+    String now,
+    String limit,
+  ) {
+    return 'La quantità di $line passa da $was a $now. Al prezzo inviato la prima volta supera il limite di $limit che riprende da solo.';
   }
 
   @override
@@ -36203,7 +36223,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String linkAutoAcceptHint(String business) {
-    return 'All’inizio è disattivato. Quando è attivo, un ordine di $business o una sua modifica viene accettato senza che nessuno prema un pulsante. Un preventivo aspetta sempre una persona. Nulla viene confermato automaticamente. Ciò che non si può riprendere aspetta Lei.';
+    return 'All’inizio è disattivato. Quando è attivo, un ordine di $business viene accettato senza che nessuno prema un pulsante, e così una sua modifica entro il limite che Lei stabilisce. Ogni altra modifica Le viene chiesta. Un preventivo aspetta sempre una persona. Nulla viene confermato automaticamente. Ciò che non si può riprendere aspetta Lei.';
   }
 
   @override
@@ -36230,23 +36250,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get linkAutoLimitMeasure =>
-      'Si misura rispetto all’ordine come è stato inviato la prima volta, in più e in meno. La percentuale vale per il totale e per quantità e prezzo di ogni riga; l’importo vale solo per il totale. Lasci vuoti entrambi perché ogni modifica Le venga chiesta. Un’altra valuta, un altro articolo, un’altra variante o unità, e una riga aggiunta o tolta Le vengono sempre chiesti.';
+      'Si misura rispetto all’ordine come è stato inviato la prima volta, in più e in meno. La percentuale vale per il totale e per quantità e prezzo di ogni riga. L’importo vale per il totale e, riga per riga, per quanto un nuovo prezzo e una nuova quantità costano in più o in meno. Lasci vuoti entrambi perché ogni modifica Le venga chiesta. Un’altra valuta, un altro articolo, un’altra variante o unità, e una riga aggiunta o tolta Le vengono sempre chiesti.';
 
   @override
   String get linkAutoLimitNone =>
       'Non è fissato alcun limite: ogni modifica di una riga o di un prezzo Le viene chiesta.';
 
   @override
-  String get linkAutoLimitNotice =>
-      'Novità: ora le modifiche degli ordini collegati Le vengono chieste, perché il limite parte da 0 %. Qui stabilisce che cosa viene ripreso da solo.';
+  String linkAutoLimitNotice(String limit) {
+    return 'Novità: ora le modifiche degli ordini collegati Le vengono chieste, perché il limite parte da $limit. Qui stabilisce che cosa viene ripreso da solo.';
+  }
 
   @override
   String get linkAutoLimitPercentField => 'Fino a quale percentuale';
-
-  @override
-  String linkAutoLimitPercentValue(String percent) {
-    return '$percent %';
-  }
 
   @override
   String get linkAutoLimitPercentWrong =>

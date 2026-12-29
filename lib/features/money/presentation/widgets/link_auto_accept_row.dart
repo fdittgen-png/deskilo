@@ -102,7 +102,7 @@ class LinkAutoAcceptRow extends ConsumerWidget {
   List<Widget> _limit(BuildContext context, WidgetRef ref, LinkAutoLimit limit, {required bool notice}) {
     final l10n = context.l10n;
     return [
-      if (notice) Text(l10n.linkAutoLimitNotice, key: const ValueKey('link-limit-notice')),
+      if (notice) Text(l10n.linkAutoLimitNotice(appFormatOf(context).ratePercent(0)), key: const ValueKey('link-limit-notice')),
       Text(
         limit.isEmpty ? l10n.linkAutoLimitNone : l10n.linkAutoLimitSome(linkLimitWords(l10n, appFormatOf(context), limit)),
         key: const ValueKey('link-limit'),

@@ -6,7 +6,7 @@ import '../../domain/link_auto_limit.dart';
 /// [limit] in words, such as "5 % and €50.00" with the amount in [currency]; empty when nothing is limited.
 String linkLimitWords(AppLocalizations l10n, AppFormat fmt, LinkAutoLimit limit, {String? currency}) {
   final percent = switch (limit.percent) {
-    final value? => l10n.linkAutoLimitPercentValue(fmt.number(value, decimals: limit.percentTenths! % 10 == 0 ? 0 : 1)),
+    final value? => fmt.ratePercent(value),
     null => null,
   };
   final amount = limit.cents == null ? null : fmt.money(limit.cents!, currency: currency);
@@ -37,7 +37,9 @@ String? limitReasonWords(AppLocalizations l10n, AppFormat fmt, WeighedChange wei
     LimitReason.thing => l10n.counterpartWhyThing(weighed.line),
     LimitReason.total when weighed.now < weighed.was => l10n.counterpartWhyTotalDown(was, now, passed),
     LimitReason.total => l10n.counterpartWhyTotalUp(was, now, passed),
+    LimitReason.price when weighed.overAmount => l10n.counterpartWhyPriceCost(weighed.line, was, now, passed),
     LimitReason.price => l10n.counterpartWhyPrice(weighed.line, was, now, passed),
+    LimitReason.quantity when weighed.overAmount => l10n.counterpartWhyQuantityCost(weighed.line, was, now, passed),
     LimitReason.quantity => l10n.counterpartWhyQuantity(weighed.line, was, now, passed),
     LimitReason.unknown => l10n.counterpartWhyUnknown,
   };

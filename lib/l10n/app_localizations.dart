@@ -21028,11 +21028,33 @@ abstract class AppLocalizations {
   /// **'The price of {line} goes from {was} to {now}. That is more than the {limit} you take over by yourself.'**
   String counterpartWhyPrice(String line, String was, String now, String limit);
 
+  /// Why a change asks: what the new price of one line comes to, in money. The amounts arrive formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'The price of {line} goes from {was} to {now}. For the quantity first sent, that comes to more than the {limit} you take over by yourself.'**
+  String counterpartWhyPriceCost(
+    String line,
+    String was,
+    String now,
+    String limit,
+  );
+
   /// Why a change asks: the quantity of one line.
   ///
   /// In en, this message translates to:
   /// **'The quantity of {line} goes from {was} to {now}. That is more than the {limit} you take over by yourself.'**
   String counterpartWhyQuantity(
+    String line,
+    String was,
+    String now,
+    String limit,
+  );
+
+  /// Why a change asks: what the new quantity of one line comes to, in money. The amounts arrive formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'The quantity of {line} goes from {was} to {now}. At the price first sent, that comes to more than the {limit} you take over by yourself.'**
+  String counterpartWhyQuantityCost(
     String line,
     String was,
     String now,
@@ -54713,7 +54735,7 @@ abstract class AppLocalizations {
   /// the switch at a link: what the linked business sends about orders is taken over by itself
   ///
   /// In en, this message translates to:
-  /// **'Off at first. When it is on, an order from {business} or a change to one is accepted without anyone pressing a button. A quote always waits for a person. Nothing is confirmed by itself. What cannot be taken over waits for you.'**
+  /// **'Off at first. When it is on, an order from {business} is accepted without anyone pressing a button, and so is a change to one within the limit you set. You are asked about every other change. A quote always waits for a person. Nothing is confirmed by itself. What cannot be taken over waits for you.'**
   String linkAutoAcceptHint(String business);
 
   /// the switch at a link: what the linked business sends about orders is taken over by itself
@@ -54740,7 +54762,7 @@ abstract class AppLocalizations {
   /// **'Up to which amount'**
   String get linkAutoLimitAmountField;
 
-  /// Two limits that both count: a percent and an amount.
+  /// Two limits that both count: a percent and an amount, both arrive formatted.
   ///
   /// In en, this message translates to:
   /// **'{percent} and {amount}'**
@@ -54749,7 +54771,7 @@ abstract class AppLocalizations {
   /// How the limit is measured, above its two fields.
   ///
   /// In en, this message translates to:
-  /// **'Measured against the order as it was first sent, up and down. The percent counts for the total and for the quantity and price of every line; the amount counts for the total alone. Leave both empty to be asked about every change. Another currency, item, variant or unit, and a line that comes or goes, always ask you.'**
+  /// **'Measured against the order as it was first sent, up and down. The percent counts for the total and for the quantity and price of every line. The amount counts for the total and, line by line, for what a new price and a new quantity cost or save. Leave both empty to be asked about every change. Another currency, item, variant or unit, and a line that comes or goes, always ask you.'**
   String get linkAutoLimitMeasure;
 
   /// Below the switch: no limit is set.
@@ -54761,20 +54783,14 @@ abstract class AppLocalizations {
   /// Shown until confirmed on a link that was switched on before the limit existed.
   ///
   /// In en, this message translates to:
-  /// **'New: changes to linked orders ask you now, because the limit starts at 0 %. Here you set what is taken over by itself.'**
-  String get linkAutoLimitNotice;
+  /// **'New: changes to linked orders ask you now, because the limit starts at {limit}. Here you set what is taken over by itself.'**
+  String linkAutoLimitNotice(String limit);
 
   /// Field for the percent.
   ///
   /// In en, this message translates to:
   /// **'Up to how many percent'**
   String get linkAutoLimitPercentField;
-
-  /// A percent, such as 5 %.
-  ///
-  /// In en, this message translates to:
-  /// **'{percent} %'**
-  String linkAutoLimitPercentValue(String percent);
 
   /// Under the field for the percent.
   ///

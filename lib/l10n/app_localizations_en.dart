@@ -14176,6 +14176,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String counterpartWhyPriceCost(
+    String line,
+    String was,
+    String now,
+    String limit,
+  ) {
+    return 'The price of $line goes from $was to $now. For the quantity first sent, that comes to more than the $limit you take over by yourself.';
+  }
+
+  @override
   String counterpartWhyQuantity(
     String line,
     String was,
@@ -14183,6 +14193,16 @@ class AppLocalizationsEn extends AppLocalizations {
     String limit,
   ) {
     return 'The quantity of $line goes from $was to $now. That is more than the $limit you take over by yourself.';
+  }
+
+  @override
+  String counterpartWhyQuantityCost(
+    String line,
+    String was,
+    String now,
+    String limit,
+  ) {
+    return 'The quantity of $line goes from $was to $now. At the price first sent, that comes to more than the $limit you take over by yourself.';
   }
 
   @override
@@ -35908,7 +35928,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String linkAutoAcceptHint(String business) {
-    return 'Off at first. When it is on, an order from $business or a change to one is accepted without anyone pressing a button. A quote always waits for a person. Nothing is confirmed by itself. What cannot be taken over waits for you.';
+    return 'Off at first. When it is on, an order from $business is accepted without anyone pressing a button, and so is a change to one within the limit you set. You are asked about every other change. A quote always waits for a person. Nothing is confirmed by itself. What cannot be taken over waits for you.';
   }
 
   @override
@@ -35935,23 +35955,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get linkAutoLimitMeasure =>
-      'Measured against the order as it was first sent, up and down. The percent counts for the total and for the quantity and price of every line; the amount counts for the total alone. Leave both empty to be asked about every change. Another currency, item, variant or unit, and a line that comes or goes, always ask you.';
+      'Measured against the order as it was first sent, up and down. The percent counts for the total and for the quantity and price of every line. The amount counts for the total and, line by line, for what a new price and a new quantity cost or save. Leave both empty to be asked about every change. Another currency, item, variant or unit, and a line that comes or goes, always ask you.';
 
   @override
   String get linkAutoLimitNone =>
       'No limit is set: every change of a line or a price asks you.';
 
   @override
-  String get linkAutoLimitNotice =>
-      'New: changes to linked orders ask you now, because the limit starts at 0 %. Here you set what is taken over by itself.';
+  String linkAutoLimitNotice(String limit) {
+    return 'New: changes to linked orders ask you now, because the limit starts at $limit. Here you set what is taken over by itself.';
+  }
 
   @override
   String get linkAutoLimitPercentField => 'Up to how many percent';
-
-  @override
-  String linkAutoLimitPercentValue(String percent) {
-    return '$percent %';
-  }
 
   @override
   String get linkAutoLimitPercentWrong =>

@@ -3,7 +3,7 @@
 -- first sent. All else waits for a person, who reads why.
 -- Sessions of both owners, of the members who switched it on, an assistant and a third business. Rolled back.
 begin;
-select plan(38);
+select plan(42);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8001-%s', lpad((n + 509400000)::text, 12, '0'))::uuid
@@ -328,9 +328,16 @@ select is(pg_temp.sold_then('red', pg_temp.line(48, 'Polo', '5', '9', 'piece', j
 select is(concat_ws(' ', pg_temp.weighs('at', '{"currency": "CHF"}', '{"percent": 100}'), pg_temp.weighs('at', '{"payment_account": "FR76"}', '{"percent": 100}'), pg_temp.weighs('at', '{"net_cents": "much"}', '{"percent": 100}'),
   pg_temp.weighs('at', '{"net_cents": null}', '{"percent": 100}')), 'currency unknown unknown unknown', 'another currency, an account to pay to and what cannot be compared');
 
+select is(concat_ws(' ', pg_temp.weighs('at', '{"net_cents": 50001}', '{"percent": 100}'), coalesce(pg_temp.weighs('at', '{"net_cents": 50000}', '{"percent": 100}'), '-')), 'unknown -', 'a total that its own lines do not give');
+
 -- ── the amount ──
 do $do$ begin perform pg_temp.buyer_limit(null, 1000); end $do$;
 select is(pg_temp.sold_then('a1', pg_temp.line(51, 'Desk', '1', '100'), '{"unit_price": "110"}') || pg_temp.sold_then('a2', pg_temp.line(52, 'Desk', '1', '100'), '{"unit_price": "89.99"}') || ' ' || pg_temp.why('a2'), 'appliedpending total 10000 8999 cents 1000c', 'an amount alone: up to it, upwards and downwards');
+do $do$ begin perform pg_temp.buyer_limit(null, 10000); end $do$;
+select is(pg_temp.sold_then('a3', pg_temp.line(56, 'Chair', '10', '50'), '{"unit_price": "100", "quantity": "5"}') || ' ' || pg_temp.why('a3'), 'pending price Chair 5000 10000 cents 10000c', 'an amount alone sees the same total of a higher price and a smaller quantity too');
+select is(pg_temp.sold_then('a4', pg_temp.line(57, 'Chair', '10', '50'), '{"unit_price": "40", "quantity": "15"}') || ' ' || pg_temp.why('a4'), 'pending quantity Chair 10 15 cents 10000c', 'and what more of a line comes to at the price it was sent with');
+select is(pg_temp.sold_then('a5', pg_temp.line(58, 'Chair', '10', '50'), '{"unit_price": "60", "quantity": "8"}') || pg_temp.sold_then('a6', pg_temp.line(59, 'Chair', '10', '50'), '{"unit_price": "60.01", "quantity": "8"}') || pg_temp.sold_then('a7', pg_temp.line(60, 'Chair', '10', '50'), '{"unit_price": "39.99", "quantity": "12"}'),
+  'appliedpendingpending', 'each of the two up to the amount, upwards and downwards');
 do $do$ begin perform pg_temp.buyer_limit(50, 1000); end $do$;
 select is(pg_temp.sold_then('b1', pg_temp.line(53, 'Desk', '1', '100'), '{"unit_price": "110"}') || pg_temp.sold_then('b2', pg_temp.line(54, 'Desk', '1', '100'), '{"unit_price": "111"}') || pg_temp.sold_then('b3', pg_temp.line(55, 'Pin', '1', '1'), '{"unit_price": "1.51"}'),
   'appliedpendingpending', 'with both, a change has to be within each');

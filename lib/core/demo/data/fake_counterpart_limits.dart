@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import '../../../features/money/domain/counterpart.dart';
+import 'demo_orders_domain.dart';
 
 /// Weighs [asked], what one side of a linked order wants, as the server does: against [first], the order as it was first
 /// sent, and [own], the order of the side that answers. [matches] gives the purchase line of each line of the seller.
@@ -18,6 +18,9 @@ WeighedChange? weighDemoChange({
   WeighedChange asks(LimitReason why, {String line = '', num from = 0, num to = 0, bool overAmount = false}) =>
       WeighedChange(limit: limit, asks: why, line: line, was: from, now: to, overAmount: overAmount);
   bool over(num a, num b) => limit.percentTenths != null && (b - a).abs() * 1000 > a * limit.percentTenths!;
+  bool dear(num cents) => limit.cents != null && cents.abs() > limit.cents!;
+
+  final (cost, costNow) = (_cost(first), _cost(asked));
 
   if (standing != null && _sameLines(standing, now)) return null;
   if (limit.isEmpty) return asks(LimitReason.noLimit);
@@ -25,22 +28,30 @@ WeighedChange? weighDemoChange({
   for (final before in [was, ?standing]) {
     if (_otherThing(before, now) case (final why, final line)?) return asks(why, line: line);
   }
-  final apart = (asked.netCents - first.netCents).abs();
-  final overPercent = over(first.netCents, asked.netCents);
-  if (overPercent || (limit.cents != null && apart > limit.cents!)) {
-    return asks(LimitReason.total, from: first.netCents, to: asked.netCents, overAmount: !overPercent);
+  // a total that its own lines do not give measures nothing
+  if (cost != first.netCents || costNow != asked.netCents) return asks(LimitReason.unknown);
+  final overPercent = over(cost, costNow);
+  if (overPercent || dear(costNow - cost)) {
+    return asks(LimitReason.total, from: cost, to: costNow, overAmount: !overPercent);
   }
   for (final MapEntry(:key, :value) in now.entries) {
     final had = was[key]!;
-    if (over(had.unitPriceCents, value.unitPriceCents)) {
-      return asks(LimitReason.price, line: value.description, from: had.unitPriceCents, to: value.unitPriceCents);
-    }
-    if (over(had.quantity, value.quantity)) {
-      return asks(LimitReason.quantity, line: value.description, from: had.quantity, to: value.quantity);
+    // each of the two in money too, so that a higher price is not made up for by a smaller quantity
+    for (final (why, from, to, times) in [
+      (LimitReason.price, had.unitPriceCents, value.unitPriceCents, had.quantity),
+      (LimitReason.quantity, had.quantity, value.quantity, had.unitPriceCents),
+    ]) {
+      final overPercent = over(from, to);
+      if (overPercent || dear((to - from) * times)) {
+        return asks(why, line: value.description, from: from, to: to, overAmount: !overPercent);
+      }
     }
   }
   return WeighedChange(limit: limit);
 }
+
+/// What the lines of [terms] cost together, each rounded to the cent.
+int _cost(CounterpartTerms terms) => terms.lines.fold(0, (sum, l) => sum + (l.quantity * l.unitPriceCents).round());
 
 /// Whether two lines say the same thing in the same unit.
 bool _sameThing(CounterpartLine a, CounterpartLine b) => a.description == b.description && a.unitCode == b.unitCode;
