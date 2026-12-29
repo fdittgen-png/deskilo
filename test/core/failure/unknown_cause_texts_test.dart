@@ -111,9 +111,9 @@ void main() {
 
   test('a second write refused for an unknown reason says what the first one left', () {
     const refused = StockConfigRefused('x', StockRefusal.other);
-    final units = _en.stockEditUnitsNotSaved;
-    expect(stockProblemText(_en, refused, notDone: units), causeUnknown(_en, units));
-    expect(stockProblemText(_en, _unknown, notDone: units), causeUnknown(_en, units));
+    final left = _en.stockMappingUseUnchanged;
+    expect(stockProblemText(_en, refused, notDone: left), causeUnknown(_en, left));
+    expect(stockProblemText(_en, _unknown, notDone: left), causeUnknown(_en, left));
   });
 
   test('an answer that was lost is not known, never "nothing was saved"', () {

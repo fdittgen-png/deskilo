@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4361 (G12) -- an item and its group: which group it is in, and for each setting a group can carry where the
-// value in force comes from ("From Drinks since 3 Dec", or "Own value" with a way back to the group's). Moving the
-// item into or out of a group first PREVIEWS how many settings that changes, and a second tap makes the move; the
-// move carries the item's revision and its own request id. Giving a setting back to the group changes only that
-// item. What the dialog shows is one immutable view held in a notifier, replaced as things happen.
+// What an item takes from its group that its form has no field for: the tag, the label format, the VAT it is bought
+// under, its units with factor and price, and what only the group sets. Each says where the value in force comes from
+// ("From Drinks since 3 Dec", or "Own value" with a way back to the group's). A value the form changes stands here only
+// for the date from which the group gives it. The group itself is changed in the form. Each change is one save of its
+// own, at the revision read just before.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -35,47 +35,35 @@ import 'item_group_unit_rows.dart';
 import 'label_format_field.dart';
 import 'stock_config_text.dart';
 
-/// Opens the group and inherited settings of the item [itemId].
-Future<void> showItemGroupAssign(BuildContext context, {required String workspaceId, required String itemId, required String itemName}) =>
+/// Opens the settings the item [itemId] takes from its group and its form does not hold.
+Future<void> showItemGroupValues(BuildContext context, {required String workspaceId, required String itemId, required String itemName}) =>
     showAppDialog<void>(
       context: context,
-      builder: (_) => _AssignDialog(workspaceId: workspaceId, itemId: itemId, itemName: itemName),
+      builder: (_) => _ValuesDialog(workspaceId: workspaceId, itemId: itemId, itemName: itemName),
     );
 
 typedef _Loaded = ({List<ItemGroup> groups, ItemEffective effective, int revision});
 
-/// What the dialog shows now: what was read, the group chosen (not yet made), the move being previewed and what
-/// it reaches, and a line to say.
-class _View {
-  const _View({required this.read, this.target, this.chosen = false, this.previewOf, this.reaches, this.problem});
+/// What the dialog shows now: what was read, and a line to say.
+typedef _View = ({Future<_Loaded> read, String? problem});
 
-  final Future<_Loaded> read;
-  final String? target;
-  final bool chosen;
-  final String? previewOf;
-  final int? reaches;
-  final String? problem;
+/// The settings the form of an item changes: they stand here only with the date of the group.
+final _inForm = {ItemGroupParam.tracking.wire, ItemGroupParam.shelfLifeDays.wire, ItemGroupParam.inventoryUnit.wire, 'vat_rate_id'};
 
-  _View said(String? text) => _View(read: read, target: target, chosen: chosen, previewOf: previewOf, reaches: reaches, problem: text);
-
-  _View choosing(String? group) => _View(read: read, target: group, chosen: true);
-
-  _View previewing(String? key, int? count) => _View(read: read, target: target, chosen: chosen, previewOf: key, reaches: count);
-}
-
-class _AssignDialog extends ConsumerStatefulWidget {
-  const _AssignDialog({required this.workspaceId, required this.itemId, required this.itemName});
+/// The dialog of one item; what it shows is held in a notifier and replaced as things happen.
+class _ValuesDialog extends ConsumerStatefulWidget {
+  const _ValuesDialog({required this.workspaceId, required this.itemId, required this.itemName});
 
   final String workspaceId;
   final String itemId;
   final String itemName;
 
   @override
-  ConsumerState<_AssignDialog> createState() => _AssignDialogState();
+  ConsumerState<_ValuesDialog> createState() => _ValuesDialogState();
 }
 
-class _AssignDialogState extends ConsumerState<_AssignDialog> {
-  late final ValueNotifier<_View> _view = ValueNotifier(_View(read: _load()));
+class _ValuesDialogState extends ConsumerState<_ValuesDialog> {
+  late final ValueNotifier<_View> _view = ValueNotifier((read: _load(), problem: null));
 
   /// The business's VAT rates an item may take its own of (none for someone who may not change what an item costs,
   /// and none in a business that is not registered for VAT).
@@ -103,33 +91,11 @@ class _AssignDialogState extends ConsumerState<_AssignDialog> {
       StockReads(ref.read(stockConfigCommandsProvider), groups: ref.read(itemGroupsProvider)).groupOf(widget.workspaceId, widget.itemId);
 
   void _reload({String? say}) {
-    if (mounted) _view.value = _View(read: _load(), problem: say);
+    if (mounted) _view.value = (read: _load(), problem: say);
   }
 
-  Future<void> _move(int revision, String? current) async {
-    final l10n = context.l10n;
-    final port = ref.read(itemGroupsProvider);
-    final now = _view.value;
-    final target = now.chosen ? now.target : current;
-    final key = target ?? '';
-    final problem = await guardSave(
-      domain: 'stock',
-      message: 'an item was not moved to a group',
-      action: () async {
-        if (now.previewOf != key) {
-          final preview = await port.assign(widget.workspaceId, requestId: newRequestId(), itemId: widget.itemId, expectedRevision: revision, groupId: target, apply: false);
-          if (mounted) _view.value = _view.value.said(null).previewing(preview.unchanged ? null : key, preview.unchanged ? null : preview.affected);
-          return;
-        }
-        await port.assign(widget.workspaceId, requestId: newRequestId(), itemId: widget.itemId, expectedRevision: revision, groupId: target);
-        if (!mounted) return;
-        ref.invalidate(itemGroupListProvider(widget.workspaceId));
-        _reload(say: l10n.itemGroupMoved);
-      },
-      problem: (e) => stockProblemText(l10n, e, subject: StockSubject.group),
-    );
-    if (problem != null && mounted) _view.value = _view.value.said(problem);
-  }
+  /// Says [problem] under what is shown.
+  void _say(String problem) => _view.value = (read: _view.value.read, problem: problem);
 
   /// Gives the item its own value for [parameter], whatever its group says; the server refuses what cannot hold (a tag
   /// per piece needs tracking by piece) and the refusal is said here.
@@ -175,7 +141,7 @@ class _AssignDialogState extends ConsumerState<_AssignDialog> {
   Future<void> _useGroupUnits(ItemUnitBlock block, ItemEffective effective) async {
     final problem = await _sendUnits({for (final p in block.parameters) if (effective.params[p]?.own ?? false) p: ''}, own: false);
     if (!mounted) return;
-    problem == null ? _reload() : _view.value = _view.value.said(problem);
+    problem == null ? _reload() : _say(problem);
   }
 
   /// One override call per parameter, each at the revision the last one left (a save raises it by one); null when all were made.
@@ -206,7 +172,7 @@ class _AssignDialogState extends ConsumerState<_AssignDialog> {
       },
       problem: (e) => stockProblemText(l10n, e, subject: StockSubject.group),
     );
-    if (problem != null && mounted) _view.value = _view.value.said(problem);
+    if (problem != null && mounted) _say(problem);
   }
 
   /// #4523 -- whether the business prints labels (stockLabels): only then the item's label format is chosen here.
@@ -233,8 +199,8 @@ class _AssignDialogState extends ConsumerState<_AssignDialog> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return AlertDialog(
-      key: const ValueKey('item-group-assign'),
-      title: Text(l10n.itemGroupAssignTitle(widget.itemName)),
+      key: const ValueKey('item-group-values'),
+      title: Text(l10n.itemGroupValuesTitle(widget.itemName)),
       content: SizedBox(
         width: 460,
         child: ValueListenableBuilder<_View>(
@@ -242,7 +208,7 @@ class _AssignDialogState extends ConsumerState<_AssignDialog> {
           builder: (context, view, _) => FutureBuilder<_Loaded>(
             future: view.read,
             builder: (context, snapshot) {
-              if (snapshot.hasError) return Text(l10n.itemGroupFailed, key: const ValueKey('item-group-assign-failed'));
+              if (snapshot.hasError) return Text(l10n.itemGroupFailed, key: const ValueKey('item-group-values-failed'));
               final data = snapshot.data;
               if (data == null) return const LoadingView();
               return SingleChildScrollView(child: _body(context, l10n, view, data));
@@ -250,33 +216,23 @@ class _AssignDialogState extends ConsumerState<_AssignDialog> {
           ),
         ),
       ),
-      actions: [TextButton(key: const ValueKey('item-group-assign-close'), onPressed: () => Navigator.of(context).pop(), child: Text(l10n.itemGroupClose))],
+      actions: [TextButton(key: const ValueKey('item-group-values-close'), onPressed: () => Navigator.of(context).pop(), child: Text(l10n.itemGroupClose))],
     );
   }
 
   Widget _body(BuildContext context, AppLocalizations l10n, _View view, _Loaded data) {
     final current = data.effective.groupId;
-    final shown = view.chosen ? view.target : current;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        AppDropdownField<String?>(
-          key: ValueKey('item-group-assign-field-$shown'),
-          label: l10n.taxRefGroup,
-          value: shown,
-          items: [(null, l10n.itemGroupAssignNone), for (final g in data.groups) (g.id, g.name)],
-          onChanged: (v) => _view.value = view.choosing(v),
+        Text(
+          l10n.labelWithValue(l10n.taxRefGroup, data.groups.where((g) => g.id == current).firstOrNull?.name ?? l10n.itemGroupAssignNone),
+          key: const ValueKey('item-group-values-group'),
         ),
-        const SizedBox(height: AppSpacing.xs),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: OutlinedButton(key: const ValueKey('item-group-move'), onPressed: () => _move(data.revision, current), child: Text(l10n.itemGroupMove)),
-        ),
-        if (view.reaches != null) Text(l10n.itemGroupMoveReaches(view.reaches!), key: const ValueKey('item-group-move-reaches')),
         const Divider(),
         for (final p in itemGroupEditable)
-          if (data.effective.params[p] != null && (p != groupParamTillShowsStock || _stockOnKeys)) _param(context, l10n, p, data.effective.params[p]!, canGiveBack: current != null, revision: data.revision),
+          if (data.effective.params[p] case final param? when _shows(p, param)) _param(context, l10n, p, param, canGiveBack: current != null, revision: data.revision),
         // #4479 -- the units follow the group live: from it, or the item's own
         if (current != null)
           for (final block in ItemUnitBlock.values)
@@ -287,10 +243,17 @@ class _AssignDialogState extends ConsumerState<_AssignDialog> {
               onSetOwn: () => unawaited(_setOwnUnit(block, data.effective, data)),
               onUseGroup: () => unawaited(_useGroupUnits(block, data.effective)),
             ),
-        if (view.problem != null) Text(view.problem!, key: const ValueKey('item-group-assign-problem')),
+        if (view.problem != null) Text(view.problem!, key: const ValueKey('item-group-values-problem')),
       ],
     );
   }
+
+  /// Whether [param], the value in force for [p], has something to say here.
+  bool _shows(String p, EffectiveParam param) => switch (p) {
+    _ when _inForm.contains(p) => param.since != null && !param.own,
+    groupParamTillShowsStock => _stockOnKeys,
+    _ => true,
+  };
 
   /// #4520 -- the stock on the till keys is asked for (counterStockOnKeys): only then is the item's setting offered.
   bool get _stockOnKeys => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterStockOnKeys);
@@ -320,7 +283,7 @@ class _AssignDialogState extends ConsumerState<_AssignDialog> {
               HelpDot(l10n.itemGroupTagModeOwn, anchor: MoneyHelpAnchor.moneyStockRfid),
             ],
           ),
-        if (itemGroupVatParams.contains(p) && _vatChoices.isNotEmpty) _ownVat(l10n, p, param, revision),
+        if (p == groupParamPurchaseVat && _vatChoices.isNotEmpty) _ownVat(l10n, p, param, revision),
         // #4523 -- the item's own label format, offered where the business prints labels
         if (p == groupParamLabelTemplate && _labelsOn)
           FutureBuilder<String?>(

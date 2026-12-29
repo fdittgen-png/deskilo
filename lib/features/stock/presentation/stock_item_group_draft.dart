@@ -109,12 +109,7 @@ class StockItemGroupDraft {
   }
 
   /// What the group says of [parameter] and which group it is, the nearer one first; null when neither does.
-  ({Object value, String group})? given(String parameter) {
-    for (final g in _chain) {
-      if (g.params[parameter] case final value?) return (value: value, group: g.name);
-    }
-    return null;
-  }
+  ({Object value, String group})? given(String parameter) => itemGroupProposal(groups, groupId, parameter);
 
   /// Whether the item has a value of its own for [parameter], typed here or stored so.
   bool isOwn(String parameter) {
@@ -160,9 +155,9 @@ class StockItemGroupDraft {
   ({String? group, bool back})? source(String parameter) {
     final from = given(parameter), f = _fields[parameter];
     if (from == null || f == null) return null;
-    if (isOwn(parameter)) return (group: null, back: !f.fixed());
-    // goods that moved already keep how they were counted: such a value stays although nobody chose it
-    return f.live || _same(f.read(), from.value) ? (group: from.group, back: false) : (group: null, back: false);
+    final own = isOwn(parameter);
+    final source = itemValueSource(from, f.live ? from.value : f.read(), own: own);
+    return source == null ? null : (group: source.group, back: own && !f.fixed());
   }
 
   /// The settings a save gives back to the group: the server keeps a value as the item's own until it is told so.

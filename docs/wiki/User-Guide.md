@@ -5057,8 +5057,8 @@ Open **Stock → Items**. Each item shows its name, its price, what is on hand a
 
 You want to change one thing about an item — its price, its place, its group — without opening its page.
 
-- **On a phone**, each card ends with a row of chips, each an icon and a word: **Edit** (name, price and VAT), **Place**, **Group**, **Tags**, **Settings**, **Variants** and **Suppliers**. Swipe the row sideways when it does not fit. A chip opens the same editor as the item's page; tap the card itself to open the page.
-- **On a tablet held sideways or a computer**, tick the box at the start of a line. The bar above the table then names the item and offers **Edit item**, **Place**, **Group**, **Tags**, **Stock settings**, **Variants**, **Supplier items** and **Open**. The box only chooses the item for the bar; a click anywhere else on the line opens the item beside the list. The arrow keys walk the lines, Space ticks one and Enter opens it; **Clear the selection** takes the tick away. The same actions stand in the menu of each line: click its three dots, or right-click the line.
+- **On a phone**, each card ends with a row of chips, each an icon and a word: **Edit** (name, price and VAT), **Place**, **Group**, **Tags**, **Variants** and **Suppliers**. Swipe the row sideways when it does not fit. A chip opens the same editor as the item's page; tap the card itself to open the page.
+- **On a tablet held sideways or a computer**, tick the box at the start of a line. The bar above the table then names the item and offers **Edit item**, **Place**, **Group**, **Tags**, **Variants**, **Supplier items** and **Open**. The box only chooses the item for the bar; a click anywhere else on the line opens the item beside the list. The arrow keys walk the lines, Space ticks one and Enter opens it; **Clear the selection** takes the tick away. The same actions stand in the menu of each line: click its three dots, or right-click the line.
 - With nothing ticked, the bar says *Tick an item to act on it* and offers **Add an item**. The search, the place and *Without a home place* sit at its left.
 
 **Good to know**
@@ -5079,10 +5079,11 @@ You want everything about one item in one place, and to change each part where y
 Tap an item's card in **Stock → Items** on a phone: it opens as a page of its own. On a tablet held sideways or a computer, click its line or press Enter on it: it opens beside the list, which keeps its search, filters and tick. The address names the item that is open: a link or a reload opens the same one, and going back closes it. Each part of the page has its own action, named for what it changes:
 
 - **Overview**: the price, the VAT, the unit, the barcode and the last known cost. **Edit item** opens [the form of the same name](#new-item-and-edit-item).
-- **Stock**: what is on hand and the home place, of the item or of each variant, and **Where it is**: the first places that hold it (**See every place** lists them all). **Change home place** says where the item belongs: its aisle, shelf or bin. It is advice for putting away, counting and picking: stock may sit elsewhere, and changing it moves nothing. **Edit units, codes and tracking** opens the item's stock settings.
-- **Group and tags**, where the business uses them: the group the item is in. **Change group** moves it and shows where each setting comes from; **Edit tags** binds or retires its tags.
-- **Variants**: the variants on sale, with their own prices. **Edit variants** adds or changes them.
-- **Made of**, where the business uses it: the components of a dish or a kit, and how many can still be made. **Edit components** changes them. Read [What an item is made of](#what-an-item-is-made-of).
+- **A card for each use**: **I sell this**, **I buy this**, **I keep it in stock**, **It has batches or a best-before date** and **In boxes or packs**. Each shows what is stored for it: the price and the unit it is sold in, the unit it is bought in, the home place and the reorder point, each pack with its price and its code. A use the item does not have says **No**. Under a value your group proposes stands **From Drinks** or **Own value**. **Change** opens [the form of the item](#new-item-and-edit-item) at that use.
+- **Stock**: what is on hand and the home place, of the item or of each variant, and **Where it is**: the first places that hold it (**See every place** lists them all). **Change home place** says where the item belongs: its aisle, shelf or bin. It is advice for putting away, counting and picking: stock may sit elsewhere, and changing it moves nothing. For an item it opens the form, for one size a small sheet.
+- **Group and tags**, where the business uses them: the group the item is in. **Change group** opens the form there; **Label and group values** shows what else the group gives and since when, such as the tag and the label format; **Edit tags** binds or retires its tags.
+- **In sizes or colours**: the sizes and colours on sale, with their own prices. **Change** adds or changes them.
+- **Made of**, where the business uses it: the components of a dish or a kit, and how many can still be made. **Change** opens the form there, and **Edit components** under a size changes those of that size. Read [What an item is made of](#what-an-item-is-made-of).
 - **Supplier items**: the supplier articles that name this item. **Edit supplier items** maps another one. An article that names no unit of its own follows the unit its item's group buys it in; the picker's first choice, **From the item's group**, is the way back to the group. **What to order** and the draft order made from it buy in that unit, in whole units. The price stands in the currency of the supplier's orders, else in your business's own; **Other currency** changes it. The list says what each supplier charges, for example **Atelier Plume · AP-204 · €215.00 per piece · 5 days**. **Stop using this article** takes effect at once, and **Undo** takes it back: a stopped article stands under **No longer used**, proposes no price and no order, and **Use this article again** brings it back.
 
 **Good to know**
@@ -5155,7 +5156,7 @@ You want to say what an item is, what it costs, and whether you sell it, buy it 
 
 **The price.** An item you sell needs one. If you leave it empty, the form asks: *What does it cost? Enter 0 if it is free.* With 0 the item is free of charge: the list, the item's page, the till and your public page say **Free of charge**. An invoice, a quote and a receipt show the amount.
 
-**What stays as it is.** Once stock has moved, you can no longer change what the item is counted in, nor its tracking. The form and **Edit units, codes and tracking** say since when.
+**What stays as it is.** Once stock has moved, you can no longer change what the item is counted in, nor its tracking. The form says since when.
 
 **A code that is in use.** When another item has the code already, the form names that item. **Open it** shows it over your form, which keeps what you typed.
 
@@ -5179,7 +5180,7 @@ You want to say once what a family of items has in common — how long it keeps,
 
 Open **Stock → Setup → Item groups** (it needs the *Item groups* feature under stock management). A group has a name, sits at the top or inside another group (one level of sub-groups, no more) and carries the settings you choose: **tracking**, **shelf life**, **tag mode**, **inventory unit**, **count every n days**, **minimum age** and **sold by weight**. A setting you leave *Not set* is not decided at this level.
 
-- **An item follows its group unless it keeps its own value.** The value in force is the item's own if it has one, else its sub-group's, else its group's. Open an item in **Stock → Items** and choose **Change group** to see where each setting comes from (*From Drinks since 3 Dec* or *Own value*), to move it into another group, and to give an own value back with **Use the group's value**. The item's own **Stock settings** (tracking, shelf life, inventory unit) say *Own value* beside a setting where the item keeps a value of its own against its group.
+- **An item follows its group unless it keeps its own value.** The value in force is the item's own if it has one, else its sub-group's, else its group's. Open an item in **Stock → Items** and choose **Change group** to move it into another group; under each field of the form stands *From Drinks* or *Own value*, and **Use the group’s value** gives an own value back. **Label and group values** on the same page shows what the form has no field for, and since when the group gives a value (*From Drinks since 3 Dec*).
 - **Every change is previewed.** Saving a group first shows what the change reaches: *applies to 1, 1 keep their own value, 0 cannot be reached*. Nothing is applied until you save a second time; editing anything in between asks for a new preview. An item the change cannot reach (for example a unit on an item that already has movements) is listed, and the group's change still saves for the others.
 - **Proposals and prices.** A group can propose to a new item a **default purchase unit** with its factor (a number or a fraction such as 1/3), a **reorder point and quantity** and a **home zone**: they are copied into a new item as a starting point and reach no existing item. **VAT rate**, **supply class**, **price rounding** and **target margin on cost** are shown and set only by someone who may manage services and see the finances; for anyone else they are neither shown nor changed by a save.
 - **Tax and receive unit.** A group also names the **VAT when selling**, the **VAT when buying** (each picked from the business's rates) and the **Unit goods are received in** with its factor. Like the group's units they are followed live: an item with no value of its own reads its group's current one and says so, a change of the group reaches it at once, and an item can take its own and give it back to the group's. A new order line or invoice line for the item starts under that rate, and a goods receipt offers the receive unit besides the units of the line. They are shown and set only by someone who may manage services and see the finances.
@@ -5198,7 +5199,7 @@ It needs the *Shelf labels and price tags* feature under stock management. An it
 - **Shelf labels, A4, 2 × 7** and **Shelf labels, A4, 3 × 8**: a sheet of labels, made as a PDF and sent to the system print or share.
 - **Price tag, 58 mm roll** and **Price tag, 80 mm roll**: tags printed one after the other on the till's printer of this device.
 
-Choose the format in the group's sheet (**Label format**), or for one item in **Change group** (**Label format of this item**). An item follows its group's format unless it keeps its own.
+Choose the format in the group's sheet (**Label format**), or for one item in **Label and group values** on its page (**Label format of this item**). An item follows its group's format unless it keeps its own.
 
 To print, open **Stock → Items** and choose **Print labels**. Tick the items (or **All shown**), set the copies of each (one by default) and check the **Format of this print**: it starts as the format most of the ticked items have. **Preview** shows the labels as they will print — the A4 pages in the format's grid, or the tags at the roll's width — and **Print** prints them.
 
@@ -5524,7 +5525,7 @@ You sell goods that carry a tag, one per piece or one per batch, and want the ti
 
 You decide whether a tag on an item names one batch or one piece, and what a bulk read counts.
 
-With the *Tags* feature on, an item carries a **tag mode**, set on its group and kept by the item unless it has an own value. Open an item's group settings (**Change group** on its page in **Stock → Items**) and read **Tag on this item**: it says where the value comes from (*From Drinks since 3 Dec* or *Own value*), lets you give the item its own value, and **Use the group's value** gives it back.
+With the *Tags* feature on, an item carries a **tag mode**, set on its group and kept by the item unless it has an own value. Open an item's group values (**Label and group values** on its page in **Stock → Items**) and read **Tag on this item**: it says where the value comes from (*From Drinks since 3 Dec* or *Own value*), lets you give the item its own value, and **Use the group's value** gives it back.
 
 - **No tags.** The item carries no tag.
 - **One tag per batch.** One tag names one lot or one package: a crate, a bucket, a carton. Reading it counts one batch, never one piece.

@@ -151,9 +151,9 @@
   "@itemGroupDeleted": {
     "description": "#4361 G12 item groups: itemGroupDeleted"
   },
-  "itemGroupAssignTitle": "Group of {item}",
-  "@itemGroupAssignTitle": {
-    "description": "#4361 G12 item groups: itemGroupAssignTitle",
+  "itemGroupValuesTitle": "Label and group values of {item}",
+  "@itemGroupValuesTitle": {
+    "description": "Title of the sheet with the settings an item takes from its group and its form has no field for; the item is its name",
     "placeholders": {
       "item": {
         "type": "String"
@@ -256,23 +256,6 @@
   "itemGroupUseGroup": "Use the group’s value",
   "@itemGroupUseGroup": {
     "description": "#4361 G12 item groups: itemGroupUseGroup"
-  },
-  "itemGroupMove": "Move",
-  "@itemGroupMove": {
-    "description": "#4361 G12 item groups: itemGroupMove"
-  },
-  "itemGroupMoveReaches": "{count, plural, one{Moving it changes 1 setting.} other{Moving it changes {count} settings.}}",
-  "@itemGroupMoveReaches": {
-    "description": "#4361 G12 item groups: itemGroupMoveReaches",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "itemGroupMoved": "The item is in its new group.",
-  "@itemGroupMoved": {
-    "description": "#4361 G12 item groups: itemGroupMoved"
   },
   "itemGroupClose": "Close",
   "@itemGroupClose": {

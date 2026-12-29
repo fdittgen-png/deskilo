@@ -159,7 +159,7 @@ void main() {
   }
 
   group('the menu of a row', () {
-    const all = ['details', 'home', 'group', 'tags', 'settings', 'variants', 'suppliers'];
+    const all = ['details', 'home', 'group', 'tags', 'variants', 'suppliers'];
 
     testWidgets('opens by its button, a right click and the keyboard, with the same actions', (tester) async {
       await _open(tester, _desk);
@@ -193,7 +193,8 @@ void main() {
       await settleStock(tester);
       await tester.tap(find.byKey(const ValueKey('records-action-home')));
       await settleStock(tester);
-      expect(find.text(_en.stockRegistryHomeTitle('Tea')), findsOneWidget);
+      expect(find.byKey(const ValueKey('stock-item-form-at-keep')), findsOneWidget, reason: 'the form, at the home place');
+      expect(find.descendant(of: find.byKey(const ValueKey('stock-new-item-name')), matching: find.text('Tea')), findsOneWidget, reason: 'of the row');
       expect(find.byKey(const ValueKey('stock-item-panel-i-Tea')), findsNothing);
     });
 
@@ -201,7 +202,7 @@ void main() {
       for (final (held, features, offered) in [
         ({WorkspacePermission.viewStock, WorkspacePermission.manageStock}, _features, all),
         ({WorkspacePermission.viewStock, WorkspacePermission.manageServices}, _features, ['details']),
-        (_manager, {WorkspaceFeature.stockManagement}, ['details', 'home', 'settings', 'variants', 'suppliers']),
+        (_manager, {WorkspaceFeature.stockManagement}, ['details', 'home', 'variants', 'suppliers']),
       ]) {
         await _open(tester, _desk, held: held, features: features);
         await tester.tap(_more);

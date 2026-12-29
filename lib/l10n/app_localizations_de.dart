@@ -33423,11 +33423,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemGroupAssignNone => 'Keine Gruppe';
 
   @override
-  String itemGroupAssignTitle(String item) {
-    return 'Gruppe von $item';
-  }
-
-  @override
   String get itemGroupClose => 'Schließen';
 
   @override
@@ -33506,23 +33501,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get itemGroupMinAge => 'Mindestalter für einen Verkauf';
-
-  @override
-  String get itemGroupMove => 'Verschieben';
-
-  @override
-  String itemGroupMoveReaches(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Das Verschieben ändert $count Einstellungen.',
-      one: 'Das Verschieben ändert 1 Einstellung.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get itemGroupMoved => 'Der Artikel ist in seiner neuen Gruppe.';
 
   @override
   String get itemGroupName => 'Name';
@@ -33703,6 +33681,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get itemGroupUseGroup => 'Wert der Gruppe verwenden';
+
+  @override
+  String itemGroupValuesTitle(String item) {
+    return 'Etikett und Gruppenwerte von $item';
+  }
 
   @override
   String get itemGroupYes => 'Ja';
@@ -70641,11 +70624,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockEditInventoryUnitChoice => 'Lagereinheit';
 
   @override
-  String stockEditItemTitle(String item) {
-    return 'Lagereinstellungen von $item';
-  }
-
-  @override
   String get stockEditNoRight =>
       'Ihre Rolle darf den Bestand ansehen, aber nicht ändern.';
 
@@ -70675,9 +70653,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Das hat sich seit dem Öffnen geändert. Schließen und neu öffnen.';
 
   @override
-  String get stockEditStockable => 'Auf Lager geführt';
-
-  @override
   String get stockEditTracking => 'Nachverfolgung';
 
   @override
@@ -70690,15 +70665,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockEditTrackingNone => 'Nicht verfolgt';
 
   @override
-  String stockEditUnitGroup(String unit) {
-    return 'Gruppe: $unit';
-  }
-
-  @override
   String get stockEditUnitName => 'Verpackungseinheit';
-
-  @override
-  String get stockEditUnitNone => 'Keine: die Einheit des Bestands';
 
   @override
   String get stockEditUnitPrice => 'Preis von einem';
@@ -70712,14 +70679,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Verpackung enthält eine Anzahl Lagereinheiten; ein Drittel Liter ist 1 geteilt durch 3.';
 
   @override
-  String get stockEditUnitsNotSaved =>
-      'Der Artikel wurde gespeichert, seine Einheiten wurden aber nicht geändert.';
-
-  @override
   String get stockEditUnitsTitle => 'Verpackungseinheiten';
-
-  @override
-  String get stockEditUseGroupUnit => 'Die der Gruppe übernehmen';
 
   @override
   String get stockEmpty => 'Es ist noch nichts auf Lager.';
@@ -70870,20 +70830,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockItemEditGroup => 'Gruppe ändern';
 
   @override
-  String get stockItemEditHome => 'Festen Lagerort ändern';
+  String get stockItemEditGroupValues => 'Etikett und Gruppenwerte';
 
   @override
-  String get stockItemEditSettings =>
-      'Einheiten, Codes und Verfolgung bearbeiten';
+  String get stockItemEditHome => 'Festen Lagerort ändern';
 
   @override
   String get stockItemEditSuppliers => 'Lieferantenartikel bearbeiten';
 
   @override
   String get stockItemEditTags => 'Tags bearbeiten';
-
-  @override
-  String get stockItemEditVariants => 'Varianten bearbeiten';
 
   @override
   String get stockItemFactBarcode => 'Barcode';
@@ -71025,6 +70981,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockItemPartOnSale => 'dass er zum Verkauf steht';
 
   @override
+  String get stockItemPartPurchaseUnit => 'Einkaufseinheit';
+
+  @override
   String get stockItemPartSaleUnit => 'Verkaufseinheit';
 
   @override
@@ -71063,10 +71022,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockItemSeeWhere => 'Alle Orte ansehen';
 
   @override
-  String get stockItemSellInDetails =>
-      'Schalten Sie es in den Details des Artikels ein; dort wird nach dem Preis gefragt.';
-
-  @override
   String stockItemTrackingStays(String date) {
     return 'Der Bestand bewegt sich seit dem $date, deshalb bleibt die Verfolgung.';
   }
@@ -71077,6 +71032,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get stockItemUseChange => 'Ändern';
+
+  @override
   String get stockItemUseComponents => 'Aus anderen Artikeln gemacht';
 
   @override
@@ -71085,6 +71043,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get stockItemUseLots =>
       'Er hat Chargen oder ein Mindesthaltbarkeitsdatum';
+
+  @override
+  String get stockItemUseNoReorder => 'Kein Meldebestand';
 
   @override
   String get stockItemUseOffComponents =>
@@ -71107,7 +71068,23 @@ class AppLocalizationsDe extends AppLocalizations {
       'Beim Speichern werden die Größen und Farben entfernt. Was Bestand hat, kann nicht entfernt werden.';
 
   @override
+  String stockItemUsePackHolds(String unit, String factor, String base) {
+    return '1 $unit = $factor $base';
+  }
+
+  @override
   String get stockItemUsePacks => 'In Kisten oder Packungen';
+
+  @override
+  String stockItemUseVariantCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Größen oder Farben',
+      one: '1 Größe oder Farbe',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get stockItemUseVariants => 'In Größen oder Farben';
@@ -73238,11 +73215,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get stockVariantsNoDimensions =>
       'Legen Sie zuerst eine Dimension an, etwa Farbe oder Größe.';
-
-  @override
-  String stockVariantsTitle(String item) {
-    return 'Varianten von $item';
-  }
 
   @override
   String get stockWhenLabel => 'Wann';

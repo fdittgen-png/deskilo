@@ -13,6 +13,7 @@ import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/field_pair.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/stock_config.dart';
+import 'stock_item_form_at.dart';
 
 /// What stands under the unit an item is counted in: that it stays from the first movement on, and since [moved] why it
 /// does.
@@ -24,33 +25,50 @@ String stockTrackingFixedText(AppLocalizations l10n, AppFormat format, DateTime?
     moved == null ? l10n.stockItemFixedOnceMoved : l10n.stockItemTrackingStays(format.date(moved));
 
 /// "I sell this" and "I buy this": one per row on a phone, side by side in a wider window. A switch without its
-/// callback is shown and cannot be moved.
+/// callback is shown and cannot be moved. While it is bought, the unit it is bought in stands under them.
 class StockItemUses extends StatelessWidget {
-  const StockItemUses({required this.sold, required this.bought, required this.onSold, required this.onBought, super.key});
+  const StockItemUses({required this.sold, required this.bought, required this.onSold, required this.onBought, required this.boughtIn, this.opening, super.key});
 
   final bool sold;
   final bool bought;
   final ValueChanged<bool>? onSold;
   final ValueChanged<bool>? onBought;
 
+  /// The field of the unit it is bought in, shown while it is bought.
+  final Widget boughtIn;
+
+  /// Where the form opens; selling is found here only while it is off, else at its price, and buying at its unit.
+  final StockItemOpening? opening;
+
   @override
-  Widget build(BuildContext context) => FieldPair(
-    stackedOnPhone: true,
-    first: SwitchListTile(
+  Widget build(BuildContext context) {
+    final selling = SwitchListTile(
       key: const ValueKey('stock-item-form-sold'),
       contentPadding: EdgeInsets.zero,
       title: Text(context.l10n.stockEditSellable),
       value: sold,
       onChanged: onSold,
-    ),
-    second: SwitchListTile(
+    );
+    final buying = SwitchListTile(
       key: const ValueKey('stock-item-form-bought'),
       contentPadding: EdgeInsets.zero,
       title: Text(context.l10n.stockEditPurchasable),
       value: bought,
       onChanged: onBought,
-    ),
-  );
+    );
+    Widget at(StockItemFormPlace place, Widget child) => StockItemFormAt(place: place, opening: opening, child: child);
+    final switches = FieldPair(
+      stackedOnPhone: true,
+      first: sold ? selling : at(StockItemFormPlace.sell, selling),
+      second: bought ? buying : at(StockItemFormPlace.buy, buying),
+    );
+    if (!bought) return switches;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [switches, const FormGap.small(), at(StockItemFormPlace.buy, boughtIn), const FormGap.small()],
+    );
+  }
 }
 
 /// The barcode of the item, with a hint where its last digit does not fit the others, and the way to the item that has

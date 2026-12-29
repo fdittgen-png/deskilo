@@ -176,13 +176,14 @@ class CompositionConfig extends FakeItemConfig {
   }
 }
 
-/// Opens the page of the wine at [width], for a person who holds [held].
+/// Opens the page of the wine at [width], for a person who holds [held]: by default one who may write components without
+/// the right to the stock, who has the sheet for them; with that right they are changed in the form for goods.
 Future<void> openWine(
   WidgetTester tester,
   double width,
   ServerCompositions server, {
   CompositionConfig? config,
-  Set<WorkspacePermission> held = const {WorkspacePermission.viewStock, WorkspacePermission.manageStock},
+  Set<WorkspacePermission> held = const {WorkspacePermission.viewStock, WorkspacePermission.manageServices},
   bool switchedOn = true,
 }) async {
   tester.view.devicePixelRatio = 1;

@@ -43,8 +43,6 @@ const groupParamSalePrice = 'default_sale_price_cents';
 /// #4479 -- the VAT its items are BOUGHT under (the one they are sold under is `vat_rate_id`), and the unit goods are RECEIVED in with its
 /// factor: followed live by the items that keep none of their own.
 const groupParamPurchaseVat = 'default_purchase_vat_rate_id';
-/// The two VAT parameters of a group and of an item (the sale one is `vat_rate_id`).
-const itemGroupVatParams = {'vat_rate_id', groupParamPurchaseVat};
 const groupParamReceiveUnit = 'default_receive_unit';
 const groupParamReceiveFactorNum = 'default_receive_factor_num';
 const groupParamReceiveFactorDen = 'default_receive_factor_den';
@@ -163,6 +161,25 @@ class GroupSaved {
       skipped: skipped,
     );
   }
+}
+
+/// What the group [groupId] says of [parameter] and which group it is: its own word before that of the one above it. Null
+/// when neither says anything, and without a group.
+({Object value, String group})? itemGroupProposal(List<ItemGroup> groups, String? groupId, String parameter) {
+  ItemGroup? of(String? id) => groups.where((g) => g.id == id).firstOrNull;
+  final chosen = of(groupId);
+  for (final g in [?chosen, ?of(chosen?.parentId)]) {
+    if (g.params[parameter] case final value?) return (value: value, group: g.name);
+  }
+  return null;
+}
+
+/// Where a [value] of an item comes from, for its form and its page alike: the name of the group that proposes it, or a null
+/// name where the item has its [own]. Null where no group [proposal] stands behind it: then there is nothing to tell apart.
+({String? group})? itemValueSource(({Object value, String group})? proposal, Object? value, {required bool own}) {
+  if (proposal == null) return null;
+  // goods that moved already keep how they were counted: such a value stays although nobody chose it
+  return (group: !own && '$value' == '${proposal.value}' ? proposal.group : null);
 }
 
 /// One parameter of an item as it is in force: its value, where it comes from (`item`, `group`, `subgroup`,
