@@ -52,8 +52,11 @@ class InboxToCheck extends StatelessWidget {
         children: [
           Text(l10n.eInvoiceToCheck, style: Theme.of(context).textTheme.labelLarge),
           // two reasons a newer server gives can have the same sentence
-          for (final said in {for (final r in document.checkReasons)
-            r == InboxCheck.sameNumber ? differs ?? inboxCheckText(l10n, r) : inboxCheckText(l10n, r)}) Text(said),
+          for (final said in {
+            for (final r in document.checkReasons)
+              if (r == InboxCheck.sameNumber) differs ?? inboxCheckText(l10n, r) else inboxCheckText(l10n, r),
+          })
+            Text(said),
         ],
       ),
     );

@@ -27,9 +27,10 @@ String? inboxOriginText(AppLocalizations l10n, InboxDocument document) => switch
 String? sameNumberText(AppLocalizations l10n, SameNumberAs as, String? due, String Function(String isoDay) day) {
   final said = [
     if (as.differs.contains('due_date'))
-      due == null || as.dueDate == null
-          ? l10n.eInvoiceDiffersDueOther
-          : l10n.eInvoiceDiffersDue(day(due), day(as.dueDate!)),
+      if (due == null || as.dueDate == null)
+        l10n.eInvoiceDiffersDueOther
+      else
+        l10n.eInvoiceDiffersDue(day(due), day(as.dueDate!)),
     if (as.differs.contains('lines')) l10n.eInvoiceDiffersLines,
     if (as.differs.contains('pay_to')) l10n.eInvoiceDiffersPayTo,
   ];
