@@ -28,7 +28,8 @@ begin
                                  and (e.kind = 'link.agreed' or (e.kind <> 'link.claim' and e.sequence < b.sequence and not (b.kind like 'link.%' and e.kind like 'order.%'))))))
      and (select count(*) from public.business_outbox s
            where s.state = 'sending' and s.lease_until >= now() and public.business_outbox_origin(s) = public.business_outbox_origin(b)) < 2
-   order by b.next_attempt_at, b.event_id limit 1 for update of b;
+   -- one taken before whose answer nobody booked comes after those that wait since before its lease ran out
+   order by greatest(b.next_attempt_at, b.lease_until), b.event_id limit 1 for update of b;
   if o.event_id is null then
     return null;
   end if;

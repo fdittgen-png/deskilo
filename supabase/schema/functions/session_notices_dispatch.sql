@@ -49,10 +49,18 @@ begin
     exception when others then
       if public.maintenance_run_ends(sqlstate) then raise; end if;
       v_failures := v_failures || public.maintenance_failure('notice_delivery', v_d.id::text, sqlstate);
+      -- as long as after a request that could not be queued; a row that cannot be written at all keeps its place
+      begin
+        update public.session_notice_deliveries set next_attempt_at = now() + make_interval(mins => 2 * greatest(v_d.attempts, 1))
+         where id = v_d.id and state = 'retry';
+      exception when others then
+        if public.maintenance_run_ends(sqlstate) then raise; end if;
+      end;
     end;
   end loop;
 
-  -- a reminder the queue lacks: a moved session's next one, or a booking older than the queue
+  -- a reminder the queue lacks: a moved session's next one, or a booking older than the queue. The limit counts what was
+  -- queued, so that a booking that fails takes no other's place; the time before the session bounds what is looked at
   for v_b in
     select b.* from public.session_bookings b
       join public.sessions s on s.workspace_id = b.workspace_id and s.id = b.session_id
@@ -65,8 +73,9 @@ begin
                         where n.workspace_id = b.workspace_id and n.booking_id = b.id and n.kind = 'session_reminder'
                           and n.occasion = public.session_reminder_occasion(s))
        and public.feature_effective(b.workspace_id, 'sessionNotices')
-     order by s.starts_at limit p_limit
+     order by s.starts_at
   loop
+    exit when v_reminders >= p_limit;
     begin
       perform public.session_reminder_enqueue(v_b);
       v_reminders := v_reminders + 1;
@@ -77,8 +86,9 @@ begin
   end loop;
 
   for v_n in select * from public.session_notices q
-              where q.state = 'queued' and q.due_at <= now()
-              order by q.due_at limit p_limit for update skip locked
+              -- what was tried was due before; the second condition ends the walk through the index at what is not due yet
+              where q.state = 'queued' and q.due_at <= now() and coalesce(q.tried_at, q.due_at) <= now()
+              order by coalesce(q.tried_at, q.due_at) limit p_limit for update skip locked
   loop
     begin
       v_reason := public.session_notice_drop_reason(v_n);
@@ -123,6 +133,12 @@ begin
     exception when others then
       if public.maintenance_run_ends(sqlstate) then raise; end if;
       v_failures := v_failures || public.maintenance_failure('notice', v_n.id::text, sqlstate);
+      -- its next turn comes after those that wait; a row that cannot be written at all keeps its place
+      begin
+        update public.session_notices set tried_at = now() where id = v_n.id;
+      exception when others then
+        if public.maintenance_run_ends(sqlstate) then raise; end if;
+      end;
     end;
   end loop;
 
