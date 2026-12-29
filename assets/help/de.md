@@ -4200,7 +4200,7 @@ Das Unternehmen schuldet einem Kunden Geld aus einer Gutschrift. Sie erfassen, w
 
 - Der Rest bleibt offen. Die Gutschrift bleibt in **Erstattungen auszahlen**, bis alles zurückgezahlt ist. Ihre Seite nennt jeden Teil mit Betrag, Tag und Art.
 - DesKilo erfasst die Rückzahlung, überweist aber kein Geld. Führen Sie die Überweisung bei Ihrer Bank aus.
-- Vielleicht muss eine zweite Person zustimmen, wie für **Erstattung** in den [Validierungsregeln](help:user.validation.overview) festgelegt. Die Rückzahlung zählt, sobald sie freigegeben ist; bis dahin kann für diese Gutschrift keine weitere erfasst werden.
+- Vielleicht muss eine zweite Person zustimmen, wie für **Erstattung** in den [Validierungsregeln](help:user.validation.overview) festgelegt. Die Rückzahlung zählt, sobald sie freigegeben ist; bis dahin kann für diese Gutschrift keine weitere erfasst werden. Solange sie wartet, bleibt die Gutschrift in der Liste dessen, was Kunden schulden, mit der wartenden Rückzahlung; sie verlässt die Liste, sobald alles zurückgezahlt ist.
 - Die Grenze **Nur über diesem Betrag** zählt alle Teile einer Gutschrift zusammen. Auch ein kleiner Teil braucht daher die Freigabe, sobald die Teile zusammen die Grenze erreichen.
 
 **Siehe auch:** [Gutschriften](help:user.money.invoices.credit-note) · [Den Betrag als Guthaben behalten](help:user.money.invoices.keep-credit)
@@ -4272,6 +4272,8 @@ Ihr Kunde hat ein Angebot angenommen und zahlt einen Teil, bevor Sie beginnen. D
 **Was das Angebot sagt.** Das Angebot zeigt **Anzahlung** mit dem Betrag und der Rechnung, die sich von dort öffnet. Der Auftrag führt sie unter **Anzahlungen** auf, mit ihrer Umsatzsteuer. Darunter steht, wie sie bezahlt ist: noch nicht bezahlt und der Tag der Fälligkeit, teilweise bezahlt und was noch offen ist, **Eine Zahlung wartet auf Freigabe.** oder der Tag der Zahlung.
 
 **Wenn sie nicht bezahlt ist.** Der Rest lässt sich erst berechnen, wenn die Anzahlung ganz bezahlt ist. Bis dahin sagt **Rechnung prüfen**, was offen ist, und bietet zwei Wege an: **Zahlung erfassen** oder **Anzahlungsrechnung stornieren** mit einer Gutschrift. Danach berechnen Sie das Ganze oder verlangen eine neue Anzahlung. Wartet eine Zahlung auf Freigabe, muss sie zuerst freigegeben werden.
+
+**Wenn ihr Rest erlassen wird.** Der Kunde hat einen Teil der Anzahlung bezahlt, und **Den Rest abschreiben** auf ihrer Rechnung wurde freigegeben. Der Auftrag nennt dann beide Beträge, zum Beispiel „40,00 bezahlt, 60,00 erlassen“, es wird nichts mehr verlangt, und der Rest des Auftrags lässt sich berechnen. Die Schlussrechnung zieht die ganze Anzahlung ab, nicht nur den bezahlten Teil: Der erlassene Teil ist ein Verlust Ihres Betriebs, der Kunde schuldet ihn nicht mehr.
 
 **Sie zurückgeben.** Solange der Rest nicht berechnet ist, stellen Sie eine Gutschrift zur Anzahlungsrechnung aus und zahlen das Geld zurück. Danach wird zuerst die Schlussrechnung gutgeschrieben: alles, was zurückkam, in einer Gutschrift, zusammen mit der Zeile, die die Anzahlung abzieht. Dann lässt sich die Anzahlungsrechnung gutschreiben.
 
@@ -9893,6 +9895,7 @@ Sie öffnen eine Rechnung und sehen, wo sie steht, was geschah und das eine, was
 - Sagt die Seite, dass der Kunde keine Adresse hat oder dass eine Adresse nicht vollständig ist, öffnet **E-Mail-Adresse eintragen** die Stelle, an der sie steht. Ein Kunde mit einem Konto pflegt seine Adresse selbst.
 - Von der Testseite geht die Rechnung an Sie, nicht an den Kunden, und die Seite sagt es vor dem Senden: siehe [Wofür ein Testspace da ist](help:user.advanced.test-space).
 - Ist sie angehalten, geht keine Mahnung hinaus, bis Sie sie freigeben.
+- Solange eine weitere Zahlung auf ihre Freigabe wartet, geht keine Mahnung hinaus, weder geteilt noch per E-Mail, und **Den Rest abschreiben** wird nicht angeboten. Die Seite sagt, warum. Lehnen Sie die Zahlung ab, ist beides wieder möglich.
 - Ersetzen oder Stornieren wird angeboten, solange der Rechnung nichts zugeordnet ist, **Den Rest abschreiben**, sobald ein Teil bezahlt wurde. Eine Rechnung wird nie bearbeitet. Ist ihre Ware hinausgegangen, fragt das Stornieren, wo sie ist: siehe [Ware einer stornierten Rechnung](help:user.money.invoices.goods-cancelled).
 - Ein Kunde, der eine Zahlung meldet, wartet auf Sie: Prüfen Sie Ihre Bank, dann **Zahlung bestätigen** oder **Nicht erhalten**. Diese Knöpfe hat nur, wer jetzt darüber entscheiden darf; alle anderen lesen **Wartet auf eine zweite Freigabe**.
 - **Angewandte Steuerregeln**, eingeklappt unter den Beträgen, nennt die datierten Steuerregeln, nach denen die Rechnung oder Gutschrift erstellt wurde: die Regel, den Tag, an dem ihre Fassung beginnt, und den Tag, zu dem sie gelesen wurde. Eine Gutschrift nennt die der Rechnung, die sie berichtigt. Bei einem älteren Dokument fehlt dieser Teil. Um die Zeilen zu drucken, setzen Sie das Feld `tax_rules` in Ihre Rechnungsvorlage; keine fertige Vorlage druckt sie.
