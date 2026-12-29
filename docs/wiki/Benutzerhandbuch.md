@@ -9213,7 +9213,7 @@ Ein Betrieb unter der Grenze für Kleinunternehmer berechnet keine Umsatzsteuer.
 
 **Gut zu wissen**
 
-- Es zählen Ihre Rechnungen und die Verkäufe Ihrer Kasse, ohne Umsatzsteuer, nach den Tagen Ihres Betriebs. Gutschriften und Korrekturen an der Kasse werden abgezogen. Ein Verkauf an der Kasse, aus dem eine Rechnung wurde, zählt einmal.
+- Es zählen Ihre Rechnungen und die Verkäufe Ihrer Kasse, ohne Umsatzsteuer, nach den Tagen Ihres Betriebs. Gutschriften und Korrekturen an der Kasse werden abgezogen. Eine an der Kasse bezahlte Rechnung zählt einmal, als Rechnung.
 - Der Hinweis erscheint für Betriebe in Deutschland und in Frankreich. Ein Umsatz genau in Höhe der Grenze hat sie nicht überschritten.
 - In Deutschland endet die Befreiung bei der ersten Grenze mit dem Jahr, bei der zweiten ab dem Tag, an dem sie überschritten wird.
 - In Frankreich gelten für einen Betrieb, der Waren verkauft, zwei Paare von Grenzen: alles, was er verkauft, gegen die Grenzen für Waren, und seine Dienstleistungen allein gegen die Grenzen für Dienstleistungen. Ohne Waren gelten nur die Grenzen für Dienstleistungen.

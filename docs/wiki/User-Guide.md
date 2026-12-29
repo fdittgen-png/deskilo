@@ -9213,7 +9213,7 @@ A business below the limit for small businesses charges no VAT. DesKilo compares
 
 **Good to know**
 
-- Your invoices and the sales of your till count, without VAT, on the days of your business. Credit notes and corrections at the till are taken off. A sale at the till that became an invoice counts once.
+- Your invoices and the sales of your till count, without VAT, on the days of your business. Credit notes and corrections at the till are taken off. An invoice paid at the till counts once, as an invoice.
 - The notice appears for businesses in Germany and in France. A turnover exactly at the limit has not passed it.
 - In Germany the first limit ends the exemption with the year, the second one from the day it is passed.
 - In France a business that sells goods has two pairs of limits: everything it sells against the limits for goods, and its services alone against the limits for services. A business without goods has the limits for services only.

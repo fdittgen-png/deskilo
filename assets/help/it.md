@@ -8787,7 +8787,7 @@ Un’impresa sotto il limite delle piccole imprese non applica l’IVA. DesKilo 
 
 **Da sapere**
 
-- Contano le Sue fatture e le vendite della Sua cassa, senza IVA, secondo i giorni della Sua impresa. Le note di credito e le correzioni alla cassa sono sottratte. Una vendita alla cassa diventata fattura conta una volta sola.
+- Contano le Sue fatture e le vendite della Sua cassa, senza IVA, secondo i giorni della Sua impresa. Le note di credito e le correzioni alla cassa sono sottratte. Una fattura pagata alla cassa conta una volta, come fattura.
 - L’avviso appare per le imprese in Germania e in Francia. Un fatturato esattamente pari al limite non lo ha superato.
 - In Germania il primo limite fa terminare il regime con l’anno, il secondo dal giorno in cui viene superato.
 - In Francia un’impresa che vende beni ha due coppie di limiti: tutto ciò che vende rispetto ai limiti per i beni, e i soli servizi rispetto ai limiti per i servizi. Senza beni valgono solo i limiti per i servizi.

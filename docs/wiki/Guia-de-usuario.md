@@ -9213,7 +9213,7 @@ Una empresa por debajo del límite de las pequeñas empresas no cobra IVA. DesKi
 
 **Conviene saber**
 
-- Cuentan sus facturas y las ventas de su caja, sin IVA, según los días de su empresa. Se restan las facturas rectificativas y las correcciones de la caja. Una venta de la caja que se convirtió en factura cuenta una sola vez.
+- Cuentan sus facturas y las ventas de su caja, sin IVA, según los días de su empresa. Se restan las facturas rectificativas y las correcciones de la caja. Una factura pagada en caja cuenta una vez, como factura.
 - El aviso aparece para empresas de Alemania y de Francia. Un volumen de negocio exactamente igual al límite no lo ha superado.
 - En Alemania, el primer límite termina la franquicia con el año y el segundo desde el día en que se supera.
 - En Francia, una empresa que vende bienes tiene dos pares de límites: todo lo que vende frente a los límites de bienes, y solo sus servicios frente a los límites de servicios. Sin bienes, solo valen los límites de servicios.
