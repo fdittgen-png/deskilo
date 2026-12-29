@@ -56721,6 +56721,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Kleinunternehmer (§ 6 Abs. 1 Z 27 UStG)';
 
   @override
+  String get saftStandardAccountAdvice =>
+      'In der amtlichen Kontenliste des Landes, wie diese App sie enthält, gibt es dafür kein Konto. Geben Sie Ihrem Steuerberater für diesen Zeitraum den Export „Journal (CSV, für jede Buchhaltungssoftware)“, oder melden Sie es, damit das Konto ergänzt wird.';
+
+  @override
   String get saftStandardAccountsIntro =>
       'Bestätigen Sie, unter welchem Konto des österreichischen Einheitskontenrahmens jedes Konto der Buchhaltung geschrieben wird. Ein Vorschlag kommt aus der Rolle des Kontos; prüfen Sie ihn: Nicht jedes Konto einer Rolle gehört auf dasselbe Standardkonto.';
 

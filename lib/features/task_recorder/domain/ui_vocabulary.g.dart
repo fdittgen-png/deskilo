@@ -23246,6 +23246,7 @@ const Set<String> uiLabelKeys = {
   'saftProfitBasisLabel',
   'saftSmallBusinessHelper',
   'saftSmallBusinessLabel',
+  'saftStandardAccountAdvice',
   'saftStandardAccountsIntro',
   'saftStandardAccountsNoSuggestion',
   'saftStandardAccountsTitle',

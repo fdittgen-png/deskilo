@@ -5,6 +5,10 @@
   "invoiceExportSafTFull": "SAF-T avec le grand livre (XML, international)",
   "exportLocalBookOnly": "Établi à partir des écritures de votre comptabilité locale : votre comptabilité complète seulement si toutes les opérations de l’entreprise passent par DesKilo.",
   "exportDenmarkRegisteredSystem": "Danemark : la loi impose un système de comptabilité numérique enregistré, et DesKilo n’en est pas un. Transmettez vos factures à un système enregistré ({systems}) ou remettez à votre comptable l’export standard SAF-T DK qu’il produit. Aucun fichier ici ne remplit cette obligation à lui seul.",
+  "saftStandardAccountAdvice": "La liste officielle des comptes du pays, telle que cette application la contient, n’a pas de compte pour cela. Remettez à votre comptable l’export « Journal (CSV, pour tout logiciel comptable) » de cette période, ou signalez-le pour que le compte soit ajouté.",
+  "@saftStandardAccountAdvice": {
+    "description": "SAF-T Financial export: said once after the accounts the country's official list has no place for; what the person can do. The export's name is that of invoiceExportGenericJournal"
+  },
   "journalSafTRefused": "Le fichier SAF-T n’a pas été établi : {gaps}",
   "saftGap": "{kind, select, standardAccount{aucun compte standard pour {subject}} standardTaxCode{aucun code de TVA standard pour {subject}} taxRate{aucun taux de TVA pour {subject}} company{le champ {subject} de l’entreprise manque} contact{le champ {subject} de la personne de contact} party{{subject} manque pour un client ou un fournisseur} tooLong{{subject} dépasse la longueur admise par le fichier} other{{subject}}}",
   "saftContactTitle": "Contact pour ce fichier",

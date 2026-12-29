@@ -56631,6 +56631,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get saftSmallBusinessLabel => 'Piccola impresa (§ 6 (1) Z 27 UStG)';
 
   @override
+  String get saftStandardAccountAdvice =>
+      'L’elenco ufficiale dei conti del Paese, così come lo contiene questa app, non ha un conto per questo. Consegni al Suo commercialista l’esportazione «Giornale (CSV, per qualsiasi software contabile)» di questo periodo, oppure lo segnali perché il conto venga aggiunto.';
+
+  @override
   String get saftStandardAccountsIntro =>
       'Confermi il conto del piano dei conti standard austriaco (Einheitskontenrahmen) sotto cui è scritto ogni conto del libro. Il suggerimento viene dal ruolo del conto; lo verifichi: non tutti i conti di un ruolo appartengono allo stesso conto standard.';
 

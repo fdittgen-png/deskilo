@@ -85682,6 +85682,12 @@ abstract class AppLocalizations {
   /// **'Small business (§ 6 (1) Z 27 UStG)'**
   String get saftSmallBusinessLabel;
 
+  /// SAF-T Financial export: said once after the accounts the country's official list has no place for; what the person can do. The export's name is that of invoiceExportGenericJournal
+  ///
+  /// In en, this message translates to:
+  /// **'The country\'s official list of accounts, as this app carries it, has no account for that. Give your accountant the export \"Journal (CSV, for any accounting system)\" for this period, or report it so that the account can be added.'**
+  String get saftStandardAccountAdvice;
+
   /// #2379 the Austrian standard chart accounts confirmed at export
   ///
   /// In en, this message translates to:

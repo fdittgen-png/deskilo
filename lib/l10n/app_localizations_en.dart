@@ -56173,6 +56173,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get saftSmallBusinessLabel => 'Small business (§ 6 (1) Z 27 UStG)';
 
   @override
+  String get saftStandardAccountAdvice =>
+      'The country\'s official list of accounts, as this app carries it, has no account for that. Give your accountant the export \"Journal (CSV, for any accounting system)\" for this period, or report it so that the account can be added.';
+
+  @override
   String get saftStandardAccountsIntro =>
       'Confirm the account of the Austrian standard chart (Einheitskontenrahmen) each book account is written under. A suggestion comes from the account\'s role; check it: not every account of a role belongs on the same standard account.';
 

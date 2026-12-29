@@ -3,6 +3,8 @@
 // A closed day at the till, a correction and the money given back in every file
 // that is written from the entries of the books: whole, balanced, and with the
 // receipts the day sums up. The accounts are the test's own.
+import 'dart:convert';
+
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/application/generic_journal_export.dart';
 import 'package:deskilo/features/money/domain/accounting_format.dart';
@@ -10,9 +12,11 @@ import 'package:deskilo/features/money/domain/accounting_journals.dart';
 import 'package:deskilo/features/money/domain/bc_journal_xlsx.dart';
 import 'package:deskilo/features/money/presentation/accounting_export_refusals.dart';
 import 'package:deskilo/features/money/presentation/posting_kind_labels.dart';
+import 'package:deskilo/features/money/presentation/saft_gap_text.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show AccountMapValue;
 import 'package:deskilo_xlsx/deskilo_xlsx.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -37,27 +41,51 @@ int _minor(String text) => text.isEmpty ? 0 : (double.parse(text.replaceAll(',',
 /// The sum of [texts] in minor units.
 int _sum(Iterable<String> texts) => texts.fold(0, (s, t) => s + _minor(t));
 
-/// The till's book in [profile], sold by a business of [country].
-SafTFinancialRequest _safT(SafTFinancialProfile profile, String country) {
+/// The till's day as a business sells it that has one rate of tax, as in Denmark.
+List<Posting> _atOneRate() => PostingSet.fromJson(
+  jsonDecode(
+        jsonEncode({
+          'postings': [tillDayJson(), ...tillCorrectionJson()],
+          'blockers': const <Object?>[],
+        }).replaceAll('"reduced"', '"standard"'),
+      )
+      as Map<String, Object?>,
+).postings;
+
+/// The till's book in [profile], sold by a business of its country, with what the person types into the header.
+SafTFinancialRequest _safT(SafTFinancialProfile profile) {
   final seller = InvoiceParty(
-    name: 'Salon', street: '1 rue de la Gare', city: 'Esch', postalCode: '4002', country: country,
-    legalId: 'B123456', vatId: 'LU12345678',  );
-  return SafTFinancialRequest(
+    name: 'Salon', street: 'Hauptstrasse 5', city: 'Esch', postalCode: '4002',
+    country: profile.country.isEmpty ? 'LU' : profile.country, legalId: 'B123456', vatId: 'LU12345678',
+  );
+  SafTFinancialRequest request(Map<String, AccountMapValue> confirmed) => SafTFinancialRequest(
     profile: profile,
     period: FiscalYear(DateTime(2026), DateTime(2026, 12, 31)),
-    postings: _postings,
+    postings: profile == SafTFinancialProfile.denmark ? _atOneRate() : _postings,
     opening: const [],
     accountNames: tillAccounts,
     accountTypes: tillAccountTypes,
     parties: _parties,
     partyDetails: safTPartyDetails(parties: _parties, invoices: const [], suppliers: const [], seller: seller),
     company: seller,
+    companyIban: 'DK5000400440116243',
     contact: const SafTContact(firstName: 'Ana', lastName: 'Muller', phone: '+352 1'),
     currency: 'EUR',
     softwareVersion: '1',
     createdAt: DateTime(2027),
     reference: ActiveTaxReference.current,
+    profitBasis: 'Bilanzierer',
+    industryCode: '6820',
+    taxNumber: '12 345/6789',
+    smallBusiness: false,
+    confirmedStandards: confirmed,
   );
+  if (profile != SafTFinancialProfile.austria) return request(const {});
+  // In Austria the person confirms the account of each; here every suggestion is taken as it is.
+  return request({
+    for (final s in safTStandardSuggestions(request(const {})))
+      s.code: ?s.suggestion,
+  });
 }
 
 void main() {
@@ -179,24 +207,59 @@ void main() {
     expect(rows.first[6], contains('7 receipts, T-1 to T-7'));
   });
 
-  // The profile without a country has no standard accounts, so it shows the file whole.
-  final open = SafTFinancialProfile.values.firstWhere((p) => p.country.isEmpty);
-  for (final (profile, country) in [(open, 'LU'), (SafTFinancialProfile.luxembourg, 'LU'), (SafTFinancialProfile.norway, 'NO')]) {
-    test('SAF-T ${profile.name}: nothing the till brings is missing, and the entries are balanced', () {
-      final request = _safT(profile, country);
-      final result = buildSafTFinancial(request);
-      if (result is SafTFinancialRefused && profile != open) {
-        // Until the country's standard account of a role of the till is known, the file is refused and names the
-        // account. The till's customer and its address are never what is missing.
-        expect({for (final g in result.gaps) g.kind}, {SafTGapKind.standardAccount});
-        expect(result.gaps.map((g) => g.subject), everyElement(anyOf('1000 Cash', '1360 Card receipts', '4900 Cash differences')));
+  // The accounts of the till the official list of a country has none for, as the app carries that list. No file is made
+  // without them. Denmark and Poland ask for no such account.
+  const withoutPlace = {SafTFinancialProfile.luxembourg: ['1360 Card receipts', '4900 Cash differences']};
+  for (final profile in SafTFinancialProfile.values) {
+    test('SAF-T ${profile.name}: the day of the till is a balanced file, or what stops it is named', () {
+      final result = buildSafTFinancial(_safT(profile));
+      if (profile == SafTFinancialProfile.poland) {
+        // The Polish facts are typed by the person; none of them is about the till.
+        expect({for (final g in (result as SafTFinancialRefused).gaps) g.kind}, {SafTGapKind.polishFact});
         return;
       }
+      if (withoutPlace[profile] case final accounts?) {
+        expect(
+          [for (final g in (result as SafTFinancialRefused).gaps) (g.kind, g.subject)],
+          [for (final a in accounts) (SafTGapKind.standardAccount, a)],
+        );
+        return;
+      }
+      if (result is SafTFinancialRefused) fail([for (final g in result.gaps) '${g.kind.name} ${g.subject}'].join('; '));
       final xml = (result as SafTFinancialFile).xml;
       int total(String tag) => _sum([for (final m in RegExp('<(?:\\w+:)?$tag>([0-9.]+)<').allMatches(xml)) m.group(1)!]);
       expect(total('TotalDebit'), _total);
       expect(total('TotalCredit'), _total);
-      expect(xml, contains('Till customers'));
+      // Romania names a customer without a VAT number by its number alone.
+      expect(xml, contains(profile.romaniaShape ? '>TILL<' : 'Till customers'));
+    });
+  }
+
+  // Each account of the till under the number of the country's own list; the source of each is named beside its row.
+  for (final (profile, cash, cards, difference) in [
+    (SafTFinancialProfile.austria, '2700', '2885', '7840'),
+    (SafTFinancialProfile.luxembourg, '516', null, null),
+    (SafTFinancialProfile.norway, '1900', '1570', '7700'),
+    (SafTFinancialProfile.romania, '5311', '5125', '6588'),
+  ]) {
+    test('SAF-T ${profile.name}: cash, card receipts and cash difference in the official list', () {
+      final found = {for (final s in safTStandardSuggestions(_safT(profile))) s.code: s.suggestion?.account};
+      expect((found['1000'], found['1360'], found['4900']), (cash, cards, difference));
+    });
+  }
+
+  for (final locale in AppLocalizations.supportedLocales) {
+    test('the refusal in ${locale.languageCode} names the account without a place, and once what to do', () {
+      final l10n = lookupAppLocalizations(locale);
+      const gaps = [
+        SafTGap(SafTGapKind.standardAccount, '1360 Card receipts'),
+        SafTGap(SafTGapKind.standardAccount, '4900 Cash differences'),
+      ];
+      final text = safTRefusalText(l10n, gaps, standardsAsked: false);
+      expect(text, allOf(contains('1360 Card receipts'), contains('4900 Cash differences'), contains('SAF-T')));
+      expect(l10n.saftStandardAccountAdvice, contains(l10n.invoiceExportGenericJournal), reason: 'the export by its name');
+      expect(l10n.saftStandardAccountAdvice.allMatches(text), hasLength(1));
+      expect(safTRefusalText(l10n, gaps, standardsAsked: true), isNot(contains(l10n.saftStandardAccountAdvice)));
     });
   }
 
