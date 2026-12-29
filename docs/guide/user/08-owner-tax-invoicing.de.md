@@ -1401,7 +1401,7 @@ Sie öffnen eine Rechnung und sehen, wo sie steht, was geschah und das eine, was
 - Sagt die Seite, dass der Kunde keine Adresse hat oder dass eine Adresse nicht vollständig ist, öffnet **E-Mail-Adresse eintragen** die Stelle, an der sie steht. Ein Kunde mit einem Konto pflegt seine Adresse selbst.
 - Von der Testseite geht die Rechnung an Sie, nicht an den Kunden, und die Seite sagt es vor dem Senden: siehe [Wofür ein Testspace da ist](help:user.advanced.test-space).
 - Ist sie angehalten, geht keine Mahnung hinaus, bis Sie sie freigeben.
-- Ersetzen oder Stornieren wird angeboten, solange der Rechnung nichts zugeordnet ist, **Den Rest abschreiben**, sobald ein Teil bezahlt wurde. Eine Rechnung wird nie bearbeitet.
+- Ersetzen oder Stornieren wird angeboten, solange der Rechnung nichts zugeordnet ist, **Den Rest abschreiben**, sobald ein Teil bezahlt wurde. Eine Rechnung wird nie bearbeitet. Ist ihre Ware hinausgegangen, fragt das Stornieren, wo sie ist: siehe [Ware einer stornierten Rechnung](help:user.money.invoices.goods-cancelled).
 - Ein Kunde, der eine Zahlung meldet, wartet auf Sie: Prüfen Sie Ihre Bank, dann **Zahlung bestätigen** oder **Nicht erhalten**. Diese Knöpfe hat nur, wer jetzt darüber entscheiden darf; alle anderen lesen **Wartet auf eine zweite Freigabe**.
 - **Angewandte Steuerregeln**, eingeklappt unter den Beträgen, nennt die datierten Steuerregeln, nach denen die Rechnung oder Gutschrift erstellt wurde: die Regel, den Tag, an dem ihre Fassung beginnt, und den Tag, zu dem sie gelesen wurde. Eine Gutschrift nennt die der Rechnung, die sie berichtigt. Bei einem älteren Dokument fehlt dieser Teil. Um die Zeilen zu drucken, setzen Sie das Feld `tax_rules` in Ihre Rechnungsvorlage; keine fertige Vorlage druckt sie.
 
@@ -1538,7 +1538,7 @@ Sie möchten alles zu einem Kunden: was er schuldet, seine Rechnungen und einen 
 **Schritte**
 
 1. Tippen Sie in der [Rechnungsstellung](app:/invoices) auf den Kunden.
-2. Lesen Sie, was er **Schuldet**, oder **Nichts offen**, und ein Guthaben: Zahlungen, die noch keine Rechnung genommen hat.
+2. Lesen Sie, was er **Schuldet**, oder **Nichts offen**, und ein Guthaben: Zahlungen, die noch keine Rechnung genommen hat. Was er von einer stornierten Rechnung behält, steht dort als **Geliefert, nicht berechnet**: siehe [Ware einer stornierten Rechnung](help:user.money.invoices.goods-cancelled).
 3. Lesen Sie die **Rechnungen** und den **Verlauf**: Ausstellungen, Zahlungen, geteilte Mahnungen, gemeldete Zahlungen.
 4. Tippen Sie auf **Kontoübersicht** für die offenen Posten zum heutigen Tag oder auf **Kontoauszug für einen Zeitraum** für die Bewegungen zwischen zwei Daten mit Anfangs- und Endsaldo.
 

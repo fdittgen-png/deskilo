@@ -1401,7 +1401,7 @@ Vous ouvrez une facture et voyez où elle en est, ce qui s'est passé et la seul
 - Quand la page dit que le client n'a pas d'adresse, ou qu'une adresse n'est pas complète, **Saisir l'adresse e-mail** ouvre la fiche où elle se saisit. Un client qui a un compte tient lui-même son adresse à jour.
 - Depuis le côté test, la facture vous parvient à vous, pas au client, et la page le dit avant l'envoi : voir [À quoi sert un espace de test](help:user.advanced.test-space).
 - Suspendue, aucune relance ne part tant que vous ne la levez pas.
-- Le remplacement ou l'annulation sont proposés tant que rien n'est rapproché de la facture, **Passer le reste en perte** dès qu'une partie a été payée. Une facture ne se modifie jamais.
+- Le remplacement ou l'annulation sont proposés tant que rien n'est rapproché de la facture, **Passer le reste en perte** dès qu'une partie a été payée. Une facture ne se modifie jamais. Si sa marchandise est partie, l'annulation demande où elle est : voir [La marchandise d'une facture annulée](help:user.money.invoices.goods-cancelled).
 - Un client qui dit avoir payé attend votre réponse : vérifiez votre banque, puis **Confirmer le paiement** ou **Non reçu**. Seule une personne qui peut en décider maintenant a ces boutons ; les autres lisent **Attend une seconde validation**.
 - **Règles fiscales appliquées**, replié sous les montants, nomme les règles fiscales datées selon lesquelles la facture ou l'avoir a été établi : la règle, le jour où sa version commence et le jour auquel elle a été lue. Un avoir nomme celles de la facture qu'il corrige. Un document plus ancien n'a pas cette partie. Pour imprimer ces lignes, placez le champ `tax_rules` dans votre modèle de facture ; aucun modèle prêt à l'emploi ne les imprime.
 
@@ -1538,7 +1538,7 @@ Vous voulez tout sur un client : ce qu'il doit, ses factures et un relevé à lu
 **Étapes**
 
 1. Dans [Facturation](app:/invoices), touchez le client.
-2. Lisez ce qu'il **Doit**, ou **Rien à payer**, et son avoir éventuel : les paiements qu'aucune facture n'a encore pris.
+2. Lisez ce qu'il **Doit**, ou **Rien à payer**, et son avoir éventuel : les paiements qu'aucune facture n'a encore pris. Ce qu'il garde d'une facture annulée y figure sous **Livré, non facturé** : voir [La marchandise d'une facture annulée](help:user.money.invoices.goods-cancelled).
 3. Lisez les **Factures** et l'**Historique** : émissions, paiements, relances partagées, paiements déclarés.
 4. Touchez **Relevé de compte** pour les éléments ouverts à ce jour, ou **Relevé sur une période** pour les mouvements entre deux dates avec le solde d'ouverture et de clôture.
 

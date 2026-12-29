@@ -176,6 +176,7 @@
   "user.money.invoices.linked": "Enviar una factura directamente a una empresa vinculada",
   "user.money.invoices.standalone": "Una factura de cliente sin mes",
   "user.money.invoices.goods": "Bienes en una factura",
+  "user.money.invoices.goods-cancelled": "La mercancía de una factura anulada",
   "user.money.invoices.credit-note": "Facturas rectificativas",
   "user.money.invoices.pay-back": "Devolver el importe de una rectificativa",
   "user.money.invoices.keep-credit": "Guardar el importe como crédito",

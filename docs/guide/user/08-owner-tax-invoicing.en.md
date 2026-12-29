@@ -1401,7 +1401,7 @@ You open an invoice and see where it stands, what happened and the one thing to 
 - Where the page says that the customer has no address, or that an address is not complete, **Enter the e-mail address** opens the record it is entered on. A customer with an account keeps the address themselves.
 - From the test side the invoice goes to you, not to the customer, and the page says so before you send it: see [What a test space is for](help:user.advanced.test-space).
 - On hold, no reminder goes out until you release it.
-- A replacement or a cancellation is offered while nothing is matched to the invoice, **Write off the rest** once part of it was paid. An invoice is never edited.
+- A replacement or a cancellation is offered while nothing is matched to the invoice, **Write off the rest** once part of it was paid. An invoice is never edited. If its goods have left, the cancellation asks where they are: see [Goods of a cancelled invoice](help:user.money.invoices.goods-cancelled).
 - A customer who says they paid waits for you: check your bank, then **Confirm payment** or **Not received**. Only a person who may decide it now has these buttons; everybody else reads **Waits for a second approval**.
 - **Tax rules applied**, folded under the amounts, names the dated tax rules the invoice or credit note was made under: the rule, the day its version starts and the day it was read on. A credit note names those of the invoice it corrects. An older document has no such part. To print the lines, put the `tax_rules` field in your invoice design; no ready-made design prints them.
 
@@ -1538,7 +1538,7 @@ You want everything about one customer: what they owe, their invoices and a stat
 **Steps**
 
 1. In [Invoicing](app:/invoices), tap the customer.
-2. Read what they **Owes**, or **Nothing owed**, and any credit: payments no invoice has taken yet.
+2. Read what they **Owes**, or **Nothing owed**, and any credit: payments no invoice has taken yet. What they keep of a cancelled invoice stands there as **Delivered, not invoiced**: see [Goods of a cancelled invoice](help:user.money.invoices.goods-cancelled).
 3. Read **Invoices** and the **Story**: issued, paid, reminders shared, payments declared.
 4. Tap **Statement of account** for the open items as of today, or **Statement for a period** for the movements between two dates with the opening and closing balance.
 

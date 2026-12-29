@@ -4120,11 +4120,35 @@ Una línea marcada **Vendido de las existencias** en una factura sin mes (o en u
 
 - Emitir saca los bienes. Cuando elige **Emitir la factura**, los bienes salen del lugar indicado en **Ajustes de existencias** → **Reglas de existencias** → **Lugar del que salen los bienes vendidos en factura**, en el mismo paso en que la factura recibe su número. Un artículo llevado por lotes sale del lote que la línea indica, si no, primero del de caducidad más próxima; un artículo llevado pieza a pieza sale con las piezas que la línea indica.
 - Una falta se avisa antes de emitir. **Revisar la factura** nombra la línea cuyos bienes no están disponibles. Su emisión se rechaza, y no se numera nada, salvo que el negocio permita **Las existencias pueden bajar de cero**. Aun así, un artículo llevado por lotes o pieza a pieza nunca baja de cero.
-- Marcar la factura como errónea devuelve los bienes. **Marcar como errónea** los lleva de vuelta al lugar del que salieron, con su lote y sus piezas, registrados como una devolución del cliente de esa factura. Los bienes que el cliente ya devolvió por las existencias no vuelven una segunda vez.
+- Al anular la factura se pregunta dónde están sus bienes. Lo que ha vuelto regresa al lugar del que salió, con su lote y sus piezas, registrado como una devolución del cliente de esa factura; lo que el cliente se queda figura en su página. No se pregunta por los bienes ya devueltos por las existencias. Consulte [La mercancía de una factura anulada](help:user.money.invoices.goods-cancelled).
 - Una factura mensual no lleva artículos de existencias, y sus existencias no se tocan.
 - La mercancía que va a otro país, o a un cliente sin país, se comprueba antes de emitir. En [Pedidos de clientes](help:user.money.orders) se explica qué se pregunta y quién puede responder.
 
 **Véase también:** [Una factura de cliente sin mes](help:user.money.invoices.standalone) · [Elegir una línea entre sus servicios](help:user.money.lines.service)
+
+### La mercancía de una factura anulada
+
+**Público:** Administrador/a · Propietario
+
+Anula una factura cuya mercancía ya ha salido. Usted dice dónde está, y nada de lo que el cliente se queda cae en el olvido.
+
+**Pasos**
+
+1. Abra la factura y elija **Más** → **Correcciones** → **Anular esta factura, emitida por error**.
+2. Responda a **¿Dónde está la mercancía?** en cada línea: **Ha vuelto** o **Aún con el cliente**. Si la mercancía salió con la factura, **Ha vuelto** ya está elegido. Si salió con una entrega, no hay nada elegido de antemano.
+3. Pulse **Marcar como errónea**. Solo es posible cuando cada línea tiene su respuesta. Lo que ha vuelto regresa al lugar del que salió, con su lote y sus piezas.
+4. Abra el cliente en [Facturación](app:/invoices). Lo que se queda figura en **Entregado, sin facturar**, con el día en que salió y el número de la factura anulada.
+5. Si el cliente se queda la mercancía, pulse **Facturar de nuevo**: se abre un borrador con esa mercancía y lo emite como de costumbre.
+6. Si la mercancía vuelve más tarde, pulse **Recibido de vuelta**. Elija el lugar en **Las mercancías vuelven a** y el **Día de la devolución**, describa el **Estado de la mercancía (opcional)** y pulse **Registrar**.
+
+**Conviene saber**
+
+- Facturar la mercancía de nuevo no la saca de las existencias una segunda vez. Deje el artículo, la unidad y la cantidad de estas líneas como están; de lo contrario, la factura no se puede emitir. Hasta que se emite, la mercancía sigue en la lista.
+- Si una anulación debe aprobarse, quien la aprueba lee de cuántas líneas ha vuelto la mercancía y de cuántas sigue con el cliente.
+- ¿Respondió **Ha vuelto** por error? Corrija esa devolución en **Existencias → Movimientos**: la mercancía está entonces de nuevo con el cliente y figura en la lista. **Ver la lista** le lleva hasta ella.
+- **Facturar de nuevo** requiere el derecho a emitir facturas. **Recibido de vuelta** requiere el derecho a mover existencias y la función *Devoluciones y correcciones*.
+
+**Véase también:** [Bienes en una factura](help:user.money.invoices.goods) · [Devoluciones, correcciones y recuentos](help:user.money.stock.reversals) · [La página de un cliente y su estado de cuenta](help:user.invoicing.customer)
 
 ### Facturas rectificativas
 
@@ -4660,7 +4684,7 @@ En un presupuesto y en una factura sin mes, cada línea puede elegirse de su cat
 
 Factura mercancías ahora y las entrega más tarde, de una vez o por partes, o las entrega sobre un presupuesto aceptado antes de facturarlo.
 
-Con **Entregas de mercancías** activadas (bajo el inventario), emitir una factura no saca nada del almacén: cada línea de mercancía conserva su cantidad **Por entregar**. La factura emitida y el presupuesto aceptado listan sus líneas de mercancía con lo que queda de cada una, y quien emite facturas pulsa **Entregar**, escribe lo que sale ahora en cada línea y confirma. Una línea no toma más de lo que queda; una cantidad de cero simplemente no se entrega. Las mercancías salen del almacén con la entrega, como antes las sacaba la factura, y las entregas se listan bajo las líneas. Las mercancías entregadas sobre un presupuesto cuentan cuando el presupuesto se convierte en su factura, que ya no saca nada. Anular la factura o abonar una línea solo devuelve lo entregado.
+Con **Entregas de mercancías** activadas (bajo el inventario), emitir una factura no saca nada del almacén: cada línea de mercancía conserva su cantidad **Por entregar**. La factura emitida y el presupuesto aceptado listan sus líneas de mercancía con lo que queda de cada una, y quien emite facturas pulsa **Entregar**, escribe lo que sale ahora en cada línea y confirma. Una línea no toma más de lo que queda; una cantidad de cero simplemente no se entrega. Las mercancías salen del almacén con la entrega, como antes las sacaba la factura, y las entregas se listan bajo las líneas. Las mercancías entregadas sobre un presupuesto cuentan cuando el presupuesto se convierte en su factura, que ya no saca nada. Abonar una línea solo devuelve lo entregado. Al anular la factura, usted dice para cada línea entregada si su mercancía ha vuelto: consulte [La mercancía de una factura anulada](help:user.money.invoices.goods-cancelled).
 
 Algunos clientes quieren un código propio en cada unidad que reciben. Eso se activa en el código del cliente para el artículo: en la página del artículo, en **Códigos de los clientes**, o en la ficha del cliente, en **Códigos propios**, abra el código, active **Código preferido** y después **Un código en cada unidad**. Al entregar, bajo una línea así aparecen entonces **Código de cada unidad** y cuántos hay ya, por ejemplo 2 de 3: escanee o escriba un código y pulse Intro, después el siguiente, o pegue una lista entera. Los códigos son la numeración del cliente y no se buscan entre los suyos; cada uno figura una sola vez en una entrega, y hacen falta tantos como unidades salen. Después, la línea de la lista de **Entregas** dice, por ejemplo, 3 códigos; ábralos para copiarlos juntos o elija **Imprimir etiquetas**: una etiqueta por unidad con el nombre del artículo y el código como código de barras, en los tamaños de etiqueta que ya usa, sin precio. Un código que no cabe en ningún código de barras se imprime como texto, y la ventana lo dice antes. En la demo, Atelier Lumi quiere un código en cada taza.
 
@@ -5320,7 +5344,7 @@ Abra un movimiento (**Existencias → Movimientos**) y lea **De dónde viene**: 
 
 Quiere recuperar mercancías, deshacer un movimiento o corregir una cifra errónea en la estantería, sin reescribir la historia.
 
-Abra un movimiento en **Existencias → Movimientos**. Donde la función *Devoluciones y correcciones* esté activa y su rol pueda mover existencias, la página dice cuánto de ese movimiento se puede aún revertir y ofrece: **Devolución del cliente** (para una venta), **Devolución al proveedor** (para una entrega) o **Corregir este movimiento** (para los demás). El formulario muestra lo que se movió y lo que queda antes de confirmar. Una devolución al proveedor sale del lugar donde están ahora las mercancías; las que vuelven de un cliente regresan al lugar que elija. Una corrección es un movimiento inverso, y una corrección puede corregirse a su vez.
+Abra un movimiento en **Existencias → Movimientos**. Donde la función *Devoluciones y correcciones* esté activa y su rol pueda mover existencias, la página dice cuánto de ese movimiento se puede aún revertir y ofrece: **Devolución del cliente** (para una venta), **Devolución al proveedor** (para una entrega) o **Corregir este movimiento** (para los demás). El formulario muestra lo que se movió y lo que queda antes de confirmar. Una devolución al proveedor sale del lugar donde están ahora las mercancías; las que vuelven de un cliente regresan al lugar que elija, en el día que indique, y puede anotar su estado. Una corrección es un movimiento inverso, y una corrección puede corregirse a su vez. Si corrige la devolución de la mercancía de una factura anulada, el cliente la tiene de nuevo: consulte [La mercancía de una factura anulada](help:user.money.invoices.goods-cancelled).
 
 Si los artículos salieron con una entrega de un pedido que todavía admite entregas, una devolución del cliente también pregunta **¿Qué ocurre con estos artículos?** Con **Se envían de nuevo**, la cantidad vuelve a estar abierta en el pedido; con **El asunto queda cerrado**, no. El movimiento muestra cada devolución y dice qué artículos se envían de nuevo. El mismo formulario se abre desde el pedido: consulte [Pedidos de clientes](help:user.money.orders).
 
@@ -9797,7 +9821,7 @@ Abre una factura y ve en qué punto está, lo que pasó y lo único que hay que 
 - Si la página dice que el cliente no tiene dirección, o que una dirección no está completa, **Introducir la dirección de correo** abre la ficha donde se introduce. Un cliente con cuenta mantiene él mismo su dirección.
 - Desde el lado de prueba la factura le llega a usted, no al cliente, y la página lo dice antes de enviar: véase [Para qué sirve un espacio de prueba](help:user.advanced.test-space).
 - En pausa, no sale ningún recordatorio hasta que la reanude.
-- La sustitución o la anulación se ofrecen mientras no haya nada conciliado con la factura, **Dar por perdido el resto** en cuanto se haya pagado una parte. Una factura nunca se edita.
+- La sustitución o la anulación se ofrecen mientras no haya nada conciliado con la factura, **Dar por perdido el resto** en cuanto se haya pagado una parte. Una factura nunca se edita. Si su mercancía ha salido, la anulación pregunta dónde está: consulte [La mercancía de una factura anulada](help:user.money.invoices.goods-cancelled).
 - Un cliente que dice haber pagado espera su respuesta: compruebe su banco y después **Confirmar el pago** o **No recibido**. Solo quien puede decidirlo ahora tiene estos botones; los demás leen **Espera una segunda aprobación**.
 - **Reglas fiscales aplicadas**, plegado bajo los importes, nombra las reglas fiscales fechadas con las que se hizo la factura o la nota de crédito: la regla, el día en que empieza su versión y el día para el que se leyó. Una nota de crédito nombra las de la factura que corrige. Un documento más antiguo no tiene esta parte. Para imprimir las líneas, ponga el campo `tax_rules` en su diseño de factura; ningún diseño incluido las imprime.
 
@@ -9902,7 +9926,7 @@ Quiere todo sobre un cliente: lo que debe, sus facturas y un estado de cuenta pa
 **Pasos**
 
 1. En [Facturación](app:/invoices), pulse el cliente.
-2. Lea lo que **Debe**, o **Nada pendiente**, y su saldo a favor si lo hay: pagos que ninguna factura ha tomado aún.
+2. Lea lo que **Debe**, o **Nada pendiente**, y su saldo a favor si lo hay: pagos que ninguna factura ha tomado aún. Lo que se queda de una factura anulada figura ahí como **Entregado, sin facturar**: consulte [La mercancía de una factura anulada](help:user.money.invoices.goods-cancelled).
 3. Lea las **Facturas** y el **Historial**: emisiones, pagos, recordatorios compartidos, pagos declarados.
 4. Pulse **Estado de cuenta** para las partidas abiertas a fecha de hoy, o **Extracto de un periodo** para los movimientos entre dos fechas con el saldo inicial y final.
 
