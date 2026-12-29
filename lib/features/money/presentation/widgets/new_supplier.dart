@@ -49,6 +49,9 @@ class NewSupplierFlow {
   /// when the form was left.
   Future<String?> add(BuildContext context) async => (await _ask(context, null))?.id;
 
+  /// Opens the form filled in with [start], what a business said of itself; gives the id as [add] does.
+  Future<String?> addFilled(BuildContext context, SupplierStart start) async => (await _ask(context, start))?.id;
+
   /// Opens the form with what was typed for [taken], somebody who is here in another role, and links the supplier it made to
   /// them; gives its id, or null when the form was left.
   Future<String?> goOn(BuildContext context, SupplierDialogForPerson taken) async =>

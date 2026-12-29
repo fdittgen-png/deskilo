@@ -377,7 +377,7 @@ You run the installation and want to see, in one place, what went wrong in the a
 2. **Errors** lists the error reports, the newest first, as under Error reports.
 3. **Performance** lists the forms opened in the chosen window (the last day, week or two weeks), the slowest first: how often each was opened, how long it usually took to show and how long the slow openings took.
 4. Tap a form to see where its time went: the data it loaded, the server calls, the tasks such as a PDF, and the slow frames, each with its total, its slow case and its longest, then the form's longest waits.
-5. **Businesses** shows how full the server is: how many businesses it holds of how many it takes, the size of the database, the people with an account and the largest tables. **Change the limit** sets the number and, with **Take new businesses**, closes or opens the server. It asks for your second factor.
+5. **Businesses** shows how full the server is: how many businesses it holds of how many it takes, the size of the database, the people with an account and the largest tables. **Change the limit** sets the number and, with **Take new businesses**, closes or opens the server. It asks for your second factor. Below that, **Other servers this server works with** names the servers whose businesses may connect with those here: **Add server** and **Remove server** change the list.
 
 **Good to know**
 

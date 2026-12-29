@@ -77,6 +77,12 @@ final Set<String> _exported = {
 /// quietly becomes partial, so each one is an argument somebody has to
 /// disagree with in review.
 const Map<String, String> _notExported = {
+  'business_inbox': 'the messages of businesses on other servers as they arrived, with what was answered: transport, kept to recognise a repeat. What a message did is in the records it changed',
+  'business_outbox': 'the messages that wait for businesses on other servers: transport, each signed when it is sent. What it is about is in the records it was made from',
+  'remote_business_links': 'a connection with a business on another server: it names keys kept in Vault and is authority, so a copy must not claim a connection the copy never made. The customer or supplier it belongs to is exported',
+  'remote_link_handshakes': 'the keys of a connection while both sides agree to them: random numbers and the ids of secrets in Vault, gone once both agreed',
+  'remote_link_invitations': 'an open invitation to a business on another server: whoever holds its text may use it once, so nothing of it leaves the server',
+  'trade_businesses': 'the lasting id of this one business towards businesses on other servers: a copy that carried it would answer for the original',
   'workspace_whatsapp_group_marks': 'what one person said of a WhatsApp group, for themselves: that they are in it, or that its link does not work. Those who manage the groups '
       'are told how many said so and never who; a person\'s own export carries their rows',
   'workspace_whatsapp_links_replaced': 'the codes of links that were replaced: it only keeps a page opened earlier from bringing one back, and none of them is the link of a group',

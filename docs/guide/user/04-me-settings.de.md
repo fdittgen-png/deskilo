@@ -714,6 +714,7 @@ Sie möchten noch einmal nachlesen, was Sie zu Ihren Daten akzeptiert haben.
 
 - Er zeigt das Datum und die Version, die Sie akzeptiert haben; ändert sich der Text, werden Sie erneut um Ihre Zustimmung gebeten.
 - **Datenschutzerklärung**, gleich darunter, öffnet die vollständige Erklärung online.
+- Der Text sagt auch, was ein anderer Server erhält, wenn sich ein Unternehmen mit einem dort verbindet: siehe [Mit einem Unternehmen auf einem anderen Server verbinden](help:user.money.customers.other-server).
 
 **Siehe auch:** [Wer meine Daten sehen kann](help:user.privacy.visibility)
 

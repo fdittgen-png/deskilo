@@ -444,6 +444,8 @@ void main() {
       AttentionAction.payMyDocuments: '/account-activity',
       AttentionAction.answerMessageRequests: '/me?tab=messages',
       AttentionAction.takeOutOfGroup: '/workspace-settings',
+      AttentionAction.agreeToOtherServer: '/settings/customer-links',
+      AttentionAction.checkOtherServerMessage: '/settings/customer-links',
     };
     expect(
       {...opens.keys, AttentionAction.retryRead},

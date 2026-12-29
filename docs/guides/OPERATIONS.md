@@ -403,6 +403,81 @@ Without `pg_cron` nothing runs by itself: call `einvoice_receive_tick()` once
 an hour with the service role. To change the secret, set both places again;
 between the two the hourly read is refused, and the next hour catches up.
 
+## Businesses on other servers: the messages between two servers
+
+A business on this server can connect with a supplier or a customer whose
+business lives on another DesKilo server. That needs two functions, one secret
+they share with the database, and the other server named on both sides.
+`PROJECT-REF` is the reference of your Supabase project.
+
+1. Make one long random value, and keep it out of chats and files:
+   `openssl rand -hex 32`
+2. Give it to the functions: Supabase dashboard, **Edge Functions**,
+   **Secrets**, key `BUSINESS_OUTBOX_SECRET`.
+3. Give the same value to the database, in the **SQL Editor**:
+   `select vault.create_secret('THE LONG VALUE', 'deskilo_business_outbox_secret');`
+   The two must be equal, or the function refuses the call. The value is of this
+   server alone: the operator of the other server makes their own.
+4. Deliver both functions from a checkout of the repository. If it asks for a
+   login first: `supabase login`.
+   `supabase functions deploy business-inbox --project-ref PROJECT-REF --use-api`
+   `supabase functions deploy business-outbox --project-ref PROJECT-REF --use-api`
+   `business-inbox` takes what other servers send, `business-outbox` sends.
+5. The row `push_config` must name your project's functions, as it does for
+   notifications: `dart run tool/instance.dart push --ref PROJECT-REF` sets it.
+   This server takes its own address from there:
+   `https://PROJECT-REF.supabase.co`. Give that address to the operator of the
+   other server, and ask for theirs.
+6. In the app, open **Diagnostics**, then **Businesses**. Under **Other servers
+   this server works with** choose **Add server** and enter the address of the
+   other server: `https://` and its name, nothing after it. The app asks for
+   your second factor. The other operator adds your address in the same way. As
+   long as only one side has done it, no connection comes about.
+7. A business then switches on **Orders with linked businesses** and
+   **Businesses on other servers** under **Features**. What it does from there
+   stands in the user guide, "Connect with a business on another server".
+
+The second way for step 4 is the workflow **Publish · Edge functions**, as
+described for the hourly read above.
+
+How to see that it works: the job `deskilo-business-outbox` runs every minute
+and calls `business_outbox_tick()`. It answers
+
+- `idle`: nothing is due. This is the usual answer.
+- `not_configured`: a message is due, but the Vault secret or the address of the
+  functions is missing;
+- `posted`: the function was called. A server that gave no answer (`no_answer`)
+  and a message that was not sent (`not_sent`) stand in the log of
+  `business-outbox`.
+
+The answer `idle` alone does not prove the set-up, because it comes before the
+secret is looked at. The proof is a connection between two test businesses, one
+on each server, that both show as **Connected**.
+
+The list under **Diagnostics**:
+
+- An empty list means that businesses here connect only with businesses on this
+  server. The app then offers them no other server.
+- A line above it says when this server does not know its own address: repeat
+  step 5.
+- **Remove server** ends no connection. Messages to that server wait, and what
+  it sends is not taken; it keeps trying. New connections with it are refused.
+  When you add the server again, what waits goes out within the hour.
+  A business can still end its connection on its own side.
+
+A message that gets no answer is sent again, first after a minute, then at
+growing intervals of at most about six hours. After 14 days the business reads **A message
+did not arrive**; the message is still tried. The settings `Days before a message
+that does not arrive is reported` and `Days an invitation to another server stays
+open` (7) change these times.
+
+Without `pg_cron` nothing runs by itself: with the service role, call
+`business_outbox_tick()` every minute and `remote_link_secrets_purge()` once a
+day. The second one, the job `deskilo-remote-link-secrets`, removes the secrets
+of invitations that ran out and of connections that ended a month ago. To change
+the secret, set both places again; between the two the calls are refused, and
+what waits goes out afterwards.
+
 ## What is deliberately not here
 
 **No Docker Compose.** DesKilo is a Supabase application, not a

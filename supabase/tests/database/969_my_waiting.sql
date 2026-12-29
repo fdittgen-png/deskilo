@@ -174,7 +174,7 @@ select is(pg_temp.row_of(1, 102) ? 'invoices', false, 'without the right to open
 select is(pg_temp.row_of(3, 101) ? 'invoices', false, 'for a plain member too');
 select is(pg_temp.row_of(1, 105) ? 'invoices', false, 'and where the feature is off');
 select is((select string_agg(distinct k, ',' order by k) from jsonb_array_elements(pg_temp.rows_of(1)) e, jsonb_object_keys(e) k),
-  'failed,invoices,joins,links,requests,workspace_id', 'no name and no amount leaves the server');
+  'failed,invoices,joins,links,other_servers,requests,workspace_id', 'no name and no amount leaves the server');
 
 -- ── who may ask ─────────────────────────────────────────────────────────────────────────────────────────────────────
 select is(pg_temp.run_as(1, 'select public.my_waiting_v1()::text', true), '[]', 'an assistant acting for the person reads nothing');

@@ -9,6 +9,9 @@
 #                       of the stack reconnect by themselves.
 #   copies_take         takes a copy that no other process holds, waiting for one, and names it in COPY_URL. It is
 #                       free again when the calling process ends.
+#   copies_take_two     takes two of them, the second in COPY_URL_2. One caller at a time holds a copy while it waits
+#                       for another, and whoever holds all it needs ends without waiting, so nobody waits for ever.
+#                       It needs copies_make with N of two or more.
 #   copies_drop         removes them.
 #
 # It signs in as the superuser of the disposable stack on this machine and refuses any other address.
@@ -42,17 +45,29 @@ copies_make() {
   copies_sql "alter database \"$db\" with allow_connections true" && [ "$k" -gt "$COPIES" ]
 }
 
-# shellcheck disable=SC2034 # COPY_URL is read by the script that sources this file
-copies_take() {
-  local k
+# The number of a free copy in K, held by the open file 9.
+copies_free() {
   while :; do
-    for ((k = 1; k <= COPIES; k++)); do
+    for ((K = 1; K <= COPIES; K++)); do
       # The lock belongs to the open file, so it ends with the last process that has it open.
-      exec 9> "$COPIES_LOCKS/$k"
-      if flock -n 9; then COPY_URL=${COPIES_URL%/*}/$COPIES_PREFIX$k; return; fi
+      exec 9> "$COPIES_LOCKS/$K"
+      if flock -n 9; then return; fi
     done
     sleep .05
   done
+}
+
+# shellcheck disable=SC2034 # COPY_URL is read by the script that sources this file
+copies_take() { copies_free; COPY_URL=${COPIES_URL%/*}/$COPIES_PREFIX$K; }
+
+# shellcheck disable=SC2034 # COPY_URL and COPY_URL_2 are read by the script that sources this file
+copies_take_two() {
+  exec 7> "$COPIES_LOCKS/two"
+  until flock -n 7; do sleep .05; done
+  copies_take
+  exec 8>&9  # the first copy stays held here while 9 looks for the second
+  copies_free; COPY_URL_2=${COPIES_URL%/*}/$COPIES_PREFIX$K
+  exec 7>&-
 }
 
 copies_drop() {

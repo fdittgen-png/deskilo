@@ -51,7 +51,7 @@ class BillingCustomerFlow {
       context,
       commands: commands,
       business: (id: workspaceId, country: gates.workspace?.countryCode ?? '', byCode: _byCode.ask),
-      existing: filming ? recordingBillingParty(existing) : existing,
+      from: (kept: filming ? recordingBillingParty(existing) : existing, start: null),
       // how the customer usually pays: only an order reads it
       may: (
         change: !filming,

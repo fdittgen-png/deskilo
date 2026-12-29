@@ -2638,6 +2638,7 @@ Vous voulez relire ce que vous avez accepté au sujet de vos données.
 
 - Il indique la date et la version que vous avez acceptées ; si le texte change, votre acceptation est de nouveau demandée.
 - **Politique de confidentialité**, juste en dessous, ouvre la politique complète en ligne.
+- Le texte dit aussi ce que reçoit un autre serveur quand une entreprise se connecte à une entreprise là-bas : voir [Se connecter à une entreprise sur un autre serveur](#se-connecter-à-une-entreprise-sur-un-autre-serveur).
 
 **Voir aussi:** [Qui peut voir mes données](#confidentialité--qui-peut-voir-mes-données)
 
@@ -3957,8 +3958,131 @@ Lorsqu’un client, un fournisseur ou un enseignant est une entreprise qui utili
 - Demander requiert le droit de gérer les clients facturés pour un client, les achats pour un fournisseur et les prestations pour un enseignant.
 - Un code mal saisi, utilisé, expiré ou révoqué est refusé avec les mêmes mots. Redemander après une réponse perdue ne demande qu’une fois ; après un refus, utilisez un nouveau code.
 - Chaque partie met fin au lien avec **Mettre fin au lien**. Ses données, les messages depuis la fiche et la liste de ce qui est loué s’arrêtent alors. Vos fiches et vos documents restent.
+- Si votre entreprise peut aussi se connecter à d’autres serveurs, le bouton s’appelle **Connecter l’entreprise** au lieu de **Gérer** et demande d’abord où se trouve l’autre entreprise : choisissez **Sur ce serveur**. Pour l’autre voie, voir [Se connecter à une entreprise sur un autre serveur](#se-connecter-à-une-entreprise-sur-un-autre-serveur).
 
 **Voir aussi:** [Clients facturés](#clients-facturés) · [Accès par compte d'un client facturé](#accès-par-compte-dun-client-facturé) · [Une facture d’une entreprise liée](#une-facture-dune-entreprise-liée) · [Commandes avec des entreprises liées](#commandes-avec-des-entreprises-liées)
+
+<!-- anchor: user.money.customers.other-server -->
+### Se connecter à une entreprise sur un autre serveur
+
+**Public:** Administrateur·rice · Propriétaire
+
+Un de vos fournisseurs ou clients utilise aussi DesKilo, mais sur un autre serveur. Vous connectez les deux entreprises : chacune confirme qui est l’autre et sur quel serveur elle travaille.
+
+> **Attention** C’est à l’essai. Les commandes ne passent pas encore entre les deux : cela vient avec la prochaine partie. D’ici là, envoyez-les comme aujourd’hui.
+
+**Étapes**
+
+1. Les exploitants des deux serveurs indiquent d’abord chacun le serveur de l’autre, voir [Diagnostic](#diagnostic). Avant cela, l’application ne propose pas de connexion.
+2. Activez **Commandes avec des entreprises liées**, puis **Entreprises sur d'autres serveurs**, dans les [Fonctionnalités](https://fdittgen-png.github.io/deskilo/#/features).
+3. Ouvrez le fournisseur ou le client et choisissez **Connecter l’entreprise** sous **Entreprise liée**.
+4. Sous **Sur un autre serveur**, choisissez **Créer une invitation** ou **Ouvrir une invitation**. Une entreprise la crée, l’autre l’ouvre et donne son accord ; puis la première donne le sien.
+
+**Bon à savoir**
+
+- **Qui peut le faire.** Créer et ouvrir une invitation demande le droit **Saisir les factures fournisseur** pour un fournisseur et **Gérer les clients facturés** pour un client. Seul un admin de l’entreprise peut donner son accord.
+- **Ce que voit l’autre entreprise.** Le nom, le pays et le numéro fiscal de votre entreprise, l’adresse de votre serveur, et s’il s’agit d’une entreprise réelle ou de test. Rien d’autre de votre entreprise.
+- Une entreprise réelle ne se connecte qu’à une entreprise réelle, une entreprise de test qu’à une entreprise de test.
+- Pour une entreprise sur votre propre serveur, choisissez **Sur ce serveur** et [travaillez avec une entreprise liée](#travailler-avec-une-entreprise-liée).
+
+**Voir aussi:** [Inviter une entreprise sur un autre serveur](#inviter-une-entreprise-sur-un-autre-serveur) · [Ouvrir une invitation](#ouvrir-une-invitation-dun-autre-serveur) · [Voir et donner mon accord](#voir-et-donner-mon-accord) · [Suspendre, renouveler ou terminer une connexion](#suspendre-renouveler-ou-terminer-une-connexion)
+
+<!-- anchor: user.money.customers.other-server.invite -->
+### Inviter une entreprise sur un autre serveur
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous créez une invitation et l’envoyez à l’autre entreprise par un moyen auquel vous faites confiance.
+
+**Étapes**
+
+1. Ouvrez le fournisseur ou le client, choisissez **Connecter l’entreprise**, puis **Créer une invitation**, et confirmez avec **Créer une invitation**.
+2. La page montre l’invitation sous forme de texte et de code. Utilisez **Copier** ou **Partager**, ou laissez l’autre entreprise scanner le code sur votre écran.
+3. Ne l’envoyez qu’à la personne concernée, par un moyen auquel vous faites confiance, par exemple au numéro ou à l’adresse que vous avez déjà utilisés avec elle.
+4. Quand l’autre entreprise a donné son accord, la fiche du fournisseur ou du client affiche **En attente de votre accord**, et l’application vous le rappelle : **Donner votre accord à la connexion avec une entreprise sur un autre serveur**. Continuez avec [Voir et donner mon accord](#voir-et-donner-mon-accord).
+
+**Bon à savoir**
+
+- L’invitation n’est montrée que cette fois-là. Elle sert une fois, pendant sept jours, sauf si l’exploitant a fixé une autre durée. Si vous ne l’avez plus, choisissez **En créer une autre** : l’ancienne ne fonctionne alors plus.
+- Quiconque a l’invitation peut lire le nom, le pays et le numéro fiscal de votre entreprise et l’adresse de votre serveur, et peut répondre à la place de l’entreprise concernée. C’est pourquoi vous comparez les données avant de donner votre accord.
+- Si elle est arrivée chez la mauvaise personne, choisissez **Retirer l’invitation**. Dès lors, elle n’ouvre plus rien.
+
+**Voir aussi:** [Se connecter à une entreprise sur un autre serveur](#se-connecter-à-une-entreprise-sur-un-autre-serveur)
+
+<!-- anchor: user.money.customers.other-server.open -->
+### Ouvrir une invitation d’un autre serveur
+
+**Public:** Administrateur·rice · Propriétaire
+
+Une autre entreprise vous a envoyé une invitation. Vous regardez qui elle est et donnez votre accord.
+
+**Étapes**
+
+1. Ouvrez le fournisseur ou le client concerné, choisissez **Connecter l’entreprise**, puis **Ouvrir une invitation**. Si vous n’avez pas encore de fiche, ouvrez **Espace**, puis **Entreprises liées**, et choisissez-y **Ouvrir une invitation**.
+2. Collez le texte sous **Invitation**, ou utilisez **Scanner le code** si votre appareil a une caméra pour cela.
+3. Choisissez **Voir l’entreprise**. Vous voyez les données sous **Reçu de** et le nom de l’autre serveur.
+4. Si la page demande quel fournisseur ou client c’est, choisissez-en un ou créez-en un ; un nouveau est rempli avec ces données.
+5. Comparez les données comme décrit sous [Voir et donner mon accord](#voir-et-donner-mon-accord). Ensuite un admin choisit **Donner mon accord**, et la fiche affiche **En attente de l’autre entreprise**.
+
+**Bon à savoir**
+
+- **Voir l’entreprise** indique au serveur d’où vient l’invitation seulement l’adresse et le numéro technique de votre serveur, et si la vôtre est une entreprise de test. Le nom, le pays et le numéro fiscal de votre entreprise n’y partent que lorsqu’un admin choisit **Donner mon accord**.
+- Si l’autre entreprise veut être votre fournisseur, ouvrez l’invitation chez un fournisseur ; si elle veut être votre client, chez un client. La page le dit quand ce n’est pas le bon.
+- Une invitation déjà utilisée, retirée, périmée ou incomplète ne peut pas être ouverte. Demandez-en une nouvelle.
+
+**Voir aussi:** [Se connecter à une entreprise sur un autre serveur](#se-connecter-à-une-entreprise-sur-un-autre-serveur)
+
+<!-- anchor: user.money.customers.other-server.agree -->
+### Voir et donner mon accord
+
+**Public:** Administrateur·rice · Propriétaire
+
+Avant de donner votre accord, vous vous assurez que l’entreprise derrière l’invitation est bien celle que vous connaissez.
+
+**Étapes**
+
+1. Ouvrez le fournisseur ou le client et choisissez **Voir et donner mon accord**. Si vous avez ouvert une invitation, les mêmes données figurent sur cette page-là.
+2. Lisez ce qui figure sous **Reçu de** : le nom, le pays, le **Numéro fiscal**, le serveur et s’il s’agit d’une **Entreprise réelle**.
+3. Demandez à l’entreprise si tout cela est juste, par un contact que vous connaissez déjà, par exemple au téléphone. N’utilisez pas un numéro ou une adresse arrivés avec l’invitation.
+4. Si tout est juste, un admin choisit **Donner mon accord**. La fiche affiche **Connectée** dès que l’autre serveur a répondu.
+
+**Bon à savoir**
+
+- **Reçu de** nomme le serveur qui a envoyé les données. Personne n’a vérifié si le nom et le numéro fiscal sont exacts : votre appel sert à cela.
+- Si l’autre entreprise donne entre-temps d’autres informations, rien n’est convenu. La page montre les nouvelles données et nomme ce qui est **Différent maintenant**. Comparez à nouveau.
+- Si quelque chose ne va pas, ne donnez pas votre accord. Choisissez **Terminer la connexion** sur la fiche et prévenez l’entreprise que vous connaissez.
+
+**Voir aussi:** [Inviter une entreprise sur un autre serveur](#inviter-une-entreprise-sur-un-autre-serveur) · [Suspendre, renouveler ou terminer une connexion](#suspendre-renouveler-ou-terminer-une-connexion)
+
+<!-- anchor: user.money.customers.other-server.state -->
+### Suspendre, renouveler ou terminer une connexion
+
+**Public:** Administrateur·rice · Propriétaire
+
+La fiche du fournisseur ou du client montre où en est la connexion avec l’autre serveur, et vous décidez de la suite.
+
+| Ce qui s’affiche | Ce que cela veut dire |
+|---|---|
+| **En attente de votre accord** | L’autre entreprise a donné son accord. Un admin de votre entreprise regarde et donne le sien. |
+| **En attente de l’autre entreprise** | Vous avez donné votre accord ; la réponse de l’autre côté manque encore. |
+| **Connectée** | Les deux ont donné leur accord. |
+| **Suspendue par vous**, **Suspendue par l’autre entreprise** | La connexion reste, mais rien n’est échangé tant que le côté qui l’a suspendue ne la reprend pas. |
+| **Terminée** | La connexion est finie. Une nouvelle demande une nouvelle invitation. |
+
+**Étapes**
+
+1. Pour une pause, choisissez **Suspendre**. **Reprendre** remet la connexion en marche.
+2. Pour de nouvelles clés, choisissez **Renouveler les clés** et envoyez la nouvelle invitation comme la première. L’autre entreprise l’ouvre, et les deux donnent à nouveau leur accord. D’ici là, les anciennes clés restent valables.
+3. Pour arrêter tout à fait, choisissez **Terminer la connexion** et confirmez. L’autre entreprise en est informée. Votre fournisseur ou client et tous les documents restent.
+
+**Bon à savoir**
+
+- **Quand il faut de nouvelles clés.** Un téléphone ou une boîte mail contenant l’invitation est tombé entre de mauvaises mains, ou l’autre entreprise a changé de serveur. En cas de soupçon, choisissez d’abord **Suspendre**, puis **Renouveler les clés**, et **Reprendre** quand les deux ont donné leur accord.
+- **Un autre serveur.** La page indique alors **Cette entreprise a maintenant un autre serveur.** et montre l’ancienne adresse et la nouvelle. Interrogez l’entreprise sur la nouvelle adresse par un contact que vous connaissez avant de donner votre accord.
+- **Un message n’est pas arrivé.** Si l’autre serveur se tait longtemps, le message est renvoyé tout seul : demandez à l’entreprise si son serveur fonctionne. Si l’autre serveur n’a pas accepté le message, demandez à l’entreprise de voir cela avec son exploitant ; de nouvelles clés aident souvent.
+- **Suspendre** et **Terminer la connexion** restent possibles après l’arrêt de **Entreprises sur d'autres serveurs**.
+
+**Voir aussi:** [Se connecter à une entreprise sur un autre serveur](#se-connecter-à-une-entreprise-sur-un-autre-serveur)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Envoyer une facture directement à une entreprise liée
@@ -10987,7 +11111,7 @@ Vous gérez l'installation et voulez voir, au même endroit, ce qui s'est mal pa
 2. **Erreurs** liste les rapports d'erreur, les plus récents d'abord, comme sous Rapports d'erreur.
 3. **Temps de chargement** liste les formulaires ouverts dans la période choisie (le dernier jour, la dernière semaine ou les deux dernières), les plus lents d'abord : combien de fois chacun a été ouvert, le temps habituel d'affichage et celui des ouvertures lentes.
 4. Touchez un formulaire pour voir où son temps est passé : les données chargées, les appels au serveur, les tâches comme un PDF et les images lentes, chacun avec son total, son cas lent et son plus long, puis les attentes les plus longues du formulaire.
-5. **Entreprises** montre à quel point le serveur est rempli : combien d'entreprises il héberge et combien il en accepte, la taille de la base de données, les personnes ayant un compte et les tables les plus grandes. **Modifier la limite** fixe le nombre et, avec **Accepter de nouvelles entreprises**, ferme ou ouvre le serveur. Votre second facteur est demandé.
+5. **Entreprises** montre à quel point le serveur est rempli : combien d'entreprises il héberge et combien il en accepte, la taille de la base de données, les personnes ayant un compte et les tables les plus grandes. **Modifier la limite** fixe le nombre et, avec **Accepter de nouvelles entreprises**, ferme ou ouvre le serveur. Votre second facteur est demandé. En dessous, **Autres serveurs avec lesquels ce serveur travaille** nomme les serveurs dont les entreprises peuvent se connecter à celles d’ici : **Ajouter un serveur** et **Retirer le serveur** changent la liste.
 
 **Bon à savoir**
 

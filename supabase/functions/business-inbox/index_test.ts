@@ -1,0 +1,78 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// business-inbox carries a message into the database unchanged and the answer back; it reads no more than its limit and calls
+// nothing a success that the database did not. Signatures and repeats are proved in the database (pgTAP 1489).
+import { assertEquals } from "jsr:@std/assert@1";
+import { handle, MAX_BODY_BYTES, serve, STATUS } from "./index.ts";
+
+type Result = { data: unknown; error: { message: string } | null };
+
+/** The database that answers [result] and remembers what it was asked. */
+function database(result: Result) {
+  const calls: { name: string; args: Record<string, unknown> }[] = [];
+  // deno-lint-ignore no-explicit-any
+  const admin = { rpc: (name: string, args: any) => (calls.push({ name, args }), Promise.resolve(result)) } as any;
+  return { admin: () => admin, calls };
+}
+
+/** What the function answers to [body]. */
+async function post(db: ReturnType<typeof database>, body: BodyInit | null, headers: Record<string, string> = {}, method = "POST") {
+  const res = await handle(new Request("http://x/functions/v1/business-inbox", { method, body, headers }), db);
+  return { status: res.status, body: await res.json() };
+}
+
+Deno.test("the raw bytes, the envelope and the own path reach the database, and nothing else", async () => {
+  const db = database({ data: { outcome: "applied", answer: { side: "buyer" } }, error: null });
+  const raw = '{"b": 1,  "a": "é"}';
+  const res = await post(db, raw, { "x-deskilo-key": "claim:1", authorization: "Bearer someone", cookie: "c=1" });
+  assertEquals(res, { status: 200, body: { outcome: "applied", answer: { side: "buyer" } } });
+  assertEquals(db.calls[0].name, "business_inbox_accept");
+  assertEquals(db.calls[0].args.p_path, "/business-inbox");
+  assertEquals(db.calls[0].args.p_headers, { "x-deskilo-key": "claim:1" });
+  const sent = Uint8Array.from(atob(db.calls[0].args.p_body_b64 as string), (c) => c.charCodeAt(0));
+  assertEquals(sent, new TextEncoder().encode(raw));
+});
+
+Deno.test("each outcome has its status, and a refusal says nothing more than its word", async () => {
+  for (const [outcome, status] of Object.entries(STATUS)) {
+    const res = await post(database({ data: { outcome, answer: { secret: 1 } }, error: null }), "{}");
+    assertEquals(res.status, status);
+    assertEquals("answer" in res.body, status === 200);
+  }
+});
+
+Deno.test("an unknown outcome and a database that fails are a 500", async () => {
+  assertEquals((await post(database({ data: { outcome: "maybe" }, error: null }), "{}")).status, 500);
+  const failed = await post(database({ data: null, error: { message: "secret words" } }), "{}");
+  assertEquals(failed, { status: 500, body: { outcome: "unavailable" } });
+});
+
+Deno.test("a body past the limit is given up while it arrives, whatever it declared", async () => {
+  const db = database({ data: { outcome: "applied" }, error: null });
+  let parts = 0;
+  const endless = new ReadableStream<Uint8Array>({
+    pull(controller) {
+      parts++;
+      controller.enqueue(new Uint8Array(65536));
+    },
+  });
+  assertEquals((await post(db, endless)).status, 413);
+  assertEquals(parts < 10, true);
+  assertEquals((await post(db, "x".repeat(MAX_BODY_BYTES + 1))).status, 413);
+  assertEquals((await post(db, "")).status, 400);
+  assertEquals((await post(db, null, {}, "GET")).status, 405);
+  assertEquals(db.calls.length, 0);
+});
+
+Deno.test("a thrown error answers the envelope and none of its words", async () => {
+  const saved = console.error;
+  console.error = () => {};
+  try {
+    const answer = await serve({ admin: () => { throw new Error("service role key sb_secret_xyz"); } })(
+      new Request("https://x.test/functions/v1/business-inbox", { method: "POST", body: "{}", headers: { "x-request-id": "r-1" } }),
+    );
+    assertEquals([answer.status, await answer.json()], [500, { error: "internal_error", request_id: "r-1" }]);
+  } finally {
+    console.error = saved;
+  }
+});
