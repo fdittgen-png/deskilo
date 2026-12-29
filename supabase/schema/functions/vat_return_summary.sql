@@ -39,7 +39,8 @@ AS $function$
   ), l as (
     select a.direction, a.correction, a.corrects, a.percent, a.category,
            sum(a.gross_cents)::bigint as gross, sum(a.net_cents)::bigint as net,
-           count(distinct a.invoice_id)::int as n
+           count(distinct a.invoice_id)::int as n,
+           coalesce(sum(a.gross_cents) filter (where a.direction = 'output' and a.invoice_id is null), 0)::bigint as till
       from a group by a.direction, a.correction, a.corrects, a.percent, a.category
   ), cg as (
     select ac.direction, ac.correction, ac.corrects, ac.percent, ac.category,
@@ -83,6 +84,7 @@ AS $function$
                      || case when j.direction = 'input'
                           then jsonb_build_object('direction', 'input')
                           else '{}'::jsonb end
+                     || case when j.till <> 0 then jsonb_build_object('till_gross_cents', j.till) else '{}'::jsonb end
                      || coalesce((
                           select jsonb_build_object('opted_net_cents', o.opted)
                             from op o

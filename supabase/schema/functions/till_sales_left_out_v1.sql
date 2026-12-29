@@ -8,7 +8,6 @@ CREATE OR REPLACE FUNCTION public.till_sales_left_out_v1(p_workspace_id uuid, p_
 AS $function$
 #variable_conflict use_column
 declare
-  v_tz text;
   v_unassigned boolean;
 begin
   -- one of the two rights is enough; without the one, the refusal is about the other
@@ -21,20 +20,13 @@ begin
   if p_issuer_site_id is not null and not exists (select 1 from public.sites s where s.id = p_issuer_site_id and s.workspace_id = p_workspace_id) then
     raise exception 'unknown issuer' using errcode = 'DKA03', detail = 'issuer_unknown';
   end if;
-  select coalesce(nullif(w.timezone, ''), 'UTC') into v_tz from public.workspaces w where w.id = p_workspace_id;
   v_unassigned := p_issuer_site_id is not null and public.period_check_takes_unassigned(p_workspace_id, p_issuer_site_id);
   return query
     select r.currency,
            count(*) filter (where r.kind = 'sale'), coalesce(sum(r.total_minor) filter (where r.kind = 'sale'), 0)::bigint,
            count(*) filter (where r.kind = 'correction'), coalesce(sum(r.total_minor) filter (where r.kind = 'correction'), 0)::bigint
-      from public.counter_receipts r
-      left join public.counter_receipts o on o.workspace_id = r.workspace_id and o.id = r.corrects_receipt_id
-      left join public.counter_till_sessions s on s.workspace_id = r.workspace_id and s.id = coalesce(r.till_session_id, o.till_session_id)
-      left join public.counter_tills t on t.workspace_id = r.workspace_id and t.id = s.till_id
-     where r.workspace_id = p_workspace_id and r.state = 'finalized' and r.kind in ('sale', 'correction')
-       and r.finalized_at >= p_from::timestamp at time zone v_tz
-       and r.finalized_at < (p_to + 1)::timestamp at time zone v_tz
-       and (p_issuer_site_id is null or t.site_id = p_issuer_site_id or (t.site_id is null and v_unassigned))
+      from public.till_return_receipts(p_workspace_id, p_from, p_to) r
+     where r.left_out and (p_issuer_site_id is null or r.site_id = p_issuer_site_id or (r.site_id is null and v_unassigned))
      group by r.currency
      order by r.currency;
 end;
