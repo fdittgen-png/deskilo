@@ -9,7 +9,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import re
 import stat
 
 from lib.business_copy import COLUMNS, CannotLook, as_data, fingerprint, lists, literal, parts_of, plain, quoted, value

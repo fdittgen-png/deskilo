@@ -5,7 +5,7 @@
 # business, a person of this server. Then the business comes in, whole and at rest, a second run changes nothing, and what is written
 # there goes on to where it came from: a record of the first server is found by its reference, and only by somebody who may see it.
 #
-# The two databases are copies nobody else uses meanwhile; the second is left with the business that came in.
+# The two databases are copies nobody else uses meanwhile; what is put there is taken away at the end.
 set -euo pipefail
 usage='usage: business_move_in_check.sh DATABASE_URL OTHER_DATABASE_URL'
 a=${1:?$usage}
@@ -13,36 +13,24 @@ b=${2:?$usage}
 [[ "$a" != "$b" ]] || { echo "::error::a move needs two databases" >&2; exit 1; }
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 scratch=$(mktemp -d)
-trap 'rm -rf "$scratch"' EXIT
 owner=00000000-0000-4000-8000-00000000d0e1
 elsewhere=00000000-0000-4000-8000-00000000d0e2
 anna=00000000-0000-4000-8000-00000000d0f1
 stranger=00000000-0000-4000-8000-00000000d0e3
 place=00000000-0000-4000-8000-00000000d0f2
+# shellcheck source=scripts/lib/business_move_shared.sh
+check='business move in' && . scripts/lib/business_move_shared.sh
+cleanup() {
+  local original_status=$?
+  { take_away "$a" && take_away "$b"; } || { echo "::error::the databases were not left as they were" >&2; original_status=1; }
+  rm -rf "$scratch"
+  exit "$original_status"
+}
+trap cleanup EXIT
 
-# sql DATABASE TEXT: what the text answers.
-sql() { psql "$1" -X -qAt -v ON_ERROR_STOP=1 <<< "$2"; }
-fail() { echo "::error::business move in: $*" >&2; exit 1; }
-# move DATABASE ARGUMENT...: runs the script there; its words in said, its exit in code.
-move() {
-  local db=$1
-  shift
-  code=0
-  said=$(BUSINESS_MOVE_DATABASE_URL="$db" python3 -B scripts/business_move.py "$@" 2>&1) || code=$?
-}
-# ends LABEL CODE [WORDS]: the last run ended so and said these words.
-ends() {
-  [[ "$code" == "$2" && "$said" == *"${3:-}"* ]] || fail "$1: expected exit $2 with '${3:-}', got exit $code: $said"
-  echo "$1: as expected"
-}
-# sign_up DATABASE ID NAME: a confirmed sign-in.
-sign_up() {
-  sql "$1" "insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
-values ('$2', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', '$3@deskilo.test', '', now(), now(), now());
-insert into public.profiles (id) values ('$2') on conflict do nothing;" > /dev/null
-}
-
-[[ "$(sql "$a" "select count(*) from public.workspaces where name = 'Restore A';")" == 1 ]] || psql "$a" -X -q -v ON_ERROR_STOP=1 < supabase/restore/seed.sql > /dev/null
+take_away "$a"
+take_away "$b"
+psql "$a" -X -q -v ON_ERROR_STOP=1 < supabase/restore/seed.sql > /dev/null
 business=$(sql "$a" "select id from public.workspaces where name = 'Restore A';")
 # What the seed has no reason to know: a member with a sign-in and a favourite, and an invoice signed as the app does it.
 sign_up "$a" "$anna" move-anna
@@ -131,6 +119,12 @@ refused 'the same id written with an escape' 1 'setting_values.value' "put('sett
 refused 'another business in capitals in a text' 1 'levels.name' "put('levels', 'name', 'of ' + '$elsewhere'.upper())"
 refused 'an id in capitals where an id stands' 2 'levels.created_by_user' "put('levels', 'created_by_user', '$stranger'.upper())"
 refused 'an id without hyphens in a row that waits' 2 'workspace_favorites.user_id' "swap('workspace_favorites', '$anna', '$stranger'.replace('-', ''))"
+# An id that another record of this server has.
+sql "$b" "insert into public.levels (id, workspace_id, name) values ('$(sql "$a" "select id from public.levels where workspace_id = '$business' limit 1;")', '$elsewhere', 'Upstairs');"
+before=$(sql "$b" "$rest")
+refused 'an id that is taken there' 1 'levels (id): 1' ''
+sql "$b" "delete from public.levels where workspace_id = '$elsewhere';"
+before=$(sql "$b" "$rest")
 # A connection that breaks while the rows go in.
 mkdir "$scratch/bin"
 printf '#!/bin/sh\nsed -u "/^copy public..seats/q" | "%s" "$@"\n' "$(command -v psql)" > "$scratch/bin/psql"
@@ -169,28 +163,13 @@ ends 'the business is taken away' 0 'taken away'
 move "$b" in "$scratch/copy" --owner "$owner"
 ends 'the business comes in again' 0 'arrived'
 
-# On to a third server: the first one, emptied of the business and of its people. A record made on the first is found by the
-# reference of the first, a record made on the second by that of the second, and only by somebody who may see it.
+# On to a third server: the first one, emptied of the business and of its people. A record made on the first is found by its
+# reference, with a line for each move, and only by somebody who may see it.
 level=$(sql "$a" "select id from public.levels where workspace_id = '$business' limit 1;")
 first=$(sql "$b" "select from_server from public.business_moves where workspace_id = '$business';")
 move "$b" out "$business" "$scratch/onward"
 ends 'the business is copied from the second server' 0
-sql "$a" "begin;
-set local session_replication_role = replica;
-do \$\$
-declare t record; people uuid[] := array(select user_id from public.members where workspace_id = '$business' and user_id is not null);
-begin
-  for t in select c.relname as name, a.attname as col from pg_class c join pg_attribute a on a.attrelid = c.oid
-            where c.relnamespace = 'public'::regnamespace and c.relkind = 'r' and a.attname in ('workspace_id', 'member_id') and not a.attisdropped
-            order by a.attname = 'workspace_id' loop
-    if t.col = 'workspace_id' then execute format('delete from public.%I where workspace_id = \$1', t.name) using '$business'::uuid;
-    else execute format('delete from public.%I where member_id in (select id from public.members where workspace_id = \$1)', t.name) using '$business'::uuid; end if;
-  end loop;
-  delete from public.workspaces where id = '$business';
-  delete from public.profiles where id = any(people);
-  delete from auth.users where id = any(people);
-end \$\$;
-commit;" > /dev/null
+take_away "$a"
 third=00000000-0000-4000-8000-00000000d0e4
 sign_up "$a" "$third" move-third
 sign_up "$a" "$stranger" move-stranger
@@ -204,7 +183,8 @@ do \$\$ begin perform set_config('request.jwt.claims', '{\"sub\": \"$1\", \"role
 select public.record_by_origin('$2', 'levels', '$level') ->> 'found';
 rollback;"
 }
-[[ "$(sql "$a" "select count(*) from public.business_moves where workspace_id = '$business';")" == 2 ]] || fail 'the first origin is lost'
+# The two databases are copies of one and have one number as a server; 1504_a_business_arrives.sql tells two servers apart.
+[[ "$(sql "$a" "select count(distinct o.move_id) from public.business_moves m join public.record_origins o on o.move_id = m.id where o.record_id = '$level';")" == 2 ]] || fail 'the first origin is lost'
 [[ "$(found "$third" "$first")" == true ]] || fail 'a record of the first server is not found on the third'
 [[ "$(found "$stranger" "$first")" == false ]] || fail 'somebody is told about a record that is not theirs'
 echo "business move in: one business came in, was taken away, came in again and went on to a third server"

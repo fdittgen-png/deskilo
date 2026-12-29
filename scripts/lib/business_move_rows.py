@@ -9,7 +9,6 @@ by chance: what is made anew follows from the id of the move.
 from collections import Counter
 import hashlib
 import json
-import re
 import uuid
 
 from lib.business_copy import LINE, NULL, CannotLook, Refused, field, in_a_copy, value

@@ -140,6 +140,11 @@ revoke all on public.moved_people_places from public, anon, authenticated;
 select public.ensure_table_guards('public.moved_rows_waiting', array['workspaceSettings']);
 revoke all on public.moved_rows_waiting from public, anon, authenticated;
 
+-- What joining two records of a member does with these lines: nothing. A move writes them for a joined record as for any other.
+insert into public.member_column_decisions (table_name, column_name, decision, new_row_when, reason) values
+('moved_people', 'member_id', 'stays', null, 'says which record the old sign-in had when the business came; who takes it up follows a joining from there'),
+('record_origins', 'record_id', 'stays', null, 'says under which id the record came, and the record that was joined keeps its own');
+
 -- Finds the record that had the id [p_id] in [p_table] on the server [p_server], however many moves ago.
 create function public.record_by_origin(p_server uuid, p_table text, p_id uuid)
 returns jsonb language sql stable security invoker set search_path = public as $fn$
