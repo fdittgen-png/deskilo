@@ -48,7 +48,8 @@ begin
         update public.purchase_order_lines l set quantity = (x.sale ->> 'quantity')::numeric, unit_price_cents = (x.sale ->> 'unit_price_cents')::bigint
          where l.id = v_line and (l.quantity, l.unit_price_cents) is distinct from ((x.sale ->> 'quantity')::numeric, (x.sale ->> 'unit_price_cents')::bigint);
       else
-        select f.item_id, y.id as variant_id, u.known, left(public.interworkspace_line_text(x.sale, u.known), 500) as said, case when u.known then coalesce(x.sale #>> '{unit,code}', '') else '' end as unit,
+        select f.item_id, y.id as variant_id, u.known, -- a variant that is none of the buyer's stands in the text, for a person to choose
+               left(public.interworkspace_line_text(case when y.id is null then public.interworkspace_variant_text(x.sale) else x.sale end, u.known), 500) as said, case when u.known then coalesce(x.sale #>> '{unit,code}', '') else '' end as unit,
                r.id as rate_id, r.percent into k
           from (select 1) one
           left join lateral public.interworkspace_line_item(p_order.buyer_workspace_id, v_supplier, p_order.items, x.sale) f on true

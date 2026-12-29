@@ -11,6 +11,7 @@
 --   * The terms of an order carry the code of the variant, or the code of the item marked as such (code_of_item), and the
 --     variant in words. A code of the item never names a variant at the seller, whatever it stands for there: a person chooses.
 --   * The seller's draft has the variant its own code names; without one the words stand in the text of the line.
+--   * What the seller says names the variant in words too. Another variant in a change is taken over by either side, by its code.
 --   * The put-away takes the variant of the line where none is named. What arrived instead is kept with the receipt.
 --
 -- Refusals: DKG11 variant_unknown at lines[N].variant_id, in the words the put-away has for it.
@@ -239,6 +240,9 @@ $b$);
 $a$,
     $b$k.percent, k.rate_id, k.variant_id)
 $b$);
+  v_def := pg_temp.anchor_replace(v_def, $a$left(public.interworkspace_line_text(x.sale, u.known), 500) as said$a$,
+    $b$-- a variant that is none of the buyer's stands in the text, for a person to choose
+               left(public.interworkspace_line_text(case when y.id is null then public.interworkspace_variant_text(x.sale) else x.sale end, u.known), 500) as said$b$);
   v_def := pg_temp.anchor_replace(v_def, $a$set service_id = k.item_id, description$a$,
     $b$set service_id = k.item_id, variant_id = k.variant_id, description$b$);
   if v_def is null then raise exception 'interworkspace_into_purchase_order is not as expected' using errcode = 'DKQ05'; end if;
@@ -252,7 +256,41 @@ begin
   v_def := pg_temp.anchor_replace(v_def, $a$jsonb_build_object('service_id', f.item_id,$a$,
     $b$jsonb_build_object('service_id', f.item_id,
         'variant_id', (select x.id from public.item_variants x where x.id = f.variant_id and x.item_id = f.item_id and x.active),$b$);
+  v_def := pg_temp.anchor_replace(v_def, $a$public.interworkspace_line_text(l.e, k.known)$a$,
+    $b$public.interworkspace_line_text(case when exists (select 1 from public.item_variants x
+            where x.id = f.variant_id and x.item_id = f.item_id and x.active) then l.e else public.interworkspace_variant_text(l.e) end, k.known)$b$);
   if v_def is null then raise exception 'interworkspace_make_purchase_order_core is not as expected' using errcode = 'DKQ05'; end if;
+  execute v_def;
+end $do$;
+
+-- what the seller says of a line names its variant in words, so whoever is asked about a change reads which one
+do $do$
+declare
+  v_def text := pg_get_functiondef('public.interworkspace_sales_terms(uuid,text,jsonb,jsonb,date,date,date)'::regprocedure);
+begin
+  v_def := pg_temp.anchor_replace(v_def, $a$      'article_code', public.interworkspace_seller_code($a$,
+    $b$      'variant', public.stock_variant_label((v_in ->> 'variant_id')::uuid),
+      'article_code', public.interworkspace_seller_code($b$);
+  if v_def is null then raise exception 'interworkspace_sales_terms is not as expected' using errcode = 'DKQ05'; end if;
+  execute v_def;
+end $do$;
+
+-- a line of the buyer whose code names another variant of the item than the seller's line has: the draft takes that one. Its
+-- price is the one the buyer names, else the seller says it, as for a new line.
+do $do$
+declare
+  v_def text := pg_get_functiondef('public.interworkspace_into_sales_draft(public.interworkspace_orders,uuid,jsonb,uuid)'::regprocedure);
+begin
+  v_def := pg_temp.anchor_replace(v_def, $a$      when public.interworkspace_same_text(x.sale, w.e) and ($a$,
+    $b$      when not another.variant and public.interworkspace_same_text(x.sale, w.e) and ($b$);
+  v_def := pg_temp.anchor_replace(v_def, $a$'service_id', 'vat_rate_id')) end order by w.i)$a$,
+    $b$'service_id', 'vat_rate_id') and not (another.variant and o.key = 'variant_id')) end order by w.i)$b$);
+  v_def := pg_temp.anchor_replace(v_def, $a$own(e) on own.e ->> 'line_id' = x.sale ->> 'id';$a$,
+    $b$own(e) on own.e ->> 'line_id' = x.sale ->> 'id'
+   cross join lateral (select not w.e ? 'code_of_item' and exists (
+        select 1 from public.interworkspace_seller_item(v_sale.workspace_id, v_sale.subject_member_id, w.e ->> 'article_code') f
+         where f.item_id::text = own.e ->> 'item_id' and f.variant_id::text is distinct from own.e ->> 'variant_id' and f.variant_id is not null) as variant) another;$b$);
+  if v_def is null then raise exception 'interworkspace_into_sales_draft is not as expected' using errcode = 'DKQ05'; end if;
   execute v_def;
 end $do$;
 
