@@ -680,4 +680,4 @@ comment on function public.business_move_start(text, uuid, text) is 'Tool, new s
 comment on function public.business_move_hand_back(text, uuid) is 'Tool, new server: closes the place for good.';
 comment on function public.business_move_hand_back_code(text, uuid) is 'Tool, new server: the code of a finished hand-back.';
 
-select public.set_deskilo_schema_version(1503);
+select public.set_deskilo_schema_version(1504);
