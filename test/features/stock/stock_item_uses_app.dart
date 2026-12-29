@@ -4,6 +4,7 @@
 import 'package:deskilo/features/stock/application/stock_item_save.dart';
 import 'package:deskilo/features/stock/data/stock_refusals.dart';
 import 'package:deskilo/features/stock/domain/item_composition.dart';
+import 'package:deskilo/features/stock/application/stock_reads.dart';
 import 'package:deskilo/features/stock/domain/item_groups.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_reorder.dart';
@@ -159,7 +160,7 @@ Future<void> usesOpen(WidgetTester tester, UsesShop shop, {Size size = const Siz
   await Future.wait([variants.read(), compositions.read()]);
   final group = shop.drinks?.isEmpty ?? false
       ? null
-      : StockItemGroupSetup(groups: StockFormRead(() => shop.groups('ws-1')), effective: stored == null ? null : StockFormRead(() async => [await shop.effective('ws-1', 'i-1')]), costs: stored == null || !mayPrices ? null : StockFormRead(() => shop.mappings('ws-1')), mayPrices: mayPrices);
+      : StockItemGroupSetup(move: stored == null ? null : (to) => StockReads(shop, groups: shop).groupMove('ws-1', 'i-1', to), groups: StockFormRead(() => shop.groups('ws-1')), effective: stored == null ? null : StockFormRead(() async => [await shop.effective('ws-1', 'i-1')]), costs: stored == null || !mayPrices ? null : StockFormRead(() => shop.mappings('ws-1')), mayPrices: mayPrices);
   await group?.read();
   final points = reorder == null ? null : StockFormRead<StockReorderPoint>(() => reorder.points('ws-1'));
   await points?.read();

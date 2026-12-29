@@ -10,6 +10,7 @@ import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import 'item_group_text.dart';
 import 'stock_item_group_draft.dart';
+import 'stock_item_group_move.dart';
 import 'stock_item_uses_draft.dart';
 
 /// Chooses the group of the item; its values go into the fields that hold none of their own.
@@ -58,6 +59,7 @@ class StockItemGroupField extends StatelessWidget {
                 },
         ),
         if (refused != null) Text(refused, key: const ValueKey('stock-item-form-group-refused'), style: TextStyle(color: theme.colorScheme.error)),
+        if (group.setup.move case final ask? when group.groupId != group.storedGroup) StockItemGroupMove(groupId: group.groupId, ask: ask),
         if (others.isNotEmpty) Text(l10n.stockItemGroupOnly(others.join(' · ')), key: const ValueKey('stock-item-form-group-only'), style: theme.textTheme.bodySmall),
       ],
     );

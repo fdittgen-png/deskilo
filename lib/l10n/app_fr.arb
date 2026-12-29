@@ -17240,6 +17240,7 @@
   "@itemGroupHomeZone": {
     "description": "#4361 G12 proposals: the home zone a group proposes to an item"
   },
+  "itemGroupItemUnnamed": "Un article",
   "itemGroupKeyColour": "Couleur de la touche (#rrggbb)",
   "@itemGroupKeyColour": {
     "description": "#4366 item groups: the till parameters"
@@ -17279,12 +17280,15 @@
     "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupPurchaseVat)"
   },
   "itemGroupReasonDepth": "Un sous-groupe ne peut pas avoir de sous-groupes.",
+  "itemGroupReasonDimension": "ses colis se comptent dans un autre type d’unité",
   "itemGroupReasonGroupUnknown": "Ce groupe n’existe pas.",
   "itemGroupReasonHasMovements": "il a déjà des mouvements",
   "itemGroupReasonHasSubgroups": "Ce groupe a des sous-groupes : supprimez-les d’abord.",
   "itemGroupReasonInUse": "Ce groupe est utilisé par des articles : déplacez-les d’abord.",
   "itemGroupReasonNeedsSerial": "Les puces par pièce demandent un suivi à la pièce.",
   "itemGroupReasonNotOverridable": "Ce réglage ne peut pas avoir de valeur propre.",
+  "itemGroupReasonOther": "le serveur n’a pas donné de raison connue de cette version",
+  "itemGroupReasonTagPerPiece": "il a une puce par pièce, ce qui demande un suivi à la pièce",
   "itemGroupReceiveFactor": "Une unité reçue vaut (de l'unité de stock)",
   "@itemGroupReceiveFactor": {
     "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveFactor)"
@@ -17309,6 +17313,12 @@
   "@itemGroupRoundingNone": {
     "description": "#4361 G12 finance parameters of an item group"
   },
+  "itemGroupRowCannot": "{subject} ne peut pas changer : {reason}",
+  "itemGroupRowChangesHidden": "{subject} change ; seules les personnes qui peuvent voir les finances voient la valeur",
+  "itemGroupRowKeeps": "{subject} garde sa propre valeur : {value}",
+  "itemGroupRowKeepsHidden": "{subject} garde sa propre valeur",
+  "itemGroupRowsMore": "{count, plural, one{et {count} de plus} other{et {count} de plus}}",
+  "itemGroupRowsShowAll": "{count, plural, one{Afficher {count}} other{Afficher les {count}}}",
   "itemGroupSaleFactor": "Ce qu'une unité fait de l'unité de stock (vente)",
   "@itemGroupSaleFactor": {
     "description": "#4479 what one sale unit makes of the inventory unit"
@@ -17333,8 +17343,6 @@
   "@itemGroupSetOwn": {
     "description": "#4479 an item takes its own unit against its group"
   },
-  "itemGroupSkippedLine": "{item} : {parameter} ({reason})",
-  "itemGroupSkippedTitle": "Non atteints",
   "itemGroupSoldByWeight": "Vendu au poids",
   "itemGroupSupply": "Nature de la prestation",
   "@itemGroupSupply": {
@@ -34982,6 +34990,8 @@
   "stockItemFormStockBy": "L’unité, le code-barres, l’emplacement, l’unité de vente et le fait de vendre ou d’acheter l’article sont modifiés par une personne qui a le droit « {permission} ».",
   "stockItemGone": "Cet article n’existe plus dans cette entreprise.",
   "stockItemGroupFinances": "Ce groupe change le prix de vente de l’article. Seule une personne ayant les droits « {services} » et « {finances} » peut le choisir.",
+  "stockItemGroupMoveChanges": "{count, plural, =0{Le changement de groupe ne modifie aucun réglage.} one{Le changement de groupe modifie {count} réglage.} other{Le changement de groupe modifie {count} réglages.}}",
+  "stockItemGroupMoveShow": "Afficher ce qui change",
   "stockItemGroupMoved": "« {group} » a été modifié ou supprimé entre-temps. Rien n’a été enregistré. Votre saisie est toujours là et les valeurs du groupe ont été relues. Vérifiez-les et enregistrez à nouveau.",
   "stockItemGroupOnly": "Défini uniquement dans le groupe : {values}",
   "stockItemGroupRateGone": "Le taux de TVA que cet article reprend de son groupe n’est plus utilisé. Choisissez un taux ici ou modifiez-le dans le groupe.",
