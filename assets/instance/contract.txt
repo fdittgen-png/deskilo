@@ -5658,7 +5658,7 @@ routine public.accounting_delivery_json(d accounting_deliveries) -> jsonb | func
 routine public.accounting_entry_off_bank(p_workspace_id uuid, p_kind text, p_number text, p_day date) -> boolean | function | definer | stable | exec:service_role | body:98225348cd1e
 routine public.accounting_export_profile_retire_v1(p_workspace_id uuid, p_request_id uuid, p_id uuid, p_retired boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:cd2c011346ad
 routine public.accounting_export_profile_save_v1(p_workspace_id uuid, p_request_id uuid, p_profile jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d19585a87c71
-routine public.accounting_export_profiles_guard() -> trigger | function | invoker | volatile | exec:service_role | body:1522d8967ea7
+routine public.accounting_export_profiles_guard() -> trigger | function | invoker | volatile | exec:service_role | body:1517d8967ea7
 routine public.accounting_export_settings_check(p_format_id text, p_settings jsonb) -> void | function | invoker | immutable | exec:service_role | body:66d08c5a2bcb
 routine public.accounting_idempotency_key(p_identity text) -> text | function | invoker | immutable | exec:service_role | body:acda5f1ff2aa
 routine public.accounting_journals_problem(p jsonb) -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:ec6cf1395ee5
