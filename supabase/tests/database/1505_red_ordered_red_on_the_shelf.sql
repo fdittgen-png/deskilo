@@ -3,7 +3,7 @@
 -- seller's own, the shipment names it, and the receipt puts that one on the shelf. Also: a variant of another item is refused,
 -- an app that does not know the field erases nothing, and what no code names is asked. Rolled back.
 begin;
-select plan(27);
+select plan(29);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8055-%s', lpad((n + 509500000)::text, 12, '0'))::uuid
@@ -196,5 +196,11 @@ select is(pg_temp.saves('old', '[{"item": 431, "variant": 441}]') || '; ' || pg_
 -- ── what goes to a business on another server ───────────────────────────────────────────────────────────
 select is((select public.remote_order_terms(o) #>> '{lines,0,description}' from public.purchase_orders o where o.id = (pg_temp.row_of('red')).purchase_order_id), 'Shirt · Colour: Red',
   'an order to another server names the variant in the text of its line');
+
+-- ── the name in the list of the orders ───────────────────────────────────────────────────────────────────
+select is(pg_temp.as_user(2, format('select string_agg(public.purchase_line_variant(l), '', '') from public.purchase_order_lines l where l.order_id = %L', (pg_temp.row_of('red')).purchase_order_id)),
+  'Colour: Red', 'whoever may read the order reads what its variant is called');
+select is(pg_temp.as_user(1, format('select string_agg(public.purchase_line_variant(l), '', '') from public.purchase_order_lines l where l.order_id = %L', (pg_temp.row_of('red')).purchase_order_id)),
+  null, 'and the other business does not, by any way');
 select * from finish();
 rollback;

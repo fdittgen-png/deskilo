@@ -24831,6 +24831,10 @@
   "purchaseOrderSupplier": "Fornitore",
   "purchaseOrderUnit": "Unità (es. scatola)",
   "purchaseOrderUnitPrice": "Prezzo unitario IVA esclusa",
+  "purchaseOrderVariantGone": "Questa variante non è più in uso.",
+  "purchaseOrderVariantLater": "Se resta aperta, la variante viene chiesta al ricevimento della merce.",
+  "purchaseOrderVariantOpen": "Non ancora scelta",
+  "purchaseOrderVariantUnknown": "Questa variante non è dell’articolo o non è più in uso. Ne scelga un’altra.",
   "purchaseOrderVatRate": "Aliquota IVA (%)",
   "purchaseOrderVatUndecided": "Scelga un’aliquota IVA, o Senza IVA.",
   "purchaseOrdersEmpty": "Ancora nessun ordine. Un nuovo ordine inizia come bozza da modificare, stampare e inviare.",
@@ -35191,6 +35195,7 @@
   "@stockPutAwayNothing": {
     "description": "#4171 receiving into stock: a label or message"
   },
+  "stockPutAwayOrdered": "Ordinato: {variant}",
   "stockPutAwayOwnPlaces": "Ogni articolo al suo posto",
   "@stockPutAwayOwnPlaces": {
     "description": "Hint of the place field when the lines go to different places"

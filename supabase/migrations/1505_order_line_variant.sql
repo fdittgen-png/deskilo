@@ -109,6 +109,7 @@ AS $function$
     when a.l -> 'unit' is null then left(public.interworkspace_line_text(b.l, false), 300) = left(btrim(a.l ->> 'description'), 300) end), false)
     from (values (p_a), (public.interworkspace_variant_text(p_a))) a(l) cross join (values (p_b), (public.interworkspace_variant_text(p_b))) b(l);
 $function$;
+revoke execute on function public.interworkspace_same_text(jsonb, jsonb) from public, anon, authenticated;
 
 -- A line of the seller's draft from a line of the terms: the variant its code names, else the variant in words.
 -- restates 1437
@@ -131,6 +132,7 @@ AS $function$
     left join public.services s on s.id = f.item_id
    cross join lateral (select public.unit_is_pickable(p_workspace_id, p_line #>> '{unit,code}', f.item_id) as known) k;
 $function$;
+revoke execute on function public.interworkspace_sales_line(uuid, uuid, jsonb) from public, anon, authenticated;
 
 do $do$
 declare
@@ -327,5 +329,19 @@ begin
   if v_def is null then raise exception 'remote_order_line_found is not as expected' using errcode = 'DKQ05'; end if;
   execute v_def;
 end $do$;
+
+-- What the variant of a line is called, for whoever may read the line: the list of the orders asks for it beside the columns.
+create function public.purchase_line_variant(p_line public.purchase_order_lines)
+ returns text
+ language sql
+ stable security definer
+ set search_path to ''
+as $function$
+  select public.stock_variant_label(l.variant_id) from public.purchase_order_lines l
+   where l.id = p_line.id and l.variant_id is not null and not public.mcp_is_delegated()
+     and l.workspace_id in (select public.workspaces_permitting(array['managePurchases', 'viewFinances']));
+$function$;
+revoke execute on function public.purchase_line_variant(public.purchase_order_lines) from public, anon;
+grant execute on function public.purchase_line_variant(public.purchase_order_lines) to authenticated;
 
 select public.set_deskilo_schema_version(1505);

@@ -7875,6 +7875,7 @@ routine public.purchase_expense_event_state() -> trigger | function | definer | 
 routine public.purchase_gross_functional(p_purchase_id uuid, p_member_id uuid) -> bigint | function | definer | stable | exec:service_role | body:1e2776aeaf54
 routine public.purchase_inbox_match_link() -> trigger | function | definer | volatile | exec:service_role | body:b812d8a0d69e
 routine public.purchase_line_says_no_code(p_order purchase_orders, p_item uuid) -> boolean | function | definer | stable | exec:service_role | body:5eb6e628b4a2
+routine public.purchase_line_variant(p_line purchase_order_lines) -> text | function | definer | stable | exec:authenticated,service_role | body:edc879693d7e
 routine public.purchase_lines_goods_vat() -> trigger | function | definer | volatile | exec:service_role | body:3a10e0dc0d83
 routine public.purchase_lines_guard() -> trigger | function | definer | volatile | exec:service_role | body:4027b9abb41d
 routine public.purchase_lines_keep_variants(p_was jsonb, p_lines jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:83deb4c550b0

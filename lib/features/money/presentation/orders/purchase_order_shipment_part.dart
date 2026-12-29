@@ -50,7 +50,7 @@ class PurchaseOrderSellerDays extends StatelessWidget {
           ),
         for (final a in apart)
           Text(
-            l10n.purchaseOrderSellerShipsLine(a.line.description, dates.format(a.day)),
+            l10n.purchaseOrderSellerShipsLine(a.line.text, dates.format(a.day)),
             key: ValueKey('purchase-order-seller-ships-${a.line.lineNo}'),
           ),
       ],

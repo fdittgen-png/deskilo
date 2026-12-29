@@ -60,8 +60,8 @@ Map<String, Object?> purchaseOrderReportData(
     for (final l in order.lines)
       {
         'label': l.unit.isEmpty
-            ? l.description
-            : '${l.description} (${l.unit})',
+            ? l.text
+            : '${l.text} (${l.unit})',
         'qty': format.quantity(l.quantity),
         'unit_price': format.money(l.unitPriceCents),
         'amount': format.money(l.netCents),

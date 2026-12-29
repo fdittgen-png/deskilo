@@ -12,15 +12,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/format/amount_input.dart';
 import '../../../../core/format/decimal_input.dart';
 import '../../../../core/ids/request_id.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/line_unit.dart';
+import '../../domain/line_variant.dart';
+import '../../domain/order_line_variant.dart';
 import '../../domain/purchase_order.dart';
 import '../../domain/purchase_order_proposals.dart';
 import '../../domain/service_item.dart';
 import '../../providers/agreed_articles_provider.dart';
 import '../../providers/credit_providers.dart' show businessChargesVatProvider;
+import '../../providers/item_variants_provider.dart';
 import '../../providers/line_unit_offer.dart';
 import '../../providers/money_providers.dart' show vatRatesProvider;
 import '../../providers/supplier_item_terms_provider.dart';
@@ -41,6 +45,10 @@ class PurchaseOrderForm {
         if (order == null) null,
         for (final l in order?.lines ?? const <PurchaseOrderLine>[])
           l.serviceId,
+      ],
+      variants = [
+        if (order == null) const OrderLineVariant.none(),
+        for (final l in order?.lines ?? const <PurchaseOrderLine>[]) OrderLineVariant.of(l),
       ],
       vatPercents = [
         if (order == null) null,
@@ -93,6 +101,12 @@ class PurchaseOrderForm {
   DateInputProblem? expectedProblem;
   int lines;
   final List<String?> itemIds;
+
+  /// What each line says of the variant of its item.
+  final List<OrderLineVariant> variants;
+
+  /// The variants in use of the item of each line, as they were read where the form is built.
+  List<AsyncValue<List<LineVariant>>> _variantOffers = const [];
 
   /// The VAT percent of each line: none, or the percent of the rate that was picked (#4471).
   final List<double?> vatPercents;
@@ -183,6 +197,8 @@ class PurchaseOrderForm {
       for (var i = 0; i < lines; i++)
         PurchaseOrderLineDraft(
           serviceId: itemIds[i],
+          variantId: variants[i].id,
+          saysVariant: asksVariant(i) || (itemIds[i] != null && variants[i].changed && variantsOffered(i).settled == null),
           description: fields['desc-$i'].text,
           quantity: _number(fields['qty-$i'].text) ?? 0,
           unit: fields['unit-$i'].text,
@@ -200,6 +216,18 @@ class PurchaseOrderForm {
         ),
     ],
   );
+
+  /// The variants in use of the item of line [i], as they were read.
+  AsyncValue<List<LineVariant>> variantsOffered(int i) => i < _variantOffers.length ? _variantOffers[i] : const AsyncData([]);
+
+  /// Whether line [i] shows the choice of a variant: its item has some in use, or the line names one.
+  bool asksVariant(int i) => itemIds[i] != null && (variants[i].id != null || (variantsOffered(i).settled?.isNotEmpty ?? false));
+
+  /// Puts line [i] on the variant [id]; null leaves it open.
+  void pickVariant(int i, String? id) {
+    variants[i] = variants[i].choosing(id);
+    shown = {...shown}..remove('variant-$i');
+  }
 
   /// Whether line [i] has a VAT rate to pick: in a business that charges VAT, and on a line that was stored with a rate.
   bool asksVat(int i) => _chargesVat || starts[i].statedVat;
@@ -261,6 +289,10 @@ class PurchaseOrderForm {
       for (final id in itemIds)
         ref.watch(lineUnitOfferProvider((workspaceId: workspaceId, itemId: id, supplierId: supplierId, use: LineUnitUse.buy, builtIn: const <LineUnit>[]))),
     ];
+    _variantOffers = [
+      for (final id in itemIds)
+        if (id == null) const AsyncData([]) else ref.watch(itemVariantsProvider((workspaceId: workspaceId, itemId: id))),
+    ];
     _ratesOffered = switch (ref.watch(vatRatesProvider)) {
       AsyncData(:final value) => [
         for (final r in value) if (r.active) r,
@@ -285,6 +317,7 @@ class PurchaseOrderForm {
 
   /// Puts [itemId] on line [i], or makes it a line of free text.
   Future<void> chooseItem(BuildContext context, WidgetRef ref, int i, String? itemId, VoidCallback refresh) async {
+    if (itemIds[i] != itemId) variants[i] = OrderLineVariant.ofAnotherItem;
     itemIds[i] = itemId;
     refresh();
     if (itemId != null) await _startLine(context, ref, i, itemId, refresh);
@@ -357,6 +390,7 @@ class PurchaseOrderForm {
   void addLine() {
     lines++;
     itemIds.add(null);
+    variants.add(const OrderLineVariant.none());
     starts.add();
     vatPercents.add(null);
     vatRateIds.add(null);
@@ -370,6 +404,7 @@ class PurchaseOrderForm {
         fields['$k-$j'].text = fields['$k-${j + 1}'].text;
       }
       itemIds[j] = itemIds[j + 1];
+      variants[j] = variants[j + 1];
       starts[j] = starts[j + 1];
       vatPercents[j] = vatPercents[j + 1];
       vatRateIds[j] = vatRateIds[j + 1];
@@ -380,6 +415,7 @@ class PurchaseOrderForm {
       fields['$k-$lines'].clear();
     }
     itemIds.removeLast();
+    variants.removeLast();
     starts.removeLast();
     vatPercents.removeLast();
     vatRateIds.removeLast();

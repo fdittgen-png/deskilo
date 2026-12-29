@@ -6,6 +6,7 @@
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../features/money/providers/purchase_order_providers.dart';
+import '../../features/stock/providers/stock_providers.dart';
 import 'data/demo_money.dart';
 import 'data/purchase_order_repository.dart';
 import 'demo_fixture.dart';
@@ -50,6 +51,10 @@ List<Override> demoPurchaseOrderOverrides(DemoFixture fixture, DemoPurchaseOrder
   purchaseOrderRepositoryProvider.overrideWith((ref) {
     final space = demoOpenSpace(ref);
     return demoNameProjects(fixture, ref, spaces.at(space))
-      ..mailGoesTo = (address) => fixture.workspaces.mailGoesTo(space.id, address, fixture.activeMemberId);
+      ..mailGoesTo = ((address) => fixture.workspaces.mailGoesTo(space.id, address, fixture.activeMemberId))
+      ..variantsOf = (workspaceId, itemId) async => [
+        for (final v in await ref.read(stockConfigCommandsProvider).variants(workspaceId, itemId))
+          if (v.id case final id?) (id: id, label: v.label, active: v.active),
+      ];
   }),
 ];

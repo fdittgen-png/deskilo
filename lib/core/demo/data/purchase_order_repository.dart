@@ -35,7 +35,14 @@ typedef DemoOpenOrderLine = ({
 });
 
 /// A line of what is low, as a draft order takes it from the supplier's article.
-typedef DemoReplenishedLine = ({String itemId, String description, String unit, ExactQuantity quantity, int unitPriceCents});
+typedef DemoReplenishedLine = ({
+  String itemId,
+  String? variantId,
+  String description,
+  String unit,
+  ExactQuantity quantity,
+  int unitPriceCents,
+});
 
 class FakePurchaseOrderRepository implements PurchaseOrderRepository {
   FakePurchaseOrderRepository({
@@ -54,6 +61,9 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
 
   /// Where a mail to a supplier's address goes now: from the test side to the signed-in person. Unset: to the supplier.
   String Function(String address)? mailGoesTo;
+
+  /// The variants of an item with their names and whether they are in use. Unset, a line keeps the variant it names, without a name.
+  Future<List<({String id, String label, bool active})>> Function(String workspaceId, String itemId)? variantsOf;
 
   /// Whether a project of the business is closed, by its id; null for one it does not have. Unset, there are no projects.
   bool? Function(String workspaceId, String projectId)? projectClosed;
@@ -116,6 +126,8 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
           for (final l in lines)
             PurchaseOrderLineDraft(
               serviceId: l.itemId,
+              variantId: l.variantId,
+              saysVariant: l.variantId != null,
               description: l.description,
               quantity: double.parse(l.quantity.text),
               unit: l.unit,
@@ -269,6 +281,33 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
             : null),
   );
 
+  /// The variant of each line of [draft], as the server settles it: one that is not of the item, or is out of use and not on the
+  /// order [was] already, is refused; a line that says nothing of it keeps the one stored at its place for the same item.
+  Future<List<({String id, String label, bool active})?>> _variantsFor(
+    String workspaceId,
+    PurchaseOrderDraft draft,
+    PurchaseOrder? was,
+  ) async {
+    final out = <({String id, String label, bool active})?>[];
+    for (final (i, l) in draft.lines.indexed) {
+      final item = l.serviceId;
+      final before = was != null && i < was.lines.length ? was.lines[i] : null;
+      final stored = before?.serviceId == item ? before?.variantId : null;
+      final id = l.saysVariant ? l.variantId : stored;
+      if (item == null || id == null) {
+        out.add(null);
+        continue;
+      }
+      final known = variantsOf == null ? [(id: id, label: '', active: true)] : await variantsOf!(workspaceId, item);
+      final found = known.where((v) => v.id == id).firstOrNull;
+      if (found == null || !(found.active || (was?.lines.any((o) => o.variantId == id) ?? false))) {
+        throw demoFieldRefused('lines[$i].variant_id', 'variant_unknown', 'the variant is not one of the item');
+      }
+      out.add(found);
+    }
+    return out;
+  }
+
   @override
   Future<PurchaseOrder> save(
     String workspaceId,
@@ -296,12 +335,15 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     _checkLines(draft);
     // what no field of the server's answer names, such as a VAT rate that was not decided
     if (problems.isNotEmpty) throw _refused('invalid purchase order');
+    final variants = await _variantsFor(workspaceId, draft, was);
     final names = {for (final s in services()) s.id: s.name};
     final lines = [
       for (final (i, l) in draft.lines.indexed)
         PurchaseOrderLine(
           lineNo: i + 1,
           serviceId: l.serviceId,
+          variantId: variants[i]?.id,
+          variant: variants[i]?.label ?? '',
           description: l.description.trim().isEmpty
               ? (names[l.serviceId] ?? '')
               : l.description.trim(),

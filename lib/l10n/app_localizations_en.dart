@@ -50011,6 +50011,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseOrderUnitPrice => 'Unit price before VAT';
 
   @override
+  String get purchaseOrderVariantGone => 'This variant is no longer in use.';
+
+  @override
+  String get purchaseOrderVariantLater =>
+      'Left open, the variant is asked when the goods arrive.';
+
+  @override
+  String get purchaseOrderVariantOpen => 'Not chosen yet';
+
+  @override
+  String get purchaseOrderVariantUnknown =>
+      'This variant does not belong to the item, or it is no longer in use. Choose another one.';
+
+  @override
   String get purchaseOrderVatRate => 'VAT rate (%)';
 
   @override
@@ -70052,6 +70066,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockPutAwayNothing => 'Nothing is left to put away.';
+
+  @override
+  String stockPutAwayOrdered(String variant) {
+    return 'Ordered: $variant';
+  }
 
   @override
   String get stockPutAwayOwnPlaces => 'Each item into its own place';

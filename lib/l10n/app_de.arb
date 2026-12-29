@@ -24831,6 +24831,10 @@
   "purchaseOrderSupplier": "Lieferant",
   "purchaseOrderUnit": "Einheit (z. B. Karton)",
   "purchaseOrderUnitPrice": "Stückpreis netto",
+  "purchaseOrderVariantGone": "Diese Variante wird nicht mehr verwendet.",
+  "purchaseOrderVariantLater": "Bleibt sie offen, werden Sie beim Wareneingang nach der Variante gefragt.",
+  "purchaseOrderVariantOpen": "Noch nicht gewählt",
+  "purchaseOrderVariantUnknown": "Diese Variante gehört nicht zum Artikel oder wird nicht mehr verwendet. Wählen Sie eine andere.",
   "purchaseOrderVatRate": "USt-Satz (%)",
   "purchaseOrderVatUndecided": "Wählen Sie einen MwSt.-Satz oder Keine MwSt.",
   "purchaseOrdersEmpty": "Noch keine Bestellung. Eine neue Bestellung beginnt als Entwurf, den Sie bearbeiten, drucken und senden können.",
@@ -35191,6 +35195,7 @@
   "@stockPutAwayNothing": {
     "description": "#4171 receiving into stock: a label or message"
   },
+  "stockPutAwayOrdered": "Bestellt: {variant}",
   "stockPutAwayOwnPlaces": "Jeder Artikel an seinen eigenen Platz",
   "@stockPutAwayOwnPlaces": {
     "description": "Hint of the place field when the lines go to different places"
