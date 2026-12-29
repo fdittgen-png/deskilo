@@ -57,6 +57,7 @@ create or replace FUNCTION public.goods_movement_again(p_workspace_id uuid, p_mo
 AS $function$
   select coalesce(sum(b.quantity), 0) from public.goods_movement_back(p_workspace_id, p_movement_id) b where b.goods_again;
 $function$;
+revoke execute on function public.goods_movement_again(uuid, uuid) from public, anon, authenticated;
 
 -- restates 1442
 create or replace FUNCTION public.goods_delivery_line_back(p_line goods_delivery_lines)
@@ -73,6 +74,7 @@ AS $function$
            where gm.workspace_id = p_line.workspace_id and gm.delivery_line_id = p_line.id
            group by m.item_id, m.variant_id) g;
 $function$;
+revoke execute on function public.goods_delivery_line_back(goods_delivery_lines) from public, anon, authenticated;
 
 -- restates 1486
 create or replace FUNCTION public.goods_delivered(p_workspace_id uuid, p_source_kind text, p_source_id uuid)
@@ -91,6 +93,7 @@ AS $function$
     join public.goods_delivery_lines gl on gl.workspace_id = d.workspace_id and gl.delivery_id = d.id
    group by gl.line_id
 $function$;
+revoke execute on function public.goods_delivered(uuid, text, uuid) from public, anon, authenticated;
 
 -- restates 1486
 create or replace FUNCTION public.goods_again_movements(p_workspace_id uuid, p_kind text, p_lines jsonb)
@@ -105,6 +108,7 @@ AS $function$
      and r.movement_id = (e ->> 'source_movement_id')::uuid and r.goods_again
    where r.id is not null or p_kind = 'customer' and e -> 'again' = 'true'::jsonb;
 $function$;
+revoke execute on function public.goods_again_movements(uuid, text, jsonb) from public, anon, authenticated;
 
 -- restates 1486
 create or replace FUNCTION public.goods_may_go_again(p_workspace_id uuid, p_movement_id uuid)
@@ -120,6 +124,7 @@ AS $function$
      where gm.workspace_id = p_workspace_id and gm.movement_id = public.goods_first_left(p_workspace_id, p_movement_id)
        and public.goods_again_closed(d.workspace_id, d.source_kind, d.source_id) is null);
 $function$;
+revoke execute on function public.goods_may_go_again(uuid, uuid) from public, anon, authenticated;
 
 -- restates 1486
 create or replace FUNCTION public.goods_again_room(p_workspace_id uuid, p_movement_id uuid)
@@ -156,6 +161,7 @@ AS $function$
   )
   select case when r.quantity > 0 and r.quantity < r.gone - r.again and public.goods_again_whole(p_workspace_id, p_movement_id) then 0 else r.quantity end from room r;
 $function$;
+revoke execute on function public.goods_again_room(uuid, uuid) from public, anon, authenticated;
 
 -- restates 1486
 create or replace FUNCTION public.goods_again_whole(p_workspace_id uuid, p_movement_id uuid)
@@ -172,6 +178,7 @@ AS $function$
      where gm.workspace_id = p_workspace_id and gm.movement_id = public.goods_first_left(p_workspace_id, p_movement_id)
        and x #>> '{commercial,line_id}' = gl.line_id::text and jsonb_typeof(x #> '{stock,units}') = 'array');
 $function$;
+revoke execute on function public.goods_again_whole(uuid, uuid) from public, anon, authenticated;
 
 -- restates 1442
 create or replace FUNCTION public.interworkspace_orders_moved(p_workspace_id uuid, p_movements uuid[])
@@ -187,6 +194,7 @@ AS $function$
    where gm.workspace_id = p_workspace_id
      and gm.movement_id in (select public.goods_first_left(p_workspace_id, m) from unnest(p_movements) m);
 $function$;
+revoke execute on function public.interworkspace_orders_moved(uuid, uuid[]) from public, anon, authenticated;
 
 -- ── the goods of a credit note ────────────────────────────────────────────
 -- What a credit note's own return brought in, movement by movement: the line of the note, the movement the goods first left by,
@@ -314,6 +322,7 @@ begin
   raise exception 'a return is never edited or deleted: a mistake is a correction' using errcode = 'DKG08';
 end;
 $function$;
+revoke execute on function public.stock_returns_append_only() from public, anon, authenticated;
 
 -- The one change a recorded return takes: goods nobody was asked about are open on their delivery again. Never back, and no
 -- other command does it.
@@ -467,6 +476,7 @@ begin
   end if;
 end;
 $function$;
+revoke execute on function public.invoice_goods_answers_check(uuid, uuid, jsonb) from public, anon, authenticated;
 
 -- restates 1504
 create or replace FUNCTION public.void_invoice(p_invoice_id uuid, p_goods jsonb DEFAULT NULL::jsonb)
@@ -539,6 +549,8 @@ begin
   end if;
 end;
 $function$;
+revoke execute on function public.void_invoice(uuid, jsonb) from public, anon;
+grant execute on function public.void_invoice(uuid, jsonb) to authenticated;
 
 -- ── credited again, cancelled again ───────────────────────────────────────
 -- restates 1486
@@ -593,8 +605,9 @@ begin
   return jsonb_build_object('credited', v_take, 'again', v_again - v_take, 'gone', v_gone, 'due', v_due);
 end;
 $function$;
+revoke execute on function public.goods_again_credit(uuid, uuid, uuid, text, numeric, numeric) from public, anon, authenticated;
 
--- restates 1486: 8 of 140 lines change
+-- restates 1486: 8 of 145 lines change
 create or replace FUNCTION public.invoice_credit_goods_return(p_workspace_id uuid, p_actor uuid, p_invoice_id uuid, p_credit_id uuid)
  RETURNS integer
  LANGUAGE plpgsql
@@ -740,6 +753,7 @@ begin
   return v_no;
 end
 $function$;
+revoke execute on function public.invoice_credit_goods_return(uuid, uuid, uuid, uuid) from public, anon, authenticated;
 
 -- restates 1504
 create or replace FUNCTION public.invoice_goods_return(p_workspace_id uuid, p_actor uuid, p_invoice_id uuid, p_lines text[] DEFAULT NULL::text[], p_return uuid DEFAULT NULL::uuid)
@@ -811,6 +825,7 @@ begin
   return jsonb_array_length(v_lines);
 end
 $function$;
+revoke execute on function public.invoice_goods_return(uuid, uuid, uuid, text[], uuid) from public, anon, authenticated;
 
 -- restates 1504
 create or replace FUNCTION public.invoice_goods_again(p_workspace_id uuid, p_actor uuid, p_invoice_id uuid)
@@ -885,6 +900,7 @@ begin
   return v_done;
 end;
 $function$;
+revoke execute on function public.invoice_goods_again(uuid, uuid, uuid) from public, anon, authenticated;
 
 -- ── the story of an order ─────────────────────────────────────────────────
 -- restates 1338
@@ -943,5 +959,6 @@ AS $function$
   select 'cancelled', o.cancelled_at, 3000000, o.id, o.cancelled_by_member_id, null, o.cancel_reason, null, null, null
    where o.cancelled_at is not null;
 $function$;
+revoke execute on function public.customer_order_events(customer_orders) from public, anon;
 
 select public.set_deskilo_schema_version(1507);
