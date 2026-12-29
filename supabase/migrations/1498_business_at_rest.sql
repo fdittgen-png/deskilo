@@ -728,4 +728,4 @@ grant execute on function public.operator_business_look_v1(text) to authenticate
 comment on function public.operator_business_look_v1(text) is
   'For the operator of the server, with the second factor: the name of one business, whether it has a test room and what of it is half done.';
 
-select public.set_deskilo_schema_version(1497);
+select public.set_deskilo_schema_version(1498);
