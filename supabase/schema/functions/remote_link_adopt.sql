@@ -11,7 +11,7 @@ declare
 begin
   select * into h from public.remote_link_handshakes where link_id = p_link_id;
   update public.remote_business_links
-     set generation = h.generation, inviting = h.inviting, method = h.method, keys_since = clock_timestamp(),
+     set generation = h.generation, inviting = h.inviting, method = h.method, keys_since = clock_timestamp(), moved_to = null, moved_said_at = null,
          request_id = coalesce(h.request_id, request_id), peer_origin = h.peer_origin,
          out_key_id = h.out_key_id, out_secret_id = h.out_secret_id, in_key_id = h.in_key_id, in_secret_id = h.in_secret_id,
          -- a business that moved may count from one again, and whoever had the old keys may have counted on

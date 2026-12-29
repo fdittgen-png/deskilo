@@ -97,6 +97,8 @@ export function intentsFake(opts: {
       return chain;
     },
     rpc(name: string, args: Row) {
+      // asked before every booking: the business is still here
+      if (name === "payment_late_note_v1") return Promise.resolve({ data: false, error: null });
       fake.rpcCalls.push({ name, args });
       const message = opts.rpcErrors?.[name];
       return Promise.resolve({

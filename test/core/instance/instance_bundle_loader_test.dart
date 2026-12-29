@@ -30,13 +30,16 @@ List<int> _packed(int newest) => gzipDeterministic(
 /// Lets the app find [bytes] where its build puts the bundle.
 void _carry(List<int> bytes) {
   final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-  addTearDown(() => messenger.setMockMessageHandler('flutter/assets', null));
-  Future<ByteData?> answer(ByteData? message) async {
+  // Beside the channel's own answer, never in its place: that one is the test framework's reader of assets, and taking it away
+  // leaves every later file of the same test process waiting for its fonts.
+  addTearDown(() => messenger.allMessagesHandler = null);
+  Future<ByteData?>? answer(String channel, MessageHandler? usual, ByteData? message) {
+    if (channel != 'flutter/assets') return usual?.call(message);
     final path = utf8.decode(message!.buffer.asUint8List(message.offsetInBytes, message.lengthInBytes));
-    return path == InstanceBundle.assetPath ? ByteData.sublistView(Uint8List.fromList(bytes)) : null;
+    return Future.value(path == InstanceBundle.assetPath ? ByteData.sublistView(Uint8List.fromList(bytes)) : null);
   }
 
-  messenger.setMockMessageHandler('flutter/assets', answer);
+  messenger.allMessagesHandler = answer;
 }
 
 void main() {

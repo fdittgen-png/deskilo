@@ -39,6 +39,8 @@ for status, path in changed:
         before = path.replace(m[1] + "_", gone[m[2]] + "_", 1)
     elif status != "M":
         sys.exit(f"NO: {path} was added or removed")
-    if renumbered(git("show", f"{old}:{before}")) != git("show", f"{new}:{path}"):
+    was, now = (git("show", f"{sha}:{p}").split(b"\n") for sha, p in ((old, before), (new, path)))
+    # line by line: another item's row may carry the same number and rightly keep it; what names this item's stays to rules.py
+    if len(was) != len(now) or any(n != w and n != renumbered(w) for w, n in zip(was, now)):
         sys.exit(f"NO: {path} changed in more than the number")
 print("YES: only the number changed:", ", ".join(f"{a} to {b}" for a, b in numbers.items()))

@@ -45,6 +45,9 @@ RemoteLink _link(RemoteLink link) => RemoteLink(
   endedByUs: link.endedByUs,
   attention: link.attention,
   attentionAt: link.attentionAt,
+  movedTo: link.movedTo == null ? null : _server(link.movedTo!),
+  movedSaidAt: link.movedSaidAt,
+  needsInvitation: link.needsInvitation,
 );
 
 /// Every connection of [links] with an invented business; the open invitations hold no word of the other side.
@@ -105,4 +108,5 @@ RemoteOrder recordingRemoteOrder(RemoteOrder order) => RemoteOrder(
   },
   actedAt: order.actedAt,
   seen: order.seen,
+  partnerMoved: order.partnerMoved,
 );

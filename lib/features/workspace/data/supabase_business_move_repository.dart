@@ -4,8 +4,10 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../domain/business_connections.dart';
 import '../domain/business_move.dart';
 import '../domain/business_move_people.dart';
+import '../domain/business_partners.dart';
 
 /// Speaks to the server the business is on.
 class SupabaseBusinessMoveRepository implements BusinessMoveRepository {
@@ -34,6 +36,14 @@ class SupabaseBusinessMoveRepository implements BusinessMoveRepository {
   @override
   Future<MovedPeople?> people(String workspaceId) async =>
       movedPeopleFromJson(await _client.rpc<Object?>('business_move_people_v1', params: {'p_workspace_id': workspaceId}));
+
+  @override
+  Future<BusinessConnections> connections(String workspaceId) async =>
+      BusinessConnections.fromJson(await _client.rpc<Object?>('business_connections_v1', params: {'p_workspace_id': workspaceId}));
+
+  @override
+  Future<BusinessPartners> partners(String workspaceId) async =>
+      BusinessPartners.fromJson(await _client.rpc<Object?>('business_partners_v1', params: {'p_workspace_id': workspaceId}));
 
   @override
   Future<OwnerCode> ownerCode(String workspaceId, String memberId) async => OwnerCode.fromJson(

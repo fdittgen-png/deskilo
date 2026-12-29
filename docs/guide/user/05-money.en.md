@@ -1392,6 +1392,7 @@ The supplier or the customer shows where the connection with the other server st
 - **Another server.** The page then says **This business has another server now.** and shows the old address and the new one. Ask the business about the new address over a contact you know before you agree.
 - **A message did not arrive.** When the other server is silent for a long time, the message is sent again by itself: ask the business whether its server is running. When the other server did not take the message, ask the business to look at it with its operator; new keys often help.
 - **Pause** and **End connection** also work after **Businesses on other servers** was switched off.
+- When the other business has moved, the record says where it is now and that you need its new invitation. The address is text to compare: ask over a contact you know before you open the invitation. Orders wait until both have agreed again.
 
 **See also:** [Connect with a business on another server](help:user.money.customers.other-server) · [What goes between two servers](help:user.money.customers.other-server.exchange)
 

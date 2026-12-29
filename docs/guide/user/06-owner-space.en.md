@@ -1834,6 +1834,11 @@ You let your business move to another DesKilo server from the settings of the bu
 **Good to know**
 
 - A business with members is not moved yet.
+- The page names what you connect again on the new server: payment account, electronic invoices, tills, boards and more. A line turns to **Connected again** by itself.
+- Before the start it says how many invoices, reminders and recurring entries the first run makes.
+- When a payment provider still reports a payment to the old server, it stands there under **Arrived late**. The new server books it by itself. You compare refunds and chargebacks by hand.
+- **Partners on other servers** says for each business you are connected with whether the old server told it where you are now. **Not reached** means: tell them yourself.
+- Keys do not move. On the new server choose **Make the invitation** beside each partner and send it over a contact they know. When both have agreed, open orders go on by themselves.
 - Nothing moves when you agree. Until the old server lets the business go, you can agree to another place, and the business can go on where it is.
 - After the last step nobody can write on the old server.
 - The code opens the copy once. The app shows it on this page only and keeps it nowhere on your device.

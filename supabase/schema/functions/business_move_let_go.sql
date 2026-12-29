@@ -45,6 +45,7 @@ begin
   update public.businesses_at_rest set reason = 'moved_away' where workspace_id = any (v_rooms);
   update public.business_departures set released_at = now() where id = v.id returning * into v;
   perform public.business_moved_push(v.id);
+  perform public.business_moved_tell(v_rooms, v.to_address);
   perform public.business_move_note('let_go', jsonb_build_object('business', v.business_id, 'place', v.place_id, 'address', v.to_address));
   return jsonb_build_object('released_at', v.released_at, 'again', false);
 end

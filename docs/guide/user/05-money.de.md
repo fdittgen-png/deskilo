@@ -1392,6 +1392,7 @@ Beim Lieferanten oder Kunden steht, wie es um die Verbindung mit dem anderen Ser
 - **Ein anderer Server.** Die Seite sagt dann **Dieses Unternehmen hat jetzt einen anderen Server.** und zeigt die alte und die neue Adresse. Fragen Sie das Unternehmen über einen Kontakt, den Sie kennen, nach der neuen Adresse, bevor Sie zustimmen.
 - **Eine Nachricht kam nicht an.** Schweigt der andere Server lange, wird die Nachricht von selbst noch einmal gesendet: Fragen Sie das Unternehmen, ob sein Server läuft. Hat der andere Server die Nachricht nicht angenommen, bitten Sie das Unternehmen, das mit seinem Betreiber anzusehen; neue Schlüssel helfen oft.
 - **Anhalten** und **Verbindung beenden** gehen auch, nachdem **Betriebe auf anderen Servern** ausgeschaltet wurde.
+- Ist das andere Unternehmen umgezogen, steht dort, wo es jetzt ist und dass Sie seine neue Einladung brauchen. Die Adresse ist Text zum Vergleichen: Fragen Sie über einen Kontakt nach, den Sie kennen, bevor Sie die Einladung öffnen. Bestellungen warten, bis beide neu zugestimmt haben.
 
 **Siehe auch:** [Mit einem Unternehmen auf einem anderen Server verbinden](help:user.money.customers.other-server) · [Was zwischen zwei Servern hin und her geht](help:user.money.customers.other-server.exchange)
 

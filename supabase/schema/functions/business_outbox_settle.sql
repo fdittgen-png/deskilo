@@ -19,6 +19,13 @@ begin
   if o.event_id is null or o.state <> 'sending' or o.lease_token is distinct from p_lease_token then
     return jsonb_build_object('state', 'lease_lost');
   end if;
+  if o.kind = 'link.moved' then
+    return public.business_moved_settled(o, v_outcome);
+  elsif v_outcome = 'moved' and public.business_outbox_origin(o) = l.peer_origin then
+    -- only the address both agreed on speaks of the link. A claim goes to the server of an invitation: whatever that one answers,
+    -- the message waits as with a server that rests
+    perform public.remote_link_moved(l.link_id, v_answer ->> 'address');
+  end if;
   if o.kind = 'link.claim' and v_outcome in ('applied', 'duplicate') then
     -- the answer is the other half of the handshake: who it is, its random number and the generation of the keys
     select * into h from public.remote_link_handshakes where link_id = l.link_id and claim_event_id = o.event_id;
