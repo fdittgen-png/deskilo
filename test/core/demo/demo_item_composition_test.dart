@@ -18,7 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../features/stock/item_composition_app.dart' show compositionCard, onCard, saveComposition, typeInto;
+import '../../features/stock/item_composition_app.dart' show compositionCard, onCard, typeInto;
 import '../../helpers/demo_journey.dart';
 import '../../helpers/screens/stock_items_app.dart';
 
