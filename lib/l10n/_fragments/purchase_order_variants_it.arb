@@ -1,0 +1,7 @@
+{
+  "purchaseOrderVariantOpen": "Non ancora scelta",
+  "purchaseOrderVariantLater": "Se resta aperta, la variante viene chiesta al ricevimento della merce.",
+  "purchaseOrderVariantGone": "Questa variante non è più in uso.",
+  "purchaseOrderVariantUnknown": "Questa variante non è dell’articolo o non è più in uso. Ne scelga un’altra.",
+  "stockPutAwayOrdered": "Ordinato: {variant}"
+}

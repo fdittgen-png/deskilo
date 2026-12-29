@@ -1,0 +1,28 @@
+{
+  "purchaseOrderVariantOpen": "Not chosen yet",
+  "@purchaseOrderVariantOpen": {
+    "description": "Choice in the form of a purchase order: the line does not name a variant of its item yet."
+  },
+  "purchaseOrderVariantLater": "Left open, the variant is asked when the goods arrive.",
+  "@purchaseOrderVariantLater": {
+    "description": "Helper under the variant of an order line that is still open."
+  },
+  "purchaseOrderVariantGone": "This variant is no longer in use.",
+  "@purchaseOrderVariantGone": {
+    "description": "Helper under the variant of an order line that is no longer offered for new lines."
+  },
+  "purchaseOrderVariantUnknown": "This variant does not belong to the item, or it is no longer in use. Choose another one.",
+  "@purchaseOrderVariantUnknown": {
+    "description": "Problem under the variant of an order line the server refused."
+  },
+  "stockPutAwayOrdered": "Ordered: {variant}",
+  "@stockPutAwayOrdered": {
+    "description": "Put-away of a delivery: the variant the order names; another one may have arrived.",
+    "placeholders": {
+      "variant": {
+        "type": "String",
+        "example": "Colour: Red"
+      }
+    }
+  }
+}

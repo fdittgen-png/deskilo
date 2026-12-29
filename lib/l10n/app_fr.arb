@@ -24962,6 +24962,10 @@
   "purchaseOrderSupplier": "Fournisseur",
   "purchaseOrderUnit": "Unité (p. ex. carton)",
   "purchaseOrderUnitPrice": "Prix unitaire HT",
+  "purchaseOrderVariantGone": "Cette variante n’est plus utilisée.",
+  "purchaseOrderVariantLater": "Si elle reste ouverte, la variante est demandée à la réception.",
+  "purchaseOrderVariantOpen": "Pas encore choisie",
+  "purchaseOrderVariantUnknown": "Cette variante n’appartient pas à l’article ou n’est plus utilisée. Choisissez-en une autre.",
   "purchaseOrderVatRate": "Taux de TVA (%)",
   "purchaseOrderVatUndecided": "Choisissez un taux de TVA, ou Sans TVA.",
   "purchaseOrdersEmpty": "Aucun bon de commande pour l’instant. Une nouvelle commande commence en brouillon, que vous pouvez modifier, imprimer et envoyer.",
@@ -35324,6 +35328,7 @@
   "@stockPutAwayNothing": {
     "description": "#4171 receiving into stock: a label or message"
   },
+  "stockPutAwayOrdered": "Commandé : {variant}",
   "stockPutAwayOwnPlaces": "Chaque article à sa place",
   "@stockPutAwayOwnPlaces": {
     "description": "Hint of the place field when the lines go to different places"

@@ -76672,6 +76672,30 @@ abstract class AppLocalizations {
   /// **'Unit price before VAT'**
   String get purchaseOrderUnitPrice;
 
+  /// Helper under the variant of an order line that is no longer offered for new lines.
+  ///
+  /// In en, this message translates to:
+  /// **'This variant is no longer in use.'**
+  String get purchaseOrderVariantGone;
+
+  /// Helper under the variant of an order line that is still open.
+  ///
+  /// In en, this message translates to:
+  /// **'Left open, the variant is asked when the goods arrive.'**
+  String get purchaseOrderVariantLater;
+
+  /// Choice in the form of a purchase order: the line does not name a variant of its item yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not chosen yet'**
+  String get purchaseOrderVariantOpen;
+
+  /// Problem under the variant of an order line the server refused.
+  ///
+  /// In en, this message translates to:
+  /// **'This variant does not belong to the item, or it is no longer in use. Choose another one.'**
+  String get purchaseOrderVariantUnknown;
+
   /// #3307 purchase orders
   ///
   /// In en, this message translates to:
@@ -107573,6 +107597,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing is left to put away.'**
   String get stockPutAwayNothing;
+
+  /// Put-away of a delivery: the variant the order names; another one may have arrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered: {variant}'**
+  String stockPutAwayOrdered(String variant);
 
   /// Hint of the place field when the lines go to different places
   ///
