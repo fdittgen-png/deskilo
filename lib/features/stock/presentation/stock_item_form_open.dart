@@ -71,8 +71,8 @@ Future<StockItemUsesSetup> _usesOf(BuildContext context, String workspaceId, {St
   final group = groups == null
       ? null
       : StockItemGroupSetup(
-          groups: StockFormRead(() => groups.groups(workspaceId)),
-          effective: itemId == null ? null : StockFormRead(() async => [await groups.effective(workspaceId, itemId)]),
+          groups: StockFormRead(() => StockReads(commands, groups: groups).itemGroups(workspaceId)),
+          effective: itemId == null ? null : StockFormRead(() => StockReads(commands, groups: groups).settingsInForce(workspaceId, itemId)),
           // the two rights the server asks for before a price moves
           mayPrices: held.contains(WorkspacePermission.manageServices) && held.contains(WorkspacePermission.viewFinances),
         );

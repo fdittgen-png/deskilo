@@ -5111,6 +5111,8 @@ Vous voulez dire ce qu’est un article, combien il coûte, et si vous le vendez
 - **En tailles ou en couleurs** : une ligne par taille ou couleur.
 - **Composé d’autres articles** : ce qui entre dedans, et combien.
 
+**Le groupe.** Choisissez le **Groupe** de l’article : ce que dit le groupe va dans les champs, c’est-à-dire la façon de distinguer la marchandise, la durée de conservation, l’unité, le taux de TVA, l’unité de vente et, pour un nouvel article, son emplacement habituel. Si le groupe ne dit rien, le groupe au-dessus compte. Sous un tel champ figure **Du groupe Boissons**. Si vous changez la valeur, la ligne dit **Valeur propre** ; **Utiliser la valeur du groupe** y revient. Ce que vous avez saisi avant de choisir le groupe reste. Ce que le groupe apporte sans champ dans ce formulaire est indiqué sous lui.
+
 **Enregistrer** enregistre le tout. Un nouvel article avec d’autres usages est mis en vente en dernier. Si une partie est refusée, le formulaire la nomme et dit ce qui est déjà enregistré ; **Enregistrer** reprend à cet endroit. Si vous fermez le formulaire avant, l’article reste dans la liste, sans être en vente. Un usage désactivé dit ce que l’enregistrement retire.
 
 **Le prix.** Un article que vous vendez en a besoin. Si vous le laissez vide, le formulaire demande : *Combien coûte-t-il ? Saisissez 0 s’il est gratuit.* Avec 0, l’article est gratuit : la liste, la page de l’article, la caisse et votre page publique indiquent **Gratuit**. Une facture, un devis et un ticket affichent le montant.

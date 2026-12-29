@@ -2,6 +2,7 @@
 //
 // The form for goods asks what is done with an item: a use opens its fields in the same form, one Save sends them, and a
 // refusal, somebody else's change and a use switched off are each said where they belong.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/stock/application/stock_item_save.dart';
 import 'package:deskilo/features/stock/domain/item_composition.dart';
 import 'package:deskilo/features/stock/domain/item_groups.dart';
@@ -46,7 +47,7 @@ class _Shop extends OneItemServer {
 
   @override
   Future<GroupAssigned> assign(String workspaceId, {required String requestId, required String itemId, required int expectedRevision, required String? groupId, bool apply = true}) async {
-    if (refusesGroup) throw const PostgrestException(message: 'not allowed to change what an item costs or sells for', code: 'DKN01');
+    if (refusesGroup) throw const PostgrestException(message: 'not allowed to change what an item costs or sells for', code: DkCode.dkn01);
     return super.assign(workspaceId, requestId: requestId, itemId: itemId, expectedRevision: expectedRevision, groupId: groupId, apply: apply);
   }
 
@@ -102,6 +103,9 @@ String? _source(WidgetTester tester, String parameter) {
   final line = _key('stock-item-source-$parameter');
   return line.evaluate().isEmpty ? null : tester.widget<Text>(line).data;
 }
+
+/// Whether the switch for batches and dates is on.
+bool _followed(WidgetTester tester) => tester.widget<SwitchListTile>(_key('stock-item-use-lots')).value;
 
 /// Opens the form: for a new item, or for [stored].
 Future<void> _open(WidgetTester tester, _Shop shop, {Size size = const Size(390, 844), double text = 1, StockItemConfig? stored, bool lots = true, bool recipes = true, bool variantsFail = false, bool mayPrices = true, OneItemCompositions? made}) async {
@@ -185,9 +189,9 @@ void main() {
     await _open(tester, shop);
     await tester.enterText(_key('stock-new-item-name'), 'Cola');
     await tester.enterText(_key('stock-new-item-price'), '2');
-    expect(tester.widget<SwitchListTile>(_key('stock-item-use-lots')).value, isFalse);
+    expect(_followed(tester), isFalse);
     await _choose(tester, 'stock-item-form-group', 'Drinks');
-    expect(tester.widget<SwitchListTile>(_key('stock-item-use-lots')).value, isTrue);
+    expect(_followed(tester), isTrue);
     expect(_source(tester, 'tracking'), _en.itemGroupFrom('Drinks'));
     // the group above says what Drinks leaves open
     expect(_source(tester, 'inventory_unit'), _en.itemGroupFrom('Goods'));
@@ -204,7 +208,7 @@ void main() {
     await _tap(tester, 'stock-item-use-lots');
     expect(_source(tester, 'tracking'), _en.itemGroupOwn);
     await _tap(tester, 'stock-item-use-group-tracking');
-    expect(tester.widget<SwitchListTile>(_key('stock-item-use-lots')).value, isTrue);
+    expect(_followed(tester), isTrue);
     expect(_source(tester, 'tracking'), _en.itemGroupFrom('Drinks'));
     await _tap(tester, 'stock-item-use-lots');
     await _choose(tester, 'stock-item-form-group', _en.itemGroupAssignNone);
@@ -261,7 +265,7 @@ void main() {
     shop.drinks = [_drinks().first];
     await _tap(tester, 'stock-new-item-save');
     expect(shop.log, isEmpty);
-    expect(tester.widget<SwitchListTile>(_key('stock-item-use-lots')).value, isFalse, reason: 'the group is gone, and with it what it gave');
+    expect(_followed(tester), isFalse, reason: 'the group is gone, and with it what it gave');
     await _tap(tester, 'stock-new-item-save');
     expect(shop.made, 1);
   });
@@ -453,7 +457,8 @@ void main() {
 
   for (final (width, text) in const [(390.0, 1.0), (390.0, 2.0), (768.0, 1.0), (1440.0, 1.0)]) {
     testWidgets('${width.round()} wide, text at ${(text * 100).round()} %: every use opens', (tester) async {
-      await _open(tester, _Shop(), size: Size(width, 900), text: text);
+      await _open(tester, _Shop()..drinks = _drinks(), size: Size(width, 900), text: text);
+      await _choose(tester, 'stock-item-form-group', 'Goods');
       for (final use in ['lots', 'packs', 'variants', 'components']) {
         await _tap(tester, 'stock-item-use-$use');
       }

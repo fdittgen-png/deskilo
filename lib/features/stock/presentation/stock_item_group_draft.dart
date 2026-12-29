@@ -4,14 +4,8 @@
 // whether its value comes from there or is the item's own. The form registers its fields here; it never asks which group
 // said what.
 import '../domain/item_groups.dart';
+import '../domain/stock_config.dart';
 import 'stock_item_form_setup.dart';
-
-/// The chosen group was changed or deleted since the form read it. Its values were read again; nothing was sent.
-class StockItemGroupMoved implements Exception {
-  const StockItemGroupMoved(this.name);
-
-  final String name;
-}
 
 /// What the group field of the form needs.
 class StockItemGroupSetup {
@@ -58,6 +52,9 @@ class StockItemGroupDraft {
 
   /// The settings the stored item keeps its own value of, although it may be the group's.
   final Set<String> _own = {};
+
+  /// The group the last save found changed or deleted; null when it found none.
+  String? moved;
 
   /// The settings the person gave back to the group.
   final Set<String> _given = {};
@@ -170,7 +167,7 @@ class StockItemGroupDraft {
   static const _priced = {ItemGroupParam.priceRounding, ItemGroupParam.targetMargin};
 
   /// Reads the groups again before the chosen one is sent. When it is not the one the form showed, its values are taken in
-  /// anew, what was typed stays, and a [StockItemGroupMoved] says so.
+  /// anew, what was typed stays, and the save is refused with its name in [moved].
   Future<void> verify() async {
     final before = _chain;
     if (before.isEmpty) return;
@@ -179,6 +176,7 @@ class StockItemGroupDraft {
     final now = _chain;
     if (before.length == now.length && before.indexed.every((g) => now[g.$1].id == g.$2.id && now[g.$1].revision == g.$2.revision)) return;
     choose(now.isEmpty ? groups.where((g) => g.id == storedGroup).firstOrNull?.id : groupId);
-    throw StockItemGroupMoved(before.first.name);
+    moved = before.first.name;
+    throw const StockConfigStale();
   }
 }

@@ -71,6 +71,12 @@ class StockReads {
     return {for (final e in effective.params.entries) if (e.value.own) e.key};
   }
 
+  /// The item groups of the business; none where it has none.
+  Future<List<ItemGroup>> itemGroups(String workspaceId) async => await _groups?.groups(workspaceId) ?? const [];
+
+  /// The settings of an item with where each comes from, as a list of one; empty where the business has no groups.
+  Future<List<ItemEffective>> settingsInForce(String workspaceId, String itemId) async => [?await _groups?.effective(workspaceId, itemId)];
+
   /// #4546 -- what the item's group gives it as sale and purchase unit; nothing without groups.
   Future<GroupUnitDefaults> groupUnits(String workspaceId, String itemId) async {
     final groups = _groups;

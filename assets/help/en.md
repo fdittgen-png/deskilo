@@ -4901,6 +4901,8 @@ You want to say what an item is, what it costs, and whether you sell it, buy it 
 - **In sizes or colours**: one line for each size or colour.
 - **Made of other items**: what goes in, and how much.
 
+**The group.** Choose the **Group** of the item, and what the group says goes into the fields: how goods are told apart, the shelf life, the unit, the VAT rate, the sale unit and, for a new item, the home place. Where the group says nothing, the group above it counts. Under such a field stands **From Drinks**. Change the value and the line says **Own value**; **Use the group’s value** takes it back. What you typed before you chose the group stays. What the group gives without a field in this form is listed under it.
+
 **Save** stores all of it. A new item with further uses goes on sale last. If a part is refused, the form names it, says what is saved already, and **Save** goes on from there. If you close the form before that, the item stays in the list, not on sale. A use you switch off says what the save takes away.
 
 **The price.** An item you sell needs one. If you leave it empty, the form asks: *What does it cost? Enter 0 if it is free.* With 0 the item is free of charge: the list, the item's page, the till and your public page say **Free of charge**. An invoice, a quote and a receipt show the amount.

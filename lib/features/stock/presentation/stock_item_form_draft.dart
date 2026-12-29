@@ -208,6 +208,7 @@ class StockItemFormDraft {
     refused = const {};
     taken = null;
     unfinished = false;
+    uses?.group?.moved = null;
     // a new item is not made at a rate nobody could see
     if (start == null && sold && setup.chargesVat && setup.vat.value == null) return l10n.stockReadFailed;
     _theirs = const [];
@@ -263,7 +264,7 @@ class StockItemFormDraft {
 
   /// Why a save was refused with [e], in one sentence.
   String _reason(AppLocalizations l10n, Object e) {
-    if (e case StockItemGroupMoved(:final name)) return l10n.stockItemGroupMoved(name);
+    if (uses?.group?.moved case final name?) return l10n.stockItemGroupMoved(name);
     if (_groupNeedsFinances(e)) return l10n.stockItemGroupFinances(l10n.permManageServices, l10n.permViewFinances);
     if (save.moved case final moved?) return _takeOver(l10n, moved, _theirs);
     if (e is StockServiceMoved) return l10n.refusalChangedMeanwhile;
@@ -334,7 +335,7 @@ class StockItemFormDraft {
 
   /// The field the refusal [e] is about, where the form has one; remembers the item that holds the code.
   String? _refusedField(Object e, StockItemPart? part) {
-    if (e is StockItemGroupMoved || _groupNeedsFinances(e)) return StockItemUsesDraft.groupField;
+    if (uses?.group?.moved != null || _groupNeedsFinances(e)) return StockItemUsesDraft.groupField;
     if (e is! StockConfigRefused) return null;
     final barcode = fields.text(StockItemFormField.barcode).trim().isNotEmpty;
     if (part != null) {

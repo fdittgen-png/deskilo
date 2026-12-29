@@ -49,5 +49,21 @@ void main() {
     final stored = (await commands.item(demoFirstSpaceId, drink.itemId!))!;
     expect((stored.sellable, stored.units.single.factorNum), (true, 6));
     expect((await services.facts(drink.itemId!))!.priceCents, 250);
+
+    // the group writes how the goods are told apart; a value of the item's own stays until it is given back
+    final groups = container.read(itemGroupsProvider);
+    final juice = StockItemSave(services: services, commands: commands, groups: groups, registry: container.read(stockRegistryProvider), workspaceId: demoFirstSpaceId);
+    StockItemValues juiceOf(StockItemMore more) => StockItemValues(name: 'Juice', priceCents: 300, vatRateId: null, unit: 'piece', more: more);
+    Future<(String, int?, bool)> juiceNow() async {
+      final held = (await commands.item(demoFirstSpaceId, juice.itemId!))!;
+      return (held.tracking, held.shelfLifeDays, (await groups.effective(demoFirstSpaceId, juice.itemId!)).params['tracking']!.own);
+    }
+
+    await juice.save(juiceOf(const StockItemMore(groupId: 'demo-group-drinks', tracking: 'lot', shelfLifeDays: 180)));
+    expect(await juiceNow(), ('lot', 180, false));
+    await juice.save(juiceOf(const StockItemMore(groupId: 'demo-group-drinks', tracking: 'expiry', shelfLifeDays: 180)));
+    expect(await juiceNow(), ('expiry', 180, true));
+    await juice.save(juiceOf(const StockItemMore(groupId: 'demo-group-drinks', inherited: {'tracking'}, tracking: 'lot', shelfLifeDays: 180)));
+    expect(await juiceNow(), ('lot', 180, false));
   });
 }

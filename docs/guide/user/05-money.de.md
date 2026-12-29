@@ -2420,6 +2420,8 @@ Sie möchten festlegen, was ein Artikel ist, was er kostet und ob Sie ihn verkau
 - **In Größen oder Farben**: eine Zeile für jede Größe oder Farbe.
 - **Aus anderen Artikeln gemacht**: was hineinkommt und wie viel.
 
+**Die Gruppe.** Wählen Sie die **Gruppe** des Artikels, dann kommt in die Felder, was die Gruppe vorgibt: wie die Ware unterschieden wird, die Haltbarkeit, die Einheit, der Steuersatz, die Verkaufseinheit und bei einem neuen Artikel der Stammplatz. Sagt die Gruppe nichts, gilt die Gruppe darüber. Unter einem solchen Feld steht **Von Getränke**. Ändern Sie den Wert, steht dort **Eigener Wert**; **Wert der Gruppe verwenden** nimmt es zurück. Was Sie vor der Wahl der Gruppe eingegeben haben, bleibt. Was die Gruppe ohne ein Feld in diesem Formular vorgibt, steht unter ihr.
+
 **Speichern** sichert alles zusammen. Ein neuer Artikel mit weiteren Verwendungen kommt zuletzt in den Verkauf. Wird ein Teil abgelehnt, nennt ihn das Formular und sagt, was schon gespeichert ist; **Speichern** macht dort weiter. Schließen Sie das Formular vorher, bleibt der Artikel in der Liste, aber nicht im Verkauf. Eine ausgeschaltete Verwendung sagt, was beim Speichern entfernt wird.
 
 **Der Preis.** Ein Artikel, den Sie verkaufen, braucht einen. Lassen Sie ihn leer, fragt das Formular: *Was kostet er? Geben Sie 0 ein, wenn er kostenlos ist.* Mit 0 ist der Artikel kostenlos: Die Liste, die Seite des Artikels, die Kasse und Ihre öffentliche Seite sagen **Kostenlos**. Eine Rechnung, ein Angebot und ein Beleg zeigen den Betrag.

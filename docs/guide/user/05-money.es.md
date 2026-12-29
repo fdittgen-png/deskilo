@@ -2420,6 +2420,8 @@ Quiere decir qué es un artículo, cuánto cuesta y si lo vende, lo compra o amb
 - **En tallas o colores**: una línea para cada talla o color.
 - **Hecho de otros artículos**: qué lleva y cuánto.
 
+**El grupo.** Elija el **Grupo** del artículo y lo que dice el grupo pasa a los campos: cómo se distingue la mercancía, la duración, la unidad, el tipo de IVA, la unidad de venta y, en un artículo nuevo, su ubicación habitual. Si el grupo no dice nada, cuenta el grupo superior. Debajo de ese campo pone **Del grupo Bebidas**. Si cambia el valor, pone **Valor propio**; **Usar el valor del grupo** lo devuelve. Lo que escribió antes de elegir el grupo se conserva. Lo que el grupo aporta sin un campo en este formulario aparece debajo de él.
+
 **Guardar** lo guarda todo. Un artículo nuevo con más usos sale a la venta al final. Si se rechaza una parte, el formulario la nombra y dice qué está ya guardado; **Guardar** sigue desde ahí. Si usted cierra el formulario antes, el artículo queda en la lista, sin estar a la venta. Un uso desactivado dice qué se quita al guardar.
 
 **El precio.** Un artículo que usted vende necesita uno. Si lo deja vacío, el formulario pregunta: *¿Cuánto cuesta? Introduzca 0 si es gratuito.* Con 0, el artículo es gratuito: la lista, la página del artículo, la caja y su página pública dicen **Gratuito**. Una factura, un presupuesto y un recibo muestran el importe.
