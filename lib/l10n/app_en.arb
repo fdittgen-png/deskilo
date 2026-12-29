@@ -14401,6 +14401,49 @@
   "@businessMoveUnknownHere": {
     "description": "The server is older than the move."
   },
+  "businessMovedCopy": "Copy the address",
+  "@businessMovedCopy": {
+    "description": "The button that copies the address of the new server."
+  },
+  "businessMovedData": "Get my data",
+  "@businessMovedData": {
+    "description": "The button that opens the page on which a person downloads their own data."
+  },
+  "businessMovedLook": "See the business as it was",
+  "@businessMovedLook": {
+    "description": "The button that goes on into the business that has moved; it can only be read."
+  },
+  "businessMovedMeans": "Nothing can be changed here any more. What you see here is the state of that day.",
+  "@businessMovedMeans": {
+    "description": "What the move means for a member, in two sentences."
+  },
+  "businessMovedNot": "This business has not moved.",
+  "@businessMovedNot": {
+    "description": "Shown on the page of a moved business when it is back on this server."
+  },
+  "businessMovedSignIn": "To go on with the business, sign in on the new server with its address.",
+  "@businessMovedSignIn": {
+    "description": "How a member goes on: there is no button that opens the new server yet."
+  },
+  "businessMovedTitle": "This business has moved",
+  "@businessMovedTitle": {
+    "description": "The title of the page a member meets first when the business has moved to another server."
+  },
+  "businessMovedTo": "This business is now at {name}, {address}, since {date}.",
+  "@businessMovedTo": {
+    "description": "Where the business is now: the name and the address of the new server, and the day it moved.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "businessRestAlready": "This business is at rest already.",
   "@businessRestAlready": {
     "description": "the business rests already"
@@ -19980,6 +20023,70 @@
         "description": "the amount, arrives formatted"
       }
     }
+  },
+  "creditVoidConfirm": "Mark credit note {number} as erroneous? This cannot be undone.",
+  "@creditVoidConfirm": {
+    "description": "Question before a credit note is marked erroneous; the same as invoiceVoidConfirm for an invoice. number is the reference of the credit note.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the credit note, a reference"
+      }
+    }
+  },
+  "creditVoidGoodsAgain": "What stays here can be sent again or credited anew.",
+  "@creditVoidGoodsAgain": {
+    "description": "below the answers, when goods that stay can be sent again"
+  },
+  "creditVoidGoodsCreditOnly": "Can only be credited anew.",
+  "@creditVoidGoodsCreditOnly": {
+    "description": "Below a line of goods of a credit note to cancel whose goods cannot be sent again."
+  },
+  "creditVoidGoodsGone": "Went out again",
+  "@creditVoidGoodsGone": {
+    "description": "answer: those goods left again for the customer"
+  },
+  "creditVoidGoodsHere": "Stay here",
+  "@creditVoidGoodsHere": {
+    "description": "answer: the goods a cancelled credit note brought in stay in the stock"
+  },
+  "creditVoidGoodsNotThere": "No longer at {place}: {goods}. Nothing was cancelled.",
+  "@creditVoidGoodsNotThere": {
+    "description": "why a credit note was not cancelled: goods said to have left lie elsewhere",
+    "placeholders": {
+      "goods": {
+        "type": "String",
+        "description": "the name of the goods"
+      },
+      "place": {
+        "type": "String",
+        "description": "the name of the place"
+      }
+    }
+  },
+  "creditVoidGoodsOrderClosed": "Order {number} is closed. “Stay here” opens it again.",
+  "@creditVoidGoodsOrderClosed": {
+    "description": "Below a line of goods of a credit note to cancel that left on a closed order; number is the reference of the order. The words in quotes are the answer creditVoidGoodsHere.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the order, a reference"
+      }
+    }
+  },
+  "creditVoidGoodsPlace": "Place: {place}",
+  "@creditVoidGoodsPlace": {
+    "description": "the place the goods lie at, under the line",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "description": "the name of the place, or several"
+      }
+    }
+  },
+  "creditVoided": "Credit note marked as erroneous.",
+  "@creditVoided": {
+    "description": "Said once a credit note was marked erroneous."
   },
   "customerAddressAdd": "New address",
   "@customerAddressAdd": {
@@ -27422,6 +27529,16 @@
   "@eventOpenSource": {
     "description": "#2573 open the purchase an expense request was filed as"
   },
+  "eventOrderOpenAgain": "Order {number} is open again",
+  "@eventOrderOpenAgain": {
+    "description": "the line of an event: cancelling a credit note opened a closed order again; the number is the order reference",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the order, a reference"
+      }
+    }
+  },
   "eventOutcomeApplied": "Done",
   "@eventOutcomeApplied": {
     "description": "#3067 the name of the status mark on an event row"
@@ -28429,6 +28546,24 @@
   "eventVoidGoodsBack": "{lines, plural, one{Goods of one line: are back} other{Goods of {lines} lines: are back}}",
   "@eventVoidGoodsBack": {
     "description": "Goods of a cancelled invoice: eventVoidGoodsBack",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      }
+    }
+  },
+  "eventVoidGoodsGone": "{lines, plural, one{Goods of one line: went out again} other{Goods of {lines} lines: went out again}}",
+  "@eventVoidGoodsGone": {
+    "description": "what whoever approves the cancellation of a credit note reads",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      }
+    }
+  },
+  "eventVoidGoodsHere": "{lines, plural, one{Goods of one line: stay here} other{Goods of {lines} lines: stay here}}",
+  "@eventVoidGoodsHere": {
+    "description": "what whoever approves the cancellation of a credit note reads",
     "placeholders": {
       "lines": {
         "type": "int"
@@ -56214,6 +56349,20 @@
   "@orderEventOther": {
     "description": "sales orders: history, an event this version of the app does not know"
   },
+  "orderEventReopened": "Rest open again",
+  "@orderEventReopened": {
+    "description": "the history of an order: its closed rest is open again"
+  },
+  "orderEventReopenedBy": "Rest open again: credit note {number} cancelled",
+  "@orderEventReopenedBy": {
+    "description": "the history of an order: its closed rest is open again, with the credit note whose cancellation did it; the number is the credit note reference",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the credit note, a reference"
+      }
+    }
+  },
   "orderEventTracked": "Carrier or tracking code of a delivery updated",
   "@orderEventTracked": {
     "description": "A step in the history of an order."
@@ -66843,6 +66992,22 @@
   "@purchaseOrderUnitPrice": {
     "description": "#3307 purchase orders"
   },
+  "purchaseOrderVariantGone": "This variant is no longer in use.",
+  "@purchaseOrderVariantGone": {
+    "description": "Helper under the variant of an order line that is no longer offered for new lines."
+  },
+  "purchaseOrderVariantLater": "Left open, the variant is asked when the goods arrive.",
+  "@purchaseOrderVariantLater": {
+    "description": "Helper under the variant of an order line that is still open."
+  },
+  "purchaseOrderVariantOpen": "Not chosen yet",
+  "@purchaseOrderVariantOpen": {
+    "description": "Choice in the form of a purchase order: the line does not name a variant of its item yet."
+  },
+  "purchaseOrderVariantUnknown": "This variant does not belong to the item, or it is no longer in use. Choose another one.",
+  "@purchaseOrderVariantUnknown": {
+    "description": "Problem under the variant of an order line the server refused."
+  },
   "purchaseOrderVatRate": "VAT rate (%)",
   "@purchaseOrderVatRate": {
     "description": "#3307 purchase orders"
@@ -71052,6 +71217,48 @@
   "@refusalMoneyLocaleLocked": {
     "description": "#2332: refusalMoneyLocaleLocked"
   },
+  "refusalMoveCodeMember": "This account is a member of the business already. Sign in with the account the code belongs to.",
+  "@refusalMoveCodeMember": {
+    "description": "DKR30, reason member_already"
+  },
+  "refusalMoveCodeRests": "The business does not work here at the moment. Try again later.",
+  "@refusalMoveCodeRests": {
+    "description": "DKR31: the business rests on the new server"
+  },
+  "refusalMoveCodeTaken": "Another account took your place on {day}. Tell the owner of the business.",
+  "@refusalMoveCodeTaken": {
+    "description": "DKR29, reason taken: another account got this membership without the code; day arrives formatted",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalMoveCodeTries": "Too many wrong codes. Wait an hour, then try again.",
+  "@refusalMoveCodeTries": {
+    "description": "DKR32, reason tries"
+  },
+  "refusalMoveCodeUnknown": "Nobody waits here with this code. Read it again on the old server.",
+  "@refusalMoveCodeUnknown": {
+    "description": "DKR28, reason unknown"
+  },
+  "refusalMoveCodeUsed": "This code was used on {day}. If that was not you, tell the owner of the business.",
+  "@refusalMoveCodeUsed": {
+    "description": "DKR29, reason used: somebody confirmed with this code before; day arrives formatted",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalMoveGone": "The business does not let this membership in any more. Ask its owner.",
+  "@refusalMoveGone": {
+    "description": "DKR35: the membership ended meanwhile, or a rule of the business refuses it"
+  },
+  "refusalMoveNoCode": "There is no code for you here: the business has not moved, or it moved without one. Ask its owner.",
+  "@refusalMoveNoCode": {
+    "description": "DKR33, reason no_code: on the old server"
+  },
   "refusalMoveNotOwner": "Only the owner decides where the business goes.",
   "@refusalMoveNotOwner": {
     "description": "DKR27, reason not_owner"
@@ -71059,6 +71266,10 @@
   "refusalMoveOtherBusiness": "This place was made for another business.",
   "@refusalMoveOtherBusiness": {
     "description": "DKR27, reason other_business"
+  },
+  "refusalMovePaused": "Your membership is paused, so there is no code for you. Ask the owner of the business.",
+  "@refusalMovePaused": {
+    "description": "DKR34, reason paused: on the old server"
   },
   "refusalMovePlaceTaken": "This place is taken or was used before. Ask the operator of the new server for a new one.",
   "@refusalMovePlaceTaken": {
@@ -77420,7 +77631,7 @@
   "@searchWordsFunctionStandaloneInvoicing": {
     "description": "Words a person may type to find the function of the customers' projects and invoices; never shown"
   },
-  "searchWordsFunctionStockManagement": "inventory, warehouse, products, cupboard, storage room, delivered not invoiced, goods still with the customer, received back, goods of a cancelled invoice",
+  "searchWordsFunctionStockManagement": "inventory, warehouse, products, cupboard, storage room, delivered not invoiced, goods still with the customer, received back, goods of a cancelled invoice, goods of a cancelled credit note, open an order again",
   "@searchWordsFunctionStockManagement": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Stock: items, places, deliveries, moves\"; words a person would type, not a translation"
   },
@@ -92395,6 +92606,16 @@
   "stockPutAwayNothing": "Nothing is left to put away.",
   "@stockPutAwayNothing": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayOrdered": "Ordered: {variant}",
+  "@stockPutAwayOrdered": {
+    "description": "Put-away of a delivery: the variant the order names; another one may have arrived.",
+    "placeholders": {
+      "variant": {
+        "type": "String",
+        "example": "Colour: Red"
+      }
+    }
   },
   "stockPutAwayOwnPlaces": "Each item into its own place",
   "@stockPutAwayOwnPlaces": {

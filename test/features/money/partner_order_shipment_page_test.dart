@@ -25,11 +25,11 @@ const _phone = Size(390, 844), _desk = Size(1440, 900);
 final _today = DateTime(2026, 12, 27);
 
 /// Two lines of 5, the second shipped on a day of its own; [told] false: the supplier said nothing.
-PurchaseOrder _order({bool told = true}) => PurchaseOrder.fromJson({
+PurchaseOrder _order({String variant = '', bool told = true}) => PurchaseOrder.fromJson({
   'id': 'o1', 'reference': '2026-0004', 'supplier_id': 's1', 'supplier_name': 'Boismont', 'state': 'sent',
   'currency': 'EUR', 'revision': 1, 'expected_on': '2026-12-30', if (told) 'seller_ships_on': '2027-01-04',
   'lines': [
-    {'line_no': 1, 'description': 'Mats', 'quantity': 5, 'unit_price_cents': 100, if (told) 'seller_ships_on': '2027-01-04'},
+    {'line_no': 1, 'description': 'Mats', 'variant': variant, 'quantity': 5, 'unit_price_cents': 100, if (told) 'seller_ships_on': '2027-01-04'},
     {'line_no': 2, 'description': 'Belts', 'quantity': 5, 'unit_price_cents': 100, if (told) 'seller_ships_on': '2027-01-08'},
   ],
 });
@@ -83,6 +83,7 @@ Future<FakePurchaseOrderRepository> _open(
   _Server server, {
   bool told = true,
   bool linkedOrders = true,
+  String variant = '',
   Size size = _phone,
   double text = 1,
 }) async {
@@ -91,7 +92,7 @@ Future<FakePurchaseOrderRepository> _open(
   tester.platformDispatcher.textScaleFactorTestValue = text;
   addTearDown(tester.view.reset);
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-  final order = _order(told: told);
+  final order = _order(told: told, variant: variant);
   final orders = FakePurchaseOrderRepository(suppliers: () => const [], services: () => const [], now: () => _today)
     ..orders.add(order);
   await pumpApp(
@@ -166,6 +167,19 @@ void main() {
     final card = find.byKey(const ValueKey('purchase-order-on-its-way'));
     final help = tester.widget<HelpDot>(find.descendant(of: card, matching: find.byType(HelpDot)));
     expect(help.anchor, 'user.money.orders.shipment');
+  });
+
+  testWidgets('what the supplier ships and has shipped names the variant that is ordered', (tester) async {
+    await _open(tester, _Server(shipment: _shipment), variant: 'Colour: Red', size: _desk);
+    final sent = find.byKey(const ValueKey('purchase-order-sent-delivery-1'));
+    expect(find.descendant(of: sent, matching: find.textContaining('Mats · Colour: Red')), findsOneWidget);
+  });
+
+  testWidgets('a variant the order leaves open is read from what the supplier sends', (tester) async {
+    final lines = [for (final l in _shipment['lines']! as List) {...l as Map<String, Object?>, if (l['line_no'] == 1) 'variant': 'Farbe: Rot'}];
+    await _open(tester, _Server(shipment: {..._shipment, 'lines': lines}), size: _desk);
+    final sent = find.byKey(const ValueKey('purchase-order-sent-delivery-1'));
+    expect(find.descendant(of: sent, matching: find.textContaining('Mats · Farbe: Rot')), findsOneWidget);
   });
 
   testWidgets('the tracking code is copied', (tester) async {

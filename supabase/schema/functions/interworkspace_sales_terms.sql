@@ -34,6 +34,7 @@ begin
       'id', v_in ->> 'line_id', 'description', v_in ->> 'description', 'quantity', v_in ->> 'quantity',
       'unit', case when v_in ? 'unit' then jsonb_build_object('code', v_in #>> '{unit,code}', 'label', v_in #>> '{unit,label}') end,
       'unit_price_cents', v_cents::bigint,
+      'variant', public.stock_variant_label((v_in ->> 'variant_id')::uuid),
       'article_code', public.interworkspace_seller_code(p_workspace_id, (v_in ->> 'item_id')::uuid, (v_in ->> 'variant_id')::uuid),
       'service', case when v_in ->> 'service_id' is not null or v_in ->> 'supply' = 'property' or jsonb_typeof(v_in -> 'charge') = 'object'
         or v_in ->> 'supply' <> 'goods' and exists (select 1 from public.workspace_units u

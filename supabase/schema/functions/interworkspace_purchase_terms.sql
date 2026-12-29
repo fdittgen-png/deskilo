@@ -14,9 +14,10 @@ AS $function$
         'unit', case when l.unit <> '' then jsonb_build_object('code', l.unit, 'label', coalesce(
           (select u.label from public.workspace_units u where u.workspace_id = l.workspace_id and u.code = l.unit), l.unit)) end,
         'unit_price_cents', l.unit_price_cents,
-        'article_code', c.code, 'several_codes', case when c.several then true end) order by l.line_no)
+        'article_code', c.code, 'several_codes', case when c.several then true end,
+        'variant', public.stock_variant_label(l.variant_id), 'code_of_item', case when c.of_item then true end) order by l.line_no)
       from public.purchase_order_lines l
-     cross join lateral public.interworkspace_purchase_code(l.workspace_id, p_order.supplier_id, l.service_id) c
+     cross join lateral public.interworkspace_purchase_variant_code(l.workspace_id, p_order.supplier_id, l.service_id, l.variant_id) c
      where l.order_id = p_order.id)))
     from public.workspaces w where w.id = p_order.workspace_id;
 $function$

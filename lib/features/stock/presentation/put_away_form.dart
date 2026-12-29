@@ -179,6 +179,10 @@ extension PutAwayForm on PutAwayDraft {
         AppDropdownField<String?>(
           key: ValueKey('putaway-$n-variant'),
           label: l10n.stockPutAwayVariant,
+          helper: switch (orderedVariant(n)) {
+            '' => null,
+            final name => l10n.stockPutAwayOrdered(name),
+          },
           value: p.variant,
           items: [for (final v in variants) (v.id, v.label)],
           onChanged: (v) {

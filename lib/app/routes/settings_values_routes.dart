@@ -6,7 +6,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/routes.dart';
 import '../../core/settings/settings.dart';
+import '../../features/directory/presentation/account_portal_entry.dart';
 import '../../features/mcp/presentation/business_move_screen.dart';
+import '../../features/mcp/presentation/business_moved_screen.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/presentation/screens/settings_values_screen.dart';
@@ -14,7 +16,7 @@ import '../route_access.dart';
 import '../route_env.dart';
 
 /// The two addresses of the settings values, both only while single values may be changed, and the move of the business to another
-/// server, for its owner alone.
+/// server: for its owner before it, and for each member after it.
 List<GoRoute> settingsValuesRoutes(RouteEnv env) => [
   GoRoute(
     path: Routes.businessMove,
@@ -27,6 +29,8 @@ List<GoRoute> settingsValuesRoutes(RouteEnv env) => [
     ),
     builder: (context, state) => const BusinessMoveScreen(),
   ),
+  // no function closes it: the server let the business go, so its page shows whatever is switched on
+  GoRoute(path: Routes.businessMoved, builder: (context, state) => const BusinessMovedScreen(actions: [AccountPortalEntry()])),
   GoRoute(
     path: Routes.settingsValues,
     redirect: env.guard(

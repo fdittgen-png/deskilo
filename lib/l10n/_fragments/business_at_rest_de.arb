@@ -62,5 +62,14 @@
   "refusalMoveOtherBusiness": "Dieser Platz wurde für einen anderen Betrieb gemacht.",
   "refusalMoveSameServer": "Dieser Platz ist auf genau diesem Server.",
   "refusalMovePlaceTaken": "Dieser Platz ist vergeben oder wurde schon benutzt. Bitten Sie den Betreiber des neuen Servers um einen neuen.",
-  "refusalMoveReleased": "Dieser Server hat den Betrieb schon abgegeben."
+  "refusalMoveReleased": "Dieser Server hat den Betrieb schon abgegeben.",
+  "refusalMoveCodeUnknown": "Mit diesem Code wartet hier niemand. Lesen Sie ihn auf dem alten Server noch einmal nach.",
+  "refusalMoveCodeUsed": "Dieser Code wurde am {day} benutzt. Wenn Sie das nicht waren, sagen Sie es dem Inhaber des Betriebs.",
+  "refusalMoveCodeTaken": "Ein anderes Konto hat Ihren Platz am {day} übernommen. Sagen Sie es dem Inhaber des Betriebs.",
+  "refusalMoveCodeMember": "Dieses Konto ist schon Mitglied des Betriebs. Melden Sie sich mit dem Konto an, zu dem der Code gehört.",
+  "refusalMoveCodeRests": "Der Betrieb arbeitet hier im Moment nicht. Versuchen Sie es später noch einmal.",
+  "refusalMoveCodeTries": "Zu viele falsche Codes. Warten Sie eine Stunde und versuchen Sie es dann noch einmal.",
+  "refusalMoveNoCode": "Hier gibt es keinen Code für Sie: Der Betrieb ist nicht umgezogen, oder er ist ohne Code umgezogen. Fragen Sie den Inhaber.",
+  "refusalMovePaused": "Ihre Mitgliedschaft ist pausiert, deshalb gibt es keinen Code für Sie. Fragen Sie den Inhaber des Betriebs.",
+  "refusalMoveGone": "Der Betrieb lässt diese Mitgliedschaft nicht mehr zu. Fragen Sie den Inhaber."
 }

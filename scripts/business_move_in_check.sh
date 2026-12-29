@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # One business goes out of one database and into another (scripts/business_move.py in). First everything that must not pass, each time
 # with the other database as before: a connection that breaks in the middle, an id taken, a changed copy, a key that leads out of the
-# business, a person of this server. Then the business comes in, whole and at rest, a second run changes nothing, and what is written
+# business, a person of this server. An order it still has open with a neighbour stops it before, a finished one does not. Then the business comes in, whole and at rest, a second run changes nothing, and what is written
 # there goes on to where it came from: a record of the first server is found by its reference, and only by somebody who may see it.
 #
 # The two databases are copies nobody else uses meanwhile; what is put there is taken away at the end.
@@ -54,8 +54,37 @@ sign_up "$b" "$owner" move-owner
 sign_up "$b" "$stranger" move-stranger
 sql "$b" "insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by) values ('$elsewhere', 'Move elsewhere', 'FR', 'EUR', 'Europe/Paris', '$owner');" > /dev/null
 
+# It bought from its neighbour on the first server: an order of the two with both documents, over a link of each side, and an invoice
+# that came over it.
+neighbour=$(sql "$a" "select id from public.workspaces where name = 'Restore B';")
+sql "$a" "insert into public.members (id, workspace_id, status) values ('00000000-0000-4000-8000-00000000d1a0', '$neighbour', 'customer');
+insert into public.suppliers (id, workspace_id, supplier_number, name) values ('00000000-0000-4000-8000-00000000d1a1', '$business', 'S-1', 'Neighbour');
+insert into public.billing_party_links (id, workspace_id, member_id, target_workspace_id, state, request_id, decided_at)
+values ('00000000-0000-4000-8000-00000000d1a2', '$neighbour', '00000000-0000-4000-8000-00000000d1a0', '$business', 'confirmed', gen_random_uuid(), now());
+insert into public.party_links (id, workspace_id, subject_kind, supplier_id, target_workspace_id, state, request_id, decided_at)
+values ('00000000-0000-4000-8000-00000000d1a3', '$business', 'supplier', '00000000-0000-4000-8000-00000000d1a1', '$neighbour', 'confirmed', gen_random_uuid(), now());
+insert into public.customer_orders (id, workspace_id, subject_member_id, reference, status) values ('00000000-0000-4000-8000-00000000d1a4', '$neighbour', '00000000-0000-4000-8000-00000000d1a0', 'SO-MOVE-7', 'confirmed');
+insert into public.purchase_orders (id, workspace_id, year, number, supplier_id, state, currency, created_by_member_id, sent_at, sent_via)
+select '00000000-0000-4000-8000-00000000d1a5', '$business', 2026, 9004, '00000000-0000-4000-8000-00000000d1a1', 'sent', 'EUR', m.id, now(), 'print'
+  from public.members m where m.workspace_id = '$business' and m.is_owner limit 1;
+insert into public.interworkspace_orders (workspace_id, buyer_workspace_id, billing_link_id, party_link_id, origin, sales_order_id, purchase_order_id, state, document_revision, payload, digest, proposed_request_id, answered_at)
+values ('$neighbour', '$business', '00000000-0000-4000-8000-00000000d1a2', '00000000-0000-4000-8000-00000000d1a3', 'sales_order', '00000000-0000-4000-8000-00000000d1a4', '00000000-0000-4000-8000-00000000d1a5',
+  'linked', 1, '{}', 'x', gen_random_uuid(), now());
+insert into public.einvoice_inbox (workspace_id, origin, source_invoice_id, link_id, lines, document_type, invoice_number, issue_date, currency, supplier_name, supplier_id, net_cents, tax_cents, gross_cents)
+values ('$business', 'linked', gen_random_uuid(), '00000000-0000-4000-8000-00000000d1a3', '[]', '380', 'NEIGHBOUR-1', '2026-12-01', 'EUR', 'Neighbour', '00000000-0000-4000-8000-00000000d1a1', 1000, 200, 1200);" > /dev/null
+move "$a" out "$business" "$scratch/tied"
+ends 'an open order with a neighbour' 1 "sales order SO-MOVE-7 of the business $neighbour, purchase order 2026-9004 of this business"
+[[ ! -e "$scratch/tied" ]] || fail 'a refused copy left a folder'
+sql "$a" "update public.customer_orders set status = 'invoiced' where id = '00000000-0000-4000-8000-00000000d1a4';
+update public.purchase_orders set state = 'received' where id = '00000000-0000-4000-8000-00000000d1a5';
+update public.billing_party_links set state = 'revoked', revoked_at = now() where id = '00000000-0000-4000-8000-00000000d1a2';
+update public.party_links set state = 'revoked', revoked_at = now() where id = '00000000-0000-4000-8000-00000000d1a3';" > /dev/null
+theirs="select md5(string_agg(o::text, ',')) from public.interworkspace_orders o where o.workspace_id = '$neighbour';"
+shared=$(sql "$a" "$theirs")
+
 move "$a" out "$business" "$scratch/copy"
-ends 'a business is copied' 0
+ends 'a business with a finished order is copied' 0
+[[ -n "$shared" && "$shared" == "$(sql "$a" "$theirs")" ]] || fail 'the neighbour lost its finished order'
 grep -q '"verified"' "$scratch/copy/manifest.json" || fail 'the copy does not say how its invoice is judged'
 
 # Every row of every table that is not of the business, before and after.
@@ -144,6 +173,11 @@ move "$b" in "$scratch/copy" --owner "$owner"
 ends 'the business comes in' 0 'each read back and compared'
 echo "$said" | head -3
 [[ "$before" == "$(sql "$b" "$rest")" ]] || fail 'something of another business changed'
+# Its own order and the invoice of the neighbour came; what the two shared did not. That each figure is equal the script compared itself.
+own="select concat_ws('|', (select p.reference || ' ' || p.state from public.purchase_orders p where p.workspace_id = '$business' and p.number = 9004),
+  (select i.invoice_number || ' ' || i.gross_cents || ' ' || i.source_invoice_id from public.einvoice_inbox i where i.workspace_id = '$business' and i.origin = 'linked'));"
+[[ "$(sql "$b" "$own")" == '2026-9004 received|NEIGHBOUR-1 1200 '?* && "$(sql "$b" "$own")" == "$(sql "$a" "$own")" ]] || fail 'its own documents of the finished order did not come'
+[[ "$(sql "$b" "select (select count(*) from public.interworkspace_orders) + (select count(*) from public.party_links where workspace_id = '$business');")" == 0 ]] || fail 'a row of two businesses came along'
 # The two sheets for the owner: the same but for the lines of server and day, and with the figures the app shows.
 diff <(sed 4,5d "$scratch/copy/owner-sheet-old-server.txt") <(sed 4,5d "$scratch/copy/owner-sheet-new-server.txt") || fail 'the two sheets for the owner differ'
 [[ -z "$(find "$scratch/copy" -name 'owner-sheet-*' -perm +077 2> /dev/null || find "$scratch/copy" -name 'owner-sheet-*' -perm /077)" ]] || fail 'others can read the sheet'

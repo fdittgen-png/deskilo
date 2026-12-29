@@ -26,7 +26,7 @@ begin
    where o ->> 'id' = 'directory.availability.read';
   select w.timezone into v_tz
     from public.workspaces w join public.public_workspace_cards c on c.workspace_id = w.id
-   where w.id = p_workspace and public.feature_effective(w.id, 'publicListings');
+   where w.id = p_workspace and public.feature_effective(w.id, 'publicListings') and not public.business_moved_away(w.id);
   v_answer := jsonb_build_object('checked_at', v_now,
     'expires_at', v_now + make_interval(secs => (v_limits ->> 'answer_ttl_seconds')::integer),
     'time_zone', coalesce(v_tz, 'UTC'));

@@ -5334,6 +5334,14 @@
   "businessMoveStandsIn": "Si trova in: {country}",
   "businessMoveTitle": "Trasferire su un altro server",
   "businessMoveUnknownHere": "Questo server non può ancora lasciar andare un’attività. Il suo gestore deve prima aggiornarlo.",
+  "businessMovedCopy": "Copia l’indirizzo",
+  "businessMovedData": "Ottieni i miei dati",
+  "businessMovedLook": "Vedi l’attività com’era",
+  "businessMovedMeans": "Qui non si può più modificare nulla. Ciò che vede qui è lo stato di quel giorno.",
+  "businessMovedNot": "Questa attività non si è trasferita.",
+  "businessMovedSignIn": "Per continuare con l’attività, acceda al nuovo server con il suo indirizzo.",
+  "businessMovedTitle": "Questa attività si è trasferita",
+  "businessMovedTo": "Questa attività è ora presso {name}, {address}, dal {date}.",
   "businessRestAlready": "Questa azienda è già a riposo.",
   "businessRestArrived": "È arrivata da un altro server",
   "businessRestArrivedWhy": "Questa copia è arrivata da un altro server e non è partita. Parte quando il trasferimento è concluso, non risvegliandola.",
@@ -7245,6 +7253,69 @@
   "creditStoryPaidBack": "{amount} rimborsati",
   "creditStoryPayBackWaits": "{amount} da rimborsare, in attesa della seconda approvazione",
   "creditStoryToPayBack": "{amount} da rimborsare",
+  "creditVoidConfirm": "Segnare la nota di credito {number} come errata? L'operazione è irreversibile.",
+  "@creditVoidConfirm": {
+    "description": "Question before a credit note is marked erroneous; the same as invoiceVoidConfirm for an invoice.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "creditVoidGoodsAgain": "Ciò che resta qui può essere rispedito o inserito in una nuova nota di credito.",
+  "@creditVoidGoodsAgain": {
+    "description": "below the answers, when goods that stay can be sent again"
+  },
+  "creditVoidGoodsCreditOnly": "Può solo essere inserita in una nuova nota di credito.",
+  "@creditVoidGoodsCreditOnly": {
+    "description": "Below a line of goods of a credit note to cancel whose goods cannot be sent again."
+  },
+  "creditVoidGoodsGone": "È uscita di nuovo",
+  "@creditVoidGoodsGone": {
+    "description": "answer: those goods left again for the customer"
+  },
+  "creditVoidGoodsHere": "Resta qui",
+  "@creditVoidGoodsHere": {
+    "description": "answer: the goods a cancelled credit note brought in stay in the stock"
+  },
+  "creditVoidGoodsNotThere": "Non è più in {place}: {goods}. Non è stato annullato nulla.",
+  "@creditVoidGoodsNotThere": {
+    "description": "why a credit note was not cancelled: goods said to have left lie elsewhere",
+    "placeholders": {
+      "goods": {
+        "type": "String",
+        "description": "the name of the goods"
+      },
+      "place": {
+        "type": "String",
+        "description": "the name of the place"
+      }
+    }
+  },
+  "creditVoidGoodsOrderClosed": "L’ordine {number} è chiuso. «Resta qui» lo riapre.",
+  "@creditVoidGoodsOrderClosed": {
+    "description": "Below a line of goods of a credit note to cancel that left on a closed order. The words in quotes are the answer creditVoidGoodsHere.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the order, a reference"
+      }
+    }
+  },
+  "creditVoidGoodsPlace": "Luogo: {place}",
+  "@creditVoidGoodsPlace": {
+    "description": "the place the goods lie at, under the line",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "description": "the name of the place, or several"
+      }
+    }
+  },
+  "creditVoided": "Nota di credito contrassegnata come errata.",
+  "@creditVoided": {
+    "description": "Said once a credit note was marked erroneous."
+  },
   "customerAddressAdd": "Nuovo indirizzo",
   "customerAddressArchivedRefused": "Un indirizzo archiviato non può essere quello predefinito. Ripristinarlo prima.",
   "customerAddressCountryUnknown": "Scegliere un paese dall’elenco.",
@@ -10527,6 +10598,16 @@
   "eventMemberAbsenceLine": "{person} sarà assente",
   "eventMemberRolesLeft": "{actor} se n'è andato: {roles}. Restano senza questa persona.",
   "eventOpenSource": "Apri il documento di acquisto",
+  "eventOrderOpenAgain": "L’ordine {number} è di nuovo aperto",
+  "@eventOrderOpenAgain": {
+    "description": "the line of an event: cancelling a credit note opened a closed order again; the number is the order reference",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the order, a reference"
+      }
+    }
+  },
   "eventOutcomeApplied": "Fatto",
   "eventOutcomeConfirmed": "Confermato",
   "eventOutcomePending": "In attesa di una decisione",
@@ -10802,6 +10883,24 @@
   "eventVoidGoodsBack": "{lines, plural, one{Merce di una riga: tornata} other{Merce di {lines} righe: tornata}}",
   "@eventVoidGoodsBack": {
     "description": "Goods of a cancelled invoice: eventVoidGoodsBack",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      }
+    }
+  },
+  "eventVoidGoodsGone": "{lines, plural, one{Merce di una riga: è uscita di nuovo} other{Merce di {lines} righe: è uscita di nuovo}}",
+  "@eventVoidGoodsGone": {
+    "description": "what whoever approves the cancellation of a credit note reads",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      }
+    }
+  },
+  "eventVoidGoodsHere": "{lines, plural, one{Merce di una riga: resta qui} other{Merce di {lines} righe: resta qui}}",
+  "@eventVoidGoodsHere": {
+    "description": "what whoever approves the cancellation of a credit note reads",
     "placeholders": {
       "lines": {
         "type": "int"
@@ -21742,6 +21841,20 @@
   "orderEventDelivered": "Merce consegnata",
   "orderEventInvoiced": "Fatturato con il n. {number}",
   "orderEventOther": "Modificato",
+  "orderEventReopened": "Resto di nuovo aperto",
+  "@orderEventReopened": {
+    "description": "the history of an order: its closed rest is open again"
+  },
+  "orderEventReopenedBy": "Resto di nuovo aperto: nota di credito {number} annullata",
+  "@orderEventReopenedBy": {
+    "description": "the history of an order: its closed rest is open again, with the credit note whose cancellation did it; the number is the credit note reference",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the credit note, a reference"
+      }
+    }
+  },
   "orderEventTracked": "Corriere o codice di tracciamento di una consegna aggiornato",
   "orderEventWhenWho": "{when} · {who}",
   "orderFeatureOff": "Gli ordini clienti sono disattivati in questa attività.",
@@ -24959,6 +25072,10 @@
   "purchaseOrderSupplier": "Fornitore",
   "purchaseOrderUnit": "Unità (es. scatola)",
   "purchaseOrderUnitPrice": "Prezzo unitario IVA esclusa",
+  "purchaseOrderVariantGone": "Questa variante non è più in uso.",
+  "purchaseOrderVariantLater": "Se resta aperta, la variante viene chiesta al ricevimento della merce.",
+  "purchaseOrderVariantOpen": "Non ancora scelta",
+  "purchaseOrderVariantUnknown": "Questa variante non è dell’articolo o non è più in uso. Ne scelga un’altra.",
   "purchaseOrderVatRate": "Aliquota IVA (%)",
   "purchaseOrderVatUndecided": "Scelga un’aliquota IVA, o Senza IVA.",
   "purchaseOrdersEmpty": "Ancora nessun ordine. Un nuovo ordine inizia come bozza da modificare, stampare e inviare.",
@@ -26444,8 +26561,17 @@
   "@refusalMoneyLocaleLocked": {
     "description": "#2332: refusalMoneyLocaleLocked"
   },
+  "refusalMoveCodeMember": "Questo account è già membro dell’azienda. Acceda con l’account a cui appartiene il codice.",
+  "refusalMoveCodeRests": "L’azienda al momento non lavora qui. Riprovi più tardi.",
+  "refusalMoveCodeTaken": "Un altro account ha preso il Suo posto il {day}. Avvisi il titolare dell’azienda.",
+  "refusalMoveCodeTries": "Troppi codici errati. Attenda un’ora, poi riprovi.",
+  "refusalMoveCodeUnknown": "Qui nessuno attende con questo codice. Lo rilegga sul vecchio server.",
+  "refusalMoveCodeUsed": "Questo codice è stato usato il {day}. Se non è stato Lei, avvisi il titolare dell’azienda.",
+  "refusalMoveGone": "L’azienda non ammette più questa iscrizione. Chieda al titolare.",
+  "refusalMoveNoCode": "Qui non c’è un codice per Lei: l’azienda non si è trasferita, o lo ha fatto senza codice. Chieda al titolare.",
   "refusalMoveNotOwner": "Solo il proprietario decide dove va l’azienda.",
   "refusalMoveOtherBusiness": "Questo posto è stato preparato per un’altra azienda.",
+  "refusalMovePaused": "La Sua iscrizione è in pausa, quindi non c’è un codice per Lei. Chieda al titolare dell’azienda.",
   "refusalMovePlaceTaken": "Questo posto è occupato o è già stato usato. Ne chieda uno nuovo al gestore del nuovo server.",
   "refusalMovePlaceText": "Questa non è la riga del nuovo server, o non è completa. Copi la riga intera.",
   "refusalMoveReleased": "Questo server ha già lasciato andare l’azienda.",
@@ -29757,7 +29883,7 @@
   "searchWordsFunctionSessions": "orario, yoga, palestra, insegnante, istruttore",
   "searchWordsFunctionSpaceRental": "affittare una sala, affittare, noleggiare",
   "searchWordsFunctionStandaloneInvoicing": "margine per progetto, ore per progetto, redditività dei progetti",
-  "searchWordsFunctionStockManagement": "inventario, giacenza, prodotti, armadio, ripostiglio, consegnato non fatturato, merce ancora dal cliente, ricevuto indietro, merce di una fattura annullata",
+  "searchWordsFunctionStockManagement": "inventario, giacenza, prodotti, armadio, ripostiglio, consegnato non fatturato, merce ancora dal cliente, ricevuto indietro, merce di una fattura annullata, merce di una nota di credito annullata, riaprire un ordine",
   "searchWordsFunctionStockRecipes": "ricetta, ingredienti, distinta base, kit, confezione, piatto, menù, componenti, porzioni",
   "searchWordsFunctionStockReorder": "scorta minima, esaurito, rifornire",
   "searchWordsFunctionSubscriptionInvoices": "ricorrente, ogni mese, mensile",
@@ -35290,6 +35416,7 @@
   "@stockPutAwayNothing": {
     "description": "#4171 receiving into stock: a label or message"
   },
+  "stockPutAwayOrdered": "Ordinato: {variant}",
   "stockPutAwayOwnPlaces": "Ogni articolo al suo posto",
   "@stockPutAwayOwnPlaces": {
     "description": "Hint of the place field when the lines go to different places"

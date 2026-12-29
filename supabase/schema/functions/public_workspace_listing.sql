@@ -10,6 +10,7 @@ AS $function$
     from public.public_workspace_cards c
     join public.workspaces w on w.id = c.workspace_id
    where not public.mcp_is_delegated()
+     and public.public_card_shown(w.id)
      and not (w.environment = 'dev' and exists (
            select 1 from public.workspaces r
              join public.public_workspace_cards rc on rc.workspace_id = r.id
