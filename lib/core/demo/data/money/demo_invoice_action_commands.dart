@@ -94,7 +94,11 @@ class FakeInvoiceActionCommands implements InvoiceActionCommands {
     required String requestId,
     String reason = '',
     GoodsAnswers? goods,
-  }) => _once(invoiceId, requestId, () => _repo.invoiceCommands.voidInvoice(invoiceId));
+  }) => _once(invoiceId, requestId, () async {
+    final move = await _repo.standaloneInvoiceCommands.goodsAtVoid(invoiceId, goods);
+    await _repo.invoiceCommands.voidInvoice(invoiceId);
+    await move();
+  });
 
   @override
   Future<void> settleCreditInvoice(

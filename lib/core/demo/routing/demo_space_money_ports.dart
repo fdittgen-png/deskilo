@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import '../data/demo_money.dart';
 import '../data/demo_sessions.dart';
 import '../data/money/demo_credit_moves.dart';
+import '../data/money/demo_deliveries_domain.dart' show goodsWithCustomerPortProvider;
 import '../data/money/demo_goods_delivery.dart';
 import '../data/money/demo_invoice_goods_catalogue.dart';
 import '../data/money/demo_settlement_reviews.dart';
@@ -50,6 +51,7 @@ List<Override> demoMoneyPortOverrides(
     ),
   ),
   demoGoodsDeliveryPort(money, (ref) => stocks.of(ref).ledger),
+  goodsWithCustomerPortProvider.overrideWith((ref) => stocks.of(ref).goodsKept),
   invoiceGoodsCatalogueProvider.overrideWith(
     (ref) => DemoInvoiceGoodsCatalogue(stocks.of(ref).ledger),
   ),

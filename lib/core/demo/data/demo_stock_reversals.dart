@@ -66,8 +66,10 @@ class DemoStockReversals implements StockReversals {
     List<StockReturnLineDraft> lines,
     String requestId, {
     DateTime? occurredAt,
+    // the cancelled invoice a return belongs to, where the sale itself names only its delivery
+    String? invoiceId,
   }) async {
-    final made = _answers.onceSync(requestId, () => _run(workspaceId, DkCode.dkg07, 'a return has lines', (book) => book.makeReturn(returnId, kind, lines, at: occurredAt)));
+    final made = _answers.onceSync(requestId, () => _run(workspaceId, DkCode.dkg07, 'a return has lines', (book) => book.makeReturn(returnId, kind, lines, at: occurredAt, invoiceId: invoiceId)));
     await _ledger.onBack?.call();
     return made;
   }

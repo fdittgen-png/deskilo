@@ -108,8 +108,6 @@ import 'package:deskilo/core/storage/space_prefs_store.dart';
 import 'package:deskilo/core/storage/start_page_store.dart';
 import 'package:deskilo/core/time/business_day_providers.dart';
 import 'package:deskilo/core/time/clock.dart';
-import 'package:deskilo/core/demo/data/money/demo_goods_with_customer.dart';
-import 'package:deskilo/features/money/providers/goods_with_customer_providers.dart';
 import 'package:deskilo/features/auth/domain/auth_repository.dart';
 import 'package:deskilo/features/auth/domain/oauth_consent.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
@@ -160,6 +158,7 @@ import 'package:deskilo/features/money/providers/company_lookup_providers.dart';
 import 'package:deskilo/features/money/providers/credit_move_providers.dart';
 import 'package:deskilo/features/money/providers/credit_providers.dart';
 import 'package:deskilo/features/money/providers/expense_category_providers.dart';
+import 'package:deskilo/features/money/providers/goods_with_customer_providers.dart';
 import 'package:deskilo/features/money/providers/invoice_group_providers.dart';
 import 'package:deskilo/features/money/providers/invoice_original_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
@@ -261,6 +260,7 @@ import 'in_memory_fakes.dart';
 import 'in_memory_feature_choices.dart';
 import 'in_memory_feature_records.dart';
 import 'memory_recorder_log_backend.dart';
+import 'no_goods_with_customer.dart';
 import 'readiness_only_issue_drafts.dart';
 import 'room_hire_fake.dart';
 import 'test_clock.dart';
@@ -1057,7 +1057,7 @@ List<Override> _moneyOverrides(
       memberAccountQueriesProvider.overrideWithValue(money.accountQueries),
       reportTemplateRepositoryProvider.overrideWithValue(money.reportTemplates),
       invoiceCommandsProvider.overrideWithValue(money.invoiceCommands),
-      goodsWithCustomerPortProvider.overrideWithValue(const DemoGoodsWithCustomer()),
+      goodsWithCustomerPortProvider.overrideWithValue(const NoGoodsWithCustomer()),
       invoiceActionCommandsProvider.overrideWithValue(invoiceActions ?? FakeInvoiceActionCommands(money)),
       taxReportingRepositoryProvider.overrideWithValue(money.taxReporting),
       commercialTermsProvider.overrideWithValue(money.commercialTerms),

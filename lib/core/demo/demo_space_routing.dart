@@ -28,8 +28,6 @@ import '../../app/private_values_wiring.dart';
 import '../../app/setup_step_values_wiring.dart';
 import '../../app/take_on_wiring.dart';
 import '../storage/resume_place_store.dart';
-import '../../features/money/providers/goods_with_customer_providers.dart';
-import 'data/money/demo_goods_with_customer.dart';
 import 'data/bank_statement_repository.dart';
 import 'data/demo_booking_prices.dart';
 import 'data/demo_money.dart';
@@ -233,7 +231,6 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     ...demoMoneyPortOverrides(money, stocks, (ws) => demoSpaceRentals(fixture, DemoSpaceKey.of(ws)).lines(ws)),
     ...demoStockPortOverrides(stocks),
     // #2585
-    goodsWithCustomerPortProvider.overrideWithValue(const DemoGoodsWithCustomer()),
     invoiceActionCommandsProvider.overrideWith(
       (ref) => demoPickSpace(ref, actions),
     ),

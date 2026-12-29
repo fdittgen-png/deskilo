@@ -99,8 +99,9 @@ class StockReversalBook {
 
   /// A return, a supplier return or a correction of one movement per line, bounded by what that movement still
   /// allows. The same return sent again answers what it recorded; other content under its identity is refused
-  /// (0867:292-303, DKG16). It happened [at], or now: never later than now, nor before what it reverses.
-  StockReturnResult makeReturn(String returnId, StockReturnKind kind, List<StockReturnLineDraft> lines, {DateTime? at}) {
+  /// (0867:292-303, DKG16). It happened [at], or now: never later than now, nor before what it reverses. It
+  /// belongs to [invoiceId], or to the invoice of what it reverses.
+  StockReturnResult makeReturn(String returnId, StockReturnKind kind, List<StockReturnLineDraft> lines, {DateTime? at, String? invoiceId}) {
     if (lines.isEmpty || lines.length > 200) throw const StockCodeRefused(DkCode.dkg07, 'a return has lines');
     final digest = '${kind.wire}|${[for (final l in lines) '${l.lineId}:${l.sourceMovementId}:${l.quantity}:${l.locationId}:${l.again}'].join(',')}|${at?.toUtc().toIso8601String()}';
     if (_returns[returnId] case final known?) {
@@ -135,7 +136,7 @@ class StockReversalBook {
           lotId: p.source.lotId,
           lotCode: p.source.lotCode,
           variantId: p.source.variantId,
-          causes: {'invoice': ?p.source.causes['invoice']},
+          causes: {'invoice': ?(invoiceId ?? p.source.causes['invoice'])},
           at: at,
         ),
       );
