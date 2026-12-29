@@ -57,8 +57,7 @@ Future<Finder> _reach(WidgetTester tester, Finder wanted) async {
     await tester.pump();
   }
   expect(wanted, findsWidgets, reason: find.byType(Text).evaluate().map((e) => (e.widget as Text).data).join(' | '));
-  // in the middle: a bar can stand over the end of a wide page
-  await Scrollable.ensureVisible(tester.element(wanted.first), alignment: 0.5);
+  await tester.ensureVisible(wanted.first);
   await tester.pump();
   return wanted.first;
 }
@@ -75,6 +74,9 @@ void main() {
       final journey = _journey(tester, width, DemoPersona.owner);
       final buyer = await _visit(tester, journey, 'practice', DemoPersona.owner);
       buyer.read(routerProvider).go('/einvoice-config');
+      await _settle(tester);
+      // the note that What needs you is switched off here stays until it is closed, over the last line of the inbox
+      tester.stateList<ScaffoldMessengerState>(find.byType(ScaffoldMessenger)).forEach((m) => m.removeCurrentSnackBar());
       await _settle(tester);
       // the invoice that came again says from which one it differs
       expect(await _reach(tester, find.textContaining('but due on')), findsOneWidget);
