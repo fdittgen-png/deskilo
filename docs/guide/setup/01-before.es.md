@@ -212,3 +212,23 @@ Usted quiere saber a quién acudir para cada cosa. Pueden intervenir tres person
 - Si el servidor hace su trabajo habitual, como los recordatorios y las facturas, se ve en Diagnóstico, en **Tareas**: [Las tareas de la instalación](help:user.advanced.jobs).
 
 **Véase también:** [Decida quién puede hacer qué](help:user.roles.matrix) · [Permisos de despliegue](help:user.advanced.deploy-permissions)
+
+<!-- anchor: setup.owner.move -->
+### Trasladar un negocio a otro servidor
+
+**Público:** Propietario · Operador/a
+
+Un negocio puede ir entero a otro servidor DesKilo, con todo lo que contiene. El propietario da su acuerdo en la aplicación; los operadores de los dos servidores lo llevan a cabo.
+
+| Quién | Qué hace |
+|---|---|
+| **Operador del nuevo servidor** | Prepara un lugar para este único negocio y da al propietario una línea de texto. |
+| **Propietario** | Da su acuerdo para el nuevo servidor en la aplicación. |
+| **Operador del servidor antiguo** | Pone el negocio en reposo y hace la última copia. |
+| **Operador del nuevo servidor** | Instala la copia y devuelve un recibo. |
+| **Operador del servidor antiguo** | Deja ir el negocio con ese recibo. |
+| **Propietario** | Lee el código en la misma página y lo da al operador del nuevo servidor, que inicia el negocio con él. |
+
+Un negocio con miembros aún no se traslada.
+
+**Véase también:** [Los pasos del propietario](Guia-de-usuario#trasladar-un-negocio-a-otro-servidor)

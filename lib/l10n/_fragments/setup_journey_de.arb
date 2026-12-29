@@ -1,7 +1,7 @@
 {
   "@@locale": "de",
   "setupObligationsTitle": "Was das Gesetz verlangt: {country}",
-  "setupObligationThreshold": "{effect, select, immediate{Die Kleinunternehmerregelung endet mit dem Umsatz, der den Nettoumsatz des Jahres über {limit} bringt.} other{Die Kleinunternehmerregelung endet mit dem Jahr, dessen Nettoumsatz {limit} übersteigt.}}",
+  "setupObligationThreshold": "{effect, select, immediate{Die Kleinunternehmerregelung endet, wenn der Nettoumsatz des Jahres {limit} übersteigt.} goods_immediate{Wenn Ihr Betrieb Waren verkauft: Die Kleinunternehmerregelung endet, wenn der Nettoumsatz des Jahres {limit} übersteigt.} goods_next_year{Wenn Ihr Betrieb Waren verkauft: Die Kleinunternehmerregelung endet mit dem Jahr, dessen Nettoumsatz {limit} übersteigt.} other{Die Kleinunternehmerregelung endet mit dem Jahr, dessen Nettoumsatz {limit} übersteigt.}}",
   "setupObligationUnconfirmed": "Für dieses Land nicht bestätigt — fragen Sie Ihre Steuerberatung.",
   "setupObligationNone": "Die geprüften Steuerdaten enthalten für dieses Land noch nichts — fragen Sie Ihre Steuerberatung, was gilt.",
   "setupObligationSource": "Quelle: {source}",

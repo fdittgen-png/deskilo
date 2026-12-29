@@ -8,9 +8,11 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import '../data/demo_money.dart';
 import '../data/demo_sessions.dart';
 import '../data/money/demo_credit_moves.dart';
+import '../data/money/demo_deliveries_domain.dart' show goodsWithCustomerPortProvider;
 import '../data/money/demo_goods_delivery.dart';
 import '../data/money/demo_invoice_goods_catalogue.dart';
 import '../data/money/demo_settlement_reviews.dart';
+import '../data/money/demo_small_business_turnover.dart';
 import '../demo_fixture.dart';
 import '../seed/demo_deposit_outcomes.dart' show demoKeptDepositKey;
 import 'demo_late_deposits.dart';
@@ -50,6 +52,7 @@ List<Override> demoMoneyPortOverrides(
     ),
   ),
   demoGoodsDeliveryPort(money, (ref) => stocks.of(ref).ledger),
+  goodsWithCustomerPortProvider.overrideWith((ref) => stocks.of(ref).goodsKept),
   invoiceGoodsCatalogueProvider.overrideWith(
     (ref) => DemoInvoiceGoodsCatalogue(stocks.of(ref).ledger),
   ),
@@ -77,6 +80,7 @@ List<Override> demoMoneyPortOverrides(
   withdrawalPortProvider.overrideWith((ref, workspace) => const DemoWithdrawals()),
   expenseRepositoryProvider.overrideWith((ref) => money(ref).expenses..rights = () => _rightsOf(ref)),
   dunningRepositoryProvider.overrideWith((ref) => money(ref).dunning),
+  smallBusinessTurnoverReaderProvider.overrideWith((ref) => DemoSmallBusinessTurnover.of(money(ref))),
   billingRulesRepositoryProvider.overrideWith((ref) => money(ref).billing),
   documentNumberingProvider.overrideWith((ref) => money(ref).numbering),
   paymentGatewayRepositoryProvider.overrideWith(

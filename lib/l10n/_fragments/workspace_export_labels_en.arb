@@ -159,6 +159,10 @@
   "@exportSheetNameTillDepositMatches": {
     "description": "exportSheetName: the label for case 'till_deposit_matches'."
   },
+  "exportSheetNameSmallBusinessTillTold": "Limits passed by the till",
+  "@exportSheetNameSmallBusinessTillTold": {
+    "description": "exportSheetName: the label for case 'small_business_till_told'."
+  },
   "exportSheetNameTillBillPayments": "Bills paid from the drawer",
   "@exportSheetNameTillBillPayments": {
     "description": "exportSheetName: the label for case 'till_bill_payments'."

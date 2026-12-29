@@ -6,6 +6,8 @@
 // unknown valuation stays unknown (null), never zero.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'stock_vocabularies.dart' show StockCause;
+
 /// A position in a walk, as the server wrote it: sent back unchanged.
 typedef StockCursor = Map<String, Object?>;
 
@@ -137,6 +139,9 @@ class StockMovementRow {
   /// `invoice`): only the causes it has.
   final Map<String, String> causes;
 
+  /// The invoice it belongs to; null where none caused it.
+  String? get invoiceId => causes[StockCause.invoice.wire];
+
   /// Why the goods of a loss were lost, by the server's key (`expired`, `damaged`, ...): kept as it came, so a key this
   /// app does not know is still shown. Null on every other movement, and on a loss recorded without one.
   final String? lossCause;
@@ -168,15 +173,7 @@ class StockMovementRow {
       variantLabel: r.stringOrNull('variant_label'),
       lossCause: r.stringOrNull('loss_cause'),
       lossNote: r.stringOrNull('loss_note'),
-      causes: {
-        for (final (key, column) in const [
-          ('receipt_line', 'receipt_line_id'),
-          ('purchase_line', 'purchase_line_id'),
-          ('event', 'event_id'),
-          ('invoice', 'invoice_id'),
-        ])
-          key: ?r.stringOrNull(column),
-      },
+      causes: {for (final c in StockCause.values) c.wire: ?r.stringOrNull(c.column)},
     );
   }
 }

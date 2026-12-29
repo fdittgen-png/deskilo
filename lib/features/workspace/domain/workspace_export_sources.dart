@@ -428,6 +428,8 @@ const List<ExportSource> workspaceExportSources = [
   // The money of the till: what arrived at the bank, and the bills it paid.
   ExportSource.everyColumn('till_deposit_matches'),
   ExportSource.everyColumn('till_bill_payments'),
+  // The limits for small businesses somebody confirmed to be passed only because the till counts.
+  ExportSource.everyColumn('small_business_till_told'),
   // The costs and the income booked from a bank movement without a bill.
   ExportSource.everyColumn('bank_line_entries'),
   // #3307 — the orders to the suppliers.

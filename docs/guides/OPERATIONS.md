@@ -115,7 +115,10 @@ in it:
 - a right or a role taken back, a member who left, an administrator removed;
 - a record disposed of or anonymised;
 - a connection ended: an assistant, a linked installation, a provider key
-  that was replaced.
+  that was replaced;
+- **a business that left this server**: the copy has it as it was before, awake, while it works on its new server. Run
+  `python3 -B scripts/business_move.py left` against the copy before anybody signs in. It compares the copy with your own file
+  `~/.deskilo/businesses-that-left.json` and names each business you have to put to rest at once.
 
 Two lists say what that was. `database_authority_audit` holds the decisions about the installation: its administrators,
 its keys, its connections. The activity log of each workspace (the **Events** tab, table `events`) holds what was
@@ -143,21 +146,33 @@ local proof does not claim hosted recovery or email delivery.
 ## A copy of one business
 
 `scripts/business_move.py` copies one business to a folder, says whether that copy fits on another server, and writes it into
-that server. **Use it to rehearse a move, not to make one yet**: the business arrives at rest and nobody can start it there,
-and its files (plans, pictures, bank statements, invoices as they were issued) are not in the copy. The old server is never
-changed. And it is **no backup**: files, keys, codes, devices and sign-ins are not in it.
+that server, with its files: plans, pictures, bank statements, invoices as they were issued. **Use it to rehearse a move, not to
+make one yet**: the business arrives at rest and nobody can start it there. The old server is never changed. And it is **no
+backup**: keys, codes, devices and sign-ins are not in it.
 
 ```bash
 # The address of the database stands in the environment only: the old server first, the new one for look.
 read -rs BUSINESS_MOVE_DATABASE_URL && export BUSINESS_MOVE_DATABASE_URL
+# For the files: the address of the same server, https://..., and its service key (Project Settings, API keys).
+read -r BUSINESS_MOVE_STORAGE_URL && export BUSINESS_MOVE_STORAGE_URL
+read -rs BUSINESS_MOVE_SERVICE_KEY && export BUSINESS_MOVE_SERVICE_KEY
 python3 -B scripts/business_move.py out <business id> ~/moves/house     # a new folder, outside any git working tree
 python3 -B scripts/business_move.py look ~/moves/house --owner <user id of the owner on the new server>
 python3 -B scripts/business_move.py in ~/moves/house --owner <the same user id>    # writes, all or nothing
-python3 -B scripts/business_move.py clear <number of the move>                     # takes the rehearsal away again
+python3 -B scripts/business_move.py clear <number of the move> --folder ~/moves/house    # takes the rehearsal away again
+python3 -B scripts/business_move.py clear-files ~/moves/house                       # only after an in that never ended
 ```
 
 - `out` changes nothing. A business that belongs to an organisation or is linked with another one on the same server is
   refused, with the reason. A text that holds a stored key is named, and no copy is made.
+- **The files need all three values of one server**: change all three when you go from the old server to the new one. The script
+  stops when the storage and the database are not the same server. Without the address and the key `out` copies the rows only and
+  says that the files are missing, and `in` says it again. A picture that a group has stays with the person who put it there.
+- **The last copy of a business at rest**: make it more than two hours after the rest began, because an upload that was allowed before may
+  still end in that time. `out` says when it is too early, and names how many files came after the rest began.
+- **Room on the disk**: `out` adds up the files first and stops when less than 500 MB would stay free beside them.
+- **In the folder**: `manifest.json` says what is in it, with a check sum for everything; `tables` holds the rows; `files` holds the
+  files, under numbers; `files_missing.txt` is there when a row names a file the old server does not have, and lists which.
 - `look` changes nothing either. It lists what is missing: the same version, room, the owner's sign-in, ids and names that
   are taken. Exit 0: it fits. 1: it does not. 2: it could not look, or the copy was altered, which proves nothing.
 - `in` asks the questions of `look` again and writes the whole business in one transaction, or nothing. Before it keeps
@@ -165,6 +180,9 @@ python3 -B scripts/business_move.py clear <number of the move>                  
   invoices again. The other businesses work on; at the very end whoever saves something waits a moment. It prints the number
   of the move: note it. Call it again whenever you do not know how a run ended: it finds the business, compares it, and
   writes nothing.
+- **The files go in first, the rows last.** Each file is read back and compared; one that is there with other content stops the run and
+  is not written over. If the run breaks off, call `in` again: it goes on with the files that are missing. If you give up instead,
+  `clear-files` takes away what it had brought, as long as no business owns those files.
 - **Try this first on an empty hosted project**, before you promise anybody a date: `in` with a business made up for it, then
   `clear`. `in` switches the triggers off for its own transaction (`session_replication_role`), and a host may keep that
   from you. Then it says so and nothing is written; there is no other way around it.
@@ -175,7 +193,9 @@ python3 -B scripts/business_move.py clear <number of the move>                  
 - A copy that names an account of the new server other than the owner's is refused, so a business cannot come back for now to a
   server where its people still have their accounts.
 - `clear` takes away a business that came in and never started, and no other. It asks you to type the name, and keeps
-  nothing unless every other row of the server is still there. Then `in` can be tried again.
+  nothing unless every other row of the server is still there. With `--folder` it then takes away the files of that copy, and no
+  other; if that breaks off, call it again. If the folder is gone, `--leave-files` takes away the rows only: remove the files by
+  hand in the dashboard. Then `in` can be tried again.
 - **The folder holds personal data in plain text** and is readable by your user only. To hand it to the operator of the
   other server, pack it with [age](https://age-encryption.org) for their public key (you install it yourself):
   `tar -c -C ~/moves house | age -r <their public key> > house.tar.age`.
@@ -209,6 +229,9 @@ is at rest: the server refuses it and nothing is deleted. Do it after waking. Wh
 their data erased, works all the time.
 Who read or exported personal data is recorded at rest too. **What is recorded after the last copy stays on the old server.**
 
+**Files** rest as well: nobody can add, replace or remove a plan, a picture, a bank statement or an invoice. Whoever tries to remove one
+may read no reason: the file simply stays. An address for an upload that was made just before the rest works for up to two hours.
+
 **What arrives meanwhile.**
 
 - Payments: the provider is told to try again (Stripe and PayPal do so for about three days, Mollie for about a day). After waking,
@@ -220,6 +243,45 @@ Who read or exported personal data is recorded at rest too. **What is recorded a
   the step that is due then, not for every day that was missed.
 - A device that worked offline: sales of the till and check-ins to a session wait on the device and are sent after waking. A
   check-in that arrives after its attendance was closed becomes a late check-in, which somebody confirms.
+
+## Moving a business to another server
+
+> **Do not move a business with members yet.** The people cannot confirm their sign-in on the new server, and the page on which the
+> owner agrees (step 2) is not in the app. Both come with the next versions. Until then this section says how the switch works;
+> rehearse with `out` and `in` as above, without a place.
+
+At any moment at most one of the two servers can change the business. The old server lets go in one step that cannot be undone there,
+and only that step shows the **release**, the code with which the new server starts. Whoever holds the password of a database can
+write past every rule: the steps protect against mistakes, breaks and repeats, not against that.
+
+Every step of the tool asks for a **pass**. Take it on the server you are working on, in the app: **Diagnostics, Businesses, At rest,
+"Pass for the command line"**, with your second factor. It works for 15 minutes, and the audit names you for what is done with it.
+
+| | Who, where | What to do | Who can write |
+|---|---|---|---|
+| 1 | Operator, new server | `business_move.py place <business id> --name "<name of this server>" --country DE --key <publishable key>` prints one line. Give it to the owner | the old server |
+| 2 | Owner, old server | Reads name, address and country, and agrees with the second factor | the old server |
+| 3 | Operator, old server | Puts the business to rest with the reason "it moves to another server" | nobody |
+| 4 | Operator, old server, more than two hours later | `business_move.py out <business id> <folder> --last <place>` makes the last copy, with the files. Every older copy is worthless from then on | nobody |
+| 5 | Operator, new server | `business_move.py in <folder> --owner <user id>` prints the receipt | nobody |
+| | Operator, new server | **Make a backup of the new server now.** If it is lost after step 6, only this backup brings the business back | nobody |
+| 6 | Operator, old server | `business_move.py release '<receipt>'` lets the business go, for good, and shows the release | nobody |
+| 7 | Operator, new server | `business_move.py start <place>` asks for the release. The business works, and its jobs go on from the last day they did | the new server |
+
+- **The answer was lost**: call the same step again. It writes nothing twice and shows the same.
+- **Step 4 refuses** while the business rests for less than the setting "Minutes a business rests before its last copy" (120), while
+  a message waits for a partner, which it names, or while something is half done.
+- **Step 6 refuses** when something changed after the last copy began: somebody left or was erased, a record was read, a file
+  changed. Hand the copy back, make a new place and go on from step 2.
+- **Back, before step 6**: press "Wake" on the old server. The last copy can never start after that. Take it away on the new one
+  with `hand-back`.
+- **Back, after step 6 and before step 7**: `business_move.py hand-back <place> --folder <folder>` on the new server takes the copy
+  away, closes the place for good and shows a code. `business_move.py wake <business id> <place>` on the old server asks for it.
+- **After step 7** only a new move leads back.
+- **The old server keeps its rows**, closed. Nothing deletes them yet.
+- **Your own file.** Step 6 writes the business, the place and the day to `~/.deskilo/businesses-that-left.json` on your machine
+  (`BUSINESS_MOVE_LEFT_FILE` names another one). Keep it apart from the database: a restored backup from before step 6 has the
+  business awake, and only this file knows better. See "What a restore does not undo".
 
 ## Rollback
 

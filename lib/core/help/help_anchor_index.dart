@@ -7,6 +7,7 @@ import 'help_anchors.dart';
 /// family and that no declared anchor is missing here.
 const helpAnchorIndex = <String>{
   HelpAnchor.workspacePublicPage,
+  HelpAnchor.workspaceMove,
   HelpAnchor.privacyBusinessSees,
   HelpAnchor.privacyErrorReports,
   HelpAnchor.advancedErrorReports,
@@ -41,6 +42,7 @@ const helpAnchorIndex = <String>{
   MoneyHelpAnchor.moneyStandaloneInvoice,
   MoneyHelpAnchor.moneyStandalonePayment,
   MoneyHelpAnchor.moneyInvoiceCreditNote,
+  MoneyHelpAnchor.moneyInvoiceGoodsCancelled,
   MoneyHelpAnchor.moneyPayBack,
   MoneyHelpAnchor.moneyQuotes,
   MoneyHelpAnchor.moneyQuoteDeposit,
@@ -120,6 +122,7 @@ const helpAnchorIndex = <String>{
   MoneyHelpAnchor.moneyVatNumber,
   MoneyHelpAnchor.moneyVatAccount,
   MoneyHelpAnchor.moneyVatExemptionReason,
+  MoneyHelpAnchor.moneyVatSmallBusinessLimit,
   MoneyHelpAnchor.moneyVatFlatRate,
   HelpAnchor.legalLegalId,
   HelpAnchor.legalAddress,

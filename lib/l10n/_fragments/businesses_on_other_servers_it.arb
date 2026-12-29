@@ -24,7 +24,7 @@
   "refusalLinkedServersAddress": "L'indirizzo di un server è https:// e il suo nome, per esempio https://desk.example.org, senza nulla dopo.",
   "refusalLinkedServersOwn": "Questo è l'indirizzo di questo server. Inserisca gli indirizzi di altri server.",
   "refusalLinkedServersTooMany": "Sono più server di quanti ne contiene l'elenco. Tolga quelli che non servono più.",
-  "searchWordsFunctionBusinessesOnOtherServers": "altro server, server proprio, collegare, fornitore, cliente, partner, invito, ordine",
+  "searchWordsFunctionBusinessesOnOtherServers": "altro server, server proprio, collegare, fornitore, cliente, partner, invito, ordine, trasferimento, nuovo server, lasciar andare",
   "settingLabelInstanceLinkedServers": "Altri server con cui lavora questo server",
   "settingHintInstanceLinkedServers": "Le aziende di questo server possono collegarsi solo con aziende su questi server. Il gestore del server modifica l'elenco.",
   "settingLabelInstanceLinkInvitationDays": "Giorni di validità di un invito verso un altro server",

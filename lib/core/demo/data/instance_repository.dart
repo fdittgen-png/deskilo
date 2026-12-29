@@ -153,6 +153,9 @@ class FakeInstanceRepository implements InstanceRepository {
       resting = [for (final business in resting ?? const <BusinessAtRest>[]) if (business.id != id) business];
 
   @override
+  Future<String> movePass() async => '5f0c' * 10;
+
+  @override
   Future<InstanceCapacity?> setCapacity({required int limit, required bool takesNew}) async {
     final before = room;
     if (before == null) return null;

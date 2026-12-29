@@ -212,3 +212,23 @@ Vuole sapere a chi rivolgersi per che cosa. Possono essere coinvolte tre persone
 - Se il server fa il suo lavoro regolare, come i solleciti e le fatture, si vede in Diagnostica sotto **Attività**: [Le attività dell'installazione](help:user.advanced.jobs).
 
 **Vedi anche:** [Decidere chi può fare che cosa](help:user.roles.matrix) · [Permessi di rilascio](help:user.advanced.deploy-permissions)
+
+<!-- anchor: setup.owner.move -->
+### Trasferire un’attività su un altro server
+
+**Destinatari:** Proprietario · Operatore
+
+Un’attività può andare tutta intera su un altro server DesKilo, con tutto ciò che contiene. Il proprietario dà il suo accordo nell’app; i gestori dei due server fanno il lavoro.
+
+| Chi | Che cosa fa |
+|---|---|
+| **Gestore del nuovo server** | Prepara un posto per questa sola attività e dà al proprietario una riga di testo. |
+| **Proprietario** | Dà il suo accordo per il nuovo server nell’app. |
+| **Gestore del vecchio server** | Mette a riposo l’attività e fa l’ultima copia. |
+| **Gestore del nuovo server** | Installa la copia e restituisce una ricevuta. |
+| **Gestore del vecchio server** | Lascia andare l’attività con quella ricevuta. |
+| **Proprietario** | Legge il codice nella stessa pagina e lo dà al gestore del nuovo server, che con esso avvia l’attività. |
+
+Un’attività con membri non viene ancora trasferita.
+
+**Vedi anche:** [I passi del proprietario](Guida-utente#trasferire-unattività-su-un-altro-server)

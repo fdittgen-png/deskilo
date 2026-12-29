@@ -178,4 +178,7 @@ abstract interface class InstanceRepository {
 
   /// Wakes the business [id] and its test room.
   Future<void> wakeBusiness(String id);
+
+  /// A pass with which the tool on the command line acts for the operator for 15 minutes. Needs the second factor.
+  Future<String> movePass();
 }

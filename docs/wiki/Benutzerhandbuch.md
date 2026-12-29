@@ -4302,11 +4302,36 @@ Eine Zeile mit **Aus dem Bestand verkauft** auf einer Rechnung ohne Monat (oder 
 
 - Das Ausstellen nimmt die Waren heraus. Wenn Sie **Rechnung ausstellen** wählen, gehen die Waren von dem Ort ab, der unter **Lagereinstellungen** → **Lagerregeln** → **Ort, von dem auf Rechnung verkaufte Waren abgehen** steht, im selben Schritt, in dem die Rechnung ihre Nummer erhält. Ein Artikel mit Losen geht aus dem Los ab, das die Zeile nennt, sonst zuerst aus dem mit dem frühesten Ablaufdatum; ein Artikel, der Stück für Stück geführt wird, geht mit den Stücken ab, die die Zeile nennt.
 - Ein Fehlbestand wird vor dem Ausstellen gemeldet. **Rechnung prüfen** nennt die Zeile, deren Waren nicht vorrätig sind. Das Ausstellen wird abgelehnt, und nichts wird nummeriert, es sei denn, das Unternehmen erlaubt **Bestand darf unter null fallen**. Auch dann fällt ein Artikel mit Losen oder Stück für Stück nie unter null.
-- Die Rechnung als fehlerhaft markieren bringt die Waren zurück. **Als fehlerhaft markieren** bringt sie an den Ort zurück, von dem sie abgingen, mit ihrem Los und ihren Stücken, erfasst als Kundenrückgabe dieser Rechnung. Waren, die der Kunde schon über den Bestand zurückgegeben hat, kommen nicht ein zweites Mal zurück.
+- Das Stornieren der Rechnung fragt, wo ihre Waren sind. Was zurück ist, kommt an den Ort, von dem es abging, mit seinem Los und seinen Stücken, erfasst als Kundenrückgabe dieser Rechnung; was der Kunde behält, steht auf seiner Seite. Nach Waren, die schon über den Bestand zurückkamen, wird nicht gefragt. Siehe [Ware einer stornierten Rechnung](#ware-einer-stornierten-rechnung).
 - Eine Monatsrechnung trägt keine Lagerartikel, und ihr Bestand bleibt unberührt.
 - Ware, die in ein anderes Land geht oder für einen Kunden ohne Land bestimmt ist, wird vor dem Ausstellen geprüft. Unter [Kundenaufträge](#kundenaufträge) steht, was gefragt wird und wer antworten kann.
 
 **Siehe auch:** [Eine Kundenrechnung ohne Monat](#eine-kundenrechnung-ohne-monat) · [Eine Zeile aus Ihren Leistungen wählen](#eine-zeile-aus-ihren-leistungen-wählen)
+
+<!-- anchor: user.money.invoices.goods-cancelled -->
+### Ware einer stornierten Rechnung
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie stornieren eine Rechnung, deren Ware schon hinausgegangen ist. Sie sagen, wo die Ware ist, und nichts, was der Kunde behält, wird vergessen.
+
+**Schritte**
+
+1. Öffnen Sie die Rechnung und wählen Sie **Mehr** → **Korrekturen** → **Diese Rechnung stornieren, irrtümlich ausgestellt**.
+2. Beantworten Sie **Wo ist die Ware?** für jede Zeile: **Ist zurück** oder **Noch beim Kunden**. Ging die Ware mit der Rechnung hinaus, ist **Ist zurück** schon gewählt. Ging sie mit einer Lieferung hinaus, ist nichts vorgewählt.
+3. Tippen Sie auf **Als fehlerhaft markieren**. Das geht erst, wenn jede Zeile eine Antwort hat. Was zurück ist, kommt an den Ort, von dem es abging, mit seinem Los und seinen Stücken.
+4. Öffnen Sie den Kunden in der [Rechnungsstellung](https://fdittgen-png.github.io/deskilo/#/invoices). Was er behält, steht unter **Geliefert, nicht berechnet**, mit dem Tag, an dem es hinausging, und der Nummer der stornierten Rechnung.
+5. Behält der Kunde die Ware, tippen Sie auf **Erneut berechnen**: Ein Entwurf mit dieser Ware öffnet sich, und Sie stellen ihn wie gewohnt aus.
+6. Kommt die Ware später zurück, tippen Sie auf **Zurückerhalten**. Wählen Sie den Ort unter **Die Ware kommt zurück nach** und den **Tag der Rückgabe**, beschreiben Sie den **Zustand der Ware (optional)** und tippen Sie auf **Erfassen**.
+
+**Gut zu wissen**
+
+- Wenn Sie die Ware erneut berechnen, wird sie nicht ein zweites Mal ausgebucht. Lassen Sie Artikel, Einheit und Menge dieser Zeilen, wie sie sind, sonst lässt sich die Rechnung nicht ausstellen. Bis sie ausgestellt ist, bleibt die Ware in der Liste.
+- Muss eine Stornierung genehmigt werden, liest die Person, die sie genehmigt, von wie vielen Zeilen die Ware zurück ist und von wie vielen sie noch beim Kunden ist.
+- Haben Sie irrtümlich **Ist zurück** gesagt? Korrigieren Sie diese Rückgabe unter **Lager → Bewegungen**: Die Ware ist dann wieder beim Kunden und steht in der Liste. **Liste zeigen** führt Sie dorthin.
+- **Erneut berechnen** braucht das Recht, Rechnungen auszustellen. **Zurückerhalten** braucht das Recht, Ware zu bewegen, und die Funktion *Rückgaben und Korrekturen*.
+
+**Siehe auch:** [Waren auf einer Rechnung](#waren-auf-einer-rechnung) · [Rückgaben, Korrekturen und Zählungen](#rückgaben-korrekturen-und-zählungen) · [Die Seite eines Kunden und sein Kontoauszug](#die-seite-eines-kunden-und-sein-kontoauszug)
 
 <!-- anchor: user.money.invoices.credit-note -->
 ### Gutschriften
@@ -4861,7 +4886,7 @@ Auf einem Angebot und auf einer Rechnung ohne Monat kann jede Zeile aus Ihrem Le
 
 Sie stellen Waren jetzt in Rechnung und übergeben sie später, auf einmal oder in Teilen, oder Sie liefern sie auf ein angenommenes Angebot, bevor Sie es in Rechnung stellen.
 
-Mit eingeschalteten **Warenlieferungen** (unter dem Lager) bucht das Ausstellen einer Rechnung nichts aus dem Lager aus: jede Warenzeile behält ihre Menge **Zu liefern**. Die ausgestellte Rechnung und das angenommene Angebot führen ihre Warenzeilen mit dem, was von jeder noch übrig ist, und wer Rechnungen ausstellt, drückt **Liefern**, gibt ein, was jetzt je Zeile geht, und bestätigt. Eine Zeile nimmt nicht mehr, als übrig ist; eine Menge von null wird einfach nicht geliefert. Die Waren verlassen das Lager mit der Lieferung, so wie die Rechnung sie früher ausbuchte, und die Lieferungen stehen unter den Zeilen. Auf ein Angebot gelieferte Waren zählen, wenn das Angebot zur Rechnung wird, die dann nichts mehr ausbucht. Das Stornieren der Rechnung oder eine Gutschrift auf eine Zeile bringt nur zurück, was geliefert wurde.
+Mit eingeschalteten **Warenlieferungen** (unter dem Lager) bucht das Ausstellen einer Rechnung nichts aus dem Lager aus: jede Warenzeile behält ihre Menge **Zu liefern**. Die ausgestellte Rechnung und das angenommene Angebot führen ihre Warenzeilen mit dem, was von jeder noch übrig ist, und wer Rechnungen ausstellt, drückt **Liefern**, gibt ein, was jetzt je Zeile geht, und bestätigt. Eine Zeile nimmt nicht mehr, als übrig ist; eine Menge von null wird einfach nicht geliefert. Die Waren verlassen das Lager mit der Lieferung, so wie die Rechnung sie früher ausbuchte, und die Lieferungen stehen unter den Zeilen. Auf ein Angebot gelieferte Waren zählen, wenn das Angebot zur Rechnung wird, die dann nichts mehr ausbucht. Eine Gutschrift auf eine Zeile bringt nur zurück, was geliefert wurde. Wenn Sie die Rechnung stornieren, sagen Sie für jede gelieferte Zeile, ob ihre Ware zurück ist: siehe [Ware einer stornierten Rechnung](#ware-einer-stornierten-rechnung).
 
 Manche Kunden wünschen auf jeder Einheit, die sie erhalten, einen eigenen Code. Das schalten Sie beim eigenen Code des Kunden für den Artikel ein: Öffnen Sie den Code auf der Seite des Artikels unter **Codes der Kunden** oder in den Daten des Kunden unter **Eigene Codes**, schalten Sie **Bevorzugter Code** ein und dann **Ein Code auf jeder Einheit**. Bei der Lieferung stehen unter einer solchen Zeile dann **Code jeder Einheit** und wie viele schon da sind, etwa 2 von 3: Scannen oder tippen Sie einen Code und drücken Sie die Eingabetaste, dann den nächsten, oder fügen Sie eine ganze Liste ein. Die Codes sind die Nummern des Kunden und werden nicht unter Ihren eigenen gesucht; jeder darf in einer Lieferung einmal stehen, und es braucht so viele, wie Einheiten hinausgehen. Danach nennt die Zeile in der Liste der **Lieferungen** zum Beispiel 3 Codes; öffnen Sie sie, um sie zusammen zu kopieren, oder wählen Sie **Etiketten drucken**: ein Etikett je Einheit mit dem Namen des Artikels und dem Code als Barcode, in den Etikettengrößen, die Sie schon nutzen, ohne Preis. Ein Code, der in keinen Barcode passt, wird als Text gedruckt, und das Fenster sagt es vorher. In der Demo wünscht Atelier Lumi auf jeder Tasse einen Code.
 
@@ -5562,7 +5587,7 @@ Ware mit **unbekannten** Kosten (eine Charge ohne Kosten oder Ware ohne Charge) 
 
 Sie wollen Ware zurücknehmen, eine Bewegung rückgängig machen oder eine falsche Zahl im Regal berichtigen, ohne die Geschichte zu ändern.
 
-Öffnen Sie eine Bewegung unter **Lager → Bewegungen**. Wo die Funktion *Rückgaben und Korrekturen* an ist und Ihre Rolle Ware bewegen darf, sagt die Seite, wie viel dieser Bewegung noch rückgängig gemacht werden kann, und bietet an: **Rückgabe vom Kunden** (bei einem Verkauf), **Rückgabe an den Lieferanten** (bei einer Lieferung) oder **Diese Bewegung korrigieren** (bei den übrigen). Das Formular zeigt vor der Bestätigung, was bewegt wurde und was bleibt. Eine Rückgabe an den Lieferanten verlässt den Ort, an dem die Ware jetzt liegt; Ware vom Kunden kommt an den Ort zurück, den Sie wählen. Eine Korrektur ist eine Gegenbewegung, und eine Korrektur kann selbst korrigiert werden.
+Öffnen Sie eine Bewegung unter **Lager → Bewegungen**. Wo die Funktion *Rückgaben und Korrekturen* an ist und Ihre Rolle Ware bewegen darf, sagt die Seite, wie viel dieser Bewegung noch rückgängig gemacht werden kann, und bietet an: **Rückgabe vom Kunden** (bei einem Verkauf), **Rückgabe an den Lieferanten** (bei einer Lieferung) oder **Diese Bewegung korrigieren** (bei den übrigen). Das Formular zeigt vor der Bestätigung, was bewegt wurde und was bleibt. Eine Rückgabe an den Lieferanten verlässt den Ort, an dem die Ware jetzt liegt; Ware vom Kunden kommt an den Ort zurück, den Sie wählen, an dem Tag, den Sie eingeben, und Sie können ihren Zustand notieren. Eine Korrektur ist eine Gegenbewegung, und eine Korrektur kann selbst korrigiert werden. Korrigieren Sie die Rückgabe von Ware einer stornierten Rechnung, hat der Kunde sie wieder: siehe [Ware einer stornierten Rechnung](#ware-einer-stornierten-rechnung).
 
 Ging die Ware mit einer Lieferung zu einem Auftrag hinaus, zu dem noch geliefert wird, fragt die Rückgabe von der Kundschaft auch **Was geschieht mit dieser Ware?** Mit **Sie wird noch einmal geliefert** ist die Menge im Auftrag wieder offen, mit **Die Sache ist abgeschlossen** nicht. Die Bewegung führt jede Rückgabe auf und sagt, welche Ware noch einmal geliefert wird. Dasselbe Formular öffnet sich vom Auftrag aus: siehe [Kundenaufträge](#kundenaufträge).
 
@@ -7556,6 +7581,27 @@ Sie haben den Plan über ein Foto gezeichnet und möchten, dass der Raum durch d
 
 **Siehe auch:** [Räume, Tische und Plätze zeichnen](#räume-tische-und-plätze-zeichnen)
 
+<!-- anchor: user.workspace.settings.move -->
+### Einen Betrieb auf einen anderen Server umziehen
+
+**Zielgruppe:** Inhaber
+
+In den Einstellungen des Betriebs lassen Sie ihn auf einen anderen DesKilo-Server umziehen. Den Rest erledigen die Betreiber der beiden Server.
+
+1. Schalten Sie in den Funktionen **Betriebe auf anderen Servern** ein.
+2. Öffnen Sie **Workspace**, **Betrieb**, **Umzug auf einen anderen Server**.
+3. Drücken Sie **Zeile des neuen Servers eingeben**, fügen Sie die ganze Zeile ein und drücken Sie **Server prüfen**. Die App fragt den Server unter dieser Adresse, wer er ist.
+4. Lesen Sie Name, Adresse und Land. Drücken Sie **Zustimmen** und bestätigen Sie mit Ihrem zweiten Faktor.
+
+**Gut zu wissen**
+
+- Ein Betrieb mit Mitgliedern zieht noch nicht um.
+- Mit Ihrer Zustimmung zieht noch nichts um. Bis der alte Server den Betrieb abgibt, können Sie einem anderen Platz zustimmen, und der Betrieb kann bleiben, wo er ist.
+- Nach dem letzten Schritt kann auf dem alten Server niemand mehr etwas ändern.
+- Der Code öffnet die Kopie ein einziges Mal. Die App zeigt ihn nur auf dieser Seite und speichert ihn nirgends auf Ihrem Gerät.
+
+**Siehe auch:** [Wer was tut](Einrichtungsanleitung#einen-betrieb-auf-einen-anderen-server-umziehen)
+
 <!-- anchor: user.workspace.settings.public-page -->
 ### Öffentliche Workspace-Seite
 
@@ -9197,6 +9243,34 @@ Sie erklären, wie Ihre Organisation umsatzsteuerlich dasteht. Die Wahl entschei
 
 **Siehe auch:** [Umsatzsteuer-ID](#umsatzsteuer-id) · [Registernummer](#registernummer)
 
+<!-- anchor: user.money.vat.small-business-limit -->
+### Die Grenze für Kleinunternehmer
+
+**Zielgruppe:** Inhaber
+
+Ein Betrieb unter der Grenze für Kleinunternehmer berechnet keine Umsatzsteuer. DesKilo vergleicht Ihren Umsatz des Jahres mit den Grenzen Ihres Landes und sagt Ihnen, wenn er sich einer nähert oder sie überschreitet.
+
+**Schritte**
+
+1. Öffnen Sie [Rechnungsstellung](https://fdittgen-png.github.io/deskilo/#/invoices) und klappen Sie **Rechtliche Hinweise** auf. Wenn Sie an einer Kasse verkaufen, steht derselbe Hinweis auf der Seite **Tagesabschluss**.
+2. Lesen Sie Ihren Umsatz, den Anteil der Kasse, die Grenze und den Tag, an dem sie überschritten wurde.
+3. Sagt der Hinweis, dass die Verkäufe der Kasse jetzt mitzählen, tippen Sie auf **Ich habe das gelesen**. Für diese Grenze und dieses Jahr kommt er nicht wieder.
+4. Endet Ihre Befreiung, ändern Sie Ihre Antwort auf **Berechnen Sie Umsatzsteuer?** in [Rechtliche Identität & E-Rechnung](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+
+**Gut zu wissen**
+
+- Es zählen Ihre Rechnungen und die Verkäufe Ihrer Kasse, ohne Umsatzsteuer, nach den Tagen Ihres Betriebs. Gutschriften und Korrekturen an der Kasse werden abgezogen. Eine an der Kasse bezahlte Rechnung zählt einmal, als Rechnung.
+- Der Hinweis erscheint für Betriebe in Deutschland und in Frankreich. Ein Umsatz genau in Höhe der Grenze hat sie nicht überschritten.
+- In Deutschland endet die Befreiung bei der ersten Grenze mit dem Jahr, bei der zweiten ab dem Tag, an dem sie überschritten wird.
+- In Frankreich gelten für einen Betrieb, der Waren verkauft, zwei Paare von Grenzen: alles, was er verkauft, gegen die Grenzen für Waren, und seine Dienstleistungen allein gegen die Grenzen für Dienstleistungen. Ohne Waren gelten nur die Grenzen für Dienstleistungen.
+- Rechnungen, die nicht sagen, ob Waren oder eine Dienstleistung verkauft wurden, zählen als Dienstleistungen. Vor Ort verzehrte Speisen und Beherbergung gehören in Frankreich zu den Waren, die App erkennt sie aber nicht.
+- Rechnungen und Belege in einer anderen Währung werden genannt und nicht mitgezählt. Der Verkauf von Betriebsausstattung zählt hier mit, obwohl das französische Recht ihn ausnimmt: Ziehen Sie ihn selbst ab.
+- Das deutsche Recht zählt nach dem Tag der Zahlung, die App zählt Rechnungen nach dem Tag der Ausstellung.
+- In Frankreich sind die Grenzen im Jahr der Gründung auf die restlichen Tage des Jahres gekürzt. Die App kennt Ihren ersten Geschäftstag nicht und zeigt die vollen Grenzen.
+- Die App ändert Ihre Einstellung zur Umsatzsteuer nie von selbst und entscheidet nicht, welcher Verkauf der erste mit Umsatzsteuer ist. Fragen Sie Ihr Finanzamt.
+
+**Siehe auch:** [Grund der Steuerbefreiung](#grund-der-steuerbefreiung) · [Steuerregime](#steuerregime)
+
 <!-- anchor: user.money.vat.flat-rate -->
 ### Pauschalregelung in Italien
 
@@ -10284,7 +10358,7 @@ Sie öffnen eine Rechnung und sehen, wo sie steht, was geschah und das eine, was
 - Sagt die Seite, dass der Kunde keine Adresse hat oder dass eine Adresse nicht vollständig ist, öffnet **E-Mail-Adresse eintragen** die Stelle, an der sie steht. Ein Kunde mit einem Konto pflegt seine Adresse selbst.
 - Von der Testseite geht die Rechnung an Sie, nicht an den Kunden, und die Seite sagt es vor dem Senden: siehe [Wofür ein Testspace da ist](#wofür-ein-testspace-da-ist).
 - Ist sie angehalten, geht keine Mahnung hinaus, bis Sie sie freigeben.
-- Ersetzen oder Stornieren wird angeboten, solange der Rechnung nichts zugeordnet ist, **Den Rest abschreiben**, sobald ein Teil bezahlt wurde. Eine Rechnung wird nie bearbeitet.
+- Ersetzen oder Stornieren wird angeboten, solange der Rechnung nichts zugeordnet ist, **Den Rest abschreiben**, sobald ein Teil bezahlt wurde. Eine Rechnung wird nie bearbeitet. Ist ihre Ware hinausgegangen, fragt das Stornieren, wo sie ist: siehe [Ware einer stornierten Rechnung](#ware-einer-stornierten-rechnung).
 - Ein Kunde, der eine Zahlung meldet, wartet auf Sie: Prüfen Sie Ihre Bank, dann **Zahlung bestätigen** oder **Nicht erhalten**. Diese Knöpfe hat nur, wer jetzt darüber entscheiden darf; alle anderen lesen **Wartet auf eine zweite Freigabe**.
 - **Angewandte Steuerregeln**, eingeklappt unter den Beträgen, nennt die datierten Steuerregeln, nach denen die Rechnung oder Gutschrift erstellt wurde: die Regel, den Tag, an dem ihre Fassung beginnt, und den Tag, zu dem sie gelesen wurde. Eine Gutschrift nennt die der Rechnung, die sie berichtigt. Bei einem älteren Dokument fehlt dieser Teil. Um die Zeilen zu drucken, setzen Sie das Feld `tax_rules` in Ihre Rechnungsvorlage; keine fertige Vorlage druckt sie.
 
@@ -10421,7 +10495,7 @@ Sie möchten alles zu einem Kunden: was er schuldet, seine Rechnungen und einen 
 **Schritte**
 
 1. Tippen Sie in der [Rechnungsstellung](https://fdittgen-png.github.io/deskilo/#/invoices) auf den Kunden.
-2. Lesen Sie, was er **Schuldet**, oder **Nichts offen**, und ein Guthaben: Zahlungen, die noch keine Rechnung genommen hat.
+2. Lesen Sie, was er **Schuldet**, oder **Nichts offen**, und ein Guthaben: Zahlungen, die noch keine Rechnung genommen hat. Was er von einer stornierten Rechnung behält, steht dort als **Geliefert, nicht berechnet**: siehe [Ware einer stornierten Rechnung](#ware-einer-stornierten-rechnung).
 3. Lesen Sie die **Rechnungen** und den **Verlauf**: Ausstellungen, Zahlungen, geteilte Mahnungen, gemeldete Zahlungen.
 4. Tippen Sie auf **Kontoübersicht** für die offenen Posten zum heutigen Tag oder auf **Kontoauszug für einen Zeitraum** für die Bewegungen zwischen zwei Daten mit Anfangs- und Endsaldo.
 

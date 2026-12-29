@@ -3634,6 +3634,25 @@ final List<({SettingSeed row, String since})> settingSeeds = [
     ),
   ),
   (
+    since: 'business_lets_go',
+    row: (
+      key: 'instance.move_rest_minutes',
+      type: 'int',
+      defaultValue: 120,
+      min: 0,
+      max: 10080,
+      unit: 'minutes',
+      group: 'diagnostics',
+      scopes: ['platform'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'decided 29 Dec 2026: an upload that was allowed before the rest may still end two hours later',
+      note: 'How long a business that leaves this server rests before its last copy is made.',
+    ),
+  ),
+  (
     since: 'links_across_servers',
     row: (
       key: 'instance.link_tell_after_days',

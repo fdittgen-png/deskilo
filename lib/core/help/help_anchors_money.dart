@@ -60,6 +60,9 @@ abstract final class MoneyHelpAnchor {
   /// #4558 — the credit note of an issued invoice without a month, and how it differs from marking it erroneous.
   static const moneyInvoiceCreditNote = 'user.money.invoices.credit-note';
 
+  /// Where the goods of a cancelled invoice are, and what to do with those the customer keeps.
+  static const moneyInvoiceGoodsCancelled = 'user.money.invoices.goods-cancelled';
+
   /// Paying a credit note back: whole, in parts, or kept as credit for the next invoice.
   static const moneyPayBack = 'user.money.invoices.pay-back';
 
@@ -205,6 +208,9 @@ abstract final class MoneyHelpAnchor {
 
   /// The statutory sentence a seller who charges no VAT prints.
   static const moneyVatExemptionReason = 'user.money.vat.exemption-reason';
+
+  /// What counts towards the limit for small businesses, and which limit holds.
+  static const moneyVatSmallBusinessLimit = 'user.money.vat.small-business-limit';
 
   /// Which flat-rate regime an Italian business without VAT is under.
   static const moneyVatFlatRate = 'user.money.vat.flat-rate';
