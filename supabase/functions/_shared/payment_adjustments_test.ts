@@ -173,6 +173,7 @@ Deno.test("kept one by one: the reading speaks over the event, and the sign of t
   const read = (...list: Reading["list"]): Reading => ({ list, complete: ["refund"] });
   assertEquals(await sent(readOver([one("re_1", "open")], read(one("re_1", "failed")))), [true, ["re_1 failed true"]]);
   assertEquals(await sent(readOver([one("re_9", "open")], read(one("re_1", "failed")))), [true, ["re_9 open true", "re_1 failed false"]]);
+  assertEquals(await sent(readOver([one("re_1", "done")], read(one("re_1", "open")))), [true, ["re_1 done true"]]);
   assertEquals(await sent({ list: [one("re_1", "failed")], complete: [] }), [true, ["re_1 failed false"]]);
   assertEquals(await sent(read(one("re_1", "done"), one("re_2", "done")), true), [false, ["re_1 done false"]]);
   assertEquals([reasonWord("fraudulent"), reasonWord("sent by a person")], ["fraudulent", null]);

@@ -21,7 +21,8 @@ Deno.test("a reversed or refunded capture names its order", () => {
 });
 
 Deno.test("the events that reverse a payment", () => {
-  for (const t of ["PAYMENT.CAPTURE.REVERSED", "PAYMENT.CAPTURE.REFUNDED"]) assertEquals(isReversalEvent(t), true);
+  for (const t of ["PAYMENT.CAPTURE.REVERSED", "PAYMENT.CAPTURE.REFUNDED", "PAYMENT.REFUND.PENDING", "PAYMENT.REFUND.FAILED"]) assertEquals(isReversalEvent(t), true);
+  for (const t of ["CREATED", "UPDATED", "RESOLVED"]) assertEquals(isReversalEvent(`CUSTOMER.DISPUTE.${t}`), true);
   for (const t of ["PAYMENT.CAPTURE.COMPLETED", "PAYMENT.CAPTURE.DENIED", "CHECKOUT.ORDER.APPROVED", undefined]) {
     assertEquals(isReversalEvent(t), false);
   }

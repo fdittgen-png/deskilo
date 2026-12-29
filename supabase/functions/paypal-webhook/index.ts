@@ -16,19 +16,11 @@
 // amount, in the intent's currency.
 
 import { env as readEnv, KEYS } from "../_shared/config.ts";
-import {
-  attachableOrderId,
-  captureIdOf,
-  isReversalEvent,
-  orderIdOf,
-  processesEvents,
-  reversalReason,
-} from "./event_rules.ts";
+import { attachableOrderId, isReversalEvent, orderIdOf, processesEvents } from "./event_rules.ts";
+import { paypalConfig, verifyMessage } from "./account.ts";
+import { handleReversal } from "./reversal.ts";
 import { allowsTestPayments } from "../_shared/test_payments.ts";
-import {
-  configOf,
-  redactedProviderLog,
-} from "../_shared/webhook_guard.ts";
+import { redactedProviderLog } from "../_shared/webhook_guard.ts";
 import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { paypalApi } from "../_shared/providers.ts";
 import { paypalFeeOf } from "../_shared/provider_settlement.ts";
@@ -51,42 +43,6 @@ type Intent = {
 };
 type Money = { value?: string; currency_code?: string } | undefined;
 
-async function paypalConfig(
-  admin: SupabaseClient,
-  workspaceId: string,
-  env: (name: string) => string | undefined,
-): Promise<Record<string, string>> {
-  const stored = configOf(
-    await admin
-      .from("payment_credentials")
-      .select("config")
-      .eq("workspace_id", workspaceId)
-      .eq("provider", "paypal")
-      .maybeSingle(),
-  );
-  return {
-    client_id: stored.client_id ?? env("PAYPAL_CLIENT_ID") ?? "",
-    secret: stored.secret ?? env("PAYPAL_SECRET") ?? "",
-    env: stored.env ?? env("PAYPAL_ENV") ?? "sandbox",
-    webhook_id: stored.webhook_id ?? env("PAYPAL_WEBHOOK_ID") ?? "",
-  };
-}
-
-async function accessToken(cfg: Record<string, string>, fetchFn: typeof fetch): Promise<string> {
-  const auth = btoa(`${cfg.client_id}:${cfg.secret}`);
-  const res = await fetchFn(`${paypalApi(cfg.env)}/v1/oauth2/token`, {
-    method: "POST",
-    headers: {
-      Authorization: `Basic ${auth}`,
-      "Content-Type": "application/x-www-form-urlencoded",
-    },
-    body: "grant_type=client_credentials",
-  });
-  if (!res.ok) throw new Error(`paypal oauth ${res.status}`);
-  return (await res.json()).access_token;
-}
-
-/** The amount in [money] is exactly the intent's, in the intent's currency. */
 const respond = (body: string, status: number) => new Response(body, { status });
 
 /** What the handler is injected with, so a test drives it (#3917). */
@@ -127,20 +83,20 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
 
   const admin = deps.admin();
   const resource = (event.resource ?? {}) as Record<string, unknown>;
-  // #3905 -- a refund-shaped reversal names its capture (its `up` link), not
-  // its order: the payment is found by the capture it recorded.
-  const reversalCapture = isReversalEvent(event.event_type) ? captureIdOf(resource) : null;
+  // A refund and a dispute name a capture, not an order: reversal.ts finds the
+  // payment, verifies the message and keeps them.
+  if (isReversalEvent(event.event_type)) {
+    return await handleReversal(event, req.headers, { admin, env: deps.env, fetch: deps.fetch, allowTest: deps.allowTest() });
+  }
 
   // Resolve the workspace from the intent, then load ITS PayPal config.
-  const lookupOnce = () => {
-    const lookup = admin
+  const lookupOnce = () =>
+    admin
       .from("payment_intents")
       .select("id, order_id, workspace_id, amount_cents, currency, reference, status")
-      .eq("provider", "paypal");
-    return (reversalCapture
-      ? lookup.eq("capture_id", reversalCapture)
-      : lookup.eq("order_id", orderIdOf(resource))).maybeSingle<Intent>();
-  };
+      .eq("provider", "paypal")
+      .eq("order_id", orderIdOf(resource))
+      .maybeSingle<Intent>();
   const { data: byOrder, error: lookupError } = await lookupOnce();
   if (lookupError) {
     logLine("error", FN, "intent_lookup_failed");
@@ -151,7 +107,7 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
   // PayPal has verified the event.
   let intent: Intent | null = byOrder;
   let attach: string | null = null;
-  const named = isReversalEvent(event.event_type) ? null : namedIntent(resource);
+  const named = namedIntent(resource);
   if (!intent && named) {
     const provisional = await provisionalIntent<Intent>(
       admin,
@@ -184,7 +140,7 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
     return respond("order_unplaced", 500);
   }
   if (!intent) {
-    logLine("info", FN, "unknown_order_ignoring", { detail: reversalCapture ?? orderIdOf(resource) });
+    logLine("info", FN, "unknown_order_ignoring", { detail: orderIdOf(resource) });
     return respond("ok", 200);
   }
   let orderId = intent.order_id;
@@ -206,30 +162,10 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
   // outage of the verifier is NOT a verification: 500, PayPal retries.
   let token: string;
   try {
-    token = await accessToken(cfg, deps.fetch);
-    const verifyRes = await deps.fetch(
-      `${paypalApi(cfg.env)}/v1/notifications/verify-webhook-signature`,
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          transmission_id: req.headers.get("paypal-transmission-id"),
-          transmission_time: req.headers.get("paypal-transmission-time"),
-          cert_url: req.headers.get("paypal-cert-url"),
-          auth_algo: req.headers.get("paypal-auth-algo"),
-          transmission_sig: req.headers.get("paypal-transmission-sig"),
-          webhook_id: cfg.webhook_id,
-          webhook_event: event,
-        }),
-      },
-    );
-    if (!verifyRes.ok) throw new Error(`verify ${verifyRes.status}`);
-    const verification = await verifyRes.json();
-    if (verification.verification_status !== "SUCCESS") {
-      logLine("error", FN, "verification_failed", { status: verification.verification_status });
+    const verification = await verifyMessage(cfg, req.headers, event, deps.fetch);
+    token = verification.token;
+    if (verification.status !== "SUCCESS") {
+      logLine("error", FN, "verification_failed", { status: verification.status });
       return respond("verification_failed", 400);
     }
   } catch (e) {
@@ -243,9 +179,7 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
     return respond("ok", 200);
   }
   // Before anything is captured: the new server captures what was approved. An amount that is not the intent's goes on below.
-  const late = isReversalEvent(event.event_type)
-    ? event.event_type === "PAYMENT.CAPTURE.REFUNDED" ? "refund" : "chargeback"
-    : event.event_type === "PAYMENT.CAPTURE.COMPLETED"
+  const late = event.event_type === "PAYMENT.CAPTURE.COMPLETED"
     ? paypalMatches(intent, resource.amount as Money) ? "payment" : null
     : event.event_type === "CHECKOUT.ORDER.APPROVED"
     ? approvedOrderMatches(intent, resource) ? "payment" : null
@@ -309,26 +243,6 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
   };
 
   const type = event.event_type as string;
-  // #3905 -- a capture reversed or refunded at PayPal: recorded on the
-  // payment, never posted on its own.
-  if (isReversalEvent(type)) {
-    const { data: state, error } = await admin.rpc("mark_payment_reversed", {
-      p_provider: "paypal",
-      p_order_id: orderId,
-      p_reason: reversalReason(type, resource),
-    });
-    if (error) {
-      logLine("error", FN, "reversal_record_failed", { error: describeError(error) });
-      return respond("reversal_record_failed", 500);
-    }
-    if (state === "created") {
-      // The capture is not recorded yet: PayPal delivers this again.
-      logLine("info", FN, "reversal_before_its_capture_retry", { orderId });
-      return respond("not_ready", 503);
-    }
-    logLine("info", FN, "payment_reversed", { orderId, type });
-    return respond("ok", 200);
-  }
   if (type === "PAYMENT.CAPTURE.COMPLETED") {
     return await settle(String(resource.id), resource.amount as Money, resource);
   }

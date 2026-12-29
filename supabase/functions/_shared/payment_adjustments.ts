@@ -78,11 +78,15 @@ export function isoTime(value: unknown): string | null {
 }
 
 /** What an event says itself, replaced by what was [read] from the provider
- * for the same number: the reading is the newer word. */
+ * for the same number: the reading is the newer word. Only "open" never
+ * replaces a final state, as in the database: a list may be behind the event,
+ * and a word of the provider nobody knows is read as open. */
 export function readOver(told: Adjustment[], { list: read, complete }: Reading): Reading {
   const key = (a: Adjustment) => `${a.kind} ${a.number}`;
+  const said = new Map(told.map((a) => [key(a), a]));
+  const list = read.map((a) => a.state === "open" ? { ...a, state: said.get(key(a))?.state ?? a.state } : a);
   const known = new Set(read.map(key));
-  return { list: [...told.filter((a) => !known.has(key(a))), ...read], complete };
+  return { list: [...told.filter((a) => !known.has(key(a))), ...list], complete };
 }
 
 /** Every entry of a provider's list, and whether that is really the whole list. */
