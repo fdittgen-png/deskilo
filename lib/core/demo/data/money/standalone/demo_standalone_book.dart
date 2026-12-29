@@ -11,6 +11,7 @@ import '../../../demo_workspace_context.dart' show demoTaxReference;
 import '../../demo_money.dart';
 import '../../demo_rental_charges.dart';
 import '../../workspace_repository.dart';
+import '../demo_deliveries_domain.dart' show GoodsAnswers;
 import '../demo_document_language.dart';
 import '../demo_frozen_terms.dart';
 import 'demo_charge_facts.dart';
@@ -50,6 +51,13 @@ class DemoStandaloneBook {
   /// #4561 -- what the deliveries of an invoice took out of a line, when goods leave on deliveries: a credit gives
   /// back no more than that, as the server bounds it.
   ExactQuantity Function(String invoiceId, String lineId)? deliveredOf;
+
+  /// Checks the answers about the goods of an invoice to cancel and gives back what moves them; unset, no goods are followed.
+  Future<Future<void> Function()> Function(String invoiceId, GoodsAnswers? answers) goodsAtVoid = (_, _) async => () async {};
+
+  /// What brings the goods of a draft to the store when it invoices goods again that a cancelled invoice left with the
+  /// customer; null for any other draft.
+  Future<void> Function()? Function(String draftId) goodsAgain = (_) => null;
 
   /// The invoices issued with their goods on deliveries: only theirs are bounded by what was delivered.
   final Set<String> onDelivery = {};

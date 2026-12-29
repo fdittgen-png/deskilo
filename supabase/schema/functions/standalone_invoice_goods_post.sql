@@ -29,6 +29,7 @@ declare
   v_detail text;
   v_fact text;
   v_hint text;
+  v_again text[];
 begin
   select * into v_inv from public.invoices where id = p_invoice_id and workspace_id = p_workspace_id;
   if v_inv.id is null
@@ -38,6 +39,8 @@ begin
   if not public.feature_effective(p_workspace_id, 'stockManagement') then
     raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'goods_off';
   end if;
+  -- goods the customer kept from a cancelled invoice are on this one: they leave no shelf a second time
+  v_again := public.invoice_goods_again(p_workspace_id, p_actor, p_invoice_id);
   -- #4561: with goods delivered on a delivery of their own, the issue takes nothing out
   if public.feature_effective(p_workspace_id, 'goodsDelivery') then
     return 0;
@@ -55,7 +58,7 @@ begin
   perform set_config('deskilo.invoice_links', 'on', true);
   for l in select e from jsonb_array_elements(v_inv.lines) e loop
     v_idx := v_idx + 1;
-    continue when coalesce(l ->> 'supply', '') <> 'goods';
+    continue when coalesce(l ->> 'supply', '') <> 'goods' or l #>> '{commercial,line_id}' = any (v_again);
     select * into v_item from public.services
      where id = (l #>> '{stock,item_id}')::uuid and workspace_id = p_workspace_id;
     v_var := nullif(l #>> '{stock,variant_id}', '')::uuid;

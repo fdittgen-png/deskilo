@@ -41,7 +41,7 @@ begin
   if p_return_id is null or p_kind is null or p_kind not in ('customer', 'supplier', 'correction') then
     raise exception 'a return has an identity and a kind: customer, supplier or correction' using errcode = 'DKG07';
   end if;
-  if v_at > now() + interval '5 minutes' then raise exception 'a command is not in the future' using errcode = 'DKG07'; end if;
+  if v_at > now() + make_interval(mins => 5) then raise exception 'a command is not in the future' using errcode = 'DKG07'; end if;
 
   -- every line is well formed before anything is read or locked
   for e in select value from jsonb_array_elements(p_lines) loop
@@ -117,7 +117,8 @@ begin
       'receipt_line_id', v_src.receipt_line_id, 'purchase_line_id', v_src.purchase_line_id));
 
     if p_kind = 'customer' then
-      if v_src.reason <> 'sale' or not exists (select 1 from public.stock_locations l
+      -- goods a corrected return put back with the customer come back as the sold ones do
+      if v_src.reason not in ('sale', 'correction') or not exists (select 1 from public.stock_locations l
            where l.id = v_src.to_location_id and l.kind = 'customer') then
         raise exception 'line %: a customer return follows a sale', v_no using errcode = 'DKG18';
       end if;

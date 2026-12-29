@@ -15,8 +15,10 @@ import '../../application/payment_candidates.dart';
 import '../../application/receivables.dart';
 import '../../application/reminder_queue.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/money_workspace_seam.dart';
 import '../customer_statement_period_print.dart';
 import '../customer_statement_print.dart';
+import '../goods_with_customer_section.dart';
 import 'assign_payment_sheet.dart';
 import 'customer_page.dart';
 import 'customer_rentals_entry.dart';
@@ -92,6 +94,10 @@ class LiveCustomerPage extends ConsumerWidget {
             )
           : null,
       rentals: RentalsOfCustomer(customerId: customerId),
+      goods: switch (ref.watch(currentWorkspaceProvider).value) {
+        final business? => GoodsWithCustomerSection(workspaceId: business.id, customerId: customerId),
+        null => null,
+      },
       receivables: now.receivables ?? const [],
       today: now.today,
       mode: now.mode,

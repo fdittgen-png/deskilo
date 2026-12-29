@@ -47,7 +47,7 @@
   "searchWordsFunctionCustomerQuotes": "estimation, proposition, acompte, arrhes, avance",
   "searchWordsFunctionSalesOrders": "bon de commande, confirmation, précommande, vente à l’étranger, vente sans TVA, livraison intracommunautaire, preuve du transport, lettre de voiture",
   "searchWordsFunctionSupplyExpenses": "reçu, note de frais, rembourser",
-  "searchWordsFunctionStockManagement": "inventaire, entrepôt, produits, placard, réserve",
+  "searchWordsFunctionStockManagement": "inventaire, entrepôt, produits, placard, réserve, livré non facturé, marchandise encore chez le client, reçu en retour, marchandise d’une facture annulée",
   "searchWordsFunctionStockReorder": "rupture, réassort",
   "searchWordsFunctionCounterReceipts": "boutique, magasin, vendre, caisse enregistreuse",
   "searchWordsFunctionCounterTillSessions": "fermer la caisse, compter la caisse, fin de journée",

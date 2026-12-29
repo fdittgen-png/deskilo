@@ -84,7 +84,9 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
 
   /// Whether the document of [deliveryId] names the pieces of its line [lineId].
   bool namesPieces(String deliveryId, String lineId) => switch (_documentOf(deliveryId)) {
-    final d? when _orderSpace != null => orderLines(_orderSpace!, d.order)
+    // an invoice made of no order names none
+    final d? when _orderSpace != null && !_money.invoices.any((i) => i.id == d.order) =>
+      orderLines(_orderSpace!, d.order)
         .any((l) => l.lineId == lineId && l.pieceTags.isNotEmpty),
     _ => false,
   };

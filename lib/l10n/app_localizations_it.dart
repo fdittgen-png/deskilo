@@ -21252,6 +21252,28 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String eventVoidGoodsBack(int lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: 'Merce di $lines righe: tornata',
+      one: 'Merce di una riga: tornata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventVoidGoodsOut(int lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: 'Merce di $lines righe: ancora dal cliente',
+      one: 'Merce di una riga: ancora dal cliente',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String eventWhatsappLinkBroken(String name) {
     return 'Alcune persone segnalano che il link del gruppo WhatsApp $name non funziona. Ne copi uno nuovo in WhatsApp e lo sostituisca nelle impostazioni.';
   }
@@ -26050,6 +26072,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'La merce va in un paese diverso da quello del cliente. DesKilo non può ancora fatturarla. La faccia consegnare nel paese del cliente o chieda al Suo commercialista.';
 
   @override
+  String get goodsAgainFailed =>
+      'La merce non è stata fatturata di nuovo. Nulla è cambiato; riprovi.';
+
+  @override
   String get goodsBackAction => 'Riprendere la merce';
 
   @override
@@ -26421,6 +26447,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get goodsInvoiceAgain => 'Fattura di nuovo';
+
+  @override
   String goodsLineAgain(String quantity) {
     return '$quantity sono tornati e vengono inviati di nuovo';
   }
@@ -26437,6 +26466,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String goodsLineWhole(String source) {
     return 'da consegnare per intero ($source)';
   }
+
+  @override
+  String get goodsNotOut =>
+      'Questa merce non è più dal cliente. L’elenco viene riletto.';
+
+  @override
+  String goodsOutAgain(String number) {
+    return 'La merce della fattura annullata $number è di nuovo dal cliente.';
+  }
+
+  @override
+  String get goodsOutAgainShow => 'Mostra l’elenco';
 
   @override
   String get goodsProofAdd => 'Aggiungi un documento';
@@ -26650,6 +26691,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Fatture senza tutti i documenti di trasporto';
 
   @override
+  String get goodsReceivedBack => 'Ricevuto indietro';
+
+  @override
   String get goodsToDeliverTitle => 'Da consegnare';
 
   @override
@@ -26668,6 +26712,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get goodsUnitCodesTitle => 'Codici delle unità';
+
+  @override
+  String goodsWithCustomerOf(String number) {
+    return 'Dalla fattura annullata $number';
+  }
+
+  @override
+  String goodsWithCustomerSince(String day, String number) {
+    return 'Dal $day, dalla fattura annullata $number';
+  }
+
+  @override
+  String get goodsWithCustomerTitle => 'Consegnato, non fatturato';
 
   @override
   String get groupAnnounceOnly => 'Solo gli admin possono scrivere';
@@ -32518,6 +32575,23 @@ class AppLocalizationsIt extends AppLocalizations {
   String invoiceVoidDepositDeducted(String number) {
     return 'La fattura $number detrae questo acconto, quindi questa non può essere segnata come errata. Accrediti prima la fattura $number.';
   }
+
+  @override
+  String get invoiceVoidGoodsBack => 'È tornata';
+
+  @override
+  String get invoiceVoidGoodsHint =>
+      'Ciò che resta dal cliente è elencato nella pagina del cliente come «Consegnato, non fatturato».';
+
+  @override
+  String get invoiceVoidGoodsOut => 'Ancora dal cliente';
+
+  @override
+  String get invoiceVoidGoodsTitle => 'Dove si trova la merce?';
+
+  @override
+  String get invoiceVoidGoodsUnanswered =>
+      'Indichi per ogni riga dove si trova la merce.';
 
   @override
   String get invoiceVoided => 'Fattura contrassegnata come errata.';
@@ -59147,7 +59221,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStockManagement =>
-      'inventario, giacenza, prodotti, armadio, ripostiglio';
+      'inventario, giacenza, prodotti, armadio, ripostiglio, consegnato non fatturato, merce ancora dal cliente, ricevuto indietro, merce di una fattura annullata';
 
   @override
   String get searchWordsFunctionStockRecipes =>
@@ -68887,6 +68961,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'la gestione delle scorte, disattivata in questa attività';
 
   @override
+  String get standaloneFieldGoodsOut =>
+      'la merce ancora dal cliente, intera e invariata';
+
+  @override
   String get standaloneFieldItem => 'un articolo tenuto a scorta e in vendita';
 
   @override
@@ -71838,6 +71916,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockReversalBackTo => 'La merce torna a';
 
   @override
+  String get stockReversalCondition => 'Stato della merce (facoltativo)';
+
+  @override
   String get stockReversalCorrectionOpen => 'Correggi questo movimento';
 
   @override
@@ -71848,6 +71929,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockReversalCustomerTitle => 'Reso dal cliente';
+
+  @override
+  String get stockReversalDay => 'Giorno del rientro';
+
+  @override
+  String stockReversalDayRange(String first) {
+    return 'Scelga un giorno dal $first a oggi: la merce è uscita il $first.';
+  }
 
   @override
   String stockReversalEntry(String kind, String quantity, String unit) {
