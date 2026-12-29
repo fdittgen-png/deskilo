@@ -17,29 +17,36 @@ List<DateTime> paymentDaysBeyond(FiscalYear period, List<Invoice> invoices, Map<
       if (!m.out && (isoDay(m.on).compareTo(isoDay(period.from)) < 0 || isoDay(m.on).compareTo(isoDay(period.to)) > 0)) m.on,
 ];
 
-/// The entries of the book of [read] on [days], read once from the first to
-/// the last of them, or what stops the file: an entry nobody here can read, or
-/// money of the till without an account. Whatever else those days still miss is
-/// a question for the file of their own year.
-Future<({List<Posting> postings, GenericJournal? stopped})> tillPaymentsBeyond(
-  BookProfileRepository books,
-  String workspaceId, {
-  required JournalPosted read,
-  required List<DateTime> days,
-}) async {
-  final issuer = read.book?.issuerSiteId;
-  if (issuer == null || days.isEmpty) return (postings: const <Posting>[], stopped: null);
-  final sorted = [...days]..sort();
-  final set = await books.fetchPostings(workspaceId, issuer, sorted.first, sorted.last);
-  if (set.unreadable > 0) return (postings: const <Posting>[], stopped: JournalUnreadable(set.unreadable));
-  final roles = {
-    for (final b in set.blockers)
-      if (_tillRoles.contains(b.subject.split(':').first)) b.subject,
-  };
-  return (
-    postings: set.postings,
-    stopped: roles.isEmpty ? null : JournalBlocked([...roles]),
-  );
+/// Asks the books about the days outside their year on which money came in.
+class TillPaymentsBeyond {
+  /// Reads from [_books].
+  const TillPaymentsBeyond(this._books);
+
+  final BookProfileRepository _books;
+
+  /// The entries of the book of [year] on [days], read once from the first to
+  /// the last of them, or what stops the file: an entry nobody here can read, or
+  /// money of the till without an account. Whatever else those days still miss is
+  /// a question for the file of their own year.
+  Future<({List<Posting> postings, GenericJournal? stopped})> read(
+    String workspaceId, {
+    required JournalPosted year,
+    required List<DateTime> days,
+  }) async {
+    final issuer = year.book?.issuerSiteId;
+    if (issuer == null || days.isEmpty) return (postings: const <Posting>[], stopped: null);
+    final sorted = [...days]..sort();
+    final set = await _books.fetchPostings(workspaceId, issuer, sorted.first, sorted.last);
+    if (set.unreadable > 0) return (postings: const <Posting>[], stopped: JournalUnreadable(set.unreadable));
+    final roles = {
+      for (final b in set.blockers)
+        if (_tillRoles.contains(b.subject.split(':').first)) b.subject,
+    };
+    return (
+      postings: set.postings,
+      stopped: roles.isEmpty ? null : JournalBlocked([...roles]),
+    );
+  }
 }
 
 /// The roles of the money the till takes, as the server names them.

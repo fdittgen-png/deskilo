@@ -46,11 +46,12 @@ class DatevTillReceipts {
   final Map<String, List<Posting>> _byInvoice;
 
   /// The accounts the payment [money] of the invoice [invoiceId] lies on, each
-  /// with its part; the whole on [bank] where the till did not take it. A
+  /// with its part; the whole on [bank] where the till did not take it, and for
+  /// money paid back, which a reversal at the till books by itself. A
   /// payment is known by its day and its amount: the number of a part can differ
   /// between an invoice and the books once a month was closed in between.
   List<({String account, int cents})> accountsOf(String invoiceId, MoneyMove money, {required String bank}) {
-    for (final p in _byInvoice[invoiceId] ?? const <Posting>[]) {
+    for (final p in money.out ? const <Posting>[] : _byInvoice[invoiceId] ?? const <Posting>[]) {
       final taken = [
         for (final l in p.lines)
           if (l.debit.minor > 0) (account: _isTill(l) ? l.accountCode : bank, cents: l.debit.minor),

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/supabase_till_sales_left_out.dart';
@@ -14,6 +15,7 @@ final tillSalesLeftOutReaderProvider = Provider<TillSalesLeftOutReader>(
 
 /// Who counts the sales the books do not hold. A reader that is not the server's, such as the Demo's, has no till in its
 /// books and counts every sale for both.
+@visibleForTesting
 final tillSalesNotInBooksReaderProvider = Provider<TillSalesLeftOutReader>(
   (ref) => switch (ref.watch(tillSalesLeftOutReaderProvider)) {
     final SupabaseTillSalesLeftOut server => server.ofBooks,

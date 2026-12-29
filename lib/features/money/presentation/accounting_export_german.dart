@@ -25,7 +25,7 @@ import '../domain/gobd_package.dart';
 import '../domain/seller_address.dart';
 import '../providers/accounting_export_profile_providers.dart';
 import '../providers/book_period_providers.dart';
-import '../providers/book_profile_providers.dart' show accountingSystemsScopeProvider, bookProfileRepositoryProvider;
+import '../providers/book_profile_providers.dart' show accountingSystemsScopeProvider, tillPaymentsBeyondProvider;
 import '../providers/till_second_person_providers.dart';
 import 'accounting_export_journal.dart' show refuseUnreadableBooks;
 import 'accounting_export_refusals.dart';
@@ -127,11 +127,10 @@ extension GermanAccountingExports on AccountingExportRun {
   /// The books of the days outside their year on which an invoice of the
   /// export was paid; nothing where no local book was read.
   Future<({List<Posting> postings, GenericJournal? stopped})> _laterPayments() async => switch (posted) {
-    final JournalPosted read => tillPaymentsBeyond(
-      ref.read(bookProfileRepositoryProvider),
+    final JournalPosted held => ref.read(tillPaymentsBeyondProvider).read(
       workspace.id,
-      read: read,
-      days: paymentDaysBeyond(read.year, exported, matches),
+      year: held,
+      days: paymentDaysBeyond(held.year, exported, matches),
     ),
     _ => (postings: const <Posting>[], stopped: null),
   };

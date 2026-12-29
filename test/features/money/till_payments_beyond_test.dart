@@ -41,7 +41,7 @@ final _read = JournalPosted(
 
 /// What the reading of [set] gives for [days].
 Future<({List<Posting> postings, GenericJournal? stopped})> _beyond(_Books books, List<DateTime> days) =>
-    tillPaymentsBeyond(books, 'w', read: _read, days: days);
+    TillPaymentsBeyond(books).read('w', year: _read, days: days);
 
 void main() {
   test('only the days of payment outside the year are asked for, once', () async {
