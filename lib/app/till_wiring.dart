@@ -103,6 +103,14 @@ final Override tillSessionsFromApp = tillSessionsEnabledProvider.overrideWith(
   (ref) => ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterTillSessions),
 );
 
+/// The bills paid from the drawer: the business runs till sessions and keeps purchases, and the person records outgoing
+/// payments.
+final Override tillBillsOfferedFromApp = tillBillsOfferedProvider.overrideWith(
+  (ref) =>
+      ref.watch(myPermissionsProvider).contains(WorkspacePermission.recordOutgoingPayments) &&
+      ref.watch(enabledFeaturesSyncProvider).containsAll({WorkspaceFeature.counterTillSessions, WorkspaceFeature.purchases}),
+);
+
 /// #4629 -- who keeps the cash reasons: the right to set up the till, where the business keeps its own reasons.
 final Override cashReasonsEditableFromApp = cashReasonsEditableProvider.overrideWith(
   (ref) =>

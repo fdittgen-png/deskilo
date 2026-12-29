@@ -139,7 +139,7 @@ mixin DemoBankLineReceipts implements BankStatementRepository {
     if (receipts.isEmpty) {
       if (line.status != BankLineStatus.open) return 0;
       final int refunded = line.supplierMoney.refunds.fold(0, (sum, r) => sum + r.amountCents);
-      return whole - refunded;
+      return whole - refunded - line.tillMoney.depositedCents;
     }
     if (!isSpread(line)) return 0;
     final int taken = receipts.fold(0, (sum, id) => sum + (_amountOf(id) ?? 0));

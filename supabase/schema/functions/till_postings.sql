@@ -137,6 +137,9 @@ begin
     if e.book_day <> e.day then v_entry := v_entry || jsonb_build_object('sold_on', e.day); end if;
     if e.loose and e.book_day <@ p_unissued then v_loose := array_append(v_loose, v_entry); else v_entries := array_append(v_entries, v_entry); end if;
   end loop;
+  for a in select x.* from public.till_deposit_postings(p_workspace_id, p_issuer_site_id, p_from, p_to, p_currency, p_unassigned) x loop
+    if a.loose and a.day <@ p_unissued then v_loose := array_append(v_loose, a.entry); else v_entries := array_append(v_entries, a.entry); end if;
+  end loop;
   return jsonb_build_object('entries', to_jsonb(v_entries), 'unissued', to_jsonb(v_loose));
 end;
 $function$

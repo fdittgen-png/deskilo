@@ -20,3 +20,11 @@ Deno.test("an invoice taken back twice at the till is delivered twice", async ()
   const ids = await deliveryIds([entry("till_payment_reversed", "2026-01-31", 5000), entry("till_payment_reversed", "2026-01-31", 5000)]);
   assertEquals(new Set(ids).size, 2);
 });
+
+Deno.test("each match of the till's money at the bank is delivered under its own id", async () => {
+  const two = [
+    { ...entry("till_deposit", "2026-01-31", 9000), documentId: "22222222-2222-4222-8222-222222222222" },
+    { ...entry("till_deposit", "2026-01-31", 9000), documentId: "33333333-3333-4333-8333-333333333333" },
+  ];
+  assertEquals(await deliveryIds(two), two.map((p) => p.documentId));
+});

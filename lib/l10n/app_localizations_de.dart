@@ -947,6 +947,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get acctKindTillDay => 'Kassentag';
 
   @override
+  String get acctKindTillDeposit => 'Kassengeld bei der Bank';
+
+  @override
   String get acctKindTillPayment => 'Rechnung an der Kasse bezahlt';
 
   @override
@@ -4385,6 +4388,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Auszahlung eines Anbieters ist eingegangen';
 
   @override
+  String get bankMatchAsTillDeposit =>
+      'Bargeld aus einer Kasse ist eingegangen';
+
+  @override
   String get bankMatchConfirm => 'Bestätigen';
 
   @override
@@ -5212,6 +5219,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankTakeBackTitle => 'Diese Zahlung zurücknehmen?';
 
   @override
+  String bankTillDeposit(String till, String day) {
+    return 'Bargeld aus $till, $day';
+  }
+
+  @override
+  String get bankTillDepositBody =>
+      'Wählen Sie den Kassenabschluss, aus dem dieses Geld stammt. Zugeordnet gleicht die Bewegung das Geld unterwegs aus; sie bucht keinen Ertrag und begleicht keine Rechnung.';
+
+  @override
+  String get bankTillDepositRest => 'Den Rest als Ertrag buchen';
+
+  @override
+  String get bankTillDepositSuggested => 'Vorschlag: Betrag und Tag passen';
+
+  @override
+  String get bankTillDepositTitle => 'Bargeld aus einer Kasse?';
+
+  @override
+  String get bankTillDepositUndated => 'Bargeld aus der Kasse';
+
+  @override
+  String get bankTillDepositUndo => 'Zuordnung zur Kasse rückgängig machen';
+
+  @override
   String get bankUnattachedAssign => 'Einem Konto hinzufügen';
 
   @override
@@ -5271,6 +5302,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get bankUndoSupplierRefundBody =>
       'Die Bewegung ist wieder offen, und der Lieferant schuldet den Betrag wieder. Das Rückgängigmachen bleibt festgehalten.';
+
+  @override
+  String get bankUndoTillDepositBody =>
+      'Die Bewegung ist wieder offen, und das Bargeld ist wieder unterwegs zur Bank. Das Rückgängigmachen bleibt festgehalten.';
 
   @override
   String get bankUndoTitle => 'Diesen Abgleich rückgängig machen?';
@@ -21765,6 +21800,13 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get exportSheetNameTaxExemptionCertificates =>
       'Freistellungsbescheinigungen';
+
+  @override
+  String get exportSheetNameTillBillPayments =>
+      'Aus der Kasse bezahlte Rechnungen';
+
+  @override
+  String get exportSheetNameTillDepositMatches => 'Kassengeld auf der Bank';
 
   @override
   String get exportSheetNameUsageRecords => 'Nutzung';
@@ -45262,8 +45304,12 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get periodCheckTillTransitBillHelp =>
+      'Bargeld hat die Kasse für Rechnungen verlassen und ist noch nicht als deren Zahlung erfasst. Öffnen Sie die aus der Kasse bezahlten Rechnungen.';
+
+  @override
   String get periodCheckTillTransitDepositHelp =>
-      'Der Betrag bleibt dort: Die App ordnet ihn der Bewegung bei der Bank nicht zu.';
+      'Öffnen Sie die Bank und ordnen Sie dieses Bargeld der Bewegung zu, die es gebracht hat.';
 
   @override
   String periodCheckTillTransitIn(String what, String amount) {
@@ -54696,6 +54742,22 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalSupplierRefundClosedPeriod =>
       'Diese Bewegung liegt in einem abgeschlossenen Buchungszeitraum und kann der Gutschrift nicht zugeordnet werden. Nichts wurde geändert; nur der Inhaber kann den Zeitraum wieder öffnen.';
+
+  @override
+  String get refusalTillDepositClosedPeriod =>
+      'Die Bewegung liegt in einem abgeschlossenen Zeitraum der Bücher. Die Zuordnung lässt sich erst ändern, wenn der Inhaber den Zeitraum wieder öffnet.';
+
+  @override
+  String get refusalTillDepositDayNotInBooks =>
+      'Dieser Tag liegt in einem abgeschlossenen Zeitraum, dessen Bücher keine Buchungen der Kasse enthalten. Wer den Zeitraum abgeschlossen hat, kann ihn wieder öffnen, oder Sie buchen die Bewegung anders.';
+
+  @override
+  String get refusalTillDepositDayOpen =>
+      'Dieser Kassentag ist noch nicht abgeschlossen; was zur Bank ging, kann sich noch ändern. Schließen Sie zuerst den Tag ab und ordnen Sie dann die Bewegung zu.';
+
+  @override
+  String get refusalTillDepositUsedUp =>
+      'Eine andere Bewegung hat dieses Bargeld bereits zur Bank gebracht. Die Liste zeigt, was noch offen ist.';
 
   @override
   String get refusalTillEnforceByCommand =>
@@ -76595,6 +76657,92 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillBasketTitle => 'Warenkorb';
 
   @override
+  String get tillBillCurrency =>
+      'Die Rechnung lautet auf eine andere Währung als die Kasse. Erfassen Sie ihre Zahlung von Hand bei der Rechnung.';
+
+  @override
+  String get tillBillHeld =>
+      'Die Rechnung ist zurückgehalten. Zuerst gibt sie jemand frei, der Ausgaben genehmigt.';
+
+  @override
+  String tillBillLine(String day, String amount) {
+    return 'Am $day aus der Kasse bezahlt, $amount, für diese Rechnung noch nicht erfasst';
+  }
+
+  @override
+  String tillBillLink(String day, String amount) {
+    return 'Das ist die am $day erfasste Zahlung, $amount';
+  }
+
+  @override
+  String get tillBillNotAllowed =>
+      'Eine Zahlung zu erfassen erfordert das Recht, ausgehende Zahlungen zu erfassen. Wer dieses Recht hat, findet die Rechnung auf der Seite der Einkäufe.';
+
+  @override
+  String get tillBillNotApproved =>
+      'Die Rechnung ist noch nicht genehmigt. Nach der Genehmigung erfasst jemand mit dem Recht für ausgehende Zahlungen dieses Geld.';
+
+  @override
+  String get tillBillNotOpen =>
+      'Die Rechnung ist nicht mehr offen: Sie wurde zurückgezogen oder storniert. Fordern Sie das Geld vom Lieferanten zurück oder berichtigen Sie die Rechnung.';
+
+  @override
+  String get tillBillNotThisMoney =>
+      'Diese Zahlung ist nicht das Geld aus der Kasse: Der Betrag ist ein anderer, oder sie wurde zurückgenommen. Die Liste zeigt, was jetzt passt.';
+
+  @override
+  String get tillBillOtherPerson =>
+      'Eine andere Person muss diese Zahlung erfassen, so verlangen es die Einstellungen dieses Betriebs.';
+
+  @override
+  String get tillBillPaid =>
+      'Von dieser Rechnung ist nichts mehr offen. Wurde ihre Zahlung von Hand erfasst, geben Sie an, welche es ist.';
+
+  @override
+  String get tillBillPeriodClosed =>
+      'Das Geld hat die Kasse in einem abgeschlossenen Zeitraum der Bücher verlassen. Der Inhaber kann diesen Zeitraum wieder öffnen.';
+
+  @override
+  String get tillBillRecord => 'Als bezahlt erfassen';
+
+  @override
+  String tillBillRecorded(String amount) {
+    return '$amount als Zahlung der Rechnung erfasst.';
+  }
+
+  @override
+  String tillBillRecordedRest(String amount, String left) {
+    return '$amount als Zahlung der Rechnung erfasst. $left sind mehr, als offen war, und bleiben unter „Geld unterwegs“ stehen.';
+  }
+
+  @override
+  String get tillBillRefused =>
+      'Die Zahlung konnte nicht erfasst werden. Versuchen Sie es bei den aus der Kasse bezahlten Rechnungen erneut.';
+
+  @override
+  String get tillBillsIntro =>
+      'Dieses Geld hat eine Kasse für eine Rechnung verlassen und ist noch nicht als deren Zahlung erfasst.';
+
+  @override
+  String get tillBillsNone =>
+      'Jede aus einer Kasse bezahlte Rechnung ist als bezahlt erfasst.';
+
+  @override
+  String get tillBillsTitle => 'Aus der Kasse bezahlte Rechnungen';
+
+  @override
+  String tillBillsWait(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count aus der Kasse bezahlte Rechnungen sind nicht als bezahlt erfasst',
+      one: '1 aus der Kasse bezahlte Rechnung ist nicht als bezahlt erfasst',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get tillCashExact => 'Passend';
 
   @override
@@ -77062,6 +77210,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tillDrawerBankedHelp =>
       'Der Teil des gezählten Bargelds, der zur Bank gebracht wird. Leer lassen, wenn nichts.';
+
+  @override
+  String get tillDrawerBillWaits =>
+      'Die Bargeldbewegung ist erfasst: Das Geld hat die Kasse verlassen.';
+
+  @override
+  String get tillDrawerBillWaitsTitle =>
+      'Die Rechnung ist nicht als bezahlt erfasst';
 
   @override
   String tillDrawerBreakdown(

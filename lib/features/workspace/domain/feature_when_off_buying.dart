@@ -38,6 +38,7 @@ const Map<WorkspaceFeature, WhenOff> whenOffBuying = {
       'save_business_contract_v1', 'save_purchase_draft_v1', 'session_fee_rule_save_v1',
       'session_fee_statement_confirm_v1', 'session_fee_statement_line_v1', 'session_fee_statement_link_invoice_v1',
       'session_fee_statement_propose_v1', 'set_purchase_category_v1', 'submit_purchase_v1', 'take_over_einvoice_v1',
+      'till_bill_link_v1', 'till_bill_settle_v1',
       'unmatch_bank_line_supplier_credit_v1', 'use_supplier_credit_v1',
     ],
     'the pages of the bills, suppliers, contracts and approvals',

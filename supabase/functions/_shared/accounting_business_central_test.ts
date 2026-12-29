@@ -823,3 +823,37 @@ Deno.test("a payment somebody posts between two reads is found, and nothing is c
   assertEquals(writes(s).length, before);
   assertEquals(s.held.customerPayments.length, 0);
 });
+
+/** Money brought from the till to the bank, and a bill paid from the drawer:
+ * the second lies on money in transit, never on the bank. */
+const deposit = posting("till_deposit", "66666666-6666-4666-8666-666666666666", "Z801", "2026-03-14", [
+  line("bank", null, 10000, 0),
+  line("clearing", "cash_deposit", 0, 10000),
+]);
+const drawerBill = posting("supplier_payment", "77777777-7777-4777-8777-777777777777", "B1101", "2026-03-14", [
+  line("suppliers", null, 3500, 0),
+  line("clearing", "supplier_bill", 0, 3500),
+]);
+const bakery: PostingParty = { kind: "supplier", number: "1", name: "Bakery" };
+const matchedMaps: AccountingMap[] = [
+  ...maps.filter((m) => m.key !== "bank"),
+  { kind: "account", key: "bank", remoteId: "", remoteCode: "B010" },
+  { kind: "account", key: "clearing:cash_deposit", remoteId: "", remoteCode: "1361" },
+  { kind: "account", key: "clearing:supplier_bill", remoteId: "", remoteCode: "1361" },
+  { kind: "account", key: "suppliers", remoteId: "", remoteCode: "1776" },
+];
+
+Deno.test("the till's money at the bank and a bill paid from the drawer reach Business Central whole", async () => {
+  const s = company();
+  s.held.vendors.push({ id: "v-1", number: "1", displayName: "Bakery", blocked: " " });
+  const log = new Log();
+  assertEquals((await run(s, log, [deposit, drawerBill], { maps: matchedMaps, party: bakery })).statuses, ["acknowledged", "acknowledged"], errorOf(log));
+  const sent = writes(s).filter((c) => c.path.endsWith("$batch")).map((c) =>
+    (c.body as { requests: { body: Row }[] }).requests.map((r) => [r.body.accountType, r.body.accountNumber, r.body.amount])
+  );
+  assertEquals(sent, [
+    [["Bank Account", "B010", 100], ["G/L Account", "1361", -100]],
+    [["Vendor", "1", 35], ["G/L Account", "1361", -35]],
+  ]);
+  assertEquals(s.held.customerPayments, []);
+});

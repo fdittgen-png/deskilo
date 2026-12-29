@@ -205,7 +205,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     // space's one in-memory store; no provider serves the whole facade.
     // #2380 — the main space's last bank statement; the second has none yet.
     bankStatementRepositoryProvider.overrideWith((ref) {
-      return demoBankWithEntries(ref, demoPickSpace(ref, banks), demoOpenPurchases(ref, fixture))
+      return demoBankWithEntries(ref, demoBankOf(ref, banks, tills), demoOpenPurchases(ref, fixture))
         ..actingMemberId = (() => fixture.activeMemberId)
         ..mayPaySuppliers = (() => _may(ref, WorkspacePermission.recordOutgoingPayments))
         ..mayOpenBills = (() =>
@@ -263,7 +263,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     // #2578 — the payments behind the collected figure, from the same
     // matches the finance cards sum.
     recordedPaymentsRepositoryProvider.overrideWith((ref) => demoPickSpace(ref, payments)),
-    ...demoTillOverrides(tills, stocks),
+    ...demoTillOverrides(tills, stocks, fixture),
     ...demoStockTraceOverrides(stocks, tills),
   ];
 }

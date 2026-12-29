@@ -420,4 +420,4 @@ grant execute on function public.till_report_months_v1(uuid) to authenticated;
 revoke execute on function public.vat_declaration_take_till_v1(uuid) from public, anon;
 grant execute on function public.vat_declaration_take_till_v1(uuid) to authenticated;
 
-select public.set_deskilo_schema_version(1498);
+select public.set_deskilo_schema_version(1499);

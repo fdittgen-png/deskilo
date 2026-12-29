@@ -124,8 +124,9 @@ bool _isTax(PostingLine l) =>
     l.role == BookRole.vatOutput || l.role == BookRole.vatInput;
 
 /// Where the money of a payment came in or went out: the bank, the drawer of
-/// the till, or the card receipts on their way.
-const _moneyRoles = {BookRole.bank, BookRole.cash, BookRole.cardReceipts};
+/// the till, the card receipts on their way, or money in transit, as a bill
+/// that was paid from the drawer has it.
+const _moneyRoles = {BookRole.bank, BookRole.cash, BookRole.cardReceipts, BookRole.clearing};
 
 bool _isParty(PostingLine l) =>
     l.role == BookRole.customers || l.role == BookRole.suppliers;

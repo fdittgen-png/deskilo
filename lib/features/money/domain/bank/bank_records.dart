@@ -20,6 +20,7 @@ import 'bank_line_targets.dart';
 import 'bank_refund_part.dart';
 import 'bank_statement.dart';
 import 'bank_supplier_money.dart';
+import 'bank_till_money.dart';
 
 export 'bank_account_records.dart';
 export 'bank_allocation.dart';
@@ -32,6 +33,7 @@ export 'bank_refund_part.dart';
 export 'bank_statement_records.dart';
 export 'bank_statement_store.dart';
 export 'bank_supplier_money.dart';
+export 'bank_till_money.dart';
 
 /// The private original could not be found or accessed. Storage intentionally
 /// does not distinguish a missing object from a concealed permission refusal.
@@ -172,6 +174,7 @@ class StoredBankLine implements StoredBankLineFacts {
     this.leftOnLineCents = 0,
     this.refund,
     this.supplierMoney = const BankSupplierMoney(),
+    this.tillMoney = const BankTillMoney(),
     this.booked = const BankLineBooked(),
   });
 
@@ -247,6 +250,7 @@ class StoredBankLine implements StoredBankLineFacts {
       leftOnLineCents: r.intOrNull('left_on_line_cents') ?? 0,
       refund: BankRefundPart.fromJson(r.raw('refund')),
       supplierMoney: BankSupplierMoney.fromJson(r),
+      tillMoney: BankTillMoney.fromJson(r),
       booked: BankLineBooked.fromJson(r),
     );
   }
@@ -356,6 +360,9 @@ class StoredBankLine implements StoredBankLineFacts {
   /// What the movement has to do with a supplier's money: refunds, credits, bills that wait.
   final BankSupplierMoney supplierMoney;
 
+  /// What the movement has to do with the cash of the tills: deposits carried, deposits that could be it.
+  final BankTillMoney tillMoney;
+
   /// The costs and the income booked from the movement, and why it waits.
   final BankLineBooked booked;
 
@@ -371,6 +378,9 @@ class StoredBankLine implements StoredBankLineFacts {
   /// later monthly invoice, or moved to another customer.
   int get spentElsewhereCents =>
       creditLeftCents == null ? 0 : amountCents - booked.takenCents - allocatedCents - creditLeftCents! - leftOnLineCents;
+
+  /// What cash of the tills and an income left of money in that carries a deposit.
+  int get leftBesideTillCents => amountCents - tillMoney.depositedCents - booked.takenCents;
 
   /// Whether somebody still has to decide on it, as the statements count: it is open or to review, or part of it is
   /// free after it was spread over several customers.
@@ -420,6 +430,7 @@ class StoredBankLine implements StoredBankLineFacts {
     ({List<BankAllocation> parts, int? creditLeft, int leftOnLine})? allocated,
     ({BankRefundPart? part})? refunded,
     BankSupplierMoney? supplierMoney,
+    BankTillMoney? tillMoney,
     BankLineBooked? booked,
   }) => StoredBankLine(
     id: id,
@@ -461,6 +472,7 @@ class StoredBankLine implements StoredBankLineFacts {
     leftOnLineCents: allocated == null ? leftOnLineCents : allocated.leftOnLine,
     refund: refunded == null ? refund : refunded.part,
     supplierMoney: supplierMoney ?? this.supplierMoney,
+    tillMoney: tillMoney ?? this.tillMoney,
     booked: booked ?? this.booked,
   );
 

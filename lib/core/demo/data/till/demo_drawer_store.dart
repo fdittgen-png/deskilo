@@ -10,7 +10,15 @@ import 'demo_till_domain.dart';
 
 /// A cash entry of a session: paid in or paid out.
 class DemoDrawerEntry {
-  DemoDrawerEntry(this.kind, this.amount, {this.purchase});
+  DemoDrawerEntry(this.kind, this.amount, {this.purchase, this.id = '', this.day});
+
+  final String id;
+
+  /// The day the money left the drawer, as far as the entry pays a bill.
+  final DateTime? day;
+
+  /// The payments of the bill this money is.
+  final Set<String> payments = {};
 
   final String kind;
   final int amount;
@@ -44,6 +52,9 @@ class DemoDrawerSession {
   final Map<String, int> refunds = {};
   bool closed = false;
   bool inDayClose = false;
+
+  /// The business day (`YYYY-MM-DD`) of the day close that holds the session; null before.
+  String? businessDate;
   final List<String> receipts = [];
   int counted = 0;
   int banked = 0;

@@ -586,7 +586,9 @@ take_on_rows authenticated select
 tax_exemption_certificates authenticated select
 tax_reference authenticated select
 template_field_entries authenticated select
+till_bill_payments authenticated select
 till_categories authenticated select
+till_deposit_matches authenticated select
 till_layouts authenticated select
 unit_conversions authenticated select
 usage_records authenticated select

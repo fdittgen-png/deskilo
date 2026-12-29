@@ -137,6 +137,7 @@
   "acctKindTillRefund": "Devolución en caja",
   "acctKindTillPayment": "Factura pagada en caja",
   "acctKindTillPaymentReversed": "Pago en caja anulado",
+  "acctKindTillDeposit": "Dinero de la caja en el banco",
   "acctTillReceipts": "{count, plural, one{{count} tique, {first}} other{{count} tiques, {first} a {last}}}",
   "acctTillSoldOn": "vendido el {day}",
   "bookRoleCashReason": "Motivo de efectivo"

@@ -61,9 +61,9 @@ String _standing(
   required String Function(DateTime day)? date,
 }) =>
     switch (line.status) {
-      // A supplier's refund: whose, on which credit note, and what is still free of a movement partly used.
-      BankLineStatus.open || BankLineStatus.matched when line.supplierMoney.refunds.isNotEmpty =>
-        _supplierRefundLabel(l10n, line, money),
+      // Cash of a till, or a supplier's refund: whose, on which credit note, and what is still free of a movement partly used.
+      BankLineStatus.open || BankLineStatus.matched when _carriesNoInvoice(line) =>
+        _carriedLabel(l10n, line, money: money, date: date),
       BankLineStatus.open => _openLabel(l10n, line, money),
       // Several invoices, or something beside the one: how many, how much of the money, and what is still credit.
       BankLineStatus.recorded || BankLineStatus.pending || BankLineStatus.matched
@@ -99,6 +99,9 @@ String _standing(
         bankSetAsideKindLabel(l10n, line.setAside?.kind ?? BankSetAsideKind.other),
       ),
     };
+
+/// Whether [line] brought cash of a till or a supplier's refund.
+bool _carriesNoInvoice(StoredBankLine line) => line.supplierMoney.refunds.isNotEmpty || line.tillMoney.carries;
 
 /// Whether [line] carries a cost or an income and nothing else.
 bool _isBookedAlone(StoredBankLine line) =>
@@ -158,6 +161,32 @@ String _supplierRefundLabel(AppLocalizations l10n, StoredBankLine line, String F
   for (final r in line.supplierMoney.refunds) l10n.bankSupplierRefund(r.supplier, r.reference),
   if (line.supplierMoney.leftCents > 0 && money != null)
     l10n.bankLineLeftToMap(money(line.supplierMoney.leftCents), money(line.amountCents)),
+].join(' · ');
+
+/// The cash of a till or the supplier's refund that [line] brought.
+String _carriedLabel(
+  AppLocalizations l10n,
+  StoredBankLine line, {
+  required String Function(int cents)? money,
+  required String Function(DateTime day)? date,
+}) => line.tillMoney.carries
+    ? _tillDepositLabel(l10n, line, money: money, date: date)
+    : _supplierRefundLabel(l10n, line, money);
+
+/// Cash of a till: which closings, what is still free of the movement, and the income booked beside it.
+String _tillDepositLabel(
+  AppLocalizations l10n,
+  StoredBankLine line, {
+  required String Function(int cents)? money,
+  required String Function(DateTime day)? date,
+}) => [
+  if (date == null)
+    l10n.bankTillDepositUndated
+  else
+    for (final d in line.tillMoney.deposits) l10n.bankTillDeposit(d.till, date(d.day)),
+  for (final e in line.booked.entries) bankEntryName(l10n, e),
+  if (line.leftBesideTillCents > 0 && money != null)
+    l10n.bankLineLeftToMap(money(line.leftBesideTillCents), money(line.amountCents)),
 ].join(' · ');
 
 /// An open movement: money in waiting, or money out; how much of it is left once partly mapped; the bill recorded from

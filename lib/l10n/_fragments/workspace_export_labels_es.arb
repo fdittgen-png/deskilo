@@ -38,6 +38,8 @@
   "exportSheetNamePurchaseDocuments": "Documentos de compra",
   "exportSheetNamePurchaseLines": "Líneas de compra",
   "exportSheetNamePurchaseSupplierCredits": "Adeudado por proveedores",
+  "exportSheetNameTillDepositMatches": "Dinero de la caja en el banco",
+  "exportSheetNameTillBillPayments": "Facturas pagadas desde la caja",
   "exportSheetNamePurchaseSupplierRefunds": "Reembolsos de proveedores",
   "exportSheetNameBankLineEntries": "Gastos e ingresos bancarios",
   "exportSheetNamePurchaseObligations": "Importes a pagar",

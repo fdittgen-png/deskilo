@@ -21,6 +21,7 @@ import '../data/till/demo_till_commissioning.dart';
 import '../data/till/demo_till_sales_left_out.dart';
 import '../demo_fixture.dart';
 import '../demo_space_pick.dart';
+import 'demo_bank_entry_facts.dart' show demoOpenPurchases;
 import 'demo_decision_facts.dart' show demoDecisionFacts;
 import 'demo_routing_features.dart';
 import 'demo_space_routing_rules.dart';
@@ -111,6 +112,7 @@ class DemoTills {
       })
       ..canSeeFinances = (() => viewer.permissions.contains(WorkspacePermission.viewFinances))
       ..canRecordOutgoing = (() => viewer.permissions.contains(WorkspacePermission.recordOutgoingPayments))
+      ..bills.mayPay = (() => viewer.permissions.contains(WorkspacePermission.recordOutgoingPayments))
       ..me = (() => viewer.memberId ?? 'demo-member')
       ..second.me = (() => viewer.memberId ?? 'demo-member')
       ..second.countPin = till.demoCountPin
@@ -136,7 +138,7 @@ class DemoTills {
 }
 
 /// The till ports of the space being looked at.
-List<Override> demoTillOverrides(DemoTills tills, DemoStocks stocks) => [
+List<Override> demoTillOverrides(DemoTills tills, DemoStocks stocks, DemoFixture fixture) => [
   // #4811 -- a sale's goods leave the business's own stock ledger (the till checks the ledger is its business's)
   tillPortProvider.overrideWith((ref) {
     final ledger = stocks.of(ref).ledger;
@@ -155,7 +157,15 @@ List<Override> demoTillOverrides(DemoTills tills, DemoStocks stocks) => [
       till.figures,
     );
   }),
-  tillDrawerPortProvider.overrideWith((ref) => tills.of(ref).drawer!),
+  // the cash of a drawer pays the bills of the business whose drawer it is
+  tillDrawerPortProvider.overrideWith((ref) {
+    final purchases = demoOpenPurchases(ref, fixture);
+    return tills.of(ref).drawer!..bills.purchases = (() => purchases);
+  }),
+  tillBillsRepositoryProvider.overrideWith((ref) {
+    final purchases = demoOpenPurchases(ref, fixture);
+    return tills.of(ref).drawer!.bills..purchases = (() => purchases);
+  }),
   tillSecondPersonPortProvider.overrideWith((ref) => tills.of(ref).drawer!.second),
   tillOfflinePortProvider.overrideWith((ref) => tills.of(ref)),
   // #4369 -- the German TSE, kept in memory
