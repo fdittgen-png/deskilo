@@ -96,7 +96,10 @@ class _AccessSheet extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     _Rules(id: id, names: names, negotiations: on.contains(WorkspaceFeature.priceNegotiations)),
-                    if (on.contains(WorkspaceFeature.mcpAccess)) const _AssistantsLine(),
+                    // the page of the assistants opens for the open business, so that one has to have them as well
+                    if (on.contains(WorkspaceFeature.mcpAccess) &&
+                        ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.mcpAccess))
+                      const _AssistantsLine(),
                     if (on.contains(WorkspaceFeature.dataAccessLog)) _Log(id: id, names: names),
                   ],
                 ),

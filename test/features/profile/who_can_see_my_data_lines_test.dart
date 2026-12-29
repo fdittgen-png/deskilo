@@ -3,9 +3,14 @@
 // The lines of "Who can see my data": each names the people the server names, a line that does not apply is not there,
 // an answer of a server that does not know the newer lines shows the ones it knows, and one line leads to the
 // assistants.
+import 'dart:async';
+
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/features/calendar/domain/calendar_repository.dart';
+import 'package:deskilo/features/calendar/presentation/widgets/access_sheet.dart';
+import 'package:deskilo/features/profile/presentation/screens/privacy_screen.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -34,6 +39,9 @@ const _known = ['finances', 'members_admin', 'negotiations', 'profile', 'reserva
 
 /// The keys of the lines that only a newer server sends.
 const _newer = ['access-rule-outside', 'access-rule-personal', 'access-rule-pay', 'access-rule-client-records'];
+
+/// A business the person belongs to that is not the open one.
+const _other = (id: 'w-other', name: 'Other House', test: false);
 
 Finder _key(String key) => find.byKey(ValueKey(key));
 
@@ -69,11 +77,16 @@ Future<void> _open(
   await tester.pumpWidget(
     ProviderScope(
       retry: (_, _) => null,
-      overrides: standardTestOverrides(
-        workspace: space,
-        calendar: FakeCalendarRepository()..accessMap = AccessMap.fromJson(answer),
-        floorPlan: FakeFloorPlanRepository()..seedSmallPlan(),
-      ),
+      overrides: [
+        ...standardTestOverrides(
+          workspace: space,
+          calendar: FakeCalendarRepository()..accessMap = AccessMap.fromJson(answer),
+          floorPlan: FakeFloorPlanRepository()..seedSmallPlan(),
+        ),
+        // a second business of the person, one with assistants
+        enabledFeaturesOfProvider(_other.id).overrideWith((ref) async => {WorkspaceFeature.mcpAccess}),
+        memberNamesOfProvider(_other.id).overrideWith((ref) async => {'m-ada': 'Ada Owner'}),
+      ],
       child: const DeskiloApp(),
     ),
   );
@@ -137,6 +150,21 @@ void main() {
     expect(_key('access-rule-finances'), findsOneWidget);
     expect(_key('access-assistants'), findsNothing);
   });
+
+  for (final open in const [true, false]) {
+    testWidgets('asked about another business, the line is there ${open ? 'when' : 'only when'} the open one has assistants', (tester) async {
+      await _open(tester, _whole, assistants: open);
+      final panel = tester.element(find.byWidgetPredicate((w) => w.runtimeType.toString() == '_AccessSheet'));
+      Navigator.of(panel).pop();
+      await tester.pumpAndSettle();
+      final page = tester.element(find.byType(PrivacyScreen));
+      unawaited(showAccessSheet(page, page as WidgetRef, business: _other));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Other House'), findsWidgets);
+      expect(_in('access-rule-finances', 'Ada Owner'), findsOneWidget);
+      expect(_key('access-assistants'), open ? findsOneWidget : findsNothing);
+    });
+  }
 
   for (final width in const [390.0, 1440.0]) {
     testWidgets('in German with text twice as large every line has room at ${width.toInt()} wide', (tester) async {
