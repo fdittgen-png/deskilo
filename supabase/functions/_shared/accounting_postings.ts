@@ -9,6 +9,7 @@
 // `accounting_quickbooks.ts`) turn a posting into their target's objects.
 
 import type { AccountingMap, MapNeed, RemoteAdapter } from "./accounting_delivery.ts";
+import { toMajor } from "./money.ts";
 
 export interface PostingLine {
   /** The book role (`customers`, `revenue`, `vat_output`, ...). */
@@ -146,6 +147,58 @@ export function roleKey(line: Pick<PostingLine, "role" | "qualifier">): string {
 /** The `account` needs of every line of [posting], once each. */
 export function accountNeeds(posting: Posting): MapNeed[] {
   return [...new Set(posting.lines.map(roleKey))].map((key) => ({ kind: "account" as const, key }));
+}
+
+/** The roles a payment's money can lie on: the bank, the drawer, the card
+ * receipts still to come, and a payment provider that owes it. */
+const MONEY_ROLES = new Set(["bank", "cash", "card_receipts", "clearing"]);
+
+/** What a person does about a payment of [posting] that [target] did not get. */
+export const enterPaymentByHand = (target: string): string => `Nothing was sent. Enter this payment in ${target} by hand.`;
+
+/** Where the money of a receipt or a refund lies: its one account by its
+ * mapping key with the whole amount, or why it is not one payment. */
+export type PaymentMoney = { key: string; role: string; cents: number } | { refused: string };
+
+/** The money of [posting], a receipt or a refund, for a target that keeps a
+ * payment on one account. Money on several accounts is refused with each
+ * amount named: a part or a payment of nothing is never answered. */
+export function paymentMoney(posting: Posting, target: string): PaymentMoney {
+  const sums = new Map<string, { role: string; cents: number }>();
+  for (const l of posting.lines) {
+    if (!MONEY_ROLES.has(l.role)) continue;
+    const held = sums.get(roleKey(l));
+    sums.set(roleKey(l), { role: l.role, cents: (held?.cents ?? 0) + l.debitCents - l.creditCents });
+  }
+  const accounts = [...sums].filter(([, a]) => a.cents !== 0);
+  if (accounts.length > 1) {
+    const parts = accounts.map(([key, a]) => `${key} ${toMajor(Math.abs(a.cents), posting.currency)}`).join(", ");
+    return { refused: `the money of this payment lies on several accounts (${parts}); a payment in ${target} has one. ${enterPaymentByHand(target)}` };
+  }
+  const debits = posting.lines.reduce((s, l) => s + l.debitCents, 0);
+  if (accounts.length === 0 || Math.abs(accounts[0][1].cents) !== debits) {
+    return { refused: `this payment does not name one account for all of its money. ${enterPaymentByHand(target)}` };
+  }
+  const [key, { role }] = accounts[0];
+  return { key, role, cents: debits };
+}
+
+/** The account needs of a payment. Money on several accounts asks for none:
+ * mapping them would not make it one payment, so its reason is said at once. */
+export function paymentNeeds(posting: Posting, target: string): MapNeed[] {
+  const money = paymentMoney(posting, target);
+  return "refused" in money ? [] : [{ kind: "account", key: money.key }];
+}
+
+/** Why [target], which keeps what is owed per customer, cannot take a till
+ * entry that owes one: the till sells to people it does not name. Null for
+ * any other entry, or when somebody stands behind it. */
+export function tillNamesNoCustomer(posting: Posting, party: PostingParty | undefined, target: string): string | null {
+  if (!posting.kind.startsWith("till_") || party?.number) return null;
+  const owed = posting.lines.filter((l) => l.role === "customers");
+  if (owed.length === 0) return null;
+  const amount = Math.abs(owed.reduce((s, l) => s + l.debitCents - l.creditCents, 0));
+  return `the till names no customer for ${toMajor(amount, posting.currency)}, and ${target} keeps what is owed per customer. Nothing was sent. Enter it in ${target} by hand.`;
 }
 
 /** Debits equal credits, exactly, over at least two lines. */
