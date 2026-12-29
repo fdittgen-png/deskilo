@@ -17910,6 +17910,7 @@ const Set<String> uiLabelKeys = {
   'instanceAttentionUnrecorded',
   'instanceBlock',
   'instanceBlockerNoAdmin',
+  'instanceBundleUnusable',
   'instanceBusinessesClosed',
   'instanceBusinessesFull',
   'instanceBusinessesOpen',

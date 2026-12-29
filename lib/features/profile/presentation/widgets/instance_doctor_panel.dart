@@ -12,6 +12,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../instance_failure_text.dart';
 import 'instance_doctor_jobs_words.dart';
 
 /// #1308 S3 — runs the doctor on a project and shows what it found:
@@ -60,7 +61,7 @@ class _InstanceDoctorPanelState extends ConsumerState<InstanceDoctorPanel> {
       if (mounted) {
         setState(() => _error = e is ManagementApiException && e.unauthorized
             ? (context.l10n.instanceTokenRefused)
-            : '$e');
+            : instanceFailureText(context.l10n, e));
       }
     } finally {
       if (mounted) setState(() => _running = false);

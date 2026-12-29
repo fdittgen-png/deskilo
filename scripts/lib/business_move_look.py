@@ -81,7 +81,7 @@ class Copy:
             raise CannotLook('the manifest is longer than any this script writes')
         try:
             m = json.loads(file.read_text(encoding='utf-8'))
-            if type(m) is dict and m.get('format') != 4:
+            if type(m) is dict and m.get('format') != 5:
                 raise CannotLook('the copy was made by another version of this script')
             good = whole(m)
             same = good and fingerprint(m['columns']) == m['fingerprint']
@@ -125,7 +125,7 @@ class Copy:
             place = held['columns'].index('id')
             with open(self.folder / 'tables' / 'workspaces.copy', encoding='utf-8', newline='\n') as file:
                 rooms = {line.rstrip('\n').split('\t')[place] for line in file}
-        if rooms != set(self.manifest['businesses']):
+        if not rooms == set(self.manifest['businesses']) == set(self.manifest['figures']['rooms']):
             raise CannotLook('the businesses of the manifest are not the businesses of its rows: make a new copy')
 
     def fits_catalogue(self, there):
