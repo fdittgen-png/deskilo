@@ -6405,6 +6405,7 @@
   "configurationLeftUnlinked": "Ce à quoi il se rapporte n'est pas arrivé ; choisissez-le ici :",
   "configurationLeftValue": "La valeur n'est pas admise ici, donc cela reste tel quel :",
   "configurationLeftVatRate": "Cette entreprise n'a pas ce taux de taxe ; choisissez-en un ici :",
+  "configurationLeftWaits": "Attend l'accord d'une deuxième personne :",
   "configurationNamesAPerson": "{part}, {field} : un texte nomme une personne ou contient une adresse, un numéro ou un compte. Retirez-le à cet endroit, puis enregistrez à nouveau.",
   "configurationNamesAPersonHere": "{field} : ce texte nomme une personne ou contient une adresse, un numéro ou un compte. Retirez-le ci-dessus, puis enregistrez à nouveau.",
   "configurationPreviewStays": "Ce que cette entreprise a sous le même nom reste tel quel. Vous lisez ensuite ce qui n'est pas arrivé.",
@@ -10701,6 +10702,7 @@
   },
   "eventReservationModified": "{actor} a modifié la réservation de {target}",
   "eventReservationMovedBy": "{actor} a modifié une réservation : {before} devient {after}",
+  "eventRoleDefined": "{actor} crée le rôle {role}",
   "eventRoleDemote": "{actor} demande à retirer le rôle Administrateur·rice",
   "eventRoleGiven": "{actor} attribue le rôle {role} à {member}",
   "@eventRoleGiven": {
@@ -10717,7 +10719,12 @@
       }
     }
   },
+  "eventRoleInUse": "Le rôle est de nouveau en usage.",
   "eventRolePromote": "{actor} demande à attribuer le rôle Administrateur·rice",
+  "eventRolePutAside": "Le rôle n'est plus en usage.",
+  "eventRoleRightsAdded": "Ajouté : {rights}",
+  "eventRoleRightsChanged": "{actor} modifie ce que le rôle {role} peut faire",
+  "eventRoleRightsTaken": "Retiré : {rights}",
   "eventRoleSupplier": "{count, plural, one{{count} fiche fournisseur} other{{count} fiches fournisseur}}",
   "eventRoleTakenBack": "{actor} retire le rôle {role} à {member}",
   "@eventRoleTakenBack": {
@@ -26819,6 +26826,9 @@
   "@refusalRetentionHold": {
     "description": "#4534 privacy records: refusalRetentionHold"
   },
+  "refusalRightsNotHandedOn": "Vous ne pouvez donner à un rôle que les permissions que vous avez vous-même. Rien n'a été modifié.",
+  "refusalRoleAskerMayNoLonger": "La personne qui a fait cette demande ne peut plus donner ces permissions. Rien n'a été modifié ; vous pouvez refuser la demande.",
+  "refusalRoleChangedSince": "Le rôle a changé depuis cette demande. Rien n'a été modifié ; refusez la demande et refaites-la.",
   "refusalRosterNothingOpen": "Rien n'est dû pour cette place.",
   "refusalRosterPlaceSettled": "Cette place a été réglée autrement entre-temps. Rien n'a été facturé.",
   "refusalRosterPurchaseRunning": "Cette place est en cours de paiement en ligne. Attendez la fin de ce paiement.",
@@ -29295,6 +29305,7 @@
       }
     }
   },
+  "roleActiveLocked": "Ce rôle contient des permissions que vous n'avez pas : vous ne pouvez pas le remettre en usage.",
   "roleAdmin": "Administrateur·rice",
   "@roleAdmin": {
     "description": "Role label (#513)"
@@ -29357,6 +29368,7 @@
   "@roleEditorNotYourself": {
     "description": "#1528 the roles of a space: roleEditorNotYourself"
   },
+  "roleEditorOwnersOnly": "Seul un propriétaire ou un copropriétaire modifie ce rôle. Vous voyez ici ce qu'il ajoute et qui le détient.",
   "roleEditorPermissions": "Ce qu'il ajoute",
   "@roleEditorPermissions": {
     "description": "#1528 the roles of a space: roleEditorPermissions"
@@ -29411,6 +29423,11 @@
   "@roleRenameAdministrator": {
     "description": "#2085 giving roles: roleRenameAdministrator"
   },
+  "roleRightLockedOff": "Vous n'avez pas vous-même cette permission : vous ne pouvez pas la donner à un rôle.",
+  "roleRightLockedOn": "Vous n'avez pas vous-même cette permission. Vous pouvez la retirer, mais pas la remettre.",
+  "roleRightTakeAway": "Retirer",
+  "roleRightTakeAwayBody": "Vous n'avez pas vous-même cette permission : vous ne pourrez pas la remettre. Un propriétaire le peut.",
+  "roleRightTakeAwayTitle": "Retirer « {right} » ?",
   "roleTakeBackFailed": "Le rôle n'a pas été retiré.",
   "@roleTakeBackFailed": {
     "description": "#2085 giving roles: roleTakeBackFailed"

@@ -17305,6 +17305,10 @@
   "@configurationLeftVatRate": {
     "description": "Reason over the rows left out"
   },
+  "configurationLeftWaits": "Waits for a second person to agree:",
+  "@configurationLeftWaits": {
+    "description": "Over the parts of a setup that wait for a second person"
+  },
   "configurationNamesAPerson": "{part}, {field}: a text names a person or holds an address, a number or an account. Take it out there, then save again.",
   "@configurationNamesAPerson": {
     "description": "A save is refused because a text of a part names a person",
@@ -28060,6 +28064,18 @@
       }
     }
   },
+  "eventRoleDefined": "{actor} sets up the role {role}",
+  "@eventRoleDefined": {
+    "description": "An entry: a new role of the business",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
   "eventRoleDemote": "{actor} asks to take back the Administrator role",
   "@eventRoleDemote": {
     "description": "Feed line of a role-change event that removes admin",
@@ -28084,11 +28100,49 @@
       }
     }
   },
+  "eventRoleInUse": "The role is in use again.",
+  "@eventRoleInUse": {
+    "description": "Under the entry of a role that was put aside and is used again"
+  },
   "eventRolePromote": "{actor} asks to give the Administrator role",
   "@eventRolePromote": {
     "description": "Feed line of a role-change event that grants admin",
     "placeholders": {
       "actor": {
+        "type": "String"
+      }
+    }
+  },
+  "eventRolePutAside": "The role is no longer in use.",
+  "@eventRolePutAside": {
+    "description": "Under the entry of a role that was put aside"
+  },
+  "eventRoleRightsAdded": "Added: {rights}",
+  "@eventRoleRightsAdded": {
+    "description": "Under the entry of a role: the permissions added, by name",
+    "placeholders": {
+      "rights": {
+        "type": "String"
+      }
+    }
+  },
+  "eventRoleRightsChanged": "{actor} changes what the role {role} may do",
+  "@eventRoleRightsChanged": {
+    "description": "An entry: the rights of a role",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "eventRoleRightsTaken": "Taken away: {rights}",
+  "@eventRoleRightsTaken": {
+    "description": "Under the entry of a role: the permissions taken away, by name",
+    "placeholders": {
+      "rights": {
         "type": "String"
       }
     }
@@ -72442,6 +72496,18 @@
   "@refusalRetentionHold": {
     "description": "#4534 privacy records: refusalRetentionHold"
   },
+  "refusalRightsNotHandedOn": "You can only give a role the permissions you hold yourself. Nothing was changed.",
+  "@refusalRightsNotHandedOn": {
+    "description": "The server refuses a change of a role that adds a permission the person does not hold"
+  },
+  "refusalRoleAskerMayNoLonger": "Whoever asked for this may no longer give these permissions. Nothing was changed; you can refuse the request.",
+  "@refusalRoleAskerMayNoLonger": {
+    "description": "A waiting change of a role is not agreed to: the person who asked may no longer make it"
+  },
+  "refusalRoleChangedSince": "The role has changed since this was asked for. Nothing was changed; refuse the request and ask again.",
+  "@refusalRoleChangedSince": {
+    "description": "A waiting change of a role is not agreed to: the role has changed since"
+  },
   "refusalRosterNothingOpen": "This place owes nothing.",
   "@refusalRosterNothingOpen": {
     "description": "refusal DKO14 nothing_open"
@@ -76650,6 +76716,10 @@
       }
     }
   },
+  "roleActiveLocked": "This role holds permissions you do not hold yourself, so you cannot put it in use.",
+  "@roleActiveLocked": {
+    "description": "Under the switch of a role that the reader may not put in use"
+  },
   "roleAdmin": "Administrator",
   "@roleAdmin": {
     "description": "Role label (#513)"
@@ -76711,6 +76781,10 @@
   "roleEditorNotYourself": "You cannot give a role to yourself.",
   "@roleEditorNotYourself": {
     "description": "#1528 the roles of a space: roleEditorNotYourself"
+  },
+  "roleEditorOwnersOnly": "Only an owner or a co-owner changes this role. Here you see what it adds and who holds it.",
+  "@roleEditorOwnersOnly": {
+    "description": "Over a role of the business opened by somebody who may give it but not change it"
   },
   "roleEditorPermissions": "What it adds",
   "@roleEditorPermissions": {
@@ -76779,6 +76853,31 @@
   "roleRenameAdministrator": "Rename",
   "@roleRenameAdministrator": {
     "description": "#2085 giving roles: roleRenameAdministrator"
+  },
+  "roleRightLockedOff": "You do not hold this permission yourself, so you cannot give it to a role.",
+  "@roleRightLockedOff": {
+    "description": "Under a permission that is off and that the reader may not give to a role"
+  },
+  "roleRightLockedOn": "You do not hold this permission yourself. You can take it away, but you cannot put it back.",
+  "@roleRightLockedOn": {
+    "description": "Under a permission that is on and that the reader may only take away"
+  },
+  "roleRightTakeAway": "Take away",
+  "@roleRightTakeAway": {
+    "description": "The button that takes the permission away"
+  },
+  "roleRightTakeAwayBody": "You do not hold this permission yourself, so you cannot put it back. An owner can.",
+  "@roleRightTakeAwayBody": {
+    "description": "Why it is asked"
+  },
+  "roleRightTakeAwayTitle": "Take away “{right}”?",
+  "@roleRightTakeAwayTitle": {
+    "description": "Asked before a permission is taken away that the reader cannot put back",
+    "placeholders": {
+      "right": {
+        "type": "String"
+      }
+    }
   },
   "roleTakeBackFailed": "The role was not taken back.",
   "@roleTakeBackFailed": {

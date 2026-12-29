@@ -9,6 +9,7 @@
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 
 import '../seed/demo_flags.dart';
+import 'demo_role_changes.dart';
 import 'event_repository.dart';
 import 'workspace_repository.dart';
 import 'workspace_roles_repository.dart';
@@ -38,6 +39,9 @@ void wireEventPeople(
   String Function() actor,
 ) {
   workspace() => space.workspaces.where((w) => w.id == workspaceId).firstOrNull;
+  final changes = DemoRoleChanges(events: events, space: space, roles: roles, workspaceId: workspaceId, actor: actor);
+  space.roleChanges = changes;
+  roles.changes = changes;
   events
     ..viewerPermissions = _viewerPermissions(space, roles, workspaceId, actor)
     ..people = (() => [

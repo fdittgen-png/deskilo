@@ -6405,6 +6405,7 @@
   "configurationLeftUnlinked": "Ciò a cui si riferisce non è arrivato; lo scelga qui:",
   "configurationLeftValue": "Il valore non è ammesso qui, quindi resta com'è:",
   "configurationLeftVatRate": "Questa attività non ha questa aliquota; ne scelga una qui:",
+  "configurationLeftWaits": "Attende l'accordo di una seconda persona:",
   "configurationNamesAPerson": "{part}, {field}: un testo nomina una persona o contiene un indirizzo, un numero o un conto. Lo tolga lì, poi salvi di nuovo.",
   "configurationNamesAPersonHere": "{field}: questo testo nomina una persona o contiene un indirizzo, un numero o un conto. Lo tolga qui sopra, poi salvi di nuovo.",
   "configurationPreviewStays": "Ciò che questa attività ha con lo stesso nome resta com'è. Dopo legge che cosa non è arrivato.",
@@ -10701,6 +10702,7 @@
   },
   "eventReservationModified": "{actor} ha modificato la prenotazione di {target}",
   "eventReservationMovedBy": "{actor} ha modificato una prenotazione: {before} ora è {after}",
+  "eventRoleDefined": "{actor} crea il ruolo {role}",
   "eventRoleDemote": "{actor} chiede di revocare il ruolo Amministratore",
   "eventRoleGiven": "{actor} dà il ruolo {role} a {member}",
   "@eventRoleGiven": {
@@ -10717,7 +10719,12 @@
       }
     }
   },
+  "eventRoleInUse": "Il ruolo è di nuovo in uso.",
   "eventRolePromote": "{actor} chiede di dare il ruolo Amministratore",
+  "eventRolePutAside": "Il ruolo non è più in uso.",
+  "eventRoleRightsAdded": "Aggiunto: {rights}",
+  "eventRoleRightsChanged": "{actor} modifica ciò che può fare il ruolo {role}",
+  "eventRoleRightsTaken": "Tolto: {rights}",
   "eventRoleSupplier": "{count, plural, one{{count} scheda fornitore} other{{count} schede fornitore}}",
   "eventRoleTakenBack": "{actor} revoca il ruolo {role} a {member}",
   "@eventRoleTakenBack": {
@@ -26819,6 +26826,9 @@
   "@refusalRetentionHold": {
     "description": "#4534 privacy records: refusalRetentionHold"
   },
+  "refusalRightsNotHandedOn": "Può dare a un ruolo solo i permessi che lei stesso ha. Non è stato cambiato nulla.",
+  "refusalRoleAskerMayNoLonger": "Chi lo ha chiesto non può più dare questi permessi. Non è stato cambiato nulla; può rifiutare la richiesta.",
+  "refusalRoleChangedSince": "Il ruolo è cambiato da questa richiesta. Non è stato cambiato nulla; la rifiuti e la ripeta.",
   "refusalRosterNothingOpen": "Per questo posto non è dovuto nulla.",
   "refusalRosterPlaceSettled": "Questo posto è stato pagato in altro modo nel frattempo. Nulla è stato addebitato.",
   "refusalRosterPurchaseRunning": "Questo posto è in corso di pagamento online. Attenda la fine del pagamento.",
@@ -29295,6 +29305,7 @@
       }
     }
   },
+  "roleActiveLocked": "Questo ruolo contiene permessi che lei non ha, quindi non può metterlo in uso.",
   "roleAdmin": "Amministratore",
   "@roleAdmin": {
     "description": "Role label (#513)"
@@ -29357,6 +29368,7 @@
   "@roleEditorNotYourself": {
     "description": "#1528 the roles of a space: roleEditorNotYourself"
   },
+  "roleEditorOwnersOnly": "Solo un proprietario o un comproprietario modifica questo ruolo. Qui vede che cosa aggiunge e chi lo ha.",
   "roleEditorPermissions": "Cosa aggiunge",
   "@roleEditorPermissions": {
     "description": "#1528 the roles of a space: roleEditorPermissions"
@@ -29411,6 +29423,11 @@
   "@roleRenameAdministrator": {
     "description": "#2085 giving roles: roleRenameAdministrator"
   },
+  "roleRightLockedOff": "Lei non ha questo permesso, quindi non può darlo a un ruolo.",
+  "roleRightLockedOn": "Lei non ha questo permesso. Può toglierlo, ma non rimetterlo.",
+  "roleRightTakeAway": "Togliere",
+  "roleRightTakeAwayBody": "Lei non ha questo permesso, quindi non potrà rimetterlo. Un proprietario può farlo.",
+  "roleRightTakeAwayTitle": "Togliere «{right}»?",
   "roleTakeBackFailed": "Il ruolo non è stato revocato.",
   "@roleTakeBackFailed": {
     "description": "#2085 giving roles: roleTakeBackFailed"

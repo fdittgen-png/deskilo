@@ -1,0 +1,20 @@
+{
+  "@@locale": "de",
+  "roleRightLockedOff": "Sie haben dieses Recht selbst nicht, deshalb können Sie es keiner Rolle geben.",
+  "roleRightLockedOn": "Sie haben dieses Recht selbst nicht. Sie können es wegnehmen, aber nicht zurückgeben.",
+  "roleRightTakeAwayTitle": "„{right}“ wegnehmen?",
+  "roleRightTakeAwayBody": "Sie haben dieses Recht selbst nicht und können es deshalb nicht zurückgeben. Ein Inhaber kann es.",
+  "roleRightTakeAway": "Wegnehmen",
+  "roleActiveLocked": "Diese Rolle enthält Rechte, die Sie selbst nicht haben. Sie können sie deshalb nicht in Gebrauch nehmen.",
+  "roleEditorOwnersOnly": "Nur ein Inhaber oder Mitinhaber ändert diese Rolle. Sie sehen hier, was sie ergänzt und wer sie hat.",
+  "refusalRightsNotHandedOn": "Sie können einer Rolle nur Rechte geben, die Sie selbst haben. Es wurde nichts geändert.",
+  "refusalRoleAskerMayNoLonger": "Wer das beantragt hat, darf diese Rechte nicht mehr vergeben. Es wurde nichts geändert; Sie können den Antrag ablehnen.",
+  "refusalRoleChangedSince": "Die Rolle hat sich seit diesem Antrag geändert. Es wurde nichts geändert; lehnen Sie den Antrag ab und stellen Sie ihn neu.",
+  "eventRoleRightsChanged": "{actor} ändert, was die Rolle {role} darf",
+  "eventRoleDefined": "{actor} legt die Rolle {role} an",
+  "eventRoleRightsAdded": "Hinzugefügt: {rights}",
+  "eventRoleRightsTaken": "Weggenommen: {rights}",
+  "eventRoleInUse": "Die Rolle ist wieder in Gebrauch.",
+  "eventRolePutAside": "Die Rolle ist nicht mehr in Gebrauch.",
+  "configurationLeftWaits": "Wartet auf die Zustimmung einer zweiten Person:"
+}

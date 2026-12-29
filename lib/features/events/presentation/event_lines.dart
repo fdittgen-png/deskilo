@@ -1,6 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'package:meta/meta.dart';
-
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/i18n/rate_format.dart';
@@ -25,6 +23,7 @@ import 'event_sole_decision_line.dart';
 import 'event_stock_low_line.dart';
 import 'event_timetable_request_line.dart';
 import 'link_answer_line.dart';
+import 'role_rights_line.dart';
 import 'void_goods_lines.dart';
 
 // #1306 — the sentences a pending decision is shown with, shared by the
@@ -34,7 +33,6 @@ import 'void_goods_lines.dart';
 /// #2085 — a role's name as an event recorded it ([names] is the
 /// `role_names` map of the payload), in [locale], then English, then
 /// [fallback] (the key) when the record carries no name at all.
-@visibleForTesting
 String roleNameIn(Object? names, String locale, String fallback) {
   if (names is Map) {
     final own = names[locale] ?? names['en'];
@@ -180,6 +178,8 @@ String eventLine(
             EventType.commitmentVariance,
         _) =>
       _recordOrLeaseLine(l10n, event, actor, currency),
+    (EventType.matrixChange, _) =>
+      roleRightsLine(l10n, event, actor) ?? _otherLine(l10n, event, actor, names, currency, target),
     (EventType.projectTime, _) => projectTimeLine(l10n, event, names, format),
     (EventType.sessionPassEnding, _) => passEndingLine(l10n, event, format),
     (EventType.sessionRoomReserved || EventType.sessionRoomMoved, _) => sessionRoomNoticeLine(l10n, event, format),

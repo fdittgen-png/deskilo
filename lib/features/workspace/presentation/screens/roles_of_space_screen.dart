@@ -56,8 +56,11 @@ class _RolesOfSpaceScreenState extends ConsumerState<RolesOfSpaceScreen> {
     await showTask<void>(
       context,
       size: TaskSize.standard,
-      builder: (sheetContext) => RoleEditorSheet(
+      builder: (sheetContext) => Consumer(builder: (_, sheet, _) => RoleEditorSheet(
         initial: role,
+        // the server's answer; the sheet opens before it is read
+        mayGive: sheet.watch(rightsIMayGiveProvider).value,
+        readOnly: !(sheet.watch(myMemberProvider).value?.actsAsOwner ?? false),
         workspaceLocale: locale,
         saving: _saving,
         // #2085 — who holds it, given and taken back here too.
@@ -72,7 +75,7 @@ class _RolesOfSpaceScreenState extends ConsumerState<RolesOfSpaceScreen> {
           Navigator.of(sheetContext).pop();
           await _save(workspace.id, draft, created: role == null);
         },
-      ),
+      )),
     );
     if (!saved && mounted) taskObserver.step(WorkspaceActions.cancelRoleEdit);
   }
@@ -101,8 +104,9 @@ class _RolesOfSpaceScreenState extends ConsumerState<RolesOfSpaceScreen> {
     );
     if (!mounted) return;
     setState(() => _saving = false);
-    if (!ok) return;
+    // a change that waits has kept the name and the place already
     ref.invalidate(workspaceRolesProvider);
+    if (!ok) return;
     AppSnack.success(context, l10n.billingSaved);
   }
 

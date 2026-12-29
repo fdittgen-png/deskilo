@@ -8,9 +8,34 @@
 import '../../../features/workspace/domain/workspace_permission.dart';
 import '../../../features/workspace/domain/workspace_role.dart';
 import '../../../features/workspace/domain/workspace_roles_repository.dart';
+import '../../validation/pending_validation.dart';
+import 'demo_role_changes.dart';
 
 class FakeWorkspaceRoles implements WorkspaceRolesRepository {
   final roles = <WorkspaceRole>[];
+
+  /// What the server does around a change of a role; the Demo wires it, a test that wires none keeps each change at once.
+  DemoRoleChanges? changes;
+
+  /// The rights the signed-in person may give, for a test that wires no [changes]; null gives them all.
+  Set<WorkspacePermission>? mayGive;
+
+  @override
+  Future<Set<WorkspacePermission>> fetchRightsIMayGive(String workspaceId) async =>
+      switch (changes) {
+        final c? => c.mayGive(c.actor()),
+        null => mayGive ?? WorkspacePermission.values.toSet(),
+      };
+
+  /// Keeps [role] in the place of the one with its key, or as a new one.
+  void keep(WorkspaceRole role) {
+    final at = roles.indexWhere((r) => r.key == role.key);
+    if (at < 0) {
+      roles.add(role);
+    } else {
+      roles[at] = role;
+    }
+  }
 
   /// #3293 — what the space's own active roles grant [memberId], as
   /// has_permission_raw adds them (whether they count is the customRoles
@@ -67,11 +92,25 @@ class FakeWorkspaceRoles implements WorkspaceRolesRepository {
       active: role.active,
       builtin: at >= 0 && roles[at].builtin,
     );
-    if (at >= 0) {
-      roles[at] = stored;
-    } else {
-      roles.add(stored);
+    final before = at < 0 ? null : roles[at];
+    try {
+      changes?.ownRole(before, stored);
+    } on PendingValidationException {
+      // the rights wait; the name and the place of a known role are kept already
+      if (before != null) {
+        keep(WorkspaceRole(
+          id: id,
+          key: before.key,
+          names: role.names,
+          permissions: before.permissions,
+          sortOrder: role.sortOrder,
+          active: before.active,
+          builtin: before.builtin,
+        ));
+      }
+      rethrow;
     }
+    keep(stored);
     return id;
   }
 

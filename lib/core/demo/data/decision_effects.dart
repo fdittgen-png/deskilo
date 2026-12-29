@@ -112,6 +112,7 @@ void wireDecisionEffects(
     ..beforeConfirming = ((e) {
       demoRefuseClosedPayment(money, e);
       _refuseWaitingWriteOff(money, e);
+      _refuseStaleRole(workspaces, e);
     })
     ..onDecided = (e, {required accepted}) async {
     endDemoDeal(e, money, accepted: accepted);
@@ -126,6 +127,7 @@ void wireDecisionEffects(
       await refusedJoin(e);
       return;
     }
+    _roleAgreed(workspaces, e);
     switch (e.type) {
       case EventType.memberJoin:
         await memberStatus(e.subjectMemberId, MemberStatus.active);
@@ -159,6 +161,12 @@ void wireDecisionEffects(
     }
   };
 }
+
+/// A yes to a change of a role is refused once the change can no longer be made.
+void _refuseStaleRole(FakeWorkspaceRepository workspaces, WorkspaceEvent e) => workspaces.roleChanges?.beforeAgreed(e);
+
+/// A role changes once somebody agreed to it.
+void _roleAgreed(FakeWorkspaceRepository workspaces, WorkspaceEvent e) => workspaces.roleChanges?.agreed(e);
 
 /// A payout of a credit note is paid once it is approved; a part that waited counts then, and goes when it is refused or
 /// taken back.

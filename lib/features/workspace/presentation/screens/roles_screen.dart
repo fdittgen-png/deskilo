@@ -26,6 +26,7 @@ import '../../domain/workspace_tasks.dart';
 import '../../providers/workspace_providers.dart';
 import '../../providers/workspace_roles_providers.dart';
 import '../widgets/role_editor_sheet.dart';
+import '../widgets/role_right_lock.dart';
 import '../widgets/roles_desk.dart';
 import 'roles_screen_labels.dart';
 
@@ -71,6 +72,9 @@ class RolesScreen extends ConsumerWidget {
     // permission somebody else granted or an owner removed while this
     // screen was open came back or vanished with the next tap here.
     final enabled = !current.contains(permission);
+    final lock = RoleRightLock.of(permission, held: !enabled, mayGive: ref.read(rightsIMayGiveProvider).value);
+    if (lock == RoleRightLock.takeAwayOnly && !await RoleRightTakeAway.confirm(context, permission)) return;
+    if (!context.mounted) return;
     // #1884 B — the task recorder: which permission, for which built-in
     // role, which way; the attempt first, the real result after.
     final attempt = taskObserver.attempt(WorkspaceActions.togglePermission,
@@ -199,6 +203,7 @@ class RolesScreen extends ConsumerWidget {
     final me = ref.watch(myMemberProvider).value;
     final myPerms = ref.watch(myPermissionsProvider);
     final canEdit = myPerms.contains(WorkspacePermission.manageRoles);
+    final mayGive = ref.watch(rightsIMayGiveProvider).value;
     final myRole = me == null ? null : permissionRoleOf(me);
     final features = ref.watch(enabledFeaturesSyncProvider);
     // #2085 — one Roles entry: the space's own roles are reached from
@@ -263,6 +268,7 @@ class RolesScreen extends ConsumerWidget {
                   granted: permissionsForRole(role, workspace),
                   locked: role == PermissionRole.owner || !canEdit,
                   mine: role == myRole,
+                  mayGive: mayGive,
                 ),
                 label: _roleLabel(l10n, role, administrator: administrator),
                 renameable: renameable),
@@ -277,12 +283,14 @@ class RolesScreen extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
     PermissionRole role, {
-    required ({Set<WorkspacePermission> granted, bool locked, bool mine}) state,
+    required ({Set<WorkspacePermission> granted, bool locked, bool mine, Set<WorkspacePermission>? mayGive}) state,
     required String label,
     required WorkspaceRole? renameable,
   }) {
     final l10n = context.l10n;
-    final (:granted, :locked, :mine) = state;
+    final (:granted, :locked, :mine, :mayGive) = state;
+    RoleRightLock lockOf(WorkspacePermission p) =>
+        locked ? RoleRightLock.open : RoleRightLock.of(p, held: granted.contains(p), mayGive: mayGive);
     final marks = [
       if (mine) ReadOnlyChip(label: l10n.rolesYourRole, compact: true),
       // #2085 — the owner renames the Administrator.
@@ -314,11 +322,15 @@ class RolesScreen extends ConsumerWidget {
             dense: true,
             controlAffinity: ListTileControlAffinity.leading,
             value: granted.contains(permission),
-            onChanged: locked
+            onChanged: locked || lockOf(permission) == RoleRightLock.locked
                 ? null
                 : (_) => _toggle(context, ref,
                     role: role, permission: permission, current: granted),
             title: Text(permissionLabel(l10n, permission)),
+            subtitle: switch (lockOf(permission).reason(l10n)) {
+              final why? => Text(why),
+              null => null,
+            },
           ),
       ],
     );
