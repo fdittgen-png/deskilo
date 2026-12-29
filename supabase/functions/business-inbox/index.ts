@@ -25,10 +25,16 @@ export const STATUS: Record<string, number> = {
   applied: 200,
   duplicate: 200,
   superseded: 200,
+  // what the business decided about an order, with what the other side needs to know of it
+  confirmed_already: 200,
+  declined_already: 200,
+  currency_differs: 200,
   malformed: 400,
   bad_digest: 400,
   unauthorized: 401,
   event_conflict: 409,
+  terms_differ: 409,
+  order_differs: 409,
   link_ended: 410,
   link_paused: 423,
   clock_differs: 422,
@@ -43,6 +49,9 @@ export const STATUS: Record<string, number> = {
   invitation_expired: 422,
   unknown_kind: 422,
   unknown_method: 422,
+  unknown_order: 422,
+  too_many_lines: 422,
+  order_refused: 422,
 };
 
 export interface Deps {

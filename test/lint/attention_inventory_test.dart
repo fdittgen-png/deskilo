@@ -85,6 +85,7 @@ final Map<String, _Row> _inventory = {
   // A connection with a business on another server that needs this side.
   'P3-servers': _in('otherServers'),
   'P3-servers-customers': _in('otherServerCustomers'),
+  'P3-servers-orders': _in('otherServerOrders'),
   // A pending late check-in is a decision on its event.
   'P4': _in('events'),
   // The sessions nobody gives while the person who leads them is away.

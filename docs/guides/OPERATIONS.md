@@ -437,6 +437,12 @@ they share with the database, and the other server named on both sides.
    **Businesses on other servers** under **Features**. What it does from there
    stands in the user guide, "Connect with a business on another server".
 
+Purchase orders and their answers travel over the same connection and need no
+further step here. Deliveries, invoices and payments do not travel yet. Keep
+both servers on a version that knows these orders: a server that does not know
+them refuses the message, and the buyer reads **Please check** on the order,
+which is then a draft again.
+
 The second way for step 4 is the workflow **Publish · Edge functions**, as
 described for the hourly read above.
 

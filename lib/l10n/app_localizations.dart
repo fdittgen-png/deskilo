@@ -3796,6 +3796,18 @@ abstract class AppLocalizations {
   /// **'A message to a business on another server did not arrive'**
   String get attentionOtherServerMessage;
 
+  /// what needs you: an order from another server waits for an answer
+  ///
+  /// In en, this message translates to:
+  /// **'Answer the order from {business}'**
+  String attentionOtherServerOrder(String business);
+
+  /// what needs you: an order with another server has to be looked at
+  ///
+  /// In en, this message translates to:
+  /// **'Check the order with {business}'**
+  String attentionOtherServerOrderCheck(String business);
+
   /// Needs you: the connections with businesses on other servers could not be read
   ///
   /// In en, this message translates to:
@@ -36480,7 +36492,7 @@ abstract class AppLocalizations {
   /// what the feature businessesOnOtherServers does when it is off, under "When it is off" and in the list of features
   ///
   /// In en, this message translates to:
-  /// **'Connections that exist stay as they are and can be paused or ended; only new ones cannot be made.'**
+  /// **'Connections stay and can be paused or ended; new ones cannot be made. Orders cannot be sent over them any more, but one that is under way can still be answered or taken back on its page.'**
   String get featureWhenOffBusinessesOnOtherServers;
 
   /// what the feature captureProtection does when it is off, under "When it is off" and in the list of features
@@ -64556,6 +64568,318 @@ abstract class AppLocalizations {
   /// **'You: {role}'**
   String organisationYourRole(String role);
 
+  /// choice: the line is sold as the buyer wrote it
+  ///
+  /// In en, this message translates to:
+  /// **'Sell it as written'**
+  String get otherOrderAsWritten;
+
+  /// state: a person has to look
+  ///
+  /// In en, this message translates to:
+  /// **'Please check'**
+  String get otherOrderCheck;
+
+  /// please check: an answer does not fit
+  ///
+  /// In en, this message translates to:
+  /// **'An answer came that does not fit this order, so nothing was changed. Ask the other business what stands on their side.'**
+  String get otherOrderCheckAnswer;
+
+  /// please check: a confirmed order was cancelled on this side
+  ///
+  /// In en, this message translates to:
+  /// **'This order was confirmed and then cancelled here. The other business does not learn it by itself: tell them.'**
+  String get otherOrderCheckCancelled;
+
+  /// please check: another currency
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier takes orders in another currency. Change the currency, or send the order another way.'**
+  String get otherOrderCheckCurrency;
+
+  /// please check: the connection ended
+  ///
+  /// In en, this message translates to:
+  /// **'The connection ended while the order was under way. Ask the other business whether they have the order before anything is sent again.'**
+  String get otherOrderCheckEnded;
+
+  /// please check: too many lines for the other server
+  ///
+  /// In en, this message translates to:
+  /// **'The other server takes fewer lines in one order. Split it into several orders.'**
+  String get otherOrderCheckLines;
+
+  /// please check: the other server could not read the message
+  ///
+  /// In en, this message translates to:
+  /// **'The other server could not read the message. Ask both operators to compare their versions, and settle the order with the other business meanwhile.'**
+  String get otherOrderCheckMessage;
+
+  /// please check: the supplier takes no such orders
+  ///
+  /// In en, this message translates to:
+  /// **'The other business takes no orders from other servers at the moment. Ask them to switch that on, or send the order another way.'**
+  String get otherOrderCheckNotTaken;
+
+  /// please check: no draft could be made of the order there
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier\'s server could not make a draft of this order. Ask the supplier what is missing there, then send it again.'**
+  String get otherOrderCheckRefused;
+
+  /// please check: both servers hold something else
+  ///
+  /// In en, this message translates to:
+  /// **'The two servers hold different orders under the same name. Compare the lines with the other business and agree which order counts.'**
+  String get otherOrderCheckTerms;
+
+  /// please check: a live and a test business
+  ///
+  /// In en, this message translates to:
+  /// **'One side is a live business and the other a test business. They exchange nothing: connect with the right side of the other business.'**
+  String get otherOrderCheckTest;
+
+  /// button on a marked line, and of the sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get otherOrderChoose;
+
+  /// search field in the sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Search for an item'**
+  String get otherOrderChooseItem;
+
+  /// nothing was chosen in the sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an item, or sell it as written.'**
+  String get otherOrderChooseMissing;
+
+  /// title of the sheet for a marked line
+  ///
+  /// In en, this message translates to:
+  /// **'What is meant?'**
+  String get otherOrderChooseTitle;
+
+  /// the variant is missing
+  ///
+  /// In en, this message translates to:
+  /// **'This item has several variants. Choose one.'**
+  String get otherOrderChooseVariantMissing;
+
+  /// a line of the order and the item it became
+  ///
+  /// In en, this message translates to:
+  /// **'{line}: {item}'**
+  String otherOrderChosenItem(String line, String item);
+
+  /// heading over the lines something was chosen for
+  ///
+  /// In en, this message translates to:
+  /// **'What was chosen'**
+  String get otherOrderChosenTitle;
+
+  /// a line of the order that is sold as it was written
+  ///
+  /// In en, this message translates to:
+  /// **'{line}: sold as written'**
+  String otherOrderChosenWritten(String line);
+
+  /// button: the supplier confirms the order
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the order'**
+  String get otherOrderConfirm;
+
+  /// state: the supplier confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get otherOrderConfirmed;
+
+  /// button and title: the supplier declines the order
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get otherOrderDecline;
+
+  /// under the field with the reason
+  ///
+  /// In en, this message translates to:
+  /// **'The buyer reads this. The draft here goes away.'**
+  String get otherOrderDeclineHint;
+
+  /// the reason is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Say why, so that the buyer knows what to do.'**
+  String get otherOrderDeclineMissing;
+
+  /// field: why the order is declined
+  ///
+  /// In en, this message translates to:
+  /// **'Why you decline'**
+  String get otherOrderDeclineReason;
+
+  /// state: the supplier declined, in a list
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get otherOrderDeclined;
+
+  /// state with the supplier's reason
+  ///
+  /// In en, this message translates to:
+  /// **'Declined: {reason}'**
+  String otherOrderDeclinedBecause(String reason);
+
+  /// on the sales order that came from another server: where the buyer wants the goods, in one line
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver to: {address}'**
+  String otherOrderDeliverTo(String address);
+
+  /// why a line is marked
+  ///
+  /// In en, this message translates to:
+  /// **'No item here has this code.'**
+  String get otherOrderDoubtNoItem;
+
+  /// why a line is marked, for a reason this app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'The line cannot be told exactly.'**
+  String get otherOrderDoubtOther;
+
+  /// why a line is marked
+  ///
+  /// In en, this message translates to:
+  /// **'The code fits several items.'**
+  String get otherOrderDoubtSeveral;
+
+  /// why a line is marked
+  ///
+  /// In en, this message translates to:
+  /// **'The unit is not known here.'**
+  String get otherOrderDoubtUnit;
+
+  /// why a line is marked
+  ///
+  /// In en, this message translates to:
+  /// **'The item has several variants, and the order names none.'**
+  String get otherOrderDoubtVariant;
+
+  /// under a declined or taken back order
+  ///
+  /// In en, this message translates to:
+  /// **'The order is a draft again. You can change it and send it once more.'**
+  String get otherOrderDraftAgain;
+
+  /// DKR19 while an e-mail of the same order has no outcome
+  ///
+  /// In en, this message translates to:
+  /// **'An e-mail of this order may be on its way. Say first whether it arrived.'**
+  String get otherOrderEmailUnderWay;
+
+  /// who sent the sales order from another server, and when it came
+  ///
+  /// In en, this message translates to:
+  /// **'From {business}, received {time}'**
+  String otherOrderFrom(String business, String time);
+
+  /// how many lines keep the order from being confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One line needs your choice before you can confirm.} other{{count} lines need your choice before you can confirm.}}'**
+  String otherOrderLinesOpen(int count);
+
+  /// while the buyer waits: received is not accepted
+  ///
+  /// In en, this message translates to:
+  /// **'Received does not mean accepted: the order counts once the supplier confirms it.'**
+  String get otherOrderNotAccepted;
+
+  /// state on the supplier's side: nobody answered yet
+  ///
+  /// In en, this message translates to:
+  /// **'Waits for your answer'**
+  String get otherOrderOpen;
+
+  /// state: the supplier's server has the order, nobody confirmed it
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get otherOrderReceived;
+
+  /// button on an order that has to be checked
+  ///
+  /// In en, this message translates to:
+  /// **'I have looked at it'**
+  String get otherOrderSeen;
+
+  /// the first way to send a draft purchase order to a supplier on another server
+  ///
+  /// In en, this message translates to:
+  /// **'Send to the supplier\'s server'**
+  String get otherOrderSend;
+
+  /// under the button that sends
+  ///
+  /// In en, this message translates to:
+  /// **'{business} gets the order on their own server and answers there.'**
+  String otherOrderSendHint(String business);
+
+  /// state of an order that has not arrived yet
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to be delivered'**
+  String get otherOrderSending;
+
+  /// where an order stands and since when
+  ///
+  /// In en, this message translates to:
+  /// **'{state} · {time}'**
+  String otherOrderStateAt(String state, String time);
+
+  /// button and title: take an order back nobody confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'Take the order back'**
+  String get otherOrderTakeBack;
+
+  /// the question before an order is taken back
+  ///
+  /// In en, this message translates to:
+  /// **'{business} may confirm the order before this reaches them. Then the order stands, and you read that here.'**
+  String otherOrderTakeBackAsk(String business);
+
+  /// why an order cannot go to the server now
+  ///
+  /// In en, this message translates to:
+  /// **'The connection with {business} is paused, so the order cannot go to their server now.'**
+  String otherOrderWayPaused(String business);
+
+  /// why an order cannot go to the server yet
+  ///
+  /// In en, this message translates to:
+  /// **'The order can go to the server of {business} once both sides have agreed to the connection.'**
+  String otherOrderWayWaits(String business);
+
+  /// state: the buyer asked for the order back
+  ///
+  /// In en, this message translates to:
+  /// **'Being taken back'**
+  String get otherOrderWithdrawing;
+
+  /// state: the order was taken back
+  ///
+  /// In en, this message translates to:
+  /// **'Taken back'**
+  String get otherOrderWithdrawn;
+
   /// this side agreed to an invitation
   ///
   /// In en, this message translates to:
@@ -64645,6 +64969,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invitation'**
   String get otherServerInvitation;
+
+  /// in place of an invitation while the app is filmed
+  ///
+  /// In en, this message translates to:
+  /// **'The invitation is not shown while the app is filmed. You can still copy it.'**
+  String get otherServerInvitationFilmed;
 
   /// makes another invitation; the open one stops working
   ///
@@ -79817,6 +80147,48 @@ abstract class AppLocalizations {
   /// **'A deposit invoice of this order is still unpaid. Record the payment on that invoice.'**
   String get refusalOrderDepositUnpaid;
 
+  /// DKR23: the item or variant cannot be chosen for the line
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be chosen for the line. Choose an item of this business, with its variant if it has any.'**
+  String get refusalOtherOrderChoice;
+
+  /// DKR17: the supplier takes another currency
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier takes orders in another currency. Change the currency, or send the order another way.'**
+  String get refusalOtherOrderCurrency;
+
+  /// DKR20: lines of the order still have to be chosen
+  ///
+  /// In en, this message translates to:
+  /// **'The order has lines that cannot be told exactly. Choose what is meant on each of them, then confirm.'**
+  String get refusalOtherOrderLinesOpen;
+
+  /// DKR18: too many lines or too large for one message
+  ///
+  /// In en, this message translates to:
+  /// **'An order to another server has 1 to 100 lines and fits into one message. Split it into several orders.'**
+  String get refusalOtherOrderSize;
+
+  /// DKR22: the order is not in a state for this
+  ///
+  /// In en, this message translates to:
+  /// **'This order was already answered, sent or taken back. Open it again to see how it stands.'**
+  String get refusalOtherOrderState;
+
+  /// DKR21: the draft or the fingerprint is not that of the order as sent
+  ///
+  /// In en, this message translates to:
+  /// **'Only the order as it was sent can be confirmed, and the draft says something else. Put the draft right, or decline with a reason.'**
+  String get refusalOtherOrderTerms;
+
+  /// DKR19: the order is under way with another server, so no second way
+  ///
+  /// In en, this message translates to:
+  /// **'This order is under way with a business on another server. Wait for the answer, or take the order back.'**
+  String get refusalOtherOrderUnderWay;
+
   /// DKR14: what the other business says of itself changed since it was shown
   ///
   /// In en, this message translates to:
@@ -87114,7 +87486,7 @@ abstract class AppLocalizations {
   /// search words of the function businessesOnOtherServers
   ///
   /// In en, this message translates to:
-  /// **'other server, own server, connect, supplier, customer, partner, invitation'**
+  /// **'other server, own server, connect, supplier, customer, partner, invitation, order'**
   String get searchWordsFunctionBusinessesOnOtherServers;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Calendar file of a booking"; words a person would type, not a translation

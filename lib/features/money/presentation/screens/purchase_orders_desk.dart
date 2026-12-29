@@ -23,7 +23,9 @@ import '../../../../core/ui/kit/records_table.dart';
 import '../../domain/counterpart.dart' show CounterpartSide;
 import '../../domain/purchase_order.dart';
 import '../../providers/purchase_order_providers.dart';
+import '../../providers/remote_order_providers.dart';
 import '../orders/counterpart_proposals.dart';
+import '../other_server/remote_order_words.dart';
 import '../widgets/purchase_labels.dart';
 import '../widgets/purchase_order_record.dart';
 
@@ -77,6 +79,7 @@ class PurchaseOrdersDesk extends ConsumerWidget {
     final orders = ref.watch(purchaseOrdersProvider(workspaceId));
     return _OrdersTable(
       orders: orders.value ?? const <PurchaseOrder>[], // empty-ok: the table shows loading or failed while it is not read
+      remote: remoteOrdersListed(ref, workspaceId, 'managePurchases'),
       state: switch (orders) {
         AsyncData() => RecordsState.ready,
         AsyncError() => RecordsState.failed,
@@ -92,6 +95,7 @@ class PurchaseOrdersDesk extends ConsumerWidget {
 class _OrdersTable extends StatelessWidget {
   const _OrdersTable({
     required this.orders,
+    required this.remote,
     required this.state,
     this.error,
     required this.onRetry,
@@ -99,6 +103,9 @@ class _OrdersTable extends StatelessWidget {
   });
 
   final List<PurchaseOrder> orders;
+
+  /// The orders that went to suppliers on other servers; empty where there are none, and then no row says anything of it.
+  final List<RemoteOrder> remote;
   final RecordsState state;
 
   /// #4097 — why the read failed, for the table to tell a refusal.
@@ -170,6 +177,7 @@ class _OrdersTable extends StatelessWidget {
             child: purchaseOrderStateChip(l, o, format: format),
           ),
         ),
+        if (remote.isNotEmpty) remoteOrderColumn(l, (o) => remoteOrderOf(remote, o.id, draft: o.state == PurchaseOrderState.draft)),
         RecordColumn(
           id: 'expected',
           label: l.purchaseOrderExpected,
@@ -206,6 +214,7 @@ class _OrdersTable extends StatelessWidget {
             ),
             // how much came of a closed order takes a line of its own
             if (o.state == PurchaseOrderState.closed) purchaseOrderStateChip(l, o, format: format),
+            if (remoteOrderOf(remote, o.id, draft: o.state == PurchaseOrderState.draft) case final sent?) RemoteOrderChip(order: sent),
           ],
         ),
         // A state this app does not know is said with the server's text,

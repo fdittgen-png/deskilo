@@ -111,5 +111,6 @@ Attention _stamped(Attention line, String sourceId) => line.source.isNotEmpty
         owed: line.owed,
         document: line.document,
         leaver: line.leaver,
+        business: line.business,
         done: line.done,
       );

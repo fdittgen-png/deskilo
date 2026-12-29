@@ -461,6 +461,27 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     _story.note(o.id, OrderEventKind.created, revision: 1);
   }
 
+  /// Seeds the draft an order of another server became here, and answers its id and its lines with their identities.
+  ({String id, List<StandaloneLine> lines}) seedAsked(
+    String workspaceId, {
+    required String subjectId,
+    required List<StandaloneLine> lines,
+    required DateTime orderedOn,
+  }) {
+    seedDraft(workspaceId, subjectId: subjectId, lines: lines, orderedOn: orderedOn);
+    final o = _of(workspaceId).last;
+    return (id: o.id, lines: o.revisions.last.lines);
+  }
+
+  /// Writes the item and the variant chosen for the line [lineId] into the draft [orderId], or takes them out of it.
+  void chooseItem(String workspaceId, String orderId, String lineId, {String? itemId, String? variantId}) {
+    final rev = _find(workspaceId, orderId).revisions.last;
+    rev.lines = [
+      for (final l in rev.lines)
+        if (l.lineId == lineId) l.withGoods((itemId: itemId, tags: const [])).withVariant(variantId) else l,
+    ];
+  }
+
   /// The last order of [workspaceId], seeded as a draft and then delivered to the customer's default delivery address, as
   /// [rules] take it, with [charge] after its lines.
   void seedChargedLast(String workspaceId, DemoDocumentHandover rules, StandaloneLine charge) {

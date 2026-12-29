@@ -3969,7 +3969,7 @@ When a customer, a supplier or a teacher of yours is a business that also uses D
 
 A supplier or a customer of yours also uses DesKilo, but on another server. You connect the two businesses: each confirms who the other is and on which server it works.
 
-> **Careful** This is being tried out. Orders do not travel between the two yet: that comes with the next part. Until then, send them the way you do today.
+> **Careful** This is being tried out. Purchase orders and their answers go between the two servers, see [What goes between two servers](#what-goes-between-two-servers). Deliveries, invoices and payments do not yet: do them the way you do today.
 
 **Steps**
 
@@ -3981,11 +3981,11 @@ A supplier or a customer of yours also uses DesKilo, but on another server. You 
 **Good to know**
 
 - **Who may.** Making and opening an invitation needs the right **Capture supplier bills** for a supplier and **Manage billing customers** for a customer. Only an admin of the business can agree.
-- **What the other business sees.** The name, the country and the tax number of your business, the address of your server, and whether it is a live or a test business. Nothing else of your business.
+- **What the other business sees.** The name, the country and the tax number of your business, the address of your server, and whether it is a live or a test business. Until you send it an order, nothing else of your business.
 - A live business connects only with a live business, and a test business only with a test business.
 - For a business on your own server, choose **On this server** and [work with a linked business](#work-with-a-linked-business).
 
-**See also:** [Invite a business on another server](#invite-a-business-on-another-server) · [Open an invitation](#open-an-invitation-from-another-server) · [Look and agree](#look-and-agree) · [Pause, renew or end a connection](#pause-renew-or-end-a-connection)
+**See also:** [Invite a business on another server](#invite-a-business-on-another-server) · [Open an invitation](#open-an-invitation-from-another-server) · [Look and agree](#look-and-agree) · [Pause, renew or end a connection](#pause-renew-or-end-a-connection) · [Order from a supplier on another server](#order-from-a-supplier-on-another-server) · [Answer an order from another server](#answer-an-order-from-another-server)
 
 <!-- anchor: user.money.customers.other-server.invite -->
 ### Invite a business on another server
@@ -4073,7 +4073,7 @@ The supplier or the customer shows where the connection with the other server st
 
 1. To stop for a while, choose **Pause**. **Go on** takes it up again.
 2. For new keys, choose **Renew keys** and send the new invitation like the first one. The other business opens it, and both agree once more. Until then the old keys go on.
-3. To stop for good, choose **End connection** and confirm. The other business is told. Your supplier or customer and all documents stay.
+3. To stop for good, choose **End connection** and confirm. The other business is told. Your supplier or customer and all documents stay. What becomes of orders under way: [What goes between two servers](#what-goes-between-two-servers).
 
 **Good to know**
 
@@ -4082,7 +4082,145 @@ The supplier or the customer shows where the connection with the other server st
 - **A message did not arrive.** When the other server is silent for a long time, the message is sent again by itself: ask the business whether its server is running. When the other server did not take the message, ask the business to look at it with its operator; new keys often help.
 - **Pause** and **End connection** also work after **Businesses on other servers** was switched off.
 
-**See also:** [Connect with a business on another server](#connect-with-a-business-on-another-server)
+**See also:** [Connect with a business on another server](#connect-with-a-business-on-another-server) · [What goes between two servers](#what-goes-between-two-servers)
+
+<!-- anchor: user.money.customers.other-server.order -->
+### Order from a supplier on another server
+
+**Audience:** Administrator · Owner
+
+You send a purchase order straight to the server of your supplier. It arrives there as an order, and nobody types it a second time.
+
+The supplier is [connected](#connect-with-a-business-on-another-server), and both businesses have switched on **Businesses on other servers** in [Features](https://fdittgen-png.github.io/deskilo/#/features). You also use **Order from suppliers**, the supplier **Sales orders**. You need the right **Capture supplier bills**.
+
+**Steps**
+
+1. Write the purchase order as ever, and open the draft in [Purchase orders](https://fdittgen-png.github.io/deskilo/#/money/purchase-orders).
+2. Choose **Send to the supplier's server**. The order is now **Sent**, and what stands in it is fixed.
+3. Read on the order how it goes on: first **Waiting to be delivered**, then **Received**.
+4. Wait for **Confirmed**. Received does not mean accepted: the order counts once the supplier confirms it.
+
+**Good to know**
+
+- **What the other server receives.** The number of the order and the day you want it by, each line with its text, article code, quantity, unit, net price and VAT rate, and the name and address of your business. Nothing of your stock or your notes.
+- **One way at a time.** An order that went to the supplier's server does not go by e-mail as well. If an e-mail of it may still be on its way, say first whether it arrived. After it was declined or taken back, you choose the way again.
+- **When you cannot send.** Both sides must have agreed to the connection, and it must not be paused; the page says so. An order has 1 to 100 lines, in the currency the supplier takes orders in.
+
+**See also:** [Where an order to another server stands](#where-an-order-to-another-server-stands) · [When an order says Please check](#when-an-order-says-please-check) · [What goes between two servers](#what-goes-between-two-servers)
+
+<!-- anchor: user.money.customers.other-server.order-state -->
+### Where an order to another server stands
+
+**Audience:** Administrator · Owner
+
+Your purchase order says where it stands on the supplier's server and since when. In the list of purchase orders you read it under **Server**.
+
+| It says | What it means |
+|---|---|
+| **Waiting to be delivered** | The order is on its way to the supplier's server. |
+| **Received** | The supplier's server has it. Nobody has accepted it yet. |
+| **Confirmed** | The supplier accepts the order as you sent it. It counts. |
+| **Declined** | The supplier does not take it; the reason stands beside it. The order is a draft again. |
+| **Being taken back** | You take it back, and the supplier's server has not answered yet. |
+| **Taken back** | The supplier does not have the order any more. It is a draft again. |
+| **Please check** | Somebody has to look, see [When an order says Please check](#when-an-order-says-please-check). |
+
+**Steps**
+
+1. To take back an order nobody has confirmed, choose **Take the order back** and confirm. The supplier may confirm before that arrives: then the order stands and reads **Confirmed**.
+2. When the supplier declined, read the reason, change the draft and choose **Send to the supplier's server** once more. You can also send it another way.
+3. When the supplier confirmed, look under **What was chosen**: it names, for each line the supplier's server could not tell, the item the supplier chose, or that the line is sold as written.
+
+**Good to know**
+
+- **What was chosen** is missing when every line was clear.
+- A confirmed order can no longer be taken back. If you cancel it, tell the supplier yourself.
+- **In the demo,** looking through **The owner**, the purchase orders to the coffee roaster show most of these states.
+
+**See also:** [Order from a supplier on another server](#order-from-a-supplier-on-another-server) · [Answer an order from another server](#answer-an-order-from-another-server) · [When an order says Please check](#when-an-order-says-please-check)
+
+<!-- anchor: user.money.customers.other-server.order-answer -->
+### Answer an order from another server
+
+**Audience:** Administrator · Owner
+
+A customer on another server ordered from you. The order is already a draft among your sales orders; you confirm or decline it.
+
+You need the right **Issue invoices & match payments**, and **Sales orders** and **Businesses on other servers** switched on in [Features](https://fdittgen-png.github.io/deskilo/#/features).
+
+**Steps**
+
+1. Open the order from [What needs you](https://fdittgen-png.github.io/deskilo/#/attention), where it reads **Answer the order from …**, or from [Sales orders](https://fdittgen-png.github.io/deskilo/#/money/orders), where it reads **Waits for your answer**. It says who sent it and when.
+2. A line your server could not tell says why: no item has the code, several items fit, the variant is missing, or the unit is not known here. Choose **Choose** beside it.
+3. Search for the item that is meant and name its variant if it has some, or choose **Sell it as written**.
+4. When no line is open any more, choose **Confirm the order**. The buyer reads that it counts and what you chose.
+5. If you do not take the order, choose **Decline** and write **Why you decline**. The buyer reads the reason, and the draft here goes away.
+
+**Good to know**
+
+- **Where the goods go.** The order says **Deliver to** with the address of the buyer's business. The draft does not take it over by itself: enter it there when you deliver.
+- **You confirm what was ordered.** Text, quantity and price stay as the buyer sent them, without a discount and without the charges DesKilo otherwise adds by itself. If something else is to apply, decline and say what you can offer.
+- **Sell it as written** ties the line to no item of yours, so your stock does not count it.
+- **Taken back.** If the buyer takes the order back before you answer, the draft goes away by itself. After you confirmed, neither side can change the order as long as the connection lasts.
+- **In the demo,** looking through **The owner**, an order of Atelier Lumi waits among the sales orders, with one line to choose for.
+
+**See also:** [Where an order to another server stands](#where-an-order-to-another-server-stands) · [When an order says Please check](#when-an-order-says-please-check) · [What goes between two servers](#what-goes-between-two-servers)
+
+<!-- anchor: user.money.customers.other-server.order-check -->
+### When an order says Please check
+
+**Audience:** Administrator · Owner
+
+Something happened that no server may decide for you. The order says why, and [What needs you](https://fdittgen-png.github.io/deskilo/#/attention) lists it as **Check the order with …**.
+
+| What happened | What you do |
+|---|---|
+| The two servers hold different orders under one name. | Compare the lines with the other business and agree which order counts. |
+| An answer came that does not fit the order. Nothing was changed. | Ask the other business what stands on their side. |
+| The connection ended while the order was under way. | Ask whether the other business has the order before you send anything again. |
+| The order was confirmed and then cancelled here. | Tell the other business: it does not learn it by itself. |
+| The other business takes no orders from other servers now. | Ask them to switch that on, or send the order another way. |
+| The supplier takes orders in another currency. | Change the currency, or send the order another way. |
+| The other server takes fewer lines. | Split the order into several. |
+| The supplier's server could not make a draft of it. | Ask the supplier what is missing there, then send it again. |
+| One side is a live business, the other a test business. | Connect with the right side of the other business. |
+| The other server could not read the message. | Ask both operators to compare their versions, and settle the order directly meanwhile. |
+
+**Steps**
+
+1. Open the order and read the sentence under **Please check**.
+2. Settle it as the table says.
+3. Choose **I have looked at it**. The order then leaves **What needs you**; nothing else about it changes.
+
+**Good to know**
+
+- **The supplier's server did not take it.** The purchase order is then a draft again: change it and send it once more, or send it another way.
+- **The connection ended.** A purchase order that never left is a draft again; one that had left stays **Sent**. At the supplier the draft stays: it can be confirmed or discarded as ever, but the buyer does not learn it by itself.
+
+**See also:** [Where an order to another server stands](#where-an-order-to-another-server-stands) · [Answer an order from another server](#answer-an-order-from-another-server) · [Connect with a business on another server](#connect-with-a-business-on-another-server)
+
+<!-- anchor: user.money.customers.other-server.exchange -->
+### What goes between two servers
+
+**Audience:** Administrator · Owner
+
+Two connected businesses on different servers exchange orders, and not yet everything that follows from them. The rest you do as before.
+
+| What | Between two servers |
+|---|---|
+| A purchase order | Goes to the supplier; the buyer can take it back until it is confirmed. |
+| The supplier's answer | Goes to the buyer: confirmed, or declined with the reason. |
+| A change to a confirmed order, or cancelling it | Does not go. Agree on it directly; whoever cancels tells the other. |
+| Quotes, deliveries, invoices, credit notes and payments | Do not go yet. Send and record them the way you do today. |
+
+**Good to know**
+
+- **Paused.** Nothing goes either way. An order or an answer that was under way waits and goes out after **Go on**. A new order can go by e-mail meanwhile.
+- **Ended.** Orders nobody had answered read **Please check** on both sides. Confirmed orders stay as they are.
+- **The other server is silent.** The message is sent again by itself. You do not need to send the order a second time.
+- **Switched off.** Without **Businesses on other servers** no order is sent or taken any more. An order that is under way can still be answered or taken back on its page.
+
+**See also:** [Order from a supplier on another server](#order-from-a-supplier-on-another-server) · [Answer an order from another server](#answer-an-order-from-another-server) · [Connect with a business on another server](#connect-with-a-business-on-another-server)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Send an invoice straight to a linked business
@@ -4559,7 +4697,7 @@ The two businesses are linked both ways: one is the customer, the other the supp
 - **A real business and a test business** exchange nothing, in neither direction: no quote and no order. The app says **A real business and a test business exchange no orders.**
 - **When the link ends,** the documents of both businesses stay as they are. What was still waiting can no longer be accepted.
 
-**See also:** [Sent by linked businesses](#sent-by-linked-businesses) · [Work with a linked business](#work-with-a-linked-business) · [Quotes](#quotes)
+**See also:** [Sent by linked businesses](#sent-by-linked-businesses) · [Work with a linked business](#work-with-a-linked-business) · [Quotes](#quotes) · [Order from a supplier on another server](#order-from-a-supplier-on-another-server)
 
 <!-- anchor: user.money.orders.received -->
 ### Sent by linked businesses
