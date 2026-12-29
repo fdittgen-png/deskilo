@@ -46,6 +46,9 @@ const _notForTheApp = <String, String>{
   'DKQ09':
       'a guard no screen offers: the invoice draft of a quote changes and '
       'issues only through the quote, never in the invoice editor (0828)',
+  'DKR26':
+      'the operator of the server puts a business to rest or wakes it in the SQL console, as OPERATIONS.md says; '
+      'the app has no page for it',
   'DKR02':
       'an operator\'s refusal: a personal home cannot drop the '
       'workspace host role while it holds workspaces (0559)',
@@ -56,7 +59,7 @@ const _notForTheApp = <String, String>{
 
 /// #4415 -- RATCHET: how many codes a person never meets in the app. A new
 /// refusal arrives with its words; this list only shortens.
-const _notForTheAppCeiling = 11; // DKI16 is read by the words of the money pages; DKI14 is read by the words of the money pages; #4931: DKL03 is read by the till; #4623: DKQ01 is read by the order screens; #3634: DKN02 is read by my sessions
+const _notForTheAppCeiling = 12; // DKR26 is met in the operator's console only; DKI16 is read by the words of the money pages; DKI14 is read by the words of the money pages; #4931: DKL03 is read by the till; #4623: DKQ01 is read by the order screens; #3634: DKN02 is read by my sessions
 
 final _raised = RegExp(
   r"errcode\s*=\s*'(DK[A-Z0-9]{3})'"

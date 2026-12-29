@@ -30231,6 +30231,18 @@ abstract class AppLocalizations {
   /// **'A business that bills you asks to confirm that one of its customers is this business.'**
   String get eventBillingPartyLinkRequested;
 
+  /// The notice to those who manage the settings: the operator of the server put the business to rest.
+  ///
+  /// In en, this message translates to:
+  /// **'The operator of the server put this business to rest: everything can be read, nothing can be changed until it goes on.'**
+  String get eventBusinessRested;
+
+  /// The notice that the business at rest goes on again.
+  ///
+  /// In en, this message translates to:
+  /// **'This business goes on again: everything can be changed as before.'**
+  String get eventBusinessWoken;
+
   /// Events feed (#2575): what the validators decide on
   ///
   /// In en, this message translates to:
@@ -30933,6 +30945,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Customer link request'**
   String get eventTypeBillingPartyLinkRequested;
+
+  /// The type name of the notice in the feed that a business was put to rest or goes on.
+  ///
+  /// In en, this message translates to:
+  /// **'Business at rest'**
+  String get eventTypeBusinessRest;
 
   /// Validation domain (#2575): a bill above the rent a contract expects
   ///
@@ -79696,6 +79714,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This date lies inside a closed period of the books: nothing was recorded. A date in the open period is possible; only the owner can reopen the period.'**
   String get refusalBooksClosedPeriodDated;
+
+  /// Told to a person whose change is refused because the business is at rest.
+  ///
+  /// In en, this message translates to:
+  /// **'This business is at rest. Nothing is lost, and nothing can be changed until it goes on. Ask the operator of the server.'**
+  String get refusalBusinessAtRest;
 
   /// #5203 Refusal DKX13: the server refused a value of a contract of the business.
   ///

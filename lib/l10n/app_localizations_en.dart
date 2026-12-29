@@ -19776,6 +19776,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'A business that bills you asks to confirm that one of its customers is this business.';
 
   @override
+  String get eventBusinessRested =>
+      'The operator of the server put this business to rest: everything can be read, nothing can be changed until it goes on.';
+
+  @override
+  String get eventBusinessWoken =>
+      'This business goes on again: everything can be changed as before.';
+
+  @override
   String eventCommitmentVarianceLine(
     String actor,
     String amount,
@@ -20336,6 +20344,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventTypeBillingPartyLinkRequested => 'Customer link request';
+
+  @override
+  String get eventTypeBusinessRest => 'Business at rest';
 
   @override
   String get eventTypeCommitmentVariance => 'Rent difference';
@@ -52144,6 +52155,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalBooksClosedPeriodDated =>
       'This date lies inside a closed period of the books: nothing was recorded. A date in the open period is possible; only the owner can reopen the period.';
+
+  @override
+  String get refusalBusinessAtRest =>
+      'This business is at rest. Nothing is lost, and nothing can be changed until it goes on. Ask the operator of the server.';
 
   @override
   String get refusalBusinessContract =>

@@ -26513,6 +26513,14 @@
   "@eventBillingPartyLinkRequested": {
     "description": "#4168 the notice in the business asked; who asks is read on the links screen."
   },
+  "eventBusinessRested": "The operator of the server put this business to rest: everything can be read, nothing can be changed until it goes on.",
+  "@eventBusinessRested": {
+    "description": "The notice to those who manage the settings: the operator of the server put the business to rest."
+  },
+  "eventBusinessWoken": "This business goes on again: everything can be changed as before.",
+  "@eventBusinessWoken": {
+    "description": "The notice that the business at rest goes on again."
+  },
   "eventCommitmentVarianceLine": "{actor} accepts a difference of {amount} on {reference} (due {date}): {reason}",
   "@eventCommitmentVarianceLine": {
     "description": "Events feed (#2575): what the validators decide on",
@@ -27529,6 +27537,10 @@
   "eventTypeBillingPartyLinkRequested": "Customer link request",
   "@eventTypeBillingPartyLinkRequested": {
     "description": "#4168 the type name of the notice in the feed and the validation settings."
+  },
+  "eventTypeBusinessRest": "Business at rest",
+  "@eventTypeBusinessRest": {
+    "description": "The type name of the notice in the feed that a business was put to rest or goes on."
   },
   "eventTypeCommitmentVariance": "Rent difference",
   "@eventTypeCommitmentVariance": {
@@ -69347,6 +69359,10 @@
   "refusalBooksClosedPeriodDated": "This date lies inside a closed period of the books: nothing was recorded. A date in the open period is possible; only the owner can reopen the period.",
   "@refusalBooksClosedPeriodDated": {
     "description": "#4492 Refusal DKB08: a goods movement or a payment is dated inside a closed period of the books."
+  },
+  "refusalBusinessAtRest": "This business is at rest. Nothing is lost, and nothing can be changed until it goes on. Ask the operator of the server.",
+  "@refusalBusinessAtRest": {
+    "description": "Told to a person whose change is refused because the business is at rest."
   },
   "refusalBusinessContract": "This contract cannot be saved: check its supplier, title, amount, rhythm and dates.",
   "@refusalBusinessContract": {

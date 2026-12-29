@@ -1,0 +1,6 @@
+{
+  "eventTypeBusinessRest": "Ruhender Betrieb",
+  "refusalBusinessAtRest": "Dieser Betrieb ruht. Es ist nichts verloren, und nichts kann geändert werden, bis er weitergeht. Fragen Sie den Betreiber des Servers.",
+  "eventBusinessRested": "Der Betreiber des Servers hat diesen Betrieb ruhen lassen: Alles kann gelesen, nichts kann geändert werden, bis er weitergeht.",
+  "eventBusinessWoken": "Dieser Betrieb geht weiter: Alles kann wieder wie vorher geändert werden."
+}

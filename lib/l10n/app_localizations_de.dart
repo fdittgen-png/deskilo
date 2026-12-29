@@ -19978,6 +19978,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein Unternehmen, das Ihnen Rechnungen stellt, bittet um Bestätigung, dass einer seiner Kunden dieses Unternehmen ist.';
 
   @override
+  String get eventBusinessRested =>
+      'Der Betreiber des Servers hat diesen Betrieb ruhen lassen: Alles kann gelesen, nichts kann geändert werden, bis er weitergeht.';
+
+  @override
+  String get eventBusinessWoken =>
+      'Dieser Betrieb geht weiter: Alles kann wieder wie vorher geändert werden.';
+
+  @override
   String eventCommitmentVarianceLine(
     String actor,
     String amount,
@@ -20546,6 +20554,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get eventTypeBillingPartyLinkRequested =>
       'Anfrage zur Kundenverknüpfung';
+
+  @override
+  String get eventTypeBusinessRest => 'Ruhender Betrieb';
 
   @override
   String get eventTypeCommitmentVariance => 'Mietabweichung';
@@ -52656,6 +52667,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalBooksClosedPeriodDated =>
       'Dieses Datum liegt in einem abgeschlossenen Buchungszeitraum: Es wurde nichts erfasst. Ein Datum im offenen Zeitraum ist möglich; nur der Inhaber kann den Zeitraum wieder öffnen.';
+
+  @override
+  String get refusalBusinessAtRest =>
+      'Dieser Betrieb ruht. Es ist nichts verloren, und nichts kann geändert werden, bis er weitergeht. Fragen Sie den Betreiber des Servers.';
 
   @override
   String get refusalBusinessContract =>

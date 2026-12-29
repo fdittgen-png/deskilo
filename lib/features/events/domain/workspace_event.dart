@@ -153,6 +153,9 @@ enum EventType {
   /// groups, ended by a new link. It names the group and nobody who said so. Nobody decides it.
   whatsappLinkBroken('whatsapp_link_broken'),
 
+  /// The business was put to rest, or it goes on again.
+  businessRest('business_rest'),
+
   /// #3855 — a supplier was linked to a member of the business as the same person, or unlinked: what the link
   /// command did, for those who manage purchases. Nobody decides it.
   supplierPartyLink('supplier_party_link'),

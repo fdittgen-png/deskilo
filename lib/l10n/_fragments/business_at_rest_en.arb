@@ -1,0 +1,18 @@
+{
+  "eventTypeBusinessRest": "Business at rest",
+  "@eventTypeBusinessRest": {
+    "description": "The type name of the notice in the feed that a business was put to rest or goes on."
+  },
+  "refusalBusinessAtRest": "This business is at rest. Nothing is lost, and nothing can be changed until it goes on. Ask the operator of the server.",
+  "@refusalBusinessAtRest": {
+    "description": "Told to a person whose change is refused because the business is at rest."
+  },
+  "eventBusinessRested": "The operator of the server put this business to rest: everything can be read, nothing can be changed until it goes on.",
+  "@eventBusinessRested": {
+    "description": "The notice to those who manage the settings: the operator of the server put the business to rest."
+  },
+  "eventBusinessWoken": "This business goes on again: everything can be changed as before.",
+  "@eventBusinessWoken": {
+    "description": "The notice that the business at rest goes on again."
+  }
+}

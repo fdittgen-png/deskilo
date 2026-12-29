@@ -1,0 +1,6 @@
+{
+  "eventTypeBusinessRest": "Entreprise au repos",
+  "refusalBusinessAtRest": "Cette entreprise est au repos. Rien n’est perdu, et rien ne peut être modifié avant qu’elle reprenne. Demandez à l’exploitant du serveur.",
+  "eventBusinessRested": "L’exploitant du serveur a mis cette entreprise au repos : tout peut être lu, rien ne peut être modifié avant qu’elle reprenne.",
+  "eventBusinessWoken": "Cette entreprise reprend : tout peut de nouveau être modifié comme avant."
+}

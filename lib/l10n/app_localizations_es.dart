@@ -19903,6 +19903,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Una empresa que le factura pide confirmar que uno de sus clientes es esta empresa.';
 
   @override
+  String get eventBusinessRested =>
+      'El operador del servidor ha puesto esta empresa en reposo: todo se puede leer y nada se puede cambiar hasta que continúe.';
+
+  @override
+  String get eventBusinessWoken =>
+      'Esta empresa continúa: todo se puede cambiar de nuevo como antes.';
+
+  @override
   String eventCommitmentVarianceLine(
     String actor,
     String amount,
@@ -20464,6 +20472,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get eventTypeBillingPartyLinkRequested =>
       'Solicitud de vínculo de cliente';
+
+  @override
+  String get eventTypeBusinessRest => 'Empresa en reposo';
 
   @override
   String get eventTypeCommitmentVariance => 'Diferencia de alquiler';
@@ -52476,6 +52487,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalBooksClosedPeriodDated =>
       'Esta fecha está dentro de un periodo contable cerrado: no se registró nada. Es posible una fecha del periodo abierto; solo el propietario puede reabrir el periodo.';
+
+  @override
+  String get refusalBusinessAtRest =>
+      'Esta empresa está en reposo. No se ha perdido nada, y no se puede cambiar nada hasta que continúe. Pregunte al operador del servidor.';
 
   @override
   String get refusalBusinessContract =>

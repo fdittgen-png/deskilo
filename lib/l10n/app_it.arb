@@ -10317,6 +10317,8 @@
   },
   "eventBillingPartyLinkEnded": "Risposta data",
   "eventBillingPartyLinkRequested": "Un’azienda che le fattura chiede di confermare che uno dei suoi clienti è questa azienda.",
+  "eventBusinessRested": "Il gestore del server ha messo a riposo questa azienda: tutto si può leggere e nulla si può modificare finché non riprende.",
+  "eventBusinessWoken": "Questa azienda riprende: tutto si può di nuovo modificare come prima.",
   "eventCommitmentVarianceLine": "{actor} accetta una differenza di {amount} su {reference} (scadenza {date}): {reason}",
   "eventCredentialAreaEinvoice": "fatturazione elettronica",
   "eventCredentialAreaPayment": "pagamenti",
@@ -10586,6 +10588,7 @@
   "eventTypeAdjustment": "Rettifica",
   "eventTypeBadgeSecurityAlert": "Protezione dell’accesso con badge",
   "eventTypeBillingPartyLinkRequested": "Richiesta di collegamento cliente",
+  "eventTypeBusinessRest": "Azienda a riposo",
   "eventTypeCommitmentVariance": "Differenza di affitto",
   "eventTypeCredentialChange": "Modifica delle credenziali",
   "eventTypeEinvoiceOutcomeUnknown": "Invio di fattura elettronica interrotto",
@@ -25988,6 +25991,7 @@
   "@refusalBooksClosedPeriodDated": {
     "description": "#4492 Refusal DKB08: a goods movement or a payment is dated inside a closed period of the books."
   },
+  "refusalBusinessAtRest": "Questa azienda è a riposo. Non è andato perso nulla e nulla può essere modificato finché non riprende. Chieda al gestore del server.",
   "refusalBusinessContract": "Questo contratto non può essere salvato: verificate fornitore, titolo, importo, ritmo e date.",
   "refusalBusinessContractLive": "Questo fornitore ha già un contratto di questo importo e ritmo. Non è stato salvato nulla: le sue fatture vengono abbinate al contratto esistente.",
   "refusalCalendarRange": "Il calendario mostra un periodo più breve alla volta. Scegli meno giorni.",

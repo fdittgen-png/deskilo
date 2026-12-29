@@ -10317,6 +10317,8 @@
   },
   "eventBillingPartyLinkEnded": "Beantwortet",
   "eventBillingPartyLinkRequested": "Ein Unternehmen, das Ihnen Rechnungen stellt, bittet um Bestätigung, dass einer seiner Kunden dieses Unternehmen ist.",
+  "eventBusinessRested": "Der Betreiber des Servers hat diesen Betrieb ruhen lassen: Alles kann gelesen, nichts kann geändert werden, bis er weitergeht.",
+  "eventBusinessWoken": "Dieser Betrieb geht weiter: Alles kann wieder wie vorher geändert werden.",
   "eventCommitmentVarianceLine": "{actor} akzeptiert eine Abweichung von {amount} auf {reference} (fällig {date}): {reason}",
   "eventCredentialAreaEinvoice": "E-Rechnung",
   "eventCredentialAreaPayment": "Zahlungen",
@@ -10586,6 +10588,7 @@
   "eventTypeAdjustment": "Korrektur",
   "eventTypeBadgeSecurityAlert": "Schutz der Badge-Anmeldung",
   "eventTypeBillingPartyLinkRequested": "Anfrage zur Kundenverknüpfung",
+  "eventTypeBusinessRest": "Ruhender Betrieb",
   "eventTypeCommitmentVariance": "Mietabweichung",
   "eventTypeCredentialChange": "Änderung der Zugangsdaten",
   "eventTypeEinvoiceOutcomeUnknown": "E-Rechnungsversand unterbrochen",
@@ -25988,6 +25991,7 @@
   "@refusalBooksClosedPeriodDated": {
     "description": "#4492 Refusal DKB08: a goods movement or a payment is dated inside a closed period of the books."
   },
+  "refusalBusinessAtRest": "Dieser Betrieb ruht. Es ist nichts verloren, und nichts kann geändert werden, bis er weitergeht. Fragen Sie den Betreiber des Servers.",
   "refusalBusinessContract": "Dieser Vertrag kann nicht gespeichert werden: prüfen Sie Lieferant, Titel, Betrag, Rhythmus und Daten.",
   "refusalBusinessContractLive": "Dieser Lieferant hat bereits einen Vertrag mit diesem Betrag und Rhythmus. Nichts wurde gespeichert: Seine Rechnungen werden dem bestehenden Vertrag zugeordnet.",
   "refusalCalendarRange": "Der Kalender zeigt einen kürzeren Zeitraum auf einmal. Wählen Sie weniger Tage.",
