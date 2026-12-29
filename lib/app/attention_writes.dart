@@ -51,7 +51,8 @@ const attentionWrites = <String, Set<String>>{
   // an invoice that arrived or was taken over, and the purchase it is in
   'linkedInvoices': {
     'apply_supplier_credit_note_v1', 'decide_purchase_v1', 'deliver_linked_invoice_v1',
-    'einvoice_delivery_file_into_inbox_v1', 'einvoice_inbox', 'ingest_einvoice', 'link_purchase_source_v1',
+    'einvoice_delivery_file_into_inbox_v1', 'einvoice_inbox', 'einvoice_inbox_entry_v1', 'refuse_einvoice_v1',
+    'ingest_einvoice', 'link_purchase_source_v1',
     'link_purchase_to_order_v1', 'match_einvoice', 'project_work_v1', 'purchase_documents', 'purchase_sources',
     'qualify_purchase_tax_v1', 'reject_einvoice', 'resolve_supplier_review', 'save_purchase_draft_v1',
     'session_fee_statement_confirm_v1', 'session_fee_statement_link_invoice_v1', 'set_purchase_category_v1',
@@ -61,7 +62,7 @@ const attentionWrites = <String, Set<String>>{
   'eInvoiceInbox': {
     'apply_supplier_credit_note_v1', 'decide_purchase_v1', 'deliver_linked_invoice_v1', 'einvoice_deliveries',
     'einvoice_delivery_file_into_inbox_v1', 'einvoice_delivery_unreadable_v1', 'einvoice_inbox',
-    'einvoice_upload_store_v1', 'ingest_einvoice', 'link_purchase_source_v1', 'link_purchase_to_order_v1',
+    'einvoice_inbox_entry_v1', 'refuse_einvoice_v1', 'einvoice_upload_store_v1', 'ingest_einvoice', 'link_purchase_source_v1', 'link_purchase_to_order_v1',
     'match_einvoice', 'project_work_v1', 'purchase_documents', 'purchase_sources', 'qualify_purchase_tax_v1',
     'reject_einvoice', 'resolve_supplier_review', 'save_purchase_draft_v1', 'session_fee_statement_confirm_v1',
     'session_fee_statement_link_invoice_v1', 'set_purchase_category_v1', 'submit_purchase_v1',
@@ -121,14 +122,14 @@ const attentionWrites = <String, Set<String>>{
     'billing_party_links', 'decide_billing_party_link_v1', 'decide_party_link_v1', 'link_new_record_by_code_v1',
     'party_links', 'request_billing_party_link_by_code_v1', 'request_party_link_v1',
     'revoke_billing_party_link_v1', 'revoke_party_link_v1', 'set_counterpart_auto_v1', 'set_counterpart_limit_v1', 'confirm_counterpart_limit_v1',
-    'share_party_link_hours_v1',
+    'set_supplier_told_of_refusals_v1', 'share_party_link_hours_v1',
   },
   // a link of a supplier, its switch or its limit
   'supplierLinkLimits': {
     'confirm_counterpart_limit_v1', 'decide_billing_party_link_v1', 'decide_party_link_v1',
     'link_new_record_by_code_v1', 'party_links', 'request_billing_party_link_by_code_v1', 'request_party_link_v1',
     'revoke_billing_party_link_v1', 'revoke_party_link_v1', 'set_counterpart_auto_v1', 'set_counterpart_limit_v1',
-    'share_party_link_hours_v1',
+    'set_supplier_told_of_refusals_v1', 'share_party_link_hours_v1',
   },
   // the same of a customer
   'customerLinkLimits': {
