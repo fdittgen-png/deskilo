@@ -430,6 +430,10 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('till_bill_payments'),
   // The limits for small businesses somebody confirmed to be passed only because the till counts.
   ExportSource.everyColumn('small_business_till_told'),
+  // The date a test business stands on, who chose which one, and which jobs ran for its days.
+  ExportSource.everyColumn('workspace_clocks'),
+  ExportSource.everyColumn('workspace_clock_changes'),
+  ExportSource.everyColumn('workspace_clock_days'),
   // The costs and the income booked from a bank movement without a bill.
   ExportSource.everyColumn('bank_line_entries'),
   // #3307 — the orders to the suppliers.
