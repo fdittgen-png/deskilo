@@ -241,6 +241,8 @@ const Set<WorkspaceFeature> defaultOffFeatures = {
   WorkspaceFeature.customerItemCodes,
   // Orders with linked businesses: asked for.
   WorkspaceFeature.interWorkspaceOrders,
+  // Businesses on other servers: asked for.
+  WorkspaceFeature.businessesOnOtherServers,
 };
 
 /// #2566 — what a key nobody has chosen resolves to: a core feature that
@@ -408,6 +410,7 @@ void main() {
       'deliveryCharges': true,
       'customerItemCodes': true,
       'interWorkspaceOrders': true,
+      'businessesOnOtherServers': true,
     });
 
     expect(enabled.contains(WorkspaceFeature.adminSeatBlocking), isTrue);

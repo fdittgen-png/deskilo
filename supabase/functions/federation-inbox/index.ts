@@ -19,23 +19,11 @@
 import { env as readEnv, KEYS } from "../_shared/config.ts";
 import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { describeError, logLine } from "../_shared/log.ts";
+import { base64, envelopeOf, signedPath } from "../_shared/envelope.ts";
 import { ok } from "../_shared/respond.ts";
 import { guard } from "../_shared/serve.ts";
 
 const FN = "federation-inbox";
-
-/// The envelope this function forwards; every other header stays here.
-export const ENVELOPE_HEADERS = [
-  "x-deskilo-protocol",
-  "x-deskilo-purpose",
-  "x-deskilo-source",
-  "x-deskilo-target",
-  "x-deskilo-event",
-  "x-deskilo-timestamp",
-  "x-deskilo-digest",
-  "x-deskilo-key",
-  "x-deskilo-signature",
-] as const;
 
 /// A status assertion is a few hundred bytes; the database refuses more
 /// than this too, so an oversized body is never read into it.
@@ -84,14 +72,6 @@ function answer(status: number, outcome: string, firstOutcome?: string): Respons
   return ok(body, status);
 }
 
-function base64(bytes: Uint8Array): string {
-  let binary = "";
-  for (let i = 0; i < bytes.length; i += 0x8000) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  }
-  return btoa(binary);
-}
-
 export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Response> {
   if (req.method !== "POST") return answer(405, "method_not_allowed");
   const declared = Number(req.headers.get("content-length") ?? "0");
@@ -100,17 +80,10 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
   if (raw.byteLength === 0 || raw.byteLength > MAX_BODY_BYTES) {
     return answer(raw.byteLength === 0 ? 400 : 413, raw.byteLength === 0 ? "malformed" : "too_large");
   }
-  const envelope: Record<string, string> = {};
-  for (const name of ENVELOPE_HEADERS) {
-    const value = req.headers.get(name);
-    if (value !== null) envelope[name] = value;
-  }
-  // The signed path is the function's own, wherever the gateway mounts it.
-  const path = "/" + new URL(req.url).pathname.split("/").filter((s) => s !== "").pop();
   const { data, error } = await deps.admin().rpc("federation_inbox_accept", {
     p_method: req.method,
-    p_path: path,
-    p_headers: envelope,
+    p_path: signedPath(req),
+    p_headers: envelopeOf(req),
     p_body_b64: base64(raw),
   });
   if (error) {

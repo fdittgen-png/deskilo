@@ -43,6 +43,7 @@ import 'package:deskilo/core/demo/data/demo_sessions.dart';
 import 'package:deskilo/core/demo/data/device_prefs.dart' show InMemoryMainActivityFirstStore;
 import 'package:deskilo/core/demo/data/fake_organisation_repository.dart';
 import 'package:deskilo/core/demo/data/fake_party_links.dart';
+import 'package:deskilo/core/demo/data/fake_remote_links.dart';
 import 'package:deskilo/core/demo/data/fake_workspace_templates.dart';
 import 'package:deskilo/core/demo/data/finance_kpi_repository.dart'
     show DemoRecordedPaymentsRepository;
@@ -413,6 +414,7 @@ List<Override> standardTestOverrides({
   FakeMcpAdminRepository? mcpAdmin,
   FakeMcpOnboardingRepository? mcpOnboarding,
   FakeInstanceRepository? instance,
+  FakeRemoteLinks? remoteLinks,
   FakeLocalSetupRepository? localSetup,
   FakeTemplateSearchRepository? templateSearch,
   FakeTemplateSharing? templateSharing,
@@ -901,6 +903,7 @@ List<Override> standardTestOverrides({
     ...overviewTodayFromFeatures, // #4935
     ...attentionFromFeatures, // what needs you, from the features that own the work
     // #4690 step 3 -- the teachers' and suppliers' business links, none asked
+    remoteLinkRepositoryProvider.overrideWithValue(remoteLinks ?? FakeRemoteLinks(now: () => DateTime.utc(2026, 12), available: false)),
     partyLinkRepositoryProvider.overrideWithValue(
       partyLinks ?? FakePartyLinkRepository(businesses: const {}, useCode: (_, _) => null),
     ),

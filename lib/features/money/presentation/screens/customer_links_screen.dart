@@ -27,6 +27,7 @@ import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/billing_party_link.dart';
 import '../../providers/billing_customer_providers.dart';
+import '../other_server/connect_business.dart';
 import '../widgets/asked_party_links.dart';
 import '../widgets/billing_party_link_texts.dart';
 import '../widgets/business_link_sheet.dart';
@@ -205,6 +206,7 @@ class _CustomerLinksScreenState extends ConsumerState<CustomerLinksScreen> {
           ),
           const Divider(),
           AskedPartyLinks(workspaceId: workspaceId), // #4690 the teachers' and suppliers' links
+          OpenInvitationEntry(workspaceId: workspaceId),
           LinkedRentalsSection(workspaceId: workspaceId),
         ],
       ),

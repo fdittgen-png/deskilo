@@ -107,5 +107,9 @@
   "featureWhenOffAdminInvoicing": "Administrators may no longer issue invoices; the owner still can. What is stored is kept.",
   "@featureWhenOffAdminInvoicing": {
     "description": "what the feature adminInvoicing does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffBusinessesOnOtherServers": "Connections that exist stay as they are and can be paused or ended; only new ones cannot be made.",
+  "@featureWhenOffBusinessesOnOtherServers": {
+    "description": "what the feature businessesOnOtherServers does when it is off, under \"When it is off\" and in the list of features"
   }
 }

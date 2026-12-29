@@ -234,4 +234,5 @@ String featureName(AppLocalizations l10n, WorkspaceFeature feature) => switch (f
       WorkspaceFeature.deliveryCharges => l10n.featureDeliveryChargesTitle,
       WorkspaceFeature.customerItemCodes => l10n.featureCustomerItemCodesTitle,
       WorkspaceFeature.interWorkspaceOrders => l10n.featureInterWorkspaceOrdersTitle,
+      WorkspaceFeature.businessesOnOtherServers => l10n.featureBusinessesOnOtherServersTitle,
 };

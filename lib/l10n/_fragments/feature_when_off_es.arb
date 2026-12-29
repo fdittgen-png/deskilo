@@ -26,5 +26,6 @@
   "featureWhenOffAutoCheckInOut": "Ya no se registra ninguna entrada ni salida por sí sola. Lo registrado se conserva.",
   "featureWhenOffPaymentReminders": "Ya no sale ningún recordatorio por sí solo; puede seguir enviando uno a mano. Lo enviado se conserva.",
   "featureWhenOffCaptureProtection": "Vuelven a ser posibles las capturas de pantalla de una conversación, y nadie recibe aviso.",
-  "featureWhenOffAdminInvoicing": "Los admins ya no pueden emitir facturas; el propietario sigue pudiendo. Lo guardado se conserva."
+  "featureWhenOffAdminInvoicing": "Los admins ya no pueden emitir facturas; el propietario sigue pudiendo. Lo guardado se conserva.",
+  "featureWhenOffBusinessesOnOtherServers": "Las conexiones existentes siguen como están y se pueden pausar o finalizar; solo no se pueden crear nuevas."
 }

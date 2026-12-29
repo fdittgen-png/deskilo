@@ -377,7 +377,7 @@ Usted gestiona la instalación y quiere ver, en un solo lugar, qué falló en la
 2. **Errores** lista los informes de error, primero los más recientes, como en Informes de error.
 3. **Rendimiento** lista los formularios abiertos en el periodo elegido (el último día, la última semana o las dos últimas), primero los más lentos: cuántas veces se abrió cada uno, cuánto tardó normalmente en mostrarse y cuánto tardaron las aperturas lentas.
 4. Toque un formulario para ver en qué se fue su tiempo: los datos que cargó, las llamadas al servidor, las tareas como un PDF y los fotogramas lentos, cada uno con su total, su caso lento y el más largo, y luego las esperas más largas del formulario.
-5. **Empresas** muestra lo lleno que está el servidor: cuántas empresas tiene y cuántas admite, el tamaño de la base de datos, las personas con una cuenta y las tablas más grandes. **Cambiar el límite** fija el número y, con **Admitir nuevas empresas**, cierra o abre el servidor. Le pide su segundo factor.
+5. **Empresas** muestra lo lleno que está el servidor: cuántas empresas tiene y cuántas admite, el tamaño de la base de datos, las personas con una cuenta y las tablas más grandes. **Cambiar el límite** fija el número y, con **Admitir nuevas empresas**, cierra o abre el servidor. Le pide su segundo factor. Debajo, **Otros servidores con los que trabaja este servidor** nombra los servidores cuyas empresas pueden conectarse con las de aquí: **Añadir servidor** y **Quitar servidor** cambian la lista.
 
 **Conviene saber**
 

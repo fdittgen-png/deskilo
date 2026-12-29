@@ -5,6 +5,7 @@
 // are searched and never shown.
 import '../../../l10n/app_localizations.dart';
 import '../domain/workspace_feature.dart';
+import 'server_room_setting_words.dart';
 import 'take_on_setting_words.dart';
 
 /// The everyday words that lead to the setting [key], or null where its name and its hint are all there is.
@@ -22,7 +23,6 @@ String? settingWords(AppLocalizations l10n, String key) => switch (key) {
   'counter.refund_second_person' || 'counter.refund_second_person_limit_minor' => l10n.searchWordsSettingCounterRefundSecondPerson,
   'counter.paid_out_limit_minor' => l10n.searchWordsSettingCounterPaidOutLimitMinor,
   'dunning.first_after_days' => l10n.searchWordsSettingDunningFirstAfterDays,
-  'instance.max_businesses' || 'instance.new_businesses' => l10n.searchWordsSettingInstanceBusinesses,
   'locale.default_currency' => l10n.searchWordsSettingLocaleDefaultCurrency,
   'menu.member_first_activity' => l10n.searchWordsSettingMenuMemberFirstActivity,
   'menu.staff_first_activity' => l10n.searchWordsSettingMenuStaffFirstActivity,
@@ -31,7 +31,7 @@ String? settingWords(AppLocalizations l10n, String key) => switch (key) {
   'purchase.single_approval_below_units' => l10n.searchWordsSettingPurchaseSingleApprovalBelowUnits,
   'quotes.default_validity_days' => l10n.searchWordsSettingQuotesDefaultValidityDays,
   'quotes.max_validity_days' => l10n.searchWordsSettingQuotesMaxValidityDays,
-  _ => _settingWordsFromS(l10n, key),
+  _ => serverRoomSettingWords(l10n, key, _settingWordsFromS),
 };
 
 /// The everyday words of the settings whose keys begin with the letter s, and of the files from another system.
@@ -78,6 +78,7 @@ String? featureWords(AppLocalizations l10n, WorkspaceFeature f) => switch (f) {
   WorkspaceFeature.dataTakeOn => l10n.searchWordsFunctionDataTakeOn,
   WorkspaceFeature.deliveryCharges => l10n.searchWordsFunctionDeliveryCharges,
   WorkspaceFeature.interWorkspaceOrders => l10n.searchWordsFunctionInterWorkspaceOrders,
+  WorkspaceFeature.businessesOnOtherServers => l10n.searchWordsFunctionBusinessesOnOtherServers,
   WorkspaceFeature.documents => l10n.searchWordsFunctionDocuments,
   WorkspaceFeature.dunning => l10n.searchWordsFunctionDunning,
   _ => _featureWordsFromE(l10n, f),

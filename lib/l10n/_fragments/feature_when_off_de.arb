@@ -26,5 +26,6 @@
   "featureWhenOffAutoCheckInOut": "Niemand wird mehr von selbst ein- oder ausgecheckt. Was erfasst ist, bleibt erhalten.",
   "featureWhenOffPaymentReminders": "Keine Mahnung geht mehr von selbst hinaus; von Hand senden Sie weiterhin eine. Was gesendet wurde, bleibt erhalten.",
   "featureWhenOffCaptureProtection": "Bildschirmfotos einer Unterhaltung sind wieder möglich, und niemand erfährt davon.",
-  "featureWhenOffAdminInvoicing": "Admins dürfen keine Rechnungen mehr ausstellen; der Inhaber darf es weiterhin. Was gespeichert ist, bleibt erhalten."
+  "featureWhenOffAdminInvoicing": "Admins dürfen keine Rechnungen mehr ausstellen; der Inhaber darf es weiterhin. Was gespeichert ist, bleibt erhalten.",
+  "featureWhenOffBusinessesOnOtherServers": "Bestehende Verbindungen bleiben, wie sie sind, und lassen sich anhalten oder beenden; nur neue sind nicht möglich."
 }

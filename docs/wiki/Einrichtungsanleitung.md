@@ -390,6 +390,7 @@ Sie möchten wissen, wen Sie wofür ansprechen. Drei Personen können beteiligt 
 - Auf einer gemeinsam genutzten Installation ist der Betreiber meist der der Plattform, nicht Sie.
 - Administratoren handeln im Rahmen der Berechtigungen, die der Inhaber ihnen in der [Rollenmatrix](Benutzerhandbuch#die-rollenmatrix) gegeben hat.
 - Steht in einem Abschnitt **Der Serverbetreiber**, kann die App es von Ihrem Bildschirm aus nicht erledigen.
+- Betreiben Sie einen eigenen Server und möchte sich ein Unternehmen dort mit einem Unternehmen auf einem anderen Server verbinden, braucht Ihr Server zuerst ein Geheimnis und zwei Funktionen: [die Schritte für Betreiber](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#businesses-on-other-servers-the-messages-between-two-servers) (auf Englisch). Danach nennt der Betreiber jedes Servers den anderen in der [Diagnose](Benutzerhandbuch#diagnose) unter **Betriebe**. Was die Unternehmen dann tun, steht unter [Mit einem Unternehmen auf einem anderen Server verbinden](Benutzerhandbuch#mit-einem-unternehmen-auf-einem-anderen-server-verbinden).
 
 **Siehe auch:** [Festlegen, wer was darf](Benutzerhandbuch#die-rollenmatrix) · [Berechtigungen für Deployments](Benutzerhandbuch#wer-ausrollen-und-auf-die-echte-seite-darf)
 
@@ -1105,6 +1106,7 @@ Sie möchten einen Ort, der für die wichtigsten Funktionen sagt, was Mitglieder
 | **USt-Voranmeldungen** | Die periodische Erklärung. | **USt-Verwaltung** | Abrechnungsadministrator:in |
 | **USt-Gruppen**, **USt-Satzversionen**, **USt nach Kunde** | Feinere Umsatzsteuerbehandlung. | **USt-Verwaltung** | Abrechnungsadministrator:in |
 | **Bestellungen mit verbundenen Betrieben** | Ein Angebot oder eine Bestellung geht an einen verbundenen Betrieb, der annimmt und seinen eigenen Beleg hat (Beta). | **Kundenaufträge** beim Verkäufer, **Bei Lieferanten bestellen** beim Käufer, eine Verknüpfung der beiden | Inhaber |
+| **Betriebe auf anderen Servern** | Ein Lieferant oder Kunde wird mit seinem Unternehmen auf einem anderen DesKilo-Server verbunden (Beta). | **Bestellungen mit verbundenen Betrieben**, der andere Server vom Betreiber genannt | Inhaber |
 
 *Dokumente und Informationen, Betrieb, Integrationen*
 

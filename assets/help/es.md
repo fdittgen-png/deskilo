@@ -2528,6 +2528,7 @@ Usted quiere volver a leer lo que aceptó sobre sus datos.
 
 - Muestra la fecha y la versión que aceptó; un cambio del texto le pide su aceptación de nuevo.
 - **Política de privacidad**, justo debajo, abre la política completa en línea.
+- El texto dice también qué recibe otro servidor cuando una empresa se conecta con una de allí: vea [Conectarse con una empresa en otro servidor](help:user.money.customers.other-server).
 
 **Véase también:** [Quién puede ver mis datos](help:user.privacy.visibility)
 
@@ -3788,8 +3789,126 @@ Cuando un cliente, un proveedor o un profesor suyo es una empresa que también u
 - Solicitar requiere el permiso de gestionar clientes facturados para un cliente, compras para un proveedor y servicios para un profesor.
 - Un código mal escrito, usado, caducado o revocado se rechaza con las mismas palabras. Repetir la solicitud tras una respuesta perdida pregunta una sola vez; después de un rechazo, use un código nuevo.
 - Cualquiera de las partes termina el vínculo con **Terminar el vínculo**. Entonces dejan de estar disponibles sus datos, los mensajes desde la ficha y la lista de lo alquilado. Sus fichas y documentos se conservan.
+- Si su empresa también puede conectarse con otros servidores, el botón se llama **Conectar empresa** en lugar de **Gestionar** y pregunta primero dónde está la otra empresa: elija **En este servidor**. Para el otro camino, vea [Conectarse con una empresa en otro servidor](help:user.money.customers.other-server).
 
 **Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Acceso por cuenta de un cliente facturado](help:user.money.customers.access) · [Una factura de una empresa vinculada](help:user.money.purchases.linked) · [Pedidos con empresas vinculadas](help:user.money.orders.linked)
+
+### Conectarse con una empresa en otro servidor
+
+**Público:** Administrador/a · Propietario
+
+Un proveedor o un cliente suyo también usa DesKilo, pero en otro servidor. Usted conecta las dos empresas: cada una confirma quién es la otra y en qué servidor trabaja.
+
+> **Atención** Está en pruebas. Los pedidos todavía no pasan entre las dos: eso llega con la próxima parte. Hasta entonces, envíelos como hoy.
+
+**Pasos**
+
+1. Primero, los operadores de los dos servidores indican cada uno el servidor del otro, vea [Diagnóstico](help:user.advanced.diagnostics). Antes de eso, la aplicación no ofrece ninguna conexión.
+2. Active **Pedidos con empresas vinculadas** y después **Empresas en otros servidores** en [Funciones](app:/features).
+3. Abra el proveedor o el cliente y elija **Conectar empresa** en **Empresa vinculada**.
+4. En **En otro servidor**, elija **Crear una invitación** o **Abrir una invitación**. Una empresa la crea, la otra la abre y acepta; después acepta también la primera.
+
+**Conviene saber**
+
+- **Quién puede hacerlo.** Crear y abrir una invitación requiere el derecho **Registrar facturas de proveedor** para un proveedor y **Gestionar clientes facturados** para un cliente. Solo un administrador de la empresa puede aceptar.
+- **Qué ve la otra empresa.** El nombre, el país y el número fiscal de su empresa, la dirección de su servidor y si es una empresa real o de prueba. Nada más de su empresa.
+- Una empresa real solo se conecta con una empresa real, y una de prueba solo con una de prueba.
+- Para una empresa en su propio servidor, elija **En este servidor** y [trabaje con una empresa vinculada](help:user.money.customers.link).
+
+**Véase también:** [Invitar a una empresa en otro servidor](help:user.money.customers.other-server.invite) · [Abrir una invitación](help:user.money.customers.other-server.open) · [Ver y aceptar](help:user.money.customers.other-server.agree) · [Pausar, renovar o terminar una conexión](help:user.money.customers.other-server.state)
+
+### Invitar a una empresa en otro servidor
+
+**Público:** Administrador/a · Propietario
+
+Usted crea una invitación y la envía a la otra empresa por un medio en el que confía.
+
+**Pasos**
+
+1. Abra el proveedor o el cliente, elija **Conectar empresa**, después **Crear una invitación**, y confirme con **Crear una invitación**.
+2. La página muestra la invitación como texto y como código. Use **Copiar** o **Compartir**, o deje que la otra empresa escanee el código en su pantalla.
+3. Envíela solo a la persona indicada, por un medio en el que confía, por ejemplo al número o a la dirección que ya ha usado antes con ella.
+4. Cuando la otra empresa ha aceptado, el proveedor o el cliente muestra **Espera su conformidad**, y la aplicación se lo recuerda: **Aceptar la conexión con una empresa en otro servidor**. Siga con [Ver y aceptar](help:user.money.customers.other-server.agree).
+
+**Conviene saber**
+
+- La invitación se muestra solo esta vez. Sirve una vez, durante siete días si el operador no ha fijado otro plazo. Si ya no la tiene, elija **Crear otra**: la anterior deja entonces de servir.
+- Quien tenga la invitación puede leer el nombre, el país y el número fiscal de su empresa y la dirección de su servidor, y puede responder en lugar de la empresa indicada. Por eso usted compara los datos antes de aceptar.
+- Si llegó a la persona equivocada, elija **Retirar la invitación**. Desde entonces ya no abre nada.
+
+**Véase también:** [Conectarse con una empresa en otro servidor](help:user.money.customers.other-server)
+
+### Abrir una invitación de otro servidor
+
+**Público:** Administrador/a · Propietario
+
+Otra empresa le ha enviado una invitación. Usted mira quién es y acepta.
+
+**Pasos**
+
+1. Abra el proveedor o el cliente que es, elija **Conectar empresa**, después **Abrir una invitación**. Si aún no tiene una ficha, abra **Espacio**, después **Empresas vinculadas**, y elija allí **Abrir una invitación**.
+2. Pegue el texto en **Invitación**, o use **Escanear código** si su dispositivo tiene una cámara para ello.
+3. Elija **Ver empresa**. Verá los datos bajo **Recibido de** y el nombre del otro servidor.
+4. Si la página pregunta qué proveedor o cliente es, elija uno o cree uno nuevo; el nuevo ya lleva estos datos.
+5. Compare los datos como se describe en [Ver y aceptar](help:user.money.customers.other-server.agree). Después un administrador elige **Aceptar**, y la ficha muestra **Espera a la otra empresa**.
+
+**Conviene saber**
+
+- **Ver empresa** indica al servidor del que viene la invitación solo la dirección y el número técnico de su servidor, y si la suya es una empresa de prueba. El nombre, el país y el número fiscal de su empresa solo salen cuando un admin elige **Aceptar**.
+- Si la otra empresa quiere ser su proveedor, abra la invitación en un proveedor; si quiere ser su cliente, en un cliente. La página lo dice cuando no es el correcto.
+- Una invitación usada, retirada, caducada o incompleta no se puede abrir. Pida una nueva.
+
+**Véase también:** [Conectarse con una empresa en otro servidor](help:user.money.customers.other-server)
+
+### Ver y aceptar
+
+**Público:** Administrador/a · Propietario
+
+Antes de aceptar, usted se asegura de que la empresa que está detrás de la invitación es la que conoce.
+
+**Pasos**
+
+1. Abra el proveedor o el cliente y elija **Ver y aceptar**. Si ha abierto una invitación, los mismos datos están en esa página.
+2. Lea lo que figura bajo **Recibido de**: el nombre, el país, el **Número fiscal**, el servidor y si es una **Empresa real**.
+3. Pregunte a la empresa si todo es correcto, por un contacto que ya conoce, por ejemplo por teléfono. No use un número ni una dirección que llegaron con la invitación.
+4. Si todo es correcto, un administrador elige **Aceptar**. La ficha muestra **Conectada** en cuanto el otro servidor ha respondido.
+
+**Conviene saber**
+
+- **Recibido de** nombra el servidor que envió los datos. Nadie ha comprobado si el nombre y el número fiscal son ciertos: para eso está su llamada.
+- Si la otra empresa dice entretanto otra cosa de sí misma, no se acuerda nada. La página muestra los datos nuevos y nombra lo que es **Distinto ahora**. Compare otra vez.
+- Si algo no está bien, no acepte. Elija **Terminar la conexión** en la ficha y avise a la empresa que conoce.
+
+**Véase también:** [Invitar a una empresa en otro servidor](help:user.money.customers.other-server.invite) · [Pausar, renovar o terminar una conexión](help:user.money.customers.other-server.state)
+
+### Pausar, renovar o terminar una conexión
+
+**Público:** Administrador/a · Propietario
+
+El proveedor o el cliente muestra en qué punto está la conexión con el otro servidor, y usted decide cómo sigue.
+
+| Lo que dice | Qué significa |
+|---|---|
+| **Espera su conformidad** | La otra empresa ha aceptado. Un administrador de su empresa lo mira y acepta. |
+| **Espera a la otra empresa** | Usted ha aceptado; falta la respuesta de la otra parte. |
+| **Conectada** | Las dos han aceptado. |
+| **En pausa por usted**, **En pausa por la otra empresa** | La conexión sigue, pero no se intercambia nada hasta que la parte que la pausó la reanude. |
+| **Terminada** | La conexión se acabó. Una nueva necesita otra invitación. |
+
+**Pasos**
+
+1. Para parar un tiempo, elija **Pausar**. **Reanudar** la pone de nuevo en marcha.
+2. Para tener claves nuevas, elija **Renovar las claves** y envíe la nueva invitación como la primera. La otra empresa la abre y las dos aceptan otra vez. Hasta entonces siguen valiendo las claves anteriores.
+3. Para acabar del todo, elija **Terminar la conexión** y confirme. La otra empresa recibe el aviso. Su proveedor o cliente y todos los documentos se quedan.
+
+**Conviene saber**
+
+- **Cuándo hacen falta claves nuevas.** Un teléfono o un buzón con la invitación estuvo en malas manos, o la otra empresa se mudó a otro servidor. Si sospecha de alguien, elija primero **Pausar**, después **Renovar las claves**, y **Reanudar** cuando las dos hayan aceptado.
+- **Otro servidor.** La página dice entonces **Esta empresa tiene ahora otro servidor.** y muestra la dirección anterior y la nueva. Pregunte a la empresa por la dirección nueva, por un contacto que conoce, antes de aceptar.
+- **Un mensaje no ha llegado.** Si el otro servidor calla mucho tiempo, el mensaje se envía de nuevo solo: pregunte a la empresa si su servidor funciona. Si el otro servidor no aceptó el mensaje, pida a la empresa que lo mire con su operador; unas claves nuevas suelen ayudar.
+- **Pausar** y **Terminar la conexión** también funcionan después de desactivar **Empresas en otros servidores**.
+
+**Véase también:** [Conectarse con una empresa en otro servidor](help:user.money.customers.other-server)
 
 ### Enviar una factura directamente a una empresa vinculada
 
@@ -10443,7 +10562,7 @@ Usted gestiona la instalación y quiere ver, en un solo lugar, qué falló en la
 2. **Errores** lista los informes de error, primero los más recientes, como en Informes de error.
 3. **Rendimiento** lista los formularios abiertos en el periodo elegido (el último día, la última semana o las dos últimas), primero los más lentos: cuántas veces se abrió cada uno, cuánto tardó normalmente en mostrarse y cuánto tardaron las aperturas lentas.
 4. Toque un formulario para ver en qué se fue su tiempo: los datos que cargó, las llamadas al servidor, las tareas como un PDF y los fotogramas lentos, cada uno con su total, su caso lento y el más largo, y luego las esperas más largas del formulario.
-5. **Empresas** muestra lo lleno que está el servidor: cuántas empresas tiene y cuántas admite, el tamaño de la base de datos, las personas con una cuenta y las tablas más grandes. **Cambiar el límite** fija el número y, con **Admitir nuevas empresas**, cierra o abre el servidor. Le pide su segundo factor.
+5. **Empresas** muestra lo lleno que está el servidor: cuántas empresas tiene y cuántas admite, el tamaño de la base de datos, las personas con una cuenta y las tablas más grandes. **Cambiar el límite** fija el número y, con **Admitir nuevas empresas**, cierra o abre el servidor. Le pide su segundo factor. Debajo, **Otros servidores con los que trabaja este servidor** nombra los servidores cuyas empresas pueden conectarse con las de aquí: **Añadir servidor** y **Quitar servidor** cambian la lista.
 
 **Conviene saber**
 
@@ -11202,6 +11321,7 @@ Usted quiere saber a quién acudir para cada cosa. Pueden intervenir tres person
 - En una instalación compartida, el operador suele ser el de la plataforma, no usted.
 - Los administradores actúan dentro de los permisos que les dio el propietario en la [matriz de roles](help:user.roles.matrix).
 - Si una sección dice **El operador del servidor**, la aplicación no puede hacerlo desde su pantalla.
+- Si usted tiene su propio servidor y una empresa de allí quiere conectarse con una empresa en otro servidor, su servidor necesita primero un secreto y dos funciones: [los pasos para operadores](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#businesses-on-other-servers-the-messages-between-two-servers) (en inglés). Después, el operador de cada servidor indica el otro en [Diagnóstico](help:user.advanced.diagnostics), en **Empresas**. Lo que hacen luego las empresas está en [Conectarse con una empresa en otro servidor](help:user.money.customers.other-server).
 
 **Véase también:** [Decida quién puede hacer qué](help:user.roles.matrix) · [Permisos de despliegue](help:user.advanced.deploy-permissions)
 
@@ -11895,6 +12015,7 @@ Usted quiere un lugar que diga, para las funciones principales, qué obtienen lo
 | **Declaraciones de IVA** | La declaración periódica. | **Gestión del IVA** | Administrador/a de facturación |
 | **Grupos de IVA**, **Versiones de los tipos de IVA**, **IVA según el cliente** | Un tratamiento del IVA más fino. | **Gestión del IVA** | Administrador/a de facturación |
 | **Pedidos con empresas vinculadas** | Un presupuesto o un pedido va a una empresa vinculada, que lo acepta y tiene su propio pedido (Beta). | **Pedidos de clientes** en el vendedor, **Pedir a los proveedores** en el comprador, un vínculo entre ambos | Propietario |
+| **Empresas en otros servidores** | Un proveedor o un cliente se conecta con su empresa en otro servidor DesKilo (Beta). | **Pedidos con empresas vinculadas**, el otro servidor indicado por el operador | Propietario |
 
 *Documentos e información, Operaciones, Integraciones*
 

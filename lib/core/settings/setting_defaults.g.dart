@@ -164,6 +164,12 @@ abstract final class SettingDefaults {
   static const int identityStatusAssertionLifetimeSeconds = 900;
   /// `identity.status_reconcile_seconds`
   static const int identityStatusReconcileSeconds = 300;
+  /// `instance.link_invitation_days`
+  static const int instanceLinkInvitationDays = 7;
+  /// `instance.link_tell_after_days`
+  static const int instanceLinkTellAfterDays = 14;
+  /// `instance.linked_servers`
+  static const String instanceLinkedServers = '';
   /// `instance.max_businesses`
   static const int instanceMaxBusinesses = 50;
   /// `instance.new_businesses`
