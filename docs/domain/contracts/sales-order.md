@@ -456,6 +456,7 @@ Goods the customer refused can be sent again on the order they left on, without 
 | A purchase line that ever arrived, also one refused in full, stays the line it is: it is not taken out and does not become another item, description or unit. Its quantity goes down to what was accepted, and the refused goods for which nothing comes | `change_counterpart_v1`, `interworkspace_line_moves` (DKQ19 `received`) |
 | An order is cancelled when all that left is back to be sent again; what is out, or came back for good, still counts. The buyer of a linked order is then asked to cancel its own. Where the buyer's order is complete or closed it could not follow, and the cancellation is refused | `cancel_customer_order_core` (DKQ03, with `buyer_done`) |
 | A closed or cancelled purchase order stays as it is, and so does one whose seller cancelled, until its buyer answers | `interworkspace_replaced_settle` |
+| A return and a receipt of the same goods at the same moment: one waits for the other, and whichever is first, the refused goods are open again. The buyer's order is held by its id before its state is read | `interworkspace_replaced_settle`, `record_purchase_order_receipt_v1` |
 | The return holds the invoice and the order before it asks, as a delivery and closing the rest do | `goods_again_hold` |
 
 pgTAP 1486 and `three_businesses.sql` run these rules; case G of `scripts/linked_order_race.sh` runs a return beside a delivery and beside a receipt, and its correction beside a cancellation.
