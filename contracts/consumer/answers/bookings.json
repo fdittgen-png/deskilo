@@ -244,24 +244,38 @@
             "one booking made weekly": 2
           }
         },
+        "booked[]": "text",
         "series_id": "text",
-        "skipped": "list"
+        "skipped": {
+          "kind": "list",
+          "least": {
+            "one booking made weekly": 2
+          }
+        },
+        "skipped[]": "text"
       }
     },
     "create_series": {
       "cases": [
-        "three weeks"
+        "three weeks of five"
       ],
       "paths": {
         "(answer)": "object",
         "booked": {
           "kind": "list",
           "least": {
-            "three weeks": 2
+            "three weeks of five": 2
           }
         },
+        "booked[]": "text",
         "series_id": "text",
-        "skipped": "list"
+        "skipped": {
+          "kind": "list",
+          "least": {
+            "three weeks of five": 2
+          }
+        },
+        "skipped[]": "text"
       }
     },
     "my_reservations_page_v1": {
@@ -405,7 +419,7 @@
     },
     "preview_series": {
       "cases": [
-        "three weeks",
+        "three weeks of five",
         "all taken"
       ],
       "paths": {
@@ -413,15 +427,18 @@
         "booked": {
           "kind": "list",
           "least": {
-            "three weeks": 2
+            "three weeks of five": 2
           }
         },
+        "booked[]": "text",
         "skipped": {
           "kind": "list",
           "least": {
-            "all taken": 2
+            "all taken": 2,
+            "three weeks of five": 2
           }
-        }
+        },
+        "skipped[]": "text"
       }
     },
     "reservation_request_outcome": {

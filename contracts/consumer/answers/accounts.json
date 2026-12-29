@@ -9,7 +9,13 @@
       "paths": {
         "(answer)": "object",
         "earliest": "object",
-        "promised": "list",
+        "promised": {
+          "kind": "list",
+          "least": {
+            "one receipt corrects the other": 2
+          }
+        },
+        "promised[]": "text",
         "receipts": {
           "kind": "list",
           "least": {
@@ -46,6 +52,7 @@
             "a shop where the till is not offered": 2
           }
         },
+        "left_off[]": "text",
         "workspace_id": "text"
       }
     },
@@ -414,6 +421,7 @@
             "as the owner"
           ]
         },
+        "[].*[]": "text",
         "[].community": "object",
         "[].community.display_name": "text",
         "[].id": "text",
@@ -431,7 +439,8 @@
             "as a member": 1,
             "as the owner": 2
           }
-        }
+        },
+        "[].purposes[]": "text"
       }
     },
     "my_database_capabilities": {

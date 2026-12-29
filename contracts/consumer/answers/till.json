@@ -388,7 +388,8 @@
           "least": {
             "a place chosen for the till": 1
           }
-        }
+        },
+        "places[].path[]": "text"
       }
     },
     "counter_session_close_v1": {
@@ -506,7 +507,10 @@
             "four boards, one sold on"
           ]
         },
+        "[].pending.amount_minor": "text",
+        "[].pending.currency": "text",
         "[].pending.receipt_id": "text",
+        "[].pending.request_id": "text",
         "[].pending.since": "text",
         "[].place_id": {
           "kind": "text",
@@ -544,10 +548,7 @@
         "[].till_name": "text"
       },
       "not_seen": [
-        "[].mine",
-        "[].pending.amount_minor",
-        "[].pending.currency",
-        "[].pending.request_id"
+        "[].mine"
       ]
     }
   }

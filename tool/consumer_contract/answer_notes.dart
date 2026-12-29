@@ -179,6 +179,9 @@ class _Taker {
         final atLeast = list.length > 2 ? 2 : list.length;
         if (atLeast < (least[name] ?? 3)) least[name] = atLeast;
         if (list.length > (_most[path] ?? 0)) _most[path] = list.length;
+        // Who reads a list goes through its elements, also where they are plain
+        // values and have no names to be read by.
+        _kept.add(elementOf(path));
         for (final e in list) {
           walk(name, elementOf(path), e);
         }
@@ -233,10 +236,7 @@ class _Taker {
         for (final MapEntry(key: name, value: n) in (_least[path] ?? const <String, int>{}).entries)
           if (n > 0) name: n,
       },
-      elementsKnown: kind != 'list' || (_most[path] ?? 0) >= 2 || !_reads(elementOf(path)),
+      elementsKnown: kind != 'list' || (_most[path] ?? 0) >= 2,
     );
   }
-
-  /// Whether the app reads anything below the elements at [path].
-  bool _reads(String path) => _kept.any((p) => p == path || p.startsWith('$path.') || p.startsWith('$path['));
 }

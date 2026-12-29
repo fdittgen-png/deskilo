@@ -26887,7 +26887,13 @@
       "paths": {
         "(answer)": "object",
         "earliest": "object",
-        "promised": "list",
+        "promised": {
+          "kind": "list",
+          "least": {
+            "one receipt corrects the other": 2
+          }
+        },
+        "promised[]": "text",
         "receipts": {
           "kind": "list",
           "least": {
@@ -27202,8 +27208,15 @@
             "one booking made weekly": 2
           }
         },
+        "booked[]": "text",
         "series_id": "text",
-        "skipped": "list"
+        "skipped": {
+          "kind": "list",
+          "least": {
+            "one booking made weekly": 2
+          }
+        },
+        "skipped[]": "text"
       }
     },
     "counter_day_close_v1": {
@@ -27593,7 +27606,8 @@
           "least": {
             "a place chosen for the till": 1
           }
-        }
+        },
+        "places[].path[]": "text"
       }
     },
     "counter_session_close_v1": {
@@ -27684,23 +27698,31 @@
             "a shop where the till is not offered": 2
           }
         },
+        "left_off[]": "text",
         "workspace_id": "text"
       }
     },
     "create_series": {
       "cases": [
-        "three weeks"
+        "three weeks of five"
       ],
       "paths": {
         "(answer)": "object",
         "booked": {
           "kind": "list",
           "least": {
-            "three weeks": 2
+            "three weeks of five": 2
           }
         },
+        "booked[]": "text",
         "series_id": "text",
-        "skipped": "list"
+        "skipped": {
+          "kind": "list",
+          "least": {
+            "three weeks of five": 2
+          }
+        },
+        "skipped[]": "text"
       }
     },
     "customer_statement_v1": {
@@ -28276,6 +28298,7 @@
             "as the owner"
           ]
         },
+        "[].*[]": "text",
         "[].community": "object",
         "[].community.display_name": "text",
         "[].id": "text",
@@ -28293,7 +28316,8 @@
             "as a member": 1,
             "as the owner": 2
           }
-        }
+        },
+        "[].purposes[]": "text"
       }
     },
     "member_statement": {
@@ -28605,7 +28629,8 @@
           "least": {
             "two providers": 2
           }
-        }
+        },
+        "*.secret_keys[]": "text"
       }
     },
     "payment_invoice_capacity_v1": {
@@ -28652,7 +28677,7 @@
     },
     "preview_series": {
       "cases": [
-        "three weeks",
+        "three weeks of five",
         "all taken"
       ],
       "paths": {
@@ -28660,20 +28685,24 @@
         "booked": {
           "kind": "list",
           "least": {
-            "three weeks": 2
+            "three weeks of five": 2
           }
         },
+        "booked[]": "text",
         "skipped": {
           "kind": "list",
           "least": {
-            "all taken": 2
+            "all taken": 2,
+            "three weeks of five": 2
           }
-        }
+        },
+        "skipped[]": "text"
       }
     },
     "preview_standalone_invoice_v1": {
       "cases": [
         "a draft without lines",
+        "a business without address and number",
         "two lines"
       ],
       "paths": {
@@ -28681,12 +28710,15 @@
         "missing": {
           "kind": "list",
           "least": {
+            "a business without address and number": 2,
             "a draft without lines": 1
           }
         },
+        "missing[]": "text",
         "preview": {
           "kind": "object",
           "empty": [
+            "a business without address and number",
             "a draft without lines"
           ]
         },
@@ -28835,6 +28867,7 @@
             "two days": 2
           }
         },
+        "reservation_ids[]": "text",
         "units": "number"
       }
     },
@@ -29153,7 +29186,10 @@
             "four boards, one sold on"
           ]
         },
+        "[].pending.amount_minor": "text",
+        "[].pending.currency": "text",
         "[].pending.receipt_id": "text",
+        "[].pending.request_id": "text",
         "[].pending.since": "text",
         "[].place_id": {
           "kind": "text",
@@ -29191,10 +29227,7 @@
         "[].till_name": "text"
       },
       "not_seen": [
-        "[].mine",
-        "[].pending.amount_minor",
-        "[].pending.currency",
-        "[].pending.request_id"
+        "[].mine"
       ]
     },
     "workspace_readiness": {

@@ -70,10 +70,12 @@ List<AnswerFinding> differencesFrom(Map<String, Object?> contract, Map<String, A
     final then = AnswerNotes.fromJson(value);
     final now = notes[function];
     final readers = _readersByPath(answers[function] as Map<String, Object?>? ?? const {});
-    for (final path in then.paths.keys.where(readers.containsKey)) {
-      final difference = _differenceAt(path, then, now);
-      if (difference case (final kind, final words)) {
-        found.add(AnswerFinding(release, function, path, readers[path]!.join(', '), kind, words));
+    for (final path in then.paths.keys) {
+      // The elements of a list of plain values have no name; who reads the list reads them.
+      final reader = readers[path] ?? (path.endsWith('[]') ? readers[parentOf(path)] : null);
+      if (reader == null) continue;
+      if (_differenceAt(path, then, now) case (final kind, final words)) {
+        found.add(AnswerFinding(release, function, path, reader.join(', '), kind, words));
       }
     }
   }

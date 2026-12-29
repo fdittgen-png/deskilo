@@ -249,7 +249,8 @@
           "least": {
             "two providers": 2
           }
-        }
+        },
+        "*.secret_keys[]": "text"
       }
     },
     "payment_invoice_capacity_v1": {
@@ -297,6 +298,7 @@
     "preview_standalone_invoice_v1": {
       "cases": [
         "a draft without lines",
+        "a business without address and number",
         "two lines"
       ],
       "paths": {
@@ -304,12 +306,15 @@
         "missing": {
           "kind": "list",
           "least": {
+            "a business without address and number": 2,
             "a draft without lines": 1
           }
         },
+        "missing[]": "text",
         "preview": {
           "kind": "object",
           "empty": [
+            "a business without address and number",
             "a draft without lines"
           ]
         },

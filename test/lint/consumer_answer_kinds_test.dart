@@ -195,6 +195,26 @@ void main() {
       expect('${found.single}', 'release v1.0.0+7, mail_state, left: was number, is text, read by MailState a.dart');
     });
 
+    test('finds another kind within a list of plain values', () {
+      AnswerNotes missing(Object value) => AnswerNotes.of({
+        'only': {
+          'missing': [value, value],
+        },
+      }, {'missing'});
+      final release = {
+        'source': 'v1.0.0+7',
+        'answers': {
+          'ready': {'Ready a.dart': ['missing']},
+        },
+        'answer_kinds': {'ready': missing('text').toJson()},
+      };
+      expect(differencesFrom(release, {'ready': missing('text')}), isEmpty);
+      expect(
+        '${differencesFrom(release, {'ready': missing(1)}).single}',
+        'release v1.0.0+7, ready, missing[]: was text, is number, read by Ready a.dart',
+      );
+    });
+
     test('passes a name that was only added, and one that nobody reads and that went', () {
       expect(
         _after((none, two) {

@@ -74,3 +74,17 @@ String withBlock(String sql, String block) {
   if (from < 0 || to < from) throw StateError('the two marks of the block are missing');
   return sql.replaceRange(from, to + blockEnds.length + 1, block);
 }
+
+/// Who reads the answer of each function in the newest release, as its
+/// contract says it: "Class path/of/its/file.dart" with the paths.
+Map<String, Map<String, Object?>> answersOfNewestRelease() {
+  // The number behind the + grows with each build; as text it would not sort.
+  int build(File f) => int.parse(RegExp(r'\+(\d+)\.json$').firstMatch(f.path)![1]!);
+  final newest = releaseContracts().reduce((a, b) => build(a) > build(b) ? a : b);
+  final json = jsonDecode(newest.readAsStringSync()) as Map<String, Object?>;
+  return (json['answers']! as Map<String, Object?>).cast<String, Map<String, Object?>>();
+}
+
+/// The database test that asks [function] for its answers.
+String testOfFunction(String function) =>
+    testOfArea(noteAreas().singleWhere((a) => functionsOf(a).containsKey(function)));

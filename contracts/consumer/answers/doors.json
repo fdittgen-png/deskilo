@@ -154,6 +154,7 @@
             "two days": 2
           }
         },
+        "reservation_ids[]": "text",
         "units": "number"
       }
     },
