@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 525,
-            "columns": 8516,
+            "tables": 527,
+            "columns": 8543,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1450
+            "foreignKeys": 1454
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "0f47c1f5f7ed4f0d2189093e57c061bd9852d6ba4235277c377e678b5137c3bd",
+        "checksum": "ceca6fd615658262b07e7db0fa7229eaf4b6bb5273ae022ffd748625f7225ce0",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1505,
+        "schemaMarker": 1510,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -15721,6 +15721,13 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 28
+                },
+                {
+                    "name": "told_at",
+                    "type": "timestamp with time zone",
+                    "comment": "When the members were told by push that the business has moved: once, never again.",
+                    "notNull": false,
+                    "position": 29
                 }
             ],
             "comment": "Old server: where a business goes, agreed by its owner, and whether this server has let go. It belongs to the server and stays when the business is gone.",
@@ -16240,6 +16247,169 @@
         },
         {
             "kind": "table",
+            "name": "business_move_codes",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "departure_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "user_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "code",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                }
+            ],
+            "comment": "Old server: the code with which each person of a business that leaves confirms on the new server. One for a person, whatever rooms they are in. It belongs to the server and is never copied.",
+            "indexes": [
+                {
+                    "name": "business_move_codes_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX business_move_codes_pkey ON public.business_move_codes USING btree (departure_id, user_id)"
+                },
+                {
+                    "name": "business_move_codes_user",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX business_move_codes_user ON public.business_move_codes USING btree (user_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "business_move_codes_code_check",
+                    "type": "check",
+                    "columns": [
+                        "code"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((code ~ '^[0-9a-f]{32}$'::text))"
+                },
+                {
+                    "name": "business_move_codes_departure_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "departure_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (departure_id) REFERENCES business_departures(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "business_departures",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "business_move_codes_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "departure_id",
+                        "user_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (departure_id, user_id)"
+                },
+                {
+                    "name": "business_move_codes_user_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "user_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "users",
+                        "schema": "auth",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "business_move_passes",
             "schema": "public",
             "columns": [
@@ -16362,6 +16532,127 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "PRIMARY KEY (operator)"
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "business_move_tries",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "user_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "tries",
+                    "type": "integer",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "since",
+                    "type": "timestamp with time zone",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                }
+            ],
+            "comment": "New server: how many wrong codes an account gave, and since when that hour runs. A good code does not clear it. It belongs to the server.",
+            "indexes": [
+                {
+                    "name": "business_move_tries_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX business_move_tries_pkey ON public.business_move_tries USING btree (user_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "business_move_tries_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "user_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (user_id)"
+                },
+                {
+                    "name": "business_move_tries_user_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "user_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "users",
+                        "schema": "auth",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
                 },
                 {
                     "name": "system_columns_order",
@@ -59422,6 +59713,13 @@
                     "unique": true,
                     "primary": false,
                     "definition": "CREATE UNIQUE INDEX item_variants_workspace_id_id_key ON public.item_variants USING btree (workspace_id, id)"
+                },
+                {
+                    "name": "item_variants_workspace_item_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX item_variants_workspace_item_id_key ON public.item_variants USING btree (workspace_id, item_id, id)"
                 }
             ],
             "constraints": [
@@ -59555,6 +59853,19 @@
                     },
                     "onDeleteColumns": [
                     ]
+                },
+                {
+                    "name": "item_variants_workspace_item_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "item_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, item_id, id)"
                 },
                 {
                     "name": "system_columns_order",
@@ -72272,16 +72583,64 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 12
+                },
+                {
+                    "name": "code_print",
+                    "type": "text",
+                    "comment": "The SHA-256 of the code the old server made for this person; empty when the copy brought none.",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "used_code",
+                    "type": "text",
+                    "comment": "The code itself, once used: whoever has the copy can check it. Confirmed without it means admitted without this proof.",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "void_print",
+                    "type": "text",
+                    "comment": "What code_print was, once somebody took the member record without this code: it opens nothing any more, on no later server either, and whoever shows the code is told.",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "voided_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 16
                 }
             ],
             "comment": "The sign-ins of the old server that the records of a business name, and who each is here once the person has confirmed it. No signed-in person reads it.",
             "indexes": [
+                {
+                    "name": "moved_people_code",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX moved_people_code ON public.moved_people USING btree (code_print, workspace_id) WHERE (code_print IS NOT NULL)"
+                },
+                {
+                    "name": "moved_people_member",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX moved_people_member ON public.moved_people USING btree (member_id)"
+                },
                 {
                     "name": "moved_people_pkey",
                     "valid": true,
                     "unique": true,
                     "primary": true,
                     "definition": "CREATE UNIQUE INDEX moved_people_pkey ON public.moved_people USING btree (move_id, workspace_id, old_user_id)"
+                },
+                {
+                    "name": "moved_people_void_print",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX moved_people_void_print ON public.moved_people USING btree (void_print) WHERE (void_print IS NOT NULL)"
                 },
                 {
                     "name": "moved_people_workspace",
@@ -72303,6 +72662,17 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((new_user_id IS NULL) = (confirmed_at IS NULL)))"
+                },
+                {
+                    "name": "moved_people_code_print_check",
+                    "type": "check",
+                    "columns": [
+                        "code_print"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((code_print ~ '^[0-9a-f]{64}$'::text))"
                 },
                 {
                     "name": "moved_people_move_id_workspace_id_fkey",
@@ -72341,6 +72711,32 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "PRIMARY KEY (move_id, workspace_id, old_user_id)"
+                },
+                {
+                    "name": "moved_people_used",
+                    "type": "check",
+                    "columns": [
+                        "used_code",
+                        "confirmed_at"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((used_code IS NULL) OR (confirmed_at IS NOT NULL)))"
+                },
+                {
+                    "name": "moved_people_void",
+                    "type": "check",
+                    "columns": [
+                        "void_print",
+                        "voided_at",
+                        "code_print",
+                        "confirmed_at"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((((void_print IS NULL) = (voided_at IS NULL)) AND ((void_print IS NULL) OR ((code_print IS NULL) AND (confirmed_at IS NULL)))))"
                 },
                 {
                     "name": "moved_people_workspace_id_fkey",
@@ -72656,6 +73052,19 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 12
+                },
+                {
+                    "name": "done_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "done_how",
+                    "type": "text",
+                    "comment": "placed: it lies in its table, and record keeps only its key. theirs: the person had such a row here, which stays. refused: a rule or a list does not take it. Empty: it still waits.",
+                    "notNull": false,
+                    "position": 14
                 }
             ],
             "comment": "Rows that cannot be without their person, as they were on the old server: they go to their table when the person confirms. No signed-in person reads it.",
@@ -72683,6 +73092,29 @@
                 }
             ],
             "constraints": [
+                {
+                    "name": "moved_rows_waiting_done",
+                    "type": "check",
+                    "columns": [
+                        "done_at",
+                        "done_how"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((done_at IS NULL) = (done_how IS NULL)))"
+                },
+                {
+                    "name": "moved_rows_waiting_done_how_check",
+                    "type": "check",
+                    "columns": [
+                        "done_how"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((done_how = ANY (ARRAY['placed'::text, 'theirs'::text, 'refused'::text])))"
+                },
                 {
                     "name": "moved_rows_waiting_move_id_workspace_id_fkey",
                     "type": "foreign key",
@@ -86005,6 +86437,14 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 11
+                },
+                {
+                    "name": "shown",
+                    "type": "boolean",
+                    "comment": "Whether strangers see the card: not once the business has moved to another server.",
+                    "default": "true",
+                    "notNull": true,
+                    "position": 12
                 }
             ],
             "indexes": [
@@ -88628,6 +89068,12 @@
                     "default": "0",
                     "notNull": true,
                     "position": 21
+                },
+                {
+                    "name": "variant_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 22
                 }
             ],
             "indexes": [
@@ -88658,6 +89104,13 @@
                     "unique": false,
                     "primary": false,
                     "definition": "CREATE INDEX purchase_order_lines_service ON public.purchase_order_lines USING btree (service_id) WHERE (service_id IS NOT NULL)"
+                },
+                {
+                    "name": "purchase_order_lines_variant",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX purchase_order_lines_variant ON public.purchase_order_lines USING btree (variant_id) WHERE (variant_id IS NOT NULL)"
                 }
             ],
             "constraints": [
@@ -88830,6 +89283,34 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((unit_price_cents >= 0) AND (unit_price_cents <= '100000000000'::bigint)))"
+                },
+                {
+                    "name": "purchase_order_lines_variant_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "service_id",
+                        "variant_id"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, service_id, variant_id) REFERENCES item_variants(workspace_id, item_id, id) ON DELETE SET NULL (variant_id)",
+                    "references": {
+                        "table": "item_variants",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "item_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                        "variant_id"
+                    ]
                 },
                 {
                     "name": "purchase_order_lines_vat_rate_id_fkey",

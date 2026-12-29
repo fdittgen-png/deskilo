@@ -7660,6 +7660,10 @@ Votre établissement est arrivé sur ce serveur depuis un autre. Avec le code de
 
 Si vous deviez encore être admis avant le déménagement, vous continuez d’attendre ici. Après dix codes faux en une heure, vous devez attendre une heure. Une adhésion en pause n’a pas de code : demandez au propriétaire.
 
+**Si l’établissement vous a donné lui-même un code,** saisissez-le au même endroit. Il est valable sept jours. Vous êtes alors de nouveau membre, mais vos étoiles, vos favoris et le reste de ce qui est personnel attendent : saisissez ici aussi votre code de l’ancien serveur, et ils arrivent à leur tour.
+
+Si une page dit que l’établissement a mis fin à cette adhésion et que vous pensez que c’est une erreur, adressez-vous à l’établissement.
+
 <!-- anchor: user.workspace.settings.public-page -->
 ### Page publique de l'espace
 
