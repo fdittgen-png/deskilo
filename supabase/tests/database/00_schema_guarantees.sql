@@ -60,16 +60,12 @@ select is_empty(
 -- operation marked anonymous and a read. The list below is the catalogue's
 -- (test/lint/definer_caller_guard_test.dart keeps them equal); each such
 -- function writes nothing but its own counter table.
--- One more, and no read of the catalogue: public_card_shown, the condition of the policy on the public cards. Whoever reads that table
--- has to be able to call it. It says yes or no, and no more than the table shows: a business without a card and one that has moved
--- away both answer no.
 select is_empty(
   $$ select p.proname
        from pg_proc p join pg_namespace n on n.oid = p.pronamespace
       where n.nspname = 'public' and p.prosecdef
         and has_function_privilege('anon', p.oid, 'EXECUTE')
-        and p.proname <> all (array['public_availability_read', 'public_network_descriptor', 'public_workspace_listing'])
-        and p.proname <> 'public_card_shown' $$,
+        and p.proname <> all (array['public_availability_read', 'public_network_descriptor', 'public_workspace_listing']) $$,
   'no SECURITY DEFINER function in public is executable by anon, other than the published anonymous reads'
 );
 

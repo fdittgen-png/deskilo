@@ -61,4 +61,4 @@ $fn$;
 revoke execute on function public.business_move_unfinished(uuid[]) from public, anon, authenticated, service_role;
 comment on function public.business_move_unfinished(uuid[]) is 'Tool, old server: what a business still has open with others of this server.';
 
-select public.set_deskilo_schema_version(1507);
+select public.set_deskilo_schema_version(1508);

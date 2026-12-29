@@ -5860,6 +5860,7 @@ routine public.booking_prices(p_workspace_id uuid, p_from timestamp with time zo
 routine public.branding_clean(p_incoming jsonb, p_strict boolean) -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:d4ef2aaa9fd9
 routine public.building_vat_category(p_treatment text, p_seller_regime text, p_seller_country text, p_place_country text, p_place_known boolean, p_place_reviewed boolean, p_buyer_capacity text) -> text | function | invoker | stable | exec:service_role | body:287f556d3770
 routine public.business_at_rest(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:755addfb0e46
+routine public.business_card_follows_the_move() -> trigger | function | definer | volatile | exec:service_role | body:13d9a1975eb7
 routine public.business_card_of(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:d83818e7b557
 routine public.business_card_v1(p_link_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:60575158ff7a
 routine public.business_clock_tolerance() -> integer | function | invoker | immutable | exec:service_role | body:09d1c6cf99b2
@@ -7920,7 +7921,7 @@ routine public.provider_settlement_postings(p_workspace_id uuid, p_issuer_site_i
 routine public.provision_database_admin(p_target uuid, p_can_provision boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ac8050f2c40a
 routine public.public_availability_free_places(p_workspace uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_resource text, p_party_size integer) -> integer | function | definer | stable | exec:service_role | body:0be30a8b492b
 routine public.public_availability_read(p_workspace uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_resource text, p_party_size integer) -> jsonb | function | definer | volatile | exec:anon,authenticated,service_role | body:e6e19f085134
-routine public.public_card_shown(p_workspace_id uuid) -> boolean | function | definer | stable | exec:anon,authenticated,service_role | body:e6fe4466773d
+routine public.public_card_shown(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:e6fe4466773d
 routine public.public_holidays(p_country text, p_year integer) -> TABLE(day date, key text) | function | invoker | immutable | exec:authenticated,service_role | body:1c6cfdb4de71
 routine public.public_identity_authority() -> jsonb | function | invoker | stable | exec:anon,authenticated,service_role | body:4e3256312a3b
 routine public.public_network_descriptor() -> jsonb | function | invoker | stable | exec:anon,authenticated,service_role | body:afff4ac7277e
@@ -9928,6 +9929,7 @@ trigger business_outbox.zy_rest_truncate CREATE TRIGGER zy_rest_truncate BEFORE 
 trigger business_outbox.zy_rest_update CREATE TRIGGER zy_rest_update BEFORE UPDATE ON public.business_outbox FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND ((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (new.workspace_id)::text) OR (old.workspace_id IS DISTINCT FROM new.workspace_id)))) EXECUTE FUNCTION business_rest_guard()
 trigger business_outbox.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.business_outbox FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger business_places.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.business_places FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger businesses_at_rest.business_card_follows_the_move CREATE TRIGGER business_card_follows_the_move AFTER INSERT OR DELETE OR UPDATE OF reason ON public.businesses_at_rest FOR EACH ROW EXECUTE FUNCTION business_card_follows_the_move()
 trigger businesses_at_rest.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.businesses_at_rest FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger capability_states.zy_rest_delete CREATE TRIGGER zy_rest_delete BEFORE DELETE ON public.capability_states FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND (current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (old.workspace_id)::text))) EXECUTE FUNCTION business_rest_guard()
 trigger capability_states.zy_rest_insert CREATE TRIGGER zy_rest_insert BEFORE INSERT ON public.capability_states FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND (current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (new.workspace_id)::text))) EXECUTE FUNCTION business_rest_guard()

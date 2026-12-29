@@ -60,18 +60,41 @@ comment on function public.business_moved_v1(uuid) is
   'For members: whether this server has let their business go, and on which server it is since when.';
 
 -- ── 2. what strangers no longer read ────────────────────────────────────────────────────────────────────────────────
--- The one gate for whoever reads a card: the table is read directly too, without a sign-in, so its policy asks. Everybody may call it, so
--- it says no more than the table shows: no for a business that has no card, that moved, or that nobody has.
+-- The table of the cards is read directly too, without a sign-in, so its policy asks the card itself: a function open to everybody would
+-- be one more door. The mark follows the rest: it goes with the release and comes back when the business is handed back.
+alter table public.public_workspace_cards add column shown boolean not null default true;
+revoke select (shown) on public.public_workspace_cards from public, anon, authenticated;
+comment on column public.public_workspace_cards.shown is 'Whether strangers see the card: not once the business has moved to another server.';
+alter policy published_cards on public.public_workspace_cards using (shown);
+
+create function public.business_card_follows_the_move()
+returns trigger language plpgsql security definer set search_path = public as $fn$
+declare
+  v_business uuid := case when tg_op = 'DELETE' then old.workspace_id else new.workspace_id end;
+  v_lets text := coalesce(current_setting('deskilo.rest_lets', true), '');
+begin
+  -- the business rests, and its card is a copy this server keeps for strangers: the guard lets this one change pass
+  perform set_config('deskilo.rest_lets', v_business::text, true);
+  update public.public_workspace_cards c set shown = not public.business_moved_away(v_business)
+   where c.workspace_id = v_business and c.shown = public.business_moved_away(v_business);
+  perform set_config('deskilo.rest_lets', v_lets, true);
+  return null;
+end
+$fn$;
+revoke execute on function public.business_card_follows_the_move() from public, anon, authenticated;
+comment on function public.business_card_follows_the_move() is 'Hides the public card of a business that has moved, and shows it again after a hand-back.';
+create trigger business_card_follows_the_move after insert or update of reason or delete on public.businesses_at_rest
+  for each row execute function public.business_card_follows_the_move();
+
+-- The same gate for the functions that read a card.
 create function public.public_card_shown(p_workspace_id uuid)
 returns boolean language sql stable security definer set search_path = public as $fn$
   select exists (select 1 from public.public_workspace_cards c where c.workspace_id = p_workspace_id)
      and not public.business_moved_away(p_workspace_id)
 $fn$;
-revoke execute on function public.public_card_shown(uuid) from public;
-grant execute on function public.public_card_shown(uuid) to anon, authenticated;
+revoke execute on function public.public_card_shown(uuid) from public, anon, authenticated;
 comment on function public.public_card_shown(uuid) is
-  'Whether strangers see a public card of this business here: the gate of every read of a card.';
-alter policy published_cards on public.public_workspace_cards using (public.public_card_shown(workspace_id));
+  'Whether strangers see a public card of this business here: asked by every function that reads a card.';
 
 select pg_temp.patch('public.public_workspace_listing()', array[
   [$a$   where not public.mcp_is_delegated()$a$,
@@ -144,4 +167,4 @@ select pg_temp.patch('public.business_move_let_go(text, jsonb)', array[
   $a$  perform public.business_moved_push(v.id);
   perform public.business_move_note('let_go',$a$]]);
 
-select public.set_deskilo_schema_version(1506);
+select public.set_deskilo_schema_version(1507);
