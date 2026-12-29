@@ -4,6 +4,7 @@ import '../../../features/workspace/domain/instance_responsibles.dart';
 import '../../../features/workspace/domain/instance_trace_report.dart';
 import '../../../features/workspace/domain/instance_trace_timings.dart';
 import '../../settings/setting_defaults.g.dart';
+import 'demo_installation_jobs.dart';
 
 /// #1829 — in-memory instance owner and delegates for tests and Demo
 /// (where nobody is named: the visitor is not a Deskilo account).
@@ -84,6 +85,12 @@ class FakeInstanceRepository implements InstanceRepository {
 
   @override
   Future<InstanceCapacity?> capacity() async => room;
+
+  /// What the jobs of the Demo's server did; null stands for a server that does not say it yet.
+  InstallationJobs? jobsNow = demoInstallationJobs(DateTime.now());
+
+  @override
+  Future<InstallationJobs?> jobs() async => jobsNow;
 
   /// The other servers this one names; null stands for a server that has no such list yet.
   LinkedServers? linked = const LinkedServers(
