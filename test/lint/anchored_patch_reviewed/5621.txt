@@ -1,8 +1,8 @@
-# 1494 restates each of these from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema), which
+# 1493 restates each of these from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema), which
 # carries every patch made at an anchor since. The text was made from the snapshot by replacing named places, each found once. The
 # only change is that each record runs in a savepoint of its own and what fails is kept. pgTAP 117, 120 and 394 run the reminders, 679,
 # 945, 959 and 974 the offers, 759, 760, 899, 946, 947 and 958 the notices, 273, 283, 285 and 509 the facts, 1496 to 1498 all four.
-membership_fact_drain@1494
-session_notices_dispatch@1494
-session_offers_tick@1494
-sweep_payment_reminders@1494
+membership_fact_drain@1493
+session_notices_dispatch@1493
+session_offers_tick@1493
+sweep_payment_reminders@1493
