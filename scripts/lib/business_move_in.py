@@ -17,10 +17,10 @@ import json
 import time
 import uuid
 
-from lib.business_copy import CannotLook, Refused, fingerprint, lists, literal, plain, quoted
+from lib.business_copy import CannotLook, Refused, as_data, field, fingerprint, lists, literal, plain, quoted, value
 from lib.business_move_look import KEYS, ROOM, Copy, asked, room
-from lib.business_move_proof import answered, ids, read_back, without_target
-from lib.business_move_rows import NULL, Rows, field
+from lib.business_move_proof import answered, ids, read_back, tied, without_target
+from lib.business_move_rows import NULL, Rows
 
 WRITE = """begin transaction isolation level read committed read write;
 set local standard_conforming_strings = on;
@@ -52,8 +52,8 @@ def codes(talk, copy, done):
     for business, code in known.items():
         if done:
             new[business] = talk.ask(f'select invite_code from public.workspaces where id = {literal(business)};')[0]
-        elif code and talk.ask(f'select 1 from public.workspaces where invite_code = {literal(code)} union all '
-                               f'select 1 from public.retired_invite_codes where code = {literal(code)};'):
+        elif code and talk.ask(f"select 1 from public.workspaces where invite_code = {as_data(code)} #>> '{{}}' union all "
+                               f"select 1 from public.retired_invite_codes where code = {as_data(code)} #>> '{{}}';"):
             new[business] = talk.ask('select public.gen_invite_code();')[0]
     return new
 
@@ -71,19 +71,19 @@ def switch_triggers_off(talk):
 
 def note_the_move(talk, rows, print_of_copy):
     """Writes what the server keeps of the move: where from, each record, the people and the rows that wait for them. Triggers run again."""
-    line = lambda *fields: '\t'.join(fields) + '\n'
+    line = lambda *values: '\t'.join(map(field, values)) + '\n'
     talk.ask('set local session_replication_role = origin;')
-    counts = field(json.dumps(rows.counts, sort_keys=True))
+    counts = json.dumps(rows.counts, sort_keys=True)
     talk.load('business_moves', ['id', 'workspace_id', 'from_server', 'from_network_id', 'copy_fingerprint', 'row_counts'],
-              [line(rows.move, r, rows.copy.manifest['server'], field(rows.network[r]), print_of_copy, counts) for r in rows.rooms])
-    talk.load('record_origins', ['move_id', 'workspace_id', 'table_name', 'record_id'], (line(rows.move, *o) for o in rows.origins))
-    known = lambda old: (rows.owner, 'now') if old == rows.old_owner else (NULL, NULL)
+              [line(rows.move, r, rows.copy.manifest['server'], rows.network[r], print_of_copy, counts) for r in rows.rooms])
+    talk.load('record_origins', ['move_id', 'workspace_id', 'table_name', 'record_id'], (line(rows.move, room, table, value(record)) for room, table, record in rows.origins))
+    known = lambda old: (rows.owner, 'now') if old == rows.old_owner else (None, None)
     talk.load('moved_people', ['move_id', 'workspace_id', 'old_user_id', 'member_id', 'new_user_id', 'confirmed_at'],
-              (line(rows.move, room, old, member, *known(old)) for room, old, member in rows.people()))
+              (line(rows.move, room, value(old), value(member), *known(old)) for room, old, member in rows.people()))
     talk.load('moved_people_places', ['move_id', 'workspace_id', 'table_name', 'record', 'column_name', 'old_user_id'],
-              (line(rows.move, room, table, field(json.dumps(record)), column, old) for room, table, record, column, old in rows.places))
+              (line(rows.move, room, table, json.dumps(record), column, value(old)) for room, table, record, column, old in rows.places))
     talk.load('moved_rows_waiting', ['move_id', 'workspace_id', 'table_name', 'old_user_id', 'record'],
-              (line(rows.move, room, table, old, field(json.dumps(record))) for room, table, old, record in rows.waiting))
+              (line(rows.move, room, table, value(old), json.dumps(record)) for room, table, old, record in rows.waiting))
 
 
 def lay_to_rest(talk, rows):
@@ -126,8 +126,9 @@ def lift(talk, rows):
 
 def faults_of(talk, rows, keys):
     """Every question before the commit. A row that differs is named first: the others only follow from it."""
-    others = set(talk.ask(f'select id from public.workspaces where id <> all({ids(rows.rooms)});'))
-    return read_back(talk, rows, others) or without_target(talk, rows, keys) + answered(talk, rows)
+    made = sorted({new for t in ('members', 'suppliers') for new in persons(rows, t)})
+    return (tied(talk, rows.copy.rule, ids(rows.rooms)) or read_back(talk, rows)
+            or without_target(talk, rows, keys, made) + answered(talk, rows))
 
 
 def refuse_faults(faults, end):
@@ -160,7 +161,7 @@ def bring(db, path, owner):
             refuse_faults(faults_of(talk, rows, keys), f'the move {done} is finished, but the business is no longer as it came: nothing was written')
             print(f'already here: move {done}, every row as in the copy; nothing was written')
             return 0
-        if rows.pair and int(talk.ask(f'select count(*) from public.workspaces where pair_id = {literal(rows.pair)};')[0]):
+        if rows.pair and int(talk.ask(f"select count(*) from public.workspaces where pair_id::text = {as_data(rows.pair)} #>> '{{}}';")[0]):
             raise Refused('another business of this server has the same pair of rooms: nothing was written')
         switch_triggers_off(talk)
         for table in rows.tables():

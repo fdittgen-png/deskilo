@@ -12,28 +12,14 @@ import json
 import re
 import uuid
 
-from lib.business_copy import CannotLook, Refused, in_a_copy, literal
-from lib.business_move_look import UNESCAPES
+from lib.business_copy import LINE, NULL, CannotLook, Refused, field, in_a_copy, value
 
-NULL = '\\N'
-FIELD = r'(?:(?:[^\\\x00\r\n\t]|\\[\\bfnrtv])*|\\N)'
-LINE = re.compile(rf'{FIELD}(?:\t{FIELD})*\n')
 UUID = re.compile(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}')
 STAMPS = ('created_by_user', 'modified_by_user')
 # The tables this move writes itself; the lines of earlier moves travel like any other.
 OF_THE_MOVE = ('business_moves', 'record_origins', 'moved_people', 'moved_people_places', 'moved_rows_waiting')
 # The parts of an address a member without a sign-in has.
 IDENTITY = ('courtesy', 'first_name', 'last_name', 'company', 'street', 'postal_code', 'city', 'country_code', 'subdivision')
-
-
-def value(field):
-    """A field of a copy as text, or None."""
-    return None if field == NULL else re.sub(r'\\(.)', lambda m: UNESCAPES.get(m[1], m[1]), field)
-
-
-def field(text):
-    """The other way round: [text] as a field of a copy."""
-    return NULL if text is None else in_a_copy(text)
 
 
 def printed(line):
@@ -110,13 +96,14 @@ class Rows:
 
     def _identities(self, names):
         """The addresses of members who come without a sign-in and have none of their own yet, as rows of managed_identities."""
-        made = in_a_copy(self.copy.manifest['made_at'])
+        made = in_a_copy(self.copy.manifest['made_at'].replace('T', ' ').replace('Z', '+00'))
         for member in sorted(set(self.named) & set(self.members) - self.identified):
             if not self._without_sign_in(member):
                 continue
             p = self.named[member]
             p['street'] = p['street'] or ', '.join(p['address'].split('\n'))
-            identity = {k: p[k].strip()[:254] for k in IDENTITY if p[k].strip()}
+            # The order in which the database writes the parts, so that the row is read back as it was written.
+            identity = {k: p[k].strip()[:254] for k in sorted(IDENTITY, key=lambda k: (len(k), k)) if p[k].strip()}
             row = {**self.members[member], 'member_id': member, 'identity': in_a_copy(json.dumps(identity, ensure_ascii=False)),
                    'created_datetime': made, 'modified_datetime': made, 'created_by_user': NULL, 'modified_by_user': NULL}
             yield [row.get(n, NULL) for n in names]
@@ -134,8 +121,8 @@ class Rows:
             return self._name(record['id'], held)
         if how == 'taken':
             return field(self.codes.get(record['id'])) if self.codes.get(record['id']) else held
-        if f'{table}.{name}' == 'workspaces.network_id':
-            return f"{self.server}:{record['id']}"
+        if how == 'anew' and name.endswith('network_id'):
+            return f"{self.server}:{record['id'] if table == 'workspaces' else record['workspace_id']}"
         if f'{table}.{name}' == 'remote_business_links.state':
             return held if held == 'ended' else 'waiting_us'
         if f'{table}.{name}' == 'accounting_connections.status':
@@ -163,13 +150,15 @@ class Rows:
         """The lines for [table] as they are written. On the way it notes who and what is met, and what to read back."""
         names = self.copy.manifest['tables'][table]['columns']
         kept, prints = self.written_columns(table), Counter()
-        people = [n for n in names if self.changes.get(f'{table}.{n}') == 'person']
+        people = [n for n in names if self.changes.get(f'{table}.{n}') in ('person', 'owner')]
+        noted = [n for n in names if f'{table}.{n}' in self.copy.rule.keeps_person and table not in OF_THE_MOVE]
         keyed = [n for n in names if n in ('id', 'member_id') or n.endswith('_id') and self.columns[table][n][1]]
         rows = 0
         for record in self.records(table):
             rows += 1
             room = self._room(table, record)
             self.old_users.update(record[n] for n in (*people, *STAMPS) if record.get(n, NULL) != NULL)
+            self.old_users.update(found for n in noted for found in UUID.findall(record[n]))
             waits, person = self._waits(table, record, names)
             if waits:
                 self.waiting.append((room, table, person, {n: value(record[n]) for n in names}))

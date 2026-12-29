@@ -63,6 +63,7 @@ class Lists:
         self.flagged = self.block('flagged')
         self.changes = {name.strip(): how for how, names, _ in self._lines('changes') for name in names.split(',')}
         self.keeps_person = {name.strip() for names, _ in self._lines('keeps') for name in names.split(',')}
+        self.parents = {name: decision for name, decision in self._decisions('parents').items()}
         self.lifted = [name for name, decision in self._decisions('counters').items() if decision == 'lifted']
 
     def block(self, tag):
@@ -116,12 +117,27 @@ def literal(text):
 
 
 
+UNESCAPES = {'b': '\b', 'f': '\f', 'n': '\n', 'r': '\r', 't': '\t', 'v': '\v'}
+NULL = '\\N'
+# One field, and one whole line, exactly as COPY writes them: no line end inside, and never the line that ends the data.
+FIELD = r'(?:(?:[^\\\x00\r\n\t]|\\[\\bfnrtv])*|\\N)'
+LINE = re.compile(rf'{FIELD}(?:\t{FIELD})*\n')
 ESCAPES = {'\\': '\\\\', '\b': '\\b', '\f': '\\f', '\n': '\\n', '\r': '\\r', '\t': '\\t', '\v': '\\v'}
 
 
 def in_a_copy(text):
     """[text] as COPY writes it."""
     return re.sub(r'[\\\b\f\n\r\t\v]', lambda m: ESCAPES[m[0]], text)
+
+
+def value(field):
+    """A field of a copy as text, or None."""
+    return None if field == NULL else re.sub(r'\\(.)', lambda m: UNESCAPES.get(m[1], m[1]), field)
+
+
+def field(text):
+    """The other way round: [text], or None, as a field of a copy."""
+    return NULL if text is None else in_a_copy(str(text))
 
 
 def as_data(value):
@@ -223,6 +239,9 @@ class Database:
                 raise CannotLook(f'psql did not start: {type(e).__name__}') from None
             try:
                 yield Talk(child, lambda: self._ended(child, said))
+                child.stdin.close()
+                with contextlib.suppress(subprocess.TimeoutExpired):
+                    child.wait(timeout=10)
             finally:
                 child.kill()
                 child.wait()
@@ -300,11 +319,20 @@ class Talk:
         return [line.decode().rstrip('\n') for line in self.lines(sql)]
 
     def load(self, table, columns, rows):
-        """Writes [rows], lines as COPY writes them. The caller has looked at each: a line that ends the data would let the next be read
-        as a command."""
-        names = ', '.join(map(quoted, columns))
-        for _ in self.lines(*[f'copy public.{quoted(table)} ({names}) from stdin;\n'], *rows, '\\.\n'):
-            pass
+        """Writes [rows] into [table]. Whoever calls it: each row is looked at here, all of them before the first is sent. One that is not
+        exactly one line with a field for each column ends the run, because psql would read what follows it as a command."""
+        looked = []
+        for row in rows:
+            if not LINE.fullmatch(row) or row.count('\t') != len(columns) - 1:
+                raise CannotLook(f'a row for {table} is not one whole line: nothing was written')
+            looked.append(row)
+        try:
+            for _ in self.lines(f"copy public.{quoted(table)} ({', '.join(map(quoted, columns))}) from stdin;\n", *looked, '\\.\n'):
+                pass
+        except CannotLook as e:
+            failed = CannotLook(f'{table}: {e}')
+            failed.state = e.state
+            raise failed from None
 
 
 class Interrupted(BaseException):

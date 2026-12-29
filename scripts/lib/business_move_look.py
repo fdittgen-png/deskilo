@@ -11,9 +11,9 @@ import os
 from pathlib import Path
 import re
 import stat
-import uuid
 
-from lib.business_copy import COLUMNS, CannotLook, as_data, fingerprint, lists, literal, parts_of, plain, quoted
+from lib.business_manifest import whole
+from lib.business_copy import COLUMNS, CannotLook, as_data, fingerprint, lists, literal, parts_of, plain, quoted, value
 
 # So many rows go into one question, and so many bytes are a manifest: today's has less than one million.
 ROWS, MANIFEST = 5000, 16_000_000
@@ -22,7 +22,6 @@ MADE_ANEW = {'workspaces (invite_code)': 'the code to join is taken there: the b
              'workspaces (network_id)': None, 'guest_participation_audit (id)': None}
 # Parents that are no fixed list of the server: people and groups are made again or left before.
 NOT_A_LIST = {'auth.users', 'directory_people', 'organisations'}
-UNESCAPES = {'b': '\b', 'f': '\f', 'n': '\n', 'r': '\r', 't': '\t', 'v': '\v'}
 # The unique indexes that are not kept per business: table, its columns, the expressions, the condition, whether empty equals empty.
 INDEXES = """select jsonb_build_array(c.relname,
     (select jsonb_agg(a.attname) from pg_catalog.pg_attribute a where a.attrelid = c.oid and a.attnum > 0 and (a.attnum = any(i.indkey) or exists (
@@ -57,11 +56,6 @@ def regular(path):
     return info.st_size
 
 
-def number(value):
-    """Whether [value] is a count."""
-    return type(value) is int and 0 <= value < 2 ** 63
-
-
 class Copy:
     """A folder that out has finished. Everything the manifest says is compared before any of it is used."""
 
@@ -83,16 +77,14 @@ class Copy:
             raise CannotLook('the manifest is longer than any this script writes')
         try:
             m = json.loads(file.read_text(encoding='utf-8'))
-            if m['format'] != 2:
+            if type(m) is dict and m.get('format') != 2:
                 raise CannotLook('the copy was made by another version of this script')
-            counts = [m['schema'], *m['sequences'].values(), *m['files_not_here'].values(), *m['left_behind'].values(), *(t['rows'] for t in m['tables'].values())]
-            whole = all(map(number, counts)) and all(str(uuid.UUID(b)) == b for b in m['businesses']) and m['businesses']
-            whole = whole and (m['owner'] is None or str(uuid.UUID(m['owner'])) == m['owner']) and set(m['answers']) == {'signatures', 'books', 'computed'}
-            same = fingerprint(m['columns']) == m['fingerprint']
+            good = whole(m)
+            same = good and fingerprint(m['columns']) == m['fingerprint']
         except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError):
-            raise CannotLook('the manifest is not one this script writes: make a new copy') from None
-        if not whole:
-            raise CannotLook('the manifest has a value that cannot be: make a new copy')
+            good = False
+        if not good:
+            raise CannotLook('the manifest is not one this script writes: make a new copy')
         if not same:
             raise CannotLook('the fingerprint in the manifest is not that of its columns: make a new copy')
         return m
@@ -151,7 +143,7 @@ class Copy:
                 if row in seen or all(f == '\\N' for f in row):
                     continue
                 seen.add(row)
-                chunk.append([None if f == '\\N' else re.sub(r'\\(.)', lambda m: UNESCAPES.get(m[1], m[1]), f) for f in row])
+                chunk.append([value(f) for f in row])
                 if len(chunk) == ROWS:
                     yield chunk
                     chunk = []
