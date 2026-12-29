@@ -99,7 +99,7 @@ ends() {
   local code=0
   if [ "$2" = first ]; then wait "$first" || code=$?; first=''; else wait "$second" || code=$?; second=''; fi
   [ "$code" = "$3" ] || fail "$1: exit $code instead of $3"
-  grep -q "${4:-}" "$DIR/$2.log" || fail "$1: without the words '$4'"
+  [ -z "${4:-}" ] || grep -q "$4" "$DIR/$2.log" || fail "$1: without the words '$4'"
   echo "$1: as expected"
 }
 # is LABEL QUERY WANTED
