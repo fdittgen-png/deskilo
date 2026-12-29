@@ -98166,7 +98166,7 @@
   },
   "tillBillLine": "Paid from the drawer on {day}, {amount}, not yet recorded for this bill",
   "@tillBillLine": {
-    "description": "One bill that waits: the day and the amount that left the drawer.",
+    "description": "One bill that waits: the day and the amount that left the drawer. The amounts arrive formatted, with their currency.",
     "placeholders": {
       "day": {
         "type": "String"
@@ -98178,7 +98178,7 @@
   },
   "tillBillLink": "This is the payment recorded on {day}, {amount}",
   "@tillBillLink": {
-    "description": "Button: says that the money of the drawer is a payment recorded by hand before.",
+    "description": "Button: says that the money of the drawer is a payment recorded by hand before. The amounts arrive formatted, with their currency.",
     "placeholders": {
       "day": {
         "type": "String"
@@ -98230,7 +98230,7 @@
   },
   "tillBillRecorded": "{amount} recorded as paid for the bill.",
   "@tillBillRecorded": {
-    "description": "Notice after the payment of a bill from the drawer was recorded.",
+    "description": "Notice after the payment of a bill from the drawer was recorded. The amounts arrive formatted, with their currency.",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -98239,7 +98239,7 @@
   },
   "tillBillRecordedRest": "{amount} recorded as paid for the bill. {left} is more than it owed and stays on money in transit.",
   "@tillBillRecordedRest": {
-    "description": "Notice when more left the drawer than the bill owed.",
+    "description": "Notice when more left the drawer than the bill owed. The amounts arrive formatted, with their currency.",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -98269,7 +98269,7 @@
     "description": "Title of the page of bills paid with cash of a till that are not recorded as paid yet.",
     "placeholders": {}
   },
-  "tillBillsWait": "{count, plural, =1{1 bill paid from the drawer is not recorded as paid} other{{count} bills paid from the drawer are not recorded as paid}}",
+  "tillBillsWait": "{count, plural, one{1 bill paid from the drawer is not recorded as paid} other{{count} bills paid from the drawer are not recorded as paid}}",
   "@tillBillsWait": {
     "description": "Line on the purchases page that leads to the bills paid from the drawer.",
     "placeholders": {

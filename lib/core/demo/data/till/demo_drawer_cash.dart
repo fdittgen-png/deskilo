@@ -196,7 +196,8 @@ class DemoDrawerCash {
       );
     }
     final id = _s.id('entry');
-    final made = DemoDrawerEntry(kind, amountMinor, purchase: entry.purchaseDocumentId, id: id, day: _t.clock?.call() ?? DateTime.now());
+    final day = demoTillStamp(_t.clock, 0);
+    final made = DemoDrawerEntry(kind, amountMinor, purchase: entry.purchaseDocumentId, id: id, day: day);
     session.entries.add(made);
     final signer = _t.tse;
     if (signer != null) {

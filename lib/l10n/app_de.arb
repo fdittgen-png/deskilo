@@ -37927,7 +37927,7 @@
   "tillBillsIntro": "Dieses Geld hat eine Kasse für eine Rechnung verlassen und ist noch nicht als deren Zahlung erfasst.",
   "tillBillsNone": "Jede aus einer Kasse bezahlte Rechnung ist als bezahlt erfasst.",
   "tillBillsTitle": "Aus der Kasse bezahlte Rechnungen",
-  "tillBillsWait": "{count, plural, =1{1 aus der Kasse bezahlte Rechnung ist nicht als bezahlt erfasst} other{{count} aus der Kasse bezahlte Rechnungen sind nicht als bezahlt erfasst}}",
+  "tillBillsWait": "{count, plural, one{1 aus der Kasse bezahlte Rechnung ist nicht als bezahlt erfasst} other{{count} aus der Kasse bezahlte Rechnungen sind nicht als bezahlt erfasst}}",
   "tillCashExact": "Passend",
   "tillCashExactAmount": "Passend: {amount}",
   "tillCashGiven": "Gegeben",

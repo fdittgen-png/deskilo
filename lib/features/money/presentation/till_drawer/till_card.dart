@@ -27,7 +27,6 @@ import '../../domain/till_drawer_rules.dart';
 import '../../domain/till_offline_queue.dart';
 import '../../providers/purchase_providers.dart';
 import '../../providers/supplier_providers.dart' show suppliersProvider;
-import '../../providers/till_bills_providers.dart' show tillBillsOfferedProvider;
 import '../../providers/till_drawer_providers.dart';
 import '../../providers/till_layout_providers.dart';
 import '../../providers/till_providers.dart';

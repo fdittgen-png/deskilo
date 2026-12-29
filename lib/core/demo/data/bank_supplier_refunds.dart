@@ -220,8 +220,8 @@ mixin DemoBankSupplierRefunds
     return changeLine(lineId, (l) => l.copyWith(status: BankLineStatus.open, supplierMoney: const BankSupplierMoney()));
   }
 
-  /// Refuses another decision on the movement [lineId] while it carries a supplier's refund, cash of a till, or an entry and no payment
-  /// of a customer: what takes the whole movement has no place beside a cost or an income.
+  /// Refuses another decision on the movement [lineId] while it carries a supplier's refund, cash of a till, or an
+  /// entry and no payment of a customer: what takes the whole movement has no place beside a cost or an income.
   void requireNoRefund(String lineId) {
     if (lineOf(lineId).booked.entries.isNotEmpty && receiptsOf(lineOf(lineId)).isEmpty) {
       throw _refusal(DkCode.dkb01, 'this movement carries a cost or an income: undo that first');

@@ -32,6 +32,9 @@ enum TillBillBlock {
   /// The money left the drawer in a closed period of the books.
   periodClosed('period_closed'),
 
+  /// The payment somebody chose is not the money from the drawer: only the answer to that choice says it.
+  notThisMoney('not_this_money'),
+
   /// The server refused, or said a reason this build does not know.
   refused('refused');
 

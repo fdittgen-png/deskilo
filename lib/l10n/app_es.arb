@@ -37927,7 +37927,7 @@
   "tillBillsIntro": "Este dinero salió de una caja para una factura y aún no está registrado como su pago.",
   "tillBillsNone": "Todas las facturas pagadas desde una caja están registradas como pagadas.",
   "tillBillsTitle": "Facturas pagadas desde la caja",
-  "tillBillsWait": "{count, plural, =1{1 factura pagada desde la caja no está registrada como pagada} other{{count} facturas pagadas desde la caja no están registradas como pagadas}}",
+  "tillBillsWait": "{count, plural, one{1 factura pagada desde la caja no está registrada como pagada} other{{count} facturas pagadas desde la caja no están registradas como pagadas}}",
   "tillCashExact": "Importe exacto",
   "tillCashExactAmount": "Exacto: {amount}",
   "tillCashGiven": "Efectivo entregado",

@@ -3,7 +3,7 @@
   "tillBillsTitle": "Aus der Kasse bezahlte Rechnungen",
   "tillBillsIntro": "Dieses Geld hat eine Kasse für eine Rechnung verlassen und ist noch nicht als deren Zahlung erfasst.",
   "tillBillsNone": "Jede aus einer Kasse bezahlte Rechnung ist als bezahlt erfasst.",
-  "tillBillsWait": "{count, plural, =1{1 aus der Kasse bezahlte Rechnung ist nicht als bezahlt erfasst} other{{count} aus der Kasse bezahlte Rechnungen sind nicht als bezahlt erfasst}}",
+  "tillBillsWait": "{count, plural, one{1 aus der Kasse bezahlte Rechnung ist nicht als bezahlt erfasst} other{{count} aus der Kasse bezahlte Rechnungen sind nicht als bezahlt erfasst}}",
   "tillBillLine": "Am {day} aus der Kasse bezahlt, {amount}, für diese Rechnung noch nicht erfasst",
   "tillBillRecord": "Als bezahlt erfassen",
   "tillBillLink": "Das ist die am {day} erfasste Zahlung, {amount}",

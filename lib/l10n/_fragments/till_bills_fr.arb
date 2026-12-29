@@ -3,7 +3,7 @@
   "tillBillsTitle": "Factures payées depuis la caisse",
   "tillBillsIntro": "Cet argent a quitté une caisse pour une facture et n’est pas encore enregistré comme son paiement.",
   "tillBillsNone": "Chaque facture payée depuis une caisse est enregistrée comme payée.",
-  "tillBillsWait": "{count, plural, =1{1 facture payée depuis la caisse n’est pas enregistrée comme payée} other{{count} factures payées depuis la caisse ne sont pas enregistrées comme payées}}",
+  "tillBillsWait": "{count, plural, one{{count} facture payée depuis la caisse n’est pas enregistrée comme payée} other{{count} factures payées depuis la caisse ne sont pas enregistrées comme payées}}",
   "tillBillLine": "Payée depuis la caisse le {day}, {amount}, pas encore enregistrée pour cette facture",
   "tillBillRecord": "Enregistrer comme payée",
   "tillBillLink": "C’est le paiement enregistré le {day}, {amount}",

@@ -74,10 +74,7 @@ String? drawerRefusalText(AppLocalizations l10n, Object error) {
 /// What [problem] says about the payment of a bill from the drawer: the reason that stops it, the server's refusal family,
 /// or a plain failure.
 String tillBillProblemText(AppLocalizations l10n, Object problem) {
-  final code = refusalCodeOf(problem).code;
-  final reason = _drawerRefusalReason(problem);
-  if (code == DkCode.dkg11 && reason == 'not_this_money') return l10n.tillBillNotThisMoney;
-  final block = TillBillBlock.fromWire(reason);
+  final block = TillBillBlock.fromWire(_drawerRefusalReason(problem));
   // a reason of another rule is none of these, and the words of its code say more
   if (block != null && block != TillBillBlock.refused) return tillBillBlockText(l10n, block);
   return knownRefusalText(l10n, problem) ?? l10n.tillBillRefused;

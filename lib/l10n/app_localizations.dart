@@ -114379,13 +114379,13 @@ abstract class AppLocalizations {
   /// **'The bill is on hold. Someone who approves expenses releases it first.'**
   String get tillBillHeld;
 
-  /// One bill that waits: the day and the amount that left the drawer.
+  /// One bill that waits: the day and the amount that left the drawer. The amounts arrive formatted, with their currency.
   ///
   /// In en, this message translates to:
   /// **'Paid from the drawer on {day}, {amount}, not yet recorded for this bill'**
   String tillBillLine(String day, String amount);
 
-  /// Button: says that the money of the drawer is a payment recorded by hand before.
+  /// Button: says that the money of the drawer is a payment recorded by hand before. The amounts arrive formatted, with their currency.
   ///
   /// In en, this message translates to:
   /// **'This is the payment recorded on {day}, {amount}'**
@@ -114439,13 +114439,13 @@ abstract class AppLocalizations {
   /// **'Record as paid'**
   String get tillBillRecord;
 
-  /// Notice after the payment of a bill from the drawer was recorded.
+  /// Notice after the payment of a bill from the drawer was recorded. The amounts arrive formatted, with their currency.
   ///
   /// In en, this message translates to:
   /// **'{amount} recorded as paid for the bill.'**
   String tillBillRecorded(String amount);
 
-  /// Notice when more left the drawer than the bill owed.
+  /// Notice when more left the drawer than the bill owed. The amounts arrive formatted, with their currency.
   ///
   /// In en, this message translates to:
   /// **'{amount} recorded as paid for the bill. {left} is more than it owed and stays on money in transit.'**
@@ -114478,7 +114478,7 @@ abstract class AppLocalizations {
   /// Line on the purchases page that leads to the bills paid from the drawer.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 bill paid from the drawer is not recorded as paid} other{{count} bills paid from the drawer are not recorded as paid}}'**
+  /// **'{count, plural, one{1 bill paid from the drawer is not recorded as paid} other{{count} bills paid from the drawer are not recorded as paid}}'**
   String tillBillsWait(int count);
 
   /// #4366 the till

@@ -3,7 +3,7 @@
   "tillBillsTitle": "Fatture pagate dalla cassa",
   "tillBillsIntro": "Questo denaro è uscito da una cassa per una fattura e non è ancora registrato come suo pagamento.",
   "tillBillsNone": "Ogni fattura pagata da una cassa è registrata come pagata.",
-  "tillBillsWait": "{count, plural, =1{1 fattura pagata dalla cassa non è registrata come pagata} other{{count} fatture pagate dalla cassa non sono registrate come pagate}}",
+  "tillBillsWait": "{count, plural, one{1 fattura pagata dalla cassa non è registrata come pagata} other{{count} fatture pagate dalla cassa non sono registrate come pagate}}",
   "tillBillLine": "Pagata dalla cassa il {day}, {amount}, non ancora registrata per questa fattura",
   "tillBillRecord": "Registra come pagata",
   "tillBillLink": "È il pagamento registrato il {day}, {amount}",

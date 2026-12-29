@@ -13,6 +13,7 @@ import 'till_day.dart';
 import 'till_drawer_transport.dart';
 
 export 'cash_reason.dart';
+export 'till_bill.dart';
 export 'till_category.dart';
 export 'till_drawer_transport.dart' show TillDrawerTransport;
 

@@ -13,6 +13,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart' show SameIntent;
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/list_detail_route.dart' show openRecordFrom;
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -24,6 +25,7 @@ import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../domain/till_bill.dart';
 import '../../providers/till_bills_providers.dart';
+import '../../providers/till_drawer_providers.dart' show tillBillsOfferedProvider;
 import 'drawer_text.dart' show tillBillProblemText;
 import 'till_bill_words.dart';
 
@@ -86,7 +88,7 @@ class _TillBillCardState extends ConsumerState<TillBillCard> {
   /// Records the money as a new payment of the bill, or as [payment], recorded by hand before.
   Future<void> _record({TillBillPayment? payment}) async {
     final (l10n, format, bill) = (context.l10n, appFormatOf(context), _bill);
-    final repository = ref.read(tillBillsRepositoryProvider);
+    final commands = ref.read(tillBillCommandsProvider);
     final saves = SavedTables(ref, const ['till_bill_payments']);
     final requestId = _intent.idFor('${bill.entryId}|${bill.leftCents}|${payment?.paymentId}');
     setState(() {
@@ -95,9 +97,7 @@ class _TillBillCardState extends ConsumerState<TillBillCard> {
     });
     String? problem;
     try {
-      final answer = payment == null
-          ? await repository.settle(bill.entryId, requestId: requestId)
-          : await repository.link(bill.entryId, paymentId: payment.paymentId, requestId: requestId);
+      final answer = await commands.record(bill, requestId: requestId, payment: payment);
       // said before the list is read again, which takes this card away
       if (mounted) AppSnack.success(context, tillBillSettledText(l10n, format, answer, bill.currency));
     } on Object catch (e, st) {
@@ -162,7 +162,7 @@ class _TillBillCardState extends ConsumerState<TillBillCard> {
                   ),
                 TextButton(
                   key: ValueKey('till-bill-open-${_bill.entryId}'),
-                  onPressed: () => context.push(Routes.purchase(_bill.purchaseId)),
+                  onPressed: () => openRecordFrom(context, Routes.purchase(_bill.purchaseId)),
                   child: Text(l10n.bankOutOpenBill),
                 ),
               ],

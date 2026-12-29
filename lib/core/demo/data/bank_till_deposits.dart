@@ -27,13 +27,18 @@ mixin DemoBankTillDeposits on DemoBankLineEnds, DemoBankLineReceipts, DemoBankSu
 
   /// [line], money in still open, with the cash of the tills it could be: the same amount first, then the latest day.
   StoredBankLine withTillDeposits(StoredBankLine line) {
-    final left = line.isMoneyIn && line.status == BankLineStatus.open && receiptsOf(line).isEmpty ? leftOnLine(line) : 0;
+    final free = line.isMoneyIn && line.status == BankLineStatus.open && receiptsOf(line).isEmpty;
+    final left = free ? leftOnLine(line) : 0;
     if (left <= 0 || line.supplierMoney.refunds.isNotEmpty || line.currency != tillCurrency() || !mayUnmatch()) {
       return line.copyWith(tillMoney: BankTillMoney(deposits: line.tillMoney.deposits));
     }
     final open = [for (final d in tillCash()) if (_onItsWay(d) case final cents when cents > 0) (sent: d, left: cents)];
     final same = open.where((o) => o.left == left).length;
-    open.sort((a, b) => a.left == left && b.left != left ? -1 : (b.left == left && a.left != left ? 1 : b.sent.day.compareTo(a.sent.day)));
+    int far(int cents) => cents == left ? 0 : 1;
+    open.sort((a, b) {
+      final byAmount = far(a.left).compareTo(far(b.left));
+      return byAmount != 0 ? byAmount : b.sent.day.compareTo(a.sent.day);
+    });
     return line.copyWith(
       supplierMoney: line.tillMoney.carries ? const BankSupplierMoney() : null,
       tillMoney: BankTillMoney(
@@ -64,7 +69,11 @@ mixin DemoBankTillDeposits on DemoBankLineEnds, DemoBankLineReceipts, DemoBankSu
   }
 
   @override
-  Future<BankLineStatus?> matchTillDeposit(String lineId, {required String sessionId, required String requestId}) async {
+  Future<BankLineStatus?> matchTillDeposit(
+    String lineId, {
+    required String sessionId,
+    required String requestId,
+  }) async {
     final asked = 'match $lineId $sessionId';
     final (:line, :done) = _asked(lineId, requestId, asked);
     if (done) return line.status;
@@ -78,7 +87,9 @@ mixin DemoBankTillDeposits on DemoBankLineEnds, DemoBankLineReceipts, DemoBankSu
     if (sent == null || onItsWay <= 0) {
       demoBankRefuse(DkCode.dkb02, 'nothing of this closing of the till is on its way to the bank');
     }
-    if (line.currency != tillCurrency()) demoBankRefuse(DkCode.dkb02, 'the till counts in another currency than the movement');
+    if (line.currency != tillCurrency()) {
+      demoBankRefuse(DkCode.dkb02, 'the till counts in another currency than the movement');
+    }
     if (demoBooksClosedOn(line.valueDate, booksClosedThrough)) {
       demoBankRefuse(DkCode.dkb08, 'this movement is dated inside a closed period of the books');
     }
@@ -92,7 +103,13 @@ mixin DemoBankTillDeposits on DemoBankLineEnds, DemoBankLineReceipts, DemoBankSu
         tillMoney: BankTillMoney(
           deposits: [
             ...line.tillMoney.deposits,
-            TillDeposit(sessionId: sessionId, till: sent.till, day: sent.day, amountCents: cents, matchId: newId('till-deposit')),
+            TillDeposit(
+              sessionId: sessionId,
+              till: sent.till,
+              day: sent.day,
+              amountCents: cents,
+              matchId: newId('till-deposit'),
+            ),
           ],
         ),
       ),

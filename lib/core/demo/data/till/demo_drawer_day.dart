@@ -184,7 +184,12 @@ class DemoDrawerDay {
       ..reason = reason.code
       ..inDayClose = true
       ..businessDate = businessDate;
-    if (paidOut != null) s.entries.add(DemoDrawerEntry('paid_out', paidOut.minor, purchase: paidOut.purchaseId, id: _s.id('entry'), day: DateTime.parse('${businessDate}T00:00:00Z')));
+    if (paidOut != null) {
+      final day = DateTime.parse('${businessDate}T00:00:00Z');
+      s.entries.add(
+        DemoDrawerEntry('paid_out', paidOut.minor, purchase: paidOut.purchaseId, id: _s.id('entry'), day: day),
+      );
+    }
     _s.closes.add((businessDate, _report([s], businessDate)));
   }
 

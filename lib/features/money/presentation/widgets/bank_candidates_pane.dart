@@ -53,7 +53,7 @@ class BankCandidatesPane extends StatelessWidget {
           BankTillDepositTile(
             deposit: deposit,
             currency: item.line.currency,
-            onTap: decide == null ? null : () => decide(deposit: deposit),
+            onChosen: decide == null ? null : () => decide(deposit: deposit),
           ),
         // Money in that pays no invoice: a customer's payment, a payout, set aside.
         if (item.line.status == BankLineStatus.open)

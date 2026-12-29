@@ -41,6 +41,11 @@ FakeBankStatementRepository demoBankOf(Ref ref, DemoSpaces<FakeBankStatementRepo
     ..tillCurrency = (() => drawer.currency)
     ..tillCash = (() => [
       for (final s in drawer.sentToBank())
-        TillDeposit(sessionId: s.sessionId, till: s.till, day: DateTime.parse('${s.day}T00:00:00Z'), amountCents: s.minor),
+        TillDeposit(
+          sessionId: s.sessionId,
+          till: s.till,
+          day: DateTime.parse('${s.day}T00:00:00Z'),
+          amountCents: s.minor,
+        ),
     ]);
 }

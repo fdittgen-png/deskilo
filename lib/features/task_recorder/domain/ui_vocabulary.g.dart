@@ -9153,7 +9153,6 @@ const List<String> uiKeyPatterns = [
   'document-{}',
   'down-{}',
   'draft-{}-{}',
-  'drawer-bill-{}',
   'drawer-close-reason-{}',
   'drawer-close-{}',
   'drawer-denom-count-{}',

@@ -2,10 +2,10 @@
 //
 // The bills the cash of the Demo's drawers paid: recorded as paid with the cash entry, or waiting with the reason, with
 // the answers of till_bills_waiting_v1, till_bill_settle_v1 and till_bill_link_v1.
-import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
-
 import '../../codes/dk_code.dart';
+import '../../data/server_error.dart';
 import '../../ids/request_id.dart';
+import '../../trace/trace_logger.dart';
 import 'purchases/demo_purchases_domain.dart';
 import 'till/demo_drawer_rules.dart';
 import 'till/demo_drawer_store.dart';
@@ -30,11 +30,15 @@ class DemoTillBills implements TillBillsRepository {
   String _workspaceId = 'ws-1';
   final _done = <String, ({String asked, TillBillAnswer answer})>{};
 
-  Iterable<DemoDrawerEntry> get _entries => _s.sessions.values.expand((s) => s.entries).where((e) => e.purchase != null);
+  /// The entries that name a bill.
+  Iterable<DemoDrawerEntry> get _entries =>
+      _s.sessions.values.expand((s) => s.entries).where((e) => e.purchase != null);
 
   /// The payable of the bill of [e]; null while it is not approved, or once it is gone.
-  Future<PayableRow?> _payable(DemoDrawerEntry e) async =>
-      (await purchases?.call().fetchPayables(_workspaceId))?.where((r) => r.obligation.purchaseId == e.purchase).firstOrNull;
+  Future<PayableRow?> _payable(DemoDrawerEntry e) async {
+    final owed = await purchases?.call().fetchPayables(_workspaceId);
+    return owed?.where((r) => r.obligation.purchaseId == e.purchase).firstOrNull;
+  }
 
   /// What of the money of [e] no standing payment of [o] is.
   int _left(DemoDrawerEntry e, PurchaseObligation? o) => (o?.allocations ?? const <SettlementAllocation>[])
@@ -55,9 +59,11 @@ class DemoTillBills implements TillBillsRepository {
   /// The payments of [o] in cash, recorded by hand, that may be the money of [e].
   List<SettlementAllocation> _byHand(DemoDrawerEntry e, PurchaseObligation? o) {
     final taken = {for (final x in _entries) ...x.payments};
+    final left = _left(e, o);
     return [
       for (final a in o?.allocations ?? const <SettlementAllocation>[])
-        if (a.method == 'cash' && !a.isReversal && !a.reversed && !taken.contains(a.id) && a.amountCents == _left(e, o)) a,
+        if (a.method == PaymentMethod.cash.wire && !a.isReversal && !a.reversed)
+          if (!taken.contains(a.id) && a.amountCents == left) a,
     ];
   }
 
@@ -89,8 +95,8 @@ class DemoTillBills implements TillBillsRepository {
     return rows..sort((a, b) => a.day.compareTo(b.day));
   }
 
-  /// The bill of [entry], just paid out, recorded as paid; never a refusal, for the money has left the drawer. Null where
-  /// the space keeps no purchases.
+  /// The bill of [entry], just paid out, recorded as paid; never a refusal, for the money has left the drawer. Null
+  /// where the space keeps no purchases.
   Future<TillBillAnswer?> payAtDrawer(String workspaceId, DemoDrawerEntry entry) async {
     if (purchases == null) return null;
     _workspaceId = workspaceId;
@@ -98,14 +104,15 @@ class DemoTillBills implements TillBillsRepository {
     if (_block(o) case final block?) return TillBillAnswer.waits(block);
     try {
       return await _pay(entry, o!, newRequestId());
-    } on PostgrestException catch (e) {
-      return TillBillAnswer.waits(_isForAnother(e) ? TillBillBlock.otherPerson : TillBillBlock.refused);
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'the bill paid from the drawer was not recorded', error: e, stackTrace: st);
+      // the rule on one's own decisions is the one refusal of a payment with this code
+      final another = serverErrorCode(e) == DkCode.dkx11;
+      return TillBillAnswer.waits(another ? TillBillBlock.otherPerson : TillBillBlock.refused);
     }
   }
 
-  /// Whether [e] says that another person must record the payment.
-  bool _isForAnother(PostgrestException e) => e.message.contains('another person');
-
+  /// Records what [e] has left as a payment of [o], as far as the bill is owed.
   Future<TillBillAnswer> _pay(DemoDrawerEntry e, PurchaseObligation o, String requestId) async {
     final left = _left(e, o);
     final cents = left < o.remainingCents ? left : o.remainingCents;
@@ -147,9 +154,12 @@ class DemoTillBills implements TillBillsRepository {
   @override
   Future<TillBillAnswer> settle(String entryId, {required String requestId}) =>
       _once(entryId, requestId, 'settle $entryId', (entry, bill) async {
-        if (_left(entry, bill) <= 0) throw demoDrawerRefused(DkCode.dkd01, 'this paid-out is already recorded for its bill');
+        if (_left(entry, bill) <= 0) {
+          throw demoDrawerRefused(DkCode.dkd01, 'this paid-out is already recorded for its bill');
+        }
         if (_block(bill) case final block?) {
-          throw demoDrawerRefused(block == TillBillBlock.held ? DkCode.dkx10 : DkCode.dkg11, 'this bill is not open', reason: block.wire);
+          final code = block == TillBillBlock.held ? DkCode.dkx10 : DkCode.dkg11;
+          throw demoDrawerRefused(code, 'this bill is not open', reason: block.wire);
         }
         return _pay(entry, bill!, requestId);
       });
@@ -159,7 +169,11 @@ class DemoTillBills implements TillBillsRepository {
       _once(entryId, requestId, 'link $entryId $paymentId', (entry, bill) async {
         final payment = _byHand(entry, bill).where((a) => a.id == paymentId).firstOrNull;
         if (payment == null) {
-          throw demoDrawerRefused(DkCode.dkg11, 'this payment is not the money of this paid-out', reason: 'not_this_money');
+          throw demoDrawerRefused(
+            DkCode.dkg11,
+            'this payment is not the money of this paid-out',
+            reason: TillBillBlock.notThisMoney.wire,
+          );
         }
         entry.payments.add(payment.id);
         return TillBillAnswer.settled(amountCents: payment.amountCents, leftCents: _left(entry, bill));

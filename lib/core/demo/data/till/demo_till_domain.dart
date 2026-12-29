@@ -7,7 +7,6 @@ export 'package:deskilo/features/money/domain/counter_book.dart';
 export 'package:deskilo/features/money/domain/counter_receipt_document.dart'
     show CounterReceiptDocument;
 export 'package:deskilo/features/money/domain/counter_till.dart';
-export 'package:deskilo/features/money/domain/till_bill.dart';
 export 'package:deskilo/features/money/domain/till_day.dart';
 export 'package:deskilo/features/money/domain/till_drawer.dart';
 export 'package:deskilo/features/money/domain/till_drawer_rules.dart';

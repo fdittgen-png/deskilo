@@ -76162,7 +76162,8 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           '$count factures payées depuis la caisse ne sont pas enregistrées comme payées',
-      one: '1 facture payée depuis la caisse n’est pas enregistrée comme payée',
+      one:
+          '$count facture payée depuis la caisse n’est pas enregistrée comme payée',
     );
     return '$_temp0';
   }

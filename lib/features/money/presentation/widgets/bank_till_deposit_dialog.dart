@@ -17,15 +17,15 @@ import '../../domain/bank/bank_records.dart';
 import 'bank_line_dialogs.dart';
 
 /// What the person chose: a [deposit] to match, [undo] of what the movement carries, or neither to decide otherwise.
-typedef BankTillDepositChoice = ({TillDeposit? deposit, bool undo});
+typedef _TillDepositChoice = ({TillDeposit? deposit, bool undo});
 
 /// The cash of [deposit] as every list names it: its till and its day.
-String bankTillDepositName(AppLocalizations l10n, TillDeposit deposit, String Function(DateTime day) date) =>
+String _depositName(AppLocalizations l10n, TillDeposit deposit, String Function(DateTime day) date) =>
     l10n.bankTillDeposit(deposit.till, date(deposit.day));
 
 /// Asks which cash of a till [line] is. Null: closed.
-Future<BankTillDepositChoice?> showBankTillDepositDialog(BuildContext context, StoredBankLine line) =>
-    showAppDialog<BankTillDepositChoice>(
+Future<_TillDepositChoice?> _askWhichDeposit(BuildContext context, StoredBankLine line) =>
+    showAppDialog<_TillDepositChoice>(
       context: context,
       builder: (context) {
         final l10n = context.l10n;
@@ -33,7 +33,7 @@ Future<BankTillDepositChoice?> showBankTillDepositDialog(BuildContext context, S
         final left = line.leftBesideTillCents;
         final amount = appFormatOf(context).moneyIn(line.currency).formatMinor;
         void answer({TillDeposit? deposit, bool undo = false}) =>
-            Navigator.of(context).pop<BankTillDepositChoice>((deposit: deposit, undo: undo));
+            Navigator.of(context).pop<_TillDepositChoice>((deposit: deposit, undo: undo));
         return AlertDialog(
           title: Text(l10n.bankTillDepositTitle),
           content: SingleChildScrollView(
@@ -49,7 +49,7 @@ Future<BankTillDepositChoice?> showBankTillDepositDialog(BuildContext context, S
                   const FormGap.small(),
                 ],
                 for (final d in money.candidates)
-                  BankTillDepositTile(deposit: d, currency: line.currency, onTap: () => answer(deposit: d)),
+                  BankTillDepositTile(deposit: d, currency: line.currency, onChosen: () => answer(deposit: d)),
               ],
             ),
           ),
@@ -102,7 +102,7 @@ Future<BankTillDepositAnswer> askBankTillDeposit(
   if (!money.carries && !wanted && (money.suggested == null || shownBeside)) return (decided: false, write: null);
   // Fully taken there is one thing left to do: its undo.
   if (line.status != BankLineStatus.matched) {
-    final choice = await showBankTillDepositDialog(context, line);
+    final choice = await _askWhichDeposit(context, line);
     if (choice == null || !context.mounted) return (decided: true, write: null);
     if (choice.deposit case final deposit?) return match(deposit);
     if (!choice.undo) return (decided: false, write: null);
@@ -116,13 +116,13 @@ Future<BankTillDepositAnswer> askBankTillDeposit(
 
 /// The cash of one closing a movement carries, or could be: a press on it matches the movement.
 class BankTillDepositTile extends StatelessWidget {
-  const BankTillDepositTile({required this.deposit, required this.currency, this.onTap, super.key});
+  const BankTillDepositTile({required this.deposit, required this.currency, this.onChosen, super.key});
 
   final TillDeposit deposit;
   final String currency;
 
   /// Null for a deposit the movement carries already, and while a decision is sent.
-  final VoidCallback? onTap;
+  final VoidCallback? onChosen;
 
   @override
   Widget build(BuildContext context) {
@@ -134,10 +134,10 @@ class BankTillDepositTile extends StatelessWidget {
       key: ValueKey(carried ? 'bank-till-carried-${deposit.sessionId}' : 'bank-till-deposit-${deposit.sessionId}'),
       contentPadding: EdgeInsets.zero,
       leading: Icon(carried ? Icons.check : Icons.point_of_sale_outlined),
-      title: Text(bankTillDepositName(l10n, deposit, format.dates(DateShape.date).format)),
+      title: Text(_depositName(l10n, deposit, format.dates(DateShape.date).format)),
       subtitle: deposit.suggested ? Text(l10n.bankTillDepositSuggested) : null,
       trailing: Text(amount(carried ? deposit.amountCents : deposit.leftCents)),
-      onTap: onTap,
+      onTap: onChosen,
     );
   }
 }

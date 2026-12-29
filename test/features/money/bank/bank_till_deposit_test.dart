@@ -9,6 +9,7 @@ import 'package:deskilo/core/demo/data/bank_statement_repository.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
+import 'package:deskilo/features/money/presentation/widgets/bank_till_deposit_dialog.dart' show BankTillDepositTile;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -90,8 +91,9 @@ void main() {
     expect((booked.status, booked.booked.entries.single.amountCents), (BankLineStatus.matched, 12000));
     bank.booksClosedThrough = DateTime(2026, 11, 30);
     await expectLater(bank.unmatchTillDeposit(small.id, reason: 'wrong', requestId: 'r6'), refused(DkCode.dkb06));
-    bank.booksClosedThrough = null;
-    bank.mayUnmatch = () => false;
+    bank
+      ..booksClosedThrough = null
+      ..mayUnmatch = () => false;
     await expectLater(bank.unmatchTillDeposit(small.id, reason: 'wrong', requestId: 'r7'), refused(DkCode.dkn01));
   });
 
@@ -115,7 +117,7 @@ void main() {
     testWidgets('at $width another closing is chosen among the ends, and the rest is only an income', (tester) async {
       await open(tester);
       await tapRefundLine(tester, bank, 2);
-      expect(find.byKey(const ValueKey('bank-till-deposit-s1')), findsNothing, reason: 'none stands out');
+      expect(find.byType(BankTillDepositTile), findsNothing, reason: 'none stands out');
       await press(tester, width > 1000 ? 'bank-other-end' : 'bank-not-invoice');
       await press(tester, 'bank-match-as-till-deposit');
       await press(tester, 'bank-till-deposit-s1');

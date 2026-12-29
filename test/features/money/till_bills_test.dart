@@ -4,12 +4,13 @@
 // to record each, the choice that the money is a payment recorded by hand, the reason where neither can be done, and the
 // line on the page of the purchases that leads there.
 import 'package:deskilo/app/realtime_invalidations.dart' show invalidationFor;
+import 'package:deskilo/app/till_wiring.dart' show tillBillsOfferedFromApp;
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/realtime/realtime_wiring.dart' show invalidationLookupProvider;
 import 'package:deskilo/features/money/domain/purchase.dart';
-import 'package:deskilo/features/money/domain/till_bill.dart';
 import 'package:deskilo/features/money/domain/till_drawer.dart';
 import 'package:deskilo/features/money/presentation/till_drawer/till_bill_words.dart';
 import 'package:deskilo/features/money/presentation/till_drawer/till_bills_screen.dart';
@@ -17,7 +18,6 @@ import 'package:deskilo/features/money/presentation/till_drawer/till_drawer_scre
 import 'package:deskilo/features/money/providers/lease_site_names_provider.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
-import 'package:deskilo/features/money/providers/till_bills_providers.dart';
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -139,7 +139,7 @@ Future<void> _open(
       purchasesProvider.overrideWith((ref, id) async => [_milk().summary]),
       suppliersProvider.overrideWith((ref, id) async => const []),
       leaseSiteNamesProvider.overrideWithValue(const {}),
-      tillSessionsEnabledProvider.overrideWithValue(true),
+      tillBillsOfferedFromApp,
       enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.purchases, WorkspaceFeature.counterTillSessions}),
       myPermissionsProvider.overrideWithValue({
         WorkspacePermission.viewFinances,
@@ -247,6 +247,7 @@ void main() {
         final drawer = await _drawer(FakePurchaseRepository());
         await _open(tester, size, Routes.tillDrawer, drawer: drawer);
         await _enter(tester, '35');
+        expect(find.byType(DrawerBillWaits), findsOneWidget);
         expect(find.text(_en.tillDrawerBillWaitsTitle), findsOneWidget);
         expect(find.text(_en.tillBillNotApproved), findsOneWidget);
         await _tap(tester, 'drawer-bill-open');
@@ -297,7 +298,7 @@ void main() {
 
       testWidgets('a refusal is said on the bill and the list is read again', (tester) async {
         final bills = _Refusing(
-          const PostgrestException(message: 'held', code: 'DKX10', details: '{"reason": "held"}'),
+          const PostgrestException(message: 'held', code: DkCode.dkx10, details: '{"reason": "held"}'),
           TillBillBlock.held,
         );
         await _open(tester, size, Routes.tillBills, drawer: DemoTillDrawer(), bills: bills);
