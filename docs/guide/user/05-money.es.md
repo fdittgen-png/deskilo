@@ -1527,7 +1527,7 @@ Dos empresas conectadas en servidores distintos intercambian pedidos, pero todav
 - **En pausa.** No pasa nada en ningún sentido. Un pedido o una respuesta que estaba en camino espera y sale después de **Reanudar**. Mientras tanto, un pedido nuevo puede ir por correo.
 - **Terminada.** Los pedidos que nadie había contestado dicen **Revisar** en las dos partes. Los pedidos confirmados se quedan como están.
 - **El otro servidor calla.** El mensaje se envía de nuevo solo. No hace falta que envíe el pedido por segunda vez.
-- **Desactivado.** Sin **undefined** ya no se envía ni se acepta ningún pedido. Un pedido en camino aún se puede responder o retirar en su página.
+- **Desactivado.** Sin **Empresas en otros servidores** ya no se envía ni se acepta ningún pedido. Un pedido en camino aún se puede responder o retirar en su página.
 
 **Véase también:** [Pedir a un proveedor en otro servidor](help:user.money.customers.other-server.order) · [Responder a un pedido de otro servidor](help:user.money.customers.other-server.order-answer) · [Conectarse con una empresa en otro servidor](help:user.money.customers.other-server)
 

@@ -4039,7 +4039,7 @@ Due aziende collegate su server diversi si scambiano ordini, ma non ancora tutto
 - **In pausa.** Non passa nulla, in nessuna direzione. Un ordine o una risposta in viaggio attende e parte dopo **Riprendi**. Nel frattempo un nuovo ordine può andare per e-mail.
 - **Terminato.** Gli ordini a cui nessuno aveva risposto dicono **Da controllare** da entrambe le parti. Gli ordini confermati restano come sono.
 - **L’altro server tace.** Il messaggio viene inviato di nuovo da solo. Non serve inviare l’ordine una seconda volta.
-- **Disattivato.** Senza **undefined** non parte né arriva più alcun ordine. A un ordine in corso si può ancora rispondere, o ritirarlo, nella sua pagina.
+- **Disattivato.** Senza **Aziende su altri server** non parte né arriva più alcun ordine. A un ordine in corso si può ancora rispondere, o ritirarlo, nella sua pagina.
 
 **Vedere anche:** [Ordinare a un fornitore su un altro server](help:user.money.customers.other-server.order) · [Rispondere a un ordine da un altro server](help:user.money.customers.other-server.order-answer) · [Collegarsi a un’azienda su un altro server](help:user.money.customers.other-server)
 

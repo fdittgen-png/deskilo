@@ -4039,7 +4039,7 @@ Two connected businesses on different servers exchange orders, and not yet every
 - **Paused.** Nothing goes either way. An order or an answer that was under way waits and goes out after **Go on**. A new order can go by e-mail meanwhile.
 - **Ended.** Orders nobody had answered read **Please check** on both sides. Confirmed orders stay as they are.
 - **The other server is silent.** The message is sent again by itself. You do not need to send the order a second time.
-- **Switched off.** Without **undefined** no order is sent or taken any more. An order that is under way can still be answered or taken back on its page.
+- **Switched off.** Without **Businesses on other servers** no order is sent or taken any more. An order that is under way can still be answered or taken back on its page.
 
 **See also:** [Order from a supplier on another server](help:user.money.customers.other-server.order) · [Answer an order from another server](help:user.money.customers.other-server.order-answer) · [Connect with a business on another server](help:user.money.customers.other-server)
 

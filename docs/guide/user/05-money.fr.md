@@ -1527,7 +1527,7 @@ Deux entreprises connectées sur des serveurs différents échangent des command
 - **Suspendue.** Rien ne passe, dans aucun sens. Une commande ou une réponse en route attend et part après **Reprendre**. Une nouvelle commande peut partir par e-mail entre-temps.
 - **Terminée.** Les commandes auxquelles personne n’avait répondu indiquent **À vérifier** des deux côtés. Les commandes confirmées restent telles quelles.
 - **L’autre serveur se tait.** Le message est renvoyé tout seul. Vous n’avez pas à envoyer la commande une deuxième fois.
-- **Désactivé.** Sans **undefined**, plus aucune commande ne part ni n'est reçue. Une commande en route peut encore recevoir sa réponse ou être reprise sur sa page.
+- **Désactivé.** Sans **Entreprises sur d'autres serveurs**, plus aucune commande ne part ni n'est reçue. Une commande en route peut encore recevoir sa réponse ou être reprise sur sa page.
 
 **Voir aussi:** [Commander à un fournisseur sur un autre serveur](help:user.money.customers.other-server.order) · [Répondre à une commande d’un autre serveur](help:user.money.customers.other-server.order-answer) · [Se connecter à une entreprise sur un autre serveur](help:user.money.customers.other-server)
 

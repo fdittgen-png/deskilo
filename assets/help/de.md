@@ -4039,7 +4039,7 @@ Zwei verbundene Unternehmen auf verschiedenen Servern tauschen Bestellungen aus,
 - **Angehalten.** Es geht nichts hin und nichts her. Eine Bestellung oder Antwort, die unterwegs war, wartet und geht nach **Fortsetzen** hinaus. Eine neue Bestellung kann solange per E-Mail gehen.
 - **Beendet.** Bei Bestellungen, die noch niemand beantwortet hatte, steht auf beiden Seiten **Bitte prüfen**. Bestätigte Bestellungen bleiben, wie sie sind.
 - **Der andere Server schweigt.** Die Nachricht wird von selbst noch einmal gesendet. Sie müssen die Bestellung nicht ein zweites Mal senden.
-- **Ausgeschaltet.** Ohne **undefined** wird keine Bestellung mehr gesendet oder angenommen. Eine Bestellung, die unterwegs ist, lässt sich auf ihrer Seite noch beantworten oder zurücknehmen.
+- **Ausgeschaltet.** Ohne **Betriebe auf anderen Servern** wird keine Bestellung mehr gesendet oder angenommen. Eine Bestellung, die unterwegs ist, lässt sich auf ihrer Seite noch beantworten oder zurücknehmen.
 
 **Siehe auch:** [Bei einem Lieferanten auf einem anderen Server bestellen](help:user.money.customers.other-server.order) · [Eine Bestellung von einem anderen Server beantworten](help:user.money.customers.other-server.order-answer) · [Mit einem Unternehmen auf einem anderen Server verbinden](help:user.money.customers.other-server)
 
