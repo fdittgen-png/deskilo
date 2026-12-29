@@ -5,6 +5,7 @@
   BUSINESS_MOVE_DATABASE_URL=... python3 -B scripts/business_move.py out BUSINESS_ID FOLDER
   BUSINESS_MOVE_DATABASE_URL=... python3 -B scripts/business_move.py look FOLDER [--owner USER_ID]
   BUSINESS_MOVE_DATABASE_URL=... python3 -B scripts/business_move.py in FOLDER --owner USER_ID
+  BUSINESS_MOVE_DATABASE_URL=... python3 -B scripts/business_move.py clear MOVE_ID
 
 The address of the database is read from the environment only and never said. For a database in a container beside it:
   --psql 'docker exec -i NAME psql -U postgres -d DATABASE'
@@ -16,16 +17,18 @@ look writes nothing anywhere, and trusts nothing in the folder: it may come from
 
 in writes the copy in one transaction, or nothing. Afterwards the business lies there complete and at rest: no person and no job writes
 to it and nothing is sent in its name. The old server is not touched and goes on: until the switch exists this is a rehearsal. Called
-again it compares and writes nothing.
+again it compares and writes nothing. clear takes such a business away again, after its name was typed, and no other.
 
 Exit 0: the copy is made, it fits, or it is in. 1: no, and the lines say why. 2: it could not look, so nothing is proven.
-The steps stand in scripts/lib/business_move_out.py, business_move_look.py and business_move_in.py.
+The steps stand in scripts/lib/business_move_out.py, business_move_look.py, business_move_in.py and
+business_move_clear.py.
 """
 import argparse
 import sys
 import uuid
 
 from lib.business_copy import CannotLook, Database, Interrupted, Refused, plain, stop_cleanly
+from lib.business_move_clear import clear
 from lib.business_move_in import bring
 from lib.business_move_look import look
 from lib.business_move_out import out
@@ -44,7 +47,9 @@ def main():
     third = steps.add_parser('in', help='write a copy into the server, at rest')
     third.add_argument('folder')
     third.add_argument('--owner', type=uuid.UUID, required=True, help="the user id of the owner's sign-in there")
-    for step in (first, second, third):
+    fourth = steps.add_parser('clear', help='take away a business that came in and never started')
+    fourth.add_argument('move', type=uuid.UUID)
+    for step in (first, second, third, fourth):
         step.add_argument('--psql', help='the whole command that reaches a database beside this script, instead of the address')
     args = parser.parse_args()
     stop_cleanly()
@@ -55,6 +60,8 @@ def main():
             return 0
         if args.step == 'in':
             return bring(db, args.folder, str(args.owner))
+        if args.step == 'clear':
+            return clear(db, str(args.move))
         return look(db, args.folder, args.owner and str(args.owner))
     except Refused as e:
         for line in e.args:

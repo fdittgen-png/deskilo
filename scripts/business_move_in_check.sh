@@ -138,4 +138,59 @@ echo "$said" | head -3
 ! sql "$b" "update public.levels set name = 'awake' where workspace_id = '$business';" > /dev/null 2>&1 || fail 'somebody can write to it'
 move "$b" in "$scratch/copy" --owner "$owner"
 ends 'a second run' 0 'already here'
-echo "business move in: one business came in, was found again, and was refused where it has to be"
+# Taken away again, and only it: not without its name, not by the number of another business, and nothing else goes.
+move_id=$(sql "$b" "select id from public.business_moves where workspace_id = '$business';")
+taken() { code=0; said=$(BUSINESS_MOVE_DATABASE_URL="$b" python3 -B scripts/business_move.py clear "$1" 2>&1 <<< "$2") || code=$?; }
+taken "$move_id" 'Restore B'
+ends 'taken away under another name' 1 'not its name'
+taken "$elsewhere" 'Move elsewhere'
+ends 'a business that never came in' 1 'no such move'
+sql "$b" "update public.businesses_at_rest set reason = 'other' where workspace_id = '$business';"
+taken "$move_id" 'Restore A'
+ends 'a business that has started' 1 'has started'
+sql "$b" "update public.businesses_at_rest set reason = 'arrived' where workspace_id = '$business';"
+taken "$move_id" 'Restore A'
+ends 'the business is taken away' 0 'taken away'
+[[ "$(sql "$b" "select count(*) from public.workspaces where id = '$business';")" == 0 && "$before" == "$(sql "$b" "$rest")" ]] || fail 'not only the business was taken away'
+move "$b" in "$scratch/copy" --owner "$owner"
+ends 'the business comes in again' 0 'arrived'
+
+# On to a third server: the first one, emptied of the business and of its people. A record made on the first is found by the
+# reference of the first, a record made on the second by that of the second, and only by somebody who may see it.
+level=$(sql "$a" "select id from public.levels where workspace_id = '$business' limit 1;")
+first=$(sql "$b" "select from_server from public.business_moves where workspace_id = '$business';")
+move "$b" out "$business" "$scratch/onward"
+ends 'the business is copied from the second server' 0
+sql "$a" "begin;
+set local session_replication_role = replica;
+do \$\$
+declare t record; people uuid[] := array(select user_id from public.members where workspace_id = '$business' and user_id is not null);
+begin
+  for t in select c.relname as name, a.attname as col from pg_class c join pg_attribute a on a.attrelid = c.oid
+            where c.relnamespace = 'public'::regnamespace and c.relkind = 'r' and a.attname in ('workspace_id', 'member_id') and not a.attisdropped
+            order by a.attname = 'workspace_id' loop
+    if t.col = 'workspace_id' then execute format('delete from public.%I where workspace_id = \$1', t.name) using '$business'::uuid;
+    else execute format('delete from public.%I where member_id in (select id from public.members where workspace_id = \$1)', t.name) using '$business'::uuid; end if;
+  end loop;
+  delete from public.workspaces where id = '$business';
+  delete from public.profiles where id = any(people);
+  delete from auth.users where id = any(people);
+end \$\$;
+commit;" > /dev/null
+third=00000000-0000-4000-8000-00000000d0e4
+sign_up "$a" "$third" move-third
+sign_up "$a" "$stranger" move-stranger
+move "$a" in "$scratch/onward" --owner "$third"
+ends 'the business comes to a third server' 0 'arrived'
+# found PERSON SERVER: what the person is told about the level by the reference of the server.
+found() {
+  sql "$a" "begin;
+set local role authenticated;
+do \$\$ begin perform set_config('request.jwt.claims', '{\"sub\": \"$1\", \"role\": \"authenticated\"}', true); end \$\$;
+select public.record_by_origin('$2', 'levels', '$level') ->> 'found';
+rollback;"
+}
+[[ "$(sql "$a" "select count(*) from public.business_moves where workspace_id = '$business';")" == 2 ]] || fail 'the first origin is lost'
+[[ "$(found "$third" "$first")" == true ]] || fail 'a record of the first server is not found on the third'
+[[ "$(found "$stranger" "$first")" == false ]] || fail 'somebody is told about a record that is not theirs'
+echo "business move in: one business came in, was taken away, came in again and went on to a third server"
