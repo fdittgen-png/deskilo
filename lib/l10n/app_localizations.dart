@@ -1634,6 +1634,12 @@ abstract class AppLocalizations {
   /// **'Day at the till'**
   String get acctKindTillDay;
 
+  /// Accounting: the posting kind of money brought from the till that a movement of the bank answers, or of its taking-back.
+  ///
+  /// In en, this message translates to:
+  /// **'Till money at the bank'**
+  String get acctKindTillDeposit;
+
   /// Accounting: the posting kind of the payment of an invoice at the till that was taken back later.
   ///
   /// In en, this message translates to:

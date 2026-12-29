@@ -10580,6 +10580,7 @@ Map<String, _Getter> _part15() => {
   'accountingJournalsNotAllowed': (l) => l.accountingJournalsNotAllowed,
   'accountingSignInExpired': (l) => l.accountingSignInExpired,
   'acctDeliverNotConnected': (l) => l.acctDeliverNotConnected,
+  'acctKindTillDeposit': (l) => l.acctKindTillDeposit,
   'acctMapDelete': (l) => l.acctMapDelete,
   'acctMapKindTax': (l) => l.acctMapKindTax,
   'acctStateSubmit': (l) => l.acctStateSubmit,

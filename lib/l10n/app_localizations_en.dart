@@ -940,6 +940,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get acctKindTillDay => 'Day at the till';
 
   @override
+  String get acctKindTillDeposit => 'Till money at the bank';
+
+  @override
   String get acctKindTillPayment => 'Invoice paid at the till';
 
   @override

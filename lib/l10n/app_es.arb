@@ -441,6 +441,7 @@
   "acctKindSupplierPayment": "Pago a un proveedor",
   "acctKindTillCorrection": "Corrección en caja",
   "acctKindTillDay": "Día de caja",
+  "acctKindTillDeposit": "Dinero de la caja en el banco",
   "acctKindTillPayment": "Factura pagada en caja",
   "acctKindTillPaymentReversed": "Pago en caja anulado",
   "acctKindTillRefund": "Devolución en caja",

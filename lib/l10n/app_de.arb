@@ -441,6 +441,7 @@
   "acctKindSupplierPayment": "Zahlung an einen Lieferanten",
   "acctKindTillCorrection": "Korrektur an der Kasse",
   "acctKindTillDay": "Kassentag",
+  "acctKindTillDeposit": "Kassengeld bei der Bank",
   "acctKindTillPayment": "Rechnung an der Kasse bezahlt",
   "acctKindTillPaymentReversed": "Zahlung an der Kasse zurückgenommen",
   "acctKindTillRefund": "Rückzahlung an der Kasse",

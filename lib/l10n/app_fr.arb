@@ -441,6 +441,7 @@
   "acctKindSupplierPayment": "Paiement fournisseur",
   "acctKindTillCorrection": "Correction à la caisse",
   "acctKindTillDay": "Journée de caisse",
+  "acctKindTillDeposit": "Espèces de la caisse à la banque",
   "acctKindTillPayment": "Facture payée à la caisse",
   "acctKindTillPaymentReversed": "Paiement à la caisse annulé",
   "acctKindTillRefund": "Remboursement à la caisse",

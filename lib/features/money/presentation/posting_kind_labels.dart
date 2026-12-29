@@ -30,6 +30,7 @@ String postingKindLabel(AppLocalizations l10n, PostingKind kind) =>
       PostingKind.tillRefund => l10n.acctKindTillRefund,
       PostingKind.tillPayment => l10n.acctKindTillPayment,
       PostingKind.tillPaymentReversed => l10n.acctKindTillPaymentReversed,
+      PostingKind.tillDeposit => l10n.acctKindTillDeposit,
     };
 
 /// What the till adds to the text of the entry [p]: the receipts it sums up and

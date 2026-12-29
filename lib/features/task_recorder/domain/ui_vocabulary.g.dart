@@ -12133,6 +12133,7 @@ const Set<String> uiLabelKeys = {
   'acctKindSupplierPayment',
   'acctKindTillCorrection',
   'acctKindTillDay',
+  'acctKindTillDeposit',
   'acctKindTillPayment',
   'acctKindTillPaymentReversed',
   'acctKindTillRefund',

@@ -1257,6 +1257,10 @@
   "@acctKindTillDay": {
     "description": "Accounting: the posting kind of the sales of a closed day at the till."
   },
+  "acctKindTillDeposit": "Till money at the bank",
+  "@acctKindTillDeposit": {
+    "description": "Accounting: the posting kind of money brought from the till that a movement of the bank answers, or of its taking-back."
+  },
   "acctKindTillPayment": "Invoice paid at the till",
   "@acctKindTillPayment": {
     "description": "Accounting: the posting kind of the payment of an invoice at the till that was taken back later."

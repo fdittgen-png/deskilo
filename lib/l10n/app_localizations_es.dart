@@ -947,6 +947,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get acctKindTillDay => 'Día de caja';
 
   @override
+  String get acctKindTillDeposit => 'Dinero de la caja en el banco';
+
+  @override
   String get acctKindTillPayment => 'Factura pagada en caja';
 
   @override
