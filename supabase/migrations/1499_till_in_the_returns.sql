@@ -194,7 +194,7 @@ begin
   perform public.command_actor(p_workspace_id,
     case when public.has_permission(p_workspace_id, 'exportData') then 'exportData' else 'viewFinances' end,
     null, 'you may not read the books');
-  if p_issuer_site_id is null and p_from = date_trunc('month', p_from)::date and p_to = (p_from + interval '1 month')::date - 1
+  if p_issuer_site_id is null and p_from = date_trunc('month', p_from)::date and p_to = (p_from + make_interval(months => 1))::date - 1
      and exists (select 1 from public.workspaces w where w.id = p_workspace_id and upper(btrim(w.country_code)) = 'FR')
      and exists (select 1 from public.till_return_receipts(p_workspace_id, p_from, p_to) r where not r.left_out) then
     raise exception 'update the app first: its French sales report does not hold the sales at the till' using errcode = 'DKN02', detail = 'app_outdated';
