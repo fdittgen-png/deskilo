@@ -28,7 +28,9 @@ nothing). From the next migration the line after `-- risk:` is
 `-- apps: additive | needs app at least N | breaks apps below N`, required from 0898 by
 `test/lint/consumer_contract_test.dart` (an `additive` file drops and renames nothing and changes no function's parameters without defaults; the drop-and-recreate below is judged by the new list; `breaks apps below N` raises `deskilo_app_floor()` to N in the same file). The
 database job proves every released app's calls and columns are still served
-(`scripts/consumer_contract_check.sh`); say in the READY note, in one sentence, what an app of the
+(`scripts/consumer_contract_check.sh`), and that each name a released app reads out of an answer still
+stands in the function: it does not see a name that moved into another object, a value of another kind
+or one that became empty. Say in the READY note, in one sentence, what an app of the
 last release does after the change. Rules: AGENT_RULES, "Every migration ends with its version".
 
 ## 1. The number

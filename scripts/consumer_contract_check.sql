@@ -61,6 +61,11 @@ col_gone as (
      and not exists (
        select 1 from pg_attribute a join pg_class k on k.oid = a.attrelid join pg_namespace s on s.oid = k.relnamespace
         where s.nspname = 'public' and k.relname = rels.rel and a.attname = col and a.attnum > 0 and not a.attisdropped)
+     -- a function of one row of the table is read like a column of it
+     and not exists (
+       select 1 from pg_proc p join pg_class k on k.reltype = p.proargtypes[0]
+        where p.pronamespace = 'public'::regnamespace and k.relnamespace = p.pronamespace
+          and p.pronargs = 1 and k.relname = rels.rel and p.proname = col)
 )
 select msg, obj from fn_gone
 union all select msg, obj from fn_params
