@@ -29755,6 +29755,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Compare the memberships with people\'s home servers';
 
   @override
+  String get instanceJobNameMoveBefore =>
+      'Empty what was kept to undo a wrong arrival after a move';
+
+  @override
   String get instanceJobNamePaymentReconcile =>
       'Find out what became of open online payments';
 
@@ -40819,8 +40823,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String moveAccessEnded(String name) {
+    return '$name: The business has ended this membership. If that is a mistake, ask the business.';
+  }
+
+  @override
   String movePeopleCode(String date) {
     return 'Came on $date';
+  }
+
+  @override
+  String movePeopleCodeUntil(String date) {
+    return 'A new code waits until $date';
   }
 
   @override
@@ -40852,10 +40866,73 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get movePeopleEnd => 'End this membership';
+
+  @override
+  String get movePeopleEndFailed =>
+      'The membership was not ended. Check your connection and try again.';
+
+  @override
+  String get movePeopleEndForGood =>
+      'After this only a new code from you lets the person in, and what is personal from the old server never comes back.';
+
+  @override
+  String get movePeopleEndMeans =>
+      'This account loses the business at once, and the member record is as it was before. Its badges end too: make new ones. What the account did stays in the history under its name.';
+
+  @override
+  String get movePeopleEndReason => 'Reason, for the history';
+
+  @override
+  String movePeopleEndTitle(String name) {
+    return 'End the membership of $name?';
+  }
+
+  @override
+  String movePeopleEndedOn(String date, String reason) {
+    return 'Ended on $date. $reason';
+  }
+
+  @override
+  String get movePeopleEndedTitle => 'Ended memberships';
+
+  @override
   String get movePeopleNameless => 'Without a name';
 
   @override
+  String get movePeopleNewCode => 'New code';
+
+  @override
+  String get movePeopleNewCodeFailed =>
+      'No code was made. Check your connection and try again.';
+
+  @override
+  String get movePeopleNewCodeMake => 'Make the code';
+
+  @override
+  String get movePeopleNewCodeMeans =>
+      'With this code somebody becomes a member here without the old server. It works once and for seven days, and a newer code ends it. What is personal, such as stars and favourites, waits for the code of the old server.';
+
+  @override
+  String get movePeopleNewCodeRights =>
+      'This person has administrative rights. Whoever types the code gets them.';
+
+  @override
+  String movePeopleNewCodeShown(String date, String page) {
+    return 'This code is shown only now and is good until $date. Give it to the person yourself. They type it on the page “$page”.';
+  }
+
+  @override
+  String movePeopleNewCodeTitle(String name) {
+    return 'New code for $name';
+  }
+
+  @override
   String get movePeopleNone => 'Nobody has this name.';
+
+  @override
+  String get movePeopleOther =>
+      'Somebody else has the code of this person. Ask who came.';
 
   @override
   String get movePeoplePaused =>
@@ -53960,8 +54037,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved.';
 
   @override
+  String refusalMoveCodeExpired(String day) {
+    return 'This code was good until $day. Ask the owner of the business for a new one.';
+  }
+
+  @override
   String get refusalMoveCodeMember =>
       'This account is a member of the business already. Sign in with the account the code belongs to.';
+
+  @override
+  String get refusalMoveCodeReplaced =>
+      'There is a newer code. Ask the owner of the business for it.';
 
   @override
   String get refusalMoveCodeRests =>
@@ -53986,6 +54072,26 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get refusalMoveEndLate =>
+      'This is possible for thirty days after somebody came. End the membership in the member list.';
+
+  @override
+  String get refusalMoveEndNotHere =>
+      'Nobody came for this person with a code in the last thirty days.';
+
+  @override
+  String get refusalMoveEndReason =>
+      'Say in a few words why this membership ends.';
+
+  @override
+  String get refusalMoveEndSelf =>
+      'The membership of an owner is not ended here.';
+
+  @override
+  String get refusalMoveEnded =>
+      'The business has ended this membership. If that is a mistake, ask the business.';
+
+  @override
   String get refusalMoveGone =>
       'The business does not let this membership in any more. Ask its owner.';
 
@@ -54000,6 +54106,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalMoveOtherBusiness =>
       'This place was made for another business.';
+
+  @override
+  String get refusalMoveOwnerTaken =>
+      'Somebody has come for this person meanwhile. Read the list again.';
+
+  @override
+  String get refusalMoveOwnerUnknown =>
+      'This person did not come with the business. Invite them instead.';
 
   @override
   String get refusalMovePaused =>

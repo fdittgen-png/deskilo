@@ -377,6 +377,12 @@ dump in *Backup* above, taken and verified, before anything runs. The
 forward-fix rule still holds; the tag only tells you which upgrades need a
 backup you have actually restored once.
 
+A migration that stops with `deadlock detected` (SQLSTATE 40P01) met another
+process of the database, each waiting for a table the other one held. It runs as
+one transaction, so it has changed nothing: start the same migration again, then
+go on with the next. If it stops the same way again, look for the other process
+in the database log, where the lines after the error name both.
+
 ## MCP: controlled activation, rollback and recovery (#1633)
 
 MCP (assistants acting for a person) ships **off**. Native sign-in and

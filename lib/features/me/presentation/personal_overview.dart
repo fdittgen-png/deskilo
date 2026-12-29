@@ -30,6 +30,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../profile/providers/profile_providers.dart';
 import '../../visits/presentation/my_visits_section.dart';
 import '../../workspace/domain/workspace.dart';
+import '../../workspace/presentation/widgets/ended_access.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/personal_spaces_view.dart';
 import '../domain/getting_started.dart';
@@ -131,6 +132,7 @@ class _Sections extends StatelessWidget {
       final settled = facts.values.every((known) => known != null);
       const gap = SizedBox(height: MeSpace.s2);
       final sections = <Widget>[
+        const EndedAccess(),
         if (room.maxWidth >= least)
           const Row(
             key: ValueKey('me-overview-expanded'),

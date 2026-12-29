@@ -41,7 +41,16 @@ String? moveCodeRefusalText(AppLocalizations l10n, String? code, String details)
     DkCode.dkr32 => l10n.refusalMoveCodeTries,
     DkCode.dkr33 => l10n.refusalMoveNoCode,
     DkCode.dkr34 => l10n.refusalMovePaused,
+    DkCode.dkr35 when details.contains('"ended"') => l10n.refusalMoveEnded,
     DkCode.dkr35 => l10n.refusalMoveGone,
+    DkCode.dkr36 when details.contains('"replaced"') => l10n.refusalMoveCodeReplaced,
+    DkCode.dkr36 when details.contains('"expired"') => l10n.refusalMoveCodeExpired(_dayOf(l10n, details)),
+    DkCode.dkr36 when details.contains('"unknown"') => l10n.refusalMoveOwnerUnknown,
+    DkCode.dkr36 when details.contains('"taken"') => l10n.refusalMoveOwnerTaken,
+    DkCode.dkr36 when details.contains('"reason_missing"') => l10n.refusalMoveEndReason,
+    DkCode.dkr36 when details.contains('"self"') => l10n.refusalMoveEndSelf,
+    DkCode.dkr36 when details.contains('"not_here"') => l10n.refusalMoveEndNotHere,
+    DkCode.dkr36 when details.contains('"too_late"') => l10n.refusalMoveEndLate,
     _ => null,
   };
 

@@ -73,7 +73,7 @@ void main() {
     expect(MoveAnswer.fromJson(jsonDecode('{"refused": "${DkCode.dkr28}", "reason": "unknown"}')), isA<MoveRefused>());
     expect(movedPeopleFromJson(jsonDecode('{"arrived": false, "people": []}')), isNull);
     final people = movedPeopleFromJson(jsonDecode('{"arrived": true, "people": [{"member_id": "m", "name": "Anna", "how": "without_code", "rooms": ["test"], "status": "active"}]}'));
-    expect(people!.single.room, MoveRoom.test);
+    expect(people!.people.single.room, MoveRoom.test);
     expect(MoveArrival.fromWire('else'), MoveArrival.withoutCode, reason: 'an unknown word proves nothing');
   });
 
@@ -172,10 +172,10 @@ void main() {
 
   testWidgets('the owner reads who came with a code, who without, and who has not come', (tester) async {
     await _open(tester, const BusinessMoveScreen(), FakeBusinessMoveRepository());
-    expect(tester.widget<Text>(_key('move-people-count')).data, '1 of 3 people came with their code');
+    expect(tester.widget<Text>(_key('move-people-count')).data, '1 of 4 people came with their code');
     expect(tester.widget<Text>(_key('move-people-without')).data, '1 person without a code');
     expect(find.textContaining('without a code, in the live room'), findsOneWidget);
-    expect(find.text('Has not come yet'), findsOneWidget);
+    expect(find.text('Has not come yet'), findsNWidgets(2));
     await tester.enterText(_key('move-people-search'), 'marta');
     await tester.pumpAndSettle();
     expect(_key('move-person-demo-moved-3'), findsOneWidget);

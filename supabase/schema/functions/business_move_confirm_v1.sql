@@ -20,9 +20,10 @@ begin
       perform public.refuse('DKR32', jsonb_build_object('reason', 'tries'), 'too many wrong codes: wait an hour');
     end if;
     return public.business_move_confirm(p_code);
-  exception when sqlstate 'DKR28' or sqlstate 'DKR29' or sqlstate 'DKR30' or sqlstate 'DKR31' or sqlstate 'DKR32' or sqlstate 'DKR35' then
+  exception when sqlstate 'DKR28' or sqlstate 'DKR29' or sqlstate 'DKR30' or sqlstate 'DKR31' or sqlstate 'DKR32' or sqlstate 'DKR35' or sqlstate 'DKR36' then
     get stacked diagnostics v_state = returned_sqlstate, v_said = message_text, v_detail = pg_exception_detail;
   end;
+  if v_state = 'DKR29' then perform public.business_move_note_other(p_code); end if;
   if v_state = 'DKR28' then
     insert into public.business_move_tries as t (user_id, tries, since) values (v_who, 1, now())
     on conflict (user_id) do update set tries = case when t.since > now() - make_interval(hours => 1) then t.tries + 1 else 1 end,

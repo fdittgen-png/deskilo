@@ -15,6 +15,7 @@ import '../../../../core/ui/labeled_rows.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/business_move_people.dart';
 import '../../providers/business_people_providers.dart';
+import 'business_move_person.dart';
 
 /// The list of the owner; nothing at all for a business that did not come from another server.
 class BusinessMovePeople extends ConsumerWidget {
@@ -23,20 +24,22 @@ class BusinessMovePeople extends ConsumerWidget {
   final String workspaceId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => AsyncReadBody<List<MovedPerson>?>.part(
+  Widget build(BuildContext context, WidgetRef ref) => AsyncReadBody<MovedPeople?>.part(
     value: ref.watch(businessMovePeopleProvider(workspaceId)),
     onRetry: () => ref.read(readMovePeopleAgainProvider)(workspaceId),
     retryKey: const ValueKey('move-people-retry'),
     refusal: (error) => knownRefusalText(context.l10n, error),
-    data: (people) => people == null ? const SizedBox.shrink() : _People(people),
+    data: (people) => people == null ? const SizedBox.shrink() : _People(workspaceId, people.people, people.ended),
   );
 }
 
-/// The count, the search and the [people].
+/// The count, the search, the [people] and the memberships that were [ended].
 class _People extends StatefulWidget {
-  const _People(this.people);
+  const _People(this.workspaceId, this.people, this.ended);
 
+  final String workspaceId;
   final List<MovedPerson> people;
+  final List<EndedMembership> ended;
 
   @override
   State<_People> createState() => _PeopleState();
@@ -95,13 +98,18 @@ class _PeopleState extends State<_People> {
         ),
         const SizedBox(height: AppSpacing.sm),
         if (shown.isEmpty) Text(l10n.movePeopleNone, key: const ValueKey('move-people-none')),
-        for (final p in shown)
-          ListTile(
-            key: ValueKey('move-person-${p.memberId}'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(p.name.isEmpty ? l10n.movePeopleNameless : p.name),
-            subtitle: Text(_how(l10n, p)),
-          ),
+        for (final p in shown) BusinessMovePerson(workspaceId: widget.workspaceId, person: p, how: _how(l10n, p)),
+        if (widget.ended.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.md),
+          SectionHeading(l10n.movePeopleEndedTitle),
+          for (final (i, e) in widget.ended.indexed)
+            ListTile(
+              key: ValueKey('move-ended-$i'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(e.name.isEmpty ? l10n.movePeopleNameless : e.name),
+              subtitle: Text(l10n.movePeopleEndedOn(appFormatOf(context).date(e.endedAt), e.reason)),
+            ),
+        ],
       ],
     );
   }

@@ -4,15 +4,15 @@
 # a payment or a payout that waits. Restates invoice_dunning_state_core, request_invoice_writeoff and
 # record_invoice_reminder whole from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed
 # schema), which carry the earlier patches. pgTAP one_balance.sql runs every changed branch.
-bank_line_money_in@1514
-begin_reminder_email_v1@1514
-business_receivables_page_v1@1514
-business_receivables_summary_v1@1514
-invoice_dunning_state_core@1514
-my_finance_overview_v2@1514
-project_documents@1514
-project_overview@1514
-recheck_invoice_payment_part@1514
-record_invoice_reminder@1514
-request_invoice_writeoff@1514
-standalone_invoice_deposit_lines@1514
+bank_line_money_in@1516
+begin_reminder_email_v1@1516
+business_receivables_page_v1@1516
+business_receivables_summary_v1@1516
+invoice_dunning_state_core@1516
+my_finance_overview_v2@1516
+project_documents@1516
+project_overview@1516
+recheck_invoice_payment_part@1516
+record_invoice_reminder@1516
+request_invoice_writeoff@1516
+standalone_invoice_deposit_lines@1516

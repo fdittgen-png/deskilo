@@ -414,6 +414,19 @@ A business can go to another DesKilo server whole, with everything in it. The ow
 
 A business with members is not moved yet.
 
+**When somebody cannot read a code on the old server**
+
+On the page **Move to another server** the owner sees the people of the business and who has come. At each person who has not come there is **New code**. This code works once, for that person only, and for seven days; a newer one ends it. The app shows it once: give it to the person yourself, not in a group. The person types it on the same page **I was a member before**. The list says of whoever came this way that they came without a code. Stars, favourites and other personal things wait until the person also types their code of the old server.
+
+**When the wrong person has come**
+
+1. Press **End this membership** at that person. You find it for thirty days after they came.
+2. Read what happens: the account loses the business at once, on every device and for every assistant. What it had connected ends too, such as devices, invitations it sent and the badges of the member record. Make new badges for the right person.
+3. Write the reason. It stands in the history below the list.
+4. Make a new code for the right person. The old codes of this member record never work again, and what is personal from the old server never comes back.
+
+**Somebody else has the code of this person** at a name means that another account typed the right code of the old server. Ask who came, and end the membership if it was the wrong person.
+
 **See also:** [The steps of the owner](User-Guide#move-a-business-to-another-server)
 
 <!-- anchor: setup.place.overview -->

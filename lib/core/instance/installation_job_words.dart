@@ -43,6 +43,7 @@ final _titles = <String, String Function(AppLocalizations)>{
   'session-room-hire': (l10n) => l10n.instanceJobNameSessionRoomHire,
   'trace-timings-retention': (l10n) => l10n.instanceJobNameTraceTimingsRetention,
   'einvoice-receive': (l10n) => l10n.instanceJobNameEinvoiceReceive,
+  'move-before': (l10n) => l10n.instanceJobNameMoveBefore,
   'take-on-values': (l10n) => l10n.instanceJobNameTakeOnValues,
   'whatsapp-group-marks': (l10n) => l10n.instanceJobNameWhatsappGroupMarks,
   'business-outbox': (l10n) => l10n.instanceJobNameBusinessOutbox,

@@ -14,7 +14,7 @@ import '../../../../core/ui/inline_banner.dart';
 import '../../providers/business_people_providers.dart';
 
 /// The [code] in groups of four, as a person reads and types it.
-String _inGroups(String code) => [
+String codeInGroups(String code) => [
   for (var i = 0; i < code.length; i += 4) code.substring(i, i + 4 > code.length ? code.length : i + 4),
 ].join(' ');
 
@@ -82,7 +82,7 @@ class _MovedCodeState extends ConsumerState<MovedCode> {
       spacing: AppSpacing.sm,
       children: [
         SelectableText(
-          _inGroups(code),
+          codeInGroups(code),
           key: const ValueKey('business-moved-code'),
           style: Theme.of(context).textTheme.headlineSmall,
         ),

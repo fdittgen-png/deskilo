@@ -51,6 +51,7 @@
   "instanceJobNameSessionRoomHire": "Facturar las salas que alquilaron los profesionales",
   "instanceJobNameTraceTimingsRetention": "Eliminar los tiempos antiguos de los formularios",
   "instanceJobNameEinvoiceReceive": "Obtener las facturas electrónicas de los proveedores",
+  "instanceJobNameMoveBefore": "Vaciar lo que se guardaba para deshacer una llegada tras un traslado",
   "instanceJobNameTakeOnValues": "Vaciar archivos antiguos traídos de otro sistema",
   "instanceJobNameWhatsappGroupMarks": "Eliminar las notas de grupos de WhatsApp de quienes se fueron",
   "instanceJobNameBusinessOutbox": "Enviar mensajes a empresas en otros servidores",
