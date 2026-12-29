@@ -7,7 +7,6 @@ import 'package:deskilo/features/stock/domain/item_groups.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_config_commands.dart';
 import 'package:deskilo/features/stock/domain/stock_drafts.dart';
-import 'package:deskilo/features/stock/domain/stock_refusal.dart';
 import 'package:deskilo/features/stock/domain/stock_registry.dart';
 import 'package:deskilo/features/stock/domain/stock_service_creator.dart';
 import 'package:deskilo/features/stock/domain/stock_variants.dart';
@@ -81,7 +80,7 @@ class _Server implements StockServiceCreator, StockConfigCommands, StockRegistry
   @override
   Future<StockSaved> saveVariants(String workspaceId, String itemId, {required List<StockVariant> variants, required int expectedRevision, required String requestId}) async =>
       _once('variants', requestId, '${[for (final v in variants) v.toJson()]}', expectedRevision, () {
-        kept = [for (final (i, v) in variants.indexed) StockVariant(id: v.id ?? 'v-${++_ids}', values: v.values, priceCents: v.priceCents, active: v.active, label: '')];
+        kept = [for (final v in variants) StockVariant(id: v.id ?? 'v-${++_ids}', values: v.values, priceCents: v.priceCents, active: v.active, label: '')];
         _put();
       });
 

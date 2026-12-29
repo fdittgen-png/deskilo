@@ -106011,6 +106011,18 @@ abstract class AppLocalizations {
   /// A part of an item, in the list of what was saved
   ///
   /// In en, this message translates to:
+  /// **'what it is made of'**
+  String get stockItemPartComponents;
+
+  /// A part of an item, in the list of what was saved
+  ///
+  /// In en, this message translates to:
+  /// **'group'**
+  String get stockItemPartGroup;
+
+  /// A part of an item, in the list of what was saved
+  ///
+  /// In en, this message translates to:
   /// **'home place'**
   String get stockItemPartHome;
 
@@ -106019,6 +106031,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'the new item'**
   String get stockItemPartItem;
+
+  /// A part of an item, in the list of what was saved
+  ///
+  /// In en, this message translates to:
+  /// **'that it is for sale'**
+  String get stockItemPartOnSale;
 
   /// A part of an item, in the list of what was saved
   ///
@@ -106037,6 +106055,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'unit, barcode, and whether you sell or buy it'**
   String get stockItemPartSettings;
+
+  /// A part of an item, in the list of what was saved
+  ///
+  /// In en, this message translates to:
+  /// **'sizes and colours'**
+  String get stockItemPartVariants;
 
   /// #4480 the page of one stock item: a line or a message
   ///

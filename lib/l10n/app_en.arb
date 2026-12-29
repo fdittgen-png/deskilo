@@ -91060,12 +91060,24 @@
   "@stockItemNothingOnHand": {
     "description": "#4480 the page of one stock item: a line or a message"
   },
+  "stockItemPartComponents": "what it is made of",
+  "@stockItemPartComponents": {
+    "description": "A part of an item, in the list of what was saved"
+  },
+  "stockItemPartGroup": "group",
+  "@stockItemPartGroup": {
+    "description": "A part of an item, in the list of what was saved"
+  },
   "stockItemPartHome": "home place",
   "@stockItemPartHome": {
     "description": "A part of an item, in the list of what was saved"
   },
   "stockItemPartItem": "the new item",
   "@stockItemPartItem": {
+    "description": "A part of an item, in the list of what was saved"
+  },
+  "stockItemPartOnSale": "that it is for sale",
+  "@stockItemPartOnSale": {
     "description": "A part of an item, in the list of what was saved"
   },
   "stockItemPartSaleUnit": "sale unit",
@@ -91078,6 +91090,10 @@
   },
   "stockItemPartSettings": "unit, barcode, and whether you sell or buy it",
   "@stockItemPartSettings": {
+    "description": "A part of an item, in the list of what was saved"
+  },
+  "stockItemPartVariants": "sizes and colours",
+  "@stockItemPartVariants": {
     "description": "A part of an item, in the list of what was saved"
   },
   "stockItemPlacesTitle": "Where it is",

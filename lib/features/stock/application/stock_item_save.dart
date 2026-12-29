@@ -269,7 +269,8 @@ class StockItemSave {
     moved = null;
     if (itemId == null) await _make(values);
     // asked again after each part: a group writes some of the settings itself, and what it wrote is not sent once more
-    while (values.changedFrom(_stored!).firstOrNull case final part?) {
+    for (var left = values.changedFrom(_stored!); left.isNotEmpty; left = values.changedFrom(_stored!)) {
+      final part = left.first;
       // held back until its last part, whatever else is sent before
       final sending = part == StockItemPart.settings && values._saleLast(_stored!) ? values._heldBack : values;
       try {
@@ -447,7 +448,7 @@ class StockItemSave {
     final ids = {for (final v in await commands.variants(workspaceId, item)) variantKey(v): v.id};
     return [
       for (final v in variants)
-        v.id != null ? v : StockVariant(id: ids[variantKey(v)], values: v.values, priceCents: v.priceCents, active: v.active, label: v.label),
+        if (v.id != null) v else StockVariant(id: ids[variantKey(v)], values: v.values, priceCents: v.priceCents, active: v.active, label: v.label),
     ];
   }
 
@@ -470,7 +471,8 @@ class StockItemSave {
       units: more?.units ?? config.units,
       codes: [
         if (more != null) ...[
-          if (values.barcode.isNotEmpty) held == null ? StockCodeDraft(code: values.barcode, kind: 'own') : _code(values.barcode, held),
+          if (values.barcode.isNotEmpty)
+            if (held == null) StockCodeDraft(code: values.barcode, kind: 'own') else _code(values.barcode, held),
           ...more.codes,
         ] else for (final c in config.codes)
           if (!identical(c, held)) c else if (values.barcode.isNotEmpty) _code(values.barcode, held!),

@@ -69951,10 +69951,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockItemNothingOnHand => 'No hay nada en existencias.';
 
   @override
+  String get stockItemPartComponents => 'de qué se compone';
+
+  @override
+  String get stockItemPartGroup => 'grupo';
+
+  @override
   String get stockItemPartHome => 'ubicación';
 
   @override
   String get stockItemPartItem => 'el artículo nuevo';
+
+  @override
+  String get stockItemPartOnSale => 'que está a la venta';
 
   @override
   String get stockItemPartSaleUnit => 'unidad de venta';
@@ -69966,6 +69975,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get stockItemPartSettings =>
       'unidad, código de barras y si se vende o se compra';
+
+  @override
+  String get stockItemPartVariants => 'tallas y colores';
 
   @override
   String get stockItemPlacesTitle => 'Dónde está';

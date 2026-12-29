@@ -70273,10 +70273,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockItemNothingOnHand => 'Aucun n’est en stock.';
 
   @override
+  String get stockItemPartComponents => 'ce qui le compose';
+
+  @override
+  String get stockItemPartGroup => 'groupe';
+
+  @override
   String get stockItemPartHome => 'emplacement';
 
   @override
   String get stockItemPartItem => 'le nouvel article';
+
+  @override
+  String get stockItemPartOnSale => 'la mise en vente';
 
   @override
   String get stockItemPartSaleUnit => 'unité de vente';
@@ -70287,6 +70296,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get stockItemPartSettings =>
       'unité, code-barres et le fait de le vendre ou de l’acheter';
+
+  @override
+  String get stockItemPartVariants => 'tailles et couleurs';
 
   @override
   String get stockItemPlacesTitle => 'Où il se trouve';
