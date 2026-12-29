@@ -4,8 +4,9 @@ import hashlib
 import json
 import re
 import time
+import uuid
 
-from lib.business_copy import COLUMNS, PERSON, READ_ONLY, CannotLook, Refused, fingerprint, lists, literal, new_folder, parts_of, quoted
+from lib.business_copy import COLUMNS, PERSON, READ_ONLY, CannotLook, Refused, answers, computed, fingerprint, in_a_copy, lists, literal, new_folder, parts_of, quoted
 
 
 
@@ -22,12 +23,6 @@ SECRETS = ("select coalesce(jsonb_agg(distinct v), '[]')::text from (select decr
                                  stored('counter_tse_connections', 'c.key = any(public.counter_tse_secret_keys())')]) + ") s where v <> '';")
 # From LONG characters on a value is looked for inside a text; a shorter one only as the whole of a text, or every figure would match.
 LONG, SHORT = 8, 4
-ESCAPES = {'\\': '\\\\', '\b': '\\b', '\f': '\\f', '\n': '\\n', '\r': '\\r', '\t': '\\t', '\v': '\\v'}
-
-
-def in_a_copy(text):
-    """[text] as COPY writes it."""
-    return re.sub(r'[\\\b\f\n\r\t\v]', lambda m: ESCAPES[m[0]], text)
 
 
 def facts(rule, business):
@@ -45,6 +40,9 @@ def facts(rule, business):
   'columns', {COLUMNS},
   'flagged', (select coalesce(jsonb_agg(f.name order by f.name), '[]') from ({rule.flagged}) f(name)),
   'businesses', to_jsonb({businesses}),
+  'owner', (select m.user_id from public.members m join public.workspaces w on w.id = m.workspace_id
+             where w.id = any({businesses}) and m.is_owner and m.user_id is not null
+             order by (w.environment = 'prod') desc, (m.user_id = w.created_by) desc, m.created_datetime, m.id limit 1),
   'at_rest', (select coalesce(jsonb_agg(jsonb_build_object('business', r.workspace_id, 'since', r.rested_at, 'reason', r.reason, 'rights_used', r.rights_used)
                                         order by r.workspace_id), '[]') from public.businesses_at_rest r where r.workspace_id = any({businesses})),
   'written_at_rest', to_jsonb(public.records_of_access_at_rest()),
@@ -163,19 +161,23 @@ def out(db, business, path):
         may_go(rule, known)
         parts = questions(rule, known, businesses)
         (folder / 'tables').mkdir(mode=0o700)
+        rooms = 'array[' + ', '.join(map(literal, known['businesses'])) + ']::uuid[]'
+        asked = answers(rooms, known.get('owner') or str(uuid.UUID(int=0)), computed(known['columns']))
         # The same facts once more, now in the snapshot of the rows: what changed in between would not fit the queries.
-        with db.session(READ_ONLY + mark('facts') + question + '\n' + mark('secrets') + SECRETS + '\n' + ''.join(
+        with db.session(READ_ONLY + mark('facts') + question + '\n' + mark('secrets') + SECRETS + '\n' +
+                        mark('answers') + asked + '\n' + ''.join(
                 f'{mark(table)}copy ({query}) to stdout;\n' for table, _, _, query in parts) + mark('end') + 'rollback;\n') as answer:
             now = part(answer, 'facts')
-            if any(now[k] != known[k] for k in ('schema', 'columns', 'businesses', 'stops')):
+            if any(now[k] != known[k] for k in ('schema', 'columns', 'businesses', 'stops', 'owner') if k in known):
                 raise CannotLook('the server changed while it was read: start again')
             search = Search(part(answer, 'secrets'))
+            said = part(answer, 'answers')
             held = read_rows(answer, parts, folder, search)
         if search.found:
             raise Refused(*(f'{name} holds a value this server keeps as a secret: take it out there, change the key, then copy again'
                             for name in sorted(search.found)))
         manifest = {
-            'format': 1, 'made_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'server': now['server'], 'schema': now['schema'],
+            'format': 2, 'owner': now.get('owner'), 'answers': said, 'made_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'server': now['server'], 'schema': now['schema'],
             'fingerprint': fingerprint(now['columns']), 'columns': now['columns'], 'businesses': now['businesses'],
             'sequences': now['sequences'], 'files_not_here': now['files'], 'left_behind': now['left'], 'tables': held,
             # Who rested when this was read, and the tables that grow at rest all the same: a comparison of two copies expects

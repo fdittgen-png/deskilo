@@ -69,6 +69,10 @@ const Map<String, int> _catchAllReviewed = {
   // error with its reason word in maintenance_runs. Three more are those the drains always had around an answer that is no
   // JSON, one the one the count plans always had. pgTAP 1496 to 1498 run them.
   'jobs_go_on_after_a_failure.sql': 30,
+  // the same jobs restated, with the handlers they had: fifteen. Five more stand around the mark that puts a record behind
+  // those that wait: a row that cannot be written at all may not end the run, and its failure is kept by the handler around
+  // it. Each ends the run when the server does. pgTAP 1503 to 1505 run them.
+  'past_what_is_stuck.sql': 20,
   // a run over many businesses and customers: a fault of the server at one of them may not stop the others. Each handler
   // leaves a collision of two runs to the next run and writes every other error down with its code, for whoever issues
   // invoices to read; none is silent. pgTAP 918 and 954 run them.

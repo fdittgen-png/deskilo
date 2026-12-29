@@ -43,7 +43,8 @@ COLUMNS = """(select jsonb_object_agg(t, c) from (
 
 
 class CannotLook(Exception):
-    """No answer: that is never the same as a good one. Exit 2."""
+    """No answer: that is never the same as a good one. Exit 2. [state] is the code of the database, if it gave one."""
+    state = None
 
 
 class Refused(Exception):
@@ -60,6 +61,10 @@ class Lists:
         self.stops = self._lines('stops')
         self.left = {name: condition for name, condition, _ in self._lines('left')}
         self.flagged = self.block('flagged')
+        self.changes = {name.strip(): how for how, names, _ in self._lines('changes') for name in names.split(',')}
+        self.keeps_person = {name.strip() for names, _ in self._lines('keeps') for name in names.split(',')}
+        self.parents = {name: decision for name, decision in self._decisions('parents').items()}
+        self.lifted = [name for name, decision in self._decisions('counters').items() if decision == 'lifted']
 
     def block(self, tag):
         """What stands between the two dollar tags [tag]."""
@@ -112,6 +117,29 @@ def literal(text):
 
 
 
+UNESCAPES = {'b': '\b', 'f': '\f', 'n': '\n', 'r': '\r', 't': '\t', 'v': '\v'}
+NULL = '\\N'
+# One field, and one whole line, exactly as COPY writes them: no line end inside, and never the line that ends the data.
+FIELD = r'(?:(?:[^\\\x00\r\n\t]|\\[\\bfnrtv])*|\\N)'
+LINE = re.compile(rf'{FIELD}(?:\t{FIELD})*\n')
+ESCAPES = {'\\': '\\\\', '\b': '\\b', '\f': '\\f', '\n': '\\n', '\r': '\\r', '\t': '\\t', '\v': '\\v'}
+
+
+def in_a_copy(text):
+    """[text] as COPY writes it."""
+    return re.sub(r'[\\\b\f\n\r\t\v]', lambda m: ESCAPES[m[0]], text)
+
+
+def value(field):
+    """A field of a copy as text, or None."""
+    return None if field == NULL else re.sub(r'\\(.)', lambda m: UNESCAPES.get(m[1], m[1]), field)
+
+
+def field(text):
+    """The other way round: [text], or None, as a field of a copy."""
+    return NULL if text is None else in_a_copy(str(text))
+
+
 def as_data(value):
     """SQL for [value] as JSON. It is written in letters and figures only, so no quote, backslash or line break of it can end a
     statement or be read as a command of psql."""
@@ -121,6 +149,28 @@ def as_data(value):
 def plain(text):
     """[text] without control characters, to be printed."""
     return ''.join(c if c.isprintable() else '?' for c in str(text))
+
+
+def answers(rooms, owner, generated):
+    """SQL for what the checks of the app say about the [rooms], asked as their [owner]: how each invoice's signature is judged, what does
+    not add up in the books, and the values the server computes itself. One line of JSON, the same on both servers."""
+    own = f"array(select m.workspace_id from public.members m where m.user_id = {literal(owner)} and m.is_owner and m.workspace_id = any({rooms}))"
+    made = ', '.join(f"{literal(f'{t}.{c}')}, (select md5(coalesce(string_agg(t.id || ' ' || coalesce(t.{quoted(c)}::text, ''), ',' order by t.id), '')) "
+                     f'from public.{quoted(t)} t where t.workspace_id = any({rooms}))' for t, c in generated)
+    claims = literal(json.dumps({'sub': owner, 'role': 'authenticated'}))
+    return f"""do $claims$ begin perform set_config('request.jwt.claims', {claims}, true); end $claims$;
+select jsonb_build_object(
+  'signatures', (select coalesce(jsonb_object_agg(s.id, s.said), '{{}}') from (
+     select i.id, public.verify_invoice_signature(i.id) as said from public.invoices i where i.workspace_id = any({own})) s),
+  'books', (select coalesce(jsonb_agg(r.said order by r.said collate "C"), '[]') from (
+     select md5(f::text) as said from unnest({own}) w, lateral public.reconcile_workspace(w) f) r),
+  'computed', jsonb_build_object({made}))::text;
+do $claims$ begin perform set_config('request.jwt.claims', '', true); end $claims$;"""
+
+
+def computed(columns):
+    """The columns the server computes itself: they are not in a copy, only compared."""
+    return [(t, c) for t in sorted(columns) for c in sorted(columns[t]) if columns[t][c][2] and 'workspace_id' in columns[t]]
 
 
 def parts_of(rule, columns):
@@ -172,8 +222,32 @@ class Database:
             return
         said.seek(0)
         state = re.search(rb'ERROR:\s+([0-9A-Z]{5})\b', said.read())
-        raise CannotLook(f'the database refused a question (SQLSTATE {state[1].decode()})' if state else
-                         f'psql ended with {child.returncode}: the database was not reached, or the connection broke') from None
+        failed = CannotLook(f'the database refused a question (SQLSTATE {state[1].decode()})' if state else
+                            f'psql ended with {child.returncode}: the database was not reached, or the connection broke')
+        failed.state = state and state[1].decode()
+        raise failed from None
+
+    @contextlib.contextmanager
+    def talk(self):
+        """One session that is asked step by step, so that a step can depend on the answer before it. Nothing is committed unless the
+        caller asks for it: when the session ends in any other way, the server undoes the transaction."""
+        with tempfile.TemporaryFile() as said:
+            try:
+                child = subprocess.Popen([*self.psql, '-XqAt', '-v', 'ON_ERROR_STOP=1', '-v', 'VERBOSITY=sqlstate'], env=self.env,
+                                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=said)
+            except OSError as e:
+                raise CannotLook(f'psql did not start: {type(e).__name__}') from None
+            try:
+                yield Talk(child, lambda: self._ended(child, said))
+                child.stdin.close()
+                with contextlib.suppress(subprocess.TimeoutExpired):
+                    child.wait(timeout=10)
+            finally:
+                child.kill()
+                child.wait()
+                child.stdout.close()
+                with contextlib.suppress(OSError):
+                    child.stdin.close()
 
     @contextlib.contextmanager
     def session(self, sql):
@@ -212,6 +286,53 @@ class Database:
         """The lines the database answers to [sql], read only."""
         with self.session(READ_ONLY + sql + '\nrollback;\n') as answer:
             return [line.decode().rstrip('\n') for line in answer]
+
+
+class Talk:
+    """The questions and answers of one open session. [ended] says why it ended when an answer does not come."""
+
+    def __init__(self, child, ended):
+        self.child, self.ended, self.asked = child, ended, 0
+
+    def _send(self, parts):
+        """Writes [parts] one after the other. A session that is gone is noticed by the one who waits for the answer."""
+        with contextlib.suppress(OSError):
+            for part in parts:
+                self.child.stdin.write(part.encode())
+            self.child.stdin.flush()
+
+    def lines(self, *parts):
+        """Sends SQL and gives its answer line by line, as bytes. The answer has to be read to its end."""
+        self.asked += 1
+        mark = f'\\@done {self.asked}'
+        writer = threading.Thread(target=self._send, args=([*parts, f"\n\\echo '\\{mark}'\n"],), daemon=True)
+        writer.start()
+        while (line := self.child.stdout.readline()) != f'{mark}\n'.encode():
+            if not line:
+                self.ended()
+                raise CannotLook('the connection ended before the answer')
+            yield line
+        writer.join()
+
+    def ask(self, sql):
+        """The lines the database answers to [sql]."""
+        return [line.decode().rstrip('\n') for line in self.lines(sql)]
+
+    def load(self, table, columns, rows):
+        """Writes [rows] into [table]. Whoever calls it: each row is looked at here, all of them before the first is sent. One that is not
+        exactly one line with a field for each column ends the run, because psql would read what follows it as a command."""
+        looked = []
+        for row in rows:
+            if not LINE.fullmatch(row) or row.count('\t') != len(columns) - 1:
+                raise CannotLook(f'a row for {table} is not one whole line: nothing was written')
+            looked.append(row)
+        try:
+            for _ in self.lines(f"copy public.{quoted(table)} ({', '.join(map(quoted, columns))}) from stdin;\n", *looked, '\\.\n'):
+                pass
+        except CannotLook as e:
+            failed = CannotLook(f'{table}: {e}')
+            failed.state = e.state
+            raise failed from None
 
 
 class Interrupted(BaseException):

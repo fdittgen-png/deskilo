@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // scripts/business_move.py without a database: where it writes, what it keeps to itself and how it ends. That it copies a
-// business whole and finds what does not fit is shown on two real databases by scripts/business_move_check.sh.
+// business whole, finds what does not fit and brings the business in is shown on two real databases by
+// scripts/business_move_check.sh and scripts/business_move_in_check.sh.
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'database_stand_ins.dart';
@@ -27,7 +29,8 @@ case "$in" in *"read only"*"row_security = off"*) ;; *) echo "it may write" >&2;
 printf '\\@facts\n%s\n' "$FACTS"
 case "$in" in *'\\@secrets'*) ;; *) exit 0 ;; esac
 printf '\\@secrets\n%s\n' "$SECRETS"
-printf '%s\n' "$in" | sed -n "s/^.echo '..@\(.*\)'$/\1/p" | tail -n +3 | while read -r table; do
+printf '\\@answers\n%s\n' '{"signatures": {}, "books": [], "computed": {}}'
+printf '%s\n' "$in" | sed -n "s/^.echo '..@\(.*\)'$/\1/p" | tail -n +4 | while read -r table; do
   printf '\\@%s\n' "$table"
   case "$table" in
     workspaces) printf '00000000-0000-4000-8000-000000000001\tHouse\n' ;;
@@ -57,7 +60,7 @@ Future<StandInRun> _run(List<String> arguments, {String level = 'Ground', Map<St
       environment: {
         'BUSINESS_MOVE_DATABASE_URL': 'postgresql://postgres:$_password@db.example.org:5432/postgres',
         'FACTS': jsonEncode({
-          'schema': 1493, 'server': _business, 'columns': _columns(), 'flagged': <String>[], 'businesses': [_business],
+          'schema': 1493, 'server': _business, 'columns': _columns(), 'flagged': <String>[], 'businesses': [_business], 'owner': _business,
           'stops': <String>[], 'sequences': <String, int>{}, 'files': <String, int>{},
           'left': {'member_badges': 2}, 'at_rest': <Object>[], 'written_at_rest': ['data_access_log'], ...facts,
         }),
@@ -66,6 +69,13 @@ Future<StandInRun> _run(List<String> arguments, {String level = 'Ground', Map<St
         ...more,
       },
     );
+
+/// Runs [program], which may read [argument], with the parts of the script at hand and returns the lines it prints.
+Future<List<String>> _parts(String program, [String argument = '']) async {
+  final run = await Process.run('python3', ['-B', '-c', 'import sys\nsys.path.insert(0, "scripts")\n$program', argument]);
+  expect(run.exitCode, 0, reason: '${run.stderr}');
+  return const LineSplitter().convert(run.stdout as String);
+}
 
 /// The run ended with [code] and said [words].
 void _ended(StandInRun run, int code, Matcher words) {
@@ -145,5 +155,75 @@ void main() {
     File('${copy()}/manifest.json').deleteSync();
     final without = await _run(['look', copy()]);
     _ended(without, 2, contains('manifest'));
+  });
+
+  test('a manifest with a part of another kind is refused before the server is asked', () async {
+    expect((await _run(['out', _business, copy()])).exitCode, 0);
+    final file = File('${copy()}/manifest.json');
+    final good = file.readAsStringSync();
+    final changes = <String, Object?>{
+      'server': '${_business.replaceAll('-', '')}\n', 'made_at': 'yesterday', 'owner': 7, 'schema': '1493', 'businesses': ['x'],
+      'sequences': {'a b': 1}, 'files_not_here': {'levels': -1}, 'answers': <String>[], 'at_rest': [<String, Object>{}], 'more': 1,
+    };
+    for (final MapEntry(key: name, value: part) in changes.entries) {
+      file.writeAsStringSync(jsonEncode({...jsonDecode(good) as Map<String, dynamic>, name: part}));
+      final run = await _run(['look', copy()], more: {'DOWN': '1'});
+      _ended(run, 2, contains('the manifest is not one this script writes'));
+    }
+    file.writeAsStringSync(good);
+    _ended(await _run(['look', copy()], more: {'DOWN': '1'}), 2, isNot(contains('manifest')));
+  });
+
+  test('only whole lines with every field are sent as rows', () async {
+    final said = await _parts(r'''
+from lib.business_copy import CannotLook, Talk
+sent = []
+talk = Talk(None, None)
+talk.lines = lambda *parts: sent.extend(parts) or iter(())
+talk.load('levels', ['id', 'name'], ['1\tGround\n', '2\ta \\\\ b\\n\n', '3\t\\N\n'])
+print(len(sent))
+for row in ['1\n', '1\ta\tb\n', '1\ta', '1\ta\n2\tb\n', '\\.\n', '1\t\\.\n', '1\ta\rb\n', '1\ta\\\n', '1\t\\q\n', '1\ta\0\n']:
+    try:
+        talk.load('levels', ['id', 'name'], ['0\tfirst\n', row])
+        print('sent', repr(row))
+    except CannotLook:
+        pass
+print(len(sent))
+''');
+    expect(said, ['5', '5']);
+  });
+
+  test('an id is found in every form the database takes, and a column of ids holds one form', () async {
+    final said = await _parts(r'''
+from lib.business_ids import as_written, ids_in
+one = '0a1b2c3d-4e5f-4000-8000-00000000d0e3'
+bare, escaped = one.replace('-', ''), chr(92) + 'u0030'
+forms = [one, one.upper(), bare, '{' + bare.upper() + '}', '-'.join(bare[i:i + 4] for i in range(0, 32, 4)), 'f' + bare, 'by' + escaped + one[1:], chr(92) + escaped + bare[1:]]
+print(all(one in ids_in(form) for form in forms), ids_in('no id, 0a1b2c3d'))
+print([as_written('uuid', form) for form in ['\\N', *forms]].count(True), as_written('text', bare))
+print(as_written('uuid[]', '{' + one + ',NULL}'), as_written('uuid[]', '{' + bare + '}'), as_written('uuid[]', '{}'))
+''');
+    expect(said, ['True set()', '2 True', 'True False True']);
+  });
+
+  test('a server that keeps its triggers on is named in a sentence, with what it means', () async {
+    final said = await _parts(r'''
+from lib.business_copy import CannotLook, Refused
+from lib.business_move_in import switch_triggers_off
+class Talk:
+    def __init__(self, state): self.state = state
+    def ask(self, sql):
+        failed = CannotLook('the database said no')
+        failed.state = self.state
+        raise failed
+for state in [sys.argv[1], '57014']:
+    try:
+        switch_triggers_off(Talk(state))
+    except Refused as e:
+        print(*e.args)
+    except CannotLook as e:
+        print('not looked')
+''', PgCode.insufficientPrivilege);
+    expect(said, [allOf(contains('session_replication_role'), contains('nothing was written')), 'not looked']);
   });
 }
