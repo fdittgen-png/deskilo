@@ -513,6 +513,7 @@ sessions authenticated select
 setting_definitions authenticated select
 setting_values authenticated select
 sites authenticated select
+small_business_till_told authenticated select
 space_rental_fees authenticated select
 standalone_invoice_drafts authenticated select
 stock_balances authenticated select

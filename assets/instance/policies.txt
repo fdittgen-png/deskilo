@@ -936,6 +936,8 @@ public.setup_step_drafts.mcp_delegated_deny
 public.setup_step_timings.mcp_delegated_deny
 public.sites.mcp_delegated_deny
 public.sites.sites_select
+public.small_business_till_told.mcp_delegated_deny
+public.small_business_till_told.small_business_till_told_select
 public.space_inquiries.mcp_delegated_deny
 public.space_inquiry_messages.mcp_delegated_deny
 public.space_inquiry_messages.personal_native_session
