@@ -26,6 +26,8 @@ insert into listed (sig, reason) values
    'the classes one absence touches, for whoever reads that absence: the name of each person booked, a customer too, under viewRoster or manageServices, who see the bookings of a class; everybody else reads their number'),
   ('absences_v1(uuid,date,date)',
    'the absences the caller reads, each with the name of whoever is away: only an active member is away, never a customer-only subject'),
+  ('business_move_people_v1(uuid)',
+   'who has come after a move, for the owner with the second factor alone: the records the old sign-ins had (moved_people), and a customer-only subject had none'),
   ('client_record_create_v1(uuid,uuid,uuid,text,text,uuid)',
    'a new client record, under writeClientRecords and the reach to the client: the client''s row is only locked, against the erasure of their membership at the same moment, and nothing of it is told'),
   ('client_record_disposal_preview_v1(uuid,date)',
@@ -337,7 +339,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 118, 'the list holds 118 reasoned exceptions');
+select ok((select count(*) from listed) = 119, 'the list holds 119 reasoned exceptions');
 
 select * from finish();
 rollback;
