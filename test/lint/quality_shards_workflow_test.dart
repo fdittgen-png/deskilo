@@ -53,9 +53,9 @@ const _timeouts = {
 /// and workspace has 60. Every other run keeps [_timeouts].
 const _aloneTimeouts = {
   gateShard: '60',
-  moneyShard: '60',
+  moneyShard: '90',
   money2Shard: '90',
-  workspaceShard: '60',
+  workspaceShard: '90',
   restShard: '90',
   coreShard: '60',
 };

@@ -4,7 +4,7 @@
 -- migrations schedule; a time between two runs is read from every schedule; the history that is read covers two days of all jobs
 -- and is found over the index. Nobody else and no assistant reads it, and no message, secret, name or amount is in it.
 begin;
-select plan(42);
+select plan(43);
 
 -- the moment the tests ask about, far from now: what a scheduler writes beside them is old history and no more
 create function pg_temp.t() returns timestamptz language sql immutable as $f$ select '2031-01-01 12:00+00'::timestamptz $f$;
@@ -177,6 +177,10 @@ select is((select string_agg(p.proname || ':' || r, ' ' order by p.proname colla
 -- ── the history is found over its index: rows for some weeks, far more than are read ──
 insert into cron.job_run_details (jobid, runid, username, status, start_time)
 select -1, nextval('pg_temp.runs'), current_user, 'succeeded', pg_temp.t() - interval '9 days' from generate_series(1, 400000);
+-- A server has figures of this table from its own upkeep. Here they can be older than the rows: with figures from a nearly empty
+-- table Postgres expects a handful of rows and reads the whole table.
+analyze cron.job_run_details;
+select cmp_ok((select reltuples from pg_class where oid = 'cron.job_run_details'::regclass)::int, '>=', 300000, 'Postgres has figures of the filled table');
 create function pg_temp.plan_of_the_history() returns text language plpgsql as $f$
 declare v_line text; v_all text := '';
 begin
@@ -185,7 +189,8 @@ begin
   end loop;
   return v_all;
 end $f$;
-select ok(pg_temp.plan_of_the_history() ~ 'Index Scan Backward' and pg_temp.plan_of_the_history() !~ 'Seq Scan|Sort', 'the newest runs are read backwards over the index on runid, not out of the whole table');
+select ok(pg_temp.plan_of_the_history() ~ 'Index Scan Backward' and pg_temp.plan_of_the_history() !~ 'Seq Scan|Sort', 'the newest runs are read backwards over the index on runid, not out of the whole table')
+  || case when pg_temp.plan_of_the_history() ~ 'Seq Scan|Sort' then E'\n' || diag(pg_temp.plan_of_the_history()) else '' end;
 
 -- ── no scheduler ──
 select is((select concat_ws(' ', a ->> 'scheduler', (select string_agg(distinct x ->> 'state', ' ') from jsonb_array_elements(a -> 'jobs') x),
