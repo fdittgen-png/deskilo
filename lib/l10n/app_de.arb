@@ -10722,6 +10722,24 @@
   "eventValidatedBy": "Bestätigt von {name} · {when}",
   "eventValidationStage": "Freigabe {stage} von {required} angefragt",
   "eventValidations": "{current}/{required, plural, one{1 Bestätigung} other{{required} Bestätigungen}}",
+  "eventVoidGoodsBack": "{lines, plural, =1{Ware einer Zeile: ist zurück} other{Ware von {lines} Zeilen: ist zurück}}",
+  "@eventVoidGoodsBack": {
+    "description": "Goods of a cancelled invoice: eventVoidGoodsBack",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      }
+    }
+  },
+  "eventVoidGoodsOut": "{lines, plural, =1{Ware einer Zeile: noch beim Kunden} other{Ware von {lines} Zeilen: noch beim Kunden}}",
+  "@eventVoidGoodsOut": {
+    "description": "Goods of a cancelled invoice: eventVoidGoodsOut",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      }
+    }
+  },
   "eventWhatsappLinkBroken": "Der Link der WhatsApp-Gruppe {name} funktioniert laut Meldungen nicht. Kopieren Sie in WhatsApp einen neuen und ersetzen Sie ihn in den Einstellungen.",
   "eventWhatsappLinkBrokenEnded": "Ersetzt",
   "eventsDecisionsHidden": "{count, plural, one{{count} weitere Entscheidung, vom Filter verborgen. Alle zeigen} other{{count} weitere Entscheidungen, vom Filter verborgen. Alle zeigen}}",
@@ -13502,6 +13520,10 @@
       }
     }
   },
+  "goodsInvoiceAgain": "Erneut berechnen",
+  "@goodsInvoiceAgain": {
+    "description": "Goods of a cancelled invoice: goodsInvoiceAgain"
+  },
   "goodsLineAgain": "{quantity} kamen zurück und werden noch einmal geliefert",
   "goodsLineDone": "Vollständig geliefert",
   "@goodsLineDone": {
@@ -13527,6 +13549,10 @@
         "type": "String"
       }
     }
+  },
+  "goodsNotOut": "Diese Ware ist nicht mehr beim Kunden. Die Liste wird neu gelesen.",
+  "@goodsNotOut": {
+    "description": "Goods of a cancelled invoice: goodsNotOut"
   },
   "goodsProofAdd": "Papier hinzufügen",
   "goodsProofBy": "Bis {day} nötig",
@@ -13585,6 +13611,10 @@
   "goodsProofWithdrawnOn": "Zurückgezogen am {day}: {reason}",
   "goodsProofsWaitingNone": "Keiner Rechnung fehlen Transportpapiere.",
   "goodsProofsWaitingTitle": "Rechnungen, denen Transportpapiere fehlen",
+  "goodsReceivedBack": "Zurückerhalten",
+  "@goodsReceivedBack": {
+    "description": "Goods of a cancelled invoice: goodsReceivedBack"
+  },
   "goodsToDeliverTitle": "Zu liefern",
   "@goodsToDeliverTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -13592,6 +13622,31 @@
   "goodsUnitCodesCopy": "Alle kopieren",
   "goodsUnitCodesCount": "{count, plural, one{1 Code} other{{count} Codes}}",
   "goodsUnitCodesTitle": "Codes der Einheiten",
+  "goodsWithCustomerOf": "Aus der stornierten Rechnung {number}",
+  "@goodsWithCustomerOf": {
+    "description": "Goods of a cancelled invoice: goodsWithCustomerOf",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsWithCustomerSince": "Seit {day}, aus der stornierten Rechnung {number}",
+  "@goodsWithCustomerSince": {
+    "description": "Goods of a cancelled invoice: goodsWithCustomerSince",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsWithCustomerTitle": "Geliefert, nicht berechnet",
+  "@goodsWithCustomerTitle": {
+    "description": "Goods of a cancelled invoice: goodsWithCustomerTitle"
+  },
   "groupAnnounceOnly": "Nur Admins dürfen schreiben",
   "@groupAnnounceOnly": {
     "description": "workspace groups: rename, description, admins, info"
@@ -16411,6 +16466,26 @@
     "description": "#4558 the credit note of an issued invoice"
   },
   "invoiceVoidDepositDeducted": "Die Rechnung {number} zieht diese Anzahlung ab, daher kann diese nicht als fehlerhaft markiert werden. Schreiben Sie zuerst die Rechnung {number} gut.",
+  "invoiceVoidGoodsBack": "Ist zurück",
+  "@invoiceVoidGoodsBack": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsBack"
+  },
+  "invoiceVoidGoodsHint": "Was beim Kunden bleibt, steht auf der Seite des Kunden unter „Geliefert, nicht berechnet“.",
+  "@invoiceVoidGoodsHint": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsHint"
+  },
+  "invoiceVoidGoodsOut": "Noch beim Kunden",
+  "@invoiceVoidGoodsOut": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsOut"
+  },
+  "invoiceVoidGoodsTitle": "Wo ist die Ware?",
+  "@invoiceVoidGoodsTitle": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsTitle"
+  },
+  "invoiceVoidGoodsUnanswered": "Bitte sagen Sie für jede Zeile, wo die Ware ist.",
+  "@invoiceVoidGoodsUnanswered": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsUnanswered"
+  },
   "invoiceVoided": "Rechnung als fehlerhaft markiert.",
   "invoiceVoidedChip": "Fehlerhaft",
   "invoiceWizardAction": "Monatsabschluss-Assistent",
@@ -33716,6 +33791,10 @@
   "@standaloneFieldGoodsOff": {
     "description": "#4433 goods sold on an invoice: standaloneFieldGoodsOff"
   },
+  "standaloneFieldGoodsOut": "die Ware, die noch beim Kunden ist, ganz und unverändert",
+  "@standaloneFieldGoodsOut": {
+    "description": "Goods of a cancelled invoice: standaloneFieldGoodsOut"
+  },
   "standaloneFieldItem": "ein Artikel, der im Bestand geführt und verkauft wird",
   "@standaloneFieldItem": {
     "description": "#4433 goods sold on an invoice: standaloneFieldItem"
@@ -35653,6 +35732,10 @@
   "stockReversalAgainYes": "Sie wird noch einmal geliefert",
   "stockReversalAgainYesHint": "Die Menge ist im Auftrag wieder offen. Eine Gutschrift ist nicht nötig.",
   "stockReversalBackTo": "Die Ware kommt zurück nach",
+  "stockReversalCondition": "Zustand der Ware (optional)",
+  "@stockReversalCondition": {
+    "description": "Goods of a cancelled invoice: stockReversalCondition"
+  },
   "stockReversalCorrectionOpen": "Diese Bewegung korrigieren",
   "stockReversalCorrectionTitle": "Eine Bewegung korrigieren",
   "stockReversalCustomerOpen": "Rückgabe vom Kunden",

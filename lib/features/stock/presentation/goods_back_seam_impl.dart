@@ -77,7 +77,8 @@ class StockGoodsBackSeam implements GoodsBackSeam {
     ).wait;
     return [
       for (final row in rows)
-        if (row != null && stockReturnKindOf(row) == StockReturnKind.customer)
+        // goods a corrected return put back with the customer come back as sold ones do
+        if (row != null && (stockReturnKindOf(row) == StockReturnKind.customer || row.reason == StockReturnKind.correction.wire))
           if (allowed[row.id] case final allows? when !allows.fullyReversed) (row: row, allows: allows),
     ];
   }

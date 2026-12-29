@@ -304,7 +304,7 @@ class _ReversalDraft {
         key: const ValueKey('stock-reversal-note'),
         controller: fields['note'],
         fieldKey: 'note',
-        label: l10n.stockReversalNote,
+        label: kind == StockReturnKind.customer ? l10n.stockReversalCondition : l10n.stockReversalNote,
       ),
       const FormGap(),
       Text(

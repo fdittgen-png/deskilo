@@ -14,6 +14,7 @@ import '../../../core/failure/outcome_or_throw.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/realtime/saved_to.dart';
 import '../../../core/share/file_sharer.dart';
 import '../../../core/state/policy_read.dart';
 import '../../../core/state/settled_value.dart';
@@ -35,6 +36,7 @@ import '../application/unassigned_money.dart';
 import '../domain/dunning.dart';
 import '../domain/invoice_balance.dart' show invoiceBalanceOf;
 import '../providers/credit_move_providers.dart';
+import '../providers/goods_with_customer_providers.dart';
 import '../providers/money_providers.dart';
 import '../providers/money_workspace_seam.dart';
 import '../providers/rental_charge_providers.dart' show rentalsToInvoiceProvider;
@@ -43,6 +45,7 @@ import 'invoice_documents.dart';
 import 'invoice_journey.dart' show invoiceRemainingCents;
 import 'invoicing/credit_note_words.dart';
 import 'invoicing/invoice_payment_sheet.dart';
+import 'invoicing/invoice_void_dialog.dart';
 import 'reminder_email_actions.dart';
 import 'sent_invoice.dart';
 import 'widgets/invoice_receipt_action_runner.dart';
@@ -163,29 +166,12 @@ Future<void> voidInvoiceWithConfirm(
   final invoice = await SentInvoice(context, ref).of(shown);
   if (invoice == null || !context.mounted) return;
   final l10n = context.l10n;
-  final confirmed = await showAppDialog<bool>(
+  final choice = await showAppDialog<InvoiceVoidChoice>(
     context: context,
-    builder: (context) => AlertDialog(
-      title: Text(l10n.invoiceVoidAction),
-      content: Text(
-        l10n.invoiceVoidConfirm(invoice.number),
-      ),
-      actions: [
-        TextButton(
-          key: const ValueKey('invoice-actions-cancel-3'),
-          onPressed: () => Navigator.of(context).pop(false),
-          child: Text(l10n.commonCancel),
-        ),
-        FilledButton(
-          key: const ValueKey('invoice-void-confirm'),
-          onPressed: () => Navigator.of(context).pop(true),
-          child: Text(l10n.invoiceVoidAction),
-        ),
-      ],
-    ),
+    builder: (_) => InvoiceVoidDialog(invoice: invoice),
   );
-  if (confirmed != true || !context.mounted) return;
-  if (!await runInvoiceReceiptAction(
+  if (choice == null || !context.mounted) return;
+  final done = await runInvoiceReceiptAction(
     context,
     ref.read(invoiceReceiptActionsProvider),
     InvoiceActionAttempt(
@@ -193,17 +179,22 @@ Future<void> voidInvoiceWithConfirm(
       invoiceId: invoice.id,
       kind: InvoiceActionKind.voidInvoice,
       requestId: newRequestId(),
+      goods: choice.goods,
     ),
     successText: l10n.invoiceVoided,
     failureText: l10n.workspaceGenericError,
     refusalText: (r) => invoiceVoidRefusalText(l10n, r, invoice),
-  )) {
-    return;
-  }
+  );
+  // a refusal too may mean that the goods moved meanwhile
+  if (choice.goods != null) ref.invalidate(goodsOfInvoiceProvider);
+  if (!done) return;
   // the rentals the invoice billed wait for another one
   ref
     ..invalidate(invoicesProvider)
-    ..invalidate(rentalsToInvoiceProvider);
+    ..invalidate(rentalsToInvoiceProvider)
+    ..invalidate(goodsWithCustomerProvider);
+  // the goods that came back are in the stock again
+  if (choice.goods != null) unawaited(savedTo(ref, const ['invoices', 'stock_movements', 'goods_deliveries']));
 }
 
 

@@ -1,0 +1,85 @@
+{
+  "invoiceVoidGoodsTitle": "Dove si trova la merce?",
+  "@invoiceVoidGoodsTitle": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsTitle"
+  },
+  "invoiceVoidGoodsBack": "È tornata",
+  "@invoiceVoidGoodsBack": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsBack"
+  },
+  "invoiceVoidGoodsOut": "Ancora dal cliente",
+  "@invoiceVoidGoodsOut": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsOut"
+  },
+  "invoiceVoidGoodsUnanswered": "Indichi per ogni riga dove si trova la merce.",
+  "@invoiceVoidGoodsUnanswered": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsUnanswered"
+  },
+  "invoiceVoidGoodsHint": "Ciò che resta dal cliente è elencato nella pagina del cliente come «Consegnato, non fatturato».",
+  "@invoiceVoidGoodsHint": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsHint"
+  },
+  "goodsWithCustomerTitle": "Consegnato, non fatturato",
+  "@goodsWithCustomerTitle": {
+    "description": "Goods of a cancelled invoice: goodsWithCustomerTitle"
+  },
+  "goodsWithCustomerSince": "Dal {day}, dalla fattura annullata {number}",
+  "@goodsWithCustomerSince": {
+    "description": "Goods of a cancelled invoice: goodsWithCustomerSince",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsWithCustomerOf": "Dalla fattura annullata {number}",
+  "@goodsWithCustomerOf": {
+    "description": "Goods of a cancelled invoice: goodsWithCustomerOf",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsInvoiceAgain": "Fattura di nuovo",
+  "@goodsInvoiceAgain": {
+    "description": "Goods of a cancelled invoice: goodsInvoiceAgain"
+  },
+  "goodsReceivedBack": "Ricevuto indietro",
+  "@goodsReceivedBack": {
+    "description": "Goods of a cancelled invoice: goodsReceivedBack"
+  },
+  "goodsNotOut": "Questa merce non è più dal cliente. L’elenco viene riletto.",
+  "@goodsNotOut": {
+    "description": "Goods of a cancelled invoice: goodsNotOut"
+  },
+  "standaloneFieldGoodsOut": "la merce ancora dal cliente, intera e invariata",
+  "@standaloneFieldGoodsOut": {
+    "description": "Goods of a cancelled invoice: standaloneFieldGoodsOut"
+  },
+  "eventVoidGoodsBack": "{lines, plural, =1{Merce di una riga: tornata} other{Merce di {lines} righe: tornata}}",
+  "@eventVoidGoodsBack": {
+    "description": "Goods of a cancelled invoice: eventVoidGoodsBack",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      }
+    }
+  },
+  "eventVoidGoodsOut": "{lines, plural, =1{Merce di una riga: ancora dal cliente} other{Merce di {lines} righe: ancora dal cliente}}",
+  "@eventVoidGoodsOut": {
+    "description": "Goods of a cancelled invoice: eventVoidGoodsOut",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      }
+    }
+  },
+  "stockReversalCondition": "Stato della merce (facoltativo)",
+  "@stockReversalCondition": {
+    "description": "Goods of a cancelled invoice: stockReversalCondition"
+  }
+}

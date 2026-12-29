@@ -42,6 +42,17 @@ String roleNameIn(Object? names, String locale, String fallback) {
   return fallback;
 }
 
+/// What was said of the goods of an invoice to cancel, as whoever approves it reads it; empty where nobody was asked.
+String _goodsAnswered(AppLocalizations l10n, Object? goods) {
+  if (goods is! List) return '';
+  int lines(String where) => goods.where((g) => g is Map && g['goods'] == where).length;
+  final (back, out) = (lines('back'), lines('out'));
+  return [
+    if (back > 0) '\n${l10n.eventVoidGoodsBack(back)}',
+    if (out > 0) '\n${l10n.eventVoidGoodsOut(out)}',
+  ].join();
+}
+
 String eventLine(
   AppLocalizations l10n,
   WorkspaceEvent event,
@@ -192,6 +203,7 @@ String eventLine(
     final subject = eventPersonName(l10n, names, event.subjectMemberId);
     line = l10n.eventLineForSubject(line, subject);
   }
+  if (event.type == EventType.invoiceVoid) line = '$line${_goodsAnswered(l10n, event.payload['goods'])}';
   return line;
 }
 

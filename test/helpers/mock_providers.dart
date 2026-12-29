@@ -108,6 +108,8 @@ import 'package:deskilo/core/storage/space_prefs_store.dart';
 import 'package:deskilo/core/storage/start_page_store.dart';
 import 'package:deskilo/core/time/business_day_providers.dart';
 import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/core/demo/data/money/demo_goods_with_customer.dart';
+import 'package:deskilo/features/money/providers/goods_with_customer_providers.dart';
 import 'package:deskilo/features/auth/domain/auth_repository.dart';
 import 'package:deskilo/features/auth/domain/oauth_consent.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
@@ -1055,6 +1057,7 @@ List<Override> _moneyOverrides(
       memberAccountQueriesProvider.overrideWithValue(money.accountQueries),
       reportTemplateRepositoryProvider.overrideWithValue(money.reportTemplates),
       invoiceCommandsProvider.overrideWithValue(money.invoiceCommands),
+      goodsWithCustomerPortProvider.overrideWithValue(const DemoGoodsWithCustomer()),
       invoiceActionCommandsProvider.overrideWithValue(invoiceActions ?? FakeInvoiceActionCommands(money)),
       taxReportingRepositoryProvider.overrideWithValue(money.taxReporting),
       commercialTermsProvider.overrideWithValue(money.commercialTerms),

@@ -28002,6 +28002,24 @@
       }
     }
   },
+  "eventVoidGoodsBack": "{lines, plural, =1{Goods of one line: are back} other{Goods of {lines} lines: are back}}",
+  "@eventVoidGoodsBack": {
+    "description": "Goods of a cancelled invoice: eventVoidGoodsBack",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      }
+    }
+  },
+  "eventVoidGoodsOut": "{lines, plural, =1{Goods of one line: still with the customer} other{Goods of {lines} lines: still with the customer}}",
+  "@eventVoidGoodsOut": {
+    "description": "Goods of a cancelled invoice: eventVoidGoodsOut",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      }
+    }
+  },
   "eventWhatsappLinkBroken": "People say that the link of the WhatsApp group {name} does not work. Copy a new one in WhatsApp and replace it in the settings.",
   "@eventWhatsappLinkBroken": {
     "description": "The notice to those who manage the WhatsApp groups; it names the group and nobody who said so.",
@@ -34604,6 +34622,10 @@
       }
     }
   },
+  "goodsInvoiceAgain": "Invoice again",
+  "@goodsInvoiceAgain": {
+    "description": "Goods of a cancelled invoice: goodsInvoiceAgain"
+  },
   "goodsLineAgain": "{quantity} came back and are sent again",
   "@goodsLineAgain": {
     "description": "After what is left to deliver of a line: how much of it came back from the customer and is sent again. {quantity} arrives formatted.",
@@ -34637,6 +34659,10 @@
         "type": "String"
       }
     }
+  },
+  "goodsNotOut": "These goods are no longer with the customer. The list is read again.",
+  "@goodsNotOut": {
+    "description": "Goods of a cancelled invoice: goodsNotOut"
   },
   "goodsProofAdd": "Add a paper",
   "@goodsProofAdd": {
@@ -34913,6 +34939,10 @@
   "@goodsProofsWaitingTitle": {
     "description": "Title of the page that lists the invoices concerned"
   },
+  "goodsReceivedBack": "Received back",
+  "@goodsReceivedBack": {
+    "description": "Goods of a cancelled invoice: goodsReceivedBack"
+  },
   "goodsToDeliverTitle": "To deliver",
   "@goodsToDeliverTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -34933,6 +34963,31 @@
   "goodsUnitCodesTitle": "Codes of the units",
   "@goodsUnitCodesTitle": {
     "description": "title of the window with the customer's codes of one delivered line"
+  },
+  "goodsWithCustomerOf": "From cancelled invoice {number}",
+  "@goodsWithCustomerOf": {
+    "description": "Goods of a cancelled invoice: goodsWithCustomerOf",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsWithCustomerSince": "Since {day}, from cancelled invoice {number}",
+  "@goodsWithCustomerSince": {
+    "description": "Goods of a cancelled invoice: goodsWithCustomerSince",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsWithCustomerTitle": "Delivered, not invoiced",
+  "@goodsWithCustomerTitle": {
+    "description": "Goods of a cancelled invoice: goodsWithCustomerTitle"
   },
   "groupAnnounceOnly": "Only admins can post",
   "@groupAnnounceOnly": {
@@ -42255,6 +42310,26 @@
         "type": "String"
       }
     }
+  },
+  "invoiceVoidGoodsBack": "Are back",
+  "@invoiceVoidGoodsBack": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsBack"
+  },
+  "invoiceVoidGoodsHint": "What stays with the customer is listed on the customer’s page as “Delivered, not invoiced”.",
+  "@invoiceVoidGoodsHint": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsHint"
+  },
+  "invoiceVoidGoodsOut": "Still with the customer",
+  "@invoiceVoidGoodsOut": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsOut"
+  },
+  "invoiceVoidGoodsTitle": "Where are the goods?",
+  "@invoiceVoidGoodsTitle": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsTitle"
+  },
+  "invoiceVoidGoodsUnanswered": "Please say for each line where its goods are.",
+  "@invoiceVoidGoodsUnanswered": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsUnanswered"
   },
   "invoiceVoided": "Invoice marked as erroneous.",
   "@invoiceVoided": {
@@ -88866,6 +88941,10 @@
   "@standaloneFieldGoodsOff": {
     "description": "#4433 goods sold on an invoice: standaloneFieldGoodsOff"
   },
+  "standaloneFieldGoodsOut": "the goods still with the customer, whole and unchanged",
+  "@standaloneFieldGoodsOut": {
+    "description": "Goods of a cancelled invoice: standaloneFieldGoodsOut"
+  },
   "standaloneFieldItem": "an item kept in stock and on sale",
   "@standaloneFieldItem": {
     "description": "#4433 goods sold on an invoice: standaloneFieldItem"
@@ -92606,6 +92685,10 @@
   "stockReversalBackTo": "Goods come back to",
   "@stockReversalBackTo": {
     "description": "#4172 stock returns and counts screens"
+  },
+  "stockReversalCondition": "Condition of the goods (optional)",
+  "@stockReversalCondition": {
+    "description": "Goods of a cancelled invoice: stockReversalCondition"
   },
   "stockReversalCorrectionOpen": "Correct this movement",
   "@stockReversalCorrectionOpen": {

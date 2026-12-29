@@ -31534,6 +31534,18 @@ abstract class AppLocalizations {
   /// **'{current}/{required, plural, one{1 validation} other{{required} validations}}'**
   String eventValidations(int current, int required);
 
+  /// Goods of a cancelled invoice: eventVoidGoodsBack
+  ///
+  /// In en, this message translates to:
+  /// **'{lines, plural, =1{Goods of one line: are back} other{Goods of {lines} lines: are back}}'**
+  String eventVoidGoodsBack(int lines);
+
+  /// Goods of a cancelled invoice: eventVoidGoodsOut
+  ///
+  /// In en, this message translates to:
+  /// **'{lines, plural, =1{Goods of one line: still with the customer} other{Goods of {lines} lines: still with the customer}}'**
+  String eventVoidGoodsOut(int lines);
+
   /// The notice to those who manage the WhatsApp groups; it names the group and nobody who said so.
   ///
   /// In en, this message translates to:
@@ -39739,6 +39751,12 @@ abstract class AppLocalizations {
   /// **'{date}: {count, plural, one{1 line} other{{count} lines}}'**
   String goodsDeliveryRow(String date, int count);
 
+  /// Goods of a cancelled invoice: goodsInvoiceAgain
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice again'**
+  String get goodsInvoiceAgain;
+
   /// After what is left to deliver of a line: how much of it came back from the customer and is sent again. {quantity} arrives formatted.
   ///
   /// In en, this message translates to:
@@ -39762,6 +39780,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'delivered whole ({source})'**
   String goodsLineWhole(String source);
+
+  /// Goods of a cancelled invoice: goodsNotOut
+  ///
+  /// In en, this message translates to:
+  /// **'These goods are no longer with the customer. The list is read again.'**
+  String get goodsNotOut;
 
   /// Button: record a paper
   ///
@@ -40105,6 +40129,12 @@ abstract class AppLocalizations {
   /// **'Invoices without all transport papers'**
   String get goodsProofsWaitingTitle;
 
+  /// Goods of a cancelled invoice: goodsReceivedBack
+  ///
+  /// In en, this message translates to:
+  /// **'Received back'**
+  String get goodsReceivedBack;
+
   /// #4561 the goods delivery of an invoice or a quote
   ///
   /// In en, this message translates to:
@@ -40128,6 +40158,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Codes of the units'**
   String get goodsUnitCodesTitle;
+
+  /// Goods of a cancelled invoice: goodsWithCustomerOf
+  ///
+  /// In en, this message translates to:
+  /// **'From cancelled invoice {number}'**
+  String goodsWithCustomerOf(String number);
+
+  /// Goods of a cancelled invoice: goodsWithCustomerSince
+  ///
+  /// In en, this message translates to:
+  /// **'Since {day}, from cancelled invoice {number}'**
+  String goodsWithCustomerSince(String day, String number);
+
+  /// Goods of a cancelled invoice: goodsWithCustomerTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered, not invoiced'**
+  String get goodsWithCustomerTitle;
 
   /// workspace groups: rename, description, admins, info
   ///
@@ -48624,6 +48672,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invoice {number} takes this deposit off, so this one cannot be marked erroneous. Credit invoice {number} first.'**
   String invoiceVoidDepositDeducted(String number);
+
+  /// Goods of a cancelled invoice: invoiceVoidGoodsBack
+  ///
+  /// In en, this message translates to:
+  /// **'Are back'**
+  String get invoiceVoidGoodsBack;
+
+  /// Goods of a cancelled invoice: invoiceVoidGoodsHint
+  ///
+  /// In en, this message translates to:
+  /// **'What stays with the customer is listed on the customer’s page as “Delivered, not invoiced”.'**
+  String get invoiceVoidGoodsHint;
+
+  /// Goods of a cancelled invoice: invoiceVoidGoodsOut
+  ///
+  /// In en, this message translates to:
+  /// **'Still with the customer'**
+  String get invoiceVoidGoodsOut;
+
+  /// Goods of a cancelled invoice: invoiceVoidGoodsTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Where are the goods?'**
+  String get invoiceVoidGoodsTitle;
+
+  /// Goods of a cancelled invoice: invoiceVoidGoodsUnanswered
+  ///
+  /// In en, this message translates to:
+  /// **'Please say for each line where its goods are.'**
+  String get invoiceVoidGoodsUnanswered;
 
   /// Snackbar after an invoice was tagged erroneous
   ///
@@ -103488,6 +103566,12 @@ abstract class AppLocalizations {
   /// **'the goods ledger, which is off in this business'**
   String get standaloneFieldGoodsOff;
 
+  /// Goods of a cancelled invoice: standaloneFieldGoodsOut
+  ///
+  /// In en, this message translates to:
+  /// **'the goods still with the customer, whole and unchanged'**
+  String get standaloneFieldGoodsOut;
+
   /// #4433 goods sold on an invoice: standaloneFieldItem
   ///
   /// In en, this message translates to:
@@ -107907,6 +107991,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Goods come back to'**
   String get stockReversalBackTo;
+
+  /// Goods of a cancelled invoice: stockReversalCondition
+  ///
+  /// In en, this message translates to:
+  /// **'Condition of the goods (optional)'**
+  String get stockReversalCondition;
 
   /// #4172 stock returns and counts screens
   ///

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo/features/money/domain/command_receipt.dart';
+import 'package:deskilo/features/money/domain/goods_with_customer.dart';
 import 'package:deskilo/features/money/domain/invoice_action_commands.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
@@ -92,6 +93,7 @@ class FakeInvoiceActionCommands implements InvoiceActionCommands {
     String invoiceId, {
     required String requestId,
     String reason = '',
+    GoodsAnswers? goods,
   }) => _once(invoiceId, requestId, () => _repo.invoiceCommands.voidInvoice(invoiceId));
 
   @override

@@ -20675,6 +20675,28 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String eventVoidGoodsBack(int lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: 'Goods of $lines lines: are back',
+      one: 'Goods of one line: are back',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventVoidGoodsOut(int lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: 'Goods of $lines lines: still with the customer',
+      one: 'Goods of one line: still with the customer',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String eventWhatsappLinkBroken(String name) {
     return 'People say that the link of the WhatsApp group $name does not work. Copy a new one in WhatsApp and replace it in the settings.';
   }
@@ -25800,6 +25822,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get goodsInvoiceAgain => 'Invoice again';
+
+  @override
   String goodsLineAgain(String quantity) {
     return '$quantity came back and are sent again';
   }
@@ -25816,6 +25841,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String goodsLineWhole(String source) {
     return 'delivered whole ($source)';
   }
+
+  @override
+  String get goodsNotOut =>
+      'These goods are no longer with the customer. The list is read again.';
 
   @override
   String get goodsProofAdd => 'Add a paper';
@@ -26026,6 +26055,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goodsProofsWaitingTitle => 'Invoices without all transport papers';
 
   @override
+  String get goodsReceivedBack => 'Received back';
+
+  @override
   String get goodsToDeliverTitle => 'To deliver';
 
   @override
@@ -26044,6 +26076,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goodsUnitCodesTitle => 'Codes of the units';
+
+  @override
+  String goodsWithCustomerOf(String number) {
+    return 'From cancelled invoice $number';
+  }
+
+  @override
+  String goodsWithCustomerSince(String day, String number) {
+    return 'Since $day, from cancelled invoice $number';
+  }
+
+  @override
+  String get goodsWithCustomerTitle => 'Delivered, not invoiced';
 
   @override
   String get groupAnnounceOnly => 'Only admins can post';
@@ -31836,6 +31881,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String invoiceVoidDepositDeducted(String number) {
     return 'Invoice $number takes this deposit off, so this one cannot be marked erroneous. Credit invoice $number first.';
   }
+
+  @override
+  String get invoiceVoidGoodsBack => 'Are back';
+
+  @override
+  String get invoiceVoidGoodsHint =>
+      'What stays with the customer is listed on the customer’s page as “Delivered, not invoiced”.';
+
+  @override
+  String get invoiceVoidGoodsOut => 'Still with the customer';
+
+  @override
+  String get invoiceVoidGoodsTitle => 'Where are the goods?';
+
+  @override
+  String get invoiceVoidGoodsUnanswered =>
+      'Please say for each line where its goods are.';
 
   @override
   String get invoiceVoided => 'Invoice marked as erroneous.';
@@ -67694,6 +67756,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'the goods ledger, which is off in this business';
 
   @override
+  String get standaloneFieldGoodsOut =>
+      'the goods still with the customer, whole and unchanged';
+
+  @override
   String get standaloneFieldItem => 'an item kept in stock and on sale';
 
   @override
@@ -70618,6 +70684,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockReversalBackTo => 'Goods come back to';
+
+  @override
+  String get stockReversalCondition => 'Condition of the goods (optional)';
 
   @override
   String get stockReversalCorrectionOpen => 'Correct this movement';
