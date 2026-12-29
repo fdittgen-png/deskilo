@@ -14425,6 +14425,12 @@ abstract class AppLocalizations {
   /// **'Discounts granted'**
   String get bookRoleCashDiscount;
 
+  /// Accounting: the entry kind of cash put into or taken out of the drawer for a reason that has an account of its own; the reason follows it.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash reason'**
+  String get bookRoleCashReason;
+
   /// Shown as a text in book chart sheet (money).
   ///
   /// In en, this message translates to:
@@ -16888,6 +16894,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To pay'**
   String get cashHubToPay;
+
+  /// cash reasons: the field that says to which account the books take the money of this reason
+  ///
+  /// In en, this message translates to:
+  /// **'Account in the books'**
+  String get cashReasonsAccount;
+
+  /// cash reasons: the server refused the day from which an account holds
+  ///
+  /// In en, this message translates to:
+  /// **'This day lies in a closed period or before one. Choose a day after the last closed period.'**
+  String get cashReasonsAccountClosed;
+
+  /// cash reasons: the choice of no account of its own: the money waits on the account of money in transit
+  ///
+  /// In en, this message translates to:
+  /// **'Money in transit'**
+  String get cashReasonsAccountDefault;
+
+  /// cash reasons: under the field of the account
+  ///
+  /// In en, this message translates to:
+  /// **'Without an account of its own the money waits on money in transit. Revenue accounts are not offered: this money is no sale.'**
+  String get cashReasonsAccountHelp;
+
+  /// cash reasons: under the field of the account, for the built-in reason Expense
+  ///
+  /// In en, this message translates to:
+  /// **'Without an account of its own the money is booked as an expense. Revenue accounts are not offered: this money is no sale.'**
+  String get cashReasonsAccountHelpExpense;
+
+  /// cash reasons: the same field where several sites keep books; issuer is the name of the site
+  ///
+  /// In en, this message translates to:
+  /// **'Account in the books of {issuer}'**
+  String cashReasonsAccountOf(String issuer);
 
   /// #4514 button adding a reason
   ///
@@ -67114,6 +67156,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Day report {number} was closed on {closed}. Its sales of {day} are booked on {day}.'**
   String periodCheckTillDayOtherDate(String number, String closed, String day);
+
+  /// period check: under cash brought to the bank that is on money in transit
+  ///
+  /// In en, this message translates to:
+  /// **'It stays there: the app does not match it with the movement at the bank.'**
+  String get periodCheckTillTransitDepositHelp;
+
+  /// period check, a known point: money that came into the drawer and has no other account; what is the cash reason or the cause, amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{what}: {amount} put into the drawer waits on money in transit.'**
+  String periodCheckTillTransitIn(String what, String amount);
+
+  /// period check, a known point: money that left the drawer and has no other account; what is the cash reason or the cause, amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{what}: {amount} from the drawer waits on money in transit.'**
+  String periodCheckTillTransitOut(String what, String amount);
+
+  /// period check: under money on money in transit that a cash reason sent there
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an account for this reason under the cash reasons. It holds from the day you set.'**
+  String get periodCheckTillTransitReasonHelp;
 
   /// period check: in place of the name of a till that has none
   ///

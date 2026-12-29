@@ -7,12 +7,14 @@ import 'dart:convert';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/features/enabled_feature_keys.dart';
 import 'package:deskilo/core/i18n/format_controller.dart';
+import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/money/data/supabase_till_sales_left_out.dart';
 import 'package:deskilo/features/money/domain/period_check.dart';
 import 'package:deskilo/features/money/presentation/widgets/period_check_words.dart';
 import 'package:deskilo/features/money/presentation/widgets/till_sales_left_out_section.dart';
 import 'package:deskilo/features/money/providers/till_sales_left_out_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -101,6 +103,38 @@ void main() {
   test('a day not closed is a difference this build understands; without its day it is not', () {
     expect((_open.reason, _open.documents, _open.amountCents), (PeriodCheckReason.tillDayOpen, 7, 12970));
     expect(_midnight.closeDay, DateTime.parse('2026-02-01'));
+  });
+
+  testWidgets('money left on money in transit is named with its reason, its sum and the way it went', (tester) async {
+    PeriodCheckFinding transit(Map<String, Object?> more) =>
+        PeriodCheckFinding.read({'reason': 'till_in_transit', 'currency': 'EUR', ...more});
+    late List<PeriodCheckLine> lines;
+    await tester.pumpWidget(ProviderScope(
+      child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(builder: (context) {
+          lines = [
+            for (final f in [
+              transit(const {'cash_reason': 'withdrawal', 'name': "Owner's withdrawal", 'total_cents': 30000}),
+              transit(const {'cash_reason': 'change', 'total_cents': -700}),
+              transit(const {'waiting': 'cash_deposit', 'total_cents': 5000}),
+              transit(const {'total_cents': 5000}),
+            ])
+              periodCheckLine(AppLocalizations.of(context)!, appFormatOf(context), f),
+          ];
+          return const SizedBox();
+        }),
+      ),
+    ));
+    await tester.pump();
+    final l = AppLocalizationsEn();
+    expect(lines[0].text, allOf(startsWith("Owner's withdrawal: "), contains('300.00'), contains('from the drawer')));
+    expect((lines[0].why, lines[0].path), (l.periodCheckTillTransitReasonHelp, Routes.tillCashReasons));
+    expect(lines[1].text, allOf(startsWith(l.tillCashReasonChange), contains('7.00'), contains('put into the drawer')));
+    expect(lines[2].text, startsWith(l.bookQualifierCashDeposit));
+    expect((lines[2].why, lines[2].path), (l.periodCheckTillTransitDepositHelp, null));
+    expect(lines[3].text, l.periodCheckUnknown);
   });
 
   test('the check and the export ask for what the books leave out', () async {

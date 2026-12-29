@@ -109,6 +109,13 @@ final Override cashReasonsEditableFromApp = cashReasonsEditableProvider.override
       ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterCashReasons),
 );
 
+/// Who sets the account of a cash reason: who sets the other accounts of the books, where the business keeps books.
+final Override cashReasonAccountsEditableFromApp = cashReasonAccountsEditableProvider.overrideWith(
+  (ref) =>
+      ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageBilling) &&
+      ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.accountingBook),
+);
+
 /// A till is given its selling place where the business keeps goods.
 final Override tillSellingPlaceFromApp = tillSellingPlaceOfferedProvider.overrideWith(
   (ref) => ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockManagement),

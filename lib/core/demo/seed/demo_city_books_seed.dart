@@ -82,7 +82,7 @@ FakeBookProfileRepository cityBooksOf(
         ),
       )
       ..accounts.addAll([
-        for (final (index, role) in BookRole.values.indexed)
+        for (final (index, role) in BookRole.standing.indexed)
           BookAccount(
             id: '$workspaceId-account-${role.wire}',
             workspaceId: workspaceId,
@@ -96,7 +96,7 @@ FakeBookProfileRepository cityBooksOf(
           ),
       ])
       ..mappings.addAll([
-        for (final role in BookRole.values)
+        for (final role in BookRole.standing)
           BookMapping(
             id: '$workspaceId-mapping-${role.wire}',
             workspaceId: workspaceId,

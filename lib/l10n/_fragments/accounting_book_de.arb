@@ -138,5 +138,6 @@
   "acctKindTillPayment": "Rechnung an der Kasse bezahlt",
   "acctKindTillPaymentReversed": "Zahlung an der Kasse zurückgenommen",
   "acctTillReceipts": "{count, plural, one{{count} Bon, {first}} other{{count} Bons, {first} bis {last}}}",
-  "acctTillSoldOn": "verkauft am {day}"
+  "acctTillSoldOn": "verkauft am {day}",
+  "bookRoleCashReason": "Bargeldgrund"
 }

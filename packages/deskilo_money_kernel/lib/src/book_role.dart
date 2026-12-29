@@ -51,13 +51,24 @@ enum BookRole {
   /// till needs them: a business without a till is never asked.
   cash('cash', AccountType.asset),
   cardReceipts('card_receipts', AccountType.asset),
-  cashDifference('cash_difference', AccountType.expense);
+  cashDifference('cash_difference', AccountType.expense),
+
+  /// A reason of cash put into or taken out of the drawer, always with the reason's code as its qualifier: an owner's
+  /// withdrawal is equity, a purchase a cost. Never required: unmapped, the money waits on [clearing].
+  cashReason('cash_reason', AccountType.equity);
 
   const BookRole(this.wire, this.type);
   final String wire;
 
-  /// The only account type this role may book to.
+  /// The only account type this role may book to; for [cashReason] the usual one ([takes] says what fits).
   final AccountType type;
+
+  /// Whether an account of [given] type fits this role. The money of a cash reason goes anywhere but to revenue: it is no
+  /// sale.
+  bool takes(AccountType given) => this == cashReason ? given != AccountType.income : given == type;
+
+  /// The roles that stand by themselves; [cashReason] is only ever mapped for one reason.
+  static final List<BookRole> standing = List.unmodifiable(values.where((r) => r != cashReason));
 
   /// The role of [wire], or null when this build does not know it (#3884):
   /// a newer server's role is never read as another one.

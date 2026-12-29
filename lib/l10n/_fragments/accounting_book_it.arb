@@ -138,5 +138,6 @@
   "acctKindTillPayment": "Fattura pagata alla cassa",
   "acctKindTillPaymentReversed": "Pagamento alla cassa annullato",
   "acctTillReceipts": "{count, plural, one{{count} scontrino, {first}} other{{count} scontrini, da {first} a {last}}}",
-  "acctTillSoldOn": "venduto il {day}"
+  "acctTillSoldOn": "venduto il {day}",
+  "bookRoleCashReason": "Motivo di contante"
 }

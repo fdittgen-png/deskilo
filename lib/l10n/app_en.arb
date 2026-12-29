@@ -12900,6 +12900,10 @@
   "@bookRoleCashDiscount": {
     "description": "Shown as a text in book chart sheet (money)."
   },
+  "bookRoleCashReason": "Cash reason",
+  "@bookRoleCashReason": {
+    "description": "Accounting: the entry kind of cash put into or taken out of the drawer for a reason that has an account of its own; the reason follows it."
+  },
   "bookRoleClearing": "Payment provider (in transit)",
   "@bookRoleClearing": {
     "description": "Shown as a text in book chart sheet (money)."
@@ -15043,6 +15047,35 @@
   "cashHubToPay": "To pay",
   "@cashHubToPay": {
     "description": "#2577 the cash page"
+  },
+  "cashReasonsAccount": "Account in the books",
+  "@cashReasonsAccount": {
+    "description": "cash reasons: the field that says to which account the books take the money of this reason"
+  },
+  "cashReasonsAccountClosed": "This day lies in a closed period or before one. Choose a day after the last closed period.",
+  "@cashReasonsAccountClosed": {
+    "description": "cash reasons: the server refused the day from which an account holds"
+  },
+  "cashReasonsAccountDefault": "Money in transit",
+  "@cashReasonsAccountDefault": {
+    "description": "cash reasons: the choice of no account of its own: the money waits on the account of money in transit"
+  },
+  "cashReasonsAccountHelp": "Without an account of its own the money waits on money in transit. Revenue accounts are not offered: this money is no sale.",
+  "@cashReasonsAccountHelp": {
+    "description": "cash reasons: under the field of the account"
+  },
+  "cashReasonsAccountHelpExpense": "Without an account of its own the money is booked as an expense. Revenue accounts are not offered: this money is no sale.",
+  "@cashReasonsAccountHelpExpense": {
+    "description": "cash reasons: under the field of the account, for the built-in reason Expense"
+  },
+  "cashReasonsAccountOf": "Account in the books of {issuer}",
+  "@cashReasonsAccountOf": {
+    "description": "cash reasons: the same field where several sites keep books; issuer is the name of the site",
+    "placeholders": {
+      "issuer": {
+        "type": "String"
+      }
+    }
   },
   "cashReasonsAdd": "Add a reason",
   "@cashReasonsAdd": {
@@ -58617,6 +58650,38 @@
         "type": "String"
       }
     }
+  },
+  "periodCheckTillTransitDepositHelp": "It stays there: the app does not match it with the movement at the bank.",
+  "@periodCheckTillTransitDepositHelp": {
+    "description": "period check: under cash brought to the bank that is on money in transit"
+  },
+  "periodCheckTillTransitIn": "{what}: {amount} put into the drawer waits on money in transit.",
+  "@periodCheckTillTransitIn": {
+    "description": "period check, a known point: money that came into the drawer and has no other account; what is the cash reason or the cause, amount arrives formatted",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckTillTransitOut": "{what}: {amount} from the drawer waits on money in transit.",
+  "@periodCheckTillTransitOut": {
+    "description": "period check, a known point: money that left the drawer and has no other account; what is the cash reason or the cause, amount arrives formatted",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckTillTransitReasonHelp": "Choose an account for this reason under the cash reasons. It holds from the day you set.",
+  "@periodCheckTillTransitReasonHelp": {
+    "description": "period check: under money on money in transit that a cash reason sent there"
   },
   "periodCheckTillUnnamed": "the till",
   "@periodCheckTillUnnamed": {

@@ -9777,6 +9777,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bookRoleCashDiscount => 'Descuentos concedidos';
 
   @override
+  String get bookRoleCashReason => 'Motivo de efectivo';
+
+  @override
   String get bookRoleClearing => 'Proveedor de pagos (en tránsito)';
 
   @override
@@ -11451,6 +11454,29 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get cashHubToPay => 'Por pagar';
+
+  @override
+  String get cashReasonsAccount => 'Cuenta en la contabilidad';
+
+  @override
+  String get cashReasonsAccountClosed =>
+      'Este día está en un período cerrado o antes de uno. Elija un día posterior al último período cerrado.';
+
+  @override
+  String get cashReasonsAccountDefault => 'Dinero en tránsito';
+
+  @override
+  String get cashReasonsAccountHelp =>
+      'Sin una cuenta propia, el dinero espera en la cuenta de dinero en tránsito. No se ofrecen cuentas de ingresos: este dinero no es una venta.';
+
+  @override
+  String get cashReasonsAccountHelpExpense =>
+      'Sin una cuenta propia, el dinero se contabiliza como gasto. No se ofrecen cuentas de ingresos: este dinero no es una venta.';
+
+  @override
+  String cashReasonsAccountOf(String issuer) {
+    return 'Cuenta en la contabilidad de $issuer';
+  }
 
   @override
   String get cashReasonsAdd => 'Añadir un motivo';
@@ -44091,6 +44117,24 @@ class AppLocalizationsEs extends AppLocalizations {
   String periodCheckTillDayOtherDate(String number, String closed, String day) {
     return 'El informe de caja $number se cerró el $closed. Sus ventas del $day están contabilizadas el $day.';
   }
+
+  @override
+  String get periodCheckTillTransitDepositHelp =>
+      'El importe permanece ahí: la aplicación no lo concilia con el movimiento del banco.';
+
+  @override
+  String periodCheckTillTransitIn(String what, String amount) {
+    return '$what: $amount entrados en la caja esperan en la cuenta de dinero en tránsito.';
+  }
+
+  @override
+  String periodCheckTillTransitOut(String what, String amount) {
+    return '$what: $amount salidos de la caja esperan en la cuenta de dinero en tránsito.';
+  }
+
+  @override
+  String get periodCheckTillTransitReasonHelp =>
+      'Elija una cuenta para este motivo en los motivos de efectivo. Vale desde el día que usted fije.';
 
   @override
   String get periodCheckTillUnnamed => 'la caja';

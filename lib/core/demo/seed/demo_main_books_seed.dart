@@ -47,7 +47,7 @@ void _seedDemoMainChart(
   required String issuerSiteId,
   required DateTime from,
 }) {
-  for (final role in BookRole.values) {
+  for (final role in BookRole.standing) {
     final (code, name) = _pcg[role]!;
     books.accounts.add(
       BookAccount(

@@ -29,6 +29,7 @@ import '../../app/space_rental/rented_rooms_way.dart' show openRentedRoomsFromAp
 import '../../app/space_rental/room_rate_card.dart' show openRoomRateCardFromApp;
 import '../../app/till_wiring.dart'
     show
+        cashReasonAccountsEditableFromApp,
         cashReasonsEditableFromApp,
         counterDocumentChannelFromApp,
         counterSettingsEditorFromApp,
@@ -78,6 +79,7 @@ final List<Override> demoAppSeams = [
   clientRecordHoldsFromDemo(demoPracticeClientName),
   tillSessionsFromApp,
   cashReasonsEditableFromApp,
+  cashReasonAccountsEditableFromApp,
   tillSellingPlaceFromApp,
   tillPassKeysFromApp,
   tillPassesOfferedFromApp,

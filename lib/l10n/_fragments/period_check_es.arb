@@ -79,5 +79,9 @@
   "handoffCheckOutdated": "Los libros han cambiado desde esta comprobación. Repítala.",
   "periodCheckTillDayOpen": "{day}, {till}: sin cerrar. {count, plural, one{{count} venta, {amount}, no está en los libros.} other{{count} ventas, {amount}, no están en los libros.}}",
   "periodCheckTillUnnamed": "la caja",
-  "periodCheckTillDayOtherDate": "El informe de caja {number} se cerró el {closed}. Sus ventas del {day} están contabilizadas el {day}."
+  "periodCheckTillDayOtherDate": "El informe de caja {number} se cerró el {closed}. Sus ventas del {day} están contabilizadas el {day}.",
+  "periodCheckTillTransitOut": "{what}: {amount} salidos de la caja esperan en la cuenta de dinero en tránsito.",
+  "periodCheckTillTransitIn": "{what}: {amount} entrados en la caja esperan en la cuenta de dinero en tránsito.",
+  "periodCheckTillTransitReasonHelp": "Elija una cuenta para este motivo en los motivos de efectivo. Vale desde el día que usted fije.",
+  "periodCheckTillTransitDepositHelp": "El importe permanece ahí: la aplicación no lo concilia con el movimiento del banco."
 }

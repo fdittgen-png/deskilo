@@ -72,6 +72,9 @@ enum PeriodCheckReason {
   /// Sales booked on their own day although their session was closed on another one.
   tillDayOtherDate('till_day_other_date'),
 
+  /// Money of the drawer that is left on money in transit at the end of the period.
+  tillInTransit('till_in_transit'),
+
   /// A reason this build does not know: what it stands for is not checked.
   unknown('');
 

@@ -9817,6 +9817,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bookRoleCashDiscount => 'Escomptes accordés';
 
   @override
+  String get bookRoleCashReason => 'Motif d’espèces';
+
+  @override
   String get bookRoleClearing => 'Prestataire de paiement (en transit)';
 
   @override
@@ -11503,6 +11506,29 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get cashHubToPay => 'À payer';
+
+  @override
+  String get cashReasonsAccount => 'Compte dans la comptabilité';
+
+  @override
+  String get cashReasonsAccountClosed =>
+      'Ce jour se trouve dans une période clôturée ou avant. Choisissez un jour après la dernière période clôturée.';
+
+  @override
+  String get cashReasonsAccountDefault => 'Argent en transit';
+
+  @override
+  String get cashReasonsAccountHelp =>
+      'Sans compte propre, l’argent attend sur le compte de l’argent en transit. Les comptes de produits ne sont pas proposés : cet argent n’est pas une vente.';
+
+  @override
+  String get cashReasonsAccountHelpExpense =>
+      'Sans compte propre, l’argent est comptabilisé en charges. Les comptes de produits ne sont pas proposés : cet argent n’est pas une vente.';
+
+  @override
+  String cashReasonsAccountOf(String issuer) {
+    return 'Compte dans la comptabilité de $issuer';
+  }
 
   @override
   String get cashReasonsAdd => 'Ajouter un motif';
@@ -44289,6 +44315,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String periodCheckTillDayOtherDate(String number, String closed, String day) {
     return 'Le rapport de caisse $number a été clôturé le $closed. Ses ventes du $day sont comptabilisées au $day.';
   }
+
+  @override
+  String get periodCheckTillTransitDepositHelp =>
+      'Le montant y reste : l’application ne le rapproche pas du mouvement à la banque.';
+
+  @override
+  String periodCheckTillTransitIn(String what, String amount) {
+    return '$what : $amount entrés dans la caisse attendent sur le compte de l’argent en transit.';
+  }
+
+  @override
+  String periodCheckTillTransitOut(String what, String amount) {
+    return '$what : $amount sortis de la caisse attendent sur le compte de l’argent en transit.';
+  }
+
+  @override
+  String get periodCheckTillTransitReasonHelp =>
+      'Choisissez un compte pour ce motif dans les motifs d’espèces. Il vaut à partir du jour que vous fixez.';
 
   @override
   String get periodCheckTillUnnamed => 'la caisse';

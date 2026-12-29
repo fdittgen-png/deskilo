@@ -9815,6 +9815,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bookRoleCashDiscount => 'Gewährte Skonti';
 
   @override
+  String get bookRoleCashReason => 'Bargeldgrund';
+
+  @override
   String get bookRoleClearing => 'Zahlungsdienst (unterwegs)';
 
   @override
@@ -11496,6 +11499,29 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get cashHubToPay => 'Zu zahlen';
+
+  @override
+  String get cashReasonsAccount => 'Konto in den Büchern';
+
+  @override
+  String get cashReasonsAccountClosed =>
+      'Dieser Tag liegt in einem abgeschlossenen Zeitraum oder davor. Wählen Sie einen Tag nach dem letzten abgeschlossenen Zeitraum.';
+
+  @override
+  String get cashReasonsAccountDefault => 'Geld unterwegs';
+
+  @override
+  String get cashReasonsAccountHelp =>
+      'Ohne eigenes Konto wartet das Geld auf dem Konto für Geld unterwegs. Erlöskonten stehen nicht zur Wahl: Dieses Geld ist kein Verkauf.';
+
+  @override
+  String get cashReasonsAccountHelpExpense =>
+      'Ohne eigenes Konto wird das Geld als Aufwand gebucht. Erlöskonten stehen nicht zur Wahl: Dieses Geld ist kein Verkauf.';
+
+  @override
+  String cashReasonsAccountOf(String issuer) {
+    return 'Konto in den Büchern von $issuer';
+  }
 
   @override
   String get cashReasonsAdd => 'Grund hinzufügen';
@@ -44241,6 +44267,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String periodCheckTillDayOtherDate(String number, String closed, String day) {
     return 'Tagesbericht $number wurde am $closed abgeschlossen. Seine Verkäufe vom $day sind auf $day gebucht.';
   }
+
+  @override
+  String get periodCheckTillTransitDepositHelp =>
+      'Der Betrag bleibt dort: Die App ordnet ihn der Bewegung bei der Bank nicht zu.';
+
+  @override
+  String periodCheckTillTransitIn(String what, String amount) {
+    return '$what: $amount, die in die Kasse kamen, warten auf dem Konto für Geld unterwegs.';
+  }
+
+  @override
+  String periodCheckTillTransitOut(String what, String amount) {
+    return '$what: $amount aus der Kasse warten auf dem Konto für Geld unterwegs.';
+  }
+
+  @override
+  String get periodCheckTillTransitReasonHelp =>
+      'Wählen Sie für diesen Grund bei den Bargeldgründen ein Konto. Es gilt ab dem Tag, den Sie festlegen.';
 
   @override
   String get periodCheckTillUnnamed => 'die Kasse';

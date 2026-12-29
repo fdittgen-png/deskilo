@@ -9718,6 +9718,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookRoleCashDiscount => 'Discounts granted';
 
   @override
+  String get bookRoleCashReason => 'Cash reason';
+
+  @override
   String get bookRoleClearing => 'Payment provider (in transit)';
 
   @override
@@ -11383,6 +11386,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cashHubToPay => 'To pay';
+
+  @override
+  String get cashReasonsAccount => 'Account in the books';
+
+  @override
+  String get cashReasonsAccountClosed =>
+      'This day lies in a closed period or before one. Choose a day after the last closed period.';
+
+  @override
+  String get cashReasonsAccountDefault => 'Money in transit';
+
+  @override
+  String get cashReasonsAccountHelp =>
+      'Without an account of its own the money waits on money in transit. Revenue accounts are not offered: this money is no sale.';
+
+  @override
+  String get cashReasonsAccountHelpExpense =>
+      'Without an account of its own the money is booked as an expense. Revenue accounts are not offered: this money is no sale.';
+
+  @override
+  String cashReasonsAccountOf(String issuer) {
+    return 'Account in the books of $issuer';
+  }
 
   @override
   String get cashReasonsAdd => 'Add a reason';
@@ -43813,6 +43839,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String periodCheckTillDayOtherDate(String number, String closed, String day) {
     return 'Day report $number was closed on $closed. Its sales of $day are booked on $day.';
   }
+
+  @override
+  String get periodCheckTillTransitDepositHelp =>
+      'It stays there: the app does not match it with the movement at the bank.';
+
+  @override
+  String periodCheckTillTransitIn(String what, String amount) {
+    return '$what: $amount put into the drawer waits on money in transit.';
+  }
+
+  @override
+  String periodCheckTillTransitOut(String what, String amount) {
+    return '$what: $amount from the drawer waits on money in transit.';
+  }
+
+  @override
+  String get periodCheckTillTransitReasonHelp =>
+      'Choose an account for this reason under the cash reasons. It holds from the day you set.';
 
   @override
   String get periodCheckTillUnnamed => 'the till';

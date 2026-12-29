@@ -705,5 +705,9 @@
         "type": "String"
       }
     }
+  },
+  "bookRoleCashReason": "Cash reason",
+  "@bookRoleCashReason": {
+    "description": "Accounting: the entry kind of cash put into or taken out of the drawer for a reason that has an account of its own; the reason follows it."
   }
 }

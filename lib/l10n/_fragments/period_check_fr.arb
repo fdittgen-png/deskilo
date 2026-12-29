@@ -79,5 +79,9 @@
   "handoffCheckOutdated": "Les comptes ont changé depuis cette vérification. Relancez-la.",
   "periodCheckTillDayOpen": "{day}, {till} : non clôturée. {count, plural, one{{count} vente, {amount}, n’est pas dans les livres.} other{{count} ventes, {amount}, ne sont pas dans les livres.}}",
   "periodCheckTillUnnamed": "la caisse",
-  "periodCheckTillDayOtherDate": "Le rapport de caisse {number} a été clôturé le {closed}. Ses ventes du {day} sont comptabilisées au {day}."
+  "periodCheckTillDayOtherDate": "Le rapport de caisse {number} a été clôturé le {closed}. Ses ventes du {day} sont comptabilisées au {day}.",
+  "periodCheckTillTransitOut": "{what} : {amount} sortis de la caisse attendent sur le compte de l’argent en transit.",
+  "periodCheckTillTransitIn": "{what} : {amount} entrés dans la caisse attendent sur le compte de l’argent en transit.",
+  "periodCheckTillTransitReasonHelp": "Choisissez un compte pour ce motif dans les motifs d’espèces. Il vaut à partir du jour que vous fixez.",
+  "periodCheckTillTransitDepositHelp": "Le montant y reste : l’application ne le rapproche pas du mouvement à la banque."
 }

@@ -8,7 +8,7 @@ import '../../domain/cash_reason.dart';
 /// The name of [reason] for the reader.
 String cashReasonLabel(AppLocalizations l10n, CashReason reason) =>
     reason.builtin
-    ? _builtinName(l10n, reason.code) ?? reason.code
+    ? builtinCashReasonName(l10n, reason.code) ?? reason.code
     : (reason.name ?? reason.code);
 
 /// The words of a reason stored as [stored] (a code, or the text an entry was recorded with before).
@@ -20,10 +20,11 @@ String cashReasonText(
   for (final r in reasons) {
     if (r.code == stored) return cashReasonLabel(l10n, r);
   }
-  return _builtinName(l10n, stored) ?? stored;
+  return builtinCashReasonName(l10n, stored) ?? stored;
 }
 
-String? _builtinName(AppLocalizations l10n, String code) => switch (BuiltinCashReason.of(code)) {
+/// The words of the built-in reason [code]; null for a reason of the business's own.
+String? builtinCashReasonName(AppLocalizations l10n, String code) => switch (BuiltinCashReason.of(code)) {
   BuiltinCashReason.change => l10n.tillCashReasonChange,
   BuiltinCashReason.expense => l10n.tillCashReasonExpense,
   BuiltinCashReason.countingError => l10n.tillCashReasonCountingError,
