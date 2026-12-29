@@ -95,10 +95,6 @@
       }
     }
   },
-  "accessNobodyElse": "nadie más",
-  "@accessNobodyElse": {
-    "description": "#718/#719 - calendar hub"
-  },
   "accessRuleReservations": "Todos los miembros del espacio — el plano muestra la ocupación a todos.",
   "@accessRuleReservations": {
     "description": "#718/#719 - calendar hub"
@@ -111,18 +107,78 @@
   "@accessRuleMessages": {
     "description": "#718/#719 - calendar hub"
   },
-  "accessRuleFinances": "Usted y quienes tienen el permiso de finanzas: {people}.",
-  "@accessRuleFinances": {
-    "description": "#718/#719 - calendar hub",
+  "accessBesidesYou": "Además de usted: {people}.",
+  "@accessBesidesYou": {
+    "description": "under a kind of data in the panel Who can see my data: the people who can read it besides the reader, by name",
     "placeholders": {
       "people": {
         "type": "String"
       }
     }
   },
-  "accessRuleReminders": "Solo usted.",
-  "@accessRuleReminders": {
-    "description": "#718/#719 - calendar hub"
+  "accessOnlyYou": "Solo usted.",
+  "@accessOnlyYou": {
+    "description": "under a kind of data in the panel Who can see my data: nobody but the reader can read it"
+  },
+  "accessKindOutside": "Documentos de facturación: acceso concedido",
+  "@accessKindOutside": {
+    "description": "title of a line in the panel Who can see my data: billing documents to which somebody was given access of their own"
+  },
+  "accessRuleOutside": "Han recibido acceso a sus documentos de facturación: {people}.",
+  "@accessRuleOutside": {
+    "description": "the people who were given access to the reader's billing documents, by name",
+    "placeholders": {
+      "people": {
+        "type": "String"
+      }
+    }
+  },
+  "accessKindPersonal": "Datos personales",
+  "@accessKindPersonal": {
+    "description": "title of a line in the panel Who can see my data: address, contact details, birthday"
+  },
+  "accessRulePersonal": "Su dirección, sus datos de contacto o su cumpleaños. {who}",
+  "@accessRulePersonal": {
+    "description": "what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou)",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "accessKindPay": "Empleo y remuneración",
+  "@accessKindPay": {
+    "description": "title of a line in the panel Who can see my data: employment and pay"
+  },
+  "accessRulePay": "Las condiciones de su empleo y su remuneración. {who}",
+  "@accessRulePay": {
+    "description": "what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou)",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "accessKindClientRecords": "Expedientes de clientes",
+  "@accessKindClientRecords": {
+    "description": "title of a line in the panel Who can see my data: the records kept about the reader as a client"
+  },
+  "accessRuleClientRecords": "Los expedientes que se llevan sobre usted como cliente. {who} Una cita posterior puede añadir a alguien.",
+  "@accessRuleClientRecords": {
+    "description": "what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou), then that the list can grow",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "accessAssistants": "Asistentes y aplicaciones conectadas",
+  "@accessAssistants": {
+    "description": "a line of the panel Who can see my data that opens the page of the assistants and apps the reader connected"
+  },
+  "accessAssistantsHint": "Vea cuáles ha conectado.",
+  "@accessAssistantsHint": {
+    "description": "under the line that opens the page of assistants and connected apps"
   },
   "accessLogTitle": "Quién accedió a sus datos",
   "@accessLogTitle": {
@@ -157,7 +213,7 @@
   "calendarEventStatusRejected": "rechazado",
   "calendarEventStatusExpired": "caducado",
   "accessKindNegotiations": "Negociaciones de precios",
-  "accessRuleNegotiations": "Usted, los propietarios y los admins de finanzas: {people}. Cada lectura por otra persona queda registrada abajo.",
+  "accessRuleNegotiations": "{who} Cada lectura por otra persona queda registrada abajo.",
   "calendarViewWeek": "Semana",
   "calendarToday": "Hoy",
   "calendarTomorrow": "Mañana",

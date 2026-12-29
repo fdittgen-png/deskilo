@@ -49,6 +49,7 @@ const Map<String, String> _asksForBoth = {
   'stock_return_v1': 'a taking out is asked for only when one is brought back',
   'submit_purchase_v1': 'the tax to claim back is one part of a purchase',
   'billing_business_run': 'memberships and use are billed by two functions under the invoices',
+  'who_can_access_me': 'the pay and the client records are two lines of the answer, each left out while its function is off',
   'workspace_readiness': 'the assistants are one part of the list',
   // either of them is enough, or what is asked for decides which one
   'accept_commitment_variance_v1':
