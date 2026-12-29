@@ -32,7 +32,11 @@ $fn$;
 create function public.invoice_balance(p_invoice_id uuid)
 returns table (total bigint, paid bigint, credited bigint, given_up bigint, waiting bigint, to_collect bigint,
                to_pay_back bigint, payout_waiting bigint, currency text)
-language sql stable security definer set search_path = public as $fn$
+language plpgsql stable security definer set search_path = public as $fn$
+#variable_conflict use_column
+begin
+  -- written so that its plan is kept: the lists ask it once for each invoice
+  return query
   select case when i.total_cents < 0 then 0 else i.total_cents - c.credited end::bigint,
          case when i.total_cents < 0 then 0 else s.settled - c.credited + w.kept end::bigint,
          case when i.total_cents < 0 then 0 else c.credited end::bigint,
@@ -75,11 +79,38 @@ language sql stable security definer set search_path = public as $fn$
                select sum(r.amount_cents) from public.credit_note_refunds r
                 where r.invoice_id = i.id and r.status = 'pending'
                   and not (m.id is not null and m.status <> 'confirmed' and m.event_id is not distinct from r.event_id)), 0) else 0 end as further) b
-   where i.id = p_invoice_id
+   where i.id = p_invoice_id;
+end
 $fn$;
 revoke execute on function public.invoice_balance(uuid) from public, anon, authenticated;
 comment on function public.invoice_balance(uuid) is
   'Internal: where the money of one invoice or credit note stands. Who shows it checks the right to read it first.';
+
+-- The same sum as before, in a language that keeps its plan: the lists ask it once for each invoice.
+CREATE OR REPLACE FUNCTION public.invoice_settled_cents(p_invoice_id uuid)
+ RETURNS bigint
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+begin
+  return (select (coalesce((select sum(-c.total_cents - coalesce(abs(r.paid_cents), 0))
+                      from public.invoices c
+                      left join public.invoice_matches r on r.invoice_id = c.id and r.resolution = 'refunded'
+                     where c.workspace_id = i.workspace_id and c.credit_of_invoice_id = i.id and c.total_cents < 0
+                       and c.currency = i.currency and c.voided_at is null and c.settled_by_invoice_id is null), 0)
+          + coalesce((select m.paid_cents from public.invoice_matches m
+                       where m.invoice_id = i.id and m.status = 'confirmed'), 0)
+          - coalesce((select sum(le.amount_cents) from public.ledger_entries le
+                       where le.kind = 'credit' and le.category = 'adjustment'
+                         and le.id in (select p.credit_ledger_id from public.invoice_match_payments p
+                                        where p.invoice_id = i.id
+                                       union
+                                       select m.credit_ledger_id from public.invoice_matches m
+                                        where m.invoice_id = i.id)), 0))::bigint
+    from public.invoices i where i.id = p_invoice_id);
+end
+$function$;
 
 -- What may still be collected on an invoice: nothing once its rest was given up, once it was cancelled or once another invoice settles
 -- it. "What was not paid" is another question: to_collect + given_up of the balance.

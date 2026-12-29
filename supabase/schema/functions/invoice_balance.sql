@@ -2,10 +2,14 @@
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.invoice_balance(p_invoice_id uuid)
  RETURNS TABLE(total bigint, paid bigint, credited bigint, given_up bigint, waiting bigint, to_collect bigint, to_pay_back bigint, payout_waiting bigint, currency text)
- LANGUAGE sql
+ LANGUAGE plpgsql
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
+#variable_conflict use_column
+begin
+  -- written so that its plan is kept: the lists ask it once for each invoice
+  return query
   select case when i.total_cents < 0 then 0 else i.total_cents - c.credited end::bigint,
          case when i.total_cents < 0 then 0 else s.settled - c.credited + w.kept end::bigint,
          case when i.total_cents < 0 then 0 else c.credited end::bigint,
@@ -48,5 +52,6 @@ AS $function$
                select sum(r.amount_cents) from public.credit_note_refunds r
                 where r.invoice_id = i.id and r.status = 'pending'
                   and not (m.id is not null and m.status <> 'confirmed' and m.event_id is not distinct from r.event_id)), 0) else 0 end as further) b
-   where i.id = p_invoice_id
+   where i.id = p_invoice_id;
+end
 $function$
