@@ -27,6 +27,10 @@ export type Adjustment = {
   reason: string | null;
 };
 
+/** What a provider was read to have of one payment, and the kinds whose whole
+ * list was read: only for those does a missing entry say anything. */
+export type Reading = { list: Adjustment[]; complete: Array<"refund" | "dispute"> };
+
 /** The provider could not be read. [refused]: it answered, and will answer the
  * same next time (a key without the right, a number it does not know); else it
  * was away and the report has to come again. */
@@ -73,10 +77,10 @@ export function isoTime(value: unknown): string | null {
 
 /** What an event says itself, replaced by what was [read] from the provider
  * for the same number: the reading is the newer word. */
-export function readOver(told: Adjustment[], read: Adjustment[]): Adjustment[] {
+export function readOver(told: Adjustment[], { list: read, complete }: Reading): Reading {
   const key = (a: Adjustment) => `${a.kind} ${a.number}`;
   const known = new Set(read.map(key));
-  return [...told.filter((a) => !known.has(key(a))), ...read];
+  return { list: [...told.filter((a) => !known.has(key(a))), ...read], complete };
 }
 
 /** The one call this needs of the service role. */
@@ -84,11 +88,15 @@ type Db = {
   rpc: (fn: string, args: Row) => PromiseLike<{ data: unknown; error: unknown }>;
 };
 
-/** Keeps each of [list] on the payment [intentId]. False when one was not
+/** Keeps each of the [reading] on the payment [intentId]. An entry that is the
+ * only one of its kind in a list read whole says so: it then settles a report
+ * that came without a number, even when it holds no money itself. False when one was not
  * kept: the function [fn] then has the provider report again, and what was kept
  * already stays one record. */
-export async function putAdjustments(db: Db, fn: string, intentId: string, list: Adjustment[]): Promise<boolean> {
+export async function putAdjustments(db: Db, fn: string, intentId: string, reading: Reading): Promise<boolean> {
+  const { list, complete } = reading;
   for (const a of list) {
+    const onlyOne = a.kind !== "fee" && complete.includes(a.kind) && list.filter((b) => b.kind === a.kind).length === 1;
     const { data, error } = await db.rpc("payment_adjustment_put_v1", {
       p_intent_id: intentId,
       p_kind: a.kind,
@@ -98,6 +106,7 @@ export async function putAdjustments(db: Db, fn: string, intentId: string, list:
       p_currency: a.currency,
       p_occurred_at: a.at,
       p_reason: a.reason,
+      p_only_one: onlyOne,
     });
     if (error) {
       logLine("error", fn, "adjustment_not_kept", { number: a.number, error: describeError(error) });

@@ -6,7 +6,7 @@
 // spec: docs.stripe.com "Refund object", "Dispute object", "List all refunds",
 // "List all disputes" (`payment_intent` filter) -- field names as documented,
 // not verified against a live account.
-import { type Adjustment, isoTime, readJson, reasonWord } from "./payment_adjustments.ts";
+import { type Adjustment, type Reading, isoTime, readJson, reasonWord } from "./payment_adjustments.ts";
 
 type Row = Record<string, unknown>;
 
@@ -86,12 +86,12 @@ export async function readStripeAdjustments(
   base: string,
   key: string,
   paymentIntent: string,
-): Promise<Adjustment[]> {
+): Promise<Reading> {
   const [refunds, disputes] = await Promise.all([
     listOf(fetchFn, base, key, "refunds", paymentIntent),
     listOf(fetchFn, base, key, "disputes", paymentIntent),
   ]);
-  return [...refunds.flatMap(stripeRefund), ...disputes.flatMap(stripeDispute)];
+  return { list: [...refunds.flatMap(stripeRefund), ...disputes.flatMap(stripeDispute)], complete: ["refund", "dispute"] };
 }
 
 /** Where Stripe is reached; an installation's test may name another place. */

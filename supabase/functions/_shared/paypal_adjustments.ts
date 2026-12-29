@@ -9,7 +9,7 @@
 // `dispute_outcome.outcome_code`) -- field names as documented, not verified
 // against a live account.
 import { toMinor } from "./money.ts";
-import { type Adjustment, AdjustmentsUnread, isoTime, readJson, reasonWord } from "./payment_adjustments.ts";
+import { type Adjustment, AdjustmentsUnread, type Reading, isoTime, readJson, reasonWord } from "./payment_adjustments.ts";
 
 type Row = Record<string, unknown>;
 
@@ -66,8 +66,9 @@ export const refundsOfOrder = (order: Row): Adjustment[] =>
     .flatMap((refund) => paypalRefund(refund));
 
 /** The disputes PayPal has of the capture [captureId]. An account that may not
- * read disputes has none to tell here: they come with their own events. */
-export async function readPaypalDisputes(fetchFn: typeof fetch, base: string, token: string, captureId: string): Promise<Adjustment[]> {
+ * read disputes has none to tell here: they come with their own events. The list
+ * counts as whole only when it was read and names no further page. */
+export async function readPaypalDisputes(fetchFn: typeof fetch, base: string, token: string, captureId: string): Promise<Reading> {
   try {
     const list = await readJson(
       fetchFn,
@@ -78,9 +79,10 @@ export async function readPaypalDisputes(fetchFn: typeof fetch, base: string, to
     const whole = await Promise.all(
       numbers.map((id) => readJson(fetchFn, `${base}/v1/customer/disputes/${encodeURIComponent(id)}`, token)),
     );
-    return whole.flatMap(paypalDispute);
+    const more = ((list.links ?? []) as Row[]).some((link) => link.rel === "next");
+    return { list: whole.flatMap(paypalDispute), complete: more ? [] : ["dispute"] };
   } catch (e) {
-    if (e instanceof AdjustmentsUnread && e.refused) return [];
+    if (e instanceof AdjustmentsUnread && e.refused) return { list: [], complete: [] };
     throw e;
   }
 }
@@ -93,10 +95,10 @@ export async function readPaypalAdjustments(
   token: string,
   orderId: string,
   captureId: string | null,
-): Promise<Adjustment[]> {
+): Promise<Reading> {
   const [order, disputes] = await Promise.all([
     readJson(fetchFn, `${base}/v2/checkout/orders/${encodeURIComponent(orderId)}`, token),
-    captureId ? readPaypalDisputes(fetchFn, base, token, captureId) : Promise.resolve([]),
+    captureId ? readPaypalDisputes(fetchFn, base, token, captureId) : Promise.resolve<Reading>({ list: [], complete: [] }),
   ]);
-  return [...refundsOfOrder(order), ...disputes];
+  return { list: [...refundsOfOrder(order), ...disputes.list], complete: ["refund", ...disputes.complete] };
 }
