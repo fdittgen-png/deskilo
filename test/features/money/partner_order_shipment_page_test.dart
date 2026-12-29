@@ -175,6 +175,13 @@ void main() {
     expect(find.descendant(of: sent, matching: find.textContaining('Mats · Colour: Red')), findsOneWidget);
   });
 
+  testWidgets('a variant the order leaves open is read from what the supplier sends', (tester) async {
+    final lines = [for (final l in _shipment['lines']! as List) {...l as Map<String, Object?>, if (l['line_no'] == 1) 'variant': 'Farbe: Rot'}];
+    await _open(tester, _Server(shipment: {..._shipment, 'lines': lines}), size: _desk);
+    final sent = find.byKey(const ValueKey('purchase-order-sent-delivery-1'));
+    expect(find.descendant(of: sent, matching: find.textContaining('Mats · Farbe: Rot')), findsOneWidget);
+  });
+
   testWidgets('the tracking code is copied', (tester) async {
     final copied = <Object?>[];
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {

@@ -11,7 +11,9 @@
 --   * The terms of an order carry the code of the variant, or the code of the item marked as such (code_of_item), and the
 --     variant in words. A code of the item never names a variant at the seller, whatever it stands for there: a person chooses.
 --   * The seller's draft has the variant its own code names; without one the words stand in the text of the line.
---   * What the seller says names the variant in words too. Another variant in a change is taken over by either side, by its code.
+--   * What the seller says names the variant in words too. When it picks another variant the buyer is asked, with a code or without.
+--     The buyer's line then has its variant of that code or name; without one the variant is open and the text says it.
+--   * A variant the buyer asks for that no code of the seller names is left open in the seller's draft, which then chooses.
 --   * The put-away takes the variant of the line where none is named. What arrived instead is kept with the receipt.
 --
 -- Refusals: DKG11 variant_unknown at lines[N].variant_id, in the words the put-away has for it.
@@ -111,6 +113,40 @@ AS $function$
     from (values (p_a), (public.interworkspace_variant_text(p_a))) a(l) cross join (values (p_b), (public.interworkspace_variant_text(p_b))) b(l);
 $function$;
 revoke execute on function public.interworkspace_same_text(jsonb, jsonb) from public, anon, authenticated;
+
+-- Whether the seller's and the buyer's line mean the same. Two codes decide as before. Where one is missing the variant decides:
+-- the buyer's is the seller's by name, or the text of the seller's line names it. A buyer who left it open is asked nothing.
+-- restates 1437
+CREATE OR REPLACE FUNCTION public.interworkspace_same_thing(p_order public.interworkspace_orders, p_sale jsonb, p_purchase jsonb)
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+  select public.interworkspace_same_text(p_sale, p_purchase) and case
+    when p_sale ->> 'article_code' is not null and p_purchase ->> 'article_code' is not null then
+      p_sale ->> 'article_code' = p_purchase ->> 'article_code'
+      or exists (select 1 from public.billing_party_links b
+          cross join lateral public.interworkspace_seller_item(p_order.workspace_id, b.member_id, p_purchase ->> 'article_code') f
+          where b.id = p_order.billing_link_id
+            and public.interworkspace_seller_code(p_order.workspace_id, f.item_id, f.variant_id) = p_sale ->> 'article_code')
+    when coalesce(p_purchase ->> 'variant', '') = '' then true
+    when coalesce(p_sale ->> 'variant', '') <> '' then p_sale ->> 'variant' = p_purchase ->> 'variant'
+    else position(p_purchase ->> 'variant' in coalesce(p_sale ->> 'description', '')) > 0 end;
+$function$;
+revoke execute on function public.interworkspace_same_thing(public.interworkspace_orders, jsonb, jsonb) from public, anon, authenticated;
+
+-- The variant of the buyer's item that is called as the variant of the seller's line is; null when none or more than one is.
+create function public.interworkspace_variant_named(p_item uuid, p_name text)
+ returns uuid
+ language sql
+ stable security definer
+ set search_path to ''
+as $function$
+  select case when count(*) = 1 then (array_agg(x.id))[1] end from public.item_variants x
+   where x.item_id = p_item and x.active and public.stock_variant_label(x.id) = p_name;
+$function$;
+revoke execute on function public.interworkspace_variant_named(uuid, text) from public, anon, authenticated;
 
 -- A line of the seller's draft from a line of the terms: the variant its code names, else the variant in words.
 -- restates 1437
@@ -243,6 +279,20 @@ $b$);
   v_def := pg_temp.anchor_replace(v_def, $a$left(public.interworkspace_line_text(x.sale, u.known), 500) as said$a$,
     $b$-- a variant that is none of the buyer's stands in the text, for a person to choose
                left(public.interworkspace_line_text(case when y.id is null then public.interworkspace_variant_text(x.sale) else x.sale end, u.known), 500) as said$b$);
+  v_def := pg_temp.anchor_replace(v_def, $a$        if x.purchase is null then
+          insert$a$,
+    $b$        -- no code tells the item and only the variant is another one: the item stays, with its variant of that name; without
+        -- one the variant is open, the text says what the seller wrote and the receipt asks
+        if k.item_id is null and x.purchase is not null and (public.interworkspace_same_text(x.sale, x.purchase) or public.interworkspace_same_text(
+             x.sale || jsonb_build_object('description', replace(x.sale ->> 'description', ' · ' || (x.sale ->> 'variant'), '')), x.purchase)) then
+          v_line := (x.purchase ->> 'id')::uuid;
+          update public.purchase_order_lines l set variant_id = n.variant, description = case when n.variant is null then k.said
+                else left(public.interworkspace_line_text(x.sale, l.unit <> ''), 500) end,
+              quantity = (x.sale ->> 'quantity')::numeric, unit_price_cents = (x.sale ->> 'unit_price_cents')::bigint
+            from (select public.interworkspace_variant_named(w.service_id, x.sale ->> 'variant') as variant from public.purchase_order_lines w where w.id = v_line) n
+           where l.id = v_line;
+        elsif x.purchase is null then
+          insert$b$);
   v_def := pg_temp.anchor_replace(v_def, $a$set service_id = k.item_id, description$a$,
     $b$set service_id = k.item_id, variant_id = k.variant_id, description$b$);
   if v_def is null then raise exception 'interworkspace_into_purchase_order is not as expected' using errcode = 'DKQ05'; end if;
@@ -275,7 +325,8 @@ begin
   execute v_def;
 end $do$;
 
--- a line of the buyer whose code names another variant of the item than the seller's line has: the draft takes that one. Its
+-- a line of the buyer that names another variant of the item than the seller's line has: the draft takes the one its code names,
+-- and where none does it has no variant and says it in words, so the seller chooses before it confirms. Its
 -- price is the one the buyer names, else the seller says it, as for a new line.
 do $do$
 declare
@@ -287,10 +338,27 @@ begin
     $b$'service_id', 'vat_rate_id') and not (another.variant and o.key = 'variant_id')) end order by w.i)$b$);
   v_def := pg_temp.anchor_replace(v_def, $a$own(e) on own.e ->> 'line_id' = x.sale ->> 'id';$a$,
     $b$own(e) on own.e ->> 'line_id' = x.sale ->> 'id'
-   cross join lateral (select not w.e ? 'code_of_item' and exists (
-        select 1 from public.interworkspace_seller_item(v_sale.workspace_id, v_sale.subject_member_id, w.e ->> 'article_code') f
-         where f.item_id::text = own.e ->> 'item_id' and f.variant_id::text is distinct from own.e ->> 'variant_id' and f.variant_id is not null) as variant) another;$b$);
+    left join lateral (select f.item_id, f.variant_id from public.interworkspace_seller_item(v_sale.workspace_id, v_sale.subject_member_id, w.e ->> 'article_code') f
+         where f.variant_id is not null and not w.e ? 'code_of_item') named on true
+    -- a variant no code names is the one of the line when the line calls it so, in its name or its text; else a person chooses
+   cross join lateral (select case when named.variant_id is not null
+        then named.item_id::text = own.e ->> 'item_id' and named.variant_id::text is distinct from own.e ->> 'variant_id'
+        else own.e ->> 'variant_id' is not null and coalesce(w.e ->> 'variant', '') <> ''
+          and w.e ->> 'variant' is distinct from public.stock_variant_label((own.e ->> 'variant_id')::uuid)
+          and position(w.e ->> 'variant' in own.e ->> 'description') = 0 end is true as variant) another;$b$);
   if v_def is null then raise exception 'interworkspace_into_sales_draft is not as expected' using errcode = 'DKQ05'; end if;
+  execute v_def;
+end $do$;
+
+-- a new line in a change the buyer asks for says which of its variants the code stands for
+do $do$
+declare
+  v_def text := pg_get_functiondef('public.change_counterpart_v1(uuid,uuid,integer,jsonb,date,uuid)'::regprocedure);
+begin
+  v_def := pg_temp.anchor_replace(v_def, $a$        'unit', case when v_unit is not null then jsonb_build_object('code', v_unit,$a$,
+    $b$        'variant', (select public.stock_variant_label(f.variant_id) from public.interworkspace_buyer_item(p_workspace_id, v_purchase.supplier_id, e ->> 'article_code') f),
+        'unit', case when v_unit is not null then jsonb_build_object('code', v_unit,$b$);
+  if v_def is null then raise exception 'change_counterpart_v1 is not as expected' using errcode = 'DKQ05'; end if;
   execute v_def;
 end $do$;
 
@@ -314,7 +382,11 @@ begin
     $b$select l.id, l.line_no, l.variant_id, l.seller_ships_on,$b$);
   v_def := pg_temp.anchor_replace(v_def, $a$trim_scale(least(p.on_the_way, p.open))::text) order by$a$,
     $b$trim_scale(least(p.on_the_way, p.open))::text)
-            || jsonb_strip_nulls(jsonb_build_object('variant', public.stock_variant_label(p.variant_id))) order by$b$);
+            || jsonb_strip_nulls(jsonb_build_object('variant', coalesce(public.stock_variant_label(p.variant_id),
+              -- the buyer left it open: the one the seller's order in force has
+              (select public.stock_variant_label((e ->> 'variant_id')::uuid) from public.customer_order_revisions r cross join jsonb_array_elements(r.lines) e
+                where r.order_id = p_order.sales_order_id and r.status = 'confirmed' and r.superseded_at is null
+                  and p.id::text in (e ->> 'line_id', p_order.line_matches ->> (e ->> 'line_id')) limit 1)))) order by$b$);
   if v_def is null then raise exception 'interworkspace_shipment is not as expected' using errcode = 'DKQ05'; end if;
   execute v_def;
 end $do$;

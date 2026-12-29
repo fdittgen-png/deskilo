@@ -3,7 +3,7 @@
 -- seller's own, the shipment names it, and the receipt puts that one on the shelf. Also: a variant of another item is refused,
 -- an app that does not know the field erases nothing, and what no code names is asked. Rolled back.
 begin;
-select plan(44);
+select plan(59);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8055-%s', lpad((n + 509500000)::text, 12, '0'))::uuid
@@ -257,6 +257,79 @@ create temp table supply as select pg_temp.must(pg_temp.as_user(2, format('selec
 select is((select line ->> 'variant_id' from supply), pg_temp.u(442)::text, 'the supply of a customer order names the variant of its line');
 select is((select pg_temp.draft(jsonb_build_array(jsonb_build_object('item_id', pg_temp.u(431), 'variant_id', line -> 'variant_id', 'quantity', '2', 'mapping_id', line #> '{offers,0,mapping_id}'))) from supply), 'Colour: Blue',
   'and the purchase order made for it has it');
+
+-- ── another variant without a code ───────────────────────────────────────────────────────────────────────
+-- the draft of the seller's order k, opened when none is, with these fields on its first line, and confirmed
+create or replace function pg_temp.sets(p_k text, p_fields jsonb) returns text language plpgsql as $f$
+declare s uuid := (pg_temp.row_of(p_k)).sales_order_id; r public.customer_order_revisions;
+begin
+  if not exists (select 1 from public.customer_order_revisions v where v.order_id = s and v.status = 'draft') then
+    perform pg_temp.must(pg_temp.as_user(1, format('select public.amend_customer_order_v1(%L, %L)::text', pg_temp.u(101), s)));
+  end if;
+  select * into r from public.customer_order_revisions v where v.order_id = s and v.status = 'draft';
+  perform pg_temp.must(pg_temp.as_user(1, format('select public.save_customer_order_draft_v1(%L, %L, %s, %L, %L, %L, '''', '''', %L)::text', pg_temp.u(101), s, r.draft_version, pg_temp.u(301), r.ordered_on, r.requested_on,
+    jsonb_set(r.lines, '{0}', (r.lines -> 0) || p_fields))));
+  return pg_temp.confirm(p_k);
+end $f$;
+-- how the two orders of k stand
+create or replace function pg_temp.stands(p_k text) returns text language sql as $f$ select x.state from public.interworkspace_sync(pg_temp.row_of(p_k)) x $f$;
+-- the first line of the buyer's order k: its item, its variant and its text
+create or replace function pg_temp.bought(p_k text) returns text language sql as $f$
+  select concat_ws('|', s.name, coalesce(v.canonical, 'open'), l.description, trim_scale(l.quantity)) from public.purchase_order_lines l left join public.services s on s.id = l.service_id
+    left join public.item_variants v on v.id = l.variant_id where l.order_id = (pg_temp.row_of(p_k)).purchase_order_id order by l.line_no limit 1
+$f$;
+-- the buyer asks for these lines instead
+create or replace function pg_temp.wishes(p_k text, p_lines jsonb) returns text language sql as $f$
+  select pg_temp.as_user(2, format('select public.change_counterpart_v1(%L, %L, %s, %L, null, gen_random_uuid())::text', pg_temp.u(102), (select id from t where k = p_k), o.revision, p_lines))
+    from public.purchase_orders o where o.id = (pg_temp.row_of(p_k)).purchase_order_id
+$f$;
+do $do$ begin perform pg_temp.saves('uncoded', '[{"item": 431, "variant": 441}]'); perform pg_temp.reaches('uncoded'); perform pg_temp.must(pg_temp.confirm('uncoded'));
+  perform pg_temp.must(pg_temp.sets('uncoded', jsonb_build_object('variant_id', pg_temp.u(454)))); end $do$;
+select is(pg_temp.stands('uncoded') || ' ' || pg_temp.bought('uncoded'), 'pending_buyer Shirt|red|Shirt|2', 'the seller picks a variant without a code: the buyer is asked');
+do $do$ begin perform pg_temp.must(pg_temp.accepts(2, 102, 'uncoded')); end $do$;
+select is(pg_temp.stands('uncoded') || ' ' || pg_temp.bought('uncoded'), 'in_sync Shirt|open|Shirt · Colour: Green|2', 'after the yes its line keeps the item, says what the seller wrote and leaves the variant open');
+select is(pg_temp.receives('uncoded'), 'ERR DKG11 {"field": "allocations[0].variant_id", "reason": "variant_required"}', 'so the receipt asks which one it is');
+
+-- the buyer's green has a code the seller does not know
+insert into public.item_variants (id, workspace_id, item_id, canonical, active) values (pg_temp.u(444), pg_temp.u(102), pg_temp.u(431), 'green', true);
+insert into public.item_dimension_values (id, workspace_id, dimension_id, label) values (pg_temp.u(486), pg_temp.u(102), pg_temp.u(471), 'Green');
+insert into public.item_variant_values (workspace_id, variant_id, dimension_id, value_id) values (pg_temp.u(102), pg_temp.u(444), pg_temp.u(471), pg_temp.u(486));
+insert into public.supplier_item_mappings (workspace_id, supplier_id, item_id, variant_id, article_ref) values (pg_temp.u(102), pg_temp.u(401), pg_temp.u(431), pg_temp.u(444), 'P-GREEN');
+do $do$ begin perform pg_temp.saves('wish', '[{"item": 431, "variant": 441}]'); perform pg_temp.reaches('wish'); perform pg_temp.must(pg_temp.confirm('wish'));
+  perform pg_temp.must(pg_temp.wishes('wish', '[{"description": "Shirt", "quantity": "2", "unit": "piece", "article_code": "P-GREEN"}]')); perform pg_temp.must(pg_temp.accepts(1, 101, 'wish')); end $do$;
+select is((select concat_ws('|', r.lines #>> '{0,description}', r.lines #>> '{0,item_id}' = pg_temp.u(421)::text, r.lines #>> '{0,variant_id}') from public.customer_order_revisions r
+  where r.order_id = (pg_temp.row_of('wish')).sales_order_id and r.status = 'draft'), 'Shirt · Colour: Green|t', 'a colour the seller has no code for: its draft names it in words and has no variant');
+select ok(pg_temp.sets('wish', '{"unit_price": "9"}') like 'ERR%', 'and is not confirmed before the seller chose');
+select ok(pg_temp.sets('wish', jsonb_build_object('variant_id', pg_temp.u(454))) not like 'ERR%', 'it chooses its green');
+do $do$ begin perform pg_temp.must(pg_temp.accepts(2, 102, 'wish')); end $do$;
+select is(pg_temp.stands('wish') || ' ' || pg_temp.bought('wish'), 'in_sync Shirt|green|Shirt · Colour: Green|2', 'the buyer agrees to its price, and its order has its own green');
+
+-- one colour in two languages: the buyer's hat is Red, the seller's is Rot
+insert into public.item_dimensions (id, workspace_id, name) values (pg_temp.u(474), pg_temp.u(101), 'Farbe');
+do $do$ begin perform public.stock_apply_lines(pg_temp.u(101), pg_temp.u(201), gen_random_uuid(), jsonb_build_array(jsonb_build_object('item_id', pg_temp.u(423), 'variant_id', pg_temp.u(453), 'quantity', '9',
+  'to', (select l.id from public.stock_locations l where l.workspace_id = pg_temp.u(101) and l.code = 'MAIN'),
+  'from', (select l.id from public.stock_locations l where l.workspace_id = pg_temp.u(101) and l.kind = 'supplier' order by l.created_datetime limit 1))), 'receipt', now(), '{}'::jsonb, 'put_away'); end $do$;
+insert into public.item_dimension_values (id, workspace_id, dimension_id, label) values (pg_temp.u(487), pg_temp.u(101), pg_temp.u(474), 'Rot');
+insert into public.item_variant_values (workspace_id, variant_id, dimension_id, value_id) values (pg_temp.u(101), pg_temp.u(453), pg_temp.u(474), pg_temp.u(487));
+do $do$ begin perform pg_temp.must(pg_temp.sets('hat', jsonb_build_object('variant_id', pg_temp.u(453)))); end $do$;
+select is(pg_temp.stands('hat') || ' ' || pg_temp.bought('hat'), 'pending_buyer Hat|red|Hat|2', 'the same colour under another name is asked once');
+do $do$ begin perform pg_temp.must(pg_temp.accepts(2, 102, 'hat')); end $do$;
+select is(pg_temp.stands('hat') || ' ' || pg_temp.bought('hat'), 'in_sync Hat|open|Hat · Colour: Red · Farbe: Rot|2', 'the buyer agrees');
+do $do$ begin perform pg_temp.must(pg_temp.wishes('hat', jsonb_build_array(jsonb_build_object('quantity', '3', 'id', (select l.id from public.purchase_order_lines l where l.order_id = (pg_temp.row_of('hat')).purchase_order_id)))));
+  perform pg_temp.must(pg_temp.accepts(1, 101, 'hat')); perform pg_temp.must(pg_temp.confirm('hat')); end $do$;
+select is(pg_temp.stands('hat') || ' ' || pg_temp.bought('hat'), 'in_sync Hat|open|Hat · Colour: Red · Farbe: Rot|3', 'another quantity brings no question about the colour');
+
+-- the buyer left it open; and an order without variants
+do $do$ begin perform pg_temp.saves('open', '[{"item": 433, "text": "Hat"}]'); perform pg_temp.reaches('open'); perform pg_temp.must(pg_temp.sets('open', jsonb_build_object('variant_id', pg_temp.u(453)))); end $do$;
+select is(pg_temp.stands('open') || ' ' || pg_temp.bought('open'), 'in_sync Hat|open|Hat|2', 'where the buyer left the variant open the choice of the seller is no change');
+select ok(pg_temp.as_user(1, format('select public.deliver_goods_v1(%L, ''order'', %L, %L, gen_random_uuid())::text', pg_temp.u(101), (pg_temp.row_of('open')).sales_order_id,
+  (select jsonb_build_array(jsonb_build_object('line_id', r.lines #>> '{0,line_id}', 'quantity', '1')) from public.customer_order_revisions r where r.order_id = (pg_temp.row_of('open')).sales_order_id and r.status = 'confirmed'))) not like 'ERR%', 'the seller delivers its red cap');
+select is(public.interworkspace_shipment(pg_temp.row_of('open')) #>> '{lines,0,variant}', 'Farbe: Rot', 'and the order of the buyer says which one comes');
+insert into public.services (id, workspace_id, name, price_cents, active, inventory_unit, tracking, stockable) values (pg_temp.u(437), pg_temp.u(102), 'Mug', 900, true, 'piece', 'none', true);
+do $do$ begin perform pg_temp.saves('mug', '[{"item": 437, "text": "Mug"}]'); perform pg_temp.reaches('mug'); perform pg_temp.must(pg_temp.confirm('mug')); end $do$;
+select is(pg_temp.stands('mug') || ' ' || pg_temp.bought('mug'), 'in_sync Mug|open|Mug|2', 'and without a variant on either side nothing is asked');
+do $do$ begin perform pg_temp.must(pg_temp.sets('mug', '{"quantity": "3"}')); perform pg_temp.must(pg_temp.accepts(2, 102, 'mug')); end $do$;
+select is(pg_temp.stands('mug') || ' ' || pg_temp.bought('mug'), 'in_sync Mug|open|Mug|3', 'a change of its quantity is one');
 
 -- ── refusals, and an app of before ──────────────────────────────────────────────────────────────────────
 select is(pg_temp.saves('wrong', '[{"item": 431}, {"item": 431, "variant": 443}]'), 'ERR DKG11 {"field": "lines[1].variant_id", "reason": "variant_unknown"}', 'a variant of another item is refused, with its line');

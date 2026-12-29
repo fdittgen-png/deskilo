@@ -27,7 +27,11 @@ AS $function$
       jsonb_build_object('ships_on', o.seller_ships_on,
         'lines', (select jsonb_agg(jsonb_build_object('id', p.id, 'line_no', p.line_no, 'ships_on', p.seller_ships_on, 'shipped', trim_scale(p.shipped)::text,
             'on_the_way', trim_scale(p.on_the_way)::text, 'proposed', trim_scale(least(p.on_the_way, p.open))::text)
-            || jsonb_strip_nulls(jsonb_build_object('variant', public.stock_variant_label(p.variant_id))) order by p.line_no) from per_line p),
+            || jsonb_strip_nulls(jsonb_build_object('variant', coalesce(public.stock_variant_label(p.variant_id),
+              -- the buyer left it open: the one the seller's order in force has
+              (select public.stock_variant_label((e ->> 'variant_id')::uuid) from public.customer_order_revisions r cross join jsonb_array_elements(r.lines) e
+                where r.order_id = p_order.sales_order_id and r.status = 'confirmed' and r.superseded_at is null
+                  and p.id::text in (e ->> 'line_id', p_order.line_matches ->> (e ->> 'line_id')) limit 1)))) order by p.line_no) from per_line p),
         'deliveries', (select coalesce(jsonb_agg(g.said order by g.number), '[]') from (
             select t.number, jsonb_build_object('number', t.number, 'delivered_on', t.delivered_on, 'carrier_name', t.carrier_name, 'tracking_code', t.tracking_code,
                 'left_out', nullif(t.left_out, 0), 'taken_back', case when bool_and(t.back >= t.quantity) then true end,

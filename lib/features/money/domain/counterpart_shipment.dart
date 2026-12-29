@@ -75,7 +75,7 @@ class SentDelivery {
 /// All the seller says of the shipment of one order.
 @immutable
 class CounterpartShipment {
-  const CounterpartShipment({this.shipsOn, this.lines = const [], this.deliveries = const []});
+  const CounterpartShipment({this.shipsOn, this.lines = const [], this.deliveries = const [], this.variants = const {}});
 
   /// Reads the `shipment` of a row; null while the seller said nothing, and on a server that does not tell it.
   static CounterpartShipment? of(JsonReader? r) => r == null
@@ -94,6 +94,10 @@ class CounterpartShipment {
                 ),
           ],
           deliveries: [for (final d in r.listOrAbsent('deliveries')) SentDelivery.fromJson(d)],
+          variants: {
+            for (final l in r.listOrAbsent('lines'))
+              if (JsonReader.of(l, context: 'counterparts_v1 shipped line') case final e) e.integer('line_no'): e.stringOr('variant'),
+          },
         );
 
   /// The day the order ships; null where the seller said none for the whole order.
@@ -102,6 +106,9 @@ class CounterpartShipment {
 
   /// The deliveries, the first one first.
   final List<SentDelivery> deliveries;
+
+  /// What the variant of a line is called, by the number of the line: the ordered one, or the seller's where the order leaves it open.
+  final Map<int, String> variants;
 
   /// Whether something that was sent has neither arrived nor gone back.
   bool get onTheWay => lines.any((l) => l.onTheWay > ExactQuantity.zero);
