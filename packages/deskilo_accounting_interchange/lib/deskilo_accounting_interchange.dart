@@ -19,6 +19,7 @@ export 'src/datev_problem.dart';
 export 'src/datev_revenue.dart';
 export 'src/datev_stammdaten.dart';
 export 'src/datev_till.dart';
+export 'src/datev_till_payments.dart';
 export 'src/datev_writer.dart';
 export 'src/fec.dart';
 export 'src/fec_accounts.dart';

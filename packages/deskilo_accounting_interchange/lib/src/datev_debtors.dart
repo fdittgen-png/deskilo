@@ -7,7 +7,6 @@
 // by hand.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
-import 'package:meta/meta.dart';
 
 import 'datev_problem.dart';
 
@@ -15,7 +14,6 @@ import 'datev_problem.dart';
 /// member series [sequence] wrote into it (`M-2026-0007` is counter 7), as
 /// long as it falls in DATEV's Debitor range for Sachkonten of
 /// [accountLength] digits; null otherwise.
-@visibleForTesting
 String? datevDebtorOf(
   String number, {
   required NumberSequence sequence,

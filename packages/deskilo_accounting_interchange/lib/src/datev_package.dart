@@ -19,6 +19,7 @@ import 'datev_fields.dart';
 import 'datev_problem.dart';
 import 'datev_stammdaten.dart';
 import 'datev_till.dart';
+import 'datev_till_payments.dart';
 import 'datev_writer.dart';
 
 /// What one DATEV export is built from: the request of the year with the
@@ -33,6 +34,7 @@ class DatevPackageRequest {
     this.memberNumbers = const {},
     this.memberNames = const {},
     this.purchases,
+    this.laterPayments = const [],
     this.rowsPerBatch = DatevFormatRules.rowsPerBatch,
   });
 
@@ -61,6 +63,10 @@ class DatevPackageRequest {
   /// the till, for a space that keeps a local book; null when none was read
   /// (the export then has neither supplier rows nor the till's).
   final DatevPurchases? purchases;
+
+  /// The books' entries of the days on which an invoice of the year was paid
+  /// outside the period of [purchases]: only the payments at the till are used.
+  final List<Posting> laterPayments;
   final int rowsPerBatch;
 }
 
@@ -108,6 +114,20 @@ DatevTill _tillOf(DatevPackageRequest p, DatevDebtors debtors) => DatevTill.of(
   members: debtors.accounts,
 );
 
+/// The payments of invoices taken back at the till, in [p]'s books.
+DatevTillReversals _reversalsOf(DatevPackageRequest p, DatevDebtors debtors) => DatevTillReversals.of(
+  p.purchases?.postings ?? const [],
+  invoices: p.request.invoices,
+  parties: p.purchases?.parties ?? const {},
+  debtors: debtors,
+  debtorOf: (number) => datevDebtorOf(
+    number,
+    sequence: p.memberSequence,
+    base: p.debtorBase,
+    accountLength: p.request.accountLength,
+  ),
+);
+
 DatevPackage buildDatevPackage(DatevPackageRequest p) {
   final r = p.request;
   final header = _numberProblems(r);
@@ -133,17 +153,21 @@ DatevPackage buildDatevPackage(DatevPackageRequest p) {
     accountLength: r.accountLength,
   );
   final till = _tillOf(p, debtors);
-  final stopped = [...creditors.problems, ...till.problems];
+  final reversals = _reversalsOf(p, debtors);
+  final stopped = [...creditors.problems, ...till.problems, ...reversals.problems];
   if (stopped.isNotEmpty) return DatevPackage._(problems: stopped);
   final detailed = r
       .withDebtors(debtors.accounts)
-      .withSupplierBookings([...creditors.bookings, ...till.bookings]);
+      .withSupplierBookings(
+        [...creditors.bookings, ...till.bookings, ...reversals.bookings],
+        tillReceipts: DatevTillReceipts.of([...?purchases?.postings, ...p.laterPayments]),
+      );
   final writer = datevWriterOf(detailed);
   final problems = [
     ..._taxProblems(r),
     ..._accountProblems(
       writer.bookings,
-      {...debtors.accounts.values, ...creditors.parties.keys, ...till.customers.keys},
+      {...debtors.accounts.values, ...creditors.parties.keys, ...till.customers.keys, ...reversals.customers.keys},
       r.accountLength,
     ),
     ..._referenceProblems(writer),
@@ -205,6 +229,7 @@ DatevPackage buildDatevPackage(DatevPackageRequest p) {
           in creditors.parties.entries)
         if (used.contains(account)) account: party,
       ...till.customers,
+      ...reversals.customers,
     },
     (
       generatedAt: r.generatedAt,

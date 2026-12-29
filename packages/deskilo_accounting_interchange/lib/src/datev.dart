@@ -6,6 +6,7 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'datev_fields.dart';
 import 'datev_problem.dart';
 import 'datev_revenue.dart';
+import 'datev_till_payments.dart';
 import 'datev_writer.dart';
 
 /// DATEV-Format **EXTF Buchungsstapel** (#669) — the file a German or
@@ -263,8 +264,10 @@ class DatevRequest {
       _copy(detail: detail.withDebtors(debtors));
 
   /// This request with the supplier side [bookings] (#2375).
-  DatevRequest withSupplierBookings(List<DatevBooking> bookings) =>
-      _copy(detail: detail.withSupplierBookings(bookings));
+  DatevRequest withSupplierBookings(
+    List<DatevBooking> bookings, {
+    DatevTillReceipts tillReceipts = DatevTillReceipts.none,
+  }) => _copy(detail: detail.withSupplierBookings(bookings, tillReceipts: tillReceipts));
 
   /// This request for the Buchungsstapel [slice] alone, under the header
   /// [accounts] (its fiscal-year start) and the name [batchName].
@@ -366,6 +369,7 @@ class DatevDetail {
     required this.voucherLinks,
     this.debtors = const {},
     this.supplierBookings = const [],
+    this.tillReceipts = DatevTillReceipts.none,
   });
 
   /// This detail with [debtors].
@@ -374,21 +378,30 @@ class DatevDetail {
     voucherLinks: voucherLinks,
     debtors: debtors,
     supplierBookings: supplierBookings,
+    tillReceipts: tillReceipts,
   );
 
   /// This detail with the supplier side [bookings], already on the
   /// Kreditors (datev_creditors.dart).
-  DatevDetail withSupplierBookings(List<DatevBooking> bookings) => DatevDetail(
+  DatevDetail withSupplierBookings(
+    List<DatevBooking> bookings, {
+    DatevTillReceipts tillReceipts = DatevTillReceipts.none,
+  }) => DatevDetail(
     defaultCostCentre: defaultCostCentre,
     voucherLinks: voucherLinks,
     debtors: debtors,
     supplierBookings: bookings,
+    tillReceipts: tillReceipts,
   );
 
   /// The posting engine's purchases entries as rows against each
   /// supplier's Kreditor: bills, credit notes and their payments.
   /// The rows of the till come behind them.
   final List<DatevBooking> supplierBookings;
+
+  /// Which payments of invoices lie in the drawer or with the card company
+  /// instead of on the bank account.
+  final DatevTillReceipts tillReceipts;
 
   /// The Debitor of each member, by member id.
   final Map<String, String> debtors;
