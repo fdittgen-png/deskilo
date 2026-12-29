@@ -29,8 +29,11 @@ nothing). From the next migration the line after `-- risk:` is
 `test/lint/consumer_contract_test.dart` (an `additive` file drops and renames nothing and changes no function's parameters without defaults; the drop-and-recreate below is judged by the new list; `breaks apps below N` raises `deskilo_app_floor()` to N in the same file). The
 database job proves every released app's calls and columns are still served
 (`scripts/consumer_contract_check.sh`), and that each name a released app reads out of an answer still
-stands in the function: it does not see a name that moved into another object, a value of another kind
-or one that became empty. Say in the READY note, in one sentence, what an app of the
+stands in the function. A name that moved, a value of another kind or one that became empty is found only for
+the functions noted in `contracts/consumer/answers/`: when a migration changes the answer of one of them, run its
+`*_answers_*.sql` file and `test/lint/consumer_answer_kinds_test.dart`; after a meant change take the notes again
+(`tool/consumer_answers.dart`, its header says how) and give each difference from a release its line with
+`difference` and a reason in `answers_meant.json` (ADR 0053, section 4). Say in the READY note, in one sentence, what an app of the
 last release does after the change. Rules: AGENT_RULES, "Every migration ends with its version".
 
 ## 1. The number
