@@ -44,7 +44,14 @@ enum BookRole {
 
   /// Income without an invoice, such as the interest of the bank. Never
   /// required: unmapped, it books to [revenue].
-  otherIncome('other_income', AccountType.income);
+  otherIncome('other_income', AccountType.income),
+
+  /// The drawer of the till, the card receipts a provider still owes, and
+  /// what a count found more or less than expected. Only an entry of the
+  /// till needs them: a business without a till is never asked.
+  cash('cash', AccountType.asset),
+  cardReceipts('card_receipts', AccountType.asset),
+  cashDifference('cash_difference', AccountType.expense);
 
   const BookRole(this.wire, this.type);
   final String wire;

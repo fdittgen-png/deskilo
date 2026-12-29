@@ -124,5 +124,19 @@
   "exportFixNone": "{why} Aucune saisie dans l'application n'y change rien. Signalez-le sur {url} ou écrivez à {email}.",
   "bookRoleOtherIncome": "Autres produits",
   "acctKindBankCost": "Charge d'un mouvement bancaire",
-  "acctKindBankIncome": "Produit d'un mouvement bancaire"
+  "acctKindBankIncome": "Produit d'un mouvement bancaire",
+  "bookRoleCash": "Caisse",
+  "bookRoleCardReceipts": "Encaissements par carte en attente",
+  "bookRoleCashDifference": "Écarts de caisse",
+  "bookQualifierOther": "autres moyens de paiement",
+  "bookQualifierCashDeposit": "espèces déposées à la banque",
+  "bookQualifierSupplierBill": "achat payé par la caisse",
+  "bookQualifierRefusedSale": "espèces d'une vente refusée",
+  "acctKindTillDay": "Journée de caisse",
+  "acctKindTillCorrection": "Correction à la caisse",
+  "acctKindTillRefund": "Remboursement à la caisse",
+  "acctKindTillPayment": "Facture payée à la caisse",
+  "acctKindTillPaymentReversed": "Paiement à la caisse annulé",
+  "acctTillReceipts": "{count, plural, one{ticket {first}} other{tickets {first} à {last} ({count})}}",
+  "acctTillSoldOn": "vendu le {day}"
 }

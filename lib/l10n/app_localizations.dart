@@ -1610,6 +1610,36 @@ abstract class AppLocalizations {
   /// **'Payment to a supplier'**
   String get acctKindSupplierPayment;
 
+  /// Accounting: the posting kind of the correction of a sale at the till.
+  ///
+  /// In en, this message translates to:
+  /// **'Correction at the till'**
+  String get acctKindTillCorrection;
+
+  /// Accounting: the posting kind of the sales of a closed day at the till.
+  ///
+  /// In en, this message translates to:
+  /// **'Day at the till'**
+  String get acctKindTillDay;
+
+  /// Accounting: the posting kind of the payment of an invoice at the till that was taken back later.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice paid at the till'**
+  String get acctKindTillPayment;
+
+  /// Accounting: the posting kind of a payment of an invoice taken back at the till.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment at the till taken back'**
+  String get acctKindTillPaymentReversed;
+
+  /// Accounting: the posting kind of money given back for a sale at the till.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid back at the till'**
+  String get acctKindTillRefund;
+
   /// #2370 Transfers list: the kind of document event a line carried.
   ///
   /// In en, this message translates to:
@@ -1921,6 +1951,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Accounting systems'**
   String get acctTargetsTitle;
+
+  /// Accounting: the till receipts an entry of the books sums up, after its number and kind.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{receipt {first}} other{receipts {first} to {last} ({count})}}'**
+  String acctTillReceipts(int count, String first, String last);
+
+  /// Accounting: the day of a sale at the till that is booked on a later day, after the number and kind of its entry.
+  ///
+  /// In en, this message translates to:
+  /// **'sold on {day}'**
+  String acctTillSoldOn(String day);
 
   /// #2370 Token dialog: where the token comes from and how it is kept.
   ///
@@ -14239,6 +14281,30 @@ abstract class AppLocalizations {
   /// **'Map these accounts before a local book starts: {roles}.'**
   String bookProblemUnmapped(String roles);
 
+  /// Accounting: after the role of money in transit: cash taken from the drawer to the bank.
+  ///
+  /// In en, this message translates to:
+  /// **'cash brought to the bank'**
+  String get bookQualifierCashDeposit;
+
+  /// Accounting: after a role, as in "Card receipts on their way · other ways of paying".
+  ///
+  /// In en, this message translates to:
+  /// **'other ways of paying'**
+  String get bookQualifierOther;
+
+  /// Accounting: after the role of money in transit: cash in the drawer of a sale made offline and refused afterwards.
+  ///
+  /// In en, this message translates to:
+  /// **'cash of a refused sale'**
+  String get bookQualifierRefusedSale;
+
+  /// Accounting: after the role of money in transit: a purchase with a document, paid from the drawer.
+  ///
+  /// In en, this message translates to:
+  /// **'purchase paid from the drawer'**
+  String get bookQualifierSupplierBill;
+
   /// Book reports (#2376): heading of the third parties' balance
   ///
   /// In en, this message translates to:
@@ -14334,6 +14400,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bank'**
   String get bookRoleBank;
+
+  /// Accounting: the role of the account of what was paid by card or another way at the till and has not reached the bank yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Card receipts on their way'**
+  String get bookRoleCardReceipts;
+
+  /// Accounting: the role of the account of the cash in the drawer of the till.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash in the till'**
+  String get bookRoleCash;
+
+  /// Accounting: the role of the account of what a count of the drawer found more or less than expected.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash differences'**
+  String get bookRoleCashDifference;
 
   /// Shown as a text in book chart sheet (money).
   ///

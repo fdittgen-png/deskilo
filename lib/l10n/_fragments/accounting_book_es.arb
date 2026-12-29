@@ -124,5 +124,19 @@
   "exportFixNone": "{why} Nada de lo que introduzca en la aplicación lo cambia. Comuníquelo en {url} o escriba a {email}.",
   "bookRoleOtherIncome": "Otros ingresos",
   "acctKindBankCost": "Gasto de un movimiento bancario",
-  "acctKindBankIncome": "Ingreso de un movimiento bancario"
+  "acctKindBankIncome": "Ingreso de un movimiento bancario",
+  "bookRoleCash": "Caja",
+  "bookRoleCardReceipts": "Cobros con tarjeta en camino",
+  "bookRoleCashDifference": "Diferencias de caja",
+  "bookQualifierOther": "otras formas de pago",
+  "bookQualifierCashDeposit": "efectivo llevado al banco",
+  "bookQualifierSupplierBill": "compra pagada con la caja",
+  "bookQualifierRefusedSale": "efectivo de una venta rechazada",
+  "acctKindTillDay": "Día de caja",
+  "acctKindTillCorrection": "Corrección en caja",
+  "acctKindTillRefund": "Devolución en caja",
+  "acctKindTillPayment": "Factura pagada en caja",
+  "acctKindTillPaymentReversed": "Pago en caja anulado",
+  "acctTillReceipts": "{count, plural, one{tique {first}} other{tiques {first} a {last} ({count})}}",
+  "acctTillSoldOn": "vendido el {day}"
 }

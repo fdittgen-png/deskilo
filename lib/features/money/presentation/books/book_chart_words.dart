@@ -31,13 +31,27 @@ String bookRoleLabel(AppLocalizations l10n, BookRole r) => switch (r) {
   BookRole.revenueGoods => l10n.bookRoleRevenueGoods,
   BookRole.purchasesGoods => l10n.bookRolePurchasesGoods,
   BookRole.otherIncome => l10n.bookRoleOtherIncome,
+  BookRole.cash => l10n.bookRoleCash,
+  BookRole.cardReceipts => l10n.bookRoleCardReceipts,
+  BookRole.cashDifference => l10n.bookRoleCashDifference,
+};
+
+/// What a qualifier of the till says beside [role]: which money waits there. Null for one without words, such as the
+/// name of a payment provider.
+String? _tillQualifier(AppLocalizations l10n, BookRole role, String qualifier) => switch ((role, qualifier)) {
+  (BookRole.cardReceipts, 'other') => l10n.bookQualifierOther,
+  (BookRole.clearing, 'cash_deposit') => l10n.bookQualifierCashDeposit,
+  (BookRole.clearing, 'supplier_bill') => l10n.bookQualifierSupplierBill,
+  (BookRole.clearing, 'refused_sale') => l10n.bookQualifierRefusedSale,
+  _ => null,
 };
 
 /// The entry kind [role] of the rate group [qualifier] (`reduced` → "Reduced"), named in words.
 String bookKindLabel(AppLocalizations l10n, BookRole role, String? qualifier) {
   if (qualifier == null) return bookRoleLabel(l10n, role);
   final group = VatGroup.values.where((g) => g.wire == qualifier).firstOrNull;
-  return '${bookRoleLabel(l10n, role)} · ${group == null ? qualifier : vatGroupName(l10n, group)}';
+  final words = group == null ? _tillQualifier(l10n, role, qualifier) ?? qualifier : vatGroupName(l10n, group);
+  return '${bookRoleLabel(l10n, role)} · $words';
 }
 
 /// The account type [t] in the reader's words.

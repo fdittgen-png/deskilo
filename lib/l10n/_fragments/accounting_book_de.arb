@@ -124,5 +124,19 @@
   "exportFixNone": "{why} Keine Eingabe in der App ändert das. Melden Sie es unter {url} oder schreiben Sie an {email}.",
   "bookRoleOtherIncome": "Übrige Erträge",
   "acctKindBankCost": "Kosten aus einer Bankbewegung",
-  "acctKindBankIncome": "Ertrag aus einer Bankbewegung"
+  "acctKindBankIncome": "Ertrag aus einer Bankbewegung",
+  "bookRoleCash": "Kasse",
+  "bookRoleCardReceipts": "Kartenzahlungen unterwegs",
+  "bookRoleCashDifference": "Kassendifferenzen",
+  "bookQualifierOther": "andere Zahlungsarten",
+  "bookQualifierCashDeposit": "zur Bank gebrachtes Bargeld",
+  "bookQualifierSupplierBill": "aus der Kasse bezahlter Einkauf",
+  "bookQualifierRefusedSale": "Bargeld eines abgelehnten Verkaufs",
+  "acctKindTillDay": "Kassentag",
+  "acctKindTillCorrection": "Korrektur an der Kasse",
+  "acctKindTillRefund": "Rückzahlung an der Kasse",
+  "acctKindTillPayment": "Rechnung an der Kasse bezahlt",
+  "acctKindTillPaymentReversed": "Zahlung an der Kasse zurückgenommen",
+  "acctTillReceipts": "{count, plural, one{Bon {first}} other{Bons {first} bis {last} ({count})}}",
+  "acctTillSoldOn": "verkauft am {day}"
 }

@@ -934,6 +934,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get acctKindSupplierPayment => 'Zahlung an einen Lieferanten';
 
   @override
+  String get acctKindTillCorrection => 'Korrektur an der Kasse';
+
+  @override
+  String get acctKindTillDay => 'Kassentag';
+
+  @override
+  String get acctKindTillPayment => 'Rechnung an der Kasse bezahlt';
+
+  @override
+  String get acctKindTillPaymentReversed =>
+      'Zahlung an der Kasse zurückgenommen';
+
+  @override
+  String get acctKindTillRefund => 'Rückzahlung an der Kasse';
+
+  @override
   String get acctKindVatRelease => 'Fällig gewordene Umsatzsteuer';
 
   @override
@@ -1118,6 +1134,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get acctTargetsTitle => 'Buchhaltungssysteme';
+
+  @override
+  String acctTillReceipts(int count, String first, String last) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bons $first bis $last ($count)',
+      one: 'Bon $first',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String acctTillSoldOn(String day) {
+    return 'verkauft am $day';
+  }
 
   @override
   String acctTokenBody(String target) {
@@ -9708,6 +9740,18 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get bookQualifierCashDeposit => 'zur Bank gebrachtes Bargeld';
+
+  @override
+  String get bookQualifierOther => 'andere Zahlungsarten';
+
+  @override
+  String get bookQualifierRefusedSale => 'Bargeld eines abgelehnten Verkaufs';
+
+  @override
+  String get bookQualifierSupplierBill => 'aus der Kasse bezahlter Einkauf';
+
+  @override
   String get bookReportAuxiliary => 'Saldenliste der Personenkonten';
 
   @override
@@ -9757,6 +9801,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bookRoleBank => 'Bank';
+
+  @override
+  String get bookRoleCardReceipts => 'Kartenzahlungen unterwegs';
+
+  @override
+  String get bookRoleCash => 'Kasse';
+
+  @override
+  String get bookRoleCashDifference => 'Kassendifferenzen';
 
   @override
   String get bookRoleCashDiscount => 'Gewährte Skonti';

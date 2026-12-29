@@ -1241,6 +1241,26 @@
   "@acctKindSupplierPayment": {
     "description": "#2370 Transfers list: the kind of document event a line carried."
   },
+  "acctKindTillCorrection": "Correction at the till",
+  "@acctKindTillCorrection": {
+    "description": "Accounting: the posting kind of the correction of a sale at the till."
+  },
+  "acctKindTillDay": "Day at the till",
+  "@acctKindTillDay": {
+    "description": "Accounting: the posting kind of the sales of a closed day at the till."
+  },
+  "acctKindTillPayment": "Invoice paid at the till",
+  "@acctKindTillPayment": {
+    "description": "Accounting: the posting kind of the payment of an invoice at the till that was taken back later."
+  },
+  "acctKindTillPaymentReversed": "Payment at the till taken back",
+  "@acctKindTillPaymentReversed": {
+    "description": "Accounting: the posting kind of a payment of an invoice taken back at the till."
+  },
+  "acctKindTillRefund": "Paid back at the till",
+  "@acctKindTillRefund": {
+    "description": "Accounting: the posting kind of money given back for a sale at the till."
+  },
   "acctKindVatRelease": "VAT falling due",
   "@acctKindVatRelease": {
     "description": "#2370 Transfers list: the kind of document event a line carried."
@@ -1466,6 +1486,30 @@
   "acctTargetsTitle": "Accounting systems",
   "@acctTargetsTitle": {
     "description": "#2370 Accounting systems sheet: title and the door to it."
+  },
+  "acctTillReceipts": "{count, plural, one{receipt {first}} other{receipts {first} to {last} ({count})}}",
+  "@acctTillReceipts": {
+    "description": "Accounting: the till receipts an entry of the books sums up, after its number and kind.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "acctTillSoldOn": "sold on {day}",
+  "@acctTillSoldOn": {
+    "description": "Accounting: the day of a sale at the till that is booked on a later day, after the number and kind of its entry.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   },
   "acctTokenBody": "Create an API token in {target}'s settings for this company and paste it here. It is kept encrypted on the server and never shown again.",
   "@acctTokenBody": {
@@ -12755,6 +12799,22 @@
       }
     }
   },
+  "bookQualifierCashDeposit": "cash brought to the bank",
+  "@bookQualifierCashDeposit": {
+    "description": "Accounting: after the role of money in transit: cash taken from the drawer to the bank."
+  },
+  "bookQualifierOther": "other ways of paying",
+  "@bookQualifierOther": {
+    "description": "Accounting: after a role, as in \"Card receipts on their way · other ways of paying\"."
+  },
+  "bookQualifierRefusedSale": "cash of a refused sale",
+  "@bookQualifierRefusedSale": {
+    "description": "Accounting: after the role of money in transit: cash in the drawer of a sale made offline and refused afterwards."
+  },
+  "bookQualifierSupplierBill": "purchase paid from the drawer",
+  "@bookQualifierSupplierBill": {
+    "description": "Accounting: after the role of money in transit: a purchase with a document, paid from the drawer."
+  },
   "bookReportAuxiliary": "Auxiliary balance",
   "@bookReportAuxiliary": {
     "description": "Book reports (#2376): heading of the third parties' balance"
@@ -12823,6 +12883,18 @@
   "bookRoleBank": "Bank",
   "@bookRoleBank": {
     "description": "#1869 B chart of accounts"
+  },
+  "bookRoleCardReceipts": "Card receipts on their way",
+  "@bookRoleCardReceipts": {
+    "description": "Accounting: the role of the account of what was paid by card or another way at the till and has not reached the bank yet."
+  },
+  "bookRoleCash": "Cash in the till",
+  "@bookRoleCash": {
+    "description": "Accounting: the role of the account of the cash in the drawer of the till."
+  },
+  "bookRoleCashDifference": "Cash differences",
+  "@bookRoleCashDifference": {
+    "description": "Accounting: the role of the account of what a count of the drawer found more or less than expected."
   },
   "bookRoleCashDiscount": "Discounts granted",
   "@bookRoleCashDiscount": {

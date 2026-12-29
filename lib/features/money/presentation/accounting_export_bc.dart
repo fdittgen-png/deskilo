@@ -23,7 +23,7 @@ extension BcAccountingExports on AccountingExportRun {
           read.postings,
           vatProductGroups: bcDefaultVatGroups(read.postings),
           description: (p) =>
-              '${p.documentNumber} ${postingKindLabel(l10n, p.kind)}',
+              postingText(l10n, p),
         );
         return switch (result) {
           BcJournalFile(:final bytes) => JournalBytes(bytes),

@@ -936,6 +936,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get acctKindSupplierPayment => 'Paiement fournisseur';
 
   @override
+  String get acctKindTillCorrection => 'Correction à la caisse';
+
+  @override
+  String get acctKindTillDay => 'Journée de caisse';
+
+  @override
+  String get acctKindTillPayment => 'Facture payée à la caisse';
+
+  @override
+  String get acctKindTillPaymentReversed => 'Paiement à la caisse annulé';
+
+  @override
+  String get acctKindTillRefund => 'Remboursement à la caisse';
+
+  @override
   String get acctKindVatRelease => 'TVA devenue exigible';
 
   @override
@@ -1120,6 +1135,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get acctTargetsTitle => 'Systèmes comptables';
+
+  @override
+  String acctTillReceipts(int count, String first, String last) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'tickets $first à $last ($count)',
+      one: 'ticket $first',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String acctTillSoldOn(String day) {
+    return 'vendu le $day';
+  }
 
   @override
   String acctTokenBody(String target) {
@@ -9711,6 +9742,18 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get bookQualifierCashDeposit => 'espèces déposées à la banque';
+
+  @override
+  String get bookQualifierOther => 'autres moyens de paiement';
+
+  @override
+  String get bookQualifierRefusedSale => 'espèces d\'une vente refusée';
+
+  @override
+  String get bookQualifierSupplierBill => 'achat payé par la caisse';
+
+  @override
   String get bookReportAuxiliary => 'Balance auxiliaire';
 
   @override
@@ -9760,6 +9803,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bookRoleBank => 'Banque';
+
+  @override
+  String get bookRoleCardReceipts => 'Encaissements par carte en attente';
+
+  @override
+  String get bookRoleCash => 'Caisse';
+
+  @override
+  String get bookRoleCashDifference => 'Écarts de caisse';
 
   @override
   String get bookRoleCashDiscount => 'Escomptes accordés';

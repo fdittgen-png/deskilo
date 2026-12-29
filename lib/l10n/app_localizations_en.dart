@@ -927,6 +927,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get acctKindSupplierPayment => 'Payment to a supplier';
 
   @override
+  String get acctKindTillCorrection => 'Correction at the till';
+
+  @override
+  String get acctKindTillDay => 'Day at the till';
+
+  @override
+  String get acctKindTillPayment => 'Invoice paid at the till';
+
+  @override
+  String get acctKindTillPaymentReversed => 'Payment at the till taken back';
+
+  @override
+  String get acctKindTillRefund => 'Paid back at the till';
+
+  @override
   String get acctKindVatRelease => 'VAT falling due';
 
   @override
@@ -1109,6 +1124,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get acctTargetsTitle => 'Accounting systems';
+
+  @override
+  String acctTillReceipts(int count, String first, String last) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'receipts $first to $last ($count)',
+      one: 'receipt $first',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String acctTillSoldOn(String day) {
+    return 'sold on $day';
+  }
 
   @override
   String acctTokenBody(String target) {
@@ -9612,6 +9643,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get bookQualifierCashDeposit => 'cash brought to the bank';
+
+  @override
+  String get bookQualifierOther => 'other ways of paying';
+
+  @override
+  String get bookQualifierRefusedSale => 'cash of a refused sale';
+
+  @override
+  String get bookQualifierSupplierBill => 'purchase paid from the drawer';
+
+  @override
   String get bookReportAuxiliary => 'Auxiliary balance';
 
   @override
@@ -9661,6 +9704,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookRoleBank => 'Bank';
+
+  @override
+  String get bookRoleCardReceipts => 'Card receipts on their way';
+
+  @override
+  String get bookRoleCash => 'Cash in the till';
+
+  @override
+  String get bookRoleCashDifference => 'Cash differences';
 
   @override
   String get bookRoleCashDiscount => 'Discounts granted';

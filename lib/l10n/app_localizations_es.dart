@@ -934,6 +934,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get acctKindSupplierPayment => 'Pago a un proveedor';
 
   @override
+  String get acctKindTillCorrection => 'Corrección en caja';
+
+  @override
+  String get acctKindTillDay => 'Día de caja';
+
+  @override
+  String get acctKindTillPayment => 'Factura pagada en caja';
+
+  @override
+  String get acctKindTillPaymentReversed => 'Pago en caja anulado';
+
+  @override
+  String get acctKindTillRefund => 'Devolución en caja';
+
+  @override
   String get acctKindVatRelease => 'IVA devengada';
 
   @override
@@ -1116,6 +1131,22 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get acctTargetsTitle => 'Sistemas contables';
+
+  @override
+  String acctTillReceipts(int count, String first, String last) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'tiques $first a $last ($count)',
+      one: 'tique $first',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String acctTillSoldOn(String day) {
+    return 'vendido el $day';
+  }
 
   @override
   String acctTokenBody(String target) {
@@ -9671,6 +9702,18 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get bookQualifierCashDeposit => 'efectivo llevado al banco';
+
+  @override
+  String get bookQualifierOther => 'otras formas de pago';
+
+  @override
+  String get bookQualifierRefusedSale => 'efectivo de una venta rechazada';
+
+  @override
+  String get bookQualifierSupplierBill => 'compra pagada con la caja';
+
+  @override
   String get bookReportAuxiliary => 'Balance auxiliar';
 
   @override
@@ -9720,6 +9763,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bookRoleBank => 'Banco';
+
+  @override
+  String get bookRoleCardReceipts => 'Cobros con tarjeta en camino';
+
+  @override
+  String get bookRoleCash => 'Caja';
+
+  @override
+  String get bookRoleCashDifference => 'Diferencias de caja';
 
   @override
   String get bookRoleCashDiscount => 'Descuentos concedidos';

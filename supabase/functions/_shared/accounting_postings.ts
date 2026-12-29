@@ -257,8 +257,10 @@ export function mapped(maps: AccountingMap[], kind: AccountingMap["kind"], key: 
 }
 
 /** The document events a document can have several of on one day: two
- * payments of one invoice, two refunds of one credit note. */
-const SEVERAL_A_DAY = new Set(["receipt", "refund"]);
+ * payments of one invoice, two refunds of one credit note. A till session
+ * over midnight books one day close on two days, and one invoice can be paid
+ * at the till and taken back there more than once. */
+const SEVERAL_A_DAY = new Set(["receipt", "refund", "till_day", "till_payment", "till_payment_reversed"]);
 
 const hex = async (text: string): Promise<string> =>
   [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)))]
