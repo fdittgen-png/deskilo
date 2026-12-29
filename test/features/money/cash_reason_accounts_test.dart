@@ -2,17 +2,18 @@
 //
 // The account of a cash reason, set in the reason's sheet: money in transit until one is chosen, any type but revenue, a
 // field for each issuer that keeps books, and from a day after the closed periods.
+import 'package:deskilo/app/realtime_invalidations.dart' show invalidationFor;
 import 'package:deskilo/core/demo/data/book_profile_repository.dart';
 import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
+import 'package:deskilo/core/realtime/realtime_wiring.dart' show invalidationLookupProvider;
 import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/money/domain/book_chart.dart';
 import 'package:deskilo/features/money/domain/cash_reason.dart';
 import 'package:deskilo/features/money/domain/cash_reason_accounts.dart';
+import 'package:deskilo/features/money/presentation/till_drawer/cash_reason_account_fields.dart';
 import 'package:deskilo/features/money/presentation/till_drawer/cash_reasons_screen.dart';
 import 'package:deskilo/features/money/providers/book_profile_providers.dart';
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
-import 'package:deskilo/features/workspace/domain/site.dart';
-import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -69,11 +70,15 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
 Future<DemoTillDrawer> _open(WidgetTester tester, Size size, FakeBookProfileRepository books, List<String> sites, {bool sets = true}) async {
   final drawer = DemoTillDrawer();
   await pumpApp(tester, const CashReasonsScreen(workspaceId: 'ws-1'), size: size, overrides: [
+    // the reads a save repeats are named by the app's own list
+    invalidationLookupProvider.overrideWithValue(invalidationFor),
     tillDrawerPortProvider.overrideWithValue(drawer),
     bookProfileRepositoryProvider.overrideWithValue(books),
     cashReasonAccountsEditableProvider.overrideWithValue(sets),
     bookChartProvider.overrideWith((ref) async => (accounts: [...books.accounts], mappings: [...books.mappings])),
-    sitesProvider.overrideWith((ref) async => [for (final s in sites) Site(id: s, workspaceId: 'ws-1', name: 'Site $s')]),
+    cashReasonIssuersProvider.overrideWithValue(
+      () async => (issuers: [for (final s in sites) (id: s, name: 'Site $s')], today: DateTime(2027, 3, 15)),
+    ),
   ]);
   await _settle(tester);
   return drawer;
@@ -118,6 +123,7 @@ void main() {
         await _open(tester, size, books, ['s1']);
         await _tap(tester, find.byKey(const ValueKey('cash-reason-other')));
         expect(find.text(_en.cashReasonsAccountDefault), findsOneWidget);
+        expect(find.byType(CashReasonAccountFields), findsOneWidget);
         expect(find.text(_en.cashReasonsAccountHelp), findsOneWidget);
         expect(find.byKey(const ValueKey('cash-reason-account-from')), findsNothing, reason: 'nothing changed: no day is asked');
         await _choose(tester, 's1', '1800 · Account 1800');

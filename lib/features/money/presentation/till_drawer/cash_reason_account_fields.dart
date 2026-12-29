@@ -51,6 +51,9 @@ class CashReasonAccountsDraft {
     (c) => !_done.contains(c.issuerSiteId) && _picked[c.issuerSiteId] != c.current?.id,
   );
 
+  /// Whether each field names its issuer.
+  bool get asksSeveralIssuers => choices.length > 1;
+
   /// Whether anything differs from what holds today.
   bool get changed => _changed.isNotEmpty;
 
@@ -96,7 +99,7 @@ class CashReasonAccountFields extends StatelessWidget {
         for (final c in draft.choices) ...[
           AppDropdownField<String>(
             key: ValueKey('cash-reason-account-${c.issuerSiteId}'),
-            label: draft.choices.length > 1 ? l10n.cashReasonsAccountOf(c.issuerName) : l10n.cashReasonsAccount,
+            label: draft.asksSeveralIssuers ? l10n.cashReasonsAccountOf(c.issuerName) : l10n.cashReasonsAccount,
             value: draft.pickedFor(c) ?? '',
             helper: cost ? l10n.cashReasonsAccountHelpExpense : l10n.cashReasonsAccountHelp,
             items: [

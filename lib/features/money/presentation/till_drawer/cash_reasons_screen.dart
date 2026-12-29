@@ -4,14 +4,16 @@
 // business's own, each with what it is used for (cash in, cash out, a count that differs). Who configures the tills adds
 // a reason, renames its own ones, changes what a reason is used for and archives one; an archived reason is no longer
 // offered and the entries recorded with it keep it.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/time/clock.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -21,7 +23,6 @@ import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/till_drawer_commands.dart';
 import '../../domain/cash_reason.dart';
 import '../../domain/cash_reason_accounts.dart';
@@ -143,7 +144,7 @@ class CashReasonsScreen extends ConsumerWidget {
     final accounts = await _accountsOf(ref, reason);
     if (!context.mounted) return;
     final saved = await _showCashReasonSheet(context, commands, reason: reason, accounts: accounts);
-    if (accounts != null && context.mounted) ref.invalidate(bookChartProvider);
+    if (accounts != null && context.mounted) unawaited(savedTo(ref, const ['book_mappings']));
     if (saved && context.mounted) {
       AppSnack.success(context, context.l10n.cashReasonsSaved);
     }
@@ -155,15 +156,13 @@ class CashReasonsScreen extends ConsumerWidget {
     if (!ref.read(cashReasonAccountsEditableProvider)) return null;
     try {
       final books = ref.read(bookProfileCommandsProvider);
-      final day = ref.read(businessDateOfProvider)(ref.read(clockProvider).now());
-      final today = DateTime(day.year, day.month, day.day);
-      final (chart, sites) = await (ref.read(bookChartProvider.future), ref.read(sitesProvider.future)).wait;
+      final (chart, keepers) = await (ref.read(bookChartProvider.future), ref.read(cashReasonIssuersProvider)()).wait;
       final choices = cashReasonAccountChoices(
         code: reason?.code,
-        issuers: [for (final s in sites) (id: s.id, name: s.name)],
+        issuers: keepers.issuers,
         accounts: chart.accounts,
         mappings: chart.mappings,
-        today: today,
+        today: keepers.today,
       );
       if (choices.isEmpty) return null;
       return CashReasonAccountsDraft(
@@ -171,7 +170,7 @@ class CashReasonsScreen extends ConsumerWidget {
         choices: choices,
         mappings: chart.mappings,
         commands: books,
-        today: today,
+        today: keepers.today,
       );
     } on Object catch (e, st) {
       TraceLogger.instance.warn('money', 'the accounts of a cash reason could not be read', error: e, stackTrace: st);
@@ -277,7 +276,7 @@ Future<bool> _showCashReasonSheet(
         ),
         if (accounts != null && cashReasonMovesCash(uses)) ...[
           const FormGap(),
-          CashReasonAccountFields(draft: accounts, onChanged: refresh),
+          CashReasonAccountFields(key: const ValueKey('cash-reason-accounts'), draft: accounts, onChanged: refresh),
         ],
         if (reason != null) ...[
           const FormGap(),

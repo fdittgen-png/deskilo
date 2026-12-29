@@ -2,7 +2,7 @@
 -- risk: transforming
 -- apps: additive
 -- (one column on book_periods; two indexes on counter_receipts; one new function for apps, till_sales_not_in_books_v1; helpers; compute_postings,
---  invoice_receipts, provider_clearing_lines, period_check_v1, posting_account and book_role_account_type patched; save_book_mapping stated whole)
+--  invoice_receipts, provider_clearing_lines, period_check_v1, posting_account, save_book_mapping and book_role_account_type patched)
 -- An app of the last release does not know the entries of the till: it refuses the export of a period that holds one and names the document, until it
 -- is updated.
 --
@@ -25,6 +25,14 @@ begin
     raise exception 'anchor not found once: %', left(p_old, 80) using errcode = 'DKN02';
   end if;
   return replace(p_def, p_old, p_new);
+end;
+$f$;
+
+create or replace function pg_temp.place_replace(p_def text, p_pattern text, p_new text)
+returns text language plpgsql as $f$
+begin
+  if (select count(*) from regexp_matches(p_def, p_pattern, 'gi')) is distinct from 1 then return null; end if;
+  return regexp_replace(p_def, p_pattern, p_new, 'i');
 end;
 $f$;
 
@@ -72,69 +80,42 @@ returns boolean language sql immutable set search_path = public as $fn$
   select case when p_role ~ '^cash_reason:[A-Za-z0-9_.-]{1,40}$' then p_type <> 'income' else p_type = public.book_role_account_type(p_role) end;
 $fn$;
 
--- As before, and: the account of a cash reason, of a reason the business has, of any type but revenue, from a day no
--- closed period reaches.
-create or replace function public.save_book_mapping(p_workspace_id uuid, p_issuer_site_id uuid, p_role text, p_account_id uuid, p_effective_from date, p_expected_revision integer)
- RETURNS jsonb
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public'
-AS $fn$
-declare
-  a public.book_accounts;
-  v public.book_mappings;
+-- Refuses an account a cash reason cannot have: of a reason the business does not have, a revenue account, or one from a day
+-- a closed period reaches. Any other entry kind passes.
+create or replace function public.cash_reason_account_check(p_workspace_id uuid, p_role text, p_type text, p_from date)
+returns void language plpgsql stable security definer set search_path = public as $fn$
 begin
-  perform public.book_write_gate(p_workspace_id, p_issuer_site_id);
-  if public.book_role_takes(p_role, 'asset') is null then raise exception 'unknown role' using errcode = '22023'; end if;
-  if p_effective_from is null then
-    raise exception 'a mapping takes effect from a date' using errcode = '22023';
+  if split_part(p_role, ':', 1) <> 'cash_reason' then return; end if;
+  if not exists (select 1 from public.counter_cash_reasons r where r.workspace_id = p_workspace_id and 'cash_reason:' || r.code = p_role) then
+    perform public.refuse('DKL13', '{"reason": "reason_unknown"}'::jsonb, 'no such reason in this business');
   end if;
-  select * into a from public.book_accounts where id = p_account_id;
-  if a.id is null or a.issuer_site_id <> p_issuer_site_id then
-    raise exception 'that account is not in this issuer''s chart' using errcode = '42501';
+  if p_type = 'income' then
+    perform public.refuse('DKL13', '{"reason": "reason_account_income"}'::jsonb,
+      'money put into or taken out of the drawer is no sale: a cash reason takes no revenue account');
   end if;
-  if not a.is_posting then
-    raise exception 'a grouping account takes no postings' using errcode = '22023';
+  if exists (select 1 from public.book_periods bp where bp.workspace_id = p_workspace_id and bp.reopened_at is null and bp.period_to >= p_from) then
+    perform public.refuse('DKL13', '{"reason": "reason_account_closed"}'::jsonb,
+      'the account of a cash reason holds from a day after the closed periods: what was filed does not change');
   end if;
-  if p_role like 'cash\_reason:%' then
-    if not exists (select 1 from public.counter_cash_reasons r where r.workspace_id = p_workspace_id and 'cash_reason:' || r.code = p_role) then
-      perform public.refuse('DKL13', '{"reason": "reason_unknown"}'::jsonb, 'no such reason in this business');
-    end if;
-    if a.account_type = 'income' then
-      perform public.refuse('DKL13', '{"reason": "reason_account_income"}'::jsonb,
-        'money put into or taken out of the drawer is no sale: a cash reason takes no revenue account');
-    end if;
-    if exists (select 1 from public.book_periods bp where bp.workspace_id = p_workspace_id and bp.reopened_at is null and bp.period_to >= p_effective_from) then
-      perform public.refuse('DKL13', '{"reason": "reason_account_closed"}'::jsonb,
-        'the account of a cash reason holds from a day after the closed periods: what was filed does not change');
-    end if;
-  elsif not public.book_role_takes(p_role, a.account_type) then
-    raise exception 'role % books to a % account, not %', p_role, public.book_role_account_type(p_role), a.account_type
-      using errcode = '22023';
-  end if;
-  select * into v from public.book_mappings
-   where issuer_site_id = p_issuer_site_id and role = p_role and effective_from = p_effective_from
-   for update;
-  if v.id is null then
-    if coalesce(p_expected_revision, -1) <> 0 then
-      raise exception 'stale mapping' using errcode = '40001';
-    end if;
-    insert into public.book_mappings (workspace_id, issuer_site_id, role, account_id, effective_from)
-    values (p_workspace_id, p_issuer_site_id, p_role, p_account_id, p_effective_from)
-    returning * into v;
-  else
-    if coalesce(p_expected_revision, -1) <> v.revision then
-      raise exception 'stale mapping: someone saved it since you read it' using errcode = '40001';
-    end if;
-    update public.book_mappings set account_id = p_account_id, revision = v.revision + 1
-     where id = v.id returning * into v;
-  end if;
-  return jsonb_build_object(
-    'id', v.id, 'workspace_id', v.workspace_id, 'issuer_site_id', v.issuer_site_id,
-    'role', v.role, 'account_id', v.account_id,
-    'effective_from', to_char(v.effective_from, 'YYYY-MM-DD'), 'revision', v.revision);
 end;
 $fn$;
+do $patch$
+declare
+  v_p record;
+  v_def text := pg_get_functiondef('public.save_book_mapping(uuid, uuid, text, uuid, date, integer)'::regprocedure);
+begin
+  -- by place, not by line: the function is older than the text it is kept as
+  for v_p in select * from (values
+    ($p$if v_type is null then$p$, $n$if public.book_role_takes(p_role, 'asset') is null then$n$),
+    ($p$if a\.account_type <> v_type then$p$,
+     $n$perform public.cash_reason_account_check(p_workspace_id, p_role, a.account_type, p_effective_from);
+  if not public.book_role_takes(p_role, a.account_type) then$n$)) v(pattern, new) loop
+    v_def := pg_temp.place_replace(v_def, v_p.pattern, v_p.new);
+    if v_def is null then raise exception 'place not found once: %', v_p.pattern using errcode = 'DKN02'; end if;
+  end loop;
+  execute v_def;
+end
+$patch$;
 
 -- ── days ─────────────────────────────────────────────────────────────────
 -- Whether a day lies in a period that was closed before the till stood in the books and was not reopened since.
@@ -608,6 +589,7 @@ on conflict (domain, country, key, valid_from) do nothing;
 -- END GENERATED SEED
 
 revoke execute on function public.book_role_takes(text, text) from public, anon, authenticated;
+revoke execute on function public.cash_reason_account_check(uuid, text, text, date) from public, anon, authenticated;
 revoke execute on function public.till_session_moves(uuid, uuid, text, boolean) from public, anon, authenticated;
 revoke execute on function public.till_reason_has_account(uuid, text, text, text, date) from public, anon, authenticated;
 revoke execute on function public.till_day_left_out(uuid, date) from public, anon, authenticated;

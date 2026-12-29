@@ -184,7 +184,7 @@ String _transitWords(AppLocalizations l, AppFormat format, PeriodCheckFinding f)
   final amount = format.moneyIn(f.currency).formatMinor(cents.abs());
   final what = switch ((f.cashReason, f.waiting)) {
     (final code?, _) => f.name ?? builtinCashReasonName(l, code) ?? code,
-    (null, final waiting?) => tillQualifierLabel(l, BookRole.clearing, waiting) ?? waiting,
+    (null, final waiting?) => tillQualifierLabel(l, BookRole.clearing, waiting.wire),
     _ => null,
   };
   if (what == null) return l.periodCheckUnknown;
@@ -263,7 +263,7 @@ String? _whyOf(
   }
   if (f.reason == PeriodCheckReason.tillInTransit) {
     if (f.cashReason != null) return l.periodCheckTillTransitReasonHelp;
-    return f.waiting == 'cash_deposit' ? l.periodCheckTillTransitDepositHelp : null;
+    return f.waiting == PeriodCheckWaiting.cashDeposit ? l.periodCheckTillTransitDepositHelp : null;
   }
   if (f.reason != PeriodCheckReason.capturedNotCredited) return null;
   final reference = factLine(l, [f.reference]);

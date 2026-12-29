@@ -192,7 +192,7 @@ the row. The designs of the documents are no table: they are one key of `workspa
 | workspace_field_value_options, workspace_field_values | stays | values that were entered in the own fields: they belong to the records |
 | plans | stays | retired: tariffs are fee bands, and no configuration brings a plan |
 | session_room_kinds | stays | made again here by the rooms and services that arrive: each names its kind |
-| counter_cash_reasons, till_categories, till_layouts | stays | not yet: comes with the arrangement of the till; a layout names tills and items by id |
+| counter_cash_reasons, till_categories, till_layouts | stays | the account of a cash reason in the books is a row of book_mappings, set in the reason's sheet; not yet: comes with the arrangement of the till; a layout names tills and items by id |
 | item_codes | stays | the codes printed on the goods of this business |
 | item_composition_parts, item_compositions | stays | what goods are made of here, with the day it holds from; a revision is never written again |
 | bi_cost_allocation_rules, bi_views | stays | written by a person, and may name purchases, people and places by id |

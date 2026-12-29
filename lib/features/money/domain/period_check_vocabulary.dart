@@ -36,6 +36,26 @@ enum PeriodCheckPart {
   final bool wholeBusiness;
 }
 
+/// What else than a cash reason sent money of the drawer to money in transit.
+enum PeriodCheckWaiting {
+  cashDeposit('cash_deposit'),
+  supplierBill('supplier_bill'),
+  refusedSale('refused_sale'),
+
+  /// A cause this build has no words for.
+  unknown('');
+
+  const PeriodCheckWaiting(this.wire);
+
+  final String wire;
+
+  /// The cause named [wire], or [unknown].
+  static PeriodCheckWaiting of(String? wire) => values.firstWhere(
+    (w) => w.wire == wire && w != unknown,
+    orElse: () => unknown,
+  );
+}
+
 /// Why something is listed: a difference, or something known and correct.
 enum PeriodCheckReason {
   doesNotAddUp('does_not_add_up'),

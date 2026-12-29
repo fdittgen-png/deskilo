@@ -158,7 +158,7 @@ class PeriodCheckFinding {
       closeDay: r.dateTimeOrNull('close_day'),
       cashReason: text('cash_reason'),
       name: text('name'),
-      waiting: text('waiting'),
+      waiting: text('waiting') == null ? null : PeriodCheckWaiting.of(text('waiting')),
       at: r.dateTimeOrNull('changed_at') ?? r.dateTimeOrNull('started_at'),
     );
   }
@@ -195,10 +195,10 @@ class PeriodCheckFinding {
   final DateTime? closeDay;
 
   /// What sent money of the drawer to money in transit: the code of a cash reason with the [name] of the business's own
-  /// one, or [waiting], what the server calls the money that is on its way for another cause.
+  /// one, or [waiting], the other cause.
   final String? cashReason;
   final String? name;
-  final String? waiting;
+  final PeriodCheckWaiting? waiting;
 
   /// When the document was changed, or the payment started.
   final DateTime? at;

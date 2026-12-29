@@ -30,6 +30,7 @@ import '../../app/space_rental/room_rate_card.dart' show openRoomRateCardFromApp
 import '../../app/till_wiring.dart'
     show
         cashReasonAccountsEditableFromApp,
+        cashReasonIssuersFromApp,
         cashReasonsEditableFromApp,
         counterDocumentChannelFromApp,
         counterSettingsEditorFromApp,
@@ -80,6 +81,7 @@ final List<Override> demoAppSeams = [
   tillSessionsFromApp,
   cashReasonsEditableFromApp,
   cashReasonAccountsEditableFromApp,
+  cashReasonIssuersFromApp,
   tillSellingPlaceFromApp,
   tillPassKeysFromApp,
   tillPassesOfferedFromApp,

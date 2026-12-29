@@ -6,6 +6,7 @@ import '../../../core/realtime/invalidation_map.dart' show kResyncSignal;
 import '../../../core/realtime/invalidation_registry.dart';
 import 'bank_statement_providers.dart';
 import 'billing_customer_providers.dart';
+import 'book_profile_providers.dart' show bookChartProvider;
 import 'counterpart_providers.dart';
 import 'customer_item_code_providers.dart';
 import 'customer_order_providers.dart';
@@ -37,6 +38,8 @@ import 'vat_declaration_providers.dart';
 import 'vies_providers.dart';
 
 final moneyInvalidations = [
+  // An account set for an entry kind: the chart shows it.
+  InvalidationContribution(const ['book_mappings'], [bookChartProvider]),
   // Membership/feature changes and the existing resume resync clear both
   // the count and any open decision detail. No purchase-table feed is assumed.
   InvalidationContribution(const ['members', 'workspaces'], [

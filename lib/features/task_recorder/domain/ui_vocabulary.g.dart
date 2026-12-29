@@ -1145,6 +1145,7 @@ const Set<String> uiKeys = {
   'cash-hub-recorded',
   'cash-hub-to-pay',
   'cash-reason-account-from',
+  'cash-reason-accounts',
   'cash-reason-add',
   'cash-reason-archived',
   'cash-reason-builtin',
