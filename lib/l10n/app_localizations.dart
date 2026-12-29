@@ -38277,13 +38277,13 @@ abstract class AppLocalizations {
   /// **'{number}: a line this version cannot read'**
   String frEReportingDocumentUnsupportedCommercialLine(String number);
 
-  /// One entry in the list of documents that stop the French sales report: a receipt of the till for a business
+  /// One entry in the list of documents that stop the French sales report: a receipt of the till for a business; number is the reference of the receipt
   ///
   /// In en, this message translates to:
   /// **'{number}: a receipt from the till for a business; take the sale back at the till and make an invoice for it'**
   String frEReportingReceiptBusiness(String number);
 
-  /// One entry in the list of documents that stop the French sales report: a receipt of the till for a customer whose kind is not recorded
+  /// One entry in the list of documents that stop the French sales report: a receipt of the till for a customer whose kind is not recorded; number is the reference of the receipt
   ///
   /// In en, this message translates to:
   /// **'{number}: a receipt from the till for a customer who is recorded neither as a business nor as a private person; record it with the customer'**

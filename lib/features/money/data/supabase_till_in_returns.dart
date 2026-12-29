@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/released_call.dart';
@@ -41,6 +42,7 @@ class SupabaseTillInReturns implements TillInReturnsReader {
 }
 
 /// The answer of the server as the app keeps it.
+@visibleForTesting
 TillInReturns tillInReturnsOf(Object? answer) {
   final row = JsonReader.of(answer, context: 'till_in_returns_v1');
   return TillInReturns(

@@ -33,6 +33,7 @@ import 'standalone_invoice_providers.dart' show invoiceServicesProvider;
 import 'supplier_balance_provider.dart';
 import 'supplier_item_terms_provider.dart';
 import 'supplier_providers.dart';
+import 'till_sales_left_out_providers.dart';
 import 'use_catalogue_providers.dart';
 import 'vat_declaration_providers.dart';
 import 'vies_providers.dart';
@@ -63,6 +64,13 @@ final moneyInvalidations = [
     const ['customer_orders', 'customer_quote_deposits', 'invoices', 'invoice_matches', 'ledger_entries'],
     [orderPaymentsLeftOutProvider],
   ),
+  // sales of the till declared before are taken into the next return
+  InvalidationContribution(const ['vat_declarations'], [
+    vatDeclarationsProvider,
+    vatReturnBoxesProvider,
+    tillSalesLeftOutProvider,
+    tillInReturnsProvider,
+  ]),
   // a deposit invoice made from a payment is a document of the return
   InvalidationContribution(const ['customer_quote_deposits'], [vatDeclarationsProvider, vatReturnBoxesProvider]),
   InvalidationContribution(

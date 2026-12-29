@@ -22,8 +22,6 @@ import '../../../../core/ui/adaptive/long_task_page.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../workspace/domain/member.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/vat_return_documents.dart';
 import '../../providers/credit_providers.dart';
 import '../../providers/recorded_invoices.dart';
@@ -52,9 +50,6 @@ class _VatReturnPageState extends ConsumerState<VatReturnPage> {
   /// The days of [declaration], as the till is asked about them.
   TillReturnPeriod _till(VatDeclaration declaration) =>
       (workspaceId: ref.watch(invoicingBusinessProvider).id, from: declaration.periodStart, to: declaration.periodEnd);
-
-  /// Whether [me] is an owner, alone or with others: only they change what the next return corrects.
-  static bool _owns(Member? me) => me != null && (me.isOwner || me.coOwner == CoOwnerStatus.active);
 
   @override
   void dispose() {
@@ -92,11 +87,10 @@ class _VatReturnPageState extends ConsumerState<VatReturnPage> {
               ),
             ),
             TillInReturnSection(period: _till(r.declaration), storedMinor: r.declaration.tillGrossCents),
-            if (r.declaration.isFiled && r.declaration.tillLeftOut && _owns(ref.watch(myMemberProvider).value))
+            if (r.declaration.isFiled && r.declaration.tillLeftOut && ref.watch(ownsBusinessProvider))
               TillTakeInButton(
                 declarationId: r.declaration.id,
                 period: _till(r.declaration),
-                onTaken: () => ref.invalidate(vatDeclarationsProvider),
               ),
             VatLeftOutSection(
               workspaceId: ref.watch(invoicingBusinessProvider).id,

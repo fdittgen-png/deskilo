@@ -4,11 +4,13 @@
 // the owner, and only the owner, takes its sales into the next one.
 import 'package:deskilo/features/money/domain/vat_return_documents.dart';
 import 'package:deskilo/features/money/presentation/screens/vat_return_page.dart';
+import 'package:deskilo/features/money/presentation/widgets/till_in_return_section.dart';
 import 'package:deskilo/features/money/providers/credit_providers.dart';
 import 'package:deskilo/features/money/providers/till_sales_left_out_providers.dart';
 import 'package:deskilo/features/money/providers/vat_declaration_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -122,7 +124,7 @@ void main() {
 
   testWidgets('a co-owner may, another member and an open return may not', (tester) async {
     await show(tester, _november(filed: true, without: true), me: _me(coOwner: CoOwnerStatus.active));
-    expect(find.byKey(const ValueKey('till-take-in')), findsOneWidget);
+    expect(find.descendant(of: find.byType(TillTakeInButton), matching: find.byKey(const ValueKey('till-take-in'))), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
     await show(tester, _november(filed: true, without: true), me: _me());
     expect(find.textContaining('2 sales at the till'), findsOneWidget);
@@ -130,5 +132,26 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await show(tester, _november(filed: true));
     expect(find.byKey(const ValueKey('till-take-in')), findsNothing);
+  });
+
+  testWidgets('a question that is only closed is no agreement', (tester) async {
+    late BuildContext page;
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (context) {
+            page = context;
+            return const SizedBox.expand();
+          },
+        ),
+      ),
+    );
+    final answer = confirmTillTakeIn(page);
+    await tester.pumpAndSettle();
+    await tester.tapAt(const Offset(4, 4));
+    await tester.pumpAndSettle();
+    expect(await answer, isFalse);
   });
 }

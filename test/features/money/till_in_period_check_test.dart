@@ -4,6 +4,7 @@
 // midnight explains its two days, and the count beside it is the one of the books, or the old one on an older server.
 import 'dart:convert';
 
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/features/enabled_feature_keys.dart';
 import 'package:deskilo/core/i18n/format_controller.dart';
@@ -165,7 +166,7 @@ void main() {
     expect(await older.returns.inReturns.read((workspaceId: 'w', from: DateTime(2026, 12), to: DateTime(2026, 12, 31))), isNull);
     expect(await older.returns.inReturns.months('w'), isEmpty);
     expect(older.asked, ['till_in_returns_v1', 'till_report_months_v1']);
-    final refused = _server({}, refusal: 403, code: 'DKN01');
+    final refused = _server({}, refusal: 403, code: DkCode.dkn01);
     await expectLater(refused.returns.inReturns.months('w'), throwsA(isA<PostgrestException>()));
     await expectLater(older.returns.inReturns.takeIn('d1'), throwsA(isA<PostgrestException>()), reason: 'an act is never answered as done');
   });
