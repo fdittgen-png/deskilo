@@ -121123,6 +121123,17 @@ abstract class AppLocalizations {
   /// **'Open the return'**
   String get vatReturnOpen;
 
+  /// Under a box of a VAT return that also holds sales at the till, when its invoices alone came to another amount when it was declared; direction is more or less
+  ///
+  /// In en, this message translates to:
+  /// **'The invoices, tax included: declared {declared} · today {today} · {difference} {direction, select, more{more} other{less}} since the return.'**
+  String vatReturnTillInvoicesDiffer(
+    String declared,
+    String today,
+    String difference,
+    String direction,
+  );
+
   /// Confirmation after saving the rates
   ///
   /// In en, this message translates to:

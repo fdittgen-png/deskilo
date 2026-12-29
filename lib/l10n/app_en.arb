@@ -103908,6 +103908,24 @@
   "@vatReturnOpen": {
     "description": "#3616 opens a VAT return with the documents behind each box"
   },
+  "vatReturnTillInvoicesDiffer": "The invoices, tax included: declared {declared} · today {today} · {difference} {direction, select, more{more} other{less}} since the return.",
+  "@vatReturnTillInvoicesDiffer": {
+    "description": "Under a box of a VAT return that also holds sales at the till, when its invoices alone came to another amount when it was declared; direction is more or less",
+    "placeholders": {
+      "declared": {
+        "type": "String"
+      },
+      "today": {
+        "type": "String"
+      },
+      "difference": {
+        "type": "String"
+      },
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
   "vatSaved": "VAT rates saved.",
   "@vatSaved": {
     "description": "Confirmation after saving the rates"

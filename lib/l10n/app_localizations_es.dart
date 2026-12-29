@@ -80129,6 +80129,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get vatReturnOpen => 'Abrir la declaración';
 
   @override
+  String vatReturnTillInvoicesDiffer(
+    String declared,
+    String today,
+    String difference,
+    String direction,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'more': 'más',
+      'other': 'menos',
+    });
+    return 'Las facturas, impuestos incluidos: declarado $declared · hoy $today · $difference $_temp0 desde la declaración.';
+  }
+
+  @override
   String get vatSaved => 'Tipos de IVA guardados.';
 
   @override

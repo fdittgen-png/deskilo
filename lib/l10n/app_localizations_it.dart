@@ -80247,7 +80247,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get vatReturnHoldsTill =>
-      'Questa casella contiene anche vendite alla cassa, che qui non hanno un documento. Sotto ci sono solo le sue fatture, quindi la loro somma non è l\'importo della casella.';
+      'Questa casella contiene anche vendite alla cassa, che qui non hanno un documento. Sotto ci sono solo le sue fatture, quindi la loro somma non è l’importo della casella.';
 
   @override
   String get vatReturnNotCompared =>
@@ -80255,6 +80255,20 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get vatReturnOpen => 'Apri la dichiarazione';
+
+  @override
+  String vatReturnTillInvoicesDiffer(
+    String declared,
+    String today,
+    String difference,
+    String direction,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'more': 'in più',
+      'other': 'in meno',
+    });
+    return 'Le fatture, imposta inclusa: dichiarato $declared · oggi $today · $difference $_temp0 dalla dichiarazione.';
+  }
 
   @override
   String get vatSaved => 'Aliquote IVA salvate.';

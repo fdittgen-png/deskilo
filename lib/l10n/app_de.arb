@@ -40482,6 +40482,7 @@
   "vatReturnHoldsTill": "Dieses Feld enthält auch Verkäufe an der Kasse, zu denen hier kein Beleg steht. Darunter stehen nur seine Rechnungen, sie ergeben zusammen nicht den Betrag des Feldes.",
   "vatReturnNotCompared": "Dieses Feld besteht aus Einkäufen, einer Kategorie oder einer Berichtigung: seine Belege werden hier nicht addiert.",
   "vatReturnOpen": "Erklärung öffnen",
+  "vatReturnTillInvoicesDiffer": "Die Rechnungen mit Steuer: erklärt {declared} · heute {today} · {difference} {direction, select, more{mehr} other{weniger}} seit der Erklärung.",
   "vatSaved": "Steuersätze gespeichert.",
   "vatSeed": "Übliche Sätze übernehmen",
   "vatSeedWithRates": "Übliche Sätze übernehmen ({rates})",

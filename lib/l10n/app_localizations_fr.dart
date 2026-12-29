@@ -80567,7 +80567,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get vatReturnHoldsTill =>
-      'Cette case contient aussi des ventes en caisse, qui n\'ont pas de document ici. Dessous figurent seulement ses factures : leur somme n\'est pas le montant de la case.';
+      'Cette case contient aussi des ventes en caisse, qui n’ont pas de document ici. Dessous figurent seulement ses factures : leur somme n’est pas le montant de la case.';
 
   @override
   String get vatReturnNotCompared =>
@@ -80575,6 +80575,20 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get vatReturnOpen => 'Ouvrir la déclaration';
+
+  @override
+  String vatReturnTillInvoicesDiffer(
+    String declared,
+    String today,
+    String difference,
+    String direction,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'more': 'de plus',
+      'other': 'de moins',
+    });
+    return 'Les factures, taxe comprise : déclaré $declared · aujourd’hui $today · $difference $_temp0 depuis la déclaration.';
+  }
 
   @override
   String get vatSaved => 'Taux de TVA enregistrés.';

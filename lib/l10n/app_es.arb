@@ -40482,6 +40482,7 @@
   "vatReturnHoldsTill": "Esta casilla contiene también ventas en caja, que no tienen documento aquí. Debajo están solo sus facturas, por lo que no suman el importe de la casilla.",
   "vatReturnNotCompared": "Esta casilla se compone de compras, de una categoría o de una corrección: sus documentos no se suman aquí.",
   "vatReturnOpen": "Abrir la declaración",
+  "vatReturnTillInvoicesDiffer": "Las facturas, impuestos incluidos: declarado {declared} · hoy {today} · {difference} {direction, select, more{más} other{menos}} desde la declaración.",
   "vatSaved": "Tipos de IVA guardados.",
   "vatSeed": "Usar los tipos habituales",
   "vatSeedWithRates": "Usar los tipos habituales ({rates})",
