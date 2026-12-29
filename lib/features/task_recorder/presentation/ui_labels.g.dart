@@ -12388,7 +12388,6 @@ Map<String, _Getter> _part17() => {
   'roomRentNeedSupplier': (l) => l.roomRentNeedSupplier,
   'rosterPaidPass': (l) => l.rosterPaidPass,
   'saftContactIntro': (l) => l.saftContactIntro,
-  'saftStandardAccountAdvice': (l) => l.saftStandardAccountAdvice,
   'sageAccountsIntro': (l) => l.sageAccountsIntro,
   'sageAccountsTitle': (l) => l.sageAccountsTitle,
   'salesContributionTitle': (l) => l.salesContributionTitle,

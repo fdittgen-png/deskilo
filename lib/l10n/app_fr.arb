@@ -16956,6 +16956,15 @@
   "journalNeedsRates": "Ces achats sont dans une autre devise que celle de l’espace et n’ont pas de taux de change enregistré ; rien n’a été écrit. Enregistrez d’abord le taux de chacun : {documents}",
   "journalNothingPosted": "{count, plural, one{{count} document de l’année n’est pas dans les comptes, aucun fichier n’a été créé.} other{{count} documents de l’année ne sont pas dans les comptes, aucun fichier n’a été créé.}}",
   "journalOpeningRefused": "Les soldes d’ouverture (du {from} au {to}) n’ont pas pu être comptabilisés : {reason}",
+  "journalSafTNoStandardAccount": "Le fichier SAF-T n’a pas été établi : {gaps}. La liste officielle des comptes du pays, telle que cette application la contient, n’a pas de compte pour cela. Remettez à votre comptable l’export « Journal (CSV, pour tout logiciel comptable) » de cette période, ou signalez-le pour que le compte soit ajouté.",
+  "@journalSafTNoStandardAccount": {
+    "description": "SAF-T Financial export refused: accounts the country's official list has no place for, and what the person can do. The export's name is that of invoiceExportGenericJournal",
+    "placeholders": {
+      "gaps": {
+        "type": "String"
+      }
+    }
+  },
   "journalSafTRefused": "Le fichier SAF-T n’a pas été établi : {gaps}",
   "journalSageRefused": "Le fichier Sage 50 n’a pas été écrit : {reasons}",
   "journalSwissTaxCodes": "Ces groupes de taux n'ont pas de code TVA dans le référentiel fiscal ; rien n'a été écrit. Ajoutez d'abord leurs codes : {keys}",
@@ -28948,10 +28957,6 @@
   "saftProfitBasisLabel": "Méthode de détermination du bénéfice",
   "saftSmallBusinessHelper": "Si l'entreprise est une petite entreprise au sens du § 6 (1) Z 27 UStG, comme l'indique l'en-tête du SAF-T AT.",
   "saftSmallBusinessLabel": "Petite entreprise (§ 6 (1) Z 27 UStG)",
-  "saftStandardAccountAdvice": "La liste officielle des comptes du pays, telle que cette application la contient, n’a pas de compte pour cela. Remettez à votre comptable l’export « Journal (CSV, pour tout logiciel comptable) » de cette période, ou signalez-le pour que le compte soit ajouté.",
-  "@saftStandardAccountAdvice": {
-    "description": "SAF-T Financial export: said once after the accounts the country's official list has no place for; what the person can do. The export's name is that of invoiceExportGenericJournal"
-  },
   "saftStandardAccountsIntro": "Confirmez le compte du plan comptable standard autrichien (Einheitskontenrahmen) sous lequel chaque compte du livre est écrit. Une suggestion vient du rôle du compte ; vérifiez-la : tous les comptes d'un rôle ne relèvent pas du même compte standard.",
   "saftStandardAccountsNoSuggestion": "Aucune suggestion : saisissez le compte standard.",
   "saftStandardAccountsSuggested": "Suggéré : {suggestion}. Confirmez-le ou modifiez-le.",

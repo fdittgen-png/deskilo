@@ -257,9 +257,8 @@ void main() {
       ];
       final text = safTRefusalText(l10n, gaps, standardsAsked: false);
       expect(text, allOf(contains('1360 Card receipts'), contains('4900 Cash differences'), contains('SAF-T')));
-      expect(l10n.saftStandardAccountAdvice, contains(l10n.invoiceExportGenericJournal), reason: 'the export by its name');
-      expect(l10n.saftStandardAccountAdvice.allMatches(text), hasLength(1));
-      expect(safTRefusalText(l10n, gaps, standardsAsked: true), isNot(contains(l10n.saftStandardAccountAdvice)));
+      expect(l10n.invoiceExportGenericJournal.allMatches(text), hasLength(1), reason: 'the export that helps, by its name');
+      expect(safTRefusalText(l10n, gaps, standardsAsked: true), isNot(contains(l10n.invoiceExportGenericJournal)));
     });
   }
 

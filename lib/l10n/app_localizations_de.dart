@@ -32520,6 +32520,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String journalSafTNoStandardAccount(String gaps) {
+    return 'Die SAF-T-Datei wurde nicht erstellt: $gaps. In der amtlichen Kontenliste des Landes, wie diese App sie enthält, gibt es dafür kein Konto. Geben Sie Ihrem Steuerberater für diesen Zeitraum den Export „Journal (CSV, für jede Buchhaltungssoftware)“, oder melden Sie es, damit das Konto ergänzt wird.';
+  }
+
+  @override
   String journalSafTRefused(String gaps) {
     return 'Die SAF-T-Datei wurde nicht erstellt: $gaps';
   }
@@ -56719,10 +56724,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get saftSmallBusinessLabel =>
       'Kleinunternehmer (§ 6 Abs. 1 Z 27 UStG)';
-
-  @override
-  String get saftStandardAccountAdvice =>
-      'In der amtlichen Kontenliste des Landes, wie diese App sie enthält, gibt es dafür kein Konto. Geben Sie Ihrem Steuerberater für diesen Zeitraum den Export „Journal (CSV, für jede Buchhaltungssoftware)“, oder melden Sie es, damit das Konto ergänzt wird.';
 
   @override
   String get saftStandardAccountsIntro =>

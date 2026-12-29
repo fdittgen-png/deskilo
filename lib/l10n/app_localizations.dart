@@ -49145,6 +49145,12 @@ abstract class AppLocalizations {
   /// **'The opening balances ({from} to {to}) could not be posted: {reason}'**
   String journalOpeningRefused(String from, String to, String reason);
 
+  /// SAF-T Financial export refused: accounts the country's official list has no place for, and what the person can do. The export's name is that of invoiceExportGenericJournal
+  ///
+  /// In en, this message translates to:
+  /// **'The SAF-T file was not made: {gaps}. The country\'s official list of accounts, as this app carries it, has no account for that. Give your accountant the export \"Journal (CSV, for any accounting system)\" for this period, or report it so that the account can be added.'**
+  String journalSafTNoStandardAccount(String gaps);
+
   /// SAF-T Financial export (#2379): the file was refused, with the reasons
   ///
   /// In en, this message translates to:
@@ -85681,12 +85687,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Small business (§ 6 (1) Z 27 UStG)'**
   String get saftSmallBusinessLabel;
-
-  /// SAF-T Financial export: said once after the accounts the country's official list has no place for; what the person can do. The export's name is that of invoiceExportGenericJournal
-  ///
-  /// In en, this message translates to:
-  /// **'The country\'s official list of accounts, as this app carries it, has no account for that. Give your accountant the export \"Journal (CSV, for any accounting system)\" for this period, or report it so that the account can be added.'**
-  String get saftStandardAccountAdvice;
 
   /// #2379 the Austrian standard chart accounts confirmed at export
   ///

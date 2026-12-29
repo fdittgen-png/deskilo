@@ -268,7 +268,9 @@ void main() {
     const sentence = '40 sales at the till, €123.45 in total, are not in here.';
     expect(find.text(sentence), findsOneWidget, reason: 'said before the folder is saved');
     await tester.tap(find.byKey(const ValueKey('handoff-save')));
-    await tester.pumpAndSettle();
+    for (var i = 0; i < 10 && r.saved.isEmpty; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
     final zip = ZipDecoder().decodeBytes(r.saved.single.bytes);
     final note = zip.files.singleWhere((f) => f.name == 'till-sales.txt');
     // In the language the business writes its papers in.
