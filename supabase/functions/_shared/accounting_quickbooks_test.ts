@@ -22,6 +22,7 @@ import {
 import { type Posting, type PostingParty, postingSha256, taxBreakdownOf } from "./accounting_postings.ts";
 import { CUSTOM_NUMBERS_OFF, MINOR_VERSION, quickbooksOnline, setAssignmentStepsForTest } from "./accounting_quickbooks.ts";
 import { asFetch } from "./testing/as_fetch.ts";
+import { receiptOn, tillDay, tillPayments, tillWithoutCustomer } from "./testing/till_entries.ts";
 
 /** The rules of `record_accounting_delivery` the kit relies on. */
 class Log implements DeliveryStore {
@@ -95,6 +96,11 @@ function realm(opts: {
     Payment: [],
     JournalEntry: [],
     Customer: [],
+    Account: [
+      { Id: "AC-10", AccountType: "Bank" },
+      { Id: "AC-11", AccountType: "Accounts Receivable" },
+      { Id: "AC-12", AccountType: "Other Current Asset" },
+    ],
     TaxCode: [
       {
         Id: "TC-QC",
@@ -242,6 +248,7 @@ async function run(
   postings: Posting[],
   targetId = "quickbooks_online_ca",
   useMaps = maps,
+  behind: PostingParty | undefined = party,
 ) {
   const adapter = quickbooksOnline({
     fetch: q.fetcher,
@@ -264,7 +271,7 @@ async function run(
       periodTo: "2026-12-31",
       payloadSha256: await postingSha256(p),
       needs: adapter.needs(p),
-    }, useMaps, log, adapter.remote(p, party, useMaps));
+    }, useMaps, log, adapter.remote(p, behind, useMaps));
     statuses.push(result.status);
   }
   return { refused: null, statuses };
@@ -725,4 +732,65 @@ Deno.test("#2371 a zero-rated sale on which QuickBooks books tax is a conflict, 
   assertEquals((await run(q, log, [zeroSale], "quickbooks_online_ca", zeroMaps)).statuses, ["conflict"]);
   const [row] = log.rows.values();
   assert(row.error.includes("QuickBooks booked tax 5.00 at rate Z0, which no mapped code of the document names"), row.error);
+});
+
+/** The mappings with the accounts of the till: QuickBooks takes a deposit on
+ * a bank account and another current asset, never on a receivable. */
+const tillMaps: AccountingMap[] = [
+  ...maps,
+  { kind: "account", key: "cash", remoteId: "AC-10", remoteCode: "" },
+  { kind: "account", key: "card_receipts", remoteId: "AC-11", remoteCode: "" },
+  { kind: "account", key: "clearing:stripe", remoteId: "AC-12", remoteCode: "" },
+  { kind: "account", key: "cash_difference", remoteId: "AC-90", remoteCode: "" },
+  { kind: "account", key: "revenue:standard", remoteId: "AC-70", remoteCode: "" },
+];
+const errorOf = (log: Log) => [...log.rows.values()].map((r) => r.error).join(" | ");
+
+Deno.test("money on one account other than the bank reaches the QuickBooks account of its role, whole", async () => {
+  for (const [key, account] of [["cash", "AC-10"], ["clearing:stripe", "AC-12"]]) {
+    const q = realm();
+    const log = new Log();
+    const paid = receiptOn(year[0], { [key]: 6000 });
+    assertEquals((await run(q, log, [year[0], paid], undefined, tillMaps)).statuses[1], "acknowledged", errorOf(log));
+    assertEquals([(q.held.Payment[0].DepositToAccountRef as Row).value, q.held.Payment[0].TotalAmt], [account, 60]);
+  }
+});
+
+Deno.test("a payment QuickBooks cannot hold as one is not sent, and says why and what to do", async () => {
+  for (
+    const [money, why] of [
+      [{ cash: 3000, card_receipts: 2000 }, "cash 30.00, card_receipts 20.00"],
+      [{ card_receipts: 6000 }, "account card_receipts: QuickBooks takes no payment on an account of the type Accounts Receivable"],
+    ] as [Record<string, number>, string][]
+  ) {
+    const q = realm();
+    const log = new Log();
+    await run(q, log, [year[0]], undefined, tillMaps);
+    const before = q.st.posts;
+    assertEquals((await run(q, log, [receiptOn(year[0], money)], undefined, tillMaps)).statuses, ["failed"]);
+    assertEquals(q.st.posts, before);
+    assert(errorOf(log).includes(why), errorOf(log));
+    assert(errorOf(log).includes("Enter this payment in QuickBooks by hand"), errorOf(log));
+  }
+});
+
+Deno.test("an entry of the till is a balanced entry in QuickBooks, and one that owes an unnamed customer is refused with what to do", async () => {
+  const q = realm();
+  const log = new Log();
+  const sent = [tillDay("CAD"), ...tillPayments(year[0])];
+  assertEquals((await run(q, log, sent, undefined, tillMaps)).statuses, sent.map(() => "acknowledged"), errorOf(log));
+  for (const j of q.held.JournalEntry) {
+    const side = (type: string) =>
+      (j.Line as Row[]).filter((l) => (l.JournalEntryLineDetail as Row).PostingType === type).reduce((sum, l) => sum + Math.round(Number(l.Amount) * 100), 0);
+    assertEquals(side("Debit"), side("Credit"));
+  }
+  const before = q.st.posts;
+  for (const p of tillWithoutCustomer("CAD")) {
+    const own = new Log();
+    // No party stands behind a document of the till.
+    assertEquals((await run(q, own, [p], undefined, tillMaps, { kind: "", number: "", name: "" })).statuses, ["failed"]);
+    assert(errorOf(own).includes("the till names no customer"), errorOf(own));
+    assert(errorOf(own).includes("Enter it in QuickBooks by hand"), errorOf(own));
+  }
+  assertEquals(q.st.posts, before);
 });

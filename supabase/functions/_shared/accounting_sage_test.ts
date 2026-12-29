@@ -28,6 +28,7 @@ import {
 import { type Posting, type PostingParty, postingSha256 } from "./accounting_postings.ts";
 import { CONTACT_REFERENCE_LENGTH, sageAccounting } from "./accounting_sage.ts";
 import { asFetch } from "./testing/as_fetch.ts";
+import { receiptOn, tillDay, tillPayments, tillWithoutCustomer } from "./testing/till_entries.ts";
 
 /** The rules of `record_accounting_delivery` the kit relies on. */
 class Log implements DeliveryStore {
@@ -78,9 +79,18 @@ const LEDGER_ACCOUNTS: Row[] = [
   { id: "la-1200", nominal_code: 1200 },
   { id: "la-1100", nominal_code: 1100 },
   { id: "la-8100", nominal_code: 8100 },
+  { id: "la-1230", nominal_code: 1230 },
+  { id: "la-1250", nominal_code: 1250 },
+  { id: "la-1260", nominal_code: 1260 },
+  { id: "la-2200", nominal_code: 2200 },
+  { id: "la-8206", nominal_code: 8206 },
 ];
 
-const BANK_ACCOUNTS: Row[] = [{ id: "bank-1", ledger_account: { id: "la-1200" } }];
+const BANK_ACCOUNTS: Row[] = [
+  { id: "bank-1", ledger_account: { id: "la-1200" } },
+  { id: "till-1", ledger_account: { id: "la-1230" } },
+  { id: "stripe-1", ledger_account: { id: "la-1260" } },
+];
 
 /** A Sage business keeping what it is sent. */
 function business(
@@ -503,4 +513,66 @@ Deno.test("two revenue lines of one rate group carry its tax once, on the first"
   const lines = s.held.sales_invoices[0].invoice_lines as Row[];
   assertEquals(lines.map((l) => [l.unit_price, l.tax_amount]), [[100, 30], [50, 0]]);
   assertEquals(s.held.sales_invoices[0].tax_amount, "30.00");
+});
+
+/** The mappings with the accounts of the till: the drawer and the provider
+ * are bank accounts of this Sage business, the card receipts are not. */
+const tillMaps: AccountingMap[] = [
+  ...maps,
+  { kind: "account", key: "cash", remoteId: "", remoteCode: "1230" },
+  { kind: "account", key: "card_receipts", remoteId: "", remoteCode: "1250" },
+  { kind: "account", key: "clearing:stripe", remoteId: "", remoteCode: "1260" },
+  { kind: "account", key: "cash_difference", remoteId: "", remoteCode: "8206" },
+  { kind: "account", key: "vat_output:standard", remoteId: "", remoteCode: "2200" },
+];
+
+Deno.test("money on one account other than the bank reaches the Sage account of its role, whole", async () => {
+  for (const [key, account] of [["cash", "till-1"], ["clearing:stripe", "stripe-1"]]) {
+    const s = business();
+    const log = new Log();
+    assertEquals((await run(s, log, [invoice, receiptOn(invoice, { [key]: 6000 })], { maps: tillMaps })).statuses, ["acknowledged", "acknowledged"], errorOf(log));
+    const [paid] = s.held.contact_payments;
+    assertEquals([paid.bank_account_id, paid.total_amount, (paid.allocated_artefacts as Row[])[0].amount], [account, 60, 60]);
+  }
+});
+
+Deno.test("a payment Sage cannot hold as one is not sent, and says why and what to do", async () => {
+  for (
+    const [money, why] of [
+      [{ cash: 3000, card_receipts: 2000 }, "cash 30.00, card_receipts 20.00"],
+      [{ bank: 1000, "clearing:stripe": 5000 }, "bank 10.00, clearing:stripe 50.00"],
+      [{ card_receipts: 6000 }, "account card_receipts: ledger account 1250 is no bank account"],
+    ] as [Record<string, number>, string][]
+  ) {
+    const s = business();
+    const log = new Log();
+    await run(s, log, [invoice], { maps: tillMaps });
+    const before = writes(s).length;
+    assertEquals((await run(s, log, [receiptOn(invoice, money)], { maps: tillMaps })).statuses, ["failed"]);
+    assertEquals(writes(s).length, before);
+    assert(errorOf(log).includes(why), errorOf(log));
+    assert(errorOf(log).includes("Enter this payment in Sage by hand"), errorOf(log));
+  }
+});
+
+Deno.test("a payment in cash without an account in Sage is held back, never sent as 0.00 to the bank", async () => {
+  const s = business();
+  const log = new Log();
+  await run(s, log, [invoice]);
+  const before = writes(s).length;
+  assertEquals((await run(s, log, [receiptOn(invoice, { cash: 6000 })])).statuses, ["blocked"]);
+  assertEquals(writes(s).length, before);
+  assert(errorOf(log).includes("unmapped: account cash"), errorOf(log));
+});
+
+Deno.test("every entry of the till is a balanced journal in Sage", async () => {
+  const s = business();
+  const log = new Log();
+  const till = [tillDay("GBP"), ...tillWithoutCustomer("GBP"), ...tillPayments(invoice)];
+  assertEquals((await run(s, log, till, { maps: tillMaps })).statuses, till.map(() => "acknowledged"), errorOf(log));
+  assertEquals(s.held.contact_payments.length, 0);
+  for (const j of s.held.journals) {
+    const lines = j.journal_lines as Row[];
+    assertEquals(lines.reduce((sum, l) => sum + cents(l.debit) - cents(l.credit), 0), 0);
+  }
 });

@@ -18,7 +18,11 @@
 //     looked up BEFORE anything is created;
 //   * a receipt as a `customerPayment` applied to the posted invoice of its
 //     number (`appliesToInvoiceId`), in the customer payment journal whose
-//     code is the posting's journal, then that journal is posted;
+//     code is the posting's journal, then that journal is posted. A payment
+//     journal's money goes to the journal's own balancing account, so money
+//     that is not the bank's (the drawer, the card receipts, a provider)
+//     takes the one journal that balances to the account of its role; with
+//     none, or with money on several accounts, the receipt is refused;
 //   * every other event (refund, write-off, provider fee, purchases) as
 //     balanced `journalLines` in the general journal whose code is the
 //     posting's journal, written in one transactional `$batch`, then that
@@ -77,12 +81,16 @@
 import { type AccountingMap, type CreateOutcome, DETAIL_LENGTH, type MapNeed, type RemoteDocument } from "./accounting_delivery.ts";
 import {
   type AdapterContext,
+  enterPaymentByHand,
   journalCode,
+  paymentMoney,
+  paymentNeeds,
   type Posting,
   type PostingAdapter,
   type PostingLine,
   type PostingParty,
   roleKey,
+  tillNamesNoCustomer,
 } from "./accounting_postings.ts";
 import { exponentOf, toMajor, toMinor } from "./money.ts";
 
@@ -319,6 +327,26 @@ function postingAccount(company: Company, maps: AccountingMap[], key: string): R
  * account mapped. */
 const ledgerLines = (p: Posting): PostingLine[] => p.lines.filter((l) => !PARTY_ACCOUNT[l.role]);
 
+/** The customer payment journal the money of the receipt [p] goes through:
+ * the bank's by its [code], any other by the account it balances to, as the
+ * role of the money is mapped. The reason when there is none.
+ * spec: customerPaymentJournal — `balancingAccountNumber`. */
+function paymentJournalOf(p: Posting, maps: AccountingMap[], company: Company, code: string): Row | string {
+  const money = paymentMoney(p, "Business Central");
+  if ("refused" in money) return money.refused;
+  if (money.role === ROLE.bank) {
+    return company.paymentJournals.find((j) => j.code === code) ??
+      `Business Central holds no customer payment journal ${code || p.journal}`;
+  }
+  const account = postingAccount(company, maps, money.key) ?? mappedRow(company.bankAccounts, maps, "account", money.key, "number");
+  if (!account) return `account ${money.key}: not an account of this company that takes postings. ${enterPaymentByHand("Business Central")}`;
+  const journals = company.paymentJournals.filter((j) => j.balancingAccountNumber === account.number);
+  // Two journals on one account: nothing says which the company uses for it.
+  if (journals.length === 1) return journals[0];
+  const held = journals.length === 0 ? "no customer payment journal" : `${journals.length} customer payment journals`;
+  return `account ${money.key}: ${held} of this company balances to account ${account.number}. ${enterPaymentByHand("Business Central")}`;
+}
+
 /** Why [p] cannot go to this company as mapped, naming the mapping key;
  * null when every account and tax code is the company's. */
 function problemOfPosting(p: Posting, maps: AccountingMap[], company: Company, code: string): string | null {
@@ -343,10 +371,11 @@ function problemOfPosting(p: Posting, maps: AccountingMap[], company: Company, c
     if (orphan) return `the tax of ${roleKey(orphan)} has no sale line of its rate group`;
     return null;
   }
-  const journals = entity === "customerPayments" ? company.paymentJournals : company.journals;
-  if (!journals.some((j) => j.code === code)) {
-    return `Business Central holds no ${entity === "customerPayments" ? "customer payment" : "general"} journal ${code || p.journal}`;
+  if (entity === "customerPayments") {
+    const journal = paymentJournalOf(p, maps, company, code);
+    return typeof journal === "string" ? journal : null;
   }
+  if (!company.journals.some((j) => j.code === code)) return `Business Central holds no general journal ${code || p.journal}`;
   if (entity === "journalLines") {
     for (const l of ledgerLines(p)) {
       const key = roleKey(l);
@@ -613,11 +642,13 @@ export function businessCentral(ctx: AdapterContext): PostingAdapter {
     return created.body.id ? { row: created.body } : { failure: lost("Business Central answered no customer") };
   }
 
-  /** The journal of [p] by its code, from the run's lists. */
-  function journalOf(p: Posting): Row | undefined {
+  /** The journal [p] is written in, from the run's lists: a receipt's by
+   * the account of its money, any other entry's by its code. */
+  function journalOf(p: Posting, maps: AccountingMap[]): Row | undefined {
     const code = codeOf(p);
-    const journals = entityOf(p.kind) === "customerPayments" ? company!.paymentJournals : company!.journals;
-    return journals.find((j) => j.code === code);
+    if (entityOf(p.kind) !== "customerPayments") return company!.journals.find((j) => j.code === code);
+    const journal = paymentJournalOf(p, maps, company!, code);
+    return typeof journal === "string" ? undefined : journal;
   }
 
   /** The unposted lines of [journal] ([collection] under [owner]). */
@@ -678,18 +709,19 @@ export function businessCentral(ctx: AdapterContext): PostingAdapter {
     return { ok: true, remote: saleRemote(draft.body, p, String(customer.number ?? party!.number), creditedInvoice) };
   }
 
-  async function createPayment(p: Posting, key: string, party: PostingParty | undefined): Promise<CreateOutcome> {
+  async function createPayment(p: Posting, key: string, party: PostingParty | undefined, maps: AccountingMap[]): Promise<CreateOutcome> {
+    const money = paymentMoney(p, "Business Central");
+    if ("refused" in money) return refused(money.refused);
     // The invoice it is applied to first: a payment that cannot be applied
     // creates nothing.
     const invoice = await postedInvoice(p.documentNumber, party);
     if (typeof invoice === "string") return refused(invoice);
-    const journal = journalOf(p)!;
+    const journal = journalOf(p, maps)!;
     const pending = await journalLines("customerPaymentJournals", journal, "customerPayments");
     if (typeof pending === "string") return refused(pending);
     if (pending.length > 0) {
       return refused(`the customer payment journal ${journal.code} holds ${pending.length} lines: post or clear them first`);
     }
-    const amount = p.lines.filter((l) => l.role === ROLE.bank).reduce((s, l) => s + amountOf(l), 0);
     const number = entryNumberOf(key);
     // spec: customerPayment — a receipt credits the customer, so its
     // `amount` is negative; the journal's balancing account is the bank's.
@@ -700,7 +732,7 @@ export function businessCentral(ctx: AdapterContext): PostingAdapter {
         postingDate: p.date,
         documentNumber: number,
         externalDocumentNumber: p.documentNumber,
-        amount: -major(amount, p.currency),
+        amount: -major(money.cents, p.currency),
         appliesToInvoiceId: invoice.id,
         description: `${p.kind} ${p.documentNumber}`.slice(0, DESCRIPTION_LENGTH),
       }),
@@ -711,6 +743,8 @@ export function businessCentral(ctx: AdapterContext): PostingAdapter {
   }
 
   async function createJournal(p: Posting, key: string, party: PostingParty | undefined, maps: AccountingMap[]): Promise<CreateOutcome> {
+    const unnamed = tillNamesNoCustomer(p, party, "Business Central");
+    if (unnamed) return refused(unnamed);
     const parties: Record<string, string> = {};
     for (const role of new Set(p.lines.map((l) => l.role).filter((r) => PARTY_ACCOUNT[r]))) {
       const what = PARTY_ACCOUNT[role];
@@ -720,7 +754,7 @@ export function businessCentral(ctx: AdapterContext): PostingAdapter {
       if (!found.row) return refused(`${what.type} ${party.number} is not in Business Central: deliver its document first`);
       parties[role] = String(found.row.number);
     }
-    const journal = journalOf(p)!;
+    const journal = journalOf(p, maps)!;
     const pending = await journalLines("journals", journal, "journalLines");
     if (typeof pending === "string") return refused(pending);
     if (pending.length > 0) return refused(`the general journal ${journal.code} holds ${pending.length} lines: post or clear them first`);
@@ -825,8 +859,8 @@ export function businessCentral(ctx: AdapterContext): PostingAdapter {
           ];
         }
         case "customerPayments":
-          // The journal's balancing account is the bank's: nothing to map.
-          return [];
+          // The bank's journal is found by its code: nothing to map.
+          return paymentNeeds(p, "Business Central").filter((n) => n.key !== ROLE.bank);
         case "journalLines":
           return [...new Set(ledgerLines(p).map(roleKey))].map((key) => ({ kind: "account" as const, key }));
       }
@@ -839,14 +873,43 @@ export function businessCentral(ctx: AdapterContext): PostingAdapter {
       const creditedOf = async (): Promise<Row | undefined | string> =>
         entity === "salesCreditMemos" && credited ? await postedInvoice(credited, party) : undefined;
 
+      /** The payment [number] wherever the company holds it: the unposted
+       * lines of every customer payment journal, whatever account the money
+       * is mapped to today, then its posted entries, which win. One waiting in
+       * another journal than today's is told apart, so it is never entered
+       * twice; a list that cannot be read is a failure, never a payment not
+       * there. */
+      async function paymentState(number: string, invoiceId?: string): Promise<RemoteDocument[] | string> {
+        const today = journalOf(p, maps);
+        const found: RemoteDocument[] = [];
+        for (const journal of company!.paymentJournals) {
+          const lines = await journalLines("customerPaymentJournals", journal, "customerPayments");
+          if (typeof lines === "string") return lines;
+          const ours = lines.filter((r) => r.documentNumber === number);
+          if (ours.length === 0) continue;
+          const held = draftEntryRemote(ours, p, number, invoiceId);
+          found.push(
+            journal.id === today?.id ? held : {
+              ...held,
+              matches: false,
+              difference: `the customer payment journal ${journal.code} already holds it: post it there or take it out`,
+            },
+          );
+        }
+        // Last, because posting moves a line from a journal to the entries and
+        // never back: one posted between the reads is still seen here.
+        const posted = await postedEntries(number);
+        if (typeof posted === "string") return posted;
+        return posted.length > 0 ? [postedEntryRemote(posted, p, number)] : found;
+      }
+
       /** The unposted and posted state of a payment or journal [number]. */
       async function entryState(number: string, invoiceId?: string): Promise<RemoteDocument[] | string> {
         if (!company) return "the Business Central company was not read before the delivery";
-        const journal = journalOf(p);
+        if (entity === "customerPayments") return await paymentState(number, invoiceId);
+        const journal = journalOf(p, maps);
         if (!journal) return `Business Central holds no journal ${codeOf(p) || p.journal}`;
-        const pending = entity === "customerPayments"
-          ? await journalLines("customerPaymentJournals", journal, "customerPayments")
-          : await journalLines("journals", journal, "journalLines");
+        const pending = await journalLines("journals", journal, "journalLines");
         if (typeof pending === "string") return pending;
         const ours = pending.filter((r) => r.documentNumber === number);
         if (ours.length > 0) return [draftEntryRemote(ours, p, number, invoiceId)];
@@ -881,7 +944,7 @@ export function businessCentral(ctx: AdapterContext): PostingAdapter {
           const problem = problemOfPosting(p, maps, company, codeOf(p));
           if (problem) return refused(problem);
           if (entity === "salesInvoices" || entity === "salesCreditMemos") return await createSale(p, entity, party, maps, credited);
-          if (entity === "customerPayments") return await createPayment(p, key, party);
+          if (entity === "customerPayments") return await createPayment(p, key, party, maps);
           return await createJournal(p, key, party, maps);
         },
         async post(draft) {
@@ -903,7 +966,7 @@ export function businessCentral(ctx: AdapterContext): PostingAdapter {
           }
           // A journal is posted as a whole: only while it holds this
           // delivery's lines alone.
-          const journal = journalOf(p);
+          const journal = journalOf(p, maps);
           if (!journal) return refused(`Business Central holds no journal ${codeOf(p) || p.journal}`);
           const owner = entity === "customerPayments" ? "customerPaymentJournals" : "journals";
           const pending = await journalLines(owner, journal, entity === "customerPayments" ? "customerPayments" : "journalLines");

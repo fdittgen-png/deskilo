@@ -14,8 +14,9 @@
 //   * a credit note is then allocated to the invoice it corrects, for what
 //     that invoice still owes;
 //   * a receipt as a `Payment` against the invoice of its number, on the
-//     account its debit role is mapped to (a bank account, or one that
-//     takes payments);
+//     account the role of its money is mapped to (a bank account, or one
+//     that takes payments); money on several accounts is not one payment
+//     and is refused with its amounts;
 //   * every other event (refund, write-off, provider fee, purchases, tax
 //     release) as a balanced, `POSTED` manual journal on the mapped accounts.
 //
@@ -60,6 +61,9 @@ import { type AccountingMap, type CreateOutcome, DETAIL_LENGTH, type MapNeed, ty
 import {
   accountNeeds,
   type AdapterContext,
+  enterPaymentByHand,
+  paymentMoney,
+  paymentNeeds,
   type Posting,
   type PostingAdapter,
   type PostingLine,
@@ -640,7 +644,7 @@ export function xeroAccounting(ctx: AdapterContext): PostingAdapter {
           ];
         }
         case "Payment":
-          return p.lines.filter((l) => l.debitCents > 0).map((l) => ({ kind: "account" as const, key: roleKey(l) }));
+          return paymentNeeds(p, "Xero");
         case "ManualJournal":
           return accountNeeds(p);
       }
@@ -715,15 +719,16 @@ export function xeroAccounting(ctx: AdapterContext): PostingAdapter {
             return { ok: true, remote };
           }
           if (entity === "Payment") {
+            const money = paymentMoney(p, "Xero");
+            if ("refused" in money) return refused(money.refused);
             const invoice = await invoiceNumbered(p.documentNumber);
             if (typeof invoice === "string") return refused(invoice);
-            const deposit = p.lines.find((l) => l.debitCents > 0)!;
-            const account = accountOf(org, maps, roleKey(deposit));
+            const account = accountOf(org, maps, money.key);
             // spec: Payments — a BANK account, or one with payments enabled.
             if (!account || (account.Type !== "BANK" && account.EnablePaymentsToAccount !== true)) {
-              return refused(`account ${roleKey(deposit)} → ${codeOf(maps, "account", roleKey(deposit))}: Xero takes no payment on it`);
+              return refused(`account ${money.key} → ${codeOf(maps, "account", money.key)}: Xero takes no payment on it. ${enterPaymentByHand("Xero")}`);
             }
-            const ref = accountRef(maps, roleKey(deposit));
+            const ref = accountRef(maps, money.key);
             const sent = await xero("Payments", {
               method: "PUT",
               idempotencyKey: key,
@@ -734,7 +739,7 @@ export function xeroAccounting(ctx: AdapterContext): PostingAdapter {
                   // The day the money moved at the bank, when a statement line
                   // is reconciled with the receipt (#2380); the booking day otherwise.
                   Date: p.valueDate ?? p.date,
-                  Amount: major(deposit.debitCents, p.currency),
+                  Amount: major(money.cents, p.currency),
                   Reference: `${NOTE_PREFIX}${key}`,
                 }],
               }),
