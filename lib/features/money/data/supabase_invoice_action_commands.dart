@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/validation/pending_validation.dart';
 import '../domain/command_receipt.dart';
+import '../domain/goods_with_customer.dart';
 import '../domain/invoice_action_commands.dart';
 
 /// #2585 C2 — void and refund under a request id (0463). No retry: a lost
@@ -19,6 +20,7 @@ class SupabaseInvoiceActionCommands implements InvoiceActionCommands {
     String invoiceId, {
     required String requestId,
     String reason = '',
+    GoodsAnswers? goods,
   }) async {
     final answer = await _client.rpc<Object?>(
       'request_invoice_void_v1',
@@ -26,6 +28,11 @@ class SupabaseInvoiceActionCommands implements InvoiceActionCommands {
         'p_invoice_id': invoiceId,
         'p_request_id': requestId,
         'p_reason': reason,
+        // named only with an answer: a server of before knows no such parameter
+        if (goods != null)
+          'p_goods': [
+            for (final MapEntry(:key, :value) in goods.entries) {'line_id': key, 'goods': value.wire},
+          ],
       },
     );
     applyOrPendingVoid(answer);

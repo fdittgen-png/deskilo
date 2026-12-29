@@ -4120,11 +4120,35 @@ Una riga segnata **Venduto dalle scorte** su una fattura senza mese (o su un pre
 
 - L'emissione fa uscire i beni. Quando sceglie **Emettere la fattura**, i beni escono dal luogo indicato in **Impostazioni del magazzino** → **Regole del magazzino** → **Luogo da cui escono i beni venduti in fattura**, nello stesso passo in cui la fattura riceve il suo numero. Un articolo gestito a lotti esce dal lotto che la riga indica, altrimenti prima da quello con la scadenza più vicina; un articolo gestito pezzo per pezzo esce con i pezzi che la riga indica.
 - Una mancanza è segnalata prima dell'emissione. **Verificare la fattura** nomina la riga i cui beni non sono disponibili. La sua emissione è rifiutata, e nulla viene numerato, a meno che l'attività consenta **Le scorte possono scendere sotto zero**. Anche allora, un articolo gestito a lotti o pezzo per pezzo non scende mai sotto zero.
-- Segnare la fattura come errata fa rientrare i beni. **Segna come errata** li riporta al luogo da cui sono usciti, con il loro lotto e i loro pezzi, registrati come reso del cliente di quella fattura. I beni che il cliente ha già reso tramite le scorte non rientrano una seconda volta.
+- Quando annulla la fattura, le viene chiesto dove sono i suoi beni. Ciò che è tornato rientra nel luogo da cui è uscito, con il suo lotto e i suoi pezzi, registrato come reso del cliente di quella fattura; ciò che il cliente tiene è elencato nella sua pagina. Per i beni già resi tramite le scorte non viene chiesto nulla. Veda [La merce di una fattura annullata](help:user.money.invoices.goods-cancelled).
 - Una fattura mensile non porta articoli a scorta, e le sue scorte non sono toccate.
 - La merce che va in un altro Paese, o a un cliente senza Paese, viene verificata prima dell’emissione. [Ordini clienti](help:user.money.orders) dice che cosa viene chiesto e chi può rispondere.
 
 **Vedere anche:** [Una fattura cliente senza mese](help:user.money.invoices.standalone) · [Scegliere una riga tra i propri servizi](help:user.money.lines.service)
+
+### La merce di una fattura annullata
+
+**Destinatari:** Amministratore · Proprietario
+
+Annulla una fattura la cui merce è già uscita. Lei dice dove si trova, e nulla di ciò che il cliente tiene viene dimenticato.
+
+**Passaggi**
+
+1. Apra la fattura e scelga **Altro** → **Correzioni** → **Annulla questa fattura, emessa per errore**.
+2. Risponda a **Dove si trova la merce?** per ogni riga: **È tornata** o **Ancora dal cliente**. Se la merce è uscita con la fattura, **È tornata** è già scelto. Se è uscita con una consegna, non c'è nulla di già scelto.
+3. Tocchi **Segna come errata**. È possibile solo quando ogni riga ha una risposta. Ciò che è tornato rientra nel luogo da cui è uscito, con il suo lotto e i suoi pezzi.
+4. Apra il cliente in [Fatturazione](app:/invoices). Ciò che tiene è elencato sotto **Consegnato, non fatturato**, con il giorno in cui è uscito e il numero della fattura annullata.
+5. Se il cliente tiene la merce, tocchi **Fattura di nuovo**: si apre una bozza con questa merce, che emette come di consueto.
+6. Se la merce torna più tardi, tocchi **Ricevuto indietro**. Scelga il luogo in **La merce torna a** e il **Giorno del rientro**, descriva lo **Stato della merce (facoltativo)** e tocchi **Registra**.
+
+**Da sapere**
+
+- Fatturare di nuovo la merce non la scarica una seconda volta dal magazzino. Lasci l'articolo, l'unità e la quantità di queste righe come sono, altrimenti la fattura non si può emettere. Finché non è emessa, la merce resta nell'elenco.
+- Se un annullamento deve essere approvato, chi lo approva legge per quante righe la merce è tornata e per quante è ancora dal cliente.
+- Ha risposto **È tornata** per errore? Corregga quel reso in **Magazzino → Movimenti**: la merce è allora di nuovo dal cliente ed è nell'elenco. **Mostra l’elenco** lo apre.
+- **Fattura di nuovo** richiede il diritto di emettere fatture. **Ricevuto indietro** richiede il diritto di muovere il magazzino e la funzione *Resi e correzioni*.
+
+**Vedere anche:** [Beni su una fattura](help:user.money.invoices.goods) · [Resi, correzioni e conteggi](help:user.money.stock.reversals) · [La pagina di un cliente e il suo estratto conto](help:user.invoicing.customer)
 
 ### Note di credito
 
@@ -4660,7 +4684,7 @@ In un preventivo e in una fattura senza mese, ogni riga può essere scelta dal c
 
 Fatturate le merci ora e le consegnate più tardi, in una volta o in parti, oppure le consegnate su un preventivo accettato prima di fatturarlo.
 
-Con **Consegne di merci** attive (sotto il magazzino), emettere una fattura non scarica nulla dal magazzino: ogni riga di merce mantiene la sua quantità **Da consegnare**. La fattura emessa e il preventivo accettato elencano le loro righe di merce con ciò che resta di ciascuna, e chi emette fatture preme **Consegnare**, inserisce ciò che parte ora su ogni riga e conferma. Una riga non prende più di quanto resta; una quantità zero semplicemente non viene consegnata. Le merci escono dal magazzino con la consegna, come prima le scaricava la fattura, e le consegne sono elencate sotto le righe. Le merci consegnate su un preventivo contano quando il preventivo diventa la sua fattura, che allora non scarica più nulla. Annullare la fattura o stornare una riga riporta solo ciò che è stato consegnato.
+Con **Consegne di merci** attive (sotto il magazzino), emettere una fattura non scarica nulla dal magazzino: ogni riga di merce mantiene la sua quantità **Da consegnare**. La fattura emessa e il preventivo accettato elencano le loro righe di merce con ciò che resta di ciascuna, e chi emette fatture preme **Consegnare**, inserisce ciò che parte ora su ogni riga e conferma. Una riga non prende più di quanto resta; una quantità zero semplicemente non viene consegnata. Le merci escono dal magazzino con la consegna, come prima le scaricava la fattura, e le consegne sono elencate sotto le righe. Le merci consegnate su un preventivo contano quando il preventivo diventa la sua fattura, che allora non scarica più nulla. Stornare una riga riporta solo ciò che è stato consegnato. Quando annulla la fattura, dice per ogni riga consegnata se la sua merce è tornata: veda [La merce di una fattura annullata](help:user.money.invoices.goods-cancelled).
 
 Alcuni clienti vogliono un proprio codice su ogni unità che ricevono. Lo si attiva nel codice del cliente per l’articolo: nella pagina dell’articolo sotto **Codici dei clienti** o nella scheda del cliente sotto **Codici propri**, apra il codice, attivi **Codice preferito** e poi **Un codice su ogni unità**. Alla consegna, sotto una riga simile stanno allora **Codice di ogni unità** e quanti ce ne sono già, per esempio 2 di 3: scansioni o digiti un codice e prema Invio, poi il successivo, oppure incolli un elenco intero. I codici sono la numerazione del cliente e non vengono cercati fra i Suoi; ciascuno sta una sola volta in una consegna, e ne servono tanti quante sono le unità che escono. Poi la riga nell’elenco delle **Consegne** dice, per esempio, 3 codici; li apra per copiarli insieme o scelga **Stampare etichette**: un’etichetta per unità con il nome dell’articolo e il codice come codice a barre, nei formati di etichetta che già usa, senza prezzo. Un codice che non entra in alcun codice a barre viene stampato come testo, e la finestra lo dice prima. Nella demo, Atelier Lumi vuole un codice su ogni tazza.
 
@@ -5320,7 +5344,7 @@ Apra un movimento (**Magazzino → Movimenti**) e legga **Da dove viene**: la ri
 
 Vuole riprendere della merce, annullare un movimento o correggere una cifra sbagliata sullo scaffale, senza riscrivere la storia.
 
-Apra un movimento in **Magazzino → Movimenti**. Dove la funzione *Resi e correzioni* è attiva e il suo ruolo può muovere il magazzino, la pagina dice quanto di quel movimento si può ancora annullare e propone: **Reso dal cliente** (per una vendita), **Reso al fornitore** (per una consegna) o **Correggi questo movimento** (per gli altri). Il modulo mostra, prima di confermare, ciò che si è mosso e ciò che resta. Un reso al fornitore parte dal luogo in cui la merce si trova ora; quella che torna da un cliente rientra nel luogo che sceglie. Una correzione è un movimento inverso, e una correzione può a sua volta essere corretta.
+Apra un movimento in **Magazzino → Movimenti**. Dove la funzione *Resi e correzioni* è attiva e il suo ruolo può muovere il magazzino, la pagina dice quanto di quel movimento si può ancora annullare e propone: **Reso dal cliente** (per una vendita), **Reso al fornitore** (per una consegna) o **Correggi questo movimento** (per gli altri). Il modulo mostra, prima di confermare, ciò che si è mosso e ciò che resta. Un reso al fornitore parte dal luogo in cui la merce si trova ora; quella che torna da un cliente rientra nel luogo che sceglie, nel giorno che indica, e può annotarne lo stato. Una correzione è un movimento inverso, e una correzione può a sua volta essere corretta. Se corregge il reso della merce di una fattura annullata, il cliente l’ha di nuovo: veda [La merce di una fattura annullata](help:user.money.invoices.goods-cancelled).
 
 Se la merce è uscita con una consegna di un ordine che accetta ancora consegne, un reso del cliente chiede anche **Che cosa succede a questa merce?** Con **Viene inviata di nuovo** la quantità è di nuovo aperta nell'ordine; con **La questione è chiusa** no. Il movimento elenca ogni reso e dice quale merce viene inviata di nuovo. Lo stesso modulo si apre dall'ordine: veda [Ordini clienti](help:user.money.orders).
 
@@ -9824,7 +9848,7 @@ Apre una fattura e vede a che punto è, cosa è successo e l'unica cosa da fare 
 - Se la pagina dice che il cliente non ha un indirizzo, o che un indirizzo non è completo, **Inserisci l'indirizzo e-mail** apre la scheda in cui si inserisce. Un cliente con un account tiene aggiornato da sé il proprio indirizzo.
 - Dal lato di prova la fattura arriva a Lei, non al cliente, e la pagina lo dice prima dell'invio: veda [A che cosa serve uno spazio di prova](help:user.advanced.test-space).
 - Sospesa, nessun sollecito parte finché non la riattiva.
-- La sostituzione o l'annullamento sono proposti finché niente è abbinato alla fattura, **Stralcia il resto** appena una parte è stata pagata. Una fattura non si modifica mai.
+- La sostituzione o l'annullamento sono proposti finché niente è abbinato alla fattura, **Stralcia il resto** appena una parte è stata pagata. Una fattura non si modifica mai. Se la sua merce è uscita, l'annullamento chiede dove si trova: veda [La merce di una fattura annullata](help:user.money.invoices.goods-cancelled).
 - Un cliente che dice di aver pagato attende la sua risposta: controlli la banca, poi **Conferma il pagamento** o **Non ricevuto**. Solo chi può deciderlo adesso ha questi pulsanti; gli altri leggono **Attende una seconda approvazione**.
 - **Regole fiscali applicate**, ripiegato sotto gli importi, nomina le regole fiscali datate con cui è stata fatta la fattura o la nota di credito: la regola, il giorno in cui inizia la sua versione e il giorno per cui è stata letta. Una nota di credito nomina quelle della fattura che corregge. Un documento più vecchio non ha questa parte. Per stampare le righe, metta il campo `tax_rules` nel suo modello di fattura; nessun modello pronto le stampa.
 
@@ -9929,7 +9953,7 @@ Vuole tutto su un cliente: cosa deve, le sue fatture e un estratto conto da invi
 **Passaggi**
 
 1. In [Fatturazione](app:/invoices), tocchi il cliente.
-2. Legga cosa **Deve**, oppure **Niente da pagare**, e l'eventuale credito: pagamenti che nessuna fattura ha ancora preso.
+2. Legga cosa **Deve**, oppure **Niente da pagare**, e l'eventuale credito: pagamenti che nessuna fattura ha ancora preso. Ciò che tiene di una fattura annullata vi figura come **Consegnato, non fatturato**: veda [La merce di una fattura annullata](help:user.money.invoices.goods-cancelled).
 3. Legga le **Fatture** e la **Storia**: emissioni, pagamenti, solleciti condivisi, pagamenti dichiarati.
 4. Tocchi **Estratto conto** per le partite aperte a oggi, oppure **Estratto conto di un periodo** per i movimenti tra due date con il saldo iniziale e finale.
 

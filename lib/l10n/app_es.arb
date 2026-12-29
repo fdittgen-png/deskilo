@@ -10766,6 +10766,24 @@
   "eventValidatedBy": "Validado por {name} · {when}",
   "eventValidationStage": "Validación {stage} de {required} solicitada",
   "eventValidations": "{current}/{required, plural, one{1 validación} other{{required} validaciones}}",
+  "eventVoidGoodsBack": "{lines, plural, one{Mercancía de una línea: ha vuelto} other{Mercancía de {lines} líneas: ha vuelto}}",
+  "@eventVoidGoodsBack": {
+    "description": "Goods of a cancelled invoice: eventVoidGoodsBack",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      }
+    }
+  },
+  "eventVoidGoodsOut": "{lines, plural, one{Mercancía de una línea: aún con el cliente} other{Mercancía de {lines} líneas: aún con el cliente}}",
+  "@eventVoidGoodsOut": {
+    "description": "Goods of a cancelled invoice: eventVoidGoodsOut",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      }
+    }
+  },
   "eventWhatsappLinkBroken": "Varias personas indican que el enlace del grupo de WhatsApp {name} no funciona. Copie uno nuevo en WhatsApp y sustitúyalo en los ajustes.",
   "eventWhatsappLinkBrokenEnded": "Sustituido",
   "eventsDecisionsHidden": "{count, plural, one{{count} decisión más, oculta por el filtro. Mostrar todo} other{{count} decisiones más, ocultas por el filtro. Mostrar todo}}",
@@ -13171,6 +13189,10 @@
   "goodsAbroadWhySenderCustomer": "Los productos que salen de la Unión Europea van sin IVA solo si usted los envía o encarga el transporte. Si es así, elíjalo como remitente.",
   "goodsAbroadWhyTerritory": "Los productos salen de un lugar o van a un lugar con reglas de IVA propias, como una isla o Mónaco. DesKilo no las conoce. Pregunte a su asesor cómo facturar esta venta.",
   "goodsAbroadWhyThirdCountry": "Los productos van a un país distinto del del cliente. DesKilo aún no puede facturarlo. Haga que se entreguen en el país del cliente o pregunte a su asesor.",
+  "goodsAgainFailed": "La mercancía no se pudo facturar de nuevo. No se ha cambiado nada; inténtelo otra vez.",
+  "@goodsAgainFailed": {
+    "description": "said when drafting the invoice of kept goods failed for a reason nobody can name"
+  },
   "goodsBackAction": "Recoger artículos devueltos",
   "goodsBackNothing": "Todo lo de esta entrega ya ha vuelto.",
   "goodsBackWhich": "¿Qué artículos vuelven?",
@@ -13549,6 +13571,10 @@
       }
     }
   },
+  "goodsInvoiceAgain": "Facturar de nuevo",
+  "@goodsInvoiceAgain": {
+    "description": "Goods of a cancelled invoice: goodsInvoiceAgain"
+  },
   "goodsLineAgain": "{quantity} volvieron y se envían de nuevo",
   "goodsLineDone": "Entregado por completo",
   "@goodsLineDone": {
@@ -13574,6 +13600,24 @@
         "type": "String"
       }
     }
+  },
+  "goodsNotOut": "Esta mercancía ya no está con el cliente. La lista se lee de nuevo.",
+  "@goodsNotOut": {
+    "description": "Goods of a cancelled invoice: goodsNotOut"
+  },
+  "goodsOutAgain": "La mercancía de la factura anulada {number} está de nuevo con el cliente.",
+  "@goodsOutAgain": {
+    "description": "Goods of a cancelled invoice: goodsOutAgain; the number is the invoice reference",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the cancelled invoice, a reference"
+      }
+    }
+  },
+  "goodsOutAgainShow": "Ver la lista",
+  "@goodsOutAgainShow": {
+    "description": "Goods of a cancelled invoice: goodsOutAgainShow"
   },
   "goodsProofAdd": "Añadir un documento",
   "goodsProofBy": "Necesarios hasta el {day}",
@@ -13632,6 +13676,10 @@
   "goodsProofWithdrawnOn": "Retirado el {day}: {reason}",
   "goodsProofsWaitingNone": "A ninguna factura le faltan documentos de transporte.",
   "goodsProofsWaitingTitle": "Facturas sin todos los documentos de transporte",
+  "goodsReceivedBack": "Recibido de vuelta",
+  "@goodsReceivedBack": {
+    "description": "Goods of a cancelled invoice: goodsReceivedBack"
+  },
   "goodsToDeliverTitle": "Por entregar",
   "@goodsToDeliverTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -13639,6 +13687,34 @@
   "goodsUnitCodesCopy": "Copiar todo",
   "goodsUnitCodesCount": "{count, plural, one{1 código} other{{count} códigos}}",
   "goodsUnitCodesTitle": "Códigos de las unidades",
+  "goodsWithCustomerOf": "De la factura anulada {number}",
+  "@goodsWithCustomerOf": {
+    "description": "Goods of a cancelled invoice: goodsWithCustomerOf; the number is the invoice reference",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the cancelled invoice, a reference"
+      }
+    }
+  },
+  "goodsWithCustomerSince": "Desde el {day}, de la factura anulada {number}",
+  "@goodsWithCustomerSince": {
+    "description": "Goods of a cancelled invoice: goodsWithCustomerSince; the number is the invoice reference, the day arrives formatted",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "description": "the day, arrives formatted"
+      },
+      "number": {
+        "type": "String",
+        "description": "the number of the cancelled invoice, a reference"
+      }
+    }
+  },
+  "goodsWithCustomerTitle": "Entregado, sin facturar",
+  "@goodsWithCustomerTitle": {
+    "description": "title of the list of goods a customer has though their invoice was cancelled"
+  },
   "groupAnnounceOnly": "Solo los admins pueden escribir",
   "@groupAnnounceOnly": {
     "description": "workspace groups: rename, description, admins, info"
@@ -16458,6 +16534,26 @@
     "description": "#4558 the credit note of an issued invoice"
   },
   "invoiceVoidDepositDeducted": "La factura {number} descuenta este anticipo, así que esta no puede marcarse como errónea. Abone primero la factura {number}.",
+  "invoiceVoidGoodsBack": "Ha vuelto",
+  "@invoiceVoidGoodsBack": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsBack"
+  },
+  "invoiceVoidGoodsHint": "Lo que se queda con el cliente figura en la página del cliente como «Entregado, sin facturar».",
+  "@invoiceVoidGoodsHint": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsHint"
+  },
+  "invoiceVoidGoodsOut": "Aún con el cliente",
+  "@invoiceVoidGoodsOut": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsOut"
+  },
+  "invoiceVoidGoodsTitle": "¿Dónde está la mercancía?",
+  "@invoiceVoidGoodsTitle": {
+    "description": "the question for each line of goods when an invoice is cancelled"
+  },
+  "invoiceVoidGoodsUnanswered": "Indique para cada línea dónde está la mercancía.",
+  "@invoiceVoidGoodsUnanswered": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsUnanswered"
+  },
   "invoiceVoided": "Factura marcada como errónea.",
   "invoiceVoidedChip": "Errónea",
   "invoiceWizardAction": "Asistente de cierre mensual",
@@ -29623,7 +29719,7 @@
   "searchWordsFunctionSessions": "horario, yoga, taller, profesor, maestra",
   "searchWordsFunctionSpaceRental": "alquilar una sala, alquilar, arrendar",
   "searchWordsFunctionStandaloneInvoicing": "margen por proyecto, horas por proyecto, rentabilidad de proyectos",
-  "searchWordsFunctionStockManagement": "inventario, almacén, productos, armario, trastero",
+  "searchWordsFunctionStockManagement": "inventario, almacén, productos, armario, trastero, entregado sin facturar, mercancía aún con el cliente, recibido de vuelta, mercancía de una factura anulada",
   "searchWordsFunctionStockRecipes": "receta, ingredientes, escandallo, lista de materiales, lote, kit, plato, menú, componentes, raciones",
   "searchWordsFunctionStockReorder": "stock mínimo, agotado, reponer",
   "searchWordsFunctionSubscriptionInvoices": "recurrente, cada mes, mensual",
@@ -33736,6 +33832,10 @@
   "@standaloneFieldGoodsOff": {
     "description": "#4433 goods sold on an invoice: standaloneFieldGoodsOff"
   },
+  "standaloneFieldGoodsOut": "la mercancía que aún tiene el cliente, completa y sin cambios",
+  "@standaloneFieldGoodsOut": {
+    "description": "Goods of a cancelled invoice: standaloneFieldGoodsOut"
+  },
   "standaloneFieldItem": "un artículo con existencias y a la venta",
   "@standaloneFieldItem": {
     "description": "#4433 goods sold on an invoice: standaloneFieldItem"
@@ -35673,10 +35773,28 @@
   "stockReversalAgainYes": "Se envían de nuevo",
   "stockReversalAgainYesHint": "La cantidad vuelve a estar abierta en el pedido. No hace falta ninguna factura rectificativa.",
   "stockReversalBackTo": "Las mercancías vuelven a",
+  "stockReversalCondition": "Estado de la mercancía (opcional)",
+  "@stockReversalCondition": {
+    "description": "Goods of a cancelled invoice: stockReversalCondition"
+  },
   "stockReversalCorrectionOpen": "Corregir este movimiento",
   "stockReversalCorrectionTitle": "Corregir un movimiento",
   "stockReversalCustomerOpen": "Devolución del cliente",
   "stockReversalCustomerTitle": "Devolución del cliente",
+  "stockReversalDay": "Día de la devolución",
+  "@stockReversalDay": {
+    "description": "Goods of a cancelled invoice: stockReversalDay"
+  },
+  "stockReversalDayRange": "Elija un día entre el {first} y hoy: la mercancía salió el {first}.",
+  "@stockReversalDayRange": {
+    "description": "Goods of a cancelled invoice: stockReversalDayRange",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "description": "the day the goods left, arrives formatted"
+      }
+    }
+  },
   "stockReversalEntry": "{kind}: {quantity} {unit}",
   "stockReversalFully": "Este movimiento está totalmente revertido.",
   "stockReversalKindCorrection": "Corregido",

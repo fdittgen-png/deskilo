@@ -176,6 +176,7 @@
   "user.money.invoices.linked": "Send an invoice straight to a linked business",
   "user.money.invoices.standalone": "A customer invoice without a month",
   "user.money.invoices.goods": "Goods on an invoice",
+  "user.money.invoices.goods-cancelled": "Goods of a cancelled invoice",
   "user.money.invoices.credit-note": "Credit notes",
   "user.money.invoices.pay-back": "Pay back a credit note",
   "user.money.invoices.keep-credit": "Keep the amount as credit",
