@@ -42473,9 +42473,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get otherOrderChooseTitle => 'Che cosa si intende?';
 
   @override
-  String get otherOrderChooseVariant => 'Variante';
-
-  @override
   String get otherOrderChooseVariantMissing =>
       'Questo articolo ha più varianti. Ne scelga una.';
 

@@ -7,7 +7,7 @@ import '../domain/remote_link.dart';
 import '../domain/remote_order.dart';
 
 /// The invented address that stands for the server [real]: the same one every time, and another one for another server.
-String recordingServer(String real) => real.trim().isEmpty
+String _server(String real) => real.trim().isEmpty
     ? ''
     : 'https://${recordingReference(real).toLowerCase().replaceAll(' ', '-')}.example';
 
@@ -15,8 +15,8 @@ String recordingServer(String real) => real.trim().isEmpty
 String? _text(String? real) => real == null ? null : recordingReference(real);
 
 /// [business] under the invented name of [key], the supplier or the customer it is here.
-OtherBusiness recordingOtherBusiness(OtherBusiness business, String key) => OtherBusiness(
-  server: recordingServer(business.server),
+OtherBusiness _business(OtherBusiness business, String key) => OtherBusiness(
+  server: _server(business.server),
   name: business.name == null ? null : recordingName(key, business.name!),
   country: business.country,
   taxNumber: _text(business.taxNumber),
@@ -24,17 +24,17 @@ OtherBusiness recordingOtherBusiness(OtherBusiness business, String key) => Othe
 );
 
 /// [link] with an invented business in it, also in the new keys that wait.
-RemoteLink recordingRemoteLink(RemoteLink link) => RemoteLink(
+RemoteLink _link(RemoteLink link) => RemoteLink(
   id: link.id,
   side: link.side,
   partyId: link.partyId,
   state: link.state,
-  business: recordingOtherBusiness(link.business, link.partyId),
+  business: _business(link.business, link.partyId),
   seen: link.seen,
   renewal: switch (link.renewal) {
     final r? => RemoteRenewal(
       waitsForUs: r.waitsForUs,
-      business: recordingOtherBusiness(r.business, link.partyId),
+      business: _business(r.business, link.partyId),
       serverChanged: r.serverChanged,
       seen: r.seen,
     ),
@@ -51,16 +51,16 @@ RemoteLink recordingRemoteLink(RemoteLink link) => RemoteLink(
 RemoteLinks recordingRemoteLinks(RemoteLinks links) => RemoteLinks(
   available: links.available,
   mayAgree: links.mayAgree,
-  links: [for (final l in links.links) recordingRemoteLink(l)],
+  links: [for (final l in links.links) _link(l)],
   invitations: links.invitations,
 );
 
 /// The business behind an opened invitation, invented under its server, because it is no supplier or customer yet.
 OpenedInvitation recordingOpenedInvitation(OpenedInvitation opened) => OpenedInvitation(
   side: opened.side,
-  business: recordingOtherBusiness(opened.business, opened.business.server),
+  business: _business(opened.business, opened.business.server),
   renews: opened.renews,
-  oldServer: opened.oldServer == null ? null : recordingServer(opened.oldServer!),
+  oldServer: opened.oldServer == null ? null : _server(opened.oldServer!),
 );
 
 /// [order] without a word the other business wrote: its name, its reason, and the texts and codes of the lines and choices.

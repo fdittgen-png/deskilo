@@ -20,10 +20,10 @@ class SupabaseRemoteOrderRepository implements RemoteOrderRepository {
         params: {'p_workspace_id': workspaceId, 'p_document_id': ?documentId},
       );
       return [for (final row in rows) RemoteOrder.fromJson(row)];
-    } on PostgrestException catch (e) {
-      // a server from before the exchange of orders has none
-      if (isMissingFunction(e)) return const [];
-      rethrow;
+    } catch (e, st) {
+      // empty-ok: a server from before the exchange of orders has none; every other failure goes on to the reader
+      if (e is PostgrestException && isMissingFunction(e)) return const [];
+      Error.throwWithStackTrace(e, st);
     }
   }
 

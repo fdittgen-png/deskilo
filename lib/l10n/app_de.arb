@@ -21742,7 +21742,6 @@
   "otherOrderChooseItem": "Artikel suchen",
   "otherOrderChooseMissing": "Wählen Sie einen Artikel, oder verkaufen Sie es wie geschrieben.",
   "otherOrderChooseTitle": "Was ist gemeint?",
-  "otherOrderChooseVariant": "Variante",
   "otherOrderChooseVariantMissing": "Dieser Artikel hat mehrere Varianten. Wählen Sie eine.",
   "otherOrderChosenItem": "{line}: {item}",
   "otherOrderChosenTitle": "Was gewählt wurde",

@@ -255,10 +255,6 @@
   "@otherOrderChooseMissing": {
     "description": "nothing was chosen in the sheet"
   },
-  "otherOrderChooseVariant": "Variant",
-  "@otherOrderChooseVariant": {
-    "description": "field: the variant of the chosen item"
-  },
   "otherOrderChooseVariantMissing": "This item has several variants. Choose one.",
   "@otherOrderChooseVariantMissing": {
     "description": "the variant is missing"

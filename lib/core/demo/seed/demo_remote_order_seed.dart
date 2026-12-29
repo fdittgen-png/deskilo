@@ -6,22 +6,20 @@
 // other side would answer is not played.
 import 'package:flutter/foundation.dart';
 
-import '../../../features/money/domain/line_variant.dart';
-import '../../../features/money/domain/purchase_order.dart';
-import '../../../features/money/domain/remote_link.dart' show RemoteLinkState, RemoteSide;
-import '../../../features/money/domain/remote_order.dart';
-import '../../../features/money/domain/standalone_invoice.dart';
 import '../../codes/dk_code.dart';
 import '../../time/calendar_days.dart';
 import '../data/fake_customer_orders.dart';
 import '../data/fake_remote_orders.dart';
 import '../data/purchase_order_repository.dart';
 import '../data/purchases/demo_purchase_rules.dart' show demoRefused;
+import '../data/quotes/demo_quotes_domain.dart' show StandaloneLine;
 import '../demo_fixture.dart';
 import '../demo_space_ids.dart';
 import '../demo_space_orders.dart';
 import '../demo_spaces.dart';
+import '../routing/demo_routing_features.dart';
 import 'demo_remote_link_seed.dart';
+import 'purchasing/demo_purchasing_domain.dart';
 
 /// The description of the line of Atelier Lumi's order that has to be chosen for.
 @visibleForTesting
@@ -29,6 +27,12 @@ const demoOpenRemoteLine = 'Stoneware cup, grey';
 
 /// How long ago each order went, in days, the newest first.
 const _wentDaysAgo = (sending: 0, received: 1, asked: 1, check: 3, declined: 4, confirmed: 9);
+
+/// The numbers of the two purchase orders laid down here; the orders shared with Kessler Conseil have the numbers before them.
+const _newest = 9, _toLookAt = 10;
+
+/// How the reference of the purchase order [n] ends.
+String _numbered(int n) => '-${'$n'.padLeft(4, '0')}';
 
 final _ordersOf = Expando<FakeRemoteOrders>();
 
@@ -43,12 +47,21 @@ FakeRemoteOrders _seed(DemoFixture fixture) {
   final sales = demoCustomerOrders(fixture, DemoSpaceKey.home);
   final asked = _askedByLumi(sales, now);
   final roaster = purchases.suppliers().where((s) => s.id == demoConnectedSupplierId).firstOrNull;
-  if (roaster != null) purchases.orders.addAll([for (final n in const [7, 8]) _sent(purchases, n, roaster.name, now)]);
+  if (roaster != null) {
+    purchases.orders.addAll([for (final n in const [_newest, _toLookAt]) _sent(purchases, n, roaster.name, now)]);
+  }
 
   /// The seeded purchase order with the number [n], which went to the roaster [daysAgo], now in [state].
-  RemoteOrder? bought(int n, int daysAgo, RemoteOrderState state, {String because = '', RemoteOrderCheck? reason, RemoteLineChoice? choice}) {
+  RemoteOrder? bought(
+    int n,
+    int daysAgo,
+    RemoteOrderState state, {
+    String because = '',
+    RemoteOrderCheck? reason,
+    RemoteLineChoice? choice,
+  }) {
     final order = purchases.orders
-        .where((o) => o.supplierId == demoConnectedSupplierId && o.reference.endsWith('-000$n'))
+        .where((o) => o.supplierId == demoConnectedSupplierId && o.reference.endsWith(_numbered(n)))
         .firstOrNull;
     if (order == null) return null;
     final lines = _linesOf(order);
@@ -72,7 +85,7 @@ FakeRemoteOrders _seed(DemoFixture fixture) {
     now: () => now,
     seededFor: demoFirstSpaceId,
     orders: [
-      ?bought(7, _wentDaysAgo.sending, RemoteOrderState.sending),
+      ?bought(_newest, _wentDaysAgo.sending, RemoteOrderState.sending),
       ?bought(3, _wentDaysAgo.received, RemoteOrderState.received),
       RemoteOrder(
         id: 'demo-remote-order-lumi',
@@ -93,7 +106,7 @@ FakeRemoteOrders _seed(DemoFixture fixture) {
             ),
         ],
       ),
-      ?bought(8, _wentDaysAgo.check, RemoteOrderState.check, reason: RemoteOrderCheck.answerDoesNotFit),
+      ?bought(_toLookAt, _wentDaysAgo.check, RemoteOrderState.check, reason: RemoteOrderCheck.answerDoesNotFit),
       ?bought(4, _wentDaysAgo.declined, RemoteOrderState.declined, because: 'We roast this one again in spring.'),
       ?bought(
         5,
@@ -110,7 +123,8 @@ FakeRemoteOrders _seed(DemoFixture fixture) {
       return (partyId: order.supplierId, business: order.supplierName, lines: _linesOf(order));
     }
     ..onBack = ((id) async => purchases.cameBack(id))
-    ..onChosen = ((id, line, item, variant) async => sales.chooseItem(demoFirstSpaceId, id, line, itemId: item, variantId: variant))
+    ..onChosen = ((id, line, item, variant) async =>
+        sales.chooseItem(demoFirstSpaceId, id, line, itemId: item, variantId: variant))
     ..draftSame = ((id) async => _asAsked((await sales.orderById(demoFirstSpaceId, id)).draft?.lines, asked.lines))
     ..onConfirmed = (id) async {
       final draft = (await sales.orderById(demoFirstSpaceId, id)).draft!;
@@ -120,41 +134,65 @@ FakeRemoteOrders _seed(DemoFixture fixture) {
 }
 
 /// What the item [itemId] of [names] is called and the variants it has, as the server asks for them when a line is chosen for.
-Future<RemoteItemHere?> demoRemoteItem(String itemId, {required Map<String, String> names, required Future<List<LineVariant>> variants}) async {
+Future<RemoteItemHere?> demoRemoteItem(
+  String itemId, {
+  required Map<String, String> names,
+  required Future<Map<String, String>> variants,
+}) async {
   final name = names[itemId];
-  return name == null ? null : (name: name, variants: {for (final v in await variants) v.id: v.label});
+  return name == null ? null : (name: name, variants: await variants);
 }
 
 /// Refuses as the server when the supplier of [orderId] has no connection that works.
 Future<void> _connected(DemoFixture fixture, FakePurchaseOrderRepository purchases, String orderId) async {
   final links = await demoRemoteLinks(fixture, () => fixture.seededAt).of(demoFirstSpaceId);
   final state = links.linkOf(purchases.orders.byId(orderId)?.supplierId ?? '')?.state;
-  if (state != RemoteLinkState.active) throw demoRefused(DkCode.dkr18, 'the connection does not work', {'state': state?.name});
+  if (state != RemoteLinkState.active) {
+    throw demoRefused(DkCode.dkr18, 'the connection does not work', {'state': state?.name});
+  }
 }
 
 /// Whether [now] still asks for the articles, the quantities and the prices of [before]; what was chosen for a line is no change.
 bool _asAsked(List<StandaloneLine>? now, List<StandaloneLine> before) {
-  List<(String, String, String)> terms(List<StandaloneLine> lines) => [for (final l in lines) (l.description, l.quantity, l.unitPrice)];
+  List<(String, String, String)> terms(List<StandaloneLine> lines) =>
+      [for (final l in lines) (l.description, l.quantity, l.unitPrice)];
   return now != null && listEquals(terms(now), terms(before));
 }
 
 /// The order Atelier Lumi sent from its server: a draft here, with a line that says enough and one that does not.
-({String id, List<StandaloneLine> lines}) _askedByLumi(FakeCustomerOrderRepository sales, DateTime now) => sales.seedAsked(
+({String id, List<StandaloneLine> lines}) _askedByLumi(
+  FakeCustomerOrderRepository sales,
+  DateTime now,
+) => sales.seedAsked(
   demoFirstSpaceId,
   subjectId: demoConnectedCustomerId,
   orderedOn: addCalendarDays(DateTime(now.year, now.month, now.day), -_wentDaysAgo.asked),
   lines: const [
-    StandaloneLine(description: 'Linen apron', quantity: '4', unitCode: 'piece', unitLabel: 'pc', unEceCode: 'C62', unitPrice: '24'),
-    StandaloneLine(description: demoOpenRemoteLine, quantity: '6', unitCode: 'piece', unitLabel: 'pc', unEceCode: 'C62', unitPrice: '9.50'),
+    StandaloneLine(
+      description: 'Linen apron',
+      quantity: '4',
+      unitCode: 'piece',
+      unitLabel: 'pc',
+      unEceCode: 'C62',
+      unitPrice: '24',
+    ),
+    StandaloneLine(
+      description: demoOpenRemoteLine,
+      quantity: '6',
+      unitCode: 'piece',
+      unitLabel: 'pc',
+      unEceCode: 'C62',
+      unitPrice: '9.50',
+    ),
   ],
 );
 
 /// A purchase order that went to the roaster [supplierName] over the connection, with the number [n].
 PurchaseOrder _sent(FakePurchaseOrderRepository purchases, int n, String supplierName, DateTime now) {
-  final went = now.subtract(Duration(days: n == 7 ? _wentDaysAgo.sending : _wentDaysAgo.check));
+  final went = now.subtract(Duration(days: n == _newest ? _wentDaysAgo.sending : _wentDaysAgo.check));
   return PurchaseOrder(
     id: 'demo-order-${now.year}-$n',
-    reference: '${now.year}-000$n',
+    reference: '${now.year}${_numbered(n)}',
     supplierId: demoConnectedSupplierId,
     supplierName: supplierName,
     state: PurchaseOrderState.sent,
@@ -166,7 +204,7 @@ PurchaseOrder _sent(FakePurchaseOrderRepository purchases, int n, String supplie
     lines: [
       PurchaseOrderLine(
         lineNo: 1,
-        description: n == 7 ? 'Decaf, whole beans' : 'Espresso, ground',
+        description: n == _newest ? 'Decaf, whole beans' : 'Espresso, ground',
         quantity: 6,
         unit: 'kg',
         unitPriceCents: 1450,
@@ -182,5 +220,10 @@ List<RemoteOrderLine> _linesOf(PurchaseOrder order) => [
 ];
 
 /// [line] with what the supplier chose for it.
-RemoteOrderLine _chosen(RemoteOrderLine line, RemoteLineChoice choice) =>
-    RemoteOrderLine(id: line.id, description: line.description, articleCode: line.articleCode, doubts: const [RemoteLineDoubt.severalItems], choice: choice);
+RemoteOrderLine _chosen(RemoteOrderLine line, RemoteLineChoice choice) => RemoteOrderLine(
+  id: line.id,
+  description: line.description,
+  articleCode: line.articleCode,
+  doubts: const [RemoteLineDoubt.severalItems],
+  choice: choice,
+);

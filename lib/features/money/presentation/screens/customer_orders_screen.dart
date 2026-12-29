@@ -322,6 +322,19 @@ class _OrdersTable extends StatelessWidget {
       ),
     );
 
+  /// Whether the order's invoice was paid, read from the invoice; empty before there is one.
+  RecordColumn<CustomerOrder> _paymentColumn(AppLocalizations l10n) => RecordColumn(
+    id: 'payment',
+    label: l10n.invoicePageMorePayment,
+    staysBeside: false,
+    flex: 3,
+    sortKey: (o) => o.payment.state.index,
+    cell: (context, o) => Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: orderPaymentChip(context, o) ?? const SizedBox.shrink(),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -381,18 +394,7 @@ class _OrdersTable extends StatelessWidget {
         ),
         if (remote.isNotEmpty) remoteOrderColumn(l10n, (o) => remoteOrderOf(remote, o.id)),
         if (deliveriesOn) _deliveryColumn(l10n),
-        // whether the order's invoice was paid, read from the invoice; empty before there is one
-        RecordColumn(
-          id: 'payment',
-          label: l10n.invoicePageMorePayment,
-          staysBeside: false,
-          flex: 3,
-          sortKey: (o) => o.payment.state.index,
-          cell: (context, o) => Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: orderPaymentChip(context, o) ?? const SizedBox.shrink(),
-          ),
-        ),
+        _paymentColumn(l10n),
         RecordColumn(
           id: 'wanted-by',
           label: l10n.orderFieldRequestedOn,

@@ -2,9 +2,15 @@
 //
 // What a person does with an order between this business and one on another server. Each command answers done, refused with
 // the server's code, or not reached; after the last the same request id goes again, because the server may have done it.
+import '../../../core/codes/dk_code.dart';
 import '../../../core/data/app_failure_from.dart';
+import '../../../core/data/server_error.dart';
 import '../../../core/failure/app_failure.dart';
 import '../domain/remote_order.dart';
+
+/// Whether the server refused because an e-mail with the same order has no outcome yet.
+bool orderEmailUnderWay(Object refusal) =>
+    serverErrorCode(refusal) == DkCode.dkr19 && (serverErrorDetails(refusal) ?? '').contains('"email"');
 
 /// The tables an answer to an order of the buyer changes, for what is read again.
 const remotePurchaseTables = ['remote_orders', 'purchase_orders'];

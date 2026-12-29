@@ -2,9 +2,9 @@
 //
 // The orders with businesses on other servers, from memory, for the Demo and the tests. It answers and refuses as the server's
 // functions do; the documents themselves belong to other repositories, which hear of each step through the hooks.
-import '../../../features/money/domain/remote_link.dart' show RemoteSide;
-import '../../../features/money/domain/remote_order.dart';
 import '../../codes/dk_code.dart';
+import '../demo_table.dart';
+import '../routing/demo_routing_features.dart';
 import 'purchases/demo_purchase_rules.dart' show demoRefused;
 
 /// What a line can become: an item by its name, and whether it has variants of which one must be named.
@@ -12,12 +12,13 @@ typedef RemoteItemHere = ({String name, Map<String, String> variants});
 
 /// [RemoteOrderRepository] in memory.
 class FakeRemoteOrders implements RemoteOrderRepository {
-  FakeRemoteOrders({required this.now, List<RemoteOrder> orders = const [], this.seededFor}) : orders = [...orders];
+  FakeRemoteOrders({required this.now, List<RemoteOrder> orders = const [], this.seededFor})
+    : orders = DemoTable((o) => o.id, orders);
 
   final DateTime Function() now;
 
   /// Newest first, as the server lists them.
-  final List<RemoteOrder> orders;
+  final DemoTable<RemoteOrder> orders;
 
   /// The business the orders belong to; without it every business reads them.
   final String? seededFor;
@@ -62,31 +63,34 @@ class FakeRemoteOrders implements RemoteOrderRepository {
   void _check() {
     final refusal = refuseNext;
     refuseNext = null;
-    // ignore: only_throw_errors
-    if (refusal != null) throw refusal;
+    if (refusal != null) Error.throwWithStackTrace(refusal, StackTrace.current);
   }
 
   /// Loses the answer once when [loseNext] says so.
   void _answered() {
     final lost = loseNext;
     loseNext = null;
-    // ignore: only_throw_errors
-    if (lost != null) throw lost;
+    if (lost != null) Error.throwWithStackTrace(lost, StackTrace.current);
   }
 
   /// The round of [documentId] that counts; refuses when there is none.
   RemoteOrder _mine(String documentId) =>
-      remoteOrderOf(orders, documentId) ?? (throw demoRefused(DkCode.dku04, 'unknown order with a business on another server'));
+      remoteOrderOf(orders, documentId) ?? _unknown();
+
+  /// Refuses an order this server does not know.
+  Never _unknown() => throw demoRefused(DkCode.dku04, 'unknown order with a business on another server');
 
   /// As [_mine], and refuses an order that was answered.
   RemoteOrder _toAnswer(String salesOrderId) {
     final o = _mine(salesOrderId);
-    if (o.state != RemoteOrderState.open) throw demoRefused(DkCode.dkr22, 'answered or taken back', {'state': o.state.name});
+    if (o.state != RemoteOrderState.open) {
+      throw demoRefused(DkCode.dkr22, 'answered or taken back', {'state': o.state.name});
+    }
     return o;
   }
 
   /// Puts [o] in the place of the order it was.
-  void _put(RemoteOrder o) => orders[orders.indexWhere((x) => x.id == o.id)] = o;
+  void _put(RemoteOrder o) => orders.upsert(o);
 
   /// [o] in another state, with what else changed.
   RemoteOrder _with(
@@ -162,7 +166,10 @@ class FakeRemoteOrders implements RemoteOrderRepository {
     final o = _toAnswer(salesOrderId);
     Never refuse(String problem) => throw demoRefused(DkCode.dkr23, 'this cannot be chosen', {'problem': problem});
     if (!o.lines.any((l) => l.id == lineId && l.doubts.isNotEmpty)) refuse('line');
-    final item = itemId == null ? null : await (itemHere?.call(itemId) ?? Future.value((name: itemId, variants: const <String, String>{})));
+    final item = switch (itemId) {
+      null => null,
+      final id => await (itemHere?.call(id) ?? Future.value((name: id, variants: const <String, String>{}))),
+    };
     if (itemId != null && item == null) refuse('item');
     if (item != null && variantId == null && item.variants.isNotEmpty) refuse('variant_missing');
     if (variantId != null && !(item?.variants.containsKey(variantId) ?? false)) refuse('variant');
@@ -210,7 +217,9 @@ class FakeRemoteOrders implements RemoteOrderRepository {
     if (!_done.contains(requestId)) {
       final o = _toAnswer(salesOrderId);
       final said = reason.trim();
-      if (said.isEmpty || said.length > remoteDeclineMax) throw demoRefused(DkCode.dku07, 'an order is declined with a reason');
+      if (said.isEmpty || said.length > remoteDeclineMax) {
+        throw demoRefused(DkCode.dku07, 'an order is declined with a reason');
+      }
       await onDeclined?.call(salesOrderId);
       _done.add(requestId);
       _put(_with(o, RemoteOrderState.declined, declinedBecause: said, gone: true));
@@ -221,8 +230,8 @@ class FakeRemoteOrders implements RemoteOrderRepository {
   @override
   Future<void> seen(String id) async {
     _check();
-    final o = orders.where((x) => x.id == id).firstOrNull;
-    if (o == null) throw demoRefused(DkCode.dku04, 'unknown order with a business on another server');
+    final o = orders.byId(id);
+    if (o == null) _unknown();
     if (o.state == RemoteOrderState.check) _put(_with(o, o.state, seen: true));
     _answered();
   }

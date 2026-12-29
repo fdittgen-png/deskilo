@@ -31,6 +31,9 @@ import 'remote_line_sheet.dart';
 import 'remote_link_words.dart';
 import 'remote_order_words.dart';
 
+/// The field with the reason for declining.
+const _reason = 'reason';
+
 /// What stands between a sales order and the server of its buyer. Nothing on an order that came another way.
 class RemoteSalePart extends ConsumerStatefulWidget {
   const RemoteSalePart({super.key, required this.workspaceId, required this.orderId, this.draft});
@@ -103,13 +106,13 @@ class _RemoteSalePartState extends ConsumerState<RemoteSalePart> {
         submitLabel: l10n.otherOrderDecline,
         submitKey: const ValueKey('remote-order-decline-confirm'),
         onDispose: reason.dispose,
-        validate: () => reason.values['reason']!.trim().isEmpty ? {'reason': l10n.otherOrderDeclineMissing} : const {},
+        validate: () => reason.values[_reason]!.trim().isEmpty ? {_reason: l10n.otherOrderDeclineMissing} : const {},
         onSubmit: () async {
           // filming may have begun with the form open
           if (ref.read(recordingPrivacyProvider)) return l10n.recordingPrivacyWriteRefused;
           final outcome = await ref
               .read(remoteOrderCommandProvider)
-              .decline(widget.orderId, reason.values['reason']!, _declining ??= newRequestId());
+              .decline(widget.orderId, reason.values[_reason]!, _declining ??= newRequestId());
           if (outcome is! CommandUnreached<void>) _declining = null;
           return remoteOrderProblem(l10n, outcome);
         },
@@ -118,8 +121,8 @@ class _RemoteSalePartState extends ConsumerState<RemoteSalePart> {
           const FormGap.small(),
           AppTextField(
             key: const ValueKey('remote-order-decline-reason'),
-            controller: reason['reason'],
-            fieldKey: 'reason',
+            controller: reason[_reason],
+            fieldKey: _reason,
             label: l10n.otherOrderDeclineReason,
             maxLength: remoteDeclineMax,
             maxLines: 3,

@@ -64664,12 +64664,6 @@ abstract class AppLocalizations {
   /// **'What is meant?'**
   String get otherOrderChooseTitle;
 
-  /// field: the variant of the chosen item
-  ///
-  /// In en, this message translates to:
-  /// **'Variant'**
-  String get otherOrderChooseVariant;
-
   /// the variant is missing
   ///
   /// In en, this message translates to:

@@ -100,18 +100,17 @@ class _OpenInvitationTaskState extends ConsumerState<_OpenInvitationTask> {
     super.dispose();
   }
 
+  /// Says whether a step runs, and why the last one did not happen.
+  void _show({required bool busy, String? problem}) => setState(() {
+    _busy = busy;
+    _problem = problem;
+  });
+
   /// Runs [step] with the page busy.
   Future<void> _step(Future<String?> Function() step) async {
-    setState(() {
-      _busy = true;
-      _problem = null;
-    });
+    _show(busy: true);
     final problem = await step();
-    if (!mounted) return;
-    setState(() {
-      _busy = false;
-      _problem = problem;
-    });
+    if (mounted) _show(busy: false, problem: problem);
   }
 
   /// Asks the other server who is behind the invitation.

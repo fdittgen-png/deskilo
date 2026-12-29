@@ -13,7 +13,6 @@ import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_remote_link_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_remote_order_seed.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
-import 'package:deskilo/features/money/domain/line_variant.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/remote_link.dart';
 import 'package:deskilo/features/money/domain/remote_order.dart';
@@ -30,7 +29,7 @@ void main() {
     fixture = DemoFixture.build();
     remote = demoRemoteOrders(fixture)
       ..itemHere = (id) => demoRemoteItem(id, names: const {'cup': 'Cup', 'tray': 'Tray'}, variants: Future.value(
-          id == 'cup' ? const [LineVariant(id: 'grey', label: 'grey')] : const <LineVariant>[]));
+          id == 'cup' ? const {'grey': 'grey'} : const <String, String>{}));
     purchases = fixture.stores.at(DemoSpaceKey.home).orders;
     sales = demoCustomerOrders(fixture, DemoSpaceKey.home);
   });

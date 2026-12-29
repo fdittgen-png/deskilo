@@ -28,6 +28,9 @@ const demoInvitedCustomerId = 'demo-customer-nordlicht';
 /// The other server, as the Demo's Diagnostics names it.
 const _server = 'https://werkhof.example';
 
+/// The country of the businesses there.
+const _country = 'FR';
+
 /// For how long the coffee roaster is connected, and for how long the open invitation can still be used.
 const _connectedDays = 12, _invitationDaysLeft = 2;
 
@@ -47,7 +50,7 @@ FakeRemoteLinks demoRemoteLinks(DemoFixture fixture, DateTime Function() now) =>
       business: const OtherBusiness(
         server: _server,
         name: 'Torréfaction du Port',
-        country: 'FR',
+        country: _country,
         taxNumber: 'FR40303265045',
       ),
       agreedAt: now().subtract(const Duration(days: _connectedDays)),
@@ -57,7 +60,12 @@ FakeRemoteLinks demoRemoteLinks(DemoFixture fixture, DateTime Function() now) =>
       side: RemoteSide.seller,
       partyId: demoConnectedCustomerId,
       state: RemoteLinkState.active,
-      business: const OtherBusiness(server: _server, name: 'Atelier Lumi', country: 'FR', taxNumber: 'FR12345678901'),
+      business: const OtherBusiness(
+        server: _server,
+        name: 'Atelier Lumi',
+        country: _country,
+        taxNumber: 'FR12345678901',
+      ),
       agreedAt: now().subtract(const Duration(days: _connectedDays)),
     ),
     const RemoteLink(
@@ -65,7 +73,7 @@ FakeRemoteLinks demoRemoteLinks(DemoFixture fixture, DateTime Function() now) =>
       side: RemoteSide.buyer,
       partyId: demoWaitingSupplierId,
       state: RemoteLinkState.waitingUs,
-      business: OtherBusiness(server: _server, name: 'Propre & Net', country: 'FR'),
+      business: OtherBusiness(server: _server, name: 'Propre & Net', country: _country),
       seen: 'demo-cleaning-1',
     ),
   ],

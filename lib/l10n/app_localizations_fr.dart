@@ -42583,9 +42583,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get otherOrderChooseTitle => 'Qu\'est-ce qui est demandé ?';
 
   @override
-  String get otherOrderChooseVariant => 'Variante';
-
-  @override
   String get otherOrderChooseVariantMissing =>
       'Cet article a plusieurs variantes. Choisissez-en une.';
 
@@ -42667,7 +42664,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           '$count lignes attendent votre choix avant que vous puissiez confirmer.',
-      one: 'Une ligne attend votre choix avant que vous puissiez confirmer.',
+      one: '$count ligne attend votre choix avant que vous puissiez confirmer.',
     );
     return '$_temp0';
   }

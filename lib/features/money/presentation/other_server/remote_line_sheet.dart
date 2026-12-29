@@ -10,6 +10,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/state/settled_value.dart';
+import '../../../../core/text/collation.dart' show foldForSearch;
 import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -35,23 +36,23 @@ Future<void> showRemoteLineSheet(
 }) => showTask<bool>(
   context,
   size: TaskSize.standard,
-  builder: (_) => RemoteLineSheet(workspaceId: workspaceId, salesOrderId: salesOrderId, lineId: lineId),
+  builder: (_) => _RemoteLineSheet(workspaceId: workspaceId, salesOrderId: salesOrderId, lineId: lineId),
 );
 
 /// The sheet while it is open.
-class RemoteLineSheet extends ConsumerStatefulWidget {
-  const RemoteLineSheet({super.key, required this.workspaceId, required this.salesOrderId, required this.lineId});
+class _RemoteLineSheet extends ConsumerStatefulWidget {
+  const _RemoteLineSheet({required this.workspaceId, required this.salesOrderId, required this.lineId});
 
   final String workspaceId;
   final String salesOrderId;
   final String lineId;
 
   @override
-  ConsumerState<RemoteLineSheet> createState() => _RemoteLineSheetState();
+  ConsumerState<_RemoteLineSheet> createState() => _LineSheetState();
 }
 
 /// Holds what was searched and chosen.
-class _RemoteLineSheetState extends ConsumerState<RemoteLineSheet> {
+class _LineSheetState extends ConsumerState<_RemoteLineSheet> {
   final _search = TextEditingController();
   late final SavedTables _saves = SavedTables(ref, remoteSaleTables);
   bool _asWritten = false;
@@ -109,7 +110,7 @@ class _RemoteLineSheetState extends ConsumerState<RemoteLineSheet> {
         ? null
         : ref.watch(itemVariantsProvider((workspaceId: widget.workspaceId, itemId: item.id)));
     // empty-ok: a read that failed is shown under the item, and the server asks for the variant itself
-    final choices = variants?.settled ?? const <LineVariant>[];
+    final choices = variants?.settled ?? const <LineVariant>[]; // empty-ok: a failed read has its banner with Try again
     _hasVariants = choices.isNotEmpty;
     return AppFormSheet(
       title: l10n.otherOrderChooseTitle,
@@ -125,7 +126,7 @@ class _RemoteLineSheetState extends ConsumerState<RemoteLineSheet> {
           for (final doubt in line.doubts) Text(remoteLineDoubtText(l10n, doubt)),
         ],
         const FormGap.small(),
-        _option('remote-line-as-written', l10n.otherOrderAsWritten, chosen: _asWritten, onTap: () => _choose(refresh)),
+        _option('remote-line-as-written', l10n.otherOrderAsWritten, chosen: _asWritten, choose: () => _choose(refresh)),
         const FormGap.small(),
         AppTextField(
           key: const ValueKey('remote-line-search'),
@@ -146,7 +147,7 @@ class _RemoteLineSheetState extends ConsumerState<RemoteLineSheet> {
           const FormGap(),
           AppDropdownField<String>(
             key: const ValueKey('remote-line-variant'),
-            label: l10n.otherOrderChooseVariant,
+            label: l10n.stockMappingVariant,
             value: _variant,
             items: [for (final v in choices) (v.id, v.label)],
             onChanged: (id) {
@@ -172,24 +173,24 @@ class _RemoteLineSheetState extends ConsumerState<RemoteLineSheet> {
         ),
       ];
     }
-    final words = _search.text.trim().toLowerCase();
+    final words = foldForSearch(_search.text.trim());
     final found = [
       for (final s in read.value ?? const <ServiceItem>[]) // empty-ok: while it reads there is nothing to choose yet
-        if (s.id != _item?.id && s.name.toLowerCase().contains(words)) s,
+        if (s.id != _item?.id && foldForSearch(s.name).contains(words)) s,
     ].take(_shownItems);
     return [
       for (final s in [?_item, ...found])
-        _option('remote-line-item-${s.id}', s.name, chosen: s.id == _item?.id, onTap: () => _choose(refresh, item: s)),
+        _option('remote-line-item-${s.id}', s.name, chosen: s.id == _item?.id, choose: () => _choose(refresh, item: s)),
     ];
   }
 
   /// One thing to choose, marked when it is chosen.
-  Widget _option(String key, String label, {required bool chosen, required VoidCallback onTap}) => ListTile(
+  Widget _option(String key, String label, {required bool chosen, required VoidCallback choose}) => ListTile(
     key: ValueKey(key),
     contentPadding: EdgeInsets.zero,
     selected: chosen,
     leading: Icon(chosen ? Icons.radio_button_checked : Icons.radio_button_unchecked),
     title: Text(label),
-    onTap: onTap,
+    onTap: choose,
   );
 }

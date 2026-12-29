@@ -49,7 +49,6 @@
   "otherOrderChooseItem": "Cerca un articolo",
   "otherOrderAsWritten": "Vendi come scritto",
   "otherOrderChooseMissing": "Scelga un articolo, oppure venda come scritto.",
-  "otherOrderChooseVariant": "Variante",
   "otherOrderChooseVariantMissing": "Questo articolo ha più varianti. Ne scelga una.",
   "attentionOtherServerOrder": "Rispondere all'ordine di {business}",
   "attentionOtherServerOrderCheck": "Controllare l'ordine con {business}",

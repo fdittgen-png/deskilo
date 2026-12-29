@@ -2,6 +2,7 @@
 //
 // What is shown while the app is filmed is invented, so nothing is decided or stored from it: no agreement, no order confirmed,
 // declined or cleared up, no new supplier. When the filming begins or ends, an open sheet reads the other business again.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/fake_remote_links.dart';
 import 'package:deskilo/core/demo/data/fake_remote_orders.dart';
 import 'package:deskilo/core/demo/data/supplier_repository.dart';
@@ -42,7 +43,7 @@ class _Breaking extends FakeRemoteLinks {
   bool broken = false;
 
   @override
-  Future<RemoteLinks> of(String workspaceId) async => broken ? throw FakeRemoteLinks.refusal('DKN01') : await super.of(workspaceId);
+  Future<RemoteLinks> of(String workspaceId) async => broken ? throw FakeRemoteLinks.refusal(DkCode.dkn01) : await super.of(workspaceId);
 }
 
 /// Shows [page]; the answer switches the filming on or off.

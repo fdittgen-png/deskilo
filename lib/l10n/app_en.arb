@@ -56318,10 +56318,6 @@
   "@otherOrderChooseTitle": {
     "description": "title of the sheet for a marked line"
   },
-  "otherOrderChooseVariant": "Variant",
-  "@otherOrderChooseVariant": {
-    "description": "field: the variant of the chosen item"
-  },
   "otherOrderChooseVariantMissing": "This item has several variants. Choose one.",
   "@otherOrderChooseVariantMissing": {
     "description": "the variant is missing"

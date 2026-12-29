@@ -8137,7 +8137,6 @@ Map<String, _Getter> _part11() => {
   'orderPaymentsLeftOutTitle': (l) => l.orderPaymentsLeftOutTitle,
   'orderRestRefusedClosed': (l) => l.orderRestRefusedClosed,
   'orderSupplyOpenItem': (l) => l.orderSupplyOpenItem,
-  'otherOrderChooseVariant': (l) => l.otherOrderChooseVariant,
   'otherOrderOpen': (l) => l.otherOrderOpen,
   'otherServerInvite': (l) => l.otherServerInvite,
   'otherServerNotDone': (l) => l.otherServerNotDone,

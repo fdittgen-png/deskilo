@@ -42120,9 +42120,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get otherOrderChooseTitle => 'What is meant?';
 
   @override
-  String get otherOrderChooseVariant => 'Variant';
-
-  @override
   String get otherOrderChooseVariantMissing =>
       'This item has several variants. Choose one.';
 

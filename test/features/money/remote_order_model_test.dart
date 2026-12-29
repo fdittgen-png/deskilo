@@ -2,11 +2,19 @@
 //
 // An order with a business on another server, as the server says it: both sides, every reason to look at it, and what counts
 // for a document that was sent more than once.
+import 'dart:convert';
+
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/money/application/remote_order_commands.dart';
+import 'package:deskilo/features/money/data/supabase_remote_order_repository.dart';
 import 'package:deskilo/features/money/domain/remote_link.dart' show RemoteSide;
 import 'package:deskilo/features/money/domain/remote_order.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// What the server answers for an order in [state] with [more].
 Map<String, Object?> _json(String state, {String side = 'buyer', Map<String, Object?> more = const {}}) => {
@@ -66,7 +74,7 @@ void main() {
         expect(RemoteOrder.fromJson(_json('check', more: {'reason': word})).reason, reason, reason: word);
       }
     }
-    expect(RemoteOrder.fromJson(_json('check', more: {'reason': 'later'})).reason, RemoteOrderCheck.notUnderstood);
+    expect(RemoteOrder.fromJson(_json('check', more: {'reason': 'later'})).reason, RemoteOrderCheck.unknown);
     expect(RemoteOrder.fromJson(_json('of_tomorrow')).state, RemoteOrderState.unknown);
   });
 
@@ -78,11 +86,32 @@ void main() {
     expect(remoteOrderOf([last], 'other'), isNull);
   });
 
+  test('a server from before the exchange of orders has none; what a server refuses is not read as none', () async {
+    expect((await _read([_json('received')])).single.state, RemoteOrderState.received);
+    expect(await _read({'code': PgCode.pgrstFunctionNotFound, 'message': 'no function'}, status: 404), isEmpty);
+    await expectLater(
+      _read({'code': DkCode.dkn01, 'message': 'not allowed'}, status: 400),
+      throwsA(isA<PostgrestException>().having((e) => e.code, 'code', DkCode.dkn01)),
+    );
+  });
+
   test('a lost answer is not reached, not refused: the same request can go again', () async {
     final outcome = await RemoteOrderCommands(_Lost()).send('po', 'request');
     expect(outcome, isA<CommandUnreached<void>>());
   });
 }
+
+/// The orders as read from a server that answers [body] at [status].
+Future<List<RemoteOrder>> _read(Object body, {int status = 200}) => SupabaseRemoteOrderRepository(
+  SupabaseClient(
+    'http://localhost',
+    'anon',
+    httpClient: MockClient(
+      (request) async =>
+          http.Response(jsonEncode(body), status, headers: {'content-type': 'application/json'}, request: request),
+    ),
+  ),
+).of('ws');
 
 /// A server whose answer to a sent order is lost.
 class _Lost implements RemoteOrderRepository {

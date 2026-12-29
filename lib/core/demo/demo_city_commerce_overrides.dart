@@ -18,7 +18,6 @@ import '../../features/money/providers/einvoice_inbox_providers.dart';
 import '../../features/money/providers/item_variants_provider.dart';
 import '../../features/money/providers/line_price_provider.dart';
 import '../../features/money/providers/premises_lease_providers.dart';
-import '../../features/money/providers/remote_order_providers.dart';
 import '../../features/money/providers/rental_charge_providers.dart';
 import '../../features/money/providers/room_rental_providers.dart';
 import '../../features/money/providers/sales_contribution_providers.dart';
@@ -49,6 +48,7 @@ import 'data/fake_business_payables.dart';
 import 'data/fake_business_receivables.dart';
 import 'data/fake_customer_orders.dart';
 import 'data/fake_customer_quotes.dart';
+import 'data/fake_remote_orders.dart' show RemoteItemHere;
 import 'data/item_kpi_repository.dart';
 import 'data/kpi_repositories.dart';
 import 'data/money/demo_goods_delivery.dart' show demoDeliveriesSeeded, demoGoodsLeaveWithInvoice;
@@ -83,7 +83,8 @@ import 'routing/demo_routing_features.dart'
         partyLinkRepositoryProvider,
         personalBillingAccessRepositoryProvider,
         providerFeeRepositoryProvider,
-        remoteLinkRepositoryProvider;
+        remoteLinkRepositoryProvider,
+        remoteOrderRepositoryProvider;
 import 'routing/demo_space_stock_kit.dart' show DemoStocks;
 import 'routing/demo_space_stock_ports.dart' show demoContributionOf, demoStockSeeded, demoSupplyOf;
 import 'seed/demo_business_link_seed.dart';
@@ -105,6 +106,15 @@ DemoCapacityKpiRepository demoCapacityKpi(Ref ref, DemoFixture fixture) {
     closureDays: fixture.workspaces.closureDays,
   );
 }
+
+/// The item [id] of the home space as the supplier's side of an order between two servers asks for it: its name and its variants.
+Future<RemoteItemHere?> _itemHere(Ref ref, DemoFixture fixture, String id) => demoRemoteItem(
+  id,
+  names: {for (final s in fixture.space(DemoSpaceKey.home).money.services) s.id: s.name},
+  variants: ref
+      .read(itemVariantsProvider((workspaceId: demoFirstSpaceId, itemId: id)).future)
+      .then((variants) => {for (final v in variants) v.id: v.label}),
+);
 
 /// What [read] answers in the scope [ref] belongs to; null once that scope is gone. The customers of a space live as long as
 /// the Demo, so after a change of person or of business they may still be asked through a scope that was closed.
@@ -221,11 +231,7 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     remoteLinkRepositoryProvider.overrideWith((ref) => demoRemoteLinks(fixture, () => ref.read(clockProvider).now())),
     // the orders with them, whose steps change the space's own purchase orders and sales orders
     remoteOrderRepositoryProvider.overrideWith((ref) => demoRemoteOrders(fixture)
-      ..itemHere = (id) => demoRemoteItem(
-        id,
-        names: {for (final s in fixture.space(DemoSpaceKey.home).money.services) s.id: s.name},
-        variants: ref.read(itemVariantsProvider((workspaceId: demoFirstSpaceId, itemId: id)).future),
-      )),
+      ..itemHere = (id) => _itemHere(ref, fixture, id)),
     // #4690 -- the teachers' and suppliers' links, the same way: one set.
     partyLinkRepositoryProvider.overrideWith((ref) {
       demoBusinessLinks(fixture);

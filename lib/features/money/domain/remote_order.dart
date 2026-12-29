@@ -39,7 +39,7 @@ enum RemoteOrderCheck {
   liveWithTest({'environment_differs'}),
 
   /// The other server could not read the message, or this app does not know the reason.
-  notUnderstood({'malformed', 'unknown_method', 'other_business', 'bad_digest', 'unknown_kind', 'wrong_side'});
+  unknown({'malformed', 'unknown_method', 'other_business', 'bad_digest', 'unknown_kind', 'wrong_side'});
 
   const RemoteOrderCheck(this.wires);
 
@@ -48,7 +48,7 @@ enum RemoteOrderCheck {
 
   /// The reason the server calls [word].
   static RemoteOrderCheck of(String? word) =>
-      values.firstWhere((r) => r.wires.contains(word), orElse: () => notUnderstood);
+      values.firstWhere((r) => r.wires.contains(word), orElse: () => unknown);
 }
 
 /// Why it cannot be told which item a line means.

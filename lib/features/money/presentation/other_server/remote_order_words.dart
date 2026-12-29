@@ -5,8 +5,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/codes/dk_code.dart';
-import '../../../../core/data/server_error.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -18,6 +16,7 @@ import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../core/ui/labeled_rows.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/receivables.dart' show InvoiceStatusKind;
+import '../../application/remote_order_commands.dart' show orderEmailUnderWay;
 import '../../providers/remote_order_providers.dart';
 import '../invoicing/invoicing_words.dart' show statusToneOf;
 import '../screens/money_view_data.dart';
@@ -29,7 +28,7 @@ bool mayReadRemoteOrders(WidgetRef ref, String right) =>
     otherServersOn(ref) && MoneyViewData.purchasePermissionNames(ref).contains(right);
 
 /// Where [state] is, in two or three words.
-String remoteOrderStateText(AppLocalizations l10n, RemoteOrderState state) => switch (state) {
+String _stateText(AppLocalizations l10n, RemoteOrderState state) => switch (state) {
   RemoteOrderState.sending => l10n.otherOrderSending,
   RemoteOrderState.received => l10n.otherOrderReceived,
   RemoteOrderState.confirmed => l10n.otherOrderConfirmed,
@@ -41,7 +40,7 @@ String remoteOrderStateText(AppLocalizations l10n, RemoteOrderState state) => sw
 };
 
 /// Why somebody has to look at the order, and what they do next.
-String remoteOrderCheckText(AppLocalizations l10n, RemoteOrderCheck reason) => switch (reason) {
+String _checkText(AppLocalizations l10n, RemoteOrderCheck reason) => switch (reason) {
   RemoteOrderCheck.termsDiffer => l10n.otherOrderCheckTerms,
   RemoteOrderCheck.answerDoesNotFit => l10n.otherOrderCheckAnswer,
   RemoteOrderCheck.linkEnded => l10n.otherOrderCheckEnded,
@@ -51,7 +50,7 @@ String remoteOrderCheckText(AppLocalizations l10n, RemoteOrderCheck reason) => s
   RemoteOrderCheck.tooManyLines => l10n.otherOrderCheckLines,
   RemoteOrderCheck.orderRefused => l10n.otherOrderCheckRefused,
   RemoteOrderCheck.liveWithTest => l10n.otherOrderCheckTest,
-  RemoteOrderCheck.notUnderstood => l10n.otherOrderCheckMessage,
+  RemoteOrderCheck.unknown => l10n.otherOrderCheckMessage,
 };
 
 /// Why a line cannot be told exactly.
@@ -65,9 +64,7 @@ String remoteLineDoubtText(AppLocalizations l10n, RemoteLineDoubt doubt) => swit
 
 /// Why [outcome] did not happen; null when it did. An e-mail of the same order without an outcome has its own way out.
 String? remoteOrderProblem(AppLocalizations l10n, CommandOutcome<void> outcome) => switch (outcome) {
-  CommandRefused(:final refusal)
-      when serverErrorCode(refusal) == DkCode.dkr19 && (serverErrorDetails(refusal) ?? '').contains('"email"') =>
-    l10n.otherOrderEmailUnderWay,
+  CommandRefused(:final refusal) when orderEmailUnderWay(refusal) => l10n.otherOrderEmailUnderWay,
   _ => remoteLinkProblem(l10n, outcome),
 };
 
@@ -104,7 +101,7 @@ class RemoteOrderChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) => StatusChip(
     key: ValueKey('remote-order-chip-${order.documentId}'),
-    label: remoteOrderStateText(context.l10n, order.state),
+    label: _stateText(context.l10n, order.state),
     tone: _toneOf(order.state),
   );
 }
@@ -136,7 +133,7 @@ class RemoteOrderStanding extends StatelessWidget {
     final l10n = context.l10n;
     final state = order.state == RemoteOrderState.declined && order.declinedBecause.isNotEmpty
         ? l10n.otherOrderDeclinedBecause(order.declinedBecause)
-        : remoteOrderStateText(l10n, order.state);
+        : _stateText(l10n, order.state);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -149,7 +146,7 @@ class RemoteOrderStanding extends StatelessWidget {
           ),
         ),
         if (order.reason case final reason?)
-          Text(remoteOrderCheckText(l10n, reason), key: const ValueKey('remote-order-check')),
+          Text(_checkText(l10n, reason), key: const ValueKey('remote-order-check')),
       ],
     );
   }

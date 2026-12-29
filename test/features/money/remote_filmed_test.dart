@@ -9,7 +9,6 @@ import 'package:deskilo/core/demo/data/supplier_repository.dart';
 import 'package:deskilo/core/privacy/recording_providers.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/presentation/other_server/connect_business.dart';
-import 'package:deskilo/features/money/presentation/other_server/remote_line_sheet.dart';
 import 'package:deskilo/features/money/presentation/other_server/remote_link_section.dart';
 import 'package:deskilo/features/money/presentation/other_server/remote_purchase_part.dart';
 import 'package:deskilo/features/money/presentation/other_server/remote_sale_part.dart';
@@ -147,7 +146,7 @@ void main() {
       expect(find.byKey(const ValueKey('remote-order-from')), findsOneWidget);
       _reads(tester, filmed: filmed);
       await _tap(tester, 'remote-line-choose-1');
-      expect(find.byType(RemoteLineSheet), findsOneWidget);
+      expect(find.byKey(const ValueKey('remote-line-search')), findsOneWidget);
       _reads(tester, filmed: filmed);
     });
   }
