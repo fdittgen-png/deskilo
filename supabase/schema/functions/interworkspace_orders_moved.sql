@@ -11,6 +11,5 @@ AS $function$
     join public.goods_deliveries d on d.workspace_id = gl.workspace_id and d.id = gl.delivery_id
    cross join lateral public.interworkspace_orders_of(d.workspace_id, d.source_kind, d.source_id) x
    where gm.workspace_id = p_workspace_id
-     and gm.movement_id in (select unnest(p_movements) union
-       select r.source_movement_id from public.stock_reversals r where r.workspace_id = p_workspace_id and r.movement_id = any (p_movements));
+     and gm.movement_id in (select public.goods_first_left(p_workspace_id, m) from unnest(p_movements) m);
 $function$

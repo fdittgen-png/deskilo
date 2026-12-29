@@ -47,7 +47,7 @@
   "searchWordsFunctionCustomerQuotes": "kostenvoranschlag, offerte, preisangebot, anzahlung, vorauszahlung",
   "searchWordsFunctionSalesOrders": "auftragsbestätigung, bestellung, vorbestellung, ware ins ausland, ohne umsatzsteuer, innergemeinschaftliche lieferung, transportnachweis, frachtbrief",
   "searchWordsFunctionSupplyExpenses": "beleg, quittung, auslagen, erstatten",
-  "searchWordsFunctionStockManagement": "inventar, inventur, produkte, schrank, lagerraum, geliefert, nicht berechnet, Ware noch beim Kunden, zurückerhalten, Ware einer stornierten Rechnung",
+  "searchWordsFunctionStockManagement": "inventar, inventur, produkte, schrank, lagerraum, geliefert, nicht berechnet, Ware noch beim Kunden, zurückerhalten, Ware einer stornierten Rechnung, Ware einer stornierten Gutschrift, Auftrag wieder öffnen",
   "searchWordsFunctionStockReorder": "nachbestellen, ausverkauft",
   "searchWordsFunctionCounterReceipts": "registrierkasse, laden, verkaufen, kassenbon",
   "searchWordsFunctionCounterTillSessions": "kassensturz, feierabend",

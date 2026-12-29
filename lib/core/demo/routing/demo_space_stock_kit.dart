@@ -32,8 +32,10 @@ import '../data/demo_stock_tags.dart';
 import '../data/demo_unit_conversions.dart';
 import '../data/demo_workspace_units.dart';
 import '../data/money/demo_consumed_goods.dart';
+import '../data/money/demo_credit_note_goods.dart' show DemoCreditNoteGoods;
 import '../data/money/demo_delivery_store.dart';
 import '../data/money/demo_goods_delivery.dart' show DemoGoodsDelivery, demoGoodsDeliveryOf;
+import '../data/money/demo_goods_going_again.dart' show DemoGoodsGoingAgain;
 import '../data/money/demo_goods_with_customer.dart';
 import '../demo_fixture.dart';
 import '../demo_plan_places.dart';
@@ -42,6 +44,7 @@ import '../demo_space_orders.dart'
 import '../demo_space_pick.dart';
 import '../seed/demo_customer_quote_seed.dart'
     show seedDemoCreditedGoods, seedDemoDeliveredGoods;
+import 'demo_closed_orders.dart' show DemoClosedOrdersOfSpace;
 import 'demo_routing_features.dart' show WorkspacePermission;
 import 'demo_viewer.dart';
 
@@ -218,7 +221,7 @@ class DemoStock {
           (await itemGroups.effective(id, item)).groupId == group,
     )).expiresOn;
     final store = DemoDeliveryStore(ledger, tags, expiry, itemGroups.trackingOf);
-    _saysBack(fixture, key, demoGoodsDeliveryOf(money, () => ledger, now)..follow(store, reversals));
+    creditedGoods = _credited(fixture, key, store, now);
     // #4558, #4561; #4623 SO5: the orders deliver too
     seeded =
         (key == DemoSpaceKey.home
@@ -237,6 +240,26 @@ class DemoStock {
               money.onConsumedGoods = (c) => unawaited(take(c));
             });
     demoGoodsDeliveryOf(money, () => ledger, now).seeded = seeded;
+  }
+
+  /// What the credit notes of the business [key] bring back from the deliveries that took it out of [store]; [now] is the
+  /// clock of the session.
+  DemoCreditNoteGoods _credited(
+    DemoFixture fixture,
+    DemoSpaceKey key,
+    DemoDeliveryStore store,
+    DateTime Function() now,
+  ) {
+    final money = fixture.space(key).money;
+    final deliveries = demoGoodsDeliveryOf(money, () => ledger, now)..follow(store, reversals);
+    _saysBack(fixture, key, deliveries);
+    return DemoCreditNoteGoods(
+      money,
+      ledger,
+      reversals,
+      DemoGoodsGoingAgain(deliveries, store),
+      DemoClosedOrdersOfSpace(fixture, key, id),
+    );
   }
 
   /// Has what a credit note or a return brings back said on the one of the [deliveries] it left with, to a linked customer
@@ -275,6 +298,9 @@ class DemoStock {
   late final DemoOrderSupply supply;
   late final DemoStockOperations operations;
   late final DemoStockReversals reversals;
+
+  /// What credit notes brought in: what their cancellation asks about.
+  late final DemoCreditNoteGoods creditedGoods;
 
   /// What customers keep of invoiced goods.
   late final DemoGoodsWithCustomer goodsKept;

@@ -216,10 +216,11 @@ final moneyInvalidations = [
     [salesContributionProvider],
   ),
   InvalidationContribution(const ['goods_deliveries', 'stock_movements'], [goodsDeliveriesProvider, goodsDeliveryFactsProvider]),
-  // What a customer keeps of a cancelled invoice changes with the invoice and with every way its goods take.
+  // What a customer keeps of a cancelled invoice, and what of a credit note still lies here, change with the document and
+  // with every way its goods take.
   InvalidationContribution(
     const ['invoices', 'goods_deliveries', 'stock_movements'],
-    [goodsWithCustomerProvider, goodsOfInvoiceProvider],
+    [goodsWithCustomerProvider, goodsOfInvoiceProvider, goodsOfCreditNoteProvider],
   ),
   InvalidationContribution(
     const ['billing_customers'],

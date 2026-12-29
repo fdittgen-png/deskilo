@@ -49,6 +49,9 @@ class DemoDeliveryStore {
     return null;
   }
 
+  /// The movement by which the goods of [movementId] first left the business.
+  String firstLeft(String movementId) => _ledger.returns.firstLeft(movementId);
+
   /// The movements the goods of [deliveryId] left with.
   List<String> movementsOf(String deliveryId) => [
     for (final goods in (_gone[deliveryId] ?? const <String, DemoSoldGoods>{}).values)

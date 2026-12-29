@@ -11,6 +11,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/credit_note_check.dart';
 import '../../domain/credit_note_refusal.dart';
 import '../../domain/deposit_refusal.dart';
+import '../../domain/goods_not_there.dart';
 
 /// [reason] as chosen from the list.
 String creditNoteReasonName(AppLocalizations l10n, CreditNoteReason reason) =>
@@ -77,5 +78,6 @@ String? invoiceVoidRefusalText(AppLocalizations l10n, Refusal refusal, Invoice i
   if (refusal.code != DkCode.dki04) return null;
   final details = refusal.details ?? '';
   if (details.contains('goods_unanswered')) return l10n.invoiceVoidGoodsUnanswered;
+  if (goodsNotThere(refusal) case (:final goods, :final place)?) return l10n.creditVoidGoodsNotThere(goods, place);
   return details.contains('credited') ? l10n.invoiceVoidCredited : null;
 }

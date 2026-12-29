@@ -82,6 +82,12 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     null => false,
   };
 
+  /// The document of [deliveryId], where nothing cancelled it: the order behind it, closed or not, or its invoice.
+  String? openDocumentOf(String deliveryId) => switch (_documentOf(deliveryId)) {
+    final d? when !_cancelled(d.source) => d.order,
+    _ => null,
+  };
+
   /// Whether the document of [deliveryId] names the pieces of its line [lineId].
   bool namesPieces(String deliveryId, String lineId) => switch (_documentOf(deliveryId)) {
     // an invoice made of no order names none

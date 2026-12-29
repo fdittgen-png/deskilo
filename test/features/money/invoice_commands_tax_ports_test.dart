@@ -8,6 +8,7 @@ import 'package:deskilo/features/money/application/declare_vat.dart';
 import 'package:deskilo/features/money/application/settle_invoices.dart';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
 import 'package:deskilo/features/money/domain/command_receipt.dart';
+import 'package:deskilo/features/money/domain/credit_note_goods.dart';
 import 'package:deskilo/features/money/domain/goods_with_customer.dart';
 import 'package:deskilo/features/money/domain/invoice_action_commands.dart';
 import 'package:deskilo/features/money/domain/invoice_queries.dart';
@@ -157,6 +158,7 @@ class _Actions implements InvoiceActionCommands {
     required String requestId,
     String reason = '',
     GoodsAnswers? goods,
+    CreditGoodsAnswers? creditGoods,
   }) async {}
 
   @override

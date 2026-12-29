@@ -4332,6 +4332,13 @@ Anula una factura cuya mercancía ya ha salido. Usted dice dónde está, y nada 
 - ¿Respondió **Ha vuelto** por error? Corrija esa devolución en **Existencias → Movimientos**: la mercancía está entonces de nuevo con el cliente y figura en la lista. **Ver la lista** le lleva hasta ella.
 - **Facturar de nuevo** requiere el derecho a emitir facturas. **Recibido de vuelta** requiere el derecho a mover existencias y la función *Devoluciones y correcciones*.
 
+**Una factura rectificativa.** Anula una rectificativa cuya mercancía está en su almacén. La misma pregunta aparece en cada línea, con el lugar donde está la mercancía:
+
+- **Se queda aquí**: no se mueve nada. Lo que salió con una entrega puede enviarse de nuevo o incluirse en una nueva rectificativa; lo demás solo puede incluirse en una nueva rectificativa, y el diálogo lo indica.
+- **Volvió a salir**: la mercancía pasa de ese lugar al cliente. Si ya no está allí, no se anula nada, y el mensaje nombra la mercancía y el lugar.
+
+Si el pedido de esta mercancía está cerrado, el diálogo lo nombra: **Se queda aquí** lo abre de nuevo. Su historial muestra el cierre y la apertura.
+
 **Véase también:** [Bienes en una factura](#bienes-en-una-factura) · [Devoluciones, correcciones y recuentos](#devoluciones-correcciones-y-recuentos) · [La página de un cliente y su estado de cuenta](#la-página-de-un-cliente-y-su-estado-de-cuenta)
 
 <!-- anchor: user.money.invoices.credit-note -->

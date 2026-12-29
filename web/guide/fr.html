@@ -3354,6 +3354,12 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <li>Vous avez répondu <strong>Est revenue</strong> par erreur ? Corrigez ce retour dans <strong>Stock → Mouvements</strong> : la marchandise est alors de nouveau chez le client et figure dans la liste. <strong>Voir la liste</strong> vous y mène.</li>
 <li><strong>Facturer à nouveau</strong> demande le droit d'émettre des factures. <strong>Reçu en retour</strong> demande le droit de déplacer du stock et la fonction <em>Retours et corrections</em>.</li>
 </ul>
+<p><strong>Un avoir.</strong> Vous annulez un avoir dont la marchandise se trouve dans votre stock. La même question se pose pour chaque ligne, avec le lieu où se trouve la marchandise :</p>
+<ul>
+<li><strong>Reste ici</strong> : rien ne bouge. Ce qui est parti avec une livraison peut être renvoyé ou faire l’objet d’un nouvel avoir ; le reste ne peut faire l’objet que d’un nouvel avoir, et la fenêtre l’indique.</li>
+<li><strong>Est repartie</strong> : la marchandise est transférée de ce lieu vers le client. Si elle ne s’y trouve plus, rien n’est annulé, et le message nomme la marchandise et le lieu.</li>
+</ul>
+<p>Si la commande de cette marchandise est soldée, la fenêtre la nomme : <strong>Reste ici</strong> la rouvre. Son historique montre la clôture et la réouverture.</p>
 <p class="see-also"><strong>Voir aussi:</strong> <a href="#user.money.invoices.goods">Des biens sur une facture</a> · <a href="#user.money.stock.reversals">Retours, corrections et comptages</a> · <a href="#la-page-dun-client-et-son-relev%C3%A9">La page d'un client et son relevé</a></p>
 </div></article><article class="section no-media" id="user.money.invoices.credit-note" data-roles="admin owner"><header><h3>Avoirs <a class="permalink" href="#user.money.invoices.credit-note" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrateur·rice</span><span class="role role-owner">Propriétaire</span></div></header><div class="body"><p>Un avoir corrige une facture sans mois émise à bon droit : le client rend deux articles sur trois, ou une prestation s'est révélée plus petite. C'est un document numéroté à part entière qui cite la facture et les lignes et quantités qu'il crédite, aux prix et à la TVA facturés. Il vous faut le droit d'émettre des factures et la fonctionnalité <strong>Avoirs sur factures</strong>.</p>
 <h4 class="lbl lbl-steps">Étapes</h4>

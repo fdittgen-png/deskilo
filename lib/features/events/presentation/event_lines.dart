@@ -6,7 +6,6 @@ import '../../../core/i18n/money_format.dart';
 import '../../../core/i18n/rate_format.dart';
 import '../../../core/l10n/payment_instructions_labels.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../money/domain/goods_with_customer.dart' show goodsAnswered;
 import '../../money/domain/usage_record.dart';
 import '../domain/event_decision.dart';
 import '../domain/event_payload_from_json.dart';
@@ -26,6 +25,7 @@ import 'event_sole_decision_line.dart';
 import 'event_stock_low_line.dart';
 import 'event_timetable_request_line.dart';
 import 'link_answer_line.dart';
+import 'void_goods_lines.dart';
 
 // #1306 — the sentences a pending decision is shown with, shared by the
 // events face and the calendar, which carries the decisions when the
@@ -43,13 +43,7 @@ String roleNameIn(Object? names, String locale, String fallback) {
   return fallback;
 }
 
-/// What was said of the goods of an invoice to cancel, as whoever approves it reads it; empty where nobody was asked.
-List<String> _goodsAnswered(AppLocalizations l10n, WorkspaceEvent event) {
-  if (event.type != EventType.invoiceVoid) return const [];
-  final (:back, :out) = goodsAnswered(event.payload);
-  return [if (back > 0) l10n.eventVoidGoodsBack(back), if (out > 0) l10n.eventVoidGoodsOut(out)];
-}
-
+/// The sentence [event] is shown with: who did or asks what, and under it what was said of the goods of a cancellation.
 String eventLine(
   AppLocalizations l10n,
   WorkspaceEvent event,
@@ -59,6 +53,7 @@ String eventLine(
   // #5002 -- a day the sentence names is written as the page writes dates
   AppFormat? format,
 }) {
+  if (orderOpenAgainIn(event) case final order?) return l10n.eventOrderOpenAgain(order.number);
   final actor = event.actorMemberId.isEmpty ? '' : eventPersonName(l10n, names, event.actorMemberId);
   final target = targets[event.payloadTargetId] ?? '';
   final cents = event.payload['amount_cents'] as int?;
@@ -200,7 +195,7 @@ String eventLine(
     final subject = eventPersonName(l10n, names, event.subjectMemberId);
     line = l10n.eventLineForSubject(line, subject);
   }
-  return [line, ..._goodsAnswered(l10n, event)].join('\n');
+  return [line, ...voidGoodsLines(l10n, event)].join('\n');
 }
 
 /// The line of the two types that need more than a one-liner: an admin
