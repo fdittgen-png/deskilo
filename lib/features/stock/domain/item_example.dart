@@ -23,7 +23,7 @@ class ItemExampleLine {
   /// What is in stock afterwards; null where none is kept, or where more would leave than is there.
   final String? stock;
 
-  /// What the customer pays; null for goods that arrive.
+  /// What the customer pays; null for goods that arrive, and where it is not known.
   final int? amountMinor;
 
   /// What is left of it before VAT after the buying price; null where that price is not known or not for this person.
@@ -95,29 +95,31 @@ enum ItemExampleField {
 
 /// Something worth a second look before saving; never a refusal.
 class ItemExampleHint {
-  const ItemExampleHint({required this.kind, this.unit = '', this.amountMinor = 0, this.otherMinor = 0, this.num = 0, this.den = 1});
+  const ItemExampleHint({required this.kind, this.unit, this.amountMinor, this.otherMinor, this.num, this.den});
 
   final ItemExampleHintKind kind;
-  final String unit;
 
-  /// The amount the hint is about, and the one it is compared with.
-  final int amountMinor;
-  final int otherMinor;
+  /// The code of the unit the hint is about; null where it is about the item, and where the answer left it out.
+  final String? unit;
 
-  /// The factor that leaves a remainder.
-  final int num;
-  final int den;
+  /// The amount the hint is about, and the one it is compared with; null where the answer left it out, which is no zero.
+  final int? amountMinor;
+  final int? otherMinor;
+
+  /// The factor that leaves a remainder; null for the other kinds.
+  final int? num;
+  final int? den;
 
   /// Reads a hint of the answer.
   static ItemExampleHint fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'item_example_v1.hints');
     return ItemExampleHint(
       kind: ItemExampleHintKind.of(r.string('code')),
-      unit: r.stringOrNull('unit') ?? '',
-      amountMinor: r.intOrNull('amount_minor') ?? 0,
-      otherMinor: r.intOrNull('other_minor') ?? 0,
-      num: r.intOrNull('num') ?? 0,
-      den: r.intOrNull('den') ?? 1,
+      unit: r.stringOrNull('unit'),
+      amountMinor: r.intOrNull('amount_minor'),
+      otherMinor: r.intOrNull('other_minor'),
+      num: r.intOrNull('num'),
+      den: r.intOrNull('den'),
     );
   }
 }

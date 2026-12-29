@@ -107539,11 +107539,23 @@ abstract class AppLocalizations {
   /// **'1 × {what} is sold on an invoice: {amount}'**
   String stockItemExampleSoldInvoiceMoney(String what, String amount);
 
+  /// One pack is sold on an invoice, because the till sells single pieces only, and the money is not known. The stock arrives with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {what} is sold on an invoice: {stock} left'**
+  String stockItemExampleSoldInvoiceStock(String what, String stock);
+
   /// A line of the example for something without a stock: one is sold and what the customer pays. The amount arrives formatted, with its currency
   ///
   /// In en, this message translates to:
   /// **'1 × {what} is sold: {amount}'**
   String stockItemExampleSoldMoney(String what, String amount);
+
+  /// One is sold and the money is not known, as in: 1 × piece is sold: 23 pieces left. The stock arrives with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {what} is sold: {stock} left'**
+  String stockItemExampleSoldStock(String what, String stock);
 
   /// The heading of the block in the form of an item that shows with an example what buying and selling it does
   ///
@@ -107556,6 +107568,16 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'1 × {unit} brings in {amount} before VAT, but costs you {other}: you lose money on it. You can save it all the same.'**
   String stockItemExampleUnderCost(String unit, String amount, String other);
+
+  /// A hint in a business that charges no VAT: the price (amount) is less than the buying price (other); saving is still possible. The amounts arrive formatted, with their currency
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {unit} brings in {amount}, but costs you {other}: you lose money on it. You can save it all the same.'**
+  String stockItemExampleUnderCostNoVat(
+    String unit,
+    String amount,
+    String other,
+  );
 
   /// Said in place of the example while fields of the form hold something that is no number; fields names them
   ///

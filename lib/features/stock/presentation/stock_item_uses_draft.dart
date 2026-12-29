@@ -13,8 +13,8 @@ import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/stock_item_save.dart';
 import '../domain/item_composition.dart';
-import '../domain/item_example.dart';
 import '../domain/item_group_params.dart';
+import '../domain/item_groups.dart' show ItemEffective;
 import '../domain/stock_config.dart';
 import '../domain/stock_config_check.dart';
 import '../domain/stock_config_commands.dart';
@@ -45,6 +45,8 @@ class StockItemUsesSetup {
     this.compositions,
     this.group,
     this.reorder,
+    this.settings,
+    this.costs,
   });
 
   final ProviderContainer container;
@@ -70,6 +72,12 @@ class StockItemUsesSetup {
 
   /// The groups items take values from; null where the business has none.
   final StockItemGroupSetup? group;
+
+  /// The settings of the stored item with where each comes from: one entry; null for a new item, and where nothing needs them.
+  final StockFormRead<ItemEffective>? settings;
+
+  /// What suppliers sell the stored item for; null for a new item and for whoever may not see the finances and set prices.
+  final StockFormRead<SupplierItemMapping>? costs;
 
   /// Works out what buying and selling the item of [draft] does; null on a server that cannot.
   Future<ItemExample?> example(Map<String, Object?> draft) => commands.itemExample(workspaceId, draft);

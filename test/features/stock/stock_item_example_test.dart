@@ -159,6 +159,48 @@ void main() {
     expect(said[6], contains('1/3'));
   });
 
+  testWidgets('an amount that is not known is not said, and never a zero', (tester) async {
+    for (final tillOn in [false, true]) {
+      await usesOpen(tester, UsesShop(), stored: _stored, sizes: const [], tillOn: tillOn, example: (_) async => ItemExample.fromJson({
+        'unreadable': <Object?>[],
+        'lines': [
+          {'kind': 'arrives', 'quantity': '2', 'unit': 'box'},
+          {'kind': 'sold', 'quantity': '1', 'unit': 'piece', 'stock': '9'},
+          {'kind': 'sold', 'quantity': '1', 'unit': 'pack', 'stock': '3'},
+          {'kind': 'sold', 'quantity': '1', 'unit': 'pack'},
+        ],
+        'hints': [
+          {'code': 'pack_dearer', 'unit': 'box', 'amount_minor': 1300},
+          {'code': 'under_cost', 'unit': 'piece', 'other_minor': 192},
+          {'code': 'remainder', 'unit': 'box', 'den': 3},
+          {'code': 'remainder', 'num': 1, 'den': 3},
+        ],
+        'parts': <Object?>[],
+      }));
+      await _pause(tester);
+      final said = _said(tester);
+      expect(said, hasLength(2), reason: 'a line with neither stock nor money, and a hint without its numbers, say nothing');
+      expect(said[0], allOf(contains('9'), contains('left')));
+      expect(said[1], allOf(contains('3'), tillOn ? contains('on an invoice') : isNot(contains('invoice'))));
+      expect(said, everyElement(isNot(contains('0.00'))));
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('a business that charges no VAT is not told of a price before VAT', (tester) async {
+    for (final charges in [true, false]) {
+      await usesOpen(tester, UsesShop(), stored: _stored, sizes: const [], chargesVat: charges, example: (_) async => _table(earned: -25, hints: [
+        {'code': 'under_cost', 'unit': 'piece', 'amount_minor': 167, 'other_minor': 192},
+      ]));
+      await _pause(tester);
+      final said = _said(tester);
+      expect(said, hasLength(5));
+      expect(said.last, allOf(contains('1.67'), contains('1.92'), contains('save it all the same')));
+      expect(said, charges ? contains(contains('VAT')) : everyElement(isNot(contains('VAT'))));
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
   testWidgets('where the business has a till, the line of a pack says that it is sold on an invoice', (tester) async {
     await usesOpen(tester, UsesShop(), stored: _stored, sizes: const [], tillOn: true, example: (_) async => _table());
     await _pause(tester);

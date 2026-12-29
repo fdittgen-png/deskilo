@@ -195,5 +195,44 @@
   "stockItemExampleFieldOther": "A field of this form",
   "@stockItemExampleFieldOther": {
     "description": "What the example calls a field that cannot be read and that this version of the app has no name for"
+  },
+  "stockItemExampleSoldStock": "1 × {what} is sold: {stock} left",
+  "@stockItemExampleSoldStock": {
+    "description": "One is sold and the money is not known, as in: 1 × piece is sold: 23 pieces left. The stock arrives with its unit",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "stock": {
+        "type": "String"
+      }
+    }
+  },
+  "stockItemExampleSoldInvoiceStock": "1 × {what} is sold on an invoice: {stock} left",
+  "@stockItemExampleSoldInvoiceStock": {
+    "description": "One pack is sold on an invoice, because the till sells single pieces only, and the money is not known. The stock arrives with its unit",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "stock": {
+        "type": "String"
+      }
+    }
+  },
+  "stockItemExampleUnderCostNoVat": "1 × {unit} brings in {amount}, but costs you {other}: you lose money on it. You can save it all the same.",
+  "@stockItemExampleUnderCostNoVat": {
+    "description": "A hint in a business that charges no VAT: the price (amount) is less than the buying price (other); saving is still possible. The amounts arrive formatted, with their currency",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "other": {
+        "type": "String"
+      }
+    }
   }
 }

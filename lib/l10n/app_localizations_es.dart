@@ -71132,8 +71132,18 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String stockItemExampleSoldInvoiceStock(String what, String stock) {
+    return 'Venta de 1 × $what en una factura: quedan $stock';
+  }
+
+  @override
   String stockItemExampleSoldMoney(String what, String amount) {
     return 'Venta de 1 × $what: $amount';
+  }
+
+  @override
+  String stockItemExampleSoldStock(String what, String stock) {
+    return 'Venta de 1 × $what: quedan $stock';
   }
 
   @override
@@ -71142,6 +71152,15 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String stockItemExampleUnderCost(String unit, String amount, String other) {
     return '1 × $unit aporta $amount antes del IVA, pero le cuesta $other: pierde dinero. Puede guardar de todos modos.';
+  }
+
+  @override
+  String stockItemExampleUnderCostNoVat(
+    String unit,
+    String amount,
+    String other,
+  ) {
+    return '1 × $unit aporta $amount, pero le cuesta $other: pierde dinero. Puede guardar de todos modos.';
   }
 
   @override

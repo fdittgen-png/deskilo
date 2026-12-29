@@ -92655,6 +92655,18 @@
       }
     }
   },
+  "stockItemExampleSoldInvoiceStock": "1 × {what} is sold on an invoice: {stock} left",
+  "@stockItemExampleSoldInvoiceStock": {
+    "description": "One pack is sold on an invoice, because the till sells single pieces only, and the money is not known. The stock arrives with its unit",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "stock": {
+        "type": "String"
+      }
+    }
+  },
   "stockItemExampleSoldMoney": "1 × {what} is sold: {amount}",
   "@stockItemExampleSoldMoney": {
     "description": "A line of the example for something without a stock: one is sold and what the customer pays. The amount arrives formatted, with its currency",
@@ -92667,6 +92679,18 @@
       }
     }
   },
+  "stockItemExampleSoldStock": "1 × {what} is sold: {stock} left",
+  "@stockItemExampleSoldStock": {
+    "description": "One is sold and the money is not known, as in: 1 × piece is sold: 23 pieces left. The stock arrives with its unit",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "stock": {
+        "type": "String"
+      }
+    }
+  },
   "stockItemExampleTitle": "Example",
   "@stockItemExampleTitle": {
     "description": "The heading of the block in the form of an item that shows with an example what buying and selling it does"
@@ -92674,6 +92698,21 @@
   "stockItemExampleUnderCost": "1 × {unit} brings in {amount} before VAT, but costs you {other}: you lose money on it. You can save it all the same.",
   "@stockItemExampleUnderCost": {
     "description": "A hint: what is left of the price before VAT (amount) is less than the buying price (other); saving is still possible. The amounts arrive formatted, with their currency",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "stockItemExampleUnderCostNoVat": "1 × {unit} brings in {amount}, but costs you {other}: you lose money on it. You can save it all the same.",
+  "@stockItemExampleUnderCostNoVat": {
+    "description": "A hint in a business that charges no VAT: the price (amount) is less than the buying price (other); saving is still possible. The amounts arrive formatted, with their currency",
     "placeholders": {
       "unit": {
         "type": "String"

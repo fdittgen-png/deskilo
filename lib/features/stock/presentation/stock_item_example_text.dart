@@ -50,23 +50,25 @@ class _Words {
   /// An amount in the currency of the business.
   String shownAmount(int minor) => form.format.moneyIn(form.setup.currency).formatMinor(minor);
 
-  /// What [line] does, and under it what is earned.
+  /// What [line] does, and under it what is earned. What the answer leaves out is not said: a line with neither stock nor money
+  /// does not stand there.
   List<ItemExampleSaid> line(ItemExampleLine line) {
     final stock = line.stock == null ? null : count(line.stock!, form.unit);
     if (line.arrives) {
+      if (stock == null) return const [];
       final what = line.holds == null ? unit(line.unit) : l10n.stockItemExamplePack(unit(line.unit), form.format.quantityText(line.holds!));
-      return [(text: l10n.stockItemExampleArrives(int.parse(line.quantity), what, stock ?? ''), hint: false)];
+      return [(text: l10n.stockItemExampleArrives(int.parse(line.quantity), what, stock), hint: false)];
     }
-    final what = unit(line.unit), amount = shownAmount(line.amountMinor ?? 0);
+    final what = unit(line.unit), amount = line.amountMinor == null ? null : shownAmount(line.amountMinor!);
+    if (stock == null && amount == null) return const [];
     // the till sells single pieces only: a pack is sold there on no receipt, so its line names the invoice
     final invoice = form.setup.tillOn && line.unit != form.unit;
     return [
       (
-        text: switch ((stock, invoice)) {
-          (final left?, true) => l10n.stockItemExampleSoldInvoice(what, left, amount),
-          (final left?, false) => l10n.stockItemExampleSold(what, left, amount),
-          (null, true) => l10n.stockItemExampleSoldInvoiceMoney(what, amount),
-          (null, false) => l10n.stockItemExampleSoldMoney(what, amount),
+        text: switch ((stock, amount)) {
+          (final left?, final paid?) => invoice ? l10n.stockItemExampleSoldInvoice(what, left, paid) : l10n.stockItemExampleSold(what, left, paid),
+          (final left, null) => invoice ? l10n.stockItemExampleSoldInvoiceStock(what, left!) : l10n.stockItemExampleSoldStock(what, left!),
+          (null, final paid?) => invoice ? l10n.stockItemExampleSoldInvoiceMoney(what, paid) : l10n.stockItemExampleSoldMoney(what, paid),
         },
         hint: false,
       ),
@@ -75,13 +77,16 @@ class _Words {
     ];
   }
 
-  /// What [hint] means; null for one this version does not know.
-  String? hint(ItemExampleHint hint) => switch (hint.kind) {
-    ItemExampleHintKind.packDearer => l10n.stockItemExamplePackDearer(unit(hint.unit), shownAmount(hint.amountMinor), shownAmount(hint.otherMinor)),
-    ItemExampleHintKind.underCost => l10n.stockItemExampleUnderCost(unit(hint.unit), shownAmount(hint.amountMinor), shownAmount(hint.otherMinor)),
-    ItemExampleHintKind.remainder => l10n.stockItemExampleRemainder(unit(hint.unit), '${hint.num}/${hint.den}', unit(form.unit)),
-    ItemExampleHintKind.promotion => l10n.stockItemExamplePromotion,
-    ItemExampleHintKind.unknown => null,
+  /// What [hint] means; null for one this version does not know, and for one whose numbers the answer left out.
+  String? hint(ItemExampleHint hint) => switch (hint) {
+    ItemExampleHint(kind: ItemExampleHintKind.packDearer, unit: final code?, amountMinor: final amount?, otherMinor: final other?) =>
+      l10n.stockItemExamplePackDearer(unit(code), shownAmount(amount), shownAmount(other)),
+    ItemExampleHint(kind: ItemExampleHintKind.underCost, unit: final code?, amountMinor: final amount?, otherMinor: final other?) =>
+      form.setup.chargesVat ? l10n.stockItemExampleUnderCost(unit(code), shownAmount(amount), shownAmount(other)) : l10n.stockItemExampleUnderCostNoVat(unit(code), shownAmount(amount), shownAmount(other)),
+    ItemExampleHint(kind: ItemExampleHintKind.remainder, unit: final code?, num: final num?, den: final den?) =>
+      l10n.stockItemExampleRemainder(unit(code), '$num/$den', unit(form.unit)),
+    ItemExampleHint(kind: ItemExampleHintKind.promotion) => l10n.stockItemExamplePromotion,
+    _ => null,
   };
 }
 

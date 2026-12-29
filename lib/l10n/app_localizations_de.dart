@@ -71338,8 +71338,18 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String stockItemExampleSoldInvoiceStock(String what, String stock) {
+    return '1 × $what wird auf einer Rechnung verkauft: noch $stock';
+  }
+
+  @override
   String stockItemExampleSoldMoney(String what, String amount) {
     return '1 × $what wird verkauft: $amount';
+  }
+
+  @override
+  String stockItemExampleSoldStock(String what, String stock) {
+    return '1 × $what wird verkauft: noch $stock';
   }
 
   @override
@@ -71348,6 +71358,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String stockItemExampleUnderCost(String unit, String amount, String other) {
     return '1 × $unit bringt $amount vor MwSt., kostet Sie aber $other: Sie verlieren daran Geld. Sie können trotzdem speichern.';
+  }
+
+  @override
+  String stockItemExampleUnderCostNoVat(
+    String unit,
+    String amount,
+    String other,
+  ) {
+    return '1 × $unit bringt $amount, kostet Sie aber $other: Sie verlieren daran Geld. Sie können trotzdem speichern.';
   }
 
   @override

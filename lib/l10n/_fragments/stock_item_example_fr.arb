@@ -21,5 +21,8 @@
   "stockItemExampleFieldCost": "Prix d’achat",
   "stockItemExampleFieldPart": "Un article qui le compose",
   "stockItemExampleFieldPack": "Contenu ou prix d’un lot",
-  "stockItemExampleFieldOther": "Un champ de ce formulaire"
+  "stockItemExampleFieldOther": "Un champ de ce formulaire",
+  "stockItemExampleSoldStock": "Vente de 1 × {what} : reste {stock}",
+  "stockItemExampleSoldInvoiceStock": "Vente de 1 × {what} sur une facture : reste {stock}",
+  "stockItemExampleUnderCostNoVat": "1 × {unit} rapporte {amount}, mais vous coûte {other} : vous perdez de l’argent. Vous pouvez quand même enregistrer."
 }

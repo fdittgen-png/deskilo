@@ -21,5 +21,8 @@
   "stockItemExampleFieldCost": "Einkaufspreis",
   "stockItemExampleFieldPart": "Ein Artikel, aus dem es besteht",
   "stockItemExampleFieldPack": "Inhalt oder Preis einer Packung",
-  "stockItemExampleFieldOther": "Ein Feld dieses Formulars"
+  "stockItemExampleFieldOther": "Ein Feld dieses Formulars",
+  "stockItemExampleSoldStock": "1 × {what} wird verkauft: noch {stock}",
+  "stockItemExampleSoldInvoiceStock": "1 × {what} wird auf einer Rechnung verkauft: noch {stock}",
+  "stockItemExampleUnderCostNoVat": "1 × {unit} bringt {amount}, kostet Sie aber {other}: Sie verlieren daran Geld. Sie können trotzdem speichern."
 }

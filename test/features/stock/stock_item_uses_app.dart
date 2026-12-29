@@ -159,10 +159,12 @@ Future<void> usesOpen(WidgetTester tester, UsesShop shop, {ItemExampleAsk? examp
   final variants = StockFormRead<StockVariant>(() async => fails ? throw StateError('not read') : shop.kept);
   final compositions = StockFormRead<ItemComposition>(() => compositionsOf.compositions('ws-1', 'i-1'));
   await Future.wait([variants.read(), compositions.read()]);
+  final settings = stored == null ? null : StockFormRead(() async => [await shop.effective('ws-1', 'i-1')]);
+  final costs = stored == null || !mayPrices ? null : StockFormRead(() => shop.mappings('ws-1'));
   final group = shop.drinks?.isEmpty ?? false
       ? null
-      : StockItemGroupSetup(move: stored == null ? null : (to) => StockReads(shop, groups: shop).groupMove('ws-1', 'i-1', to), groups: StockFormRead(() => shop.groups('ws-1')), effective: stored == null ? null : StockFormRead(() async => [await shop.effective('ws-1', 'i-1')]), costs: stored == null || !mayPrices ? null : StockFormRead(() => shop.mappings('ws-1')), mayPrices: mayPrices);
-  await group?.read();
+      : StockItemGroupSetup(move: stored == null ? null : (to) => StockReads(shop, groups: shop).groupMove('ws-1', 'i-1', to), groups: StockFormRead(() => shop.groups('ws-1')), effective: settings, mayPrices: mayPrices);
+  await Future.wait([if (group != null) group.read() else ?settings?.read(), ?costs?.read()]);
   final points = reorder == null ? null : StockFormRead<StockReorderPoint>(() => reorder.points('ws-1'));
   await points?.read();
   final ordered = reorder == null ? null : StockItemReorderSave(reorder, points: reorderPointsOf(points!.value ?? const [], stored == null ? '' : 'i-1'));
@@ -182,7 +184,7 @@ Future<void> usesOpen(WidgetTester tester, UsesShop shop, {ItemExampleAsk? examp
               uses: StockItemUsesSetup(
                 container: ProviderScope.containerOf(context, listen: false), commands: shop, workspaceId: 'ws-1', lots: lots, components: recipes,
                 dimensions: StockFormRead(() => shop.dimensions('ws-1')), items: StockFormRead(() async => const []),
-                variants: stored == null ? null : variants, compositions: stored == null ? null : compositions, group: group, reorder: points,
+                variants: stored == null ? null : variants, compositions: stored == null ? null : compositions, group: group, reorder: points, settings: settings, costs: costs,
               ),
             ),
             start: values == null ? null : (values: values, config: stored),
