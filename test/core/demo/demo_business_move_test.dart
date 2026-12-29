@@ -4,7 +4,6 @@
 // agrees to it. The Demo never lets the business go.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
-import 'package:deskilo/core/navigation/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -37,8 +36,9 @@ void main() {
     addTearDown(journey.dispose);
     await tester.pumpWidget(UncontrolledProviderScope(container: journey.root, child: const DeskiloRoot()));
     await _settle(tester);
-    ProviderScope.containerOf(tester.element(find.byType(DeskiloApp))).read(routerProvider).go(Routes.businessMove);
+    ProviderScope.containerOf(tester.element(find.byType(DeskiloApp))).read(routerProvider).go('/workspace-settings');
     await _settle(tester);
+    await _tap(tester, 'business-move-row');
     expect(find.byKey(const ValueKey('business-move-nothing')), findsOneWidget);
     await _tap(tester, 'business-move-enter');
     await _tap(tester, 'business-move-check');
