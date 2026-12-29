@@ -106254,12 +106254,6 @@ abstract class AppLocalizations {
   /// **'Edit tags'**
   String get stockItemEditTags;
 
-  /// #4480 the page of one stock item: a section's worded action, which opens that section's editor
-  ///
-  /// In en, this message translates to:
-  /// **'Edit variants'**
-  String get stockItemEditVariants;
-
   /// #4480 the page of one stock item: the label above one of its facts
   ///
   /// In en, this message translates to:

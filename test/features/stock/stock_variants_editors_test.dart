@@ -65,7 +65,7 @@ const _shirt = ServiceItem(id: _itemId, workspaceId: 'ws-1', name: 'T-shirt', pr
 /// Opens the form at the sizes of the shirt, which has none yet, and says that it comes in some: the first one is there to be filled.
 Future<void> _openSizes(WidgetTester tester) async {
   await openStockItem(tester, _itemId);
-  await tapItemAction(tester, 'stock-edit-variants-$_itemId');
+  await tapItemAction(tester, 'stock-item-change-variants');
   await tester.tap(find.byKey(const ValueKey('stock-item-use-variants')));
   await _settle(tester);
 }

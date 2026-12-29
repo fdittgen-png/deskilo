@@ -70185,9 +70185,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockItemEditTags => 'Editar etiquetas';
 
   @override
-  String get stockItemEditVariants => 'Editar variantes';
-
-  @override
   String get stockItemFactBarcode => 'Código de barras';
 
   @override

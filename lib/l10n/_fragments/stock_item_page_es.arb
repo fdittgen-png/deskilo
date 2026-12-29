@@ -17,7 +17,6 @@
   "stockItemEditGroup": "Cambiar de grupo",
   "stockItemEditGroupValues": "Etiqueta y valores del grupo",
   "stockItemEditTags": "Editar etiquetas",
-  "stockItemEditVariants": "Editar variantes",
   "stockItemEditSuppliers": "Editar artículos del proveedor",
   "stockItemAttentionLow": "Existencias bajas",
   "stockItemAttentionNoPrice": "Sin precio",

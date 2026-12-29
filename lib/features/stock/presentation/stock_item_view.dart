@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4480 -- what an item's page shows, a section at a time, each with its own worded actions that open the editors
-// the business already has (no second editor): the item in the form for goods; the home place, the
-// stock settings, the group, the tags, the variants and the supplier articles in theirs. The rights decide the
+// #4480 -- what an item's page shows, a section at a time, each with its own worded actions (no second editor): the
+// form for goods, opened at the use or the group; the opening stock, the tags, the supplier articles, and of one size
+// its home place and components, in editors of their own. The rights decide the
 // actions as the server does: `manageServices` or `manageStock` for the item's form, `manageStock` for the rest; a reader sees
 // the sections and no action. A save reads the item again, so the page shows what was saved.
 // #4483 -- the actions are the item's declared ones (stock_item_actions.dart), as on the list's chips and toolbar.

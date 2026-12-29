@@ -160,14 +160,6 @@ class StockItemVariantsSection extends ConsumerWidget {
       ],
       actions: [
         if (mayManage)
-          KitActionButton(
-            key: stockItemActionKey(StockItemActionKind.variants, row),
-            label: l10n.stockItemEditVariants,
-            tonal: true,
-            showProgress: false,
-            onPressed: () => StockItemActions(context, ref, workspaceId: workspaceId, services: services).editVariants(row),
-          ),
-        if (mayManage)
           StockItemChangeButton(
             place: StockItemFormPlace.variants,
             of: l10n.stockItemSectionVariants,

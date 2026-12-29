@@ -26389,7 +26389,6 @@ const Set<String> uiLabelKeys = {
   'stockItemEditHome',
   'stockItemEditSuppliers',
   'stockItemEditTags',
-  'stockItemEditVariants',
   'stockItemFactBarcode',
   'stockItemFactCost',
   'stockItemFactVat',

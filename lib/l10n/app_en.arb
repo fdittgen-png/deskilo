@@ -91305,10 +91305,6 @@
   "@stockItemEditTags": {
     "description": "#4480 the page of one stock item: a section's worded action, which opens that section's editor"
   },
-  "stockItemEditVariants": "Edit variants",
-  "@stockItemEditVariants": {
-    "description": "#4480 the page of one stock item: a section's worded action, which opens that section's editor"
-  },
   "stockItemFactBarcode": "Barcode",
   "@stockItemFactBarcode": {
     "description": "#4480 the page of one stock item: the label above one of its facts"

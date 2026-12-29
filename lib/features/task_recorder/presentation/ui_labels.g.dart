@@ -12052,7 +12052,6 @@ Map<String, _Getter> _part16() => {
   'stockEditTracking': (l) => l.stockEditTracking,
   'stockItemCodeCheckHint': (l) => l.stockItemCodeCheckHint,
   'stockItemEditDetails': (l) => l.stockItemEditDetails,
-  'stockItemEditVariants': (l) => l.stockItemEditVariants,
   'stockItemNewPriceInvalid': (l) => l.stockItemNewPriceInvalid,
   'stockItemUsesTitle': (l) => l.stockItemUsesTitle,
   'stockMappingLeadDays': (l) => l.stockMappingLeadDays,

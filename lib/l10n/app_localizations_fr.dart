@@ -70509,9 +70509,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockItemEditTags => 'Modifier les puces';
 
   @override
-  String get stockItemEditVariants => 'Modifier les variantes';
-
-  @override
   String get stockItemFactBarcode => 'Code-barres';
 
   @override
