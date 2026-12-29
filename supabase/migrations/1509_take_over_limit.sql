@@ -14,6 +14,9 @@
 --   * Another currency, item, variant or unit, a line that comes or goes, and whatever cannot be compared wait, whatever the limit.
 --   * A change of the day alone, a cancellation and an order that comes for the first time go on as before.
 --   * A link that has the switch on keeps it, with 0 percent, and a notice that stays until somebody who may set it confirms it.
+--   * What needs you names that link to whoever may set its limit, in the read of the figures: supplierLinkLimits and
+--     customerLinkLimits. An app of before asks for its own sources by name and does not meet them.
+--   * A wish that waits is weighed again when the order changes on the other side; that never takes it over.
 --   * An app of before that sends the switch alone leaves the limits as they are stored.
 --
 -- Refusals: DKQ01 not a link of this business; DKN01 without the right to these orders, or an assistant; DKQ06 a percent or an
@@ -258,7 +261,9 @@ as $function$
              from jsonb_array_elements(w.terms -> 'lines') e having bool_and(e ? 'unit_price_cents')), '{}') as terms, w.terms = p_terms - 'net_cents' as done from w
   )
   update public.interworkspace_changes c set payload = n.terms, digest = encode(sha256(convert_to(n.terms::text, 'UTF8')), 'hex'),
-    limits = case when c.limits ? 'asks' and n.terms <> c.payload then nullif(public.interworkspace_weigh(o, 'buyer', n.terms, c.limits - '{asks,over,was,now,line}'::text[]), '{}') else c.limits end,
+    limits = case when c.limits is not null and n.terms <> c.payload
+      -- the limit stays beside a wish that no longer asks, so that it is weighed the next time too
+      then (c.limits - '{asks,over,was,now,line}'::text[]) || public.interworkspace_weigh(o, 'buyer', n.terms, c.limits - '{asks,over,was,now,line}'::text[]) else c.limits end,
     state = case when n.done then 'applied' else c.state end, agreed_at = case when n.done then coalesce(c.agreed_at, now()) else c.agreed_at end,
     answered_at = case when n.done then now() end from n join public.interworkspace_orders o on o.id = n.order_id where n.id = c.id;
 $function$;
@@ -333,7 +338,8 @@ grant execute on function public.confirm_counterpart_limit_v1(uuid, uuid, uuid) 
 
 -- ── who reads it ────────────────────────────────────────────────────────────────────────────────────────
 
--- The lists of links and the answer of the switch say the limit beside it; the side that answers a change reads its limits.
+-- The lists of links and the answer of the switch say the limit beside it; the side that answers a change reads its limits;
+-- What needs you says the links whose notice nobody confirmed.
 do $do$
 declare
   r record;
@@ -350,6 +356,17 @@ begin
                                || public.interworkspace_limit_said(l.auto_limit_percent, l.auto_limit_cents, l.auto_limit_notice)$n$),
     ('public.interworkspace_side(public.interworkspace_orders, text)', 4, $a$'can_answer', v_runs and c.side <> p_side,$a$,
       $n$'can_answer', v_runs and c.side <> p_side, 'limits', case when c.side <> p_side then c.limits end,$n$),
+    ('public.workspace_waiting_v1(uuid, text[])', 6, $a$'{invoicing}', '{issueInvoices}')) s($a$, $n$'{invoicing}', '{issueInvoices}'),
+        (18, 'supplierLinkLimits', '{interWorkspaceOrders}', '{managePurchases}'),
+        (19, 'customerLinkLimits', '{interWorkspaceOrders}', '{issueInvoices}')) s($n$),
+    ('public.workspace_waiting_v1(uuid, text[])', 7, $a$        when 'placeOffers' then$a$, $n$        when 'supplierLinkLimits', 'customerLinkLimits' then
+          -- the links whose changes ask since the limit came, each with its business, until somebody confirms it or sets a limit
+          select jsonb_build_object('count', count(*), 'links', coalesce(jsonb_agg(jsonb_build_object('id', coalesce(l ->> 'link_id', l ->> 'id'),
+                     'subject', coalesce(l ->> 'subject_id', l ->> 'member_id'), 'business', l ->> 'business') order by l ->> 'business', l ->> 'requested_at'), '[]'::jsonb))
+            into v_said from jsonb_array_elements(case v_source when 'supplierLinkLimits' then public.party_links_v1(p_workspace_id, 'supplier')
+                                                  else public.billing_party_links_v1(p_workspace_id) end) l
+           where l ->> 'state' = 'confirmed' and (l ->> 'auto_accept')::boolean and (l ->> 'auto_limit_notice')::boolean;
+        when 'placeOffers' then$n$),
     ('public.interworkspace_side(public.interworkspace_orders, text)', 5, $a$'automatic', case when c.automatic and c.state = 'applied' and c.side <> p_side then true end))$a$,
       $n$'automatic', case when c.automatic and c.state = 'applied' and c.side <> p_side then true end,
           'limits', case when c.automatic and c.state = 'applied' and c.side <> p_side then c.limits end))$n$)) x(fn, n, old, new) order by n loop

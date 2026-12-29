@@ -15,7 +15,9 @@ AS $function$
              from jsonb_array_elements(w.terms -> 'lines') e having bool_and(e ? 'unit_price_cents')), '{}') as terms, w.terms = p_terms - 'net_cents' as done from w
   )
   update public.interworkspace_changes c set payload = n.terms, digest = encode(sha256(convert_to(n.terms::text, 'UTF8')), 'hex'),
-    limits = case when c.limits ? 'asks' and n.terms <> c.payload then nullif(public.interworkspace_weigh(o, 'buyer', n.terms, c.limits - '{asks,over,was,now,line}'::text[]), '{}') else c.limits end,
+    limits = case when c.limits is not null and n.terms <> c.payload
+      -- the limit stays beside a wish that no longer asks, so that it is weighed the next time too
+      then (c.limits - '{asks,over,was,now,line}'::text[]) || public.interworkspace_weigh(o, 'buyer', n.terms, c.limits - '{asks,over,was,now,line}'::text[]) else c.limits end,
     state = case when n.done then 'applied' else c.state end, agreed_at = case when n.done then coalesce(c.agreed_at, now()) else c.agreed_at end,
     answered_at = case when n.done then now() end from n join public.interworkspace_orders o on o.id = n.order_id where n.id = c.id;
 $function$

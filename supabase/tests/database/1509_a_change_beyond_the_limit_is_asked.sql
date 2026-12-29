@@ -3,7 +3,7 @@
 -- first sent. All else waits for a person, who reads why.
 -- Sessions of both owners, of the members who switched it on, an assistant and a third business. Rolled back.
 begin;
-select plan(42);
+select plan(48);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8001-%s', lpad((n + 509400000)::text, 12, '0'))::uuid
@@ -95,7 +95,7 @@ begin
   end if;
   select * into r from public.customer_order_revisions where order_id = s and status = 'draft';
   a := pg_temp.as_user(1, format('select public.save_customer_order_draft_v1(%L, %L, %s, %L, %L, %L, '''', '''', %L)::text', pg_temp.u(101), s, r.draft_version, pg_temp.u(301), r.ordered_on, r.requested_on,
-    (select jsonb_agg(case when e ->> 'line_id' = pg_temp.u(p_line)::text then e || p_fields else e end order by i) from jsonb_array_elements(r.lines) with ordinality x(e, i)
+    (select jsonb_agg(case when p_line is null or e ->> 'line_id' = pg_temp.u(p_line)::text then e || p_fields else e end order by i) from jsonb_array_elements(r.lines) with ordinality x(e, i)
       where p_fields is not null or e ->> 'line_id' <> pg_temp.u(p_line)::text)));
   if a like 'ERR%' then return a; end if;
   return pg_temp.confirm(p_k);
@@ -261,6 +261,7 @@ create or replace function pg_temp.limit_at(p_side text) returns text language s
     else pg_temp.as_user(2, format('select public.party_links_v1(%L, ''supplier'')::text', pg_temp.u(102))) end)) e where coalesce(e ->> 'id', e ->> 'link_id') in (pg_temp.u(501)::text, pg_temp.u(502)::text)
 $f$;
 
+-- A step whose answer an assertion below reads is not held to succeed: without the weighing the file still runs to its end.
 update public.workspaces set role_permissions = '{"admin": ["issueInvoices"], "member": ["managePurchases"]}' where id = pg_temp.u(102);
 -- ── without a limit ──
 do $do$ begin perform pg_temp.must(pg_temp.switch(3, 102, 502, true)); perform pg_temp.sells('first', pg_temp.line(11, 'Oak desk', '5', '100')); perform pg_temp.must(pg_temp.sets('first', 11, '{"unit_price": "150"}')); end $do$;
@@ -301,7 +302,7 @@ select is(pg_temp.sold_then('big', pg_temp.line(26, 'Desk', '5', '100'), '{"unit
 do $do$ begin perform pg_temp.buyer_limit(10, null); perform pg_temp.sells('creep', pg_temp.line(31, 'Desk', '1', '100')); end $do$;
 select is(pg_temp.then_sets('creep', pg_temp.line(31, '', '', ''), '{"unit_price": "104"}') || ' ' || pg_temp.then_sets('creep', pg_temp.line(31, '', '', ''), '{"unit_price": "108"}') || ' ' || pg_temp.then_sets('creep', pg_temp.line(31, '', '', ''), '{"unit_price": "112"}')
   || ' ' || pg_temp.then_sets('creep', pg_temp.line(31, '', '', ''), '{"unit_price": "116"}') || ' ' || pg_temp.then_sets('creep', pg_temp.line(31, '', '', ''), '{"unit_price": "120"}'), 'applied applied pending pending pending', 'of five changes of 4 percent each the third is asked about');
-do $do$ begin perform pg_temp.must(pg_temp.answer(2, 102, 'creep', 'seller')); end $do$;
+do $do$ begin perform (pg_temp.answer(2, 102, 'creep', 'seller')); end $do$;
 select is(pg_temp.bought('creep') || ' ' || pg_temp.then_sets('creep', pg_temp.line(31, '', '', ''), '{"unit_price": "121"}') || ' ' || pg_temp.why('creep'), 'draft 4: 1 Desk 1 12000 pending total 10000 12100 percent 10%', 'what a person took over is no new measure: the order as it was sent stays it');
 select is(pg_temp.sold_then('swap', pg_temp.line(32, 'Chair', '10', '50'), '{"unit_price": "100", "quantity": "5"}') || ' ' || pg_temp.why('swap'), 'pending price Chair 5000 10000 percent 10%', 'a higher price with a smaller quantity that gives the same total is seen');
 do $do$ begin perform pg_temp.buyer_limit(0, null); end $do$;
@@ -313,7 +314,7 @@ do $do$ begin perform pg_temp.sells('new', pg_temp.line(41, 'Desk', '5', '100'))
 select is(pg_temp.said('new') || ' ' || pg_temp.why('new'), 'seller 1 revise pending line_new Pin 100% 100000000c', 'a new line of a cent');
 do $do$ begin perform pg_temp.joined('gone', jsonb_build_array(pg_temp.line(43, 'Desk', '5', '100'), pg_temp.line(44, 'Pin', '1', '0.01'))); perform pg_temp.must(pg_temp.sets('gone', 44, null)); end $do$;
 select is(pg_temp.said('gone') || ' ' || pg_temp.why('gone'), 'seller 1 revise pending line_gone Pin 100% 100000000c', 'a line that goes');
-do $do$ begin perform pg_temp.must(pg_temp.answer(2, 102, 'gone', 'seller')); perform pg_temp.must(pg_temp.adds('gone', pg_temp.line(44, 'Pin', '1', '0.01'))); end $do$;
+do $do$ begin perform (pg_temp.answer(2, 102, 'gone', 'seller')); perform pg_temp.must(pg_temp.adds('gone', pg_temp.line(44, 'Pin', '1', '0.01'))); end $do$;
 select is(pg_temp.said('gone') || ' ' || pg_temp.why('gone'), 'seller 1 revise applied, seller 2 revise pending line_new Pin 100% 100000000c', 'and does not come back by itself once a person let it go');
 select is(pg_temp.sold_then('text', pg_temp.line(45, 'Oak desk', '5', '100'), '{"description": "Pine desk"}') || ' ' || pg_temp.why('text'), 'pending thing Pine desk 100% 100000000c', 'a line that says another thing');
 select is(pg_temp.sold_then('unit', pg_temp.line(46, 'Oak desk', '5', '100'), '{"unit": {"code": "box", "label": "box"}}') || ' ' || pg_temp.why('unit'), 'pending thing Oak desk 100% 100000000c', 'another unit');
@@ -348,8 +349,20 @@ do $do$ begin perform pg_temp.must(pg_temp.switch(6, 101, 501, true)); perform p
 select is(pg_temp.sold('wish') || ' ' || (pg_temp.reads(1, 101, 'wish') #>> '{changes,0,limits}'), 'confirmed: confirmed Stool 4 40 / draft Stool 5 40 {"percent": 25}', 'a wish within the seller''s limit becomes its draft');
 do $do$ begin perform pg_temp.must(pg_temp.confirm('wish')); perform pg_temp.must(pg_temp.wish('wish', jsonb_build_array(pg_temp.want('wish', 1, '6')))); end $do$;
 select is(pg_temp.sold('wish') || ' ' || pg_temp.why('wish', 1, 101), 'confirmed: confirmed Stool 5 40 total 16000 24000 percent 25%', 'one more is beyond the order as it was sent, and a person of the seller reads why');
-do $do$ begin perform pg_temp.must(pg_temp.answer(1, 101, 'wish', 'buyer')); perform pg_temp.must(pg_temp.confirm('wish')); end $do$;
+do $do$ begin perform (pg_temp.answer(1, 101, 'wish', 'buyer')); perform (pg_temp.confirm('wish')); end $do$;
 select is(pg_temp.stands('wish') || ' ' || pg_temp.bought('wish'), 'in_sync sent 4: 1 Stool 6 4000', 'that person takes it over all the same');
+
+-- a wish that waits is weighed again when the seller changes the order; it goes on waiting, whichever way that turns out
+do $do$ begin perform pg_temp.buyer_limit(100, null); perform pg_temp.buys('turn', 'Stool', '4', 4000); perform pg_temp.confirm('turn'); perform pg_temp.sets('turn', null, '{"unit_price": "44"}');
+  perform pg_temp.wish('turn', jsonb_build_array(pg_temp.want('turn', 1, '5'))); end $do$;
+create or replace function pg_temp.turned(p_price text) returns text language plpgsql as $f$
+begin
+  if p_price is not null then perform pg_temp.sets('turn', null, jsonb_build_object('unit_price', p_price)); end if;
+  return concat_ws(' ', (pg_temp.change('turn', 'buyer')).state, pg_temp.why('turn', 1, 101), '/', pg_temp.sold('turn'));
+end $f$;
+select is(pg_temp.turned(null), 'pending total 16000 22000 percent 25% / confirmed: confirmed Stool 4 44', 'a wish beyond the seller''s limit waits with its reason');
+select is(pg_temp.turned('40'), 'pending 25% / confirmed: confirmed Stool 4 40', 'the seller''s new price brings it within the limit: the reason goes, and it waits all the same');
+select is(pg_temp.turned('46'), 'pending total 16000 23000 percent 25% / confirmed: confirmed Stool 4 46', 'and a dearer one brings the reason back, with the newest total');
 
 -- ── a link of before ──
 do $do$ begin perform pg_temp.sells('open', pg_temp.line(61, 'Desk', '1', '100')); perform pg_temp.must(pg_temp.sets('open', 61, '{"unit_price": "900"}'));
@@ -362,10 +375,23 @@ select is(pg_temp.limit_at('buyer') || ' |' || pg_temp.limit_at('seller') || '| 
 select is(pg_temp.said('open') || pg_temp.bought('open'), (select said from before), 'no open order changes by it');
 do $do$ begin perform pg_temp.must(pg_temp.switch(3, 102, 502, true)); end $do$;
 select is(pg_temp.limit_at('buyer'), '0 notice', 'the notice stays until somebody confirms it');
+-- what What needs you says of it to user n of p_ws: the business of each link, by its source
+create or replace function pg_temp.notices(n int, p_ws int) returns text language sql as $f$
+  select coalesce((select string_agg(concat_ws(' ', f.key, f.value ->> 'count', (select string_agg(concat_ws(' ', l ->> 'business', case l ->> 'id' when pg_temp.u(501)::text then '501' when pg_temp.u(502)::text then '502' end,
+      case l ->> 'subject' when pg_temp.u(301)::text then 'customer' when pg_temp.u(401)::text then 'supplier' end), ', ') from jsonb_array_elements(f.value -> 'links') l)), ' + ' order by f.key)
+    from jsonb_each(w.said -> 'figures') f), 'nothing') || case when w.said -> 'failed' <> '[]' then ' failed ' || (w.said ->> 'failed') else '' end
+    from (select pg_temp.as_user(n, format('select public.workspace_waiting_v1(%L, ''{supplierLinkLimits,customerLinkLimits}'')::text', pg_temp.u(p_ws)))::jsonb as said) w
+$f$;
+do $do$ begin perform pg_temp.must(pg_temp.switch(6, 101, 501, true)); update public.billing_party_links set auto_limit_notice = true; end $do$;
+select is(concat_ws(' | ', pg_temp.notices(2, 102), pg_temp.notices(5, 102), pg_temp.notices(6, 101)), 'customerLinkLimits 0 + supplierLinkLimits 1 Seller 502 supplier | nothing | customerLinkLimits 1 Buyer 501 customer', 'What needs you names the business of each link with the notice, to whoever may set its limit alone');
+do $do$ begin perform pg_temp.flag(102, 'interWorkspaceOrders', false); perform pg_temp.must(pg_temp.switch(6, 101, 501, false)); end $do$;
+select is(concat_ws(' | ', pg_temp.notices(2, 102), pg_temp.notices(6, 101)), 'nothing | customerLinkLimits 0', 'not while linked orders are off, nor while the switch of the link is off');
+do $do$ begin perform pg_temp.flag(102, 'interWorkspaceOrders', true); end $do$;
 create or replace function pg_temp.confirms(n int, p_client boolean default false) returns text language sql as $f$
   select pg_temp.as_user(n, format('select public.confirm_counterpart_limit_v1(%L, %L, gen_random_uuid())::text', pg_temp.u(102), pg_temp.u(502)), p_client)
 $f$;
 select is(pg_temp.confirms(5) || pg_temp.confirms(2, true) || pg_temp.confirms(3) || pg_temp.confirms(2) || pg_temp.limit_at('buyer'), 'ERR DKN01ERR DKN01{"auto_limit_percent": 0}{"auto_limit_percent": 0}0', 'whoever may set the limit confirms it, and again it changes nothing');
+select is(pg_temp.notices(2, 102), 'customerLinkLimits 0 + supplierLinkLimits 0', 'and it is gone from What needs you once somebody confirmed it');
 do $do$ begin update public.party_links set state = 'revoked', revoked_at = now() where id = pg_temp.u(502); end $do$;
 select is(pg_temp.limited(2, 102, 502, 5, null), 'ERR DKQ22 no_link', 'a link that ended takes no limit');
 select is((select count(*)::int from information_schema.routine_privileges where routine_schema = 'public' and grantee in ('PUBLIC', 'anon', 'authenticated')
