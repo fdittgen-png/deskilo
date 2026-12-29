@@ -186,7 +186,7 @@ void main() {
     await _tap(tester, 'privacy-business-ws-2');
     await _tap(tester, 'privacy-who-can-see');
     expect(_key('read-failure'), findsOneWidget);
-    expect(_onPanel('nobody else'), findsNothing);
+    expect(_onPanel('Only you'), findsNothing);
 
     fakes.server.unanswered = null;
     await tester.tap(find.descendant(of: _key('read-failure'), matching: find.text('Try again')));

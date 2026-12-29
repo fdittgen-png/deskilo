@@ -2315,11 +2315,13 @@ Usted quiere saber quién puede leer qué sobre usted, y quién ha mirado realme
 
 1. Abra [Privacidad y datos](app:/privacy).
 2. Toque **Quién puede ver mis datos**. Si pertenece a varios negocios, abra **Privacidad y datos** desde Yo y elija allí primero el negocio: el panel lo nombra y responde por él, sea cual sea el que está abierto.
-3. Lea la regla de cada categoría, las personas que nombra hoy y **Quién accedió a sus datos**.
+3. Lea cada línea: de qué trata y, por su nombre, las personas que hoy pueden leerlo además de usted. **Solo usted.** significa que nadie más puede. **Empleo y remuneración**, **Expedientes de clientes** y **Documentos de facturación: acceso concedido** aparecen solo cuando le conciernen.
+4. Debajo, lea **Quién accedió a sus datos**. Si el negocio usa asistentes, **Asistentes y aplicaciones conectadas** abre la página con los que usted ha conectado.
 
 **Conviene saber**
 
 - Sus datos nunca se rastrean ni se venden. Los roles deciden quién los lee, y el servidor lo hace cumplir.
+- Los nombres son los de hoy: un rol nuevo o una cita posterior puede añadir a alguien.
 - La hoja enuncia la regla; no hay nada que activar en ella. Para elegir lo que ven los demás miembros de su perfil, use [Quién me ve](help:user.privacy.audiences).
 
 **Véase también:** [Quién me ve](help:user.privacy.audiences) · [Tus datos, tus derechos](help:user.privacy.consent)

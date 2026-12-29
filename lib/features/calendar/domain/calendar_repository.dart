@@ -62,6 +62,10 @@ class AccessMap {
     required this.membersAdmin,
     this.negotiations = const [],
     this.profile = const [],
+    this.billingDocuments,
+    this.personal,
+    this.pay,
+    this.clientRecords,
   });
 
   final List<String> finances;
@@ -74,13 +78,32 @@ class AccessMap {
   /// Empty once it is mine: nobody administers it but me.
   final List<String> profile;
 
+  /// The names of those who were given access of their own to my billing documents, as the list of the accesses shows
+  /// them: they need not be members. Empty text for an account without a name. Null when nobody was given any.
+  final List<String>? billingDocuments;
+
+  /// Who can read my address, my contact details or my birthday. Null when the server does not say.
+  final List<String>? personal;
+
+  /// Who can read the terms of my employment and my pay. Null when I have none here, or the server does not say.
+  final List<String>? pay;
+
+  /// Who can read the records kept about me as a client. Null when there is none, or the server does not say.
+  final List<String>? clientRecords;
+
+  /// Reads the server's answer. A line it does not send stays null: that is not the same as a line that names nobody.
   factory AccessMap.fromJson(Map<String, dynamic> json) {
     final r = JsonReader(json, context: 'calendar_access_map');
+    List<String>? sent(String key) => json[key] == null ? null : r.strings(key);
     return AccessMap(
       finances: r.strings('finances'),
       membersAdmin: r.strings('members_admin'),
       negotiations: r.strings('negotiations'),
       profile: r.strings('profile'),
+      billingDocuments: sent('billing_documents'),
+      personal: sent('personal'),
+      pay: sent('pay'),
+      clientRecords: sent('client_records'),
     );
   }
 
