@@ -71031,15 +71031,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockItemCostHelp =>
-      'TVA comprise. Sert uniquement à calculer le prix et n\'est pas enregistré.';
+      'TVA comprise. Sert uniquement à calculer le prix et n’est pas enregistré.';
 
   @override
   String get stockItemCostHelpNet =>
-      'Hors TVA. Sert uniquement à calculer le prix et n\'est pas enregistré.';
+      'Hors TVA. Sert uniquement à calculer le prix et n’est pas enregistré.';
 
   @override
   String get stockItemCostSeveral =>
-      'Cet article a plusieurs prix d\'achat. Saisissez celui à partir duquel le prix est calculé.';
+      'Cet article a plusieurs prix d’achat. Saisissez celui à partir duquel le prix est calculé.';
 
   @override
   String get stockItemEditDetails => 'Modifier l’article';
@@ -71251,7 +71251,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockItemReorderHelp =>
-      'Quand il en reste autant ou moins, l\'article est sur la liste de ce qu\'il faut commander.';
+      'Quand il en reste autant ou moins, l’article est sur la liste de ce qu’il faut commander.';
 
   @override
   String stockItemReorderNow(String quantity) {

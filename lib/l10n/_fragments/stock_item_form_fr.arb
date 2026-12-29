@@ -40,9 +40,9 @@
   "stockItemGroupRateGone": "Le taux de TVA que cet article reprend de son groupe n’est plus utilisé. Choisissez un taux ici ou modifiez-le dans le groupe.",
   "stockItemGone": "Cet article n’existe plus dans cette entreprise.",
   "stockItemCost": "Combien payez-vous pour une unité ?",
-  "stockItemCostHelp": "TVA comprise. Sert uniquement à calculer le prix et n'est pas enregistré.",
-  "stockItemCostHelpNet": "Hors TVA. Sert uniquement à calculer le prix et n'est pas enregistré.",
-  "stockItemCostSeveral": "Cet article a plusieurs prix d'achat. Saisissez celui à partir duquel le prix est calculé.",
+  "stockItemCostHelp": "TVA comprise. Sert uniquement à calculer le prix et n’est pas enregistré.",
+  "stockItemCostHelpNet": "Hors TVA. Sert uniquement à calculer le prix et n’est pas enregistré.",
+  "stockItemCostSeveral": "Cet article a plusieurs prix d’achat. Saisissez celui à partir duquel le prix est calculé.",
   "stockItemPriceFrom": "À partir de {cost} avec une marge de {margin}",
   "stockItemPriceFromNet": "À partir de {cost} hors TVA avec une marge de {margin} et une TVA de {rate}",
   "stockItemPriceRounded": "{sentence}, arrondi à {step}",
@@ -50,5 +50,5 @@
   "stockItemPartReorder": "seuil de réapprovisionnement",
   "stockItemReorderNow": "Enregistré maintenant : {quantity}",
   "stockItemPriceUse": "Utiliser la proposition : {price}",
-  "stockItemReorderHelp": "Quand il en reste autant ou moins, l'article est sur la liste de ce qu'il faut commander."
+  "stockItemReorderHelp": "Quand il en reste autant ou moins, l’article est sur la liste de ce qu’il faut commander."
 }
