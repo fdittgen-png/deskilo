@@ -54,6 +54,7 @@ scripts/client_record_disposal_race.sh
 scripts/employment_terms_race.sh
 scripts/session_room_reservation_race.sh
 scripts/session_room_hire_race.sh
+scripts/credit_note_cancel_race.sh
 scripts/invoice_void_return_race.sh
 scripts/counter_return_race.sh
 scripts/till_second_person_race.sh
