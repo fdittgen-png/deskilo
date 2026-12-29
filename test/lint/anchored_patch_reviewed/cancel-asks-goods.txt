@@ -1,12 +1,12 @@
 # restates eight functions from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which
 # carry every earlier patch; against them the change is the answer about the goods (void_invoice, request_invoice_void, its _v1,
 # financial_subject_command_v1, apply_validated_decision_0181, invoice_goods_return), a customer return that may follow a
-# corrected return (stock_return_v1) and the lines invoiced again (standalone_invoice_goods_post). pgTAP 1503 runs them.
-apply_validated_decision_0181@1503
-financial_subject_command_v1@1503
-invoice_goods_return@1503
-request_invoice_void@1503
-request_invoice_void_v1@1503
-standalone_invoice_goods_post@1503
-stock_return_v1@1503
-void_invoice@1503
+# corrected return (stock_return_v1) and the lines invoiced again (standalone_invoice_goods_post). pgTAP 1504 runs them.
+apply_validated_decision_0181@1504
+financial_subject_command_v1@1504
+invoice_goods_return@1504
+request_invoice_void@1504
+request_invoice_void_v1@1504
+standalone_invoice_goods_post@1504
+stock_return_v1@1504
+void_invoice@1504
