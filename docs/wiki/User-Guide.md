@@ -4332,6 +4332,13 @@ You cancel an invoice whose goods have already left. You say where they are, and
 - Did you say **Are back** by mistake? Correct that return in **Stock → Movements**: the goods are then with the customer again and stand in the list. **Show the list** takes you there.
 - **Invoice again** needs the right to issue invoices. **Received back** needs the right to move stock and the feature *Returns and corrections*.
 
+**A credit note.** You cancel a credit note whose goods lie in your stock. The same question stands for each line, with the place the goods lie at:
+
+- **Stay here**: nothing moves. Goods that left on a delivery can be sent again or credited anew; others can only be credited anew, and the dialog says so.
+- **Went out again**: the goods are booked from that place back to the customer. If they no longer lie there, nothing is cancelled, and the message names the goods and the place.
+
+If the order of these goods is closed, the dialog names it: **Stay here** opens it again. Its history shows the closing and the opening.
+
 **See also:** [Goods on an invoice](#goods-on-an-invoice) · [Returns, corrections and counts](#returns-corrections-and-counts) · [A customer's page and statement](#a-customers-page-and-statement)
 
 <!-- anchor: user.money.invoices.credit-note -->
@@ -4849,19 +4856,22 @@ A change was refused, or one of the two orders could not take it. The card then 
 
 **Audience:** Administrator · Owner
 
-You accept every order and every change of one linked business anyway. A switch at the link does it without anyone pressing a button.
+You accept the orders and the small changes of one linked business anyway. A switch at the link does it without anyone pressing a button, up to the limit you set.
 
 **Steps**
 
 1. Open the customer or the supplier and choose **Manage** under **Linked business**.
 2. Switch on **Take over by itself what … sends about orders**. Below it stands since when it is on and who switched it on.
-3. Switch it off in the same place whenever you like.
+3. Choose **Set the limit** and say up to how many percent, up to which amount, or both. Without a limit you are asked about every change.
+4. Switch it off in the same place whenever you like.
 
 **Good to know**
 
 - **Who may switch it.** It is off at first. For a customer you need the right **Issue invoices & match payments**, for a supplier the right **Capture supplier bills**.
-- **What is taken over.** An order that comes in becomes your draft. A supplier's change goes into your purchase order; a customer's change makes a changed draft of your sales order. A cancellation is followed. The card then says **Taken over by itself.**
-- **What waits for you.** A quote always does, and nothing is confirmed by itself. What cannot be taken over also waits, for example a change of goods that are on a bill, and everything once the person who switched it on has left or lost the right.
+- **What is taken over.** An order that comes in becomes your draft. A supplier's change within the limit goes into your purchase order; a customer's makes a changed draft of your sales order. A cancellation is followed. The card then says **Taken over by itself**, for a change with the limit it was within.
+- **How the limit is measured.** Always against the order as it was first sent, up and down, so many small changes do not add up unseen. The percent counts for the total and for the quantity and price of every line. The amount counts for the total and, line by line, for what a new price and a new quantity cost or save. So a higher price with a smaller quantity is seen even when the total stays.
+- **What waits for you.** A quote always does, and nothing is confirmed by itself. A change beyond the limit waits, and the card says why. Another currency, item, variant or unit, and a line that comes or goes, always wait. What cannot be taken over also waits, for example a change of goods that are on a bill, and everything once the person who switched it on has left or lost the right.
+- **Switched on before there was a limit.** The limit then starts at 0%, so changes ask you. A notice at the link says so until you choose **Understood** or set a limit.
 - **When it ends.** It ends with the link.
 
 **See also:** [Work with a linked business](#work-with-a-linked-business) · [When a shared order changes](#when-a-shared-order-changes)
@@ -7615,6 +7625,8 @@ You let your business move to another DesKilo server from the settings of the bu
 - After the last step nobody can write on the old server.
 - The code opens the copy once. The app shows it on this page only and keeps it nowhere on your device.
 
+On the new server the same page shows the owner **Who has come**: who confirmed with their code, who took their place without one, and who has not come yet.
+
 **See also:** [Who does what](Setup-Guide#move-a-business-to-another-server)
 
 <!-- anchor: user.workspace.moved -->
@@ -7624,11 +7636,26 @@ You let your business move to another DesKilo server from the settings of the bu
 
 A business can move to another DesKilo server. When you open it here afterwards, a page tells you first where it is now and since when. Nothing can be changed here any more; what you see is the state of that day.
 
-1. Press **Copy the address** and sign in on the new server with it.
-2. Press **Get my data** to download what is stored about you here.
-3. Press **See the business as it was** to look at it. You can read, not change.
+1. Press **Show my code**. The page shows a code that is yours alone. Copy it, or write it down.
+2. Press **Go there** and sign in on the new server, or press **Copy the address** and enter it by hand.
+3. On the new server open **I was a member before** and type the code.
+4. Press **Get my data** to download what is stored about you here.
+5. Press **See the business as it was** to look at it. You can read, not change.
 
 The owner also finds the way to **Move to another server** there.
+
+<!-- anchor: user.workspace.member-before -->
+### I was a member before
+
+**Audience:** Everyone
+
+Your business came to this server from another one. With the code of the old server you take your place in it again, with your bookings and documents.
+
+1. On the page on which you enter an invitation, press **I was a member before**.
+2. Type the code. Spaces, hyphens, small and large letters do not matter.
+3. Press **Confirm**, then **Open**.
+
+If you still had to be admitted before the move, you go on waiting here. After ten wrong codes in an hour you have to wait an hour. A paused membership has no code: ask the owner.
 
 <!-- anchor: user.workspace.settings.public-page -->
 ### Public workspace page

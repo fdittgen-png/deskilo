@@ -12,6 +12,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/backend/auth_secret_store.dart';
 import '../../../core/backend/backend_settings.dart';
+import '../../../core/backend/backend_uri.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/invite_uri.dart';
@@ -62,9 +63,25 @@ class PendingInvitations {
     );
   }
 
-  /// The kept invitation, when it is for [active] and still fresh. A
-  /// stale or unreadable one is dropped; one for another server stays.
+  /// What stands in the place of an invitation when the person follows their business to a new server.
+  static const _moved = 'deskilo:moved';
+
+  /// Keeps that the person goes to [target], the new server of a business. No code is in it: the person types that one there.
+  Future<void> keepMoved(BackendEndpoint target) =>
+      keep(InvitationDescriptor(code: '', target: BackendDescriptor(target)), _moved);
+
+  /// Whether the person came to [active] because their business did.
+  Future<bool> movedTo(BackendEndpoint? active) async => await _keptFor(active) == _moved;
+
+  /// The kept invitation, when it is for [active] and still fresh.
   Future<String?> offeredOn(BackendEndpoint? active) async {
+    final kept = await _keptFor(active);
+    return kept == _moved ? null : kept;
+  }
+
+  /// What is kept, when it is for [active] and still fresh. A
+  /// stale or unreadable one is dropped; one for another server stays.
+  Future<String?> _keptFor(BackendEndpoint? active) async {
     final Object? json;
     try {
       json = jsonDecode(await _store.read() ?? 'null');

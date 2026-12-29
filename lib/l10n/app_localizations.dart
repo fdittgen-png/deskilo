@@ -3797,6 +3797,12 @@ abstract class AppLocalizations {
   /// **'Yours'**
   String get attentionKindYours;
 
+  /// Line of What needs you: since the limit came, changes of orders with this linked business ask; the line opens the record where the limit is set.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up to where changes from {business} are taken over by themselves'**
+  String attentionLinkLimit(String business);
+
   /// Line of What needs you: one delivered credit note (number: a reference; amount: arrives formatted)
   ///
   /// In en, this message translates to:
@@ -16165,6 +16171,30 @@ abstract class AppLocalizations {
   /// **'This server cannot let a business go yet. Its operator has to update it first.'**
   String get businessMoveUnknownHere;
 
+  /// The button that copies the own code.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the code'**
+  String get businessMovedCodeCopy;
+
+  /// Asking for the own code failed for another reason than a refusal.
+  ///
+  /// In en, this message translates to:
+  /// **'The code could not be read. Check your connection and try again.'**
+  String get businessMovedCodeFailed;
+
+  /// Under the own code: what to do with it. page is the name of the page on the new server.
+  ///
+  /// In en, this message translates to:
+  /// **'With this code the new server knows that it is you. Sign in there, open \"{page}\" and type it.'**
+  String businessMovedCodeMeans(String page);
+
+  /// The button on the old server that asks for the own code.
+  ///
+  /// In en, this message translates to:
+  /// **'Show my code'**
+  String get businessMovedCodeShow;
+
   /// The button that copies the address of the new server.
   ///
   /// In en, this message translates to:
@@ -16176,6 +16206,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Get my data'**
   String get businessMovedData;
+
+  /// The button that opens the new server of a moved business.
+  ///
+  /// In en, this message translates to:
+  /// **'Go there'**
+  String get businessMovedGo;
+
+  /// The new server did not answer.
+  ///
+  /// In en, this message translates to:
+  /// **'No DesKilo server answers at {address}. Check your connection and try again.'**
+  String businessMovedGoNoAnswer(String address);
+
+  /// The address answers as another installation than the one the business went to.
+  ///
+  /// In en, this message translates to:
+  /// **'At {address} another server answers than the one your business went to. Do not sign in there. Ask the owner of the business.'**
+  String businessMovedGoOther(String address);
 
   /// The button that goes on into the business that has moved; it can only be read.
   ///
@@ -16195,7 +16243,7 @@ abstract class AppLocalizations {
   /// **'This business has not moved.'**
   String get businessMovedNot;
 
-  /// How a member goes on: there is no button that opens the new server yet.
+  /// How a member goes on: with the button that opens the new server, or by hand with the address.
   ///
   /// In en, this message translates to:
   /// **'To go on with the business, sign in on the new server with its address.'**
@@ -20980,6 +21028,12 @@ abstract class AppLocalizations {
   /// **'Taken over by itself.'**
   String get counterpartTakenByItself;
 
+  /// On an order: the last change was within the limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken over by itself, within your limit of {limit}.'**
+  String counterpartTakenWithin(String limit);
+
   /// the card of an order shared with a linked business, on its quote, sales order or purchase order
   ///
   /// In en, this message translates to:
@@ -21039,6 +21093,93 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wanted on {now}, was {before}'**
   String counterpartWantedChanged(String now, String before);
+
+  /// Why a change asks.
+  ///
+  /// In en, this message translates to:
+  /// **'The currency is another one. That always asks you.'**
+  String get counterpartWhyCurrency;
+
+  /// Why a change asks.
+  ///
+  /// In en, this message translates to:
+  /// **'{line} is no longer on the order. That always asks you.'**
+  String counterpartWhyLineGone(String line);
+
+  /// Why a change asks.
+  ///
+  /// In en, this message translates to:
+  /// **'{line} is a new line. That always asks you.'**
+  String counterpartWhyLineNew(String line);
+
+  /// Why a change asks: no limit is set.
+  ///
+  /// In en, this message translates to:
+  /// **'You have set no limit, so every change asks you.'**
+  String get counterpartWhyNoLimit;
+
+  /// Why a change asks: the price of one line.
+  ///
+  /// In en, this message translates to:
+  /// **'The price of {line} goes from {was} to {now}. That is more than the {limit} you take over by yourself.'**
+  String counterpartWhyPrice(String line, String was, String now, String limit);
+
+  /// Why a change asks: what the new price of one line comes to, in money. The amounts arrive formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'The price of {line} goes from {was} to {now}. For the quantity first sent, that comes to more than the {limit} you take over by yourself.'**
+  String counterpartWhyPriceCost(
+    String line,
+    String was,
+    String now,
+    String limit,
+  );
+
+  /// Why a change asks: the quantity of one line.
+  ///
+  /// In en, this message translates to:
+  /// **'The quantity of {line} goes from {was} to {now}. That is more than the {limit} you take over by yourself.'**
+  String counterpartWhyQuantity(
+    String line,
+    String was,
+    String now,
+    String limit,
+  );
+
+  /// Why a change asks: what the new quantity of one line comes to, in money. The amounts arrive formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'The quantity of {line} goes from {was} to {now}. At the price first sent, that comes to more than the {limit} you take over by yourself.'**
+  String counterpartWhyQuantityCost(
+    String line,
+    String was,
+    String now,
+    String limit,
+  );
+
+  /// Why a change asks: another item, variant or unit.
+  ///
+  /// In en, this message translates to:
+  /// **'{line} is another item, variant or unit than before. That always asks you.'**
+  String counterpartWhyThing(String line);
+
+  /// Why a change asks: the total.
+  ///
+  /// In en, this message translates to:
+  /// **'The total falls from {was} to {now}. That is more than the {limit} you take over by yourself.'**
+  String counterpartWhyTotalDown(String was, String now, String limit);
+
+  /// Why a change asks: the total.
+  ///
+  /// In en, this message translates to:
+  /// **'The total rises from {was} to {now}. That is more than the {limit} you take over by yourself.'**
+  String counterpartWhyTotalUp(String was, String now, String limit);
+
+  /// Why a change asks: it cannot be measured.
+  ///
+  /// In en, this message translates to:
+  /// **'Something changed that no limit measures. That always asks you.'**
+  String get counterpartWhyUnknown;
 
   /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
   ///
@@ -22263,6 +22404,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{amount} to pay back'**
   String creditStoryToPayBack(String amount);
+
+  /// Question before a credit note is marked erroneous; the same as invoiceVoidConfirm for an invoice. number is the reference of the credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark credit note {number} as erroneous? This cannot be undone.'**
+  String creditVoidConfirm(String number);
+
+  /// below the answers, when goods that stay can be sent again
+  ///
+  /// In en, this message translates to:
+  /// **'What stays here can be sent again or credited anew.'**
+  String get creditVoidGoodsAgain;
+
+  /// Below a line of goods of a credit note to cancel whose goods cannot be sent again.
+  ///
+  /// In en, this message translates to:
+  /// **'Can only be credited anew.'**
+  String get creditVoidGoodsCreditOnly;
+
+  /// answer: those goods left again for the customer
+  ///
+  /// In en, this message translates to:
+  /// **'Went out again'**
+  String get creditVoidGoodsGone;
+
+  /// answer: the goods a cancelled credit note brought in stay in the stock
+  ///
+  /// In en, this message translates to:
+  /// **'Stay here'**
+  String get creditVoidGoodsHere;
+
+  /// why a credit note was not cancelled: goods said to have left lie elsewhere
+  ///
+  /// In en, this message translates to:
+  /// **'No longer at {place}: {goods}. Nothing was cancelled.'**
+  String creditVoidGoodsNotThere(String goods, String place);
+
+  /// Below a line of goods of a credit note to cancel that left on a closed order; number is the reference of the order. The words in quotes are the answer creditVoidGoodsHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number} is closed. “Stay here” opens it again.'**
+  String creditVoidGoodsOrderClosed(String number);
+
+  /// the place the goods lie at, under the line
+  ///
+  /// In en, this message translates to:
+  /// **'Place: {place}'**
+  String creditVoidGoodsPlace(String place);
+
+  /// Said once a credit note was marked erroneous.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note marked as erroneous.'**
+  String get creditVoided;
 
   /// the other addresses in a customer's record: a label, a hint or a refusal
   ///
@@ -31144,6 +31339,12 @@ abstract class AppLocalizations {
   /// **'Open the purchase document'**
   String get eventOpenSource;
 
+  /// the line of an event: cancelling a credit note opened a closed order again; the number is the order reference
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number} is open again'**
+  String eventOrderOpenAgain(String number);
+
   /// #3067 the name of the status mark on an event row
   ///
   /// In en, this message translates to:
@@ -32049,6 +32250,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{lines, plural, one{Goods of one line: are back} other{Goods of {lines} lines: are back}}'**
   String eventVoidGoodsBack(int lines);
+
+  /// what whoever approves the cancellation of a credit note reads
+  ///
+  /// In en, this message translates to:
+  /// **'{lines, plural, one{Goods of one line: went out again} other{Goods of {lines} lines: went out again}}'**
+  String eventVoidGoodsGone(int lines);
+
+  /// what whoever approves the cancellation of a credit note reads
+  ///
+  /// In en, this message translates to:
+  /// **'{lines, plural, one{Goods of one line: stay here} other{Goods of {lines} lines: stay here}}'**
+  String eventVoidGoodsHere(int lines);
 
   /// Goods of a cancelled invoice: eventVoidGoodsOut
   ///
@@ -54696,7 +54909,7 @@ abstract class AppLocalizations {
   /// the switch at a link: what the linked business sends about orders is taken over by itself
   ///
   /// In en, this message translates to:
-  /// **'Off at first. When it is on, an order from {business} or a change to one is accepted without anyone pressing a button. A quote always waits for a person. Nothing is confirmed by itself. What cannot be taken over waits for you.'**
+  /// **'Off at first. When it is on, an order from {business} is accepted without anyone pressing a button, and so is a change to one within the limit you set. You are asked about every other change. A quote always waits for a person. Nothing is confirmed by itself. What cannot be taken over waits for you.'**
   String linkAutoAcceptHint(String business);
 
   /// the switch at a link: what the linked business sends about orders is taken over by itself
@@ -54716,6 +54929,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On since {date}, switched on by {person}.'**
   String linkAutoAcceptSinceBy(String date, String person);
+
+  /// Field for the amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to which amount'**
+  String get linkAutoLimitAmountField;
+
+  /// Two limits that both count: a percent and an amount, both arrive formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} and {amount}'**
+  String linkAutoLimitBoth(String percent, String amount);
+
+  /// How the limit is measured, above its two fields.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured against the order as it was first sent, up and down. The percent counts for the total and for the quantity and price of every line. The amount counts for the total and, line by line, for what a new price and a new quantity cost or save. Leave both empty to be asked about every change. Another currency, item, variant or unit, and a line that comes or goes, always ask you.'**
+  String get linkAutoLimitMeasure;
+
+  /// Below the switch: no limit is set.
+  ///
+  /// In en, this message translates to:
+  /// **'No limit is set: every change of a line or a price asks you.'**
+  String get linkAutoLimitNone;
+
+  /// Shown until confirmed on a link that was switched on before the limit existed.
+  ///
+  /// In en, this message translates to:
+  /// **'New: changes to linked orders ask you now, because the limit starts at {limit}. Here you set what is taken over by itself.'**
+  String linkAutoLimitNotice(String limit);
+
+  /// Field for the percent.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to how many percent'**
+  String get linkAutoLimitPercentField;
+
+  /// Under the field for the percent.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a percent between 0 and 100 with at most one decimal.'**
+  String get linkAutoLimitPercentWrong;
+
+  /// Confirms the notice about the limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Understood'**
+  String get linkAutoLimitSeen;
+
+  /// Button and title of the form for the limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the limit'**
+  String get linkAutoLimitSet;
+
+  /// Below the switch: up to which limit a change is taken over.
+  ///
+  /// In en, this message translates to:
+  /// **'A change of up to {limit} is taken over by itself. A larger one asks you.'**
+  String linkAutoLimitSome(String limit);
 
   /// Snack: a link to a web page, an e-mail or a telephone number was not opened by the system
   ///
@@ -60105,6 +60378,72 @@ abstract class AppLocalizations {
   /// **'Badges'**
   String get memberBadgesTooltip;
 
+  /// The button that sends the code.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get memberBeforeConfirm;
+
+  /// The code was right.
+  ///
+  /// In en, this message translates to:
+  /// **'It is confirmed: you are a member of {name} again.'**
+  String memberBeforeConfirmed(String name);
+
+  /// Sending the code or opening the business failed, for another reason than a refusal.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Check your connection and try again; you can use the same code.'**
+  String get memberBeforeFailed;
+
+  /// The field for the code.
+  ///
+  /// In en, this message translates to:
+  /// **'Code of the old server'**
+  String get memberBeforeField;
+
+  /// Under the field: how exactly the code has to be typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Spaces, hyphens, small and large letters do not matter.'**
+  String get memberBeforeHelp;
+
+  /// What the page is for. button is the name of the button on the old server.
+  ///
+  /// In en, this message translates to:
+  /// **'Your business came here from another server. Open the business there, press \"{button}\" and type the code here.'**
+  String memberBeforeIntro(String button);
+
+  /// The field was left empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the code first.'**
+  String get memberBeforeMissing;
+
+  /// The button that opens the business.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get memberBeforeOpen;
+
+  /// The page on the new server on which a person confirms with the code of the old one, and the way to it.
+  ///
+  /// In en, this message translates to:
+  /// **'I was a member before'**
+  String get memberBeforeTitle;
+
+  /// After a wrong code: how the wrong ones are counted.
+  ///
+  /// In en, this message translates to:
+  /// **'After ten wrong codes in an hour you have to wait an hour.'**
+  String get memberBeforeTries;
+
+  /// Added when the person was still waiting for admission before the move.
+  ///
+  /// In en, this message translates to:
+  /// **'The business still has to admit you. Until then you wait here as you did before the move.'**
+  String get memberBeforeWaits;
+
   /// #3618 members at the desk: bookings tab empty
   ///
   /// In en, this message translates to:
@@ -62120,6 +62459,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{free}/{total}'**
   String monthFreeCount(int free, int total);
+
+  /// A person who confirmed with the code.
+  ///
+  /// In en, this message translates to:
+  /// **'Came on {date}'**
+  String movePeopleCode(String date);
+
+  /// How many of the people of the business have come with the code of the old server. The owner is not counted.
+  ///
+  /// In en, this message translates to:
+  /// **'{came, plural, one{{came}} other{{came}}} of {all, plural, one{{all} person} other{{all} people}} came with their code'**
+  String movePeopleCount(int came, int all);
+
+  /// Beside the count: how many took their place without a code.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} person} other{{count} people}} without a code'**
+  String movePeopleCountWithout(int count);
+
+  /// A person of whom no name is known.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a name'**
+  String get movePeopleNameless;
+
+  /// The search found nobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has this name.'**
+  String get movePeopleNone;
+
+  /// A paused member who has not confirmed yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Has not come yet. The membership is paused, so the old server shows no code.'**
+  String get movePeoplePaused;
+
+  /// The search field of the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get movePeopleSearch;
+
+  /// Heading of the list of the owner on the new server.
+  ///
+  /// In en, this message translates to:
+  /// **'Who has come'**
+  String get movePeopleTitle;
+
+  /// A person who has not confirmed yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Has not come yet'**
+  String get movePeopleWaiting;
+
+  /// A person who took the place without the code of the old server.
+  ///
+  /// In en, this message translates to:
+  /// **'Came on {date} without a code'**
+  String movePeopleWithout(String date);
+
+  /// The same, in the live room and in the test room.
+  ///
+  /// In en, this message translates to:
+  /// **'Came on {date} without a code, in both rooms'**
+  String movePeopleWithoutBoth(String date);
+
+  /// The same, where only the record of the live room was taken so.
+  ///
+  /// In en, this message translates to:
+  /// **'Came on {date} without a code, in the live room'**
+  String movePeopleWithoutLive(String date);
+
+  /// Explains what it means that somebody came without a code.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a code, nothing proves that it is the same person as on the old server. Ask them.'**
+  String get movePeopleWithoutMeans;
+
+  /// The same, where only the record of the test room was taken so.
+  ///
+  /// In en, this message translates to:
+  /// **'Came on {date} without a code, in the test room'**
+  String movePeopleWithoutTest(String date);
 
   /// In movedValueSentence: whether the item is active.
   ///
@@ -64766,6 +65189,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Changed'**
   String get orderEventOther;
+
+  /// the history of an order: its closed rest is open again
+  ///
+  /// In en, this message translates to:
+  /// **'Rest open again'**
+  String get orderEventReopened;
+
+  /// the history of an order: its closed rest is open again, with the credit note whose cancellation did it; the number is the credit note reference
+  ///
+  /// In en, this message translates to:
+  /// **'Rest open again: credit note {number} cancelled'**
+  String orderEventReopenedBy(String number);
 
   /// A step in the history of an order.
   ///
@@ -81694,6 +82129,54 @@ abstract class AppLocalizations {
   /// **'The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved.'**
   String get refusalMoneyLocaleLocked;
 
+  /// DKR30, reason member_already
+  ///
+  /// In en, this message translates to:
+  /// **'This account is a member of the business already. Sign in with the account the code belongs to.'**
+  String get refusalMoveCodeMember;
+
+  /// DKR31: the business rests on the new server
+  ///
+  /// In en, this message translates to:
+  /// **'The business does not work here at the moment. Try again later.'**
+  String get refusalMoveCodeRests;
+
+  /// DKR29, reason taken: another account got this membership without the code; day arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Another account took your place on {day}. Tell the owner of the business.'**
+  String refusalMoveCodeTaken(String day);
+
+  /// DKR32, reason tries
+  ///
+  /// In en, this message translates to:
+  /// **'Too many wrong codes. Wait an hour, then try again.'**
+  String get refusalMoveCodeTries;
+
+  /// DKR28, reason unknown
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody waits here with this code. Read it again on the old server.'**
+  String get refusalMoveCodeUnknown;
+
+  /// DKR29, reason used: somebody confirmed with this code before; day arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'This code was used on {day}. If that was not you, tell the owner of the business.'**
+  String refusalMoveCodeUsed(String day);
+
+  /// DKR35: the membership ended meanwhile, or a rule of the business refuses it
+  ///
+  /// In en, this message translates to:
+  /// **'The business does not let this membership in any more. Ask its owner.'**
+  String get refusalMoveGone;
+
+  /// DKR33, reason no_code: on the old server
+  ///
+  /// In en, this message translates to:
+  /// **'There is no code for you here: the business has not moved, or it moved without one. Ask its owner.'**
+  String get refusalMoveNoCode;
+
   /// DKR27, reason not_owner
   ///
   /// In en, this message translates to:
@@ -81705,6 +82188,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This place was made for another business.'**
   String get refusalMoveOtherBusiness;
+
+  /// DKR34, reason paused: on the old server
+  ///
+  /// In en, this message translates to:
+  /// **'Your membership is paused, so there is no code for you. Ask the owner of the business.'**
+  String get refusalMovePaused;
 
   /// DKR27, reason place_taken
   ///
@@ -89405,7 +89894,7 @@ abstract class AppLocalizations {
   /// never shown: everyday words, separated by commas, that lead the search to the function "Stock: items, places, deliveries, moves"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
-  /// **'inventory, warehouse, products, cupboard, storage room, delivered not invoiced, goods still with the customer, received back, goods of a cancelled invoice'**
+  /// **'inventory, warehouse, products, cupboard, storage room, delivered not invoiced, goods still with the customer, received back, goods of a cancelled invoice, goods of a cancelled credit note, open an order again'**
   String get searchWordsFunctionStockManagement;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "What an item is made of"; words a person would type, not a translation

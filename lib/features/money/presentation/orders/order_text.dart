@@ -171,6 +171,10 @@ String orderEventText(AppLocalizations l10n, OrderEvent e) => switch (e.kind) {
     null => l10n.orderStatusInvoiced,
   },
   OrderEventKind.closed => l10n.orderEventClosed,
+  OrderEventKind.reopened => switch (e.invoiceNumber) {
+    final number? => l10n.orderEventReopenedBy(number),
+    null => l10n.orderEventReopened,
+  },
   OrderEventKind.cancelled => l10n.orderEventCancelled,
   OrderEventKind.unknown => l10n.orderEventOther,
 };

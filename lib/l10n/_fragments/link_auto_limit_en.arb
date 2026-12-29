@@ -1,0 +1,252 @@
+{
+  "linkAutoLimitBoth": "{percent} and {amount}",
+  "@linkAutoLimitBoth": {
+    "description": "Two limits that both count: a percent and an amount, both arrive formatted.",
+    "placeholders": {
+      "percent": {
+        "type": "String",
+        "example": "5%"
+      },
+      "amount": {
+        "type": "String",
+        "example": "€50.00",
+        "description": "the amount, arrives formatted in the currency of the order"
+      }
+    }
+  },
+  "linkAutoLimitNone": "No limit is set: every change of a line or a price asks you.",
+  "@linkAutoLimitNone": {
+    "description": "Below the switch: no limit is set."
+  },
+  "linkAutoLimitSome": "A change of up to {limit} is taken over by itself. A larger one asks you.",
+  "@linkAutoLimitSome": {
+    "description": "Below the switch: up to which limit a change is taken over.",
+    "placeholders": {
+      "limit": {
+        "type": "String",
+        "example": "5%"
+      }
+    }
+  },
+  "linkAutoLimitSet": "Set the limit",
+  "@linkAutoLimitSet": {
+    "description": "Button and title of the form for the limit."
+  },
+  "linkAutoLimitSeen": "Understood",
+  "@linkAutoLimitSeen": {
+    "description": "Confirms the notice about the limit."
+  },
+  "linkAutoLimitNotice": "New: changes to linked orders ask you now, because the limit starts at {limit}. Here you set what is taken over by itself.",
+  "@linkAutoLimitNotice": {
+    "description": "Shown until confirmed on a link that was switched on before the limit existed.",
+    "placeholders": {
+      "limit": {
+        "type": "String",
+        "example": "0%",
+        "description": "the percent it starts at, arrives formatted"
+      }
+    }
+  },
+  "linkAutoLimitMeasure": "Measured against the order as it was first sent, up and down. The percent counts for the total and for the quantity and price of every line. The amount counts for the total and, line by line, for what a new price and a new quantity cost or save. Leave both empty to be asked about every change. Another currency, item, variant or unit, and a line that comes or goes, always ask you.",
+  "@linkAutoLimitMeasure": {
+    "description": "How the limit is measured, above its two fields."
+  },
+  "linkAutoLimitPercentField": "Up to how many percent",
+  "@linkAutoLimitPercentField": {
+    "description": "Field for the percent."
+  },
+  "linkAutoLimitAmountField": "Up to which amount",
+  "@linkAutoLimitAmountField": {
+    "description": "Field for the amount."
+  },
+  "linkAutoLimitPercentWrong": "Enter a percent between 0 and 100 with at most one decimal.",
+  "@linkAutoLimitPercentWrong": {
+    "description": "Under the field for the percent."
+  },
+  "counterpartTakenWithin": "Taken over by itself, within your limit of {limit}.",
+  "@counterpartTakenWithin": {
+    "description": "On an order: the last change was within the limit.",
+    "placeholders": {
+      "limit": {
+        "type": "String",
+        "example": "5%"
+      }
+    }
+  },
+  "counterpartWhyNoLimit": "You have set no limit, so every change asks you.",
+  "@counterpartWhyNoLimit": {
+    "description": "Why a change asks: no limit is set."
+  },
+  "counterpartWhyCurrency": "The currency is another one. That always asks you.",
+  "@counterpartWhyCurrency": {
+    "description": "Why a change asks."
+  },
+  "counterpartWhyLineNew": "{line} is a new line. That always asks you.",
+  "@counterpartWhyLineNew": {
+    "description": "Why a change asks.",
+    "placeholders": {
+      "line": {
+        "type": "String",
+        "example": "Oak desk"
+      }
+    }
+  },
+  "counterpartWhyLineGone": "{line} is no longer on the order. That always asks you.",
+  "@counterpartWhyLineGone": {
+    "description": "Why a change asks.",
+    "placeholders": {
+      "line": {
+        "type": "String",
+        "example": "Oak desk"
+      }
+    }
+  },
+  "counterpartWhyThing": "{line} is another item, variant or unit than before. That always asks you.",
+  "@counterpartWhyThing": {
+    "description": "Why a change asks: another item, variant or unit.",
+    "placeholders": {
+      "line": {
+        "type": "String",
+        "example": "Oak desk"
+      }
+    }
+  },
+  "counterpartWhyTotalUp": "The total rises from {was} to {now}. That is more than the {limit} you take over by yourself.",
+  "@counterpartWhyTotalUp": {
+    "description": "Why a change asks: the total.",
+    "placeholders": {
+      "was": {
+        "type": "String",
+        "example": "€500.00"
+      },
+      "now": {
+        "type": "String",
+        "example": "€750.00"
+      },
+      "limit": {
+        "type": "String",
+        "example": "5%"
+      }
+    }
+  },
+  "counterpartWhyTotalDown": "The total falls from {was} to {now}. That is more than the {limit} you take over by yourself.",
+  "@counterpartWhyTotalDown": {
+    "description": "Why a change asks: the total.",
+    "placeholders": {
+      "was": {
+        "type": "String",
+        "example": "€500.00"
+      },
+      "now": {
+        "type": "String",
+        "example": "€750.00"
+      },
+      "limit": {
+        "type": "String",
+        "example": "5%"
+      }
+    }
+  },
+  "counterpartWhyPrice": "The price of {line} goes from {was} to {now}. That is more than the {limit} you take over by yourself.",
+  "@counterpartWhyPrice": {
+    "description": "Why a change asks: the price of one line.",
+    "placeholders": {
+      "line": {
+        "type": "String",
+        "example": "Oak desk"
+      },
+      "was": {
+        "type": "String",
+        "example": "€500.00"
+      },
+      "now": {
+        "type": "String",
+        "example": "€750.00"
+      },
+      "limit": {
+        "type": "String",
+        "example": "5%"
+      }
+    }
+  },
+  "counterpartWhyQuantity": "The quantity of {line} goes from {was} to {now}. That is more than the {limit} you take over by yourself.",
+  "@counterpartWhyQuantity": {
+    "description": "Why a change asks: the quantity of one line.",
+    "placeholders": {
+      "line": {
+        "type": "String",
+        "example": "Oak desk"
+      },
+      "was": {
+        "type": "String",
+        "example": "10"
+      },
+      "now": {
+        "type": "String",
+        "example": "15"
+      },
+      "limit": {
+        "type": "String",
+        "example": "5%"
+      }
+    }
+  },
+  "counterpartWhyPriceCost": "The price of {line} goes from {was} to {now}. For the quantity first sent, that comes to more than the {limit} you take over by yourself.",
+  "@counterpartWhyPriceCost": {
+    "description": "Why a change asks: what the new price of one line comes to, in money. The amounts arrive formatted.",
+    "placeholders": {
+      "line": {
+        "type": "String",
+        "example": "Oak desk"
+      },
+      "was": {
+        "type": "String",
+        "example": "€500.00"
+      },
+      "now": {
+        "type": "String",
+        "example": "€750.00"
+      },
+      "limit": {
+        "type": "String",
+        "example": "€100.00"
+      }
+    }
+  },
+  "counterpartWhyQuantityCost": "The quantity of {line} goes from {was} to {now}. At the price first sent, that comes to more than the {limit} you take over by yourself.",
+  "@counterpartWhyQuantityCost": {
+    "description": "Why a change asks: what the new quantity of one line comes to, in money. The amounts arrive formatted.",
+    "placeholders": {
+      "line": {
+        "type": "String",
+        "example": "Oak desk"
+      },
+      "was": {
+        "type": "String",
+        "example": "10"
+      },
+      "now": {
+        "type": "String",
+        "example": "15"
+      },
+      "limit": {
+        "type": "String",
+        "example": "€100.00"
+      }
+    }
+  },
+  "counterpartWhyUnknown": "Something changed that no limit measures. That always asks you.",
+  "@counterpartWhyUnknown": {
+    "description": "Why a change asks: it cannot be measured."
+  },
+  "attentionLinkLimit": "Set up to where changes from {business} are taken over by themselves",
+  "@attentionLinkLimit": {
+    "description": "Line of What needs you: since the limit came, changes of orders with this linked business ask; the line opens the record where the limit is set.",
+    "placeholders": {
+      "business": {
+        "type": "String",
+        "example": "Atelier Nord"
+      }
+    }
+  }
+}

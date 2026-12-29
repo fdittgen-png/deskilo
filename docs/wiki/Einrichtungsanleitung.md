@@ -410,6 +410,7 @@ Ein Betrieb kann ganz auf einen anderen DesKilo-Server gehen, mit allem, was dar
 | **Betreiber des neuen Servers** | Spielt die Kopie ein und gibt eine Quittung zurück. |
 | **Betreiber des alten Servers** | Gibt den Betrieb mit dieser Quittung ab. |
 | **Inhaber** | Liest den Code auf derselben Seite und gibt ihn dem Betreiber des neuen Servers, der den Betrieb damit startet. |
+| **Mitglieder** | Lesen jeweils einen Code auf dem alten Server und geben ihn auf dem neuen unter **Ich war schon Mitglied** ein. |
 
 Ein Betrieb mit Mitgliedern zieht noch nicht um.
 

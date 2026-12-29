@@ -124,6 +124,32 @@ class FakeEventRepository implements EventRepository {
     ),
   );
 
+  /// Files that the order [orderId], numbered [number] and once closed for [reason], is open again because [actorId] cancelled
+  /// the [credit] note: an entry of its own beside the cancellation, applied when it is written.
+  void recordOrderOpenAgain(
+    String actorId, {
+    required ({String id, String number, int totalCents}) credit,
+    required ({String id, String number, String reason}) order,
+  }) => events.add(
+    WorkspaceEvent(
+      id: 'order-open-${events.length + 1}',
+      workspaceId: workspaceId,
+      type: EventType.invoiceVoid,
+      action: EventAction.created,
+      actorMemberId: actorId,
+      subjectMemberId: actorId,
+      payload: {
+        'invoice_id': credit.id,
+        'number': credit.number,
+        'amount_cents': credit.totalCents.abs(),
+        'order_opened_again': {'order_id': order.id, 'number': order.number, 'reason': order.reason},
+        if (testSide()) 'test_side': true,
+      },
+      status: EventStatus.applied,
+      createdAt: now(),
+    ),
+  );
+
   /// The confirmed expenses with the moment each was decided.
   Iterable<DemoConfirmedExpense> confirmedExpenses() => [
     for (final e in events)

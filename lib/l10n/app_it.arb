@@ -1079,6 +1079,7 @@
   "attentionKindSpoken": "{kind}, {count, plural, one{1 riga} other{{count} righe}}",
   "attentionKindWork": "Lavoro che aspetta",
   "attentionKindYours": "Per lei",
+  "attentionLinkLimit": "Stabilire fino a dove le modifiche di {business} sono accettate da sole",
   "attentionLinkedCredit": "Nota di credito {number} di {seller} · {amount}",
   "attentionLinkedInvoice": "Fattura {number} di {seller} · {amount}",
   "attentionLinkedInvoiceDue": "Fattura {number} di {seller} · {amount} · scade il {day}",
@@ -5334,8 +5335,15 @@
   "businessMoveStandsIn": "Si trova in: {country}",
   "businessMoveTitle": "Trasferire su un altro server",
   "businessMoveUnknownHere": "Questo server non può ancora lasciar andare un’attività. Il suo gestore deve prima aggiornarlo.",
+  "businessMovedCodeCopy": "Copia il codice",
+  "businessMovedCodeFailed": "Non è stato possibile leggere il codice. Controlli la connessione e riprovi.",
+  "businessMovedCodeMeans": "Con questo codice il nuovo server la riconosce. Acceda lì, apra «{page}» e lo scriva.",
+  "businessMovedCodeShow": "Mostra il mio codice",
   "businessMovedCopy": "Copia l’indirizzo",
   "businessMovedData": "Ottieni i miei dati",
+  "businessMovedGo": "Vai lì",
+  "businessMovedGoNoAnswer": "Nessun server DesKilo risponde a {address}. Controlli la connessione e riprovi.",
+  "businessMovedGoOther": "A {address} risponde un server diverso da quello in cui è andata la sua attività. Non acceda lì. Chieda al titolare dell’attività.",
   "businessMovedLook": "Vedi l’attività com’era",
   "businessMovedMeans": "Qui non si può più modificare nulla. Ciò che vede qui è lo stato di quel giorno.",
   "businessMovedNot": "Questa attività non si è trasferita.",
@@ -6698,6 +6706,7 @@
   "counterpartTakeSells": "Viene creata una bozza modificata del Suo ordine di vendita. Vale quando qualcuno la conferma.",
   "counterpartTakeTheirs": "Riprendi la loro versione",
   "counterpartTakenByItself": "Ripreso automaticamente.",
+  "counterpartTakenWithin": "Ripreso automaticamente, entro il Suo limite di {limit}.",
   "counterpartTitle": "Con {business}",
   "counterpartTitleSeveral": "Con un’azienda collegata",
   "counterpartTotalChanged": "Totale netto {now}, prima {before}",
@@ -6708,6 +6717,18 @@
   "counterpartVersions": "Versioni",
   "counterpartWaits": "In attesa di {business} dal {date}, versione {version}.",
   "counterpartWantedChanged": "Richiesto per il {now}, prima {before}",
+  "counterpartWhyCurrency": "La valuta è un’altra. Questo Le viene sempre chiesto.",
+  "counterpartWhyLineGone": "{line} non è più nell’ordine. Questo Le viene sempre chiesto.",
+  "counterpartWhyLineNew": "{line} è una riga nuova. Questo Le viene sempre chiesto.",
+  "counterpartWhyNoLimit": "Non ha fissato alcun limite, quindi ogni modifica Le viene chiesta.",
+  "counterpartWhyPrice": "Il prezzo di {line} passa da {was} a {now}. È più del limite di {limit} che riprende automaticamente.",
+  "counterpartWhyPriceCost": "Il prezzo di {line} passa da {was} a {now}. Per la quantità inviata la prima volta supera il limite di {limit} che riprende automaticamente.",
+  "counterpartWhyQuantity": "La quantità di {line} passa da {was} a {now}. È più del limite di {limit} che riprende automaticamente.",
+  "counterpartWhyQuantityCost": "La quantità di {line} passa da {was} a {now}. Al prezzo inviato la prima volta supera il limite di {limit} che riprende automaticamente.",
+  "counterpartWhyThing": "{line} è un altro articolo, un’altra variante o un’altra unità rispetto a prima. Questo Le viene sempre chiesto.",
+  "counterpartWhyTotalDown": "Il totale scende da {was} a {now}. È più del limite di {limit} che riprende automaticamente.",
+  "counterpartWhyTotalUp": "Il totale sale da {was} a {now}. È più del limite di {limit} che riprende automaticamente.",
+  "counterpartWhyUnknown": "È cambiato qualcosa che nessun limite misura. Questo Le viene sempre chiesto.",
   "counterpartWish": "Chiedi una modifica",
   "counterpartWishArrivedMore": "Non meno di quanto è arrivato: {arrived}.",
   "counterpartWishDay": "Desiderato entro il",
@@ -7253,6 +7274,69 @@
   "creditStoryPaidBack": "{amount} rimborsati",
   "creditStoryPayBackWaits": "{amount} da rimborsare, in attesa della seconda approvazione",
   "creditStoryToPayBack": "{amount} da rimborsare",
+  "creditVoidConfirm": "Segnare la nota di credito {number} come errata? L'operazione è irreversibile.",
+  "@creditVoidConfirm": {
+    "description": "Question before a credit note is marked erroneous; the same as invoiceVoidConfirm for an invoice.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "creditVoidGoodsAgain": "Ciò che resta qui può essere rispedito o inserito in una nuova nota di credito.",
+  "@creditVoidGoodsAgain": {
+    "description": "below the answers, when goods that stay can be sent again"
+  },
+  "creditVoidGoodsCreditOnly": "Può solo essere inserita in una nuova nota di credito.",
+  "@creditVoidGoodsCreditOnly": {
+    "description": "Below a line of goods of a credit note to cancel whose goods cannot be sent again."
+  },
+  "creditVoidGoodsGone": "È uscita di nuovo",
+  "@creditVoidGoodsGone": {
+    "description": "answer: those goods left again for the customer"
+  },
+  "creditVoidGoodsHere": "Resta qui",
+  "@creditVoidGoodsHere": {
+    "description": "answer: the goods a cancelled credit note brought in stay in the stock"
+  },
+  "creditVoidGoodsNotThere": "Non è più in {place}: {goods}. Non è stato annullato nulla.",
+  "@creditVoidGoodsNotThere": {
+    "description": "why a credit note was not cancelled: goods said to have left lie elsewhere",
+    "placeholders": {
+      "goods": {
+        "type": "String",
+        "description": "the name of the goods"
+      },
+      "place": {
+        "type": "String",
+        "description": "the name of the place"
+      }
+    }
+  },
+  "creditVoidGoodsOrderClosed": "L’ordine {number} è chiuso. «Resta qui» lo riapre.",
+  "@creditVoidGoodsOrderClosed": {
+    "description": "Below a line of goods of a credit note to cancel that left on a closed order. The words in quotes are the answer creditVoidGoodsHere.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the order, a reference"
+      }
+    }
+  },
+  "creditVoidGoodsPlace": "Luogo: {place}",
+  "@creditVoidGoodsPlace": {
+    "description": "the place the goods lie at, under the line",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "description": "the name of the place, or several"
+      }
+    }
+  },
+  "creditVoided": "Nota di credito contrassegnata come errata.",
+  "@creditVoided": {
+    "description": "Said once a credit note was marked erroneous."
+  },
   "customerAddressAdd": "Nuovo indirizzo",
   "customerAddressArchivedRefused": "Un indirizzo archiviato non può essere quello predefinito. Ripristinarlo prima.",
   "customerAddressCountryUnknown": "Scegliere un paese dall’elenco.",
@@ -10535,6 +10619,16 @@
   "eventMemberAbsenceLine": "{person} sarà assente",
   "eventMemberRolesLeft": "{actor} se n'è andato: {roles}. Restano senza questa persona.",
   "eventOpenSource": "Apri il documento di acquisto",
+  "eventOrderOpenAgain": "L’ordine {number} è di nuovo aperto",
+  "@eventOrderOpenAgain": {
+    "description": "the line of an event: cancelling a credit note opened a closed order again; the number is the order reference",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the order, a reference"
+      }
+    }
+  },
   "eventOutcomeApplied": "Fatto",
   "eventOutcomeConfirmed": "Confermato",
   "eventOutcomePending": "In attesa di una decisione",
@@ -10810,6 +10904,24 @@
   "eventVoidGoodsBack": "{lines, plural, one{Merce di una riga: tornata} other{Merce di {lines} righe: tornata}}",
   "@eventVoidGoodsBack": {
     "description": "Goods of a cancelled invoice: eventVoidGoodsBack",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      }
+    }
+  },
+  "eventVoidGoodsGone": "{lines, plural, one{Merce di una riga: è uscita di nuovo} other{Merce di {lines} righe: è uscita di nuovo}}",
+  "@eventVoidGoodsGone": {
+    "description": "what whoever approves the cancellation of a credit note reads",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      }
+    }
+  },
+  "eventVoidGoodsHere": "{lines, plural, one{Merce di una riga: resta qui} other{Merce di {lines} righe: resta qui}}",
+  "@eventVoidGoodsHere": {
+    "description": "what whoever approves the cancellation of a credit note reads",
     "placeholders": {
       "lines": {
         "type": "int"
@@ -19023,10 +19135,20 @@
     "description": "#4545 the title of the choice of the unit to add a conversion for"
   },
   "linkAutoAccept": "Riprendere automaticamente ciò che {business} invia sugli ordini",
-  "linkAutoAcceptHint": "All’inizio è disattivato. Quando è attivo, un ordine di {business} o una sua modifica viene accettato senza che nessuno prema un pulsante. Un preventivo aspetta sempre una persona. Nulla viene confermato automaticamente. Ciò che non si può riprendere aspetta Lei.",
+  "linkAutoAcceptHint": "All’inizio è disattivato. Quando è attivo, un ordine di {business} viene accettato senza che nessuno prema un pulsante, e così una sua modifica entro il limite che Lei stabilisce. Ogni altra modifica Le viene chiesta. Un preventivo aspetta sempre una persona. Nulla viene confermato automaticamente. Ciò che non si può riprendere aspetta Lei.",
   "linkAutoAcceptResting": "Gli ordini collegati sono disattivati qui, quindi ora non viene ripreso nulla. Può comunque disattivare questa impostazione.",
   "linkAutoAcceptSince": "Attivo dal {date}.",
   "linkAutoAcceptSinceBy": "Attivo dal {date}, attivato da {person}.",
+  "linkAutoLimitAmountField": "Fino a quale importo",
+  "linkAutoLimitBoth": "{percent} e {amount}",
+  "linkAutoLimitMeasure": "Si misura rispetto all’ordine come è stato inviato la prima volta, in più e in meno. La percentuale vale per il totale e per quantità e prezzo di ogni riga. L’importo vale per il totale e, riga per riga, per quanto un nuovo prezzo e una nuova quantità costano in più o in meno. Lasci vuoti entrambi perché ogni modifica Le venga chiesta. Un’altra valuta, un altro articolo, un’altra variante o unità, e una riga aggiunta o tolta Le vengono sempre chiesti.",
+  "linkAutoLimitNone": "Non è fissato alcun limite: ogni modifica di una riga o di un prezzo Le viene chiesta.",
+  "linkAutoLimitNotice": "Novità: ora le modifiche degli ordini collegati Le vengono chieste, perché il limite parte da {limit}. Qui stabilisce che cosa viene ripreso automaticamente.",
+  "linkAutoLimitPercentField": "Fino a quale percentuale",
+  "linkAutoLimitPercentWrong": "Inserisca una percentuale tra 0 e 100 con al massimo un decimale.",
+  "linkAutoLimitSeen": "Ho capito",
+  "linkAutoLimitSet": "Fissa il limite",
+  "linkAutoLimitSome": "Una modifica fino a {limit} viene ripresa automaticamente. Una maggiore Le viene chiesta.",
   "linkNotOpened": "Il link non si è aperto. Nessuna app su questo dispositivo lo ha accettato.",
   "linkedAccountsIntro": "Acceda a questo account con un’identità collegata. I provider disponibili dipendono dal suo server.",
   "linkedAccountsLink": "Collega",
@@ -20478,6 +20600,17 @@
   "memberApprove": "Approva l'adesione",
   "memberBadgesTitle": "Badge — {name}",
   "memberBadgesTooltip": "Badge",
+  "memberBeforeConfirm": "Conferma",
+  "memberBeforeConfirmed": "Confermato: è di nuovo membro di {name}.",
+  "memberBeforeFailed": "Non ha funzionato. Controlli la connessione e riprovi; lo stesso codice resta valido.",
+  "memberBeforeField": "Codice del vecchio server",
+  "memberBeforeHelp": "Spazi, trattini, maiuscole e minuscole non contano.",
+  "memberBeforeIntro": "La sua attività è arrivata qui da un altro server. La apra lì, prema «{button}» e scriva qui il codice.",
+  "memberBeforeMissing": "Scriva prima il codice.",
+  "memberBeforeOpen": "Apri",
+  "memberBeforeTitle": "Ero già membro",
+  "memberBeforeTries": "Dopo dieci codici sbagliati in un’ora deve aspettare un’ora.",
+  "memberBeforeWaits": "L’attività deve ancora ammetterla. Fino ad allora attende qui come prima del trasferimento.",
   "memberBookingsNone": "Nessuna prenotazione dal {date}",
   "memberCoOwnerChip": "Comproprietario",
   "memberCoOwnerPassiveChip": "Successore",
@@ -21042,6 +21175,20 @@
   "moneyUsage": "{used} su {included, plural, one{1 mezza giornata usata} other{{included} mezze giornate usate}}",
   "moneyUsageUnlimited": "{used, plural, one{{used} mezza giornata usata} other{{used} mezze giornate usate}}",
   "monthFreeCount": "{free}/{total}",
+  "movePeopleCode": "Arrivato il {date}",
+  "movePeopleCount": "Con il loro codice: {came, plural, one{{came}} other{{came}}} su {all, plural, one{{all} persona} other{{all} persone}}",
+  "movePeopleCountWithout": "{count, plural, one{{count} persona} other{{count} persone}} senza codice",
+  "movePeopleNameless": "Senza nome",
+  "movePeopleNone": "Nessuno ha questo nome.",
+  "movePeoplePaused": "Non è ancora arrivato. L’iscrizione è in pausa, quindi il vecchio server non mostra alcun codice.",
+  "movePeopleSearch": "Cerca per nome",
+  "movePeopleTitle": "Chi è arrivato",
+  "movePeopleWaiting": "Non è ancora arrivato",
+  "movePeopleWithout": "Arrivato il {date} senza codice",
+  "movePeopleWithoutBoth": "Arrivato il {date} senza codice, in entrambi gli spazi",
+  "movePeopleWithoutLive": "Arrivato il {date} senza codice, nello spazio reale",
+  "movePeopleWithoutMeans": "Senza codice nulla prova che sia la stessa persona del vecchio server. Glielo chieda.",
+  "movePeopleWithoutTest": "Arrivato il {date} senza codice, nello spazio di prova",
   "movedValueActive": "{on, select, yes{attivo} other{non attivo}}",
   "movedValueBy": "Modificato da {name} il {date}.",
   "movedValueKeep": "Tieni il mio",
@@ -21757,6 +21904,20 @@
   "orderEventDelivered": "Merce consegnata",
   "orderEventInvoiced": "Fatturato con il n. {number}",
   "orderEventOther": "Modificato",
+  "orderEventReopened": "Resto di nuovo aperto",
+  "@orderEventReopened": {
+    "description": "the history of an order: its closed rest is open again"
+  },
+  "orderEventReopenedBy": "Resto di nuovo aperto: nota di credito {number} annullata",
+  "@orderEventReopenedBy": {
+    "description": "the history of an order: its closed rest is open again, with the credit note whose cancellation did it; the number is the credit note reference",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the credit note, a reference"
+      }
+    }
+  },
   "orderEventTracked": "Corriere o codice di tracciamento di una consegna aggiornato",
   "orderEventWhenWho": "{when} · {who}",
   "orderFeatureOff": "Gli ordini clienti sono disattivati in questa attività.",
@@ -26484,8 +26645,17 @@
   "@refusalMoneyLocaleLocked": {
     "description": "#2332: refusalMoneyLocaleLocked"
   },
+  "refusalMoveCodeMember": "Questo account è già membro dell’azienda. Acceda con l’account a cui appartiene il codice.",
+  "refusalMoveCodeRests": "L’azienda al momento non lavora qui. Riprovi più tardi.",
+  "refusalMoveCodeTaken": "Un altro account ha preso il Suo posto il {day}. Avvisi il titolare dell’azienda.",
+  "refusalMoveCodeTries": "Troppi codici errati. Attenda un’ora, poi riprovi.",
+  "refusalMoveCodeUnknown": "Qui nessuno attende con questo codice. Lo rilegga sul vecchio server.",
+  "refusalMoveCodeUsed": "Questo codice è stato usato il {day}. Se non è stato Lei, avvisi il titolare dell’azienda.",
+  "refusalMoveGone": "L’azienda non ammette più questa iscrizione. Chieda al titolare.",
+  "refusalMoveNoCode": "Qui non c’è un codice per Lei: l’azienda non si è trasferita, o lo ha fatto senza codice. Chieda al titolare.",
   "refusalMoveNotOwner": "Solo il proprietario decide dove va l’azienda.",
   "refusalMoveOtherBusiness": "Questo posto è stato preparato per un’altra azienda.",
+  "refusalMovePaused": "La Sua iscrizione è in pausa, quindi non c’è un codice per Lei. Chieda al titolare dell’azienda.",
   "refusalMovePlaceTaken": "Questo posto è occupato o è già stato usato. Ne chieda uno nuovo al gestore del nuovo server.",
   "refusalMovePlaceText": "Questa non è la riga del nuovo server, o non è completa. Copi la riga intera.",
   "refusalMoveReleased": "Questo server ha già lasciato andare l’azienda.",
@@ -29801,7 +29971,7 @@
   "searchWordsFunctionSessions": "orario, yoga, palestra, insegnante, istruttore",
   "searchWordsFunctionSpaceRental": "affittare una sala, affittare, noleggiare",
   "searchWordsFunctionStandaloneInvoicing": "margine per progetto, ore per progetto, redditività dei progetti",
-  "searchWordsFunctionStockManagement": "inventario, giacenza, prodotti, armadio, ripostiglio, consegnato non fatturato, merce ancora dal cliente, ricevuto indietro, merce di una fattura annullata",
+  "searchWordsFunctionStockManagement": "inventario, giacenza, prodotti, armadio, ripostiglio, consegnato non fatturato, merce ancora dal cliente, ricevuto indietro, merce di una fattura annullata, merce di una nota di credito annullata, riaprire un ordine",
   "searchWordsFunctionStockRecipes": "ricetta, ingredienti, distinta base, kit, confezione, piatto, menù, componenti, porzioni",
   "searchWordsFunctionStockReorder": "scorta minima, esaurito, rifornire",
   "searchWordsFunctionSubscriptionInvoices": "ricorrente, ogni mese, mensile",

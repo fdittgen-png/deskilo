@@ -144,6 +144,13 @@ Future<void> offerKeptInvitation(
   try {
     final active = await ref.read(activeBackendProvider.future);
     if (!context.mounted || arrived.wasOfferedOn(active.url)) return;
+    if (await invitations.movedTo(active)) {
+      if (!context.mounted || !stillOnHome()) return;
+      arrived.markOfferedOn(active.url);
+      await invitations.clear();
+      if (context.mounted) context.go(Routes.memberBefore);
+      return;
+    }
     final text = await invitations.offeredOn(active);
     if (!context.mounted || text == null || !stillOnHome()) return;
     arrived

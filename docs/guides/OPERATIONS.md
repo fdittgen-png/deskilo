@@ -246,9 +246,9 @@ may read no reason: the file simply stays. An address for an upload that was mad
 
 ## Moving a business to another server
 
-> **Do not move a business with members yet.** The people cannot confirm their sign-in on the new server, and the page on which the
-> owner agrees (step 2) is not in the app. Both come with the next versions. Until then this section says how the switch works;
-> rehearse with `out` and `in` as above, without a place.
+> **Do not move a business with members yet.** The servers know the codes with which the people confirm who they are, but the pages on
+> which a member reads the code and enters it are not in the app. They come with the next version. Until then this section says how the
+> switch works; rehearse with `out` and `in` as above, without a place.
 
 At any moment at most one of the two servers can change the business. The old server lets go in one step that cannot be undone there,
 and only that step shows the **release**, the code with which the new server starts. Whoever holds the password of a database can
@@ -307,6 +307,17 @@ before. An invoice that came over the link keeps the number it has at the seller
 - **Your own file.** Step 6 writes the business, the place and the day to `~/.deskilo/businesses-that-left.json` on your machine
   (`BUSINESS_MOVE_LEFT_FILE` names another one). Keep it apart from the database: a restored backup from before step 6 has the
   business awake, and only this file knows better. See "What a restore does not undo".
+
+**What to tell the members after step 7.** The business now works on the new server, and everybody signs in there with a new account.
+To get the own membership back, each member first signs in on the old server once more and reads the own code there; the new server asks
+for it once. Nobody else can read that code, not even you in the app: never ask for it, and tell the members to give it to nobody,
+because whoever shows it first gets the membership. Somebody who can no longer sign in on the old server, or whose membership is paused
+there, has no code and turns to the owner.
+
+The new server refuses a code that was used already and says on which day, a code of an older last copy, and after ten wrong codes in an
+hour every further one for the rest of that hour. A code stays good when the business moves on to a third server before its member came.
+The owner should invite nobody to a membership whose member still has a code: as soon as an account takes a membership another way, by an
+invitation for example, the code for it ends for good, on every later server too.
 
 ## Rollback
 

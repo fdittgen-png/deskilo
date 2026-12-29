@@ -82,8 +82,11 @@ def note_the_move(talk, rows, print_of_copy):
               [line(rows.move, r, rows.copy.manifest['server'], rows.network[r], print_of_copy, counts) for r in rows.rooms])
     talk.load('record_origins', ['move_id', 'workspace_id', 'table_name', 'record_id'], (line(rows.move, room, table, value(record)) for room, table, record in rows.origins))
     known = lambda old: (rows.owner, 'now') if old == rows.old_owner else (None, None)
-    talk.load('moved_people', ['move_id', 'workspace_id', 'old_user_id', 'member_id', 'new_user_id', 'confirmed_at'],
-              (line(rows.move, room, value(old), value(member), *known(old)) for room, old, member in rows.people()))
+    talk.load('moved_people', ['move_id', 'workspace_id', 'old_user_id', 'member_id', 'new_user_id', 'confirmed_at', 'code_print'],
+              (line(rows.move, room, value(old), value(member), *known(old), rows.prints.get(member)) for room, old, member in rows.people()))
+    taken = talk.ask(f'select public.business_move_codes_problem({ids(rows.rooms)});')[0]
+    if taken:
+        raise Refused(f'{taken}: nothing was written')
     talk.load('moved_people_places', ['move_id', 'workspace_id', 'table_name', 'record', 'column_name', 'old_user_id'],
               (line(rows.move, room, table, json.dumps(record), column, value(old)) for room, table, record, column, old in rows.places))
     talk.load('moved_rows_waiting', ['move_id', 'workspace_id', 'table_name', 'old_user_id', 'record'],
@@ -234,6 +237,8 @@ def bring(db, path, owner):
         print(f'{len(copy.held)} file(s), each read back and compared; {brought} of them written now.')
     print('It is at rest: nobody writes to it, no job runs for it, nothing is sent in its name. The old server is as before.')
     print(f'{len({old for _, old, _ in rows.people()} - {rows.old_owner})} person(s) come without a sign-in; {len(rows.waiting)} row(s) wait for their person.')
+    if rows.prints:
+        print('After the start each of them confirms with the own code, which they read on the old server once it has let the business go.')
     if copy.manifest['move']:
         print_receipt(copy.manifest, print_of_copy)
     for line in [*notes, *(f'{name} was lifted to the value of the old server' for name in lifted)]:

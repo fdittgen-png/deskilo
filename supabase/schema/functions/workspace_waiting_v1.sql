@@ -31,7 +31,9 @@ begin
         (14, 'stockCountTasks', '{stockCycleCounts,stockCounts,stockManagement}', '{countStock}'),
         (15, 'stockTransfers', '{stockManagement}', '{manageStock}'),
         (16, 'placeOffers', '{sessions}', '{makeReservations}'),
-        (17, 'goodsProofs', '{invoicing}', '{issueInvoices}')) s(at, id, features, permissions)
+        (17, 'goodsProofs', '{invoicing}', '{issueInvoices}'),
+        (18, 'supplierLinkLimits', '{interWorkspaceOrders}', '{managePurchases}'),
+        (19, 'customerLinkLimits', '{interWorkspaceOrders}', '{issueInvoices}')) s(at, id, features, permissions)
      where (p_only is null or s.id = any (p_only))
        and not exists (select 1 from unnest(s.permissions) p where public.has_permission(p_workspace_id, p) is not true)
        and not exists (select 1 from unnest(s.features) f where public.feature_effective(p_workspace_id, f) is not true)
@@ -134,6 +136,13 @@ begin
            where t.workspace_id = p_workspace_id and t.status <> 'received';
         when 'goodsProofs' then
           v_said := jsonb_build_object('count', jsonb_array_length(public.goods_proofs_missing_v1(p_workspace_id)));
+        when 'supplierLinkLimits', 'customerLinkLimits' then
+          -- the links whose changes ask since the limit came, each with its business, until somebody confirms it or sets a limit
+          select jsonb_build_object('count', count(*), 'links', coalesce(jsonb_agg(jsonb_build_object('id', coalesce(l ->> 'link_id', l ->> 'id'),
+                     'subject', coalesce(l ->> 'subject_id', l ->> 'member_id'), 'business', l ->> 'business') order by l ->> 'business', l ->> 'requested_at'), '[]'::jsonb))
+            into v_said from jsonb_array_elements(case v_source when 'supplierLinkLimits' then public.party_links_v1(p_workspace_id, 'supplier')
+                                                  else public.billing_party_links_v1(p_workspace_id) end) l
+           where l ->> 'state' = 'confirmed' and (l ->> 'auto_accept')::boolean and (l ->> 'auto_limit_notice')::boolean;
         when 'placeOffers' then
           select jsonb_build_object('count', count(*), 'due', min(b.offered_until))
             into v_said from public.session_bookings b

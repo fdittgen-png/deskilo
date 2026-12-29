@@ -5,6 +5,8 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
+import 'business_move_people.dart';
+
 /// Why a pasted text is no place on another server.
 enum PlaceTextProblem {
   /// Not the line of a new server, or not all of it.
@@ -103,7 +105,14 @@ class BusinessMove {
 /// Where a business is that this server has let go, as each of its members reads it.
 @immutable
 class BusinessMoved {
-  const BusinessMoved({required this.name, required this.address, required this.country, required this.movedAt});
+  const BusinessMoved({
+    required this.name,
+    required this.address,
+    required this.country,
+    required this.movedAt,
+    this.key = '',
+    this.server = '',
+  });
 
   /// The answer of `business_moved_v1`: null when the business has not moved.
   static BusinessMoved? fromJson(Object? json) {
@@ -113,7 +122,14 @@ class BusinessMoved {
       if (r.boolOr('moved', fallback: true)) throw const FormatException('business_moved_v1 did not say whether the business moved');
       return null;
     }
-    return BusinessMoved(name: r.string('name'), address: r.string('address'), country: r.string('country'), movedAt: r.dateTime('moved_at'));
+    return BusinessMoved(
+      name: r.string('name'),
+      address: r.string('address'),
+      country: r.string('country'),
+      movedAt: r.dateTime('moved_at'),
+      key: r.stringOrNull('key') ?? '',
+      server: r.stringOrNull('server') ?? '',
+    );
   }
 
   /// The new server: its name, its address and its country.
@@ -124,7 +140,14 @@ class BusinessMoved {
   /// When this server let the business go.
   final DateTime movedAt;
 
-  /// The same under another [name] and [address], for a page that is filmed.
+  /// The public key of the new server, and its installation id: what the app needs to open it. Empty when they are not known.
+  final String key;
+  final String server;
+
+  /// Whether the app can go there by itself.
+  bool get canOpen => key.isNotEmpty && server.isNotEmpty;
+
+  /// The same under another [name] and [address], for a page that is filmed: nobody goes to an invented address.
   BusinessMoved shownAs({required String name, required String address}) =>
       BusinessMoved(name: name, address: address, country: country, movedAt: movedAt);
 }
@@ -136,6 +159,15 @@ abstract interface class BusinessMoveRepository {
 
   /// Where the business of [workspaceId] is now, for each of its members; null when it has not moved.
   Future<BusinessMoved?> moved(String workspaceId);
+
+  /// The own code of the caller for the business of [workspaceId], on the server that let it go.
+  Future<String> code(String workspaceId);
+
+  /// Takes the caller's own member record on this server with the [code] of the old one.
+  Future<MoveAnswer> confirm(String code);
+
+  /// Who of the business of [workspaceId] has come, for its owner; null when it did not come from another server.
+  Future<List<MovedPerson>?> people(String workspaceId);
 
   /// Agrees that this business goes to [place].
   Future<void> agree(String workspaceId, NewServerPlace place);

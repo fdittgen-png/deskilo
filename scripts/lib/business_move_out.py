@@ -26,7 +26,8 @@ def stored(table, secret):
 SECRETS = ("select coalesce(jsonb_agg(distinct v), '[]')::text from (select decrypted_secret as v from vault.decrypted_secrets union all "
            + ' union all '.join([stored('payment_credentials', 'public.payment_config_is_secret(c.key)'),
                                  stored('einvoice_credentials', 'public.einvoice_config_is_secret(c.key)'),
-                                 stored('counter_tse_connections', 'c.key = any(public.counter_tse_secret_keys())')]) + ") s where v <> '';")
+                                 stored('counter_tse_connections', 'c.key = any(public.counter_tse_secret_keys())'),
+                                 'select code from public.business_move_codes']) + ") s where v <> '';")
 # From LONG characters on a value is looked for inside a text; a shorter one only as the whole of a text, or every figure would match.
 LONG, SHORT = 8, 4
 

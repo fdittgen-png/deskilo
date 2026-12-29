@@ -182,6 +182,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
   Future<void> voidInvoice(String invoiceId) async {
     final i = _m.invoices.indexWhere((inv) => inv.id == invoiceId);
     if (i < 0) throw StateError('unknown invoice');
+    if (_m.invoices[i].isVoided) throw const PostgrestException(message: 'invoice already voided', code: DkCode.dki03);
     // a deposit an invoice takes off stays, and so does the credit note a deposit rests on
     final deposits = _m.standaloneInvoiceCommands.deposits;
     if (deposits.deductedBy(invoiceId) ?? deposits.keptBy(_m.invoices[i]) case final number?) {
@@ -195,7 +196,6 @@ class DemoInvoiceCommands implements InvoiceCommands {
     if (_m.invoiceMatchesStore.containsKey(invoiceId)) {
       throw const PostgrestException(message: 'invoice is matched', code: DkCode.dki04);
     }
-    if (_m.invoices[i].isVoided) throw StateError('invoice already voided');
     // #4558 (1043) -- an invoice its credit notes correct is never also marked erroneous.
     if (_m.invoices.any((c) => c.creditOfInvoiceId == invoiceId && !c.isVoided)) {
       throw const PostgrestException(message: 'invoice is credited', code: DkCode.dki04, details: '{"reason": "credited"}');

@@ -2470,6 +2470,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get attentionKindYours => 'Für Sie';
 
   @override
+  String attentionLinkLimit(String business) {
+    return 'Festlegen, bis wohin Änderungen von $business von selbst übernommen werden';
+  }
+
+  @override
   String attentionLinkedCredit(String number, String seller, String amount) {
     return 'Gutschrift $number von $seller · $amount';
   }
@@ -10987,10 +10992,38 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Server kann noch keinen Betrieb abgeben. Sein Betreiber muss ihn erst aktualisieren.';
 
   @override
+  String get businessMovedCodeCopy => 'Code kopieren';
+
+  @override
+  String get businessMovedCodeFailed =>
+      'Der Code ließ sich nicht lesen. Prüfen Sie Ihre Verbindung und versuchen Sie es noch einmal.';
+
+  @override
+  String businessMovedCodeMeans(String page) {
+    return 'An diesem Code erkennt Sie der neue Server. Melden Sie sich dort an, öffnen Sie „$page“ und geben Sie ihn ein.';
+  }
+
+  @override
+  String get businessMovedCodeShow => 'Meinen Code zeigen';
+
+  @override
   String get businessMovedCopy => 'Adresse kopieren';
 
   @override
   String get businessMovedData => 'Meine Daten holen';
+
+  @override
+  String get businessMovedGo => 'Dorthin gehen';
+
+  @override
+  String businessMovedGoNoAnswer(String address) {
+    return 'Unter $address antwortet kein DesKilo-Server. Prüfen Sie Ihre Verbindung und versuchen Sie es noch einmal.';
+  }
+
+  @override
+  String businessMovedGoOther(String address) {
+    return 'Unter $address antwortet ein anderer Server als der, zu dem Ihr Betrieb gegangen ist. Melden Sie sich dort nicht an. Fragen Sie den Inhaber des Betriebs.';
+  }
 
   @override
   String get businessMovedLook => 'Den Betrieb ansehen, wie er war';
@@ -14260,6 +14293,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get counterpartTakenByItself => 'Von selbst übernommen.';
 
   @override
+  String counterpartTakenWithin(String limit) {
+    return 'Von selbst übernommen, innerhalb Ihrer Grenze von $limit.';
+  }
+
+  @override
   String counterpartTitle(String business) {
     return 'Mit $business';
   }
@@ -14303,6 +14341,83 @@ class AppLocalizationsDe extends AppLocalizations {
   String counterpartWantedChanged(String now, String before) {
     return 'Gewünscht am $now, vorher $before';
   }
+
+  @override
+  String get counterpartWhyCurrency =>
+      'Die Währung ist eine andere. Danach werden Sie immer gefragt.';
+
+  @override
+  String counterpartWhyLineGone(String line) {
+    return '$line steht nicht mehr auf der Bestellung. Danach werden Sie immer gefragt.';
+  }
+
+  @override
+  String counterpartWhyLineNew(String line) {
+    return '$line ist eine neue Zeile. Danach werden Sie immer gefragt.';
+  }
+
+  @override
+  String get counterpartWhyNoLimit =>
+      'Sie haben keine Grenze gesetzt, darum werden Sie bei jeder Änderung gefragt.';
+
+  @override
+  String counterpartWhyPrice(
+    String line,
+    String was,
+    String now,
+    String limit,
+  ) {
+    return 'Der Preis von $line geht von $was auf $now. Das ist mehr als die $limit, die Sie von selbst übernehmen.';
+  }
+
+  @override
+  String counterpartWhyPriceCost(
+    String line,
+    String was,
+    String now,
+    String limit,
+  ) {
+    return 'Der Preis von $line geht von $was auf $now. Bei der zuerst gesendeten Menge macht das mehr aus als die $limit, die Sie von selbst übernehmen.';
+  }
+
+  @override
+  String counterpartWhyQuantity(
+    String line,
+    String was,
+    String now,
+    String limit,
+  ) {
+    return 'Die Menge von $line geht von $was auf $now. Das ist mehr als die $limit, die Sie von selbst übernehmen.';
+  }
+
+  @override
+  String counterpartWhyQuantityCost(
+    String line,
+    String was,
+    String now,
+    String limit,
+  ) {
+    return 'Die Menge von $line geht von $was auf $now. Beim zuerst gesendeten Preis macht das mehr aus als die $limit, die Sie von selbst übernehmen.';
+  }
+
+  @override
+  String counterpartWhyThing(String line) {
+    return '$line ist ein anderer Artikel, eine andere Variante oder eine andere Einheit als vorher. Danach werden Sie immer gefragt.';
+  }
+
+  @override
+  String counterpartWhyTotalDown(String was, String now, String limit) {
+    return 'Die Summe sinkt von $was auf $now. Das ist mehr als die $limit, die Sie von selbst übernehmen.';
+  }
+
+  @override
+  String counterpartWhyTotalUp(String was, String now, String limit) {
+    return 'Die Summe steigt von $was auf $now. Das ist mehr als die $limit, die Sie von selbst übernehmen.';
+  }
+
+  @override
+  String get counterpartWhyUnknown =>
+      'Es hat sich etwas geändert, das keine Grenze misst. Danach werden Sie immer gefragt.';
 
   @override
   String get counterpartWish => 'Änderung anfragen';
@@ -15074,6 +15189,42 @@ class AppLocalizationsDe extends AppLocalizations {
   String creditStoryToPayBack(String amount) {
     return '$amount zurückzuzahlen';
   }
+
+  @override
+  String creditVoidConfirm(String number) {
+    return 'Gutschrift $number als fehlerhaft markieren? Das kann nicht rückgängig gemacht werden.';
+  }
+
+  @override
+  String get creditVoidGoodsAgain =>
+      'Was hier bleibt, kann erneut versendet oder neu gutgeschrieben werden.';
+
+  @override
+  String get creditVoidGoodsCreditOnly => 'Kann nur neu gutgeschrieben werden.';
+
+  @override
+  String get creditVoidGoodsGone => 'Ging wieder hinaus';
+
+  @override
+  String get creditVoidGoodsHere => 'Bleibt hier';
+
+  @override
+  String creditVoidGoodsNotThere(String goods, String place) {
+    return 'Nicht mehr am Ort $place: $goods. Es wurde nichts storniert.';
+  }
+
+  @override
+  String creditVoidGoodsOrderClosed(String number) {
+    return 'Auftrag $number ist abgeschlossen. „Bleibt hier“ öffnet ihn wieder.';
+  }
+
+  @override
+  String creditVoidGoodsPlace(String place) {
+    return 'Ort: $place';
+  }
+
+  @override
+  String get creditVoided => 'Gutschrift als fehlerhaft markiert.';
 
   @override
   String get customerAddressAdd => 'Neue Adresse';
@@ -20670,6 +20821,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get eventOpenSource => 'Einkaufsbeleg öffnen';
 
   @override
+  String eventOrderOpenAgain(String number) {
+    return 'Auftrag $number ist wieder offen';
+  }
+
+  @override
   String get eventOutcomeApplied => 'Erledigt';
 
   @override
@@ -21295,6 +21451,28 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other: 'Ware von $lines Zeilen: ist zurück',
       one: 'Ware einer Zeile: ist zurück',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventVoidGoodsGone(int lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: 'Ware von $lines Zeilen: ging wieder hinaus',
+      one: 'Ware einer Zeile: ging wieder hinaus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventVoidGoodsHere(int lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: 'Ware von $lines Zeilen: bleibt hier',
+      one: 'Ware einer Zeile: bleibt hier',
     );
     return '$_temp0';
   }
@@ -36243,7 +36421,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String linkAutoAcceptHint(String business) {
-    return 'Anfangs ausgeschaltet. Ist es eingeschaltet, wird eine Bestellung von $business oder eine Änderung daran angenommen, ohne dass jemand eine Taste drückt. Ein Angebot wartet immer auf einen Menschen. Nichts wird von selbst bestätigt. Was nicht übernommen werden kann, wartet auf Sie.';
+    return 'Anfangs ausgeschaltet. Ist es eingeschaltet, wird eine Bestellung von $business angenommen, ohne dass jemand eine Taste drückt, ebenso eine Änderung daran innerhalb der Grenze, die Sie festlegen. Bei jeder anderen Änderung werden Sie gefragt. Ein Angebot wartet immer auf einen Menschen. Nichts wird von selbst bestätigt. Was nicht übernommen werden kann, wartet auf Sie.';
   }
 
   @override
@@ -36258,6 +36436,45 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String linkAutoAcceptSinceBy(String date, String person) {
     return 'Eingeschaltet seit $date von $person.';
+  }
+
+  @override
+  String get linkAutoLimitAmountField => 'Bis zu welchem Betrag';
+
+  @override
+  String linkAutoLimitBoth(String percent, String amount) {
+    return '$percent und $amount';
+  }
+
+  @override
+  String get linkAutoLimitMeasure =>
+      'Gemessen wird an der Bestellung, wie sie zuerst gesendet wurde, nach oben und nach unten. Die Prozente gelten für die Summe und für Menge und Preis jeder Zeile. Der Betrag gilt für die Summe und Zeile für Zeile für das, was ein neuer Preis und eine neue Menge mehr oder weniger kosten. Lassen Sie beides leer, werden Sie bei jeder Änderung gefragt. Bei anderer Währung, anderem Artikel, anderer Variante oder Einheit und bei einer Zeile, die dazukommt oder wegfällt, werden Sie immer gefragt.';
+
+  @override
+  String get linkAutoLimitNone =>
+      'Es ist keine Grenze gesetzt: Bei jeder Änderung einer Zeile oder eines Preises werden Sie gefragt.';
+
+  @override
+  String linkAutoLimitNotice(String limit) {
+    return 'Neu: Bei Änderungen verknüpfter Bestellungen werden Sie jetzt gefragt, denn die Grenze beginnt bei $limit. Hier legen Sie fest, was von selbst übernommen wird.';
+  }
+
+  @override
+  String get linkAutoLimitPercentField => 'Bis zu wie viel Prozent';
+
+  @override
+  String get linkAutoLimitPercentWrong =>
+      'Geben Sie Prozente zwischen 0 und 100 mit höchstens einer Nachkommastelle ein.';
+
+  @override
+  String get linkAutoLimitSeen => 'Verstanden';
+
+  @override
+  String get linkAutoLimitSet => 'Grenze festlegen';
+
+  @override
+  String linkAutoLimitSome(String limit) {
+    return 'Eine Änderung bis $limit wird von selbst übernommen. Bei einer größeren werden Sie gefragt.';
   }
 
   @override
@@ -39656,6 +39873,47 @@ class AppLocalizationsDe extends AppLocalizations {
   String get memberBadgesTooltip => 'Badges';
 
   @override
+  String get memberBeforeConfirm => 'Bestätigen';
+
+  @override
+  String memberBeforeConfirmed(String name) {
+    return 'Bestätigt: Sie sind wieder Mitglied von $name.';
+  }
+
+  @override
+  String get memberBeforeFailed =>
+      'Das hat nicht geklappt. Prüfen Sie Ihre Verbindung und versuchen Sie es noch einmal; derselbe Code gilt weiter.';
+
+  @override
+  String get memberBeforeField => 'Code vom alten Server';
+
+  @override
+  String get memberBeforeHelp =>
+      'Leerzeichen, Bindestriche, Groß- und Kleinschreibung sind egal.';
+
+  @override
+  String memberBeforeIntro(String button) {
+    return 'Ihr Betrieb kam von einem anderen Server hierher. Öffnen Sie den Betrieb dort, drücken Sie „$button“ und geben Sie den Code hier ein.';
+  }
+
+  @override
+  String get memberBeforeMissing => 'Geben Sie zuerst den Code ein.';
+
+  @override
+  String get memberBeforeOpen => 'Öffnen';
+
+  @override
+  String get memberBeforeTitle => 'Ich war schon Mitglied';
+
+  @override
+  String get memberBeforeTries =>
+      'Nach zehn falschen Codes in einer Stunde müssen Sie eine Stunde warten.';
+
+  @override
+  String get memberBeforeWaits =>
+      'Der Betrieb muss Sie noch aufnehmen. Bis dahin warten Sie hier wie vor dem Umzug.';
+
+  @override
   String memberBookingsNone(String date) {
     return 'Keine Buchung seit $date';
   }
@@ -40981,6 +41239,82 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String monthFreeCount(int free, int total) {
     return '$free/$total';
+  }
+
+  @override
+  String movePeopleCode(String date) {
+    return 'Gekommen am $date';
+  }
+
+  @override
+  String movePeopleCount(int came, int all) {
+    String _temp0 = intl.Intl.pluralLogic(
+      came,
+      locale: localeName,
+      other: '$came',
+      one: '$came',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      all,
+      locale: localeName,
+      other: '$all Personen',
+      one: '$all Person',
+    );
+    return '$_temp0 von $_temp1 mit ihrem Code gekommen';
+  }
+
+  @override
+  String movePeopleCountWithout(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Personen',
+      one: '$count Person',
+    );
+    return '$_temp0 ohne Code';
+  }
+
+  @override
+  String get movePeopleNameless => 'Ohne Namen';
+
+  @override
+  String get movePeopleNone => 'Niemand heißt so.';
+
+  @override
+  String get movePeoplePaused =>
+      'Noch nicht gekommen. Die Mitgliedschaft ist pausiert, deshalb zeigt der alte Server keinen Code.';
+
+  @override
+  String get movePeopleSearch => 'Nach Namen suchen';
+
+  @override
+  String get movePeopleTitle => 'Wer gekommen ist';
+
+  @override
+  String get movePeopleWaiting => 'Noch nicht gekommen';
+
+  @override
+  String movePeopleWithout(String date) {
+    return 'Gekommen am $date, ohne Code';
+  }
+
+  @override
+  String movePeopleWithoutBoth(String date) {
+    return 'Gekommen am $date, ohne Code, in beiden Räumen';
+  }
+
+  @override
+  String movePeopleWithoutLive(String date) {
+    return 'Gekommen am $date, ohne Code, im Live-Raum';
+  }
+
+  @override
+  String get movePeopleWithoutMeans =>
+      'Ohne Code beweist nichts, dass es dieselbe Person ist wie auf dem alten Server. Fragen Sie nach.';
+
+  @override
+  String movePeopleWithoutTest(String date) {
+    return 'Gekommen am $date, ohne Code, im Testraum';
   }
 
   @override
@@ -42645,6 +42979,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get orderEventOther => 'Geändert';
+
+  @override
+  String get orderEventReopened => 'Rest wieder offen';
+
+  @override
+  String orderEventReopenedBy(String number) {
+    return 'Rest wieder offen: Gutschrift $number storniert';
+  }
 
   @override
   String get orderEventTracked =>
@@ -54151,12 +54493,50 @@ class AppLocalizationsDe extends AppLocalizations {
       'Währung und Land stehen fest, sobald dieser Space ein Dokument ausgestellt oder Geld erfasst hat. Es wurde nichts gespeichert.';
 
   @override
+  String get refusalMoveCodeMember =>
+      'Dieses Konto ist schon Mitglied des Betriebs. Melden Sie sich mit dem Konto an, zu dem der Code gehört.';
+
+  @override
+  String get refusalMoveCodeRests =>
+      'Der Betrieb arbeitet hier im Moment nicht. Versuchen Sie es später noch einmal.';
+
+  @override
+  String refusalMoveCodeTaken(String day) {
+    return 'Ein anderes Konto hat Ihren Platz am $day übernommen. Sagen Sie es dem Inhaber des Betriebs.';
+  }
+
+  @override
+  String get refusalMoveCodeTries =>
+      'Zu viele falsche Codes. Warten Sie eine Stunde und versuchen Sie es dann noch einmal.';
+
+  @override
+  String get refusalMoveCodeUnknown =>
+      'Mit diesem Code wartet hier niemand. Lesen Sie ihn auf dem alten Server noch einmal nach.';
+
+  @override
+  String refusalMoveCodeUsed(String day) {
+    return 'Dieser Code wurde am $day benutzt. Wenn Sie das nicht waren, sagen Sie es dem Inhaber des Betriebs.';
+  }
+
+  @override
+  String get refusalMoveGone =>
+      'Der Betrieb lässt diese Mitgliedschaft nicht mehr zu. Fragen Sie den Inhaber.';
+
+  @override
+  String get refusalMoveNoCode =>
+      'Hier gibt es keinen Code für Sie: Der Betrieb ist nicht umgezogen, oder er ist ohne Code umgezogen. Fragen Sie den Inhaber.';
+
+  @override
   String get refusalMoveNotOwner =>
       'Nur wem der Betrieb gehört, entscheidet, wohin er geht.';
 
   @override
   String get refusalMoveOtherBusiness =>
       'Dieser Platz wurde für einen anderen Betrieb gemacht.';
+
+  @override
+  String get refusalMovePaused =>
+      'Ihre Mitgliedschaft ist pausiert, deshalb gibt es keinen Code für Sie. Fragen Sie den Inhaber des Betriebs.';
 
   @override
   String get refusalMovePlaceTaken =>
@@ -59356,7 +59736,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStockManagement =>
-      'inventar, inventur, produkte, schrank, lagerraum, geliefert, nicht berechnet, Ware noch beim Kunden, zurückerhalten, Ware einer stornierten Rechnung';
+      'inventar, inventur, produkte, schrank, lagerraum, geliefert, nicht berechnet, Ware noch beim Kunden, zurückerhalten, Ware einer stornierten Rechnung, Ware einer stornierten Gutschrift, Auftrag wieder öffnen';
 
   @override
   String get searchWordsFunctionStockRecipes =>

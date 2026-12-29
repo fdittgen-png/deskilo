@@ -95,6 +95,7 @@ const List<DeskWalkPage> deskWalkPages = [
   ('/kiosk', PageKind.task, 'kiosk', 'kiosk'),
   ('/pending', PageKind.document, 'account', 'pending'),
   ('/moved', PageKind.document, 'account', 'moved'),
+  ('/member-before', PageKind.task, 'account', 'member-before'),
   ('/plan', PageKind.document, 'places', 'plan'),
   ('/badge-kiosks', PageKind.task, 'settings', 'badge-kiosks'),
   ('/settings/business-move', PageKind.task, 'settings', 'business-move'),

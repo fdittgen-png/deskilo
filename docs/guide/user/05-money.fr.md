@@ -1641,6 +1641,13 @@ Vous annulez une facture dont la marchandise est déjà partie. Vous dites où e
 - Vous avez répondu **Est revenue** par erreur ? Corrigez ce retour dans **Stock → Mouvements** : la marchandise est alors de nouveau chez le client et figure dans la liste. **Voir la liste** vous y mène.
 - **Facturer à nouveau** demande le droit d'émettre des factures. **Reçu en retour** demande le droit de déplacer du stock et la fonction *Retours et corrections*.
 
+**Un avoir.** Vous annulez un avoir dont la marchandise se trouve dans votre stock. La même question se pose pour chaque ligne, avec le lieu où se trouve la marchandise :
+
+- **Reste ici** : rien ne bouge. Ce qui est parti avec une livraison peut être renvoyé ou faire l’objet d’un nouvel avoir ; le reste ne peut faire l’objet que d’un nouvel avoir, et la fenêtre l’indique.
+- **Est repartie** : la marchandise est transférée de ce lieu vers le client. Si elle ne s’y trouve plus, rien n’est annulé, et le message nomme la marchandise et le lieu.
+
+Si la commande de cette marchandise est soldée, la fenêtre la nomme : **Reste ici** la rouvre. Son historique montre la clôture et la réouverture.
+
 **Voir aussi:** [Des biens sur une facture](help:user.money.invoices.goods) · [Retours, corrections et comptages](help:user.money.stock.reversals) · [La page d'un client et son relevé](help:user.invoicing.customer)
 
 <!-- anchor: user.money.invoices.credit-note -->
@@ -2158,19 +2165,22 @@ Une modification a été refusée, ou l’une des deux commandes n’a pas pu la
 
 **Public:** Administrateur·rice · Propriétaire
 
-Vous acceptez de toute façon chaque commande et chaque modification d’une entreprise liée. Un interrupteur au lien le fait sans que personne n’appuie sur un bouton.
+Vous acceptez de toute façon les commandes et les petites modifications d’une entreprise liée. Un interrupteur au lien le fait sans que personne n’appuie sur un bouton, jusqu’à la limite que vous fixez.
 
 **Étapes**
 
 1. Ouvrez le client ou le fournisseur et choisissez **Gérer** sous **Entreprise liée**.
 2. Activez **Reprendre automatiquement ce que … envoie sur les commandes**. En dessous figure depuis quand c’est activé et par qui.
-3. Désactivez-le au même endroit quand vous le souhaitez.
+3. Choisissez **Fixer la limite** et indiquez jusqu’à quel pourcentage, jusqu’à quel montant, ou les deux. Sans limite, chaque modification vous est demandée.
+4. Désactivez-le au même endroit quand vous le souhaitez.
 
 **Bon à savoir**
 
 - **Qui peut l’activer.** C’est désactivé au départ. Pour un client, il vous faut le droit **Émettre les factures et rapprocher les paiements** ; pour un fournisseur, le droit **Saisir les factures fournisseur**.
-- **Ce qui est repris.** Une commande qui arrive devient votre brouillon. La modification d’un fournisseur entre dans votre bon de commande ; celle d’un client donne un brouillon modifié de votre commande client. Une annulation est suivie. La carte dit alors **Repris automatiquement.**
-- **Ce qui vous attend.** Un devis, toujours ; et rien n’est confirmé automatiquement. Ce qui ne peut pas être repris attend aussi, par exemple une modification de marchandises qui figurent sur une facture, et tout attend dès que la personne qui l’a activé est partie ou a perdu le droit.
+- **Ce qui est repris.** Une commande qui arrive devient votre brouillon. La modification d’un fournisseur dans la limite entre dans votre bon de commande ; celle d’un client donne un brouillon modifié de votre commande client. Une annulation est suivie. La carte dit alors **Repris automatiquement**, pour une modification avec la limite respectée.
+- **Comment la limite est mesurée.** Toujours par rapport à la commande telle qu’elle a été envoyée la première fois, en hausse et en baisse : beaucoup de petites modifications ne s’additionnent donc pas sans être vues. Le pourcentage vaut pour le total et pour la quantité et le prix de chaque ligne. Le montant vaut pour le total et, ligne par ligne, pour ce qu’un nouveau prix et une nouvelle quantité coûtent en plus ou en moins. Un prix plus élevé avec une quantité plus petite se voit donc même si le total ne change pas.
+- **Ce qui vous attend.** Un devis, toujours ; et rien n’est confirmé automatiquement. Une modification au-delà de la limite attend, et la carte dit pourquoi. Une autre monnaie, un autre article, une autre variante ou unité, et une ligne ajoutée ou retirée attendent toujours. Ce qui ne peut pas être repris attend aussi, par exemple une modification de marchandises qui figurent sur une facture, et tout attend dès que la personne qui l’a activé est partie ou a perdu le droit.
+- **Activé avant l’existence de la limite.** La limite commence alors à 0 %, et les modifications vous sont demandées. Un avis au lien le dit jusqu’à ce que vous choisissiez **Compris** ou fixiez une limite.
 - **Quand cela prend fin.** Avec le lien.
 
 **Voir aussi:** [Travailler avec une entreprise liée](help:user.money.customers.link) · [Quand une commande commune change](help:user.money.orders.changes)

@@ -329,6 +329,7 @@
   "user.workspace.settings.desk-transparency": "Desk transparency",
   "user.workspace.settings.move": "Move a business to another server",
   "user.workspace.moved": "When your business has moved",
+  "user.workspace.member-before": "I was a member before",
   "user.workspace.settings.public-page": "Public workspace page",
   "user.roles.matrix": "The role matrix",
   "user.roles.space": "Roles this space defines",

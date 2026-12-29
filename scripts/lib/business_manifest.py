@@ -77,10 +77,10 @@ def whole(m):
     file = lambda f: (type(f) is dict and set(f) == {'bucket', 'path', 'size', 'type', 'sha256'} and type(f['bucket']) is str
                       and good_path(f['bucket'], f['path'], m['businesses']) and number(f['size']) and words(f['type']) and text(f['sha256'], SUM))
     bucket = lambda b: type(b) is list and len(b) == 2 and (b[0] is None or number(b[0])) and many(b[1], words)
-    # The place a last copy was made for; people is empty until their codes travel with it.
+    # The place a last copy was made for. people: the SHA-256 of each member's code; a copy without them brings none.
     move = lambda v: v is None or (type(v) is dict and set(v) == {'business', 'place', 'server', 'release', 'people'}
                                    and v['business'] in m['businesses'] and an_id(v['place'])
-                                   and an_id(v['server']) and text(v['release'], SUM) and v['people'] == {})
+                                   and an_id(v['server']) and text(v['release'], SUM) and each(v['people'], an_id, lambda p: text(p, SUM)))
     said = m.get('answers')
     return (
         set(m) == PARTS and move(m['move']) and moment(m['made_at']) and an_id(m['server']) and number(m['schema']) and text(m['fingerprint'], SUM)

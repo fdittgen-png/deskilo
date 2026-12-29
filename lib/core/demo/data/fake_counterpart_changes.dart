@@ -10,6 +10,7 @@ import '../../codes/dk_code.dart';
 import '../../trace/trace_logger.dart';
 import '../seed/purchasing/demo_purchasing_domain.dart' show PurchaseOrderLimits;
 import 'demo_orders_domain.dart';
+import 'fake_counterpart_limits.dart';
 import 'fake_counterpart_rows.dart';
 
 /// What the document of one side states now, and its revision; -1 while there is none.
@@ -71,7 +72,7 @@ class FakeCounterpartChanges {
 
   final SharedOrderDocuments documents;
   final DateTime Function() clock;
-  final Future<bool> Function(SharedOrderRow row, CounterpartSide side) takesOver;
+  final Future<LinkAutoAccept?> Function(SharedOrderRow row, CounterpartSide side) takesOver;
 
   /// Whether what happens to one document is told to the other side; a row whose link ended is not linked any more.
   Future<bool> tells(SharedOrderRow row) async =>
@@ -121,6 +122,7 @@ class FakeCounterpartChanges {
               terms: c.side == side ? c.terms : matchedTerms(row.matches, c.terms, mine.terms, of: other),
               agreedAt: c.agreedAt,
               automatic: c.automatic && c.side != side,
+              weighed: c.side == side ? null : c.weighed,
               canAnswer: runs && c.side != side,
             ),
       ],
@@ -135,6 +137,7 @@ class FakeCounterpartChanges {
               reason: c.answerReason,
               refusal: c.refusal,
               automatic: c.automatic && c.state == SharedOrderChangeState.applied && c.side != side,
+              weighed: c.automatic && c.state == SharedOrderChangeState.applied && c.side != side ? c.weighed : null,
             ),
       ],
     );
@@ -484,7 +487,19 @@ class FakeCounterpartChanges {
   /// arrived or is billed, and so does everything that is refused; the one who sent it hears nothing of it.
   Future<void> takeOver(SharedOrderRow row, SharedOrderChange? change) async {
     if (change == null || !change.waits || change.agreedAt != null) return;
-    if (!await takesOver(row, otherSide(change.side))) return;
+    final set = await takesOver(row, otherSide(change.side));
+    if (set == null) return;
+    if (change.terms case final asked? when change.kind == CounterpartAskKind.revise) {
+      final own = await documents.stated(row, otherSide(change.side));
+      change.weighed = weighDemoChange(
+        first: row.versions.last.terms,
+        own: own.terms,
+        asked: asked,
+        matches: row.matches,
+        limit: set.limit,
+      );
+      if (change.weighed?.asks != null) return;
+    }
     if (change.side == CounterpartSide.seller && change.kind == CounterpartAskKind.cancel) {
       final lines = (await documents.purchase(row))?.lines.values;
       if (lines?.any((l) => l.arrived > 0 || l.bill.isNotEmpty) ?? false) return;
