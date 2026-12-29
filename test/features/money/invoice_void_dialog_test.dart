@@ -2,7 +2,6 @@
 //
 // Marking an invoice erroneous asks where its goods are: what is chosen beforehand, when the button waits, a list that
 // cannot be read, a server of before, and that exactly the answers seen are given back.
-import 'package:deskilo/features/money/domain/goods_with_customer.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoice_void_dialog.dart';
 import 'package:deskilo/features/money/providers/goods_with_customer_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';

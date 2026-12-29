@@ -26,6 +26,7 @@ import '../../workspace/providers/workspace_providers.dart';
 import '../domain/stock_operations.dart';
 import '../domain/stock_page.dart';
 import '../domain/stock_reversals.dart';
+import '../domain/stock_vocabularies.dart' show StockMoveReason;
 import '../providers/stock_providers.dart';
 import 'stock_chain_section.dart';
 import 'stock_day.dart';
@@ -237,17 +238,16 @@ class _Reversals extends ConsumerWidget {
         source: movement,
         allows: allows,
         kind: kind,
-        places: choices.places,
-        days: StockReturnDays.since(ref, movement.occurredAt),
+        options: (places: choices.places, days: StockReturnDays.since(ref, movement.occurredAt)),
       ),
       reads: [
         stockReversibleProvider((workspaceId: movement.workspaceId, movementId: movement.id)),
         ...stockLedgerReads,
       ],
     );
-    final corrected = made && kind == StockReturnKind.correction && movement.reason == 'return_in';
-    if (movement.causes['invoice'] case final invoice? when corrected && context.mounted) {
-      await sayGoodsOutAgain(context, ref, invoice);
+    final corrected = made && kind == StockReturnKind.correction && StockMoveReason.of(movement.reason) == StockMoveReason.returnIn;
+    if (movement.invoiceId case final invoice? when corrected && context.mounted) {
+      await GoodsOutAgainNotice(context, ref).say(invoice);
     }
   }
 }

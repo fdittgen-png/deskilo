@@ -7,6 +7,10 @@ import '../data/supabase_goods_with_customer.dart';
 import '../domain/goods_with_customer.dart';
 import 'credit_providers.dart' show moneyClientProvider;
 
+// what a customer has is what the deliveries brought: whoever keeps the one keeps the other
+export '../domain/goods_with_customer.dart';
+export 'goods_delivery_providers.dart';
+
 /// Reads the goods and drafts their invoice.
 final goodsWithCustomerPortProvider = Provider<GoodsWithCustomerPort>(
   (ref) => SupabaseGoodsWithCustomer(ref.watch(moneyClientProvider)),

@@ -10722,7 +10722,7 @@
   "eventValidatedBy": "Convalidato da {name} · {when}",
   "eventValidationStage": "Convalida {stage} su {required} richiesta",
   "eventValidations": "{current}/{required, plural, one{1 convalida} other{{required} convalide}}",
-  "eventVoidGoodsBack": "{lines, plural, =1{Merce di una riga: tornata} other{Merce di {lines} righe: tornata}}",
+  "eventVoidGoodsBack": "{lines, plural, one{Merce di una riga: tornata} other{Merce di {lines} righe: tornata}}",
   "@eventVoidGoodsBack": {
     "description": "Goods of a cancelled invoice: eventVoidGoodsBack",
     "placeholders": {
@@ -10731,7 +10731,7 @@
       }
     }
   },
-  "eventVoidGoodsOut": "{lines, plural, =1{Merce di una riga: ancora dal cliente} other{Merce di {lines} righe: ancora dal cliente}}",
+  "eventVoidGoodsOut": "{lines, plural, one{Merce di una riga: ancora dal cliente} other{Merce di {lines} righe: ancora dal cliente}}",
   "@eventVoidGoodsOut": {
     "description": "Goods of a cancelled invoice: eventVoidGoodsOut",
     "placeholders": {
@@ -13142,6 +13142,10 @@
   "goodsAbroadWhySenderCustomer": "La merce che lascia l’Unione europea è senza IVA solo se la spedisce Lei o se ordina Lei il trasporto. In tal caso lo scelga come mittente.",
   "goodsAbroadWhyTerritory": "La merce parte da un luogo o va in un luogo con regole IVA proprie, per esempio un’isola o Monaco. DesKilo non le conosce. Chieda al Suo commercialista come fatturare questa vendita.",
   "goodsAbroadWhyThirdCountry": "La merce va in un paese diverso da quello del cliente. DesKilo non può ancora fatturarla. La faccia consegnare nel paese del cliente o chieda al Suo commercialista.",
+  "goodsAgainFailed": "La merce non è stata fatturata di nuovo. Nulla è cambiato; riprovi.",
+  "@goodsAgainFailed": {
+    "description": "said when drafting the invoice of kept goods failed for a reason nobody can name"
+  },
   "goodsBackAction": "Riprendere la merce",
   "goodsBackNothing": "Tutto di questa consegna è già tornato.",
   "goodsBackWhich": "Quale merce torna indietro?",
@@ -13556,10 +13560,11 @@
   },
   "goodsOutAgain": "La merce della fattura annullata {number} è di nuovo dal cliente.",
   "@goodsOutAgain": {
-    "description": "Goods of a cancelled invoice: goodsOutAgain",
+    "description": "Goods of a cancelled invoice: goodsOutAgain; the number is the invoice reference",
     "placeholders": {
       "number": {
-        "type": "String"
+        "type": "String",
+        "description": "the number of the cancelled invoice, a reference"
       }
     }
   },
@@ -13637,28 +13642,31 @@
   "goodsUnitCodesTitle": "Codici delle unità",
   "goodsWithCustomerOf": "Dalla fattura annullata {number}",
   "@goodsWithCustomerOf": {
-    "description": "Goods of a cancelled invoice: goodsWithCustomerOf",
+    "description": "Goods of a cancelled invoice: goodsWithCustomerOf; the number is the invoice reference",
     "placeholders": {
       "number": {
-        "type": "String"
+        "type": "String",
+        "description": "the number of the cancelled invoice, a reference"
       }
     }
   },
   "goodsWithCustomerSince": "Dal {day}, dalla fattura annullata {number}",
   "@goodsWithCustomerSince": {
-    "description": "Goods of a cancelled invoice: goodsWithCustomerSince",
+    "description": "Goods of a cancelled invoice: goodsWithCustomerSince; the number is the invoice reference, the day arrives formatted",
     "placeholders": {
       "day": {
-        "type": "String"
+        "type": "String",
+        "description": "the day, arrives formatted"
       },
       "number": {
-        "type": "String"
+        "type": "String",
+        "description": "the number of the cancelled invoice, a reference"
       }
     }
   },
   "goodsWithCustomerTitle": "Consegnato, non fatturato",
   "@goodsWithCustomerTitle": {
-    "description": "Goods of a cancelled invoice: goodsWithCustomerTitle"
+    "description": "title of the list of goods a customer has though their invoice was cancelled"
   },
   "groupAnnounceOnly": "Solo gli admin possono scrivere",
   "@groupAnnounceOnly": {
@@ -16493,7 +16501,7 @@
   },
   "invoiceVoidGoodsTitle": "Dove si trova la merce?",
   "@invoiceVoidGoodsTitle": {
-    "description": "Goods of a cancelled invoice: invoiceVoidGoodsTitle"
+    "description": "the question for each line of goods when an invoice is cancelled"
   },
   "invoiceVoidGoodsUnanswered": "Indichi per ogni riga dove si trova la merce.",
   "@invoiceVoidGoodsUnanswered": {
@@ -29657,7 +29665,7 @@
   "searchWordsFunctionSessions": "orario, yoga, palestra, insegnante, istruttore",
   "searchWordsFunctionSpaceRental": "affittare una sala, affittare, noleggiare",
   "searchWordsFunctionStandaloneInvoicing": "margine per progetto, ore per progetto, redditività dei progetti",
-  "searchWordsFunctionStockManagement": "inventario, giacenza, prodotti, armadio, ripostiglio",
+  "searchWordsFunctionStockManagement": "inventario, giacenza, prodotti, armadio, ripostiglio, consegnato non fatturato, merce ancora dal cliente, ricevuto indietro, merce di una fattura annullata",
   "searchWordsFunctionStockRecipes": "ricetta, ingredienti, distinta base, kit, confezione, piatto, menù, componenti, porzioni",
   "searchWordsFunctionStockReorder": "scorta minima, esaurito, rifornire",
   "searchWordsFunctionSubscriptionInvoices": "ricorrente, ogni mese, mensile",
@@ -35762,7 +35770,8 @@
     "description": "Goods of a cancelled invoice: stockReversalDayRange",
     "placeholders": {
       "first": {
-        "type": "String"
+        "type": "String",
+        "description": "the day the goods left, arrives formatted"
       }
     }
   },

@@ -25711,6 +25711,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Ware geht in ein anderes Land als das des Kunden. DesKilo kann das noch nicht berechnen. Lassen Sie sie in das Land des Kunden liefern oder fragen Sie Ihre Steuerberatung.';
 
   @override
+  String get goodsAgainFailed =>
+      'Die Ware konnte nicht erneut berechnet werden. Es wurde nichts geändert; bitte versuchen Sie es noch einmal.';
+
+  @override
   String get goodsBackAction => 'Ware zurücknehmen';
 
   @override
@@ -58851,7 +58855,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStockManagement =>
-      'inventar, inventur, produkte, schrank, lagerraum';
+      'inventar, inventur, produkte, schrank, lagerraum, geliefert, nicht berechnet, Ware noch beim Kunden, zurückerhalten, Ware einer stornierten Rechnung';
 
   @override
   String get searchWordsFunctionStockRecipes =>

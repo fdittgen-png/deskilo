@@ -20911,7 +20911,7 @@ class AppLocalizationsFr extends AppLocalizations {
       lines,
       locale: localeName,
       other: 'Marchandise de $lines lignes : revenue',
-      one: 'Marchandise d’une ligne : revenue',
+      one: 'Marchandise de $lines ligne : revenue',
     );
     return '$_temp0';
   }
@@ -20922,7 +20922,7 @@ class AppLocalizationsFr extends AppLocalizations {
       lines,
       locale: localeName,
       other: 'Marchandise de $lines lignes : encore chez le client',
-      one: 'Marchandise d’une ligne : encore chez le client',
+      one: 'Marchandise de $lines ligne : encore chez le client',
     );
     return '$_temp0';
   }
@@ -25730,6 +25730,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get goodsAbroadWhyThirdCountry =>
       'Les biens vont dans un autre pays que celui du client. DesKilo ne peut pas encore facturer cela. Faites-les livrer dans le pays du client ou demandez à votre comptable.';
+
+  @override
+  String get goodsAgainFailed =>
+      'La marchandise n’a pas pu être facturée à nouveau. Rien n’a été modifié ; veuillez réessayer.';
 
   @override
   String get goodsBackAction => 'Reprendre des marchandises';
@@ -58912,7 +58916,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStockManagement =>
-      'inventaire, entrepôt, produits, placard, réserve';
+      'inventaire, entrepôt, produits, placard, réserve, livré non facturé, marchandise encore chez le client, reçu en retour, marchandise d’une facture annulée';
 
   @override
   String get searchWordsFunctionStockRecipes =>

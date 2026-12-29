@@ -60,8 +60,7 @@ class StockGoodsBackSeam implements GoodsBackSeam {
         source: chosen.row,
         allows: chosen.allows,
         kind: StockReturnKind.customer,
-        places: choices.places,
-        days: StockReturnDays.since(ref, chosen.row.occurredAt),
+        options: (places: choices.places, days: StockReturnDays.since(ref, chosen.row.occurredAt)),
       ),
       reads: [
         stockReversibleProvider((workspaceId: workspaceId, movementId: chosen.row.id)),

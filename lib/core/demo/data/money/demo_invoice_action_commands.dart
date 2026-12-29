@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo/features/money/domain/command_receipt.dart';
-import 'package:deskilo/features/money/domain/goods_with_customer.dart';
 import 'package:deskilo/features/money/domain/invoice_action_commands.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../../validation/pending_validation.dart';
 import '../demo_money.dart';
 import 'demo_credit_note_refund.dart';
+import 'demo_deliveries_domain.dart' show GoodsAnswers;
 
 /// #2585 C2 — void / refund under a request id for the demo and the tests:
 /// the act runs on the fake repository once, and its receipt is read back by

@@ -3,6 +3,8 @@
 // The goods an invoice brought to its customer and that are still there: what the cancellation of the invoice asks about,
 // and what a customer keeps of cancelled invoices, "delivered, not invoiced".
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+
 /// Where the goods of an invoice line are when the invoice is cancelled.
 enum GoodsWhere {
   /// They are at the business again and go back to the place they left.
@@ -19,6 +21,17 @@ enum GoodsWhere {
 
 /// What a person answered for each line that is out, by the id of the line.
 typedef GoodsAnswers = Map<String, GoodsWhere>;
+
+/// How many lines were said to be back and how many still with the customer, in the [payload] of a cancellation that waits
+/// for approval; none where nobody was asked.
+({int back, int out}) goodsAnswered(Map<String, Object?> payload) {
+  final said = [
+    for (final line in JsonReader.of(payload, context: 'invoice_void').listOrAbsent('goods'))
+      JsonReader.of(line, context: 'invoice_void.goods').string('goods'),
+  ];
+  int lines(GoodsWhere where) => said.where((s) => s == where.wire).length;
+  return (back: lines(GoodsWhere.back), out: lines(GoodsWhere.out));
+}
 
 /// The goods of one line of an invoice that are with the customer.
 class GoodsWithCustomer {

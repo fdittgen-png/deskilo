@@ -1,7 +1,7 @@
 {
   "invoiceVoidGoodsTitle": "Dove si trova la merce?",
   "@invoiceVoidGoodsTitle": {
-    "description": "Goods of a cancelled invoice: invoiceVoidGoodsTitle"
+    "description": "the question for each line of goods when an invoice is cancelled"
   },
   "invoiceVoidGoodsBack": "È tornata",
   "@invoiceVoidGoodsBack": {
@@ -21,26 +21,29 @@
   },
   "goodsWithCustomerTitle": "Consegnato, non fatturato",
   "@goodsWithCustomerTitle": {
-    "description": "Goods of a cancelled invoice: goodsWithCustomerTitle"
+    "description": "title of the list of goods a customer has though their invoice was cancelled"
   },
   "goodsWithCustomerSince": "Dal {day}, dalla fattura annullata {number}",
   "@goodsWithCustomerSince": {
-    "description": "Goods of a cancelled invoice: goodsWithCustomerSince",
+    "description": "Goods of a cancelled invoice: goodsWithCustomerSince; the number is the invoice reference, the day arrives formatted",
     "placeholders": {
       "day": {
-        "type": "String"
+        "type": "String",
+        "description": "the day, arrives formatted"
       },
       "number": {
-        "type": "String"
+        "type": "String",
+        "description": "the number of the cancelled invoice, a reference"
       }
     }
   },
   "goodsWithCustomerOf": "Dalla fattura annullata {number}",
   "@goodsWithCustomerOf": {
-    "description": "Goods of a cancelled invoice: goodsWithCustomerOf",
+    "description": "Goods of a cancelled invoice: goodsWithCustomerOf; the number is the invoice reference",
     "placeholders": {
       "number": {
-        "type": "String"
+        "type": "String",
+        "description": "the number of the cancelled invoice, a reference"
       }
     }
   },
@@ -56,11 +59,15 @@
   "@goodsNotOut": {
     "description": "Goods of a cancelled invoice: goodsNotOut"
   },
+  "goodsAgainFailed": "La merce non è stata fatturata di nuovo. Nulla è cambiato; riprovi.",
+  "@goodsAgainFailed": {
+    "description": "said when drafting the invoice of kept goods failed for a reason nobody can name"
+  },
   "standaloneFieldGoodsOut": "la merce ancora dal cliente, intera e invariata",
   "@standaloneFieldGoodsOut": {
     "description": "Goods of a cancelled invoice: standaloneFieldGoodsOut"
   },
-  "eventVoidGoodsBack": "{lines, plural, =1{Merce di una riga: tornata} other{Merce di {lines} righe: tornata}}",
+  "eventVoidGoodsBack": "{lines, plural, one{Merce di una riga: tornata} other{Merce di {lines} righe: tornata}}",
   "@eventVoidGoodsBack": {
     "description": "Goods of a cancelled invoice: eventVoidGoodsBack",
     "placeholders": {
@@ -69,7 +76,7 @@
       }
     }
   },
-  "eventVoidGoodsOut": "{lines, plural, =1{Merce di una riga: ancora dal cliente} other{Merce di {lines} righe: ancora dal cliente}}",
+  "eventVoidGoodsOut": "{lines, plural, one{Merce di una riga: ancora dal cliente} other{Merce di {lines} righe: ancora dal cliente}}",
   "@eventVoidGoodsOut": {
     "description": "Goods of a cancelled invoice: eventVoidGoodsOut",
     "placeholders": {
@@ -91,16 +98,18 @@
     "description": "Goods of a cancelled invoice: stockReversalDayRange",
     "placeholders": {
       "first": {
-        "type": "String"
+        "type": "String",
+        "description": "the day the goods left, arrives formatted"
       }
     }
   },
   "goodsOutAgain": "La merce della fattura annullata {number} è di nuovo dal cliente.",
   "@goodsOutAgain": {
-    "description": "Goods of a cancelled invoice: goodsOutAgain",
+    "description": "Goods of a cancelled invoice: goodsOutAgain; the number is the invoice reference",
     "placeholders": {
       "number": {
-        "type": "String"
+        "type": "String",
+        "description": "the number of the cancelled invoice, a reference"
       }
     }
   },

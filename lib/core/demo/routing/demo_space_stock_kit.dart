@@ -163,8 +163,7 @@ class DemoStock {
 
     reorder = DemoStockReorder(id, ledger, config, orders: orders, promised: promised);
     supply = DemoOrderSupply(ledger, config, reorder, orders, promised, now);
-    reversals = DemoStockReversals(ledger);
-    goodsKept = DemoGoodsWithCustomer(money, ledger, reversals);
+    goodsKept = DemoGoodsWithCustomer(money, ledger, reversals = DemoStockReversals(ledger));
     itemGroups = DemoItemGroups(id, config, now);
     tags = DemoStockTags(
       tagModeOf: (item) async =>

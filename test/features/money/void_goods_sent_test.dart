@@ -4,6 +4,8 @@
 // of before knows no such parameter. And what "with the customer" reads and drafts.
 import 'dart:convert';
 
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/features/money/data/supabase_goods_with_customer.dart';
 import 'package:deskilo/features/money/data/supabase_invoice_action_commands.dart';
 import 'package:deskilo/features/money/domain/goods_with_customer.dart';
@@ -58,9 +60,9 @@ void main() {
   });
 
   test('a server without the list answers null, and a refusal stays one', () async {
-    final before = _server((_) => {'code': 'PGRST202', 'message': 'Could not find the function public.goods_with_customer_v1', 'details': null, 'hint': null}, status: 404);
+    final before = _server((_) => {'code': PgCode.pgrstFunctionNotFound, 'message': 'Could not find the function public.goods_with_customer_v1', 'details': null, 'hint': null}, status: 404);
     expect(await SupabaseGoodsWithCustomer(before.client).ofInvoice('ws-1', 'inv-1'), isNull);
-    final refusing = _server((_) => {'code': 'DKN01', 'message': 'not allowed', 'details': null, 'hint': null}, status: 400);
+    final refusing = _server((_) => {'code': DkCode.dkg07, 'message': 'not allowed', 'details': null, 'hint': null}, status: 400);
     await expectLater(SupabaseGoodsWithCustomer(refusing.client).ofInvoice('ws-1', 'inv-1'), throwsA(isA<PostgrestException>()));
   });
 }

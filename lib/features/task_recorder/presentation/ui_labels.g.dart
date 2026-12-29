@@ -4504,6 +4504,7 @@ Map<String, _Getter> _part6() => {
   'frenchPlatformAddressMissing': (l) => l.frenchPlatformAddressMissing,
   'gettingStartedMembershipUnknown': (l) => l.gettingStartedMembershipUnknown,
   'gobdProcedureImmutableBody': (l) => l.gobdProcedureImmutableBody,
+  'goodsAgainFailed': (l) => l.goodsAgainFailed,
   'goodsDeliverOwnGoodsHeading': (l) => l.goodsDeliverOwnGoodsHeading,
   'goodsDeliverUnitCodes': (l) => l.goodsDeliverUnitCodes,
   'goodsDeliveryRefusalPickRefused': (l) => l.goodsDeliveryRefusalPickRefused,

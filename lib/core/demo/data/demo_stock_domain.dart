@@ -6,4 +6,3 @@ export 'package:deskilo/features/stock/domain/stock_config.dart';
 export 'package:deskilo/features/stock/domain/stock_drafts.dart';
 export 'package:deskilo/features/stock/domain/stock_operations.dart';
 export 'package:deskilo/features/stock/domain/stock_page.dart';
-export 'package:deskilo/features/stock/domain/stock_reversals.dart' show StockReturnKind;

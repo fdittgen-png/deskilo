@@ -11,8 +11,6 @@ import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/ui/async_read_body.dart' show ReadFailureBanner;
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../domain/goods_delivery.dart' show goodsLinesOf;
-import '../../domain/goods_with_customer.dart';
 import '../../providers/goods_with_customer_providers.dart';
 import '../goods_with_customer_section.dart' show goodsAmount;
 
@@ -47,7 +45,8 @@ class _InvoiceVoidDialogState extends ConsumerState<InvoiceVoidDialog> {
         : ref.watch(goodsOfInvoiceProvider(key));
     // while the list is read again, or could not be read, nobody knows what is out: the button waits
     final known = read is AsyncData<List<GoodsWithCustomer>?> && !read.isLoading;
-    final goods = read.value ?? const <GoodsWithCustomer>[];
+    // a failed read is said below and keeps the button from being pressed
+    final goods = read.value ?? const <GoodsWithCustomer>[]; // empty-ok: see above
     final answered = goods.every((g) => _answer(g) != null);
     return AlertDialog(
       title: Text(l10n.invoiceVoidAction),

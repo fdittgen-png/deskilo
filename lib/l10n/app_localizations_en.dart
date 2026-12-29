@@ -25453,6 +25453,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The goods go to another country than the customer’s. DesKilo cannot invoice this yet. Have them delivered in the customer’s country, or ask your accountant.';
 
   @override
+  String get goodsAgainFailed =>
+      'The goods could not be invoiced again. Nothing was changed; please try again.';
+
+  @override
   String get goodsBackAction => 'Take goods back';
 
   @override
@@ -58265,7 +58269,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStockManagement =>
-      'inventory, warehouse, products, cupboard, storage room';
+      'inventory, warehouse, products, cupboard, storage room, delivered not invoiced, goods still with the customer, received back, goods of a cancelled invoice';
 
   @override
   String get searchWordsFunctionStockRecipes =>

@@ -31537,13 +31537,13 @@ abstract class AppLocalizations {
   /// Goods of a cancelled invoice: eventVoidGoodsBack
   ///
   /// In en, this message translates to:
-  /// **'{lines, plural, =1{Goods of one line: are back} other{Goods of {lines} lines: are back}}'**
+  /// **'{lines, plural, one{Goods of one line: are back} other{Goods of {lines} lines: are back}}'**
   String eventVoidGoodsBack(int lines);
 
   /// Goods of a cancelled invoice: eventVoidGoodsOut
   ///
   /// In en, this message translates to:
-  /// **'{lines, plural, =1{Goods of one line: still with the customer} other{Goods of {lines} lines: still with the customer}}'**
+  /// **'{lines, plural, one{Goods of one line: still with the customer} other{Goods of {lines} lines: still with the customer}}'**
   String eventVoidGoodsOut(int lines);
 
   /// The notice to those who manage the WhatsApp groups; it names the group and nobody who said so.
@@ -39253,6 +39253,12 @@ abstract class AppLocalizations {
   /// **'The goods go to another country than the customer’s. DesKilo cannot invoice this yet. Have them delivered in the customer’s country, or ask your accountant.'**
   String get goodsAbroadWhyThirdCountry;
 
+  /// said when drafting the invoice of kept goods failed for a reason nobody can name
+  ///
+  /// In en, this message translates to:
+  /// **'The goods could not be invoiced again. Nothing was changed; please try again.'**
+  String get goodsAgainFailed;
+
   /// The button beside a delivery of an order that takes goods of it back.
   ///
   /// In en, this message translates to:
@@ -39787,7 +39793,7 @@ abstract class AppLocalizations {
   /// **'These goods are no longer with the customer. The list is read again.'**
   String get goodsNotOut;
 
-  /// Goods of a cancelled invoice: goodsOutAgain
+  /// Goods of a cancelled invoice: goodsOutAgain; the number is the invoice reference
   ///
   /// In en, this message translates to:
   /// **'The goods of cancelled invoice {number} are with the customer again.'**
@@ -40171,19 +40177,19 @@ abstract class AppLocalizations {
   /// **'Codes of the units'**
   String get goodsUnitCodesTitle;
 
-  /// Goods of a cancelled invoice: goodsWithCustomerOf
+  /// Goods of a cancelled invoice: goodsWithCustomerOf; the number is the invoice reference
   ///
   /// In en, this message translates to:
   /// **'From cancelled invoice {number}'**
   String goodsWithCustomerOf(String number);
 
-  /// Goods of a cancelled invoice: goodsWithCustomerSince
+  /// Goods of a cancelled invoice: goodsWithCustomerSince; the number is the invoice reference, the day arrives formatted
   ///
   /// In en, this message translates to:
   /// **'Since {day}, from cancelled invoice {number}'**
   String goodsWithCustomerSince(String day, String number);
 
-  /// Goods of a cancelled invoice: goodsWithCustomerTitle
+  /// title of the list of goods a customer has though their invoice was cancelled
   ///
   /// In en, this message translates to:
   /// **'Delivered, not invoiced'**
@@ -48703,7 +48709,7 @@ abstract class AppLocalizations {
   /// **'Still with the customer'**
   String get invoiceVoidGoodsOut;
 
-  /// Goods of a cancelled invoice: invoiceVoidGoodsTitle
+  /// the question for each line of goods when an invoice is cancelled
   ///
   /// In en, this message translates to:
   /// **'Where are the goods?'**
@@ -88733,7 +88739,7 @@ abstract class AppLocalizations {
   /// never shown: everyday words, separated by commas, that lead the search to the function "Stock: items, places, deliveries, moves"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
-  /// **'inventory, warehouse, products, cupboard, storage room'**
+  /// **'inventory, warehouse, products, cupboard, storage room, delivered not invoiced, goods still with the customer, received back, goods of a cancelled invoice'**
   String get searchWordsFunctionStockManagement;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "What an item is made of"; words a person would type, not a translation

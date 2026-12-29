@@ -25619,6 +25619,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los productos van a un país distinto del del cliente. DesKilo aún no puede facturarlo. Haga que se entreguen en el país del cliente o pregunte a su asesor.';
 
   @override
+  String get goodsAgainFailed =>
+      'La mercancía no se pudo facturar de nuevo. No se ha cambiado nada; inténtelo otra vez.';
+
+  @override
   String get goodsBackAction => 'Recoger artículos devueltos';
 
   @override
@@ -58648,7 +58652,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStockManagement =>
-      'inventario, almacén, productos, armario, trastero';
+      'inventario, almacén, productos, armario, trastero, entregado sin facturar, mercancía aún con el cliente, recibido de vuelta, mercancía de una factura anulada';
 
   @override
   String get searchWordsFunctionStockRecipes =>

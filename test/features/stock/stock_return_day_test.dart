@@ -4,9 +4,9 @@
 // goods whose return is corrected are with the customer again: where their invoice is cancelled that is said, with the way to
 // the list.
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
+import 'package:deskilo/core/demo/data/demo_stock_ids.dart' show DemoStockPlace;
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_stock_queries.dart';
-import 'package:deskilo/core/demo/data/demo_stock_ids.dart' show DemoStockPlace;
 import 'package:deskilo/core/demo/data/demo_stock_reversals.dart';
 import 'package:deskilo/core/ui/date_field.dart';
 import 'package:deskilo/features/money/providers/invoice_by_id_provider.dart';

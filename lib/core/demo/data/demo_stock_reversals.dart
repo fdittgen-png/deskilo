@@ -20,6 +20,9 @@ import 'demo_stock_ledger.dart';
 
 const _owner = 'demo-member-owner';
 
+/// A movement that brought goods to a customer: the place they left, when, and what of it is still there.
+typedef DemoGoodsOut = ({String movementId, String from, DateTime at, ExactQuantity left});
+
 /// The in-memory returns and counts of the reference business: the rules are the domain ledger's (#4403). A
 /// refusal leaves as the server's own (its code and message), as the real adapter reads it.
 class DemoStockReversals implements StockReversals {
@@ -66,12 +69,54 @@ class DemoStockReversals implements StockReversals {
     List<StockReturnLineDraft> lines,
     String requestId, {
     DateTime? occurredAt,
-    // the cancelled invoice a return belongs to, where the sale itself names only its delivery
-    String? invoiceId,
   }) async {
-    final made = _answers.onceSync(requestId, () => _run(workspaceId, DkCode.dkg07, 'a return has lines', (book) => book.makeReturn(returnId, kind, lines, at: occurredAt, invoiceId: invoiceId)));
+    final made = _answers.onceSync(
+      requestId,
+      () => _run(
+        workspaceId,
+        DkCode.dkg07,
+        'a return has lines',
+        (book) => book.makeReturn(returnId, kind, lines, at: occurredAt),
+      ),
+    );
     await _ledger.onBack?.call();
     return made;
+  }
+
+  /// What of the movement [id] is still out, less [other] that came back beside this book, and of the movements by
+  /// which a corrected return put its goods back with the customer.
+  List<DemoGoodsOut> stillOut(String id, {ExactQuantity? other}) {
+    final moved = _ledger.core.movement(id), known = _book.reversible([id])[id];
+    if (moved == null || known == null) return const [];
+    final left = known.remaining - (other ?? ExactQuantity.zero);
+    final back = _book.reversible([for (final r in known.reversals) r.movementId]).values;
+    return [
+      if (left > ExactQuantity.zero) (movementId: id, from: moved.fromLocationId, at: moved.occurredAt, left: left),
+      for (final r in back.expand((b) => b.reversals))
+        if (r.kind == StockReturnKind.correction.wire) ...stillOut(r.movementId),
+    ];
+  }
+
+  /// Brings [parts] of the goods of [invoiceId] back, to [to] or each to the place it left, as the one return [id].
+  Future<void> bringBack(String invoiceId, String id, List<DemoGoodsOut> parts, {String? to}) async {
+    if (parts.isEmpty) return;
+    _run(_ledger.workspaceId, DkCode.dkg07, 'a return has lines', (book) => book.makeReturn(
+      id,
+      StockReturnKind.customer,
+      [
+        for (final p in parts)
+          (
+            lineId: '$id-${p.movementId}',
+            sourceMovementId: p.movementId,
+            quantity: p.left.text,
+            locationId: to ?? p.from,
+            note: '',
+            again: null,
+          ),
+      ],
+      invoiceId: invoiceId,
+    ));
+    await _ledger.onBack?.call();
   }
 
   @override

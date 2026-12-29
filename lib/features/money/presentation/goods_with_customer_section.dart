@@ -4,28 +4,29 @@
 // that could not be read says so; an empty one takes no room.
 import 'dart:async' show unawaited;
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/data/server_error.dart' show serverErrorDetails;
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/page_spec.dart';
 import '../../../core/realtime/saved_to.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/time/business_calendar.dart' show businessDayOf;
 import '../../../core/trace/guarded.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart' show ReadFailureBanner;
-import '../domain/goods_with_customer.dart';
+import '../application/goods_not_out.dart';
 import '../providers/goods_with_customer_providers.dart';
 import '../providers/money_workspace_seam.dart';
 import 'goods_back_seam.dart';
 import 'standalone/standalone_invoice_screen.dart';
 
 /// The invoice editor over the draft that invoices kept goods again.
-final goodsAgainDraftPage = PageSpec<Map<String, Object?>>(
+final _draftPage = PageSpec<Map<String, Object?>>(
   '/invoices/goods-again',
   (draft) => StandaloneInvoiceScreen(projectDraft: draft),
   fallback: '/',
@@ -33,8 +34,7 @@ final goodsAgainDraftPage = PageSpec<Map<String, Object?>>(
 
 /// How much of [goods] is out, in the reader's own way of writing numbers.
 String goodsAmount(BuildContext context, GoodsWithCustomer goods) {
-  final number = num.tryParse(goods.quantity);
-  final shown = number == null ? goods.quantity : appFormatOf(context).number(number);
+  final shown = appFormatOf(context).shownQuantity(ExactQuantity.parse(goods.quantity));
   return goods.unit.isEmpty ? shown : '$shown ${goods.unit}';
 }
 
@@ -72,7 +72,8 @@ class _GoodsWithCustomerSectionState extends ConsumerState<GoodsWithCustomerSect
         ),
       );
     }
-    final goods = read.value ?? const <GoodsWithCustomer>[];
+    // a failed read returned above, and while it is read, or on a server of before, there is nothing to show
+    final goods = read.value ?? const <GoodsWithCustomer>[]; // empty-ok: see above
     if (goods.isEmpty) return const SizedBox.shrink();
     final mayInvoice = ref.watch(myPermissionsProvider).contains(WorkspacePermission.issueInvoices);
     final back = ref.watch(goodsBackSeamProvider);
@@ -117,7 +118,7 @@ class _GoodsWithCustomerSectionState extends ConsumerState<GoodsWithCustomerSect
   /// Since when [g] is out, and of which invoice.
   String _from(GoodsWithCustomer g) => switch (g.since) {
     final since? => context.l10n.goodsWithCustomerSince(
-      appFormatOf(context).dates(DateShape.date).format(since.toLocal()),
+      appFormatOf(context).dates(DateShape.date).format(businessDayOf(ref.watch(readyWorkspaceContextProvider)?.calendar, since)),
       g.number,
     ),
     null => context.l10n.goodsWithCustomerOf(g.number),
@@ -129,9 +130,9 @@ class _GoodsWithCustomerSectionState extends ConsumerState<GoodsWithCustomerSect
   }
 
   /// Why the goods could not be drafted again: only the server knows that they are gone, anything else has its usual words.
-  String _refused(Object error) => (serverErrorDetails(error) ?? '').contains('goods_not_out')
+  String _refused(Object error) => saysGoodsNotOut(error)
       ? context.l10n.goodsNotOut
-      : guardedFailureText(context.l10n, error, otherwise: context.l10n.workspaceGenericError);
+      : guardedFailureText(context.l10n, error, otherwise: context.l10n.goodsAgainFailed);
 
   /// Makes the draft that invoices the goods of [g]'s invoice again and opens it.
   Future<void> _invoiceAgain(GoodsWithCustomer g) async {
@@ -147,7 +148,7 @@ class _GoodsWithCustomerSectionState extends ConsumerState<GoodsWithCustomerSect
     if (!mounted) return;
     setState(() => _drafting = false);
     if (refused != null) AppSnack.error(context, refused);
-    if (draft case final made?) await goodsAgainDraftPage.open<void>(context, made);
+    if (draft case final made?) await _draftPage.open<void>(context, made);
     if (mounted) _readAgain();
   }
 

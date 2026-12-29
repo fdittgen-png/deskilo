@@ -9,7 +9,6 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/time/clock.dart' show clockProvider;
-import '../../../money/domain/payment_method.dart';
 import '../../../money/presentation/payment_method_labels.dart';
 import '../../domain/event_decision.dart';
 import '../../domain/event_payload_from_json.dart';
@@ -50,7 +49,7 @@ class EventFeedTile extends ConsumerWidget {
     // #154 -- how the money moved; a payload without a known method (pre-#154, '' = not specified, a newer wire
     // name) renders no method line.
     final method = event.type == EventType.payment
-        ? PaymentMethod.fromWire(event.payload['method'] as String?)
+        ? paymentMethodLabelOf(l10n, event.payload['method'] as String?)
         : null;
     // Quorum progress stays neutral: it only renders while the event is pending, i.e. before the quorum is
     // satisfied (#196).
@@ -67,7 +66,7 @@ class EventFeedTile extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(autoValidated == null ? when : '$when · $autoValidated'),
-          if (method != null) Text(paymentMethodLabel(l10n, method)),
+          if (method != null) Text(method),
           ValidationTrail(
             decisions: decisions,
             names: facts.names,

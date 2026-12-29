@@ -25658,6 +25658,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'La merce va in un paese diverso da quello del cliente. DesKilo non può ancora fatturarla. La faccia consegnare nel paese del cliente o chieda al Suo commercialista.';
 
   @override
+  String get goodsAgainFailed =>
+      'La merce non è stata fatturata di nuovo. Nulla è cambiato; riprovi.';
+
+  @override
   String get goodsBackAction => 'Riprendere la merce';
 
   @override
@@ -58750,7 +58754,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStockManagement =>
-      'inventario, giacenza, prodotti, armadio, ripostiglio';
+      'inventario, giacenza, prodotti, armadio, ripostiglio, consegnato non fatturato, merce ancora dal cliente, ricevuto indietro, merce di una fattura annullata';
 
   @override
   String get searchWordsFunctionStockRecipes =>

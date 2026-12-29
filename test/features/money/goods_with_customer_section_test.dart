@@ -4,7 +4,7 @@
 // what is read again after one.
 import 'dart:io' show SocketException;
 
-import 'package:deskilo/features/money/domain/goods_with_customer.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/money/presentation/goods_back_seam.dart';
 import 'package:deskilo/features/money/presentation/goods_with_customer_section.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_invoice_screen.dart';
@@ -163,7 +163,7 @@ void main() {
   });
 
   testWidgets('goods that are no longer there are said in their own words, and the list is read again', (tester) async {
-    port.refusal = const PostgrestException(message: 'no goods of this invoice are with the customer', code: 'DKI04', details: '{"reason": "goods_not_out"}');
+    port.refusal = const PostgrestException(message: 'no goods of this invoice are with the customer', code: DkCode.dki04, details: '{"reason": "goods_not_out"}');
     await pump(tester);
     final before = port.reads;
     await tester.tap(find.byKey(_again));
@@ -187,7 +187,7 @@ void main() {
     await tester.tap(find.byKey(_again));
     await _settle(tester);
     expect(find.text(_en.goodsNotOut), findsNothing);
-    expect(find.text(_en.workspaceGenericError), findsOneWidget);
+    expect(find.text(_en.goodsAgainFailed), findsOneWidget);
   });
 
   testWidgets('received back takes the movements of the line, and the list is read again', (tester) async {

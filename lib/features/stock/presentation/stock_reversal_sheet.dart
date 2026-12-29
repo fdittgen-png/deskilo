@@ -45,6 +45,9 @@ StockReturnKind? stockReturnKindOf(StockMovementRow source) => switch (StockMove
   _ => StockReturnKind.correction,
 };
 
+/// What a return can choose from: the places of the business and the days the goods can have come back on.
+typedef StockReturnOptions = ({List<StockPlaceConfig> places, StockReturnDays days});
+
 /// Opens the form for [kind] over [source]; true when the return was made.
 Future<bool> showStockReversalSheet(
   BuildContext context,
@@ -52,16 +55,15 @@ Future<bool> showStockReversalSheet(
   required StockMovementRow source,
   required StockReversible allows,
   required StockReturnKind kind,
-  required List<StockPlaceConfig> places,
-  required StockReturnDays days,
+  required StockReturnOptions options,
 }) {
   final l10n = context.l10n;
   final draft = _ReversalDraft(
     source: source,
     allows: allows,
     kind: kind,
-    places: stockRealPlaces(places),
-    days: days,
+    places: stockRealPlaces(options.places),
+    days: options.days,
     format: appFormatOf(context),
   );
   return showAppFormSheet(

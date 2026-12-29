@@ -136,7 +136,7 @@ class StockReversalBook {
           lotId: p.source.lotId,
           lotCode: p.source.lotCode,
           variantId: p.source.variantId,
-          causes: {'invoice': ?(invoiceId ?? p.source.causes['invoice'])},
+          causes: {'invoice': ?(invoiceId ?? p.source.invoiceId)},
           at: at,
         ),
       );
