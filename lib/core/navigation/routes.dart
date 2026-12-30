@@ -136,7 +136,7 @@ abstract final class Routes {
   static const moneyOnlinePayments = '/money/online-payments';
 
   /// The page of the online payment [id].
-  static String moneyOnlinePayment(String id) => '$moneyOnlinePayments/${Uri.encodeComponent(id)}';
+  static String moneyOnlinePayment(String id) => '/money/online-payments/${Uri.encodeComponent(id)}';
   static const purchaseOrderNew = '/money/purchase-orders/new';
   static const moneyQuotes = '/money/quotes';
   static const moneyQuoteNew = '/money/quotes/$newQuoteId/edit';
