@@ -277,6 +277,7 @@ label_formats authenticated select
 lease_places authenticated select
 lease_settlements authenticated select
 lease_terms authenticated select
+ledger_charge_moves authenticated select
 ledger_credit_moves authenticated select
 ledger_entries authenticated select
 levels authenticated delete

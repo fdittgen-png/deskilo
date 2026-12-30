@@ -2256,14 +2256,14 @@ constraint lease_terms.lease_terms_text_facts_check CHECK (((text_facts IS NULL)
 constraint lease_terms.lease_terms_workspace_id_lease_id_fkey FOREIGN KEY (workspace_id, lease_id) REFERENCES premises_leases(workspace_id, id)
 constraint lease_terms.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint lease_terms.system_company_present CHECK ((company_id IS NOT NULL))
-constraint ledger_charge_moves.ledger_charge_moves_charge_id_fkey FOREIGN KEY (charge_id) REFERENCES ledger_entries(id) ON DELETE CASCADE
 constraint ledger_charge_moves.ledger_charge_moves_once UNIQUE (charge_id)
 constraint ledger_charge_moves.ledger_charge_moves_pkey PRIMARY KEY (id)
-constraint ledger_charge_moves.ledger_charge_moves_reversal_ledger_id_fkey FOREIGN KEY (reversal_ledger_id) REFERENCES ledger_entries(id) ON DELETE CASCADE
-constraint ledger_charge_moves.ledger_charge_moves_to_charge_id_fkey FOREIGN KEY (to_charge_id) REFERENCES ledger_entries(id) ON DELETE CASCADE
 constraint ledger_charge_moves.ledger_charge_moves_workspace_id_actor_member_id_fkey FOREIGN KEY (workspace_id, actor_member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE
+constraint ledger_charge_moves.ledger_charge_moves_workspace_id_charge_id_fkey FOREIGN KEY (workspace_id, charge_id) REFERENCES ledger_entries(workspace_id, id) ON DELETE CASCADE
 constraint ledger_charge_moves.ledger_charge_moves_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint ledger_charge_moves.ledger_charge_moves_workspace_id_member_id_fkey FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE
+constraint ledger_charge_moves.ledger_charge_moves_workspace_id_reversal_ledger_id_fkey FOREIGN KEY (workspace_id, reversal_ledger_id) REFERENCES ledger_entries(workspace_id, id) ON DELETE CASCADE
+constraint ledger_charge_moves.ledger_charge_moves_workspace_id_to_charge_id_fkey FOREIGN KEY (workspace_id, to_charge_id) REFERENCES ledger_entries(workspace_id, id) ON DELETE CASCADE
 constraint ledger_charge_moves.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint ledger_charge_moves.system_company_present CHECK ((company_id IS NOT NULL))
 constraint ledger_credit_moves.ledger_credit_moves_amount_cents_check CHECK ((amount_cents > 0))

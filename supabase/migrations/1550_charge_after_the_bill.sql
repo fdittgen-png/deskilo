@@ -54,24 +54,33 @@ create table public.ledger_charge_moves (
   id uuid primary key default gen_random_uuid(),
   workspace_id uuid not null references public.workspaces(id) on delete cascade,
   member_id uuid not null,
-  charge_id uuid not null references public.ledger_entries(id) on delete cascade,
-  reversal_ledger_id uuid not null references public.ledger_entries(id) on delete cascade,
-  to_charge_id uuid not null references public.ledger_entries(id) on delete cascade,
+  charge_id uuid not null,
+  reversal_ledger_id uuid not null,
+  to_charge_id uuid not null,
   from_period text not null,
   to_period text not null,
   actor_member_id uuid not null,
   moved_at timestamptz not null,
+  foreign key (workspace_id, charge_id) references public.ledger_entries (workspace_id, id) on delete cascade,
+  foreign key (workspace_id, reversal_ledger_id) references public.ledger_entries (workspace_id, id) on delete cascade,
+  foreign key (workspace_id, to_charge_id) references public.ledger_entries (workspace_id, id) on delete cascade,
   foreign key (workspace_id, member_id) references public.members (workspace_id, id) on delete cascade,
   foreign key (workspace_id, actor_member_id) references public.members (workspace_id, id) on delete cascade,
   constraint ledger_charge_moves_once unique (charge_id)
 );
 select public.ensure_system_columns('ledger_charge_moves');
-create index ledger_charge_moves_reversal on public.ledger_charge_moves (reversal_ledger_id);
-create index ledger_charge_moves_to on public.ledger_charge_moves (to_charge_id);
+create index ledger_charge_moves_back on public.ledger_charge_moves (reversal_ledger_id);
+create index ledger_charge_moves_charge on public.ledger_charge_moves (workspace_id, charge_id);
+create index ledger_charge_moves_reversal on public.ledger_charge_moves (workspace_id, reversal_ledger_id);
+create index ledger_charge_moves_to on public.ledger_charge_moves (workspace_id, to_charge_id);
 create index ledger_charge_moves_workspace on public.ledger_charge_moves (workspace_id, member_id);
 create index ledger_charge_moves_actor on public.ledger_charge_moves (workspace_id, actor_member_id);
-alter table public.ledger_charge_moves enable row level security;
-revoke all on public.ledger_charge_moves from public, anon, authenticated;
+select public.ensure_table_guards('public.ledger_charge_moves', array['viewFinances', 'issueInvoices'], null);
+
+insert into public.member_column_decisions (table_name, column_name, decision, new_row_when, reason) values
+('ledger_charge_moves', 'member_id', 'stays', null, 'the person of the entry it moved, which stays where it is'),
+('ledger_charge_moves', 'actor_member_id', 'stays', null, 'says who did it, not whose it is');
+select public.member_column_guards_set();
 
 -- ── 3. the ways that write a charge ──────────────────────────────────────
 CREATE OR REPLACE FUNCTION public.event_ledger_entry(p_event events)
