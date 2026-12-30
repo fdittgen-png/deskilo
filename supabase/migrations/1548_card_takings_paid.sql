@@ -454,4 +454,4 @@ insert into public.member_column_decisions (table_name, column_name, decision, n
 select public.member_column_guards_set();
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1547);
+select public.set_deskilo_schema_version(1548);
