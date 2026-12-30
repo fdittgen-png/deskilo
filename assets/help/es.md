@@ -4990,6 +4990,18 @@ Quiere decir qué es un artículo, cuánto cuesta y si lo vende, lo compra o amb
 - **En tallas o colores**: una línea para cada talla o color.
 - **Hecho de otros artículos**: qué lleva y cuánto.
 
+**El ejemplo.** Debajo de los usos está **Ejemplo**: lo que comprar y vender este artículo hace con las existencias y con el dinero, calculado con lo que hay en el formulario en ese momento. Con una unidad de compra llegan dos; sin ella llegan diez en la unidad en que se cuenta. Después se vende una pieza y uno de cada paquete, tres paquetes como máximo. Cada línea dice lo que queda en existencias y lo que paga el cliente. Un artículo en tallas muestra el ejemplo de una sola talla. En un artículo hecho de otros, el bloque enumera lo que sale de las existencias cuando se vende uno. El ejemplo no guarda nada ni mueve nada: eso solo lo hace **Guardar**. Se calcula de nuevo medio segundo después de su último cambio.
+
+- **Ganado antes del IVA** es lo que paga el cliente sin IVA, menos lo que paga usted. Solo aparece cuando se conoce el precio de compra, y solo para las personas que pueden ver las finanzas. Una empresa que no cobra IVA lee **Ganado**.
+- **Un paquete cuesta más que sus piezas una por una**: revise el precio del paquete.
+- **Pierde dinero con él**: el precio antes del IVA está por debajo del precio de compra. También esto aparece solo para las personas que pueden ver las finanzas.
+- **No es un número entero**: el paquete contiene una parte de la unidad en que cuenta, por ejemplo un tercio de rollo, y las existencias pueden mostrar muchos decimales.
+- **Hoy está en oferta**: el ejemplo usa el precio de la oferta.
+
+Ninguno de estos avisos le detiene: puede guardar el artículo de todos modos. Si el ejemplo no se puede calcular, toque **Reintentar**. Si un campo no se puede leer, el bloque lo nombra.
+
+La caja solo vende piezas sueltas. Un paquete se vende en una factura y, si su empresa tiene caja, la línea del paquete lo dice.
+
 **El grupo.** Elija el **Grupo** del artículo y lo que dice el grupo pasa a los campos: cómo se distingue la mercancía, la duración, la unidad, el tipo de IVA, la unidad de venta y, en un artículo nuevo, su ubicación habitual. Si el grupo no dice nada, cuenta el grupo superior. Debajo de ese campo pone **Del grupo Bebidas**. Si cambia el valor, pone **Valor propio**; **Usar el valor del grupo** lo devuelve. Lo que escribió antes de elegir el grupo se conserva. Lo que el grupo aporta sin un campo en este formulario aparece debajo de él.
 
 **Guardar** lo guarda todo. Un artículo nuevo con más usos sale a la venta al final. Si se rechaza una parte, el formulario la nombra y dice qué está ya guardado; **Guardar** sigue desde ahí. Si usted cierra el formulario antes, el artículo queda en la lista, sin estar a la venta. Un uso desactivado dice qué se quita al guardar.

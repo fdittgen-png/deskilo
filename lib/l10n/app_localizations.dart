@@ -107727,6 +107727,170 @@ abstract class AppLocalizations {
   /// **'Edit tags'**
   String get stockItemEditTags;
 
+  /// The first line of the example: count of a unit or pack (what) arrive, and what is in stock then with its unit, as in: 2 × box of 12 arrive: 24 bottle in stock
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} × {what} arrives} other{{count} × {what} arrive}}: {stock} in stock'**
+  String stockItemExampleArrives(int count, String what, String stock);
+
+  /// Under a line about one sold: the price before VAT less the buying price; can be negative. The amount arrives formatted, with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'Earned before VAT: {amount}'**
+  String stockItemExampleEarned(String amount);
+
+  /// Under a line about one sold in a business that charges no VAT: the price less the buying price; can be negative. The amount arrives formatted, with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'Earned: {amount}'**
+  String stockItemExampleEarnedNoVat(String amount);
+
+  /// Said in place of the example when it could not be worked out; a button to try again stands below
+  ///
+  /// In en, this message translates to:
+  /// **'The example could not be worked out. You can save the item all the same.'**
+  String get stockItemExampleFailed;
+
+  /// What the example calls the buying price when it cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'Buying price'**
+  String get stockItemExampleFieldCost;
+
+  /// What the example calls a field that cannot be read and that this version of the app has no name for
+  ///
+  /// In en, this message translates to:
+  /// **'A field of this form'**
+  String get stockItemExampleFieldOther;
+
+  /// What the example calls a pack whose content, unit or price cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'What a pack holds or costs'**
+  String get stockItemExampleFieldPack;
+
+  /// What the example calls an item this one is made of, when its amount cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'An item it is made of'**
+  String get stockItemExampleFieldPart;
+
+  /// What the example calls the price of a size or colour that cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'Price of a size or colour'**
+  String get stockItemExampleFieldSize;
+
+  /// Under the example of an item that comes in sizes or colours
+  ///
+  /// In en, this message translates to:
+  /// **'The example is for one size or colour, at its own price if it has one.'**
+  String get stockItemExampleOneSize;
+
+  /// A pack with what it holds, as in: box of 12. It stands inside the sentence about goods that arrive
+  ///
+  /// In en, this message translates to:
+  /// **'{unit} of {holds}'**
+  String stockItemExamplePack(String unit, String holds);
+
+  /// A hint: a pack costs more than the pieces in it bought one by one (other); saving is still possible. The amounts arrive formatted, with their currency
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {unit} costs {amount}. Its pieces one by one cost {other}, which is less. You can save it all the same.'**
+  String stockItemExamplePackDearer(String unit, String amount, String other);
+
+  /// Above the list of the items that leave the stock when one of an item made of others is sold
+  ///
+  /// In en, this message translates to:
+  /// **'When one is sold, this leaves the stock:'**
+  String get stockItemExampleParts;
+
+  /// A hint: the item has a special offer today and the example counts its price; saving is still possible
+  ///
+  /// In en, this message translates to:
+  /// **'This item is on special offer today, and the example uses that price. You can save it all the same.'**
+  String get stockItemExamplePromotion;
+
+  /// A hint: a pack holds no whole number of the counted unit, as in: 1 × carton is 1/3 of: roll; saving is still possible
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {unit} is {fraction} × {counted}, not a whole number: the stock can show long decimals. You can save it all the same.'**
+  String stockItemExampleRemainder(
+    String unit,
+    String fraction,
+    String counted,
+  );
+
+  /// A line of the example: one unit or pack is sold, what is left in stock with its unit, and what the customer pays. The amount arrives formatted, with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {what} is sold: {stock} left, {amount}'**
+  String stockItemExampleSold(String what, String stock, String amount);
+
+  /// As the line about one sold, for a pack in a business with a till: the till sells single pieces only, a pack is sold on an invoice. The amount arrives formatted, with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {what} is sold on an invoice: {stock} left, {amount}'**
+  String stockItemExampleSoldInvoice(String what, String stock, String amount);
+
+  /// As the line about one pack sold on an invoice, without a stock. The amount arrives formatted, with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {what} is sold on an invoice: {amount}'**
+  String stockItemExampleSoldInvoiceMoney(String what, String amount);
+
+  /// One pack is sold on an invoice, because the till sells single pieces only, and the money is not known. The stock arrives with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {what} is sold on an invoice: {stock} left'**
+  String stockItemExampleSoldInvoiceStock(String what, String stock);
+
+  /// A line of the example for something without a stock: one is sold and what the customer pays. The amount arrives formatted, with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {what} is sold: {amount}'**
+  String stockItemExampleSoldMoney(String what, String amount);
+
+  /// One is sold and the money is not known, as in: 1 × piece is sold: 23 pieces left. The stock arrives with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {what} is sold: {stock} left'**
+  String stockItemExampleSoldStock(String what, String stock);
+
+  /// The heading of the block in the form of an item that shows with an example what buying and selling it does
+  ///
+  /// In en, this message translates to:
+  /// **'Example'**
+  String get stockItemExampleTitle;
+
+  /// A hint: what is left of the price before VAT (amount) is less than the buying price (other); saving is still possible. The amounts arrive formatted, with their currency
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {unit} brings in {amount} before VAT, but costs you {other}: you lose money on it. You can save it all the same.'**
+  String stockItemExampleUnderCost(String unit, String amount, String other);
+
+  /// A hint in a business that charges no VAT: the price (amount) is less than the buying price (other); saving is still possible. The amounts arrive formatted, with their currency
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {unit} brings in {amount}, but costs you {other}: you lose money on it. You can save it all the same.'**
+  String stockItemExampleUnderCostNoVat(
+    String unit,
+    String amount,
+    String other,
+  );
+
+  /// Said in place of the example while fields of the form hold something that is no number; fields names them
+  ///
+  /// In en, this message translates to:
+  /// **'No example yet, because this cannot be read: {fields}'**
+  String stockItemExampleUnreadable(String fields);
+
+  /// Read out for the small sign beside the heading of the example while a newer example is worked out
+  ///
+  /// In en, this message translates to:
+  /// **'The example is being worked out again'**
+  String get stockItemExampleWaiting;
+
   /// #4480 the page of one stock item: the label above one of its facts
   ///
   /// In en, this message translates to:

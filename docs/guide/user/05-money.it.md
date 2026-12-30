@@ -2510,6 +2510,18 @@ Lei vuole dire che cos’è un articolo, quanto costa e se lo vende, lo acquista
 - **In taglie o colori**: una riga per ogni taglia o colore.
 - **Fatto di altri articoli**: che cosa contiene e quanto.
 
+**L’esempio.** Sotto gli usi si trova **Esempio**: che cosa fanno al magazzino e al denaro l’acquisto e la vendita di questo articolo, calcolato da ciò che c’è nel modulo in quel momento. Con un’unità di acquisto ne arrivano due; senza, ne arrivano dieci nell’unità in cui si conta. Poi si vende un pezzo e uno di ogni confezione, al massimo tre confezioni. Ogni riga dice che cosa resta in magazzino e che cosa paga il cliente. Un articolo in taglie mostra l’esempio per una sola taglia. Per un articolo fatto di altri, il blocco elenca che cosa esce dal magazzino quando se ne vende uno. L’esempio non salva nulla e non sposta nulla: lo fa solo **Salva**. Viene ricalcolato mezzo secondo dopo la Sua ultima modifica.
+
+- **Guadagnato IVA esclusa** è ciò che paga il cliente senza IVA, meno ciò che paga Lei. Compare solo quando il prezzo di acquisto è noto, e solo per le persone che possono vedere le finanze. Un’azienda che non applica l’IVA legge **Guadagnato**.
+- **Una confezione costa più dei suoi pezzi uno per uno**: controlli il prezzo della confezione.
+- **Ci perde denaro**: il prezzo IVA esclusa è sotto il prezzo di acquisto. Anche questo compare solo per le persone che possono vedere le finanze.
+- **Non è un numero intero**: la confezione contiene una parte dell’unità in cui conta, per esempio un terzo di rotolo, e il magazzino può mostrare molti decimali.
+- **Oggi in offerta**: l’esempio usa il prezzo dell’offerta.
+
+Nessuno di questi avvisi La ferma: può salvare l’articolo lo stesso. Se l’esempio non può essere calcolato, tocchi **Riprova**. Se un campo non si può leggere, il blocco lo nomina.
+
+La cassa vende solo pezzi singoli. Una confezione si vende su una fattura e, se la Sua azienda ha una cassa, la riga della confezione lo dice.
+
 **Il gruppo.** Scelga il **Gruppo** dell’articolo e ciò che dice il gruppo va nei campi: come si distingue la merce, la durata, l’unità, l’aliquota IVA, l’unità di vendita e, per un nuovo articolo, il posto abituale. Se il gruppo non dice nulla, vale il gruppo superiore. Sotto un campo così c’è **Dal gruppo Bevande**. Se cambia il valore, la riga dice **Valore proprio**; **Usa il valore del gruppo** lo riporta indietro. Ciò che ha scritto prima di scegliere il gruppo resta. Ciò che il gruppo dà senza un campo in questo modulo è elencato sotto di esso.
 
 **Salva** salva tutto. Un articolo nuovo con altri usi va in vendita per ultimo. Se una parte è rifiutata, il modulo la nomina e dice che cosa è già salvato; **Salva** riprende da lì. Se Lei chiude il modulo prima, l’articolo resta nell’elenco, non in vendita. Un uso disattivato dice che cosa il salvataggio toglie.

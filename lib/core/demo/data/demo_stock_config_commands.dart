@@ -50,6 +50,12 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
   /// #4442 -- whether an item of the business has [code] as a packaging unit (a box of 6): a unit of measure cannot take it.
   bool packages(String businessId, String code) => _mine(businessId) && _items.values.any((i) => i.units.any((u) => u.unit == code));
 
+  /// Works out the example of an item from its draft; set by the space, which knows the groups and the rates too.
+  Future<ItemExample> Function(Map<String, Object?> draft)? exampleOf;
+
+  @override
+  Future<ItemExample?> itemExample(String workspaceId, Map<String, Object?> draft) async => exampleOf?.call(draft);
+
   /// Told the settings of an item each time they are saved: the business's catalogue holds the switches too.
   void Function(StockItemConfig saved)? onItemSaved;
 
@@ -58,6 +64,13 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
 
   /// Whether the item [id] is kept in sizes or colours that are in use.
   bool keepsVariants(String id) => (_variants[id] ?? const []).any((v) => v.active);
+
+  /// The ids of the sizes and colours of the item [id], in use or not.
+  Set<String> variantIds(String id) => {for (final v in _variants[id] ?? const <StockVariant>[]) ?v.id};
+
+  /// What the size or colour [variantId] of the item [id] is called; null when it has none of that id.
+  String? variantLabel(String id, String variantId) =>
+      (_variants[id] ?? const []).where((v) => v.id == variantId).firstOrNull?.label;
 
   final Map<String, StockItemConfig> _items = {
     'demo-item-beans': const StockItemConfig(
