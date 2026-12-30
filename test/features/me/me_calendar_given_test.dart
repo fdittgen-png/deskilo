@@ -211,7 +211,7 @@ void main() {
 
   test('in the Demo the due day of an invoice says whose it is and what is still to pay', () async {
     final fixture = DemoFixture.build(), money = fixture.spaceMoney.at(DemoSpaceKey.of(demoFreelancerSpaceId));
-    // no invoice there has a day to pay by: two of them get one here, and one of these is paid in part
+    // KC-2026-0005 has a day to pay by and is not paid; two others get one here, and one of these is paid in part
     for (final (n, i) in [...money.invoices].indexed) {
       if (const {'KC-2026-0002', 'KC-2026-0003'}.contains(i.number)) money.invoices[n] = i.copyWith(dueOn: demoSeedNow);
       if (i.number != 'KC-2026-0002') continue;
@@ -221,7 +221,10 @@ void main() {
       for (final i in await demoCalendar(persona, fixture))
         if (i.kind == MeCalendarKind.invoiceDue) '${i.number} ${i.dueStands?.name} ${i.amountMinor} ${i.billedAs}',
     ];
-    expect(await due(DemoPersona.owner), [allOf(startsWith('KC-2026-0003 settled null '), isNot(endsWith('null')))]);
+    expect(await due(DemoPersona.owner), [
+      allOf(startsWith('KC-2026-0003 settled null '), isNot(endsWith('null'))),
+      allOf(startsWith('KC-2026-0005 toPay 1500 '), isNot(endsWith('null'))),
+    ]);
     expect(await due(DemoPersona.admin), [allOf(startsWith('KC-2026-0002 toPay 4000 '), isNot(endsWith('null')))]);
   });
 
