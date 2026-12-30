@@ -162,14 +162,20 @@ $a$);
 end $patch$;
 
 -- ── 3. the passes of invoices cancelled before ───────────────────────────────────────────────────────────────────────
+-- BEGIN UPGRADE 1554_classes_and_memberships_say_what_is_true.sql
 do $repair$
 declare
+  v_lets text := coalesce(current_setting('deskilo.rest_lets', true), '');
   v_ended int;
 begin
+  -- a business at rest takes no write; its passes are put right with the others, and it refuses the next write as before
+  perform set_config('deskilo.rest_lets', array_to_string(array(select r.workspace_id from public.businesses_at_rest r), ','), true);
   update public.session_entitlements e set state = 'revoked', revision = e.revision + 1
    where e.source_kind = 'sale' and e.state <> 'revoked' and public.invoice_cancelled_whole(e.source_invoice_id);
   get diagnostics v_ended = row_count;
+  perform set_config('deskilo.rest_lets', v_lets, true);
   raise notice 'passes ended with their cancelled invoice: %', v_ended;
 end $repair$;
+-- END UPGRADE
 
 select public.set_deskilo_schema_version(1554);

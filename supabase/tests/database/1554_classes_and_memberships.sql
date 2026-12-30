@@ -4,7 +4,7 @@
 -- nothing changes. A credit note that is voided gives the pass back, unless the customer withdrew or the hold of the place ran out. A pass
 -- sold at the desk is due as the terms of payment of the customer, else of the business, say; a place bought online the same day. Rolled back.
 begin;
-select plan(35);
+select plan(36);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00052510' || lpad(n::text, 4, '0'))::uuid;
@@ -237,19 +237,31 @@ select is((select e.state from public.session_entitlements e where e.id = (pg_te
 -- ── what the update puts right ──
 do $$ begin perform pg_temp.sell(1007, 203); perform pg_temp.sell(1008, 203); perform pg_temp.sell(1009, 203); end $$;
 do $$ begin perform pg_temp.void((pg_temp.pass(1007)).source_invoice_id); perform pg_temp.credit((pg_temp.pass(1008)).source_invoice_id, 1108, '0.5'); end $$;
--- as it was kept before
+-- as it was kept before, in a business that has been put to rest since
 update public.session_entitlements set state = 'pending' where request_id = pg_temp.u(1007);
+insert into public.businesses_at_rest (workspace_id, reason) values (pg_temp.u(101), 'other');
+do $$ begin perform set_config('deskilo.at_rest', '', true), set_config('deskilo.rest_lets', '', true); end $$;
+-- BEGIN UPGRADE 1554_classes_and_memberships_say_what_is_true.sql
 do $repair$
 declare
+  v_lets text := coalesce(current_setting('deskilo.rest_lets', true), '');
   v_ended int;
 begin
+  -- a business at rest takes no write; its passes are put right with the others, and it refuses the next write as before
+  perform set_config('deskilo.rest_lets', array_to_string(array(select r.workspace_id from public.businesses_at_rest r), ','), true);
   update public.session_entitlements e set state = 'revoked', revision = e.revision + 1
    where e.source_kind = 'sale' and e.state <> 'revoked' and public.invoice_cancelled_whole(e.source_invoice_id);
   get diagnostics v_ended = row_count;
+  perform set_config('deskilo.rest_lets', v_lets, true);
   raise notice 'passes ended with their cancelled invoice: %', v_ended;
 end $repair$;
+-- END UPGRADE
 select is(format('%s %s %s', (pg_temp.pass(1007)).state, (pg_temp.pass(1008)).state, (pg_temp.pass(1009)).state), 'revoked pending pending',
-          'only the pass of the invoice cancelled as a whole is ended');
+          'only the pass of the invoice cancelled as a whole is ended, also in a business at rest');
+select throws_ok(format('update public.session_entitlements set revision = revision + 1 where request_id = %L', pg_temp.u(1009)), 'DKR24', null,
+                 'and that business refuses the next write as before');
+delete from public.businesses_at_rest where workspace_id = pg_temp.u(101);
+do $$ begin perform set_config('deskilo.at_rest', '', true); end $$;
 select is((select count(*)::int from public.session_entitlements e where e.workspace_id = pg_temp.u(101) and e.source_kind = 'sale'
             and (e.state = 'revoked') is distinct from public.invoice_cancelled_whole(e.source_invoice_id)
             and e.id not in ((pg_temp.pp(702, 3)).entitlement_id, (pg_temp.pp(702, 7)).entitlement_id)), 0, 'every other pass agrees with its invoice');
