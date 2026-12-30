@@ -44622,6 +44622,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'La conexión terminó mientras el pedido estaba en camino. Pregunte a la otra empresa si tiene el pedido antes de enviar algo de nuevo.';
 
   @override
+  String get otherOrderCheckEnough =>
+      'El proveedor no acepta más pedidos hasta que se respondan algunos de los pendientes. Puede enviar este de nuevo más tarde.';
+
+  @override
   String get otherOrderCheckLines =>
       'El otro servidor acepta menos líneas por pedido. Divídalo en varios pedidos.';
 
@@ -60671,6 +60675,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'rebaja, reducción, bonificación';
 
   @override
+  String get searchWordsSettingSalesOpenOrdersPerConnection =>
+      'límite de pedidos, demasiados pedidos, pedidos de otros servidores, pedidos sin respuesta';
+
+  @override
   String get searchWordsSettingSalesPartialDelivery =>
       'entrega parcial, pendiente de entrega, resto más tarde';
 
@@ -65210,6 +65218,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'El mayor descuento, en porcentaje, que puede darse en un pedido de cliente completo. 100 no pone límite; 0 no permite ninguno. Uno mayor se rechaza, salvo aquel con el que un pedido ya se confirmó.';
 
   @override
+  String get settingHintSalesOpenOrdersPerConnection =>
+      'Cuántos pedidos de un cliente en otro servidor pueden esperar su respuesta a la vez. Cuando esperan tantos, el siguiente no se acepta; el cliente lee por qué y puede enviarlo de nuevo más tarde. Un número menor deja como están los pedidos que esperan.';
+
+  @override
   String get settingHintSalesPartialDelivery =>
       'Desactivado: un pedido sale en una sola entrega con todo lo que queda, salvo que el grupo de clientes, el cliente, el pedido o una línea digan otra cosa.';
 
@@ -66057,6 +66069,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelSalesMaxOrderDiscount =>
       'Descuento máximo de un pedido';
+
+  @override
+  String get settingLabelSalesOpenOrdersPerConnection =>
+      'Pedidos pendientes por conexión';
 
   @override
   String get settingLabelSalesPartialDelivery =>

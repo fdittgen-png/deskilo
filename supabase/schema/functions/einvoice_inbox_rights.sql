@@ -8,7 +8,7 @@ CREATE OR REPLACE FUNCTION public.einvoice_inbox_rights(p_workspace_id uuid, OUT
 AS $function$
   select public.feature_effective(p_workspace_id, 'invoicing')
            and public.feature_effective(p_workspace_id, 'einvoiceCustomerDelivery')
-           and public.has_permission(p_workspace_id, 'manageIntegrations')
+           and public.has_permission(p_workspace_id, 'approveExpenses')
            and public.has_permission(p_workspace_id, 'viewFinances'),
          public.feature_effective(p_workspace_id, 'purchases')
            and public.has_permission(p_workspace_id, 'approveExpenses')

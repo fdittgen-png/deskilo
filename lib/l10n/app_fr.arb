@@ -22543,6 +22543,7 @@
   "otherOrderCheckCancelled": "Cette commande était confirmée, puis elle a été annulée ici. L'autre entreprise ne l'apprend pas d'elle-même : prévenez-la.",
   "otherOrderCheckCurrency": "Le fournisseur prend les commandes dans une autre devise. Changez la devise, ou envoyez la commande autrement.",
   "otherOrderCheckEnded": "La connexion a pris fin alors que la commande était en route. Demandez à l'autre entreprise si elle a la commande avant tout nouvel envoi.",
+  "otherOrderCheckEnough": "Le fournisseur ne prend pas d'autre commande tant que certaines de celles en attente n'ont pas reçu de réponse. Vous pourrez renvoyer celle-ci plus tard.",
   "otherOrderCheckLines": "L'autre serveur accepte moins de lignes par commande. Répartissez-la en plusieurs commandes.",
   "otherOrderCheckMessage": "L'autre serveur n'a pas pu lire le message. Demandez aux deux exploitants de comparer leurs versions, et réglez la commande directement avec l'autre entreprise en attendant.",
   "otherOrderCheckNotTaken": "L'autre entreprise ne prend pas de commandes d'autres serveurs pour le moment. Demandez-lui de l'activer, ou envoyez la commande autrement.",
@@ -30355,6 +30356,7 @@
   "searchWordsSettingSalesDefaultDeliveryMode": "retrait en magasin, venir chercher, expédition",
   "searchWordsSettingSalesDeliveryCharges": "frais de port, frais de livraison, expédition",
   "searchWordsSettingSalesMaxOrderDiscountPercent": "réduction, rabais, ristourne",
+  "searchWordsSettingSalesOpenOrdersPerConnection": "limite de commandes, trop de commandes, commandes d'autres serveurs, commandes sans réponse",
   "searchWordsSettingSalesPartialDelivery": "livraison partielle, reliquat, reste plus tard",
   "searchWordsSettingSecurityBadgeLockoutFailures": "mauvais code, code faux, bloqué",
   "searchWordsSettingSecurityBadgePinMinLength": "mot de passe, code secret",
@@ -32414,6 +32416,7 @@
   "@settingHintSalesMaxOrderDiscount": {
     "description": "what the setting sales.max_order_discount_percent does"
   },
+  "settingHintSalesOpenOrdersPerConnection": "Combien de commandes d'un client sur un autre serveur peuvent attendre votre réponse en même temps. Quand ce nombre est atteint, la suivante n'est pas prise ; le client lit pourquoi et peut la renvoyer plus tard. Un nombre plus petit laisse telles quelles les commandes qui attendent.",
   "settingHintSalesPartialDelivery": "Désactivé : une commande part en une livraison avec tout ce qu’il en reste, sauf si le groupe de clients, le client, la commande ou une ligne dit autre chose.",
   "settingHintSecurityBadgeIdentifyPerSourceLimit": "Combien de lectures peuvent venir d’un même endroit pendant la période de verrouillage avant que la lecture ne demande d’attendre. Ce plafond peut seulement être réduit.",
   "settingHintSecurityBadgeIdentifyPerTagLimit": "Combien de fois un badge peut être lu pendant la période de verrouillage avant que la lecture ne demande d’attendre. Ce plafond peut seulement être réduit.",
@@ -32830,6 +32833,7 @@
   "@settingLabelSalesMaxOrderDiscount": {
     "description": "the name of the setting sales.max_order_discount_percent"
   },
+  "settingLabelSalesOpenOrdersPerConnection": "Commandes en attente par connexion",
   "settingLabelSalesPartialDelivery": "Livrer les commandes en plusieurs fois",
   "settingLabelSecurityBadgeIdentifyPerSourceLimit": "Lectures depuis un même endroit",
   "settingLabelSecurityBadgeIdentifyPerTagLimit": "Lectures d’un même badge",

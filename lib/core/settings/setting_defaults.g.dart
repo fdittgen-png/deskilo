@@ -280,6 +280,8 @@ abstract final class SettingDefaults {
   static const bool salesDeliveryCharges = true;
   /// `sales.max_order_discount_percent`
   static const int salesMaxOrderDiscountPercent = 100;
+  /// `sales.open_orders_per_connection`
+  static const int salesOpenOrdersPerConnection = 200;
   /// `sales.partial_delivery`
   static const bool salesPartialDelivery = true;
   /// `security.badge_identify_per_source_limit`
