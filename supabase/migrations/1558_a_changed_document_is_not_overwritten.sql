@@ -272,4 +272,4 @@ grant execute on function public.set_invoice_pdf_template_v2(uuid, uuid, jsonb, 
 comment on function public.set_invoice_pdf_template_v2(uuid, uuid, jsonb, jsonb) is 'Saves the changed parts of the designs of the printed documents when each is still what the page showed; refuses with DK409 and names the ones that moved.';
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1557);
+select public.set_deskilo_schema_version(1558);
