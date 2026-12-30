@@ -44,8 +44,8 @@ class ReportedPaymentsTable extends ConsumerWidget {
           label: l10n.payRecordColReported,
           flex: 2,
           hideable: false,
-          sortKey: lastReportOf,
-          cell: (_, p) => Text(dates.format(lastReportOf(p))),
+          sortKey: _lastReportOf,
+          cell: (_, p) => Text(dates.format(_lastReportOf(p))),
         ),
         RecordColumn(
           id: 'customer',
@@ -95,6 +95,6 @@ class ReportedPaymentsTable extends ConsumerWidget {
 }
 
 /// The day of the newest report about [payment]; its own day while there is none.
-DateTime lastReportOf(ReportedPayment payment) => payment.records
+DateTime _lastReportOf(ReportedPayment payment) => payment.records
     .map((r) => r.day ?? r.reportedAt)
     .fold(payment.createdAt, (a, b) => b.isAfter(a) ? b : a);
