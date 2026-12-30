@@ -126,7 +126,9 @@ class DemoTillFigures {
     final all = soldNet;
     if (!all.any((r) => r.sale)) return null;
     bool asked(String month) => month.compareTo(from) >= 0 && month.compareTo(to) <= 0;
-    return [for (final r in all) if (asked(yearMonth(r.day.year, r.day.month))) r.goods + r.services].fold<int>(0, (a, net) => a + net);
+    return all
+        .where((r) => asked(yearMonth(r.day.year, r.day.month)))
+        .fold<int>(0, (a, r) => a + r.goods + r.services);
   }
 
   /// Whether the books hold [receipt]: its day is closed.
