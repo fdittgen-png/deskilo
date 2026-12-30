@@ -46,7 +46,7 @@ BiDashboardContent _content(String moduleId, BiMeasure measure) {
       currency: 'EUR',
     ),
     series: BiSeries([
-      for (var back = 4; back > 0; back--) BiSeriesPoint(period: march.shift(-back)!, value: 1000 + back),
+      for (var back = 4; back > 0; back--) BiSeriesPoint(period: march.shift(-back), value: 1000 + back),
       const BiSeriesPoint(period: march, value: 900, partial: true),
     ]),
     extras: const BiDashboardExtras(),
