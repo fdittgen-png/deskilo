@@ -3,7 +3,7 @@
 -- #4008 (0782) -- a person who left a business and comes back is a new
 -- member of it, on every way of coming back. An administrator setting a
 -- member who left back to active, at once or through the business's
--- validation, and an invitation bound to a managed profile that had left,
+-- join decision, and an invitation bound to a managed profile that had left,
 -- each bring the row back as a new member's; a member who left is not set
 -- to paused. No other statement takes a row out of 'exited', as an owner
 -- or as the service. Paths that only set 'exited' or activate 'pending'
@@ -124,9 +124,9 @@ select throws_ok(format('select public.request_member_status_change(%L, %L)', pg
   'DKM01', 'a member who left comes back as a new member', 'a member who left is not set to paused');
 reset role;
 
--- ── the same, through the business's validation ──
+-- ── the same, through the business's join decision ──
 insert into public.validation_policies (workspace_id, event_type, required_count, admins_may_validate)
-values (pg_temp.id('ws'), 'member_status_change', 1, true);
+values (pg_temp.id('ws'), 'member_status_change', 1, true), (pg_temp.id('ws'), 'member_join', 1, true);
 select pg_temp.as_user('owner');
 set local role authenticated;
 select set_config('deskilo.rt.event',
@@ -137,7 +137,7 @@ set local role authenticated;
 select public.respond_to_event(current_setting('deskilo.rt.event')::uuid, true);
 reset role;
 select is(pg_temp.as_new(pg_temp.mid('ws', 'g')), '(active,f,f,none,{},R-0004,0)',
-  'once the business''s validation decides it, a member who left is back as a new member');
+  'once the business''s join decision lets them in, a member who left is back as a new member');
 
 -- ── an invitation bound to a managed profile that had left ──
 select pg_temp.as_user('h');

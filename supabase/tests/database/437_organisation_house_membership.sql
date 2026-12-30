@@ -191,8 +191,14 @@ set local role authenticated;
 select is((public.request_house_membership(pg_temp.id('zurich'))->>'status'), 'pending',
   'someone who left Zurich asks again and Zurich decides, its welcome notwithstanding');
 reset role;
+-- what a new member has is written by the join decision
+do $$
+begin
+  update public.events set status = 'confirmed' where type = 'member_join' and status = 'pending'
+     and subject_member_id = (pg_temp.member_in('zurich', 'e')).id;
+end $$;
 select is((select (m.status, m.is_admin, m.is_owner, m.co_owner)::text from pg_temp.member_in('zurich', 'e') m),
-  '(pending,f,f,none)', 'without the role they had');
+  '(pending,f,f,none)', 'let in without the role they had');
 select is((select (m.is_kiosk, m.can_reserve_level, m.max_active_reservations, m.max_simultaneous_reservations,
                    m.vat_treatment, m.subscription_pct, m.member_number, m.joined_at::date)::text
              from pg_temp.member_in('zurich', 'e') m),
