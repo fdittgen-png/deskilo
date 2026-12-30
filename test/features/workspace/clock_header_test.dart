@@ -85,6 +85,10 @@ void main() {
         myWorkspacesProvider.overrideWith((ref) async => [_real, _test('a'), _test('b')]),
         currentWorkspaceProvider.overrideWith((ref) async => selected),
         myMembershipsProvider.overrideWith((ref) async => mine),
+        myMemberProvider.overrideWith((ref) async {
+          final open = await ref.watch(currentWorkspaceProvider.future);
+          return mine.where((m) => m.workspaceId == open?.id).firstOrNull;
+        }),
       ],
     )
       ..listen(clockHeaderProvider, (_, _) {})
@@ -134,6 +138,7 @@ void main() {
       workspaceClockRepositoryProvider.overrideWithValue(clocks),
       myWorkspacesProvider.overrideWith((ref) async => [...all]),
       myMembershipsProvider.overrideWith((ref) async => mine),
+      currentWorkspaceProvider.overrideWith((ref) async => null),
     ]);
     addTearDown(own.dispose);
     own.listen(workspaceClockProvider('a'), (_, _) {});
@@ -150,14 +155,14 @@ void main() {
     mine = []; // right after joining the business is there before the membership
     expect(await saidIn(_test('a')), isNull);
     mine = [_me('a', MemberStatus.pending)];
-    container.invalidate(myMembershipsProvider);
+    container.invalidate(myMemberProvider);
     expect(await saidIn(_test('a')), isNull);
     expect(clocks.asked, isEmpty);
     final headers = <String, String>{}; // of their own write, which leaves and says no date
     await businessDateGate.hold('POST', Uri.parse('https://host.example/rest/v1/rpc/x'), headers, body: () => '{"p_workspace_id":"a"}');
     expect(headers, isEmpty);
     mine = [_me('a')];
-    container.invalidate(myMembershipsProvider);
+    container.invalidate(myMemberProvider);
     expect(await saidIn(_test('a')), 'a:3');
     expect(clocks.asked, ['a']);
   });

@@ -52,13 +52,15 @@ final workspaceClockProvider = FutureProvider.family<({WorkspaceClock clock, Dat
 }, name: 'workspaceClockProvider');
 
 /// Whether the business [workspaceId] has let the person in, as the server asks it: until then it tells them no date, and what they
-/// send, such as taking their request back, goes out without one. Right after joining the business is in their list before the
-/// membership is, so one that is not there yet counts as not let in. Memberships that cannot be read keep nobody from the date.
+/// send, such as taking their request back, goes out without one. The open business is asked for the membership itself, which is
+/// read again with it; the list of all memberships may still be the one from before joining. A membership that is not there counts
+/// as not let in. Memberships that cannot be read keep nobody from the date.
 Future<bool> _letIn(Ref ref, String workspaceId) async {
+  bool belongs(Member? m) => m?.workspaceId == workspaceId && const {MemberStatus.active, MemberStatus.paused}.contains(m?.status);
   try {
-    return await ref.watch(
-      myMembershipsProvider.selectAsync((mine) => mine.any((m) => m.workspaceId == workspaceId && const {MemberStatus.active, MemberStatus.paused}.contains(m.status))),
-    );
+    return ref.watch(currentWorkspaceProvider.select((w) => w.value?.id == workspaceId))
+        ? await ref.watch(myMemberProvider.selectAsync(belongs))
+        : await ref.watch(myMembershipsProvider.selectAsync((mine) => mine.any(belongs)));
   } on Object catch (error, st) {
     TraceLogger.instance.warn('workspace', 'whether the person waits to be let in is not known', error: error, stackTrace: st);
     return true;
