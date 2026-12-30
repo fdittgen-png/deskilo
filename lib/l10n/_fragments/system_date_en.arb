@@ -48,9 +48,9 @@
   "@refusalClockNoDate": {
     "description": "A refusal about the chosen date of a test business: Choose a date and a time."
   },
-  "refusalClockOutside": "This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first.",
+  "refusalClockOutside": "This business has a chosen date, so nothing goes out to authorities, accounting or payment providers. Go back to real time first.",
   "@refusalClockOutside": {
-    "description": "A refusal about the chosen date of a test business: This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first."
+    "description": "A refusal about the chosen date of a test business: This business has a chosen date, so nothing goes out to authorities, accounting or payment providers. Go back to real time first."
   },
   "refusalClockStopped": "A job of the day stopped. The list of the days says which one.",
   "@refusalClockStopped": {

@@ -12,7 +12,7 @@ import { EARLY_CALLBACK_WINDOW_S, handle, serve } from "./index.ts";
 const NOW = 1_800_000_000;
 const SECRET = "whsec_test";
 
-type Result = { data: unknown; error: { message: string } | null };
+type Result = { data: unknown; error: { message: string; code?: string } | null };
 
 function fakeAdmin(opts: {
   intent?: Result;
@@ -36,6 +36,8 @@ function fakeAdmin(opts: {
     rpc(name: string) {
       // asked before every booking: the business is still here
       if (name === "payment_late_note_v1" && !opts.rpc?.[name]) return Promise.resolve({ data: false, error: null });
+      // asked before the key of Stripe is used: refused while the business stands on a chosen date
+      if (name === "refuse_payment_provider_v1") return Promise.resolve(opts.rpc?.[name] ?? { data: null, error: null });
       rpcCalls.push(name);
       return Promise.resolve(opts.rpc?.[name] ?? { data: null, error: null });
     },
@@ -80,6 +82,12 @@ Deno.test("a paid session settles once and answers ok", async () => {
   const fake = fakeAdmin({});
   assertEquals((await call(fake, paid())).status, 200);
   assertEquals(fake.rpcCalls, ["settle_online_payment"]);
+});
+
+Deno.test("on a chosen date a live session settles nothing and Stripe is asked to send it again", async () => {
+  const fake = fakeAdmin({ rpc: { refuse_payment_provider_v1: { data: null, error: { message: "chosen date", code: "DKT05" } } } });
+  assertEquals((await call(fake, paid())).status, 503);
+  assertEquals(fake.rpcCalls, []);
 });
 
 Deno.test("an intent lookup failure is a 500, nothing settled", async () => {

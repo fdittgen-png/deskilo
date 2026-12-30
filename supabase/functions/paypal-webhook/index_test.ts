@@ -179,6 +179,12 @@ Deno.test("an event PayPal does not verify attaches and settles nothing", async 
   assertEquals(f.rpcCalls, []);
 });
 
+Deno.test("on a chosen date PayPal is not asked and nothing is captured; it sends its message again", async () => {
+  const f = fake({ chosenDate: true });
+  assertEquals((await call(f, capture(INTENT))).status, 503);
+  assertEquals(f.rpcCalls, []);
+});
+
 Deno.test("an order made before this change (its custom id is the reference) names no intent", async () => {
   const f = fake();
   assertEquals((await call(f, capture("PAY-2026-0001"))).status, 200);
@@ -237,7 +243,7 @@ Deno.test("a business that has left: the notice is kept and accepted, nothing is
   const before = JSON.stringify(f.rows);
   const asked: Array<[string, Record<string, unknown>]> = [];
   f.admin.rpc = ((name: string, args: Record<string, unknown>) => {
-    asked.push([name, args]);
+    if (name !== "refuse_payment_provider_v1") asked.push([name, args]);
     return Promise.resolve({ data: true, error: null });
     // deno-lint-ignore no-explicit-any
   }) as any;

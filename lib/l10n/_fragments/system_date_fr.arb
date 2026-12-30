@@ -12,7 +12,7 @@
   "refusalClockMissing": "Cette heure n’existe pas ce jour-là : on passe à l’heure d’été. Choisissez-en une autre.",
   "refusalClockTwice": "Cette heure existe deux fois ce jour-là : on passe à l’heure d’hiver. Indiquez la première ou la seconde.",
   "refusalClockNoDate": "Choisissez une date et une heure.",
-  "refusalClockOutside": "Cette entreprise a une date choisie : rien ne part vers l’administration ni la comptabilité. Revenez d’abord à l’heure réelle.",
+  "refusalClockOutside": "Cette entreprise a une date choisie : rien ne part vers l’administration, la comptabilité ni les prestataires de paiement. Revenez d’abord à l’heure réelle.",
   "refusalClockStopped": "Une tâche du jour s’est arrêtée. La liste des jours indique laquelle.",
   "instanceJobNameClockDays": "Exécuter le nouveau jour des entreprises de test dont l’horloge avance",
   "systemDatePageTitle": "Date et heure de cette entreprise de test",

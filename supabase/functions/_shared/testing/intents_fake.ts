@@ -24,6 +24,8 @@ export type IntentsFake = {
 };
 
 export function intentsFake(opts: {
+  /** The business stands on a chosen date and holds a live key. */
+  chosenDate?: boolean;
   rows: Row[];
   credentials: Row;
   /** What a read of every business's credentials answers: workspace_id, config. */
@@ -142,6 +144,8 @@ export function intentsFake(opts: {
     rpc(name: string, args: Row) {
       // asked before every booking: the business is still here
       if (name === "payment_late_note_v1") return Promise.resolve({ data: false, error: null });
+      // asked before every use of a provider's key: refused while the business stands on a chosen date
+      if (name === "refuse_payment_provider_v1") return Promise.resolve({ data: null, error: opts.chosenDate ? { code: "DKT05" } : null });
       fake.rpcCalls.push({ name, args });
       const message = opts.rpcErrors?.[name];
       return Promise.resolve({
