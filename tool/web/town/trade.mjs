@@ -338,23 +338,27 @@ const namesCancelled = ({ book, file }, plan, line) => !!book.of('corrected/' + 
 /** The document that the line [id] of the scenario [file] names. */
 const documentIn = (file, id) => /^F\d+/.exec(table(file, 'Calendar').find((row) => row.ID === id)?.Detail ?? '')?.[0];
 
+/**
+ * Brings the movement that says [text] onto the open page of the bank and answers its row: the statement of the day of
+ * [line] first, then down to it, since a statement holds only the movements in view.
+ */
+async function movementRow({ book, t, file, windows }, { line, plan }, who, app, text) {
+  const row = (words) => words.find((one) => one.includes(text)), there = row(await app.words());
+  if (there) return there;
+  const ofDay = book.of('bank/' + plan.id + '/' + line.date)?.gave?.lines?.map((id) => documentIn(file, id)).filter(Boolean) ?? [];
+  await throughStatements(app, t, (words) => words.some((one) => one.includes(text) || ofDay.some((id) => one.includes(id + ' '))));
+  const found = row(await wordsThrough(app, () => windows.scroll(who), (words) => !!row(words)));
+  if (!found) throw new Error(line.id + ': the bank has no movement "' + text + '"');
+  return found;
+}
+
 /** Chooses the invoice of [line] for its payment by hand, the way an owner does when the payment names another one. */
 async function matchAlone(context, { line, plan }) {
   const { book, t, file } = context, doc = documentOf(file, line);
   const { number } = book.of(invoicedBy(file, plan, line).id).gave, text = payment(doc, line.party);
   const amount = euros(Math.round(Number(doc.EUR) * 100)), done = t('bankLineMatched', { number });
   const owner = await ownerOf(context, plan);
-  const row = (words) => words.find((one) => one.includes(text));
-  const ofDay = book.of('bank/' + plan.id + '/' + line.date).gave.lines.map((id) => documentIn(file, id));
-  /** Brings the payment onto the page and answers its row: the statement of the day first, then down to it. */
-  const show = async (app) => {
-    const there = row(await app.words());
-    if (there) return there;
-    await throughStatements(app, t, (words) => words.some((one) => ofDay.some((id) => one.includes(id + ' '))));
-    const found = row(await wordsThrough(app, () => context.windows.scroll(owner.who), (words) => !!row(words)));
-    if (!found) throw new Error(line.id + ': the bank has no movement "' + text + '"');
-    return found;
-  };
+  const show = (app) => movementRow(context, { line, plan }, owner.who, app, text);
   await book.once(line.id, {
     first: true,
     look: () => owner.step('looks whether the payment "' + text + '" is matched', async (app) => ((await show(app)).includes(done) ? { by: number } : null)),
@@ -422,7 +426,7 @@ export async function matchSupplier(context, the) {
   await book.once(line.id, {
     first: true,
     look: () => owner.step('looks whether the bill ' + doc.ID + ' is paid', async (app) => {
-      if (!await throughStatements(app, t, (words) => words.some((one) => one.includes(text)))) throw new Error(line.id + ': the bank has no movement "' + text + '"');
+      await movementRow(context, { line, plan }, owner.who, app, text);
       return (await app.words()).some((one) => one.includes(settles)) ? { bill: doc.ID } : null;
     }),
     act: () => owner.step('pays the bill ' + doc.ID + ' of "' + line.party + '" with its movement', async (app) => {

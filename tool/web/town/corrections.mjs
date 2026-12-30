@@ -146,6 +146,17 @@ export async function putRight(context, plan, lines, kinds = KINDS, asOwner = ow
   return rows;
 }
 
+/** Matches the payments of [lines] that failed on their day, by their [way] (acts.mjs). Answers a row of words for each. */
+export async function matchesMissed(context, plan, lines, way) {
+  const { book } = context, rows = [];
+  for (const line of lines.filter((one) => one.kind === 'Bank match' && book.of(one.id)?.state === 'failed')) {
+    const the = { line, plan, all: lines.filter((one) => one.date === line.date) };
+    await way(context, the)(context, the);
+    rows.push(line.id + ' ' + documentOf(context.file, line).ID + ' of ' + line.date + ' matched later');
+  }
+  return rows;
+}
+
 /** What the book has of corrections in the business [id], a row of words each: a comparison names them beside its figures. */
 export const correctedIn = (book, id) => [...(book.entries ?? [])].filter(([key, { state }]) => key.startsWith('corrected/' + id + '/') && state === 'done')
   .map(([key, { gave }]) => key.split('/')[2] + ' ' + gave.number + (gave.twice ? ' was recorded twice, one of them is not billable' : ' ' + euros(gave.cents ?? 0) + (gave.stays ? ' stays' : ' cancelled') + ', now ' + (book.of(key.split('/')[2])?.gave?.number ?? 'not made again')));

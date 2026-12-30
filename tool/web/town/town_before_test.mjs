@@ -13,6 +13,7 @@ import { Book } from './book.mjs';
 import { holding, roomOf } from './classes.mjs';
 import { figuresOf } from './compare.mjs';
 import { live } from './days.mjs';
+import { matchesMissed } from './corrections.mjs';
 
 const PLAN = { id: 'BA', name: 'The hall UAT', owner: { id: 'P9', name: 'Bo Reed', email: 'bo@town.invalid' }, outfit: { studio: {
   room: 'Hall', otherRooms: ['Annexe'], places: '8', classes: [{ name: 'Stretch', on: [{ weekday: 'Tuesday', minute: 1110 }] }], products: [{ name: 'All month' }],
@@ -151,4 +152,13 @@ test('a statement that the page has only further down is looked at too, and each
   assert.ok(await throughStatements(app, (key) => key, (words) => words.includes('Opening balance')));
   assert.deepEqual(tapped, days);
   assert.ok(!await throughStatements(app, (key) => key, (words) => words.includes('nowhere')), 'the end of the list is the end');
+});
+
+test('a payment below the edge of the statement is found, and one that failed on its day is matched later', async (t) => {
+  const words = ['F1 Ada €40.00'];
+  const { seen, book, context } = scene(t, words, { 'bank/BA/2031-01-09': { lines: ['E4', 'E5', 'E6'] }, E3: {}, E5: {} });
+  context.windows.scroll = async (who) => { seen.push(who + ' scrolls'); if (!words.includes('F3 Mill bankReviewSettles F3')) words.push('F3 Mill bankReviewSettles F3'); };
+  book.write('E6', { state: 'failed' });
+  assert.deepEqual(await matchesMissed(context, PLAN, [lineOf('E4'), lineOf('E5'), lineOf('E6')], wayOf), ['E6 F3 of 2031-01-09 matched later']);
+  assert.deepEqual([book.of('E6').state, seen.filter((one) => one === 'P9 scrolls').length], ['done', 1]);
 });
