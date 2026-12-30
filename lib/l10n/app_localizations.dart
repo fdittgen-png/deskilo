@@ -61584,6 +61584,18 @@ abstract class AppLocalizations {
   /// **'Scheduled changes'**
   String get memberTermsTitle;
 
+  /// Time of members on projects: memberTimeAddMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Add me'**
+  String get memberTimeAddMe;
+
+  /// Time of members on projects: memberTimeAddMeHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Add yourself to one of your open projects and say what an hour of yours is invoiced at. Then you can record your time here.'**
+  String get memberTimeAddMeHow;
+
   /// Time of members on projects: memberTimeAllClosed.
   ///
   /// In en, this message translates to:
@@ -61638,11 +61650,29 @@ abstract class AppLocalizations {
   /// **'You cannot record time on this project yet. Whoever looks after the project must enter your rate first.'**
   String get memberTimeNoRate;
 
+  /// Time of members on projects: memberTimeNoRateOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your time has no rate on this project yet. Set what an hour of yours is invoiced at, then save again.'**
+  String get memberTimeNoRateOwn;
+
   /// Time of members on projects: memberTimeNoneHow.
   ///
   /// In en, this message translates to:
   /// **'Record the time you worked on a project. Here you then see whether it was accepted.'**
   String get memberTimeNoneHow;
+
+  /// Time of members on projects: memberTimeNoneOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'No project is open'**
+  String get memberTimeNoneOpen;
+
+  /// Time of members on projects: memberTimeNoneOpenHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a project. Then add yourself to it and record your time here.'**
+  String get memberTimeNoneOpenHow;
 
   /// Time of members on projects: memberTimeNotSaved.
   ///
