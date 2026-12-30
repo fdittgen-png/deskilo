@@ -14,6 +14,7 @@ import { startProjects } from './hours.mjs';
 import { fitOut, outfitOf } from './outfit.mjs';
 import { gather, peopleOf } from './people.mjs';
 import { table } from './reader.mjs';
+import { drawPlaces } from './places.mjs';
 import { setRules } from './rules.mjs';
 import { ownerOf } from './standing.mjs';
 import { addTill } from './till.mjs';
@@ -243,6 +244,7 @@ export async function setUp(context, plans) {
     if (plan.outfit) await fitOut(started, person, plan);
     if (plan.outfit?.till) await addTill(started, person, 'setup/' + plan.id, plan.outfit.till);
     if (plan.outfit?.rules) await setRules(started, person, 'setup/' + plan.id, plan.outfit.rules);
+    if (plan.outfit?.places) await drawPlaces(started, person, plan);
     await gather(started, person, plan);
     // the window of the owner may have been closed while the others joined
     if (plan.outfit?.projects) await startProjects(started, await ownerOf(started, plan), plan);

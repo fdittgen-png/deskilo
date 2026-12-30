@@ -5,7 +5,10 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { ACTS, isDone, wayOf } from './acts.mjs';
 import { centsBelow, figuresOf } from './compare.mjs';
+import { deskIn } from './bookings.mjs';
 import { bandIn, shareIn } from './fees.mjs';
+import { momentOf } from './moments.mjs';
+import { isIn, partOf } from './places.mjs';
 import { letMembersBook } from './rules.mjs';
 import { rateOn } from './till.mjs';
 
@@ -68,4 +71,38 @@ test('members are let book on the step that the guide of the setup has under "La
   const app = { words: async () => ['button: Later (13)'], has: async () => false, idle: async () => {}, tap: async (what) => seen.push(what), see: async (what) => seen.push('sees ' + what) };
   await letMembersBook(app, (key) => key);
   assert.deepEqual(seen.slice(-4), ['Later (13)', 'setupStepTitleMemberRights', 'readinessGrantMembers', 'sees readinessGrantMembersDone']);
+});
+
+test('the desks of a room are drawn in rows, each in a part of its own', () => {
+  const room = { x: 100, y: 100, width: 300, height: 200 };
+  const desks = [0, 1, 2, 3, 4, 5].map((nth) => partOf(room, nth, 6, 3));
+  assert.deepEqual(desks[4], { x: 225, y: 225, width: 50, height: 50 });
+  for (const [nth, desk] of desks.entries()) {
+    assert.ok(isIn(desk, room));
+    assert.equal(desks.filter((other) => isIn(other, desk)).length, 1, 'desk ' + nth + ' lies alone');
+  }
+});
+
+test('a desk is reserved for the hours of its check-in, and only where the plan draws it', () => {
+  const plan = { id: 'BA', outfit: { places: [{ floor: 'Floor 1', rooms: [{ name: 'Hall', desks: ['Desk 3'] }] }] } };
+  const line = { kind: 'Reservation', detail: 'Floor 1 · desk 3 · A1', link: 'Ada1' };
+  const comes = { kind: 'Check-in', detail: 'Floor 1 · desk 3', link: 'Ada1', start: '08:30', end: '17:30' };
+  assert.deepEqual(deskIn(line.detail), { floor: 'Floor 1', desk: 'Desk 3' });
+  assert.ok(wayOf({}, { line, plan, all: [line, comes] }));
+  assert.ok(wayOf({}, { line: comes, plan, all: [line, comes] }));
+  assert.equal(wayOf({}, { line, plan, all: [line] }), null, 'nothing says for how long');
+  assert.equal(wayOf({}, { line: { ...line, detail: 'Floor 1 · desk 4 · A2' }, plan, all: [line, comes] }), null, 'not drawn');
+  assert.equal(wayOf({}, { line: { ...line, detail: 'Prepaid desk · 2031-01-12' }, plan, all: [line, comes] }), null, 'no desk is named');
+});
+
+test('a desk that is paid with half-days of a pass has no way yet', () => {
+  const plan = { id: 'BA', outfit: { places: [{ floor: 'Floor 1', rooms: [{ name: 'Hall', desks: ['Desk 3'] }] }] } };
+  const line = { kind: 'Reservation', detail: 'Floor 1 · desk 3 · A1', link: 'Ada1' };
+  const comes = { ...line, kind: 'Check-in', start: '08:30', end: '17:30' };
+  assert.equal(wayOf({}, { line, plan, all: [line, comes, { kind: 'Pass', link: 'Ada1', qty: '-2' }] }), null);
+});
+
+test('a day is lived when its first person comes in, and else at its first line', () => {
+  assert.equal(momentOf([{ kind: 'PO', start: '07:15' }, { kind: 'Check-in', start: '08:30' }]), 510);
+  assert.equal(momentOf([{ kind: 'PO', start: '07:15' }]), 435);
 });

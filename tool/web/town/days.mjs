@@ -5,10 +5,10 @@
 // counted and named at the end, never passed over.
 import { ACTS, isDone, wayOf } from './acts.mjs';
 import { compareDay } from './compare.mjs';
+import { minuteOf, momentOf } from './moments.mjs';
 import { chooseDate, enter, openAccount } from './setup.mjs';
 
-/** The minute of the day in "07:15". */
-export const minuteOf = (time) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
+export { minuteOf };
 
 /**
  * The lines of [lines] from [from] to [to], by day and business: [{date, id, lines}], in the order of the days and,
@@ -74,7 +74,7 @@ export async function live(context, plans, days, acts = ACTS) {
     if (standsOn(book, id) !== date) {
       // who comes back to an earlier day chooses it again, under an entry of its own
       const before = [...book.entries.keys()].filter((key) => key.startsWith('day/' + id + '/' + date)).length;
-      await chooseDate(context, owner, plan, { date, minute: minuteOf(todo[0].start), id: 'day/' + id + '/' + date + (before ? '/' + before : '') });
+      await chooseDate(context, owner, plan, { date, minute: momentOf(todo), id: 'day/' + id + '/' + date + (before ? '/' + before : '') });
     }
     // what compares the whole day comes after its other lines, whatever its time in the scenario
     const atEnd = (line) => Number(!!wayOf(context, { line, plan, all: lines }, acts)?.last);

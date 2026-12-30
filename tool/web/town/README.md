@@ -34,6 +34,10 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
 - **outfit.mjs** gives each business its legal identity, its bank account with the first balance, its customers, suppliers
   and items from files, and its classes with teacher, room, timetable and memberships.
 - **people.mjs** brings people into a business: they join with its code in windows of their own, and its owner lets them in.
+- **places.mjs** draws the floors, rooms and desks of the plan in the editor of the app, each desk with one seat.
+- **bookings.mjs** has the members reserve a desk for the hours of their check-in and come in at it, each in a window of their own.
+  A day with a check-in is lived at the time of the first one (**moments.mjs**): the app takes nobody in much earlier. Leaving
+  is no step: the app ends the stay with the booking. Half-days of a pass have no way: the app counts a whole day in one booking as one.
 - **rules.mjs** lets the members book ("membersBook") and says how a business asks for its money: the days to pay, the series of its credit notes, when reminders
   are due, and the passes it sells.
 - **days.mjs** lives the days in order, one business after the other, and counts the kinds of line that have no way yet;

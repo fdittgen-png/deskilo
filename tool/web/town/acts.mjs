@@ -9,6 +9,7 @@ import { recordHours, recordsHours } from './hours.mjs';
 import { billMonth, billsMonth, chargePass } from './months.mjs';
 import { billsPass, manageMember, sellPass } from './passes.mjs';
 import { checkStock, takenBySales } from './stock.mjs';
+import { booksDesk, comeIn, reserveDesk } from './bookings.mjs';
 import { closeDay, closesTill, sell, sellsAtTill } from './till.mjs';
 import { bill, documentOf, goodsOf, invoice, match, matches, order, pays, receive, settle } from './trade.mjs';
 
@@ -45,6 +46,8 @@ export const ACTS = {
   Document: [{ can: buys, act: bill }, { can: invoices, act: invoice }, { can: billsPass, act: chargePass }, { can: billsMonth, act: billMonth }, { can: closesTill, act: closeDay }],
   'Time entry': [{ can: recordsHours, act: recordHours }],
   Receipt: [{ can: sellsAtTill, act: sell }],
+  Reservation: [{ can: booksDesk, act: reserveDesk }],
+  'Check-in': [{ can: booksDesk, act: comeIn }],
   'Supplier bill': [{ can: buys, act: bill }],
   Settlement: [{ can: pays, act: settle }],
   'Bank match': [{ can: matches, act: match }],
