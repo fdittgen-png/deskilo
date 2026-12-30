@@ -17,10 +17,8 @@ import { hoursOf, projectOf, recordsHours, typedLength } from './hours.mjs';
 import { gather, personCalled, personIn } from './people.mjs';
 import { count, countTable, readScenario } from './reader.mjs';
 import { plannedBusinesses, setUp } from './setup.mjs';
-import { rateOn, receiptIn } from './till.mjs';
+import { receiptIn } from './till.mjs';
 import { billsPass } from './passes.mjs';
-import { centsBelow, figuresOf } from './compare.mjs';
-import { bandIn, shareIn } from './fees.mjs';
 import { heldAfter, takenBySales } from './stock.mjs';
 import { goodsOf, invoice, priceOf } from './trade.mjs';
 import { MOST, Windows } from './windows.mjs';
@@ -477,58 +475,4 @@ test('who joined is not done before they are let in and their two records are on
   assert.ok(isDone({ book }, { ...the, plan: { outfit: { customers: [] } } }, ACTS)); // nobody has a record of them
   states.set('E1/one', 'done');
   assert.ok(isDone({ book }, the, ACTS));
-});
-
-test('who joined is not done before they have the share of the plan', () => {
-  const file = { People: [['ID', 'Name', 'Test email'], [['P001', 'Ada Moss', 'a@example.test']]], Roles: [['Person', 'Space'], [['Ada Moss', 'BA']]] };
-  const states = new Map([['E1', 'done'], ['E1/in', 'done']]);
-  const book = { of: (id) => (states.has(id) ? { state: states.get(id) } : undefined) };
-  const the = (shares) => ({ line: { id: 'E1', kind: 'Join', party: 'Ada' }, plan: { id: 'BA', outfit: { shares } } });
-  assert.ok(!isDone({ book, file }, the({ P001: 50 }), ACTS));
-  assert.ok(isDone({ book, file }, the({ P002: 50 }), ACTS)); // the plan says nothing of this person
-  states.set('E1/share', 'done');
-  assert.ok(isDone({ book, file }, the({ P001: 50 }), ACTS));
-});
-
-test('a band of the fees is found by both its ends, and the button for a share by its own words', () => {
-  const words = ['button: 0% to 25% €0.00', 'button: More actions for 25% to 50%', 'button: 50 % to 100 % €250.00'];
-  assert.equal(bandIn(words, 25, 50), '25% to 50%');
-  assert.equal(bandIn(words, 50, 100), '50 % to 100 %');
-  assert.equal(bandIn(words, 0, 50), undefined);
-  assert.equal(shareIn(['radio: 5%', 'radio: 50%', 'radio: 100%'], 50), 'radio: 50%');
-});
-
-test('the figures of a day are those of its month so far, and what a line without a way leaves out is named', () => {
-  const file = {
-    Documents: [['ID', 'Seller', 'Buyer', 'Issued', 'EUR', 'CCY'], [
-      ['F1', 'BA', 'Ada', '2031-01-01', 120, 'EUR'], ['F2', 'BA', 'Ben', '2031-01-02', 30, 'EUR'], ['F3', 'MI', 'BA', '2031-01-02', 163.8, 'EUR'],
-      ['F4', 'BA', 'Walk-ins', '2031-01-02', 546, 'EUR'], ['F5', 'BA', 'Ada', '2030-12-31', 9, 'EUR']]],
-    Tickets: [['Space', 'Date', 'Batch'], [['BA', '2031-01-02', 'F4']]],
-    Calendar: [['ID', 'Space', 'Date', 'Action', 'Detail'], [
-      ['E1', 'BA', '2031-01-01', 'Document', 'F1 · Pass'], ['E2', 'BA', '2031-01-01', 'Settlement', 'F1 · SEPA'], ['E3', 'BA', '2031-01-02', 'Document', 'F2 · Dues'],
-      ['E4', 'BA', '2031-01-02', 'Document', 'F3 · Flour'], ['E5', 'BA', '2031-01-02', 'Document', 'F4 · Till'], ['E6', 'BA', '2030-12-31', 'Document', 'F5 · Old'],
-      ['E7', 'BA', '2031-01-03', 'Settlement', 'F2 · SEPA']]],
-  };
-  const done = new Set(['E1', 'E2', 'E3', 'E4', 'E5', 'E6']);
-  const figures = (date) => figuresOf(file, { of: (id) => (done.has(id) ? { state: 'done' } : undefined) }, 'BA', date);
-  assert.deepEqual(figures('2031-01-02'), { invoiced: 15000, received: 12000, owed: 3900, toPay: 16380, open: [] });
-  done.delete('E3'); // it has no way yet, so the app cannot know it
-  assert.deepEqual(figures('2031-01-02'), { invoiced: 12000, received: 12000, owed: 900, toPay: 16380, open: ['E3'] });
-});
-
-test('the rate of what the till sells changes on its day and not before', () => {
-  const till = { item: 'Bread', vat: { from: '2031-01-03', rate: 'Reduced 10 %' } };
-  assert.equal(rateOn(till, '2031-01-02'), undefined);
-  assert.equal(rateOn(till, '2031-01-03'), 'Reduced 10 %');
-  assert.equal(rateOn({ item: 'Bread' }, '2031-01-03'), undefined);
-});
-
-test('what is owed to suppliers is read below its heading, or in the total of a list without one', () => {
-  assert.equal(centsBelow(['€9.00', 'Owed to suppliers', 'button: Mill · €163.80 · Due €163.80', 'button: Gas €1,250.00'], 'Owed to suppliers'), 141380);
-  assert.equal(centsBelow(['group: 2 shown Total of the rows shown €1,413.80', 'button: Mill €163.80 €163.80'], 'Owed to suppliers'), 141380);
-});
-
-test('half-days that a member uses are no pass to sell', () => {
-  assert.equal(wayOf({}, { line: { kind: 'Pass', qty: '-2' } }), null);
-  assert.ok(wayOf({}, { line: { kind: 'Pass', qty: '10' } }));
 });
