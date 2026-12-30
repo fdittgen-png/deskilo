@@ -202,6 +202,8 @@ create function public.zz_new_secret() returns uuid language sql as $f$ select v
 select is(public.business_secrets_unjudged(), '{zz_new_secret}', 'a function that stores a new kind of secret is named');
 drop function public.zz_new_secret();
 select is(public.business_buckets_unjudged(), '{}', 'somebody decided about every place for files');
+-- a hosted storage refuses a delete by SQL unless this is said
+select set_config('storage.allow_delete_query', 'true', true);
 insert into storage.buckets (id, name) values ('zz-new', 'zz-new');
 select is(public.business_buckets_unjudged(), '{zz-new}', 'a new place for files is named');
 delete from storage.buckets where id = 'zz-new';
@@ -311,7 +313,6 @@ select is((select files from claim), jsonb_build_array(jsonb_build_object('bucke
   'the maintenance function is given its files and no other');
 select is((select count(*) from public.business_old_files_claim_v1(900)), 0::bigint, 'and no second run beside it');
 select is(public.business_old_records_go() ->> 'state', 'files', 'while a file is there, it goes on');
-select set_config('storage.allow_delete_query', 'true', true);
 -- the store takes the first and the third, the second fails
 delete from storage.objects where name in (pg_temp.u(101) || '/plan.png', pg_temp.u(101) || '/third.pdf');
 select is(public.business_old_records_go() ->> 'state', 'files', 'the second of three files failed: it goes on');
