@@ -130,9 +130,14 @@ function pick(nodes, nth) {
 
 /**
  * The fields among [all] whose name is [label], else those whose name holds it. What stands under a field is said on a
- * line of its own after the name ("Unit price", "incl. VAT"): the name is still one whole line.
+ * line of its own after the name ("Unit price", "incl. VAT"): the name is still one whole line. With [below] only those
+ * under these words, from the top down: the bar code of the first size is asked for like that of the item far above it.
  */
-export function fieldsOf(all, label) {
+export function fieldsOf(all, label, { below } = {}) {
+  if (below) {
+    const head = saying(all, below)[0];
+    return head ? fieldsOf(all.filter((n) => n.y > head.y), label).sort((a, b) => a.y - b.y || a.x - b.x) : [];
+  }
   const lc = label.toLowerCase();
   const fields = all.filter((n) => n.role === 'field' && !n.typed && n.text.toLowerCase().includes(lc));
   const exact = fields.filter((n) => n.text.toLowerCase().split('\n').includes(lc));
@@ -222,10 +227,10 @@ export function appDriver(current, { lang = 'en', txt = (s) => s, did = async ()
    * Puts the cursor into the field named [label]: Flutter fills only a focused one. Where several fields carry the
    * name, [nth] picks one from the top, or from the end when it is negative.
    */
-  async function focus(label, { nth = 0, timeout = 20000 } = {}) {
+  async function focus(label, { nth = 0, below, timeout = 20000 } = {}) {
     const focused = current().locator('input:focus, textarea:focus');
     for (let i = 0; i < 3 && (i === 0 || !await focused.count()); i++) {
-      const found = await reach(async () => fieldsOf(await nodes(), label).at(nth), 'no field "' + label + '"', timeout);
+      const found = await reach(async () => fieldsOf(await nodes(), label, { below }).at(nth), 'no field "' + label + '"', timeout);
       await current().mouse.click(found.x + found.width / 2, found.y + found.height / 2);
       await sleep(700); // the page may scroll to the field meanwhile
     }
@@ -233,8 +238,8 @@ export function appDriver(current, { lang = 'en', txt = (s) => s, did = async ()
   }
 
   /** Types [value] into the field named [label]; the option: focus. */
-  async function fill(label, value, { nth } = {}) {
-    await focus(label, { nth });
+  async function fill(label, value, { nth, below } = {}) {
+    await focus(label, { nth, below });
     await did('typed');
     await current().locator('input:focus, textarea:focus').fill(value, { timeout: 5000 });
     await sleep(500);

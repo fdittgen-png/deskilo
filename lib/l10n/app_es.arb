@@ -36730,18 +36730,32 @@
   "@stockVariantPrice": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockVariantsAdd": "Añadir una variante",
-  "@stockVariantsAdd": {
-    "description": "#4169 the stock editors: a label or message"
-  },
+  "stockVariantsFillCodes": "Numerar los códigos de barras",
+  "stockVariantsFillPrices": "Rellenar el precio hacia abajo",
+  "stockVariantsFilled": "{count, plural, one{Se ha rellenado una línea.} other{Se han rellenado {count} líneas.}}",
+  "stockVariantsFurther": "Otros códigos",
+  "stockVariantsGoesOff": "Se desactiva al guardar, no se elimina. Sus existencias y sus documentos se conservan.",
   "stockVariantsHint": "Una variante es un valor de cada dimensión, por ejemplo rojo y talla M. Las existencias se llevan por variante.",
   "@stockVariantsHint": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockVariantsMore": "{count, plural, one{Mostrar una línea más} other{Mostrar {count} líneas más}}",
   "stockVariantsNoDimensions": "Añada primero una dimensión, como el color o la talla.",
   "@stockVariantsNoDimensions": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockVariantsNone": "Elija al menos un valor y marque al menos una combinación.",
+  "stockVariantsNothingToFill": "No se ha rellenado nada. Escriba un valor en la primera línea marcada; las líneas vacías de debajo lo toman.",
+  "stockVariantsOff": "Desactivada, no eliminada",
+  "stockVariantsPasteCodes": "Pegar códigos de barras",
+  "stockVariantsPasteEmpty": "No hay texto para pegar. Copie primero la columna en su hoja de cálculo.",
+  "stockVariantsPasteLeft": "{count, plural, one{La lista era demasiado corta para una línea más: {lines}.} other{La lista era demasiado corta para {count} líneas más: {lines}.}}",
+  "stockVariantsPastePrices": "Pegar precios",
+  "stockVariantsPasteShort": "{count, plural, one{Una línea marcada no ha recibido nada.} other{{count} líneas marcadas no han recibido nada.}}",
+  "stockVariantsPasteWide": "Solo se han tomado las dos primeras columnas, como precio y código de barras.",
+  "stockVariantsPasted": "{count, plural, one{Se ha pegado una línea.} other{Se han pegado {count} líneas.}}",
+  "stockVariantsTicked": "Marcadas: {ticked} de {all}. Solo se crean las combinaciones marcadas.",
+  "stockVariantsTooMany": "Serían {combinations} combinaciones. Un artículo puede tener {max} como máximo. Elija menos valores o cree dos artículos, por ejemplo uno por tejido.",
   "stockWhenLabel": "Cuándo",
   "stockWhereIsAway": "Salido o venido de fuera",
   "stockWhereIsCameIn": "{quantity} de entrada",

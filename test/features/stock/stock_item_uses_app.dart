@@ -98,7 +98,7 @@ const _box = WorkspaceUnit(code: 'box', dimension: UnitDimension.package, factor
 /// A box of six.
 const usesPack = StockUnitDraft(unit: 'box', factorNum: 6, factorDen: 1);
 /// The size S of the stored item.
-const usesSmall = StockVariant(id: 'v-s', values: {'d-size': 's'}, priceCents: null, active: true, label: 'Size: S');
+const usesSmall = StockVariant(id: 'v-s', values: {'d-size': 's'}, priceCents: null, active: true, label: 'Size: S', codes: [StockCodeDraft(code: '111', kind: 'own')]);
 
 /// The stored item with a pack, a size and a code on that size.
 StockItemConfig usesStored({int revision = 1, List<StockUnitDraft> units = const [usesPack], DateTime? movedSince, OwnUnit? ownPurchase}) => StockItemConfig(
@@ -140,8 +140,8 @@ const _paramValues = <String, Object?>{
   'tag_mode': 'per_batch', 'supply_class': 'general', 'price_rounding': '0.05', 'vat_rate_id': 'r-1', 'default_purchase_vat_rate_id': 'r-1', 'label_template': 'tag_58',
 };
 
-/// Opens the form: for a new item, or for [stored]. With [rates] the business charges VAT, unless [chargesVat] says it does not; [homes] are its places.
-Future<void> usesOpen(WidgetTester tester, UsesShop shop, {ItemExampleAsk? example, bool tillOn = false, Size size = const Size(390, 844), double text = 1, StockItemConfig? stored, bool lots = true, bool recipes = true, bool variantsFail = false, bool mayPrices = true, OneItemCompositions? made, List<StockVatChoice>? rates, bool? chargesVat, StockReorder? reorder, String? lastRate, List<StockPlaceConfig> homes = const [], String? home, List<StockVariant> sizes = const [usesSmall]}) async {
+/// Opens the form in [locale]: for a new item, or for [stored]. With [rates] the business charges VAT, unless [chargesVat] says it does not; [homes] are its places.
+Future<void> usesOpen(WidgetTester tester, UsesShop shop, {ItemExampleAsk? example, bool tillOn = false, Size size = const Size(390, 844), double text = 1, StockItemConfig? stored, bool lots = true, bool recipes = true, bool variantsFail = false, bool mayPrices = true, OneItemCompositions? made, List<StockVatChoice>? rates, bool? chargesVat, StockReorder? reorder, String? lastRate, List<StockPlaceConfig> homes = const [], String? home, List<StockVariant> sizes = const [usesSmall], Locale? locale}) async {
   final vat = StockFormRead<StockVatChoice>(() async => rates ?? const []);
   final places = StockFormRead<StockPlaceConfig>(() async => homes);
   await Future.wait([vat.read(), places.read()]);
@@ -195,6 +195,7 @@ Future<void> usesOpen(WidgetTester tester, UsesShop shop, {ItemExampleAsk? examp
     ),
     size: size,
     textScale: text,
+    locale: locale,
   );
   await tester.tap(usesKey('open'));
   await settleStock(tester);
@@ -219,5 +220,5 @@ Future<void> usesShirt(WidgetTester tester) async {
   await tester.enterText(usesKey('stock-new-item-name'), 'Shirt');
   await tester.enterText(usesKey('stock-new-item-price'), '15');
   await usesTap(tester, 'stock-item-use-variants');
-  await usesChoose(tester, 'stock-variant-0-d-size', 'M');
+  await usesTap(tester, 'stock-variants-value-m');
 }

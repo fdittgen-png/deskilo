@@ -96882,17 +96882,129 @@
   "@stockVariantPrice": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockVariantsAdd": "Add a variant",
-  "@stockVariantsAdd": {
-    "description": "#4169 the stock editors: a label or message"
+  "stockVariantsFillCodes": "Number the barcodes",
+  "@stockVariantsFillCodes": {
+    "description": "Button above the list of combinations: the empty lines get the first barcode counted up by one each"
+  },
+  "stockVariantsFillPrices": "Fill in price below",
+  "@stockVariantsFillPrices": {
+    "description": "Button above the list of combinations: the first price is taken for the empty lines below it"
+  },
+  "stockVariantsFilled": "{count, plural, one{One line was filled in.} other{{count} lines were filled in.}}",
+  "@stockVariantsFilled": {
+    "description": "Said after a column of the list of combinations was filled down",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockVariantsFurther": "Further codes",
+  "@stockVariantsFurther": {
+    "description": "Before the codes a combination of sizes and colours has beside the one in its line"
+  },
+  "stockVariantsGoesOff": "Is switched off when you save, not deleted. Its stock and its documents stay.",
+  "@stockVariantsGoesOff": {
+    "description": "Under a stored combination of sizes and colours whose tick was taken away"
   },
   "stockVariantsHint": "A variant is one value of each dimension, such as red and size M. Stock is kept per variant.",
   "@stockVariantsHint": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockVariantsMore": "{count, plural, one{Show one more line} other{Show {count} more lines}}",
+  "@stockVariantsMore": {
+    "description": "Button below the list of combinations: shows the next lines",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "stockVariantsNoDimensions": "Add a dimension, such as colour or size, first.",
   "@stockVariantsNoDimensions": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockVariantsNone": "Choose at least one value and tick at least one combination.",
+  "@stockVariantsNone": {
+    "description": "Said when an item is saved in sizes or colours and no combination is ticked"
+  },
+  "stockVariantsNothingToFill": "Nothing was filled in. Type a value into the first ticked line; the empty lines below take it.",
+  "@stockVariantsNothingToFill": {
+    "description": "Said when a column of the list of combinations could not be filled down, because no value is typed or no line below is empty"
+  },
+  "stockVariantsOff": "Switched off, not deleted",
+  "@stockVariantsOff": {
+    "description": "Under a stored combination of sizes and colours that is not in use"
+  },
+  "stockVariantsPasteCodes": "Paste barcodes",
+  "@stockVariantsPasteCodes": {
+    "description": "Button above the list of combinations: a column of barcodes copied from a spreadsheet is pasted into the ticked lines"
+  },
+  "stockVariantsPasteEmpty": "There is no text to paste. Copy the column in your spreadsheet first.",
+  "@stockVariantsPasteEmpty": {
+    "description": "Said when paste is pressed above the list of combinations and nothing was copied"
+  },
+  "stockVariantsPasteLeft": "{count, plural, one{The list was too short for one more line: {lines}.} other{The list was too short for {count} more lines: {lines}.}}",
+  "@stockVariantsPasteLeft": {
+    "description": "Follows how many lines were pasted: the pasted lines beyond the end of the list, which were not taken; lines names the first of them",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "lines": {
+        "type": "String"
+      }
+    }
+  },
+  "stockVariantsPastePrices": "Paste prices",
+  "@stockVariantsPastePrices": {
+    "description": "Button above the list of combinations: a column of prices copied from a spreadsheet is pasted into the ticked lines"
+  },
+  "stockVariantsPasteShort": "{count, plural, one{One ticked line got nothing.} other{{count} ticked lines got nothing.}}",
+  "@stockVariantsPasteShort": {
+    "description": "Follows how many lines were pasted: fewer lines were pasted than the list has",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockVariantsPasteWide": "Only the first two columns were taken, as price and barcode.",
+  "@stockVariantsPasteWide": {
+    "description": "Follows how many lines were pasted: the pasted table had more than two columns"
+  },
+  "stockVariantsPasted": "{count, plural, one{One line was pasted.} other{{count} lines were pasted.}}",
+  "@stockVariantsPasted": {
+    "description": "Said after lines were pasted into the list of combinations",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockVariantsTicked": "Ticked: {ticked} of {all}. Only the ticked combinations are made.",
+  "@stockVariantsTicked": {
+    "description": "Above the list of combinations of sizes and colours in the form of an item: how many are ticked, of how many; both arrive formatted",
+    "placeholders": {
+      "ticked": {
+        "type": "String"
+      },
+      "all": {
+        "type": "String"
+      }
+    }
+  },
+  "stockVariantsTooMany": "These would be {combinations} combinations. An item can have {max} at most. Choose fewer values, or make two items, for example one for each cloth.",
+  "@stockVariantsTooMany": {
+    "description": "Said in the form of an item before anything is sent, when the chosen sizes and colours have more combinations than an item can have; both numbers arrive formatted, and the first is always above the second",
+    "placeholders": {
+      "combinations": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
   },
   "stockWhenLabel": "When",
   "@stockWhenLabel": {

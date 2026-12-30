@@ -73670,15 +73670,115 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockVariantPrice => 'Own price (optional)';
 
   @override
-  String get stockVariantsAdd => 'Add a variant';
+  String get stockVariantsFillCodes => 'Number the barcodes';
+
+  @override
+  String get stockVariantsFillPrices => 'Fill in price below';
+
+  @override
+  String stockVariantsFilled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines were filled in.',
+      one: 'One line was filled in.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockVariantsFurther => 'Further codes';
+
+  @override
+  String get stockVariantsGoesOff =>
+      'Is switched off when you save, not deleted. Its stock and its documents stay.';
 
   @override
   String get stockVariantsHint =>
       'A variant is one value of each dimension, such as red and size M. Stock is kept per variant.';
 
   @override
+  String stockVariantsMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count more lines',
+      one: 'Show one more line',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get stockVariantsNoDimensions =>
       'Add a dimension, such as colour or size, first.';
+
+  @override
+  String get stockVariantsNone =>
+      'Choose at least one value and tick at least one combination.';
+
+  @override
+  String get stockVariantsNothingToFill =>
+      'Nothing was filled in. Type a value into the first ticked line; the empty lines below take it.';
+
+  @override
+  String get stockVariantsOff => 'Switched off, not deleted';
+
+  @override
+  String get stockVariantsPasteCodes => 'Paste barcodes';
+
+  @override
+  String get stockVariantsPasteEmpty =>
+      'There is no text to paste. Copy the column in your spreadsheet first.';
+
+  @override
+  String stockVariantsPasteLeft(int count, String lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The list was too short for $count more lines: $lines.',
+      one: 'The list was too short for one more line: $lines.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockVariantsPastePrices => 'Paste prices';
+
+  @override
+  String stockVariantsPasteShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ticked lines got nothing.',
+      one: 'One ticked line got nothing.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockVariantsPasteWide =>
+      'Only the first two columns were taken, as price and barcode.';
+
+  @override
+  String stockVariantsPasted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines were pasted.',
+      one: 'One line was pasted.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stockVariantsTicked(String ticked, String all) {
+    return 'Ticked: $ticked of $all. Only the ticked combinations are made.';
+  }
+
+  @override
+  String stockVariantsTooMany(String combinations, String max) {
+    return 'These would be $combinations combinations. An item can have $max at most. Choose fewer values, or make two items, for example one for each cloth.';
+  }
 
   @override
   String get stockWhenLabel => 'When';

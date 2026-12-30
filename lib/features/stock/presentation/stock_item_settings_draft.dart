@@ -223,18 +223,6 @@ class ItemSettingsDraft {
     ];
   }
 
-  /// The codes that name one size, each under the words [sizeOf] has for it.
-  List<Widget> sizeCodeFields(BuildContext context, VoidCallback refresh, {required String? Function(String variantId) sizeOf}) {
-    final unitNames = _unitNames;
-    return [
-      for (final (i, c) in codes.indexed)
-        if (c.variantId case final id?) ...[
-          if (sizeOf(id) case final size?) Text(size, style: Theme.of(context).textTheme.titleSmall),
-          ..._codeRow(context, context.l10n, i, unitNames, refresh),
-        ],
-    ];
-  }
-
   /// The units of the packs as they are typed, one of which a code may name.
   List<String> get _unitNames => [for (final u in units) u.unit.text.trim()].where((n) => n.isNotEmpty).toList();
 

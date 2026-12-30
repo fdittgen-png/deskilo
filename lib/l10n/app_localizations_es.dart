@@ -74204,15 +74204,115 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockVariantPrice => 'Precio propio (opcional)';
 
   @override
-  String get stockVariantsAdd => 'Añadir una variante';
+  String get stockVariantsFillCodes => 'Numerar los códigos de barras';
+
+  @override
+  String get stockVariantsFillPrices => 'Rellenar el precio hacia abajo';
+
+  @override
+  String stockVariantsFilled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se han rellenado $count líneas.',
+      one: 'Se ha rellenado una línea.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockVariantsFurther => 'Otros códigos';
+
+  @override
+  String get stockVariantsGoesOff =>
+      'Se desactiva al guardar, no se elimina. Sus existencias y sus documentos se conservan.';
 
   @override
   String get stockVariantsHint =>
       'Una variante es un valor de cada dimensión, por ejemplo rojo y talla M. Las existencias se llevan por variante.';
 
   @override
+  String stockVariantsMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mostrar $count líneas más',
+      one: 'Mostrar una línea más',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get stockVariantsNoDimensions =>
       'Añada primero una dimensión, como el color o la talla.';
+
+  @override
+  String get stockVariantsNone =>
+      'Elija al menos un valor y marque al menos una combinación.';
+
+  @override
+  String get stockVariantsNothingToFill =>
+      'No se ha rellenado nada. Escriba un valor en la primera línea marcada; las líneas vacías de debajo lo toman.';
+
+  @override
+  String get stockVariantsOff => 'Desactivada, no eliminada';
+
+  @override
+  String get stockVariantsPasteCodes => 'Pegar códigos de barras';
+
+  @override
+  String get stockVariantsPasteEmpty =>
+      'No hay texto para pegar. Copie primero la columna en su hoja de cálculo.';
+
+  @override
+  String stockVariantsPasteLeft(int count, String lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'La lista era demasiado corta para $count líneas más: $lines.',
+      one: 'La lista era demasiado corta para una línea más: $lines.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockVariantsPastePrices => 'Pegar precios';
+
+  @override
+  String stockVariantsPasteShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count líneas marcadas no han recibido nada.',
+      one: 'Una línea marcada no ha recibido nada.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockVariantsPasteWide =>
+      'Solo se han tomado las dos primeras columnas, como precio y código de barras.';
+
+  @override
+  String stockVariantsPasted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se han pegado $count líneas.',
+      one: 'Se ha pegado una línea.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stockVariantsTicked(String ticked, String all) {
+    return 'Marcadas: $ticked de $all. Solo se crean las combinaciones marcadas.';
+  }
+
+  @override
+  String stockVariantsTooMany(String combinations, String max) {
+    return 'Serían $combinations combinaciones. Un artículo puede tener $max como máximo. Elija menos valores o cree dos artículos, por ejemplo uno por tejido.';
+  }
 
   @override
   String get stockWhenLabel => 'Cuándo';
