@@ -28,7 +28,7 @@ begin
     from public.payment_adjustments a
    where a.intent_id = p_intent_id and public.payment_adjustment_waits(a);
   update public.payment_intents
-     set reversal_reviewed_at = coalesce(reversal_reviewed_at, now())
+     set reversal_reviewed_at = coalesce(reversal_reviewed_at, public.business_now(v_intent.workspace_id))
    where id = p_intent_id
   returning reversal_reviewed_at into v_intent.reversal_reviewed_at;
   return v_intent.reversal_reviewed_at;

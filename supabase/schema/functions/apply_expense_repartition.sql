@@ -26,8 +26,8 @@ begin
        public.workspace_default_vat_percent(v_r.workspace_id));
   end loop;
   update public.expense_repartitions
-     set applied_at = now(), status = 'confirmed',
-         decided_at = coalesce(decided_at, now())
+     set applied_at = public.business_now(v_r.workspace_id), status = 'confirmed',
+         decided_at = coalesce(decided_at, public.business_now(v_r.workspace_id))
    where id = p_id;
 end;
 $function$

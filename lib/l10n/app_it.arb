@@ -22544,6 +22544,7 @@
   "otherOrderCheckCancelled": "Questo ordine era confermato e poi è stato annullato qui. L'altra azienda non lo viene a sapere da sola: la avvisi.",
   "otherOrderCheckCurrency": "Il fornitore accetta ordini in un'altra valuta. Cambi la valuta, oppure invii l'ordine in altro modo.",
   "otherOrderCheckEnded": "Il collegamento è terminato mentre l'ordine era in viaggio. Chieda all'altra azienda se ha l'ordine prima di inviare di nuovo.",
+  "otherOrderCheckEnough": "Il fornitore non accetta altri ordini finché non ha risposto ad alcuni di quelli in attesa. Può inviare questo di nuovo più tardi.",
   "otherOrderCheckLines": "L'altro server accetta meno righe per ordine. Lo divida in più ordini.",
   "otherOrderCheckMessage": "L'altro server non ha potuto leggere il messaggio. Chieda ai due gestori di confrontare le versioni e intanto chiarisca l'ordine con l'altra azienda.",
   "otherOrderCheckNotTaken": "L'altra azienda al momento non accetta ordini da altri server. Chieda di attivarlo, oppure invii l'ordine in altro modo.",
@@ -30419,6 +30420,7 @@
   "searchWordsSettingSalesDefaultDeliveryMode": "ritiro in negozio, ritirare, spedizione",
   "searchWordsSettingSalesDeliveryCharges": "spese di spedizione, trasporto, corriere",
   "searchWordsSettingSalesMaxOrderDiscountPercent": "riduzione, ribasso, abbuono",
+  "searchWordsSettingSalesOpenOrdersPerConnection": "limite di ordini, troppi ordini, ordini da altri server, ordini senza risposta",
   "searchWordsSettingSalesPartialDelivery": "consegna parziale, resto dopo, arretrato",
   "searchWordsSettingSecurityBadgeLockoutFailures": "pin sbagliato, codice errato, bloccato",
   "searchWordsSettingSecurityBadgePinMinLength": "password, codice segreto",
@@ -32478,6 +32480,7 @@
   "@settingHintSalesMaxOrderDiscount": {
     "description": "what the setting sales.max_order_discount_percent does"
   },
+  "settingHintSalesOpenOrdersPerConnection": "Quanti ordini di un cliente su un altro server possono attendere la Sua risposta nello stesso momento. Quando attendono in tanti, il successivo non viene accettato; il cliente legge perché e può inviarlo di nuovo più tardi. Un numero più basso lascia come sono gli ordini in attesa.",
   "settingHintSalesPartialDelivery": "Disattivato: un ordine parte in una sola consegna con tutto ciò che resta, salvo che il gruppo di clienti, il cliente, l’ordine o una riga dicano altro.",
   "settingHintSecurityBadgeIdentifyPerSourceLimit": "Quante letture possono venire da un luogo nel periodo di blocco prima che la lettura chieda di attendere. Il limite può solo essere ridotto.",
   "settingHintSecurityBadgeIdentifyPerTagLimit": "Quante volte un badge può essere letto nel periodo di blocco prima che la lettura chieda di attendere. Il limite può solo essere ridotto.",
@@ -32894,6 +32897,7 @@
   "@settingLabelSalesMaxOrderDiscount": {
     "description": "the name of the setting sales.max_order_discount_percent"
   },
+  "settingLabelSalesOpenOrdersPerConnection": "Ordini in attesa per collegamento",
   "settingLabelSalesPartialDelivery": "Consegnare gli ordini in più volte",
   "settingLabelSecurityBadgeIdentifyPerSourceLimit": "Letture da un luogo",
   "settingLabelSecurityBadgeIdentifyPerTagLimit": "Letture di un badge",

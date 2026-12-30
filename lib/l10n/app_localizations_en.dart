@@ -44338,6 +44338,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The connection ended while the order was under way. Ask the other business whether they have the order before anything is sent again.';
 
   @override
+  String get otherOrderCheckEnough =>
+      'The supplier takes no further order until some of the open ones are answered. You can send this one again later.';
+
+  @override
   String get otherOrderCheckLines =>
       'The other server takes fewer lines in one order. Split it into several orders.';
 
@@ -60512,6 +60516,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'rebate, price reduction';
 
   @override
+  String get searchWordsSettingSalesOpenOrdersPerConnection =>
+      'order limit, too many orders, orders from other servers, unanswered orders';
+
+  @override
   String get searchWordsSettingSalesPartialDelivery => 'back order, rest later';
 
   @override
@@ -65027,6 +65035,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The largest discount, in percent, that may be given on a whole sales order. 100 sets no limit; 0 allows none. A larger one is refused, except the one an order was already confirmed with.';
 
   @override
+  String get settingHintSalesOpenOrdersPerConnection =>
+      'How many orders of one customer on another server may wait for your answer at the same time. When as many wait, the next one is not taken; the customer reads why and can send it again later. A lower number leaves the orders that wait as they are.';
+
+  @override
   String get settingHintSalesPartialDelivery =>
       'Off: an order leaves in one delivery with all that is left of it, unless its customer group, its customer, the order or one of its lines says otherwise.';
 
@@ -65848,6 +65860,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelSalesMaxOrderDiscount =>
       'Largest discount on an order';
+
+  @override
+  String get settingLabelSalesOpenOrdersPerConnection =>
+      'Open orders per connection';
 
   @override
   String get settingLabelSalesPartialDelivery => 'Deliver orders in parts';

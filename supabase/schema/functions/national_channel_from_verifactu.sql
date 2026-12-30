@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.national_channel_from_verifactu()
  SET search_path TO 'public'
 AS $function$
 begin
-  if coalesce((public.issuing_gate_of('ES') ->> 'national_channel_required')::boolean, false) then
+  if coalesce((public.issuing_gate_of_on('ES', public.business_country_day(new.workspace_id)) ->> 'national_channel_required')::boolean, false) then
     perform public.record_national_channel_acceptance_v1(
       new.workspace_id, 'ES', 'es_verifactu',
       case when (select w.environment from public.workspaces w where w.id = new.workspace_id) = 'prod'

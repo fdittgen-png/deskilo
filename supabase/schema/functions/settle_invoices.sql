@@ -128,7 +128,7 @@ begin
   v_signature := encode(extensions.digest(convert_to(concat_ws('|',
       v_id::text, v_number, p_workspace_id::text, v_subject.id::text,
       v_lines::text, v_total::text, v_settles::text,
-      now()::date::text, 'settlement'),
+      public.business_now(p_workspace_id)::date::text, 'settlement'),
       'UTF8'), 'sha256'), 'hex');
 
   insert into public.invoices
@@ -166,7 +166,7 @@ begin
        'settled_numbers', (select jsonb_agg(s->>'number')
                              from jsonb_array_elements(v_settles) s)),
      case when v_has_policy then 'pending' else 'confirmed' end,
-     case when v_has_policy then null else now() end);
+     case when v_has_policy then null else public.business_now(p_workspace_id) end);
 
   return v_id;
 end;

@@ -12,6 +12,7 @@
   "searchWordsSettingCounterFiscalYearStartMonth": "année fiscale, année comptable, exercice comptable",
   "searchWordsSettingSalesDeliveryCharges": "frais de port, frais de livraison, expédition",
   "searchWordsSettingSalesDefaultDeliveryMode": "retrait en magasin, venir chercher, expédition",
+  "searchWordsSettingSalesOpenOrdersPerConnection": "limite de commandes, trop de commandes, commandes d'autres serveurs, commandes sans réponse",
   "searchWordsSettingSalesPartialDelivery": "livraison partielle, reliquat, reste plus tard",
   "searchWordsSettingStockAllowNegative": "épuisé, rupture de stock, survente",
   "searchWordsSettingStockWeighedGoods": "balance, peser, vrac",

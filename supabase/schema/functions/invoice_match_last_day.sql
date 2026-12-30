@@ -12,7 +12,7 @@ declare
 begin
   if new.status = 'pending' then return new; end if;
   if tg_op = 'INSERT' then
-    if new.matched_at < now() then return new; end if;
+    if new.matched_at < public.business_now(new.workspace_id) then return new; end if;
   elsif not (new.paid_cents > old.paid_cents or old.status = 'pending') then
     return new;
   end if;

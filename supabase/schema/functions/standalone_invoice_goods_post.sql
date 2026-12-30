@@ -116,7 +116,7 @@ begin
         end if;
       end if;
       perform public.stock_apply_lines(p_workspace_id, p_actor,
-        md5('invoice_sale:' || p_invoice_id::text || ':' || v_line_id)::uuid, v_parts, 'sale', now(),
+        md5('invoice_sale:' || p_invoice_id::text || ':' || v_line_id)::uuid, v_parts, 'sale', public.business_now(p_workspace_id),
         jsonb_build_object('invoice_id', p_invoice_id), 'generic');
     -- the refusals the stock path names; anything else is a fault and stops the issue
     exception when sqlstate 'DKI01' or sqlstate 'DKG02' or sqlstate 'DKG03' or sqlstate 'DKG04' or sqlstate 'DKG05' or sqlstate 'DKG06'

@@ -13,7 +13,7 @@ begin
   select w.paper,
          public.country_papers(
            public.invoice_issuer_country(new.workspace_id, new.legal_snapshot),
-           (coalesce(new.issued_at, now()) at time zone w.timezone)::date)
+           (coalesce(new.issued_at, public.business_now(new.workspace_id)) at time zone w.timezone)::date)
     into v_chosen, v_facts
     from public.workspaces w where w.id = new.workspace_id;
   new.paper := case

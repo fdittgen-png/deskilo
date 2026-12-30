@@ -53,7 +53,7 @@ begin
   end if;
   update public.purchase_obligations
      set state = 'open', release_reason = left(btrim(p_reason), 300), released_by_member_id = v_me,
-         released_at = now(), revision = revision + 1
+         released_at = public.business_now(p_workspace_id), revision = revision + 1
    where id = o.id;
   if v_rule in ('sole', 'test_side') then
     perform public.record_sole_decision(p_workspace_id, v_me, 'hold_released', v_gross, d.currency, d.id);

@@ -10,6 +10,7 @@
 --   * A record waits while it holds money, or is a fee, and nobody has said what it was.
 --   * A person says one of four: a credit note, a refund recorded here, a fee of the provider, or a sentence. Each answer is a row of its own;
 --     the newest one counts and the earlier ones stay readable.
+--   * The row of the payment is written again with each new or changed record and each answer: apps listen to that table, also the released ones.
 --   * Whether the customer owes the money again is asked and kept. Nothing is booked by it.
 
 -- ── 1. how often a record changed between holding money and holding none ──
@@ -56,7 +57,8 @@ create table public.payment_adjustment_answers (
   -- the turn of the record the answer was given in
   turns integer not null,
   said_by_member_id uuid,
-  said_at timestamptz not null default now(), -- real time: when a person pressed the button
+  -- a test business on a chosen date gets that date, by the trigger below
+  said_at timestamptz not null default now(),
   constraint payment_adjustment_answers_place_once unique (adjustment_id, position),
   foreign key (workspace_id, adjustment_id) references public.payment_adjustments(workspace_id, id) on delete cascade,
   foreign key (workspace_id, credit_note_id) references public.invoices(workspace_id, id) on delete set null (credit_note_id),
@@ -80,6 +82,9 @@ select a.workspace_id, a.id, 1, 'earlier_app', a.turns, i.reversal_reviewed_at
   join public.payment_intents i on i.id = a.intent_id
  where i.reversal_reviewed_at is not null and i.status = 'reversed'
    and (a.kind = 'fee' or public.payment_adjustment_holds(a.state)) and a.first_reported_at <= i.reversal_reviewed_at;
+
+create trigger a0_business_time before insert on public.payment_adjustment_answers for each row
+  when (coalesce(current_setting('deskilo.clock', true), '') <> '-') execute function public.business_time_stamp('said_at');
 
 select public.ensure_system_columns('payment_adjustment_answers');
 select public.ensure_table_guards('public.payment_adjustment_answers', array['viewFinances', 'issueInvoices'], null);
@@ -125,7 +130,7 @@ security definer
 set search_path to 'public'
 as $fn$
   update public.payment_intents i
-     set reversal_reviewed_at = case when not w.waits then now() end -- real time: when a person pressed the button
+     set reversal_reviewed_at = case when not w.waits then public.business_now(i.workspace_id) end
     from (select exists (select 1 from public.payment_adjustments a where a.intent_id = p_intent_id and a.kind <> 'fee'
                             and public.payment_adjustment_waits(a)) as waits) w
    where i.id = p_intent_id and i.status = 'reversed'
@@ -329,7 +334,8 @@ comment on function public.payment_adjustment_say_v1(uuid, text, text, uuid, uui
 do $patch$
 declare
   v text := pg_get_functiondef('public.review_payment_reversal_v1(uuid)'::regprocedure);
-  v_was text := E'  update public.payment_intents\n     set reversal_reviewed_at = coalesce(reversal_reviewed_at, now())';
+  -- as the last step before this one left it: the mark carries the date of the business
+  v_was text := E'  update public.payment_intents\n     set reversal_reviewed_at = coalesce(reversal_reviewed_at, public.business_now(v_intent.workspace_id))';
 begin
   if (length(v) - length(replace(v, v_was, ''))) <> length(v_was) then
     raise exception 'review_payment_reversal_v1: its mark is not there exactly once' using errcode = 'DK409';
@@ -395,4 +401,4 @@ end
 $patch$;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1538);
+select public.set_deskilo_schema_version(1540);

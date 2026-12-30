@@ -13,7 +13,7 @@ declare
   v_n integer := 0;
   v_lines integer;
   v_ws uuid;
-  v_started timestamptz := clock_timestamp();
+  v_started timestamptz := clock_timestamp(); -- real time: how long the job took
   v_failures jsonb := '[]'::jsonb;
 begin
   for p in
@@ -37,7 +37,7 @@ begin
         on conflict do nothing;
         get diagnostics v_lines = row_count;
         if v_lines = 0 then
-          update public.stock_count_tasks set state = 'complete', completed_at = now() where id = v_task;
+          update public.stock_count_tasks set state = 'complete', completed_at = public.business_now(v_ws) where id = v_task;
         end if;
       end if;
       -- the plan moves on: every n days from the due day (never into the past), or once

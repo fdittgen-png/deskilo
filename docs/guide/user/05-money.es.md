@@ -1500,6 +1500,7 @@ Necesita el derecho **Emitir facturas y conciliar pagos**, y tener activados **P
 - **Usted confirma lo que se pidió.** El texto, la cantidad y el precio quedan como los envió el comprador, sin descuento y sin los cargos que DesKilo añade otras veces por sí solo. Si debe valer otra cosa, rechace y diga qué puede ofrecer.
 - **Vender como está escrito** no une la línea a ningún artículo suyo; por eso sus existencias no la cuentan.
 - **Retirado.** Si el comprador retira el pedido antes de que usted responda, el borrador desaparece solo. Una vez confirmado, ninguna de las dos partes puede cambiar el pedido mientras dure la conexión.
+- **Cuántos pueden esperar.** La conexión de un cliente guarda hasta 200 pedidos pendientes, o el número que usted fije en **Dinero**, dentro de [Valores de los ajustes](https://fdittgen-png.github.io/deskilo/#/settings/values), como **Pedidos pendientes por conexión**. Cuando esperan tantos, el siguiente no se acepta: no se crea ningún borrador, y el cliente lee que puede enviarlo de nuevo más tarde. En cuanto usted confirma o rechaza uno, o el cliente retira uno, vuelve a haber sitio. Un pedido que hay que revisar cuenta hasta que su borrador se confirma o se quita.
 - **En la demo,** con la mirada de **Propietario**, un pedido de Atelier Lumi espera entre los pedidos de clientes, con una línea por elegir.
 
 **Véase también:** [En qué punto está un pedido a otro servidor](help:user.money.customers.other-server.order-state) · [Cuando un pedido dice Revisar](help:user.money.customers.other-server.order-check) · [Qué pasa entre dos servidores](help:user.money.customers.other-server.exchange)
@@ -1521,6 +1522,7 @@ Ha ocurrido algo que ningún servidor puede decidir por usted. El pedido dice po
 | El proveedor acepta pedidos en otra moneda. | Cambie la moneda o envíe el pedido de otra forma. |
 | El otro servidor acepta menos líneas. | Divida el pedido en varios. |
 | El servidor del proveedor no pudo hacer un borrador. | Pregunte al proveedor qué falta allí y envíelo de nuevo. |
+| El proveedor no acepta más pedidos hasta que se respondan algunos de los pendientes. | Envíe el pedido de nuevo más tarde, o pregunte al proveedor. |
 | Una parte es una empresa real y la otra una de prueba. | Conéctese con la parte correcta de la otra empresa. |
 | El otro servidor no pudo leer el mensaje. | Pida a ambos operadores que comparen sus versiones y, mientras tanto, aclare el pedido directamente. |
 

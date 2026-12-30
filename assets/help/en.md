@@ -4017,6 +4017,7 @@ You need the right **Issue invoices & match payments**, and **Sales orders** and
 - **You confirm what was ordered.** Text, quantity and price stay as the buyer sent them, without a discount and without the charges DesKilo otherwise adds by itself. If something else is to apply, decline and say what you can offer.
 - **Sell it as written** ties the line to no item of yours, so your stock does not count it.
 - **Taken back.** If the buyer takes the order back before you answer, the draft goes away by itself. After you confirmed, neither side can change the order as long as the connection lasts.
+- **How many may wait.** A customer's connection holds up to 200 open orders, or the number you set as **Open orders per connection** under **Money** in [Settings values](app:/settings/values). When as many wait, the next order is not taken: no draft is made, and the customer reads that they can send it again later. Confirm, decline, or let the customer take an order back, and there is room again. An order that has to be looked at counts until its draft is confirmed or removed.
 - **In the demo,** looking through **The owner**, an order of Atelier Lumi waits among the sales orders, with one line to choose for.
 
 **See also:** [Where an order to another server stands](help:user.money.customers.other-server.order-state) · [When an order says Please check](help:user.money.customers.other-server.order-check) · [What goes between two servers](help:user.money.customers.other-server.exchange)
@@ -4037,6 +4038,7 @@ Something happened that no server may decide for you. The order says why, and [W
 | The supplier takes orders in another currency. | Change the currency, or send the order another way. |
 | The other server takes fewer lines. | Split the order into several. |
 | The supplier's server could not make a draft of it. | Ask the supplier what is missing there, then send it again. |
+| The supplier takes no further order until some of the open ones are answered. | Send the order again later, or ask the supplier. |
 | One side is a live business, the other a test business. | Connect with the right side of the other business. |
 | The other server could not read the message. | Ask both operators to compare their versions, and settle the order directly meanwhile. |
 

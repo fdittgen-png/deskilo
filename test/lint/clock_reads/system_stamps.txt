@@ -17,7 +17,6 @@ bank_line_to_clarify | 1 | 2
 bank_statement_lines_v1 | 1 | -
 begin_invoice_email_v1 | 1 | -
 begin_purchase_order_send_v1 | 1 | -
-begin_reminder_email_v1 | 1 | -
 business_move_confirm | 1 | -
 business_move_undo_v1 | 2 | -
 business_old_records_go | 1 | -

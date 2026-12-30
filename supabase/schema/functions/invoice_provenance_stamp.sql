@@ -15,7 +15,7 @@ declare
   v_snapshot_sha text;
 begin
   select w.country_code into v_country from public.workspaces w where w.id = new.workspace_id;
-  v_day := public.book_local_day(new.workspace_id, coalesce(new.issued_at, now()));
+  v_day := public.book_local_day(new.workspace_id, coalesce(new.issued_at, public.business_now(new.workspace_id)));
   select count(*), encode(sha256(convert_to(coalesce(string_agg(r.domain || '|' || r.country || '|' || r.key || '|' || r.valid_from::text,
                                                                 ';' order by r.domain, r.country, r.key, r.valid_from), ''), 'utf8')), 'hex')
     into v_rows, v_digest

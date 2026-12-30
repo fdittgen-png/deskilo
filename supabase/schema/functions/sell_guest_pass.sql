@@ -136,7 +136,7 @@ begin
     v_invoice := public.create_invoice(p_workspace_id, v_member, v_period, null, true, 'full');
     if p_paid then
       v_payment := public.record_payment(p_workspace_id, v_member, v_amount, v_offer.name,
-                                         coalesce(p_method, ''), (now() at time zone v_tz)::date, v_period);
+                                         coalesce(p_method, ''), (public.business_now(p_workspace_id) at time zone v_tz)::date, v_period);
     end if;
   end if;
 

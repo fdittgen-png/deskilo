@@ -15,7 +15,7 @@ begin
    where s.scope = v_scope and s.workspace_id is not distinct from p_workspace and s.key = p_key and s.valid_to is null;
   if found then
     if v_open.value = p_value then return false; end if;
-    update public.setting_values set valid_to = now() where id = v_open.id;
+    update public.setting_values set valid_to = public.business_now(p_workspace) where id = v_open.id;
   end if;
   insert into public.setting_values (scope, workspace_id, key, value, note, changed_by)
   values (v_scope, p_workspace, p_key, p_value, coalesce(p_note, ''), p_by);

@@ -90,7 +90,6 @@ complete_rights_request | 1
 configuration_settings_import | 1
 configuration_setup_import | 1
 counter_approver_answer | 3
-counter_commissioning_state | 1
 counter_journal_key_store_v1 | 2
 counter_second_person | 2
 create_account_group | 1

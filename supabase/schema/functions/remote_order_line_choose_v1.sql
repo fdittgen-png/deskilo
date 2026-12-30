@@ -43,7 +43,7 @@ begin
   perform public.remote_order_draft_plain(p_sales_order_id);
   update public.remote_orders o set lines = (select jsonb_agg(case when e ->> 'id' <> p_line_id then e else (e - 'item_id' - 'variant_id')
         || jsonb_strip_nulls(jsonb_build_object('item_id', v_item.id, 'variant_id', p_variant_id, 'choice', jsonb_build_object('choice', p_choice, 'name', v_item.name,
-             'variant', public.stock_variant_label(p_variant_id), 'code', public.interworkspace_seller_code(r.workspace_id, v_item.id, p_variant_id), 'by', v_me, 'at', now()))) end order by i)
+             'variant', public.stock_variant_label(p_variant_id), 'code', public.interworkspace_seller_code(r.workspace_id, v_item.id, p_variant_id), 'by', v_me, 'at', public.business_now(r.workspace_id)))) end order by i)
       from jsonb_array_elements(o.lines) with ordinality x(e, i)) where o.id = r.id returning * into r;
   return public.remote_order_json(r);
 end;

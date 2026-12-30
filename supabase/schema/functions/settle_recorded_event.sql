@@ -14,7 +14,7 @@ begin
     return false;
   end if;
   insert into public.event_decisions (event_id, member_id, decision) values (v_event.id, v_event.actor_member_id, 'accept');
-  update public.events set status = 'confirmed', decided_at = now() where id = p_event_id;
+  update public.events set status = 'confirmed', decided_at = public.business_now(v_event.workspace_id) where id = p_event_id;
   perform public.event_ledger_entry(v_event);
   if exists (select 1 from public.effective_validation_policy(v_event.workspace_id, v_event.type)) then
     perform public.record_sole_decision(v_event.workspace_id, v_event.actor_member_id, 'request_accepted',

@@ -4017,6 +4017,7 @@ Il vous faut le droit **Émettre les factures et rapprocher les paiements**, et 
 - **Vous confirmez ce qui a été commandé.** Le texte, la quantité et le prix restent tels que l’acheteur les a envoyés, sans remise et sans les frais que DesKilo ajoute sinon de lui-même. Si autre chose doit valoir, refusez et dites ce que vous pouvez proposer.
 - **Vendre tel qu'écrit** ne rattache la ligne à aucun de vos articles ; votre stock ne la compte donc pas.
 - **Reprise.** Si l’acheteur reprend la commande avant votre réponse, le brouillon disparaît de lui-même. Une fois que vous avez confirmé, aucun des deux côtés ne peut modifier la commande tant que la connexion dure.
+- **Combien peuvent attendre.** La connexion d'un client garde jusqu'à 200 commandes en attente, ou le nombre que vous fixez sous **Argent** dans [Valeurs des réglages](app:/settings/values) : **Commandes en attente par connexion**. Quand ce nombre est atteint, la commande suivante n'est pas prise : aucun brouillon n'est créé, et le client lit qu'il peut la renvoyer plus tard. Dès que vous en confirmez ou refusez une, ou que le client en reprend une, il y a de nouveau de la place. Une commande à vérifier compte jusqu'à ce que son brouillon soit confirmé ou retiré.
 - **Dans la démo,** avec le regard **Le propriétaire**, une commande d’Atelier Lumi attend parmi les commandes clients, avec une ligne à choisir.
 
 **Voir aussi:** [Où en est une commande vers un autre serveur](help:user.money.customers.other-server.order-state) · [Quand une commande indique À vérifier](help:user.money.customers.other-server.order-check) · [Ce qui passe entre deux serveurs](help:user.money.customers.other-server.exchange)
@@ -4037,6 +4038,7 @@ Il s’est passé quelque chose qu’aucun serveur ne peut décider à votre pla
 | Le fournisseur prend les commandes dans une autre devise. | Changez la devise, ou envoyez la commande autrement. |
 | L’autre serveur accepte moins de lignes. | Répartissez la commande en plusieurs. |
 | Le serveur du fournisseur n’a pas pu en faire un brouillon. | Demandez au fournisseur ce qui manque, puis renvoyez-la. |
+| Le fournisseur ne prend pas d'autre commande tant que certaines de celles en attente n'ont pas reçu de réponse. | Renvoyez la commande plus tard, ou demandez au fournisseur. |
 | L’un des côtés est une entreprise réelle, l’autre une entreprise de test. | Connectez-vous au bon côté de l’autre entreprise. |
 | L’autre serveur n’a pas pu lire le message. | Demandez aux deux exploitants de comparer leurs versions, et réglez la commande directement en attendant. |
 

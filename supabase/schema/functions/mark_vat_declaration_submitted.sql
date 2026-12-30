@@ -60,7 +60,7 @@ begin
   update public.vat_declarations
      set status = 'filed',
          number = case when number = '' then public.next_document_number(workspace_id, 'vat_declaration') else number end,
-         submitted_at = now(),
+         submitted_at = public.business_now(v_decl.workspace_id),
          submitted_channel = p_channel,
          submitted_receipt = left(btrim(p_receipt), 500)
    where id = p_declaration_id;

@@ -4017,6 +4017,7 @@ Sie brauchen das Recht **Rechnungen ausstellen & Zahlungen zuordnen**, und unter
 - **Sie bestätigen, was bestellt wurde.** Text, Menge und Preis bleiben so, wie der Käufer sie gesendet hat, ohne Rabatt und ohne die Zuschläge, die DesKilo sonst von selbst ergänzt. Soll etwas anderes gelten, lehnen Sie ab und sagen, was Sie anbieten können.
 - **So verkaufen, wie es dasteht** verknüpft die Position mit keinem Ihrer Artikel; Ihr Lager zählt sie deshalb nicht.
 - **Zurückgenommen.** Nimmt der Käufer die Bestellung zurück, bevor Sie antworten, verschwindet der Entwurf von selbst. Haben Sie bestätigt, kann keine Seite die Bestellung mehr ändern, solange die Verbindung besteht.
+- **Wie viele warten können.** Je Verbindung zu einem Kunden warten höchstens 200 offene Aufträge, oder so viele, wie Sie unter **Geld** in [Einstellungswerte](app:/settings/values) als **Offene Aufträge je Verbindung** festlegen. Warten so viele, wird die nächste Bestellung nicht angenommen: Es entsteht kein Entwurf, und der Kunde liest, dass er sie später noch einmal senden kann. Sobald Sie eine bestätigen oder ablehnen oder der Kunde eine zurücknimmt, ist wieder Platz. Ein Auftrag, den sich jemand ansehen muss, zählt mit, bis sein Entwurf bestätigt oder entfernt ist.
 - **In der Demo** wartet, mit dem Blick von **Inhaber**, bei den Kundenaufträgen eine Bestellung von Atelier Lumi, mit einer Position zum Auswählen.
 
 **Siehe auch:** [Wo eine Bestellung an einen anderen Server steht](help:user.money.customers.other-server.order-state) · [Wenn bei einer Bestellung Bitte prüfen steht](help:user.money.customers.other-server.order-check) · [Was zwischen zwei Servern hin und her geht](help:user.money.customers.other-server.exchange)
@@ -4037,6 +4038,7 @@ Es ist etwas geschehen, das kein Server für Sie entscheiden darf. Die Bestellun
 | Der Lieferant nimmt Bestellungen in einer anderen Währung an. | Ändern Sie die Währung, oder senden Sie die Bestellung anders. |
 | Der andere Server nimmt weniger Positionen an. | Teilen Sie die Bestellung in mehrere auf. |
 | Der Server des Lieferanten konnte daraus keinen Entwurf machen. | Fragen Sie den Lieferanten, was dort fehlt, und senden Sie sie dann noch einmal. |
+| Der Lieferant nimmt keine weitere Bestellung an, bis einige der offenen beantwortet sind. | Senden Sie die Bestellung später noch einmal, oder fragen Sie den Lieferanten. |
 | Die eine Seite ist ein echtes Unternehmen, die andere ein Test-Unternehmen. | Verbinden Sie sich mit der passenden Seite des anderen Unternehmens. |
 | Der andere Server konnte die Nachricht nicht lesen. | Bitten Sie beide Betreiber, ihre Versionen zu vergleichen, und klären Sie die Bestellung solange direkt. |
 

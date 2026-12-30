@@ -4017,6 +4017,7 @@ Le serve il diritto **Emettere fatture e riconciliare pagamenti**, e **Ordini cl
 - **Lei conferma ciò che è stato ordinato.** Testo, quantità e prezzo restano come li ha inviati l’acquirente, senza sconto e senza i supplementi che DesKilo altrimenti aggiunge da solo. Se deve valere altro, rifiuti e dica che cosa può offrire.
 - **Vendi come scritto** non lega la riga a nessun Suo articolo; il Suo magazzino quindi non la conta.
 - **Ritirato.** Se l’acquirente ritira l’ordine prima della Sua risposta, la bozza scompare da sola. Dopo la conferma nessuna delle due parti può modificare l’ordine finché dura il collegamento.
+- **Quanti possono attendere.** Il collegamento di un cliente tiene fino a 200 ordini in attesa, o il numero che Lei imposta in **Denaro**, dentro [Valori delle impostazioni](app:/settings/values), come **Ordini in attesa per collegamento**. Quando attendono in tanti, il successivo non viene accettato: non nasce nessuna bozza, e il cliente legge che può inviarlo di nuovo più tardi. Appena ne conferma o rifiuta uno, o il cliente ne ritira uno, c'è di nuovo posto. Un ordine da controllare conta finché la sua bozza non è confermata o tolta.
 - **Nella demo,** con lo sguardo di **Proprietario**, un ordine di Atelier Lumi attende tra gli ordini clienti, con una riga da scegliere.
 
 **Vedere anche:** [A che punto è un ordine verso un altro server](help:user.money.customers.other-server.order-state) · [Quando un ordine dice Da controllare](help:user.money.customers.other-server.order-check) · [Che cosa passa tra due server](help:user.money.customers.other-server.exchange)
@@ -4037,6 +4038,7 @@ Le serve il diritto **Emettere fatture e riconciliare pagamenti**, e **Ordini cl
 | Il fornitore accetta ordini in un’altra valuta. | Cambi la valuta, oppure invii l’ordine in altro modo. |
 | L’altro server accetta meno righe. | Divida l’ordine in più ordini. |
 | Il server del fornitore non ha potuto farne una bozza. | Chieda al fornitore che cosa manca, poi lo invii di nuovo. |
+| Il fornitore non accetta altri ordini finché non ha risposto ad alcuni di quelli in attesa. | Invii l'ordine di nuovo più tardi, o chieda al fornitore. |
 | Una parte è un’azienda reale e l’altra di prova. | Si colleghi con la parte giusta dell’altra azienda. |
 | L’altro server non ha potuto leggere il messaggio. | Chieda ai due gestori di confrontare le versioni e intanto chiarisca l’ordine direttamente. |
 

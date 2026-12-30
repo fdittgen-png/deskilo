@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.payment_reversal_mark_follows(p_intent_id uuid
  SET search_path TO 'public'
 AS $function$
   update public.payment_intents i
-     set reversal_reviewed_at = case when not w.waits then now() end -- real time: when a person pressed the button
+     set reversal_reviewed_at = case when not w.waits then public.business_now(i.workspace_id) end
     from (select exists (select 1 from public.payment_adjustments a where a.intent_id = p_intent_id and a.kind <> 'fee'
                             and public.payment_adjustment_waits(a)) as waits) w
    where i.id = p_intent_id and i.status = 'reversed'

@@ -3,7 +3,7 @@
 -- a refund recorded here, a fee or a sentence, and whether the customer owes the money again. A record the provider turns afterwards waits
 -- again, and what was said before stays. Nothing is booked. Rolled back.
 begin;
-select plan(46);
+select plan(47);
 
 create function pg_temp.u(n int) returns uuid language sql as $$ select ('00000000-0000-4000-8000-00015743' || lpad(n::text, 4, '0'))::uuid; $$;
 -- the payment with the order [p_order], and its record with the number [p_number]
@@ -61,8 +61,8 @@ grant execute on all functions in schema pg_temp to authenticated;
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'answer' || n || '@example.test', '', now(), now(), now()
   from unnest(array[1, 2, 3, 4]) n;
-insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by)
-values (pg_temp.u(101), 'Answered', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1)), (pg_temp.u(102), 'Another', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(3));
+insert into public.workspaces (id, name, environment, country_code, currency_code, timezone, created_by, feature_flags)
+values (pg_temp.u(101), 'Answered', 'dev', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"systemDate": true}'), (pg_temp.u(102), 'Another', 'dev', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(3), '{}');
 -- 1 the owner, 2 the payer, 4 another plain member; 3 owns the other business
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status)
 values (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active'), (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, false, 'active'),
@@ -239,5 +239,13 @@ select is(pg_temp.waits(), 're_b', 'the payment of an erased customer still wait
 do $$ begin perform pg_temp.say(1, 're_b', 'credit_note', p_note => pg_temp.u(301)); end $$;
 select is(coalesce(pg_temp.waits(), 'nothing'), 'nothing', 'and is said what it was');
 select is((select count(*)::int from public.ledger_entries where workspace_id = pg_temp.u(101)), 6, 'nothing was booked but the six payments');
+
+-- ── a test business on a chosen date ─────────────────────────────────────
+insert into public.workspace_clocks (workspace_id, chosen_at, stands_at, set_by) values (pg_temp.u(101), '2031-01-31 16:30+01', '2031-01-31 16:30+01', pg_temp.u(1));
+select set_config('deskilo.clock', '', true);
+do $$ begin perform pg_temp.told('parts', 'refund', 're_9', 'done', 100); perform pg_temp.say(1, 're_9', 'words', p_sentence => 'on the chosen date', p_owes => 'no'); end $$;
+select is((select to_char(max(said_at), 'YYYY-MM-DD') from public.payment_adjustment_answers)
+  || ' ' || (select to_char(reversal_reviewed_at, 'YYYY-MM-DD') from public.payment_intents where id = pg_temp.pay('parts')), '2031-01-31 2031-01-31',
+  'an answer and the mark of released apps carry the date the business chose');
 select * from finish();
 rollback;

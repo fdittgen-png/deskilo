@@ -80,7 +80,7 @@ begin
     loop
       exit when v_excess <= 0;
       if v_use.half_days <= v_excess then
-        update public.member_credit_uses set released_at = now() where id = v_use.id;
+        update public.member_credit_uses set released_at = public.business_now(v_member.workspace_id) where id = v_use.id;
         v_excess := v_excess - v_use.half_days;
       else
         update public.member_credit_uses set half_days = half_days - v_excess where id = v_use.id;

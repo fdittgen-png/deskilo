@@ -27,7 +27,7 @@ begin
   update public.einvoice_inbox set supplier_id = v_id
    where id = v_c.source_id and workspace_id = v_c.workspace_id;
   update public.supplier_review_candidates
-     set status = 'resolved', resolved_supplier_id = v_id, resolved_by = v_member, resolved_at = now()
+     set status = 'resolved', resolved_supplier_id = v_id, resolved_by = v_member, resolved_at = public.business_now(v_c.workspace_id)
    where id = p_candidate_id;
   return v_id;
 end;

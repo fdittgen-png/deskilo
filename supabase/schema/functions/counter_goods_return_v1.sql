@@ -274,13 +274,13 @@ begin
     end if;
   end loop;
   perform set_config('deskilo.counter_links', 'on', true);
-  v_moved := public.stock_apply_lines(p_workspace_id, v_me, p_request_id, v_move, 'return_in', now(),
+  v_moved := public.stock_apply_lines(p_workspace_id, v_me, p_request_id, v_move, 'return_in', public.business_now(p_workspace_id),
                                       jsonb_build_object('counter_receipt_id', v_rec.id), 'return');
   perform set_config('deskilo.counter_links', 'off', true);
   -- recorded as the return it is: one return, one reversal per sale movement, each naming the movement that brought it back
   v_return := md5('counter_return:' || p_request_id::text)::uuid;
   insert into public.stock_returns (workspace_id, return_id, kind, digest, request_id, actor_member_id, occurred_at, result)
-  values (p_workspace_id, v_return, 'customer', v_digest, p_request_id, v_me, now(),
+  values (p_workspace_id, v_return, 'customer', v_digest, p_request_id, v_me, public.business_now(p_workspace_id),
           -- what came back of each composed line, in the line's own unit, for the next return to count from
           coalesce((select jsonb_build_object('sold_lines', jsonb_agg(jsonb_build_object('line_id', x ->> 'line_id',
                              'sale_line_id', x ->> 'sale_line_id', 'quantity', x ->> 'quantity')))
