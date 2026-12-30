@@ -15,7 +15,7 @@ begin
   reason := '';
   if p_order.state <> 'linked' then return; end if;
   if public.interworkspace_stands(p_order) then
-    select c.side into v_side from public.interworkspace_changes c where c.order_id = p_order.id and c.state = 'pending' order by c.made_at, c.side limit 1;
+    select c.side into v_side from public.interworkspace_changes c where c.order_id = p_order.id and c.state = 'pending' order by public.interworkspace_change_moment(c, p_order), c.side limit 1;
     if v_side is not null then
       state := case v_side when 'seller' then 'pending_buyer' else 'pending_seller' end;
       return;

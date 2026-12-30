@@ -37217,6 +37217,15 @@
   "@handoverTermPlaceMissing": {
     "description": "Problem at the field of the place: it is empty, too long or not on one line."
   },
+  "heldClassesChosenDate": "No hours of {teacher}: this customer is a test business with a chosen date. A real business receives nothing from it.",
+  "@heldClassesChosenDate": {
+    "description": "On the classes a customer shares: the customer is a test business that had a chosen date, so a real business reads none.",
+    "placeholders": {
+      "teacher": {
+        "type": "String"
+      }
+    }
+  },
   "heldClassesNoEngagement": "No hours of {teacher}: this customer has no engagement that runs through your business. Ask the customer to add it.",
   "@heldClassesNoEngagement": {
     "description": "Beside a customer that shares hours: none can be shown for this teacher, because the customer has no engagement through the reading business.",
@@ -60594,6 +60603,15 @@
       }
     },
     "description": "Question before ending a link; {name} is the teacher's or supplier's name."
+  },
+  "partyLinkHoursChosenDate": "{business} reads no hours: your business is a test with a chosen date, and a real business receives nothing from it.",
+  "@partyLinkHoursChosenDate": {
+    "description": "On a teacher's link whose hours are shared: the open business is a test that had a chosen date, so the real one reads none.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
   },
   "partyLinkHoursDay": "First shared day",
   "@partyLinkHoursDay": {

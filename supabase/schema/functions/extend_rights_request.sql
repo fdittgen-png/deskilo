@@ -16,7 +16,7 @@ begin
   if v_row.status <> 'received' then
     raise exception 'only an open request that was never extended can be extended';
   end if;
-  if (now() at time zone v_row.timezone)::date > v_row.due_on then
+  if (public.business_now(v_row.workspace_id) at time zone v_row.timezone)::date > v_row.due_on then
     raise exception 'an extension is notified within the first month, not after it';
   end if;
   if p_reason is null or char_length(btrim(p_reason)) < 10 then
@@ -25,7 +25,7 @@ begin
   update public.rights_requests
      set extended_due_on = public.rights_due_on(received_at, timezone, 3),
          extension_reason = btrim(p_reason),
-         extension_noticed_at = now(),
+         extension_noticed_at = public.business_now(v_row.workspace_id),
          status = 'extended'
    where id = p_request_id
   returning * into v_row;
