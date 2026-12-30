@@ -25,6 +25,7 @@ begin
     return new;
   end if;
   if not exists (select 1 from public.members where workspace_id = v_twin.id and user_id = new.user_id) then
+    if tg_op = 'UPDATE' and new.status not in ('active', 'paused') then return new; end if;
     v_status := new.status;
     if v_twin.environment = 'prod' and new.status = 'active' and not new.is_owner
        and not public.role_holds(v_twin.id,
@@ -35,7 +36,7 @@ begin
     insert into public.members (workspace_id, user_id, is_admin, is_owner, co_owner, status, subscription_pct)
     values (v_twin.id, new.user_id, new.is_admin, false, new.co_owner, v_status, new.subscription_pct);
   elsif tg_op = 'UPDATE' then
-    if v_ws.environment = 'prod' then
+    if v_ws.environment = 'prod' and new.status in ('active', 'paused') then
       update public.members
          set is_admin = new.is_admin, co_owner = new.co_owner
        where workspace_id = v_twin.id and user_id = new.user_id and not is_owner

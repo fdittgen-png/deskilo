@@ -22069,6 +22069,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Rebuilt from invoices and payments — DesKilo keeps no double-entry ledger, so this is not your complete books. Your accountant completes it.';
 
   @override
+  String exportNoInvoiceInYear(String year) {
+    return 'There is no invoice in $year. This file is made from invoices and would hold none of the sales at the till.';
+  }
+
+  @override
   String get exportSheetNameAbout => 'About this export';
 
   @override
@@ -22298,6 +22303,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportSheetNameWorkspaceRoleMembers => 'Role holders';
+
+  @override
+  String get exportTillUnread =>
+      'The sales at the till could not be read, so it is not known whether there is anything to export. Try again.';
+
+  @override
+  String exportTillYearUnread(String year) {
+    return 'The sales at the till could not be read. These are the files for $year, the year of the latest invoice. A later year with sales at the till only would be missing here.';
+  }
 
   @override
   String get exportUncertifiedSoftware =>
@@ -27642,6 +27656,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get handoffSave => 'Save file and report';
 
   @override
+  String handoffTillLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines for the till',
+      one: '$count line for the till',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get handoffTitle => 'Before you save';
 
   @override
@@ -27782,6 +27807,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get handoverTermPlaceMissing =>
       'Enter the place of the delivery term, for example Lyon, on one line of at most 80 characters.';
+
+  @override
+  String heldClassesChosenDate(String teacher) {
+    return 'No hours of $teacher: this customer is a test business with a chosen date. A real business receives nothing from it.';
+  }
 
   @override
   String heldClassesNoEngagement(String teacher) {
@@ -40284,6 +40314,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get memberTermsTitle => 'Scheduled changes';
 
   @override
+  String get memberTimeAddMe => 'Add me';
+
+  @override
+  String get memberTimeAddMeHow =>
+      'Add yourself to one of your open projects and say what an hour of yours is invoiced at. Then you can record your time here.';
+
+  @override
   String get memberTimeAllClosed =>
       'All your projects are closed. They take no more time.';
 
@@ -40316,8 +40353,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'You cannot record time on this project yet. Whoever looks after the project must enter your rate first.';
 
   @override
+  String get memberTimeNoRateOwn =>
+      'Your time has no rate on this project yet. Set what an hour of yours is invoiced at, then save again.';
+
+  @override
   String get memberTimeNoneHow =>
       'Record the time you worked on a project. Here you then see whether it was accepted.';
+
+  @override
+  String get memberTimeNoneOpen => 'No project is open';
+
+  @override
+  String get memberTimeNoneOpenHow =>
+      'Create a project. Then add yourself to it and record your time here.';
 
   @override
   String get memberTimeNotSaved => 'Nothing was changed. Please try again.';
@@ -45302,6 +45350,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String partyLinkEndAsk(String name) {
     return 'End the link of $name to its business?';
+  }
+
+  @override
+  String partyLinkHoursChosenDate(String business) {
+    return '$business reads no hours: your business is a test with a chosen date, and a real business receives nothing from it.';
   }
 
   @override
@@ -55124,6 +55177,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalMemberReturnsAsNew =>
       'A member who left comes back as a new member: set them active to welcome them back.';
+
+  @override
+  String get refusalMemberWaitsForJoinDecision =>
+      'This person waits to be let in. The join decision among the requests lets them in or turns them down.';
 
   @override
   String get refusalMoneyLocaleLocked =>
@@ -83340,6 +83397,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vatReportPositions => 'Positions';
+
+  @override
+  String vatReportTill(String name) {
+    return 'Till $name';
+  }
+
+  @override
+  String get vatReportTillUnread =>
+      'The list was not made: the sales at the till could not be read, and without them it would not match the return. Try again.';
+
+  @override
+  String vatReportTillUnsplit(int count, String numbers, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count receipts of the till keep no VAT rate and are neither in this list nor in the return: $numbers, $amount in total.',
+      one:
+          '$count receipt of the till keeps no VAT rate and is neither in this list nor in the return: $numbers, $amount.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get vatReportTotals => 'Period totals';

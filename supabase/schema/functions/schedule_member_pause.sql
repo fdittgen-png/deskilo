@@ -35,6 +35,9 @@ begin
     end if;
     raise exception 'this request id belongs to another change' using errcode = '22023';
   end if;
+  if exists (select 1 from public.members m where m.id = p_member_id and m.status = 'pending') then
+    raise exception 'whoever waits to be let in is let in by the join decision' using errcode = 'DKM02';
+  end if;
   -- as for an immediate status change (0181): an owner is not paused
   if v_m.is_owner then
     raise exception 'an owner hands the workspace over first' using errcode = 'DKN01';

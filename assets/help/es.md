@@ -8171,6 +8171,7 @@ Quiere saber dónde está cada ajuste y quién puede cambiarlo.
 
 - Quien tiene el derecho de gestionar miembros pausa una membresía, la reactiva y cambia la suscripción. Si su empresa hace confirmar un cambio así, este espera hasta que alguien haya decidido. Lo que ocurre cuando se acaban los días y la copropiedad corresponden al propietario. Los administradores fijan los límites de reserva.
 - La membresía de un propietario no se pausa: antes traspasa la empresa. La cuenta de un propietario o de un copropietario no se convierte en quiosco.
+- Quien espera ser admitido lo es por la decisión de ingreso. Lo mismo vale para quien se fue y es readmitido: si su empresa hace confirmar los ingresos, espera entre las solicitudes, y quien lo pidió no decide solo. Una vez admitido, tiene lo que tiene un miembro nuevo. Si se rechaza la solicitud, su ficha queda como estaba.
 - Nunca puede cambiar sus propios límites ni su copropiedad.
 - La mayoría de estas filas solo se ofrecen para miembros activos.
 
@@ -9458,6 +9459,7 @@ Una declaración que usted presentó antes de que la caja estuviera en ella no c
 
 - **En una declaración pueden faltar facturas.** La declaración nombra cada una, y antes de presentar la aplicación le pregunta: consulte [Facturas que faltan en la declaración de IVA](help:user.money.vat.left-out).
 - Solo existe con el régimen de sujeto a IVA. La nota de arriba indica cuándo se devenga el IVA del periodo.
+- **El informe de IVA contiene la caja igual que la declaración**: una línea por cada día cerrado de una caja, por cada día que nadie cerró y por cada corrección, con su tipo y el número que tiene en sus libros. Los días sin cerrar, y lo que no está ni en la lista ni en la declaración, se nombran con su importe.
 - El servidor calcula los importes a partir de las facturas, de los cobros registrados uno a uno y del devengo de cada factura. Cada tipo se desglosa por categoría: tipo general, inversión del sujeto pasivo, exenta y tipo cero quedan separadas. Las facturas de agrupación se excluyen; su cobro cuenta para las facturas que agrupan.
 - **Las ventas sin IVA** figuran separadas por su clase en las declaraciones de Alemania, Francia, Suiza y España: bienes vendidos al extranjero, servicios para clientes en el extranjero, trabajos en inmuebles en el extranjero, ventas en las que el cliente debe el IVA y ventas exentas. Las declaraciones del Reino Unido e Italia cuentan los trabajos en inmuebles en el extranjero en el total de las ventas. Una declaración ya presentada conserva sus casillas. Si una declaración está preparada pero no presentada, prepárela de nuevo.
 - En los demás países, **los trabajos en inmuebles en el extranjero** figuran en una línea aparte, con su importe sin IVA. Tributan donde está el inmueble y no figuran en ninguna casilla de la declaración. Indique el importe donde su oficina tributaria lo pida; en caso de duda, pregunte a su gestor.
@@ -10009,7 +10011,7 @@ Sin cronómetro, toque **Registrar tiempo** junto a **Mi tiempo** y rellene el m
 - **Solo en este dispositivo.** El cronómetro se queda en el dispositivo en el que lo empezó y sigue con la aplicación cerrada. **Empezar** y **Detener** no necesitan conexión; **Guardar**, sí.
 - **Descartar** elimina para siempre un tiempo que no ha guardado.
 - **Antes de guardar.** Nadie más ve ese tiempo, y no cuenta.
-- **Quién puede registrar.** **Tiempo** está en el menú mientras **Tiempo de los miembros** esté activado en [Funciones](app:/features), para quien tiene el derecho **Anotar el propio tiempo en proyectos**. El formulario ofrece los proyectos abiertos cuyo equipo le nombra. Si dice que falta su tarifa, pregunte a quien lleva el proyecto.
+- **Quién puede registrar.** **Tiempo** está en el menú mientras **Tiempo de los miembros** esté activado en [Funciones](app:/features), para quien tiene el derecho **Anotar el propio tiempo en proyectos**. El formulario ofrece los proyectos abiertos cuyo equipo le nombra. Si dice que falta su tarifa, pregunte a quien lleva el proyecto. Si usted mismo emite facturas, no tiene que pedírselo a nadie: si ningún proyecto abierto le nombra, **Añadirme** en la página le incorpora a uno con su tarifa, o **Nuevo proyecto** crea el primero. Si solo falta la tarifa, el formulario ofrece **Fijar tarifa**, y lo que escribió o cronometró se conserva.
 - **Una sala para su trabajo.** **Reservar un espacio** en la página **Tiempo** abre la [página de reserva](help:user.reserve.book); su reserva figura después en **Mis tareas**. **Vincular esta reserva a un proyecto** hace lo mismo con una reserva anterior. El tiempo que registre a partir de ella toma el día y el horario de la reserva.
 - **Lo que el formulario rechaza.** Un día que aún no ha llegado, un día fuera de las fechas del proyecto y más de 24 horas en una entrada. Lo dice en el campo, antes de enviar nada.
 - **Hasta que se acepta.** En **Mi tiempo** dice **A la espera de una decisión**; **Retirar** se lo devuelve. Un tiempo rechazado, o que nadie responde en siete días, también vuelve a usted: dice **Aún no cuenta: corríjalo o quítelo**, con el motivo si se dio alguno. Toque **Corregir y volver a enviar** o **Quitar**: hasta entonces no cuenta.
@@ -10407,7 +10409,7 @@ El programa de su gestor conoce sus diarios por sus propios códigos, y usted qu
 
 Entrega a su gestor las facturas y los pagos del año.
 
-Lo que usted vende en caja todavía no está en estos archivos. Antes de que elija un archivo, la aplicación dice cuántas ventas faltan y su total, y la carpeta para su asesor también lo dice; el informe del día tiene las cifras para los libros.
+Los archivos hechos a partir de los libros contienen los días cerrados de la caja. La lista para su asesor (CSV) tiene una línea por cada día cerrado y tipo de IVA y una por cada corrección; una factura pagada en caja figura una sola vez, como factura. Los demás archivos hechos a partir de las facturas no contienen ninguna venta en caja: antes de que elija un archivo, la aplicación dice cuántas faltan y su total. Un día que no ha cerrado todavía no está en los libros ni en la lista, y la carpeta para su asesor lo dice. Si usted solo vende en caja, también obtiene sus archivos: son del año más reciente con una factura o una venta en caja.
 
 ![](assets/help/images/user-invoicing-accounting-export.es.b8fa17aa9.jpg)
 

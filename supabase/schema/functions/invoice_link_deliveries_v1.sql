@@ -16,7 +16,9 @@ begin
               when exists (select 1 from public.einvoice_inbox e
                             where e.workspace_id = d.target_workspace_id and e.source_invoice_id = d.invoice_id
                               and e.status = 'received' and e.opened_at is null
-                              and public.einvoice_entry_told_since(e) <= d.delivered_at) then 'unopened'
+                              and public.einvoice_entry_told_since(e) <= case when public.workspace_was_dated(d.workspace_id) or public.workspace_was_dated(d.target_workspace_id)
+                                then d.created_datetime -- real time: only the evidence puts what two businesses did in one order
+                                else d.delivered_at end) then 'unopened'
               else 'handed_over' end, d.refused_on, d.refused_reason
     from public.invoice_link_deliveries d join public.invoices i on i.id = d.invoice_id
     left join public.workspaces w on w.id = d.target_workspace_id

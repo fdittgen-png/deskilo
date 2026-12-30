@@ -24,6 +24,7 @@ import '../providers/book_profile_providers.dart';
 import '../providers/fr_report_providers.dart';
 import '../providers/money_workspace_seam.dart';
 import '../providers/till_sales_left_out_providers.dart';
+import 'export_without_invoices.dart';
 import 'widgets/accounting_export_sheet.dart' show accountingFormatName;
 import 'widgets/till_in_return_section.dart';
 import 'widgets/till_sales_left_out_section.dart';
@@ -40,6 +41,7 @@ class ExportTillSales extends ConsumerWidget {
     required this.year,
     required this.invoices,
     required this.formats,
+    this.lastTillSale,
     super.key,
   });
 
@@ -52,27 +54,29 @@ class ExportTillSales extends ConsumerWidget {
   /// The documents exported: the book's year is the one that holds the latest of them.
   final List<Invoice> invoices;
 
+  /// The last day the till sold on, where that is known.
+  final DateTime? lastTillSale;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final sites = ref.watch(sitesProvider).settled ?? const []; // empty-ok: only names the issuer of the second line
     final book = featureOn(ref.watch(enabledFeatureKeysProvider), accountingBookKey, byDefault: false);
     final profiles = book ? ref.watch(bookProfilesProvider).settled : null;
     final local = localBookOf(profiles ?? const [], year); // empty-ok: a book not read yet adds its line when it is
-    final latest = invoices.map((i) => i.issuedAt).reduce((a, b) => a.isAfter(b) ? a : b);
-    final own = local == null ? null : bookYearOf(local, DateTime(latest.year, latest.month, latest.day));
+    final own = local == null ? null : bookYearOf(local, exportLastDay(invoices, lastTillSale) ?? DateTime(year, 12, 31));
     final whole = (workspaceId: workspaceId, from: DateTime(year), to: DateTime(year, 12, 31), issuerSiteId: null);
     final fromDocuments = [
       for (final f in formats)
-        // the French sales report has a line of its own, for its month
-        if (f.sources.posting == ExportPosting.none && f.kind != ExportKind.frEReporting) accountingFormatName(context.l10n, f),
+        if (holdsNoTillSale(f, hasLocalBook: local != null)) accountingFormatName(context.l10n, f),
     ];
     final apart = own != null && (own.from != whole.from || own.to != whole.to || sites.length > 1);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        TillSalesLeftOutSection(period: whole, heading: '$year', books: local != null, documents: local == null),
-        if (local != null && fromDocuments.isNotEmpty)
+        // without a book the accountant's list still holds the closed days, and says itself what it leaves out
+        if (local != null) TillSalesLeftOutSection(period: whole, heading: '$year', books: true),
+        if (fromDocuments.isNotEmpty)
           TillSalesLeftOutSection(period: whole, heading: '$year · ${fromDocuments.join(', ')}', documents: true),
         if (apart)
           TillSalesLeftOutSection(
@@ -93,10 +97,19 @@ class ExportTillSales extends ConsumerWidget {
 /// sales at the till which that month leaves out.
 class SalesReportMonth extends ConsumerStatefulWidget {
   /// Chooses for the business [workspaceId], whose documents are [invoices].
-  const SalesReportMonth({required this.workspaceId, required this.invoices, required this.onMonth, super.key});
+  const SalesReportMonth({
+    required this.workspaceId,
+    required this.invoices,
+    required this.onMonth,
+    this.lastTillSale,
+    super.key,
+  });
 
   final String workspaceId;
   final List<Invoice> invoices;
+
+  /// The last day the till sold on, for a business without an invoice.
+  final DateTime? lastTillSale;
 
   /// Told the first day of the month the person chose.
   final ValueChanged<DateTime> onMonth;
@@ -133,7 +146,7 @@ class _SalesReportMonthState extends ConsumerState<SalesReportMonth> {
     final months = answer.months;
     if (months == null) return Text(l10n.accountingSourceRefused, key: const ValueKey('sales-report-months-refused'));
     final chosen = months.contains(_month) ? _month : months.firstOrNull;
-    final month = salesReportMonth(chosen, widget.invoices);
+    final month = salesReportMonth(chosen, widget.invoices, lastTillSale: widget.lastTillSale);
     final names = appFormatOf(context).dates(DateShape.monthYear);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -163,9 +176,10 @@ class _SalesReportMonthState extends ConsumerState<SalesReportMonth> {
 }
 
 /// The days of the month [chosen] for the French sales report; where the business has nothing to report yet, the month of
-/// the latest of [invoices].
-({DateTime from, DateTime to}) salesReportMonth(DateTime? chosen, List<Invoice> invoices) {
-  final day = chosen ?? WorkspaceTime.dateOf(invoices.map((i) => i.issuedAt).reduce((a, b) => a.isAfter(b) ? a : b));
+/// the latest of [invoices], or of the till's [lastTillSale] without one. An export has one of the three.
+({DateTime from, DateTime to}) salesReportMonth(DateTime? chosen, List<Invoice> invoices, {DateTime? lastTillSale}) {
+  final issued = latestOf(invoices.map((i) => i.issuedAt));
+  final day = chosen ?? (issued == null ? lastTillSale! : WorkspaceTime.dateOf(issued));
   return (from: DateTime(day.year, day.month), to: DateTime(day.year, day.month + 1, 0));
 }
 
@@ -191,11 +205,16 @@ Future<String?> tillSalesNote(
       to: DateTime(year, 12, 31),
       issuerSiteId: null,
     ));
-    if (left.isEmpty) return null;
-    final said = tillSalesLeftOutSentences(l10n, left, (c) => documentMoneyFormat(c, locale: formatLocale));
-    return '$year\n${said.join('\n')}\n';
+    return tillSalesNoteOf(left, l10n, year: year, formatLocale: formatLocale);
   } on Object catch (e, st) {
     TraceLogger.instance.warn('money', 'the sales at the till were not counted', error: e, stackTrace: st);
     return '$year\n${l10n.tillSalesLeftOutUnread}\n';
   }
+}
+
+/// The same for sales already counted: [left] is what the list beside the note leaves out.
+String? tillSalesNoteOf(List<TillSalesLeftOut> left, AppLocalizations l10n, {required int year, required String formatLocale}) {
+  if (left.isEmpty) return null;
+  final said = tillSalesLeftOutSentences(l10n, left, (c) => documentMoneyFormat(c, locale: formatLocale));
+  return '$year\n${said.join('\n')}\n';
 }

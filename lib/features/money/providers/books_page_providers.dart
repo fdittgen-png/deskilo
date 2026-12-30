@@ -12,6 +12,7 @@ import 'book_period_providers.dart';
 import 'book_profile_providers.dart';
 import 'money_providers.dart';
 import 'money_workspace_seam.dart' show WorkspaceFeature, enabledFeaturesProvider;
+import 'till_sales_left_out_providers.dart';
 
 /// The days the business's documents carry and the day its accounts apply
 /// from, worked out for the business and its day. A failed read of the closed periods fails this too: a start is
@@ -40,18 +41,20 @@ final bookStartProvider = FutureProvider.autoDispose
   );
 }), name: 'bookStartProvider');
 
-/// The journal of the year of the latest document, or why there is none;
-/// null while the business has no document. Only a business with a document is
-/// asked for its books, so it is held until the documents are there.
+/// The journal of the year of the latest document or sale at the till, or why there is none;
+/// null while the business has neither. Only a business with one is
+/// asked for its books, so it is held until both are there.
 final bookYearCheckProvider = FutureProvider.autoDispose.family<GenericJournal?, String>((ref, workspaceId) => readToEnd(ref, () async {
   final profilesRead = ref.watch(bookProfilesProvider.future);
   final chart = ref.watch(bookChartProvider.future); // a changed account asks again
+  final tillRead = ref.watch(tillReachProvider((workspaceId: workspaceId, window: null)).future);
   final invoices = await ref.watch(invoicesProvider.future);
   final profiles = await profilesRead;
   await chart;
-  if (invoices.isEmpty) return null;
-  final year = invoices.map((i) => i.issuedAt.year).reduce((a, b) => a > b ? a : b);
+  final lastTillSale = (await tillRead).lastSale;
+  final year = exportYearOf(invoices, lastTillSale);
+  if (year == null) return null;
   return ref
       .watch(accountingExportSourceProvider)
-      .check(workspaceId: workspaceId, year: year, invoices: invoices, profiles: profiles);
+      .check(workspaceId: workspaceId, year: year, invoices: invoices, profiles: profiles, lastTillSale: lastTillSale);
 }), name: 'bookYearCheckProvider');

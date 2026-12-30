@@ -8171,6 +8171,7 @@ Vuole sapere dove si trova ogni impostazione e chi può modificarla.
 
 - Chi ha il diritto di gestire i membri sospende un'iscrizione, la riattiva e cambia l'abbonamento. Se la Sua azienda fa confermare una modifica di questo tipo, essa attende finché qualcuno non ha deciso. Ciò che accade quando i giorni finiscono e la comproprietà spettano al proprietario. Gli amministratori impostano i limiti di prenotazione.
 - L'iscrizione di un proprietario non viene sospesa: prima cede l'azienda. L'account di un proprietario o di un comproprietario non diventa un chiosco.
+- Chi attende di essere ammesso lo è con la decisione di adesione. Vale anche per chi è andato via e viene ripreso: se la Sua azienda fa confermare le adesioni, attende tra le richieste, e chi ha chiesto non decide da solo. Una volta ammesso, ha ciò che ha un nuovo membro. Se la richiesta viene rifiutata, la sua scheda resta com'era.
 - Non può mai modificare i Suoi limiti né la Sua comproprietà.
 - Solo i membri attivi offrono la maggior parte di queste righe.
 
@@ -9458,6 +9459,7 @@ Una dichiarazione che Lei ha presentato prima che contenesse la cassa non cambia
 
 - **In una dichiarazione possono mancare fatture.** La dichiarazione le nomina una per una, e prima della presentazione l'app Le chiede conferma: veda [Fatture che mancano nella dichiarazione IVA](help:user.money.vat.left-out).
 - Esiste solo con il regime di soggetto IVA. La nota in alto indica quando l'IVA del periodo diventa esigibile.
+- **Il report IVA contiene la cassa come la dichiarazione**: una riga per ogni giorno chiuso di una cassa, per ogni giorno che nessuno ha chiuso e per ogni correzione, con la sua aliquota e il numero che ha nei Suoi libri. I giorni non chiusi, e ciò che non è né nell’elenco né nella dichiarazione, sono indicati con il loro importo.
 - Il server calcola gli importi dalle fatture, dagli incassi registrati uno per uno e dall'esigibilità di ogni fattura. Ogni aliquota è suddivisa per categoria: aliquota ordinaria, inversione contabile, esente e aliquota zero restano separate. Le fatture di raggruppamento sono escluse; il loro pagamento conta per le fatture che raggruppano.
 - **Le vendite senza IVA** sono separate per tipo nelle dichiarazioni di Germania, Francia, Svizzera e Spagna: beni venduti all'estero, servizi per clienti all'estero, lavori su immobili all'estero, vendite per cui il cliente deve l'IVA e vendite esenti. Le dichiarazioni del Regno Unito e dell'Italia contano i lavori su immobili all'estero nel totale delle vendite. Una dichiarazione già presentata mantiene i suoi righi. Se una dichiarazione è preparata ma non presentata, la prepari di nuovo.
 - Negli altri Paesi, **i lavori su immobili all'estero** stanno su una riga a parte, con il loro importo IVA esclusa. Sono tassati dove si trova l'immobile e non sono in nessun rigo della dichiarazione. Indichi l'importo dove il Suo ufficio fiscale lo richiede; in caso di dubbio, chieda al Suo commercialista.
@@ -10009,7 +10011,7 @@ Senza cronometro, tocchi **Registra tempo** accanto a **Il mio tempo** e compili
 - **Solo su questo dispositivo.** Il cronometro resta sul dispositivo su cui l'ha avviato e continua anche con l'app chiusa. **Avvia** e **Interrompi** non richiedono la connessione; **Salva** sì.
 - **Scarti** rimuove per sempre un tempo che non ha salvato.
 - **Prima di salvare.** Nessun altro vede quel tempo, e non conta.
-- **Chi può registrare.** **Tempo** è nel menu finché **Tempo dei membri** è attivo in [Funzionalità](app:/features), per chi ha il diritto **Registrare il proprio tempo sui progetti**. Il modulo offre i progetti aperti il cui team La nomina. Se dice che manca la Sua tariffa, chieda a chi segue il progetto.
+- **Chi può registrare.** **Tempo** è nel menu finché **Tempo dei membri** è attivo in [Funzionalità](app:/features), per chi ha il diritto **Registrare il proprio tempo sui progetti**. Il modulo offre i progetti aperti il cui team La nomina. Se dice che manca la Sua tariffa, chieda a chi segue il progetto. Se emette Lei le fatture, non deve chiedere a nessuno: se nessun progetto aperto La nomina, **Aggiungimi** nella pagina La inserisce in uno con la Sua tariffa, oppure **Nuovo progetto** crea il primo. Se manca solo la tariffa, il modulo offre **Imposta tariffa**, e ciò che ha scritto o cronometrato resta.
 - **Una sala per il Suo lavoro.** **Prenota uno spazio** nella pagina **Tempo** apre la [pagina di prenotazione](help:user.reserve.book); la Sua prenotazione figura poi in **I miei incarichi**. **Collega questa prenotazione a un progetto** fa lo stesso per una prenotazione precedente. Il tempo che ne registra prende il giorno e gli orari dalla prenotazione.
 - **Che cosa rifiuta il modulo.** Un giorno che deve ancora venire, un giorno fuori dalle date del progetto e più di 24 ore in una voce. Lo dice al campo, prima di inviare qualcosa.
 - **Finché non è accettato.** In **Il mio tempo** dice **In attesa di una decisione**; **Ritira** lo restituisce a Lei. Anche un tempo rifiutato, o a cui nessuno risponde per sette giorni, torna a Lei: dice **Non conta ancora: lo corregga o lo rimuova**, con il motivo se è stato dato. Tocchi **Correggi e invia di nuovo** o **Rimuovere**: fino ad allora non conta.
@@ -10407,7 +10409,7 @@ Il software del suo commercialista conosce i suoi registri con codici propri, e 
 
 Consegna al Suo commercialista le fatture e i pagamenti dell'anno.
 
-Ciò che Lei vende alla cassa non è ancora in questi file. Prima che Lei scelga un file, l’app dice quante vendite mancano e il loro totale, e lo dice anche la cartella per il Suo commercialista; il rapporto di giornata ha le cifre per i libri.
+I file creati dai libri contengono le giornate chiuse della cassa. L’elenco per il Suo commercialista (CSV) ha una riga per ogni giornata chiusa e aliquota IVA e una per ogni correzione; una fattura pagata alla cassa vi compare una sola volta, come fattura. Gli altri file creati dalle fatture non contengono nessuna vendita alla cassa: prima che Lei scelga un file, l’app dice quante ne mancano e il loro totale. Una giornata che Lei non ha chiuso non è ancora nei libri né nell’elenco, e la cartella per il Suo commercialista lo dice. Se Lei vende solo alla cassa, ottiene comunque i Suoi file: riguardano l’anno più recente con una fattura o una vendita alla cassa.
 
 ![](assets/help/images/user-invoicing-accounting-export.it.b8fa17aa9.jpg)
 

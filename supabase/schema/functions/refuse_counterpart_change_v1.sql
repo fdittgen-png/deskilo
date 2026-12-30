@@ -23,7 +23,7 @@ begin
   end if;
   if c.state <> 'pending' then raise exception 'the change was answered' using errcode = 'DKQ20', detail = 'answered'; end if;
   perform public.interworkspace_open(p_workspace_id, v_got.found_order);
-  update public.interworkspace_changes x set state = 'refused', answer_reason = v_reason, answered_by = v_got.me, answered_at = now(),
+  update public.interworkspace_changes x set state = 'refused', answer_reason = v_reason, answered_by = v_got.me, answered_at = public.business_now(p_workspace_id),
     answered_request_id = p_request_id where x.id = c.id;
   perform public.interworkspace_settle(c.order_id);
   return public.interworkspace_told(p_workspace_id, c.order_id, c.id);

@@ -36,7 +36,7 @@ class InvoiceMailAddress extends ConsumerWidget {
     final subjectId = joined.keptOf(invoice.memberId);
     final party = read.requireValue.where((p) => p.subjectId == subjectId).firstOrNull;
     final member = switch (ref.watch(workspaceMembersProvider)) {
-      AsyncData(:final value) => value.where((m) => m.id == subjectId).firstOrNull,
+      AsyncData(:final value) => value.withCustomers.where((m) => m.id == subjectId).firstOrNull,
       _ => null,
     };
     if (party == null && member == null) return const SizedBox.shrink();

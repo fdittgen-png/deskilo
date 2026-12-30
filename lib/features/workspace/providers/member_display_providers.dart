@@ -27,12 +27,12 @@ import 'workspace_providers.dart';
 
 part 'member_display_providers.g.dart';
 
-/// The ids of the members without an account, as far as the members are read:
-/// nobody can write to them, and they cannot confirm anything.
+/// The ids of the members and of the customers without an account, as far as they
+/// are read: nobody can write to them, and they cannot confirm anything.
 final membersWithoutAccountProvider = Provider.autoDispose<Set<String>>(
   (ref) => switch (ref.watch(workspaceMembersProvider)) {
     AsyncData(:final value) => {
-      for (final m in value)
+      for (final m in value.withCustomers)
         if (m.isManaged) m.id,
     },
     _ => const {},

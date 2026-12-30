@@ -145,6 +145,9 @@ enum KnownRefusal {
   /// never by changing their old row (for instance to paused).
   memberReturnsAsNew,
 
+  /// DKM02: whoever waits to be let in is let in by the join decision, not by a change of their status.
+  memberWaitsForJoinDecision,
+
   /// #4498 (0986) -- DKW01: a choice an answer holds is retired, never removed or renamed.
   choiceInUse,
 
@@ -258,6 +261,7 @@ const Map<String, KnownRefusal> _codedRefusals = {
   DkCode.dkl24: KnownRefusal.counterSecondPerson,
   // #4008 — a member who left (0782).
   DkCode.dkm01: KnownRefusal.memberReturnsAsNew,
+  DkCode.dkm02: KnownRefusal.memberWaitsForJoinDecision,
   // #4498 — a choice that has been made (0986).
   DkCode.dkw01: KnownRefusal.choiceInUse,
   // #4456 — a request id answers only the person who sent it.
@@ -413,6 +417,7 @@ String? _counterRefusalText(AppLocalizations l10n, KnownRefusal refusal) => swit
       KnownRefusal.counterDayOpen => l10n.refusalCounterDayOpen,
       KnownRefusal.counterOfflineConflict => l10n.refusalCounterOfflineConflict,
       KnownRefusal.memberReturnsAsNew => l10n.refusalMemberReturnsAsNew,
+      KnownRefusal.memberWaitsForJoinDecision => l10n.refusalMemberWaitsForJoinDecision,
       KnownRefusal.choiceInUse => l10n.refusalChoiceInUse,
       KnownRefusal.calendarRange => l10n.refusalCalendarRange,
       KnownRefusal.requestOfAnother => l10n.refusalRequestOfAnother,

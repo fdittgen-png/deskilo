@@ -47,13 +47,16 @@ const _timeouts = {
   coreShard: '40',
 };
 
-/// The cap of the six longest shards when every file runs alone (the nightly, or a dispatch with bundle=off): on a
+/// The cap of every shard when every file runs alone (the nightly, or a dispatch with bundle=off): on a
 /// slow day (25 December 2026) the caps above cut three of them off before their last files, and the other two came
 /// close. On 28 December 2026 the night cut off money2 at 60 and workspace at 40, and rest took 57: those two have 90
-/// and workspace has 60. Every other run keeps [_timeouts].
+/// and workspace has 60. On 30 December 2026 the night cut off reservations at 30, with the stock tests new in it, and
+/// UX took 24: they have 90 and 60. Every other run keeps [_timeouts].
 const _aloneTimeouts = {
   gateShard: '60',
+  gate2Shard: '60',
   moneyShard: '90',
+  reservationsShard: '90',
   money2Shard: '90',
   workspaceShard: '90',
   restShard: '90',

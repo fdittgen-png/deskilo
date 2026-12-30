@@ -22312,6 +22312,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Reconstitué à partir des factures et des paiements — DesKilo ne tient pas de comptabilité en partie double, ce ne sont donc pas vos livres complets. Votre comptable le complète.';
 
   @override
+  String exportNoInvoiceInYear(String year) {
+    return 'Il n’y a aucune facture en $year. Ce fichier est établi à partir des factures et ne contiendrait aucune vente à la caisse.';
+  }
+
+  @override
   String get exportSheetNameAbout => 'À propos de cet export';
 
   @override
@@ -22543,6 +22548,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get exportSheetNameWorkspaceRoleMembers => 'Titulaires des rôles';
+
+  @override
+  String get exportTillUnread =>
+      'Les ventes à la caisse n’ont pas pu être lues. On ne sait donc pas s’il y a quelque chose à exporter. Réessayez.';
+
+  @override
+  String exportTillYearUnread(String year) {
+    return 'Les ventes à la caisse n’ont pas pu être lues. Voici les fichiers de $year, l’année de la dernière facture. Une année plus récente où seule la caisse a vendu manquerait ici.';
+  }
 
   @override
   String get exportUncertifiedSoftware =>
@@ -27942,6 +27956,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String get handoffSave => 'Enregistrer le fichier et le rapport';
 
   @override
+  String handoffTillLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes pour la caisse',
+      one: '$count ligne pour la caisse',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get handoffTitle => 'Avant d’enregistrer';
 
   @override
@@ -28082,6 +28107,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get handoverTermPlaceMissing =>
       'Saisissez le lieu de la condition de livraison, par exemple Lyon, sur une ligne de 80 caractères au plus.';
+
+  @override
+  String heldClassesChosenDate(String teacher) {
+    return 'Aucune heure de $teacher : ce client est une entreprise de test avec une date choisie. Une entreprise réelle n’en reçoit rien.';
+  }
 
   @override
   String heldClassesNoEngagement(String teacher) {
@@ -40728,6 +40758,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get memberTermsTitle => 'Changements programmés';
 
   @override
+  String get memberTimeAddMe => 'M’ajouter';
+
+  @override
+  String get memberTimeAddMeHow =>
+      'Ajoutez-vous à l’un de vos projets ouverts et indiquez à quel tarif votre heure est facturée. Vous pourrez alors saisir votre temps ici.';
+
+  @override
   String get memberTimeAllClosed =>
       'Tous vos projets sont clos. Ils n’acceptent plus de temps.';
 
@@ -40760,8 +40797,19 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous ne pouvez pas encore saisir de temps sur ce projet. La personne qui suit le projet doit d’abord indiquer votre tarif.';
 
   @override
+  String get memberTimeNoRateOwn =>
+      'Votre temps n’a pas encore de tarif sur ce projet. Indiquez à quel tarif votre heure est facturée, puis enregistrez de nouveau.';
+
+  @override
   String get memberTimeNoneHow =>
       'Saisissez le temps passé sur un projet. Vous verrez ensuite ici s’il a été accepté.';
+
+  @override
+  String get memberTimeNoneOpen => 'Aucun projet n’est ouvert';
+
+  @override
+  String get memberTimeNoneOpenHow =>
+      'Créez un projet. Ajoutez-vous ensuite à ce projet et saisissez votre temps ici.';
 
   @override
   String get memberTimeNotSaved => 'Rien n’a été modifié. Veuillez réessayer.';
@@ -45796,6 +45844,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String partyLinkEndAsk(String name) {
     return 'Mettre fin au lien de $name avec son entreprise ?';
+  }
+
+  @override
+  String partyLinkHoursChosenDate(String business) {
+    return '$business ne lit aucune heure : votre entreprise est une entreprise de test avec une date choisie, et une entreprise réelle n’en reçoit rien.';
   }
 
   @override
@@ -55717,6 +55770,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalMemberReturnsAsNew =>
       'Un membre parti revient comme nouveau membre : rendez-le actif pour l’accueillir de nouveau.';
+
+  @override
+  String get refusalMemberWaitsForJoinDecision =>
+      'Cette personne attend d’être admise. C’est sa demande d’adhésion, parmi les demandes, qui l’admet ou la refuse.';
 
   @override
   String get refusalMoneyLocaleLocked =>
@@ -84395,6 +84452,28 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get vatReportPositions => 'Positions';
+
+  @override
+  String vatReportTill(String name) {
+    return 'Caisse $name';
+  }
+
+  @override
+  String get vatReportTillUnread =>
+      'La liste n’a pas été établie : les ventes à la caisse n’ont pas pu être lues et, sans elles, la liste ne correspondrait pas à la déclaration. Réessayez.';
+
+  @override
+  String vatReportTillUnsplit(int count, String numbers, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count tickets de caisse n’indiquent aucun taux de TVA et ne figurent ni dans cette liste ni dans la déclaration : $numbers, $amount au total.',
+      one:
+          '$count ticket de caisse n’indique aucun taux de TVA et ne figure ni dans cette liste ni dans la déclaration : $numbers, $amount.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get vatReportTotals => 'Totaux de la période';

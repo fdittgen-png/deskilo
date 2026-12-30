@@ -13,8 +13,9 @@ import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart' show vatAb
 
 import '../../../core/text/csv.dart';
 import 'supply_nature.dart';
+import 'till_vat_days.dart';
 
-/// One invoice × one rate.
+/// One invoice × one rate, or one day of a till × one rate.
 class VatReportPosition {
   const VatReportPosition({
     required this.invoiceId,
@@ -71,8 +72,11 @@ class VatReport {
     required this.periodEnd,
     required this.positions,
     required this.rateTotals,
+    this.till = const TillVatDays(),
   });
 
+  /// The till of the period, for what the list has to say under its positions.
+  final TillVatDays till;
   final DateTime periodStart;
   final DateTime periodEnd;
   final List<VatReportPosition> positions;
@@ -165,6 +169,11 @@ VatReport buildVatReport(
       reversesNumber: invoice.replacesNumber,
     ));
   }
+  return _reportOf(start, end, positions);
+}
+
+/// The report of [positions], by date and number, with their totals per rate.
+VatReport _reportOf(DateTime start, DateTime end, List<VatReportPosition> positions, {TillVatDays till = const TillVatDays()}) {
   positions.sort((a, b) {
     final byDate = a.issuedAt.compareTo(b.issuedAt);
     return byDate != 0 ? byDate : a.number.compareTo(b.number);
@@ -189,13 +198,40 @@ VatReport buildVatReport(
     periodEnd: end,
     positions: positions,
     rateTotals: rateTotals,
+    till: till,
   );
+}
+
+/// The till beside the documents of a report.
+extension VatReportTill on VatReport {
+  /// This report with the sales of [till] in it, from the rows the return adds up: one position for each day of a till, or
+  /// each correction, and rate. Their customer is what [tillName] makes of the till's name, and [zeroCategory] the
+  /// business's category for a zero rate that names none.
+  VatReport withTill(TillVatDays till, {required String zeroCategory, required String Function(String till) tillName}) =>
+      _reportOf(periodStart, periodEnd, [
+        ...positions,
+        for (final day in till.inReturn)
+          for (final rate in day.rates)
+            VatReportPosition(
+              invoiceId: day.key,
+              number: day.number,
+              issuedAt: day.day,
+              customer: tillName(day.till),
+              percent: rate.percent,
+              category: rate.category.isNotEmpty ? rate.category : (rate.percent == 0 ? zeroCategory : 'S'),
+              netCents: rate.netCents,
+              vatCents: rate.grossCents - rate.netCents,
+              grossCents: rate.grossCents,
+              reversesNumber: day.reverses,
+            ),
+      ], till: till);
 }
 
 /// The accountant's CSV: one row per position, semicolon-separated
 /// (what French and German spreadsheets open without an import
-/// dialog), amounts in minor units as decimals with a comma.
-String vatReportCsv(VatReport report, {required String currency}) {
+/// dialog), amounts in minor units as decimals with a comma. [notes] stand
+/// under the rows, one cell each behind a `#`, as in the accountant's list.
+String vatReportCsv(VatReport report, {required String currency, List<String> notes = const []}) {
   // #1077 — the declared currency's grain, not the euro's. A comma is
   // still the separator: that is what French and German spreadsheets
   // read without an import dialog, whatever the currency.
@@ -216,6 +252,7 @@ String vatReportCsv(VatReport report, {required String currency}) {
         currency,
         csvCell(p.reversesNumber, quoteEmpty: true),
       ].join(';'),
+    for (final note in notes) csvCell('# $note', quoteEmpty: true),
   ];
   return '${rows.join('\n')}\n';
 }

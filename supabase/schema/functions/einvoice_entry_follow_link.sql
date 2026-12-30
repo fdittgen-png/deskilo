@@ -14,7 +14,7 @@ begin
   if v_state = 'approved' and public.has_permission(new.workspace_id, 'approveExpenses')
      and not exists (select 1 from public.purchase_sources s where s.workspace_id = new.workspace_id and s.source_kind = 'inbox'
                         and s.source_id = new.source_id and s.purchase_id <> new.purchase_id) then
-    update public.einvoice_inbox i set status = 'matched', decided_at = now(),
+    update public.einvoice_inbox i set status = 'matched', decided_at = public.business_now(new.workspace_id),
            decided_by = (select m.id from public.members m where m.workspace_id = new.workspace_id and m.user_id = auth.uid() and m.status = 'active')
      where i.id = new.source_id and i.workspace_id = new.workspace_id and i.source_invoice_id is not null and i.status = 'received';
   end if;
