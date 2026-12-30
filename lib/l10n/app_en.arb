@@ -4090,6 +4090,15 @@
   "@availabilityTitle": {
     "description": "App-bar title of the owner availability editor and its settings tile"
   },
+  "availabilityWholeDayRule": "From {day} on, a day is counted by the time booked on it: a whole day uses two half-days.",
+  "@availabilityWholeDayRule": {
+    "description": "Shown under the working hours of a business. day is the first day of the rule, written as a date.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
   "availabilityWorkEnd": "Day ends",
   "@availabilityWorkEnd": {
     "description": "Shown as a title in availability sections (workspace), and 1 other place."
