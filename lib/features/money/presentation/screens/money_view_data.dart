@@ -97,7 +97,6 @@ class MoneyViewData {
 
   /// Repeats the reads the bill is built from.
   static void retry(WidgetRef ref) => ref
-    ..invalidate(monthSettlementProvider)
     ..invalidate(invoicesProvider)
     ..invalidate(invoiceMatchesProvider)
     ..invalidate(myLedgerProvider)

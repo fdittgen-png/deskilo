@@ -18,7 +18,6 @@ import '../../domain/expense_schedule.dart';
 import '../../domain/money_face.dart';
 import '../../providers/expense_schedule_providers.dart';
 import '../../providers/money_face_controller.dart';
-import '../../providers/month_settlement_provider.dart';
 import '../widgets/account_card.dart';
 import '../widgets/bill_view.dart';
 import '../widgets/documents_face.dart';
@@ -73,7 +72,6 @@ class MoneyFaceContent {
         // #4851 — the invoice decides the month, and the cards the phone
         // shows beside the bill are shown at the desk too.
         settlement: data.settlement,
-        onRetryMonth: () => ref.invalidate(monthSettlementProvider),
         // #5222 -- the account across months beside the month's balance, and the way to its open invoices
         account: data.account,
         showAccount: true,
@@ -194,7 +192,6 @@ class MoneyFaceContent {
             data.onlinePaymentsOn,
         onPayOnline: ops.payOnline,
         settlement: data.settlement,
-        onRetryMonth: () => ref.invalidate(monthSettlementProvider),
         face: face,
       );
 

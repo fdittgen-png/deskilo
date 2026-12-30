@@ -104,7 +104,6 @@ class StatementDesk extends StatefulWidget {
     required this.statement,
     required this.currencyCode,
     this.settlement,
-    this.onRetryMonth,
     this.cards = const [],
     this.account,
     this.showAccount = false,
@@ -117,9 +116,6 @@ class StatementDesk extends StatefulWidget {
   /// The invoice covering the month, when one does (#510): it decides the
   /// balance and is shown as the phone shows it.
   final PeriodSettlement? settlement;
-
-  /// Reads the month again after what no invoice holds could not be read.
-  final VoidCallback? onRetryMonth;
 
   /// The month's other cards, as the phone shows them above or below the
   /// bill: the online attempts and the account across months.
@@ -221,7 +217,7 @@ class _StatementDeskState extends State<StatementDesk> {
           ],
         ),
         if (monthPartsOf(settlement).isNotEmpty)
-          MonthPartsNote(settlement: settlement, money: money.formatMinor, onRetry: widget.onRetryMonth),
+          MonthPartsNote(settlement: settlement, money: money.formatMinor),
         if (!s.hasPlan) const BillNoPlanCard(),
         if (settlement != null)
           BillInvoiceCard(settlement: settlement, money: money.formatMinor),

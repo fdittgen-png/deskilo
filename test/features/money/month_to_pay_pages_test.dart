@@ -229,6 +229,19 @@ void main() {
       });
     }
 
+    testWidgets('the bill is not printed, and is once the month is read', (tester) async {
+      final unread = _UnreadBooks();
+      await pumpFaces(tester, money: _books(used: 200, into: unread)..invoices.add(_subscription));
+      final sheet = find.byWidgetPredicate((w) => '${w.key}'.contains('bill-export'));
+      await tester.tap(find.byKey(const ValueKey('money-bill-pdf-export')));
+      await tester.pumpAndSettle();
+      expect(sheet, findsNothing);
+      unread.lines.failing = false;
+      await tester.tap(find.byKey(const ValueKey('print-read-retry')));
+      await tester.pumpAndSettle();
+      expect(sheet, findsWidgets);
+    });
+
     test('nothing is stated on paper', () {
       final settlement = settlementOfPeriod(kTestPeriod, 'member-1', [_subscription], const {}, monthLines: null);
       expect(monthBalanceCents(-12200, settlement), isNull);

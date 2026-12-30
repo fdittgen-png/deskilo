@@ -3,10 +3,11 @@
 // What a month's balance is made of, where a page or a printed bill has to name it.
 import 'dart:math' as math;
 
+import '../../../core/failure/app_failure.dart' show TypedRefusal;
 import 'invoice_balance.dart';
 
 /// What of the month [period] no invoice holds could not be read, so nothing that states its balance is printed.
-class MonthPartUnread implements Exception {
+class MonthPartUnread implements TypedRefusal {
   /// Names the month alone: the text may reach a log.
   const MonthPartUnread(this.period);
 

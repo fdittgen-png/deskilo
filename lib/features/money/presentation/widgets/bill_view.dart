@@ -42,7 +42,6 @@ class BillView extends StatelessWidget {
     this.face,
     this.onPayOnline,
     this.settlement,
-    this.onRetryMonth,
     // #870 — an association collects a participation.
     this.association = false,
   });
@@ -81,9 +80,6 @@ class BillView extends StatelessWidget {
   /// outstanding forever.
   final PeriodSettlement? settlement;
 
-  /// Reads the month again after what no invoice holds could not be read.
-  final VoidCallback? onRetryMonth;
-
   final bool association;
 
   /// #720 — render only the cards of one face; null keeps the whole bill
@@ -108,7 +104,7 @@ class BillView extends StatelessWidget {
     // whole bill (face null) is both, for the classic column and the PDF.
     final showStatement = face == null || face == MoneyFace.statement;
     final showPayments = face == null || face == MoneyFace.payments;
-    final balance = _BalanceFooter(statement: statement, settlement: settlement, onRetry: onRetryMonth,
+    final balance = _BalanceFooter(statement: statement, settlement: settlement,
         money: currency.formatMinor, prominent: face != null);
     final cards = <Widget>[
       // #3913 — the ledger rows this version could not read, counted.
@@ -359,15 +355,12 @@ class _BalanceFooter extends StatelessWidget {
   const _BalanceFooter({
     required this.statement,
     required this.settlement,
-    required this.money, this.onRetry, this.prominent = false,
+    required this.money, this.prominent = false,
   });
   final Statement statement;
   /// When set, the month's documents and what none of them holds decide
   /// the amount — not the month's ledger arithmetic (#510).
   final PeriodSettlement? settlement;
-
-  /// Reads the month again, offered where its amount is not known.
-  final VoidCallback? onRetry;
   final String Function(int cents) money;
   final bool prominent;
   @override
@@ -423,7 +416,7 @@ class _BalanceFooter extends StatelessWidget {
           ],
           if (monthPartsOf(settlement).isNotEmpty) ...[
             const SizedBox(height: AppSpacing.sm),
-            MonthPartsNote(settlement: settlement, money: money, onRetry: onRetry),
+            MonthPartsNote(settlement: settlement, money: money),
           ],
         ]),
       ),
