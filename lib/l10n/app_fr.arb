@@ -36702,7 +36702,7 @@
   "stockVariantsPasteWide": "Seules les deux premières colonnes ont été reprises, comme prix et code-barres.",
   "stockVariantsPasted": "{count, plural, one{{count} ligne a été collée.} other{{count} lignes ont été collées.}}",
   "stockVariantsTicked": "Cochées : {ticked} sur {all}. Seules les combinaisons cochées sont créées.",
-  "stockVariantsTooMany": "Cela ferait {count} combinaisons. Un article peut en avoir {max} au plus. Choisissez moins de valeurs, ou créez deux articles, par exemple un par tissu.",
+  "stockVariantsTooMany": "Cela ferait {combinations} combinaisons. Un article peut en avoir {max} au plus. Choisissez moins de valeurs, ou créez deux articles, par exemple un par tissu.",
   "stockWhenLabel": "Quand",
   "stockWhereIsAway": "Sorti ou venu de l'extérieur",
   "stockWhereIsCameIn": "{quantity} en entrée",

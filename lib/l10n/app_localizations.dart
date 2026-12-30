@@ -112166,11 +112166,11 @@ abstract class AppLocalizations {
   /// **'Ticked: {ticked} of {all}. Only the ticked combinations are made.'**
   String stockVariantsTicked(String ticked, String all);
 
-  /// Said in the form of an item before anything is sent, when the chosen sizes and colours have more combinations than an item can have; count and max arrive formatted
+  /// Said in the form of an item before anything is sent, when the chosen sizes and colours have more combinations than an item can have; both numbers arrive formatted, and the first is always above the second
   ///
   /// In en, this message translates to:
-  /// **'These would be {count} combinations. An item can have {max} at most. Choose fewer values, or make two items, for example one for each cloth.'**
-  String stockVariantsTooMany(String count, String max);
+  /// **'These would be {combinations} combinations. An item can have {max} at most. Choose fewer values, or make two items, for example one for each cloth.'**
+  String stockVariantsTooMany(String combinations, String max);
 
   /// #4161 when a movement happened
   ///

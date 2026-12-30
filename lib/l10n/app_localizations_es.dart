@@ -74252,8 +74252,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String stockVariantsTooMany(String count, String max) {
-    return 'Serían $count combinaciones. Un artículo puede tener $max como máximo. Elija menos valores o cree dos artículos, por ejemplo uno por tejido.';
+  String stockVariantsTooMany(String combinations, String max) {
+    return 'Serían $combinations combinaciones. Un artículo puede tener $max como máximo. Elija menos valores o cree dos artículos, por ejemplo uno por tejido.';
   }
 
   @override

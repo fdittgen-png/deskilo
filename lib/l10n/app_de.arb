@@ -36702,7 +36702,7 @@
   "stockVariantsPasteWide": "Nur die ersten zwei Spalten wurden übernommen, als Preis und Barcode.",
   "stockVariantsPasted": "{count, plural, one{Eine Zeile wurde eingefügt.} other{{count} Zeilen wurden eingefügt.}}",
   "stockVariantsTicked": "Angehakt: {ticked} von {all}. Nur die angehakten Kombinationen werden angelegt.",
-  "stockVariantsTooMany": "Das wären {count} Kombinationen. Ein Artikel kann höchstens {max} haben. Wählen Sie weniger Werte, oder legen Sie zwei Artikel an, zum Beispiel einen je Stoff.",
+  "stockVariantsTooMany": "Das wären {combinations} Kombinationen. Ein Artikel kann höchstens {max} haben. Wählen Sie weniger Werte, oder legen Sie zwei Artikel an, zum Beispiel einen je Stoff.",
   "stockWhenLabel": "Wann",
   "stockWhereIsAway": "Abgegangen oder von außen gekommen",
   "stockWhereIsCameIn": "{quantity} hereingekommen",

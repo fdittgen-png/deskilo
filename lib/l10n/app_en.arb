@@ -96918,11 +96918,11 @@
       }
     }
   },
-  "stockVariantsTooMany": "These would be {count} combinations. An item can have {max} at most. Choose fewer values, or make two items, for example one for each cloth.",
+  "stockVariantsTooMany": "These would be {combinations} combinations. An item can have {max} at most. Choose fewer values, or make two items, for example one for each cloth.",
   "@stockVariantsTooMany": {
-    "description": "Said in the form of an item before anything is sent, when the chosen sizes and colours have more combinations than an item can have; count and max arrive formatted",
+    "description": "Said in the form of an item before anything is sent, when the chosen sizes and colours have more combinations than an item can have; both numbers arrive formatted, and the first is always above the second",
     "placeholders": {
-      "count": {
+      "combinations": {
         "type": "String"
       },
       "max": {
