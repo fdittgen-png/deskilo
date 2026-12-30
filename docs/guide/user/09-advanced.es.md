@@ -398,7 +398,7 @@ Su servidor hace una parte del trabajo por sí mismo, a horas fijas: recordatori
 
 **Pasos**
 
-1. Abra **Diagnóstico** y luego **Tareas**. Las que alguien debe mirar están en **Para revisar**, las demás en **Nada que hacer**. Cada una dice qué hace, cuándo se ejecutó por última vez y, si lleva la cuenta, cuánto ha hecho.
+1. Abra **Diagnóstico** y luego **Tareas**. Las que alguien debe mirar están en **Para revisar**, las demás en **Nada que hacer**. Cada una dice qué hace, cuándo se ejecutó por última vez y, si lleva la cuenta, cuánto ha hecho. Una empresa de prueba cuya fecha elegida se quedó parada en un día aparece encima; púlsela para abrir su página de la fecha.
 2. Busque en esta tabla lo que dice la tarea:
 
 | Lo que dice | Lo que significa | Qué hacer |

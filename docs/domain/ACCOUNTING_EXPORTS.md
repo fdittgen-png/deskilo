@@ -119,12 +119,20 @@ is brought to nil once a person matches it:
   match is an entry of its own, of the kind `till_deposit`: the bank against
   `clearing`, on the day of the movement. Its undo takes the entry back, and is
   refused once its period is closed;
+- the card takings of a day with the movement the bank paid them with (table
+  `till_card_matches`). The entry `till_cards` brings the whole takings from
+  `card_receipts` to `bank`; the charge the bank kept is a `bank_cost` of its
+  own, booked and taken back with it;
 - the paid-out with the payment of its bill (table `till_bill_payments`). The
   payment is then booked against `clearing` and not against the cash or the
   bank a second time, whether it was recorded by the drawer or by hand.
 
-Every format writes the entry `till_deposit` by its accounts, as any entry of
-the bank. An app that is older than this kind says that it does not know the
+Every format writes the entries `till_deposit` and `till_cards` by their
+accounts, as any entry of the bank, and names the closing of the day in the text
+(the day itself where no till was closed). DATEV writes the `bank_cost` beside
+them, so its bank holds what arrived and not the whole takings; that holds for
+every cost booked from a movement without a bill. What the bank has not paid yet
+stays on `card_receipts`. An app that is older than this kind says that it does not know the
 entries and exports nothing: update every device before a period with sales at
 the till is exported.
 

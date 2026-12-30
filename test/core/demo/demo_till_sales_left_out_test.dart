@@ -44,7 +44,8 @@ void main() {
     final book = fixture.stores.at(DemoSpaceKey.home).books;
     final books = await book.fetchPostings(DemoSpaceKey.home.id, book.profiles.first.issuerSiteId, DateTime(2000), DateTime(2100));
     expect(books.blockers, isEmpty, reason: 'every entry of the till has its account');
-    final day = books.postings.singleWhere((p) => p.kind == PostingKind.tillDay);
+    // the closed day with receipts for cash: the weekend before it was sold by card alone
+    final day = books.postings.lastWhere((p) => p.kind == PostingKind.tillDay);
     final from = day.date, to = day.date;
     final sold = [for (final t in till.taxPoints) if (t.on == from) t];
 

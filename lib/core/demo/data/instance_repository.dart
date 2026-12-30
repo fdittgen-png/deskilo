@@ -101,6 +101,12 @@ class FakeInstanceRepository implements InstanceRepository {
   @override
   Future<InstallationJobs?> jobs() async => jobsNow;
 
+  /// The businesses whose day is stuck; null stands for a server that does not say it yet.
+  List<StuckBusiness>? stuck = const [];
+
+  @override
+  Future<List<StuckBusiness>?> stuckBusinesses() async => stuck;
+
   /// The other servers this one names; null stands for a server that has no such list yet.
   LinkedServers? linked = const LinkedServers(
     ownAddress: 'https://demo.deskilo.example',

@@ -16,7 +16,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../profile/providers/profile_providers.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/bill_sections.dart';
-import '../../domain/invoice_balance.dart';
+import '../../domain/month_parts.dart';
 import '../../domain/report_data_letters.dart';
 import '../../domain/report_facts.dart';
 import '../../domain/report_kind.dart';
@@ -151,7 +151,7 @@ class MoneyMemberDocuments {
   }) =>
       printOrRetry(_context, 'bill',
           () => _exportBill(statement, month: month, nowPeriod: nowPeriod),
-          refresh: () => memberNameReads.forEach(_ref.invalidate));
+          refresh: () => [...memberNameReads, monthSettlementProvider].forEach(_ref.invalidate));
 
   Future<void> _exportBill(
     Statement statement, {
@@ -167,10 +167,10 @@ class MoneyMemberDocuments {
     if (workspace == null || member == null) return;
     // #3680 — the bill is printed from reads that answered, or not at all.
     final bill = await readBillFacts(_ref, l10n, statement, memberId: member.id, nowPeriod: nowPeriod);
-    // #4892 — once an invoice covers the month, the bill prints what it still owes.
-    final settlement = settlementOfPeriod(statement.period, member.id,
-        await _ref.read(invoicesProvider.future),
-        await _ref.read(invoiceMatchesProvider.future), currency: workspace.currencyCode);
+    // #4892 — once an invoice covers the month, the bill prints what is still to pay. Paper keeps an amount for good:
+    // a month whose other part could not be read is not printed, the person is offered to try again.
+    final settlement = await _ref.read(monthSettlementProvider(member.id, statement.period).future);
+    if (settlement != null && settlement.unbilled == null) throw MonthPartUnread(statement.period);
     final memberName = (await _ref.read(memberNamesAsSentProvider))[member.id] ?? '';
     if (!context.mounted) return;
     final monthLabel = appFormatOf(context).dates(DateShape.monthYear).format(month);

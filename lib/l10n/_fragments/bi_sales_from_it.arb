@@ -1,0 +1,11 @@
+{
+  "@@locale": "it",
+  "biSalesWithTill": "Le vendite comprese sono le fatture e le vendite alla cassa, meno le correzioni. Una fattura pagata alla cassa conta una volta sola, come fattura.",
+  "biSalesInvoicesOnly": "Le vendite comprese sono solo le fatture.",
+  "biSalesTillCurrency": "Uno scontrino della cassa è in un'altra valuta; importi in valute diverse non si sommano, quindi non ne viene mostrato nessuno.",
+  "biSalesTillLines": "Le righe di uno scontrino della cassa mancano o non danno il suo totale. Non si può leggere quanto è stato venduto al netto delle imposte, quindi non viene mostrato alcun importe.",
+  "biEstimateInvoicesOnly": "{estimate} Calcolato solo dalle fatture.",
+  "biEstimateWithTill": "{estimate} Calcolato dalle fatture e dalle vendite alla cassa.",
+  "biPaceInvoicesOnly": "{change} (solo fatture)",
+  "biPaceWithTill": "{change} (fatture e cassa)"
+}

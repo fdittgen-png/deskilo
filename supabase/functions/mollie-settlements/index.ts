@@ -22,6 +22,7 @@
 
 import { env as readEnv, KEYS } from "../_shared/config.ts";
 import { refuseDelegated } from "../_shared/delegated.ts";
+import { CHOSEN_DATE, CHOSEN_DATE_CODE, chosenDateStop } from "../_shared/chosen_date.ts";
 import { CORS, preflight } from "../_shared/cors.ts";
 import { recorderOf, scanSettlements } from "../_shared/mollie_settlements.ts";
 import { mollieApi } from "../_shared/providers.ts";
@@ -104,6 +105,9 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
   const stored = (cred.data?.config ?? {}) as Record<string, string>;
   const key = stored.api_key || "";
   if (!key) return refuse("mollie_not_configured", 409);
+  const stop = await chosenDateStop(FN, service, workspaceId, "mollie");
+  if (stop === "refused") return refuse(CHOSEN_DATE, 409, undefined, { code: CHOSEN_DATE_CODE });
+  if (stop) return refuse("credential_lookup_failed", 500);
 
   // #3510: counted from what the recorder decided, not from the calls made;
   // the read is the schedule's (_shared/mollie_settlements.ts), from the

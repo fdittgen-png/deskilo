@@ -112,6 +112,20 @@ class DemoDrawerDay {
         (sessionId: s.id, till: _s.till(s.tillId)?.name ?? '', day: day, minor: s.banked),
   ];
 
+  /// The card sales of every closed day and till less what was given back by card, the oldest first.
+  List<({String tillId, String till, String day, int minor})> cardSales() {
+    final sums = <(String, String), int>{};
+    for (final s in _s.sessions.values) {
+      if (s.businessDate case final day? when s.inDayClose) {
+        sums[(day, s.tillId)] = (sums[(day, s.tillId)] ?? 0) + s.cardSales - (s.refunds['card'] ?? 0);
+      }
+    }
+    return [
+      for (final MapEntry(key: (day, till), value: minor) in sums.entries)
+        if (minor != 0) (tillId: till, till: _s.till(till)?.name ?? '', day: day, minor: minor),
+    ]..sort((a, b) => a.day.compareTo(b.day));
+  }
+
   /// The numbered report of the closed [sessions] on [businessDate].
   DayReport _report(List<DemoDrawerSession> sessions, String businessDate) {
     final sold = sessions.fold<int>(0, (a, s) => a + s.cashSales);
@@ -159,16 +173,17 @@ class DemoDrawerDay {
 
   /// #4367 -- the Demo's closed day, as the server keeps one: a paid-out of [paidOutMinor] for the expense
   /// [purchaseId] paid, the count of [countedMinor] closed with the business's own reason [reason] (named
-  /// [reasonName] in the list of reasons), and the day [businessDate] closed with the session in its report.
+  /// [reasonName] in the list of reasons; none where nothing was missing), and the day [businessDate] closed with the
+  /// session in its report.
   void seedClosedDay(
     String sessionId, {
     ({int minor, String purchaseId})? paidOut,
     required int countedMinor,
-    required ({String code, String name}) reason,
+    ({String code, String name})? reason,
     required String businessDate,
     bool decidedAlone = false,
   }) {
-    if (!_s.reasons.any((r) => r.code == reason.code)) {
+    if (reason != null && !_s.reasons.any((r) => r.code == reason.code)) {
       _s.reasons.add(
         CashReason(
           code: reason.code,
@@ -183,7 +198,7 @@ class DemoDrawerDay {
       ..second = (approvedBy: null, decidedAlone: decidedAlone)
       ..closed = true
       ..counted = countedMinor
-      ..reason = reason.code
+      ..reason = reason?.code ?? ''
       ..inDayClose = true
       ..businessDate = businessDate;
     if (paidOut != null) {

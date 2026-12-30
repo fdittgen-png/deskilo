@@ -114,7 +114,7 @@ void main() {
     test('the statement and the journey read the same balance', () {
       final invoice = _invoice('i', 7000);
       final match = _match('i', 3000, 'under_accepted');
-      final settlement = settlementOfPeriod(kTestPeriod, 'member-1', [invoice], {'i': match})!;
+      final settlement = settlementOfPeriod(kTestPeriod, 'member-1', [invoice], {'i': match}, monthLines: const [])!;
       expect(settlement.balance.remainingCents, 4000);
       expect(monthBalanceCents(-9999, settlement), -4000);
       expect(monthBalanceCents(-9999, null), -9999);
@@ -161,7 +161,7 @@ void main() {
       kTestPeriod,
       'member-1',
       [_invoice('m', 10080)],
-      {if (paid) 'm': _match('m', 10080, 'exact')},
+      {if (paid) 'm': _match('m', 10080, 'exact')}, monthLines: const [],
     );
     final expected = paid ? '€0.00' : '-€100.80';
 
@@ -239,7 +239,7 @@ void main() {
 
   group('#4959 -- the month says when a document awaits verification', () {
     final unverifiedMonth = settlementOfPeriod(kTestPeriod, 'member-1', [_invoice('s', 10000)],
-        {'s': InvoiceMatch(invoiceId: 's', paidCents: 3000, resolution: 'over_split_future', matchedAt: kTestNow)});
+        {'s': InvoiceMatch(invoiceId: 's', paidCents: 3000, resolution: 'over_split_future', matchedAt: kTestNow)}, monthLines: const []);
 
     testWidgets('on the phone: never settled, and the gap said', (tester) async {
       await pumpStateScreen(
@@ -284,8 +284,8 @@ void main() {
   group('#4957 -- the month owes what every effective document of it still owes', () {
     final subscription = _invoice('s', 10000).copyWith(kind: InvoiceKind.subscription);
     final usage = _invoice('u', 2000).copyWith(kind: InvoiceKind.usage);
-    int month(List<Invoice> invoices, Map<String, InvoiceMatch> matches) =>
-        monthBalanceCents(-12345, settlementOfPeriod(kTestPeriod, 'member-1', invoices, matches));
+    int? month(List<Invoice> invoices, Map<String, InvoiceMatch> matches) =>
+        monthBalanceCents(-12345, settlementOfPeriod(kTestPeriod, 'member-1', invoices, matches, monthLines: const []));
 
     test('an unpaid subscription beside a paid usage still owes the subscription, in either order', () {
       final paidUsage = {'u': _match('u', 2000, 'exact')};
@@ -313,7 +313,7 @@ void main() {
       final later = usage.copyWith(issuedAt: kTestNow.add(const Duration(days: 1)));
       final credit = _invoice('c', -1000, creditOf: 's');
       final matches = {'s': _match('s', 3000, 'under_accepted'), 'u': _match('u', 2000, 'exact')};
-      final s = settlementOfPeriod(kTestPeriod, 'member-1', [later, credit, subscription], matches)!;
+      final s = settlementOfPeriod(kTestPeriod, 'member-1', [later, credit, subscription], matches, monthLines: const [])!;
       expect([for (final d in s.documents) d.invoice.id], ['s', 'u']);
       expect([for (final d in s.documents) d.balance.remainingCents], [6000, 0]);
       expect(s.documents.fold<int>(0, (sum, d) => sum + d.balance.remainingCents), s.monthRemainingCents);
@@ -322,7 +322,7 @@ void main() {
     test('a replaced or voided document is not in the breakdown', () {
       final replacement = _invoice('r', 10000).copyWith(kind: InvoiceKind.subscription, replacesInvoiceId: 's');
       final s = settlementOfPeriod(
-          kTestPeriod, 'member-1', [subscription, replacement, usage.copyWith(voidedAt: kTestNow)], const {})!;
+          kTestPeriod, 'member-1', [subscription, replacement, usage.copyWith(voidedAt: kTestNow)], const {}, monthLines: const [])!;
       expect([for (final d in s.documents) d.invoice.id], ['r']);
     });
 
@@ -364,7 +364,7 @@ void main() {
 
     testWidgets('the bill shows each document of the month with what it owes, and a tap opens it', (tester) async {
       final settlement = settlementOfPeriod(
-          kTestPeriod, 'member-1', [subscription, usage], {'u': _match('u', 2000, 'exact')})!;
+          kTestPeriod, 'member-1', [subscription, usage], {'u': _match('u', 2000, 'exact')}, monthLines: const [])!;
       await pumpBill(tester, settlement);
       expect(tester.takeException(), isNull);
       expect(find.text(en.billMonthDocuments), findsOneWidget);
@@ -380,7 +380,7 @@ void main() {
     });
 
     testWidgets('a month of one document keeps its own card', (tester) async {
-      await pumpBill(tester, settlementOfPeriod(kTestPeriod, 'member-1', [subscription], const {})!);
+      await pumpBill(tester, settlementOfPeriod(kTestPeriod, 'member-1', [subscription], const {}, monthLines: const [])!);
       expect(find.text(en.billMonthDocuments), findsNothing);
       expect(find.text(en.billInvoiceCard('U-s')), findsOneWidget);
     });

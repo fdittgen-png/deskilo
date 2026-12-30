@@ -12,6 +12,8 @@ type Result = { data: unknown; error: { message: string } | null };
 function fakeAdmin(opts: {
   credentials?: Result;
   rpc?: Result;
+  /** The business stands on a chosen date and holds a live key. */
+  chosenDate?: boolean;
 }) {
   const calls: Array<{ name: string; args: Record<string, unknown> }> = [];
   const admin = {
@@ -34,6 +36,9 @@ function fakeAdmin(opts: {
     rpc(name: string, args: Record<string, unknown>) {
       // asked before every booking: the business is still here
       if (name === "payment_late_note_v1") return Promise.resolve({ data: false, error: null });
+      if (name === "refuse_payment_provider_v1") {
+        return Promise.resolve({ data: null, error: opts.chosenDate && args.p_workspace_id === "ws-1" ? { code: "DKT05" } : null });
+      }
       calls.push({ name, args });
       return Promise.resolve(opts.rpc ?? { data: { reconciled: true, payments: 3, net_cents: 34866 }, error: null });
     },
@@ -70,6 +75,18 @@ const run = (
     // deno-lint-ignore no-explicit-any
     { admin: () => fake.admin as any, env: () => undefined, fetch: fetchFn },
   );
+
+Deno.test("on a chosen date a payout asks Stripe nothing and records nothing; in real time or over a test key it is recorded", async () => {
+  for (const [chosenDate, status, booked] of [[true, 503, []], [false, 200, ["record_provider_payout_v1"]]] as const) {
+    const fake = fakeAdmin({ chosenDate });
+    let asked = 0;
+    const res = await run(fake, payoutEvent(), (() => {
+      asked++;
+      return Promise.resolve(page(["txn_1"]));
+    }) as unknown as typeof fetch);
+    assertEquals([res.status, asked > 0, fake.calls.map((c) => c.name)], [status, !chosenDate, [...booked]]);
+  }
+});
 
 Deno.test("the payout event types the books record", () => {
   for (const t of ["payout.paid", "payout.failed", "payout.canceled"]) assertEquals(isPayoutEvent(t), true);

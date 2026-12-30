@@ -682,6 +682,10 @@
   "@acctKindTillPaymentReversed": {
     "description": "Accounting: the posting kind of a payment of an invoice taken back at the till."
   },
+  "acctKindTillCards": "Card takings at the bank",
+  "@acctKindTillCards": {
+    "description": "Accounting: the posting kind of card takings of the till that the bank paid, or of their taking-back."
+  },
   "acctKindTillDeposit": "Till money at the bank",
   "@acctKindTillDeposit": {
     "description": "Accounting: the posting kind of money brought from the till that a movement of the bank answers, or of its taking-back."

@@ -64,10 +64,11 @@ class DemoEInvoiceTransmissions implements EInvoiceTransmissions {
   Future<EInvoiceProviderStatus> fetchEInvoiceStatus(
     String workspaceId,
   ) async => EInvoiceProviderStatus(
-    configured: _m.einvoiceConfig.isNotEmpty,
+    // a platform that answers has its access stored, as on the server
+    configured: _m.einvoiceConfig.isNotEmpty || _m.einvoiceGateway.configured,
     provider: switch (_m.einvoiceConfig['provider']) {
       final stored? => EInvoiceProvider.fromWire(stored),
-      null => EInvoiceProvider.generic,
+      null => _m.einvoiceGateway.provider,
     },
     fields: {
       for (final entry in _m.einvoiceConfig.entries)
@@ -223,6 +224,7 @@ class DemoEInvoiceTransmissions implements EInvoiceTransmissions {
   @override
   Future<void> clearEInvoiceCredentials(String workspaceId) async {
     _m.einvoiceConfig.clear();
+    _m.einvoiceGateway = EInvoiceGatewayConfig.notConfigured;
     receiving = EInvoiceReceiving(
       everOn: receiving.everOn,
       lastAskedAt: receiving.lastAskedAt,

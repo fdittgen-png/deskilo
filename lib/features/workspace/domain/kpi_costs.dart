@@ -60,9 +60,9 @@ const _contributionKpi = KpiDefinition(
   version: 1,
   unit: 'currency_minor',
   timeBasis:
-      'the invoices\' months [from, to], net of their tax, less the operating '
-      'costs of the same months: invoiced less recorded operating costs, '
-      'never a profit',
+      'the invoices\' months [from, to] and the till\'s sales less corrections '
+      'by the day of the receipt, net of their tax, less the operating costs of '
+      'the same months: sales less recorded operating costs, never a profit',
   dateBasis: KpiDateBasis.invoiceMonth,
   coverage: KpiCoverage.currentRecords,
   dimensions: [],
@@ -104,7 +104,7 @@ const _afterDepreciationKpi = KpiDefinition(
   version: 1,
   unit: 'currency_minor',
   timeBasis:
-      'invoiced less recorded operating costs of [from, to], less the book '
+      'sales less recorded operating costs of [from, to], less the book '
       'depreciation of the same months; unknown while that depreciation is',
   dateBasis: KpiDateBasis.invoiceMonth,
   coverage: KpiCoverage.confirmedValues,
