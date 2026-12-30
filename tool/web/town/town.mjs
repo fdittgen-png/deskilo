@@ -19,7 +19,7 @@ import { daysOf, live } from './days.mjs';
 import { enough, giveWay } from './others.mjs';
 import { countTable, readFile, readScenario } from './reader.mjs';
 import { plannedBusinesses, setUp } from './setup.mjs';
-import { Windows } from './windows.mjs';
+import { Windows, within } from './windows.mjs';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const argv = process.argv.slice(2);
@@ -41,8 +41,9 @@ async function keepFailure(windows, dir, e) {
   fs.mkdirSync(at, { recursive: true });
   const pages = [];
   for (const [who, { person }] of windows.open_) {
-    pages.push({ who, words: await person.app.words().catch(() => []), unseen: await person.app.unseen().catch(() => []) });
-    await windows.picture(who, path.join(at, who + '.png')).catch(() => {});
+    // a page that hangs answers nothing; the reason is written down without its words then
+    pages.push({ who, words: await within(20000, () => person.app.words()) ?? [], unseen: await within(20000, () => person.app.unseen()) ?? [] });
+    await within(20000, () => windows.picture(who, path.join(at, who + '.png')));
   }
   fs.writeFileSync(path.join(at, 'failure.txt'), failureReport('town', e.stack ?? e.message, pages));
   return at;

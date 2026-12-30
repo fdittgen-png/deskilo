@@ -15,10 +15,20 @@ import { Person } from '../walk/person.mjs';
  */
 export const MOST = 2;
 
+/** So many ms a window or the browser has to close by itself: now and then the browser says nothing any more, for ever. */
+const PATIENCE = 15000;
+
+/** What [act] answers, or undefined when it fails or has not answered after [ms]: whatever ends a run must not wait for ever. */
+export async function within(ms, act) {
+  let clock;
+  const late = new Promise((done) => { clock = setTimeout(done, ms); });
+  try { return await Promise.race([Promise.resolve().then(act).catch(() => undefined), late]); } finally { clearTimeout(clock); }
+}
+
 export class Windows {
   /** The windows on the web app in [web], which works with the server [stack]. What they keep is put into [dir]. */
-  constructor({ stack, web, dir, executablePath }) {
-    Object.assign(this, { stack: { ...stack, api: assertLocal(stack.api) }, web, dir, executablePath });
+  constructor({ stack, web, dir, executablePath, patience = PATIENCE }) {
+    Object.assign(this, { stack: { ...stack, api: assertLocal(stack.api) }, web, dir, executablePath, patience });
     this.open_ = new Map();
   }
 
@@ -30,7 +40,9 @@ export class Windows {
     const { chromium } = await import('playwright');
     this.host = await serve(this.web);
     this.base = 'http://localhost:' + this.host.port;
-    this.browser = await chromium.launch({
+    // started as a program of its own, so that it can be ended when it does not close (close)
+    this.program = await chromium.launchServer({
+      host: '127.0.0.1',
       ...(this.executablePath ? { executablePath: this.executablePath } : {}),
       args: [
         '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
@@ -38,6 +50,7 @@ export class Windows {
         '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1 , EXCLUDE localhost',
       ],
     });
+    this.browser = await chromium.connect(this.program.wsEndpoint());
     return this;
   }
 
@@ -149,10 +162,12 @@ export class Windows {
     await this.start();
   }
 
-  /** Closes all windows, the browser and the little server of the app. */
+  /** Closes all windows, the browser and the little server of the app; a browser that does not close in time is ended. */
   async close() {
-    for (const who of [...this.open_.keys()]) await this.leave(who).catch(() => {});
-    await this.browser?.close();
-    this.host?.close();
+    for (const who of [...this.open_.keys()]) await within(this.patience, () => this.leave(who));
+    const { program, host } = this;
+    this.program = this.browser = this.host = undefined;
+    host?.close();
+    if (program && !await within(this.patience, async () => { await program.close(); return true; })) await within(this.patience, () => program.kill());
   }
 }
