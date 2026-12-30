@@ -63,7 +63,7 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
 - **compare.mjs** reads at the end of each day what the business invoiced and received in the month so far, what its
   customers owe and what it owes its suppliers, and compares it with the lines that are done; a line without a way is
   named beside the figures. `town.mjs against SCENARIO --only CO --from DAY --to DAY` prints the figures of the file beside
-  those of the lines done and needs no server. No page says how much is on a bank account, so that figure is not compared.
+  those of the lines done and needs no server; `live ... --again` reads the pages of the day on which a business stands anew. No page says how much is on a bank account, so that figure is not compared.
 - **stock.mjs** compares what is left of an item once the sales and the tabs of the day are done.
 - **hours.mjs** makes the projects with their teams and records the hours of each person on them. A project needs a
   customer, so work for the business itself is kept on one whose customer is the business. Its hours have no way yet: neither the

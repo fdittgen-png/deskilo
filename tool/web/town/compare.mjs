@@ -44,7 +44,8 @@ export const centsBelow = (words, heading) => (words.some((line) => line.endsWit
 export async function compareDay(context, { plan, date }) {
   const { book, t, file } = context;
   const due = figuresOf(file, book, plan.id, date);
-  const id = 'compared/' + plan.id + '/' + date + (due.open.length ? '/without ' + due.open.length : '');
+  // "again" reads the pages of a day anew, for a town that has gone on since they were compared
+  const id = 'compared/' + plan.id + '/' + date + (due.open.length ? '/without ' + due.open.length : '') + (context.again ? '/again ' + new Date().toISOString() : '');
   if (!due.invoiced && !due.toPay && !due.open.length) return;
   if (book.of(id)?.state === 'done') return;
   const owner = await ownerOf(context, plan);

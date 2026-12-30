@@ -99,7 +99,7 @@ const COMMANDS = {
     if (!scenario || !plan || !from || !to) throw new Error('live needs the scenario, the plan, --from and --to');
     const file = readFile(scenario);
     const planned = plannedBusinesses(file, readFile(plan), only);
-    await withTown(async (context) => console.log(String(await live({ ...context, file }, planned, daysOf(readScenario(file), { from, to, only })))));
+    await withTown(async (context) => console.log(String(await live({ ...context, file, again: argv.includes('--again') }, planned, daysOf(readScenario(file), { from, to, only })))));
   },
 };
 
