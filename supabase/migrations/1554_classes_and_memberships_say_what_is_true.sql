@@ -39,7 +39,7 @@ begin
   end if;
   if p_invoice_id is null$a$);
   if v_def is null then
-    raise exception 'session_entitlements_follow_settlement does not read as expected';
+    raise exception 'session_entitlements_follow_settlement: the anchor is not there exactly once' using errcode = 'DKG11';
   end if;
   execute v_def;
 end $patch$;
@@ -118,6 +118,8 @@ revoke execute on function public.invoice_terms_due(uuid, uuid, date) from publi
 comment on function public.invoice_terms_due(uuid, uuid, date) is
   'The day an invoice of that day is due under the terms of payment of the customer, else of the business, with where the term comes from.';
 
+-- the days are read from invoice_terms_due, with the same answer
+-- restates 1013
 create or replace function public.invoice_maturity_freeze() returns trigger
 language plpgsql security definer set search_path = public as $fn$
 declare
@@ -139,6 +141,7 @@ begin
   return new;
 end
 $fn$;
+revoke execute on function public.invoice_maturity_freeze() from public, anon, authenticated;
 
 do $patch$
 declare
@@ -153,7 +156,7 @@ $a$, $a$    -- feature, the subject, the essentials) still refuse it, only the c
     -- whatever the terms say: the place it is bought for is held for minutes, not for days
 $a$);
   if v_def is null then
-    raise exception 'session_entitlement_sell_core does not read as expected';
+    raise exception 'session_entitlement_sell_core: the anchor is not there exactly once' using errcode = 'DKG11';
   end if;
   execute v_def;
 end $patch$;
