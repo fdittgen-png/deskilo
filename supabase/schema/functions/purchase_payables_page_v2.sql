@@ -32,7 +32,8 @@ begin
     raise exception 'unknown workspace' using errcode = 'DKN02', detail = 'workspace';
   end if;
   with owed as materialized (
-    select o.id, o.creditor_kind, o.currency, o.state, s.left_cents, o.created_datetime as c,
+    select o.id, o.creditor_kind, o.currency, o.state, s.left_cents,
+           o.created_datetime as c, -- real time: the order among equal days and the mark of a page, never shown
            case when v_paid then s.settled_on else o.due_on end as day
       from public.purchase_obligations o
       cross join lateral public.purchase_obligation_standing(o) s
