@@ -30,5 +30,10 @@ node tool/web/town/town.mjs setup SCENARIO PLAN --only BA,MI
   that reaches no other machine.
 - **setup.mjs** makes the accounts, the businesses and their functions, and chooses their date. The plan says what each
   business is; its shape stands at the top of the file.
+- **outfit.mjs** gives each business its legal identity, its bank account with the first balance, its customers, suppliers
+  and items from files, and its classes with teacher, room, timetable and memberships.
+- **others.mjs** looks after each business who waits for memory on this computer. When somebody has waited too long the run
+  ends with exit code 75; `server.sh off` then gives everything back, and the next run goes on from the book.
+- **server.sh settle** lowers the booking to what the running town may still take; town.mjs calls it itself.
 - What stops a run lies in `build/town/<stack>/failures/` with the words and a picture of every window. A fault that does
   not stop it is a line in `faults.txt`.
