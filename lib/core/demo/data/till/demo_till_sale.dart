@@ -214,7 +214,7 @@ class DemoTillSale {
       throw demoTillRefused(DkCode.dkl10, 'this receipt changed meanwhile');
     }
     if (draft.totals.grossMinor <= 0) {
-      throw demoTillRefused(DkCode.dkl02, 'total_not_positive');
+      throw demoTillRefused(DkCode.dkl02, 'a receipt states an amount above zero', reason: 'total_not_positive');
     }
     final till = _s.tillOf[receiptId];
     if (till != null && _t.drawer != null && !_t.drawer!.hasOpenSession(till)) {

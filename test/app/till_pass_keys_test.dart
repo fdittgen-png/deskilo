@@ -7,6 +7,7 @@ import 'package:deskilo/app/till_wiring.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart' show servicesProvider;
 import 'package:deskilo/features/money/providers/till_providers.dart';
+import 'package:deskilo/features/money/providers/use_catalogue_providers.dart';
 import 'package:deskilo/features/sessions/domain/session_products.dart';
 import 'package:deskilo/features/sessions/providers/session_product_providers.dart' show sessionProductsProvider;
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -29,7 +30,24 @@ SessionProduct _product(String id, String name, {String? item, bool active = tru
 ServiceItem _item(String id, int price, {bool active = true}) =>
     ServiceItem(id: id, workspaceId: 'ws-1', name: 'item $id', priceCents: price, active: active);
 
-Future<List<(String, String, int?)>> _keys({required bool on}) async {
+/// A pass of the use catalogue, sold by the coworking side.
+CatalogueEntry _entry(String id, String name, CatalogueOwner owner, {String? item, bool active = true}) => CatalogueEntry(
+  id: id, kind: UseKind.pass, unit: PriceUnit.halfDay, name: name, priceMinor: 9000,
+  currency: 'EUR', active: active, owner: owner, catalogueItemId: item,
+);
+
+/// The use catalogue's entries as the server lists them.
+class _Catalogue extends InMemoryUseCatalogue {
+  @override
+  Future<List<CatalogueEntry>> entries(String workspaceId) async => [
+    _entry('c-ten', '10 half-days', CatalogueOwner.carnets, item: 'svc-ten'),
+    _entry('d-five', '5-day pack', CatalogueOwner.dayPackages, item: 'svc-trial'),
+    _entry('c-old', 'Old carnet', CatalogueOwner.carnets, item: 'svc-trial', active: false),
+    _entry('c-none', 'Not at the till', CatalogueOwner.carnets),
+  ];
+}
+
+Future<List<(String, String, int?)>> _keys({required bool on, bool catalogue = false}) async {
   final c = ProviderContainer(
     overrides: [
       tillPassKeysFromApp,
@@ -38,7 +56,9 @@ Future<List<(String, String, int?)>> _keys({required bool on}) async {
         WorkspaceFeature.invoiceCreditNotes,
         WorkspaceFeature.sessions,
         if (on) WorkspaceFeature.sessionPasses,
+        if (catalogue) WorkspaceFeature.useCatalogue,
       }),
+      useCatalogueRepositoryProvider.overrideWithValue(_Catalogue()),
       servicesProvider.overrideWith(
         (ref) async => [_item('svc-ten', 12500), _item('svc-trial', 1500), _item('svc-gone', 900, active: false)],
       ),
@@ -56,6 +76,9 @@ Future<List<(String, String, int?)>> _keys({required bool on}) async {
   addTearDown(c.dispose);
   await c.read(servicesProvider.future);
   await c.read(sessionProductsProvider('ws-1').future);
+  final keeps = c.listen(useCatalogueProvider('ws-1'), (_, _) {});
+  await c.read(useCatalogueProvider('ws-1').future);
+  addTearDown(keeps.close);
   return [for (final k in c.read(tillPassKeysProvider('ws-1'))) (k.id, k.name, k.grossMinor)];
 }
 
@@ -66,6 +89,10 @@ void main() {
       expect(await _keys(on: true), [('svc-ten', 'Ten classes', 12500), ('svc-trial', 'Trial', 1500)]);
     },
   );
+
+  test('with the use catalogue on, a carnet and a day package named a till key are keys too, kept in stock or not', () async {
+    expect(await _keys(on: false, catalogue: true), [('svc-ten', '10 half-days', 12500), ('svc-trial', '5-day pack', 1500)]);
+  });
 
   test('with the session passes off, the till shows no pass', () async {
     expect(await _keys(on: false), isEmpty);

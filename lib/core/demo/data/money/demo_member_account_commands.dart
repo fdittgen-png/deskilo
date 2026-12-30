@@ -272,16 +272,20 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
       final deal = _dealsOn(workspaceId) ? demoDealIn(_m, member.id, now) : null;
       _m.useCatalogue.extensions
           .add((memberId: member.id, period: period, halfDays: package.days * 2, lineId: null, paid: true));
-      _m.ledger.add(LedgerEntry(
-        id: 'package-${_m.boughtPackages.length}',
-        memberId: member.id,
-        kind: LedgerKind.charge,
-        category: LedgerCategory.package,
-        amountCents: deal?.itemPrice('packages', packageId) ?? package.priceCents,
-        description: '${package.name} (${package.days}d)',
-        period: period,
-        createdAt: now,
-      ));
+      final price = deal?.itemPrice('packages', packageId) ?? package.priceCents;
+      // a package without a price writes no charge of zero
+      if (price > 0) {
+        _m.ledger.add(LedgerEntry(
+          id: 'package-${_m.boughtPackages.length}',
+          memberId: member.id,
+          kind: LedgerKind.charge,
+          category: LedgerCategory.package,
+          amountCents: price,
+          description: '${package.name} (${package.days}d)',
+          period: period,
+          createdAt: now,
+        ));
+      }
     }
     return 'ext-${_m.boughtPackages.length}';
   }

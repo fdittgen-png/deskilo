@@ -1051,6 +1051,48 @@ $fn$;
 revoke execute on function public.counter_goods_short_v1(uuid) from public, anon;
 grant execute on function public.counter_goods_short_v1(uuid) to authenticated;
 
+-- ── a pass at 0.00 ──────────────────────────────────────────────────────────────────────────────────────────────
+-- A pass whose price is 0.00 is handed out like any other. The account carries no charge of zero, and no invoice of 0.00 is
+-- issued: a class pass without a price is handed out at once, in the name of who does it.
+create or replace function pg_temp.place_replace(p_def text, p_pattern text, p_new text)
+returns text language plpgsql as $f$
+begin
+  if (select count(*) from regexp_matches(p_def, p_pattern, 'gi')) is distinct from 1 then return null; end if;
+  return regexp_replace(p_def, p_pattern, p_new, 'i');
+end;
+$f$;
+
+do $do$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.sell_credit(uuid, uuid, uuid)'::regprocedure),
+    'insert into public\.ledger_entries[^;]*returning id into v_ledger;', E'if v_product.price_cents > 0 then\n  \\&\n  end if;');
+  if v_def is null then raise exception '1549: the place of sell_credit is not found exactly once' using errcode = 'P0001'; end if;
+  execute v_def;
+
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.buy_package(uuid, uuid)'::regprocedure),
+    'insert into public\.ledger_entries[^;]*;', E'if v_unit > 0 then\n  \\&\n  end if;');
+  if v_def is null then raise exception '1549: the place of buy_package is not found exactly once' using errcode = 'P0001'; end if;
+  execute v_def;
+
+  v_def := pg_get_functiondef('public.session_entitlement_sell_core(uuid, uuid, uuid, uuid, text, public.members)'::regprocedure);
+  -- the repeat of a pass handed out at 0.00 finds it by the same request
+  v_def := pg_temp.anchor_replace(v_def, $o$                             or v_e.source_kind is distinct from 'sale') then$o$,
+    $n$                             or (v_e.source_kind is distinct from 'sale' and not (v_e.source_kind = 'grant' and v_e.grant_reason is null))) then$n$);
+  v_def := pg_temp.anchor_replace(v_def, $o$  v_digits := public.currency_minor_digits(v_p.currency);$o$, $n$  if v_p.price_minor = 0 and p_actor.id is null then
+    insert into public.session_entitlements (workspace_id, member_id, product_id, product, sessions_left, valid_from, valid_until,
+                                             state, source_kind, granted_by_member_id, request_id)
+    values (p_workspace_id, p_holder, v_p.id, public.session_entitlement_snapshot(v_p), v_p.sessions, v_today,
+            v_today + v_p.validity_days - 1, 'active', 'grant', v_me, p_request_id)
+    returning * into v_e;
+    return jsonb_build_object('entitlement_id', v_e.id, 'invoice_id', null, 'state', v_e.state, 'replayed', false);
+  end if;
+  v_digits := public.currency_minor_digits(v_p.currency);$n$);
+  if v_def is null then raise exception '1549: an anchor of session_entitlement_sell_core is not found exactly once' using errcode = 'P0001'; end if;
+  execute v_def;
+end $do$;
+
 insert into public.member_column_decisions (table_name, column_name, decision, new_row_when, reason) values
 ('counter_tenders', 'given_back_by_member_id', 'stays', null, 'says who recorded it, not whose it is');
 select public.member_column_guards_set();

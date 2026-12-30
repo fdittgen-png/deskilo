@@ -47,6 +47,7 @@ begin
     v_vat := 0;
   end if;
 
+  if v_unit > 0 then
   insert into public.ledger_entries
     (workspace_id, member_id, kind, category, amount_cents, description,
      period, vat_percent)
@@ -54,6 +55,7 @@ begin
     p_workspace_id, v_member.id, 'charge', 'package', v_unit,
     v_pkg.name || ' (' || v_pkg.days || 'd)', v_period, v_vat
   );
+  end if;
 
   return v_ext_id;
 end;

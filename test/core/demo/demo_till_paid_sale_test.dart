@@ -58,6 +58,19 @@ void main() {
     expect(await x.till.hanging.hanging(_ws), isEmpty);
   });
 
+  test('a sale with nothing to pay gets no receipt', () async {
+    final x = _demo();
+    final d = await x.till.draft(_ws, requestId: 'free-draft', lines: const [
+      TillLine(itemId: _milk, name: 'Oat milk', quantity: '1', unit: 'l', price: '0', priceReason: 'a gift'),
+    ]);
+    expect(d.totals.grossMinor, 0);
+    await expectLater(
+      x.till.finalize(_ws, requestId: 'free-paid', receiptId: d.receiptId, expectedRevision: d.revision, tenders: const []),
+      throwsA(isA<PostgrestException>().having((e) => '${e.code} ${e.details}', 'refusal', contains('total_not_positive'))),
+    );
+    expect((await x.till.book(_ws)).issued, isEmpty);
+  });
+
   test('goods sold elsewhere after the card paid: the receipt comes, the missing goods wait for a count', () async {
     final x = _demo();
     final all = x.ledger.balance(_milk, _main);

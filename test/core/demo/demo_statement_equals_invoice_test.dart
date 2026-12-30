@@ -95,6 +95,16 @@ void main() {
     expect(await m.both('2027-03'), (total, total));
   });
 
+  test('a package without a price gives its days and writes no charge', () async {
+    final m = _Month();
+    final package = m.money.packages.firstWhere((p) => p.workspaceId == 'ws-1').copyWith(id: 'free', priceCents: 0);
+    m.money.packages.add(package);
+    await m.money.accountCommands.buyPackage('ws-1', package.id);
+    expect(m.money.useCatalogue.paidHalfDays(_member, '2027-03'), package.days * 2);
+    expect(m.money.ledger.where((e) => e.amountCents == 0), isEmpty);
+    expect(await m.both('2027-03'), (20000, 20000));
+  });
+
   test('half-days that were only approved are charged as use', () async {
     final m = _Month()..over(6);
     m.money.useCatalogue.extensions

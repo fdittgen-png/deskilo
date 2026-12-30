@@ -23,7 +23,7 @@ begin
   -- a replay answers only the same sale: the same holder, the same product, sold. Otherwise a request id seen once
   -- would hand someone else's pass, or another product's, to whoever repeats it.
   if v_e.id is not null and (v_e.member_id is distinct from p_holder or v_e.product_id is distinct from p_product_id
-                             or v_e.source_kind is distinct from 'sale') then
+                             or (v_e.source_kind is distinct from 'sale' and not (v_e.source_kind = 'grant' and v_e.grant_reason is null))) then
     perform public.refuse('DKO10', null, 'this request id already holds another sale');
   end if;
   if v_e.id is not null then
@@ -43,6 +43,14 @@ begin
   end if;
   select m.id into v_me from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid();
   v_today := public.workspace_today(p_workspace_id);
+  if v_p.price_minor = 0 and p_actor.id is null then
+    insert into public.session_entitlements (workspace_id, member_id, product_id, product, sessions_left, valid_from, valid_until,
+                                             state, source_kind, granted_by_member_id, request_id)
+    values (p_workspace_id, p_holder, v_p.id, public.session_entitlement_snapshot(v_p), v_p.sessions, v_today,
+            v_today + v_p.validity_days - 1, 'active', 'grant', v_me, p_request_id)
+    returning * into v_e;
+    return jsonb_build_object('entitlement_id', v_e.id, 'invoice_id', null, 'state', v_e.state, 'replayed', false);
+  end if;
   v_digits := public.currency_minor_digits(v_p.currency);
   -- one pass: quantity 1 at its price as charged; the service of its catalogue mapping, and that service's VAT rate
   v_line := jsonb_strip_nulls(jsonb_build_object(
