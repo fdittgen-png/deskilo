@@ -13,6 +13,8 @@
 // keeps the first, so the key is read back (counter_journal_signing_key_v1, its id with its private key) before signing.
 // A signature names the key it was made with and is written once (counter_journal_sign_v1); one made with a key
 // replaced meanwhile is refused and signed again on the next run; a second run over the same entry changes nothing.
+// An entry that could not be signed is marked (counter_journal_tried_v1): its next turn comes after those that wait. No
+// signature depends on an earlier one, so a later entry may be signed first. A business without a key marks none.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { env as readEnv, KEYS } from "../_shared/config.ts";
 import { refuseDelegated } from "../_shared/delegated.ts";
@@ -142,6 +144,20 @@ async function keyOf(
   return again.error ? null : signingKey(again.data);
 }
 
+/** Marks an entry that could not be signed. A mark that fails is logged and stops nothing: the entry keeps its place. */
+async function markTried(db: Db, entry: Waiting): Promise<void> {
+  const marked = await db.rpc("counter_journal_tried_v1", {
+    p_entry_id: entry.entry_id,
+  });
+  if (marked.error) {
+    logLine("error", FN, "mark_failed", {
+      workspace: entry.workspace_id,
+      error: describeError(marked.error),
+    });
+  }
+}
+
+/** One run: signs what waits, batch by batch, and answers how many it signed and for which businesses it could not. */
 export async function handle(
   req: Request,
   deps: Deps = defaultDeps,
@@ -198,6 +214,7 @@ export async function handle(
           workspace: w.workspace_id,
           error: describeError(done.error),
         });
+        await markTried(db, w);
         continue;
       }
       signed++;

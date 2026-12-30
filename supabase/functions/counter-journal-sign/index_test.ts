@@ -20,8 +20,15 @@ type Row = Record<string, unknown>;
 
 function database(
   entries: Array<{ id: string; ws: string; hash: string }>,
-  opts: { refuseKey?: string; raceKey?: string } = {},
+  opts: {
+    refuseKey?: string;
+    raceKey?: string;
+    refuseSign?: Set<string>;
+    refuseMark?: boolean;
+  } = {},
 ) {
+  // the entries that could not be signed, in the order they were tried: they come after those that wait (1531)
+  const tried: string[] = [];
   const signatures = new Map<string, { signature: string; keyId: string }>();
   const keys = new Map<
     string,
@@ -35,6 +42,7 @@ function database(
       const skip = (args.p_skip ?? []) as string[];
       const waiting = entries
         .filter((e) => !signatures.has(e.id) && !skip.includes(e.ws))
+        .sort((a, b) => tried.indexOf(a.id) - tried.indexOf(b.id))
         .slice(0, Number(args.p_limit));
       return {
         data: waiting.map((e) => ({
@@ -78,6 +86,9 @@ function database(
       const id = String(args.p_entry_id);
       const entry = entries.find((e) => e.id === id)!;
       const active = keys.get(entry.ws)?.keyId;
+      if (opts.refuseSign?.has(id)) {
+        return { data: null, error: { message: "refused" } };
+      }
       if (args.p_key_id && args.p_key_id !== active) {
         return { data: null, error: { message: "key_replaced" } };
       }
@@ -89,9 +100,13 @@ function database(
       }
       return { data: null, error: null };
     }
+    if (fn === "counter_journal_tried_v1" && !opts.refuseMark) {
+      tried.push(String(args.p_entry_id));
+      return { data: null, error: null };
+    }
     return { data: null, error: { message: `unknown ${fn}` } };
   };
-  return { db: { rpc }, signatures, keys };
+  return { db: { rpc }, signatures, keys, tried };
 }
 
 const deps = (db: ReturnType<typeof database>["db"]) => ({
@@ -191,6 +206,67 @@ Deno.test("a business that cannot be signed for never holds the others back, eve
     now: () => (calls++ < 10 ? 0 : 1e9),
   });
   assertEquals((await res.json()).failed, ["A"]);
+  assertEquals([...fake.signatures.keys()], ["b1"]);
+});
+
+/** One run of the signer that has time for [reads] batches: what it answered. */
+async function run(
+  fake: ReturnType<typeof database>,
+  reads = 5,
+): Promise<{ signed: number; failed: string[] }> {
+  let calls = 0;
+  const res = await handle(post({ [JOURNAL_SECRET_HEADER]: SECRET }), {
+    ...deps(fake.db),
+    now: () => (calls++ <= reads ? 0 : 1e9),
+  });
+  assertEquals(res.status, 200);
+  return await res.json();
+}
+
+/** 201 entries of business A, the first 200 of which cannot be signed, and one of B behind them. */
+const stuck = () => ({
+  entries: [
+    ...Array.from(
+      { length: 201 },
+      (_, i) => ({ id: `a${i + 1}`, ws: "A", hash: "a".repeat(64) }),
+    ),
+    { id: "b1", ws: "B", hash: "b".repeat(64) },
+  ],
+  refused: new Set(Array.from({ length: 200 }, (_, i) => `a${i + 1}`)),
+});
+
+Deno.test("an entry that cannot be signed is marked, and the next run signs the one behind it", async () => {
+  const { entries, refused } = stuck();
+  const fake = database(entries, { refuseSign: refused });
+  const first = await run(fake);
+  assertEquals([first.signed, first.failed], [1, ["A"]]);
+  assertEquals([...fake.signatures.keys()], ["b1"]);
+  assertEquals(fake.tried, [...refused]);
+  const second = await run(fake);
+  assertEquals([second.signed, second.failed], [1, ["A"]]);
+  assertEquals([...fake.signatures.keys()], ["b1", "a201"]);
+  refused.clear();
+  assertEquals((await run(fake)).signed, 200);
+});
+
+Deno.test("a mark that fails stops nothing: the run goes on as before there were marks", async () => {
+  const { entries, refused } = stuck();
+  const fake = database(entries, { refuseSign: refused, refuseMark: true });
+  for (const signed of [1, 0]) {
+    const out = await run(fake);
+    assertEquals([out.signed, out.failed], [signed, ["A"]]);
+  }
+  assertEquals([...fake.signatures.keys()], ["b1"]);
+});
+
+Deno.test("a business without a key is no failure of its entries: none is marked", async () => {
+  const fake = database([{ id: "a1", ws: "A", hash: "a".repeat(64) }, {
+    id: "b1",
+    ws: "B",
+    hash: "b".repeat(64),
+  }], { refuseKey: "A" });
+  assertEquals((await run(fake)).failed, ["A"]);
+  assertEquals(fake.tried, []);
   assertEquals([...fake.signatures.keys()], ["b1"]);
 });
 
