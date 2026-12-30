@@ -75673,7 +75673,43 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get systemDateWhyApproval =>
+      'Qui l’emissione richiede un’approvazione. Consenta al titolare di emettere senza approvazione o emetta la fattura a mano, poi riprovi il giorno.';
+
+  @override
+  String get systemDateWhyBusiness =>
+      'Nella fattura mancano dati dell’attività. Completi l’indirizzo e i dati fiscali, poi riprovi il giorno.';
+
+  @override
+  String get systemDateWhyClosed =>
+      'L’emissione di fatture è disattivata per questa attività. La attivi in Funzioni, poi riprovi il giorno.';
+
+  @override
+  String get systemDateWhyCustomer =>
+      'Nella fattura mancano dati di un cliente. Completi il suo indirizzo e i dati fiscali, poi riprovi il giorno.';
+
+  @override
+  String get systemDateWhyFault =>
+      'È un errore del server, non dei suoi dati. Riprovi il giorno; se si ferma ancora, dia il codice all’assistenza.';
+
+  @override
+  String get systemDateWhyInvoice =>
+      'In una fattura di questo giorno mancano dati. L’elenco delle fatture non emesse da sole li indica. Li completi, poi riprovi il giorno.';
+
+  @override
+  String get systemDateWhyRule =>
+      'Una regola dell’app ha rifiutato ciò che l’attività voleva scrivere. Guardi che cosa scade quel giorno, lo modifichi, poi riprovi il giorno.';
+
+  @override
+  String get systemDateWhyVat =>
+      'La partita IVA di un cliente non è ancora verificata. La verifichi nella pagina del cliente, poi riprovi il giorno.';
+
+  @override
   String get systemDateWill => 'Che cosa succederà';
+
+  @override
+  String get systemDateWillBefore =>
+      'Per i giorni prima della creazione dell’attività, gli elenchi restano vuoti e le cifre non mostrano nulla o zero.';
 
   @override
   String systemDateWillDays(int count, String jobs) {
