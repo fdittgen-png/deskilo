@@ -3,6 +3,9 @@
 // What the returns of a period hold of the till, as the server sorts it: the sales and corrections in it, the days nobody
 // closed, and what the French sales report is made of.
 import 'till_sales_left_out.dart';
+import 'till_vat_days.dart';
+
+export 'till_vat_days.dart';
 
 /// The days a return or a report covers, both included.
 typedef TillReturnPeriod = ({String workspaceId, DateTime from, DateTime to});
@@ -67,4 +70,7 @@ abstract interface class TillSalesCounts implements TillSalesLeftOutReader {
 
   /// Tells what the returns hold.
   TillInReturnsReader get inReturns;
+
+  /// Tells the till day by day.
+  TillVatDaysReader get byDay;
 }

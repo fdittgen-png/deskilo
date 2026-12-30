@@ -35,5 +35,33 @@
   "invoiceGapBuyerVatIdFormat": "El NIF-IVA del cliente no tiene la forma de su país — compruébelo.",
   "@invoiceGapBuyerVatIdFormat": {
     "description": "#878 VAT review / report: invoiceGapBuyerVatIdFormat"
+  },
+  "vatReportTill": "Caja {name}",
+  "@vatReportTill": {
+    "description": "VAT report: who bought, for the sales of one day at a till; name is the name of the till",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vatReportTillUnread": "No se ha hecho la lista: no se han podido leer las ventas de la caja y, sin ellas, no coincidiría con la declaración. Inténtelo de nuevo.",
+  "@vatReportTillUnread": {
+    "description": "Said instead of the VAT report when the sales at the till could not be read"
+  },
+  "vatReportTillUnsplit": "{count, plural, one{{count} recibo de la caja no indica ningún tipo de IVA y no está ni en esta lista ni en la declaración: {numbers}, {amount}.} other{{count} recibos de la caja no indican ningún tipo de IVA y no están ni en esta lista ni en la declaración: {numbers}, {amount} en total.}}",
+  "@vatReportTillUnsplit": {
+    "description": "Under the VAT report: receipts of the till that keep no VAT rate; numbers is their list, amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "numbers": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
   }
 }

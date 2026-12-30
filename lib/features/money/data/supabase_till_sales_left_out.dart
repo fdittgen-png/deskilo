@@ -8,6 +8,7 @@ import '../../../core/data/released_call.dart';
 import '../domain/till_in_returns.dart';
 import '../domain/till_sales_left_out.dart';
 import 'supabase_till_in_returns.dart';
+import 'supabase_till_vat_days.dart';
 
 /// Counts the sales the returns leave out: of periods declared before the till stood in returns.
 const _notInReturns = 'till_sales_not_in_returns_v1';
@@ -44,6 +45,9 @@ class SupabaseTillSalesLeftOut implements TillSalesCounts {
 
   @override
   SupabaseTillInReturns get inReturns => SupabaseTillInReturns(_client);
+
+  @override
+  TillVatDaysReader get byDay => SupabaseTillVatDays(_client);
 
   @override
   Future<List<TillSalesLeftOut>> read(TillSalesPeriod period) async {

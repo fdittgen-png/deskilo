@@ -22069,6 +22069,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Rebuilt from invoices and payments — DesKilo keeps no double-entry ledger, so this is not your complete books. Your accountant completes it.';
 
   @override
+  String exportNoInvoiceInYear(String year) {
+    return 'There is no invoice in $year. This file is made from invoices and would hold none of the sales at the till.';
+  }
+
+  @override
   String get exportSheetNameAbout => 'About this export';
 
   @override
@@ -22298,6 +22303,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportSheetNameWorkspaceRoleMembers => 'Role holders';
+
+  @override
+  String get exportTillUnread =>
+      'The sales at the till could not be read, so it is not known whether there is anything to export. Try again.';
+
+  @override
+  String exportTillYearUnread(String year) {
+    return 'The sales at the till could not be read. These are the files for $year, the year of the latest invoice. A later year with sales at the till only would be missing here.';
+  }
 
   @override
   String get exportUncertifiedSoftware =>
@@ -27640,6 +27654,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get handoffSave => 'Save file and report';
+
+  @override
+  String handoffTillLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines for the till',
+      one: '$count line for the till',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get handoffTitle => 'Before you save';
@@ -83354,6 +83379,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vatReportPositions => 'Positions';
+
+  @override
+  String vatReportTill(String name) {
+    return 'Till $name';
+  }
+
+  @override
+  String get vatReportTillUnread =>
+      'The list was not made: the sales at the till could not be read, and without them it would not match the return. Try again.';
+
+  @override
+  String vatReportTillUnsplit(int count, String numbers, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count receipts of the till keep no VAT rate and are neither in this list nor in the return: $numbers, $amount in total.',
+      one:
+          '$count receipt of the till keeps no VAT rate and is neither in this list nor in the return: $numbers, $amount.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get vatReportTotals => 'Period totals';
