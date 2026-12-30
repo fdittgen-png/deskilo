@@ -111,7 +111,7 @@ void main() {
     expect(find.text('These prices apply since May 1, 2026.'), findsOneWidget);
 
     await tester.ensureVisible(find.byKey(const ValueKey('negotiation-who-can-see')));
-    await tester.pumpAndSettle();
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('negotiation-who-can-see')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('access-sheet')), findsOneWidget);

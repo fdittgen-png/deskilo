@@ -107,7 +107,7 @@ void main() {
     // it stands below the member's own prices, which grow with the catalogue
     await tester.scrollUntilVisible(document, 200, scrollable: find.byType(Scrollable).last);
     await tester.ensureVisible(document);
-    await tester.pumpAndSettle();
+    await tester.pump();
     await tester.tap(document);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('member-doc-quick')));

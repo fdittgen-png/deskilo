@@ -244,7 +244,7 @@ void main() {
     expect(find.byKey(const ValueKey('payments-report-button')),
         findsOneWidget);
     await tester.ensureVisible(find.byKey(const ValueKey('agreement-report-button')));
-    await tester.pumpAndSettle();
+    await tester.pump();
     expect(find.byKey(const ValueKey('agreement-report-button')),
         findsOneWidget);
 
