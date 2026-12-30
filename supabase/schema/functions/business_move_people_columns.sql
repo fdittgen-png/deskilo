@@ -15,7 +15,7 @@ AS $function$
     from asks, lateral (values
       ('account_field_audience_spaces', 'user_id', array['user_id', 'field', 'workspace_id'], null, null, null),
       ('bi_views', 'user_id', array['id', 'workspace_id', 'user_id', 'scope', 'name', 'definition', 'is_default', 'revision', 'last_request_id', 'last_request_digest'], null, null, null),
-      ('class_guest_keys', 'account_id', array['workspace_id', 'account_id', 'member_id'], null, null,
+      ('class_guest_keys', 'account_id', array['workspace_id', 'account_id', 'member_id', 'happened_at'], null, null,
        't.workspace_id = $1 and exists (select 1 from public.members m where m.id = t.member_id and m.workspace_id = $1)'),
       ('class_teacher_opt_ins', 'account_id', array['workspace_id', 'practitioner_id', 'member_id', 'account_id'], null, null,
        't.workspace_id = $1 and exists (select 1 from public.members m where m.id = t.member_id and m.workspace_id = $1)

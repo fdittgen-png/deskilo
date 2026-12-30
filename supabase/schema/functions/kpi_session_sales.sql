@@ -17,7 +17,7 @@ begin
   v_answer := jsonb_build_object(
     'kpi', 'sessions.sales', 'version', 1, 'from', p_from, 'to', p_to,
     'timezone', (select coalesce(nullif(w.timezone, ''), 'UTC') from public.workspaces w where w.id = p_workspace_id),
-    'cut', p_cut, 'filter_by', p_filter_by, 'filter_value', p_filter_value, 'computed_at', now());
+    'cut', p_cut, 'filter_by', p_filter_by, 'filter_value', p_filter_value, 'computed_at', public.business_now(p_workspace_id));
   if 'practitioner' in (coalesce(p_cut, ''), coalesce(p_filter_by, ''))
      and public.session_sale_withheld(p_workspace_id, p_from, p_to, p_filter_by, p_filter_value) then
     return v_answer || '{"currencies": [], "parts_overlap": false, "quality": ["unavailable"], "reasons": ["group_too_small"]}'::jsonb;
@@ -62,7 +62,7 @@ begin
   if v_open > 0 then
     v_reasons := v_reasons || 'worth_open'::text;
   end if;
-  if p_to > now() then
+  if p_to > public.business_now(p_workspace_id) then
     v_reasons := v_reasons || 'period_not_over'::text;
   end if;
   return v_answer || jsonb_build_object('currencies', v_currencies, 'parts_overlap', v_overlap,

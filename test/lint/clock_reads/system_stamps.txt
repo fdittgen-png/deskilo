@@ -1,5 +1,5 @@
 # Functions that read created_datetime or modified_datetime. Those two are evidence and always hold the real moment.
-# name | reads | - for a use as evidence, order or page mark; 4: shown or counted as a date of the business, and the branch that gives it a business date. coalesce(x.happened_at, x.created_datetime) is no such read: it is the date of the business
+# name | reads | - : a use as evidence, order or page mark. coalesce(x.happened_at, x.created_datetime) is no such read: it is the date of the business
 account_message_send_core | 1 | -
 accounting_connections_v1 | 1 | -
 accounting_delivery_json | 1 | -
@@ -23,8 +23,6 @@ business_outbox_settle | 1 | -
 business_payables_page_v1 | 4 | -
 business_rest_note | 1 | -
 class_passes_v1 | 1 | -
-class_purchase_terms | 1 | 4
-client_record_access_of | 2 | 4
 client_record_anonymised_stamp | 2 | -
 compute_postings | 3 | -
 configuration_list_export | 1 | -
@@ -50,7 +48,6 @@ export_my_data | 6 | -
 export_my_personal_data_v1 | 5 | -
 export_workspace_records | 1 | -
 feature_choices_v1 | 2 | -
-floor_site_spans | 1 | 4
 goods_proof_records_append_only | 1 | -
 hmrc_connection_v1 | 1 | -
 house_member_return_columns | 2 | -
@@ -65,25 +62,21 @@ invoice_payment_numbers | 4 | -
 invoice_sale_place | 1 | -
 invoice_sent_document | 1 | -
 item_group_history_v1 | 3 | -
-kpi_finance_summary | 2 | 4
-kpi_item_margins | 2 | 4
-kpi_purchases_summary | 1 | 4
-kpi_till_figures | 2 | 4
+kpi_finance_summary | 2 | -
 lease_rent_spread_v1 | 1 | -
 mcp_op_withdraw_join_request | 1 | -
 member_erased | 1 | -
 member_reimbursements_page_v1 | 4 | -
-member_status_days | 2 | 4
+member_status_days | 2 | -
 my_blocks | 2 | -
-my_business_capacities_v1 | 2 | 4
+my_business_capacities_v1 | 1 | -
 my_favorites | 1 | -
-my_waiting_v1 | 1 | 4
 national_channel_from_transmission | 1 | -
 order_backlog_v1 | 1 | -
 outgoing_payments_guard | 1 | -
 project_bill_line | 1 | -
 project_book_part | 1 | -
-project_documents | 8 | 4
+project_documents | 2 | -
 project_invoice_entries | 1 | -
 project_member_time | 1 | -
 project_milestone_figures | 1 | -
@@ -97,7 +90,7 @@ purchase_order_send_json | 1 | -
 purchase_payables_page_v1 | 4 | -
 record_accounting_delivery | 3 | -
 record_join_row | 2 | -
-records_separate_v1 | 1 | 4
+records_separate_v1 | 1 | -
 reminder_email_send_json | 1 | -
 reminder_email_targets_v1 | 1 | -
 remote_links_v1 | 1 | -
@@ -117,17 +110,8 @@ session_entitlement_payers | 1 | -
 session_entitlements_on_counter_correction | 2 | -
 session_fee_my_statements_v1 | 1 | -
 session_fee_statement_json | 1 | -
-session_join_requests_v1 | 2 | 4
-session_kpi_facts | 3 | 4
-session_note_answer | 1 | 4
-session_notices_dispatch | 1 | 4
+session_note_answer | 1 | -
 session_practitioner_of_caller | 1 | -
-session_reminder_enqueue | 1 | 4
-session_room_hire_quote_v1 | 1 | 4
-session_room_hire_v1 | 1 | 4
-session_sales_earlier | 2 | 4
-session_teacher_moved | 2 | 4
-session_withdrawal_answer | 1 | 4
 setting_history | 1 | -
 setup_usual_steps | 6 | -
 stock_counts_v1 | 1 | -
@@ -160,4 +144,4 @@ till_terminal_claim_offered_v1 | 1 | -
 unreconcile_bank_line_out_v1 | 1 | -
 use_catalogue_rebalance | 2 | -
 whatsapp_group_is_for_since | 3 | -
-workspace_waiting_v1 | 3 | 4
+workspace_waiting_v1 | 2 | -

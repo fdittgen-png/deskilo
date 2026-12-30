@@ -19,7 +19,7 @@ begin
   loop
     if public.request_has_its_yeses(v_event) then
       begin
-        update public.events set status = 'confirmed', decided_at = now() where id = v_event.id;
+        update public.events set status = 'confirmed', decided_at = public.business_now(new.workspace_id) where id = v_event.id;
         perform public.event_ledger_entry(v_event);
       exception when sqlstate 'DKB08' then
         -- its day lies in a closed period of the books: that keeps nobody from leaving. It stays as it was, and whoever

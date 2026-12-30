@@ -37,6 +37,6 @@ begin
     || jsonb_build_object(
       'quality', case when (v_scope ->> 'over')::boolean then '[]'::jsonb else '["partial"]' end,
       'reasons', case when (v_scope ->> 'over')::boolean then '[]'::jsonb else '["period_not_over"]' end,
-      'computed_at', now());
+      'computed_at', public.business_now(p_workspace_id));
 end
 $function$
