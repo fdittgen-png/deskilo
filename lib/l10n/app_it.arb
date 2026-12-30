@@ -495,6 +495,7 @@
   "acctKindSupplierBillWithdrawn": "Documento ritirato, sostituito dalla fattura",
   "acctKindSupplierCreditNote": "Nota di credito fornitore",
   "acctKindSupplierPayment": "Pagamento a un fornitore",
+  "acctKindTillCards": "Incassi con carta in banca",
   "acctKindTillCorrection": "Correzione alla cassa",
   "acctKindTillDay": "Giornata di cassa",
   "acctKindTillDeposit": "Denaro della cassa in banca",
@@ -11433,6 +11434,7 @@
   "exportSheetNameTakeOnRows": "Righe importate",
   "exportSheetNameTaxExemptionCertificates": "Certificati di esenzione",
   "exportSheetNameTillBillPayments": "Fatture pagate dalla cassa",
+  "exportSheetNameTillCardMatches": "Incassi con carta in banca",
   "exportSheetNameTillDepositMatches": "Denaro della cassa in banca",
   "exportSheetNameUsageRecords": "Utilizzo",
   "exportSheetNameUsers": "Membri",
@@ -32163,6 +32165,7 @@
   "@settingHintAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
   },
+  "settingHintBankCardDaysUnpaid": "Dopo quanti giorni il controllo del mese segnala gli incassi con carta della cassa che la banca non ha ancora versato.",
   "settingHintBankImportMaxBytes": "Un file più grande viene rifiutato per intero prima di essere letto.",
   "settingHintBankImportMaxLines": "Un estratto con più movimenti viene rifiutato per intero; lo suddivida per periodo presso la banca.",
   "settingHintBankMatchWindowDays": "Quanti giorni prima di un pagamento può essere stata emessa la sua fattura per essere proposta in base al solo importo e al pagatore. Un versamento di un fornitore di pagamenti è proposto quando il giorno previsto dista al massimo altrettanti giorni dal pagamento. Conferma sempre una persona.",
@@ -32580,6 +32583,7 @@
   "@settingLabelAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
   },
+  "settingLabelBankCardDaysUnpaid": "Gli incassi con carta della cassa sono in ritardo dopo",
   "settingLabelBankImportMaxBytes": "Dimensione massima di un estratto conto",
   "settingLabelBankImportMaxLines": "Movimenti per estratto conto",
   "settingLabelBankMatchWindowDays": "Pagamento senza riferimento: confronto con fatture degli ultimi",

@@ -970,6 +970,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get acctKindSupplierPayment => 'Payment to a supplier';
 
   @override
+  String get acctKindTillCards => 'Card takings at the bank';
+
+  @override
   String get acctKindTillCorrection => 'Correction at the till';
 
   @override
@@ -22260,6 +22263,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportSheetNameTillBillPayments => 'Bills paid from the drawer';
+
+  @override
+  String get exportSheetNameTillCardMatches => 'Card takings at the bank';
 
   @override
   String get exportSheetNameTillDepositMatches => 'Till money at the bank';
@@ -64287,6 +64293,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The most rows one batch of the accountant\'s valuations may carry, one row per asset. A larger file is refused as a whole; split it before importing.';
 
   @override
+  String get settingHintBankCardDaysUnpaid =>
+      'After how many days the check of the month names card takings of the till that the bank has not paid yet.';
+
+  @override
   String get settingHintBankImportMaxBytes =>
       'A larger file is refused whole before it is read.';
 
@@ -65164,6 +65174,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelAssetsValuationMaxRows => 'Valuation rows per batch';
+
+  @override
+  String get settingLabelBankCardDaysUnpaid =>
+      'Card takings of the till are overdue after';
 
   @override
   String get settingLabelBankImportMaxBytes => 'Largest bank statement file';

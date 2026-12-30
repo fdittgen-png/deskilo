@@ -977,6 +977,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get acctKindSupplierPayment => 'Zahlung an einen Lieferanten';
 
   @override
+  String get acctKindTillCards => 'Kartenzahlungen auf der Bank';
+
+  @override
   String get acctKindTillCorrection => 'Korrektur an der Kasse';
 
   @override
@@ -22489,6 +22492,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get exportSheetNameTillBillPayments =>
       'Aus der Kasse bezahlte Rechnungen';
+
+  @override
+  String get exportSheetNameTillCardMatches => 'Kartenzahlungen auf der Bank';
 
   @override
   String get exportSheetNameTillDepositMatches => 'Kassengeld auf der Bank';
@@ -64927,6 +64933,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die höchste Zeilenzahl eines Stapels der Bewertungen Ihres Steuerberaters, eine je Anlage. Eine größere Datei wird ganz abgelehnt; teilen Sie sie vor dem Import.';
 
   @override
+  String get settingHintBankCardDaysUnpaid =>
+      'Nach wie vielen Tagen die Prüfung des Monats Kartenzahlungen der Kasse nennt, die die Bank noch nicht ausgezahlt hat.';
+
+  @override
   String get settingHintBankImportMaxBytes =>
       'Eine größere Datei wird vollständig abgelehnt, bevor sie gelesen wird.';
 
@@ -65805,6 +65815,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingLabelAssetsValuationMaxRows => 'Bewertungszeilen je Stapel';
+
+  @override
+  String get settingLabelBankCardDaysUnpaid =>
+      'Kartenzahlungen der Kasse sind überfällig nach';
 
   @override
   String get settingLabelBankImportMaxBytes => 'Größte Kontoauszugsdatei';

@@ -6,19 +6,33 @@ CREATE OR REPLACE FUNCTION public.till_deposit_postings(p_workspace_id uuid, p_i
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  select m.received_on, t.site_id is null,
-         (public.posting_entry('bank', 'till_deposit', m.received_on, m.id, c.number, p_currency,
-            public.posting_line(p_issuer_site_id, 'bank', null, m.received_on, m.amount_cents, true)
-            || public.posting_line(p_issuer_site_id, 'clearing', 'cash_deposit', m.received_on, m.amount_cents, false)) -> 0)
-         || jsonb_build_object('value_date', m.received_on)
+  with arrived as (
+    select m.received_on, m.created_datetime, m.original_match_id is not null as back, m.id, m.line_id, m.amount_cents,
+           'till_deposit' as kind, 'clearing' as role, 'cash_deposit' as qualifier, c.number, c.business_date as till_day, s.till_id
+      from public.till_deposit_matches m
+      join public.counter_till_sessions s on s.id = m.session_id
+      join public.counter_day_closes c on c.id = s.day_close_id
+     where m.workspace_id = p_workspace_id and m.received_on between p_from and p_to
+    union all
+    -- the whole takings leave the card receipts; the charge the bank kept is an entry of its own (bank_line_entries)
+    select m.received_on, m.created_datetime, m.original_match_id is not null, m.id, m.line_id, m.amount_cents,
+           'till_cards', 'card_receipts', null,
+           coalesce((select min(c.number collate "C") from public.counter_till_sessions s
+                       join public.counter_day_closes c on c.workspace_id = s.workspace_id and c.id = s.day_close_id
+                      where s.workspace_id = m.workspace_id and s.till_id = m.till_id and c.business_date = m.day), m.day::text), m.day, m.till_id
+      from public.till_card_matches m
+     where m.workspace_id = p_workspace_id and m.received_on between p_from and p_to
+  )
+  select a.received_on, t.site_id is null,
+         (public.posting_entry('bank', a.kind, a.received_on, a.id, a.number, p_currency,
+            public.posting_line(p_issuer_site_id, 'bank', null, a.received_on, a.amount_cents, true)
+            || public.posting_line(p_issuer_site_id, a.role, a.qualifier, a.received_on, a.amount_cents, false)) -> 0)
+         || jsonb_build_object('value_date', a.received_on)
          || case when bl.reference <> '' then jsonb_build_object('bank_reference', bl.reference) else '{}'::jsonb end
-    from public.till_deposit_matches m
-    join public.bank_statement_lines bl on bl.id = m.line_id
-    join public.counter_till_sessions s on s.id = m.session_id
-    join public.counter_tills t on t.id = s.till_id
-    join public.counter_day_closes c on c.id = s.day_close_id
-   where m.workspace_id = p_workspace_id and m.received_on between p_from and p_to
-     and not public.till_day_left_out(p_workspace_id, c.business_date)
+    from arrived a
+    join public.bank_statement_lines bl on bl.id = a.line_id
+    left join public.counter_tills t on t.workspace_id = p_workspace_id and t.id = a.till_id
+   where not public.till_day_left_out(p_workspace_id, a.till_day)
      and (t.site_id = p_issuer_site_id or (t.site_id is null and p_unassigned))
-   order by m.received_on, m.created_datetime, m.original_match_id is not null, c.number collate "C", m.id;
+   order by a.received_on, a.created_datetime, a.back, a.number collate "C", a.id;
 $function$

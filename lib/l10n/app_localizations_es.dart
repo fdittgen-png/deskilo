@@ -977,6 +977,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get acctKindSupplierPayment => 'Pago a un proveedor';
 
   @override
+  String get acctKindTillCards => 'Cobros con tarjeta en el banco';
+
+  @override
   String get acctKindTillCorrection => 'Corrección en caja';
 
   @override
@@ -22403,6 +22406,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get exportSheetNameTillBillPayments =>
       'Facturas pagadas desde la caja';
+
+  @override
+  String get exportSheetNameTillCardMatches => 'Cobros con tarjeta en el banco';
 
   @override
   String get exportSheetNameTillDepositMatches =>
@@ -64711,6 +64717,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'El mayor número de filas de un lote de valoraciones del contable, una por bien. Un archivo mayor se rechaza entero; divídalo antes de importar.';
 
   @override
+  String get settingHintBankCardDaysUnpaid =>
+      'Después de cuántos días la comprobación del mes indica los cobros con tarjeta de la caja que el banco aún no ha abonado.';
+
+  @override
   String get settingHintBankImportMaxBytes =>
       'Un archivo mayor se rechaza entero antes de leerse.';
 
@@ -65592,6 +65602,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelAssetsValuationMaxRows =>
       'Filas de valoración por lote';
+
+  @override
+  String get settingLabelBankCardDaysUnpaid =>
+      'Los cobros con tarjeta de la caja se retrasan a partir de';
 
   @override
   String get settingLabelBankImportMaxBytes =>

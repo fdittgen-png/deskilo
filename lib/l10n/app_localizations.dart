@@ -1676,6 +1676,12 @@ abstract class AppLocalizations {
   /// **'Payment to a supplier'**
   String get acctKindSupplierPayment;
 
+  /// Accounting: the posting kind of card takings of the till that the bank paid, or of their taking-back.
+  ///
+  /// In en, this message translates to:
+  /// **'Card takings at the bank'**
+  String get acctKindTillCards;
+
   /// Accounting: the posting kind of the correction of a sale at the till.
   ///
   /// In en, this message translates to:
@@ -34038,6 +34044,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bills paid from the drawer'**
   String get exportSheetNameTillBillPayments;
+
+  /// exportSheetName: the label for case 'till_card_matches'.
+  ///
+  /// In en, this message translates to:
+  /// **'Card takings at the bank'**
+  String get exportSheetNameTillCardMatches;
 
   /// exportSheetName: the label for case 'till_deposit_matches'.
   ///
@@ -97618,6 +97630,12 @@ abstract class AppLocalizations {
   /// **'The most rows one batch of the accountant\'s valuations may carry, one row per asset. A larger file is refused as a whole; split it before importing.'**
   String get settingHintAssetsValuationMaxRows;
 
+  /// Settings: hint below the number of days after which unpaid card takings of the till are named.
+  ///
+  /// In en, this message translates to:
+  /// **'After how many days the check of the month names card takings of the till that the bank has not paid yet.'**
+  String get settingHintBankCardDaysUnpaid;
+
   /// #2380 Settings hint: the largest bank file.
   ///
   /// In en, this message translates to:
@@ -98949,6 +98967,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Valuation rows per batch'**
   String get settingLabelAssetsValuationMaxRows;
+
+  /// Settings: label of the number of days after which unpaid card takings of the till are named; the number and its unit follow.
+  ///
+  /// In en, this message translates to:
+  /// **'Card takings of the till are overdue after'**
+  String get settingLabelBankCardDaysUnpaid;
 
   /// #2380 Settings: the largest bank file read.
   ///

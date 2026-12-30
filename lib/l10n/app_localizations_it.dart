@@ -977,6 +977,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get acctKindSupplierPayment => 'Pagamento a un fornitore';
 
   @override
+  String get acctKindTillCards => 'Incassi con carta in banca';
+
+  @override
   String get acctKindTillCorrection => 'Correzione alla cassa';
 
   @override
@@ -22447,6 +22450,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get exportSheetNameTillBillPayments => 'Fatture pagate dalla cassa';
+
+  @override
+  String get exportSheetNameTillCardMatches => 'Incassi con carta in banca';
 
   @override
   String get exportSheetNameTillDepositMatches => 'Denaro della cassa in banca';
@@ -64819,6 +64825,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il numero massimo di righe di un lotto di valutazioni del commercialista, una per bene. Un file più grande è rifiutato per intero; lo divida prima di importare.';
 
   @override
+  String get settingHintBankCardDaysUnpaid =>
+      'Dopo quanti giorni il controllo del mese segnala gli incassi con carta della cassa che la banca non ha ancora versato.';
+
+  @override
   String get settingHintBankImportMaxBytes =>
       'Un file più grande viene rifiutato per intero prima di essere letto.';
 
@@ -65698,6 +65708,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelAssetsValuationMaxRows =>
       'Righe di valutazione per lotto';
+
+  @override
+  String get settingLabelBankCardDaysUnpaid =>
+      'Gli incassi con carta della cassa sono in ritardo dopo';
 
   @override
   String get settingLabelBankImportMaxBytes =>

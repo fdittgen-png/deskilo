@@ -1305,6 +1305,10 @@
   "@acctKindSupplierPayment": {
     "description": "#2370 Transfers list: the kind of document event a line carried."
   },
+  "acctKindTillCards": "Card takings at the bank",
+  "@acctKindTillCards": {
+    "description": "Accounting: the posting kind of card takings of the till that the bank paid, or of their taking-back."
+  },
   "acctKindTillCorrection": "Correction at the till",
   "@acctKindTillCorrection": {
     "description": "Accounting: the posting kind of the correction of a sale at the till."
@@ -30134,6 +30138,10 @@
   "exportSheetNameTillBillPayments": "Bills paid from the drawer",
   "@exportSheetNameTillBillPayments": {
     "description": "exportSheetName: the label for case 'till_bill_payments'."
+  },
+  "exportSheetNameTillCardMatches": "Card takings at the bank",
+  "@exportSheetNameTillCardMatches": {
+    "description": "exportSheetName: the label for case 'till_card_matches'."
   },
   "exportSheetNameTillDepositMatches": "Till money at the bank",
   "@exportSheetNameTillDepositMatches": {
@@ -84999,6 +85007,10 @@
   "@settingHintAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
   },
+  "settingHintBankCardDaysUnpaid": "After how many days the check of the month names card takings of the till that the bank has not paid yet.",
+  "@settingHintBankCardDaysUnpaid": {
+    "description": "Settings: hint below the number of days after which unpaid card takings of the till are named."
+  },
   "settingHintBankImportMaxBytes": "A larger file is refused whole before it is read.",
   "@settingHintBankImportMaxBytes": {
     "description": "#2380 Settings hint: the largest bank file."
@@ -85886,6 +85898,10 @@
   "settingLabelAssetsValuationMaxRows": "Valuation rows per batch",
   "@settingLabelAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
+  },
+  "settingLabelBankCardDaysUnpaid": "Card takings of the till are overdue after",
+  "@settingLabelBankCardDaysUnpaid": {
+    "description": "Settings: label of the number of days after which unpaid card takings of the till are named; the number and its unit follow."
   },
   "settingLabelBankImportMaxBytes": "Largest bank statement file",
   "@settingLabelBankImportMaxBytes": {

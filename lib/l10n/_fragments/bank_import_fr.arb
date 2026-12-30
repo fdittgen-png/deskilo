@@ -79,6 +79,8 @@
   "settingHintBankImportMaxBytes": "Un fichier plus grand est refusé en entier avant d'être lu.",
   "settingLabelBankImportMaxLines": "Mouvements par relevé bancaire",
   "settingHintBankImportMaxLines": "Un relevé qui en contient davantage est refusé en entier ; scindez-le par période à la banque.",
+  "settingLabelBankCardDaysUnpaid": "Les encaissements par carte de la caisse sont en retard après",
+  "settingHintBankCardDaysUnpaid": "Après combien de jours le contrôle du mois signale les encaissements par carte de la caisse que la banque n’a pas encore versés.",
   "settingLabelBankMatchWindowDays": "Un paiement sans référence est comparé aux factures des derniers",
   "settingHintBankMatchWindowDays": "Combien de jours avant un paiement sa facture peut avoir été émise pour être proposée d'après le seul montant et le payeur. Un versement d'un prestataire est proposé quand son jour prévu est à autant de jours du paiement. Une personne confirme toujours.",
   "bankCsvColumn": "Colonne {n} ({first})",

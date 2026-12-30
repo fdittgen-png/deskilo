@@ -495,6 +495,7 @@
   "acctKindSupplierBillWithdrawn": "Documento retirado, sustituido por la factura",
   "acctKindSupplierCreditNote": "Abono de proveedor",
   "acctKindSupplierPayment": "Pago a un proveedor",
+  "acctKindTillCards": "Cobros con tarjeta en el banco",
   "acctKindTillCorrection": "Corrección en caja",
   "acctKindTillDay": "Día de caja",
   "acctKindTillDeposit": "Dinero de la caja en el banco",
@@ -11433,6 +11434,7 @@
   "exportSheetNameTakeOnRows": "Líneas traídas",
   "exportSheetNameTaxExemptionCertificates": "Certificados de exención",
   "exportSheetNameTillBillPayments": "Facturas pagadas desde la caja",
+  "exportSheetNameTillCardMatches": "Cobros con tarjeta en el banco",
   "exportSheetNameTillDepositMatches": "Dinero de la caja en el banco",
   "exportSheetNameUsageRecords": "Uso",
   "exportSheetNameUsers": "Miembros",
@@ -32163,6 +32165,7 @@
   "@settingHintAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
   },
+  "settingHintBankCardDaysUnpaid": "Después de cuántos días la comprobación del mes indica los cobros con tarjeta de la caja que el banco aún no ha abonado.",
   "settingHintBankImportMaxBytes": "Un archivo mayor se rechaza entero antes de leerse.",
   "settingHintBankImportMaxLines": "Un extracto con más se rechaza entero; divídalo por periodo en el banco.",
   "settingHintBankMatchWindowDays": "Cuántos días antes de un pago puede haberse emitido su factura para proponerla solo por el importe y el pagador. Una liquidación de un proveedor se propone cuando su día previsto dista como mucho esos días del pago. Siempre confirma una persona.",
@@ -32580,6 +32583,7 @@
   "@settingLabelAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
   },
+  "settingLabelBankCardDaysUnpaid": "Los cobros con tarjeta de la caja se retrasan a partir de",
   "settingLabelBankImportMaxBytes": "Tamaño máximo de un extracto bancario",
   "settingLabelBankImportMaxLines": "Movimientos por extracto bancario",
   "settingLabelBankMatchWindowDays": "Un pago sin referencia se compara con facturas de los últimos",

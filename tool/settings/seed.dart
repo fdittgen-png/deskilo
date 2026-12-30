@@ -1448,6 +1448,25 @@ final List<({SettingSeed row, String since})> settingSeeds = [
     ),
   ),
   (
+    since: 'card_takings_paid',
+    row: (
+      key: 'bank.card_days_unpaid',
+      type: 'int',
+      defaultValue: 10,
+      min: 1,
+      max: 90,
+      unit: 'days',
+      group: 'billing',
+      scopes: ['platform', 'workspace'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'decided 30 Dec 2026: ten days, a bank pays within two or three',
+      note: 'After how many days the check of a period names card takings of the till that the bank has not paid yet.',
+    ),
+  ),
+  (
     since: 'bank_statements',
     row: (
       key: 'bank.match_window_days',

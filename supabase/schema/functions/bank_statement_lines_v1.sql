@@ -15,6 +15,7 @@ declare
   v_expects boolean;
   v_opens_bills boolean;
   v_deposits jsonb;
+  v_cards jsonb;
 begin
   select s.workspace_id into v_ws from public.bank_statements s where s.id = p_statement_id;
   -- An unknown statement reads as one the caller may not read: the guard turns
@@ -33,6 +34,7 @@ begin
   v_reads_bills := v_sees_payments or v_pays_bills or public.has_permission(v_ws, 'managePurchases');
   -- #5203: what a contract expects, for the person who may match a bill to it, under the match's own gate.
   v_deposits := public.till_deposits_open(v_ws);
+  v_cards := case when public.has_permission(v_ws, 'issueInvoices') then public.till_cards_open(v_ws) else '[]'::jsonb end;
   v_opens_bills := public.is_owner_of(v_ws) or public.has_permission(v_ws, 'viewFinances')
     or public.has_permission(v_ws, 'managePurchases');
   v_expects := public.has_permission(v_ws, 'managePurchases')
@@ -275,6 +277,7 @@ begin
       || public.bank_line_supplier_money(l, v_pays_bills, v_reads_bills, v_opens_bills)
       -- the money of the till: deposits carried, deposits to match
       || public.bank_line_till_money(l, v_deposits, public.has_permission(v_ws, 'issueInvoices'))
+      || public.bank_line_till_cards(l, v_cards, v_cards <> '[]'::jsonb)
       order by l.position)
       from public.bank_statement_lines l
       left join public.bank_statement_candidates(p_statement_id, v_takes_payouts, v_pays_bills) k on k.line_id = l.id

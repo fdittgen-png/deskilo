@@ -44,7 +44,7 @@ travels | bank_accounts, bank_line_closures, bank_line_customer_payments, bank_l
 travels | bank_line_links, bank_line_pairs, bank_line_payment_reversals, bank_line_payments | its bank lines and payments
 travels | bank_line_receipts, bank_line_reopenings, bank_line_unlinks, bank_line_unmatches | its bank lines and payments
 travels | bank_line_unreconciliations, bank_statement_lines, bank_statements, outgoing_payments | its bank lines and payments
-travels | till_deposit_matches, till_bill_payments | which movement or payment the money of the till went into
+travels | till_deposit_matches, till_bill_payments, till_card_matches | which movement or payment the money of the till went into
 travels | small_business_till_told | which limits its people have read to be passed only by the till
 travels | payment_intents, payment_reconciliation_checks, payment_reconciliation_runs | its bank lines and payments
 travels | payment_adjustments | what the payment provider paid back or disputed of its payments

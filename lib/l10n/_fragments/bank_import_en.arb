@@ -402,6 +402,14 @@
   "@settingHintBankImportMaxLines": {
     "description": "#2380 Settings hint: the most movements per import."
   },
+  "settingLabelBankCardDaysUnpaid": "Card takings of the till are overdue after",
+  "@settingLabelBankCardDaysUnpaid": {
+    "description": "Settings: label of the number of days after which unpaid card takings of the till are named; the number and its unit follow."
+  },
+  "settingHintBankCardDaysUnpaid": "After how many days the check of the month names card takings of the till that the bank has not paid yet.",
+  "@settingHintBankCardDaysUnpaid": {
+    "description": "Settings: hint below the number of days after which unpaid card takings of the till are named."
+  },
   "settingLabelBankMatchWindowDays": "A payment without a reference may match invoices of the last",
   "@settingLabelBankMatchWindowDays": {
     "description": "#2380 Settings: the window of a suggestion by amount."

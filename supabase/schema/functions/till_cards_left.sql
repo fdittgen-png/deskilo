@@ -1,0 +1,16 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.till_cards_left(p_workspace_id uuid)
+ RETURNS TABLE(till_id uuid, till text, site_id uuid, day date, left_cents bigint)
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  with paid as (
+    select m.till_id, m.day, sum(m.amount_cents) as cents from public.till_card_matches m where m.workspace_id = p_workspace_id group by 1, 2
+  )
+  select d.till_id, d.till, d.site_id, d.day, (d.cents - coalesce(p.cents, 0))::bigint
+    from public.till_card_days(p_workspace_id) d
+    left join paid p on p.till_id is not distinct from d.till_id and p.day = d.day
+   where d.cents <> coalesce(p.cents, 0);
+$function$

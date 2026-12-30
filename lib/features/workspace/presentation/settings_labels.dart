@@ -129,6 +129,7 @@ String _bankSettingLabel(AppLocalizations l10n, String key) => switch (key) {
       'bank.import_max_bytes' => l10n.settingLabelBankImportMaxBytes,
       'bank.import_max_lines' => l10n.settingLabelBankImportMaxLines,
       'bank.match_window_days' => l10n.settingLabelBankMatchWindowDays,
+      'bank.card_days_unpaid' => l10n.settingLabelBankCardDaysUnpaid,
       _ => fileLimitSettingLabel(
           l10n, key, (l, k) => quoteSettingLabel(l, k, (l2, k2) => clientRecordSettingLabel(l2, k2, _recordsSettingLabel))),
     };
@@ -312,6 +313,7 @@ String? _bankSettingHint(AppLocalizations l10n, String key) => switch (key) {
       'bank.import_max_bytes' => l10n.settingHintBankImportMaxBytes,
       'bank.import_max_lines' => l10n.settingHintBankImportMaxLines,
       'bank.match_window_days' => l10n.settingHintBankMatchWindowDays,
+      'bank.card_days_unpaid' => l10n.settingHintBankCardDaysUnpaid,
       'records.hosting_country' => l10n.settingHintRecordsHostingCountry,
       'records.invoice_originals_sweep' => l10n.settingHintRecordsInvoiceOriginalsSweep,
       'business.kind' => l10n.settingHintBusinessKind,

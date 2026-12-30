@@ -117,6 +117,10 @@ is brought to nil once a person matches it:
   match is an entry of its own, of the kind `till_deposit`: the bank against
   `clearing`, on the day of the movement. Its undo takes the entry back, and is
   refused once its period is closed;
+- the card takings of a day with the movement the bank paid them with (table
+  `till_card_matches`). The entry `till_cards` brings the whole takings from
+  `card_receipts` to `bank`; the charge the bank kept is a `bank_cost` of its
+  own, booked and taken back with it;
 - the paid-out with the payment of its bill (table `till_bill_payments`). The
   payment is then booked against `clearing` and not against the cash or the
   bank a second time, whether it was recorded by the drawer or by hand.

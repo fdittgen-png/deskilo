@@ -23,6 +23,7 @@ const _texts = {
   PostingKind.tillCorrection: 'Kassenkorrektur',
   PostingKind.tillRefund: 'Kassenrückzahlung',
   PostingKind.tillDeposit: 'Bareinzahlung Bank',
+  PostingKind.tillCards: 'Kartenzahlungen Bank',
 };
 
 /// One side of a row that is not laid against the other yet.

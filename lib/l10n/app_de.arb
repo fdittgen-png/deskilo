@@ -495,6 +495,7 @@
   "acctKindSupplierBillWithdrawn": "Beleg zurückgezogen, ersetzt durch Rechnung",
   "acctKindSupplierCreditNote": "Lieferantengutschrift",
   "acctKindSupplierPayment": "Zahlung an einen Lieferanten",
+  "acctKindTillCards": "Kartenzahlungen auf der Bank",
   "acctKindTillCorrection": "Korrektur an der Kasse",
   "acctKindTillDay": "Kassentag",
   "acctKindTillDeposit": "Kassengeld bei der Bank",
@@ -11433,6 +11434,7 @@
   "exportSheetNameTakeOnRows": "Übernommene Zeilen",
   "exportSheetNameTaxExemptionCertificates": "Freistellungsbescheinigungen",
   "exportSheetNameTillBillPayments": "Aus der Kasse bezahlte Rechnungen",
+  "exportSheetNameTillCardMatches": "Kartenzahlungen auf der Bank",
   "exportSheetNameTillDepositMatches": "Kassengeld auf der Bank",
   "exportSheetNameUsageRecords": "Nutzung",
   "exportSheetNameUsers": "Mitglieder",
@@ -32163,6 +32165,7 @@
   "@settingHintAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
   },
+  "settingHintBankCardDaysUnpaid": "Nach wie vielen Tagen die Prüfung des Monats Kartenzahlungen der Kasse nennt, die die Bank noch nicht ausgezahlt hat.",
   "settingHintBankImportMaxBytes": "Eine größere Datei wird vollständig abgelehnt, bevor sie gelesen wird.",
   "settingHintBankImportMaxLines": "Ein Auszug mit mehr wird vollständig abgelehnt; teilen Sie ihn bei der Bank nach Zeitraum auf.",
   "settingHintBankMatchWindowDays": "Wie viele Tage vor einer Zahlung ihre Rechnung ausgestellt sein darf, um allein nach Betrag und Zahler vorgeschlagen zu werden. Eine Auszahlung eines Anbieters wird vorgeschlagen, wenn ihr erwarteter Tag höchstens so viele Tage von der Zahlung entfernt ist. Bestätigt wird immer von einer Person.",
@@ -32580,6 +32583,7 @@
   "@settingLabelAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
   },
+  "settingLabelBankCardDaysUnpaid": "Kartenzahlungen der Kasse sind überfällig nach",
   "settingLabelBankImportMaxBytes": "Größte Kontoauszugsdatei",
   "settingLabelBankImportMaxLines": "Bewegungen je Kontoauszug",
   "settingLabelBankMatchWindowDays": "Zahlung ohne Referenz: Vergleich mit Rechnungen der letzten",
