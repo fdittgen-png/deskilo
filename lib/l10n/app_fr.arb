@@ -11453,7 +11453,7 @@
   "exportSheetNameTakeOnRows": "Lignes reprises",
   "exportSheetNameTaxExemptionCertificates": "Attestations d'exonération",
   "exportSheetNameTillBillPayments": "Factures payées par la caisse",
-  "exportSheetNameTillCardMatches": "Encaissements par carte en banque",
+  "exportSheetNameTillCardMatches": "Cartes de la caisse en banque",
   "exportSheetNameTillDepositMatches": "Argent de la caisse en banque",
   "exportSheetNameUsageRecords": "Utilisation",
   "exportSheetNameUsers": "Membres",
