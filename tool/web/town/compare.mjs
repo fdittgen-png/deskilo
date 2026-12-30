@@ -4,6 +4,7 @@
 // customers owe and what it owes its suppliers. A line without a way is left out of the figures and named beside them.
 // No page of the app says how much is on a bank account, so that figure of the scenario stays uncompared.
 import { open } from '../walk/ways.mjs';
+import { correctedIn } from './corrections.mjs';
 import { ownerOf } from './standing.mjs';
 import { table } from './reader.mjs';
 import { Difference } from './stops.mjs';
@@ -117,5 +118,6 @@ export function againstFile(file, book, id, date) {
   const names = { invoiced: 'invoiced', received: 'received', owed: 'owed by customers', toPay: 'owed to suppliers' };
   return [id + ' ' + date + ':', ...Object.entries(names).map(([key, name]) => '  ' + name.padEnd(20) + 'file ' + euros(whole[key]).padStart(12) + '   done ' + euros(now[key]).padStart(12)
     + (whole[key] === now[key] ? '' : '   differs by ' + euros(whole[key] - now[key]))), '  without: ' + (now.open.join(', ') || 'none'),
+  ...correctedIn(book, id).map((row) => '  corrected: ' + row),
   ...(foreign.length ? ['  in another currency: ' + foreign.join(', ')] : [])].join('\n');
 }

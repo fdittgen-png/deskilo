@@ -9,8 +9,8 @@ import { personCalled } from './people.mjs';
 import { table } from './reader.mjs';
 import { openAccount } from './setup.mjs';
 import { ownerOf } from './standing.mjs';
-import { Difference } from './stops.mjs';
-import { documentOf } from './trade.mjs';
+import { Difference, WrongDocument } from './stops.mjs';
+import { documentOf, euros } from './trade.mjs';
 
 export const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -140,6 +140,9 @@ export async function sellProduct(context, { line, plan }) {
     await app.tap(row.slice('button: '.length, 'button: '.length + who.length));
     await app.idle();
     const number = await soon(app, (all) => all.flatMap((words) => words.match(/\b[A-Z]{2,}-\d{4}-\d+\b/g) ?? []).find((one) => !numbersOf(context, plan).has(one)));
+    if (number && !(await app.words()).some((words) => words.includes(euros(Math.round(Number(doc.EUR) * 100))))) {
+      throw new WrongDocument(line.id + ': no amount beside ' + number + ' is ' + euros(Math.round(Number(doc.EUR) * 100)));
+    }
     return number ? { number } : null;
   };
   await book.once(line.id, {

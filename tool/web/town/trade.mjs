@@ -5,6 +5,7 @@
 import { open, readStatement, startOver, typedDate } from '../walk/ways.mjs';
 import { broughtBefore, doubtful, numbersOf, throughStatements, wordsThrough } from './before.mjs';
 import { personIn } from './people.mjs';
+import { invoiceTotal, sameTotal, vatInPrice } from './prices.mjs';
 import { table } from './reader.mjs';
 import { ownerOf } from './standing.mjs';
 import { Doubt } from './stops.mjs';
@@ -14,7 +15,7 @@ const NUMBER = /\b[A-Z]{2,}-\d{4}-\d+\b/;
 
 /** Says in the details of the last line that its price has the VAT in it, as every price of the scenario; who charges none is not asked. */
 export async function priceWithVat(app, t, plan) {
-  if (!plan.outfit?.identity?.vatId) return;
+  if (!vatInPrice(plan)) return;
   await app.tap(t('lineMore'), { nth: -1 });
   await app.set(t('standaloneInvoiceLineGross'), true, { nth: -1 });
 }
@@ -204,14 +205,20 @@ export async function numberShown(app, t) {
   throw new Error('the page shows no number of the invoice');
 }
 
+/** Opens the list of the invoices of the business. */
+export const openInvoices = (app, t) => open(app, [t('uxNavSales')], t('featureInvoicing'));
+
+/** The name that the customer of the document [doc] has in the lists of the business of [plan]. */
+export const customerOf = (file, plan, doc) => personIn(file, plan.id, doc.Buyer)?.name ?? listedAs(file, doc.Buyer);
+
 /** Issues the invoice that [line] names to its customer; the number of the scenario stands in its text. */
 export async function invoice(context, { line, plan }) {
   const { book, t, file } = context;
   const doc = documentOf(file, line);
-  const customer = personIn(file, plan.id, doc.Buyer)?.name ?? listedAs(file, doc.Buyer);
+  const customer = customerOf(file, plan, doc);
   const owner = await ownerOf(context, plan);
-  const listed = (app) => open(app, [t('uxNavSales')], t('featureInvoicing'));
-  const known = numbersOf(context, plan);
+  const listed = (app) => openInvoices(app, t);
+  const known = numbersOf(context, plan), due = Math.round(Number(doc.EUR) * 100);
   await book.once(line.id, {
     first: true,
     look: () => owner.step('looks whether the invoice ' + doc.ID + ' is there', async (app) => {
@@ -224,7 +231,10 @@ export async function invoice(context, { line, plan }) {
       for (const number of theirs) {
         await app.tap(number);
         await numberShown(app, t);
-        if ((await app.words()).some((words) => words.includes(doc.ID))) return { number };
+        if ((await app.words()).some((words) => words.includes(doc.ID))) {
+          sameTotal(line, number, await invoiceTotal(app, t), due); // a wrong one is there, but it is not this line's yet
+          return { number };
+        }
         doubtful(line, '"' + customer + '" has the invoice ' + number + ' without ' + doc.ID);
       }
       return null; // the lines of the book made whatever is there
@@ -245,11 +255,13 @@ export async function invoice(context, { line, plan }) {
       await priceWithVat(app, t, plan);
       if (doc.Due) await app.fill(t('standaloneInvoiceDueDate'), typedDate(doc.Due)); // the scenario has days of its own for some
       await app.tap(t('standaloneInvoicePreview'));
-      await app.see(euros(Math.round(Number(doc.EUR) * 100)));
-      noVatOnTop(await app.words(), Math.round(Number(doc.EUR) * 100));
+      await app.see(euros(due));
+      noVatOnTop(await app.words(), due);
       await app.tap(t('standaloneInvoiceIssue'));
       await app.idle();
-      return { number: await numberShown(app, t) };
+      const number = await numberShown(app, t);
+      sameTotal(line, number, await invoiceTotal(app, t), due);
+      return { number };
     }),
   });
 }

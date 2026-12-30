@@ -12,6 +12,9 @@ export class Doubt extends Stop {}
 /** A page shows another figure than the scenario: whatever comes later would build on it. */
 export class Difference extends Stop {}
 
+/** A document that was just made has another total than the scenario; it is not read twice, since it is there. */
+export class WrongDocument extends Stop {}
+
 /** The page does not stand in a test business of this machine. */
 export class Refusal extends Stop {}
 

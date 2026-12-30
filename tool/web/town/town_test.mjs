@@ -269,7 +269,7 @@ test('the town asks who waits before each line', async () => {
 
 /** A context whose only person stands in "Baker UAT" and whose page says [words]; what is typed and pressed is put into [seen]. */
 function scene(t, file, seen, words) {
-  const app = new Proxy({ words: async () => words, has: async () => false }, {
+  const app = new Proxy({ words: async () => words, has: async () => false, amount: async () => 500 }, {
     get: (known, name) => (name === 'then' ? undefined : known[name] ?? (async (...what) => { seen.push([name, ...what.filter((w) => typeof w === 'string')].join(' ')); })),
   });
   const person = { place: 'business', inside: 'Baker UAT', who: 'P1', step: (_, act) => act(app) };

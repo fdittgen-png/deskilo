@@ -52,7 +52,8 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
   books each client by name, also who booked on the page in the scenario, since a member cannot take a class with a price
   before they hold what pays for it. The ticket is an invoice, and the teacher ticks on the roster who came.
 - **quotes.mjs** writes and sends a quote, records that the customer accepted and makes the order from it, and bills the hours of
-  a project from its page. A quote with a cap offers that many hours.
+  a project from its page. A quote with a cap offers that many hours. A project knows only a price before VAT, so the draft of its
+  invoice says on each line that the price has the VAT in it.
 - **rules.mjs** lets the members book ("membersBook") and says how a business asks for its money: the days to pay, the series of its credit notes, when reminders
   are due, the passes it sells, and the services ("services") that the owner puts on the month of a member, as the parking. A new
   business bills the subscriptions of the next month by itself three days before it begins; "automaticBills": false is for one whose scenario bills by hand.
@@ -73,6 +74,12 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
 - **trade.mjs** orders goods, takes them in, records and approves the bills, issues invoices, and reads the payments of a
   day in as one statement, those to suppliers as money out; a payment has a way only once the book knows its invoice or its
   bill. The sure matches are confirmed at once, a supplier's bill is paid with its own movement.
+- **prices.mjs** says of each business whether its prices have the VAT in them, and proves it from the totals of the scenario
+  before a day is lived; `town.mjs prices SCENARIO` prints that. The total of each invoice, quote and order is
+  compared with the scenario the moment it is made, and another one ends the run before the next line.
+- **corrections.mjs** puts right what went out with another total: `town.mjs correct SCENARIO PLAN --only BA` cancels the invoice or
+  the order on its page, on the day on which the business stands, and makes it again. The book keeps the wrong one, and
+  `against` names it beside the figures. A quote that the customer accepted has no way back in the app and stays.
 - **before.mjs** is what a step that sells, bills or pays looks for first, also when the book knows nothing of it: what it
   made before, in this business and by its own ID. An invoice, a bill or half a statement that nobody can explain ends the
   run. The till has no such look: a receipt names no ID, so a sale whose end is not known is looked at by hand.

@@ -52,7 +52,7 @@ test('a quote by the hour offers the hours of its cap at the price of the scenar
 });
 
 test('a quote is written and sent, and its number is kept', async () => {
-  const { said, known, context } = standIn(['Quote QT-2031-0001']);
+  const { said, known, context } = standIn(['Quote QT-2031-0001', '€2,600.00']);
   await sendQuote(context, { line: line('E1'), plan: office }, async () => context.owner);
   assert.equal(known.E1.gave.number, 'QT-2031-0001');
   assert.ok(said.includes('choose invoicingColCustomer Mill'));
@@ -62,7 +62,7 @@ test('a quote is written and sent, and its number is kept', async () => {
 });
 
 test('the order comes from the quote that the customer accepted, and waits for it', async () => {
-  const { said, known, context } = standIn(['Order SO-2031-0001', 'orderConfirm'], { E1: { state: 'done', gave: { number: 'QT-2031-0001' } } });
+  const { said, known, context } = standIn(['Order SO-2031-0001', 'orderConfirm', '€2,600.00'], { E1: { state: 'done', gave: { number: 'QT-2031-0001' } } });
   assert.deepEqual(needsOf(context, { line: line('E2'), plan: office }), ['E1']);
   await makeOrder(context, { line: line('E2'), plan: office }, async () => context.owner);
   assert.ok(said.indexOf('tap quoteRecordAnswer') < said.indexOf('tap quoteMakeOrder'));
@@ -127,7 +127,7 @@ test('a long statement is read to its end: what stands below the edge counts too
 
 test('who charges VAT says that the price has it in it, and an amount with VAT on top of it is refused', async () => {
   const taxed = { ...office, outfit: { ...office.outfit, identity: { vatId: 'FR1' } } };
-  const { said, context } = standIn(['Quote QT-2031-0001', 'Total €2,600.00']);
+  const { said, context } = standIn(['Quote QT-2031-0001', '€2,600.00']);
   await sendQuote(context, { line: line('E1'), plan: taxed }, async () => context.owner);
   assert.ok(said.indexOf('set standaloneInvoiceLineGross') > said.indexOf('fill standaloneInvoiceLinePrice 65.00'));
   assert.doesNotThrow(() => noVatOnTop(['Net €15.00', 'Total €18.00'], 1800));

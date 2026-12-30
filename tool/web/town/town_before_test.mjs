@@ -40,7 +40,7 @@ function scene(t, words, done = {}) {
   const seen = [];
   const app = new Proxy({
     layout: async () => ({ panes: [] }), words: async () => words, has: async (what) => words.some((one) => one.includes(what)), see: async (what) => ({ text: String(what) }),
-    tap: async (what) => void seen.push('taps ' + what), upload: async (_, name, text) => void seen.push('uploads ' + text),
+    tap: async (what) => void seen.push('taps ' + what), amount: async () => 9000, upload: async (_, name, text) => void seen.push('uploads ' + text),
   }, { get: (own, name) => own[name] ?? (async () => {}) });
   const window = { who: 'P9', place: 'business', inside: PLAN.name, app, expectAmount: async () => {}, step: async (_, act) => act(app) };
   const said = (key, values) => [key, ...Object.values(values ?? {})].join(' ');

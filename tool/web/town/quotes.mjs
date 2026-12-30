@@ -4,6 +4,7 @@
 // order is made from it, and the hours of a project are billed from its page. The amounts are those of the scenario, tax included.
 import { open } from '../walk/ways.mjs';
 import { numbersOf } from './before.mjs';
+import { invoiceTotal, sameTotal, totalIn, vatInPrice } from './prices.mjs';
 import { table } from './reader.mjs';
 import { ownerOf } from './standing.mjs';
 import { Doubt } from './stops.mjs';
@@ -27,6 +28,9 @@ export function offerOf(file, line) {
   if (Math.abs(price * 100 / pieces - Math.round(price * 100 / pieces)) > 1e-6) throw new Error('a price of ' + price / pieces + ' has more than two decimals');
   return { text, quantity: String(pieces), price: (price / pieces).toFixed(2), unit: 'standaloneUnitPiece' };
 }
+
+/** What an offer of offerOf comes to with VAT, in cents. */
+export const centsOf = ({ price, quantity }) => Math.round(Number(price) * 100 * Number(quantity));
 
 /** Whether the business of [plan] writes quotes, and makes orders from them. */
 export const quotes = (_, { plan }) => !!plan.functions?.includes('featureCustomerQuotesTitle');
@@ -59,8 +63,10 @@ export async function sendQuote(context, { line, plan }, asOwner = ownerOf) {
       await priceWithVat(app, t, plan);
       await app.tap(t('quoteSend'));
       await app.see(t('quoteRecordAnswer'));
-      noVatOnTop(await app.words(), Math.round(Number(offer.price) * 100 * Number(offer.quantity)));
-      return { number: await newNumber(app) };
+      noVatOnTop(await app.words(), centsOf(offer));
+      const number = await newNumber(app, numbersOf(context, plan)); // the list beside it has those of before
+      sameTotal(line, number, totalIn(await app.words()), centsOf(offer));
+      return { number };
     }),
   });
 }
@@ -82,9 +88,26 @@ export async function makeOrder(context, { line, plan }, asOwner = ownerOf) {
       await app.idle();
       if (await app.has(t('orderConfirm'))) await app.tap(t('orderConfirm'));
       await app.idle();
-      return { number: await newNumber(app, new Set([quote])), quote };
+      const number = await newNumber(app, new Set([quote, ...numbersOf(context, plan)]));
+      const offered = table(file, 'Calendar').find((row) => row.ID === quoteFor(file, line));
+      sameTotal(line, number, totalIn(await app.words()), centsOf(offerOf(file, { business: plan.id, link: offered.Link, detail: offered.Detail, qty: offered.Qty })));
+      return { number, quote };
     }),
   });
+}
+
+/**
+ * Says on each line of the open draft that its price has the VAT in it. The page of a project knows only a price before VAT, and
+ * the price for the hour of the scenario has none in whole cents (65.00 would be 54.1666...): the draft is where the owner can say so.
+ */
+async function pricesWithVat(app, t) {
+  const count = (await app.words()).filter((words) => words === 'button: ' + t('lineMore')).length;
+  if (!count) throw new Error('the draft shows no line');
+  for (let nth = 0; nth < count; nth++) {
+    await app.tap(t('lineMore'), { nth });
+    await app.set(t('standaloneInvoiceLineGross'), true, { nth: -1 });
+    await app.tap(t('lineMore'), { nth }); // closed again, so that the next one is the last open one
+  }
 }
 
 /** The project of [plan] whose hours the document of [line] bills, or undefined. */
@@ -111,6 +134,7 @@ export async function billProject(context, the) {
       if (await app.has(t('projectsChoiceAll'))) await app.tap(t('projectsChoiceAll'));
       await app.tap(t('projectsCreateDraft'));
       await app.idle();
+      if (vatInPrice(plan)) await pricesWithVat(app, t);
       await app.tap(t('standaloneInvoicePreview'));
       await app.see(euros(Math.round(Number(doc.EUR) * 100)));
       noVatOnTop(await app.words(), Math.round(Number(doc.EUR) * 100));
@@ -118,6 +142,7 @@ export async function billProject(context, the) {
       await app.idle();
       const number = await numberShown(app, t);
       if (known.has(number)) throw new Doubt(line.id + ': the page shows ' + number + ', which the book has for another line');
+      sameTotal(line, number, await invoiceTotal(app, t), Math.round(Number(doc.EUR) * 100));
       return { number };
     }),
   });

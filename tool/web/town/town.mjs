@@ -3,6 +3,8 @@
 // Lives a year of a small town in the app, through its screens only. What it does and how to run it: README.md.
 //
 //   node tool/web/town/town.mjs count SCENARIO
+//   node tool/web/town/town.mjs prices SCENARIO
+//   node tool/web/town/town.mjs correct SCENARIO PLAN --only BA [--stack one]
 //   node tool/web/town/town.mjs setup SCENARIO PLAN [--only BA,MI] [--stack one] [--web build/web]
 //   node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05 [--only BA,MI] [--retry]
 //
@@ -15,10 +17,12 @@ import { fileURLToPath } from 'node:url';
 import { assertLocal, failureReport, stackOf, wordsFrom } from '../walk/guard.mjs';
 import { Book, homeOf, keepCopy } from './book.mjs';
 import { againstFile } from './compare.mjs';
+import { putRight } from './corrections.mjs';
 import { daysOf, live } from './days.mjs';
 import { enough, giveWay } from './others.mjs';
+import { pricesTable, provePrices } from './prices.mjs';
 import { countTable, readFile, readScenario } from './reader.mjs';
-import { plannedBusinesses, setUp } from './setup.mjs';
+import { enter, openAccount, plannedBusinesses, setUp } from './setup.mjs';
 import { Windows, within } from './windows.mjs';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -86,6 +90,26 @@ const COMMANDS = {
     if (!scenario) throw new Error('count needs the file of the scenario');
     console.log(countTable(readScenario(readFile(scenario))));
   },
+  /** Prints for each business whether its prices have the VAT in them, and what in the scenario proves it. */
+  prices: ([scenario]) => {
+    if (!scenario) throw new Error('prices needs the file of the scenario');
+    console.log(pricesTable(readFile(scenario)));
+  },
+  /** Puts right what the businesses of --only issued with another total than the scenario has, on the day on which they stand. */
+  correct: async ([scenario, plan]) => {
+    if (!scenario || !plan || !opt('only')) throw new Error('correct needs the scenario, the plan and --only');
+    const file = readFile(scenario), lines = readScenario(file);
+    const planned = plannedBusinesses(file, readFile(plan), opt('only').split(','));
+    await withTown(async (context) => {
+      for (const one of planned) {
+        provePrices(file, one);
+        await context.windows.only(one.owner.id);
+        await enter(await openAccount(context, one.owner), context, one.name);
+        const rows = await putRight({ ...context, file }, one, lines.filter((line) => line.business === one.id));
+        console.log(one.id + ': ' + (rows.join('\n  ') || 'nothing to put right'));
+      }
+    });
+  },
   /** Sets up the businesses of the plan, or those of --only; what is done already is left alone. */
   setup: async ([scenario, plan]) => {
     if (!scenario || !plan) throw new Error('setup needs the file of the scenario and the file of the plan');
@@ -110,6 +134,7 @@ const COMMANDS = {
     if (!scenario || !plan || !from || !to) throw new Error('live needs the scenario, the plan, --from and --to');
     const file = readFile(scenario);
     const planned = plannedBusinesses(file, readFile(plan), only);
+    for (const one of planned) provePrices(file, one);
     await withTown(async (context) => console.log(String(await live({ ...context, file, again: argv.includes('--again'), retry: argv.includes('--retry') }, planned, daysOf(readScenario(file), { from, to, only })))));
   },
 };

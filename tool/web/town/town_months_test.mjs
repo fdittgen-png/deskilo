@@ -39,7 +39,7 @@ const PLAN = { id: 'BA', name: 'Baker UAT', owner: { id: 'P1' }, outfit: { rules
 function scene(t, { there = [], pass = false } = {}) {
   const seen = [];
   const words = ['Invoice ' + BILL, 'Ada Moss €127.00', 'Ada Moss €7.00', '€7.00', 'button: Account · 1 movement, 1 to do'];
-  const app = new Proxy({ layout: async () => ({ panes: [] }), words: async () => words.filter((one) => !one.startsWith('Ada Moss') || seen.some((did) => did.includes('Issue'))).concat(there), // no bill before one is issued
+  const app = new Proxy({ amount: async () => 700, layout: async () => ({ panes: [] }), words: async () => words.filter((one) => !one.startsWith('Ada Moss') || seen.some((did) => did.includes('Issue'))).concat(there), // no bill before one is issued
     has: async (what) => pass && what.startsWith('carnetBalance') }, {
     get: (known, name) => (name === 'then' ? undefined : known[name] ?? (async (...what) => { seen.push([name, ...what.filter((w) => typeof w === 'string')].join(' ')); })),
   });
