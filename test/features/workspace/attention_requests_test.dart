@@ -35,11 +35,12 @@ import '../../helpers/test_workspace_context.dart';
 const _askedByTwoParts = {'GET /rest/v1/installation_identity?select=installation_id ': 2};
 
 /// How many requests one opening of every source takes: the figures of sixteen sources are one of them, and so are the orders
-/// between two servers, which the suppliers' and the customers' side read once together.
-const _requests = 33;
+/// between two servers, which the suppliers' and the customers' side read once together. One asks for the owner whether the business has
+/// moved, which the app reads anyway to know its first page.
+const _requests = 34;
 
 /// The same on a server without the figures: every source reads its own list, after the one question that finds it out.
-const _requestsWithoutFigures = 49;
+const _requestsWithoutFigures = 50;
 
 /// A server that has nothing waiting and notes every request. It holds its
 /// answers until [answerNext] hands them out, so no two arrive together.

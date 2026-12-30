@@ -7720,6 +7720,30 @@ A business can move to another DesKilo server. When you open it here afterwards,
 
 The owner also finds the way to **Move to another server** there.
 
+When the owner agrees that the old records are deleted, the page names the day. Go to the new server before that day: afterwards your code does not work any more.
+
+<!-- anchor: user.workspace.old-records -->
+### Old records on this server
+
+**Audience:** Owner
+
+Your business has moved, and its old records are still on the old server. You decide whether they are deleted. Without your yes they stay.
+
+1. On the old server open **What needs you** and press the line about the old records. It comes some days before the server asks you.
+2. If the page offers a file, press **Save the file** or **I do not need it**. The file holds what only the old server knows: who read which record, and payments that came late.
+3. Read what goes and what stays. The page names the server beside your business. Press **Yes, delete them** or **No, keep them**.
+4. For a yes, type the name of the business and confirm with your second factor.
+
+**Good to know**
+
+- The operator of the server sets after how many days you are asked. At first it is 30.
+- The old records are deleted seven days after your yes, during the night. Until then **Take my yes back** keeps them.
+- After a no they stay, and you are asked again later.
+- What is deleted cannot be brought back. The old server keeps the name of the business, where it is now and the day it moved. Partners there keep the orders they share with you.
+- Once the deletion begins, the codes of the old server do not work any more. Before you say yes, look on the new server who has not come yet.
+
+**See also:** [When your business has moved](#when-your-business-has-moved)
+
 <!-- anchor: user.workspace.member-before -->
 ### I was a member before
 
@@ -8993,7 +9017,7 @@ You want members to pay an outstanding bill online, into your own provider accou
 
 The keys come from the provider's own dashboard: **Client ID**, **Secret**, **Environment**, **Webhook ID** and **Return URL** for PayPal; **Secret key**, **Webhook signing secret** and **Return URL** for Stripe; **API key** and **Return URL** for Mollie and Wero. Keep test and live keys apart: all keys you enter must belong to the same mode.
 
-A real workspace takes payments with live keys only: with test keys, a member's online payment is refused. For Stripe, the webhook endpoint also listens to **charge.dispute.created** and **charge.refunded**: a payment the provider reverses (a refund or a dispute) is then marked reversed, and you correct the member's balance. Until someone who sees the finances marks it **Looked at** under **Reversed by the provider** on the payments screen, the overview says how many reversals wait.
+A real workspace takes payments with live keys only: with test keys, a member's online payment is refused. For Stripe, the webhook endpoint also listens to **charge.dispute.created** and **charge.refunded**: a payment the provider reverses (a refund or a dispute) is then marked reversed, and you correct the member's balance. Choose **refund.created**, **refund.updated**, **refund.failed**, **charge.dispute.updated**, **charge.dispute.closed**, **charge.dispute.funds_withdrawn** and **charge.dispute.funds_reinstated** as well: each refund and each dispute is then kept with its own amount, and a payment stands again when its refund failed or its dispute was won. An endpoint that sends only the first two goes on working. Until someone who sees the finances marks it **Looked at** under **Reversed by the provider** on the payments screen, the overview says how many reversals wait.
 
 An installation that only rehearses payments can set `DESKILO_ALLOW_TEST_PAYMENTS=true` in the environment of its functions, so that orders open under test keys and test-mode events are processed; it must never be set on an installation that takes real payments.
 

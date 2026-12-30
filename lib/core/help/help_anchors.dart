@@ -130,6 +130,9 @@ abstract final class HelpAnchor {
   /// Where a business is that has moved to another server.
   static const workspaceMoved = 'user.workspace.moved';
 
+  /// What the owner decides about the records that stayed on the old server.
+  static const workspaceOldRecords = 'user.workspace.old-records';
+
   /// Confirming on the new server with the code of the old one.
   static const memberBefore = 'user.workspace.member-before';
 

@@ -1,21 +1,26 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3905 -- a payment Stripe reverses (a dispute opened, a refund made at
-// Stripe) is recorded on its online payment (`mark_payment_reversed`, 0757): the
-// payment becomes `reversed`, its reason names the amount reversed, and a person
-// corrects the ledger.
+// A refund or a dispute at Stripe is kept on its online payment, each by
+// Stripe's own number (payment_adjustment_put_v1): the payment is reversed
+// while one of them took or holds money and stands again when none does.
+// Nothing is booked; a person corrects the ledger.
 //
-// The event names a charge, not the checkout session, so the session is found
-// from the charge's payment intent with the key of a workspace whose OWN
-// webhook secret signed the event (as for a payout, payout.ts). Every such
-// workspace is tried in turn (two may share one Stripe account), then the
-// installation's own secret and key. A key Stripe refuses or a transient
-// failure asks Stripe to deliver again (5xx), and so does a reversal of a
-// payment whose capture has not been recorded yet; only "no such session"
-// is acknowledged and recorded as nothing. A test-mode event records nothing.
+// The event names a payment intent, not the checkout session, so the session is
+// found with the key of a workspace whose OWN webhook secret signed the event
+// (as for a payout, payout.ts). Every such workspace is tried in turn (two may
+// share one Stripe account), then the installation's own secret and key.
 //
-// spec: docs.stripe.com "Events" (`charge.dispute.created`, `charge.refunded`),
-// "Dispute object" (`amount`, `currency`, `payment_intent`), "Charge object"
+// With the same key the payment's refunds and disputes are read whole, whatever
+// the event says: a charge names only a running total, a webhook set up earlier
+// sends perhaps only two of the events, and a report that was missed heals with
+// the next one. A list Stripe refuses for good leaves what the event itself
+// says; a passing failure asks Stripe to deliver again (5xx). A refund may come
+// before its payment: it is kept at once, and the settlement finds it.
+// Only "no such session" is acknowledged and recorded as nothing. A test-mode
+// event records nothing.
+//
+// spec: docs.stripe.com "Types of events" (`refund.*`, `charge.refunded`,
+// `charge.dispute.*`), "Refund object", "Dispute object", "Charge object"
 // (`amount_refunded`, `currency`, `payment_intent`), "List all Checkout
 // Sessions" (`payment_intent` filter) -- field names as documented, not
 // verified against a live account.
@@ -23,14 +28,24 @@ import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { toMajor } from "../_shared/money.ts";
 import { allowsTestPayments } from "../_shared/test_payments.ts";
 import { tookLate } from "../_shared/late_payment.ts";
+import { INTENT_KEY, intentIdOf, provisionalIntent } from "../_shared/provisional_intent.ts";
+import { type Adjustment, keepReport, type KeptPayment, pageOf, readOver } from "../_shared/payment_adjustments.ts";
+import { readStripeAdjustments, stripeApi, stripeDispute, stripeRefund } from "../_shared/stripe_adjustments.ts";
 import { describeError, logLine } from "../_shared/log.ts";
 
 const FN = "stripe-webhook";
 
-/** The reversal event types recorded, with the field naming the amount. */
-const REVERSALS: Record<string, string> = {
-  "charge.dispute.created": "amount",
-  "charge.refunded": "amount_refunded",
+/** The events of a refund or a dispute, with what their object is. */
+const REVERSALS: Record<string, "refund" | "charge" | "dispute"> = {
+  "refund.created": "refund",
+  "refund.updated": "refund",
+  "refund.failed": "refund",
+  "charge.refunded": "charge",
+  "charge.dispute.created": "dispute",
+  "charge.dispute.updated": "dispute",
+  "charge.dispute.closed": "dispute",
+  "charge.dispute.funds_withdrawn": "dispute",
+  "charge.dispute.funds_reinstated": "dispute",
 };
 
 export interface ReversalDeps {
@@ -46,16 +61,15 @@ type Row = Record<string, unknown>;
 export const ignoresTestEvent = (event: Row, env: (name: string) => string | undefined): boolean =>
   event.livemode === false && !allowsTestPayments(env);
 
-/** Whether [type] is a reversal event the books record. */
+/** Whether [type] is an event of a refund or a dispute. */
 export const isReversalEvent = (type: unknown): boolean =>
   typeof type === "string" && Object.hasOwn(REVERSALS, type);
 
-/** Why [event] reverses its payment, with the amount and its currency. */
-export function reversalReason(event: Row): string {
-  const type = String(event.type);
-  const object = ((event.data as Row | undefined)?.object ?? {}) as Row;
-  const currency = String(object.currency ?? "").toUpperCase();
-  const minor = object[REVERSALS[type] ?? ""];
+/** Why a refunded [charge] reverses its payment, with the sum it names. */
+function refundedReason(charge: Row): string {
+  const type = "charge.refunded";
+  const currency = String(charge.currency ?? "").toUpperCase();
+  const minor = charge.amount_refunded;
   if (!currency || typeof minor !== "number" || !Number.isSafeInteger(minor)) return type;
   try {
     return `${type} ${toMajor(minor, currency)} ${currency}`;
@@ -64,15 +78,26 @@ export function reversalReason(event: Row): string {
   }
 }
 
+/** The refunds or the dispute the event's [object] itself carries. A charge
+ * carries its refunds only for an account on an older version of Stripe. */
+function carried(kind: "refund" | "charge" | "dispute", object: Row): Adjustment[] {
+  if (kind === "refund") return stripeRefund(object);
+  if (kind === "dispute") return stripeDispute(object);
+  return (pageOf((object.refunds as Row | null | undefined)?.data) ?? []).flatMap(stripeRefund);
+}
+
+/** A checkout session, and the attempt of ours it names, if it names one. */
+type Session = { id: string; intent: string | null };
+
 /** A key Stripe refused: permanent for this key, never "no such session". */
 class KeyRefused extends Error {}
 
 /** The checkout session of [paymentIntent], read with [key]; null when Stripe
  * has none. Throws [KeyRefused] on a refused key and an Error on a transient
  * failure. */
-async function sessionOf(deps: ReversalDeps, key: string, paymentIntent: string): Promise<string | null> {
+async function sessionOf(deps: ReversalDeps, key: string, paymentIntent: string): Promise<Session | null> {
   const res = await deps.fetch(
-    `https://api.stripe.com/v1/checkout/sessions?payment_intent=${encodeURIComponent(paymentIntent)}&limit=1`,
+    `${stripeApi(deps.env)}/v1/checkout/sessions?payment_intent=${encodeURIComponent(paymentIntent)}&limit=1`,
     { headers: { Authorization: `Bearer ${key}` } },
   );
   if (res.status === 404) return null;
@@ -80,10 +105,12 @@ async function sessionOf(deps: ReversalDeps, key: string, paymentIntent: string)
   if (!res.ok) throw new Error(`stripe session read ${res.status}`);
   const body = (await res.json()) as Row;
   const first = ((body.data ?? []) as Row[])[0];
-  return typeof first?.id === "string" ? first.id : null;
+  return typeof first?.id === "string"
+    ? { id: first.id, intent: intentIdOf((first.metadata as Row | null | undefined)?.[INTENT_KEY]) }
+    : null;
 }
 
-/** Records the reversal of [event]. [verify] says whether a secret signed the
+/** Keeps the refunds and disputes of the payment [event] names. [verify] says whether a secret signed the
  * event. Answers like the rest of the webhook: 2xx handled or not ours, 5xx
  * retry. */
 export async function handleReversal(
@@ -125,7 +152,8 @@ export async function handleReversal(
     logLine("info", FN, "reversal_no_payment_intent_ignoring");
     return new Response("ok", { status: 200 });
   }
-  let session: string | null = null;
+  let session: Session | null = null;
+  let sessionKey = "";
   let unread = false;
   for (const key of keys) {
     try {
@@ -135,29 +163,47 @@ export async function handleReversal(
       unread = true;
       continue;
     }
-    if (session) break;
+    if (session) {
+      sessionKey = key;
+      break;
+    }
   }
   if (!session) {
     if (unread) return new Response("session_read_failed", { status: 500 });
     logLine("info", FN, "reversal_no_session_of_ours_ignoring");
     return new Response("ok", { status: 200 });
   }
-  const kind = event.type === "charge.refunded" ? "refund" : "chargeback";
-  if (await tookLate(admin, FN, { provider: "stripe", number: session, kind })) return new Response("ok", { status: 200 });
-  const { data: state, error: markError } = await admin.rpc("mark_payment_reversed", {
-    p_provider: "stripe",
-    p_order_id: session,
-    p_reason: reversalReason(event),
-  });
-  if (markError) {
-    logLine("error", FN, "reversal_record_failed", { error: describeError(markError) });
+  const carries = REVERSALS[String(event.type)];
+  const kind = carries === "dispute" ? "chargeback" : "refund";
+  if (await tookLate(admin, FN, { provider: "stripe", number: session.id, kind })) return new Response("ok", { status: 200 });
+  const byColumn = (column: string, value: string) =>
+    admin.from("payment_intents").select("id, provider, order_id").eq("provider", "stripe").eq(column, value).maybeSingle<KeptPayment>();
+  let found = await byColumn("order_id", session.id);
+  // An attempt whose order request got no certain answer does not know its
+  // session yet: the payment's own notice places it, and this one comes again.
+  // One that knows its session is not this session's.
+  const waiting = !found.error && !found.data ? await provisionalIntent<{ id: string }>(admin, ["stripe"], session.intent, "id") : null;
+  // It may have got its session between the two reads: by the session once more.
+  if (waiting && !waiting.error && !waiting.data && session.intent) found = await byColumn("order_id", session.id);
+  if (found.error || waiting?.error) {
+    logLine("error", FN, "reversal_intent_lookup_failed");
+    return new Response("not_ready", { status: 500 });
+  }
+  const payment = found.data;
+  if (!payment) {
+    logLine("info", FN, waiting?.data ? "reversal_session_not_placed_yet_retry" : "reversal_unknown_session_ignoring", { session: session.id });
+    return waiting?.data ? new Response("not_ready", { status: 503 }) : new Response("ok", { status: 200 });
+  }
+  let reading;
+  try {
+    reading = await readStripeAdjustments(deps.fetch, stripeApi(deps.env), sessionKey, paymentIntent);
+  } catch (e) {
+    logLine("error", FN, "reversal_lists_read_failed", { error: describeError(e) });
+    return new Response("lists_read_failed", { status: 500 });
+  }
+  const sums = carries === "charge" ? [{ kind: "refund" as const, reason: refundedReason(object) }] : [];
+  if (!(await keepReport(admin, FN, payment, readOver(carried(carries, object), reading), sums))) {
     return new Response("reversal_record_failed", { status: 500 });
   }
-  if (state === "created") {
-    // The capture is not recorded yet: Stripe delivers this again.
-    logLine("info", FN, "reversal_before_its_capture_retry", { session });
-    return new Response("not_ready", { status: 503 });
-  }
-  logLine("info", FN, "reversal_payment_reversed", { session, type: event.type });
   return new Response("ok", { status: 200 });
 }

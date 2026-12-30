@@ -104,9 +104,10 @@ select is(pg_temp.writes(format('insert into public.record_origins (move_id, wor
 select is(pg_temp.as_user(1, format('select public.operator_wake_business_v1(%L)::text', pg_temp.shop('Moved shop'))), 'ERR DKR26 arrived', 'and it is not woken before it is switched over');
 -- business_move_people_v1 has the word as a key of its answer and asks for no reason.
 -- The reason is looked at by the calls of the operator and by what tells it, and by nothing that lets a business work.
--- business_move_people_v1 asks for no reason: the word is the name of a line in its answer.
+-- business_move_people_v1 asks for no reason: the word is the name of a line in its answer. businesses_back asks, so that a business that
+-- came back by a move of its own is not taken for one that a restored backup brought.
 select is((select string_agg(p.proname, ', ' order by p.proname collate "C") from pg_proc p where p.pronamespace = 'public'::regnamespace and p.prosrc ~ '''arrived'''),
-  'business_connections_v1, business_move_people_v1, business_move_start, operator_rest_business_v1, operator_wake_business_v1', 'only the start of its move and the calls of the operator treat a business that arrived otherwise than one that rests for another reason');
+  'business_connections_v1, business_move_people_v1, business_move_start, businesses_back, operator_rest_business_v1, operator_wake_business_v1', 'only the start of its move and the calls of the operator treat a business that arrived otherwise than one that rests for another reason');
 select is(pg_temp.writes(format('update public.levels set name = ''First'' where workspace_id = %L', pg_temp.shop('Other shop'))), '0', 'the other business works on');
 select * from finish();
 rollback;

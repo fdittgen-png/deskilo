@@ -35,7 +35,11 @@ class _Harness {
     this.signedIn = true,
     this.mine = const {'ws-a', 'ws-b'},
     this.connected = const {},
+    this.lists = true,
   });
+
+  /// Whether a connected server still lists the business for the account.
+  final bool lists;
 
   final bool signedIn;
   final Set<String> mine;
@@ -49,7 +53,7 @@ class _Harness {
             homeInstallationId: 'inst-home',
             homeWorkspaceIds: () async => mine,
             connectedSourceOf: (id) async => connected[id],
-            verifyConnected: (_, _) async => true,
+            verifyConnected: (_, _) async => lists,
           )
         : null,
     selectLocal: selected.add,
@@ -74,6 +78,23 @@ void main() {
     expect(h.selected, isEmpty);
     expect(h.went, [kMeHome]);
   });
+
+  for (final kind in ['business_moved', 'old_records_question', 'old_records_goes']) {
+    test('$kind opens the page of the move, and the same page when nobody belongs to the business here any more', () async {
+      final h = _Harness();
+      await h.opener.open(_tap('inst-home', 'ws-a', kind: kind));
+      expect(h.selected, ['ws-a']);
+      expect(h.went, ['/moved']);
+      final gone = _Harness(mine: {'ws-b'});
+      await gone.opener.open(_tap('inst-home', 'ws-a', kind: kind));
+      expect(gone.selected, isEmpty);
+      expect(gone.went, ['/moved/ws-a?server=inst-home']);
+      final connected = _Harness(connected: {'inst-c': 'https://c.example'}, lists: false);
+      await connected.opener.open(_tap('inst-c', 'ws-a', kind: kind));
+      expect(connected.selected, isEmpty);
+      expect(connected.went, ['/moved/ws-a?server=inst-c'], reason: 'the server that sent it is asked, not the one that is open');
+    });
+  }
 
   test('signed out: neutral landing, nothing selected', () async {
     final h = _Harness(signedIn: false);

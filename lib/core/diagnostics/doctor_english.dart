@@ -38,6 +38,7 @@ String _probeEnglish(DoctorProbe probe) => switch (probe) {
   DoctorProbe.appUrl => 'App address of the functions',
   DoctorProbe.factDelivery => 'Membership fact delivery',
   DoctorProbe.jobs => 'Jobs of the database',
+  DoctorProbe.movedBack => 'Businesses that moved',
 };
 
 const String _install =
@@ -99,6 +100,18 @@ String _authFix(List<Object> facts) =>
             'that gives it, or take it back.',
       ),
     };
+
+/// The title and detail of a finding about what the database says of itself: its jobs, or a business that came back.
+({String title, String detail}) _databaseEnglish(DoctorWords words, List<Object> f) => words == DoctorWords.jobs ? _jobsEnglish(f) : _movedBackEnglish(f);
+
+/// The title and detail of a finding about a business that moved and is here again; [f] is its name, its address now and whether it is at
+/// rest here. The name stands in the detail alone: a scheduled run publishes the titles.
+({String title, String detail}) _movedBackEnglish(List<Object> f) => (
+  title: 'A business that moved is here again',
+  detail:
+      '${f[0]} lives at ${f[1]} now; a restored backup brought its old records back.$_pad'
+      '${f[2] == true ? 'It stays at rest here, and its owner is asked again before they are deleted.' : 'It is put to rest in the coming night. Until then, what is entered here is missing on the new server.'}',
+);
 
 /// The title and detail of a finding about the jobs of the database; [f] is a [JobCheck], the names of the jobs, a number
 /// and the time since when. The command line names the jobs as the scheduler does, without deskilo-.
@@ -251,7 +264,7 @@ String _authFix(List<Object> facts) =>
           'Fix: raise federation.fact_drain_batch (or lengthen the refresh period) '
           'so that batch x period / 60 exceeds the live relationships.',
     ),
-    DoctorWords.jobs => _jobsEnglish(f),
+    DoctorWords.jobs || DoctorWords.movedBack => _databaseEnglish(finding.words!, f),
     DoctorWords.pushOwn || DoctorWords.pushForeign => _pushEnglish(finding.words!, f[0]),
     DoctorWords.appUrlMissing ||
     DoctorWords.appUrlForeign => _appUrlEnglish(finding.words!, f[0]),

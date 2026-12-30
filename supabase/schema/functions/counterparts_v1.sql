@@ -14,7 +14,7 @@ begin
   v_may := public.interworkspace_rights(p_workspace_id);
   return coalesce((
     select jsonb_agg(public.interworkspace_side(x.o, x.side) || jsonb_build_object(
-        'id', (x.o).id, 'side', x.side, 'partner_id', case when not x.received then x.partner end, 'partner_name', w.name, 'origin', (x.o).origin, 'received', x.received,
+        'id', (x.o).id, 'side', x.side, 'partner_id', case when not x.received then x.partner end, 'partner_name', coalesce(w.name, public.business_name_kept(x.partner)), 'origin', (x.o).origin, 'received', x.received,
         'state', case when (x.o).state <> 'refused' and not s.stands then 'ended' else (x.o).state end,
         'can_answer', x.received and (x.o).state = 'proposed' and s.stands and public.interworkspace_current(x.o),
         'can_add_items', x.side = 'buyer' and x.received and v_may.adds and (x.o).state in ('proposed', 'linked') and s.stands,
@@ -37,7 +37,7 @@ begin
             union all
             select o, 'buyer', o.origin <> 'purchase_order', o.workspace_id from public.interworkspace_orders o
              where o.buyer_workspace_id = p_workspace_id and v_may.buys) x
-      join public.workspaces w on w.id = x.partner
+      left join public.workspaces w on w.id = x.partner
       left join public.party_links pl on pl.id = (x.o).party_link_id and pl.workspace_id = (x.o).buyer_workspace_id
       left join public.billing_party_links bl on bl.id = (x.o).billing_link_id and bl.workspace_id = (x.o).workspace_id
      cross join lateral (select public.interworkspace_stands(x.o) as stands) s), '[]'::jsonb);

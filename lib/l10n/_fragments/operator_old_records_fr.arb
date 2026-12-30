@@ -1,0 +1,21 @@
+{
+  "operatorRecordsTitle": "Entreprises parties sur un autre serveur",
+  "operatorRecordsText": "Leurs anciennes données restent sur ce serveur jusqu’à ce que le propriétaire de l’entreprise accepte leur suppression. Lui seul peut dire oui.",
+  "operatorRecordsEmpty": "Aucune entreprise n’a quitté ce serveur.",
+  "operatorRecordsMoved": "Sur {address} depuis le {date}.",
+  "operatorRecordsSize": "Dernière copie : {rows} enregistrements, {files} fichiers.",
+  "operatorRecordsWaits": "Le propriétaire sera interrogé le {date}.",
+  "operatorRecordsAsked": "Le propriétaire est interrogé depuis le {date} et n’a pas encore répondu.",
+  "operatorRecordsAgreed": "Le propriétaire a accepté. Les données seront supprimées à partir du {date}.",
+  "operatorRecordsRuns": "Les données sont en cours de suppression : {rows} enregistrements supprimés.",
+  "operatorRecordsFiles": "Les {rows} enregistrements sont supprimés. Les fichiers sont en cours de suppression.",
+  "operatorRecordsDone": "Tout a été supprimé le {date}.",
+  "operatorRecordsUndecided": "Rien n’est encore supprimé : cette version du serveur ne sait pas quoi faire de {what}. Mettez le serveur à jour ; si cela persiste, signalez ces noms.",
+  "operatorRecordsFileLeft": "Un fichier n’a pas encore pu être supprimé. Le serveur réessaie de lui-même.",
+  "operatorRecordsBusy": "Les données étaient en cours d’utilisation. Le serveur réessaie de lui-même.",
+  "operatorRecordsStopped": "La suppression s’est arrêtée. Le serveur réessaie de lui-même ; si cela persiste, signalez ce code : {what}",
+  "operatorRecordsAsk": "Interroger de nouveau le propriétaire",
+  "operatorRecordsAskedNow": "Le propriétaire de {business} est interrogé dès maintenant.",
+  "operatorRecordsNotAsked": "Le propriétaire n’a pas été interrogé. Veuillez réessayer.",
+  "operatorRecordsBack": "L’entreprise est de nouveau ici. Plus rien d’elle n’est supprimé, et ses fichiers restent."
+}

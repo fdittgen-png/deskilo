@@ -60,6 +60,8 @@ create temp table need_not_ask (name text primary key, because text not null);
 insert into need_not_ask values
   ('federation_retention_purge', 'clears the messages between servers about persons, no row of a business'),
   ('membership_snapshot_issue', 'says for the whole server who is a member where, from what it keeps of them; no row of a business'),
+  ('business_old_records_go', 'goes only through businesses that moved away and whose owner said yes: they rest, and that is when their old records go'),
+  ('business_old_files_claim_v1', 'names the files of a business whose rows are gone: there is none left that could rest'),
   ('till_terminal_claim_v1', 'a till that connects, no job; the guard refuses it'),
   ('trace_timings_purge', 'clears a measurement of this server'),
   ('payment_reconciliation_tick', 'clears its own runs and wakes the server function, whose claim asks'),

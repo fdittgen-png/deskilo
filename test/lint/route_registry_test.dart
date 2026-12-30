@@ -81,6 +81,7 @@ const Map<String, String> _notWorkspace = {
   '/organisation/:id/overview': 'account — an organisation\'s houses side by side, across businesses (#4007)',
   '/scan-join': 'account',
   '/member-before': 'account',
+  '/moved/:business': 'account — where a business is whose old records are gone here: the person belongs to it no more',
   '/mcp/confirm/:id': 'account',
   '/assistants': 'account',
   '/database/assistant-approvals': 'account',

@@ -176,6 +176,8 @@ abstract final class SettingDefaults {
   static const int instanceMoveRestMinutes = 120;
   /// `instance.new_businesses`
   static const String instanceNewBusinesses = 'open';
+  /// `instance.old_records_days`
+  static const int instanceOldRecordsDays = 30;
   /// `kpi.capacity_range_days`
   static const int kpiCapacityRangeDays = 400;
   /// `kpi.finance_range_months`

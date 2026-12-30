@@ -133,6 +133,9 @@ class JsonReader {
     return value is num ? value.toDouble() : _shape(key, 'double?');
   }
 
+  /// A boolean that is null where the question does not arise.
+  bool? boolOrNull(String key) => json[key] == null ? null : boolOr(key, fallback: false);
+
   /// A boolean the wire may omit: [fallback] then.
   bool boolOr(String key, {required bool fallback}) {
     final value = json[key];

@@ -15,6 +15,8 @@ type Call = { fn: string; args: Record<string, unknown> };
 function fakeService(opts: {
   claim: unknown[];
   remove?: (paths: string[]) => { data: unknown; error: unknown };
+  /** What may still go of the names of one batch; all of them unless a test says otherwise. */
+  still?: (names: string[]) => { data: unknown; error: unknown };
 }) {
   const calls: Call[] = [];
   const removals: string[][] = [];
@@ -24,8 +26,12 @@ function fakeService(opts: {
       args: Record<string, unknown>,
     ): Promise<{ data: unknown; error: unknown }> {
       calls.push({ fn, args });
-      if (fn === "invoice_originals_sweep_claim_v1") {
+      if (fn === "invoice_originals_sweep_claim_v1" || fn === "business_old_files_claim_v1") {
         return Promise.resolve({ data: opts.claim, error: null });
+      }
+      if (fn === "business_old_files_still_v1") {
+        const names = args.p_names as string[];
+        return Promise.resolve(opts.still ? opts.still(names) : { data: names, error: null });
       }
       if (fn === "maintenance_finish_v1") {
         return Promise.resolve({ data: true, error: null });
@@ -201,4 +207,59 @@ Deno.test("#4412 maintenance: a thrown error answers the envelope and no interna
   } finally {
     console.error = saved;
   }
+});
+
+Deno.test("the files of a deleted business go bucket by bucket, and one that fails is named", async () => {
+  const fake = fakeService({
+    claim: [{ lease_token: "t", files: [{ bucket: "floor-plans", name: "b/plan.png" }, { bucket: "bank-statements", name: "b/one.csv" }] }],
+    remove: (paths) => ({ data: [], error: paths[0].endsWith(".csv") ? "down" : null }),
+  });
+  const { status, body } = await run(fake, { [MAINTENANCE_SECRET_HEADER]: SECRET }, "old-records-files");
+  assertEquals(status, 200);
+  assertEquals(fake.removals, [["floor-plans", "b/plan.png"], ["bank-statements", "b/one.csv"]]);
+  assertEquals([body.candidates, body.removed, body.failures], [2, 1, 1]);
+});
+
+Deno.test("the second of three files fails: the third goes all the same, and one is left for the next night", async () => {
+  const fake = fakeService({
+    claim: [{
+      lease_token: "t",
+      files: [{ bucket: "bank-statements", name: "b/one.csv" }, { bucket: "floor-plans", name: "b/two.png" }, { bucket: "invoice-originals", name: "b/three.pdf" }],
+    }],
+    remove: (paths) => ({ data: [], error: paths[0].endsWith("two.png") ? "down" : null }),
+  });
+  const { body } = await run(fake, { [MAINTENANCE_SECRET_HEADER]: SECRET }, "old-records-files");
+  assertEquals(fake.removals.length, 3);
+  assertEquals([body.candidates, body.removed, body.failures], [3, 2, 1]);
+  assertEquals(finish(fake)!.p_failures, [{ item: "b/two.png", reason: "remove_failed" }]);
+});
+
+Deno.test("another run holds the files: nothing is removed", async () => {
+  const fake = fakeService({ claim: [] });
+  const { body } = await run(fake, { [MAINTENANCE_SECRET_HEADER]: SECRET }, "old-records-files");
+  assertEquals([body.skipped, fake.removals], ["leased", []]);
+});
+
+Deno.test("a business that comes back between two batches keeps the rest of its files", async () => {
+  const names = Array.from({ length: 50 }, (_, i) => `b/${String(i).padStart(2, "0")}.png`);
+  let asked = 0;
+  const fake = fakeService({
+    claim: [{ lease_token: "t", files: names.map((name) => ({ bucket: "floor-plans", name })) }],
+    still: (batch) => ({ data: asked++ === 0 ? batch : [], error: null }),
+  });
+  const { body } = await run(fake, { [MAINTENANCE_SECRET_HEADER]: SECRET }, "old-records-files");
+  assertEquals(fake.removals, [["floor-plans", ...names.slice(0, 20)]]);
+  assertEquals([body.candidates, body.removed, body.failures], [50, 20, 30]);
+  assertEquals((finish(fake)!.p_failures as unknown[])[0], { item: names[20], reason: "kept" });
+  const ask = fake.calls.find((c) => c.fn === "business_old_files_still_v1")!.args;
+  assertEquals([ask.p_lease, ask.p_bucket], ["t", "floor-plans"]);
+});
+
+Deno.test("when the database does not say what may still go, nothing goes", async () => {
+  const fake = fakeService({
+    claim: [{ lease_token: "t", files: [{ bucket: "floor-plans", name: "b/plan.png" }] }],
+    still: () => ({ data: null, error: "down" }),
+  });
+  const { body } = await run(fake, { [MAINTENANCE_SECRET_HEADER]: SECRET }, "old-records-files");
+  assertEquals([fake.removals, body.removed, body.failures], [[], 0, 1]);
 });
