@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- 1530: a row that takes the time by itself gets the time of its business. A moment that is handed in stays, a business in real time
+-- 1533: a row that takes the time by itself gets the time of its business. A moment that is handed in stays, a business in real time
 -- keeps the time of the server, and an issued invoice carries one moment, in its signed form and in its row. Rolled back.
 begin;
 select no_plan();

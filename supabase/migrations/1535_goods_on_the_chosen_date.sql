@@ -81,4 +81,4 @@ select pg_temp.by_line('finish_purchase_order_send', 'v_send.workspace_id', 1, '
 select pg_temp.by_line('remote_order_settled', 'o.workspace_id', 3, 'settled_at', 2, 'the way to another server');
 select pg_temp.by_line('remote_order_withdraw_v1', 'r.workspace_id', 2, 'settled_at', 1, 'the way to another server');
 
-select public.set_deskilo_schema_version(1532);
+select public.set_deskilo_schema_version(1535);

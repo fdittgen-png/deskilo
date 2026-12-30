@@ -320,4 +320,4 @@ select pg_temp.patch('vat_return_parts', array[
   [$a$vat_tax_point_policy(coalesce(inv.legal_snapshot ->> 'seller_country', ''))$a$, $a$vat_tax_point_policy_on(coalesce(inv.legal_snapshot ->> 'seller_country', ''), public.business_country_day(p_workspace_id))$a$],
   [$a$vat_tax_point_basis(v_country, v_option)$a$, $a$vat_tax_point_basis_on(v_country, v_option, public.business_country_day(p_workspace_id))$a$]]);
 
-select public.set_deskilo_schema_version(1530);
+select public.set_deskilo_schema_version(1533);

@@ -71,4 +71,4 @@ select pg_temp.by_line('counter_tse_outage_reopen_v1', '', 0, 'now', 1, 'an outa
 select pg_temp.by_line('counter_tse_outage_state', '', 0, 'now', 1, 'an outage lasts real hours');
 select pg_temp.by_line('counter_tse_record_v1', '', 0, 'now', 2, 'an outage lasts real hours');
 
-select public.set_deskilo_schema_version(1531);
+select public.set_deskilo_schema_version(1534);
