@@ -5,6 +5,7 @@
 // honestly where this file is NOT the accepted one.
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/e_invoice_routing.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show CustomerCapacity, InvoiceLegal;
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -52,5 +53,29 @@ void main() {
     expect(route.businessChannel, 'Peppol');
     expect(route.publicChannel, 'Peppol',
         reason: 'Directive 2014/55/EU: every public buyer can receive one');
+  });
+
+  test('a bill may go out electronically unless its buyer is a private person or its country has no channel', () {
+    final reference = ActiveTaxReference.current;
+    bool may(String country, CustomerCapacity buyer) =>
+        billMayGoElectronically(sellerCountry: country, buyer: buyer, reference: reference);
+    expect(may('FR', CustomerCapacity.business), isTrue);
+    expect(may('FR', CustomerCapacity.consumer), isFalse);
+    expect(may('CH', CustomerCapacity.business), isFalse);
+    expect(may('FR', CustomerCapacity.unknown), isTrue, reason: 'nobody said that it is a private person');
+    expect(may(' ', CustomerCapacity.business), isTrue, reason: 'an unknown country is not one without a channel');
+    expect(
+      billMayGoElectronically(sellerCountry: 'CH', buyer: CustomerCapacity.business, reference: null),
+      isTrue,
+      reason: 'the table of the countries was not read yet',
+    );
+  });
+
+  test('what a customer said of themselves goes before what the business says of its customers', () {
+    CustomerCapacity stated(String? own, String most) =>
+        CustomerCapacity.stated(own, legal: InvoiceLegal.fromJson({'customer_capacity': most}));
+    expect(stated('business', 'consumer'), CustomerCapacity.business);
+    expect(stated(null, 'consumer'), CustomerCapacity.consumer);
+    expect(stated('', ''), CustomerCapacity.unknown);
   });
 }
