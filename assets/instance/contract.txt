@@ -2543,7 +2543,7 @@ constraint members.members_customer_capacity_check CHECK (((customer_capacity IS
 constraint members.members_customer_group_id_fkey FOREIGN KEY (workspace_id, customer_group_id) REFERENCES customer_groups(workspace_id, id)
 constraint members.members_customer_has_no_login CHECK (((status <> 'customer'::text) OR (user_id IS NULL)))
 constraint members.members_default_payment_method_check CHECK (((default_payment_method IS NULL) OR (default_payment_method = ANY (payment_method_ids()))))
-constraint members.members_group_only_on_customer CHECK (((customer_group_id IS NULL) OR (status = ANY (ARRAY['customer'::text, 'active'::text, 'paused'::text, 'exited'::text]))))
+constraint members.members_group_only_on_customer CHECK (((customer_group_id IS NULL) OR (status = ANY (ARRAY['customer'::text, 'active'::text, 'paused'::text, 'exited'::text, 'pending'::text]))))
 constraint members.members_home_site_id_fkey FOREIGN KEY (home_site_id) REFERENCES sites(id) ON DELETE SET NULL
 constraint members.members_joined_into_fkey FOREIGN KEY (joined_into) REFERENCES members(id)
 constraint members.members_managed_by_fkey FOREIGN KEY (managed_by) REFERENCES auth.users(id) ON DELETE SET NULL
@@ -7741,12 +7741,12 @@ routine public.member_vies_verified(p_member_id uuid, p_vat_id text) -> boolean 
 routine public.member_workspaces_without_external_level() -> SETOF uuid | function | definer | stable | exec:authenticated,service_role | body:c11e8a71b80a
 routine public.members_administrator_holding() -> trigger | function | definer | volatile | exec:service_role | body:c7f82b3888a8
 routine public.members_customer_frozen() -> trigger | function | invoker | volatile | exec:service_role | body:1ab650aa6854
-routine public.members_customer_group_rules() -> trigger | function | invoker | volatile | exec:service_role | body:8ef0910225ad
+routine public.members_customer_group_rules() -> trigger | function | invoker | volatile | exec:service_role | body:ad970c9733dd
 routine public.members_invitation_roles() -> trigger | function | definer | volatile | exec:service_role | body:bd2f17c947c3
 routine public.members_joined_frozen() -> trigger | function | invoker | volatile | exec:service_role | body:cf762e637d48
 routine public.members_left_since(p_workspace_id uuid, p_day date) -> SETOF uuid | function | definer | stable | exec:service_role | body:156b24770ce8
 routine public.members_mcp_invalidate() -> trigger | function | definer | volatile | exec:service_role | body:780fabdcf82f
-routine public.members_mirror_to_twin() -> trigger | function | definer | volatile | exec:service_role | body:8de2272104f1
+routine public.members_mirror_to_twin() -> trigger | function | definer | volatile | exec:service_role | body:bedd100ddcbd
 routine public.members_permitted(p_workspace_id uuid, p_permissions text[]) -> TABLE(permission text, member_id uuid) | function | definer | stable | exec:service_role | body:a90585329617
 routine public.members_prod_access_guard() -> trigger | function | definer | volatile | exec:authenticated,service_role | body:508694403539
 routine public.members_rebalance_credits() -> trigger | function | definer | volatile | exec:service_role | body:d6752f083c11

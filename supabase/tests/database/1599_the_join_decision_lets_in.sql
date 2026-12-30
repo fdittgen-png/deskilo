@@ -3,7 +3,7 @@
 -- Who waits to be let in is let in by the join decision, and so is somebody who left and is taken back. Each row below
 -- is one business with its own rule for joining, one person who asks and one who left. Rolled back.
 begin;
-select plan(56);
+select plan(61);
 
 create or replace function pg_temp.uid(p text) returns uuid language sql immutable as $$ select md5('joins-' || p)::uuid $$;
 create or replace function pg_temp.act(p text, p_assistant boolean default false) returns void language sql as $$
@@ -25,7 +25,7 @@ begin
   insert into public.workspaces (name, country_code, currency_code, timezone, created_by, environment, pair_id)
   values ('JOINS-' || p, 'FR', 'EUR', 'Europe/Paris', pg_temp.uid('owner'), p_env, p_pair) returning id into v_ws;
   if p_pair is not null then
-    update public.workspaces set role_permissions = coalesce(role_permissions, '{}'::jsonb) || '{"member": ["accessProd"]}' where id = v_ws;
+    update public.workspaces set role_permissions = coalesce(role_permissions, '{}'::jsonb) || '{"member": ["accessProd"], "admin": ["accessProd", "manageMembers"]}' where id = v_ws;
   end if;
   insert into public.members (workspace_id, user_id, is_owner, is_admin, status, co_owner, managed_access, managed_name,
                               joined_at, member_number, subscription_pct)
@@ -169,6 +169,12 @@ select is(pg_temp.open('one', 'nologin'), 'member_join', 'one request, also wher
 select is(pg_temp.say('one', 'admin', 'nologin', true) || ' ' || pg_temp.terms('one', 'nologin'), 'said active f none J-6 100 0', 'whose yes lets the person in as a new member');
 
 -- an administrator asks: somebody else decides, and meanwhile the person has no right
+-- they were a customer of a group too
+insert into public.billing_parties (member_id, workspace_id, company, country_code)
+values (pg_temp.mid('one', 'login'), pg_temp.ws('one'), 'Old', 'FR') on conflict do nothing;
+insert into public.customer_groups (id, workspace_id, code, name) values (pg_temp.uid('group'), pg_temp.ws('one'), 'O', 'Old');
+update public.members set customer_group_id = pg_temp.uid('group') where id = pg_temp.mid('one', 'login');
+select isnt((select customer_group_id from public.members where id = pg_temp.mid('one', 'login')), null, 'a former customer of a group');
 create temp table before_return as select pg_temp.whole('one', 'login') as whole;
 select is(pg_temp.ask('one', 'admin', 'login', 'active', pg_temp.uid('request')), 'pending true with its request', 'an administrator''s request waits');
 select is(pg_temp.ask('one', 'admin', 'login', 'active', pg_temp.uid('request')), 'pending true with its request', 'the same request again has the same answer');
@@ -222,6 +228,34 @@ select is(pg_temp.ask('real side', 'owner', 'login', 'active') || ' ' || pg_temp
   'pending false active f none J-5 100 0', 'one side of a pair takes the person back');
 select is((select concat_ws(' ', status, is_admin, co_owner) from public.members where id = pg_temp.mid('test side', 'login')),
   'exited f none', 'the other side stays left, without the rights of before');
+
+-- the pair follows a membership that runs. One side has an ended membership with a right, the other a plain one that runs;
+-- the person is asked for on the ended side, declined, asked for again and let in
+create or replace function pg_temp.flags(p text, p_who text) returns text language sql as $$
+  select concat_ws(' ', is_admin, co_owner) from public.members where id = pg_temp.mid(p, p_who)
+$$;
+create or replace function pg_temp.pair_walk(p_flag text, p_ended text, p_runs text) returns text language plpgsql as $$
+declare v_a text := p_flag || ' ' || p_ended; v_b text := p_flag || ' ' || p_runs; v_out text := ''; v_yes boolean;
+begin
+  perform pg_temp.biz(v_a, 1, false, true, false, p_ended, pg_temp.uid(p_flag || p_ended));
+  update public.members set is_admin = p_flag = 'administrator', co_owner = case when p_flag = 'co-owner' then 'active' else 'none' end
+   where id = pg_temp.mid(v_a, 'login');
+  perform pg_temp.biz(v_b, 1, false, true, false, p_runs, pg_temp.uid(p_flag || p_ended));
+  update public.members set is_admin = false, co_owner = 'none' where id = pg_temp.mid(v_b, 'login');
+  perform set_config('deskilo.member_return', pg_temp.mid(v_b, 'login')::text, true);
+  update public.members set status = 'active' where id = pg_temp.mid(v_b, 'login');
+  perform set_config('deskilo.member_return', '', true);
+  foreach v_yes in array array[false, true] loop
+    v_out := v_out || pg_temp.ask(v_a, 'admin', 'login', 'active') || ': '
+      || pg_temp.flags(v_b, 'login');
+    v_out := v_out || ', ' || pg_temp.say(v_a, 'owner', 'login', v_yes) || ' ' || pg_temp.status(v_a, 'login') || ': '
+      || pg_temp.flags(v_b, 'login') || '; ';
+  end loop;
+  return v_out;
+end $$;
+select is(pg_temp.pair_walk(f, e, r), 'pending true with its request: f none, said exited: f none; pending true with its request: f none, said active: f none; ',
+    format('an ended %s of the %s side leaves the plain membership of the other side plain', f, e))
+  from unnest(array['administrator', 'co-owner']) f, (values ('prod', 'dev'), ('dev', 'prod')) s(e, r);
 
 -- a return asked as a change of status goes the way of the join decision when it is confirmed
 select is(pg_temp.say('old', 'owner', 'login', true, 'member_status_change') || ' ' || pg_temp.terms('old', 'login'),

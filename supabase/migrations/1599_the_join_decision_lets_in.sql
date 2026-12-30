@@ -15,6 +15,11 @@ begin
 end;
 $f$;
 
+-- a former customer of a group may wait to be let in, their record as it was
+alter table public.members drop constraint members_group_only_on_customer,
+  add constraint members_group_only_on_customer
+    check (customer_group_id is null or status in ('customer', 'active', 'paused', 'exited', 'pending'));
+
 -- ── the steps of a return ──
 -- Somebody who left waits to be let in again: the row is as it was, only its status says that they wait.
 create or replace function public.member_return_asked(p_member uuid) returns void
@@ -277,6 +282,23 @@ begin
     $n$perform public.member_return_asked(v_returning);\1is_admin = public.members.is_admin or (v_returning is null and excluded.is_admin)$n$),
     $p$'claimed', v_bound is not null,$p$, $n$'claimed', v_bound is not null, 'returning', v_returning is not null,$n$);
   if v_def is null then raise exception 'place not found once: join_workspace' using errcode = 'DKN02'; end if;
+  execute v_def;
+
+  -- the pair follows a membership that runs: a row that waits or has left hands nothing on
+  v_def := pg_temp.place_replace(pg_temp.place_replace(
+    pg_get_functiondef('public.members_mirror_to_twin()'::regprocedure),
+    $p$  if not exists \(select 1 from public\.members where workspace_id = v_twin\.id and user_id = new\.user_id\) then$p$,
+    $n$  if not exists (select 1 from public.members where workspace_id = v_twin.id and user_id = new.user_id) then
+    if tg_op = 'UPDATE' and new.status not in ('active', 'paused') then return new; end if;$n$),
+    $p$if v_ws\.environment = 'prod' then$p$, $n$if v_ws.environment = 'prod' and new.status in ('active', 'paused') then$n$);
+  if v_def is null then raise exception 'place not found once: members_mirror_to_twin' using errcode = 'DKN02'; end if;
+  execute v_def;
+
+  -- a former customer who waits keeps their group until they are let in
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.members_customer_group_rules()'::regprocedure),
+    $p$not \(new\.status in \('active', 'paused', 'exited'\)$p$,
+    $n$not ((new.status in ('active', 'paused', 'exited') or (old.status = 'exited' and new.status = 'pending'))$n$);
+  if v_def is null then raise exception 'place not found once: members_customer_group_rules' using errcode = 'DKN02'; end if;
   execute v_def;
 
   -- an assistant reads why somebody who left or who waits is not changed
