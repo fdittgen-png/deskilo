@@ -70,8 +70,14 @@ class ProjectTeamRate extends ConsumerWidget {
 @visibleForTesting
 Future<void> openProjectTeamRate(BuildContext context, String workspaceId, ProjectEntry entry, String name) => askProjectPrice(
   context,
-  (title: context.l10n.projectTeamRateOf(name), above: null, submit: null, help: context.l10n.projectTeamRateHelp),
-  name: _form,
+  (
+    name: _form,
+    title: context.l10n.projectTeamRateOf(name),
+    above: null,
+    submit: null,
+    help: context.l10n.projectTeamRateHelp,
+    needed: false,
+  ),
   stands: entry.sell,
   save: (actions, sell) => actions.rate(workspaceId, entry, sell),
 );
@@ -81,10 +87,15 @@ Future<void> openProjectTeamRate(BuildContext context, String workspaceId, Proje
 Future<bool> openOwnRate(BuildContext context, String workspaceId, ProjectEntry entry, {required String project}) =>
     askProjectPrice(
       context,
-      (title: context.l10n.projectTeamRateSet, above: project, submit: null, help: context.l10n.projectTeamRateHelp),
-      name: _form,
+      (
+        name: _form,
+        title: context.l10n.projectTeamRateSet,
+        above: project,
+        submit: null,
+        help: context.l10n.projectTeamRateHelp,
+        needed: true,
+      ),
       stands: entry.sell,
-      needed: true,
       save: (actions, sell) => actions.rate(workspaceId, entry, sell),
     );
 
@@ -93,9 +104,14 @@ Future<bool> openAddMe(BuildContext context, String workspaceId, MemberProject p
   final l10n = context.l10n, filing = ProjectFiling(newRequestId());
   return askProjectPrice(
     context,
-    (title: l10n.memberTimeAddMe, above: project.title, submit: l10n.memberTimeAddMe, help: l10n.projectTeamRateHelp),
-    name: _form,
-    needed: true,
+    (
+      name: _form,
+      title: l10n.memberTimeAddMe,
+      above: project.title,
+      submit: l10n.memberTimeAddMe,
+      help: l10n.projectTeamRateHelp,
+      needed: true,
+    ),
     requestId: filing.id,
     save: (actions, sell) => actions.add(
       workspaceId,

@@ -61,25 +61,7 @@ List<Widget> projectEditorFields(
       if (editor.timed) ..._timeFields(context, editor, refresh),
     ],
     if (editor.counted) ProjectGoodsFields(key: const ValueKey('project-goods'), editor: editor, onChanged: refresh),
-    if (kind == ProjectKind.time)
-      AppSwitchRow(
-        key: const ValueKey('project-field-not-billable'),
-        title: l10n.projectsNotBillable,
-        subtitle: l10n.projectsNotBillableHelp,
-        value: editor.notBillable,
-        onChanged: (own) {
-          editor.notBillable = own;
-          refresh();
-        },
-      ),
-    if (editor.sold && !editor.priced)
-      _cost(l10n, editor)
-    else if (editor.sold)
-      FieldPair(
-        // recorder-key-exempt: projectNumberField keys the field by its name
-        first: _price(l10n, editor, onChanged: editor.counted ? refresh : null),
-        second: _cost(l10n, editor),
-      ),
+    if (editor.sold) ..._prices(l10n, editor, refresh),
     if (editor.counted) ProjectSaleTotal(editor: editor),
     if (kind == ProjectKind.time || kind == ProjectKind.partner)
       ProjectDoerFields(editor: editor, onChosen: refresh)
@@ -94,6 +76,30 @@ List<Widget> projectEditorFields(
       ProjectMilestoneField(key: const ValueKey('project-milestone'), editor: editor, onChosen: refresh),
   ];
 }
+
+/// What time or a sale is sold for and what it costs. Of time it is asked first whether anybody is billed for it: if not, it
+/// has no price, and the cost stays.
+List<Widget> _prices(AppLocalizations l10n, ProjectEditorState editor, VoidCallback refresh) => [
+  if (editor.kind == ProjectKind.time)
+    AppSwitchRow(
+      key: const ValueKey('project-field-not-billable'),
+      title: l10n.projectsNotBillable,
+      subtitle: l10n.projectsNotBillableHelp,
+      value: editor.notBillable,
+      onChanged: (own) {
+        editor.notBillable = own;
+        refresh();
+      },
+    ),
+  if (editor.priced)
+    FieldPair(
+      // recorder-key-exempt: projectNumberField keys the field by its name
+      first: _price(l10n, editor, onChanged: editor.counted ? refresh : null),
+      second: _cost(l10n, editor),
+    )
+  else
+    _cost(l10n, editor),
+];
 
 /// What the customer pays, before VAT; [onChanged] redraws what is worked out from it.
 Widget _price(AppLocalizations l10n, ProjectEditorState editor, {VoidCallback? onChanged}) => projectNumberField(

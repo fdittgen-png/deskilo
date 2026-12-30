@@ -24,21 +24,27 @@ import 'project_words.dart';
 /// The form's only field.
 const _sell = 'sell';
 
-/// What the form says: its [title], what the price is for [above] the field where the page around it does not name it, the
-/// button where it does more than save, and the [help] under the field.
-typedef ProjectPriceWords = ({String title, String? above, String? submit, String? help});
+/// What the form says: the [name] its keys begin with, its [title], what the price is for [above] the field where the page
+/// around it does not name it, the button where it does more than save, the [help] under the field, and whether a price is
+/// [needed].
+typedef ProjectPriceWords = ({
+  String name,
+  String title,
+  String? above,
+  String? submit,
+  String? help,
+  bool needed,
+});
 
-/// Asks for the price of an hour with the [words], opened on the one that [stands]; the keys of the form begin with [name].
-/// Unless a price is [needed], the field may be left empty. [save] files it, and [failed] says why another refusal than one
-/// of the price came; true once it is filed.
+/// Asks for the price of an hour with the [words], opened on the one that [stands]; unless one is needed, the
+/// field may be left empty. [save] files it, and [failed] says why another refusal than one of the price came; true once it
+/// is filed.
 Future<bool> askProjectPrice(
   BuildContext context,
   ProjectPriceWords words, {
-  required String name,
   required Future<void> Function(ProjectActions actions, String? sell) save,
   String Function(AppLocalizations l10n, Object error) failed = projectFailureText,
   ExactDecimal? stands,
-  bool needed = false,
   String? requestId,
 }) {
   final l10n = context.l10n, saveLabel = MaterialLocalizations.of(context).saveButtonLabel;
@@ -50,10 +56,10 @@ Future<bool> askProjectPrice(
     (ref) => AppFormSheet(
       title: words.title,
       submitLabel: words.submit ?? saveLabel,
-      submitKey: ValueKey('$name-save'),
+      submitKey: ValueKey('${words.name}-save'),
       onDispose: fields.dispose,
       validate: () => {
-        if (projectFieldProblem(fields.text(_sell), optional: !needed, decimals: digits) case final problem?)
+        if (projectFieldProblem(fields.text(_sell), optional: !words.needed, decimals: digits) case final problem?)
           _sell: projectProblemText(l10n, problem, decimals: digits),
       },
       refusedFields: () => refused,
@@ -62,7 +68,7 @@ Future<bool> askProjectPrice(
         final typed = projectNumberText(fields.text(_sell));
         return guardSave(
           domain: 'projects',
-          message: '$name failed',
+          message: '${words.name} failed',
           requestId: requestId,
           saves: SavedTables(ref, const ['project_entries']),
           problem: (e) {
@@ -81,7 +87,7 @@ Future<bool> askProjectPrice(
       builder: (context, refresh) => [
         if (words.above case final above?) ...[Text(above, style: Theme.of(context).textTheme.titleSmall), const FormGap()],
         AppAmountField(
-          key: ValueKey('$name-field'),
+          key: ValueKey('${words.name}-field'),
           currency: currency,
           allowNegative: false,
           controller: fields[_sell],
@@ -108,9 +114,14 @@ String _refusedText(AppLocalizations l10n, String reason, int digits) => switch 
 /// Asks for the price of the time [entry], which has none, and makes it billable with it; true once it is.
 Future<bool> openProjectPrice(BuildContext context, String workspaceId, ProjectEntry entry) => askProjectPrice(
   context,
-  (title: context.l10n.projectsMakeBillable, above: projectEntryName(context.l10n, entry), submit: null, help: null),
-  name: 'project-price',
-  needed: true,
+  (
+    name: 'project-price',
+    title: context.l10n.projectsMakeBillable,
+    above: projectEntryName(context.l10n, entry),
+    submit: null,
+    help: null,
+    needed: true,
+  ),
   save: (actions, sell) => actions.setBillable(workspaceId, entry, billable: true, sell: sell),
   failed: (l10n, e) => projectEventFailureText(l10n, e) ?? projectFailureText(l10n, e),
 );
