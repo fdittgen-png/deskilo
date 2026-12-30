@@ -10,6 +10,7 @@
 // no other supplement. A month fully before the membership owes nothing.
 import 'package:deskilo/features/money/domain/statement.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
+import 'package:deskilo/features/workspace/domain/workspace.dart' show Workspace;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 // The whole database, links included: loading it replaces the process-wide one, and a smaller one
@@ -54,10 +55,11 @@ bool _switchedOn(FakeWorkspaceRepository workspaces, String workspaceId, List<St
   return features.every((f) => flags[f] != false);
 }
 
-/// How the space [workspaceId] counts half-days, by its own hours and rules as they are now. A demonstration has the rule
-/// from its beginning, unless its space names a day.
-HalfDayCount _countOf(FakeWorkspaceRepository workspaces, String workspaceId) {
-  final workspace = workspaces.workspaces.firstWhere((w) => w.id == workspaceId);
+/// How the space [built] counts half-days, by its own hours and rules as they are now; as it was built while it stands in
+/// no list yet. A demonstration has the rule from its beginning, unless its space names a day.
+HalfDayCount _countOf(FakeWorkspaceRepository workspaces, Workspace built) {
+  final workspaceId = built.id;
+  final workspace = workspaces.workspaces.where((w) => w.id == workspaceId).firstOrNull ?? built;
   return HalfDayCount(
     calendar: WorkspaceCalendar(
       timezone: workspace.timezone,
@@ -79,15 +81,16 @@ int _halfDaysIn(HalfDayCount count, String period, Iterable<CountedBooking> some
 
 /// What the active accessories of the seats in [held] cost in [period]: each seat for the half-days it was used, as
 /// member_statement counts them; nothing where the space keeps no [registry] or has the supplements switched off.
-int _accessoryCents(FakeWorkspaceRepository workspaces, FakeAccessoryRepository? registry, String workspaceId,
-    String period, List<(String?, CountedBooking)> held) {
+int _accessoryCents(FakeWorkspaceRepository workspaces, FakeAccessoryRepository? registry, Workspace built, String period,
+    List<(String?, CountedBooking)> held) {
+  final workspaceId = built.id;
   if (registry == null || !_switchedOn(workspaces, workspaceId, const ['accessorySupplements'])) return 0;
   final costs = {
     for (final a in registry.accessories)
       if (a.active && a.workspaceId == workspaceId) a.id: a.supplementCents,
   };
   final all = [for (final (_, booking) in held) booking];
-  final count = _countOf(workspaces, workspaceId);
+  final count = _countOf(workspaces, built);
   return [
     for (final seat in {for (final (seat, _) in held) ?seat})
       _halfDaysIn(count, period, [
@@ -109,9 +112,8 @@ DemoStatementSource demoStatementSource(
   FakeAccessoryRepository? accessories,
 }) {
   loadTimeZones();
-  final zone = tz.getLocation(
-    workspaces.workspaces.firstWhere((w) => w.id == workspaceId).timezone,
-  );
+  final built = workspaces.workspaces.firstWhere((w) => w.id == workspaceId);
+  final zone = tz.getLocation(built.timezone);
   Member? memberOf(String id) => [
     workspaces.myMember,
     ...workspaces.otherMembers,
@@ -151,11 +153,11 @@ DemoStatementSource demoStatementSource(
     // Each day by the time booked on it, on the space's clock.
     usedHalfDays: (memberId, period) {
       final all = [for (final (_, booking) in counted(memberId)) booking];
-      return _halfDaysIn(_countOf(workspaces, workspaceId), period, all, all);
+      return _halfDaysIn(_countOf(workspaces, built), period, all, all);
     },
     dealsOn: () => _switchedOn(workspaces, workspaceId, const ['priceNegotiations', 'moneyTab']),
     accessoryCents: (memberId, period) =>
-        _accessoryCents(workspaces, accessories, workspaceId, period, counted(memberId)),
+        _accessoryCents(workspaces, accessories, built, period, counted(memberId)),
     // The month's live credit uses (0237 member_credit_uses_in_period).
     creditHalfDays: (memberId, period) {
       bool inMonth(DateTime at) {
