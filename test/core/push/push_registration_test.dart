@@ -203,6 +203,31 @@ void main() {
     expect(renewed, 1);
   });
 
+  test('a sign-out every server heard of does not end what an earlier connection left to do', () async {
+    final store = InMemoryPushAddressStore();
+    var connected = true;
+    final registration = PushRegistration(
+      () async => [
+        _answering('', <String>{}),
+        if (connected)
+          PushServer(
+            source: 'far',
+            account: 'account',
+            register: (_) async => true,
+            remove: (_) async => throw StateError('offline'),
+          ),
+      ],
+      renewAddress: () async => throw StateError('offline'),
+      store: store,
+    );
+    await registration.endpointIs('fcm:first');
+    await registration.leave('far', () async => connected = false);
+    await pumpEventQueue();
+    await registration.signingOut();
+    await pumpEventQueue();
+    expect(store.address, PushAddress.giveUp);
+  });
+
   test('a store that cannot be read counts as an address to give up', () async {
     var renewed = 0;
     final registration = PushRegistration(

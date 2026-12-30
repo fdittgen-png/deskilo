@@ -174,8 +174,9 @@ class PushRegistration {
   /// Writes down where the address stands.
   Future<void> _remember() async {
     try {
-      final giveUp = _stale || _untold > 0;
-      await _store.write(!_registered ? PushAddress.free : (giveUp ? PushAddress.giveUp : PushAddress.held));
+      // what is left to do ends only with the address itself, whatever a later take-off achieved
+      final giveUp = _stale || (_registered && _untold > 0);
+      await _store.write(giveUp ? PushAddress.giveUp : (_registered ? PushAddress.held : PushAddress.free));
     } on Object catch (e, st) {
       TraceLogger.instance.warn('push', 'the state of the address was not kept', error: e.runtimeType, stackTrace: st);
     }
