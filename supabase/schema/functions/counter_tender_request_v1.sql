@@ -14,11 +14,12 @@ declare
   v_part int;
   v_tender public.counter_tenders;
   v_held bigint;
+  v_no jsonb;
   v_result jsonb;
 begin
   v_me := public.counter_actor(p_workspace_id);
   if p_request_id is null or p_receipt_id is null or p_kind is distinct from 'card' or p_amount_minor is null or p_amount_minor <= 0 then
-    raise exception 'an authorization is asked with a request id, a card and an amount' using errcode = '22023';
+    raise exception 'an authorization is asked with a request id, a card and an amount' using errcode = 'DKL06', detail = 'tender_amount';
   end if;
   v_digest := md5(p_receipt_id::text || '|' || p_kind || '|' || p_amount_minor::text);
   v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'counter_tender_request', v_digest);
@@ -38,6 +39,15 @@ begin
   select coalesce(sum(t.amount_minor), 0) into v_held from public.counter_tenders t where t.receipt_id = v_rec.id and t.state in ('requested', 'accepted');
   if v_held + p_amount_minor > coalesce(v_rec.total_minor, 0) then
     raise exception 'the tenders would exceed the total' using errcode = 'DKL06', detail = 'tender_sum';
+  end if;
+  -- the sale is asked before the card is: what the finalize would refuse is said now, in the same words
+  if not exists (select 1 from public.counter_tenders t where t.receipt_id = v_rec.id and t.kind = 'card' and t.state in ('requested', 'accepted')
+                    and t.offered_revision = v_rec.revision) then
+    perform public.counter_products_keep(v_rec.id);
+  end if;
+  v_no := public.counter_sale_check(p_workspace_id, v_me, v_rec, p_amount_minor, public.counter_sale_paid(v_rec.id));
+  if v_no is not null then
+    raise exception '%', v_no ->> 'message' using errcode = v_no ->> 'code', detail = coalesce(v_no ->> 'detail', ''), hint = coalesce(v_no ->> 'hint', '');
   end if;
   select coalesce(max(t.part), 0) + 1 into v_part from public.counter_tenders t where t.receipt_id = v_rec.id;
   insert into public.counter_tenders (workspace_id, receipt_id, part, kind, amount_minor, state, provider_key, request_id, offered_revision, recorded_by_member_id)

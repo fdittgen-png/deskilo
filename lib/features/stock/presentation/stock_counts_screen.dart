@@ -36,12 +36,15 @@ import '../../money/providers/till_drawer_providers.dart' show cashReasonsProvid
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
+import '../domain/goods_to_count.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_count_decisions.dart';
 import '../domain/stock_page.dart';
 import '../domain/stock_reversals.dart';
 import '../domain/stock_sites.dart';
+import '../providers/goods_to_count_providers.dart';
 import '../providers/stock_providers.dart';
+import 'goods_to_count_panel.dart';
 import 'stock_config_text.dart';
 import 'stock_move_sheets.dart' show StockPickField;
 import 'stock_quantity_field.dart';
@@ -92,23 +95,37 @@ class _StockCountsScreenState extends ConsumerState<StockCountsScreen> {
       actions: [
         HelpDot(l10n.permModuleStock, anchor: MoneyHelpAnchor.moneyStockReversals),
         if (workspaceId != null)
-          StockReload(key: const ValueKey('stock-counts-reload'), reads: [stockCountsProvider(workspaceId)]),
+          StockReload(key: const ValueKey('stock-counts-reload'), reads: [stockCountsProvider(workspaceId), goodsToCountProvider(workspaceId)]),
       ],
       table: workspaceId == null
           ? const LoadingView()
-          : _Counts(
-              workspaceId: workspaceId,
-              decisions: StockCountDecisions(
-                mayApprove: held.contains(WorkspacePermission.approveStockAdjustments),
-                mayManage: mayCount,
-                memberId: ref.watch(myMemberProvider).value?.id,
-              ),
+          : Column(
+              children: [
+                // the goods to be counted never push the counts off the page: past a part of its height they scroll
+                ConstrainedBox(
+                  constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.4),
+                  child: SingleChildScrollView(
+                    child: GoodsToCountPanel(workspaceId: workspaceId, onCount: mayCount ? (g) => unawaited(_count(workspaceId, g)) : null),
+                  ),
+                ),
+                Expanded(
+                  child: _Counts(
+                    workspaceId: workspaceId,
+                    decisions: StockCountDecisions(
+                      mayApprove: held.contains(WorkspacePermission.approveStockAdjustments),
+                      mayManage: mayCount,
+                      memberId: ref.watch(myMemberProvider).value?.id,
+                    ),
+                  ),
+                ),
+              ],
             ),
     );
   }
 
-  /// Asks a new count in its sheet; the list is read again when one was recorded.
-  Future<void> _count(String workspaceId) async {
+  /// Asks a new count in its sheet, of the article and place [about] names if one was chosen from the goods to be
+  /// counted; both lists are read again when one was recorded.
+  Future<void> _count(String workspaceId, [GoodsToCount? about]) async {
     // #4537 -- the business's reasons of a stock count's difference, where count reasons are on: a failed read opens the
     // sheet with the words alone
     final reasons = ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockCountReasons)
@@ -128,11 +145,11 @@ class _StockCountsScreenState extends ConsumerState<StockCountsScreen> {
         context,
         ref.read(stockReversalsProvider),
         workspaceId: workspaceId,
-        items: choices.items,
-        places: choices.places,
+        choices: choices,
         reasons: cashReasonsFor(reasons, CashReasonProcess.stockCountDifference),
+        about: about,
       ),
-      reads: [stockCountsProvider(workspaceId)],
+      reads: [stockCountsProvider(workspaceId), goodsToCountProvider(workspaceId)],
     );
   }
 }
@@ -326,12 +343,12 @@ Future<bool> _showCountSheet(
   BuildContext context,
   StockReversals reversals, {
   required String workspaceId,
-  required List<StockItem> items,
-  required List<StockPlaceConfig> places,
+  required StockSheetChoices choices,
   List<CashReason> reasons = const [],
+  GoodsToCount? about,
 }) {
   final l10n = context.l10n;
-  final draft = _CountDraft(items, stockRealPlaces(places), appFormatOf(context).locale, reasons);
+  final draft = _CountDraft(choices.items, stockRealPlaces(choices.places), appFormatOf(context).locale, reasons, about);
   return showAppFormSheet(
     context,
     AppFormSheet(
@@ -347,7 +364,14 @@ Future<bool> _showCountSheet(
 }
 
 class _CountDraft {
-  _CountDraft(this.items, this.places, this.locale, this.reasons) : fields = FormControllers({'observed': '', 'reason': ''});
+  /// A count form, opened on the article and place of [about] where the business still has them.
+  _CountDraft(this.items, this.places, this.locale, this.reasons, this.about) : fields = FormControllers({'observed': '', 'reason': ''}) {
+    item = items.any((i) => i.id == about?.itemId) ? about?.itemId : null;
+    place = places.any((p) => p.id == about?.locationId) ? about?.locationId : null;
+  }
+
+  /// The goods this count answers: its variant and lot go with the count of the same article.
+  final GoodsToCount? about;
 
   final List<StockItem> items;
   final List<StockPlaceConfig> places;
@@ -386,8 +410,8 @@ class _CountDraft {
           locationId: place!,
           observed: observed!.text,
           requestId: requestId,
-          variantId: null,
-          lotId: null,
+          variantId: item == about?.itemId ? about?.variantId : null,
+          lotId: item == about?.itemId ? about?.lotId : null,
           reason: fields.text('reason').trim(),
           reasonCode: reasonCode,
         ));

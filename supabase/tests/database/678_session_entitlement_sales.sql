@@ -73,7 +73,7 @@ insert into public.session_entitlement_products (id, workspace_id, kind, name, s
   (pg_temp.u(902), pg_temp.u(101), 'trial', 'Cours d''essai', 1, 30, 0, 'EUR');
 
 -- ── who sells ──
-select is(left(pg_temp.sell(2, 1001, 203, 901), 9), 'ERR P0001', 'a member who issues no invoice sells nothing (the invoice''s own issuer check)');
+select is(left(pg_temp.sell(2, 1001, 203, 901), 9), 'ERR DKN01', 'a member who issues no invoice sells nothing');
 select is(pg_temp.grant_(2, 1002, 203, 902, 'welcome'), 'ERR DKN01', 'nor grants');
 
 -- ── a sale: one invoice, one line, one entitlement that waits for the money ──

@@ -2,6 +2,7 @@
 //
 // The Demo's twin of supabase/tests/database/1454_statement_equals_invoice.sql: the statement and the invoice lines of a
 // month charge the same with a deal, a discount or a package.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/accessory_repository.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/money/demo_member_statement.dart';
@@ -12,6 +13,7 @@ import 'package:deskilo/features/money/domain/fee_band.dart';
 import 'package:deskilo/features/money/domain/price_negotiation.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 const _member = 'member-1';
 
@@ -102,6 +104,19 @@ void main() {
     final beyond = 6 - package.days * 2 > 0 ? 6 - package.days * 2 : 0;
     final total = 20000 + package.priceCents + beyond * 800;
     expect(await m.both('2027-03'), (total, total));
+  });
+
+  test('a package without a price is refused: no days, no charge', () async {
+    final m = _Month();
+    final package = m.money.packages.firstWhere((p) => p.workspaceId == 'ws-1').copyWith(id: 'free', priceCents: 0);
+    m.money.packages.add(package);
+    await expectLater(
+      m.money.accountCommands.buyPackage('ws-1', package.id),
+      throwsA(isA<PostgrestException>().having((e) => e.code, 'code', DkCode.dkg11)),
+    );
+    expect(m.money.useCatalogue.paidHalfDays(_member, '2027-03'), 0);
+    expect(m.money.ledger.where((e) => e.amountCents == 0), isEmpty);
+    expect(await m.both('2027-03'), (20000, 20000));
   });
 
   test('half-days that were only approved are charged as use', () async {

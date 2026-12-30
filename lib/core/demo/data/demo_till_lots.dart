@@ -6,9 +6,9 @@
 // or their group's, each with its quantity on hand over the places that hold stock.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 
-import '../../../features/money/domain/counter_till.dart';
 import 'demo_item_groups.dart';
 import 'demo_stock_ledger.dart';
+import 'till/demo_till_domain.dart';
 
 /// #4436 -- the Demo's traced items: the oat milk is tracked by lot, and a sale takes the lot the seller chose (#4366), else the one that expires
 /// first and is not expired (MILK-12; MILK-09 is past its date). The gift basket's pieces are of lot BASKET-1; a sale names each piece's tag.

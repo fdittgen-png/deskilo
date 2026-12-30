@@ -35,6 +35,7 @@
   "buyPackageTitle": "Comprar un paquete",
   "buyPackageDays": "{days, plural, one{{days} día} other{{days} días}}",
   "buyPackageNone": "Aún no hay paquetes disponibles.",
+  "refusalPackageNoPrice": "Este paquete no tiene precio y no se puede comprar aquí. Si necesita más tiempo, use «{action}» en «Mis finanzas»: su negocio decide sobre la solicitud.",
   "buyPackageDone": "Días añadidos — disfruta del tiempo extra.",
   "payConfigTitle": "Pagos en línea",
   "payOnlineDiagBusiness": "Empresa: {business}",

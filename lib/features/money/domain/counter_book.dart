@@ -5,8 +5,7 @@
 // of that correction (`counter_refund_v1`), and goods taken back are a return of that correction (`counter_goods_return_v1`).
 // Each is its own authorized act with what is left of it named here; the server enforces every bound again. A card
 // authorization whose answer was lost waits here, with its reference, for someone who may see the finances to settle it
-// (`counter_tender_resolve_v1`); a sale whose card was accepted is completed from here under the same receipt
-// (`counter_receipt_finalize_v1`), never charged a second time. Amounts are MINOR units; quantities exact decimal text.
+// (`counter_tender_resolve_v1`); a sale the card paid that has no receipt has its own list (counter_hanging.dart). Amounts are MINOR units; quantities exact decimal text.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
 import 'till_quantity.dart';
@@ -214,7 +213,7 @@ class CounterBookReceipt {
   /// `sale` or `correction`.
   final String kind;
 
-  /// `draft` or `finalized`.
+  /// `draft`, `finalized`, or `ended`: a draft whose card payment was given back, never a sale.
   final String state;
   final String currency;
   final int totalMinor;
@@ -263,17 +262,6 @@ class CounterBookReceipt {
   /// The accepted card tenders that wait for a reconciliation.
   List<CounterBookTender> get toReconcile => [for (final t in tenders) if (t.needsReconciliation) t];
 
-  /// A draft whose accepted card tenders settle it exactly and that nothing holds back: the sale can be completed.
-  bool get completable =>
-      !finalized &&
-      openAuthorizations.isEmpty &&
-      toReconcile.isEmpty &&
-      tenders.any((t) => t.kind == 'card' && t.settles) &&
-      tenders.where((t) => t.kind == 'card' && t.settles).fold<int>(0, (a, t) => a + t.amountMinor) == totalMinor;
-
-  /// The accepted card tenders a completion names.
-  List<String> get settlingCardTenders => [for (final t in tenders) if (t.kind == 'card' && t.settles) t.id];
-
   factory CounterBookReceipt.fromJson(
     Object? json, {
     required List<CounterBookLine> lines,
@@ -312,10 +300,10 @@ class CounterBook {
 
   final List<CounterBookReceipt> receipts;
 
-  /// The drafts whose card authorization waits for an answer, a reconciliation or the completion of the sale.
+  /// The drafts whose card authorization waits for an answer or a reconciliation, or has no receipt yet.
   List<CounterBookReceipt> get waiting => [
     for (final r in receipts)
-      if (!r.finalized && r.tenders.any((t) => t.kind == 'card' && t.state != 'refused')) r,
+      if (r.state == 'draft' && r.tenders.any((t) => t.kind == 'card' && t.state != 'refused')) r,
   ];
 
   List<CounterBookReceipt> get issued => [for (final r in receipts) if (r.finalized) r];
@@ -419,9 +407,6 @@ abstract interface class CounterBookPort {
 
   /// Money accepted for an offer that moved, reconciled explicitly.
   Future<void> reconcileTender(String workspaceId, {required String requestId, required String tenderId});
-
-  /// The sale of draft [receiptId], settled by its accepted card tenders: answers its number.
-  Future<String> complete(String workspaceId, {required String requestId, required String receiptId, required int expectedRevision, required List<String> tenderIds});
 }
 
 /// The receipt as text, to share: what the frozen document says, nothing recomputed.
