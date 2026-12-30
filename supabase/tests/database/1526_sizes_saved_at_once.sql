@@ -80,39 +80,39 @@ union all select pg_temp.u(441), pg_temp.u(102), pg_temp.u(404), 'v1';
 
 select ok(pg_temp.run_as(pg_temp.u(1), format('select public.create_stock_item_v1(%L, %L, %L::jsonb)::text', pg_temp.u(101), pg_temp.u(700),
   '{"name": "Shirt", "price_cents": 0, "inventory_unit": "piece", "sellable": false}')) not like 'ERR%', 'the shirt is made, not on sale yet');
-select is(pg_temp.state(), '1 items, 0 variants, 0 codes, revision 1, on sale f', 'it has no variants');
-select ok(pg_temp.save(701, 1, pg_temp.forty('TAKEN')) like 'ERR DKG11%' and pg_temp.save(701, 1, pg_temp.forty('TAKEN')) like '%"variants[39].codes[0].code"%'
-  and pg_temp.save(701, 1, pg_temp.forty('TAKEN')) like '%"Water"%', 'the last code belongs to the water: the refusal names that line and that item');
-select is(pg_temp.state(), '1 items, 0 variants, 0 codes, revision 1, on sale f', 'nothing of the forty is stored, and the shirt is not on sale');
-select is(pg_temp.save(702, 1, pg_temp.forty('K-4-5-2'))::jsonb ->> 'revision', '2', 'repaired, all forty are saved');
-select is(pg_temp.save(702, 1, pg_temp.forty('K-4-5-2'))::jsonb ->> 'replayed', 'true', 'the answer was lost: the same request again is answered, not done again');
-select is(pg_temp.state(), '1 items, 40 variants, 40 codes, revision 2, on sale f', 'one shirt, forty variants, not on sale yet');
+select is(pg_temp.state(), '1 items, 0 variants, 0 codes, revision 2, on sale f', 'it has no variants');
+select ok(pg_temp.save(701, 2, pg_temp.forty('TAKEN')) like 'ERR DKG11%' and pg_temp.save(701, 2, pg_temp.forty('TAKEN')) like '%"variants[39].codes[0].code"%'
+  and pg_temp.save(701, 2, pg_temp.forty('TAKEN')) like '%"Water"%', 'the last code belongs to the water: the refusal names that line and that item');
+select is(pg_temp.state(), '1 items, 0 variants, 0 codes, revision 2, on sale f', 'nothing of the forty is stored, and the shirt is not on sale');
+select is(pg_temp.save(702, 2, pg_temp.forty('K-4-5-2'))::jsonb ->> 'revision', '3', 'repaired, all forty are saved');
+select is(pg_temp.save(702, 2, pg_temp.forty('K-4-5-2'))::jsonb ->> 'replayed', 'true', 'the answer was lost: the same request again is answered, not done again');
+select is(pg_temp.state(), '1 items, 40 variants, 40 codes, revision 3, on sale f', 'one shirt, forty variants, not on sale yet');
 select is(pg_temp.right_codes(), 40::bigint, 'each code stands at its variant');
 select is((select count(*) from public.item_variants where item_id = pg_temp.shirt() and price_cents = 2500), 8::bigint, 'the prices of their own are there, the rest costs what the item costs');
-select is(pg_temp.settings(703, 2, '{"sellable": true, "codes": [{"code": "SHIRT", "kind": "own"}], "variant_codes": "kept"}')::jsonb ->> 'revision', '3', 'the settings are saved with the code of the item alone');
-select is(pg_temp.state() || ' ' || pg_temp.right_codes(), '1 items, 40 variants, 41 codes, revision 3, on sale t 40', 'on sale, and every variant kept its code');
-select ok(pg_temp.settings(704, 3, '{"codes": [{"code": "SHIRT", "kind": "own"}, {"code": "K-1-1-1", "kind": "own"}], "variant_codes": "kept"}') like '%"codes[1].code"%', 'a code one of the variants has is refused for the item, at its line');
-select is(pg_temp.settings(705, 3, jsonb_build_object('codes', (select jsonb_agg(jsonb_build_object('code', c.code, 'kind', c.kind, 'unit', c.unit)) from public.item_codes c where c.item_id = pg_temp.shirt())))::jsonb ->> 'revision', '4',
+select is(pg_temp.settings(703, 3, '{"sellable": true, "codes": [{"code": "SHIRT", "kind": "own"}], "variant_codes": "kept"}')::jsonb ->> 'revision', '4', 'the settings are saved with the code of the item alone');
+select is(pg_temp.state() || ' ' || pg_temp.right_codes(), '1 items, 40 variants, 41 codes, revision 4, on sale t 40', 'on sale, and every variant kept its code');
+select ok(pg_temp.settings(704, 4, '{"codes": [{"code": "SHIRT", "kind": "own"}, {"code": "K-1-1-1", "kind": "own"}], "variant_codes": "kept"}') like '%"codes[1].code"%', 'a code one of the variants has is refused for the item, at its line');
+select is(pg_temp.settings(705, 4, jsonb_build_object('codes', (select jsonb_agg(jsonb_build_object('code', c.code, 'kind', c.kind, 'unit', c.unit)) from public.item_codes c where c.item_id = pg_temp.shirt())))::jsonb ->> 'revision', '5',
   'an app of the last release sends every code and no variant');
 select is(pg_temp.right_codes(), 40::bigint, 'no variant lost its code by that');
-select is(pg_temp.save(706, 4, pg_temp.stored(false))::jsonb ->> 'revision', '5', 'the same app saves the variants without codes');
+select is(pg_temp.save(706, 5, pg_temp.stored(false))::jsonb ->> 'revision', '6', 'the same app saves the variants without codes');
 select is(pg_temp.right_codes(), 40::bigint, 'nor by that');
-select ok(pg_temp.save(707, 4, pg_temp.stored(true)) like 'ERR DKG10%', 'somebody else changed the shirt meanwhile: nothing is written over');
+select ok(pg_temp.save(707, 5, pg_temp.stored(true)) like 'ERR DKG10%', 'somebody else changed the shirt meanwhile: nothing is written over');
 select set_config('t.ids', (select string_agg(id::text, ',' order by canonical) from public.item_variants where item_id = pg_temp.shirt()), true);
-select is(pg_temp.save(708, 5, pg_temp.stored(true) || jsonb_build_array(jsonb_build_object('values', jsonb_build_object(pg_temp.u(401), pg_temp.u(415), pg_temp.u(402), pg_temp.u(421), pg_temp.u(403), pg_temp.u(431)),
-  'codes', '[{"code": "K-5-1-1", "kind": "own"}]'::jsonb)))::jsonb ->> 'revision', '6', 'a fifth colour adds its one combination');
+select is(pg_temp.save(708, 6, pg_temp.stored(true) || jsonb_build_array(jsonb_build_object('values', jsonb_build_object(pg_temp.u(401), pg_temp.u(415), pg_temp.u(402), pg_temp.u(421), pg_temp.u(403), pg_temp.u(431)),
+  'codes', '[{"code": "K-5-1-1", "kind": "own"}]'::jsonb)))::jsonb ->> 'revision', '7', 'a fifth colour adds its one combination');
 select is((select string_agg(id::text, ',' order by canonical) from public.item_variants where item_id = pg_temp.shirt() and canonical not like '%000000000415%') || ' ' || pg_temp.right_codes(),
   current_setting('t.ids') || ' 41', 'the forty keep their ids and their codes');
-select is(pg_temp.save(709, 6, (select jsonb_agg(case t.n when 1 then jsonb_set(t.e, '{codes}', pg_temp.stored(true) -> 1 -> 'codes') when 2 then jsonb_set(t.e, '{codes}', pg_temp.stored(true) -> 0 -> 'codes') else t.e end order by t.n)
-  from jsonb_array_elements(pg_temp.stored(true)) with ordinality t(e, n)))::jsonb ->> 'revision', '7', 'two variants change their codes with each other');
+select is(pg_temp.save(709, 7, (select jsonb_agg(case t.n when 1 then jsonb_set(t.e, '{codes}', pg_temp.stored(true) -> 1 -> 'codes') when 2 then jsonb_set(t.e, '{codes}', pg_temp.stored(true) -> 0 -> 'codes') else t.e end order by t.n)
+  from jsonb_array_elements(pg_temp.stored(true)) with ordinality t(e, n)))::jsonb ->> 'revision', '8', 'two variants change their codes with each other');
 select is(pg_temp.right_codes(), 39::bigint, 'and both have the other one now');
-select ok(pg_temp.save(710, 7, jsonb_set(pg_temp.stored(true), '{3,codes}', '[{"code": "SHIRT", "kind": "own"}]')) like '%"variants[3].codes[0].code"%', 'the code of the item itself is taken for its variants');
-select ok(pg_temp.save(711, 7, jsonb_set(pg_temp.stored(true), '{0,id}', to_jsonb(pg_temp.u(601)))) like '%variant_unknown%', 'a variant of another item is not one of this one');
-select ok(pg_temp.save(712, 7, jsonb_build_array(jsonb_build_object('values', jsonb_build_object(pg_temp.u(404), pg_temp.u(441))))) like '%value_foreign%', 'nor is a colour of another business one of this one');
+select ok(pg_temp.save(710, 8, jsonb_set(pg_temp.stored(true), '{3,codes}', '[{"code": "SHIRT", "kind": "own"}]')) like '%"variants[3].codes[0].code"%', 'the code of the item itself is taken for its variants');
+select ok(pg_temp.save(711, 8, jsonb_set(pg_temp.stored(true), '{0,id}', to_jsonb(pg_temp.u(601)))) like '%variant_unknown%', 'a variant of another item is not one of this one');
+select ok(pg_temp.save(712, 8, jsonb_build_array(jsonb_build_object('values', jsonb_build_object(pg_temp.u(404), pg_temp.u(441))))) like '%value_foreign%', 'nor is a colour of another business one of this one');
 select ok(pg_temp.run_as(pg_temp.u(1), format('select public.stock_move_v1(%L, %L, %L::jsonb, %L)::text', pg_temp.u(101), pg_temp.u(713), format('[{"item_id": "%s", "quantity": "3", "unit": "piece", "from": "%s", "to": "%s", "variant_id": "%s"}]',
   pg_temp.shirt(), (select id from public.stock_locations where workspace_id = pg_temp.u(101) and kind = 'supplier' limit 1), (select id from public.stock_locations where workspace_id = pg_temp.u(101) and code = 'MAIN'), pg_temp.stored(false) -> 2 ->> 'id'), 'receipt')) not like 'ERR%', 'three of the third one arrive');
-select is((regexp_replace(pg_temp.save(714, 7, jsonb_set(jsonb_set(pg_temp.stored(true), '{1,active}', 'false'), '{2,active}', 'false')), '^ERR \w+ ', ''))::jsonb - 'message', '{"field": "variants", "reason": "variant_has_stock", "at": "variants[2].active"}'::jsonb,
+select is((regexp_replace(pg_temp.save(714, 8, jsonb_set(jsonb_set(pg_temp.stored(true), '{1,active}', 'false'), '{2,active}', 'false')), '^ERR \w+ ', ''))::jsonb - 'message', '{"field": "variants", "reason": "variant_has_stock", "at": "variants[2].active"}'::jsonb,
   'what is in stock is not switched off, and the refusal says which line it is');
-select ok(pg_temp.save(715, 7, pg_temp.stored(true), 3) like 'ERR%', 'whoever may not change the stock saves no variants');
+select ok(pg_temp.save(715, 8, pg_temp.stored(true), 3) like 'ERR%', 'whoever may not change the stock saves no variants');
 select * from finish();
 rollback;
