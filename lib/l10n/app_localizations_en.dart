@@ -9833,8 +9833,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookPeriodsClose => 'Close a period';
 
   @override
-  String get bookPeriodsCloseBody =>
-      'Choose the first and the last day. A period that has not ended cannot be closed.';
+  String bookPeriodsCloseBody(String day) {
+    return 'Choose the first and the last day. A period that has not ended cannot be closed: $day is the last day you can choose.';
+  }
 
   @override
   String get bookPeriodsClosedOwner => 'Closed by an owner';
@@ -9870,6 +9871,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookPeriodsNoExports => 'No export yet.';
+
+  @override
+  String bookPeriodsNothingYet(String day) {
+    return 'Every day that is over is closed already. The next period can be closed from $day on.';
+  }
 
   @override
   String get bookPeriodsReason => 'Why it is reopened';
@@ -55226,6 +55232,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalBankRecordedForOther =>
       'This payment is recorded for another customer. Take it back first.';
+
+  @override
+  String refusalBookPeriodNotOver(String day) {
+    return 'This period has not ended. You can close it from $day on.';
+  }
+
+  @override
+  String get refusalBookPeriodOverlap =>
+      'Part of this period is already closed. Choose days that no closed period holds.';
+
+  @override
+  String refusalBookPeriodReturnNotOver(String day) {
+    return 'The period of this return has not ended. Filing it closes the period, so you can mark it as filed from $day on.';
+  }
 
   @override
   String get refusalBooksClosedPeriodDated =>

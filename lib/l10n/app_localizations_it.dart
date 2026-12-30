@@ -9907,8 +9907,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bookPeriodsClose => 'Chiudere un periodo';
 
   @override
-  String get bookPeriodsCloseBody =>
-      'Scelga il primo e l\'ultimo giorno. Un periodo non ancora terminato non può essere chiuso.';
+  String bookPeriodsCloseBody(String day) {
+    return 'Scelga il primo e l’ultimo giorno. Un periodo non ancora terminato non può essere chiuso: l’ultimo giorno che può scegliere è il $day.';
+  }
 
   @override
   String get bookPeriodsClosedOwner => 'Chiuso da un proprietario';
@@ -9944,6 +9945,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bookPeriodsNoExports => 'Ancora nessuna esportazione.';
+
+  @override
+  String bookPeriodsNothingYet(String day) {
+    return 'Tutti i giorni passati sono già chiusi. Potrà chiudere il prossimo periodo a partire dal $day.';
+  }
 
   @override
   String get bookPeriodsReason => 'Perché viene riaperto';
@@ -55676,6 +55682,20 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalBankRecordedForOther =>
       'Questo pagamento è registrato per un altro cliente. Lo annulli prima.';
+
+  @override
+  String refusalBookPeriodNotOver(String day) {
+    return 'Questo periodo non è ancora terminato. Potrà chiuderlo a partire dal $day.';
+  }
+
+  @override
+  String get refusalBookPeriodOverlap =>
+      'Una parte di questo periodo è già chiusa. Scelga giorni che non rientrano in alcun periodo chiuso.';
+
+  @override
+  String refusalBookPeriodReturnNotOver(String day) {
+    return 'Il periodo di questa dichiarazione non è ancora terminato. La presentazione chiude il periodo: potrà segnarla come presentata a partire dal $day.';
+  }
 
   @override
   String get refusalBooksClosedPeriodDated =>

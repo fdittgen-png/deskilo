@@ -15,6 +15,8 @@
 #                          journeys peaks near 3 GB between two collections
 #   FLUTTER_TEST           the test command (default `flutter test`; on a
 #                          workstation, the guarded wrapper)
+#   TEST_LIMIT_MIN=n       ends a run of the tests after n minutes and names what was still running. Shorter than the
+#                          limit of the job: a job that is cancelled leaves no log, so a test that never ends stays unnamed
 #   TESTS_DAY              the day the tests believe in (scripts/tests_day.sh);
 #                          empty is today
 #
@@ -72,13 +74,45 @@ if [ -r /proc/meminfo ]; then
   trap 'kill "$watch" 2>/dev/null' EXIT
 fi
 
+# Names the tests of stream $1 that had begun and not ended, and the files still being loaded.
+still_running() {
+  python3 - "$1" <<'PY'
+import json, sys
+suites, begun = {}, {}
+for line in open(sys.argv[1], errors="replace"):
+    try:
+        e = json.loads(line)
+    except ValueError:
+        continue
+    if not isinstance(e, dict):
+        continue
+    if e.get("type") == "suite":
+        suites[e["suite"]["id"]] = e["suite"].get("path")
+    elif e.get("type") == "testStart":
+        begun[e["test"]["id"]] = e["test"]
+    elif e.get("type") == "testDone":
+        begun.pop(e.get("testID"), None)
+for t in begun.values():
+    print(f"::error::never ended: {t['name']} ({suites.get(t.get('suiteID'))})")
+PY
+}
+
 # flutter test over the files in list $1, stream to $2; prints the exit code.
+# Nothing after it runs when the time limit ended it: what stood still once would stand still again.
 run_tests() {
   local list=$1 stream=$2 files=() line
   while IFS= read -r line; do [ -n "$line" ] && files+=("$line"); done < "$list"
   rm -rf coverage
-  "${tester[@]}" ${cov[@]+"${cov[@]}"} --concurrency "$jobs" --file-reporter "json:$stream" "${files[@]}" >&2
-  echo $?
+  local limit=() code
+  if [ -n "${TEST_LIMIT_MIN:-}" ] && command -v timeout > /dev/null; then limit=(timeout -k 30 "${TEST_LIMIT_MIN}m"); fi
+  ${limit[@]+"${limit[@]}"} "${tester[@]}" ${cov[@]+"${cov[@]}"} --concurrency "$jobs" --file-reporter "json:$stream" "${files[@]}" >&2
+  code=$?
+  if [ ${#limit[@]} -gt 0 ] && { [ $code -eq 124 ] || [ $code -eq 137 ]; }; then
+    echo "::error::the tests did not end within $TEST_LIMIT_MIN minutes" >&2
+    still_running "$stream" >&2
+    code=124
+  fi
+  echo $code
 }
 
 finish() {
@@ -103,6 +137,7 @@ dart run tool/test_bundles.dart generate --files shard/files.txt --shard "$shard
   || { echo "::error::the bundle generator failed"; finish 1; }
 
 code=$(run_tests shard/bundled-args.txt shard/bundled.jsonl)
+[ "$code" != 124 ] || finish 124
 keep_lcov shard/bundled-lcov.info
 if ! dart run tool/test_bundles.dart unbundle --manifest shard/bundles.json \
     --stream shard/bundled.jsonl --exit-code "$code" \

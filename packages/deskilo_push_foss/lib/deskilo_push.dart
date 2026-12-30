@@ -35,4 +35,8 @@ class _NoPush implements PushConnector {
 
   @override
   Future<bool> register({bool ask = false}) async => false;
+
+  /// There is no address to give up.
+  @override
+  Future<void> renewAddress() async {}
 }

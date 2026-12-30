@@ -2,10 +2,14 @@
 //
 // The Demo's French business declares VAT on the receipts basis: the return it shows as filed and the one it shows as
 // prepared were made before the Demo's today, and preparing and filing them again gives the same lines, with no
-// correction.
+// correction. A return whose month still runs is not filed: filing closes the month.
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/demo/data/demo_feature_gate.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 void main() {
   test(
@@ -69,4 +73,23 @@ void main() {
       }
     },
   );
+
+  test('a return is filed only once its month is over, where filing closes the month', () async {
+    final fixture = DemoFixture.build(now: DateTime(2026, 5, 31, 23));
+    final money = fixture.money..functions = DemoMoneyFunctions(fixture.workspaces);
+    expect(money.functions!.isOn(WorkspaceFeature.accountingPeriods, 'ws-1'), isTrue);
+    await money.taxReporting.saveVatDeclaration(
+      workspaceId: 'ws-1',
+      periodStart: DateTime(2026, 5),
+      periodEnd: DateTime(2026, 5, 31),
+    );
+    final may = money.vatDeclarations.singleWhere((d) => d.periodStart == DateTime(2026, 5));
+    await expectLater(
+      money.taxReporting.markVatDeclarationSubmitted(declarationId: may.id, channel: 'manual', receipt: 'receipt'),
+      throwsA(isA<PostgrestException>()
+          .having((e) => e.code, 'code', DkCode.dkb09)
+          .having((e) => e.details, 'details', allOf(contains('return'), contains('2026-06-01')))),
+    );
+    expect(money.vatDeclarations.singleWhere((d) => d.id == may.id).isFiled, isFalse);
+  });
 }

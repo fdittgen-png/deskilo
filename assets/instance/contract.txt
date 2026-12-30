@@ -5993,7 +5993,7 @@ routine public.book_period_closed(p_workspace_id uuid, p_day date) -> boolean | 
 routine public.book_period_dated_guard() -> trigger | function | definer | volatile | exec:service_role | body:d3b0e87e2231
 routine public.book_period_json(p book_periods) -> jsonb | function | definer | stable | exec:service_role | body:6e70242182da
 routine public.book_period_match_guard() -> trigger | function | definer | volatile | exec:service_role | body:8ee705e860c4
-routine public.book_period_vat_close() -> trigger | function | definer | volatile | exec:service_role | body:95211731251d
+routine public.book_period_vat_close() -> trigger | function | definer | volatile | exec:service_role | body:32c700e1f2d2
 routine public.book_period_void_guard() -> trigger | function | definer | volatile | exec:service_role | body:3433704ee819
 routine public.book_periods_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e4ac451a0495
 routine public.book_profiles(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:f5fb693f89e2
@@ -6296,7 +6296,7 @@ routine public.client_record_update_v1(p_workspace_id uuid, p_request_id uuid, p
 routine public.client_records_erase(p_workspace_id uuid, p_member uuid) -> void | function | definer | volatile | exec:service_role | body:7cd39e07690f
 routine public.client_records_of_v1(p_workspace_id uuid, p_member_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:56a109abca02
 routine public.clock_header_check(p_header text) -> void | function | definer | volatile | exec:authenticated,service_role | body:95ee4805ad51
-routine public.close_book_period_v1(p_workspace_id uuid, p_from date, p_to date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7934ad720e39
+routine public.close_book_period_v1(p_workspace_id uuid, p_from date, p_to date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6700c19d321e
 routine public.close_customer_order_rest_v1(p_workspace_id uuid, p_order_id uuid, p_revision integer, p_reason text, p_request_id uuid, p_total_minor bigint) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:afb767d890c7
 routine public.close_purchase_order_rest_v1(p_workspace_id uuid, p_order_id uuid, p_revision integer, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ebd8c6358ed4
 routine public.close_space_inquiry(p_inquiry uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:847119f0bdef
