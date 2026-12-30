@@ -429,7 +429,7 @@ $n$)
   ) as t(place, old_text, new_text) order by place loop
     v := pg_temp.anchor_replace(pg_get_functiondef('public.reservation_room_charge()'::regprocedure), k.old_text, k.new_text);
     if v is null then
-      raise exception '1553: place % of reservation_room_charge is not there, or not once', k.place using errcode = 'P0001';
+      raise exception '1554: place % of reservation_room_charge is not there, or not once', k.place using errcode = 'P0001';
     end if;
     execute v;
   end loop;
@@ -841,7 +841,7 @@ $n$)
   ) as t(place, old_text, new_text) order by place loop
     v := pg_temp.anchor_replace(pg_get_functiondef('public.invoice_lines_for(uuid, text)'::regprocedure), k.old_text, k.new_text);
     if v is null then
-      raise exception '1553: place % of invoice_lines_for is not there, or not once', k.place using errcode = 'P0001';
+      raise exception '1554: place % of invoice_lines_for is not there, or not once', k.place using errcode = 'P0001';
     end if;
     execute v;
   end loop;
@@ -862,7 +862,7 @@ $n$)
   ) as t(place, old_text, new_text) order by place loop
     v := pg_temp.anchor_replace(pg_get_functiondef('public.customer_statement_items_of(uuid, uuid[], timestamp with time zone)'::regprocedure), k.old_text, k.new_text);
     if v is null then
-      raise exception '1553: place % of customer_statement_items_of is not there, or not once', k.place using errcode = 'P0001';
+      raise exception '1554: place % of customer_statement_items_of is not there, or not once', k.place using errcode = 'P0001';
     end if;
     execute v;
   end loop;
@@ -1023,7 +1023,7 @@ $n$)
   ) as t(place, old_text, new_text) order by place loop
     v := pg_temp.anchor_replace(pg_get_functiondef('public.kpi_item_margins(uuid, text, text)'::regprocedure), k.old_text, k.new_text);
     if v is null then
-      raise exception '1553: place % of kpi_item_margins is not there, or not once', k.place using errcode = 'P0001';
+      raise exception '1554: place % of kpi_item_margins is not there, or not once', k.place using errcode = 'P0001';
     end if;
     execute v;
   end loop;
@@ -1037,7 +1037,7 @@ declare
   v_new text := regexp_replace(v_def, $p$'project_create'(::text)?$p$, $n$'project_create'\1, 'charges_to_next_bill'\1$n$);
 begin
   if v_new is null or v_new = v_def then
-    raise exception '1553: the list of the kept commands is not found' using errcode = 'P0001';
+    raise exception '1554: the list of the kept commands is not found' using errcode = 'P0001';
   end if;
   alter table public.command_request drop constraint command_request_command_check;
   execute 'alter table public.command_request add constraint command_request_command_check ' || v_new;
@@ -1320,4 +1320,4 @@ revoke execute on function public.payment_used_cents(uuid) from public, anon;
 revoke execute on function public.member_statement(uuid, text) from public, anon;
 revoke execute on function public.period_check_moves(uuid, timestamptz, timestamptz) from public, anon, authenticated;
 
-select public.set_deskilo_schema_version(1553);
+select public.set_deskilo_schema_version(1554);

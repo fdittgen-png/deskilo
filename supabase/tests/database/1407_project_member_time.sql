@@ -3,7 +3,7 @@
 -- no choice and no calendar of the project. They see their projects, their time and their events, never a price or a customer; what
 -- they send of a price or another worker is not read. Every refusal stands beside the call that is answered. Rolled back.
 begin;
-select plan(95);
+select plan(94);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00001404' || lpad(n::text, 4, '0'))::uuid;
@@ -101,8 +101,7 @@ select is(pg_temp.got(n, 'add', pg_temp.hours(510, more)), wants, who) from (val
   (3, 3, jsonb_build_object('project', pg_temp.u(499)), 'DKN01 {"reason": "team"}', 'a project that does not exist answers the same'),
   (4, 6, '{}', 'DKN01 {"reason": "right"}', 'who sees the finances and has not the right'),
   (5, 5, '{}', 'DKN01 {"reason": "right"}', 'a kiosk'),
-  (6, 8, '{}', 'DKN01 {"reason": "right"}', 'another business'),
-  (7, 9, '{}', 'DKG11 {"field": "team", "reason": "no_rate"}', 'a team row without a rate says that something is missing there')) c(o, n, more, wants, who) order by o;
+  (6, 8, '{}', 'DKN01 {"reason": "right"}', 'another business')) c(o, n, more, wants, who) order by o;
 select is(pg_temp.got(7, 'add', pg_temp.hours(511, jsonb_build_object('project', pg_temp.u(402)))), '{}', 'control: the other team''s member adds to their own project');
 select is(pg_temp.got(3, op, pg_temp.hours(510), '{"client_id": "assistant"}'), 'DKN01 {"reason": "right"}', 'an assistant is refused ' || op)
   from unnest(array['add', 'submit', 'withdraw', 'remove']) op;
@@ -142,7 +141,7 @@ select is(pg_temp.got(3, 'add', pg_temp.hours(501, '{"minutes": 60}')), 'DKG30 t
 -- ── what they read ──
 select is((select string_agg(k, ' ' order by k collate "C") from jsonb_object_keys(pg_temp.got(3, 'mine')::jsonb) k), 'entries events projects', 'mine has three parts');
 select is((select string_agg(distinct k, ' ' order by k) from jsonb_array_elements(pg_temp.got(3, 'mine')::jsonb -> part) x, jsonb_object_keys(x) k), keys, 'the keys of ' || part)
-  from (values ('projects', 'closed_on ends id starts title'), ('entries', 'at_time day id label minutes project reason state'),
+  from (values ('projects', 'closed_on ends id rated starts title'), ('entries', 'at_time day id label minutes project reason state'),
     ('events', 'at_time day done_on id label minutes place project')) c(part, keys);
 select is((select string_agg(right(x ->> 'id', 3), ' ' order by x ->> 'id') from jsonb_array_elements(pg_temp.got(n, 'mine')::jsonb -> part) x), ids, 'person ' || n || ', ' || part)
   from (values (3, 'projects', '401'), (3, 'entries', '501 521'), (3, 'events', '305'), (7, 'projects', '402'), (7, 'entries', '511'), (7, 'events', null)) c(n, part, ids);
@@ -185,7 +184,7 @@ select is(pg_temp.got(1, 'rate', pg_temp.at(304, '{"sell": 61}')), 'DKG11 {"fiel
 do $$ begin update public.freelance_projects set closed_on = null where id = pg_temp.u(401); end $$;
 select is((select trim_scale(sell) from public.project_entries where id = pg_temp.u(304)), 60::numeric, 'and none of the refused ones stands');
 select is(pg_temp.got(1, 'rate', pg_temp.at(304, '{"sell": null}')), '{}', 'the owner takes the rate away');
-select is(pg_temp.got(9, 'add', pg_temp.hours(551)), 'DKG11 {"field": "team", "reason": "no_rate"}', 'without one the member records nothing');
+select is(pg_temp.got(9, 'add', pg_temp.hours(551)), '{}', 'without one the member records time that is not billable');
 
 -- ── without the review ──
 insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', pg_temp.u(101), 'project.member_time_review', 'false');

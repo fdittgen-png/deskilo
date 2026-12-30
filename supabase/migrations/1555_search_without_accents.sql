@@ -320,4 +320,4 @@ $descriptor$;
 revoke execute on function public.public_network_descriptor() from public, anon;
 grant execute on function public.public_network_descriptor() to anon, authenticated;
 
-select public.set_deskilo_schema_version(1554);
+select public.set_deskilo_schema_version(1555);
