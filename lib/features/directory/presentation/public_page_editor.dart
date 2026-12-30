@@ -91,7 +91,7 @@ class _EditorState extends ConsumerState<PublicPageEditor> {
           l.portalActionFailed,
       action: () async {
         final page = await ref
-            .read(publicationActionsProvider)
+            .read(publicationActionsProvider(workspace))
             .ownPage(workspace);
         if (!mounted || _workspace != workspace || _account != account) return;
         final draft = page.draft;
@@ -134,7 +134,7 @@ class _EditorState extends ConsumerState<PublicPageEditor> {
       errorText:
           l.portalActionFailed,
       action: () async {
-        preview = await ref.read(publicationActionsProvider).savePage(
+        preview = await ref.read(publicationActionsProvider(workspace)).savePage(
           workspace,
           _draft!.diff(_edited()),
           following: _following,
@@ -189,7 +189,7 @@ class _EditorState extends ConsumerState<PublicPageEditor> {
           l.portalActionFailed,
       action: () async {
         page = await ref
-            .read(publicationActionsProvider)
+            .read(publicationActionsProvider(workspace))
             .resetPage(workspace, fields: fields);
       },
     );

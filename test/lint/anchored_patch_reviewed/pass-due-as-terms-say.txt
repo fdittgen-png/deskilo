@@ -2,5 +2,5 @@
 # up to 1552), which carries every patch at an anchor before: the guest's purchase (1265), goods or service on the line (1418) and
 # the right asked first with a pass at zero (1552). Compared line by line with that snapshot: only the due day of a sale at the desk
 # and the comment on the one bought online differ. pgTAP 1552_a_pass_at_zero, 678_session_entitlement_sales and
-# 1556_classes_and_memberships run it.
-session_entitlement_sell_core@1556
+# 1558_classes_and_memberships run it.
+session_entitlement_sell_core@1558

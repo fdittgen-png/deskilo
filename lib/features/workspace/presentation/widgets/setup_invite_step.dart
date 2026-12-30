@@ -25,6 +25,7 @@ import '../../../../core/ui/setup_step_layout.dart';
 import '../../../../l10n/dictionary_labels.dart';
 import '../../domain/invite_uri.dart';
 import '../../domain/workspace.dart';
+import '../../providers/business_server_providers.dart';
 import 'invite_sheet.dart';
 
 class SetupInviteStep extends ConsumerStatefulWidget {
@@ -55,9 +56,19 @@ class _SetupInviteStepState extends ConsumerState<SetupInviteStep> {
 
   @override
   Widget build(BuildContext context) {
+    final server = businessServerProvider(widget.workspace.id);
+    return AsyncReadBody(
+      value: ref.watch(server),
+      retryKey: const ValueKey('business-server-retry'),
+      onRetry: () => readBusinessServerAgain(ref, widget.workspace.id),
+      data: (target) => _step(context, target),
+    );
+  }
+
+  /// The step for a business that lives on the server [target].
+  Widget _step(BuildContext context, BackendEndpoint target) {
     final workspace = widget.workspace;
     final code = workspace.inviteCode;
-    final target = ref.watch(activeBackendProvider).value;
     final payload = InviteUriCodec.encode(
       code: code,
       role: InviteRole.user,

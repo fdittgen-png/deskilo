@@ -3,7 +3,7 @@
 // #4366 -- the till talks to the open workspace's server. Composed here, where both features are, so the money feature
 // does not import the workspace for it.
 import 'package:flutter/widgets.dart' show Key, ValueKey;
-import 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncData, AsyncError, AsyncLoading, Consumer;
+import 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncData, AsyncError, AsyncLoading, Consumer, Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../core/app_info.dart' show appVersionProvider;
@@ -61,9 +61,20 @@ import '../features/workspace/providers/settings_providers.dart';
 import '../features/workspace/providers/workspace_providers.dart'
     show currentWorkspaceProvider, enabledFeaturesSyncProvider, memberNamesProvider, myMemberProvider, myPermissionsProvider, sitesProvider, workspaceMembersProvider;
 
+/// Whether the tills of [workspaceId] may hold sales for the signing service: the one rule of the close and of an emptied
+/// basket, asked each time. A business not read, or another one than the till's, says nothing: it may sign.
+bool _signsSales(Ref ref, String workspaceId) {
+  final business = ref.read(currentWorkspaceProvider).settled;
+  return business == null || business.id != workspaceId || germanSigningIn(business.countryCode);
+}
+
 /// Puts the live till in a scope's overrides (main.dart).
 final Override tillPortFromApp = tillPortProvider.overrideWith(
-  (ref) => SupabaseCounterTill(ref.watch(selectedWorkspaceClientProvider), release: () => ref.read(appVersionProvider.future)),
+  (ref) => SupabaseCounterTill(
+    ref.watch(selectedWorkspaceClientProvider),
+    release: () => ref.read(appVersionProvider.future),
+    signsSales: (workspaceId) => _signsSales(ref, workspaceId),
+  ),
 );
 
 /// #4367 -- the live cash drawer of the till, in the same scope.
@@ -71,11 +82,7 @@ final Override tillDrawerPortFromApp = tillDrawerPortProvider.overrideWith(
   (ref) => SupabaseTillDrawer(
     ref.watch(selectedWorkspaceClientProvider),
     release: () => ref.read(appVersionProvider.future),
-    // Asked at each close. A business not read, or another one than the till's, says nothing: it may sign.
-    signsSales: (workspaceId) {
-      final business = ref.read(currentWorkspaceProvider).settled;
-      return business == null || business.id != workspaceId || germanSigningIn(business.countryCode);
-    },
+    signsSales: (workspaceId) => _signsSales(ref, workspaceId),
   ),
 );
 

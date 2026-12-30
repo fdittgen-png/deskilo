@@ -59,12 +59,12 @@ final class DirectoryActionsProvider
 
 String _$directoryActionsHash() => r'e79574581405b2df4c652b54eed0544eef6b95da';
 
-/// #1847 — the owner's publication editor (management).
+/// #1847 — the owner's publication editor (management) of [workspace].
 
 @ProviderFor(publicationActions)
-final publicationActionsProvider = PublicationActionsProvider._();
+final publicationActionsProvider = PublicationActionsFamily._();
 
-/// #1847 — the owner's publication editor (management).
+/// #1847 — the owner's publication editor (management) of [workspace].
 
 final class PublicationActionsProvider
     extends
@@ -74,20 +74,27 @@ final class PublicationActionsProvider
           PublicationActions
         >
     with $Provider<PublicationActions> {
-  /// #1847 — the owner's publication editor (management).
-  PublicationActionsProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'publicationActionsProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
+  /// #1847 — the owner's publication editor (management) of [workspace].
+  PublicationActionsProvider._({
+    required PublicationActionsFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'publicationActionsProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
   String debugGetCreateSourceHash() => _$publicationActionsHash();
+
+  @override
+  String toString() {
+    return r'publicationActionsProvider'
+        ''
+        '($argument)';
+  }
 
   @$internal
   @override
@@ -97,7 +104,8 @@ final class PublicationActionsProvider
 
   @override
   PublicationActions create(Ref ref) {
-    return publicationActions(ref);
+    final argument = this.argument as String;
+    return publicationActions(ref, argument);
   }
 
   /// {@macro riverpod.override_with_value}
@@ -107,10 +115,42 @@ final class PublicationActionsProvider
       providerOverride: $SyncValueProvider<PublicationActions>(value),
     );
   }
+
+  @override
+  bool operator ==(Object other) {
+    return other is PublicationActionsProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
 }
 
 String _$publicationActionsHash() =>
-    r'4273ad5c009dbc580dc865b9e13dba16d964d8cc';
+    r'1d4e167faf3b8ababd9e7c626c4654d40be08ca9';
+
+/// #1847 — the owner's publication editor (management) of [workspace].
+
+final class PublicationActionsFamily extends $Family
+    with $FunctionalFamilyOverride<PublicationActions, String> {
+  PublicationActionsFamily._()
+    : super(
+        retry: null,
+        name: r'publicationActionsProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// #1847 — the owner's publication editor (management) of [workspace].
+
+  PublicationActionsProvider call(String workspace) =>
+      PublicationActionsProvider._(argument: workspace, from: this);
+
+  @override
+  String toString() => r'publicationActionsProvider';
+}
 
 @ProviderFor(accountContactActions)
 final accountContactActionsProvider = AccountContactActionsFamily._();
@@ -270,8 +310,12 @@ final class PublicDiscoveryRepositoryProvider
 String _$publicDiscoveryRepositoryHash() =>
     r'd3d565b67624d4aac659add3f015ee3b72a068ec';
 
+/// The public page of [workspace], on the server the business lives on.
+
 @ProviderFor(publicationRepository)
-final publicationRepositoryProvider = PublicationRepositoryProvider._();
+final publicationRepositoryProvider = PublicationRepositoryFamily._();
+
+/// The public page of [workspace], on the server the business lives on.
 
 final class PublicationRepositoryProvider
     extends
@@ -281,19 +325,27 @@ final class PublicationRepositoryProvider
           PublicationRepository
         >
     with $Provider<PublicationRepository> {
-  PublicationRepositoryProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'publicationRepositoryProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
+  /// The public page of [workspace], on the server the business lives on.
+  PublicationRepositoryProvider._({
+    required PublicationRepositoryFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'publicationRepositoryProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
   String debugGetCreateSourceHash() => _$publicationRepositoryHash();
+
+  @override
+  String toString() {
+    return r'publicationRepositoryProvider'
+        ''
+        '($argument)';
+  }
 
   @$internal
   @override
@@ -303,7 +355,8 @@ final class PublicationRepositoryProvider
 
   @override
   PublicationRepository create(Ref ref) {
-    return publicationRepository(ref);
+    final argument = this.argument as String;
+    return publicationRepository(ref, argument);
   }
 
   /// {@macro riverpod.override_with_value}
@@ -313,10 +366,42 @@ final class PublicationRepositoryProvider
       providerOverride: $SyncValueProvider<PublicationRepository>(value),
     );
   }
+
+  @override
+  bool operator ==(Object other) {
+    return other is PublicationRepositoryProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
 }
 
 String _$publicationRepositoryHash() =>
-    r'9426365661644a3818bb7e29117bd486e167ef8b';
+    r'19b3e78a15bdbc96321c7f5a20eb4dd10b9fe4bd';
+
+/// The public page of [workspace], on the server the business lives on.
+
+final class PublicationRepositoryFamily extends $Family
+    with $FunctionalFamilyOverride<PublicationRepository, String> {
+  PublicationRepositoryFamily._()
+    : super(
+        retry: null,
+        name: r'publicationRepositoryProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// The public page of [workspace], on the server the business lives on.
+
+  PublicationRepositoryProvider call(String workspace) =>
+      PublicationRepositoryProvider._(argument: workspace, from: this);
+
+  @override
+  String toString() => r'publicationRepositoryProvider';
+}
 
 @ProviderFor(directoryParticipantRepository)
 final directoryParticipantRepositoryProvider =
@@ -707,12 +792,17 @@ final class ContactAvailabilityFamily extends $Family
   String toString() => r'contactAvailabilityProvider';
 }
 
+/// Whether I am shown as an administrator of [workspace], asked on its own server.
+
 @ProviderFor(adminVisibility)
 final adminVisibilityProvider = AdminVisibilityFamily._();
+
+/// Whether I am shown as an administrator of [workspace], asked on its own server.
 
 final class AdminVisibilityProvider
     extends $FunctionalProvider<AsyncValue<bool>, bool, FutureOr<bool>>
     with $FutureModifier<bool>, $FutureProvider<bool> {
+  /// Whether I am shown as an administrator of [workspace], asked on its own server.
   AdminVisibilityProvider._({
     required AdminVisibilityFamily super.from,
     required String super.argument,
@@ -756,7 +846,9 @@ final class AdminVisibilityProvider
   }
 }
 
-String _$adminVisibilityHash() => r'd88e306b7f7b54e05291954ce451df45d659ccd1';
+String _$adminVisibilityHash() => r'f6c4d920cec149b791a73266a88ac50a2dd87133';
+
+/// Whether I am shown as an administrator of [workspace], asked on its own server.
 
 final class AdminVisibilityFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<bool>, String> {
@@ -769,6 +861,8 @@ final class AdminVisibilityFamily extends $Family
         isAutoDispose: true,
       );
 
+  /// Whether I am shown as an administrator of [workspace], asked on its own server.
+
   AdminVisibilityProvider call(String workspace) =>
       AdminVisibilityProvider._(argument: workspace, from: this);
 
@@ -776,12 +870,17 @@ final class AdminVisibilityFamily extends $Family
   String toString() => r'adminVisibilityProvider';
 }
 
+/// Whether [member] of the open business is employed there, asked on the server of that business.
+
 @ProviderFor(employmentStatus)
 final employmentStatusProvider = EmploymentStatusFamily._();
+
+/// Whether [member] of the open business is employed there, asked on the server of that business.
 
 final class EmploymentStatusProvider
     extends $FunctionalProvider<AsyncValue<bool>, bool, FutureOr<bool>>
     with $FutureModifier<bool>, $FutureProvider<bool> {
+  /// Whether [member] of the open business is employed there, asked on the server of that business.
   EmploymentStatusProvider._({
     required EmploymentStatusFamily super.from,
     required String super.argument,
@@ -825,7 +924,9 @@ final class EmploymentStatusProvider
   }
 }
 
-String _$employmentStatusHash() => r'c6e654c170998d69c248d9e0071ae7457a0c043f';
+String _$employmentStatusHash() => r'39fec3f39014e0d130e01f3d2350c15be282a042';
+
+/// Whether [member] of the open business is employed there, asked on the server of that business.
 
 final class EmploymentStatusFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<bool>, String> {
@@ -837,6 +938,8 @@ final class EmploymentStatusFamily extends $Family
         $allTransitiveDependencies: null,
         isAutoDispose: true,
       );
+
+  /// Whether [member] of the open business is employed there, asked on the server of that business.
 
   EmploymentStatusProvider call(String member) =>
       EmploymentStatusProvider._(argument: member, from: this);

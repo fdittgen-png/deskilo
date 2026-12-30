@@ -459,7 +459,7 @@ class _GroupInfoSheet extends ConsumerWidget {
       domain: 'workspace',
       message: 'group details failed',
       errorText: l10n.portalActionFailed,
-      action: () => ref.read(messengerActionsProvider()).setConversationDetails(
+      action: () => ref.read(messengerActionsProvider(source: ref.read(openBusinessSourceProvider))).setConversationDetails(
             conversation.id,
             description: description,
             announceOnly: announceOnly,
@@ -482,7 +482,7 @@ class _GroupInfoSheet extends ConsumerWidget {
       message: 'set participant admin failed',
       errorText: l10n.portalActionFailed,
       action: () => ref
-          .read(messengerActionsProvider())
+          .read(messengerActionsProvider(source: ref.read(openBusinessSourceProvider)))
           .setParticipantAdmin(conversation.id, memberId, admin: admin),
     );
     _refresh(ref);

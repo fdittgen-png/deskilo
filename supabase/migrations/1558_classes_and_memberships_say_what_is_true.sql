@@ -261,7 +261,7 @@ begin
 end $patch$;
 
 -- ── 3. the passes of invoices cancelled before ───────────────────────────────────────────────────────────────────────
--- BEGIN UPGRADE 1556_classes_and_memberships_say_what_is_true.sql
+-- BEGIN UPGRADE 1558_classes_and_memberships_say_what_is_true.sql
 do $repair$
 declare
   v_lets text := coalesce(current_setting('deskilo.rest_lets', true), '');
@@ -277,4 +277,4 @@ begin
 end $repair$;
 -- END UPGRADE
 
-select public.set_deskilo_schema_version(1556);
+select public.set_deskilo_schema_version(1558);

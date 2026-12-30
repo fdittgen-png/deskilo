@@ -165,7 +165,7 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
   MarksKey get _marksKey => (
         contextWire: 'conversation',
         contextId: widget.conversationId,
-        source: '',
+        source: ref.read(openBusinessSourceProvider),
       );
 
   void _messageActions(MemberNote note, {required bool mine}) {
@@ -215,7 +215,7 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
       domain: 'messages',
       message: 'react to message failed',
       errorText: context.l10n.portalActionFailed,
-      action: () => ref.read(messengerActionsProvider()).react(
+      action: () => ref.read(messengerActionsProvider(source: _marksKey.source)).react(
             MessageKind.memberNote,
             note.id,
             marks.myReaction(note.id) == emoji ? null : emoji,
@@ -228,7 +228,7 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
   Future<void> _recordCapture() async {
     try {
       await ref
-          .read(messengerActionsProvider())
+          .read(messengerActionsProvider(source: _marksKey.source))
           .recordScreenCapture(
               MessageContextKind.space, widget.conversationId);
       ref.invalidate(conversationMessagesProvider(widget.conversationId));

@@ -46,6 +46,7 @@ import 'package:deskilo/features/reservations/providers/default_period_controlle
 
 import '../../../features/workspace/application/creation_intent.dart';
 import '../../files/save_folder_store.dart';
+import '../../push/push_address_store.dart';
 import '../../push/push_opt_out.dart';
 import '../../webmcp/webmcp_device_switch.dart';
 import 'default_level_store.dart';
@@ -145,6 +146,17 @@ class InMemoryShellFlagStore implements ShellFlagStore {
 
 /// Every per-device preference one Demo session keeps to itself.
 ///
+/// In-memory [PushAddressStore]; one store in two runs plays a restart of the app.
+class InMemoryPushAddressStore implements PushAddressStore {
+  PushAddress address = PushAddress.free;
+
+  @override
+  Future<PushAddress> read() async => address;
+
+  @override
+  Future<void> write(PushAddress address) async => this.address = address;
+}
+
 /// In-memory [PushOptOutStore] (#1914).
 class InMemoryPushOptOutStore implements PushOptOutStore {
   bool optedOut = false;
@@ -201,6 +213,9 @@ class DemoDevicePrefs {
 
   /// #1914 — push opt-out, kept in the demonstration's own memory.
   final InMemoryPushOptOutStore pushOptOut = InMemoryPushOptOutStore();
+
+  /// Where the push address stands, which a demonstration never has.
+  final InMemoryPushAddressStore pushAddress = InMemoryPushAddressStore();
 
   /// #2504 — the WebMCP device switch, off and kept in memory.
   final InMemoryWebMcpSwitchStore webMcpSwitch = InMemoryWebMcpSwitchStore();
