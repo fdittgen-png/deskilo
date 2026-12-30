@@ -60,10 +60,9 @@ class _BookExportStepState extends ConsumerState<BookExportStep> {
     final reference = watchWorkspaceTaxReference(ref);
     final invoices = ref.watch(shownInvoicesProvider).settled!;
     final till = ref.watch(reach).settled!;
-    void again() => ref.invalidate(reach);
     final year = exportYearOf(invoices, till.lastSale);
     if (year == null) {
-      if (till.unread case final error?) return ExportTillUnread(error: error, onRetry: again);
+      if (till.unread case final error?) return ExportTillUnread(error: error, onRetry: () => ref.invalidate(reach));
       return Text(l10n.invoiceAccountingExportEmpty, key: const ValueKey('books-export-empty'));
     }
     if (reference == null) return Text(l10n.accountingExportContextNotReady);
@@ -86,7 +85,7 @@ class _BookExportStepState extends ConsumerState<BookExportStep> {
     return ListView(
       children: [
         Text(l10n.booksExportYear('$year'), style: Theme.of(context).textTheme.titleMedium),
-        if (till.unread case final error?) ExportTillUnread(error: error, year: year, onRetry: again),
+        if (till.unread case final error?) ExportTillUnread(error: error, year: year, onRetry: () => ref.invalidate(reach)),
         ExportTillSales(
           workspaceId: workspaceId,
           year: year,
