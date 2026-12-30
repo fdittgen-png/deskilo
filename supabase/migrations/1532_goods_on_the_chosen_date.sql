@@ -77,7 +77,7 @@ end
 $fn$;
 select pg_temp.by_line('stock_valuation_v1', 'p_workspace_id', 1, 'clock_timestamp', 1, 'when it was worked out');
 select pg_temp.by_line('stock_cycle_counts_due', 'v_ws', 1, 'clock_timestamp', 1, 'how long the job took');
-select pg_temp.by_line('finish_purchase_order_send', 's.workspace_id', 1, 'finished_at', 1, 'the end of an attempt to send');
+select pg_temp.by_line('finish_purchase_order_send', 'v_send.workspace_id', 1, 'finished_at', 1, 'the end of an attempt to send');
 select pg_temp.by_line('remote_order_settled', 'o.workspace_id', 3, 'settled_at', 2, 'the way to another server');
 select pg_temp.by_line('remote_order_withdraw_v1', 'r.workspace_id', 2, 'settled_at', 1, 'the way to another server');
 

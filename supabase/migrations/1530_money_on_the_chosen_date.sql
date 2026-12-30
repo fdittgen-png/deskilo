@@ -245,15 +245,30 @@ create function public.business_country_day(p_workspace_id uuid) returns date
 language sql stable security definer set search_path to 'public' as $function$
   select public.business_now(p_workspace_id)::date
 $function$;
-revoke execute on function public.business_country_day(uuid) from public, anon;
-grant execute on function public.business_country_day(uuid) to authenticated, service_role;
+revoke execute on function public.business_country_day(uuid) from public, anon, authenticated;
 comment on function public.business_country_day(uuid) is 'The day for which a business reads the tables of its country: rates, thresholds and what is open there.';
+
+-- What a person may ask while a page looks up whether something is open: the chosen day of a business of their own, and nothing
+-- about any other, not even that it has none.
+create function public.business_chosen_day(p_workspace_id uuid) returns date
+language plpgsql stable security definer set search_path to 'public' as $function$
+declare v_moment timestamptz := public.business_now(p_workspace_id);
+begin
+  if v_moment = now() then return null; end if; -- real time: the business has no chosen date
+  if auth.uid() is not null and not public.is_member_of(p_workspace_id) then return null; end if;
+  return v_moment::date;
+end
+$function$;
+revoke execute on function public.business_chosen_day(uuid) from public, anon;
+grant execute on function public.business_chosen_day(uuid) to authenticated, service_role;
+comment on function public.business_chosen_day(uuid) is 'The day of a test business on a chosen date, for its own people; empty for a business in real time.';
 
 -- Who knows the business hands in its day.
 select pg_temp.patch('public_workspace_tax_treatment', array[
   [$a$issuing_gate_of(public.eu_country_code(w.country_code))$a$, $a$issuing_gate_of_on(public.eu_country_code(w.country_code), public.business_country_day(w.id))$a$]]);
 select pg_temp.patch('feature_effective', array[
-  [$a$feature_available_in(w.country_code, p_key)$a$, $a$feature_available_in_on(w.country_code, p_key, public.business_country_day(w.id))$a$]]);
+  [$a$public.feature_available_in(w.country_code, p_key)$a$, $a$case when public.business_chosen_day(w.id) is null then public.feature_available_in(w.country_code, p_key)
+                 else public.feature_available_in_on(w.country_code, p_key, public.business_chosen_day(w.id)) end$a$]]);
 select pg_temp.patch('workspaces_stock_open', array[
   [$a$feature_available_in(old.country_code, 'stockManagement')$a$, $a$feature_available_in_on(old.country_code, 'stockManagement', public.business_country_day(old.id))$a$]]);
 select pg_temp.patch('counter_journal_on_switch', array[

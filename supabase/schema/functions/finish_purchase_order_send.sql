@@ -26,7 +26,7 @@ begin
    where id = v_send.id;
   if p_outcome = 'accepted' then
     update public.purchase_orders
-       set state = 'sent', sent_at = public.business_now(s.workspace_id), sent_via = 'email', revision = revision + 1
+       set state = 'sent', sent_at = public.business_now(v_send.workspace_id), sent_via = 'email', revision = revision + 1
      where id = v_send.order_id and state = 'draft';
   end if;
   return public.purchase_order_send_json(v_send.id);

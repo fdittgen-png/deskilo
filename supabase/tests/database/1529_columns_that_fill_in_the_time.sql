@@ -81,7 +81,7 @@ select is((select string_agg(c.relname, ' ' order by c.relname) from pg_class c 
    and (select min(t.tgname::text collate "C") from pg_trigger t where t.tgrelid = c.oid and not t.tgisinternal) <> 'a0_business_time'), null,
   'and it comes before every other trigger of its table, which read the date of the row');
 select is((select string_agg(p.proname, ' ' order by p.proname) from pg_proc p where p.pronamespace = 'public'::regnamespace and not p.prosecdef
-   and p.prosrc ~ 'business_now\(' and has_function_privilege('authenticated', p.oid, 'execute')), null, 'what a person may call directly asks for the time of a business with the rights of the server');
+   and p.prosrc ~ 'business_(now|country_day)\(' and has_function_privilege('authenticated', p.oid, 'execute')), null, 'what a person may call directly asks for the time of a business with the rights of the server');
 -- the rule sees what it is for
 -- utc-date: planted, to be found
 create table public.zz_planted (at timestamptz default now(), day date default current_date, made timestamptz default clock_timestamp(), plain timestamptz, created_datetime timestamptz default now());

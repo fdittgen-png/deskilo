@@ -41,5 +41,15 @@ select ok(public.feature_effective(pg_temp.u(101), 'invoicing') is not null, 'a 
 reset role;
 select is((select issued_at from public.invoices where workspace_id = pg_temp.u(101)), public.business_now(pg_temp.u(101)), 'the row of an invoice has the very moment its functions used, not one beside it');
 select ok((select number like '%2031%' from public.invoices where workspace_id = pg_temp.u(101)), 'and its number is of the chosen year');
+-- an order that goes out by e-mail: the day it was sent is one of the business, the end of the attempt is a real moment
+insert into public.suppliers (id, workspace_id, supplier_number, name) select pg_temp.u(400 + w), pg_temp.u(100 + w), 'S-1', 'Synthetic supplier' from generate_series(1, 2) w;
+insert into public.purchase_orders (id, workspace_id, year, number, supplier_id, currency, note, recipient_email, created_by_member_id)
+select pg_temp.u(410 + w), pg_temp.u(100 + w), 2031, 1, pg_temp.u(400 + w), 'EUR', '', 'supplier@example.test', pg_temp.u(201 + 10 * w) from generate_series(1, 2) w;
+insert into public.purchase_order_sends (id, workspace_id, order_id, recipient, actor_member_id)
+select pg_temp.u(420 + w), pg_temp.u(100 + w), pg_temp.u(410 + w), 'supplier@example.test', pg_temp.u(201 + 10 * w) from generate_series(1, 2) w;
+select lives_ok(format('select public.finish_purchase_order_send(%L, ''accepted'', ''synthetic'', '''')', pg_temp.u(420 + w)), 'the mail server took the order' || case w when 1 then ' on the chosen day' else ' in real time' end) from generate_series(1, 2) w;
+select is((select state || ' ' || date_trunc('minute', sent_at at time zone 'Europe/Paris') from public.purchase_orders where id = pg_temp.u(411)), 'sent 2031-01-31 16:30:00', 'the order is sent on the chosen day');
+select ok((select state = 'sent' and sent_at = now() from public.purchase_orders where id = pg_temp.u(412)), 'and at the time of the server where the business has real time');
+select ok((select finished_at = now() from public.purchase_order_sends where id = pg_temp.u(421)), 'the attempt ended at a real moment');
 select * from finish();
 rollback;
