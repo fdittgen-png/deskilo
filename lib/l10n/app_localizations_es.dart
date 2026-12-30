@@ -341,7 +341,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get accessRuleEvents => 'Usted, el miembro que actuó y los admins.';
+  String get accessRuleEvents =>
+      'Usted, la persona que actuó, quienes por su rol ven este tipo de evento y quienes deciden sobre él.';
 
   @override
   String accessRuleManagedProfile(String people) {
@@ -29987,6 +29988,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get instanceJobKindNoticeDelivery =>
       'Entrega de un mensaje sobre una clase';
+
+  @override
+  String get instanceJobKindPass => 'Bono de clases';
 
   @override
   String get instanceJobKindPerson => 'Cuenta';

@@ -982,6 +982,10 @@ constraint counter_journal_keys.counter_journal_keys_workspace_id_fkey FOREIGN K
 constraint counter_journal_keys.counter_journal_keys_workspace_id_id_key UNIQUE (workspace_id, id)
 constraint counter_journal_keys.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint counter_journal_keys.system_company_present CHECK ((company_id IS NOT NULL))
+constraint counter_journal_tries.counter_journal_tries_pkey PRIMARY KEY (entry_id)
+constraint counter_journal_tries.counter_journal_tries_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint counter_journal_tries.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint counter_journal_tries.system_company_present CHECK ((company_id IS NOT NULL))
 constraint counter_mandatory_operations.counter_mandatory_operations_applies_check CHECK ((applies = ANY (ARRAY['always'::text, 'offered'::text])))
 constraint counter_mandatory_operations.counter_mandatory_operations_country_code_check CHECK ((country_code ~ '^([A-Z]{2}|\*)$'::text))
 constraint counter_mandatory_operations.counter_mandatory_operations_operation_check CHECK ((operation = ANY (ARRAY['issue_receipt'::text, 'correct_receipt'::text, 'reconcile_tender'::text, 'sign_fiscal'::text, 'export_fiscal'::text, 'settle_invoice'::text])))
@@ -6342,12 +6346,13 @@ routine public.counter_journal_period_totals(p_workspace_id uuid, p_streams json
 routine public.counter_journal_private_key_v1(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:b698eb1618ad
 routine public.counter_journal_required() -> trigger | function | definer | volatile | exec:service_role | body:fa64e643c70c
 routine public.counter_journal_sign_tick() -> text | function | definer | volatile | exec:service_role | body:a26e5a95a688
-routine public.counter_journal_sign_v1(p_entry_id uuid, p_signature text, p_key_id uuid) -> void | function | definer | volatile | exec:service_role | body:c1375eab5210
+routine public.counter_journal_sign_v1(p_entry_id uuid, p_signature text, p_key_id uuid) -> void | function | definer | volatile | exec:service_role | body:99f63c2620d1
 routine public.counter_journal_signing_key_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:3ad7db0b0091
 routine public.counter_journal_stream(p_session_id uuid) -> text | function | definer | stable | exec:service_role | body:cea5334382c5
 routine public.counter_journal_totals(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:c2a82aa7061e
 routine public.counter_journal_totals_as_of(p_workspace_id uuid, p_streams jsonb) -> jsonb | function | definer | stable | exec:service_role | body:13c267d1a007
-routine public.counter_journal_unsigned_v1(p_limit integer, p_skip uuid[]) -> TABLE(entry_id uuid, workspace_id uuid, hash text) | function | definer | stable | exec:service_role | body:592a1a78cf63
+routine public.counter_journal_tried_v1(p_entry_id uuid) -> void | function | definer | volatile | exec:service_role | body:e8745413dd25
+routine public.counter_journal_unsigned_v1(p_limit integer, p_skip uuid[]) -> TABLE(entry_id uuid, workspace_id uuid, hash text) | function | definer | stable | exec:service_role | body:847043c1ea84
 routine public.counter_line_compute(p_workspace_id uuid, p_line jsonb, p_index integer, p_currency text, p_tax_point date) -> jsonb | function | definer | stable | exec:service_role | body:85a67a20c06b
 routine public.counter_line_parts(p_workspace_id uuid, p_item_id uuid, p_variant_id uuid, p_from uuid, p_quantity text, p_unit text, p_input jsonb, p_taken jsonb, p_below boolean) -> jsonb | function | definer | stable | exec:service_role | body:82df5dbc93ea
 routine public.counter_line_prices(p_workspace_id uuid, p_kind text, p_lines jsonb) -> jsonb | function | definer | stable | exec:service_role | body:10cd4487bca1
@@ -6432,7 +6437,7 @@ routine public.counter_tse_secret_keys() -> text[] | function | invoker | immuta
 routine public.counter_tse_secret_name(p_workspace_id uuid, p_key text) -> text | function | invoker | immutable | exec:service_role | body:605afaead8e8
 routine public.counter_tse_session_closed() -> trigger | function | definer | volatile | exec:service_role | body:804eae33b793
 routine public.counter_tse_status_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c846ec7f1cad
-routine public.counter_tse_sweep_v1(p_workspace_id uuid, p_limit integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f3ea41a3cc8a
+routine public.counter_tse_sweep_v1(p_workspace_id uuid, p_limit integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5388896d64a8
 routine public.counter_tse_transactions_final_guard() -> trigger | function | invoker | volatile | exec:service_role | body:5d0ac3f893d8
 routine public.counter_tse_transfer_begin_v1(p_workspace_id uuid, p_request_id uuid, p_call jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2a76337b40ad
 routine public.counter_tse_transfer_data(p_amounts jsonb, p_currency text) -> jsonb | function | invoker | immutable | exec:service_role | body:35c3ee93949c
@@ -8914,11 +8919,11 @@ routine public.session_notice_chooser(p_workspace_id uuid) -> uuid | function | 
 routine public.session_notice_drop_reason(p_n session_notices) -> text | function | definer | stable | exec:service_role | body:91d6750c2cce
 routine public.session_notice_push(p_delivery_id uuid) -> void | function | definer | volatile | exec:service_role | body:04b16aea067e
 routine public.session_notice_reconcile() -> integer | function | definer | volatile | exec:service_role | body:555d1445505f
-routine public.session_notices_dispatch(p_limit integer) -> jsonb | function | definer | volatile | exec:service_role | body:3da0d22e1b26
+routine public.session_notices_dispatch(p_limit integer) -> jsonb | function | definer | volatile | exec:service_role | body:d56bfcaa5184
 routine public.session_offers_tick() -> jsonb | function | definer | volatile | exec:service_role | body:d06014171cfb
 routine public.session_open_places_v1(p_workspace_id uuid) -> TABLE(currency text, places integer, open_minor bigint, oldest_session_id uuid, oldest_starts_at timestamp with time zone) | function | definer | stable | exec:authenticated,service_role | body:d0547d9cc1c1
 routine public.session_pass_ending_drop_reason(p_n session_notices) -> text | function | definer | stable | exec:service_role | body:cf091c970e86
-routine public.session_pass_endings_queue(p_limit integer) -> integer | function | definer | volatile | exec:service_role | body:58cd358a6321
+routine public.session_pass_endings_queue(p_limit integer) -> jsonb | function | definer | volatile | exec:service_role | body:10d31ea1bae1
 routine public.session_pass_renewed(p_e session_entitlements) -> boolean | function | definer | stable | exec:service_role | body:d74bbc64804d
 routine public.session_person_name(p_member members) -> text | function | definer | stable | exec:service_role | body:a1a4e7565c45
 routine public.session_place_invoice(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:c51068d188b6
@@ -10428,6 +10433,11 @@ trigger counter_journal_keys.zy_rest_insert CREATE TRIGGER zy_rest_insert BEFORE
 trigger counter_journal_keys.zy_rest_truncate CREATE TRIGGER zy_rest_truncate BEFORE TRUNCATE ON public.counter_journal_keys FOR EACH STATEMENT EXECUTE FUNCTION business_rest_guard_truncate()
 trigger counter_journal_keys.zy_rest_update CREATE TRIGGER zy_rest_update BEFORE UPDATE ON public.counter_journal_keys FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND ((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (new.workspace_id)::text) OR (old.workspace_id IS DISTINCT FROM new.workspace_id)))) EXECUTE FUNCTION business_rest_guard()
 trigger counter_journal_keys.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.counter_journal_keys FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger counter_journal_tries.zy_rest_delete CREATE TRIGGER zy_rest_delete BEFORE DELETE ON public.counter_journal_tries FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND (current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (old.workspace_id)::text))) EXECUTE FUNCTION business_rest_guard()
+trigger counter_journal_tries.zy_rest_insert CREATE TRIGGER zy_rest_insert BEFORE INSERT ON public.counter_journal_tries FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND (current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (new.workspace_id)::text))) EXECUTE FUNCTION business_rest_guard()
+trigger counter_journal_tries.zy_rest_truncate CREATE TRIGGER zy_rest_truncate BEFORE TRUNCATE ON public.counter_journal_tries FOR EACH STATEMENT EXECUTE FUNCTION business_rest_guard_truncate()
+trigger counter_journal_tries.zy_rest_update CREATE TRIGGER zy_rest_update BEFORE UPDATE ON public.counter_journal_tries FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND ((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (new.workspace_id)::text) OR (old.workspace_id IS DISTINCT FROM new.workspace_id)))) EXECUTE FUNCTION business_rest_guard()
+trigger counter_journal_tries.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.counter_journal_tries FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger counter_mandatory_operations.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.counter_mandatory_operations FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger counter_offline_sales.counter_offline_sales_frozen CREATE TRIGGER counter_offline_sales_frozen BEFORE DELETE OR UPDATE ON public.counter_offline_sales FOR EACH ROW EXECUTE FUNCTION counter_offline_frozen_guard()
 trigger counter_offline_sales.posted_rows_no_truncate CREATE TRIGGER posted_rows_no_truncate BEFORE TRUNCATE ON public.counter_offline_sales FOR EACH STATEMENT EXECUTE FUNCTION posted_rows_no_truncate()

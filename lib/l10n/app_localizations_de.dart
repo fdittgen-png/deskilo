@@ -342,7 +342,8 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get accessRuleEvents => 'Sie, das handelnde Mitglied und die Admins.';
+  String get accessRuleEvents =>
+      'Sie, die handelnde Person, alle, deren Rolle diese Art von Ereignis zeigt, und alle, die darüber entscheiden.';
 
   @override
   String accessRuleManagedProfile(String people) {
@@ -30097,6 +30098,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get instanceJobKindNoticeDelivery =>
       'Zustellung einer Nachricht zu einem Kurs';
+
+  @override
+  String get instanceJobKindPass => 'Karte für Kurse';
 
   @override
   String get instanceJobKindPerson => 'Konto';

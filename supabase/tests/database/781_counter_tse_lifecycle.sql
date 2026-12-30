@@ -6,7 +6,7 @@
 -- the start was recorded. The edge function's calls are made here as the service role.
 -- Rolled back.
 begin;
-select plan(28);
+select plan(29);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -176,6 +176,25 @@ do $d$ begin
 end $d$;
 select is(pg_temp.f(current_setting('t.d2b'), 'closing') || ' ' || pg_temp.txs(pg_temp.f(current_setting('t.d2'), 'receipt_id')),
   'true requested:emptied', 'the basket emptied: the transaction is marked for its cancellation, with its reason');
+
+-- a sweep noted when it tried to close a transaction: that is no change of the sale, which goes on with a new transaction
+do $d$
+declare v_r text := pg_temp.f(pg_temp.draft(1250, array[301]), 'receipt_id');
+begin
+  perform set_config('t.d4', v_r, false);
+  perform pg_temp.life(v_r, 'emptied');
+  perform pg_temp.run_as(pg_temp.u(2), format('select public.counter_tse_sweep_v1(%L)::text', pg_temp.u(101)));
+  perform pg_temp.draft(1251, array[302], v_r, 1);
+end $d$;
+select is(pg_temp.txs(current_setting('t.d4')) || ' ' ||
+    (select string_agg((t.close_tried_at is not null)::text, ' ' order by t.draft_revision) from public.counter_tse_transactions t
+      where t.receipt_id = current_setting('t.d4')::uuid),
+  'requested:emptied requested:- true false', 'a basket filled again after a sweep tried the old transaction starts a new one, not marked');
+do $d$ begin
+  perform pg_temp.life(current_setting('t.d4'), 'emptied');
+  perform pg_temp.record(t.tx_id::text, 'cancelled', '{"never_started": true}') from public.counter_tse_transactions t
+    where t.receipt_id = current_setting('t.d4')::uuid;
+end $d$;
 
 -- interrupted, then the session closes: the sale left as a draft is closed out
 do $d$ begin perform set_config('t.d3', pg_temp.draft(1300, array[302]), false); end $d$;

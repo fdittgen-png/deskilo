@@ -181,7 +181,7 @@
       }
     }
   },
-  "accessRuleEvents": "Sie, das handelnde Mitglied und die Admins.",
+  "accessRuleEvents": "Sie, die handelnde Person, alle, deren Rolle diese Art von Ereignis zeigt, und alle, die darüber entscheiden.",
   "@accessRuleEvents": {
     "description": "#718/#719 - calendar hub"
   },
@@ -14989,6 +14989,7 @@
   "instanceJobKindMembershipSnapshot": "Liste der Mitgliedschaften für einen anderen Server",
   "instanceJobKindNotice": "Nachricht zu einem Kurs",
   "instanceJobKindNoticeDelivery": "Zustellung einer Nachricht zu einem Kurs",
+  "instanceJobKindPass": "Karte für Kurse",
   "instanceJobKindPerson": "Konto",
   "instanceJobKindPlacePurchase": "Kauf eines Kursplatzes",
   "instanceJobKindReminderAttempt": "Zahlungserinnerung",

@@ -18250,6 +18250,7 @@ const Set<String> uiLabelKeys = {
   'instanceJobKindMembershipSnapshot',
   'instanceJobKindNotice',
   'instanceJobKindNoticeDelivery',
+  'instanceJobKindPass',
   'instanceJobKindPerson',
   'instanceJobKindPlacePurchase',
   'instanceJobKindReminderAttempt',

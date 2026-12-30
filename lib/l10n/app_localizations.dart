@@ -677,7 +677,7 @@ abstract class AppLocalizations {
   /// #718/#719 - calendar hub
   ///
   /// In en, this message translates to:
-  /// **'You, the member who acted, and the admins.'**
+  /// **'You, the person who acted, whoever may see this kind of event by their role, and whoever decides on it.'**
   String get accessRuleEvents;
 
   /// #914 access rule: profile
@@ -45339,6 +45339,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delivery of a message about a class'**
   String get instanceJobKindNoticeDelivery;
+
+  /// Diagnostics, Jobs, one stuck record: the kind of record pass, a pass, trial or membership for classes whose end is told.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass for classes'**
+  String get instanceJobKindPass;
 
   /// Diagnostics, Jobs, one stuck record: the kind of record person.
   ///
