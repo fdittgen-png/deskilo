@@ -18,12 +18,12 @@ AS $function$
      where v.order_id = o.id and x.closing ->> 'order_id' = o.id::text
   )
   -- the creation and an amendment are stamped with the account that wrote the row: its member here
-  select 'created', o.created_datetime, 0, o.id,
+  select 'created', coalesce(o.happened_at, o.created_datetime), 0, o.id,
          (select m.id from public.members m
            where m.workspace_id = o.workspace_id and m.user_id = o.created_by_user limit 1),
          1, null::text, null::uuid, null::uuid, null::text
   union all
-  select 'amended', r.created_datetime, 2 * r.revision - 1, r.id,
+  select 'amended', coalesce(r.happened_at, r.created_datetime), 2 * r.revision - 1, r.id,
          (select m.id from public.members m
            where m.workspace_id = o.workspace_id and m.user_id = r.created_by_user limit 1),
          r.revision, null, null, null, null

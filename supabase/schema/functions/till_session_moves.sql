@@ -6,15 +6,15 @@ CREATE OR REPLACE FUNCTION public.till_session_moves(p_workspace_id uuid, p_issu
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  select c.id, c.number, c.created_datetime, t.site_id is null, m.day, m.n, v.role, v.qualifier, v.reason, v.amount
+  select c.id, c.number, coalesce(c.happened_at, c.created_datetime), t.site_id is null, m.day, m.n, v.role, v.qualifier, v.reason, v.amount
     from public.counter_till_sessions s
     join public.counter_tills t on t.workspace_id = s.workspace_id and t.id = s.till_id
     join public.counter_day_closes c on c.workspace_id = s.workspace_id and c.id = s.day_close_id
     cross join lateral (
-      select (f.created_datetime at time zone p_tz)::date as day, 4 as n, 'customers' as role, null::text as qualifier, null::text as reason, f.amount_minor as amount
+      select (coalesce(f.happened_at, f.created_datetime) at time zone p_tz)::date as day, 4 as n, 'customers' as role, null::text as qualifier, null::text as reason, f.amount_minor as amount
         from public.counter_refunds f where f.workspace_id = p_workspace_id and f.till_session_id = s.id and f.kind = 'cash'
       union all
-      select (k.created_datetime at time zone p_tz)::date, 5,
+      select (coalesce(k.happened_at, k.created_datetime) at time zone p_tz)::date, 5,
              -- The drawer does not settle the bill, so its payment may be recorded as well: the creditor is not
              -- debited here, the money waits until the two are linked.
              case when k.kind = 'paid_out' and k.reason = 'expense' and k.purchase_document_id is null then 'expenses' else 'clearing' end,

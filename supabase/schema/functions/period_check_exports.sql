@@ -36,7 +36,7 @@ begin
       from public.invoice_matches m join docs d on d.id = m.invoice_id where m.workspace_id = p_workspace_id and m.writeoff_at is not null
     union all
     -- an undone payment leaves the day it was booked on: that day changed when it was undone
-    select d.id, public.posting_day(u.matched_at, p_tz, p_utc_days), u.created_datetime
+    select d.id, public.posting_day(u.matched_at, p_tz, p_utc_days), coalesce(u.happened_at, u.created_datetime)
       from public.bank_line_unmatches u join docs d on d.id = u.invoice_id where u.workspace_id = p_workspace_id and u.matched_at is not null
     union all
     select d.id, public.posting_day(le.created_at, p_tz, p_utc_days), r.reversed_at

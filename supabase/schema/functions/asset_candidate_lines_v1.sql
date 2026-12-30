@@ -17,7 +17,7 @@ begin
                      'supplier_name', (select s.name from public.suppliers s
                                         where s.workspace_id = d.workspace_id and s.id = d.supplier_id),
                      'original_reference', d.original_reference, 'original_date', d.original_date) as j,
-                   coalesce(d.original_date::timestamptz, d.created_datetime) as sort_at,
+                   coalesce(d.original_date::timestamptz, coalesce(d.happened_at, d.created_datetime)) as sort_at,
                    l.line_no
               from public.purchase_lines l
               join public.purchase_documents d on d.id = l.purchase_id and d.workspace_id = l.workspace_id

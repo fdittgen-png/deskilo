@@ -43,7 +43,7 @@ begin
     perform public.refuse('DKS02', '{"reason": "workspace_unknown"}'::jsonb, 'unknown workspace');
   end if;
   select coalesce(jsonb_object_agg(e->>'process', e->>'level'), '{}'::jsonb) into v_current
-    from jsonb_array_elements(public.setup_current_levels(v_flags, v_country)) e;
+    from jsonb_array_elements(public.setup_current_levels_on(v_flags, v_country, public.business_country_day(p_workspace_id))) e;
   v_chosen := v_current;
   if p_args ? 'preset' then
     select pr into v_preset from jsonb_array_elements(v_cat->'presets') pr
@@ -108,7 +108,7 @@ begin
   -- process stays below the level it needs is a gap, never applied (one only the preset brings is left out: what the
   -- caller names wins over it); a value that is not a boolean is a gap too.
   select coalesce(jsonb_object_agg(e->>'addition', e->>'state'), '{}'::jsonb) into v_states
-    from jsonb_array_elements(public.setup_current_additions(v_flags, v_country)) e;
+    from jsonb_array_elements(public.setup_current_additions_on(v_flags, v_country, public.business_country_day(p_workspace_id))) e;
   for a in select x from jsonb_array_elements(coalesce(v_cat->'additions', '[]'::jsonb)) x loop
     continue when not v_args ? (a->>'addition');
     if jsonb_typeof(v_args->(a->>'addition')) is distinct from 'boolean' then
@@ -159,13 +159,13 @@ begin
                and not ((public.feature_raw(v_flags, e.parent) or e.parent = any (v_on))
                         and not e.parent = any (v_off))) m), '[]'::jsonb);
   v_switch_on := array(select f from unnest(v_on) with ordinality u(f, o)
-                        where not public.feature_raw(v_flags, f) and public.feature_available_in(v_country, f)
+                        where not public.feature_raw(v_flags, f) and public.feature_available_in_on(v_country, f, public.business_country_day(p_workspace_id))
                         group by f order by min(o));
   v_switch_off := array(select f from unnest(v_off) with ordinality u(f, o)
-                         where public.feature_raw(v_flags, f) and public.feature_available_in(v_country, f)
+                         where public.feature_raw(v_flags, f) and public.feature_available_in_on(v_country, f, public.business_country_day(p_workspace_id))
                          group by f order by min(o));
   return jsonb_build_object(
-    'current', public.setup_current_levels(v_flags, v_country),
+    'current', public.setup_current_levels_on(v_flags, v_country, public.business_country_day(p_workspace_id)),
     'changes', v_changes,
     'switch_on', to_jsonb(v_switch_on),
     'switch_off', to_jsonb(v_switch_off),

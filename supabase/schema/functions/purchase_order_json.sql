@@ -13,7 +13,7 @@ AS $function$
     'recipient_email', o.recipient_email, 'revision', o.revision,
     'sent_at', o.sent_at, 'sent_via', o.sent_via, 'cancelled_at', o.cancelled_at,
     'cancel_reason', o.cancel_reason,
-    'closed_at', o.closed_at, 'close_reason', o.close_reason, 'created_at', o.created_datetime,
+    'closed_at', o.closed_at, 'close_reason', o.close_reason, 'created_at', coalesce(o.happened_at, o.created_datetime),
     'accepted_cents', public.purchase_order_expected_cents(o.id),
     'lines', coalesce((select jsonb_agg(jsonb_build_object(
                'line_no', l.line_no, 'service_id', l.service_id, 'variant_id', l.variant_id, 'variant', public.stock_variant_label(l.variant_id), 'description', l.description,

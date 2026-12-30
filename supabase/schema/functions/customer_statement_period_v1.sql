@@ -52,7 +52,7 @@ begin
       select le.created_at from public.ledger_entries le
        where le.workspace_id = p_workspace_id and le.member_id = any (public.member_records(p_member_id)) and le.kind = 'credit'
       union all
-      select cm.created_datetime from public.ledger_credit_moves cm
+      select cm.moved_at from public.ledger_credit_moves cm
        where cm.workspace_id = p_workspace_id and cm.from_member_id = any (public.member_records(p_member_id))
       union all
       select p.matched_at from public.invoice_match_payments p
