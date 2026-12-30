@@ -194,6 +194,15 @@ begin
 end $do$;
 -- The number of a payment slip comes from one counter for all businesses.
 update raw set j = j #- '{legal_snapshot,qrr}' where tab = 'invoices';
+-- ── what still differs, and the branch that clears it ──
+-- 0: evidence of the real moment and counters of the whole server, which stay
+create temp table known (branch int, columns text);
+insert into known values
+(0, 'billing_runs.ran_at invoice_issue_notices.net_request_id invoice_issue_notices.queued_at invoice_maturities.created_at member_term_changes.seq provenance_envelopes.produced_at
+     realtime_deletions.id reminder_attempts.at reminder_attempts.created_at reminder_attempts.net_request_id reminder_intents.created_at reminder_intents.prepared_at services.created_at');
+create temp view listed as select branch, c as col from known, regexp_split_to_table(columns, '\s+') c;
+
+-- ── the rows of the two in one form ──
 -- An id is replaced by the table it leads to and the place of its row there; a moment is cut to its minute, a hash is only one.
 create temp table ids (id text primary key, name text);
 insert into ids select pg_temp.u(n)::text, 'person ' || n from generate_series(1, 4) n;
@@ -209,7 +218,8 @@ begin
   p := regexp_replace(p, '[0-9a-f]{32,}', 'a hash', 'g');
   return regexp_replace(p, '(\d{4}-\d\d-\d\d[T ]\d\d:\d\d):\d\d(\.\d+)?([+-]\d\d(:\d\d)?|Z)?', case when p_moments then '\1' else 'a moment' end, 'g');
 end $f$;
-with placed as (select j ->> 'id' as id, tab, dense_rank() over (partition by w, tab order by pg_temp.plain(j::text, false)) as place from raw where j ? 'id')
+-- The place comes from what must be the same: a counter of the whole server would sort 10 before 9 and change the places of two rows.
+with placed as (select j ->> 'id' as id, tab, dense_rank() over (partition by w, tab order by pg_temp.plain((j - array(select split_part(l.col, '.', 2) from listed l where split_part(l.col, '.', 1) = tab))::text, false)) as place from raw where j ? 'id')
 update ids i set name = p.tab || ' ' || p.place from placed p where p.id = i.id and i.name = p.tab;
 create temp table cells as
   select r.w, r.tab, r.n, r.tab || '.' || e.key as col, pg_temp.plain(e.value::text, true) as val from raw r, jsonb_each(r.j) e;
@@ -219,13 +229,7 @@ create temp table differs as
     full join (select col, string_agg(val, ' ' order by val collate "C") as v from cells where w = 2 group by 1) b on b.col = a.col
    where a.v is distinct from b.v;
 
--- ── what still differs, and the branch that clears it ──
--- 0: evidence of the real moment and counters of the whole server, which stay
-create temp table known (branch int, columns text);
-insert into known values
-(0, 'billing_runs.ran_at invoice_issue_notices.net_request_id invoice_issue_notices.queued_at invoice_maturities.created_at member_term_changes.seq provenance_envelopes.produced_at
-     realtime_deletions.id reminder_attempts.at reminder_attempts.created_at reminder_attempts.net_request_id reminder_intents.created_at reminder_intents.prepared_at services.created_at');
-create temp view listed as select branch, c as col from known, regexp_split_to_table(columns, '\s+') c;
+-- ── the two beside each other ──
 select is((select coalesce(string_agg(col, ' ' order by col collate "C"), '') from differs where col not in (select l.col from listed l)), '',
   'a chosen date gives what the real one gives: a new difference is repaired with public.business_now(<business>), not listed');
 select is((select coalesce(string_agg(col, ' ' order by col collate "C"), '') from listed where col not in (select d.col from differs d)), '',
