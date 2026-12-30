@@ -11,6 +11,10 @@ declare
   v_failures jsonb;
   v_finished timestamptz;
 begin
+  if public.business_job_for() is not null then
+    perform set_config('deskilo.job_failures', case when p_failures = '[]'::jsonb then '' else p_failures::text end, true);
+    return;
+  end if;
   -- two runs of one job at once keep their records one after the other
   perform pg_advisory_xact_lock(hashtextextended('maintenance_run_keep:' || p_job, 0));
   select * into v_last from public.maintenance_runs r where r.job = p_job order by r.finished_at desc limit 1;

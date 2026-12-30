@@ -17,7 +17,8 @@ begin
                     -- a lapsed deposit is credited in full and owes nothing any more: its late money is still what was
                     -- asked for it, less what was paid
                     case when x.lapsed
-                         then i.total_cents - coalesce((select m.paid_cents from public.invoice_matches m where m.invoice_id = i.id), 0)
+                         then i.total_cents - case when i.settled_by_invoice_id is not null then (select a.cents from public.invoice_paid_answer(i.id) a)
+                                   else coalesce((select m.paid_cents from public.invoice_matches m where m.invoice_id = i.id), 0) end
                          else public.invoice_still_due_cents(i.id) end as due
                from public.invoices i
                cross join lateral (select exists (select 1 from public.session_deposits d

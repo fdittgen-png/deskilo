@@ -35,7 +35,7 @@ begin
         where b.session_id=s.id and b.state in ('booked','held','offered','waiting')
           and (m.user_id=actor or m.id=(select public.class_guest_of(s.workspace_id,actor)))
         limit 1) mine on true
-      where (p_booking is null or mine.id=p_booking) and s.state='scheduled' and s.starts_at>now() and v.offered_as='class'
+      where (p_booking is null or mine.id=p_booking) and s.state='scheduled' and s.starts_at>public.business_now(s.workspace_id) and v.offered_as='class'
         and (s.workspace_id=p_workspace or (p_workspace is null and (public.class_visible_v1(s)
           or (mine.id is not null and public.feature_effective(s.workspace_id,'sessions')))))
       order by s.starts_at,s.id limit 51 offset greatest(0,p_offset)

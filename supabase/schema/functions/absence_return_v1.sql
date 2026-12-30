@@ -20,14 +20,14 @@ begin
   select * into a from public.member_absences x where x.id = a.id for update;
   if a.state in ('requested', 'withdrawn', 'declined') then
     perform public.refuse('DKO19', jsonb_build_object('reason', 'state', 'state', a.state), 'only an absence that stands is ended');
-  elsif a.starts_at > now() then
+  elsif a.starts_at > public.business_now(p_workspace_id) then
     perform public.refuse('DKO19', '{"reason": "not_begun"}'::jsonb, 'an absence to come is withdrawn');
-  elsif a.state = 'ended' or a.ends_at <= now() then
+  elsif a.state = 'ended' or a.ends_at <= public.business_now(p_workspace_id) then
     perform public.refuse('DKO19', '{"reason": "over"}'::jsonb, 'this absence is over');
   end if;
   update public.member_absences x
-     set state = 'ended', ends_at = now(), review_on = null,
-         last_day = (select (now() at time zone w.timezone)::date from public.workspaces w where w.id = x.workspace_id)
+     set state = 'ended', ends_at = public.business_now(p_workspace_id), review_on = null,
+         last_day = (select (public.business_now(p_workspace_id) at time zone w.timezone)::date from public.workspaces w where w.id = x.workspace_id)
    where x.id = a.id;
   return public.command_request_end(p_workspace_id, p_request_id, public.absence_answer(a.id));
 end;

@@ -32,7 +32,7 @@ begin
   elsif v_row.purpose <> 'kiosk' then
     return jsonb_build_object('ok', false, 'reason', 'purpose_other');
   end if;
-  update public.till_terminals set last_seen_at = now() where id = v_row.id;
+  update public.till_terminals set last_seen_at = now() where id = v_row.id; -- real time: when the device was last heard
   v_name := public.till_terminal_place_name(v_row.workspace_id, 'level', v_row.place_id);
   if v_name is null then
     return jsonb_build_object('ok', true, 'level', null);
@@ -54,18 +54,18 @@ begin
     select * from places order by rank, name, id limit 60),
   held as (
     select r.starts_at, r.ends_at, r.seat_id, r.desk_id, r.office_id, r.level_id from public.reservations r
-     where r.workspace_id = v_row.workspace_id and r.status in ('reserved', 'checked_in') and r.ends_at > now()
-       and r.starts_at < (((now() at time zone v_tz)::date + 1)::timestamp at time zone v_tz))
+     where r.workspace_id = v_row.workspace_id and r.status in ('reserved', 'checked_in') and r.ends_at > public.business_now(v_row.workspace_id)
+       and r.starts_at < (((public.business_now(v_row.workspace_id) at time zone v_tz)::date + 1)::timestamp at time zone v_tz))
   select coalesce(jsonb_agg(jsonb_build_object(
            'kind', p.kind, 'id', p.id, 'name', p.name,
            'now', (select jsonb_build_object('from', to_char(h.starts_at at time zone v_tz, 'HH24:MI'), 'to', to_char(h.ends_at at time zone v_tz, 'HH24:MI'))
                      from held h
-                    where h.starts_at <= now()
+                    where h.starts_at <= public.business_now(v_row.workspace_id)
                       and (h.seat_id = p.seat_id or h.desk_id = p.desk_id or h.office_id = p.office_id or h.level_id = v_row.place_id)
                     order by h.ends_at desc limit 1),
            'next', (select jsonb_build_object('from', to_char(h.starts_at at time zone v_tz, 'HH24:MI'), 'to', to_char(h.ends_at at time zone v_tz, 'HH24:MI'))
                       from held h
-                     where h.starts_at > now()
+                     where h.starts_at > public.business_now(v_row.workspace_id)
                        and (h.seat_id = p.seat_id or h.desk_id = p.desk_id or h.office_id = p.office_id or h.level_id = v_row.place_id)
                      order by h.starts_at limit 1))
            order by p.rank, p.name, p.id), '[]'::jsonb),

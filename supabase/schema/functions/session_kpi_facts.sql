@@ -11,7 +11,7 @@ AS $function$
            s.starts_at at time zone coalesce(nullif(w.timezone, ''), 'UTC') as local_start
       from public.sessions s join public.workspaces w on w.id = s.workspace_id
      where s.workspace_id = p_workspace_id and s.starts_at >= p_from and s.starts_at < p_to and s.origin <> 'appointment'
-       and (s.state = 'completed' or (s.state = 'scheduled' and s.ends_at <= now()))
+       and (s.state = 'completed' or (s.state = 'scheduled' and s.ends_at <= public.business_now(p_workspace_id)))
   ), booked as materialized (
     select b.id, b.session_id, b.member_id, b.state, b.cancelled_at, b.created_datetime,
            case when b.state in ('booked', 'held', 'attended', 'no_show') then 'standing'

@@ -50,7 +50,7 @@ begin
   perform public.session_entries_lock(array[e.id]);
   v_entry_leaders := public.session_entry_leaders_list(e.id);
   select w0.timezone into v_zone from public.workspaces w0 where w0.id = e.workspace_id;
-  v_today := (now() at time zone v_zone)::date;
+  v_today := (public.business_now(e.workspace_id) at time zone v_zone)::date;
   if e.course_series_id is not null then
     select cs.occurrences into v_cap from public.session_course_series cs where cs.id = e.course_series_id;
   end if;
@@ -58,7 +58,7 @@ begin
   -- the sessions of a course are locked first and by their start, as booking the course locks them: neither waits for the other
   -- while it holds what the other needs
   perform 1 from public.sessions t
-   where t.workspace_id = e.workspace_id and t.state = 'scheduled' and t.starts_at > now()
+   where t.workspace_id = e.workspace_id and t.state = 'scheduled' and t.starts_at > public.business_now(e.workspace_id)
      and ((t.entry_id = e.id and t.course_series_id is not null) or t.course_series_id = e.course_series_id)
    order by t.starts_at, t.id for update;
   -- a course ends after its sessions and the closed days it steps over; the loop below stops at its last session
@@ -116,7 +116,7 @@ begin
           v_room := coalesce(x.room_id, e.room_id);
           select * into w from public.session_wall_instant(v_on, v_at, v_zone, e.dst_policy);
           -- the course follows the entry as the service does; a session that has begun stays in what it was given as
-          v_series := case when greatest(s.starts_at, w.instant) > now() then e.course_series_id else s.course_series_id end;
+          v_series := case when greatest(s.starts_at, w.instant) > public.business_now(e.workspace_id) then e.course_series_id else s.course_series_id end;
           begin
             if s.id is null then
               insert into public.sessions (workspace_id, service_id, practitioner_id, room_id, course_series_id, starts_at,
@@ -223,7 +223,7 @@ begin
   if e.course_series_id is not null then
     for s in
       select * from public.sessions t
-       where t.entry_id = e.id and t.course_series_id is not null and t.state = 'scheduled' and t.starts_at > now()
+       where t.entry_id = e.id and t.course_series_id is not null and t.state = 'scheduled' and t.starts_at > public.business_now(e.workspace_id)
          and t.offered_price_minor is not null
        order by t.id for update
     loop

@@ -138,7 +138,7 @@ begin
         p_workspace_id, p_seat_id, p_desk_id, p_office_id, p_level_id,
         v_member.id, v_starts, v_ends,
         case when p_check_in then 'checked_in' else 'reserved' end,
-        case when p_check_in then now() end
+        case when p_check_in then public.business_now(p_workspace_id) end
       )
       returning id into v_id;
       exit; -- validated and inserted — leave the retry loop.
@@ -151,10 +151,10 @@ begin
         or exclusion_violation then
       -- The one-retry anchor: only a snapped-back walk-up can retry,
       -- and only once — the early slot part was genuinely taken, so
-      -- the reservation anchors at now() and keeps the slot's END.
+      -- the reservation anchors at public.business_now(p_workspace_id) and keeps the slot's END.
       if v_attempt = 1 and v_snapped
-         and v_starts < now() and now() < v_ends then
-        v_starts := now();
+         and v_starts < public.business_now(p_workspace_id) and public.business_now(p_workspace_id) < v_ends then
+        v_starts := public.business_now(p_workspace_id);
       else
         raise;
       end if;

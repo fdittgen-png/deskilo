@@ -24,7 +24,7 @@ begin
   end if;
   v_opens := public.session_check_in_opens_at(p_workspace_id, v_s.starts_at, 'roster');
   v_out := jsonb_build_object(
-    'starts_at', v_s.starts_at, 'check_in_opens_at', v_opens, 'check_in_open', now() >= v_opens,
+    'starts_at', v_s.starts_at, 'check_in_opens_at', v_opens, 'check_in_open', public.business_now(p_workspace_id) >= v_opens,
     'full', public.session_places_taken(v_s.id) >= v_s.capacity,
     'waiting_list', (public.session_booking_rules(p_workspace_id, v_s.service_id) ->> 'waiting_list')::boolean,
     'booked_state', (select b.state from public.session_bookings b

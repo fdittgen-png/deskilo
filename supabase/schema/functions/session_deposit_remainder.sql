@@ -57,7 +57,7 @@ begin
     end;
   end if;
   update public.session_deposits
-     set outcome = 'applied', outcome_at = now(), remainder_invoice_id = v_invoice, outcome_problem = null
+     set outcome = 'applied', outcome_at = public.business_now(v_d.workspace_id), remainder_invoice_id = v_invoice, outcome_problem = null
    where id = v_d.id;
   return v_invoice;
 end;

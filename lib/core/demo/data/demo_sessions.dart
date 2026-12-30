@@ -74,7 +74,7 @@ import 'demo_session_kpi.dart';
 import 'demo_session_notes.dart';
 import 'demo_session_sales.dart' show noteDemoPassSale;
 import 'fake_billing_customers.dart' show FakeBillingCustomerRepository;
-import 'money/demo_payment_apply.dart' show demoSettledByPayment;
+import 'money/demo_invoice_standing.dart' show demoPaidAnswer;
 import 'money/demo_use_catalogue.dart' show demoUseCatalogueOverride;
 
 /// The rate cards of a Demo business, as its rentals keep them.
@@ -969,12 +969,13 @@ Future<List<SessionClient>> _demoCustomersFound(Ref ref, String workspaceId) asy
 }
 
 /// Whether the invoice [id] is paid in [books], as the server asks before a pass counts: by a confirmed payment of its
-/// whole amount, with its credit notes, or with the rest given up. A part paid leaves it open.
+/// whole amount, with its credit notes, or with the rest given up, on itself or on the collective invoice it was taken
+/// into. A part paid leaves it open.
 bool _demoInvoicePaid(DemoMoney books, String id) {
   final invoice = books.invoices.where((i) => i.id == id).firstOrNull;
-  final match = books.invoiceMatchesStore[id];
-  if (invoice == null || match == null || match.pending) return false;
-  return match.paidCents >= invoice.totalCents || match.writeoffAt != null || demoSettledByPayment(books, invoice);
+  if (invoice == null) return false;
+  final answer = demoPaidAnswer(books, invoice);
+  return answer.whole || answer.givenUp;
 }
 
 /// The people of the practitioner who looks at [workspaceId], as the server scopes them: those of the classes on

@@ -35,6 +35,7 @@ const attentionWrites = <String, Set<String>>{
   },
   // a payment on its way back, and somebody who looked at it
   'reversals': {
+    'workspace_day_run_v1',
     'class_buy_cancel_v1', 'class_withdraw_v1', 'open_payment_intent', 'open_standalone_payment_intent_v1',
     'payment_adjustment_say_v1', 'payment_intents', 'review_payment_reversal_v1', 'session_withdrawal_settle_v1', 'withdraw_payment_claim',
   },
@@ -142,6 +143,7 @@ const attentionWrites = <String, Set<String>>{
   // goods that move, a reorder point and what is on order; an answer to a payment and a payment taken back are here, since
   // they make or credit a deposit invoice with the issuer that also takes goods out
   'stockLow': {
+    'workspace_day_run_v1',
     'accept_counterpart_change_v1', 'accept_counterpart_v1', 'add_counterpart_item_v1', 'cancel_purchase_order_v1',
     'cancel_session_booking', 'change_counterpart_v1', 'class_buy_cancel_v1', 'class_buy_v1', 'class_reserve_v1',
     'class_withdraw_v1', 'close_purchase_order_rest_v1', 'convert_customer_quote_v1',
@@ -174,6 +176,7 @@ const attentionWrites = <String, Set<String>>{
   },
   // a task counted or skipped
   'stockCountTasks': {
+    'workspace_day_run_v1',
     'stock_count_tag_read_v1', 'stock_count_tasks', 'stock_cycle_count_line_v1', 'stock_cycle_skip_line_v1',
   },
   // goods loaded and received
@@ -182,6 +185,7 @@ const attentionWrites = <String, Set<String>>{
   },
   // a place offered, taken or let go
   'placeOffers': {
+    'workspace_day_run_v1',
     'appointment_book_for_client_v1', 'book_appointment_once', 'book_session_once', 'cancel_session_booking',
     'class_buy_cancel_v1', 'class_buy_v1', 'class_reserve_v1', 'class_withdraw_v1', 'reschedule_appointment_once',
     'session_book_for_client_v1', 'session_bookings', 'session_cancel_for_business_v1', 'session_change_set_publish',

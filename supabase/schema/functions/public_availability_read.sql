@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.public_availability_read(p_workspace uuid, p_f
  SET search_path TO 'public'
 AS $function$
 declare
-  v_now timestamptz := now();
+  v_now timestamptz := now(); -- real time: how long an answer counts, and who asks how often
   v_limits jsonb;
   v_tz text;
   v_answer jsonb;
@@ -35,7 +35,7 @@ begin
     return v_answer || '{"status": "unsupported"}'::jsonb;
   end if;
   -- a question outside the bounds is answered before it is counted (five minutes of clock skew allowed)
-  if p_from is null or p_to is null or p_to <= p_from or p_from < v_now - make_interval(mins => 5)
+  if p_from is null or p_to is null or p_to <= p_from or p_from < public.business_now(p_workspace) - make_interval(mins => 5)
      or p_to - p_from > make_interval(days => (v_limits ->> 'max_interval_days')::integer) then
     return v_answer || '{"status": "too_wide"}'::jsonb;
   end if;

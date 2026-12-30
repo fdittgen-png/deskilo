@@ -297,6 +297,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
       }
     }
     _m.invoices.insert(0, settlement);
+    demoAskForSettlement(_m, settlement);
     // The server returns the new document's id; the sheet looks its
     // number up from there (#831).
     return settlementId;

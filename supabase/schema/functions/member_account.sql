@@ -68,7 +68,7 @@ begin
     left join public.invoice_matches m on m.invoice_id = i.id
     where i.member_id = any (public.member_records(p_member_id))
       and i.total_cents > 0
-      and i.voided_at is null
+      and i.voided_at is null and i.settled_by_invoice_id is null
       and not exists (select 1 from public.invoices r
                        where r.replaces_invoice_id = i.id
                          and r.voided_at is null)
@@ -83,7 +83,7 @@ begin
   left join public.invoice_matches m on m.invoice_id = i.id
   where i.member_id = any (public.member_records(p_member_id))
     and i.total_cents < 0
-    and i.voided_at is null;
+    and i.voided_at is null and i.settled_by_invoice_id is null;
 
   return jsonb_build_object(
     'credit_cents', v_credit,
