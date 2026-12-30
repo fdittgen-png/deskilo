@@ -4,13 +4,13 @@
             "enums": 0,
             "views": 0,
             "tables": 538,
-            "columns": 8744,
+            "columns": 8758,
             "domains": 0,
             "partitions": 0,
             "foreignKeys": 1466
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "29ab67ce983f856ecee33142da3990a04412db35fe2576f670301b5b45ad552a",
+        "checksum": "c687d44c0c7fbce5dd520f129670ac63ee8ca7279ac04cc3a5c58c655bc49512",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1537,
+        "schemaMarker": 1542,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -20061,6 +20061,13 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 9
+                },
+                {
+                    "name": "happened_at",
+                    "type": "timestamp with time zone",
+                    "comment": "When it happened by the chosen date of a test business. Empty in real time: then created_datetime says it.",
+                    "notNull": false,
+                    "position": 10
                 }
             ],
             "indexes": [
@@ -41422,6 +41429,13 @@
                     "comment": "The earlier entry with the same number, date and totals this one is not a copy of: its issue_date and due_date, and what differs (due_date, lines, pay_to). Null where there is none.",
                     "notNull": false,
                     "position": 39
+                },
+                {
+                    "name": "happened_at",
+                    "type": "timestamp with time zone",
+                    "comment": "When it happened by the chosen date of a test business. Empty in real time: then created_datetime says it.",
+                    "notNull": false,
+                    "position": 40
                 }
             ],
             "indexes": [
@@ -63613,6 +63627,13 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 14
+                },
+                {
+                    "name": "happened_at",
+                    "type": "timestamp with time zone",
+                    "comment": "When it happened by the chosen date of a test business. Empty in real time: then created_datetime says it.",
+                    "notNull": false,
+                    "position": 15
                 }
             ],
             "comment": "The site each floor belongs to from a day on; who recorded it and when stands in the system columns.",
@@ -89915,6 +89936,13 @@
                     "default": "false",
                     "notNull": true,
                     "position": 27
+                },
+                {
+                    "name": "happened_at",
+                    "type": "timestamp with time zone",
+                    "comment": "When it happened by the chosen date of a test business. Empty in real time: then created_datetime says it.",
+                    "notNull": false,
+                    "position": 28
                 }
             ],
             "indexes": [
@@ -107416,6 +107444,13 @@
                     "type": "text",
                     "notNull": false,
                     "position": 26
+                },
+                {
+                    "name": "happened_at",
+                    "type": "timestamp with time zone",
+                    "comment": "When it happened by the chosen date of a test business. Empty in real time: then created_datetime says it.",
+                    "notNull": false,
+                    "position": 27
                 }
             ],
             "indexes": [
@@ -110339,6 +110374,13 @@
                     "type": "text",
                     "notNull": false,
                     "position": 18
+                },
+                {
+                    "name": "happened_at",
+                    "type": "timestamp with time zone",
+                    "comment": "When it happened by the chosen date of a test business. Empty in real time: then created_datetime says it.",
+                    "notNull": false,
+                    "position": 19
                 }
             ],
             "indexes": [
@@ -113190,6 +113232,13 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 22
+                },
+                {
+                    "name": "happened_at",
+                    "type": "timestamp with time zone",
+                    "comment": "When it happened by the chosen date of a test business. Empty in real time: then created_datetime says it.",
+                    "notNull": false,
+                    "position": 23
                 }
             ],
             "indexes": [
@@ -113994,6 +114043,13 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 10
+                },
+                {
+                    "name": "happened_at",
+                    "type": "timestamp with time zone",
+                    "comment": "When it was last written by the chosen date of a test business. Empty in real time: then modified_datetime says it.",
+                    "notNull": false,
+                    "position": 11
                 }
             ],
             "indexes": [
@@ -115517,6 +115573,13 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 27
+                },
+                {
+                    "name": "happened_at",
+                    "type": "timestamp with time zone",
+                    "comment": "When it happened by the chosen date of a test business. Empty in real time: then created_datetime says it.",
+                    "notNull": false,
+                    "position": 28
                 }
             ],
             "indexes": [
@@ -119889,6 +119952,13 @@
                     "type": "timestamp with time zone",
                     "notNull": false,
                     "position": 25
+                },
+                {
+                    "name": "happened_at",
+                    "type": "timestamp with time zone",
+                    "comment": "When it happened by the chosen date of a test business. Empty in real time: then created_datetime says it.",
+                    "notNull": false,
+                    "position": 26
                 }
             ],
             "indexes": [
@@ -124473,6 +124543,13 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 19
+                },
+                {
+                    "name": "happened_at",
+                    "type": "timestamp with time zone",
+                    "comment": "When it happened by the chosen date of a test business. Empty in real time: then created_datetime says it.",
+                    "notNull": false,
+                    "position": 20
                 }
             ],
             "indexes": [
@@ -135873,6 +135950,13 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 14
+                },
+                {
+                    "name": "happened_at",
+                    "type": "timestamp with time zone",
+                    "comment": "When it happened by the chosen date of a test business. Empty in real time: then created_datetime says it.",
+                    "notNull": false,
+                    "position": 15
                 }
             ],
             "indexes": [
@@ -146629,6 +146713,13 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 20
+                },
+                {
+                    "name": "reason",
+                    "type": "text",
+                    "comment": "The code of the job itself, where the code of the line only says that a job stopped.",
+                    "notNull": false,
+                    "position": 21
                 }
             ],
             "comment": "The jobs run for each day a chosen date went through: when in real time, for which moment of the business, with what result.",
@@ -146832,6 +146923,13 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 15
+                },
+                {
+                    "name": "jobs_at",
+                    "type": "timestamp with time zone",
+                    "comment": "The minute of the business up to which its jobs by the minute and the hour have run.",
+                    "notNull": false,
+                    "position": 16
                 }
             ],
             "comment": "The chosen date and time of a test business. The row stays when real time comes back: it is the mark that the business stays a test.",
