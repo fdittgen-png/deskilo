@@ -75811,7 +75811,43 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get systemDateWhyApproval =>
+      'Das Ausstellen braucht hier eine Freigabe. Erlauben Sie der Inhaberin oder dem Inhaber das Ausstellen ohne Freigabe oder stellen Sie die Rechnung von Hand aus. Versuchen Sie den Tag dann noch einmal.';
+
+  @override
+  String get systemDateWhyBusiness =>
+      'Auf der Rechnung fehlen Angaben zum Betrieb. Ergänzen Sie Adresse und Steuerdaten und versuchen Sie den Tag dann noch einmal.';
+
+  @override
+  String get systemDateWhyClosed =>
+      'Das Ausstellen von Rechnungen ist für diesen Betrieb ausgeschaltet. Schalten Sie es unter Funktionen ein und versuchen Sie den Tag dann noch einmal.';
+
+  @override
+  String get systemDateWhyCustomer =>
+      'Auf der Rechnung fehlen Angaben zu einem Kunden. Ergänzen Sie dessen Adresse und Steuerdaten und versuchen Sie den Tag dann noch einmal.';
+
+  @override
+  String get systemDateWhyFault =>
+      'Das ist ein Fehler des Servers, nicht Ihrer Daten. Versuchen Sie den Tag noch einmal. Hält er wieder an, geben Sie den Code dem Support.';
+
+  @override
+  String get systemDateWhyInvoice =>
+      'Auf einer Rechnung dieses Tages fehlen Angaben. Die Liste der nicht von selbst ausgestellten Rechnungen nennt sie. Ergänzen Sie sie und versuchen Sie den Tag dann noch einmal.';
+
+  @override
+  String get systemDateWhyRule =>
+      'Eine Regel der App hat abgelehnt, was die Aufgabe schreiben wollte. Sehen Sie nach, was an diesem Tag fällig ist, ändern Sie es und versuchen Sie den Tag dann noch einmal.';
+
+  @override
+  String get systemDateWhyVat =>
+      'Die Umsatzsteuer-ID eines Kunden ist noch nicht geprüft. Prüfen Sie sie auf der Seite des Kunden und versuchen Sie den Tag dann noch einmal.';
+
+  @override
   String get systemDateWill => 'Was geschieht';
+
+  @override
+  String get systemDateWillBefore =>
+      'Für die Tage, bevor der Betrieb angelegt wurde, bleiben Listen leer, und Zahlen zeigen nichts oder null.';
 
   @override
   String systemDateWillDays(int count, String jobs) {

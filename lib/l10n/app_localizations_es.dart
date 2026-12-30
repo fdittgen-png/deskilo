@@ -75582,7 +75582,43 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get systemDateWhyApproval =>
+      'Aquí, emitir necesita una aprobación. Permita que el propietario emita sin ella o emita la factura a mano, y vuelva a intentar el día.';
+
+  @override
+  String get systemDateWhyBusiness =>
+      'Faltan datos del negocio en la factura. Complete su dirección y sus datos fiscales y vuelva a intentar el día.';
+
+  @override
+  String get systemDateWhyClosed =>
+      'La emisión de facturas está desactivada para este negocio. Actívela en Funciones y vuelva a intentar el día.';
+
+  @override
+  String get systemDateWhyCustomer =>
+      'Faltan datos de un cliente en la factura. Complete su dirección y sus datos fiscales y vuelva a intentar el día.';
+
+  @override
+  String get systemDateWhyFault =>
+      'Es un fallo del servidor, no de sus datos. Vuelva a intentar el día; si se detiene otra vez, dé el código al soporte.';
+
+  @override
+  String get systemDateWhyInvoice =>
+      'Faltan datos en una factura de este día. La lista de facturas no emitidas automáticamente los indica. Complételos y vuelva a intentar el día.';
+
+  @override
+  String get systemDateWhyRule =>
+      'Una regla de la aplicación rechazó lo que la tarea quería escribir. Mire lo que vence ese día, cámbielo y vuelva a intentar el día.';
+
+  @override
+  String get systemDateWhyVat =>
+      'El número de IVA de un cliente aún no está comprobado. Compruébelo en la página del cliente y vuelva a intentar el día.';
+
+  @override
   String get systemDateWill => 'Qué va a pasar';
+
+  @override
+  String get systemDateWillBefore =>
+      'Para los días anteriores a la creación del negocio, las listas quedan vacías y las cifras no muestran nada o cero.';
 
   @override
   String systemDateWillDays(int count, String jobs) {
