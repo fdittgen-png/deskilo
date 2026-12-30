@@ -32542,6 +32542,14 @@
       }
     }
   },
+  "featureSystemDateDesc": "The owner of a test business chooses the date and time it stands on, goes on day by day with the jobs of each day, and goes back to real time. A business that ever had a chosen date stays a test business.",
+  "@featureSystemDateDesc": {
+    "description": "what the feature switch systemDate does, on the features page"
+  },
+  "featureSystemDateTitle": "Date and time of a test business",
+  "@featureSystemDateTitle": {
+    "description": "the name of the feature switch systemDate"
+  },
   "featureTaskRecorderDesc": "Lets a person record the steps of a task on this workspace's screens, on their own device, review them and export a file without any value they typed. Nothing is uploaded. Off: nobody records here.",
   "@featureTaskRecorderDesc": {
     "description": "#1865 task recorder: the feature's description"
@@ -39749,6 +39757,10 @@
   "instanceJobNameClassPurchaseHolds": "Free class places that were not paid",
   "@instanceJobNameClassPurchaseHolds": {
     "description": "Diagnostics, Jobs, and the check of the installation: what the job class-purchase-holds does, as the name of its row."
+  },
+  "instanceJobNameClockDays": "Run the new day of test businesses with a running clock",
+  "@instanceJobNameClockDays": {
+    "description": "The job of the server that gives a test business whose chosen clock runs on its new day after midnight."
   },
   "instanceJobNameCounterJournalSign": "Sign the entries of the till journal",
   "@instanceJobNameCounterJournalSign": {
@@ -72478,6 +72490,54 @@
   "refusalClassWeekdays": "Choose each day of the week once.",
   "@refusalClassWeekdays": {
     "description": "The server refused the days of a class"
+  },
+  "refusalClockChanged": "The date of this business was changed meanwhile. Look at it again.",
+  "@refusalClockChanged": {
+    "description": "A refusal about the chosen date of a test business: The date of this business was changed meanwhile. Look at it again."
+  },
+  "refusalClockKept": "The record of the chosen date stays.",
+  "@refusalClockKept": {
+    "description": "A refusal about the chosen date of a test business: The record of the chosen date stays."
+  },
+  "refusalClockLiveTse": "The till signs with a live signing unit. Connect a test unit before you choose a date.",
+  "@refusalClockLiveTse": {
+    "description": "A refusal about the chosen date of a test business: The till signs with a live signing unit. Connect a test unit before you choose a date."
+  },
+  "refusalClockMissing": "This time does not exist on that day, because the clocks go forward. Choose another one.",
+  "@refusalClockMissing": {
+    "description": "A refusal about the chosen date of a test business: This time does not exist on that day, because the clocks go forward. Choose another one."
+  },
+  "refusalClockNoDate": "Choose a date and a time.",
+  "@refusalClockNoDate": {
+    "description": "A refusal about the chosen date of a test business: Choose a date and a time."
+  },
+  "refusalClockOff": "Choosing a date is switched off for this business.",
+  "@refusalClockOff": {
+    "description": "A refusal about the chosen date of a test business: Choosing a date is switched off for this business."
+  },
+  "refusalClockOutside": "This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first.",
+  "@refusalClockOutside": {
+    "description": "A refusal about the chosen date of a test business: This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first."
+  },
+  "refusalClockReal": "A real business always has real time.",
+  "@refusalClockReal": {
+    "description": "A refusal about the chosen date of a test business: A real business always has real time."
+  },
+  "refusalClockStaysTest": "This business had a chosen date and stays a test business. Begin for real in a new one.",
+  "@refusalClockStaysTest": {
+    "description": "A refusal about the chosen date of a test business: This business had a chosen date and stays a test business. Begin for real in a new one."
+  },
+  "refusalClockStopped": "A job of the day stopped. The list of the days says which one.",
+  "@refusalClockStopped": {
+    "description": "A refusal about the chosen date of a test business: A job of the day stopped. The list of the days says which one."
+  },
+  "refusalClockTwice": "This time comes twice on that day, because the clocks go back. Say whether you mean the first or the second.",
+  "@refusalClockTwice": {
+    "description": "A refusal about the chosen date of a test business: This time comes twice on that day, because the clocks go back. Say whether you mean the first or the second."
+  },
+  "refusalClockWasReal": "This business was a real one before. Create a new test business to choose a date.",
+  "@refusalClockWasReal": {
+    "description": "A refusal about the chosen date of a test business: This business was a real one before. Create a new test business to choose a date."
   },
   "refusalComponentExpired": "Too little {component} is still within its date, and expired goods are never sold. Nothing was sold or taken out of stock.",
   "@refusalComponentExpired": {

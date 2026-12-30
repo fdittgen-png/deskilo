@@ -310,6 +310,7 @@ const Map<WorkspaceFeature, FeatureAssessment> featureAssessments = {
   WorkspaceFeature.customerItemCodes: _ownerBeta,
   WorkspaceFeature.interWorkspaceOrders: _ownerBeta,
   WorkspaceFeature.businessesOnOtherServers: _ownerBeta,
+  WorkspaceFeature.systemDate: _ownerBeta,
 };
 
 /// Keys that were registered once and are gone. They stay here so a

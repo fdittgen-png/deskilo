@@ -17,8 +17,9 @@ begin
     v_seq.suffix := ''; v_seq.digits := 4; v_seq.period_key := ''; v_seq.next_value := 1;
   end if;
   v_key := public.number_sequence_period_key(p_workspace_id,
-             public.number_sequence_effective_reset(v_seq.date_part, v_seq.reset));
+             public.number_sequence_effective_reset(v_seq.date_part, v_seq.reset), public.business_now(p_workspace_id));
   return public.number_sequence_format(p_workspace_id, v_seq,
-    case when public.number_sequence_restarts(v_seq.period_key, v_key) then 1 else v_seq.next_value end);
+    case when public.number_sequence_restarts(v_seq.period_key, v_key) then 1 else v_seq.next_value end,
+    public.number_sequence_moment(p_workspace_id, v_seq.period_key, v_key));
 end;
 $function$

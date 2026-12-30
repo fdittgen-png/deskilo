@@ -22,6 +22,7 @@ begin
      or (p_secrets is not null and jsonb_typeof(p_secrets) <> 'object') then
     perform public.refuse('DKL02', '{"reason": "tse_connection"}'::jsonb, 'a TSE connection names its TSS, test or live, and its secrets');
   end if;
+  if p_environment = 'live' then perform public.refuse_outside_with_chosen_date(p_workspace_id, 'live_tse'); end if;
   select m.id into v_me from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid();
   select config into v_had from public.counter_tse_connections where workspace_id = p_workspace_id;
   v_config := coalesce(v_had, '{}'::jsonb);

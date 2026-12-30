@@ -330,6 +330,7 @@ String hmrcRefusalText(AppLocalizations l10n, HmrcRefusal r) => switch (r) {
   HmrcRefusal.alreadySubmitted => l10n.hmrcRefusalAlreadySubmitted,
   HmrcRefusal.notAuthorised => l10n.hmrcRefusalNotAuthorised,
   HmrcRefusal.refused => l10n.hmrcRefusalRefused,
+  HmrcRefusal.chosenDate => l10n.refusalClockOutside,
   HmrcRefusal.busy => l10n.hmrcRefusalBusy,
   HmrcRefusal.inFlight => l10n.hmrcRefusalInFlight,
   HmrcRefusal.acceptedForOtherFigures => l10n.hmrcRefusalAcceptedForOtherFigures,

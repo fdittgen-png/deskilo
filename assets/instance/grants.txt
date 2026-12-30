@@ -609,6 +609,9 @@ vat_rates authenticated select
 vat_return_entries authenticated select
 verifactu_records authenticated select
 workspace_assets authenticated select
+workspace_clock_changes authenticated select
+workspace_clock_days authenticated select
+workspace_clocks authenticated select
 workspace_documents authenticated delete
 workspace_documents authenticated insert
 workspace_documents authenticated select

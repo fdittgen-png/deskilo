@@ -2685,6 +2685,12 @@
       ]
     },
     {
+      "key": "systemDate",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "taskRecorder",
       "maturity": "beta",
       "lifecycle": "active",

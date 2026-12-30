@@ -6,5 +6,5 @@ CREATE OR REPLACE FUNCTION public.workspace_today(p_workspace_id uuid)
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  select public.business_day(p_workspace_id, now())
+  select public.business_day(p_workspace_id, public.business_now(p_workspace_id))
 $function$
