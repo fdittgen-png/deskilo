@@ -4,5 +4,5 @@
 # the inside of the finalize stands in counter_receipt_issue in the same order, its goods lines in counter_goods_plan and
 # counter_goods_move. The pgTAP files that name either function run both, the German signing, the composed articles, the lots,
 # the deposits and the commissioning among them.
-counter_receipt_finalize_v1@1551
-counter_tender_request_v1@1551
+counter_receipt_finalize_v1@1552
+counter_tender_request_v1@1552
