@@ -540,7 +540,7 @@ final class PersonalWorkspaceRefsProvider
 }
 
 String _$personalWorkspaceRefsHash() =>
-    r'69fe75a316f866e127780be3a38f11bc23b26f6b';
+    r'e1da816fdb217a63817afcbd1fb169ef403a8d29';
 
 /// #2557 C2 — the personal part of my data, read on my personal home while
 /// My data's personal view shows it; dropped when it closes, so each visit
