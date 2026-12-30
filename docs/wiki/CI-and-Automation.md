@@ -100,6 +100,8 @@ The assignment comes from [`tool/quality_rows/shard_of.dart`](https://github.com
 | `rest` | `quality · test · other features` | All remaining feature tests, including `events/`; the tests of the calendar board: `test/app/calendar/` and `test/core/ui/board/` | 40 min |
 | `core` | `quality · test · core, app, profile and a11y` | `test/core/`, `test/app/` and `test/features/profile/`, except what the shards above take | 40 min |
 
+The limits in the table hold for files that run in bundles. In the nightly run, and in a run started with `bundle=off`, every file runs alone and takes two to three times as long; there UX, the gates and core have 60 minutes, and every other test shard has 90.
+
 On 30 December 2026, #5778 moved role walks back to UX and moved sessions and stock from other features to reservations. In batches 338–340 the median job times were 19m01s for money a–m versus 12m40s for UX, and 17m32s for other features versus 12m48s for reservations. The file timing table records 301 seconds and 218 seconds respectively for the two moves. Files run in parallel, so these sums cannot predict elapsed savings.
 
 For the next three full batches compare the time from classification to the last test finishing, each group's duration and the lowest free memory in its log. Also record when the secret scan ends and when coverage starts. Coverage waits for every prerequisite, and a runner may start later still. If a receiving group runs out of memory or becomes slower than the previous bottleneck, revert the corresponding routing change and its tests together. The same routing function selects tests for full runs and decides which groups a scoped recheck needs.

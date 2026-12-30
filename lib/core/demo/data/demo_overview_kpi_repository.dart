@@ -131,7 +131,7 @@ class DemoOverviewKpiRepository implements OverviewKpiRepository {
         month.compareTo(fromMonth) >= 0 && month.compareTo(toMonth) <= 0;
     final members = [
       for (final m in await workspaces.fetchMembers(workspaceId))
-        if (m.workspaceId == workspaceId && m.joinedInto == null) m,
+        if (m.workspaceId == workspaceId && m.joinedInto == null && !m.isOnlyCustomer) m,
     ];
     int count(bool Function(Member) where) => members.where(where).length;
     return switch (kpiId) {

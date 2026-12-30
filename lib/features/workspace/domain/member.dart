@@ -19,6 +19,10 @@ enum MemberStatus {
   /// waits on the approval screen until owner/admins confirm.
   pending,
   exited,
+
+  /// Only a customer of the business: billed there, and never a member of it. The row stands among the members' for
+  /// whoever may read the customers; it is counted, listed and offered nowhere a member is.
+  customer,
 }
 
 /// Co-ownership flavor (migration 0058). Wire values by name.
@@ -223,6 +227,9 @@ sealed class Member with _$Member implements SystemStamped {
   /// #887 — a member an admin runs on the person's behalf: no account
   /// ([userId] is ''), so nothing addressed to a user reaches anyone.
   bool get isManaged => userId.isEmpty;
+
+  /// Whether this is somebody the business only bills, and no member of it.
+  bool get isOnlyCustomer => status == MemberStatus.customer;
 
   /// Admin capability (owners inherit it, spec §2).
   bool get canAdminister =>
