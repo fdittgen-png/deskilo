@@ -2,5 +2,9 @@
   "refusalMemberReturnsAsNew": "A member who left comes back as a new member: set them active to welcome them back.",
   "@refusalMemberReturnsAsNew": {
     "description": "#4008 Refusal DKM01: a member who left cannot be paused or otherwise changed back; setting them active brings them back as a new member"
+  },
+  "refusalMemberWaitsForJoinDecision": "This person waits to be let in. The join decision among the requests lets them in or turns them down.",
+  "@refusalMemberWaitsForJoinDecision": {
+    "description": "Refusal DKM02: a change of status asked for somebody who waits to be let in; the join decision decides"
   }
 }

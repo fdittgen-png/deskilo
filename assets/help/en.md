@@ -8171,6 +8171,7 @@ You want to know which setting lives where, and who may change it.
 
 - Whoever holds the right to manage members pauses a membership, takes it up again and changes the subscription. If your business has such a change confirmed, it waits until somebody has decided on it. What happens when the days run out and co-ownership belong to the owner. Administrators set the booking limits.
 - An owner's membership is not paused: the owner hands the business over first. An owner's or a co-owner's account does not become a kiosk device.
+- Who waits to be let in is let in by the join decision. Somebody who left and is taken back is let in by it too: where your business confirms who joins, they wait among the requests, and the one who asked does not decide alone. Once let in, they have what a new member has. If the request is declined, their record stays as it was.
 - You can never change your own limits or co-ownership.
 - Only active members offer most of these rows.
 

@@ -13589,6 +13589,7 @@ Map<String, _Getter> _part18() => {
   'refusalLinkedServersAddress': (l) => l.refusalLinkedServersAddress,
   'refusalLinkedServersOwn': (l) => l.refusalLinkedServersOwn,
   'refusalMemberReturnsAsNew': (l) => l.refusalMemberReturnsAsNew,
+  'refusalMemberWaitsForJoinDecision': (l) => l.refusalMemberWaitsForJoinDecision,
   'refusalMoveEndNotHere': (l) => l.refusalMoveEndNotHere,
   'refusalOtherServerDeclined': (l) => l.refusalOtherServerDeclined,
   'refusalRoleAskerMayNoLonger': (l) => l.refusalRoleAskerMayNoLonger,

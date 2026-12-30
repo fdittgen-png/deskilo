@@ -55588,6 +55588,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un membro che è uscito ritorna come nuovo membro: lo renda attivo per riaccoglierlo.';
 
   @override
+  String get refusalMemberWaitsForJoinDecision =>
+      'Questa persona attende di essere ammessa. Lo decide la sua richiesta di adesione, tra le richieste.';
+
+  @override
   String get refusalMoneyLocaleLocked =>
       'La valuta e il paese sono fissati non appena lo spazio ha emesso un documento o registrato denaro. Non è stato salvato nulla.';
 

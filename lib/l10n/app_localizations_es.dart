@@ -55499,6 +55499,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un miembro que se fue vuelve como miembro nuevo: actívelo para darle de nuevo la bienvenida.';
 
   @override
+  String get refusalMemberWaitsForJoinDecision =>
+      'Esta persona espera ser admitida. Lo decide su solicitud de ingreso, entre las solicitudes.';
+
+  @override
   String get refusalMoneyLocaleLocked =>
       'La moneda y el país quedan fijados en cuanto el espacio ha emitido un documento o registrado dinero. No se ha guardado nada.';
 

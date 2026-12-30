@@ -1,3 +1,4 @@
 {
-  "refusalMemberReturnsAsNew": "Ein ausgetretenes Mitglied kommt als neues Mitglied zurück: Setzen Sie es auf aktiv, um es wieder aufzunehmen."
+  "refusalMemberReturnsAsNew": "Ein ausgetretenes Mitglied kommt als neues Mitglied zurück: Setzen Sie es auf aktiv, um es wieder aufzunehmen.",
+  "refusalMemberWaitsForJoinDecision": "Diese Person wartet auf ihre Aufnahme. Darüber entscheidet die Beitrittsanfrage unter den Anfragen."
 }
