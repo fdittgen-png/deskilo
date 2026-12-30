@@ -20,7 +20,7 @@ enum CoverageStatus { recorded, recorder, excluded, planned }
 /// What a page of one record shows, by the name the app uses for it: the reader of a guide is asked to open the one
 /// they mean.
 enum RecordKind {
-  absence, bill, booking, business, conversation, count, customer, engagement, file, invoice, item, level, member, movement, order, organisation,
+  absence, bill, booking, conversation, count, customer, engagement, file, invoice, item, level, member, movement, order, organisation,
   place, plan, project, purchaseOrder, quote, recurringCost, report, request, session, step, supplier, till, vatReturn, whatsappGroup,
 }
 
@@ -155,7 +155,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage.excluded('/kiosk-gate', ProtectedSurface.authentication, title: 'kioskGateTitle'),
   RouteCoverage.excluded('/kiosk', ProtectedSurface.authentication, title: 'memberKioskLabel'),
   RouteCoverage.excluded('/moved', ProtectedSurface.secrets, title: 'businessMovedTitle'),
-  RouteCoverage.excluded('/moved/:business', ProtectedSurface.secrets, record: RecordKind.business),
+  RouteCoverage.excluded('/moved/:business', ProtectedSurface.secrets, record: RecordKind.organisation),
   RouteCoverage.excluded('/member-before', ProtectedSurface.secrets, title: 'memberBeforeTitle'),
   RouteCoverage('/pending', CoverageStatus.planned, owner: '#1881 B', title: 'pendingApprovalTitle'),
   RouteCoverage.excluded('/messages', ProtectedSurface.messenger, title: 'messagesTitle'),
