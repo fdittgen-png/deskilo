@@ -109,7 +109,6 @@ expire_einvoice_dispatches_v1 | 1
 export_my_data | 1
 export_my_personal_data_v1 | 1
 extend_rights_request | 2
-feature_available_in | 2
 federation_envelope_headers | 1
 federation_retention_purge | 5
 federation_verify | 2
@@ -138,10 +137,8 @@ instance_probe_mcp_endpoint | 2
 instance_set_mcp_runtime | 1
 invitation_state | 1
 invoice_originals_sweep_claim_v1 | 4
-invoice_part_dated | 2
 invoice_part_dated_on_approval | 2
 is_eu_country | 2
-issuing_gate_of | 2
 join_workspace | 3
 leave_account_group | 1
 leave_conversation | 1
@@ -282,8 +279,6 @@ revoke_my_badge | 1
 revoke_my_identity_binding | 1
 revoke_party_link_v1 | 2
 rollback_deployment | 1
-sales_tax_status | 4
-sales_tax_zip_rate | 2
 save_setup_step_draft | 2
 send_inquiry_message_v1 | 2
 service_category_retire_v1 | 1
@@ -324,9 +319,6 @@ take_on_apply_v1 | 1
 take_on_rows_refill | 1
 take_on_take_back | 1
 take_on_values_purge | 2
-tax_reference | 2
-tax_threshold_cents | 2
-template_snapshot | 1
 till_terminal_approve_v1 | 2
 till_terminal_cashier_asked | 1
 till_terminal_claim_offered_v1 | 3
@@ -350,9 +342,7 @@ touch_last_seen | 1
 trace_timings_purge | 1
 vat_filing_profile_retire_v1 | 1
 vat_filing_profile_save_v1 | 1
-vat_percent_components | 2
 vat_return_filer | 1
-vat_tax_point_policy | 2
 whatsapp_asked_lately | 1
 whatsapp_group_follow | 1
 whatsapp_group_is_for | 1

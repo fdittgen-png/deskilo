@@ -7,4 +7,5 @@ member_left_requests_go_on | 1 | 0
 member_term_changes_decided | 2 | 0
 my_waiting_v1 | 1 | 1
 sweep_pending_events | 8 | 0
+template_snapshot | 1 | 0
 workspace_waiting_v1 | 1 | 0

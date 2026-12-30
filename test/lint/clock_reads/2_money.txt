@@ -30,6 +30,7 @@ invoice_issue_format_locale | 1 | 0
 invoice_legal_language_freeze | 1 | 0
 invoice_legal_paper_freeze | 1 | 0
 invoice_match_last_day | 1 | 0
+invoice_part_dated | 1 | 1
 invoice_provenance_stamp | 1 | 0
 lease_after_json | 1 | 0
 mark_payment_reversed | 1 | 0

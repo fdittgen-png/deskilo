@@ -52,7 +52,7 @@ customer_quotes_v1 | 1 | -
 customer_statement_items_of | 3 | 2
 customer_statement_moves | 1 | 2
 customer_statement_period_v1 | 1 | 2
-einvoice_account_to_pay | 1 | -
+einvoice_account_to_pay | 1 | 2
 einvoice_sweep | 1 | -
 ensure_system_columns | 7 | -
 export_my_data | 6 | -
@@ -82,7 +82,7 @@ lease_rent_spread_v1 | 1 | -
 mcp_op_withdraw_join_request | 1 | -
 member_erased | 1 | -
 member_reimbursements_page_v1 | 4 | -
-member_status_days | 2 | -
+member_status_days | 2 | 4
 my_blocks | 2 | -
 my_business_capacities_v1 | 2 | 4
 my_favorites | 1 | -
@@ -112,7 +112,7 @@ purchase_payables_page_v1 | 4 | -
 purchase_settlements | 5 | 2
 record_accounting_delivery | 3 | -
 record_join_row | 2 | -
-records_separate_v1 | 1 | -
+records_separate_v1 | 1 | 4
 reminder_email_send_json | 1 | -
 reminder_email_targets_v1 | 1 | -
 remote_links_v1 | 1 | -
@@ -151,7 +151,7 @@ stock_expiry_report_v1 | 1 | -
 stock_fefo_proposal_v1 | 1 | -
 stock_hu_v1 | 1 | -
 stock_label_items_v1 | 1 | -
-stock_lot_vat | 5 | -
+stock_lot_vat | 5 | 2
 stock_order_vat_follow | 1 | -
 stock_place | 1 | -
 stock_registry_page_v1 | 2 | -
