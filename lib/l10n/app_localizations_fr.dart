@@ -84096,6 +84096,31 @@ class AppLocalizationsFr extends AppLocalizations {
   String get vatReportPositions => 'Positions';
 
   @override
+  String vatReportTill(String name) {
+    return 'Caisse $name';
+  }
+
+  @override
+  String get vatReportTillUnnamed => 'Caisse';
+
+  @override
+  String get vatReportTillUnread =>
+      'La liste n’a pas été établie : les ventes à la caisse n’ont pas pu être lues et, sans elles, la liste ne correspondrait pas à la déclaration. Réessayez.';
+
+  @override
+  String vatReportTillUnsplit(int count, String numbers, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count tickets de caisse n’indiquent aucun taux de TVA et ne figurent ni dans cette liste ni dans la déclaration : $numbers, $amount au total.',
+      one:
+          '$count ticket de caisse n’indique aucun taux de TVA et ne figure ni dans cette liste ni dans la déclaration : $numbers, $amount.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get vatReportTotals => 'Totaux de la période';
 
   @override

@@ -83904,6 +83904,31 @@ class AppLocalizationsDe extends AppLocalizations {
   String get vatReportPositions => 'Positionen';
 
   @override
+  String vatReportTill(String name) {
+    return 'Kasse $name';
+  }
+
+  @override
+  String get vatReportTillUnnamed => 'Kasse';
+
+  @override
+  String get vatReportTillUnread =>
+      'Die Liste wurde nicht erstellt: Die Verkäufe an der Kasse konnten nicht gelesen werden, und ohne sie würde sie nicht zur Voranmeldung passen. Versuchen Sie es noch einmal.';
+
+  @override
+  String vatReportTillUnsplit(int count, String numbers, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Belege der Kasse nennen keinen Steuersatz und stehen weder in dieser Liste noch in der Voranmeldung: $numbers, zusammen $amount.',
+      one:
+          '$count Beleg der Kasse nennt keinen Steuersatz und steht weder in dieser Liste noch in der Voranmeldung: $numbers, $amount.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get vatReportTotals => 'Summen des Zeitraums';
 
   @override

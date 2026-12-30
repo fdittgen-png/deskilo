@@ -125857,6 +125857,30 @@ abstract class AppLocalizations {
   /// **'Positions'**
   String get vatReportPositions;
 
+  /// VAT report: who bought, for the sales of one day at a till; name is the name of the till
+  ///
+  /// In en, this message translates to:
+  /// **'Till {name}'**
+  String vatReportTill(String name);
+
+  /// VAT report: who bought, for sales made without a named till
+  ///
+  /// In en, this message translates to:
+  /// **'Till'**
+  String get vatReportTillUnnamed;
+
+  /// Said instead of the VAT report when the sales at the till could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The list was not made: the sales at the till could not be read, and without them it would not match the return. Try again.'**
+  String get vatReportTillUnread;
+
+  /// Under the VAT report: receipts of the till that keep no VAT rate; numbers is their list, amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} receipt of the till keeps no VAT rate and is neither in this list nor in the return: {numbers}, {amount}.} other{{count} receipts of the till keep no VAT rate and are neither in this list nor in the return: {numbers}, {amount} in total.}}'**
+  String vatReportTillUnsplit(int count, String numbers, String amount);
+
   /// #878 VAT review / report: vatReportTotals
   ///
   /// In en, this message translates to:

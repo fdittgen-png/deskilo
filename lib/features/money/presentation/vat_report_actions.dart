@@ -18,18 +18,22 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/time/clock.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/print_or_retry.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/report_data.dart';
 import '../domain/seller_address.dart';
 import '../domain/vat_report.dart';
 import '../providers/money_providers.dart';
+import '../providers/till_sales_left_out_providers.dart';
 import 'invoice_actions.dart';
 import 'invoice_documents.dart';
 import 'report_actions.dart';
 import 'report_strings_l10n.dart';
 import 'vat_tax_point_labels.dart';
+import 'widgets/till_sales_left_out_section.dart' show tillSalesLeftOutSentences;
 
 /// #2355 — the basis a space declares on: its [country]'s tax point, or
 /// the option its owner chose in [invoiceLegal].
@@ -42,6 +46,54 @@ VatTaxPointBasis workspaceTaxPointBasis(
   country,
   reference: reference,
 );
+
+/// The till of the period by day, as the return holds it. Null when it could not be read: the person of [context] is told so, and
+/// no list is made, since one without the till would not match the return.
+Future<TillVatDays?> _tillOrSay(BuildContext context, WidgetRef ref, DateTime start, DateTime end) async {
+  try {
+    // waited for: a business not known yet is no business without a till
+    final workspaceId = (await ref.read(currentWorkspaceProvider.future))!.id;
+    final reader = ref.read(tillVatDaysReaderProvider);
+    return await reader?.read((workspaceId: workspaceId, from: start, to: end)) ?? const TillVatDays();
+  } on Object catch (e, st) {
+    TraceLogger.instance.warn('money', 'the till could not be read for the VAT report', error: e, stackTrace: st);
+    if (context.mounted) AppSnack.error(context, context.l10n.vatReportTillUnread);
+    return null;
+  }
+}
+
+/// What the reader of [report] has to know of the till beside its positions: the days nobody closed, which are in it and not in
+/// the books, and what neither the list nor the return holds, with number and sum.
+List<String> _tillNotes(BuildContext context, VatReport report) {
+  final l10n = context.l10n;
+  final format = appFormatOf(context);
+  final unsplit = <String, List<TillUnsplitReceipt>>{};
+  for (final r in report.till.unsplit) {
+    unsplit.putIfAbsent(r.currency, () => []).add(r);
+  }
+  return [
+    for (final d in report.till.notClosed)
+      l10n.tillDayNotClosed(
+        format.calendarDay(d.day),
+        _tillName(l10n, d.till),
+        format.moneyIn(d.currency).formatMinor(d.grossCents),
+      ),
+    ...tillSalesLeftOutSentences(l10n, report.till.leftOut, format.moneyIn),
+    for (final MapEntry(key: currency, value: receipts) in unsplit.entries)
+      l10n.vatReportTillUnsplit(
+        receipts.length,
+        receipts.map((r) => r.number).join(', '),
+        format.moneyIn(currency).formatMinor(receipts.fold(0, (sum, r) => sum + r.totalMinor)),
+      ),
+  ];
+}
+
+/// Who bought at the till called [name], as the list says it.
+String _tillName(AppLocalizations l10n, String name) => name.isEmpty ? l10n.vatReportTillUnnamed : l10n.vatReportTill(name);
+
+/// The category of the business of [ref] for a zero rate that names none.
+String _zeroCategory(WidgetRef ref) =>
+    vatRegimeFromWire(ref.read(currentWorkspaceProvider).value?.vatRegime ?? 'not_subject').taxCategoryCode;
 
 /// The period's report from the invoices already loaded for the hub.
 Future<VatReport> _loadVatReport(
@@ -66,8 +118,7 @@ Future<VatReport> _loadVatReport(
         invoices: invoices,
         start: start,
         end: end,
-        zeroCategory: vatRegimeFromWire(workspace?.vatRegime ?? 'not_subject')
-            .taxCategoryCode,
+        zeroCategory: _zeroCategory(ref),
         // #1076 — the report ALLOCATES a settlement's payments to the
         // sources that carry the VAT.
         matches: matches,
@@ -134,7 +185,9 @@ Map<String, Object?> _vatReportData(
                 asOf: isoDay(report.periodEnd), reference: reference) != null) +
         (report.abroadNetCents == 0
             ? ''
-            : ' ${vatWords(l10n).vatDeclAbroad(currency.formatMinor(report.abroadNetCents))}'),
+            : ' ${vatWords(l10n).vatDeclAbroad(currency.formatMinor(report.abroadNetCents))}') +
+        // a sentence every design prints, a business's own one too, which knows no field for the till
+        [for (final note in _tillNotes(context, report)) ' $note'].join(),
     'vat_period_net': currency.formatMinor(report.netCents),
     'vat_period_vat': currency.formatMinor(report.vatCents),
     'vat_period_gross': currency.formatMinor(report.grossCents),
@@ -189,13 +242,16 @@ Future<void> showVatReport(
       AppSnack.error(context, l10n.workspaceTaxContextNotReady);
       return;
     }
-    final report = await _loadVatReport(
+    final till = await _tillOrSay(context, ref, start, end);
+    if (till == null) return;
+    final documents = await _loadVatReport(
       ref,
       start: start,
       end: end,
       reference: reference,
       dayOf: dayOf,
     );
+    final report = documents.withTill(till, zeroCategory: _zeroCategory(ref), tillName: (name) => _tillName(l10n, name));
     // #3742 — the owner's template, read: never an empty one.
     await readDocumentPolicies(ref);
     if (!context.mounted) return;
@@ -225,9 +281,12 @@ Future<void> saveVatReportCsv(
     return;
   }
   // An export is never in a currency nobody chose (#2488): no workspace, no file.
-  final currency = ref.read(currentWorkspaceProvider).value?.currencyCode;
-  if (currency == null) return;
-  final report = await _loadVatReport(
+  final l10n = context.l10n;
+  final currency = (await ref.read(currentWorkspaceProvider.future))?.currencyCode;
+  if (currency == null || !context.mounted) return;
+  final till = await _tillOrSay(context, ref, start, end);
+  if (till == null) return;
+  final documents = await _loadVatReport(
     ref,
     start: start,
     end: end,
@@ -235,7 +294,8 @@ Future<void> saveVatReportCsv(
     dayOf: dayOf,
   );
   if (!context.mounted) return;
-  final csv = vatReportCsv(report, currency: currency);
+  final report = documents.withTill(till, zeroCategory: _zeroCategory(ref), tillName: (name) => _tillName(l10n, name));
+  final csv = vatReportCsv(report, currency: currency, notes: _tillNotes(context, report));
   await savePdfToDownloads(context, ref,
       bytes: Uint8List.fromList(utf8.encode(csv)),
       fileName: '${_stem(report)}.csv');

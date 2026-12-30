@@ -94,6 +94,23 @@ class DemoTillSalesCounts implements TillSalesCounts {
 
   @override
   TillInReturnsReader get inReturns => _DemoTillInReturns(_figures);
+
+  @override
+  TillVatDaysReader get byDay => _DemoTillVatDays(_figures);
+}
+
+/// The Demo's till day by day.
+class _DemoTillVatDays implements TillVatDaysReader {
+  const _DemoTillVatDays(this._figures);
+
+  final DemoTillFigures _figures;
+
+  @override
+  Future<TillVatDays> read(TillReturnPeriod period) async => _figures.vatDays(period.from, period.to);
+
+  @override
+  Future<List<int>> years(String workspaceId) async =>
+      {for (final m in _figures.months) m.year}.toList()..sort((a, b) => b.compareTo(a));
 }
 
 /// What the Demo's returns hold of the till.

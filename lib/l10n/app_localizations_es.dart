@@ -83642,6 +83642,31 @@ class AppLocalizationsEs extends AppLocalizations {
   String get vatReportPositions => 'Posiciones';
 
   @override
+  String vatReportTill(String name) {
+    return 'Caja $name';
+  }
+
+  @override
+  String get vatReportTillUnnamed => 'Caja';
+
+  @override
+  String get vatReportTillUnread =>
+      'No se ha hecho la lista: no se han podido leer las ventas de la caja y, sin ellas, no coincidiría con la declaración. Inténtelo de nuevo.';
+
+  @override
+  String vatReportTillUnsplit(int count, String numbers, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count recibos de la caja no indican ningún tipo de IVA y no están ni en esta lista ni en la declaración: $numbers, $amount en total.',
+      one:
+          '$count recibo de la caja no indica ningún tipo de IVA y no está ni en esta lista ni en la declaración: $numbers, $amount.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get vatReportTotals => 'Totales del periodo';
 
   @override

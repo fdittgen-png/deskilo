@@ -3,6 +3,7 @@
 // A till as the pages of the returns see it, scripted by a test.
 import 'package:deskilo/features/money/domain/till_in_returns.dart';
 import 'package:deskilo/features/money/domain/till_sales_left_out.dart';
+import 'package:deskilo/features/money/domain/till_vat_days.dart';
 
 /// A till with two sales that a declared return left out, until they are taken in.
 class FakeTill implements TillSalesCounts {
@@ -14,6 +15,8 @@ class FakeTill implements TillSalesCounts {
   TillSalesLeftOutReader get ofDocuments => this;
   @override
   TillInReturnsReader get inReturns => inside;
+  @override
+  final FakeTillVatDays byDay = FakeTillVatDays();
 
   @override
   Future<List<TillSalesLeftOut>> read(TillSalesPeriod period) async =>
@@ -34,4 +37,16 @@ class FakeTillInReturns implements TillInReturnsReader {
   Future<List<DateTime>> months(String workspaceId) async => ofMonths;
   @override
   Future<void> takeIn(String declarationId) async => refuses ? throw StateError('refused') : taken = true;
+}
+
+/// The same till day by day, as the test sets it.
+class FakeTillVatDays implements TillVatDaysReader {
+  bool unreadable = false;
+  TillVatDays held = const TillVatDays();
+  List<int> ofYears = const [];
+
+  @override
+  Future<TillVatDays> read(TillReturnPeriod period) async => unreadable ? throw StateError('no answer') : held;
+  @override
+  Future<List<int>> years(String workspaceId) async => unreadable ? throw StateError('no answer') : ofYears;
 }

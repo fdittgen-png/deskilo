@@ -83043,6 +83043,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vatReportPositions => 'Positions';
 
   @override
+  String vatReportTill(String name) {
+    return 'Till $name';
+  }
+
+  @override
+  String get vatReportTillUnnamed => 'Till';
+
+  @override
+  String get vatReportTillUnread =>
+      'The list was not made: the sales at the till could not be read, and without them it would not match the return. Try again.';
+
+  @override
+  String vatReportTillUnsplit(int count, String numbers, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count receipts of the till keep no VAT rate and are neither in this list nor in the return: $numbers, $amount in total.',
+      one:
+          '$count receipt of the till keeps no VAT rate and is neither in this list nor in the return: $numbers, $amount.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get vatReportTotals => 'Period totals';
 
   @override
