@@ -4,28 +4,35 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/backend/business_date_gate.dart';
+import '../../../core/backend/context_client_providers.dart' show personalClientProvider, selectedWorkspaceHostProvider;
 import '../../../core/codes/pg_code.dart';
 import '../../../core/data/server_error.dart';
 import '../../../core/time/business_day.dart';
 import '../../../core/time/clock.dart';
+import '../../../core/time/clock_doubt.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../data/supabase_workspace_clock_repository.dart';
 import '../domain/workspace.dart';
 import '../domain/workspace_clock.dart';
 import 'workspace_providers.dart';
 
-/// Reads and changes the date on the server of the selected business.
-final workspaceClockRepositoryProvider = Provider<WorkspaceClockRepository>(
-  (ref) => SupabaseWorkspaceClockRepository(ref.watch(selectedWorkspaceClientProvider)),
-  name: 'workspaceClockRepositoryProvider',
-);
+/// Reads and changes the date on the server of its business: a selected one on a linked server is asked there, all others on the
+/// server the person is signed in to.
+final workspaceClockRepositoryProvider = Provider<WorkspaceClockRepository>((ref) {
+  final linked = ref.watch(selectedWorkspaceHostProvider.select((host) => host?.workspaceId));
+  final selected = ref.watch(selectedWorkspaceClientProvider);
+  if (linked == null) return SupabaseWorkspaceClockRepository((_) => selected);
+  final home = ref.watch(personalClientProvider);
+  return SupabaseWorkspaceClockRepository((id) => id == linked ? selected : home);
+}, name: 'workspaceClockRepositoryProvider');
 
 /// The clock of a test business with the instant this device heard it; null for a real business, for one this person does not
 /// belong to, and on a server older than the chosen date. Read again when the row of the clock changes, and after a pause.
 final workspaceClockProvider = FutureProvider.family<({WorkspaceClock clock, DateTime heard})?, String>((ref, workspaceId) async {
-  final test = await ref.watch(
-    myWorkspacesProvider.selectAsync((all) => all.any((w) => w.id == workspaceId && w.isDevelopment)),
-  );
+  final linked = ref.watch(selectedWorkspaceHostProvider.select((host) => host?.workspaceId == workspaceId));
+  final test = linked // the list of the person holds the businesses of their own server only
+      ? await ref.watch(currentWorkspaceProvider.selectAsync((w) => w?.id == workspaceId && w!.isDevelopment))
+      : await ref.watch(myWorkspacesProvider.selectAsync((all) => all.any((w) => w.id == workspaceId && w.isDevelopment)));
   if (!test) return null;
   final real = ref.read(realClockProvider);
   try {
@@ -37,6 +44,23 @@ final workspaceClockProvider = FutureProvider.family<({WorkspaceClock clock, Dat
     return null;
   }
 }, name: 'workspaceClockProvider');
+
+/// Whether the selected business ever had a chosen date, also after it went back to real time; false while it is not known.
+final businessHadDateProvider = Provider<bool>((ref) {
+  final id = ref.watch(currentWorkspaceProvider.select((w) => w.value?.id));
+  return id != null && (ref.watch(workspaceClockProvider(id)).value?.clock.revision ?? 0) > 0;
+}, name: 'businessHadDateProvider');
+
+/// The test businesses of the person on the server they are signed in to; the same set until it changes.
+final testBusinessIdsProvider = Provider<Set<String>>((ref) {
+  final ids = ref.watch(
+    myWorkspacesProvider.select((all) {
+      final read = all.value ?? const <Workspace>[]; // empty-ok: no line of theirs is shown then, and the page says so
+      return [for (final w in read) if (w.isDevelopment) w.id].join(' ');
+    }),
+  );
+  return ids.isEmpty ? const {} : ids.split(' ').toSet();
+}, name: 'testBusinessIdsProvider');
 
 /// The days, jobs and changes of a chosen date, read again after each change.
 final clockHistoryProvider = FutureProvider.autoDispose.family<ClockHistory, String>((ref, workspaceId) async {
@@ -54,9 +78,32 @@ BusinessMoment? businessMomentOf(WorkspaceClock clock, DateTime heard) {
   });
 }
 
+/// Tells the place where calls leave which businesses of the person are tests, so that a write to one that is not selected, as Me
+/// makes them, says the date of that one. The date is asked for when such a call is made, never before.
+final businessDatesOfCallsProvider = Provider<void>((ref) {
+  final tests = ref.watch(testBusinessIdsProvider);
+  void readAgain() {
+    for (final id in tests) {
+      if (ref.exists(workspaceClockProvider(id))) ref.invalidate(workspaceClockProvider(id));
+    }
+  }
+
+  businessDateGate.know(tests, (id) async {
+    final clock = workspaceClockProvider(id);
+    if (ref.read(clock).hasError) ref.invalidate(clock);
+    return (await ref.read(clock.future))?.clock.revision ?? 0;
+  });
+  clockDoubts.addListener(readAgain);
+  ref.onDispose(() {
+    clockDoubts.removeListener(readAgain);
+    businessDateGate.know(const {}, null);
+  });
+}, name: 'businessDatesOfCallsProvider');
+
 /// Puts the date in view on every call to the server of the selected business, once that business ever had one; the server refuses
 /// a call made with an older date. While the date of a test business is not known, a call that may write waits for it. It goes on the calls of the database alone: the functions of the server read no such header.
 final clockHeaderProvider = Provider<void>((ref) {
+  ref.watch(businessDatesOfCallsProvider);
   final (id, test) = ref.watch(currentWorkspaceProvider.select((w) => (w.value?.id, w.value?.isDevelopment ?? false)));
   if (id == null || !test) return;
   final (known, unread, revision) = ref.watch(

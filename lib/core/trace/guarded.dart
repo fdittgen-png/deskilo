@@ -17,7 +17,6 @@ import '../l10n/context_l10n.dart';
 import '../observe/task_observer.dart';
 import '../privacy/recording_providers.dart';
 import '../realtime/saved_to.dart';
-import '../time/clock_doubt.dart';
 import '../ui/app_snack.dart';
 import '../validation/pending_validation.dart';
 import 'referenced_invoice_unknown.dart';
@@ -246,7 +245,6 @@ void _traceCaught(
   StackTrace stack, {
   required TraceLevel otherwise,
 }) {
-  if (serverErrorCode(error) == DkCode.dkt03) clockDoubts.value++;
   final failure = appFailureFrom(error);
   final level = switch (failure) {
     _ when isReportableFailure(failure) => TraceLevel.error,
