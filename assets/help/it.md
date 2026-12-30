@@ -2665,6 +2665,7 @@ Vuole saldare il Suo saldo e sapere come lo spazio si aspetta di ricevere il den
 - Le istruzioni compaiono solo finché c'è qualcosa da pagare e solo se lo spazio le ha configurate. Se non c'è nulla, chieda al Suo amministratore come pagare.
 - Un pagamento online non ancora confermato dal fornitore appare come **Pagamento online in sospeso**: il saldo continua a mostrare quanto è dovuto fino alla conferma.
 - Sotto **Richieste** può anche inviare una spesa, chiedere **Richiedi mezze giornate extra** oppure, se il Suo piano funziona a pacchetti, **Acquista un pacchetto**.
+- Se in seguito il fornitore di pagamenti segnala un rimborso o una contestazione del Suo pagamento online, il conto del mese del pagamento lo indica. Lo tocchi per leggere quanto è tornato indietro e quanto resta.
 
 **Vedi anche:** [Registrare un pagamento](help:user.money.payments.record) · [Inviare una spesa](help:user.money.expense)
 
@@ -8661,11 +8662,59 @@ Vuole che i membri paghino online un conto aperto, sul Suo account presso il for
 
 Le chiavi provengono dalla dashboard del fornitore: **Client ID**, **Secret**, **Ambiente**, **ID webhook** e **URL di ritorno** per PayPal; **Chiave segreta**, **Segreto di firma webhook** e **URL di ritorno** per Stripe; **Chiave API** e **URL di ritorno** per Mollie e Wero. Tenga separate le chiavi di prova e quelle reali: tutte le chiavi che inserisce devono appartenere alla stessa modalità.
 
-Uno spazio reale incassa solo con chiavi reali: con chiavi di prova, il pagamento online di un membro viene rifiutato. Per Stripe, l'endpoint del webhook ascolta anche **charge.dispute.created** e **charge.refunded**: un pagamento che il fornitore storna (un rimborso o una contestazione) viene allora segnato come stornato, e lei corregge il saldo del membro. Scelga anche **refund.created**, **refund.updated**, **refund.failed**, **charge.dispute.updated**, **charge.dispute.closed**, **charge.dispute.funds_withdrawn** e **charge.dispute.funds_reinstated**: ogni rimborso e ogni contestazione viene allora conservato con il proprio importo, e un pagamento torna valido quando il suo rimborso non è riuscito o la sua contestazione è stata vinta. Un endpoint che invia solo i primi due continua a funzionare. Finché nessuno che vede le finanze lo segna come **Esaminato** sotto **Stornati dal fornitore** nella schermata dei pagamenti, la panoramica indica quanti storni attendono.
+Uno spazio reale incassa solo con chiavi reali: con chiavi di prova, il pagamento online di un membro viene rifiutato. Per Stripe, l'endpoint del webhook ascolta anche **charge.dispute.created** e **charge.refunded**: un pagamento che il fornitore storna (un rimborso o una contestazione) viene allora segnato come stornato, e lei corregge il saldo del membro. Scelga anche **refund.created**, **refund.updated**, **refund.failed**, **charge.dispute.updated**, **charge.dispute.closed**, **charge.dispute.funds_withdrawn** e **charge.dispute.funds_reinstated**: ogni rimborso e ogni contestazione viene allora conservato con il proprio importo, e un pagamento torna valido quando il suo rimborso non è riuscito o la sua contestazione è stata vinta. Un endpoint che invia solo i primi due continua a funzionare. La panoramica indica quanti di essi nessuno ha ancora spiegato: veda [Rimborsi, contestazioni e commissioni](help:user.money.payments.reported).
 
 Un'installazione che si limita a provare i pagamenti può impostare `DESKILO_ALLOW_TEST_PAYMENTS=true` nell'ambiente delle sue funzioni: gli ordini si aprono allora con chiavi di prova e gli eventi in modalità di prova vengono elaborati; non deve mai essere impostato su un'installazione che incassa pagamenti reali.
 
 I segreti sono conservati sul server e non vengono mai più mostrati. Un segreto salvato riporta **Impostato — lasci vuoto per mantenere**; digiti un nuovo valore per sostituirlo.
+
+### Rimborsi, contestazioni e commissioni
+
+**Destinatari:** Amministratore fatturazione · Proprietario
+
+Un fornitore di pagamenti ha segnalato in seguito qualcosa su un pagamento online. Lei vuole vedere quanto resta di quel pagamento.
+
+![](assets/help/images/user-money-payments-reported.it.b424f8897.jpg)
+
+**Passaggi**
+
+1. Apra [Pagamenti ricevuti](app:/money/payments). **Dica che cos’era** mostra ciò che nessuno ha ancora spiegato.
+2. Tocchi **Tutti i rimborsi, le contestazioni e le commissioni** per vedere ogni pagamento su cui il fornitore ha segnalato qualcosa, e ne tocchi uno.
+3. Legga quanto è stato pagato, ogni segnalazione con giorno e importo, e quanto resta.
+4. Tocchi **Dire che cos’era**, come descritto in [Dire che cos’era un rimborso o una contestazione](help:user.money.payments.say-what).
+
+**Da sapere**
+
+- Un **Rimborso** è denaro che il fornitore ha restituito al cliente. Una **Contestazione presso la banca** significa che il cliente ha chiesto alla banca di riavere il denaro: finché la banca non decide, l’importo conta come uscito.
+- Un rimborso non riuscito o una contestazione vinta non cambia nulla: il pagamento resta valido.
+- **Una commissione del fornitore di pagamenti** è un costo Suo. Non riduce quanto il cliente ha pagato.
+- Se il fornitore non ha comunicato un importo, la pagina dice che non si sa quanto resta.
+
+**Vedi anche:** [Dire che cos’era un rimborso o una contestazione](help:user.money.payments.say-what) · [Il fornitore di pagamento](help:user.money.payments.provider)
+
+### Dire che cos’era un rimborso o una contestazione
+
+**Destinatari:** Amministratore fatturazione · Proprietario
+
+Lei vuole che la prossima persona che apre il pagamento sappia perché il denaro è tornato indietro.
+
+![](assets/help/images/user-money-payments-say-what.it.b424f8897.jpg)
+
+**Passaggi**
+
+1. Nella pagina del pagamento, tocchi **Dire che cos’era**.
+2. Scelga **Una nota di credito**, **Un rimborso registrato qui**, **Una commissione del fornitore di pagamenti** o **Altro, con parole Sue**.
+3. Risponda a **Il cliente deve di nuovo questo denaro?** Per una commissione non viene chiesto.
+4. Tocchi **Salva**.
+
+**Da sapere**
+
+- **Sì, il cliente lo deve di nuovo** da solo non fa nulla: nessuna registrazione, nessuna fattura, nessun messaggio. Per chiedere di nuovo il denaro, tocchi **Emettere una nuova fattura** nella pagina del pagamento; accanto è pronto un testo per la riga.
+- Può toccare **Modificare la risposta** in qualsiasi momento. Le risposte precedenti restano leggibili.
+- Se il denaro torna e più tardi viene tolto di nuovo, la domanda Le viene posta un’altra volta. Se perde una contestazione che aveva già spiegato, la Sua risposta resta: controlli allora se è ancora giusta.
+- I clienti vedono i rimborsi e le contestazioni dei propri pagamenti e quanto resta, mai la Sua risposta.
+
+**Vedi anche:** [Rimborsi, contestazioni e commissioni](help:user.money.payments.reported)
 
 ### Spese programmate
 

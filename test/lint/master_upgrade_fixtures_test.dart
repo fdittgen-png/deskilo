@@ -95,6 +95,10 @@ final class _Owed extends _Proof {
 
 /// Every migration from [_floor] on that changes a master's shape and writes its rows, and what proves it.
 const Map<String, _Proof> _shapeChanges = {
+  '1545_the_join_decision_lets_in.sql': _NoOwnerRows(
+    'a check of the members table lets one state more keep its customer group, so every row that exists passes it; no row is '
+    'written, the writes of master tables in the file are those of commands and of the decision on a request',
+  ),
   // a hired room that was over and not charged because of an employment is marked, so that it stays without a charge
   '1530_agreed_room_price_stays.sql': _Fixture(
     'supabase/tests/database/954_agreed_hire_price_stays.sql',

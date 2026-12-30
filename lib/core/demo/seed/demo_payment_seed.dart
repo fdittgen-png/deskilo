@@ -6,10 +6,11 @@
 // reversed by the provider (waiting for someone who sees the finances), one
 // whose order the provider never answered. Amounts are the bills' own, in the
 // business's currency; the reversal names its amount and currency.
-import 'package:deskilo/features/money/domain/payment_intent.dart';
+import 'package:deskilo/features/money/domain/reported_payment.dart';
 
 import '../../time/calendar_days.dart';
 import '../data/demo_money.dart';
+import '../data/money/demo_payment_reports.dart';
 
 /// Seeds the intents of the Demo's online payments on [money], and tells its
 /// gateway to stand in for the provider's page.
@@ -67,4 +68,36 @@ void seedDemoOnlinePayments(DemoMoney money, DateTime now) {
   );
   // Chiara's payment: the provider never answered.
   add(intent('demo-usage-chiara-c', 'created', daysAgo: 2, cents: 11327));
+  // Three payments of 100 the provider reported on afterwards: two refunds of 20 and 30, a dispute the bank has not
+  // decided, and one it decided for the business.
+  void reported(
+    String status, {
+    required int daysAgo,
+    required List<(AdjustmentKind, AdjustmentState, int, int)> records,
+  }) {
+    final since = records.first.$4;
+    add(intent('demo-usage-ada-a', status, daysAgo: daysAgo, cents: 10000,
+        reversedAt: status == 'reversed' ? addCalendarDays(now, -since) : null,
+        reason: status == 'reversed' ? records.first.$1.name : ''));
+    final payment = money.paymentIntents.last;
+    for (final (n, (kind, state, cents, ago)) in records.indexed) {
+      money.paymentReports.add(DemoPaymentReport(
+        id: '${payment.id}-record-${n + 1}',
+        intentId: payment.id,
+        kind: kind,
+        state: state,
+        amountCents: cents,
+        currency: reversed.currency,
+        day: addCalendarDays(now, -ago),
+        reportedAt: addCalendarDays(now, -ago),
+      ));
+    }
+  }
+
+  reported('reversed', daysAgo: 30, records: [
+    (AdjustmentKind.refund, AdjustmentState.done, 2000, 12),
+    (AdjustmentKind.refund, AdjustmentState.done, 3000, 6),
+  ]);
+  reported('reversed', daysAgo: 25, records: [(AdjustmentKind.dispute, AdjustmentState.open, 10000, 4)]);
+  reported('captured', daysAgo: 50, records: [(AdjustmentKind.dispute, AdjustmentState.won, 10000, 20)]);
 }

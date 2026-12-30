@@ -48,7 +48,7 @@
   "@featureCustomFieldsDesc": {
     "description": "#1288 custom fields: featureCustomFieldsDesc"
   },
-  "attentionReviewReversals": "{count, plural, one{1 vom Anbieter rückgängig gemachte Zahlung ansehen} other{{count} vom Anbieter rückgängig gemachte Zahlungen ansehen}}",
+  "attentionReviewReversals": "{count, plural, one{Bei 1 Erstattung, Rückbuchung oder Gebühr sagen, was es war} other{Bei {count} Erstattungen, Rückbuchungen oder Gebühren sagen, was es war}}",
   "attentionColumnAbout": "Betrifft",
   "@attentionColumnAbout": {
     "description": "Column of what a pending decision is about and since when (#4795)"

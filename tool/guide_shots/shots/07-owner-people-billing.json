@@ -463,6 +463,37 @@
    ],
    "fresh": true,
    "full": false
+  },
+  {
+   "id": "user-money-payments-reported",
+   "persona": "owner",
+   "view": "phone",
+   "shows": "a payment with two refunds and what is left",
+   "steps": [
+    {
+     "hash": "#/money/online-payments/demo-intent-5"
+    }
+   ],
+   "fresh": true
+  },
+  {
+   "id": "user-money-payments-say-what",
+   "persona": "owner",
+   "view": "phone",
+   "shows": "the form that says what a refund was",
+   "steps": [
+    {
+     "hash": "#/money/online-payments/demo-intent-5"
+    },
+    {
+     "click": "@payRecordSay",
+     "nth": 1
+    },
+    {
+     "click": "@payRecordChooseWords"
+    }
+   ],
+   "fresh": true
   }
  ]
 }

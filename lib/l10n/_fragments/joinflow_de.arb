@@ -1,4 +1,5 @@
 {
+  "eventMemberJoinOf": "Neues Mitglied: {name}",
   "eventTypeMemberJoin": "Neues Mitglied",
   "memberStatusPending": "Ausstehend",
   "pendingApprovalTitle": "Mitgliedschaft im Bereich wartet auf Freigabe",

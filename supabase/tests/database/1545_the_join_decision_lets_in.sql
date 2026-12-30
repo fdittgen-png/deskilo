@@ -3,7 +3,7 @@
 -- Who waits to be let in is let in by the join decision, and so is somebody who left and is taken back. Each row below
 -- is one business with its own rule for joining, one person who asks and one who left. Rolled back.
 begin;
-select plan(70);
+select plan(71);
 
 create or replace function pg_temp.uid(p text) returns uuid language sql immutable as $$ select md5('joins-' || p)::uuid $$;
 create or replace function pg_temp.act(p text, p_assistant boolean default false) returns void language sql as $$
@@ -218,6 +218,11 @@ select is((select count(*)::int from public.members m where m.user_id is distinc
              select x.workspace_id from public.members x where x.user_id = auth.uid() and x.status = 'pending' limit 1)), 0, 'they read no other member');
 reset role;
 select is(pg_temp.say('one', 'owner', 'login', false), 'said', 'the owner declines');
+select pg_temp.act('login');
+select is((select concat_ws(' ', m.status, m.is_admin, m.co_owner, public.has_permission(m.workspace_id, 'manageMembers'),
+                            public.is_admin_of(m.workspace_id), public.is_owner_of(m.workspace_id), public.is_member_of(m.workspace_id))
+             from public.members m where m.id = pg_temp.mid('one', 'login')),
+  'exited t active f f f f', 'whoever was declined holds no right, whatever their row says');
 select is(pg_temp.whole('one', 'login'), (select whole from before_return), 'and the person is as they were');
 do $$
 begin

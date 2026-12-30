@@ -81,7 +81,7 @@
   "@featureCustomFieldsDesc": {
     "description": "#1288 custom fields: featureCustomFieldsDesc"
   },
-  "attentionReviewReversals": "{count, plural, one{Look at 1 payment the provider reversed} other{Look at {count} payments the provider reversed}}",
+  "attentionReviewReversals": "{count, plural, one{Say what 1 refund, dispute or fee was} other{Say what {count} refunds, disputes or fees were}}",
   "@attentionReviewReversals": {
     "description": "#3925 a payment the provider reversed: the decision surface's line",
     "placeholders": {

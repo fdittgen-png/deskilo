@@ -2691,8 +2691,8 @@ class AppLocalizationsIt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Esaminare $count pagamenti stornati dal fornitore',
-      one: 'Esaminare 1 pagamento stornato dal fornitore',
+      other: 'Dire che cos’erano $count rimborsi, contestazioni o commissioni',
+      one: 'Dire che cos’era 1 rimborso, contestazione o commissione',
     );
     return '$_temp0';
   }
@@ -20855,6 +20855,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String eventMemberJoinOf(String name) {
+    return 'Nuovo membro: $name';
+  }
+
+  @override
   String eventMemberRolesLeft(Object actor, Object roles) {
     return '$actor se n\'è andato: $roles. Restano senza questa persona.';
   }
@@ -27532,6 +27537,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'movement': 'Apra il movimento desiderato.',
       'order': 'Apra l’ordine desiderato.',
       'organisation': 'Apra l’organizzazione desiderata.',
+      'payment': 'Apra il pagamento desiderato.',
       'place': 'Apra il posto desiderato.',
       'plan': 'Apra il piano desiderato.',
       'project': 'Apra il progetto desiderato.',
@@ -27666,6 +27672,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'movement': 'Movimento',
       'order': 'Ordine',
       'organisation': 'Organizzazione',
+      'payment': 'Pagamento',
       'place': 'Posto',
       'plan': 'Piano',
       'project': 'Progetto',
@@ -28275,6 +28282,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get helpTopicReportEditor => 'editor dei report';
+
+  @override
+  String get helpTopicReportedPayments =>
+      'Rimborsi, contestazioni e commissioni';
 
   @override
   String get helpTopicScheduledExpenses => 'Spese programmate';
@@ -46032,6 +46043,262 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get payOnlineTestKeys =>
       'Il pagamento online non è disponibile: il fornitore di pagamento è configurato con credenziali di prova. L\'azienda deve inserire le sue chiavi reali.';
+
+  @override
+  String get payRecordAll =>
+      'Tutti i rimborsi, le contestazioni e le commissioni';
+
+  @override
+  String payRecordAllThere(String amount) {
+    return 'Non è uscito nulla: restano $amount.';
+  }
+
+  @override
+  String get payRecordAmountUnreported => 'importo non comunicato';
+
+  @override
+  String get payRecordBeforeChange =>
+      'detto prima della modifica del fornitore';
+
+  @override
+  String get payRecordCardHint =>
+      'Il fornitore di pagamenti ha segnalato un rimborso, una contestazione o una commissione.';
+
+  @override
+  String get payRecordCardTitle => 'Dica che cos’era';
+
+  @override
+  String get payRecordChange => 'Modificare la risposta';
+
+  @override
+  String payRecordChanged(String state) {
+    return 'Il fornitore lo ha modificato nel frattempo. Ora: $state. Controlli la risposta e salvi di nuovo.';
+  }
+
+  @override
+  String get payRecordChooseCreditNote => 'Una nota di credito';
+
+  @override
+  String get payRecordChooseRefund => 'Un rimborso registrato qui';
+
+  @override
+  String get payRecordChooseWords => 'Altro, con parole Sue';
+
+  @override
+  String get payRecordColLeft => 'Resta';
+
+  @override
+  String get payRecordColPaid => 'Pagato';
+
+  @override
+  String get payRecordColReported => 'Ultima segnalazione';
+
+  @override
+  String get payRecordColWaiting => 'Ancora da spiegare';
+
+  @override
+  String get payRecordDispute => 'Contestazione presso la banca';
+
+  @override
+  String get payRecordDisputeOpen => 'la banca non ha ancora deciso';
+
+  @override
+  String get payRecordDocumentGone =>
+      'Questa nota di credito o questo rimborso non esiste più per questo cliente. Ne scelga un altro.';
+
+  @override
+  String get payRecordDone => 'completato';
+
+  @override
+  String payRecordEarlier(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count risposte precedenti',
+      one: '1 risposta precedente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payRecordEnded => 'chiusa, l’esito non è stato comunicato';
+
+  @override
+  String get payRecordFailed => 'non riuscito, il pagamento resta valido';
+
+  @override
+  String get payRecordFee => 'Una commissione del fornitore di pagamenti';
+
+  @override
+  String get payRecordFormTitle => 'Che cos’era?';
+
+  @override
+  String get payRecordGapCreditNote => 'Scelga la nota di credito.';
+
+  @override
+  String get payRecordGapOwes => 'Dica se il cliente lo deve di nuovo.';
+
+  @override
+  String get payRecordGapRefund => 'Scelga il rimborso.';
+
+  @override
+  String get payRecordGapSentence => 'Scriva una frase.';
+
+  @override
+  String get payRecordGapWhat => 'Scelga che cos’era.';
+
+  @override
+  String payRecordGone(String parts) {
+    return 'Uscito: $parts.';
+  }
+
+  @override
+  String payRecordGoneAndLeft(String parts, String left) {
+    return 'Uscito: $parts. Restano $left.';
+  }
+
+  @override
+  String get payRecordInvoice => 'Emettere una nuova fattura';
+
+  @override
+  String payRecordInvoiceHint(String amount) {
+    return 'Per chiedere di nuovo $amount, emetta una nuova fattura. Non è ancora registrato nulla. Testo della riga:';
+  }
+
+  @override
+  String payRecordInvoiceLine(String reference, String paid, String back) {
+    return 'Pagamento $reference del $paid, uscito il $back';
+  }
+
+  @override
+  String get payRecordLeftNotKnown => 'non noto';
+
+  @override
+  String get payRecordLeftUnknown =>
+      'Un importo non è stato comunicato. Quanto resta del pagamento quindi non è noto.';
+
+  @override
+  String get payRecordListEmpty =>
+      'Nessun fornitore ha segnalato un rimborso, una contestazione o una commissione.';
+
+  @override
+  String get payRecordListTitle => 'Rimborsi, contestazioni e commissioni';
+
+  @override
+  String get payRecordLost => 'decisa, il denaro torna al cliente';
+
+  @override
+  String get payRecordMoreThanPaid =>
+      'In totale è più di quanto pagato. Un rimborso e una contestazione possono riguardare lo stesso denaro.';
+
+  @override
+  String get payRecordNoCreditNotes =>
+      'Questo cliente non ha note di credito. La emetta dalla fattura, poi risponda qui.';
+
+  @override
+  String get payRecordNoRefunds =>
+      'Per questo cliente non è registrato alcun rimborso. Lo registri sulla nota di credito, poi risponda qui.';
+
+  @override
+  String get payRecordNotCertain =>
+      'Il server non ha risposto: nessuno sa se la Sua risposta è stata salvata. Può salvarla di nuovo: la stessa risposta conta una volta sola.';
+
+  @override
+  String get payRecordNotShown =>
+      'Questo pagamento non può essere mostrato qui.';
+
+  @override
+  String get payRecordNothing =>
+      'Il fornitore di pagamenti non ha segnalato nulla in seguito su questo pagamento.';
+
+  @override
+  String payRecordOnDay(String amount, String day) {
+    return '$amount il $day';
+  }
+
+  @override
+  String get payRecordOther => 'Un altro avviso del fornitore';
+
+  @override
+  String payRecordOtherCurrency(String parts) {
+    return 'In un’altra valuta, in nessuna somma: $parts.';
+  }
+
+  @override
+  String get payRecordOwesHint =>
+      'La Sua risposta non registra e non invia nulla.';
+
+  @override
+  String get payRecordOwesNo => 'No, il cliente non lo deve più';
+
+  @override
+  String get payRecordOwesOpen => 'Non ancora deciso';
+
+  @override
+  String get payRecordOwesQuestion => 'Il cliente deve di nuovo questo denaro?';
+
+  @override
+  String get payRecordOwesYes => 'Sì, il cliente lo deve di nuovo';
+
+  @override
+  String get payRecordPageTitle => 'Pagamento online';
+
+  @override
+  String get payRecordRefund => 'Rimborso';
+
+  @override
+  String get payRecordRefused =>
+      'La Sua risposta non è stata salvata. La controlli e salvi di nuovo.';
+
+  @override
+  String payRecordReportedOn(String day) {
+    return 'segnalato il $day';
+  }
+
+  @override
+  String payRecordSaidCreditNote(String number) {
+    return 'Nota di credito $number';
+  }
+
+  @override
+  String get payRecordSaidEarlier => 'Visto; non è detto che cos’era';
+
+  @override
+  String get payRecordSaidGone => 'Un documento che non esiste più';
+
+  @override
+  String payRecordSaidRefund(String amount, String day) {
+    return 'Rimborso registrato qui: $amount, $day';
+  }
+
+  @override
+  String get payRecordSay => 'Dire che cos’era';
+
+  @override
+  String get payRecordSentence => 'Che cos’era, in una frase';
+
+  @override
+  String get payRecordStateUnknown => 'stato sconosciuto';
+
+  @override
+  String get payRecordUnderWay => 'in corso';
+
+  @override
+  String payRecordWaitCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ancora da spiegare',
+      one: '1 ancora da spiegare',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payRecordWaits => 'Nessuno ha ancora detto che cos’era.';
+
+  @override
+  String get payRecordWon => 'decisa, il pagamento resta valido';
 
   @override
   String get paymentAccountNumberLabel => 'Numero di conto';

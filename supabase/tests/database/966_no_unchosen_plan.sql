@@ -163,8 +163,11 @@ select is(pg_temp.terms(pg_temp.m('cowork', 4)), '0/blocked', 'whoever joins the
 -- somebody who left returns as a new member
 update public.members set status = 'active' where id = pg_temp.m('cowork', 3);
 update public.members set status = 'exited' where id = pg_temp.m('cowork', 3);
-do $$ begin perform pg_temp.joins(3, 'cowork'); end $$;
-select is(pg_temp.terms(pg_temp.m('cowork', 3)), '0/blocked', 'whoever comes back starts as a new member does');
+do $$ begin
+  perform pg_temp.joins(3, 'cowork');
+  perform pg_temp.must(1, format('select public.decide_workspace_application(%L, true)::text', pg_temp.m('cowork', 3)));
+end $$;
+select is(pg_temp.terms(pg_temp.m('cowork', 3)), '0/blocked', 'whoever comes back and is let in starts as a new member does');
 
 -- ── a plan picked at creation follows the rule for plan changes ──
 do $$ begin
