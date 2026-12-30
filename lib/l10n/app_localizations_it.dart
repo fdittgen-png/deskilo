@@ -61540,7 +61540,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionSessionPasses =>
-      'tessera, dieci lezioni, crediti, pacchetto';
+      'tessera, dieci lezioni, crediti, pacchetto, pagare più tardi, a credito';
 
   @override
   String get searchWordsFunctionSessionRoomHire =>

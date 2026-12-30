@@ -3,7 +3,7 @@
   "classFollowTitle": "Geplante Termine von {service}",
   "classFollowCount": "{count, plural, one{1 geplanter Termin behält, womit er geplant wurde.} other{{count} geplante Termine behalten, womit sie geplant wurden.}}",
   "classFollowPlaces": "Plätze: bisher {before}, jetzt {now}.",
-  "classFollowRoomKind": "Art des Raums jetzt: {kind}.",
+  "classFollowRoomKind": "Raumart jetzt: {kind}.",
   "classFollowStaying": "{count, plural, one{1 davon bleibt, wie er ist, weil mehr Plätze belegt sind, als es jetzt gibt:} other{{count} davon bleiben, wie sie sind, weil mehr Plätze belegt sind, als es jetzt gibt:}}",
   "classFollowStayingRow": "{when}: {count, plural, one{1 Platz belegt} other{{count} Plätze belegt}}",
   "classFollowRoom": "Neuer Raum",

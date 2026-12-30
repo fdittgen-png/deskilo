@@ -61039,7 +61039,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionSessionPasses =>
-      'punch card, credits, ten classes';
+      'punch card, credits, ten classes, paid later, on account';
 
   @override
   String get searchWordsFunctionSessionRoomHire => 'rent a room';

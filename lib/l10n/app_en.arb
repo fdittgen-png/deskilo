@@ -80702,7 +80702,7 @@
   "@searchWordsFunctionSessionAppointments": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Appointments\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionSessionPasses": "punch card, credits, ten classes",
+  "searchWordsFunctionSessionPasses": "punch card, credits, ten classes, paid later, on account",
   "@searchWordsFunctionSessionPasses": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Session passes\"; words a person would type, not a translation"
   },

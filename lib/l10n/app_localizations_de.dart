@@ -12755,7 +12755,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String classFollowRoomKind(String kind) {
-    return 'Art des Raums jetzt: $kind.';
+    return 'Raumart jetzt: $kind.';
   }
 
   @override
@@ -61638,7 +61638,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionSessionPasses =>
-      'zehnerkarte, mehrfachkarte, guthaben';
+      'zehnerkarte, mehrfachkarte, guthaben, später bezahlen, auf rechnung';
 
   @override
   String get searchWordsFunctionSessionRoomHire =>

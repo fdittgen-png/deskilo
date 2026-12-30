@@ -61433,7 +61433,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchWordsFunctionSessionPasses =>
-      'bono de diez, diez clases, créditos, paquete';
+      'bono de diez, diez clases, créditos, paquete, pagar más tarde, a cuenta';
 
   @override
   String get searchWordsFunctionSessionRoomHire =>

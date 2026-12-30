@@ -92498,7 +92498,7 @@ abstract class AppLocalizations {
   /// never shown: everyday words, separated by commas, that lead the search to the function "Session passes"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
-  /// **'punch card, credits, ten classes'**
+  /// **'punch card, credits, ten classes, paid later, on account'**
   String get searchWordsFunctionSessionPasses;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Room hire"; words a person would type, not a translation

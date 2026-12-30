@@ -61703,7 +61703,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionSessionPasses =>
-      'carnet, dix cours, forfait, crédits';
+      'carnet, dix cours, forfait, crédits, payer plus tard, sur facture';
 
   @override
   String get searchWordsFunctionSessionRoomHire =>
