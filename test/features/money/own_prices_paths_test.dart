@@ -104,7 +104,10 @@ void main() {
     final facts = ProviderScope.containerOf(context).read(agreementFactsProvider('member-1')).requireValue;
     final german = ownPriceGroups(reportStringsFor(context, l10n: AppLocalizationsDe(), localeName: 'de'), facts);
     final document = find.byKey(const ValueKey('agreement-report-button'));
+    // it stands below the member's own prices, which grow with the catalogue
+    await tester.scrollUntilVisible(document, 200, scrollable: find.byType(Scrollable).last);
     await tester.ensureVisible(document);
+    await tester.pumpAndSettle();
     await tester.tap(document);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('member-doc-quick')));

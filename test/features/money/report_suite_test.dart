@@ -238,10 +238,13 @@ void main() {
     // #720 — the reports live on the Documents face.
     await tester.tap(find.byKey(const ValueKey('money-face-documents')));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(
-        find.byKey(const ValueKey('payments-report-button')));
+    // the buttons stand below the member's own prices, which grow with the catalogue
+    await tester.scrollUntilVisible(find.byKey(const ValueKey('payments-report-button')), 200,
+        scrollable: find.byType(Scrollable).last);
     expect(find.byKey(const ValueKey('payments-report-button')),
         findsOneWidget);
+    await tester.ensureVisible(find.byKey(const ValueKey('agreement-report-button')));
+    await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('agreement-report-button')),
         findsOneWidget);
 
