@@ -4,23 +4,37 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 part 'push_address_store.g.dart';
 
-/// Remembers on this device, over a restart of the app, that its push address still has to be given up.
+/// Where the push address of this device stands.
+enum PushAddress {
+  /// No server holds it.
+  free,
+
+  /// A server may hold it for the person who is signed in.
+  held,
+
+  /// A server may hold it for somebody who left: it has to be given up.
+  giveUp,
+}
+
+/// Remembers on this device, over a restart of the app, where its push address stands.
 abstract class PushAddressStore {
-  /// Whether the address still has to be given up.
-  Future<bool> read();
-  Future<void> write({required bool giveUp});
+  Future<PushAddress> read();
+  Future<void> write(PushAddress address);
 }
 
 class _PrefsPushAddressStore implements PushAddressStore {
   const _PrefsPushAddressStore();
 
-  static const _key = 'push_address_give_up';
+  static const _key = 'push_address';
 
   @override
-  Future<bool> read() async => (await SharedPreferences.getInstance()).getBool(_key) ?? false;
+  Future<PushAddress> read() async {
+    final kept = (await SharedPreferences.getInstance()).getString(_key);
+    return kept == null ? PushAddress.free : PushAddress.values.byName(kept);
+  }
 
   @override
-  Future<void> write({required bool giveUp}) async => (await SharedPreferences.getInstance()).setBool(_key, giveUp);
+  Future<void> write(PushAddress address) async => (await SharedPreferences.getInstance()).setString(_key, address.name);
 }
 
 @Riverpod(keepAlive: true)

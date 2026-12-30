@@ -148,13 +148,13 @@ class InMemoryShellFlagStore implements ShellFlagStore {
 ///
 /// In-memory [PushAddressStore]; one store in two runs plays a restart of the app.
 class InMemoryPushAddressStore implements PushAddressStore {
-  bool giveUp = false;
+  PushAddress address = PushAddress.free;
 
   @override
-  Future<bool> read() async => giveUp;
+  Future<PushAddress> read() async => address;
 
   @override
-  Future<void> write({required bool giveUp}) async => this.giveUp = giveUp;
+  Future<void> write(PushAddress address) async => this.address = address;
 }
 
 /// In-memory [PushOptOutStore] (#1914).
@@ -214,7 +214,7 @@ class DemoDevicePrefs {
   /// #1914 — push opt-out, kept in the demonstration's own memory.
   final InMemoryPushOptOutStore pushOptOut = InMemoryPushOptOutStore();
 
-  /// Whether a push address has to be given up, which a demonstration never has.
+  /// Where the push address stands, which a demonstration never has.
   final InMemoryPushAddressStore pushAddress = InMemoryPushAddressStore();
 
   /// #2504 — the WebMCP device switch, off and kept in memory.

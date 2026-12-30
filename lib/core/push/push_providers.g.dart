@@ -301,4 +301,4 @@ final class PushBootstrapProvider
   }
 }
 
-String _$pushBootstrapHash() => r'6b727f654d1c45b19ee92182febc29100334527a';
+String _$pushBootstrapHash() => r'13a0aec6a0adfad883b8406852e95bb809040ffb';

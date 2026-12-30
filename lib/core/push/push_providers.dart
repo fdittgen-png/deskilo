@@ -157,7 +157,11 @@ Future<PushService?> pushBootstrap(Ref ref) async {
       if (account != null && account != before) unawaited(registration.signedIn());
     });
   final wanted = await ref.watch(pushWantedProvider.selectAsync((wanted) => wanted));
-  if (!wanted || await optedOut) return null;
+  if (!wanted || await optedOut) {
+    // nothing registers here, but an address somebody left behind is still given up
+    unawaited(registration.serversChanged());
+    return null;
+  }
 
   AppLocalizations l10n = englishL10n;
   try {

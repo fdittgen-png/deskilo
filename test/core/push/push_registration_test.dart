@@ -145,7 +145,7 @@ void main() {
     await tester.pump();
     unawaited(before.signingOut());
     await tester.pump();
-    expect(store.giveUp, isTrue);
+    expect(store.address, PushAddress.giveUp);
 
     // the next run: the transport still names the old address, and giving it up fails at first
     final home = <String>[];
@@ -170,12 +170,37 @@ void main() {
       store: store,
     );
     await next.endpointIs('fcm:first');
-    expect([home, store.giveUp], [<String>[], true]);
+    expect([home, store.address], [<String>[], PushAddress.giveUp]);
     offline = false;
     await next.signedIn();
     await tester.pump();
-    expect([home.toSet(), store.giveUp], [{'fcm:second'}, false]);
+    expect([home.toSet(), store.address], [{'fcm:second'}, PushAddress.held]);
     await tester.pump(NetTimeouts.request * 2);
+  });
+
+  test('signing out before the address arrived gives up the one of the run before, and none where there was none', () async {
+    for (final kept in PushAddress.values) {
+      var renewed = 0;
+      final store = InMemoryPushAddressStore()..address = kept;
+      final registration = PushRegistration(
+        () async => [_answering('', <String>{})],
+        renewAddress: () async => renewed++,
+        store: store,
+      );
+      await registration.signingOut();
+      await pumpEventQueue();
+      expect((renewed, store.address), (kept == PushAddress.free ? 0 : 1, PushAddress.free), reason: kept.name);
+    }
+  });
+
+  test('an address left behind is given up although this device registers nowhere', () async {
+    var renewed = 0;
+    final store = InMemoryPushAddressStore()..address = PushAddress.giveUp;
+    final registration = PushRegistration(() async => [], renewAddress: () async => renewed++, store: store);
+    await registration.serversChanged();
+    expect((renewed, store.address), (1, PushAddress.free));
+    await registration.serversChanged();
+    expect(renewed, 1);
   });
 
   test('a store that cannot be read counts as an address to give up', () async {
@@ -193,8 +218,8 @@ void main() {
 /// A device storage that answers nothing.
 class _BrokenStore implements PushAddressStore {
   @override
-  Future<bool> read() async => throw StateError('no storage');
+  Future<PushAddress> read() async => throw StateError('no storage');
 
   @override
-  Future<void> write({required bool giveUp}) async => throw StateError('no storage');
+  Future<void> write(PushAddress address) async => throw StateError('no storage');
 }

@@ -69,12 +69,19 @@ void main() {
     expect(steps, <String>['deleted', 'fcm:next-device-token']);
   });
 
-  test('a transport that has not started says that the address still stands', () async {
-    var deleted = 0;
-    final connector = FirebasePushConnector(tokenDropper: () async => deleted++);
+  test('a transport that has not started gives up the address and asks for no other', () async {
+    var deleted = 0, read = 0;
+    final connector = FirebasePushConnector(
+      tokenDropper: () async => deleted++,
+      tokenSource: () async {
+        read++;
+        return 'device-token';
+      },
+    );
 
-    await expectLater(connector.renewAddress(), throwsStateError);
-    expect(deleted, 0);
+    await connector.renewAddress();
+
+    expect((deleted, read), (1, 0));
   });
 
   test('no token, no endpoint — and nothing thrown', () async {

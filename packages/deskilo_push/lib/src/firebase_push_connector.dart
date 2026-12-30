@@ -88,10 +88,15 @@ class FirebasePushConnector implements PushConnector {
 
   @override
   Future<void> renewAddress() async {
-    // not started: Firebase may still hold a token of the run before
-    if (_onNewEndpoint == null) throw StateError('the transport has not started');
+    final started = _onNewEndpoint != null;
+    if (!started && tokenDropper == null) {
+      // Firebase may still hold a token of the run before
+      final options = DeskiloFirebaseOptions.currentPlatformOrNull;
+      if (options == null) return; // not configured: there never was one
+      await Firebase.initializeApp(options: options);
+    }
     await (tokenDropper ?? FirebaseMessaging.instance.deleteToken)();
-    await register();
+    if (started) await register();
   }
 
   /// #2559 C2 — the system prompt is the person's deliberate choice: a
