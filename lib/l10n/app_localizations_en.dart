@@ -27303,7 +27303,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'bill': 'bill',
       'booking': 'booking',
       'conversation': 'conversation',
-      'count': 'stock count',
+      'count': 'count',
       'customer': 'customer',
       'engagement': 'engagement',
       'file': 'file',
@@ -27328,7 +27328,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'supplier': 'supplier',
       'till': 'till',
       'vatReturn': 'VAT return',
-      'whatsappGroup': 'WhatsApp group',
+      'whatsappGroup': 'group',
       'other': 'one',
     });
     return 'Open the $_temp0 you mean.';
