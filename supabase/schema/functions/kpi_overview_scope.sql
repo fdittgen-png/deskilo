@@ -26,9 +26,9 @@ begin
   end if;
   select w.currency_code, coalesce(nullif(w.timezone, ''), 'UTC') into v_currency, v_tz
     from public.workspaces w where w.id = p_workspace_id;
-  v_now_month := to_char(now() at time zone v_tz, 'YYYY-MM');
+  v_now_month := to_char(public.business_now(p_workspace_id) at time zone v_tz, 'YYYY-MM');
   return jsonb_build_object(
-    'currency', upper(coalesce(v_currency, '')), 'timezone', v_tz,
+    'at', public.business_now(p_workspace_id), 'currency', upper(coalesce(v_currency, '')), 'timezone', v_tz,
     'current', v_now_month between p_from and p_to);
 end
 $function$

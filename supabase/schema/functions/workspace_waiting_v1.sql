@@ -48,9 +48,9 @@ begin
       case v_source
         when 'members' then
           -- who waits is said by id, so that a request about the same person is not counted twice
-          select jsonb_build_object('count', count(*), 'since', min(m.created_datetime),
-                                    'waits', coalesce(jsonb_object_agg(m.id, m.created_datetime), '{}'::jsonb))
-            into v_said from public.members m
+          select jsonb_build_object('count', count(*), 'since', min(case when c.dated then m.joined_at else m.created_datetime end),
+                                    'waits', coalesce(jsonb_object_agg(m.id, case when c.dated then m.joined_at else m.created_datetime end), '{}'::jsonb))
+            into v_said from public.members m, (select (public.workspace_clock_v1(p_workspace_id) ->> 'stays_test')::boolean offset 0) c(dated)
            where m.workspace_id = p_workspace_id and m.status = 'pending';
         when 'reversals' then
           select jsonb_build_object('count', count(*), 'since', min(coalesce(a.occurred_at, a.first_reported_at)))
@@ -131,7 +131,7 @@ begin
                     from jsonb_array_elements(public.stock_count_tasks_v1(p_workspace_id, 'open')) t
                    group by 1) x;
         when 'stockTransfers' then
-          select jsonb_build_object('count', count(*), 'since', min(t.created_datetime))
+          select jsonb_build_object('count', count(*), 'since', min(coalesce(t.happened_at, t.created_datetime)))
             into v_said from public.stock_transfers t
            where t.workspace_id = p_workspace_id and t.status <> 'received';
         when 'goodsProofs' then
@@ -148,7 +148,7 @@ begin
             into v_said from public.session_bookings b
             join public.members me on me.id = b.member_id
            where b.workspace_id = p_workspace_id and me.workspace_id = p_workspace_id and me.user_id = auth.uid()
-             and me.status = 'active' and b.state = 'offered' and b.offered_until > now();
+             and me.status = 'active' and b.state = 'offered' and b.offered_until > (select (public.workspace_clock_v1(p_workspace_id) ->> 'now')::timestamptz);
       end case;
       v_figures := v_figures || jsonb_build_object(v_source, jsonb_strip_nulls(v_said));
     exception

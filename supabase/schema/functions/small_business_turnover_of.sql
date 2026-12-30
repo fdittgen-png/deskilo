@@ -9,7 +9,7 @@ AS $function$
   with ws as (
     select w.id, upper(w.currency_code) as currency, upper(btrim(coalesce(w.country_code, ''))) as country,
            -- the limits of a year are those in force at its end, and of the running year those of today
-           least(make_date(p_year, 12, 31), (now() at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date) as on_day
+           least(make_date(p_year, 12, 31), (public.business_now(p_workspace_id) at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date) as on_day
       from public.workspaces w where w.id = p_workspace_id
   ), sold as materialized (
     select s.*, row_number() over (order by s.sold_at, s.kind collate "C", s.number collate "C") as n from public.small_business_sold(p_workspace_id, p_year) s

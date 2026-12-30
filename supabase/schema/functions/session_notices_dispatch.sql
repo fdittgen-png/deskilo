@@ -77,7 +77,7 @@ begin
        and s.starts_at > public.business_job_now()
        and (v_one is null or s.workspace_id = v_one and s.starts_at <= v_remind_until)
        and l.lead > 0 and s.starts_at - make_interval(mins => l.lead) <= public.business_job_now()
-       and b.created_datetime < s.starts_at - make_interval(mins => l.lead)
+       and coalesce(b.happened_at, b.created_datetime) < s.starts_at - make_interval(mins => l.lead)
        and not exists (select 1 from public.session_notices n
                         where n.workspace_id = b.workspace_id and n.booking_id = b.id and n.kind = 'session_reminder'
                           and n.occasion = public.session_reminder_occasion(s))

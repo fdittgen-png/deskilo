@@ -37,7 +37,7 @@ begin
   select count(*)::int into v_unprepared
     from public.reservations r
    where r.workspace_id = p_workspace_id
-     and r.ends_at < now()
+     and r.ends_at < (select public.business_now(p_workspace_id))
      and r.status in ('reserved', 'checked_in', 'completed')
      and to_char(r.starts_at at time zone v_tz, 'YYYY-MM') = p_period
      and (p_member_id is null or r.member_id = any (public.member_records(p_member_id)))

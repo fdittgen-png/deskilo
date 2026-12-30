@@ -13,12 +13,10 @@ insert into sorted values
    guest_participations.requested_at interworkspace_changes.made_at interworkspace_orders.proposed_at invoice_dunning_holds.placed_at invoice_link_deliveries.delivered_at
    invoice_match_history.at invoice_match_payments.matched_at invoice_matches.matched_at invoice_reminders.sent_at invoices.issued_at
    ledger_credit_moves.moved_at ledger_entries.created_at member_credit_uses.created_at member_credits.purchased_at member_term_changes.released_at members.joined_at payment_adjustment_answers.said_at price_negotiations.created_at
-   quota_extensions.created_at remote_orders.acted_at reservations.created_at service_fulfilment_transitions.occurred_at session_notices.due_at session_sale_allocations.written_at session_teacher_placements.placed_at session_withdrawal_notices.received_at
+   analytics_history.since quota_extensions.created_at session_practitioner_accounts.linked_at remote_orders.acted_at reservations.created_at service_fulfilment_transitions.occurred_at session_notices.due_at session_sale_allocations.written_at session_teacher_placements.placed_at session_withdrawal_notices.received_at
    setting_values.valid_from stock_repacks.made_at usage_records.created_at vat_declarations.created_at'),
 -- set_tax_exemption_certificate always hands in the day of the business
 ('the business, always handed in', 'tax_exemption_certificates.valid_from'),
-('the business, branch 4',
-  'analytics_history.since'),
 ('evidence',
   'accessories.created_at account_badge_pins.pin_set_at account_conversations.updated_at account_group_members.joined_at
    account_group_messages.created_at account_groups.created_at account_groups.last_message_at account_messages.created_at
@@ -52,7 +50,7 @@ insert into sorted values
    record_joinings.joined_at reminder_attempts.at reminder_attempts.created_at reminder_intents.created_at reminder_intents.prepared_at
    reservation_origins.created_at reservation_requests.claimed_at reservation_target_history.recorded_at retention_holds.placed_at
    retired_invite_codes.retired_at rights_requests.created_at rights_requests.received_at sample_data_batches.created_at seat_accessories.created_at
-   seats.created_at services.created_at session_notice_attempts.at session_practitioner_accounts.linked_at setup_step_drafts.updated_at
+   seats.created_at services.created_at session_notice_attempts.at setup_step_drafts.updated_at
    setup_step_timings.recorded_at sites.created_at space_inquiries.created_at space_inquiries.last_message_at space_inquiry_messages.created_at
    supplier_bank_revisions.changed_at take_on_batches.brought_at till_terminal_leases.requested_at till_terminals.claimed_at trace_reports.reported_at
    trace_timings.reported_at vat_rates.created_at workspace_application_messages.created_at workspace_clock_changes.changed_at workspace_clocks.moved_at
@@ -70,7 +68,7 @@ create function pg_temp.unsorted() returns text language sql as $f$ select coale
 select is(pg_temp.unsorted(), '', 'each column that fills in the time is sorted: name it here as evidence, or fill it with public.business_now(<business>) when it is a date of the business');
 select is((select coalesce(string_agg(col, ' ' order by col collate "C"), '') from known where col not in (select f.col from found f)), '', 'and a column that no longer does it has left the list');
 select is((select count(*)::int from known), (select count(distinct col)::int from known), 'no column is sorted twice');
-select cmp_ok((select count(*)::int from known where kind = 'the business, branch 4'), '<=', 1, 'the columns that wait for the date of the business only become fewer');
+select is((select count(*)::int from known where kind like 'the business, branch%'), 0, 'no column waits for the date of the business any more');
 select is((select string_agg(col, ' ' order by col collate "C") from known where kind = 'the business, by its trigger'),
   (select string_agg(c.relname || '.' || a, ' ' order by (c.relname || '.' || a) collate "C") from pg_trigger t join pg_class c on c.oid = t.tgrelid,
      regexp_split_to_table(rtrim(encode(t.tgargs, 'escape'), '\000'), '\\000') a where t.tgfoid = 'public.business_time_stamp'::regproc),

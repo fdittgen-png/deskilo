@@ -25,7 +25,7 @@ begin
     v_today := public.workspace_today(v_c.workspace_id);
     if v_c.kind = 'share' then
       v_on := greatest(v_c.due_on, public.member_first_open_period(v_c.member_id, v_today));
-      update public.member_term_changes set state = 'scheduled', due_on = v_on, released_at = now()
+      update public.member_term_changes set state = 'scheduled', due_on = v_on, released_at = public.business_now(v_c.workspace_id)
        where id = v_change and state = 'pending';
       update public.events set payload = payload || jsonb_build_object('effective_on', v_on) where id = new.id;
     else
@@ -33,7 +33,7 @@ begin
       select greatest(c.due_on, v_on + 1) into v_end from public.member_term_changes c
        where c.group_id = v_c.group_id and c.id <> v_change and c.state = 'pending';
       update public.member_term_changes
-         set state = 'scheduled', released_at = now(),
+         set state = 'scheduled', released_at = public.business_now(v_c.workspace_id),
              due_on = case when id = v_change then v_on else v_end end
        where state = 'pending' and (id = v_change or (v_c.group_id is not null and group_id = v_c.group_id));
       update public.events set payload = payload
