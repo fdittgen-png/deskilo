@@ -146,6 +146,7 @@ stays | directory_people | one person across businesses, made again there
 stays | mcp_action_confirmations, mcp_connection_scopes, mcp_idempotency, mcp_usage | a queue, a limit or a mark of this server
 stays | workspace_mcp_policies, workspace_mcp_policy_revisions, badge_auth_attempts | a queue, a limit or a mark of this server
 stays | business_inbox, business_outbox, realtime_deletions, public_availability_reads | a queue, a limit or a mark of this server
+stays | counter_journal_tries | a queue, a limit or a mark of this server
 stays | public_workspace_cards, provider_settlement_polls, payment_reconciliation_state | a queue, a limit or a mark of this server
 stays | einvoice_receive_states, workspace_licences, readiness_acknowledgements | a queue, a limit or a mark of this server
 stays | push_endpoints | the address of a device that signed in here

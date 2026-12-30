@@ -95,6 +95,7 @@ counter_fiscal_exports authenticated select
 counter_grand_totals authenticated select
 counter_journal_entries authenticated select
 counter_journal_keys authenticated select
+counter_journal_tries authenticated select
 counter_offline_sales authenticated select
 counter_payment_reversals authenticated select
 counter_receipt_copies authenticated select
