@@ -16,7 +16,7 @@ const _folder = 'supabase/schema/functions';
 
 /// The most the lists may hold: reads that stay real, and readers of the evidence. A line may go, never come in. Lower a
 /// number whenever a list has become shorter; higher needs a reason beside it.
-const _most = (real: 684, stamps: 145);
+const _most = (real: 683, stamps: 145);
 
 /// What to do about an unsorted read, in one sentence.
 const _whatToWrite = 'write public.business_now(<business>) instead of now(), or say on that line why the real time is '

@@ -149,7 +149,7 @@ instance_probe_mcp_endpoint | 2
 instance_set_mcp_runtime | 1
 invitation_state | 1
 invoice_originals_sweep_claim_v1 | 4
-invoice_part_dated_on_approval | 2
+invoice_part_dated_on_approval | 1
 is_eu_country | 2
 join_workspace | 3
 leave_account_group | 1

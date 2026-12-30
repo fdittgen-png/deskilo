@@ -34,6 +34,8 @@ begin
 end
 $fn$;
 revoke execute on function pg_temp.patch(text, text, text) from public, anon;
+-- A payment that waited for an approval got the real day of it.
+select pg_temp.patch('invoice_part_dated_on_approval', 'p.payment_ledger_id), now())', 'p.payment_ledger_id), public.business_now(p.workspace_id))');
 select pg_temp.patch('interworkspace_side', 'order by c.made_at, c.side)', 'order by public.interworkspace_change_moment(c, p_order), c.side)');
 select pg_temp.patch('interworkspace_sync', 'order by c.made_at, c.side limit 1', 'order by public.interworkspace_change_moment(c, p_order), c.side limit 1');
 

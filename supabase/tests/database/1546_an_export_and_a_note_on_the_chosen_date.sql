@@ -38,5 +38,17 @@ insert into public.members (id, workspace_id, status) values (pg_temp.u(231), pg
 insert into public.client_records (id, workspace_id, member_id, purpose, category, retention_policy_id, retention_policy_version, author_member_id)
 values (pg_temp.u(411), pg_temp.u(101), pg_temp.u(231), 'Synthetic', 'operational', pg_temp.u(301), 1, pg_temp.u(211));
 select is((select j.due_on || ' ' || j.verdict from public.client_record_disposal_judge(pg_temp.u(101), public.workspace_today(pg_temp.u(101)), pg_temp.u(411)) j), '2031-03-10 not_due', 'a file without a note counts from the day it was begun');
+
+-- ── a payment that waited for its approval ──
+-- its rows are put in alone: what is asked here is only which day the approval gives it
+alter table public.events enable always trigger invoice_part_dated_on_approval;
+set local session_replication_role = replica;
+insert into public.events (id, workspace_id, type, action, status, payload, actor_member_id, subject_member_id, company_id) select pg_temp.u(600 + w), pg_temp.u(100 + w), 'invoice_payment', 'submitted', 'pending', '{}', pg_temp.u(210 + w), pg_temp.u(220 + w), pg_temp.u(100 + w) from generate_series(1, 2) w;
+insert into public.invoice_match_payments (id, workspace_id, invoice_id, payment_ledger_id, amount_cents, resolution, event_id, matched_at, company_id)
+select pg_temp.u(610 + w), pg_temp.u(100 + w), pg_temp.u(620 + w), pg_temp.u(630 + w), 1000, 'exact', pg_temp.u(600 + w), '2025-01-01', pg_temp.u(100 + w) from generate_series(1, 2) w;
+update public.events set status = 'confirmed' where id in (pg_temp.u(601), pg_temp.u(602));
+set local session_replication_role = origin;
+select is((select string_agg(to_char(matched_at at time zone 'Europe/Paris', 'YYYY-MM-DD'), ' ' order by id) from public.invoice_match_payments where id in (pg_temp.u(611), pg_temp.u(612))),
+  '2031-02-10 ' || to_char(now() at time zone 'Europe/Paris', 'YYYY-MM-DD'), 'a payment that waited counts from the day of the business on which it was approved, for the other from the real one');
 select * from finish();
 rollback;
