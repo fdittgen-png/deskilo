@@ -206,6 +206,17 @@ void main() {
     expect(find.text(l10n.partyLinkHoursNoEngagement('Inès Yoga')), findsNothing);
   });
 
+  testWidgets('a test business with a chosen date shares nothing with a real one, and both are told why', (tester) async {
+    final links = await _links(shared: true)
+      ..datedBesideReal = (host, target) => host == 'ws-1' && target == 'ws-ines';
+    await _pump(tester, links, _card);
+    expect(find.text(l10n.partyLinkHoursChosenDate('Inès Yoga')), findsOneWidget);
+    expect(_key('party-link-hours-way'), findsNothing, reason: 'there is nothing to add');
+    await _pump(tester, links, const HeldClassesCard(workspaceId: 'ws-ines', hostWorkspaceId: 'ws-1'));
+    expect(find.text(l10n.heldClassesChosenDate('Inès Morel')), findsOneWidget);
+    expect(find.text(l10n.heldClassesNoEngagement('Inès Morel')), findsNothing);
+  });
+
   testWidgets('the business is told that the customer has no engagement through it', (tester) async {
     await _pump(tester, await _links(shared: true, engaged: false), const HeldClassesCard(workspaceId: 'ws-ines', hostWorkspaceId: 'ws-1'));
     expect(_key('held-classes-none'), findsOneWidget);

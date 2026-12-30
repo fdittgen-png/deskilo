@@ -21,7 +21,7 @@ begin
     raise exception 'a release names its reason' using errcode = '22023';
   end if;
   update public.retention_holds
-     set released_at = now(), released_by = auth.uid(), release_reason = btrim(p_reason)
+     set released_at = public.business_now(v_hold.workspace_id), released_by = auth.uid(), release_reason = btrim(p_reason)
    where id = p_hold_id
   returning * into v_hold;
   return public.retention_holds_json(v_hold);

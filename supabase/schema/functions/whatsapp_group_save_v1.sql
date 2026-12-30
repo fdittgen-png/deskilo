@@ -78,7 +78,7 @@ begin
   if v_problem is not null then
     raise exception 'the WhatsApp group is not valid: %', v_problem using errcode = 'DKX02', detail = v_problem;
   end if;
-  select coalesce(jsonb_object_agg(e.key, jsonb_build_object('at', now(), 'by', auth.uid())), '{}'::jsonb) into v_notes
+  select coalesce(jsonb_object_agg(e.key, jsonb_build_object('at', public.business_now(p_workspace_id), 'by', auth.uid())), '{}'::jsonb) into v_notes
     from jsonb_each(v_will) e where v_row.id is not null and e.value is distinct from v_held -> e.key;
   if v_row.id is null then
     insert into public.workspace_whatsapp_groups (workspace_id, name, purpose, link, in_use, sort_order)

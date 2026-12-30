@@ -109,7 +109,8 @@ class SupabasePartyLinkRepository implements PartyLinkRepository {
     linkId: r.string('link_id'),
     teacher: r.stringOr('teacher'),
     sharedFrom: _dayOrNull(r, 'shared_from'),
-    engagementMissing: r.stringOrNull('missing') != null,
+    engagementMissing: !const {null, 'chosen_date'}.contains(r.stringOrNull('missing')),
+    chosenDate: r.stringOrNull('missing') == 'chosen_date',
     classes: r.objects(
       'classes',
       (c) => (

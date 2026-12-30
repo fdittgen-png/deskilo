@@ -32,12 +32,16 @@ enum HoursMissing {
   engagement,
 
   /// The supplier in the teacher's engagement is not linked with that business.
-  supplierLink;
+  supplierLink,
+
+  /// The open business had a chosen date and the other is a real one, which receives nothing from it.
+  chosenDate;
 
   /// The word of the server; null when nothing is missing, or when it says something this app does not know.
   static HoursMissing? fromWire(String? word) => switch (word) {
     'engagement' => engagement,
     'supplier_link' => supplierLink,
+    'chosen_date' => chosenDate,
     _ => null,
   };
 }
@@ -198,6 +202,7 @@ class TeacherHours {
     required this.classes,
     this.sharedFrom,
     this.engagementMissing = false,
+    this.chosenDate = false,
   });
 
   final String linkId;
@@ -209,6 +214,9 @@ class TeacherHours {
 
   /// Whether the host has no engagement of this teacher that runs through the business that reads.
   final bool engagementMissing;
+
+  /// Whether the host is a test business that had a chosen date: a real business receives nothing from it.
+  final bool chosenDate;
 
   int get minutes => classes.fold(0, (sum, c) => sum + c.minutes);
 }
