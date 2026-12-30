@@ -73,12 +73,12 @@ const attentionWrites = <String, Set<String>>{
   'bankLines': {
     'allocate_bank_line_v1', 'attach_bank_line_payment_v1', 'bank_statement_lines', 'bank_statements',
     'decide_workspace_application', 'decline_event_v1', 'import_bank_statement_v1', 'import_bank_statement_v2',
-    'link_bank_line_payout_v1', 'match_bank_line_v1', 'move_payment_credit_v1', 'pair_bank_lines_v1',
+    'link_bank_line_payout_v1', 'match_bank_line_till_cards_v1', 'match_bank_line_v1', 'move_payment_credit_v1', 'pair_bank_lines_v1',
     'pay_bill_from_bank_line_v1', 'reconcile_bank_line_out_v1', 'reconcile_bank_line_refund_part_v1',
     'reconcile_bank_line_refund_v1', 'reopen_bank_line_v1', 'respond_to_event', 'return_bank_line_out_v1',
     'reverse_bank_line_bill_payment_v1', 'review_bank_line_v1', 'save_bank_account_v1', 'set_aside_bank_line_v1',
     'stuck_decisions_settle_v1', 'take_bank_line_payment_v1', 'take_invoice_payment_v1',
-    'unallocate_bank_line_v1', 'unmatch_bank_line_in_v1', 'unreconcile_bank_line_out_v1',
+    'unallocate_bank_line_v1', 'unmatch_bank_line_in_v1', 'unmatch_bank_line_till_cards_v1', 'unreconcile_bank_line_out_v1',
     'unreconcile_bank_line_refund_v1',
   },
   // a return saved or filed
