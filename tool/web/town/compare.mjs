@@ -55,6 +55,31 @@ export function comparedOn(book, id, date) {
   return last ? 'equal' + (without ? ' -' + without : '') : '-';
 }
 
+/** Which of the figures [names] of the customers in [due] the page of the invoices does not say for the month of [date], in words. */
+export async function customersWrong(app, t, due, date, names = ['invoiced', 'received', 'owed by customers']) {
+  if (!due.invoiced && !due.received && !due.owed) return []; // the page without any invoice has no figures
+  const month = new Date(date + 'T00:00:00Z').toLocaleString('en-US', { month: 'long', timeZone: 'UTC' });
+  await open(app, [t('uxNavSales')], t('featureInvoicing'));
+  await app.idle();
+  const words = await app.words();
+  const there = {
+    invoiced: [due.invoiced, (w) => w.startsWith(t('invoicingInvoicedIn', { month })) && w.includes(euros(due.invoiced))],
+    received: [due.received, (w) => w.startsWith(t('invoicingReceivedIn', { month })) && w.includes(euros(due.received))],
+    'owed by customers': [due.owed, (w) => w === euros(due.owed)],
+  };
+  return names.filter((name) => !words.some(there[name][1])).map((name) => name + ' is not ' + euros(there[name][0]));
+}
+
+/** What the page of the bills says otherwise of what suppliers are owed than [due], in words: nothing, or one line. */
+export async function suppliersWrong(app, t, due) {
+  if (!await app.has(t('navPurchasesGroup'))) return [];
+  await open(app, [t('navPurchasesGroup')], t('cashHubToPay'));
+  await app.idle();
+  const words = await app.words();
+  const owed = centsBelow(words, t('purchasesOwedSuppliers'), t('billStatePaidOn', { date: '' }).trim());
+  return owed === due.toPay ? [] : ['owed to suppliers is not ' + euros(due.toPay) + ' but ' + euros(owed) + ' in: ' + words.filter((w) => w.includes('€') || w.endsWith(t('purchasesOwedSuppliers'))).join('; ')];
+}
+
 /** Reads the figures of [date] on the pages of the business of [plan] and compares them; a difference stops the run. */
 export async function compareDay(context, { plan, date }) {
   const { book, t, file } = context;
@@ -67,26 +92,8 @@ export async function compareDay(context, { plan, date }) {
   await book.once(id, {
     look: async () => null,
     act: () => owner.step('compares the figures of ' + date, async (app) => {
-      const month = new Date(date + 'T00:00:00Z').toLocaleString('en-US', { month: 'long', timeZone: 'UTC' });
-      const wrong = [];
-      const expect = (what, cents, there) => { if (!there) wrong.push(what + ' is not ' + euros(cents)); };
-      let words;
       await app.press('Escape');
-      if (due.invoiced || due.received || due.owed) { // the page without any invoice has no figures
-        await open(app, [t('uxNavSales')], t('featureInvoicing'));
-        await app.idle();
-        words = await app.words();
-        expect('invoiced', due.invoiced, words.some((w) => w.startsWith(t('invoicingInvoicedIn', { month })) && w.includes(euros(due.invoiced))));
-        expect('received', due.received, words.some((w) => w.startsWith(t('invoicingReceivedIn', { month })) && w.includes(euros(due.received))));
-        expect('owed by customers', due.owed, words.some((w) => w === euros(due.owed)));
-      }
-      if (await app.has(t('navPurchasesGroup'))) {
-        await open(app, [t('navPurchasesGroup')], t('cashHubToPay'));
-        await app.idle();
-        words = await app.words();
-        const owed = centsBelow(words, t('purchasesOwedSuppliers'), t('billStatePaidOn', { date: '' }).trim());
-        if (owed !== due.toPay) wrong.push('owed to suppliers is not ' + euros(due.toPay) + ' but ' + euros(owed) + ' in: ' + words.filter((w) => w.includes('€') || w.endsWith(t('purchasesOwedSuppliers'))).join('; '));
-      }
+      const wrong = [...await customersWrong(app, t, due, date), ...await suppliersWrong(app, t, due)];
       await app.press('Escape'); // what is still to pay lies over the page, and would cover what comes next
       if (wrong.length) throw new Difference(wrong.join('; '));
       return { compared: due };

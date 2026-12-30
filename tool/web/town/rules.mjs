@@ -2,14 +2,16 @@
 //
 // The rules by which a business of the town asks for its money, from "rules" of its outfit in the plan:
 //
-//   {"termDays": 7, "reminders": {"first": 7, "between": 5}, "passes": [{"name": "10 half-days", "halfDays": "10", "price": "120"}]}
+//   {"termDays": 7, "reminders": {"first": 7, "between": 5}, "passes": [{"name": "10 half-days", "halfDays": "10", "price": "120"}],
+//    "services": [{"name": "Oven", "price": "2.00"}]}
 //
+// A service is what the owner puts on the month of a member beside the things of the stock.
 // The series of its credit notes is saved in any case: until then a credit note takes a number of the invoices.
 import { open, openSetting } from '../walk/ways.mjs';
 import { setBands } from './fees.mjs';
 
 /** Gives the business [id] its rules through [person], who owns it and stands in it. */
-export async function setRules({ book, t }, person, id, { termDays, reminders, passes = [], feeBands, membersBook }) {
+export async function setRules({ book, t }, person, id, { termDays, reminders, passes = [], services = [], feeBands, membersBook }) {
   const once = (what, words, act) => book.once(id + '/' + what, { look: async () => null, act: () => person.step(words, act) });
   await once('series', 'gives the credit notes a series of their own', async (app) => {
     await openSetting(app, t, t('numberSequencesTitle'));
@@ -46,6 +48,17 @@ export async function setRules({ book, t }, person, id, { termDays, reminders, p
     });
   }
   if (feeBands) await setBands({ book, t }, person, id, feeBands);
+  for (const { name, price } of services) {
+    await once('service/' + name, 'offers the service "' + name + '"', async (app) => {
+      await open(app, [t('uxNavSales'), t('navLevelSetup')], t('servicesTitle'));
+      if (await app.has(name)) return; // a stopped run made it
+      await app.tap(t('servicesNew'));
+      await app.fill(t('servicesName'), name);
+      await app.fill(t('servicesPrice'), price);
+      await app.tap(t('commonSave'));
+      await app.see(name);
+    });
+  }
   for (const { name, halfDays, price } of passes) {
     await once('pass/' + name, 'offers the pass "' + name + '"', async (app) => {
       await openSetting(app, t, t('billingTitle'));

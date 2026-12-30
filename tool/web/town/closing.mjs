@@ -1,0 +1,171 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The end of a month: its figures, read by the person who closes it on the page where they stand; then the month-close
+// wizard to its end, and the lock. The scenario closes on the last day of the month itself. The app lets nobody close a
+// period that has not begun its last day, so the lock is the last thing of that day: nothing of the month can come after it.
+import { MORE, open, typedDate } from '../walk/ways.mjs';
+import { statementsIn, throughStatements } from './before.mjs';
+import { customersWrong, figuresOf, suppliersWrong } from './compare.mjs';
+import { table } from './reader.mjs';
+import { ownerOf } from './standing.mjs';
+import { Difference, Doubt } from './stops.mjs';
+import { euros } from './trade.mjs';
+
+/** The first and the last day of the month of [date], "2031-02-14": ["2031-02-01", "2031-02-28"]. */
+export function monthOf(date) {
+  const [year, month] = date.split('-').map(Number);
+  return [date.slice(0, 8) + '01', new Date(Date.UTC(year, month, 0)).toISOString().slice(0, 10)];
+}
+
+/** What customers of the business [id] owe at the end of [date] although it was due before, in cents, from the lines that [book] has done. */
+export function overdueOf(file, book, id, date) {
+  const rows = table(file, 'Calendar').filter((row) => row.Space === id && row.Date <= date && book.of(row.ID)?.state === 'done');
+  const has = (doc, action) => rows.some((row) => row.Action === action && /^F\d+/.exec(row.Detail)?.[0] === doc.ID);
+  return table(file, 'Documents').filter((doc) => doc.Seller === id && doc.CCY === 'EUR' && doc.Due < date && has(doc, 'Document') && !has(doc, 'Bank match'))
+    .reduce((sum, doc) => sum + Math.round(Number(doc.EUR) * 100), 0);
+}
+
+/** The amount that [words] of a page give beside or right below the heading [label], in cents, or undefined. */
+export function centsBeside(words, label) {
+  for (const [i, line] of words.entries()) {
+    if (!line.replace(/^\w+: /, '').startsWith(label)) continue;
+    const amount = /€([\d,]+\.\d\d)/.exec(line)?.[1] ?? /^€([\d,]+\.\d\d)$/.exec(words[i + 1] ?? '')?.[1];
+    if (amount) return Math.round(Number(amount.replaceAll(',', '')) * 100);
+  }
+  return undefined;
+}
+
+/** An act that only reads: [read] gets the page and the figures due, and answers {wrong, ...what the book keeps}. */
+const reads = (words, read) => {
+  const act = async (context, { line, plan }) => {
+    const owner = await ownerOf(context, plan);
+    await context.book.once(line.id, {
+      look: async () => null, // it only reads
+      act: () => owner.step(words, async (app) => {
+        await app.press('Escape');
+        const { wrong, ...compared } = await read(app, context, { line, plan, due: figuresOf(context.file, context.book, plan.id, line.date) });
+        await app.press('Escape');
+        if (wrong.length) throw new Difference(wrong.join('; '));
+        return { compared };
+      }),
+    });
+  };
+  act.last = true;
+  return act;
+};
+
+/** The wizard for the end of the month, walked to its end by whoever closes: nothing may be left to bill, and nothing is changed. */
+async function closeMonth(context, { line, plan }) {
+  const { book, t } = context, owner = await ownerOf(context, plan);
+  await book.once(line.id, {
+    look: async () => null, // walked twice, it changes nothing twice
+    act: () => owner.step('walks the wizard for the end of the month', async (app) => {
+      await app.press('Escape');
+      await open(app, [t('uxNavSales')], t('featureInvoicing'));
+      await app.idle();
+      await app.tap(MORE, { exact: true });
+      await app.tap(t('invoiceWizardAction'));
+      await app.idle();
+      await app.tap(t('wizardRunEnd'));
+      await app.idle();
+      const first = await app.words();
+      let steps = 1;
+      for (; await app.has(t('wizardNext')); steps++) {
+        if (steps > 12) throw new Error('the wizard does not come to its end');
+        await app.tap(t('wizardNext'));
+        await app.idle();
+      }
+      const last = await app.words();
+      await app.tap(t('wizardFinish'));
+      await app.idle();
+      return { steps, first: first.slice(-14), last: last.slice(-14) };
+    }),
+  });
+}
+closeMonth.last = true;
+
+/** The page of the accounting with the sheet of the closed periods open on it. */
+async function openPeriods(app, t) {
+  await app.press('Escape');
+  await open(app, [t('uxNavFinance')], t('hubAccountingTitle'));
+  await app.idle();
+  await app.tap(t('accountingStatusClosedUpTo'));
+  await app.see(t('bookPeriodsTitle'));
+  await app.idle();
+}
+
+/** Types [date] into the calendar that the button [label] opens. */
+async function pickDay(app, label, date) {
+  await app.tap(label);
+  await app.tap('Switch to input');
+  await app.fill('Enter Date', typedDate(date));
+  await app.tap('OK');
+  await app.idle();
+}
+
+/** Closes the month in the books: from now on nothing can be dated inside it, and only an owner opens it again, with a reason. */
+async function lockMonth(context, { line, plan }) {
+  const { book, t } = context, owner = await ownerOf(context, plan);
+  const [from, to] = monthOf(line.date);
+  const isClosed = async (app) => (await app.words()).some((words) => words.includes(t('bookPeriodsClosedOwner')));
+  await book.once(line.id, {
+    first: true,
+    look: (known) => owner.step('looks whether the month is closed in the books', async (app) => {
+      await openPeriods(app, t);
+      const there = await isClosed(app);
+      await app.press('Escape');
+      if (!known && there) throw new Doubt(line.id + ': a period is closed that the book does not know; look by hand');
+      return there ? { from, to } : null;
+    }),
+    act: () => owner.step('closes ' + from + ' to ' + to + ' in the books', async (app) => {
+      await openPeriods(app, t);
+      await app.tap(t('bookPeriodsClose'));
+      await pickDay(app, t('bookPeriodsFrom'), from);
+      await pickDay(app, t('bookPeriodsTo'), to);
+      await app.tap(t('bookPeriodsClose'), { nth: -1 }); // the button of the question says the same as the one that opened it
+      await app.see(t('bookPeriodsClosedOwner'));
+      await app.press('Escape');
+      return { from, to };
+    }),
+  });
+}
+lockMonth.last = true;
+
+/** What is done for each kind of line at the end of a month. */
+export const CLOSING = {
+  'Cut-off': reads('reads what was invoiced in the month', async (app, { t }, { line, due }) => (
+    { wrong: await customersWrong(app, t, due, line.date, ['invoiced']), invoiced: due.invoiced, open: due.open })),
+  Receivables: reads('reads what customers owe', async (app, { t }, { line, due }) => (
+    { wrong: await customersWrong(app, t, due, line.date, ['owed by customers']), owed: due.owed })),
+  Payables: reads('reads what suppliers are owed', async (app, { t }, { due }) => ({ wrong: await suppliersWrong(app, t, due), toPay: due.toPay })),
+  Ageing: reads('reads what is overdue', async (app, { t, file, book }, { line, plan }) => {
+    const overdue = overdueOf(file, book, plan.id, line.date);
+    await open(app, [t('uxNavSales')], t('featureInvoicing'));
+    await app.idle();
+    const said = centsBeside(await app.words(), t('invoicingOwedOverdue'));
+    return { wrong: said === overdue ? [] : ['overdue is not ' + euros(overdue) + ' but ' + said], overdue };
+  }),
+  Reconcile: reads('reads that no line of the bank waits', async (app, { t }) => {
+    await open(app, [t('uxNavFinance')], t('hubAccountingTitle'));
+    await app.idle();
+    const words = await app.words(), label = t('accountingStatusBankToMatch');
+    const at = words.findIndex((line) => line.replace(/^\w+: /, '').startsWith(label));
+    const waits = /\d+/.exec((words[at] ?? '').replace(label, ''))?.[0] ?? (at < 0 ? undefined : words[at + 1]);
+    return { wrong: waits === '0' ? [] : ['the bank has ' + waits + ' lines to match'], waits: 0 };
+  }),
+  'Review close': reads('looks through the statements of the bank', async (app, { t, file, book }, { line, plan }) => {
+    let last = [];
+    await throughStatements(app, t, (words) => { last = words; return true; });
+    const open_ = last.filter((words) => /^button: .* \d{4} .*, [1-9]\d* to do$/s.test(words));
+    const matched = table(file, 'Calendar').filter((row) => row.Space === plan.id && row.Action === 'Bank match' && row.Date.slice(0, 7) === line.date.slice(0, 7) && book.of(row.ID)?.state === 'done').length;
+    return { wrong: open_, statements: statementsIn(last).length, matched };
+  }),
+  Close: closeMonth,
+  Lock: lockMonth,
+};
+
+/** What a line of the end of a month builds on among the lines [all] of its day: the close on its figures, the lock on the close and every bill. */
+export const closingNeeds = {
+  Close: (all) => all.filter((l) => Object.hasOwn(CLOSING, l.kind) && !['Close', 'Lock'].includes(l.kind)).map((l) => l.id),
+  Lock: (all) => all.filter((l) => ['Close', 'Document', 'Supplier bill', 'Settlement', 'Bank match'].includes(l.kind)).map((l) => l.id),
+};

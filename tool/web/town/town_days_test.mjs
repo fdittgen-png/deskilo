@@ -11,7 +11,7 @@ import { momentOf } from './moments.mjs';
 import { isClosed, newYear } from './openings.mjs';
 import { isIn, partOf } from './places.mjs';
 import { includedIn } from './plans.mjs';
-import { letMembersBook } from './rules.mjs';
+import { letMembersBook, setRules } from './rules.mjs';
 import { chargeService, takenOn } from './tabs.mjs';
 import { rateOn } from './till.mjs';
 
@@ -75,6 +75,18 @@ test('members are let book on the step that the guide of the setup has under "La
   const app = { words: async () => ['button: Later (13)'], has: async () => false, idle: async () => {}, tap: async (what) => seen.push(what), see: async (what) => seen.push('sees ' + what) };
   await letMembersBook(app, (key) => key);
   assert.deepEqual(seen.slice(-4), ['Later (13)', 'setupStepTitleMemberRights', 'readinessGrantMembers', 'sees readinessGrantMembersDone']);
+});
+
+test('a service that the plan names is offered once, and one that is there already is left alone', async () => {
+  const run = async (there) => {
+    const seen = [];
+    const app = { has: async (what) => what === there, press: async () => {}, idle: async () => {}, tap: async (what) => seen.push(what), fill: async (field, words) => seen.push(field + ' ' + words), see: async () => {}, words: async () => [] };
+    const book = { once: async (id, { act }) => (id.includes('/service/') ? act() : undefined) };
+    await setRules({ book, t: (key) => key }, { step: (_, act) => act(app) }, 'setup/BA', { services: [{ name: 'Oven', price: '2.00' }] });
+    return seen;
+  };
+  assert.deepEqual((await run()).slice(-4), ['servicesNew', 'servicesName Oven', 'servicesPrice 2.00', 'commonSave']);
+  assert.ok(!(await run('Oven')).includes('servicesNew'));
 });
 
 test('the desks of a room are drawn in rows, each in a part of its own', () => {

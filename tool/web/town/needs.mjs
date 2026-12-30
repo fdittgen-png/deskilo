@@ -4,6 +4,7 @@
 // at a desk that is not reserved, and a payment settles no invoice that was never issued.
 import { deskIn } from './bookings.mjs';
 import { classIn } from './classes.mjs';
+import { closingNeeds } from './closing.mjs';
 import { billsMonth } from './months.mjs';
 import { table } from './reader.mjs';
 import { closesTill, ticketOf } from './till.mjs';
@@ -20,6 +21,8 @@ const numberIn = (detail) => /^F\d+/.exec(detail ?? '')?.[0];
 
 /** What each kind builds on, as IDs; [all] are the lines of the day and [rows] those of the business. */
 const NEEDS = {
+  Close: (_, { all }) => closingNeeds.Close(all),
+  Lock: (_, { all }) => closingNeeds.Lock(all),
   'Check-in': (_, { line, all }) => all.filter((l) => l.kind === 'Reservation' && l.link === line.link && deskIn(l.detail)?.desk === deskIn(line.detail)?.desk).map((l) => l.id),
   Attendance: (_, { line, plan }, rows) => {
     const one = classIn(plan, line);

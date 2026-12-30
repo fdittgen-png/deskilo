@@ -48,7 +48,7 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
   number of classes a month ("aMonth"), the page "What I hold" of the member has to say how many came out of it. A class without a price takes
   nothing from a membership. A sale that a stopped run began is looked for by its invoice, and nobody is sold what they hold and have not paid.
 - **rules.mjs** lets the members book ("membersBook") and says how a business asks for its money: the days to pay, the series of its credit notes, when reminders
-  are due, and the passes it sells.
+  are due, the passes it sells, and the services ("services") that the owner puts on the month of a member, as the parking.
 - **openings.mjs** closes the business on the public holidays of its year ("holidays" in the rules) and says what may happen
   outside the opening hours ("evenings": "Free"). The app leaves out the holidays of a month with a bill: a business that
   was set up without them gets 1 January by hand, on that day at noon.
@@ -82,6 +82,9 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
   customers owe and what it owes its suppliers, and compares it with the lines that are done; a line without a way is
   named beside the figures. `town.mjs against SCENARIO --only CO --from DAY --to DAY` prints the figures of the file beside
   those of the lines done and needs no server; `live ... --again` reads the pages of the day on which a business stands anew. No page says how much is on a bank account, so that figure is not compared.
+- **closing.mjs** ends a month: whoever closes it reads what was invoiced, what is owed both ways, what is overdue and what the
+  bank still has to match, each on its page, walks the month-close wizard to its end, and closes the month in the books. The
+  lock is the last line of its day and waits for every bill of it. It needs "Accounting periods" among the functions of the plan.
 - **stock.mjs** compares what is left of an item once the sales and the tabs of the day are done.
 - **hours.mjs** makes the projects with their teams and records the hours of each person on them. A project needs a
   customer, so work for the business itself is kept on one whose customer is the business. Its hours have no way yet: neither the

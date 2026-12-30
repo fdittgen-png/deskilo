@@ -12,6 +12,7 @@ import { billsPass, manageMember, sellPass } from './passes.mjs';
 import { checkStock, takenBySales } from './stock.mjs';
 import { booksDesk, booksRoom, comeIn, reserveDesk, reserveRoom } from './bookings.mjs';
 import { bookPlace, comeToClass, isOfClass, readRoster, sellProduct, sellsProduct } from './classes.mjs';
+import { CLOSING } from './closing.mjs';
 import { comparePlan, readsPlan } from './plans.mjs';
 import { putOnTab, putsOnTab, takenByTab } from './tabs.mjs';
 import { closeDay, closesTill, sell, sellsAtTill } from './till.mjs';
@@ -60,6 +61,7 @@ export const ACTS = {
   'Supplier bill': [{ can: buys, act: bill }],
   Settlement: [{ can: onStatement, act: settle }],
   'Bank match': [{ can: matches, act: match }, { can: paysSupplier, act: matchSupplier }],
+  ...CLOSING,
 
   /** The balance at the beginning came with the setup, as the first statement of the bank: the page has to show its amount. */
   Opening: async (context, { line, plan }) => {
