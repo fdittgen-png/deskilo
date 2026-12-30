@@ -201,14 +201,17 @@ export async function comeToClass(context, the) {
 }
 
 /** The teacher checks the member of [the] in to the class [one] on the roster, for whom the own page offers no way. */
-export async function letInByTeacher(context, { line, plan }, one) {
+export async function letInByTeacher(context, { line, plan }, one, turnTo) {
   const { t } = context, who = personCalled(context.file, plan.id, line.party).name;
   const owner = await ownerOf(context, plan);
   return owner.step('checks ' + who + ' in to "' + one.name + '"', async (app) => {
-    await open(app, [t('featureSessionsTitle')], t('sessionRosterTitle'));
-    await soon(app, (words) => placesOf(words, one));
-    await app.tap(one.name, { nth: 0 });
-    await app.idle();
+    if (turnTo) await turnTo(app);
+    else {
+      await open(app, [t('featureSessionsTitle')], t('sessionRosterTitle'));
+      await soon(app, (words) => placesOf(words, one));
+      await app.tap(one.name, { nth: 0 });
+      await app.idle();
+    }
     await app.sleep(1500);
     await app.tap(t('sessionRosterCheckIn'), { beside: who });
     await app.see(t('sessionRosterCheckedIn', { person: who }));

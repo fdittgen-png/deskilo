@@ -36,6 +36,7 @@ const NEEDS = {
     if (lesson) return bookingsOf(plan, rows, line.party, lesson);
     return one ? rows.filter((row) => row.Action === 'Reservation' && row.Party === line.party && row.Detail === one.name + ' · ' + one.date).map((row) => row.ID) : [];
   },
+  French: (_, { line, all }) => all.filter((l) => l.kind === 'Attendance' && l.link === line.link).map((l) => l.id),
   Yoga: (_, { line, all }) => all.filter((l) => l.kind === 'Attendance' && l.link === line.link).map((l) => l.id),
   Stock: ({ file }, { line, plan, all }) => {
     if (line.detail === 'Receipt') return all.filter((l) => l.kind === 'PO' && l.link === line.link).map((l) => l.id);

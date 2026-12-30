@@ -80,7 +80,7 @@ test('a named booking finds its lesson by the day it names, and no other day of 
 });
 
 test('the desk books a client by name on the roster of the day of the lesson, and who comes needs that booking', async () => {
-  const { said, context } = standIn(['Spoken Latin']);
+  const { said, context } = standIn(['Spoken Latin, 0 of 10 places']);
   await bookForClient(context, { line: line('E5'), plan: school }, { ownerOf: async () => context.owner, nameOf: () => 'Ada Low' });
   assert.equal(said.filter((words) => words === 'tap sessionRosterNextDay').length, 2);
   assert.ok(said.includes('fill sessionClientSearch Ada Low'));
@@ -89,10 +89,16 @@ test('the desk books a client by name on the roster of the day of the lesson, an
 });
 
 test('the roster is turned back when it was left on a later day', async () => {
-  const { said, context } = standIn(['Spoken Latin', 'button: Thu, 9 Jan 2031']);
+  const { said, context } = standIn(['Spoken Latin, 0 of 10 places', 'button: Thu, 9 Jan 2031']);
   await bookForClient(context, { line: line('E5'), plan: school }, { ownerOf: async () => context.owner, nameOf: () => 'Ada Low' });
   assert.equal(said.filter((words) => words === 'tap sessionRosterPreviousDay').length, 2);
   assert.ok(!said.includes('tap sessionRosterNextDay'));
+});
+
+test('while the page still shows the lesson of another day, nobody is booked', async () => {
+  const { said, context } = standIn(['Spoken Latin, 10 of 10 places']);
+  await assert.rejects(bookForClient(context, { line: line('E5'), plan: school }, { ownerOf: async () => context.owner, nameOf: () => 'Ada Low' }), /does not show "Spoken Latin" with 0 booked/);
+  assert.ok(!said.includes('tap sessionAddClientAction'));
 });
 
 test('a business without automatic bills has no schedule to switch off, and one with a schedule gets it switched off', async () => {
