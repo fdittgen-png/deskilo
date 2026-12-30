@@ -120,6 +120,8 @@ void main() {
 
   test('a test business on a linked server is asked about too', () async {
     clocks.revisions['far'] = 2;
+    container.listen(selectedWorkspaceHostProvider, (_, _) {}); // the selection belongs to a session, which is read first
+    await pumpEventQueue();
     container.read(selectedWorkspaceHostProvider.notifier).select('far', 'https://other.example');
     expect(await saidIn(_test('far')), 'far:2');
   });

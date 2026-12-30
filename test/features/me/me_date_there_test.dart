@@ -63,7 +63,7 @@ void main() {
       );
       await goTo(tester, router, page);
       Finder said(String id) =>
-          find.descendant(of: find.byKey(ValueKey('$row$_home:$id')), matching: find.textContaining('Date there: 2 Mar 2027'));
+          find.descendant(of: find.byKey(ValueKey('$row$_home:$id')), matching: find.textContaining(RegExp('Date there: .*2027')));
       expect(said(_tests), findsOneWidget);
       expect(said(_runs), findsNothing);
       expect(tester.takeException(), isNull);

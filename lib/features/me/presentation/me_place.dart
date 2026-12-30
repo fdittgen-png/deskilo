@@ -132,8 +132,7 @@ class _MePlaceState extends ConsumerState<MePlace> {
                 ? TextStyle(color: MeTokens.of(context).states.warning)
                 : null,
           ),
-          if (businessDateWords(ref, l10n, ref.watch(personalFormatProvider), place?.id ?? '') case final there?)
-            Text(there, key: ValueKey('my-space-date-$id')),
+          ..._dateThere(l10n, id, place),
           if (widget.where && place != null)
             if (countryAndCurrency(l10n, countryCode: place.countryCode, currencyCode: place.currencyCode) case final where
                 when where.isNotEmpty)
@@ -171,6 +170,12 @@ class _MePlaceState extends ConsumerState<MePlace> {
       ),
     );
   }
+
+  /// The line with the date of [place] where it stands on a chosen one; no line for every other place.
+  List<Widget> _dateThere(AppLocalizations l10n, String id, Workspace? place) => [
+    if (businessDateWords(ref, l10n, ref.watch(personalFormatProvider), place?.id ?? '') case final there?)
+      Text(there, key: ValueKey('my-space-date-$id')),
+  ];
 
   /// The one button the state of [entry] allows, or null.
   Widget? _button(AppLocalizations l10n, PersonalSpaceEntry entry) {

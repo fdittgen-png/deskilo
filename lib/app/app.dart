@@ -77,8 +77,7 @@ class DeskiloApp extends ConsumerWidget {
     // and foregrounded, pauses otherwise. Failures only hit the trace.
     ref
       ..watch(presenceBootstrapProvider)
-      // Here and not in the shell of a business: Me writes to test businesses too, and its pages have a shell of their own.
-      ..watch(clockHeaderProvider)
+      ..watch(clockHeaderProvider) // here, as Me has a shell of its own and writes to test businesses too
       // #2478 — the VAT functions run on the installation's reference data.
       ..watch(activeTaxReferenceProvider)
       // #2559 C2 — a tapped notification opens only what it may.

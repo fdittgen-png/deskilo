@@ -3,7 +3,6 @@
 // Invariant: Me is production. A development space's documents are test
 // data — never in a total, listed apart, in the development colour, with DEV
 // beside the space's name — and an invoice opens in its own environment.
-import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:flutter/material.dart';
