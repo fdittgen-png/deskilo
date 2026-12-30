@@ -252,6 +252,14 @@ void main() {
     expect(said.last, startsWith('0 currency units · '));
   });
 
+  testWidgets('everyday words find how many orders of a connection may wait, under Money', (tester) async {
+    await _pump(tester);
+    await _find(tester, 'too many orders');
+    final said = _said(tester, 'setting:sales.open_orders_per_connection');
+    expect(said.first, contains('Open orders per connection'));
+    expect(said.last, allOf(startsWith('200'), contains('Money')));
+  });
+
   testWidgets('a member finds nothing for "approve"', (tester) async {
     await _pump(tester, rights: defaultPermissionsFor(PermissionRole.member));
     await _find(tester, 'approve below');

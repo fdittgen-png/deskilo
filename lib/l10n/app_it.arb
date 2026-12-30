@@ -32833,7 +32833,7 @@
   "@settingLabelSalesMaxOrderDiscount": {
     "description": "the name of the setting sales.max_order_discount_percent"
   },
-  "settingLabelSalesOpenOrdersPerConnection": "Ordini in attesa per connessione",
+  "settingLabelSalesOpenOrdersPerConnection": "Ordini in attesa per collegamento",
   "settingLabelSalesPartialDelivery": "Consegnare gli ordini in più volte",
   "settingLabelSecurityBadgeIdentifyPerSourceLimit": "Letture da un luogo",
   "settingLabelSecurityBadgeIdentifyPerTagLimit": "Letture di un badge",

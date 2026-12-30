@@ -66176,7 +66176,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingLabelSalesOpenOrdersPerConnection =>
-      'Ordini in attesa per connessione';
+      'Ordini in attesa per collegamento';
 
   @override
   String get settingLabelSalesPartialDelivery =>
