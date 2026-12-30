@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #1553 — the headers a browser needs before it will hand us an answer.
+// #1555 — the headers a browser needs before it will hand us an answer.
 //
 // Two of these functions are called from the app with
 // `supabase.functions.invoke`, which on the web is an ordinary

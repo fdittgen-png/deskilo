@@ -148,7 +148,7 @@ void main() {
         );
       });
 
-      // #1553 — these two are called from the app with
+      // #1555 — these two are called from the app with
       // `functions.invoke`, which on the web is a cross-origin fetch.
       // The browser asks with OPTIONS first and refuses to read the
       // answer unless both the preflight and the POST carry the
