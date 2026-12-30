@@ -51,6 +51,8 @@ moneyTab:
   page closes: /money/fee-statements -> /workspace-overview
   page closes: /money/fee-statements/:supplierId -> /workspace-overview
   page closes: /money/guest-passes -> /workspace-overview
+  page closes: /money/online-payments -> /workspace-overview
+  page closes: /money/online-payments/:id -> /workspace-overview
   page closes: /money/orders -> /workspace-overview
   page closes: /money/orders/:id -> /workspace-overview
   page closes: /money/orders/:id/edit -> /workspace-overview

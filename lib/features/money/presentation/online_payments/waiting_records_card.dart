@@ -19,6 +19,9 @@ import 'say_what_it_was_sheet.dart';
 class WaitingRecords extends ConsumerWidget {
   const WaitingRecords({super.key, required this.workspaceId, required this.payments});
 
+  // content-fit: a record and its button need about this much to stand in one line
+  static const _besideWidth = 600.0;
+
   final String workspaceId;
   final List<ReportedPayment> payments;
 
@@ -53,7 +56,7 @@ class WaitingRecords extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           ListTile(title: Text(l10n.payRecordCardTitle), subtitle: Text(l10n.payRecordCardHint)),
-                          for (final (payment, record) in waiting) ..._line(context, format, payment, record, wide: box.maxWidth >= 600),
+                          for (final (payment, record) in waiting) ..._line(context, format, payment, record, wide: box.maxWidth >= _besideWidth),
                         ],
                       ),
                     ),

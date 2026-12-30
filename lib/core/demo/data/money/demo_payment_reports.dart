@@ -165,7 +165,8 @@ class DemoPaymentReports {
   /// Every payment with a record, the newest report first.
   List<ReportedPayment> all(String workspaceId) {
     final finances = _finances(workspaceId);
-    return [for (final p in _m.paymentIntents) if (finances || p.memberId == _m.functions?.myMemberId) _read(p, finances: finances)]
+    final own = _m.functions?.myMemberId;
+    return [for (final p in _m.paymentIntents) if (finances || p.memberId == own) _read(p, finances: finances)]
       ..removeWhere((p) => p.records.isEmpty)
       ..sort((a, b) => b.records.last.reportedAt.compareTo(a.records.last.reportedAt));
   }
@@ -180,7 +181,8 @@ class DemoPaymentReports {
 
   /// Whether [a] says what [b] says.
   static bool _same(AdjustmentAnswer a, AdjustmentAnswer b) =>
-      (a.what, a.owes, a.sentence, a.creditNoteId, a.refundId) == (b.what, b.owes, b.sentence, b.creditNoteId, b.refundId);
+      (a.what, a.owes, a.sentence, a.creditNoteId, a.refundId) ==
+      (b.what, b.owes, b.sentence, b.creditNoteId, b.refundId);
 
   /// Says what a record was, refused as the server refuses it.
   ReportedPayment say(PaymentAdjustment seen, AdjustmentStatement said) {
@@ -203,7 +205,11 @@ class DemoPaymentReports {
       throw const PostgrestException(message: 'this answer does not fit the record', code: DkCode.dk409);
     }
     if ((what == AdjustmentWhat.creditNote && note == null) || (what == AdjustmentWhat.refund && refund == null)) {
-      throw const PostgrestException(message: 'the customer has no such document', code: DkCode.dk409, details: documentGoneDetail);
+      throw const PostgrestException(
+        message: 'the customer has no such document',
+        code: DkCode.dk409,
+        details: documentGoneDetail,
+      );
     }
     final answer = AdjustmentAnswer(
       what: what!,

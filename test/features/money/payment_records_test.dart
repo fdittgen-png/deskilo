@@ -4,6 +4,7 @@
 import 'dart:async';
 
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/money/demo_payment_reports.dart';
 import 'package:deskilo/core/realtime/realtime_providers.dart';
 import 'package:deskilo/features/money/domain/reported_payment.dart';
@@ -248,7 +249,7 @@ void main() {
   for (final (name, refusal, words) in const [
     ('no right', PostgrestException(message: 'not allowed', code: DkCode.dkn01), 'You do not have the permission for this'),
     ('the function switched off', PostgrestException(message: 'off', code: DkCode.dkg01, details: '{"feature": "onlinePayments"}'), 'switched off'),
-    ('anything else', PostgrestException(message: 'nothing the app knows', code: 'P0001'), 'Your answer was not saved'),
+    ('anything else', PostgrestException(message: 'nothing the app knows', code: PgCode.raiseException), 'Your answer was not saved'),
   ]) {
     testWidgets('$name is refused in its own words, and what was typed stays', (tester) async {
       final money = _money([_record('r-1', 2000, 3)])..paymentGateway.refusesSaying = refusal;

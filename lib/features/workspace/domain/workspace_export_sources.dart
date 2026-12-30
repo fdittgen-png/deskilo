@@ -451,9 +451,8 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('item_variants'),
   ExportSource.everyColumn('item_variant_values'),
   ExportSource.everyColumn('supplier_item_mappings'),
-  // Each refund and each dispute a payment provider reported.
+  // Each refund and each dispute a payment provider reported, and what the business said it was.
   ExportSource.everyColumn('payment_adjustments'),
-  // What the business said each of them was.
   ExportSource.everyColumn('payment_adjustment_answers'),
   // #4171 — what was put away from a delivery.
   ExportSource.everyColumn('stock_receipt_allocations'),
