@@ -5,6 +5,7 @@
 import 'package:flutter/widgets.dart' show TextEditingController;
 
 import '../../../core/i18n/app_format.dart';
+import '../../../core/scan/gs1.dart' show gtinValid, nextGtin;
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
@@ -62,6 +63,9 @@ class VariantsDraft {
   /// How many combinations the chosen values have when they are too many to be listed; null when they are not.
   int? tooMany;
 
+  /// Whether the person chose or let go a value since the stored variants were read.
+  bool _chose = false;
+
   /// How many lines are drawn.
   int shown = step;
 
@@ -80,6 +84,7 @@ class VariantsDraft {
 
   void _take(List<StockVariant> stored) {
     _chosen.clear();
+    _chose = false;
     final inUse = stored.where((v) => v.active);
     for (final v in inUse.isEmpty ? stored : inUse) {
       for (final e in v.values.entries) {
@@ -92,13 +97,16 @@ class VariantsDraft {
     _list(ticked: stored.isEmpty);
   }
 
-  /// Chooses [value] of [dimension] or lets it go. Its new combinations are ticked; a stored variant with it is ticked as it
-  /// was stored, and without it no longer.
+  /// Chooses [value] of [dimension] or lets it go. Its new combinations are ticked. A stored variant with it is ticked as it
+  /// was stored once all its values are chosen, and not before; every other line keeps the tick it has, also one set by hand.
   void choose(String dimension, String value, {required bool on}) {
     final values = _chosen[dimension] ??= {};
     on ? values.add(value) : values.remove(value);
+    _chose = true;
     for (final r in _known.values) {
-      if (r.stored case final stored? when r.values[dimension] == value) r.active = on && stored.active;
+      if (r.stored case final stored? when r.values[dimension] == value) {
+        r.active = stored.active && r.values.entries.every((e) => isChosen(e.key, e.value));
+      }
     }
     _list(ticked: true);
   }
@@ -113,7 +121,8 @@ class VariantsDraft {
     final count = by.isEmpty ? 0 : by.fold(1, (n, d) => n * d.$2.length);
     // counted before a single one is made: ten values in each of six dimensions would be a million
     if (count > max) {
-      tooMany = count;
+      // an item that was stored with a few of many combinations opens with these, and can be saved as it is
+      tooMany = _chose ? count : null;
       rows = [for (final e in stored) e.value];
       return;
     }
@@ -172,8 +181,11 @@ class VariantsDraft {
     return filled;
   }
 
-  /// The code after [code]: its number at the end one higher, as wide as it was; without a number a 2 behind it.
+  /// The code after [code]: of a GTIN the next one; else its number at the end one higher, as wide as it was, and without a
+  /// number a 2 behind it.
   static String _next(String code) {
+    // the last GTIN of its length has no next one of the same kind: what follows is a code of the business
+    if (gtinValid(code)) return nextGtin(code) ?? '$code-2';
     final digits = RegExp(r'\d+$').firstMatch(code)?.group(0);
     if (digits == null) return '$code-2';
     return code.substring(0, code.length - digits.length) + (BigInt.parse(digits) + BigInt.one).toString().padLeft(digits.length, '0');
@@ -181,9 +193,10 @@ class VariantsDraft {
 
   TextEditingController _cell(VariantRow row, VariantColumn column) => column == VariantColumn.price ? row.price : row.code;
 
-  /// Writes the lines of [text], as a spreadsheet copies them, into the ticked lines from the first on: one column into
-  /// [column], two as price and code. What cannot be read stays as it is and is named at its line by [validate].
-  VariantsPasted paste(String text, VariantColumn column) {
+  /// Writes the lines of [text], as a spreadsheet copies them, into the ticked lines from the first on, or from the line
+  /// [from] on where the person pasted into its field: one column into [column], two as price and code. What cannot be read
+  /// stays as it is and is named at its line by [validate].
+  VariantsPasted paste(String text, VariantColumn column, {VariantRow? from}) {
     final pasted = text.replaceAll('\r\n', '\n').replaceAll('\r', '\n').split('\n');
     // a spreadsheet ends the last line as well
     while (pasted.isNotEmpty && pasted.last.trim().isEmpty) {
@@ -191,7 +204,7 @@ class VariantsDraft {
     }
     final cells = [for (final l in pasted) l.split('\t')];
     final both = cells.any((c) => c.length > 1);
-    final lines = rows.where((r) => r.active).toList();
+    final lines = [for (final r in from == null ? rows : rows.skip(rows.indexOf(from))) if (r.active || identical(r, from)) r];
     final taken = pasted.length < lines.length ? pasted.length : lines.length;
     for (var i = 0; i < taken; i++) {
       if (both) {

@@ -9,6 +9,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/lines_pasted.dart';
 import '../../../l10n/app_localizations.dart';
 import 'stock_dimensions_sheet.dart';
 import 'stock_variants_draft.dart';
@@ -44,7 +45,17 @@ class _StockVariantsTableState extends State<StockVariantsTable> {
     final text = (await Clipboard.getData(Clipboard.kTextPlain))?.text ?? '';
     if (!mounted) return;
     if (text.trim().isEmpty) return _say(l10n.stockVariantsPasteEmpty);
-    final done = _draft.paste(text, column);
+    _tell(_draft.paste(text, column));
+  }
+
+  /// Several lines pasted into the field of [row] in [column] go into the lines from there on, as the button does it.
+  void _pasteFrom(VariantRow row, VariantColumn column, String text) {
+    if (mounted) _tell(_draft.paste(text, column, from: row));
+  }
+
+  /// Says what became of a pasted text.
+  void _tell(VariantsPasted done) {
+    final l10n = context.l10n;
     const named = 3;
     _say([
       l10n.stockVariantsPasted(done.taken),
@@ -154,8 +165,20 @@ class _StockVariantsTableState extends State<StockVariantsTable> {
       hint: own.isEmpty ? null : own,
       currency: r.format.currencyCode,
       allowNegative: false,
+      onLines: (text) => _pasteFrom(r, VariantColumn.price, text),
     );
-    final code = AppTextField(key: ValueKey('stock-variant-$i-code'), controller: r.code, fieldKey: 'variants[$i].code', label: l10n.stockItemNewBarcode, autocorrect: false);
+    final code = AppTextField(
+      key: ValueKey('stock-variant-$i-code'),
+      controller: r.code,
+      fieldKey: 'variants[$i].code',
+      label: l10n.stockItemNewBarcode,
+      autocorrect: false,
+      // for several lines, so that a pasted column arrives with its line ends; it never keeps one
+      maxLines: null,
+      keyboardType: TextInputType.multiline,
+      textInputAction: TextInputAction.next,
+      inputFormatters: [LinesPasted((text) => _pasteFrom(r, VariantColumn.code, text))],
+    );
     return Padding(
       key: ObjectKey(r),
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),

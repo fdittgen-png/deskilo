@@ -8,6 +8,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../core/places/plan_places.dart' show PlaceRef, PlanPlaces;
+import '../../../core/scan/gs1.dart' show gtinValid;
 import 'stock_refusal.dart';
 
 export 'items_on_sale.dart';
@@ -110,6 +111,12 @@ class ItemUnitsChange {
 /// A code of one item: a GTIN (with its check digit) or the business's own.
 class StockCodeDraft {
   const StockCodeDraft({required this.code, required this.kind, this.unit, this.variantId});
+
+  /// [code] as a person typed or pasted it into one bar code field, in the place of [held]. One left alone keeps its kind; of
+  /// a new one the check digit says whether it is a GTIN, because the field does not ask.
+  factory StockCodeDraft.typed(String code, {StockCodeDraft? held}) => held != null && held.code == code
+      ? held
+      : StockCodeDraft(code: code, kind: gtinValid(code) ? 'gtin' : 'own', unit: held?.unit, variantId: held?.variantId);
 
   final String code;
 

@@ -50,15 +50,11 @@ class VariantRow {
   /// The code as it is typed; empty for none.
   String get codeText => code.text.trim();
 
-  /// All codes of the variant. One left alone keeps its kind and its unit, one typed by hand is the business's own.
-  List<StockCodeDraft> get codes {
-    final held = stored?.codes?.firstOrNull;
-    return [
-      if (codeText.isNotEmpty)
-        if (held != null && held.code == codeText) held else StockCodeDraft(code: codeText, kind: 'own', unit: held?.unit),
-      ...further,
-    ];
-  }
+  /// All codes of the variant, the one in the line first.
+  List<StockCodeDraft> get codes => [
+    if (codeText.isNotEmpty) StockCodeDraft.typed(codeText, held: stored?.codes?.firstOrNull),
+    ...further,
+  ];
 
   /// The line as a save sends it. The codes of a stored variant that were never read are not sent: they stay as they are.
   StockVariant get variant => StockVariant(

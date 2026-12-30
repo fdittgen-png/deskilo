@@ -8,12 +8,26 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 /// Whether [code] is a GTIN (8, 12, 13 or 14 digits) whose last digit is the check digit of the others.
 bool gtinValid(String code) {
   if (!RegExp(r'^\d+$').hasMatch(code) || ![8, 12, 13, 14].contains(code.length)) return false;
+  return _checkDigit(code.substring(0, code.length - 1)) == code.codeUnitAt(code.length - 1) - 0x30;
+}
+
+/// The digit that makes [body] a GTIN when it is written behind it.
+int _checkDigit(String body) {
   var sum = 0;
-  for (var i = 0; i < code.length - 1; i++) {
-    final digit = code.codeUnitAt(code.length - 2 - i) - 0x30;
+  for (var i = 0; i < body.length; i++) {
+    final digit = body.codeUnitAt(body.length - 1 - i) - 0x30;
     sum += digit * (i.isEven ? 3 : 1);
   }
-  return (10 - sum % 10) % 10 == code.codeUnitAt(code.length - 1) - 0x30;
+  return (10 - sum % 10) % 10;
+}
+
+/// The GTIN that follows [code]: the number before the check digit is one higher, and the digit is worked out again. Null
+/// when [code] is no GTIN, or the last one of its length.
+String? nextGtin(String code) {
+  if (!gtinValid(code)) return null;
+  final width = code.length - 1;
+  final body = (BigInt.parse(code.substring(0, width)) + BigInt.one).toString().padLeft(width, '0');
+  return body.length > width ? null : '$body${_checkDigit(body)}';
 }
 
 /// What a GS1 element string carries; every part but the GTIN may be absent.

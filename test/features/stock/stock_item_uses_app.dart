@@ -140,8 +140,8 @@ const _paramValues = <String, Object?>{
   'tag_mode': 'per_batch', 'supply_class': 'general', 'price_rounding': '0.05', 'vat_rate_id': 'r-1', 'default_purchase_vat_rate_id': 'r-1', 'label_template': 'tag_58',
 };
 
-/// Opens the form: for a new item, or for [stored]. With [rates] the business charges VAT, unless [chargesVat] says it does not; [homes] are its places.
-Future<void> usesOpen(WidgetTester tester, UsesShop shop, {ItemExampleAsk? example, bool tillOn = false, Size size = const Size(390, 844), double text = 1, StockItemConfig? stored, bool lots = true, bool recipes = true, bool variantsFail = false, bool mayPrices = true, OneItemCompositions? made, List<StockVatChoice>? rates, bool? chargesVat, StockReorder? reorder, String? lastRate, List<StockPlaceConfig> homes = const [], String? home, List<StockVariant> sizes = const [usesSmall]}) async {
+/// Opens the form in [locale]: for a new item, or for [stored]. With [rates] the business charges VAT, unless [chargesVat] says it does not; [homes] are its places.
+Future<void> usesOpen(WidgetTester tester, UsesShop shop, {ItemExampleAsk? example, bool tillOn = false, Size size = const Size(390, 844), double text = 1, StockItemConfig? stored, bool lots = true, bool recipes = true, bool variantsFail = false, bool mayPrices = true, OneItemCompositions? made, List<StockVatChoice>? rates, bool? chargesVat, StockReorder? reorder, String? lastRate, List<StockPlaceConfig> homes = const [], String? home, List<StockVariant> sizes = const [usesSmall], Locale? locale}) async {
   final vat = StockFormRead<StockVatChoice>(() async => rates ?? const []);
   final places = StockFormRead<StockPlaceConfig>(() async => homes);
   await Future.wait([vat.read(), places.read()]);
@@ -195,6 +195,7 @@ Future<void> usesOpen(WidgetTester tester, UsesShop shop, {ItemExampleAsk? examp
     ),
     size: size,
     textScale: text,
+    locale: locale,
   );
   await tester.tap(usesKey('open'));
   await settleStock(tester);

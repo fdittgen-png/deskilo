@@ -418,18 +418,14 @@ class StockItemSave {
       units: more?.units ?? config.units,
       codes: [
         if (more != null) ...[
-          if (values.barcode.isNotEmpty)
-            if (held == null) StockCodeDraft(code: values.barcode, kind: 'own') else _code(values.barcode, held),
+          if (values.barcode.isNotEmpty) StockCodeDraft.typed(values.barcode, held: held),
           ...more.codes,
         ] else for (final c in config.codes)
-          if (!identical(c, held)) c else if (values.barcode.isNotEmpty) _code(values.barcode, held!),
-        if (more == null && held == null && values.barcode.isNotEmpty) StockCodeDraft(code: values.barcode, kind: 'own'),
+          if (!identical(c, held)) c else if (values.barcode.isNotEmpty) StockCodeDraft.typed(values.barcode, held: held),
+        if (more == null && held == null && values.barcode.isNotEmpty) StockCodeDraft.typed(values.barcode),
       ],
     );
   }
-
-  /// [code] in the place of [held]: a code changed by hand is the business's own, one left alone keeps its kind.
-  StockCodeDraft _code(String code, StockCodeDraft held) => code == held.code ? held : StockCodeDraft(code: code, kind: 'own');
 }
 
 /// Reads the stock settings and the home place of an item for its form; null when the item cannot be seen.
