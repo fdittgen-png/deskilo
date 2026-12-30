@@ -45,8 +45,8 @@ do $$ begin
 end $$;
 -- the system stamps the time of an entry: these are older
 set local session_replication_role = replica;
-update public.counter_journal_entries set created_datetime = date_trunc('month', now()) - interval '10 days' + make_interval(mins => position::int),
-       occurred_at = date_trunc('month', now()) - interval '10 days' + make_interval(mins => position::int) where stream <> 'business';
+update public.counter_journal_entries set created_datetime = date_trunc('month', now(), 'Europe/Paris') - interval '10 days' + make_interval(mins => position::int),
+       occurred_at = date_trunc('month', now(), 'Europe/Paris') - interval '10 days' + make_interval(mins => position::int) where stream <> 'business';
 update public.counter_journal_entries set created_datetime = now() - interval '1 minute' where workspace_id = pg_temp.u(102) and stream <> 'business';
 set local session_replication_role = origin;
 
