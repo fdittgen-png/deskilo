@@ -74,7 +74,8 @@ class PushRegistration {
     final endpoint = _endpoint;
     if (endpoint != null) {
       for (final server in await _known()) {
-        if (server.source == source) await _ask(server, 'push endpoint removal failed', () => server.remove(endpoint));
+        if (server.source != source) continue;
+        await _ask(server, 'push endpoint removal failed', () => server.remove(endpoint), limit: NetTimeouts.leaving);
       }
     }
     _held.remove(source);
@@ -89,10 +90,15 @@ class PushRegistration {
   });
 
   /// Takes the device off every server while the sessions still stand. The device keeps its address: whoever signs in next
-  /// is registered with it.
+  /// is registered with it. The person leaves also when a server does not answer in time.
   Future<void> signingOut() async {
     _leaving = true;
-    await _takeOffEverywhere(_endpoint);
+    try {
+      // one limit for all of it: a server may still owe the answer to what was asked before
+      await _takeOffEverywhere(_endpoint).timeout(NetTimeouts.leaving);
+    } on TimeoutException catch (e, st) {
+      TraceLogger.instance.warn('push', 'a server did not answer before the sign-out', error: e.runtimeType, stackTrace: st);
+    }
   }
 
   /// Takes the device off every server and forgets its address: push is off on this device.
@@ -150,11 +156,16 @@ class PushRegistration {
     }
   }
 
-  /// One question to one server. A failure is written down by its kind alone: neither the server nor the device nor a member
+  /// One question to one server, given up after [limit]. A failure is written down by its kind alone: neither the server nor the device nor a member
   /// is named.
-  Future<void> _ask(PushServer server, String failed, Future<void> Function() question) async {
+  Future<void> _ask(
+    PushServer server,
+    String failed,
+    Future<void> Function() question, {
+    Duration limit = NetTimeouts.request,
+  }) async {
     try {
-      await question().timeout(NetTimeouts.request);
+      await question().timeout(limit);
     } on Object catch (e, st) {
       TraceLogger.instance.error('push', failed, error: e.runtimeType, stackTrace: st);
     }
