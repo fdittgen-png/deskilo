@@ -6038,7 +6038,7 @@ routine public.business_move_owner_code_v1(p_workspace_id uuid, p_member_id uuid
 routine public.business_move_owner_require(p_workspace_id uuid) -> uuid | function | definer | stable | exec: | body:1a92638a16ec
 routine public.business_move_owner_step(p_workspace_id uuid) -> uuid[] | function | definer | stable | exec: | body:564fcf2108bd
 routine public.business_move_pass_good(p_pass text) -> boolean | function | definer | volatile | exec: | body:5766958db666
-routine public.business_move_people_columns() -> TABLE(table_name text, column_name text, how text, key_name text, columns text[], behind text, behind_column text, belongs text) | function | invoker | immutable | exec: | body:82291f1e18b4
+routine public.business_move_people_columns() -> TABLE(table_name text, column_name text, how text, key_name text, columns text[], behind text, behind_column text, belongs text) | function | invoker | immutable | exec: | body:22d43bddcaad
 routine public.business_move_people_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:fdca8b06448c
 routine public.business_move_person(p_rooms uuid[], p_old uuid, OUT account uuid, OUT last_move uuid, OUT last_old uuid) -> record | function | definer | stable | exec: | body:20d4570bdbf9
 routine public.business_move_person_more(p_member uuid, p_how text) -> jsonb | function | definer | stable | exec: | body:e4112b683d3d
@@ -6378,7 +6378,7 @@ routine public.counter_offline_frozen_guard() -> trigger | function | invoker | 
 routine public.counter_offline_gap_list(p_session_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:567066e980a1
 routine public.counter_offline_gaps(p_session_id uuid, p_devices uuid[]) -> jsonb | function | definer | stable | exec:service_role | body:d75982a0db7c
 routine public.counter_offline_list_v1(p_workspace_id uuid, p_session_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:965bd6b91c33
-routine public.counter_offline_sync_v1(p_workspace_id uuid, p_session_id uuid, p_offline_since timestamp with time zone, p_sales jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:16d0fe3ffce6
+routine public.counter_offline_sync_v1(p_workspace_id uuid, p_session_id uuid, p_offline_since timestamp with time zone, p_sales jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2aee0c1d83e9
 routine public.counter_open_session(p_workspace_id uuid, p_till text) -> uuid | function | definer | volatile | exec:service_role | body:3fb1d7861f42
 routine public.counter_operation_row(p_workspace_id uuid, p_operation text) -> counter_country_operations | function | definer | stable | exec:service_role | body:59a85833376f
 routine public.counter_operation_state(p_workspace_id uuid, p_operation text) -> text | function | definer | stable | exec:service_role | body:b59b96f02cf4

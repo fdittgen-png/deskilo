@@ -194,6 +194,7 @@ select pg_temp.patch('project_documents', array[
 
 -- ── 5. what stopped a day ────────────────────────────────────────────────────────────────────────────────────────────
 -- DKT06 says that a job stopped; beside it now stands the refusal of the job itself, by which a person can put the cause right.
+-- audience: all row readers
 alter table public.workspace_clock_days add column reason text;
 comment on column public.workspace_clock_days.reason is 'The code of the job itself, where the code of the line only says that a job stopped.';
 -- The record of the server keeps the kind of a failure only; a run for one business says its code as well.
@@ -221,5 +222,17 @@ select pg_temp.patch('workspace_day_run', array[
 select pg_temp.patch('workspace_clock_v1', array[
   ['select d.day, d.job, d.code into v_stuck', 'select d.day, d.job, d.code, d.reason into v_stuck'],
   [$a$'job', v_stuck.job, 'code', v_stuck.code) end$a$, $a$'job', v_stuck.job, 'code', v_stuck.code) || case when v_stuck.reason is null then '{}'::jsonb else jsonb_build_object('reason', v_stuck.reason) end end$a$]]);
+
+-- ── 6. a sale without a connection, and the date set back after it ───────────────────────────────────────────────────
+-- Once the date of a business was changed, the time it is now says nothing about when a sale was made: the sale keeps the moment its
+-- packet carries and belongs to its session. A business that never had a chosen date asks both questions as before.
+select pg_temp.patch('counter_offline_sync_v1', array[
+  ['  v_base numeric;', E'  v_base numeric;\n  v_dated boolean := public.workspace_was_dated(p_workspace_id);'],
+  ['elsif v_at > public.business_now(p_workspace_id) then', 'elsif not v_dated and v_at > public.business_now(p_workspace_id) then'],
+  ['elsif v_at < v_sess.opened_at or p_offline_since < v_sess.opened_at then', 'elsif not v_dated and (v_at < v_sess.opened_at or p_offline_since < v_sess.opened_at) then']]);
+
+-- ── 7. what a moving business takes along ────────────────────────────────────────────────────────────────────────────
+-- a guest whose row waits for the person to confirm keeps the day it was made
+select pg_temp.patch('business_move_people_columns', array[[$a$array['workspace_id', 'account_id', 'member_id']$a$, $a$array['workspace_id', 'account_id', 'member_id', 'happened_at']$a$]]);
 
 select public.set_deskilo_schema_version(1541);
