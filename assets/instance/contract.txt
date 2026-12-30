@@ -9170,7 +9170,7 @@ routine public.session_service_places(p_workspace_id uuid, p_service_id uuid, p_
 routine public.session_setting_minutes(p_workspace_id uuid, p_key text) -> interval | function | definer | stable | exec:service_role | body:e2f170987290
 routine public.session_shared_room_guard() -> trigger | function | definer | volatile | exec:service_role | body:3db73989c3c4
 routine public.session_state_occupies(p_state text) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:77bc07e0a897
-routine public.session_subscription_bill(p_sub session_subscriptions, p_period text) -> boolean | function | definer | volatile | exec:service_role | body:2605a1f874ad
+routine public.session_subscription_bill(p_sub session_subscriptions, p_period text) -> boolean | function | definer | volatile | exec:service_role | body:9ba4151c976a
 routine public.session_subscription_change_v1(p_workspace_id uuid, p_request_id uuid, p_subscription_id uuid, p_expected_revision integer, p_action text, p_from date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0573f781ee69
 routine public.session_subscription_open_v1(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product_id uuid, p_start date, p_policy text, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:bd3b7f36cc56
 routine public.session_subscriptions_bill_due(p_workspace_id uuid) -> integer | function | definer | volatile | exec:authenticated,service_role | body:d64170920b55

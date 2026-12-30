@@ -4,7 +4,7 @@
 -- nothing changes. A credit note that is voided gives the pass back, unless the customer withdrew or the hold of the place ran out. A pass
 -- sold at the desk is due as the terms of payment of the customer, else of the business, say; a place bought online the same day. Rolled back.
 begin;
-select plan(36);
+select plan(42);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00052510' || lpad(n::text, 4, '0'))::uuid;
@@ -128,6 +128,8 @@ select pg_temp.u(101), pg_temp.u(700 + n), pg_temp.u(501), pg_temp.u(case when n
 insert into public.session_entitlement_products (id, workspace_id, kind, name, sessions, validity_days, price_minor, currency) values
   (pg_temp.u(901), pg_temp.u(101), 'session_pass', 'Cinq cours', 5, 60, 6000, 'EUR'),
   (pg_temp.u(902), pg_temp.u(101), 'trial', 'Essai', 1, 1, 1000, 'EUR');
+insert into public.session_entitlement_products (id, workspace_id, kind, name, quota_period, quota, price_minor, currency) values
+  (pg_temp.u(903), pg_temp.u(101), 'membership', 'Deux cours par semaine', 'week', 2, 5900, 'EUR');
 
 create function pg_temp.sell(p_req int, p_holder int, p_policy text default 'settled', p_reason text default null) returns text language sql as $f$
   select pg_temp.run_as(1, format('select public.session_entitlement_sell_v1(%L, %L, %L, %L, %L, %L)::text',
@@ -142,6 +144,19 @@ create function pg_temp.due(p_invoice uuid) returns text language sql as $f$
   select format('%s %s', i.due_on - public.workspace_today(pg_temp.u(101)), m.due_on - public.workspace_today(pg_temp.u(101)))
     from public.invoices i join public.invoice_maturities m on m.invoice_id = i.id where i.id = p_invoice
 $f$;
+-- the bill of a holder's membership for the month that many months from now, opened with the first one: its invoice
+create function pg_temp.month_bill(p_holder int, p_months int) returns uuid language plpgsql as $f$
+declare
+  v_period text := to_char(public.workspace_today(pg_temp.u(101)) + make_interval(months => p_months), 'YYYY-MM');
+begin
+  if not exists (select 1 from public.session_subscriptions s where s.member_id = pg_temp.u(p_holder)) then
+    perform pg_temp.run_as(1, format('select public.session_subscription_open_v1(%L, %L, %L, %L, %L, %L, %L)::text', pg_temp.u(101),
+      pg_temp.u(2000 + p_holder), pg_temp.u(p_holder), pg_temp.u(903), public.workspace_today(pg_temp.u(101)), 'settled', null));
+  end if;
+  perform public.session_subscription_bill(s, v_period) from public.session_subscriptions s where s.member_id = pg_temp.u(p_holder);
+  return (select p.invoice_id from public.session_subscription_periods p join public.session_subscriptions s on s.id = p.subscription_id
+           where s.member_id = pg_temp.u(p_holder) and p.period = v_period);
+end $f$;
 -- the owner credits that quantity of the only line of an invoice: the credit note, or the refusal
 create function pg_temp.credit(p_invoice uuid, p_req int, p_quantity text) returns text language sql as $f$
   select pg_temp.f(pg_temp.run_as(1, format('select public.issue_invoice_credit_note_v1(%L, %L, %L, %L::jsonb)::text', pg_temp.u(101),
@@ -164,9 +179,12 @@ grant execute on all functions in schema pg_temp to authenticated;
 -- ── when it is due ──
 do $$ begin perform pg_temp.sell(1001, 202); end $$;
 select is(pg_temp.due((pg_temp.pass(1001)).source_invoice_id), '14 14', 'a pass sold at the desk is due after the days every invoice has where the business set none');
+select is(pg_temp.due(pg_temp.month_bill(203, 0)), '14 14', 'and so is the month of a membership');
 insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', pg_temp.u(101), 'dunning.first_after_days', '21'::jsonb);
 do $$ begin perform pg_temp.sell(1002, 202); end $$;
 select is(pg_temp.due((pg_temp.pass(1002)).source_invoice_id), '21 21', 'as the business says');
+select is(pg_temp.due(pg_temp.month_bill(204, 0)), '21 21', 'the month of a membership too');
+select is(pg_temp.due(pg_temp.month_bill(203, 0)), '14 14', 'a month billed before keeps the day it was due');
 insert into public.payment_term_profiles (id, workspace_id, code, label, due_days, is_default) values
   (pg_temp.u(971), pg_temp.u(101), 't_own', 'Own 45', 45, false);
 update public.members set payment_term_profile_id = pg_temp.u(971) where id = pg_temp.u(202);
@@ -176,7 +194,16 @@ update public.workspaces set feature_flags = feature_flags || '{"paymentTermProf
 do $$ begin perform pg_temp.sell(1004, 202); perform pg_temp.sell(1005, 202, 'credit', 'pays at the end of the month'); end $$;
 select is(pg_temp.due((pg_temp.pass(1004)).source_invoice_id), '45 45', 'the customer''s own terms come first');
 select is(pg_temp.due((pg_temp.pass(1005)).source_invoice_id), '45 45', 'and for a pass valid at once, paid later');
+insert into public.payment_term_profiles (id, workspace_id, code, label, due_days, is_default) values
+  (pg_temp.u(972), pg_temp.u(101), 't_month', 'Own 30', 30, false);
+update public.members set payment_term_profile_id = pg_temp.u(972) where id = pg_temp.u(207);
+select is(pg_temp.due(pg_temp.month_bill(207, 0)), '30 30', 'the month of a membership is due after the customer''s own days');
+select is(pg_temp.due(pg_temp.month_bill(207, 3)),
+          (select format('%s %s', d, d) from (select (date_trunc('month', public.workspace_today(pg_temp.u(101))) + interval '3 months')::date
+                                                    - public.workspace_today(pg_temp.u(101)) as d) x),
+          'a month billed ahead is never due before its first day');
 update public.payment_term_profiles set due_days = 365, end_of_month = true where id = pg_temp.u(971);
+select is(pg_temp.due(pg_temp.month_bill(202, 0)), '365 365', 'nor a month of a membership after the year a document allows');
 do $$ begin perform pg_temp.sell(1006, 202); end $$;
 select is(pg_temp.due((pg_temp.pass(1006)).source_invoice_id), '365 365', 'a term that ends with a month ends within the year a document allows');
 select is((select d.due_on from public.invoice_terms_due(pg_temp.u(101), pg_temp.u(202), date '2026-01-31') d), date '2027-01-31',

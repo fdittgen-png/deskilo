@@ -6,7 +6,8 @@
 -- it always was (session_sale_credited). A part credited changes nothing. When the credit note itself is voided, the invoice stands again
 -- and so does its pass; one that ended with a withdrawal or a hold that ran out stays ended.
 -- A pass sold at the desk is due on the day the terms of payment of the customer, else of the business, give: the day any other invoice
--- gets, computed in one place, invoice_terms_due. A place in a class bought online is paid within its hold, so it stays due the same day.
+-- gets, computed in one place, invoice_terms_due; so is the month of a membership. A place in a class bought online is paid within its
+-- hold, so it stays due the same day.
 
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text) returns text language sql as $fn$
   select case when (length(p_def) - length(replace(p_def, p_old, ''))) = length(p_old) then replace(p_def, p_old, p_new) end
@@ -157,6 +158,21 @@ $a$, $a$    -- feature, the subject, the essentials) still refuse it, only the c
 $a$);
   if v_def is null then
     raise exception 'session_entitlement_sell_core: the anchor is not there exactly once' using errcode = 'DKG11';
+  end if;
+  execute v_def;
+end $patch$;
+
+-- the month of a membership is due by the same terms, and one billed ahead never before its first day. Nothing collects these
+-- invoices by itself, so no bill has to keep the day it is made; the months billed until now keep the day they were due
+do $patch$
+declare
+  v_def text := pg_get_functiondef('public.session_subscription_bill(public.session_subscriptions, text)'::regprocedure);
+begin
+  v_def := pg_temp.anchor_replace(v_def, $a$greatest(v_start, public.workspace_today(p_sub.workspace_id)),$a$, $a$greatest(v_start,
+          (select least(d.due_on, public.workspace_today(p_sub.workspace_id) + 365)
+             from public.invoice_terms_due(p_sub.workspace_id, p_sub.member_id, public.workspace_today(p_sub.workspace_id)) d)),$a$);
+  if v_def is null then
+    raise exception 'session_subscription_bill: the anchor is not there exactly once' using errcode = 'DKG11';
   end if;
   execute v_def;
 end $patch$;

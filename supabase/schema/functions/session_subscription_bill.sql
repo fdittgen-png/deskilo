@@ -22,7 +22,9 @@ begin
   select * into v_actor from public.members m where m.workspace_id = p_sub.workspace_id and m.id = p_sub.opened_by_member_id;
   v_digits := public.currency_minor_digits(p_sub.product ->> 'currency');
   insert into public.standalone_invoice_drafts (workspace_id, subject_member_id, service_date, due_on, lines)
-  values (p_sub.workspace_id, p_sub.member_id, v_start, greatest(v_start, public.workspace_today(p_sub.workspace_id)),
+  values (p_sub.workspace_id, p_sub.member_id, v_start, greatest(v_start,
+          (select least(d.due_on, public.workspace_today(p_sub.workspace_id) + 365)
+             from public.invoice_terms_due(p_sub.workspace_id, p_sub.member_id, public.workspace_today(p_sub.workspace_id)) d)),
           jsonb_build_array(jsonb_build_object(
     'line_id', v_line_id, 'description', (p_sub.product ->> 'name') || ' ' || p_period, 'quantity', '1',
     'unit_price', trim_scale((p_sub.product ->> 'price_minor')::numeric / power(10::numeric, v_digits))::text,
