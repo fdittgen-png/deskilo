@@ -103,7 +103,7 @@ class SupabasePublicDiscoveryRepository implements PublicDiscoveryRepository {
     final words = typed.trim();
     if (words.isEmpty) return null;
     final folds = await negotiator.advertises(source.origin, source.key, foldedSearch);
-    final letters = (folds ? foldForSearch(words) : words).replaceAllMapped(RegExp(r'[\\%_]'), (sign) => '\\${sign[0]}');
+    final letters = (folds ? foldForSearch(words) : words).replaceAllMapped(RegExp(r'[\\%_]'), (sign) => r'\' '${sign[0]}');
     return '%$letters%';
   }
 
