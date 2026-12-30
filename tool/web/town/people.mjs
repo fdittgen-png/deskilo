@@ -103,6 +103,7 @@ export async function letIn(context, owner, plan, many, id) {
         while (await app.has(t('eventAccept'))) {
           await app.tap(t('eventAccept'), { nth: 0 });
           await app.idle();
+          await app.sleep(1000); // the button of who is in now stays a moment, switched off
         }
         await app.press('Escape');
       });

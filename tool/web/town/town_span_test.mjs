@@ -131,6 +131,17 @@ test('a day begins only when the disk and the memory have room for it', async (t
   enough('/', { free: () => 50, pressure: () => 2 });
 });
 
+test('figures that could not be read are not called equal, and the run goes on', async (t) => {
+  const rows = [['B4', '2031-01-08', '22:00', '', 'BA', 'Supplier bill', 'MI', 'F4 · mirror once', 'H', 55]];
+  const file = { ...town(rows), Documents: [['ID', 'Seller', 'Buyer', 'Description', 'CCY', 'EUR'], [['F4', 'MI', 'BA', 'Lunch', 'EUR', 55]]] };
+  const { book, run } = scene(t, { rows, more: { windows: { renew: async () => {}, of: async () => { throw new Error('no window opens'); } } } });
+  book.write('B4', { state: 'done', gave: {} });
+  const [row] = (await run({ file })).rows;
+  assert.deepEqual([row.done, row.figures], [1, 'not read']);
+  await run({ file });
+  assert.equal(book.of('compared/BA/2031-01-08'), undefined);
+});
+
 test('a line names what it builds on: its desk, its place in the class, its tab, its document and its payment', () => {
   const Documents = [['ID', 'Seller', 'Buyer', 'Description', 'CCY', 'EUR'], [['F1', 'BA', 'Ada', 'Lease 1', 'EUR', 90], ['F2', 'BA', 'Ada', 'Desk 0 + parking 1 × 2 + kiosk 2', 'EUR', 4], ['F3', 'Mill', 'BA', 'Flour × 10', 'EUR', 30], ['F4', 'MI', 'BA', 'Lunch', 'EUR', 55]]];
   const rows = [...ROWS, ['J1', '2031-01-01', '08:00', '', 'BA', 'Join', 'Ada', 'Member', 'Ada0', 1],

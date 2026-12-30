@@ -142,6 +142,7 @@ class Day {
       await compareMemberships(context, { plan, date });
       await compareUses(context, { plan, date });
     });
+    this.unread = !!e;
     if (e) this.count('figures', e);
   }
 
@@ -173,7 +174,7 @@ class Day {
     const open = lines.filter((line) => !this.isIn(line));
     row.done = lines.length - open.length;
     row.gaps = open.map((line) => ({ line, ...(this.whyNot(line) ?? (shut ? { why: 'failed', words: 'the day was not opened: ' + firstLine(shut) } : { why: 'not reached', words: '' })) }));
-    row.figures = row.stopped ? 'stopped' : context.file ? comparedOn(book, plan.id, date) : '-';
+    row.figures = row.stopped ? 'stopped' : this.unread ? 'not read' : context.file ? comparedOn(book, plan.id, date) : '-';
     const id = 'lived/' + plan.id + '/' + date;
     row.minutes = (book.of(id)?.gave?.minutes ?? 0) + minutes;
     if (minutes > 0.05) book.write?.(id, { state: 'done', gave: { done: row.done, minutes: row.minutes } });

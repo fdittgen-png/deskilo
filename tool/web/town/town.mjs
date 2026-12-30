@@ -118,5 +118,7 @@ if (!Object.hasOwn(COMMANDS, command ?? '')) {
   console.error('a command is missing: ' + Object.keys(COMMANDS).join(', '));
   process.exitCode = 2;
 } else {
-  Promise.resolve().then(() => COMMANDS[command](rest)).catch((e) => { console.error(e.message); process.exitCode ||= 1; });
+  Promise.resolve().then(() => COMMANDS[command](rest)).catch((e) => { console.error(e.message); process.exitCode ||= 1; })
+    // everything is written by now; a helper of the browser that outlives it would keep this program waiting for ever
+    .finally(() => process.exit());
 }

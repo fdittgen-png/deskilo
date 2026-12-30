@@ -304,7 +304,8 @@ export async function compareUses(context, { plan, date }) {
       look: async () => null, // it only reads
       act: () => member.step('reads that ' + used + ' of ' + aMonth + ' classes came out of "' + product + '"', async (app) => {
         await app.press('Escape');
-        await app.tap(t('tabMoney'));
+        await app.idle();
+        if (!await app.has(t('sessionHoldingsTitle'))) await app.tap(t('sessionBookingTitle'), { exact: true, nth: 0 });
         await app.idle();
         await app.tap(t('sessionHoldingsTitle'));
         const says = t('sessionHeldUsedThisMonth', { used, quota: aMonth });
