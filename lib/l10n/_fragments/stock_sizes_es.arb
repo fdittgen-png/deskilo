@@ -1,6 +1,6 @@
 {
   "stockVariantsTicked": "Marcadas: {ticked} de {all}. Solo se crean las combinaciones marcadas.",
-  "stockVariantsTooMany": "Serían {count} combinaciones. Un artículo puede tener {max} como máximo. Elija menos valores o cree dos artículos, por ejemplo uno por tejido.",
+  "stockVariantsTooMany": "Serían {combinations} combinaciones. Un artículo puede tener {max} como máximo. Elija menos valores o cree dos artículos, por ejemplo uno por tejido.",
   "stockVariantsNone": "Elija al menos un valor y marque al menos una combinación.",
   "stockVariantsFillPrices": "Rellenar el precio hacia abajo",
   "stockVariantsFillCodes": "Numerar los códigos de barras",

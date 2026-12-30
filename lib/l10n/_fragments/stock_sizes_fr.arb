@@ -1,6 +1,6 @@
 {
   "stockVariantsTicked": "Cochées : {ticked} sur {all}. Seules les combinaisons cochées sont créées.",
-  "stockVariantsTooMany": "Cela ferait {count} combinaisons. Un article peut en avoir {max} au plus. Choisissez moins de valeurs, ou créez deux articles, par exemple un par tissu.",
+  "stockVariantsTooMany": "Cela ferait {combinations} combinaisons. Un article peut en avoir {max} au plus. Choisissez moins de valeurs, ou créez deux articles, par exemple un par tissu.",
   "stockVariantsNone": "Choisissez au moins une valeur et cochez au moins une combinaison.",
   "stockVariantsFillPrices": "Recopier le prix vers le bas",
   "stockVariantsFillCodes": "Numéroter les codes-barres",

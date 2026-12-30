@@ -1,6 +1,6 @@
 {
   "stockVariantsTicked": "Angehakt: {ticked} von {all}. Nur die angehakten Kombinationen werden angelegt.",
-  "stockVariantsTooMany": "Das wären {count} Kombinationen. Ein Artikel kann höchstens {max} haben. Wählen Sie weniger Werte, oder legen Sie zwei Artikel an, zum Beispiel einen je Stoff.",
+  "stockVariantsTooMany": "Das wären {combinations} Kombinationen. Ein Artikel kann höchstens {max} haben. Wählen Sie weniger Werte, oder legen Sie zwei Artikel an, zum Beispiel einen je Stoff.",
   "stockVariantsNone": "Wählen Sie mindestens einen Wert und haken Sie mindestens eine Kombination an.",
   "stockVariantsFillPrices": "Preis nach unten ausfüllen",
   "stockVariantsFillCodes": "Barcodes hochzählen",

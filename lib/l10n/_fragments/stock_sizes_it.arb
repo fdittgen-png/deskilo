@@ -1,6 +1,6 @@
 {
   "stockVariantsTicked": "Spuntate: {ticked} su {all}. Vengono create solo le combinazioni spuntate.",
-  "stockVariantsTooMany": "Sarebbero {count} combinazioni. Un articolo può averne al massimo {max}. Scelga meno valori, oppure crei due articoli, per esempio uno per tessuto.",
+  "stockVariantsTooMany": "Sarebbero {combinations} combinazioni. Un articolo può averne al massimo {max}. Scelga meno valori, oppure crei due articoli, per esempio uno per tessuto.",
   "stockVariantsNone": "Scelga almeno un valore e spunti almeno una combinazione.",
   "stockVariantsFillPrices": "Copia il prezzo in basso",
   "stockVariantsFillCodes": "Numera i codici a barre",
