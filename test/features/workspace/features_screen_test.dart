@@ -147,7 +147,8 @@ void main() {
     // projectTime: asked for.
     // stockRecipes: asked for.
     // businessesOnOtherServers: asked for.
-    expect(onCount, featureManifest.length - 120);
+    // systemDate: asked for.
+    expect(onCount, featureManifest.length - 121);
   });
 
   testWidgets(

@@ -106,6 +106,7 @@ const _refusalOfError = <String, HmrcRefusal>{
   'busy': HmrcRefusal.busy,
   'in_flight': HmrcRefusal.inFlight,
   'accepted_for_other_figures': HmrcRefusal.acceptedForOtherFigures,
+  'chosen_date': HmrcRefusal.chosenDate,
   'unreachable': HmrcRefusal.unreachable,
   'token': HmrcRefusal.signInAgain,
   'submission_unavailable': HmrcRefusal.unreachable,

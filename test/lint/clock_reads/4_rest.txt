@@ -1,0 +1,11 @@
+# Members, waiting lists and decisions. These functions of a business still ask the server for the time. Branch 4 puts them on business_now(<business>).
+# name | reads that belong to the business | reads that stay real (0: none)
+business_first_run | 1 | 0
+create_sample_data | 4 | 0
+me_calendar_feed_read_v1 | 2 | 0
+member_left_requests_go_on | 1 | 0
+member_term_changes_decided | 2 | 0
+my_waiting_v1 | 1 | 0
+sweep_pending_events | 8 | 0
+template_snapshot | 1 | 0
+workspace_waiting_v1 | 1 | 0

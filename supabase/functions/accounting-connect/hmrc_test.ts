@@ -97,6 +97,7 @@ function world(opts: {
   heldTenant?: string;
   fileError?: boolean;
   claim?: Record<string, unknown>;
+  claimError?: string;
   keepError?: boolean;
   hmrc?: (req: Http) => Response | Promise<Response>;
 } = {}) {
@@ -136,7 +137,10 @@ function world(opts: {
       if (fn === "release_accounting_refresh_lease") {
         return Promise.resolve({ data: null, error: null });
       }
-      if (fn === "claim_hmrc_submission_v2") {
+      if (fn === "claim_hmrc_submission_v2" && opts.claimError) {
+        return Promise.resolve({ data: null, error: { code: opts.claimError } });
+      }
+      if (fn === "claim_hmrc_sandbox_submission_v1" || fn === "claim_hmrc_submission_v2") {
         return Promise.resolve({
           data: opts.claim ?? { claimed: true },
           error: null,
@@ -266,14 +270,14 @@ Deno.test("a submission: gates, figures, obligation, return, then the receipt fi
   assertEquals(
     w.rpcs.filter((r) =>
       [
-        "claim_hmrc_submission_v2",
+        "claim_hmrc_sandbox_submission_v1",
         "record_hmrc_acceptance",
         "file_vat_declaration_hmrc_v1",
         "release_hmrc_submission",
       ].includes(r.fn)
     ).map((r) => r.fn),
     [
-      "claim_hmrc_submission_v2",
+      "claim_hmrc_sandbox_submission_v1",
       "record_hmrc_acceptance",
       "file_vat_declaration_hmrc_v1",
       "release_hmrc_submission",
@@ -325,7 +329,7 @@ Deno.test("a client figure that differs from the server's boxes, in ANY box, is 
   assertEquals(out.boxes, ["totalValueSalesExVAT"]);
   assertEquals(w.http.length, 0);
   assertEquals(
-    w.rpcs.filter((r) => r.fn === "claim_hmrc_submission_v2").length,
+    w.rpcs.filter((r) => r.fn === "claim_hmrc_sandbox_submission_v1").length,
     0,
     "nothing is claimed either",
   );
@@ -345,6 +349,15 @@ Deno.test("what is submitted is the server's boxes, whatever shape the client se
   );
 });
 
+Deno.test("the real office is claimed by its own name, and a business with a chosen date reaches it with nothing", async () => {
+  const w = world({ env: { HMRC_ENVIRONMENT: "production" }, claimError: "DKT05" });
+  const res = await handle(post(submit), w.deps);
+  assertEquals(res.status, 409);
+  assertEquals((await res.json()).error, "chosen_date");
+  assertEquals(w.rpcs.filter((r) => r.fn.startsWith("claim_hmrc")).map((r) => r.fn), ["claim_hmrc_submission_v2"]);
+  assertEquals(w.http.length, 0);
+});
+
 Deno.test("a double tap is in_flight: one claim, one POST", async () => {
   const w = world({ claim: { claimed: false, state: "in_flight" } });
   const res = await handle(post(submit), w.deps);
@@ -360,7 +373,7 @@ Deno.test("uncertain claim without a checked marker never reaches HMRC; marker t
     assertEquals(res.status, 409);
     assertEquals((await res.json()).error, "unconfirmed");
     assertEquals(w.http.length, 0);
-    assertEquals(w.rpcs.find((r) => r.fn === "claim_hmrc_submission_v2")!.args.p_recovery_marker,
+    assertEquals(w.rpcs.find((r) => r.fn === "claim_hmrc_sandbox_submission_v1")!.args.p_recovery_marker,
       typeof marker === "string" ? marker : null);
   }
 });
@@ -448,14 +461,14 @@ Deno.test("a receipt that could not be KEPT keeps the row unconfirmed and goes b
 Deno.test("an acceptance of other figures is never reused: the claim carries a digest of the submitted boxes", async () => {
   const a = world();
   await handle(post(submit), a.deps);
-  const digestA = a.rpcs.find((r) => r.fn === "claim_hmrc_submission_v2")!.args
+  const digestA = a.rpcs.find((r) => r.fn === "claim_hmrc_sandbox_submission_v1")!.args
     .p_boxes_sha256 as string;
   assertEquals(/^[0-9a-f]{64}$/.test(digestA), true);
   // The same return again gives the same digest; other lines give another.
   const again = world();
   await handle(post(submit), again.deps);
   assertEquals(
-    again.rpcs.find((r) => r.fn === "claim_hmrc_submission_v2")!.args
+    again.rpcs.find((r) => r.fn === "claim_hmrc_sandbox_submission_v1")!.args
       .p_boxes_sha256,
     digestA,
   );
@@ -472,7 +485,7 @@ Deno.test("an acceptance of other figures is never reused: the claim carries a d
   });
   await handle(post({ ...submit, boxes: otherBoxes }), b.deps);
   assertEquals(
-    b.rpcs.find((r) => r.fn === "claim_hmrc_submission_v2")!.args
+    b.rpcs.find((r) => r.fn === "claim_hmrc_sandbox_submission_v1")!.args
       .p_boxes_sha256 === digestA,
     false,
   );
@@ -502,7 +515,7 @@ Deno.test("a return with an EU acquisition is refused as such, before any claim 
   assertEquals((await res.json()).error, "acquisition_not_supported");
   assertEquals(w.http.length, 0);
   assertEquals(
-    w.rpcs.filter((r) => r.fn === "claim_hmrc_submission_v2").length,
+    w.rpcs.filter((r) => r.fn === "claim_hmrc_sandbox_submission_v1").length,
     0,
   );
 });

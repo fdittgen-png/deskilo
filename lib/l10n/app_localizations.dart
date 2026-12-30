@@ -37302,6 +37302,18 @@ abstract class AppLocalizations {
   /// **'Switch on {feature}?'**
   String featureSwitchOnTitle(String feature);
 
+  /// what the feature switch systemDate does, on the features page
+  ///
+  /// In en, this message translates to:
+  /// **'The owner of a test business chooses the date and time it stands on, goes on day by day with the jobs of each day, and goes back to real time. A business that ever had a chosen date stays a test business.'**
+  String get featureSystemDateDesc;
+
+  /// the name of the feature switch systemDate
+  ///
+  /// In en, this message translates to:
+  /// **'Date and time of a test business'**
+  String get featureSystemDateTitle;
+
   /// #1865 task recorder: the feature's description
   ///
   /// In en, this message translates to:
@@ -45393,6 +45405,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Free class places that were not paid'**
   String get instanceJobNameClassPurchaseHolds;
+
+  /// The job of the server that gives a test business whose chosen clock runs on its new day after midnight.
+  ///
+  /// In en, this message translates to:
+  /// **'Run the new day of test businesses with a running clock'**
+  String get instanceJobNameClockDays;
 
   /// Diagnostics, Jobs, and the check of the installation: what the job counter-journal-sign does, as the name of its row.
   ///
@@ -58451,6 +58469,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save as calendar file'**
   String get meCalendarDownload;
+
+  /// the due day of an invoice on which nothing is to pay any more; number is a reference
+  ///
+  /// In en, this message translates to:
+  /// **'{number} · nothing left to pay'**
+  String meCalendarDueSettled(String number);
+
+  /// the due day of an invoice of which something is still to pay; amount is formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{number} · {amount} still to pay'**
+  String meCalendarDueToPay(String number, String amount);
+
+  /// the due day of an invoice whose last payment waits for the business to accept it; number is a reference
+  ///
+  /// In en, this message translates to:
+  /// **'{number} · the payment waits for approval'**
+  String meCalendarDueWaits(String number);
 
   /// #4735 a period with no item
   ///
@@ -82830,6 +82866,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose each day of the week once.'**
   String get refusalClassWeekdays;
+
+  /// A refusal about the chosen date of a test business: The date of this business was changed meanwhile. Look at it again.
+  ///
+  /// In en, this message translates to:
+  /// **'The date of this business was changed meanwhile. Look at it again.'**
+  String get refusalClockChanged;
+
+  /// A refusal about the chosen date of a test business: The record of the chosen date stays.
+  ///
+  /// In en, this message translates to:
+  /// **'The record of the chosen date stays.'**
+  String get refusalClockKept;
+
+  /// A refusal about the chosen date of a test business: The till signs with a live signing unit. Connect a test unit before you choose a date.
+  ///
+  /// In en, this message translates to:
+  /// **'The till signs with a live signing unit. Connect a test unit before you choose a date.'**
+  String get refusalClockLiveTse;
+
+  /// A refusal about the chosen date of a test business: This time does not exist on that day, because the clocks go forward. Choose another one.
+  ///
+  /// In en, this message translates to:
+  /// **'This time does not exist on that day, because the clocks go forward. Choose another one.'**
+  String get refusalClockMissing;
+
+  /// A refusal about the chosen date of a test business: Choose a date and a time.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date and a time.'**
+  String get refusalClockNoDate;
+
+  /// A refusal about the chosen date of a test business: Choosing a date is switched off for this business.
+  ///
+  /// In en, this message translates to:
+  /// **'Choosing a date is switched off for this business.'**
+  String get refusalClockOff;
+
+  /// A refusal about the chosen date of a test business: This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first.
+  ///
+  /// In en, this message translates to:
+  /// **'This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first.'**
+  String get refusalClockOutside;
+
+  /// A refusal about the chosen date of a test business: A real business always has real time.
+  ///
+  /// In en, this message translates to:
+  /// **'A real business always has real time.'**
+  String get refusalClockReal;
+
+  /// A refusal about the chosen date of a test business: This business had a chosen date and stays a test business. Begin for real in a new one.
+  ///
+  /// In en, this message translates to:
+  /// **'This business had a chosen date and stays a test business. Begin for real in a new one.'**
+  String get refusalClockStaysTest;
+
+  /// A refusal about the chosen date of a test business: A job of the day stopped. The list of the days says which one.
+  ///
+  /// In en, this message translates to:
+  /// **'A job of the day stopped. The list of the days says which one.'**
+  String get refusalClockStopped;
+
+  /// A refusal about the chosen date of a test business: This time comes twice on that day, because the clocks go back. Say whether you mean the first or the second.
+  ///
+  /// In en, this message translates to:
+  /// **'This time comes twice on that day, because the clocks go back. Say whether you mean the first or the second.'**
+  String get refusalClockTwice;
+
+  /// A refusal about the chosen date of a test business: This business was a real one before. Create a new test business to choose a date.
+  ///
+  /// In en, this message translates to:
+  /// **'This business was a real one before. Create a new test business to choose a date.'**
+  String get refusalClockWasReal;
 
   /// A sale of an item made of others was refused because what is missing of a component is there but past its date
   ///

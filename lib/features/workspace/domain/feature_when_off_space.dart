@@ -163,4 +163,8 @@ const Map<WorkspaceFeature, WhenOff> whenOffSpace = {
     ['unit_conversion_delete_v1', 'unit_conversion_save_v1', 'workspace_unit_archive_v1', 'workspace_unit_save_v1'],
     'the creation and change of units; the list can still be read',
   ),
+  WorkspaceFeature.systemDate: Refuses(
+    ['set_workspace_clock_v1'],
+    'No date can be chosen; a date chosen before stays until it is reset.',
+  ),
 };

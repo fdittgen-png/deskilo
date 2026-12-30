@@ -22,7 +22,8 @@ enum MeCalendarKind {
   /// #4735 M3 -- a meeting the person organises or is invited to: of no business.
   meeting('meeting'),
 
-  /// A project's dated work, its first day or its last, in a business whose project book the person may read.
+  /// A project's dated work, its first day or its last, in a business whose project book the person may read; elsewhere the
+  /// work that was given to them and the time they recorded.
   project('project'),
   unknown('');
 
@@ -58,6 +59,26 @@ enum MeCalendarStanding {
     'cancelled' => calledOff,
     _ => settled,
   };
+}
+
+/// How the invoice of a due day stands.
+enum MeInvoiceDue {
+  /// The amount of the date is still to pay.
+  toPay('due'),
+
+  /// A payment for all that is left waits for the business to accept it.
+  waiting('waiting'),
+
+  /// Nothing is to pay any more.
+  settled('paid');
+
+  const MeInvoiceDue(this.wire);
+
+  /// The word the server writes as the item's state.
+  final String wire;
+
+  /// The standing [state] names; null for a word this app does not know.
+  static MeInvoiceDue? of(String state) => values.where((d) => d.wire == state).firstOrNull;
 }
 
 /// Which date of a project a project's item is.
@@ -99,6 +120,10 @@ class MeCalendarItem {
     this.role,
     this.day,
     this.about,
+    this.place,
+    this.own = false,
+    this.invoiceId,
+    this.billedAs,
   });
 
   final MeCalendarKind kind;
@@ -132,6 +157,28 @@ class MeCalendarItem {
 
   /// What a request or a decision is about; null for any other item, and where the server does not say.
   final EventType? about;
+
+  /// Where the date takes place, when it says so.
+  final String? place;
+
+  /// Work of the person themselves in a business whose project book they do not read: it opens their page Time.
+  final bool own;
+
+  /// The invoice a date is about, as the server names it; null for another kind of date and from a server that does not say.
+  final String? invoiceId;
+
+  /// Whose invoice it is, as the business names them; null where nobody says.
+  final String? billedAs;
+
+  /// The invoice a tap opens: the one the server names, else the record of the date itself, which for a reminder is no invoice.
+  String? get opensInvoice => switch (kind) {
+    MeCalendarKind.invoice || MeCalendarKind.invoiceDue => invoiceId ?? id,
+    _ => invoiceId,
+  };
+
+  /// How the invoice of a due day stands; null for another date, and from a server that names the whole amount whatever was paid.
+  MeInvoiceDue? get dueStands =>
+      kind == MeCalendarKind.invoiceDue && invoiceId != null ? MeInvoiceDue.of(state) : null;
 
   /// Whether the item is a day without an hour.
   bool get allDay => day != null;

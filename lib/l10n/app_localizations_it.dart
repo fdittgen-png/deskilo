@@ -24456,6 +24456,13 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get featureSystemDateDesc =>
+      'Il titolare di un’attività di prova sceglie la data e l’ora, avanza giorno per giorno con le operazioni di ogni giorno e torna all’ora reale. Un’attività che ha avuto una data scelta resta un’attività di prova.';
+
+  @override
+  String get featureSystemDateTitle => 'Data e ora di un’attività di prova';
+
+  @override
   String get featureTaskRecorderDesc =>
       'Consente di registrare i passaggi di un\'attività sulle schermate di questo spazio, sul proprio dispositivo, rivederli ed esportare un file senza alcun valore digitato. Nulla viene inviato. Disattivato: qui nessuno registra.';
 
@@ -30059,6 +30066,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get instanceJobNameClassPurchaseHolds =>
       'Liberare i posti dei corsi non pagati';
+
+  @override
+  String get instanceJobNameClockDays =>
+      'Eseguire il nuovo giorno delle attività di prova con l’orologio in funzione';
 
   @override
   String get instanceJobNameCounterJournalSign =>
@@ -38589,6 +38600,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get meCalendarDownload => 'Salva come file di calendario';
+
+  @override
+  String meCalendarDueSettled(String number) {
+    return '$number · niente più da pagare';
+  }
+
+  @override
+  String meCalendarDueToPay(String number, String amount) {
+    return '$number · $amount ancora da pagare';
+  }
+
+  @override
+  String meCalendarDueWaits(String number) {
+    return '$number · il pagamento attende l’approvazione';
+  }
 
   @override
   String get meCalendarEmpty => 'Niente in questi giorni.';
@@ -54901,6 +54927,51 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalClassWeekdays =>
       'Scelga ogni giorno della settimana una sola volta.';
+
+  @override
+  String get refusalClockChanged =>
+      'La data di questa attività è cambiata nel frattempo. La controlli di nuovo.';
+
+  @override
+  String get refusalClockKept => 'La traccia della data scelta resta.';
+
+  @override
+  String get refusalClockLiveTse =>
+      'La cassa firma con un’unità reale. Colleghi un’unità di prova prima di scegliere una data.';
+
+  @override
+  String get refusalClockMissing =>
+      'Quest’ora non esiste in quel giorno perché l’orologio va avanti. Ne scelga un’altra.';
+
+  @override
+  String get refusalClockNoDate => 'Scelga una data e un’ora.';
+
+  @override
+  String get refusalClockOff =>
+      'La scelta di una data è disattivata per questa attività.';
+
+  @override
+  String get refusalClockOutside =>
+      'Questa attività ha una data scelta, quindi nulla va alle autorità o alla contabilità. Torni prima all’ora reale.';
+
+  @override
+  String get refusalClockReal => 'Un’attività reale ha sempre l’ora reale.';
+
+  @override
+  String get refusalClockStaysTest =>
+      'Questa attività ha avuto una data scelta e resta di prova. Inizi davvero con una nuova.';
+
+  @override
+  String get refusalClockStopped =>
+      'Un’operazione del giorno si è fermata. L’elenco dei giorni dice quale.';
+
+  @override
+  String get refusalClockTwice =>
+      'Quest’ora c’è due volte in quel giorno perché l’orologio va indietro. Indichi se è la prima o la seconda.';
+
+  @override
+  String get refusalClockWasReal =>
+      'Questa attività era reale in passato. Crei una nuova attività di prova per scegliere una data.';
 
   @override
   String refusalComponentExpired(String component) {
