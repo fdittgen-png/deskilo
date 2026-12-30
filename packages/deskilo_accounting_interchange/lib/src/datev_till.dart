@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The till in a DATEV export: the posting engine's entries of closed days, of
-// corrections, of money given back and of money brought to the bank, as rows. Revenue goes gross to the
+// corrections, of money given back and of money brought to the bank, as rows, and with them what a movement of the bank
+// cost without a bill: the charge the bank kept of card sales is such a cost. Revenue goes gross to the
 // account a sale of its rate has in an invoice, so DATEV works out the tax the
 // same way for both. Every other line stays on the account of the books. A row
 // of DATEV has two accounts, so the debits of an entry are laid against its
@@ -24,7 +25,12 @@ const _texts = {
   PostingKind.tillRefund: 'Kassenrückzahlung',
   PostingKind.tillDeposit: 'Bareinzahlung Bank',
   PostingKind.tillCards: 'Kartenzahlungen Bank',
+  // without it the bank would hold the whole takings and not what arrived
+  PostingKind.bankCost: 'Kosten Bankbewegung',
 };
+
+/// The entries that are written among the movements of the bank; the others stand with the sales.
+const _bankMovements = {PostingKind.tillCards, PostingKind.bankCost};
 
 /// One side of a row that is not laid against the other yet.
 typedef _Leg = ({String account, String taxKey, int cents});
@@ -146,7 +152,7 @@ List<DatevBooking> _rowsOf(Posting p, List<_Leg> debit, List<_Leg> credit) {
         documentRef: p.documentNumber,
         text: '${_texts[p.kind]} ${p.documentNumber}$receipts$day',
         taxKey: debit[d].taxKey.isEmpty ? credit[c].taxKey : debit[d].taxKey,
-        journal: DatevJournal.sales,
+        journal: _bankMovements.contains(p.kind) ? DatevJournal.bank : DatevJournal.sales,
       ),
     );
     usedD += cents;
