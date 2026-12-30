@@ -141,7 +141,7 @@ void main() {
     final scheduler = _Scheduler();
     final overview = FinanceOverview(invoices: [_invoice('Europe/Zurich')]);
     final container = ProviderContainer(overrides: [
-      clockProvider.overrideWithValue(clock),
+      clockProvider.overrideWithValue(clock), realClockProvider.overrideWithValue(clock),
       dayBoundarySchedulerProvider.overrideWithValue(scheduler),
       financeOverviewProvider.overrideWith(() => _Overview(overview)),
     ]);

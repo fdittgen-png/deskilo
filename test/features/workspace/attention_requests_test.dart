@@ -106,7 +106,7 @@ void _opensOnce({required bool figures}) {
         ...attentionFromFeatures,
         waitingFiguresFromServer,
         authRepositoryProvider.overrideWithValue(FakeAuthRepository.signedIn()),
-        clockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 12, 10, 9))),
+        clockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 12, 10, 9))), realClockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 12, 10, 9))),
         testContextClients(client: server.client),
         currentWorkspaceProvider.overrideWith(
           (ref) async => const Workspace(

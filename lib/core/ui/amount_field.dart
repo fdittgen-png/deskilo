@@ -7,6 +7,7 @@
 // refused in words under the field once the person leaves it, or as soon
 // as the form asks for its problems. Nothing typed is ever deleted.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -15,6 +16,7 @@ import '../format/amount_input.dart';
 import '../i18n/format_controller.dart';
 import '../l10n/context_l10n.dart';
 import 'form_kit.dart';
+import 'lines_pasted.dart';
 
 export '../format/amount_input.dart'
     show AmountInputProblem, AmountRead, amountInputText;
@@ -47,6 +49,7 @@ class AppAmountField extends StatefulWidget {
     required this.allowNegative,
     this.fieldKey,
     this.helper,
+    this.hint,
     this.error,
     this.showProblem = false,
     this.isRequired = false,
@@ -57,6 +60,7 @@ class AppAmountField extends StatefulWidget {
     this.autofocus = false,
     this.help,
     this.locale,
+    this.onLines,
   });
 
   final TextEditingController controller;
@@ -72,6 +76,9 @@ class AppAmountField extends StatefulWidget {
   final String? fieldKey;
   final String? helper, error;
 
+  /// Shown in grey while nothing is typed, as the amount that holds then.
+  final String? hint;
+
   /// Shows the problem of the current text even while the field has the
   /// focus: set by the form once a save was refused.
   final bool showProblem;
@@ -86,6 +93,10 @@ class AppAmountField extends StatefulWidget {
 
   /// The format locale; the person's (`appFormatOf`) when null.
   final String? locale;
+
+  /// Takes several lines pasted into this field, where it stands in a list of
+  /// amounts that a spreadsheet can fill; null where it stands alone.
+  final ValueChanged<String>? onLines;
 
   @override
   State<AppAmountField> createState() => _AppAmountFieldState();
@@ -135,6 +146,14 @@ class _AppAmountFieldState extends State<AppAmountField> {
         : null;
   }
 
+  /// A browser keeps the line ends of a pasted text only in a field for several
+  /// lines, which has no keypad for numbers: a phone keeps its keypad.
+  bool get _linesInBrowser =>
+      widget.onLines != null &&
+      kIsWeb &&
+      defaultTargetPlatform != TargetPlatform.android &&
+      defaultTargetPlatform != TargetPlatform.iOS;
+
   @override
   Widget build(BuildContext context) {
     final digits = Currencies.minorDigits(widget.currency);
@@ -164,11 +183,17 @@ class _AppAmountFieldState extends State<AppAmountField> {
           autofocus: widget.autofocus,
           textAlign: TextAlign.end,
           style: const TextStyle(fontFeatures: [FontFeature.tabularFigures()]),
-          keyboardType: TextInputType.numberWithOptions(
-            decimal: digits > 0,
-            signed: widget.allowNegative,
-          ),
-          inputFormatters: const [_AmountTidy()],
+          keyboardType: _linesInBrowser
+              ? TextInputType.multiline
+              : TextInputType.numberWithOptions(
+                  decimal: digits > 0,
+                  signed: widget.allowNegative,
+                ),
+          maxLines: widget.onLines == null ? 1 : null,
+          inputFormatters: [
+            if (widget.onLines case final onLines?) LinesPasted(onLines),
+            const _AmountTidy(),
+          ],
           textInputAction: widget.textInputAction,
           onChanged: (value) {
             final key = widget.fieldKey;
@@ -180,6 +205,11 @@ class _AppAmountFieldState extends State<AppAmountField> {
           decoration: InputDecoration(
             labelText: widget.label,
             helperText: widget.helper,
+            hintText: widget.hint,
+            // a label that lies in the empty field would hide the amount
+            floatingLabelBehavior: widget.hint == null
+                ? null
+                : FloatingLabelBehavior.always,
             helperMaxLines: 3,
             errorText: _problem(),
             errorMaxLines: 3,

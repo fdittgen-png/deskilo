@@ -38,7 +38,7 @@ void main() {
   Future<ProviderContainer> make() async {
     final container = ProviderContainer(
       overrides: [
-        clockProvider.overrideWithValue(FixedClock(now)),
+        clockProvider.overrideWithValue(FixedClock(now)), realClockProvider.overrideWithValue(FixedClock(now)),
         readyWorkspaceContextProvider.overrideWith((ref) => current),
         currentWorkspaceProvider.overrideWith((ref) async => row),
         businessDayFromApp,

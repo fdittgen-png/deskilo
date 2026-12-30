@@ -148,7 +148,7 @@ Future<({_Receiving receiving, FakePurchaseOrderRepository orders})> _open(
     stockConfigCommandsProvider.overrideWithValue(config),
     stockReceivingCommandsProvider.overrideWithValue(receiving),
     servicesProvider.overrideWith((ref) async => const <ServiceItem>[]),
-    clockProvider.overrideWithValue(FixedClock(_today)),
+    clockProvider.overrideWithValue(FixedClock(_today)), realClockProvider.overrideWithValue(FixedClock(_today)),
   ]));
   await _settle(tester);
   await openOrder(tester, '2026-0001');

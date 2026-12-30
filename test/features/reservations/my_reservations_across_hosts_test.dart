@@ -123,7 +123,7 @@ class _Hosts implements MyReservationsRepository {
 List<Override> _overrides(_Hosts hosts, List<MyReservationsSource> sources) => [
       myReservationsRepositoryProvider.overrideWithValue(hosts),
       myReservationsSourcesProvider.overrideWith((ref) async => sources),
-      clockProvider.overrideWithValue(FixedClock(kTestNow)),
+      clockProvider.overrideWithValue(FixedClock(kTestNow)), realClockProvider.overrideWithValue(FixedClock(kTestNow)),
       // #2553 C4: the guest visits beside the bookings; none here.
       myGuestVisitsProvider.overrideWith((ref) async => const []),
     ];
@@ -400,7 +400,7 @@ void main() {
       MyReservationsSelection of(MyReservationsBusiness? business) => MyReservationsSelection(
         composition,
         tab: MyReservationsTab.upcoming,
-        now: at.subtract(const Duration(days: 1)),
+        nowOf: (_) => at.subtract(const Duration(days: 1)),
         business: business,
       );
       expect(of((source: 'inst-a', id: 'ws-a')).entries.map((e) => e.item.id), ['mine']);

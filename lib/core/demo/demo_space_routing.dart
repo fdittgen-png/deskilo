@@ -27,6 +27,7 @@ import '../../app/member_roles_wiring.dart';
 import '../../app/overview_today_wiring.dart';
 import '../../app/private_values_wiring.dart';
 import '../../app/setup_step_values_wiring.dart';
+import '../../app/system_date_wiring.dart';
 import '../../app/take_on_wiring.dart';
 import '../storage/resume_place_store.dart';
 import 'data/bank_statement_repository.dart';
@@ -211,7 +212,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     // #4167 — My businesses names the person's production spaces.
     businessWorkspacesFromApp,
     // #4426 — the money screens offer the business's day.
-    businessDayFromApp, businessIconFromApp,
+    businessDayFromApp, businessIconFromApp, ...systemDateFromApp,
     // #2552 XPRIV-01 — the persona's mask choice, as the app reads it.
     privateValuesFromAccount,
     // The app's own derivations over the Demo's data: the till's policies; an audience and the active settings.

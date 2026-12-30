@@ -127,7 +127,7 @@ List<Override> _overrides(
 }) => [
   myReservationsRepositoryProvider.overrideWithValue(hosts),
   myReservationsSourcesProvider.overrideWith((ref) async => sources()),
-  clockProvider.overrideWithValue(FixedClock(kTestNow)),
+  clockProvider.overrideWithValue(FixedClock(kTestNow)), realClockProvider.overrideWithValue(FixedClock(kTestNow)),
   myGuestVisitsProvider.overrideWith((ref) async => visits),
   if (session != null) sessionStateProvider.overrideWith((ref) => session),
 ];

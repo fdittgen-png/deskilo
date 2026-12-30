@@ -55,6 +55,7 @@ const realtimeTables = [
   'fee_bands',
   'packages',
   'validation_policies',
+  'workspace_clocks',
 ];
 
 /// #2019 — tables whose rows belong to exactly one workspace and matter
@@ -67,7 +68,7 @@ const workspaceScopedTables = {
   'reservations', 'levels', 'offices', 'desks', 'seats', 'plan_images',
   'events', 'event_decisions', 'ledger_entries', 'payment_intents', 'invoices', 'services',
   'accessories', 'seat_accessories', 'closure_days', 'quota_extensions',
-  'fee_bands', 'packages', 'validation_policies',
+  'fee_bands', 'packages', 'validation_policies', 'workspace_clocks',
 };
 
 /// One `postgres_changes` binding: [workspaceFilter] null means every row

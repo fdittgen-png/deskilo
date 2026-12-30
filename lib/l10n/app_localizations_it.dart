@@ -38914,6 +38914,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meDataWorkspacesTitle => 'I Suoi dati in ogni attività';
 
   @override
+  String meDateThere(String date) {
+    return 'Data lì: $date';
+  }
+
+  @override
   String get meDemoSessionBadgeHint =>
       'Sta esplorando un’attività dimostrativa. Nulla di tutto questo lascia questo dispositivo.';
 
@@ -74299,15 +74304,115 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockVariantPrice => 'Prezzo proprio (facoltativo)';
 
   @override
-  String get stockVariantsAdd => 'Aggiungere una variante';
+  String get stockVariantsFillCodes => 'Numera i codici a barre';
+
+  @override
+  String get stockVariantsFillPrices => 'Copia il prezzo in basso';
+
+  @override
+  String stockVariantsFilled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sono state compilate $count righe.',
+      one: 'È stata compilata una riga.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockVariantsFurther => 'Altri codici';
+
+  @override
+  String get stockVariantsGoesOff =>
+      'Viene disattivata al salvataggio, non eliminata. Le sue scorte e i suoi documenti restano.';
 
   @override
   String get stockVariantsHint =>
       'Una variante è un valore per ciascuna dimensione, ad esempio rosso e taglia M. La giacenza è tenuta per variante.';
 
   @override
+  String stockVariantsMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mostra altre $count righe',
+      one: 'Mostra un’altra riga',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get stockVariantsNoDimensions =>
       'Aggiungere prima una dimensione, come il colore o la taglia.';
+
+  @override
+  String get stockVariantsNone =>
+      'Scelga almeno un valore e spunti almeno una combinazione.';
+
+  @override
+  String get stockVariantsNothingToFill =>
+      'Non è stato compilato nulla. Scriva un valore nella prima riga spuntata; le righe vuote sotto lo riprendono.';
+
+  @override
+  String get stockVariantsOff => 'Disattivata, non eliminata';
+
+  @override
+  String get stockVariantsPasteCodes => 'Incolla i codici a barre';
+
+  @override
+  String get stockVariantsPasteEmpty =>
+      'Non c’è testo da incollare. Copi prima la colonna nel suo foglio di calcolo.';
+
+  @override
+  String stockVariantsPasteLeft(int count, String lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'L’elenco era troppo corto per altre $count righe: $lines.',
+      one: 'L’elenco era troppo corto per un’altra riga: $lines.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockVariantsPastePrices => 'Incolla i prezzi';
+
+  @override
+  String stockVariantsPasteShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count righe spuntate non hanno ricevuto nulla.',
+      one: 'Una riga spuntata non ha ricevuto nulla.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockVariantsPasteWide =>
+      'Sono state riprese solo le prime due colonne, come prezzo e codice a barre.';
+
+  @override
+  String stockVariantsPasted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sono state incollate $count righe.',
+      one: 'È stata incollata una riga.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stockVariantsTicked(String ticked, String all) {
+    return 'Spuntate: $ticked su $all. Vengono create solo le combinazioni spuntate.';
+  }
+
+  @override
+  String stockVariantsTooMany(String combinations, String max) {
+    return 'Sarebbero $combinations combinazioni. Un articolo può averne al massimo $max. Scelga meno valori, oppure crei due articoli, per esempio uno per tessuto.';
+  }
 
   @override
   String get stockWhenLabel => 'Quando';
@@ -75409,6 +75514,189 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get symbolTitle => 'Lettere';
+
+  @override
+  String get systemDateApply => 'Imposta questa data';
+
+  @override
+  String systemDateBanner(String moment, String zone) {
+    return 'Data scelta: $moment · $zone';
+  }
+
+  @override
+  String get systemDateChange => 'Cambia';
+
+  @override
+  String get systemDateChanges => 'Modifiche della data';
+
+  @override
+  String systemDateCode(String code) {
+    return 'Codice per l’assistenza: $code';
+  }
+
+  @override
+  String get systemDateDayItself => 'Iniziare il giorno';
+
+  @override
+  String get systemDateDays => 'Giorni e i loro lavori';
+
+  @override
+  String systemDateDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Fatto, $count creati',
+      one: 'Fatto, uno creato',
+      zero: 'Fatto, nulla era dovuto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get systemDateFailed => 'Fermato';
+
+  @override
+  String get systemDateFirstHour => 'La prima volta';
+
+  @override
+  String get systemDateGoOn => 'Continua';
+
+  @override
+  String get systemDateInForce => 'Data in vigore';
+
+  @override
+  String get systemDateIntro =>
+      'Tutto in questa azienda di prova avviene allora nel giorno che sceglie, per tutti quelli che ci lavorano: prenotazioni, fatture, cassa e lavori di ogni giorno. Nessun’altra azienda cambia.';
+
+  @override
+  String get systemDateIsReal => 'Questa azienda ha l’ora reale.';
+
+  @override
+  String systemDateLookAgain(String moment) {
+    return 'La data di questa azienda è ora $moment. Riguardi ciò che è aperto, poi salvi. Quello che ha scritto è ancora lì.';
+  }
+
+  @override
+  String get systemDateLooked => 'Ho controllato';
+
+  @override
+  String get systemDateNew => 'Nuova data';
+
+  @override
+  String get systemDateNextDay => 'Giorno dopo';
+
+  @override
+  String get systemDateNextMonth => 'Inizio del mese dopo';
+
+  @override
+  String get systemDateNoChanges => 'La data non è mai stata cambiata.';
+
+  @override
+  String get systemDateNoDays => 'Nessun giorno è ancora stato percorso.';
+
+  @override
+  String get systemDateNone =>
+      'Questa azienda ha l’ora reale e per essa non si può scegliere una data.';
+
+  @override
+  String get systemDateNotOwner =>
+      'Solo il titolare di questa azienda ne sceglie la data.';
+
+  @override
+  String get systemDateOlder => 'Un passaggio precedente';
+
+  @override
+  String get systemDatePageTitle => 'Data e ora di questa azienda di prova';
+
+  @override
+  String systemDateProgress(String done, String total) {
+    return 'Giorno $done di $total';
+  }
+
+  @override
+  String systemDateReal(String moment) {
+    return 'Ora reale: $moment';
+  }
+
+  @override
+  String get systemDateRealWord => 'Ora reale';
+
+  @override
+  String get systemDateReset => 'Torna all’ora reale';
+
+  @override
+  String get systemDateRowHint =>
+      'Scelga il giorno in cui si trova o torni all’ora reale';
+
+  @override
+  String get systemDateRunsOn => 'Prosegue da lì';
+
+  @override
+  String get systemDateRunsOnHint =>
+      'Disattivato: l’ora resta ferma finché non la cambia.';
+
+  @override
+  String get systemDateSecondHour => 'La seconda volta';
+
+  @override
+  String get systemDateStop => 'Ferma dopo questo giorno';
+
+  @override
+  String systemDateStopped(String day, String job) {
+    return 'Il $day non si è potuto finire. Questo lavoro si è fermato: $job. L’azienda si trova al giorno prima e nulla di quel giorno è rimasto. Corregga la causa e riprovi il giorno.';
+  }
+
+  @override
+  String get systemDateTakenBack => 'Annullato con il giorno';
+
+  @override
+  String get systemDateTryDay => 'Riprova il giorno';
+
+  @override
+  String get systemDateUnread =>
+      'La data di questa azienda di prova non è ancora nota. Fino ad allora non si salva nulla.';
+
+  @override
+  String systemDateWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count giorni in attesa',
+      one: 'un giorno in attesa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String systemDateWasChanged(String moment) {
+    return 'Cambiata il $moment, ora reale';
+  }
+
+  @override
+  String get systemDateWill => 'Che cosa succederà';
+
+  @override
+  String systemDateWillDays(int count, String jobs) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Vengono percorsi $count giorni',
+      one: 'Viene percorso un giorno',
+    );
+    return '$_temp0, ciascuno con i suoi lavori: $jobs.';
+  }
+
+  @override
+  String get systemDateWillKeep =>
+      'Quando torna indietro, fatture e prenotazioni mantengono la loro data.';
+
+  @override
+  String get systemDateWillNone =>
+      'Nessun giorno viene percorso e non si crea nulla.';
+
+  @override
+  String get systemDateWillStay =>
+      'L’azienda resta un’azienda di prova per sempre. Per cominciare davvero, ne crei una nuova.';
 
   @override
   String get tabCalendar => 'Calendario';

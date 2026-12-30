@@ -51,7 +51,7 @@ final class SetupStepTimingRecorderProvider
 }
 
 String _$setupStepTimingRecorderHash() =>
-    r'23863fe4172066ad7674115205af82243440b116';
+    r'6a2548171ff3970b852102b6489adba3e6f7179a';
 
 /// Records the sessions on setup step pages and reports the ones that
 /// finished their step. One per app: a page reports to it on opening and

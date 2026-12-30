@@ -78,7 +78,7 @@ void main() {
         invoice('3', currency: 'CHF', state: FinanceState.paid, due: _past),
       ],
     );
-    expect(o.overdueByCurrency(_now).keys, ['USD']);
+    expect(o.overdueByCurrency((_) => _now).keys, ['USD']);
   });
 
   test('a credit note is never late and never to pay', () {
@@ -87,7 +87,7 @@ void main() {
     final o = FinanceOverview(invoices: [credit]);
     expect(o.payable, isEmpty);
     expect(o.owedByCurrency, isEmpty);
-    expect(o.overdueByCurrency(_now), isEmpty);
+    expect(o.overdueByCurrency((_) => _now), isEmpty);
     expect(o.outstanding, [credit], reason: 'still an open document of mine');
   });
 

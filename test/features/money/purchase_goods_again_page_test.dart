@@ -67,7 +67,7 @@ Future<_Orders> _pump(WidgetTester tester, PurchaseOrder order, {bool linked = f
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        clockProvider.overrideWithValue(FixedClock(_today)),
+        clockProvider.overrideWithValue(FixedClock(_today)), realClockProvider.overrideWithValue(FixedClock(_today)),
         purchaseOrderRepositoryProvider.overrideWithValue(repo),
         counterpartsProvider.overrideWith((ref, _) async => [if (linked) _shared]),
       ],

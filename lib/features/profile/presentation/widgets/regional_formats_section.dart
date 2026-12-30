@@ -42,7 +42,7 @@ class RegionalFormatsSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = ref.watch(appFormatProvider);
-    final now = ref.watch(clockProvider).now();
+    final now = ref.watch(realClockProvider).now();
     return ListTile(
       key: const ValueKey('regional-formats'),
       leading: const RowSign(Icons.language_outlined),
@@ -77,7 +77,7 @@ class RegionalFormatsScreen extends ConsumerWidget {
     final prefs = (scoped ? stored : PersonalPreferences(defaults: stored?.defaults ?? {}))
         ?.formats(defaults) ?? defaults;
     final format = ref.watch(appFormatProvider);
-    final now = ref.watch(clockProvider).now();
+    final now = ref.watch(realClockProvider).now();
 
     Future<void> save(FormatPrefs next) => runGuarded(
           context,

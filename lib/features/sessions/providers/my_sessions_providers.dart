@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/backend/bounded_reads.dart';
 import '../../../core/backend/context_clients.dart' show ResolvedWorkspaceHost;
+import '../../../core/data/host_business_dates.dart';
 import '../../../core/data/host_composition.dart';
 import '../../../core/data/host_read.dart';
 import '../../../core/data/host_read_loop.dart';
@@ -20,6 +21,7 @@ import '../../../core/privacy/recording_providers.dart';
 import '../../../core/session/session_source.dart';
 import '../../../core/state/keeps_shown_people.dart';
 import '../../../core/state/settled_value.dart';
+import '../../../core/time/clock.dart';
 import '../application/session_booking_commands.dart';
 import '../data/host_my_sessions_repository.dart';
 import '../data/host_session_booking.dart';
@@ -95,6 +97,7 @@ class MySessionsComposer extends AsyncNotifier<MySessionsComposition> {
     final shown = state.value;
     final carried = shown != null && shown.principal == principal && filming == _filmed ? shown : null;
     _filmed = filming;
+    ref.watch(datedBusinessesProvider); // a business on another date answers for other days
     final sources = await ref.watch(mySessionsSourcesProvider.future);
     if (sources.isEmpty) return MySessionsComposition(const [], direction: query.direction, principal: principal);
     final limits = await ref.watch(mySessionsLimitsProvider.future);
@@ -114,9 +117,8 @@ class MySessionsComposer extends AsyncNotifier<MySessionsComposition> {
         write: (composition) => state = AsyncData(composition),
       ),
     );
-    final repository = ref.read(mySessionsRepositoryProvider);
     for (final source in sources) {
-      unawaited(loop.read(generation, source, () => _shown(repository.page(source, query)), first: true));
+      unawaited(loop.read(generation, source, () => _shown(_page(source, query)), first: true));
     }
     return MySessionsComposition(
       List.unmodifiable([
@@ -125,6 +127,16 @@ class MySessionsComposer extends AsyncNotifier<MySessionsComposition> {
       ]),
       direction: query.direction,
       principal: principal,
+    );
+  }
+
+  /// One page of [source], each business for the days around its own today.
+  Future<MySessionsPage> _page(PersonalSource source, HostQuery asked) {
+    final repository = ref.read(mySessionsRepositoryProvider);
+    return pageByBusinessDates<MySessionItem, MySessionsPage>(
+      source: source, query: asked, real: ref.read(realClockProvider), dated: ref.read(datedBusinessesProvider),
+      read: (query) => repository.page(source, query),
+      withItems: (page, items) => MySessionsPage(items: items, next: page.next, hasMore: page.hasMore, zones: page.zones),
     );
   }
 
@@ -147,13 +159,11 @@ class MySessionsComposer extends AsyncNotifier<MySessionsComposition> {
 
   /// The next page of every host that has one, or of host [only].
   void loadMore({String? only}) {
-    final repository = ref.read(mySessionsRepositoryProvider);
-    _loop?.loadMore(_generation, (source, cursor) => _shown(repository.page(source, query.continuedAfter(cursor))), only: only);
+    _loop?.loadMore(_generation, (source, cursor) => _shown(_page(source, query.continuedAfter(cursor))), only: only);
   }
 
   /// The first page of the failed host [installationId] again; the other hosts' sessions stay.
   void retry(String installationId) {
-    final repository = ref.read(mySessionsRepositoryProvider);
-    _loop?.retry(_generation, installationId, (source) => _shown(repository.page(source, query)));
+    _loop?.retry(_generation, installationId, (source) => _shown(_page(source, query)));
   }
 }

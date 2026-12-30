@@ -1,0 +1,20 @@
+{
+  "stockVariantsTicked": "Angehakt: {ticked} von {all}. Nur die angehakten Kombinationen werden angelegt.",
+  "stockVariantsTooMany": "Das wären {combinations} Kombinationen. Ein Artikel kann höchstens {max} haben. Wählen Sie weniger Werte, oder legen Sie zwei Artikel an, zum Beispiel einen je Stoff.",
+  "stockVariantsNone": "Wählen Sie mindestens einen Wert und haken Sie mindestens eine Kombination an.",
+  "stockVariantsFillPrices": "Preis nach unten ausfüllen",
+  "stockVariantsFillCodes": "Barcodes hochzählen",
+  "stockVariantsPastePrices": "Preise einfügen",
+  "stockVariantsPasteCodes": "Barcodes einfügen",
+  "stockVariantsFilled": "{count, plural, one{Eine Zeile wurde ausgefüllt.} other{{count} Zeilen wurden ausgefüllt.}}",
+  "stockVariantsNothingToFill": "Es wurde nichts ausgefüllt. Tippen Sie einen Wert in die erste angehakte Zeile; die leeren Zeilen darunter übernehmen ihn.",
+  "stockVariantsPasted": "{count, plural, one{Eine Zeile wurde eingefügt.} other{{count} Zeilen wurden eingefügt.}}",
+  "stockVariantsPasteLeft": "{count, plural, one{Für eine weitere Zeile war die Liste zu kurz: {lines}.} other{Für {count} weitere Zeilen war die Liste zu kurz: {lines}.}}",
+  "stockVariantsPasteShort": "{count, plural, one{Eine angehakte Zeile hat nichts bekommen.} other{{count} angehakte Zeilen haben nichts bekommen.}}",
+  "stockVariantsPasteWide": "Nur die ersten zwei Spalten wurden übernommen, als Preis und Barcode.",
+  "stockVariantsPasteEmpty": "Es ist kein Text zum Einfügen da. Kopieren Sie zuerst die Spalte in Ihrer Tabelle.",
+  "stockVariantsMore": "{count, plural, one{Eine weitere Zeile anzeigen} other{{count} weitere Zeilen anzeigen}}",
+  "stockVariantsGoesOff": "Wird beim Speichern ausgeschaltet, nicht gelöscht. Bestand und Belege bleiben.",
+  "stockVariantsOff": "Ausgeschaltet, nicht gelöscht",
+  "stockVariantsFurther": "Weitere Codes"
+}

@@ -75,7 +75,7 @@ class _PairingFlow extends ChangeNotifier {
   void start() {
     final ws = workspaceId, id = code.id;
     if (ws == null || id == null || !code.connectable) return;
-    given = ref.read(pendingBoardCodesProvider).of(ws, id, ref.read(clockProvider).now());
+    given = ref.read(pendingBoardCodesProvider).of(ws, id, ref.read(realClockProvider).now());
     if (given != null) {
       if (waitsForClaim) unawaited(Future.microtask(waitForBoard));
     } else if (usb) {

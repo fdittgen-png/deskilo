@@ -454,7 +454,7 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           financeKpiRepositoryProvider.overrideWithValue(finance),
-          clockProvider.overrideWithValue(FixedClock(DateTime(2026, 3, 20))),
+          clockProvider.overrideWithValue(FixedClock(DateTime(2026, 3, 20))), realClockProvider.overrideWithValue(FixedClock(DateTime(2026, 3, 20))),
         ],
       );
       addTearDown(container.dispose);

@@ -118,7 +118,7 @@ class _SpacePrefsNotifier extends AsyncNotifier<SpacePrefs> {
     if (!await _ready()) return null;
     final clean = name.trim();
     if (clean.isEmpty || _nameTaken(clean)) return null;
-    final id = 'g${ref.read(clockProvider).now().microsecondsSinceEpoch}';
+    final id = 'g${ref.read(realClockProvider).now().microsecondsSinceEpoch}';
     await _set(_now.copyWith(groups: [..._now.groups, SpaceGroup(id, clean)]));
     return id;
   }

@@ -64,7 +64,7 @@ class _Harness {
         taskRecorderAvailableProvider.overrideWithValue(available),
         typedFileSaverProvider.overrideWithValue(saver.call),
         // #3068 — the generated name reads the clock seam.
-        clockProvider.overrideWithValue(FixedClock(DateTime(2026, 11, 1, 14, 5))),
+        clockProvider.overrideWithValue(FixedClock(DateTime(2026, 11, 1, 14, 5))), realClockProvider.overrideWithValue(FixedClock(DateTime(2026, 11, 1, 14, 5))),
       ],
     );
   }

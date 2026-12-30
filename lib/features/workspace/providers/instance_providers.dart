@@ -41,7 +41,7 @@ final instanceTraceReportsProvider = FutureProvider.autoDispose
 final instanceTimingOverviewProvider = FutureProvider.autoDispose.family<TimingOverview, int>(
   (ref, hours) => ref
       .watch(instanceRepositoryProvider)
-      .timingOverview(since: ref.read(clockProvider).now().subtract(Duration(hours: hours))),
+      .timingOverview(since: ref.read(realClockProvider).now().subtract(Duration(hours: hours))),
   name: 'instanceTimingOverviewProvider',
 );
 
@@ -49,7 +49,7 @@ final instanceTimingOverviewProvider = FutureProvider.autoDispose.family<TimingO
 final instanceFormBreakdownProvider = FutureProvider.autoDispose.family<FormBreakdown, ({String route, int hours})>(
   (ref, q) => ref
       .watch(instanceRepositoryProvider)
-      .formBreakdown(q.route, since: ref.read(clockProvider).now().subtract(Duration(hours: q.hours))),
+      .formBreakdown(q.route, since: ref.read(realClockProvider).now().subtract(Duration(hours: q.hours))),
   name: 'instanceFormBreakdownProvider',
 );
 

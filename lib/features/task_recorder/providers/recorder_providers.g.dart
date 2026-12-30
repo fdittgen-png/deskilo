@@ -55,7 +55,7 @@ final class RecorderStoreProvider
   }
 }
 
-String _$recorderStoreHash() => r'b223c2662fac14c0abbb95e355d438d5cc8e44aa';
+String _$recorderStoreHash() => r'7948a186f57f0db0b709a3aa6edf3a6dc8e8361d';
 
 /// The signed-in account's own guides on this device (the task wizard's
 /// library); null when signed out.
@@ -104,7 +104,7 @@ final class GuideStoreProvider
   }
 }
 
-String _$guideStoreHash() => r'f8d1e309b90468bbd72cc95d8d7480891908ddff';
+String _$guideStoreHash() => r'f0ddd517f8e47dcb0df52e5c5365511b1ca426d7';
 
 /// The guides of the library, newest first.
 

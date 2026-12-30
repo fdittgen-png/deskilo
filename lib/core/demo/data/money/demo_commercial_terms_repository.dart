@@ -15,6 +15,7 @@ import '../demo_money.dart';
 import '../demo_stock_ledger.dart';
 import '../demo_stock_registry.dart';
 import '../demo_workspace_domain.dart';
+import '../till/demo_till_rules.dart' show demoTillUnstocked;
 import 'demo_issuing.dart' show demoActorOf;
 
 /// #2591 — the demo's fee bands, levels, services, packages and negotiations,
@@ -332,10 +333,11 @@ class DemoCommercialTerms implements CommercialTermsRepository {
 /// as on the server, so the till prices its keys from it and a weighed item may be sold by the amount asked.
 List<ServiceItem> demoShopServices(String workspaceId) => [
   for (final i in DemoStockLedger.items)
-    if (DemoStockRegistry.catalogue[i.id] case final c?)
+    // what has no barcode there, as the T-shirt with its sizes, has its price with the till's
+    if (DemoStockRegistry.catalogue[i.id]?.$2 ?? demoTillUnstocked[i.id] case final cents?)
       // stock managed: products (#4547), priced in the catalogue the till reads, listed under Stock, not among the services
       ServiceItem(
-        id: i.id, workspaceId: workspaceId, name: i.name, priceCents: c.$2, active: true, stockable: true,
+        id: i.id, workspaceId: workspaceId, name: i.name, priceCents: cents, active: true, stockable: true,
         // one table of services on the server: the switch the item starts with stands here too
         sellable: i.id != 'demo-item-cloths',
       ),

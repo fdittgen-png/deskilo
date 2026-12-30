@@ -7,6 +7,8 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 
+import 'business_date_gate.dart';
+
 /// The writes of this process, for every client it has.
 final ownWrites = OwnWrites();
 
@@ -40,8 +42,10 @@ class OwnWritesClient extends http.BaseClient {
   final http.Client inner;
 
   @override
-  Future<http.StreamedResponse> send(http.BaseRequest request) =>
-      ownWrites.tell(request.method, request.url, inner.send(request));
+  Future<http.StreamedResponse> send(http.BaseRequest request) async {
+    if (businessDateGate.hold(request.method, request.url, request.headers) case final date?) await date;
+    return ownWrites.tell(request.method, request.url, inner.send(request));
+  }
 
   @override
   void close() => inner.close();
