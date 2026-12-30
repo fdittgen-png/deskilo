@@ -16,6 +16,6 @@ begin
       cross join lateral jsonb_array_elements(x.leaders) y where x.entry_id = any (p_entries)
     union
     select l.practitioner_id from public.sessions s join public.session_leaders l on l.session_id = s.id
-     where s.entry_id = any (p_entries) and s.ends_at > now()));
+     where s.entry_id = any (p_entries) and s.ends_at > public.business_now(s.workspace_id)));
 end;
 $function$

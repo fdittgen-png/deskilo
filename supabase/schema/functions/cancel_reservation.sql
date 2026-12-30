@@ -38,7 +38,7 @@ begin
   update public.reservations set status = 'cancelled' where id = p_reservation_id;
   -- nothing is left to decide
   update public.events e
-     set status = 'withdrawn', decided_at = now(), payload = e.payload || jsonb_build_object('withdrawn_by', coalesce(
+     set status = 'withdrawn', decided_at = public.business_now(v_res.workspace_id), payload = e.payload || jsonb_build_object('withdrawn_by', coalesce(
            (select m.id from public.members m
              where m.workspace_id = v_res.workspace_id and m.user_id = auth.uid() and m.status = 'active'), v_res.member_id))
    where e.reservation_id = p_reservation_id and e.status = 'pending' and e.type in ('reservation', 'space_reservation');

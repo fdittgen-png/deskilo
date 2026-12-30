@@ -15,7 +15,7 @@ declare
   v_minutes numeric;
 begin
   -- a manager may still block a room that is under way
-  if (case when p_any then p_ends_at else p_starts_at end) <= now() then
+  if (case when p_any then p_ends_at else p_starts_at end) <= public.business_now(p_workspace_id) then
     perform public.refuse('DKO17', '{"reason": "past"}'::jsonb, 'this time has passed');
   end if;
   if p_any then
@@ -39,11 +39,11 @@ begin
         'this room is reserved for own work between its times only');
     end if;
   end if;
-  if p_starts_at < now() + make_interval(mins => (v_rules ->> 'notice_minutes')::int) then
+  if p_starts_at < public.business_now(p_workspace_id) + make_interval(mins => (v_rules ->> 'notice_minutes')::int) then
     perform public.refuse('DKO17', jsonb_build_object('reason', 'too_late', 'minutes', (v_rules ->> 'notice_minutes')::int),
       'this room is reserved earlier');
   end if;
-  if p_starts_at > now() + make_interval(days => (v_rules ->> 'ahead_days')::int) then
+  if p_starts_at > public.business_now(p_workspace_id) + make_interval(days => (v_rules ->> 'ahead_days')::int) then
     perform public.refuse('DKO17', jsonb_build_object('reason', 'too_early', 'days', (v_rules ->> 'ahead_days')::int),
       'this room is not reserved that far ahead');
   end if;

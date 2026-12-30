@@ -26,7 +26,7 @@ begin
   select array_agg(l.id) into v_ids
     from (select s.id from public.sessions s
            where s.workspace_id = p_workspace_id and s.service_id = p_service_id and s.state = 'scheduled'
-             and s.starts_at > now() and s.course_series_id is null
+             and s.starts_at > public.business_now(p_workspace_id) and s.course_series_id is null
              and (p_entry_id is null or s.entry_id = p_entry_id)
              and (s.offered_price_minor, s.currency) is distinct from (v_price, v_currency)
              and not exists (select 1 from public.session_bookings b where b.session_id = s.id and b.state <> 'cancelled')

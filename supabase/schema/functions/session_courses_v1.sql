@@ -23,14 +23,14 @@ begin
              'price_minor', coalesce(c.price_minor, sv.price_cents, 0), 'currency', w.currency_code,
              'vat_percent', case when v_vat then public.vat_rate_percent_at(
                coalesce(sv.vat_rate_id, public.workspace_default_vat_rate_id(p_workspace_id)),
-               (coalesce(n.first_at, now()) at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date) end,
+               (coalesce(n.first_at, public.business_now(p_workspace_id)) at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date) end,
              'join_mode', case when n.on_request then 'request' else 'direct' end,
              'first_full_at', n.first_full_at,
              -- once enrolled, the amount agreed has it taken off already
              'deduct_minor', case when h.enrolment ->> 'state' = 'active' then 0
                else public.session_course_deduct_minor(p_workspace_id, c.id, v_member, w.currency_code) end,
              'sessions', coalesce(n.sessions, '[]'::jsonb), 'enrolment', h.enrolment)
-             order by coalesce(n.first_at, now()), c.title, c.id), '[]'::jsonb)
+             order by coalesce(n.first_at, public.business_now(p_workspace_id)), c.title, c.id), '[]'::jsonb)
       from public.session_course_series c
       join public.workspaces w on w.id = c.workspace_id
       join public.services sv on sv.workspace_id = c.workspace_id and sv.id = c.service_id
@@ -43,7 +43,7 @@ begin
                jsonb_agg(jsonb_build_object('session_id', s.id, 'starts_at', s.starts_at, 'ends_at', s.ends_at, 'places_left', p.free)
                          order by s.starts_at, s.id) as sessions
           from public.sessions s, lateral (select greatest(s.capacity - public.session_places_taken(s.id), 0) as free) p
-         where s.workspace_id = p_workspace_id and s.course_series_id = c.id and s.state = 'scheduled' and s.starts_at > now()) n
+         where s.workspace_id = p_workspace_id and s.course_series_id = c.id and s.state = 'scheduled' and s.starts_at > public.business_now(p_workspace_id)) n
       left join lateral (
         select jsonb_build_object('id', e.id, 'state', e.state, 'price_minor', e.price_minor, 'currency', e.currency,
                                   'open_minor', public.session_enrolment_open_minor(e.id),

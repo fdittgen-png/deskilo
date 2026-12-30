@@ -10,10 +10,10 @@ declare
   v_id uuid;
   v_lapsed int := 0;
   v_failed int := 0;
-  v_started timestamptz := clock_timestamp();
+  v_started timestamptz := clock_timestamp(); -- real time: how long the job took
   v_failures jsonb := '[]'::jsonb;
 begin
-  for v_id in select d.id from public.session_place_purchases d where d.state = 'held' and d.hold_until <= now()
+  for v_id in select d.id from public.session_place_purchases d where d.state = 'held' and d.hold_until <= public.business_job_now() and public.business_job_serves(d.workspace_id)
                order by d.hold_until, d.id
   loop
     -- each hold in its own block: one that cannot be let go stays held for the next minute's run and never keeps the

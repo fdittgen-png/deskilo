@@ -31,7 +31,7 @@ begin
    where b.workspace_id = p_workspace_id and b.session_id = v_s.id and b.member_id = p_member_id and b.state = 'offered'
    for update;
   if v_b.id is not null then
-    if now() > v_b.offered_until then
+    if public.business_now(p_workspace_id) > v_b.offered_until then
       perform public.refuse('DKO08', '{"reason": "offer_expired"}'::jsonb, 'the place held for this person has gone');
     end if;
     -- bought rather than paid from what the person holds: the offer becomes a hold until the purchase is settled
@@ -71,11 +71,11 @@ begin
   v_rules := v_version.rules;
   -- the booking window is for bookings made ahead; a person added at the door is judged by the check-in window, and a course
   -- by the window of its first session to come
-  if not p_at_door and not v_with_course and now() < v_s.starts_at - make_interval(days => (v_rules ->> 'opens_days')::int) then
+  if not p_at_door and not v_with_course and public.business_now(p_workspace_id) < v_s.starts_at - make_interval(days => (v_rules ->> 'opens_days')::int) then
     perform public.refuse('DKO08', jsonb_build_object('reason', 'not_open',
       'opens_at', v_s.starts_at - make_interval(days => (v_rules ->> 'opens_days')::int)), 'booking is not open yet');
   end if;
-  if not p_at_door and not v_with_course and now() >= v_s.starts_at - make_interval(mins => (v_rules ->> 'closes_minutes')::int) then
+  if not p_at_door and not v_with_course and public.business_now(p_workspace_id) >= v_s.starts_at - make_interval(mins => (v_rules ->> 'closes_minutes')::int) then
     perform public.refuse('DKO08', '{"reason": "closed"}'::jsonb, 'booking this session is closed');
   end if;
   -- the same person in another session at the same time
@@ -89,7 +89,7 @@ begin
     -- a course is one place, however many sessions it has; its own sessions do not count while it is booked
     select count(distinct coalesce(b.enrolment_id, b.id))::int into v_held from public.session_bookings b join public.sessions o on o.workspace_id = b.workspace_id and o.id = b.session_id
      where b.workspace_id = p_workspace_id and b.member_id = p_member_id and b.state in ('booked', 'held', 'offered')
-       and o.starts_at > now()
+       and o.starts_at > public.business_now(p_workspace_id)
        and (not v_with_course or o.course_series_id is distinct from v_s.course_series_id);
     if v_held >= (v_rules ->> 'max_places')::int then
       perform public.refuse('DKO08', jsonb_build_object('reason', 'too_many', 'max', (v_rules ->> 'max_places')::int),

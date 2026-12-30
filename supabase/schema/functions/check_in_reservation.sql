@@ -47,13 +47,13 @@ begin
     v_leeway := greatest(v_leeway,
       make_interval(mins => split_part(v_gran, '_', 2)::int));
   end if;
-  if now() < v_res.starts_at - v_leeway
+  if public.business_now(v_res.workspace_id) < v_res.starts_at - v_leeway
      and not (v_gran in ('half_day','full_day','hours')
               and (v_res.starts_at at time zone v_tz)::date
-                  = (now() at time zone v_tz)::date) then
+                  = (public.business_now(v_res.workspace_id) at time zone v_tz)::date) then
     raise exception 'check-in window not open yet' using errcode = 'DKK17';
   end if;
-  if now() >= v_res.ends_at then
+  if public.business_now(v_res.workspace_id) >= v_res.ends_at then
     raise exception 'check-in window closed' using errcode = 'DKK18';
   end if;
 
@@ -64,7 +64,7 @@ begin
     where member_id = v_res.member_id
       and id <> v_res.id
       and status = 'checked_in'
-      and ends_at <= now();
+      and ends_at <= public.business_now(v_res.workspace_id);
   -- ...but check-ins still RUNNING elsewhere mean the member is
   -- physically somewhere else. #628: how many "elsewhere" the member
   -- may hold is the configured allowance — at allowance 1 the count
@@ -74,15 +74,15 @@ begin
     where r.member_id = v_res.member_id
       and r.id <> v_res.id
       and r.status = 'checked_in'
-      and r.ends_at > now() and not r.rented and not v_res.rented
+      and r.ends_at > public.business_now(v_res.workspace_id) and not r.rented and not v_res.rented
   ) >= public.member_simultaneous_allowance(v_res.member_id) then
     -- the client pins this substring
     raise exception 'already checked in elsewhere' using errcode = 'DKK20';
   end if;
 
-  perform public.assert_workspace_open(v_res.workspace_id, now(), now() + interval '1 minute');
+  perform public.assert_workspace_open(v_res.workspace_id, public.business_now(v_res.workspace_id), public.business_now(v_res.workspace_id) + interval '1 minute');
   update public.reservations
-    set status = 'checked_in', checked_in_at = now()
+    set status = 'checked_in', checked_in_at = public.business_now(v_res.workspace_id)
     where id = p_reservation_id;
 end;
 $function$

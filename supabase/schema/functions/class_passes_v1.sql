@@ -18,7 +18,7 @@ begin
                                            and (t.terms ->> 'until')::date >= public.workspace_today(pp.workspace_id))),
              'upcoming', (select count(*) from public.session_entitlement_uses u join public.session_bookings b on b.id = u.booking_id
                             join public.sessions s on s.id = b.session_id
-                           where u.entitlement_id = e.id and u.state = 'used' and b.state = 'booked' and s.starts_at > now()),
+                           where u.entitlement_id = e.id and u.state = 'used' and b.state = 'booked' and s.starts_at > public.business_now(s.workspace_id)),
              'notice', case when n.id is not null then public.session_withdrawal_answer(n) end)
              order by pp.created_datetime desc, pp.id)
       from public.session_place_purchases pp

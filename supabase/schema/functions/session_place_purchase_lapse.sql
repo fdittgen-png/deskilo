@@ -21,14 +21,14 @@ begin
    order by p.id for update;
   select * into v_inv from public.invoices i where i.id = v_pp.invoice_id for update;
   select * into v_pp from public.session_place_purchases d where d.id = p_purchase for update;
-  if v_pp.state <> 'held' or (not p_released and v_pp.hold_until > now()) then
+  if v_pp.state <> 'held' or (not p_released and v_pp.hold_until > public.business_now(v_pp.workspace_id)) then
     return false;
   end if;
   perform public.session_place_purchases_follow(v_pp.invoice_id);
   if (select d.state from public.session_place_purchases d where d.id = p_purchase) <> 'held' then
     return false;
   end if;
-  update public.payment_intents p set claim_withdrawn_at = now()
+  update public.payment_intents p set claim_withdrawn_at = public.business_now(v_pp.workspace_id)
    where p.workspace_id = v_pp.workspace_id and v_pp.invoice_id = any (p.claimed_invoice_ids) and p.status = 'created'
      and p.claim_withdrawn_at is null;
   -- the place before the credit note: the cancellation core takes the person's lock and then the session's, the order a
@@ -46,7 +46,7 @@ begin
                                                     md5('class_purchase_credit:' || v_pp.id::text)::uuid);
   end if;
   update public.session_place_purchases
-     set state = 'lapsed', lapsed_at = now(), lapse_reason = case when p_released then 'released' else 'expired' end,
+     set state = 'lapsed', lapsed_at = public.business_now(v_pp.workspace_id), lapse_reason = case when p_released then 'released' else 'expired' end,
          credit_note_id = v_note
    where id = v_pp.id;
   -- the pass goes with the lapsed purchase whatever it was used for: it never pays for another class

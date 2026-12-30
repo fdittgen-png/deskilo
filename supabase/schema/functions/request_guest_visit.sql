@@ -14,7 +14,7 @@ begin
   if p_starts_at is null or p_ends_at is null or p_ends_at <= p_starts_at then
     raise exception 'a visit needs a start and a later end';
   end if;
-  if p_ends_at <= now() then raise exception 'a visit in the past cannot be asked for'; end if;
+  if p_ends_at <= public.business_now(p_workspace_id) then raise exception 'a visit in the past cannot be asked for'; end if;
   if length(coalesce(p_message, '')) > 1000 then raise exception 'the message is too long'; end if;
   if not exists (select 1 from public.workspaces w where w.id = p_workspace_id)
      or not public.feature_effective(p_workspace_id, 'guestParticipation') then

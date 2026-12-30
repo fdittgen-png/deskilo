@@ -11,7 +11,7 @@ AS $function$
     join public.session_leaders l on l.practitioner_id = p.id
     join public.sessions s on s.id = l.session_id
    where p.workspace_id = p_workspace_id and p.member_id = p_member_id
-     and s.state in ('scheduled', 'held_for_payment') and s.ends_at > now()
+     and s.state in ('scheduled', 'held_for_payment') and s.ends_at > public.business_now(p_workspace_id)
      and tstzrange(s.starts_at, s.ends_at, '[)') && p_span
      and public.feature_effective(p_workspace_id, 'sessions')
 $function$

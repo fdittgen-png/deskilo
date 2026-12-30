@@ -10,7 +10,7 @@ AS $function$
   select p_b.workspace_id, p_kind, p_b.id, p_b.session_id, p_b.member_id, p_occasion, s.revision,
          case when p_kind = 'session_reminder'
               then s.starts_at - make_interval(mins => (public.setting_value(p_b.workspace_id, 'sessions.reminder_lead_minutes') #>> '{}')::int)
-              else now() end,
+              else public.business_now(p_b.workspace_id) end,
          case when p_b.paid_kind is null then '{}'::jsonb else jsonb_build_object('paid_kind', p_b.paid_kind) end
     from public.sessions s
    where s.workspace_id = p_b.workspace_id and s.id = p_b.session_id

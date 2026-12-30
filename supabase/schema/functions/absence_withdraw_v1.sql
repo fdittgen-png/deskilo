@@ -18,7 +18,7 @@ begin
   perform public.absence_unask(a.id, v_me);
   perform public.session_timetable_lock(p_workspace_id);
   select * into a from public.member_absences x where x.id = a.id for update;
-  if a.state = 'approved' and a.starts_at > now() then
+  if a.state = 'approved' and a.starts_at > public.business_now(p_workspace_id) then
     update public.member_absences set state = 'withdrawn' where id = a.id;
   elsif a.state in ('approved', 'in_force') then
     perform public.refuse('DKO19', '{"reason": "begun"}'::jsonb, 'an absence that has begun is ended by returning');

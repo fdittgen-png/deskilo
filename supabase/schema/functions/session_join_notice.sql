@@ -11,7 +11,7 @@ AS $function$
   select p_r.workspace_id,
          case p_r.state when 'accepted' then 'session_request_accepted' else 'session_request_declined' end,
          case when p_r.state = 'accepted' then p_r.booking_id end,
-         s.id, p_r.member_id, p_r.id::text, s.revision, now(),
+         s.id, p_r.member_id, p_r.id::text, s.revision, public.business_now(p_r.workspace_id),
          jsonb_strip_nulls(jsonb_build_object('join_request_id', p_r.id, 'outcome', p_r.outcome,
                                               'reason', p_r.decline_reason, 'course_series_id', p_r.course_series_id))
     from public.sessions s

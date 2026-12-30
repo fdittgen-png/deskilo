@@ -45,7 +45,7 @@ begin
     perform public.refuse('DKO04', '{"reason": "given_back"}'::jsonb, 'this session was already given back');
   end if;
   -- a booking still to come is cancelled instead: its cancellation gives the use back and frees the place
-  select b.state not in ('cancelled', 'attended', 'no_show') and s.starts_at > now() into v_upcoming
+  select b.state not in ('cancelled', 'attended', 'no_show') and s.starts_at > public.business_now(p_workspace_id) into v_upcoming
     from public.session_bookings b
     join public.sessions s on s.workspace_id = b.workspace_id and s.id = b.session_id
    where b.workspace_id = p_workspace_id and b.id = v_use.booking_id;
@@ -53,7 +53,7 @@ begin
     perform public.refuse('DKO04', '{"reason": "upcoming"}'::jsonb, 'a booking still to come is cancelled instead');
   end if;
   update public.session_entitlement_uses
-     set state = 'given_back', given_back_at = now(),
+     set state = 'given_back', given_back_at = public.business_now(p_workspace_id),
          given_back_by_member_id = public.session_caller_member(p_workspace_id), given_back_reason = v_reason
    where id = v_use.id;
   -- the booking keeps its record of what paid for it: the session was given, only the entitlement is restored

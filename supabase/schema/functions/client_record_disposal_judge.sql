@@ -30,7 +30,7 @@ AS $function$
    cross join lateral (select count(*)::integer as revisions, max(x.written_at) as last_at
                          from public.client_record_note_revisions x where x.record_id = r.id) n
     -- the client's sessions kept: booked and not cancelled, in a session that is neither a draft, cancelled nor expired
-   cross join lateral (select coalesce(bool_or(x.ends_at > now()), false) as to_come, max(x.ends_at) as last_end
+   cross join lateral (select coalesce(bool_or(x.ends_at > public.business_now(x.workspace_id)), false) as to_come, max(x.ends_at) as last_end
                          from public.session_bookings b
                          join public.sessions x on x.workspace_id = b.workspace_id and x.id = b.session_id
                         where b.workspace_id = r.workspace_id and b.member_id = r.member_id

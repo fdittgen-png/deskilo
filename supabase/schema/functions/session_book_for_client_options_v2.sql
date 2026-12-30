@@ -24,7 +24,7 @@ begin
                         'capacity', s.capacity, 'taken', public.session_places_taken(s.id)) order by s.starts_at, s.id)
                  from public.sessions s
                 where s.workspace_id = p_workspace_id and s.service_id = sv.id and s.state = 'scheduled'
-                  and s.origin <> 'appointment' and s.starts_at > now()), '[]'::jsonb)) order by lower(sv.name), sv.id)
+                  and s.origin <> 'appointment' and s.starts_at > public.business_now(p_workspace_id)), '[]'::jsonb)) order by lower(sv.name), sv.id)
         from public.services sv
        where sv.workspace_id = p_workspace_id and sv.active and sv.offered_as in ('class', 'course')), '[]'::jsonb) end);
 end;

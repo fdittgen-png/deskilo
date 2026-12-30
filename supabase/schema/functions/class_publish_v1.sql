@@ -28,7 +28,7 @@ begin
   elsif p_kind='listing' then
     perform public.session_timetable_guard(p_workspace);
     select a.* into strict s from public.sessions a join public.services v on v.id=a.service_id
-      where a.workspace_id=p_workspace and a.id=p_id and a.state='scheduled' and a.starts_at>now()
+      where a.workspace_id=p_workspace and a.id=p_id and a.state='scheduled' and a.starts_at>public.business_now(p_workspace)
         and v.offered_as='class' for update of a;
     if p_value='registered' and not public.class_open_v1(s) then raise exception 'consent required' using errcode='DKN01'; end if;
     delete from public.class_listings where session_id=p_id;

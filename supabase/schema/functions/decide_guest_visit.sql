@@ -26,7 +26,7 @@ begin
   end if;
   update public.guest_participations
      set status = case when p_accept then 'confirmed' else 'declined' end,
-         decided_at = now(), decided_by = auth.uid(),
+         decided_at = public.business_now(v.workspace_id), decided_by = auth.uid(),
          host_note = btrim(coalesce(p_host_note, '')), revision = revision + 1
    where id = v.id
   returning * into v;
