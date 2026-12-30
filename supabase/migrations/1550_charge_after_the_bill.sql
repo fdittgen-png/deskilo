@@ -1201,6 +1201,120 @@ $fn$;
 revoke execute on function public.member_charge_month_v1(uuid, uuid, text) from public, anon;
 grant execute on function public.member_charge_month_v1(uuid, uuid, text) to authenticated;
 
+-- ── 7. what is still to pay, apart from what is paid ─────────────────────
+-- What is left to pay of one purchase, as the bill itself says it, and once nothing is left the day that settled it: the last payment, offset or
+-- credit note that still stands, or the invoice that carried the claim. Null while something is left.
+create function public.purchase_obligation_standing(p_ob public.purchase_obligations, out left_cents bigint, out settled_on date)
+language plpgsql stable security definer set search_path = public as $$
+declare
+  v_inv jsonb := public.purchase_obligation_invoice(p_ob);
+begin
+  if v_inv is null then
+    select p_ob.amount_cents - coalesce(sum(a.amount_cents), 0) into left_cents
+      from public.purchase_settlement_allocations a
+     where a.workspace_id = p_ob.workspace_id and a.obligation_id = p_ob.id;
+  else
+    left_cents := 0;
+  end if;
+  if left_cents = 0 then
+    -- the day of each part is the one its bill shows
+    select greatest(max(coalesce(p.reported_paid_on, (coalesce(a.happened_at, a.created_datetime) at time zone 'UTC')::date)),
+                    ((v_inv ->> 'issued_at')::timestamptz at time zone public.workspace_zone(p_ob.workspace_id))::date)
+      into settled_on
+      from public.purchase_settlement_allocations a
+      left join public.outgoing_payments p on p.workspace_id = a.workspace_id and p.id = a.payment_id
+     where a.workspace_id = p_ob.workspace_id and a.obligation_id = p_ob.id and a.amount_cents > 0
+       and not exists (select 1 from public.purchase_settlement_allocations r where r.original_allocation_id = a.id);
+  end if;
+end;
+$$;
+revoke execute on function public.purchase_obligation_standing(public.purchase_obligations) from public, anon, authenticated;
+
+-- One of the two lists of what the space owes for its purchases, for whom purchase_payables_page_v1 answers, which stays as it is for released
+-- apps. open: the oldest due date first, those without one after them. paid: the last paid first, each with its day. A held purchase is open: it
+-- is owed, only not payable yet. A cancelled one is in neither. The cursor holds the three values the list is sorted by, so what is paid between
+-- two pages moves no other row. The open list also says what all of them together leave, each kind of creditor and each currency apart.
+create function public.purchase_payables_page_v2(
+  p_workspace_id uuid, p_list text default 'open', p_creditor_kind text default null, p_supplier_id uuid default null, p_limit integer default 50,
+  p_after_day date default null, p_after_created timestamptz default null, p_after_id uuid default null)
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+declare
+  v_wide boolean;
+  v_me uuid;
+  v_paid boolean := p_list = 'paid';
+  v_limit int := least(greatest(coalesce(p_limit, 50), 1), 200);
+  v_rows jsonb;
+  v_next jsonb;
+  v_totals jsonb;
+begin
+  if p_list is null or p_list not in ('open', 'paid') then
+    raise exception 'unknown list' using errcode = 'DKN02', detail = 'list';
+  end if;
+  if p_creditor_kind is not null and p_creditor_kind not in ('member', 'supplier') then
+    raise exception 'unknown creditor kind' using errcode = 'DKN02', detail = 'creditor_kind';
+  end if;
+  if (p_after_created is null) <> (p_after_id is null) or (p_after_day is not null and p_after_id is null) then
+    raise exception 'a cursor names its moment and its id' using errcode = 'DKN02', detail = 'cursor';
+  end if;
+  v_wide := public.has_permission(p_workspace_id, 'viewFinances')
+         or public.has_permission(p_workspace_id, 'managePurchases');
+  select m.id into v_me from public.members m
+   where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
+  if v_wide is not true and v_me is null then
+    raise exception 'unknown workspace' using errcode = 'DKN02', detail = 'workspace';
+  end if;
+  with owed as materialized (
+    select o.id, o.creditor_kind, o.currency, o.state, s.left_cents, o.created_datetime as c,
+           case when v_paid then s.settled_on else o.due_on end as day
+      from public.purchase_obligations o
+      cross join lateral public.purchase_obligation_standing(o) s
+     where o.workspace_id = p_workspace_id
+       and (v_wide or o.creditor_member_id = v_me)
+       and (p_creditor_kind is null or o.creditor_kind = p_creditor_kind)
+       and (p_supplier_id is null or o.creditor_supplier_id = p_supplier_id)
+       and o.state <> 'cancelled'
+       and (s.left_cents is not distinct from 0) = v_paid
+  ), page as (
+    select w.*, row_number() over (order by
+             case when not v_paid then w.day end asc nulls last, case when v_paid then w.day end desc nulls last,
+             case when not v_paid then w.c end asc, case when v_paid then w.c end desc,
+             case when not v_paid then w.id end asc, case when v_paid then w.id end desc) as rn
+      from owed w
+     where p_after_id is null
+        or (p_after_day is not null and w.day is null)
+        or (w.day is not distinct from p_after_day and case when v_paid then (w.c, w.id) < (p_after_created, p_after_id) else (w.c, w.id) > (p_after_created, p_after_id) end)
+        or (case when v_paid then w.day < p_after_day else w.day > p_after_day end)
+  ), shown as (
+    select g.rn, g.day, g.c, g.id, jsonb_build_object(
+             'obligation', public.purchase_obligation_json(o),
+             'paid_on', case when v_paid then g.day end,
+             'purchase', jsonb_build_object(
+               'kind', d.kind, 'state', d.state, 'category', d.category,
+               'original_reference', d.original_reference, 'received_on', d.received_on,
+               'legacy', d.legacy_qualification <> 'none')) as j
+      from page g
+      join public.purchase_obligations o on o.id = g.id
+      join public.purchase_documents d on d.workspace_id = o.workspace_id and d.id = o.purchase_id
+     where g.rn <= v_limit
+  )
+  select coalesce((select jsonb_agg(j order by rn) from shown), '[]'::jsonb),
+         (select jsonb_build_object('day', s.day, 'created', s.c, 'id', s.id) from shown s
+           where s.rn = v_limit and exists (select 1 from page g where g.rn > v_limit)),
+         case when not v_paid then coalesce((
+           select jsonb_agg(jsonb_build_object('creditor_kind', t.creditor_kind, 'currency', t.currency, 'count', t.n,
+                    'remaining_cents', t.remaining, 'held_cents', t.held) order by t.creditor_kind collate "C", t.currency collate "C")
+             -- a sum with an unknown part is unknown, not the sum of the rest
+             from (select w.creditor_kind, w.currency, count(*) as n,
+                          case when count(*) = count(w.left_cents) then sum(w.left_cents) end as remaining,
+                          case when count(*) = count(w.left_cents) then coalesce(sum(w.left_cents) filter (where w.state = 'held'), 0) end as held
+                     from owed w group by w.creditor_kind, w.currency) t), '[]'::jsonb) end
+    into v_rows, v_next, v_totals;
+  return jsonb_build_object('rows', v_rows, 'next', v_next, 'totals', v_totals);
+end;
+$$;
+revoke execute on function public.purchase_payables_page_v2(uuid, text, text, uuid, integer, date, timestamptz, uuid) from public, anon;
+grant execute on function public.purchase_payables_page_v2(uuid, text, text, uuid, integer, date, timestamptz, uuid) to authenticated;
+
 -- the rights of the functions stated again above, as they were
 revoke execute on function public.event_ledger_entry(public.events) from public, anon, authenticated;
 revoke execute on function public.record_service_charge(uuid, uuid, uuid, integer, text) from public, anon;
