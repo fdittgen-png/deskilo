@@ -1676,6 +1676,8 @@ Der Demo-Space hat drei Gebührenbänder, in Euro und inklusive Umsatzsteuer. Di
 **Gut zu wissen**
 
 - Ein Preis von 0,00 bei Überschreitung bedeutet: Zusätzliche Halbtage kosten bei Abrechnung nach Verbrauch nichts.
+- Ein Tag zählt nach der Zeit, die an ihm gebucht ist. Er nutzt zwei halbe Tage, wenn Buchungen am Vormittag und am Nachmittag beginnen oder wenn die gebuchte Zeit von einer Hälfte in die andere reicht und länger ist als die längere Hälfte des Arbeitstags; sonst einen. Bei den üblichen Zeiten nutzt 08:30 bis 17:30 zwei halbe Tage und 11:30 bis 12:30 einen.
+- Ein Space, der schon lief, als sein Server diese Regel erhielt, zählt so ab dem ersten Tag des folgenden Monats. Die Monate davor behalten ihren Auszug und ihre Rechnung. Eine Buchung, die für einen späteren Monat schon besteht, bleibt, auch wenn der Monat nicht mehr in den Tarif passt: Sie lässt sich jederzeit kürzen, verschieben oder stornieren.
 - Der Kontoauszug, den ein Mitglied sieht, zeigt dieselben Zeilen: Gebühr, enthalten, genutzt, zusätzlich, Überschreitung.
 - Preise werden inklusive Umsatzsteuer angezeigt, wenn die Umsatzsteuer aktiv ist; die Steuer wird daraus herausgerechnet.
 - Wenn Sie mit einem Mitglied andere Bedingungen vereinbaren, lesen Sie [Preisverhandlung](#preisverhandlung).

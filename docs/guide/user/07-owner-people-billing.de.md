@@ -687,6 +687,7 @@ Sie vermieten Ausstattung zu einem Platz, etwa einen Monitor oder einen Stuhl, u
 **Gut zu wissen**
 
 - Die Liste zeigt jeden Aufpreis als Betrag „pro halbem Tag“ oder **Kein Aufpreis**.
+- Der Aufpreis wird für jeden halben Tag berechnet, an dem der Platz genutzt wird: Ein ganzer Tag kostet ihn zweimal.
 - Wie Leistungen werden Zubehörteile deaktiviert, nie gelöscht.
 - Die Funktion muss unter [Funktionen](help:user.features.switch) eingeschaltet sein.
 

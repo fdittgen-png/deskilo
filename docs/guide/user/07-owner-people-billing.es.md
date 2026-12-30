@@ -687,6 +687,7 @@ Alquila equipamiento junto con un puesto, como un monitor o una silla, y cobra u
 **Conviene saber**
 
 - La lista muestra cada suplemento como un importe «por media jornada», o **Sin suplemento**.
+- El suplemento se cobra por cada media jornada de uso del puesto: un día entero lo cuesta dos veces.
 - Igual que los servicios, los accesorios se desactivan, nunca se eliminan.
 - La función debe estar activada en [Funciones](help:user.features.switch).
 
