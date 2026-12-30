@@ -16,6 +16,7 @@ import '../../directory/providers/pending_admissions_provider.dart';
 import '../../reservations/providers/reservation_providers.dart';
 import '../../sessions/providers/my_sessions_providers.dart'
     show mySessionsHostProvider, mySessionsLimitsProvider, mySessionsSourcesProvider;
+import '../../workspace/providers/workspace_providers.dart' show myWorkspacesProvider;
 import '../application/account_favorite.dart';
 import '../application/me_actions.dart';
 import '../application/me_function_commands.dart';
@@ -153,6 +154,13 @@ Future<PersonalWorkspaceRefs> personalWorkspaceRefs(Ref ref) {
   if (ref.watch(authStateProvider).value == null) {
     return Future.value(PersonalWorkspaceRefs.none);
   }
+  // A business that was just made, joined or left makes this read again, also while live updates are away. The first
+  // answer changes nothing, and the list on screen stays while the new one is read.
+  ref.listen(myWorkspacesProvider, (before, after) {
+    if (before == null || !before.hasValue || !after.hasValue) return;
+    final had = {for (final w in before.requireValue) w.id}, has = {for (final w in after.requireValue) w.id};
+    if (had.length != has.length || !had.containsAll(has)) ref.invalidateSelf();
+  });
   return ref.watch(meRepositoryProvider).myWorkspaceRefs();
 }
 
