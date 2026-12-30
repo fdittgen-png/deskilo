@@ -304,14 +304,16 @@ void seedCityBookings(
         day.day,
         9,
       ).toUtc();
-      final ends = begins.add(const Duration(hours: 8));
+      final memberId = availableMembers[(ordinal + index) % availableMembers.length];
+      // who pays for a part of the month stays half a day, so their share covers their visits
+      final ends = begins.add(Duration(hours: partTimeMembers.contains(memberId) ? 4 : 8));
       final past = !ends.isAfter(now);
       bookings.reservations.add(
         Reservation(
           id: '$prefix-book-$ordinal-$index',
           workspaceId: workspaceId,
           seatId: seat.id,
-          memberId: availableMembers[(ordinal + index) % availableMembers.length],
+          memberId: memberId,
           startsAt: begins,
           endsAt: ends,
           status: past
