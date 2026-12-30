@@ -11397,6 +11397,7 @@
   "exportSheetNameBookProfiles": "Buchhaltungsprofile",
   "exportSheetNameChargingStations": "Ladestationen",
   "exportSheetNameCheckIns": "Anwesenheit",
+  "exportSheetNameCounterGoodsShort": "Zu zählende Ware",
   "exportSheetNameCreditProducts": "Kontingentarten",
   "exportSheetNameDecisions": "Entscheidungen",
   "exportSheetNameDesks": "Tische",

@@ -30042,6 +30042,10 @@
   "@exportSheetNameCheckIns": {
     "description": "#3485 exportSheetName: the label for case 'check_ins'."
   },
+  "exportSheetNameCounterGoodsShort": "Goods to count",
+  "@exportSheetNameCounterGoodsShort": {
+    "description": "exportSheetName: the label for case 'counter_goods_short'."
+  },
   "exportSheetNameCreditProducts": "Carnet types",
   "@exportSheetNameCreditProducts": {
     "description": "#3485 exportSheetName: the label for case 'credit_products'."

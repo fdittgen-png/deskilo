@@ -33823,6 +33823,12 @@ abstract class AppLocalizations {
   /// **'Attendance'**
   String get exportSheetNameCheckIns;
 
+  /// exportSheetName: the label for case 'counter_goods_short'.
+  ///
+  /// In en, this message translates to:
+  /// **'Goods to count'**
+  String get exportSheetNameCounterGoodsShort;
+
   /// #3485 exportSheetName: the label for case 'credit_products'.
   ///
   /// In en, this message translates to:

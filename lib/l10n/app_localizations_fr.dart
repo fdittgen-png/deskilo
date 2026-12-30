@@ -22417,6 +22417,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exportSheetNameCheckIns => 'Présences';
 
   @override
+  String get exportSheetNameCounterGoodsShort => 'Marchandises à compter';
+
+  @override
   String get exportSheetNameCreditProducts => 'Carnets proposés';
 
   @override

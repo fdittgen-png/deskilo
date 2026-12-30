@@ -22400,6 +22400,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get exportSheetNameCheckIns => 'Anwesenheit';
 
   @override
+  String get exportSheetNameCounterGoodsShort => 'Zu zählende Ware';
+
+  @override
   String get exportSheetNameCreditProducts => 'Kontingentarten';
 
   @override

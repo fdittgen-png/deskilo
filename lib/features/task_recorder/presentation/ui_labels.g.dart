@@ -14076,6 +14076,7 @@ Map<String, _Getter> _part19() => {
   'exportColumnNameSlotMinutes': (l) => l.exportColumnNameSlotMinutes,
   'exportColumnNameViesVatId': (l) => l.exportColumnNameViesVatId,
   'exportSheetNameAssetValuationRows': (l) => l.exportSheetNameAssetValuationRows,
+  'exportSheetNameCounterGoodsShort': (l) => l.exportSheetNameCounterGoodsShort,
   'exportSheetNamePurchaseOrderReceipts': (l) => l.exportSheetNamePurchaseOrderReceipts,
   'exportSheetNamePurchaseOrders': (l) => l.exportSheetNamePurchaseOrders,
   'exportSheetNameWorkspaceAssets': (l) => l.exportSheetNameWorkspaceAssets,

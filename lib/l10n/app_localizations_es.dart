@@ -22314,6 +22314,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get exportSheetNameCheckIns => 'Asistencia';
 
   @override
+  String get exportSheetNameCounterGoodsShort => 'Mercancía por contar';
+
+  @override
   String get exportSheetNameCreditProducts => 'Tipos de bono';
 
   @override
