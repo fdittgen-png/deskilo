@@ -16,14 +16,16 @@ import '../../domain/accounting_format.dart' show ExportKind;
 import '../../providers/book_profile_providers.dart';
 import '../../providers/books_page_providers.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/till_sales_left_out_providers.dart';
 import '../accounting_export.dart';
 import '../accounting_export_fec.dart' show exportFormatsOf;
 import '../accounting_export_refusals.dart';
 import '../accounting_export_till_sales.dart';
+import '../export_without_invoices.dart';
 import '../invoice_actions.dart' show watchWorkspaceTaxReference;
 import '../widgets/accounting_export_sheet.dart';
 
-/// The formats of the business's country for the year of its latest document.
+/// The formats of the business's country for the year of its latest document or sale at the till.
 class BookExportStep extends ConsumerStatefulWidget {
   const BookExportStep({super.key, required this.workspaceId, required this.country, required this.onFix});
 
@@ -48,44 +50,76 @@ class _BookExportStepState extends ConsumerState<BookExportStep> {
     final BookExportStep(:workspaceId, :country, :onFix) = widget;
     final l10n = context.l10n;
     // settled: a file of the books never holds the invoices of the business open before
+    final reach = tillReachProvider((workspaceId: workspaceId, window: null));
     final standIn = readsStandIn(
       ref,
-      [invoicesProvider, bookProfilesProvider, bookYearCheckProvider(workspaceId)],
+      [invoicesProvider, bookProfilesProvider, reach, bookYearCheckProvider(workspaceId)],
       settled: true,
     );
     if (standIn != null) return standIn;
     final reference = watchWorkspaceTaxReference(ref);
     final invoices = ref.watch(shownInvoicesProvider).settled!;
-    if (invoices.isEmpty) {
+    final till = ref.watch(reach).settled!;
+    final year = exportYearOf(invoices, till.lastSale);
+    if (year == null) {
+      if (till.unread case final error?) return ExportTillUnread(error: error, onRetry: () => ref.invalidate(reach));
       return Text(l10n.invoiceAccountingExportEmpty, key: const ValueKey('books-export-empty'));
     }
     if (reference == null) return Text(l10n.accountingExportContextNotReady);
-    final year = invoices.map((i) => i.issuedAt.year).reduce((a, b) => a > b ? a : b);
     final formats = exportFormatsOf(ref, country, reference: reference);
-    final refusals = formatRefusals(
+    final hasLocalBook = localBookOf(ref.watch(bookProfilesProvider).settled!, year) != null;
+    final said = saidWithoutInvoices(
+      l10n,
       formats,
-      journalRefusalOf(context, ref.watch(bookYearCheckProvider(workspaceId)).settled),
-      country: country,
-      hasLocalBook: localBookOf(ref.watch(bookProfilesProvider).settled!, year) != null,
-      opens: (fix) => openExportFix(context, fix),
+      formatRefusals(
+        formats,
+        journalRefusalOf(context, ref.watch(bookYearCheckProvider(workspaceId)).settled),
+        country: country,
+        hasLocalBook: hasLocalBook,
+        opens: (fix) => openExportFix(context, fix),
+      ),
+      invoices: invoices,
+      year: year,
+      hasLocalBook: hasLocalBook,
     );
     return ListView(
       children: [
         Text(l10n.booksExportYear('$year'), style: Theme.of(context).textTheme.titleMedium),
-        ExportTillSales(workspaceId: workspaceId, year: year, invoices: invoices, formats: formats),
+        if (till.unread case final error?) ExportTillUnread(error: error, year: year, onRetry: () => ref.invalidate(reach)),
+        ExportTillSales(
+          workspaceId: workspaceId,
+          year: year,
+          invoices: invoices,
+          formats: formats,
+          lastTillSale: till.lastSale,
+        ),
         for (final f in formats)
           AccountingFormatTile(
             format: f,
             below: f.kind == ExportKind.frEReporting
-                ? SalesReportMonth(workspaceId: workspaceId, invoices: invoices, onMonth: (month) => _reportMonth = month)
+                ? SalesReportMonth(
+                    workspaceId: workspaceId,
+                    invoices: invoices,
+                    lastTillSale: till.lastSale,
+                    onMonth: (month) => _reportMonth = month,
+                  )
                 : null,
-            refusal: refusals[f.id],
+            refusal: said.refusals[f.id],
+            note: said.notes[f.id],
             // a step of this page is chosen here; any other place is a page of its own
             onFix: (fix) => switch (fix.step) {
               final step? => onFix(step),
               null => unawaited(context.push(fix.route!)),
             },
-            onChosen: () => unawaited(exportAccountingFile(context, ref, invoices, label: '$year', format: f, reportMonth: _reportMonth)),
+            // the file is of the year this page says, whatever the till answers by then
+            onChosen: () => unawaited(exportAccountingFile(
+              context,
+              ref,
+              invoices,
+              label: '$year',
+              format: f,
+              days: (window: (from: DateTime(year), to: DateTime(year, 12, 31)), reportMonth: _reportMonth),
+            )),
           ),
       ],
     );

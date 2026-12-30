@@ -717,6 +717,7 @@ Una declaración que usted presentó antes de que la caja estuviera en ella no c
 
 - **En una declaración pueden faltar facturas.** La declaración nombra cada una, y antes de presentar la aplicación le pregunta: consulte [Facturas que faltan en la declaración de IVA](help:user.money.vat.left-out).
 - Solo existe con el régimen de sujeto a IVA. La nota de arriba indica cuándo se devenga el IVA del periodo.
+- **El informe de IVA contiene la caja igual que la declaración**: una línea por cada día cerrado de una caja, por cada día que nadie cerró y por cada corrección, con su tipo y el número que tiene en sus libros. Los días sin cerrar, y lo que no está ni en la lista ni en la declaración, se nombran con su importe.
 - El servidor calcula los importes a partir de las facturas, de los cobros registrados uno a uno y del devengo de cada factura. Cada tipo se desglosa por categoría: tipo general, inversión del sujeto pasivo, exenta y tipo cero quedan separadas. Las facturas de agrupación se excluyen; su cobro cuenta para las facturas que agrupan.
 - **Las ventas sin IVA** figuran separadas por su clase en las declaraciones de Alemania, Francia, Suiza y España: bienes vendidos al extranjero, servicios para clientes en el extranjero, trabajos en inmuebles en el extranjero, ventas en las que el cliente debe el IVA y ventas exentas. Las declaraciones del Reino Unido e Italia cuentan los trabajos en inmuebles en el extranjero en el total de las ventas. Una declaración ya presentada conserva sus casillas. Si una declaración está preparada pero no presentada, prepárela de nuevo.
 - En los demás países, **los trabajos en inmuebles en el extranjero** figuran en una línea aparte, con su importe sin IVA. Tributan donde está el inmueble y no figuran en ninguna casilla de la declaración. Indique el importe donde su oficina tributaria lo pida; en caso de duda, pregunte a su gestor.
@@ -1752,7 +1753,7 @@ El programa de su gestor conoce sus diarios por sus propios códigos, y usted qu
 
 Entrega a su gestor las facturas y los pagos del año.
 
-Lo que usted vende en caja todavía no está en estos archivos. Antes de que elija un archivo, la aplicación dice cuántas ventas faltan y su total, y la carpeta para su asesor también lo dice; el informe del día tiene las cifras para los libros.
+Los archivos hechos a partir de los libros contienen los días cerrados de la caja. La lista para su asesor (CSV) tiene una línea por cada día cerrado y tipo de IVA y una por cada corrección; una factura pagada en caja figura una sola vez, como factura. Los demás archivos hechos a partir de las facturas no contienen ninguna venta en caja: antes de que elija un archivo, la aplicación dice cuántas faltan y su total. Un día que no ha cerrado todavía no está en los libros ni en la lista, y la carpeta para su asesor lo dice. Si usted solo vende en caja, también obtiene sus archivos: son del año más reciente con una factura o una venta en caja.
 
 <p><img src="images/user-invoicing-accounting-export.es.jpg" width="280"></p>
 

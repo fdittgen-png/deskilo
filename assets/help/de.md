@@ -8198,6 +8198,7 @@ Sie möchten wissen, welche Einstellung wo liegt und wer sie ändern darf.
 
 - Wer das Recht hat, Mitglieder zu verwalten, pausiert eine Mitgliedschaft, reaktiviert sie und ändert das Abo. Lässt Ihr Unternehmen eine solche Änderung bestätigen, wartet sie, bis jemand darüber entschieden hat. Was geschieht, wenn die Tage aufgebraucht sind, und die Mit-Inhaberschaft liegen beim Inhaber. Administratoren legen die Buchungslimits fest.
 - Die Mitgliedschaft eines Inhabers wird nicht pausiert: Er übergibt das Unternehmen zuerst. Das Konto eines Inhabers oder Mit-Inhabers wird kein Kiosk-Gerät.
+- Wer auf die Aufnahme wartet, wird durch die Entscheidung über den Beitritt aufgenommen. Das gilt auch für jemanden, der ausgetreten ist und zurückgeholt wird: Lässt Ihr Unternehmen Beitritte bestätigen, wartet die Person bei den Anfragen, und wer gefragt hat, entscheidet nicht allein. Nach der Aufnahme hat sie, was ein neues Mitglied hat. Wird die Anfrage abgelehnt, bleibt ihr Eintrag, wie er war.
 - Ihre eigenen Limits oder Ihre eigene Mit-Inhaberschaft können Sie nie ändern.
 - Die meisten dieser Zeilen gibt es nur bei aktiven Mitgliedern.
 
@@ -9485,6 +9486,7 @@ Eine Meldung, die Sie abgegeben haben, bevor die Kasse darin stand, ändert sich
 
 - **In einer Voranmeldung können Rechnungen fehlen.** Sie nennt jede einzelne, und vor der Abgabe fragt die App nach: siehe [Rechnungen, die in der Voranmeldung fehlen](help:user.money.vat.left-out).
 - Es gibt sie nur beim Regime „umsatzsteuerpflichtig“. Der Hinweis oben sagt, wann die Umsatzsteuer des Zeitraums entsteht.
+- **Der MwSt-Bericht enthält die Kasse wie die Voranmeldung**: eine Zeile für jeden abgeschlossenen Tag einer Kasse, für jeden nicht abgeschlossenen Tag und für jede Korrektur, mit ihrem Steuersatz und der Nummer aus Ihren Büchern. Nicht abgeschlossene Tage und alles, was weder in der Liste noch in der Voranmeldung steht, werden mit ihrem Betrag genannt.
 - Der Server berechnet die Beträge aus den Rechnungen, den einzeln erfassten Zahlungseingängen und dem Steuerzeitpunkt jeder Rechnung. Jeder Steuersatz wird nach Kategorie aufgeteilt: Regelsatz, Reverse Charge, steuerfrei und Nullsatz bleiben getrennt. Sammelrechnungen bleiben außen vor; ihre Zahlung zählt für die zusammengefassten Rechnungen.
 - **Umsätze ohne MwSt.** stehen in den Voranmeldungen von Deutschland, Frankreich, der Schweiz und Spanien nach ihrer Art getrennt: ins Ausland verkaufte Waren, Leistungen für Kunden im Ausland, Arbeiten an Gebäuden im Ausland, Umsätze, für die der Kunde die MwSt. schuldet, und steuerfreie Umsätze. Die Voranmeldungen des Vereinigten Königreichs und Italiens zählen Arbeiten an Gebäuden im Ausland in der Summe der Umsätze mit. Eine bereits eingereichte Voranmeldung behält ihre Felder. Ist eine Voranmeldung vorbereitet, aber nicht eingereicht, bereiten Sie sie noch einmal vor.
 - In jedem anderen Land stehen **Arbeiten an Gebäuden im Ausland** in einer eigenen Zeile, mit ihrem Betrag ohne MwSt. Sie werden dort besteuert, wo das Gebäude steht, und stehen in keinem Feld der Voranmeldung. Tragen Sie den Betrag dort ein, wo Ihr Finanzamt danach fragt; fragen Sie im Zweifel Ihre Steuerberatung.
@@ -10434,7 +10436,7 @@ Die Software Ihrer Steuerberatung kennt Ihre Journale unter eigenen Codes, und j
 
 Sie übergeben Ihrer Buchhaltung die Rechnungen und Zahlungen des Jahres.
 
-Was Sie an der Kasse verkaufen, steht noch nicht in diesen Dateien. Bevor Sie eine Datei wählen, sagt die App, wie viele Verkäufe fehlen und wie hoch ihre Summe ist; auch im Ordner für Ihr Steuerbüro steht es. Die Zahlen für die Bücher stehen im Tagesbericht.
+Die Dateien aus den Büchern enthalten die abgeschlossenen Tage der Kasse. Die Liste für Ihr Steuerbüro (CSV) hat eine Zeile für jeden abgeschlossenen Tag und Steuersatz und eine für jede Korrektur; eine an der Kasse bezahlte Rechnung steht darin einmal, als Rechnung. Die übrigen Dateien aus Rechnungen enthalten keinen Verkauf an der Kasse: Bevor Sie eine Datei wählen, sagt die App, wie viele fehlen und wie hoch ihre Summe ist. Ein Tag, den Sie nicht abgeschlossen haben, steht noch nicht in den Büchern und nicht in der Liste; der Ordner für Ihr Steuerbüro sagt es. Auch wenn Sie nur an der Kasse verkaufen, erhalten Sie Ihre Dateien: Sie gelten für das neueste Jahr mit einer Rechnung oder einem Verkauf an der Kasse.
 
 ![](assets/help/images/user-invoicing-accounting-export.de.b8fa17aa9.jpg)
 

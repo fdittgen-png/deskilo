@@ -30,6 +30,9 @@ begin
       md5(jsonb_build_array(p_member_id, p_status)::text));
     if v_answer is not null then return v_answer; end if;
   end if;
+  if v_m.status = 'pending' then
+    raise exception 'whoever waits to be let in is let in by the join decision' using errcode = 'DKM02';
+  end if;
   if v_m.is_owner then raise exception 'an owner hands the workspace over first' using errcode = 'DKN01'; end if;
   -- a member who left comes back as a new member, never paused
   if v_m.status = 'exited' and p_status = 'paused' then
@@ -43,14 +46,18 @@ begin
   v_payload := jsonb_build_object('member_id', p_member_id, 'before', v_m.status, 'after', p_status);
   if v_id is not null then
     v_answer := jsonb_build_object('pending', true, 'event_id', v_id);
+  elsif v_m.status = 'exited' and p_status = 'active'
+        and (public.validation_requires(v_ws, 'member_join', 0) or not public.validation_requires(v_ws, 'member_status_change', 0)) then
+    -- where joining is confirmed, the join decision alone; where only a change of status is, the return waits as one below
+    v_answer := public.member_taken_back(p_member_id, v_actor.id);
+    if not public.validation_requires(v_ws, 'member_join', 0) then
+      perform public.record_applied_event(v_ws, 'member_status_change', v_actor.id, p_member_id, v_payload);
+    end if;
   elsif public.validation_requires(v_ws, 'member_status_change', 0) then
     insert into public.events (workspace_id, type, action, actor_member_id, subject_member_id, payload, status)
     values (v_ws, 'member_status_change', 'submitted', v_actor.id, p_member_id, v_payload, 'pending') returning id into v_id;
     v_answer := jsonb_build_object('pending', true, 'event_id', v_id);
   else
-    if v_m.status = 'exited' and p_status = 'active' then
-      perform public.member_return_as_new(p_member_id);
-    end if;
     update public.members set status = p_status where id = p_member_id;
     perform public.record_applied_event(v_ws, 'member_status_change', v_actor.id, p_member_id, v_payload);
     -- which months stay due and the first a pause frees

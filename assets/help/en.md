@@ -8198,6 +8198,7 @@ You want to know which setting lives where, and who may change it.
 
 - Whoever holds the right to manage members pauses a membership, takes it up again and changes the subscription. If your business has such a change confirmed, it waits until somebody has decided on it. What happens when the days run out and co-ownership belong to the owner. Administrators set the booking limits.
 - An owner's membership is not paused: the owner hands the business over first. An owner's or a co-owner's account does not become a kiosk device.
+- Who waits to be let in is let in by the join decision. Somebody who left and is taken back is let in by it too: where your business confirms who joins, they wait among the requests, and the one who asked does not decide alone. Once let in, they have what a new member has. If the request is declined, their record stays as it was.
 - You can never change your own limits or co-ownership.
 - Only active members offer most of these rows.
 
@@ -9485,6 +9486,7 @@ A return you declared before the till was in it does not change. The page says h
 
 - **Bills can be missing from a return.** The return names each one, and filing asks you first: see [Bills missing from the VAT return](help:user.money.vat.left-out).
 - It exists only under the VAT-registered regime. The note at the top says when the period's VAT falls due.
+- **The VAT report holds the till as the return does**: one line for each closed day of a till, for each day nobody closed and for each correction, with its rate and the number it has in your books. Days not closed, and what neither the list nor the return holds, are named with their amount.
 - The server computes the figures, from the invoices, the payments recorded one by one and each invoice's tax point. Each rate is split by category: standard, reverse charge, exempt and zero-rated stay apart. Settlements are left out; their payment counts for the invoices they regroup.
 - **Sales without VAT** stand apart by their kind in the returns of Germany, France, Switzerland and Spain: goods sold abroad, services for customers abroad, work on buildings abroad, sales for which the customer owes the VAT, and exempt sales. The returns of the United Kingdom and Italy count work on buildings abroad in their total of sales. A return you have already filed keeps its boxes. If a return is prepared but not filed, prepare it again.
 - In every other country, **work on buildings abroad** stands on a line of its own, with its amount before VAT. It is taxed where the building stands and is in no box of the return. Enter the amount where your tax office asks for it; when in doubt, ask your tax adviser.
@@ -10434,7 +10436,7 @@ Your accountant's software knows your journals by its own codes, and you want ev
 
 You hand the year's invoices and payments to your accountant.
 
-What you sell at the till is not in these files yet. The app says how many sales are missing and their total before you choose a file, and the folder for your accountant says it too; the day report has the figures for the books.
+The files written from the books hold the closed days of the till. The list for your accountant (CSV) has a line for each closed day and VAT rate and one for each correction; an invoice paid at the till is in it once, as the invoice. The other files made from invoices hold no sale at the till: before you choose a file, the app says how many are missing and their total. A day you have not closed is not in the books or in the list yet, and the folder for your accountant says so. If you sell only at the till, you get your files too: they are for the newest year with an invoice or a sale at the till.
 
 ![](assets/help/images/user-invoicing-accounting-export.en.b8fa17aa9.jpg)
 

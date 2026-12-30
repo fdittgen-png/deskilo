@@ -88,9 +88,8 @@ reset role;
 select set_config('deskilo.j.ma', pg_temp.member('a2')::text, true);
 select set_config('deskilo.j.mb', pg_temp.member('a3')::text, true);
 select pg_temp.act_as('00000000-0000-4000-8000-0000001974a1');
-select is((public.request_member_status_change(current_setting('deskilo.j.ma')::uuid, 'active')->>'pending')
-       || (public.request_member_status_change(current_setting('deskilo.j.mb')::uuid, 'active')->>'pending'),
-  'falsefalse', 'the owner admits both');
+select lives_ok($$ select public.decide_workspace_application(current_setting('deskilo.j.ma')::uuid, true),
+                          public.decide_workspace_application(current_setting('deskilo.j.mb')::uuid, true) $$, 'the owner admits both');
 
 -- Booking, read back, and the same seat refused to the second member.
 reset role;

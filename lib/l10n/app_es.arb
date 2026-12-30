@@ -11387,6 +11387,7 @@
   "@exportNoCompleteBooks": {
     "description": "#1868 - accounting capability: no complete posted books"
   },
+  "exportNoInvoiceInYear": "No hay ninguna factura en {year}. Este archivo se hace con las facturas y no contendría ninguna venta en caja.",
   "exportSheetNameAbout": "Acerca de esta exportación",
   "exportSheetNameAssetValuationBatches": "Valoraciones de activos",
   "exportSheetNameAssetValuationRows": "Líneas de valoración",
@@ -11464,6 +11465,8 @@
   "exportSheetNameWorkspaceFieldDefinitions": "Preguntas",
   "exportSheetNameWorkspaceFieldValues": "Respuestas",
   "exportSheetNameWorkspaceRoleMembers": "Titulares de roles",
+  "exportTillUnread": "No se han podido leer las ventas en caja, así que no se sabe si hay algo que exportar. Inténtelo de nuevo.",
+  "exportTillYearUnread": "No se han podido leer las ventas en caja. Estos son los archivos de {year}, el año de la última factura. Aquí faltaría un año posterior en el que solo se vendió en caja.",
   "exportUncertifiedSoftware": "Generado según la especificación publicada, pero DesKilo no es software certificado en este país — consulte con su asesor si se le exige.",
   "@exportUncertifiedSoftware": {
     "description": "#669 - accounting export formats"
@@ -14293,6 +14296,7 @@
   "handoffPayments": "Pagado: {confirmed} confirmado, {pending} pendiente",
   "handoffRowMismatch": "Las filas del archivo no coinciden con los documentos ({detail})",
   "handoffSave": "Guardar archivo e informe",
+  "handoffTillLines": "{count, plural, one{{count} línea de la caja} other{{count} líneas de la caja}}",
   "handoffTitle": "Antes de guardar",
   "handoffTransfersQuoted": "El informe cita la lista de transferencias del año: {files, plural, one{{files} archivo entregado} other{{files} archivos entregados}} y {deliveries, plural, one{{deliveries} documento enviado} other{{deliveries} documentos enviados}} a una conexión, cada uno con su SHA-256",
   "handoffUnsupportedCurrency": "{number}: su moneda no tiene un número de decimales verificado",
@@ -27055,6 +27059,7 @@
   },
   "refusalMasterReference": "La aplicación no conoce este país, esta moneda o este idioma: elíjalo de la lista.",
   "refusalMemberReturnsAsNew": "Un miembro que se fue vuelve como miembro nuevo: actívelo para darle de nuevo la bienvenida.",
+  "refusalMemberWaitsForJoinDecision": "Esta persona espera ser admitida. Lo decide su solicitud de ingreso, entre las solicitudes.",
   "refusalMoneyLocaleLocked": "La moneda y el país quedan fijados en cuanto el espacio ha emitido un documento o registrado dinero. No se ha guardado nada.",
   "@refusalMoneyLocaleLocked": {
     "description": "#2332: refusalMoneyLocaleLocked"
@@ -41623,6 +41628,34 @@
   "vatReportPositions": "Posiciones",
   "@vatReportPositions": {
     "description": "#878 VAT review / report: vatReportPositions"
+  },
+  "vatReportTill": "Caja {name}",
+  "@vatReportTill": {
+    "description": "VAT report: who bought, for the sales of one day at a till; name is the name of the till",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vatReportTillUnread": "No se ha hecho la lista: no se han podido leer las ventas de la caja y, sin ellas, no coincidiría con la declaración. Inténtelo de nuevo.",
+  "@vatReportTillUnread": {
+    "description": "Said instead of the VAT report when the sales at the till could not be read"
+  },
+  "vatReportTillUnsplit": "{count, plural, one{{count} recibo de la caja no indica ningún tipo de IVA y no está ni en esta lista ni en la declaración: {numbers}, {amount}.} other{{count} recibos de la caja no indican ningún tipo de IVA y no están ni en esta lista ni en la declaración: {numbers}, {amount} en total.}}",
+  "@vatReportTillUnsplit": {
+    "description": "Under the VAT report: receipts of the till that keep no VAT rate; numbers is their list, amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "numbers": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "vatReportTotals": "Totales del periodo",
   "@vatReportTotals": {

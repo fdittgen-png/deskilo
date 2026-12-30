@@ -8198,6 +8198,7 @@ Vous voulez savoir quel réglage se trouve où, et qui peut le modifier.
 
 - Toute personne qui a le droit de gérer les membres met une adhésion en pause, la réactive et change l'abonnement. Si votre entreprise fait confirmer un tel changement, il attend que quelqu'un ait décidé. Ce qui se passe quand les jours sont épuisés et la copropriété relèvent du propriétaire. Les administrateurs fixent les limites de réservation.
 - L'adhésion d'un propriétaire n'est pas mise en pause : il transmet d'abord l'entreprise. Le compte d'un propriétaire ou d'un copropriétaire ne devient pas une borne.
+- Qui attend d'être admis l'est par la décision d'adhésion. Il en va de même pour une personne partie que l'on reprend : si votre entreprise fait confirmer les adhésions, elle attend parmi les demandes, et la personne qui a demandé ne décide pas seule. Une fois admise, elle a ce qu'a un nouveau membre. Si la demande est refusée, sa fiche reste comme elle était.
 - Vous ne pouvez jamais modifier vos propres limites ni votre propre copropriété.
 - La plupart de ces lignes ne sont proposées que pour les membres actifs.
 
@@ -9485,6 +9486,7 @@ Une déclaration que vous avez déposée avant que la caisse y figure ne change 
 
 - **Des factures peuvent manquer dans une déclaration.** Elle nomme chacune d'elles, et l'application vous interroge avant le dépôt : voir [Les factures absentes de la déclaration de TVA](help:user.money.vat.left-out).
 - Elle n'existe que sous le régime des assujettis à la TVA. La note en haut indique quand la TVA de la période devient exigible.
+- **Le rapport de TVA contient la caisse comme la déclaration** : une ligne pour chaque journée clôturée d’une caisse, pour chaque journée que personne n’a clôturée et pour chaque correction, avec son taux et le numéro qu’elle porte dans vos livres. Les journées non clôturées, et ce qui ne figure ni dans la liste ni dans la déclaration, sont nommés avec leur montant.
 - Le serveur calcule les montants, à partir des factures, des encaissements enregistrés un à un et de l'exigibilité de chaque facture. Chaque taux est ventilé par catégorie : taux normal, autoliquidation, exonération et taux zéro restent séparés. Les factures de regroupement sont écartées ; leur paiement compte pour les factures qu'elles regroupent.
 - **Les ventes sans TVA** figurent séparément selon leur nature dans les déclarations de l'Allemagne, de la France, de la Suisse et de l'Espagne : biens vendus à l'étranger, services pour des clients à l'étranger, travaux sur des immeubles à l'étranger, ventes pour lesquelles le client doit la TVA et ventes exonérées. Les déclarations du Royaume-Uni et de l'Italie comptent les travaux sur des immeubles à l'étranger dans le total des ventes. Une déclaration déjà déposée garde ses cases. Si une déclaration est préparée mais pas déposée, préparez-la de nouveau.
 - Dans les autres pays, **les travaux sur des immeubles à l'étranger** figurent sur une ligne à part, avec leur montant hors TVA. Ils sont taxés là où se trouve l'immeuble et ne figurent dans aucune case de la déclaration. Inscrivez ce montant là où votre administration fiscale le demande ; en cas de doute, demandez à votre conseiller fiscal.
@@ -10434,7 +10436,7 @@ Le logiciel de votre comptable connaît vos journaux sous ses propres codes, et 
 
 Vous remettez à votre comptable les factures et les paiements de l'année.
 
-Ce que vous vendez à la caisse n’est pas encore dans ces fichiers. Avant que vous choisissiez un fichier, l’application dit combien de ventes manquent et leur total, et le dossier pour votre comptable le dit aussi ; le rapport de journée a les chiffres pour les comptes.
+Les fichiers établis à partir des livres contiennent les journées clôturées de la caisse. La liste pour votre comptable (CSV) a une ligne pour chaque journée clôturée et chaque taux de TVA, et une pour chaque correction ; une facture payée à la caisse y figure une seule fois, comme facture. Les autres fichiers établis à partir des factures ne contiennent aucune vente à la caisse : avant que vous choisissiez un fichier, l’application dit combien il en manque et leur total. Une journée que vous n’avez pas clôturée n’est encore ni dans les livres ni dans la liste, et le dossier pour votre comptable le dit. Si vous ne vendez qu’à la caisse, vous obtenez aussi vos fichiers : ils portent sur l’année la plus récente avec une facture ou une vente à la caisse.
 
 ![](assets/help/images/user-invoicing-accounting-export.fr.b8fa17aa9.jpg)
 
