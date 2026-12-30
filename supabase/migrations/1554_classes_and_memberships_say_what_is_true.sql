@@ -145,7 +145,7 @@ $fn$;
 revoke execute on function public.invoice_maturity_freeze() from public, anon, authenticated;
 
 -- a pass sold at the desk is due by the terms, within the year of its issue a document allows; one bought online the same day
--- restates 1552
+-- restates 1236: 22 of 97 lines change
 CREATE OR REPLACE FUNCTION public.session_entitlement_sell_core(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product_id uuid, p_credit_reason text, p_actor members)
  RETURNS jsonb
  LANGUAGE plpgsql
