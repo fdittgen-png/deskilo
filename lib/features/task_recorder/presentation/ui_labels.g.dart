@@ -12609,6 +12609,7 @@ Map<String, _Getter> _part17() => {
   'handoverTermHint': (l) => l.handoverTermHint,
   'helpHintReserve': (l) => l.helpHintReserve,
   'helpTopicAlreadyHere': (l) => l.helpTopicAlreadyHere,
+  'helpTopicReportedPayments': (l) => l.helpTopicReportedPayments,
   'hmrcBox9': (l) => l.hmrcBox9,
   'holidayImportConfirmRefresh': (l) => l.holidayImportConfirmRefresh,
   'holidayNationalDay': (l) => l.holidayNationalDay,

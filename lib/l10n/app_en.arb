@@ -37517,6 +37517,10 @@
   "@helpTopicReportEditor": {
     "description": "Shown as the topic of a help symbol in invoice template sheet (money), and 1 other place."
   },
+  "helpTopicReportedPayments": "Refunds, disputes and fees",
+  "@helpTopicReportedPayments": {
+    "description": "What the help symbol on the page of an online payment and in its form is about: the heading of the section in the guide."
+  },
   "helpTopicScheduledExpenses": "Scheduled expenses",
   "@helpTopicScheduledExpenses": {
     "description": "Shown as the topic of a help symbol in expense schedule sheet (money), and 2 other places."

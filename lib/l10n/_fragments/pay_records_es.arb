@@ -60,6 +60,7 @@
   "payRecordCardHint": "El proveedor de pagos comunicó una devolución, una reclamación o una comisión.",
   "payRecordAll": "Todas las devoluciones, reclamaciones y comisiones",
   "payRecordListTitle": "Devoluciones, reclamaciones y comisiones",
+  "helpTopicReportedPayments": "Devoluciones, reclamaciones y comisiones",
   "payRecordListEmpty": "Ningún proveedor ha comunicado una devolución, una reclamación o una comisión.",
   "payRecordWaitCount": "{count, plural, one{1 por explicar} other{{count} por explicar}}"
 }

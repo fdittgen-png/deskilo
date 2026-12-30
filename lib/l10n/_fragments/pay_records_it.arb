@@ -60,6 +60,7 @@
   "payRecordCardHint": "Il fornitore di pagamenti ha segnalato un rimborso, una contestazione o una commissione.",
   "payRecordAll": "Tutti i rimborsi, le contestazioni e le commissioni",
   "payRecordListTitle": "Rimborsi, contestazioni e commissioni",
+  "helpTopicReportedPayments": "Rimborsi, contestazioni e commissioni",
   "payRecordListEmpty": "Nessun fornitore ha segnalato un rimborso, una contestazione o una commissione.",
   "payRecordWaitCount": "{count, plural, one{1 ancora da spiegare} other{{count} ancora da spiegare}}"
 }

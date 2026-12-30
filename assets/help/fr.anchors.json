@@ -398,6 +398,8 @@
   "user.money.payments.methods": "Moyens de paiement et instructions",
   "user.money.payments.provider": "Le prestataire de paiement",
   "user.money.payments.credentials": "Identifiants du prestataire",
+  "user.money.payments.reported": "Remboursements, contestations et frais",
+  "user.money.payments.say-what": "Dire ce qu’était un remboursement ou une contestation",
   "user.money.expenses.schedule": "Dépenses programmées",
   "user.money.expenses.what": "Quoi",
   "user.money.expenses.amount": "Montant",

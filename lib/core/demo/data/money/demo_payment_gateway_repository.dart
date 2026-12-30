@@ -80,7 +80,7 @@ class DemoPaymentGateway implements PaymentGatewayRepository {
   late final _reports = DemoPaymentReports(_m);
 
   /// What the server refuses an answer about a record with, before anything is kept.
-  Object? refusesSaying;
+  Exception? refusesSaying;
 
   /// False: a server that keeps no single records, as the releases before them met.
   bool keepsReports = true;

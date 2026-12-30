@@ -17968,6 +17968,7 @@ const Set<String> uiLabelKeys = {
   'helpTopicLegalIdentity',
   'helpTopicReadiness',
   'helpTopicReportEditor',
+  'helpTopicReportedPayments',
   'helpTopicScheduledExpenses',
   'helpTopicServer',
   'helpTopicSettings',

@@ -28337,6 +28337,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get helpTopicReportEditor => 'Berichtseditor';
 
   @override
+  String get helpTopicReportedPayments =>
+      'Erstattungen, Rückbuchungen und Gebühren';
+
+  @override
   String get helpTopicScheduledExpenses => 'Geplante Ausgaben';
 
   @override

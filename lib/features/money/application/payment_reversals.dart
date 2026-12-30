@@ -10,7 +10,6 @@ import '../../../core/data/server_error.dart';
 import '../../../core/realtime/saved_to.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/payment_gateway_repository.dart';
-import '../domain/reported_payment.dart';
 import '../providers/money_providers.dart';
 
 /// Marks the reversal of [intentId] as looked at, on a server that keeps no

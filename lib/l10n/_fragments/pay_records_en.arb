@@ -318,6 +318,10 @@
   "@payRecordListTitle": {
     "description": "Title of the list."
   },
+  "helpTopicReportedPayments": "Refunds, disputes and fees",
+  "@helpTopicReportedPayments": {
+    "description": "What the help symbol on the page of an online payment and in its form is about: the heading of the section in the guide."
+  },
   "payRecordListEmpty": "No payment provider has reported a refund, a dispute or a fee.",
   "@payRecordListEmpty": {
     "description": "The list is empty."

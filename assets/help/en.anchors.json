@@ -398,6 +398,8 @@
   "user.money.payments.methods": "Payment methods and instructions",
   "user.money.payments.provider": "The payment provider",
   "user.money.payments.credentials": "Provider credentials",
+  "user.money.payments.reported": "Refunds, disputes and fees",
+  "user.money.payments.say-what": "Say what a refund or a dispute was",
   "user.money.expenses.schedule": "Scheduled expenses",
   "user.money.expenses.what": "What",
   "user.money.expenses.amount": "Amount",

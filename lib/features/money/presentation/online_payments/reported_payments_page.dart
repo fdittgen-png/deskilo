@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
@@ -28,7 +30,11 @@ class ReportedPaymentsPage extends ConsumerWidget {
     if (workspace == null) return Scaffold(appBar: pageBar(context, title: l10n.payRecordListTitle));
     final provider = paymentReportsProvider(workspace.id);
     return Scaffold(
-      appBar: pageBar(context, title: l10n.payRecordListTitle),
+      appBar: pageBar(
+        context,
+        title: l10n.payRecordListTitle,
+        actions: [HelpDot(l10n.helpTopicReportedPayments, anchor: MoneyHelpAnchor.moneyPaymentsReported)],
+      ),
       body: AsyncReadBody<List<ReportedPayment>>(
         value: ref.watch(provider),
         onRetry: () => ref.invalidate(provider),

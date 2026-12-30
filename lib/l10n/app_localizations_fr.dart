@@ -28358,6 +28358,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get helpTopicReportEditor => 'éditeur de rapports';
 
   @override
+  String get helpTopicReportedPayments =>
+      'Remboursements, contestations et frais';
+
+  @override
   String get helpTopicScheduledExpenses => 'Dépenses programmées';
 
   @override

@@ -60,6 +60,7 @@
   "payRecordCardHint": "Le prestataire de paiement a signalé un remboursement, une contestation ou des frais.",
   "payRecordAll": "Tous les remboursements, contestations et frais",
   "payRecordListTitle": "Remboursements, contestations et frais",
+  "helpTopicReportedPayments": "Remboursements, contestations et frais",
   "payRecordListEmpty": "Aucun prestataire n’a signalé de remboursement, de contestation ou de frais.",
   "payRecordWaitCount": "{count, plural, one{{count} encore à expliquer} other{{count} encore à expliquer}}"
 }

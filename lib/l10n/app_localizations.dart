@@ -42881,6 +42881,12 @@ abstract class AppLocalizations {
   /// **'report editor'**
   String get helpTopicReportEditor;
 
+  /// What the help symbol on the page of an online payment and in its form is about: the heading of the section in the guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunds, disputes and fees'**
+  String get helpTopicReportedPayments;
+
   /// Shown as the topic of a help symbol in expense schedule sheet (money), and 2 other places.
   ///
   /// In en, this message translates to:

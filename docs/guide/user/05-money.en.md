@@ -86,6 +86,7 @@ You want to settle your balance and know how the workspace expects the money.
 - The instructions appear only while something is owed, and only if the workspace has set them up. If there is nothing, ask your administrator how to pay.
 - An online payment the provider has not confirmed shows as **Online payment pending**: the balance keeps showing what is owed until it is confirmed.
 - Under **Requests** you can also submit an expense, ask for **Request extra half-days** or, if your plan works with packages, **Buy a package**.
+- If the payment provider later reports a refund or a dispute about your online payment, the bill of the month of the payment says so. Tap it to read what went back and what is left.
 
 **See also:** [Record a payment](help:user.money.payments.record) · [Submit an expense](help:user.money.expense)
 

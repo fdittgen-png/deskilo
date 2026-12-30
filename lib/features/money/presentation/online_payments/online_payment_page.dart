@@ -4,6 +4,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/state/settled_value.dart';
@@ -33,7 +35,11 @@ class OnlinePaymentPage extends ConsumerWidget {
     if (workspace == null) return Scaffold(appBar: pageBar(context, title: l10n.payRecordPageTitle));
     final provider = paymentReportProvider((workspaceId: workspace.id, intentId: intentId));
     return Scaffold(
-      appBar: pageBar(context, title: l10n.payRecordPageTitle),
+      appBar: pageBar(
+        context,
+        title: l10n.payRecordPageTitle,
+        actions: [HelpDot(l10n.helpTopicReportedPayments, anchor: MoneyHelpAnchor.moneyPaymentsReported)],
+      ),
       body: AsyncReadBody<ReportedPayment?>(
         value: ref.watch(provider),
         onRetry: () => ref.invalidate(provider),

@@ -107,6 +107,8 @@ const helpAnchorIndex = <String>{
   MoneyHelpAnchor.moneyTillOffline,
   MoneyHelpAnchor.moneyTillPrinter,
   MoneyHelpAnchor.moneyTillReceipts,
+  MoneyHelpAnchor.moneyPaymentsReported,
+  MoneyHelpAnchor.moneyPaymentsSayWhat,
   HelpAnchor.advancedDeploy,
   HelpAnchor.advancedTroubleshooting,
   HelpAnchor.invoicingAccountingExport,

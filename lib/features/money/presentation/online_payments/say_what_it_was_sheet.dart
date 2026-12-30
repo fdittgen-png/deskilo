@@ -4,6 +4,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/state/settled_value.dart';
@@ -111,9 +113,16 @@ class _Answer {
     }
 
     return [
-      Text(
-        [recordKindWord(l10n, record.kind), recordAmountWord(l10n, format, record), recordStateWord(l10n, record)].join(' · '),
-        key: const ValueKey('pay-record-now'),
+      Row(
+        children: [
+          Expanded(
+            child: Text(
+              [recordKindWord(l10n, record.kind), recordAmountWord(l10n, format, record), recordStateWord(l10n, record)].join(' · '),
+              key: const ValueKey('pay-record-now'),
+            ),
+          ),
+          HelpDot(l10n.helpTopicReportedPayments, anchor: MoneyHelpAnchor.moneyPaymentsSayWhat),
+        ],
       ),
       const FormGap(),
       AppRadioRows<AdjustmentWhat?>(
