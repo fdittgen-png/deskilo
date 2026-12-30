@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- 1525: a business on a chosen date beside its linked partner in real time, in one transaction; and the time of a business in a view,
+-- 1531: a business on a chosen date beside its linked partner in real time, in one transaction; and the time of a business in a view,
 -- in a policy and in a call that may only read. Rolled back.
 begin;
 select no_plan();

@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- 1523: a column that fills in the time by itself takes the time of the server. For a test business on a chosen date that is the wrong
+-- 1529: a column that fills in the time by itself takes the time of the server. For a test business on a chosen date that is the wrong
 -- one wherever the column is a date of the business, so each such column is sorted: evidence, or a date of the business that branch 2
 -- or 4 fills with business_now. The two evidence columns of every table are not asked. Rolled back.
 begin;
