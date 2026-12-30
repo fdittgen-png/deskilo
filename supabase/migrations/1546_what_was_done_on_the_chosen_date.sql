@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
--- apps: none
+-- apps: additive
 -- An export of the books, the file of a client and a note in it carry the day of their business. The check of a month compares the export
 -- with the invoices of that business; the note stands beside the client's visits; and how long a file is kept is counted up to the day of
 -- the business (client_record_disposal_run_v1), so a file begun on a date far ahead would have been due for disposal at once.
