@@ -10358,7 +10358,7 @@ Le logiciel de votre comptable connaît vos journaux sous ses propres codes, et 
 
 Vous remettez à votre comptable les factures et les paiements de l'année.
 
-Ce que vous vendez à la caisse n’est pas encore dans ces fichiers. Avant que vous choisissiez un fichier, l’application dit combien de ventes manquent et leur total, et le dossier pour votre comptable le dit aussi ; le rapport de journée a les chiffres pour les comptes.
+Les fichiers établis à partir des livres contiennent les journées clôturées de la caisse. La liste pour votre comptable (CSV) a une ligne pour chaque journée clôturée et chaque taux de TVA, et une pour chaque correction ; une facture payée à la caisse y figure une seule fois, comme facture. Les autres fichiers établis à partir des factures ne contiennent aucune vente à la caisse : avant que vous choisissiez un fichier, l’application dit combien il en manque et leur total. Une journée que vous n’avez pas clôturée n’est encore ni dans les livres ni dans la liste, et le dossier pour votre comptable le dit. Si vous ne vendez qu’à la caisse, vous obtenez aussi vos fichiers : ils portent sur l’année la plus récente avec une facture ou une vente à la caisse.
 
 ![](assets/help/images/user-invoicing-accounting-export.fr.b8fa17aa9.jpg)
 

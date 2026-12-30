@@ -10895,7 +10895,7 @@ El programa de su gestor conoce sus diarios por sus propios códigos, y usted qu
 
 Entrega a su gestor las facturas y los pagos del año.
 
-Lo que usted vende en caja todavía no está en estos archivos. Antes de que elija un archivo, la aplicación dice cuántas ventas faltan y su total, y la carpeta para su asesor también lo dice; el informe del día tiene las cifras para los libros.
+Los archivos hechos a partir de los libros contienen los días cerrados de la caja. La lista para su asesor (CSV) tiene una línea por cada día cerrado y tipo de IVA y una por cada corrección; una factura pagada en caja figura una sola vez, como factura. Los demás archivos hechos a partir de las facturas no contienen ninguna venta en caja: antes de que elija un archivo, la aplicación dice cuántas faltan y su total. Un día que no ha cerrado todavía no está en los libros ni en la lista, y la carpeta para su asesor lo dice. Si usted solo vende en caja, también obtiene sus archivos: son del año más reciente con una factura o una venta en caja.
 
 <p><img src="images/user-invoicing-accounting-export.es.b8fa17aa9.jpg" width="280"></p>
 

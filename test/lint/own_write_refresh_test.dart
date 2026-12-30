@@ -29,7 +29,7 @@ const _ceilings = <String, int>{
   'lib/features/mcp': 31, // one reads the list of what rests once the second factor is given: no write, so no table to name
   'lib/features/me': 27,
   'lib/features/members': 16,
-  'lib/features/money': 328,
+  'lib/features/money': 329, // one is Try again on the till's years beside the export, a read that failed and no write
   'lib/features/plan': 2,
   'lib/features/profile': 18,
   'lib/features/projects': 1,

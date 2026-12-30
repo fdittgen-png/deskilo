@@ -1753,7 +1753,7 @@ Die Software Ihrer Steuerberatung kennt Ihre Journale unter eigenen Codes, und j
 
 Sie übergeben Ihrer Buchhaltung die Rechnungen und Zahlungen des Jahres.
 
-Was Sie an der Kasse verkaufen, steht noch nicht in diesen Dateien. Bevor Sie eine Datei wählen, sagt die App, wie viele Verkäufe fehlen und wie hoch ihre Summe ist; auch im Ordner für Ihr Steuerbüro steht es. Die Zahlen für die Bücher stehen im Tagesbericht.
+Die Dateien aus den Büchern enthalten die abgeschlossenen Tage der Kasse. Die Liste für Ihr Steuerbüro (CSV) hat eine Zeile für jeden abgeschlossenen Tag und Steuersatz und eine für jede Korrektur; eine an der Kasse bezahlte Rechnung steht darin einmal, als Rechnung. Die übrigen Dateien aus Rechnungen enthalten keinen Verkauf an der Kasse: Bevor Sie eine Datei wählen, sagt die App, wie viele fehlen und wie hoch ihre Summe ist. Ein Tag, den Sie nicht abgeschlossen haben, steht noch nicht in den Büchern und nicht in der Liste; der Ordner für Ihr Steuerbüro sagt es. Auch wenn Sie nur an der Kasse verkaufen, erhalten Sie Ihre Dateien: Sie gelten für das neueste Jahr mit einer Rechnung oder einem Verkauf an der Kasse.
 
 <p><img src="images/user-invoicing-accounting-export.de.jpg" width="280"></p>
 

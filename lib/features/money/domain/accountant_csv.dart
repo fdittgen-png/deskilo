@@ -239,7 +239,7 @@ String buildAccountantCsv({
           if (total.components.isNotEmpty)
             total.components.map((c) => '${c.scheme} ${_rateText(c.percent)}%').join(' + ')
           else
-            '${total.percent.toStringAsFixed(2)}%',
+            _percentText(total.percent),
       ].join(' ')),
       if (invoice.isVoided) 'voided' else 'issued',
       day(invoice.voidedAt),
@@ -290,7 +290,7 @@ String _tillRow(AccountantTillLine line, String on, Set<String> taxKeys) {
     'net': _amountText(line.netCents, line.currency),
     'vat': _amountText(line.vatCents, line.currency),
     'gross': _amountText(line.grossCents, line.currency),
-    'vat_rates': _accountantCsvText('${line.percent.toStringAsFixed(2)}%'),
+    'vat_rates': _accountantCsvText(_percentText(line.percent)),
     'status': accountantTillStatus,
     'tax_components': _accountantCsvText(jsonEncode([_unsplitTax(total)])),
   };
@@ -311,6 +311,9 @@ String _paymentNote(InvoiceMatch match, String currency) {
       '${isoDay(r.paidAt)} ${_amountText(r.amountCents, currency)}${r.keptAsCredit ? ' kept as credit' : ''}',
   ].join('; ');
 }
+
+/// 5 -> 5.00%, as the column of the rates writes it.
+String _percentText(double percent) => '${percent.toStringAsFixed(2)}%';
 
 /// 5 -> 5, 9.975 -> 9.975.
 String _rateText(double value) => value == value.roundToDouble()
