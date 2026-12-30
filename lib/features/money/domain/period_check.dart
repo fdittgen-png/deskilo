@@ -92,6 +92,8 @@ class PeriodCheckFinding {
     this.till,
     this.day,
     this.closeDay,
+    this.lastDay,
+    this.days,
     this.cashReason,
     this.name,
     this.waiting,
@@ -156,6 +158,8 @@ class PeriodCheckFinding {
       till: text('till'),
       day: r.dateTimeOrNull('day'),
       closeDay: r.dateTimeOrNull('close_day'),
+      lastDay: r.dateTimeOrNull('last_day'),
+      days: r.intOrNull('days'),
       cashReason: text('cash_reason'),
       name: text('name'),
       waiting: text('waiting') == null ? null : PeriodCheckWaiting.of(text('waiting')),
@@ -193,6 +197,10 @@ class PeriodCheckFinding {
   /// The day of the sales at a till, and the day their session was closed when it is another one.
   final DateTime? day;
   final DateTime? closeDay;
+
+  /// For card takings: the latest of the days from [day], and after how many days they are overdue.
+  final DateTime? lastDay;
+  final int? days;
 
   /// What sent money of the drawer to money in transit: the code of a cash reason with the [name] of the business's own
   /// one, or [waiting], the other cause.

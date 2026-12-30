@@ -83,5 +83,7 @@
   "periodCheckTillTransitOut": "{what}: {amount} aus der Kasse warten auf dem Konto für Geld unterwegs.",
   "periodCheckTillTransitIn": "{what}: {amount}, die in die Kasse kamen, warten auf dem Konto für Geld unterwegs.",
   "periodCheckTillTransitReasonHelp": "Wählen Sie für diesen Grund bei den Bargeldgründen ein Konto. Es gilt ab dem Tag, den Sie festlegen.",
-  "periodCheckTillTransitDepositHelp": "Öffnen Sie die Bank und ordnen Sie dieses Bargeld der Bewegung zu, die es gebracht hat."
+  "periodCheckTillTransitDepositHelp": "Öffnen Sie die Bank und ordnen Sie dieses Bargeld der Bewegung zu, die es gebracht hat.",
+  "periodCheckTillCards": "{count, plural, =1{Kartenzahlungen vom {from}: Die Bank hat {amount} noch nicht ausgezahlt} other{Kartenzahlungen von {count} Tagen vom {from} bis {to}: Die Bank hat {amount} noch nicht ausgezahlt}}",
+  "periodCheckTillCardsHelp": "{days, plural, =1{Es ist mehr als ein Tag vergangen.} other{Es sind mehr als {days} Tage vergangen.}} Öffnen Sie die Bank und ordnen Sie die Bewegung zu, die diese Tage bezahlt hat. Gibt es keine, fragen Sie Ihre Bank."
 }

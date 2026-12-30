@@ -83,5 +83,7 @@
   "periodCheckTillTransitOut": "{what}: {amount} salidos de la caja esperan en la cuenta de dinero en tránsito.",
   "periodCheckTillTransitIn": "{what}: {amount} entrados en la caja esperan en la cuenta de dinero en tránsito.",
   "periodCheckTillTransitReasonHelp": "Elija una cuenta para este motivo en los motivos de efectivo. Vale desde el día que usted fije.",
-  "periodCheckTillTransitDepositHelp": "Abra el banco y concilie este efectivo con el movimiento que lo trajo."
+  "periodCheckTillTransitDepositHelp": "Abra el banco y concilie este efectivo con el movimiento que lo trajo.",
+  "periodCheckTillCards": "{count, plural, =1{Cobros con tarjeta del {from}: el banco aún no ha abonado {amount}} other{Cobros con tarjeta de {count} días del {from} al {to}: el banco aún no ha abonado {amount}}}",
+  "periodCheckTillCardsHelp": "{days, plural, =1{Ha pasado más de un día.} other{Han pasado más de {days} días.}} Abra el banco y concilie el movimiento que pagó estos días. Si no hay ninguno, pregunte a su banco."
 }

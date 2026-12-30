@@ -23401,6 +23401,8 @@
   "periodCheckStateNotChecked": "Non controllato",
   "periodCheckStateNotLogged": "Non registrato",
   "periodCheckTaxOtherMonth": "{number}: {amount} di imposta appartengono a un altro mese.",
+  "periodCheckTillCards": "{count, plural, =1{Incassi con carta del {from}: la banca non ha ancora versato {amount}} other{Incassi con carta di {count} giorni dal {from} al {to}: la banca non ha ancora versato {amount}}}",
+  "periodCheckTillCardsHelp": "{days, plural, =1{È passato più di un giorno.} other{Sono passati più di {days} giorni.}} Apra la banca e abbini il movimento che ha pagato questi giorni. Se non c’è, chieda alla sua banca.",
   "periodCheckTillDayOpen": "{day}, {till}: non chiusa. {count, plural, one{{count} vendita, {amount}, non è nei libri.} other{{count} vendite, {amount}, non sono nei libri.}}",
   "periodCheckTillDayOtherDate": "Il rapporto di cassa {number} è stato chiuso il {closed}. Le sue vendite del {day} sono registrate il {day}.",
   "periodCheckTillTransitBillHelp": "Del contante è uscito dalla cassa per delle fatture e non è ancora registrato come loro pagamento. Apra le fatture pagate dalla cassa.",

@@ -46503,6 +46503,34 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String periodCheckTillCards(
+    int count,
+    String amount,
+    String from,
+    String to,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Card takings of $count days from $from to $to: the bank has not paid $amount yet',
+      one: 'Card takings of $from: the bank has not paid $amount yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodCheckTillCardsHelp(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'More than $days days have passed.',
+      one: 'More than one day has passed.',
+    );
+    return '$_temp0 Open the bank and match the movement that paid these days. If there is none, ask your bank.';
+  }
+
+  @override
   String periodCheckTillDayOpen(
     int count,
     String day,

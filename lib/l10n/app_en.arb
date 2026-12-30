@@ -62211,6 +62211,33 @@
       }
     }
   },
+  "periodCheckTillCards": "{count, plural, =1{Card takings of {from}: the bank has not paid {amount} yet} other{Card takings of {count} days from {from} to {to}: the bank has not paid {amount} yet}}",
+  "@periodCheckTillCards": {
+    "description": "period check: card takings of the till that the bank has not paid; from and to are dates, amount is money with its currency",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckTillCardsHelp": "{days, plural, =1{More than one day has passed.} other{More than {days} days have passed.}} Open the bank and match the movement that paid these days. If there is none, ask your bank.",
+  "@periodCheckTillCardsHelp": {
+    "description": "period check: under card takings of the till the bank has not paid; days is the number of the setting",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "periodCheckTillDayOpen": "{day}, {till}: not closed. {count, plural, one{{count} sale, {amount}, is not in the books.} other{{count} sales, {amount}, are not in the books.}}",
   "@periodCheckTillDayOpen": {
     "description": "period check: the sales at one till on a day that nobody closed, so the books do not hold them; amount arrives formatted",

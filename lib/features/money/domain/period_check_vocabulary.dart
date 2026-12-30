@@ -95,6 +95,9 @@ enum PeriodCheckReason {
   /// Money of the drawer that is left on money in transit at the end of the period.
   tillInTransit('till_in_transit'),
 
+  /// Card takings of the till that the bank has not paid after the days of the setting.
+  tillCardsUnpaid('till_cards_unpaid'),
+
   /// A reason this build does not know: what it stands for is not checked.
   unknown('');
 
