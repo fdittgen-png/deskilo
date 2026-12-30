@@ -5,7 +5,9 @@
 import { deskIn } from './bookings.mjs';
 import { classIn } from './classes.mjs';
 import { closingNeeds } from './closing.mjs';
+import { bookingsOf, lessonIn } from './lessons.mjs';
 import { billsMonth } from './months.mjs';
+import { quoteFor } from './quotes.mjs';
 import { table } from './reader.mjs';
 import { closesTill, ticketOf } from './till.mjs';
 import { documentOf, invoicedBy } from './trade.mjs';
@@ -30,6 +32,8 @@ const NEEDS = {
   ],
   Attendance: (_, { line, plan }, rows) => {
     const one = classIn(plan, line);
+    const lesson = !one && lessonIn(plan, line);
+    if (lesson) return bookingsOf(plan, rows, line.party, lesson);
     return one ? rows.filter((row) => row.Action === 'Reservation' && row.Party === line.party && row.Detail === one.name + ' · ' + one.date).map((row) => row.ID) : [];
   },
   Yoga: (_, { line, all }) => all.filter((l) => l.kind === 'Attendance' && l.link === line.link).map((l) => l.id),
@@ -45,6 +49,7 @@ const NEEDS = {
     // the button of the bill says its amount, and what a member took in the month is a part of it
     return billsMonth(context, { line, plan }) ? rows.filter((row) => row.Action === 'Tab' && row.Party === line.party && row.Date.slice(0, 7) === line.date.slice(0, 7)).map((row) => row.ID) : [];
   },
+  'Sales order': ({ file }, { line }) => [quoteFor(file, line)].filter(Boolean),
   Settlement: ({ file }, { line, plan }) => [invoicedBy(file, plan, line)?.id].filter(Boolean),
   'Bank match': (context, { line, plan }, rows) => {
     const paid = rows.find((row) => row.Action === 'Settlement' && numberIn(row.Detail) === numberIn(line.detail))?.ID;

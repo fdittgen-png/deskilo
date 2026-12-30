@@ -12,10 +12,10 @@ import { ownerOf } from './standing.mjs';
 import { Difference } from './stops.mjs';
 import { documentOf } from './trade.mjs';
 
-const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+export const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 /** A day as the app names a class by it: "Tue, 7 Jan 2031". */
-const dayWords = (date) => new Date(date + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+export const dayWords = (date) => new Date(date + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 /**
  * The class that [line] is about: {name, date, day}, the day as the app says it; null when the timetable of [plan] has none
@@ -107,7 +107,7 @@ export function placesOf(words, one) {
 }
 
 /** What [find] makes of the words of the page as soon as it finds something in them, or undefined after ten seconds. */
-async function soon(app, find) {
+export async function soon(app, find) {
   for (let i = 0; i < 20; i++) {
     const found = find(await app.words());
     if (found) return found;
@@ -201,7 +201,7 @@ export async function comeToClass(context, the) {
 }
 
 /** The teacher checks the member of [the] in to the class [one] on the roster, for whom the own page offers no way. */
-async function letInByTeacher(context, { line, plan }, one) {
+export async function letInByTeacher(context, { line, plan }, one) {
   const { t } = context, who = personCalled(context.file, plan.id, line.party).name;
   const owner = await ownerOf(context, plan);
   return owner.step('checks ' + who + ' in to "' + one.name + '"', async (app) => {
@@ -215,6 +215,9 @@ async function letInByTeacher(context, { line, plan }, one) {
     return { class: one.name, on: one.date, by: 'teacher' };
   });
 }
+
+/** The room that [line] names behind its class, or the room of the plan where it says how many may come instead. */
+export const roomIn = (plan, { detail }) => { const said = detail.split(' · ')[1]; return /^limit /.test(said) ? plan.outfit.studio.room : said; };
 
 /** The teacher reads on the roster who came to the class of [the], and compares it with the lines of the day. */
 export async function readRoster(context, { line, plan, all }) {
@@ -231,7 +234,7 @@ export async function readRoster(context, { line, plan, all }) {
       await app.tap(one.name, { nth: 0 });
       await app.idle();
       await app.sleep(1500);
-      const room = line.detail.split(' · ')[1], shown = await app.words();
+      const room = roomIn(plan, line), shown = await app.words();
       if (!shown.some((words) => words.includes(room))) throw new Difference('the page of "' + one.name + '" does not name "' + room + '": ' + shown.join('; '));
       const rows = new Set();
       let came = [];

@@ -1,0 +1,121 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// How an office of the town sells by quote: the quote is written and sent, the answer of the customer is recorded, the
+// order is made from it, and the hours of a project are billed from its page. The amounts are those of the scenario, tax included.
+import { open } from '../walk/ways.mjs';
+import { numbersOf } from './before.mjs';
+import { table } from './reader.mjs';
+import { ownerOf } from './standing.mjs';
+import { Doubt } from './stops.mjs';
+import { documentOf, euros, numberShown } from './trade.mjs';
+
+/** The number of a quote or of an order in the words of a page. */
+const NUMBER = /\b[A-Z]{2,}-\d{4}-\d+\b/;
+
+/** The lines of the scenario [file] with the link of [line], in its business. */
+const linked = (file, line) => table(file, 'Calendar').filter((row) => row.Space === line.business && row.Link === line.link);
+
+/**
+ * What the quote of [line] offers: {text, quantity, price, unit}. One with a cap offers that many hours at its price for the
+ * hour; one for goods offers the pieces that its order names, whose price together is that of the scenario.
+ */
+export function offerOf(file, line) {
+  const text = line.detail.split(' · ')[0], price = Number(line.qty);
+  const cap = /cap (\d+) h/.exec(line.detail)?.[1];
+  if (cap) return { text, quantity: cap, price: price.toFixed(2), unit: 'standaloneUnitHour' };
+  const pieces = Number(linked(file, line).find((row) => row.Action === 'Sales order')?.Qty) || 1;
+  if (Math.abs(price * 100 / pieces - Math.round(price * 100 / pieces)) > 1e-6) throw new Error('a price of ' + price / pieces + ' has more than two decimals');
+  return { text, quantity: String(pieces), price: (price / pieces).toFixed(2), unit: 'standaloneUnitPiece' };
+}
+
+/** Whether the business of [plan] writes quotes, and makes orders from them. */
+export const quotes = (_, { plan }) => !!plan.functions?.includes('featureCustomerQuotesTitle');
+export const ordersFromQuotes = (context, the) => quotes(context, the) && the.plan.functions.includes('featureSalesOrdersTitle') && !!quoteFor(context.file, the.line);
+
+/** The ID of the quote that the order of [line] comes from, or undefined. */
+export const quoteFor = (file, line) => linked(file, line).find((row) => row.Action === 'Quote' && row.Party === line.party)?.ID;
+
+/** The number that the page says, which [known] does not have yet. */
+async function newNumber(app, known = new Set()) {
+  const number = (await app.words()).map((words) => NUMBER.exec(words)?.[0]).find((one) => one && !known.has(one));
+  if (!number) throw new Error('the page shows no number');
+  return number;
+}
+
+/** Writes the quote of [line] to its customer and sends it; [asOwner] stands in for the owner's window in a test. */
+export async function sendQuote(context, { line, plan }, asOwner = ownerOf) {
+  const { book, t, file } = context, offer = offerOf(file, line);
+  const owner = await asOwner(context, plan);
+  await book.once(line.id, {
+    look: () => { throw new Doubt(line.id + ': it is not known whether the quote was sent; look at the quotes by hand'); },
+    act: () => owner.step('offers "' + offer.text + '" to "' + line.party + '"', async (app) => {
+      await open(app, [t('uxNavSales')], t('quotesTitle'));
+      await app.tap(t('quotesNew'));
+      await app.choose(t('invoicingColCustomer'), line.party);
+      await app.fill(t('standaloneInvoiceLineDescription'), offer.text, { nth: -1 });
+      await app.fill(t('standaloneInvoiceLineQuantity'), offer.quantity, { nth: -1 });
+      await app.choose(t('standaloneInvoiceLineUnit'), t(offer.unit), { nth: -1 });
+      await app.fill(t('standaloneInvoiceLinePrice'), offer.price, { nth: -1 });
+      await app.tap(t('quoteSend'));
+      await app.see(t('quoteRecordAnswer'));
+      return { number: await newNumber(app) };
+    }),
+  });
+}
+
+/** Records that the customer of [line] accepted the quote, and makes the order from it; [asOwner] is for a test. */
+export async function makeOrder(context, { line, plan }, asOwner = ownerOf) {
+  const { book, t, file } = context, quote = book.of(quoteFor(file, line)).gave.number;
+  const owner = await asOwner(context, plan);
+  await book.once(line.id, {
+    look: () => { throw new Doubt(line.id + ': it is not known whether the order was made; look at the quote ' + quote + ' by hand'); },
+    act: () => owner.step('makes the order of the quote ' + quote, async (app) => {
+      await open(app, [t('uxNavSales')], t('quotesTitle'));
+      await app.tap(quote);
+      await app.tap(t('quoteRecordAnswer'));
+      await app.see(t('quoteAnswerAccepted'));
+      await app.tap(t('quoteRecordAnswer')); // the sheet's own button says the same
+      await app.see(t('quoteStatusAccepted'));
+      await app.tap(t('quoteMakeOrder'));
+      await app.idle();
+      if (await app.has(t('orderConfirm'))) await app.tap(t('orderConfirm'));
+      await app.idle();
+      return { number: await newNumber(app, new Set([quote])), quote };
+    }),
+  });
+}
+
+/** The project of [plan] whose hours the document of [line] bills, or undefined. */
+const billedProject = ({ file }, { line, plan }) => {
+  const doc = documentOf(file, line);
+  return doc?.Seller === plan.id && / · \d+ h × /.test(doc.Description) ? plan.outfit?.projects?.find((p) => p.about && doc.Description.startsWith(p.about)) : undefined;
+};
+
+/** Whether the document of [line] bills the hours of a project of the plan. */
+export const billsProject = (context, the) => !!billedProject(context, the);
+
+/** Bills what is ready on the project of [line] and issues the invoice. An amount that is not the one of the scenario is not issued. */
+export async function billProject(context, the) {
+  const { line, plan } = the, { book, t, file } = context;
+  const doc = documentOf(file, line), { name } = billedProject(context, the);
+  const owner = await ownerOf(context, plan), known = numbersOf(context, plan);
+  await book.once(line.id, {
+    look: () => { throw new Doubt(line.id + ': it is not known whether ' + doc.ID + ' was issued; look at the invoices by hand'); },
+    act: () => owner.step('bills the hours of "' + name + '" (' + doc.ID + ')', async (app) => {
+      await open(app, [t('uxNavSales')], t('projectsMenu'));
+      await app.tap(name);
+      await app.tap(t('projectsInvoice'));
+      await app.idle();
+      if (await app.has(t('projectsChoiceAll'))) await app.tap(t('projectsChoiceAll'));
+      await app.tap(t('projectsCreateDraft'));
+      await app.idle();
+      await app.tap(t('standaloneInvoicePreview'));
+      await app.see(euros(Math.round(Number(doc.EUR) * 100)));
+      await app.tap(t('standaloneInvoiceIssue'));
+      await app.idle();
+      const number = await numberShown(app, t);
+      if (known.has(number)) throw new Doubt(line.id + ': the page shows ' + number + ', which the book has for another line');
+      return { number };
+    }),
+  });
+}

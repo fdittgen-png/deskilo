@@ -13,6 +13,8 @@ import { checkStock, takenBySales } from './stock.mjs';
 import { booksDesk, booksRoom, comeIn, reserveDesk, reserveRoom } from './bookings.mjs';
 import { bookPlace, comeToClass, isOfClass, readRoster, sellProduct, sellsProduct } from './classes.mjs';
 import { CLOSING } from './closing.mjs';
+import { billProject, billsProject, makeOrder, ordersFromQuotes, quotes, sendQuote } from './quotes.mjs';
+import { bookForClient, booksLesson, comeToLesson, holdsLesson, sellsTicket } from './lessons.mjs';
 import { comparePlan, readsPlan } from './plans.mjs';
 import { putOnTab, putsOnTab, takenByTab } from './tabs.mjs';
 import { closeDay, closesTill, sell, sellsAtTill } from './till.mjs';
@@ -24,7 +26,7 @@ const buys = ({ file }, { line, plan }) => documentOf(file, line)?.Buyer === pla
 /** Whether [line] sells what an invoice with a line of text can say: a pass and a class have a sale of their own. */
 const invoices = ({ file }, { line, plan }) => {
   const doc = documentOf(file, line);
-  return doc?.Seller === plan.id && doc.CCY === 'EUR' && /association dues|^Lease|^Workshop room|^Salon · \d+ classes/.test(doc.Description);
+  return doc?.Seller === plan.id && doc.CCY === 'EUR' && /association dues|^Lease|^Workshop room|^Salon · \d+ classes|^Sketch workshop/.test(doc.Description);
 };
 
 /** What [context] can do for the line of [the], or null: a kind may have a way for some of its lines only. */
@@ -48,12 +50,18 @@ const isCustomer = ({ line, plan }) => !!plan.outfit?.customers?.some((c) => c.n
 export const ACTS = {
   PO: [{ can: ({ file }, { line }) => !!goodsOf(file, line), act: order }],
   Stock: [{ can: ({ file }, { line }) => line.detail === 'Receipt' && !!goodsOf(file, line), act: receive }, { can: takenBySales, act: checkStock }, { can: takenByTab, act: checkStock }],
-  Document: [{ can: buys, act: bill }, { can: invoices, act: invoice }, { can: sellsProduct, act: sellProduct }, { can: billsPass, act: chargePass }, { can: billsMonth, act: billMonth }, { can: closesTill, act: closeDay }],
+  Document: [{ can: buys, act: bill }, { can: invoices, act: invoice }, { can: sellsTicket, act: invoice }, { can: billsProject, act: billProject }, { can: sellsProduct, act: sellProduct }, { can: billsPass, act: chargePass }, { can: billsMonth, act: billMonth }, { can: closesTill, act: closeDay }],
   'Time entry': [{ can: recordsHours, act: recordHours }],
   Receipt: [{ can: sellsAtTill, act: sell }],
   Reservation: [{ can: booksDesk, act: reserveDesk }, { can: isOfClass, act: bookPlace }],
   Yoga: [{ can: isOfClass, act: readRoster }],
-  Attendance: [{ can: isOfClass, act: comeToClass }],
+  Attendance: [{ can: isOfClass, act: comeToClass }, { can: holdsLesson, act: comeToLesson }],
+  French: [{ can: holdsLesson, act: readRoster }],
+  Online: [{ can: booksLesson, act: bookForClient }],
+  Phone: [{ can: booksLesson, act: bookForClient }],
+  Promote: [{ can: booksLesson, act: bookForClient }],
+  Quote: [{ can: quotes, act: sendQuote }],
+  'Sales order': [{ can: ordersFromQuotes, act: makeOrder }],
   'Check-in': [{ can: booksDesk, act: comeIn }],
   Room: [{ can: booksRoom, act: reserveRoom }],
   Entitlement: [{ can: readsPlan, act: comparePlan }],
