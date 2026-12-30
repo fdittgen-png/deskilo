@@ -124,6 +124,7 @@ jobs:
       - name: The tests
         env:
           TEST_COVERAGE: "off"
+          TEST_LIMIT_MIN: "24"
           PART: ${{ matrix.part }}
           TESTS_DAY: ${{ inputs.day }}
         run: |
