@@ -9645,7 +9645,7 @@ routine public.till_category_save_v1(p_workspace_id uuid, p_code text, p_name te
 routine public.till_day_left_out(p_workspace_id uuid, p_day date) -> boolean | function | definer | stable | exec:service_role | body:9fe940ff4b5b
 routine public.till_day_undeclared(p_workspace_id uuid, p_day date) -> boolean | function | definer | stable | exec:service_role | body:ca3d3cfa6c5b
 routine public.till_deposit_left(p_session_id uuid) -> bigint | function | definer | stable | exec:service_role | body:fe259a8c873b
-routine public.till_deposit_postings(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date, p_currency text, p_unassigned boolean) -> TABLE(day date, loose boolean, entry jsonb) | function | definer | stable | exec:service_role | body:5fba3fce627c
+routine public.till_deposit_postings(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date, p_currency text, p_unassigned boolean) -> TABLE(day date, loose boolean, entry jsonb) | function | definer | stable | exec:service_role | body:c874f3b71a25
 routine public.till_deposits_open(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:1ee2e3b53675
 routine public.till_in_returns_v1(p_workspace_id uuid, p_from date, p_to date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6c44e9f1f8e3
 routine public.till_layout_functions() -> SETOF text | function | invoker | immutable | exec:service_role | body:98a5ac6a6fb5

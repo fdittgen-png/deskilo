@@ -338,7 +338,8 @@ returns table (day date, loose boolean, entry jsonb)
 language sql stable security definer set search_path to 'public'
 as $$
   with arrived as (
-    select m.received_on, m.created_datetime, m.original_match_id is not null as back, m.id, m.line_id, m.amount_cents,
+    select m.received_on, m.created_datetime, -- real time: the order in which they were written
+           m.original_match_id is not null as back, m.id, m.line_id, m.amount_cents,
            'till_deposit' as kind, 'clearing' as role, 'cash_deposit' as qualifier, c.number, c.business_date as till_day, s.till_id
       from public.till_deposit_matches m
       join public.counter_till_sessions s on s.id = m.session_id
@@ -346,7 +347,8 @@ as $$
      where m.workspace_id = p_workspace_id and m.received_on between p_from and p_to
     union all
     -- the whole takings leave the card receipts; the charge the bank kept is an entry of its own (bank_line_entries)
-    select m.received_on, m.created_datetime, m.original_match_id is not null, m.id, m.line_id, m.amount_cents,
+    select m.received_on, m.created_datetime, -- real time: the order in which they were written
+           m.original_match_id is not null, m.id, m.line_id, m.amount_cents,
            'till_cards', 'card_receipts', null,
            coalesce((select min(c.number collate "C") from public.counter_till_sessions s
                        join public.counter_day_closes c on c.workspace_id = s.workspace_id and c.id = s.day_close_id
@@ -414,6 +416,9 @@ begin
 end
 $patch$;
 
+revoke execute on function public.bank_line_deposited_cents(uuid) from public, anon, authenticated;
+revoke execute on function public.bank_line_till_answer(uuid) from public, anon, authenticated;
+revoke execute on function public.till_deposit_postings(uuid, uuid, date, date, text, boolean) from public, anon, authenticated;
 revoke execute on function public.till_card_days(uuid) from public, anon, authenticated;
 revoke execute on function public.till_cards_left(uuid) from public, anon, authenticated;
 revoke execute on function public.till_cards_open(uuid) from public, anon, authenticated;
