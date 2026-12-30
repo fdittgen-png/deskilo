@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { wayOf } from './acts.mjs';
-import { roomIn } from './classes.mjs';
+import { letInByTeacher, roomIn } from './classes.mjs';
 import { bookForClient, lessonIn } from './lessons.mjs';
 import { needsOf } from './needs.mjs';
 import { setRules } from './rules.mjs';
@@ -99,6 +99,18 @@ test('while the page still shows the lesson of another day, nobody is booked', a
   const { said, context } = standIn(['Spoken Latin, 10 of 10 places']);
   await assert.rejects(bookForClient(context, { line: line('E5'), plan: school }, { ownerOf: async () => context.owner, nameOf: () => 'Ada Low' }), /does not show "Spoken Latin" with 0 booked/);
   assert.ok(!said.includes('tap sessionAddClientAction'));
+});
+
+test('who stands below the edge of the roster is brought into view before they are checked in, and who came already is left alone', async () => {
+  for (const [state, taps] of [['Booked', 1], ['sessionRosterStateAttended', 0]]) {
+    const shows = ['Spoken Latin, 1 of 10 places'], { said, context } = standIn(shows);
+    let scrolled = 0;
+    context.windows = { scroll: async () => { scrolled++; shows.push('group: Ada Low ' + state); } };
+    const done = await letInByTeacher(context, { line: { ...line('E6') }, plan: school }, lessonIn(school, line('E6')), async () => {}, { ownerOf: async () => context.owner, nameOf: () => 'Ada Low' });
+    assert.equal(scrolled, 1);
+    assert.equal(said.filter((words) => words.startsWith('tap sessionRosterCheckIn')).length, taps);
+    assert.equal(!!done.found, !taps);
+  }
 });
 
 test('a business without automatic bills has no schedule to switch off, and one with a schedule gets it switched off', async () => {

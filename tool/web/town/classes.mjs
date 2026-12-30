@@ -201,9 +201,9 @@ export async function comeToClass(context, the) {
 }
 
 /** The teacher checks the member of [the] in to the class [one] on the roster, for whom the own page offers no way. */
-export async function letInByTeacher(context, { line, plan }, one, turnTo) {
-  const { t } = context, who = personCalled(context.file, plan.id, line.party).name;
-  const owner = await ownerOf(context, plan);
+export async function letInByTeacher(context, { line, plan }, one, turnTo, by = {}) {
+  const { t } = context, who = by.nameOf?.() ?? personCalled(context.file, plan.id, line.party).name;
+  const owner = await (by.ownerOf ?? ownerOf)(context, plan);
   return owner.step('checks ' + who + ' in to "' + one.name + '"', async (app) => {
     if (turnTo) await turnTo(app);
     else {
@@ -213,6 +213,15 @@ export async function letInByTeacher(context, { line, plan }, one, turnTo) {
       await app.idle();
     }
     await app.sleep(1500);
+    // a full class is longer than the window: who stands below its edge comes into view first, or the button of another would be nearest
+    const row = () => app.words().then((words) => words.find((line) => line.startsWith('group: ') && sameName(who, line)));
+    for (let i = 0; i < 6 && !await row(); i++) {
+      await context.windows.scroll(owner.who);
+      await app.sleep(500);
+    }
+    const said = await row();
+    if (!said) throw new Error('the roster has no "' + who + '" in view');
+    if (said.includes(t('sessionRosterStateAttended'))) return { class: one.name, on: one.date, by: 'teacher', found: true };
     await app.tap(t('sessionRosterCheckIn'), { beside: who });
     await app.see(t('sessionRosterCheckedIn', { person: who }));
     return { class: one.name, on: one.date, by: 'teacher' };

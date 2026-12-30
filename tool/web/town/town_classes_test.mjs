@@ -69,7 +69,7 @@ test('the member books a place, and is let in to no other class', async (t) => {
 });
 
 test('whose own page names another booking is checked in by the teacher on the roster', async (t) => {
-  const { seen, book, context } = scene(t, ['mySpacesDiscover', 'group: Desk 1 The office UAT', 'button: Stretch, 18:30, 2 of 8 places']);
+  const { seen, book, context } = scene(t, ['mySpacesDiscover', 'group: Desk 1 The office UAT', 'button: Stretch, 18:30, 2 of 8 places', 'group: Ada Moss sessionRosterStateBooked']);
   await ACTS.Attendance[0].act(context, { line: COMES, plan: PLAN, all: [HELD, COMES] });
   assert.ok(seen.includes('P9 taps sessionRosterCheckIn'));
   assert.equal(book.of('E3').gave.by, 'teacher');
