@@ -26,6 +26,7 @@ on conflict (key) do nothing;
 -- ── 2. received files are for who acts on them ──────────────────────────────────────────────────────────────────────
 -- What of the received e-invoices the signed-in person can act on: the files (matched, rejected or taken over), and the
 -- invoices of linked businesses. Both are for who approves expenses and sees the finances; each has its own functions.
+-- restates 1385: the files ask for approving expenses
 CREATE OR REPLACE FUNCTION public.einvoice_inbox_rights(p_workspace_id uuid, OUT files boolean, OUT linked boolean)
  RETURNS record
  LANGUAGE sql
@@ -40,11 +41,13 @@ AS $function$
            and public.has_permission(p_workspace_id, 'approveExpenses')
            and public.has_permission(p_workspace_id, 'viewFinances');
 $function$;
+revoke execute on function public.einvoice_inbox_rights(uuid) from public, anon, authenticated;
 
 -- ── 3. the business that receives ───────────────────────────────────────────────────────────────────────────────────
 -- An order of a customer on another server: one that is known is answered as it stands, one that can be taken makes a draft, and
 -- any other is answered with a word and leaves nothing. At most as many of one connection wait as the business chose; one that has
 -- to be looked at is among them until it is answered.
+-- restates 1494: one more answer before the draft
 CREATE OR REPLACE FUNCTION public.remote_order_placed(l remote_business_links, p_ref uuid, p_body jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -105,6 +108,7 @@ begin
   return jsonb_build_object('outcome', 'applied', 'answer', jsonb_build_object('currency', v_mine));
 end;
 $function$;
+revoke execute on function public.remote_order_placed(public.remote_business_links, uuid, jsonb) from public, anon, authenticated;
 
 -- ── 4. the business that sends ──────────────────────────────────────────────────────────────────────────────────────
 -- Puts text into a function at an anchor; null when the anchor is not there exactly once.

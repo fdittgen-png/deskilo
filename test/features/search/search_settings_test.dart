@@ -252,12 +252,14 @@ void main() {
     expect(said.last, startsWith('0 currency units · '));
   });
 
-  testWidgets('everyday words find how many orders of a connection may wait, under Money', (tester) async {
-    await _pump(tester);
-    await _find(tester, 'too many orders');
-    final said = _said(tester, 'setting:sales.open_orders_per_connection');
-    expect(said.first, contains('Open orders per connection'));
-    expect(said.last, allOf(startsWith('200'), contains('Money')));
+  test('how many orders of a connection may wait has its everyday words in every language', () {
+    String? words(String language) =>
+        settingWords(lookupAppLocalizations(Locale(language)), 'sales.open_orders_per_connection');
+    expect(words('en'), contains('too many orders'));
+    expect(words('de'), contains('zu viele bestellungen'));
+    expect(words('fr'), contains('trop de commandes'));
+    expect(words('es'), contains('demasiados pedidos'));
+    expect(words('it'), contains('troppi ordini'));
   });
 
   testWidgets('a member finds nothing for "approve"', (tester) async {
