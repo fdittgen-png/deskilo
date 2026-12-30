@@ -60,6 +60,8 @@
   "partyLinkHoursDay": "Erster geteilter Tag",
   "partyLinkHoursDayAhead": "Dieser Tag ist noch nicht gekommen. Es wurde nichts gespeichert.",
   "partyLinkHoursNoEngagement": "{business} liest noch keine Stunden: Kein Tätigkeitsverhältnis dieser Lehrkraft läuft über das Unternehmen. Fügen Sie ein Tätigkeitsverhältnis mit diesem Unternehmen als Lieferant hinzu.",
+  "partyLinkHoursChosenDate": "{business} liest keine Stunden: Ihr Betrieb ist ein Testbetrieb mit einem gewählten Datum, und ein echter Betrieb erhält nichts daraus.",
+  "heldClassesChosenDate": "Keine Stunden von {teacher}: Dieser Kunde ist ein Testbetrieb mit einem gewählten Datum. Ein echter Betrieb erhält nichts daraus.",
   "partyLinkHoursNoSupplierLink": "{business} liest noch keine Stunden: Der Lieferant im Tätigkeitsverhältnis dieser Lehrkraft ist nicht mit dem Unternehmen verknüpft. Verknüpfen Sie diesen Lieferanten mit dem Unternehmen.",
   "partyLinkHoursToEngagements": "Zu den Tätigkeitsverhältnissen",
   "partyLinkHoursToSuppliers": "Lieferanten öffnen",

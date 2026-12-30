@@ -148,6 +148,8 @@ class SharedHoursMissing extends ConsumerWidget {
         // the suppliers are open to whoever manages the purchases
         MoneyViewData.mayManagePurchases(ref) ? () => context.push(Routes.moneySuppliers) : null,
       ),
+      // nothing is missing that a person could add
+      HoursMissing.chosenDate => (l10n.partyLinkHoursChosenDate(link.business), '', null),
     };
     return Padding(
       key: ValueKey('party-link-hours-missing-${link.id}'),

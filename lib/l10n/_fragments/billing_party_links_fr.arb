@@ -60,6 +60,8 @@
   "partyLinkHoursDay": "Premier jour partagé",
   "partyLinkHoursDayAhead": "Ce jour n’est pas encore arrivé. Rien n’a été enregistré.",
   "partyLinkHoursNoEngagement": "{business} ne lit encore aucune heure : aucun engagement de cet enseignant ne passe par cette entreprise. Ajoutez un engagement avec cette entreprise comme fournisseur.",
+  "partyLinkHoursChosenDate": "{business} ne lit aucune heure : votre entreprise est une entreprise de test avec une date choisie, et une entreprise réelle n’en reçoit rien.",
+  "heldClassesChosenDate": "Aucune heure de {teacher} : ce client est une entreprise de test avec une date choisie. Une entreprise réelle n’en reçoit rien.",
   "partyLinkHoursNoSupplierLink": "{business} ne lit encore aucune heure : le fournisseur de l’engagement de cet enseignant n’est pas lié à cette entreprise. Liez ce fournisseur à l’entreprise.",
   "partyLinkHoursToEngagements": "Aller aux engagements",
   "partyLinkHoursToSuppliers": "Ouvrir les fournisseurs",
