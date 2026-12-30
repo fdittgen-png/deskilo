@@ -8,7 +8,7 @@ CREATE OR REPLACE FUNCTION public.stock_return_v1(p_workspace_id uuid, p_request
 AS $function$
 declare
   v_me uuid := public.stock_ops_actor(p_workspace_id);
-  v_at timestamptz := coalesce(p_occurred_at, now());
+  v_at timestamptz := coalesce(p_occurred_at, public.business_now(p_workspace_id));
   e jsonb;
   v_no int := 0;
   v_digest text;
@@ -41,7 +41,7 @@ begin
   if p_return_id is null or p_kind is null or p_kind not in ('customer', 'supplier', 'correction') then
     raise exception 'a return has an identity and a kind: customer, supplier or correction' using errcode = 'DKG07';
   end if;
-  if v_at > now() + make_interval(mins => 5) then raise exception 'a command is not in the future' using errcode = 'DKG07'; end if;
+  if v_at > public.business_now(p_workspace_id) + make_interval(mins => 5) then raise exception 'a command is not in the future' using errcode = 'DKG07'; end if;
 
   -- every line is well formed before anything is read or locked
   for e in select value from jsonb_array_elements(p_lines) loop

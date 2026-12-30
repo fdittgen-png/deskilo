@@ -10,7 +10,7 @@ declare
   v_change public.interworkspace_changes;
   v_payload jsonb := coalesce(p_payload, '{}');
 begin
-  update public.interworkspace_changes c set state = 'superseded', answered_at = now()
+  update public.interworkspace_changes c set state = 'superseded', answered_at = public.business_now(case p_side when 'seller' then p_order.workspace_id else p_order.buyer_workspace_id end)
    where c.order_id = p_order.id and c.side = p_side and c.state = 'pending';
   insert into public.interworkspace_changes (workspace_id, order_id, side, number, kind, payload, digest, reason, made_by, request_id)
   values (case p_side when 'seller' then p_order.workspace_id else p_order.buyer_workspace_id end, p_order.id, p_side,

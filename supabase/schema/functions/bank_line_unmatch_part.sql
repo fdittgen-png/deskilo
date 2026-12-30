@@ -104,7 +104,7 @@ begin
        'line_id', v_line.id, 'payment_ledger_id', p_payment_ledger_id,
        'amount_cents', v_pay.amount_cents, 'resolution', v_pay.resolution,
        'original_event_id', v_pay.event_id, 'unmatch_id', v_unmatch),
-     'applied', now());
+     'applied', public.business_now(p_ws));
   insert into public.bank_line_unmatches
     (id, workspace_id, line_id, invoice_id, payment_ledger_id, amount_cents, resolution,
      matched_by_member_id, matched_at, original_event_id, reversal_event_id,

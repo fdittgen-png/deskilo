@@ -43,14 +43,14 @@ begin
     end if;
     v_made := (public.interworkspace_make_purchase_order_core(v_mine, p_me, v_pair.supplier_id, p_row.payload, p_row.items, p_request_id) ->> 'id')::uuid;
     if p_row.origin = 'quote' then
-      update public.purchase_orders set state = 'sent', sent_at = now(), sent_via = 'linked', revision = revision + 1 where id = v_made;
+      update public.purchase_orders set state = 'sent', sent_at = public.business_now(p_row.buyer_workspace_id), sent_via = 'linked', revision = revision + 1 where id = v_made;
     end if;
     if (select sum(round(l.quantity * l.unit_price_cents)) from public.purchase_order_lines l where l.order_id = v_made)
        is distinct from (p_row.payload ->> 'net_cents')::numeric then
       raise exception 'the order does not give the total of the terms' using errcode = 'DKQ19', detail = 'document';
     end if;
   end if;
-  update public.interworkspace_orders set state = 'linked', answered_by = p_me, answered_at = now(), answered_request_id = p_request_id, automatic = p_automatic,
+  update public.interworkspace_orders set state = 'linked', answered_by = p_me, answered_at = public.business_now(p_row.buyer_workspace_id), answered_request_id = p_request_id, automatic = p_automatic,
     sales_order_id = case v_kind when 'sales_order' then v_made else sales_order_id end,
     purchase_order_id = case v_kind when 'purchase_order' then v_made else purchase_order_id end,
     line_matches = public.interworkspace_match_places(p_row.payload, case v_kind when 'purchase_order' then v_made else p_row.purchase_order_id end)

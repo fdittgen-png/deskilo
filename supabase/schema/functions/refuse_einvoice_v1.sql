@@ -26,7 +26,7 @@ begin
   if v_told then
     update public.invoice_link_deliveries d
        set refused_reason = btrim(p_reason),
-           refused_on = (select (now() at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date from public.workspaces w where w.id = d.workspace_id)
+           refused_on = (select (public.business_now(d.workspace_id) at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date from public.workspaces w where w.id = d.workspace_id)
      where d.invoice_id = v_entry.source_invoice_id and d.target_workspace_id = v_entry.workspace_id and d.refused_on is null;
   end if;
   return jsonb_build_object('supplier_reads', v_told);

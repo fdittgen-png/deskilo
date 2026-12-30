@@ -97,11 +97,11 @@ begin
             then jsonb_build_object('line_tracking', public.document_lines_tracking(p_workspace_id, v_rev.lines))
             else '{}'::jsonb end;
   update public.customer_order_revisions r
-     set superseded_at = now()
+     set superseded_at = public.business_now(p_workspace_id)
    where r.order_id = v_o.id and r.status = 'confirmed' and r.superseded_at is null;
   update public.customer_order_revisions set
     status = 'confirmed', frozen = v_frozen, header = v_rev.header,
-    confirmed_at = now(), confirmed_by_member_id = v_actor.id,
+    confirmed_at = public.business_now(p_workspace_id), confirmed_by_member_id = v_actor.id,
     content_digest = encode(sha256(convert_to(v_frozen::text, 'UTF8')), 'hex')
    where id = v_rev.id returning * into v_rev;
   update public.customer_orders set status = 'confirmed' where id = v_o.id;

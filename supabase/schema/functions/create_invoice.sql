@@ -8,8 +8,8 @@ CREATE OR REPLACE FUNCTION public.create_invoice(p_workspace_id uuid, p_member_i
 AS $function$
 declare
   v_actor public.members;
-  -- the instant the row is stamped with (issued_at defaults to now()); the signature states its day
-  v_issued timestamptz := now();
+  -- the instant the row is stamped with (issued_at defaults to public.business_now(p_workspace_id)); the signature states its day
+  v_issued timestamptz := public.business_now(p_workspace_id);
   v_subject public.members;
   v_workspace public.workspaces;
   v_replaced public.invoices;
@@ -394,7 +394,7 @@ begin
     end if;
     if v_replaced.voided_at is null then
       update public.invoices
-         set voided_at = now(), voided_by_name = v_issuer_name
+         set voided_at = public.business_now(p_workspace_id), voided_by_name = v_issuer_name
        where id = p_replaces;
     end if;
     v_replaces_number := v_replaced.number;

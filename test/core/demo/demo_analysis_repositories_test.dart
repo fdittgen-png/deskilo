@@ -977,6 +977,32 @@ void main() {
       expect(f.reasons, ['currency_mix']);
     });
 
+    test('a collective invoice is overdue once, the invoices in it no more', () async {
+      final f = await overdueOf([
+        _invoice('s1', total: 6000, dueOn: DateTime(2026, 4), settledBy: 'c1'),
+        _invoice('s2', total: 4000, dueOn: DateTime(2026, 4), settledBy: 'c1'),
+        _invoice('c1', total: 10000, dueOn: DateTime(2026, 4), kind: InvoiceKind.settlement),
+      ]);
+      expect((f.value, f.count), (10000, 1));
+    });
+
+    test('the unpaid invoices of a business count a collective invoice, not those in it', () {
+      final money = DemoMoney()
+        ..invoices.addAll([
+          _invoice('s1', total: 6000, dueOn: DateTime(2026, 4), settledBy: 'c1'),
+          _invoice('s2', total: 4000, dueOn: DateTime(2026, 4), settledBy: 'c1'),
+          _invoice('c1', total: 10000, dueOn: DateTime(2026, 4), kind: InvoiceKind.settlement),
+          _invoice('o1', total: 3000, dueOn: DateTime(2026, 4)),
+        ]);
+      final repository = DemoOverviewKpiRepository(
+        workspaces: FakeWorkspaceRepository.withWorkspace(),
+        events: FakeEventRepository(),
+        money: money,
+        now: _now,
+      );
+      expect(repository.unpaidCount(_ws, DateTime(2026, 5, 10)), 2);
+    });
+
     test('a credit note in another currency holds its invoice', () async {
       final f = await overdueOf([
         _invoice('h1', total: 10000, dueOn: DateTime(2026, 4)),

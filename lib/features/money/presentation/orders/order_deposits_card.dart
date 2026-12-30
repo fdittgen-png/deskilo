@@ -25,17 +25,18 @@ import '../quotes/quote_deposit_card.dart' show depositPaymentWords;
 import '../quotes/quote_deposit_hold.dart' show QuoteDepositHold, depositCreditOffered;
 import '../quotes/quote_text.dart' show quoteDate;
 import '../standalone/standalone_missing_text.dart';
+import '../widgets/collective_invoice_line.dart';
 import 'order_payment_deposit.dart';
 import 'order_text.dart';
 
 /// What a write that touches an order's deposits changes for the pages that show them.
 const orderDepositTables = ['customer_orders', 'customer_quote_deposits', 'customer_quotes', 'invoices'];
 
-/// Whether a payment on the invoice of [deposit] waits for its confirmation, read as the invoice's own page reads it; false
-/// while that is not read.
+/// Whether a payment on the invoice that takes the money of [deposit] waits for its confirmation, read as the page of that
+/// invoice reads it; false while that is not read.
 bool depositPaymentWaits(WidgetRef ref, OrderDeposit deposit) =>
     deposit.unpaid &&
-    (ref.watch(invoicingReceivablesProvider)?.any((r) => r.invoiceId == deposit.invoiceId && r.paymentWaits) ?? false);
+    (ref.watch(invoicingReceivablesProvider)?.any((r) => r.invoiceId == (deposit.collective?.invoiceId ?? deposit.invoiceId) && r.paymentWaits) ?? false);
 
 /// The deposits of [order]; nothing while it has none, or its server does not name them.
 class OrderDepositsCard extends ConsumerStatefulWidget {
@@ -120,20 +121,25 @@ class _OrderDepositsCardState extends ConsumerState<OrderDepositsCard> {
     );
   }
 
+  /// How the payment of [deposit] stands, in words; null for a state this app does not know.
+  String? _paymentOf(BuildContext context, AppFormat format, OrderDeposit deposit) {
+    final l10n = context.l10n;
+    final told = widget.order.deposit;
+    // the deposit of a quote says more of its payment than the list does
+    if (told != null && told.invoiceId == deposit.invoiceId) return depositPaymentWords(context, told);
+    if (depositPaymentWaits(ref, deposit)) return l10n.quoteDepositAwaiting;
+    // a part payment of the collective invoice is not divided: no amount says what is left of this deposit
+    if (deposit.collective case final collective? when !collective.divided) {
+      return deposit.unpaid ? l10n.orderPaymentPartly : l10n.orderPaymentPartlyGivenUp;
+    }
+    if (deposit.unpaid) return l10n.orderDepositOpen(format.money(deposit.dueMinor));
+    return deposit.givenUpMinor > 0 ? l10n.quoteDepositGivenUp(format.money(deposit.givenUpMinor)) : l10n.quoteDepositPaid;
+  }
+
   /// One deposit invoice: its number, which opens it, the figures, and the credit note where [credits].
   Widget _standing(BuildContext context, AppFormat format, OrderDeposit deposit, {required bool credits}) {
     final l10n = context.l10n;
-    // the deposit of a quote says more of its payment than the list does
-    final told = widget.order.deposit;
-    final paid = told != null && told.invoiceId == deposit.invoiceId
-        ? depositPaymentWords(context, told)
-        : depositPaymentWaits(ref, deposit)
-        ? l10n.quoteDepositAwaiting
-        : deposit.unpaid
-        ? l10n.orderDepositOpen(format.money(deposit.dueMinor))
-        : deposit.givenUpMinor > 0
-        ? l10n.quoteDepositGivenUp(format.money(deposit.givenUpMinor))
-        : l10n.quoteDepositPaid;
+    final paid = _paymentOf(context, format, deposit);
     final invoices = credits ? ref.watch(shownInvoicesProvider).settled : null;
     final invoice = invoices?.where((i) => i.id == deposit.invoiceId).firstOrNull;
     return Column(
@@ -151,6 +157,13 @@ class _OrderDepositsCardState extends ConsumerState<OrderDepositsCard> {
               : l10n.orderDepositLine(format.money(deposit.amountMinor), format.money(deposit.vatMinor)),
         ),
         Text([if (deposit.askedOn case final day?) quoteDate(context, day), ?paid].join(' · ')),
+        if (deposit.collective case final collective?)
+          CollectiveInvoiceLine(
+            collective: collective,
+            said: (number) => number == null ? l10n.depositInCollectiveUnnamed : l10n.depositInCollective(number),
+            keys: 'order-deposit-${deposit.invoiceId}',
+            onOpen: (page) => context.go(page),
+          ),
         if (invoice != null && invoices != null && depositCreditOffered(ref))
           OutlinedButton(
             key: ValueKey('order-deposit-credit-${deposit.invoiceId}'),

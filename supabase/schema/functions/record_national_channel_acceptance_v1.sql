@@ -13,10 +13,10 @@ begin
   if not exists (select 1 from public.workspaces w where w.id = p_workspace_id) then
     raise exception 'unknown workspace';
   end if;
-  if not coalesce((public.issuing_gate_of(v_cc) ->> 'national_channel_required')::boolean, false) then
+  if not coalesce((public.issuing_gate_of_on(v_cc, public.business_country_day(p_workspace_id)) ->> 'national_channel_required')::boolean, false) then
     raise exception 'no national channel is required for %', v_cc;
   end if;
-  if p_accepted_at is null or p_accepted_at > now() + interval '5 minutes' then
+  if p_accepted_at is null or p_accepted_at > now() + interval '5 minutes' then -- real time: the receipt of an outside channel
     raise exception 'the acceptance needs its time, not in the future';
   end if;
   insert into public.national_channel_acceptances

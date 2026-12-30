@@ -312,6 +312,46 @@ void main() {
     });
   });
 
+  testWidgets('what is still owed and the number of invoices fit on a phone, in German with text at twice the size', (tester) async {
+    await pumpApp(
+      tester,
+      Scaffold(
+        body: MyBusinessesFace(
+          sources: [
+            BusinessReceivablesAnswered(
+              _target('inst-1', 'ws-a'),
+              'Studio A',
+              const BusinessReceivables(
+                workspaceId: 'ws-a',
+                rows: [
+                  BusinessReceivablesRow(
+                    currency: 'EUR',
+                    toCollectCents: 34200,
+                    declaredCents: 0,
+                    receivedUnmatchedCents: 0,
+                    awaitingCents: 0,
+                    refundDueCents: 0,
+                    invoices: 128,
+                  ),
+                ],
+              ),
+            ),
+          ],
+          onRetry: () {},
+          onOpen: (_) {},
+          onDetail: (_) {},
+        ),
+      ),
+      locale: const Locale('de'),
+      size: const Size(390, 900),
+      textScale: 2,
+    );
+    expect(tester.takeException(), isNull, reason: 'nothing runs over the edge');
+    final count = tester.getRect(find.text('128 Rechnungen'));
+    expect(count.right, lessThanOrEqualTo(390));
+    expect(count.height, lessThan(70), reason: 'its two words stay whole: two lines at most in the wide letters of a test');
+  });
+
   testWidgets('a payout that waits for its approval has its own line, also when nothing else is to be paid back; it '
       'opens the rows of the refunds, in German with large text on a phone', (tester) async {
     final opened = <BusinessDetail>[];

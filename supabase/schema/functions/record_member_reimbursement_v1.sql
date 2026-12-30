@@ -58,7 +58,7 @@ begin
   end if;
   if p_paid_on is null then raise exception 'state the date the money was paid'; end if;
   select w.timezone into v_tz from public.workspaces w where w.id = p_workspace_id;
-  if p_paid_on > (now() at time zone coalesce(nullif(v_tz, ''), 'UTC'))::date then
+  if p_paid_on > (public.business_now(p_workspace_id) at time zone coalesce(nullif(v_tz, ''), 'UTC'))::date then
     raise exception 'a payment dated in the future is not a payment yet';
   end if;
   if o.legacy_member_credit_id is null then

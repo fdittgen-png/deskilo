@@ -23,7 +23,7 @@ begin
     return jsonb_build_object('handled', false, 'handled_at', v_review.handled_at);
   end if;
   update public.provider_settlement_reviews
-     set handled_at = now(), handled_by = auth.uid(), handled_note = v_note
+     set handled_at = public.business_now(v_review.workspace_id), handled_by = auth.uid(), handled_note = v_note
    where id = p_review_id;
   return jsonb_build_object('handled', true);
 end;

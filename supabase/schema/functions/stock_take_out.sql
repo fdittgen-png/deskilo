@@ -10,7 +10,7 @@ declare
   v_me uuid := public.stock_ops_actor(p_workspace_id);
   v_digest text;
   v_done jsonb;
-  v_at timestamptz := coalesce(p_occurred_at, now());
+  v_at timestamptz := coalesce(p_occurred_at, public.business_now(p_workspace_id));
   v_loss uuid := public.stock_place(p_workspace_id, 'loss');
   v_lines jsonb;
 begin
@@ -18,7 +18,7 @@ begin
     raise exception 'taking goods out is off in this business' using errcode = 'DKG01';
   end if;
   perform public.stock_command_args(p_request_id, p_lines);
-  if v_at > now() + make_interval(mins => 5) then raise exception 'a command is not in the future' using errcode = 'DKG07'; end if;
+  if v_at > public.business_now(p_workspace_id) + make_interval(mins => 5) then raise exception 'a command is not in the future' using errcode = 'DKG07'; end if;
   -- the facts are part of what was asked; without any the digest is the one it always was, so a request sent
   -- before this file answers the same after it
   v_digest := md5(p_reason || '|' || coalesce(p_occurred_at::text, '') || '|' || p_lines::text

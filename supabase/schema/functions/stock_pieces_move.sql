@@ -93,7 +93,7 @@ begin
           using errcode = 'DKG22', detail = jsonb_build_object('unit', v_ix)::text;
       end if;
       if exists (select 1 from public.stock_tags t where t.workspace_id = p_workspace_id and t.code = v_code and t.state = 'retired'
-                  and t.retired_at > now() - make_interval(days => v_grace)) then
+                  and t.retired_at > public.business_now(p_workspace_id) - make_interval(days => v_grace)) then
         raise exception 'tag % was retired lately and may be bound again after % days', v_code, v_grace using errcode = 'DKG23', detail = jsonb_build_object('unit', v_ix, 'code', v_code, 'days', v_grace)::text;
       end if;
       insert into public.stock_tagged_units (workspace_id, item_id, variant_id, lot_id, location_id, state)

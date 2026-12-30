@@ -44,6 +44,7 @@ export 'goods_abroad.dart';
 export 'goods_delivery.dart' show DeliverableLine, goodsLinesOfQuote;
 // the quote line each order line came from, and the days of an order and its lines
 export 'order_closed_rest.dart';
+export 'order_collective.dart';
 export 'order_dates.dart';
 export 'order_delivery.dart';
 export 'order_deposit.dart';
@@ -321,6 +322,9 @@ enum OrderRefusalKind {
 
   /// DKQ16 on a confirmation: the change goes below the deposits that stand; [OrderRefusal.missing] says by how much.
   belowDeposits,
+
+  /// DKQ03 on a payment: the order's invoice is in a collective invoice; [OrderRefusal.missing] holds its number.
+  collected,
 }
 
 /// The fact the server names when the party of a customer met once is refused: it is no object, it is sent beside a

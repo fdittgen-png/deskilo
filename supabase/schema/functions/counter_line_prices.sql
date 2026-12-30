@@ -107,7 +107,7 @@ begin
         if public.has_permission(p_workspace_id, 'approveCounterDiscounts') then
           select m.id into v_by from public.members m
            where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
-          v_at := now();
+          v_at := public.business_now(p_workspace_id);
         elsif v_approval is not null then
           select a.approver_member_id, a.decided_at, a.quantity into v_by, v_at, v_given
             from public.counter_discount_approvals a

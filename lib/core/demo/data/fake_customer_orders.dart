@@ -598,6 +598,10 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..invoiceVoided = voided;
   }
 
+  /// The last order of [workspaceId], invoiced, with [payment] as the whole answer of the server about its payment: for what the
+  /// figures of [seedInvoicedLast] cannot say, an invoice in a collective one.
+  void seedPaymentLast(String workspaceId, Map<String, Object?> payment) => _of(workspaceId).last.invoiced = payment;
+
   /// The last order of [workspaceId], seeded and then agreed to be paid by the method of this [wireName].
   void seedMethodLast(String workspaceId, String wireName) {
     final rev = _of(workspaceId).last.revisions.last;
@@ -680,7 +684,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     o
       ..deposit = depositOf(o.quoteId)
       ..abroadOf = ((r) => _abroadOf(o, r))
-      ..prepaid = deposits?.json(_spaceOf(o), o),
+      ..prepaid = deposits?.json(_spaceOf(o), o)
+      ..invoiced = deposits == null ? o.invoiced : deposits!.invoiceJson(o),
     currency: currency,
     referenceOf: _referenceOf,
     goods: _goods(o),

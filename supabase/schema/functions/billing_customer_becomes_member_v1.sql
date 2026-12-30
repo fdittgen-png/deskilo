@@ -40,7 +40,7 @@ begin
   end if;
   select array_agg(g.id order by g.invited_at, g.id) into v_open from public.billing_access_grants g
    where g.workspace_id = p_workspace and g.financial_subject_id = v_member.id and g.revoked_at is null
-     and (g.principal_user_id is not null or g.expires_at > now());
+     and (g.principal_user_id is not null or g.expires_at > now()); -- real time: a link of access
   if v_open is not null and p_keep_access is null then
     raise exception 'say whether the access to the invoices stays or ends' using errcode = 'DKU19',
       detail = cardinality(v_open)::text;
