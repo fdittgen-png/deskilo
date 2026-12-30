@@ -39,7 +39,7 @@
   },
   "bankTillCardsSum": "Chosen: {chosen} · Paid by the bank: {paid}",
   "@bankTillCardsSum": {
-    "description": "The sum of the chosen days beside the amount of the movement. chosen and paid are amounts of money.",
+    "description": "The sum of the chosen days beside the amount of the movement. chosen and paid are amounts of money, already formatted.",
     "placeholders": {
       "chosen": {
         "type": "String"
@@ -51,7 +51,7 @@
   },
   "bankTillCardsShort": "The bank paid {amount} less. What is the difference?",
   "@bankTillCardsShort": {
-    "description": "Asks what the difference is when the bank paid less than the chosen days. amount is an amount of money.",
+    "description": "Asks what the difference is when the bank paid less than the chosen days. amount is an amount of money, already formatted.",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -60,7 +60,7 @@
   },
   "bankTillCardsFee": "The bank kept {amount} as its charge",
   "@bankTillCardsFee": {
-    "description": "First answer to that question. amount is an amount of money.",
+    "description": "First answer to that question. amount is an amount of money, already formatted.",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -69,7 +69,7 @@
   },
   "bankTillCardsRest": "The rest of {amount} is still to come",
   "@bankTillCardsRest": {
-    "description": "Second answer to that question: a later movement brings the difference. amount is an amount of money.",
+    "description": "Second answer to that question: a later movement brings the difference. amount is an amount of money, already formatted.",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -78,7 +78,7 @@
   },
   "bankTillCardsOver": "The bank paid {amount} more than these days. Choose a further day, or cancel and book the movement another way.",
   "@bankTillCardsOver": {
-    "description": "Says that the bank paid more than the chosen days and what to do. amount is an amount of money.",
+    "description": "Says that the bank paid more than the chosen days and what to do. amount is an amount of money, already formatted.",
     "placeholders": {
       "amount": {
         "type": "String"

@@ -7665,7 +7665,7 @@ abstract class AppLocalizations {
   /// **'Card sales, {day}'**
   String bankTillCardsDayOnly(String day);
 
-  /// First answer to that question. amount is an amount of money.
+  /// First answer to that question. amount is an amount of money, already formatted.
   ///
   /// In en, this message translates to:
   /// **'The bank kept {amount} as its charge'**
@@ -7689,7 +7689,7 @@ abstract class AppLocalizations {
   /// **'The card sales are marked as paid.'**
   String get bankTillCardsMatched;
 
-  /// Says that the bank paid more than the chosen days and what to do. amount is an amount of money.
+  /// Says that the bank paid more than the chosen days and what to do. amount is an amount of money, already formatted.
   ///
   /// In en, this message translates to:
   /// **'The bank paid {amount} more than these days. Choose a further day, or cancel and book the movement another way.'**
@@ -7701,19 +7701,19 @@ abstract class AppLocalizations {
   /// **'More was given back than sold'**
   String get bankTillCardsRefunds;
 
-  /// Second answer to that question: a later movement brings the difference. amount is an amount of money.
+  /// Second answer to that question: a later movement brings the difference. amount is an amount of money, already formatted.
   ///
   /// In en, this message translates to:
   /// **'The rest of {amount} is still to come'**
   String bankTillCardsRest(String amount);
 
-  /// Asks what the difference is when the bank paid less than the chosen days. amount is an amount of money.
+  /// Asks what the difference is when the bank paid less than the chosen days. amount is an amount of money, already formatted.
   ///
   /// In en, this message translates to:
   /// **'The bank paid {amount} less. What is the difference?'**
   String bankTillCardsShort(String amount);
 
-  /// The sum of the chosen days beside the amount of the movement. chosen and paid are amounts of money.
+  /// The sum of the chosen days beside the amount of the movement. chosen and paid are amounts of money, already formatted.
   ///
   /// In en, this message translates to:
   /// **'Chosen: {chosen} · Paid by the bank: {paid}'**

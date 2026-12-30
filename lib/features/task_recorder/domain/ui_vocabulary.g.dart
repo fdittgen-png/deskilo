@@ -430,6 +430,7 @@ const Set<String> uiKeys = {
   'bank-cards',
   'bank-cards-cancel',
   'bank-cards-charge',
+  'bank-cards-difference',
   'bank-cards-else',
   'bank-cards-fee',
   'bank-cards-fits',

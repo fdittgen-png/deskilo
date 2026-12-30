@@ -124,11 +124,16 @@ mixin DemoBankTillDeposits on DemoBankLineEnds, DemoBankLineReceipts, DemoBankSu
     final (:line, :done) = _asked(lineId, requestId, asked);
     if (done) return line.status;
     if (reason.trim().isEmpty) demoBankRefuse(DkCode.dkb02, 'state why the match is undone');
-    if (!line.tillMoney.carriesCash) demoBankRefuse(DkCode.dkb01, 'this movement carries no money brought from the till');
+    if (!line.tillMoney.carriesCash) {
+      demoBankRefuse(DkCode.dkb01, 'this movement carries no money brought from the till');
+    }
     if (demoBooksClosedOn(line.valueDate, booksClosedThrough)) {
       demoBankRefuse(DkCode.dkb06, 'this movement is dated inside a closed period of the books');
     }
     _depositRequests[requestId] = asked;
-    return changeLine(lineId, (l) => l.copyWith(status: BankLineStatus.open, tillMoney: BankTillMoney(cards: l.tillMoney.cards)));
+    return changeLine(
+      lineId,
+      (l) => l.copyWith(status: BankLineStatus.open, tillMoney: BankTillMoney(cards: l.tillMoney.cards)),
+    );
   }
 }

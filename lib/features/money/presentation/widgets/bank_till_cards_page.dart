@@ -221,17 +221,17 @@ class _BankTillCardsState extends State<_BankTillCards> with BankReviewSending<_
       Text(l10n.bankTillCardsBody),
       if (_fits.isNotEmpty) Text(l10n.bankTillCardsFits, key: const ValueKey('bank-cards-fits')),
       for (final d in _cards.candidates)
-        CheckboxListTile(
+        AppCheckbox(
           key: ValueKey('bank-card-day-${d.key}'),
-          contentPadding: EdgeInsets.zero,
-          controlAffinity: ListTileControlAffinity.leading,
           value: _chosen.contains(d.key),
-          title: Text(bankCardDayName(l10n, d, date)),
-          subtitle: d.cents < 0 ? Text(l10n.bankTillCardsRefunds) : null,
-          secondary: Text(amount(d.cents)),
+          title: [
+            bankCardDayName(l10n, d, date),
+            amount(d.cents),
+            if (d.cents < 0) l10n.bankTillCardsRefunds,
+          ].join(' · '),
           onChanged: enabled
               ? (on) => _change(() {
-                  on ?? false ? _chosen.add(d.key) : _chosen.remove(d.key);
+                  on ? _chosen.add(d.key) : _chosen.remove(d.key);
                   // what a difference is was said of another sum
                   _short = null;
                 })
@@ -248,6 +248,7 @@ class _BankTillCardsState extends State<_BankTillCards> with BankReviewSending<_
         const FormGap.small(),
         Text(l10n.bankTillCardsShort(amount(short))),
         AppRadioRows<_Short?>(
+          key: const ValueKey('bank-cards-difference'),
           rows: [
             AppRadioRow(value: _Short.fee, key: const ValueKey('bank-cards-fee'), title: Text(l10n.bankTillCardsFee(amount(short)))),
             AppRadioRow(value: _Short.rest, key: const ValueKey('bank-cards-rest'), title: Text(l10n.bankTillCardsRest(amount(short)))),

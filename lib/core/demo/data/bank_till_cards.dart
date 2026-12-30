@@ -20,11 +20,16 @@ mixin DemoBankTillCards on DemoBankTillDeposits, DemoBankLineEntries {
   /// What each request asked: the same id for something else is refused.
   final _cardRequests = <String, String>{};
 
-  /// What no movement paid yet of [sales]: the oldest day first.
+  /// What no movement paid yet of the card sales of [day].
+  int _leftOf(TillCardDay day) => allLines
+      .expand((l) => l.tillMoney.cards.days)
+      .where((p) => p.key == day.key)
+      .fold(day.cents, (left, p) => left - p.cents);
+
+  /// The days with card sales the bank has not paid whole, the oldest first.
   List<TillCardDay> _openCards() => [
     for (final d in [...tillCardSales()]..sort((a, b) => a.day.compareTo(b.day)))
-      if (allLines.expand((l) => l.tillMoney.cards.days).where((p) => p.key == d.key).fold(d.cents, (left, p) => left - p.cents)
-          case final left when left != 0)
+      if (_leftOf(d) case final left when left != 0)
         TillCardDay(day: d.day, cents: left, tillId: d.tillId, till: d.till),
   ];
 
@@ -64,7 +69,9 @@ mixin DemoBankTillCards on DemoBankTillDeposits, DemoBankLineEntries {
   void _requirePayable(StoredBankLine line) {
     if (!line.isMoneyIn) _refuseCards(DkCode.dkb02, 'line', 'money_out');
     if (line.supplierMoney.refunds.isNotEmpty) _refuseCards(DkCode.dkb01, 'line', 'supplier_refund');
-    if (line.status != BankLineStatus.open || receiptsOf(line).isNotEmpty) _refuseCards(DkCode.dkb01, 'line', 'not_open');
+    if (line.status != BankLineStatus.open || receiptsOf(line).isNotEmpty) {
+      _refuseCards(DkCode.dkb01, 'line', 'not_open');
+    }
     if (line.currency != tillCurrency()) _refuseCards(DkCode.dkb02, 'currency', 'not_the_tills');
     if (demoBooksClosedOn(line.valueDate, booksClosedThrough)) {
       demoBankRefuse(DkCode.dkb08, 'a closed period', detail: {'what': 'till_cards'});
