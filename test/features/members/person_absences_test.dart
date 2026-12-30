@@ -68,7 +68,6 @@ void main() {
         memberPageSections(
           MemberPageFacts(
             isSelf: self,
-            viewerIsMember: true,
             memberActive: active,
             managesAbsences: manages,
             seesEmployment: pay,

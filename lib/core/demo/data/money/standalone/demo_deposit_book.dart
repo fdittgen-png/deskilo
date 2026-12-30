@@ -300,8 +300,11 @@ class DemoDepositBook {
   /// says so, and the business did not choose its invoices.
   ({DateTime paidOn, bool datedByPayment}) _paidAs(String workspaceId, DemoAskedDeposit d, Invoice invoice) {
     final country = countryOf(workspaceId);
+    // in a collective invoice the money came with the payment that completed it; with no such day it is the deposit's own
+    final paidAt =
+        _b.money.invoiceMatchesStore[d.invoiceId]?.matchedAt ?? demoPaidAnswer(_b.money, invoice).completedAt;
     return (
-      paidOn: (d.paymentId == null ? _b.money.invoiceMatchesStore[d.invoiceId]?.matchedAt : null) ?? invoice.issuedAt,
+      paidOn: (d.paymentId == null ? paidAt : null) ?? invoice.issuedAt,
       datedByPayment:
           vatTaxPointPolicy(country, reference: demoTaxReference()).standard == VatTaxPointRule.receipt &&
           invoice.legalSnapshot?['vat_exigibility'] != 'invoice',

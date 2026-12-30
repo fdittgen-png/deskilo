@@ -91,6 +91,8 @@ class DemoMemberAccountQueries implements MemberAccountQueries {
     for (final invoice in _m.invoices) {
       if (invoice.memberId != memberId ||
           invoice.isVoided ||
+          // owed with the collective invoice it was taken into, and nowhere else
+          invoice.settledByInvoiceId != null ||
           invoice.totalCents <= 0 ||
           replaced.contains(invoice.id)) {
         continue;
@@ -113,6 +115,8 @@ class DemoMemberAccountQueries implements MemberAccountQueries {
           (i) =>
               i.memberId == memberId &&
               !i.isVoided &&
+              // in a collective invoice it was taken off what is paid there
+              i.settledByInvoiceId == null &&
               i.totalCents < 0,
         )
         // A payout that awaits its approval counts as paid back, as on the server.

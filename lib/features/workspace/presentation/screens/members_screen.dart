@@ -20,13 +20,11 @@ import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/page_more_menu.dart';
 import '../../domain/invite_uri.dart';
 import '../../domain/member.dart';
-import '../../domain/member_sheet_actions.dart';
 import '../../domain/workspace_feature.dart';
-import '../../domain/workspace_permission.dart';
+import '../../providers/member_admin_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../widgets/invite_sheet.dart';
 import '../widgets/member_note_dialog.dart';
-import '../widgets/member_roles_card.dart';
 import '../widgets/member_sheet_tiles.dart';
 import '../widgets/members_list_table.dart';
 
@@ -58,57 +56,9 @@ class MembersScreen extends ConsumerWidget {
     final l10n = context.l10n;
     // #763 — one guide topic for the management rows.
     final membersTopic = l10n.helpHintMembersTopic;
-    final perms = ref.read(myPermissionsProvider);
-    final enabled = ref.read(enabledFeaturesSyncProvider);
-    final me = ref.read(myMemberProvider).value;
-    // Permission, not literal ownership: active co-owners (0058) get
-    // the full owner surface; the self row never offers the
-    // reservation limit.
-    final isOwner = me?.actsAsOwner ?? false;
-    final isSelf = member.id == me?.id;
-    // #763 — mirrors MemberNegotiationTile's own gate (#739/#749): the
-    // dot beside the self-gating tile must never float alone.
-    final negotiationVisible = !isSelf &&
-        me != null &&
-        enabled.contains(WorkspaceFeature.priceNegotiations) &&
-        (isOwner ||
-            perms.contains(WorkspacePermission.manageNegotiations) ||
-            perms.contains(WorkspacePermission.viewNegotiations));
-    final facts = MemberSheetFacts(
-      member: member,
-      isOwner: isOwner,
-      isSelf: isSelf,
-      notesOn: enabled.contains(WorkspaceFeature.memberNotifications),
-      reportsOn: enabled.contains(WorkspaceFeature.memberReports),
-      rolesOn: enabled.contains(WorkspaceFeature.roleAssignment),
-      // #2137 — the allowances (0364)
-      staff: (me?.canAdminister ?? false) ||
-          perms.contains(WorkspacePermission.manageReservations),
-      canGiveRoles: canGiveRoles(me, perms),
-      mayOperateKiosk: perms.contains(WorkspacePermission.operateKiosk),
-      // Consumption entry points follow the services feature (#146).
-      servicesOn: enabled.contains(WorkspaceFeature.services),
-      levelBookingOn: enabled.contains(WorkspaceFeature.levelBooking),
-      kioskOn: enabled.contains(WorkspaceFeature.kioskMode),
-      coOwnerOn: enabled.contains(WorkspaceFeature.coOwner),
-      employeesOn: enabled.contains(WorkspaceFeature.employees),
-      seesEmployment: isSelf ||
-          isOwner ||
-          perms.contains(WorkspacePermission.viewPay) ||
-          perms.contains(WorkspacePermission.managePay),
-    );
-    final tiles = MemberSheetTiles(
-      context,
-      ref,
-      member,
-      name,
-      isOwner: isOwner,
-      employeesOn: facts.employeesOn,
-      negotiationVisible: negotiationVisible,
-    );
-    final actions = <Widget>[
-      for (final action in memberSheetActions(facts)) tiles.of(action),
-    ];
+    // Read as the sheet opens: a role or a status changed meanwhile counts.
+    final facts = ref.read(memberActionFactsProvider(member));
+    final actions = MemberSheetTiles(context, ref, facts, name).all();
     // NEVER a silent no-op (field report: tapping the kiosk row as a
     // non-owner showed nothing at all) — an empty sheet explains itself.
     if (actions.isEmpty) {

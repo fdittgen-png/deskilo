@@ -19,6 +19,8 @@ begin
   perform 1 from public.payment_intents p
    where p.workspace_id = v_pp.workspace_id and v_pp.invoice_id = any (p.claimed_invoice_ids) and p.status = 'created'
    order by p.id for update;
+  perform 1 from public.invoices i
+   where i.id in (v_pp.invoice_id, (select s.collector_id from public.invoice_standing(v_pp.invoice_id) s)) order by i.id for update;
   select * into v_inv from public.invoices i where i.id = v_pp.invoice_id for update;
   select * into v_pp from public.session_place_purchases d where d.id = p_purchase for update;
   if v_pp.state <> 'held' or (not p_released and v_pp.hold_until > public.business_now(v_pp.workspace_id)) then

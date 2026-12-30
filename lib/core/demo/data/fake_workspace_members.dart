@@ -379,9 +379,15 @@ mixin FakeWorkspaceMembers on FakeWorkspaceState
 
   @override
   Future<void> setMemberKiosk(String memberId, {required bool isKiosk}) async {
-    // giving the wall tablet back always works
+    final member = memberRow(memberId);
+    demoRequireRight(this, WorkspacePermission.operateKiosk);
+    if (member?.isOwner ?? false) throw const PostgrestException(message: 'the owner cannot be a kiosk');
+    // giving the wall tablet back works with the switch off too
     if (isKiosk) {
       demoRequireFeature(this, WorkspaceFeature.kioskMode, right: WorkspacePermission.operateKiosk);
+    }
+    if ((member?.coOwner ?? CoOwnerStatus.none) != CoOwnerStatus.none) {
+      throw const PostgrestException(message: 'a co-owner cannot be a kiosk');
     }
     if (myMember.id == memberId) {
       myMember = myMember.copyWith(isKiosk: isKiosk);

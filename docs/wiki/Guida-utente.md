@@ -8546,7 +8546,8 @@ Vuole sapere dove si trova ogni impostazione e chi può modificarla.
 
 **Da sapere**
 
-- Le modifiche di fatturazione e di iscrizione spettano al proprietario. Gli amministratori impostano i limiti di prenotazione.
+- Chi ha il diritto di gestire i membri sospende un'iscrizione, la riattiva e cambia l'abbonamento. Se la Sua azienda fa confermare una modifica di questo tipo, essa attende finché qualcuno non ha deciso. Ciò che accade quando i giorni finiscono e la comproprietà spettano al proprietario. Gli amministratori impostano i limiti di prenotazione.
+- L'iscrizione di un proprietario non viene sospesa: prima cede l'azienda. L'account di un proprietario o di un comproprietario non diventa un chiosco.
 - Non può mai modificare i Suoi limiti né la Sua comproprietà.
 - Solo i membri attivi offrono la maggior parte di queste righe.
 
@@ -10767,6 +10768,7 @@ Un membro ha più fatture aperte e dovrebbe pagarne una sola.
 - La nuova fattura è quella dovuta e sollecitata. Gli originali restano leggibili dietro di essa.
 - Righe e IVA vengono riportate; la dichiarazione IVA conta gli originali una sola volta.
 - Un ordine la cui fattura è raggruppata mostra il pagamento della nuova fattura e vi conduce. Un pagamento si registra sulla nuova fattura, non sugli originali, e per un originale non parte alcun sollecito. In **Le mie attività** la nuova fattura conta tra quelle non pagate e scadute, gli originali non più.
+- Anche ciò per cui una fattura è stata emessa segue la nuova fattura: quando questa è pagata per intero, un pass è valido, un appuntamento che attendeva il suo acconto è confermato e un posto in un corso è prenotato. Un pagamento parziale non cambia ancora nulla.
 
 **Vedi anche:** [Fatture aperte](#seguire-una-fattura)
 

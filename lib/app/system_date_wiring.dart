@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../core/time/clock.dart';
-import '../features/workspace/domain/workspace.dart';
 import '../features/workspace/providers/workspace_clock_providers.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 
@@ -17,22 +16,19 @@ final List<Override> systemDateFromApp = [
     final heard = id == null ? null : ref.watch(workspaceClockProvider(id)).value;
     return heard == null ? null : businessMomentOf(heard.clock, heard.heard);
   }),
+  businessHadDateProvider.overrideWith((ref) {
+    final id = ref.watch(currentWorkspaceProvider.select((w) => w.value?.id));
+    return id != null && (ref.watch(workspaceClockProvider(id)).value?.clock.revision ?? 0) > 0;
+  }),
   clockOfProvider.overrideWith((ref, workspaceId) {
     final real = ref.watch(realClockProvider), heard = ref.watch(workspaceClockProvider(workspaceId)).value;
     final moment = heard == null ? null : businessMomentOf(heard.clock, heard.heard);
     return moment == null ? real : ChosenClock(moment, real);
   }),
   datedBusinessesProvider.overrideWith((ref) {
-    final tests = ref.watch(
-      myWorkspacesProvider.select((all) {
-        final read = all.value ?? const <Workspace>[]; // empty-ok: no line of theirs is shown then, and the page says so
-        return [for (final w in read) if (w.isDevelopment) w.id].join(' ');
-      }),
-    );
     final dated = {
-      for (final id in tests.split(' '))
-        if (id.isNotEmpty)
-          if (ref.watch(workspaceClockProvider(id)).value case final heard?) id: ?businessMomentOf(heard.clock, heard.heard),
+      for (final id in ref.watch(testBusinessIdsProvider))
+        if (ref.watch(workspaceClockProvider(id)).value case final heard?) id: ?businessMomentOf(heard.clock, heard.heard),
     };
     return dated.isEmpty ? const {} : dated;
   }),

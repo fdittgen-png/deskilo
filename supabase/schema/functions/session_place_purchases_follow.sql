@@ -8,19 +8,16 @@ CREATE OR REPLACE FUNCTION public.session_place_purchases_follow(p_invoice_id uu
 AS $function$
 declare
   v_pp public.session_place_purchases;
-  v_m public.invoice_matches;
-  v_total bigint;
+  v_a record;
   v_b public.session_bookings;
 begin
   select * into v_pp from public.session_place_purchases d where d.invoice_id = p_invoice_id for update;
   if v_pp.id is null then
     return;
   end if;
-  select * into v_m from public.invoice_matches m where m.invoice_id = p_invoice_id;
-  select i.total_cents into v_total from public.invoices i where i.id = p_invoice_id;
-  if v_pp.state = 'held' and v_pp.hold_until > public.business_now(v_pp.workspace_id) and v_m.status = 'confirmed'
-     and (v_m.paid_cents >= v_total or v_m.writeoff_at is not null
-          or public.invoice_settled_by_payment(p_invoice_id)) then
+  select * into v_a from public.invoice_paid_answer(p_invoice_id);
+  if v_pp.state = 'held' and v_pp.hold_until > public.business_now(v_pp.workspace_id)
+     and (v_a.whole or v_a.given_up) then
     select * into v_b from public.session_bookings b where b.id = v_pp.booking_id and b.state = 'held' for update;
     if v_b.id is not null then
       begin
@@ -35,9 +32,8 @@ begin
         null;
       end;
     end if;
-  elsif v_pp.state = 'lapsed' then
-    perform public.session_place_purchase_late(v_pp.id, 'match', p_invoice_id,
-      case when v_m.status = 'confirmed' then coalesce(v_m.paid_cents, 0) else 0 end, null);
+  elsif v_pp.state = 'lapsed' and not (v_a.collected and public.session_late_known(v_pp.late_sources, p_invoice_id) = v_a.cents) then
+    perform public.session_place_purchase_late(v_pp.id, 'match', p_invoice_id, v_a.cents, null);
   end if;
 end;
 $function$

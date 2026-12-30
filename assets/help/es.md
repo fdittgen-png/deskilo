@@ -8168,7 +8168,8 @@ Quiere saber dónde está cada ajuste y quién puede cambiarlo.
 
 **Conviene saber**
 
-- Los cambios de facturación y de membresía corresponden al propietario. Los administradores fijan los límites de reserva.
+- Quien tiene el derecho de gestionar miembros pausa una membresía, la reactiva y cambia la suscripción. Si su empresa hace confirmar un cambio así, este espera hasta que alguien haya decidido. Lo que ocurre cuando se acaban los días y la copropiedad corresponden al propietario. Los administradores fijan los límites de reserva.
+- La membresía de un propietario no se pausa: antes traspasa la empresa. La cuenta de un propietario o de un copropietario no se convierte en quiosco.
 - Nunca puede cambiar sus propios límites ni su copropiedad.
 - La mayoría de estas filas solo se ofrecen para miembros activos.
 
@@ -10236,6 +10237,7 @@ Un miembro tiene varias facturas abiertas y debería pagar una sola.
 - La nueva factura es la que se debe y se reclama. Las originales siguen siendo legibles detrás de ella.
 - Las líneas y el IVA se trasladan; la declaración de IVA cuenta las originales una sola vez.
 - Un pedido cuya factura está agrupada muestra el pago de la nueva factura y lleva a ella. Un pago se registra en la nueva factura, no en las originales, y no se envía ningún recordatorio de una original. En **Mis negocios** la nueva factura cuenta entre las no pagadas y las vencidas; las originales ya no.
+- También sigue a la nueva factura aquello por lo que se hizo cada factura: cuando está pagada por completo, un pase es válido, una cita que esperaba su anticipo queda confirmada y una plaza en una clase queda reservada. Un pago parcial todavía no cambia nada.
 
 **Véase también:** [Facturas abiertas](help:user.invoicing.open)
 
