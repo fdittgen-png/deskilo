@@ -1,0 +1,20 @@
+{
+  "stockVariantsTicked": "{ticked} von {all} Kombinationen sind angehakt. Nur die angehakten werden angelegt.",
+  "stockVariantsTooMany": "Das wären {count} Kombinationen. Ein Artikel kann höchstens {max} haben. Wählen Sie weniger Werte, oder legen Sie zwei Artikel an, zum Beispiel einen je Stoff.",
+  "stockVariantsNone": "Wählen Sie mindestens einen Wert und haken Sie mindestens eine Kombination an.",
+  "stockVariantsFillPrices": "Preis nach unten ausfüllen",
+  "stockVariantsFillCodes": "Barcodes hochzählen",
+  "stockVariantsPastePrices": "Preise einfügen",
+  "stockVariantsPasteCodes": "Barcodes einfügen",
+  "stockVariantsFilled": "Ausgefüllte Zeilen: {count}.",
+  "stockVariantsNothingToFill": "Es wurde nichts ausgefüllt. Tippen Sie einen Wert in die erste angehakte Zeile; die leeren Zeilen darunter übernehmen ihn.",
+  "stockVariantsPasted": "Eingefügte Zeilen: {count}.",
+  "stockVariantsPasteLeft": "Für {count} weitere war die Liste zu kurz: {lines}.",
+  "stockVariantsPasteShort": "Angehakte Zeilen, die nichts bekommen haben: {count}.",
+  "stockVariantsPasteWide": "Nur die ersten zwei Spalten wurden übernommen, als Preis und Barcode.",
+  "stockVariantsPasteEmpty": "Es ist kein Text zum Einfügen da. Kopieren Sie zuerst die Spalte in Ihrer Tabelle.",
+  "stockVariantsMore": "{count} weitere anzeigen",
+  "stockVariantsGoesOff": "Wird beim Speichern ausgeschaltet, nicht gelöscht. Bestand und Belege bleiben.",
+  "stockVariantsOff": "Ausgeschaltet, nicht gelöscht",
+  "stockVariantsFurther": "Weitere Codes"
+}

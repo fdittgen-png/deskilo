@@ -36564,18 +36564,32 @@
   "@stockVariantPrice": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockVariantsAdd": "Variante hinzufügen",
-  "@stockVariantsAdd": {
-    "description": "#4169 the stock editors: a label or message"
-  },
+  "stockVariantsFillCodes": "Barcodes hochzählen",
+  "stockVariantsFillPrices": "Preis nach unten ausfüllen",
+  "stockVariantsFilled": "Ausgefüllte Zeilen: {count}.",
+  "stockVariantsFurther": "Weitere Codes",
+  "stockVariantsGoesOff": "Wird beim Speichern ausgeschaltet, nicht gelöscht. Bestand und Belege bleiben.",
   "stockVariantsHint": "Eine Variante ist je ein Wert jeder Dimension, etwa rot und Größe M. Der Bestand wird je Variante geführt.",
   "@stockVariantsHint": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockVariantsMore": "{count} weitere anzeigen",
   "stockVariantsNoDimensions": "Legen Sie zuerst eine Dimension an, etwa Farbe oder Größe.",
   "@stockVariantsNoDimensions": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockVariantsNone": "Wählen Sie mindestens einen Wert und haken Sie mindestens eine Kombination an.",
+  "stockVariantsNothingToFill": "Es wurde nichts ausgefüllt. Tippen Sie einen Wert in die erste angehakte Zeile; die leeren Zeilen darunter übernehmen ihn.",
+  "stockVariantsOff": "Ausgeschaltet, nicht gelöscht",
+  "stockVariantsPasteCodes": "Barcodes einfügen",
+  "stockVariantsPasteEmpty": "Es ist kein Text zum Einfügen da. Kopieren Sie zuerst die Spalte in Ihrer Tabelle.",
+  "stockVariantsPasteLeft": "Für {count} weitere war die Liste zu kurz: {lines}.",
+  "stockVariantsPastePrices": "Preise einfügen",
+  "stockVariantsPasteShort": "Angehakte Zeilen, die nichts bekommen haben: {count}.",
+  "stockVariantsPasteWide": "Nur die ersten zwei Spalten wurden übernommen, als Preis und Barcode.",
+  "stockVariantsPasted": "Eingefügte Zeilen: {count}.",
+  "stockVariantsTicked": "{ticked} von {all} Kombinationen sind angehakt. Nur die angehakten werden angelegt.",
+  "stockVariantsTooMany": "Das wären {count} Kombinationen. Ein Artikel kann höchstens {max} haben. Wählen Sie weniger Werte, oder legen Sie zwei Artikel an, zum Beispiel einen je Stoff.",
   "stockWhenLabel": "Wann",
   "stockWhereIsAway": "Abgegangen oder von außen gekommen",
   "stockWhereIsCameIn": "{quantity} hereingekommen",

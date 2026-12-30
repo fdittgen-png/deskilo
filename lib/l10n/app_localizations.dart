@@ -111536,11 +111536,35 @@ abstract class AppLocalizations {
   /// **'Own price (optional)'**
   String get stockVariantPrice;
 
-  /// #4169 the stock editors: a label or message
+  /// Button above the list of combinations: the empty lines get the first barcode counted up by one each
   ///
   /// In en, this message translates to:
-  /// **'Add a variant'**
-  String get stockVariantsAdd;
+  /// **'Number the barcodes'**
+  String get stockVariantsFillCodes;
+
+  /// Button above the list of combinations: the first price is taken for the empty lines below it
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in price below'**
+  String get stockVariantsFillPrices;
+
+  /// Said after a column of the list of combinations was filled down
+  ///
+  /// In en, this message translates to:
+  /// **'Lines filled in: {count}.'**
+  String stockVariantsFilled(int count);
+
+  /// Before the codes a combination of sizes and colours has beside the one in its line
+  ///
+  /// In en, this message translates to:
+  /// **'Further codes'**
+  String get stockVariantsFurther;
+
+  /// Under a stored combination of sizes and colours whose tick was taken away
+  ///
+  /// In en, this message translates to:
+  /// **'Is switched off when you save, not deleted. Its stock and its documents stay.'**
+  String get stockVariantsGoesOff;
 
   /// #4169 the stock editors: a label or message
   ///
@@ -111548,11 +111572,89 @@ abstract class AppLocalizations {
   /// **'A variant is one value of each dimension, such as red and size M. Stock is kept per variant.'**
   String get stockVariantsHint;
 
+  /// Button below the list of combinations: shows the next lines
+  ///
+  /// In en, this message translates to:
+  /// **'Show {count} more'**
+  String stockVariantsMore(int count);
+
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
   /// **'Add a dimension, such as colour or size, first.'**
   String get stockVariantsNoDimensions;
+
+  /// Said when an item is saved in sizes or colours and no combination is ticked
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one value and tick at least one combination.'**
+  String get stockVariantsNone;
+
+  /// Said when a column of the list of combinations could not be filled down, because no value is typed or no line below is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was filled in. Type a value into the first ticked line; the empty lines below take it.'**
+  String get stockVariantsNothingToFill;
+
+  /// Under a stored combination of sizes and colours that is not in use
+  ///
+  /// In en, this message translates to:
+  /// **'Switched off, not deleted'**
+  String get stockVariantsOff;
+
+  /// Button above the list of combinations: a column of barcodes copied from a spreadsheet is pasted into the ticked lines
+  ///
+  /// In en, this message translates to:
+  /// **'Paste barcodes'**
+  String get stockVariantsPasteCodes;
+
+  /// Said when paste is pressed above the list of combinations and nothing was copied
+  ///
+  /// In en, this message translates to:
+  /// **'There is no text to paste. Copy the column in your spreadsheet first.'**
+  String get stockVariantsPasteEmpty;
+
+  /// Follows how many lines were pasted: the pasted lines beyond the end of the list, which were not taken; lines names the first of them
+  ///
+  /// In en, this message translates to:
+  /// **'The list was too short for {count} more: {lines}.'**
+  String stockVariantsPasteLeft(int count, String lines);
+
+  /// Button above the list of combinations: a column of prices copied from a spreadsheet is pasted into the ticked lines
+  ///
+  /// In en, this message translates to:
+  /// **'Paste prices'**
+  String get stockVariantsPastePrices;
+
+  /// Follows how many lines were pasted: fewer lines were pasted than the list has
+  ///
+  /// In en, this message translates to:
+  /// **'Ticked lines that got nothing: {count}.'**
+  String stockVariantsPasteShort(int count);
+
+  /// Follows how many lines were pasted: the pasted table had more than two columns
+  ///
+  /// In en, this message translates to:
+  /// **'Only the first two columns were taken, as price and barcode.'**
+  String get stockVariantsPasteWide;
+
+  /// Said after lines were pasted into the list of combinations
+  ///
+  /// In en, this message translates to:
+  /// **'Lines pasted: {count}.'**
+  String stockVariantsPasted(int count);
+
+  /// Above the list of combinations of sizes and colours in the form of an item: how many are ticked, of how many
+  ///
+  /// In en, this message translates to:
+  /// **'{ticked} of {all} combinations are ticked. Only the ticked ones are made.'**
+  String stockVariantsTicked(int ticked, int all);
+
+  /// Said in the form of an item before anything is sent, when the chosen sizes and colours have more combinations than an item can have
+  ///
+  /// In en, this message translates to:
+  /// **'These would be {count} combinations. An item can have {max} at most. Choose fewer values, or make two items, for example one for each cloth.'**
+  String stockVariantsTooMany(int count, int max);
 
   /// #4161 when a movement happened
   ///

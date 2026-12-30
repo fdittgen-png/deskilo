@@ -73228,15 +73228,85 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockVariantPrice => 'Own price (optional)';
 
   @override
-  String get stockVariantsAdd => 'Add a variant';
+  String get stockVariantsFillCodes => 'Number the barcodes';
+
+  @override
+  String get stockVariantsFillPrices => 'Fill in price below';
+
+  @override
+  String stockVariantsFilled(int count) {
+    return 'Lines filled in: $count.';
+  }
+
+  @override
+  String get stockVariantsFurther => 'Further codes';
+
+  @override
+  String get stockVariantsGoesOff =>
+      'Is switched off when you save, not deleted. Its stock and its documents stay.';
 
   @override
   String get stockVariantsHint =>
       'A variant is one value of each dimension, such as red and size M. Stock is kept per variant.';
 
   @override
+  String stockVariantsMore(int count) {
+    return 'Show $count more';
+  }
+
+  @override
   String get stockVariantsNoDimensions =>
       'Add a dimension, such as colour or size, first.';
+
+  @override
+  String get stockVariantsNone =>
+      'Choose at least one value and tick at least one combination.';
+
+  @override
+  String get stockVariantsNothingToFill =>
+      'Nothing was filled in. Type a value into the first ticked line; the empty lines below take it.';
+
+  @override
+  String get stockVariantsOff => 'Switched off, not deleted';
+
+  @override
+  String get stockVariantsPasteCodes => 'Paste barcodes';
+
+  @override
+  String get stockVariantsPasteEmpty =>
+      'There is no text to paste. Copy the column in your spreadsheet first.';
+
+  @override
+  String stockVariantsPasteLeft(int count, String lines) {
+    return 'The list was too short for $count more: $lines.';
+  }
+
+  @override
+  String get stockVariantsPastePrices => 'Paste prices';
+
+  @override
+  String stockVariantsPasteShort(int count) {
+    return 'Ticked lines that got nothing: $count.';
+  }
+
+  @override
+  String get stockVariantsPasteWide =>
+      'Only the first two columns were taken, as price and barcode.';
+
+  @override
+  String stockVariantsPasted(int count) {
+    return 'Lines pasted: $count.';
+  }
+
+  @override
+  String stockVariantsTicked(int ticked, int all) {
+    return '$ticked of $all combinations are ticked. Only the ticked ones are made.';
+  }
+
+  @override
+  String stockVariantsTooMany(int count, int max) {
+    return 'These would be $count combinations. An item can have $max at most. Choose fewer values, or make two items, for example one for each cloth.';
+  }
 
   @override
   String get stockWhenLabel => 'When';

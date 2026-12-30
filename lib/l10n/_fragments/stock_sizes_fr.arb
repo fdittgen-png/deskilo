@@ -1,0 +1,20 @@
+{
+  "stockVariantsTicked": "{ticked} combinaisons sur {all} sont cochées. Seules celles-ci sont créées.",
+  "stockVariantsTooMany": "Cela ferait {count} combinaisons. Un article peut en avoir {max} au plus. Choisissez moins de valeurs, ou créez deux articles, par exemple un par tissu.",
+  "stockVariantsNone": "Choisissez au moins une valeur et cochez au moins une combinaison.",
+  "stockVariantsFillPrices": "Recopier le prix vers le bas",
+  "stockVariantsFillCodes": "Numéroter les codes-barres",
+  "stockVariantsPastePrices": "Coller les prix",
+  "stockVariantsPasteCodes": "Coller les codes-barres",
+  "stockVariantsFilled": "Lignes remplies : {count}.",
+  "stockVariantsNothingToFill": "Rien n’a été rempli. Saisissez une valeur dans la première ligne cochée ; les lignes vides en dessous la reprennent.",
+  "stockVariantsPasted": "Lignes collées : {count}.",
+  "stockVariantsPasteLeft": "La liste était trop courte pour {count} de plus : {lines}.",
+  "stockVariantsPasteShort": "Lignes cochées qui n’ont rien reçu : {count}.",
+  "stockVariantsPasteWide": "Seules les deux premières colonnes ont été reprises, comme prix et code-barres.",
+  "stockVariantsPasteEmpty": "Il n’y a pas de texte à coller. Copiez d’abord la colonne dans votre tableur.",
+  "stockVariantsMore": "Afficher {count} de plus",
+  "stockVariantsGoesOff": "Sera désactivée à l’enregistrement, pas supprimée. Son stock et ses documents restent.",
+  "stockVariantsOff": "Désactivée, pas supprimée",
+  "stockVariantsFurther": "Autres codes"
+}

@@ -98,7 +98,7 @@ const _box = WorkspaceUnit(code: 'box', dimension: UnitDimension.package, factor
 /// A box of six.
 const usesPack = StockUnitDraft(unit: 'box', factorNum: 6, factorDen: 1);
 /// The size S of the stored item.
-const usesSmall = StockVariant(id: 'v-s', values: {'d-size': 's'}, priceCents: null, active: true, label: 'Size: S');
+const usesSmall = StockVariant(id: 'v-s', values: {'d-size': 's'}, priceCents: null, active: true, label: 'Size: S', codes: [StockCodeDraft(code: '111', kind: 'own')]);
 
 /// The stored item with a pack, a size and a code on that size.
 StockItemConfig usesStored({int revision = 1, List<StockUnitDraft> units = const [usesPack], DateTime? movedSince, OwnUnit? ownPurchase}) => StockItemConfig(
@@ -219,5 +219,5 @@ Future<void> usesShirt(WidgetTester tester) async {
   await tester.enterText(usesKey('stock-new-item-name'), 'Shirt');
   await tester.enterText(usesKey('stock-new-item-price'), '15');
   await usesTap(tester, 'stock-item-use-variants');
-  await usesChoose(tester, 'stock-variant-0-d-size', 'M');
+  await usesTap(tester, 'stock-variants-value-m');
 }

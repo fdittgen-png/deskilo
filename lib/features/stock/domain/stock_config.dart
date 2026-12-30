@@ -222,7 +222,9 @@ class StockItemConfig {
     'tracking': tracking,
     'shelf_life_days': shelfLifeDays,
     'units': [for (final u in units) u.toJson()],
-    'codes': [for (final c in codes) c.toJson()],
+    // a code of a variant is saved with the variants: here the server keeps every one of them
+    'codes': [for (final c in codes) if (c.variantId == null) c.toJson()],
+    'variant_codes': 'kept',
   };
 }
 
@@ -382,9 +384,12 @@ final class StockConfigStale extends StockConfigFailure {
 /// [reason] (`factorInvalid`, `codeDuplicate`, `locationCycle`, ...), read from
 /// the server's wire name at the data boundary (#4402).
 final class StockConfigRefused extends StockConfigFailure {
-  const StockConfigRefused(this.field, this.reason, {this.quantity, this.unit, this.levels, this.holder});
+  const StockConfigRefused(this.field, this.reason, {this.quantity, this.unit, this.levels, this.holder, this.at});
 
   final String field;
+
+  /// The line the refusal is about, where the server names one beside a [field] that is a whole list.
+  final String? at;
   final StockRefusal reason;
 
   /// How much is in stock and in which unit, where that is why it was refused and the person may know it.

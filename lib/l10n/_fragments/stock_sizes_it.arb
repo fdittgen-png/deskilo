@@ -1,0 +1,20 @@
+{
+  "stockVariantsTicked": "{ticked} combinazioni su {all} sono spuntate. Vengono create solo quelle spuntate.",
+  "stockVariantsTooMany": "Sarebbero {count} combinazioni. Un articolo può averne al massimo {max}. Scelga meno valori, oppure crei due articoli, per esempio uno per tessuto.",
+  "stockVariantsNone": "Scelga almeno un valore e spunti almeno una combinazione.",
+  "stockVariantsFillPrices": "Copia il prezzo in basso",
+  "stockVariantsFillCodes": "Numera i codici a barre",
+  "stockVariantsPastePrices": "Incolla i prezzi",
+  "stockVariantsPasteCodes": "Incolla i codici a barre",
+  "stockVariantsFilled": "Righe compilate: {count}.",
+  "stockVariantsNothingToFill": "Non è stato compilato nulla. Scriva un valore nella prima riga spuntata; le righe vuote sotto lo riprendono.",
+  "stockVariantsPasted": "Righe incollate: {count}.",
+  "stockVariantsPasteLeft": "L’elenco era troppo corto per altre {count}: {lines}.",
+  "stockVariantsPasteShort": "Righe spuntate che non hanno ricevuto nulla: {count}.",
+  "stockVariantsPasteWide": "Sono state riprese solo le prime due colonne, come prezzo e codice a barre.",
+  "stockVariantsPasteEmpty": "Non c’è testo da incollare. Copi prima la colonna nel suo foglio di calcolo.",
+  "stockVariantsMore": "Mostra altre {count}",
+  "stockVariantsGoesOff": "Viene disattivata al salvataggio, non eliminata. Le sue scorte e i suoi documenti restano.",
+  "stockVariantsOff": "Disattivata, non eliminata",
+  "stockVariantsFurther": "Altri codici"
+}

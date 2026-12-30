@@ -329,6 +329,12 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
     for (final (i, c) in config.codes.indexed) {
       _refuseTaken(c.code, stockCodeField(i, 'code'), except: config.itemId);
     }
+    // a code of a size is saved with the sizes: the settings leave each where it is
+    final ofSizes = [for (final c in old.codes) if (c.variantId != null) c];
+    final own = [for (final c in config.codes) if (c.variantId == null) c];
+    for (final (i, c) in own.indexed) {
+      if (ofSizes.any((s) => s.code == c.code)) throw StockConfigRefused(stockCodeField(i, 'code'), StockRefusal.codeDuplicate);
+    }
     final revision = old.revision + 1;
     // the unit is fixed by the first movement; a service that has none yet takes the one chosen
     final turnsOn = config.stockable && !old.stockable;
@@ -337,7 +343,7 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
       itemId: config.itemId, revision: revision, stockable: config.stockable,
       purchasable: config.purchasable, sellable: config.sellable,
       inventoryUnit: unit, tracking: config.tracking, shelfLifeDays: config.shelfLifeDays,
-      units: config.units, codes: config.codes,
+      units: config.units, codes: [...own, ...ofSizes],
       ownSale: old.ownSale, ownPurchase: old.ownPurchase, ownReceive: old.ownReceive, movedSince: old.movedSince,
     );
     onSettingsChanged?.call(old, _items[config.itemId]!);
@@ -552,7 +558,27 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
 
   @override
   Future<List<StockVariant>> variants(String workspaceId, String itemId) async =>
-      _mine(workspaceId) ? (_variants[itemId] ?? const []) : const [];
+      _mine(workspaceId) ? [for (final v in _variants[itemId] ?? const <StockVariant>[]) v.withCodes(_codesOf(itemId, v.id))] : const [];
+
+  /// The codes that name the variant [variantId] of the item [itemId].
+  List<StockCodeDraft> _codesOf(String itemId, String? variantId) => [
+    for (final c in _items[itemId]?.codes ?? const <StockCodeDraft>[]) if (c.variantId != null && c.variantId == variantId) c,
+  ];
+
+  /// Refuses a code of [variants] that is not readable or that something else has, at its line, as the server does.
+  void _checkVariantCodes(StockItemConfig item, List<StockVariant> variants) {
+    final recoded = {for (final v in variants) if (v.codes != null) ?v.id};
+    final seen = {for (final c in item.codes) if (c.variantId == null || !recoded.contains(c.variantId)) c.code};
+    for (final (i, v) in variants.indexed) {
+      for (final (n, c) in (v.codes ?? const <StockCodeDraft>[]).indexed) {
+        final field = 'variants[$i].codes[$n].code';
+        final wrong = checkStockItem(units: const [], codes: [StockCodeDraft(code: c.code, kind: c.kind)]).values.firstOrNull;
+        if (wrong != null) throw StockConfigRefused(field, wrong);
+        _refuseTaken(c.code, field, except: item.itemId);
+        if (!seen.add(c.code)) throw StockConfigRefused(field, StockRefusal.codeDuplicate);
+      }
+    }
+  }
 
   @override
   Future<List<StockSupplierRef>> suppliers(String workspaceId) async => _mine(workspaceId)
@@ -608,11 +634,13 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
       (d) => _dimensions[d]?.values.map((x) => x.id).whereType<String>().toSet(),
     );
     if (refused != null) throw refused;
+    _checkVariantCodes(item, variants);
     final saved = [
       for (final v in variants)
         StockVariant(
           id: v.id ?? 'demo-variant-${_next++}', values: v.values, priceCents: v.priceCents,
           active: v.active, label: _labelOf(v.values),
+          codes: v.codes ?? _codesOf(itemId, v.id),
         ),
     ];
     _variants[itemId] = saved;
@@ -620,7 +648,12 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
     _items[itemId] = StockItemConfig(
       itemId: itemId, revision: revision, stockable: item.stockable, purchasable: item.purchasable,
       sellable: item.sellable, inventoryUnit: item.inventoryUnit, tracking: item.tracking,
-      shelfLifeDays: item.shelfLifeDays, units: item.units, codes: item.codes,
+      shelfLifeDays: item.shelfLifeDays, units: item.units,
+      codes: [
+        for (final c in item.codes) if (c.variantId == null || !saved.any((v) => v.id == c.variantId)) c,
+        for (final v in saved) for (final c in v.codes!) StockCodeDraft(code: c.code, kind: c.kind, unit: c.unit, variantId: v.id),
+      ],
+      ownSale: item.ownSale, ownPurchase: item.ownPurchase, ownReceive: item.ownReceive, movedSince: item.movedSince,
     );
     return (id: itemId, revision: revision, replayed: false);
   }

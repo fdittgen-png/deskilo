@@ -36564,18 +36564,32 @@
   "@stockVariantPrice": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockVariantsAdd": "Aggiungere una variante",
-  "@stockVariantsAdd": {
-    "description": "#4169 the stock editors: a label or message"
-  },
+  "stockVariantsFillCodes": "Numera i codici a barre",
+  "stockVariantsFillPrices": "Copia il prezzo in basso",
+  "stockVariantsFilled": "Righe compilate: {count}.",
+  "stockVariantsFurther": "Altri codici",
+  "stockVariantsGoesOff": "Viene disattivata al salvataggio, non eliminata. Le sue scorte e i suoi documenti restano.",
   "stockVariantsHint": "Una variante è un valore per ciascuna dimensione, ad esempio rosso e taglia M. La giacenza è tenuta per variante.",
   "@stockVariantsHint": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockVariantsMore": "Mostra altre {count}",
   "stockVariantsNoDimensions": "Aggiungere prima una dimensione, come il colore o la taglia.",
   "@stockVariantsNoDimensions": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockVariantsNone": "Scelga almeno un valore e spunti almeno una combinazione.",
+  "stockVariantsNothingToFill": "Non è stato compilato nulla. Scriva un valore nella prima riga spuntata; le righe vuote sotto lo riprendono.",
+  "stockVariantsOff": "Disattivata, non eliminata",
+  "stockVariantsPasteCodes": "Incolla i codici a barre",
+  "stockVariantsPasteEmpty": "Non c’è testo da incollare. Copi prima la colonna nel suo foglio di calcolo.",
+  "stockVariantsPasteLeft": "L’elenco era troppo corto per altre {count}: {lines}.",
+  "stockVariantsPastePrices": "Incolla i prezzi",
+  "stockVariantsPasteShort": "Righe spuntate che non hanno ricevuto nulla: {count}.",
+  "stockVariantsPasteWide": "Sono state riprese solo le prime due colonne, come prezzo e codice a barre.",
+  "stockVariantsPasted": "Righe incollate: {count}.",
+  "stockVariantsTicked": "{ticked} combinazioni su {all} sono spuntate. Vengono create solo quelle spuntate.",
+  "stockVariantsTooMany": "Sarebbero {count} combinazioni. Un articolo può averne al massimo {max}. Scelga meno valori, oppure crei due articoli, per esempio uno per tessuto.",
   "stockWhenLabel": "Quando",
   "stockWhereIsAway": "Uscito o venuto dall'esterno",
   "stockWhereIsCameIn": "{quantity} entrato/i",

@@ -47,6 +47,7 @@ class AppAmountField extends StatefulWidget {
     required this.allowNegative,
     this.fieldKey,
     this.helper,
+    this.hint,
     this.error,
     this.showProblem = false,
     this.isRequired = false,
@@ -71,6 +72,9 @@ class AppAmountField extends StatefulWidget {
   /// The key this field's problems are reported under in [FieldErrors].
   final String? fieldKey;
   final String? helper, error;
+
+  /// Shown in grey while nothing is typed, as the amount that holds then.
+  final String? hint;
 
   /// Shows the problem of the current text even while the field has the
   /// focus: set by the form once a save was refused.
@@ -180,6 +184,7 @@ class _AppAmountFieldState extends State<AppAmountField> {
           decoration: InputDecoration(
             labelText: widget.label,
             helperText: widget.helper,
+            hintText: widget.hint,
             helperMaxLines: 3,
             errorText: _problem(),
             errorMaxLines: 3,

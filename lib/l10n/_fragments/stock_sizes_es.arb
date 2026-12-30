@@ -1,0 +1,20 @@
+{
+  "stockVariantsTicked": "{ticked} de {all} combinaciones están marcadas. Solo se crean las marcadas.",
+  "stockVariantsTooMany": "Serían {count} combinaciones. Un artículo puede tener {max} como máximo. Elija menos valores o cree dos artículos, por ejemplo uno por tejido.",
+  "stockVariantsNone": "Elija al menos un valor y marque al menos una combinación.",
+  "stockVariantsFillPrices": "Rellenar el precio hacia abajo",
+  "stockVariantsFillCodes": "Numerar los códigos de barras",
+  "stockVariantsPastePrices": "Pegar precios",
+  "stockVariantsPasteCodes": "Pegar códigos de barras",
+  "stockVariantsFilled": "Líneas rellenadas: {count}.",
+  "stockVariantsNothingToFill": "No se ha rellenado nada. Escriba un valor en la primera línea marcada; las líneas vacías de debajo lo toman.",
+  "stockVariantsPasted": "Líneas pegadas: {count}.",
+  "stockVariantsPasteLeft": "La lista era demasiado corta para {count} más: {lines}.",
+  "stockVariantsPasteShort": "Líneas marcadas que no han recibido nada: {count}.",
+  "stockVariantsPasteWide": "Solo se han tomado las dos primeras columnas, como precio y código de barras.",
+  "stockVariantsPasteEmpty": "No hay texto para pegar. Copie primero la columna en su hoja de cálculo.",
+  "stockVariantsMore": "Mostrar {count} más",
+  "stockVariantsGoesOff": "Se desactiva al guardar, no se elimina. Sus existencias y sus documentos se conservan.",
+  "stockVariantsOff": "Desactivada, no eliminada",
+  "stockVariantsFurther": "Otros códigos"
+}

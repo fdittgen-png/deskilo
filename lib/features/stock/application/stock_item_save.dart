@@ -395,7 +395,7 @@ class StockItemSave {
     final ids = {for (final v in await commands.variants(workspaceId, item)) variantKey(v): v.id};
     return [
       for (final v in variants)
-        if (v.id != null) v else StockVariant(id: ids[variantKey(v)], values: v.values, priceCents: v.priceCents, active: v.active, label: v.label),
+        if (v.id != null) v else StockVariant(id: ids[variantKey(v)], values: v.values, priceCents: v.priceCents, active: v.active, label: v.label, codes: v.codes),
     ];
   }
 
