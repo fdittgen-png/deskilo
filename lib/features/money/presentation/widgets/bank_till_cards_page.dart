@@ -134,16 +134,19 @@ class _BankTillCardsState extends State<_BankTillCards> with BankReviewSending<_
   }
 
   /// Shows the days as they are now, after a refusal: a day somebody closed is gone. A movement that carries them now
-  /// was saved although its answer was lost, so the choice stays and the same request goes again.
+  /// was saved although its answer was lost, so the choice stays and the same request goes again. When the sum is
+  /// another one now, what was said about the difference was said of the sum before, and is asked again.
   Future<void> _readDaysAgain() async {
     // when this fails too, the refusal itself is what the person reads
     await guarded('the days of card sales were not read again', () async {
       final line = await _lineNow();
       if (line == null || line.tillMoney.cards.carries || !mounted) return;
       final open = {for (final d in line.tillMoney.cards.candidates) d.key: d.cents};
+      final before = _shortCents;
       _chosen.removeWhere((key) => !_days.any((d) => d.key == key && open[key] == d.cents));
       _fits.clear();
       _line = line;
+      if (_shortCents != before) _short = null;
     });
   }
 

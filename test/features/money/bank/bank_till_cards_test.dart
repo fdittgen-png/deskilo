@@ -5,6 +5,7 @@
 // the sum, somebody else faster, a lost answer, the taking back, and an older
 // server; on a phone and at a desk.
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/ui/form_choice_controls.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -154,6 +155,25 @@ void main() {
     expect(find.byKey(const ValueKey('bank-review-problem')), findsOneWidget);
     expect(find.byKey(const ValueKey(saturday)), findsNothing);
     expect(find.byKey(const ValueKey(sunday)), findsOneWidget);
+  });
+
+  testWidgets('a day gone while the charge was chosen: what the difference is must be said again', (tester) async {
+    final bank = await cardsBank([30000, 42000]);
+    final other = await refundLine(bank, 2);
+    bank.before = () => bank.matchTillCards(other.id, days: [cardWeekend.first], restOpen: false, requestId: 'other');
+    await openCards(tester, bank, 390);
+    await press(tester, saturday);
+    await press(tester, sunday);
+    await press(tester, 'bank-cards-fee');
+    await press(tester, 'bank-cards-match');
+    expect(find.byKey(const ValueKey('bank-review-problem')), findsOneWidget);
+    expect(find.byKey(const ValueKey(saturday)), findsNothing);
+    final said = tester.widget<AppRadioRows<Object?>>(find.byKey(const ValueKey('bank-cards-difference'))).selected;
+    expect(said, isNull, reason: 'the charge was said of 430.00, not of 10.00');
+    expect(enabled(tester, 'bank-cards-match'), isFalse, reason: 'the difference is another one now');
+    await press(tester, 'bank-cards-fee');
+    await press(tester, 'bank-cards-match');
+    expect((await refundLine(bank, 1)).booked.feeCents, 1000);
   });
 
   testWidgets('after a lost answer the same request goes again', (tester) async {
