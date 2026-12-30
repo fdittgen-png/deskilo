@@ -116,7 +116,7 @@ void main() {
     s.one
       ..endpoints.clear()
       ..down = true;
-    TraceLogger.instance.clear();
+    await TraceLogger.instance.clear();
     s.push.renew('fcm:second');
     await s.settle();
     expect(s.root.endpoints, {(s.root.member, 'fcm:second')});

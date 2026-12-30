@@ -23,7 +23,7 @@ final openBusinessSourceProvider = Provider<String>(
 
 /// The server of the business of an id, as [openBusinessSourceProvider] names it. Two servers may hold the same id: the open
 /// one is meant.
-final businessSourceProvider = Provider.autoDispose.family<String, String>((ref, id) {
+final businessSourceProvider = Provider.family<String, String>((ref, id) {
   final host = ref.watch(selectedWorkspaceHostProvider);
   return host != null && host.workspaceId == id ? host.source : '';
 }, name: 'businessSourceProvider');
@@ -44,6 +44,18 @@ final businessServerProvider = FutureProvider.autoDispose.family<BackendEndpoint
   return connected.where((c) => c.endpoint.url == source).firstOrNull?.endpoint ??
       (throw ConnectionFailure(source, ConnectionFailureReason.notConnected));
 }, retry: (_, _) => null, name: 'businessServerProvider');
+
+/// Asks once more for the server of the business [id], after it could not be named.
+void readBusinessServerAgain(WidgetRef ref, String id) => ref
+  ..invalidate(connectedSourcesProvider)
+  ..invalidate(businessServerProvider(id));
+
+/// The server an invitation to the business [id] names, read once more when the last answer was a failure. Whoever asks
+/// watches [businessServerProvider] meanwhile.
+Future<BackendEndpoint> serverToInviteTo(WidgetRef ref, String id) {
+  if (ref.read(businessServerProvider(id)).hasError) readBusinessServerAgain(ref, id);
+  return ref.read(businessServerProvider(id).future);
+}
 
 /// Whether push is on in [business], as far as its own row says it.
 bool pushOnIn(Workspace business) => effectiveFeatures(

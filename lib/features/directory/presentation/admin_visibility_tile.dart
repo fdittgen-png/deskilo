@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/async_read_body.dart';
-import '../../workspace/providers/business_server_providers.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../providers/directory_providers.dart';
 

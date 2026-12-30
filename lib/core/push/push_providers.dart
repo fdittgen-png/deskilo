@@ -7,7 +7,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart' show FutureProvider;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../features/workspace/domain/workspace_feature.dart';
-import '../../features/workspace/providers/business_server_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../backend/connected_installation_providers.dart';
@@ -71,7 +70,7 @@ class HomePushAllowed extends _$HomePushAllowed {
 final _connectedServersProvider = FutureProvider<List<ConnectedInstallation>>(
   (ref) => ref.watch(connectedSourcesProvider.future),
   retry: (_, _) => null,
-  name: 'connectedServersOfPushProvider',
+  name: '_connectedServersProvider',
 );
 
 /// Whether this device needs the push transport at all: for the own server, or because another one is connected, whose

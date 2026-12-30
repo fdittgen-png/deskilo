@@ -13,7 +13,6 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/backend/backend_settings.dart';
-import '../../../../core/backend/connected_installation_providers.dart';
 import '../../../../core/l10n/app_language.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/language_words.dart';
@@ -61,7 +60,7 @@ class _SetupInviteStepState extends ConsumerState<SetupInviteStep> {
     return AsyncReadBody(
       value: ref.watch(server),
       retryKey: const ValueKey('business-server-retry'),
-      onRetry: () => ref.invalidate(connectedSourcesProvider),
+      onRetry: () => readBusinessServerAgain(ref, widget.workspace.id),
       data: (target) => _step(context, target),
     );
   }

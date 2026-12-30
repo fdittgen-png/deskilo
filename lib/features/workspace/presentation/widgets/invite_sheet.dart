@@ -25,7 +25,6 @@ import '../../domain/invitation_message.dart';
 import '../../domain/invite_uri.dart';
 import '../../domain/workspace.dart';
 import '../../domain/workspace_feature.dart';
-import '../../providers/business_server_providers.dart';
 import '../../providers/workspace_providers.dart';
 import 'invite_roles_picker.dart';
 
@@ -211,8 +210,6 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
     final phone = _phone.text.trim();
     String? code;
     BackendEndpoint? target;
-    final server = businessServerProvider(widget.workspace.id);
-    if (ref.read(server).hasError) ref.invalidate(server);
     if (!await runGuarded(
       context,
       domain: 'workspace',
@@ -223,7 +220,7 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
         await loadAppLocalizations(Locale(language));
         if (!mounted) return;
         // Also before: without the server of the business the code leads nowhere.
-        target = await ref.read(server.future);
+        target = await serverToInviteTo(ref, widget.workspace.id);
         if (!mounted) return;
         code = await ref.read(workspaceRepositoryProvider).createInvitation(
               widget.workspace.id,

@@ -274,7 +274,6 @@ void main() {
     ]) {
       expect(one.paths, contains('/rest/v1/rpc/$rpc'), reason: rpc);
     }
-    expect(one.paths, contains('/rest/v1/push_endpoints'), reason: 'push');
   });
 
   test('the list half stays on the root session, whatever is selected',

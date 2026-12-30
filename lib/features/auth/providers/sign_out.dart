@@ -70,11 +70,12 @@ Future<void> signOutAndForget(WidgetRef ref) async {
   final auth = ref.read(authRepositoryProvider);
   final push = ref.read(pushRegistrationProvider);
   await push.signingOut();
+  var left = false;
   try {
     await auth.signOut();
-  } on Object {
-    // trace-exempt: rethrown to whoever asked. The person is still here, so this device goes back on their servers.
-    unawaited(push.signedIn());
-    rethrow;
+    left = true;
+  } finally {
+    // the person is still here, so this device goes back on their servers
+    if (!left) unawaited(push.signedIn());
   }
 }

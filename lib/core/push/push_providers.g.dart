@@ -137,7 +137,7 @@ final class HomePushAllowedProvider
   HomePushAllowed create() => HomePushAllowed();
 }
 
-String _$homePushAllowedHash() => r'd96c9eb65a40ed3766ec2da04172bf2603c904cb';
+String _$homePushAllowedHash() => r'8a486f1c572b74ff89367c56af651cb1ea62ee37';
 
 /// Whether the server the app is signed in to gets this device: the open business there has push on. While a business on
 /// another server is open the last answer stands, so opening one changes nothing; before there is any, one business of the
@@ -200,7 +200,7 @@ final class PushWantedProvider
   }
 }
 
-String _$pushWantedHash() => r'c1490288b5494e5c7c443fcf98e0f2a9b840c44b';
+String _$pushWantedHash() => r'40d25f516688e7db784792fe61305f6b494c80d4';
 
 /// This device at every server of the person. Each server is asked through its own session and only ever hears of its own
 /// members.
@@ -301,4 +301,4 @@ final class PushBootstrapProvider
   }
 }
 
-String _$pushBootstrapHash() => r'7fc57e311606e291e3e00d08322183827174fd3e';
+String _$pushBootstrapHash() => r'6b727f654d1c45b19ee92182febc29100334527a';

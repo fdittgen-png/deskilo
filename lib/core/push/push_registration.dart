@@ -78,12 +78,13 @@ class PushRegistration {
       }
     }
     _held.remove(source);
+    var ended = false;
     try {
       await disconnect();
-    } on Object {
-      // trace-exempt: rethrown to whoever asked. The connection still stands, so the device goes back on it.
-      unawaited(serversChanged());
-      rethrow;
+      ended = true;
+    } finally {
+      // the connection still stands, so the device goes back on it
+      if (!ended) unawaited(serversChanged());
     }
   });
 
@@ -136,11 +137,17 @@ class PushRegistration {
   }
 
   /// Runs [task] once everything asked of [source] before has ended.
-  Future<void> _inTurn(String source, Future<void> Function() task) {
-    final next = (_turns[source] ?? Future<void>.value()).then((_) => task());
-    // trace-exempt: whoever asked receives the failure; this tail only keeps the order.
-    _turns[source] = next.catchError((Object _) {});
-    return next;
+  Future<void> _inTurn(String source, Future<void> Function() task) async {
+    final before = _turns[source];
+    final over = Completer<void>();
+    _turns[source] = over.future;
+    try {
+      await before;
+      await task();
+    } finally {
+      // also after a failure, which whoever asked receives: the next one has its turn
+      over.complete();
+    }
   }
 
   /// One question to one server. A failure is written down by its kind alone: neither the server nor the device nor a member
