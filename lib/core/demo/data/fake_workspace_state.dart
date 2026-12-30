@@ -21,9 +21,10 @@ import 'package:deskilo/features/workspace/domain/template_publication.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_document.dart';
 import 'package:deskilo/features/workspace/domain/workspace_overview.dart';
-import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/domain/workspace_settings_save.dart';
 import 'package:deskilo/features/workspace/domain/workspace_template.dart';
+
+import 'demo_workspace_domain.dart' show WorkspacePermission;
 
 abstract class FakeWorkspaceState {
   FakeWorkspaceState({

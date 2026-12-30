@@ -40273,7 +40273,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get memberNoActions =>
-      'An diesem Mitglied gibt es für dich nichts zu ändern.';
+      'Für dieses Mitglied können Sie hier nichts ändern.';
 
   @override
   String get memberNoSubscription => 'Kein Abo';

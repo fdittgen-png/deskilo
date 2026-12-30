@@ -51,7 +51,7 @@
   "kioskRevertTitle": "Dispositivo quiosco",
   "kioskRevertDesc": "Este perfil está configurado como quiosco del espacio. Reviértalo a miembro normal para que la pregunta de quiosco no aparezca al iniciar.",
   "kioskRevertDone": "Este perfil vuelve a ser un miembro normal.",
-  "memberNoActions": "No tienes nada que cambiar en este miembro.",
+  "memberNoActions": "No hay nada que usted pueda cambiar en este miembro.",
   "kioskNotCheckedIn": "No hay ningún registro activo — puede que el plano se acabe de actualizar.",
   "kioskRestOfDay": "Resto del día",
   "@kioskRestOfDay": {

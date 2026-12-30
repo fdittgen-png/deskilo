@@ -40136,7 +40136,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get memberNoActions => 'No tienes nada que cambiar en este miembro.';
+  String get memberNoActions =>
+      'No hay nada que usted pueda cambiar en este miembro.';
 
   @override
   String get memberNoSubscription => 'Sin suscripción';
