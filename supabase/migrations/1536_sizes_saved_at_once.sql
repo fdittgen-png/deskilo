@@ -463,4 +463,4 @@ revoke execute on function public.save_stock_item_v1(uuid, uuid, integer, uuid, 
 grant execute on function public.save_item_variants_v1(uuid, uuid, integer, uuid, jsonb) to authenticated;
 grant execute on function public.save_stock_item_v1(uuid, uuid, integer, uuid, jsonb) to authenticated;
 
-select public.set_deskilo_schema_version(1528);
+select public.set_deskilo_schema_version(1536);
