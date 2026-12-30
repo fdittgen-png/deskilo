@@ -39540,6 +39540,39 @@ class AppLocalizationsFr extends AppLocalizations {
   String get meNeedsBusinessesYesterday => 'depuis hier';
 
   @override
+  String meNeedsServersAgree(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count connexions avec d’autres serveurs à accepter',
+      one: '$count connexion avec un autre serveur à accepter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String meNeedsServersMessages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count connexions avec d’autres serveurs à vérifier',
+      one: '$count connexion avec un autre serveur à vérifier',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String meNeedsServersOrders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count commandes avec d’autres serveurs à traiter ou à vérifier',
+      one: '$count commande avec un autre serveur à traiter ou à vérifier',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get meNeedsVerbOpen => 'Ouvrir';
 
   @override
@@ -71589,6 +71622,132 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockItemEditTags => 'Modifier les puces';
+
+  @override
+  String stockItemExampleArrives(int count, String what, String stock) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count × $what arrivent',
+      one: '$count × $what arrive',
+    );
+    return '$_temp0 : $stock en stock';
+  }
+
+  @override
+  String stockItemExampleEarned(String amount) {
+    return 'Gagné hors TVA : $amount';
+  }
+
+  @override
+  String stockItemExampleEarnedNoVat(String amount) {
+    return 'Gagné : $amount';
+  }
+
+  @override
+  String get stockItemExampleFailed =>
+      'L’exemple n’a pas pu être calculé. Vous pouvez quand même enregistrer l’article.';
+
+  @override
+  String get stockItemExampleFieldCost => 'Prix d’achat';
+
+  @override
+  String get stockItemExampleFieldOther => 'Un champ de ce formulaire';
+
+  @override
+  String get stockItemExampleFieldPack => 'Contenu ou prix d’un lot';
+
+  @override
+  String get stockItemExampleFieldPart => 'Un article qui le compose';
+
+  @override
+  String get stockItemExampleFieldSize => 'Prix d’une taille ou d’une couleur';
+
+  @override
+  String get stockItemExampleOneSize =>
+      'L’exemple vaut pour une taille ou une couleur, à son propre prix si elle en a un.';
+
+  @override
+  String stockItemExamplePack(String unit, String holds) {
+    return '$unit de $holds';
+  }
+
+  @override
+  String stockItemExamplePackDearer(String unit, String amount, String other) {
+    return '1 × $unit coûte $amount. À l’unité, son contenu coûte $other, donc moins. Vous pouvez quand même enregistrer.';
+  }
+
+  @override
+  String get stockItemExampleParts =>
+      'Quand un article est vendu, ceci sort du stock :';
+
+  @override
+  String get stockItemExamplePromotion =>
+      'Cet article est en promotion aujourd’hui, et l’exemple utilise ce prix. Vous pouvez quand même enregistrer.';
+
+  @override
+  String stockItemExampleRemainder(
+    String unit,
+    String fraction,
+    String counted,
+  ) {
+    return '1 × $unit vaut $fraction × $counted, pas un nombre entier : le stock peut afficher de longues décimales. Vous pouvez quand même enregistrer.';
+  }
+
+  @override
+  String stockItemExampleSold(String what, String stock, String amount) {
+    return 'Vente de 1 × $what : reste $stock, $amount';
+  }
+
+  @override
+  String stockItemExampleSoldInvoice(String what, String stock, String amount) {
+    return 'Vente de 1 × $what sur une facture : reste $stock, $amount';
+  }
+
+  @override
+  String stockItemExampleSoldInvoiceMoney(String what, String amount) {
+    return 'Vente de 1 × $what sur une facture : $amount';
+  }
+
+  @override
+  String stockItemExampleSoldInvoiceStock(String what, String stock) {
+    return 'Vente de 1 × $what sur une facture : reste $stock';
+  }
+
+  @override
+  String stockItemExampleSoldMoney(String what, String amount) {
+    return 'Vente de 1 × $what : $amount';
+  }
+
+  @override
+  String stockItemExampleSoldStock(String what, String stock) {
+    return 'Vente de 1 × $what : reste $stock';
+  }
+
+  @override
+  String get stockItemExampleTitle => 'Exemple';
+
+  @override
+  String stockItemExampleUnderCost(String unit, String amount, String other) {
+    return '1 × $unit rapporte $amount hors TVA, mais vous coûte $other : vous perdez de l’argent. Vous pouvez quand même enregistrer.';
+  }
+
+  @override
+  String stockItemExampleUnderCostNoVat(
+    String unit,
+    String amount,
+    String other,
+  ) {
+    return '1 × $unit rapporte $amount, mais vous coûte $other : vous perdez de l’argent. Vous pouvez quand même enregistrer.';
+  }
+
+  @override
+  String stockItemExampleUnreadable(String fields) {
+    return 'Pas encore d’exemple, car ceci est illisible : $fields';
+  }
+
+  @override
+  String get stockItemExampleWaiting => 'L’exemple est en cours de recalcul';
 
   @override
   String get stockItemFactBarcode => 'Code-barres';

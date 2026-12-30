@@ -5205,6 +5205,18 @@ Vous voulez dire ce qu’est un article, combien il coûte, et si vous le vendez
 - **En tailles ou en couleurs** : une ligne par taille ou couleur.
 - **Composé d’autres articles** : ce qui entre dedans, et combien.
 
+**L’exemple.** Sous les usages se trouve **Exemple** : ce que l’achat et la vente de cet article font au stock et à l’argent, calculé à partir de ce que contient le formulaire à ce moment. Avec une unité d’achat, deux arrivent ; sans elle, dix arrivent dans l’unité de comptage. Puis une pièce est vendue, et un de chaque lot, trois lots au plus. Chaque ligne dit ce qui reste en stock et ce que paie le client. Un article en tailles montre l’exemple pour une seule taille. Pour un article composé d’autres articles, le bloc énumère ce qui sort du stock quand il est vendu. L’exemple n’enregistre rien et ne déplace rien : seul **Enregistrer** le fait. Il est recalculé une demi-seconde après votre dernière modification.
+
+- **Gagné hors TVA** est ce que paie le client sans la TVA, moins ce que vous payez. Cette ligne n’apparaît que si le prix d’achat est connu, et seulement pour les personnes qui peuvent voir les finances. Une entreprise qui ne facture pas de TVA lit **Gagné**.
+- **Un lot coûte plus que ses pièces une par une** : vérifiez le prix du lot.
+- **Vous perdez de l’argent dessus** : le prix hors TVA est inférieur au prix d’achat. Cela aussi n’apparaît que pour les personnes qui peuvent voir les finances.
+- **Pas un nombre entier** : le lot contient une partie de l’unité de comptage, par exemple un tiers de rouleau, et le stock peut afficher beaucoup de décimales.
+- **En promotion aujourd’hui** : l’exemple utilise le prix de la promotion.
+
+Aucune de ces remarques ne vous arrête : vous pouvez tout de même enregistrer l’article. Si l’exemple ne peut pas être calculé, touchez **Réessayer**. Si un champ est illisible, le bloc le nomme.
+
+La caisse ne vend que des pièces à l’unité. Un lot se vend sur une facture, et si votre entreprise a une caisse, la ligne du lot le dit.
+
 **Le groupe.** Choisissez le **Groupe** de l’article : ce que dit le groupe va dans les champs, c’est-à-dire la façon de distinguer la marchandise, la durée de conservation, l’unité, le taux de TVA, l’unité de vente et, pour un nouvel article, son emplacement habituel. Si le groupe ne dit rien, le groupe au-dessus compte. Sous un tel champ figure **Du groupe Boissons**. Si vous changez la valeur, la ligne dit **Valeur propre** ; **Utiliser la valeur du groupe** y revient. Ce que vous avez saisi avant de choisir le groupe reste. Ce que le groupe apporte sans champ dans ce formulaire est indiqué sous lui.
 
 **Enregistrer** enregistre le tout. Un nouvel article avec d’autres usages est mis en vente en dernier. Si une partie est refusée, le formulaire la nomme et dit ce qui est déjà enregistré ; **Enregistrer** reprend à cet endroit. Si vous fermez le formulaire avant, l’article reste dans la liste, sans être en vente. Un usage désactivé dit ce que l’enregistrement retire.

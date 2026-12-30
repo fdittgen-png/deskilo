@@ -5,21 +5,17 @@
 // said what.
 import '../domain/item_groups.dart';
 import '../domain/stock_config.dart';
-import '../domain/stock_variants.dart' show SupplierItemMapping;
 import 'stock_item_form_setup.dart';
 
 /// What the group field of the form needs.
 class StockItemGroupSetup {
-  const StockItemGroupSetup({required this.groups, this.effective, this.costs, this.mayPrices = false, this.move});
+  const StockItemGroupSetup({required this.groups, this.effective, this.mayPrices = false, this.move});
 
   /// The groups of the business.
   final StockFormRead<ItemGroup> groups;
 
   /// The settings of the stored item with where each comes from: one entry; null for a new item.
   final StockFormRead<ItemEffective>? effective;
-
-  /// What suppliers sell the stored item for; null for a new item and for whoever may not see the finances.
-  final StockFormRead<SupplierItemMapping>? costs;
 
   /// Whether the person may see and change what an item costs and sells for.
   final bool mayPrices;
@@ -30,12 +26,8 @@ class StockItemGroupSetup {
   /// Why the group is not known; null when it is.
   Object? get error => groups.error ?? effective?.error;
 
-  /// Reads what is needed, or reads it again. The buying prices are read only where a group works out a price from them; that
-  /// they could not be read is said at the price, not at the group.
-  Future<void> read() async {
-    await Future.wait([groups.read(), ?effective?.read()]);
-    if (groups.value?.any((g) => g.params[ItemGroupParam.targetMargin.wire] != null) ?? false) await costs?.read();
-  }
+  /// Reads what is needed, or reads it again.
+  Future<void> read() => Future.wait([groups.read(), ?effective?.read()]);
 }
 
 /// One field of the form that a group can fill. A [live] one is empty while the item follows its group, a copied one holds

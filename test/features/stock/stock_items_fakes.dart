@@ -212,6 +212,10 @@ class FakeItemRegistry implements StockRegistry {
 }
 
 class FakeItemConfig implements StockConfigCommands {
+  /// A server from before the example.
+  @override
+  Future<ItemExample?> itemExample(String workspaceId, Map<String, Object?> draft) async => null;
+
   FakeItemConfig({this.legacyUnit = false});
 
   /// Whether the item still holds a unit name typed before the units were picked from the master data (#4471).

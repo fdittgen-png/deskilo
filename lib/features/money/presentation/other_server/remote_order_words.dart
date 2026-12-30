@@ -85,11 +85,12 @@ StatusTone _toneOf(RemoteOrderState state) => switch (state) {
   RemoteOrderState.sending || RemoteOrderState.received || RemoteOrderState.withdrawing => StatusTone.info,
 };
 
-/// The orders of [workspaceId] with other servers, for its list of orders; none without the function or the [right], and none
-/// while they are not read: a list says the state it knows, and the page of an order says a read that failed.
-List<RemoteOrder> remoteOrdersListed(WidgetRef ref, String workspaceId, String right) =>
-    otherServersOn(ref) && mayReadRemoteOrders(ref, right)
-    ? ref.watch(remoteOrdersProvider(workspaceId)).settled ?? const <RemoteOrder>[] // empty-ok: as above
+/// The orders with other servers of the [documents] a list of [workspaceId] shows; none without the function or the [right], and
+/// none while they are not read: a list says the state it knows, and the page of an order says a read that failed.
+List<RemoteOrder> remoteOrdersListed(WidgetRef ref, String workspaceId, String right, Iterable<String> documents) =>
+    documents.isNotEmpty && otherServersOn(ref) && mayReadRemoteOrders(ref, right)
+    ? ref.watch(remoteOrdersOfDocumentsProvider(RemoteOrderDocuments(workspaceId, documents))).settled ??
+          const <RemoteOrder>[] // empty-ok: as above
     : const <RemoteOrder>[];
 
 /// Whether the sales order [orderId] waits for an answer to another server. It is then confirmed or declined there, so the

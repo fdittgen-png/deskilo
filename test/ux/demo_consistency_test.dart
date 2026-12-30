@@ -260,12 +260,18 @@ void main() {
 
     final listed = {for (final c in journey.fixture.directory.cards) c.id};
     // The home is longer with two more businesses' finances (#3832): each
-    // visit is scrolled to before it is read, as a lazy list is built.
-    final scroller = find.byType(Scrollable).first;
+    // visit is scrolled to before it is read, as a lazy list is built. The
+    // header above the list is a scrollable of its own, so the list is named,
+    // and each search starts at its top: the visits have an order of their own.
+    final scroller = find
+        .descendant(of: find.byKey(const Key('me-home-list')), matching: find.byType(Scrollable))
+        .first;
     var confirmed = false, requested = false;
     for (final visit in journey.fixture.guests.visits) {
       expect(listed, contains(visit.workspaceId), reason: visit.id);
       final tile = find.byKey(ValueKey('me-visit-${visit.id}'));
+      tester.state<ScrollableState>(scroller).position.jumpTo(0);
+      await tester.pump();
       await tester.scrollUntilVisible(tile, 300, scrollable: scroller);
       await tester.pump();
       expect(tile, findsOneWidget);

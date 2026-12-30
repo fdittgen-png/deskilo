@@ -71,20 +71,21 @@ class StockItemFormDraft {
         );
         uses!.group?.saysReorder = () => uses!.isOn(StockItemUse.keep) && reorder.sites.isNotEmpty;
       }
-      if (uses?.group case final group?) {
-        _followGroup(group);
-        final pricing = this.pricing = StockItemPriceDraft(
-          group,
-          fields[StockItemFormField.price],
-          (unit: () => unit, vatPercent: () => setup.chargesVat ? rate?.percent : 0, percentOf: (id) => rates.where((r) => r.id == id).firstOrNull?.percent),
-          chargesVat: setup.chargesVat,
-          currency: setup.currency,
-          format: format,
-          units: setup.units,
-          config: start?.config,
-        );
-        group.saysPrice = () => sold && pricing.proposal != null;
-      }
+      final group = uses?.group;
+      if (group != null) _followGroup(group);
+      final pricing = this.pricing = StockItemPriceDraft(
+        group,
+        fields[StockItemFormField.price],
+        (unit: () => unit, vatPercent: () => setup.chargesVat ? rate?.percent : 0, percentOf: (id) => rates.where((r) => r.id == id).firstOrNull?.percent),
+        chargesVat: setup.chargesVat,
+        currency: setup.currency,
+        format: format,
+        units: setup.units,
+        config: start?.config,
+        costs: given.costs,
+        settings: given.settings,
+      );
+      group?.saysPrice = () => sold && pricing.proposal != null;
     }
   }
 
@@ -129,7 +130,7 @@ class StockItemFormDraft {
   /// What is done with the item beside selling and buying it; null where that is not shown.
   StockItemUsesDraft? uses;
 
-  /// The price the group proposes; null in a business without groups.
+  /// What the item costs and the price its group proposes; null for a person who may not change the stock.
   StockItemPriceDraft? pricing;
 
   /// Whether the last save stored only some parts of a new item, which is not on sale since.

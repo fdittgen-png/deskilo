@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Where the orders with businesses on other servers are read and changed.
+import 'package:flutter/foundation.dart' show immutable, listEquals;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/privacy/recording_providers.dart';
@@ -23,17 +24,44 @@ final remoteOrderCommandProvider = Provider<RemoteOrderCommands>(
 );
 
 /// The orders as the pages show them: while the app is filmed no word of the other business is among them.
-Future<List<RemoteOrder>> _shown(Ref ref, String workspaceId, {String? documentId}) async {
+Future<List<RemoteOrder>> _shown(Ref ref, String workspaceId, {String? documentId, List<String>? documents}) async {
   final filming = ref.watch(recordingPrivacyProvider);
-  final orders = await ref.watch(remoteOrderRepositoryProvider).of(workspaceId, documentId: documentId);
+  final repository = ref.watch(remoteOrderRepositoryProvider);
+  final orders = documents == null
+      ? await repository.of(workspaceId, documentId: documentId)
+      : await repository.ofDocuments(workspaceId, documents);
   return filming ? [for (final o in orders) recordingRemoteOrder(o)] : orders;
 }
 
-/// The last orders of a business with others on other servers, for the lists and for what waits.
+/// The orders of a business with others on other servers: every one that waits, and the last of the others.
 final remoteOrdersProvider = FutureProvider.autoDispose.family<List<RemoteOrder>, String>(
   _shown,
   retry: (_, _) => null,
   name: 'remoteOrdersProvider',
+);
+
+/// The documents a list of orders shows, as the question about their status names them.
+@immutable
+class RemoteOrderDocuments {
+  /// Those of [ids], in whatever order they are shown.
+  RemoteOrderDocuments(this.workspaceId, Iterable<String> ids) : ids = List.unmodifiable(ids.toSet().toList()..sort());
+
+  final String workspaceId;
+  final List<String> ids;
+
+  @override
+  bool operator ==(Object other) =>
+      other is RemoteOrderDocuments && other.workspaceId == workspaceId && listEquals(other.ids, ids);
+
+  @override
+  int get hashCode => Object.hash(workspaceId, Object.hashAll(ids));
+}
+
+/// The orders with other servers of the documents a list shows, however old they are.
+final remoteOrdersOfDocumentsProvider = FutureProvider.autoDispose.family<List<RemoteOrder>, RemoteOrderDocuments>(
+  (ref, of) => _shown(ref, of.workspaceId, documents: of.ids),
+  retry: (_, _) => null,
+  name: 'remoteOrdersOfDocumentsProvider',
 );
 
 /// What stands between two servers for one document, whatever its age; null when it never went to another server.

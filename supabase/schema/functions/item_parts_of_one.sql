@@ -24,7 +24,7 @@ begin
     select jsonb_agg(jsonb_build_object('i', n.i, 'v', n.v, 'q', n.q, 'c', (select c.id from public.item_composition_in_use(n.i, n.v, p_day) c)))
       into v_level
       from (select p.component_item_id as i, p.component_variant_id as v,
-                   sum(l.q * public.stock_to_inventory(p.component_item_id, p.unit, p.quantity) * (100 + p.waste_percent) / 100) as q
+                   sum(l.q * public.part_with_waste(public.stock_to_inventory(p.component_item_id, p.unit, p.quantity), p.waste_percent)) as q
               from jsonb_to_recordset(v_level) as l(q numeric, c uuid)
               join public.item_composition_parts p on p.composition_id = l.c
              group by p.component_item_id, p.component_variant_id) n;
