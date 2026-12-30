@@ -14,6 +14,7 @@ import '../domain/validation_policy.dart';
 import '../domain/workspace_event.dart';
 import 'event_booking_changed_line.dart';
 import 'event_credential_change_line.dart';
+import 'event_join_line.dart';
 import 'event_pass_ending_line.dart';
 import 'event_person_name.dart';
 import 'event_project_time_line.dart';
@@ -282,6 +283,7 @@ bool _appendsSubject(WorkspaceEvent event) {
   if (namesMember ||
       event.type == EventType.paymentInstructionsChange ||
       event.type == EventType.settlementReview ||
+      (event.type == EventType.memberJoin && event.joinedFrom == null) ||
       event.type == EventType.kioskDevice ||
       event.type == EventType.credentialChange ||
       event.type == EventType.paymentAttemptUnreadable ||
@@ -320,6 +322,7 @@ String _otherLine(
   EventType.stockCountOverdue => _stockCountOverdueLine(l10n, event),
   EventType.billingPartyLinkRequested || EventType.whatsappLinkBroken || EventType.businessRest => _noticeLine(l10n, event),
   EventType.supplierPartyLink => _supplierPartyLine(l10n, event, actor),
+  EventType.memberJoin => memberJoinLine(l10n, event, actor, names),
   EventType.memberRolesLeft => _memberRolesLeftLine(l10n, event, actor),
   EventType.soleDecision => soleDecisionLine(l10n, event, actor, currency),
   EventType.partyLinkRequested => linkAnswerLine(l10n, event) ?? _untilEnded(event, l10n.eventPartyLinkRequested, l10n.eventBillingPartyLinkEnded),
@@ -426,18 +429,6 @@ String _noticeOrFallbackLine(
           paymentInstructionsFieldLabel(l10n, '$f') ?? '$f',
     ].join(', '),
   ),
-  // #4008 — a member of another house of the organisation: from where,
-  // and whether this house's welcome decided it.
-  EventType.memberJoin when event.payload['from_workspace_name'] is String =>
-    event.houseWelcomed
-        ? l10n.eventHouseJoinWelcomed(
-            actor,
-            '${event.payload['from_workspace_name']}',
-          )
-        : l10n.eventHouseJoinAsked(
-            actor,
-            '${event.payload['from_workspace_name']}',
-          ),
   _ => billTaxOrFallbackLine(l10n, event, actor),
 };
 

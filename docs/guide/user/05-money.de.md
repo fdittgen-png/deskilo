@@ -86,6 +86,7 @@ Sie möchten Ihren Saldo begleichen und wissen, wie der Workspace das Geld erwar
 - Die Hinweise erscheinen nur, solange etwas offen ist, und nur, wenn der Workspace sie eingerichtet hat. Fehlen sie, fragen Sie Ihre Administrator:in, wie Sie bezahlen können.
 - Eine Online-Zahlung, die der Anbieter noch nicht bestätigt hat, erscheint als **Online-Zahlung ausstehend**: Der Saldo zeigt weiterhin den offenen Betrag, bis sie bestätigt ist.
 - Unter **Anfragen** können Sie außerdem eine Ausgabe einreichen, **Zusätzliche halbe Tage beantragen** oder, wenn Ihr Tarif mit Paketen arbeitet, **Paket kaufen**.
+- Meldet der Zahlungsanbieter später eine Erstattung oder Rückbuchung zu Ihrer Online-Zahlung, steht das in der Abrechnung des Monats, in dem Sie gezahlt haben. Tippen Sie darauf, um zu lesen, was zurückging und was übrig bleibt.
 
 **Siehe auch:** [Eine Zahlung erfassen](help:user.money.payments.record) · [Eine Ausgabe einreichen](help:user.money.expense)
 

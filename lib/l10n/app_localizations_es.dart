@@ -2691,8 +2691,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Revisar $count pagos revertidos por el proveedor',
-      one: 'Revisar 1 pago revertido por el proveedor',
+      other: 'Decir qué fueron $count devoluciones, reclamaciones o comisiones',
+      one: 'Decir qué fue 1 devolución, reclamación o comisión',
     );
     return '$_temp0';
   }
@@ -20891,6 +20891,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String eventMemberJoinOf(String name) {
+    return 'Nuevo miembro: $name';
+  }
+
+  @override
   String eventMemberRolesLeft(Object actor, Object roles) {
     return '$actor se ha ido: $roles. Siguen sin esa persona.';
   }
@@ -27567,6 +27572,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'movement': 'Abra el movimiento deseado.',
       'order': 'Abra el pedido deseado.',
       'organisation': 'Abra la organización deseada.',
+      'payment': 'Abra el pago deseado.',
       'place': 'Abra el puesto deseado.',
       'plan': 'Abra el plan deseado.',
       'project': 'Abra el proyecto deseado.',
@@ -27700,6 +27706,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'movement': 'Movimiento',
       'order': 'Pedido',
       'organisation': 'Organización',
+      'payment': 'Pago',
       'place': 'Puesto',
       'plan': 'Plan',
       'project': 'Proyecto',
@@ -28311,6 +28318,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get helpTopicReportEditor => 'editor de informes';
+
+  @override
+  String get helpTopicReportedPayments =>
+      'Devoluciones, reclamaciones y comisiones';
 
   @override
   String get helpTopicScheduledExpenses => 'Gastos programados';
@@ -46030,6 +46041,260 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get payOnlineTestKeys =>
       'El pago en línea no está disponible: el proveedor de pagos está configurado con credenciales de prueba. La empresa debe introducir sus claves reales.';
+
+  @override
+  String get payRecordAll =>
+      'Todas las devoluciones, reclamaciones y comisiones';
+
+  @override
+  String payRecordAllThere(String amount) {
+    return 'No se ha devuelto nada: quedan $amount.';
+  }
+
+  @override
+  String get payRecordAmountUnreported => 'importe no comunicado';
+
+  @override
+  String get payRecordBeforeChange =>
+      'dicho antes de que el proveedor lo cambiara';
+
+  @override
+  String get payRecordCardHint =>
+      'El proveedor de pagos comunicó una devolución, una reclamación o una comisión.';
+
+  @override
+  String get payRecordCardTitle => 'Diga qué fue esto';
+
+  @override
+  String get payRecordChange => 'Cambiar la respuesta';
+
+  @override
+  String payRecordChanged(String state) {
+    return 'El proveedor lo cambió entretanto. Ahora: $state. Revise su respuesta y guarde de nuevo.';
+  }
+
+  @override
+  String get payRecordChooseCreditNote => 'Una factura rectificativa';
+
+  @override
+  String get payRecordChooseRefund => 'Una devolución registrada aquí';
+
+  @override
+  String get payRecordChooseWords => 'Otra cosa, con sus palabras';
+
+  @override
+  String get payRecordColLeft => 'Queda';
+
+  @override
+  String get payRecordColPaid => 'Pagado';
+
+  @override
+  String get payRecordColReported => 'Último aviso';
+
+  @override
+  String get payRecordColWaiting => 'Por explicar';
+
+  @override
+  String get payRecordDispute => 'Reclamación ante el banco';
+
+  @override
+  String get payRecordDisputeOpen => 'el banco aún no ha decidido';
+
+  @override
+  String get payRecordDocumentGone =>
+      'Esta factura rectificativa o devolución ya no existe para este cliente. Elija otra.';
+
+  @override
+  String get payRecordDone => 'hecho';
+
+  @override
+  String payRecordEarlier(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count respuestas anteriores',
+      one: '1 respuesta anterior',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payRecordEnded => 'terminada, no se comunicó el resultado';
+
+  @override
+  String get payRecordFailed => 'fallida, el pago se mantiene';
+
+  @override
+  String get payRecordFee => 'Una comisión del proveedor de pagos';
+
+  @override
+  String get payRecordFormTitle => '¿Qué fue?';
+
+  @override
+  String get payRecordGapCreditNote => 'Elija la factura rectificativa.';
+
+  @override
+  String get payRecordGapOwes => 'Diga si el cliente lo debe de nuevo.';
+
+  @override
+  String get payRecordGapRefund => 'Elija la devolución.';
+
+  @override
+  String get payRecordGapSentence => 'Escriba una frase.';
+
+  @override
+  String get payRecordGapWhat => 'Elija qué fue.';
+
+  @override
+  String payRecordGone(String parts) {
+    return 'Devuelto: $parts.';
+  }
+
+  @override
+  String payRecordGoneAndLeft(String parts, String left) {
+    return 'Devuelto: $parts. Quedan $left.';
+  }
+
+  @override
+  String get payRecordInvoice => 'Emitir una factura nueva';
+
+  @override
+  String payRecordInvoiceHint(String amount) {
+    return 'Para volver a pedir $amount, emita una factura nueva. Aún no se ha contabilizado nada. Texto de la línea:';
+  }
+
+  @override
+  String payRecordInvoiceLine(String reference, String paid, String back) {
+    return 'Pago $reference del $paid, devuelto el $back';
+  }
+
+  @override
+  String get payRecordLeftNotKnown => 'no se sabe';
+
+  @override
+  String get payRecordLeftUnknown =>
+      'No se comunicó un importe. Por eso no se sabe cuánto queda del pago.';
+
+  @override
+  String get payRecordListEmpty =>
+      'Ningún proveedor ha comunicado una devolución, una reclamación o una comisión.';
+
+  @override
+  String get payRecordListTitle => 'Devoluciones, reclamaciones y comisiones';
+
+  @override
+  String get payRecordLost => 'decidida, el dinero vuelve al cliente';
+
+  @override
+  String get payRecordMoreThanPaid =>
+      'En total es más de lo pagado. Una devolución y una reclamación pueden referirse al mismo dinero.';
+
+  @override
+  String get payRecordNoCreditNotes =>
+      'Este cliente no tiene ninguna factura rectificativa. Emítala desde la factura y responda después aquí.';
+
+  @override
+  String get payRecordNoRefunds =>
+      'No hay ninguna devolución registrada para este cliente. Regístrela en la factura rectificativa y responda después aquí.';
+
+  @override
+  String get payRecordNotCertain =>
+      'El servidor no respondió: nadie sabe si su respuesta se guardó. Puede guardarla de nuevo; la misma respuesta cuenta una sola vez.';
+
+  @override
+  String get payRecordNotShown => 'Este pago no se puede mostrar aquí.';
+
+  @override
+  String get payRecordNothing =>
+      'El proveedor de pagos no comunicó nada después sobre este pago.';
+
+  @override
+  String payRecordOnDay(String amount, String day) {
+    return '$amount el $day';
+  }
+
+  @override
+  String get payRecordOther => 'Otro aviso del proveedor';
+
+  @override
+  String payRecordOtherCurrency(String parts) {
+    return 'En otra moneda, en ninguna suma: $parts.';
+  }
+
+  @override
+  String get payRecordOwesHint => 'Su respuesta no contabiliza ni envía nada.';
+
+  @override
+  String get payRecordOwesNo => 'No, el cliente no lo debe de nuevo';
+
+  @override
+  String get payRecordOwesOpen => 'Aún sin decidir';
+
+  @override
+  String get payRecordOwesQuestion => '¿Debe el cliente este dinero de nuevo?';
+
+  @override
+  String get payRecordOwesYes => 'Sí, el cliente lo debe de nuevo';
+
+  @override
+  String get payRecordPageTitle => 'Pago en línea';
+
+  @override
+  String get payRecordRefund => 'Devolución';
+
+  @override
+  String get payRecordRefused =>
+      'Su respuesta no se guardó. Revísela y guarde de nuevo.';
+
+  @override
+  String payRecordReportedOn(String day) {
+    return 'comunicado el $day';
+  }
+
+  @override
+  String payRecordSaidCreditNote(String number) {
+    return 'Factura rectificativa $number';
+  }
+
+  @override
+  String get payRecordSaidEarlier => 'Visto; no se dijo qué fue';
+
+  @override
+  String get payRecordSaidGone => 'Un documento que ya no existe';
+
+  @override
+  String payRecordSaidRefund(String amount, String day) {
+    return 'Devolución registrada aquí: $amount, $day';
+  }
+
+  @override
+  String get payRecordSay => 'Decir qué fue';
+
+  @override
+  String get payRecordSentence => 'Qué fue, en una frase';
+
+  @override
+  String get payRecordStateUnknown => 'estado desconocido';
+
+  @override
+  String get payRecordUnderWay => 'en camino';
+
+  @override
+  String payRecordWaitCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count por explicar',
+      one: '1 por explicar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payRecordWaits => 'Nadie ha dicho todavía qué fue.';
+
+  @override
+  String get payRecordWon => 'decidida, el pago se mantiene';
 
   @override
   String get paymentAccountNumberLabel => 'Número de cuenta';
@@ -75749,7 +76014,43 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get systemDateWhyApproval =>
+      'Aquí, emitir necesita una aprobación. Permita que el propietario emita sin ella o emita la factura a mano, y vuelva a intentar el día.';
+
+  @override
+  String get systemDateWhyBusiness =>
+      'Faltan datos del negocio en la factura. Complete su dirección y sus datos fiscales y vuelva a intentar el día.';
+
+  @override
+  String get systemDateWhyClosed =>
+      'La emisión de facturas está desactivada para este negocio. Actívela en Funciones y vuelva a intentar el día.';
+
+  @override
+  String get systemDateWhyCustomer =>
+      'Faltan datos de un cliente en la factura. Complete su dirección y sus datos fiscales y vuelva a intentar el día.';
+
+  @override
+  String get systemDateWhyFault =>
+      'Es un fallo del servidor, no de sus datos. Vuelva a intentar el día; si se detiene otra vez, dé el código al soporte.';
+
+  @override
+  String get systemDateWhyInvoice =>
+      'Faltan datos en una factura de este día. La lista de facturas no emitidas automáticamente los indica. Complételos y vuelva a intentar el día.';
+
+  @override
+  String get systemDateWhyRule =>
+      'Una regla de la aplicación rechazó lo que la tarea quería escribir. Mire lo que vence ese día, cámbielo y vuelva a intentar el día.';
+
+  @override
+  String get systemDateWhyVat =>
+      'El número de IVA de un cliente aún no está comprobado. Compruébelo en la página del cliente y vuelva a intentar el día.';
+
+  @override
   String get systemDateWill => 'Qué va a pasar';
+
+  @override
+  String get systemDateWillBefore =>
+      'Para los días anteriores a la creación del negocio, las listas quedan vacías y las cifras no muestran nada o cero.';
 
   @override
   String systemDateWillDays(int count, String jobs) {

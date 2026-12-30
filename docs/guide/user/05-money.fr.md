@@ -86,6 +86,7 @@ Vous voulez régler votre solde et savoir comment l'espace attend l'argent.
 - Les instructions n'apparaissent que tant qu'une somme est due, et seulement si l'espace les a renseignées. S'il n'y a rien, demandez à votre administrateur comment payer.
 - Un paiement en ligne que le prestataire n'a pas confirmé s'affiche comme **Paiement en ligne en attente** : le solde continue d'afficher ce qui est dû jusqu'à la confirmation.
 - Sous **Demandes**, vous pouvez aussi soumettre une dépense, **Demander des demi-journées supplémentaires** ou, si votre formule fonctionne avec des forfaits, **Acheter un forfait**.
+- Si le prestataire signale plus tard un remboursement ou une contestation de votre paiement en ligne, la facture du mois du paiement l’indique. Touchez cette ligne pour lire ce qui est reparti et ce qu’il reste.
 
 **Voir aussi:** [Enregistrer un paiement](help:user.money.payments.record) · [Soumettre une dépense](help:user.money.expense)
 

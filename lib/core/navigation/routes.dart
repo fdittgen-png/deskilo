@@ -131,6 +131,12 @@ abstract final class Routes {
   static const memberTime = '/time'; // a member's own time on projects
   static const moneyProjectsAdd = '/money/projects?add=1'; // the page with a new project already asked
   static const moneyPurchases = '/money/purchases';
+
+  /// The online payments their provider reported a refund, a dispute or a fee of.
+  static const moneyOnlinePayments = '/money/online-payments';
+
+  /// The page of the online payment [id].
+  static String moneyOnlinePayment(String id) => '/money/online-payments/${Uri.encodeComponent(id)}';
   static const purchaseOrderNew = '/money/purchase-orders/new';
   static const moneyQuotes = '/money/quotes';
   static const moneyQuoteNew = '/money/quotes/$newQuoteId/edit';

@@ -20,7 +20,13 @@ const _moneyRoot = 'test/features/money/';
 /// The first path under [_moneyRoot] that belongs to money2: names before
 /// it run in money, names from it on in money2.
 const _moneySplit = 'n';
-const _reservationsFolders = ['test/features/reservations/'];
+// #5778 — batches 338–340: median 17m32s for rest, 12m48s for
+// reservations. Move 218 recorded file-seconds to the lighter runner.
+const _reservationsFolders = [
+  'test/features/reservations/',
+  'test/features/sessions/',
+  'test/features/stock/',
+];
 const _money2Folders = ['test/features/me/', 'test/features/auth/'];
 const _workspaceFolders = ['test/features/workspace/'];
 
@@ -39,7 +45,10 @@ const _uxRoot = 'test/ux/';
 /// for its memory and took 22 minutes with them (504 test-seconds in 40
 /// files), gate took 12 with more than 4 GB free. Reservations took 11, but
 /// the demo tests of core had brought it down to 685 MB before.
-const _uxToMoney = ['test/ux/desk_guard_money_pages', 'test/ux/role_walk_'];
+///
+/// #5778 — the role walks return to UX (301 recorded file-seconds).
+/// In batches 338–340 money took a median 19m01s and UX 12m40s.
+const _uxToMoney = ['test/ux/desk_guard_money_pages'];
 const _uxToGate = [
   'test/ux/demo_',
   'test/ux/nested_',

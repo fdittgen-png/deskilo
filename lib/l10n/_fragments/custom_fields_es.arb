@@ -48,7 +48,7 @@
   "@featureCustomFieldsDesc": {
     "description": "#1288 custom fields: featureCustomFieldsDesc"
   },
-  "attentionReviewReversals": "{count, plural, one{Revisar 1 pago revertido por el proveedor} other{Revisar {count} pagos revertidos por el proveedor}}",
+  "attentionReviewReversals": "{count, plural, one{Decir qué fue 1 devolución, reclamación o comisión} other{Decir qué fueron {count} devoluciones, reclamaciones o comisiones}}",
   "attentionColumnAbout": "Asunto",
   "@attentionColumnAbout": {
     "description": "Column of what a pending decision is about and since when (#4795)"

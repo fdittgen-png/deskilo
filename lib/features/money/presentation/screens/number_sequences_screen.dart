@@ -151,7 +151,7 @@ class _SequenceCardState extends ConsumerState<NumberSequenceCard> {
     final theme = Theme.of(context);
     final preview = _draft
         .copyWith(prefix: _prefix.text, suffix: _suffix.text)
-        .format(widget.sequence.nextValue, ref.watch(clockProvider).now());
+        .format(widget.sequence.nextValue, ref.watch(businessDateOfProvider)(ref.watch(clockProvider).now()));
     // #1320 — the two refusals of set_number_sequence, shown before Save.
     final removalBlocked = _draft
         .copyWith(prefix: _prefix.text.trim(), suffix: _suffix.text.trim())

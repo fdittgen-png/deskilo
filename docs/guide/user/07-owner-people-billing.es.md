@@ -747,11 +747,61 @@ Quiere que los miembros paguen en línea una factura pendiente, en su propia cue
 
 Las claves proceden del propio panel del proveedor: **Client ID**, **Secreto**, **Entorno**, **ID de webhook** y **URL de retorno** para PayPal; **Clave secreta**, **Secreto de firma del webhook** y **URL de retorno** para Stripe; **Clave API** y **URL de retorno** para Mollie y Wero. Mantenga separadas las claves de prueba y las reales: todas las claves que introduzca deben pertenecer al mismo modo.
 
-Un espacio real cobra solo con claves reales: con claves de prueba, el pago en línea de un miembro se rechaza. Para Stripe, el punto de conexión del webhook también escucha **charge.dispute.created** y **charge.refunded**: un pago que el proveedor revierte (un reembolso o una disputa) queda marcado como revertido, y usted corrige el saldo del miembro. Elija también **refund.created**, **refund.updated**, **refund.failed**, **charge.dispute.updated**, **charge.dispute.closed**, **charge.dispute.funds_withdrawn** y **charge.dispute.funds_reinstated**: cada reembolso y cada disputa se conserva entonces con su propio importe, y un pago vuelve a ser válido cuando su reembolso falló o su disputa se ganó. Un punto de conexión que solo envía los dos primeros sigue funcionando. Mientras nadie que vea las finanzas la marque como **Revisado** en **Revertidos por el proveedor** en la pantalla de pagos, el resumen indica cuántas reversiones esperan.
+Un espacio real cobra solo con claves reales: con claves de prueba, el pago en línea de un miembro se rechaza. Para Stripe, el punto de conexión del webhook también escucha **charge.dispute.created** y **charge.refunded**: un pago que el proveedor revierte (un reembolso o una disputa) queda marcado como revertido, y usted corrige el saldo del miembro. Elija también **refund.created**, **refund.updated**, **refund.failed**, **charge.dispute.updated**, **charge.dispute.closed**, **charge.dispute.funds_withdrawn** y **charge.dispute.funds_reinstated**: cada reembolso y cada disputa se conserva entonces con su propio importe, y un pago vuelve a ser válido cuando su reembolso falló o su disputa se ganó. Un punto de conexión que solo envía los dos primeros sigue funcionando. El resumen indica cuántos de ellos nadie ha explicado todavía: véase [Devoluciones, reclamaciones y comisiones](help:user.money.payments.reported).
 
 Una instalación que solo ensaya los pagos puede definir `DESKILO_ALLOW_TEST_PAYMENTS=true` en el entorno de sus funciones: los pedidos se abren entonces con claves de prueba y se procesan los eventos en modo de prueba; nunca debe definirse en una instalación que cobra pagos reales.
 
 Los secretos se guardan en el servidor y no vuelven a mostrarse. Uno ya guardado dice **Definido — déjelo en blanco para conservarlo**; escriba un valor nuevo para sustituirlo.
+
+<!-- anchor: user.money.payments.reported -->
+### Devoluciones, reclamaciones y comisiones
+
+**Público:** Administrador/a de facturación · Propietario
+
+Un proveedor de pagos comunicó algo después sobre un pago en línea. Usted quiere ver cuánto queda de ese pago.
+
+<p><img src="images/user-money-payments-reported.es.jpg" width="280"></p>
+
+**Pasos**
+
+1. Abra [Pagos recibidos](app:/money/payments). **Diga qué fue esto** muestra lo que nadie ha explicado todavía.
+2. Toque **Todas las devoluciones, reclamaciones y comisiones** para ver cada pago sobre el que el proveedor comunicó algo, y toque uno.
+3. Lea lo que se pagó, cada comunicación con su día y su importe, y lo que queda.
+4. Toque **Decir qué fue**, como se describe en [Decir qué fue una devolución o una reclamación](help:user.money.payments.say-what).
+
+**Conviene saber**
+
+- Una **Devolución** es dinero que el proveedor devolvió al cliente. Una **Reclamación ante el banco** significa que el cliente pidió a su banco que le devolviera el dinero: hasta que el banco decida, el importe cuenta como devuelto.
+- Una devolución fallida o una reclamación ganada no cambia nada: el pago sigue siendo válido.
+- **Una comisión del proveedor de pagos** es un coste suyo. No reduce lo que el cliente pagó.
+- Si el proveedor no comunicó un importe, la página dice que no se sabe cuánto queda.
+
+**Véase también:** [Decir qué fue una devolución o una reclamación](help:user.money.payments.say-what) · [El proveedor de pago](help:user.money.payments.provider)
+
+<!-- anchor: user.money.payments.say-what -->
+### Decir qué fue una devolución o una reclamación
+
+**Público:** Administrador/a de facturación · Propietario
+
+Usted quiere que la próxima persona que abra el pago sepa por qué se devolvió el dinero.
+
+<p><img src="images/user-money-payments-say-what.es.jpg" width="280"></p>
+
+**Pasos**
+
+1. En la página del pago, toque **Decir qué fue**.
+2. Elija **Una factura rectificativa**, **Una devolución registrada aquí**, **Una comisión del proveedor de pagos** u **Otra cosa, con sus palabras**.
+3. Responda a **¿Debe el cliente este dinero de nuevo?** Para una comisión no se pregunta.
+4. Toque **Guardar**.
+
+**Conviene saber**
+
+- **Sí, el cliente lo debe de nuevo** no hace nada por sí solo: ningún asiento, ninguna factura, ningún mensaje. Para pedir el dinero otra vez, toque **Emitir una factura nueva** en la página del pago; al lado hay un texto preparado para la línea.
+- Puede tocar **Cambiar la respuesta** en cualquier momento. Las respuestas anteriores se siguen pudiendo leer.
+- Si el dinero vuelve y más tarde se retira otra vez, se le pregunta de nuevo. Si pierde una reclamación que ya había explicado, su respuesta se mantiene: compruebe entonces si sigue siendo correcta.
+- Los clientes ven las devoluciones y reclamaciones de sus propios pagos y lo que queda, nunca la respuesta de usted.
+
+**Véase también:** [Devoluciones, reclamaciones y comisiones](help:user.money.payments.reported)
 
 <!-- anchor: user.money.expenses.schedule -->
 ### Gastos programados

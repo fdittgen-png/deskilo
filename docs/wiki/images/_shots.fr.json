@@ -1779,6 +1779,30 @@
    "shows": "user-money-payments-record"
   },
   {
+   "id": "user-money-payments-reported",
+   "lang": "fr",
+   "file": "user-money-payments-reported.fr.b424f8897.jpg",
+   "parts": [],
+   "persona": "owner",
+   "view": "phone",
+   "build": "424f8897",
+   "version": "1.0.3+4",
+   "taken": "2026-12-30",
+   "shows": "a payment with two refunds and what is left"
+  },
+  {
+   "id": "user-money-payments-say-what",
+   "lang": "fr",
+   "file": "user-money-payments-say-what.fr.b424f8897.jpg",
+   "parts": [],
+   "persona": "owner",
+   "view": "phone",
+   "build": "424f8897",
+   "version": "1.0.3+4",
+   "taken": "2026-12-30",
+   "shows": "the form that says what a refund was"
+  },
+  {
    "id": "user-money-quotes",
    "lang": "fr",
    "file": "user-money-quotes.fr.ba30ca6c4.jpg",
