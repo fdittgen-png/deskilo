@@ -73,6 +73,7 @@ const helpAnchorIndex = <String>{
   MoneyHelpAnchor.moneyStockItem,
   MoneyHelpAnchor.moneyStockComposition,
   MoneyHelpAnchor.moneyStockItemForm,
+  MoneyHelpAnchor.moneyStockSizes,
   MoneyHelpAnchor.moneyStockActions,
   MoneyHelpAnchor.moneyStockGroups,
   MoneyHelpAnchor.moneyStockLabels,

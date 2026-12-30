@@ -5,6 +5,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../core/help/help_anchors.dart';
+import '../../../core/help/help_dot.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/form_choice_controls.dart';
@@ -83,7 +85,12 @@ class _StockVariantsTableState extends State<StockVariantsTable> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(l10n.stockVariantsHint, style: small),
+        Row(
+          children: [
+            Expanded(child: Text(l10n.stockVariantsHint, style: small)),
+            HelpDot(l10n.stockItemUseVariants, anchor: MoneyHelpAnchor.moneyStockSizes),
+          ],
+        ),
         const FormGap.small(),
         if (_draft.active.isEmpty) Text(l10n.stockVariantsNoDimensions, key: const ValueKey('stock-variants-no-dimensions')),
         for (final d in _draft.active) ...[

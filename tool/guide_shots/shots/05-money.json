@@ -537,6 +537,67 @@
    ]
   },
   {
+   "id": "user-stock-sizes",
+   "persona": "owner",
+   "view": "desktop",
+   "fresh": true,
+   "full": false,
+   "shows": "A new item in sizes or colours: its values chosen, the line that counts the ticks, a line for each combination with its price and barcode.",
+   "steps": [
+    {
+     "hash": "#/stock/items",
+     "wait": 4500
+    },
+    {
+     "click": "@stockItemAddButton",
+     "wait": 2500
+    },
+    {
+     "fill": [
+      "@stockItemNewName",
+      "Classic"
+     ]
+    },
+    {
+     "show": "@stockItemUseVariants"
+    },
+    {
+     "click": "@stockItemUseVariants",
+     "wait": 1500
+    },
+    {
+     "show": "@stockDimensionsManage"
+    },
+    {
+     "click": [
+      "Red",
+      "Rot",
+      "Rouge",
+      "Rojo",
+      "Rosso"
+     ]
+    },
+    {
+     "click": [
+      "Blue",
+      "Blau",
+      "Bleu",
+      "Azul",
+      "Blu"
+     ]
+    },
+    {
+     "click": "M"
+    },
+    {
+     "click": "L"
+    },
+    {
+     "show": "@stockVariantsFillPrices"
+    }
+   ]
+  },
+  {
    "id": "user-stock-opening",
    "persona": "owner",
    "view": "phone",

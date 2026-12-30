@@ -4900,7 +4900,7 @@ Open **Stock → Items**. Each item shows its name, its price, what is on hand a
 
 You want to change one thing about an item — its price, its place, its group — without opening its page.
 
-- **On a phone**, each card ends with a row of chips, each an icon and a word: **Edit** (name, price and VAT), **Place**, **Group**, **Tags**, **Variants** and **Suppliers**. Swipe the row sideways when it does not fit. A chip opens the same editor as the item's page; tap the card itself to open the page.
+- **On a phone**, each card ends with a row of chips, each an icon and a word: **Edit** (name, price and VAT), **Place**, **Group**, **Tags**, **Variants** and **Suppliers**. Swipe the row sideways when it does not fit. **Edit**, **Group** and **Variants** open [the form of the item](help:user.money.stock.item-form) at that place; tap the card itself to open the page.
 - **On a tablet held sideways or a computer**, tick the box at the start of a line. The bar above the table then names the item and offers **Edit item**, **Place**, **Group**, **Tags**, **Variants**, **Supplier items** and **Open**. The box only chooses the item for the bar; a click anywhere else on the line opens the item beside the list. The arrow keys walk the lines, Space ticks one and Enter opens it; **Clear the selection** takes the tick away. The same actions stand in the menu of each line: click its three dots, or right-click the line.
 - With nothing ticked, the bar says *Tick an item to act on it* and offers **Add an item**. The search, the place and *Without a home place* sit at its left.
 
@@ -4924,14 +4924,14 @@ Tap an item's card in **Stock → Items** on a phone: it opens as a page of its 
 - **A card for each use**: **I sell this**, **I buy this**, **I keep it in stock**, **It has batches or a best-before date** and **In boxes or packs**. Each shows what is stored for it: the price and the unit it is sold in, the unit it is bought in, the home place and the reorder point, each pack with its price and its code. A use the item does not have says **No**. Under a value your group proposes stands **From Drinks** or **Own value**. **Change** opens [the form of the item](help:user.money.stock.item-form) at that use.
 - **Stock**: what is on hand and the home place, of the item or of each variant, and **Where it is**: the first places that hold it (**See every place** lists them all). **Change home place** says where the item belongs: its aisle, shelf or bin. It is advice for putting away, counting and picking: stock may sit elsewhere, and changing it moves nothing. For an item it opens the form, for one size a small sheet.
 - **Group and tags**, where the business uses them: the group the item is in. **Change group** opens the form there; **Label and group values** shows what else the group gives and since when, such as the tag and the label format; **Edit tags** binds or retires its tags.
-- **In sizes or colours**: the sizes and colours on sale, with their own prices. **Change** adds or changes them.
+- **In sizes or colours**: the sizes and colours on sale, with their own prices. **Change** opens the form at that place and adds more. See [Many sizes and colours at once](help:user.money.stock.sizes).
 - **Made of**, where the business uses it: the components of a dish or a kit, and how many can still be made. **Change** opens the form there, and **Edit components** under a size changes those of that size. Read [What an item is made of](help:user.money.stock.composition).
 - **Supplier items**: the supplier articles that name this item. **Edit supplier items** maps another one. An article that names no unit of its own follows the unit its item's group buys it in; the picker's first choice, **From the item's group**, is the way back to the group. **What to order** and the draft order made from it buy in that unit, in whole units. The price stands in the currency of the supplier's orders, else in your business's own; **Other currency** changes it. The list says what each supplier charges, for example **Atelier Plume · AP-204 · €215.00 per piece · 5 days**. **Stop using this article** takes effect at once, and **Undo** takes it back: a stopped article stands under **No longer used**, proposes no price and no order, and **Use this article again** brings it back.
 
 **Good to know**
 
 - **Edit item** needs the right to manage services or the right to manage the stock; every other action needs the right to manage the stock. Whoever may only see the stock reads the overview, the stock and the variants, without any action.
-- **Sale unit** and **Purchase unit** in the item's editor are the units a line starts in. Left empty they follow the item's group, live: the field reads *Group: <unit>*. One you pick is the item's own, and **Use the group's** gives it back. The inventory unit is fixed once the stock has moved in it.
+- **Sale unit** and **Purchase unit** in the form of the item are the units a line starts in. As long as the item has none of its own, that of its group always counts, and below it stands **From Drinks**. Choose another one and it says **Own value**; **Use the group’s value** takes it back. The inventory unit is fixed once the stock has moved in it.
 - The badges at the top of the page name what the item still needs.
 - After a save the page shows the new value at once, and so does the list.
 
@@ -4945,7 +4945,7 @@ You sell something you put together yourself, a dish or a gift set, and want to 
 
 Open the item in **Stock → Items** (this needs the *What an item is made of* feature). The card **Made of** lists its components.
 
-1. Choose **Edit components** and pick the first **Component**. Enter the **Quantity** that goes into one unit of the item, its **Unit** and the **Waste (%)**.
+1. Choose **Change** on that card. The form of the item opens at that place. Pick the first **Component**. Enter the **Quantity** that goes into one unit of the item, its **Unit** and the **Waste (%)**.
 2. **Add a component** adds the next one, **Remove this component** takes one out.
 3. Save. The card shows the components and, for example, **Enough for 14**.
 
@@ -4987,7 +4987,7 @@ You want to say what an item is, what it costs, and whether you sell it, buy it 
 - **I keep it in stock**: its home place, and when it is ordered again.
 - **It has batches or a best-before date**: by lot or by expiry date, and the shelf life.
 - **In boxes or packs**: each pack with the number it holds, its price and its code.
-- **In sizes or colours**: one line for each size or colour.
+- **In sizes or colours**: one line for each size or colour, all at once. See [Many sizes and colours at once](help:user.money.stock.sizes).
 - **Made of other items**: what goes in, and how much.
 
 **The example.** Under the uses stands **Example**: what buying and selling this item does to the stock and the money, worked out from what is in the form at that moment. With a unit it is bought in, two of them arrive; without one, ten arrive in the unit it is counted in. Then one piece is sold, and one of each pack, at most three packs. Each line says what is left in stock and what the customer pays. An item in sizes shows the example for one size. For an item made of others the block lists what leaves the stock when one is sold. The example stores nothing and moves nothing: only **Save** does. It is worked out again half a second after your last change.
@@ -5026,6 +5026,33 @@ The till sells single pieces only. A pack is sold on an invoice, and where your 
 - **Who may change what.** Name, price, rate and description need the right to manage services, the rest the right to manage the stock. What you may not change is shown greyed out, with the right it needs.
 
 **See also:** [An item's page](help:user.money.stock.item) · [The item registry](help:user.money.stock.registry)
+
+### Many sizes and colours at once
+
+**Audience:** Administrator · Owner
+
+You sell a shirt in 4 colours, 5 sizes and 2 cloths. That makes 40 variants, and you add them together with the item in one form.
+
+<!-- image: user-stock-sizes -->
+
+**Steps**
+
+1. Open **Stock → Items** and choose **Add an item**. Enter the name, and the price most of the shirts cost.
+2. Switch on **In sizes or colours**.
+3. If colour, size or cloth is not there yet, choose **Manage dimensions** and then **Add a dimension**. Enter its name, for example Colour, and each colour with **Add a value**. Save, and do the same for size and cloth. You do this only once: every further item offers them.
+4. Tap the 4 colours, the 5 sizes and the 2 cloths. Below them stands a line for each combination, and above the lines *Ticked: 40 of 40*. If a combination does not exist, take its tick away.
+5. If some cost more, enter a price of their own. An empty field shows the price of the item in grey, and that one counts. **Fill in price below** writes the first own price into the empty lines below it.
+6. Enter a barcode in the first line, for example SHIRT-001, and choose **Number the barcodes**. The lines below get SHIRT-002, SHIRT-003 and so on.
+7. Save. The item is in the list, and each of its 40 variants has a stock of its own.
+
+**Good to know**
+
+- **From a spreadsheet.** If you have the prices or barcodes in a spreadsheet already, copy the column there and choose **Paste prices** or **Paste barcodes**. Two columns beside each other are read as price and barcode. The form says how many lines were filled.
+- **Nothing is deleted.** If you take away the tick of a stored variant, it is switched off when you save. Its stock and its documents stay, and the tick brings it back. You add a new size later on the item's page with **Change**; the other lines stay as they are.
+- **If something is refused**, for example a barcode that another item already has, the form stays open and says so at the line. What you typed stays. Change the line and save again.
+- An item has 500 combinations at most. If there are more, make two items, for example one for each cloth.
+
+**See also:** [New item and Edit item](help:user.money.stock.item-form) · [An item's page](help:user.money.stock.item)
 
 ### Item groups
 

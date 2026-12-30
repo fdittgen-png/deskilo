@@ -5110,7 +5110,7 @@ Ouvrez **Stock → Articles**. Chaque article montre son nom, son prix, ce qui e
 
 Vous voulez changer une chose d’un article — son prix, son emplacement, son groupe — sans ouvrir sa page.
 
-- **Sur un téléphone**, chaque carte se termine par une rangée de puces, chacune une icône et un mot : **Modifier** (nom, prix et TVA), **Emplacement**, **Groupe**, **Puces**, **Variantes** et **Fournisseurs**. Faites glisser la rangée de côté quand elle ne tient pas. Une puce ouvre le même éditeur que la page de l’article ; touchez la carte elle-même pour ouvrir la page.
+- **Sur un téléphone**, chaque carte se termine par une rangée de puces, chacune une icône et un mot : **Modifier** (nom, prix et TVA), **Emplacement**, **Groupe**, **Puces**, **Variantes** et **Fournisseurs**. Faites glisser la rangée de côté quand elle ne tient pas. **Modifier**, **Groupe** et **Variantes** ouvrent [le formulaire de l’article](#nouvel-article-et-modifier-larticle) à cet endroit ; touchez la carte elle-même pour ouvrir la page.
 - **Sur une tablette tenue à l’horizontale ou un ordinateur**, cochez la case au début d’une ligne. La barre au-dessus du tableau nomme alors l’article et propose **Modifier l’article**, **Emplacement**, **Groupe**, **Puces**, **Variantes**, **Articles fournisseur** et **Ouvrir**. La case ne fait que choisir l’article pour la barre ; un clic ailleurs sur la ligne ouvre l’article à côté de la liste. Les flèches parcourent les lignes, Espace en coche une et Entrée l’ouvre ; **Effacer la sélection** retire la coche. Les mêmes actions figurent dans le menu de chaque ligne : cliquez sur ses trois points, ou faites un clic droit sur la ligne.
 - Si rien n’est coché, la barre dit *Cochez un article pour agir dessus* et propose **Ajouter un article**. La recherche, l’emplacement et *Sans emplacement de rangement* sont à sa gauche.
 
@@ -5135,14 +5135,14 @@ Sur un téléphone, touchez la carte d’un article dans **Stock → Articles** 
 - **Une carte pour chaque usage** : **Je vends cet article**, **J’achète cet article**, **Je le garde en stock**, **Il a des lots ou une date limite** et **En cartons ou en paquets**. Chacune montre ce qui est enregistré : le prix et l’unité de vente, l’unité d’achat, l’emplacement de rangement et le seuil de réapprovisionnement, chaque paquet avec son prix et son code. Un usage que l’article n’a pas dit **Non**. Sous une valeur que le groupe propose figure **Du groupe Boissons** ou **Valeur propre**. **Modifier** ouvre [le formulaire de l’article](#nouvel-article-et-modifier-larticle) à cet endroit.
 - **Stock** : ce qui est en stock et l’emplacement de rangement, de l’article ou de chaque variante, et **Où il se trouve** : les premiers emplacements qui le contiennent (**Voir tous les emplacements** les montre tous). **Changer l’emplacement de rangement** dit où l’article est rangé : son allée, son étagère ou son bac. C’est un conseil pour le rangement, l’inventaire et le prélèvement : le stock peut être ailleurs, et le changer ne déplace rien. Pour un article, le formulaire s’ouvre ; pour une seule taille, une petite fiche.
 - **Groupe et puces**, là où l’entreprise les utilise : le groupe de l’article. **Changer de groupe** ouvre le formulaire à cet endroit ; **Étiquette et valeurs du groupe** montre ce que le groupe donne d’autre et depuis quand, comme l’étiquette et son format ; **Modifier les puces** lie ou retire ses puces.
-- **En tailles ou en couleurs** : les tailles et couleurs en vente, avec leurs propres prix. **Modifier** en ajoute ou les change.
+- **En tailles ou en couleurs** : les tailles et couleurs en vente, avec leurs propres prix. **Modifier** ouvre le formulaire à cet endroit et en ajoute. Lisez [Beaucoup de tailles et de couleurs à la fois](#beaucoup-de-tailles-et-de-couleurs-à-la-fois).
 - **Composé de**, là où l’entreprise s’en sert : les composants d’un plat ou d’un lot, et combien on peut encore en faire. **Modifier** ouvre le formulaire à cet endroit, et **Modifier les composants** sous une taille change ceux de cette taille. Lisez [De quoi un article est fait](#de-quoi-un-article-est-fait).
 - **Articles fournisseur** : les articles de fournisseurs qui désignent cet article. **Modifier les articles fournisseur** en associe un autre. Un article qui ne nomme pas d'unité propre suit l'unité dans laquelle le groupe de son article l'achète ; le premier choix de la liste, **Du groupe de l'article**, ramène au groupe. **Que commander** et la commande brouillon qui en est tirée achètent dans cette unité, en unités entières. Le prix est dans la devise des commandes à ce fournisseur, sinon dans celle de votre entreprise ; **Autre devise** la change. La liste dit ce que demande chaque fournisseur, par exemple **Atelier Plume · AP-204 · 215,00 € par pièce · 5 jours**. **Ne plus utiliser cet article** prend effet aussitôt, et **Annuler** revient en arrière : un article arrêté figure sous **Plus utilisés**, ne propose ni prix ni commande, et **Utiliser de nouveau cet article** le remet en usage.
 
 **Bon à savoir**
 
 - **Modifier l’article** demande le droit de gérer les services ou celui de gérer le stock ; toute autre action, le droit de gérer le stock. Qui peut seulement voir le stock lit l’aperçu, le stock et les variantes, sans aucune action.
-- **Unité de vente** et **Unité d'achat**, dans l'éditeur de l'article, sont les unités dans lesquelles une ligne démarre. Laissées vides, elles suivent le groupe de l'article en direct : le champ indique *Groupe : <unité>*. Celle que vous choisissez est celle de l'article, et **Reprendre celle du groupe** la rend. L'unité de stock est figée dès que le stock a bougé dans cette unité.
+- **Unité de vente** et **Unité d'achat**, dans le formulaire de l'article, sont les unités dans lesquelles une ligne démarre. Tant que l'article n'en a pas à lui, celle de son groupe compte toujours, et **Du groupe Boissons** figure dessous. Si vous en choisissez une autre, la ligne dit **Valeur propre** ; **Utiliser la valeur du groupe** y revient. L'unité de stock est figée dès que le stock a bougé dans cette unité.
 - Les badges en haut de la page disent ce que l’article attend encore.
 - Après un enregistrement, la page montre aussitôt la nouvelle valeur, la liste aussi.
 
@@ -5157,7 +5157,7 @@ Vous vendez quelque chose que vous assemblez vous-même, un plat ou un coffret c
 
 Ouvrez l’article dans **Stock → Articles** (il faut la fonction *De quoi un article est fait*). La carte **Composé de** énumère ses composants.
 
-1. Choisissez **Modifier les composants**, puis le premier **Composant**. Saisissez la **Quantité** qui entre dans une unité de l’article, son **Unité** et la **Perte (%)**.
+1. Choisissez **Modifier** sur cette carte. Le formulaire de l’article s’ouvre à cet endroit. Choisissez le premier **Composant**. Saisissez la **Quantité** qui entre dans une unité de l’article, son **Unité** et la **Perte (%)**.
 2. **Ajouter un composant** ajoute le suivant, **Retirer ce composant** en enlève un.
 3. Enregistrez. La carte montre les composants et, par exemple, **Suffit pour 14**.
 
@@ -5200,7 +5200,7 @@ Vous voulez dire ce qu’est un article, combien il coûte, et si vous le vendez
 - **Je le garde en stock** : sa place habituelle, et quand il est commandé de nouveau.
 - **Il a des lots ou une date limite** : par lot ou par date, et la durée de conservation.
 - **En cartons ou en paquets** : chaque paquet avec sa quantité, son prix et son code.
-- **En tailles ou en couleurs** : une ligne par taille ou couleur.
+- **En tailles ou en couleurs** : une ligne par taille ou couleur, toutes à la fois. Lisez [Beaucoup de tailles et de couleurs à la fois](#beaucoup-de-tailles-et-de-couleurs-à-la-fois).
 - **Composé d’autres articles** : ce qui entre dedans, et combien.
 
 **L’exemple.** Sous les usages se trouve **Exemple** : ce que l’achat et la vente de cet article font au stock et à l’argent, calculé à partir de ce que contient le formulaire à ce moment. Avec une unité d’achat, deux arrivent ; sans elle, dix arrivent dans l’unité de comptage. Puis une pièce est vendue, et un de chaque lot, trois lots au plus. Chaque ligne dit ce qui reste en stock et ce que paie le client. Un article en tailles montre l’exemple pour une seule taille. Pour un article composé d’autres articles, le bloc énumère ce qui sort du stock quand il est vendu. L’exemple n’enregistre rien et ne déplace rien : seul **Enregistrer** le fait. Il est recalculé une demi-seconde après votre dernière modification.
@@ -5239,6 +5239,34 @@ La caisse ne vend que des pièces à l’unité. Un lot se vend sur une facture,
 - **Qui peut modifier quoi.** Le nom, le prix, le taux et la description demandent le droit de gérer les services, le reste celui de gérer le stock. Ce que vous ne pouvez pas modifier est grisé, avec le droit nécessaire.
 
 **Voir aussi:** [La page d’un article](#la-page-dun-article) · [Le registre des articles](#le-registre-des-articles)
+
+<!-- anchor: user.money.stock.sizes -->
+### Beaucoup de tailles et de couleurs à la fois
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous vendez une chemise en 4 couleurs, 5 tailles et 2 tissus. Cela fait 40 variantes, et vous les créez en même temps que l’article, dans un seul formulaire.
+
+<!-- image: user-stock-sizes -->
+
+**Étapes**
+
+1. Ouvrez **Stock → Articles** et choisissez **Ajouter un article**. Saisissez le nom, et le prix de la plupart des chemises.
+2. Activez **En tailles ou en couleurs**.
+3. Si la couleur, la taille ou le tissu n’existe pas encore, choisissez **Gérer les dimensions**, puis **Ajouter une dimension**. Saisissez son nom, par exemple Couleur, et chaque couleur avec **Ajouter une valeur**. Enregistrez, et faites de même pour la taille et le tissu. Vous ne le faites qu’une fois : chaque autre article les propose.
+4. Touchez les 4 couleurs, les 5 tailles et les 2 tissus. Dessous figure une ligne par combinaison, et au-dessus des lignes *Cochées : 40 sur 40*. Si une combinaison n’existe pas, décochez-la.
+5. Si certaines coûtent plus cher, saisissez leur propre prix. Un champ vide montre en gris le prix de l’article, et c’est lui qui compte. **Recopier le prix vers le bas** écrit le premier prix propre dans les lignes vides en dessous.
+6. Saisissez un code-barres dans la première ligne, par exemple CHEMISE-001, et choisissez **Numéroter les codes-barres**. Les lignes en dessous reçoivent CHEMISE-002, CHEMISE-003 et ainsi de suite.
+7. Enregistrez. L’article est dans la liste, et chacune de ses 40 variantes a son propre stock.
+
+**Bon à savoir**
+
+- **Depuis un tableur.** Si vous avez déjà les prix ou les codes-barres dans un tableur, copiez-y la colonne et choisissez **Coller les prix** ou **Coller les codes-barres**. Deux colonnes côte à côte sont lues comme prix et code-barres. Le formulaire dit combien de lignes ont été remplies.
+- **Rien n’est supprimé.** Si vous décochez une variante enregistrée, elle est désactivée à l’enregistrement. Son stock et ses documents restent, et vous la retrouvez en la cochant de nouveau. Vous ajoutez plus tard une nouvelle taille sur la page de l’article avec **Modifier** ; les autres lignes restent comme elles sont.
+- **Si quelque chose est refusé**, par exemple un code-barres qu’un autre article a déjà, le formulaire reste ouvert et le dit à la ligne concernée. Ce que vous avez saisi reste. Corrigez la ligne et enregistrez à nouveau.
+- Un article a 500 combinaisons au plus. S’il y en a davantage, créez deux articles, par exemple un par tissu.
+
+**Voir aussi:** [Nouvel article et Modifier l’article](#nouvel-article-et-modifier-larticle) · [La page d’un article](#la-page-dun-article)
 
 <!-- anchor: user.money.stock.groups -->
 ### Groupes d’articles
