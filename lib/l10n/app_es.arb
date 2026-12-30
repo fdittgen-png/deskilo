@@ -20139,6 +20139,7 @@
   "meCommandNoSuchDay": "«{text}» no es un día del calendario: compruebe el día y el mes",
   "meCommandNone": "Nada coincide con «{query}»",
   "meCommandOpenDay": "El calendario el {date}",
+  "meCommitmentBegun": "En curso",
   "meCommitmentBooked": "Reservada",
   "meCommitmentCancelBy": "Cancelación gratuita hasta las {time}",
   "meCommitmentKindAppointment": "Cita",

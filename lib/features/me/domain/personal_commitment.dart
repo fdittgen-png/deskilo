@@ -16,8 +16,9 @@ enum CommitmentKind { place, appointment, session, other }
 /// know (a business of a later version): the row still shows.
 enum CommitmentPlace { seat, desk, office, level, other }
 
-/// Where a commitment stands.
-enum CommitmentState { upcoming, ongoing, done, cancelled }
+/// Where a commitment stands: still to come, [begun] without the person checked in, [ongoing] with them checked in, over
+/// or cancelled.
+enum CommitmentState { upcoming, begun, ongoing, done, cancelled }
 
 /// One commitment of the person's, in one business.
 @immutable
@@ -75,8 +76,10 @@ class PersonalCommitment {
   bool get ofSession => kind == CommitmentKind.session || kind == CommitmentKind.appointment;
 
   /// Still to come or under way: what "Next up" is made of.
-  bool get stands =>
-      state == CommitmentState.upcoming || state == CommitmentState.ongoing;
+  bool get stands => switch (state) {
+    CommitmentState.upcoming || CommitmentState.begun || CommitmentState.ongoing => true,
+    CommitmentState.done || CommitmentState.cancelled => false,
+  };
 }
 
 /// #3634 -- a place the person waits for, or that is offered to them, in one business: its own row beside the

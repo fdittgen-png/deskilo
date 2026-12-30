@@ -11329,6 +11329,7 @@ Map<String, _Getter> _part15() => {
   'mcpOpSetupClosures': (l) => l.mcpOpSetupClosures,
   'mcpStateDenied': (l) => l.mcpStateDenied,
   'mcpUsageRefusals': (l) => l.mcpUsageRefusals,
+  'meCommitmentBegun': (l) => l.meCommitmentBegun,
   'meEndBillingBody': (l) => l.meEndBillingBody,
   'meGroupInstallations': (l) => l.meGroupInstallations,
   'meMoneyShowAll': (l) => l.meMoneyShowAll,

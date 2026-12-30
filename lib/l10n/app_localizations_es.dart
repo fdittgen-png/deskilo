@@ -38934,6 +38934,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get meCommitmentBegun => 'En curso';
+
+  @override
   String get meCommitmentBooked => 'Reservada';
 
   @override

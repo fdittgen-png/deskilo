@@ -59058,6 +59058,12 @@ abstract class AppLocalizations {
   /// **'The calendar on {date}'**
   String meCommandOpenDay(String date);
 
+  /// Me Next up: the state of a class or an appointment that has begun and the person is not checked in to
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get meCommitmentBegun;
+
   /// #3634 Me Next up: the state chip of a class still to come that the person holds a place in
   ///
   /// In en, this message translates to:

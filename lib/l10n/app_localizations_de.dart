@@ -39070,6 +39070,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get meCommitmentBegun => 'Läuft gerade';
+
+  @override
   String get meCommitmentBooked => 'Gebucht';
 
   @override

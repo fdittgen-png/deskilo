@@ -42,6 +42,7 @@ String commitmentStateWords(AppLocalizations l10n, CommitmentState state, {Commi
         kind == CommitmentKind.session || kind == CommitmentKind.appointment
             ? l10n.meCommitmentBooked
             : l10n.myReservationsStatusReserved,
+      CommitmentState.begun => l10n.meCommitmentBegun,
       CommitmentState.ongoing => l10n.myReservationsStatusCheckedIn,
       CommitmentState.done => l10n.myReservationsStatusCompleted,
       CommitmentState.cancelled => l10n.myReservationsStatusCancelled,

@@ -39002,6 +39002,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get meCommitmentBegun => 'In corso';
+
+  @override
   String get meCommitmentBooked => 'Prenotata';
 
   @override
