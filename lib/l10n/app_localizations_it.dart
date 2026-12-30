@@ -60673,6 +60673,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'non in vendita, solo acquistato, vendo questo articolo, acquisto questo articolo, gratis, gratuito, omaggio, regalo, materiale di consumo';
 
   @override
+  String get searchWordsSettingBankCardDaysUnpaid =>
+      'pos, bancomat, terminale delle carte';
+
+  @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>
       'arrivare prima, in anticipo, arrivo';
 

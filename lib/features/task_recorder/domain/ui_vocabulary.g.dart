@@ -24416,6 +24416,7 @@ const Set<String> uiLabelKeys = {
   'searchWordsFunctionWorkspaceBranding',
   'searchWordsMemberTime',
   'searchWordsPageItems',
+  'searchWordsSettingBankCardDaysUnpaid',
   'searchWordsSettingBookingCheckInLeewayMinutes',
   'searchWordsSettingBusinessFirstGoal',
   'searchWordsSettingCalendarHours',

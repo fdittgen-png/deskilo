@@ -60178,6 +60178,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'not for sale, not sold, only bought, I sell this, I buy this, free, free of charge, gift, giveaway, supplies';
 
   @override
+  String get searchWordsSettingBankCardDaysUnpaid =>
+      'card terminal, card machine, card payments';
+
+  @override
   String get searchWordsSettingBookingCheckInLeewayMinutes => 'arrive early';
 
   @override

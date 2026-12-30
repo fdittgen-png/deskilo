@@ -3435,6 +3435,7 @@ Map<String, _Getter> _part4() => {
   'scheduleStatusRejected': (l) => l.scheduleStatusRejected,
   'scheduleUnitYears': (l) => l.scheduleUnitYears,
   'searchWordsFunctionPremisesLease': (l) => l.searchWordsFunctionPremisesLease,
+  'searchWordsSettingBankCardDaysUnpaid': (l) => l.searchWordsSettingBankCardDaysUnpaid,
   'searchWordsSettingCounterMaxDiscountPercent': (l) => l.searchWordsSettingCounterMaxDiscountPercent,
   'searchWordsSettingProjectMemberTimeReview': (l) => l.searchWordsSettingProjectMemberTimeReview,
   'searchWordsSettingSalesDefaultDeliveryMode': (l) => l.searchWordsSettingSalesDefaultDeliveryMode,

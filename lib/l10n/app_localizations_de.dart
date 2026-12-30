@@ -60771,6 +60771,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'nicht zu verkaufen, unverkäuflich, nur einkaufen, ich verkaufe das, ich kaufe das ein, kostenlos, gratis, geschenk, zugabe, verbrauchsmaterial';
 
   @override
+  String get searchWordsSettingBankCardDaysUnpaid =>
+      'kartenterminal, girocard, ec-karte, terminal';
+
+  @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>
       'früher kommen, zu früh, ankommen';
 

@@ -60570,6 +60570,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'no está en venta, no se vende, solo se compra, vendo este artículo, compro este artículo, gratis, gratuito, regalo, consumibles';
 
   @override
+  String get searchWordsSettingBankCardDaysUnpaid =>
+      'datáfono, tpv, terminal de tarjetas';
+
+  @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>
       'llegar antes, llegar temprano';
 

@@ -91349,6 +91349,12 @@ abstract class AppLocalizations {
   /// **'not for sale, not sold, only bought, I sell this, I buy this, free, free of charge, gift, giveaway, supplies'**
   String get searchWordsPageItems;
 
+  /// never shown: everyday words, separated by commas, that lead the search to the setting for unpaid card takings; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'card terminal, card machine, card payments'**
+  String get searchWordsSettingBankCardDaysUnpaid;
+
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Check-in opens before the start"; words a person would type, not a translation
   ///
   /// In en, this message translates to:

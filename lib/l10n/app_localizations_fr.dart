@@ -60837,6 +60837,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'pas à vendre, non vendu, acheté seulement, je vends cet article, j’achète cet article, j\'achète, gratuit, offert, cadeau, consommables';
 
   @override
+  String get searchWordsSettingBankCardDaysUnpaid =>
+      'terminal de paiement, tpe, carte bancaire';
+
+  @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>
       'arriver en avance, arrivée, trop tôt';
 
