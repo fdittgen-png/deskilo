@@ -196,6 +196,20 @@ class DemoInvoiceQueries implements InvoiceQueries {
     );
   }
 
+  /// Whether a ledger [entry] is a line of its month: a charge for a service, a package or an adjustment, or a credit of
+  /// which something is left. A credit a person assigns is none, nor one that went to another member.
+  bool _isLine(LedgerEntry entry) {
+    if (_m.movedCredits.containsKey(entry.id) || entry.id.startsWith(DemoCreditMoves.reversalPrefix)) return false;
+    return switch (entry.kind) {
+      LedgerKind.charge =>
+        const {LedgerCategory.service, LedgerCategory.package, LedgerCategory.adjustment}.contains(entry.category),
+      LedgerKind.credit =>
+        entry.allocationMode == 'legacy' &&
+            _m.remainingOf(entry) > 0 &&
+            const {LedgerCategory.payment, LedgerCategory.expense, LedgerCategory.adjustment}.contains(entry.category),
+    };
+  }
+
   /// Mirrors invoice_lines_for (0062): positions derive EXCLUSIVELY
   /// from the period's statement + confirmed ledger charges — nothing
   /// is accepted from the caller. #4833 -- from the member's OWN statement
@@ -248,21 +262,7 @@ class DemoInvoiceQueries implements InvoiceQueries {
           amountCents: s.deskSupplementCents,
         ),
       for (final entry in _m.ledger.followedBy(rentals))
-        if (entry.memberId == memberId &&
-            entry.period == period &&
-            !_m.movedCredits.containsKey(entry.id) &&
-            !entry.id.startsWith(DemoCreditMoves.reversalPrefix) &&
-            (entry.kind != LedgerKind.credit || _m.remainingOf(entry) > 0) &&
-            ((entry.kind == LedgerKind.charge &&
-                    (entry.category == LedgerCategory.service ||
-                        entry.category == LedgerCategory.package ||
-                        entry.category == LedgerCategory.adjustment)) ||
-                // a credit a person assigns is no line of a month
-                (entry.kind == LedgerKind.credit &&
-                    entry.allocationMode == 'legacy' &&
-                    (entry.category == LedgerCategory.payment ||
-                        entry.category == LedgerCategory.expense ||
-                        entry.category == LedgerCategory.adjustment))))
+        if (entry.memberId == memberId && entry.period == period && _isLine(entry))
           _ledgerLine(entry, rental: rentals.contains(entry)),
     ];
   }
