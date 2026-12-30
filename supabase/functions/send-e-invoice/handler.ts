@@ -43,7 +43,7 @@ export type { Deps } from "./common.ts";
 export async function handle(req: Request, deps: Deps): Promise<Response> {
   const { store } = deps;
   const fetchImpl = deps.fetchImpl ?? safeFetch();
-  // #1555 — the preflight is answered before anything else.
+  // #1553 — the preflight is answered before anything else.
   if (req.method === "OPTIONS") return preflight();
   if (req.method !== "POST") return json({ error: "method not allowed" }, 405);
   // #1614 — a delegated (MCP) token never transmits an invoice.

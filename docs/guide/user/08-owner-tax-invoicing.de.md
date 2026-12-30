@@ -1182,6 +1182,8 @@ Im gerade beendeten Monat sind noch Kunden abzurechnen, und Sie stellen ihre Rec
 - Fehlt eine Angabe Ihres Betriebs, wird das einmal oben gesagt, mit einem einzigen **Ergänzen**; nichts wird ausgestellt, solange sie fehlt.
 - Was nicht erledigt wurde, bleibt in **Zu tun**, und **Für diese wiederholen** versucht es erneut, ohne etwas doppelt auszustellen.
 - Auch wer gegangen ist, steht in der Liste, mit „War Mitglied bis“ und dem Monat, bis der letzte Monat berechnet ist. Was dafür berechnet wird: [Eine Mitgliedschaft beenden](help:user.members.leaving).
+- **Noch auf keiner Rechnung** erscheint über der Liste nur, solange etwas auf keiner Rechnung steht, das nach der Rechnung angenommen wurde. **Auf die Rechnung für** mit dem Monat erledigt es für einen Eintrag, eine Schaltfläche für alle eindeutigen. Der Tag bleibt, und nichts wird doppelt berechnet.
+- Ein Eintrag **Zu prüfen** steht vielleicht schon auf der Rechnung seines Monats: Sehen Sie zuerst dort nach. Wo ein Tipp nicht reicht, nennt die Zeile den Grund: Für jemanden, der gegangen ist, kommt keine weitere Rechnung, oder die Bücher dieses Tages sind geschlossen.
 - **Proforma ansehen** zeigt die Rechnung eines Kunden, bevor es sie gibt.
 
 **Siehe auch:** [Der Bildschirm Rechnungsstellung](help:user.invoicing.hub) · [Eine Gutschrift auszahlen](help:user.invoicing.refunds)

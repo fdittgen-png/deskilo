@@ -30,6 +30,7 @@ import 'demo_events_domain.dart';
 import 'demo_money.dart';
 import 'demo_workspace_domain.dart';
 import 'event_repository.dart';
+import 'money/demo_charge_bills.dart';
 import 'money/demo_credit_note_refund.dart';
 import 'money/demo_payment_apply.dart' show demoInvoiceBalance, demoStillDue;
 import 'money/demo_waiting_match.dart';
@@ -75,7 +76,7 @@ void wireDecisionEffects(
   };
 
   String ledger(WorkspaceEvent e, LedgerKind kind, LedgerCategory category, int cents, String text,
-      {DateTime? occurredOn}) {
+      {DateTime? occurredOn, String? period}) {
     final at = now();
     final id = 'decided-${e.id}-${next++}';
     money.ledger.add(LedgerEntry(
@@ -85,7 +86,7 @@ void wireDecisionEffects(
       category: category,
       amountCents: cents,
       description: text,
-      period: e.payload['period'] as String? ?? yearMonth(at.year, at.month),
+      period: period ?? e.payload['period'] as String? ?? yearMonth(at.year, at.month),
       createdAt: at,
       occurredOn: occurredOn,
       // #4165 — a declared payment of invoices without a month keeps its mode
@@ -153,7 +154,10 @@ void wireDecisionEffects(
         _grantExtraHalfDays(e, money, now());
       case EventType.serviceCharge:
         final (:cents, :quantity) = _serviceCharge(e);
-        ledger(e, LedgerKind.charge, LedgerCategory.service, cents, '${e.payload['name']} x$quantity');
+        // the bill of its month may have gone out while it waited: the acceptance decides, as on the server
+        final bill = demoAcceptedServiceMonth(money, e);
+        ledger(e, LedgerKind.charge, LedgerCategory.service, cents, '${e.payload['name']} x$quantity',
+            occurredOn: bill.day, period: bill.period);
         // #4904 -- a product consumed leaves the stock, as the server's confirmation takes it (1183)
         if (e.payload['service_id'] case final String item when quantity > 0) {
           final goods = (eventId: e.id, itemId: item, quantity: quantity);

@@ -3381,7 +3381,8 @@ You want to see what the space still owes, and record what was paid.
 **Steps**
 
 1. In **Purchases**, open the **To pay** tab, or open [Cash](https://fdittgen-png.github.io/deskilo/#/money/cash) and tap **To pay**.
-2. Read **Owed to suppliers** for approved bills and **Owed to members** for the reimbursements of approved receipts.
+2. Read **Owed to suppliers** for approved bills and **Owed to members** for the reimbursements of approved receipts. The oldest due date comes first, and the total counts every open one. A purchase paid in part shows what is left beside its whole amount.
+   - **Paid**, below, opens the purchases already paid, the last one first, each with its day of payment.
 3. Tap **Record payment** on a line. Enter the **Amount paid**, the date (**Paid on**), the **Method** and, if you wish, a **Reference (optional)**.
 4. For a member who also owes the space, tap **Offset against an invoice** instead. Choose the **Invoice**: the claim settles that open invoice rather than being paid out.
 5. To apply a supplier credit note, tap **Apply to its bill** on the credit note. To enter one, see [Record a supplier's credit note](#record-a-suppliers-credit-note).
@@ -3389,7 +3390,7 @@ You want to see what the space still owes, and record what was paid.
 **Good to know**
 
 - Record only money that was actually paid. The payment is reported by you; it is not confirmed by the bank.
-- A wrong payment is never deleted. Tap **Reverse** and state the reason. A payment already applied to an invoice cannot be reversed.
+- A wrong payment is never deleted. Open **Paid** and tap the purchase. Tap **Reverse** and state the reason. A payment already applied to an invoice cannot be reversed. It then stands among the open ones again.
 - An offset keeps the invoice's sales and VAT; only its payment is explained.
 - A credit note goes to an approved bill of the same supplier, also one that is on hold or paid, and never takes back more than the bill charged. What goes beyond the open amount, the supplier owes you: see [Where a supplier bill stands](#where-a-supplier-bill-stands). Another person than the one who captured it applies it, and another person than the member it is owed to pays, offsets or reverses a reimbursement, unless nobody else can or the amount is below the one of the setting **One person may approve a bill below**. That amount is in the space's own currency; a reimbursement or a credit note in another currency counts at the exchange rate another person recorded for it.
 - In the workspace settings, **A second person records payments from** means a payment of at least that amount cannot be recorded by the person who approved the bill it pays. An amount in another currency counts at the exchange rate another person recorded for it; otherwise another person records the payment. 0 switches the rule off. If the approver is the only one who can record payments, they record it, and that is kept under **Events**.
@@ -8996,6 +8997,7 @@ You sell something that is not a seat: a locker, printing, coffee. You list it o
 - When somebody else changed the same field of a service while you had it open, nothing is overwritten: the form says under the field what is stored now and what you saw, and you take that value or keep yours.
 - A service that comes from a stock shows how many are left, or **Out of stock**.
 - To record one for a member, use **Add a service** on their page. Choose the service and the quantity; the button names the amount. The month is the current one; **Another month** lets you go back.
+- When the month is billed already, the form says so before you save: “January is billed already. This goes onto the bill for February.” The entry keeps the day it was taken on, and that day stands on the bill.
 - **Show on our public page**: the public page, its card in Discover and the search by service carry the first 12 public services, in the order of the services list (category, then name). The list says how many services are public and marks the ones the page does not show.
 - **Terms for comparison**: once a service is public, say what its price is per, what it offers, for how many, who may take it and the fees on top. Visitors compare its price with another place's only when every one of these is stated, in the same currency; a term left at **Not stated** shows the service on its own, never ranked.
 
@@ -10419,6 +10421,8 @@ The month just ended has customers still to invoice, and you issue them in one g
 - A detail your business is missing is said once, on top, with one **Fix**; nothing is issued until it is complete.
 - What was not done stays in **To do**, and **Retry for these** tries again without issuing anything twice.
 - Somebody who left stands in the list too, with “Was a member until” and the month, until their last month is invoiced. What is invoiced for it: [End a membership](#end-a-membership).
+- **On no bill yet** appears above the list only while something accepted after a bill went out stands on no bill. **Put on the bill for** and the month does it for one entry, and one button does it for all sure ones. The day stays, and nothing is billed twice.
+- An entry **To be checked** may stand on the bill of its month already: look at that bill first. Where nothing can be done with one tap, the line says why: no later bill comes for somebody who left, or the books of that day are closed.
 - **Preview the proforma** shows a customer's invoice before it exists.
 
 **See also:** [The Invoicing screen](#the-invoicing-screen) · [Pay out a credit note](#pay-out-a-credit-note)

@@ -40,9 +40,12 @@ begin
     if tg_op = 'DELETE' then
       raise exception 'a tender is never deleted' using errcode = 'DKL03';
     end if;
-    if old.given_back_at is not null and (new.given_back_at, new.given_back_by_member_id, new.given_back_ref)
-         is distinct from (old.given_back_at, old.given_back_by_member_id, old.given_back_ref) then
-      raise exception 'a card payment given back is recorded once' using errcode = 'DKL03';
+    -- given back once, as a whole (when, by whom, with which reference), and only a card payment that was accepted before
+    if (new.given_back_at, new.given_back_by_member_id, new.given_back_ref)
+         is distinct from (old.given_back_at, old.given_back_by_member_id, old.given_back_ref)
+       and (old.given_back_at is not null or old.kind <> 'card' or old.state <> 'accepted' or new.state <> 'accepted'
+            or num_nulls(new.given_back_at, new.given_back_by_member_id, new.given_back_ref) > 0) then
+      raise exception 'a card payment given back is recorded once, as a whole, after it was accepted' using errcode = 'DKL03';
     end if;
     v_old := to_jsonb(old) - v_sys - array['state', 'provider_ref', 'reconciliation', 'resolved_at', 'resolved_by_member_id', 'authorized_minor', 'given_back_at', 'given_back_by_member_id', 'given_back_ref'];
     v_new := to_jsonb(new) - v_sys - array['state', 'provider_ref', 'reconciliation', 'resolved_at', 'resolved_by_member_id', 'authorized_minor', 'given_back_at', 'given_back_by_member_id', 'given_back_ref'];

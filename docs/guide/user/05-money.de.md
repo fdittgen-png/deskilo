@@ -685,7 +685,8 @@ Sie möchten sehen, was der Raum noch schuldet, und erfassen, was bezahlt wurde.
 **Schritte**
 
 1. Öffnen Sie in **Einkäufe** den Reiter **Zu zahlen**, oder öffnen Sie [Geld](app:/money/cash) und tippen Sie auf **Zu zahlen**.
-2. Lesen Sie **Lieferanten geschuldet** für genehmigte Rechnungen und **Den Mitgliedern geschuldet** für die Erstattungen genehmigter Belege.
+2. Lesen Sie **Lieferanten geschuldet** für genehmigte Rechnungen und **Den Mitgliedern geschuldet** für die Erstattungen genehmigter Belege. Die älteste Fälligkeit steht zuerst, und die Summe zählt alles Offene. Ein teilweise bezahlter Einkauf zeigt den Rest neben dem ganzen Betrag.
+   - **Bezahlt**, darunter, öffnet die schon bezahlten Einkäufe, den zuletzt bezahlten zuerst, jeden mit seinem Zahlungstag.
 3. Tippen Sie in einer Zeile auf **Zahlung erfassen**. Geben Sie den **Gezahlter Betrag**, das Datum (**Bezahlt am**), die **Zahlungsart** und, wenn Sie möchten, eine **Referenz (optional)** ein.
 4. Für ein Mitglied, das dem Raum ebenfalls Geld schuldet, tippen Sie stattdessen auf **Mit einer Rechnung verrechnen**. Wählen Sie die **Rechnung**: Die Forderung begleicht diese offene Rechnung, statt ausgezahlt zu werden.
 5. Um eine Lieferantengutschrift anzuwenden, tippen Sie bei der Gutschrift auf **Auf die Rechnung anwenden**. Wie Sie eine eingeben: siehe [Die Gutschrift eines Lieferanten erfassen](help:user.money.purchases.credit-note).
@@ -693,7 +694,7 @@ Sie möchten sehen, was der Raum noch schuldet, und erfassen, was bezahlt wurde.
 **Gut zu wissen**
 
 - Erfassen Sie nur Geld, das tatsächlich gezahlt wurde. Die Zahlung wird von Ihnen gemeldet; die Bank bestätigt sie nicht.
-- Eine falsche Zahlung wird nie gelöscht. Tippen Sie auf **Stornieren** und nennen Sie den Grund. Eine Zahlung, die schon einer Rechnung zugeordnet ist, kann nicht storniert werden.
+- Eine falsche Zahlung wird nie gelöscht. Öffnen Sie **Bezahlt** und tippen Sie auf den Einkauf. Tippen Sie auf **Stornieren** und nennen Sie den Grund. Eine Zahlung, die schon einer Rechnung zugeordnet ist, kann nicht storniert werden. Er steht dann wieder unter den offenen.
 - Eine Verrechnung lässt Umsatz und Umsatzsteuer der Rechnung unverändert; nur ihre Zahlung wird erklärt.
 - Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten, auch für eine gesperrte oder bezahlte, und nimmt nie mehr zurück, als die Rechnung berechnet hat. Was über den offenen Betrag hinausgeht, schuldet der Lieferant Ihnen: siehe [Wo eine Lieferantenrechnung steht](help:user.money.purchases.bill-state). Eine andere Person als die, die sie erfasst hat, wendet sie an, und eine andere Person als das Mitglied, dem sie zusteht, bezahlt, verrechnet oder storniert eine Erstattung, außer es kann sonst niemand oder der Betrag liegt unter dem der Einstellung **Eine Person darf Rechnungen allein genehmigen unter**. Dieser Betrag gilt in der Währung des Raums; eine Erstattung oder Gutschrift in einer anderen Währung zählt mit dem Wechselkurs, den eine andere Person dafür erfasst hat.
 - In den Einstellungen des Raums bedeutet **Eine zweite Person erfasst Zahlungen ab**: Eine Zahlung ab diesem Betrag kann nicht von der Person erfasst werden, die die bezahlte Rechnung genehmigt hat. Ein Betrag in einer anderen Währung zählt mit dem Wechselkurs, den eine andere Person dafür erfasst hat; sonst erfasst eine andere Person die Zahlung. 0 schaltet die Regel aus. Kann nur die genehmigende Person Zahlungen erfassen, erfasst sie sie selbst, und das bleibt in den Ereignissen.

@@ -58,5 +58,14 @@
   "purchasesClaimsTitle": "Erstattung",
   "@purchasesClaimsTitle": {
     "description": "#2574 purchase payables"
-  }
+  },
+  "toPayTotal": "Noch zu zahlen: {amount}",
+  "toPayTotalHeld": "Noch zu zahlen: {amount}, davon {held} gesperrt",
+  "toPayTotalUnknown": "Summe in {currency} unbekannt: Ein Betrag war nicht lesbar",
+  "toPayOfWhole": "von {amount}",
+  "toPayPaidHeading": "Bezahlt",
+  "toPayPaidEmpty": "Es wurde noch nichts bezahlt.",
+  "toPayPaidTo": "Bezahlt an {name}",
+  "toPayShown": "{shown} von {total} angezeigt",
+  "toPayNotRead": "Nicht gelesen"
 }

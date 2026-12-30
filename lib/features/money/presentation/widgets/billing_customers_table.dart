@@ -164,7 +164,7 @@ class BillingCustomersTable extends StatelessWidget {
       label: l10n.suppliersFieldName,
       flex: 4,
       hideable: false,
-      sortKey: (p) => p.displayName.toLowerCase(),
+      sortKey: (p) => p.displayName,
       cell: (context, p) => Row(
         children: [
           Flexible(
@@ -185,7 +185,7 @@ class BillingCustomersTable extends StatelessWidget {
       label: l10n.billingCustomerCity,
       flex: 3,
       staysBeside: false,
-      sortKey: (p) => p.draft.city.toLowerCase(),
+      sortKey: (p) => p.draft.city,
       cell: (_, p) => Text(p.draft.city, overflow: TextOverflow.ellipsis),
     ),
     RecordColumn(

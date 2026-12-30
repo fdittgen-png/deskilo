@@ -78,7 +78,7 @@ class MyCreditsTable extends ConsumerWidget {
           id: 'what',
           label: l.statementDeskColLine,
           flex: 4,
-          sortKey: (e) => _creditLabel(l, e).toLowerCase(),
+          sortKey: (e) => _creditLabel(l, e),
           cell: (_, e) =>
               Text(_creditLabel(l, e), overflow: TextOverflow.ellipsis),
         ),

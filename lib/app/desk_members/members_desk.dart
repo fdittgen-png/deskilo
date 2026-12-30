@@ -314,7 +314,7 @@ class _MembersView {
       // the person and their state, the status column's room with it
       flex: 5,
       hideable: false,
-      sortKey: (m) => (names[m.id] ?? '').toLowerCase(),
+      sortKey: (m) => names[m.id] ?? '',
       // #4795 -- the person: the account's avatar, the name and the state as a word, in one cell
       cell: (_, m) => MemberIdentityRow(member: m, name: names[m.id] ?? '', l10n: _l),
     ),

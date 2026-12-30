@@ -39,13 +39,14 @@ class TillBoardsTable extends StatelessWidget {
           flex: 3,
           hideable: false,
           sortKey: (b) => b.shortId,
+          sortsAsWritten: true,
           cell: (_, b) => Text(_board(l10n, b), key: ValueKey('device-board-row-${b.shortId}'), overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(
           id: 'till',
           label: l10n.devicePairingTillPick,
           flex: 2,
-          sortKey: (b) => b.tillName.toLowerCase(),
+          sortKey: (b) => b.tillName,
           cell: (_, b) => Text(b.tillName, overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(

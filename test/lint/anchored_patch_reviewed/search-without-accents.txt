@@ -1,0 +1,7 @@
+# Restates session_clients_core and my_personal_message_directory_v1 from their snapshots (supabase/schema/functions,
+# pg_get_functiondef of the schema replayed up to 1550), which carry the patches of 1331 and 1406 and of 0878 and 1332. Compared
+# line by line: session_clients_core differs in the words it compares and in its two orders; the directory in its four
+# comparisons, in what the longest search is measured on and in the codes of its six refusals. pgTAP search_without_accents, 274,
+# 279 and 801 run both.
+session_clients_core@1554
+my_personal_message_directory_v1@1554

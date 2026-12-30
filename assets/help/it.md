@@ -3235,7 +3235,8 @@ Vuole vedere ciò che lo spazio deve ancora e registrare ciò che è stato pagat
 **Passaggi**
 
 1. In **Acquisti**, apra la scheda **Da pagare**, oppure apra [Cassa](app:/money/cash) e tocchi **Da pagare**.
-2. Legga **Dovuto ai fornitori** per le fatture approvate e **Dovuto ai soci** per i rimborsi delle ricevute approvate.
+2. Legga **Dovuto ai fornitori** per le fatture approvate e **Dovuto ai soci** per i rimborsi delle ricevute approvate. La scadenza più vecchia viene per prima, e il totale conta tutto ciò che è aperto. Un acquisto pagato in parte mostra quanto resta accanto all'importo intero.
+   - **Pagato**, più sotto, apre gli acquisti già pagati, l'ultimo per primo, ognuno con il suo giorno di pagamento.
 3. Tocchi **Registra pagamento** su una riga. Inserisca l'**Importo pagato**, la data (**Pagato il**), il **Metodo** e, se vuole, un **Riferimento (facoltativo)**.
 4. Per un socio che deve anche denaro allo spazio, tocchi invece **Compensa con una fattura**. Scelga la **Fattura**: il credito salda quella fattura aperta invece di essere pagato.
 5. Per applicare una nota di credito del fornitore, tocchi **Applica alla sua fattura** sulla nota di credito. Per inserirne una, veda [Registrare la nota di credito di un fornitore](help:user.money.purchases.credit-note).
@@ -3243,7 +3244,7 @@ Vuole vedere ciò che lo spazio deve ancora e registrare ciò che è stato pagat
 **Da sapere**
 
 - Registri solo il denaro effettivamente pagato. Il pagamento è dichiarato da Lei; la banca non lo conferma.
-- Un pagamento errato non viene mai cancellato. Tocchi **Storna** e indichi il motivo. Un pagamento già applicato a una fattura non può essere stornato.
+- Un pagamento errato non viene mai cancellato. Apra **Pagato** e tocchi l'acquisto. Tocchi **Storna** e indichi il motivo. Un pagamento già applicato a una fattura non può essere stornato. L'acquisto torna allora tra quelli aperti.
 - Una compensazione mantiene le vendite e l'IVA della fattura; ne spiega solo il pagamento.
 - Una nota di credito si applica a una fattura approvata dello stesso fornitore, anche in sospeso o pagata, e non storna mai più di quanto la fattura ha addebitato. Ciò che supera l'importo aperto glielo deve il fornitore: veda [A che punto è una fattura fornitore](help:user.money.purchases.bill-state). La applica una persona diversa da chi l'ha registrata, e una persona diversa dal membro a cui è dovuto paga, compensa o storna un rimborso, salvo che nessun altro possa o che l'importo sia sotto quello dell'impostazione **Una sola persona può approvare una fattura sotto**. Questo importo è nella valuta dello spazio; un rimborso o una nota di credito in un'altra valuta conta al cambio che un'altra persona ha registrato per esso.
 - Nelle impostazioni dello spazio, **Una seconda persona registra i pagamenti a partire da** significa che un pagamento di almeno quell'importo non può essere registrato dalla persona che ha approvato la fattura che paga. Un importo in un'altra valuta conta al cambio che un'altra persona ha registrato per esso; altrimenti un'altra persona registra il pagamento. 0 disattiva la regola. Se chi ha approvato è l'unica persona che può registrare pagamenti, lo registra, e ciò resta negli eventi.
@@ -8593,6 +8594,7 @@ Vende qualcosa che non è un posto: un armadietto, la stampa, il caffè. Lo elen
 - Se qualcun altro ha modificato lo stesso campo di un servizio mentre Lei lo aveva aperto, nulla viene sovrascritto: il modulo indica sotto il campo che cosa è salvato ora e che cosa Lei ha visto, e Lei prende quel valore o tiene il Suo.
 - Un servizio che proviene da una scorta mostra quanti ne restano, oppure **Esaurito**.
 - Per registrarne uno per un membro, usi **Aggiungi un servizio** sulla sua pagina. Scelga il servizio e la quantità; il pulsante indica l'importo. Il mese è quello in corso; **Un altro mese** permette di tornare indietro.
+- Quando il mese è già fatturato, il modulo lo dice prima di salvare: «Già fatturato: gennaio. Questo andrà sulla fattura di febbraio.» La voce conserva il giorno in cui il servizio è stato preso, e quel giorno compare sulla fattura.
 - **Mostra sulla nostra pagina pubblica**: la pagina pubblica, la sua scheda in Scopri e la ricerca per servizio riportano i primi 12 servizi pubblici, nell'ordine dell'elenco dei servizi (categoria, poi nome). L'elenco indica quanti servizi sono pubblici e segnala quelli che la pagina non mostra.
 - **Condizioni di confronto**: una volta pubblico un servizio, indichi per cosa si intende il prezzo, cosa offre, per quante persone, chi può usufruirne e i costi aggiuntivi. I visitatori confrontano il suo prezzo con quello di un altro luogo solo se ognuna di queste condizioni è indicata, nella stessa valuta; una condizione lasciata su **Non indicato** mostra il servizio a sé, mai in classifica.
 
@@ -9933,6 +9935,8 @@ Il mese appena concluso ha clienti ancora da fatturare, e lei li fattura in una 
 - Un dato che manca alla sua attività è detto una sola volta, in alto, con un solo **Completa**; non si emette niente finché manca.
 - Ciò che non è stato fatto resta in **Da fare**, e **Riprova per queste** riprova senza emettere niente due volte.
 - Anche chi se n'è andato compare nell'elenco, con «Era membro fino a» e il mese, finché il suo ultimo mese non è fatturato. Che cosa si fattura per quel mese: [Terminare un'iscrizione](help:user.members.leaving).
+- **Ancora su nessuna fattura** compare sopra l’elenco solo finché qualcosa di accettato dopo l’invio di una fattura non è su nessuna. **Metti sulla fattura di** con il mese lo fa per una voce, e un pulsante per tutte quelle sicure. Il giorno resta, e niente viene fatturato due volte.
+- Una voce **Da controllare** è forse già sulla fattura del suo mese: guardi prima quella fattura. Quando un tocco non basta, la riga dice perché: per chi se n’è andato non arriveranno altre fatture, oppure la contabilità di quel giorno è chiusa.
 - **Vedi la proforma** mostra la fattura di un cliente prima che esista.
 
 **Vedi anche:** [La schermata Fatturazione](help:user.invoicing.hub) · [Pagare una nota di credito](help:user.invoicing.refunds)

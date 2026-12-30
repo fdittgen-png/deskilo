@@ -131,7 +131,7 @@ class PeriodReservationsScreen extends ConsumerWidget {
           id: 'place',
           label: l10n.calendarDeskColumnPlace,
           flex: 2,
-          sortKey: (r) => place(r).toLowerCase(),
+          sortKey: place,
           cell: (context, r) => Text(place(r), key: ValueKey('period-reservation-${r.booking.id}')),
         ),
         RecordColumn(
@@ -145,7 +145,7 @@ class PeriodReservationsScreen extends ConsumerWidget {
           id: 'member',
           label: l10n.calendarDeskColumnMember,
           flex: 2,
-          sortKey: (r) => r.member.toLowerCase(),
+          sortKey: (r) => r.member,
           cell: (context, r) => Text(r.member),
         ),
       ],

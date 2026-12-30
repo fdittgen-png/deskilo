@@ -152,6 +152,7 @@ class _OrdersTable extends StatelessWidget {
           flex: 4,
           hideable: false,
           sortKey: (o) => o.reference,
+          sortsAsWritten: true,
           cell: (context, o) => Text(
             purchaseOrderHeading(l, format, o),
             maxLines: 2,
@@ -163,7 +164,7 @@ class _OrdersTable extends StatelessWidget {
           id: 'supplier',
           label: l.purchaseOrderSupplier,
           flex: 4,
-          sortKey: (o) => o.supplierName.toLowerCase(),
+          sortKey: (o) => o.supplierName,
           cell: (_, o) => Text(o.supplierName, overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(

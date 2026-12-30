@@ -13732,6 +13732,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String consumptionBilledAlready(String month, String next) {
+    return 'Déjà facturé : $month. Ceci ira sur la facture de $next.';
+  }
+
+  @override
   String get consumptionChooseService => 'Choisissez un service';
 
   @override
@@ -13743,6 +13748,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get consumptionRecorded =>
       'Consommation enregistrée — en attente de confirmation.';
+
+  @override
+  String consumptionRecordedLaterBill(String month, String next) {
+    return 'Enregistré, en attente de confirmation. Déjà facturé : $month. Ceci ira sur la facture de $next.';
+  }
 
   @override
   String get consumptionRefusedInactive =>
@@ -21351,6 +21361,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String eventServiceChargeTitle(String name, int quantity, String amount) {
     return '$name ×$quantity — $amount';
+  }
+
+  @override
+  String eventServiceLaterBill(String day, String month) {
+    return 'pris le $day, sur la facture de $month';
   }
 
   @override
@@ -37584,6 +37599,70 @@ class AppLocalizationsFr extends AppLocalizations {
   String localSlotWhoTreats(String names) {
     return 'Qui assure les rendez-vous : $names';
   }
+
+  @override
+  String get looseChargeCheck =>
+      'À vérifier : regardez d’abord la facture de ce mois.';
+
+  @override
+  String get looseChargeClosed =>
+      'Les comptes de ce jour sont clos. Rouvrez-les pour mettre ceci sur la prochaine facture.';
+
+  @override
+  String get looseChargeLeft =>
+      'Aucune autre facture ne viendra pour cette personne. Corrigez la dernière facture pour l’ajouter.';
+
+  @override
+  String looseChargeLine(
+    String member,
+    String what,
+    String day,
+    String amount,
+  ) {
+    return '$member: $what, $day, $amount';
+  }
+
+  @override
+  String looseChargeMove(String month) {
+    return 'Mettre sur la facture de $month';
+  }
+
+  @override
+  String get looseChargesIntro =>
+      'Ces montants sont acceptés, mais la facture de leur mois ne les contient pas. Rien ne change tant que vous ne les mettez pas sur la prochaine facture.';
+
+  @override
+  String looseChargesMoveAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mettre les $count sur la prochaine facture',
+      one: 'Mettre $count sur la prochaine facture',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String looseChargesMoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count iront sur la prochaine facture.',
+      one: '$count ira sur la prochaine facture.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get looseChargesNoneMoved =>
+      'Rien n’a été déplacé : la liste a changé.';
+
+  @override
+  String get looseChargesNotMoved =>
+      'Impossible de le mettre sur la prochaine facture. Veuillez réessayer.';
+
+  @override
+  String get looseChargesTitle => 'Sur aucune facture';
 
   @override
   String get mailAddressEnterAction => 'Saisir l\'adresse e-mail';
@@ -83185,6 +83264,45 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String titleDashDetail(String first, String second) {
     return '$first — $second';
+  }
+
+  @override
+  String get toPayNotRead => 'Non lu';
+
+  @override
+  String toPayOfWhole(String amount) {
+    return 'sur $amount';
+  }
+
+  @override
+  String get toPayPaidEmpty => 'Rien n’a encore été payé.';
+
+  @override
+  String get toPayPaidHeading => 'Payé';
+
+  @override
+  String toPayPaidTo(String name) {
+    return 'Payé à $name';
+  }
+
+  @override
+  String toPayShown(int shown, int total) {
+    return '$shown sur $total affichés';
+  }
+
+  @override
+  String toPayTotal(String amount) {
+    return 'Reste à payer : $amount';
+  }
+
+  @override
+  String toPayTotalHeld(String amount, String held) {
+    return 'Reste à payer : $amount, dont $held en attente';
+  }
+
+  @override
+  String toPayTotalUnknown(String currency) {
+    return 'Total en $currency inconnu : un montant n’a pas pu être lu';
   }
 
   @override

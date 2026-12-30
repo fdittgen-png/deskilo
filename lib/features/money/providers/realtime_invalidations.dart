@@ -7,6 +7,7 @@ import '../../../core/realtime/invalidation_registry.dart';
 import 'bank_statement_providers.dart';
 import 'billing_customer_providers.dart';
 import 'book_profile_providers.dart' show bookChartProvider;
+import 'charge_bill_providers.dart';
 import 'counter_book_providers.dart' show counterBookProvider;
 import 'counter_hanging_providers.dart' show counterHangingProvider;
 import 'counterpart_providers.dart';
@@ -109,6 +110,8 @@ final moneyInvalidations = [
   // A member's bill for the month is asked again when it is no longer what is left to invoice (the overview compares),
   // not at each change of an invoice; after changes that may have been missed, always.
   InvalidationContribution(const [kResyncSignal], [monthBillsProvider]),
+  // A bill that goes out, is cancelled or is corrected, and a charge that is booked or moved, change what stands on no bill.
+  InvalidationContribution(const ['ledger_entries', 'invoices'], [chargesWithoutBillProvider, chargeMonthProvider]),
   // What a bill is made of: only the sign is renewed, and the open invoicing page asks for the month again.
   InvalidationContribution(const ['ledger_entries', 'reservations'], [billedChangeProvider]),
   InvalidationContribution(
@@ -158,7 +161,7 @@ final moneyInvalidations = [
       purchaseApprovalDetailProvider,
       purchaseDecisionProvider,
       supplierBalancesProvider,
-      supplierPayablesPageProvider,
+      toPayProvider,
       purchaseExchangeRateProvider,
       supplierCreditsProvider,
     ],
@@ -171,7 +174,7 @@ final moneyInvalidations = [
   // Money a supplier paid back changes what the credit note still has.
   InvalidationContribution(
     const ['purchase_supplier_refunds'],
-    [bankWorkListProvider, purchasesProvider, purchaseDetailProvider, supplierBalancesProvider, supplierCreditsProvider],
+    [bankWorkListProvider, purchasesProvider, purchaseDetailProvider, supplierBalancesProvider, supplierCreditsProvider, toPayProvider],
   ),
   // An open answer of the month's check names takings the bank has not paid: it is asked for again.
   InvalidationContribution(const ['bank_statement_lines', 'till_card_matches'], [periodCheckChangeProvider]),
@@ -187,7 +190,7 @@ final moneyInvalidations = [
       purchaseDetailProvider,
       payablesProvider,
       supplierBalancesProvider,
-      supplierPayablesPageProvider,
+      toPayProvider,
     ],
   ),
   InvalidationContribution(

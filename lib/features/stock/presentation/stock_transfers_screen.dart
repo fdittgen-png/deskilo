@@ -136,6 +136,7 @@ class _OnTheWay extends ConsumerWidget {
             flex: 2,
             cell: (context, t) => Text(route(t), key: ValueKey('stock-transfer-${t.id}')),
             sortKey: route,
+            sortsAsWritten: true,
           ),
           RecordColumn(
             id: 'loaded',

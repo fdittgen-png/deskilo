@@ -74,7 +74,7 @@ export async function handleWith(
   // deno-lint-ignore no-explicit-any
   callerOf: (token: string) => any = asCaller,
 ): Promise<Response> {
-  // #1555 — the preflight is answered before anything else: it
+  // #1553 — the preflight is answered before anything else: it
   // carries no JWT, so any auth or body work would refuse the
   // browser's question instead of answering it.
   if (req.method === "OPTIONS") return preflight();

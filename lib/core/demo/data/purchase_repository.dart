@@ -20,6 +20,7 @@ import 'purchases/demo_purchase_settlements.dart';
 import 'purchases/demo_purchase_variance.dart';
 import 'purchases/demo_purchases_domain.dart';
 import 'purchases/demo_supplier_credits.dart';
+import 'purchases/demo_to_pay.dart';
 
 export 'purchases/demo_own_decisions.dart' show DemoDecider, DemoDecisionFacts, DemoSoleRecord;
 export 'purchases/demo_purchase_variance.dart' show DemoBillOrder;
@@ -38,7 +39,8 @@ class FakePurchaseRepository extends DemoPurchaseBook
         DemoPurchaseMakerTracking,
         DemoOwnDecisions,
         DemoBillWithdrawals,
-        DemoPurchaseVariance
+        DemoPurchaseVariance,
+        DemoToPay
     implements PurchaseRepository {
   FakePurchaseRepository({
     super.actor,
