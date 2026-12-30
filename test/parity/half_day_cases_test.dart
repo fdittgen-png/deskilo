@@ -2,7 +2,7 @@
 //
 // ONE table of what bookings use in half-days (test/fixtures/half_day_cases.json): the app and the Demo answer every
 // case here, the server answers the same cases in the pgTAP file written from the table
-// (supabase/tests/database/1549_half_day_cases.sql, compared below).
+// (supabase/tests/database/1551_half_day_cases.sql, compared below).
 import 'dart:convert';
 import 'dart:io';
 

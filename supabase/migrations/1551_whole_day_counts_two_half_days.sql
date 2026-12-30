@@ -14,7 +14,7 @@
 alter table public.workspaces add column whole_day_counts_two_from date not null default date '2000-01-01';
 comment on column public.workspaces.whole_day_counts_two_from is
   'The first day that is counted by the time booked on it, so that a whole day uses two half-days; always the first of a month, so a month has one rule. Kept by a trigger: nobody changes it.';
--- BEGIN UPGRADE 1549_whole_day_counts_two_half_days.sql
+-- BEGIN UPGRADE 1551_whole_day_counts_two_half_days.sql
 -- a month has one rule: the one that runs keeps the old, the next one begins with the new
 update public.workspaces w
    set whole_day_counts_two_from =
@@ -701,4 +701,4 @@ $a$);
 end
 $patch$;
 
-select public.set_deskilo_schema_version(1549);
+select public.set_deskilo_schema_version(1551);

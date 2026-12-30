@@ -182,7 +182,7 @@ begin
     || pg_temp.u(112) || '=' || extract(epoch from timestamptz '2031-12-15 12:00+00')::text || '|', true);
 end $$;
 alter table public.workspaces disable trigger workspaces_keep_whole_day_rule;
--- BEGIN UPGRADE 1549_whole_day_counts_two_half_days.sql
+-- BEGIN UPGRADE 1551_whole_day_counts_two_half_days.sql
 -- a month has one rule: the one that runs keeps the old, the next one begins with the new
 update public.workspaces w
    set whole_day_counts_two_from =

@@ -96,8 +96,8 @@ final class _Owed extends _Proof {
 /// Every migration from [_floor] on that changes a master's shape and writes its rows, and what proves it.
 const Map<String, _Proof> _shapeChanges = {
   // a business that exists gets the first day of its next month as the first one counted by the time booked on it
-  '1549_whole_day_counts_two_half_days.sql': _Fixture(
-    'supabase/tests/database/1549_whole_day_money.sql',
+  '1551_whole_day_counts_two_half_days.sql': _Fixture(
+    'supabase/tests/database/1551_whole_day_money.sql',
   ),
   '1545_the_join_decision_lets_in.sql': _NoOwnerRows(
     'a check of the members table lets one state more keep its customer group, so every row that exists passes it; no row is '

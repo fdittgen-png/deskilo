@@ -12,7 +12,7 @@ import 'dart:io';
 const halfDayFixturePath = 'test/fixtures/half_day_cases.json';
 
 /// The pgTAP file written from it.
-const halfDayPgtapPath = 'supabase/tests/database/1549_half_day_cases.sql';
+const halfDayPgtapPath = 'supabase/tests/database/1551_half_day_cases.sql';
 
 /// [s] as a text of SQL.
 String _q(Object s) => "'${'$s'.replaceAll("'", "''")}'";
