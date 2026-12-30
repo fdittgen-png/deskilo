@@ -8543,7 +8543,7 @@ routine public.reverse_bank_line_bill_payment_v1(p_line_id uuid, p_reason text, 
 routine public.reverse_commitment_match_v1(p_workspace_id uuid, p_match_id uuid, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:97d633ba12e0
 routine public.reverse_purchase_allocation_v1(p_workspace_id uuid, p_allocation_id uuid, p_revision integer, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ece8394fec55
 routine public.review_bank_line_v1(p_line_id uuid, p_duplicate boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6386a82bf7d4
-routine public.review_payment_reversal_v1(p_intent_id uuid) -> timestamp with time zone | function | definer | volatile | exec:authenticated,service_role | body:8343bb91cf6d
+routine public.review_payment_reversal_v1(p_intent_id uuid) -> timestamp with time zone | function | definer | volatile | exec:authenticated,service_role | body:23412221d2e0
 routine public.revoke_accounting_connection_v1(p_connection_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ad7fded4fe08
 routine public.revoke_billing_party_link_code_v1(p_code_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2c4a54225d3b
 routine public.revoke_billing_party_link_v1(p_link_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ad77b6b8cc20

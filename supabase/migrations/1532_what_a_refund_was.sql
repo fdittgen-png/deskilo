@@ -13,6 +13,7 @@
 --   * Whether the customer owes the money again is asked and kept. Nothing is booked by it.
 
 -- ── 1. how often a record changed between holding money and holding none ──
+-- audience: all row readers
 alter table public.payment_adjustments add column turns integer not null default 0 check (turns >= 0);
 comment on column public.payment_adjustments.turns is
   'How often the provider changed the record between holding money and holding none. An answer belongs to the turn it was given in.';
@@ -319,41 +320,25 @@ grant execute on function public.payment_adjustment_say_v1(uuid, text, text, uui
 comment on function public.payment_adjustment_say_v1(uuid, text, text, uuid, uuid, text, text) is
   'Says what a refund, a dispute or a fee of a payment provider was, and whether the customer owes the money again. Books nothing.';
 
--- restates 0763
--- The mark of an earlier app: the payment was looked at. It also says so of each of its records that waits; what the record was is not said.
-create or replace function public.review_payment_reversal_v1(p_intent_id uuid)
-returns timestamptz
-language plpgsql
-security definer
-set search_path to 'public'
-as $fn$
+-- The mark of an earlier app: the payment was looked at. It now also says so of each of its records that waits; what the record was is not said.
+do $patch$
 declare
-  v_intent public.payment_intents;
+  v text := pg_get_functiondef('public.review_payment_reversal_v1(uuid)'::regprocedure);
+  v_was text := E'  update public.payment_intents\n     set reversal_reviewed_at = coalesce(reversal_reviewed_at, now())';
 begin
-  select * into v_intent from public.payment_intents where id = p_intent_id for update;
-  if v_intent.id is null then
-    raise exception 'unknown payment' using errcode = '22023';
+  if (length(v) - length(replace(v, v_was, ''))) <> length(v_was) then
+    raise exception 'review_payment_reversal_v1: its mark is not there exactly once' using errcode = 'DK409';
   end if;
-  if not (v_intent.workspace_id in
-          (select public.workspaces_permitting(array['viewFinances', 'issueInvoices']))) then
-    raise exception 'not allowed to review the payments of this workspace' using errcode = '42501';
-  end if;
-  if v_intent.status <> 'reversed' then
-    raise exception 'only a reversed payment is reviewed' using errcode = '22023';
-  end if;
+  execute replace(v, v_was, $a$  -- the provider's reports take the same lock
+  perform 1 from public.payment_intents where id = p_intent_id for update;
   insert into public.payment_adjustment_answers (workspace_id, adjustment_id, position, what, turns, said_by_member_id)
   select a.workspace_id, a.id, greatest(coalesce((select max(n.position) from public.payment_adjustment_answers n where n.adjustment_id = a.id), 0), 0) + 1,
          'earlier_app', a.turns, (select m.id from public.members m where m.workspace_id = a.workspace_id and m.user_id = auth.uid() and m.status = 'active')
     from public.payment_adjustments a
-   where a.intent_id = v_intent.id and public.payment_adjustment_waits(a);
-  update public.payment_intents
-     set reversal_reviewed_at = coalesce(reversal_reviewed_at, now()) -- real time: when a person pressed the button
-   where id = p_intent_id
-  returning reversal_reviewed_at into v_intent.reversal_reviewed_at;
-  return v_intent.reversal_reviewed_at;
-end;
-$fn$;
-revoke execute on function public.review_payment_reversal_v1(uuid) from public, anon;
+   where a.intent_id = p_intent_id and public.payment_adjustment_waits(a);
+$a$ || v_was);
+end
+$patch$;
 
 -- ── 6. What needs you ────────────────────────────────────────────────────
 -- Under the same name as before, now each record that waits, once, and the oldest day of them.

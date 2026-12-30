@@ -29,6 +29,7 @@ import { toMajor } from "../_shared/money.ts";
 import { allowsTestPayments } from "../_shared/test_payments.ts";
 import { tookLate } from "../_shared/late_payment.ts";
 import { INTENT_KEY, intentIdOf, provisionalIntent } from "../_shared/provisional_intent.ts";
+import { PROVIDER_CALL_TIMEOUT_MS } from "../_shared/limits.ts";
 import { type Adjustment, keepReport, type KeptPayment, pageOf, readOver } from "../_shared/payment_adjustments.ts";
 import { readStripeAdjustments, stripeApi, stripeDispute, stripeRefund } from "../_shared/stripe_adjustments.ts";
 import { describeError, logLine } from "../_shared/log.ts";
@@ -98,7 +99,7 @@ class KeyRefused extends Error {}
 async function sessionOf(deps: ReversalDeps, key: string, paymentIntent: string): Promise<Session | null> {
   const res = await deps.fetch(
     `${stripeApi(deps.env)}/v1/checkout/sessions?payment_intent=${encodeURIComponent(paymentIntent)}&limit=1`,
-    { headers: { Authorization: `Bearer ${key}` } },
+    { headers: { Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(PROVIDER_CALL_TIMEOUT_MS) },
   );
   if (res.status === 404) return null;
   if (res.status === 401 || res.status === 403) throw new KeyRefused(`stripe session read ${res.status}`);
