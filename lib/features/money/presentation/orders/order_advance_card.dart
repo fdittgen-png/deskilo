@@ -66,6 +66,7 @@ class OrderAdvanceCard extends ConsumerWidget {
 
   /// Records the payment on the deposit invoice that waits for its money: a second document for it never comes about.
   Future<void> _recordOnDeposit(BuildContext context, WidgetRef ref, OrderDeposit deposit) async {
+    if (deposit.collective?.invoiceId case final id?) return context.go(Routes.invoice(id));
     final invoice = ref.read(shownInvoicesProvider).settled?.where((i) => i.id == deposit.invoiceId).firstOrNull;
     // not read whether a payment waits already: the invoice's own page says so, and records the payment as well
     if (invoice == null || ref.read(invoicingReceivablesProvider) == null) return context.go(Routes.invoice(deposit.invoiceId));
@@ -201,7 +202,9 @@ class OrderAdvanceCard extends ConsumerWidget {
     final inOurCurrency = (order.shown?.currency ?? format.currencyCode) == format.currencyCode;
     final records =
         canIssue && inOurCurrency && order.status == OrderStatus.confirmed && order.invoice == null && order.movesGoods;
-    final proposed = canIssue && order.invoice != null && payment.openMinor > 0 ? payment.advances : const <OrderAdvance>[];
+    // an invoice in a collective one takes no payment of its own
+    final assigns = canIssue && order.invoice != null && payment.collective == null && payment.openMinor > 0;
+    final proposed = assigns ? payment.advances : const <OrderAdvance>[];
     final mayAsk = records && orderOffersDeposit(ref, order);
     final unpaid = records ? payment.deposits?.unpaid : null;
     final waits = unpaid != null && depositPaymentWaits(ref, unpaid);

@@ -152,10 +152,16 @@ String? meCalendarSiteTimeText(AppLocalizations l10n, AppFormat format, MeCalend
   return siteTimeText(l10n, format, item.at, item.until, zones[item.businessId]);
 }
 
-/// The number and the amount of a document the person received; null for any other date.
-String? meCalendarDocumentText(AppLocalizations l10n, AppFormat format, MeCalendarItem item) =>
-    switch ((item.number, item.amountMinor)) {
-      (final number?, final amount?) =>
-        l10n.meCalendarInvoiceLine(number, format.moneyNamed(item.currency ?? '').formatMinor(amount)),
-      _ => null,
-    };
+/// The number and the amount of a document the person received; on a due day what is still to pay, or that nothing is. Null
+/// for any other date.
+String? meCalendarDocumentText(AppLocalizations l10n, AppFormat format, MeCalendarItem item) {
+  final number = item.number, amount = item.amountMinor;
+  if (number == null) return null;
+  final money = amount == null ? null : format.moneyNamed(item.currency ?? '').formatMinor(amount);
+  return switch (item.dueStands) {
+    MeInvoiceDue.waiting => l10n.meCalendarDueWaits(number),
+    MeInvoiceDue.settled => l10n.meCalendarDueSettled(number),
+    MeInvoiceDue.toPay when money != null => l10n.meCalendarDueToPay(number, money),
+    _ => money == null ? null : l10n.meCalendarInvoiceLine(number, money),
+  };
+}

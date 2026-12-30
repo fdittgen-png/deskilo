@@ -11,13 +11,15 @@ declare
   key_id uuid := (data->>'id')::uuid;
   asked uuid := md5('add:'||key_id)::uuid; -- the request an issuer's add would be
   booked jsonb;
+  closed text;
   zone_name text := (select coalesce(nullif(timezone,''),'UTC') from public.workspaces where id=w);
 begin
   select * into me from public.members m where m.workspace_id=w and m.user_id=auth.uid() and m.status='active';
-  if me.id is null or me.is_kiosk or not public.has_permission(w,'recordProjectTime') or (op<>'mine' and public.mcp_is_delegated()) then
+  closed:=public.project_own_work_closed(me.id);
+  if closed='right' or (op<>'mine' and public.mcp_is_delegated()) then
     perform public.refuse('DKN01', '{"reason": "right"}'::jsonb, 'not allowed to record time');
   end if;
-  if not public.feature_effective(w,'standaloneInvoicing') or not public.feature_effective(w,'projectTime') then
+  if closed is not null then
     perform public.refuse('DKN01', '{"reason": "feature"}'::jsonb, 'members'' time is off');
   end if;
   if op='mine' then
@@ -31,10 +33,10 @@ begin
             'label',x.label,'state',coalesce(x.review,'posted'),
             'reason',case when x.review='returned' then (select d.reason from public.event_decisions d where d.event_id=x.event and d.reason is not null limit 1) end)
           order by x.day desc,x.at_time,x.id),'[]')
-          from public.project_entries x where x.workspace_id=w and x.kind='Time' and x.worker=me.id),
+          from public.project_own_work(me.id) x where x.kind='Time'),
         'events',(select coalesce(jsonb_agg(jsonb_build_object('id',x.id,'project',x.project,'day',x.day,'at_time',x.at_time,'minutes',x.minutes,
             'label',x.label,'place',x.place,'done_on',x.done_on)||case when x.reservation is null then '{}' else jsonb_build_object('removable',x.created_by_user=me.user_id)||public.project_entry_booking(w,x.reservation,x.at_time,x.minutes) end order by x.day,x.at_time nulls first,x.id),'[]')
-          from public.project_entries x where x.workspace_id=w and x.kind='Event' and x.worker=me.id and x.project in (select t.id from team t))));
+          from public.project_own_work(me.id) x where x.kind='Event')));
   end if;
   if key_id is null then perform public.refuse('DKG11', '{"field": "id", "reason": "missing"}'::jsonb, 'an id is required'); end if;
   select * into was from public.project_entries x

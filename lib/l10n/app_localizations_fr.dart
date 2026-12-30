@@ -16919,6 +16919,15 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String depositInCollective(String number) {
+    return 'Cette facture d’acompte est dans la facture regroupée $number. Le paiement y est demandé et enregistré.';
+  }
+
+  @override
+  String get depositInCollectiveUnnamed =>
+      'Cette facture d’acompte est dans une facture regroupée. Le paiement y est demandé et enregistré.';
+
+  @override
   String get deskCustomerBookingCancelled => 'Annulée';
 
   @override
@@ -38704,6 +38713,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get meCalendarDownload => 'Enregistrer comme fichier d\'agenda';
 
   @override
+  String meCalendarDueSettled(String number) {
+    return '$number · plus rien à payer';
+  }
+
+  @override
+  String meCalendarDueToPay(String number, String amount) {
+    return '$number · $amount restant à payer';
+  }
+
+  @override
+  String meCalendarDueWaits(String number) {
+    return '$number · le paiement attend une validation';
+  }
+
+  @override
   String get meCalendarEmpty => 'Rien ces jours-là.';
 
   @override
@@ -43839,6 +43863,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get orderHistoryTitle => 'Historique';
 
   @override
+  String orderInCollective(String number) {
+    return 'Sa facture est dans la facture regroupée $number. Le paiement y est demandé et enregistré.';
+  }
+
+  @override
+  String get orderInCollectiveUnnamed =>
+      'Sa facture est dans une facture regroupée. Le paiement y est demandé et enregistré.';
+
+  @override
   String orderIncomplete(String missing) {
     return 'La commande n\'est pas encore complète : $missing.';
   }
@@ -43936,6 +43969,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get orderPaymentBack => 'Revenir à la commande';
 
   @override
+  String orderPaymentCollected(String number) {
+    return 'La facture de cette commande est dans la facture regroupée $number. Enregistrez le paiement sur celle-ci.';
+  }
+
+  @override
+  String get orderPaymentCollectedUnnamed =>
+      'La facture de cette commande est dans une facture regroupée. Enregistrez le paiement sur celle-ci.';
+
+  @override
   String orderPaymentGivenUp(String paid, String givenUp) {
     return '$paid payés, $givenUp abandonnés';
   }
@@ -43961,6 +44003,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get orderPaymentNotRecorded => 'Le paiement n\'a pas été enregistré.';
+
+  @override
+  String get orderPaymentPartly => 'Payée en partie';
+
+  @override
+  String get orderPaymentPartlyGivenUp => 'Payée en partie, le reste abandonné';
 
   @override
   String orderPaymentUnpaid(String amount) {

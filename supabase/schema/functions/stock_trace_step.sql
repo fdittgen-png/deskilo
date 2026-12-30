@@ -38,7 +38,8 @@ AS $function$
       -- #4173: an invoice names what was paid of it, as recorded (each payment matched to it, received or reversed, the
       -- first 20 by date) and what it still owes; the reader already holds viewFinances here
       (select jsonb_build_object('kind', 'invoice', 'id', i.id, 'label', i.number, 'currency', i.currency,
-                                 'still_due_cents', public.invoice_still_due_cents(i.id),
+                                 'still_due_cents', case when i.settled_by_invoice_id is null then public.invoice_still_due_cents(i.id)
+                                   else (select s.open from public.invoice_standing(i.id) s) end,
                                  'payments', coalesce((
                                    select jsonb_agg(p.j order by p.rn) from (
                                      select row_number() over (order by mp.matched_at, mp.id) as rn,

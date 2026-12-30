@@ -22600,6 +22600,19 @@
       }
     }
   },
+  "depositInCollective": "This deposit invoice is in collective invoice {number}. The payment is asked and recorded there.",
+  "@depositInCollective": {
+    "description": "beside a deposit of a quote or an order: its invoice was taken into a collective invoice, whose number is a reference and arrives as printed; the button below opens it",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "depositInCollectiveUnnamed": "This deposit invoice is in a collective invoice. The payment is asked and recorded there.",
+  "@depositInCollectiveUnnamed": {
+    "description": "the same for a reader who may not open the collective invoice, or when its number is unknown"
+  },
   "deskCustomerBookingCancelled": "Cancelled",
   "@deskCustomerBookingCancelled": {
     "description": "the customer's pane: a booking that was cancelled in time"
@@ -51101,6 +51114,36 @@
   "@meCalendarDownload": {
     "description": "#4735 M2 the person's calendar: save the period on screen as an .ics file"
   },
+  "meCalendarDueSettled": "{number} · nothing left to pay",
+  "@meCalendarDueSettled": {
+    "description": "the due day of an invoice on which nothing is to pay any more; number is a reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarDueToPay": "{number} · {amount} still to pay",
+  "@meCalendarDueToPay": {
+    "description": "the due day of an invoice of which something is still to pay; amount is formatted",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarDueWaits": "{number} · the payment waits for approval",
+  "@meCalendarDueWaits": {
+    "description": "the due day of an invoice whose last payment waits for the business to accept it; number is a reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "meCalendarEmpty": "Nothing on these days.",
   "@meCalendarEmpty": {
     "description": "#4735 a period with no item"
@@ -57955,6 +57998,19 @@
   "@orderHistoryTitle": {
     "description": "sales orders: the card of an order listing who moved it and when"
   },
+  "orderInCollective": "Its invoice is in collective invoice {number}. The payment is asked and recorded there.",
+  "@orderInCollective": {
+    "description": "on the page of an order: its invoice was taken into a collective invoice, whose number is a reference and arrives as printed; the button below opens it",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderInCollectiveUnnamed": "Its invoice is in a collective invoice. The payment is asked and recorded there.",
+  "@orderInCollectiveUnnamed": {
+    "description": "the same for a reader who may not open the collective invoice, or when its number is unknown"
+  },
   "orderIncomplete": "The order is not complete yet: {missing}.",
   "@orderIncomplete": {
     "description": "sales orders: the orders list, editor and page (#4623)",
@@ -58085,6 +58141,19 @@
   "@orderPaymentBack": {
     "description": "Button in the form of an order payment: closes it and shows the order again"
   },
+  "orderPaymentCollected": "The invoice of this order is in collective invoice {number}. Record the payment there.",
+  "@orderPaymentCollected": {
+    "description": "Refusal DKQ03: a payment was entered on an order whose invoice is in a collective invoice, whose number is a reference and arrives as printed",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderPaymentCollectedUnnamed": "The invoice of this order is in a collective invoice. Record the payment there.",
+  "@orderPaymentCollectedUnnamed": {
+    "description": "the same refusal when the number of the collective invoice did not arrive"
+  },
   "orderPaymentGivenUp": "{paid} paid, {givenUp} given up",
   "@orderPaymentGivenUp": {
     "description": "an invoiced order whose invoice was paid in part and the rest given up: what was paid and what was given up, as money",
@@ -58125,6 +58194,14 @@
   "orderPaymentNotRecorded": "The payment was not recorded.",
   "@orderPaymentNotRecorded": {
     "description": "What did not happen, before the sentence that the cause is not known"
+  },
+  "orderPaymentPartly": "Partly paid",
+  "@orderPaymentPartly": {
+    "description": "the payment of an order whose invoice is in a collective invoice that is partly paid; no amount, for the part is not divided among the invoices in it"
+  },
+  "orderPaymentPartlyGivenUp": "Partly paid, the rest given up",
+  "@orderPaymentPartlyGivenUp": {
+    "description": "the payment of an order whose invoice is in a collective invoice that was partly paid and whose rest was given up; no amount, for neither is divided"
   },
   "orderPaymentUnpaid": "Unpaid · {amount} open",
   "@orderPaymentUnpaid": {

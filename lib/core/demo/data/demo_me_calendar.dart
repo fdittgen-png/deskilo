@@ -3,10 +3,10 @@
 // #4735 M1 -- the Demo person's own calendar, read from the Demo itself as me_calendar_v1 reads the server: in each
 // house where the persona is an active member, their bookings (not a cancelled one); from a business that bills them
 // through a grant they accepted and that stands (Kessler Conseil, for Lindner Beratung), the invoices they received on
-// their issue and due days, with their amounts, and the reminders sent for them. And what they asked for in a house, while it
+// their issue and due days, with whose they are, their amounts, on a due day what is still to pay, and the reminders sent. And what they asked for in a house, while it
 // waits and once it is decided, with what it is about and no title. Ordered by when, then kind, then id,
 // one page at a time. And the persona's meetings (#4735 M3); the classes they lead; and in a house of their own whose
-// project book is on, its projects' work, first and last days.
+// project book is on, its projects' work, first and last days, and in the house they work in the work given to them.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show Invoice;
 
 import '../../../features/me/domain/me_calendar.dart';
@@ -17,9 +17,10 @@ import 'demo_me_meetings.dart';
 import 'demo_money.dart';
 import 'demo_sessions.dart' show demoClassesLedBy, demoPractitionerOf, demoSessionCalendarNow;
 import 'fake_billing_access.dart';
+import 'money/demo_payment_apply.dart' show demoInvoiceBalance;
 
 class DemoMeCalendarRepository implements MeCalendarRepository {
-  DemoMeCalendarRepository(this.fixture, this.grants, {this.meetings, this.projects});
+  DemoMeCalendarRepository(this.fixture, this.grants, {this.meetings, this.projects, this.ownWork});
 
   final DemoFixture fixture;
   final FakeBillingAccessRepository grants;
@@ -29,6 +30,9 @@ class DemoMeCalendarRepository implements MeCalendarRepository {
 
   /// The projects of a business the persona owns, where the app is assembled; null leaves them out.
   final MeBusinessDates? projects;
+
+  /// The persona's own work in the house they came from, where they do not read its project book; null leaves it out.
+  final MeBusinessDates? ownWork;
 
   String _name(String workspaceId) =>
       [
@@ -94,12 +98,12 @@ class DemoMeCalendarRepository implements MeCalendarRepository {
     }
   }
 
-  /// The invoices of the subjects the persona holds a grant for, in businesses it is not a member of (a business it
-  /// belongs to shows its own dates, not as received).
+  /// The invoices of the subjects the persona holds a grant for, also in a house it is a member of; its own record there is
+  /// not received.
   Iterable<(String, Invoice, DemoMoney)> _receivedInvoices() sync* {
     for (final (:workspaceId, :subjectId) in grants.heldBy(fixture.profiles.myUserId)) {
       final key = DemoSpaceKey.of(workspaceId);
-      if (_memberOf(key)) continue;
+      if (_memberOf(key) && fixture.space(key).workspaces.myMember.id == subjectId) continue;
       final money = fixture.spaceMoney.at(key);
       for (final i in money.invoices) {
         if (i.memberId == subjectId && !i.isVoided && i.number.isNotEmpty) yield (workspaceId, i, money);
@@ -116,6 +120,13 @@ class DemoMeCalendarRepository implements MeCalendarRepository {
     }
   }
 
+  /// How the due day of [invoice] stands and what is still to pay on it, from the one balance of the Demo.
+  static (MeInvoiceDue, int?) _dueOf(DemoMoney money, Invoice invoice) {
+    final balance = demoInvoiceBalance(money, invoice);
+    if (balance.toCollect > 0) return (MeInvoiceDue.toPay, balance.toCollect);
+    return (balance.waiting > 0 ? MeInvoiceDue.waiting : MeInvoiceDue.settled, null);
+  }
+
   /// The documents the persona received, on their dates in [from]..[to].
   Iterable<MeCalendarItem> _received(DateTime from, DateTime to) sync* {
     for (final (ws, i, money) in _receivedInvoices()) {
@@ -123,15 +134,19 @@ class DemoMeCalendarRepository implements MeCalendarRepository {
         if (at.isBefore(from) || !at.isBefore(to)) continue;
         final reminder = kind == MeCalendarKind.reminder;
         final id = reminder ? '${i.id}@${at.toIso8601String()}' : i.id;
+        final due = kind == MeCalendarKind.invoiceDue ? _dueOf(money, i) : null;
         yield MeCalendarItem(
           kind: kind,
           id: id,
           businessId: ws,
           business: _name(ws),
-          member: false,
+          member: _memberOf(DemoSpaceKey.of(ws)),
           at: at,
           title: i.title,
-          amountMinor: reminder ? null : i.totalCents,
+          state: due?.$1.wire ?? '',
+          invoiceId: i.id,
+          billedAs: grants.customerOf(ws, i.memberId)?.displayName,
+          amountMinor: due != null ? due.$2 : (reminder ? null : i.totalCents),
           currency: i.currency,
           number: i.number,
           key: '${kind.wire}:$id',
@@ -203,6 +218,9 @@ class DemoMeCalendarRepository implements MeCalendarRepository {
     if (projects case final read?)
       for (final key in DemoSpaceKey.values)
         if (_readsProjects(key)) ...await read(key.id, _name(key.id), from, to),
+    // the rights of the house the persona came from are the only ones the Demo's project book is asked with
+    if (ownWork case final read? when _memberOf(DemoSpaceKey.home) && !_readsProjects(DemoSpaceKey.home))
+      ...await read(DemoSpaceKey.home.id, _name(DemoSpaceKey.home.id), from, to),
   ];
 
   @override

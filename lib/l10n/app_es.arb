@@ -8494,6 +8494,19 @@
   "depositHoldPartly": "La factura de anticipo {number} solo está pagada en parte: aún quedan por pagar {amount}. El resto se puede facturar en cuanto esté pagada por completo, o anulada con una rectificativa.",
   "depositHoldRateChanged": "El tipo de IVA de esta venta ha cambiado y la factura de anticipo lleva el tipo anterior, por lo que la aplicación no puede emitir la factura final. Un asesor fiscal puede decirle cómo se factura esta venta.",
   "depositHoldUnpaid": "La factura de anticipo {number} aún no está pagada: quedan por pagar {amount}. El resto se puede facturar en cuanto esté pagada, o anulada con una rectificativa.",
+  "depositInCollective": "Esta factura de anticipo está en la factura agrupada {number}. El pago se pide y se registra allí.",
+  "@depositInCollective": {
+    "description": "beside a deposit of a quote or an order: its invoice was taken into a collective invoice, whose number is a reference and arrives as printed; the button below opens it",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "depositInCollectiveUnnamed": "Esta factura de anticipo está en una factura agrupada. El pago se pide y se registra allí.",
+  "@depositInCollectiveUnnamed": {
+    "description": "the same for a reader who may not open the collective invoice, or when its number is unknown"
+  },
   "deskCustomerBookingCancelled": "Cancelada",
   "deskCustomerBookingCancelledLate": "Cancelada tarde",
   "deskCustomerBookingUnnamed": "Sesión",
@@ -19923,6 +19936,36 @@
     "description": "#4735 the business filter's label"
   },
   "meCalendarDownload": "Guardar como archivo de calendario",
+  "meCalendarDueSettled": "{number} · no queda nada por pagar",
+  "@meCalendarDueSettled": {
+    "description": "the due day of an invoice on which nothing is to pay any more; number is a reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarDueToPay": "{number} · quedan {amount} por pagar",
+  "@meCalendarDueToPay": {
+    "description": "the due day of an invoice of which something is still to pay; amount is formatted",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarDueWaits": "{number} · el pago espera aprobación",
+  "@meCalendarDueWaits": {
+    "description": "the due day of an invoice whose last payment waits for the business to accept it; number is a reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "meCalendarEmpty": "Nada en estos días.",
   "@meCalendarEmpty": {
     "description": "#4735 a period with no item"
@@ -22162,6 +22205,19 @@
   },
   "orderHistoryEarlier": "Mostrar anteriores",
   "orderHistoryTitle": "Historial",
+  "orderInCollective": "Su factura está en la factura agrupada {number}. El pago se pide y se registra allí.",
+  "@orderInCollective": {
+    "description": "on the page of an order: its invoice was taken into a collective invoice, whose number is a reference and arrives as printed; the button below opens it",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderInCollectiveUnnamed": "Su factura está en una factura agrupada. El pago se pide y se registra allí.",
+  "@orderInCollectiveUnnamed": {
+    "description": "the same for a reader who may not open the collective invoice, or when its number is unknown"
+  },
   "orderIncomplete": "El pedido aún no está completo: {missing}.",
   "orderInvoice": "Facturar este pedido",
   "@orderInvoice": {
@@ -22212,6 +22268,19 @@
   "orderPageTitle": "Pedido {number}",
   "orderPaymentAlreadySent": "La respuesta al primer pago enviado se perdió, y puede que ya esté registrado. Ahora no se ha registrado nada más. Vuelva al pedido y mire sus pagos antes de registrar otro.",
   "orderPaymentBack": "Volver al pedido",
+  "orderPaymentCollected": "La factura de este pedido está en la factura agrupada {number}. Registre el pago allí.",
+  "@orderPaymentCollected": {
+    "description": "Refusal DKQ03: a payment was entered on an order whose invoice is in a collective invoice, whose number is a reference and arrives as printed",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderPaymentCollectedUnnamed": "La factura de este pedido está en una factura agrupada. Registre el pago allí.",
+  "@orderPaymentCollectedUnnamed": {
+    "description": "the same refusal when the number of the collective invoice did not arrive"
+  },
   "orderPaymentGivenUp": "{paid} pagados, {givenUp} condonados",
   "@orderPaymentGivenUp": {
     "description": "an invoiced order whose invoice was paid in part and the rest given up: what was paid and what was given up, as money",
@@ -22230,6 +22299,14 @@
   "orderPaymentMethodLine": "Forma de pago: {method}",
   "orderPaymentMethodNone": "Ninguna",
   "orderPaymentNotRecorded": "El pago no se ha registrado.",
+  "orderPaymentPartly": "Pagada en parte",
+  "@orderPaymentPartly": {
+    "description": "the payment of an order whose invoice is in a collective invoice that is partly paid; no amount, for the part is not divided among the invoices in it"
+  },
+  "orderPaymentPartlyGivenUp": "Pagada en parte, el resto condonado",
+  "@orderPaymentPartlyGivenUp": {
+    "description": "the payment of an order whose invoice is in a collective invoice that was partly paid and whose rest was given up; no amount, for neither is divided"
+  },
   "orderPaymentUnpaid": "Sin pagar · {amount} pendiente",
   "orderPaymentUnreached": "La respuesta no llegó, así que no se sabe si el pago se registró. Pulse de nuevo el botón sin cambiar nada: el mismo pago nunca se registra dos veces. O vuelva al pedido para ver en qué punto está.",
   "orderPaymentVoid": "Factura anulada",
