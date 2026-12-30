@@ -28,6 +28,6 @@ begin
                     else '["not_recorded"]'::jsonb end,
     'reasons', case when (v_scope ->> 'current')::boolean then '[]'::jsonb
                     else '["current_state"]'::jsonb end,
-    'computed_at', now());
+    'computed_at', public.business_now(p_workspace_id));
 end
 $function$

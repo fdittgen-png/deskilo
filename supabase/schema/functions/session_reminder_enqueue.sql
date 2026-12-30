@@ -11,7 +11,7 @@ declare
   v_lead int := (public.setting_value(p_b.workspace_id, 'sessions.reminder_lead_minutes') #>> '{}')::int;
 begin
   select * into v_s from public.sessions s where s.workspace_id = p_b.workspace_id and s.id = p_b.session_id;
-  if v_lead > 0 and v_s.id is not null and coalesce(p_b.created_datetime, public.business_now(p_b.workspace_id)) < v_s.starts_at - make_interval(mins => v_lead) then
+  if v_lead > 0 and v_s.id is not null and coalesce(coalesce(p_b.happened_at, p_b.created_datetime), public.business_now(p_b.workspace_id)) < v_s.starts_at - make_interval(mins => v_lead) then
     perform public.session_notice(p_b, 'session_reminder', public.session_reminder_occasion(v_s));
   end if;
 end;

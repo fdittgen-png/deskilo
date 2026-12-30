@@ -20,6 +20,6 @@ begin
     'max_sessions', v_limits -> 'pass_sessions', 'max_days', v_limits -> 'pass_days',
     'quality', case when v_current then '[]'::jsonb else '["not_recorded"]'::jsonb end,
     'reasons', case when v_current then '[]'::jsonb else '["current_state"]'::jsonb end,
-    'computed_at', now());
+    'computed_at', public.business_now(p_workspace_id));
 end
 $function$

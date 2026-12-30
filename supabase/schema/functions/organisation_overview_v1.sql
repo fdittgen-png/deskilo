@@ -98,9 +98,9 @@ begin
                  t.value || jsonb_build_object(
                    'invoiced', jsonb_build_object('minor', t.value->'invoiced', 'kind', 'period', 'from', p_from, 'to', p_to),
                    'collected', jsonb_build_object('minor', t.value->'collected', 'kind', 'period', 'from', p_from, 'to', p_to),
-                   'overdue', jsonb_build_object('minor', t.value->'overdue', 'kind', 'state', 'as_of', now()))
+                   'overdue', jsonb_build_object('minor', t.value->'overdue', 'kind', 'state', 'as_of', coalesce((select max((h -> 'figures' -> 'overdue' ->> 'as_of')::timestamptz) from jsonb_array_elements(v_houses) h where h ->> 'currency' = t.key), public.business_now(v_head))))
                  order by t.key)
                from jsonb_each(v_totals) t), '[]'::jsonb),
-    'computed_at', now());
+    'computed_at', public.business_now(v_head));
 end;
 $function$

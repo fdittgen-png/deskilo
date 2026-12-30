@@ -10,5 +10,5 @@ AS $function$
     'kpi', p_kpi, 'version', 1, 'from', p_from, 'to', p_to, 'value', p_count, 'count', p_count, 'currency', '',
     'quality', case when (p_scope ->> 'current')::boolean then '[]'::jsonb else '["not_recorded"]'::jsonb end,
     'reasons', case when (p_scope ->> 'current')::boolean then '[]'::jsonb else '["current_state"]'::jsonb end,
-    'computed_at', now())
+    'computed_at', coalesce((p_scope ->> 'at')::timestamptz, now())) -- real time: a count for no business
 $function$

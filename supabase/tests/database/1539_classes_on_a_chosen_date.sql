@@ -21,7 +21,7 @@ insert into auth.users (id, instance_id, aud, role, email, encrypted_password, e
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'class-' || n || '@example.test', '', now(), now(), now() from generate_series(1, 4) n;
 insert into public.workspaces (id, name, environment, country_code, currency_code, timezone, created_by, street, city, postal_code, vat_regime, vat_id, legal_id, vat_regime_confirmed_at, feature_flags, role_permissions, booking_rules)
 select pg_temp.u(100 + n), 'Same', 'dev', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '1 Synthetic Street', 'Capital', '1000', 'vat_registered', 'FR40303265045', '30326504500014', now(),
-  '{"systemDate": true, "invoicing": true, "standaloneInvoicing": true, "onlinePayments": true, "invoiceCreditNotes": true, "services": true, "sessions": true, "sessionPasses": true, "sessionNotices": true, "sessionAppointments": true, "sessionRequests": true, "autoCheckInOut": true, "stockManagement": true, "stockCounts": true, "stockCycleCounts": true}',
+  '{"systemDate": true, "invoicing": true, "standaloneInvoicing": true, "onlinePayments": true, "invoiceCreditNotes": true, "services": true, "sessions": true, "sessionPasses": true, "sessionNotices": true, "sessionAppointments": true, "sessionRequests": true, "autoCheckInOut": true, "stockManagement": true, "stockCounts": true, "stockCycleCounts": true, "workspaceOverview": true, "workspaceStatus": true, "capacityKpi": true, "multiSite": true}',
   '{"member": ["makeReservations"]}', '{"granularity": "minutes_30", "open_weekdays": [1, 2, 3, 4, 5, 6, 7], "work_start_minutes": 0, "work_end_minutes": 1440}' from generate_series(1, 2) n;
 update public.workspaces set vat_regime_confirmed_at = now() where id in (pg_temp.u(101), pg_temp.u(102));
 delete from public.validation_policies where workspace_id in (pg_temp.u(101), pg_temp.u(102));
@@ -186,6 +186,36 @@ create function pg_temp.seat(w int, p_user int, p_what text, p_from timestamp, p
 create function pg_temp.stay(w int, p_local timestamp) returns uuid language sql as $f$
   select r.id from public.reservations r where r.workspace_id = pg_temp.u(100 + w) and r.starts_at = p_local at time zone 'Europe/Paris' $f$;
 
+-- What a person reads at the end: a page that shows or counts the real moment of a row differs here even where the rows are the same.
+create temp table pages (w int, page text, answer jsonb);
+create function pg_temp.reads(w int, p_page text, p_sql text) returns void language plpgsql as $f$
+declare v jsonb;
+begin
+  perform set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(1), 'role', 'authenticated', 'aal', 'aal2')::text, true);
+  begin execute replace(p_sql, '$1', quote_literal(pg_temp.u(100 + w))) into v;
+  exception when others then v := to_jsonb('ERR ' || sqlstate || ' ' || sqlerrm); end;
+  perform set_config('request.jwt.claims', '', true);
+  insert into pages values (w, p_page, v);
+end $f$;
+-- Every figure of the business, those of a later migration too: by the months, by the days, and the lines of the overviews.
+create function pg_temp.all_figures(w int, p_from date, p_until date) returns void language plpgsql as $f$
+declare p record; v_when text := ' until ' || p_until;
+begin
+  for p in select f.proname as name, pg_get_function_identity_arguments(f.oid) as args from pg_proc f where f.pronamespace = 'public'::regnamespace
+             and f.prorettype = 'jsonb'::regtype and f.pronargs - f.pronargdefaults = 3 and (f.proname like 'kpi\_%' or f.proname = 'site_figures_v1') order by 1 loop
+    if p.args = 'p_workspace_id uuid, p_from text, p_to text' then
+      perform pg_temp.reads(w, p.name || v_when, format('select public.%I($1, %L, %L)', p.name, to_char(p_from, 'YYYY-MM'), to_char(p_until, 'YYYY-MM')));
+      perform pg_temp.reads(w, p.name || ' of the month' || v_when, format('select public.%I($1, %2$L, %2$L)', p.name, to_char(p_until, 'YYYY-MM')));
+    elsif p.args like 'p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_%' then
+      perform pg_temp.reads(w, p.name || v_when, format('select public.%I($1, %L, %L)', p.name, p_from::timestamp at time zone 'Europe/Paris', (p_until + 1)::timestamp at time zone 'Europe/Paris'));
+    end if;
+  end loop;
+  perform pg_temp.reads(w, 'line of the overview' || v_when, 'select x from jsonb_path_query(public.my_businesses_summary_v1(), ''$.** ? (@.workspace_id == $w)'', jsonb_build_object(''w'', $1)) x limit 1');
+  perform pg_temp.reads(w, 'what waits' || v_when, 'select public.workspace_waiting_v1($1)');
+  perform pg_temp.reads(w, 'first run' || v_when, 'select to_jsonb(public.business_first_run($1))');
+  perform pg_temp.reads(w, 'turnover' || v_when, format('select jsonb_agg(to_jsonb(t)) from public.small_business_turnover_of($1, %s) t', extract(year from p_until)));
+  perform pg_temp.reads(w, 'calendar' || v_when, format('select to_jsonb(public.calendar_items($1, %L, %L))', p_from, p_until + 30));
+end $f$;
 create function pg_temp.eight_days(w int) returns void language plpgsql as $f$
 declare b uuid := pg_temp.u(100 + w);
 begin
@@ -209,11 +239,13 @@ begin
   perform pg_temp.to_(w, '2031-03-06T09:00');
   perform pg_temp.does(w, 2, 'the end of the day', format('select public.sweep_day_end(%L)::text', b));
   perform pg_temp.does(w, 4, 'a seat is given back', format('select public.cancel_reservation(%L)::text', pg_temp.stay(w, '2031-03-07T09:00')));
+  perform pg_temp.all_figures(w, '2031-03-01', '2031-03-06');
   perform pg_temp.to_(w, '2031-03-07T08:00');
   perform pg_temp.leaves(w, 3, 3); -- two hours before: late
   perform pg_temp.to_(w, '2031-03-11T10:00');
   perform pg_temp.books(w, 2, 5);
   perform pg_temp.does(w, 2, 'a seat now', format('select public.create_reservation(%L, %L, null, %L, %L, true)::text', b, pg_temp.u(730 + w), timestamptz '2031-03-11 10:00+01', timestamptz '2031-03-11 11:00+01'));
+  perform pg_temp.all_figures(w, '2031-03-01', '2031-03-11');
 end $f$;
 
 select pg_temp.eight_days(2);
@@ -236,6 +268,7 @@ begin
       pg_temp.u(101), t.name, t.name, pg_temp.u(101), pg_temp.u(102));
   end loop;
 end $do$;
+insert into raw (w, tab, j) select w, 'page', jsonb_build_object(page, answer) from pages;
 -- The number of a payment slip comes from one counter for all businesses.
 update raw set j = j #- '{legal_snapshot,qrr}' where tab = 'invoices';
 -- ── what still differs ──
@@ -244,6 +277,7 @@ create temp table known (branch int, columns text);
 insert into known values
 (0, 'billing_runs.ran_at invoice_issue_notices.net_request_id invoice_issue_notices.queued_at invoice_maturities.created_at provenance_envelopes.produced_at
      reservation_target_history.recorded_at session_notice_attempts.at session_notice_attempts.net_request_id session_sale_allocations.ord');
+select is((select string_agg(distinct split_part(page, ' ', 1) || ': ' || (answer #>> '{}'), ', ') from pages where answer #>> '{}' like 'ERR%' and answer #>> '{}' !~ '^ERR (0A000|DKN01|42501) .*(\moff\M|not enabled)'), null, 'every figure is answered but those whose function is off');
 create temp view listed as select branch, c as col from known, regexp_split_to_table(columns, '\s+') c where c <> '';
 
 -- ── the rows of the two in one form ──

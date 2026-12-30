@@ -26,7 +26,7 @@ select set_config('request.jwt.claims', '', true);
 
 
 select is((select count(*)::int from pg_attribute a join pg_class c on c.oid = a.attrelid where c.relnamespace = 'public'::regnamespace and c.relkind = 'r' and a.attname = 'happened_at' and not a.attisdropped
-   and exists (select 1 from pg_trigger t where t.tgrelid = c.oid and t.tgname = 'a0_business_time_row')), 20, 'each of the tables fills it in by its trigger');
+   and exists (select 1 from pg_trigger t where t.tgrelid = c.oid and t.tgname = 'a0_business_time_row')), 32, 'each of the tables fills it in by its trigger');
 with mine as materialized (select a.attrelid from pg_attribute a join pg_class c on c.oid = a.attrelid where c.relnamespace = 'public'::regnamespace and c.relkind = 'r' and a.attname = 'happened_at')
 select is((select string_agg(attrelid::regclass::text, ' ') from mine where has_column_privilege('authenticated', attrelid, 'happened_at', 'insert') or has_column_privilege('authenticated', attrelid, 'happened_at', 'update')
    or has_column_privilege('anon', attrelid, 'happened_at', 'insert') or has_column_privilege('anon', attrelid, 'happened_at', 'update')), null, 'and no person can write it');

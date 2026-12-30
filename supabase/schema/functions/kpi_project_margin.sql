@@ -93,6 +93,6 @@ begin
       'reasons', to_jsonb(array_remove(array[case when v_with_vat > 0 then 'costs_with_vat' end,
                                              case when v_other > 0 then 'other_currency' end,
                                              case when not (v_scope ->> 'over')::boolean then 'period_not_over' end], null)),
-      'computed_at', now());
+      'computed_at', public.business_now(p_workspace_id));
 end
 $function$

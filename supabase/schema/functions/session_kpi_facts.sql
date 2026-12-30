@@ -13,12 +13,12 @@ AS $function$
      where s.workspace_id = p_workspace_id and s.starts_at >= p_from and s.starts_at < p_to and s.origin <> 'appointment'
        and (s.state = 'completed' or (s.state = 'scheduled' and s.ends_at <= public.business_now(p_workspace_id)))
   ), booked as materialized (
-    select b.id, b.session_id, b.member_id, b.state, b.cancelled_at, b.created_datetime,
+    select b.id, b.session_id, b.member_id, b.state, b.cancelled_at, coalesce(b.happened_at, b.created_datetime) as happened,
            case when b.state in ('booked', 'held', 'attended', 'no_show') then 'standing'
                 when b.state = 'waiting' then 'waiting'
                 when b.state <> 'cancelled' then null
                 when b.cancelled_late then 'late'
-                when b.cancelled_at < h.starts_at or b.created_datetime >= h.starts_at then null
+                when b.cancelled_at < h.starts_at or coalesce(b.happened_at, b.created_datetime) >= h.starts_at then null
                 when b.cancel_deadline is null then 'waiting'
                 when b.cancelled_side = 'business' then 'standing' end as part
       from held h join public.session_bookings b on b.workspace_id = p_workspace_id and b.session_id = h.id
@@ -33,7 +33,7 @@ AS $function$
     -- a late cancellation leaves a place, a place given takes one back; of the places given only those still in the count
     select b.session_id, b.cancelled_at as at, 1 as step from booked b where b.part = 'late'
     union all
-    select b.session_id, coalesce(m.at, b.created_datetime), -1
+    select b.session_id, coalesce(m.at, b.happened), -1
       from booked b left join moved_up m on m.booking_id = b.id::text where b.part in ('standing', 'late')
   ), running as (
     -- of one moment the cancellation comes first: who moves up does so in the same moment
