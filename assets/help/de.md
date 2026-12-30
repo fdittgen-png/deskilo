@@ -2616,6 +2616,7 @@ Sie möchten wissen, wo der Monat steht: was Sie genutzt haben, was es kostet un
 **Gut zu wissen**
 
 - Ein gebuchter Vor- oder Nachmittag zählt als halber Tag, daher sehen Sie vielleicht Werte wie 0,5 Tage.
+- Wenn eine Rechnung den Monat abdeckt, ist der Saldo das, was auf Ihren Rechnungen noch offen ist, und dazu das, was Sie genutzt haben und was noch auf keiner Rechnung steht. Gibt es beides, nennt die Seite jedes mit seinem Betrag.
 - Ohne Tarif steht dort **Sie haben keinen Tarif**, ohne Monatsgebühr und ohne halbe Tage: nur der Saldo und was Sie genutzt haben.
 - Die Karte nennt auch die Regel Ihres Tarifs. Bei Abrechnung nach Verbrauch zeigt sie immer den Satz für Zusatztage; bei den beiden anderen Regeln weist sie Sie darauf hin, eine:n Administrator:in zu fragen oder ein Paket zu kaufen, sobald alle Ihre Tage genutzt sind.
 - Eine Zeile mit dem Vermerk „wartet auf Bestätigung“ muss noch von jemandem bestätigt werden und zählt noch nicht.
