@@ -54,8 +54,10 @@ class OnlinePaymentPage extends ConsumerWidget {
                     Text(l10n.payRecordNothing, key: const ValueKey('pay-record-nothing'))
                   else
                     _Remainder(payment: payment),
-                  for (final record in payment.records)
+                  for (final record in payment.records) ...[
+                    const SizedBox(height: AppSpacing.sm),
                     PaymentRecordTile(workspaceId: workspace.id, payment: payment, record: record),
+                  ],
                 ],
         ),
       ),

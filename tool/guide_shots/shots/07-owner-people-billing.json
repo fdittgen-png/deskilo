@@ -486,7 +486,8 @@
      "hash": "#/money/online-payments/demo-intent-5"
     },
     {
-     "click": "@payRecordSay"
+     "click": "@payRecordSay",
+     "nth": 1
     },
     {
      "click": "@payRecordChooseWords"

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
@@ -34,40 +35,32 @@ class WaitingRecords extends ConsumerWidget {
     final waiting = [for (final p in payments) for (final r in p.waiting) (p, r)];
     return ConstrainedBox(
       constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height / 2),
-      child: SingleChildScrollView(
+      child: Padding(
         padding: const EdgeInsets.only(left: AppSpacing.md, top: AppSpacing.md, right: AppSpacing.md),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (waiting.isNotEmpty)
-              Card(
-                key: const ValueKey('payment-reversals'),
-                margin: EdgeInsets.zero,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    ListTile(title: Text(l10n.payRecordCardTitle), subtitle: Text(l10n.payRecordCardHint)),
-                    for (final (payment, record) in waiting) ...[
-                      ListTile(
-                        key: ValueKey('waiting-record-${record.id}'),
-                        title: Text('${recordKindWord(l10n, record.kind)} · ${recordAmountWord(l10n, format, record)}'),
-                        subtitle: Text(
-                          [payment.reference, format.date(record.day ?? record.reportedAt), recordStateWord(l10n, record)].join(' · '),
-                        ),
-                        onTap: () => context.push(Routes.moneyOnlinePayment(payment.id)),
+              Flexible(
+                child: Card(
+                  key: const ValueKey('payment-reversals'),
+                  margin: EdgeInsets.zero,
+                  clipBehavior: Clip.antiAlias,
+                  child: LayoutBuilder(
+                    builder: (context, box) => SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          ListTile(title: Text(l10n.payRecordCardTitle), subtitle: Text(l10n.payRecordCardHint)),
+                          for (final (payment, record) in waiting) ..._line(context, format, payment, record, wide: box.maxWidth >= 600),
+                        ],
                       ),
-                      Align(
-                        alignment: AlignmentDirectional.centerEnd,
-                        child: TextButton(
-                          key: ValueKey('waiting-record-say-${record.id}'),
-                          onPressed: () => _say(context, payment, record),
-                          child: Text(l10n.payRecordSay),
-                        ),
-                      ),
-                    ],
-                  ],
+                    ),
+                  ),
                 ),
               ),
+            // outside of what scrolls, so that the way to all of them is always in sight
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: TextButton(
@@ -80,5 +73,25 @@ class WaitingRecords extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  /// One waiting [record] with its button: beside it where there is room ([wide]), under it on a phone.
+  List<Widget> _line(BuildContext context, AppFormat format, ReportedPayment payment, PaymentAdjustment record, {required bool wide}) {
+    final l10n = context.l10n;
+    final say = TextButton(
+      key: ValueKey('waiting-record-say-${record.id}'),
+      onPressed: () => _say(context, payment, record),
+      child: Text(l10n.payRecordSay),
+    );
+    return [
+      ListTile(
+        key: ValueKey('waiting-record-${record.id}'),
+        title: Text('${recordKindWord(l10n, record.kind)} · ${recordAmountWord(l10n, format, record)}'),
+        subtitle: Text([payment.reference, format.date(record.day ?? record.reportedAt), recordStateWord(l10n, record)].join(' · ')),
+        trailing: wide ? say : null,
+        onTap: () => context.push(Routes.moneyOnlinePayment(payment.id)),
+      ),
+      if (!wide) Align(alignment: AlignmentDirectional.centerEnd, child: say),
+    ];
   }
 }

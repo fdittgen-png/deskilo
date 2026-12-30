@@ -1765,6 +1765,18 @@
    "shows": "user-money-payments-record"
   },
   {
+   "id": "user-money-payments-reported",
+   "lang": "de",
+   "file": "user-money-payments-reported.de.b9ee93fea.jpg",
+   "parts": [],
+   "persona": "owner",
+   "view": "phone",
+   "build": "9ee93fea",
+   "version": "1.0.3+4",
+   "taken": "2026-12-30",
+   "shows": "a payment with two refunds and what is left"
+  },
+  {
    "id": "user-money-quotes",
    "lang": "de",
    "file": "user-money-quotes.de.ba30ca6c4.jpg",
