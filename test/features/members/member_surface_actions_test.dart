@@ -1,0 +1,137 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// Who is offered which action for a member, on the sheet of the members' list and on the member's page, written down for
+// every viewer against every state of a member, with every switch on, with every switch off and with each one off alone.
+// A line reads: the action | the viewers | the members they are offered it for.
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/screens/member_surfaces.dart';
+
+/// The sheet with every switch on.
+const _sheetOn = [
+  'approveJoin | everybody | pending',
+  'rejectJoin | everybody | pending',
+  'agreement | everybody | active managed owner coOwner self',
+  'message | everybody | active owner coOwner',
+  'service | everybody | active managed owner coOwner self',
+  'subscription | owner coOwner | pending active paused exited managed owner coOwner self',
+  'overage | owner coOwner | active managed owner coOwner self',
+  'reservationLimit | owner coOwner admin adminWithoutRights manageReservations | active managed owner coOwner',
+  'simultaneousLimit | owner coOwner admin adminWithoutRights manageReservations | active managed owner coOwner',
+  'levelPermission | owner coOwner admin adminWithoutRights manageReservations | active managed owner coOwner',
+  'badges | owner | active managed coOwner',
+  'badges | coOwner admin adminWithoutRights manageMembers manageReservations manageServices operateKiosk manageRoles viewFinances member | active managed coOwner self',
+  'addRole | owner coOwner manageRoles | active managed owner coOwner',
+  'coOwnerAppoint | owner coOwner | active managed coOwner',
+  'coOwnerActivate | owner | coOwner',
+  'coOwnerActivate | coOwner | coOwner self selfKiosk',
+  'kioskToggle | owner coOwner admin operateKiosk | active kiosk managed coOwner',
+  'kioskSelfRevert | everybody | selfKiosk',
+  'pauseOrReactivate | owner coOwner | pending active paused kiosk managed owner coOwner self selfKiosk',
+  'negotiation | owner coOwner admin | active managed owner coOwner',
+  'employment | owner coOwner | pending active paused exited kiosk managed owner coOwner self selfKiosk',
+  'employment | admin adminWithoutRights manageMembers manageReservations manageServices operateKiosk manageRoles viewFinances member | self selfKiosk',
+];
+
+/// The sheet with every switch off.
+const _sheetOff = [
+  'approveJoin | everybody | pending',
+  'rejectJoin | everybody | pending',
+  'subscription | owner coOwner | pending active paused exited managed owner coOwner self',
+  'overage | owner coOwner | active managed owner coOwner self',
+  'reservationLimit | owner coOwner admin adminWithoutRights manageReservations | active managed owner coOwner',
+  'simultaneousLimit | owner coOwner admin adminWithoutRights manageReservations | active managed owner coOwner',
+  'badges | owner | active managed coOwner',
+  'badges | coOwner admin adminWithoutRights manageMembers manageReservations manageServices operateKiosk manageRoles viewFinances member | active managed coOwner self',
+  'makeAdminOrMember | owner | active managed coOwner',
+  'makeAdminOrMember | coOwner | active managed coOwner self',
+  'kioskToggle | owner coOwner admin operateKiosk | kiosk',
+  'kioskSelfRevert | everybody | selfKiosk',
+  'pauseOrReactivate | owner coOwner | pending active paused kiosk managed owner coOwner self selfKiosk',
+  'employment | owner coOwner | pending active paused exited kiosk managed owner coOwner self selfKiosk',
+  'employment | admin adminWithoutRights manageMembers manageReservations manageServices operateKiosk manageRoles viewFinances member | self selfKiosk',
+];
+
+/// The page with every switch on.
+const _pageOn = [
+  'approveJoin | owner coOwner admin adminWithoutRights | pending',
+  'rejectJoin | owner coOwner admin adminWithoutRights | pending',
+  'agreement | owner coOwner admin adminWithoutRights | active managed owner coOwner self',
+  'message | everybody | active owner coOwner',
+  'service | owner coOwner admin adminWithoutRights manageServices | active managed owner coOwner self',
+  'subscription | owner coOwner | pending active paused exited managed owner coOwner self',
+  'overage | owner coOwner | active managed owner coOwner self',
+  'reservationLimit | owner coOwner admin adminWithoutRights manageReservations | active managed owner coOwner',
+  'simultaneousLimit | owner coOwner admin adminWithoutRights manageReservations | active managed owner coOwner',
+  'levelPermission | owner coOwner admin adminWithoutRights manageReservations | active managed owner coOwner',
+  'badges | owner | active managed coOwner',
+  'badges | coOwner admin adminWithoutRights | active managed coOwner self',
+  'addRole | owner coOwner manageRoles | active managed owner coOwner',
+  'coOwnerAppoint | owner coOwner | active managed coOwner',
+  'coOwnerActivate | owner | coOwner',
+  'coOwnerActivate | coOwner | coOwner self selfKiosk',
+  'kioskToggle | owner | active kiosk managed coOwner',
+  'kioskToggle | coOwner admin operateKiosk | active kiosk managed coOwner self selfKiosk',
+  'kioskSelfRevert | everybody | selfKiosk',
+  'pauseOrReactivate | owner coOwner | pending active paused kiosk managed owner coOwner self selfKiosk',
+  'negotiation | owner coOwner admin | active managed owner coOwner',
+  'handOver | owner coOwner admin adminWithoutRights | managed',
+  'email | owner coOwner admin adminWithoutRights | pending active paused exited kiosk managed owner coOwner',
+  'homeSite | owner coOwner admin adminWithoutRights | active managed owner coOwner',
+  'customerCapacity | owner coOwner | active managed owner coOwner',
+];
+
+/// The page with every switch off.
+const _pageOff = [
+  'approveJoin | owner coOwner admin adminWithoutRights | pending',
+  'rejectJoin | owner coOwner admin adminWithoutRights | pending',
+  'subscription | owner coOwner | pending active paused exited managed owner coOwner self',
+  'overage | owner coOwner | active managed owner coOwner self',
+  'reservationLimit | owner coOwner admin adminWithoutRights manageReservations | active managed owner coOwner',
+  'simultaneousLimit | owner coOwner admin adminWithoutRights manageReservations | active managed owner coOwner',
+  'badges | owner | active managed coOwner',
+  'badges | coOwner admin adminWithoutRights | active managed coOwner self',
+  'makeAdminOrMember | owner | active managed coOwner',
+  'makeAdminOrMember | coOwner | active managed coOwner self',
+  'kioskToggle | owner | kiosk',
+  'kioskToggle | coOwner admin operateKiosk | kiosk selfKiosk',
+  'kioskSelfRevert | everybody | selfKiosk',
+  'pauseOrReactivate | owner coOwner | pending active paused kiosk managed owner coOwner self selfKiosk',
+  'handOver | owner coOwner admin adminWithoutRights | managed',
+  'email | owner coOwner admin adminWithoutRights | pending active paused exited kiosk managed owner coOwner',
+  'homeSite | owner coOwner admin adminWithoutRights | active managed owner coOwner',
+  'customerCapacity | owner coOwner | active managed owner coOwner',
+];
+
+/// What the owner loses and gains for an active member when one switch alone is off, the same on both surfaces.
+const _eachSwitch = [
+  'memberReports | -agreement | +',
+  'memberNotifications | -message | +',
+  'services | -service | +',
+  'levelBooking | -levelPermission | +',
+  'kioskMode | -kioskToggle | +',
+  'coOwner | -coOwnerAppoint | +',
+  'roleAssignment | -addRole | +makeAdminOrMember',
+  'priceNegotiations | -negotiation | +',
+];
+
+void main() {
+  for (final (surface, on, off) in [
+    (SurfaceOf.sheet, _sheetOn, _sheetOff),
+    (SurfaceOf.page, _pageOn, _pageOff),
+  ]) {
+    group('the ${surface.name} offers', () {
+      testWidgets('with every switch on', (tester) async {
+        expect(await surfaceTable(tester, surface), on);
+      });
+
+      testWidgets('with every switch off', (tester) async {
+        expect(await surfaceTable(tester, surface, off: {...surfaceSwitches}), off);
+      });
+
+      testWidgets('with one switch off, all but what that switch decides', (tester) async {
+        expect(await switchTable(tester, surface, SurfaceViewer.owner, SurfaceSubject.active), _eachSwitch);
+      });
+    });
+  }
+}
