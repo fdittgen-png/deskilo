@@ -8983,6 +8983,7 @@ Vende algo que no es un puesto: una taquilla, impresión, café. Lo da de alta u
 - Si otra persona cambió el mismo campo de un servicio mientras usted lo tenía abierto, no se sobrescribe nada: el formulario indica debajo del campo lo que está guardado ahora y lo que usted vio, y usted toma ese valor o conserva el suyo.
 - Un servicio que procede de un stock muestra cuántas unidades quedan, o **Agotado**.
 - Para registrar uno a un miembro, use **Añadir un servicio** en su ficha. Elija el servicio y la cantidad; el botón nombra el importe. El mes es el actual; **Otro mes** permite volver atrás.
+- Cuando el mes ya está facturado, el formulario lo dice antes de guardar: «Ya facturado: enero. Esto irá en la factura de febrero.» La entrada conserva el día en que se tomó el servicio, y ese día figura en la factura.
 - **Mostrar en nuestra página pública**: la página pública, su ficha en Descubrir y la búsqueda por servicio recogen los 12 primeros servicios públicos, en el orden de la lista de servicios (categoría y luego nombre). La lista indica cuántos servicios son públicos y señala los que la página no muestra.
 - **Condiciones de comparación**: una vez público un servicio, indique por qué se entiende su precio, qué ofrece, para cuántas personas, quién puede contratarlo y los cargos adicionales. Los visitantes solo comparan su precio con el de otro lugar si se indica cada una de estas condiciones, en la misma moneda; una condición en **No indicado** muestra el servicio por separado, nunca clasificado.
 
@@ -10405,6 +10406,8 @@ El mes que acaba de terminar tiene clientes por facturar, y los factura de una v
 - Un dato que falta a su empresa se dice una sola vez, arriba, con un solo **Completar**; no se emite nada mientras falte.
 - Lo que no se hizo queda en **Pendiente**, y **Reintentar para estas** lo intenta de nuevo sin emitir nada dos veces.
 - Quien se fue también aparece en la lista, con «Era miembro hasta» y el mes, hasta que se factura su último mes. Qué se factura por él: [Termine una membresía](#termine-una-membresía).
+- **Aún en ninguna factura** aparece encima de la lista solo mientras algo aceptado después de emitir una factura no figure en ninguna. **Poner en la factura de** y el mes lo hace para una entrada, y un botón para todas las seguras. El día se conserva y nada se factura dos veces.
+- Una entrada **Por comprobar** quizá ya figure en la factura de su mes: mire usted primero esa factura. Cuando no basta un toque, la línea dice por qué: no habrá más facturas para quien se fue, o las cuentas de ese día están cerradas.
 - **Ver la proforma** muestra la factura de un cliente antes de que exista.
 
 **Véase también:** [La pantalla de Facturación](#la-pantalla-de-facturación) · [Pagar una nota de crédito](#pagar-una-nota-de-crédito)

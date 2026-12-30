@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The Demo's answer to which bill takes a charge and what stands on none, by the rules of the server (1550).
+// The Demo's answer to which bill takes a charge and what stands on none, by the rules of the server.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
 
+import '../../../../features/events/domain/workspace_event.dart';
 import '../../../../features/money/domain/charge_bills.dart';
 import '../demo_money.dart';
 
@@ -25,6 +26,13 @@ String demoOpenChargePeriod(DemoMoney money, String memberId, String period) {
     month = yearMonth(next.year, next.month);
   }
   return month;
+}
+
+/// Whose month an accepted service [e] is billed with, and the day its line says when that is not the month it was filed for.
+({String period, DateTime? day}) demoAcceptedServiceMonth(DemoMoney money, WorkspaceEvent e) {
+  final filed = e.payload['period'] as String? ?? yearMonth(e.createdAt.year, e.createdAt.month);
+  final period = demoOpenChargePeriod(money, e.subjectMemberId, filed);
+  return (period: period, day: period == (e.payload['wanted_period'] ?? filed) ? null : e.createdAt);
 }
 
 /// The day a line of another month's bill says, in the facts the server writes; null for a charge of its own month.

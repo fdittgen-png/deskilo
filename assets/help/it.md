@@ -8580,6 +8580,7 @@ Vende qualcosa che non è un posto: un armadietto, la stampa, il caffè. Lo elen
 - Se qualcun altro ha modificato lo stesso campo di un servizio mentre Lei lo aveva aperto, nulla viene sovrascritto: il modulo indica sotto il campo che cosa è salvato ora e che cosa Lei ha visto, e Lei prende quel valore o tiene il Suo.
 - Un servizio che proviene da una scorta mostra quanti ne restano, oppure **Esaurito**.
 - Per registrarne uno per un membro, usi **Aggiungi un servizio** sulla sua pagina. Scelga il servizio e la quantità; il pulsante indica l'importo. Il mese è quello in corso; **Un altro mese** permette di tornare indietro.
+- Quando il mese è già fatturato, il modulo lo dice prima di salvare: «Già fatturato: gennaio. Questo andrà sulla fattura di febbraio.» La voce conserva il giorno in cui il servizio è stato preso, e quel giorno compare sulla fattura.
 - **Mostra sulla nostra pagina pubblica**: la pagina pubblica, la sua scheda in Scopri e la ricerca per servizio riportano i primi 12 servizi pubblici, nell'ordine dell'elenco dei servizi (categoria, poi nome). L'elenco indica quanti servizi sono pubblici e segnala quelli che la pagina non mostra.
 - **Condizioni di confronto**: una volta pubblico un servizio, indichi per cosa si intende il prezzo, cosa offre, per quante persone, chi può usufruirne e i costi aggiuntivi. I visitatori confrontano il suo prezzo con quello di un altro luogo solo se ognuna di queste condizioni è indicata, nella stessa valuta; una condizione lasciata su **Non indicato** mostra il servizio a sé, mai in classifica.
 
@@ -9919,6 +9920,8 @@ Il mese appena concluso ha clienti ancora da fatturare, e lei li fattura in una 
 - Un dato che manca alla sua attività è detto una sola volta, in alto, con un solo **Completa**; non si emette niente finché manca.
 - Ciò che non è stato fatto resta in **Da fare**, e **Riprova per queste** riprova senza emettere niente due volte.
 - Anche chi se n'è andato compare nell'elenco, con «Era membro fino a» e il mese, finché il suo ultimo mese non è fatturato. Che cosa si fattura per quel mese: [Terminare un'iscrizione](help:user.members.leaving).
+- **Ancora su nessuna fattura** compare sopra l’elenco solo finché qualcosa di accettato dopo l’invio di una fattura non è su nessuna. **Metti sulla fattura di** con il mese lo fa per una voce, e un pulsante per tutte quelle sicure. Il giorno resta, e niente viene fatturato due volte.
+- Una voce **Da controllare** è forse già sulla fattura del suo mese: guardi prima quella fattura. Quando un tocco non basta, la riga dice perché: per chi se n’è andato non arriveranno altre fatture, oppure la contabilità di quel giorno è chiusa.
 - **Vedi la proforma** mostra la fattura di un cliente prima che esista.
 
 **Vedi anche:** [La schermata Fatturazione](help:user.invoicing.hub) · [Pagare una nota di credito](help:user.invoicing.refunds)

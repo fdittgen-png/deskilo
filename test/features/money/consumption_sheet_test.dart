@@ -7,7 +7,6 @@
 // request twice is one charge. #5248 — with Price negotiations off the deal
 // is kept but not applied: the catalogue price is shown and filed.
 import 'dart:async';
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
@@ -21,6 +20,7 @@ import 'package:deskilo/features/money/domain/price_negotiation.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/presentation/widgets/consumption_sheet.dart';
 import 'package:deskilo/features/money/providers/charge_bill_providers.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

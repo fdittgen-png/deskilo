@@ -1,6 +1,6 @@
 {
   "@@locale": "es",
-  "consumptionBilledAlready": "{month} ya está facturado. Esto irá en la factura de {next}.",
+  "consumptionBilledAlready": "Ya facturado: {month}. Esto irá en la factura de {next}.",
   "eventServiceLaterBill": "tomado el {day}, en la factura de {month}",
   "looseChargesTitle": "Aún en ninguna factura",
   "looseChargesIntro": "Estos importes están aceptados, pero la factura de su mes no los contiene. Nada cambia hasta que usted los ponga en la próxima factura.",

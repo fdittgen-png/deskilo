@@ -8983,6 +8983,7 @@ Sie verkaufen etwas, das kein Sitzplatz ist: ein Schließfach, Drucken, Kaffee. 
 - Hat jemand anderes dasselbe Feld einer Leistung geändert, während Sie sie geöffnet hatten, wird nichts überschrieben: Das Formular nennt unter dem Feld, was jetzt gespeichert ist und was Sie gesehen haben, und Sie übernehmen diesen Wert oder behalten Ihren.
 - Eine Leistung, die aus einem Bestand stammt, zeigt, wie viele noch übrig sind, oder **Ausverkauft**.
 - Um eine für ein Mitglied zu erfassen, nutzen Sie **Leistung hinzufügen** auf seiner Seite. Wählen Sie die Leistung und die Menge; die Schaltfläche nennt den Betrag. Es gilt der laufende Monat; mit **Anderer Monat** gehen Sie zurück.
+- Ist der Monat schon abgerechnet, sagt es das Formular vor dem Speichern: „Januar ist schon abgerechnet. Das kommt auf die Rechnung für Februar.“ Der Eintrag behält den Tag, an dem die Leistung genommen wurde, und dieser Tag steht auf der Rechnung.
 - **Auf unserer öffentlichen Seite zeigen**: Die öffentliche Seite, ihre Karte in Entdecken und die Suche nach Leistungen zeigen die ersten 12 öffentlichen Leistungen, in der Reihenfolge der Leistungsliste (Kategorie, dann Name). Die Liste nennt, wie viele Leistungen öffentlich sind, und markiert die, die die Seite nicht zeigt.
 - **Vergleichsbedingungen**: Ist eine Leistung öffentlich, geben Sie an, wofür der Preis gilt, was sie bietet, für wie viele Personen, wer sie nutzen darf und welche Gebühren hinzukommen. Besucher vergleichen ihren Preis nur dann mit dem eines anderen Ortes, wenn jede dieser Angaben gemacht ist, in derselben Währung; eine Angabe auf **Nicht angegeben** zeigt die Leistung für sich, nie in einer Rangfolge.
 
@@ -10405,6 +10406,8 @@ Im gerade beendeten Monat sind noch Kunden abzurechnen, und Sie stellen ihre Rec
 - Fehlt eine Angabe Ihres Betriebs, wird das einmal oben gesagt, mit einem einzigen **Ergänzen**; nichts wird ausgestellt, solange sie fehlt.
 - Was nicht erledigt wurde, bleibt in **Zu tun**, und **Für diese wiederholen** versucht es erneut, ohne etwas doppelt auszustellen.
 - Auch wer gegangen ist, steht in der Liste, mit „War Mitglied bis“ und dem Monat, bis der letzte Monat berechnet ist. Was dafür berechnet wird: [Eine Mitgliedschaft beenden](#eine-mitgliedschaft-beenden).
+- **Noch auf keiner Rechnung** erscheint über der Liste nur, solange etwas auf keiner Rechnung steht, das nach der Rechnung angenommen wurde. **Auf die Rechnung für** mit dem Monat erledigt es für einen Eintrag, eine Schaltfläche für alle eindeutigen. Der Tag bleibt, und nichts wird doppelt berechnet.
+- Ein Eintrag **Zu prüfen** steht vielleicht schon auf der Rechnung seines Monats: Sehen Sie zuerst dort nach. Wo ein Tipp nicht reicht, nennt die Zeile den Grund: Für jemanden, der gegangen ist, kommt keine weitere Rechnung, oder die Bücher dieses Tages sind geschlossen.
 - **Proforma ansehen** zeigt die Rechnung eines Kunden, bevor es sie gibt.
 
 **Siehe auch:** [Der Bildschirm Rechnungsstellung](#der-bildschirm-rechnungsstellung) · [Eine Gutschrift auszahlen](#eine-gutschrift-auszahlen)

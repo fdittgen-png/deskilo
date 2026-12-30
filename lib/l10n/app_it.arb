@@ -6553,7 +6553,7 @@
   "consumptionAdd": "Aggiungi consumo",
   "consumptionAddFor": "Aggiungi {price}",
   "consumptionAddForMember": "Aggiungi servizio per {name}",
-  "consumptionBilledAlready": "{month} è già fatturato. Questo andrà sulla fattura di {next}.",
+  "consumptionBilledAlready": "Già fatturato: {month}. Questo andrà sulla fattura di {next}.",
   "consumptionChooseService": "Scelga un servizio",
   "consumptionNoServices": "Nessun servizio attivo da registrare.",
   "consumptionOtherMonth": "Un altro mese",

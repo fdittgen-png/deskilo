@@ -13659,7 +13659,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String consumptionBilledAlready(String month, String next) {
-    return '$month è già fatturato. Questo andrà sulla fattura di $next.';
+    return 'Già fatturato: $month. Questo andrà sulla fattura di $next.';
   }
 
   @override

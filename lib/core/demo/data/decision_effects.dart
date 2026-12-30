@@ -155,10 +155,9 @@ void wireDecisionEffects(
       case EventType.serviceCharge:
         final (:cents, :quantity) = _serviceCharge(e);
         // the bill of its month may have gone out while it waited: the acceptance decides, as on the server
-        final asked = e.payload['period'] as String? ?? yearMonth(e.createdAt.year, e.createdAt.month);
-        final bill = demoOpenChargePeriod(money, e.subjectMemberId, asked);
+        final bill = demoAcceptedServiceMonth(money, e);
         ledger(e, LedgerKind.charge, LedgerCategory.service, cents, '${e.payload['name']} x$quantity',
-            occurredOn: bill == (e.payload['wanted_period'] ?? asked) ? null : e.createdAt, period: bill);
+            occurredOn: bill.day, period: bill.period);
         // #4904 -- a product consumed leaves the stock, as the server's confirmation takes it (1183)
         if (e.payload['service_id'] case final String item when quantity > 0) {
           final goods = (eventId: e.id, itemId: item, quantity: quantity);
