@@ -18,13 +18,16 @@ abstract final class ServerRpc {
 
 /// Tables read or written from more than one file.
 abstract final class ServerTable {
+  static const customerOrders = 'customer_orders';
   static const desks = 'desks';
   static const events = 'events';
   static const installationIdentity = 'installation_identity';
+  static const invoices = 'invoices';
   static const levels = 'levels';
   static const memberNotes = 'member_notes';
   static const members = 'members';
   static const offices = 'offices';
+  static const paymentIntents = 'payment_intents';
   static const planImages = 'plan_images';
   static const profiles = 'profiles';
   static const purchaseDocuments = 'purchase_documents';

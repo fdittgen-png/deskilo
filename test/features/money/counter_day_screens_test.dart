@@ -14,6 +14,7 @@ import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
 import 'package:deskilo/features/money/domain/counter_book.dart';
 import 'package:deskilo/features/money/presentation/counter_receipts_screen.dart';
 import 'package:deskilo/features/money/providers/counter_book_providers.dart';
+import 'package:deskilo/features/money/providers/counter_hanging_providers.dart';
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart' show tillDrawerPortProvider;
 import 'package:deskilo/features/money/providers/till_providers.dart';
 import 'package:deskilo/features/stock/domain/stock_page.dart';
@@ -89,6 +90,7 @@ List<Override> _overrides(DemoTill till) => [
   tillPortProvider.overrideWithValue(till),
   tillDrawerPortProvider.overrideWithValue(DemoTillDrawer()),
   counterBookPortProvider.overrideWithValue(till),
+  counterHangingPortProvider.overrideWithValue(till.hanging),
 ];
 
 Future<void> _till(WidgetTester tester, DemoTill till, Size size) async {
@@ -131,9 +133,9 @@ void main() {
       await _tap(tester, 'counter-answer-accepted');
       await _type(tester, 'counter-answer-ref', 'T-881');
       await _tap(tester, 'counter-answer-submit');
-      await _tap(tester, 'counter-complete-$_waiting');
+      await _tap(tester, 'counter-finish-$_waiting');
       expect((await till.book('ws-1')).byId(_waiting)!.finalized, isTrue, reason: 'the recovered sale is completed once');
-      expect(find.byKey(const ValueKey('counter-complete-$_waiting')), findsNothing);
+      expect(find.byKey(const ValueKey('counter-finish-$_waiting')), findsNothing);
 
       await _tap(tester, 'counter-correct-$_sale');
       await _type(tester, 'counter-correct-qty-$_sale-line-1', '1');

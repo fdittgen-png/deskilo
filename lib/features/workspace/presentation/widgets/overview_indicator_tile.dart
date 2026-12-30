@@ -15,6 +15,7 @@ import '../../domain/bi_analysis.dart';
 import '../../domain/bi_modules.dart';
 import '../../domain/bi_query.dart';
 import '../../domain/bi_result.dart';
+import '../../domain/bi_sales_from.dart';
 import '../../domain/kpi_contract.dart';
 import '../../providers/bi_providers.dart';
 import 'bi_comparison_label.dart';
@@ -118,6 +119,13 @@ extension on OverviewIndicatorTile {
       BiDirection.flat || BiDirection.unknown => KpiTrendDirection.flat,
     };
     final said = biComparisonLabel(words, l10n, provisional: compared.provisional);
-    return (direction: direction, words: said, points: points);
+    // while the month runs its pace is an estimate: it says which sales it is drawn from
+    final from = compared.provisional ? biSalesFrom(module.id, result.total.current) : null;
+    final drawn = switch (from) {
+      BiSalesFrom.invoices => l10n.biPaceInvoicesOnly(said),
+      BiSalesFrom.invoicesAndTill => l10n.biPaceWithTill(said),
+      null => said,
+    };
+    return (direction: direction, words: drawn, points: points);
   }
 }

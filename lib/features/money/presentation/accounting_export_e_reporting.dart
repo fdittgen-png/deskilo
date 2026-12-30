@@ -29,7 +29,7 @@ extension EReportingAccountingExports on AccountingExportRun {
         // a month that has lost its last entry since it was chosen gives way to the latest, as on the page
         final months = (await ref.read(frReportMonthsProvider(workspace.id).future)).months ?? events.months;
         final chosen = months.contains(reportMonth) ? reportMonth : months.firstOrNull;
-        final month = salesReportMonth(chosen, invoices);
+        final month = salesReportMonth(chosen, invoices, lastTillSale: this.till.lastSale);
         final till = await ref.read(tillInReturnsReaderProvider)?.read((workspaceId: workspace.id, from: month.from, to: month.to));
         if (!context.mounted) return;
         final report = frEReportOf(events, start: month.from, end: month.to, currency: workspace.currencyCode, till: till);

@@ -15,6 +15,7 @@ import '../../features/workspace/providers/workspace_providers.dart';
 import '../backend/operation_context.dart';
 import '../settings/settings.dart';
 import '../settings/settings_capture.dart';
+import '../time/half_day_rule.dart';
 import '../vat/tax_reference_active.dart';
 import '../vat/tax_reference_snapshot.dart';
 
@@ -39,6 +40,8 @@ Override demoWorkspaceContext(String installationId) =>
         rules,
         workspace.id,
         workspace.timezone,
+        // A demonstration has the rule from its beginning.
+        wholeDayCountsTwoFrom: workspace.wholeDayCountsTwoFrom ?? HalfDayRule.sinceEver,
       );
       return WorkspaceContext(
         identity: person.identity,

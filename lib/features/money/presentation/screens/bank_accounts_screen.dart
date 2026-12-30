@@ -155,7 +155,7 @@ class _Accounts extends ConsumerWidget {
           label: l10n.bankAccountName,
           flex: 3,
           hideable: false,
-          sortKey: (a) => a.name.toLowerCase(),
+          sortKey: (a) => a.name,
           cell: (_, a) => Text(a.name, key: ValueKey('bank-account-open-${a.id}'), overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(id: 'iban', label: l10n.paymentInstructionsIbanTitle, flex: 4, cell: (_, a) => Text(a.iban)),

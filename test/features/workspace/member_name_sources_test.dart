@@ -75,7 +75,8 @@ void main() {
   test('whoever may not read the customers keeps the names of before and asks nothing', () async {
     final (container, workspaceId) = await open([billingCustomersReadableProvider.overrideWithValue(false)]);
     final id = await plume(container, workspaceId);
-    expect((await container.read(memberNamesProvider.future)).containsKey(id), isFalse);
+    // the row of the customer stands among the members and names nobody
+    expect((await container.read(memberNamesProvider.future))[id] ?? '', isEmpty);
   });
 
   test('the names come to rest: once read, nothing reads them again by itself', () async {
@@ -98,7 +99,7 @@ void main() {
     ]);
     final id = await plume(container, workspaceId);
     container.listen(memberNamesProvider, (_, _) {});
-    expect((await container.read(memberNamesProvider.future)).containsKey(id), isFalse);
+    expect((await container.read(memberNamesProvider.future))[id] ?? '', isEmpty);
     container.read(rights.notifier).state = true;
     await container.pump();
     expect((await container.read(memberNamesProvider.future))[id], 'Atelier Plume');

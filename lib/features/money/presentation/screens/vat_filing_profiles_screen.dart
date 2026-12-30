@@ -302,7 +302,7 @@ class _Filers extends ConsumerWidget {
           id: 'office',
           label: l10n.vatFilingProfileTaxOffice,
           flex: 3,
-          sortKey: (p) => office(p).toLowerCase(),
+          sortKey: office,
           cell: (_, p) => Text(office(p), overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(

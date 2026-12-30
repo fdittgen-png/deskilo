@@ -977,6 +977,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get acctKindSupplierPayment => 'Pagamento a un fornitore';
 
   @override
+  String get acctKindTillCards => 'Incassi con carta in banca';
+
+  @override
   String get acctKindTillCorrection => 'Correzione alla cassa';
 
   @override
@@ -3212,6 +3215,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get availabilityTitle => 'Disponibilità';
 
   @override
+  String availabilityWholeDayRule(String day) {
+    return 'Dal $day una giornata si conta in base al tempo prenotato: una giornata intera usa due mezze giornate.';
+  }
+
+  @override
   String get availabilityWorkEnd => 'Fine giornata';
 
   @override
@@ -5258,6 +5266,76 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankTakeBackTitle => 'Ritirare questo pagamento?';
 
   @override
+  String get bankTillCardsBody =>
+      'Scelga i giorni di cui la banca ha pagato le vendite con carta con questo movimento. Nulla viene contato due volte come ricavo.';
+
+  @override
+  String get bankTillCardsCharge => 'Commissioni della banca';
+
+  @override
+  String bankTillCardsDay(String till, String day) {
+    return 'Vendite con carta $till, $day';
+  }
+
+  @override
+  String bankTillCardsDayOnly(String day) {
+    return 'Vendite con carta, $day';
+  }
+
+  @override
+  String bankTillCardsFee(String amount) {
+    return 'La banca ha trattenuto $amount di commissioni';
+  }
+
+  @override
+  String get bankTillCardsFits =>
+      'Suggerimento: questi giorni corrispondono esattamente all’importo';
+
+  @override
+  String get bankTillCardsMatch => 'Segna questi giorni come pagati';
+
+  @override
+  String get bankTillCardsMatched =>
+      'Le vendite con carta sono segnate come pagate.';
+
+  @override
+  String bankTillCardsOver(String amount) {
+    return 'La banca ha pagato $amount in più di questi giorni. Scelga un altro giorno, oppure annulli e registri il movimento in altro modo.';
+  }
+
+  @override
+  String get bankTillCardsRefunds => 'È stato restituito più di quanto venduto';
+
+  @override
+  String bankTillCardsRest(String amount) {
+    return 'Il resto di $amount deve ancora arrivare';
+  }
+
+  @override
+  String bankTillCardsShort(String amount) {
+    return 'La banca ha pagato $amount in meno. A cosa è dovuta la differenza?';
+  }
+
+  @override
+  String bankTillCardsSum(String chosen, String paid) {
+    return 'Scelto: $chosen · Pagato dalla banca: $paid';
+  }
+
+  @override
+  String get bankTillCardsTakeBack => 'Ritira';
+
+  @override
+  String get bankTillCardsTakeBackBody =>
+      'Se lo ritira, il movimento e tutti i suoi giorni sono di nuovo aperti e la commissione viene tolta. Il ritiro resta registrato.';
+
+  @override
+  String get bankTillCardsTakenBack =>
+      'Ritirato. Il movimento e i suoi giorni sono di nuovo aperti.';
+
+  @override
+  String get bankTillCardsTitle => 'Vendite con carta della cassa';
+
+  @override
   String bankTillDeposit(String till, String day) {
     return 'Contanti da $till, $day';
   }
@@ -5402,11 +5480,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biAfterDepreciationDefinition =>
-      'Il fatturato meno i costi operativi registrati, meno gli ammortamenti contabili degli stessi mesi. Mostrato solo quando quegli ammortamenti sono noti.';
+      'Le vendite meno i costi operativi registrati, meno gli ammortamenti contabili degli stessi mesi. Mostrato solo quando quegli ammortamenti sono noti.';
 
   @override
   String get biAfterDepreciationTitle =>
-      'Fatturato meno costi operativi e ammortamenti';
+      'Vendite meno costi operativi e ammortamenti';
 
   @override
   String biAllocationBasis(String direct, String shared, String unallocated) {
@@ -5801,14 +5879,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biContributionDefinition =>
-      'Le vendite fatturate dei mesi, al netto delle imposte (le note di credito si sottraggono), meno i costi operativi registrati degli stessi mesi.';
+      'Quanto è stato venduto nei mesi, al netto delle imposte (le note di credito e le correzioni si sottraggono), meno i costi operativi registrati degli stessi mesi.';
 
   @override
   String get biContributionNotProfit =>
       'Non è un utile: non comprende ammortamenti né stipendi, e solo le spese bancarie che ha registrato.';
 
   @override
-  String get biContributionTitle => 'Fatturato meno costi operativi registrati';
+  String get biContributionTitle => 'Vendite meno costi operativi registrati';
 
   @override
   String get biCostsOperatingDefinition =>
@@ -6606,6 +6684,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biEditorWidth => 'Larghezza';
 
   @override
+  String biEstimateInvoicesOnly(String estimate) {
+    return '$estimate Calcolato solo dalle fatture.';
+  }
+
+  @override
+  String biEstimateWithTill(String estimate) {
+    return '$estimate Calcolato dalle fatture e dalle vendite alla cassa.';
+  }
+
+  @override
   String get biEvolutionTitle => 'Evoluzione';
 
   @override
@@ -6978,6 +7066,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biOpenSource => 'Apri la fonte';
 
   @override
+  String biPaceInvoicesOnly(String change) {
+    return '$change (solo fatture)';
+  }
+
+  @override
   String biPaceVsPrevious(String change) {
     return 'A questo ritmo $change vs periodo precedente';
   }
@@ -6985,6 +7078,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String biPaceVsYearAgo(String change) {
     return 'A questo ritmo $change vs anno scorso';
+  }
+
+  @override
+  String biPaceWithTill(String change) {
+    return '$change (fatture e cassa)';
   }
 
   @override
@@ -7415,6 +7513,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biRunningLabel => 'in corso';
 
   @override
+  String get biSalesInvoicesOnly => 'Le vendite comprese sono solo le fatture.';
+
+  @override
   String get biSalesKindAccessories => 'Supplementi';
 
   @override
@@ -7519,6 +7620,18 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biSalesServiceTitle => 'Vendite per servizio';
+
+  @override
+  String get biSalesTillCurrency =>
+      'Uno scontrino della cassa è in un\'altra valuta; importi in valute diverse non si sommano, quindi non ne viene mostrato nessuno.';
+
+  @override
+  String get biSalesTillLines =>
+      'Le righe di uno scontrino della cassa mancano o non danno il suo totale. Non si può leggere quanto è stato venduto al netto delle imposte, quindi non viene mostrato alcun importe.';
+
+  @override
+  String get biSalesWithTill =>
+      'Le vendite comprese sono le fatture e le vendite alla cassa, meno le correzioni. Una fattura pagata alla cassa conta una volta sola, come fattura.';
 
   @override
   String get biSeatCentre => 'del tempo totale dei posti';
@@ -8073,6 +8186,35 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get billPackages => 'Pacchetti di giorni';
+
+  @override
+  String billPartDocuments(String amount) {
+    return 'Ancora da pagare sulle fatture: $amount';
+  }
+
+  @override
+  String billPartNotAssigned(String amount) {
+    return 'Pagamenti e crediti non ancora usati per una fattura: $amount';
+  }
+
+  @override
+  String billPartNotInvoiced(String amount) {
+    return 'Non ancora fatturato: $amount';
+  }
+
+  @override
+  String billPartRefund(String amount) {
+    return 'Da rimborsare sulle note di credito: $amount';
+  }
+
+  @override
+  String get billPartUnread =>
+      'Non è stato possibile leggere ciò che è stato usato questo mese e non è ancora fatturato: per questo non viene mostrato alcun importo.';
+
+  @override
+  String billPartWaiting(String amount) {
+    return 'Pagato e in attesa di approvazione, conta ancora come da pagare: $amount';
+  }
 
   @override
   String billParticipation(String pct) {
@@ -13550,6 +13692,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String consumptionBilledAlready(String month, String next) {
+    return 'Già fatturato: $month. Questo andrà sulla fattura di $next.';
+  }
+
+  @override
   String get consumptionChooseService => 'Scelga un servizio';
 
   @override
@@ -13561,6 +13708,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get consumptionRecorded =>
       'Consumo registrato — in attesa di conferma.';
+
+  @override
+  String consumptionRecordedLaterBill(String month, String next) {
+    return 'Registrato, in attesa di conferma. Già fatturato: $month. Questo andrà sulla fattura di $next.';
+  }
 
   @override
   String get consumptionRefusedInactive =>
@@ -13679,6 +13831,65 @@ class AppLocalizationsIt extends AppLocalizations {
   String get conversationYesterday => 'Ieri';
 
   @override
+  String get counterHangingEnded =>
+      'Chiusa senza scontrino, pagamento con carta ancora da restituire';
+
+  @override
+  String get counterHangingFinish => 'Concludere la vendita';
+
+  @override
+  String counterHangingFinishNo(String reason) {
+    return 'La vendita non può essere conclusa adesso. $reason';
+  }
+
+  @override
+  String get counterHangingGiveBack => 'Restituire il pagamento con carta';
+
+  @override
+  String counterHangingGiveBackHint(String amount) {
+    return 'DesKilo non sposta denaro. Rimborsi prima $amount sul terminale di pagamento, poi inserisca qui il riferimento della sua ricevuta. La vendita si chiude senza scontrino.';
+  }
+
+  @override
+  String counterHangingGiveBackNo(String reason) {
+    return 'Il pagamento con carta non può essere restituito adesso. $reason';
+  }
+
+  @override
+  String counterHangingGivenBack(String amount) {
+    return 'Registrato: $amount restituiti sul terminale. La vendita è chiusa.';
+  }
+
+  @override
+  String counterHangingLeft(String amount) {
+    return 'Ancora da pagare: $amount';
+  }
+
+  @override
+  String counterHangingPaid(String amount, String date) {
+    return 'La carta ha pagato $amount il $date.';
+  }
+
+  @override
+  String get counterHangingReasonUnknown =>
+      'Il server indica un motivo che questa versione dell’app non conosce. Aggiorni l’app e guardi di nuovo.';
+
+  @override
+  String get counterHangingReference =>
+      'Riferimento sulla ricevuta del terminale';
+
+  @override
+  String get counterHangingRestHint =>
+      'La carta ha pagato una parte di questa vendita. Incassi ora il resto, poi concluda la vendita.';
+
+  @override
+  String get counterHangingTitle => 'Pagato con carta, ancora senza scontrino';
+
+  @override
+  String get counterHangingUnread =>
+      'Non è stato possibile leggere le vendite pagate con carta e senza scontrino. Qui sotto potrebbero mancarne alcune.';
+
+  @override
   String counterLotsExpired(String held, String asked, String expired) {
     return 'Solo $held dei $asked richiesti sono vendibili qui: altri $expired sono scaduti. Non è stato venduto nulla.';
   }
@@ -13751,9 +13962,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String counterSaleCardWaiting(String reference) {
     return 'La risposta della carta non si definisce qui. Non richieda di nuovo la carta: la vendita attende in Scontrini, dove chi può vedere le finanze registra la risposta del terminale dal suo giornale (riferimento $reference) e la completa una sola volta.';
   }
-
-  @override
-  String get counterSaleComplete => 'Completare la vendita';
 
   @override
   String counterSaleCompleted(String number) {
@@ -21101,6 +21309,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String eventServiceLaterBill(String day, String month) {
+    return 'preso il $day, sulla fattura di $month';
+  }
+
+  @override
   String get eventSessionBelowMinimum =>
       'La sua sessione è stata annullata: meno prenotazioni del suo numero minimo';
 
@@ -22256,6 +22469,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ricostruito da fatture e pagamenti — DesKilo non tiene una contabilità in partita doppia, quindi non sono i suoi libri completi. Il suo commercialista li completa.';
 
   @override
+  String exportNoInvoiceInYear(String year) {
+    return 'Nel $year non c’è nessuna fattura. Questo file è creato dalle fatture e non conterrebbe nessuna vendita alla cassa.';
+  }
+
+  @override
   String get exportSheetNameAbout => 'Informazioni sull\'esportazione';
 
   @override
@@ -22281,6 +22499,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get exportSheetNameCheckIns => 'Presenze';
+
+  @override
+  String get exportSheetNameCounterGoodsShort => 'Merce da contare';
 
   @override
   String get exportSheetNameCreditProducts => 'Tipi di carnet';
@@ -22454,6 +22675,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get exportSheetNameTillBillPayments => 'Fatture pagate dalla cassa';
 
   @override
+  String get exportSheetNameTillCardMatches => 'Incassi con carta in banca';
+
+  @override
   String get exportSheetNameTillDepositMatches => 'Denaro della cassa in banca';
 
   @override
@@ -22485,6 +22709,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get exportSheetNameWorkspaceRoleMembers => 'Titolari dei ruoli';
+
+  @override
+  String get exportTillUnread =>
+      'Non è stato possibile leggere le vendite alla cassa, quindi non si sa se c’è qualcosa da esportare. Riprovi.';
+
+  @override
+  String exportTillYearUnread(String year) {
+    return 'Non è stato possibile leggere le vendite alla cassa. Questi sono i file per il $year, l’anno dell’ultima fattura. Qui mancherebbe un anno successivo in cui ha venduto solo la cassa.';
+  }
 
   @override
   String get exportUncertifiedSoftware =>
@@ -26989,6 +27222,60 @@ class AppLocalizationsIt extends AppLocalizations {
   String get goodsReceivedBack => 'Ricevuto indietro';
 
   @override
+  String goodsToCountBack(String quantity, String place) {
+    return '$quantity riportati · $place';
+  }
+
+  @override
+  String get goodsToCountHint =>
+      'Questi articoli sono stati venduti e pagati, ma il magazzino non ha potuto registrarlo. Conti ogni articolo al suo posto: la riga poi scompare.';
+
+  @override
+  String get goodsToCountLedgerOff =>
+      'Il magazzino non era gestito al momento della vendita.';
+
+  @override
+  String get goodsToCountLot => 'Il lotto venduto non c’era.';
+
+  @override
+  String get goodsToCountNoPlace => 'nessun posto';
+
+  @override
+  String get goodsToCountNoPlaceSet =>
+      'Non era impostato alcun posto per le vendite in cassa. Scelga il posto nelle impostazioni della cassa.';
+
+  @override
+  String get goodsToCountNotEnough => 'Ce n’erano meno di quanto venduto.';
+
+  @override
+  String get goodsToCountNotKept =>
+      'L’articolo non era più gestito a magazzino al momento della vendita. Lo gestisca di nuovo a magazzino per contarlo.';
+
+  @override
+  String goodsToCountOut(String quantity, String place) {
+    return '$quantity venduti · $place';
+  }
+
+  @override
+  String get goodsToCountPiece => 'Il pezzo venduto non c’era.';
+
+  @override
+  String goodsToCountReceipt(String number, String date) {
+    return 'Scontrino $number, $date';
+  }
+
+  @override
+  String get goodsToCountRefused =>
+      'Il magazzino non ha accettato il movimento.';
+
+  @override
+  String get goodsToCountTitle => 'Merci da contare';
+
+  @override
+  String get goodsToCountUnread =>
+      'Non è stato possibile leggere le merci da contare.';
+
+  @override
   String get goodsToDeliverTitle => 'Da consegnare';
 
   @override
@@ -27861,6 +28148,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String get handoffSave => 'Salva file e rapporto';
 
   @override
+  String handoffTillLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count righe per la cassa',
+      one: '$count riga per la cassa',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get handoffTitle => 'Prima di salvare';
 
   @override
@@ -28001,6 +28299,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get handoverTermPlaceMissing =>
       'Inserisca il luogo della condizione di consegna, per esempio Lione, su una riga di al massimo 80 caratteri.';
+
+  @override
+  String heldClassesChosenDate(String teacher) {
+    return 'Nessuna ora di $teacher: questo cliente è un’azienda di prova con una data scelta. Un’azienda reale non riceve nulla da essa.';
+  }
 
   @override
   String heldClassesNoEngagement(String teacher) {
@@ -28258,6 +28561,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get helpTopicBookingLimits => 'Limiti di prenotazione';
+
+  @override
+  String get helpTopicCardSales => 'Vendite con carta della cassa';
 
   @override
   String get helpTopicDeployment => 'Distribuire';
@@ -37202,6 +37508,70 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get looseChargeCheck =>
+      'Da controllare: guardi prima la fattura di quel mese.';
+
+  @override
+  String get looseChargeClosed =>
+      'La contabilità di quel giorno è chiusa. La riapra per mettere questo sulla prossima fattura.';
+
+  @override
+  String get looseChargeLeft =>
+      'Per questa persona non arriveranno altre fatture. Corregga l’ultima fattura per aggiungerlo.';
+
+  @override
+  String looseChargeLine(
+    String member,
+    String what,
+    String day,
+    String amount,
+  ) {
+    return '$member: $what, $day, $amount';
+  }
+
+  @override
+  String looseChargeMove(String month) {
+    return 'Metti sulla fattura di $month';
+  }
+
+  @override
+  String get looseChargesIntro =>
+      'Questi importi sono accettati, ma la fattura del loro mese non li contiene. Nulla cambia finché Lei non li mette sulla prossima fattura.';
+
+  @override
+  String looseChargesMoveAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Metti tutti i $count sulla prossima fattura',
+      one: 'Metti 1 sulla prossima fattura',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String looseChargesMoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count andranno sulla prossima fattura.',
+      one: '1 andrà sulla prossima fattura.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get looseChargesNoneMoved =>
+      'Non è stato spostato nulla: l’elenco è cambiato.';
+
+  @override
+  String get looseChargesNotMoved =>
+      'Non è stato possibile metterlo sulla prossima fattura. Riprovi.';
+
+  @override
+  String get looseChargesTitle => 'Ancora su nessuna fattura';
+
+  @override
   String get mailAddressEnterAction => 'Inserisci l\'indirizzo e-mail';
 
   @override
@@ -40625,6 +40995,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get memberTermsTitle => 'Modifiche programmate';
 
   @override
+  String get memberTimeAddMe => 'Aggiungimi';
+
+  @override
+  String get memberTimeAddMeHow =>
+      'Si aggiunga a uno dei Suoi progetti aperti e indichi a quale tariffa viene fatturata una Sua ora. Poi potrà registrare qui il Suo tempo.';
+
+  @override
   String get memberTimeAllClosed =>
       'Tutti i Suoi progetti sono chiusi. Non accettano più tempo.';
 
@@ -40659,6 +41036,17 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get memberTimeNoneHow =>
       'Registri il tempo che ha lavorato a un progetto. Qui vedrà poi se è stato accettato.';
+
+  @override
+  String get memberTimeNoneOpen => 'Nessun progetto è aperto';
+
+  @override
+  String get memberTimeNoneOpenHow =>
+      'Crei un progetto. Poi si aggiunga al progetto e registri qui il Suo tempo.';
+
+  @override
+  String get memberTimeNotBillable =>
+      'Senza tariffa su questo progetto, questo tempo viene registrato come non fatturabile.';
 
   @override
   String get memberTimeNotSaved => 'Non è stato modificato nulla. Riprovi.';
@@ -45681,6 +46069,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String partyLinkHoursChosenDate(String business) {
+    return '$business non legge nessuna ora: la Sua azienda è di prova e ha una data scelta, e un’azienda reale non riceve nulla da essa.';
+  }
+
+  @override
   String get partyLinkHoursDay => 'Primo giorno condiviso';
 
   @override
@@ -47144,6 +47537,35 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String periodCheckTaxOtherMonth(String number, String amount) {
     return '$number: $amount di imposta appartengono a un altro mese.';
+  }
+
+  @override
+  String periodCheckTillCards(
+    int count,
+    String amount,
+    String from,
+    String to,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Incassi con carta di $count giorni dal $from al $to: la banca non ha ancora versato $amount',
+      one:
+          'Incassi con carta del $from: la banca non ha ancora versato $amount',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodCheckTillCardsHelp(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Sono passati più di $days giorni.',
+      one: 'È passato più di un giorno.',
+    );
+    return '$_temp0 Apra la banca e abbini il movimento che ha pagato questi giorni. Se non c’è, chieda alla sua banca.';
   }
 
   @override
@@ -50109,7 +50531,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get projectTeamNoRateYet =>
-      'Nessuna tariffa: questo membro non può ancora registrare tempo';
+      'Nessuna tariffa: il tempo conta, ma non è fatturabile';
 
   @override
   String projectTeamRate(String rate) {
@@ -50782,6 +51204,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get projectsLogTime => 'Registrare come tempo fatturabile';
 
   @override
+  String get projectsMakeBillable => 'Rendere fatturabile';
+
+  @override
   String get projectsMargin => 'Margine';
 
   @override
@@ -50834,6 +51259,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get projectsNotBillable => 'Non fatturabile';
+
+  @override
+  String get projectsNotBillableHelp =>
+      'Non serve un prezzo. Il tempo conta nelle ore e nei costi e non va su nessuna fattura.';
 
   @override
   String projectsOfPlanned(String planned) {
@@ -50890,6 +51319,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String projectsPeriod(String starts, String ends) {
     return '$starts – $ends';
   }
+
+  @override
+  String get projectsPricedMeanwhile =>
+      'Questo tempo ha ricevuto un prezzo nel frattempo. La pagina mostra come sta ora.';
 
   @override
   String projectsRate(String label, String rate) {
@@ -55265,7 +55698,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get refusalClockOutside =>
-      'Questa attività ha una data scelta, quindi nulla va alle autorità o alla contabilità. Torni prima all’ora reale.';
+      'Questa attività ha una data scelta, quindi nulla va alle autorità, alla contabilità o ai fornitori di pagamento. Torni prima all’ora reale.';
 
   @override
   String get refusalClockReal => 'Un’attività reale ha sempre l’ora reale.';
@@ -55570,6 +56003,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un membro che è uscito ritorna come nuovo membro: lo renda attivo per riaccoglierlo.';
 
   @override
+  String get refusalMemberWaitsForJoinDecision =>
+      'Questa persona attende di essere ammessa. Lo decide la sua richiesta di adesione, tra le richieste.';
+
+  @override
   String get refusalMoneyLocaleLocked =>
       'La valuta e il paese sono fissati non appena lo spazio ha emesso un documento o registrato denaro. Non è stato salvato nulla.';
 
@@ -55774,6 +56211,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'L\'altro server non risponde. Riprovi più tardi.';
 
   @override
+  String refusalPackageNoPrice(String action) {
+    return 'Questo pacchetto non ha un prezzo e non può essere acquistato qui. Se Le serve più tempo, usi «$action» in «Le mie finanze»: la Sua attività decide sulla richiesta.';
+  }
+
+  @override
   String get refusalPayableHeld =>
       'Questa fattura è bloccata: è diversa dalla merce accettata. Una persona che approva le spese la sblocca prima del pagamento.';
 
@@ -55890,6 +56332,56 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalRosterPurchaseRunning =>
       'Questo posto è in corso di pagamento online. Attenda la fine del pagamento.';
+
+  @override
+  String get refusalSaleEnded =>
+      'Questa vendita è stata chiusa senza scontrino. Non può più essere conclusa: restituisca il pagamento con carta.';
+
+  @override
+  String refusalSaleLine(String line) {
+    return 'La riga $line del carrello non si può vendere così: l’articolo è stato modificato o ritirato, o manca il prezzo o l’IVA. Tolga la riga o faccia controllare l’articolo.';
+  }
+
+  @override
+  String get refusalSaleNotHanging =>
+      'Questa vendita ha il suo scontrino o non è nota qui. Il denaro di uno scontrino si restituisce con una correzione in Scontrini.';
+
+  @override
+  String get refusalSaleNothingBack =>
+      'Nessun pagamento con carta di questa vendita è da restituire. Forse è già stato registrato.';
+
+  @override
+  String refusalSaleReceiptIssued(String number) {
+    return 'Questa vendita ha già il suo scontrino: $number.';
+  }
+
+  @override
+  String get refusalSaleReference =>
+      'Inserisca il riferimento della ricevuta del terminale, al massimo 200 caratteri.';
+
+  @override
+  String get refusalSaleTaxBeyond =>
+      'L’IVA di questa vendita supera il totale. Controlli i prezzi e le cauzioni rese nel carrello.';
+
+  @override
+  String get refusalSaleTenderOpen =>
+      'Un pagamento con carta di questa vendita è ancora aperto. In Scontrini, registri prima la risposta del terminale o riconcili il pagamento.';
+
+  @override
+  String get refusalSaleTseClosing =>
+      'La firma di questa vendita è terminata alla chiusura della cassa. Non può più essere conclusa: restituisca il pagamento con carta.';
+
+  @override
+  String get refusalSaleTseFinal =>
+      'Questa vendita è già firmata. La concluda prima, poi restituisca il denaro con una correzione.';
+
+  @override
+  String get refusalSaleTseUnsigned =>
+      'Il modulo di sicurezza (TSE) non ha firmato questa vendita. Riprovi tra un momento; se resta non disponibile, faccia controllare la configurazione della cassa.';
+
+  @override
+  String get refusalSaleZero =>
+      'In questa vendita non c’è nulla da pagare, quindi non ha scontrino. Un carnet o un pass gratuito per le lezioni si consegna dalla pagina della persona.';
 
   @override
   String get refusalServerTakesNoBusiness =>
@@ -56804,6 +57296,50 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalSupplierRefundClosedPeriod =>
       'Questo movimento ha una data compresa in un periodo contabile chiuso: non può essere abbinato alla nota di credito. Nulla è stato modificato; solo il proprietario può riaprire il periodo.';
+
+  @override
+  String get refusalTillCardsChanged =>
+      'Questi giorni sono cambiati nel frattempo, o qualcuno li ha già segnati come pagati. Controlli la lista e scelga di nuovo.';
+
+  @override
+  String get refusalTillCardsClosedPeriod =>
+      'Il movimento è datato in un periodo chiuso. Si può cambiare solo quando il proprietario riapre quel periodo.';
+
+  @override
+  String get refusalTillCardsCurrency =>
+      'Il movimento è in una valuta diversa da quella della cassa. Lo registri in altro modo.';
+
+  @override
+  String get refusalTillCardsDifference =>
+      'La banca ha pagato meno di questi giorni. Indichi se la differenza è la sua commissione o deve ancora arrivare.';
+
+  @override
+  String get refusalTillCardsMoneyOut =>
+      'Il denaro uscito dal conto non può pagare vendite con carta. Registri questo movimento come costo.';
+
+  @override
+  String get refusalTillCardsNoCharges =>
+      'La categoria «Spese bancarie» non è in uso. La riattivi nelle categorie di spesa, poi riprovi.';
+
+  @override
+  String get refusalTillCardsNoDays =>
+      'Scelga almeno un giorno di vendite con carta.';
+
+  @override
+  String get refusalTillCardsNotOpen =>
+      'Qualcuno ha già deciso su questo movimento. Lo riapra nell’elenco per vedere il risultato.';
+
+  @override
+  String get refusalTillCardsNothing =>
+      'Questo movimento non porta più vendite con carta. Forse qualcuno le ha già ritirate.';
+
+  @override
+  String get refusalTillCardsSupplierRefund =>
+      'Questo movimento è il rimborso di un fornitore. Annulli prima quello.';
+
+  @override
+  String get refusalTillCardsTooMuch =>
+      'La banca ha pagato più di questi giorni. Scelga un altro giorno o registri il movimento in altro modo.';
 
   @override
   String get refusalTillDepositClosedPeriod =>
@@ -60936,6 +61472,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get searchWordsPageItems =>
       'non in vendita, solo acquistato, vendo questo articolo, acquisto questo articolo, gratis, gratuito, omaggio, regalo, materiale di consumo';
+
+  @override
+  String get searchWordsSettingBankCardDaysUnpaid =>
+      'pos, bancomat, terminale delle carte';
 
   @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>
@@ -65090,6 +65630,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il numero massimo di righe di un lotto di valutazioni del commercialista, una per bene. Un file più grande è rifiutato per intero; lo divida prima di importare.';
 
   @override
+  String get settingHintBankCardDaysOffered =>
+      'Quanti giorni prima di un movimento bancario possono risalire gli incassi con carta della cassa proposti nella scelta.';
+
+  @override
+  String get settingHintBankCardDaysUnpaid =>
+      'Dopo quanti giorni il controllo del mese segnala gli incassi con carta della cassa che la banca non ha ancora versato.';
+
+  @override
   String get settingHintBankImportMaxBytes =>
       'Un file più grande viene rifiutato per intero prima di essere letto.';
 
@@ -65969,6 +66517,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelAssetsValuationMaxRows =>
       'Righe di valutazione per lotto';
+
+  @override
+  String get settingLabelBankCardDaysOffered =>
+      'Un movimento bancario può pagare gli incassi con carta degli ultimi';
+
+  @override
+  String get settingLabelBankCardDaysUnpaid =>
+      'Gli incassi con carta della cassa sono in ritardo dopo';
 
   @override
   String get settingLabelBankImportMaxBytes =>
@@ -75893,7 +76449,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get systemDateRealWord => 'Ora reale';
 
   @override
+  String systemDateReallyMade(String moment) {
+    return 'Creato in realtà il $moment';
+  }
+
+  @override
   String get systemDateReset => 'Torna all’ora reale';
+
+  @override
+  String get systemDateResetAsk =>
+      'Riportare questa attività all’ora reale? Ciò che è stato creato alla data scelta resta.';
 
   @override
   String get systemDateRowHint =>
@@ -75916,6 +76481,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String systemDateStopped(String day, String job) {
     return 'Il $day non si è potuto finire. Questo lavoro si è fermato: $job. L’azienda si trova al giorno prima e nulla di quel giorno è rimasto. Corregga la causa e riprovi il giorno.';
   }
+
+  @override
+  String get systemDateStuck => 'Attività di prova con un giorno bloccato';
 
   @override
   String get systemDateTakenBack => 'Annullato con il giorno';
@@ -75941,6 +76509,16 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String systemDateWasChanged(String moment) {
     return 'Cambiata il $moment, ora reale';
+  }
+
+  @override
+  String systemDateWasChangedBy(String moment, String name) {
+    return 'Cambiata il $moment, ora reale, da $name';
+  }
+
+  @override
+  String systemDateWasChangedByGone(String moment) {
+    return 'Cambiata il $moment, ora reale, da una persona che ora non è in questa attività';
   }
 
   @override
@@ -79584,6 +80162,15 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get tillCardPaidKept =>
+      'La vendita è conservata, ma non ha ancora uno scontrino. Non addebiti di nuovo la carta. Concluda la vendita qui, o più tardi in Scontrini: lì è in cima.';
+
+  @override
+  String tillCardPaidTitle(String amount) {
+    return 'La carta ha pagato $amount';
+  }
+
+  @override
   String get tillCashExact => 'Importo esatto';
 
   @override
@@ -80875,7 +81462,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillLayoutKindKeypad => 'Tastierino numerico';
 
   @override
-  String get tillLayoutKindPasses => 'Abbonamenti dello studio';
+  String get tillLayoutKindPasses => 'Abbonamenti e carnet';
 
   @override
   String get tillLayoutKindTotal => 'Totale e resto';
@@ -82369,6 +82956,45 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String titleDashDetail(String first, String second) {
     return '$first — $second';
+  }
+
+  @override
+  String get toPayNotRead => 'Non letto';
+
+  @override
+  String toPayOfWhole(String amount) {
+    return 'su $amount';
+  }
+
+  @override
+  String get toPayPaidEmpty => 'Non è ancora stato pagato nulla.';
+
+  @override
+  String get toPayPaidHeading => 'Pagato';
+
+  @override
+  String toPayPaidTo(String name) {
+    return 'Pagato a $name';
+  }
+
+  @override
+  String toPayShown(int shown, int total) {
+    return '$shown di $total mostrati';
+  }
+
+  @override
+  String toPayTotal(String amount) {
+    return 'Ancora da pagare: $amount';
+  }
+
+  @override
+  String toPayTotalHeld(String amount, String held) {
+    return 'Ancora da pagare: $amount, di cui $held in sospeso';
+  }
+
+  @override
+  String toPayTotalUnknown(String currency) {
+    return 'Totale in $currency sconosciuto: un importo non è leggibile';
   }
 
   @override
@@ -84068,6 +84694,28 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get vatReportPositions => 'Posizioni';
+
+  @override
+  String vatReportTill(String name) {
+    return 'Cassa $name';
+  }
+
+  @override
+  String get vatReportTillUnread =>
+      'L’elenco non è stato creato: non è stato possibile leggere le vendite della cassa e, senza di esse, non corrisponderebbe alla dichiarazione. Riprovi.';
+
+  @override
+  String vatReportTillUnsplit(int count, String numbers, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count scontrini della cassa non indicano alcuna aliquota IVA e non sono né in questo elenco né nella dichiarazione: $numbers, $amount in totale.',
+      one:
+          '$count scontrino della cassa non indica alcuna aliquota IVA e non è né in questo elenco né nella dichiarazione: $numbers, $amount.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get vatReportTotals => 'Totali del periodo';

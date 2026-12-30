@@ -395,6 +395,7 @@ void main() {
         'helpTopicTwoRecords': l10n.helpTopicTwoRecords,
         'helpTopicAlreadyHere': l10n.helpTopicAlreadyHere,
         'helpTopicSupplierTold': l10n.helpTopicSupplierTold,
+        'helpTopicCardSales': l10n.helpTopicCardSales,
         'helpTopicReportedPayments': l10n.helpTopicReportedPayments,
       };
       // The map above is written by hand, so it can fall behind the ARB

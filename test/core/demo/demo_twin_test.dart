@@ -114,8 +114,10 @@ void main() {
     expect(devLevels.map((l) => l.name), prodLevels.map((l) => l.name));
     final devMembers = await container.read(workspaceRepositoryProvider).fetchMembers(demoTwinSpaceId);
     final prodMembers = await fixture.workspaces.fetchMembers('ws-1');
-    expect(devMembers.map((m) => m.id).toSet(), containsAll(prodMembers.map((m) => m.id)),
+    expect(devMembers.map((m) => m.id).toSet(), containsAll([for (final m in prodMembers) if (!m.isOnlyCustomer) m.id]),
         reason: 'every production member is a member of the twin (0185, prod ⊆ dev)');
+    expect(devMembers.where((m) => m.isOnlyCustomer), isEmpty,
+        reason: 'who is only a customer has no login, and stays with the business that bills them');
     expect(fixture.twin.reservations.reservations, isEmpty);
     expect(fixture.twin.events.events, isEmpty);
     expect(fixture.twin.money.invoices, isEmpty);

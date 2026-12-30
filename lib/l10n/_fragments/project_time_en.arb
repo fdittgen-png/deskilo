@@ -56,6 +56,22 @@
   "@memberTimeNoProjectHow": {
     "description": "Time of members on projects: memberTimeNoProjectHow."
   },
+  "memberTimeAddMe": "Add me",
+  "@memberTimeAddMe": {
+    "description": "Time of members on projects: memberTimeAddMe."
+  },
+  "memberTimeAddMeHow": "Add yourself to one of your open projects and say what an hour of yours is invoiced at. Then you can record your time here.",
+  "@memberTimeAddMeHow": {
+    "description": "Time of members on projects: memberTimeAddMeHow."
+  },
+  "memberTimeNoneOpen": "No project is open",
+  "@memberTimeNoneOpen": {
+    "description": "Time of members on projects: memberTimeNoneOpen."
+  },
+  "memberTimeNoneOpenHow": "Create a project. Then add yourself to it and record your time here.",
+  "@memberTimeNoneOpenHow": {
+    "description": "Time of members on projects: memberTimeNoneOpenHow."
+  },
   "memberTimeAllClosed": "All your projects are closed. They take no more time.",
   "@memberTimeAllClosed": {
     "description": "Time of members on projects: memberTimeAllClosed."
@@ -92,6 +108,10 @@
   "@memberTimeClosed": {
     "description": "Time of members on projects: memberTimeClosed."
   },
+  "memberTimeNotBillable": "Without a rate on this project, this time is recorded as not billable.",
+  "@memberTimeNotBillable": {
+    "description": "Under the project in the form of a member's own time: they have no rate there, so the time is recorded but nobody is billed for it."
+  },
   "memberTimeNoRate": "You cannot record time on this project yet. Whoever looks after the project must enter your rate first.",
   "@memberTimeNoRate": {
     "description": "Time of members on projects: memberTimeNoRate."
@@ -125,7 +145,7 @@
   "@projectTeamNoRate": {
     "description": "Time of members on projects: projectTeamNoRate."
   },
-  "projectTeamNoRateYet": "No rate: this member cannot record time yet",
+  "projectTeamNoRateYet": "No rate: time counts but is not billable",
   "@projectTeamNoRateYet": {
     "description": "Time of members on projects: projectTeamNoRateYet."
   },

@@ -223,6 +223,7 @@ Quiere saber dónde está cada ajuste y quién puede cambiarlo.
 
 - Quien tiene el derecho de gestionar miembros pausa una membresía, la reactiva y cambia la suscripción. Si su empresa hace confirmar un cambio así, este espera hasta que alguien haya decidido. Lo que ocurre cuando se acaban los días y la copropiedad corresponden al propietario. Los administradores fijan los límites de reserva.
 - La membresía de un propietario no se pausa: antes traspasa la empresa. La cuenta de un propietario o de un copropietario no se convierte en quiosco.
+- Quien espera ser admitido lo es por la decisión de ingreso. Lo mismo vale para quien se fue y es readmitido: si su empresa hace confirmar los ingresos, espera entre las solicitudes, y quien lo pidió no decide solo. Una vez admitido, tiene lo que tiene un miembro nuevo. Si se rechaza la solicitud, su ficha queda como estaba.
 - Nunca puede cambiar sus propios límites ni su copropiedad.
 - La mayoría de estas filas solo se ofrecen para miembros activos.
 
@@ -628,6 +629,7 @@ Vende algo que no es un puesto: una taquilla, impresión, café. Lo da de alta u
 - Si otra persona cambió el mismo campo de un servicio mientras usted lo tenía abierto, no se sobrescribe nada: el formulario indica debajo del campo lo que está guardado ahora y lo que usted vio, y usted toma ese valor o conserva el suyo.
 - Un servicio que procede de un stock muestra cuántas unidades quedan, o **Agotado**.
 - Para registrar uno a un miembro, use **Añadir un servicio** en su ficha. Elija el servicio y la cantidad; el botón nombra el importe. El mes es el actual; **Otro mes** permite volver atrás.
+- Cuando el mes ya está facturado, el formulario lo dice antes de guardar: «Ya facturado: enero. Esto irá en la factura de febrero.» La entrada conserva el día en que se tomó el servicio, y ese día figura en la factura.
 - **Mostrar en nuestra página pública**: la página pública, su ficha en Descubrir y la búsqueda por servicio recogen los 12 primeros servicios públicos, en el orden de la lista de servicios (categoría y luego nombre). La lista indica cuántos servicios son públicos y señala los que la página no muestra.
 - **Condiciones de comparación**: una vez público un servicio, indique por qué se entiende su precio, qué ofrece, para cuántas personas, quién puede contratarlo y los cargos adicionales. Los visitantes solo comparan su precio con el de otro lugar si se indica cada una de estas condiciones, en la misma moneda; una condición en **No indicado** muestra el servicio por separado, nunca clasificado.
 
@@ -686,6 +688,7 @@ Alquila equipamiento junto con un puesto, como un monitor o una silla, y cobra u
 **Conviene saber**
 
 - La lista muestra cada suplemento como un importe «por media jornada», o **Sin suplemento**.
+- El suplemento se cobra por cada media jornada de uso del puesto: un día entero lo cuesta dos veces.
 - Igual que los servicios, los accesorios se desactivan, nunca se eliminan.
 - La función debe estar activada en [Funciones](help:user.features.switch).
 

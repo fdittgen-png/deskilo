@@ -1,0 +1,11 @@
+{
+  "@@locale": "de",
+  "biSalesWithTill": "Die Verkäufe darin sind die Rechnungen und die Verkäufe an der Kasse, abzüglich Korrekturen. Eine an der Kasse bezahlte Rechnung zählt einmal, als Rechnung.",
+  "biSalesInvoicesOnly": "Die Verkäufe darin sind nur die Rechnungen.",
+  "biSalesTillCurrency": "Ein Beleg der Kasse lautet auf eine andere Währung; Beträge in verschiedenen Währungen werden nicht addiert, daher wird keiner angezeigt.",
+  "biSalesTillLines": "Die Positionen eines Belegs der Kasse fehlen oder ergeben nicht seine Summe. Was ohne Steuer verkauft wurde, lässt sich daraus nicht lesen, daher wird kein Betrag angezeigt.",
+  "biEstimateInvoicesOnly": "{estimate} Nur aus Rechnungen hochgerechnet.",
+  "biEstimateWithTill": "{estimate} Aus den Rechnungen und den Verkäufen an der Kasse hochgerechnet.",
+  "biPaceInvoicesOnly": "{change} (nur Rechnungen)",
+  "biPaceWithTill": "{change} (Rechnungen und Kasse)"
+}

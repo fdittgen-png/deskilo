@@ -41,7 +41,7 @@ begin
     || jsonb_build_object('changes', (select coalesce(jsonb_agg(jsonb_strip_nulls(jsonb_build_object('id', c.id, 'number', c.number, 'side', c.side, 'kind', c.kind,
           'made_at', c.made_at, 'reason', nullif(c.reason, ''), 'agreed_at', c.agreed_at, 'automatic', case when c.automatic and c.side <> p_side then true end,
           'can_answer', v_runs and c.side <> p_side, 'limits', case when c.side <> p_side then c.limits end,
-          'terms', case when c.kind = 'revise' then case when c.side = p_side then c.payload else public.interworkspace_matched(p_order.line_matches, c.side, c.payload, m.terms) end end)) order by c.made_at, c.side), '[]')
+          'terms', case when c.kind = 'revise' then case when c.side = p_side then c.payload else public.interworkspace_matched(p_order.line_matches, c.side, c.payload, m.terms) end end)) order by public.interworkspace_change_moment(c, p_order), c.side), '[]')
         from public.interworkspace_changes c where c.order_id = p_order.id and c.state = 'pending'),
       'answered', (select coalesce(jsonb_agg(jsonb_strip_nulls(jsonb_build_object('number', c.number, 'side', c.side, 'kind', c.kind, 'state', c.state,
           'refusal', nullif(c.refusal, ''), 'reason', nullif(c.answer_reason, ''), 'answered_at', c.answered_at,

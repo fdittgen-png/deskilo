@@ -20,7 +20,7 @@ StatusTone _memberStatusTone(MemberStatus status) => switch (status) {
   MemberStatus.active => StatusTone.ok,
   MemberStatus.paused => StatusTone.warn,
   MemberStatus.pending => StatusTone.info,
-  MemberStatus.exited => StatusTone.neutral,
+  MemberStatus.exited || MemberStatus.customer => StatusTone.neutral,
 };
 
 /// [member]'s state as a worded chip.

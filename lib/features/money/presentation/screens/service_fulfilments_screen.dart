@@ -212,7 +212,7 @@ class _EngagementsTable extends StatelessWidget {
         label: l10n.engagementFieldDescription,
         flex: 4,
         hideable: false,
-        sortKey: (e) => e.scope.description.toLowerCase(),
+        sortKey: (e) => e.scope.description,
         cell: (_, e) => Text(e.scope.description, key: ValueKey('engagement-row-${e.id}'), overflow: TextOverflow.ellipsis),
       ),
       RecordColumn(
@@ -227,7 +227,7 @@ class _EngagementsTable extends StatelessWidget {
         label: l10n.invoicingColCustomer,
         flex: 3,
         staysBeside: false,
-        sortKey: (e) => _customer(e).toLowerCase(),
+        sortKey: _customer,
         cell: (_, e) => Text(_customer(e), overflow: TextOverflow.ellipsis),
       ),
       RecordColumn(

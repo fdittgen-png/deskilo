@@ -21,6 +21,10 @@ typedef DemoTillAccounts = ({
   BookRole Function(BookRole goods, BookRole otherwise, DateTime day, {String? qualifier}) goodsRole,
 });
 
+/// Card sales of one day and till a movement of the bank paid, as the books read them: [cents] below zero takes an earlier
+/// one back, both on the day the money arrived.
+typedef DemoCardsPaid = ({String id, String? tillId, DateTime day, int cents, DateTime receivedOn, String reference});
+
 /// The till beside the invoices, as the figures take it.
 typedef DemoTillKpi = ({int salesMinor, int correctionsMinor, int sales, int receivedMinor});
 
@@ -120,6 +124,17 @@ class DemoTillFigures {
     );
   }
 
+  /// What the till sold in the months [from] to [to] (`YYYY-MM`), net and less its corrections; null where the business
+  /// never sold at one. The receipts are those of [soldNet], so the costs and the limit cannot say different sums.
+  int? netOf(String from, String to) {
+    final all = soldNet;
+    if (!all.any((r) => r.sale)) return null;
+    bool asked(String month) => month.compareTo(from) >= 0 && month.compareTo(to) <= 0;
+    return all
+        .where((r) => asked(yearMonth(r.day.year, r.day.month)))
+        .fold<int>(0, (a, r) => a + r.goods + r.services);
+  }
+
   /// Whether the books hold [receipt]: its day is closed.
   bool inBooks(CounterBookReceipt receipt) =>
       _closed(receipt.number, demoDayOf(receipt.finalizedAt!), sale: receipt.isSale);
@@ -188,6 +203,54 @@ class DemoTillFigures {
     );
   }
 
+  /// The till from [from] to [to] day by day, by the server's rule: one entry for each closed day of a till, for each day of
+  /// a till nobody closed and for each correction, with its rates.
+  TillVatDays vatDays(DateTime from, DateTime to) {
+    final numbers = {for (final r in _finished) r.id: r.number};
+    final docs = <(String, DateTime, String), List<DemoTillReceipt>>{};
+    for (final r in _finished) {
+      final day = _dayOf(r);
+      if (day.isBefore(from) || day.isAfter(to)) continue;
+      final close = (_drawer?.closedDays ?? const <DayReport>[])
+          .where((d) => _drawer!.receiptsOf(d.dayCloseId).contains(r.number))
+          .firstOrNull;
+      final own = r.kind == 'correction' ? r.number : close?.number ?? '';
+      docs.putIfAbsent((own, day, _tillOf(r)), () => []).add(r);
+    }
+    return TillVatDays(
+      days: [
+        for (final MapEntry(key: (own, day, till), value: receipts) in docs.entries)
+          TillVatDay(
+            day: day,
+            till: till,
+            number: own.isEmpty ? receipts.first.number : own,
+            reverses: numbers[receipts.first.correctsId] ?? '',
+            receipts: receipts.length,
+            currency: _t.currency,
+            open: _drawer != null && !_closed(receipts.first.number, day, sale: receipts.first.kind == 'sale'),
+            rates: _ratesOf(receipts),
+          ),
+      ],
+    );
+  }
+
+  /// The name of the till [r] was made at; a correction stands at the till of its sale.
+  String _tillOf(DemoTillReceipt r) => _drawer?.nameOfTill(r.tillId ?? _s.book[r.correctsId]?.tillId) ?? '';
+
+  /// What [receipts] come to at each rate, the highest first; the category is the business's own.
+  List<TillVatRate> _ratesOf(List<DemoTillReceipt> receipts) {
+    final sums = <num, ({int gross, int tax})>{};
+    for (final s in receipts.expand(_soldOn)) {
+      final seen = sums[s.percent] ?? (gross: 0, tax: 0);
+      sums[s.percent] = (gross: seen.gross + s.gross, tax: seen.tax + s.tax);
+    }
+    return [
+      for (final percent in sums.keys.toList()..sort((a, b) => b.compareTo(a)))
+        if (sums[percent]! case (:final gross, :final tax))
+          (percent: percent.toDouble(), category: '', netCents: gross - tax, grossCents: gross),
+    ];
+  }
+
   /// The first day of every month the till sold or took back something in.
   List<DateTime> get months => {for (final r in _finished) DateTime(_dayOf(r).year, _dayOf(r).month)}.toList()..sort();
 
@@ -210,6 +273,40 @@ class DemoTillFigures {
           ],
         ),
   ];
+
+  /// The card sales of the closed days that none of [paid] paid whole, the oldest first, each with what is still to come.
+  List<({DateTime day, int cents})> cardsOpen(Iterable<DemoCardsPaid> paid) => [
+    for (final s in _drawer?.cardSales() ?? const <({String tillId, String till, String day, int minor})>[])
+      if (DateTime.parse('${s.day}T00:00:00Z') case final day)
+        if (paid.where((p) => p.tillId == s.tillId && p.day == day).fold(s.minor, (left, p) => left - p.cents)
+            case final left when left != 0)
+          (day: day, cents: left),
+  ];
+
+  /// The entries of the card sales [paid] by the bank: the whole takings leave the card receipts, named by the closing of
+  /// their day; the charge the bank kept is an entry of its own.
+  List<Posting> cardPostings(Iterable<DemoCardsPaid> paid, DemoTillAccounts book) => [
+    for (final p in paid)
+      Posting(
+        journal: PostingJournal.bank,
+        date: p.receivedOn,
+        kind: PostingKind.tillCards,
+        documentId: p.id,
+        documentNumber: _closingOf(p.day),
+        valueDate: p.receivedOn,
+        bankReference: p.reference,
+        lines: [
+          ?_line(book, BookRole.bank, p.cents, p.receivedOn),
+          ?_line(book, BookRole.cardReceipts, -p.cents, p.receivedOn),
+        ],
+      ),
+  ];
+
+  /// The number the closing of [day] has; the day itself where none has one.
+  String _closingOf(DateTime day) {
+    final text = day.toIso8601String().substring(0, 10);
+    return _drawer?.closedDays.where((d) => d.businessDate == text).firstOrNull?.number ?? text;
+  }
 
   /// The entry of the closed day [d].
   Posting _day(DayReport d, DemoTillAccounts book, String Function(num percent) groupOf) {

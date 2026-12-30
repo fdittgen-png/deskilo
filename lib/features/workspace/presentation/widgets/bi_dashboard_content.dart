@@ -14,6 +14,7 @@ import '../../domain/bi_modules.dart';
 import '../../domain/bi_query.dart';
 import '../../domain/bi_report_content.dart';
 import '../../domain/bi_result.dart';
+import '../../domain/bi_sales_from.dart';
 import '../../domain/kpi_classes.dart' show heldKpiIds;
 import '../../domain/kpi_contract.dart';
 import '../../domain/kpi_session_sales.dart' show isSessionSalesKpi;
@@ -298,6 +299,13 @@ class _DashboardBuilder {
       ? sessionNoneText(l10n, module.id, result.total.current)
       : null;
 
+  /// [estimate] with the sales it is drawn from behind it; a figure that holds none keeps its sentence.
+  String _drawnFrom(String estimate) => switch (biSalesFrom(module.id, result.total.current)) {
+    BiSalesFrom.invoices => l10n.biEstimateInvoicesOnly(estimate),
+    BiSalesFrom.invoicesAndTill => l10n.biEstimateWithTill(estimate),
+    null => estimate,
+  };
+
   BiDashboardContent build() {
     final chipList = chips();
     final forecast = forecastOf(series, aggregation: agg);
@@ -336,9 +344,9 @@ class _DashboardBuilder {
       provisionalNote: chipList.isNotEmpty && provisional
           ? l10n.biProvisionalNote
           : null,
-      runRate: rate == null ? null : l10n.biRunRate(format(rate.projected)),
+      runRate: rate == null ? null : _drawnFrom(l10n.biRunRate(format(rate.projected))),
       projectionBasis: forecast != null
-          ? (l10n.biProjectionBasis(forecast.basis))
+          ? _drawnFrom(l10n.biProjectionBasis(forecast.basis))
           : (l10n.biProjectionNotEnough(series.history.length, _need)),
       projectionNext: next == null
           ? null

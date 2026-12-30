@@ -282,12 +282,15 @@ class FakeBookProfileRepository implements BookProfileRepository {
         ...acquired,
         ...banked,
         ..._fromTill(m, book).where((x) => inPeriod(x.date)),
+        ...?m.till()
+            ?.cardPostings(m.cardsPaid, (code: book.code, goodsRole: book.goodsRole))
+            .where((x) => inPeriod(x.date)),
       ]..sort(comparePostings),
       book.blockers,
     );
   }
 
-  /// The closed days of the till, and the corrections of their sales.
+  /// The closed days of the till, and the corrections of their sales; what the bank paid of them is read beside it.
   List<Posting> _fromTill(DemoMoney m, PostingBook book) =>
       m.till()?.postings(
         (code: book.code, goodsRole: book.goodsRole),

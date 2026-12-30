@@ -223,6 +223,7 @@ Vuole sapere dove si trova ogni impostazione e chi può modificarla.
 
 - Chi ha il diritto di gestire i membri sospende un'iscrizione, la riattiva e cambia l'abbonamento. Se la Sua azienda fa confermare una modifica di questo tipo, essa attende finché qualcuno non ha deciso. Ciò che accade quando i giorni finiscono e la comproprietà spettano al proprietario. Gli amministratori impostano i limiti di prenotazione.
 - L'iscrizione di un proprietario non viene sospesa: prima cede l'azienda. L'account di un proprietario o di un comproprietario non diventa un chiosco.
+- Chi attende di essere ammesso lo è con la decisione di adesione. Vale anche per chi è andato via e viene ripreso: se la Sua azienda fa confermare le adesioni, attende tra le richieste, e chi ha chiesto non decide da solo. Una volta ammesso, ha ciò che ha un nuovo membro. Se la richiesta viene rifiutata, la sua scheda resta com'era.
 - Non può mai modificare i Suoi limiti né la Sua comproprietà.
 - Solo i membri attivi offrono la maggior parte di queste righe.
 
@@ -628,6 +629,7 @@ Vende qualcosa che non è un posto: un armadietto, la stampa, il caffè. Lo elen
 - Se qualcun altro ha modificato lo stesso campo di un servizio mentre Lei lo aveva aperto, nulla viene sovrascritto: il modulo indica sotto il campo che cosa è salvato ora e che cosa Lei ha visto, e Lei prende quel valore o tiene il Suo.
 - Un servizio che proviene da una scorta mostra quanti ne restano, oppure **Esaurito**.
 - Per registrarne uno per un membro, usi **Aggiungi un servizio** sulla sua pagina. Scelga il servizio e la quantità; il pulsante indica l'importo. Il mese è quello in corso; **Un altro mese** permette di tornare indietro.
+- Quando il mese è già fatturato, il modulo lo dice prima di salvare: «Già fatturato: gennaio. Questo andrà sulla fattura di febbraio.» La voce conserva il giorno in cui il servizio è stato preso, e quel giorno compare sulla fattura.
 - **Mostra sulla nostra pagina pubblica**: la pagina pubblica, la sua scheda in Scopri e la ricerca per servizio riportano i primi 12 servizi pubblici, nell'ordine dell'elenco dei servizi (categoria, poi nome). L'elenco indica quanti servizi sono pubblici e segnala quelli che la pagina non mostra.
 - **Condizioni di confronto**: una volta pubblico un servizio, indichi per cosa si intende il prezzo, cosa offre, per quante persone, chi può usufruirne e i costi aggiuntivi. I visitatori confrontano il suo prezzo con quello di un altro luogo solo se ognuna di queste condizioni è indicata, nella stessa valuta; una condizione lasciata su **Non indicato** mostra il servizio a sé, mai in classifica.
 
@@ -686,6 +688,7 @@ Noleggia attrezzatura insieme a un posto, come un monitor o una sedia, e applica
 **Da sapere**
 
 - L'elenco mostra ogni supplemento come importo «per mezza giornata», oppure **Nessun supplemento**.
+- Il supplemento si paga per ogni mezza giornata in cui il posto è usato: una giornata intera lo costa due volte.
 - Come i servizi, gli accessori si disattivano, non si eliminano mai.
 - La funzione deve essere attiva in [Funzionalità](help:user.features.switch).
 

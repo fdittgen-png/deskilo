@@ -94,6 +94,7 @@ begin
      where le.workspace_id = p_workspace_id and le.member_id = any (p_member_ids)
        and le.kind = 'credit' and le.category in ('payment', 'adjustment')
        and le.created_at < p_cutoff
+       and not exists (select 1 from public.ledger_charge_moves cm where cm.reversal_ledger_id = le.id)
        -- the credit of a cancelled rental whose charge no invoice took: the customer never owed it
        and not exists (select 1 from public.reservation_charges rc
                         where rc.ledger_reversal_id = le.id

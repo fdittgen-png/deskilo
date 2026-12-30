@@ -13,6 +13,17 @@ import '../../domain/accounting_targets_saft.dart';
 import '../../domain/book_report.dart';
 import '../accounting_export_refusals.dart';
 
+/// What the sheet says of the till: above the [files], under the French sales report, and in the row of a file.
+class ExportSheetTill {
+  const ExportSheetTill({required this.files, required this.salesReport, this.notes = const {}});
+
+  final Widget files;
+  final Widget salesReport;
+
+  /// What a file would not hold, by the id of its format.
+  final Map<String, String> notes;
+}
+
 /// Picks the accounting export (#669).
 ///
 /// The sheet's real job is not choosing a file type. It is making sure
@@ -36,7 +47,7 @@ Future<AccountingFormat?> showAccountingExportSheet(
   List<String> notices = const [],
   Map<String, FormatRefusal> refusals = const {},
   ValueChanged<ExportFix>? onFix,
-  ({Widget files, Widget salesReport})? tillSales,
+  ExportSheetTill? tillSales,
 }) async {
   if (formats.isEmpty) return null;
   final l10n = context.l10n;
@@ -88,6 +99,7 @@ Future<AccountingFormat?> showAccountingExportSheet(
                   format: format,
                   below: format.kind == ExportKind.frEReporting ? tillSales?.salesReport : null,
                   refusal: refusals[format.id],
+                  note: tillSales?.notes[format.id],
                   onFix: onFix,
                   onChosen: () => Navigator.of(context).pop(format),
                 ),
@@ -107,6 +119,7 @@ class AccountingFormatTile extends StatelessWidget {
     required this.format,
     required this.onChosen,
     this.refusal,
+    this.note,
     this.onFix,
     this.below,
   });
@@ -116,6 +129,9 @@ class AccountingFormatTile extends StatelessWidget {
   /// Called when a format that can be made is tapped.
   final VoidCallback onChosen;
   final FormatRefusal? refusal;
+
+  /// What the file would not hold, though it can be made.
+  final String? note;
 
   /// What this file alone asks and leaves out, under its row: a field stands outside the row, which makes the file when tapped.
   final Widget? below;
@@ -152,6 +168,8 @@ class AccountingFormatTile extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             ..._refused(l10n, scheme.error),
+            if (note case final note?)
+              Text(note, key: ValueKey('accounting-export-note-${format.id}'), style: TextStyle(color: scheme.error)),
             Text(_claimText(l10n), style: Theme.of(context).textTheme.bodySmall),
             // The certification note is NOT folded into the claim line.
             // "This is Portugal's own format" and "this software is not

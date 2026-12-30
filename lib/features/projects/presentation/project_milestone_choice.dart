@@ -45,7 +45,8 @@ class ProjectMilestoneField extends ConsumerWidget {
         context,
         all,
         editor.milestone,
-        isHour: editor.kind == ProjectKind.time,
+        // an hour nobody is billed for is not invoiced beside a price either
+        isHour: editor.kind == ProjectKind.time && editor.priced,
         onChosen: onChosen,
       ),
     );
@@ -169,7 +170,8 @@ Future<void> openProjectEntryMilestone(
         context,
         known,
         pick,
-        isHour: entry.kind == ProjectKind.time,
+        // without a price it cannot be invoiced beside one: it gets its own first
+        isHour: entry.kind == ProjectKind.time && !entry.unpriced,
         onChosen: refresh,
       ),
     ),

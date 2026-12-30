@@ -65,6 +65,13 @@ enum CustomerCapacity {
     'consumer' => consumer,
     _ => unknown,
   };
+
+  /// What a customer buys as: what they stated themselves ([own], as stored), else what the business says in [legal] of
+  /// its customers who stated nothing. The rule of the server's legal snapshot.
+  static CustomerCapacity stated(String? own, {required InvoiceLegal legal}) => switch (fromWire(own)) {
+    unknown => fromWire(legal.customerCapacity),
+    final said => said,
+  };
 }
 
 /// The rule set the clauses were qualified under.
@@ -282,8 +289,7 @@ class LegalClauseSnapshot {
     required TaxReferenceSet reference,
   }) {
     final member = CustomerCapacity.fromWire(memberCapacity);
-    final fallback = CustomerCapacity.fromWire(legal.customerCapacity);
-    final capacity = member != CustomerCapacity.unknown ? member : fallback;
+    final capacity = CustomerCapacity.stated(memberCapacity, legal: legal);
     final exigibility = exigibilityOf(legal, sellerCountry, reference: reference);
     return LegalClauseSnapshot(
       sellerKind: legal.sellerKind,

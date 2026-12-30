@@ -9,12 +9,14 @@ import 'package:deskilo/core/demo/data/demo_till_saturday.dart';
 import 'package:deskilo/features/money/domain/counter_book.dart';
 import 'package:deskilo/features/money/presentation/counter_receipts_screen.dart';
 import 'package:deskilo/features/money/providers/counter_book_providers.dart';
+import 'package:deskilo/features/money/providers/counter_hanging_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/demo_counter_day.dart';
 import '../../helpers/mock_providers.dart';
+import '../../helpers/no_hanging_sales.dart';
 import '../../helpers/pump_app.dart';
 
 final _en = AppLocalizationsEn();
@@ -31,7 +33,7 @@ Future<void> _open(WidgetTester tester, CounterBookPort port, Size size) async {
     tester,
     const CounterReceiptsScreen(workspaceId: 'ws-1'),
     size: size,
-    overrides: [...standardTestOverrides(), counterBookPortProvider.overrideWithValue(port)],
+    overrides: [...standardTestOverrides(), counterBookPortProvider.overrideWithValue(port), counterHangingPortProvider.overrideWithValue(const NoHangingSales())],
   );
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 200));

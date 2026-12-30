@@ -636,7 +636,8 @@ jobs:
     runs-on: ubuntu-latest
     needs: [tested, scope]
     if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
-    timeout-minutes: 30
+    # 60 when every file runs alone: 24 minutes in the night of 30 December 2026.
+    timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.bundle == 'off') && 60 || 30 }}
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
@@ -819,7 +820,8 @@ jobs:
     if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
     # #4746 — split off "money a-m and reservations", which hit its 30-minute cap three times on 9 Dec
     # 2026 (batches 51 and 62, and a lane run), right after its last test passed.
-    timeout-minutes: 30
+    # 90 when every file runs alone: with the stock tests in it, the night of 30 December 2026 was cut off at 30.
+    timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.bundle == 'off') && 90 || 30 }}
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:

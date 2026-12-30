@@ -8,8 +8,10 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../../settings/settings.dart' show SettingScope, SettingVersion;
+import '../data/demo_goods_to_count.dart';
 import '../data/demo_money.dart';
 import '../data/demo_till.dart';
+import '../data/demo_till_card_weekend.dart' show seedDemoCardWeekend;
 import '../data/demo_till_drawer.dart';
 import '../data/demo_till_saturday.dart' show seedDemoSaturday;
 import '../data/demo_till_second_person.dart';
@@ -141,10 +143,22 @@ class DemoTills {
 List<Override> demoTillOverrides(DemoTills tills, DemoStocks stocks, DemoFixture fixture) => [
   // #4811 -- a sale's goods leave the business's own stock ledger (the till checks the ledger is its business's)
   tillPortProvider.overrideWith((ref) {
-    final ledger = stocks.of(ref).ledger;
-    return tills.of(ref)..goods = (() => ledger);
+    final stock = stocks.of(ref);
+    return tills.of(ref)
+      ..goods = (() => stock.ledger)
+      ..countsFrom(demoCountIds(stock.reversals, () => stock.ledger.tillPlace?.id));
   }),
   counterBookPortProvider.overrideWith((ref) => tills.of(ref)),
+  counterHangingPortProvider.overrideWith((ref) => tills.of(ref).hanging),
+  goodsToCountPortProvider.overrideWith((ref) {
+    final till = tills.of(ref);
+    final stock = stocks.of(ref);
+    return DemoGoodsToCount(
+      store: () => till.shortGoods,
+      place: () => stock.ledger.tillPlace,
+      counts: demoCountIds(stock.reversals, () => stock.ledger.tillPlace?.id),
+    );
+  }),
   tillSalesLeftOutReaderProvider.overrideWith((ref) {
     final till = tills.of(ref);
     return DemoTillSalesCounts(
@@ -204,10 +218,13 @@ DemoSpaces<DemoTill> demoTills(
     ],
   );
   return switch (key) {
+    // the weekend before it first: the closings are numbered in the order of their days
     DemoSpaceKey.home => seedDemoSaturday(
-      till
-        ..seed()
-        ..seedGiftBaskets(),
+      seedDemoCardWeekend(
+        till
+          ..seed()
+          ..seedGiftBaskets(),
+      ),
     ), // #4367, #4372
     DemoSpaceKey.shop => seedDemoShopClosedAlone(till),
     DemoSpaceKey.leipzig => seedDemoTseCounter(

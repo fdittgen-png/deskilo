@@ -7,6 +7,7 @@ import 'package:deskilo/core/demo/data/supplier_balance_repository.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
+import 'package:deskilo/features/money/domain/to_pay.dart';
 import 'package:deskilo/features/money/providers/supplier_balance_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -66,10 +67,11 @@ void main() {
       workspaceId: 'ws',
       purchases: purchases,
     );
-    var page = await repo.fetchPayables('ws', 's');
+    const all = (list: ToPayList.open, kind: null, supplierId: 's');
+    var page = await purchases.fetchToPay('ws', all);
     var count = page.rows.length;
     while (page.next != null) {
-      page = await repo.fetchPayables('ws', 's', after: page.next);
+      page = await purchases.fetchToPay('ws', all, after: page.next);
       count += page.rows.length;
     }
     expect(count, 2101);
@@ -112,15 +114,10 @@ void main() {
             .heldCents,
         100,
       );
-      final page = await repo.fetchPayables('ws', 's');
-      expect(page.rows.map((r) => r.obligation.id).toSet(), {
-        'partial',
-        'settled',
-        'held',
-        'cancelled',
-        'other-currency',
-        'negative',
-      });
+      final page = await purchases.fetchToPay('ws', (list: ToPayList.open, kind: null, supplierId: 's'));
+      expect(page.rows.map((r) => r.obligation.id).toSet(), {'partial', 'held', 'other-currency', 'negative'});
+      final paid = await purchases.fetchToPay('ws', (list: ToPayList.paid, kind: null, supplierId: 's'));
+      expect(paid.rows.map((r) => r.obligation.id), ['settled']);
       expect(page.next, isNull);
       await expectLater(
         repo.fetchBalances('another-workspace'),

@@ -105,6 +105,7 @@ begin
        -- the credit of a match that waits for its approval pays nothing yet
        and (le.kind <> 'credit' or not public.match_credit_waits(le.id))
        and (le.kind <> 'charge' or public.ledger_charge_own_invoice(le.id) is null)
+       and not exists (select 1 from public.ledger_charge_moves cm where cm.charge_id = le.id)
        and not exists (select 1 from public.ledger_credit_moves mv
                         where le.id in (mv.from_credit_id, mv.reversal_ledger_id))
        and ((le.kind = 'charge'

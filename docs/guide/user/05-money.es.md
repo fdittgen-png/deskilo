@@ -35,6 +35,7 @@ Quiere saber cómo va el mes: lo que ha usado, lo que cuesta y lo que queda por 
 **Conviene saber**
 
 - Una mañana o una tarde reservada cuenta como media jornada, por lo que puede ver valores como 0,5 días.
+- Cuando una factura cubre el mes, el saldo es lo que sus facturas todavía piden más lo que usted ha usado y no está aún en ninguna factura. Si hay las dos cosas, la página nombra cada una con su importe.
 - Sin plan, la página dice **No tiene ningún plan** y no muestra cuota mensual ni medias jornadas, solo el saldo y lo que ha usado.
 - La tarjeta indica también la regla de su plan. Con pago por uso muestra siempre la tarifa de los días extra; con las otras dos reglas le indica que pida más a un administrador o compre un paquete cuando haya usado todos sus días.
 - Una línea marcada «pendiente de validación» espera a que alguien la confirme y todavía no se cuenta.
@@ -684,7 +685,8 @@ Quiere ver lo que el espacio todavía debe y registrar lo que se pagó.
 **Pasos**
 
 1. En **Compras**, abra la pestaña **Por pagar**, o abra [Tesorería](app:/money/cash) y toque **Por pagar**.
-2. Lea **Debido a proveedores** para las facturas aprobadas y **Debido a miembros** para los reembolsos de justificantes aprobados.
+2. Lea **Debido a proveedores** para las facturas aprobadas y **Debido a miembros** para los reembolsos de justificantes aprobados. El vencimiento más antiguo va primero, y el total cuenta todo lo pendiente. Una compra pagada en parte muestra lo que queda junto a su importe completo.
+   - **Pagado**, debajo, abre las compras ya pagadas, la última primero, cada una con su día de pago.
 3. Toque **Registrar pago** en una línea. Introduzca el **Importe pagado**, la fecha (**Pagado el**), el **Método** y, si lo desea, una **Referencia (opcional)**.
 4. Para un miembro que también debe dinero al espacio, toque en su lugar **Compensar con una factura**. Elija la **Factura**: el crédito liquida esa factura abierta en lugar de pagarse.
 5. Para aplicar el abono de un proveedor, toque **Aplicar a su factura** en el abono. Para introducir uno, véase [Registrar el abono de un proveedor](help:user.money.purchases.credit-note).
@@ -692,7 +694,7 @@ Quiere ver lo que el espacio todavía debe y registrar lo que se pagó.
 **Conviene saber**
 
 - Registre solo el dinero realmente pagado. El pago lo declara usted; el banco no lo confirma.
-- Un pago erróneo nunca se borra. Toque **Revertir** e indique el motivo. Un pago ya aplicado a una factura no puede revertirse.
+- Un pago erróneo nunca se borra. Abra **Pagado** y toque la compra. Toque **Revertir** e indique el motivo. Un pago ya aplicado a una factura no puede revertirse. La compra vuelve entonces a estar entre las pendientes.
 - Una compensación mantiene las ventas y el IVA de la factura; solo se explica su pago.
 - Un abono se aplica a una factura aprobada del mismo proveedor, también a una en espera o pagada, y nunca devuelve más de lo que la factura cobró. Lo que supere el importe pendiente se lo debe el proveedor: vea [En qué estado está una factura de proveedor](help:user.money.purchases.bill-state). Lo aplica una persona distinta de quien lo registró, y una persona distinta del miembro a quien se le debe paga, compensa o revierte un reembolso, salvo que nadie más pueda o el importe sea inferior al del ajuste **Una sola persona puede aprobar una factura de menos de**. Ese importe está en la moneda del espacio; un reembolso o un abono en otra moneda cuenta al tipo de cambio que otra persona registró para él.
 - En los ajustes del espacio, **Una segunda persona registra los pagos desde** significa que un pago de al menos ese importe no puede registrarlo la persona que aprobó la factura que paga. Un importe en otra moneda cuenta al tipo de cambio que otra persona registró para él; si no lo hay, otra persona registra el pago. 0 desactiva la regla. Si quien aprobó es la única persona que puede registrar pagos, lo registra, y eso queda en los eventos.
@@ -994,6 +996,7 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 18. Dinero pagado por una factura que aún no se puede pagar: toque el movimiento. DesKilo nombra la factura de ese proveedor por el mismo importe y dice por qué espera, por ejemplo *FN-9, 49,90 €, está retenida: difiere de la mercancía aceptada*. Toque **Abrir la factura** para leerla. Libérela, apruébela o complétela en [Compras](app:/money/purchases) y después confirme aquí el pago. **Registrar la factura del proveedor** sirve para una factura que usted aún no ha registrado.
 19. Dinero salido por una factura que es correcta y está pagada: regístrela desde el movimiento con **Registrar la factura del proveedor**, o abra el movimiento desde el que se registró, y toque **La factura es correcta y está pagada · 793,43 €**. La factura queda aprobada y el movimiento conciliado con ella. El botón aparece cuando usted puede aprobar esa factura y la factura tiene su fecha, la moneda del movimiento y exactamente el importe que queda de él. Si no, DesKilo dice por qué, por ejemplo *La factura es 10,00 € más alta.* o *A la espera de: Marc, para aprobar la factura*. Si alguien modifica la factura entretanto, no se aprueba nada y usted ve la factura como está ahora.
 20. Efectivo de una caja que alguien llevó al banco: toque el movimiento. **¿Efectivo de una caja?** muestra los cierres de las cajas cuyo efectivo aún no ha llegado, cada uno con su caja, su día y su importe. El que encaja lleva **Sugerencia: el importe y el día coinciden**; tóquelo, o toque otro. Si ninguno destaca, toque **No es una factura** y **Ha llegado efectivo de una caja** para verlos todos. Un movimiento puede traer el efectivo de varios cierres, y un cierre puede llegar en varios movimientos. Lo que queda del movimiento solo se puede registrar con **Registrar el resto como ingreso**. Toque de nuevo el movimiento y **Deshacer la conciliación con la caja** para anularlo.
+21. Lo que el banco pagó por las ventas con tarjeta de la caja: toque el movimiento, elija los días que paga y toque **Marcar estos días como pagados**. Todo el camino, con la comisión del banco y un resto por llegar, está en [Ventas con tarjeta de la caja](help:user.money.bank.cards).
 
 Una comisión bancaria, con la categoría ya elegida:
 
@@ -1040,6 +1043,33 @@ Un abono de tarjetas con la comisión que el banco retuvo:
 - Pagar una factura o deshacer ese pago requiere **Registrar pagos a miembros**; conciliar dinero recibido o registrar el pago de un cliente requiere **Emitir facturas y conciliar pagos**. Contabilizar o deshacer un gasto requiere también **Registrar pagos a miembros**; un ingreso y la comisión retenida de un abono requieren **Emitir facturas y conciliar pagos**. Solo un movimiento en la moneda de su negocio se puede contabilizar como gasto o ingreso.
 - El reembolso de un proveedor toma el menor de los dos importes: lo que queda del movimiento o lo que queda del abono. Un movimiento mayor sigue abierto con el resto, para otro abono del mismo proveedor. No se registra ningún gasto ni IVA: ya lo hizo el abono. Para deshacerlo, toque el movimiento, luego **Deshacer el reembolso** si una parte sigue abierta, y diga por qué: el proveedor vuelve a deber el importe. Dentro de un periodo contable cerrado no es posible ninguna de las dos cosas. Ambas requieren **Registrar pagos a miembros**.
 
+<!-- anchor: user.money.bank.cards -->
+### Ventas con tarjeta de la caja
+
+**Público:** Administrador/a · Propietario
+
+El banco de su terminal paga las ventas con tarjeta unos días después, a menudo varios días juntos y menos su comisión. Las ventas ya cuentan como ingreso el día en que se hicieron. Aquí solo indica qué días paga un abono del banco, para que nada cuente dos veces.
+
+**Pasos**
+
+1. Cierre primero la caja de cada día: un día solo se ofrece cuando está cerrado.
+2. Abra [Extractos bancarios](app:/money/bank) y toque el movimiento del banco. Si su importe es exactamente el de algunos días, **Ventas con tarjeta de la caja** se abre sola con esos días elegidos. Si no, toque **No es una factura** y después **Ventas con tarjeta de la caja**. En una ventana ancha, los días que coinciden están junto al movimiento.
+3. Marque los días que paga este movimiento. Debajo figuran lo que ha elegido y lo que pagó el banco.
+4. Si el banco pagó menos, indique a qué se debe la diferencia. **El banco se quedó 4,37 € como comisión** la registra como **Comisiones bancarias**. **El resto de 4,37 € aún está por llegar** la deja abierta en el último día, para un movimiento posterior.
+5. Toque **Marcar estos días como pagados**.
+
+<p><img src="images/user-money-bank-cards--f.es.jpg" width="280"></p>
+
+**Conviene saber**
+
+- Un ejemplo: el sábado se pagaron con tarjeta 420,00 € y el domingo 310,00 €, y el lunes el banco paga 725,63 €. Elija los dos días y la comisión de 4,37 €. Los dos días quedan resueltos, la comisión es un gasto y sus ventas siguen como estaban.
+- El dinero devuelto a una tarjeta se resta el día en que lo devolvió. Un día en que se devolvió más de lo que se vendió aparece en la lista por debajo de cero: márquelo con los otros días del mismo pago.
+- Si el banco pagó más que los días elegidos, elija otro día. DesKilo nunca registra la diferencia por su cuenta.
+- **Para retirarlo**, toque de nuevo el movimiento, indique un motivo y toque **Retirar**. El movimiento y sus días vuelven a estar abiertos y se quita la comisión. No es posible dentro de un periodo cerrado de la contabilidad.
+- **¿Registró antes un pago así como «Intereses u otro ingreso»?** Entonces la venta cuenta dos veces. Deshaga primero ese registro: toque el movimiento y después el símbolo de deshacer junto al registro. Luego elija aquí los días.
+- Cuando el banco no ha pagado un día al cabo de diez días, **¿Cuadra el periodo?** lo indica. En los ajustes del espacio se puede cambiar ese número de días y hasta cuándo atrás se ofrecen.
+- Hace falta el permiso **Emitir facturas y conciliar pagos**. Si dos personas asignan el mismo movimiento a la vez, solo se paga una vez.
+
 <!-- anchor: user.money.use.catalogue -->
 ### Catálogo de abonos y bonos
 
@@ -1053,7 +1083,7 @@ Todo lo que un cliente compra para usar la empresa aparece en una sola página: 
 2. Abra **Ajustes**, luego **Datos maestros** y luego **Catálogo de abonos y bonos**. **Abonos**, **Bonos** y **Usos únicos** listan lo que se ofrece; **Ya no se ofrecen** lista el resto.
 3. Toque un bono o abono del estudio para cambiarlo aquí; **Añadir un producto** crea uno, el botón de archivo deja de ofrecerlo y **Volver a ofrecer** lo recupera. Las cuotas y los tramos de tarifa, los bonos, los paquetes de días y los pases de invitado siguen abriendo la página donde se editan.
 4. En la ficha de un miembro, **Lo que tiene** muestra su abono en vigor y los usos que le quedan en cada unidad.
-5. Con la caja activada, el botón de caja de un bono o de un paquete de días indica el artículo de caja que lo vende. Vender ese artículo en la caja da al cliente el bono o las medias jornadas extra del mes; un ticket corregido las retira.
+5. Con la caja activada, el botón de caja de un bono o de un paquete de días indica el artículo de caja que lo vende. Vender ese artículo en la caja da al cliente el bono o las medias jornadas extra del mes; un ticket corregido las retira. La tecla está, tanto si el artículo se lleva en existencias como si no. No se hace un ticket de 0,00, así que la caja no vende ningún bono ni pase de clase a 0,00: quien emite las facturas los entrega desde la página de la persona, sin cargo. Un miembro no puede comprar un paquete de días sin precio; puede usar **Solicitar medias jornadas extra** en **Mis finanzas**, y su negocio decide.
 
 **Conviene saber**
 
@@ -2912,6 +2942,15 @@ Cobra con tarjeta en el mostrador, o una venta debe corregirse después, y quier
 
 **Cobrar con tarjeta** pide el total al terminal; la respuesta del terminal decide la venta: **Aceptada** la completa, **Rechazada** deja la cesta para pagarla de otro modo y **Sin respuesta** deja la venta en **A la espera de una respuesta de tarjeta** dentro de **Tickets de caja** (se abre con **Tickets** desde la caja), donde la tarjeta no se vuelve a pedir. Quien puede ver las finanzas registra lo que mostró el terminal y la venta se completa una sola vez.
 
+**La venta se comprueba antes de la tarjeta.** La caja mira las existencias, los precios y si la caja está abierta antes de preguntar al terminal. Si algo lo impide, la cesta queda como está, la caja dice por qué y nadie acerca una tarjeta al terminal.
+
+**La tarjeta ha pagado y aún no hay ticket.** La caja muestra entonces **La tarjeta pagó** con el importe y guarda la venta: no vuelva a cobrar la tarjeta. **Terminar la venta** hace el ticket, y **Siguiente cliente** deja avanzar la cola. En **Tickets de caja**, una venta así aparece la primera bajo **Pagado con tarjeta, aún sin ticket**:
+
+- **Terminar la venta** hace el ticket por el importe que pagó la tarjeta, también si la mercancía se vendió entretanto en otro lugar. Si la tarjeta pagó solo una parte, primero se cobra el resto.
+- **Devolver el pago con tarjeta** termina la venta sin ticket. DesKilo no mueve dinero: devuelva primero el importe en el terminal y escriba después la **Referencia del comprobante del terminal**. Una segunda persona lo aprueba si su negocio lo pide.
+
+Si uno de los dos caminos no es posible ahora, en su lugar aparece el motivo y lo que debe hacer.
+
 **Tickets de caja** lista lo que hizo la caja. **Corregir esta venta** emite una corrección como un ticket nuevo que cita el original, por la cantidad de cada línea indicada (como máximo lo que le queda a la línea) con un **Motivo**. **Devolver dinero** devuelve el importe de una corrección (como máximo lo que abona) y los artículos devueltos se registran contra ella; nada se devuelve dos veces.
 
 **Una segunda persona para un reembolso.** Su negocio puede pedir que otra persona apruebe el dinero devuelto: en **Segunda persona para un reembolso**, en los ajustes, está **Nunca** (mientras nadie elija otra cosa), **Siempre** o **Por encima del límite**, con el importe en **Límite de reembolso sin segunda persona**. Cuenta todo lo devuelto por la misma venta, con todas sus correcciones, y para el pago de una factura devuelto, todo lo devuelto en la caja por esa factura. La caja abre entonces la aprobación: elija quién aprueba, y esa persona introduce su PIN en este dispositivo. El reembolso continúa enseguida. **Cancelar** deja el reembolso abierto con todo lo que introdujo. Solo se ofrecen personas que pueden registrar pagos salientes, y nunca usted; tras varios PIN erróneos, sus aprobaciones quedan bloqueadas un tiempo. Si nadie más puede aprobar, usted continúa a solas, y el registro de actividad y la pista de auditoría lo indican. Una caja sin conexión no devuelve dinero: el reembolso espera a que vuelva a estar en línea.
@@ -3035,6 +3074,8 @@ Si los artículos salieron con una entrega de un pedido que todavía admite entr
 - Una devolución o corrección nunca supera lo que permite el movimiento que revierte, cuantas veces se envíe.
 - No hace ningún pago, reembolso ni abono: si hay dinero de por medio, corríjalo en la factura o en el pago al proveedor.
 - Enviar el mismo formulario otra vez tras una respuesta perdida lo registra una sola vez.
+
+**Mercancía por contar.** Cuando una venta ya pagada con tarjeta tomó artículos que no había en existencias, el artículo aparece encima de los recuentos bajo **Mercancía por contar**: cuánto, en qué lugar, en qué ticket y por qué. **Contar** abre el recuento de ese artículo en ese lugar. Tras el recuento, la línea desaparece; sin artículos así, la sección no se muestra.
 
 <!-- anchor: user.money.stock.cycle -->
 ### Recuentos cíclicos

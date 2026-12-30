@@ -182,6 +182,8 @@ mixin FakeWorkspaceMembers on FakeWorkspaceState
     // server does; one whose identity the Demo left empty keeps the name it was seeded with.
     for (final m in otherMembers)
       if (m.isManaged) m.id: m.managedIdentity.fullName.isEmpty ? nameOf(m.id) : m.managedIdentity.fullName,
+    // the row of a customer carries no name: what they are billed as stands in their billing record alone
+    for (final m in _customersFor(workspaceId)) m.id: memberNames[m.id] ?? '',
   };
   /// The people with a login who hold rights in [workspace], each with the wire names of the rights they hold now;
   /// [granted] is what the business's own roles add for a member. Somebody not active holds none.
@@ -208,20 +210,23 @@ mixin FakeWorkspaceMembers on FakeWorkspaceState
     myMember,
     for (final m in otherMembers)
       if (joinedInto[m.id] case final into?) m.copyWith(joinedInto: into) else m,
-    // a customer has no row of their own here until their record is joined: the pages learn from it where it went. As on
-    // the server, only whoever may read the customers finds it among the members.
-    for (final MapEntry(key: id, value: into) in joinedInto.entries)
-      if (!otherMembers.any((m) => m.id == id) && _readsCustomers(workspaceId))
-        Member(
-          id: id,
-          workspaceId: workspaceId,
-          userId: '',
-          isAdmin: false,
-          isOwner: false,
-          status: MemberStatus.exited,
-          joinedInto: into,
-        ),
+    ..._customersFor(workspaceId),
   ];
+
+  /// The rows of those who are only a customer of [workspaceId], a joined one with the record it went into. As on the
+  /// server, only whoever may read the customers finds them among the members; everybody else gets none.
+  Iterable<Member> _customersFor(String workspaceId) {
+    if (!_readsCustomers(workspaceId)) return const [];
+    final kept = {for (final m in customerRows(workspaceId)) m.id: m};
+    // a record that was joined keeps its row, also where no list of customers is wired
+    for (final id in joinedInto.keys) {
+      kept[id] ??= customerOnlyRow(id, workspaceId);
+    }
+    return [
+      for (final m in kept.values)
+        if (memberRow(m.id) == null) m.copyWith(joinedInto: joinedInto[m.id]),
+    ];
+  }
 
   /// The records joined into another, each with the one it went into.
   final Map<String, String> joinedInto = {};

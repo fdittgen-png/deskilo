@@ -223,6 +223,7 @@ You want to know which setting lives where, and who may change it.
 
 - Whoever holds the right to manage members pauses a membership, takes it up again and changes the subscription. If your business has such a change confirmed, it waits until somebody has decided on it. What happens when the days run out and co-ownership belong to the owner. Administrators set the booking limits.
 - An owner's membership is not paused: the owner hands the business over first. An owner's or a co-owner's account does not become a kiosk device.
+- Who waits to be let in is let in by the join decision. Somebody who left and is taken back is let in by it too: where your business confirms who joins, they wait among the requests, and the one who asked does not decide alone. Once let in, they have what a new member has. If the request is declined, their record stays as it was.
 - You can never change your own limits or co-ownership.
 - Only active members offer most of these rows.
 
@@ -628,6 +629,7 @@ You sell something that is not a seat: a locker, printing, coffee. You list it o
 - When somebody else changed the same field of a service while you had it open, nothing is overwritten: the form says under the field what is stored now and what you saw, and you take that value or keep yours.
 - A service that comes from a stock shows how many are left, or **Out of stock**.
 - To record one for a member, use **Add a service** on their page. Choose the service and the quantity; the button names the amount. The month is the current one; **Another month** lets you go back.
+- When the month is billed already, the form says so before you save: “January is billed already. This goes onto the bill for February.” The entry keeps the day it was taken on, and that day stands on the bill.
 - **Show on our public page**: the public page, its card in Discover and the search by service carry the first 12 public services, in the order of the services list (category, then name). The list says how many services are public and marks the ones the page does not show.
 - **Terms for comparison**: once a service is public, say what its price is per, what it offers, for how many, who may take it and the fees on top. Visitors compare its price with another place's only when every one of these is stated, in the same currency; a term left at **Not stated** shows the service on its own, never ranked.
 
@@ -686,6 +688,7 @@ You rent equipment with a place, such as a monitor or a chair, and charge a supp
 **Good to know**
 
 - The list shows each supplement as an amount "per half-day", or **No supplement**.
+- The supplement is charged for each half-day the place is used: a whole day costs it twice.
 - Like services, accessories are deactivated, never deleted.
 - The feature must be on in [Features](help:user.features.switch).
 

@@ -302,7 +302,7 @@ grant execute on all functions in schema pg_temp to authenticated, anon;
 select is(pg_temp.after($q$
     select pg_temp.command(format('select public.move_payment_credit_v1(%L, %L, ''theirs'', gen_random_uuid())::text', pg_temp.money('W'), pg_temp.u(12)));
     set local session_replication_role = replica;
-    update public.ledger_credit_moves set created_datetime = '2026-12-10 10:00+01' where workspace_id = pg_temp.u(10);
+    update public.ledger_credit_moves set created_datetime = '2026-12-10 10:00+01', moved_at = '2026-12-10 10:00+01' where workspace_id = pg_temp.u(10);
     set local session_replication_role = origin;
     select pg_temp.dated('2026-12-10 10:00+01');
   $q$, 'select pg_temp.december()'), '1950 applied -1200 freed 400 moved -250 received 1450 2350 clean', 'money moved to another customer leaves one and reaches the other');

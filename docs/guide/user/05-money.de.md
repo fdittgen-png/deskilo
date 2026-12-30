@@ -35,6 +35,7 @@ Sie möchten wissen, wo der Monat steht: was Sie genutzt haben, was es kostet un
 **Gut zu wissen**
 
 - Ein gebuchter Vor- oder Nachmittag zählt als halber Tag, daher sehen Sie vielleicht Werte wie 0,5 Tage.
+- Wenn eine Rechnung den Monat abdeckt, ist der Saldo das, was auf Ihren Rechnungen noch offen ist, und dazu das, was Sie genutzt haben und was noch auf keiner Rechnung steht. Gibt es beides, nennt die Seite jedes mit seinem Betrag.
 - Ohne Tarif steht dort **Sie haben keinen Tarif**, ohne Monatsgebühr und ohne halbe Tage: nur der Saldo und was Sie genutzt haben.
 - Die Karte nennt auch die Regel Ihres Tarifs. Bei Abrechnung nach Verbrauch zeigt sie immer den Satz für Zusatztage; bei den beiden anderen Regeln weist sie Sie darauf hin, eine:n Administrator:in zu fragen oder ein Paket zu kaufen, sobald alle Ihre Tage genutzt sind.
 - Eine Zeile mit dem Vermerk „wartet auf Bestätigung“ muss noch von jemandem bestätigt werden und zählt noch nicht.
@@ -684,7 +685,8 @@ Sie möchten sehen, was der Raum noch schuldet, und erfassen, was bezahlt wurde.
 **Schritte**
 
 1. Öffnen Sie in **Einkäufe** den Reiter **Zu zahlen**, oder öffnen Sie [Geld](app:/money/cash) und tippen Sie auf **Zu zahlen**.
-2. Lesen Sie **Lieferanten geschuldet** für genehmigte Rechnungen und **Den Mitgliedern geschuldet** für die Erstattungen genehmigter Belege.
+2. Lesen Sie **Lieferanten geschuldet** für genehmigte Rechnungen und **Den Mitgliedern geschuldet** für die Erstattungen genehmigter Belege. Die älteste Fälligkeit steht zuerst, und die Summe zählt alles Offene. Ein teilweise bezahlter Einkauf zeigt den Rest neben dem ganzen Betrag.
+   - **Bezahlt**, darunter, öffnet die schon bezahlten Einkäufe, den zuletzt bezahlten zuerst, jeden mit seinem Zahlungstag.
 3. Tippen Sie in einer Zeile auf **Zahlung erfassen**. Geben Sie den **Gezahlter Betrag**, das Datum (**Bezahlt am**), die **Zahlungsart** und, wenn Sie möchten, eine **Referenz (optional)** ein.
 4. Für ein Mitglied, das dem Raum ebenfalls Geld schuldet, tippen Sie stattdessen auf **Mit einer Rechnung verrechnen**. Wählen Sie die **Rechnung**: Die Forderung begleicht diese offene Rechnung, statt ausgezahlt zu werden.
 5. Um eine Lieferantengutschrift anzuwenden, tippen Sie bei der Gutschrift auf **Auf die Rechnung anwenden**. Wie Sie eine eingeben: siehe [Die Gutschrift eines Lieferanten erfassen](help:user.money.purchases.credit-note).
@@ -692,7 +694,7 @@ Sie möchten sehen, was der Raum noch schuldet, und erfassen, was bezahlt wurde.
 **Gut zu wissen**
 
 - Erfassen Sie nur Geld, das tatsächlich gezahlt wurde. Die Zahlung wird von Ihnen gemeldet; die Bank bestätigt sie nicht.
-- Eine falsche Zahlung wird nie gelöscht. Tippen Sie auf **Stornieren** und nennen Sie den Grund. Eine Zahlung, die schon einer Rechnung zugeordnet ist, kann nicht storniert werden.
+- Eine falsche Zahlung wird nie gelöscht. Öffnen Sie **Bezahlt** und tippen Sie auf den Einkauf. Tippen Sie auf **Stornieren** und nennen Sie den Grund. Eine Zahlung, die schon einer Rechnung zugeordnet ist, kann nicht storniert werden. Er steht dann wieder unter den offenen.
 - Eine Verrechnung lässt Umsatz und Umsatzsteuer der Rechnung unverändert; nur ihre Zahlung wird erklärt.
 - Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten, auch für eine gesperrte oder bezahlte, und nimmt nie mehr zurück, als die Rechnung berechnet hat. Was über den offenen Betrag hinausgeht, schuldet der Lieferant Ihnen: siehe [Wo eine Lieferantenrechnung steht](help:user.money.purchases.bill-state). Eine andere Person als die, die sie erfasst hat, wendet sie an, und eine andere Person als das Mitglied, dem sie zusteht, bezahlt, verrechnet oder storniert eine Erstattung, außer es kann sonst niemand oder der Betrag liegt unter dem der Einstellung **Eine Person darf Rechnungen allein genehmigen unter**. Dieser Betrag gilt in der Währung des Raums; eine Erstattung oder Gutschrift in einer anderen Währung zählt mit dem Wechselkurs, den eine andere Person dafür erfasst hat.
 - In den Einstellungen des Raums bedeutet **Eine zweite Person erfasst Zahlungen ab**: Eine Zahlung ab diesem Betrag kann nicht von der Person erfasst werden, die die bezahlte Rechnung genehmigt hat. Ein Betrag in einer anderen Währung zählt mit dem Wechselkurs, den eine andere Person dafür erfasst hat; sonst erfasst eine andere Person die Zahlung. 0 schaltet die Regel aus. Kann nur die genehmigende Person Zahlungen erfassen, erfasst sie sie selbst, und das bleibt in den Ereignissen.
@@ -994,6 +996,7 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 18. Geldausgang für eine Rechnung, die noch nicht bezahlt werden kann: Tippen Sie auf die Bewegung. DesKilo nennt die Rechnung dieses Lieferanten über denselben Betrag und sagt, warum sie wartet, etwa *FN-9, 49,90 €, ist angehalten: sie weicht von der angenommenen Ware ab*. Tippen Sie auf **Rechnung öffnen**, um sie zu lesen. Geben Sie sie im [Einkauf](app:/money/purchases) frei, genehmigen oder vervollständigen Sie sie dort und bestätigen Sie dann hier die Zahlung. **Lieferantenrechnung erfassen** ist für eine Rechnung, die Sie noch nicht erfasst haben.
 19. Geldausgang für eine Rechnung, die stimmt und bezahlt ist: Erfassen Sie sie von der Bewegung aus mit **Lieferantenrechnung erfassen**, oder öffnen Sie die Bewegung, von der aus sie erfasst wurde, und tippen Sie auf **Die Rechnung stimmt und ist bezahlt · 793,43 €**. Die Rechnung ist dann freigegeben und die Bewegung ihr zugeordnet. Die Schaltfläche erscheint, wenn Sie diese Rechnung freigeben dürfen und die Rechnung ihr Datum, die Währung der Bewegung und genau den Betrag hat, der von der Bewegung übrig ist. Sonst sagt DesKilo, warum, etwa *Die Rechnung ist 10,00 € höher.* oder *Wartet auf: Marc, um die Rechnung freizugeben*. Ändert jemand die Rechnung inzwischen, wird nichts freigegeben, und Sie sehen die Rechnung, wie sie jetzt ist.
 20. Bargeld aus einer Kasse, das jemand zur Bank gebracht hat: Tippen Sie auf die Bewegung. **Bargeld aus einer Kasse?** zeigt die Abschlüsse der Kassen, deren Bargeld noch nicht angekommen ist, jeweils mit Kasse, Tag und Betrag. Einer, der passt, trägt **Vorschlag: Betrag und Tag passen**; tippen Sie auf ihn oder auf einen anderen. Sticht keiner heraus, tippen Sie auf **Keine Rechnung** und **Bargeld aus einer Kasse ist eingegangen**, um alle zu sehen. Eine Bewegung kann das Bargeld mehrerer Abschlüsse bringen, und ein Abschluss kann in mehreren Bewegungen ankommen. Was von der Bewegung übrig ist, lässt sich nur mit **Den Rest als Ertrag buchen** buchen. Tippen Sie erneut auf die Bewegung und auf **Zuordnung zur Kasse rückgängig machen**, um sie zurückzunehmen.
+21. Was die Bank für Kartenumsätze der Kasse bezahlt hat: Tippen Sie auf die Bewegung, wählen Sie die Tage, die sie bezahlt, und tippen Sie auf **Diese Tage als bezahlt markieren**. Der ganze Weg, mit der Gebühr der Bank und einem Rest, der noch kommt, steht unter [Kartenumsätze der Kasse](help:user.money.bank.cards).
 
 Eine Bankgebühr, die Kategorie ist schon gewählt:
 
@@ -1040,6 +1043,33 @@ Eine Kartenauszahlung mit der Gebühr, die die Bank einbehalten hat:
 - Eine Rechnung bezahlen oder diese Zahlung zurücknehmen erfordert **Zahlungen an Mitglieder erfassen**; einen Geldeingang zuordnen oder als Zahlung eines Kunden erfassen erfordert **Rechnungen ausstellen & Zahlungen zuordnen**. Auch Kosten zu buchen oder zurückzunehmen erfordert **Zahlungen an Mitglieder erfassen**; ein Ertrag und die einbehaltene Gebühr einer Auszahlung erfordern **Rechnungen ausstellen & Zahlungen zuordnen**. Nur eine Bewegung in der Währung Ihres Unternehmens lässt sich als Kosten oder Ertrag buchen.
 - Die Erstattung eines Lieferanten nimmt den kleineren Betrag: was von der Bewegung oder was von der Gutschrift übrig ist. Eine größere Bewegung bleibt mit dem Rest offen, für eine andere Gutschrift desselben Lieferanten. Kosten und Umsatzsteuer werden nicht gebucht: Das hat die Gutschrift schon getan. Zum Zurücknehmen tippen Sie auf die Bewegung, auf **Erstattung rückgängig machen**, falls ein Teil noch offen ist, und nennen den Grund: Der Lieferant schuldet den Betrag wieder. In einem abgeschlossenen Buchungszeitraum geht beides nicht. Beides erfordert **Zahlungen an Mitglieder erfassen**.
 
+<!-- anchor: user.money.bank.cards -->
+### Kartenumsätze der Kasse
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Die Bank Ihres Kartengeräts zahlt die Kartenumsätze einige Tage später aus, oft für mehrere Tage zusammen und abzüglich ihrer Gebühr. Als Ertrag zählen die Verkäufe schon an dem Tag, an dem verkauft wurde. Hier sagen Sie nur, welche Tage eine Zahlung der Bank bezahlt. So zählt nichts doppelt.
+
+**Schritte**
+
+1. Schließen Sie zuerst die Kasse jedes Tages ab: Ein Tag wird erst angeboten, wenn er abgeschlossen ist.
+2. Öffnen Sie [Kontoauszüge](app:/money/bank) und tippen Sie auf die Bewegung der Bank. Ist ihr Betrag genau der von einigen Tagen, öffnet sich **Kartenumsätze der Kasse** von selbst, und diese Tage sind gewählt. Sonst tippen Sie auf **Keine Rechnung** und dann auf **Kartenumsätze der Kasse**. In einem breiten Fenster stehen die passenden Tage neben der Bewegung.
+3. Haken Sie die Tage an, die diese Bewegung bezahlt. Darunter steht, was Sie gewählt haben und was die Bank bezahlt hat.
+4. Hat die Bank weniger bezahlt, sagen Sie, was die Differenz ist. **Die Bank hat 4,37 € als Gebühr behalten** bucht sie als **Bankspesen**. **Der Rest von 4,37 € kommt noch** lässt sie am letzten Tag offen, für eine spätere Bewegung.
+5. Tippen Sie auf **Diese Tage als bezahlt markieren**.
+
+<p><img src="images/user-money-bank-cards--f.de.jpg" width="280"></p>
+
+**Gut zu wissen**
+
+- Ein Beispiel: Am Samstag wurden 420,00 € und am Sonntag 310,00 € mit Karte bezahlt, und am Montag zahlt die Bank 725,63 €. Wählen Sie beide Tage und die Gebühr von 4,37 €. Beide Tage sind erledigt, die Gebühr ist ein Aufwand, und Ihre Umsätze bleiben, wie sie waren.
+- Geld, das Sie auf eine Karte zurückgegeben haben, wird an dem Tag abgezogen, an dem Sie es zurückgegeben haben. Ein Tag, an dem mehr zurückgezahlt als verkauft wurde, steht unter null in der Liste: Haken Sie ihn mit den anderen Tagen derselben Zahlung an.
+- Hat die Bank mehr bezahlt als die gewählten Tage, wählen Sie einen weiteren Tag. DesKilo bucht die Differenz nie von selbst.
+- **So nehmen Sie es zurück:** Tippen Sie erneut auf die Bewegung, geben Sie einen Grund an und tippen Sie auf **Zurücknehmen**. Die Bewegung und ihre Tage sind wieder offen, und die Gebühr entfällt. In einem abgeschlossenen Zeitraum der Bücher geht das nicht.
+- **Haben Sie eine solche Zahlung früher als „Zinsen oder anderer Ertrag“ gebucht?** Dann zählt der Verkauf doppelt. Machen Sie diese Buchung zuerst rückgängig: Tippen Sie auf die Bewegung und dann auf das Symbol zum Rückgängigmachen neben der Buchung. Danach wählen Sie hier die Tage.
+- Hat die Bank einen Tag nach zehn Tagen noch nicht bezahlt, nennt ihn **Geht der Zeitraum auf?**. Die Zahl der Tage, und wie weit zurück Tage angeboten werden, lässt sich in den Einstellungen des Arbeitsbereichs ändern.
+- Dafür brauchen Sie **Rechnungen ausstellen & Zahlungen zuordnen**. Ordnen zwei Personen dieselbe Bewegung gleichzeitig zu, wird sie nur einmal bezahlt.
+
 <!-- anchor: user.money.use.catalogue -->
 ### Katalog der Mitgliedschaften und Karten
 
@@ -1053,7 +1083,7 @@ Alles, was ein Kunde kauft, um das Unternehmen zu nutzen, steht auf einer Seite:
 2. Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Katalog der Mitgliedschaften und Karten**. **Mitgliedschaften**, **Mehrfachkarten** und **Einzelnutzungen** listen, was angeboten wird; **Nicht mehr angeboten** listet den Rest.
 3. Tippen Sie auf eine Karte oder Mitgliedschaft des Studios, um sie hier zu ändern; **Produkt hinzufügen** legt eine an, die Archiv-Schaltfläche bietet sie nicht mehr an und **Wieder anbieten** nimmt sie zurück ins Angebot. Die Anteile und Preisstufen, die Karten, die Tagespakete und die Gästepässe öffnen weiterhin die Seite, auf der sie bearbeitet werden.
 4. Auf der Seite eines Mitglieds zeigt **Was es besitzt** seine laufende Mitgliedschaft und die Nutzungen, die ihm in jeder Einheit bleiben.
-5. Mit eingeschalteter Kasse legt die Kassen-Schaltfläche einer Karte oder eines Tagespakets den Kassenartikel fest, der sie verkauft. Wird dieser Artikel an der Kasse verkauft, erhält die Kundin oder der Kunde die Karte oder die zusätzlichen Halbtage des Monats; ein korrigierter Beleg nimmt sie zurück.
+5. Mit eingeschalteter Kasse legt die Kassen-Schaltfläche einer Karte oder eines Tagespakets den Kassenartikel fest, der sie verkauft. Wird dieser Artikel an der Kasse verkauft, erhält die Kundin oder der Kunde die Karte oder die zusätzlichen Halbtage des Monats; ein korrigierter Beleg nimmt sie zurück. Die Taste ist da, ob der Artikel im Bestand geführt wird oder nicht. Ein Beleg über 0,00 wird nicht erstellt, deshalb verkauft die Kasse keine Karte und keinen Kurspass zu 0,00: Wer die Rechnungen ausstellt, gibt sie auf der Seite der Person aus, ohne Belastung. Ein Tagespaket ohne Preis kann ein Mitglied nicht kaufen; es kann unter **Meine Finanzen** mit **Zusätzliche halbe Tage beantragen** anfragen, und Ihr Betrieb entscheidet.
 
 **Gut zu wissen**
 
@@ -2912,6 +2942,15 @@ Sie kassieren am Tresen mit Karte oder müssen einen Verkauf nachträglich korri
 
 **Mit Karte kassieren** fragt das Terminal nach dem Gesamtbetrag; die Antwort des Terminals entscheidet den Verkauf: **Angenommen** schließt ihn ab, **Abgelehnt** lässt den Warenkorb anders bezahlen, und bei **Keine Antwort** bleibt der Verkauf unter **Warten auf eine Kartenantwort** in den **Kassenbelegen** (über **Belege** an der Kasse), wo die Karte nie erneut angefragt wird. Wer die Finanzen sehen darf, erfasst, was das Terminal gezeigt hat, und der Verkauf wird einmal abgeschlossen.
 
+**Der Verkauf wird vor der Karte geprüft.** Die Kasse prüft Bestand, Preise und die geöffnete Kasse, bevor sie das Terminal fragt. Steht etwas im Weg, bleibt der Warenkorb, wie er ist, die Kasse nennt den Grund, und niemand hält eine Karte an das Terminal.
+
+**Die Karte hat bezahlt, und es gibt noch keinen Beleg.** Die Kasse zeigt dann **Die Karte hat bezahlt** mit dem Betrag und bewahrt den Verkauf auf: Belasten Sie die Karte nicht noch einmal. **Verkauf abschließen** erstellt den Beleg, und mit **Nächster Kunde** geht es in der Schlange weiter. In den **Kassenbelegen** steht ein solcher Verkauf ganz oben unter **Mit Karte bezahlt, noch kein Beleg**:
+
+- **Verkauf abschließen** erstellt den Beleg über den Betrag, den die Karte bezahlt hat, auch wenn die Ware inzwischen anderswo verkauft wurde. Hat die Karte nur einen Teil bezahlt, wird zuerst der Rest kassiert.
+- **Kartenzahlung zurückgeben** beendet den Verkauf ohne Beleg. DesKilo bewegt kein Geld: Geben Sie den Betrag zuerst am Terminal zurück und tragen Sie dann die **Referenz auf dem Beleg des Terminals** ein. Wo Ihr Betrieb es verlangt, gibt eine zweite Person frei.
+
+Ist einer der beiden Wege gerade nicht möglich, steht dort der Grund und was zu tun ist.
+
  Die **Kassenbelege** listen, was die Kasse erstellt hat. **Diesen Verkauf korrigieren** stellt eine Korrektur als neuen Beleg aus, der das Original nennt, für die Menge jeder genannten Zeile (höchstens, was die Zeile noch hat) mit einem **Grund**. **Geld zurückgeben** zahlt den Betrag einer Korrektur zurück (höchstens, was sie gutschreibt), die zurückgenommene Ware wird dazu erfasst; nichts wird zweimal zurückgegeben.
 
 **Eine zweite Person bei einer Rückzahlung.** Ihr Betrieb kann verlangen, dass jemand anders zurückgegebenes Geld freigibt: Unter **Zweite Person bei einer Rückzahlung** in den Einstellungen steht **Nie** (solange niemand etwas anderes wählt), **Immer** oder **Über der Grenze**, mit dem Betrag unter **Rückzahlungsgrenze ohne zweite Person**. Es zählt alles, was für denselben Verkauf über alle Korrekturen zurückgegeben wurde, und bei einer zurückgenommenen Rechnungszahlung alles, was an der Kasse für diese Rechnung zurückgegeben wurde. Die Kasse öffnet dann die Freigabe: Wählen Sie, wer freigibt; diese Person tippt ihre PIN auf diesem Gerät ein. Die Rückzahlung läuft sofort weiter. **Abbrechen** lässt die Rückzahlung mit allen Eingaben offen. Angeboten werden nur Personen, die ausgehende Zahlungen erfassen dürfen, und nie Sie selbst; nach mehreren falschen PINs sind ihre Freigaben eine Zeit lang gesperrt. Darf niemand sonst freigeben, fahren Sie allein fort, und das Aktivitätsprotokoll und der Prüfpfad halten es fest. Eine Kasse ohne Verbindung gibt kein Geld zurück: Die Rückzahlung wartet, bis sie wieder online ist.
@@ -3035,6 +3074,8 @@ Ging die Ware mit einer Lieferung zu einem Auftrag hinaus, zu dem noch geliefert
 - Eine Rückgabe oder Korrektur übersteigt nie, was die rückgängig gemachte Bewegung erlaubt, wie oft sie auch gesendet wird.
 - Dadurch wird nichts bezahlt, erstattet oder gutgeschrieben: Geht es um Geld, korrigieren Sie es in der Rechnung oder der Lieferantenzahlung.
 - Dasselbe Formular nach einer verlorenen Antwort erneut zu senden, erfasst es nur einmal.
+
+**Zu zählende Waren.** Hat ein Verkauf, den die Karte schon bezahlt hatte, Ware genommen, die der Bestand nicht hatte, steht der Artikel über den Zählungen unter **Zu zählende Waren**: wie viel, an welchem Ort, auf welchem Beleg und warum. **Zählen** öffnet die Zählung dieses Artikels an diesem Ort. Nach der Zählung verschwindet die Zeile; ohne solche Ware erscheint der Abschnitt nicht.
 
 <!-- anchor: user.money.stock.cycle -->
 ### Zyklische Zählungen

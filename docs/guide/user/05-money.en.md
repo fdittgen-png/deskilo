@@ -35,6 +35,7 @@ You want to know where the month stands: what you used, what it costs and what i
 **Good to know**
 
 - A booked morning or afternoon counts as half a day, so you may see values like 0.5 days.
+- When an invoice covers the month, the balance is what your invoices still ask plus what you used that is on no invoice yet. Where there are both, the page names each with its amount.
 - Without a plan the page says **You have no plan** and shows no monthly fee and no half-days, only the balance and what you used.
 - The card also states your plan's rule. With pay as you go it always shows the rate of extra days; with the other two rules it tells you to ask an administrator or to buy a package once all your days are used.
 - A line marked "pending validation" is waiting for someone to confirm it and is not counted yet.
@@ -684,7 +685,8 @@ You want to see what the space still owes, and record what was paid.
 **Steps**
 
 1. In **Purchases**, open the **To pay** tab, or open [Cash](app:/money/cash) and tap **To pay**.
-2. Read **Owed to suppliers** for approved bills and **Owed to members** for the reimbursements of approved receipts.
+2. Read **Owed to suppliers** for approved bills and **Owed to members** for the reimbursements of approved receipts. The oldest due date comes first, and the total counts every open one. A purchase paid in part shows what is left beside its whole amount.
+   - **Paid**, below, opens the purchases already paid, the last one first, each with its day of payment.
 3. Tap **Record payment** on a line. Enter the **Amount paid**, the date (**Paid on**), the **Method** and, if you wish, a **Reference (optional)**.
 4. For a member who also owes the space, tap **Offset against an invoice** instead. Choose the **Invoice**: the claim settles that open invoice rather than being paid out.
 5. To apply a supplier credit note, tap **Apply to its bill** on the credit note. To enter one, see [Record a supplier's credit note](help:user.money.purchases.credit-note).
@@ -692,7 +694,7 @@ You want to see what the space still owes, and record what was paid.
 **Good to know**
 
 - Record only money that was actually paid. The payment is reported by you; it is not confirmed by the bank.
-- A wrong payment is never deleted. Tap **Reverse** and state the reason. A payment already applied to an invoice cannot be reversed.
+- A wrong payment is never deleted. Open **Paid** and tap the purchase. Tap **Reverse** and state the reason. A payment already applied to an invoice cannot be reversed. It then stands among the open ones again.
 - An offset keeps the invoice's sales and VAT; only its payment is explained.
 - A credit note goes to an approved bill of the same supplier, also one that is on hold or paid, and never takes back more than the bill charged. What goes beyond the open amount, the supplier owes you: see [Where a supplier bill stands](help:user.money.purchases.bill-state). Another person than the one who captured it applies it, and another person than the member it is owed to pays, offsets or reverses a reimbursement, unless nobody else can or the amount is below the one of the setting **One person may approve a bill below**. That amount is in the space's own currency; a reimbursement or a credit note in another currency counts at the exchange rate another person recorded for it.
 - In the workspace settings, **A second person records payments from** means a payment of at least that amount cannot be recorded by the person who approved the bill it pays. An amount in another currency counts at the exchange rate another person recorded for it; otherwise another person records the payment. 0 switches the rule off. If the approver is the only one who can record payments, they record it, and that is kept under **Events**.
@@ -994,6 +996,7 @@ Each movement of an imported statement waits until a person says what it is. A s
 18. Money out for a bill that is not ready to be paid: tap the movement. DesKilo names the bill of that supplier for the same amount and says why it waits, such as *FN-9, €49.90, is on hold: it differs from the goods accepted*. Tap **Open the bill** to read it. Release, approve or complete it in [Purchases](app:/money/purchases), then confirm the payment here. **Record the supplier's bill** is for a bill you have not recorded yet.
 19. Money out for a bill that is right and paid: record it from the movement with **Record the supplier's bill**, or open the movement it was recorded from, then tap **The bill is right and paid · €793.43**. The bill is approved and the movement is matched to it. The button is there when you may approve that bill and the bill has its date, the currency of the movement and exactly the amount that is left of it. Otherwise DesKilo says why, such as *The bill is €10.00 higher.* or *Waiting for: Marc to approve the bill*. If somebody changes the bill in the meantime, nothing is approved and you see the bill as it is now.
 20. Cash of a till that somebody brought to the bank: tap the movement. **Cash brought from a till?** lists the closings of the tills whose cash has not arrived yet, each with its till, its day and its amount. One that fits is marked **Suggested: the amount and the day fit**; tap it, or another one. Where none stands out, tap **Not an invoice** and **Cash from a till arrived** to see them all. A movement can bring the cash of several closings, and one closing can arrive in several movements. What is left of the movement can only be booked with **Book the rest as income**. Tap the movement again and **Undo the match with the till** to take it back.
+21. What the bank paid for card sales of the till: tap the movement, choose the days it pays and tap **Mark these days as paid**. The whole way, with the bank's charge and a rest still to come, is under [Card sales of the till](help:user.money.bank.cards).
 
 A bank charge, its category already chosen:
 
@@ -1040,6 +1043,33 @@ A card payout with the fee the bank kept:
 - Paying a bill or undoing that payment needs **Record payments to members**; matching money in or taking a customer's payment needs **Issue invoices & match payments**. Booking or undoing a cost needs **Record payments to members** too; an income and the fee kept of a payout need **Issue invoices & match payments**. Only a movement in the currency of your business can be booked as a cost or an income.
 - A supplier's refund takes the smaller of what is left of the movement and what is left of the credit note. A larger movement stays open with the rest, for another credit note of the same supplier. It books no cost and no VAT: the credit note already did. To take it back, tap the movement, tap **Undo the refund** if part of it is still open, and say why: the supplier owes the amount again. Neither is possible inside a closed period of the books. Both need **Record payments to members**.
 
+<!-- anchor: user.money.bank.cards -->
+### Card sales of the till
+
+**Audience:** Administrator · Owner
+
+The bank of your card terminal pays the card sales some days later, several days at once and often less its charge. The sales already count as income on the day they were sold. Here you only say which days a payment of the bank pays, so nothing counts twice.
+
+**Steps**
+
+1. Close the till of each day first: a day is only offered once it is closed.
+2. Open [Bank statements](app:/money/bank) and tap the movement the bank paid. If its amount is exactly that of some days, **Card sales of the till** opens by itself with these days chosen. Otherwise tap **Not an invoice**, then **Card sales of the till**. On a wide window the days that fit stand beside the movement.
+3. Tick the days this movement pays. Below them stands what you have chosen and what the bank paid.
+4. If the bank paid less, say what the difference is. **The bank kept €4.37 as its charge** books it as **Bank charges**. **The rest of €4.37 is still to come** leaves it open on the last day, for a later movement.
+5. Tap **Mark these days as paid**.
+
+<p><img src="images/user-money-bank-cards--f.en.jpg" width="280"></p>
+
+**Good to know**
+
+- An example: €420.00 on Saturday and €310.00 on Sunday were paid by card, and on Monday the bank pays €725.63. Choose both days and the charge of €4.37. Both days are done, the charge is a cost, and your sales stay as they were.
+- Money you gave back by card is taken off on the day you gave it back. A day with more given back than sold stands in the list below zero: tick it with the other days of the same payment.
+- If the bank paid more than the days you chose, choose a further day. DesKilo never books the difference by itself.
+- **To take it back**, tap the movement again, give a reason and tap **Take back**. The movement and its days are open again and the charge is removed. This is not possible inside a closed period of the books.
+- **Did you book such a payment as "Interest or other income" before?** Then the sale counts twice. Undo that booking first: tap the movement, then the undo symbol beside the entry. After that choose the days here.
+- When the bank has not paid a day after ten days, **Does the period add up?** names it. Your workspace settings can change the number of days, and how far back days are offered.
+- It needs **Issue invoices & match payments**. If two people match the same movement at the same time, it is only paid once.
+
 <!-- anchor: user.money.use.catalogue -->
 ### Passes and memberships catalogue
 
@@ -1053,7 +1083,7 @@ Everything a customer buys to use the business is listed on one page: the member
 2. Open **Settings**, then **Master data**, then **Passes and memberships catalogue**. **Memberships**, **Passes** and **Single uses** list what is offered; **No longer offered** lists the rest.
 3. Tap a studio pass or membership to change it here; **Add a product** creates one, the archive button stops offering it and **Offer again** brings it back. The shares and fee bands, the carnets, the day packages and the guest passes still open the page where they are edited.
 4. On a member's page, **What they hold** shows their membership in force and the uses they have left in each unit.
-5. With the counter on, the till button of a carnet or a day package names the till item that sells it. Selling that item at the till gives the customer the carnet or the month's extra half days; a corrected receipt takes them back.
+5. With the counter on, the till button of a carnet or a day package names the till item that sells it. Selling that item at the till gives the customer the carnet or the month's extra half days; a corrected receipt takes them back. The key is there whether the item is kept in stock or not. A receipt of 0.00 is not made, so the till sells no carnet and no class pass at 0.00: whoever issues the invoices hands them out from the person's page, without a charge. A member cannot buy a day package without a price; they can use **Request extra half-days** in **My finances**, and your business decides.
 
 **Good to know**
 
@@ -2912,6 +2942,15 @@ You take a card at the counter, or a sale needs to be corrected afterwards, and 
 
 **Take card** asks the terminal for the total; the terminal's answer decides the sale: **Accepted** makes it, **Declined** leaves the basket to be paid another way, and **No answer** leaves the sale under **Waiting for a card answer** in **Counter receipts** (opened with **Receipts** from the till), where it is never asked again. Someone who may see the finances records what the terminal showed, and the sale is completed once.
 
+**The sale is checked before the card.** The till looks at the stock, the prices and the open till before it asks the terminal. When something stands in the way, the basket stays as it is, the till says why, and nobody holds a card to the terminal.
+
+**The card has paid and there is no receipt yet.** The till then shows **The card paid** with the amount and keeps the sale: do not take the card again. **Finish the sale** makes the receipt, and **Next customer** lets the queue go on. In **Counter receipts** such a sale stands on top under **Paid by card, no receipt yet**:
+
+- **Finish the sale** makes the receipt over the amount the card paid, also when the goods were sold elsewhere meanwhile. When the card paid only a part, the rest is taken first.
+- **Give the card payment back** ends the sale without a receipt. DesKilo moves no money: first give the amount back at the terminal, then enter the **Reference on the terminal's slip**. A second person approves it where your business asks for one.
+
+When one of the two is not possible now, the reason stands in its place, with what to do.
+
 **Counter receipts** lists what the till made. **Correct this sale** issues a correction as a new receipt that cites the original, for the quantity of each line you name (at most what the line has left) with a **Reason**. **Give money back** gives back the amount of a correction (at most what it credits) and the goods taken back are recorded against it; nothing is ever given back twice.
 
 **A second person for a refund.** Your business can ask that somebody else approves money given back: under **Second person for a refund** in the settings it is **Never** (as long as nobody chooses otherwise), **Always** or **Above the limit**, with the amount in **Refund limit without a second person**. What counts is everything given back for the same sale, over all its corrections, and for a payment of an invoice taken back everything given back at the till for that invoice. The till then asks for the approval: choose who approves, and they type their PIN on this device. The refund goes on at once. **Cancel** keeps the refund open with everything you entered. Only people who may record outgoing payments are offered, and never yourself; after several wrong PINs their approvals are locked for a while. Where nobody else may approve, you go on alone, and the activity log and the audit trail say so. A till without a connection gives no money back: the refund waits until it is online again.
@@ -3035,6 +3074,8 @@ If the goods left on a delivery of an order that still takes goods, a return fro
 - A return or a correction never exceeds what the movement it reverses allows, however many times it is sent.
 - No payment, refund or credit is made by it: if money is involved, correct it in the invoice or the supplier payment.
 - Sending the same form again, after a lost answer, records it once.
+
+**Goods to be counted.** When a sale the card had paid took goods the stock did not have, the article stands above the counts under **Goods to be counted**: how much, at which place, on which receipt, and why. **Count** opens the count of that article at that place. After the count the line is gone; without such goods the section is not shown.
 
 <!-- anchor: user.money.stock.cycle -->
 ### Cycle counts

@@ -92,6 +92,7 @@ counter_discount_approvals authenticated select
 counter_evidence authenticated select
 counter_exemptions authenticated select
 counter_fiscal_exports authenticated select
+counter_goods_short authenticated select
 counter_grand_totals authenticated select
 counter_journal_entries authenticated select
 counter_journal_keys authenticated select
@@ -277,6 +278,7 @@ label_formats authenticated select
 lease_places authenticated select
 lease_settlements authenticated select
 lease_terms authenticated select
+ledger_charge_moves authenticated select
 ledger_credit_moves authenticated select
 ledger_entries authenticated select
 levels authenticated delete
@@ -596,6 +598,7 @@ tax_exemption_certificates authenticated select
 tax_reference authenticated select
 template_field_entries authenticated select
 till_bill_payments authenticated select
+till_card_matches authenticated select
 till_categories authenticated select
 till_deposit_matches authenticated select
 till_layouts authenticated select

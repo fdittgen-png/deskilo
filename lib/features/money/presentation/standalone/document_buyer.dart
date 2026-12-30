@@ -57,6 +57,8 @@ DocumentCustomers documentCustomers(WidgetRef ref, List<BillingParty> parties, S
       for (final m in members)
         if (m.isKiosk || (m.status != MemberStatus.active && m.status != MemberStatus.paused)) m.id,
       ...members.joinedRecords.into.keys,
+      // they are offered from their billing records, among the customers
+      for (final m in members.onlyCustomers) m.id,
     },
     chosen: chosen,
     // while recording, name and town are those of the same invented person

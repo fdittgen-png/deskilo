@@ -33,7 +33,7 @@ begin
   update public.reminder_email_sends
      set state = case when p_delivered then 'delivered' else 'not_delivered' end,
          resolved_by_member_id = v_actor.id,
-         finished_at = coalesce(finished_at, now())
+         finished_at = coalesce(finished_at, public.business_now(v_send.workspace_id))
    where id = v_send.id;
   insert into public.reminder_attempts (workspace_id, intent_id, channel, outcome, detail)
   values (v_send.workspace_id, v_send.intent_id, 'email',

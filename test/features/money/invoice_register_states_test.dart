@@ -40,6 +40,7 @@ class _Source implements AccountingExportSource {
     required String country,
     required int year,
     required List<Invoice> invoices,
+    DateTime? lastTillSale,
   }) => probe();
 
   @override

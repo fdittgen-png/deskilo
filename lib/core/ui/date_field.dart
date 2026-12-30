@@ -169,10 +169,11 @@ class _AppDateFieldState extends State<AppDateField> {
     final current = _read().date;
     DateTime now;
     try {
-      now = ProviderScope.containerOf(
+      // the day of the business, not the one of an instant written in UTC
+      now = appFormatOf(context).wall(ProviderScope.containerOf(
         context,
         listen: false,
-      ).read(clockProvider).now();
+      ).read(clockProvider).now());
     } on StateError catch (e, st) {
       TraceLogger.instance.log(TraceLevel.debug, 'ui', 'date_field: StateError handled', error: e, stackTrace: st);
       now = _first;

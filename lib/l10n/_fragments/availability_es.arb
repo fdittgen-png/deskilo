@@ -20,6 +20,7 @@
   "availabilityGranularityHours": "Horas reales (de–a exacto, medias/jornadas como atajos)",
   "availabilityWorkHoursTitle": "Horario laboral",
   "availabilityWorkHoursDescription": "Las ventanas de media jornada y jornada completa en todas partes — reservas, check-in y facturación — siguen este horario.",
+  "availabilityWholeDayRule": "A partir del {day}, un día se cuenta por el tiempo reservado: un día completo usa dos medias jornadas.",
   "availabilityWorkStart": "Inicio de la jornada",
   "availabilityHalfBoundary": "Límite de media jornada",
   "availabilityWorkEnd": "Fin de la jornada",

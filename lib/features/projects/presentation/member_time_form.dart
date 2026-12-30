@@ -30,6 +30,7 @@ import '../domain/project_time.dart';
 import '../domain/time_draft.dart';
 import '../providers/member_time_providers.dart';
 import '../providers/time_draft_providers.dart';
+import 'member_time_rate.dart';
 import 'member_time_words.dart';
 import 'member_timer_changes.dart';
 import 'project_time_words.dart';
@@ -63,7 +64,7 @@ Future<void> openMemberTime(
       validate: () => editor.problems(l10n),
       refusedFields: () => editor.refused,
       onSubmit: () => _file(ref, workspaceId, editor),
-      builder: (context, refresh) => _fields(context, editor, refresh),
+      builder: (context, refresh) => _fields(context, workspaceId, editor, refresh),
     ),
   );
 }
@@ -89,14 +90,20 @@ Future<String?> _file(WidgetRef ref, String workspaceId, _MemberTimeEditor edito
     },
     action: () => ref.read(memberTimeActionsProvider).save(workspaceId, editor.draft, editor.filing),
   );
-  if (editor.timed != null) await _keepUp(timer, editor.filing.id, saved: said == null, refusal: refusal);
+  if (editor.timed != null) await _keepUp(timer, editor, saved: said == null, refusal: refusal);
   return said;
 }
 
-/// Lets the draft [id] of the timer follow what came of its Save: it goes once it is [saved], and keeps the words of a
+/// Lets the draft of the timer follow what came of the Save of [editor]: it goes once it is [saved], and keeps the words of a
 /// [refusal]. A device that cannot do it now is no failure of the Save: the draft is recognized when the page is read.
-Future<void> _keepUp(TimeDraftsNotifier timer, String id, {required bool saved, required String? refusal}) async {
+Future<void> _keepUp(
+  TimeDraftsNotifier timer,
+  _MemberTimeEditor editor, {
+  required bool saved,
+  required String? refusal,
+}) async {
   if (!saved && refusal == null) return;
+  final id = editor.filing.id;
   try {
     await timer.settle((d) => saved ? d.without({id}) : d.refused(id, refusal!));
   } on TimeDraftRefusal catch (e, st) {
@@ -123,7 +130,7 @@ Future<void> openTimerWords(
       validate: () => const {},
       onSubmit: () => _describe(ref, workspaceId, draft, editor),
       builder: (context, refresh) => [
-        if (book.open.isNotEmpty) ...[_projectField(context, editor, refresh), const FormGap()],
+        if (book.open.isNotEmpty) ...[..._projectFields(context, workspaceId, editor, refresh), const FormGap()],
         _workField(context, editor),
       ],
     ),
@@ -207,6 +214,19 @@ class _MemberTimeEditor {
   /// What the server refused at the last press, by field.
   FieldErrors refused = const {};
 
+  /// The projects the person got a rate on while the form is open.
+  final _rated = <String>{};
+
+  /// The project chosen, where the person has no rate; null where they have one, and for time that came back: it keeps the
+  /// price it was recorded with, or none.
+  MemberProject? get unrated => switch (book.project(projectId)) {
+    final p? when isNew && !p.rated && !_rated.contains(p.id) => p,
+    _ => null,
+  };
+
+  /// Keeps that the person has a rate on [project] now.
+  void nowRated(MemberProject project) => _rated.add(project.id);
+
   WorkspaceCalendar? get calendar => clock.calendar;
 
   /// The length typed, in minutes; null while it is none.
@@ -264,10 +284,10 @@ class _MemberTimeEditor {
 }
 
 /// The form's fields over [editor]; [refresh] draws them again after a choice.
-List<Widget> _fields(BuildContext context, _MemberTimeEditor editor, VoidCallback refresh) {
+List<Widget> _fields(BuildContext context, String workspaceId, _MemberTimeEditor editor, VoidCallback refresh) {
   final l10n = context.l10n, length = editor.fields.text(MemberTimeField.minutes.name);
   return [
-    _projectField(context, editor, refresh),
+    ..._projectFields(context, workspaceId, editor, refresh),
     const FormGap(),
     AppDateField(
       key: const ValueKey('member-time-day'),
@@ -298,6 +318,26 @@ List<Widget> _fields(BuildContext context, _MemberTimeEditor editor, VoidCallbac
     const _Deciders(),
   ];
 }
+
+/// The project of [editor], and below one without a rate for the person that the time is not billable there.
+List<Widget> _projectFields(
+  BuildContext context,
+  String workspaceId,
+  _MemberTimeEditor editor,
+  VoidCallback refresh,
+) => [
+  _projectField(context, editor, refresh),
+  if (editor.unrated case final project?)
+    MemberTimeUnrated(
+      key: ValueKey('member-time-unrated-${project.id}'),
+      workspaceId: workspaceId,
+      project: project,
+      onRated: () {
+        editor.nowRated(project);
+        refresh();
+      },
+    ),
+];
 
 /// The project of [editor], chosen among those that take time.
 Widget _projectField(BuildContext context, _MemberTimeEditor editor, VoidCallback refresh) {

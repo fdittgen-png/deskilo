@@ -4,6 +4,7 @@
 // suggests. Pure: the server already decided who is reachable (0547) and
 // which groups I am in (my_inbox); this only merges, folds and ranks what
 // was loaded, so a keystroke never asks a server anything.
+import '../../../core/text/collation.dart';
 import 'messenger.dart';
 import 'personal_message_directory.dart';
 import 'public_workspace.dart';
@@ -35,50 +36,6 @@ class Recipient {
 
   bool get isGroup => group != null;
   String get key => '${isGroup ? 'g' : 'p'}:$source:$id';
-}
-
-const _folds = {
-  'à': 'a',
-  'á': 'a',
-  'â': 'a',
-  'ã': 'a',
-  'ä': 'a',
-  'å': 'a',
-  'æ': 'ae',
-  'ç': 'c',
-  'è': 'e',
-  'é': 'e',
-  'ê': 'e',
-  'ë': 'e',
-  'ì': 'i',
-  'í': 'i',
-  'î': 'i',
-  'ï': 'i',
-  'ñ': 'n',
-  'ò': 'o',
-  'ó': 'o',
-  'ô': 'o',
-  'õ': 'o',
-  'ö': 'o',
-  'ø': 'o',
-  'œ': 'oe',
-  'ß': 'ss',
-  'ù': 'u',
-  'ú': 'u',
-  'û': 'u',
-  'ü': 'u',
-  'ý': 'y',
-  'ÿ': 'y',
-};
-
-/// [text] lower-cased with its Latin accents removed, so "Élodie" and
-/// "elodie" match.
-String _fold(String text) {
-  final out = StringBuffer();
-  for (final char in text.toLowerCase().split('')) {
-    out.write(_folds[char] ?? char);
-  }
-  return out.toString();
 }
 
 /// Everyone I can write to, once per person per server, with every
@@ -180,10 +137,10 @@ List<Recipient> suggestRecipients(
   String query, {
   int limit = 8,
 }) {
-  final folded = _fold(query.trim());
+  final folded = foldForSearch(query.trim());
   final ranked = <(int, String, Recipient)>[];
   for (final r in all) {
-    final name = _fold(r.name);
+    final name = foldForSearch(r.name);
     final rank = _matchRank(name, folded);
     if (rank != null) ranked.add((rank, name, r));
   }

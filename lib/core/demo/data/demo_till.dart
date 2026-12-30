@@ -25,6 +25,7 @@ import 'till/demo_till_correction.dart';
 import 'till/demo_till_domain.dart';
 import 'till/demo_till_figures.dart';
 import 'till/demo_till_goods.dart';
+import 'till/demo_till_hanging.dart';
 import 'till/demo_till_passes.dart';
 import 'till/demo_till_rules.dart' show demoTillReadiness;
 import 'till/demo_till_sale.dart';
@@ -34,7 +35,7 @@ import 'till/demo_till_store.dart';
 import 'till/demo_till_tenders.dart';
 
 export 'till/demo_till_rules.dart' show demoDayDeskItem;
-export 'till/demo_till_store.dart' show DemoSeededLine, DemoSoldLine;
+export 'till/demo_till_store.dart' show DemoSeededLine, DemoShortGoods, DemoSoldLine;
 
 class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterBookPort, TillCopyPort, TillLotsSource {
   DemoTill({required this.country, required this.currency, required this.vatPercent, this.ready = true,
@@ -86,6 +87,15 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
   late final _correction = DemoTillCorrection(_setup, _s, _passes, () => goods?.call());
   late final _tenders = DemoTillTenders(_setup, _s, _sale, _line);
   late final _seeded = DemoTillSeed(_setup, _s);
+
+  /// The sales the card paid that have no receipt, and their way back.
+  late final hanging = DemoTillHanging(_setup, _s, _sale);
+
+  /// The goods paid sales could not take from the stock.
+  List<DemoShortGoods> get shortGoods => _s.shortGoods;
+
+  /// The counts of an article recorded so far, by their ids: set with the till's port, as [goods].
+  void countsFrom(Future<Set<String>> Function(String workspaceId, String itemId) read) => _s.countIds = read;
 
   /// What this till is to the return, the books, the French sales report and the figures.
   late final figures = DemoTillFigures(_setup, _s, drawer);
@@ -192,12 +202,6 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
   @override
   Future<void> reconcileTender(String workspaceId, {required String requestId, required String tenderId}) =>
       _tenders.reconcileTender(workspaceId, requestId: requestId, tenderId: tenderId);
-
-  @override
-  Future<String> complete(String workspaceId, {required String requestId, required String receiptId,
-      required int expectedRevision, required List<String> tenderIds}) =>
-      _tenders.complete(workspaceId, requestId: requestId, receiptId: receiptId, expectedRevision: expectedRevision,
-          tenderIds: tenderIds);
 
   @override
   Future<OfflineSyncAnswer> sync(String workspaceId, {required String sessionId, required DateTime offlineSince,

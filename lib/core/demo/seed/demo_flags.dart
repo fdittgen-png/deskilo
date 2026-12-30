@@ -69,10 +69,7 @@ final Map<String, Object?> demoOtherSpacesFeatureFlags = {
 };
 
 /// #4369 -- whether the Demo gives a till in [country] its TSE: where the feature's countries offer it.
-bool demoTseOffered(String? country) {
-  final where = featureManifest[WorkspaceFeature.counterTseDe]?.availableIn;
-  return where != null && (country ?? '').trim().isNotEmpty && featureAvailableIn(where, country);
-}
+bool demoTseOffered(String? country) => (country ?? '').trim().isNotEmpty && germanSigningIn(country);
 
 /// #4833 -- whether a business with [featureFlags] issues invoices, the feature resolved as the app resolves it.
 bool demoIssuesInvoices(Map<String, Object?> featureFlags) =>

@@ -717,6 +717,7 @@ A return you declared before the till was in it does not change. The page says h
 
 - **Bills can be missing from a return.** The return names each one, and filing asks you first: see [Bills missing from the VAT return](help:user.money.vat.left-out).
 - It exists only under the VAT-registered regime. The note at the top says when the period's VAT falls due.
+- **The VAT report holds the till as the return does**: one line for each closed day of a till, for each day nobody closed and for each correction, with its rate and the number it has in your books. Days not closed, and what neither the list nor the return holds, are named with their amount.
 - The server computes the figures, from the invoices, the payments recorded one by one and each invoice's tax point. Each rate is split by category: standard, reverse charge, exempt and zero-rated stay apart. Settlements are left out; their payment counts for the invoices they regroup.
 - **Sales without VAT** stand apart by their kind in the returns of Germany, France, Switzerland and Spain: goods sold abroad, services for customers abroad, work on buildings abroad, sales for which the customer owes the VAT, and exempt sales. The returns of the United Kingdom and Italy count work on buildings abroad in their total of sales. A return you have already filed keeps its boxes. If a return is prepared but not filed, prepare it again.
 - In every other country, **work on buildings abroad** stands on a line of its own, with its amount before VAT. It is taxed where the building stands and is in no box of the return. Enter the amount where your tax office asks for it; when in doubt, ask your tax adviser.
@@ -1181,6 +1182,8 @@ The month just ended has customers still to invoice, and you issue them in one g
 - A detail your business is missing is said once, on top, with one **Fix**; nothing is issued until it is complete.
 - What was not done stays in **To do**, and **Retry for these** tries again without issuing anything twice.
 - Somebody who left stands in the list too, with “Was a member until” and the month, until their last month is invoiced. What is invoiced for it: [End a membership](help:user.members.leaving).
+- **On no bill yet** appears above the list only while something accepted after a bill went out stands on no bill. **Put on the bill for** and the month does it for one entry, and one button does it for all sure ones. The day stays, and nothing is billed twice.
+- An entry **To be checked** may stand on the bill of its month already: look at that bill first. Where nothing can be done with one tap, the line says why: no later bill comes for somebody who left, or the books of that day are closed.
 - **Preview the proforma** shows a customer's invoice before it exists.
 
 **See also:** [The Invoicing screen](help:user.invoicing.hub) · [Pay out a credit note](help:user.invoicing.refunds)
@@ -1249,7 +1252,7 @@ You make a project for a customer, record the work done on it, and see what it s
 - **A booking without a project.** If a booking waited for a decision, or could not be put on the project, it is listed under **Bookings without a project**. **Link this booking to the project** makes its event, once however often you ask.
 - **Already busy?** When you enter an event at an hour at which that person has other work, the form says **Also planned** with that work. It is a hint; you can save all the same.
 - On the tab **Team**, **Add to team** takes in a member or a supplier, with what they do. A supplier gets no account by it. Whoever may order starts a **New purchase order** from a supplier's card; the supplier and the project are already chosen.
-- **The rate of a member.** While **Members' time** is on, the members of the team [record their own time](help:user.invoicing.project-time). On the tab **Team**, **Set rate** says what an hour of theirs is invoiced at. Without a rate a member cannot record time; a new rate counts only for time recorded from then on.
+- **The rate of a member.** While **Members' time** is on, the members of the team [record their own time](help:user.invoicing.project-time). On the tab **Team**, **Set rate** says what an hour of theirs is invoiced at. Without a rate their time counts in the hours and is not billable; a new rate counts only for time recorded from then on.
 - **Time that waits.** On the tab **Work**, **Waiting for a decision** lists the time of members that nobody has accepted yet or that was returned to them. It counts in no total and comes on no invoice. While time waits, the project cannot be closed: whoever may decide accepts or declines it in [Events](app:/events).
 
 <p><img src="images/user-invoicing-project-waiting.en.jpg" width="280"></p>
@@ -1260,7 +1263,7 @@ You make a project for a customer, record the work done on it, and see what it s
 - **What you do not tick stays ready** for the next invoice. A line you take out of the draft is ready again too. Nothing is invoiced twice.
 - **The supplier's bill is prepared with it.** Below the total, one tick makes a bill draft for each supplier whose work is ticked, with a line for each entry. Without the tick, you make the bill later with **Create draft** on the entry.
 - That bill adds the VAT, at the rate of that supplier's last bill, else at your own standard rate. Check it against the paper before you submit it. The project goes on counting the cost you entered, also when the bill says another amount. The work of suppliers and its bills are seen only with the right **Capture supplier bills**.
-- **Not billable**, on a time or a sale still to be invoiced, keeps it off every invoice; its cost still counts. **Billable** takes that back. Once the work is on a draft, neither is offered.
+- **Not billable**, on a time or a sale still to be invoiced, keeps it off every invoice; its cost still counts. The form of time offers it too, for hours you work for the business itself: it then asks for no price. **Billable** takes that back; time without a price is asked for one first. Once the work is on a draft, neither is offered.
 - **Goods on a sale.** Where you keep stock, **Sold from stock** in the form of a sale fills in the name, the unit and the price before VAT of one unit. The price is the one set for the day of the sale: another day asks for it again, unless you typed your own. The goods leave the stock with the invoice.
 - **Close project**, at the top of the overview, ends the work: nothing can be added or invoiced any more, and everything stays readable. While work is still to be invoiced or on a draft, the project stays open and says how much is left: invoice it or mark it **Not billable**, issue the drafts, then close. **Reopen** takes the closing back.
 - **Start** is today until you change it. Give the **End** or a **Duration** in days, weeks or months: the one you typed last counts and works out the other. A new start leaves the end where it is.
@@ -1303,7 +1306,7 @@ Without a timer, tap **Record time** beside **My time** and fill in the same for
 - **On this device only.** The timer is kept on the device you started it on, and goes on while the app is closed. **Start** and **Stop** need no connection; **Save** does.
 - **Discard** removes a time you have not saved, for good.
 - **Before you save.** Nobody else sees the time, and it counts for nothing.
-- **Who can record.** **Time** stands in the menu while **Members' time** is on under [Features](app:/features), for whoever has the right **Record own time on projects**. The form offers the open projects whose team names you. If it says that your rate is missing, ask the person who looks after the project.
+- **Who can record.** **Time** stands in the menu while **Members' time** is on under [Features](app:/features), for whoever has the right **Record own time on projects**. The form offers the open projects whose team names you. If you have no rate there, the form says that this time is recorded as not billable; whoever looks after the project can give it a price later. If you issue invoices yourself, you need to ask nobody: with no open project of yours, **Add me** on the page puts you on one at your rate, or **New project** makes the first. Where only the rate is missing, the form has **Set rate** beside that line, and what you typed or timed stays.
 - **A room for your work.** **Reserve space** on the page **Time** opens the [booking page](help:user.reserve.book); your booking becomes one of **My assignments**. **Link this booking to a project** does the same for a booking you made before. Time you record from it takes its day and its times from the booking.
 - **What the form refuses.** A day still to come, a day outside the dates of the project, and more than 24 hours in one entry. It says so at the field, before anything is sent.
 - **Until it is accepted.** Under **My time** it says **Waiting for a decision**; **Take back** returns it to you. A time that is declined, or that nobody answers for seven days, comes back too: it says **Not counted yet: correct it or remove it**, with the reason if one was given. Tap **Correct and send again** or **Remove**: until then it counts for nothing.
@@ -1752,7 +1755,7 @@ Your accountant's software knows your journals by its own codes, and you want ev
 
 You hand the year's invoices and payments to your accountant.
 
-What you sell at the till is not in these files yet. The app says how many sales are missing and their total before you choose a file, and the folder for your accountant says it too; the day report has the figures for the books.
+The files written from the books hold the closed days of the till. The list for your accountant (CSV) has a line for each closed day and VAT rate and one for each correction; an invoice paid at the till is in it once, as the invoice. The other files made from invoices hold no sale at the till: before you choose a file, the app says how many are missing and their total. A day you have not closed is not in the books or in the list yet, and the folder for your accountant says so. If you sell only at the till, you get your files too: they are for the newest year with an invoice or a sale at the till.
 
 <p><img src="images/user-invoicing-accounting-export.en.jpg" width="280"></p>
 
@@ -2023,7 +2026,7 @@ You want the purchase side of the analytics: what the space spent, still owes an
 **Steps**
 
 1. Open [Business analytics](app:/bi) and choose the months.
-2. Read **Operating costs (recorded)**, **Invoiced less recorded operating costs**, **Book depreciation (recorded)** and **Equipment bought (capitalised)**.
+2. Read **Operating costs (recorded)**, **Sales less recorded operating costs**, **Book depreciation (recorded)** and **Equipment bought (capitalised)**.
 3. Read **Paid out (recorded)**, **Still to be billed (contracts)** and **Expected to pay (owed + contracts)** for the cash side.
 4. Read **Shared costs by resource**, and tap **Allocation rules** to say how a purchase category is spread over levels and offices.
 5. In a rule, choose the **Purchase category** (or **One purchase line**), the **Weights (whole numbers; empty or 0 is no share)**, the **Basis (why these weights)** and **In force from**, then save. **Stop the rule** ends it from this month on.
@@ -2032,7 +2035,9 @@ You want the purchase side of the analytics: what the space spent, still owes an
 
 - A rule can name a whole **site**, not only a floor, a room, a table or a seat. The site's share goes to its rooms in equal parts, to the cent; a room that also has its own weight gets both. A floor that names no site counts for the default site. To share out the rent of a building differently, for example by size, take the site off the rule and give each room its own weight.
 - A site without any room keeps its share. In **The cost lines behind each amount** it stands under the site, with the rule that left it there. The rooms of a site are those on the plan today, also for earlier months.
-- Figures say what they count. **Invoiced less recorded operating costs** is not a profit: no depreciation or payroll is in it, and only the bank charges you recorded are. **Paid out (recorded)** is recorded payments, not a reconciled bank balance. Beneath it the card says how much of it the bank confirmed: the part of those payments that imported bank lines carry, counted in the month each payment was reported, even when the bank booked it later. A payment that came back is not confirmed.
+- Figures say what they count. **Sales less recorded operating costs** is not a profit: no depreciation or payroll is in it, and only the bank charges you recorded are. **Paid out (recorded)** is recorded payments, not a reconciled bank balance. Beneath it the card says how much of it the bank confirmed: the part of those payments that imported bank lines carry, counted in the month each payment was reported, even when the bank booked it later. A payment that came back is not confirmed.
+- What counts as sales there are your invoices and the sales at your till, less credit notes and corrections, all net of tax. A sale at the till counts on the day of its receipt. An invoice paid at the till counts once, as the invoice. If a receipt is in another currency, or its lines do not make up its total, the figure stays empty and the card says why. Goods you buy are costs of the month of the purchase, not of the month in which you sell them.
+- **An estimate says what it is drawn from.** Behind the pace of the running month and behind the projection stands which sales are in them: **Drawn from invoices only.** or **Drawn from the invoices and the sales at the till.** The tiles of the overview say it in brackets. **Invoiced** never holds what the till sold; that stands on a line of its own beneath it.
 - Depreciation is known only when your accountant's confirmed book values cover exactly the chosen months; otherwise it is unknown, never 0.
 - A cost no rule spreads stays unallocated, never split evenly. The allocation is an analysis: no member is billed and no document changes.
 - Each cost line is spread once, so a quarter is the sum of its months, to the cent. A purchase line that names its desk, office or level is counted there before any category rule; one that names only its site and that no rule spreads is counted on the site. **The cost lines behind each amount** opens, for each resource and site, the cost lines that make its amount, with the rule and revision that spread each one.

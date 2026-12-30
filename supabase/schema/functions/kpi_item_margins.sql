@@ -104,6 +104,7 @@ begin
                  public.vat_split_net(le.amount_cents, coalesce(le.vat_percent, 0)) as net
             from public.events e
             join public.ledger_entries le on le.event_id = e.id and le.kind = 'charge'
+             and not exists (select 1 from public.ledger_charge_moves cm where cm.charge_id = le.id)
            where e.workspace_id = p_workspace_id and e.type = 'service_charge'
              and e.status = 'confirmed' and le.period between p_from and p_to
              and (e.payload ->> 'service_id') ~ '^[0-9a-f-]{36}$'

@@ -29,6 +29,7 @@ class MemberPageFacts {
     required this.isSelf,
     required this.memberActive,
     this.memberIsKiosk = false,
+    this.memberIsCustomer = false,
     this.canAdmin = false,
     this.canGiveRoles = false,
     this.rolesOn = false,
@@ -42,6 +43,9 @@ class MemberPageFacts {
 
   final bool memberActive;
   final bool memberIsKiosk;
+
+  /// The person is only a customer: no roles, no employment and no absences of a member.
+  final bool memberIsCustomer;
 
 
   /// The viewer administers the workspace.
@@ -63,13 +67,14 @@ class MemberPageFacts {
   bool get offersAbsences => managesAbsences && !isSelf && !memberIsKiosk && memberActive;
 
   /// Whether the employment stands on the page.
-  bool get offersEmployment => seesEmployment && !memberIsKiosk;
+  bool get offersEmployment => seesEmployment && !memberIsKiosk && !memberIsCustomer;
 }
 
 /// The gated sections [f]'s viewer sees.
 Set<MemberPageSection> memberPageSections(MemberPageFacts f) => {
   if (f.rolesOn &&
       !f.memberIsKiosk &&
+      !f.memberIsCustomer &&
       (f.isSelf || f.canAdmin || f.canGiveRoles))
     MemberPageSection.roles,
   if (f.paymentTermsOn && (f.isSelf || f.canAdmin))

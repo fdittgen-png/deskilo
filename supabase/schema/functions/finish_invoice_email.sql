@@ -21,7 +21,7 @@ begin
   end if;
   update public.invoice_email_sends
      set state = p_outcome, provider_id = left(coalesce(p_provider_id, ''), 200),
-         reason = left(coalesce(p_reason, ''), 300), finished_at = now()
+         reason = left(coalesce(p_reason, ''), 300), finished_at = public.business_now(v_send.workspace_id)
    where id = v_send.id;
   return public.invoice_email_send_json(v_send.id);
 end;

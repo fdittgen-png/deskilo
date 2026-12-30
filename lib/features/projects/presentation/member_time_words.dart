@@ -49,7 +49,8 @@ String memberTimeProblemText(AppLocalizations l10n, MemberTimeField field, Membe
       MemberTimeProblem.noSuchHour => l10n.projectsTimeInvalid,
     };
 
-/// Why an act on a member's time failed with [error]. It never names a rate, only that one is missing.
+/// Why an act on a member's time failed with [error]. A server of before
+/// takes no time without a rate: it is said that one is missing, never which.
 String memberTimeFailureText(AppLocalizations l10n, Object error) => switch (error) {
   _ when writeMayBeSaved(error) => l10n.projectsNoAnswer,
   _ when memberTimeWithoutRate(error) => l10n.memberTimeNoRate,

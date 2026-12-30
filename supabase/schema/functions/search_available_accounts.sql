@@ -14,7 +14,7 @@ begin
     select p.id, p.display_name as name
       from public.profiles p
      where p.id <> auth.uid()
-       and position(lower(btrim(p_query)) in lower(p.display_name)) > 0
+       and position(public.fold_for_search(btrim(p_query)) in public.fold_for_search(p.display_name)) > 0
        and (p_before is null or p.id > p_before)
        and public.account_field_visible_to(p.id, 'reachability', auth.uid())
      order by p.id limit 50) x), '[]'::jsonb);

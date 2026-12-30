@@ -5,10 +5,10 @@ begin;
 select no_plan();
 create function pg_temp.u(n int) returns uuid language sql immutable as $f$ select ('15210000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid $f$;
 -- what a person gets from a call, or the code of its refusal; 0 is the server itself
-create function pg_temp.as_(p_user int, p_sql text) returns text language plpgsql as $f$
+create function pg_temp.as_(p_user int, p_sql text, p_more jsonb default '{}') returns text language plpgsql as $f$
 declare v text; d text;
 begin
-  perform set_config('request.jwt.claims', case when p_user > 0 then jsonb_build_object('sub', pg_temp.u(p_user), 'role', 'authenticated', 'aal', 'aal2')::text else '' end, true);
+  perform set_config('request.jwt.claims', case when p_user > 0 then (jsonb_build_object('sub', pg_temp.u(p_user), 'role', 'authenticated', 'aal', 'aal2') || p_more)::text else '' end, true);
   if p_user > 0 then execute 'set local role authenticated'; end if;
   begin execute p_sql into v;
   exception when others then get stacked diagnostics d = pg_exception_detail; v := 'ERR ' || sqlstate || coalesce(' ' || (case when d like '{%' then d::jsonb ->> 'reason' end), ''); end;
@@ -163,6 +163,28 @@ select is(pg_temp.local_(1), '2026-08-10 23:59', 'it does not enter a day whose 
 select is(public.workspace_clock_days_tick(), 1, 'the run of every minute takes it over midnight');
 select is(pg_temp.local_(1) || ' ' || (select count(*) from public.workspace_clock_days where day = '2026-08-11' and outcome = 'done'), '2026-08-11 00:07 4', 'to where a clock would stand, with the jobs of the new day');
 select is(public.workspace_clock_days_tick(), 0, 'and then rests');
+
+-- ── who may go back, and who may no longer ──
+create function pg_temp.reset_(p_user int, w int, p_more jsonb default '{}') returns text language sql as $f$
+  select pg_temp.as_(p_user, format('select ''ok'' from public.reset_workspace_clock_v1(%L, %s) x where x is not null', pg_temp.u(100 + w), pg_temp.rev(w)), p_more) $f$;
+select is(pg_temp.reset_(n, 1), 'ERR DKN01', who || ' does not go back to real time') from (values (3, 'a co-owner'), (4, 'an administrator'), (2, 'a member'), (6, 'a stranger')) v(n, who);
+insert into public.members (id, workspace_id, user_id, co_owner, status, joined_at) values (pg_temp.u(233), pg_temp.u(103), pg_temp.u(3), 'active', 'active', '2020-01-01');
+select ok(pg_temp.set_(3, 3, '2027-01-31T16:30') like 'ERR DK%', 'a co-owner of a business that was real gets no date');
+update public.workspaces set environment = 'prod' where id = pg_temp.u(104);
+insert into public.members (id, workspace_id, user_id, co_owner, status, joined_at) values (pg_temp.u(243), pg_temp.u(104), pg_temp.u(3), 'active', 'active', '2020-01-01');
+select ok(pg_temp.set_(3, 4, '2027-01-31T16:30') like 'ERR DK%', 'nor one of a real business');
+-- an assistant acts with the sign-in of the owner or the platform owner, and its token says so
+select ok(pg_temp.as_(n, format('select ''ok'' from public.set_workspace_clock_v1(%L, ''2027-01-31T16:30'', %s) x', pg_temp.u(100 + w), pg_temp.rev(w)), '{"client_id": "synthetic"}') like 'ERR DK%', 'an assistant of person ' || n || ' chooses no date in business ' || w)
+  from (values (1), (5)) p(n), (values (1), (4)) b(w);
+select is(pg_temp.reset_(n, 1, '{"client_id": "synthetic"}'), 'ERR DKN01', 'nor does the one of person ' || n || ' go back') from (values (1), (5)) p(n);
+savepoint lost;
+update public.members set co_owner = 'none', is_owner = true where id = pg_temp.u(213);
+update public.members set is_owner = false where id = pg_temp.u(211);
+select is(pg_temp.reset_(1, 1) || ' ' || pg_temp.set_(1, 1, '2026-08-12T10:00'), 'ERR DKN01 ERR DKN01', 'who is no longer the owner is refused at the very next call');
+delete from public.platform_admins where user_id = pg_temp.u(5);
+select is(pg_temp.reset_(5, 1) || ' ' || pg_temp.set_(5, 1, '2026-08-12T10:00'), 'ERR DKN01 ERR DKN01', 'and so is who no longer is the platform owner');
+select is(pg_temp.reset_(3, 1), 'ok', 'the new owner goes back');
+rollback to savepoint lost;
 
 -- ── back to real time, a test for good, and the record of it ──
 select is(pg_temp.as_(1, format('select x ->> ''stays_test'' from public.reset_workspace_clock_v1(%L, %s) x', pg_temp.u(101), pg_temp.rev(1))), 'true', 'real time again, and the mark stays');

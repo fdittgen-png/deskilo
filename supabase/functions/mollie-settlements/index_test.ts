@@ -10,7 +10,7 @@ const WS = "00000000-0000-4000-8000-000000000001";
 
 type R = { data: unknown; error: unknown };
 
-function fakes(opts: { may?: R; on?: R; config?: R; rpc?: R; reviews?: R } = {}) {
+function fakes(opts: { chosenDate?: boolean; may?: R; on?: R; config?: R; rpc?: R; reviews?: R } = {}) {
   const recorded: Array<Record<string, unknown>> = [];
   const caller = {
     rpc: (fn: string) => Promise.resolve(fn === "has_permission"
@@ -19,7 +19,8 @@ function fakes(opts: { may?: R; on?: R; config?: R; rpc?: R; reviews?: R } = {})
     from: () => ({}),
   };
   const service = {
-    rpc: (_fn: string, args: Record<string, unknown>) => {
+    rpc: (fn: string, args: Record<string, unknown>) => {
+      if (fn === "refuse_payment_provider_v1") return Promise.resolve({ data: null, error: opts.chosenDate ? { code: "DKT05" } : null });
       recorded.push(args);
       return Promise.resolve(opts.rpc ?? { data: { outcome: "new", costs_added: 1 }, error: null });
     },
@@ -112,6 +113,15 @@ Deno.test("who may ask: a caller without the billing right, with online payments
   assertEquals((await call(fakes(), noFetch, { workspace_id: "x" })).status, 400);
 });
 
+Deno.test("on a chosen date Mollie is not asked, and the answer says why", async () => {
+  let asked = 0;
+  const res = await call(fakes({ chosenDate: true }), () => {
+    asked++;
+    return Promise.resolve(new Response("{}"));
+  });
+  assertEquals([res.status, asked, await res.json()], [409, 0, { error: "chosen_date", code: "DKT05" }]);
+});
+
 Deno.test("a key Mollie refuses is permanent (422, nothing recorded); a transient failure is 502", async () => {
   const f = fakes();
   assertEquals((await call(f, () => Promise.resolve(new Response("{}", { status: 401 })))).status, 422);
@@ -176,7 +186,8 @@ Deno.test("#3510: the answer counts what the recorder decided: new, unchanged, r
   ];
   const f = fakes();
   let i = 0;
-  f.service.rpc = (_fn: string, args: Record<string, unknown>) => {
+  f.service.rpc = (fn: string, args: Record<string, unknown>) => {
+    if (fn === "refuse_payment_provider_v1") return Promise.resolve({ data: null, error: null });
     f.recorded.push(args);
     return Promise.resolve({ data: outcomes[i++], error: null });
   };

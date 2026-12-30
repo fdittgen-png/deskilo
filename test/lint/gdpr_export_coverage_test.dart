@@ -245,6 +245,8 @@ const Map<String, String> _notExported = {
           'exported elsewhere (the payment, the ledger entry)',
   'till_deposit_matches':
       'money a till brought to the bank; the member column names who matched it, not whose data it is',
+  'till_card_matches':
+      'card takings of the till the bank paid; the member column names who matched them, not whose data it is',
   'till_bill_payments':
       'which payment a paid-out of the till made; the member column names who recorded it, not whose data it is',
   'purchase_supplier_refunds':
@@ -257,6 +259,9 @@ const Map<String, String> _notExported = {
       '#2380 — the append-only record of a match of money in undone; it records '
           'who undid it (a member) but is an accounting history of the space, '
           'not the person\'s own data',
+  'ledger_charge_moves':
+      'the record of a charge put onto the next bill: it names three ledger entries, their person and who did it, and the '
+          'entries themselves are exported',
   'ledger_credit_moves':
       '#2380 — the append-only record of a payment credit moved to the member '
           'who paid; it records who moved it (a member) but is an accounting '

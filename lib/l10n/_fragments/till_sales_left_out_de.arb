@@ -4,5 +4,9 @@
   "tillCorrectionsLeftOut": "{count, plural, one{{count} Korrektur an der Kasse, die {amount} zurücknahm, ist hier nicht enthalten.} other{{count} Korrekturen an der Kasse, die zusammen {amount} zurücknahmen, sind hier nicht enthalten.}}",
   "tillSalesLeftOutReading": "Die Verkäufe an der Kasse werden gezählt…",
   "tillSalesLeftOutUnread": "Die Verkäufe an der Kasse konnten nicht gelesen werden. Wie viele hier fehlen, ist nicht bekannt.",
-  "tillSalesLeftOutOpen": "Tagesberichte öffnen"
+  "tillSalesLeftOutOpen": "Tagesberichte öffnen",
+  "exportTillUnread": "Die Verkäufe an der Kasse konnten nicht gelesen werden. Ob es etwas zu exportieren gibt, ist deshalb nicht bekannt. Versuchen Sie es noch einmal.",
+  "exportTillYearUnread": "Die Verkäufe an der Kasse konnten nicht gelesen werden. Dies sind die Dateien für {year}, das Jahr der letzten Rechnung. Ein späteres Jahr, in dem nur die Kasse verkauft hat, würde hier fehlen.",
+  "exportNoInvoiceInYear": "{year} gibt es keine Rechnung. Diese Datei wird aus Rechnungen erstellt und enthielte keinen Verkauf an der Kasse.",
+  "handoffTillLines": "{count, plural, one{{count} Zeile für die Kasse} other{{count} Zeilen für die Kasse}}"
 }

@@ -910,6 +910,7 @@ You tapped a free place and the sheet opens. It shows what you are about to book
 
 - If the chosen period is not allowed, a line in red under the period says why and **Reserve** stays greyed out.
 - Under your choice stands what this booking uses: half-days of the plan, for example “Within the plan: 13 of 46 half-days used”, half-days of a carnet, or the amount for what lies outside the plan. When the plan refuses more, the same place says so and what to do next. When you book for somebody else, their name stands in front. A repeat says it for each month.
+- A day is counted by the time booked on it. It uses two half-days when bookings begin in the morning and in the afternoon, or when the time booked runs from one half into the other and is longer than the longer half of the working day; otherwise one. With the usual hours, 08:30 to 17:30 uses two half-days and 11:30 to 12:30 one.
 - Where a figure is missing, for example because you may not see the member's carnets, the sheet says that the charge stands on the statement.
 - If another booking follows on the same place, the sheet says that the seat is reserved from that time and stops your booking there.
 - Administrators see **Book for** and, for blocking a place, **Manage resource**.
@@ -2616,6 +2617,7 @@ You want to know where the month stands: what you used, what it costs and what i
 **Good to know**
 
 - A booked morning or afternoon counts as half a day, so you may see values like 0.5 days.
+- When an invoice covers the month, the balance is what your invoices still ask plus what you used that is on no invoice yet. Where there are both, the page names each with its amount.
 - Without a plan the page says **You have no plan** and shows no monthly fee and no half-days, only the balance and what you used.
 - The card also states your plan's rule. With pay as you go it always shows the rate of extra days; with the other two rules it tells you to ask an administrator or to buy a package once all your days are used.
 - A line marked "pending validation" is waiting for someone to confirm it and is not counted yet.
@@ -3233,7 +3235,8 @@ You want to see what the space still owes, and record what was paid.
 **Steps**
 
 1. In **Purchases**, open the **To pay** tab, or open [Cash](app:/money/cash) and tap **To pay**.
-2. Read **Owed to suppliers** for approved bills and **Owed to members** for the reimbursements of approved receipts.
+2. Read **Owed to suppliers** for approved bills and **Owed to members** for the reimbursements of approved receipts. The oldest due date comes first, and the total counts every open one. A purchase paid in part shows what is left beside its whole amount.
+   - **Paid**, below, opens the purchases already paid, the last one first, each with its day of payment.
 3. Tap **Record payment** on a line. Enter the **Amount paid**, the date (**Paid on**), the **Method** and, if you wish, a **Reference (optional)**.
 4. For a member who also owes the space, tap **Offset against an invoice** instead. Choose the **Invoice**: the claim settles that open invoice rather than being paid out.
 5. To apply a supplier credit note, tap **Apply to its bill** on the credit note. To enter one, see [Record a supplier's credit note](help:user.money.purchases.credit-note).
@@ -3241,7 +3244,7 @@ You want to see what the space still owes, and record what was paid.
 **Good to know**
 
 - Record only money that was actually paid. The payment is reported by you; it is not confirmed by the bank.
-- A wrong payment is never deleted. Tap **Reverse** and state the reason. A payment already applied to an invoice cannot be reversed.
+- A wrong payment is never deleted. Open **Paid** and tap the purchase. Tap **Reverse** and state the reason. A payment already applied to an invoice cannot be reversed. It then stands among the open ones again.
 - An offset keeps the invoice's sales and VAT; only its payment is explained.
 - A credit note goes to an approved bill of the same supplier, also one that is on hold or paid, and never takes back more than the bill charged. What goes beyond the open amount, the supplier owes you: see [Where a supplier bill stands](help:user.money.purchases.bill-state). Another person than the one who captured it applies it, and another person than the member it is owed to pays, offsets or reverses a reimbursement, unless nobody else can or the amount is below the one of the setting **One person may approve a bill below**. That amount is in the space's own currency; a reimbursement or a credit note in another currency counts at the exchange rate another person recorded for it.
 - In the workspace settings, **A second person records payments from** means a payment of at least that amount cannot be recorded by the person who approved the bill it pays. An amount in another currency counts at the exchange rate another person recorded for it; otherwise another person records the payment. 0 switches the rule off. If the approver is the only one who can record payments, they record it, and that is kept under **Events**.
@@ -3531,6 +3534,7 @@ Each movement of an imported statement waits until a person says what it is. A s
 18. Money out for a bill that is not ready to be paid: tap the movement. DesKilo names the bill of that supplier for the same amount and says why it waits, such as *FN-9, €49.90, is on hold: it differs from the goods accepted*. Tap **Open the bill** to read it. Release, approve or complete it in [Purchases](app:/money/purchases), then confirm the payment here. **Record the supplier's bill** is for a bill you have not recorded yet.
 19. Money out for a bill that is right and paid: record it from the movement with **Record the supplier's bill**, or open the movement it was recorded from, then tap **The bill is right and paid · €793.43**. The bill is approved and the movement is matched to it. The button is there when you may approve that bill and the bill has its date, the currency of the movement and exactly the amount that is left of it. Otherwise DesKilo says why, such as *The bill is €10.00 higher.* or *Waiting for: Marc to approve the bill*. If somebody changes the bill in the meantime, nothing is approved and you see the bill as it is now.
 20. Cash of a till that somebody brought to the bank: tap the movement. **Cash brought from a till?** lists the closings of the tills whose cash has not arrived yet, each with its till, its day and its amount. One that fits is marked **Suggested: the amount and the day fit**; tap it, or another one. Where none stands out, tap **Not an invoice** and **Cash from a till arrived** to see them all. A movement can bring the cash of several closings, and one closing can arrive in several movements. What is left of the movement can only be booked with **Book the rest as income**. Tap the movement again and **Undo the match with the till** to take it back.
+21. What the bank paid for card sales of the till: tap the movement, choose the days it pays and tap **Mark these days as paid**. The whole way, with the bank's charge and a rest still to come, is under [Card sales of the till](help:user.money.bank.cards).
 
 A bank charge, its category already chosen:
 
@@ -3577,6 +3581,32 @@ A card payout with the fee the bank kept:
 - Paying a bill or undoing that payment needs **Record payments to members**; matching money in or taking a customer's payment needs **Issue invoices & match payments**. Booking or undoing a cost needs **Record payments to members** too; an income and the fee kept of a payout need **Issue invoices & match payments**. Only a movement in the currency of your business can be booked as a cost or an income.
 - A supplier's refund takes the smaller of what is left of the movement and what is left of the credit note. A larger movement stays open with the rest, for another credit note of the same supplier. It books no cost and no VAT: the credit note already did. To take it back, tap the movement, tap **Undo the refund** if part of it is still open, and say why: the supplier owes the amount again. Neither is possible inside a closed period of the books. Both need **Record payments to members**.
 
+### Card sales of the till
+
+**Audience:** Administrator · Owner
+
+The bank of your card terminal pays the card sales some days later, several days at once and often less its charge. The sales already count as income on the day they were sold. Here you only say which days a payment of the bank pays, so nothing counts twice.
+
+**Steps**
+
+1. Close the till of each day first: a day is only offered once it is closed.
+2. Open [Bank statements](app:/money/bank) and tap the movement the bank paid. If its amount is exactly that of some days, **Card sales of the till** opens by itself with these days chosen. Otherwise tap **Not an invoice**, then **Card sales of the till**. On a wide window the days that fit stand beside the movement.
+3. Tick the days this movement pays. Below them stands what you have chosen and what the bank paid.
+4. If the bank paid less, say what the difference is. **The bank kept €4.37 as its charge** books it as **Bank charges**. **The rest of €4.37 is still to come** leaves it open on the last day, for a later movement.
+5. Tap **Mark these days as paid**.
+
+![](assets/help/images/user-money-bank-cards--f.en.b7e3474ee.jpg)
+
+**Good to know**
+
+- An example: €420.00 on Saturday and €310.00 on Sunday were paid by card, and on Monday the bank pays €725.63. Choose both days and the charge of €4.37. Both days are done, the charge is a cost, and your sales stay as they were.
+- Money you gave back by card is taken off on the day you gave it back. A day with more given back than sold stands in the list below zero: tick it with the other days of the same payment.
+- If the bank paid more than the days you chose, choose a further day. DesKilo never books the difference by itself.
+- **To take it back**, tap the movement again, give a reason and tap **Take back**. The movement and its days are open again and the charge is removed. This is not possible inside a closed period of the books.
+- **Did you book such a payment as "Interest or other income" before?** Then the sale counts twice. Undo that booking first: tap the movement, then the undo symbol beside the entry. After that choose the days here.
+- When the bank has not paid a day after ten days, **Does the period add up?** names it. Your workspace settings can change the number of days, and how far back days are offered.
+- It needs **Issue invoices & match payments**. If two people match the same movement at the same time, it is only paid once.
+
 ### Passes and memberships catalogue
 
 **Audience:** Administrator · Owner
@@ -3589,7 +3619,7 @@ Everything a customer buys to use the business is listed on one page: the member
 2. Open **Settings**, then **Master data**, then **Passes and memberships catalogue**. **Memberships**, **Passes** and **Single uses** list what is offered; **No longer offered** lists the rest.
 3. Tap a studio pass or membership to change it here; **Add a product** creates one, the archive button stops offering it and **Offer again** brings it back. The shares and fee bands, the carnets, the day packages and the guest passes still open the page where they are edited.
 4. On a member's page, **What they hold** shows their membership in force and the uses they have left in each unit.
-5. With the counter on, the till button of a carnet or a day package names the till item that sells it. Selling that item at the till gives the customer the carnet or the month's extra half days; a corrected receipt takes them back.
+5. With the counter on, the till button of a carnet or a day package names the till item that sells it. Selling that item at the till gives the customer the carnet or the month's extra half days; a corrected receipt takes them back. The key is there whether the item is kept in stock or not. A receipt of 0.00 is not made, so the till sells no carnet and no class pass at 0.00: whoever issues the invoices hands them out from the person's page, without a charge. A member cannot buy a day package without a price; they can use **Request extra half-days** in **My finances**, and your business decides.
 
 **Good to know**
 
@@ -5368,6 +5398,15 @@ You take a card at the counter, or a sale needs to be corrected afterwards, and 
 
 **Take card** asks the terminal for the total; the terminal's answer decides the sale: **Accepted** makes it, **Declined** leaves the basket to be paid another way, and **No answer** leaves the sale under **Waiting for a card answer** in **Counter receipts** (opened with **Receipts** from the till), where it is never asked again. Someone who may see the finances records what the terminal showed, and the sale is completed once.
 
+**The sale is checked before the card.** The till looks at the stock, the prices and the open till before it asks the terminal. When something stands in the way, the basket stays as it is, the till says why, and nobody holds a card to the terminal.
+
+**The card has paid and there is no receipt yet.** The till then shows **The card paid** with the amount and keeps the sale: do not take the card again. **Finish the sale** makes the receipt, and **Next customer** lets the queue go on. In **Counter receipts** such a sale stands on top under **Paid by card, no receipt yet**:
+
+- **Finish the sale** makes the receipt over the amount the card paid, also when the goods were sold elsewhere meanwhile. When the card paid only a part, the rest is taken first.
+- **Give the card payment back** ends the sale without a receipt. DesKilo moves no money: first give the amount back at the terminal, then enter the **Reference on the terminal's slip**. A second person approves it where your business asks for one.
+
+When one of the two is not possible now, the reason stands in its place, with what to do.
+
 **Counter receipts** lists what the till made. **Correct this sale** issues a correction as a new receipt that cites the original, for the quantity of each line you name (at most what the line has left) with a **Reason**. **Give money back** gives back the amount of a correction (at most what it credits) and the goods taken back are recorded against it; nothing is ever given back twice.
 
 **A second person for a refund.** Your business can ask that somebody else approves money given back: under **Second person for a refund** in the settings it is **Never** (as long as nobody chooses otherwise), **Always** or **Above the limit**, with the amount in **Refund limit without a second person**. What counts is everything given back for the same sale, over all its corrections, and for a payment of an invoice taken back everything given back at the till for that invoice. The till then asks for the approval: choose who approves, and they type their PIN on this device. The refund goes on at once. **Cancel** keeps the refund open with everything you entered. Only people who may record outgoing payments are offered, and never yourself; after several wrong PINs their approvals are locked for a while. Where nobody else may approve, you go on alone, and the activity log and the audit trail say so. A till without a connection gives no money back: the refund waits until it is online again.
@@ -5484,6 +5523,8 @@ If the goods left on a delivery of an order that still takes goods, a return fro
 - A return or a correction never exceeds what the movement it reverses allows, however many times it is sent.
 - No payment, refund or credit is made by it: if money is involved, correct it in the invoice or the supplier payment.
 - Sending the same form again, after a lost answer, records it once.
+
+**Goods to be counted.** When a sale the card had paid took goods the stock did not have, the article stands above the counts under **Goods to be counted**: how much, at which place, on which receipt, and why. **Count** opens the count of that article at that place. After the count the line is gone; without such goods the section is not shown.
 
 ### Cycle counts
 
@@ -7387,7 +7428,7 @@ You choose the day a test business stands on, to see a month end or a reminder w
 5. If a day stops, repair the cause and press **Try the day again**.
 6. Press **Back to real time** when you are done. Bills and bookings keep the date they have.
 
-Everybody in the business sees the date at the top of each page. A business that ever had a chosen date stays a test business.
+Everybody in the business sees the date at the top of each page. A business that ever had a chosen date stays a test business. The owner also goes back to real time from there. Invoices, orders, online payments and bookings say when they were really made, and the list of changes says who changed the date.
 
 **See also:** [Draw rooms, desks and seats](help:user.space.editor.rooms)
 
@@ -8171,6 +8212,7 @@ You want to know which setting lives where, and who may change it.
 
 - Whoever holds the right to manage members pauses a membership, takes it up again and changes the subscription. If your business has such a change confirmed, it waits until somebody has decided on it. What happens when the days run out and co-ownership belong to the owner. Administrators set the booking limits.
 - An owner's membership is not paused: the owner hands the business over first. An owner's or a co-owner's account does not become a kiosk device.
+- Who waits to be let in is let in by the join decision. Somebody who left and is taken back is let in by it too: where your business confirms who joins, they wait among the requests, and the one who asked does not decide alone. Once let in, they have what a new member has. If the request is declined, their record stays as it was.
 - You can never change your own limits or co-ownership.
 - Only active members offer most of these rows.
 
@@ -8552,6 +8594,7 @@ You sell something that is not a seat: a locker, printing, coffee. You list it o
 - When somebody else changed the same field of a service while you had it open, nothing is overwritten: the form says under the field what is stored now and what you saw, and you take that value or keep yours.
 - A service that comes from a stock shows how many are left, or **Out of stock**.
 - To record one for a member, use **Add a service** on their page. Choose the service and the quantity; the button names the amount. The month is the current one; **Another month** lets you go back.
+- When the month is billed already, the form says so before you save: “January is billed already. This goes onto the bill for February.” The entry keeps the day it was taken on, and that day stands on the bill.
 - **Show on our public page**: the public page, its card in Discover and the search by service carry the first 12 public services, in the order of the services list (category, then name). The list says how many services are public and marks the ones the page does not show.
 - **Terms for comparison**: once a service is public, say what its price is per, what it offers, for how many, who may take it and the fees on top. Visitors compare its price with another place's only when every one of these is stated, in the same currency; a term left at **Not stated** shows the service on its own, never ranked.
 
@@ -8603,6 +8646,7 @@ You rent equipment with a place, such as a monitor or a chair, and charge a supp
 **Good to know**
 
 - The list shows each supplement as an amount "per half-day", or **No supplement**.
+- The supplement is charged for each half-day the place is used: a whole day costs it twice.
 - Like services, accessories are deactivated, never deleted.
 - The feature must be on in [Features](help:user.features.switch).
 
@@ -9458,6 +9502,7 @@ A return you declared before the till was in it does not change. The page says h
 
 - **Bills can be missing from a return.** The return names each one, and filing asks you first: see [Bills missing from the VAT return](help:user.money.vat.left-out).
 - It exists only under the VAT-registered regime. The note at the top says when the period's VAT falls due.
+- **The VAT report holds the till as the return does**: one line for each closed day of a till, for each day nobody closed and for each correction, with its rate and the number it has in your books. Days not closed, and what neither the list nor the return holds, are named with their amount.
 - The server computes the figures, from the invoices, the payments recorded one by one and each invoice's tax point. Each rate is split by category: standard, reverse charge, exempt and zero-rated stay apart. Settlements are left out; their payment counts for the invoices they regroup.
 - **Sales without VAT** stand apart by their kind in the returns of Germany, France, Switzerland and Spain: goods sold abroad, services for customers abroad, work on buildings abroad, sales for which the customer owes the VAT, and exempt sales. The returns of the United Kingdom and Italy count work on buildings abroad in their total of sales. A return you have already filed keeps its boxes. If a return is prepared but not filed, prepare it again.
 - In every other country, **work on buildings abroad** stands on a line of its own, with its amount before VAT. It is taxed where the building stands and is in no box of the return. Enter the amount where your tax office asks for it; when in doubt, ask your tax adviser.
@@ -9890,6 +9935,8 @@ The month just ended has customers still to invoice, and you issue them in one g
 - A detail your business is missing is said once, on top, with one **Fix**; nothing is issued until it is complete.
 - What was not done stays in **To do**, and **Retry for these** tries again without issuing anything twice.
 - Somebody who left stands in the list too, with “Was a member until” and the month, until their last month is invoiced. What is invoiced for it: [End a membership](help:user.members.leaving).
+- **On no bill yet** appears above the list only while something accepted after a bill went out stands on no bill. **Put on the bill for** and the month does it for one entry, and one button does it for all sure ones. The day stays, and nothing is billed twice.
+- An entry **To be checked** may stand on the bill of its month already: look at that bill first. Where nothing can be done with one tap, the line says why: no later bill comes for somebody who left, or the books of that day are closed.
 - **Preview the proforma** shows a customer's invoice before it exists.
 
 **See also:** [The Invoicing screen](help:user.invoicing.hub) · [Pay out a credit note](help:user.invoicing.refunds)
@@ -9956,7 +10003,7 @@ You make a project for a customer, record the work done on it, and see what it s
 - **A booking without a project.** If a booking waited for a decision, or could not be put on the project, it is listed under **Bookings without a project**. **Link this booking to the project** makes its event, once however often you ask.
 - **Already busy?** When you enter an event at an hour at which that person has other work, the form says **Also planned** with that work. It is a hint; you can save all the same.
 - On the tab **Team**, **Add to team** takes in a member or a supplier, with what they do. A supplier gets no account by it. Whoever may order starts a **New purchase order** from a supplier's card; the supplier and the project are already chosen.
-- **The rate of a member.** While **Members' time** is on, the members of the team [record their own time](help:user.invoicing.project-time). On the tab **Team**, **Set rate** says what an hour of theirs is invoiced at. Without a rate a member cannot record time; a new rate counts only for time recorded from then on.
+- **The rate of a member.** While **Members' time** is on, the members of the team [record their own time](help:user.invoicing.project-time). On the tab **Team**, **Set rate** says what an hour of theirs is invoiced at. Without a rate their time counts in the hours and is not billable; a new rate counts only for time recorded from then on.
 - **Time that waits.** On the tab **Work**, **Waiting for a decision** lists the time of members that nobody has accepted yet or that was returned to them. It counts in no total and comes on no invoice. While time waits, the project cannot be closed: whoever may decide accepts or declines it in [Events](app:/events).
 
 ![](assets/help/images/user-invoicing-project-waiting.en.b2f8d7b70.jpg)
@@ -9967,7 +10014,7 @@ You make a project for a customer, record the work done on it, and see what it s
 - **What you do not tick stays ready** for the next invoice. A line you take out of the draft is ready again too. Nothing is invoiced twice.
 - **The supplier's bill is prepared with it.** Below the total, one tick makes a bill draft for each supplier whose work is ticked, with a line for each entry. Without the tick, you make the bill later with **Create draft** on the entry.
 - That bill adds the VAT, at the rate of that supplier's last bill, else at your own standard rate. Check it against the paper before you submit it. The project goes on counting the cost you entered, also when the bill says another amount. The work of suppliers and its bills are seen only with the right **Capture supplier bills**.
-- **Not billable**, on a time or a sale still to be invoiced, keeps it off every invoice; its cost still counts. **Billable** takes that back. Once the work is on a draft, neither is offered.
+- **Not billable**, on a time or a sale still to be invoiced, keeps it off every invoice; its cost still counts. The form of time offers it too, for hours you work for the business itself: it then asks for no price. **Billable** takes that back; time without a price is asked for one first. Once the work is on a draft, neither is offered.
 - **Goods on a sale.** Where you keep stock, **Sold from stock** in the form of a sale fills in the name, the unit and the price before VAT of one unit. The price is the one set for the day of the sale: another day asks for it again, unless you typed your own. The goods leave the stock with the invoice.
 - **Close project**, at the top of the overview, ends the work: nothing can be added or invoiced any more, and everything stays readable. While work is still to be invoiced or on a draft, the project stays open and says how much is left: invoice it or mark it **Not billable**, issue the drafts, then close. **Reopen** takes the closing back.
 - **Start** is today until you change it. Give the **End** or a **Duration** in days, weeks or months: the one you typed last counts and works out the other. A new start leaves the end where it is.
@@ -10009,7 +10056,7 @@ Without a timer, tap **Record time** beside **My time** and fill in the same for
 - **On this device only.** The timer is kept on the device you started it on, and goes on while the app is closed. **Start** and **Stop** need no connection; **Save** does.
 - **Discard** removes a time you have not saved, for good.
 - **Before you save.** Nobody else sees the time, and it counts for nothing.
-- **Who can record.** **Time** stands in the menu while **Members' time** is on under [Features](app:/features), for whoever has the right **Record own time on projects**. The form offers the open projects whose team names you. If it says that your rate is missing, ask the person who looks after the project.
+- **Who can record.** **Time** stands in the menu while **Members' time** is on under [Features](app:/features), for whoever has the right **Record own time on projects**. The form offers the open projects whose team names you. If you have no rate there, the form says that this time is recorded as not billable; whoever looks after the project can give it a price later. If you issue invoices yourself, you need to ask nobody: with no open project of yours, **Add me** on the page puts you on one at your rate, or **New project** makes the first. Where only the rate is missing, the form has **Set rate** beside that line, and what you typed or timed stays.
 - **A room for your work.** **Reserve space** on the page **Time** opens the [booking page](help:user.reserve.book); your booking becomes one of **My assignments**. **Link this booking to a project** does the same for a booking you made before. Time you record from it takes its day and its times from the booking.
 - **What the form refuses.** A day still to come, a day outside the dates of the project, and more than 24 hours in one entry. It says so at the field, before anything is sent.
 - **Until it is accepted.** Under **My time** it says **Waiting for a decision**; **Take back** returns it to you. A time that is declined, or that nobody answers for seven days, comes back too: it says **Not counted yet: correct it or remove it**, with the reason if one was given. Tap **Correct and send again** or **Remove**: until then it counts for nothing.
@@ -10407,7 +10454,7 @@ Your accountant's software knows your journals by its own codes, and you want ev
 
 You hand the year's invoices and payments to your accountant.
 
-What you sell at the till is not in these files yet. The app says how many sales are missing and their total before you choose a file, and the folder for your accountant says it too; the day report has the figures for the books.
+The files written from the books hold the closed days of the till. The list for your accountant (CSV) has a line for each closed day and VAT rate and one for each correction; an invoice paid at the till is in it once, as the invoice. The other files made from invoices hold no sale at the till: before you choose a file, the app says how many are missing and their total. A day you have not closed is not in the books or in the list yet, and the folder for your accountant says so. If you sell only at the till, you get your files too: they are for the newest year with an invoice or a sale at the till.
 
 ![](assets/help/images/user-invoicing-accounting-export.en.b8fa17aa9.jpg)
 
@@ -10668,7 +10715,7 @@ You want the purchase side of the analytics: what the space spent, still owes an
 **Steps**
 
 1. Open [Business analytics](app:/bi) and choose the months.
-2. Read **Operating costs (recorded)**, **Invoiced less recorded operating costs**, **Book depreciation (recorded)** and **Equipment bought (capitalised)**.
+2. Read **Operating costs (recorded)**, **Sales less recorded operating costs**, **Book depreciation (recorded)** and **Equipment bought (capitalised)**.
 3. Read **Paid out (recorded)**, **Still to be billed (contracts)** and **Expected to pay (owed + contracts)** for the cash side.
 4. Read **Shared costs by resource**, and tap **Allocation rules** to say how a purchase category is spread over levels and offices.
 5. In a rule, choose the **Purchase category** (or **One purchase line**), the **Weights (whole numbers; empty or 0 is no share)**, the **Basis (why these weights)** and **In force from**, then save. **Stop the rule** ends it from this month on.
@@ -10677,7 +10724,9 @@ You want the purchase side of the analytics: what the space spent, still owes an
 
 - A rule can name a whole **site**, not only a floor, a room, a table or a seat. The site's share goes to its rooms in equal parts, to the cent; a room that also has its own weight gets both. A floor that names no site counts for the default site. To share out the rent of a building differently, for example by size, take the site off the rule and give each room its own weight.
 - A site without any room keeps its share. In **The cost lines behind each amount** it stands under the site, with the rule that left it there. The rooms of a site are those on the plan today, also for earlier months.
-- Figures say what they count. **Invoiced less recorded operating costs** is not a profit: no depreciation or payroll is in it, and only the bank charges you recorded are. **Paid out (recorded)** is recorded payments, not a reconciled bank balance. Beneath it the card says how much of it the bank confirmed: the part of those payments that imported bank lines carry, counted in the month each payment was reported, even when the bank booked it later. A payment that came back is not confirmed.
+- Figures say what they count. **Sales less recorded operating costs** is not a profit: no depreciation or payroll is in it, and only the bank charges you recorded are. **Paid out (recorded)** is recorded payments, not a reconciled bank balance. Beneath it the card says how much of it the bank confirmed: the part of those payments that imported bank lines carry, counted in the month each payment was reported, even when the bank booked it later. A payment that came back is not confirmed.
+- What counts as sales there are your invoices and the sales at your till, less credit notes and corrections, all net of tax. A sale at the till counts on the day of its receipt. An invoice paid at the till counts once, as the invoice. If a receipt is in another currency, or its lines do not make up its total, the figure stays empty and the card says why. Goods you buy are costs of the month of the purchase, not of the month in which you sell them.
+- **An estimate says what it is drawn from.** Behind the pace of the running month and behind the projection stands which sales are in them: **Drawn from invoices only.** or **Drawn from the invoices and the sales at the till.** The tiles of the overview say it in brackets. **Invoiced** never holds what the till sold; that stands on a line of its own beneath it.
 - Depreciation is known only when your accountant's confirmed book values cover exactly the chosen months; otherwise it is unknown, never 0.
 - A cost no rule spreads stays unallocated, never split evenly. The allocation is an analysis: no member is billed and no document changes.
 - Each cost line is spread once, so a quarter is the sum of its months, to the cent. A purchase line that names its desk, office or level is counted there before any category rule; one that names only its site and that no rule spreads is counted on the site. **The cost lines behind each amount** opens, for each resource and site, the cost lines that make its amount, with the rule and revision that spread each one.
@@ -11067,7 +11116,7 @@ Your server does part of the work by itself, at set times: payment reminders, in
 
 **Steps**
 
-1. Open **Diagnostics**, then **Jobs**. The jobs somebody has to look at stand under **Needs a look**, the others under **Nothing to do**. Each says what it does, when it last ran and, where it keeps count, how many it did.
+1. Open **Diagnostics**, then **Jobs**. The jobs somebody has to look at stand under **Needs a look**, the others under **Nothing to do**. Each says what it does, when it last ran and, where it keeps count, how many it did. A test business whose chosen date is stuck on a day stands above them; press it to open its page of the date.
 2. Find what the job says in this table:
 
 | What it says | What it means | What to do |
@@ -13090,6 +13139,8 @@ The demo space has three fee bands, in euros and VAT included. The figures are t
 **Good to know**
 
 - An overage price of 0.00 means extra half-days cost nothing under pay-as-you-go.
+- A day is counted by the time booked on it. It uses two half-days when bookings begin in the morning and in the afternoon, or when the time booked runs from one half into the other and is longer than the longer half of the working day; otherwise one. With the usual hours, 08:30 to 17:30 uses two half-days and 11:30 to 12:30 one.
+- A space that was already running when its server learned this rule counts this way from the first day of the following month. The months before it keep their statement and their invoice. A booking already made for a later month stays, even when the month no longer fits the plan: it can be shortened, moved or cancelled at any time.
 - The statement a member sees shows the same lines: fee, included, used, extra, overage.
 - Prices are shown including VAT when VAT is on; the tax is extracted from them.
 - If a member and you agree on other conditions, see [price negotiation](help:setup.money.negotiation).

@@ -150,6 +150,10 @@ insert into listed (sig, reason) values
    'keeps somebody who left as a customer, for whoever manages the customers and the members: the person who left is its purpose'),
   ('billing_party_save_v1(uuid,uuid,jsonb,integer,text)',
    'edits the billing identity of one billing customer under manageBillingCustomers (a customer, or a member who was one and whose record is kept: customer_record_kept; any other id answers as unknown)'),
+  ('charges_without_bill_v1(uuid)',
+   'joins the person of a charge to name whom it is of: a customer-only subject has no charges beside its bills, and one that had would be shown'),
+  ('member_charge_month_v1(uuid,uuid,text)',
+   'by one subject id, under a right over services: it answers with a month only, whoever the subject is'),
   ('member_emails(uuid)',
    'lists addresses through a join on auth.users by user_id: a customer-only subject has no login and no address here'),
   ('counter_receipt_draft_v1(uuid,uuid,uuid,integer,jsonb)',
@@ -345,7 +349,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 122, 'the list holds 122 reasoned exceptions');
+select ok((select count(*) from listed) = 124, 'the list holds 124 reasoned exceptions');
 
 select * from finish();
 rollback;

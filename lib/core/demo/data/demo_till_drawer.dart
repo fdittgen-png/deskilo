@@ -90,6 +90,9 @@ class DemoTillDrawer implements TillDrawerPort {
   /// What the closed days of the tills sent to the bank.
   List<({String sessionId, String till, String day, int minor})> sentToBank() => _day.sentToBank();
 
+  /// The card sales of the closed days, which the bank pays.
+  List<({String tillId, String till, String day, int minor})> cardSales() => _day.cardSales();
+
   // ── the tills (till/demo_drawer_tills.dart) ──
 
   @override
@@ -195,7 +198,7 @@ class DemoTillDrawer implements TillDrawerPort {
     String sessionId, {
     ({int minor, String purchaseId})? paidOut,
     required int countedMinor,
-    required ({String code, String name}) reason,
+    ({String code, String name})? reason,
     required String businessDate,
     bool decidedAlone = false,
   }) =>

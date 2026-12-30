@@ -12,6 +12,7 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/real_moment_line.dart';
 import '../../../events/presentation/widgets/event_validation_trail.dart';
 import '../../../plan/domain/seat_context.dart';
 import '../../../plan/presentation/widgets/seat_accessory_row.dart';
@@ -159,6 +160,7 @@ class _ReservationDetailSheetState
             ),
             if (!mine) BookingHolderLine(memberId: r.memberId),
             ReservationStatusNote(reservation: r, now: now),
+            RealMomentLine.booking(workspaceId: r.workspaceId, id: r.id),
             if (seatId != null) SeatAccessoryRow(seatId: seatId),
             const SizedBox(height: AppSpacing.lg),
             FilledButton.icon(

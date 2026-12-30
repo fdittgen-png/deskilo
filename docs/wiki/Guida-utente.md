@@ -950,6 +950,7 @@ Ha toccato un posto libero e la scheda si apre. Mostra ciò che sta per prenotar
 
 - Se il periodo scelto non è consentito, una riga rossa sotto il periodo ne spiega il motivo e **Prenota** resta in grigio.
 - Sotto la Sua scelta si legge che cosa usa questa prenotazione: mezze giornate del piano, per esempio «Nel piano: 13 di 46 mezze giornate usate», mezze giornate di un carnet, oppure l'importo di ciò che è fuori dal piano. Quando il piano non ne ammette altre, lo dice nello stesso punto, con il passo seguente. Se prenota per un'altra persona, il suo nome sta davanti. Una ripetizione lo dice per ogni mese.
+- Un giorno si conta in base al tempo prenotato. Usa due mezze giornate quando ci sono prenotazioni che iniziano al mattino e al pomeriggio, o quando il tempo prenotato passa da una metà all'altra ed è più lungo della metà più lunga della giornata di lavoro; altrimenti una. Con gli orari abituali, dalle 08:30 alle 17:30 usa due mezze giornate e dalle 11:30 alle 12:30 una.
 - Quando manca un dato, per esempio perché Lei non può vedere i carnet del membro, la scheda dice che l'importo si trova nell'estratto conto.
 - Se un'altra prenotazione segue sullo stesso posto, la scheda indica che il posto è prenotato da quell'ora e ferma la sua prenotazione lì.
 - Gli amministratori vedono **Prenota per** e, per bloccare un posto, **Gestisci risorsa**.
@@ -2730,6 +2731,7 @@ Vuole sapere a che punto è il mese: che cosa ha utilizzato, quanto costa e che 
 **Da sapere**
 
 - Una mattina o un pomeriggio prenotati valgono mezza giornata: può quindi vedere valori come 0,5 giorni.
+- Quando una fattura copre il mese, il saldo è ciò che le Sue fatture chiedono ancora, più ciò che ha usato e che non è ancora in nessuna fattura. Se ci sono entrambe le cose, la pagina indica ciascuna con il suo importo.
 - Senza piano la pagina dice **Non ha alcun piano** e non mostra né costo mensile né mezze giornate, solo il saldo e ciò che ha usato.
 - La scheda indica anche la regola del suo piano. Con il pagamento a consumo mostra sempre la tariffa dei giorni extra; con le altre due regole la invita a chiedere a un amministratore o ad acquistare un pacchetto una volta utilizzati tutti i giorni.
 - Una riga contrassegnata come «in attesa di convalida» attende che qualcuno la confermi e non è ancora conteggiata.
@@ -3379,7 +3381,8 @@ Vuole vedere ciò che lo spazio deve ancora e registrare ciò che è stato pagat
 **Passaggi**
 
 1. In **Acquisti**, apra la scheda **Da pagare**, oppure apra [Cassa](https://fdittgen-png.github.io/deskilo/#/money/cash) e tocchi **Da pagare**.
-2. Legga **Dovuto ai fornitori** per le fatture approvate e **Dovuto ai soci** per i rimborsi delle ricevute approvate.
+2. Legga **Dovuto ai fornitori** per le fatture approvate e **Dovuto ai soci** per i rimborsi delle ricevute approvate. La scadenza più vecchia viene per prima, e il totale conta tutto ciò che è aperto. Un acquisto pagato in parte mostra quanto resta accanto all'importo intero.
+   - **Pagato**, più sotto, apre gli acquisti già pagati, l'ultimo per primo, ognuno con il suo giorno di pagamento.
 3. Tocchi **Registra pagamento** su una riga. Inserisca l'**Importo pagato**, la data (**Pagato il**), il **Metodo** e, se vuole, un **Riferimento (facoltativo)**.
 4. Per un socio che deve anche denaro allo spazio, tocchi invece **Compensa con una fattura**. Scelga la **Fattura**: il credito salda quella fattura aperta invece di essere pagato.
 5. Per applicare una nota di credito del fornitore, tocchi **Applica alla sua fattura** sulla nota di credito. Per inserirne una, veda [Registrare la nota di credito di un fornitore](#registrare-la-nota-di-credito-di-un-fornitore).
@@ -3387,7 +3390,7 @@ Vuole vedere ciò che lo spazio deve ancora e registrare ciò che è stato pagat
 **Da sapere**
 
 - Registri solo il denaro effettivamente pagato. Il pagamento è dichiarato da Lei; la banca non lo conferma.
-- Un pagamento errato non viene mai cancellato. Tocchi **Storna** e indichi il motivo. Un pagamento già applicato a una fattura non può essere stornato.
+- Un pagamento errato non viene mai cancellato. Apra **Pagato** e tocchi l'acquisto. Tocchi **Storna** e indichi il motivo. Un pagamento già applicato a una fattura non può essere stornato. L'acquisto torna allora tra quelli aperti.
 - Una compensazione mantiene le vendite e l'IVA della fattura; ne spiega solo il pagamento.
 - Una nota di credito si applica a una fattura approvata dello stesso fornitore, anche in sospeso o pagata, e non storna mai più di quanto la fattura ha addebitato. Ciò che supera l'importo aperto glielo deve il fornitore: veda [A che punto è una fattura fornitore](#a-che-punto-è-una-fattura-fornitore). La applica una persona diversa da chi l'ha registrata, e una persona diversa dal membro a cui è dovuto paga, compensa o storna un rimborso, salvo che nessun altro possa o che l'importo sia sotto quello dell'impostazione **Una sola persona può approvare una fattura sotto**. Questo importo è nella valuta dello spazio; un rimborso o una nota di credito in un'altra valuta conta al cambio che un'altra persona ha registrato per esso.
 - Nelle impostazioni dello spazio, **Una seconda persona registra i pagamenti a partire da** significa che un pagamento di almeno quell'importo non può essere registrato dalla persona che ha approvato la fattura che paga. Un importo in un'altra valuta conta al cambio che un'altra persona ha registrato per esso; altrimenti un'altra persona registra il pagamento. 0 disattiva la regola. Se chi ha approvato è l'unica persona che può registrare pagamenti, lo registra, e ciò resta negli eventi.
@@ -3689,6 +3692,7 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 18. Denaro in uscita per una fattura che non si può ancora pagare: tocchi il movimento. DesKilo indica la fattura di quel fornitore dello stesso importo e dice perché attende, per esempio *FN-9, 49,90 €, è bloccata: differisce dalla merce accettata*. Tocchi **Aprire la fattura** per leggerla. La sblocchi, la approvi o la completi in [Acquisti](https://fdittgen-png.github.io/deskilo/#/money/purchases), poi confermi qui il pagamento. **Registrare la fattura del fornitore** serve per una fattura che non ha ancora registrato.
 19. Denaro in uscita per una fattura corretta e pagata: la registri dal movimento con **Registrare la fattura del fornitore**, oppure apra il movimento da cui è stata registrata, poi tocchi **La fattura è corretta e pagata · 793,43 €**. La fattura è approvata e il movimento le è abbinato. Il pulsante c'è quando Lei può approvare quella fattura e la fattura ha la sua data, la valuta del movimento ed esattamente l'importo che ne resta. Altrimenti DesKilo dice perché, per esempio *La fattura è più alta di 10,00 €.* o *In attesa di: Marc, per approvare la fattura*. Se qualcuno modifica la fattura nel frattempo, nulla è approvato e Lei vede la fattura com'è ora.
 20. Contante di una cassa che qualcuno ha portato in banca: tocchi il movimento. **Contanti di una cassa?** elenca le chiusure delle casse il cui contante non è ancora arrivato, ognuna con la cassa, il giorno e l'importo. Quella che corrisponde riporta **Suggerimento: importo e giorno corrispondono**; la tocchi, oppure ne tocchi un'altra. Se nessuna spicca, tocchi **Non è una fattura** e **Sono arrivati contanti da una cassa** per vederle tutte. Un movimento può portare il contante di più chiusure, e una chiusura può arrivare in più movimenti. Ciò che resta del movimento si può registrare solo con **Registra il resto come ricavo**. Tocchi di nuovo il movimento e **Annulla l'abbinamento con la cassa** per tornare indietro.
+21. Ciò che la banca ha pagato per le vendite con carta della cassa: tocchi il movimento, scelga i giorni che paga e tocchi **Segna questi giorni come pagati**. Tutto il percorso, con la commissione della banca e un resto ancora in arrivo, è in [Vendite con carta della cassa](#vendite-con-carta-della-cassa).
 
 Una commissione bancaria, con la categoria già scelta:
 
@@ -3735,6 +3739,33 @@ Un accredito di carte con la commissione che la banca ha trattenuto:
 - Pagare una fattura o annullare quel pagamento richiede **Registrare i pagamenti ai soci**; abbinare denaro in entrata o registrare il pagamento di un cliente richiede **Emettere fatture e riconciliare pagamenti**. Anche registrare o annullare un costo richiede **Registrare i pagamenti ai soci**; un ricavo e la commissione trattenuta da un accredito richiedono **Emettere fatture e riconciliare pagamenti**. Solo un movimento nella valuta della Sua attività si può registrare come costo o ricavo.
 - Il rimborso di un fornitore prende il minore dei due importi: quanto resta del movimento o quanto resta della nota di credito. Un movimento più grande resta aperto con il resto, per un'altra nota di credito dello stesso fornitore. Non viene registrato alcun costo né IVA: lo ha già fatto la nota di credito. Per tornare indietro, tocchi il movimento, poi **Annulla il rimborso** se una parte è ancora aperta, e dica perché: il fornitore deve di nuovo l'importo. In un periodo contabile chiuso non è possibile né l'una né l'altra cosa. Entrambe richiedono **Registrare i pagamenti ai soci**.
 
+<!-- anchor: user.money.bank.cards -->
+### Vendite con carta della cassa
+
+**Destinatari:** Amministratore · Proprietario
+
+La banca del Suo terminale paga le vendite con carta qualche giorno dopo, spesso più giorni insieme e meno la sua commissione. Le vendite contano già come ricavo il giorno in cui sono state fatte. Qui indica solo quali giorni paga un accredito della banca, così nulla conta due volte.
+
+**Passaggi**
+
+1. Chiuda prima la cassa di ogni giorno: un giorno viene proposto solo quando è chiuso.
+2. Apra [Estratti conto](https://fdittgen-png.github.io/deskilo/#/money/bank) e tocchi il movimento della banca. Se il suo importo è esattamente quello di alcuni giorni, **Vendite con carta della cassa** si apre da sola con questi giorni scelti. Altrimenti tocchi **Non è una fattura** e poi **Vendite con carta della cassa**. In una finestra larga i giorni che corrispondono stanno accanto al movimento.
+3. Spunti i giorni che questo movimento paga. Sotto si legge che cosa ha scelto e che cosa ha pagato la banca.
+4. Se la banca ha pagato meno, indichi a cosa è dovuta la differenza. **La banca ha trattenuto 4,37 € di commissioni** la registra come **Spese bancarie**. **Il resto di 4,37 € deve ancora arrivare** la lascia aperta sull'ultimo giorno, per un movimento successivo.
+5. Tocchi **Segna questi giorni come pagati**.
+
+<p><img src="images/user-money-bank-cards--f.it.b7e3474ee.jpg" width="280"></p>
+
+**Da sapere**
+
+- Un esempio: sabato sono stati pagati con carta 420,00 € e domenica 310,00 €, e lunedì la banca paga 725,63 €. Scelga i due giorni e la commissione di 4,37 €. I due giorni sono a posto, la commissione è un costo e le Sue vendite restano com'erano.
+- Il denaro restituito su una carta viene tolto dal giorno in cui l'ha restituito. Un giorno in cui è stato restituito più di quanto venduto sta nell'elenco sotto zero: lo spunti insieme agli altri giorni dello stesso pagamento.
+- Se la banca ha pagato più dei giorni scelti, scelga un altro giorno. DesKilo non registra mai la differenza da solo.
+- **Per tornare indietro**, tocchi di nuovo il movimento, indichi un motivo e tocchi **Ritira**. Il movimento e i suoi giorni sono di nuovo aperti e la commissione viene tolta. Non è possibile in un periodo chiuso della contabilità.
+- **Ha registrato prima un pagamento simile come «Interessi o altro ricavo»?** Allora la vendita conta due volte. Annulli prima quella registrazione: tocchi il movimento, poi il simbolo di annullamento accanto alla registrazione. Poi scelga qui i giorni.
+- Quando la banca non ha pagato un giorno dopo dieci giorni, **Il periodo quadra?** lo segnala. Nelle impostazioni dello spazio si possono cambiare questo numero di giorni e fino a quando indietro vengono proposti.
+- Serve il permesso **Emettere fatture e riconciliare pagamenti**. Se due persone assegnano lo stesso movimento nello stesso momento, viene pagato una volta sola.
+
 <!-- anchor: user.money.use.catalogue -->
 ### Catalogo di abbonamenti e carnet
 
@@ -3748,7 +3779,7 @@ Tutto ciò che un cliente acquista per usare l'azienda è su una sola pagina: gl
 2. Apra **Impostazioni**, poi **Dati di base**, poi **Catalogo di abbonamenti e carnet**. **Abbonamenti**, **Carnet** e **Usi singoli** elencano ciò che è offerto; **Non più offerti** elenca il resto.
 3. Tocchi un carnet o un abbonamento dello studio per modificarlo qui; **Aggiungi un prodotto** ne crea uno, il pulsante di archivio smette di offrirlo e **Offrire di nuovo** lo rimette in vendita. Le quote e le fasce tariffarie, i carnet, i pacchetti di giorni e i pass ospite aprono ancora la pagina in cui si modificano.
 4. Nella scheda di un membro, **Ciò che possiede** mostra l'abbonamento in corso e gli usi che gli restano in ogni unità.
-5. Con la cassa attiva, il pulsante di cassa di un carnet o di un pacchetto di giorni indica l'articolo di cassa che lo vende. Vendere quell'articolo alla cassa dà al cliente il carnet o le mezze giornate in più del mese; uno scontrino corretto le riprende.
+5. Con la cassa attiva, il pulsante di cassa di un carnet o di un pacchetto di giorni indica l'articolo di cassa che lo vende. Vendere quell'articolo alla cassa dà al cliente il carnet o le mezze giornate in più del mese; uno scontrino corretto le riprende. Il tasto c'è, che l'articolo sia gestito a magazzino o no. Non si fa uno scontrino da 0,00, quindi la cassa non vende carnet né pass per le lezioni a 0,00: chi emette le fatture li consegna dalla pagina della persona, senza addebito. Un membro non può acquistare un pacchetto di giorni senza prezzo; può usare **Richiedi mezze giornate extra** in **Le mie finanze**, e la Sua attività decide.
 
 **Da sapere**
 
@@ -5607,6 +5638,15 @@ Incassa con carta al banco, oppure una vendita va rettificata dopo, e vuole vede
 
 **Incassare con carta** chiede il totale al terminale; la risposta del terminale decide la vendita: **Accettata** la conclude, **Rifiutata** lascia il carrello da pagare in altro modo e **Nessuna risposta** lascia la vendita sotto **In attesa della risposta della carta** negli **Scontrini di cassa** (si aprono con **Scontrini** dalla cassa), dove la carta non viene mai richiesta di nuovo. Chi può vedere le finanze registra ciò che il terminale ha mostrato e la vendita viene conclusa una sola volta.
 
+**La vendita è controllata prima della carta.** La cassa guarda le giacenze, i prezzi e se la cassa è aperta prima di interrogare il terminale. Se qualcosa lo impedisce, il carrello resta com'è, la cassa dice perché e nessuno avvicina una carta al terminale.
+
+**La carta ha pagato e non c'è ancora uno scontrino.** La cassa mostra allora **La carta ha pagato** con l'importo e conserva la vendita: non addebiti di nuovo la carta. **Concludere la vendita** fa lo scontrino, e **Cliente successivo** lascia avanzare la fila. Negli **Scontrini di cassa** una vendita così sta in cima sotto **Pagato con carta, ancora senza scontrino**:
+
+- **Concludere la vendita** fa lo scontrino per l'importo pagato dalla carta, anche se la merce nel frattempo è stata venduta altrove. Se la carta ha pagato solo una parte, prima si incassa il resto.
+- **Restituire il pagamento con carta** chiude la vendita senza scontrino. DesKilo non muove denaro: restituisca prima l'importo al terminale, poi inserisca il **Riferimento sulla ricevuta del terminale**. Una seconda persona approva dove la Sua attività lo chiede.
+
+Se una delle due vie ora non è possibile, al suo posto c'è il motivo, con cosa fare.
+
 Gli **Scontrini di cassa** elencano ciò che la cassa ha fatto. **Rettificare questa vendita** emette una rettifica come nuovo scontrino che cita l'originale, per la quantità di ogni riga indicata (al massimo quanto resta alla riga) con un **Motivo**. **Restituire denaro** restituisce l'importo di una rettifica (al massimo quanto accredita) e la merce ripresa viene registrata su di essa; nulla viene mai restituito due volte.
 
 **Una seconda persona per un rimborso.** La Sua attività può chiedere che un'altra persona approvi il denaro restituito: in **Seconda persona per un rimborso**, nelle impostazioni, c'è **Mai** (finché nessuno sceglie altro), **Sempre** oppure **Oltre il limite**, con l'importo in **Limite di rimborso senza seconda persona**. Conta tutto ciò che è stato restituito per la stessa vendita, con tutte le correzioni, e per il pagamento di una fattura restituito, tutto ciò che è stato restituito alla cassa per quella fattura. La cassa apre allora l'approvazione: scelga chi approva, e quella persona inserisce il proprio PIN su questo dispositivo. Il rimborso prosegue subito. **Annulla** lascia il rimborso aperto con tutto ciò che ha inserito. Sono proposte solo le persone che possono registrare pagamenti in uscita, e mai Lei; dopo più PIN errati le loro approvazioni restano bloccate per un po'. Se nessun altro può approvare, Lei prosegue da solo, e il registro delle attività e la traccia di controllo lo indicano. Una cassa senza connessione non restituisce denaro: il rimborso attende che torni in linea.
@@ -5730,6 +5770,8 @@ Se la merce è uscita con una consegna di un ordine che accetta ancora consegne,
 - Un reso o una correzione non supera mai ciò che consente il movimento che annulla, quante volte sia inviato.
 - Non fa alcun pagamento, rimborso o nota di credito: se c’è di mezzo del denaro, lo corregga nella fattura o nel pagamento al fornitore.
 - Inviare di nuovo lo stesso modulo dopo una risposta persa lo registra una sola volta.
+
+**Merci da contare.** Quando una vendita già pagata con carta ha preso merce che non risultava in magazzino, l'articolo compare sopra i conteggi sotto **Merci da contare**: quanto, in quale posto, su quale scontrino e perché. **Conta** apre il conteggio di quell'articolo in quel posto. Dopo il conteggio la riga scompare; senza merce simile la sezione non è mostrata.
 
 <!-- anchor: user.money.stock.cycle -->
 ### Conteggi ciclici
@@ -7728,7 +7770,7 @@ Lei sceglie il giorno in cui si trova un’azienda di prova, per vedere una fine
 5. Se un giorno si ferma, corregga la causa e prema **Riprova il giorno**.
 6. Prema **Torna all’ora reale** quando ha finito. Fatture e prenotazioni mantengono la loro data.
 
-Tutti nell’azienda vedono la data in cima a ogni pagina. Un’azienda che ha avuto una data scelta resta di prova.
+Tutti nell’azienda vedono la data in cima a ogni pagina. Un’azienda che ha avuto una data scelta resta di prova. Da lì il titolare torna anche all’ora reale. Fatture, ordini, pagamenti online e prenotazioni dicono quando sono stati creati in realtà, e l’elenco delle modifiche dice chi ha cambiato la data.
 
 **Vedi anche:** [Disegnare stanze, scrivanie e posti](#disegnare-stanze-scrivanie-e-posti)
 
@@ -8549,6 +8591,7 @@ Vuole sapere dove si trova ogni impostazione e chi può modificarla.
 
 - Chi ha il diritto di gestire i membri sospende un'iscrizione, la riattiva e cambia l'abbonamento. Se la Sua azienda fa confermare una modifica di questo tipo, essa attende finché qualcuno non ha deciso. Ciò che accade quando i giorni finiscono e la comproprietà spettano al proprietario. Gli amministratori impostano i limiti di prenotazione.
 - L'iscrizione di un proprietario non viene sospesa: prima cede l'azienda. L'account di un proprietario o di un comproprietario non diventa un chiosco.
+- Chi attende di essere ammesso lo è con la decisione di adesione. Vale anche per chi è andato via e viene ripreso: se la Sua azienda fa confermare le adesioni, attende tra le richieste, e chi ha chiesto non decide da solo. Una volta ammesso, ha ciò che ha un nuovo membro. Se la richiesta viene rifiutata, la sua scheda resta com'era.
 - Non può mai modificare i Suoi limiti né la Sua comproprietà.
 - Solo i membri attivi offrono la maggior parte di queste righe.
 
@@ -8954,6 +8997,7 @@ Vende qualcosa che non è un posto: un armadietto, la stampa, il caffè. Lo elen
 - Se qualcun altro ha modificato lo stesso campo di un servizio mentre Lei lo aveva aperto, nulla viene sovrascritto: il modulo indica sotto il campo che cosa è salvato ora e che cosa Lei ha visto, e Lei prende quel valore o tiene il Suo.
 - Un servizio che proviene da una scorta mostra quanti ne restano, oppure **Esaurito**.
 - Per registrarne uno per un membro, usi **Aggiungi un servizio** sulla sua pagina. Scelga il servizio e la quantità; il pulsante indica l'importo. Il mese è quello in corso; **Un altro mese** permette di tornare indietro.
+- Quando il mese è già fatturato, il modulo lo dice prima di salvare: «Già fatturato: gennaio. Questo andrà sulla fattura di febbraio.» La voce conserva il giorno in cui il servizio è stato preso, e quel giorno compare sulla fattura.
 - **Mostra sulla nostra pagina pubblica**: la pagina pubblica, la sua scheda in Scopri e la ricerca per servizio riportano i primi 12 servizi pubblici, nell'ordine dell'elenco dei servizi (categoria, poi nome). L'elenco indica quanti servizi sono pubblici e segnala quelli che la pagina non mostra.
 - **Condizioni di confronto**: una volta pubblico un servizio, indichi per cosa si intende il prezzo, cosa offre, per quante persone, chi può usufruirne e i costi aggiuntivi. I visitatori confrontano il suo prezzo con quello di un altro luogo solo se ognuna di queste condizioni è indicata, nella stessa valuta; una condizione lasciata su **Non indicato** mostra il servizio a sé, mai in classifica.
 
@@ -9012,6 +9056,7 @@ Noleggia attrezzatura insieme a un posto, come un monitor o una sedia, e applica
 **Da sapere**
 
 - L'elenco mostra ogni supplemento come importo «per mezza giornata», oppure **Nessun supplemento**.
+- Il supplemento si paga per ogni mezza giornata in cui il posto è usato: una giornata intera lo costa due volte.
 - Come i servizi, gli accessori si disattivano, non si eliminano mai.
 - La funzione deve essere attiva in [Funzionalità](#un-interruttore-di-funzionalità).
 
@@ -9911,6 +9956,7 @@ Una dichiarazione che Lei ha presentato prima che contenesse la cassa non cambia
 
 - **In una dichiarazione possono mancare fatture.** La dichiarazione le nomina una per una, e prima della presentazione l'app Le chiede conferma: veda [Fatture che mancano nella dichiarazione IVA](#fatture-che-mancano-nella-dichiarazione-iva).
 - Esiste solo con il regime di soggetto IVA. La nota in alto indica quando l'IVA del periodo diventa esigibile.
+- **Il report IVA contiene la cassa come la dichiarazione**: una riga per ogni giorno chiuso di una cassa, per ogni giorno che nessuno ha chiuso e per ogni correzione, con la sua aliquota e il numero che ha nei Suoi libri. I giorni non chiusi, e ciò che non è né nell’elenco né nella dichiarazione, sono indicati con il loro importo.
 - Il server calcola gli importi dalle fatture, dagli incassi registrati uno per uno e dall'esigibilità di ogni fattura. Ogni aliquota è suddivisa per categoria: aliquota ordinaria, inversione contabile, esente e aliquota zero restano separate. Le fatture di raggruppamento sono escluse; il loro pagamento conta per le fatture che raggruppano.
 - **Le vendite senza IVA** sono separate per tipo nelle dichiarazioni di Germania, Francia, Svizzera e Spagna: beni venduti all'estero, servizi per clienti all'estero, lavori su immobili all'estero, vendite per cui il cliente deve l'IVA e vendite esenti. Le dichiarazioni del Regno Unito e dell'Italia contano i lavori su immobili all'estero nel totale delle vendite. Una dichiarazione già presentata mantiene i suoi righi. Se una dichiarazione è preparata ma non presentata, la prepari di nuovo.
 - Negli altri Paesi, **i lavori su immobili all'estero** stanno su una riga a parte, con il loro importo IVA esclusa. Sono tassati dove si trova l'immobile e non sono in nessun rigo della dichiarazione. Indichi l'importo dove il Suo ufficio fiscale lo richiede; in caso di dubbio, chieda al Suo commercialista.
@@ -10375,6 +10421,8 @@ Il mese appena concluso ha clienti ancora da fatturare, e lei li fattura in una 
 - Un dato che manca alla sua attività è detto una sola volta, in alto, con un solo **Completa**; non si emette niente finché manca.
 - Ciò che non è stato fatto resta in **Da fare**, e **Riprova per queste** riprova senza emettere niente due volte.
 - Anche chi se n'è andato compare nell'elenco, con «Era membro fino a» e il mese, finché il suo ultimo mese non è fatturato. Che cosa si fattura per quel mese: [Terminare un'iscrizione](#terminare-uniscrizione).
+- **Ancora su nessuna fattura** compare sopra l’elenco solo finché qualcosa di accettato dopo l’invio di una fattura non è su nessuna. **Metti sulla fattura di** con il mese lo fa per una voce, e un pulsante per tutte quelle sicure. Il giorno resta, e niente viene fatturato due volte.
+- Una voce **Da controllare** è forse già sulla fattura del suo mese: guardi prima quella fattura. Quando un tocco non basta, la riga dice perché: per chi se n’è andato non arriveranno altre fatture, oppure la contabilità di quel giorno è chiusa.
 - **Vedi la proforma** mostra la fattura di un cliente prima che esista.
 
 **Vedi anche:** [La schermata Fatturazione](#la-schermata-fatturazione) · [Pagare una nota di credito](#pagare-una-nota-di-credito)
@@ -10443,7 +10491,7 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 - **Una prenotazione senza progetto.** Una prenotazione che attendeva una decisione, o che non è potuta entrare nel progetto, figura in **Prenotazioni senza progetto**. **Collega questa prenotazione al progetto** crea il suo evento, una volta sola anche se lo chiede più volte.
 - **Già occupato?** Se inserisce un evento a un'ora in cui quella persona ha altro lavoro, il modulo indica **Anche previsto** con quel lavoro. È un avviso; può salvare comunque.
 - Nella scheda **Team**, **Aggiungi al team** inserisce un membro o un fornitore, con ciò che fa. Un fornitore non riceve per questo un account. Chi può ordinare apre un **Nuovo ordine di acquisto** dalla voce di un fornitore del team; il fornitore e il progetto sono già scelti.
-- **La tariffa di un membro.** Finché **Tempo dei membri** è attivo, i membri del team [registrano da sé il proprio tempo](#registrare-il-suo-tempo-su-un-progetto). Nella scheda **Team**, **Imposta tariffa** dice a quale prezzo si fattura una loro ora. Senza tariffa un membro non può registrare tempo; una nuova tariffa vale solo per il tempo registrato da allora in poi.
+- **La tariffa di un membro.** Finché **Tempo dei membri** è attivo, i membri del team [registrano da sé il proprio tempo](#registrare-il-suo-tempo-su-un-progetto). Nella scheda **Team**, **Imposta tariffa** dice a quale prezzo si fattura una loro ora. Senza tariffa il suo tempo conta nelle ore e non è fatturabile; una nuova tariffa vale solo per il tempo registrato da allora in poi.
 - **Il tempo in attesa.** Nella scheda **Lavoro**, **In attesa di una decisione** elenca il tempo dei membri che nessuno ha ancora accettato o che è stato loro restituito. Non conta in nessun totale e non arriva su nessuna fattura. Finché c'è tempo in attesa, il progetto non si può chiudere: chi può decidere lo accetta o lo rifiuta in [Eventi](https://fdittgen-png.github.io/deskilo/#/events).
 
 <p><img src="images/user-invoicing-project-waiting.it.b2f8d7b70.jpg" width="280"></p>
@@ -10454,7 +10502,7 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 - **Ciò che non si spunta resta pronto** per la prossima fattura. Anche una riga tolta dalla bozza è di nuovo pronta. Nulla viene fatturato due volte.
 - **La fattura del fornitore viene preparata insieme.** Sotto il totale, una sola spunta crea una bozza di fattura per ogni fornitore il cui lavoro è spuntato, con una riga per voce. Senza questa spunta, la fattura si crea più tardi con **Creare la bozza** sulla voce.
 - Questa fattura aggiunge l'IVA, all'aliquota dell'ultima fattura di quel fornitore, altrimenti alla Sua aliquota ordinaria. Confrontarla con il documento prima di inviarla. Il progetto continua a contare il costo che Lei ha inserito, anche se la fattura riporta un altro importo. Il lavoro dei fornitori e le relative fatture si vedono solo con il permesso **Registrare le fatture dei fornitori**.
-- **Non fatturabile**, su un tempo o una vendita ancora da fatturare, li tiene fuori da ogni fattura; il loro costo conta comunque. **Fatturabile** annulla questa scelta. Quando il lavoro è in una bozza, nessuno dei due viene proposto.
+- **Non fatturabile**, su un tempo o una vendita ancora da fatturare, li tiene fuori da ogni fattura; il loro costo conta comunque. Anche il modulo del tempo lo offre, per le ore che lavora per l'azienda stessa: allora non chiede alcun prezzo. **Fatturabile** annulla questa scelta; per un tempo senza prezzo ne viene prima chiesto uno. Quando il lavoro è in una bozza, nessuno dei due viene proposto.
 - **Articoli in una vendita.** Se si tengono scorte, **Venduto dalle scorte**, nel modulo di una vendita, compila il nome, l'unità e il prezzo senza IVA di un'unità. È il prezzo fissato per il giorno della vendita: con un altro giorno viene richiesto di nuovo, a meno che Lei non abbia inserito il Suo. Gli articoli escono dalle scorte con la fattura.
 - **Chiudi progetto**, in alto nella panoramica, conclude il lavoro: non si può più aggiungere né fatturare nulla, e tutto resta leggibile. Finché c'è lavoro da fatturare o in una bozza, il progetto resta aperto e dice quanto ne manca: fatturarlo o segnarlo come **Non fatturabile**, emettere le bozze, poi chiudere. **Riapri** annulla la chiusura.
 - L'**Inizio** è oggi finché non lo si cambia. Indicare la **Fine** o una **Durata** in giorni, settimane o mesi: vale l'ultima inserita e calcola l'altra. Un nuovo inizio lascia la fine dov'è.
@@ -10497,7 +10545,7 @@ Senza cronometro, tocchi **Registra tempo** accanto a **Il mio tempo** e compili
 - **Solo su questo dispositivo.** Il cronometro resta sul dispositivo su cui l'ha avviato e continua anche con l'app chiusa. **Avvia** e **Interrompi** non richiedono la connessione; **Salva** sì.
 - **Scarti** rimuove per sempre un tempo che non ha salvato.
 - **Prima di salvare.** Nessun altro vede quel tempo, e non conta.
-- **Chi può registrare.** **Tempo** è nel menu finché **Tempo dei membri** è attivo in [Funzionalità](https://fdittgen-png.github.io/deskilo/#/features), per chi ha il diritto **Registrare il proprio tempo sui progetti**. Il modulo offre i progetti aperti il cui team La nomina. Se dice che manca la Sua tariffa, chieda a chi segue il progetto.
+- **Chi può registrare.** **Tempo** è nel menu finché **Tempo dei membri** è attivo in [Funzionalità](https://fdittgen-png.github.io/deskilo/#/features), per chi ha il diritto **Registrare il proprio tempo sui progetti**. Il modulo offre i progetti aperti il cui team La nomina. Se lì non ha una tariffa, il modulo dice che questo tempo viene registrato come non fatturabile; chi segue il progetto può dargli un prezzo più tardi. Se emette Lei le fatture, non deve chiedere a nessuno: se nessun progetto aperto La nomina, **Aggiungimi** nella pagina La inserisce in uno con la Sua tariffa, oppure **Nuovo progetto** crea il primo. Se manca solo la tariffa, il modulo offre **Imposta tariffa** accanto a questa riga, e ciò che ha scritto o cronometrato resta.
 - **Una sala per il Suo lavoro.** **Prenota uno spazio** nella pagina **Tempo** apre la [pagina di prenotazione](#prenotare-un-posto); la Sua prenotazione figura poi in **I miei incarichi**. **Collega questa prenotazione a un progetto** fa lo stesso per una prenotazione precedente. Il tempo che ne registra prende il giorno e gli orari dalla prenotazione.
 - **Che cosa rifiuta il modulo.** Un giorno che deve ancora venire, un giorno fuori dalle date del progetto e più di 24 ore in una voce. Lo dice al campo, prima di inviare qualcosa.
 - **Finché non è accettato.** In **Il mio tempo** dice **In attesa di una decisione**; **Ritira** lo restituisce a Lei. Anche un tempo rifiutato, o a cui nessuno risponde per sette giorni, torna a Lei: dice **Non conta ancora: lo corregga o lo rimuova**, con il motivo se è stato dato. Tocchi **Correggi e invia di nuovo** o **Rimuovere**: fino ad allora non conta.
@@ -10946,7 +10994,7 @@ Il software del suo commercialista conosce i suoi registri con codici propri, e 
 
 Consegna al Suo commercialista le fatture e i pagamenti dell'anno.
 
-Ciò che Lei vende alla cassa non è ancora in questi file. Prima che Lei scelga un file, l’app dice quante vendite mancano e il loro totale, e lo dice anche la cartella per il Suo commercialista; il rapporto di giornata ha le cifre per i libri.
+I file creati dai libri contengono le giornate chiuse della cassa. L’elenco per il Suo commercialista (CSV) ha una riga per ogni giornata chiusa e aliquota IVA e una per ogni correzione; una fattura pagata alla cassa vi compare una sola volta, come fattura. Gli altri file creati dalle fatture non contengono nessuna vendita alla cassa: prima che Lei scelga un file, l’app dice quante ne mancano e il loro totale. Una giornata che Lei non ha chiuso non è ancora nei libri né nell’elenco, e la cartella per il Suo commercialista lo dice. Se Lei vende solo alla cassa, ottiene comunque i Suoi file: riguardano l’anno più recente con una fattura o una vendita alla cassa.
 
 <p><img src="images/user-invoicing-accounting-export.it.b8fa17aa9.jpg" width="280"></p>
 
@@ -11217,7 +11265,7 @@ Vuole il lato acquisti dell'analisi: ciò che lo spazio ha speso, deve ancora e 
 **Passaggi**
 
 1. Apra [Analisi aziendale](https://fdittgen-png.github.io/deskilo/#/bi) e scelga i mesi.
-2. Legga **Costi operativi (registrati)**, **Fatturato meno costi operativi registrati**, **Ammortamenti contabili (registrati)** e **Attrezzature acquistate (capitalizzate)**.
+2. Legga **Costi operativi (registrati)**, **Vendite meno costi operativi registrati**, **Ammortamenti contabili (registrati)** e **Attrezzature acquistate (capitalizzate)**.
 3. Legga **Pagato (registrato)**, **Ancora da fatturare (contratti)** e **Previsto da pagare (dovuto + contratti)** per la cassa.
 4. Legga **Costi condivisi per risorsa**, e tocchi **Regole di ripartizione** per dire come una categoria di acquisto si ripartisce su piani e uffici.
 5. In una regola, scelga la **Categoria di acquisto** (o **Una riga di acquisto**), i **Pesi (numeri interi; vuoto o 0: nessuna quota)**, la **Base (perché questi pesi)** e **In vigore dal**, poi salvi. **Ferma la regola** la termina da questo mese.
@@ -11226,7 +11274,9 @@ Vuole il lato acquisti dell'analisi: ciò che lo spazio ha speso, deve ancora e 
 
 - Una regola può indicare un'intera **sede**, non solo un piano, una sala, un tavolo o un posto. La quota della sede va alle sue sale in parti uguali, al centesimo; una sala che ha anche un proprio peso riceve entrambe. Un piano che non indica alcuna sede conta per la sede predefinita. Per dividere diversamente l'affitto di un edificio, per esempio in base alla superficie, tolga la sede dalla regola e dia un peso a ogni sala.
 - Una sede senza sale tiene la sua quota. Nelle righe dietro gli importi si trova sotto la sede, con la regola che l'ha lasciata lì. Le sale di una sede sono quelle della pianta di oggi, anche per i mesi passati.
-- Le cifre dicono che cosa contano. **Fatturato meno costi operativi registrati** non è un utile: non contiene ammortamenti né stipendi, e delle spese bancarie solo quelle registrate. **Pagato (registrato)** sono pagamenti registrati, non un saldo bancario riconciliato. Sotto, la scheda dice quanto ne ha confermato la banca: la parte di quei pagamenti che le righe bancarie importate riportano, contata nel mese in cui ogni pagamento è stato dichiarato, anche se la banca l'ha registrato più tardi. Un pagamento tornato indietro non è confermato.
+- Le cifre dicono che cosa contano. **Vendite meno costi operativi registrati** non è un utile: non contiene ammortamenti né stipendi, e delle spese bancarie solo quelle registrate. **Pagato (registrato)** sono pagamenti registrati, non un saldo bancario riconciliato. Sotto, la scheda dice quanto ne ha confermato la banca: la parte di quei pagamenti che le righe bancarie importate riportano, contata nel mese in cui ogni pagamento è stato dichiarato, anche se la banca l'ha registrato più tardi. Un pagamento tornato indietro non è confermato.
+- Come vendite contano qui le Sue fatture e le vendite alla Sua cassa, meno le note di credito e le correzioni, tutto al netto delle imposte. Una vendita alla cassa conta nel giorno del suo scontrino. Una fattura pagata alla cassa conta una volta sola, come fattura. Se uno scontrino è in un'altra valuta, o se le sue righe non danno il suo totale, la cifra resta vuota e la scheda dice perché. La merce che acquista è un costo del mese dell'acquisto, non del mese in cui la vende.
+- **Una stima dice da che cosa è calcolata.** Dopo il ritmo del mese in corso e dopo la proiezione è scritto quali vendite contengono: **Calcolato solo dalle fatture.** oppure **Calcolato dalle fatture e dalle vendite alla cassa.** I riquadri della panoramica lo dicono tra parentesi. **Fatturato** non contiene mai ciò che ha venduto la cassa; questo sta sotto, su una riga propria.
 - Gli ammortamenti sono noti solo se i valori contabili confermati dal Suo commercialista coprono esattamente i mesi scelti; altrimenti sono sconosciuti, mai 0.
 - Un costo che nessuna regola ripartisce resta non attribuito, mai diviso in parti uguali. La ripartizione è un'analisi: nessun membro viene fatturato e nessun documento cambia.
 - Ogni riga di costo è ripartita una sola volta: un trimestre è quindi, al centesimo, la somma dei suoi mesi. Una riga d'acquisto che indica la sua scrivania, il suo ufficio o il suo piano conta lì prima di ogni regola di categoria; una che indica solo la sua sede e che nessuna regola ripartisce conta sulla sede. **Righe dietro gli importi** apre, per ogni risorsa e ogni sede, le righe di costo che formano il suo importo, con la regola e la revisione che hanno ripartito ciascuna.
@@ -11634,7 +11684,7 @@ Il Suo server fa da solo una parte del lavoro, a orari fissi: solleciti di pagam
 
 **Passaggi**
 
-1. Apra **Diagnostica**, poi **Attività**. Quelle che qualcuno deve guardare stanno sotto **Da controllare**, le altre sotto **Niente da fare**. Ognuna dice che cosa fa, quando è partita l'ultima volta e, se tiene il conto, quanto ha fatto.
+1. Apra **Diagnostica**, poi **Attività**. Quelle che qualcuno deve guardare stanno sotto **Da controllare**, le altre sotto **Niente da fare**. Ognuna dice che cosa fa, quando è partita l'ultima volta e, se tiene il conto, quanto ha fatto. Un’azienda di prova la cui data scelta è ferma su un giorno sta sopra di esse; la tocchi per aprire la sua pagina della data.
 2. Cerchi in questa tabella che cosa dice l'attività:
 
 | Che cosa dice | Che cosa significa | Che cosa fare |

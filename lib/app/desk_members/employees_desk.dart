@@ -179,7 +179,7 @@ class _Employees extends ConsumerWidget {
         label: l10n.refFacetPerson,
         flex: 3,
         hideable: false,
-        sortKey: (r) => r.name.toLowerCase(),
+        sortKey: (r) => r.name,
         cell: (_, r) => Text(r.name),
       ),
       RecordColumn(id: 'since', label: l10n.employeesColSince, flex: 3, cell: (context, r) => Text(_since(context, words, r.employment))),

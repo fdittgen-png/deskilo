@@ -420,14 +420,14 @@ class UsageTable extends ConsumerWidget {
           id: 'place',
           label: l.calendarDeskColumnPlace,
           flex: 3,
-          sortKey: (r) => r.spaceLabel.toLowerCase(),
+          sortKey: (r) => r.spaceLabel,
           cell: (_, r) => Text(r.spaceLabel, overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(
           id: 'member',
           label: l.calendarDeskColumnMember,
           flex: 3,
-          sortKey: (r) => whose(r).toLowerCase(),
+          sortKey: whose,
           cell: (_, r) => Text(whose(r), overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(

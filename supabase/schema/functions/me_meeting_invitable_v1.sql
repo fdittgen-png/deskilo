@@ -10,7 +10,7 @@ declare
   v_me uuid := public.me_meeting_caller();
 begin
   return coalesce((select jsonb_agg(jsonb_build_object('id', x.id, 'name', x.name, 'spaces', x.spaces)
-                                    order by x.name, x.id) from (
+                                    order by public.fold_for_search(x.name) collate "C", x.name collate "C", x.id) from (
     select b.user_id as id, public.me_meeting_name(b.user_id) as name,
            (array_agg(distinct w.name order by w.name))[1:3] as spaces
       from public.members a
@@ -20,9 +20,9 @@ begin
        and b.status in ('active', 'paused') and not b.is_kiosk
        and b.user_id is not null and b.user_id <> v_me
        and public.me_meeting_may_invite(v_me, b.user_id)
-       and strpos(lower(public.me_meeting_name(b.user_id)), lower(coalesce(btrim(p_query), ''))) > 0
+       and strpos(public.fold_for_search(public.me_meeting_name(b.user_id)), public.fold_for_search(coalesce(btrim(p_query), ''))) > 0
      group by b.user_id
-     order by 2, 1
+     order by public.fold_for_search(public.me_meeting_name(b.user_id)) collate "C", public.me_meeting_name(b.user_id) collate "C", 1
      limit 50) x), '[]'::jsonb);
 end;
 $function$

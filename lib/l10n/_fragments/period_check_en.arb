@@ -575,5 +575,15 @@
   "periodCheckTillTransitDepositHelp": "Open the bank and match this cash with the movement that brought it.",
   "@periodCheckTillTransitDepositHelp": {
     "description": "period check: under cash brought to the bank that is on money in transit"
+  },
+  "periodCheckTillCards": "{count, plural, one{Card takings of {from}: the bank has not paid {amount} yet} other{Card takings of {count} days from {from} to {to}: the bank has not paid {amount} yet}}",
+  "@periodCheckTillCards": {
+    "description": "period check: card takings of the till that the bank has not paid; amount (money with its currency), from and to (dates) arrive formatted",
+    "placeholders": {"count": {"type": "int"}, "amount": {"type": "String"}, "from": {"type": "String"}, "to": {"type": "String"}}
+  },
+  "periodCheckTillCardsHelp": "{days, plural, one{More than one day has passed.} other{More than {days} days have passed.}} Open the bank and match the movement that paid these days. If there is none, ask your bank.",
+  "@periodCheckTillCardsHelp": {
+    "description": "period check: under card takings of the till the bank has not paid; days is the number of the setting",
+    "placeholders": {"days": {"type": "int"}}
   }
 }

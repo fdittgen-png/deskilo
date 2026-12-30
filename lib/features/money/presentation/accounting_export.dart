@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/ui/print_or_retry.dart';
 import '../domain/accounting_format.dart';
+import '../domain/export_reach.dart' show ExportDays;
 import 'accounting_export_run.dart';
 import 'sent_invoice.dart';
 
@@ -24,20 +25,21 @@ import 'sent_invoice.dart';
 /// ships claiming more than it can support.
 ///
 /// The files go to Downloads: they are destined for someone else's
-/// software. [reportMonth] is the month chosen for the French sales report.
+/// software. [days] holds the month chosen for the French sales report and
+/// the days the page narrowed [shown] to: a sale at the till outside them does not count either.
 Future<void> exportAccountingFile(
   BuildContext context,
   WidgetRef ref,
   List<Invoice> shown, {
   required String label,
   AccountingFormat? format,
-  DateTime? reportMonth,
+  ExportDays days = (window: null, reportMonth: null),
 }) async {
   // an export is a file, not a page: it carries the true customers while the app is being filmed too
   final invoices = await SentInvoice(context, ref).all(shown);
   if (invoices == null || !context.mounted) return;
   // each try is a run of its own: a run keeps what it read, and reads it once
   return printOrRetry(context, 'accounting export',
-      () => AccountingExportRun(context, ref, invoices, label: label, asked: format, reportMonth: reportMonth).start(),
+      () => AccountingExportRun(context, ref, invoices, label: label, asked: format, reportMonth: days.reportMonth, window: days.window).start(),
       refresh: () => AccountingExportRun.refreshSources(ref));
 }

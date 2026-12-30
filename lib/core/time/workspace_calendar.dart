@@ -12,6 +12,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' as date_text;
 import 'package:meta/meta.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import 'half_day_rule.dart';
 import 'work_hours.dart';
 import 'zone_database.dart';
 
@@ -109,6 +110,7 @@ class WorkspaceCalendar {
     required List<int> openWeekdays,
     required this.workHours,
     required List<CalendarClosure> closures,
+    this.wholeDayCountsTwoFrom,
   })  : timezone = timezone.trim(),
         location = _workspaceLocation(timezone),
         openWeekdays = List<int>.unmodifiable(openWeekdays),
@@ -136,6 +138,14 @@ class WorkspaceCalendar {
   /// Closure days, ordered by day.
   final List<CalendarClosure> closures;
 
+  /// The first day that is counted by the time booked on it, so that a whole
+  /// day uses two half-days; null where the server does not know the rule.
+  final DateTime? wholeDayCountsTwoFrom;
+
+  /// How many half-days a day of this business uses.
+  HalfDayRule get halfDays =>
+      HalfDayRule(location: location, hours: workHours, from: wholeDayCountsTwoFrom);
+
   /// What the calendar says, as one short text: equal revisions are the
   /// same calendar.
   late final String revision = cacheDigest('workspace-calendar', [
@@ -145,6 +155,7 @@ class WorkspaceCalendar {
         '${workHours.endMinutes}/${workHours.halfDayHours}/'
         '${workHours.fullDayHours}',
     for (final c in closures) '${c.id}|${c.isoDay}|${c.reason}',
+    if (wholeDayCountsTwoFrom case final from?) 'whole-day:${date_text.isoDay(from)}',
   ], 24);
 
   /// [hour]:[minute] on [year]-[month]-[day] on the workspace clock.

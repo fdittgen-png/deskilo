@@ -35,5 +35,33 @@
   "invoiceGapBuyerVatIdFormat": "La partita IVA del cliente non ha la forma del suo paese — la verifichi.",
   "@invoiceGapBuyerVatIdFormat": {
     "description": "#878 VAT review / report: invoiceGapBuyerVatIdFormat"
+  },
+  "vatReportTill": "Cassa {name}",
+  "@vatReportTill": {
+    "description": "VAT report: who bought, for the sales of one day at a till; name is the name of the till",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vatReportTillUnread": "L’elenco non è stato creato: non è stato possibile leggere le vendite della cassa e, senza di esse, non corrisponderebbe alla dichiarazione. Riprovi.",
+  "@vatReportTillUnread": {
+    "description": "Said instead of the VAT report when the sales at the till could not be read"
+  },
+  "vatReportTillUnsplit": "{count, plural, one{{count} scontrino della cassa non indica alcuna aliquota IVA e non è né in questo elenco né nella dichiarazione: {numbers}, {amount}.} other{{count} scontrini della cassa non indicano alcuna aliquota IVA e non sono né in questo elenco né nella dichiarazione: {numbers}, {amount} in totale.}}",
+  "@vatReportTillUnsplit": {
+    "description": "Under the VAT report: receipts of the till that keep no VAT rate; numbers is their list, amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "numbers": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -92,6 +92,10 @@ sealed class Workspace with _$Workspace implements SystemStamped, SpaceSide {
     /// so the regime is a value of the row, not a confirmed record of the business.
     DateTime? vatRegimeConfirmedAt,
 
+    /// The first day that is counted by the time booked on it, so that a whole day uses two half-days. The server
+    /// keeps it, nobody sets it; null from a server that does not know the rule: then a day counts as it did.
+    DateTime? wholeDayCountsTwoFrom,
+
     /// BT-31, the VAT identification number ('FR12345678901').
     @Default('') String vatId,
 

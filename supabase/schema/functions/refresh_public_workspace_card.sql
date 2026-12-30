@@ -15,9 +15,9 @@ begin
                                     where p.workspace_id = w.id and p.published))) then
   insert into public.public_workspace_cards(workspace_id, name, search_text, document)
    select w.id, w.name,
-          w.name || ' ' || coalesce(card ->> 'address', '')
+          public.public_card_search_text(w.name || ' ' || coalesce(card ->> 'address', '')
             || coalesce(' ' || (select string_agg(concat_ws(' ', sv ->> 'name', sv ->> 'category'), ' ')
-                                  from jsonb_array_elements(coalesce(card -> 'services', '[]'::jsonb)) sv), ''),
+                                  from jsonb_array_elements(coalesce(card -> 'services', '[]'::jsonb)) sv), '')),
           card
      from public.workspaces w
      cross join lateral (select public.public_workspace_document(w.id) as doc) d

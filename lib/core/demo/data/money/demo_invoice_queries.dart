@@ -12,6 +12,8 @@ import '../demo_member_months.dart' show DemoLeftMonth;
 import '../demo_money.dart';
 import 'demo_book_matches.dart' show demoInvoiceInstalments;
 import 'demo_buyers.dart';
+import 'demo_charge_bills.dart';
+import 'demo_credit_moves.dart' show DemoCreditMoves;
 import 'demo_member_statement.dart';
 import 'demo_waiting_match.dart';
 
@@ -182,23 +184,39 @@ class DemoInvoiceQueries implements InvoiceQueries {
     required String requestId,
   }) => _outcome(workspaceId, requestId);
 
-  /// The month's line of a ledger [entry]; a [rental] and a package are services by what they are, and the ledger names no
-  /// article for any other charge.
+  /// The month's line of a ledger [entry], a credit with what no invoice used of it; a [rental] and a package are services
+  /// by what they are, and the ledger names no article for any other charge.
   InvoiceLine _ledgerLine(LedgerEntry entry, {required bool rental}) {
     final credit = entry.kind == LedgerKind.credit;
     return InvoiceLine(
       kind: entry.category.name,
       label: entry.description,
+      text: demoChargeDayFacts(entry),
       // credits net against the charges: the total is what is still owed
-      amountCents: credit ? -entry.amountCents : entry.amountCents,
+      amountCents: credit ? -_m.remainingOf(entry) : entry.amountCents,
       sells: !credit && (rental || entry.category == LedgerCategory.package) ? 'service' : '',
     );
+  }
+
+  /// Whether a ledger [entry] is a line of its month: a charge for a service, a package or an adjustment, or a credit of
+  /// which something is left. A credit a person assigns is none, nor one that went to another member.
+  bool _isLine(LedgerEntry entry) {
+    if (_m.movedCredits.containsKey(entry.id) || entry.id.startsWith(DemoCreditMoves.reversalPrefix)) return false;
+    return switch (entry.kind) {
+      LedgerKind.charge =>
+        const {LedgerCategory.service, LedgerCategory.package, LedgerCategory.adjustment}.contains(entry.category),
+      LedgerKind.credit =>
+        entry.allocationMode == 'legacy' &&
+            _m.remainingOf(entry) > 0 &&
+            const {LedgerCategory.payment, LedgerCategory.expense, LedgerCategory.adjustment}.contains(entry.category),
+    };
   }
 
   /// Mirrors invoice_lines_for (0062): positions derive EXCLUSIVELY
   /// from the period's statement + confirmed ledger charges — nothing
   /// is accepted from the caller. #4833 -- from the member's OWN statement
-  /// where the session computes one, never a statement of the test fake.
+  /// where the session computes one, never a statement of the test fake. As on the server, a credit that invoices used up is
+  /// no line, nor one that went to another member.
   List<InvoiceLine> derivedLines(String memberId, String period) {
     final source = _m.accountQueries.statementSource;
     final s =
@@ -246,18 +264,7 @@ class DemoInvoiceQueries implements InvoiceQueries {
           amountCents: s.deskSupplementCents,
         ),
       for (final entry in _m.ledger.followedBy(rentals))
-        if (entry.memberId == memberId &&
-            entry.period == period &&
-            ((entry.kind == LedgerKind.charge &&
-                    (entry.category == LedgerCategory.service ||
-                        entry.category == LedgerCategory.package ||
-                        entry.category == LedgerCategory.adjustment)) ||
-                // a credit a person assigns is no line of a month
-                (entry.kind == LedgerKind.credit &&
-                    entry.allocationMode == 'legacy' &&
-                    (entry.category == LedgerCategory.payment ||
-                        entry.category == LedgerCategory.expense ||
-                        entry.category == LedgerCategory.adjustment))))
+        if (entry.memberId == memberId && entry.period == period && _isLine(entry))
           _ledgerLine(entry, rental: rentals.contains(entry)),
     ];
   }

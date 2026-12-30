@@ -57,6 +57,7 @@ class AccountingExportsScreen extends ConsumerWidget {
       ref,
       _issuedIn(invoices.requireValue, e.from, e.to),
       label: period(e),
+      days: (window: (from: e.from, to: e.to), reportMonth: null),
     );
     return Scaffold(
       appBar: pageBar(context,

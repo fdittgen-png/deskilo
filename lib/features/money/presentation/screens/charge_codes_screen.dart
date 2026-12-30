@@ -87,7 +87,7 @@ class _ChargeCodesTable extends ConsumerWidget {
           label: l10n.chargeCodeCode,
           flex: 2,
           hideable: false,
-          sortKey: (c) => c.code.toLowerCase(),
+          sortKey: (c) => c.code,
           cell: (_, c) => Text(c.code, overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(
@@ -95,7 +95,7 @@ class _ChargeCodesTable extends ConsumerWidget {
           label: l10n.chargeCodeName,
           flex: 4,
           hideable: false,
-          sortKey: (c) => c.label.toLowerCase(),
+          sortKey: (c) => c.label,
           cell: (_, c) => Text(c.label, key: ValueKey('charge-code-open-${c.code}'), overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(id: 'vat', label: l10n.chargeCodeVat, flex: 3, cell: (_, c) => Text(vat(c))),

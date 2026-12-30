@@ -8,6 +8,7 @@ import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/bank/bank_recorded_for_from_json.dart';
 import '../domain/bank/supplier_refund_refusal_from_json.dart';
+import '../domain/bank/till_cards_refusal_from_json.dart';
 import '../domain/bank/till_deposit_refusal_from_json.dart';
 import '../domain/purchase_match.dart';
 import '../domain/purchase_refusal_from_json.dart';
@@ -18,6 +19,7 @@ import 'own_decision_words.dart';
 void registerMoneyRefusals() {
   FeatureRefusals.register(_supplierRefundWords);
   FeatureRefusals.register(_tillDepositWords);
+  FeatureRefusals.register(_tillCardsWords);
   FeatureRefusals.register(_moneyWords, filmed: _filmedMoneyWords);
   FeatureRefusals.register(_receivingWords);
 }
@@ -51,6 +53,26 @@ String? _tillDepositWords(AppLocalizations l10n, String code, String? details) =
     TillDepositRefusal.dayNotClosed => l10n.refusalTillDepositDayOpen,
     TillDepositRefusal.dayNotInBooks => l10n.refusalTillDepositDayNotInBooks,
     TillDepositRefusal.closedPeriod => l10n.refusalTillDepositClosedPeriod,
+    null => null,
+  },
+  _ => null,
+};
+
+/// What stopped card sales of a till from being closed with a movement, or taken back; null for every other refusal of
+/// the same codes.
+String? _tillCardsWords(AppLocalizations l10n, String code, String? details) => switch (code) {
+  DkCode.dkb01 || DkCode.dkb02 || DkCode.dkb06 || DkCode.dkb08 => switch (tillCardsRefusalFromJson(details)) {
+    TillCardsRefusal.changed => l10n.refusalTillCardsChanged,
+    TillCardsRefusal.tooMuch => l10n.refusalTillCardsTooMuch,
+    TillCardsRefusal.difference => l10n.refusalTillCardsDifference,
+    TillCardsRefusal.noDays => l10n.refusalTillCardsNoDays,
+    TillCardsRefusal.noBankCharges => l10n.refusalTillCardsNoCharges,
+    TillCardsRefusal.otherCurrency => l10n.refusalTillCardsCurrency,
+    TillCardsRefusal.moneyOut => l10n.refusalTillCardsMoneyOut,
+    TillCardsRefusal.notOpen => l10n.refusalTillCardsNotOpen,
+    TillCardsRefusal.supplierRefund => l10n.refusalTillCardsSupplierRefund,
+    TillCardsRefusal.nothingToTakeBack => l10n.refusalTillCardsNothing,
+    TillCardsRefusal.closedPeriod => l10n.refusalTillCardsClosedPeriod,
     null => null,
   },
   _ => null,
@@ -110,6 +132,8 @@ String? _purchaseControlWords(AppLocalizations l10n, String code, String? detail
   DkCode.dkx09 => l10n.refusalSupplierReferenceTaken,
   DkCode.dkx10 => l10n.refusalPayableHeld,
   DkCode.dkx11 => _releaseWords(l10n, details, filming: false),
+  // a day package without a price is not bought; the way to more time is the request beside it
+  DkCode.dkg11 when details?.contains('"package_no_price"') ?? false => l10n.refusalPackageNoPrice(l10n.quotaRequestButton),
   DkCode.dkg11 => switch (purchaseAmountRefusalFromJson(details)) {
     PurchaseAmountRefusal.aboveCredit => l10n.refusalAboveSupplierCredit,
     PurchaseAmountRefusal.aboveRemaining => l10n.refusalAboveWhatIsOwed,

@@ -5,14 +5,13 @@
 // with the unit's exact factor. It reads the Demo's own registry and configuration, so what a person adds there
 // is what a scan finds; a code that names nothing is `unknown`, never an error.
 import '../../../features/stock/domain/stock_code_resolver.dart';
-import '../../../features/stock/domain/stock_config.dart';
 import '../../../features/stock/domain/stock_config_commands.dart';
-import '../../../features/stock/domain/stock_page.dart';
 import '../../../features/stock/domain/stock_registry.dart';
 import '../../../features/stock/domain/stock_tags.dart';
 import '../../data/page_sizes.dart';
 import '../../scan/gs1.dart' show gtinValid;
 import '../../scan/sgtin.dart';
+import 'demo_stock_domain.dart';
 import 'demo_stock_ledger.dart';
 import 'demo_stock_tags.dart';
 

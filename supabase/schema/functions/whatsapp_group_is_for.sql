@@ -6,5 +6,5 @@ CREATE OR REPLACE FUNCTION public.whatsapp_group_is_for(p_group workspace_whatsa
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-select public.whatsapp_group_is_for_since(p_group, p_member, now())
+select public.whatsapp_group_is_for_since(p_group, p_member, public.business_now(p_group.workspace_id))
 $function$

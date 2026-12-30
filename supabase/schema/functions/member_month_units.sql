@@ -16,6 +16,7 @@ declare
   v_half_minutes numeric;
   v_month_first date;
   v_pct int;
+  v_two_from date;
 begin
   select * into v_member from public.members m where m.id = p_member_id;
   select w.timezone,
@@ -76,21 +77,22 @@ begin
          group by 1
       ) d;
   else
-    -- the half-day slots: a day's morning and afternoon, split at the half-day boundary
-    select count(distinct (date_trunc('day', r.starts_at at time zone v_tz)::date, s.slot))::int
+    -- each day by the time booked on it, in the month the day lies in
+    select w.whole_day_counts_two_from into v_two_from from public.workspaces w where w.id = v_member.workspace_id;
+    select coalesce(sum(u.units), 0)::int
       into used_units
-      from public.reservations r
-      cross join lateral (
-        select case when extract(hour from r.starts_at at time zone v_tz)::int * 60
-                    + extract(minute from r.starts_at at time zone v_tz)::int < v_bound
-               then 0 else 1 end as slot
-      ) s
-     where r.member_id = p_member_id
-       and r.status in ('reserved','checked_in','completed')
-       and r.starts_at >= period_start and r.starts_at < period_end
-       -- #624: outside-only bookings may be free or exempt
-       and public.reservation_counts_for_usage(r, v_rules, v_tz)
-       and public.reservation_uses_seat_quota(r);
+      from (
+        select public.day_half_days(d.day, v_two_from, v_rules, min(d.begins), max(d.begins), max(d.ends), sum(d.ends - d.begins)) as units
+          from public.reservations r
+          cross join lateral public.booking_days(r.starts_at, r.ends_at, v_tz, v_two_from) d
+         where r.member_id = p_member_id
+           and r.status in ('reserved','checked_in','completed')
+           and r.starts_at < period_end and r.ends_at > period_start
+           and d.day >= v_month_first and d.day < v_month_first + make_interval(months => 1)
+           -- outside-only bookings may be free or exempt
+           and public.reservation_counts_for_usage(r, v_rules, v_tz)
+           and public.reservation_uses_seat_quota(r)
+         group by d.day) u;
   end if;
 end;
 $function$

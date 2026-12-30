@@ -22,7 +22,14 @@ enum MemberTimeState {
 
 /// A project whose team names the member.
 class MemberProject {
-  const MemberProject({required this.id, required this.title, required this.starts, this.ends, this.closedOn});
+  const MemberProject({
+    required this.id,
+    required this.title,
+    required this.starts,
+    this.ends,
+    this.closedOn,
+    this.rated = true,
+  });
 
   final String id, title;
 
@@ -32,6 +39,9 @@ class MemberProject {
 
   /// The day it was closed; null while it takes work.
   final String? closedOn;
+
+  /// Whether the member has a rate there; without one their time is recorded as not billable.
+  final bool rated;
 
   /// Whether it takes time still.
   bool get open => closedOn == null;

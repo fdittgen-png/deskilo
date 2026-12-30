@@ -22,6 +22,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
+import '../../codes/pg_code.dart';
 import '../demo_fixture.dart';
 import '../demo_spaces.dart';
 import 'demo_booking_refusal.dart';
@@ -29,6 +30,7 @@ import 'demo_events_domain.dart';
 import 'demo_money.dart';
 import 'demo_workspace_domain.dart';
 import 'event_repository.dart';
+import 'money/demo_charge_bills.dart';
 import 'money/demo_credit_note_refund.dart';
 import 'money/demo_payment_apply.dart' show demoInvoiceBalance, demoStillDue;
 import 'money/demo_waiting_match.dart';
@@ -74,7 +76,7 @@ void wireDecisionEffects(
   };
 
   String ledger(WorkspaceEvent e, LedgerKind kind, LedgerCategory category, int cents, String text,
-      {DateTime? occurredOn}) {
+      {DateTime? occurredOn, String? period}) {
     final at = now();
     final id = 'decided-${e.id}-${next++}';
     money.ledger.add(LedgerEntry(
@@ -84,7 +86,7 @@ void wireDecisionEffects(
       category: category,
       amountCents: cents,
       description: text,
-      period: e.payload['period'] as String? ?? yearMonth(at.year, at.month),
+      period: period ?? e.payload['period'] as String? ?? yearMonth(at.year, at.month),
       createdAt: at,
       occurredOn: occurredOn,
       // #4165 — a declared payment of invoices without a month keeps its mode
@@ -114,6 +116,7 @@ void wireDecisionEffects(
       demoRefuseClosedPayment(money, e);
       _refuseWaitingWriteOff(money, e);
       _refuseStaleRole(workspaces, e);
+      _refuseForWhoWaits(workspaces, e);
     })
     ..onDecided = (e, {required accepted}) async {
     endDemoDeal(e, money, accepted: accepted);
@@ -133,6 +136,7 @@ void wireDecisionEffects(
     await _applyTerms(e, workspaces);
     switch (e.type) {
       case EventType.memberJoin:
+        await _letInAgain(e, workspaces);
         await memberStatus(e.subjectMemberId, MemberStatus.active);
       case EventType.reservationDelete:
         cancel(e.payload['reservation_id'] as String? ?? e.reservationId,
@@ -150,7 +154,10 @@ void wireDecisionEffects(
         _grantExtraHalfDays(e, money, now());
       case EventType.serviceCharge:
         final (:cents, :quantity) = _serviceCharge(e);
-        ledger(e, LedgerKind.charge, LedgerCategory.service, cents, '${e.payload['name']} x$quantity');
+        // the bill of its month may have gone out while it waited: the acceptance decides, as on the server
+        final bill = demoAcceptedServiceMonth(money, e);
+        ledger(e, LedgerKind.charge, LedgerCategory.service, cents, '${e.payload['name']} x$quantity',
+            occurredOn: bill.day, period: bill.period);
         // #4904 -- a product consumed leaves the stock, as the server's confirmation takes it (1183)
         if (e.payload['service_id'] case final String item when quantity > 0) {
           final goods = (eventId: e.id, itemId: item, quantity: quantity);
@@ -250,18 +257,35 @@ void _wireStatusRequests(FakeEventRepository events, FakeWorkspaceRepository wor
     return id;
   }
 
-  workspaces
-    ..askStatusChange = ((memberId, {required before, required after}) {
-      if (!confirmed()) return null;
-      final waiting = events.events.where(
+  String? waiting(String memberId, MemberStatus after) => events.events
+      .where(
         (e) =>
             e.isPending &&
             e.type == EventType.memberStatusChange &&
             e.subjectMemberId == memberId &&
             e.payload['after'] == after.name &&
             !e.payload.containsKey('change_id'),
-      );
-      return waiting.firstOrNull?.id ?? file(memberId, before, after);
+      )
+      .firstOrNull
+      ?.id;
+
+  workspaces
+    ..askReturn = (memberId, {confirmedFor}) async {
+      final joinDecides = events.policies.any((p) => p.eventType == EventType.memberJoin.dbName);
+      if (confirmedFor == null) {
+        final waits = waiting(memberId, MemberStatus.active);
+        if (waits != null) return waits;
+        if (!joinDecides && confirmed()) return file(memberId, MemberStatus.exited, MemberStatus.active);
+      }
+      if (joinDecides) {
+        return _askJoinAgain(events, workspaces, memberId, confirmedFor ?? events.respondingMemberId, now());
+      }
+      await workspaces.letInAsNew(memberId);
+      return null;
+    }
+    ..askStatusChange = ((memberId, {required before, required after}) {
+      if (!confirmed()) return null;
+      return waiting(memberId, after) ?? file(memberId, before, after);
     })
     ..askPlannedPause = (memberId, {required before, required changeId, required from, until}) {
       if (!confirmed()) return false;
@@ -272,6 +296,52 @@ void _wireStatusRequests(FakeEventRepository events, FakeWorkspaceRepository wor
       });
       return true;
     };
+}
+
+/// Files the join request of [memberId], who left and is taken back by [actor] at [on], with the yes of whoever acts now
+/// where it is theirs to give; the id of the request while it waits, null once the person is in.
+Future<String?> _askJoinAgain(
+  FakeEventRepository events,
+  FakeWorkspaceRepository workspaces,
+  String memberId,
+  String actor,
+  DateTime on,
+) async {
+  final id = 'return-${events.events.length + 1}';
+  events.events.add(WorkspaceEvent(
+    id: id,
+    workspaceId: events.workspaceId,
+    type: EventType.memberJoin,
+    action: EventAction.submitted,
+    actorMemberId: actor,
+    subjectMemberId: memberId,
+    payload: const {'as_admin': false, 'claimed': false, 'returning': true},
+    status: EventStatus.pending,
+    createdAt: on,
+  ));
+  await workspaces.applyMemberStatus(memberId, MemberStatus.pending);
+  try {
+    await events.respond(id, accept: true);
+  } on Object catch (e, st) {
+    // this yes is not the asking person's to give: somebody else decides
+    if (e case PostgrestException(code: DkCode.dkn01 || PgCode.insufficientPrivilege)) return id;
+    Error.throwWithStackTrace(e, st);
+  }
+  return workspaces.memberRow(memberId)?.status == MemberStatus.pending ? id : null;
+}
+
+/// Refuses to confirm the change of status [e] for somebody who waits to be let in, or waited when it was asked: the join
+/// decision lets them in. The request stays open, to be declined.
+void _refuseForWhoWaits(FakeWorkspaceRepository workspaces, WorkspaceEvent e) {
+  if (e.type != EventType.memberStatusChange || e.payload.containsKey('change_id')) return;
+  if (workspaces.memberRow(e.subjectMemberId)?.status != MemberStatus.pending &&
+      e.payload['before'] != MemberStatus.pending.name) {
+    return;
+  }
+  throw const PostgrestException(
+    message: 'whoever waits to be let in is let in by the join decision',
+    code: DkCode.dkm02,
+  );
 }
 
 /// Carries out or drops the planned pause the request [e] names; any other request names none.
@@ -286,12 +356,25 @@ Future<void> _plannedPauseDecided(
   }
 }
 
+/// Lets the person of the accepted request [e] in as a new member when they left before and wait to be let in again.
+Future<void> _letInAgain(WorkspaceEvent e, FakeWorkspaceRepository workspaces) async {
+  if (e.payload['returning'] != true) return;
+  if (workspaces.memberRow(e.subjectMemberId)?.status != MemberStatus.pending) return;
+  await workspaces.letInAsNew(e.subjectMemberId);
+}
+
 /// Gives the person of the accepted request [e] the share or the status it asked for; any other request changes neither.
 Future<void> _applyTerms(WorkspaceEvent e, FakeWorkspaceRepository workspaces) async {
   if (e.type == EventType.subscriptionChange) await _applyShare(e, workspaces);
   if (e.type != EventType.memberStatusChange || e.payload.containsKey('change_id')) return;
   final after = MemberStatus.values.where((s) => s.name == e.payload['after']).firstOrNull;
-  if (after != null) await workspaces.applyMemberStatus(e.subjectMemberId, after);
+  final now = workspaces.memberRow(e.subjectMemberId)?.status;
+  if (after == null) return;
+  if (now == MemberStatus.exited && after == MemberStatus.active) {
+    await workspaces.askReturn?.call(e.subjectMemberId, confirmedFor: e.actorMemberId);
+  } else {
+    await workspaces.applyMemberStatus(e.subjectMemberId, after);
+  }
 }
 
 /// Gives the person of the accepted request [e] the share it asked for.

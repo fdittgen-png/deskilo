@@ -27,6 +27,7 @@ export 'member_account_providers.dart';
 export 'money_catalogue_providers.dart';
 export 'money_command_providers.dart';
 export 'money_queries_providers.dart';
+export 'month_settlement_provider.dart'; // what a month still asks, one read for every page
 export 'payment_term_profile_providers.dart' show paymentTermProfileRepositoryProvider;
 export 'recorded_invoices.dart' show shownInvoiceByIdProvider, shownInvoicesProvider, shownInvoicesReadProvider; // the invoices as the pages show them
 export 'remote_link_providers.dart'; // with a business on another server

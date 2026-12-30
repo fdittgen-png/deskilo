@@ -60,6 +60,8 @@
   "partyLinkHoursDay": "Primo giorno condiviso",
   "partyLinkHoursDayAhead": "Quel giorno non è ancora arrivato. Non è stato salvato nulla.",
   "partyLinkHoursNoEngagement": "{business} non legge ancora nessuna ora: nessun rapporto di lavoro di questo insegnante passa per questa azienda. Aggiunga un rapporto con questa azienda come fornitore.",
+  "partyLinkHoursChosenDate": "{business} non legge nessuna ora: la Sua azienda è di prova e ha una data scelta, e un’azienda reale non riceve nulla da essa.",
+  "heldClassesChosenDate": "Nessuna ora di {teacher}: questo cliente è un’azienda di prova con una data scelta. Un’azienda reale non riceve nulla da essa.",
   "partyLinkHoursNoSupplierLink": "{business} non legge ancora nessuna ora: il fornitore nel rapporto di lavoro di questo insegnante non è collegato a questa azienda. Colleghi quel fornitore all’azienda.",
   "partyLinkHoursToEngagements": "Vai ai rapporti di lavoro",
   "partyLinkHoursToSuppliers": "Aprire i fornitori",

@@ -1305,6 +1305,10 @@
   "@acctKindSupplierPayment": {
     "description": "#2370 Transfers list: the kind of document event a line carried."
   },
+  "acctKindTillCards": "Card takings at the bank",
+  "@acctKindTillCards": {
+    "description": "Accounting: the posting kind of card takings of the till that the bank paid, or of their taking-back."
+  },
   "acctKindTillCorrection": "Correction at the till",
   "@acctKindTillCorrection": {
     "description": "Accounting: the posting kind of the correction of a sale at the till."
@@ -4089,6 +4093,15 @@
   "availabilityTitle": "Availability",
   "@availabilityTitle": {
     "description": "App-bar title of the owner availability editor and its settings tile"
+  },
+  "availabilityWholeDayRule": "From {day} on, a day is counted by the time booked on it: a whole day uses two half-days.",
+  "@availabilityWholeDayRule": {
+    "description": "Shown under the working hours of a business. day is the first day of the rule, written as a date.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   },
   "availabilityWorkEnd": "Day ends",
   "@availabilityWorkEnd": {
@@ -6909,6 +6922,115 @@
   "@bankTakeBackTitle": {
     "description": "#5136 4a Undo dialog title: take back a customer's payment."
   },
+  "bankTillCardsBody": "Choose the days whose card sales the bank paid with this movement. Nothing is counted as income a second time.",
+  "@bankTillCardsBody": {
+    "description": "Explains on that page what choosing days does."
+  },
+  "bankTillCardsCharge": "Charge of the bank",
+  "@bankTillCardsCharge": {
+    "description": "Row below the paid days: what the bank kept of the money."
+  },
+  "bankTillCardsDay": "Card sales {till}, {day}",
+  "@bankTillCardsDay": {
+    "description": "One day of card sales at one till, in a list and as the status of a movement. till is the name of the till, day the business day.",
+    "placeholders": {
+      "till": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bankTillCardsDayOnly": "Card sales, {day}",
+  "@bankTillCardsDayOnly": {
+    "description": "One day of card sales made without a named till. day is the business day.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bankTillCardsFee": "The bank kept {amount} as its charge",
+  "@bankTillCardsFee": {
+    "description": "First answer to that question. amount is an amount of money, already formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankTillCardsFits": "Suggested: these days fit the amount exactly",
+  "@bankTillCardsFits": {
+    "description": "Above the days that are chosen already because their sum is exactly the movement."
+  },
+  "bankTillCardsMatch": "Mark these days as paid",
+  "@bankTillCardsMatch": {
+    "description": "Button: the bank paid the chosen days with this movement."
+  },
+  "bankTillCardsMatched": "The card sales are marked as paid.",
+  "@bankTillCardsMatched": {
+    "description": "Said once the days are closed with the movement."
+  },
+  "bankTillCardsOver": "The bank paid {amount} more than these days. Choose a further day, or cancel and book the movement another way.",
+  "@bankTillCardsOver": {
+    "description": "Says that the bank paid more than the chosen days and what to do. amount is an amount of money, already formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankTillCardsRefunds": "More was given back than sold",
+  "@bankTillCardsRefunds": {
+    "description": "Below a day of card sales whose amount is below zero."
+  },
+  "bankTillCardsRest": "The rest of {amount} is still to come",
+  "@bankTillCardsRest": {
+    "description": "Second answer to that question: a later movement brings the difference. amount is an amount of money, already formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankTillCardsShort": "The bank paid {amount} less. What is the difference?",
+  "@bankTillCardsShort": {
+    "description": "Asks what the difference is when the bank paid less than the chosen days. amount is an amount of money, already formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankTillCardsSum": "Chosen: {chosen} · Paid by the bank: {paid}",
+  "@bankTillCardsSum": {
+    "description": "The sum of the chosen days beside the amount of the movement. chosen and paid are amounts of money, already formatted.",
+    "placeholders": {
+      "chosen": {
+        "type": "String"
+      },
+      "paid": {
+        "type": "String"
+      }
+    }
+  },
+  "bankTillCardsTakeBack": "Take back",
+  "@bankTillCardsTakeBack": {
+    "description": "Button that takes back which days a movement paid."
+  },
+  "bankTillCardsTakeBackBody": "If you take this back, the movement and all its days are open again, and the charge is removed. The taking back stays on record.",
+  "@bankTillCardsTakeBackBody": {
+    "description": "Explains what taking back does."
+  },
+  "bankTillCardsTakenBack": "Taken back. The movement and its days are open again.",
+  "@bankTillCardsTakenBack": {
+    "description": "Said once the days of a movement are taken back."
+  },
+  "bankTillCardsTitle": "Card sales of the till",
+  "@bankTillCardsTitle": {
+    "description": "Title of the page that asks which days of card sales a bank movement paid."
+  },
   "bankTillDeposit": "Cash from {till}, {day}",
   "@bankTillDeposit": {
     "description": "Offer and status of money in at the bank: the cash one closing of a till sent there. till is the name of the till, day the business day.",
@@ -7086,11 +7208,11 @@
   "@baseRoleUser": {
     "description": "the mandatory base role"
   },
-  "biAfterDepreciationDefinition": "Invoiced less recorded operating costs, less the book depreciation of the same months. Shown only when that depreciation is known.",
+  "biAfterDepreciationDefinition": "Sales less recorded operating costs, less the book depreciation of the same months. Shown only when that depreciation is known.",
   "@biAfterDepreciationDefinition": {
     "description": "#2582 purchase analytics"
   },
-  "biAfterDepreciationTitle": "Invoiced less operating costs and depreciation",
+  "biAfterDepreciationTitle": "Sales less operating costs and depreciation",
   "@biAfterDepreciationTitle": {
     "description": "#2582 purchase analytics"
   },
@@ -7632,7 +7754,7 @@
       }
     }
   },
-  "biContributionDefinition": "The invoiced sales of the months, net of their tax (credit notes subtract), less the recorded operating costs of the same months.",
+  "biContributionDefinition": "What was sold in the months, net of tax (credit notes and corrections subtract), less the recorded operating costs of the same months.",
   "@biContributionDefinition": {
     "description": "#2582 cost figures"
   },
@@ -7640,7 +7762,7 @@
   "@biContributionNotProfit": {
     "description": "#2582 cost figures"
   },
-  "biContributionTitle": "Invoiced less recorded operating costs",
+  "biContributionTitle": "Sales less recorded operating costs",
   "@biContributionTitle": {
     "description": "#2582 cost figures"
   },
@@ -8710,6 +8832,24 @@
   "@biEditorWidth": {
     "description": "#2580 BI report editor"
   },
+  "biEstimateInvoicesOnly": "{estimate} Drawn from invoices only.",
+  "@biEstimateInvoicesOnly": {
+    "description": "A sentence behind an estimate of a money figure: it is worked out from invoices alone; estimate is the sentence of the estimate, already worded",
+    "placeholders": {
+      "estimate": {
+        "type": "String"
+      }
+    }
+  },
+  "biEstimateWithTill": "{estimate} Drawn from the invoices and the sales at the till.",
+  "@biEstimateWithTill": {
+    "description": "A sentence behind an estimate of a money figure: it is worked out from invoices and the sales at the till; estimate is the sentence of the estimate, already worded",
+    "placeholders": {
+      "estimate": {
+        "type": "String"
+      }
+    }
+  },
   "biEvolutionTitle": "Evolution",
   "@biEvolutionTitle": {
     "description": "Business analytics dashboard: biEvolutionTitle"
@@ -9173,6 +9313,15 @@
   "@biOpenSource": {
     "description": "#1923 B Web-BI toolbar and module section"
   },
+  "biPaceInvoicesOnly": "{change} (invoices only)",
+  "@biPaceInvoicesOnly": {
+    "description": "On an overview tile, behind a comparison that is an estimate while the month runs; change is that comparison, already worded",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
   "biPaceVsPrevious": "At this pace {change} vs previous period",
   "@biPaceVsPrevious": {
     "description": "A comparison while the period is still running: the change the period is heading for against the previous one, e.g. \"At this pace +12 % vs previous period\". The change arrives already formatted.",
@@ -9185,6 +9334,15 @@
   "biPaceVsYearAgo": "At this pace {change} vs last year",
   "@biPaceVsYearAgo": {
     "description": "A comparison while the period is still running: the change the period is heading for against the same period last year. The change arrives already formatted.",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "biPaceWithTill": "{change} (invoices and till)",
+  "@biPaceWithTill": {
+    "description": "On an overview tile, behind a comparison that is an estimate while the month runs; change is that comparison, already worded",
     "placeholders": {
       "change": {
         "type": "String"
@@ -9736,6 +9894,10 @@
   "@biRunningLabel": {
     "description": "Business analytics dashboard: biRunningLabel"
   },
+  "biSalesInvoicesOnly": "The sales in it are the invoices only.",
+  "@biSalesInvoicesOnly": {
+    "description": "Under how the sales less costs are counted on the analysis page: only invoices are in the figure"
+  },
   "biSalesKindAccessories": "Supplements",
   "@biSalesKindAccessories": {
     "description": "#3294 step 3 sales analytics"
@@ -9876,6 +10038,18 @@
   "biSalesServiceTitle": "Sales by service",
   "@biSalesServiceTitle": {
     "description": "#3294 step 3 sales analytics"
+  },
+  "biSalesTillCurrency": "A receipt of the till is in another currency; amounts in different currencies are not added, so none is shown.",
+  "@biSalesTillCurrency": {
+    "description": "Why the sales less costs have no amount: a receipt of the till is in another currency"
+  },
+  "biSalesTillLines": "The lines of a receipt of the till are missing or do not make up its total. What was sold without tax cannot be read from it, so no amount is shown.",
+  "@biSalesTillLines": {
+    "description": "Why the sales less costs have no amount: the lines of a till receipt cannot give what was sold without tax"
+  },
+  "biSalesWithTill": "The sales in it are the invoices and the sales at the till, less corrections. An invoice paid at the till counts once, as the invoice.",
+  "@biSalesWithTill": {
+    "description": "Under how the sales less costs are counted on the analysis page: which sales are in the figure, for a business that sells at a till"
   },
   "biSeatCentre": "of all seat time",
   "@biSeatCentre": {
@@ -10635,6 +10809,55 @@
   "billPackages": "Day packages",
   "@billPackages": {
     "description": "Bill section header for day packages bought this period (migration 0042); charge lines render trailing"
+  },
+  "billPartDocuments": "Still to pay on invoices: {amount}",
+  "@billPartDocuments": {
+    "description": "Beside the balance of a month: what its invoices still ask, named where something else of the month is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartNotAssigned": "Payments and credits not used for an invoice yet: {amount}",
+  "@billPartNotAssigned": {
+    "description": "Beside the balance of a month: payments and credits that no invoice has used yet; they are taken off the balance. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartNotInvoiced": "Not invoiced yet: {amount}",
+  "@billPartNotInvoiced": {
+    "description": "Beside the balance of a month: what was used and is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartRefund": "To be paid back on credit notes: {amount}",
+  "@billPartRefund": {
+    "description": "Beside the balance of a month: what its credit notes still give back, named where something else of the month is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartUnread": "What was used this month and is not invoiced yet could not be read, so no amount is shown.",
+  "@billPartUnread": {
+    "description": "In place of the balance of a month: what was used and is on no invoice could not be read, so no amount is shown."
+  },
+  "billPartWaiting": "Paid and waiting for approval, still counted as to be paid: {amount}",
+  "@billPartWaiting": {
+    "description": "Beside the balance of a month: a payment that waits for its approval and is still counted in what is to be paid. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "billParticipation": "Participation {pct}",
   "@billParticipation": {
@@ -17730,6 +17953,18 @@
       }
     }
   },
+  "consumptionBilledAlready": "{month} is billed already. This goes onto the bill for {next}.",
+  "@consumptionBilledAlready": {
+    "description": "Under the month of a service, before it is saved: the bill of that month is made already. Month names with their year.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
   "consumptionChooseService": "Choose a service",
   "@consumptionChooseService": {
     "description": "The button of the sheet that adds a service, switched off, while none is chosen; also the hint in the list of services."
@@ -17745,6 +17980,18 @@
   "consumptionRecorded": "Consumption recorded — waiting for confirmation.",
   "@consumptionRecorded": {
     "description": "Snackbar after submitting; the charge stays pending until confirmed"
+  },
+  "consumptionRecordedLaterBill": "Recorded, waiting for confirmation. {month} is billed already, so this goes onto the bill for {next}.",
+  "@consumptionRecordedLaterBill": {
+    "description": "Said after a service was filed for a month that has its bill; the months arrive formatted.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
   },
   "consumptionRefusedInactive": "This service is no longer offered. Nothing was recorded.",
   "@consumptionRefusedInactive": {
@@ -17884,6 +18131,95 @@
   "@conversationYesterday": {
     "description": "#687 - messaging centre"
   },
+  "counterHangingEnded": "Ended, card payment still to be given back",
+  "@counterHangingEnded": {
+    "description": "Chip on an ended sale for which a card payment arrived late."
+  },
+  "counterHangingFinish": "Finish the sale",
+  "@counterHangingFinish": {
+    "description": "Button: issues the receipt of a sale the card already paid."
+  },
+  "counterHangingFinishNo": "It cannot be finished now. {reason}",
+  "@counterHangingFinishNo": {
+    "description": "Why the finish of a paid sale is closed; the reason is a full sentence.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "counterHangingGiveBack": "Give the card payment back",
+  "@counterHangingGiveBack": {
+    "description": "Button and sheet title: records that the card payment of a sale without a receipt was given back at the terminal."
+  },
+  "counterHangingGiveBackHint": "DesKilo moves no money. Refund {amount} at the payment terminal first, then enter the reference on its slip here. The sale ends without a receipt.",
+  "@counterHangingGiveBackHint": {
+    "description": "Sheet: says what giving a card payment back does and does not do; amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "counterHangingGiveBackNo": "The card payment cannot be given back now. {reason}",
+  "@counterHangingGiveBackNo": {
+    "description": "Why giving the card payment back is closed; the reason is a full sentence.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "counterHangingGivenBack": "Recorded: {amount} given back at the terminal. The sale is ended.",
+  "@counterHangingGivenBack": {
+    "description": "Said after a give-back was recorded; amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "counterHangingLeft": "Still to be paid: {amount}",
+  "@counterHangingLeft": {
+    "description": "The part of the sale the card did not pay; amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "counterHangingPaid": "The card paid {amount} on {date}.",
+  "@counterHangingPaid": {
+    "description": "Line under a paid sale without a receipt; amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "counterHangingReasonUnknown": "The server names a reason this version of the app does not know. Update the app, then look again.",
+  "@counterHangingReasonUnknown": {
+    "description": "Fallback for a refusal reason of a later server."
+  },
+  "counterHangingReference": "Reference on the terminal’s slip",
+  "@counterHangingReference": {
+    "description": "Field: the reference of the refund made at the terminal."
+  },
+  "counterHangingRestHint": "The card paid part of this sale. Take the rest now, then finish the sale.",
+  "@counterHangingRestHint": {
+    "description": "Sheet: the rest of a sale the card paid in part."
+  },
+  "counterHangingTitle": "Paid by card, no receipt yet",
+  "@counterHangingTitle": {
+    "description": "Chip on a sale the card paid that has no receipt."
+  },
+  "counterHangingUnread": "The sales the card paid that have no receipt could not be read. Some may be missing below.",
+  "@counterHangingUnread": {
+    "description": "Notice on the page of receipts when that list could not be read."
+  },
   "counterLotsExpired": "Only {held} of the {asked} asked for is fit to sell here: {expired} more is past its date. Nothing was sold.",
   "@counterLotsExpired": {
     "description": "#4436 a counter sale refused for its lots (DKG03, scope lots)",
@@ -18013,10 +18349,6 @@
         "type": "String"
       }
     }
-  },
-  "counterSaleComplete": "Complete the sale",
-  "@counterSaleComplete": {
-    "description": "#4185 the counter sale: card at the till, receipts, corrections, refunds, returns"
   },
   "counterSaleCompleted": "Sale {number} completed.",
   "@counterSaleCompleted": {
@@ -28319,6 +28651,18 @@
       }
     }
   },
+  "eventServiceLaterBill": "taken on {day}, on the bill for {month}",
+  "@eventServiceLaterBill": {
+    "description": "Behind a recorded service in the list of entries, when the bill of its own month had gone out: its day and the month that bills it.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "eventSessionBelowMinimum": "Your session was called off: fewer people booked than its smallest number",
   "@eventSessionBelowMinimum": {
     "description": "the account entry of whoever teaches: the session was called off at its check time, too few people booked"
@@ -29884,6 +30228,15 @@
   "@exportNoCompleteBooks": {
     "description": "#1868 - accounting capability: no complete posted books"
   },
+  "exportNoInvoiceInYear": "There is no invoice in {year}. This file is made from invoices and would hold none of the sales at the till.",
+  "@exportNoInvoiceInYear": {
+    "description": "Shown in the row of a file made from invoices, in a year in which only the till sold",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
   "exportSheetNameAbout": "About this export",
   "@exportSheetNameAbout": {
     "description": "#3485 exportSheetName: the label for case 'about'."
@@ -29919,6 +30272,10 @@
   "exportSheetNameCheckIns": "Attendance",
   "@exportSheetNameCheckIns": {
     "description": "#3485 exportSheetName: the label for case 'check_ins'."
+  },
+  "exportSheetNameCounterGoodsShort": "Goods to count",
+  "@exportSheetNameCounterGoodsShort": {
+    "description": "exportSheetName: the label for case 'counter_goods_short'."
   },
   "exportSheetNameCreditProducts": "Carnet types",
   "@exportSheetNameCreditProducts": {
@@ -30144,6 +30501,10 @@
   "@exportSheetNameTillBillPayments": {
     "description": "exportSheetName: the label for case 'till_bill_payments'."
   },
+  "exportSheetNameTillCardMatches": "Card takings at the bank",
+  "@exportSheetNameTillCardMatches": {
+    "description": "exportSheetName: the label for case 'till_card_matches'."
+  },
   "exportSheetNameTillDepositMatches": "Till money at the bank",
   "@exportSheetNameTillDepositMatches": {
     "description": "exportSheetName: the label for case 'till_deposit_matches'."
@@ -30187,6 +30548,19 @@
   "exportSheetNameWorkspaceRoleMembers": "Role holders",
   "@exportSheetNameWorkspaceRoleMembers": {
     "description": "#3485 exportSheetName: the label for case 'workspace_role_members'."
+  },
+  "exportTillUnread": "The sales at the till could not be read, so it is not known whether there is anything to export. Try again.",
+  "@exportTillUnread": {
+    "description": "Shown where a business without an invoice opens the accounting export and its till cannot be read; a button to try again follows"
+  },
+  "exportTillYearUnread": "The sales at the till could not be read. These are the files for {year}, the year of the latest invoice. A later year with sales at the till only would be missing here.",
+  "@exportTillYearUnread": {
+    "description": "Shown above the files of the accounting export while nobody can say in which years the till sold; a button to try again follows",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
   },
   "exportUncertifiedSoftware": "Built to the published spec, but DesKilo is not certified software in this country — check with your accountant whether that is required of you.",
   "@exportUncertifiedSoftware": {
@@ -35965,6 +36339,86 @@
   "@goodsReceivedBack": {
     "description": "Goods of a cancelled invoice: goodsReceivedBack"
   },
+  "goodsToCountBack": "{quantity} brought back · {place}",
+  "@goodsToCountBack": {
+    "description": "How much was brought back and where to; quantity arrives formatted, with its unit.",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsToCountHint": "These were sold and paid, but the stock could not record it. Count each article at its place: the line then goes away.",
+  "@goodsToCountHint": {
+    "description": "Explains the goods to be counted."
+  },
+  "goodsToCountLedgerOff": "The stock was not being kept when it was sold.",
+  "@goodsToCountLedgerOff": {
+    "description": "Reason: the stock ledger was off."
+  },
+  "goodsToCountLot": "The batch that was sold was not there.",
+  "@goodsToCountLot": {
+    "description": "Reason: the lot was missing."
+  },
+  "goodsToCountNoPlace": "no place",
+  "@goodsToCountNoPlace": {
+    "description": "Stands where no place is known."
+  },
+  "goodsToCountNoPlaceSet": "No place was set for goods sold at the till. Choose the place in the till’s settings.",
+  "@goodsToCountNoPlaceSet": {
+    "description": "Reason: no selling place."
+  },
+  "goodsToCountNotEnough": "Fewer were on hand than were sold.",
+  "@goodsToCountNotEnough": {
+    "description": "Reason: not enough on hand."
+  },
+  "goodsToCountNotKept": "The article was no longer kept in stock when it was sold. Keep it in stock again to count it.",
+  "@goodsToCountNotKept": {
+    "description": "Reason: the article is not kept in stock."
+  },
+  "goodsToCountOut": "{quantity} sold · {place}",
+  "@goodsToCountOut": {
+    "description": "How much was sold and where from; quantity arrives formatted, with its unit.",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsToCountPiece": "The piece that was sold was not there.",
+  "@goodsToCountPiece": {
+    "description": "Reason: the named piece was missing."
+  },
+  "goodsToCountReceipt": "Receipt {number}, {date}",
+  "@goodsToCountReceipt": {
+    "description": "The receipt the goods were sold on; number is the receipt's reference.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsToCountRefused": "The stock did not accept the movement.",
+  "@goodsToCountRefused": {
+    "description": "Reason: refused for another cause, or a reason of a later server."
+  },
+  "goodsToCountTitle": "Goods to be counted",
+  "@goodsToCountTitle": {
+    "description": "Section on the page of stock counts."
+  },
+  "goodsToCountUnread": "The goods to be counted could not be read.",
+  "@goodsToCountUnread": {
+    "description": "Said when the list could not be read."
+  },
   "goodsToDeliverTitle": "To deliver",
   "@goodsToDeliverTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -37013,6 +37467,15 @@
   "@handoffSave": {
     "description": "#1640 accountant_handoff"
   },
+  "handoffTillLines": "{count, plural, one{{count} line for the till} other{{count} lines for the till}}",
+  "@handoffTillLines": {
+    "description": "Shown before the accountant's list is saved: how many of its lines are closed days of the till, with their sum after it",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "handoffTitle": "Before you save",
   "@handoffTitle": {
     "description": "#1640 accountant_handoff"
@@ -37185,6 +37648,15 @@
   "handoverTermPlaceMissing": "Enter the place of the delivery term, for example Lyon, on one line of at most 80 characters.",
   "@handoverTermPlaceMissing": {
     "description": "Problem at the field of the place: it is empty, too long or not on one line."
+  },
+  "heldClassesChosenDate": "No hours of {teacher}: this customer is a test business with a chosen date. A real business receives nothing from it.",
+  "@heldClassesChosenDate": {
+    "description": "On the classes a customer shares: the customer is a test business that had a chosen date, so a real business reads none.",
+    "placeholders": {
+      "teacher": {
+        "type": "String"
+      }
+    }
   },
   "heldClassesNoEngagement": "No hours of {teacher}: this customer has no engagement that runs through your business. Ask the customer to add it.",
   "@heldClassesNoEngagement": {
@@ -37493,6 +37965,10 @@
   "helpTopicBookingLimits": "Booking limits",
   "@helpTopicBookingLimits": {
     "description": "Shown as the topic of a help symbol in availability policies (workspace)."
+  },
+  "helpTopicCardSales": "Card sales of the till",
+  "@helpTopicCardSales": {
+    "description": "Topic of the help symbol on the page of the card sales of the till: the heading of its guide section"
   },
   "helpTopicDeployment": "Deploying",
   "@helpTopicDeployment": {
@@ -49350,6 +49826,79 @@
       }
     }
   },
+  "looseChargeCheck": "To be checked: look at the bill of that month first.",
+  "@looseChargeCheck": {
+    "description": "Under a charge that the bill of its month may hold in other words."
+  },
+  "looseChargeClosed": "The books of that day are closed. Reopen them to put this onto the next bill.",
+  "@looseChargeClosed": {
+    "description": "Under a charge whose month is closed in the books."
+  },
+  "looseChargeLeft": "No later bill comes for this person. Correct the last bill to add it.",
+  "@looseChargeLeft": {
+    "description": "Under a charge of somebody who gets no later bill."
+  },
+  "looseChargeLine": "{member}: {what}, {day}, {amount}",
+  "@looseChargeLine": {
+    "description": "One charge of the card: person, what, day, amount; the day and the amount arrive formatted.",
+    "placeholders": {
+      "member": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "looseChargeMove": "Put on the bill for {month}",
+  "@looseChargeMove": {
+    "description": "Button on one charge: puts it onto the next bill, whose month it names.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "looseChargesIntro": "These were accepted, but the bill of their month does not hold them. Nothing moves until you put it onto the next bill.",
+  "@looseChargesIntro": {
+    "description": "What the card lists and that nothing is moved by itself."
+  },
+  "looseChargesMoveAll": "{count, plural, one{Put 1 on the next bill} other{Put all {count} on the next bill}}",
+  "@looseChargesMoveAll": {
+    "description": "Button for all charges that are surely on no bill.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "looseChargesMoved": "{count, plural, one{1 goes onto the next bill.} other{{count} go onto the next bill.}}",
+  "@looseChargesMoved": {
+    "description": "Said after the action.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "looseChargesNoneMoved": "Nothing was moved: the list has changed.",
+  "@looseChargesNoneMoved": {
+    "description": "Said when the list changed in between and nothing was left to move."
+  },
+  "looseChargesNotMoved": "This could not be put onto the next bill. Please try again.",
+  "@looseChargesNotMoved": {
+    "description": "The action failed without a known reason."
+  },
+  "looseChargesTitle": "On no bill yet",
+  "@looseChargesTitle": {
+    "description": "Title of the card on the invoicing page: accepted charges that no bill holds."
+  },
   "mailAddressEnterAction": "Enter the e-mail address",
   "@mailAddressEnterAction": {
     "description": "Invoice page: opens the customer's record, where the missing e-mail address is entered"
@@ -53868,6 +54417,14 @@
   "@memberTermsTitle": {
     "description": "#3858 a member's dated plan terms"
   },
+  "memberTimeAddMe": "Add me",
+  "@memberTimeAddMe": {
+    "description": "Time of members on projects: memberTimeAddMe."
+  },
+  "memberTimeAddMeHow": "Add yourself to one of your open projects and say what an hour of yours is invoiced at. Then you can record your time here.",
+  "@memberTimeAddMeHow": {
+    "description": "Time of members on projects: memberTimeAddMeHow."
+  },
   "memberTimeAllClosed": "All your projects are closed. They take no more time.",
   "@memberTimeAllClosed": {
     "description": "Time of members on projects: memberTimeAllClosed."
@@ -53907,6 +54464,18 @@
   "memberTimeNoneHow": "Record the time you worked on a project. Here you then see whether it was accepted.",
   "@memberTimeNoneHow": {
     "description": "Time of members on projects: memberTimeNoneHow."
+  },
+  "memberTimeNoneOpen": "No project is open",
+  "@memberTimeNoneOpen": {
+    "description": "Time of members on projects: memberTimeNoneOpen."
+  },
+  "memberTimeNoneOpenHow": "Create a project. Then add yourself to it and record your time here.",
+  "@memberTimeNoneOpenHow": {
+    "description": "Time of members on projects: memberTimeNoneOpenHow."
+  },
+  "memberTimeNotBillable": "Without a rate on this project, this time is recorded as not billable.",
+  "@memberTimeNotBillable": {
+    "description": "Under the project in the form of a member's own time: they have no rate there, so the time is recorded but nobody is billed for it."
   },
   "memberTimeNotSaved": "Nothing was changed. Please try again.",
   "@memberTimeNotSaved": {
@@ -60564,6 +61133,15 @@
     },
     "description": "Question before ending a link; {name} is the teacher's or supplier's name."
   },
+  "partyLinkHoursChosenDate": "{business} reads no hours: your business is a test with a chosen date, and a real business receives nothing from it.",
+  "@partyLinkHoursChosenDate": {
+    "description": "On a teacher's link whose hours are shared: the open business is a test that had a chosen date, so the real one reads none.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "partyLinkHoursDay": "First shared day",
   "@partyLinkHoursDay": {
     "description": "The field for the first day whose hours are shared."
@@ -62565,6 +63143,33 @@
       },
       "amount": {
         "type": "String"
+      }
+    }
+  },
+  "periodCheckTillCards": "{count, plural, one{Card takings of {from}: the bank has not paid {amount} yet} other{Card takings of {count} days from {from} to {to}: the bank has not paid {amount} yet}}",
+  "@periodCheckTillCards": {
+    "description": "period check: card takings of the till that the bank has not paid; amount (money with its currency), from and to (dates) arrive formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckTillCardsHelp": "{days, plural, one{More than one day has passed.} other{More than {days} days have passed.}} Open the bank and match the movement that paid these days. If there is none, ask your bank.",
+  "@periodCheckTillCardsHelp": {
+    "description": "period check: under card takings of the till the bank has not paid; days is the number of the setting",
+    "placeholders": {
+      "days": {
+        "type": "int"
       }
     }
   },
@@ -66275,7 +66880,7 @@
   "@projectTeamNoRate": {
     "description": "Time of members on projects: projectTeamNoRate."
   },
-  "projectTeamNoRateYet": "No rate: this member cannot record time yet",
+  "projectTeamNoRateYet": "No rate: time counts but is not billable",
   "@projectTeamNoRateYet": {
     "description": "Time of members on projects: projectTeamNoRateYet."
   },
@@ -67169,6 +67774,10 @@
   "@projectsLogTime": {
     "description": "Button that turns a scheduled event into billable time."
   },
+  "projectsMakeBillable": "Make billable",
+  "@projectsMakeBillable": {
+    "description": "Title of the small form that asks for the price of time that had none, so that it can be invoiced."
+  },
   "projectsMargin": "Margin",
   "@projectsMargin": {
     "description": "The sales of a project less its costs."
@@ -67255,6 +67864,10 @@
   "@projectsNotBillable": {
     "description": "How far a time or a sale of a project is, and the button that says so: nobody is billed for it."
   },
+  "projectsNotBillableHelp": "No price is needed. The time counts in the hours and the cost, and goes on no invoice.",
+  "@projectsNotBillableHelp": {
+    "description": "Under the switch \"Not billable\" in the form of time on a project."
+  },
   "projectsOfPlanned": "of {planned} planned",
   "@projectsOfPlanned": {
     "description": "Under the time recorded on a project: the planned hours.",
@@ -67323,6 +67936,10 @@
         "type": "String"
       }
     }
+  },
+  "projectsPricedMeanwhile": "This time was given a price meanwhile. The page shows how it stands now.",
+  "@projectsPricedMeanwhile": {
+    "description": "In the small form that asks for the price of time: somebody else gave it one while the form was open."
   },
   "projectsRate": "{label} · {rate}/h",
   "@projectsRate": {
@@ -72944,9 +73561,9 @@
   "@refusalClockOff": {
     "description": "A refusal about the chosen date of a test business: Choosing a date is switched off for this business."
   },
-  "refusalClockOutside": "This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first.",
+  "refusalClockOutside": "This business has a chosen date, so nothing goes out to authorities, accounting or payment providers. Go back to real time first.",
   "@refusalClockOutside": {
-    "description": "A refusal about the chosen date of a test business: This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first."
+    "description": "A refusal about the chosen date of a test business: This business has a chosen date, so nothing goes out to authorities, accounting or payment providers. Go back to real time first."
   },
   "refusalClockReal": "A real business always has real time.",
   "@refusalClockReal": {
@@ -73321,6 +73938,10 @@
   "@refusalMemberReturnsAsNew": {
     "description": "#4008 Refusal DKM01: a member who left cannot be paused or otherwise changed back; setting them active brings them back as a new member"
   },
+  "refusalMemberWaitsForJoinDecision": "This person waits to be let in. The join decision among the requests lets them in or turns them down.",
+  "@refusalMemberWaitsForJoinDecision": {
+    "description": "Refusal DKM02: a change of status asked for somebody who waits to be let in; the join decision decides"
+  },
   "refusalMoneyLocaleLocked": "The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved.",
   "@refusalMoneyLocaleLocked": {
     "description": "#2332: refusalMoneyLocaleLocked"
@@ -73540,6 +74161,15 @@
   "@refusalOtherServerSilent": {
     "description": "DKR08: the other server gave no answer"
   },
+  "refusalPackageNoPrice": "This package has no price, so it cannot be bought here. If you need more time, use “{action}” in My finances: your business decides on the request.",
+  "@refusalPackageNoPrice": {
+    "description": "Refused: a member chose a day package without a price; action is the button quotaRequestButton",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
   "refusalPayableHeld": "This bill is held: it differs from the goods accepted. A person who approves expenses releases it before it is paid.",
   "@refusalPayableHeld": {
     "description": "#4968 purchase controls"
@@ -73680,6 +74310,64 @@
   "refusalRosterPurchaseRunning": "This place is being paid online. Wait until that payment ends.",
   "@refusalRosterPurchaseRunning": {
     "description": "refusal DKO14 purchase_running"
+  },
+  "refusalSaleEnded": "This sale was ended without a receipt. It cannot be finished any more: give the card payment back.",
+  "@refusalSaleEnded": {
+    "description": "Refusal: the draft was ended."
+  },
+  "refusalSaleLine": "Line {line} of the basket cannot be sold as it is: the article was changed or withdrawn, or its price or VAT is missing. Take the line out, or have the article checked.",
+  "@refusalSaleLine": {
+    "description": "Refusal: something of one line is missing or not acceptable.",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalSaleNotHanging": "This sale has its receipt, or is not known here. Money of a receipt is given back with a correction in Receipts.",
+  "@refusalSaleNotHanging": {
+    "description": "Refusal: only a paid sale without a receipt is given back this way."
+  },
+  "refusalSaleNothingBack": "No card payment of this sale waits to be given back. It may have been recorded already.",
+  "@refusalSaleNothingBack": {
+    "description": "Refusal: nothing is left to give back."
+  },
+  "refusalSaleReceiptIssued": "This sale already has its receipt: {number}.",
+  "@refusalSaleReceiptIssued": {
+    "description": "Refusal: a receipt was already issued for the same sale; number is that receipt's reference.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalSaleReference": "Enter the reference on the terminal’s slip, up to 200 characters.",
+  "@refusalSaleReference": {
+    "description": "Refusal and field error: the reference is missing or too long."
+  },
+  "refusalSaleTaxBeyond": "The VAT of this sale is more than its total. Check the prices and the returned deposits in the basket.",
+  "@refusalSaleTaxBeyond": {
+    "description": "Refusal: tax beyond the total."
+  },
+  "refusalSaleTenderOpen": "A card payment of this sale is still open. In Receipts, record the terminal’s answer or reconcile the payment first.",
+  "@refusalSaleTenderOpen": {
+    "description": "Refusal: an authorization waits for its answer or its reconciliation."
+  },
+  "refusalSaleTseClosing": "The signing of this sale was ended when its till was closed. It cannot be finished any more: give the card payment back.",
+  "@refusalSaleTseClosing": {
+    "description": "Refusal: the German TSE transaction of the sale was closed."
+  },
+  "refusalSaleTseFinal": "This sale is already signed. Finish it first, then give the money back with a correction.",
+  "@refusalSaleTseFinal": {
+    "description": "Refusal: a signed sale is finished, then corrected."
+  },
+  "refusalSaleTseUnsigned": "The security module (TSE) has not signed this sale. Try again in a moment; if it stays unavailable, have the till’s setup checked.",
+  "@refusalSaleTseUnsigned": {
+    "description": "Refusal: the German TSE did not sign the sale."
+  },
+  "refusalSaleZero": "There is nothing to pay on this sale, so it gets no receipt. A free carnet or class pass is handed out from the person’s page.",
+  "@refusalSaleZero": {
+    "description": "Refusal: the total of the basket is zero."
   },
   "refusalServerTakesNoBusiness": "This server takes no new businesses at the moment. Ask its operator, or use another server.",
   "@refusalServerTakesNoBusiness": {
@@ -74621,6 +75309,50 @@
   "refusalSupplierRefundClosedPeriod": "This movement is dated inside a closed period of the books, so it cannot be matched to the credit note. Nothing was changed; only the owner can reopen the period.",
   "@refusalSupplierRefundClosedPeriod": {
     "description": "Refusal DKB08 of a supplier refund: the value day of the movement lies inside a closed period of the books."
+  },
+  "refusalTillCardsChanged": "These days changed meanwhile, or somebody already marked them as paid. Check the list and choose again.",
+  "@refusalTillCardsChanged": {
+    "description": "Refusal: the card sales of a chosen day changed, or somebody closed them."
+  },
+  "refusalTillCardsClosedPeriod": "The movement is dated in a closed period of the books. This can only change once the owner reopens that period.",
+  "@refusalTillCardsClosedPeriod": {
+    "description": "Refusal: the bank movement is dated in a closed period."
+  },
+  "refusalTillCardsCurrency": "The movement is in another currency than the till. Book it another way.",
+  "@refusalTillCardsCurrency": {
+    "description": "Refusal: the movement is in another currency than the tills."
+  },
+  "refusalTillCardsDifference": "The bank paid less than these days. Say whether the difference is its charge or is still to come.",
+  "@refusalTillCardsDifference": {
+    "description": "Refusal: the movement brought less and nobody said why."
+  },
+  "refusalTillCardsMoneyOut": "Money that left the account cannot pay card sales. Book this movement as a cost.",
+  "@refusalTillCardsMoneyOut": {
+    "description": "Refusal: money that left the account pays no card sales."
+  },
+  "refusalTillCardsNoCharges": "The category \"Bank charges\" is not in use. Take it into use in the cost categories, then try again.",
+  "@refusalTillCardsNoCharges": {
+    "description": "Refusal: the cost category for bank charges is not in use."
+  },
+  "refusalTillCardsNoDays": "Choose at least one day of card sales.",
+  "@refusalTillCardsNoDays": {
+    "description": "Refusal: no day was chosen."
+  },
+  "refusalTillCardsNotOpen": "Somebody already decided this movement. Open it again in the list to see what it became.",
+  "@refusalTillCardsNotOpen": {
+    "description": "Refusal: somebody else decided the movement meanwhile."
+  },
+  "refusalTillCardsNothing": "This movement carries no card sales any more. Somebody may have taken them back already.",
+  "@refusalTillCardsNothing": {
+    "description": "Refusal: the movement carries no card sales any more."
+  },
+  "refusalTillCardsSupplierRefund": "This movement is the refund of a supplier. Undo that first.",
+  "@refusalTillCardsSupplierRefund": {
+    "description": "Refusal: the movement is matched to the refund of a supplier."
+  },
+  "refusalTillCardsTooMuch": "The bank paid more than these days. Choose a further day, or book the movement another way.",
+  "@refusalTillCardsTooMuch": {
+    "description": "Refusal: the movement brought more than the chosen days."
   },
   "refusalTillDepositClosedPeriod": "The movement is dated in a closed period of the books. The match can only change once the owner reopens that period.",
   "@refusalTillDepositClosedPeriod": {
@@ -79884,6 +80616,10 @@
   "searchWordsPageItems": "not for sale, not sold, only bought, I sell this, I buy this, free, free of charge, gift, giveaway, supplies",
   "@searchWordsPageItems": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the page of the items, where an item is said to be sold, bought or free of charge; words a person would type, not a translation"
+  },
+  "searchWordsSettingBankCardDaysUnpaid": "card terminal, card machine, card payments",
+  "@searchWordsSettingBankCardDaysUnpaid": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting for unpaid card takings; words a person would type, not a translation"
   },
   "searchWordsSettingBookingCheckInLeewayMinutes": "arrive early",
   "@searchWordsSettingBookingCheckInLeewayMinutes": {
@@ -85368,6 +86104,14 @@
   "@settingHintAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
   },
+  "settingHintBankCardDaysOffered": "How many days before a movement of the bank the card takings of the till may lie that are offered to choose from.",
+  "@settingHintBankCardDaysOffered": {
+    "description": "Settings: hint below the number of days back the card takings of the till may lie to be offered."
+  },
+  "settingHintBankCardDaysUnpaid": "After how many days the check of the month names card takings of the till that the bank has not paid yet.",
+  "@settingHintBankCardDaysUnpaid": {
+    "description": "Settings: hint below the number of days after which unpaid card takings of the till are named."
+  },
   "settingHintBankImportMaxBytes": "A larger file is refused whole before it is read.",
   "@settingHintBankImportMaxBytes": {
     "description": "#2380 Settings hint: the largest bank file."
@@ -86255,6 +86999,14 @@
   "settingLabelAssetsValuationMaxRows": "Valuation rows per batch",
   "@settingLabelAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
+  },
+  "settingLabelBankCardDaysOffered": "A bank movement may pay card takings of the last",
+  "@settingLabelBankCardDaysOffered": {
+    "description": "Settings: label of how many days back the card takings lie that a bank movement is offered to pay; the number and its unit follow."
+  },
+  "settingLabelBankCardDaysUnpaid": "Card takings of the till are overdue after",
+  "@settingLabelBankCardDaysUnpaid": {
+    "description": "Settings: label of the number of days after which unpaid card takings of the till are named; the number and its unit follow."
   },
   "settingLabelBankImportMaxBytes": "Largest bank statement file",
   "@settingLabelBankImportMaxBytes": {
@@ -98973,9 +99725,22 @@
   "@systemDateRealWord": {
     "description": "The page and the banner of the chosen date of a test business: Real time"
   },
+  "systemDateReallyMade": "Really made on {moment}",
+  "@systemDateReallyMade": {
+    "description": "The chosen date of a test business: Really made on {moment}",
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
   "systemDateReset": "Back to real time",
   "@systemDateReset": {
     "description": "The page and the banner of the chosen date of a test business: Back to real time"
+  },
+  "systemDateResetAsk": "Give this business real time again? What was made on the chosen date stays.",
+  "@systemDateResetAsk": {
+    "description": "The chosen date of a test business: Give this business real time again? What was made on the chosen date stays."
   },
   "systemDateRowHint": "Choose the day it stands on, or go back to real time",
   "@systemDateRowHint": {
@@ -99009,6 +99774,10 @@
       }
     }
   },
+  "systemDateStuck": "Test businesses with a stuck day",
+  "@systemDateStuck": {
+    "description": "Heading on the Diagnostics page of the operator: Test businesses with a stuck day"
+  },
   "systemDateTakenBack": "Undone with the day",
   "@systemDateTakenBack": {
     "description": "The page and the banner of the chosen date of a test business: Undone with the day"
@@ -99033,6 +99802,27 @@
   "systemDateWasChanged": "Changed on {moment}, real time",
   "@systemDateWasChanged": {
     "description": "The page and the banner of the chosen date of a test business: Changed on {moment}, real time",
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "systemDateWasChangedBy": "Changed on {moment}, real time, by {name}",
+  "@systemDateWasChangedBy": {
+    "description": "The chosen date of a test business: Changed on {moment}, real time, by {name}",
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "systemDateWasChangedByGone": "Changed on {moment}, real time, by somebody who is not in this business now",
+  "@systemDateWasChangedByGone": {
+    "description": "The chosen date of a test business: Changed on {moment}, real time, by somebody who is not in this business now",
     "placeholders": {
       "moment": {
         "type": "String"
@@ -103184,6 +103974,19 @@
       }
     }
   },
+  "tillCardPaidKept": "The sale is kept, but it has no receipt yet. Do not take the card again. Finish the sale here, or later in Receipts: it stands at the top there.",
+  "@tillCardPaidKept": {
+    "description": "Till: said when the card is paid and the sale failed or got no answer."
+  },
+  "tillCardPaidTitle": "The card paid {amount}",
+  "@tillCardPaidTitle": {
+    "description": "Till: title once the terminal accepted the card and the sale has no receipt yet; amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "tillCashExact": "Exact amount",
   "@tillCashExact": {
     "description": "#4366 the till"
@@ -104893,7 +105696,7 @@
   "@tillLayoutKindKeypad": {
     "description": "#4448 the till layout editor"
   },
-  "tillLayoutKindPasses": "Studio passes",
+  "tillLayoutKindPasses": "Passes",
   "@tillLayoutKindPasses": {
     "description": "#4448 the till layout editor"
   },
@@ -106821,6 +107624,86 @@
       },
       "second": {
         "type": "String"
+      }
+    }
+  },
+  "toPayNotRead": "Not read",
+  "@toPayNotRead": {
+    "description": "In the column of what a supplier is still owed when the amount could not be read."
+  },
+  "toPayOfWhole": "of {amount}",
+  "@toPayOfWhole": {
+    "description": "Below what is left of a purchase paid in part: its whole amount, which arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€120.00"
+      }
+    }
+  },
+  "toPayPaidEmpty": "Nothing has been paid yet.",
+  "@toPayPaidEmpty": {
+    "description": "Below that heading when no purchase is paid."
+  },
+  "toPayPaidHeading": "Paid",
+  "@toPayPaidHeading": {
+    "description": "Heading of the purchases nothing is left to pay of; it is closed at first."
+  },
+  "toPayPaidTo": "Paid to {name}",
+  "@toPayPaidTo": {
+    "description": "Title of a paid purchase: the supplier or member who got the money.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Office Supplies Ltd"
+      }
+    }
+  },
+  "toPayShown": "{shown} of {total} shown",
+  "@toPayShown": {
+    "description": "Above the button that loads more of a list: how many rows are shown and how many there are. The numbers are a place in the list, as in 'page 1 of 3', with no noun to agree with. [not a count: shown, total]",
+    "placeholders": {
+      "shown": {
+        "type": "int",
+        "example": "50"
+      },
+      "total": {
+        "type": "int",
+        "example": "73"
+      }
+    }
+  },
+  "toPayTotal": "Still to pay: {amount}",
+  "@toPayTotal": {
+    "description": "What all open purchases of one kind of creditor and one currency leave to pay together, below the heading of the group. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€47.00"
+      }
+    }
+  },
+  "toPayTotalHeld": "Still to pay: {amount}, {held} of it on hold",
+  "@toPayTotalHeld": {
+    "description": "The same total when a part of it is on hold and cannot be paid yet. Both amounts arrive formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€47.00"
+      },
+      "held": {
+        "type": "String",
+        "example": "€7.00"
+      }
+    }
+  },
+  "toPayTotalUnknown": "Total in {currency} not known: an amount could not be read",
+  "@toPayTotalUnknown": {
+    "description": "Instead of the total of one currency when the amount of a purchase in it is not known.",
+    "placeholders": {
+      "currency": {
+        "type": "String",
+        "example": "EUR"
       }
     }
   },
@@ -108946,6 +109829,34 @@
   "vatReportPositions": "Positions",
   "@vatReportPositions": {
     "description": "#878 VAT review / report: vatReportPositions"
+  },
+  "vatReportTill": "Till {name}",
+  "@vatReportTill": {
+    "description": "VAT report: who bought, for the sales of one day at a till; name is the name of the till",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vatReportTillUnread": "The list was not made: the sales at the till could not be read, and without them it would not match the return. Try again.",
+  "@vatReportTillUnread": {
+    "description": "Said instead of the VAT report when the sales at the till could not be read"
+  },
+  "vatReportTillUnsplit": "{count, plural, one{{count} receipt of the till keeps no VAT rate and is neither in this list nor in the return: {numbers}, {amount}.} other{{count} receipts of the till keep no VAT rate and are neither in this list nor in the return: {numbers}, {amount} in total.}}",
+  "@vatReportTillUnsplit": {
+    "description": "Under the VAT report: receipts of the till that keep no VAT rate; numbers is their list, amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "numbers": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "vatReportTotals": "Period totals",
   "@vatReportTotals": {

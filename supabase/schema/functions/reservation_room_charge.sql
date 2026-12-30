@@ -42,6 +42,8 @@ begin
   end if;
   if v_counts and v_open.id is not null then
     -- under the lock of the charge: an invoice being issued is waited for, and seen
+    -- the lock of a bill before the lock of the charge, in the order a bill takes them
+    perform pg_advisory_xact_lock(hashtext(new.workspace_id::text));
     select * into v_open from public.reservation_charges c where c.id = v_open.id for update;
     if v_open.invoice_id is not null then
       perform public.rental_charge_invoiced_refuse(v_open, v_open.invoice_id);
@@ -107,6 +109,10 @@ begin
 
   v_day := (new.starts_at at time zone v_tz)::date;
   v_period := to_char(v_day, 'YYYY-MM');
+  if not new.rented then
+    perform pg_advisory_xact_lock(hashtext(new.workspace_id::text));
+    v_period := public.member_open_charge_period(new.member_id, v_period);
+  end if;
   if new.rented and new.seat_id is not null then
     select s.name into v_name from public.seats s where s.id = new.seat_id;
   end if;

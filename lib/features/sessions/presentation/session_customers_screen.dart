@@ -289,7 +289,7 @@ class _CustomersView {
       label: _l.deskCustomersColName,
       flex: 3,
       hideable: false,
-      sortKey: (c) => c.name.toLowerCase(),
+      sortKey: (c) => c.name,
       cell: (_, c) => Text(c.name, overflow: TextOverflow.ellipsis),
     ),
     if (desk) ...[

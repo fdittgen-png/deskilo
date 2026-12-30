@@ -82,3 +82,13 @@ const List<ExportSource> workspaceTakeOnExportSources = [
   ExportSource.everyColumn('take_on_batches'),
   ExportSource.everyColumn('take_on_rows'),
 ];
+
+/// The money of the till: what arrived at the bank, in cash and by card, the bills it paid, and the limits for small
+/// businesses somebody confirmed to be passed only because the till counts. [workspaceExportSources] spreads them in place.
+const List<ExportSource> workspaceTillExportSources = [
+  ExportSource.everyColumn('till_deposit_matches'),
+  ExportSource.everyColumn('till_card_matches'),
+  ExportSource.everyColumn('counter_goods_short'),
+  ExportSource.everyColumn('till_bill_payments'),
+  ExportSource.everyColumn('small_business_till_told'),
+];

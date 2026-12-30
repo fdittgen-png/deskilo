@@ -12,6 +12,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/kit/copy_value.dart';
 import '../../../../core/ui/kit/desk_selection.dart';
+import '../../../../core/ui/real_moment_line.dart';
 import '../../../events/presentation/widgets/event_validation_trail.dart';
 import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -280,6 +281,7 @@ class _InvoiceDetailBody extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               ..._header(context, status, facts, sections),
+              RealMomentLine.invoice(workspaceId: invoice.workspaceId, id: invoice.id),
               const Divider(height: AppSpacing.xl),
               ..._snapshot(context, facts),
               if (canIssue)

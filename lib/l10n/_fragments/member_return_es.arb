@@ -1,3 +1,4 @@
 {
-  "refusalMemberReturnsAsNew": "Un miembro que se fue vuelve como miembro nuevo: actívelo para darle de nuevo la bienvenida."
+  "refusalMemberReturnsAsNew": "Un miembro que se fue vuelve como miembro nuevo: actívelo para darle de nuevo la bienvenida.",
+  "refusalMemberWaitsForJoinDecision": "Esta persona espera ser admitida. Lo decide su solicitud de ingreso, entre las solicitudes."
 }

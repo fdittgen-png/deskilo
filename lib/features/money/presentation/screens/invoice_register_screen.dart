@@ -20,6 +20,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/accounting_view.dart';
+import '../../domain/export_reach.dart' show ExportWindow;
 import '../../domain/register_csv.dart';
 import '../../domain/register_period.dart';
 import '../../providers/money_providers.dart';
@@ -76,10 +77,22 @@ class _InvoiceRegisterScreenState
   /// An export is running: the one command the register owns.
   bool _exporting = false;
 
+  /// The days the year in the bar and the window narrow the register to; null shows everything.
+  ExportWindow? get _narrowed {
+    final (year, period) = (_year, _period);
+    if (year == null) return period == null ? null : (from: period.first, to: period.last);
+    final (first, last) = (DateTime(year), DateTime(year, 12, 31));
+    if (period == null) return (from: first, to: last);
+    return (
+      from: period.first.isAfter(first) ? period.first : first,
+      to: period.last.isBefore(last) ? period.last : last,
+    );
+  }
+
   Future<void> _export(List<Invoice> shown, {required String label}) async {
     setState(() => _exporting = true);
     try {
-      await exportAccountingFile(context, ref, shown, label: label);
+      await exportAccountingFile(context, ref, shown, label: label, days: (window: _narrowed, reportMonth: null));
     } finally {
       if (mounted) setState(() => _exporting = false);
     }

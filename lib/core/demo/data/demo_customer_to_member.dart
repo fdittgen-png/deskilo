@@ -10,6 +10,7 @@ import 'demo_orders_domain.dart' show BillingParty, BillingPartyDraft;
 import 'demo_workspace_domain.dart';
 import 'fake_managed_identity.dart';
 import 'fake_member_terms.dart' show DemoStanding;
+import 'fake_workspace_state.dart' show customerOnlyRow;
 
 /// The members of one Demo business, as its customers reach them.
 class DemoCustomerToMember {
@@ -59,6 +60,20 @@ class DemoCustomerToMember {
     requireRight(workspaceId);
     demoRequireFeature(_members, WorkspaceFeature.managedProfiles, workspaceId: workspaceId);
   }
+
+  /// Has the members answered with the rows of those among [customers] who are only a customer, archived ones too.
+  void listCustomers(List<BillingParty> Function(String workspaceId) customers) =>
+      _members.customerRows = (workspaceId) => [
+    for (final party in customers(workspaceId))
+      if (party.isCustomerOnly)
+        customerOnlyRow(
+          party.subjectId,
+          workspaceId,
+          capacity: party.capacity,
+          paymentMethod: party.paymentMethod?.wireName,
+          oneTime: party.oneTime,
+        ),
+  ];
 
   /// Puts [customer] among the members of [workspaceId] under the details of the billing record.
   void takeIn(String workspaceId, BillingParty customer) =>

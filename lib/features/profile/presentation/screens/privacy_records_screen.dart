@@ -230,7 +230,7 @@ class _Records<T> extends ConsumerWidget {
           label: l10n.servicesName,
           flex: 3,
           hideable: false,
-          sortKey: (r) => name(r).toLowerCase(),
+          sortKey: name,
           cell: (_, r) => Text(name(r), key: ValueKey('privacy-record-open-${id(r)}'), overflow: TextOverflow.ellipsis),
         ),
         for (final (i, (label, of)) in shape.facts.indexed)

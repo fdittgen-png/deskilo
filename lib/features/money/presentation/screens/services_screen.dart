@@ -215,14 +215,14 @@ class ServicesScreen extends ConsumerWidget {
         label: l10n.eventTypeServiceCharge,
         flex: 3,
         hideable: false,
-        sortKey: (s) => s.name.toLowerCase(),
+        sortKey: (s) => s.name,
         cell: (_, s) => muted(s, s.name),
       ),
       RecordColumn(
         id: 'category',
         label: l10n.servicesCategory,
         flex: 2,
-        sortKey: (s) => s.category.toLowerCase(),
+        sortKey: (s) => s.category,
         cell: (_, s) => muted(
           s,
           s.category.isEmpty ? l10n.servicesOtherCategory : s.category,

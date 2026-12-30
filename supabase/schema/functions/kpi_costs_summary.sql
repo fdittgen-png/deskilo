@@ -12,6 +12,7 @@ declare
   v_costs bigint; v_unresolved int; v_unqualified int;
   v_assets bigint; v_assets_on boolean;
   v_sales bigint;
+  v_till bigint; v_till_on boolean; v_till_foreign boolean := false; v_till_unread boolean := false;
   v_mixed boolean;
   v_dep bigint; v_dep_known boolean := false;
   v_contracts_on boolean; v_today date;
@@ -86,6 +87,20 @@ begin
     from public.invoices i
    where i.workspace_id = p_workspace_id and i.voided_at is null
      and i.kind <> 'settlement' and i.period between p_from and p_to;
+
+  -- What the till sold in the same months, net, by the day of the receipt on the clock of the business. A receipt that cannot be
+  -- counted leaves the sales unknown, and with them what is worked out from them; the costs stay as they are.
+  v_till_on := exists (select 1 from public.counter_receipts r
+                        where r.workspace_id = p_workspace_id and r.state = 'finalized' and r.kind = 'sale');
+  if v_till_on then
+    select coalesce(sum(t.net), 0), coalesce(bool_or(t.currency <> upper(v_currency)), false), coalesce(bool_or(not t.readable), false)
+      into v_till, v_till_foreign, v_till_unread
+      from public.till_sold(p_workspace_id, v_start::timestamp at time zone v_tz, (v_cut + 1)::timestamp at time zone v_tz) t;
+    if v_till_foreign or v_till_unread then
+      v_till := null;
+    end if;
+    v_sales := v_sales + v_till;
+  end if;
 
   -- #2576: the book depreciation is known only when confirmed, complete,
   -- period-movement book batches in the workspace currency tile the months
@@ -163,6 +178,12 @@ begin
     v_quality := v_quality || 'unavailable'::text;
     v_reasons := v_reasons || 'currency_mix'::text;
   end if;
+  if v_till_foreign then
+    v_reasons := v_reasons || 'till_currency_mix'::text;
+  end if;
+  if v_till_unread then
+    v_reasons := v_reasons || 'till_lines_missing'::text;
+  end if;
   if p_to >= v_now_month then
     v_quality := v_quality || 'partial'::text;
     v_reasons := v_reasons || 'period_not_over'::text;
@@ -200,6 +221,8 @@ begin
     'forecast_minor', case when v_contracts_on and v_ap is not null then (v_ap + v_unbilled)::text end,
     'quality', to_jsonb(v_quality),
     'reasons', to_jsonb(v_reasons),
-    'computed_at', public.business_now(p_workspace_id));
+    'computed_at', public.business_now(p_workspace_id))
+    -- a business that never sold at a till reads the answer it always had
+    || case when v_till_on then jsonb_build_object('till_net_sales_minor', v_till::text) else '{}'::jsonb end;
 end
 $function$

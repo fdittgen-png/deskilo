@@ -188,7 +188,7 @@ class _Profiles extends ConsumerWidget {
           label: l10n.accountingExportProfileIssuer,
           flex: 3,
           hideable: false,
-          sortKey: (p) => issuer(p).toLowerCase(),
+          sortKey: issuer,
           cell: (_, p) => Text(issuer(p), key: ValueKey('export-profile-open-${p.id}'), overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(
@@ -196,6 +196,7 @@ class _Profiles extends ConsumerWidget {
           label: l10n.datevConsultantNumber,
           flex: 2,
           sortKey: (p) => p.settings.consultantNumber,
+          sortsAsWritten: true,
           cell: (_, p) => Text(p.settings.consultantNumber),
         ),
         RecordColumn(
@@ -203,6 +204,7 @@ class _Profiles extends ConsumerWidget {
           label: l10n.datevClientNumber,
           flex: 2,
           sortKey: (p) => p.settings.clientNumber,
+          sortsAsWritten: true,
           cell: (_, p) => Text(p.settings.clientNumber),
         ),
         RecordColumn(

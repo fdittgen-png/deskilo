@@ -11,8 +11,9 @@
 //     dated by the document (the supplier's date, else the day it arrived);
 //   * acquisitions are the `asset` lines of an equipment register entry
 //     decided `capitalise`; unknown while the register is off;
-//   * the invoiced sales are the invoices of the months, net of their tax,
-//     settlements and voided ones left out;
+//   * the sales are the invoices of the months, net of their tax, settlements
+//     and voided ones left out, and what the till sold in them, net and less
+//     its corrections; an invoice paid at the till is no sale of the till;
 //   * the book depreciation is known only when confirmed, complete
 //     period-movement book batches in the space's currency tile the months
 //     exactly (#2576), never 0 otherwise;
@@ -42,12 +43,14 @@ import 'lease_commitment_repository.dart';
 import 'premises_lease_repository.dart';
 import 'purchase_repository.dart';
 import 'room_rental_repository.dart';
+import 'till/demo_till_figures.dart';
 import 'workspace_asset_repository.dart';
 
 /// What one Demo space's cost figures are computed from.
 typedef DemoCostSources = ({
   FakePurchaseRepository purchases,
   List<Invoice> Function() invoices,
+  DemoTillFigures? Function() till,
   FakeWorkspaceAssetRepository assets,
   FakeAssetValuationRepository valuations,
   FakeLeaseCommitmentRepository commitments,
@@ -81,7 +84,12 @@ class DemoCostKpiRepository implements CostKpiRepository {
     required this.features,
     required this.now,
     this.timezoneOf,
+    this.ready,
   });
+
+  /// What the space's stock still writes into its money and its till; the
+  /// figures wait for it.
+  final Future<void>? ready;
 
   final DemoCostSources sources;
 
@@ -119,6 +127,7 @@ class DemoCostKpiRepository implements CostKpiRepository {
     required String fromMonth,
     required String toMonth,
   }) async {
+    await ready;
     final currency = currencyOf(workspaceId).trim().toUpperCase();
     if (currency.isEmpty) {
       throw const KpiUnavailable('the workspace has no currency');
@@ -155,14 +164,19 @@ class DemoCostKpiRepository implements CostKpiRepository {
         : null;
     final mixed = lines.mixed || sales.mixed;
     final partial = toMonth.compareTo(_month(today)) >= 0;
-    final contribution = sales.net - lines.operating;
+    // null for a space that never sold at a till: its answer names none
+    final till = sources.till()?.netOf(fromMonth, toMonth);
+    final sold = sales.net + (till ?? 0);
+    final contribution = sold - lines.operating;
     return CostSummaryKpi(
       fromMonth: fromMonth,
       toMonth: toMonth,
       currency: currency,
       operatingCostsMinor: lines.operating,
       acquisitionsMinor: assetsOn ? lines.acquisitions : null,
-      netSalesMinor: sales.net,
+      netSalesMinor: sold,
+      tillCounted: till != null,
+      tillNetSalesMinor: till,
       contributionMinor: contribution,
       unresolvedLines: lines.unresolved,
       unqualifiedLines: lines.unqualified,

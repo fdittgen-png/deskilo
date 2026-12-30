@@ -35,6 +35,7 @@ Vuole sapere a che punto è il mese: che cosa ha utilizzato, quanto costa e che 
 **Da sapere**
 
 - Una mattina o un pomeriggio prenotati valgono mezza giornata: può quindi vedere valori come 0,5 giorni.
+- Quando una fattura copre il mese, il saldo è ciò che le Sue fatture chiedono ancora, più ciò che ha usato e che non è ancora in nessuna fattura. Se ci sono entrambe le cose, la pagina indica ciascuna con il suo importo.
 - Senza piano la pagina dice **Non ha alcun piano** e non mostra né costo mensile né mezze giornate, solo il saldo e ciò che ha usato.
 - La scheda indica anche la regola del suo piano. Con il pagamento a consumo mostra sempre la tariffa dei giorni extra; con le altre due regole la invita a chiedere a un amministratore o ad acquistare un pacchetto una volta utilizzati tutti i giorni.
 - Una riga contrassegnata come «in attesa di convalida» attende che qualcuno la confermi e non è ancora conteggiata.
@@ -684,7 +685,8 @@ Vuole vedere ciò che lo spazio deve ancora e registrare ciò che è stato pagat
 **Passaggi**
 
 1. In **Acquisti**, apra la scheda **Da pagare**, oppure apra [Cassa](app:/money/cash) e tocchi **Da pagare**.
-2. Legga **Dovuto ai fornitori** per le fatture approvate e **Dovuto ai soci** per i rimborsi delle ricevute approvate.
+2. Legga **Dovuto ai fornitori** per le fatture approvate e **Dovuto ai soci** per i rimborsi delle ricevute approvate. La scadenza più vecchia viene per prima, e il totale conta tutto ciò che è aperto. Un acquisto pagato in parte mostra quanto resta accanto all'importo intero.
+   - **Pagato**, più sotto, apre gli acquisti già pagati, l'ultimo per primo, ognuno con il suo giorno di pagamento.
 3. Tocchi **Registra pagamento** su una riga. Inserisca l'**Importo pagato**, la data (**Pagato il**), il **Metodo** e, se vuole, un **Riferimento (facoltativo)**.
 4. Per un socio che deve anche denaro allo spazio, tocchi invece **Compensa con una fattura**. Scelga la **Fattura**: il credito salda quella fattura aperta invece di essere pagato.
 5. Per applicare una nota di credito del fornitore, tocchi **Applica alla sua fattura** sulla nota di credito. Per inserirne una, veda [Registrare la nota di credito di un fornitore](help:user.money.purchases.credit-note).
@@ -692,7 +694,7 @@ Vuole vedere ciò che lo spazio deve ancora e registrare ciò che è stato pagat
 **Da sapere**
 
 - Registri solo il denaro effettivamente pagato. Il pagamento è dichiarato da Lei; la banca non lo conferma.
-- Un pagamento errato non viene mai cancellato. Tocchi **Storna** e indichi il motivo. Un pagamento già applicato a una fattura non può essere stornato.
+- Un pagamento errato non viene mai cancellato. Apra **Pagato** e tocchi l'acquisto. Tocchi **Storna** e indichi il motivo. Un pagamento già applicato a una fattura non può essere stornato. L'acquisto torna allora tra quelli aperti.
 - Una compensazione mantiene le vendite e l'IVA della fattura; ne spiega solo il pagamento.
 - Una nota di credito si applica a una fattura approvata dello stesso fornitore, anche in sospeso o pagata, e non storna mai più di quanto la fattura ha addebitato. Ciò che supera l'importo aperto glielo deve il fornitore: veda [A che punto è una fattura fornitore](help:user.money.purchases.bill-state). La applica una persona diversa da chi l'ha registrata, e una persona diversa dal membro a cui è dovuto paga, compensa o storna un rimborso, salvo che nessun altro possa o che l'importo sia sotto quello dell'impostazione **Una sola persona può approvare una fattura sotto**. Questo importo è nella valuta dello spazio; un rimborso o una nota di credito in un'altra valuta conta al cambio che un'altra persona ha registrato per esso.
 - Nelle impostazioni dello spazio, **Una seconda persona registra i pagamenti a partire da** significa che un pagamento di almeno quell'importo non può essere registrato dalla persona che ha approvato la fattura che paga. Un importo in un'altra valuta conta al cambio che un'altra persona ha registrato per esso; altrimenti un'altra persona registra il pagamento. 0 disattiva la regola. Se chi ha approvato è l'unica persona che può registrare pagamenti, lo registra, e ciò resta negli eventi.
@@ -994,6 +996,7 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 18. Denaro in uscita per una fattura che non si può ancora pagare: tocchi il movimento. DesKilo indica la fattura di quel fornitore dello stesso importo e dice perché attende, per esempio *FN-9, 49,90 €, è bloccata: differisce dalla merce accettata*. Tocchi **Aprire la fattura** per leggerla. La sblocchi, la approvi o la completi in [Acquisti](app:/money/purchases), poi confermi qui il pagamento. **Registrare la fattura del fornitore** serve per una fattura che non ha ancora registrato.
 19. Denaro in uscita per una fattura corretta e pagata: la registri dal movimento con **Registrare la fattura del fornitore**, oppure apra il movimento da cui è stata registrata, poi tocchi **La fattura è corretta e pagata · 793,43 €**. La fattura è approvata e il movimento le è abbinato. Il pulsante c'è quando Lei può approvare quella fattura e la fattura ha la sua data, la valuta del movimento ed esattamente l'importo che ne resta. Altrimenti DesKilo dice perché, per esempio *La fattura è più alta di 10,00 €.* o *In attesa di: Marc, per approvare la fattura*. Se qualcuno modifica la fattura nel frattempo, nulla è approvato e Lei vede la fattura com'è ora.
 20. Contante di una cassa che qualcuno ha portato in banca: tocchi il movimento. **Contanti di una cassa?** elenca le chiusure delle casse il cui contante non è ancora arrivato, ognuna con la cassa, il giorno e l'importo. Quella che corrisponde riporta **Suggerimento: importo e giorno corrispondono**; la tocchi, oppure ne tocchi un'altra. Se nessuna spicca, tocchi **Non è una fattura** e **Sono arrivati contanti da una cassa** per vederle tutte. Un movimento può portare il contante di più chiusure, e una chiusura può arrivare in più movimenti. Ciò che resta del movimento si può registrare solo con **Registra il resto come ricavo**. Tocchi di nuovo il movimento e **Annulla l'abbinamento con la cassa** per tornare indietro.
+21. Ciò che la banca ha pagato per le vendite con carta della cassa: tocchi il movimento, scelga i giorni che paga e tocchi **Segna questi giorni come pagati**. Tutto il percorso, con la commissione della banca e un resto ancora in arrivo, è in [Vendite con carta della cassa](help:user.money.bank.cards).
 
 Una commissione bancaria, con la categoria già scelta:
 
@@ -1040,6 +1043,33 @@ Un accredito di carte con la commissione che la banca ha trattenuto:
 - Pagare una fattura o annullare quel pagamento richiede **Registrare i pagamenti ai soci**; abbinare denaro in entrata o registrare il pagamento di un cliente richiede **Emettere fatture e riconciliare pagamenti**. Anche registrare o annullare un costo richiede **Registrare i pagamenti ai soci**; un ricavo e la commissione trattenuta da un accredito richiedono **Emettere fatture e riconciliare pagamenti**. Solo un movimento nella valuta della Sua attività si può registrare come costo o ricavo.
 - Il rimborso di un fornitore prende il minore dei due importi: quanto resta del movimento o quanto resta della nota di credito. Un movimento più grande resta aperto con il resto, per un'altra nota di credito dello stesso fornitore. Non viene registrato alcun costo né IVA: lo ha già fatto la nota di credito. Per tornare indietro, tocchi il movimento, poi **Annulla il rimborso** se una parte è ancora aperta, e dica perché: il fornitore deve di nuovo l'importo. In un periodo contabile chiuso non è possibile né l'una né l'altra cosa. Entrambe richiedono **Registrare i pagamenti ai soci**.
 
+<!-- anchor: user.money.bank.cards -->
+### Vendite con carta della cassa
+
+**Destinatari:** Amministratore · Proprietario
+
+La banca del Suo terminale paga le vendite con carta qualche giorno dopo, spesso più giorni insieme e meno la sua commissione. Le vendite contano già come ricavo il giorno in cui sono state fatte. Qui indica solo quali giorni paga un accredito della banca, così nulla conta due volte.
+
+**Passaggi**
+
+1. Chiuda prima la cassa di ogni giorno: un giorno viene proposto solo quando è chiuso.
+2. Apra [Estratti conto](app:/money/bank) e tocchi il movimento della banca. Se il suo importo è esattamente quello di alcuni giorni, **Vendite con carta della cassa** si apre da sola con questi giorni scelti. Altrimenti tocchi **Non è una fattura** e poi **Vendite con carta della cassa**. In una finestra larga i giorni che corrispondono stanno accanto al movimento.
+3. Spunti i giorni che questo movimento paga. Sotto si legge che cosa ha scelto e che cosa ha pagato la banca.
+4. Se la banca ha pagato meno, indichi a cosa è dovuta la differenza. **La banca ha trattenuto 4,37 € di commissioni** la registra come **Spese bancarie**. **Il resto di 4,37 € deve ancora arrivare** la lascia aperta sull'ultimo giorno, per un movimento successivo.
+5. Tocchi **Segna questi giorni come pagati**.
+
+<p><img src="images/user-money-bank-cards--f.it.jpg" width="280"></p>
+
+**Da sapere**
+
+- Un esempio: sabato sono stati pagati con carta 420,00 € e domenica 310,00 €, e lunedì la banca paga 725,63 €. Scelga i due giorni e la commissione di 4,37 €. I due giorni sono a posto, la commissione è un costo e le Sue vendite restano com'erano.
+- Il denaro restituito su una carta viene tolto dal giorno in cui l'ha restituito. Un giorno in cui è stato restituito più di quanto venduto sta nell'elenco sotto zero: lo spunti insieme agli altri giorni dello stesso pagamento.
+- Se la banca ha pagato più dei giorni scelti, scelga un altro giorno. DesKilo non registra mai la differenza da solo.
+- **Per tornare indietro**, tocchi di nuovo il movimento, indichi un motivo e tocchi **Ritira**. Il movimento e i suoi giorni sono di nuovo aperti e la commissione viene tolta. Non è possibile in un periodo chiuso della contabilità.
+- **Ha registrato prima un pagamento simile come «Interessi o altro ricavo»?** Allora la vendita conta due volte. Annulli prima quella registrazione: tocchi il movimento, poi il simbolo di annullamento accanto alla registrazione. Poi scelga qui i giorni.
+- Quando la banca non ha pagato un giorno dopo dieci giorni, **Il periodo quadra?** lo segnala. Nelle impostazioni dello spazio si possono cambiare questo numero di giorni e fino a quando indietro vengono proposti.
+- Serve il permesso **Emettere fatture e riconciliare pagamenti**. Se due persone assegnano lo stesso movimento nello stesso momento, viene pagato una volta sola.
+
 <!-- anchor: user.money.use.catalogue -->
 ### Catalogo di abbonamenti e carnet
 
@@ -1053,7 +1083,7 @@ Tutto ciò che un cliente acquista per usare l'azienda è su una sola pagina: gl
 2. Apra **Impostazioni**, poi **Dati di base**, poi **Catalogo di abbonamenti e carnet**. **Abbonamenti**, **Carnet** e **Usi singoli** elencano ciò che è offerto; **Non più offerti** elenca il resto.
 3. Tocchi un carnet o un abbonamento dello studio per modificarlo qui; **Aggiungi un prodotto** ne crea uno, il pulsante di archivio smette di offrirlo e **Offrire di nuovo** lo rimette in vendita. Le quote e le fasce tariffarie, i carnet, i pacchetti di giorni e i pass ospite aprono ancora la pagina in cui si modificano.
 4. Nella scheda di un membro, **Ciò che possiede** mostra l'abbonamento in corso e gli usi che gli restano in ogni unità.
-5. Con la cassa attiva, il pulsante di cassa di un carnet o di un pacchetto di giorni indica l'articolo di cassa che lo vende. Vendere quell'articolo alla cassa dà al cliente il carnet o le mezze giornate in più del mese; uno scontrino corretto le riprende.
+5. Con la cassa attiva, il pulsante di cassa di un carnet o di un pacchetto di giorni indica l'articolo di cassa che lo vende. Vendere quell'articolo alla cassa dà al cliente il carnet o le mezze giornate in più del mese; uno scontrino corretto le riprende. Il tasto c'è, che l'articolo sia gestito a magazzino o no. Non si fa uno scontrino da 0,00, quindi la cassa non vende carnet né pass per le lezioni a 0,00: chi emette le fatture li consegna dalla pagina della persona, senza addebito. Un membro non può acquistare un pacchetto di giorni senza prezzo; può usare **Richiedi mezze giornate extra** in **Le mie finanze**, e la Sua attività decide.
 
 **Da sapere**
 
@@ -2912,6 +2942,15 @@ Incassa con carta al banco, oppure una vendita va rettificata dopo, e vuole vede
 
 **Incassare con carta** chiede il totale al terminale; la risposta del terminale decide la vendita: **Accettata** la conclude, **Rifiutata** lascia il carrello da pagare in altro modo e **Nessuna risposta** lascia la vendita sotto **In attesa della risposta della carta** negli **Scontrini di cassa** (si aprono con **Scontrini** dalla cassa), dove la carta non viene mai richiesta di nuovo. Chi può vedere le finanze registra ciò che il terminale ha mostrato e la vendita viene conclusa una sola volta.
 
+**La vendita è controllata prima della carta.** La cassa guarda le giacenze, i prezzi e se la cassa è aperta prima di interrogare il terminale. Se qualcosa lo impedisce, il carrello resta com'è, la cassa dice perché e nessuno avvicina una carta al terminale.
+
+**La carta ha pagato e non c'è ancora uno scontrino.** La cassa mostra allora **La carta ha pagato** con l'importo e conserva la vendita: non addebiti di nuovo la carta. **Concludere la vendita** fa lo scontrino, e **Cliente successivo** lascia avanzare la fila. Negli **Scontrini di cassa** una vendita così sta in cima sotto **Pagato con carta, ancora senza scontrino**:
+
+- **Concludere la vendita** fa lo scontrino per l'importo pagato dalla carta, anche se la merce nel frattempo è stata venduta altrove. Se la carta ha pagato solo una parte, prima si incassa il resto.
+- **Restituire il pagamento con carta** chiude la vendita senza scontrino. DesKilo non muove denaro: restituisca prima l'importo al terminale, poi inserisca il **Riferimento sulla ricevuta del terminale**. Una seconda persona approva dove la Sua attività lo chiede.
+
+Se una delle due vie ora non è possibile, al suo posto c'è il motivo, con cosa fare.
+
 Gli **Scontrini di cassa** elencano ciò che la cassa ha fatto. **Rettificare questa vendita** emette una rettifica come nuovo scontrino che cita l'originale, per la quantità di ogni riga indicata (al massimo quanto resta alla riga) con un **Motivo**. **Restituire denaro** restituisce l'importo di una rettifica (al massimo quanto accredita) e la merce ripresa viene registrata su di essa; nulla viene mai restituito due volte.
 
 **Una seconda persona per un rimborso.** La Sua attività può chiedere che un'altra persona approvi il denaro restituito: in **Seconda persona per un rimborso**, nelle impostazioni, c'è **Mai** (finché nessuno sceglie altro), **Sempre** oppure **Oltre il limite**, con l'importo in **Limite di rimborso senza seconda persona**. Conta tutto ciò che è stato restituito per la stessa vendita, con tutte le correzioni, e per il pagamento di una fattura restituito, tutto ciò che è stato restituito alla cassa per quella fattura. La cassa apre allora l'approvazione: scelga chi approva, e quella persona inserisce il proprio PIN su questo dispositivo. Il rimborso prosegue subito. **Annulla** lascia il rimborso aperto con tutto ciò che ha inserito. Sono proposte solo le persone che possono registrare pagamenti in uscita, e mai Lei; dopo più PIN errati le loro approvazioni restano bloccate per un po'. Se nessun altro può approvare, Lei prosegue da solo, e il registro delle attività e la traccia di controllo lo indicano. Una cassa senza connessione non restituisce denaro: il rimborso attende che torni in linea.
@@ -3035,6 +3074,8 @@ Se la merce è uscita con una consegna di un ordine che accetta ancora consegne,
 - Un reso o una correzione non supera mai ciò che consente il movimento che annulla, quante volte sia inviato.
 - Non fa alcun pagamento, rimborso o nota di credito: se c’è di mezzo del denaro, lo corregga nella fattura o nel pagamento al fornitore.
 - Inviare di nuovo lo stesso modulo dopo una risposta persa lo registra una sola volta.
+
+**Merci da contare.** Quando una vendita già pagata con carta ha preso merce che non risultava in magazzino, l'articolo compare sopra i conteggi sotto **Merci da contare**: quanto, in quale posto, su quale scontrino e perché. **Conta** apre il conteggio di quell'articolo in quel posto. Dopo il conteggio la riga scompare; senza merce simile la sezione non è mostrata.
 
 <!-- anchor: user.money.stock.cycle -->
 ### Conteggi ciclici

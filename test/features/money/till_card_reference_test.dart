@@ -25,6 +25,7 @@ Future<void> _panel(WidgetTester tester, {required bool unknown}) => pumpApp(
       money: moneyFormat('EUR', locale: 'en'),
       onAnswer: (_) {},
       onNext: () {},
+      onFinish: () {},
     ),
   ),
 );

@@ -38,6 +38,8 @@
   "exportSheetNamePurchaseDocuments": "Pièces d'achat",
   "exportSheetNamePurchaseLines": "Lignes d'achat",
   "exportSheetNamePurchaseSupplierCredits": "Dû par les fournisseurs",
+  "exportSheetNameCounterGoodsShort": "Marchandises à compter",
+  "exportSheetNameTillCardMatches": "Cartes de la caisse en banque",
   "exportSheetNameTillDepositMatches": "Argent de la caisse en banque",
   "exportSheetNameSmallBusinessTillTold": "Seuils dépassés par la caisse",
   "exportSheetNameTillBillPayments": "Factures payées par la caisse",

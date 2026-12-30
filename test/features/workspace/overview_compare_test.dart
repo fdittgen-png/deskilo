@@ -165,7 +165,7 @@ String? _change(WidgetTester tester, String id) {
   final words = _in(
     id,
     find.byWidgetPredicate(
-      (w) => w is Text && (w.data?.endsWith(suffix) ?? false),
+      (w) => w is Text && (w.data?.contains(suffix) ?? false),
     ),
   );
   if (words.evaluate().isEmpty) return null;
@@ -220,6 +220,8 @@ void main() {
   ) async {
     await _pump(tester, _swiss());
     expect(_change(tester, _invoiced), startsWith('At this pace '));
+    expect(_change(tester, _invoiced), endsWith('(invoices only)'), reason: 'the till is not in what is drawn on');
+    expect(_change(tester, _payables), isNot(contains('invoices only')));
     expect(find.textContaining('≈'), findsNothing);
   });
 

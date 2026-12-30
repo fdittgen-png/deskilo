@@ -321,7 +321,7 @@ class _TillCounterState extends ConsumerState<TillCounter> {
     return ValueListenableBuilder<TillState>(
       valueListenable: _session.state,
       builder: (context, state, child) => PopScope(
-        canPop: !state.unconfirmed,
+        canPop: !state.unconfirmed || state.cardPaid,
         onPopInvokedWithResult: (didPop, _) {
           if (!didPop) unawaited(_asked(context));
         },

@@ -5,6 +5,7 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/time/work_hours.dart';
 import 'package:deskilo/core/ui/kit/radio_row.dart';
 import 'package:deskilo/features/workspace/domain/booking_granularity.dart';
@@ -24,6 +25,7 @@ import '../../helpers/mock_providers.dart';
 Future<FakeWorkspaceRepository> pumpAvailability(
   WidgetTester tester, {
   FakeWorkspaceRepository? workspace,
+  Clock? clock,
 }) async {
   workspace ??= FakeWorkspaceRepository.withWorkspace();
   // The 0032 granularity radios outgrew the 800×600 default surface;
@@ -33,7 +35,7 @@ Future<FakeWorkspaceRepository> pumpAvailability(
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(workspace: workspace),
+      overrides: standardTestOverrides(workspace: workspace, clock: clock),
       child: const DeskiloApp(),
     ),
   );
@@ -84,6 +86,29 @@ void main() {
     expect(selectedOf('Fri'), isFalse);
     expect(selectedOf('Sat'), isFalse);
     expect(selectedOf('Sun'), isFalse);
+  });
+
+  testWidgets('the working hours name the day from which a whole day uses two half-days', (tester) async {
+    final row = find.byKey(const ValueKey('availability-whole-day-rule'));
+    final workspace = FakeWorkspaceRepository.withWorkspace();
+    workspace.workspaces[0] = workspace.workspaces[0].copyWith(wholeDayCountsTwoFrom: DateTime(2027, 2));
+    await pumpAvailability(tester, workspace: workspace);
+    expect(tester.widget<Text>(row).data, contains('Feb 1, 2027'));
+  });
+
+  testWidgets('a business that has the rule from its beginning, or books by the hour, reads no day', (tester) async {
+    final row = find.byKey(const ValueKey('availability-whole-day-rule'));
+    final since = FakeWorkspaceRepository.withWorkspace();
+    since.workspaces[0] = since.workspaces[0].copyWith(wholeDayCountsTwoFrom: DateTime(2000));
+    await pumpAvailability(tester, workspace: since);
+    expect(row, findsNothing);
+    await tester.pumpWidget(const SizedBox());
+
+    final hourly = FakeWorkspaceRepository.withWorkspace();
+    hourly.workspaces[0] = hourly.workspaces[0].copyWith(wholeDayCountsTwoFrom: DateTime(2027, 2));
+    hourly.bookingGranularities['ws-1'] = BookingGranularity.hours;
+    await pumpAvailability(tester, workspace: hourly);
+    expect(row, findsNothing);
   });
 
   testWidgets('toggling a chip persists the new open-weekday set',
@@ -277,9 +302,10 @@ void main() {
     expect(find.text('No closure days.'), findsOneWidget);
   });
 
-  testWidgets('adding a closure day via picker and reason dialog persists it',
+  testWidgets('adding a closure day via picker and reason dialog persists it, just after midnight on the new day',
       (tester) async {
-    final workspace = await pumpAvailability(tester);
+    // ten past midnight in Paris; as a moment in UTC it is still the day before
+    final workspace = await pumpAvailability(tester, clock: FixedClock(DateTime.utc(2026, 12, 31, 23, 10)));
 
     await tester.ensureVisible(find.byKey(const ValueKey('availability-add-closure')));
     await tester.tap(find.byKey(const ValueKey('availability-add-closure')));
@@ -290,10 +316,9 @@ void main() {
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
 
-    final today = kTestNow;
     final created = workspace.closureDays.single;
     expect(created.workspaceId, 'ws-1');
-    expect(created.day, DateTime(today.year, today.month, today.day));
+    expect(created.day, DateTime(2027));
     expect(created.reason, 'Deep clean');
     expect(find.text('Deep clean'), findsOneWidget);
   });

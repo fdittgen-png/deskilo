@@ -36,6 +36,7 @@ import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/rental_charge_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_billed_provider.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
+import 'package:deskilo/features/money/providers/till_sales_left_out_providers.dart';
 import 'package:deskilo/features/money/providers/vat_declaration_providers.dart';
 import 'package:deskilo/features/profile/domain/profile.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -48,6 +49,7 @@ import '../../helpers/business_letters.dart' show letterBusiness;
 import '../../helpers/left_early.dart';
 import '../../helpers/screens/events.dart' show adminMember;
 import '../../helpers/test_workspace_context.dart';
+import 'till_in_returns_fake.dart';
 
 const _ws = 'ws-1';
 
@@ -219,7 +221,12 @@ void main() {
   ]);
 
   final year = bookYearCheckProvider(_ws);
-  leftEarly('the check of the latest year', year, year.future, (answer) => [..._noInvoices(answer), ..._books]);
+  leftEarly('the check of the latest year', year, year.future, (answer) => [
+    ..._noInvoices(answer),
+    ..._books,
+    // the year is also that of the last sale at the till
+    tillSalesLeftOutReaderProvider.overrideWithValue(FakeTill()),
+  ]);
 
   List<Override> businesses(Future<void> answer) => [
     businessReceivablesRepositoryProvider.overrideWithValue(_NoBusinesses()),
