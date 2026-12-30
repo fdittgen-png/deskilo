@@ -73,3 +73,9 @@ test('the wizard is walked to its last step, and one without an end is given up'
   assert.deepEqual([kept.steps, kept.last], [8, ['wizardTallyNothing']]);
   await assert.rejects(onPage('Close', steps(99)), /does not come to its end/);
 });
+
+test('a check-in builds on the desk that was booked for its day on a day before', () => {
+  const rows = [['E1', 'BA', '2031-02-01', 'Reservation', 'Ada', 'Prepaid desk · 2031-02-28', 'L1'], ['E2', 'BA', '2031-02-01', 'Reservation', 'Ada', 'Prepaid desk · 2031-02-27', 'L1'], ['E3', 'BA', '2031-02-01', 'Reservation', 'Ben', 'Prepaid desk · 2031-02-28', 'L1']];
+  const come = line('E4', 'Check-in', { detail: 'Floor 2 · desk 8', link: 'L1' });
+  assert.deepEqual(needsOf({ file: { Calendar: [['ID', 'Space', 'Date', 'Action', 'Party', 'Detail', 'Link'], rows] }, book: { of: () => undefined } }, { line: come, plan: { id: 'BA' }, all: [come] }), ['E1']);
+});

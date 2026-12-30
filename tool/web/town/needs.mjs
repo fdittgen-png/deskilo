@@ -23,7 +23,11 @@ const numberIn = (detail) => /^F\d+/.exec(detail ?? '')?.[0];
 const NEEDS = {
   Close: (_, { all }) => closingNeeds.Close(all),
   Lock: (_, { all }) => closingNeeds.Lock(all),
-  'Check-in': (_, { line, all }) => all.filter((l) => l.kind === 'Reservation' && l.link === line.link && deskIn(l.detail)?.desk === deskIn(line.detail)?.desk).map((l) => l.id),
+  'Check-in': (_, { line, all }, rows) => [
+    ...all.filter((l) => l.kind === 'Reservation' && l.link === line.link && deskIn(l.detail)?.desk === deskIn(line.detail)?.desk).map((l) => l.id),
+    // a desk that was paid and booked on a day before names the day, and no desk
+    ...rows.filter((row) => row.Action === 'Reservation' && row.Party === line.party && row.Link === line.link && row.Date < line.date && row.Detail.endsWith(' · ' + line.date)).map((row) => row.ID),
+  ],
   Attendance: (_, { line, plan }, rows) => {
     const one = classIn(plan, line);
     return one ? rows.filter((row) => row.Action === 'Reservation' && row.Party === line.party && row.Detail === one.name + ' · ' + one.date).map((row) => row.ID) : [];
