@@ -72,6 +72,7 @@ scripts/business_move_check.sh
 scripts/business_move_in_check.sh
 scripts/business_move_switch_check.sh
 scripts/business_rest_race.sh
+scripts/workspace_clock_race.sh
 scripts/purchase_decision_race.sh
 scripts/credit_move_match_race.sh
 scripts/order_deposit_race.sh
