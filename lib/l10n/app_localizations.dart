@@ -25559,6 +25559,12 @@ abstract class AppLocalizations {
   /// **'Saved. The other version is on the page now; Undo brings yours back.'**
   String get designMovedTaken;
 
+  /// Like designMovedTaken, when a text was taken, which Undo does not bring back.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. The other version is on the page now.'**
+  String get designMovedTakenText;
+
   /// Heading of one of the owner's own texts for documents; key is the name the owner gave it.
   ///
   /// In en, this message translates to:

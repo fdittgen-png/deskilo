@@ -17124,6 +17124,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Salvato. Ora sulla pagina c’è l’altra versione; «Annulla» riporta la Sua.';
 
   @override
+  String get designMovedTakenText =>
+      'Salvato. Ora sulla pagina c’è l’altra versione.';
+
+  @override
   String designMovedText(String key) {
     return 'Testo «$key»';
   }

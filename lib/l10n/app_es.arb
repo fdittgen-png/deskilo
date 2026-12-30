@@ -8606,6 +8606,7 @@
   "designMovedOther": "La otra versión: {value}",
   "designMovedSubmit": "Guardar así",
   "designMovedTaken": "Guardado. Ahora la otra versión está en la página; «Deshacer» recupera la suya.",
+  "designMovedTakenText": "Guardado. Ahora la otra versión está en la página.",
   "designMovedText": "Texto «{key}»",
   "designMovedTheirs": "Tomar la otra",
   "designMovedUnknown": "Ha cambiado desde que usted abrió esta página.",

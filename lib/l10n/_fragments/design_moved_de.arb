@@ -11,6 +11,7 @@
   "designMovedSubmit": "So speichern",
   "designMovedChoose": "Wählen Sie zuerst für jeden Eintrag eine der beiden Fassungen.",
   "designMovedTaken": "Gespeichert. Auf der Seite steht jetzt die andere Fassung; mit „Rückgängig“ holen Sie Ihre zurück.",
+  "designMovedTakenText": "Gespeichert. Auf der Seite steht jetzt die andere Fassung.",
   "setupGrowDocumentsReplacedBy": "Er ersetzt das Design, das {name} am {date} gespeichert hat.",
   "setupGrowDocumentsReplacedOther": "Er ersetzt ein Design, das gespeichert wurde, während diese Seite offen war."
 }

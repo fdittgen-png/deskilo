@@ -15692,6 +15692,7 @@ const Set<String> uiLabelKeys = {
   'designMovedMine',
   'designMovedSubmit',
   'designMovedTaken',
+  'designMovedTakenText',
   'designMovedTheirs',
   'designMovedUnknown',
   'deskCustomerBookingCancelled',

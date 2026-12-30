@@ -8606,6 +8606,7 @@
   "designMovedOther": "Die andere Fassung: {value}",
   "designMovedSubmit": "So speichern",
   "designMovedTaken": "Gespeichert. Auf der Seite steht jetzt die andere Fassung; mit „Rückgängig“ holen Sie Ihre zurück.",
+  "designMovedTakenText": "Gespeichert. Auf der Seite steht jetzt die andere Fassung.",
   "designMovedText": "Text „{key}“",
   "designMovedTheirs": "Die andere nehmen",
   "designMovedUnknown": "Seit Sie diese Seite geöffnet haben, wurde das geändert.",

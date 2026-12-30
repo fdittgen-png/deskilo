@@ -62,6 +62,10 @@
   "@designMovedTaken": {
     "description": "After saving in the designer when the reader took a version somebody else saved."
   },
+  "designMovedTakenText": "Saved. The other version is on the page now.",
+  "@designMovedTakenText": {
+    "description": "Like designMovedTaken, when a text was taken, which Undo does not bring back."
+  },
   "setupGrowDocumentsReplacedBy": "It replaced the design that {name} saved on {date}.",
   "@setupGrowDocumentsReplacedBy": {
     "description": "After setupGrowDocumentsSaved, when somebody else had saved the invoice design meanwhile.",

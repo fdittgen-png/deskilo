@@ -100,6 +100,12 @@ Future<void> _push(WidgetTester tester) async {
 String? _shown(WidgetTester tester) =>
     tester.widget<AppDropdownField<String>>(find.byKey(_choice)).value;
 
+/// Taps [target] and waits until the page has answered.
+Future<void> _press(WidgetTester tester, Finder target) async {
+  await tester.tap(target);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   // A press that lands beside its control would prove nothing here.
   setUp(() => WidgetController.hitTestWarningShouldBeFatal = true);
@@ -239,20 +245,15 @@ void main() {
       final money = _Money();
       final workspace = await _open(tester, money);
       await tester.enterText(find.byKey(const ValueKey('legal-identity-legal-id')), '812345678');
-      await tester.tap(find.byKey(_choice));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Left (DIN 5008)').last);
-      await tester.pumpAndSettle();
+      await _press(tester, find.byKey(_choice));
+      await _press(tester, find.text('Left (DIN 5008)').last);
       money.pdfTemplate = money.pdfTemplate.copyWith(addressWindow: () => AddressWindow.off);
-      await tester.tap(find.byKey(_save));
-      await tester.pumpAndSettle();
+      await _press(tester, find.byKey(_save));
       expect(money.layoutWrites, isEmpty);
       expect(workspace.workspaces.single.legalId, isNot('812345678'));
 
-      await tester.tap(find.byKey(ValueKey('design-moved-${mine ? 'mine' : 'theirs'}-address_window')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('design-moved-submit')));
-      await tester.pumpAndSettle();
+      await _press(tester, find.byKey(ValueKey('design-moved-${mine ? 'mine' : 'theirs'}-address_window')));
+      await _press(tester, find.byKey(const ValueKey('design-moved-submit')));
       expect(money.pdfTemplate.addressWindow, mine ? AddressWindow.left : AddressWindow.off);
       expect(money.pdfTemplate.header, 'Atelier du Marché');
       expect(workspace.workspaces.single.legalId, '812345678');

@@ -16998,6 +16998,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Saved. The other version is on the page now; Undo brings yours back.';
 
   @override
+  String get designMovedTakenText =>
+      'Saved. The other version is on the page now.';
+
+  @override
   String designMovedText(String key) {
     return 'Text “$key”';
   }

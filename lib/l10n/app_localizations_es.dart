@@ -17094,6 +17094,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Guardado. Ahora la otra versión está en la página; «Deshacer» recupera la suya.';
 
   @override
+  String get designMovedTakenText =>
+      'Guardado. Ahora la otra versión está en la página.';
+
+  @override
   String designMovedText(String key) {
     return 'Texto «$key»';
   }

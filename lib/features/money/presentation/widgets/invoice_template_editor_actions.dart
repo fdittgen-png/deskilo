@@ -52,18 +52,19 @@ mixin ReportTemplateEditorActions on ReportDraftActions, ReportDraftDocuments {
     final l10n = context.l10n;
     final workspace = ref.read(currentWorkspaceProvider).value;
     if (workspace == null) return;
-    var tookTheirs = false;
+    final theirs = <DesignPart>{};
     while (true) {
       final moved = await _saveOnce(workspace.id);
       if (moved == null || !mounted) return;
       if (moved.isEmpty) break;
       final answers = await askAboutMovedDesigns(context, moved, look: editorLookAt);
       if (answers == null || !mounted) return;
-      if (_decide(moved, answers)) tookTheirs = true;
+      theirs.addAll(_decide(moved, answers));
     }
-    if (tookTheirs) {
+    if (theirs.isNotEmpty) {
       editorUpdate(editorKeptOpen);
-      AppSnack.info(context, l10n.designMovedTaken);
+      final undone = theirs.every((part) => part.sort == DesignPartSort.document);
+      AppSnack.info(context, undone ? l10n.designMovedTaken : l10n.designMovedTakenText);
       return;
     }
     editorDirty = false;
@@ -107,8 +108,8 @@ mixin ReportTemplateEditorActions on ReportDraftActions, ReportDraftDocuments {
   }
 
   /// Carries out the [answers] about what [moved]: each part counts as seen as it is stored now, so that the draft goes
-  /// over that version, and where the other version was taken it becomes the draft. True when one was.
-  bool _decide(List<MovedDesign> moved, Map<DesignPart, DesignAnswer> answers) {
+  /// over that version, and where the other version was taken it becomes the draft. Answers the parts it was taken of.
+  List<DesignPart> _decide(List<MovedDesign> moved, Map<DesignPart, DesignAnswer> answers) {
     for (final (:part, :value) in moved) {
       editorSaw(part, value.now);
     }
@@ -117,7 +118,7 @@ mixin ReportTemplateEditorActions on ReportDraftActions, ReportDraftDocuments {
       editorTakeSeen(part);
     }
     editorRedraw();
-    return theirs.isNotEmpty;
+    return theirs;
   }
 
   /// Presets and the reset replace the bands of a document: asks first when it has some of its own.

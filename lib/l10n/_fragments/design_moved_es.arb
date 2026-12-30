@@ -11,6 +11,7 @@
   "designMovedSubmit": "Guardar así",
   "designMovedChoose": "Elija primero una de las dos versiones para cada elemento.",
   "designMovedTaken": "Guardado. Ahora la otra versión está en la página; «Deshacer» recupera la suya.",
+  "designMovedTakenText": "Guardado. Ahora la otra versión está en la página.",
   "setupGrowDocumentsReplacedBy": "Ha sustituido el diseño que {name} guardó el {date}.",
   "setupGrowDocumentsReplacedOther": "Ha sustituido un diseño que se guardó mientras esta página estaba abierta."
 }

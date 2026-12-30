@@ -8606,6 +8606,7 @@
   "designMovedOther": "L’altra versione: {value}",
   "designMovedSubmit": "Salvare così",
   "designMovedTaken": "Salvato. Ora sulla pagina c’è l’altra versione; «Annulla» riporta la Sua.",
+  "designMovedTakenText": "Salvato. Ora sulla pagina c’è l’altra versione.",
   "designMovedText": "Testo «{key}»",
   "designMovedTheirs": "Prendere l’altra",
   "designMovedUnknown": "È cambiato da quando Lei ha aperto questa pagina.",

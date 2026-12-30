@@ -11,6 +11,7 @@
   "designMovedSubmit": "Enregistrer ainsi",
   "designMovedChoose": "Choisissez d’abord l’une des deux versions pour chaque élément.",
   "designMovedTaken": "Enregistré. L’autre version est maintenant sur la page ; « Annuler » rétablit la vôtre.",
+  "designMovedTakenText": "Enregistré. L’autre version est maintenant sur la page.",
   "setupGrowDocumentsReplacedBy": "Il a remplacé la mise en page que {name} a enregistrée le {date}.",
   "setupGrowDocumentsReplacedOther": "Il a remplacé une mise en page enregistrée pendant que cette page était ouverte."
 }

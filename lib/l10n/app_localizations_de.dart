@@ -17153,6 +17153,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Gespeichert. Auf der Seite steht jetzt die andere Fassung; mit „Rückgängig“ holen Sie Ihre zurück.';
 
   @override
+  String get designMovedTakenText =>
+      'Gespeichert. Auf der Seite steht jetzt die andere Fassung.';
+
+  @override
   String designMovedText(String key) {
     return 'Text „$key“';
   }

@@ -22990,6 +22990,10 @@
   "@designMovedTaken": {
     "description": "After saving in the designer when the reader took a version somebody else saved."
   },
+  "designMovedTakenText": "Saved. The other version is on the page now.",
+  "@designMovedTakenText": {
+    "description": "Like designMovedTaken, when a text was taken, which Undo does not bring back."
+  },
   "designMovedText": "Text “{key}”",
   "@designMovedText": {
     "description": "Heading of one of the owner's own texts for documents; key is the name the owner gave it.",

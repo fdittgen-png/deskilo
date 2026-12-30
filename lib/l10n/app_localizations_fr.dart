@@ -17167,6 +17167,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Enregistré. L’autre version est maintenant sur la page ; « Annuler » rétablit la vôtre.';
 
   @override
+  String get designMovedTakenText =>
+      'Enregistré. L’autre version est maintenant sur la page.';
+
+  @override
   String designMovedText(String key) {
     return 'Texte « $key »';
   }

@@ -8606,6 +8606,7 @@
   "designMovedOther": "L’autre version : {value}",
   "designMovedSubmit": "Enregistrer ainsi",
   "designMovedTaken": "Enregistré. L’autre version est maintenant sur la page ; « Annuler » rétablit la vôtre.",
+  "designMovedTakenText": "Enregistré. L’autre version est maintenant sur la page.",
   "designMovedText": "Texte « {key} »",
   "designMovedTheirs": "Prendre l’autre",
   "designMovedUnknown": "Ceci a changé depuis que vous avez ouvert cette page.",

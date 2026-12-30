@@ -57,7 +57,8 @@ void main() {
     await expectLater(
         save(designs),
         throwsA(isA<ValuesChangedMeanwhile>()
-            .having((e) => (e.values.single.column, e.values.single.now), 'value', (invoice.id, {'header': 'Theirs'}))));
+            .having((e) => e.values.single.column, 'the document', invoice.id)
+            .having((e) => e.values.single.now, 'what is stored', {'header': 'Theirs'})));
   });
 
   test('a server of the last release gets the whole designs with the change', () async {

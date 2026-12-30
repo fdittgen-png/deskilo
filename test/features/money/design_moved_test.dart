@@ -181,6 +181,27 @@ void main() {
     expect(designPartName(englishL10n, greeting), contains('greeting'));
   });
 
+  testWidgets('theirs for a text: it stands on the page, and the text only this page changed is saved', (tester) async {
+    const texts = InvoicePdfTemplate(texts: {'greeting': 'Hello', 'bye': 'Bye'});
+    await open(tester, texts);
+    await tap(tester, 'report-texts-expand');
+    Finder text(String key) => find.descendant(of: find.byKey(ValueKey('report-text-$key')), matching: find.byType(EditableText));
+    for (final key in ['greeting', 'bye']) {
+      await tester.ensureVisible(text(key));
+      await tester.enterText(text(key), 'My $key');
+    }
+    const greeting = DesignPart.text('', 'greeting');
+    await secondClient(texts, greeting, (d) => greeting.put(d, 'Theirs'));
+    await tap(tester, 'invoice-template-save');
+    expect(find.textContaining('Theirs'), findsOneWidget, reason: 'the question says what the other wrote');
+    await tap(tester, 'design-moved-theirs-text::greeting');
+    await tap(tester, _question);
+    expect(money.pdfTemplate.texts, {'greeting': 'Theirs', 'bye': 'My bye'});
+    expect(find.text(englishL10n.designMovedTakenText), findsOneWidget, reason: 'a text has no undo');
+    await tap(tester, 'report-texts-expand');
+    expect(tester.widget<EditableText>(text('greeting')).controller.text, 'Theirs');
+  });
+
   for (final locale in ['en', 'de', 'fr', 'es', 'it']) {
     testWidgets('$locale: the question fits a phone of 360 with text of double size', (tester) async {
       await pumpApp(

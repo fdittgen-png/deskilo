@@ -7481,6 +7481,7 @@ Map<String, _Getter> _part10() => {
   'deploymentJournalEmpty': (l) => l.deploymentJournalEmpty,
   'deploymentToDev': (l) => l.deploymentToDev,
   'depositHoldCancel': (l) => l.depositHoldCancel,
+  'designMovedTakenText': (l) => l.designMovedTakenText,
   'deskCustomersEmpty': (l) => l.deskCustomersEmpty,
   'deskTaskDatesMissing': (l) => l.deskTaskDatesMissing,
   'developerColumnArea': (l) => l.developerColumnArea,
