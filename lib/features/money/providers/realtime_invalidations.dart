@@ -22,6 +22,7 @@ import 'money_providers.dart';
 import 'month_bills_provider.dart';
 import 'order_payments_left_out_providers.dart';
 import 'payment_reversals_provider.dart';
+import 'period_check_providers.dart' show periodCheckChangeProvider;
 import 'pickable_units_provider.dart';
 import 'premises_lease_providers.dart';
 import 'provider_fee_providers.dart';
@@ -165,6 +166,8 @@ final moneyInvalidations = [
     const ['purchase_supplier_refunds'],
     [bankWorkListProvider, purchasesProvider, purchaseDetailProvider, supplierBalancesProvider, supplierCreditsProvider],
   ),
+  // An open answer of the month's check names takings the bank has not paid: it is asked for again.
+  InvalidationContribution(const ['bank_statement_lines', 'till_card_matches'], [periodCheckChangeProvider]),
   // Cash of a till that arrived at the bank is offered to no other movement.
   InvalidationContribution(const ['till_deposit_matches'], [bankWorkListProvider]),
   InvalidationContribution(const ['till_card_matches'], [bankWorkListProvider]),
