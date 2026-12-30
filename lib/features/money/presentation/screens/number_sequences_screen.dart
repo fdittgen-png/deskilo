@@ -27,6 +27,7 @@ import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/unsaved_changes_guard.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../workspace/providers/business_date_provider.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../providers/money_providers.dart';
 import 'money_view_data.dart';
@@ -151,7 +152,7 @@ class _SequenceCardState extends ConsumerState<NumberSequenceCard> {
     final theme = Theme.of(context);
     final preview = _draft
         .copyWith(prefix: _prefix.text, suffix: _suffix.text)
-        .format(widget.sequence.nextValue, ref.watch(clockProvider).now());
+        .format(widget.sequence.nextValue, ref.watch(businessDateOfProvider)(ref.watch(clockProvider).now()));
     // #1320 — the two refusals of set_number_sequence, shown before Save.
     final removalBlocked = _draft
         .copyWith(prefix: _prefix.text.trim(), suffix: _suffix.text.trim())

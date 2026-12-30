@@ -27873,6 +27873,15 @@
       }
     }
   },
+  "eventMemberJoinOf": "New member: {name}",
+  "@eventMemberJoinOf": {
+    "description": "Shown as a line in event lines (events): the person who asks to join or was brought in. Placeholders: {name} (String).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "eventMemberRolesLeft": "{actor} left: {roles}. These stay without them.",
   "@eventMemberRolesLeft": {
     "description": "#3855/#4690 the events feed",

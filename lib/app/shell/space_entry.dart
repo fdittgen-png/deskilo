@@ -63,17 +63,19 @@ Future<void> enterSpace(
   ref
       .read(personalReturnProvider)
       .leave(ref.read(authStateProvider).value, router.state.uri);
+  // The widget that was tapped may be gone once the other business is chosen; the way there goes on without it.
+  final read = ProviderScope.containerOf(context, listen: false).read;
   if (!connected) {
-    await ref.read(activeWorkspaceIdProvider.notifier).select(space.id);
+    await read(activeWorkspaceIdProvider.notifier).select(space.id);
   }
-  final host = ref.read(selectedWorkspaceHostProvider);
+  final host = read(selectedWorkspaceHostProvider);
   // Read the selected business before it opens, so no page of the one before
   // shows. A later selection supersedes this entry, including one on another
   // installation with this id.
-  await ref.read(enabledFeaturesProvider.future);
-  if (!context.mounted) return;
-  if (ref.read(activeWorkspaceIdProvider).value != space.id ||
-      ref.read(selectedWorkspaceHostProvider) != host) {
+  await read(enabledFeaturesProvider.future);
+  if (!overlay.mounted) return;
+  if (read(activeWorkspaceIdProvider).value != space.id ||
+      read(selectedWorkspaceHostProvider) != host) {
     return;
   }
   final destination = recordLocation ?? kHomeAddress;

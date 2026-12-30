@@ -31441,6 +31441,12 @@ abstract class AppLocalizations {
   /// **'{person} will be away'**
   String eventMemberAbsenceLine(String person);
 
+  /// Shown as a line in event lines (events): the person who asks to join or was brought in. Placeholders: {name} (String).
+  ///
+  /// In en, this message translates to:
+  /// **'New member: {name}'**
+  String eventMemberJoinOf(String name);
+
   /// #3855/#4690 the events feed
   ///
   /// In en, this message translates to:
