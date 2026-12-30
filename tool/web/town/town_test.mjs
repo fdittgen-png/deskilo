@@ -14,13 +14,14 @@ import { giveWay, overdue } from './others.mjs';
 import { fileOf, outfitOf } from './outfit.mjs';
 import { assertTestBusiness, assertTestName } from './guard.mjs';
 import { hoursOf, projectOf, typedLength } from './hours.mjs';
-import { personCalled, personIn } from './people.mjs';
+import { gather, personCalled, personIn } from './people.mjs';
 import { count, countTable, readScenario } from './reader.mjs';
 import { plannedBusinesses, setUp } from './setup.mjs';
 import { receiptIn } from './till.mjs';
 import { billsPass } from './passes.mjs';
 import { heldAfter, takenBySales } from './stock.mjs';
 import { goodsOf, invoice, priceOf } from './trade.mjs';
+import { MOST, Windows } from './windows.mjs';
 
 const CALENDAR = ['ID', 'Date', 'Start', 'End', 'Space', 'Action', 'Party', 'Detail', 'Link', 'Qty', 'Unit', 'Resources', 'People and contacts'];
 
@@ -160,10 +161,10 @@ test('a file for the app has a number for each record and quotes a name that hol
     'takeOnColumnKey,exportColumnNameCompany\nC001,Ada\nC002,"Bo, ""the"" baker"\n');
 });
 
-test('the town makes room for a job that has waited too long, sooner for one that a person waits for', () => {
+test('the town makes room for every job that has waited longer than five minutes', () => {
   const status = [
     'free 4071 MB, level 77 %, booked 6800 of 7000 MB', '  runs  analyze 3600 MB (now 555), 717 s, pid 1, w1.noindex',
-    '  waits tests-long 4500 MB (now 16), 301 s, pid 2, w2.noindex', '  waits rules 1200 MB (now 16), 301 s, pid 3, w3.noindex',
+    '  waits tests-long 4500 MB (now 16), 301 s, pid 2, w2.noindex', '  waits rules 1200 MB (now 16), 300 s, pid 3, w3.noindex',
     '  waits pgtap 1500 MB (now 16), 601 s, pid 4, w4.noindex',
   ].join('\n');
   assert.deepEqual(overdue(status), [{ name: 'tests-long', seconds: 301 }, { name: 'pgtap', seconds: 601 }]);
@@ -247,9 +248,9 @@ test('a big job that waits too long gets the browser and the booking of the town
   const answers = [[{ name: 'tests-long', seconds: 301 }], [{ name: 'tests-long', seconds: 311 }], []];
   const tools = { windows, log: () => {}, who: () => answers.shift(), call: (c) => seen.push(c), sleep: async () => seen.push('waits') };
   assert.equal(await giveWay(tools), true);
-  assert.deepEqual(seen, ['closed', 'pause', 'waits', 'waits', 'settle', 'open']);
+  assert.deepEqual(seen, ['closed', 'pause', 'waits', 'waits', 'resume', 'open', 'settle']);
   assert.equal(await giveWay({ ...tools, who: () => [] }), false); // nobody waits: nothing is touched
-  assert.equal(seen.length, 6);
+  assert.equal(seen.length, 7);
 });
 
 test('the town asks who waits before each line', async () => {
@@ -259,7 +260,7 @@ test('the town asks who waits before each line', async () => {
   const context = {
     log: () => {}, t: () => 'mark', giveWay: async () => seen.push('asks'),
     book: { entries: new Map(), of: () => undefined, once: async () => ({}) },
-    windows: { of: async () => person, server: async () => 'http://127.0.0.1:1' },
+    windows: { only: async () => {}, of: async () => person, server: async () => 'http://127.0.0.1:1' },
   };
   const act = async (_, { line }) => seen.push(line.id);
   await live(context, [{ id: 'BA', name: 'Baker UAT', owner: { id: 'P1' } }], days, { PO: act });
@@ -277,7 +278,7 @@ function scene(t, file, seen, words) {
   const said = (key, values) => (key === 'billInvoiceCard' ? 'Invoice ' + values.number : [key, ...Object.values(values ?? {})].join(' '));
   return {
     file, book, t: said, log: () => {}, giveWay: async () => {},
-    windows: { of: async () => person, server: async () => 'http://127.0.0.1:1' },
+    windows: { only: async () => {}, of: async () => person, server: async () => 'http://127.0.0.1:1' },
   };
 }
 
@@ -307,7 +308,7 @@ test('a business that went on is brought back before a line of an earlier day is
   const [chosen, person] = [[], { place: 'business', who: 'P1', step: async () => {}, app: { words: async () => ['Baker UAT', 'mark'] } }];
   const entries = new Map([['day/BA/2031-01-02', { state: 'done' }], ['day/BA/2031-01-05', { state: 'done' }]]);
   const context = {
-    log: () => {}, t: () => 'mark', giveWay: async () => {}, windows: { of: async () => person, server: async () => 'http://127.0.0.1:1' },
+    log: () => {}, t: () => 'mark', giveWay: async () => {}, windows: { only: async () => {}, of: async () => person, server: async () => 'http://127.0.0.1:1' },
     book: { entries, of: () => undefined, once: async (id) => { chosen.push(id); return {}; } },
   };
   await live(context, [{ id: 'BA', name: 'Baker UAT', owner: { id: 'P1' } }], days, { PO: async () => {} });
@@ -378,7 +379,7 @@ test('what compares a whole day comes after its other lines', async () => {
   const book = { entries: new Map([['day/BA/2031-01-02', { state: 'done' }]]), of: () => undefined, once: async () => ({}) };
   const app = { words: async () => ['Baker UAT', 'Me', 'Test'], idle: async () => {} };
   const person = { who: 'P001', place: 'business', inside: 'Baker UAT', app, step: async () => {} };
-  const context = { book, log: () => {}, giveWay: async () => {}, t: () => 'Test', windows: { of: async () => person, server: async () => 'http://127.0.0.1:1' } };
+  const context = { book, log: () => {}, giveWay: async () => {}, t: () => 'Test', windows: { only: async () => {}, of: async () => person, server: async () => 'http://127.0.0.1:1' } };
   await live(context, [{ id: 'BA', name: 'Baker UAT', owner: { id: 'P001' } }], [{ date: '2031-01-02', id: 'BA', lines }], { Stock: stock, Receipt: sale });
   assert.deepEqual(taken, ['sale', 'stock']);
 });
@@ -402,23 +403,56 @@ test('a pass is billed at once only where it is sold on the same day', () => {
   assert.ok(!billsPass({ file }, { line, plan: { ...plan, id: 'BA' }, all: [line, { id: 'E2', kind: 'Pass', link: 'Ada1' }] }));
 });
 
-test('a setup that goes on after a break makes way again only when it has done something', async () => {
+test('the setup makes way before each business, but not before it has done something itself', async () => {
   const app = { words: async () => ['Mill UAT', 'Test'], idle: async () => {} };
   const person = { who: 'P001', place: 'business', app, step: async () => {} };
-  /** Sets up two businesses while another job waits; [works] says whether the first has something left to do. */
+  /** Sets up two businesses; [works] says whether the first has something left to do. */
   const run = async (works) => {
     const said = [];
     const entries = new Map();
     const book = { entries, once: async (id) => { if (works) entries.set(id, {}); return {}; }, of: () => undefined };
     const plan = { id: 'MI', name: 'Mill UAT', owner: { id: 'P001' }, members: [] };
     await setUp({
-      book, log: (words) => said.push(words), t: () => 'Test', whoWaits: () => [{ name: 'analyze', seconds: 700 }],
-      windows: { of: async () => person, server: async () => 'http://127.0.0.1:1' },
+      book, log: (words) => said.push(words), t: () => 'Test', giveWay: async () => said.push('asks'),
+      windows: { only: async () => {}, of: async () => person, server: async () => 'http://127.0.0.1:1' },
     }, [plan, { ...plan, id: 'BA' }]);
     return said;
   };
-  try {
-    assert.deepEqual(await run(false), ['MI is set up', 'BA is set up']);
-    assert.deepEqual(await run(true), ['MI is set up', 'stops before BA for analyze (700 s)']);
-  } finally { process.exitCode = 0; }
+  assert.deepEqual(await run(false), ['MI is set up', 'BA is set up']);
+  assert.deepEqual(await run(true), ['MI is set up', 'asks', 'BA is set up']);
+});
+
+test('the setup asks who waits between two people who join, and closes the window of each', async () => {
+  const seen = [];
+  const done = (id) => id.endsWith('/P001') || id.endsWith('/let-in'); // the first has joined in an earlier run
+  const context = {
+    t: () => 'Test', giveWay: async () => seen.push('asks'),
+    book: { of: (id) => (done(id) ? { state: 'done' } : undefined), once: async (id) => { if (id.includes('/join/')) seen.push(id); return { code: 'ABCD' }; } },
+    windows: { of: async (who) => ({ who, place: 'me' }), leave: async (who) => seen.push('closes ' + who) },
+  };
+  const members = ['P001', 'P002', 'P003'].map((id) => ({ id, email: id }));
+  await gather(context, {}, { id: 'MI', name: 'Mill UAT', owner: { id: 'P009' }, members });
+  assert.deepEqual(seen, ['asks', 'setup/MI/join/P002', 'closes P002', 'asks', 'setup/MI/join/P003', 'closes P003']);
+});
+
+test('two windows are open at most, and who has nothing more to do has none', async (t) => {
+  const windows = new Windows({ stack: { api: 'http://127.0.0.1:1' }, web: '', dir: path.dirname(folder(t)) });
+  /** Opens a window for [who] without a browser. */
+  const open = async (who) => {
+    await windows.makeRoom();
+    windows.open_.set(who, { person: { email: who }, context: { storageState: async () => ({ origins: [] }), close: async () => {} } });
+  };
+  for (const who of ['P001', 'P002', 'P003']) await open(who);
+  assert.equal(MOST, 2);
+  assert.deepEqual([...windows.open_.keys()], ['P002', 'P003']);
+  assert.ok(fs.existsSync(windows.file('P001'))); // the sign-in is kept
+  await windows.only('P003');
+  await windows.leave('P002'); // closed already
+  assert.deepEqual([...windows.open_.keys()], ['P003']);
+});
+
+test('the running town books 100 MB, and 1000 MB only before its browser opens again', () => {
+  const script = fs.readFileSync(new URL('server.sh', import.meta.url), 'utf8');
+  assert.match(script, /^ {2}settle\) book_again 100 ;;$/m);
+  assert.match(script, /^ {2}resume\) book_again 1000 ;;$/m);
 });

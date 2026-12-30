@@ -9,7 +9,8 @@
 #   server.sh status [NAME] what runs, on which addresses, and what it holds in memory and on disk
 #   server.sh stop [NAME]   stops the stack and keeps its data
 #   server.sh settle        books only what the running town may still take; town.mjs calls it once its browser is open
-#   server.sh pause         gives that booking back while the browser is closed for others; settle takes it again
+#   server.sh pause         gives that booking back while the browser is closed for others
+#   server.sh resume        books the browser before it is opened again after a pause; then settle
 #   server.sh off           stops every stack and the virtual machine, and gives the memory back
 #   server.sh wipe NAME     deletes the data of the stack NAME, for a town from the beginning
 #
@@ -66,10 +67,11 @@ hold() {
 }
 # Changes the booking of the running town to what it may still take. The old one goes first: with it in place the jobs
 # that wait would keep this one waiting behind them.
-settle() {
+# What it holds already is missing from the free memory, so only the little that it may still grow is booked.
+book_again() {
   machine_runs || { echo "the virtual machine is off" >&2; exit 1; }
   release || true
-  hold 1000
+  hold "$1"
 }
 release() { [ -f "$HELD" ] && kill "$(cat "$HELD")" 2>/dev/null; rm -f "$HELD"; }
 
@@ -142,7 +144,8 @@ case "${1:-}" in
   start) start "${2:-one}" ;;
   status) status "${2:-one}" ;;
   stop) supabase stop --workdir "$(configure "${2:-one}")" ;;
-  settle) settle ;;
+  settle) book_again 100 ;;
+  resume) book_again 1000 ;;
   pause) release || true ;;
   off)
     for name in one two; do [ -d "$HOME_OF_TOWN/$name" ] && supabase stop --workdir "$HOME_OF_TOWN/$name" >/dev/null 2>&1 || true; done
@@ -153,5 +156,5 @@ case "${1:-}" in
     supabase stop --no-backup --workdir "$(configure "$2")"
     rm -rf "$HOME_OF_TOWN/$2/born" "$HOME_OF_TOWN/$2/book.jsonl" "$HOME_OF_TOWN/$2/people" ;;
   _hold) while sleep 60; do :; done ;;
-  *) sed -n 5,14p "$0"; exit 2 ;;
+  *) sed -n 5,15p "$0"; exit 2 ;;
 esac

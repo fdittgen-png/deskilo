@@ -50,7 +50,7 @@ export async function join(context, who, name, code, id) {
   const { gave } = book.of(id) ?? {};
   if (gave) return gave;
   const person = await openAccount(context, who);
-  return book.once(id, {
+  const joined = await book.once(id, {
     look: () => person.step('looks whether they joined already', async (app) => {
       await app.idle();
       // whoever has a business already may stand in that one, which says nothing about the others
@@ -80,6 +80,8 @@ export async function join(context, who, name, code, id) {
       return { person: who.id };
     }, { announce: [REFUSED_WHILE_WAITING] }),
   });
+  await context.windows.leave(who.id); // they wait for the owner now, and their sign-in is kept
+  return joined;
 }
 
 /** Has [owner] let in everybody who waits in the business of [plan], [many] people, as the step [id]. */
@@ -106,13 +108,21 @@ export async function letIn(context, owner, plan, many, id) {
   });
 }
 
-/** Brings the people whom the plan names into the business of [plan], through their own windows. */
+/**
+ * Brings the people whom the plan names into the business of [plan], through their own windows. Between two of them the
+ * robot makes way for others who wait for memory, which closes every window, that of [owner] too.
+ */
 export async function gather(context, owner, plan) {
   if (!plan.members?.length) return;
   const code = await codeOf(context, owner, plan);
   const id = 'setup/' + plan.id;
-  for (const who of plan.members) await join(context, who, plan.name, code, id + '/join/' + who.id);
-  const again = await context.windows.of(plan.owner.id, plan.owner.email); // the guests may have taken the place of this window
+  for (const who of plan.members) {
+    if (context.book.of(id + '/join/' + who.id)?.state === 'done') continue;
+    await context.giveWay();
+    await join(context, who, plan.name, code, id + '/join/' + who.id);
+  }
+  if (context.book.of(id + '/let-in')?.state === 'done') return;
+  const again = await openAccount(context, plan.owner); // the window may have been closed meanwhile
   await letIn(context, again, plan, plan.members.length, id + '/let-in');
 }
 

@@ -7,19 +7,16 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-/** A job that needs more than this many MB hardly finds a place beside the town, so it may wait less long. */
-const BIG = 2900;
-/** How many seconds a job may wait before the town makes room: a big one, and any other. */
-const PATIENCE = { big: 300, other: 600 };
+/** How many seconds a job may wait before the town makes room. */
+const PATIENCE = 300;
 /** So many seconds the town stays away at most before it takes its place in the row again. */
 const AWAY = 1800;
 
 /** The jobs in [status], as "ram.py status" prints it, that have waited too long: {name, seconds} each. */
 export function overdue(status) {
   return [...status.matchAll(/^\s*waits (\S+) (\d+) MB .*?, (\d+) s, pid/gm)]
-    .map(([, name, mb, seconds]) => ({ name, mb: Number(mb), seconds: Number(seconds) }))
-    .filter(({ mb, seconds }) => seconds > (mb > BIG ? PATIENCE.big : PATIENCE.other))
-    .map(({ name, seconds }) => ({ name, seconds }));
+    .map(([, name, , seconds]) => ({ name, seconds: Number(seconds) }))
+    .filter(({ seconds }) => seconds > PATIENCE);
 }
 
 /** The jobs on this computer that have waited too long now; none where nobody books memory. */
@@ -28,7 +25,7 @@ export function whoWaits() {
   try { return overdue(execFileSync('python3', [tool, 'status'], { encoding: 'utf8' })); } catch { return []; }
 }
 
-/** Has server.sh do [command], such as "settle"; its exit code 75 becomes that of the run. */
+/** Has server.sh do [command], such as "resume"; its exit code 75 becomes that of the run. */
 function server(command) {
   const script = path.join(path.dirname(fileURLToPath(import.meta.url)), 'server.sh');
   try {
@@ -54,8 +51,9 @@ export async function giveWay({ windows, log, who = whoWaits, call = server, sle
     await sleep(10000);
     waits = who();
   }
-  call('settle'); // waits in the row for its place
+  call('resume'); // waits in the row for the place of the browser
   await windows.start();
+  call('settle');
   log('goes on');
   return true;
 }

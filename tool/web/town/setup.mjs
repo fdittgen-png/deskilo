@@ -8,13 +8,14 @@
 //
 // The country, the kind, the answers, the plan and the functions are named by the keys of the app's texts, as in
 // tool/web/walk/ways.mjs; what "outfit" holds stands in outfit.mjs. The name of the business and the address of its owner come from the scenario.
-import { checkBusiness, describeBusiness, findFeature, openSetting, pickTime, typedDate } from '../walk/ways.mjs';
+import { checkBusiness, describeBusiness, findFeature, MORE, openSetting, pickTime, typedDate } from '../walk/ways.mjs';
 import { assertTestBusiness, assertTestName } from './guard.mjs';
 import { startProjects } from './hours.mjs';
 import { fitOut, outfitOf } from './outfit.mjs';
 import { gather, peopleOf } from './people.mjs';
 import { table } from './reader.mjs';
 import { setRules } from './rules.mjs';
+import { ownerOf } from './standing.mjs';
 import { addTill } from './till.mjs';
 
 /** Whether the page says [words] now. */
@@ -148,6 +149,8 @@ export async function openBusiness(context, person, plan) {
       return await says(person.app, plan.name) ? { name: plan.name } : null;
     },
     act: async () => {
+      // a window opened just now shows for a moment neither the business one was in last time nor one's own page
+      await until(person.app, async () => await says(person.app, t('spaceBackToMe')) || await says(person.app, t('meRunASpace')) || await says(person.app, MORE), 'the page of ' + person.who + ' does not open');
       if (await says(person.app, t('spaceBackToMe'))) await person.step('goes back to their own page', (app) => app.tap(t('spaceBackToMe')));
       await person.step('creates "' + plan.name + '"', async (app) => {
         const { country, kind, answers = {}, plan: from = null } = plan;
@@ -222,26 +225,27 @@ async function until(app, there, otherwise) {
 const waitingDays = async (app, t) =>
   (await lines(app)).find((line) => line === t('systemDateWaiting', { count: 1 }) || /^\d+ days wait$/.test(line));
 
-/** Sets up the businesses of [plans], one after the other, each through its owner. */
+/**
+ * Sets up the businesses of [plans], one after the other, each through its owner. Before each of them, and between two of
+ * the people who join one, the robot makes way for whoever waits for memory, once this run has done something itself.
+ */
 export async function setUp(context, plans) {
   const before = context.book.entries.size;
+  const started = { ...context, giveWay: async () => { if (context.book.entries.size > before) await context.giveWay(); } };
   for (const plan of plans) {
-    // a run that has not done anything yet goes on: else it would stop each time at the business it stopped at before
-    const waits = context.book.entries.size > before ? context.whoWaits() : [];
-    if (waits.length) {
-      process.exitCode = 75; // no failure: the next run goes on with this business
-      return context.log('stops before ' + plan.id + ' for ' + waits.map((w) => w.name + ' (' + w.seconds + ' s)').join(', '));
-    }
-    const person = await openAccount(context, plan.owner);
-    await openBusiness(context, person, plan);
-    await enter(person, context, plan.name);
-    await addFunctions(context, person, plan);
-    if (plan.date) await chooseDate(context, person, plan, { date: plan.date, minute: plan.minute ?? 0 });
-    if (plan.outfit) await fitOut(context, person, plan);
-    if (plan.outfit?.till) await addTill(context, person, 'setup/' + plan.id, plan.outfit.till);
-    if (plan.outfit?.rules) await setRules(context, person, 'setup/' + plan.id, plan.outfit.rules);
-    await gather(context, person, plan);
-    if (plan.outfit?.projects) await startProjects(context, person, plan);
+    await started.giveWay();
+    await context.windows.only(plan.owner.id);
+    const person = await openAccount(started, plan.owner);
+    await openBusiness(started, person, plan);
+    await enter(person, started, plan.name);
+    await addFunctions(started, person, plan);
+    if (plan.date) await chooseDate(started, person, plan, { date: plan.date, minute: plan.minute ?? 0 });
+    if (plan.outfit) await fitOut(started, person, plan);
+    if (plan.outfit?.till) await addTill(started, person, 'setup/' + plan.id, plan.outfit.till);
+    if (plan.outfit?.rules) await setRules(started, person, 'setup/' + plan.id, plan.outfit.rules);
+    await gather(started, person, plan);
+    // the window of the owner may have been closed while the others joined
+    if (plan.outfit?.projects) await startProjects(started, await ownerOf(started, plan), plan);
     context.log(plan.id + ' is set up');
   }
 }

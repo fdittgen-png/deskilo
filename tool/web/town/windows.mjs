@@ -9,8 +9,11 @@ import { appDriver, serve } from '../app_driver.mjs';
 import { assertLocal } from '../walk/guard.mjs';
 import { Person } from '../walk/person.mjs';
 
-/** So many windows are open at once at most; whoever was away the longest makes room. */
-const MOST = 4;
+/**
+ * So many windows are open at once at most; whoever was away the longest makes room. Each one is an app of its own with
+ * several hundred MB, and no step needs more people than one who asks and one who answers.
+ */
+export const MOST = 2;
 
 export class Windows {
   /** The windows on the web app in [web], which works with the server [stack]. What they keep is put into [dir]. */
@@ -64,7 +67,7 @@ export class Windows {
       this.open_.set(who, there);
       return there.person;
     }
-    while (this.open_.size >= MOST) await this.leave(this.open_.keys().next().value);
+    await this.makeRoom();
     const known = this.known(who, email);
     const context = await this.browser.newContext({
       viewport: { width: 1440, height: 900 }, locale: 'en-US', serviceWorkers: 'block',
@@ -87,8 +90,19 @@ export class Windows {
     return person;
   }
 
-  /** Closes the window of [who] and keeps their sign-in. */
+  /** Closes windows until one more may be opened. */
+  async makeRoom() {
+    while (this.open_.size >= MOST) await this.leave(this.open_.keys().next().value);
+  }
+
+  /** Closes the window of everybody but [who], who goes on; nobody else has anything to do now. */
+  async only(who) {
+    for (const other of [...this.open_.keys()]) if (other !== who) await this.leave(other);
+  }
+
+  /** Closes the window of [who], if it is open, and keeps their sign-in. */
   async leave(who) {
+    if (!this.open_.has(who)) return;
     const { person, context } = this.open_.get(who);
     this.open_.delete(who);
     const { origins } = await context.storageState();

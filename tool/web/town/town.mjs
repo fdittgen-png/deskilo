@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { assertLocal, failureReport, stackOf, wordsFrom } from '../walk/guard.mjs';
 import { Book, homeOf, keepCopy } from './book.mjs';
 import { daysOf, live } from './days.mjs';
-import { giveWay, whoWaits } from './others.mjs';
+import { giveWay } from './others.mjs';
 import { countTable, readFile, readScenario } from './reader.mjs';
 import { plannedBusinesses, setUp } from './setup.mjs';
 import { Windows } from './windows.mjs';
@@ -52,7 +52,7 @@ async function withTown(act) {
   try {
     await windows.start();
     execFileSync(path.join(repo, 'tool/web/town/server.sh'), ['settle'], { stdio: 'inherit' });
-    await act({ book, windows, t, fault, whoWaits, log: console.log, giveWay: () => giveWay({ windows, log: console.log }) });
+    await act({ book, windows, t, fault, log: console.log, giveWay: () => giveWay({ windows, log: console.log }) });
   } catch (e) {
     const at = path.join(dir, 'failures', new Date().toISOString().replaceAll(':', '-').slice(0, 19));
     fs.mkdirSync(at, { recursive: true });

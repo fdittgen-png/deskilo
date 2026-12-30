@@ -64,6 +64,7 @@ export async function live(context, plans, days, acts = ACTS) {
     let done = lines.length - todo.length;
     for (const line of lines) if (!todo.includes(line)) tally.add(line.kind, 'done');
     await context.giveWay();
+    await context.windows.only(plan.owner.id); // the people of the business before are done
     const owner = await openAccount(context, plan.owner);
     await enter(owner, context, plan.name);
     // One moment for the whole day: each choice of a time is a page of its own, and no line needs a minute of its own.

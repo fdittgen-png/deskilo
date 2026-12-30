@@ -27,8 +27,8 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
   A stopped run goes on there. A step whose end is not known is looked for on the screen first.
 - **guard.mjs** asks the page after every change of business: the name ends in " UAT", the app marks the business as a test
   one, and the server is this machine. The first no ends the run.
-- **windows.mjs** gives each person a window of their own, four at most at once, in a browser with a profile of its own
-  that reaches no other machine.
+- **windows.mjs** gives each person a window of their own, two at most at once, and closes it when they are
+  done, in a browser with a profile of its own that reaches no other machine.
 - **setup.mjs** makes the accounts, the businesses and their functions, and chooses their date. The plan says what each
   business is; its shape stands at the top of the file.
 - **outfit.mjs** gives each business its legal identity, its bank account with the first balance, its customers, suppliers
@@ -47,10 +47,9 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
 - What the town keeps lies in `~/.deskilo-town` (or `TOWN_HOME`), never in `build/`: the book and the sign-ins of the
   people cannot be made again, and without them the data on the server is of no use. After each run a copy of both goes
   to `kept/` there, and the last three stay; to go on from one, copy what is in it back to `<stack>/`.
-- **others.mjs** looks who waits for memory on this computer. `live` asks between two lines: when a job over 2900 MB has
-  waited for 5 minutes, or any other for 10, it closes the browser, gives the booking back and goes on when there is a
-  place again. `setup` asks between two businesses and ends with exit code 75; the next run goes on from the book. The
-  virtual machine stays on in both: `server.sh off` gives that back too.
+- **others.mjs** looks who waits for memory on this computer. The robot asks between two lines of a day, between two
+  businesses and between two people of the setup: when a job has waited for 5 minutes, it closes the browser, gives the
+  booking back and goes on when there is a place again. The virtual machine stays on: `server.sh off` gives that back too.
 - **server.sh settle** lowers the booking to what the running town may still take; town.mjs calls it itself.
 - What stops a run lies in `~/.deskilo-town/<stack>/failures/` with the words and a picture of every window. A fault that does
   not stop it is a line in `faults.txt`.
