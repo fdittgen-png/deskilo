@@ -9123,7 +9123,7 @@ Lei vuole che la prossima persona che apre il pagamento sappia perché il denaro
 
 - **Sì, il cliente lo deve di nuovo** da solo non fa nulla: nessuna registrazione, nessuna fattura, nessun messaggio. Per chiedere di nuovo il denaro, tocchi **Emettere una nuova fattura** nella pagina del pagamento; accanto è pronto un testo per la riga.
 - Può toccare **Modificare la risposta** in qualsiasi momento. Le risposte precedenti restano leggibili.
-- Se in seguito il fornitore cambia un rimborso o una contestazione, la domanda Le viene posta di nuovo.
+- Se il denaro torna e più tardi viene tolto di nuovo, la domanda Le viene posta un’altra volta. Se perde una contestazione che aveva già spiegato, la Sua risposta resta: controlli allora se è ancora giusta.
 - I clienti vedono i rimborsi e le contestazioni dei propri pagamenti e quanto resta, mai la Sua risposta.
 
 **Vedi anche:** [Rimborsi, contestazioni e commissioni](#rimborsi-contestazioni-e-commissioni)

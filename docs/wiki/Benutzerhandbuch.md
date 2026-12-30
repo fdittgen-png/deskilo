@@ -9123,7 +9123,7 @@ Sie möchten, dass jeder, der die Zahlung später öffnet, weiß, warum das Geld
 
 - **Ja, der Kunde schuldet es wieder** bewirkt allein noch nichts: keine Buchung, keine Rechnung, keine Nachricht. Um das Geld wieder zu verlangen, tippen Sie auf der Seite der Zahlung auf **Neue Rechnung schreiben**; ein Text für die Position steht daneben bereit.
 - Mit **Antwort ändern** können Sie Ihre Antwort jederzeit berichtigen. Frühere Antworten bleiben lesbar.
-- Ändert der Anbieter eine Erstattung oder Rückbuchung später, werden Sie noch einmal gefragt.
+- Kommt das Geld zurück und wird es später noch einmal abgezogen, werden Sie wieder gefragt. Verlieren Sie eine Rückbuchung, die Sie schon erklärt haben, bleibt Ihre Antwort stehen: Prüfen Sie dann, ob sie noch stimmt.
 - Kunden sehen die Erstattungen und Rückbuchungen ihrer eigenen Zahlungen und was übrig bleibt, nie Ihre Antwort.
 
 **Siehe auch:** [Erstattungen, Rückbuchungen und Gebühren](#erstattungen-rückbuchungen-und-gebühren)

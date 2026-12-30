@@ -8709,7 +8709,7 @@ Usted quiere que la próxima persona que abra el pago sepa por qué se devolvió
 
 - **Sí, el cliente lo debe de nuevo** no hace nada por sí solo: ningún asiento, ninguna factura, ningún mensaje. Para pedir el dinero otra vez, toque **Emitir una factura nueva** en la página del pago; al lado hay un texto preparado para la línea.
 - Puede tocar **Cambiar la respuesta** en cualquier momento. Las respuestas anteriores se siguen pudiendo leer.
-- Si el proveedor cambia más tarde una devolución o una reclamación, se le pregunta de nuevo.
+- Si el dinero vuelve y más tarde se retira otra vez, se le pregunta de nuevo. Si pierde una reclamación que ya había explicado, su respuesta se mantiene: compruebe entonces si sigue siendo correcta.
 - Los clientes ven las devoluciones y reclamaciones de sus propios pagos y lo que queda, nunca la respuesta de usted.
 
 **Véase también:** [Devoluciones, reclamaciones y comisiones](help:user.money.payments.reported)
