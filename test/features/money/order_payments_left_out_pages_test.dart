@@ -128,7 +128,7 @@ void main() {
             country: 'FR',
             dayOf: (d) => DateTime(d.year, d.month, d.day),
           )),
-          clockProvider.overrideWithValue(FixedClock(DateTime(2026, 6, 10))),
+          clockProvider.overrideWithValue(FixedClock(DateTime(2026, 6, 10))), realClockProvider.overrideWithValue(FixedClock(DateTime(2026, 6, 10))),
           enabledFeaturesSyncProvider.overrideWithValue({if (orders) WorkspaceFeature.salesOrders}),
           enabledFeatureKeysProvider.overrideWithValue({accountingBookKey, if (orders) 'salesOrders'}),
           myPermissionsProvider.overrideWithValue(permissions),

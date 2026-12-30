@@ -259,6 +259,7 @@ defined,public.counter_grand_totals,workspace_id,public.workspaces,id,counter_gr
 defined,public.counter_journal_entries,workspace_id,public.workspaces,id,counter_journal_entries_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.counter_journal_entries,workspace_id key_id,public.counter_journal_keys,workspace_id id,counter_journal_entries_workspace_id_key_id_fkey,NO ACTION,NO ACTION,true
 defined,public.counter_journal_keys,workspace_id,public.workspaces,id,counter_journal_keys_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.counter_journal_tries,workspace_id,public.workspaces,id,counter_journal_tries_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.counter_offline_sales,workspace_id,public.workspaces,id,counter_offline_sales_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.counter_offline_sales,workspace_id receipt_id,public.counter_receipts,workspace_id id,counter_offline_sales_workspace_id_receipt_id_fkey,NO ACTION,NO ACTION,true
 defined,public.counter_offline_sales,workspace_id synced_by_member_id,public.members,workspace_id id,counter_offline_sales_workspace_id_synced_by_member_id_fkey,NO ACTION,NO ACTION,true
@@ -1397,6 +1398,11 @@ defined,public.workspace_assets,custodian_member_id,public.members,id,workspace_
 defined,public.workspace_assets,decided_by_member_id,public.members,id,workspace_assets_decided_by_member_id_fkey,NO ACTION,NO ACTION,true
 defined,public.workspace_assets,purchase_line_id,public.purchase_lines,id,workspace_assets_purchase_line_id_fkey,NO ACTION,NO ACTION,true
 defined,public.workspace_assets,workspace_id,public.workspaces,id,workspace_assets_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.workspace_clock_changes,changed_by,auth.users,id,workspace_clock_changes_changed_by_fkey,SET NULL,NO ACTION,true
+defined,public.workspace_clock_changes,workspace_id,public.workspaces,id,workspace_clock_changes_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.workspace_clock_days,workspace_id,public.workspaces,id,workspace_clock_days_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.workspace_clocks,set_by,auth.users,id,workspace_clocks_set_by_fkey,SET NULL,NO ACTION,true
+defined,public.workspace_clocks,workspace_id,public.workspaces,id,workspace_clocks_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.workspace_creation_requests,created_by,auth.users,id,workspace_creation_requests_created_by_fkey,CASCADE,NO ACTION,true
 defined,public.workspace_creation_requests,created_workspace_id,public.workspaces,id,workspace_creation_requests_created_workspace_id_fkey,SET NULL,NO ACTION,true
 defined,public.workspace_documents,workspace_id,public.workspaces,id,workspace_documents_workspace_id_fkey,CASCADE,NO ACTION,true

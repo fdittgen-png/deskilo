@@ -55,7 +55,7 @@ Future<void> openMemberProfile(
   final profile = whatsappOn ? known : known?.copyWith(whatsapp: '');
   final reservations =
       ref.read(directoryReservationsProvider).value ?? const <Reservation>[];
-  final now = ref.read(clockProvider).now();
+  final now = ref.read(realClockProvider).now();
   if (!context.mounted) return;
   await showMemberProfileSheet(
     context,
@@ -120,7 +120,7 @@ class WhatsappChat {
     if (user == null) return;
     final l10n = context.l10n;
     final business = ref.read(currentWorkspaceProvider).value?.name ?? '';
-    final asked = ref.read(clockProvider).now();
+    final asked = ref.read(realClockProvider).now();
     final now = await _numberNow(ref, user);
     // A second tap while the server was asked: its sheet is open already.
     if (!context.mounted || ModalRoute.of(context)?.isCurrent == false) return;

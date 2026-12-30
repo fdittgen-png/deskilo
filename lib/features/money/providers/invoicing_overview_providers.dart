@@ -212,7 +212,7 @@ final monthBillsFreshProvider = Provider.autoDispose.family<void, ({String works
     final kept = ref.read(bills);
     final askedAt = kept.askedAt;
     if (askedAt == null || !kept.changedSince(sign)) return;
-    final left = monthBillsRest - ref.read(clockProvider).now().difference(askedAt);
+    final left = monthBillsRest - ref.read(realClockProvider).now().difference(askedAt);
     // Never during a build, which may not change another provider: a timer even when the time has come.
     due = Timer(left.isNegative ? Duration.zero : left, () {
       ref.read(bills.notifier).forgetChanged();

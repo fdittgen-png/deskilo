@@ -51,7 +51,7 @@ final waitingFigureProvider = FutureProvider.autoDispose
 Future<WaitingFigure?> standingWaitingFigure(Ref ref, ({String workspaceId, String source}) key) async {
   final figure = await ref.watch(waitingFigureProvider(key).future);
   final until = figure?.due;
-  if (until == null || !ref.mounted || until.isAfter(ref.read(clockProvider).now())) return figure;
+  if (until == null || !ref.mounted || until.isAfter(ref.read(realClockProvider).now())) return figure;
   final asked = ref.read(_readerProvider(key.workspaceId)).askedAt(key.source);
   // Asked for after that time, it is the answer, also where the clock of the device is ahead of the server's.
   if (asked == null || !asked.isBefore(until)) return figure;
@@ -76,7 +76,7 @@ void _hearChanges(Ref ref, String source) {
 /// The reader the sources of one business ask, as long as one of them holds a figure. Another account has a reader of its own,
 /// and with it every figure is asked for again: what one person may see says nothing of the next.
 final _readerProvider = Provider.autoDispose.family<_Reader, String>((ref, workspaceId) {
-  final reader = _Reader(ref.watch(waitingFiguresProvider), workspaceId, () => ref.read(clockProvider).now());
+  final reader = _Reader(ref.watch(waitingFiguresProvider), workspaceId, () => ref.read(realClockProvider).now());
   onAccountChange(ref, ref.invalidateSelf);
   ref.onDispose(reader.close);
   return reader;

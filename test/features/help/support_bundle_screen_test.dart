@@ -61,7 +61,7 @@ Future<ProviderContainer> mount(
       appVersionProvider.overrideWith(
         (_) => versionLoader?.call() ?? version ?? Future.value('1.2.3+4'),
       ),
-      clockProvider.overrideWithValue(FixedClock(kTestNow)),
+      clockProvider.overrideWithValue(FixedClock(kTestNow)), realClockProvider.overrideWithValue(FixedClock(kTestNow)),
       // Fails if support accidentally starts a server probe.
       schemaCompatibilityProvider.overrideWith(
         (_) => throw StateError('network forbidden'),

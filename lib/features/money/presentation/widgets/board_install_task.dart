@@ -54,7 +54,7 @@ class _BoardInstallTaskState extends ConsumerState<BoardInstallTask> {
     path: widget.path,
     action: widget.action,
     // a new revision each time settings are written: the board says it back once it is ready on them
-    revision: ref.read(clockProvider).now().millisecondsSinceEpoch ~/ Duration.millisecondsPerSecond % _revisionSpace + 1,
+    revision: ref.read(realClockProvider).now().millisecondsSinceEpoch ~/ Duration.millisecondsPerSecond % _revisionSpace + 1,
   );
 
   @override

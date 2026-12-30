@@ -113,7 +113,7 @@ final class EventsSeenCutoffProvider
   EventsSeenCutoff create() => EventsSeenCutoff();
 }
 
-String _$eventsSeenCutoffHash() => r'2a6970909433d6dbe0885406f7e281ad21c6876d';
+String _$eventsSeenCutoffHash() => r'6059279468fc47888af49d29a190ccccca82d7c9';
 
 /// The events-seen cutoff for THIS visit: exposes the stamp from the
 /// PREVIOUS bell open (what "new" is measured against) and, on

@@ -136,7 +136,7 @@ void main() {
     final shop = UsesShop();
     await usesOpen(tester, shop);
     expect(find.text(usesEn.stockItemUsesTitle), findsOneWidget);
-    expect(usesKey('stock-variant-0-d-size'), findsNothing);
+    expect(usesKey('stock-variants-value-s'), findsNothing);
     await usesShirt(tester);
     await usesTap(tester, 'stock-item-use-lots');
     expect(usesKey('stock-item-tracking'), findsOneWidget);
@@ -198,37 +198,37 @@ void main() {
     final shop = UsesShop();
     await usesOpen(tester, shop, stored: usesStored());
     expect(usesKey('stock-unit-0-num'), findsOneWidget);
-    expect(usesKey('stock-variant-0-d-size'), findsOneWidget);
+    expect(usesKey('stock-variant-0-ticked'), findsOneWidget);
     await usesTap(tester, 'stock-item-use-packs');
     expect(find.text(usesEn.stockItemUseOffPacks), findsOneWidget);
     expect(shop.log, isEmpty);
     await usesTap(tester, 'stock-new-item-save');
     expect(shop.log, ['settings sellable=true']);
     expect(shop.held!.units, isEmpty);
-    expect(shop.held!.codes.single.variantId, 'v-s');
+    expect(shop.held!.toSave()['variant_codes'], 'kept');
+    expect(shop.kept, isNotEmpty);
   });
 
   testWidgets('the code of a size is changed among the sizes, refused at its field and saved on that size', (tester) async {
     final shop = UsesShop();
     await usesOpen(tester, shop, stored: usesStored());
-    final code = find.descendant(of: usesKey('stock-item-form-at-variants'), matching: usesKey('stock-code-0-code'));
+    final code = find.descendant(of: usesKey('stock-item-form-at-variants'), matching: usesKey('stock-variant-0-code'));
     expect(code, findsOneWidget);
-    expect(find.descendant(of: usesKey('stock-item-form-at-variants'), matching: find.text(usesSmall.label)), findsOneWidget, reason: 'it says whose code it is');
     await usesTap(tester, 'stock-item-use-packs');
-    await tester.enterText(code, '');
+    await tester.enterText(code, '2 2');
     await usesTap(tester, 'stock-new-item-save');
-    expect(shop.log, isEmpty, reason: 'a code without its number is not sent, whether the item has packs or not');
+    expect(shop.log, isEmpty, reason: 'a code nobody can read is not sent, whether the item has packs or not');
     await tester.enterText(code, '222');
     await usesTap(tester, 'stock-new-item-save');
-    expect([for (final c in shop.held!.codes) (c.code, c.variantId)], [('222', 'v-s')]);
+    expect([for (final v in shop.kept) (v.id, v.codes!.single.code)], [('v-s', '222')]);
   });
 
   testWidgets('the code of a size is taken away', (tester) async {
     final shop = UsesShop();
     await usesOpen(tester, shop, stored: usesStored());
-    await usesTap(tester, 'stock-code-0-remove');
+    await tester.enterText(usesKey('stock-variant-0-code'), '');
     await usesTap(tester, 'stock-new-item-save');
-    expect(shop.held!.codes, isEmpty);
+    expect(shop.kept.single.codes, isEmpty);
     expect(shop.held!.units, hasLength(1));
   });
 
@@ -316,11 +316,11 @@ void main() {
   testWidgets('sizes that could not be read are unknown, not none, and are read again', (tester) async {
     final shop = UsesShop();
     await usesOpen(tester, shop, stored: usesStored(), variantsFail: true);
-    expect(usesKey('stock-variant-0-d-size'), findsNothing);
+    expect(usesKey('stock-variants-value-s'), findsNothing);
     await tester.ensureVisible(usesKey('stock-item-form-variants-failed'));
     await tester.tap(find.descendant(of: usesKey('stock-item-form-variants-failed'), matching: find.byWidgetPredicate((w) => w is ButtonStyleButton)));
     await settleStock(tester);
-    expect(usesKey('stock-variant-0-d-size'), findsOneWidget);
+    expect(usesKey('stock-variant-0-ticked'), findsOneWidget);
     await usesTap(tester, 'stock-new-item-save');
     expect(shop.log, isEmpty);
   });

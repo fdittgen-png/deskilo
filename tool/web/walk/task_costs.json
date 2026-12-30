@@ -66,5 +66,33 @@
         "delivers everything and invoices it": { "pressed": 2, "pages": 1, "sheets": 1 }
       }
     }
+  },
+  "goods": {
+    "I sell caps.": {
+      "aim": { "typed": 2, "pressed": 2 },
+      "steps": {
+        "types \"Wool cap\" and its price": { "typed": 2, "pressed": 1, "sheets": 1 },
+        "saves \"Wool cap\"": { "pressed": 1 }
+      }
+    },
+    "I buy socks in boxes and sell them in packs.": {
+      "aim": { "typed": 4, "chosen": 4, "pressed": 4 },
+      "steps": {
+        "types \"Sports socks\" and its price": { "typed": 2, "pressed": 1, "sheets": 1 },
+        "says what a box and a pack hold": { "typed": 2, "chosen": 2, "pressed": 2 },
+        "buys it in boxes": { "chosen": 1 },
+        "sells it in packs": { "chosen": 1, "pressed": 1 },
+        "saves \"Sports socks\"": { "pressed": 1 }
+      }
+    },
+    "I sell one shirt in 40 variants.": {
+      "aim": { "typed": 3, "pressed": 15 },
+      "steps": {
+        "types \"Summer shirt\" and its price": { "typed": 2, "pressed": 1, "sheets": 1 },
+        "chooses the colours, sizes and cloths": { "pressed": 12 },
+        "numbers the bar codes from the first one": { "typed": 1, "pressed": 1 },
+        "saves \"Summer shirt\"": { "pressed": 1 }
+      }
+    }
   }
 }

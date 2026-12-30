@@ -60,7 +60,7 @@ class _Reader implements KpiBatchReader {
 ProviderContainer _container(KpiBatchReader reader) => ProviderContainer(
   overrides: [
     biBatchReaderProvider.overrideWithValue(reader),
-    clockProvider.overrideWithValue(FixedClock(DateTime.utc(2030))),
+    clockProvider.overrideWithValue(FixedClock(DateTime.utc(2030))), realClockProvider.overrideWithValue(FixedClock(DateTime.utc(2030))),
   ],
 );
 
@@ -159,7 +159,7 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           biBatchReaderProvider.overrideWithValue(reader),
-          clockProvider.overrideWithValue(FixedClock(DateTime.utc(2030))),
+          clockProvider.overrideWithValue(FixedClock(DateTime.utc(2030))), realClockProvider.overrideWithValue(FixedClock(DateTime.utc(2030))),
           levelsProvider.overrideWith(
             (ref) async => const [
               Level(id: 'now', workspaceId: 'ws', name: 'Today', sortOrder: 0),

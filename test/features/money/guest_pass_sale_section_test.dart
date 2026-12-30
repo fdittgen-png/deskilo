@@ -42,7 +42,7 @@ Future<GuestPassDraft Function()> _pump(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        clockProvider.overrideWithValue(FixedClock(now ?? DateTime(2026, 12, 18, 10))),
+        clockProvider.overrideWithValue(FixedClock(now ?? DateTime(2026, 12, 18, 10))), realClockProvider.overrideWithValue(FixedClock(now ?? DateTime(2026, 12, 18, 10))),
         bookingPoliciesProvider.overrideWith((ref) async => BookingPolicies(advanceHorizonDays: horizon)),
       ],
       child: MaterialApp(

@@ -117,7 +117,7 @@ void main() {
         authStateProvider.overrideWith((ref) => Stream.value('admin-1')),
         taxReferenceRepositoryProvider.overrideWithValue(store),
         taxReferenceBundleLoaderProvider.overrideWithValue(() async => const TaxReferenceSet([])),
-        clockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 10, 13))),
+        clockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 10, 13))), realClockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 10, 13))),
       ],
       child: const MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,

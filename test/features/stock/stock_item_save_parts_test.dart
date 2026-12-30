@@ -101,18 +101,21 @@ void main() {
     expect(s.kept.last.id, 'v-0', reason: 'red keeps its id');
   });
 
-  test('a stored item keeps the variant of a code when its settings are saved', () async {
+  test('the settings of a stored item are saved without the codes of its variants, and say that those stay', () async {
     const onVariant = StockCodeDraft(code: 'V-1', kind: 'own', variantId: 'v-1');
     final s = OneItemServer()
       ..held = const StockItemConfig(itemId: 'i-1', revision: 3, stockable: true, purchasable: true, sellable: true, inventoryUnit: 'piece', tracking: 'none', shelfLifeDays: null, units: [], codes: [StockCodeDraft(code: 'B-1', kind: 'own'), onVariant]);
     StockItemValues mug(StockItemMore more) => StockItemValues(name: 'Mug', priceCents: 500, vatRateId: null, unit: 'piece', barcode: 'B-1', more: more);
     final read = StockItemMore.of(s.held!, barcode: itemBarcode(s.held!));
-    expect(read.codes, [onVariant]);
+    expect(read.codes, isEmpty);
     final compositions = OneItemCompositions();
     await _save(s, stored: mug(read), compositions: compositions).save(
       mug(read.copyWith(settings: StockItemMore(shelfLifeDays: 9, codes: read.codes), components: const [CompositionPartDraft(itemId: 'i-2', unit: 'piece')])),
     );
-    expect(s.held!.codes.map((c) => (c.code, c.variantId)), [('B-1', null), ('V-1', 'v-1')]);
+    expect(s.held!.codes.map((c) => (c.code, c.variantId)), [('B-1', null)]);
+    expect(s.held!.toSave()['variant_codes'], 'kept');
+    const both = StockItemConfig(itemId: 'i-1', revision: 3, stockable: true, purchasable: true, sellable: true, inventoryUnit: 'piece', tracking: 'none', shelfLifeDays: null, units: [], codes: [onVariant]);
+    expect(both.toSave()['codes'], isEmpty, reason: 'whoever sends back what it read does not touch them either');
     expect(s.held!.shelfLifeDays, 9);
     expect(compositions.asked, [(0, 1)]);
   });

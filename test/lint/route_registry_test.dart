@@ -54,6 +54,7 @@ const Map<String, String> _structural = {
   '/settings/public-page':
       'owner only: withdrawing the page switches publicListings off, and '
       'its editor is where the next publication is prepared (#3870)',
+  '/settings/system-date': 'owner only: a test business that stands on a chosen date finds the way back to real time here, whatever is switched off',
 };
 
 /// The structural routes a deep link never stays on: the alias resolves

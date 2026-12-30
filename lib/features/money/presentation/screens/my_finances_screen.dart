@@ -247,11 +247,11 @@ class _MyFinancesState extends ConsumerState<MyFinancesScreen> with FinancePayin
     required bool roomy,
   }) {
     final (:all, :mine, :tests) = documents;
-    final now = ref.watch(financeNowProvider), billed = mine.billedGroups;
+    final nowOf = ref.watch(financeNowOfProvider), billed = mine.billedGroups;
     final entries = FinancesEntries(
       mine: mine,
       tests: tests,
-      now: now,
+      nowOf: nowOf,
       roomy: roomy,
       // #3682 — while a source has not answered, an empty list is not "none".
       partial: all.notAnswered.isNotEmpty,
@@ -282,10 +282,10 @@ class _MyFinancesState extends ConsumerState<MyFinancesScreen> with FinancePayin
         if (group != null) InvoiceGroupHeader(view: group, hides: !roomy, onDeleted: () => setState(() => _groupId = null)),
         ...switch (shown) {
           FinancesShown.outstanding => [
-            if (!roomy && FinancesOwedSummary.says(mine)) FinancesOwedSummary(data: mine, now: now, hides: true),
+            if (!roomy && FinancesOwedSummary.says(mine)) FinancesOwedSummary(data: mine, nowOf: nowOf, hides: true),
             ...entries.outstanding(context),
             // #4164 B2: invoiced to me as a customer, apart
-            if (billed.isNotEmpty) BilledSection(groups: billed, now: now, roomy: roomy),
+            if (billed.isNotEmpty) BilledSection(groups: billed, nowOf: nowOf, roomy: roomy),
           ],
           FinancesShown.paid => entries.paid(context),
           FinancesShown.reminders => entries.reminders(context),
@@ -364,7 +364,7 @@ class _MoneyBeside extends ConsumerWidget {
       children: [
         if (sums) ...[
           MeHeading(l10n.meMoneyTitle),
-          FinancesOwedSummary(data: mine, now: ref.watch(financeNowProvider)),
+          FinancesOwedSummary(data: mine, nowOf: ref.watch(financeNowOfProvider)),
         ],
         if (selected)
           FinanceSelectionBar(busy: busy, onPay: onPay, onDeclare: onDeclare)

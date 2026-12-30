@@ -72,7 +72,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
     super.didChangeDependencies();
     final day = widget.day;
     _board ??= BoardController(
-      anchor: day == null ? _zone.wallOf(ref.read(clockProvider).now()).day : Day.fromDate(day),
+      anchor: day == null ? _zone.wallOf(ref.read(realClockProvider).now()).day : Day.fromDate(day),
       period: WindowClass.of(context).atLeast(WindowClass.expanded) ? BoardPeriod.week : BoardPeriod.day,
       firstWeekday: weekStartOf(personalFormatOf(context)),
     )..addListener(() => setState(() {}));
@@ -169,7 +169,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
     final set = await showMeMeetingForm(
       context,
       ref.read(meMeetingCommandsProvider),
-      now: ref.read(clockProvider).now,
+      now: ref.read(realClockProvider).now,
       day: day.date,
     );
     if (set) ref.invalidate(meCalendarProvider);
@@ -177,7 +177,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
 
   /// A meeting drawn on a free time, or carried to another one.
   Future<ChangeResult<MeCalendarItem>> _apply(BoardChange<MeCalendarItem> change) async {
-    final commands = ref.read(meMeetingCommandsProvider), clock = ref.read(clockProvider);
+    final commands = ref.read(meMeetingCommandsProvider), clock = ref.read(realClockProvider);
     final l10n = context.l10n, to = change.after!, item = change.item?.data;
     final ChangeResult<MeCalendarItem> result;
     if (item == null) {
@@ -216,7 +216,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
   Future<void> _open(MeCalendarItem item) async {
     if (item.kind == MeCalendarKind.meeting) return showMeMeetingSheet(context, item.id);
     // #4921 S9 -- seen in Me's peek, as every Me item is; a class to come is changed or left there
-    final ahead = item.kind == MeCalendarKind.attendedClass && item.at.isAfter(ref.read(clockProvider).now());
+    final ahead = item.kind == MeCalendarKind.attendedClass && item.at.isAfter(ref.read(nowOfProvider)(item.businessId));
     await MePeek.show<void>(
       context,
       builder: (_) => ahead

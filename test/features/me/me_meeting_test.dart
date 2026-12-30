@@ -123,7 +123,7 @@ Future<void> _screen(WidgetTester tester, _Meetings meetings, {Size size = const
     router: router,
     size: size,
     overrides: [
-      clockProvider.overrideWithValue(FixedClock(_now)),
+      clockProvider.overrideWithValue(FixedClock(_now)), realClockProvider.overrideWithValue(FixedClock(_now)),
       meCalendarRepositoryProvider.overrideWithValue(_Calendar()),
       meMeetingRepositoryProvider.overrideWithValue(meetings),
     ],

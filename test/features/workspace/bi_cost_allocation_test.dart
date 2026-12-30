@@ -183,7 +183,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         costAllocationRepositoryProvider.overrideWithValue(_Rules()),
-        clockProvider.overrideWithValue(FixedClock(DateTime(2026, 5, 2))),
+        clockProvider.overrideWithValue(FixedClock(DateTime(2026, 5, 2))), realClockProvider.overrideWithValue(FixedClock(DateTime(2026, 5, 2))),
       ],
     );
     addTearDown(container.dispose);

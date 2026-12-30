@@ -180,6 +180,7 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/legal-identity': {_P.workspaceSettings},
   // the owner only: the route asks for the role, and so does the server
   '/settings/business-move': {_P.workspaceSettings},
+  '/settings/system-date': {_P.workspaceSettings},
   '/settings/old-records': {_P.workspaceSettings},
   '/settings/sites': {_P.manageSites},
   '/settings/retention-policies': {_P.workspaceSettings}, // #4534

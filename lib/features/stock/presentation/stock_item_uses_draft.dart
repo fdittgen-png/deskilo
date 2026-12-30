@@ -123,6 +123,9 @@ class StockItemUsesDraft {
   /// Its sizes and colours; null until their use is on and the dimensions were read.
   VariantsDraft? variants;
 
+  /// The price of the item as the form has it typed; it stands in grey at a size without one of its own.
+  String Function()? itemPrice;
+
   /// What it is made of; null until that use is on and the items were read.
   CompositionDraft? components;
 
@@ -217,7 +220,7 @@ class StockItemUsesDraft {
   bool holds(StockItemUse use) => switch (use) {
     StockItemUse.keep => itemId.isNotEmpty && stored.stockable,
     StockItemUse.lots => ItemTracking.of(stored.tracking) != ItemTracking.none,
-    StockItemUse.packs => stored.units.isNotEmpty || stored.codes.any((c) => c.variantId == null),
+    StockItemUse.packs => stored.units.isNotEmpty || stored.codes.isNotEmpty,
     StockItemUse.variants => stored.variants.isNotEmpty,
     StockItemUse.components => stored.components.isNotEmpty,
   };
@@ -241,7 +244,7 @@ class StockItemUsesDraft {
     on ? _on.add(use) : _on.remove(use);
     if (use == StockItemUse.keep) settings.stockable = on;
     if (use == StockItemUse.lots && on && ItemTracking.of(settings.tracking) == ItemTracking.none) settings.tracking = ItemTracking.lot.name;
-    if (use == StockItemUse.packs && on && settings.units.isEmpty && settings.codes.every((c) => c.variantId != null)) {
+    if (use == StockItemUse.packs && on && settings.units.isEmpty && settings.codes.isEmpty) {
       settings.units.add(ItemPackRow(const StockUnitDraft(unit: '', factorNum: 1, factorDen: 1), settings.money));
     }
     refresh();
@@ -254,8 +257,7 @@ class StockItemUsesDraft {
       await setup.dimensions.read();
       final dimensions = setup.dimensions.value;
       if (dimensions == null || variants != null) return;
-      variants = VariantsDraft(setup.commands, setup.workspaceId, dimensions, stored.variants, format);
-      if (stored.variants.isEmpty && dimensions.any((d) => d.active)) variants!.rows.add(VariantRow(format: format));
+      variants = VariantsDraft(setup.commands, setup.workspaceId, dimensions, stored.variants, format, itemPrice: () => itemPrice?.call() ?? '');
     }
     if (use == StockItemUse.components && components == null) {
       await setup.items.read();
@@ -271,7 +273,6 @@ class StockItemUsesDraft {
   StockItemMore get more {
     final typed = settings.current;
     final followed = setup.lots && (isOn(StockItemUse.lots) || holds(StockItemUse.lots));
-    final sizes = isOn(StockItemUse.variants) || unread(StockItemUse.variants) != null;
     return StockItemMore(
       groupId: group == null || group!.setup.error != null ? stored.groupId : group!.groupId,
       inherited: group?.inherited ?? const {},
@@ -279,7 +280,7 @@ class StockItemUsesDraft {
       tracking: !followed ? (setup.lots ? stored.tracking : typed.tracking) : isOn(StockItemUse.lots) ? typed.tracking : ItemTracking.none.name,
       shelfLifeDays: !setup.lots || isOn(StockItemUse.lots) || group?.given(ItemGroupParam.shelfLifeDays.wire) != null ? typed.shelfLifeDays : followed ? null : stored.shelfLifeDays,
       units: isOn(StockItemUse.packs) ? typed.units : const [],
-      codes: [for (final i in _sentCodes(sizes: sizes)) typed.codes[i]],
+      codes: isOn(StockItemUse.packs) ? typed.codes : const [],
       variants: _rowsOf(StockItemUse.variants, variants?.variants, stored.variants),
       components: setup.components ? _rowsOf(StockItemUse.components, components?.parts, stored.components) : stored.components,
       reorder: isOn(StockItemUse.keep) ? reorder?.values ?? stored.reorder : stored.reorder,
@@ -290,27 +291,15 @@ class StockItemUsesDraft {
   List<T> _rowsOf<T>(StockItemUse use, List<T>? typed, List<T> held) =>
       unread(use) != null ? held : isOn(use) ? typed ?? held : const [];
 
-  /// The numbers of the code rows a save sends: the codes of packs with the packs, those of sizes with the sizes.
-  List<int> _sentCodes({required bool sizes}) => [
-    for (final (i, c) in settings.codes.indexed)
-      if (c.variantId == null ? isOn(StockItemUse.packs) : sizes) i,
-  ];
-
   /// The mistakes the rows of the uses that are on have, each under its field.
   FieldErrors validate(AppLocalizations l10n) {
     final typed = settings.validate(l10n);
     return {
       for (final e in typed.entries)
-        if (isOn(_isTracking(e.key) ? StockItemUse.lots : _ofSize(e.key) ? StockItemUse.variants : StockItemUse.packs)) e.key: e.value,
+        if (isOn(_isTracking(e.key) ? StockItemUse.lots : StockItemUse.packs)) e.key: e.value,
       if (isOn(StockItemUse.variants)) ...?variants?.validate(l10n),
       if (isOn(StockItemUse.components)) ...?components?.validate(l10n),
     };
-  }
-
-  /// Whether [field] is one of a code that names a size: it stands among the sizes, not with the packs.
-  bool _ofSize(String field) {
-    final n = int.tryParse(_codeField.firstMatch(field)?.group(1) ?? '');
-    return n != null && settings.codes.elementAtOrNull(n)?.variantId != null;
   }
 
   /// The name of a field of a code, with the number of its row.
@@ -337,12 +326,12 @@ class StockItemUsesDraft {
   String? placeOf(StockItemPart part, String field, {required bool barcode}) {
     final use = _useOf(part, field);
     if (use == null) return part == StockItemPart.group || part == StockItemPart.groupValues ? groupField : null;
+    if (use == StockItemUse.variants) return isOn(use) ? variants?.placeOf(field) ?? refusedKey(use) : refusedKey(use);
     final code = _codeField.firstMatch(field);
     if (code != null) {
       final n = int.parse(code.group(1)!) - (barcode ? 1 : 0);
-      final sent = _sentCodes(sizes: isOn(StockItemUse.variants));
       if (n < 0) return null;
-      if (n < sent.length) return stockCodeField(sent[n], 'code');
+      if (isOn(StockItemUse.packs) && n < settings.codes.length) return stockCodeField(n, 'code');
     }
     return isOn(use) && field.contains('].') && code == null ? field : refusedKey(use);
   }

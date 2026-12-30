@@ -85,7 +85,7 @@ class MyReservationsNarrowing extends ConsumerWidget {
 
   Widget _period(BuildContext context, WidgetRef ref, MyReservationsWindow period, {required bool signed}) {
     // the year it is where the person reads the time: at New Year's Eve that of the device may be another
-    final format = ref.watch(appFormatProvider), year = format.wall(ref.watch(clockProvider).now()).year;
+    final format = ref.watch(appFormatProvider), year = format.wall(ref.watch(realClockProvider).now()).year;
     final days = format.dates(
       period.from.year == year && period.lastDay.year == year ? DateShape.monthDay : DateShape.date,
     );

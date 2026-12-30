@@ -89,7 +89,7 @@ class MonthBills extends _$MonthBills {
       }
     }
     if (missing.isNotEmpty) {
-      kept._askedAt = ref.read(clockProvider).now();
+      kept._askedAt = ref.read(realClockProvider).now();
       final sign = ref.read(billedChangeProvider);
       final queries = ref.read(invoiceQueriesProvider);
       var before = Future<void>.value();
@@ -145,7 +145,7 @@ class MonthBills extends _$MonthBills {
 
   /// One request that asks for nobody by name, so only who left is answered.
   void _askLeft() {
-    state._askedAt = ref.read(clockProvider).now();
+    state._askedAt = ref.read(realClockProvider).now();
     _keepLeft(ref.read(billedChangeProvider), [_ask(ref.read(invoiceQueriesProvider), const {})]);
   }
 

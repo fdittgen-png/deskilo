@@ -41,7 +41,7 @@ Future<void> _pump(WidgetTester tester, FakeTaxReferenceRepository store,
       taxReferenceRepositoryProvider.overrideWithValue(store),
       taxReferenceBundleLoaderProvider
           .overrideWithValue(() async => const TaxReferenceSet([])),
-      clockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 10, 13))),
+      clockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 10, 13))), realClockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 10, 13))),
     ],
     child: MaterialApp(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
