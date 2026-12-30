@@ -283,7 +283,7 @@ bool _appendsSubject(WorkspaceEvent event) {
   if (namesMember ||
       event.type == EventType.paymentInstructionsChange ||
       event.type == EventType.settlementReview ||
-      (event.type == EventType.memberJoin && event.payload['from_workspace_name'] is! String) ||
+      (event.type == EventType.memberJoin && event.joinedFrom == null) ||
       event.type == EventType.kioskDevice ||
       event.type == EventType.credentialChange ||
       event.type == EventType.paymentAttemptUnreadable ||

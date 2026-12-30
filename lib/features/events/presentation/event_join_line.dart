@@ -9,7 +9,7 @@ import 'event_person_name.dart';
 /// The line of a member who joins. For a member of another house of the organisation it says from where, and whether this
 /// house's welcome decided it (#4008).
 String memberJoinLine(AppLocalizations l10n, WorkspaceEvent event, String actor, Map<String, String> names) {
-  final from = event.payload['from_workspace_name'];
-  if (from is! String) return l10n.eventMemberJoinOf(eventPersonName(l10n, names, event.subjectMemberId));
+  final from = event.joinedFrom;
+  if (from == null) return l10n.eventMemberJoinOf(eventPersonName(l10n, names, event.subjectMemberId));
   return event.houseWelcomed ? l10n.eventHouseJoinWelcomed(actor, from) : l10n.eventHouseJoinAsked(actor, from);
 }
