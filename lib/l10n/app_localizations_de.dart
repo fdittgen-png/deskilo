@@ -342,7 +342,8 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get accessRuleEvents => 'Sie, das handelnde Mitglied und die Admins.';
+  String get accessRuleEvents =>
+      'Sie, die handelnde Person, alle, deren Rolle diese Art von Ereignis zeigt, und alle, die darüber entscheiden.';
 
   @override
   String accessRuleManagedProfile(String people) {
@@ -16904,6 +16905,15 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String depositInCollective(String number) {
+    return 'Diese Anzahlungsrechnung steckt in der Sammelrechnung $number. Die Zahlung wird dort verlangt und erfasst.';
+  }
+
+  @override
+  String get depositInCollectiveUnnamed =>
+      'Diese Anzahlungsrechnung steckt in einer Sammelrechnung. Die Zahlung wird dort verlangt und erfasst.';
+
+  @override
   String get deskCustomerBookingCancelled => 'Storniert';
 
   @override
@@ -30088,6 +30098,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get instanceJobKindNoticeDelivery =>
       'Zustellung einer Nachricht zu einem Kurs';
+
+  @override
+  String get instanceJobKindPass => 'Karte für Kurse';
 
   @override
   String get instanceJobKindPerson => 'Konto';
@@ -43806,6 +43819,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderHistoryTitle => 'Verlauf';
 
   @override
+  String orderInCollective(String number) {
+    return 'Die Rechnung steckt in der Sammelrechnung $number. Die Zahlung wird dort verlangt und erfasst.';
+  }
+
+  @override
+  String get orderInCollectiveUnnamed =>
+      'Die Rechnung steckt in einer Sammelrechnung. Die Zahlung wird dort verlangt und erfasst.';
+
+  @override
   String orderIncomplete(String missing) {
     return 'Der Auftrag ist noch nicht vollständig: $missing.';
   }
@@ -43902,6 +43924,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderPaymentBack => 'Zurück zum Auftrag';
 
   @override
+  String orderPaymentCollected(String number) {
+    return 'Die Rechnung dieses Auftrags steckt in der Sammelrechnung $number. Erfassen Sie die Zahlung dort.';
+  }
+
+  @override
+  String get orderPaymentCollectedUnnamed =>
+      'Die Rechnung dieses Auftrags steckt in einer Sammelrechnung. Erfassen Sie die Zahlung dort.';
+
+  @override
   String orderPaymentGivenUp(String paid, String givenUp) {
     return '$paid bezahlt, $givenUp erlassen';
   }
@@ -43927,6 +43958,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get orderPaymentNotRecorded => 'Die Zahlung wurde nicht erfasst.';
+
+  @override
+  String get orderPaymentPartly => 'Teilweise bezahlt';
+
+  @override
+  String get orderPaymentPartlyGivenUp =>
+      'Teilweise bezahlt, der Rest erlassen';
 
   @override
   String orderPaymentUnpaid(String amount) {
@@ -44726,6 +44764,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get otherOrderCheckEnded =>
       'Die Verbindung endete, während die Bestellung unterwegs war. Fragen Sie das andere Unternehmen, ob es die Bestellung hat, bevor noch etwas gesendet wird.';
+
+  @override
+  String get otherOrderCheckEnough =>
+      'Der Lieferant nimmt keine weitere Bestellung an, bis einige der offenen beantwortet sind. Sie können diese später noch einmal senden.';
 
   @override
   String get otherOrderCheckLines =>
@@ -60834,6 +60876,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'nachlass, preisnachlass, prozente';
 
   @override
+  String get searchWordsSettingSalesOpenOrdersPerConnection =>
+      'höchstzahl aufträge, zu viele bestellungen, bestellungen von anderen servern, unbeantwortete aufträge';
+
+  @override
   String get searchWordsSettingSalesPartialDelivery =>
       'teillieferung, nachlieferung, rückstand';
 
@@ -65388,6 +65434,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der höchste Rabatt in Prozent, der auf einen ganzen Kundenauftrag gegeben werden darf. 100 setzt keine Grenze, 0 erlaubt keinen. Ein höherer wird abgelehnt, außer dem, mit dem ein Auftrag bereits bestätigt wurde.';
 
   @override
+  String get settingHintSalesOpenOrdersPerConnection =>
+      'Wie viele Aufträge eines Kunden auf einem anderen Server gleichzeitig auf Ihre Antwort warten können. Warten so viele, wird der nächste nicht angenommen; der Kunde liest, warum, und kann ihn später noch einmal senden. Eine kleinere Zahl lässt die wartenden Aufträge, wie sie sind.';
+
+  @override
   String get settingHintSalesPartialDelivery =>
       'Aus: Ein Auftrag wird in einer Lieferung mit allem, was offen ist, geliefert, sofern Kundengruppe, Kunde, Auftrag oder Zeile nichts anderes sagen.';
 
@@ -66220,6 +66270,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelSalesMaxOrderDiscount =>
       'Höchster Rabatt auf einen Auftrag';
+
+  @override
+  String get settingLabelSalesOpenOrdersPerConnection =>
+      'Offene Aufträge je Verbindung';
 
   @override
   String get settingLabelSalesPartialDelivery => 'Aufträge in Teilen liefern';

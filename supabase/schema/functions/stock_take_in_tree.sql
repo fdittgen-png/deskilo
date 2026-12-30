@@ -12,7 +12,7 @@ declare
   b record;
   v_take numeric;
   v_tracked boolean;
-  v_today date := (now() at time zone coalesce(
+  v_today date := (public.business_now(p_workspace_id) at time zone coalesce(
     (select nullif(w.timezone, '') from public.workspaces w where w.id = p_workspace_id), 'UTC'))::date;
   v_expired numeric;
 begin

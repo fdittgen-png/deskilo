@@ -10,10 +10,10 @@ declare
   v_me uuid := public.stock_ops_actor(p_workspace_id);
   v_digest text;
   v_done jsonb;
-  v_at timestamptz := coalesce(p_occurred_at, now());
+  v_at timestamptz := coalesce(p_occurred_at, public.business_now(p_workspace_id));
 begin
   perform public.stock_command_args(p_request_id, p_lines);
-  if v_at > now() + interval '5 minutes' then raise exception 'a command is not in the future' using errcode = 'DKG07'; end if;
+  if v_at > public.business_now(p_workspace_id) + interval '5 minutes' then raise exception 'a command is not in the future' using errcode = 'DKG07'; end if;
   v_digest := md5('transfer|' || coalesce(p_occurred_at::text, '') || '|' || p_lines::text);
   v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'stock_transfer', v_digest);
   if v_done is not null then return v_done; end if;

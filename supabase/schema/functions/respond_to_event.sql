@@ -114,7 +114,7 @@ begin
   end if;
 
   if not p_accept then
-    update public.events set status = 'rejected', decided_at = now()
+    update public.events set status = 'rejected', decided_at = public.business_now(v_event.workspace_id)
       where id = p_event_id;
     if v_event.reservation_id is not null then
       update public.reservations set status = 'cancelled'
@@ -157,7 +157,7 @@ begin
       and d.member_id = v_event.subject_member_id);
 
   if v_subject_ok and public.request_has_its_yeses(v_event) then
-    update public.events set status = 'confirmed', decided_at = now()
+    update public.events set status = 'confirmed', decided_at = public.business_now(v_event.workspace_id)
       where id = p_event_id;
 
     if v_event.type in ('payment','expense','service_charge') then
@@ -202,7 +202,7 @@ begin
               payment_ledger_id = jr.payment_ledger_id,
               credit_ledger_id =
                 coalesce(jr.credit_ledger_id, m.credit_ledger_id),
-              matched_at = now(),
+              matched_at = public.business_now(v_event.workspace_id),
               by_name = jr.by_name
           from public.invoice_match_payments jr
           where jr.event_id = v_event.id
@@ -214,7 +214,7 @@ begin
           and status in ('reserved','checked_in','completed');
     elsif v_event.type = 'invoice_writeoff' then
       update public.invoice_matches
-        set writeoff_at = now(), writeoff_event_id = v_event.id
+        set writeoff_at = public.business_now(v_event.workspace_id), writeoff_event_id = v_event.id
         where invoice_id = (v_event.payload->>'invoice_id')::uuid
           and resolution = 'under_accepted' and writeoff_at is null;
     end if;

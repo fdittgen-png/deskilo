@@ -181,7 +181,7 @@
       }
     }
   },
-  "accessRuleEvents": "Vous, le membre qui a agi, et les admins.",
+  "accessRuleEvents": "Vous, la personne qui a agi, celles dont le rôle montre ce type d'événement et celles qui en décident.",
   "@accessRuleEvents": {
     "description": "#718/#719 - calendar hub"
   },
@@ -8494,6 +8494,19 @@
   "depositHoldPartly": "La facture d’acompte {number} n’est payée qu’en partie : {amount} restent dus. Le solde peut être facturé dès qu’elle est entièrement payée, ou annulée par un avoir.",
   "depositHoldRateChanged": "Le taux de TVA de cette vente a changé et la facture d'acompte porte l'ancien taux : l'application ne peut donc pas établir la facture finale. Un conseiller fiscal peut dire comment facturer cette vente.",
   "depositHoldUnpaid": "La facture d’acompte {number} n’est pas encore payée : {amount} restent dus. Le solde peut être facturé dès qu’elle est payée, ou annulée par un avoir.",
+  "depositInCollective": "Cette facture d’acompte est dans la facture regroupée {number}. Le paiement y est demandé et enregistré.",
+  "@depositInCollective": {
+    "description": "beside a deposit of a quote or an order: its invoice was taken into a collective invoice, whose number is a reference and arrives as printed; the button below opens it",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "depositInCollectiveUnnamed": "Cette facture d’acompte est dans une facture regroupée. Le paiement y est demandé et enregistré.",
+  "@depositInCollectiveUnnamed": {
+    "description": "the same for a reader who may not open the collective invoice, or when its number is unknown"
+  },
   "deskCustomerBookingCancelled": "Annulée",
   "deskCustomerBookingCancelledLate": "Annulée tardivement",
   "deskCustomerBookingUnnamed": "Séance",
@@ -14976,6 +14989,7 @@
   "instanceJobKindMembershipSnapshot": "Liste des adhésions pour un autre serveur",
   "instanceJobKindNotice": "Message sur un cours",
   "instanceJobKindNoticeDelivery": "Envoi d'un message sur un cours",
+  "instanceJobKindPass": "Carte de cours",
   "instanceJobKindPerson": "Compte",
   "instanceJobKindPlacePurchase": "Achat d'une place de cours",
   "instanceJobKindReminderAttempt": "Rappel de paiement",
@@ -22191,6 +22205,19 @@
   },
   "orderHistoryEarlier": "Afficher les précédents",
   "orderHistoryTitle": "Historique",
+  "orderInCollective": "Sa facture est dans la facture regroupée {number}. Le paiement y est demandé et enregistré.",
+  "@orderInCollective": {
+    "description": "on the page of an order: its invoice was taken into a collective invoice, whose number is a reference and arrives as printed; the button below opens it",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderInCollectiveUnnamed": "Sa facture est dans une facture regroupée. Le paiement y est demandé et enregistré.",
+  "@orderInCollectiveUnnamed": {
+    "description": "the same for a reader who may not open the collective invoice, or when its number is unknown"
+  },
   "orderIncomplete": "La commande n'est pas encore complète : {missing}.",
   "orderInvoice": "Facturer cette commande",
   "@orderInvoice": {
@@ -22241,6 +22268,19 @@
   "orderPageTitle": "Commande {number}",
   "orderPaymentAlreadySent": "La réponse au premier paiement envoyé s'est perdue, et il est peut-être déjà enregistré. Rien de plus n'a été enregistré maintenant. Revenez à la commande et regardez ses paiements avant d'en enregistrer un autre.",
   "orderPaymentBack": "Revenir à la commande",
+  "orderPaymentCollected": "La facture de cette commande est dans la facture regroupée {number}. Enregistrez le paiement sur celle-ci.",
+  "@orderPaymentCollected": {
+    "description": "Refusal DKQ03: a payment was entered on an order whose invoice is in a collective invoice, whose number is a reference and arrives as printed",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderPaymentCollectedUnnamed": "La facture de cette commande est dans une facture regroupée. Enregistrez le paiement sur celle-ci.",
+  "@orderPaymentCollectedUnnamed": {
+    "description": "the same refusal when the number of the collective invoice did not arrive"
+  },
   "orderPaymentGivenUp": "{paid} payés, {givenUp} abandonnés",
   "@orderPaymentGivenUp": {
     "description": "an invoiced order whose invoice was paid in part and the rest given up: what was paid and what was given up, as money",
@@ -22259,6 +22299,14 @@
   "orderPaymentMethodLine": "Moyen de paiement : {method}",
   "orderPaymentMethodNone": "Aucun",
   "orderPaymentNotRecorded": "Le paiement n'a pas été enregistré.",
+  "orderPaymentPartly": "Payée en partie",
+  "@orderPaymentPartly": {
+    "description": "the payment of an order whose invoice is in a collective invoice that is partly paid; no amount, for the part is not divided among the invoices in it"
+  },
+  "orderPaymentPartlyGivenUp": "Payée en partie, le reste abandonné",
+  "@orderPaymentPartlyGivenUp": {
+    "description": "the payment of an order whose invoice is in a collective invoice that was partly paid and whose rest was given up; no amount, for neither is divided"
+  },
   "orderPaymentUnpaid": "Non payée · {amount} restant",
   "orderPaymentUnreached": "La réponse n'est pas revenue : on ne sait pas si le paiement a été enregistré. Appuyez de nouveau sur le bouton sans rien changer : le même paiement n'est jamais enregistré deux fois. Ou revenez à la commande pour voir où elle en est.",
   "orderPaymentVoid": "Facture annulée",
@@ -22495,6 +22543,7 @@
   "otherOrderCheckCancelled": "Cette commande était confirmée, puis elle a été annulée ici. L'autre entreprise ne l'apprend pas d'elle-même : prévenez-la.",
   "otherOrderCheckCurrency": "Le fournisseur prend les commandes dans une autre devise. Changez la devise, ou envoyez la commande autrement.",
   "otherOrderCheckEnded": "La connexion a pris fin alors que la commande était en route. Demandez à l'autre entreprise si elle a la commande avant tout nouvel envoi.",
+  "otherOrderCheckEnough": "Le fournisseur ne prend pas d'autre commande tant que certaines de celles en attente n'ont pas reçu de réponse. Vous pourrez renvoyer celle-ci plus tard.",
   "otherOrderCheckLines": "L'autre serveur accepte moins de lignes par commande. Répartissez-la en plusieurs commandes.",
   "otherOrderCheckMessage": "L'autre serveur n'a pas pu lire le message. Demandez aux deux exploitants de comparer leurs versions, et réglez la commande directement avec l'autre entreprise en attendant.",
   "otherOrderCheckNotTaken": "L'autre entreprise ne prend pas de commandes d'autres serveurs pour le moment. Demandez-lui de l'activer, ou envoyez la commande autrement.",
@@ -30307,6 +30356,7 @@
   "searchWordsSettingSalesDefaultDeliveryMode": "retrait en magasin, venir chercher, expédition",
   "searchWordsSettingSalesDeliveryCharges": "frais de port, frais de livraison, expédition",
   "searchWordsSettingSalesMaxOrderDiscountPercent": "réduction, rabais, ristourne",
+  "searchWordsSettingSalesOpenOrdersPerConnection": "limite de commandes, trop de commandes, commandes d'autres serveurs, commandes sans réponse",
   "searchWordsSettingSalesPartialDelivery": "livraison partielle, reliquat, reste plus tard",
   "searchWordsSettingSecurityBadgeLockoutFailures": "mauvais code, code faux, bloqué",
   "searchWordsSettingSecurityBadgePinMinLength": "mot de passe, code secret",
@@ -32366,6 +32416,7 @@
   "@settingHintSalesMaxOrderDiscount": {
     "description": "what the setting sales.max_order_discount_percent does"
   },
+  "settingHintSalesOpenOrdersPerConnection": "Combien de commandes d'un client sur un autre serveur peuvent attendre votre réponse en même temps. Quand ce nombre est atteint, la suivante n'est pas prise ; le client lit pourquoi et peut la renvoyer plus tard. Un nombre plus petit laisse telles quelles les commandes qui attendent.",
   "settingHintSalesPartialDelivery": "Désactivé : une commande part en une livraison avec tout ce qu’il en reste, sauf si le groupe de clients, le client, la commande ou une ligne dit autre chose.",
   "settingHintSecurityBadgeIdentifyPerSourceLimit": "Combien de lectures peuvent venir d’un même endroit pendant la période de verrouillage avant que la lecture ne demande d’attendre. Ce plafond peut seulement être réduit.",
   "settingHintSecurityBadgeIdentifyPerTagLimit": "Combien de fois un badge peut être lu pendant la période de verrouillage avant que la lecture ne demande d’attendre. Ce plafond peut seulement être réduit.",
@@ -32782,6 +32833,7 @@
   "@settingLabelSalesMaxOrderDiscount": {
     "description": "the name of the setting sales.max_order_discount_percent"
   },
+  "settingLabelSalesOpenOrdersPerConnection": "Commandes en attente par connexion",
   "settingLabelSalesPartialDelivery": "Livrer les commandes en plusieurs fois",
   "settingLabelSecurityBadgeIdentifyPerSourceLimit": "Lectures depuis un même endroit",
   "settingLabelSecurityBadgeIdentifyPerTagLimit": "Lectures d’un même badge",

@@ -79,7 +79,7 @@ begin
   values (v_ws, p_line_id, 'declared', v_credit.id, p_request_id, v_me)
   returning id into v_link;
   update public.bank_statement_lines
-     set payment_ledger_id = v_credit.id, matched_by_member_id = v_me, matched_at = now()
+     set payment_ledger_id = v_credit.id, matched_by_member_id = v_me, matched_at = public.business_now(v_ws)
    where id = p_line_id
   returning * into v_line;
   return jsonb_build_object('id', p_line_id, 'link_id', v_link, 'payment_ledger_id', v_credit.id,

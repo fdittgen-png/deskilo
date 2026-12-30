@@ -19,6 +19,7 @@ import 'demo_orders_domain.dart';
 import 'demo_workspace_domain.dart';
 import 'event_repository.dart';
 import 'fake_customer_order_rows.dart';
+import 'money/demo_invoice_standing.dart';
 import 'money/demo_payment_apply.dart';
 import 'money/demo_payment_day.dart';
 import 'money/demo_waiting_match.dart' show demoPaidInClosedBooks;
@@ -93,7 +94,7 @@ class DemoOrderDeposits implements QuoteDepositPort, OrderPaymentsLeftOutReader 
       final open = book
           .standingOf(orderId: o.id, quoteId: o.quoteId)
           .where((d) => credit != null && d.paymentId == credit)
-          .fold(0, (sum, d) => sum + demoStillDue(_money, book.invoiceOf(d)));
+          .fold(0, (sum, d) => sum + _dueOn(book.invoiceOf(d)));
       sum += max(0, a.amountMinor - used - open);
     }
     return sum;
@@ -123,6 +124,15 @@ class DemoOrderDeposits implements QuoteDepositPort, OrderPaymentsLeftOutReader 
 
   bool _invoices(String workspaceId) =>
       _past || (_money.functions?.isOn(WorkspaceFeature.standaloneInvoicing, workspaceId) ?? true);
+
+  /// The invoice of [o] as the money of the space holds it; null without one there.
+  Invoice? _invoiceOf(DemoOrderRow o) => _money.invoices.where((i) => i.id == o.invoice?.id).firstOrNull;
+
+  /// What the money of the space says of the invoice of [o], by the server's names; null where it does not hold one.
+  Map<String, Object?>? invoiceJson(DemoOrderRow o) => switch (_invoiceOf(o)) {
+    final invoice? => demoOrderInvoiceJson(_money, invoice),
+    null => null,
+  };
 
   /// What the order's payment says of its payments and deposits, by the server's names.
   Map<String, Object?> json(String workspaceId, DemoOrderRow o) {
@@ -185,13 +195,24 @@ class DemoOrderDeposits implements QuoteDepositPort, OrderPaymentsLeftOutReader 
     });
   }
 
-  /// Refuses while a deposit of [o] is unpaid: its money is recorded on that invoice, never on a second document.
+  /// What is still to be paid on the deposit [invoice]: what may be collected on it, or its own amount until the collective
+  /// invoice that took it is paid.
+  int _dueOn(Invoice invoice) {
+    final standing = demoInvoiceStanding(_money, invoice);
+    return standing.collector == null ? demoStillDue(_money, invoice) : standing.open;
+  }
+
+  /// Refuses while a deposit of [o] is unpaid: its money is recorded on that invoice, or on the collective invoice that took
+  /// it, never on a second document.
   void _refuseUnpaid(DemoOrderRow o) {
     for (final d in _commands.deposits.standingOf(orderId: o.id, quoteId: o.quoteId)) {
       final invoice = _commands.deposits.invoiceOf(d);
-      final due = demoStillDue(_money, invoice);
+      final due = _dueOn(invoice);
       if (due > 0) {
-        throw OrderRefusal(OrderRefusalKind.depositUnpaid, missing: [invoice.number, '$due']);
+        throw OrderRefusal(
+          OrderRefusalKind.depositUnpaid,
+          missing: [demoInvoiceStanding(_money, invoice).collector?.number ?? invoice.number, '$due'],
+        );
       }
     }
   }
@@ -199,6 +220,12 @@ class DemoOrderDeposits implements QuoteDepositPort, OrderPaymentsLeftOutReader 
   /// Refuses a payment of [amount] that [o] does not take, for the page and for the command alike.
   void _refusePayment(DemoOrderRow o, int amount) {
     if (o.kind.type == OrderType.returnOrder) throw const OrderRefusal(OrderRefusalKind.returnNotMoved);
+    // the money of an invoice that was taken into a collective one is recorded there
+    if (_invoiceOf(o) case final invoice?) {
+      if (demoInvoiceStanding(_money, invoice).collector case final collector?) {
+        throw OrderRefusal(OrderRefusalKind.collected, missing: [collector.number]);
+      }
+    }
     if (o.status != OrderStatus.confirmed || o.invoice != null) throw const OrderRefusal(OrderRefusalKind.state);
     if (_inForce(o).currencyOr(_orders.currency) != _orders.currency) {
       throw const OrderRefusal(OrderRefusalKind.incomplete, missing: ['currency']);

@@ -132,7 +132,7 @@ begin
                              'ledger_reversal_id', v_reversal_ledger, 'amount_cents', v_pay.amount_cents,
                              'resolution', v_pay.resolution, 'original_event_id', v_pay.event_id,
                              'receipt_id', v_pay_rcpt.id),
-          'applied', now());
+          'applied', public.business_now(p_workspace_id));
   delete from public.invoice_match_payments p where p.invoice_id = v_inv.id and p.payment_ledger_id = v_ledger.id;
   if v_rest.invoice_id is null then
     delete from public.invoice_matches m where m.invoice_id = v_inv.id;
@@ -151,7 +151,7 @@ begin
   v_left := public.invoice_still_due_cents(v_inv.id);
 
   v_frozen := jsonb_build_object(
-    'version', 1, 'kind', 'payment', 'number', v_number, 'currency', v_pay_rcpt.currency, 'issued_at', now(), 'tax_point', v_today,
+    'version', 1, 'kind', 'payment', 'number', v_number, 'currency', v_pay_rcpt.currency, 'issued_at', public.business_now(p_workspace_id), 'tax_point', v_today,
     'source', jsonb_build_object('kind', 'invoice', 'ref', v_inv.id),
     'reverses', jsonb_build_object('invoice_id', v_inv.id, 'invoice_number', v_inv.number, 'paid_minor', v_amount::text,
                                    'due_after_minor', v_left::text, 'ledger_id', v_ledger.id,
@@ -169,12 +169,12 @@ begin
                                        frozen, total_minor, tax_minor, operation_id, fiscal_assumption, created_by_member_id,
                                        finalized_by_member_id, finalized_at, till_session_id, corrects_receipt_id)
   values (p_workspace_id, 'finalized', 'payment', v_pay_rcpt.currency, v_pay_rcpt.financial_subject_id, 'invoice', v_inv.id::text,
-          v_number, v_frozen, v_amount, 0, v_op.id, v_op.regime, v_me, v_me, now(), v_sess.id, v_pay_rcpt.id)
+          v_number, v_frozen, v_amount, 0, v_op.id, v_op.regime, v_me, v_me, public.business_now(p_workspace_id), v_sess.id, v_pay_rcpt.id)
   returning id into v_receipt;
   -- the same tenders, paid back
   insert into public.counter_tenders (workspace_id, receipt_id, part, kind, amount_minor, state, request_id, resolved_at,
                                       recorded_by_member_id)
-  select p_workspace_id, v_receipt, t.part, t.kind, t.amount_minor, 'accepted', p_request_id, now(), v_me
+  select p_workspace_id, v_receipt, t.part, t.kind, t.amount_minor, 'accepted', p_request_id, public.business_now(p_workspace_id), v_me
     from public.counter_tenders t where t.receipt_id = v_pay_rcpt.id and t.state = 'accepted' order by t.part;
   insert into public.counter_payment_reversals (workspace_id, payment_receipt_id, reversal_receipt_id, invoice_id,
                                                 payment_ledger_id, ledger_reversal_id, reversal_event_id, amount_minor,

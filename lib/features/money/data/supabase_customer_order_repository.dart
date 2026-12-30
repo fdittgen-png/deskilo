@@ -407,6 +407,10 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
     final words = (failure.details ?? '').split(',');
     return switch (failure.code) {
       DkCode.dkq23 => unpaidDepositRefusal(facts),
+      DkCode.dkq03 when facts?.stringOrNull('reason') == 'collected' => OrderRefusal(
+        OrderRefusalKind.collected,
+        missing: [?facts?.stringOrNull('number')],
+      ),
       DkCode.dkq02 when facts?.raw('vat_minor') != null => const OrderRefusal(OrderRefusalKind.depositVatChanged),
       DkCode.dkq16 when confirming && words.first == RestRefusalWords.advance => OrderRefusal(
         OrderRefusalKind.belowDeposits,

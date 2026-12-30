@@ -28,6 +28,6 @@ begin
   if v_intent.status <> 'created' then
     raise exception 'this payment is no longer being processed' using errcode = 'DKC10';
   end if;
-  update public.payment_intents set claim_withdrawn_at = now() where id = p_intent;
+  update public.payment_intents set claim_withdrawn_at = public.business_now(v_intent.workspace_id) where id = p_intent;
 end;
 $function$

@@ -16,7 +16,7 @@ declare
   v_reminder_id uuid;
   v_intent_id uuid;
   v_total int := 0;
-  v_started timestamptz := clock_timestamp();
+  v_started timestamptz := clock_timestamp(); -- real time: how long the job took
   v_failures jsonb := '[]'::jsonb;
 begin
   if auth.uid() is not null then
@@ -41,7 +41,7 @@ begin
       if p_workspace_id is null then
         -- what every invoice of the business reads: unreadable, it is one failure of the business and not one of each invoice
         perform (v_ws.dunning_rules ->> 'levels')::int, (v_ws.dunning_rules ->> 'between_days')::int,
-                now() at time zone coalesce(nullif(v_ws.timezone, ''), 'UTC');
+                public.business_now(v_ws.id) at time zone coalesce(nullif(v_ws.timezone, ''), 'UTC');
       end if;
     exception when others then
       if p_workspace_id is not null or public.maintenance_run_ends(sqlstate) then raise; end if;

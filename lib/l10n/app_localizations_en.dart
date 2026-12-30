@@ -339,7 +339,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get accessRuleEvents => 'You, the member who acted, and the admins.';
+  String get accessRuleEvents =>
+      'You, the person who acted, whoever may see this kind of event by their role, and whoever decides on it.';
 
   @override
   String accessRuleManagedProfile(String people) {
@@ -16751,6 +16752,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String depositInCollective(String number) {
+    return 'This deposit invoice is in collective invoice $number. The payment is asked and recorded there.';
+  }
+
+  @override
+  String get depositInCollectiveUnnamed =>
+      'This deposit invoice is in a collective invoice. The payment is asked and recorded there.';
+
+  @override
   String get deskCustomerBookingCancelled => 'Cancelled';
 
   @override
@@ -29779,6 +29789,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get instanceJobKindNoticeDelivery =>
       'Delivery of a message about a class';
+
+  @override
+  String get instanceJobKindPass => 'Pass for classes';
 
   @override
   String get instanceJobKindPerson => 'Account';
@@ -43383,6 +43396,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderHistoryTitle => 'History';
 
   @override
+  String orderInCollective(String number) {
+    return 'Its invoice is in collective invoice $number. The payment is asked and recorded there.';
+  }
+
+  @override
+  String get orderInCollectiveUnnamed =>
+      'Its invoice is in a collective invoice. The payment is asked and recorded there.';
+
+  @override
   String orderIncomplete(String missing) {
     return 'The order is not complete yet: $missing.';
   }
@@ -43478,6 +43500,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderPaymentBack => 'Back to the order';
 
   @override
+  String orderPaymentCollected(String number) {
+    return 'The invoice of this order is in collective invoice $number. Record the payment there.';
+  }
+
+  @override
+  String get orderPaymentCollectedUnnamed =>
+      'The invoice of this order is in a collective invoice. Record the payment there.';
+
+  @override
   String orderPaymentGivenUp(String paid, String givenUp) {
     return '$paid paid, $givenUp given up';
   }
@@ -43503,6 +43534,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orderPaymentNotRecorded => 'The payment was not recorded.';
+
+  @override
+  String get orderPaymentPartly => 'Partly paid';
+
+  @override
+  String get orderPaymentPartlyGivenUp => 'Partly paid, the rest given up';
 
   @override
   String orderPaymentUnpaid(String amount) {
@@ -44296,6 +44333,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get otherOrderCheckEnded =>
       'The connection ended while the order was under way. Ask the other business whether they have the order before anything is sent again.';
+
+  @override
+  String get otherOrderCheckEnough =>
+      'The supplier takes no further order until some of the open ones are answered. You can send this one again later.';
 
   @override
   String get otherOrderCheckLines =>
@@ -60234,6 +60275,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'rebate, price reduction';
 
   @override
+  String get searchWordsSettingSalesOpenOrdersPerConnection =>
+      'order limit, too many orders, orders from other servers, unanswered orders';
+
+  @override
   String get searchWordsSettingSalesPartialDelivery => 'back order, rest later';
 
   @override
@@ -64749,6 +64794,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The largest discount, in percent, that may be given on a whole sales order. 100 sets no limit; 0 allows none. A larger one is refused, except the one an order was already confirmed with.';
 
   @override
+  String get settingHintSalesOpenOrdersPerConnection =>
+      'How many orders of one customer on another server may wait for your answer at the same time. When as many wait, the next one is not taken; the customer reads why and can send it again later. A lower number leaves the orders that wait as they are.';
+
+  @override
   String get settingHintSalesPartialDelivery =>
       'Off: an order leaves in one delivery with all that is left of it, unless its customer group, its customer, the order or one of its lines says otherwise.';
 
@@ -65570,6 +65619,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelSalesMaxOrderDiscount =>
       'Largest discount on an order';
+
+  @override
+  String get settingLabelSalesOpenOrdersPerConnection =>
+      'Open orders per connection';
 
   @override
   String get settingLabelSalesPartialDelivery => 'Deliver orders in parts';

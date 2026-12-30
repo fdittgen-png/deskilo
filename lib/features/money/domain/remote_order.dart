@@ -36,6 +36,9 @@ enum RemoteOrderCheck {
   currencyDiffers({'currency_differs'}),
   tooManyLines({'too_many_lines'}),
   orderRefused({'order_refused'}),
+
+  /// As many orders wait at the supplier as it takes at one time: the same order can be sent again later.
+  enoughOpenOrders({'too_many_open_orders'}),
   liveWithTest({'environment_differs'}),
 
   /// The other server could not read the message, or this app does not know the reason.

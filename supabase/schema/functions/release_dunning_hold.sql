@@ -14,7 +14,7 @@ begin
     raise exception 'only whoever issues the invoices of this space releases a hold';
   end if;
   update public.invoice_dunning_holds
-     set released_at = now(), released_by = auth.uid()
+     set released_at = public.business_now(v_ws), released_by = auth.uid()
    where invoice_id = p_invoice_id and released_at is null;
   if not found then
     raise exception 'this invoice is not on hold';

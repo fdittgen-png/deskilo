@@ -6,6 +6,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
 import '../../../core/failure/app_failure.dart';
+import 'order_collective.dart';
 import 'quote_conversion.dart';
 import 'standalone_missing.dart';
 
@@ -54,6 +55,7 @@ class QuoteDeposit {
     this.askedOn,
     this.dueOn,
     this.paidOn,
+    this.collective,
   });
 
   factory QuoteDeposit.fromJson(JsonReader r) => QuoteDeposit(
@@ -71,6 +73,7 @@ class QuoteDeposit {
     askedOn: r.dateTimeOrNull('asked_on'),
     dueOn: r.dateTimeOrNull('due_on'),
     paidOn: r.dateTimeOrNull('paid_on'),
+    collective: OrderCollective.maybeFromJson(r.objectOrNull('collective')),
   );
 
   /// The deposit [r] says, null without one: a server of the last release does not send the key.
@@ -94,7 +97,7 @@ class QuoteDeposit {
   /// What of it was given up: neither paid nor asked for any more.
   final int givenUpCents;
 
-  /// What confirmed money still leaves open.
+  /// What confirmed money still leaves open; the whole amount while a part payment of its [collective] invoice is not divided.
   final int dueCents;
   final QuoteDepositState state;
   final DateTime? askedOn;
@@ -102,6 +105,12 @@ class QuoteDeposit {
 
   /// The day of the last confirmed payment; null until it is paid.
   final DateTime? paidOn;
+
+  /// The collective invoice it was taken into, where its money is recorded; null while it stands alone.
+  final OrderCollective? collective;
+
+  /// Whether what is left of this deposit alone is known: a part payment of a collective invoice is nobody's in particular.
+  bool get amountsKnown => collective?.divided ?? true;
 }
 
 /// Why the deposit that stands on a quote holds up the invoice of the rest.

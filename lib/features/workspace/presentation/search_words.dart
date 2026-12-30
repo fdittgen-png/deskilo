@@ -39,6 +39,7 @@ String? _settingWordsFromS(AppLocalizations l10n, String key) => switch (key) {
   'sales.default_delivery_mode' => l10n.searchWordsSettingSalesDefaultDeliveryMode,
   'sales.delivery_charges' => l10n.searchWordsSettingSalesDeliveryCharges,
   'sales.max_order_discount_percent' => l10n.searchWordsSettingSalesMaxOrderDiscountPercent,
+  'sales.open_orders_per_connection' => l10n.searchWordsSettingSalesOpenOrdersPerConnection,
   'sales.partial_delivery' => l10n.searchWordsSettingSalesPartialDelivery,
   'security.badge_lockout_failures' => l10n.searchWordsSettingSecurityBadgeLockoutFailures,
   'security.badge_pin_min_length' => l10n.searchWordsSettingSecurityBadgePinMinLength,

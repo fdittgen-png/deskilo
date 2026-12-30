@@ -46,14 +46,14 @@ begin
       client_serial_number = p_answer ->> 'client_serial_number',
       qr_code_data = p_answer ->> 'qr_code_data'
      where id = v_tx.id returning * into v_tx;
-    update public.counter_tse_outages set ended_at = coalesce(v_tx.time_end, now())
+    update public.counter_tse_outages set ended_at = coalesce(v_tx.time_end, now()) -- real time: an outage lasts real hours
      where workspace_id = p_workspace_id and till_id = v_tx.till_id and ended_at is null;
   elsif p_state = 'failed' then
     select o.id into v_outage from public.counter_tse_outages o
      where o.workspace_id = p_workspace_id and o.till_id = v_tx.till_id and o.ended_at is null;
     if v_outage is null then
       insert into public.counter_tse_outages (workspace_id, till_id, started_at, reason)
-      values (p_workspace_id, v_tx.till_id, now(), left(coalesce(nullif(p_answer ->> 'reason', ''), 'unreachable'), 500))
+      values (p_workspace_id, v_tx.till_id, now(), left(coalesce(nullif(p_answer ->> 'reason', ''), 'unreachable'), 500)) -- real time: an outage lasts real hours
       returning id into v_outage;
     end if;
     update public.counter_tse_transactions set state = 'failed', outage_id = v_outage,

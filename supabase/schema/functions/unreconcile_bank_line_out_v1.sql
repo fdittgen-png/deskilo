@@ -77,7 +77,7 @@ begin
      booking_date, value_date, reason, request_id, actor_member_id)
   values (v_ws, v_line.id, v_pay.id,
           case when v_further.id is null then v_line.matched_by_member_id else v_further.actor_member_id end,
-          case when v_further.id is null then v_line.matched_at else v_further.created_datetime end,
+          case when v_further.id is null then v_line.matched_at else coalesce(v_further.happened_at, v_further.created_datetime) end,
           v_pay.booking_date, v_pay.value_date, left(btrim(p_reason), 300), p_request_id, v_me)
   returning id into v_id;
   if v_further.id is not null then
@@ -91,7 +91,7 @@ begin
     end if;
     update public.bank_statement_lines
        set outgoing_payment_id = v_next.outgoing_payment_id, matched_by_member_id = v_next.actor_member_id,
-           matched_at = v_next.created_datetime
+           matched_at = coalesce(v_next.happened_at, v_next.created_datetime)
      where id = v_line.id;
   end if;
   select * into v_line from public.bank_statement_lines where id = p_line_id;

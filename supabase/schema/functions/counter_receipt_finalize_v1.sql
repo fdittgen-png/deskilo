@@ -166,7 +166,7 @@ begin
   v_regime := coalesce(public.setting_value(p_workspace_id, 'counter.fiscal_obligation') #>> '{}', 'register_required');
   v_frozen := jsonb_build_object(
     'version', 1, 'number', v_number, 'currency', v_rec.currency, 'price_basis', v_rec.price_basis,
-    'issued_at', now(), 'tax_point', v_tp,
+    'issued_at', public.business_now(p_workspace_id), 'tax_point', v_tp,
     'lines', (select jsonb_agg(x -> 'line') from jsonb_array_elements(v_calc -> 'lines') x),
     'totals', v_calc -> 'totals', 'tax_breakdown', v_breakdown,
     'source', jsonb_build_object('kind', v_rec.source_kind, 'ref', v_rec.source_ref),
@@ -188,7 +188,7 @@ begin
     v_part := v_part + 1;
     insert into public.counter_tenders (workspace_id, receipt_id, part, kind, amount_minor, state, request_id, resolved_at, recorded_by_member_id,
                                         cash_given_minor, change_minor)
-    values (p_workspace_id, v_rec.id, v_part, v_t ->> 'kind', (v_t ->> 'amount_minor')::bigint, 'accepted', p_request_id, now(), v_me,
+    values (p_workspace_id, v_rec.id, v_part, v_t ->> 'kind', (v_t ->> 'amount_minor')::bigint, 'accepted', p_request_id, public.business_now(p_workspace_id), v_me,
             (v_t ->> 'cash_given_minor')::bigint, (v_t ->> 'cash_given_minor')::bigint - (v_t ->> 'amount_minor')::bigint);
   end loop;
   -- goods: the movements of each goods line through the one stock path, in this transaction and under this request id,
@@ -259,13 +259,13 @@ begin
   -- #4478: under a request id of their own, derived from the sale's: a movement is keyed by its request and line
   if jsonb_array_length(v_back) > 0 then
     perform set_config('deskilo.counter_links', 'on', true);
-    perform public.stock_apply_lines(p_workspace_id, v_me, md5(p_request_id::text || ':deposit_return')::uuid, v_back, 'return_in', now(),
+    perform public.stock_apply_lines(p_workspace_id, v_me, md5(p_request_id::text || ':deposit_return')::uuid, v_back, 'return_in', public.business_now(p_workspace_id),
                                      jsonb_build_object('counter_receipt_id', v_rec.id), 'generic');
     perform set_config('deskilo.counter_links', 'off', true);
   end if;
   if jsonb_array_length(v_goods) > 0 then
     perform set_config('deskilo.counter_links', 'on', true);
-    perform public.stock_apply_lines(p_workspace_id, v_me, p_request_id, v_goods, 'sale', now(),
+    perform public.stock_apply_lines(p_workspace_id, v_me, p_request_id, v_goods, 'sale', public.business_now(p_workspace_id),
                                      jsonb_build_object('counter_receipt_id', v_rec.id), 'generic');
     perform set_config('deskilo.counter_links', 'off', true);
     -- #4436: what each goods line took, frozen with it while the receipt is still a draft
@@ -283,7 +283,7 @@ begin
       (select jsonb_agg(x.frozen - 'input' order by x.line_no) from public.counter_receipt_lines x where x.receipt_id = v_rec.id));
   end if;
   update public.counter_receipts set state = 'finalized', number = v_number, frozen = v_frozen, total_minor = v_total, tax_minor = v_tax,
-         operation_id = v_op.id, fiscal_assumption = v_regime, finalized_by_member_id = v_me, finalized_at = now()
+         operation_id = v_op.id, fiscal_assumption = v_regime, finalized_by_member_id = v_me, finalized_at = public.business_now(p_workspace_id)
    where id = v_rec.id;
   v_result := jsonb_build_object('receipt_id', v_rec.id, 'number', v_number, 'currency', v_rec.currency,
     'totals', v_calc -> 'totals', 'tenders', (select count(*) from public.counter_tenders t where t.receipt_id = v_rec.id and t.state = 'accepted'),

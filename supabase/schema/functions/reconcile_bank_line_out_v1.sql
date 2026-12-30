@@ -46,7 +46,7 @@ begin
   end if;
   if v_line.outgoing_payment_id is null then
     update public.bank_statement_lines
-       set outgoing_payment_id = v_pay.id, matched_by_member_id = v_me, matched_at = now()
+       set outgoing_payment_id = v_pay.id, matched_by_member_id = v_me, matched_at = public.business_now(v_ws)
      where id = p_line_id
     returning * into v_line;
   else

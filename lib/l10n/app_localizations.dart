@@ -677,7 +677,7 @@ abstract class AppLocalizations {
   /// #718/#719 - calendar hub
   ///
   /// In en, this message translates to:
-  /// **'You, the member who acted, and the admins.'**
+  /// **'You, the person who acted, whoever may see this kind of event by their role, and whoever decides on it.'**
   String get accessRuleEvents;
 
   /// #914 access rule: profile
@@ -25211,6 +25211,18 @@ abstract class AppLocalizations {
   /// **'The deposit invoice {number} is not paid yet: {amount} is due. The rest can be invoiced once it is paid, or once it is cancelled with a credit note.'**
   String depositHoldUnpaid(String number, String amount);
 
+  /// beside a deposit of a quote or an order: its invoice was taken into a collective invoice, whose number is a reference and arrives as printed; the button below opens it
+  ///
+  /// In en, this message translates to:
+  /// **'This deposit invoice is in collective invoice {number}. The payment is asked and recorded there.'**
+  String depositInCollective(String number);
+
+  /// the same for a reader who may not open the collective invoice, or when its number is unknown
+  ///
+  /// In en, this message translates to:
+  /// **'This deposit invoice is in a collective invoice. The payment is asked and recorded there.'**
+  String get depositInCollectiveUnnamed;
+
   /// the customer's pane: a booking that was cancelled in time
   ///
   /// In en, this message translates to:
@@ -45327,6 +45339,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delivery of a message about a class'**
   String get instanceJobKindNoticeDelivery;
+
+  /// Diagnostics, Jobs, one stuck record: the kind of record pass, a pass, trial or membership for classes whose end is told.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass for classes'**
+  String get instanceJobKindPass;
 
   /// Diagnostics, Jobs, one stuck record: the kind of record person.
   ///
@@ -66330,6 +66348,18 @@ abstract class AppLocalizations {
   /// **'History'**
   String get orderHistoryTitle;
 
+  /// on the page of an order: its invoice was taken into a collective invoice, whose number is a reference and arrives as printed; the button below opens it
+  ///
+  /// In en, this message translates to:
+  /// **'Its invoice is in collective invoice {number}. The payment is asked and recorded there.'**
+  String orderInCollective(String number);
+
+  /// the same for a reader who may not open the collective invoice, or when its number is unknown
+  ///
+  /// In en, this message translates to:
+  /// **'Its invoice is in a collective invoice. The payment is asked and recorded there.'**
+  String get orderInCollectiveUnnamed;
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:
@@ -66474,6 +66504,18 @@ abstract class AppLocalizations {
   /// **'Back to the order'**
   String get orderPaymentBack;
 
+  /// Refusal DKQ03: a payment was entered on an order whose invoice is in a collective invoice, whose number is a reference and arrives as printed
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice of this order is in collective invoice {number}. Record the payment there.'**
+  String orderPaymentCollected(String number);
+
+  /// the same refusal when the number of the collective invoice did not arrive
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice of this order is in a collective invoice. Record the payment there.'**
+  String get orderPaymentCollectedUnnamed;
+
   /// an invoiced order whose invoice was paid in part and the rest given up: what was paid and what was given up, as money
   ///
   /// In en, this message translates to:
@@ -66515,6 +66557,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The payment was not recorded.'**
   String get orderPaymentNotRecorded;
+
+  /// the payment of an order whose invoice is in a collective invoice that is partly paid; no amount, for the part is not divided among the invoices in it
+  ///
+  /// In en, this message translates to:
+  /// **'Partly paid'**
+  String get orderPaymentPartly;
+
+  /// the payment of an order whose invoice is in a collective invoice that was partly paid and whose rest was given up; no amount, for neither is divided
+  ///
+  /// In en, this message translates to:
+  /// **'Partly paid, the rest given up'**
+  String get orderPaymentPartlyGivenUp;
 
   /// the chip of an invoiced order whose invoice nothing was paid on yet, with the amount still open, such as Unpaid · €345.60 open; the amount arrives formatted, in the order's currency
   ///
@@ -67594,6 +67648,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The connection ended while the order was under way. Ask the other business whether they have the order before anything is sent again.'**
   String get otherOrderCheckEnded;
+
+  /// please check: as many orders wait at the supplier as it takes at one time
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier takes no further order until some of the open ones are answered. You can send this one again later.'**
+  String get otherOrderCheckEnough;
 
   /// please check: too many lines for the other server
   ///
@@ -91445,6 +91505,12 @@ abstract class AppLocalizations {
   /// **'rebate, price reduction'**
   String get searchWordsSettingSalesMaxOrderDiscountPercent;
 
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Open orders per connection"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'order limit, too many orders, orders from other servers, unanswered orders'**
+  String get searchWordsSettingSalesOpenOrdersPerConnection;
+
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Deliver orders in parts"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -98314,6 +98380,12 @@ abstract class AppLocalizations {
   /// **'The largest discount, in percent, that may be given on a whole sales order. 100 sets no limit; 0 allows none. A larger one is refused, except the one an order was already confirmed with.'**
   String get settingHintSalesMaxOrderDiscount;
 
+  /// what the setting sales.open_orders_per_connection does
+  ///
+  /// In en, this message translates to:
+  /// **'How many orders of one customer on another server may wait for your answer at the same time. When as many wait, the next one is not taken; the customer reads why and can send it again later. A lower number leaves the orders that wait as they are.'**
+  String get settingHintSalesOpenOrdersPerConnection;
+
   /// what the setting sales.partial_delivery does
   ///
   /// In en, this message translates to:
@@ -99639,6 +99711,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Largest discount on an order'**
   String get settingLabelSalesMaxOrderDiscount;
+
+  /// the name of the setting sales.open_orders_per_connection
+  ///
+  /// In en, this message translates to:
+  /// **'Open orders per connection'**
+  String get settingLabelSalesOpenOrdersPerConnection;
 
   /// the name of the setting sales.partial_delivery
   ///

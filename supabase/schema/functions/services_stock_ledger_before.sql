@@ -56,7 +56,7 @@ begin
   if v_diff <> 0 then
     perform public.stock_apply_lines(new.workspace_id, v_actor, v_req, jsonb_build_array(jsonb_build_object(
         'item_id', new.id, 'from', case when v_diff > 0 then v_loss else v_main end, 'to', case when v_diff > 0 then v_main else v_loss end,
-        'quantity', abs(v_diff)::text, 'expired_ack', true)), 'adjustment', now(), '{}'::jsonb, 'legacy');
+        'quantity', abs(v_diff)::text, 'expired_ack', true)), 'adjustment', public.business_now(new.workspace_id), '{}'::jsonb, 'legacy');
   end if;
   perform set_config('deskilo.stock_count_edit', '', true);
   return new;

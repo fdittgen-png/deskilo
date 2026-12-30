@@ -8,7 +8,7 @@ CREATE OR REPLACE FUNCTION public.standalone_invoice_issue_core(p_workspace_id u
 AS $function$
 declare
   -- the issue instant, signed as its date (verify_invoice_signature reads issued_at::date), as 1043 does
-  v_issued timestamptz := now();
+  v_issued timestamptz := public.business_now(p_workspace_id);
   v_ws public.workspaces;
   v_subject public.members;
   v_site public.sites;

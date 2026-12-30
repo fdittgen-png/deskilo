@@ -468,9 +468,9 @@ select is(pg_temp.waiting(3), 'absent', 'nor who decides and may not see it');
 do $do$ begin update public.workspaces set role_permissions = '{"admin": ["approveExpenses", "viewFinances"], "member": ["managePurchases"]}' where id = pg_temp.u(102); end $do$;
 select is(pg_temp.waiting(3), '4', 'who may do both is');
 do $do$ begin perform pg_temp.flags('{"einvoiceCustomerDelivery": true}'); end $do$;
-select is(pg_temp.waiting(2) || ' ' || pg_temp.waiting(3), '7 4', 'with e-invoicing the three files count for whoever they counted for');
+select is(pg_temp.waiting(2) || ' ' || pg_temp.waiting(3), '7 7', 'with e-invoicing the three files count for everybody who may decide about them and see them');
 do $do$ begin perform pg_temp.flags('{"purchases": false}'); end $do$;
-select is(pg_temp.waiting(2) || ' ' || pg_temp.waiting(3), '3 absent', 'without purchases no delivered one');
+select is(pg_temp.waiting(2) || ' ' || pg_temp.waiting(3), '3 3', 'without purchases the files alone');
 do $do$ begin perform pg_temp.flags('{"purchases": true, "einvoiceCustomerDelivery": false}'); end $do$;
 select is(pg_temp.as_user(2, format('select public.reject_einvoice(%L, ''no'')::text', (select id from pg_temp.entry('T-5')))) || (pg_temp.entry('T-5')).status || ' ' || pg_temp.waiting(2), 'rejected 3',
           'an entry whose bill was rejected is rejected as well, and waits no more');

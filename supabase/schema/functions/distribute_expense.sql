@@ -87,7 +87,7 @@ begin
        'period', p_period,
        'member_count', v_count),
      case when v_has_policy then 'pending' else 'confirmed' end,
-     case when v_has_policy then null else now() end)
+     case when v_has_policy then null else public.business_now(p_workspace_id) end)
   returning id into v_event_id;
   update public.expense_repartitions set event_id = v_event_id where id = v_id;
   if not v_has_policy then

@@ -24,7 +24,7 @@ AS $function$
            < (select sum(n.gross_cents) from public.purchase_lines n where n.purchase_id = d.id)
   ), goods as (
     -- the lots of that order and item that follow the price of the order, each with its cost before VAT
-    select l.id, l.created_datetime, a.order_line_id, o.vat_rate_percent, l.workspace_id,
+    select l.id, coalesce(l.happened_at, l.created_datetime) as happened, a.order_line_id, o.vat_rate_percent, l.workspace_id,
            l.total_cost_minor - (select sum(c.amount_minor) from public.stock_lot_vat_changes c where c.lot_id = l.id) as net
       from (select distinct x.lot_id, x.order_line_id, x.item_id from bought b
               join public.purchase_order_lines y on y.order_id = b.order_id
@@ -36,7 +36,7 @@ AS $function$
        -- A business that charges no VAT is asked for no rate: the price it enters is what it pays, with the VAT, and adding the VAT again
        -- would count it twice. Such a price is taken for one before VAT only where a bill has exactly that price before VAT.
        and (o.vat_rate_percent is not null
-            or public.workspace_charges_vat_on(o.workspace_id, public.book_local_day(o.workspace_id, h.created_datetime))
+            or public.workspace_charges_vat_on(o.workspace_id, public.book_local_day(o.workspace_id, coalesce(h.happened_at, h.created_datetime)))
             or exists (select 1 from papers p join public.services s on s.id = a.item_id
                          cross join lateral public.stock_unit_factor(s.id, coalesce(nullif(p.unit, ''), s.inventory_unit)) billed
                          cross join lateral public.stock_unit_factor(s.id, coalesce(nullif(o.unit, ''), s.inventory_unit)) ordered
@@ -53,9 +53,9 @@ AS $function$
      where me.vat_rate_percent > 0 and not exists (select 1 from billed b where b.net > 0)
        -- a business that never said how it stands to VAT is not taken for one that deducts none
        and w.vat_regime_confirmed_at is not null
-       and not public.workspace_charges_vat_on(me.workspace_id, public.book_local_day(me.workspace_id, me.created_datetime))
+       and not public.workspace_charges_vat_on(me.workspace_id, public.book_local_day(me.workspace_id, me.happened))
   ), upto as (
-    select coalesce(sum(g.net) filter (where (g.created_datetime, g.id) < (me.created_datetime, me.id)), 0) as before, max(me.net) as net
+    select coalesce(sum(g.net) filter (where (g.happened, g.id) < (me.happened, me.id)), 0) as before, max(me.net) as net
       from me cross join told t join goods g on t.by_bill or g.order_line_id = me.order_line_id
   )
   select coalesce((select (round((u.before + u.net) * t.vat / t.net) - round(u.before * t.vat / t.net))::bigint from upto u cross join told t), 0);

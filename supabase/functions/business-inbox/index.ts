@@ -58,6 +58,9 @@ export const STATUS: Record<string, number> = {
   moved: 503,
 };
 
+/** Why an order was not taken, as far as the business that sent it can act on it. */
+const ORDER_REASONS = new Set(["too_many_open"]);
+
 export interface Deps {
   /** The service role: only it may hand a message to the database. */
   admin: () => Pick<SupabaseClient, "rpc">;
@@ -90,8 +93,12 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
     logLine("error", FN, "unknown_outcome", { outcome });
     return ok({ outcome: "unavailable" }, 500);
   }
-  // only what was taken has an answer, and a business that moved its address: a refusal says its word and nothing else
-  return ok((status === 200 || outcome === "moved") && result?.answer ? { outcome, answer: result.answer } : { outcome }, status);
+  if ((status === 200 || outcome === "moved") && result?.answer) return ok({ outcome, answer: result.answer }, status);
+  // only what was taken has an answer, and a business that moved its address: a refusal says its word, an order that was not
+  // taken a reason beside it when the sender can act on it, and nothing else
+  const reason = (result?.answer as { reason?: unknown } | undefined)?.reason;
+  const said = outcome === "order_refused" && ORDER_REASONS.has(String(reason));
+  return ok(said ? { outcome, answer: { reason } } : { outcome }, status);
 }
 
 /** The function as it is served: whatever [handle] throws is the envelope of an error. */

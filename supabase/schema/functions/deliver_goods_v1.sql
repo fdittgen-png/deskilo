@@ -249,7 +249,7 @@ begin
     -- the one place a delivery is named as a sale's document (stock_apply_lines refuses it from anyone else)
     perform set_config('deskilo.delivery_links', case when v_invoice is null then 'on' else 'off' end, true);
     v_moved := public.stock_apply_lines(p_workspace_id, v_actor.id,
-      md5('delivery_sale:' || v_delivery::text || ':' || v_line_id::text)::uuid, v_parts, 'sale', now(),
+      md5('delivery_sale:' || v_delivery::text || ':' || v_line_id::text)::uuid, v_parts, 'sale', public.business_now(p_workspace_id),
       case when v_invoice is not null then jsonb_build_object('invoice_id', v_invoice)
            else jsonb_build_object('goods_delivery_id', v_delivery) end, 'generic');
     exception when sqlstate 'DKG03' then

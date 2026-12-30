@@ -9,7 +9,7 @@ AS $function$
 begin
   -- the task first: two lines counted at once close it once, whichever commits last
   perform 1 from public.stock_count_tasks where id = p_task_id for update;
-  update public.stock_count_tasks t set state = 'complete', completed_at = now()
+  update public.stock_count_tasks t set state = 'complete', completed_at = public.business_now(t.workspace_id)
    where t.id = p_task_id and t.state = 'open'
      and not exists (select 1 from public.stock_count_task_lines x where x.task_id = t.id and x.state = 'pending');
 end;

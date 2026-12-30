@@ -15,13 +15,13 @@ begin
   elsif r.state not in ('sending', 'received') then
     perform public.refuse('DKR22', jsonb_build_object('state', r.state), 'this order cannot be taken back any more');
   end if;
-  update public.business_outbox set state = 'cancelled', settled_at = now()
+  update public.business_outbox set state = 'cancelled', settled_at = now() -- real time: the way to another server
    where event_id = r.place_event_id and state = 'pending' and attempts = 0;
   if found then
-    update public.remote_orders set state = 'withdrawn', acted_by = v_me, acted_at = now() where id = r.id returning * into r;
+    update public.remote_orders set state = 'withdrawn', acted_by = v_me, acted_at = public.business_now(r.workspace_id) where id = r.id returning * into r;
     perform public.remote_order_reopen(r.id);
   else
-    update public.remote_orders set state = 'withdrawing', acted_by = v_me, acted_at = now() where id = r.id returning * into r;
+    update public.remote_orders set state = 'withdrawing', acted_by = v_me, acted_at = public.business_now(r.workspace_id) where id = r.id returning * into r;
     perform public.business_outbox_put(r.link_id, 'order.withdraw', jsonb_build_object('order_ref', r.order_ref));
     perform public.business_outbox_tick();
   end if;

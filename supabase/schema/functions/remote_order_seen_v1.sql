@@ -15,7 +15,7 @@ begin
     raise exception 'unknown order with a business on another server' using errcode = 'DKU04';
   end if;
   v_me := case r.side when 'buyer' then public.purchase_order_actor(r.workspace_id) else (public.customer_order_actor(r.workspace_id)).id end;
-  update public.remote_orders set seen_at = now(), seen_by = v_me where id = r.id and state = 'check' and seen_at is null;
+  update public.remote_orders set seen_at = public.business_now(r.workspace_id), seen_by = v_me where id = r.id and state = 'check' and seen_at is null;
   select * into r from public.remote_orders o where o.id = p_id;
   return public.remote_order_json(r);
 end;

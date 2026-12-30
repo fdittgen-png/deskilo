@@ -22,7 +22,7 @@ begin
   end if;
   update public.bank_statement_lines
      set state = case when p_duplicate then 'duplicate' else 'open' end,
-         reviewed_by_member_id = v_me, reviewed_at = now()
+         reviewed_by_member_id = v_me, reviewed_at = public.business_now(v_ws)
    where id = p_line_id
   returning * into v_line;
   return jsonb_build_object('id', v_line.id, 'status', public.bank_line_status(v_line));

@@ -340,7 +340,8 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get accessRuleEvents => 'Lei, il membro che ha agito e gli admin.';
+  String get accessRuleEvents =>
+      'Lei, la persona che ha agito, chi per il suo ruolo vede questo tipo di evento e chi decide in merito.';
 
   @override
   String accessRuleManagedProfile(String people) {
@@ -16875,6 +16876,15 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String depositInCollective(String number) {
+    return 'Questa fattura di acconto è nella fattura raggruppata $number. Il pagamento si chiede e si registra lì.';
+  }
+
+  @override
+  String get depositInCollectiveUnnamed =>
+      'Questa fattura di acconto è in una fattura raggruppata. Il pagamento si chiede e si registra lì.';
+
+  @override
   String get deskCustomerBookingCancelled => 'Annullata';
 
   @override
@@ -30019,6 +30029,9 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get instanceJobKindNoticeDelivery =>
       'Consegna di un messaggio su un corso';
+
+  @override
+  String get instanceJobKindPass => 'Tessera per i corsi';
 
   @override
   String get instanceJobKindPerson => 'Account utente';
@@ -43743,6 +43756,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get orderHistoryTitle => 'Cronologia';
 
   @override
+  String orderInCollective(String number) {
+    return 'La sua fattura è nella fattura raggruppata $number. Il pagamento si chiede e si registra lì.';
+  }
+
+  @override
+  String get orderInCollectiveUnnamed =>
+      'La sua fattura è in una fattura raggruppata. Il pagamento si chiede e si registra lì.';
+
+  @override
   String orderIncomplete(String missing) {
     return 'L\'ordine non è ancora completo: $missing.';
   }
@@ -43839,6 +43861,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get orderPaymentBack => 'Torna all\'ordine';
 
   @override
+  String orderPaymentCollected(String number) {
+    return 'La fattura di questo ordine è nella fattura raggruppata $number. Registri il pagamento lì.';
+  }
+
+  @override
+  String get orderPaymentCollectedUnnamed =>
+      'La fattura di questo ordine è in una fattura raggruppata. Registri il pagamento lì.';
+
+  @override
   String orderPaymentGivenUp(String paid, String givenUp) {
     return '$paid pagati, $givenUp abbuonati';
   }
@@ -43864,6 +43895,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get orderPaymentNotRecorded => 'Il pagamento non è stato registrato.';
+
+  @override
+  String get orderPaymentPartly => 'Pagata in parte';
+
+  @override
+  String get orderPaymentPartlyGivenUp => 'Pagata in parte, il resto condonato';
 
   @override
   String orderPaymentUnpaid(String amount) {
@@ -44666,6 +44703,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get otherOrderCheckEnded =>
       'Il collegamento è terminato mentre l\'ordine era in viaggio. Chieda all\'altra azienda se ha l\'ordine prima di inviare di nuovo.';
+
+  @override
+  String get otherOrderCheckEnough =>
+      'Il fornitore non accetta altri ordini finché non ha risposto ad alcuni di quelli in attesa. Può inviare questo di nuovo più tardi.';
 
   @override
   String get otherOrderCheckLines =>
@@ -60736,6 +60777,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'riduzione, ribasso, abbuono';
 
   @override
+  String get searchWordsSettingSalesOpenOrdersPerConnection =>
+      'limite di ordini, troppi ordini, ordini da altri server, ordini senza risposta';
+
+  @override
   String get searchWordsSettingSalesPartialDelivery =>
       'consegna parziale, resto dopo, arretrato';
 
@@ -65281,6 +65326,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Lo sconto massimo, in percentuale, che può essere concesso su un intero ordine cliente. 100 non pone limiti; 0 non ne consente alcuno. Uno maggiore viene rifiutato, tranne quello con cui un ordine è già stato confermato.';
 
   @override
+  String get settingHintSalesOpenOrdersPerConnection =>
+      'Quanti ordini di un cliente su un altro server possono attendere la Sua risposta nello stesso momento. Quando attendono in tanti, il successivo non viene accettato; il cliente legge perché e può inviarlo di nuovo più tardi. Un numero più basso lascia come sono gli ordini in attesa.';
+
+  @override
   String get settingHintSalesPartialDelivery =>
       'Disattivato: un ordine parte in una sola consegna con tutto ciò che resta, salvo che il gruppo di clienti, il cliente, l’ordine o una riga dicano altro.';
 
@@ -66124,6 +66173,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingLabelSalesMaxOrderDiscount => 'Sconto massimo su un ordine';
+
+  @override
+  String get settingLabelSalesOpenOrdersPerConnection =>
+      'Ordini in attesa per collegamento';
 
   @override
   String get settingLabelSalesPartialDelivery =>

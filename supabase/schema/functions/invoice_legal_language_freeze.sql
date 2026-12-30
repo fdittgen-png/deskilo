@@ -16,7 +16,7 @@ begin
   -- invoice_issuer_country's.
   select public.invoice_issuer_country(new.workspace_id, new.legal_snapshot),
          coalesce(nullif(new.parties #>> '{seller,subdivision}', ''), w.invoice_legal ->> 'subdivision', ''),
-         (coalesce(new.issued_at, now()) at time zone w.timezone)::date
+         (coalesce(new.issued_at, public.business_now(new.workspace_id)) at time zone w.timezone)::date
     into v_country, v_subdivision, v_day
     from public.workspaces w where w.id = new.workspace_id;
   new.document_language := public.invoice_document_language(

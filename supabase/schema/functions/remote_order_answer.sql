@@ -18,7 +18,7 @@ begin
     perform public.remote_order_check(r.id, case when r.fingerprint is distinct from p_fingerprint then 'terms_differ' else 'answer_does_not_fit' end);
     return 'order_differs';
   end if;
-  update public.remote_orders o set state = p_state, acted_by = null, acted_at = now(), answer = coalesce(o.answer, '{}') || case p_state
+  update public.remote_orders o set state = p_state, acted_by = null, acted_at = public.business_now(o.workspace_id), answer = coalesce(o.answer, '{}') || case p_state
       when 'declined' then jsonb_build_object('reason', left(coalesce(p_content ->> 'reason', ''), 300))
       -- only what this server knows how to show is kept of another server's words
       else jsonb_build_object('lines', coalesce((select jsonb_agg(jsonb_strip_nulls(jsonb_build_object('id', left(e ->> 'id', 40), 'choice', left(e ->> 'choice', 20),

@@ -32,7 +32,7 @@ begin
   perform set_config('deskilo.remote_order', r.id::text, true);
   perform public.confirm_customer_order_v1(r.workspace_id, p_sales_order_id, v_rev.revision, v_rev.draft_version);
   perform set_config('deskilo.remote_order', '', true);
-  update public.remote_orders set state = 'confirmed', request_id = p_request_id, acted_by = v_me, acted_at = now() where id = r.id returning * into r;
+  update public.remote_orders set state = 'confirmed', request_id = p_request_id, acted_by = v_me, acted_at = public.business_now(r.workspace_id) where id = r.id returning * into r;
   perform public.business_outbox_put(r.link_id, 'order.confirmed', public.remote_order_confirmation(r));
   perform public.business_outbox_tick();
   return public.remote_order_json(r) || '{"replayed": false}';

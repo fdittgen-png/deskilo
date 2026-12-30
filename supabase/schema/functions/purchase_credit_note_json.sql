@@ -21,8 +21,8 @@ AS $function$
                and not exists (select 1 from public.purchase_supplier_refunds b where b.original_refund_id = r.id)), '[]'::jsonb),
            'uses', coalesce((select jsonb_agg(jsonb_build_object(
                 'allocation_id', a.id, 'obligation_id', a.obligation_id, 'purchase_id', b.id, 'reference', b.original_reference,
-                'amount_cents', a.amount_cents, 'used_on', (a.created_datetime at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date)
-                order by a.created_datetime, a.id)
+                'amount_cents', a.amount_cents, 'used_on', (coalesce(a.happened_at, a.created_datetime) at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date)
+                order by coalesce(a.happened_at, a.created_datetime), a.id)
               from public.purchase_settlement_allocations a
               join public.purchase_obligations o on o.id = a.obligation_id
               join public.purchase_documents b on b.id = o.purchase_id

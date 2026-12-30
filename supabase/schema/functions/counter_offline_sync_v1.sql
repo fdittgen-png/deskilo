@@ -102,7 +102,7 @@ begin
     -- a closed session is counted: nothing new is recorded against it, not even a refusal whose cash would change its figures
     if v_sess.state <> 'open' then
       raise exception 'open the till first' using errcode = 'DKL12', detail = '{"reason": "session"}';
-    elsif v_at > now() then
+    elsif v_at > public.business_now(p_workspace_id) then
       v_reason := 'clock';
     elsif v_at < v_sess.opened_at or p_offline_since < v_sess.opened_at then
       v_reason := 'before_session';

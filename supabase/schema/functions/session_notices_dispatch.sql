@@ -15,6 +15,7 @@ declare
   v_event uuid;
   v_answers jsonb;
   v_answered int;
+  v_passes jsonb;
   v_ending int := 0;
   v_retried int := 0;
   v_reminders int := 0;
@@ -26,9 +27,11 @@ begin
   v_answers := public.session_notice_answers();
   v_answered := (v_answers ->> 'answered')::int;
   v_failures := v_answers -> 'failures';
-  -- one statement for all passes that end: when it fails, the notices that wait are still sent
+  -- each pass that ends is written on its own; when they cannot even be looked for, the notices that wait are still sent
   begin
-    v_ending := public.session_pass_endings_queue(p_limit);
+    v_passes := public.session_pass_endings_queue(p_limit);
+    v_ending := (v_passes ->> 'queued')::int;
+    v_failures := v_failures || (v_passes -> 'failures');
   exception when others then
     if public.maintenance_run_ends(sqlstate) then raise; end if;
     v_failures := v_failures || public.maintenance_failure('step', 'pass_endings', sqlstate);
