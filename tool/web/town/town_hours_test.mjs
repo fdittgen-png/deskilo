@@ -27,20 +27,16 @@ function office(entries) {
   const seen = () => entries.slice(top, top + 4);
   const app = {
     has: async () => true,
-    /** Turns the page until the entry [beside] is in view, as the driver does. */
-    reaches: async (words, { beside }) => {
-      top = Math.max(0, entries.findIndex((one) => beside.endsWith(one.number + ' ') && !one.off));
-      return seen().some((one) => beside.endsWith(one.number + ' ') && !one.off);
-    },
     tap: async (words, { beside } = {}) => {
       taps.push(words);
-      if (beside) seen().find((one) => beside.endsWith(one.number + ' ') && !one.off).off = true;
+      // as in the driver: a row out of view is taken for the whole list, and its first button is another entry's
+      if (beside) (seen().find((one) => beside.endsWith(one.number + ' ') && !one.off) ?? seen().find((one) => !one.off)).off = true;
       if (words === 'commonSave') entries.push({ number: typed.projectsFieldWorkType.split(' ')[0], minutes: 30 });
     },
     fill: async (label, value) => { typed[label] = value; }, choose: async () => {}, idle: async () => {}, sleep: async () => {}, press: async () => {}, see: async () => {},
     words: async () => {
       const minutes = entries.filter((one) => !one.off).reduce((sum, one) => sum + one.minutes, 0);
-      return ['Billable hours ' + Math.floor(minutes / 60) + ' h ' + minutes % 60 + ' min', ...seen().map((one) => 'group: Time · ' + one.number + ' Brief')];
+      return ['Billable hours ' + Math.floor(minutes / 60) + ' h ' + minutes % 60 + ' min', ...seen().map((one) => 'group: projectsKindTime · ' + one.number + ' Brief')];
     },
   };
   const owner = { who: 'P4', place: 'business', inside: 'Atelier', step: (_, act) => act(app) };

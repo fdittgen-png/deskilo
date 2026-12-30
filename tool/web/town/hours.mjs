@@ -167,9 +167,11 @@ export async function hoursOnce(context, plan, lines, asOwner = ownerOf) {
         const more = await over(app);
         if (more !== left) throw new Doubt(line.id + ': "' + project.name + '" has ' + more + ' minutes more than the book, not ' + left + '; look by hand');
         const beside = t('projectsKindTime') + ' · ' + number + ' ', button = t('projectsNotBillable');
-        // the list is put anew while it is scrolled, and a click would meet the entry above: it has to have come to rest
-        if (!await app.reaches(button, { beside, timeout: 60000 })) throw new Error('"' + project.name + '" shows no second ' + number + ' that is billable');
-        await app.sleep(2000);
+        // while the entry is out of view, the driver takes the whole list for its row and the button of another entry for its own
+        const shown = async () => (await app.words()).some((one) => one.startsWith('group: ' + beside));
+        for (let i = 0; i < 80 && !await shown(); i++) await scroll(200);
+        if (!await shown()) throw new Error('"' + project.name + '" does not show ' + number);
+        await scroll(150); // its buttons stand at its lower edge
         await app.tap(button, { beside });
         await app.idle();
         if (await over(app) !== left - minutes) throw new Error('"' + project.name + '" still counts ' + number + ' twice');
