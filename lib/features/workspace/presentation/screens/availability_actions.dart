@@ -20,7 +20,6 @@ import '../../application/generate_public_holidays.dart';
 import '../../domain/booking_granularity.dart';
 import '../../domain/booking_policies.dart';
 import '../../domain/closure_day.dart';
-import '../../providers/business_date_provider.dart';
 import '../../providers/workspace_providers.dart';
 import '../widgets/public_holidays_sheet.dart';
 

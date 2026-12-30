@@ -12157,6 +12157,7 @@ const Set<String> uiRoutes = {
   '/installation/assistants',
   '/installation/settings',
   '/installation/diagnostics',
+  '/settings/system-date/:business',
   '/settings/assistants',
   '/settings/assistant-setup',
   '/kiosk-gate',
