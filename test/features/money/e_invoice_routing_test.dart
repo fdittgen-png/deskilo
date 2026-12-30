@@ -61,7 +61,11 @@ void main() {
         billMayGoElectronically(sellerCountry: country, buyer: buyer, reference: reference);
     expect(may('FR', CustomerCapacity.business), isTrue);
     expect(may('FR', CustomerCapacity.consumer), isFalse);
+    for (final country in ['IT', 'PL', 'RO']) {
+      expect(may(country, CustomerCapacity.consumer), isTrue, reason: '$country: the platform of the state receives the bill first');
+    }
     expect(may('CH', CustomerCapacity.business), isFalse);
+    expect(may('CH', CustomerCapacity.consumer), isFalse);
     expect(may('FR', CustomerCapacity.unknown), isTrue, reason: 'nobody said that it is a private person');
     expect(may(' ', CustomerCapacity.business), isTrue, reason: 'an unknown country is not one without a channel');
     expect(

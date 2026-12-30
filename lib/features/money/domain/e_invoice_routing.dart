@@ -157,12 +157,16 @@ EInvoiceRoute? eInvoiceRouteFor(
 }
 
 /// Whether a bill issued from [sellerCountry] to a customer who buys as [buyer] may go out as an electronic invoice, so
-/// that the sending service is worth asking about it: not to a private person, and not from a country with no channel.
+/// that the sending service is worth asking about it: not from a country with no channel, and not to a private person,
+/// except where the platform of the state receives the bill first: it may want that of a private person too.
 /// What is not known counts as yes: no [reference] read yet, no country, a customer nobody described.
 bool billMayGoElectronically({
   required String sellerCountry,
   required CustomerCapacity buyer,
   required TaxReferenceSet? reference,
-}) =>
-    buyer != CustomerCapacity.consumer &&
-    (reference == null || sellerCountry.trim().isEmpty || eInvoiceRouteFor(sellerCountry.trim(), reference: reference) != null);
+}) {
+  if (reference == null || sellerCountry.trim().isEmpty) return true;
+  final route = eInvoiceRouteFor(sellerCountry.trim(), reference: reference);
+  if (route == null) return false;
+  return buyer != CustomerCapacity.consumer || route.transport == EInvoiceTransport.clearance;
+}
