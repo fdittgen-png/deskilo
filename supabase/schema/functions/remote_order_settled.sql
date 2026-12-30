@@ -14,6 +14,9 @@ begin
       'not_available', 'currency_differs', 'too_many_lines', 'order_refused', 'terms_differ', 'unknown_order', 'order_differs') then
     return false;
   end if;
+  if o.kind = 'order.place' and p_outcome = 'order_refused' and p_answer ->> 'reason' = 'too_many_open' then
+    p_outcome := 'too_many_open_orders';
+  end if;
   update public.business_outbox set state = case when v_taken then 'delivered' else 'refused' end, outcome = p_outcome, settled_at = now(), lease_token = null, lease_until = null
    where event_id = o.event_id;
   update public.remote_business_links set attention = nullif(attention, 'undelivered') where link_id = o.link_id and v_taken;
