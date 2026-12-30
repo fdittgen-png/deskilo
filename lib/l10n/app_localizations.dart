@@ -18603,7 +18603,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Places: {before} before, {now} now.'**
-  String classFollowPlaces(int before, int now);
+  String classFollowPlaces(String before, String now);
 
   /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
   ///

@@ -16645,10 +16645,10 @@
     "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come",
     "placeholders": {
       "before": {
-        "type": "int"
+        "type": "String"
       },
       "now": {
-        "type": "int"
+        "type": "String"
       }
     }
   },

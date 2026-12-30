@@ -53,9 +53,9 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('records-sort-name')));
     await tester.pumpAndSettle();
-    // capitals or none, "weisz" stands before "Weiß"
+    // capitals or none, "Weiß" stands before "weisz", as its two s are read
     final shown = find.text(anna.displayName), other = find.text(ben.displayName);
-    expect(tester.getTopLeft(other).dy, lessThan(tester.getTopLeft(shown).dy));
+    expect(tester.getTopLeft(shown).dy, lessThan(tester.getTopLeft(other).dy));
     expect(tester.getTopLeft(find.text('Atelier Lumi')).dy, greaterThan(0));
 
     await tester.enterText(find.byKey(const ValueKey('billing-customers-search')), 'anna weiß');

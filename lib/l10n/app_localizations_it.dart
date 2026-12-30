@@ -12700,7 +12700,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non c’è ancora una sala di questo tipo. Fino ad allora le sessioni mantengono la loro sala.';
 
   @override
-  String classFollowPlaces(int before, int now) {
+  String classFollowPlaces(String before, String now) {
     return 'Posti: prima $before, ora $now.';
   }
 

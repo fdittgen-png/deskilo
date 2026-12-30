@@ -12703,7 +12703,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Modifier $count séances',
-      one: 'Modifier 1 séance',
+      one: 'Modifier $count séance',
     );
     return '$_temp0';
   }
@@ -12715,7 +12715,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           '$count séances à venir gardent ce avec quoi elles ont été prévues.',
-      one: '1 séance à venir garde ce avec quoi elle a été prévue.',
+      one: '$count séance à venir garde ce avec quoi elle a été prévue.',
     );
     return '$_temp0';
   }
@@ -12726,7 +12726,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count séances prévues suivent la modification.',
-      one: '1 séance prévue suit la modification.',
+      one: '$count séance prévue suit la modification.',
       zero: 'Il n’y avait plus rien à modifier.',
     );
     return '$_temp0';
@@ -12741,7 +12741,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Il n’y a pas encore de salle de ce type. D’ici là, les séances gardent leur salle.';
 
   @override
-  String classFollowPlaces(int before, int now) {
+  String classFollowPlaces(String before, String now) {
     return 'Places : $before avant, $now maintenant.';
   }
 
@@ -12759,7 +12759,7 @@ class AppLocalizationsFr extends AppLocalizations {
       places,
       locale: localeName,
       other: '$places places',
-      one: '1 place',
+      one: '$places place',
     );
     return '$room, $_temp0';
   }
@@ -12784,7 +12784,8 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           '$count d’entre elles restent telles quelles, car plus de places sont prises qu’il n’y en a maintenant :',
-      one: '1 d’entre elles reste telle quelle, car plus de places sont prises qu’il n’y en a maintenant :',
+      one:
+          '$count d’entre elles reste telle quelle, car plus de places sont prises qu’il n’y en a maintenant :',
     );
     return '$_temp0';
   }
@@ -12795,7 +12796,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count places prises',
-      one: '1 place prise',
+      one: '$count place prise',
     );
     return '$when : $_temp0';
   }

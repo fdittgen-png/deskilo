@@ -12604,7 +12604,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'There is no room of this kind yet. Until there is one, the times keep their room.';
 
   @override
-  String classFollowPlaces(int before, int now) {
+  String classFollowPlaces(String before, String now) {
     return 'Places: $before before, $now now.';
   }
 

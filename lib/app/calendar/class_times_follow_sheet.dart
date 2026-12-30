@@ -80,7 +80,7 @@ Future<void> offerTimesLeftAlone(
     return;
   }
   if (form.left.times.isEmpty) return;
-  final followed = await showScopedFormSheet(context, form.sheet);
+  final followed = await form.open(context);
   if (followed && context.mounted) await form.sayDone(context);
 }
 
@@ -135,18 +135,21 @@ class _TimesFollowForm {
     return true;
   }
 
-  /// The sheet itself.
-  AppFormSheet sheet(WidgetRef ref) {
-    final l10n = ref.context.l10n;
-    return AppFormSheet(
-      title: l10n.classFollowTitle(service),
-      submitKey: const ValueKey('class-follow-act'),
-      submitLabel: _canAct ? l10n.classFollowAct(left.following) : null,
-      submitLabelNow: () => _canAct ? l10n.classFollowAct(left.following) : null,
-      validate: () => {if (left.needsRoom && _roomId == null) 'room': l10n.classFollowRoomMissing},
-      onSubmit: () => _follow(l10n),
-      remedy: () => _stands ? _wayToPlanner(ref, l10n) : null,
-      builder: _content,
+  /// Opens the sheet; true once the times follow.
+  Future<bool> open(BuildContext context) {
+    final l10n = context.l10n;
+    return showScopedFormSheet(
+      context,
+      (ref) => AppFormSheet(
+        title: l10n.classFollowTitle(service),
+        submitKey: const ValueKey('class-follow-act'),
+        submitLabel: _canAct ? l10n.classFollowAct(left.following) : null,
+        submitLabelNow: () => _canAct ? l10n.classFollowAct(left.following) : null,
+        validate: () => {if (left.needsRoom && _roomId == null) 'room': l10n.classFollowRoomMissing},
+        onSubmit: () => _follow(l10n),
+        remedy: () => _stands ? _wayToPlanner(ref, l10n) : null,
+        builder: _content,
+      ),
     );
   }
 
@@ -155,7 +158,7 @@ class _TimesFollowForm {
     final l10n = context.l10n, words = _words(context);
     return [
       Text(l10n.classFollowCount(left.times.length), key: const ValueKey('class-follow-count')),
-      if (change.placesNow case final now?) Text(l10n.classFollowPlaces(change.placesBefore!, now)),
+      if (change.placesNow case final now?) Text(l10n.classFollowPlaces('${change.placesBefore}', '$now')),
       if (change.roomKindNow case final kind?) Text(l10n.classFollowRoomKind(kind)),
       if (plans && left.staying.isNotEmpty) _staying(l10n, words),
       if (_canAct && left.needsRoom)

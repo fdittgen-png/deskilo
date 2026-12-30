@@ -12730,7 +12730,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Es gibt noch keinen Raum dieser Art. Bis dahin behalten die Termine ihren Raum.';
 
   @override
-  String classFollowPlaces(int before, int now) {
+  String classFollowPlaces(String before, String now) {
     return 'Plätze: bisher $before, jetzt $now.';
   }
 
