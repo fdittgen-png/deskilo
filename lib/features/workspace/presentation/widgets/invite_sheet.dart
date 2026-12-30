@@ -209,6 +209,7 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
     final roleKeys = _offersRoles ? _roleKeys : const <String>{};
     final phone = _phone.text.trim();
     String? code;
+    BackendEndpoint? target;
     if (!await runGuarded(
       context,
       domain: 'workspace',
@@ -217,6 +218,9 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
       action: () async {
         // Before the code is made: one without its message would be lost.
         await loadAppLocalizations(Locale(language));
+        if (!mounted) return;
+        // Also before: without the server of the business the code leads nowhere.
+        target = await serverToInviteTo(ref, widget.workspace.id);
         if (!mounted) return;
         code = await ref.read(workspaceRepositoryProvider).createInvitation(
               widget.workspace.id,
@@ -244,7 +248,7 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
       lastName: lastName,
       phone: phone,
       monospaceCode: monospace,
-      target: ref.read(activeBackendProvider).value,
+      target: target,
     );
   }
 
@@ -325,6 +329,8 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    // Held while the sheet is open, so the buttons find the server of the business already read.
+    ref.watch(businessServerProvider(widget.workspace.id));
     final selected =
         _language ?? _defaultLanguage(context);
     // Only a DEV workspace that HAS a twin can offer the choice: joining

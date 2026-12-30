@@ -23,6 +23,10 @@ abstract final class NetTimeouts {
   /// installation, an inbox page, a request through the origin-only client.
   static const Duration request = Duration(seconds: 20);
 
+  /// The word to a server that this device leaves, at sign-out or when a
+  /// connection ends: short, because the person leaves without its answer too.
+  static const Duration leaving = Duration(seconds: 5);
+
   /// A file the platform's save dialog writes (a workspace backup).
   static const Duration fileSave = Duration(seconds: 30);
 

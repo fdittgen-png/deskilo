@@ -426,6 +426,7 @@ const Set<String> demoOverriddenProviders = {
   'shellSwipeCoachStoreProvider',
   'deskRailCollapsedStoreProvider',
   'pushOptOutStoreProvider',
+  'pushAddressStoreProvider',
   'webMcpSwitchStoreProvider', // #2504
   'frontCameraStoreProvider',
   'activeWorkspaceStoreProvider',
