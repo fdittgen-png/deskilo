@@ -172,11 +172,16 @@ select is(pg_temp.held(301) || ' ' || pg_temp.held(309) || ' ' || pg_temp.held(3
 -- ── asked first ──────────────────────────────────────────────────────────────────────────────────────────────────
 select is(left(pg_temp.asked(1, pg_temp.goodsline(301, '4')), 9), 'ERR DKG03', 'not enough on hand: refused before the card, with the code of the sale');
 select is((select count(*) from public.counter_tenders)::text || ' ' || pg_temp.seq() || ' ' || pg_temp.held(301), '0 none 3', 'and nothing stays: no tender, no number, no movement');
-create temp table locks_before as select count(*) n from pg_locks where pid = pg_backend_pid() and locktype = 'advisory' and granted;
+create temp view locks_held as select l.classid::bigint c, l.objid::bigint o from pg_locks l where l.pid = pg_backend_pid() and l.locktype = 'advisory' and l.granted;
+create temp table locks_before as select * from locks_held;
 select set_config('t.a', pg_temp.asked(2, pg_temp.goodsline(301, '1')), false);
 select is((select state from public.counter_tenders where receipt_id = current_setting('t.a')::uuid) || ' ' || pg_temp.seq() || ' ' || pg_temp.held(301) || ' '
   || (select count(*) from public.stock_movements where counter_receipt_id = current_setting('t.a')::uuid), 'requested none 3 0', 'a sale that can be issued is asked for, and the check left no number and no movement');
-select is((select count(*) from pg_locks where pid = pg_backend_pid() and locktype = 'advisory' and granted), (select n from locks_before), 'nor a lock');
+-- each request keeps the lock on its own number until its transaction ends: the basket's 5020 and the card's 5021
+select is((select count(*)::int from (select c, o from locks_held except select c, o from locks_before
+    except select (k >> 32) & 4294967295, k & 4294967295
+             from (select hashtextextended('purchase_request:' || pg_temp.u(101)::text || pg_temp.u(n)::text, 0) k from unnest(array[5020, 5021]) n) q) x),
+  0, 'nor a lock beyond those of the two requests');
 insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', pg_temp.u(101), 'counter.customerless_sales', '"refused"');
 select is(left(pg_temp.asked(3, pg_temp.goodsline(301, '1')), 9), 'ERR DKL05', 'a business that names a customer on every sale is asked before the card');
 select set_config('t.c', pg_temp.paid(4, pg_temp.goodsline(301, '1'), format(', "financial_subject_id": "%s"', pg_temp.u(202)))::text, false);
