@@ -92,12 +92,15 @@ language sql stable as $q$
     select p.oid, p.proname::text as name, p.prosrc, p.prorettype
       from pg_proc p
      where p.pronamespace = 'public'::regnamespace
-  ), called as (
-    select f.oid, f.prosrc from fns f
-     where f.name in (select n from pg_temp.policy_texts() t cross join lateral pg_temp.called_names(t.expr) n)
+  ), policy_calls as materialized (
+    -- each list of names is read once: left to the planner, every function asked every policy again, a minute and more
+    select distinct n from pg_temp.policy_texts() t cross join lateral pg_temp.called_names(t.expr) n
+  ), called as materialized (
+    select f.oid, f.prosrc from fns f where f.name in (select n from policy_calls)
+  ), body_calls as materialized (
+    select distinct n from called c cross join lateral pg_temp.called_names(c.prosrc) n
   ), one_down as (
-    select g.oid from fns g
-     where g.name in (select n from called c cross join lateral pg_temp.called_names(c.prosrc) n)
+    select g.oid from fns g where g.name in (select n from body_calls)
   ), deciders as (
     select f.oid from fns f
      where f.prorettype = 'boolean'::regtype or f.prosrc ~ '42501'

@@ -10,7 +10,7 @@
             "foreignKeys": 1471
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "baf6cc00317682e3efcb2f8dbb5462535202b941c0375c6f2131e4e25409c32b",
+        "checksum": "1dc36d6906b3a40170b6b6c349a056cd81c1061a9d206f9ecb86cab6f4807611",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1544,
+        "schemaMarker": 1547,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -71826,7 +71826,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK (((customer_group_id IS NULL) OR (status = ANY (ARRAY['customer'::text, 'active'::text, 'paused'::text, 'exited'::text]))))"
+                    "definition": "CHECK (((customer_group_id IS NULL) OR (status = ANY (ARRAY['customer'::text, 'active'::text, 'paused'::text, 'exited'::text, 'pending'::text]))))"
                 },
                 {
                     "name": "members_home_site_id_fkey",
