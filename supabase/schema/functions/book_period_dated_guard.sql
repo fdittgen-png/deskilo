@@ -23,7 +23,7 @@ begin
     v_day := new.reported_paid_on;
   end if;
   if v_day is not null
-     and v_day <> public.book_local_day(new.workspace_id, now())
+     and (v_day <> public.book_local_day(new.workspace_id, now()) or public.workspace_was_dated(new.workspace_id))
      and public.book_period_closed(new.workspace_id, v_day) then
     raise exception 'this % is dated inside a closed period of the books: it is booked in the open period', v_what
       using errcode = 'DKB08', detail = jsonb_build_object('day', v_day, 'what', v_what)::text;

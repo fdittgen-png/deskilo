@@ -8,7 +8,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show Invoice;
 import '../seed/purchasing/demo_purchasing_domain.dart';
 import 'demo_money.dart';
 import 'demo_orders_domain.dart' show CustomerOrder, OrderStatus;
-import 'money/demo_payment_apply.dart' show demoInvoiceBalance, demoStillDue;
+import 'money/demo_invoice_standing.dart' show demoInvoiceStanding, demoProjectDue;
 
 /// The orders and bills of a business, as far as the person who looks may see them. [namesOrders] says whether they may
 /// see the purchase orders too, which their bills are found by.
@@ -102,7 +102,7 @@ class DemoProjectBooks {
         elsewhere++;
         continue;
       }
-      final due = demoStillDue(money, i);
+      final due = demoProjectDue(money, i);
       final net = _creditsOf(money, i.id).where((c) => !c.isVoided).fold(_netOf(i), (sum, c) => sum + _netOf(c));
       invoiced += net;
       if (due == 0) paid += net;
@@ -136,8 +136,8 @@ class DemoProjectBooks {
   }
 
   /// What the invoices of the orders and of the work come to before VAT on the days [on] says yes to, each whole and in its
-  /// own month, less the credit notes of those days. One that was voided or replaced was no sale; one in another currency
-  /// is counted and stands in no sum.
+  /// own month, less the credit notes of those days. One that was voided was no sale, one in a collective invoice stays the
+  /// project's; one in another currency is counted and stands in no sum.
   ({int net, int elsewhere}) salesOn(bool Function(String day) on) {
     final named = {for (final e in work) ?e['invoice']};
     if (_orders.isEmpty && named.isEmpty) return (net: 0, elsewhere: 0);
@@ -147,7 +147,7 @@ class DemoProjectBooks {
       for (final draft in named) ?commands.drafts[draft]?.invoiceId,
     };
     var net = 0, elsewhere = 0;
-    for (final i in money.invoices.where((i) => ids.contains(i.id) && !i.isVoided && i.settledByInvoiceId == null)) {
+    for (final i in money.invoices.where((i) => ids.contains(i.id) && !i.isVoided)) {
       for (final part in [i, ..._creditsOf(money, i.id).where((c) => !c.isVoided)]) {
         if (!on(_invoiceDay(part))) continue;
         if (_ours(i.currency)) {
@@ -235,7 +235,7 @@ class DemoProjectBooks {
     for (final i in money.invoices.where((i) => ofOrder.containsKey(i.id) || ofWork.contains(i.id))) {
       yield {
         ..._issued('invoice', i),
-        'state': _paymentOf(money, i),
+        'state': demoInvoiceStanding(money, i).state,
         'of': ?ofOrder[i.id],
       };
       for (final c in _creditsOf(money, i.id)) {
@@ -297,18 +297,8 @@ Iterable<Invoice> _creditsOf(DemoMoney money, String id) => money.invoices.where
 int _creditedOn(DemoMoney money, String id) =>
     _creditsOf(money, id).where((c) => !c.isVoided).fold(0, (sum, c) => sum - c.totalCents);
 
-/// Whether [invoice] still stands: not voided, not replaced by a settlement, not credited in full.
+/// Whether [invoice] still stands: neither voided nor credited in full.
 bool _stands(DemoMoney money, Invoice invoice) {
   final credited = _creditedOn(money, invoice.id);
-  return !invoice.isVoided && invoice.settledByInvoiceId == null && (credited == 0 || credited < invoice.totalCents);
-}
-
-/// How far [invoice] is paid, in the server's word, which is the word of its order: a payment that waits for its approval
-/// pays nothing yet, and a rest that was given up was never paid.
-String _paymentOf(DemoMoney money, Invoice invoice) {
-  if (invoice.isVoided) return 'void';
-  final balance = demoInvoiceBalance(money, invoice);
-  if (balance.total - balance.paid - balance.givenUp > 0) return balance.paid > 0 ? 'partly' : 'unpaid';
-  if (balance.total <= 0 && _creditedOn(money, invoice.id) > 0) return 'credited';
-  return balance.givenUp > 0 ? 'given_up' : 'paid';
+  return !invoice.isVoided && (credited == 0 || credited < invoice.totalCents);
 }

@@ -27,9 +27,11 @@ BoardItem<MeCalendarItem> meBoardItem(
     title: meCalendarTitleOf(l10n, item),
     detail: [
       if (item.projectDate case MeProjectDate.first || MeProjectDate.last) meCalendarTimeOf(l10n, format, item),
+      ?item.place,
       if (item.business.isNotEmpty) item.business,
       if (item.role != null || item.kind == MeCalendarKind.project) meCalendarItemKind(l10n, item),
       ?meCalendarSiteTimeText(l10n, format, item, zones),
+      ?item.billedAs,
       ?meCalendarDocumentText(l10n, format, item),
     ].join(', '),
     placement: until == null || item.allDay

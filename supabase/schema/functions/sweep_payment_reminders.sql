@@ -52,6 +52,8 @@ begin
       where workspace_id = v_ws.id and is_owner and status = 'active'
       limit 1;
     if v_owner is null then continue; end if;
+    -- asked before an invoice is held: the clock first, then rows
+    perform public.business_now(v_ws.id);
 
     for v_inv in
       select i.id, i.number, i.member_id, i.issued_at, i.currency
@@ -65,12 +67,14 @@ begin
         -- the same lock as the manual path, per invoice; the state is
         -- read after it, so a concurrent sweep sees the level just sent.
         perform 1 from public.invoices where id = v_inv.id for update;
-        v_state := public.invoice_dunning_state_core(v_inv.id, now());
+        v_state := public.invoice_dunning_state_core(v_inv.id, public.business_now(v_ws.id));
         if not coalesce((v_state ->> 'automatic_allowed')::boolean, false) then continue; end if;
         v_level := (v_state ->> 'level_due')::int;
+        -- one reminder for each stage, also when a date that went back passes the same days again
+        continue when exists (select 1 from public.invoice_reminders r where r.invoice_id = v_inv.id and r.level >= v_level);
 
-        insert into public.invoice_reminders (workspace_id, invoice_id, by_name, automatic, level)
-        values (v_ws.id, v_inv.id, '', true, v_level)
+        insert into public.invoice_reminders (workspace_id, invoice_id, by_name, automatic, level, sent_at)
+        values (v_ws.id, v_inv.id, '', true, v_level, public.business_now(v_ws.id))
         returning id into v_reminder_id;
         insert into public.reminder_intents
           (workspace_id, invoice_id, reminder_id, level, origin, collectible_cents, currency)

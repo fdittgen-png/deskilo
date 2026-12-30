@@ -342,7 +342,8 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get accessRuleEvents => 'Vous, le membre qui a agi, et les admins.';
+  String get accessRuleEvents =>
+      'Vous, la personne qui a agi, celles dont le rôle montre ce type d\'événement et celles qui en décident.';
 
   @override
   String accessRuleManagedProfile(String people) {
@@ -16918,6 +16919,15 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String depositInCollective(String number) {
+    return 'Cette facture d’acompte est dans la facture regroupée $number. Le paiement y est demandé et enregistré.';
+  }
+
+  @override
+  String get depositInCollectiveUnnamed =>
+      'Cette facture d’acompte est dans une facture regroupée. Le paiement y est demandé et enregistré.';
+
+  @override
   String get deskCustomerBookingCancelled => 'Annulée';
 
   @override
@@ -24522,6 +24532,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get featureSystemDateDesc =>
+      'Le propriétaire d’une entreprise de test choisit la date et l’heure, avance jour par jour avec les tâches de chaque jour, puis revient à l’heure réelle. Une entreprise qui a eu une date choisie reste une entreprise de test.';
+
+  @override
+  String get featureSystemDateTitle => 'Date et heure d’une entreprise de test';
+
+  @override
   String get featureTaskRecorderDesc =>
       'Permet d\'enregistrer les étapes d\'une tâche sur les écrans de cet espace, sur son propre appareil, de les relire et d\'exporter un fichier sans aucune valeur saisie. Rien n\'est envoyé. Désactivé : personne n\'enregistre ici.';
 
@@ -30104,6 +30121,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Envoi d\'un message sur un cours';
 
   @override
+  String get instanceJobKindPass => 'Carte de cours';
+
+  @override
   String get instanceJobKindPerson => 'Compte';
 
   @override
@@ -30149,6 +30169,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get instanceJobNameClassPurchaseHolds =>
       'Libérer les places de cours non payées';
+
+  @override
+  String get instanceJobNameClockDays =>
+      'Exécuter le nouveau jour des entreprises de test dont l’horloge avance';
 
   @override
   String get instanceJobNameCounterJournalSign =>
@@ -38689,6 +38713,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get meCalendarDownload => 'Enregistrer comme fichier d\'agenda';
 
   @override
+  String meCalendarDueSettled(String number) {
+    return '$number · plus rien à payer';
+  }
+
+  @override
+  String meCalendarDueToPay(String number, String amount) {
+    return '$number · $amount restant à payer';
+  }
+
+  @override
+  String meCalendarDueWaits(String number) {
+    return '$number · le paiement attend une validation';
+  }
+
+  @override
   String get meCalendarEmpty => 'Rien ces jours-là.';
 
   @override
@@ -43824,6 +43863,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get orderHistoryTitle => 'Historique';
 
   @override
+  String orderInCollective(String number) {
+    return 'Sa facture est dans la facture regroupée $number. Le paiement y est demandé et enregistré.';
+  }
+
+  @override
+  String get orderInCollectiveUnnamed =>
+      'Sa facture est dans une facture regroupée. Le paiement y est demandé et enregistré.';
+
+  @override
   String orderIncomplete(String missing) {
     return 'La commande n\'est pas encore complète : $missing.';
   }
@@ -43921,6 +43969,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get orderPaymentBack => 'Revenir à la commande';
 
   @override
+  String orderPaymentCollected(String number) {
+    return 'La facture de cette commande est dans la facture regroupée $number. Enregistrez le paiement sur celle-ci.';
+  }
+
+  @override
+  String get orderPaymentCollectedUnnamed =>
+      'La facture de cette commande est dans une facture regroupée. Enregistrez le paiement sur celle-ci.';
+
+  @override
   String orderPaymentGivenUp(String paid, String givenUp) {
     return '$paid payés, $givenUp abandonnés';
   }
@@ -43946,6 +44003,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get orderPaymentNotRecorded => 'Le paiement n\'a pas été enregistré.';
+
+  @override
+  String get orderPaymentPartly => 'Payée en partie';
+
+  @override
+  String get orderPaymentPartlyGivenUp => 'Payée en partie, le reste abandonné';
 
   @override
   String orderPaymentUnpaid(String amount) {
@@ -55051,6 +55114,52 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalClassWeekdays =>
       'Choisissez chaque jour de la semaine une seule fois.';
+
+  @override
+  String get refusalClockChanged =>
+      'La date de cette entreprise a changé entre-temps. Vérifiez-la à nouveau.';
+
+  @override
+  String get refusalClockKept => 'La trace de la date choisie est conservée.';
+
+  @override
+  String get refusalClockLiveTse =>
+      'La caisse signe avec une unité réelle. Connectez une unité de test avant de choisir une date.';
+
+  @override
+  String get refusalClockMissing =>
+      'Cette heure n’existe pas ce jour-là : on passe à l’heure d’été. Choisissez-en une autre.';
+
+  @override
+  String get refusalClockNoDate => 'Choisissez une date et une heure.';
+
+  @override
+  String get refusalClockOff =>
+      'Le choix d’une date est désactivé pour cette entreprise.';
+
+  @override
+  String get refusalClockOutside =>
+      'Cette entreprise a une date choisie : rien ne part vers l’administration ni la comptabilité. Revenez d’abord à l’heure réelle.';
+
+  @override
+  String get refusalClockReal =>
+      'Une entreprise réelle a toujours l’heure réelle.';
+
+  @override
+  String get refusalClockStaysTest =>
+      'Cette entreprise a eu une date choisie et reste une entreprise de test. Commencez pour de vrai avec une nouvelle.';
+
+  @override
+  String get refusalClockStopped =>
+      'Une tâche du jour s’est arrêtée. La liste des jours indique laquelle.';
+
+  @override
+  String get refusalClockTwice =>
+      'Cette heure existe deux fois ce jour-là : on passe à l’heure d’hiver. Indiquez la première ou la seconde.';
+
+  @override
+  String get refusalClockWasReal =>
+      'Cette entreprise a été réelle. Créez une nouvelle entreprise de test pour choisir une date.';
 
   @override
   String refusalComponentExpired(String component) {

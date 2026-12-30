@@ -243,6 +243,8 @@ const Set<WorkspaceFeature> defaultOffFeatures = {
   WorkspaceFeature.interWorkspaceOrders,
   // Businesses on other servers: asked for.
   WorkspaceFeature.businessesOnOtherServers,
+  // Date and time of a test business: asked for.
+  WorkspaceFeature.systemDate,
 };
 
 /// #2566 — what a key nobody has chosen resolves to: a core feature that
@@ -411,6 +413,7 @@ void main() {
       'customerItemCodes': true,
       'interWorkspaceOrders': true,
       'businessesOnOtherServers': true,
+      'systemDate': true,
     });
 
     expect(enabled.contains(WorkspaceFeature.adminSeatBlocking), isTrue);

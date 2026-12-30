@@ -33,7 +33,8 @@ begin
   case public.invoice_match_blocker(p_invoice_id)
     when 'unknown' then raise exception 'unknown invoice' using errcode = 'DKB02';
     when 'voided' then raise exception 'invoice is voided' using errcode = 'DKI03';
-    when 'settled' then raise exception 'invoice is settled' using errcode = 'DKI04';
+    when 'settled' then
+      perform public.refuse('DKI04', '{"reason": "settled"}'::jsonb || public.invoice_collective_json(p_invoice_id), 'invoice is settled');
     when 'matched' then raise exception 'invoice already matched' using errcode = 'DKI06';
     when 'nothing_due' then raise exception 'nothing is due on this invoice' using errcode = 'DKI06';
     else null;

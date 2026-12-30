@@ -53,6 +53,7 @@ const List<SetupLevel> operationsLevels = [
       WorkspaceFeature.instanceWizard,
       WorkspaceFeature
           .performanceTraces, // #4731 form timings, for the operator
+      WorkspaceFeature.systemDate,
     },
   ),
 ];

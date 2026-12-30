@@ -63,6 +63,36 @@
       }
     }
   },
+  "meCalendarDueToPay": "{number} · {amount} ancora da pagare",
+  "@meCalendarDueToPay": {
+    "description": "the due day of an invoice of which something is still to pay; amount is formatted",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarDueWaits": "{number} · il pagamento attende l’approvazione",
+  "@meCalendarDueWaits": {
+    "description": "the due day of an invoice whose last payment waits for the business to accept it; number is a reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarDueSettled": "{number} · niente più da pagare",
+  "@meCalendarDueSettled": {
+    "description": "the due day of an invoice on which nothing is to pay any more; number is a reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "meCalendarOpenBusiness": "Apri {business}",
   "meCalendarOpenReceived": "Apri come ricevuto",
   "meCalendarKindOrganising": "Lezione che organizza",

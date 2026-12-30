@@ -64,6 +64,9 @@ final _raiseAny = RegExp(
 /// The catch-all handlers a file may hold, by its name without the number, with the reason. Everything else handles a named
 /// exception.
 const Map<String, int> _catchAllReviewed = {
+  // The day of a test business: whatever breaks a job takes the day back whole and stands in its record; and the run of every
+  // minute goes on to the next business. Collisions and the end of the server are raised again.
+  'the_clock_of_a_test_business.sql': 2,
   // the jobs of the database, each over many records: one that cannot be done may not stop the others. Each handler ends the
   // run when the server is short of memory or the call is cancelled, leaves a collision to the next run and keeps every other
   // error with its reason word in maintenance_runs. Three more are those the drains always had around an answer that is no
@@ -87,6 +90,9 @@ const Map<String, int> _catchAllReviewed = {
   // hold the others up or leave a table's triggers off. Each handler undoes the piece of one business and keeps the code of the error for
   // the operator, or in the log of the server where the business has no row yet. pgTAP 1526 runs them.
   'old_records.sql': 3,
+  // the notices about passes that end (session_pass_endings_queue): one that cannot be written may not stop the others. The handler
+  // ends the run when the server does and names the pass, with its reason, in the record of the job. pgTAP 1533 runs it.
+  'past_what_cannot_be_done.sql': 1,
 };
 
 final _whenOthers = RegExp(r'exception\s+when\s+others\b', caseSensitive: false);

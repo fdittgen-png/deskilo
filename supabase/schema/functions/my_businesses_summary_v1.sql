@@ -61,7 +61,7 @@ begin
         select count(*) filter (where (s.state ->> 'collectible_cents')::bigint > 0)::int into v_unpaid
           from public.invoices i
           cross join lateral public.invoice_dunning_state_core(i.id, now()) s(state)
-         where i.workspace_id = v_ws.id and i.voided_at is null and i.kind <> 'settlement' and i.total_cents > 0;
+         where i.workspace_id = v_ws.id and i.voided_at is null and i.settled_by_invoice_id is null and i.total_cents > 0;
       end if;
       v_row := v_row || jsonb_build_object(
         'withheld', v_withheld,

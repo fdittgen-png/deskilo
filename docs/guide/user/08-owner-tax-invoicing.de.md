@@ -1624,6 +1624,7 @@ Ein Mitglied hat mehrere offene Rechnungen und soll nur eine bezahlen.
 
 - Die neue Rechnung ist, was geschuldet und angemahnt wird. Die Originale bleiben dahinter lesbar.
 - Zeilen und Umsatzsteuer werden übernommen; die Umsatzsteuererklärung zählt die Originale nur einmal.
+- Ein Auftrag, dessen Rechnung zusammengefasst ist, zeigt die Zahlung der neuen Rechnung und führt zu ihr. Eine Zahlung wird auf der neuen Rechnung erfasst, nicht auf den Originalen, und an ein Original wird niemand erinnert. Unter **Meine Unternehmen** zählt die neue Rechnung zu den unbezahlten und überfälligen, die Originale nicht mehr.
 
 **Siehe auch:** [Offene Rechnungen](help:user.invoicing.open)
 

@@ -241,8 +241,11 @@ class _Currency extends StatelessWidget {
       key: ValueKey('my-business-currency-${row.currency}'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
+        // with large text the number of invoices goes below the sum, which may take the whole width
+        Wrap(
           spacing: MeSpace.s3,
+          runSpacing: MeSpace.s2,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             MeSum(
               word: l10n.myBusinessStillOwed,
@@ -251,11 +254,9 @@ class _Currency extends StatelessWidget {
               amount: amount(row.receivableCents),
               amountKey: ValueKey('my-business-owed-${row.currency}'),
             ),
-            Expanded(
-              child: Text(
-                l10n.invoicingInvoiceCount(row.invoices),
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: MeTokens.of(context).secondaryText),
-              ),
+            Text(
+              l10n.invoicingInvoiceCount(row.invoices),
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: MeTokens.of(context).secondaryText),
             ),
           ],
         ),

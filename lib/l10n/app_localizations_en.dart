@@ -339,7 +339,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get accessRuleEvents => 'You, the member who acted, and the admins.';
+  String get accessRuleEvents =>
+      'You, the person who acted, whoever may see this kind of event by their role, and whoever decides on it.';
 
   @override
   String accessRuleManagedProfile(String people) {
@@ -16751,6 +16752,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String depositInCollective(String number) {
+    return 'This deposit invoice is in collective invoice $number. The payment is asked and recorded there.';
+  }
+
+  @override
+  String get depositInCollectiveUnnamed =>
+      'This deposit invoice is in a collective invoice. The payment is asked and recorded there.';
+
+  @override
   String get deskCustomerBookingCancelled => 'Cancelled';
 
   @override
@@ -24251,6 +24261,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get featureSystemDateDesc =>
+      'The owner of a test business chooses the date and time it stands on, goes on day by day with the jobs of each day, and goes back to real time. A business that ever had a chosen date stays a test business.';
+
+  @override
+  String get featureSystemDateTitle => 'Date and time of a test business';
+
+  @override
   String get featureTaskRecorderDesc =>
       'Lets a person record the steps of a task on this workspace\'s screens, on their own device, review them and export a file without any value they typed. Nothing is uploaded. Off: nobody records here.';
 
@@ -29774,6 +29791,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Delivery of a message about a class';
 
   @override
+  String get instanceJobKindPass => 'Pass for classes';
+
+  @override
   String get instanceJobKindPerson => 'Account';
 
   @override
@@ -29819,6 +29839,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get instanceJobNameClassPurchaseHolds =>
       'Free class places that were not paid';
+
+  @override
+  String get instanceJobNameClockDays =>
+      'Run the new day of test businesses with a running clock';
 
   @override
   String get instanceJobNameCounterJournalSign =>
@@ -38263,6 +38287,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meCalendarDownload => 'Save as calendar file';
 
   @override
+  String meCalendarDueSettled(String number) {
+    return '$number · nothing left to pay';
+  }
+
+  @override
+  String meCalendarDueToPay(String number, String amount) {
+    return '$number · $amount still to pay';
+  }
+
+  @override
+  String meCalendarDueWaits(String number) {
+    return '$number · the payment waits for approval';
+  }
+
+  @override
   String get meCalendarEmpty => 'Nothing on these days.';
 
   @override
@@ -43357,6 +43396,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderHistoryTitle => 'History';
 
   @override
+  String orderInCollective(String number) {
+    return 'Its invoice is in collective invoice $number. The payment is asked and recorded there.';
+  }
+
+  @override
+  String get orderInCollectiveUnnamed =>
+      'Its invoice is in a collective invoice. The payment is asked and recorded there.';
+
+  @override
   String orderIncomplete(String missing) {
     return 'The order is not complete yet: $missing.';
   }
@@ -43452,6 +43500,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderPaymentBack => 'Back to the order';
 
   @override
+  String orderPaymentCollected(String number) {
+    return 'The invoice of this order is in collective invoice $number. Record the payment there.';
+  }
+
+  @override
+  String get orderPaymentCollectedUnnamed =>
+      'The invoice of this order is in a collective invoice. Record the payment there.';
+
+  @override
   String orderPaymentGivenUp(String paid, String givenUp) {
     return '$paid paid, $givenUp given up';
   }
@@ -43477,6 +43534,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orderPaymentNotRecorded => 'The payment was not recorded.';
+
+  @override
+  String get orderPaymentPartly => 'Partly paid';
+
+  @override
+  String get orderPaymentPartlyGivenUp => 'Partly paid, the rest given up';
 
   @override
   String orderPaymentUnpaid(String amount) {
@@ -54461,6 +54524,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refusalClassWeekdays => 'Choose each day of the week once.';
+
+  @override
+  String get refusalClockChanged =>
+      'The date of this business was changed meanwhile. Look at it again.';
+
+  @override
+  String get refusalClockKept => 'The record of the chosen date stays.';
+
+  @override
+  String get refusalClockLiveTse =>
+      'The till signs with a live signing unit. Connect a test unit before you choose a date.';
+
+  @override
+  String get refusalClockMissing =>
+      'This time does not exist on that day, because the clocks go forward. Choose another one.';
+
+  @override
+  String get refusalClockNoDate => 'Choose a date and a time.';
+
+  @override
+  String get refusalClockOff =>
+      'Choosing a date is switched off for this business.';
+
+  @override
+  String get refusalClockOutside =>
+      'This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first.';
+
+  @override
+  String get refusalClockReal => 'A real business always has real time.';
+
+  @override
+  String get refusalClockStaysTest =>
+      'This business had a chosen date and stays a test business. Begin for real in a new one.';
+
+  @override
+  String get refusalClockStopped =>
+      'A job of the day stopped. The list of the days says which one.';
+
+  @override
+  String get refusalClockTwice =>
+      'This time comes twice on that day, because the clocks go back. Say whether you mean the first or the second.';
+
+  @override
+  String get refusalClockWasReal =>
+      'This business was a real one before. Create a new test business to choose a date.';
 
   @override
   String refusalComponentExpired(String component) {
