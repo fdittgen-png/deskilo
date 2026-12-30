@@ -36,6 +36,7 @@ import '../other_server/connect_business.dart';
 import '../other_server/remote_link_section.dart' show RemoteLinkSection, remoteLinkShown;
 import 'billing_party_link_texts.dart';
 import 'link_auto_accept_row.dart';
+import 'link_refusal_told_row.dart';
 import 'linked_business_details.dart';
 import 'linked_business_write.dart';
 import 'shared_hours_row.dart';
@@ -316,6 +317,12 @@ class _PartyLinkTaskState extends ConsumerState<_PartyLinkTask> {
                       subjectId: live.subjectId,
                       business: live.business,
                       auto: live.autoAccept,
+                    ),
+                  if (live.kind == PartyLinkKind.supplier && live.state == BillingPartyLinkState.confirmed)
+                    LinkRefusalToldRow(
+                      workspaceId: widget.workspaceId,
+                      link: live,
+                      name: filmedName(ref, live.subjectId, live.business),
                     ),
                   ])
                 : Column(

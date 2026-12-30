@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // An invoice of a linked business in the Demo, from the seller to the buyer's draft: the one that waits at the practice
-// when the visitor comes, and those the visitor sends from Kessler Conseil.
+// when the visitor comes, and those the visitor sends from Kessler Conseil. And back: what the practice refuses is read at the
+// seller's invoice.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/demo_link.dart';
@@ -49,21 +50,56 @@ DemoJourney _journey(WidgetTester tester, double width, DemoPersona persona) {
   return journey;
 }
 
-/// Taps the line about the invoice [number], further down the page where it is not on the screen yet.
-Future<void> _open(WidgetTester tester, String number) async {
-  final line = find.textContaining(number);
-  for (var i = 0; i < 20 && line.evaluate().isEmpty; i++) {
+/// The first of [wanted], further down the page where it is not on the screen yet.
+Future<Finder> _reach(WidgetTester tester, Finder wanted) async {
+  for (var i = 0; i < 20 && wanted.evaluate().isEmpty; i++) {
     await tester.drag(find.byType(Scrollable).last, const Offset(0, -200));
     await tester.pump();
   }
-  expect(line, findsWidgets, reason: find.byType(Text).evaluate().map((e) => (e.widget as Text).data).join(' | '));
-  await tester.ensureVisible(line.first);
-  await tester.tap(line.first);
+  expect(wanted, findsWidgets, reason: find.byType(Text).evaluate().map((e) => (e.widget as Text).data).join(' | '));
+  await tester.ensureVisible(wanted.first);
+  await tester.pump();
+  return wanted.first;
+}
+
+/// Taps the line about the invoice [number].
+Future<void> _open(WidgetTester tester, String number) async {
+  await tester.tap(await _reach(tester, find.textContaining(number)));
   await _settle(tester);
 }
 
 void main() {
   for (final width in [390.0, 1440.0]) {
+    testWidgets('what the practice refuses, its supplier reads at the invoice in the same visit at $width px', (tester) async {
+      final journey = _journey(tester, width, DemoPersona.owner);
+      final buyer = await _visit(tester, journey, 'practice', DemoPersona.owner);
+      buyer.read(routerProvider).go('/einvoice-config');
+      await _settle(tester);
+      // the note that What needs you is switched off here stays until it is closed, over the last line of the inbox
+      tester.stateList<ScaffoldMessengerState>(find.byType(ScaffoldMessenger)).forEach((m) => m.removeCurrentSnackBar());
+      await _settle(tester);
+      // the invoice that came again says from which one it differs
+      expect(await _reach(tester, find.textContaining('but due on')), findsOneWidget);
+      await tester.tap(await _reach(tester, find.byKey(const ValueKey('inbox-reject-demo-linked-kessler-a3'))));
+      await _settle(tester);
+      expect(find.byKey(const ValueKey('inbox-reject-supplier-reads')), findsOneWidget);
+      await tester.enterText(
+        find.descendant(of: find.byKey(const ValueKey('inbox-reject-reason')), matching: find.byType(EditableText)),
+        'The workshop was cancelled',
+      );
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('inbox-reject-confirm')));
+      await _settle(tester);
+
+      final seller = await _visit(tester, journey, 'freelancer', DemoPersona.member);
+      for (final (id, reason) in [('kessler-a3', 'The workshop was cancelled'), ('kessler-a5', 'We agreed on 30 days')]) {
+        seller.read(routerProvider).go('/invoices/$id');
+        await _settle(tester);
+        final told = await _reach(tester, find.byKey(const ValueKey('linked-invoice-refused-reason')));
+        expect(tester.widget<Text>(told).data, startsWith(reason));
+      }
+    });
+
     testWidgets('the invoice that waits at the practice is a draft after two taps at $width px', (tester) async {
       final journey = _journey(tester, width, DemoPersona.owner);
       final container = await _visit(tester, journey, 'practice', DemoPersona.owner);
@@ -102,7 +138,7 @@ void main() {
         expect(billField('purchase-save'), findsOneWidget);
         expect(find.textContaining('108.00'), findsWidgets);
 
-        // the seller still reads that it was sent, and nothing of what became of it
+        // the seller still reads that it was sent
         final again = await _visit(tester, journey, 'freelancer', DemoPersona.member);
         expect(await again.read(linkedInvoiceRepositoryProvider).deliveriesOf(demoFreelancerSpaceId), contains('kessler-new'));
       });

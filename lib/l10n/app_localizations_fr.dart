@@ -13332,6 +13332,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette entreprise n\'a pas ce taux de taxe ; choisissez-en un ici :';
 
   @override
+  String get configurationLeftWaits =>
+      'Attend l\'accord d\'une deuxième personne :';
+
+  @override
   String configurationNamesAPerson(String part, String field) {
     return '$part, $field : un texte nomme une personne ou contient une adresse, un numéro ou un compte. Retirez-le à cet endroit, puis enregistrez à nouveau.';
   }
@@ -18729,6 +18733,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get eInvoiceContactPhoneField => 'Téléphone du contact facturation';
 
   @override
+  String eInvoiceDiffersDue(String day, String before) {
+    return 'à payer le $day au lieu du $before';
+  }
+
+  @override
+  String get eInvoiceDiffersDueOther => 'avec une autre échéance';
+
+  @override
+  String get eInvoiceDiffersLines => 'avec d’autres lignes';
+
+  @override
+  String get eInvoiceDiffersPayTo => 'avec d’autres coordonnées bancaires';
+
+  @override
   String get eInvoiceDocumentUnconfirmed =>
       'La plateforme n\'a pas encore confirmé ce document. Interrogez-la de nouveau plus tard.';
 
@@ -19085,6 +19103,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get eInvoiceResolveTitle => 'Régler cet envoi';
+
+  @override
+  String eInvoiceSameNumberBut(String day, String differences) {
+    return 'Même numéro que la facture du $day, mais $differences';
+  }
 
   @override
   String get eInvoiceSendTodayAccount => 'le compte bancaire de l\'entreprise';
@@ -21039,6 +21062,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String eventRoleDefined(String actor, String role) {
+    return '$actor crée le rôle $role';
+  }
+
+  @override
   String eventRoleDemote(String actor) {
     return '$actor demande à retirer le rôle Administrateur·rice';
   }
@@ -21049,8 +21077,29 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get eventRoleInUse => 'Le rôle est de nouveau en usage.';
+
+  @override
   String eventRolePromote(String actor) {
     return '$actor demande à attribuer le rôle Administrateur·rice';
+  }
+
+  @override
+  String get eventRolePutAside => 'Le rôle n\'est plus en usage.';
+
+  @override
+  String eventRoleRightsAdded(String rights) {
+    return 'Ajouté : $rights';
+  }
+
+  @override
+  String eventRoleRightsChanged(String actor, String role) {
+    return '$actor modifie ce que le rôle $role peut faire';
+  }
+
+  @override
+  String eventRoleRightsTaken(String rights) {
+    return 'Retiré : $rights';
   }
 
   @override
@@ -28294,6 +28343,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get helpTopicSettings => 'Réglages et profil';
+
+  @override
+  String get helpTopicSupplierTold => 'Ce qu’un fournisseur apprend';
 
   @override
   String get helpTopicTrace => 'Le journal';
@@ -36613,6 +36665,35 @@ class AppLocalizationsFr extends AppLocalizations {
   String get linkedAccountsUnlink => 'Délier';
 
   @override
+  String get linkedBecameHandedOver => 'Remise';
+
+  @override
+  String linkedBecameHandedOverHint(String business) {
+    return '$business a la facture. Rien de plus n’est dit ici.';
+  }
+
+  @override
+  String get linkedBecameRefused => 'Refusée';
+
+  @override
+  String linkedBecameRefusedHint(String business) {
+    return '$business n’accepte pas cette facture et donne ce motif :';
+  }
+
+  @override
+  String linkedBecameRefusedOn(String day) {
+    return 'Refusée · $day';
+  }
+
+  @override
+  String get linkedBecameUnopened => 'Ouverte par personne pour l’instant';
+
+  @override
+  String linkedBecameUnopenedHint(String business) {
+    return 'La facture est dans la boîte de réception de $business et personne ne l’y a ouverte jusqu’ici.';
+  }
+
+  @override
   String get linkedBusinessAgain => 'Confirmer à nouveau';
 
   @override
@@ -36781,7 +36862,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String linkedDeliveryEnded(String business) {
-    return 'Ne va pas à $business : la liaison a pris fin';
+    return 'Ne va pas à $business : la liaison a pris fin. Envoyez-la autrement, par exemple en PDF.';
   }
 
   @override
@@ -44267,6 +44348,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String organisationOverviewAsOf(String amount, String time) {
     return '$amount, à $time';
   }
+
+  @override
+  String get organisationOverviewBetween =>
+      'Comprend ce que ces entreprises se sont facturé entre elles.';
 
   @override
   String organisationOverviewCardLine(String label, String amount) {
@@ -55298,6 +55383,18 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce gel n\'a pas été posé : son émetteur, sa catégorie de documents ou son motif a été refusé.';
 
   @override
+  String get refusalRightsNotHandedOn =>
+      'Vous ne pouvez donner à un rôle que les permissions que vous avez vous-même. Rien n\'a été modifié.';
+
+  @override
+  String get refusalRoleAskerMayNoLonger =>
+      'La personne qui a fait cette demande ne peut plus donner ces permissions. Rien n\'a été modifié ; vous pouvez refuser la demande.';
+
+  @override
+  String get refusalRoleChangedSince =>
+      'Le rôle a changé depuis cette demande. Rien n\'a été modifié ; refusez la demande et refaites-la.';
+
+  @override
   String get refusalRosterNothingOpen => 'Rien n\'est dû pour cette place.';
 
   @override
@@ -58835,6 +58932,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get roleActiveLocked =>
+      'Ce rôle contient des permissions que vous n\'avez pas : vous ne pouvez pas le remettre en usage.';
+
+  @override
   String get roleAdmin => 'Administrateur·rice';
 
   @override
@@ -58880,6 +58981,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get roleEditorNotYourself =>
       'Vous ne pouvez pas vous attribuer un rôle.';
+
+  @override
+  String get roleEditorOwnersOnly =>
+      'Seul un propriétaire ou un copropriétaire modifie ce rôle. Vous voyez ici ce qu\'il ajoute et qui le détient.';
 
   @override
   String get roleEditorPermissions => 'Ce qu\'il ajoute';
@@ -58936,6 +59041,26 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get roleRenameAdministrator => 'Renommer';
+
+  @override
+  String get roleRightLockedOff =>
+      'Vous n\'avez pas vous-même cette permission : vous ne pouvez pas la donner à un rôle.';
+
+  @override
+  String get roleRightLockedOn =>
+      'Vous n\'avez pas vous-même cette permission. Vous pouvez la retirer, mais pas la remettre.';
+
+  @override
+  String get roleRightTakeAway => 'Retirer';
+
+  @override
+  String get roleRightTakeAwayBody =>
+      'Vous n\'avez pas vous-même cette permission : vous ne pourrez pas la remettre. Un propriétaire le peut.';
+
+  @override
+  String roleRightTakeAwayTitle(String right) {
+    return 'Retirer « $right » ?';
+  }
 
   @override
   String get roleTakeBackFailed => 'Le rôle n\'a pas été retiré.';
@@ -71481,6 +71606,132 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockItemEditTags => 'Modifier les puces';
 
   @override
+  String stockItemExampleArrives(int count, String what, String stock) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count × $what arrivent',
+      one: '$count × $what arrive',
+    );
+    return '$_temp0 : $stock en stock';
+  }
+
+  @override
+  String stockItemExampleEarned(String amount) {
+    return 'Gagné hors TVA : $amount';
+  }
+
+  @override
+  String stockItemExampleEarnedNoVat(String amount) {
+    return 'Gagné : $amount';
+  }
+
+  @override
+  String get stockItemExampleFailed =>
+      'L’exemple n’a pas pu être calculé. Vous pouvez quand même enregistrer l’article.';
+
+  @override
+  String get stockItemExampleFieldCost => 'Prix d’achat';
+
+  @override
+  String get stockItemExampleFieldOther => 'Un champ de ce formulaire';
+
+  @override
+  String get stockItemExampleFieldPack => 'Contenu ou prix d’un lot';
+
+  @override
+  String get stockItemExampleFieldPart => 'Un article qui le compose';
+
+  @override
+  String get stockItemExampleFieldSize => 'Prix d’une taille ou d’une couleur';
+
+  @override
+  String get stockItemExampleOneSize =>
+      'L’exemple vaut pour une taille ou une couleur, à son propre prix si elle en a un.';
+
+  @override
+  String stockItemExamplePack(String unit, String holds) {
+    return '$unit de $holds';
+  }
+
+  @override
+  String stockItemExamplePackDearer(String unit, String amount, String other) {
+    return '1 × $unit coûte $amount. À l’unité, son contenu coûte $other, donc moins. Vous pouvez quand même enregistrer.';
+  }
+
+  @override
+  String get stockItemExampleParts =>
+      'Quand un article est vendu, ceci sort du stock :';
+
+  @override
+  String get stockItemExamplePromotion =>
+      'Cet article est en promotion aujourd’hui, et l’exemple utilise ce prix. Vous pouvez quand même enregistrer.';
+
+  @override
+  String stockItemExampleRemainder(
+    String unit,
+    String fraction,
+    String counted,
+  ) {
+    return '1 × $unit vaut $fraction × $counted, pas un nombre entier : le stock peut afficher de longues décimales. Vous pouvez quand même enregistrer.';
+  }
+
+  @override
+  String stockItemExampleSold(String what, String stock, String amount) {
+    return 'Vente de 1 × $what : reste $stock, $amount';
+  }
+
+  @override
+  String stockItemExampleSoldInvoice(String what, String stock, String amount) {
+    return 'Vente de 1 × $what sur une facture : reste $stock, $amount';
+  }
+
+  @override
+  String stockItemExampleSoldInvoiceMoney(String what, String amount) {
+    return 'Vente de 1 × $what sur une facture : $amount';
+  }
+
+  @override
+  String stockItemExampleSoldInvoiceStock(String what, String stock) {
+    return 'Vente de 1 × $what sur une facture : reste $stock';
+  }
+
+  @override
+  String stockItemExampleSoldMoney(String what, String amount) {
+    return 'Vente de 1 × $what : $amount';
+  }
+
+  @override
+  String stockItemExampleSoldStock(String what, String stock) {
+    return 'Vente de 1 × $what : reste $stock';
+  }
+
+  @override
+  String get stockItemExampleTitle => 'Exemple';
+
+  @override
+  String stockItemExampleUnderCost(String unit, String amount, String other) {
+    return '1 × $unit rapporte $amount hors TVA, mais vous coûte $other : vous perdez de l’argent. Vous pouvez quand même enregistrer.';
+  }
+
+  @override
+  String stockItemExampleUnderCostNoVat(
+    String unit,
+    String amount,
+    String other,
+  ) {
+    return '1 × $unit rapporte $amount, mais vous coûte $other : vous perdez de l’argent. Vous pouvez quand même enregistrer.';
+  }
+
+  @override
+  String stockItemExampleUnreadable(String fields) {
+    return 'Pas encore d’exemple, car ceci est illisible : $fields';
+  }
+
+  @override
+  String get stockItemExampleWaiting => 'L’exemple est en cours de recalcul';
+
+  @override
   String get stockItemFactBarcode => 'Code-barres';
 
   @override
@@ -74700,6 +74951,27 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get supplierTermsTitle => 'Conditions convenues avec ce fournisseur';
+
+  @override
+  String get supplierToldBefore => 'Le fournisseur lira ce motif.';
+
+  @override
+  String get supplierToldChanged =>
+      'Rien n’a été refusé : le fait que le fournisseur lise le motif vient de changer. Choisissez de nouveau Rejeter.';
+
+  @override
+  String supplierToldHint(String business) {
+    return '$business lit alors le motif que vous donnez et le jour, et si une facture a été ouverte. Rien d’autre n’est dit : ni qui a refusé, ni si une facture est comptabilisée ou payée. Cela vaut à partir de l’activation.';
+  }
+
+  @override
+  String get supplierToldNotYours =>
+      'C’est réglé par la personne qui traite les factures reçues.';
+
+  @override
+  String supplierToldSwitch(String business) {
+    return 'Prévenir $business quand vous refusez une facture';
+  }
 
   @override
   String get suppliersAdd => 'Ajouter un fournisseur';

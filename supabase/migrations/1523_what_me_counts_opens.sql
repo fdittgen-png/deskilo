@@ -318,4 +318,4 @@ end;
 $function$;
 revoke execute on function public.my_waiting_v1() from public, anon;
 
-select public.set_deskilo_schema_version(1522);
+select public.set_deskilo_schema_version(1523);

@@ -6,12 +6,11 @@
 // group (shelf life 180 days, counted every 14 days) holds the milk and the syrup (which keeps its own shelf life)
 // and a sub-group for hot drinks holds the beans; the mugs are in a group of homeware. The same request id answers
 // once, as the server's does.
-import '../../../features/stock/domain/item_groups.dart';
-import '../../../features/stock/domain/stock_config.dart';
 import '../../../features/stock/domain/stock_config_commands.dart';
 import '../../ids/request_id.dart';
 import '../seed/demo_money_seed.dart';
 import 'demo_stock_config_commands.dart';
+import 'demo_stock_domain.dart';
 
 class _Group {
   _Group(this.id, this.parentId, this.name, this.params);
@@ -82,6 +81,17 @@ class DemoItemGroups implements ItemGroups {
     final inParent = parent?.params[param];
     if (inParent != null) return (value: inParent, source: 'group', group: parent!.name);
     return null;
+  }
+
+  /// What the group [id] says, with what the group above it says where it is silent; null for a group nobody knows.
+  Map<String, Object?>? valuesOf(String id) {
+    final group = _groups[id];
+    if (group == null) return null;
+    return {
+      for (final g in [?_groups[group.parentId], group])
+        for (final e in g.params.entries)
+          if (e.value != null) e.key: e.value,
+    };
   }
 
   @override

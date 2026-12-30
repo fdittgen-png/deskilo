@@ -1,0 +1,20 @@
+{
+  "@@locale": "es",
+  "roleRightLockedOff": "Usted no tiene este permiso, por eso no puede darlo a un rol.",
+  "roleRightLockedOn": "Usted no tiene este permiso. Puede quitarlo, pero no volver a ponerlo.",
+  "roleRightTakeAwayTitle": "¿Quitar «{right}»?",
+  "roleRightTakeAwayBody": "Usted no tiene este permiso, por eso no podrá volver a ponerlo. Un propietario sí puede.",
+  "roleRightTakeAway": "Quitar",
+  "roleActiveLocked": "Este rol contiene permisos que usted no tiene, por eso no puede ponerlo en uso.",
+  "roleEditorOwnersOnly": "Solo un propietario o copropietario cambia este rol. Aquí ve lo que añade y quién lo tiene.",
+  "refusalRightsNotHandedOn": "Solo puede dar a un rol los permisos que usted tiene. No se ha cambiado nada.",
+  "refusalRoleAskerMayNoLonger": "Quien lo pidió ya no puede dar estos permisos. No se ha cambiado nada; puede rechazar la solicitud.",
+  "refusalRoleChangedSince": "El rol ha cambiado desde esta solicitud. No se ha cambiado nada; rechácela y vuelva a pedirlo.",
+  "eventRoleRightsChanged": "{actor} cambia lo que puede hacer el rol {role}",
+  "eventRoleDefined": "{actor} crea el rol {role}",
+  "eventRoleRightsAdded": "Añadido: {rights}",
+  "eventRoleRightsTaken": "Quitado: {rights}",
+  "eventRoleInUse": "El rol vuelve a estar en uso.",
+  "eventRolePutAside": "El rol ya no está en uso.",
+  "configurationLeftWaits": "Espera el acuerdo de una segunda persona:"
+}

@@ -14,6 +14,7 @@ import 'feature_refusals.dart';
 import 'named_component.dart';
 import 'other_server_refusals.dart';
 import 'refusal_action.dart';
+import 'role_refusals.dart';
 
 /// #1305 S2 — the refusals every surface can meet, whatever it was doing.
 ///
@@ -325,6 +326,7 @@ String? knownRefusalText(AppLocalizations l10n, Object error, {bool filming = fa
     componentRefusalText(l10n, error) ??
     otherServerRefusalText(l10n, error) ??
     businessRestRefusalText(l10n, error) ??
+    roleRefusalText(l10n, error) ??
     _featureText(l10n, error, filming: filming) ??
     switch (knownRefusalOf(error)) {
       KnownRefusal.permission => l10n.refusalPermission,

@@ -30,6 +30,10 @@ class SupabasePartyLinkRepository implements PartyLinkRepository {
     hoursSharedFrom: _dayOrNull(r, 'hours_shared_from'),
     hoursMissing: HoursMissing.fromWire(r.stringOrNull('hours_missing')),
     autoAccept: LinkAutoAccept.of(r),
+    told: switch (r.raw('tells_refusals')) {
+      final bool on => (on: on, maySet: r.boolOr('can_tell_refusals', fallback: false)),
+      _ => null,
+    },
   );
 
   static AskedPartyLink _askedOf(JsonReader r) => AskedPartyLink(

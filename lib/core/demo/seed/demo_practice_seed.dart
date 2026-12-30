@@ -77,6 +77,8 @@ Map<String, bool> _practiceFlags() {
     ).flags,
     WorkspaceFeature.workspaceOverview.dbKey: true,
     WorkspaceFeature.clientRecords.dbKey: true,
+    // the inbox where the practice answers what its linked supplier sends
+    WorkspaceFeature.einvoiceCustomerDelivery.dbKey: true,
   };
 }
 

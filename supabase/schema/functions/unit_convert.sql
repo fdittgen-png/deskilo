@@ -14,6 +14,6 @@ begin
   if v_num is null then
     raise exception 'no conversion from % to % is defined for this item', p_from, p_to using errcode = 'DKG02';
   end if;
-  return p_quantity * v_num / v_den;
+  return public.unit_quantity(p_quantity, v_num, v_den);
 end;
 $function$

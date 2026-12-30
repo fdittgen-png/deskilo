@@ -1552,6 +1552,7 @@ Your business has sites abroad, in another country or another currency. Each of 
 - In My places, the houses are listed together under the organisation's name: the head first, then by country.
 - Inside a house, tap the business's name at the top to move to another house of the organisation.
 - Amounts in different currencies are shown side by side and never added up.
+- **Overview** sets the figures of the houses side by side. With more than one house it says below **Totals per currency**: **Includes what these businesses invoiced to each other.** If one house invoices another, that amount is in the total and is not taken out.
 - The head leaves last: take the other houses out first.
 - Only an owner of the business and of the head may change the organisation.
 

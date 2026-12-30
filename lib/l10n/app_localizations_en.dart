@@ -13191,6 +13191,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'This business has no such tax rate; choose one here:';
 
   @override
+  String get configurationLeftWaits => 'Waits for a second person to agree:';
+
+  @override
   String configurationNamesAPerson(String part, String field) {
     return '$part, $field: a text names a person or holds an address, a number or an account. Take it out there, then save again.';
   }
@@ -18534,6 +18537,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eInvoiceContactPhoneField => 'Invoicing contact telephone';
 
   @override
+  String eInvoiceDiffersDue(String day, String before) {
+    return 'due on $day instead of $before';
+  }
+
+  @override
+  String get eInvoiceDiffersDueOther => 'with another due date';
+
+  @override
+  String get eInvoiceDiffersLines => 'with other lines';
+
+  @override
+  String get eInvoiceDiffersPayTo => 'with other bank details';
+
+  @override
   String get eInvoiceDocumentUnconfirmed =>
       'The platform has not confirmed this document yet. Ask it again later.';
 
@@ -18886,6 +18903,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eInvoiceResolveTitle => 'Settle this submission';
+
+  @override
+  String eInvoiceSameNumberBut(String day, String differences) {
+    return 'Same number as the invoice of $day, but $differences';
+  }
 
   @override
   String get eInvoiceSendTodayAccount => 'the business\'s bank account';
@@ -20817,6 +20839,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String eventRoleDefined(String actor, String role) {
+    return '$actor sets up the role $role';
+  }
+
+  @override
   String eventRoleDemote(String actor) {
     return '$actor asks to take back the Administrator role';
   }
@@ -20827,8 +20854,29 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get eventRoleInUse => 'The role is in use again.';
+
+  @override
   String eventRolePromote(String actor) {
     return '$actor asks to give the Administrator role';
+  }
+
+  @override
+  String get eventRolePutAside => 'The role is no longer in use.';
+
+  @override
+  String eventRoleRightsAdded(String rights) {
+    return 'Added: $rights';
+  }
+
+  @override
+  String eventRoleRightsChanged(String actor, String role) {
+    return '$actor changes what the role $role may do';
+  }
+
+  @override
+  String eventRoleRightsTaken(String rights) {
+    return 'Taken away: $rights';
   }
 
   @override
@@ -27993,6 +28041,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpTopicSettings => 'Settings & profile';
+
+  @override
+  String get helpTopicSupplierTold => 'What a supplier is told';
 
   @override
   String get helpTopicTrace => 'The trace';
@@ -36223,6 +36274,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkedAccountsUnlink => 'Unlink';
 
   @override
+  String get linkedBecameHandedOver => 'Handed over';
+
+  @override
+  String linkedBecameHandedOverHint(String business) {
+    return '$business has the invoice. More is not told here.';
+  }
+
+  @override
+  String get linkedBecameRefused => 'Refused';
+
+  @override
+  String linkedBecameRefusedHint(String business) {
+    return '$business does not take this invoice and gives this reason:';
+  }
+
+  @override
+  String linkedBecameRefusedOn(String day) {
+    return 'Refused · $day';
+  }
+
+  @override
+  String get linkedBecameUnopened => 'Opened by nobody yet';
+
+  @override
+  String linkedBecameUnopenedHint(String business) {
+    return 'The invoice is in the inbox of $business, and nobody there has opened it so far.';
+  }
+
+  @override
   String get linkedBusinessAgain => 'Confirm again';
 
   @override
@@ -36389,7 +36469,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String linkedDeliveryEnded(String business) {
-    return 'Does not go to $business: the link has ended';
+    return 'Does not go to $business: the link has ended. Send it another way, for example as a PDF.';
   }
 
   @override
@@ -43784,6 +43864,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String organisationOverviewAsOf(String amount, String time) {
     return '$amount, as of $time';
   }
+
+  @override
+  String get organisationOverviewBetween =>
+      'Includes what these businesses invoiced to each other.';
 
   @override
   String organisationOverviewCardLine(String label, String amount) {
@@ -54708,6 +54792,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'This hold was not placed: its issuer, its class of record or its reason was refused.';
 
   @override
+  String get refusalRightsNotHandedOn =>
+      'You can only give a role the permissions you hold yourself. Nothing was changed.';
+
+  @override
+  String get refusalRoleAskerMayNoLonger =>
+      'Whoever asked for this may no longer give these permissions. Nothing was changed; you can refuse the request.';
+
+  @override
+  String get refusalRoleChangedSince =>
+      'The role has changed since this was asked for. Nothing was changed; refuse the request and ask again.';
+
+  @override
   String get refusalRosterNothingOpen => 'This place owes nothing.';
 
   @override
@@ -58206,6 +58302,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get roleActiveLocked =>
+      'This role holds permissions you do not hold yourself, so you cannot put it in use.';
+
+  @override
   String get roleAdmin => 'Administrator';
 
   @override
@@ -58249,6 +58349,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roleEditorNotYourself => 'You cannot give a role to yourself.';
+
+  @override
+  String get roleEditorOwnersOnly =>
+      'Only an owner or a co-owner changes this role. Here you see what it adds and who holds it.';
 
   @override
   String get roleEditorPermissions => 'What it adds';
@@ -58305,6 +58409,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roleRenameAdministrator => 'Rename';
+
+  @override
+  String get roleRightLockedOff =>
+      'You do not hold this permission yourself, so you cannot give it to a role.';
+
+  @override
+  String get roleRightLockedOn =>
+      'You do not hold this permission yourself. You can take it away, but you cannot put it back.';
+
+  @override
+  String get roleRightTakeAway => 'Take away';
+
+  @override
+  String get roleRightTakeAwayBody =>
+      'You do not hold this permission yourself, so you cannot put it back. An owner can.';
+
+  @override
+  String roleRightTakeAwayTitle(String right) {
+    return 'Take away “$right”?';
+  }
 
   @override
   String get roleTakeBackFailed => 'The role was not taken back.';
@@ -70649,6 +70773,132 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockItemEditTags => 'Edit tags';
 
   @override
+  String stockItemExampleArrives(int count, String what, String stock) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count × $what arrive',
+      one: '$count × $what arrives',
+    );
+    return '$_temp0: $stock in stock';
+  }
+
+  @override
+  String stockItemExampleEarned(String amount) {
+    return 'Earned before VAT: $amount';
+  }
+
+  @override
+  String stockItemExampleEarnedNoVat(String amount) {
+    return 'Earned: $amount';
+  }
+
+  @override
+  String get stockItemExampleFailed =>
+      'The example could not be worked out. You can save the item all the same.';
+
+  @override
+  String get stockItemExampleFieldCost => 'Buying price';
+
+  @override
+  String get stockItemExampleFieldOther => 'A field of this form';
+
+  @override
+  String get stockItemExampleFieldPack => 'What a pack holds or costs';
+
+  @override
+  String get stockItemExampleFieldPart => 'An item it is made of';
+
+  @override
+  String get stockItemExampleFieldSize => 'Price of a size or colour';
+
+  @override
+  String get stockItemExampleOneSize =>
+      'The example is for one size or colour, at its own price if it has one.';
+
+  @override
+  String stockItemExamplePack(String unit, String holds) {
+    return '$unit of $holds';
+  }
+
+  @override
+  String stockItemExamplePackDearer(String unit, String amount, String other) {
+    return '1 × $unit costs $amount. Its pieces one by one cost $other, which is less. You can save it all the same.';
+  }
+
+  @override
+  String get stockItemExampleParts =>
+      'When one is sold, this leaves the stock:';
+
+  @override
+  String get stockItemExamplePromotion =>
+      'This item is on special offer today, and the example uses that price. You can save it all the same.';
+
+  @override
+  String stockItemExampleRemainder(
+    String unit,
+    String fraction,
+    String counted,
+  ) {
+    return '1 × $unit is $fraction × $counted, not a whole number: the stock can show long decimals. You can save it all the same.';
+  }
+
+  @override
+  String stockItemExampleSold(String what, String stock, String amount) {
+    return '1 × $what is sold: $stock left, $amount';
+  }
+
+  @override
+  String stockItemExampleSoldInvoice(String what, String stock, String amount) {
+    return '1 × $what is sold on an invoice: $stock left, $amount';
+  }
+
+  @override
+  String stockItemExampleSoldInvoiceMoney(String what, String amount) {
+    return '1 × $what is sold on an invoice: $amount';
+  }
+
+  @override
+  String stockItemExampleSoldInvoiceStock(String what, String stock) {
+    return '1 × $what is sold on an invoice: $stock left';
+  }
+
+  @override
+  String stockItemExampleSoldMoney(String what, String amount) {
+    return '1 × $what is sold: $amount';
+  }
+
+  @override
+  String stockItemExampleSoldStock(String what, String stock) {
+    return '1 × $what is sold: $stock left';
+  }
+
+  @override
+  String get stockItemExampleTitle => 'Example';
+
+  @override
+  String stockItemExampleUnderCost(String unit, String amount, String other) {
+    return '1 × $unit brings in $amount before VAT, but costs you $other: you lose money on it. You can save it all the same.';
+  }
+
+  @override
+  String stockItemExampleUnderCostNoVat(
+    String unit,
+    String amount,
+    String other,
+  ) {
+    return '1 × $unit brings in $amount, but costs you $other: you lose money on it. You can save it all the same.';
+  }
+
+  @override
+  String stockItemExampleUnreadable(String fields) {
+    return 'No example yet, because this cannot be read: $fields';
+  }
+
+  @override
+  String get stockItemExampleWaiting => 'The example is being worked out again';
+
+  @override
   String get stockItemFactBarcode => 'Barcode';
 
   @override
@@ -73830,6 +74080,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supplierTermsTitle => 'Terms agreed with this supplier';
+
+  @override
+  String get supplierToldBefore => 'The supplier will read this reason.';
+
+  @override
+  String get supplierToldChanged =>
+      'Nothing was refused: whether the supplier reads the reason has just changed. Choose Reject again.';
+
+  @override
+  String supplierToldHint(String business) {
+    return '$business then reads the reason you give and the day, and whether an invoice was opened. Nothing else is told: not who refused, nor whether an invoice is booked or paid. It counts from the moment you switch it on.';
+  }
+
+  @override
+  String get supplierToldNotYours =>
+      'Whoever answers the inbox of bills sets this.';
+
+  @override
+  String supplierToldSwitch(String business) {
+    return 'Tell $business when you refuse an invoice';
+  }
 
   @override
   String get suppliersAdd => 'Add supplier';
