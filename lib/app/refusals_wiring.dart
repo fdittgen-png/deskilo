@@ -6,6 +6,7 @@
 // own configuration (test/flutter_test_config.dart).
 import '../features/mcp/presentation/national_channel_refusal_words.dart';
 import '../features/members/presentation/employment_words.dart' show registerEmploymentRefusals;
+import '../features/money/presentation/counter_sale_refusal_words.dart';
 import '../features/money/presentation/goods_delivery_refusal_words.dart';
 import '../features/money/presentation/money_refusal_words.dart';
 import '../features/money/presentation/orders/linked_order_refusal_words.dart';
@@ -24,6 +25,7 @@ void registerFeatureRefusals() {
   registerGoodsDeliveryRefusals();
   registerTillJournalRefusals();
   registerTillCommissioningRefusals();
+  registerCounterSaleRefusals();
   registerStockRefusals();
   registerAppAvailabilityRefusals();
   // before the sessions, whose words cover the whole code the two share

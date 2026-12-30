@@ -8,12 +8,14 @@ import 'package:deskilo/features/money/domain/counter_book.dart';
 import 'package:deskilo/features/money/domain/till_invoice_payment.dart';
 import 'package:deskilo/features/money/presentation/counter_receipts_screen.dart';
 import 'package:deskilo/features/money/providers/counter_book_providers.dart';
+import 'package:deskilo/features/money/providers/counter_hanging_providers.dart';
 import 'package:deskilo/features/money/providers/till_invoice_payment_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/no_hanging_sales.dart';
 import '../../helpers/pump_app.dart';
 
 final _en = AppLocalizationsEn();
@@ -65,6 +67,7 @@ Future<void> _open(WidgetTester tester, List<CounterBookReceipt> receipts, TillI
     overrides: [
       ...standardTestOverrides(),
       counterBookPortProvider.overrideWithValue(_Book(receipts)),
+      counterHangingPortProvider.overrideWithValue(const NoHangingSales()),
       tillInvoicePaymentPortProvider.overrideWithValue(reverser),
     ],
   );

@@ -13852,6 +13852,63 @@ class AppLocalizationsDe extends AppLocalizations {
   String get conversationYesterday => 'Gestern';
 
   @override
+  String get counterHangingEnded => 'Beendet, Kartenzahlung noch zurückzugeben';
+
+  @override
+  String get counterHangingFinish => 'Verkauf abschließen';
+
+  @override
+  String counterHangingFinishNo(String reason) {
+    return 'Der Verkauf kann jetzt nicht abgeschlossen werden. $reason';
+  }
+
+  @override
+  String get counterHangingGiveBack => 'Kartenzahlung zurückgeben';
+
+  @override
+  String counterHangingGiveBackHint(String amount) {
+    return 'DesKilo bewegt kein Geld. Erstatten Sie zuerst $amount am Zahlungsterminal und geben Sie dann hier die Referenz auf dessen Beleg ein. Der Verkauf endet ohne Beleg.';
+  }
+
+  @override
+  String counterHangingGiveBackNo(String reason) {
+    return 'Die Kartenzahlung kann jetzt nicht zurückgegeben werden. $reason';
+  }
+
+  @override
+  String counterHangingGivenBack(String amount) {
+    return 'Erfasst: $amount am Terminal zurückgegeben. Der Verkauf ist beendet.';
+  }
+
+  @override
+  String counterHangingLeft(String amount) {
+    return 'Noch zu zahlen: $amount';
+  }
+
+  @override
+  String counterHangingPaid(String amount, String date) {
+    return 'Die Karte hat am $date $amount bezahlt.';
+  }
+
+  @override
+  String get counterHangingReasonUnknown =>
+      'Der Server nennt einen Grund, den diese Version der App nicht kennt. Aktualisieren Sie die App und sehen Sie dann erneut nach.';
+
+  @override
+  String get counterHangingReference => 'Referenz auf dem Beleg des Terminals';
+
+  @override
+  String get counterHangingRestHint =>
+      'Die Karte hat einen Teil dieses Verkaufs bezahlt. Nehmen Sie jetzt den Rest entgegen und schließen Sie den Verkauf dann ab.';
+
+  @override
+  String get counterHangingTitle => 'Mit Karte bezahlt, noch kein Beleg';
+
+  @override
+  String get counterHangingUnread =>
+      'Die mit Karte bezahlten Verkäufe ohne Beleg konnten nicht gelesen werden. Unten können welche fehlen.';
+
+  @override
   String counterLotsExpired(String held, String asked, String expired) {
     return 'Nur $held der verlangten $asked sind hier verkäuflich: $expired weitere sind abgelaufen. Es wurde nichts verkauft.';
   }
@@ -13923,9 +13980,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String counterSaleCardWaiting(String reference) {
     return 'Die Antwort der Karte wird hier nicht geklärt. Fragen Sie die Karte nicht erneut an: Der Verkauf wartet unter Belege, wo jemand mit Einblick in die Finanzen die Antwort des Terminals aus seinem Journal (Referenz $reference) erfasst und ihn einmal abschließt.';
   }
-
-  @override
-  String get counterSaleComplete => 'Verkauf abschließen';
 
   @override
   String counterSaleCompleted(String number) {
@@ -22470,6 +22524,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get exportSheetNameCheckIns => 'Anwesenheit';
 
   @override
+  String get exportSheetNameCounterGoodsShort => 'Zu zählende Ware';
+
+  @override
   String get exportSheetNameCreditProducts => 'Kontingentarten';
 
   @override
@@ -27202,6 +27259,60 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get goodsReceivedBack => 'Zurückerhalten';
+
+  @override
+  String goodsToCountBack(String quantity, String place) {
+    return '$quantity zurückgebracht · $place';
+  }
+
+  @override
+  String get goodsToCountHint =>
+      'Diese Waren wurden verkauft und bezahlt, aber der Bestand konnte es nicht erfassen. Zählen Sie jeden Artikel an seinem Ort: Die Zeile verschwindet dann.';
+
+  @override
+  String get goodsToCountLedgerOff =>
+      'Beim Verkauf wurde kein Bestand geführt.';
+
+  @override
+  String get goodsToCountLot => 'Die verkaufte Charge war nicht da.';
+
+  @override
+  String get goodsToCountNoPlace => 'kein Ort';
+
+  @override
+  String get goodsToCountNoPlaceSet =>
+      'Für den Verkauf an der Kasse war kein Ort festgelegt. Wählen Sie den Ort in den Einstellungen der Kasse.';
+
+  @override
+  String get goodsToCountNotEnough => 'Es war weniger da, als verkauft wurde.';
+
+  @override
+  String get goodsToCountNotKept =>
+      'Der Artikel wurde beim Verkauf nicht mehr im Bestand geführt. Führen Sie ihn wieder im Bestand, um ihn zu zählen.';
+
+  @override
+  String goodsToCountOut(String quantity, String place) {
+    return '$quantity verkauft · $place';
+  }
+
+  @override
+  String get goodsToCountPiece => 'Das verkaufte Stück war nicht da.';
+
+  @override
+  String goodsToCountReceipt(String number, String date) {
+    return 'Beleg $number, $date';
+  }
+
+  @override
+  String get goodsToCountRefused =>
+      'Der Bestand hat die Bewegung nicht angenommen.';
+
+  @override
+  String get goodsToCountTitle => 'Zu zählende Waren';
+
+  @override
+  String get goodsToCountUnread =>
+      'Die zu zählenden Waren konnten nicht gelesen werden.';
 
   @override
   String get goodsToDeliverTitle => 'Zu liefern';
@@ -56100,6 +56211,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der andere Server antwortet nicht. Versuchen Sie es später noch einmal.';
 
   @override
+  String refusalPackageNoPrice(String action) {
+    return 'Dieses Paket hat keinen Preis und kann hier nicht gekauft werden. Wenn Sie mehr Zeit brauchen, nutzen Sie „$action“ unter „Meine Finanzen“: Ihr Betrieb entscheidet über den Antrag.';
+  }
+
+  @override
   String get refusalPayableHeld =>
       'Diese Rechnung ist gesperrt: sie weicht von der angenommenen Ware ab. Eine Person, die Ausgaben genehmigt, gibt sie vor der Zahlung frei.';
 
@@ -56215,6 +56331,56 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalRosterPurchaseRunning =>
       'Dieser Platz wird gerade online bezahlt. Warten Sie, bis diese Zahlung beendet ist.';
+
+  @override
+  String get refusalSaleEnded =>
+      'Dieser Verkauf wurde ohne Beleg beendet. Er kann nicht mehr abgeschlossen werden: Geben Sie die Kartenzahlung zurück.';
+
+  @override
+  String refusalSaleLine(String line) {
+    return 'Position $line im Warenkorb kann so nicht verkauft werden: Der Artikel wurde geändert oder zurückgezogen, oder Preis oder Umsatzsteuer fehlen. Nehmen Sie die Position heraus oder lassen Sie den Artikel prüfen.';
+  }
+
+  @override
+  String get refusalSaleNotHanging =>
+      'Dieser Verkauf hat seinen Beleg oder ist hier nicht bekannt. Geld eines Belegs geben Sie unter Belege mit einer Korrektur zurück.';
+
+  @override
+  String get refusalSaleNothingBack =>
+      'Für diesen Verkauf ist keine Kartenzahlung zurückzugeben. Vielleicht wurde sie schon erfasst.';
+
+  @override
+  String refusalSaleReceiptIssued(String number) {
+    return 'Für diesen Verkauf gibt es bereits den Beleg $number.';
+  }
+
+  @override
+  String get refusalSaleReference =>
+      'Geben Sie die Referenz auf dem Beleg des Terminals ein, höchstens 200 Zeichen.';
+
+  @override
+  String get refusalSaleTaxBeyond =>
+      'Die Umsatzsteuer dieses Verkaufs ist höher als seine Summe. Prüfen Sie die Preise und das zurückgenommene Pfand im Warenkorb.';
+
+  @override
+  String get refusalSaleTenderOpen =>
+      'Eine Kartenzahlung dieses Verkaufs ist noch offen. Erfassen Sie unter Belege zuerst die Antwort des Terminals oder gleichen Sie die Zahlung ab.';
+
+  @override
+  String get refusalSaleTseClosing =>
+      'Die Signierung dieses Verkaufs endete mit dem Schließen der Kasse. Er kann nicht mehr abgeschlossen werden: Geben Sie die Kartenzahlung zurück.';
+
+  @override
+  String get refusalSaleTseFinal =>
+      'Dieser Verkauf ist bereits signiert. Schließen Sie ihn zuerst ab und geben Sie das Geld dann mit einer Korrektur zurück.';
+
+  @override
+  String get refusalSaleTseUnsigned =>
+      'Die technische Sicherheitseinrichtung (TSE) hat diesen Verkauf nicht signiert. Versuchen Sie es gleich noch einmal; bleibt sie nicht erreichbar, lassen Sie die Einrichtung der Kasse prüfen.';
+
+  @override
+  String get refusalSaleZero =>
+      'Bei diesem Verkauf ist nichts zu zahlen, deshalb gibt es keinen Beleg. Eine kostenlose Karte oder einen kostenlosen Kurspass geben Sie auf der Seite der Person aus.';
 
   @override
   String get refusalServerTakesNoBusiness =>
@@ -80038,6 +80204,15 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get tillCardPaidKept =>
+      'Der Verkauf ist gespeichert, hat aber noch keinen Beleg. Belasten Sie die Karte nicht noch einmal. Schließen Sie den Verkauf hier ab oder später unter Belege: Dort steht er ganz oben.';
+
+  @override
+  String tillCardPaidTitle(String amount) {
+    return 'Die Karte hat $amount bezahlt';
+  }
+
+  @override
   String get tillCashExact => 'Passend';
 
   @override
@@ -81333,7 +81508,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillLayoutKindKeypad => 'Ziffernblock';
 
   @override
-  String get tillLayoutKindPasses => 'Studiokarten';
+  String get tillLayoutKindPasses => 'Karten und Pakete';
 
   @override
   String get tillLayoutKindTotal => 'Summe und Rückgeld';

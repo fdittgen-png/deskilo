@@ -4,6 +4,7 @@
 // counter's book and its offline sales, the cash drawer and its day close), and nothing else. Every file of the Demo till imports the money domain through
 // here (test/lint/layering_test.dart), and each file exported counts once against the Demo's imports into money.
 export 'package:deskilo/features/money/domain/counter_book.dart';
+export 'package:deskilo/features/money/domain/counter_hanging.dart';
 export 'package:deskilo/features/money/domain/counter_receipt_document.dart'
     show CounterReceiptDocument;
 export 'package:deskilo/features/money/domain/counter_till.dart';

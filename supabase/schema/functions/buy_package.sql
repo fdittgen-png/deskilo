@@ -33,6 +33,10 @@ begin
   v_day := public.workspace_today(p_workspace_id);
   v_period := to_char(v_day, 'YYYY-MM');
 
+  if v_unit <= 0 then
+    perform public.refuse('DKG11', '{"field": "price", "reason": "package_no_price"}'::jsonb,
+                          'a package without a price is not bought');
+  end if;
   insert into public.quota_extensions
     (workspace_id, member_id, period, half_days)
   values (p_workspace_id, v_member.id, v_period, v_pkg.days * 2)

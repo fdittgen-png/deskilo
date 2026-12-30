@@ -1082,7 +1082,7 @@ Tout ce qu'un client achète pour utiliser l'entreprise figure sur une seule pag
 2. Ouvrez **Paramètres**, puis **Données de base**, puis **Catalogue des abonnements et carnets**. **Abonnements**, **Carnets** et **Usages uniques** listent ce qui est proposé ; **Plus proposés** liste le reste.
 3. Touchez un carnet ou un abonnement du studio pour le modifier ici ; **Ajouter un produit** en crée un, le bouton d'archive cesse de le proposer et **Proposer de nouveau** le remet en vente. Les parts et tranches tarifaires, les carnets, les forfaits de jours et les pass invités ouvrent toujours la page où ils se modifient.
 4. Sur la fiche d'un membre, **Ce qu'il détient** montre son abonnement en cours et les usages qu'il lui reste dans chaque unité.
-5. Avec la caisse activée, le bouton de caisse d'un carnet ou d'un forfait de jours désigne l'article de caisse qui le vend. Vendre cet article à la caisse donne au client le carnet ou les demi-journées en plus du mois ; un ticket corrigé les reprend.
+5. Avec la caisse activée, le bouton de caisse d'un carnet ou d'un forfait de jours désigne l'article de caisse qui le vend. Vendre cet article à la caisse donne au client le carnet ou les demi-journées en plus du mois ; un ticket corrigé les reprend. La touche est là, que l'article soit suivi en stock ou non. Aucun ticket de 0,00 n'est fait, la caisse ne vend donc ni carnet ni pass de cours à 0,00 : la personne qui émet les factures les remet depuis la page du client, sans débit. Un membre ne peut pas acheter un forfait de jours sans prix ; il peut utiliser **Demander des demi-journées** dans **Mes finances**, et votre entreprise décide.
 
 **Bon à savoir**
 
@@ -2941,6 +2941,15 @@ Vous encaissez par carte au comptoir, ou une vente doit être corrigée après c
 
 **Encaisser par carte** demande le total au terminal ; la réponse du terminal décide de la vente : **Acceptée** la conclut, **Refusée** laisse le panier à payer autrement, et **Pas de réponse** laisse la vente sous **En attente d'une réponse de carte** dans les **Tickets de caisse** (ouverts par **Tickets** depuis la caisse), où la carte n'est jamais redemandée. Qui peut voir les finances enregistre ce que le terminal a affiché, et la vente est conclue une seule fois.
 
+**La vente est vérifiée avant la carte.** La caisse regarde le stock, les prix et l'ouverture de la caisse avant d'interroger le terminal. Si quelque chose l'empêche, le panier reste tel quel, la caisse dit pourquoi, et personne ne présente de carte au terminal.
+
+**La carte a payé et il n'y a pas encore de ticket.** La caisse affiche alors **La carte a payé** avec le montant et conserve la vente : ne débitez pas la carte une seconde fois. **Terminer la vente** fait le ticket, et **Client suivant** laisse avancer la file. Dans les **Tickets de caisse**, une telle vente se trouve tout en haut sous **Payé par carte, pas encore de ticket** :
+
+- **Terminer la vente** fait le ticket du montant que la carte a payé, même si la marchandise a été vendue ailleurs entre-temps. Si la carte n'a payé qu'une partie, le reste est d'abord encaissé.
+- **Rembourser le paiement par carte** met fin à la vente sans ticket. DesKilo ne déplace pas d'argent : remboursez d'abord le montant au terminal, puis saisissez la **Référence sur le ticket du terminal**. Une deuxième personne approuve lorsque votre entreprise le demande.
+
+Si l'une des deux voies n'est pas possible maintenant, la raison s'affiche à sa place, avec ce qu'il faut faire.
+
 Les **Tickets de caisse** listent ce que la caisse a fait. **Corriger cette vente** émet une correction comme un nouveau ticket qui cite l'original, pour la quantité de chaque ligne indiquée (au plus ce qu'il reste à la ligne) avec un **Motif**. **Rembourser** rend le montant d'une correction (au plus ce qu'elle crédite) et les articles repris sont enregistrés contre elle ; rien n'est jamais rendu deux fois.
 
 **Une deuxième personne pour un remboursement.** Votre entreprise peut demander que quelqu'un d'autre approuve l'argent rendu : sous **Deuxième personne pour un remboursement** dans les réglages, c'est **Jamais** (tant que personne ne choisit autre chose), **Toujours** ou **Au-dessus de la limite**, avec le montant dans **Limite de remboursement sans deuxième personne**. Compte tout ce qui a été rendu pour la même vente, toutes corrections comprises, et pour le paiement d'une facture repris, tout ce qui a été rendu à la caisse pour cette facture. La caisse ouvre alors l'approbation : choisissez qui approuve, et cette personne saisit son code PIN sur cet appareil. Le remboursement se poursuit aussitôt. **Annuler** laisse le remboursement ouvert avec tout ce que vous avez saisi. Seules les personnes qui peuvent enregistrer des paiements sortants sont proposées, et jamais vous-même ; après plusieurs codes PIN erronés, leurs approbations sont bloquées un moment. Si personne d'autre ne peut approuver, vous poursuivez seul, et le journal d'activité et la piste d'audit l'indiquent. Une caisse sans connexion ne rend pas d'argent : le remboursement attend qu'elle soit de nouveau en ligne.
@@ -3064,6 +3073,8 @@ Si les marchandises sont parties avec une livraison d'une commande qui accepte e
 - Un retour ou une correction ne dépasse jamais ce que permet le mouvement qu’il annule, quel que soit le nombre d’envois.
 - Aucun paiement, remboursement ni avoir n’est fait : si de l’argent est en jeu, corrigez-le dans la facture ou le paiement du fournisseur.
 - Renvoyer le même formulaire après une réponse perdue ne l’enregistre qu’une fois.
+
+**Marchandises à compter.** Quand une vente déjà payée par carte a pris des articles que le stock n'avait pas, l'article s'affiche au-dessus des comptages sous **Marchandises à compter** : combien, à quel emplacement, sur quel ticket et pourquoi. **Compter** ouvre le comptage de cet article à cet emplacement. Après le comptage, la ligne disparaît ; sans de tels articles, la section ne s'affiche pas.
 
 <!-- anchor: user.money.stock.cycle -->
 ### Inventaires tournants
