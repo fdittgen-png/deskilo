@@ -7238,7 +7238,7 @@ routine public.issue_order_deposit_v1(p_workspace_id uuid, p_order_id uuid, p_dr
 routine public.issue_quote_deposit_v1(p_workspace_id uuid, p_quote_id uuid, p_draft_revision integer, p_request_id uuid, p_reviewed_digest text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d45ad897822f
 routine public.issue_standalone_invoice_v1(p_workspace_id uuid, p_draft_id uuid, p_revision integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:df903eb480f4
 routine public.issuing_gate_of(p_country text) -> jsonb | function | definer | stable | exec:service_role | body:53ec5a7d5dae
-routine public.issuing_gate_of_on(p_country text, p_on date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:dbc3bb82fbfd
+routine public.issuing_gate_of_on(p_country text, p_on date) -> jsonb | function | definer | stable | exec:service_role | body:dbc3bb82fbfd
 routine public.issuing_gate_on(p_country text, p_on date) -> jsonb | function | definer | stable | exec:service_role | body:e90502f302b6
 routine public.issuing_member(p_workspace_id uuid) -> members | function | definer | stable | exec:authenticated,service_role | body:817af7b50436
 routine public.item_apply_stored(p_item_id uuid, p_param text, p_value jsonb) -> text | function | definer | volatile | exec:service_role | body:51dda1ee4a50

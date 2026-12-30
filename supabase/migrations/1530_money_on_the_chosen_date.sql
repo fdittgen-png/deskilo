@@ -152,9 +152,33 @@ select pg_temp.patch('invoice_part_dated', array[
   [$a$:= clock_timestamp();$a$, $a$:= clock_timestamp(); -- real time: the order of entry$a$]]);
 select pg_temp.patch('billing_customer_becomes_member_v1', array[
   [$a$g.expires_at > now());$a$, $a$g.expires_at > now()); -- real time: a link of access$a$]]);
-select pg_temp.patch('record_national_channel_acceptance_v1', array[
-  [$a$p_accepted_at > now() + interval '5 minutes' then$a$, $a$p_accepted_at > now() + interval '5 minutes' then -- real time: the receipt of an outside channel$a$]]);
-select pg_temp.patch('vat_tax_point', array[[$a$    current_date);$a$, $a$    current_date); -- real time: no business is known$a$]]);
+-- Both kinds of time in one function, told apart by the line: a line with the pattern keeps real time and says why.
+create or replace function pg_temp.by_line(p_function text, p_moment text, p_business integer, p_pattern text, p_real integer, p_reason text) returns void language plpgsql as $fn$
+declare
+  v text;
+  v_lines text[];
+  v_real integer := 0;
+  v_business integer := 0;
+begin
+  select pg_get_functiondef(p.oid) into strict v from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = p_function;
+  v_lines := string_to_array(v, E'\n');
+  for i in 1 .. array_length(v_lines, 1) loop
+    if v_lines[i] !~ '(now|clock_timestamp)\(\)' then continue; end if;
+    if v_lines[i] ~ p_pattern then
+      v_lines[i] := v_lines[i] || ' -- real time: ' || p_reason;
+      v_real := v_real + 1;
+    else
+      v_business := v_business + (length(v_lines[i]) - length(replace(v_lines[i], 'now()', ''))) / length('now()');
+      v_lines[i] := replace(v_lines[i], 'now()', 'public.business_now(' || p_moment || ')');
+    end if;
+  end loop;
+  if v_real <> p_real or v_business <> p_business then
+    raise exception '%: % lines keep real time and % places change', p_function, v_real, v_business using errcode = 'DKG11';
+  end if;
+  execute array_to_string(v_lines, E'\n');
+end
+$fn$;
+select pg_temp.by_line('record_national_channel_acceptance_v1', '', 0, 'p_accepted_at', 1, 'the receipt of an outside channel');
 
 -- A moment that the caller leaves out: the functions fill it in themselves, so that they know whose.
 select pg_temp.patch('invoice_dunning_state', array[
@@ -179,18 +203,20 @@ revoke execute on function public.number_sequence_format(uuid, public.number_seq
 -- business; beside each stands one that is handed the day. For a business in real time that is the same day of the server.
 create or replace function pg_temp.for_a_day(p_function text, p_table boolean default false) returns void language plpgsql as $fn$
 declare
+  -- what stands in the function today and stays the answer for a caller without a business
+  c_day constant text := $o$current_date$o$;
   v_oid oid;
   v text;
   v_head text;
   v_call text;
 begin
   select p.oid, pg_get_functiondef(p.oid),
-         format('public.%I_on(%s, current_date)', p.proname, (select string_agg(a, ', ' order by i) from unnest(p.proargnames[1:p.pronargs]) with ordinality u(a, i)))
+         format('public.%I_on(%s, %s)', p.proname, (select string_agg(a, ', ' order by i) from unnest(p.proargnames[1:p.pronargs]) with ordinality u(a, i)), c_day)
     into strict v_oid, v, v_call from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = p_function;
-  if (length(v) - length(replace(v, 'current_date', ''))) <> 2 * length('current_date') then
+  if (length(v) - length(replace(v, c_day, ''))) <> 2 * length(c_day) then
     raise exception '%: not two places that ask for the day', p_function using errcode = 'DKG11';
   end if;
-  execute replace(replace(v, 'current_date', 'p_on'), format('public.%s(%s)', p_function, pg_get_function_arguments(v_oid)),
+  execute replace(replace(v, c_day, 'p_on'), format('public.%s(%s)', p_function, pg_get_function_arguments(v_oid)),
                   format('public.%s_on(%s, p_on date)', p_function, pg_get_function_arguments(v_oid)));
   v_head := regexp_replace(split_part(v, 'AS $function$', 1), 'LANGUAGE \w+', 'LANGUAGE sql');
   execute v_head || 'AS $function$' || E'\n  select ' || case when p_table then '* from ' else '' end || v_call || E' -- real time: no business is known\n$function$';
@@ -202,7 +228,7 @@ select pg_temp.for_a_day('tax_threshold_cents');
 select pg_temp.for_a_day('vat_tax_point_policy', true);
 revoke execute on function public.feature_available_in_on(text, text, date), public.issuing_gate_of_on(text, date), public.tax_threshold_cents_on(text, text, date),
   public.vat_tax_point_policy_on(text, date) from public, anon, authenticated;
-grant execute on function public.feature_available_in_on(text, text, date), public.issuing_gate_of_on(text, date) to authenticated;
+grant execute on function public.feature_available_in_on(text, text, date) to authenticated;
 comment on function public.feature_available_in_on(text, text, date) is 'Whether a function of the app is open in a country on a day.';
 comment on function public.issuing_gate_of_on(text, date) is 'What a country asks of who issues invoices on a day.';
 comment on function public.tax_threshold_cents_on(text, text, date) is 'A threshold of the taxes of a country on a day.';
@@ -211,15 +237,17 @@ comment on function public.vat_tax_point_policy_on(text, date) is 'When the tax 
 -- A line that keeps the day of the server says why.
 create or replace function pg_temp.says_real(p_function text, p_places integer, p_reason text) returns void language plpgsql as $fn$
 declare
+  c_day constant text := $o$current_date$o$;
   v text;
   v_lines integer;
 begin
   select pg_get_functiondef(p.oid) into strict v from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = p_function;
-  select count(*) into v_lines from regexp_split_to_table(v, '\n') l where l ~ 'current_date' and l !~ '--';
+  select count(*) into v_lines from regexp_split_to_table(v, '\n') l where strpos(l, c_day) > 0 and l !~ '--';
   if v_lines <> p_places then raise exception '%: not % lines with the day of the server', p_function, p_places using errcode = 'DKG11'; end if;
-  execute regexp_replace(v, '(current_date[^\n]*)', '\1 -- real time: ' || p_reason, 'g');
+  execute regexp_replace(v, '(' || c_day || '[^\n]*)', '\1 -- real time: ' || p_reason, 'g');
 end
 $fn$;
+select pg_temp.says_real('vat_tax_point', 1, 'no business is known');
 select pg_temp.says_real('vat_percent_components', 2, 'no business is known');
 select pg_temp.says_real('sales_tax_status', 4, 'nobody handed in a day');
 select pg_temp.says_real('sales_tax_zip_rate', 2, 'nobody handed in a day');
