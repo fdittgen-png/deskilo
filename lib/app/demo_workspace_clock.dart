@@ -1,13 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The chosen date in the Demo: the same page over a server that lives in memory. Its days run without anything falling due.
-import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:timezone/timezone.dart' as tz;
 
-import '../core/time/clock.dart';
 import '../core/time/zone_database.dart';
 import '../features/workspace/domain/workspace_clock.dart';
-import '../features/workspace/providers/workspace_clock_providers.dart';
 
 /// The jobs of a day, as the server names them.
 const _jobs = ['deskilo-billing-invoices', 'deskilo-member-terms', 'deskilo-expense-schedules', 'deskilo-payment-reminders'];
@@ -80,16 +77,4 @@ class DemoWorkspaceClockRepository implements WorkspaceClockRepository {
     _changes.putIfAbsent(workspaceId, () => []).insert(0, (changedAt: now(), before: before.chosenAt, after: null));
     return _clocks[workspaceId] = _clock(workspaceId, revision: before.revision + 1, at: now());
   }
-}
-
-/// The dates of the test businesses of the Demo, which has no server a call could tell its date to.
-List<Override> demoWorkspaceClockOverrides(DateTime seededAt) {
-  final clocks = DemoWorkspaceClockRepository(now: () => seededAt);
-  return [
-    workspaceClockRepositoryProvider.overrideWith((ref) {
-      ref.watch(realClockProvider);
-      return clocks;
-    }),
-    clockHeaderProvider.overrideWithValue(null),
-  ];
 }

@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../domain/workspace.dart';
 import '../../domain/workspace_feature.dart';
 import '../../providers/workspace_clock_providers.dart';
@@ -24,7 +25,7 @@ class SystemDateRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (!workspace.isDevelopment) return const SizedBox.shrink();
-    final clock = ref.watch(workspaceClockProvider(workspace.id)).value?.clock;
+    final clock = ref.watch(workspaceClockProvider(workspace.id)).settled?.clock;
     final on = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.systemDate);
     if (clock == null || !clock.mayChange || !(on || clock.dated)) return const SizedBox.shrink();
     final l10n = context.l10n;

@@ -83,7 +83,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import '../../app/demo_business_move.dart' show demoMoveOverrides;
 import '../../app/demo_configuration_wiring.dart' show demoReaderLanguage;
 import '../../app/demo_old_records.dart' show demoOldRecordsOverrides;
-import '../../app/demo_workspace_clock.dart' show demoWorkspaceClockOverrides;
+import '../../app/demo_workspace_clock_wiring.dart' show demoWorkspaceClockOverrides;
 import '../../app/feature_sheets_wiring.dart';
 import '../../app/me_dates_wiring.dart';
 import '../../app/projects_door_wiring.dart';
@@ -315,7 +315,8 @@ List<Override> demoOverrides(DemoFixture fixture) {
   return [
       // The clock first: everything the fixture seeded is relative to it,
       // and it stands still on one fixed day, which the Demo bar names.
-      realClockProvider.overrideWithValue(FixedClock(fixture.seededAt)), clockProvider.overrideWith(clock), ...demoWorkspaceClockOverrides(fixture.seededAt),
+      realClockProvider.overrideWithValue(FixedClock(fixture.seededAt)),
+      clockProvider.overrideWith(clock), ...demoWorkspaceClockOverrides(fixture.seededAt),
 
       // The repositories. Each of these would otherwise be constructed
       // from `Supabase.instance.client`; inside this scope none of them
