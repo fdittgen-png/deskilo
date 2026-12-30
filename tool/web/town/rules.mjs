@@ -55,6 +55,8 @@ export async function setRules({ book, t }, person, id, { termDays, reminders, p
       await openSetting(app, t, t('workspaceSettingsTitle'));
       await app.tap(t('workspacePaymentsBillingTitle'));
       await app.idle();
+      // the schedule is there only with the functions that bill by themselves: without them there is nothing to switch off
+      if (!await app.has(t('billingRulesTitle'))) return { schedule: 'none' };
       await app.tap(t('billingRulesTitle'));
       await app.idle();
       await app.set(t('billingSubscriptionAuto'), false, { nth: 0 });

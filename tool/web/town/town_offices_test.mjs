@@ -8,6 +8,7 @@ import { wayOf } from './acts.mjs';
 import { roomIn } from './classes.mjs';
 import { bookForClient, lessonIn } from './lessons.mjs';
 import { needsOf } from './needs.mjs';
+import { setRules } from './rules.mjs';
 import { makeOrder, offerOf, sendQuote } from './quotes.mjs';
 
 const CALENDAR = ['ID', 'Date', 'Start', 'Space', 'Action', 'Party', 'Detail', 'Link', 'Qty'];
@@ -85,6 +86,17 @@ test('the desk books a client by name on the roster of the day of the lesson, an
   assert.ok(said.includes('fill sessionClientSearch Ada Low'));
   assert.ok(said.includes('see sessionAddClientBooked Ada Low'));
   assert.deepEqual(needsOf(context, { line: line('E6'), plan: school, all: [line('E6')] }), ['E5']);
+});
+
+test('a business without automatic bills has no schedule to switch off, and one with a schedule gets it switched off', async () => {
+  for (const [shows, changed] of [[['workspacePaymentsBillingTitle'], false], [['billingRulesTitle'], true]]) {
+    const { said, known, context } = standIn(shows);
+    await setRules(context, context.owner, 'setup/AT', { automaticBills: false });
+    assert.equal(known['setup/AT/automatic bills off'].state, 'done');
+    assert.equal(said.includes('tap billingRulesTitle'), changed);
+    // the series of the credit notes is saved in any case
+    assert.equal(said.filter((words) => words.startsWith('tap commonSave')).length, changed ? 2 : 1);
+  }
 });
 
 test('a lesson that names its limit is read on the roster, in the room of the plan', () => {
