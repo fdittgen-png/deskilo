@@ -58,6 +58,7 @@ String _checkText(AppLocalizations l10n, RemoteOrderCheck reason) => switch (rea
   RemoteOrderCheck.currencyDiffers => l10n.otherOrderCheckCurrency,
   RemoteOrderCheck.tooManyLines => l10n.otherOrderCheckLines,
   RemoteOrderCheck.orderRefused => l10n.otherOrderCheckRefused,
+  RemoteOrderCheck.enoughOpenOrders => l10n.otherOrderCheckEnough,
   RemoteOrderCheck.liveWithTest => l10n.otherOrderCheckTest,
   RemoteOrderCheck.unknown => l10n.otherOrderCheckMessage,
 };

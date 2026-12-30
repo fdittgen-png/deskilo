@@ -3,7 +3,7 @@
 -- the next order is answered with a reason and leaves nothing; one that is there already is answered as ever; an answer or a way
 -- back makes room; the number counts for one connection alone and can be raised and lowered. Rolled back.
 begin;
-select plan(30);
+select plan(40);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8533-%s', lpad(n::text, 12, '0'))::uuid
@@ -160,6 +160,25 @@ select is(pg_temp.asks(200, 200) ->> 'outcome', 'applied', 'another connection o
 select is(pg_temp.asks(201, 201) #>> '{answer,reason}', 'too_many_open', 'which is reached by its own orders');
 do $do$ begin delete from kept where k = 'link'; end $do$;
 select is(pg_temp.asks(108, 113) #>> '{answer,reason}', 'too_many_open', 'and changes nothing for the first');
+
+-- ── an order that has to be looked at counts as open until it is answered ───────────────────────────────────────────
+-- the usual command for the draft of an order
+create or replace function pg_temp.command(p_text text, p_ref int) returns text language plpgsql as $f$ begin return pg_temp.as_user(1, format(p_text, pg_temp.v('ws'), pg_temp.sale(p_ref))); end $f$;
+-- a known order arrives with other terms: what the other server hears, and where the order stands
+create or replace function pg_temp.differs(p_ref int, p_event int) returns text language plpgsql as $f$
+begin return (pg_temp.place(p_ref, p_event, jsonb_build_array(pg_temp.line(p_ref, 'ONE', '{"quantity": "9"}'))) ->> 'outcome') || ' ' || pg_temp.stands(p_ref); end $f$;
+do $do$ begin perform pg_temp.limit_to(2); end $do$;
+select is(pg_temp.asks(109, 120) ->> 'outcome', 'applied', 'two wait again');
+select is(pg_temp.differs(107, 121), 'terms_differ check terms_differ draft', 'one of them arrives with other terms: a person looks at it, and its draft stays');
+select is(pg_temp.asks(110, 122) #>> '{answer,reason}', 'too_many_open', 'it keeps its place');
+do $do$ begin perform pg_temp.as_user(1, format('select public.remote_order_seen_v1(%L)::text', (select id from public.remote_orders where order_ref = pg_temp.u(107)))); end $do$;
+select is(pg_temp.asks(110, 123) #>> '{answer,reason}', 'too_many_open', 'also when somebody has seen it');
+select ok(pg_temp.command('select public.confirm_customer_order_v1(%L, %L, 1, 1)::text', 107) not like 'ERR %', 'its draft is confirmed');
+select is(pg_temp.asks(110, 124) ->> 'outcome', 'applied', 'and the next one comes in');
+select is(pg_temp.differs(109, 125), 'terms_differ check terms_differ draft', 'the same with another one');
+select is(pg_temp.asks(111, 126) #>> '{answer,reason}', 'too_many_open', 'which keeps its place too');
+select ok(coalesce(pg_temp.command('select public.discard_customer_order_draft_v1(%L, %L)::text', 109), '') not like 'ERR %', 'its draft is removed');
+select is(pg_temp.asks(111, 127) ->> 'outcome', 'applied', 'and the next one comes in as well');
 
 -- ── switched off, and at rest ──────────────────────────────────────────────────────────────────────────────────────────
 do $do$ begin update public.workspaces set feature_flags = feature_flags || '{"salesOrders": false}' where id = pg_temp.v('ws')::uuid; end $do$;

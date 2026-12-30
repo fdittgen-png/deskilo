@@ -44705,6 +44705,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il collegamento è terminato mentre l\'ordine era in viaggio. Chieda all\'altra azienda se ha l\'ordine prima di inviare di nuovo.';
 
   @override
+  String get otherOrderCheckEnough =>
+      'Il fornitore non accetta altri ordini finché non ha risposto ad alcuni di quelli in attesa. Può inviare questo di nuovo più tardi.';
+
+  @override
   String get otherOrderCheckLines =>
       'L\'altro server accetta meno righe per ordine. Lo divida in più ordini.';
 
@@ -60773,6 +60777,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'riduzione, ribasso, abbuono';
 
   @override
+  String get searchWordsSettingSalesOpenOrdersPerConnection =>
+      'limite di ordini, troppi ordini, ordini da altri server, ordini senza risposta';
+
+  @override
   String get searchWordsSettingSalesPartialDelivery =>
       'consegna parziale, resto dopo, arretrato';
 
@@ -65318,6 +65326,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Lo sconto massimo, in percentuale, che può essere concesso su un intero ordine cliente. 100 non pone limiti; 0 non ne consente alcuno. Uno maggiore viene rifiutato, tranne quello con cui un ordine è già stato confermato.';
 
   @override
+  String get settingHintSalesOpenOrdersPerConnection =>
+      'Quanti ordini di un cliente su un altro server possono attendere la Sua risposta nello stesso momento. Quando attendono in tanti, il successivo non viene accettato; il cliente legge perché e può inviarlo di nuovo più tardi. Un numero più basso lascia come sono gli ordini in attesa.';
+
+  @override
   String get settingHintSalesPartialDelivery =>
       'Disattivato: un ordine parte in una sola consegna con tutto ciò che resta, salvo che il gruppo di clienti, il cliente, l’ordine o una riga dicano altro.';
 
@@ -66161,6 +66173,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingLabelSalesMaxOrderDiscount => 'Sconto massimo su un ordine';
+
+  @override
+  String get settingLabelSalesOpenOrdersPerConnection =>
+      'Ordini in attesa per connessione';
 
   @override
   String get settingLabelSalesPartialDelivery =>
