@@ -4678,6 +4678,12 @@ abstract class AppLocalizations {
   /// **'Availability'**
   String get availabilityTitle;
 
+  /// Shown under the working hours of a business. day is the first day of the rule, written as a date.
+  ///
+  /// In en, this message translates to:
+  /// **'From {day} on, a day is counted by the time booked on it: a whole day uses two half-days.'**
+  String availabilityWholeDayRule(String day);
+
   /// Shown as a title in availability sections (workspace), and 1 other place.
   ///
   /// In en, this message translates to:

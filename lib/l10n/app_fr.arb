@@ -1360,6 +1360,7 @@
   "availabilitySearchStop": "Arrêter",
   "availabilitySearchTitle": "Recherche de disponibilités",
   "availabilityTitle": "Disponibilité",
+  "availabilityWholeDayRule": "À partir du {day}, une journée est comptée selon le temps réservé : une journée complète utilise deux demi-journées.",
   "availabilityWorkEnd": "Fin de journée",
   "availabilityWorkHoursDescription": "Les créneaux demi-journée et journée complète partout — réservations, check-in et facturation — suivent ces horaires.",
   "availabilityWorkHoursInvalid": "La journée doit respecter début < limite de demi-journée < fin.",

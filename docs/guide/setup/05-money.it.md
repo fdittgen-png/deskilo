@@ -119,6 +119,8 @@ Lo spazio dimostrativo ha tre fasce tariffarie, in euro e IVA inclusa. Le cifre 
 **Da sapere**
 
 - Un prezzo di superamento di 0,00 significa che le mezze giornate in più non costano nulla a consumo.
+- Un giorno si conta in base al tempo prenotato. Usa due mezze giornate quando ci sono prenotazioni che iniziano al mattino e al pomeriggio, o quando il tempo prenotato passa da una metà all'altra ed è più lungo della metà più lunga della giornata di lavoro; altrimenti una. Con gli orari abituali, dalle 08:30 alle 17:30 usa due mezze giornate e dalle 11:30 alle 12:30 una.
+- Uno spazio già attivo quando il suo server ha ricevuto questa regola conta così dal primo giorno del mese successivo. I mesi precedenti mantengono il loro estratto conto e la loro fattura. Una prenotazione già fatta per un mese successivo resta, anche se il mese non rientra più nel piano: si può accorciare, spostare o annullare in qualsiasi momento.
 - L'estratto conto che il membro vede mostra le stesse righe: quota, inclusi, usati, extra, superamento.
 - I prezzi sono mostrati IVA inclusa quando l'IVA è attiva; l'imposta viene estratta da essi.
 - Se Lei e un membro concordate altre condizioni, vedi la [negoziazione dei prezzi](help:setup.money.negotiation).
