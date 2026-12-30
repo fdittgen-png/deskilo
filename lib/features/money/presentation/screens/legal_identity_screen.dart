@@ -193,6 +193,9 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
     );
   }
 
+  /// Takes [window] as the place of the recipient; null follows the country.
+  void _choose(AddressWindow? window) => setState(() => _window = (window: window));
+
   /// Saves the fields for [business]; true once they are stored. When somebody else moved the window of the envelope since
   /// the page showed it, the person is asked which one stands, and nothing is stored before that.
   Future<bool> _store(_Business business) async {
@@ -219,7 +222,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
       final answers = await askAboutMovedDesigns(context, moved, look: (_, _) async {});
       if (answers == null || !mounted) return false;
       final seen = layout = part.put(layout, value?.now);
-      if (answers[part] == DesignAnswer.theirs) setState(() => _window = (window: seen.addressWindow));
+      if (answers[part] == DesignAnswer.theirs) _choose(seen.addressWindow);
     }
   }
 
@@ -408,7 +411,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
                 key: const ValueKey('legal-identity-address-window-field'),
                 choice: _window,
                 countryCode: countryCode,
-                onChanged: (window) => setState(() => _window = (window: window)),
+                onChanged: _choose,
               ),
             ],
           ),

@@ -8588,6 +8588,7 @@ routine public.request_answers_erase(p_workspace_id uuid, p_operations text[], p
 routine public.request_begin(p_workspace_id uuid, p_request_id uuid, p_operation text, p_digest text) -> jsonb | function | definer | volatile | exec:service_role | body:44c330f4d55f
 routine public.request_billing_party_link_by_code_v1(p_workspace_id uuid, p_member_id uuid, p_code text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4d7e7a77bbb6
 routine public.request_billing_party_link_v1(p_workspace_id uuid, p_member_id uuid, p_target_workspace_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d8e903140c06
+routine public.request_change_written(p_workspace_id uuid, p_operation text, p_part text, p_written text) -> jsonb | function | definer | stable | exec:service_role | body:e4a91e78090f
 routine public.request_decided_alone(p_event events, p_member_id uuid) -> boolean | function | definer | stable | exec:service_role | body:c1c656593e24
 routine public.request_deciders(p_event events) -> TABLE(member_id uuid) | function | definer | stable | exec:service_role | body:02f9eafbedd7
 routine public.request_finish(p_workspace_id uuid, p_request_id uuid, p_operation text, p_digest text, p_result jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:a2ce239da65b
@@ -9256,7 +9257,7 @@ routine public.set_house_members_welcome(p_house uuid, p_on boolean) -> void | f
 routine public.set_installation_feature_v1(p_key text, p_on boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:87f1738c2213
 routine public.set_invitation_roles(p_workspace_id uuid, p_code text, p_role_keys text[]) -> void | function | definer | volatile | exec:authenticated,service_role | body:d1e11ac65ec9
 routine public.set_invoice_pdf_template(p_workspace_id uuid, p_template jsonb) -> void | function | definer | volatile | exec:authenticated,service_role | body:560c04ff789f
-routine public.set_invoice_pdf_template_v2(p_workspace_id uuid, p_request_id uuid, p_seen jsonb, p_changes jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:75cd5333fb3c
+routine public.set_invoice_pdf_template_v2(p_workspace_id uuid, p_request_id uuid, p_seen jsonb, p_changes jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d78204d1173b
 routine public.set_items_on_sale_v1(p_workspace_id uuid, p_request_id uuid, p_items jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a452dbc7499a
 routine public.set_level_kind_v1(p_workspace_id uuid, p_level_id uuid, p_kind text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f65083092a03
 routine public.set_level_site(p_level_id uuid, p_site_id uuid, p_day date) -> void | function | definer | volatile | exec:authenticated,service_role | body:ecec083c243c

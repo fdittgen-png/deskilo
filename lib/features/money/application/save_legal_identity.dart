@@ -27,7 +27,6 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
 import '../../workspace/domain/workspace_repository.dart';
 import '../domain/accounting_journals.dart';
 import '../domain/address_window.dart';
-import '../domain/design_part.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/report_template_repository.dart';
 import '../domain/tax_reporting_repository.dart';

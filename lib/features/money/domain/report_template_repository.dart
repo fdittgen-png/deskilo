@@ -4,6 +4,9 @@ import 'dart:typed_data';
 import '../../../core/failure/saved_as_seen.dart';
 import 'invoice_pdf_template.dart';
 
+// a save names its parts by the ids of these
+export 'design_part.dart' show DesignPart, withChangedParts;
+
 /// #2591 C2 — the report template and the image library it references:
 /// what the preview, the editor and the PDF renderer read and what the
 /// editor writes. Nothing here touches invoices, payments or VAT, so the

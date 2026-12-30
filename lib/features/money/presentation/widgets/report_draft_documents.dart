@@ -123,8 +123,10 @@ mixin ReportDraftDocuments on ReportDraftActions {
 
   /// Shows the document of [part] as it prints with what is [stored] of it, which somebody else saved, beside everything
   /// else as this page has it.
-  Future<void> editorLookAt(DesignPart part, Object? stored) =>
-      lookAtDesign(context, ref, part, part.put(editorAssemble(editorReminderLevels), stored), reminderLevels: editorReminderLevels);
+  Future<void> editorLookAt(DesignPart part, Object? stored) async {
+    final designs = part.put(editorAssemble(editorReminderLevels), stored);
+    await preparePartLetter(context, ref, part, designs, reminderLevels: editorReminderLevels)?.show(context, ref);
+  }
 
   /// Every design changed here with what it is tried on: the newest document of its kind where there is one, the sample
   /// with every field filled, and no data at all.

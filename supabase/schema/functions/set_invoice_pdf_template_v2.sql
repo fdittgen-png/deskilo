@@ -49,11 +49,7 @@ begin
          jsonb_object_agg(k, public.document_design_held(v_held, k))
     into v_was, v_will, v_now from unnest(v_parts) k;
   -- the save that wrote what is stored now, for the parts that are not what the page showed
-  select jsonb_object_agg(k, (
-           select jsonb_build_object('at', r.created_datetime, 'by', r.created_by_user) from public.purchase_requests r
-            where r.workspace_id = p_workspace_id and r.operation = 'document_designs_save'
-              and r.result -> 'changed' ->> k = md5((v_now -> k)::text)
-            order by r.created_datetime desc limit 1))
+  select jsonb_object_agg(k, public.request_change_written(p_workspace_id, 'document_designs_save', k, md5((v_now -> k)::text)))
     into v_notes from unnest(v_parts) k where v_was -> k <> v_now -> k and v_will -> k <> v_now -> k;
   perform public.moved_values_refuse(p_workspace_id, v_parts, '{}'::jsonb,
     v_now || jsonb_build_object('value_changes', coalesce(v_notes, '{}'::jsonb)), v_was, v_will, v_now, '{}'::jsonb);

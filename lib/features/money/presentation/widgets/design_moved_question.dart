@@ -79,7 +79,7 @@ Future<Map<DesignPart, DesignAnswer>?> askAboutMovedDesigns(
 }
 
 /// What [part] is called in a sentence: the document or the text, with its language where it has one.
-String designPartName(AppLocalizations l10n, DesignPart part) {
+String _partName(AppLocalizations l10n, DesignPart part) {
   final name = switch (part.sort) {
     DesignPartSort.document => reportKindLabel(l10n, reportKindById(part.name, reminderLevels: kMaxReminderLevels)!),
     DesignPartSort.text => l10n.designMovedText(part.name),
@@ -123,7 +123,7 @@ class _MovedDesignChoice extends StatelessWidget {
       key: ValueKey('design-moved-$id'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(designPartName(l10n, design.part), style: Theme.of(context).textTheme.titleSmall),
+        Text(_partName(l10n, design.part), style: Theme.of(context).textTheme.titleSmall),
         const FormGap.small(),
         Text(_changed(context)),
         if (design.part.sort == DesignPartSort.document)
@@ -139,6 +139,7 @@ class _MovedDesignChoice extends StatelessWidget {
         ],
         const FormGap.small(),
         AppChoiceChips<DesignAnswer>(
+          key: ValueKey('design-moved-answer-$id'),
           selected: answer,
           onSelected: onAnswer,
           choices: [

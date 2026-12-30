@@ -134,7 +134,7 @@ class _DocumentsPageState extends ConsumerState<_DocumentsPage> {
       final answers = await askAboutMovedDesigns(
         context,
         moved,
-        look: (part, stored) => lookAtDesign(context, ref, part, part.put(opened, stored)),
+        look: (part, stored) async => preparePartLetter(context, ref, part, part.put(opened, stored))?.show(context, ref),
       );
       if (answers == null || !mounted) return null;
       if (answers.containsValue(DesignAnswer.theirs)) return (over: null, keptTheirs: true);

@@ -5,7 +5,7 @@
 // do not meet; two who change the same one are asked. The server has the same list (document_design_part).
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart' show immutable;
+import 'package:meta/meta.dart';
 
 import '../../../core/failure/saved_as_seen.dart';
 import 'address_window.dart';
@@ -102,7 +102,7 @@ class DesignPart {
     final own = _ownOf(designs);
     final InvoicePdfTemplate next;
     if (sort == DesignPartSort.document) {
-      final words = value is Map ? value.cast<String, dynamic>() : const <String, dynamic>{};
+      final words = value is Map ? value.cast<String, Object?>() : const <String, Object?>{};
       final kind = _kindOf(name)!;
       final layout = words[_layout];
       next = withBands(withLayout(own, kind, layout is String ? layout : ''), kind, ReportBands.fromJson(words));

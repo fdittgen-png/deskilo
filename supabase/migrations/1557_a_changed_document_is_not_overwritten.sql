@@ -177,6 +177,22 @@ $function$;
 revoke execute on function public.document_design_put(jsonb, text, jsonb) from public, anon, authenticated;
 comment on function public.document_design_put(jsonb, text, jsonb) is 'The stored designs of a business with one part replaced; everything else stays.';
 
+-- Who wrote what is stored now of one part, and when: the last finished request of [p_operation] whose answer notes [p_written], the
+-- digest of what it wrote, under "changed" for [p_part]. Null when no request did.
+create or replace function public.request_change_written(p_workspace_id uuid, p_operation text, p_part text, p_written text)
+ RETURNS jsonb
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $fn$
+  select jsonb_build_object('at', r.created_datetime, 'by', r.created_by_user) -- real time: when it was really saved
+    from public.purchase_requests r
+   where r.workspace_id = p_workspace_id and r.operation = p_operation and r.result -> 'changed' ->> p_part = p_written
+   order by r.created_datetime desc limit 1; -- real time: the last one that was sent
+$fn$;
+revoke execute on function public.request_change_written(uuid, text, text, text) from public, anon, authenticated;
+comment on function public.request_change_written(uuid, text, text, text) is 'Who wrote what is stored now of one part, and when, read from the finished requests; null when none did.';
+
 -- ── the save ────────────────────────────────────────────────────────────────────────────────────────────────
 -- Stores the parts in [p_changes], each when it is still what [p_seen] says the page showed, all of them or none. The answer notes
 -- under each part it changed the digest of what it wrote: by it a later refusal knows whose save the stored part is of.
@@ -229,11 +245,7 @@ begin
          jsonb_object_agg(k, public.document_design_held(v_held, k))
     into v_was, v_will, v_now from unnest(v_parts) k;
   -- the save that wrote what is stored now, for the parts that are not what the page showed
-  select jsonb_object_agg(k, (
-           select jsonb_build_object('at', r.created_datetime, 'by', r.created_by_user) from public.purchase_requests r
-            where r.workspace_id = p_workspace_id and r.operation = 'document_designs_save'
-              and r.result -> 'changed' ->> k = md5((v_now -> k)::text)
-            order by r.created_datetime desc limit 1))
+  select jsonb_object_agg(k, public.request_change_written(p_workspace_id, 'document_designs_save', k, md5((v_now -> k)::text)))
     into v_notes from unnest(v_parts) k where v_was -> k <> v_now -> k and v_will -> k <> v_now -> k;
   perform public.moved_values_refuse(p_workspace_id, v_parts, '{}'::jsonb,
     v_now || jsonb_build_object('value_changes', coalesce(v_notes, '{}'::jsonb)), v_was, v_will, v_now, '{}'::jsonb);

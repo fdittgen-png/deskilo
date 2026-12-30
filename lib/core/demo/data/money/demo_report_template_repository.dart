@@ -2,7 +2,6 @@
 import 'dart:typed_data';
 
 import 'package:deskilo/core/failure/saved_as_seen.dart';
-import 'package:deskilo/features/money/domain/design_part.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/report_template_repository.dart';
 

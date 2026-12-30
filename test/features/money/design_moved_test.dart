@@ -178,7 +178,6 @@ void main() {
     final moved = await movedDesignsOf(() => SaveDesigns(money.reportTemplates)(
         'ws-1', DesignEdit(opened: texts, parts: {greeting}, change: (d) => greeting.put(d, 'Mine'))));
     expect(moved.map((m) => (m.part, m.value.now)), [(greeting, 'Theirs')]);
-    expect(designPartName(englishL10n, greeting), contains('greeting'));
   });
 
   testWidgets('theirs for a text: it stands on the page, and the text only this page changed is saved', (tester) async {
@@ -194,6 +193,7 @@ void main() {
     await secondClient(texts, greeting, (d) => greeting.put(d, 'Theirs'));
     await tap(tester, 'invoice-template-save');
     expect(find.textContaining('Theirs'), findsOneWidget, reason: 'the question says what the other wrote');
+    expect(find.text(englishL10n.designMovedText('greeting')), findsOneWidget);
     await tap(tester, 'design-moved-theirs-text::greeting');
     await tap(tester, _question);
     expect(money.pdfTemplate.texts, {'greeting': 'Theirs', 'bye': 'My bye'});

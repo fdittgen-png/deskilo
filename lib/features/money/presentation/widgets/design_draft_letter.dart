@@ -26,6 +26,12 @@ import 'template_live_data.dart';
 /// A design as a document, and whether sample data fills it.
 typedef DesignLetter = ({PreparedLetter letter, bool simulated});
 
+/// Showing a design that is not stored.
+extension ShownDesignLetter on DesignLetter {
+  /// Shows it on the screen, without a file.
+  Future<void> show(BuildContext context, WidgetRef ref) => letter.show(context, ref, simulated: simulated);
+}
+
 /// Which document of a [template] is printed, in which language and with which texts of the business.
 typedef DesignDraft = ({String lang, String doc, InvoicePdfTemplate template, Map<String, String> texts, int reminderLevels});
 
@@ -79,22 +85,18 @@ String? _refusalOf(BuildContext context, String doc, PrintedDesign design, Map<S
   }
 }
 
-/// Shows the document of [part] as it prints with [designs], without a file. [reminderLevels] are the levels the
-/// business reminds in.
-Future<void> lookAtDesign(
+/// The document of [part] as it prints with [designs]; null like [prepareDesignLetter]. [reminderLevels] are the levels
+/// the business reminds in.
+DesignLetter? preparePartLetter(
   BuildContext context,
   WidgetRef ref,
   DesignPart part,
   InvoicePdfTemplate designs, {
   int reminderLevels = 0,
-}) async {
-  final document = prepareDesignLetter(context, ref, (
-    lang: part.lang,
-    doc: part.name,
-    template: designs,
-    texts: designs.forLocale(part.lang).texts,
-    reminderLevels: reminderLevels,
-  ));
-  if (document == null) return;
-  await document.letter.show(context, ref, simulated: document.simulated);
-}
+}) => prepareDesignLetter(context, ref, (
+  lang: part.lang,
+  doc: part.name,
+  template: designs,
+  texts: designs.forLocale(part.lang).texts,
+  reminderLevels: reminderLevels,
+));

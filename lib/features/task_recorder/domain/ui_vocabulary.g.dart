@@ -9465,6 +9465,7 @@ const List<String> uiKeyPatterns = [
   'derived-{}',
   'desc-{}',
   'description-{}',
+  'design-moved-answer-{}',
   'design-moved-look-{}',
   'design-moved-mine-{}',
   'design-moved-theirs-{}',

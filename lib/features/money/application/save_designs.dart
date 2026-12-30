@@ -6,7 +6,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/failure/saved_as_seen.dart';
-import '../domain/design_part.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/report_template_repository.dart';
 import '../providers/money_queries_providers.dart';
