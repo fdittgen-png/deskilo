@@ -6,10 +6,20 @@ CREATE OR REPLACE FUNCTION public.apply_validated_decision_0181()
  SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-declare v_inv uuid; v_perms text[]; v_term jsonb;
+declare v_inv uuid; v_perms text[]; v_term jsonb; v_status text;
 begin
+  -- a return nobody decided, or whose request was taken back, ends as a declined one: the person has left, as before
+  if new.type = 'member_join' and old.status = 'pending' and new.status in ('expired', 'withdrawn')
+     and new.payload ->> 'returning' = 'true' then
+    update public.members set status = 'exited' where id = new.subject_member_id and status = 'pending';
+  end if;
   if new.status = old.status or new.status <> 'confirmed' then return new; end if;
   case new.type
+    when 'member_join' then
+      -- before the person is let in: a new member's terms, written only now
+      if new.payload ->> 'returning' = 'true' then
+        perform public.member_return_terms(new.subject_member_id, coalesce((new.payload ->> 'as_admin')::boolean, false));
+      end if;
     when 'invoice_issue' then
       perform set_config('deskilo.invoice_approved', '1', true);
       v_inv := public.create_invoice(new.workspace_id, (new.payload->>'member_id')::uuid, new.payload->>'period', null,
@@ -34,11 +44,17 @@ begin
     when 'member_status_change' then
       -- #3858: a scheduled change is the store's to apply
       if not (new.payload ? 'change_id') then
-        -- #4008: a member who left comes back as a new member
-        if new.payload->>'after' = 'active' then
-          perform public.member_return_as_new((new.payload->>'member_id')::uuid);
+        select m.status into v_status from public.members m where m.id = (new.payload->>'member_id')::uuid for update;
+        -- also when the request to join was declined since: this answer was asked about somebody who waited
+        if v_status = 'pending' or new.payload->>'before' = 'pending' then
+          raise exception 'whoever waits to be let in is let in by the join decision' using errcode = 'DKM02';
         end if;
-        update public.members set status = new.payload->>'after' where id = (new.payload->>'member_id')::uuid;
+        if v_status = 'exited' and new.payload->>'after' = 'active' then
+          -- asked by whoever asked for the change; whoever confirms it here gives their own yes to the return
+          perform public.member_taken_back((new.payload->>'member_id')::uuid, new.actor_member_id);
+        else
+          update public.members set status = new.payload->>'after' where id = (new.payload->>'member_id')::uuid;
+        end if;
       end if;
     when 'subscription_change' then
       if not (new.payload ? 'change_id') then

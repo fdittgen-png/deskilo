@@ -23,6 +23,7 @@ import '../../domain/recorded_payments.dart';
 import '../../domain/register_period.dart';
 import '../../providers/payment_reversals_provider.dart';
 import '../../providers/recorded_payments_providers.dart';
+import '../online_payments/waiting_records_card.dart';
 import '../widgets/recorded_payments_table.dart';
 import 'money_view_data.dart';
 
@@ -267,10 +268,9 @@ class _PaymentRow extends ConsumerWidget {
   }
 }
 
-/// #3925 — the payments a provider reversed that nobody who sees the
-/// finances has looked at yet: each with its reference and what the provider
-/// reported, and the way to say it was looked at once the books are
-/// corrected. Nothing shows when none waits; a read that failed says so.
+/// What a provider reported afterwards that nobody has explained yet. A server
+/// that keeps no single records lists its reversed payments, each with the way
+/// to say it was looked at. A read that failed says so.
 class _Reversals extends ConsumerWidget {
   const _Reversals({required this.workspaceId, required this.currencyCode});
 
@@ -295,8 +295,11 @@ class _Reversals extends ConsumerWidget {
         onRetry: () => ref.invalidate(paymentReversalsProvider(workspaceId)),
       );
     }
-    final waiting = read.settled;
-    if (waiting == null || waiting.isEmpty) return const SizedBox.shrink();
+    final reports = read.settled;
+    if (reports == null) return const SizedBox.shrink();
+    final waiting = reports.older;
+    if (waiting == null) return WaitingRecords(workspaceId: workspaceId, payments: reports.payments);
+    if (waiting.isEmpty) return const SizedBox.shrink();
     final l10n = context.l10n;
     final money = ref.watch(appFormatProvider).moneyIn(currencyCode);
     return Card(

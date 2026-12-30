@@ -166,6 +166,10 @@ abstract final class MoneyHelpAnchor {
   static const moneyTillPrinter = 'user.money.till-printer';
   static const moneyTillReceipts = 'user.money.till.receipts';
 
+  /// What a payment provider reported about an online payment, and the form that says what it was.
+  static const moneyPaymentsReported = 'user.money.payments.reported';
+  static const moneyPaymentsSayWhat = 'user.money.payments.say-what';
+
   /// #3527 — the Sales, Purchases and Cash pages.
   static const moneySales = 'user.money.sales';
   static const moneyPurchases = 'user.money.purchases';

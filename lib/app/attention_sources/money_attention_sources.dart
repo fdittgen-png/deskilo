@@ -28,17 +28,17 @@ final moneyAttentionSources = [
   _openClassPlacesAttention,
 ];
 
-/// #3925 — ONE line for the payments a provider reversed that wait to be
-/// looked at, for whoever reads the payments screen it opens: the books may
-/// still need correcting. None when nothing waits.
+/// ONE line for the refunds, disputes and fees a provider reported that nobody
+/// has explained yet, each record counted once, for whoever reads the payments
+/// screen it opens. None when nothing waits.
 final _reversalsAttention = figuredAttentionSource(
   id: 'reversals',
   features: const [WorkspaceFeature.moneyTab],
   permissions: const {WorkspacePermission.viewFinances},
   reads: [paymentReversalsProvider],
   single: (ref, workspaceId) async {
-    final reversed = await ref.watch(paymentReversalsProvider(workspaceId).future);
-    return WaitingFigure(count: reversed.length, since: oldestOf([for (final p in reversed) p.reversedAt]));
+    final waiting = await ref.watch(paymentReversalsProvider(workspaceId).future);
+    return WaitingFigure(count: waiting.count, since: oldestOf([...waiting.since]));
   },
   lines: (_) => (figure) => [
     if (figure.count > 0)

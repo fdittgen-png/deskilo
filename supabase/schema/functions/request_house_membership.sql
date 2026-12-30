@@ -53,7 +53,7 @@ begin
     -- members new to it, not for someone it let go
     v_status := 'pending';
     v_id := v_member.id;
-    perform public.member_return_as_new(v_id);
+    perform public.member_return_asked(v_id);
   else
     v_status := case when v_welcome then 'active' else 'pending' end;
     insert into public.members (workspace_id, user_id, is_admin, status, origin,
@@ -71,7 +71,7 @@ begin
     insert into public.events
       (workspace_id, type, action, actor_member_id, subject_member_id, payload, status)
     values (p_house, 'member_join', 'submitted', v_id, v_id,
-            jsonb_build_object('as_admin', false, 'claimed', false,
+            jsonb_build_object('as_admin', false, 'claimed', false, 'returning', v_member.id is not null,
               'from_workspace_id', v_from.id, 'from_workspace_name', v_from.name),
             'pending');
   elsif v_status = 'active' then

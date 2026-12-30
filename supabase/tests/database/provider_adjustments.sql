@@ -166,8 +166,8 @@ do $$ begin
   perform public.review_payment_reversal_v1(pg_temp.pay('anew'));
   perform pg_temp.said('anew', 'refund', 're_n3', 'done', 500);
 end $$;
-select ok((select reversal_reviewed_at is not null and reversal_reason = 'chargeback 30.00 EUR' from public.payment_intents where order_id = 'anew'),
-  'while it stays reversed the mark and the reason stay');
+select ok((select reversal_reviewed_at is null and reversal_reason = 'chargeback 30.00 EUR' from public.payment_intents where order_id = 'anew'),
+  'while it stays reversed the reason stays; the further refund waits for a person, so the mark goes');
 
 -- ── a record without a number is not let go by a number that holds nothing ──
 do $$ begin

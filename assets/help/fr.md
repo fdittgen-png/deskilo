@@ -2665,6 +2665,7 @@ Vous voulez régler votre solde et savoir comment l'espace attend l'argent.
 - Les instructions n'apparaissent que tant qu'une somme est due, et seulement si l'espace les a renseignées. S'il n'y a rien, demandez à votre administrateur comment payer.
 - Un paiement en ligne que le prestataire n'a pas confirmé s'affiche comme **Paiement en ligne en attente** : le solde continue d'afficher ce qui est dû jusqu'à la confirmation.
 - Sous **Demandes**, vous pouvez aussi soumettre une dépense, **Demander des demi-journées supplémentaires** ou, si votre formule fonctionne avec des forfaits, **Acheter un forfait**.
+- Si le prestataire signale plus tard un remboursement ou une contestation de votre paiement en ligne, la facture du mois du paiement l’indique. Touchez cette ligne pour lire ce qui est reparti et ce qu’il reste.
 
 **Voir aussi:** [Enregistrer un paiement](help:user.money.payments.record) · [Soumettre une dépense](help:user.money.expense)
 
@@ -8170,6 +8171,7 @@ Vous voulez savoir quel réglage se trouve où, et qui peut le modifier.
 
 - Toute personne qui a le droit de gérer les membres met une adhésion en pause, la réactive et change l'abonnement. Si votre entreprise fait confirmer un tel changement, il attend que quelqu'un ait décidé. Ce qui se passe quand les jours sont épuisés et la copropriété relèvent du propriétaire. Les administrateurs fixent les limites de réservation.
 - L'adhésion d'un propriétaire n'est pas mise en pause : il transmet d'abord l'entreprise. Le compte d'un propriétaire ou d'un copropriétaire ne devient pas une borne.
+- Qui attend d'être admis l'est par la décision d'adhésion. Il en va de même pour une personne partie que l'on reprend : si votre entreprise fait confirmer les adhésions, elle attend parmi les demandes, et la personne qui a demandé ne décide pas seule. Une fois admise, elle a ce qu'a un nouveau membre. Si la demande est refusée, sa fiche reste comme elle était.
 - Vous ne pouvez jamais modifier vos propres limites ni votre propre copropriété.
 - La plupart de ces lignes ne sont proposées que pour les membres actifs.
 
@@ -8660,11 +8662,59 @@ Vous voulez que les membres règlent une facture en cours en ligne, sur votre pr
 
 Les clés viennent du tableau de bord du prestataire : **Client ID**, **Secret**, **Environnement**, **ID du webhook** et **URL de retour** pour PayPal ; **Clé secrète**, **Secret de signature du webhook** et **URL de retour** pour Stripe ; **Clé API** et **URL de retour** pour Mollie et Wero. Gardez les clés de test et de production séparées : toutes les clés que vous saisissez doivent appartenir au même mode.
 
-Un espace réel n'encaisse qu'avec des clés de production : avec des clés de test, le paiement en ligne d'un membre est refusé. Pour Stripe, le point de terminaison du webhook écoute aussi **charge.dispute.created** et **charge.refunded** : un paiement que le prestataire annule (un remboursement ou une contestation) est alors marqué annulé, et vous corrigez le solde du membre. Choisissez aussi **refund.created**, **refund.updated**, **refund.failed**, **charge.dispute.updated**, **charge.dispute.closed**, **charge.dispute.funds_withdrawn** et **charge.dispute.funds_reinstated** : chaque remboursement et chaque contestation est alors conservé avec son propre montant, et un paiement est de nouveau valable quand son remboursement a échoué ou que sa contestation a été gagnée. Un point de terminaison qui n'envoie que les deux premiers continue de fonctionner. Tant qu'une personne qui voit les finances ne l'a pas marqué **Examiné** sous **Annulés par le prestataire** sur l'écran des paiements, l'aperçu indique combien d'annulations attendent.
+Un espace réel n'encaisse qu'avec des clés de production : avec des clés de test, le paiement en ligne d'un membre est refusé. Pour Stripe, le point de terminaison du webhook écoute aussi **charge.dispute.created** et **charge.refunded** : un paiement que le prestataire annule (un remboursement ou une contestation) est alors marqué annulé, et vous corrigez le solde du membre. Choisissez aussi **refund.created**, **refund.updated**, **refund.failed**, **charge.dispute.updated**, **charge.dispute.closed**, **charge.dispute.funds_withdrawn** et **charge.dispute.funds_reinstated** : chaque remboursement et chaque contestation est alors conservé avec son propre montant, et un paiement est de nouveau valable quand son remboursement a échoué ou que sa contestation a été gagnée. Un point de terminaison qui n'envoie que les deux premiers continue de fonctionner. L’aperçu indique combien d’entre eux personne n’a encore expliqués : voir [Remboursements, contestations et frais](help:user.money.payments.reported).
 
 Une installation qui ne fait que répéter les paiements peut définir `DESKILO_ALLOW_TEST_PAYMENTS=true` dans l'environnement de ses fonctions : les commandes s'ouvrent alors avec des clés de test et les événements en mode test sont traités ; ce réglage ne doit jamais être défini sur une installation qui encaisse de vrais paiements.
 
 Les secrets sont stockés sur le serveur et ne sont plus jamais affichés. Un secret enregistré indique **Défini — laisser vide pour conserver** ; saisissez une nouvelle valeur pour le remplacer.
+
+### Remboursements, contestations et frais
+
+**Public:** Administrateur·rice facturation · Propriétaire
+
+Un prestataire de paiement a signalé après coup quelque chose au sujet d’un paiement en ligne. Vous voulez voir ce qu’il reste de ce paiement.
+
+![](assets/help/images/user-money-payments-reported.fr.b424f8897.jpg)
+
+**Étapes**
+
+1. Ouvrez [Paiements reçus](app:/money/payments). **Dites ce que c’était** montre ce que personne n’a encore expliqué.
+2. Touchez **Tous les remboursements, contestations et frais** pour voir chaque paiement signalé par le prestataire, puis touchez-en un.
+3. Lisez ce qui a été payé, chaque signalement avec son jour et son montant, et ce qu’il reste.
+4. Touchez **Dire ce que c’était**, comme décrit dans [Dire ce qu’était un remboursement ou une contestation](help:user.money.payments.say-what).
+
+**Bon à savoir**
+
+- Un **Remboursement** est de l’argent que le prestataire a rendu au client. Une **Contestation auprès de la banque** signifie que le client a redemandé l’argent à sa banque : tant que la banque n’a pas décidé, le montant compte comme reparti.
+- Un remboursement qui a échoué ou une contestation gagnée ne change rien : le paiement est valable.
+- **Des frais du prestataire de paiement** sont à votre charge. Ils ne diminuent pas ce que le client a payé.
+- Si le prestataire n’a pas indiqué un montant, la page dit que le reste n’est pas connu.
+
+**Voir aussi:** [Dire ce qu’était un remboursement ou une contestation](help:user.money.payments.say-what) · [Le prestataire de paiement](help:user.money.payments.provider)
+
+### Dire ce qu’était un remboursement ou une contestation
+
+**Public:** Administrateur·rice facturation · Propriétaire
+
+Vous voulez que la prochaine personne qui ouvre le paiement sache pourquoi l’argent est reparti.
+
+![](assets/help/images/user-money-payments-say-what.fr.b424f8897.jpg)
+
+**Étapes**
+
+1. Sur la page du paiement, touchez **Dire ce que c’était**.
+2. Choisissez **Un avoir**, **Un remboursement enregistré ici**, **Des frais du prestataire de paiement** ou **Autre chose, avec vos mots**.
+3. Répondez à **Le client doit-il à nouveau cet argent ?** Pour des frais, la question n’est pas posée.
+4. Touchez **Enregistrer**.
+
+**Bon à savoir**
+
+- **Oui, le client le doit à nouveau** ne fait rien à lui seul : aucune écriture, aucune facture, aucun message. Pour redemander l’argent, touchez **Établir une nouvelle facture** sur la page du paiement ; un texte pour la ligne est prêt à côté.
+- Vous pouvez toucher **Modifier la réponse** à tout moment. Les réponses précédentes restent lisibles.
+- Si l’argent revient puis est retiré une nouvelle fois, la question vous est posée à nouveau. Si vous perdez une contestation que vous aviez déjà expliquée, votre réponse reste : vérifiez alors si elle est toujours juste.
+- Les clients voient les remboursements et contestations de leurs propres paiements et ce qu’il reste, jamais votre réponse.
+
+**Voir aussi:** [Remboursements, contestations et frais](help:user.money.payments.reported)
 
 ### Dépenses programmées
 

@@ -400,6 +400,8 @@
   "user.money.payments.methods": "Medios de pago e instrucciones",
   "user.money.payments.provider": "El proveedor de pago",
   "user.money.payments.credentials": "Credenciales del proveedor",
+  "user.money.payments.reported": "Devoluciones, reclamaciones y comisiones",
+  "user.money.payments.say-what": "Decir qué fue una devolución o una reclamación",
   "user.money.expenses.schedule": "Gastos programados",
   "user.money.expenses.what": "Qué",
   "user.money.expenses.amount": "Importe",

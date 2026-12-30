@@ -12,7 +12,7 @@ insert into sorted values
    expense_occurrences.created_at goods_deliveries.delivered_at goods_home_vat_records.recorded_at goods_proof_records.recorded_at guest_passes.sold_at
    guest_participations.requested_at interworkspace_changes.made_at interworkspace_orders.proposed_at invoice_dunning_holds.placed_at invoice_link_deliveries.delivered_at
    invoice_match_history.at invoice_match_payments.matched_at invoice_matches.matched_at invoice_reminders.sent_at invoices.issued_at
-   ledger_credit_moves.moved_at ledger_entries.created_at member_credit_uses.created_at member_credits.purchased_at member_term_changes.released_at members.joined_at price_negotiations.created_at
+   ledger_credit_moves.moved_at ledger_entries.created_at member_credit_uses.created_at member_credits.purchased_at member_term_changes.released_at members.joined_at payment_adjustment_answers.said_at price_negotiations.created_at
    analytics_history.since quota_extensions.created_at session_practitioner_accounts.linked_at remote_orders.acted_at reservations.created_at retention_holds.placed_at service_fulfilment_transitions.occurred_at session_notices.due_at session_sale_allocations.written_at session_teacher_placements.placed_at session_withdrawal_notices.received_at
    setting_values.valid_from stock_repacks.made_at take_on_batches.brought_at usage_records.created_at vat_declarations.created_at workspace_recovery_evidence.recorded_at'),
 -- set_tax_exemption_certificate always hands in the day of the business

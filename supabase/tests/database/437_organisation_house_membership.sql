@@ -191,13 +191,14 @@ set local role authenticated;
 select is((public.request_house_membership(pg_temp.id('zurich'))->>'status'), 'pending',
   'someone who left Zurich asks again and Zurich decides, its welcome notwithstanding');
 reset role;
+-- what a new member has is written when they are let in
 select is((select (m.status, m.is_admin, m.is_owner, m.co_owner)::text from pg_temp.member_in('zurich', 'e') m),
-  '(pending,f,f,none)', 'without the role they had');
+  '(pending,t,f,active)', 'while they wait their record is as it was');
 select is((select (m.is_kiosk, m.can_reserve_level, m.max_active_reservations, m.max_simultaneous_reservations,
                    m.vat_treatment, m.subscription_pct, m.member_number, m.joined_at::date)::text
              from pg_temp.member_in('zurich', 'e') m),
-  '(f,f,,,auto,100,Z-0007,2025-01-01)',
-  'and without the rights and terms they had, keeping their number and their history');
+  '(t,t,3,2,exempt,50,Z-0007,2025-01-01)',
+  'with its terms, its number and its history');
 select pg_temp.as_user('b');
 set local role authenticated;
 select is((public.request_house_membership(pg_temp.id('london'))->>'status'), 'pending',
