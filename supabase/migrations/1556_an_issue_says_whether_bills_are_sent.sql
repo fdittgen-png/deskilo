@@ -38,4 +38,4 @@ end;
 $patch$;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1555);
+select public.set_deskilo_schema_version(1556);

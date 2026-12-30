@@ -19,7 +19,7 @@ const IssueJudgement noJudgement = (missing: <String>[], gaps: <ChannelGap>[]);
 class IssueDraft {
   const IssueDraft({this.missing = const [], this.seller, this.buyer, this.sendingInUse});
 
-  /// Reads the server's answer (`invoice_issue_draft`, 0792). A server before 1555 says nothing of the sending platform.
+  /// Reads the server's answer (`invoice_issue_draft`, 0792). A server before 1556 says nothing of the sending platform.
   factory IssueDraft.fromAnswer(Object? answer) {
     final map = answer is Map ? answer : const <String, Object?>{};
     final parties = map['parties'];
