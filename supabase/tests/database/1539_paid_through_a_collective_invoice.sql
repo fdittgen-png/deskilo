@@ -4,7 +4,7 @@
 -- in a class is booked; the payment taken back, the rest given up and a hold that ran out before do to each what they do to an invoice
 -- paid alone, which stands beside every case here. A part payment does nothing. Rolled back.
 begin;
-select plan(51);
+select plan(55);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00577200' || lpad(n::text, 4, '0'))::uuid;
@@ -134,19 +134,28 @@ begin
   perform public.session_place_purchase_holds_tick();
 end $f$;
 
+-- what the account of person n says: owed, and to be paid back
+create function pg_temp.account(n int) returns text language sql as $f$
+  select (a ->> 'open_total_cents') || ' ' || (a ->> 'refunds_due_cents')
+    from (select pg_temp.must(pg_temp.run_as(1, format('select public.member_account(%L)::text', pg_temp.u(200 + n))))::jsonb as a) x
+$f$;
+
 -- ── 1: person 2 pays one collective invoice, person 3 pays the three alone ──
 do $s$ begin
   perform pg_temp.buys(2); perform pg_temp.buys(3);
   perform set_config('t.c2', pg_temp.gather(2, pg_temp.invs(2))::text, false);
 end $s$;
 select is(pg_temp.st(2), 'pending | held held_for_payment held | held held | 0 0', 'taken into one invoice, nothing is paid yet');
+select is(pg_temp.account(2), '9000 0', '... and the account asks for the 90.00 once');
 do $s$ begin perform pg_temp.pay(2, current_setting('t.c2')::uuid, 7000, 'under_accepted'); end $s$;
 select is(pg_temp.st(2), 'pending | held held_for_payment held | held held | 0 0', '70.00 of 90.00 change nothing, although they would pay any one of them');
+select is(pg_temp.account(2), '2000 0', '... and the account asks for the 20.00 that are left');
 do $s$ begin
   perform pg_temp.pay(2, current_setting('t.c2')::uuid, 2000);
   perform pg_temp.pay(3, x, (select total_cents from public.invoices where id = x)) from unnest(pg_temp.invs(3)) x;
 end $s$;
 select is(pg_temp.st(2), 'active | paid scheduled booked | paid booked | 0 0', 'the rest is paid: the pass is valid, the appointment confirmed, the place booked');
+select is(pg_temp.account(2) || ' | ' || pg_temp.account(3), '0 0 | 0 0', '... and nothing is owed any more, as for whoever paid each alone');
 select is(pg_temp.st(2), pg_temp.st(3), '... as for whoever paid each alone');
 select is((pg_temp.pass(2)).valid_until, (pg_temp.pass(3)).valid_until, '... and the pass is valid as long');
 do $s$ begin perform pg_temp.back(array[current_setting('t.c2')::uuid]); perform pg_temp.back(pg_temp.invs(3)); end $s$;
@@ -290,6 +299,7 @@ select is(pg_temp.of('t.y') || ' ' || pg_temp.of_order(), 'pending unpaid', '...
 do $s$ begin perform pg_temp.regroup(); end $s$;
 select is(pg_temp.asked(true), 'ok', 'asked again, the answer is yes');
 select is(pg_temp.of('t.y') || ' ' || pg_temp.of_order(), 'active paid', '... and both are paid');
+select is(split_part(pg_temp.account(10), ' ', 2), '0', '... and the credits that paid them are not to be paid back as well');
 do $s$ begin
   delete from public.validation_policies where workspace_id = pg_temp.u(101);
   perform pg_temp.must(pg_temp.run_as(1, format('select public.session_entitlement_sell_v1(%L, %L, %L, %L, %L, null)::text', pg_temp.u(101), pg_temp.u(1034), pg_temp.u(212), pg_temp.u(901), 'settled')));

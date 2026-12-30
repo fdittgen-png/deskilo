@@ -7656,7 +7656,7 @@ routine public.me_own_work(p_me uuid, p_key text) -> boolean | function | define
 routine public.me_takes_time(p_me uuid, p_item jsonb) -> boolean | function | definer | stable | exec:service_role | body:61f4b4a1d4f7
 routine public.member_absence_decided() -> trigger | function | definer | volatile | exec:service_role | body:12e7723871f8
 routine public.member_absences_erase(p_workspace_id uuid, p_member uuid) -> void | function | definer | volatile | exec:service_role | body:8d88f5edbfa5
-routine public.member_account(p_member_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:8703faadb923
+routine public.member_account(p_member_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7c7e5a4d63ef
 routine public.member_base_role(p_member uuid) -> text | function | definer | stable | exec:authenticated,service_role | body:948be5c9a18d
 routine public.member_billable_in(p_member_id uuid, p_period text, p_kind text) -> boolean | function | definer | stable | exec:service_role | body:52cd631341e2
 routine public.member_column_guards_set() -> void | function | definer | volatile | exec:service_role | body:5b993b013af1

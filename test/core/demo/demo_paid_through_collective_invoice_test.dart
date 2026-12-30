@@ -139,6 +139,25 @@ void main() {
     expect(money.invoices.firstWhere((i) => i.id == 'sale-c').settledByInvoiceId, isNull, reason: 'it stands alone again');
   });
 
+  test('the account asks for a collective invoice once, and not for the invoices in it', () async {
+    final money = await seededMoney(matched: false);
+    final sale = money.invoices.first;
+    Future<(int, int)> account() async {
+      final a = await money.accountQueries.fetchMemberAccount(sale.memberId);
+      return (a.openTotalCents, a.refundsDueCents);
+    }
+
+    final (owed, back) = await account();
+    money.invoices
+      ..add(sale.copyWith(id: 'one', number: 'ONE', totalCents: 6000, settledByInvoiceId: 'all'))
+      ..add(sale.copyWith(id: 'note', number: 'NOTE', totalCents: -1000, settledByInvoiceId: 'all'))
+      ..add(sale.copyWith(id: 'all', number: 'ALL', totalCents: 5000, kind: InvoiceKind.settlement));
+    expect(await account(), (owed + 5000, back));
+    money.invoiceMatchesStore['all'] =
+        InvoiceMatch(invoiceId: 'all', paidCents: 5000, resolution: 'exact', matchedAt: DateTime.utc(2026, 12, 14));
+    expect(await account(), (owed, back), reason: 'paid: neither the invoice nor its credit note stands open beside it');
+  });
+
   test('the work of a service says what was paid of its invoice, in a collective invoice too', () {
     final fixture = DemoFixture.build();
     final money = fixture.space(DemoSpaceKey.home).money;

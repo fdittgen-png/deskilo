@@ -35,12 +35,10 @@ const _readers = <String, List<String>>{
   'lists the payments themselves, or the debt of the invoice that collects it': [
     'accounting_source_snapshot_v1', 'bank_line_facts', 'bank_refund_facts', 'bank_refunds_unpaid', 'bank_statement_lines_v1',
     'calendar_items', 'compute_postings', 'invoice_dunning_state_core', 'invoice_matches_at', 'invoice_member_matches_at',
-    'invoice_members_matches_at', 'invoice_receipt_lists', 'kpi_customer_quality', 'my_finance_overview', 'my_finance_overview_v2',
+    'invoice_members_matches_at', 'invoice_receipt_lists', 'kpi_customer_quality', 'member_account', 'my_finance_overview', 'my_finance_overview_v2',
     'period_check_checks', 'period_check_exports', 'period_check_moves', 'reconcile_workspace',
     'vat_return_parts',
   ],
-  // not a reason but a gap that is known: it counts an invoice as open beside the collective invoice that collects it
-  'still reads an invoice in a collective one as open: to be repaired, then taken off this list': ['member_account'],
 };
 
 /// The functions whose text names the matches, comments left out.

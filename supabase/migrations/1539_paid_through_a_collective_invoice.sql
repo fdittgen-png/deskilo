@@ -345,6 +345,16 @@ select pg_temp.patch('public.deposit_rate_pairs(public.standalone_invoice_drafts
                      where q.invoice_id = (v_d #>> '{l,commercial,deposit,invoice_id}')::uuid and q.payment_ledger_id is null and a.collected),
                     (select max((m.matched_at at time zone$n$]]);
 
+-- The account of a customer: an invoice in a collective one is owed there and nowhere else, and a credit note in it was taken off what
+-- the customer paid there, so neither stands beside the collective invoice any more.
+select pg_temp.patch('public.member_account(uuid)', array[
+  array[$a$      and i.total_cents > 0
+      and i.voided_at is null$a$, $n$      and i.total_cents > 0
+      and i.voided_at is null and i.settled_by_invoice_id is null$n$],
+  array[$a$    and i.total_cents < 0
+    and i.voided_at is null;$a$, $n$    and i.total_cents < 0
+    and i.voided_at is null and i.settled_by_invoice_id is null;$n$]]);
+
 -- ── 5. what was paid that way before ─────────────────────────────────────
 -- Brought up to date once, by the same functions, and only what has not run out since: a pass whose days would be over, or a hold that
 -- ended, stays as it is. Nobody is told: the only notice of these changes is written by the trigger that is off meanwhile.
