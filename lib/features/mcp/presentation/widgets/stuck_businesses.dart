@@ -43,12 +43,6 @@ class _Row extends ConsumerWidget {
 
   final StuckBusiness one;
 
-  /// Opens the page of the date and reads the list again afterwards: the day may have gone through.
-  Future<void> _open(BuildContext context, WidgetRef ref) async {
-    await context.push('${Routes.systemDate}/${one.id}');
-    if (context.mounted) ref.invalidate(stuckBusinessesProvider);
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n, at = one.stopped, codes = stoppedDayCodes(at);
@@ -61,7 +55,7 @@ class _Row extends ConsumerWidget {
         ['${clockDay(ref.watch(appFormatProvider), at.day)} · ${clockJobName(l10n, at.job)}', if (codes != null) l10n.systemDateCode(codes)].join('\n'),
       ),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () => _open(context, ref),
+      onTap: () => context.push('${Routes.systemDate}/${one.id}'),
     );
   }
 }

@@ -1834,7 +1834,7 @@ Usted elige el día en que está una empresa de prueba, para ver un fin de mes o
 5. Si un día se detiene, corrija la causa y pulse **Volver a intentar el día**.
 6. Pulse **Volver a la hora real** al terminar. Las facturas y las reservas conservan su fecha.
 
-Todos en la empresa ven la fecha en la parte superior de cada página. Una empresa que tuvo una fecha elegida sigue siendo de prueba.
+Todos en la empresa ven la fecha en la parte superior de cada página. Una empresa que tuvo una fecha elegida sigue siendo de prueba. Desde ahí el propietario también vuelve a la hora real. Las facturas, los pedidos, los pagos en línea y las reservas dicen cuándo se crearon en realidad, y la lista de cambios dice quién cambió la fecha.
 
 **Véase también:** [Dibujar salas, mesas y asientos](help:user.space.editor.rooms)
 

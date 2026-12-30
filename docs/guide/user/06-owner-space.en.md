@@ -1834,7 +1834,7 @@ You choose the day a test business stands on, to see a month end or a reminder w
 5. If a day stops, repair the cause and press **Try the day again**.
 6. Press **Back to real time** when you are done. Bills and bookings keep the date they have.
 
-Everybody in the business sees the date at the top of each page. A business that ever had a chosen date stays a test business.
+Everybody in the business sees the date at the top of each page. A business that ever had a chosen date stays a test business. The owner also goes back to real time from there. Invoices, orders, online payments and bookings say when they were really made, and the list of changes says who changed the date.
 
 **See also:** [Draw rooms, desks and seats](help:user.space.editor.rooms)
 

@@ -12,7 +12,7 @@ import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_bar.dart';
-import '../../../workspace/presentation/widgets/real_moment_line.dart';
+import '../../../../core/ui/real_moment_line.dart';
 import '../../domain/reported_payment.dart';
 import '../../providers/money_workspace_seam.dart';
 import '../../providers/payment_reversals_provider.dart';

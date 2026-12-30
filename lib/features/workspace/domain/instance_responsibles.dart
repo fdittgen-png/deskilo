@@ -22,6 +22,7 @@ export 'business_rest.dart';
 export 'instance_capacity.dart';
 export 'linked_servers.dart';
 export 'operator_old_records.dart';
+export 'workspace_clock.dart' show StuckBusiness;
 
 /// What the signed-in person is for the installation.
 enum InstanceRole { owner, delegate }

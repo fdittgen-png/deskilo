@@ -7728,7 +7728,7 @@ Sie wählen den Tag, auf dem ein Testbetrieb steht, um ein Monatsende oder eine 
 5. Hält ein Tag an, beheben Sie die Ursache und drücken Sie **Den Tag noch einmal versuchen**.
 6. Drücken Sie am Ende **Zurück zur echten Zeit**. Rechnungen und Buchungen behalten ihr Datum.
 
-Alle im Betrieb sehen das Datum oben auf jeder Seite. Ein Betrieb, der je ein gewähltes Datum hatte, bleibt ein Testbetrieb.
+Alle im Betrieb sehen das Datum oben auf jeder Seite. Ein Betrieb, der je ein gewähltes Datum hatte, bleibt ein Testbetrieb. Von dort kehren Sie als Inhaber auch zur echten Zeit zurück. Rechnungen, Aufträge, Online-Zahlungen und Buchungen sagen, wann sie wirklich erstellt wurden, und die Liste der Änderungen sagt, wer das Datum geändert hat.
 
 **Siehe auch:** [Räume, Tische und Plätze zeichnen](#räume-tische-und-plätze-zeichnen)
 
@@ -11635,7 +11635,7 @@ Ihr Server erledigt einen Teil der Arbeit von selbst, zu festen Zeiten: Zahlungs
 
 **Schritte**
 
-1. Öffnen Sie **Diagnose**, dann **Aufträge**. Was jemand ansehen muss, steht unter **Bitte ansehen**, das Übrige unter **Nichts zu tun**. Jeder Auftrag sagt, was er tut, wann er zuletzt lief und, wo er mitzählt, wie viel er erledigt hat.
+1. Öffnen Sie **Diagnose**, dann **Aufträge**. Was jemand ansehen muss, steht unter **Bitte ansehen**, das Übrige unter **Nichts zu tun**. Jeder Auftrag sagt, was er tut, wann er zuletzt lief und, wo er mitzählt, wie viel er erledigt hat. Ein Testbetrieb, dessen gewähltes Datum an einem Tag hängen bleibt, steht darüber; tippen Sie darauf, um seine Seite des Datums zu öffnen.
 2. Suchen Sie in dieser Tabelle, was beim Auftrag steht:
 
 | Was dort steht | Was es bedeutet | Was Sie tun |

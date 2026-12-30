@@ -7728,7 +7728,7 @@ You choose the day a test business stands on, to see a month end or a reminder w
 5. If a day stops, repair the cause and press **Try the day again**.
 6. Press **Back to real time** when you are done. Bills and bookings keep the date they have.
 
-Everybody in the business sees the date at the top of each page. A business that ever had a chosen date stays a test business.
+Everybody in the business sees the date at the top of each page. A business that ever had a chosen date stays a test business. The owner also goes back to real time from there. Invoices, orders, online payments and bookings say when they were really made, and the list of changes says who changed the date.
 
 **See also:** [Draw rooms, desks and seats](#draw-rooms-desks-and-seats)
 
@@ -11635,7 +11635,7 @@ Your server does part of the work by itself, at set times: payment reminders, in
 
 **Steps**
 
-1. Open **Diagnostics**, then **Jobs**. The jobs somebody has to look at stand under **Needs a look**, the others under **Nothing to do**. Each says what it does, when it last ran and, where it keeps count, how many it did.
+1. Open **Diagnostics**, then **Jobs**. The jobs somebody has to look at stand under **Needs a look**, the others under **Nothing to do**. Each says what it does, when it last ran and, where it keeps count, how many it did. A test business whose chosen date is stuck on a day stands above them; press it to open its page of the date.
 2. Find what the job says in this table:
 
 | What it says | What it means | What to do |

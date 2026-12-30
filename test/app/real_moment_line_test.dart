@@ -5,18 +5,19 @@
 import 'package:deskilo/app/demo_workspace_clock.dart';
 import 'package:deskilo/app/shell/chosen_date_banner.dart';
 import 'package:deskilo/app/shell/development_banner.dart';
+import 'package:deskilo/app/system_date_wiring.dart';
 import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/core/time/real_moment.dart';
 import 'package:deskilo/core/time/workspace_time.dart';
+import 'package:deskilo/core/ui/real_moment_line.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/reservation_detail_sheet.dart';
-import 'package:deskilo/features/workspace/domain/workspace_clock.dart';
-import 'package:deskilo/features/workspace/presentation/widgets/real_moment_line.dart';
 import 'package:deskilo/features/workspace/providers/workspace_clock_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/mock_providers.dart';
-import '../../helpers/pump_app.dart';
+import '../helpers/mock_providers.dart';
+import '../helpers/pump_app.dart';
 
 /// Answers when a record was really made and counts how often it was asked.
 class _Server extends DemoWorkspaceClockRepository {
@@ -43,6 +44,7 @@ Future<void> _pump(WidgetTester tester, _Server server, Widget child, {required 
   await pumpApp(tester, Scaffold(body: child), size: const Size(400, 900), overrides: [
     ...standardTestOverrides(workspaceClocks: server, workspace: _testBusiness()),
     businessHadDateProvider.overrideWithValue(dated),
+    realMomentFromApp,
     workspaceClockProvider.overrideWith((ref, id) async => (clock: await server.read(id), heard: kTestNow)),
   ]);
   await tester.pumpAndSettle();
@@ -51,7 +53,7 @@ Future<void> _pump(WidgetTester tester, _Server server, Widget child, {required 
 /// The four places the line stands in.
 const _lines = Column(children: [
   RealMomentLine.invoice(workspaceId: 'ws-1', id: 'i'),
-  RealMomentLine.order(workspaceId: 'ws-1', id: 'o'),
+  RealMomentLine.customerOrder(workspaceId: 'ws-1', id: 'o'),
   RealMomentLine.onlinePayment(workspaceId: 'ws-1', id: 'p'),
   RealMomentLine.booking(workspaceId: 'ws-1', id: 'b'),
 ]);

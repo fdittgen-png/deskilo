@@ -7387,7 +7387,7 @@ Lei sceglie il giorno in cui si trova un’azienda di prova, per vedere una fine
 5. Se un giorno si ferma, corregga la causa e prema **Riprova il giorno**.
 6. Prema **Torna all’ora reale** quando ha finito. Fatture e prenotazioni mantengono la loro data.
 
-Tutti nell’azienda vedono la data in cima a ogni pagina. Un’azienda che ha avuto una data scelta resta di prova.
+Tutti nell’azienda vedono la data in cima a ogni pagina. Un’azienda che ha avuto una data scelta resta di prova. Da lì il titolare torna anche all’ora reale. Fatture, ordini, pagamenti online e prenotazioni dicono quando sono stati creati in realtà, e l’elenco delle modifiche dice chi ha cambiato la data.
 
 **Vedi anche:** [Disegnare stanze, scrivanie e posti](help:user.space.editor.rooms)
 
@@ -11068,7 +11068,7 @@ Il Suo server fa da solo una parte del lavoro, a orari fissi: solleciti di pagam
 
 **Passaggi**
 
-1. Apra **Diagnostica**, poi **Attività**. Quelle che qualcuno deve guardare stanno sotto **Da controllare**, le altre sotto **Niente da fare**. Ognuna dice che cosa fa, quando è partita l'ultima volta e, se tiene il conto, quanto ha fatto.
+1. Apra **Diagnostica**, poi **Attività**. Quelle che qualcuno deve guardare stanno sotto **Da controllare**, le altre sotto **Niente da fare**. Ognuna dice che cosa fa, quando è partita l'ultima volta e, se tiene il conto, quanto ha fatto. Un’azienda di prova la cui data scelta è ferma su un giorno sta sopra di esse; la tocchi per aprire la sua pagina della data.
 2. Cerchi in questa tabella che cosa dice l'attività:
 
 | Che cosa dice | Che cosa significa | Che cosa fare |

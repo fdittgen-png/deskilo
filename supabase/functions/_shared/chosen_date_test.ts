@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The invariant: a payment provider is asked only while the database allows it; a refusal and a lost answer both stop the caller, and
+// a database older than the chosen date stops nobody.
 import { assertEquals } from "jsr:@std/assert@1";
 import { chosenDateStop } from "./chosen_date.ts";
 

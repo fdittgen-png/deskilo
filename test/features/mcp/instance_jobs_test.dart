@@ -3,6 +3,7 @@
 // The fourth tab of the operator's Diagnostics page: what each job of the installation does in plain words, when it last ran,
 // what it did and what is stuck, at a phone, a tablet and a desk window. A stuck job opens to its records with their ids
 // to copy. A database without a scheduler says what does not run; a server that does not know the jobs says so.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/instance_repository.dart';
 import 'package:deskilo/core/instance/instance_jobs.dart';
 import 'package:deskilo/core/navigation/routes.dart';
@@ -91,7 +92,7 @@ void main() {
     final server = _Server()
       ..jobsNow = _all()
       ..stuck = [
-        const StuckBusiness(id: 'w-9', name: 'Bakery North', stopped: (day: '2027-01-31', job: 'deskilo-billing-invoices', code: 'DKT06', reason: null)),
+        const StuckBusiness(id: 'w-9', name: 'Bakery North', stopped: (day: '2027-01-31', job: 'deskilo-billing-invoices', code: DkCode.dkt06, reason: null)),
       ];
     final went = <String>[];
     final router = GoRouter(routes: [

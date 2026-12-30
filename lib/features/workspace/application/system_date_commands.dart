@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/codes/dk_code.dart';
 import '../../../core/data/server_error.dart';
 import '../domain/workspace_clock.dart';
+import '../providers/instance_providers.dart';
 import '../providers/workspace_clock_providers.dart';
 
 /// How far a run of days is; the last answer of the server, once there is one.
@@ -49,11 +50,13 @@ class SystemDateCommands extends Notifier<DaysOnTheWay?> {
     final seen = ref.read(workspaceClockProvider(workspaceId)).value?.clock;
     try {
       return await change(revision);
-    } on Object catch (error) {
-      if (serverErrorCode(error) != DkCode.dkt03 || seen?.revision != revision || !ref.mounted) rethrow;
+    } on Object catch (error, st) {
+      if (serverErrorCode(error) != DkCode.dkt03 || seen?.revision != revision || !ref.mounted) Error.throwWithStackTrace(error, st);
       await _read();
       final now = ref.mounted ? ref.read(workspaceClockProvider(workspaceId)).value?.clock : null;
-      if (now == null || now.revision == revision || now.chosenAt != seen?.chosenAt || now.runs != seen?.runs) rethrow;
+      if (now == null || now.revision == revision || now.chosenAt != seen?.chosenAt || now.runs != seen?.runs) {
+        Error.throwWithStackTrace(error, st);
+      }
       return change(now.revision);
     }
   }
@@ -80,6 +83,7 @@ class SystemDateCommands extends Notifier<DaysOnTheWay?> {
       await action();
     } finally {
       if (ref.mounted) {
+        ref.invalidate(stuckBusinessesProvider); // the operator may have come from there, and the day gone through
         await _read().whenComplete(() => ref.mounted ? state = null : null);
       }
     }

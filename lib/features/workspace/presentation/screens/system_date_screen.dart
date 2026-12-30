@@ -32,6 +32,9 @@ import '../widgets/clock_history_list.dart';
 class SystemDateScreen extends ConsumerWidget {
   const SystemDateScreen({this.business, super.key});
 
+  /// Where the address of the page names the business that is visited.
+  static const businessParam = 'business';
+
   final String? business;
 
   @override

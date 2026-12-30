@@ -40,8 +40,8 @@ List<GoRoute> settingsValuesRoutes(RouteEnv env) => [
   ),
   // the operator of the installation helps a business whose day is stuck; nobody else is shown a date there, and the server refuses them
   GoRoute(
-    path: '${Routes.systemDate}/:business',
-    builder: (context, state) => SystemDateScreen(business: state.pathParameters['business']),
+    path: '${Routes.systemDate}/:${SystemDateScreen.businessParam}',
+    builder: (context, state) => SystemDateScreen(business: state.pathParameters[SystemDateScreen.businessParam]),
   ),
   // no function closes it: the server let the business go, so its page shows whatever is switched on
   GoRoute(path: Routes.businessMoved, builder: (context, state) => const BusinessMovedScreen(actions: [AccountPortalEntry()])),

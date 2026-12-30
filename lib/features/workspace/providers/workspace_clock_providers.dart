@@ -100,14 +100,6 @@ final clockHistoryProvider = FutureProvider.autoDispose.family<ClockHistory, Str
   return server.history(workspaceId);
 }, name: 'clockHistoryProvider');
 
-/// When a record of a business was really made; null without a question to the server while the open business never had a chosen date,
-/// and for a record of another one.
-final madeAtProvider = FutureProvider.autoDispose.family<DateTime?, ({String business, MadeRecord record, String id})>((ref, of) async {
-  if (!ref.watch(businessHadDateProvider)) return null;
-  if (ref.watch(currentWorkspaceProvider.select((w) => w.value?.id)) != of.business) return null;
-  return ref.watch(workspaceClockRepositoryProvider).madeAt(of.business, of.record, of.id);
-}, name: 'madeAtProvider');
-
 /// The moment a [clock] heard at [heard] stands on, for the clock of the app; null: real time. While days wait the date does not run.
 BusinessMoment? businessMomentOf(WorkspaceClock clock, DateTime heard) {
   if (!clock.dated) return null;

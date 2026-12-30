@@ -6,6 +6,7 @@ import 'package:timezone/timezone.dart' as tz;
 
 import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
+import '../../../core/time/real_moment.dart';
 import '../../../core/time/zone_database.dart';
 
 /// Why no date can be chosen for a business.
@@ -187,9 +188,6 @@ class StuckBusiness {
   final String id, name;
   final StoppedDay stopped;
 }
-
-/// What the server keeps the real moment of, beside the date of the business it is shown with.
-enum MadeRecord { invoice, order, onlinePayment, booking }
 
 /// What happened to the date of a business: the days with their jobs, and who changed it when, newest first.
 class ClockHistory {

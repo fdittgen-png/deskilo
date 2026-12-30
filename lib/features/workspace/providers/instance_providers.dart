@@ -13,7 +13,6 @@ import '../domain/installation_features.dart';
 import '../domain/instance_responsibles.dart';
 import '../domain/instance_trace_report.dart';
 import '../domain/instance_trace_timings.dart';
-import '../domain/workspace_clock.dart' show StuckBusiness;
 import '../domain/workspace_feature.dart';
 
 part 'instance_providers.g.dart';
