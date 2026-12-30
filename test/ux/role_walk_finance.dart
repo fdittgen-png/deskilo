@@ -66,8 +66,8 @@ final financeWalks = [
     taps: const ['records-row-demo-supplier-landlord'],
     beside: 'supplier-panel-demo-supplier-landlord',
     facts: (app) async => ['SCI Les Remparts', for (final id in await _owed(app)) 'key:payable-$id'],
-    // the bills are listed by id, so the last of the past rents is the highest of these the Demo has reached
-    last: [for (var k = 9; k >= 5; k--) 'payable-demo-payable-demo-bill-rent-$k'].join('|'),
+    // the paid rents stand closed under their heading, which ends the page
+    last: 'payables-paid',
     leave: 'supplier-close',
     sizes: deskSizes,
     sizesReason: 'below the desk a supplier opens on a page of its own',
