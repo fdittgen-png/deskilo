@@ -9,7 +9,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { ACTS, wayOf } from './acts.mjs';
 import { Book } from './book.mjs';
-import { classIn, placesOf } from './classes.mjs';
+import { classIn, placesOf, sameName } from './classes.mjs';
 import { momentOf } from './moments.mjs';
 
 const line = (more) => ({ business: 'BA', date: '2031-01-07', start: '18:30', end: '19:30', link: 'BA2031-01-07', ...more });
@@ -77,6 +77,7 @@ test('the roster at the end of the class has to say who came and how many places
 test('a sale that was begun and is there already is found by its number, also when another business has the same number', async (t) => {
   const sale = line({ id: 'E5', kind: 'Document', party: 'Ada', detail: 'F1 · All month' });
   const { seen, book, context } = scene(t, ['button: Ada MOSS Due today €40.00', 'button: INV-2031-0001 due 7 Jan €40.00']);
+  assert.ok(sameName('Ève Leroy'.normalize('NFD'), 'button: Ève LEROY 1'.normalize('NFC')), 'an accent may be a letter of its own');
   book.write('E99', { state: 'done', gave: { number: 'INV-2031-0001' } }); // a line of another business
   book.write('E5', { state: 'started' });
   await ACTS.Document.find(({ can }) => can(context, { line: sale, plan: PLAN })).act(context, { line: sale, plan: PLAN });

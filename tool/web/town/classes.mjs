@@ -67,6 +67,19 @@ export function placesOf(words, one) {
   return said ? { booked: Number(said[1]), places: Number(said[2]) } : null;
 }
 
+/** What [find] makes of the words of the page as soon as it finds something in them, or undefined after ten seconds. */
+async function soon(app, find) {
+  for (let i = 0; i < 20; i++) {
+    const found = find(await app.words());
+    if (found) return found;
+    await app.sleep(500);
+  }
+  return undefined;
+}
+
+/** Whether [words] hold the name [who], in capitals or not, and with an accent written as one letter or as two. */
+export const sameName = (who, words) => words.normalize('NFC').toLowerCase().includes(who.normalize('NFC').toLowerCase());
+
 /** Whether [line] sells a membership or a pass that the desk of the business of [plan] has on sale for its classes. */
 export function sellsProduct({ file }, { line, plan }) {
   const doc = documentOf(file, line);
@@ -76,7 +89,7 @@ export function sellsProduct({ file }, { line, plan }) {
 /** The owner sells the client of [the] what its line names, on the page of the clients; the app issues the invoice with it. */
 export async function sellProduct(context, { line, plan }) {
   const { book, t, file } = context;
-  const doc = documentOf(file, line), who = personCalled(file, plan.id, doc.Buyer).name;
+  const doc = documentOf(file, line), who = personCalled(file, plan.id, doc.Buyer).name.normalize('NFC');
   const owner = await ownerOf(context, plan);
   // each business counts its invoices from 1, so a number is taken only by the lines of this one
   const mine = new Set(table(file, 'Calendar').filter((row) => row.Space === plan.id).map((row) => row.ID));
@@ -85,14 +98,12 @@ export async function sellProduct(context, { line, plan }) {
     await open(app, [t('uxNavSales')], t('featureInvoicing'));
     await app.idle();
     if (await app.has(t('recordsFilter'))) await app.fill(t('recordsFilter'), who); // a long list holds only the rows in view
-    await app.sleep(1500);
     // the list writes some family names in capitals, whatever the person typed
-    const row = (await app.words()).find((words) => words.startsWith('button: ') && words.toLowerCase().includes(who.toLowerCase()));
+    const row = await soon(app, (words) => words.find((one) => one.startsWith('button: ') && sameName(who, one)));
     if (!row) return null;
     await app.tap(row.slice('button: '.length, 'button: '.length + who.length));
     await app.idle();
-    await app.sleep(1500);
-    const number = (await app.words()).flatMap((words) => words.match(/\b[A-Z]{2,}-\d{4}-\d+\b/g) ?? []).find((one) => !known().includes(one));
+    const number = await soon(app, (all) => all.flatMap((words) => words.match(/\b[A-Z]{2,}-\d{4}-\d+\b/g) ?? []).find((one) => !known().includes(one)));
     return number ? { number } : null;
   };
   await book.once(line.id, {
@@ -100,9 +111,11 @@ export async function sellProduct(context, { line, plan }) {
     act: async () => {
       await owner.step('sells "' + doc.Description + '" to ' + who, async (app) => {
         await open(app, [t('featureSessionsTitle')], t('deskCustomersTitle'));
+        await app.idle();
+        if (await app.has(t('recordsFilter'))) await app.fill(t('recordsFilter'), who);
         await app.sleep(1500);
         const waits = t('deskCustomersPending', { name: doc.Description });
-        if ((await app.words()).some((words) => words.includes(who) && words.includes(waits))) throw new Error(who + ' has it already and has not paid: "' + waits + '"');
+        if ((await app.words()).some((words) => sameName(who, words) && words.includes(waits))) throw new Error(who + ' has it already and has not paid: "' + waits + '"');
         await app.tap(t('deskTaskSell'), { nth: 0 });
         await app.fill(t('sessionClientSearch'), who);
         await app.tap(who, { nth: -1 });
