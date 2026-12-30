@@ -27,7 +27,7 @@ function database(
     refuseMark?: boolean;
   } = {},
 ) {
-  // the entries that could not be signed, in the order they were tried: they come after those that wait (1531)
+  // the entries that could not be signed, in the order they were tried: they come after those that wait
   const tried: string[] = [];
   const signatures = new Map<string, { signature: string; keyId: string }>();
   const keys = new Map<
@@ -268,6 +268,19 @@ Deno.test("a business without a key is no failure of its entries: none is marked
   assertEquals((await run(fake)).failed, ["A"]);
   assertEquals(fake.tried, []);
   assertEquals([...fake.signatures.keys()], ["b1"]);
+});
+
+Deno.test("a stored key that cannot sign fails its business alone: the others are signed, nothing is marked", async () => {
+  const fake = database([
+    { id: "a1", ws: "A", hash: "a".repeat(64) },
+    { id: "a2", ws: "A", hash: "a".repeat(64) },
+    { id: "b1", ws: "B", hash: "b".repeat(64) },
+  ]);
+  fake.keys.set("A", { publicKey: "x", privateKey: "bm8ga2V5", keyId: "k-A" });
+  const out = await run(fake);
+  assertEquals([out.signed, out.failed], [1, ["A"]]);
+  assertEquals([...fake.signatures.keys()], ["b1"]);
+  assertEquals(fake.tried, []);
 });
 
 Deno.test("two runs provisioning at once sign with the key stored first", async () => {

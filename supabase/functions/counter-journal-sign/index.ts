@@ -14,7 +14,7 @@
 // A signature names the key it was made with and is written once (counter_journal_sign_v1); one made with a key
 // replaced meanwhile is refused and signed again on the next run; a second run over the same entry changes nothing.
 // An entry that could not be signed is marked (counter_journal_tried_v1): its next turn comes after those that wait. No
-// signature depends on an earlier one, so a later entry may be signed first. A business without a key marks none.
+// signature depends on an earlier one, so a later entry may be signed first. A business without a usable key marks none.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { env as readEnv, KEYS } from "../_shared/config.ts";
 import { refuseDelegated } from "../_shared/delegated.ts";
@@ -203,9 +203,22 @@ export async function handle(
         logLine("error", FN, "no_key", { workspace: w.workspace_id });
         continue;
       }
+      let signature: string;
+      try {
+        signature = await signHash(deps.crypto, key.privateKey, w.hash);
+      } catch (e) {
+        // the key is unusable, not the entry: the business is left out as one without a key is, and the others are signed
+        keys.set(w.workspace_id, null);
+        failed.add(w.workspace_id);
+        logLine("error", FN, "key_unusable", {
+          workspace: w.workspace_id,
+          error: describeError(e),
+        });
+        continue;
+      }
       const done = await db.rpc("counter_journal_sign_v1", {
         p_entry_id: w.entry_id,
-        p_signature: await signHash(deps.crypto, key.privateKey, w.hash),
+        p_signature: signature,
         p_key_id: key.keyId,
       });
       if (done.error) {
