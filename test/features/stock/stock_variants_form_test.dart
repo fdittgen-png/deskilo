@@ -3,6 +3,8 @@
 // Forty shirts in the whole form for goods: a refused bar code, a lost answer and somebody else's change lose nothing that
 // was typed and make nothing twice; the price of the item stands in grey in a line without one; a column pasted into a field
 // goes into the lines below it; and every field can be used on a phone, a tablet and a desk with large text.
+import 'package:deskilo/core/help/help_anchors.dart';
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_variants.dart';
 import 'package:flutter/material.dart';
@@ -137,6 +139,12 @@ void main() {
     await _type(tester, 'stock-variant-0-price', '');
     await _type(tester, 'stock-new-item-price', '16');
     expect(_seen(tester, 'stock-variant-0-price', '16'), 1, reason: 'it follows the price of the item');
+  });
+
+  testWidgets('the help symbol beside the values leads to the chapter about many sizes at once', (tester) async {
+    await usesOpen(tester, _ShirtShop());
+    await _shirts(tester);
+    expect(find.byWidgetPredicate((w) => w is HelpDot && w.anchor == MoneyHelpAnchor.moneyStockSizes), findsOneWidget);
   });
 
   testWidgets('a column pasted into a field goes into the lines from there on, and it is said', (tester) async {
