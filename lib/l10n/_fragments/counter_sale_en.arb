@@ -182,10 +182,6 @@
   "@counterSaleReconcile": {
     "description": "#4185 the counter sale: card at the till, receipts, corrections, refunds, returns"
   },
-  "counterSaleComplete": "Complete the sale",
-  "@counterSaleComplete": {
-    "description": "#4185 the counter sale: card at the till, receipts, corrections, refunds, returns"
-  },
   "counterSaleCompleted": "Sale {number} completed.",
   "@counterSaleCompleted": {
     "description": "#4185 the counter sale: card at the till, receipts, corrections, refunds, returns; the number is the receipt's reference as issued",

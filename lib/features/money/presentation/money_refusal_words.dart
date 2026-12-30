@@ -132,6 +132,8 @@ String? _purchaseControlWords(AppLocalizations l10n, String code, String? detail
   DkCode.dkx09 => l10n.refusalSupplierReferenceTaken,
   DkCode.dkx10 => l10n.refusalPayableHeld,
   DkCode.dkx11 => _releaseWords(l10n, details, filming: false),
+  // a day package without a price is not bought; the way to more time is the request beside it
+  DkCode.dkg11 when details?.contains('"package_no_price"') ?? false => l10n.refusalPackageNoPrice(l10n.quotaRequestButton),
   DkCode.dkg11 => switch (purchaseAmountRefusalFromJson(details)) {
     PurchaseAmountRefusal.aboveCredit => l10n.refusalAboveSupplierCredit,
     PurchaseAmountRefusal.aboveRemaining => l10n.refusalAboveWhatIsOwed,

@@ -18,6 +18,7 @@ import 'package:deskilo/features/money/presentation/counter_receipts_screen.dart
 import 'package:deskilo/features/money/presentation/till_drawer/till_drawer_screen.dart';
 import 'package:deskilo/features/money/presentation/till_pin_dialog.dart';
 import 'package:deskilo/features/money/providers/counter_book_providers.dart';
+import 'package:deskilo/features/money/providers/counter_hanging_providers.dart';
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/money/providers/till_invoice_payment_providers.dart';
 import 'package:deskilo/features/money/providers/till_second_person_providers.dart';
@@ -27,6 +28,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/no_hanging_sales.dart';
 import '../../helpers/pump_app.dart';
 
 final _en = AppLocalizationsEn();
@@ -172,6 +174,7 @@ Future<({_Book book, _Reverser reverser})> _receipts(WidgetTester tester, TillSe
     overrides: [
       ...standardTestOverrides(),
       counterBookPortProvider.overrideWithValue(x.book),
+      counterHangingPortProvider.overrideWithValue(const NoHangingSales()),
       tillInvoicePaymentPortProvider.overrideWithValue(x.reverser),
       tillSecondPersonPortProvider.overrideWithValue(second),
     ],

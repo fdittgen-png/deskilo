@@ -224,16 +224,4 @@ class SupabaseCounterBook implements CounterBookPort {
   @override
   Future<void> reconcileTender(String workspaceId, {required String requestId, required String tenderId}) =>
       _call('counter_tender_reconcile_v1', {'p_workspace_id': workspaceId, 'p_request_id': requestId, 'p_tender_id': tenderId});
-
-  @override
-  Future<String> complete(String workspaceId, {required String requestId, required String receiptId, required int expectedRevision, required List<String> tenderIds}) async {
-    final out = await _call('counter_receipt_finalize_v1', {
-      'p_workspace_id': workspaceId,
-      'p_request_id': requestId,
-      'p_receipt_id': receiptId,
-      'p_expected_revision': expectedRevision,
-      'p_tenders': [for (final id in tenderIds) {'tender_id': id}],
-    });
-    return '${(out as Map)['number'] ?? ''}';
-  }
 }

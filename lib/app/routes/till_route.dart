@@ -23,7 +23,7 @@ import '../../features/money/presentation/till_screen.dart';
 import '../../features/money/providers/business_day_provider.dart';
 import '../../features/money/providers/money_providers.dart' show servicesProvider, vatRatesProvider;
 import '../../features/money/providers/till_drawer_providers.dart' show tillCategoriesProvider;
-import '../../features/money/providers/till_providers.dart' show tillStockProvider;
+import '../../features/money/providers/till_providers.dart' show tillPassKeysProvider, tillStockProvider;
 import '../../features/stock/domain/stock_code_resolver.dart';
 import '../../features/stock/providers/stock_providers.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
@@ -32,6 +32,17 @@ import '../../features/workspace/providers/workspace_providers.dart';
 import '../route_access.dart';
 import '../route_env.dart';
 import 'counter_receipts_route.dart';
+
+/// The keys of the stocked articles [stocked], then the [passes] no article already stands for: a pass is sold whether its
+/// item is kept in stock or not.
+List<TillKey> _withPasses(List<TillKey> passes, List<TillKey> stocked) {
+  final there = {for (final k in stocked) k.id};
+  return [
+    ...stocked,
+    for (final p in passes)
+      if (there.add(p.id)) p,
+  ];
+}
 
 @visibleForTesting
 class TillRoute extends ConsumerWidget {
@@ -63,7 +74,7 @@ class TillRoute extends ConsumerWidget {
         ? const AsyncValue<List<TillKey>>.loading()
         : ref
               .watch(stockItemsProvider(workspaceId))
-              .whenData((items) => [
+              .whenData((items) => _withPasses(ref.watch(tillPassKeysProvider(workspaceId)), [
                 for (final i in items)
                   if (i.active && i.sellable)
                     TillKey(
@@ -82,7 +93,7 @@ class TillRoute extends ConsumerWidget {
                       vatPercent: vat[i.id],
                       currency: workspace?.currencyCode ?? '',
                     ),
-              ]);
+              ]));
     return TillScreen(
       workspaceId: workspaceId,
       currency: workspace?.currencyCode ?? '',
