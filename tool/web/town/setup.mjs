@@ -4,12 +4,13 @@
 // the chosen date. What each business is comes from a private file beside the scenario, never from here:
 //
 //   {"businesses": [{"id": "BA", "owner": "P001", "country": "countryNameFR", "kind": "businessKindDescShop",
-//     "answers": {}, "plan": null, "functions": ["featureSystemDateTitle"], "date": "2031-01-01", "minute": 10}]}
+//     "answers": {}, "plan": null, "functions": ["featureSystemDateTitle"], "date": "2031-01-01", "minute": 10, "outfit": {}}]}
 //
 // The country, the kind, the answers, the plan and the functions are named by the keys of the app's texts, as in
-// tool/web/walk/ways.mjs; the name of the business and the address of its owner come from the scenario.
-import { checkBusiness, describeBusiness, openSetting, pickTime, switchOn, typedDate } from '../walk/ways.mjs';
+// tool/web/walk/ways.mjs; what "outfit" holds stands in outfit.mjs. The name of the business and the address of its owner come from the scenario.
+import { checkBusiness, describeBusiness, findFeature, openSetting, pickTime, typedDate } from '../walk/ways.mjs';
 import { assertTestBusiness, assertTestName } from './guard.mjs';
+import { fitOut, outfitOf } from './outfit.mjs';
 import { table } from './reader.mjs';
 
 /** Whether the page says [words] now. */
@@ -25,7 +26,7 @@ export function plannedBusinesses(scenario, plan, only) {
   return plan.businesses.filter((b) => !only || only.includes(b.id)).map((b) => {
     const owner = people.get(b.owner);
     if (!businesses.has(b.id) || !owner) throw new Error('the scenario knows no business ' + b.id + ' or no person ' + b.owner);
-    return { ...b, name: assertTestName(businesses.get(b.id).Business), owner: { id: b.owner, name: owner.Name, email: owner['Test email'] } };
+    return { ...b, ...(b.outfit ? { outfit: outfitOf(scenario, b) } : {}), name: assertTestName(businesses.get(b.id).Business), owner: { id: b.owner, name: owner.Name, email: owner['Test email'] } };
   });
 }
 
@@ -88,7 +89,7 @@ export async function enter(person, context, name) {
       if (words.includes(t('spaceBackToMe'))) {
         if (words.includes(name)) return; // the app opens the business one was in last time by itself
         await app.tap(t('spaceBackToMe'));
-      } else if (words.includes(name)) {
+      } else if (words.some((line) => line === name || line.startsWith(name + ' '))) { // the row says it with the role
         await app.tap(t('mySpacesOpenTest'), { beside: name });
       } else if (words.includes(t('mySpacesAll'))) {
         await app.tap(t('mySpacesAll'));
@@ -112,11 +113,14 @@ export async function openBusiness(context, person, plan) {
   const { book, t } = context;
   await book.once('setup/' + plan.id + '/business', {
     look: async () => {
+      if (await says(person.app, t('spaceBackToMe'))) await person.app.tap(t('spaceBackToMe'));
+      await person.app.idle();
       if (await says(person.app, t('mySpacesAll'))) await person.app.tap(t('mySpacesAll'));
       await person.app.idle();
       return await says(person.app, plan.name) ? { name: plan.name } : null;
     },
     act: async () => {
+      if (await says(person.app, t('spaceBackToMe'))) await person.step('goes back to their own page', (app) => app.tap(t('spaceBackToMe')));
       await person.step('creates "' + plan.name + '"', async (app) => {
         const { country, kind, answers = {}, plan: from = null } = plan;
         await describeBusiness(app, t, plan.name, { country, kind, answers, plan: from });
@@ -131,23 +135,31 @@ export async function openBusiness(context, person, plan) {
   });
 }
 
-/** Switches on what the business of [plan] needs, each function once. */
+/** Switches on what the business of [plan] needs, each function once; one that came with the kind of business stays on. */
 export async function addFunctions({ book, t }, person, plan) {
-  for (const key of plan.functions ?? []) {
-    await book.once('setup/' + plan.id + '/function/' + key, { look: async () => null, act: () => switchOn(person, t, [key]) });
+  for (const title of plan.functions ?? []) {
+    await book.once('setup/' + plan.id + '/function/' + title, {
+      look: async () => null,
+      act: () => person.step('has "' + t(title) + '"', async (app) => {
+        await findFeature(app, t, t(title));
+        await app.tap(t('recordsMoreActions'), { beside: t(title) });
+        await app.idle();
+        if (!await app.has(t('processSwitchOn'))) return void await app.press('Escape'); // it is on already
+        await app.tap(t('processSwitchOn'));
+        await app.idle();
+        // what the function needs besides is named and asked about, with a button of the same words
+        if (await app.has(t('processSwitchOn'))) await app.tap(t('processSwitchOn'), { exact: true });
+        await app.idle();
+      }),
+    });
   }
 }
 
 /** Has the owner choose the day and the minute on which the business of [plan] stands, on the page for it. */
 export async function chooseDate(context, person, plan, { date, minute, id = 'setup/' + plan.id + '/date' }) {
-  const { book, t, fault } = context;
-  await seeSwitchedOn(context, person, plan.name);
+  const { book, t } = context;
   await book.once(id, {
-    // the days of an earlier run may still wait; the same moment chosen twice changes nothing
-    look: async () => {
-      await person.step('looks at the date', (app) => openDatePage(app, t));
-      return await waitingDays(person.app, t) ? {} : null;
-    },
+    look: async () => null, // the same moment chosen twice changes nothing
     act: () => person.step('chooses ' + date, async (app) => {
       await openDatePage(app, t);
       await app.fill(t('systemDateNew'), typedDate(date));
@@ -159,26 +171,10 @@ export async function chooseDate(context, person, plan, { date, minute, id = 'se
       await app.set(t('systemDateRunsOn'), false); // the time stands still until the next step moves it
       await app.tap(t('systemDateApply'));
       await app.idle();
-    }, { announce: [{ status: 409, path: /\/rpc\/(workspace_day_run_v1|workspace_clock_days_v1)$/, says: OLD_DATE }] }),
+      // a jump over several days runs every one of them, and the page has the new date only then
+      await until(app, async () => !await waitingDays(app, t), 'days still wait after ' + date + ' was chosen');
+    }),
   });
-  await runWaitingDays({ t, fault }, person, date);
-}
-
-/**
- * Has the page of the date know that the function is on. It keeps what it read before that was switched on, and says that
- * it is off until the page is loaded again; that is written down as a fault of the app.
- */
-async function seeSwitchedOn(context, person, name) {
-  const { t, fault } = context;
-  let off = false;
-  await person.step('looks whether a date can be chosen', async (app) => {
-    await openDatePage(app, t);
-    off = (await lines(app)).includes(t('refusalClockOff'));
-  });
-  if (!off) return;
-  fault(person.who + ' switched the choice of a date on, and its page says it is off until it is loaded again');
-  await person.step('loads the page again', (app) => app.reload());
-  await enter(person, context, name);
 }
 
 /** Opens the page on which the owner chooses the date of the business. */
@@ -189,27 +185,14 @@ async function openDatePage(app, t) {
   await app.idle();
 }
 
+/** Looks every half second whether [there] holds, and throws [otherwise] when it does not within a minute. */
+async function until(app, there, otherwise) {
+  for (const end = Date.now() + 60000; !await there(); await app.sleep(500)) if (Date.now() >= end) throw new Error(otherwise);
+}
+
 /** What the page of the date says of days that were not run yet, "2 days wait", or undefined when none waits. */
 const waitingDays = async (app, t) =>
   (await lines(app)).find((line) => line === t('systemDateWaiting', { count: 1 }) || /^\d+ days wait$/.test(line));
-
-/** What the server says to a call that was made with an older date of the business in view. */
-const OLD_DATE = 'the date of this business was changed meanwhile: look at it again';
-
-/**
- * Presses "Go on" while days wait on the page of the date. All of them should have run at once: each time the button is
- * needed is written down as a fault of the app. It ends when a press no longer brings the business a day further.
- */
-async function runWaitingDays({ t, fault }, person, date) {
-  for (let before = null, now = await waitingDays(person.app, t); now; before = now, now = await waitingDays(person.app, t)) {
-    if (now === before) throw new Error('"' + t('systemDateGoOn') + '" brings no day further: ' + now);
-    fault(person.who + ' chose ' + date + ' and the days stopped on the way: ' + now);
-    await person.step('goes on with the days', async (app) => {
-      await app.tap(t('systemDateGoOn'), { exact: true });
-      await app.idle();
-    }, { announce: [{ status: 409, path: /\/rpc\/(workspace_day_run_v1|workspace_clock_days_v1)$/, says: OLD_DATE }] });
-  }
-}
 
 /** Sets up the businesses of [plans], one after the other, each through its owner. */
 export async function setUp(context, plans) {
@@ -219,6 +202,7 @@ export async function setUp(context, plans) {
     await enter(person, context, plan.name);
     await addFunctions(context, person, plan);
     if (plan.date) await chooseDate(context, person, plan, { date: plan.date, minute: plan.minute ?? 0 });
+    if (plan.outfit) await fitOut(context, person, plan);
     context.log(plan.id + ' is set up');
   }
 }

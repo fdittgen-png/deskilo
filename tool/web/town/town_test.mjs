@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { Book } from './book.mjs';
+import { fileOf, outfitOf } from './outfit.mjs';
 import { assertTestBusiness, assertTestName } from './guard.mjs';
 import { count, countTable, readScenario } from './reader.mjs';
 
@@ -130,4 +131,20 @@ test('the robot works on this machine and in a test business only', () => {
     [{ words: ['Baker UAT'] }, /as a test one/],
   ]) assert.throws(() => assertTestBusiness({ ...page, ...change }), says);
   for (const name of ['UAT', ' UAT', 'BakerUAT', undefined]) assert.throws(() => assertTestName(name), /does not end in/);
+});
+
+test('a business knows its customers, suppliers and first balance from the lines of the scenario', () => {
+  const scenario = {
+    Workspaces: [['ID', 'Business', 'Opening EUR'], [['BA', 'Baker UAT', '900'], ['MI', 'Mill UAT', '50']]],
+    Documents: [['ID', 'Seller', 'Buyer'], [['F1', 'MI', 'BA'], ['F2', 'BA', 'Ada'], ['F3', 'BA', 'Ada'], ['F4', 'BA', 'Walk-ins']]],
+  };
+  const outfit = outfitOf(scenario, { id: 'BA', outfit: { leaveOut: ['Walk-ins'], items: { Bun: '1.20' } } });
+  assert.deepEqual([outfit.opening, outfit.customers, outfit.suppliers], [900, [{ name: 'Ada' }], [{ name: 'Mill UAT' }]]);
+  assert.deepEqual(outfit.items, [{ name: 'Bun', price: '1.20' }]);
+});
+
+test('a file for the app has a number for each record and quotes a name that holds a comma', () => {
+  const t = (key) => key;
+  assert.equal(fileOf('customers', [{ name: 'Ada' }, { name: 'Bo, "the" baker' }], t),
+    'takeOnColumnKey,exportColumnNameCompany\nC001,Ada\nC002,"Bo, ""the"" baker"\n');
 });

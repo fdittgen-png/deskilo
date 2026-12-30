@@ -54,9 +54,17 @@ export async function arrive(app, t, person, { timeout = 60000 } = {}) {
   }
 }
 
-/** Opens the form for a new business and types its name. */
+/**
+ * Opens the form for a new business and types its name. The page of a person without a place offers it at once; with
+ * the first place it moves behind "More" on the page of all places.
+ */
 export async function nameBusiness(app, t, business) {
-  await app.tap(t('meRunASpace'));
+  if (await app.has(MORE) && !await app.has(t('meRunASpace'))) {
+    await app.tap(MORE, { exact: true });
+    await app.tap(t('meCreateSpace'));
+  } else {
+    await app.tap(t('meRunASpace'));
+  }
   await app.see(t('onboardingTitle'));
   await app.fill(t('workspaceNameLabel'), business);
 }
@@ -220,21 +228,22 @@ const IDENTITY = { vatId: 'FR44732829320', street: '12 rue des Ateliers', postal
 
 /**
  * Opens the page with the legal identity of the business and fills it in. That it charges VAT was said when it was created;
- * the answer is tapped all the same, so that this works for a business that said no.
+ * the answer is tapped all the same, so that this works for a business that said no. An identity without a VAT number names
+ * the answer to be given instead: {answer, street, postalCode, city}.
  */
-export async function typeIdentity(app, t) {
+export async function typeIdentity(app, t, identity = IDENTITY) {
   await open(app, [t('uxNavFinance'), t('navLevelSetup')], t('legalIdentityTitle'));
-  await app.tap(t('vatAnswerCharges'));
-  await fillIdentity(app, t);
+  await app.tap(t(identity.answer ?? 'vatAnswerCharges'));
+  await fillIdentity(app, t, identity);
 }
 
 /** Fills in the VAT number and the address, on the page or the sheet that asks; both ask for the number under the answer
  * that the business charges VAT. The sheet asks only for what is missing, so it does not show an answer already given. */
-async function fillIdentity(app, t) {
-  await app.fill(t('legalIdentityVatId'), IDENTITY.vatId);
-  await app.fill(t('siteStreet'), IDENTITY.street);
-  await app.fill(t('legalIdentityPostalCode'), IDENTITY.postalCode);
-  await app.fill(t('legalIdentityCity'), IDENTITY.city);
+async function fillIdentity(app, t, identity = IDENTITY) {
+  if (identity.vatId) await app.fill(t('legalIdentityVatId'), identity.vatId);
+  await app.fill(t('siteStreet'), identity.street);
+  await app.fill(t('legalIdentityPostalCode'), identity.postalCode);
+  await app.fill(t('legalIdentityCity'), identity.city);
 }
 
 /**
@@ -445,12 +454,12 @@ export function reference(number) {
 /** The number of the invoice at place [nth] among those a new business issued this year: "INV-2026-0001". */
 export const invoiceNumber = (nth) => 'INV-' + clock().year + '-' + String(nth).padStart(4, '0');
 
-/** Types the bank account of the business. */
-export async function typeBankAccount(app, t) {
+/** Types the bank account of the business, called [name]. */
+export async function typeBankAccount(app, t, name = 'Current account') {
   await open(app, [t('uxNavFinance')], t('bankStatementsTitle'));
   await app.tap(t('bankAccountsTitle'));
   await app.tap(t('bankAccountAdd'));
-  await app.fill(t('bankAccountName'), 'Current account');
+  await app.fill(t('bankAccountName'), name);
 }
 
 /** Adds the bank account of the business, which its statements are read into. */
@@ -464,11 +473,11 @@ export async function addBankAccount(person, t) {
 
 /**
  * Hands over a bank statement, which comes as a spreadsheet, and says what its columns are. A line of [lines] is
- * {amount, text} of today; money that left the account has a minus.
+ * {amount, text, date} of today, or of its date; money that left the account has a minus.
  */
 export async function nameColumns(app, t, lines) {
   await open(app, [t('uxNavFinance')], t('bankStatementsTitle'));
-  const rows = lines.map(({ amount, text }) => [clock().date, amount, text].join(','));
+  const rows = lines.map(({ amount, text, date = clock().date }) => [date, amount, text].join(','));
   await app.upload(t('bankImportAction'), 'statement.csv', ['Date,Amount,Text', ...rows, ''].join('\n'));
   await app.tap(t('bankFormatCsv'));
   await app.tap(t('bankFormatRead'));
