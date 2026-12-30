@@ -210,13 +210,14 @@ class _QuotesTable extends StatelessWidget {
           flex: 2,
           hideable: false,
           sortKey: (q) => q.reference ?? '',
+          sortsAsWritten: true,
           cell: (_, q) => Text(q.reference ?? ''),
         ),
         RecordColumn(
           id: 'customer',
           label: l10n.invoicingColCustomer,
           flex: 4,
-          sortKey: (q) => customer(q).toLowerCase(),
+          sortKey: customer,
           cell: (_, q) => Text(customer(q), overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(

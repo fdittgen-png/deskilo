@@ -7,6 +7,7 @@
   ],
   "capabilities": {
     "operation_header": "The server revalidates `x-deskilo-operation: <id>@<version>` before a participant mutation and refuses a version it does not support. An unlabelled request is a client from before negotiation and means the operation's `unlabelled` version.",
+    "folded_search": "A published card is searched in its words as written and in their fold: small letters without accents, ß as ss, æ as ae, œ as oe, þ as th. A client sends the folded query only to a source that advertises it; to any other it sends the words as typed, and the source answers as before.",
     "kind_filter": "#3553: directory.workspaces.search can be narrowed to one business kind (the card's `kinds`). A client asks only a source that advertises it; a source that does not is reported as not covered by that search, never as having no result.",
     "profile_facets": "Optional published amenities, affirmed accessibility facts and opening hours. Catalogue arrays support exact containment filtering; missing facts are unknown. Place-business hours follow configured booking rules and the workspace timezone."
   },
@@ -811,7 +812,7 @@
           "workspace_id.asc"
         ],
         "filters": {
-          "search_text": "ilike %query% with % and _ escaped; omitted for a blank query"
+          "search_text": "ilike %query% with \\, % and _ escaped, the query folded where the source advertises folded_search; omitted for a blank query"
         }
       },
       "pagination": {
@@ -915,7 +916,7 @@
           "workspace_id.asc"
         ],
         "filters": {
-          "search_text": "ilike %query% with % and _ escaped; omitted for a blank query"
+          "search_text": "ilike %query% with \\, % and _ escaped, the query folded where the source advertises folded_search; omitted for a blank query"
         }
       },
       "pagination": {

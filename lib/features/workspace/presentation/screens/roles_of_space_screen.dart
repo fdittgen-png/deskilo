@@ -150,7 +150,7 @@ class _RolesOfSpaceScreenState extends ConsumerState<RolesOfSpaceScreen> {
             label: l10n.workspaceConfigColRole,
             flex: 2,
             hideable: false,
-            sortKey: (r) => r.nameIn(locale).toLowerCase(),
+            sortKey: (r) => r.nameIn(locale),
             cell: (_, r) => Text(r.nameIn(locale), key: RolesOfSpaceScreen.rowKeyFor(r.key), overflow: TextOverflow.ellipsis),
           ),
           RecordColumn(id: 'may', label: l10n.rolesOfSpaceColumnMay, flex: 5, cell: (_, r) => Text(may(r))),

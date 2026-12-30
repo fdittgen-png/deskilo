@@ -172,16 +172,16 @@ select is((select string_agg((e->>'can_write') || '/' || (e->>'announce_only'), 
   'true/false,false/true', 'an announcement-only group I do not administer reads, not writes');
 
 -- ── refusals ──────────────────────────────────────────────────────────
-select throws_ok($$select pg_temp.dir('everyone')$$, '22023', null, 'an unknown section');
-select throws_ok($$select pg_temp.dir('people')$$, '22023', null, 'people without a workspace');
-select throws_ok($$select pg_temp.dir('groups', pg_temp.ref('a'))$$, '22023', null,
+select throws_ok($$select pg_temp.dir('everyone')$$, 'DKN02', null, 'an unknown section');
+select throws_ok($$select pg_temp.dir('people')$$, 'DKN02', null, 'people without a workspace');
+select throws_ok($$select pg_temp.dir('groups', pg_temp.ref('a'))$$, 'DKN02', null,
   'a workspace on another section');
-select throws_ok($$select pg_temp.dir('people', pg_temp.ref('a'), 'abc')$$, '22023', null,
+select throws_ok($$select pg_temp.dir('people', pg_temp.ref('a'), 'abc')$$, 'DKN02', null,
   'a cursor of another shape');
-select throws_ok($$select pg_temp.dir('people', pg_temp.ref('a'), p_q => repeat('a', 121))$$, '22023', null,
+select throws_ok($$select pg_temp.dir('people', pg_temp.ref('a'), p_q => repeat('a', 121))$$, 'DKN02', null,
   'a search longer than the setting');
 select throws_ok($$select pg_temp.dir('people', pg_temp.inst('c') || ':' || pg_temp.id('000002472f01'))$$,
-  '42501', null, 'a workspace I hold no relationship with is refused, not answered empty');
+  'DKN01', null, 'a workspace I hold no relationship with is refused, not answered empty');
 select throws_ok($$select pg_temp.dir('workspaces', p_extra => '{"client_id": "00000000-0000-4000-8000-000002472c99"}')$$,
   'P0001', 'connections are managed in the Deskilo app', 'a delegated assistant token reads no directory');
 select throws_ok($$select pg_temp.dir('workspaces', p_extra => '{"role": "deskilo_identity"}')$$,

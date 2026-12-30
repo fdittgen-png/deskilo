@@ -17,10 +17,10 @@ begin
   v_me := public.session_caller_member(p_workspace_id);
   -- who neither books for anyone nor sees the directory finds their own clients only
   v_all := public.session_books_for_anyone(p_workspace_id) or public.has_permission(p_workspace_id, 'viewDirectory');
-  v_query := replace(replace(replace(v_query, '\', '\\'), '%', '\%'), '_', '\_');
+  v_query := public.fold_for_search(v_query);
   return coalesce((
     select jsonb_agg(jsonb_build_object('member_id', c.id, 'name', c.name, 'last_with_me', c.last_with_me)
-                     order by lower(c.name), c.id)
+                     order by public.fold_for_search(c.name) collate "C", c.name collate "C", c.id)
       from (select m.id, n.name,
                    (select max(s.starts_at)
                       from public.session_bookings b
@@ -32,10 +32,10 @@ begin
               from public.members m
               cross join lateral (select public.session_person_name(m)
                                            as name) n
-             where m.workspace_id = p_workspace_id and public.session_bookable(p_workspace_id, m.id) and n.name ilike '%' || v_query || '%'
+             where m.workspace_id = p_workspace_id and public.session_bookable(p_workspace_id, m.id) and strpos(public.fold_for_search(n.name), v_query) > 0
                and ((v_all and (m.status <> 'customer' or public.session_books_for_anyone(p_workspace_id)))
                     or public.session_client_is_mine(p_workspace_id, m.id))
-             order by lower(n.name), m.id
+             order by public.fold_for_search(n.name) collate "C", n.name collate "C", m.id
              limit 20) c), '[]'::jsonb);
 end;
 $function$

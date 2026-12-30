@@ -324,6 +324,7 @@ class _PlacesSheetState extends ConsumerState<StockPlacesBody> {
           flex: 3,
           hideable: false,
           sortKey: (p) => p.addressPath,
+          sortsAsWritten: true,
           cell: (_, p) => Text(_placeAddress(p, separator), key: ValueKey('stock-place-${p.id}'), style: _placeStyle(p)),
         ),
         RecordColumn(

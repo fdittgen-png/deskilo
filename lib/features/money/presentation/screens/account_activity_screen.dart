@@ -160,7 +160,7 @@ class _ActivityState extends ConsumerState<AccountActivityScreen> {
                   label: l10n.applicationsColumnWorkspace,
                   flex: 3,
                   hideable: false,
-                  sortKey: (e) => e.workspaceName.toLowerCase(),
+                  sortKey: (e) => e.workspaceName,
                   cell: (_, e) => Text(e.workspaceName, overflow: TextOverflow.ellipsis),
                 ),
                 RecordColumn(
@@ -169,6 +169,7 @@ class _ActivityState extends ConsumerState<AccountActivityScreen> {
                   flex: 2,
                   shownFrom: WindowClass.medium,
                   sortKey: (e) => e.reference,
+                  sortsAsWritten: true,
                   cell: (_, e) => Text(e.reference),
                 ),
                 RecordColumn(

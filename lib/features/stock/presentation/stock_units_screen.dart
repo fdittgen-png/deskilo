@@ -175,9 +175,9 @@ class _Units extends ConsumerWidget {
         onOpen: onOpen,
         empty: const SizedBox.shrink(),
         columns: [
-          RecordColumn(id: 'code', label: l10n.accountingJournalCode, cell: (context, u) => Text(u.code, key: ValueKey('stock-unit-${u.code}')), sortKey: (u) => u.code),
+          RecordColumn(id: 'code', label: l10n.accountingJournalCode, cell: (context, u) => Text(u.code, key: ValueKey('stock-unit-${u.code}')), sortKey: (u) => u.code, sortsAsWritten: true),
           RecordColumn(id: 'kind', label: l10n.stockUnitKind, cell: (context, u) => Text(unitKindText(l10n, u.kind)), sortKey: (u) => unitKindText(l10n, u.kind)),
-          RecordColumn(id: 'place', label: l10n.stockUnitPlace, cell: (context, u) => Text(u.locationCode), sortKey: (u) => u.locationCode),
+          RecordColumn(id: 'place', label: l10n.stockUnitPlace, cell: (context, u) => Text(u.locationCode), sortKey: (u) => u.locationCode, sortsAsWritten: true),
           RecordColumn(id: 'label', label: l10n.stockColLabel, cell: (context, u) => Text(u.labelCode ?? '')),
         ],
         cardBuilder: (context, u) => ListTile(

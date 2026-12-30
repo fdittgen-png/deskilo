@@ -439,4 +439,4 @@ const Map<String, PublicOperationSpec> publicNetworkOperations = {
 const List<int> publicNetworkProtocolVersions = [1];
 
 /// #1847 B — the capabilities this client understands.
-const Set<String> publicNetworkCapabilities = {'kind_filter', 'operation_header', 'profile_facets'};
+const Set<String> publicNetworkCapabilities = {'folded_search', 'kind_filter', 'operation_header', 'profile_facets'};
