@@ -106,6 +106,8 @@ start() {
   docker network inspect "deskilo-town-$1" >/dev/null 2>&1 ||
     docker network create -o com.docker.network.bridge.host_binding_ipv4=127.0.0.1 "deskilo-town-$1" >/dev/null
   supabase start --network-id "deskilo-town-$1" --workdir "$dir" -x "$LEFT_OUT" >"$dir/start.log" 2>&1 || { tail -30 "$dir/start.log" >&2; exit 1; }
+  # data of an earlier version of this working copy gets the migrations that have come since, whatever their numbers
+  supabase migration up --include-all --local --workdir "$dir" >>"$dir/start.log" 2>&1 || { tail -30 "$dir/start.log" >&2; exit 1; }
   # a name for the data of this stack: the book of a run belongs to it (book.mjs)
   [ -f "$dir/born" ] || python3 -c 'import uuid; print(uuid.uuid4())' >"$dir/born"
   only_here "$1" || { supabase stop --workdir "$dir" >/dev/null 2>&1; exit 4; }
@@ -122,8 +124,10 @@ status() {
 }
 
 case "${1:-}" in
-  build) python3 "$TOOLS/ram.py" run town-web 4500 "${TOWN_WAIT_S:-1800}" -- \
-    flutter build web --profile --no-web-resources-cdn --pwa-strategy=none ;;
+  # One compiler, measured at 4.8 GB: without the last word a second one runs beside it, a trial for WebAssembly, and both
+  # together took 7.1 GB.
+  build) python3 "$TOOLS/ram.py" run town-web 4900 "${TOWN_WAIT_S:-1800}" -- \
+    flutter build web --profile --no-web-resources-cdn --pwa-strategy=none --no-wasm-dry-run ;;
   start) start "${2:-one}" ;;
   status) status "${2:-one}" ;;
   stop) supabase stop --workdir "$(configure "${2:-one}")" ;;
