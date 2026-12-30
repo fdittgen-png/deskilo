@@ -169,7 +169,7 @@ jobs:
             echo "::error::checked out $head, the candidate is $CANDIDATE"
             exit 1
           fi
-      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1
         with:
           sdk: "3.13.4" # the Dart of Flutter 3.47.5 (#3473; pinned by workflow_pins_test)
       - name: Read the installation the track ships to
