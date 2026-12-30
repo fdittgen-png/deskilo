@@ -5487,11 +5487,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get biAfterDepreciationDefinition =>
-      'Le facturé moins les charges d\'exploitation enregistrées, moins les amortissements comptables des mêmes mois. Affiché seulement quand ces amortissements sont connus.';
+      'Les ventes moins les charges d\'exploitation enregistrées, moins les amortissements comptables des mêmes mois. Affiché seulement quand ces amortissements sont connus.';
 
   @override
   String get biAfterDepreciationTitle =>
-      'Facturé moins charges d\'exploitation et amortissements';
+      'Ventes moins charges d\'exploitation et amortissements';
 
   @override
   String biAllocationBasis(String direct, String shared, String unallocated) {
@@ -5883,7 +5883,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get biContributionDefinition =>
-      'Les ventes facturées des mois, hors taxe (les avoirs se déduisent), moins les charges d\'exploitation enregistrées des mêmes mois.';
+      'Ce qui a été vendu pendant les mois, hors taxe (les avoirs et les corrections se déduisent), moins les charges d\'exploitation enregistrées des mêmes mois.';
 
   @override
   String get biContributionNotProfit =>
@@ -5891,7 +5891,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get biContributionTitle =>
-      'Facturé moins charges d\'exploitation enregistrées';
+      'Ventes moins charges d\'exploitation enregistrées';
 
   @override
   String get biCostsOperatingDefinition =>
@@ -6690,6 +6690,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get biEditorWidth => 'Largeur';
 
   @override
+  String biEstimateInvoicesOnly(String estimate) {
+    return '$estimate Calculé à partir des factures seulement.';
+  }
+
+  @override
+  String biEstimateWithTill(String estimate) {
+    return '$estimate Calculé à partir des factures et des ventes à la caisse.';
+  }
+
+  @override
   String get biEvolutionTitle => 'Évolution';
 
   @override
@@ -7066,6 +7076,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get biOpenSource => 'Ouvrir la source';
 
   @override
+  String biPaceInvoicesOnly(String change) {
+    return '$change (factures seulement)';
+  }
+
+  @override
   String biPaceVsPrevious(String change) {
     return 'À ce rythme $change vs période précédente';
   }
@@ -7073,6 +7088,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String biPaceVsYearAgo(String change) {
     return 'À ce rythme $change vs l\'an dernier';
+  }
+
+  @override
+  String biPaceWithTill(String change) {
+    return '$change (factures et caisse)';
   }
 
   @override
@@ -7506,6 +7526,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get biRunningLabel => 'en cours';
 
   @override
+  String get biSalesInvoicesOnly =>
+      'Les ventes comprises sont uniquement les factures.';
+
+  @override
   String get biSalesKindAccessories => 'Suppléments';
 
   @override
@@ -7611,6 +7635,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get biSalesServiceTitle => 'Ventes par service';
+
+  @override
+  String get biSalesTillCurrency =>
+      'Un ticket de la caisse est dans une autre devise ; des montants de devises différentes ne s’additionnent pas, aucun n’est donc affiché.';
+
+  @override
+  String get biSalesTillLines =>
+      'Les lignes d’un ticket de la caisse manquent ou ne donnent pas son total. Le montant vendu hors taxe ne peut pas y être lu, aucun montant n’est donc affiché.';
+
+  @override
+  String get biSalesWithTill =>
+      'Les ventes comprises sont les factures et les ventes à la caisse, moins les corrections. Une facture payée à la caisse compte une seule fois, comme facture.';
 
   @override
   String get biSeatCentre => 'du temps total des places';

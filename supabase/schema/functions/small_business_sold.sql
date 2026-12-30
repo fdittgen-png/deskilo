@@ -30,16 +30,8 @@ AS $function$
     -- the total of the invoice stands: where every line is goods, a cent of rounding does not become a service
     cross join lateral (select case when l.all_goods then n.net else l.goods end as goods) g
   union all
-  select r.finalized_at, (r.finalized_at at time zone ws.tz)::date, case r.kind when 'sale' then 'receipt' else 'correction' end, r.number,
-         upper(r.currency), upper(r.currency) = ws.currency, s.sign * l.goods, s.sign * l.services, 0::bigint, s.sign * l.unread, s.sign * r.total_minor
+  select t.sold_at, (t.sold_at at time zone ws.tz)::date, t.kind, t.number, t.currency, t.currency = ws.currency,
+         t.goods, t.services, 0::bigint, t.unsaid, t.total_minor
     from ws
-    join public.counter_receipts r on r.workspace_id = ws.id and r.state = 'finalized' and r.kind in ('sale', 'correction')
-     and r.finalized_at >= ws.since and r.finalized_at < ws.until
-    cross join lateral (select case r.kind when 'sale' then 1 else -1 end as sign) s
-    -- at the till every catalogue item is goods or not, so a line that is not goods is a service there
-    cross join lateral (
-      select coalesce(sum(x.net) filter (where x.sold = 'goods'), 0)::bigint as goods, coalesce(sum(x.net) filter (where x.sold <> 'goods'), 0)::bigint as services,
-             coalesce(sum(x.net) filter (where x.sold is null), 0)::bigint as unread
-        from (select public.sold_line_kind(k.frozen) as sold, k.net_minor as net from public.counter_receipt_lines k
-               where k.workspace_id = ws.id and k.receipt_id = r.id) x) l;
+    cross join lateral public.till_sold(ws.id, ws.since, ws.until) t;
 $function$

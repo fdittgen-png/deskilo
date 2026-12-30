@@ -2344,8 +2344,8 @@
   "@baseRoleUser": {
     "description": "the mandatory base role"
   },
-  "biAfterDepreciationDefinition": "Fakturiert abzüglich erfasster Betriebskosten, abzüglich der bilanziellen Abschreibungen derselben Monate. Nur angezeigt, wenn diese Abschreibungen bekannt sind.",
-  "biAfterDepreciationTitle": "Fakturiert abzüglich Betriebskosten und Abschreibungen",
+  "biAfterDepreciationDefinition": "Verkäufe abzüglich erfasster Betriebskosten, abzüglich der bilanziellen Abschreibungen derselben Monate. Nur angezeigt, wenn diese Abschreibungen bekannt sind.",
+  "biAfterDepreciationTitle": "Verkäufe abzüglich Betriebskosten und Abschreibungen",
   "biAllocationBasis": "{direct} direkt, {shared} geteilt, {unallocated} nicht verteilt",
   "biAllocationConflicts": "{count, plural, one{1 Zeile beanspruchen zwei Regeln oder eine Regel und der Ort, den sie nennt; sie bleibt nicht verteilt, bis eines davon endet.} other{{count} Zeilen beanspruchen zwei Regeln oder eine Regel und der Ort, den sie nennen; sie bleiben nicht verteilt, bis eines davon endet.}}",
   "biAllocationDefinition": "Die Betriebskosten der Monate, jede Kostenzeile einmal auf Ebenen, Büros, Schreibtische und Plätze verteilt nach der Regel, die am Datum ihres Belegs galt, nach größtem Rest auf den Cent genau, sodass ein Quartal die Summe seiner Monate ist. Eine Zeile, die ihre Ressource nennt, zählt dort; eine, die nur ihren Standort nennt und die keine Regel verteilt, zählt beim Standort. Direkt, geteilt und nicht verteilt ergeben immer die Betriebskosten.",
@@ -2654,7 +2654,7 @@
       }
     }
   },
-  "biContributionDefinition": "Die fakturierten Verkäufe der Monate, netto (Gutschriften werden abgezogen), abzüglich des erfassten Betriebsaufwands derselben Monate.",
+  "biContributionDefinition": "Was in den Monaten verkauft wurde, netto (Gutschriften und Korrekturen werden abgezogen), abzüglich des erfassten Betriebsaufwands derselben Monate.",
   "@biContributionDefinition": {
     "description": "#2582 cost figures"
   },
@@ -2662,7 +2662,7 @@
   "@biContributionNotProfit": {
     "description": "#2582 cost figures"
   },
-  "biContributionTitle": "Fakturiert abzüglich erfasstem Betriebsaufwand",
+  "biContributionTitle": "Verkäufe abzüglich erfasstem Betriebsaufwand",
   "@biContributionTitle": {
     "description": "#2582 cost figures"
   },
@@ -3430,6 +3430,8 @@
   "@biEditorWidth": {
     "description": "#2580 BI report editor"
   },
+  "biEstimateInvoicesOnly": "{estimate} Nur aus Rechnungen hochgerechnet.",
+  "biEstimateWithTill": "{estimate} Aus den Rechnungen und den Verkäufen an der Kasse hochgerechnet.",
   "biEvolutionTitle": "Entwicklung",
   "@biEvolutionTitle": {
     "description": "Business analytics dashboard: biEvolutionTitle"
@@ -3650,8 +3652,10 @@
     "description": "Business analytics dashboard: biOnPace"
   },
   "biOpenSource": "Quelle öffnen",
+  "biPaceInvoicesOnly": "{change} (nur Rechnungen)",
   "biPaceVsPrevious": "Bei diesem Tempo {change} gg. Vorperiode",
   "biPaceVsYearAgo": "Bei diesem Tempo {change} gg. Vorjahr",
+  "biPaceWithTill": "{change} (Rechnungen und Kasse)",
   "biPastBasis": "Aus den heute verfügbaren Daten neu berechnet, kein damaliger Wissensstand.",
   "biPdfEstimateNote": "Gestrichelte Linien und schattierte Bereiche sind Schätzungen aus vergangenen Perioden, keine Messungen.",
   "@biPdfEstimateNote": {
@@ -4051,6 +4055,7 @@
   "@biRunningLabel": {
     "description": "Business analytics dashboard: biRunningLabel"
   },
+  "biSalesInvoicesOnly": "Die Verkäufe darin sind nur die Rechnungen.",
   "biSalesKindAccessories": "Zuschläge",
   "biSalesKindAdjustment": "Korrekturen",
   "biSalesKindBasis": "{gross} inkl. MwSt., {lines} Positionen auf {invoices} Rechnungen",
@@ -4074,6 +4079,9 @@
   "biSalesServiceBasis": "{count, plural, one{1 Leistung und Paket} other{{count} Leistungen und Pakete}}",
   "biSalesServiceDefinition": "Die Leistungs- und Paketpositionen der Rechnungen des Zeitraums, netto, nach der Bezeichnung, unter der sie verkauft wurden.",
   "biSalesServiceTitle": "Umsatz nach Leistung",
+  "biSalesTillCurrency": "Ein Beleg der Kasse lautet auf eine andere Währung; Beträge in verschiedenen Währungen werden nicht addiert, daher wird keiner angezeigt.",
+  "biSalesTillLines": "Die Positionen eines Belegs der Kasse fehlen oder ergeben nicht seine Summe. Was ohne Steuer verkauft wurde, lässt sich daraus nicht lesen, daher wird kein Betrag angezeigt.",
+  "biSalesWithTill": "Die Verkäufe darin sind die Rechnungen und die Verkäufe an der Kasse, abzüglich Korrekturen. Eine an der Kasse bezahlte Rechnung zählt einmal, als Rechnung.",
   "biSeatCentre": "der gesamten Platzzeit",
   "@biSeatCentre": {
     "description": "Business analytics dashboard: biSeatCentre"

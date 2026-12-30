@@ -124,6 +124,17 @@ class DemoTillFigures {
     );
   }
 
+  /// What the till sold in the months [from] to [to] (`YYYY-MM`), net and less its corrections; null where the business
+  /// never sold at one. The receipts are those of [soldNet], so the costs and the limit cannot say different sums.
+  int? netOf(String from, String to) {
+    final all = soldNet;
+    if (!all.any((r) => r.sale)) return null;
+    bool asked(String month) => month.compareTo(from) >= 0 && month.compareTo(to) <= 0;
+    return all
+        .where((r) => asked(yearMonth(r.day.year, r.day.month)))
+        .fold<int>(0, (a, r) => a + r.goods + r.services);
+  }
+
   /// Whether the books hold [receipt]: its day is closed.
   bool inBooks(CounterBookReceipt receipt) =>
       _closed(receipt.number, demoDayOf(receipt.finalizedAt!), sale: receipt.isSale);

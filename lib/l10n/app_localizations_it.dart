@@ -5475,11 +5475,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biAfterDepreciationDefinition =>
-      'Il fatturato meno i costi operativi registrati, meno gli ammortamenti contabili degli stessi mesi. Mostrato solo quando quegli ammortamenti sono noti.';
+      'Le vendite meno i costi operativi registrati, meno gli ammortamenti contabili degli stessi mesi. Mostrato solo quando quegli ammortamenti sono noti.';
 
   @override
   String get biAfterDepreciationTitle =>
-      'Fatturato meno costi operativi e ammortamenti';
+      'Vendite meno costi operativi e ammortamenti';
 
   @override
   String biAllocationBasis(String direct, String shared, String unallocated) {
@@ -5874,14 +5874,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biContributionDefinition =>
-      'Le vendite fatturate dei mesi, al netto delle imposte (le note di credito si sottraggono), meno i costi operativi registrati degli stessi mesi.';
+      'Quanto è stato venduto nei mesi, al netto delle imposte (le note di credito e le correzioni si sottraggono), meno i costi operativi registrati degli stessi mesi.';
 
   @override
   String get biContributionNotProfit =>
       'Non è un utile: non comprende ammortamenti né stipendi, e solo le spese bancarie che ha registrato.';
 
   @override
-  String get biContributionTitle => 'Fatturato meno costi operativi registrati';
+  String get biContributionTitle => 'Vendite meno costi operativi registrati';
 
   @override
   String get biCostsOperatingDefinition =>
@@ -6679,6 +6679,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biEditorWidth => 'Larghezza';
 
   @override
+  String biEstimateInvoicesOnly(String estimate) {
+    return '$estimate Calcolato solo dalle fatture.';
+  }
+
+  @override
+  String biEstimateWithTill(String estimate) {
+    return '$estimate Calcolato dalle fatture e dalle vendite alla cassa.';
+  }
+
+  @override
   String get biEvolutionTitle => 'Evoluzione';
 
   @override
@@ -7051,6 +7061,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biOpenSource => 'Apri la fonte';
 
   @override
+  String biPaceInvoicesOnly(String change) {
+    return '$change (solo fatture)';
+  }
+
+  @override
   String biPaceVsPrevious(String change) {
     return 'A questo ritmo $change vs periodo precedente';
   }
@@ -7058,6 +7073,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String biPaceVsYearAgo(String change) {
     return 'A questo ritmo $change vs anno scorso';
+  }
+
+  @override
+  String biPaceWithTill(String change) {
+    return '$change (fatture e cassa)';
   }
 
   @override
@@ -7488,6 +7508,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biRunningLabel => 'in corso';
 
   @override
+  String get biSalesInvoicesOnly => 'Le vendite comprese sono solo le fatture.';
+
+  @override
   String get biSalesKindAccessories => 'Supplementi';
 
   @override
@@ -7592,6 +7615,18 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biSalesServiceTitle => 'Vendite per servizio';
+
+  @override
+  String get biSalesTillCurrency =>
+      'Uno scontrino della cassa è in un\'altra valuta; importi in valute diverse non si sommano, quindi non ne viene mostrato nessuno.';
+
+  @override
+  String get biSalesTillLines =>
+      'Le righe di uno scontrino della cassa mancano o non danno il suo totale. Non si può leggere quanto è stato venduto al netto delle imposte, quindi non viene mostrato alcun importe.';
+
+  @override
+  String get biSalesWithTill =>
+      'Le vendite comprese sono le fatture e le vendite alla cassa, meno le correzioni. Una fattura pagata alla cassa conta una volta sola, come fattura.';
 
   @override
   String get biSeatCentre => 'del tempo totale dei posti';
