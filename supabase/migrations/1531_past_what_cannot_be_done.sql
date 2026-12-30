@@ -146,14 +146,17 @@ begin
   if not public.business_at_rest(p_workspace_id) then
     -- A second sweep at the same moment does not wait: it takes those behind the ones this one holds.
     with listed as (
-      select x.id, coalesce(x.close_tried_at, x.created_datetime) as turn from public.counter_tse_transactions x
+      select x.id, coalesce(x.close_tried_at, x.created_datetime) as turn -- real time: who waits longest
+        from public.counter_tse_transactions x
        where x.workspace_id = p_workspace_id and x.state in ('requested', 'unknown') and x.close_reason is not null
-       order by coalesce(x.close_tried_at, x.created_datetime), x.created_datetime limit v_limit for update skip locked
+       order by coalesce(x.close_tried_at, x.created_datetime), x.created_datetime -- real time: who waits longest
+       limit v_limit for update skip locked
     ), tried as (
       update public.counter_tse_transactions t set close_tried_at = now() -- real time: when a sweep tried
-        from listed l where t.id = l.id returning t as tx, l.turn, t.created_datetime
+        from listed l where t.id = l.id returning t as tx, l.turn, t.created_datetime -- real time: who waits longest
     )
-    select coalesce(jsonb_agg(public.counter_tse_tx_brief(r.tx) order by r.turn, r.created_datetime), '[]'::jsonb) into v_pending from tried r;
+    select coalesce(jsonb_agg(public.counter_tse_tx_brief(r.tx) order by r.turn, r.created_datetime), '[]'::jsonb) -- real time: who waits longest
+      into v_pending from tried r;
   end if;
   select count(*) into v_waiting from public.counter_tse_transactions x
    where x.workspace_id = p_workspace_id and x.state in ('requested', 'unknown') and x.close_reason is not null;
@@ -204,7 +207,7 @@ begin
       insert into public.session_notices (workspace_id, kind, booking_id, session_id, entitlement_id, member_id, occasion,
                                           revision, due_at, facts)
       values (v_e.workspace_id, 'session_pass_ending', null, null, v_e.id, v_e.member_id, 'u' || v_e.valid_until, v_e.revision,
-              now(), -- real time: the notice is due at once
+              now(),
               jsonb_build_object('pass', v_e.pass, 'valid_until', v_e.valid_until))
       on conflict do nothing;
       if found then v_queued := v_queued + 1; end if;

@@ -36,7 +36,7 @@ begin
       insert into public.session_notices (workspace_id, kind, booking_id, session_id, entitlement_id, member_id, occasion,
                                           revision, due_at, facts)
       values (v_e.workspace_id, 'session_pass_ending', null, null, v_e.id, v_e.member_id, 'u' || v_e.valid_until, v_e.revision,
-              now(), -- real time: the notice is due at once
+              now(),
               jsonb_build_object('pass', v_e.pass, 'valid_until', v_e.valid_until))
       on conflict do nothing;
       if found then v_queued := v_queued + 1; end if;
