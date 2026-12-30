@@ -17,6 +17,7 @@
 // "leaveOut" are names that stand for no customer or supplier, "items" the price of each item with VAT in it. What the
 // app can read from a file is handed over as one; a person with sixty customers would do the same.
 import { open, pickTime, SAVE, readStatement, typeBankAccount, typeIdentity } from '../walk/ways.mjs';
+import { personIn } from './people.mjs';
 import { table } from './reader.mjs';
 
 /** What the business [plan] is fitted out with: its outfit in the plan with the names that [scenario] has for it. */
@@ -29,7 +30,10 @@ export function outfitOf(scenario, { id, outfit }) {
   return {
     ...outfit,
     opening: Number(businesses.get(id)['Opening EUR']),
-    customers: names('Seller', 'Buyer').map((name) => ({ name })),
+    customers: names('Seller', 'Buyer').map((name) => {
+      const person = personIn(scenario, id, name);
+      return person ? { name, person } : { name };
+    }),
     suppliers: names('Buyer', 'Seller').map((name) => ({ name })),
     items: Object.entries(outfit.items ?? {}).map(([name, price]) => ({ name, price })),
   };
@@ -42,7 +46,12 @@ export function outfitOf(scenario, { id, outfit }) {
 const FILES = {
   customers: {
     menu: ['uxNavSales', 'billingCustomersTitle'], card: 'fecAccountCustomers',
-    columns: { exportColumnNameCompany: (r) => r.name },
+    // a person is written down as one: the app joins the record of a person only with that of a person
+    columns: {
+      exportColumnNameCompany: (r) => (r.person ? '' : r.name),
+      exportColumnNameFirstName: (r) => r.person?.name.split(' ')[0] ?? '',
+      exportColumnNameLastName: (r) => r.person?.name.split(' ').slice(1).join(' ') ?? '',
+    },
   },
   suppliers: {
     menu: ['navPurchasesGroup', 'bookRoleSuppliers'], card: 'bookRoleSuppliers',
@@ -54,9 +63,10 @@ const FILES = {
   },
 };
 
-/** The file of [records] of one [kind] of FILES, as a spreadsheet writes it; each has a number, which it is found by again. */
+/** The file of [records] of one [kind] of FILES, with the columns that they need, as a spreadsheet writes it; each has a number, which it is found by again. */
 export function fileOf(kind, records, t) {
-  const { columns } = FILES[kind];
+  // a column in which no record has anything is left out
+  const columns = Object.fromEntries(Object.entries(FILES[kind].columns).filter(([, of]) => records.some((r) => of(r, t))));
   const cell = (words) => (/[",\n]/.test(words) ? '"' + words.replaceAll('"', '""') + '"' : words);
   const rows = records.map((r, i) => [kind[0].toUpperCase() + String(i + 1).padStart(3, '0'), ...Object.values(columns).map((of) => of(r, t))]);
   return [['takeOnColumnKey', ...Object.keys(columns)].map((key) => t(key)), ...rows].map((row) => row.map(cell).join(',') + '\n').join('');

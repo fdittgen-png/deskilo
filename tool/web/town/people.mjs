@@ -2,7 +2,7 @@
 //
 // Brings people into a business of the town: they join with its code, as anybody who was given it, and the owner lets
 // them in. "members" of a business in the plan names those who are there before its first day, by their IDs.
-import { openSetting } from '../walk/ways.mjs';
+import { open, openSetting } from '../walk/ways.mjs';
 import { table } from './reader.mjs';
 import { enter, openAccount, says } from './setup.mjs';
 
@@ -25,6 +25,12 @@ export function personCalled(scenario, id, words) {
   const first = people.filter((p) => here.has(p.name) && p.name.split(' ')[0] === words.split(' • ')[0]);
   if (first.length !== 1) throw new Error((first.length ? 'more than one person' : 'nobody') + ' is called "' + words + '" in ' + id);
   return first[0];
+}
+
+/** Like personCalled, but null for words that call no one person of the business: a company, or two people of one name. */
+export function personIn(scenario, id, words) {
+  if (!scenario.People || !scenario.Roles) return null; // a scenario without people has customers all the same
+  try { return personCalled(scenario, id, words); } catch { return null; }
 }
 
 /** The code with which members join the business of [plan], as [owner] reads it on its page. */
@@ -102,4 +108,43 @@ export async function gather(context, owner, plan) {
   for (const who of plan.members) await join(context, who, plan.name, code, id + '/join/' + who.id);
   const again = await context.windows.of(plan.owner.id, plan.owner.email); // the guests may have taken the place of this window
   await letIn(context, again, plan, plan.members.length, id + '/let-in');
+}
+
+/**
+ * Has [owner] make one record of the two that the business of [plan] has of [who]: the customer from the file, whom it
+ * calls [called], and the member who joined with the code. The member stays, because the sign-in belongs to that record;
+ * the app joins a person with a person only, so the customer gets the name of one first.
+ */
+export async function joinRecords({ book, t }, owner, plan, who, { called = who.name, id = 'setup/' + plan.id + '/one/' + who.id } = {}) {
+  await book.once(id, {
+    look: async () => null, // a customer who was joined already is no longer in the list, and the step says so
+    act: async () => {
+      await owner.step('writes "' + called + '" down as a person', async (app) => {
+        await open(app, [t('uxNavSales')], t('billingCustomersTitle'));
+        await app.tap(called, { exact: true });
+        await app.tap(t('taskWizardEdit'));
+        const [first, ...last] = who.name.split(' ');
+        await app.fill(t('billingCustomerCompany'), '');
+        await app.fill(t('personalInfoFirstName'), first);
+        await app.fill(t('billingCustomerLastName'), last.join(' '));
+        await app.tap(t('commonSave'));
+        await app.see(t('recordJoinOpen'));
+      });
+      return owner.step('joins the two records of "' + who.name + '"', async (app) => {
+        await app.tap(t('recordJoinOpen'));
+        await app.see(t('recordJoinSearch'));
+        await app.idle();
+        // the list says each member with their number, and the customer who is open is not in it
+        const row = (await app.words()).find((line) => line.startsWith('button: ' + who.name + ' ') && / · /.test(line));
+        const number = /M-\d+/.exec(row ?? '')?.[0];
+        if (!number) throw new Error('no member is called "' + who.name + '"');
+        await app.tap(number);
+        await app.see(t('recordJoinWhoStays'));
+        await app.tap(who.name + ', No. ' + number);
+        await app.tap(t('recordJoinDo'), { exact: true });
+        await app.idle();
+        return { number };
+      });
+    },
+  });
 }

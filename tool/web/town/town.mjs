@@ -4,6 +4,7 @@
 //
 //   node tool/web/town/town.mjs count SCENARIO
 //   node tool/web/town/town.mjs setup SCENARIO PLAN [--only BA,MI] [--stack one] [--web build/web]
+//   node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05 [--only BA,MI]
 //
 // SCENARIO and PLAN are private files; what the run keeps and what a failure leaves lies in build/town/<stack>.
 import { execFileSync } from 'node:child_process';
@@ -13,6 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertLocal, failureReport, stackOf, wordsFrom } from '../walk/guard.mjs';
 import { Book } from './book.mjs';
+import { daysOf, live } from './days.mjs';
 import { whoWaits } from './others.mjs';
 import { countTable, readFile, readScenario } from './reader.mjs';
 import { plannedBusinesses, setUp } from './setup.mjs';
@@ -79,6 +81,14 @@ const COMMANDS = {
     if (!scenario || !plan) throw new Error('setup needs the file of the scenario and the file of the plan');
     const planned = plannedBusinesses(readFile(scenario), readFile(plan), opt('only')?.split(','));
     await withTown((context) => setUp(context, planned));
+  },
+  /** Lives the days from --from to --to in the businesses of the plan, or in those of --only, and says what is still open. */
+  live: async ([scenario, plan]) => {
+    const [from, to, only] = [opt('from'), opt('to'), opt('only')?.split(',')];
+    if (!scenario || !plan || !from || !to) throw new Error('live needs the scenario, the plan, --from and --to');
+    const file = readFile(scenario);
+    const planned = plannedBusinesses(file, readFile(plan), only);
+    await withTown(async (context) => console.log(String(await live({ ...context, file }, planned, daysOf(readScenario(file), { from, to, only })))));
   },
 };
 

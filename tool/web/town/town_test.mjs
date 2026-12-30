@@ -7,10 +7,11 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { Book } from './book.mjs';
+import { daysOf, live, minuteOf, Tally } from './days.mjs';
 import { overdue } from './others.mjs';
 import { fileOf, outfitOf } from './outfit.mjs';
 import { assertTestBusiness, assertTestName } from './guard.mjs';
-import { personCalled } from './people.mjs';
+import { personCalled, personIn } from './people.mjs';
 import { count, countTable, readScenario } from './reader.mjs';
 import { plannedBusinesses } from './setup.mjs';
 
@@ -183,4 +184,31 @@ test('the plan names the members of a business by people whom the scenario knows
   assert.deepEqual(baker.members, [{ id: 'P3', name: 'Bo Reed', email: 'bo@town.invalid' }]);
   assert.deepEqual(plannedBusinesses(PEOPLED, plan(undefined))[0].members, []);
   assert.throws(() => plannedBusinesses(PEOPLED, plan(['P9'])), /knows no person P9/);
+});
+
+test('the days are lived one after the other, in each the businesses in the order of their first line', () => {
+  const lines = readScenario(town([
+    ['E1', '2031-01-02', '09:00', 'BA', 'PO'], ['E2', '2031-01-02', '08:00', 'MI', 'Quote'], ['E3', '2031-01-03', '07:00', 'BA', 'PO'],
+    ['E4', '2031-01-02', '10:00', 'BA', 'Lease review'], ['E5', '2031-01-04', '07:00', 'BA', 'PO'],
+  ]));
+  const days = daysOf(lines, { from: '2031-01-02', to: '2031-01-03' });
+  assert.deepEqual(days.map((d) => [d.date, d.id, d.lines.map((l) => l.id)]), [['2031-01-02', 'MI', ['E2']], ['2031-01-02', 'BA', ['E1']], ['2031-01-03', 'BA', ['E3']]]);
+  assert.deepEqual(daysOf(lines, { from: '2031-01-01', to: '2031-01-31', only: ['MI'] }).map((d) => d.id), ['MI']);
+  assert.equal(minuteOf('07:15'), 435);
+});
+
+test('a kind without a way is counted and named, and no business is opened for it', async () => {
+  const days = daysOf(readScenario(town([['E1', '2031-01-02', '08:00', 'BA', 'PO'], ['E2', '2031-01-02', '09:00', 'BA', 'Quote']])), { from: '2031-01-01', to: '2031-01-31' });
+  const book = { of: (id) => (id === 'E2' ? { state: 'done' } : undefined) }; // what is done already is not done again
+  const tally = await live({ book, log: assert.fail }, [{ id: 'BA' }], days, { Quote: assert.fail });
+  assert.match(String(tally), /^PO +done 0, no way yet 1\nQuote +done 1, no way yet 0$/);
+  assert.equal(String(new Tally()), '');
+});
+
+test('a customer who is a person of the business is written down as one, any other as a company', () => {
+  const file = { People: [['ID', 'Name', 'Test email'], [['P1', 'Ada Moss', 'a@x.invalid']]], Roles: [['Space', 'Person'], [['BA', 'Ada Moss']]] };
+  const [ada, shop] = ['Ada', 'Paper shop'].map((name) => ({ name, person: personIn(file, 'BA', name) }));
+  assert.equal(fileOf('customers', [ada, shop], (key) => key),
+    'takeOnColumnKey,exportColumnNameCompany,exportColumnNameFirstName,exportColumnNameLastName\nC001,,Ada,Moss\nC002,Paper shop,,\n');
+  assert.equal(personIn({}, 'BA', 'Ada'), null);
 });
