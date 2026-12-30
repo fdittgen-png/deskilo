@@ -5,20 +5,10 @@
 import { codeOf, join, joinRecords, letIn, personCalled } from './people.mjs';
 import { ownerOf } from './standing.mjs';
 import { recordHours, recordsHours } from './hours.mjs';
+import { billPass, billsPass, sellPass } from './passes.mjs';
+import { checkStock, takenBySales } from './stock.mjs';
 import { closeDay, closesTill, sell, sellsAtTill } from './till.mjs';
 import { bill, documentOf, goodsOf, invoice, match, order, pays, receive, settle } from './trade.mjs';
-
-/** Opens what the owner may do for the member called [name]: their page, from the list of the members. */
-async function manageMember(app, t, name) {
-  await app.press('Escape'); // a sheet of the line before may still be open
-  await app.idle();
-  await app.tap('Members', { exact: true }); // the menu names the list and its page with this word alone
-  await app.idle();
-  await app.tap(name);
-  await app.see(t('memberPageManageHeading'));
-  await app.tap(t('memberPageManageHeading'), { nth: -1 }); // the menu has a heading of the same word
-  await app.idle();
-}
 
 /** Whether [line] is the bill of a supplier, of the business of [plan] or of one that is not in the town. */
 const buys = ({ file }, { line, plan }) => documentOf(file, line)?.Buyer === plan.id;
@@ -39,9 +29,8 @@ export function wayOf(context, the, acts = ACTS) {
 /** Each kind that has a way, with what is done for one of its lines: one act, or the first of several that can do it. */
 export const ACTS = {
   PO: [{ can: ({ file }, { line }) => !!goodsOf(file, line), act: order }],
-  // what a sale takes from the stock is no step of its own yet
-  Stock: [{ can: ({ file }, { line }) => line.detail === 'Receipt' && !!goodsOf(file, line), act: receive }],
-  Document: [{ can: buys, act: bill }, { can: invoices, act: invoice }, { can: closesTill, act: closeDay }],
+  Stock: [{ can: ({ file }, { line }) => line.detail === 'Receipt' && !!goodsOf(file, line), act: receive }, { can: takenBySales, act: checkStock }],
+  Document: [{ can: buys, act: bill }, { can: invoices, act: invoice }, { can: billsPass, act: billPass }, { can: closesTill, act: closeDay }],
   'Time entry': [{ can: recordsHours, act: recordHours }],
   Receipt: [{ can: sellsAtTill, act: sell }],
   'Supplier bill': [{ can: buys, act: bill }],
@@ -68,28 +57,6 @@ export const ACTS = {
     }
   },
 
-  /** The owner sells the member the pass with as many half-days as the line says. */
-  Pass: async (context, { line, plan }) => {
-    const { book, t } = context;
-    const pass = plan.outfit.rules.passes.find((p) => Number(p.halfDays) === Number(line.qty));
-    if (!pass) throw new Error(line.id + ': no pass has ' + line.qty + ' half-days');
-    const who = personCalled(context.file, plan.id, line.party);
-    const owner = await ownerOf(context, plan);
-    const left = t('carnetBalance', { count: Number(line.qty) });
-    await book.once(line.id, {
-      look: () => owner.step('looks whether "' + who.name + '" has a pass', async (app) => {
-        await manageMember(app, t, who.name);
-        return await app.has(left) ? { pass: pass.name } : null;
-      }),
-      act: () => owner.step('sells "' + pass.name + '" to "' + who.name + '"', async (app) => {
-        await manageMember(app, t, who.name);
-        await app.tap(t('carnetsTitle'));
-        await app.see(t('carnetSell'));
-        await app.tap(pass.name);
-        await app.tap(t('carnetSellFor', { price: '' }).trim());
-        await app.see(t('carnetSold'));
-        return { pass: pass.name };
-      }),
-    });
-  },
+  /** The owner sells the member the pass with as many half-days as the line says; its bill may have sold it already. */
+  Pass: sellPass,
 };

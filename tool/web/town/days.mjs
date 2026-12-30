@@ -72,7 +72,9 @@ export async function live(context, plans, days, acts = ACTS) {
       const before = [...book.entries.keys()].filter((key) => key.startsWith('day/' + id + '/' + date)).length;
       await chooseDate(context, owner, plan, { date, minute: minuteOf(todo[0].start), id: 'day/' + id + '/' + date + (before ? '/' + before : '') });
     }
-    for (const line of todo) {
+    // what compares the whole day comes after its other lines, whatever its time in the scenario
+    const atEnd = (line) => Number(!!wayOf(context, { line, plan, all: lines }, acts)?.last);
+    for (const line of todo.toSorted((a, b) => atEnd(a) - atEnd(b))) {
       const act = wayOf(context, { line, plan, all: lines }, acts);
       if (!act) { tally.add(line.kind, 'open'); continue; }
       await context.giveWay(); // an act asks for its windows itself, so none is missed after a break

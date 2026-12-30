@@ -99,12 +99,17 @@ only_here() {
   [ -z "$open" ] || { echo "open to other machines: $open" >&2; return 4; }
 }
 
+# Starts the virtual machine when it is off, with its memory booked first.
+machine_on() {
+  hold 4500
+  machine_runs || "$COLIMA" start || { release; exit 75; }
+}
+
 start() {
   local dir from=$SECONDS
   dir=$(configure "$1")
   [ "$(df -g / | tail -1 | awk '{print $4}')" -ge 14 ] || { echo "less than 14 GB free: tidy up first" >&2; exit 75; }
-  hold 4500
-  machine_runs || "$COLIMA" start || { release; exit 75; }
+  machine_on
   all_images
   # A network of its own, whose ports are opened on 127.0.0.1 only: by default Docker opens them to the whole network.
   docker network inspect "deskilo-town-$1" >/dev/null 2>&1 ||
@@ -144,6 +149,7 @@ case "${1:-}" in
     "$COLIMA" stop || true
     release || true ;;
   wipe) [ -n "${2:-}" ] || { echo "which stack: one or two" >&2; exit 2; }
+    machine_on # the data lies in it
     supabase stop --no-backup --workdir "$(configure "$2")"
     rm -rf "$HOME_OF_TOWN/$2/born" "$HOME_OF_TOWN/$2/book.jsonl" "$HOME_OF_TOWN/$2/people" ;;
   _hold) while sleep 60; do :; done ;;

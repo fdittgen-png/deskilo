@@ -178,7 +178,7 @@ export async function bill(context, { line, plan, all }) {
 }
 
 /** The number of the invoice whose page is open, once it is there. */
-async function numberShown(app, t) {
+export async function numberShown(app, t) {
   const words = new RegExp(t('billInvoiceCard', { number: '' }).trim() + ' (' + NUMBER.source.replaceAll('\\b', '') + ')');
   for (let i = 0; i < 40; i++) {
     const number = words.exec((await app.words()).join('\n'))?.[1];
@@ -237,7 +237,7 @@ export async function invoice(context, { line, plan }) {
 }
 
 /** [cents] as the app writes them. */
-const euros = (cents) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(cents / 100);
+export const euros = (cents) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(cents / 100);
 
 /** The line that made the invoice which [line] pays. */
 const invoicedBy = (file, plan, line) => table(file, 'Calendar')

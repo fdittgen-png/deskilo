@@ -11,6 +11,7 @@
 import { open } from '../walk/ways.mjs';
 import { ownerOf } from './standing.mjs';
 import { table } from './reader.mjs';
+import { euros } from './trade.mjs';
 
 /** The ticket of the scenario that [line], a receipt, names: {number, covers, cents}, or undefined. */
 export function ticketOf(file, line) {
@@ -141,6 +142,3 @@ export async function closeDay(context, { line, plan }) {
     }),
   });
 }
-
-/** [cents] as the app writes them. */
-const euros = (cents) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(cents / 100);

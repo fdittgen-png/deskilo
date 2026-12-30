@@ -16,8 +16,10 @@ import { assertTestBusiness, assertTestName } from './guard.mjs';
 import { hoursOf, projectOf, typedLength } from './hours.mjs';
 import { personCalled, personIn } from './people.mjs';
 import { count, countTable, readScenario } from './reader.mjs';
-import { plannedBusinesses } from './setup.mjs';
+import { plannedBusinesses, setUp } from './setup.mjs';
 import { receiptIn } from './till.mjs';
+import { billsPass } from './passes.mjs';
+import { heldAfter, takenBySales } from './stock.mjs';
 import { goodsOf, invoice, priceOf } from './trade.mjs';
 
 const CALENDAR = ['ID', 'Date', 'Start', 'End', 'Space', 'Action', 'Party', 'Detail', 'Link', 'Qty', 'Unit', 'Resources', 'People and contacts'];
@@ -366,4 +368,57 @@ test('the build marks its folder as one to keep, before the long work begins', (
   fs.writeFileSync(path.join(repo, 'ram.py'), 'import os, sys\nsys.exit(0 if os.path.exists("build/.keep") else 9)\n'); // stands for the compiler
   execFileSync('bash', [path.join(repo, 'tool/web/town/server.sh'), 'build'], { env: { ...process.env, TOWN_LANE_TOOLS: repo } });
   assert.ok(fs.existsSync(path.join(repo, 'build/.keep')));
+});
+
+test('what compares a whole day comes after its other lines', async () => {
+  const taken = [];
+  const [stock, sale] = [async () => taken.push('stock'), async () => taken.push('sale')];
+  stock.last = true;
+  const lines = [{ id: 'E1', kind: 'Stock', start: '12:10' }, { id: 'E2', kind: 'Receipt', start: '12:13' }];
+  const book = { entries: new Map([['day/BA/2031-01-02', { state: 'done' }]]), of: () => undefined, once: async () => ({}) };
+  const app = { words: async () => ['Baker UAT', 'Me', 'Test'], idle: async () => {} };
+  const person = { who: 'P001', place: 'business', inside: 'Baker UAT', app, step: async () => {} };
+  const context = { book, log: () => {}, giveWay: async () => {}, t: () => 'Test', windows: { of: async () => person, server: async () => 'http://127.0.0.1:1' } };
+  await live(context, [{ id: 'BA', name: 'Baker UAT', owner: { id: 'P001' } }], [{ date: '2031-01-02', id: 'BA', lines }], { Stock: stock, Receipt: sale });
+  assert.deepEqual(taken, ['sale', 'stock']);
+});
+
+test('the stock holds what came in less what the sales took, up to that day', () => {
+  const file = town([['E1', '2031-01-02', '07:00', 'BA', 'Stock'], ['E2', '2031-01-02', '12:00', 'BA', 'Stock'], ['E3', '2031-01-03', '07:00', 'BA', 'Stock']]);
+  file.Calendar[1].forEach((row, i) => { row[6] = 'Bread'; row[9] = [5, -4, 7][i]; });
+  assert.equal(heldAfter(file, 'BA', 'Bread', '2031-01-02'), 1);
+  assert.equal(heldAfter(file, 'BA', 'Bread', '2031-01-03'), 8);
+  const plan = { outfit: { till: { item: 'Bread' } } };
+  assert.ok(takenBySales({}, { line: { detail: 'Issue', party: 'Bread' }, plan }));
+  assert.ok(!takenBySales({}, { line: { detail: 'Issue', party: 'Flour' }, plan }));
+});
+
+test('a pass is billed at once only where it is sold on the same day', () => {
+  const file = town([]);
+  const plan = { id: 'MI', outfit: { rules: { passes: [{ halfDays: '10' }] } } };
+  const line = { id: 'E1', kind: 'Document', detail: 'F1 · Pass', link: 'Ada1' };
+  assert.ok(billsPass({ file }, { line, plan, all: [line, { id: 'E2', kind: 'Pass', link: 'Ada1' }] }));
+  assert.ok(!billsPass({ file }, { line, plan, all: [line] }));
+  assert.ok(!billsPass({ file }, { line, plan: { ...plan, id: 'BA' }, all: [line, { id: 'E2', kind: 'Pass', link: 'Ada1' }] }));
+});
+
+test('a setup that goes on after a break makes way again only when it has done something', async () => {
+  const app = { words: async () => ['Mill UAT', 'Test'], idle: async () => {} };
+  const person = { who: 'P001', place: 'business', app, step: async () => {} };
+  /** Sets up two businesses while another job waits; [works] says whether the first has something left to do. */
+  const run = async (works) => {
+    const said = [];
+    const entries = new Map();
+    const book = { entries, once: async (id) => { if (works) entries.set(id, {}); return {}; }, of: () => undefined };
+    const plan = { id: 'MI', name: 'Mill UAT', owner: { id: 'P001' }, members: [] };
+    await setUp({
+      book, log: (words) => said.push(words), t: () => 'Test', whoWaits: () => [{ name: 'analyze', seconds: 700 }],
+      windows: { of: async () => person, server: async () => 'http://127.0.0.1:1' },
+    }, [plan, { ...plan, id: 'BA' }]);
+    return said;
+  };
+  try {
+    assert.deepEqual(await run(false), ['MI is set up', 'BA is set up']);
+    assert.deepEqual(await run(true), ['MI is set up', 'stops before BA for analyze (700 s)']);
+  } finally { process.exitCode = 0; }
 });

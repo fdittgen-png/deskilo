@@ -224,8 +224,10 @@ const waitingDays = async (app, t) =>
 
 /** Sets up the businesses of [plans], one after the other, each through its owner. */
 export async function setUp(context, plans) {
-  for (const [i, plan] of plans.entries()) {
-    const waits = i > 0 ? context.whoWaits() : [];
+  const before = context.book.entries.size;
+  for (const plan of plans) {
+    // a run that has not done anything yet goes on: else it would stop each time at the business it stopped at before
+    const waits = context.book.entries.size > before ? context.whoWaits() : [];
     if (waits.length) {
       process.exitCode = 75; // no failure: the next run goes on with this business
       return context.log('stops before ' + plan.id + ' for ' + waits.map((w) => w.name + ' (' + w.seconds + ' s)').join(', '));

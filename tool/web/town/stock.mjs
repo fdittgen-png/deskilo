@@ -1,0 +1,39 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// What the sales of a day take from the stock. The till takes it itself with each sale, so the line of the scenario that
+// says so is no step but a figure: once the day is sold, the item has to hold what came in less what went out.
+import { open } from '../walk/ways.mjs';
+import { ownerOf } from './standing.mjs';
+import { table } from './reader.mjs';
+import { ticketOf } from './till.mjs';
+
+/** Whether [line] is what the sales at the till of [plan] take from the stock of the thing sold there. */
+export const takenBySales = (_, { line, plan }) =>
+  line.detail === 'Issue' && !!plan.outfit?.till && line.party === plan.outfit.till.item;
+
+/** What of [item] the business [id] has to hold at the end of [date], after all that came and went by the scenario. */
+export const heldAfter = (file, id, item, date) => table(file, 'Calendar')
+  .filter((row) => row.Space === id && row.Action === 'Stock' && row.Party === item && row.Date <= date)
+  .reduce((sum, row) => sum + Number(row.Qty), 0);
+
+/** Compares what the list of the items holds of the thing in [line] with the scenario. */
+export async function checkStock(context, { line, plan, all }) {
+  const { book, t, file } = context;
+  const sales = all.filter((l) => ticketOf(file, l));
+  if (sales.some((l) => book.of(l.id)?.state !== 'done')) throw new Error(line.id + ': the sales of the day are not all done');
+  const held = heldAfter(file, plan.id, line.party, line.date);
+  const owner = await ownerOf(context, plan);
+  await book.once(line.id, {
+    look: async () => null,
+    act: () => owner.step('reads that ' + held + ' "' + line.party + '" are left', async (app) => {
+      await app.press('Escape');
+      await open(app, [t('permModuleStock')], t('stockItemsTitle'));
+      await app.idle();
+      const row = (await app.words()).find((words) => words.includes(line.party));
+      if (!new RegExp('(^|[^\\d.,-])' + held + '($|[^\\d.,])').test(row ?? '')) throw new Error('the list says "' + row + '" and not ' + held);
+      return { compared: { held } };
+    }),
+  });
+}
+/** The sales of a day are later in the scenario than what they take, so this is asked when they are done. */
+checkStock.last = true;
