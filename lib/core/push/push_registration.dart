@@ -25,6 +25,13 @@ class PushServer {
   final Future<void> Function(String endpoint) remove;
 }
 
+/// Not every server of the person could be read. [known] are those that are known all the same.
+class PushServersUnread implements Exception {
+  const PushServersUnread(this.known);
+
+  final List<PushServer> known;
+}
+
 /// Keeps the address of this device at every server of the person.
 ///
 /// Each server is asked on its own: one that does not answer stops none of the others, and is asked again with the next
@@ -33,7 +40,7 @@ class PushServer {
 class PushRegistration {
   PushRegistration(this._servers, {required this._renewAddress});
 
-  /// The servers of the person as they are now, the own one first.
+  /// The servers of the person as they are now, the own one first; throws [PushServersUnread] when some may be missing.
   final Future<List<PushServer>> Function() _servers;
 
   /// Gives up the device's address for another one: what a server still sends to the old one arrives nowhere.
@@ -41,6 +48,9 @@ class PushRegistration {
 
   /// Whether a server may still hold the address of somebody who left, because giving it up failed too.
   bool _stale = false;
+
+  /// The attempt to give up the address that is under way.
+  Future<void>? _givingUp;
 
   String? _endpoint;
 
@@ -71,6 +81,7 @@ class PushRegistration {
   /// Somebody is signed in: the servers are those of this account from now on. An address the person before could not take
   /// off everywhere is given up first.
   Future<void> signedIn() async {
+    await _givingUp;
     if (_stale) await _giveUpAddress();
     _leaving = false;
     await serversChanged();
@@ -80,9 +91,10 @@ class PushRegistration {
   /// stands. The connection ends also when that server does not answer; then the device takes another address.
   Future<void> leave(String source, Future<void> Function() disconnect) => _inTurn(source, () async {
     final endpoint = _endpoint;
-    var takenOff = true;
+    var takenOff = endpoint == null;
     if (endpoint != null) {
-      for (final server in await _known()) {
+      final (:servers, complete: _) = await _known();
+      for (final server in servers) {
         if (server.source != source) continue;
         takenOff = await _ask(server, 'push endpoint removal failed', () => server.remove(endpoint), limit: NetTimeouts.leaving);
       }
@@ -119,7 +131,10 @@ class PushRegistration {
 
   /// Gives up the device's address, so that a server which could not be told sends to nobody. The next one is registered
   /// like every new address; when this fails, it is tried again before the next person is registered.
-  Future<void> _giveUpAddress() async {
+  Future<void> _giveUpAddress() => _givingUp = _renew();
+
+  /// One attempt to replace the address; [_stale] says afterwards whether it still has to be done.
+  Future<void> _renew() async {
     final old = _endpoint;
     _stale = true;
     try {
@@ -143,11 +158,11 @@ class PushRegistration {
   Future<bool> _takeOffEverywhere(String? endpoint) async {
     if (endpoint == null) return true;
     var all = true;
-    await _each((server) async {
+    final complete = await _each((server) async {
       _held.remove(server.source);
       if (!await _ask(server, 'push endpoint removal failed', () => server.remove(endpoint))) all = false;
     });
-    return all;
+    return all && complete;
   }
 
   /// Saves [endpoint] at [server] unless it already holds it for this account; [again] saves it all the same.
@@ -159,19 +174,20 @@ class PushRegistration {
     });
   }
 
-  /// Runs [ask] for every server, each in its own turn.
-  Future<void> _each(Future<void> Function(PushServer server) ask) async {
-    final servers = await _known();
+  /// Runs [ask] for every known server, each in its own turn, and says whether these are all of them.
+  Future<bool> _each(Future<void> Function(PushServer server) ask) async {
+    final (:servers, :complete) = await _known();
     await Future.wait([for (final server in servers) _inTurn(server.source, () => ask(server))]);
+    return complete;
   }
 
-  /// The servers, or none when even the list cannot be read.
-  Future<List<PushServer>> _known() async {
+  /// The servers as far as they can be read, and whether these are all of them.
+  Future<({List<PushServer> servers, bool complete})> _known() async {
     try {
-      return await _servers();
+      return (servers: await _servers(), complete: true);
     } on Object catch (e, st) {
       TraceLogger.instance.warn('push', 'the servers of this device were not read', error: e.runtimeType, stackTrace: st);
-      return const [];
+      return (servers: e is PushServersUnread ? e.known : const <PushServer>[], complete: false);
     }
   }
 

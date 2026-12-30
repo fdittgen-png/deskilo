@@ -254,7 +254,7 @@ final class PushRegistrationProvider
   }
 }
 
-String _$pushRegistrationHash() => r'7a0a2a1bb4b7681428859ddcff7a2a7ea552d0ad';
+String _$pushRegistrationHash() => r'62a0a698810c2c0b5563f3ca585f12a19cc1fd79';
 
 /// Starts the push pipeline once per app run (#72/#428). Watched from
 /// the shell; a missing distributor or platform just means local-only.

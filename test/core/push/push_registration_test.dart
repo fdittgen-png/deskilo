@@ -28,6 +28,25 @@ PushServer _answering(String source, Set<String> held) => PushServer(
 );
 
 void main() {
+  test('a list that cannot be read counts as not taken off', () async {
+    final home = <String>{};
+    var unread = false, renewed = 0;
+    final registration = PushRegistration(
+      () async => unread ? throw PushServersUnread([_answering('', home)]) : [_answering('', home), _silent('far')],
+      renewAddress: () async => renewed++,
+    );
+    unread = true;
+    await registration.endpointIs('fcm:first');
+    expect(home, {'fcm:first'});
+    await registration.signingOut();
+    expect([home, renewed], [<String>{}, 1]);
+    await registration.signedIn();
+    await registration.endpointIs('fcm:second');
+    await registration.leave('far', () async {});
+    await pumpEventQueue();
+    expect(renewed, 2);
+  });
+
   testWidgets('signing out goes on although a server stays silent, and the device gives up its address', (tester) async {
     var renewed = 0;
     final registration = PushRegistration(() async => [_silent(''), _silent('far')], renewAddress: () async => renewed++);
