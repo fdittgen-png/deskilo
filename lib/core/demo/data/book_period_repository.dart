@@ -4,7 +4,6 @@ import 'dart:convert';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../../features/money/domain/book_period_days.dart';
 import '../../codes/dk_code.dart';
 
 /// Refuses to close the books up to [to] while that day is not over, as the server does; [ofReturn]: the filing of a VAT

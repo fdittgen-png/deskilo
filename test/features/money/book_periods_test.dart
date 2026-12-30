@@ -7,13 +7,13 @@
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/book_period_repository.dart';
 import 'package:deskilo/core/demo/seed/demo_book_period_seed.dart';
-import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/trace/refusal_text.dart';
 import 'package:deskilo/features/money/application/book_period_commands.dart';
 import 'package:deskilo/features/money/domain/book_period_days.dart';
 import 'package:deskilo/features/money/presentation/money_refusal_words.dart';
 import 'package:deskilo/features/money/presentation/widgets/book_periods_sheet.dart';
 import 'package:deskilo/features/money/providers/book_period_providers.dart';
+import 'package:deskilo/features/money/providers/business_day_provider.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo/l10n/app_localizations_de.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -39,8 +39,8 @@ Widget _app(Widget body, List<Override> overrides, {Locale? locale}) => Provider
 
 final _today = DateTime(2026, 10, 18);
 
-/// [more] with the clock standing on the day of this test.
-List<Override> _onTheDay(List<Override> more) => [clockProvider.overrideWithValue(FixedClock(_today)), ...more];
+/// [more] on the day of this test.
+List<Override> _onTheDay(List<Override> more) => [businessDayProvider.overrideWithValue(_today), ...more];
 
 /// A period closed by the owner, from [from] to [to].
 BookPeriod _closed(DateTime from, DateTime to, {DateTime? reopenedAt}) =>

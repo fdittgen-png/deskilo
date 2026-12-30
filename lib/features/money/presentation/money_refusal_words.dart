@@ -3,9 +3,9 @@
 // #4413 -- the bank statement codes (0603, 0650, 0657, 0660) and the
 // accounting connection codes (#2370) with their words, registered with the
 // core table (lib/core/trace/feature_refusals.dart) at start.
-import 'package:intl/intl.dart';
 
 import '../../../core/codes/dk_code.dart';
+import '../../../core/i18n/app_format.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/bank/bank_recorded_for_from_json.dart';
@@ -94,7 +94,7 @@ String _boundMatchWords(AppLocalizations l10n, String? details) => switch (bankR
 /// be; null for every other code.
 String? _bookPeriodWords(AppLocalizations l10n, String code, String? details) => switch (code == DkCode.dkb09 ? bookPeriodRefusalFromJson(details) : null) {
   null when code != DkCode.dkb09 => null,
-  (:final from?, overlap: _, :final ofReturn) => switch (DateFormat.yMMMd(l10n.localeName).format(from)) {
+  (:final from?, overlap: _, :final ofReturn) => switch (AppFormat(locale: l10n.localeName, currencyCode: '').dates(DateShape.date).format(from)) {
     final day when ofReturn => l10n.refusalBookPeriodReturnNotOver(day),
     final day => l10n.refusalBookPeriodNotOver(day),
   },

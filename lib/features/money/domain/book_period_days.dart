@@ -3,10 +3,6 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../core/time/calendar_days.dart';
 
-/// Whether a period whose last day is [to] is over on [businessDay], the day of the business: on the last day itself a
-/// payment can still come in.
-bool bookPeriodIsOver(DateTime to, DateTime businessDay) => calendarDaysBetween(to, businessDay) > 0;
-
 /// The days the next period of the books can take, from what is closed already and the day of the business.
 class BookPeriodDays {
   const BookPeriodDays._({required this.proposed, required this.last});

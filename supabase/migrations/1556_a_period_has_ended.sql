@@ -8,6 +8,7 @@
 -- period can be closed. Periods that are closed already stay closed.
 
 -- An owner closes a period.
+-- restates 0504
 create or replace function public.close_book_period_v1(p_workspace_id uuid, p_from date, p_to date)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
@@ -34,6 +35,7 @@ end;
 $fn$;
 
 -- Filing a VAT return closes its period where the business keeps periods, so the return is filed once the period is over.
+-- restates 0504
 create or replace function public.book_period_vat_close()
 returns trigger language plpgsql security definer set search_path = public as $fn$
 begin
@@ -55,5 +57,9 @@ begin
 end;
 $fn$;
 
+revoke execute on function public.close_book_period_v1(uuid, date, date) from public, anon;
+revoke execute on function public.book_period_vat_close() from public, anon, authenticated;
+
 notify pgrst, 'reload schema';
+
 select public.set_deskilo_schema_version(1556);

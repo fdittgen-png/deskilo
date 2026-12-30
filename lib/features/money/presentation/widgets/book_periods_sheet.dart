@@ -10,7 +10,6 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -19,9 +18,9 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/book_period_days.dart';
 import '../../providers/book_period_providers.dart';
+import '../../providers/business_day_provider.dart';
 import 'premises_lease_dialogs.dart';
 
 Future<void> showBookPeriodsSheet(
@@ -88,7 +87,7 @@ class BookPeriodsView extends ConsumerWidget {
     // what can be closed follows from what is closed already: before that is read there is nothing to propose
     final days = periods == null
         ? null
-        : BookPeriodDays.of(periods, ref.watch(businessDateOfProvider)(ref.watch(clockProvider).now()));
+        : BookPeriodDays.of(periods, ref.watch(businessDayProvider));
     return SheetShell(
       title: l10n.bookPeriodsTitle,
       children: [
@@ -245,7 +244,7 @@ class _CloseDialogState extends ConsumerState<_CloseDialog> {
                   widget.workspaceId,
                   from,
                   to,
-                  ref.read(businessDateOfProvider)(ref.read(clockProvider).now()),
+                  ref.read(businessDayProvider),
                 ) !=
             null;
       },
