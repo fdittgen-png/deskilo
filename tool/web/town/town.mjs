@@ -19,7 +19,7 @@ import { Book, homeOf, keepCopy } from './book.mjs';
 import { againstFile } from './compare.mjs';
 import { putRight } from './corrections.mjs';
 import { daysOf, live } from './days.mjs';
-import { hoursOnce } from './hours.mjs';
+import { hoursMissed, hoursOnce } from './hours.mjs';
 import { enough, giveWay } from './others.mjs';
 import { pricesTable, provePrices } from './prices.mjs';
 import { countTable, readFile, readScenario } from './reader.mjs';
@@ -108,7 +108,7 @@ const COMMANDS = {
         await context.windows.only(one.owner.id);
         await enter(await openAccount(context, one.owner), context, one.name);
         const own = lines.filter((line) => line.business === one.id), full = { ...context, file };
-        const rows = [...await putRight(full, one, own), ...await hoursOnce(full, one, own)];
+        const rows = [...await putRight(full, one, own), ...await hoursOnce(full, one, own), ...await hoursMissed(full, one, own)];
         console.log(one.id + ': ' + (rows.join('\n  ') || 'nothing to put right'));
       }
     });

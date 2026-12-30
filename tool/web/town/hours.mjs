@@ -123,8 +123,10 @@ export async function recordHours(context, { line, plan }, asOwner = ownerOf) {
     look: () => owner.step('looks whether ' + number + ' is there', async (app) => (there(await workOf(app, t, name, scroll, there)) ? { number } : null)),
     act: () => owner.step('records ' + typedLength(minutes) + ' of ' + who.name + ' (' + number + ')', async (app) => {
       if (!await app.has(t('projectsAddKind', { kind: t('projectsKindTime') }))) await openWork(app, t, name);
+      await scroll(-100000); // the buttons stand at the top, and the list where it was read last
       await app.tap(t('projectsAddKind', { kind: t('projectsKindTime') }));
       await app.fill(t('projectsFieldWorkType'), number + ' ' + work);
+      await app.fill(t('sessionHoursExceptionDate'), typedDate(line.date)); // hours that were missed are recorded later
       await app.fill(t('projectsFieldTime'), typedLength(minutes));
       if (plan.members?.length) await app.choose(t('projectsFieldWorker'), who.name); // who works alone is not asked
       await app.fill(t('projectsFieldSellHourly'), rate);
@@ -134,6 +136,16 @@ export async function recordHours(context, { line, plan }, asOwner = ownerOf) {
       return { number };
     }),
   });
+}
+
+/** Records those of [lines] that failed on their day, for that day. Answers a row of words for each. */
+export async function hoursMissed(context, plan, lines, asOwner = ownerOf) {
+  const { book, file } = context, rows = [];
+  for (const line of lines.filter((one) => one.kind === 'Time entry' && book.of(one.id)?.state === 'failed' && recordsHours({ file }, { line: one, plan }))) {
+    await recordHours(context, { line, plan }, asOwner);
+    rows.push(line.id + ' ' + hoursOf(line).number + ' of ' + line.date + ' recorded later');
+  }
+  return rows;
 }
 
 /** The minutes that [words] of the work of a project give as billable: "Billable hours 33 h 30 min". */

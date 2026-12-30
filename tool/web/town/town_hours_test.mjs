@@ -5,11 +5,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { correctedIn } from './corrections.mjs';
-import { billableIn, hoursOnce, recordHours } from './hours.mjs';
+import { billableIn, hoursMissed, hoursOnce, recordHours } from './hours.mjs';
 
 const file = { People: [['ID', 'Name'], [['P4', 'Ada Low']]], Roles: [['Space', 'Person', 'Role'], [['AT', 'Ada Low', 'Owner']]] };
 const plan = { id: 'AT', owner: { id: 'P4', name: 'Ada Low' }, outfit: { projects: [{ name: 'Barn', basis: ['Billable'], customer: 'Mill', rate: '65', team: [] }] } };
-const line = (id, number, qty = 30) => ({ id, kind: 'Time entry', business: 'AT', party: 'Ada', detail: number + ' · Billable · Brief', qty });
+const line = (id, number, qty = 30) => ({ id, kind: 'Time entry', business: 'AT', date: '2031-01-06', party: 'Ada', detail: number + ' · Billable · Brief', qty });
 
 /** A project that has [entries], four of them in view; a new one goes to its end, below the edge. */
 function office(entries) {
@@ -29,11 +29,12 @@ function office(entries) {
     has: async () => true,
     tap: async (words, { beside } = {}) => {
       taps.push(words);
+      if (words === 'projectsAddKind') assert.equal(top, 0, 'the buttons stand at the top of the list');
       // as in the driver: a row out of view is taken for the whole list, and its first button is another entry's
       if (beside) (seen().find((one) => beside.endsWith(one.number + ' ') && !one.off) ?? seen().find((one) => !one.off)).off = true;
       if (words === 'commonSave') entries.push({ number: typed.projectsFieldWorkType.split(' ')[0], minutes: 30 });
     },
-    fill: async (label, value) => { typed[label] = value; }, choose: async () => {}, idle: async () => {}, sleep: async () => {}, press: async () => {}, see: async () => {},
+    fill: async (label, value) => { typed[label] = value; if (label === 'sessionHoursExceptionDate') taps.push(value); }, choose: async () => {}, idle: async () => {}, sleep: async () => {}, press: async () => {}, see: async () => {},
     words: async () => {
       const minutes = entries.filter((one) => !one.off).reduce((sum, one) => sum + one.minutes, 0);
       return ['Billable hours ' + Math.floor(minutes / 60) + ' h ' + minutes % 60 + ' min', ...seen().map((one) => 'group: projectsKindTime · ' + one.number + ' Brief')];
@@ -54,6 +55,14 @@ test('an entry below the edge of the window is seen, at once and by the next run
   book.write('U1', { state: 'failed' });
   await recordHours(context, { line: line('U1', 'T1'), plan }, asOwner);
   assert.equal(entries.length, 8, 'it is not recorded again');
+});
+
+test('hours that failed on their day are recorded later, for that day', async () => {
+  const { context, entries, asOwner, book, taps } = office(others(7));
+  book.write('U1', { state: 'failed' });
+  assert.deepEqual(await hoursMissed(context, plan, [line('U1', 'T1'), line('U2', 'T2')], asOwner), ['U1 T1 of 2031-01-06 recorded later']);
+  assert.equal(entries.length, 8);
+  assert.ok(taps.includes('06/01/2031') || taps.includes('01/06/2031'), 'the day of the line is typed: ' + taps);
 });
 
 test('hours that were recorded twice count once, and nothing is removed', async () => {
