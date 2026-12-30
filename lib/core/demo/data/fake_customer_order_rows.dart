@@ -49,8 +49,8 @@ class DemoOrderRow {
   /// What the space's money says of the payments and deposits of this order, read anew at each view; null without a money.
   Map<String, Object?>? prepaid;
 
-  /// What the space's money says of the order's invoice, read anew at each view; null where the money does not hold that
-  /// invoice, whose figures are then those a seed set.
+  /// What the space's money says of the order's invoice, read anew at each view; without a money the answer a seed set, or null
+  /// where the figures of the seed say it.
   Map<String, Object?>? invoiced;
 
   /// #4880 -- the invoice draft prepared in the space's money, and the digest a changed total is reviewed against.

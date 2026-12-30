@@ -16913,6 +16913,15 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String depositInCollective(String number) {
+    return 'Cette facture d’acompte est dans la facture regroupée $number. Le paiement y est demandé et enregistré.';
+  }
+
+  @override
+  String get depositInCollectiveUnnamed =>
+      'Cette facture d’acompte est dans une facture regroupée. Le paiement y est demandé et enregistré.';
+
+  @override
   String get deskCustomerBookingCancelled => 'Annulée';
 
   @override

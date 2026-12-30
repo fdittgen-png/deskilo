@@ -8493,6 +8493,19 @@
   "depositHoldPartly": "La fattura di acconto {number} è pagata solo in parte: restano da pagare {amount}. Il resto si può fatturare appena è pagata per intero, o annullata con una nota di credito.",
   "depositHoldRateChanged": "L'aliquota IVA di questa vendita è cambiata e la fattura di acconto riporta l'aliquota precedente, quindi l'app non può emettere la fattura finale. Un consulente fiscale può dirle come si fattura questa vendita.",
   "depositHoldUnpaid": "La fattura di acconto {number} non è ancora pagata: restano da pagare {amount}. Il resto si può fatturare appena è pagata, o annullata con una nota di credito.",
+  "depositInCollective": "Questa fattura di acconto è nella fattura raggruppata {number}. Il pagamento si chiede e si registra lì.",
+  "@depositInCollective": {
+    "description": "beside a deposit of a quote or an order: its invoice was taken into a collective invoice, whose number is a reference and arrives as printed; the button below opens it",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "depositInCollectiveUnnamed": "Questa fattura di acconto è in una fattura raggruppata. Il pagamento si chiede e si registra lì.",
+  "@depositInCollectiveUnnamed": {
+    "description": "the same for a reader who may not open the collective invoice, or when its number is unknown"
+  },
   "deskCustomerBookingCancelled": "Annullata",
   "deskCustomerBookingCancelledLate": "Annullata in ritardo",
   "deskCustomerBookingUnnamed": "Sessione",

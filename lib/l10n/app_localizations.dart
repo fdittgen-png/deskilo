@@ -25205,6 +25205,18 @@ abstract class AppLocalizations {
   /// **'The deposit invoice {number} is not paid yet: {amount} is due. The rest can be invoiced once it is paid, or once it is cancelled with a credit note.'**
   String depositHoldUnpaid(String number, String amount);
 
+  /// beside a deposit of a quote or an order: its invoice was taken into a collective invoice, whose number is a reference and arrives as printed; the button below opens it
+  ///
+  /// In en, this message translates to:
+  /// **'This deposit invoice is in collective invoice {number}. The payment is asked and recorded there.'**
+  String depositInCollective(String number);
+
+  /// the same for a reader who may not open the collective invoice, or when its number is unknown
+  ///
+  /// In en, this message translates to:
+  /// **'This deposit invoice is in a collective invoice. The payment is asked and recorded there.'**
+  String get depositInCollectiveUnnamed;
+
   /// the customer's pane: a booking that was cancelled in time
   ///
   /// In en, this message translates to:

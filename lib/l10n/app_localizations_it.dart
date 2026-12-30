@@ -16870,6 +16870,15 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String depositInCollective(String number) {
+    return 'Questa fattura di acconto è nella fattura raggruppata $number. Il pagamento si chiede e si registra lì.';
+  }
+
+  @override
+  String get depositInCollectiveUnnamed =>
+      'Questa fattura di acconto è in una fattura raggruppata. Il pagamento si chiede e si registra lì.';
+
+  @override
   String get deskCustomerBookingCancelled => 'Annullata';
 
   @override

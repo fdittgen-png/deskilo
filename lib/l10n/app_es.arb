@@ -8493,6 +8493,19 @@
   "depositHoldPartly": "La factura de anticipo {number} solo está pagada en parte: aún quedan por pagar {amount}. El resto se puede facturar en cuanto esté pagada por completo, o anulada con una rectificativa.",
   "depositHoldRateChanged": "El tipo de IVA de esta venta ha cambiado y la factura de anticipo lleva el tipo anterior, por lo que la aplicación no puede emitir la factura final. Un asesor fiscal puede decirle cómo se factura esta venta.",
   "depositHoldUnpaid": "La factura de anticipo {number} aún no está pagada: quedan por pagar {amount}. El resto se puede facturar en cuanto esté pagada, o anulada con una rectificativa.",
+  "depositInCollective": "Esta factura de anticipo está en la factura agrupada {number}. El pago se pide y se registra allí.",
+  "@depositInCollective": {
+    "description": "beside a deposit of a quote or an order: its invoice was taken into a collective invoice, whose number is a reference and arrives as printed; the button below opens it",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "depositInCollectiveUnnamed": "Esta factura de anticipo está en una factura agrupada. El pago se pide y se registra allí.",
+  "@depositInCollectiveUnnamed": {
+    "description": "the same for a reader who may not open the collective invoice, or when its number is unknown"
+  },
   "deskCustomerBookingCancelled": "Cancelada",
   "deskCustomerBookingCancelledLate": "Cancelada tarde",
   "deskCustomerBookingUnnamed": "Sesión",

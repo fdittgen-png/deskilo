@@ -8493,6 +8493,19 @@
   "depositHoldPartly": "Die Anzahlungsrechnung {number} ist erst zum Teil bezahlt: {amount} sind noch fällig. Der Rest kann abgerechnet werden, sobald sie ganz bezahlt oder mit einer Gutschrift storniert ist.",
   "depositHoldRateChanged": "Der Umsatzsteuersatz dieses Verkaufs hat sich geändert, und die Anzahlungsrechnung hat noch den früheren Satz. Die App kann die Schlussrechnung deshalb nicht erstellen. Eine Steuerberatung kann sagen, wie dieser Verkauf abgerechnet wird.",
   "depositHoldUnpaid": "Die Anzahlungsrechnung {number} ist noch nicht bezahlt: {amount} sind fällig. Der Rest kann abgerechnet werden, sobald sie bezahlt oder mit einer Gutschrift storniert ist.",
+  "depositInCollective": "Diese Anzahlungsrechnung steckt in der Sammelrechnung {number}. Die Zahlung wird dort verlangt und erfasst.",
+  "@depositInCollective": {
+    "description": "beside a deposit of a quote or an order: its invoice was taken into a collective invoice, whose number is a reference and arrives as printed; the button below opens it",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "depositInCollectiveUnnamed": "Diese Anzahlungsrechnung steckt in einer Sammelrechnung. Die Zahlung wird dort verlangt und erfasst.",
+  "@depositInCollectiveUnnamed": {
+    "description": "the same for a reader who may not open the collective invoice, or when its number is unknown"
+  },
   "deskCustomerBookingCancelled": "Storniert",
   "deskCustomerBookingCancelledLate": "Verspätet storniert",
   "deskCustomerBookingUnnamed": "Termin",

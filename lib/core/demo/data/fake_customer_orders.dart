@@ -580,7 +580,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
 
   /// The last order of [workspaceId], seeded confirmed and then invoiced as [number], with [paidMinor] of its invoice
   /// paid, [creditedMinor] of it credited, [givenUpMinor] of it given up, or the invoice cancelled ([voided]): what the order's payment reads, as the
-  /// server reads it from the invoice.
+  /// server reads it from the invoice. [payment] is the whole answer instead, where the figures cannot say it: an invoice in a
+  /// collective one.
   void seedInvoicedLast(
     String workspaceId,
     String number, {
@@ -588,9 +589,11 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     int creditedMinor = 0,
     int givenUpMinor = 0,
     bool voided = false,
+    Map<String, Object?>? payment,
   }) {
     _of(workspaceId).last
       ..invoice = (id: 'invoice-$number', number: number)
+      ..invoiced = payment
       ..status = OrderStatus.invoiced
       ..paidMinor = paidMinor
       ..creditedMinor = creditedMinor
@@ -681,7 +684,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..deposit = depositOf(o.quoteId)
       ..abroadOf = ((r) => _abroadOf(o, r))
       ..prepaid = deposits?.json(_spaceOf(o), o)
-      ..invoiced = deposits?.invoiceJson(o),
+      ..invoiced = deposits == null ? o.invoiced : deposits!.invoiceJson(o),
     currency: currency,
     referenceOf: _referenceOf,
     goods: _goods(o),

@@ -16839,6 +16839,15 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String depositInCollective(String number) {
+    return 'Esta factura de anticipo está en la factura agrupada $number. El pago se pide y se registra allí.';
+  }
+
+  @override
+  String get depositInCollectiveUnnamed =>
+      'Esta factura de anticipo está en una factura agrupada. El pago se pide y se registra allí.';
+
+  @override
   String get deskCustomerBookingCancelled => 'Cancelada';
 
   @override

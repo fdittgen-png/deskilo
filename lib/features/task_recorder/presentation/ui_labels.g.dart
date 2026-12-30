@@ -16065,6 +16065,7 @@ Map<String, _Getter> _part22() => {
   'deployEntityRoles': (l) => l.deployEntityRoles,
   'deploymentConfirm': (l) => l.deploymentConfirm,
   'deploymentDone': (l) => l.deploymentDone,
+  'depositInCollectiveUnnamed': (l) => l.depositInCollectiveUnnamed,
   'deskCustomerDetailsOwn': (l) => l.deskCustomerDetailsOwn,
   'deskNavCollapse': (l) => l.deskNavCollapse,
   'devicePairingItemRefused': (l) => l.devicePairingItemRefused,

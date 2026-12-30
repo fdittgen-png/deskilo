@@ -16746,6 +16746,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String depositInCollective(String number) {
+    return 'This deposit invoice is in collective invoice $number. The payment is asked and recorded there.';
+  }
+
+  @override
+  String get depositInCollectiveUnnamed =>
+      'This deposit invoice is in a collective invoice. The payment is asked and recorded there.';
+
+  @override
   String get deskCustomerBookingCancelled => 'Cancelled';
 
   @override

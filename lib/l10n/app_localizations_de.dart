@@ -16899,6 +16899,15 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String depositInCollective(String number) {
+    return 'Diese Anzahlungsrechnung steckt in der Sammelrechnung $number. Die Zahlung wird dort verlangt und erfasst.';
+  }
+
+  @override
+  String get depositInCollectiveUnnamed =>
+      'Diese Anzahlungsrechnung steckt in einer Sammelrechnung. Die Zahlung wird dort verlangt und erfasst.';
+
+  @override
   String get deskCustomerBookingCancelled => 'Storniert';
 
   @override
