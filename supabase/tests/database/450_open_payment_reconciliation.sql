@@ -170,7 +170,7 @@ select ok(not has_table_privilege('anon', 'public.payment_reconciliation_runs', 
           and not has_table_privilege('authenticated', 'public.payment_reconciliation_checks', 'select')
           and not has_table_privilege('authenticated', 'public.payment_reconciliation_schedule', 'select')
           and not has_function_privilege('authenticated', 'public.payment_reconciliation_begin_v1()', 'execute')
-          and not has_function_privilege('authenticated', 'public.payment_reconciliation_claim_v1(integer, timestamptz, integer)', 'execute')
+          and not has_function_privilege('authenticated', 'public.payment_reconciliation_claim_v1(integer, timestamptz, integer, boolean)', 'execute')
           and not has_function_privilege('authenticated', 'public.payment_reconciliation_finish_v1(uuid, uuid, jsonb)', 'execute')
           and not has_function_privilege('authenticated', 'public.payment_reconciliation_tick()', 'execute'),
   'no client reads the record or runs the schedule');

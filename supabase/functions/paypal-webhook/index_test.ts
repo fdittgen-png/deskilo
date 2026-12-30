@@ -7,7 +7,8 @@
 // related order, never a capture's or a refund's id -- is attached once PayPal
 // has verified the event. A capture that names no order is retried with
 // nothing written; a reversal never attaches; an event PayPal does not verify,
-// or naming nothing that waits, writes nothing.
+// or naming nothing that waits, writes nothing. Refunds and disputes are in
+// reversal_test.ts.
 import { assertEquals } from "jsr:@std/assert@1";
 import { handle, serve } from "./index.ts";
 import { intentsFake } from "../_shared/testing/intents_fake.ts";
@@ -137,9 +138,9 @@ Deno.test("a capture that names no order attaches nothing and is retried", async
   assertEquals(f.rpcCalls, []);
 });
 
-Deno.test("a refund-shaped event without its up link never attaches", async () => {
+Deno.test("a refund-shaped event without its up link never attaches: it comes again once the attempt knows its order", async () => {
   const f = fake();
-  assertEquals((await call(f, refunded())).status, 200);
+  assertEquals((await call(f, refunded())).status, 503);
   assertEquals(f.rows[0].order_id, "pending:3917");
   assertEquals(f.rpcCalls, []);
 });

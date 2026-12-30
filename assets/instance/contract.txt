@@ -2762,6 +2762,24 @@ constraint party_links.party_links_workspace_id_requested_by_fkey FOREIGN KEY (w
 constraint party_links.party_links_workspace_id_revoked_by_fkey FOREIGN KEY (workspace_id, revoked_by) REFERENCES members(workspace_id, id) ON DELETE SET NULL (revoked_by)
 constraint party_links.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint party_links.system_company_present CHECK ((company_id IS NOT NULL))
+constraint payment_adjustments.payment_adjustments_amount_cents_check CHECK ((amount_cents >= 0))
+constraint payment_adjustments.payment_adjustments_amount_whole CHECK (((amount_cents IS NULL) = (currency IS NULL)))
+constraint payment_adjustments.payment_adjustments_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text))
+constraint payment_adjustments.payment_adjustments_kind_check CHECK ((kind = ANY (ARRAY['refund'::text, 'dispute'::text, 'fee'::text])))
+constraint payment_adjustments.payment_adjustments_number_once UNIQUE (workspace_id, provider, kind, provider_number)
+constraint payment_adjustments.payment_adjustments_pkey PRIMARY KEY (id)
+constraint payment_adjustments.payment_adjustments_provider_number_check CHECK ((btrim(provider_number) <> ''::text))
+constraint payment_adjustments.payment_adjustments_reason_check CHECK ((reason ~ '^[A-Za-z0-9_.]{1,60}$'::text))
+constraint payment_adjustments.payment_adjustments_state_of_kind CHECK (
+CASE kind
+    WHEN 'refund'::text THEN (state = ANY (ARRAY['open'::text, 'done'::text, 'failed'::text]))
+    WHEN 'dispute'::text THEN (state = ANY (ARRAY['open'::text, 'won'::text, 'lost'::text, 'ended'::text]))
+    ELSE (state = ANY (ARRAY['done'::text, 'failed'::text]))
+END)
+constraint payment_adjustments.payment_adjustments_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint payment_adjustments.payment_adjustments_workspace_id_intent_id_fkey FOREIGN KEY (workspace_id, intent_id) REFERENCES payment_intents(workspace_id, id) ON DELETE CASCADE
+constraint payment_adjustments.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint payment_adjustments.system_company_present CHECK ((company_id IS NOT NULL))
 constraint payment_credentials.payment_credentials_pkey PRIMARY KEY (workspace_id, provider)
 constraint payment_credentials.payment_credentials_provider_check CHECK ((provider = ANY (ARRAY['paypal'::text, 'stripe'::text, 'mollie'::text, 'wero'::text])))
 constraint payment_credentials.payment_credentials_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
@@ -2773,6 +2791,7 @@ constraint payment_intents.payment_intents_ledger_entry_id_fkey FOREIGN KEY (led
 constraint payment_intents.payment_intents_ledger_entry_id_same_workspace FOREIGN KEY (workspace_id, ledger_entry_id) REFERENCES ledger_entries(workspace_id, id)
 constraint payment_intents.payment_intents_member_id_fkey FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE CASCADE
 constraint payment_intents.payment_intents_member_id_same_workspace FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE
+constraint payment_intents.payment_intents_of_workspace UNIQUE (workspace_id, id)
 constraint payment_intents.payment_intents_period_check CHECK ((period ~ '^\d{4}-\d{2}$'::text))
 constraint payment_intents.payment_intents_pkey PRIMARY KEY (id)
 constraint payment_intents.payment_intents_provider_check CHECK ((provider = ANY (ARRAY['paypal'::text, 'stripe'::text, 'mollie'::text, 'wero'::text])))
@@ -7334,7 +7353,7 @@ routine public.mark_inquiry_read(p_inquiry uuid) -> void | function | definer | 
 routine public.mark_instance_notice_read(p_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f919dabab454
 routine public.mark_member_notes_read(p_workspace_id uuid, p_from_member_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:4d0a83c717a6
 routine public.mark_payment_failed(p_provider text, p_order_id text) -> void | function | definer | volatile | exec:service_role | body:75d9d37905a1
-routine public.mark_payment_reversed(p_provider text, p_order_id text, p_reason text) -> text | function | definer | volatile | exec:service_role | body:4201610c1a6f
+routine public.mark_payment_reversed(p_provider text, p_order_id text, p_reason text) -> text | function | definer | volatile | exec:service_role | body:86eecc0b64b1
 routine public.mark_purchase_order_sent_v1(p_workspace_id uuid, p_order_id uuid, p_revision integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e5837c713217
 routine public.mark_settlement_review_handled_v1(p_review_id uuid, p_note text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c126f2bf0a11
 routine public.mark_vat_declaration_submitted(p_declaration_id uuid, p_channel text, p_receipt text) -> void | function | definer | volatile | exec:authenticated,service_role | body:97151b4a926c
@@ -7849,6 +7868,9 @@ routine public.party_links_v1(p_workspace_id uuid, p_kind text) -> jsonb | funct
 routine public.passes_ending_on(p_workspace_id uuid, p_today date) -> TABLE(entitlement_id uuid, member_id uuid, pass text, sessions_left integer, valid_until date) | function | definer | stable | exec:service_role | body:82fe885a5382
 routine public.passes_ending_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e67458ba8e34
 routine public.pay_bill_from_bank_line_v1(p_line_id uuid, p_obligation_id uuid, p_revision integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3d918f161358
+routine public.payment_adjustment_asked_for() -> interval | function | invoker | immutable | exec:service_role | body:c7d5aad33ee9
+routine public.payment_adjustment_holds(p_state text) -> boolean | function | invoker | immutable | exec:service_role | body:323c59e2aa99
+routine public.payment_adjustment_put_v1(p_intent_id uuid, p_kind text, p_number text, p_state text, p_amount_cents bigint, p_currency text, p_occurred_at timestamp with time zone, p_reason text, p_whole_list_no_other_holds boolean) -> text | function | definer | volatile | exec:service_role | body:ae2fe06faebd
 routine public.payment_attempt_notice(p_workspace_id uuid, p_intent uuid, p_reason text) -> void | function | definer | volatile | exec:service_role | body:e7822668fb03
 routine public.payment_attempt_notice_end(p_intent uuid, p_how text) -> void | function | definer | volatile | exec:service_role | body:bc290c167684
 routine public.payment_bank_facts(p_workspace_id uuid, p_invoice_id uuid, p_payment_ledger_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:5bc77a2b48e3
@@ -7859,6 +7881,7 @@ routine public.payment_credentials_status(p_workspace_id uuid) -> jsonb | functi
 routine public.payment_day_closed(p_workspace_id uuid, p_day date) -> boolean | function | definer | stable | exec:service_role | body:6e1431189a42
 routine public.payment_detail_problem(p jsonb, p_scheme text) -> text | function | invoker | immutable | exec:authenticated,service_role | body:b3f5490812b7
 routine public.payment_details_refuse(p jsonb, p_scheme text) -> void | function | invoker | immutable | exec:authenticated,service_role | body:b9acf21b4730
+routine public.payment_follows_adjustments(p_intent_id uuid, p_told text) -> text | function | definer | volatile | exec:service_role | body:eb7526280d51
 routine public.payment_instructions_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:bf2dceef9d3a
 routine public.payment_intent_claim_open(p_intent payment_intents) -> boolean | function | invoker | stable | exec:service_role | body:14df2de282e9
 routine public.payment_intent_ends_notice() -> trigger | function | definer | volatile | exec:service_role | body:4b749f1c49cc
@@ -7878,9 +7901,9 @@ routine public.payment_read_after_paypal() -> interval | function | invoker | im
 routine public.payment_read_after_stripe() -> interval | function | invoker | immutable | exec:service_role | body:586451421840
 routine public.payment_reconcile_backoff(p_checks integer) -> interval | function | invoker | immutable | exec:service_role | body:8d52934e7f1f
 routine public.payment_reconciliation_begin_v1() -> timestamp with time zone | function | definer | volatile | exec:service_role | body:89ee38fd3675
-routine public.payment_reconciliation_claim_v1(p_lease_seconds integer, p_run_started timestamp with time zone, p_limit integer) -> TABLE(workspace_id uuid, lease_token uuid, intents jsonb) | function | definer | volatile | exec:service_role | body:640418631c45
-routine public.payment_reconciliation_due(p_workspace_id uuid) -> TABLE(intent_id uuid, last_checked_at timestamp with time zone, created_at timestamp with time zone) | function | definer | stable | exec:service_role | body:931a83903d11
-routine public.payment_reconciliation_finish_v1(p_workspace_id uuid, p_lease_token uuid, p_result jsonb) -> boolean | function | definer | volatile | exec:service_role | body:ab797b0abc3c
+routine public.payment_reconciliation_claim_v1(p_lease_seconds integer, p_run_started timestamp with time zone, p_limit integer, p_with_adjustments boolean) -> TABLE(workspace_id uuid, lease_token uuid, intents jsonb) | function | definer | volatile | exec:service_role | body:a8bc710ab76d
+routine public.payment_reconciliation_due(p_workspace_id uuid, p_with_adjustments boolean) -> TABLE(intent_id uuid, last_checked_at timestamp with time zone, created_at timestamp with time zone) | function | definer | stable | exec:service_role | body:4f002e588788
+routine public.payment_reconciliation_finish_v1(p_workspace_id uuid, p_lease_token uuid, p_result jsonb) -> boolean | function | definer | volatile | exec:service_role | body:8c18c64820fc
 routine public.payment_reconciliation_retention() -> interval | function | invoker | immutable | exec:service_role | body:ffdd0cdefdbc
 routine public.payment_reconciliation_tick() -> text | function | definer | volatile | exec:service_role | body:eddab0b00001
 routine public.payment_resend_window() -> interval | function | invoker | immutable | exec:service_role | body:cf85131d159c
@@ -9087,7 +9110,7 @@ routine public.settle_credit_invoice(p_invoice_id uuid, p_note text, p_amount_ce
 routine public.settle_invoices(p_workspace_id uuid, p_member_id uuid, p_invoice_ids uuid[], p_note text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:f477ad8f6fbb
 routine public.settle_invoices_v1(p_workspace_id uuid, p_member_id uuid, p_invoice_ids uuid[], p_request_id uuid, p_note text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:6799c4081d49
 routine public.settle_lease_charges_v1(p_workspace_id uuid, p_lease_id uuid, p_revision integer, p_period_start date, p_period_end date, p_actual_cents bigint, p_due_on date, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:77c86fc8ab86
-routine public.settle_online_payment(p_provider text, p_order_id text, p_capture_id text, p_amount_cents integer) -> void | function | definer | volatile | exec:service_role | body:a007995d47b7
+routine public.settle_online_payment(p_provider text, p_order_id text, p_capture_id text, p_amount_cents integer) -> void | function | definer | volatile | exec:service_role | body:d97641cebf70
 routine public.settle_recorded_event(p_event_id uuid) -> boolean | function | definer | volatile | exec:service_role | body:08059bb46524
 routine public.settlement_poll_claim_v1(p_provider text, p_lease_seconds integer, p_run_started timestamp with time zone) -> TABLE(workspace_id uuid, backfilled boolean, continuation text, lease_token uuid, api_key text) | function | definer | volatile | exec:service_role | body:d460bbb4a021
 routine public.settlement_poll_finish_v1(p_workspace_id uuid, p_provider text, p_lease_token uuid, p_result jsonb) -> boolean | function | definer | volatile | exec:service_role | body:5ec10120c8eb
@@ -11283,6 +11306,11 @@ trigger party_links.zy_rest_insert CREATE TRIGGER zy_rest_insert BEFORE INSERT O
 trigger party_links.zy_rest_truncate CREATE TRIGGER zy_rest_truncate BEFORE TRUNCATE ON public.party_links FOR EACH STATEMENT EXECUTE FUNCTION business_rest_guard_truncate()
 trigger party_links.zy_rest_update CREATE TRIGGER zy_rest_update BEFORE UPDATE ON public.party_links FOR EACH ROW WHEN ((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text)) EXECUTE FUNCTION business_rest_guard()
 trigger party_links.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.party_links FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger payment_adjustments.zy_rest_delete CREATE TRIGGER zy_rest_delete BEFORE DELETE ON public.payment_adjustments FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND (current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (old.workspace_id)::text))) EXECUTE FUNCTION business_rest_guard()
+trigger payment_adjustments.zy_rest_insert CREATE TRIGGER zy_rest_insert BEFORE INSERT ON public.payment_adjustments FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND (current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (new.workspace_id)::text))) EXECUTE FUNCTION business_rest_guard()
+trigger payment_adjustments.zy_rest_truncate CREATE TRIGGER zy_rest_truncate BEFORE TRUNCATE ON public.payment_adjustments FOR EACH STATEMENT EXECUTE FUNCTION business_rest_guard_truncate()
+trigger payment_adjustments.zy_rest_update CREATE TRIGGER zy_rest_update BEFORE UPDATE ON public.payment_adjustments FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND ((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (new.workspace_id)::text) OR (old.workspace_id IS DISTINCT FROM new.workspace_id)))) EXECUTE FUNCTION business_rest_guard()
+trigger payment_adjustments.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.payment_adjustments FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger payment_credentials.zy_rest_delete CREATE TRIGGER zy_rest_delete BEFORE DELETE ON public.payment_credentials FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND (current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (old.workspace_id)::text))) EXECUTE FUNCTION business_rest_guard()
 trigger payment_credentials.zy_rest_insert CREATE TRIGGER zy_rest_insert BEFORE INSERT ON public.payment_credentials FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND (current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (new.workspace_id)::text))) EXECUTE FUNCTION business_rest_guard()
 trigger payment_credentials.zy_rest_truncate CREATE TRIGGER zy_rest_truncate BEFORE TRUNCATE ON public.payment_credentials FOR EACH STATEMENT EXECUTE FUNCTION business_rest_guard_truncate()
@@ -11292,8 +11320,8 @@ trigger payment_intents.member_not_joined_member_id CREATE TRIGGER member_not_jo
 trigger payment_intents.payment_intents_end_notice CREATE TRIGGER payment_intents_end_notice AFTER UPDATE OF status ON public.payment_intents FOR EACH ROW WHEN (((old.status IS DISTINCT FROM new.status) AND ((old.status = 'created'::text) OR (new.status = 'captured'::text)))) EXECUTE FUNCTION payment_intent_ends_notice()
 trigger payment_intents.payment_intents_ledger_matches CREATE TRIGGER payment_intents_ledger_matches BEFORE INSERT OR UPDATE OF ledger_entry_id, workspace_id, member_id, amount_cents ON public.payment_intents FOR EACH ROW EXECUTE FUNCTION payment_intents_ledger_matches()
 trigger payment_intents.realtime_deletion_signal CREATE TRIGGER realtime_deletion_signal AFTER DELETE ON public.payment_intents REFERENCING OLD TABLE AS old_rows FOR EACH STATEMENT EXECUTE FUNCTION realtime_deletion_signal()
-trigger payment_intents.session_deposits_on_capture CREATE TRIGGER session_deposits_on_capture AFTER UPDATE OF status ON public.payment_intents FOR EACH ROW WHEN (((new.status = 'captured'::text) AND (old.status IS DISTINCT FROM 'captured'::text) AND (new.claim_withdrawn_at IS NOT NULL) AND (new.claimed_invoice_ids IS NOT NULL))) EXECUTE FUNCTION session_deposits_on_capture()
-trigger payment_intents.session_place_purchases_on_capture CREATE TRIGGER session_place_purchases_on_capture AFTER UPDATE OF status ON public.payment_intents FOR EACH ROW WHEN (((new.status = 'captured'::text) AND (old.status IS DISTINCT FROM 'captured'::text) AND (new.claim_withdrawn_at IS NOT NULL) AND (new.claimed_invoice_ids IS NOT NULL))) EXECUTE FUNCTION session_place_purchases_on_capture()
+trigger payment_intents.session_deposits_on_capture CREATE TRIGGER session_deposits_on_capture AFTER UPDATE OF status ON public.payment_intents FOR EACH ROW WHEN (((new.status = 'captured'::text) AND (old.status IS DISTINCT FROM 'captured'::text) AND (old.status IS DISTINCT FROM 'reversed'::text) AND (new.claim_withdrawn_at IS NOT NULL) AND (new.claimed_invoice_ids IS NOT NULL))) EXECUTE FUNCTION session_deposits_on_capture()
+trigger payment_intents.session_place_purchases_on_capture CREATE TRIGGER session_place_purchases_on_capture AFTER UPDATE OF status ON public.payment_intents FOR EACH ROW WHEN (((new.status = 'captured'::text) AND (old.status IS DISTINCT FROM 'captured'::text) AND (old.status IS DISTINCT FROM 'reversed'::text) AND (new.claim_withdrawn_at IS NOT NULL) AND (new.claimed_invoice_ids IS NOT NULL))) EXECUTE FUNCTION session_place_purchases_on_capture()
 trigger payment_intents.zy_rest_delete CREATE TRIGGER zy_rest_delete BEFORE DELETE ON public.payment_intents FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND (current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (old.workspace_id)::text))) EXECUTE FUNCTION business_rest_guard()
 trigger payment_intents.zy_rest_insert CREATE TRIGGER zy_rest_insert BEFORE INSERT ON public.payment_intents FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND (current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (new.workspace_id)::text))) EXECUTE FUNCTION business_rest_guard()
 trigger payment_intents.zy_rest_truncate CREATE TRIGGER zy_rest_truncate BEFORE TRUNCATE ON public.payment_intents FOR EACH STATEMENT EXECUTE FUNCTION business_rest_guard_truncate()

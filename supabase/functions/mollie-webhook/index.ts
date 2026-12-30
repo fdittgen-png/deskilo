@@ -17,14 +17,22 @@
 // amount, the method the intent was opened for (a Wero intent settles
 // only a Wero payment), and a live payment under a live key (#3905: a
 // test-mode payment never credits a ledger). Anything else is refused and
-// nothing is credited (_shared/mollie_payment_rules.ts). A paid payment shown charged back
-// or refunded is recorded as reversed instead.
+// nothing is credited (_shared/mollie_payment_rules.ts).
+//
+// Mollie reports a refund and a chargeback as it reports a payment: by the
+// payment's id only. Every report of a paid payment therefore settles it first,
+// which credits once whoever comes first, and then reads its refunds and
+// chargebacks and keeps each one by its own number. So a refund that is told
+// before the payment never hides it, and a report that was missed heals with
+// the next one.
 
 import { env as readEnv, KEYS } from "../_shared/config.ts";
 import { configOf } from "../_shared/webhook_guard.ts";
 import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { mollieApi } from "../_shared/providers.ts";
-import { type Intent, mismatch, reversalOf } from "../_shared/mollie_payment_rules.ts";
+import { type Intent, mismatch, reversalsOf } from "../_shared/mollie_payment_rules.ts";
+import { readMollieAdjustments } from "../_shared/mollie_adjustments.ts";
+import { keepReport } from "../_shared/payment_adjustments.ts";
 import { allowsTestPayments } from "../_shared/test_payments.ts";
 import { attachOrder, INTENT_KEY, intentIdOf, provisionalIntent } from "../_shared/provisional_intent.ts";
 import { type LateKind, tookLate } from "../_shared/late_payment.ts";
@@ -53,6 +61,9 @@ async function apiKey(
   );
   return stored.api_key ?? env("MOLLIE_API_KEY") ?? "";
 }
+
+/** The attempt a report belongs to. */
+type Known = Intent & { id: string };
 
 const respond = (body: string, status: number) => new Response(body, { status });
 
@@ -98,10 +109,10 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
   const byOrderOnce = () =>
     admin
       .from("payment_intents")
-      .select("workspace_id, provider, amount_cents, currency, reference")
+      .select("id, workspace_id, provider, amount_cents, currency, reference")
       .in("provider", ["mollie", "wero"])
       .eq("order_id", paymentId)
-      .maybeSingle<Intent>();
+      .maybeSingle<Known>();
   const { data: byOrder, error: lookupError } = await byOrderOnce();
   if (lookupError) {
     logLine("error", FN, "intent_lookup_failed");
@@ -111,11 +122,11 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
   // payment yet: the webhook address names it, and the payment is attached
   // once Mollie, asked with the business's own key, confirms the payment
   // carries that intent.
-  let intent: Intent | null = byOrder;
+  let intent: Known | null = byOrder;
   let attach: string | null = null;
   const named = intentIdOf(new URL(req.url).searchParams.get("intent"));
   if (!intent) {
-    const provisional = await provisionalIntent<Intent & { id: string }>(
+    const provisional = await provisionalIntent<Known>(
       admin,
       ["mollie", "wero"],
       named,
@@ -180,7 +191,7 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
   // a payment that is not the intent's goes on below, where it is refused
   const paidNow = payment.status === "paid";
   if (!paidNow || !mismatch(intent, payment, key, deps.allowTest())) {
-    const kind = !paidNow ? "none" : (reversalOf(payment)?.split(" ")[0] ?? "payment") as LateKind;
+    const kind = !paidNow ? "none" : (reversalsOf(payment)[0]?.reason.split(" ")[0] ?? "payment") as LateKind;
     if (await tookLate(admin, FN, { provider: intent.provider, number: paymentId, kind, intent: attach })) return respond("ok", 200);
   }
   if (attach) {
@@ -210,21 +221,6 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
       logLine("error", FN, "payment_does_not_match_the_intent", { paymentId, why });
       return respond(`mismatch_${why}`, 409);
     }
-    // #3905 -- charged back or refunded: recorded as reversed, never settled.
-    const reversal = reversalOf(payment);
-    if (reversal) {
-      const { error: markError } = await admin.rpc("mark_payment_reversed", {
-        p_provider: settleProvider,
-        p_order_id: paymentId,
-        p_reason: reversal,
-      });
-      if (markError) {
-        logLine("error", FN, "reversal_record_failed", { error: describeError(markError) });
-        return respond("reversal_record_failed", 500);
-      }
-      logLine("info", FN, "payment_reversed", { paymentId, reversal });
-      return respond("ok", 200);
-    }
     const { error } = await admin.rpc("settle_online_payment", {
       p_provider: settleProvider,
       p_order_id: paymentId,
@@ -236,6 +232,17 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
       return respond("settle_failed", 500);
     }
     logLine("info", FN, "payment_settled", { paymentId, settleProvider });
+    let reading;
+    try {
+      reading = await readMollieAdjustments(deps.fetch, key, paymentId);
+    } catch (e) {
+      // The settlement above stands; Mollie reports again and only the lists are read anew.
+      logLine("error", FN, "lists_read_failed", { error: describeError(e) });
+      return respond("lists_read_failed", 500);
+    }
+    if (!(await keepReport(admin, FN, { id: intent.id, provider: settleProvider, order_id: paymentId }, reading, reversalsOf(payment)))) {
+      return respond("reversal_record_failed", 500);
+    }
   } else if (["failed", "canceled", "expired"].includes(status)) {
     // Only a `created` intent becomes failed: a captured one keeps its money.
     const { error: failedError } = await admin.rpc("mark_payment_failed", {
