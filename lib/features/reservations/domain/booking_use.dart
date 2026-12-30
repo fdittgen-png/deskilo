@@ -5,6 +5,7 @@
 // rebalance_member_credits); no figure is invented here, only counted from what the statement and the carnets answer.
 import 'dart:math' as math;
 
+import '../../../core/time/half_day_rule.dart';
 import '../../../core/time/workspace_calendar.dart';
 import '../../money/domain/statement.dart';
 
@@ -18,38 +19,44 @@ class HalfDayCount {
   /// The clock and the working hours of the business.
   final WorkspaceCalendar calendar;
 
-  /// Whether places are booked by the hour: then the hours of a day are added up, else its halves are counted.
+  /// Whether places are booked by the hour: then the hours of a day are added up, else the day is counted by its halves.
   final bool byTheHour;
 
   /// Whether a booking wholly outside the working hours counts nothing.
   final bool outsideIsFree;
 
+  /// The half-days the bookings [some] use on each day; whether one counts is judged [among] all the person holds. By
+  /// halves a booking belongs to each of its days, by the hour to the day it begins on.
+  Map<DateTime, int> byDay(Iterable<CountedBooking> some, {required List<CountedBooking> among}) {
+    final counted = [
+      for (final b in some)
+        if (b.usesHalfDays && _counts(b, among)) b,
+    ];
+    if (!byTheHour) {
+      final rule = calendar.halfDays;
+      final parts = <DateTime, List<DayPart>>{};
+      for (final b in counted) {
+        for (final part in rule.partsOf(b.start, b.end)) {
+          (parts[part.day] ??= []).add(part);
+        }
+      }
+      return parts.map((day, ofDay) => MapEntry(day, rule.halfDaysOf(ofDay)));
+    }
+    final minutes = <DateTime, int>{};
+    for (final b in counted) {
+      minutes.update(calendar.dateOf(b.start), (sum) => sum + b.end.difference(b.start).inMinutes,
+          ifAbsent: () => b.end.difference(b.start).inMinutes);
+    }
+    return minutes.map((day, n) => MapEntry(day, (n / (calendar.workHours.halfDayHours * 60)).ceil().clamp(1, 2)));
+  }
+
   /// The half-days [booking] adds to its day, beside the [others] the same person holds: a second booking of a morning
   /// adds none, and by the hour a day never counts more than two.
   int added(CountedBooking booking, Iterable<CountedBooking> others) =>
-      math.max(0, _unitsOf([...others, booking], booking) - _unitsOf([...others], booking));
+      math.max(0, _unitsOf([...others, booking]) - _unitsOf([...others]));
 
-  /// The half-days of the day [of] starts on.
-  int _unitsOf(List<CountedBooking> held, CountedBooking of) {
-    final hours = calendar.workHours;
-    final day = calendar.dateOf(of.start);
-    final counted = [
-      for (final b in held)
-        if (b.usesHalfDays && calendar.dateOf(b.start) == day && _counts(b, held)) b,
-    ];
-    if (counted.isEmpty) return 0;
-    if (!byTheHour) {
-      return {for (final b in counted) _minuteOfDay(b.start) < hours.halfBoundaryMinutes}.length;
-    }
-    final minutes = counted.fold(0, (sum, b) => sum + b.end.difference(b.start).inMinutes);
-    return (minutes / (hours.halfDayHours * 60)).ceil().clamp(1, 2);
-  }
-
-  /// The minute of its day [instant] falls on, on the clock of the business.
-  int _minuteOfDay(DateTime instant) {
-    final wall = calendar.wall(instant);
-    return wall.hour * 60 + wall.minute;
-  }
+  /// The half-days of all days the bookings [held] use.
+  int _unitsOf(List<CountedBooking> held) => byDay(held, among: held).values.fold(0, (sum, n) => sum + n);
 
   /// Whether [b] counts: always when it touches the working hours; outside them never where such bookings are free, and
   /// otherwise only when the person has no other booking in the hours of that day.

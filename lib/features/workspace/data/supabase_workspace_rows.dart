@@ -67,6 +67,7 @@ mixin SupabaseWorkspaceRows {
     invitationTemplate: row['invitation_template'] as String? ?? '',
     vatRegime: row['vat_regime'] as String? ?? 'not_subject',
     vatRegimeConfirmedAt: JsonReader.of(row, context: 'workspace').dateTimeOrNull('vat_regime_confirmed_at'),
+    wholeDayCountsTwoFrom: JsonReader.of(row, context: 'workspace').dateTimeOrNull('whole_day_counts_two_from'),
     vatId: row['vat_id'] as String? ?? '',
     legalId: row['legal_id'] as String? ?? '',
     taxExemptionReason: row['tax_exemption_reason'] as String? ?? '',
