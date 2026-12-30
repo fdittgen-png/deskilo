@@ -317,6 +317,14 @@ KnownRefusal? knownRefusalOf(Object error) {
   return null;
 }
 
+/// The sentence of the topic whose own file knows [error]: each topic has codes that no other one has.
+String? _topicText(AppLocalizations l10n, Object error) =>
+    componentRefusalText(l10n, error) ??
+    otherServerRefusalText(l10n, error) ??
+    businessRestRefusalText(l10n, error) ??
+    chosenDateRefusalText(l10n, error) ??
+    roleRefusalText(l10n, error);
+
 /// The sentence for [error] when it is a known refusal, or a server that was
 /// too slow and undid everything, else null — the caller keeps its own text
 /// for everything else.
@@ -324,11 +332,7 @@ KnownRefusal? knownRefusalOf(Object error) {
 /// While the app is filmed ([filming]) a refusal that names people names them as the pages do.
 String? knownRefusalText(AppLocalizations l10n, Object error, {bool filming = false}) =>
     _tooSlowText(l10n, error) ??
-    componentRefusalText(l10n, error) ??
-    otherServerRefusalText(l10n, error) ??
-    businessRestRefusalText(l10n, error) ??
-    chosenDateRefusalText(l10n, error) ??
-    roleRefusalText(l10n, error) ??
+    _topicText(l10n, error) ??
     _featureText(l10n, error, filming: filming) ??
     switch (knownRefusalOf(error)) {
       KnownRefusal.permission => l10n.refusalPermission,
