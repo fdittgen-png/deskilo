@@ -3,7 +3,7 @@
 -- Who waits to be let in is let in by the join decision, and so is somebody who left and is taken back. Each row below
 -- is one business with its own rule for joining, one person who asks and one who left. Rolled back.
 begin;
-select plan(61);
+select plan(70);
 
 create or replace function pg_temp.uid(p text) returns uuid language sql immutable as $$ select md5('joins-' || p)::uuid $$;
 create or replace function pg_temp.act(p text, p_assistant boolean default false) returns void language sql as $$
@@ -100,7 +100,12 @@ begin
   insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
   select pg_temp.uid(u), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', u || '@joins.test', '',
          now(), now(), now() from unnest(array['owner', 'admin', 'member', 'first', 'login']) u;
-  perform pg_temp.biz('free', null, false, true, true);
+  perform pg_temp.biz('neither', null, false, true, false);
+  perform pg_temp.biz('status only', null, false, true, true);
+  perform pg_temp.biz('join only', 1, false, true, false);
+  perform pg_temp.biz('both', 1, false, true, true);
+  perform pg_temp.biz('switched', null, false, true, true);
+  perform pg_temp.biz('switched two', null, false, true, true);
   perform pg_temp.biz('alone', 1, false, false, false);
   perform pg_temp.biz('alone two', 2, false, false, false);
   perform pg_temp.biz('one', 1, false, true, true);
@@ -156,8 +161,30 @@ select is(public.apply_member_term_change(pg_temp.uid('plan-' || s)), 'refused',
   from unnest(array['paused', 'active']) s;
 
 -- ── somebody who left is taken back ──
-select is(pg_temp.ask('free', 'admin', 'login', 'active'), 'pending false', 'a business that confirms no joining: at once, with a change of status confirmed or not');
-select is(pg_temp.terms('free', 'login'), 'active f none J-5 100 0', 'as a new member');
+-- which of the two rules the business has: the join decision alone where joining is confirmed, else the change of status
+select is(concat_ws(', ', pg_temp.ask(b, 'admin', 'login', 'active'), pg_temp.open(b, 'login'), pg_temp.terms(b, 'login')), want, 'asked, ' || b || ' confirmed')
+  from (values ('neither', 'pending false, none, active f none J-5 100 0'),
+               ('join only', 'pending true with its request, member_join, pending t active 1 J-5 60 1'),
+               ('status only', 'pending true with its request, member_status_change, exited t active 1 J-5 60 1'),
+               ('both', 'pending true with its request, member_join, pending t active 1 J-5 60 1')) c(b, want);
+select is(concat_ws(', ', pg_temp.ask('status only', 'owner', 'login', 'active'), pg_temp.open('status only', 'login')),
+  'pending true with its request, member_status_change', 'asked twice, a return that waits as a change of status stays one request');
+select is(concat_ws(', ', pg_temp.say(b, 'owner', 'login', true, t), pg_temp.open(b, 'login'), pg_temp.terms(b, 'login')),
+          'said, none, active f none J-5 100 0', 'one confirmation lets the person in as a new member, ' || b || ' confirmed')
+  from (values ('join only', 'member_join'), ('status only', 'member_status_change'), ('both', 'member_join')) c(b, t);
+select is(concat_ws(', ', pg_temp.ask('status only', 'admin', 'nologin', 'active'),
+    pg_temp.say('status only', 'owner', 'nologin', false, 'member_status_change'), pg_temp.terms('status only', 'nologin')),
+  'pending true with its request, said, exited f none 1 J-6 60 1', 'declined as a change of status, the person is as they were');
+-- the business begins to confirm joining while such a request waits: the join decision holds
+do $$
+begin
+  perform pg_temp.ask(b, 'admin', 'login', 'active') from unnest(array['switched', 'switched two']) b;
+  insert into public.validation_policies (workspace_id, event_type, required_count, admins_may_validate)
+  values (pg_temp.ws('switched'), 'member_join', 1, true), (pg_temp.ws('switched two'), 'member_join', 2, true);
+end $$;
+select is(concat_ws(', ', pg_temp.say(b, 'owner', 'login', true, 'member_status_change'), pg_temp.open(b, 'login'), pg_temp.terms(b, 'login')), want, n)
+  from (values ('switched', 'said, none, active f none J-5 100 0', 'joining confirmed since, one yes: the confirmation is that yes'),
+               ('switched two', 'said, member_join, pending t active 1 J-5 60 1', 'joining confirmed since, two yeses: the join request waits for the second')) c(b, want, n);
 select is(pg_temp.ask('alone', 'owner', w, 'active') || ', ' || pg_temp.status('alone', w),
           'pending false, active', format('an owner alone: at once (%s)', w)) from unnest(array['login', 'nologin']) w;
 select is(pg_temp.terms('alone', 'login') || ' / ' || pg_temp.terms('alone', 'nologin'),

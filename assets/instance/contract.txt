@@ -8497,7 +8497,7 @@ routine public.request_marks_subject_left() -> trigger | function | definer | vo
 routine public.request_matrix_change(p_workspace_id uuid, p_role text, p_permissions text[]) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:288b4d276d47
 routine public.request_matrix_permission(p_workspace_id uuid, p_role text, p_permission text, p_enabled boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:bab26f47cfd6
 routine public.request_mcp_eligibility() -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5499a8467624
-routine public.request_member_status_change(p_member_id uuid, p_status text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f631894018b5
+routine public.request_member_status_change(p_member_id uuid, p_status text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:bf028467e7b5
 routine public.request_party_link_v1(p_workspace_id uuid, p_kind text, p_subject_id uuid, p_code text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8c7718e2203d
 routine public.request_payment_term_profile_change(p_member_id uuid, p_profile_id uuid, p_reason text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:de847b125f8e
 routine public.request_payment_terms_change(p_member_id uuid, p_terms jsonb, p_reason text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:249183678dba

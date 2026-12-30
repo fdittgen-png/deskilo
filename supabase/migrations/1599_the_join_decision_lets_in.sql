@@ -159,8 +159,9 @@ begin
   v_payload := jsonb_build_object('member_id', p_member_id, 'before', v_m.status, 'after', p_status);
   if v_id is not null then
     v_answer := jsonb_build_object('pending', true, 'event_id', v_id);
-  elsif v_m.status = 'exited' and p_status = 'active' then
-    -- the join decision alone: a business that also confirms a change of status is not asked twice
+  elsif v_m.status = 'exited' and p_status = 'active'
+        and (public.validation_requires(v_ws, 'member_join', 0) or not public.validation_requires(v_ws, 'member_status_change', 0)) then
+    -- where joining is confirmed, the join decision alone; where only a change of status is, the return waits as one below
     v_answer := public.member_taken_back(p_member_id, v_actor.id);
     if not public.validation_requires(v_ws, 'member_join', 0) then
       perform public.record_applied_event(v_ws, 'member_status_change', v_actor.id, p_member_id, v_payload);

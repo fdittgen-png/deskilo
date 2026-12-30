@@ -119,6 +119,73 @@ void main() {
     }
   });
 
+  /// Sets whether joining is confirmed, by one yes, beside what [open] confirms.
+  void joinConfirmed({required bool on}) {
+    final rule = fixture.events.policies.first;
+    fixture.events.policies.removeWhere((p) => p.eventType == EventType.memberJoin.dbName);
+    if (on) fixture.events.policies.add(rule.copyWith(eventType: EventType.memberJoin.dbName));
+  }
+
+  /// The open requests about the membership of [id].
+  List<WorkspaceEvent> openFor(String id) => [
+    for (final e in fixture.events.events)
+      if (e.isPending &&
+          e.subjectMemberId == id &&
+          const {EventType.memberJoin, EventType.memberStatusChange}.contains(e.type))
+        e,
+  ];
+
+  for (final (join, status, joinSince, waitsAs) in const [
+    (false, false, false, null),
+    (true, false, true, EventType.memberJoin),
+    (false, true, false, EventType.memberStatusChange),
+    (true, true, true, EventType.memberJoin),
+    (false, true, true, EventType.memberStatusChange),
+  ]) {
+    test('a return with joining confirmed: $join, later: $joinSince, a change of status confirmed: $status', () async {
+      final confirmed = {if (status) EventType.memberStatusChange};
+      open(DemoPersona.admin, confirmed: confirmed);
+      joinConfirmed(on: join);
+      final id = ordinary().id;
+      final at = fixture.workspaces.otherMembers.indexWhere((m) => m.id == id);
+      fixture.workspaces.otherMembers[at] = person(id).copyWith(isAdmin: true, status: MemberStatus.exited);
+      final asked = fixture.workspaces.updateMemberStatus(id, MemberStatus.active);
+      if (waitsAs == null) {
+        await asked;
+      } else {
+        await expectLater(asked, throwsA(isA<PendingValidationException>()));
+        expect(openFor(id).map((e) => e.type), [waitsAs]);
+        expect(person(id).status, waitsAs == EventType.memberJoin ? MemberStatus.pending : MemberStatus.exited);
+        expect(person(id).isAdmin, isTrue);
+        open(DemoPersona.owner, confirmed: confirmed);
+        joinConfirmed(on: joinSince);
+        await fixture.events.respond(openFor(id).single.id, accept: true);
+      }
+      expect(openFor(id), isEmpty);
+      expect(person(id).status, MemberStatus.active);
+      expect(person(id).isAdmin, isFalse);
+    });
+  }
+
+  test('a change of status is confirmed for nobody who waits: the request stays open and is declined', () async {
+    const confirmed = {EventType.memberStatusChange};
+    open(DemoPersona.admin, confirmed: confirmed);
+    final id = ordinary().id;
+    await expectLater(
+      fixture.workspaces.updateMemberStatus(id, MemberStatus.paused),
+      throwsA(isA<PendingValidationException>()),
+    );
+    await fixture.workspaces.applyMemberStatus(id, MemberStatus.pending);
+    open(DemoPersona.owner, confirmed: confirmed);
+    final request = openFor(id).single.id;
+    await expectLater(fixture.events.respond(request, accept: true), _refusedWith(DkCode.dkm02));
+    expect(openFor(id).single.id, request);
+    expect(person(id).status, MemberStatus.pending);
+    await fixture.events.respond(request, accept: false);
+    expect(openFor(id), isEmpty);
+    expect(person(id).status, MemberStatus.pending);
+  });
+
   test('an owner is not paused, and who left is not either', () async {
     open(DemoPersona.admin);
     final all = [fixture.workspaces.myMember, ...fixture.workspaces.otherMembers];
