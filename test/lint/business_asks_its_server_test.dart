@@ -44,6 +44,7 @@ const _mayAskTheOwnServer = {
   'settingsSetProvider': 'It hears the memberships only as a sign to read again; the values come from the server of the business.',
   'withdrawalPortProvider': 'Without a business it reads what the person bought themselves, which the own server holds.',
   'classDirectoryProvider': 'Without a business it lists the classes the person can find, which the own server holds.',
+  'workspaceClockProvider': 'It asks who runs the installation only for a business that has no connected server.',
   'businessDecisionsProvider': 'It counts for the summary of the businesses on the own server only.',
   'houseBirthProvider': 'Houses are kept on the own server only as long as their whole page asks there.',
   'houseWelcomesProvider': 'Houses are kept on the own server only as long as their whole page asks there.',
