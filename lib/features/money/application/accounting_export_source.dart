@@ -17,6 +17,7 @@ import '../domain/accounting_source_queries.dart';
 import '../domain/accounting_source_snapshot.dart';
 import '../domain/accounting_view.dart';
 import '../domain/archive_bundle.dart';
+import '../domain/export_reach.dart';
 import '../domain/export_year.dart';
 import 'generic_journal_export.dart';
 import 'journal_completeness.dart';
@@ -82,17 +83,6 @@ typedef AccountingExportInput = ({
   List<GenericJournal> archiveYears,
 });
 
-/// #2376 — the day of the latest document the person exports, on the same
-/// clock the export year is taken from: the posted formats read the fiscal
-/// year that holds it.
-DateTime? _latestDay(List<Invoice> invoices) {
-  if (invoices.isEmpty) return null;
-  final last = invoices
-      .map((i) => i.issuedAt)
-      .reduce((a, b) => a.isAfter(b) ? a : b);
-  return DateTime(last.year, last.month, last.day);
-}
-
 class AccountingExportSource {
   const AccountingExportSource(this._source, this._journal);
 
@@ -102,14 +92,15 @@ class AccountingExportSource {
   final GenericJournalExport Function() _journal;
 
   /// The journal of [year] on [profiles] without names or parties: what a
-  /// posted format would be written from, or why none can be.
+  /// posted format would be written from, or why none can be; read to the later of the documents and [lastTillSale].
   Future<GenericJournal> check({
     required String workspaceId,
     required int year,
     required List<Invoice> invoices,
     required List<BookProfile> profiles,
+    DateTime? lastTillSale,
   }) async => refusedWhenEmpty(
-    await _journal().read(workspaceId, profiles, year, asOf: _latestDay(invoices)),
+    await _journal().read(workspaceId, profiles, year, asOf: exportLastDay(invoices, lastTillSale)),
     invoices,
   );
 
@@ -158,6 +149,7 @@ class AccountingExportSource {
     required String country,
     required int year,
     required List<Invoice> invoices,
+    DateTime? lastTillSale,
   }) async {
     final books = await exportYearBooks(
       _source,
@@ -181,7 +173,8 @@ class AccountingExportSource {
         archiveYears: const <GenericJournal>[],
       );
     }
-    final asOf = _latestDay(invoices);
+    // #2376 — the posted formats read the fiscal year that holds the last document or sale at the till
+    final asOf = exportLastDay(invoices, lastTillSale);
     if (need.archive) {
       final years = await _journal().readArchiveYears(
         workspaceId,

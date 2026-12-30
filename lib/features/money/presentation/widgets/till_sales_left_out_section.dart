@@ -37,9 +37,12 @@ List<String> tillSalesLeftOutSentences(
 /// The sales at the till that [period] leaves out. Nothing where there are none; while they are read, and when they cannot
 /// be read, it says that instead of standing empty. A business without a till is not told that its sales are being counted.
 class TillSalesLeftOutSection extends ConsumerWidget {
-  const TillSalesLeftOutSection({required this.period, this.heading, this.books = false, this.documents = false, super.key});
+  const TillSalesLeftOutSection({required this.period, this.heading, this.books = false, this.documents = false, this.counted, super.key});
 
   final TillSalesPeriod period;
+
+  /// What the page counted itself, for a file that holds a part of the till; null asks the server for [period].
+  final List<TillSalesLeftOut>? counted;
 
   /// Whether the page reads the books, which hold the closed days of the till.
   final bool books;
@@ -61,6 +64,7 @@ class TillSalesLeftOutSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    if (counted case final counted?) return _said(context, ref, counted);
     final provider = switch ((books, documents)) {
       (true, _) => tillSalesNotInBooksProvider(period),
       (_, true) => tillSalesNotInDocumentsProvider(period),
@@ -82,6 +86,12 @@ class TillSalesLeftOutSection extends ConsumerWidget {
       if (!featureOn(ref.watch(enabledFeatureKeysProvider), _tillSessions, byDefault: false)) return const SizedBox.shrink();
       return _framed(context, const ValueKey('till-sales-left-out-reading'), [Text(l10n.tillSalesLeftOutReading)]);
     }
+    return _said(context, ref, left);
+  }
+
+  /// The sentences for [left] with the way to the day reports; nothing where nothing is left out.
+  Widget _said(BuildContext context, WidgetRef ref, List<TillSalesLeftOut> left) {
+    final l10n = context.l10n;
     if (left.isEmpty) return const SizedBox.shrink();
     final open = _dayReports(context, ref);
     return _framed(context, const ValueKey('till-sales-left-out'), [

@@ -4,5 +4,9 @@
   "tillCorrectionsLeftOut": "{count, plural, one{{count} correction à la caisse, qui a repris {amount}, n’est pas comprise ici.} other{{count} corrections à la caisse, qui ont repris {amount} au total, ne sont pas comprises ici.}}",
   "tillSalesLeftOutReading": "Comptage des ventes à la caisse…",
   "tillSalesLeftOutUnread": "Les ventes à la caisse n’ont pas pu être lues. On ne sait donc pas combien il en manque ici.",
-  "tillSalesLeftOutOpen": "Ouvrir les rapports de journée"
+  "tillSalesLeftOutOpen": "Ouvrir les rapports de journée",
+  "exportTillUnread": "Les ventes à la caisse n’ont pas pu être lues. On ne sait donc pas s’il y a quelque chose à exporter. Réessayez.",
+  "exportTillYearUnread": "Les ventes à la caisse n’ont pas pu être lues. Voici les fichiers de {year}, l’année de la dernière facture. Une année plus récente où seule la caisse a vendu manquerait ici.",
+  "exportNoInvoiceInYear": "Il n’y a aucune facture en {year}. Ce fichier est établi à partir des factures et ne contiendrait aucune vente à la caisse.",
+  "handoffTillLines": "{count, plural, one{{count} ligne pour la caisse} other{{count} lignes pour la caisse}}"
 }

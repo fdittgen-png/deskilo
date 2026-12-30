@@ -108,7 +108,7 @@ begin
       history = o.history || jsonb_build_array(jsonb_build_object('version', o.version, 'revision', o.document_revision, 'payload', o.payload,
         'digest', o.digest, 'proposed_at', o.proposed_at, 'reason', o.reason)),
       version = o.version + 1, document_revision = p_revision, payload = v_terms, digest = v_digest, state = 'proposed', reason = '',
-      billing_link_id = v_pair.billing_link_id, party_link_id = v_pair.party_link_id, proposed_by = v_me, proposed_at = now(),
+      billing_link_id = v_pair.billing_link_id, party_link_id = v_pair.party_link_id, proposed_by = v_me, proposed_at = public.business_now(v_row.workspace_id),
       proposed_request_id = p_request_id, answered_by = null, answered_at = null, answered_request_id = null
      where o.id = v_row.id returning * into v_row;
     v_row := public.interworkspace_take_over(v_row.id, null);

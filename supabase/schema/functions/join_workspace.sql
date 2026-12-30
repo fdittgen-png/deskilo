@@ -82,8 +82,7 @@ begin
     select m.id into v_returning from public.members m
      where m.workspace_id = ws_id and m.user_id = auth.uid() and m.status = 'exited';
     if v_returning is not null then
-      perform public.member_return_as_new(v_returning);
-      update public.members set is_admin = v_admin where id = v_returning;
+      perform public.member_return_asked(v_returning);
     end if;
     insert into public.members (workspace_id, user_id, is_admin, status, origin,
                                 subscription_pct, overage_policy)
@@ -92,7 +91,7 @@ begin
     on conflict (workspace_id, user_id) do update
       set status = case when public.members.status = 'exited'
                         then 'pending' else public.members.status end,
-          is_admin = public.members.is_admin or excluded.is_admin
+          is_admin = public.members.is_admin or (v_returning is null and excluded.is_admin)
     returning id into v_member_id;
     -- A re-join of an EXITED membership keeps the origin it already
     -- had: somebody who founded the space and left did not become an
@@ -145,7 +144,7 @@ begin
       (workspace_id, type, action, actor_member_id, subject_member_id,
        payload, status)
     values (ws_id, 'member_join', 'submitted', v_member_id, v_member_id,
-            jsonb_build_object('as_admin', v_admin, 'claimed', v_bound is not null,
+            jsonb_build_object('as_admin', v_admin, 'claimed', v_bound is not null, 'returning', v_returning is not null,
               'also_prod_asked', v_also_prod,
               'also_prod_given', v_prod_joined),
             'pending');

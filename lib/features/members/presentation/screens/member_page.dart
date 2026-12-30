@@ -66,7 +66,8 @@ class MemberPage extends ConsumerWidget {
     final l10n = context.l10n;
     final membersAsync = ref.watch(workspaceMembersProvider);
     final member = membersAsync.settled
-        ?.where((m) => m.id == memberId)
+        ?.withCustomers
+        .where((m) => m.id == memberId)
         .firstOrNull;
     final names = ref.watch(memberNamesProvider);
     final name = shownMemberName(context, names, memberId);
@@ -129,6 +130,7 @@ class _MemberPageBody extends ConsumerWidget {
         isSelf: facts.isSelf,
         memberActive: facts.active,
         memberIsKiosk: member.isKiosk,
+        memberIsCustomer: member.isOnlyCustomer,
         canAdmin: facts.administers,
         canGiveRoles: facts.may(WorkspacePermission.manageRoles),
         rolesOn: facts.on(WorkspaceFeature.roleAssignment),
@@ -227,7 +229,8 @@ class _MemberPageBody extends ConsumerWidget {
 
     // ---- the admin groups: every row carries its CURRENT value.
     final membership = memberMembershipTiles(c);
-    final booking = memberBookingTiles(c);
+    // who is only a customer books nothing and holds no share of a membership
+    final booking = member.isOnlyCustomer ? const <Widget>[] : memberBookingTiles(c);
     final billing = memberBillingTiles(c);
     final access = memberAccessTiles(c);
     final groups = <(String, List<Widget>)>[
@@ -263,7 +266,7 @@ class _MemberPageBody extends ConsumerWidget {
                 _actionGrid(quickActions),
               ],
               // Beside the members' table the money is its own tab.
-              if (framed) MemberMoneyCard(memberId: member.id, isSelf: isSelf),
+              if (framed && !member.isOnlyCustomer) MemberMoneyCard(memberId: member.id, isSelf: isSelf),
               const SizedBox(height: AppSpacing.md),
               MemberNowCard(
                 info: info,

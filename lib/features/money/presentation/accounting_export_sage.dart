@@ -50,7 +50,9 @@ extension SageAccountingExports on AccountingExportRun {
       sellerCountry: country,
     );
     if (!context.mounted) return;
-    final name = sageFileName(year, invoices.last.issuedAt.month);
+    // a year in which only the till sold is named by its last sale
+    final sold = invoices.any((i) => i.issuedAt.year == year) ? null : till.lastSale;
+    final name = sageFileName(year, (sold ?? invoices.last.issuedAt).month);
     // The workspace's reference was read once at the start of the run.
     final reference = taxReference;
     final journal = posted;

@@ -188,6 +188,54 @@ class DemoTillFigures {
     );
   }
 
+  /// The till from [from] to [to] day by day, by the server's rule: one entry for each closed day of a till, for each day of
+  /// a till nobody closed and for each correction, with its rates.
+  TillVatDays vatDays(DateTime from, DateTime to) {
+    final numbers = {for (final r in _finished) r.id: r.number};
+    final docs = <(String, DateTime, String), List<DemoTillReceipt>>{};
+    for (final r in _finished) {
+      final day = _dayOf(r);
+      if (day.isBefore(from) || day.isAfter(to)) continue;
+      final close = (_drawer?.closedDays ?? const <DayReport>[])
+          .where((d) => _drawer!.receiptsOf(d.dayCloseId).contains(r.number))
+          .firstOrNull;
+      final own = r.kind == 'correction' ? r.number : close?.number ?? '';
+      docs.putIfAbsent((own, day, _tillOf(r)), () => []).add(r);
+    }
+    return TillVatDays(
+      days: [
+        for (final MapEntry(key: (own, day, till), value: receipts) in docs.entries)
+          TillVatDay(
+            day: day,
+            till: till,
+            number: own.isEmpty ? receipts.first.number : own,
+            reverses: numbers[receipts.first.correctsId] ?? '',
+            receipts: receipts.length,
+            currency: _t.currency,
+            open: _drawer != null && !_closed(receipts.first.number, day, sale: receipts.first.kind == 'sale'),
+            rates: _ratesOf(receipts),
+          ),
+      ],
+    );
+  }
+
+  /// The name of the till [r] was made at; a correction stands at the till of its sale.
+  String _tillOf(DemoTillReceipt r) => _drawer?.nameOfTill(r.tillId ?? _s.book[r.correctsId]?.tillId) ?? '';
+
+  /// What [receipts] come to at each rate, the highest first; the category is the business's own.
+  List<TillVatRate> _ratesOf(List<DemoTillReceipt> receipts) {
+    final sums = <num, ({int gross, int tax})>{};
+    for (final s in receipts.expand(_soldOn)) {
+      final seen = sums[s.percent] ?? (gross: 0, tax: 0);
+      sums[s.percent] = (gross: seen.gross + s.gross, tax: seen.tax + s.tax);
+    }
+    return [
+      for (final percent in sums.keys.toList()..sort((a, b) => b.compareTo(a)))
+        if (sums[percent]! case (:final gross, :final tax))
+          (percent: percent.toDouble(), category: '', netCents: gross - tax, grossCents: gross),
+    ];
+  }
+
   /// The first day of every month the till sold or took back something in.
   List<DateTime> get months => {for (final r in _finished) DateTime(_dayOf(r).year, _dayOf(r).month)}.toList()..sort();
 

@@ -49,6 +49,7 @@ class _RecordJoinChoicesState extends ConsumerState<RecordJoinChoices> {
   List<_Choice> _choices(List<Member> members, List<BillingParty> parties, Map<String, String> names, Set<String> joined) {
     final l10n = context.l10n;
     final byId = {for (final p in parties) p.subjectId: p};
+    final numbers = {for (final m in members.onlyCustomers) m.id: m.memberNumber};
     _Choice choice(String id, String name, String what, String? number, BillingParty? party) {
       final words = [name, ?number, if (party != null) ...[party.draft.company, party.draft.city, party.draft.email]];
       return (id: id, name: name, about: [what, recordTag(l10n, '', number), party?.draft.city ?? ''].where((t) => t.isNotEmpty).join(' · '), words: words);
@@ -67,7 +68,7 @@ class _RecordJoinChoicesState extends ConsumerState<RecordJoinChoices> {
           ),
       for (final p in parties)
         if (free(p.subjectId) && !members.any((m) => m.id == p.subjectId))
-          choice(p.subjectId, billingPartyNameText(l10n, p), l10n.personRoleCustomer, null, p),
+          choice(p.subjectId, billingPartyNameText(l10n, p), l10n.personRoleCustomer, numbers[p.subjectId], p),
     ];
   }
 

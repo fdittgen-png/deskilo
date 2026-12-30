@@ -144,13 +144,16 @@ class _MonthOfClasses extends ConsumerWidget {
 
   /// A teacher without a class: what is missing at the customer, or the day the classes are shared from.
   List<Widget> _without(BuildContext context, WidgetRef ref, TeacherHours t) {
-    final why = t.engagementMissing ? context.l10n.heldClassesNoEngagement(_name(ref, t)) : _since(context, t);
+    final missing = t.chosenDate
+        ? context.l10n.heldClassesChosenDate(_name(ref, t))
+        : t.engagementMissing ? context.l10n.heldClassesNoEngagement(_name(ref, t)) : null;
+    final why = missing ?? _since(context, t);
     return [
       if (why != null)
         Padding(
           key: ValueKey('held-classes-why-${t.linkId}'),
           padding: const EdgeInsets.only(top: AppSpacing.sm),
-          child: Text(t.engagementMissing ? why : '${_name(ref, t)} · $why'),
+          child: Text(missing != null ? why : '${_name(ref, t)} · $why'),
         ),
     ];
   }

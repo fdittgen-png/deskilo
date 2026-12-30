@@ -90,7 +90,10 @@ final testBusinessIdsProvider = Provider<Set<String>>((ref) {
 final clockHistoryProvider = FutureProvider.autoDispose.family<ClockHistory, String>((ref, workspaceId) async {
   final date = ref.watch(workspaceClockProvider(workspaceId).future);
   final server = ref.watch(workspaceClockRepositoryProvider);
-  await date; // not before the calls say the date in force
+  await date;
+  if (!ref.mounted) return const ClockHistory();
+  // The clock is known here, the header that follows it perhaps not yet: reading it brings it up to date before the call leaves.
+  ref.read(clockHeaderProvider);
   return server.history(workspaceId);
 }, name: 'clockHistoryProvider');
 

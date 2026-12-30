@@ -87,7 +87,7 @@ begin
   -- 90 days, stale after, none at all otherwise.
   select max(e.recorded_at) into v_export from public.workspace_recovery_evidence e
    where e.workspace_id = p_workspace_id and e.kind = 'export';
-  v_recent := v_export is not null and v_export >= now() - make_interval(days => (public.setting_value(p_workspace_id, 'readiness.recent_export_days') #>> '{}')::int);
+  v_recent := v_export is not null and v_export >= public.business_now(p_workspace_id) - make_interval(days => (public.setting_value(p_workspace_id, 'readiness.recent_export_days') #>> '{}')::int);
   v_out := jsonb_build_array(
     jsonb_build_object('section', 'region_rules', 'actor', 'owner', 'required', true, 'route', '/availability',
       'state', case when coalesce(w.timezone, '') <> '' and coalesce(w.currency_code, '') <> ''
