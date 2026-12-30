@@ -714,6 +714,11 @@ defined,public.party_links,workspace_id,public.workspaces,id,party_links_workspa
 defined,public.party_links,workspace_id hours_shared_by,public.members,workspace_id id,party_links_hours_shared_by_fk,SET NULL (hours_shared_by),NO ACTION,true
 defined,public.party_links,workspace_id requested_by,public.members,workspace_id id,party_links_workspace_id_requested_by_fkey,SET NULL (requested_by),NO ACTION,true
 defined,public.party_links,workspace_id revoked_by,public.members,workspace_id id,party_links_workspace_id_revoked_by_fkey,SET NULL (revoked_by),NO ACTION,true
+defined,public.payment_adjustment_answers,workspace_id,public.workspaces,id,payment_adjustment_answers_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.payment_adjustment_answers,workspace_id adjustment_id,public.payment_adjustments,workspace_id id,payment_adjustment_answers_workspace_id_adjustment_id_fkey,CASCADE,NO ACTION,true
+defined,public.payment_adjustment_answers,workspace_id credit_note_id,public.invoices,workspace_id id,payment_adjustment_answers_workspace_id_credit_note_id_fkey,SET NULL (credit_note_id),NO ACTION,true
+defined,public.payment_adjustment_answers,workspace_id refund_id,public.credit_note_refunds,workspace_id id,payment_adjustment_answers_workspace_id_refund_id_fkey,SET NULL (refund_id),NO ACTION,true
+defined,public.payment_adjustment_answers,workspace_id said_by_member_id,public.members,workspace_id id,payment_adjustment_answers_workspace_id_said_by_member_id_fkey,SET NULL (said_by_member_id),NO ACTION,true
 defined,public.payment_adjustments,workspace_id,public.workspaces,id,payment_adjustments_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.payment_adjustments,workspace_id intent_id,public.payment_intents,workspace_id id,payment_adjustments_workspace_id_intent_id_fkey,CASCADE,NO ACTION,true
 defined,public.payment_credentials,workspace_id,public.workspaces,id,payment_credentials_workspace_id_fkey,CASCADE,NO ACTION,true
