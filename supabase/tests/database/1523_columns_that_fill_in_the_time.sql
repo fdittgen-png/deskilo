@@ -71,6 +71,7 @@ select is((select coalesce(string_agg(col, ' ' order by col collate "C"), '') fr
 select is((select count(*)::int from known), (select count(distinct col)::int from known), 'no column is sorted twice');
 select cmp_ok((select count(*)::int from known where kind like 'the business%'), '<=', 46, 'the columns that wait for the date of the business only become fewer');
 -- the rule sees what it is for
+-- utc-date: planted, to be found
 create table public.zz_planted (at timestamptz default now(), day date default current_date, made timestamptz default clock_timestamp(), plain timestamptz, created_datetime timestamptz default now());
 select is(pg_temp.unsorted(), 'zz_planted.at zz_planted.day zz_planted.made', 'a new column with the time of the server is found, in each way of writing it; one that is given its time is not');
 select * from finish();

@@ -4,6 +4,8 @@
 // `clock_reads_sorted_test.dart`; the lists stand beside it in `test/lint/clock_reads/`.
 import 'dart:io';
 
+import 'lint_sources.dart';
+
 /// The folder of the lists.
 const clockListFolder = 'test/lint/clock_reads';
 
@@ -43,7 +45,7 @@ typedef SortedClock = ({String list, int business, int real, int? branch});
 /// Every line of the lists of the functions that ask for the time. A name that stands twice is an error of the lists.
 Map<String, SortedClock> sortedClocks({String folder = clockListFolder}) {
   final result = <String, SortedClock>{};
-  for (final file in Directory(folder).listSync().whereType<File>()) {
+  for (final file in filesWithExtension(folder, '.txt')) {
     final list = file.uri.pathSegments.last.replaceAll('.txt', '');
     if (list == 'system_stamps') continue;
     for (final fields in _rows(file)) {

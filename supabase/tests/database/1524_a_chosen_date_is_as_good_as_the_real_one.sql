@@ -68,6 +68,7 @@ create function clock.calls(p_text text) returns boolean language sql immutable 
 $f$;
 -- whether a text asks for the time by a word of the language, or by a literal, that nothing can lead elsewhere
 create function clock.words(p_text text) returns boolean language sql immutable as $f$
+  -- utc-date: the word that is looked for, put to the clock
   select coalesce(p_text ~* '\m(current_date|current_timestamp|current_time|localtimestamp|localtime)\M|''(now|today|tomorrow|yesterday)''\s*::|pg_catalog\s*\.\s*(now|\w+_timestamp)\s*\(', false)
 $f$;
 -- a text with every question for the time put to the clock
