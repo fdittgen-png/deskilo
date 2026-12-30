@@ -5117,7 +5117,7 @@ Sie möchten eine Liste, die für jeden Artikel und jede Variante sagt, was es i
 
 Sie möchten eine Sache an einem Artikel ändern – seinen Preis, seinen Lagerort, seine Gruppe –, ohne seine Seite zu öffnen.
 
-- **Auf einem Telefon** endet jede Karte mit einer Reihe von Chips, jeder ein Symbol mit einem Wort: **Bearbeiten** (Name, Preis und MwSt.), **Lagerort**, **Gruppe**, **Tags**, **Varianten** und **Lieferanten**. Wischen Sie die Reihe seitwärts, wenn sie nicht passt. Ein Chip öffnet denselben Editor wie die Seite des Artikels; tippen Sie die Karte selbst an, um die Seite zu öffnen.
+- **Auf einem Telefon** endet jede Karte mit einer Reihe von Chips, jeder ein Symbol mit einem Wort: **Bearbeiten** (Name, Preis und MwSt.), **Lagerort**, **Gruppe**, **Tags**, **Varianten** und **Lieferanten**. Wischen Sie die Reihe seitwärts, wenn sie nicht passt. **Bearbeiten**, **Gruppe** und **Varianten** öffnen [das Formular des Artikels](#neuer-artikel-und-artikel-bearbeiten) an dieser Stelle; tippen Sie die Karte selbst an, um die Seite zu öffnen.
 - **Auf einem quer gehaltenen Tablet oder einem Computer** haken Sie das Kästchen am Anfang einer Zeile an. Die Leiste über der Tabelle nennt dann den Artikel und bietet **Artikel bearbeiten**, **Lagerort**, **Gruppe**, **Tags**, **Varianten**, **Lieferantenartikel** und **Öffnen**. Das Kästchen wählt den Artikel nur für die Leiste; ein Klick auf jede andere Stelle der Zeile öffnet den Artikel neben der Liste. Die Pfeiltasten gehen durch die Zeilen, die Leertaste hakt eine an und die Eingabetaste öffnet sie; **Auswahl aufheben** nimmt das Häkchen weg. Dieselben Aktionen stehen im Menü jeder Zeile: Klicken Sie auf ihre drei Punkte oder mit der rechten Maustaste auf die Zeile.
 - Ist nichts angehakt, sagt die Leiste *Haken Sie einen Artikel an, um ihn zu bearbeiten* und bietet **Artikel hinzufügen**. Suche, Lagerort und *Ohne festen Lagerort* stehen links in ihr.
 
@@ -5142,14 +5142,14 @@ Tippen Sie auf einem Telefon die Karte eines Artikels unter **Lager → Artikel*
 - **Eine Karte für jede Verwendung**: **Ich verkaufe das**, **Ich kaufe das ein**, **Ich halte ihn auf Lager**, **Er hat Chargen oder ein Mindesthaltbarkeitsdatum** und **In Kisten oder Packungen**. Jede zeigt, was dafür gespeichert ist: den Preis und die Verkaufseinheit, die Einkaufseinheit, den festen Lagerort und den Meldebestand, jede Packung mit ihrem Preis und ihrem Code. Eine Verwendung, die der Artikel nicht hat, sagt **Nein**. Unter einem Wert, den die Gruppe vorschlägt, steht **Von Getränke** oder **Eigener Wert**. **Ändern** öffnet [das Formular des Artikels](#neuer-artikel-und-artikel-bearbeiten) an dieser Stelle.
 - **Bestand**: der Bestand und der feste Lagerort des Artikels oder jeder Variante, und **Wo er liegt**: die ersten Orte, an denen er liegt (**Alle Orte ansehen** zeigt alle). **Festen Lagerort ändern** sagt, wohin der Artikel gehört: Gang, Fach oder Behälter. Es ist ein Hinweis für Einlagerung, Zählung und Kommissionierung: Bestand kann anderswo liegen, und eine Änderung bewegt nichts. Bei einem Artikel öffnet sich das Formular, bei einer einzelnen Größe ein kleines Blatt.
 - **Gruppe und Tags**, wo das Unternehmen sie nutzt: die Gruppe des Artikels. **Gruppe ändern** öffnet das Formular an dieser Stelle; **Etikett und Gruppenwerte** zeigt, was die Gruppe sonst noch gibt und seit wann, etwa das Etikett und sein Format; **Tags bearbeiten** bindet seine Tags oder nimmt sie außer Dienst.
-- **In Größen oder Farben**: die Größen und Farben im Verkauf mit ihren eigenen Preisen. **Ändern** fügt welche hinzu oder ändert sie.
+- **In Größen oder Farben**: die Größen und Farben im Verkauf mit ihren eigenen Preisen. **Ändern** öffnet das Formular an dieser Stelle und fügt welche hinzu. Lesen Sie [Viele Größen und Farben auf einmal](#viele-größen-und-farben-auf-einmal).
 - **Besteht aus**, wo der Betrieb es nutzt: die Bestandteile eines Gerichts oder eines Sets und wie viele sich noch machen lassen. **Ändern** öffnet das Formular an dieser Stelle, und **Bestandteile bearbeiten** unter einer Größe ändert die dieser Größe. Lesen Sie [Woraus ein Artikel besteht](#woraus-ein-artikel-besteht).
 - **Lieferantenartikel**: die Artikel von Lieferanten, die auf diesen Artikel verweisen. **Lieferantenartikel bearbeiten** ordnet einen weiteren zu. Ein Artikel ohne eigene Einheit folgt der Einheit, in der die Gruppe seines Artikels einkauft; die erste Wahl der Liste, **Von der Artikelgruppe**, führt zurück zur Gruppe. **Was zu bestellen ist** und der daraus erzeugte Bestellentwurf kaufen in dieser Einheit, in ganzen Einheiten. Der Preis steht in der Währung der Bestellungen bei diesem Lieferanten, sonst in der Ihres Betriebs; **Andere Währung** ändert sie. Die Liste sagt, was jeder Lieferant verlangt, zum Beispiel **Atelier Plume · AP-204 · 215,00 € je Stück · 5 Tage**. **Diesen Artikel nicht mehr verwenden** gilt sofort, und **Rückgängig** nimmt es zurück: Ein solcher Artikel steht unter **Nicht mehr verwendet**, schlägt weder Preis noch Bestellung vor, und **Diesen Artikel wieder verwenden** holt ihn zurück.
 
 **Gut zu wissen**
 
 - **Artikel bearbeiten** braucht das Recht, Leistungen zu verwalten, oder das Recht, das Lager zu verwalten; jede andere Aktion das Recht, das Lager zu verwalten. Wer das Lager nur sehen darf, liest Übersicht, Bestand und Varianten ohne Aktion.
-- **Verkaufseinheit** und **Einkaufseinheit** im Editor des Artikels sind die Einheiten, in denen eine Zeile beginnt. Leer folgen sie live der Gruppe des Artikels: das Feld zeigt *Gruppe: <Einheit>*. Eine gewählte Einheit gehört dem Artikel, und **Die der Gruppe übernehmen** gibt sie zurück. Die Bestandseinheit ist festgelegt, sobald sich der Bestand in ihr bewegt hat.
+- **Verkaufseinheit** und **Einkaufseinheit** im Formular des Artikels sind die Einheiten, in denen eine Zeile beginnt. Solange der Artikel keine eigene hat, gilt immer die seiner Gruppe, und darunter steht **Von Getränke**. Wählen Sie eine andere, steht dort **Eigener Wert**; **Wert der Gruppe verwenden** nimmt sie zurück. Die Bestandseinheit ist festgelegt, sobald sich der Bestand in ihr bewegt hat.
 - Die Abzeichen oben auf der Seite nennen, was dem Artikel noch fehlt.
 - Nach dem Speichern zeigt die Seite den neuen Wert sofort, die Liste ebenso.
 
@@ -5164,7 +5164,7 @@ Sie verkaufen etwas, das Sie selbst zusammenstellen, ein Gericht oder ein Gesche
 
 Öffnen Sie den Artikel unter **Lager → Artikel** (dafür ist die Funktion *Woraus ein Artikel besteht* nötig). Die Karte **Besteht aus** nennt seine Bestandteile.
 
-1. Wählen Sie **Bestandteile bearbeiten** und den ersten **Bestandteil**. Geben Sie die **Menge** ein, die in eine Einheit des Artikels kommt, dazu die **Einheit** und den **Verlust (%)**.
+1. Wählen Sie auf dieser Karte **Ändern**. Das Formular des Artikels öffnet sich an dieser Stelle. Wählen Sie den ersten **Bestandteil**. Geben Sie die **Menge** ein, die in eine Einheit des Artikels kommt, dazu die **Einheit** und den **Verlust (%)**.
 2. **Bestandteil hinzufügen** fügt den nächsten hinzu, **Diesen Bestandteil entfernen** nimmt einen heraus.
 3. Speichern Sie. Die Karte zeigt die Bestandteile und zum Beispiel **Reicht für 14**.
 
@@ -5194,6 +5194,8 @@ Sie verkaufen etwas, das Sie selbst zusammenstellen, ein Gericht oder ein Gesche
 
 Sie möchten festlegen, was ein Artikel ist, was er kostet und ob Sie ihn verkaufen, einkaufen oder beides.
 
+<p><img src="images/user-stock-item-form.de.b976ef10c.jpg" width="560"></p>
+
 **Neuer Artikel** und **Artikel bearbeiten** sind ein Formular. Es fragt nach dem Namen, danach, ob Sie den Artikel verkaufen und einkaufen, nach dem **Preis inkl. MwSt.** mit dem **Steuersatz** daneben, worin der Artikel **gezählt** wird, dem Barcode und dem Heimatort. Unter dem Preis steht, was vor der Steuer bleibt, schon während Sie tippen; ein Unternehmen, das keine MwSt. berechnet, sieht einen Preis und keinen Satz. Ein neuer Artikel beginnt mit dem Satz des zuletzt angelegten Artikels und, wenn es nur einen Ort gibt, mit diesem.
 
 **Wofür der Artikel da ist.** Zwei Schalter sagen es; bei einem neuen Artikel sind beide an.
@@ -5207,7 +5209,7 @@ Sie möchten festlegen, was ein Artikel ist, was er kostet und ob Sie ihn verkau
 - **Ich halte ihn auf Lager**: sein fester Platz, und wann er nachbestellt wird.
 - **Er hat Chargen oder ein Mindesthaltbarkeitsdatum**: nach Charge oder nach Ablaufdatum, und die Haltbarkeit.
 - **In Kisten oder Packungen**: jede Packung mit ihrer Menge, ihrem Preis und ihrem Code.
-- **In Größen oder Farben**: eine Zeile für jede Größe oder Farbe.
+- **In Größen oder Farben**: eine Zeile für jede Größe oder Farbe, alle auf einmal. Lesen Sie [Viele Größen und Farben auf einmal](#viele-größen-und-farben-auf-einmal).
 - **Aus anderen Artikeln gemacht**: was hineinkommt und wie viel.
 
 **Das Beispiel.** Unter den Verwendungen steht **Beispiel**: was Einkauf und Verkauf dieses Artikels mit dem Bestand und dem Geld machen, ausgerechnet aus dem, was gerade im Formular steht. Mit einer Einkaufseinheit kommen zwei davon an, ohne eine kommen zehn in der Einheit an, in der gezählt wird. Dann wird ein Stück verkauft und je eine Packung, höchstens drei Packungen. Jede Zeile sagt, was im Bestand bleibt und was der Kunde zahlt. Ein Artikel in Größen zeigt das Beispiel für eine Größe. Bei einem Artikel, der aus anderen gemacht ist, listet der Block auf, was beim Verkauf vom Bestand abgeht. Das Beispiel speichert nichts und bewegt nichts: Das tut erst **Speichern**. Es wird eine halbe Sekunde nach Ihrer letzten Änderung neu ausgerechnet.
@@ -5246,6 +5248,34 @@ Die Kasse verkauft nur einzelne Stücke. Eine Packung wird auf einer Rechnung ve
 - **Wer was ändern darf.** Name, Preis, Steuersatz und Beschreibung brauchen das Recht, Leistungen zu verwalten, alles andere das Recht, den Bestand zu verwalten. Was Sie nicht ändern dürfen, ist ausgegraut, und das nötige Recht steht dabei.
 
 **Siehe auch:** [Die Seite eines Artikels](#die-seite-eines-artikels) · [Das Artikelregister](#das-artikelregister)
+
+<!-- anchor: user.money.stock.sizes -->
+### Viele Größen und Farben auf einmal
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie verkaufen ein Hemd in 4 Farben, 5 Größen und 2 Stoffen. Das sind 40 Varianten, und Sie legen sie zusammen mit dem Artikel in einem Formular an.
+
+<p><img src="images/user-stock-sizes.de.b976ef10c.jpg" width="560"></p>
+
+**Schritte**
+
+1. Öffnen Sie **Lager → Artikel** und wählen Sie **Artikel hinzufügen**, und wenn eine Liste erscheint, **Neuen Artikel anlegen**. Geben Sie den Namen ein und den Preis, den die meisten Hemden kosten.
+2. Schalten Sie **In Größen oder Farben** ein.
+3. Fehlen Farbe, Größe oder Stoff noch, wählen Sie **Dimensionen verwalten** und dann **Dimension hinzufügen**. Geben Sie den Namen ein, zum Beispiel Farbe, und mit **Wert hinzufügen** jede Farbe. Speichern Sie, und machen Sie dasselbe für Größe und Stoff. Das tun Sie nur einmal: Jeder weitere Artikel bietet sie an.
+4. Tippen Sie die 4 Farben, die 5 Größen und die 2 Stoffe an. Darunter steht für jede Kombination eine Zeile und darüber *Angehakt: 40 von 40*. Gibt es eine Kombination nicht, nehmen Sie ihr Häkchen weg.
+5. Kosten manche mehr, geben Sie bei ihnen einen eigenen Preis ein. Ein leeres Feld zeigt den Preis des Artikels in Grau, und der gilt. **Preis nach unten ausfüllen** schreibt den ersten eigenen Preis in die leeren Zeilen darunter.
+6. Geben Sie in der ersten Zeile einen Barcode ein, zum Beispiel HEMD-001, und wählen Sie **Barcodes hochzählen**. Die Zeilen darunter bekommen HEMD-002, HEMD-003 und so weiter.
+7. Speichern Sie. Der Artikel steht in der Liste, und jede seiner 40 Varianten hat ihren eigenen Bestand.
+
+**Gut zu wissen**
+
+- **Aus einer Tabelle.** Haben Sie die Preise oder Barcodes schon in einer Tabelle, kopieren Sie dort die Spalte und wählen Sie **Preise einfügen** oder **Barcodes einfügen**. Zwei Spalten nebeneinander werden als Preis und Barcode gelesen. Das Formular sagt, für wie viele Zeilen es gereicht hat.
+- **Nichts wird gelöscht.** Nehmen Sie einer gespeicherten Variante das Häkchen weg, wird sie beim Speichern ausgeschaltet. Ihr Bestand und ihre Belege bleiben, und mit dem Häkchen kommt sie zurück. Eine neue Größe fügen Sie später auf der Seite des Artikels mit **Ändern** hinzu; die anderen Zeilen bleiben, wie sie sind.
+- **Wird etwas abgelehnt**, zum Beispiel ein Barcode, den schon ein anderer Artikel hat, bleibt das Formular offen und sagt es bei der Zeile. Was Sie eingegeben haben, bleibt stehen. Ändern Sie die Zeile und speichern Sie noch einmal.
+- Ein Artikel hat höchstens 500 Kombinationen. Sind es mehr, legen Sie zwei Artikel an, zum Beispiel einen je Stoff.
+
+**Siehe auch:** [Neuer Artikel und Artikel bearbeiten](#neuer-artikel-und-artikel-bearbeiten) · [Die Seite eines Artikels](#die-seite-eines-artikels)
 
 <!-- anchor: user.money.stock.groups -->
 ### Artikelgruppen

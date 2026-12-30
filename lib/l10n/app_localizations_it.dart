@@ -60899,6 +60899,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'scontrino, ricevuta, rimborso';
 
   @override
+  String get searchWordsFunctionSystemDate =>
+      'un altro giorno, cambiare la data, regolare l’orologio, viaggio nel tempo, simulare un mese, provare il mese prossimo, fine mese, fine anno, far passare i giorni, oggi è';
+
+  @override
   String get searchWordsFunctionWorkingHours =>
       'orari di apertura, aperto, chiuso';
 
@@ -74551,15 +74555,115 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockVariantPrice => 'Prezzo proprio (facoltativo)';
 
   @override
-  String get stockVariantsAdd => 'Aggiungere una variante';
+  String get stockVariantsFillCodes => 'Numera i codici a barre';
+
+  @override
+  String get stockVariantsFillPrices => 'Copia il prezzo in basso';
+
+  @override
+  String stockVariantsFilled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sono state compilate $count righe.',
+      one: 'È stata compilata una riga.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockVariantsFurther => 'Altri codici';
+
+  @override
+  String get stockVariantsGoesOff =>
+      'Viene disattivata al salvataggio, non eliminata. Le sue scorte e i suoi documenti restano.';
 
   @override
   String get stockVariantsHint =>
       'Una variante è un valore per ciascuna dimensione, ad esempio rosso e taglia M. La giacenza è tenuta per variante.';
 
   @override
+  String stockVariantsMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mostra altre $count righe',
+      one: 'Mostra un’altra riga',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get stockVariantsNoDimensions =>
       'Aggiungere prima una dimensione, come il colore o la taglia.';
+
+  @override
+  String get stockVariantsNone =>
+      'Scelga almeno un valore e spunti almeno una combinazione.';
+
+  @override
+  String get stockVariantsNothingToFill =>
+      'Non è stato compilato nulla. Scriva un valore nella prima riga spuntata; le righe vuote sotto lo riprendono.';
+
+  @override
+  String get stockVariantsOff => 'Disattivata, non eliminata';
+
+  @override
+  String get stockVariantsPasteCodes => 'Incolla i codici a barre';
+
+  @override
+  String get stockVariantsPasteEmpty =>
+      'Non c’è testo da incollare. Copi prima la colonna nel suo foglio di calcolo.';
+
+  @override
+  String stockVariantsPasteLeft(int count, String lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'L’elenco era troppo corto per altre $count righe: $lines.',
+      one: 'L’elenco era troppo corto per un’altra riga: $lines.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockVariantsPastePrices => 'Incolla i prezzi';
+
+  @override
+  String stockVariantsPasteShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count righe spuntate non hanno ricevuto nulla.',
+      one: 'Una riga spuntata non ha ricevuto nulla.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockVariantsPasteWide =>
+      'Sono state riprese solo le prime due colonne, come prezzo e codice a barre.';
+
+  @override
+  String stockVariantsPasted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sono state incollate $count righe.',
+      one: 'È stata incollata una riga.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stockVariantsTicked(String ticked, String all) {
+    return 'Spuntate: $ticked su $all. Vengono create solo le combinazioni spuntate.';
+  }
+
+  @override
+  String stockVariantsTooMany(String combinations, String max) {
+    return 'Sarebbero $combinations combinazioni. Un articolo può averne al massimo $max. Scelga meno valori, oppure crei due articoli, per esempio uno per tessuto.';
+  }
 
   @override
   String get stockWhenLabel => 'Quando';
@@ -81024,6 +81128,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get tillOfflineReasonClock =>
       'L\'orologio del dispositivo era in anticipo.';
+
+  @override
+  String get tillOfflineReasonDateSetBack =>
+      'La data di questa attività è stata riportata indietro dopo la vendita.';
 
   @override
   String get tillOfflineReasonItem => 'L\'articolo non è più in vendita.';

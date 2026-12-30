@@ -57,13 +57,15 @@ String tillTracksText(AppLocalizations l10n, List<TillTrack> tracks) => [
 ].join(' · ');
 
 /// #4373 -- why the server refused an offline sale, in words (`reason` is what it answered; an unknown one is said plainly).
-String tillOfflineReasonText(AppLocalizations l10n, OfflineSaleReason reason) => switch (reason) {
+/// [dated]: the business had a chosen date, which may have been set back after the sale; the clock of the device is not to blame then.
+String tillOfflineReasonText(AppLocalizations l10n, OfflineSaleReason reason, {bool dated = false}) => switch (reason) {
   OfflineSaleReason.tooLong => l10n.tillOfflineReasonTooLong,
   OfflineSaleReason.price => l10n.tillOfflineReasonPrice,
   OfflineSaleReason.item => l10n.tillOfflineReasonItem,
   OfflineSaleReason.cash => l10n.tillOfflineReasonCash,
   OfflineSaleReason.tooMany => l10n.tillOfflineReasonTooMany,
   OfflineSaleReason.beforeSession => l10n.tillOfflineReasonBeforeSession,
+  OfflineSaleReason.clock when dated => l10n.tillOfflineReasonDateSetBack,
   OfflineSaleReason.clock => l10n.tillOfflineReasonClock,
   OfflineSaleReason.unknown => l10n.tillOfflineReasonOther,
 };

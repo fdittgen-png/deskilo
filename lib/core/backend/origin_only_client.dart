@@ -18,7 +18,7 @@ class OriginOnlyClient extends http.BaseClient {
       throw StateError('cross-origin request refused');
     }
     request.followRedirects = false;
-    final date = businessDateGate.hold(request.method, request.url, request.headers);
+    final date = holdForBusinessDate(request);
     return date == null ? _send(request) : date.then((_) => _send(request));
   }
 
@@ -28,7 +28,10 @@ class OriginOnlyClient extends http.BaseClient {
     final sent = recorder == null
         ? inner.send(request).timeout(NetTimeouts.request)
         : _timed(request, recorder.now());
-    return ownWrites.tell(request.method, request.url, sent);
+    return ownWrites.tell(request.method, request.url, sent.then((answer) {
+      hearBusinessDate(request, answer);
+      return answer;
+    }));
   }
 
   // #4731 T2: while form timings are on, how long the server took to answer (its headers), named by its function or table.

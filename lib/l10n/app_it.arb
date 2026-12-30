@@ -30385,6 +30385,10 @@
   "searchWordsFunctionStockReorder": "scorta minima, esaurito, rifornire",
   "searchWordsFunctionSubscriptionInvoices": "ricorrente, ogni mese, mensile",
   "searchWordsFunctionSupplyExpenses": "scontrino, ricevuta, rimborso",
+  "searchWordsFunctionSystemDate": "un altro giorno, cambiare la data, regolare l’orologio, viaggio nel tempo, simulare un mese, provare il mese prossimo, fine mese, fine anno, far passare i giorni, oggi è",
+  "@searchWordsFunctionSystemDate": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the date and time of a test business; words a person would type, not a translation"
+  },
   "searchWordsFunctionWorkingHours": "orari di apertura, aperto, chiuso",
   "searchWordsFunctionWorkspaceBranding": "logo, aspetto, grafica",
   "searchWordsMemberTime": "foglio ore, ore lavorate, registrare ore, le mie ore, cronometro, timer, avviare e fermare, prenotare una sala per un progetto, collegare una prenotazione",
@@ -36794,18 +36798,32 @@
   "@stockVariantPrice": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockVariantsAdd": "Aggiungere una variante",
-  "@stockVariantsAdd": {
-    "description": "#4169 the stock editors: a label or message"
-  },
+  "stockVariantsFillCodes": "Numera i codici a barre",
+  "stockVariantsFillPrices": "Copia il prezzo in basso",
+  "stockVariantsFilled": "{count, plural, one{È stata compilata una riga.} other{Sono state compilate {count} righe.}}",
+  "stockVariantsFurther": "Altri codici",
+  "stockVariantsGoesOff": "Viene disattivata al salvataggio, non eliminata. Le sue scorte e i suoi documenti restano.",
   "stockVariantsHint": "Una variante è un valore per ciascuna dimensione, ad esempio rosso e taglia M. La giacenza è tenuta per variante.",
   "@stockVariantsHint": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockVariantsMore": "{count, plural, one{Mostra un’altra riga} other{Mostra altre {count} righe}}",
   "stockVariantsNoDimensions": "Aggiungere prima una dimensione, come il colore o la taglia.",
   "@stockVariantsNoDimensions": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockVariantsNone": "Scelga almeno un valore e spunti almeno una combinazione.",
+  "stockVariantsNothingToFill": "Non è stato compilato nulla. Scriva un valore nella prima riga spuntata; le righe vuote sotto lo riprendono.",
+  "stockVariantsOff": "Disattivata, non eliminata",
+  "stockVariantsPasteCodes": "Incolla i codici a barre",
+  "stockVariantsPasteEmpty": "Non c’è testo da incollare. Copi prima la colonna nel suo foglio di calcolo.",
+  "stockVariantsPasteLeft": "{count, plural, one{L’elenco era troppo corto per un’altra riga: {lines}.} other{L’elenco era troppo corto per altre {count} righe: {lines}.}}",
+  "stockVariantsPastePrices": "Incolla i prezzi",
+  "stockVariantsPasteShort": "{count, plural, one{Una riga spuntata non ha ricevuto nulla.} other{{count} righe spuntate non hanno ricevuto nulla.}}",
+  "stockVariantsPasteWide": "Sono state riprese solo le prime due colonne, come prezzo e codice a barre.",
+  "stockVariantsPasted": "{count, plural, one{È stata incollata una riga.} other{Sono state incollate {count} righe.}}",
+  "stockVariantsTicked": "Spuntate: {ticked} su {all}. Vengono create solo le combinazioni spuntate.",
+  "stockVariantsTooMany": "Sarebbero {combinations} combinazioni. Un articolo può averne al massimo {max}. Scelga meno valori, oppure crei due articoli, per esempio uno per tessuto.",
   "stockWhenLabel": "Quando",
   "stockWhereIsAway": "Uscito o venuto dall'esterno",
   "stockWhereIsCameIn": "{quantity} entrato/i",
@@ -39684,6 +39702,7 @@
   "@tillOfflineReasonClock": {
     "description": "#4373 why the server refused an offline sale: Clock"
   },
+  "tillOfflineReasonDateSetBack": "La data di questa attività è stata riportata indietro dopo la vendita.",
   "tillOfflineReasonItem": "L'articolo non è più in vendita.",
   "@tillOfflineReasonItem": {
     "description": "#4373 why the server refused an offline sale: Item"

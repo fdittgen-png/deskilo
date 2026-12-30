@@ -3136,6 +3136,18 @@
    "shows": "creating a workspace: how do you work, the usual answers of a studio"
   },
   {
+   "id": "user-stock-item-form",
+   "lang": "en",
+   "file": "user-stock-item-form.en.b976ef10c.jpg",
+   "parts": [],
+   "persona": "owner",
+   "view": "desktop",
+   "build": "976ef10c",
+   "version": "1.0.3+4",
+   "taken": "2026-12-30",
+   "shows": "The form of a new item: what it is used for on the left, and the fields of the uses beside it."
+  },
+  {
    "id": "user-stock-opening",
    "lang": "en",
    "file": "user-stock-opening.en.b4cc9279a.jpg",
@@ -3146,6 +3158,18 @@
    "version": "1.0.3+4",
    "taken": "2026-12-25",
    "shows": "The items that have never moved, one line each, one of them filled in with a quantity and a cost."
+  },
+  {
+   "id": "user-stock-sizes",
+   "lang": "en",
+   "file": "user-stock-sizes.en.b976ef10c.jpg",
+   "parts": [],
+   "persona": "owner",
+   "view": "desktop",
+   "build": "976ef10c",
+   "version": "1.0.3+4",
+   "taken": "2026-12-30",
+   "shows": "A new item in sizes or colours: its values chosen, the line that counts the ticks, a line for each combination with its price and barcode."
   },
   {
    "id": "user-validation-auto-validate-admin",

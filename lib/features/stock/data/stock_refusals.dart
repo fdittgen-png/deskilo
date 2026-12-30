@@ -54,6 +54,7 @@ StockConfigRefused _refused(Object? details) {
       quantity: ExactQuantity.tryParse(r.stringOrNull('quantity') ?? '').value,
       unit: r.stringOrNull('unit'),
       levels: r.intOrNull('levels'),
+      at: r.stringOrNull('at'),
       holder: id == null || name == null ? null : (id: id, name: name),
     );
   } on Object catch (error, stack) {

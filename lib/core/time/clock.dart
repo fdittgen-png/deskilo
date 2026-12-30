@@ -107,6 +107,10 @@ Clock clockOf(Ref ref, String workspaceId) => ref.watch(realClockProvider);
 /// The test businesses of the person that stand on a chosen date, by their id; empty for everybody else. The app installs it.
 final datedBusinessesProvider = Provider<Map<String, BusinessMoment>>((ref) => const {}, name: 'datedBusinessesProvider');
 
+/// Whether the selected business ever had a chosen date, also after it went back to real time; false while it is not known. The app
+/// installs it.
+final businessHadDateProvider = Provider<bool>((ref) => false, name: 'businessHadDateProvider');
+
 /// The present moment of any business of the person, for a list whose lines belong to several: the date chosen for it, else real time.
 final nowOfProvider = Provider<DateTime Function(String businessId)>((ref) {
   final real = ref.watch(realClockProvider), dated = ref.watch(datedBusinessesProvider);

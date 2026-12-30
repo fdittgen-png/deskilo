@@ -8,6 +8,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../core/places/plan_places.dart' show PlaceRef, PlanPlaces;
+import '../../../core/scan/gs1.dart' show gtinValid;
 import 'stock_refusal.dart';
 
 export 'items_on_sale.dart';
@@ -110,6 +111,12 @@ class ItemUnitsChange {
 /// A code of one item: a GTIN (with its check digit) or the business's own.
 class StockCodeDraft {
   const StockCodeDraft({required this.code, required this.kind, this.unit, this.variantId});
+
+  /// [code] as a person typed or pasted it into one bar code field, in the place of [held]. One left alone keeps its kind; of
+  /// a new one the check digit says whether it is a GTIN, because the field does not ask.
+  factory StockCodeDraft.typed(String code, {StockCodeDraft? held}) => held != null && held.code == code
+      ? held
+      : StockCodeDraft(code: code, kind: gtinValid(code) ? 'gtin' : 'own', unit: held?.unit, variantId: held?.variantId);
 
   final String code;
 
@@ -222,7 +229,9 @@ class StockItemConfig {
     'tracking': tracking,
     'shelf_life_days': shelfLifeDays,
     'units': [for (final u in units) u.toJson()],
-    'codes': [for (final c in codes) c.toJson()],
+    // a code of a variant is saved with the variants: here the server keeps every one of them
+    'codes': [for (final c in codes) if (c.variantId == null) c.toJson()],
+    'variant_codes': 'kept',
   };
 }
 
@@ -382,9 +391,12 @@ final class StockConfigStale extends StockConfigFailure {
 /// [reason] (`factorInvalid`, `codeDuplicate`, `locationCycle`, ...), read from
 /// the server's wire name at the data boundary (#4402).
 final class StockConfigRefused extends StockConfigFailure {
-  const StockConfigRefused(this.field, this.reason, {this.quantity, this.unit, this.levels, this.holder});
+  const StockConfigRefused(this.field, this.reason, {this.quantity, this.unit, this.levels, this.holder, this.at});
 
   final String field;
+
+  /// The line the refusal is about, where the server names one beside a [field] that is a whole list.
+  final String? at;
   final StockRefusal reason;
 
   /// How much is in stock and in which unit, where that is why it was refused and the person may know it.

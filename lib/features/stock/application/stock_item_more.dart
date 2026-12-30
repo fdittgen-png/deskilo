@@ -33,7 +33,7 @@ class StockItemMore {
       tracking = config.tracking,
       shelfLifeDays = config.shelfLifeDays,
       units = config.units,
-      codes = [for (final c in config.codes) if (!identical(c, barcode)) c];
+      codes = [for (final c in config.codes) if (c.variantId == null && !identical(c, barcode)) c];
 
   final String? groupId;
 
@@ -46,7 +46,7 @@ class StockItemMore {
   final int? shelfLifeDays;
   final List<StockUnitDraft> units;
 
-  /// The codes beside the barcode, each with the unit or the variant it names.
+  /// The codes of the item beside the barcode, each with the unit it names; those of its variants stand at [variants].
   final List<StockCodeDraft> codes;
   final List<StockVariant> variants;
   final List<CompositionPartDraft> components;
@@ -65,7 +65,7 @@ class StockItemMore {
 
   /// The variants as one text to compare. A new one is known by its values: the id it got meanwhile makes no difference.
   String get variantWords => jsonEncode([
-    for (final v in variants) [variantKey(v), v.priceCents, v.active],
+    for (final v in variants) [variantKey(v), v.priceCents, v.active, for (final c in v.codes ?? const <StockCodeDraft>[]) [c.code, c.kind, c.unit]], // empty-ok: codes that were not read are not sent either
   ]);
 
   /// The components as one text to compare.

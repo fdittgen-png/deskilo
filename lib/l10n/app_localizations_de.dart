@@ -60997,6 +60997,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'beleg, quittung, auslagen, erstatten';
 
   @override
+  String get searchWordsFunctionSystemDate =>
+      'anderer Tag, Datum ändern, Uhr stellen, Zeitreise, Monat durchspielen, nächsten Monat ausprobieren, Monatsende, Jahresende, Tage laufen lassen, heute ist';
+
+  @override
   String get searchWordsFunctionWorkingHours =>
       'öffnungszeiten, geschlossen, geöffnet';
 
@@ -74673,15 +74677,115 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockVariantPrice => 'Eigener Preis (optional)';
 
   @override
-  String get stockVariantsAdd => 'Variante hinzufügen';
+  String get stockVariantsFillCodes => 'Barcodes hochzählen';
+
+  @override
+  String get stockVariantsFillPrices => 'Preis nach unten ausfüllen';
+
+  @override
+  String stockVariantsFilled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Zeilen wurden ausgefüllt.',
+      one: 'Eine Zeile wurde ausgefüllt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockVariantsFurther => 'Weitere Codes';
+
+  @override
+  String get stockVariantsGoesOff =>
+      'Wird beim Speichern ausgeschaltet, nicht gelöscht. Bestand und Belege bleiben.';
 
   @override
   String get stockVariantsHint =>
       'Eine Variante ist je ein Wert jeder Dimension, etwa rot und Größe M. Der Bestand wird je Variante geführt.';
 
   @override
+  String stockVariantsMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weitere Zeilen anzeigen',
+      one: 'Eine weitere Zeile anzeigen',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get stockVariantsNoDimensions =>
       'Legen Sie zuerst eine Dimension an, etwa Farbe oder Größe.';
+
+  @override
+  String get stockVariantsNone =>
+      'Wählen Sie mindestens einen Wert und haken Sie mindestens eine Kombination an.';
+
+  @override
+  String get stockVariantsNothingToFill =>
+      'Es wurde nichts ausgefüllt. Tippen Sie einen Wert in die erste angehakte Zeile; die leeren Zeilen darunter übernehmen ihn.';
+
+  @override
+  String get stockVariantsOff => 'Ausgeschaltet, nicht gelöscht';
+
+  @override
+  String get stockVariantsPasteCodes => 'Barcodes einfügen';
+
+  @override
+  String get stockVariantsPasteEmpty =>
+      'Es ist kein Text zum Einfügen da. Kopieren Sie zuerst die Spalte in Ihrer Tabelle.';
+
+  @override
+  String stockVariantsPasteLeft(int count, String lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Für $count weitere Zeilen war die Liste zu kurz: $lines.',
+      one: 'Für eine weitere Zeile war die Liste zu kurz: $lines.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockVariantsPastePrices => 'Preise einfügen';
+
+  @override
+  String stockVariantsPasteShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count angehakte Zeilen haben nichts bekommen.',
+      one: 'Eine angehakte Zeile hat nichts bekommen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockVariantsPasteWide =>
+      'Nur die ersten zwei Spalten wurden übernommen, als Preis und Barcode.';
+
+  @override
+  String stockVariantsPasted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Zeilen wurden eingefügt.',
+      one: 'Eine Zeile wurde eingefügt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stockVariantsTicked(String ticked, String all) {
+    return 'Angehakt: $ticked von $all. Nur die angehakten Kombinationen werden angelegt.';
+  }
+
+  @override
+  String stockVariantsTooMany(String combinations, String max) {
+    return 'Das wären $combinations Kombinationen. Ein Artikel kann höchstens $max haben. Wählen Sie weniger Werte, oder legen Sie zwei Artikel an, zum Beispiel einen je Stoff.';
+  }
 
   @override
   String get stockWhenLabel => 'Wann';
@@ -81161,6 +81265,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tillOfflineReasonClock => 'Die Uhr des Geräts ging vor.';
+
+  @override
+  String get tillOfflineReasonDateSetBack =>
+      'Das Datum dieses Betriebs wurde nach dem Verkauf zurückgestellt.';
 
   @override
   String get tillOfflineReasonItem => 'Der Artikel wird nicht mehr verkauft.';
