@@ -92,7 +92,7 @@ revoke execute on function public.invoices_collected_by(uuid) from public, anon,
 
 -- ── 2. what follows the answer ───────────────────────────────────────────
 -- A pass counts, and a billed month too, once its invoice is paid or its rest given up; unused, it waits again when the money is taken back.
--- restates 1299
+-- restates 1236
 create or replace function public.session_entitlements_follow_settlement(p_workspace_id uuid, p_invoice_id uuid) returns void
 language plpgsql security definer set search_path = public as $fn$
 declare
@@ -135,7 +135,7 @@ $fn$;
 revoke execute on function public.session_late_known(jsonb, uuid) from public, anon, authenticated;
 
 -- The deposit of an appointment: paid whole in time it confirms the appointment, a given-up rest does not; after the hold it is late money.
--- restates 1299
+-- restates 1186
 create or replace function public.session_deposits_follow_settlement(p_invoice_id uuid) returns void
 language plpgsql security definer set search_path = public as $fn$
 declare
@@ -162,7 +162,7 @@ $fn$;
 revoke execute on function public.session_deposits_follow_settlement(uuid) from public, anon, authenticated;
 
 -- A bought place in a class: paid, or its rest given up, while the hold runs it is booked with its pass; after the hold it is late money.
--- restates 1299
+-- restates 1236
 create or replace function public.session_place_purchases_follow(p_invoice_id uuid) returns void
 language plpgsql security definer set search_path = public as $fn$
 declare

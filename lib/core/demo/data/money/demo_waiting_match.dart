@@ -127,10 +127,11 @@ bool demoSettlementUnapproved(DemoMoney m, Invoice settlement) =>
     );
 
 /// A no to the collective invoice [payload] names lets its invoices go and voids it, as `release_invoice_payment` does.
-void demoSettlementRefused(DemoMoney m, Map<String, dynamic> payload) {
+void demoSettlementRefused(DemoMoney m, Map<String, Object?> payload) {
+  final refused = payload['invoice_id'];
   for (final (at, invoice) in m.invoices.indexed.toList()) {
-    if (invoice.settledByInvoiceId == payload['invoice_id']) m.invoices[at] = invoice.copyWith(settledByInvoiceId: null);
-    if (invoice.id == payload['invoice_id'] && !invoice.isVoided) {
+    if (invoice.settledByInvoiceId == refused) m.invoices[at] = invoice.copyWith(settledByInvoiceId: null);
+    if (invoice.id == refused && !invoice.isVoided) {
       m.invoices[at] = invoice.copyWith(voidedAt: m.clock(), voidedByName: 'validation');
     }
   }

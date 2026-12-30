@@ -10,6 +10,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'lint_sources.dart';
+
 /// The functions that may read the matches, by the reason.
 const _readers = <String, List<String>>{
   'the parts of the one answer': [
@@ -41,18 +43,17 @@ const _readers = <String, List<String>>{
   'still reads an invoice in a collective one as open: to be repaired, then taken off this list': ['member_account'],
 };
 
-/// The functions of [folder] whose text names the matches, comments left out.
-Set<String> _naming(Directory folder) => {
-  for (final f in folder.listSync().whereType<File>())
-    if (f.path.endsWith('.sql') &&
-        RegExp(r'\binvoice_matches\b').hasMatch(f.readAsStringSync().replaceAll(RegExp('--.*'), '')))
+/// The functions whose text names the matches, comments left out.
+Set<String> _naming() => {
+  for (final f in sqlFiles('supabase/schema/functions'))
+    if (RegExp(r'\binvoice_matches\b').hasMatch(f.readAsStringSync().replaceAll(RegExp('--.*'), '')))
       f.uri.pathSegments.last.replaceAll('.sql', ''),
 };
 
 void main() {
   test('no other function decides from a match of one single invoice whether it is paid', () {
     final listed = [for (final names in _readers.values) ...names];
-    final found = _naming(Directory('supabase/schema/functions'));
+    final found = _naming();
     expect(listed.toSet(), hasLength(listed.length), reason: 'a function stands under one reason');
     expect(
       found.difference(listed.toSet()),

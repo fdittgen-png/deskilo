@@ -301,7 +301,8 @@ class DemoDepositBook {
   ({DateTime paidOn, bool datedByPayment}) _paidAs(String workspaceId, DemoAskedDeposit d, Invoice invoice) {
     final country = countryOf(workspaceId);
     // in a collective invoice the money came with the payment that completed it; with no such day it is the deposit's own
-    final paidAt = _b.money.invoiceMatchesStore[d.invoiceId]?.matchedAt ?? demoPaidAnswer(_b.money, invoice).completedAt;
+    final paidAt =
+        _b.money.invoiceMatchesStore[d.invoiceId]?.matchedAt ?? demoPaidAnswer(_b.money, invoice).completedAt;
     return (
       paidOn: (d.paymentId == null ? paidAt : null) ?? invoice.issuedAt,
       datedByPayment:
