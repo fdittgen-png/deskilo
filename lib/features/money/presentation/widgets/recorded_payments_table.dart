@@ -64,6 +64,7 @@ class RecordedPaymentsTable extends StatelessWidget {
           label: l.invoicingColInvoice,
           flex: 2,
           sortKey: (p) => p.invoiceNumber ?? '',
+          sortsAsWritten: true,
           // #4795 -- a number is read whole: the column is never narrower than the longest shown.
           sample: _longest([for (final p in payments) p.invoiceNumber ?? '']),
           cell: (_, p) => Text(p.invoiceNumber ?? ''),
@@ -72,7 +73,7 @@ class RecordedPaymentsTable extends StatelessWidget {
           id: 'customer',
           label: l.invoicingColCustomer,
           flex: 3,
-          sortKey: (p) => (p.payerName ?? '').toLowerCase(),
+          sortKey: (p) => p.payerName ?? '',
           cell: (_, p) =>
               Text(p.payerName ?? '', overflow: TextOverflow.ellipsis),
         ),

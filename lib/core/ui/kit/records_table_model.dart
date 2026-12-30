@@ -24,6 +24,7 @@ class RecordColumn<T> {
     this.flex = 1,
     this.numeric = false,
     this.sortKey,
+    this.sortsAsWritten = false,
     this.hideable = true,
     this.shownAtFirst = true,
     this.staysBeside = true,
@@ -40,8 +41,13 @@ class RecordColumn<T> {
   /// Right-aligned, tabular figures.
   final bool numeric;
 
-  /// Sortable when given: the value the column sorts by.
+  /// Sortable when given: the value the column sorts by. A text is handed in as it is shown: the table compares names, so
+  /// `Élodie` stands under E whichever way it is written.
   final Comparable<Object?> Function(T row)? sortKey;
+
+  /// Whether the texts of [sortKey] are codes, numbers or addresses of places, which are compared character by character:
+  /// `A_1` and `a1` stay apart from `AB1` as they always did.
+  final bool sortsAsWritten;
 
   /// Whether the person may hide it (the first column may not).
   final bool hideable;
@@ -285,6 +291,16 @@ int? _rankOf<T>(T row, String typed, {required String Function(T row) searchText
   return foldForSearch(searchText(row)).contains(foldForSearch(text)) ? 0 : null;
 }
 
+/// What each of [rows] is sorted by in [column], in the order of [rows]: a text as a name, prepared once so that a long list
+/// does not fold it for every comparison; a code, a number and a date as the column hands them in.
+List<Comparable<Object?>> sortKeysOf<T>(RecordColumn<T> column, List<T> rows) => [
+  for (final r in rows)
+    switch (column.sortKey!(r)) {
+      final String text when !column.sortsAsWritten => FoldedName(text),
+      final key => key,
+    },
+];
+
 /// The rows [query] keeps of [rows], in its order. [searchText] is what a
 /// typed text is looked for in; [rankOf], where a list gives it, decides
 /// instead which rows are found and which of them come first.
@@ -308,19 +324,19 @@ List<T> queryRows<T>(
   }
   final sortBy = columns
       .where((c) => c.id == query.sortColumn && c.sortKey != null)
-      .firstOrNull
-      ?.sortKey;
+      .firstOrNull;
   if (sortBy != null || ranks.any((rank) => rank != 0)) {
     // Stable: equal keys keep the order the rows came in. The rank goes before the column, whichever way that is sorted.
-    final indexed = [for (final (i, r) in kept.indexed) (i, r)]
+    final keys = sortBy == null ? null : sortKeysOf(sortBy, kept);
+    final order = [for (var i = 0; i < kept.length; i++) i]
       ..sort((a, b) {
-        final rank = ranks[a.$1].compareTo(ranks[b.$1]);
+        final rank = ranks[a].compareTo(ranks[b]);
         if (rank != 0) return rank;
-        final c = sortBy == null ? 0 : sortBy(a.$2).compareTo(sortBy(b.$2));
-        final order = query.ascending ? c : -c;
-        return order != 0 ? order : a.$1.compareTo(b.$1);
+        final c = keys == null ? 0 : keys[a].compareTo(keys[b]);
+        final way = query.ascending ? c : -c;
+        return way != 0 ? way : a.compareTo(b);
       });
-    return [for (final (_, r) in indexed) r];
+    return [for (final i in order) kept[i]];
   }
   return kept;
 }

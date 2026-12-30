@@ -124,7 +124,7 @@ class _DeskBookingsTableState extends ConsumerState<DeskBookingsTable> {
           label: l10n.calendarDeskColumnMember,
           flex: 3,
           hideable: false,
-          sortKey: (r) => _who(r).toLowerCase(),
+          sortKey: _who,
           cell: (_, r) => Text(
             _who(r),
             overflow: TextOverflow.ellipsis,
@@ -134,7 +134,7 @@ class _DeskBookingsTableState extends ConsumerState<DeskBookingsTable> {
           id: 'place',
           label: l10n.calendarDeskColumnPlace,
           flex: 3,
-          sortKey: (r) => _place(r).toLowerCase(),
+          sortKey: _place,
           cell: (_, r) => Text(_place(r), overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(

@@ -126,7 +126,7 @@ class _DeskTable extends StatelessWidget {
           label: l.invoicingColCustomer,
           flex: 4,
           hideable: false,
-          sortKey: (r) => r.customerName.toLowerCase(),
+          sortKey: (r) => r.customerName,
           cell: (_, r) => Text(r.customerName, overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(
@@ -134,6 +134,7 @@ class _DeskTable extends StatelessWidget {
           label: l.invoicingColInvoice,
           flex: 3,
           sortKey: (r) => r.number,
+          sortsAsWritten: true,
           cell: (_, r) => Text(r.number, overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(

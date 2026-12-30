@@ -177,7 +177,7 @@ class InvoicingCustomersTable extends StatelessWidget {
           label: l.invoicingColCustomer,
           flex: 4,
           hideable: false,
-          sortKey: (c) => c.customerName.toLowerCase(),
+          sortKey: (c) => c.customerName,
           cell: (_, c) => Text(
             c.customerName,
             key: ValueKey('invoicing-customer-${c.customerId}'),

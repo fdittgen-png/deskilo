@@ -204,7 +204,7 @@ class _Devices extends ConsumerWidget {
           label: l10n.kioskDevicesColumnDevice,
           flex: 3,
           hideable: false,
-          sortKey: (d) => d.name.toLowerCase(),
+          sortKey: (d) => d.name,
           cell: (_, d) => KeyedSubtree(
             key: ValueKey('kiosk-device-${d.id}'),
             child: Text(name(d), overflow: TextOverflow.ellipsis),

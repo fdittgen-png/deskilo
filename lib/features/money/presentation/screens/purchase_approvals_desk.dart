@@ -77,6 +77,7 @@ class PurchaseApprovalsTable extends ConsumerWidget {
           flex: 3,
           hideable: false,
           sortKey: (p) => p.reference,
+          sortsAsWritten: true,
           cell: (_, p) => Text(
             p.reference.isEmpty ? purchaseKindLabel(l, p.kind) : p.reference,
             overflow: TextOverflow.ellipsis,
@@ -86,7 +87,7 @@ class PurchaseApprovalsTable extends ConsumerWidget {
           id: 'category',
           label: l.servicesCategory,
           flex: 3,
-          sortKey: (p) => p.category.toLowerCase(),
+          sortKey: (p) => p.category,
           cell: (_, p) => Text(p.category, overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(

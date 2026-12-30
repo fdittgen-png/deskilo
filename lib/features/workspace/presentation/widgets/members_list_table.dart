@@ -53,7 +53,7 @@ class MembersListTable extends ConsumerWidget {
           label: l10n.membersColName,
           flex: 3,
           hideable: false,
-          sortKey: (m) => name(m).toLowerCase(),
+          sortKey: name,
           cell: (_, m) => MemberIdentityRow(member: m, name: name(m), l10n: l10n),
         ),
         RecordColumn(

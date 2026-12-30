@@ -121,6 +121,7 @@ class ChartAccounts extends ConsumerWidget {
                 flex: 2,
                 hideable: false,
                 sortKey: (a) => a.code,
+                sortsAsWritten: true,
                 cell: (_, a) => Text(a.code, key: ValueKey('book-account-${a.code}')),
               ),
               RecordColumn(
@@ -128,7 +129,7 @@ class ChartAccounts extends ConsumerWidget {
                 label: l10n.bookAccountName,
                 flex: 4,
                 hideable: false,
-                sortKey: (a) => a.name.toLowerCase(),
+                sortKey: (a) => a.name,
                 cell: (_, a) => Text(a.name, overflow: TextOverflow.ellipsis),
               ),
               RecordColumn(

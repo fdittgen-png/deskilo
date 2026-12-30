@@ -81,7 +81,7 @@ class AccessoriesScreen extends ConsumerWidget {
             id: 'name',
             label: l10n.accessoriesName,
             flex: 3,
-            sortKey: (a) => a.name.toLowerCase(),
+            sortKey: (a) => a.name,
             cell: (context, a) => Text(a.name, key: ValueKey('accessories-row-${a.id}')),
           ),
           RecordColumn(

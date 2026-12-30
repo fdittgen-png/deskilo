@@ -217,7 +217,7 @@ class _ProjectsTable extends StatelessWidget {
           label: l10n.projectsKindProject,
           flex: 4,
           hideable: false,
-          sortKey: (p) => p.title.toLowerCase(),
+          sortKey: (p) => p.title,
           cell: (context, p) => Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
@@ -232,14 +232,14 @@ class _ProjectsTable extends StatelessWidget {
           id: 'customer',
           label: l10n.invoicingColCustomer,
           flex: 4,
-          sortKey: (p) => customer(p).toLowerCase(),
+          sortKey: customer,
           cell: (_, p) => Text(customer(p), overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(
           id: 'category',
           label: l10n.servicesCategory,
           flex: 3,
-          sortKey: (p) => p.category.toLowerCase(),
+          sortKey: (p) => p.category,
           cell: (_, p) => Text(p.category, overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(

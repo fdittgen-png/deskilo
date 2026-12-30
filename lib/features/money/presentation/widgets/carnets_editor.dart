@@ -131,7 +131,7 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
                 label: l10n.carnetName,
                 flex: 4,
                 hideable: false,
-                sortKey: (p) => p.name.toLowerCase(),
+                sortKey: (p) => p.name,
                 cell: (_, p) => Text(p.name, key: ValueKey('carnet-row-${p.id}'), overflow: TextOverflow.ellipsis),
               ),
               RecordColumn(

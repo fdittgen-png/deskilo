@@ -138,6 +138,7 @@ class SuppliersDesk extends ConsumerWidget {
           staysBeside: false,
           flex: 2,
           sortKey: (s) => s.number,
+          sortsAsWritten: true,
           cell: (_, s) => Text(s.number),
         ),
         RecordColumn(
@@ -145,7 +146,7 @@ class SuppliersDesk extends ConsumerWidget {
           label: l.suppliersFieldName,
           flex: 4,
           hideable: false,
-          sortKey: (s) => s.name.toLowerCase(),
+          sortKey: (s) => s.name,
           cell: (_, s) => Text(s.name, overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(
