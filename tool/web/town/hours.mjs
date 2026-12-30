@@ -9,8 +9,10 @@
 // and "about", where it stands, a word that has to be in the rest. The owner needs no place in the team;
 // without a customer it is work for the business itself.
 import { addCustomer, open, typedDate } from '../walk/ways.mjs';
+import { wordsThrough } from './before.mjs';
 import { personCalled, personIn } from './people.mjs';
 import { ownerOf } from './standing.mjs';
+import { Doubt } from './stops.mjs';
 
 /** What [line], a time entry, says: {number, basis, work, minutes}. */
 export function hoursOf(line) {
@@ -96,18 +98,29 @@ export async function startProjects({ book, t }, person, plan) {
   }
 }
 
+/**
+ * Opens the work of the project called [name] at its top and answers its words from there down to [there]: it holds only
+ * the entries in view, those of one day in no order, so a new one may stand below the edge of the window.
+ */
+async function workOf(app, t, name, scroll, there) {
+  await openWork(app, t, name);
+  await scroll(-100000);
+  return wordsThrough(app, scroll, there);
+}
+
+/** Whether [words] have the entry [number]. */
+const hasEntry = (number) => (words) => words.some((one) => one.includes(number + ' '));
+
 /** Records the hours of [line] for the person who worked them; the number of the scenario stands in the kind of the work. */
-export async function recordHours(context, { line, plan }) {
-  const { book, t, file } = context;
+export async function recordHours(context, { line, plan }, asOwner = ownerOf) {
+  const { book, t, file, windows } = context;
   const { number, work, minutes } = hoursOf(line);
   const { name, rate } = projectOf(plan, line);
   const who = personCalled(file, plan.id, line.party);
-  const owner = await ownerOf(context, plan);
+  const owner = await asOwner(context, plan);
+  const there = hasEntry(number), scroll = (by) => windows.scroll(owner.who, by);
   await book.once(line.id, {
-    look: () => owner.step('looks whether ' + number + ' is there', async (app) => {
-      await openWork(app, t, name);
-      return (await app.words()).some((words) => words.includes(number + ' ')) ? { number } : null;
-    }),
+    look: () => owner.step('looks whether ' + number + ' is there', async (app) => (there(await workOf(app, t, name, scroll, there)) ? { number } : null)),
     act: () => owner.step('records ' + typedLength(minutes) + ' of ' + who.name + ' (' + number + ')', async (app) => {
       if (!await app.has(t('projectsAddKind', { kind: t('projectsKindTime') }))) await openWork(app, t, name);
       await app.tap(t('projectsAddKind', { kind: t('projectsKindTime') }));
@@ -116,8 +129,53 @@ export async function recordHours(context, { line, plan }) {
       if (plan.members?.length) await app.choose(t('projectsFieldWorker'), who.name); // who works alone is not asked
       await app.fill(t('projectsFieldSellHourly'), rate);
       await app.tap(t('commonSave'));
-      await app.see(number + ' ');
+      await app.idle();
+      if (!there(await app.words()) && !there(await workOf(app, t, name, scroll, there))) throw new Error('the project "' + name + '" does not show ' + number);
       return { number };
     }),
   });
+}
+
+/** The minutes that [words] of the work of a project give as billable: "Billable hours 33 h 30 min". */
+export function billableIn(words) {
+  const said = words.map((one) => /^Billable hours(?: (\d+) h)?(?: (\d+) min)?$/.exec(one)).find((one) => one?.[1] || one?.[2]);
+  if (!said) throw new Error('the project does not say its billable hours');
+  return Number(said[1] ?? 0) * 60 + Number(said[2] ?? 0);
+}
+
+/**
+ * Takes one of two entries of the same hours off every invoice, for each of [lines] that an earlier run recorded again
+ * because it did not see the first below the edge of the window. An entry is only taken for twice there when the project
+ * has more billable hours than the book. Nothing is removed: the page keeps the entry as not billable. Answers a row of words for each.
+ */
+export async function hoursOnce(context, plan, lines, asOwner = ownerOf) {
+  const { book, t, windows } = context, rows = [];
+  const known = lines.filter((line) => line.kind === 'Time entry' && book.of(line.id)?.state === 'done');
+  const again = known.filter((line) => { const { reason, found } = book.of(line.id); return /does not say/.test(reason ?? '') && !found; });
+  for (const line of again) {
+    const { number, minutes } = hoursOf(line), project = projectOf(plan, line), key = 'corrected/' + plan.id + '/' + line.id;
+    if (book.of(key)?.state === 'done') continue;
+    const owner = await asOwner(context, plan), scroll = (by) => windows.scroll(owner.who, by);
+    const due = known.filter((one) => projectOf(plan, one) === project).reduce((sum, one) => sum + hoursOf(one).minutes, 0);
+    /** How many minutes the page has more than the book. */
+    const over = async (app) => { await openWork(app, t, project.name); await scroll(-100000); return billableIn(await app.words()) - due; };
+    const left = again.filter((one) => projectOf(plan, one) === project && book.of('corrected/' + plan.id + '/' + one.id)?.state !== 'done')
+      .reduce((sum, one) => sum + hoursOf(one).minutes, 0);
+    await book.once(key, {
+      look: () => owner.step('looks whether ' + number + ' counts once', async (app) => (await over(app) === left - minutes ? { number, twice: true } : null)),
+      act: () => owner.step('takes the second ' + number + ' off the invoices', async (app) => {
+        const more = await over(app);
+        if (more !== left) throw new Doubt(line.id + ': "' + project.name + '" has ' + more + ' minutes more than the book, not ' + left + '; look by hand');
+        const beside = t('projectsKindTime') + ' · ' + number + ' ', button = t('projectsNotBillable');
+        // the entry may be built with its buttons still below the edge
+        for (let i = 0; i < 60 && !await app.has(button, { beside }); i++) await scroll(200);
+        await app.tap(button, { beside });
+        await app.idle();
+        if (await over(app) !== left - minutes) throw new Error('"' + project.name + '" still counts ' + number + ' twice');
+        return { number, twice: true };
+      }),
+    });
+    rows.push(line.id + ' ' + number + ' was recorded twice, one of them is not billable now');
+  }
+  return rows;
 }
