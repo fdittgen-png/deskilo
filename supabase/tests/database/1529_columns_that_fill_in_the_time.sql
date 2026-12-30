@@ -14,7 +14,7 @@ insert into sorted values
    invoice_match_history.at invoice_match_payments.matched_at invoice_matches.matched_at invoice_reminders.sent_at invoices.issued_at
    ledger_credit_moves.moved_at ledger_entries.created_at member_credit_uses.created_at member_credits.purchased_at member_term_changes.released_at members.joined_at price_negotiations.created_at
    analytics_history.since quota_extensions.created_at session_practitioner_accounts.linked_at remote_orders.acted_at reservations.created_at service_fulfilment_transitions.occurred_at session_notices.due_at session_sale_allocations.written_at session_teacher_placements.placed_at session_withdrawal_notices.received_at
-   setting_values.valid_from stock_repacks.made_at usage_records.created_at vat_declarations.created_at'),
+   setting_values.valid_from stock_repacks.made_at take_on_batches.brought_at usage_records.created_at vat_declarations.created_at'),
 -- set_tax_exemption_certificate always hands in the day of the business
 ('the business, always handed in', 'tax_exemption_certificates.valid_from'),
 ('evidence',
@@ -52,7 +52,7 @@ insert into sorted values
    retired_invite_codes.retired_at rights_requests.created_at rights_requests.received_at sample_data_batches.created_at seat_accessories.created_at
    seats.created_at services.created_at session_notice_attempts.at setup_step_drafts.updated_at
    setup_step_timings.recorded_at sites.created_at space_inquiries.created_at space_inquiries.last_message_at space_inquiry_messages.created_at
-   supplier_bank_revisions.changed_at take_on_batches.brought_at till_terminal_leases.requested_at till_terminals.claimed_at trace_reports.reported_at
+   supplier_bank_revisions.changed_at till_terminal_leases.requested_at till_terminals.claimed_at trace_reports.reported_at
    trace_timings.reported_at vat_rates.created_at workspace_application_messages.created_at workspace_clock_changes.changed_at workspace_clocks.moved_at
    workspace_clocks.set_at workspace_creation_requests.claimed_at workspace_documents.created_at workspace_field_definitions.created_at
    workspace_field_retention_holds.created_at workspace_field_values.created_at workspace_mcp_policy_revisions.saved_at

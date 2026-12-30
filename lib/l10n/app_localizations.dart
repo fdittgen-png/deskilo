@@ -114236,11 +114236,65 @@ abstract class AppLocalizations {
   /// **'Changed on {moment}, real time'**
   String systemDateWasChanged(String moment);
 
+  /// The page of the chosen date of a test business: why a day stopped, and what to do.
+  ///
+  /// In en, this message translates to:
+  /// **'Issuing needs an approval here. Allow the owner to issue without one, or issue the invoice by hand, then try the day again.'**
+  String get systemDateWhyApproval;
+
+  /// The page of the chosen date of a test business: why a day stopped, and what to do.
+  ///
+  /// In en, this message translates to:
+  /// **'Details of the business are missing on the invoice. Complete its address and tax data, then try the day again.'**
+  String get systemDateWhyBusiness;
+
+  /// The page of the chosen date of a test business: why a day stopped, and what to do.
+  ///
+  /// In en, this message translates to:
+  /// **'Issuing invoices is switched off for this business. Switch it on under Features, then try the day again.'**
+  String get systemDateWhyClosed;
+
+  /// The page of the chosen date of a test business: why a day stopped, and what to do.
+  ///
+  /// In en, this message translates to:
+  /// **'Details of a customer are missing on the invoice. Complete the address and tax data of that customer, then try the day again.'**
+  String get systemDateWhyCustomer;
+
+  /// The page of the chosen date of a test business: why a day stopped, and what to do.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a fault of the server, not of your data. Try the day again; if it stops once more, give the code to support.'**
+  String get systemDateWhyFault;
+
+  /// The page of the chosen date of a test business: why a day stopped, and what to do.
+  ///
+  /// In en, this message translates to:
+  /// **'Details are missing on an invoice of this day. The list of invoices not issued by themselves names them. Complete them, then try the day again.'**
+  String get systemDateWhyInvoice;
+
+  /// The page of the chosen date of a test business: why a day stopped, and what to do.
+  ///
+  /// In en, this message translates to:
+  /// **'A rule of the app refused what the job wanted to write. Look at what is due on that day, change it, then try the day again.'**
+  String get systemDateWhyRule;
+
+  /// The page of the chosen date of a test business: why a day stopped, and what to do.
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT number of a customer is not checked yet. Check it on the customer’s page, then try the day again.'**
+  String get systemDateWhyVat;
+
   /// The page and the banner of the chosen date of a test business: What will happen
   ///
   /// In en, this message translates to:
   /// **'What will happen'**
   String get systemDateWill;
+
+  /// The page of the chosen date of a test business, under what will happen, when an earlier date is picked.
+  ///
+  /// In en, this message translates to:
+  /// **'For the days before the business was created, lists stay empty and figures show nothing or zero.'**
+  String get systemDateWillBefore;
 
   /// The page and the banner of the chosen date of a test business: {count, plural, one{One day is run} other{{count} days are run}}, each with its jobs: {jobs}.
   ///

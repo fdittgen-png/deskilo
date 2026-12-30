@@ -4,6 +4,8 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../../core/codes/dk_code.dart';
+import '../../../core/codes/pg_code.dart';
 import '../../../core/time/zone_database.dart';
 
 /// Why no date can be chosen for a business.
@@ -28,8 +30,45 @@ enum ClockOutcome {
   static ClockOutcome of(String word) => switch (word) { 'done' => done, 'taken_back' => takenBack, _ => failed };
 }
 
-/// Why a day of a chosen date could not be finished.
-typedef StoppedDay = ({String day, String job, String? code});
+/// The word the server writes instead of a job when a day stopped before its first one.
+const clockDayItself = 'day';
+
+/// Why the job of a day refused, as far as a person can do something about it.
+enum StopReason {
+  approvalRequired('approval_required'),
+  issuingClosed('issuing_closed'),
+  businessDetailsMissing('business_details_missing'),
+  customerDetailsMissing('customer_details_missing'),
+  vatNumberUnverified('vat_number_unverified'),
+  invoiceDetailsMissing('invoice_details_missing'),
+
+  /// A rule refused what the job wanted to write: a code of this app, a bare refusal, or a rule of the stored data.
+  rule(''),
+
+  /// Anything else, a word of a newer server too: nothing the person did.
+  fault('');
+
+  const StopReason(this.wire);
+
+  /// The word the server sends.
+  final String wire;
+
+  /// The codes of this app and those of a broken rule of the stored data.
+  static final _refusal = RegExp(r'^(DK[A-Z0-9]{3}|23[0-9A-Z]{3})$');
+
+  static final _byWire = {for (final r in values) if (r.wire.isNotEmpty) r.wire: r};
+
+  /// The reason of a [stopped] day: the job's own, or the code itself where that is not the general one; null when the server says neither.
+  static StopReason? of(StoppedDay stopped) {
+    final own = stopped.reason ?? (stopped.code == DkCode.dkt06 ? null : stopped.code);
+    if (own == null) return null;
+    return _byWire[own] ?? (own == PgCode.raiseException || _refusal.hasMatch(own) ? rule : fault);
+  }
+}
+
+/// Why a day of a chosen date could not be finished: its job, the code of the stop, and the job's own reason where the server says it:
+/// a code of the database or a word for what an invoice lacks.
+typedef StoppedDay = ({String day, String job, String? code, String? reason});
 
 /// The clock of one business as the server told it.
 class WorkspaceClock {
@@ -61,7 +100,7 @@ class WorkspaceClock {
       chosenAt: switch (r.stringOrNull('chosen_at')) { null => null, final at => DateTime.parse(at) },
       runs: r.isTrue('runs'),
       daysLeft: r.integer('days_left'),
-      stopped: stopped == null ? null : (day: stopped.string('day'), job: stopped.string('job'), code: stopped.stringOrNull('code')),
+      stopped: stopped == null ? null : (day: stopped.string('day'), job: stopped.string('job'), code: stopped.stringOrNull('code'), reason: stopped.stringOrNull('reason')),
       staysTest: r.isTrue('stays_test'),
       mayChange: r.isTrue('may_change'),
       refusal: ClockRefusal.of(r.stringOrNull('refusal')),

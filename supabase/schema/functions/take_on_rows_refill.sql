@@ -23,7 +23,7 @@ begin
       'these are not the lines the file with this fingerprint had');
   end if;
   update public.take_on_batches
-     set brought_at = now(), emptied_at = null, state = case state when 'applied' then 'applying' else state end
+     set brought_at = public.business_now(p_batch.workspace_id), emptied_at = null, state = case state when 'applied' then 'applying' else state end
    where id = p_batch.id;
 end;
 $function$

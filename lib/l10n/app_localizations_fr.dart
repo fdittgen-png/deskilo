@@ -75910,7 +75910,43 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get systemDateWhyApproval =>
+      'Ici, l’émission demande une validation. Permettez au propriétaire d’émettre sans validation ou émettez la facture à la main, puis relancez la journée.';
+
+  @override
+  String get systemDateWhyBusiness =>
+      'Il manque des informations sur l’entreprise pour la facture. Complétez son adresse et ses données fiscales, puis relancez la journée.';
+
+  @override
+  String get systemDateWhyClosed =>
+      'L’émission de factures est désactivée pour cette entreprise. Activez-la sous Fonctionnalités, puis relancez la journée.';
+
+  @override
+  String get systemDateWhyCustomer =>
+      'Il manque des informations sur un client pour la facture. Complétez son adresse et ses données fiscales, puis relancez la journée.';
+
+  @override
+  String get systemDateWhyFault =>
+      'C’est une erreur du serveur, pas de vos données. Relancez la journée ; si elle s’arrête encore, donnez le code au support.';
+
+  @override
+  String get systemDateWhyInvoice =>
+      'Il manque des informations sur une facture de cette journée. La liste des factures non émises automatiquement les indique. Complétez-les, puis relancez la journée.';
+
+  @override
+  String get systemDateWhyRule =>
+      'Une règle de l’application a refusé ce que la tâche voulait écrire. Regardez ce qui est dû ce jour-là, modifiez-le, puis relancez la journée.';
+
+  @override
+  String get systemDateWhyVat =>
+      'Le numéro de TVA d’un client n’est pas encore vérifié. Vérifiez-le sur la page du client, puis relancez la journée.';
+
+  @override
   String get systemDateWill => 'Ce qui va se passer';
+
+  @override
+  String get systemDateWillBefore =>
+      'Pour les jours d’avant la création de l’entreprise, les listes restent vides et les chiffres n’indiquent rien ou zéro.';
 
   @override
   String systemDateWillDays(int count, String jobs) {
