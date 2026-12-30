@@ -23,8 +23,12 @@ final List<Override> systemDateFromApp = [
     return moment == null ? real : ChosenClock(moment, real);
   }),
   datedBusinessesProvider.overrideWith((ref) {
-    // empty-ok: while the businesses are not read no line of theirs is shown, and the page says that they are missing
-    final tests = ref.watch(myWorkspacesProvider.select((all) => [for (final w in all.value ?? const <Workspace>[]) if (w.isDevelopment) w.id].join(' ')));
+    final tests = ref.watch(
+      myWorkspacesProvider.select((all) {
+        final read = all.value ?? const <Workspace>[]; // empty-ok: no line of theirs is shown then, and the page says so
+        return [for (final w in read) if (w.isDevelopment) w.id].join(' ');
+      }),
+    );
     final dated = {
       for (final id in tests.split(' '))
         if (id.isNotEmpty)
