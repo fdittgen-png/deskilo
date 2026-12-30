@@ -4,13 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/trace/trace_logger.dart';
 import '../data/supabase_till_sales_left_out.dart';
-import '../domain/till_in_returns.dart';
 import '../domain/export_reach.dart';
+import '../domain/till_in_returns.dart';
 import '../domain/till_sales_left_out.dart';
 import 'credit_providers.dart';
 
-export '../domain/till_in_returns.dart';
 export '../domain/export_reach.dart';
+export '../domain/till_in_returns.dart';
 export '../domain/till_sales_left_out.dart';
 
 /// Who counts the till's sales of a period; the Demo counts its own till's.

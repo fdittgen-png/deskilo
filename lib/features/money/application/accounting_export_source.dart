@@ -17,8 +17,8 @@ import '../domain/accounting_source_queries.dart';
 import '../domain/accounting_source_snapshot.dart';
 import '../domain/accounting_view.dart';
 import '../domain/archive_bundle.dart';
-import '../domain/export_year.dart';
 import '../domain/export_reach.dart';
+import '../domain/export_year.dart';
 import 'generic_journal_export.dart';
 import 'journal_completeness.dart';
 
