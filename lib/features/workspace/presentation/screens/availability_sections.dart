@@ -15,6 +15,7 @@ import '../../domain/closure_day.dart';
 import '../widgets/availability_tiles.dart';
 import '../widgets/holiday_import_review.dart';
 import '../widgets/holiday_import_sheet.dart';
+import '../widgets/whole_day_rule_row.dart';
 import '../widgets/work_hours_provenance_row.dart';
 import 'availability_actions.dart';
 
@@ -247,6 +248,7 @@ class AvailabilityWorkHours extends StatelessWidget {
             (m) => workHours.copyWith(endMinutes: m),
           ),
         ),
+        if (granularity != BookingGranularity.hours) const WholeDayRuleRow(),
         // The hour counts only price bookings under the hours
         // granularity - half-day equivalents on the statement.
         if (granularity == BookingGranularity.hours) ...[

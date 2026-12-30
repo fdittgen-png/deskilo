@@ -69,11 +69,14 @@ WorkspaceCalendarReader workspaceCalendarReader(Ref ref) =>
 /// #2561 L4 -- the calendar of [workspaceId] as [rules] holds it, in the
 /// zone the workspace row names. An unknown zone is the typed
 /// [WorkspaceCalendarUnavailable], never the device clock.
+/// [wholeDayCountsTwoFrom] is the first day the row names as counted by the
+/// time booked on it; null from a server that does not know the rule.
 Future<WorkspaceCalendar> captureWorkspaceCalendar(
   BookingRulesRepository rules,
   String workspaceId,
-  String timezone,
-) async {
+  String timezone, {
+  DateTime? wholeDayCountsTwoFrom,
+}) async {
   // Three reads in flight together; a failure of the first awaited one must
   // not leave the others' failures unhandled.
   final weekdays = rules.fetchOpenWeekdays(workspaceId);
@@ -83,6 +86,7 @@ Future<WorkspaceCalendar> captureWorkspaceCalendar(
     timezone: timezone,
     openWeekdays: await weekdays,
     workHours: await hours,
+    wholeDayCountsTwoFrom: wholeDayCountsTwoFrom,
     closures: [
       for (final c in await closures)
         CalendarClosure(
@@ -122,7 +126,9 @@ Future<WorkspaceContext?> workspaceContext(Ref ref) async {
   // and with it every booking read on its calendar, as it is.
   final workspaceAnswer = currentWorkspacePart(
     ref,
-    (w) => w == null ? null : (id: w.id, networkId: w.networkId, timezone: w.timezone),
+    (w) => w == null
+        ? null
+        : (id: w.id, networkId: w.networkId, timezone: w.timezone, wholeDayCountsTwoFrom: w.wholeDayCountsTwoFrom),
   );
   final settingsAnswer = ref.watch(currentSettingsCaptureProvider.future);
   final resolver = ref.watch(workspaceHostResolverProvider);
@@ -168,6 +174,7 @@ Future<WorkspaceContext?> workspaceContext(Ref ref) async {
     calendarReader(host.client),
     workspace.id,
     workspace.timezone,
+    wholeDayCountsTwoFrom: workspace.wholeDayCountsTwoFrom,
   );
   final taxAnswer = taxReader(host.client, namespace)..ignore();
   final calendar = await calendarAnswer;

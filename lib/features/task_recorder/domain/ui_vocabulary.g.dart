@@ -331,6 +331,7 @@ const Set<String> uiKeys = {
   'availability-simultaneous-tile',
   'availability-stop',
   'availability-tiles-hour-option',
+  'availability-whole-day-rule',
   'availability-work-end',
   'availability-work-start',
   'backend-close',

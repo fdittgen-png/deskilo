@@ -687,6 +687,7 @@ Vous louez du matériel avec une place, comme un écran ou une chaise, et vous f
 **Bon à savoir**
 
 - La liste affiche chaque supplément comme un montant « par demi-journée », ou **Sans supplément**.
+- Le supplément est facturé pour chaque demi-journée d'utilisation de la place : une journée entière le compte deux fois.
 - Comme les services, les accessoires sont désactivés, jamais supprimés.
 - La fonctionnalité doit être activée dans [Fonctionnalités](help:user.features.switch).
 

@@ -910,6 +910,7 @@ Usted ha tocado una plaza libre y se abre la hoja. Muestra lo que va a reservar 
 
 - Si el periodo elegido no está permitido, una línea roja bajo el periodo explica por qué y **Reservar** permanece en gris.
 - Bajo su elección figura lo que usa esta reserva: medias jornadas del plan, por ejemplo «Dentro del plan: 13 de 46 medias jornadas usadas», medias jornadas de un bono, o el importe de lo que queda fuera del plan. Cuando el plan no admite más, se dice en el mismo lugar, con el paso siguiente. Si reserva para otra persona, su nombre va delante. Una repetición lo dice para cada mes.
+- Un día se cuenta por el tiempo reservado en él. Usa dos medias jornadas cuando hay reservas que empiezan por la mañana y por la tarde, o cuando el tiempo reservado pasa de una mitad a la otra y es más largo que la mitad más larga de la jornada; si no, una. Con el horario habitual, de 08:30 a 17:30 usa dos medias jornadas y de 11:30 a 12:30, una.
 - Cuando falta un dato, por ejemplo porque usted no puede ver los bonos del miembro, la hoja dice que el importe figura en el extracto.
 - Si otra reserva sigue en la misma plaza, la hoja indica que el asiento está reservado a partir de esa hora y detiene su reserva allí.
 - Los administradores ven **Reservar para** y, para bloquear una plaza, **Gestionar recurso**.
@@ -8632,6 +8633,7 @@ Alquila equipamiento junto con un puesto, como un monitor o una silla, y cobra u
 **Conviene saber**
 
 - La lista muestra cada suplemento como un importe «por media jornada», o **Sin suplemento**.
+- El suplemento se cobra por cada media jornada de uso del puesto: un día entero lo cuesta dos veces.
 - Igual que los servicios, los accesorios se desactivan, nunca se eliminan.
 - La función debe estar activada en [Funciones](help:user.features.switch).
 
@@ -13122,6 +13124,8 @@ El espacio de demostración tiene tres tramos de tarifa, en euros y con el IVA i
 **Conviene saber**
 
 - Un precio de exceso de 0,00 significa que las medias jornadas adicionales no cuestan nada en pago por uso.
+- Un día se cuenta por el tiempo reservado en él. Usa dos medias jornadas cuando hay reservas que empiezan por la mañana y por la tarde, o cuando el tiempo reservado pasa de una mitad a la otra y es más largo que la mitad más larga de la jornada; si no, una. Con el horario habitual, de 08:30 a 17:30 usa dos medias jornadas y de 11:30 a 12:30, una.
+- Un espacio que ya funcionaba cuando su servidor recibió esta regla cuenta así desde el primer día del mes siguiente. Los meses anteriores conservan su extracto y su factura. Una reserva ya hecha para un mes posterior se mantiene, aunque el mes ya no quepa en el plan: puede acortarse, moverse o cancelarse en cualquier momento.
 - El extracto que ve un miembro muestra las mismas líneas: cuota, incluido, usado, adicional, exceso.
 - Los precios se muestran con el IVA incluido cuando el IVA está activado; el impuesto se extrae de ellos.
 - Si usted y un miembro acuerdan otras condiciones, véase la [negociación de precios](help:setup.money.negotiation).

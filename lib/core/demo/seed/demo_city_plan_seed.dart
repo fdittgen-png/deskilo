@@ -304,14 +304,15 @@ void seedCityBookings(
         day.day,
         9,
       ).toUtc();
-      final ends = begins.add(const Duration(hours: 8));
+      final memberId = availableMembers[(ordinal + index) % availableMembers.length];
+      final ends = begins.add(_visitOf(memberId, partTimeMembers));
       final past = !ends.isAfter(now);
       bookings.reservations.add(
         Reservation(
           id: '$prefix-book-$ordinal-$index',
           workspaceId: workspaceId,
           seatId: seat.id,
-          memberId: availableMembers[(ordinal + index) % availableMembers.length],
+          memberId: memberId,
           startsAt: begins,
           endsAt: ends,
           status: past
@@ -366,6 +367,9 @@ void _seedMeetingBookings(FakeReservationRepository bookings,
     ));
   }
 }
+
+/// How long [memberId] stays: whoever pays for a part of the month half a day, so their share covers their visits.
+Duration _visitOf(String memberId, Set<String> partTime) => Duration(hours: partTime.contains(memberId) ? 4 : 8);
 
 List<String> _availableMembers(List<String> members, Set<String> partTime, DateTime day) =>
     day.weekday <= DateTime.wednesday
