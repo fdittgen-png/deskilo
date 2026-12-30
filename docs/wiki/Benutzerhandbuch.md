@@ -2730,6 +2730,7 @@ Sie möchten wissen, wo der Monat steht: was Sie genutzt haben, was es kostet un
 **Gut zu wissen**
 
 - Ein gebuchter Vor- oder Nachmittag zählt als halber Tag, daher sehen Sie vielleicht Werte wie 0,5 Tage.
+- Wenn eine Rechnung den Monat abdeckt, ist der Saldo das, was auf Ihren Rechnungen noch offen ist, und dazu das, was Sie genutzt haben und was noch auf keiner Rechnung steht. Gibt es beides, nennt die Seite jedes mit seinem Betrag.
 - Ohne Tarif steht dort **Sie haben keinen Tarif**, ohne Monatsgebühr und ohne halbe Tage: nur der Saldo und was Sie genutzt haben.
 - Die Karte nennt auch die Regel Ihres Tarifs. Bei Abrechnung nach Verbrauch zeigt sie immer den Satz für Zusatztage; bei den beiden anderen Regeln weist sie Sie darauf hin, eine:n Administrator:in zu fragen oder ein Paket zu kaufen, sobald alle Ihre Tage genutzt sind.
 - Eine Zeile mit dem Vermerk „wartet auf Bestätigung“ muss noch von jemandem bestätigt werden und zählt noch nicht.
@@ -3777,7 +3778,7 @@ Alles, was ein Kunde kauft, um das Unternehmen zu nutzen, steht auf einer Seite:
 2. Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Katalog der Mitgliedschaften und Karten**. **Mitgliedschaften**, **Mehrfachkarten** und **Einzelnutzungen** listen, was angeboten wird; **Nicht mehr angeboten** listet den Rest.
 3. Tippen Sie auf eine Karte oder Mitgliedschaft des Studios, um sie hier zu ändern; **Produkt hinzufügen** legt eine an, die Archiv-Schaltfläche bietet sie nicht mehr an und **Wieder anbieten** nimmt sie zurück ins Angebot. Die Anteile und Preisstufen, die Karten, die Tagespakete und die Gästepässe öffnen weiterhin die Seite, auf der sie bearbeitet werden.
 4. Auf der Seite eines Mitglieds zeigt **Was es besitzt** seine laufende Mitgliedschaft und die Nutzungen, die ihm in jeder Einheit bleiben.
-5. Mit eingeschalteter Kasse legt die Kassen-Schaltfläche einer Karte oder eines Tagespakets den Kassenartikel fest, der sie verkauft. Wird dieser Artikel an der Kasse verkauft, erhält die Kundin oder der Kunde die Karte oder die zusätzlichen Halbtage des Monats; ein korrigierter Beleg nimmt sie zurück.
+5. Mit eingeschalteter Kasse legt die Kassen-Schaltfläche einer Karte oder eines Tagespakets den Kassenartikel fest, der sie verkauft. Wird dieser Artikel an der Kasse verkauft, erhält die Kundin oder der Kunde die Karte oder die zusätzlichen Halbtage des Monats; ein korrigierter Beleg nimmt sie zurück. Die Taste ist da, ob der Artikel im Bestand geführt wird oder nicht. Ein Beleg über 0,00 wird nicht erstellt, deshalb verkauft die Kasse keine Karte und keinen Kurspass zu 0,00: Wer die Rechnungen ausstellt, gibt sie auf der Seite der Person aus, ohne Belastung. Ein Tagespaket ohne Preis kann ein Mitglied nicht kaufen; es kann unter **Meine Finanzen** mit **Zusätzliche halbe Tage beantragen** anfragen, und Ihr Betrieb entscheidet.
 
 **Gut zu wissen**
 
@@ -5636,6 +5637,15 @@ Sie kassieren am Tresen mit Karte oder müssen einen Verkauf nachträglich korri
 
 **Mit Karte kassieren** fragt das Terminal nach dem Gesamtbetrag; die Antwort des Terminals entscheidet den Verkauf: **Angenommen** schließt ihn ab, **Abgelehnt** lässt den Warenkorb anders bezahlen, und bei **Keine Antwort** bleibt der Verkauf unter **Warten auf eine Kartenantwort** in den **Kassenbelegen** (über **Belege** an der Kasse), wo die Karte nie erneut angefragt wird. Wer die Finanzen sehen darf, erfasst, was das Terminal gezeigt hat, und der Verkauf wird einmal abgeschlossen.
 
+**Der Verkauf wird vor der Karte geprüft.** Die Kasse prüft Bestand, Preise und die geöffnete Kasse, bevor sie das Terminal fragt. Steht etwas im Weg, bleibt der Warenkorb, wie er ist, die Kasse nennt den Grund, und niemand hält eine Karte an das Terminal.
+
+**Die Karte hat bezahlt, und es gibt noch keinen Beleg.** Die Kasse zeigt dann **Die Karte hat bezahlt** mit dem Betrag und bewahrt den Verkauf auf: Belasten Sie die Karte nicht noch einmal. **Verkauf abschließen** erstellt den Beleg, und mit **Nächster Kunde** geht es in der Schlange weiter. In den **Kassenbelegen** steht ein solcher Verkauf ganz oben unter **Mit Karte bezahlt, noch kein Beleg**:
+
+- **Verkauf abschließen** erstellt den Beleg über den Betrag, den die Karte bezahlt hat, auch wenn die Ware inzwischen anderswo verkauft wurde. Hat die Karte nur einen Teil bezahlt, wird zuerst der Rest kassiert.
+- **Kartenzahlung zurückgeben** beendet den Verkauf ohne Beleg. DesKilo bewegt kein Geld: Geben Sie den Betrag zuerst am Terminal zurück und tragen Sie dann die **Referenz auf dem Beleg des Terminals** ein. Wo Ihr Betrieb es verlangt, gibt eine zweite Person frei.
+
+Ist einer der beiden Wege gerade nicht möglich, steht dort der Grund und was zu tun ist.
+
  Die **Kassenbelege** listen, was die Kasse erstellt hat. **Diesen Verkauf korrigieren** stellt eine Korrektur als neuen Beleg aus, der das Original nennt, für die Menge jeder genannten Zeile (höchstens, was die Zeile noch hat) mit einem **Grund**. **Geld zurückgeben** zahlt den Betrag einer Korrektur zurück (höchstens, was sie gutschreibt), die zurückgenommene Ware wird dazu erfasst; nichts wird zweimal zurückgegeben.
 
 **Eine zweite Person bei einer Rückzahlung.** Ihr Betrieb kann verlangen, dass jemand anders zurückgegebenes Geld freigibt: Unter **Zweite Person bei einer Rückzahlung** in den Einstellungen steht **Nie** (solange niemand etwas anderes wählt), **Immer** oder **Über der Grenze**, mit dem Betrag unter **Rückzahlungsgrenze ohne zweite Person**. Es zählt alles, was für denselben Verkauf über alle Korrekturen zurückgegeben wurde, und bei einer zurückgenommenen Rechnungszahlung alles, was an der Kasse für diese Rechnung zurückgegeben wurde. Die Kasse öffnet dann die Freigabe: Wählen Sie, wer freigibt; diese Person tippt ihre PIN auf diesem Gerät ein. Die Rückzahlung läuft sofort weiter. **Abbrechen** lässt die Rückzahlung mit allen Eingaben offen. Angeboten werden nur Personen, die ausgehende Zahlungen erfassen dürfen, und nie Sie selbst; nach mehreren falschen PINs sind ihre Freigaben eine Zeit lang gesperrt. Darf niemand sonst freigeben, fahren Sie allein fort, und das Aktivitätsprotokoll und der Prüfpfad halten es fest. Eine Kasse ohne Verbindung gibt kein Geld zurück: Die Rückzahlung wartet, bis sie wieder online ist.
@@ -5759,6 +5769,8 @@ Ging die Ware mit einer Lieferung zu einem Auftrag hinaus, zu dem noch geliefert
 - Eine Rückgabe oder Korrektur übersteigt nie, was die rückgängig gemachte Bewegung erlaubt, wie oft sie auch gesendet wird.
 - Dadurch wird nichts bezahlt, erstattet oder gutgeschrieben: Geht es um Geld, korrigieren Sie es in der Rechnung oder der Lieferantenzahlung.
 - Dasselbe Formular nach einer verlorenen Antwort erneut zu senden, erfasst es nur einmal.
+
+**Zu zählende Waren.** Hat ein Verkauf, den die Karte schon bezahlt hatte, Ware genommen, die der Bestand nicht hatte, steht der Artikel über den Zählungen unter **Zu zählende Waren**: wie viel, an welchem Ort, auf welchem Beleg und warum. **Zählen** öffnet die Zählung dieses Artikels an diesem Ort. Nach der Zählung verschwindet die Zeile; ohne solche Ware erscheint der Abschnitt nicht.
 
 <!-- anchor: user.money.stock.cycle -->
 ### Zyklische Zählungen
@@ -7757,7 +7769,7 @@ Sie wählen den Tag, auf dem ein Testbetrieb steht, um ein Monatsende oder eine 
 5. Hält ein Tag an, beheben Sie die Ursache und drücken Sie **Den Tag noch einmal versuchen**.
 6. Drücken Sie am Ende **Zurück zur echten Zeit**. Rechnungen und Buchungen behalten ihr Datum.
 
-Alle im Betrieb sehen das Datum oben auf jeder Seite. Ein Betrieb, der je ein gewähltes Datum hatte, bleibt ein Testbetrieb.
+Alle im Betrieb sehen das Datum oben auf jeder Seite. Ein Betrieb, der je ein gewähltes Datum hatte, bleibt ein Testbetrieb. Von dort kehren Sie als Inhaber auch zur echten Zeit zurück. Rechnungen, Aufträge, Online-Zahlungen und Buchungen sagen, wann sie wirklich erstellt wurden, und die Liste der Änderungen sagt, wer das Datum geändert hat.
 
 **Siehe auch:** [Räume, Tische und Plätze zeichnen](#räume-tische-und-plätze-zeichnen)
 
@@ -11670,7 +11682,7 @@ Ihr Server erledigt einen Teil der Arbeit von selbst, zu festen Zeiten: Zahlungs
 
 **Schritte**
 
-1. Öffnen Sie **Diagnose**, dann **Aufträge**. Was jemand ansehen muss, steht unter **Bitte ansehen**, das Übrige unter **Nichts zu tun**. Jeder Auftrag sagt, was er tut, wann er zuletzt lief und, wo er mitzählt, wie viel er erledigt hat.
+1. Öffnen Sie **Diagnose**, dann **Aufträge**. Was jemand ansehen muss, steht unter **Bitte ansehen**, das Übrige unter **Nichts zu tun**. Jeder Auftrag sagt, was er tut, wann er zuletzt lief und, wo er mitzählt, wie viel er erledigt hat. Ein Testbetrieb, dessen gewähltes Datum an einem Tag hängen bleibt, steht darüber; tippen Sie darauf, um seine Seite des Datums zu öffnen.
 2. Suchen Sie in dieser Tabelle, was beim Auftrag steht:
 
 | Was dort steht | Was es bedeutet | Was Sie tun |

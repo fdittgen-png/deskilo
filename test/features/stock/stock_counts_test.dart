@@ -16,6 +16,7 @@ import 'package:deskilo/core/i18n/format_controller.dart';
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart' show tillDrawerPortProvider;
 import 'package:deskilo/features/stock/domain/stock_reversals.dart';
 import 'package:deskilo/features/stock/presentation/stock_counts_screen.dart';
+import 'package:deskilo/features/stock/providers/goods_to_count_providers.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -27,6 +28,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/no_hanging_sales.dart';
 import '../../helpers/pump_app.dart';
 
 final _en = AppLocalizationsEn();
@@ -70,6 +72,7 @@ Future<void> _open(WidgetTester tester, _World w, Size size, {Set<WorkspacePermi
       stockQueriesProvider.overrideWithValue(DemoStockQueries(w.ledger)),
       stockConfigCommandsProvider.overrideWithValue(w.config),
       stockReversalsProvider.overrideWithValue(w.reversals),
+      goodsToCountPortProvider.overrideWithValue(const FixedGoodsToCount()),
       myPermissionsProvider.overrideWithValue(held),
       // the Demo records its counts as its owner's: the reader is that member (an author may cancel their count)
       myMemberProvider.overrideWith(

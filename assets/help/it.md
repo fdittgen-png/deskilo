@@ -2616,6 +2616,7 @@ Vuole sapere a che punto è il mese: che cosa ha utilizzato, quanto costa e che 
 **Da sapere**
 
 - Una mattina o un pomeriggio prenotati valgono mezza giornata: può quindi vedere valori come 0,5 giorni.
+- Quando una fattura copre il mese, il saldo è ciò che le Sue fatture chiedono ancora, più ciò che ha usato e che non è ancora in nessuna fattura. Se ci sono entrambe le cose, la pagina indica ciascuna con il suo importo.
 - Senza piano la pagina dice **Non ha alcun piano** e non mostra né costo mensile né mezze giornate, solo il saldo e ciò che ha usato.
 - La scheda indica anche la regola del suo piano. Con il pagamento a consumo mostra sempre la tariffa dei giorni extra; con le altre due regole la invita a chiedere a un amministratore o ad acquistare un pacchetto una volta utilizzati tutti i giorni.
 - Una riga contrassegnata come «in attesa di convalida» attende che qualcuno la confermi e non è ancora conteggiata.
@@ -3617,7 +3618,7 @@ Tutto ciò che un cliente acquista per usare l'azienda è su una sola pagina: gl
 2. Apra **Impostazioni**, poi **Dati di base**, poi **Catalogo di abbonamenti e carnet**. **Abbonamenti**, **Carnet** e **Usi singoli** elencano ciò che è offerto; **Non più offerti** elenca il resto.
 3. Tocchi un carnet o un abbonamento dello studio per modificarlo qui; **Aggiungi un prodotto** ne crea uno, il pulsante di archivio smette di offrirlo e **Offrire di nuovo** lo rimette in vendita. Le quote e le fasce tariffarie, i carnet, i pacchetti di giorni e i pass ospite aprono ancora la pagina in cui si modificano.
 4. Nella scheda di un membro, **Ciò che possiede** mostra l'abbonamento in corso e gli usi che gli restano in ogni unità.
-5. Con la cassa attiva, il pulsante di cassa di un carnet o di un pacchetto di giorni indica l'articolo di cassa che lo vende. Vendere quell'articolo alla cassa dà al cliente il carnet o le mezze giornate in più del mese; uno scontrino corretto le riprende.
+5. Con la cassa attiva, il pulsante di cassa di un carnet o di un pacchetto di giorni indica l'articolo di cassa che lo vende. Vendere quell'articolo alla cassa dà al cliente il carnet o le mezze giornate in più del mese; uno scontrino corretto le riprende. Il tasto c'è, che l'articolo sia gestito a magazzino o no. Non si fa uno scontrino da 0,00, quindi la cassa non vende carnet né pass per le lezioni a 0,00: chi emette le fatture li consegna dalla pagina della persona, senza addebito. Un membro non può acquistare un pacchetto di giorni senza prezzo; può usare **Richiedi mezze giornate extra** in **Le mie finanze**, e la Sua attività decide.
 
 **Da sapere**
 
@@ -5396,6 +5397,15 @@ Incassa con carta al banco, oppure una vendita va rettificata dopo, e vuole vede
 
 **Incassare con carta** chiede il totale al terminale; la risposta del terminale decide la vendita: **Accettata** la conclude, **Rifiutata** lascia il carrello da pagare in altro modo e **Nessuna risposta** lascia la vendita sotto **In attesa della risposta della carta** negli **Scontrini di cassa** (si aprono con **Scontrini** dalla cassa), dove la carta non viene mai richiesta di nuovo. Chi può vedere le finanze registra ciò che il terminale ha mostrato e la vendita viene conclusa una sola volta.
 
+**La vendita è controllata prima della carta.** La cassa guarda le giacenze, i prezzi e se la cassa è aperta prima di interrogare il terminale. Se qualcosa lo impedisce, il carrello resta com'è, la cassa dice perché e nessuno avvicina una carta al terminale.
+
+**La carta ha pagato e non c'è ancora uno scontrino.** La cassa mostra allora **La carta ha pagato** con l'importo e conserva la vendita: non addebiti di nuovo la carta. **Concludere la vendita** fa lo scontrino, e **Cliente successivo** lascia avanzare la fila. Negli **Scontrini di cassa** una vendita così sta in cima sotto **Pagato con carta, ancora senza scontrino**:
+
+- **Concludere la vendita** fa lo scontrino per l'importo pagato dalla carta, anche se la merce nel frattempo è stata venduta altrove. Se la carta ha pagato solo una parte, prima si incassa il resto.
+- **Restituire il pagamento con carta** chiude la vendita senza scontrino. DesKilo non muove denaro: restituisca prima l'importo al terminale, poi inserisca il **Riferimento sulla ricevuta del terminale**. Una seconda persona approva dove la Sua attività lo chiede.
+
+Se una delle due vie ora non è possibile, al suo posto c'è il motivo, con cosa fare.
+
 Gli **Scontrini di cassa** elencano ciò che la cassa ha fatto. **Rettificare questa vendita** emette una rettifica come nuovo scontrino che cita l'originale, per la quantità di ogni riga indicata (al massimo quanto resta alla riga) con un **Motivo**. **Restituire denaro** restituisce l'importo di una rettifica (al massimo quanto accredita) e la merce ripresa viene registrata su di essa; nulla viene mai restituito due volte.
 
 **Una seconda persona per un rimborso.** La Sua attività può chiedere che un'altra persona approvi il denaro restituito: in **Seconda persona per un rimborso**, nelle impostazioni, c'è **Mai** (finché nessuno sceglie altro), **Sempre** oppure **Oltre il limite**, con l'importo in **Limite di rimborso senza seconda persona**. Conta tutto ciò che è stato restituito per la stessa vendita, con tutte le correzioni, e per il pagamento di una fattura restituito, tutto ciò che è stato restituito alla cassa per quella fattura. La cassa apre allora l'approvazione: scelga chi approva, e quella persona inserisce il proprio PIN su questo dispositivo. Il rimborso prosegue subito. **Annulla** lascia il rimborso aperto con tutto ciò che ha inserito. Sono proposte solo le persone che possono registrare pagamenti in uscita, e mai Lei; dopo più PIN errati le loro approvazioni restano bloccate per un po'. Se nessun altro può approvare, Lei prosegue da solo, e il registro delle attività e la traccia di controllo lo indicano. Una cassa senza connessione non restituisce denaro: il rimborso attende che torni in linea.
@@ -5512,6 +5522,8 @@ Se la merce è uscita con una consegna di un ordine che accetta ancora consegne,
 - Un reso o una correzione non supera mai ciò che consente il movimento che annulla, quante volte sia inviato.
 - Non fa alcun pagamento, rimborso o nota di credito: se c’è di mezzo del denaro, lo corregga nella fattura o nel pagamento al fornitore.
 - Inviare di nuovo lo stesso modulo dopo una risposta persa lo registra una sola volta.
+
+**Merci da contare.** Quando una vendita già pagata con carta ha preso merce che non risultava in magazzino, l'articolo compare sopra i conteggi sotto **Merci da contare**: quanto, in quale posto, su quale scontrino e perché. **Conta** apre il conteggio di quell'articolo in quel posto. Dopo il conteggio la riga scompare; senza merce simile la sezione non è mostrata.
 
 ### Conteggi ciclici
 
@@ -7415,7 +7427,7 @@ Lei sceglie il giorno in cui si trova un’azienda di prova, per vedere una fine
 5. Se un giorno si ferma, corregga la causa e prema **Riprova il giorno**.
 6. Prema **Torna all’ora reale** quando ha finito. Fatture e prenotazioni mantengono la loro data.
 
-Tutti nell’azienda vedono la data in cima a ogni pagina. Un’azienda che ha avuto una data scelta resta di prova.
+Tutti nell’azienda vedono la data in cima a ogni pagina. Un’azienda che ha avuto una data scelta resta di prova. Da lì il titolare torna anche all’ora reale. Fatture, ordini, pagamenti online e prenotazioni dicono quando sono stati creati in realtà, e l’elenco delle modifiche dice chi ha cambiato la data.
 
 **Vedi anche:** [Disegnare stanze, scrivanie e posti](help:user.space.editor.rooms)
 
@@ -11102,7 +11114,7 @@ Il Suo server fa da solo una parte del lavoro, a orari fissi: solleciti di pagam
 
 **Passaggi**
 
-1. Apra **Diagnostica**, poi **Attività**. Quelle che qualcuno deve guardare stanno sotto **Da controllare**, le altre sotto **Niente da fare**. Ognuna dice che cosa fa, quando è partita l'ultima volta e, se tiene il conto, quanto ha fatto.
+1. Apra **Diagnostica**, poi **Attività**. Quelle che qualcuno deve guardare stanno sotto **Da controllare**, le altre sotto **Niente da fare**. Ognuna dice che cosa fa, quando è partita l'ultima volta e, se tiene il conto, quanto ha fatto. Un’azienda di prova la cui data scelta è ferma su un giorno sta sopra di esse; la tocchi per aprire la sua pagina della data.
 2. Cerchi in questa tabella che cosa dice l'attività:
 
 | Che cosa dice | Che cosa significa | Che cosa fare |

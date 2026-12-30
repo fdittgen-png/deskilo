@@ -8,6 +8,7 @@ import 'dart:convert';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/features/money/data/supabase_payment_gateway_repository.dart';
+import 'package:deskilo/features/money/domain/payment_provider.dart';
 import 'package:deskilo/features/money/domain/reported_payment.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -85,6 +86,14 @@ void main() {
       await expectLater(_over({_read: refused}, asked).fetchWaitingReports('ws-1'), throwsA(isA<PostgrestException>()));
       expect(asked.map((r) => r.url.path), everyElement(_read));
     }
+  });
+
+  test('payouts asked for on a chosen date are refused with the code the app has plain words for', () async {
+    final repository = _over({'/functions/v1/mollie-settlements': (409, {'error': 'chosen_date', 'code': DkCode.dkt05})}, []);
+    await expectLater(
+      repository.fetchProviderSettlements('ws-1', PaymentProvider.mollie),
+      throwsA(isA<PostgrestException>().having((e) => e.code, 'code', DkCode.dkt05)),
+    );
   });
 
   test('an answer names the record, the state it was given in, and only what was chosen', () async {

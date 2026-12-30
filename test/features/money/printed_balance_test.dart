@@ -198,6 +198,7 @@ void main() {
         balance: balance,
         monthRemainingCents: balance.remainingCents,
         documents: const <PeriodDocument>[],
+        unbilled: (chargesCents: 0, paymentsCents: 0, creditsCents: 0),
       );
 
       test('a $name month prints the remainder as its balance (bands)', () {
@@ -280,7 +281,7 @@ void main() {
 
     for (final MapEntry(key: name, value: (invoices, matches, expected)) in cases.entries) {
       test(name, () {
-        final settlement = settlementOfPeriod('2026-07', 'member-1', invoices, matches, currency: 'EUR');
+        final settlement = settlementOfPeriod('2026-07', 'member-1', invoices, matches, currency: 'EUR', monthLines: const []);
         // The phone and the desk.
         expect(monthBalanceCents(statement.balanceCents, settlement), expected, reason: 'phone and desk');
         // The bill PDF of the document list.
@@ -313,7 +314,7 @@ void main() {
 
     test('the subscription\'s partial payment and credit print beside the usage that came later', () {
       final settlement = settlementOfPeriod('2026-07', 'member-1', [sub, usage, _invoice('c', -1000, creditOf: 's')],
-          {...paidUsage, 's': _match('s', 3000, 'under_accepted')}, currency: 'EUR')!;
+          {...paidUsage, 's': _match('s', 3000, 'under_accepted')}, currency: 'EUR', monthLines: const [])!;
       expect(settlement.invoice.id, 'u', reason: 'the latest document is the usage');
       final month = monthBalanceOf(settlement);
       expect((month.paidCents, month.creditedCents, month.remainingCents), (5000, 1000, 6000));
@@ -331,7 +332,7 @@ void main() {
     final sub = _invoice('s', 10000).copyWith(kind: InvoiceKind.subscription);
     final usage = _invoice('u', 2000).copyWith(kind: InvoiceKind.usage, issuedAt: DateTime(2026, 8));
     PeriodSettlement? month(String resolution) => settlementOfPeriod(
-        '2026-07', 'member-1', [sub, usage], {'s': _match('s', 3000, resolution)}, currency: 'EUR');
+        '2026-07', 'member-1', [sub, usage], {'s': _match('s', 3000, resolution)}, currency: 'EUR', monthLines: const []);
     List<String> billRows(PeriodSettlement? settlement) => _rows(billReportOf(billDataOf(statement, settlement: settlement)));
     Map<String, Object?> export(PeriodSettlement? settlement) => statementReportData(
       _strings,
@@ -354,7 +355,7 @@ void main() {
 
     test('a missing resolution reads as unknown too', () {
       final settlement = settlementOfPeriod('2026-07', 'member-1', [sub, usage],
-          {'s': _match('s', 3000, 'exact').copyWith(resolution: '')}, currency: 'EUR');
+          {'s': _match('s', 3000, 'exact').copyWith(resolution: '')}, currency: 'EUR', monthLines: const []);
       expect(monthCoverageIncomplete(settlement), isTrue);
     });
 

@@ -113,6 +113,13 @@ class SupabaseInstanceRepository implements InstanceRepository {
   Future<InstallationJobs?> jobs() => _call('instance_jobs_v1', InstallationJobs.fromJson, null);
 
   @override
+  Future<List<StuckBusiness>?> stuckBusinesses() => _call(
+    'stuck_business_days_v1',
+    (j) => [for (final row in (j as List?) ?? const []) StuckBusiness.fromJson(row)],
+    null,
+  );
+
+  @override
   Future<LinkedServers?> linkedServers() => _call('instance_linked_servers_v1', LinkedServers.fromJson, null);
 
   @override

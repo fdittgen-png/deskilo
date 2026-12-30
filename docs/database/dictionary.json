@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 538,
-            "columns": 8758,
+            "tables": 539,
+            "columns": 8778,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1466
+            "foreignKeys": 1471
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "c687d44c0c7fbce5dd520f129670ac63ee8ca7279ac04cc3a5c58c655bc49512",
+        "checksum": "1dc36d6906b3a40170b6b6c349a056cd81c1061a9d206f9ecb86cab6f4807611",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1542,
+        "schemaMarker": 1547,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -33511,6 +33511,13 @@
                     "definition": "CREATE INDEX credit_note_refunds_ledger_idx ON public.credit_note_refunds USING btree (ledger_id)"
                 },
                 {
+                    "name": "credit_note_refunds_of_workspace",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX credit_note_refunds_of_workspace ON public.credit_note_refunds USING btree (workspace_id, id)"
+                },
+                {
                     "name": "credit_note_refunds_pkey",
                     "valid": true,
                     "unique": true,
@@ -33628,6 +33635,18 @@
                     },
                     "onDeleteColumns": [
                     ]
+                },
+                {
+                    "name": "credit_note_refunds_of_workspace",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, id)"
                 },
                 {
                     "name": "credit_note_refunds_pkey",
@@ -71807,7 +71826,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK (((customer_group_id IS NULL) OR (status = ANY (ARRAY['customer'::text, 'active'::text, 'paused'::text, 'exited'::text]))))"
+                    "definition": "CHECK (((customer_group_id IS NULL) OR (status = ANY (ARRAY['customer'::text, 'active'::text, 'paused'::text, 'exited'::text, 'pending'::text]))))"
                 },
                 {
                     "name": "members_home_site_id_fkey",
@@ -77894,6 +77913,396 @@
         },
         {
             "kind": "table",
+            "name": "payment_adjustment_answers",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "adjustment_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "position",
+                    "type": "integer",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "what",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "credit_note_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "refund_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "sentence",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "owes",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "turns",
+                    "type": "integer",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "said_by_member_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "said_at",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 12
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 13
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 14
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 16
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 17
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 18
+                }
+            ],
+            "comment": "What a person of the business said a refund, a dispute or a fee of a payment provider was, one row for each answer. Read by the finances only: the customer whose payment it is reads the records, never the answers.",
+            "indexes": [
+                {
+                    "name": "payment_adjustment_answers_credit_note",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX payment_adjustment_answers_credit_note ON public.payment_adjustment_answers USING btree (workspace_id, credit_note_id) WHERE (credit_note_id IS NOT NULL)"
+                },
+                {
+                    "name": "payment_adjustment_answers_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX payment_adjustment_answers_pkey ON public.payment_adjustment_answers USING btree (id)"
+                },
+                {
+                    "name": "payment_adjustment_answers_place_once",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX payment_adjustment_answers_place_once ON public.payment_adjustment_answers USING btree (adjustment_id, \"position\")"
+                },
+                {
+                    "name": "payment_adjustment_answers_refund",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX payment_adjustment_answers_refund ON public.payment_adjustment_answers USING btree (workspace_id, refund_id) WHERE (refund_id IS NOT NULL)"
+                },
+                {
+                    "name": "payment_adjustment_answers_said_by",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX payment_adjustment_answers_said_by ON public.payment_adjustment_answers USING btree (workspace_id, said_by_member_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "payment_adjustment_answers_one_kind",
+                    "type": "check",
+                    "columns": [
+                        "credit_note_id",
+                        "what",
+                        "refund_id",
+                        "sentence"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((((credit_note_id IS NULL) OR (what = 'credit_note'::text)) AND ((refund_id IS NULL) OR (what = 'refund'::text)) AND ((what <> 'words'::text) OR (sentence IS NOT NULL))))"
+                },
+                {
+                    "name": "payment_adjustment_answers_owes_asked",
+                    "type": "check",
+                    "columns": [
+                        "owes",
+                        "what"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((owes IS NULL) OR (what = ANY (ARRAY['credit_note'::text, 'refund'::text, 'words'::text]))))"
+                },
+                {
+                    "name": "payment_adjustment_answers_owes_check",
+                    "type": "check",
+                    "columns": [
+                        "owes"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((owes = ANY (ARRAY['yes'::text, 'no'::text, 'undecided'::text])))"
+                },
+                {
+                    "name": "payment_adjustment_answers_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "payment_adjustment_answers_place_once",
+                    "type": "unique",
+                    "columns": [
+                        "adjustment_id",
+                        "position"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (adjustment_id, \"position\")"
+                },
+                {
+                    "name": "payment_adjustment_answers_sentence_check",
+                    "type": "check",
+                    "columns": [
+                        "sentence"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((btrim(sentence) <> ''::text) AND (length(sentence) <= 500)))"
+                },
+                {
+                    "name": "payment_adjustment_answers_what_check",
+                    "type": "check",
+                    "columns": [
+                        "what"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((what = ANY (ARRAY['credit_note'::text, 'refund'::text, 'fee'::text, 'words'::text, 'earlier_app'::text])))"
+                },
+                {
+                    "name": "payment_adjustment_answers_workspace_id_adjustment_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "adjustment_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, adjustment_id) REFERENCES payment_adjustments(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "payment_adjustments",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "payment_adjustment_answers_workspace_id_credit_note_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "credit_note_id"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, credit_note_id) REFERENCES invoices(workspace_id, id) ON DELETE SET NULL (credit_note_id)",
+                    "references": {
+                        "table": "invoices",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                        "credit_note_id"
+                    ]
+                },
+                {
+                    "name": "payment_adjustment_answers_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "payment_adjustment_answers_workspace_id_refund_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "refund_id"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, refund_id) REFERENCES credit_note_refunds(workspace_id, id) ON DELETE SET NULL (refund_id)",
+                    "references": {
+                        "table": "credit_note_refunds",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                        "refund_id"
+                    ]
+                },
+                {
+                    "name": "payment_adjustment_answers_workspace_id_said_by_member_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "said_by_member_id"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, said_by_member_id) REFERENCES members(workspace_id, id) ON DELETE SET NULL (said_by_member_id)",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                        "said_by_member_id"
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "payment_adjustments",
             "schema": "public",
             "columns": [
@@ -78015,6 +78424,14 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 19
+                },
+                {
+                    "name": "turns",
+                    "type": "integer",
+                    "comment": "How often the provider changed the record between holding money and holding none. An answer belongs to the turn it was given in.",
+                    "default": "0",
+                    "notNull": true,
+                    "position": 20
                 }
             ],
             "comment": "Each refund, dispute and dispute fee a payment provider reported for an online payment, by the provider's own number. Written by the service role only.",
@@ -78032,6 +78449,13 @@
                     "unique": true,
                     "primary": false,
                     "definition": "CREATE UNIQUE INDEX payment_adjustments_number_once ON public.payment_adjustments USING btree (workspace_id, provider, kind, provider_number)"
+                },
+                {
+                    "name": "payment_adjustments_of_workspace",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX payment_adjustments_of_workspace ON public.payment_adjustments USING btree (workspace_id, id)"
                 },
                 {
                     "name": "payment_adjustments_open",
@@ -78116,6 +78540,18 @@
                     "definition": "UNIQUE (workspace_id, provider, kind, provider_number)"
                 },
                 {
+                    "name": "payment_adjustments_of_workspace",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, id)"
+                },
+                {
                     "name": "payment_adjustments_pkey",
                     "type": "primary key",
                     "columns": [
@@ -78159,6 +78595,17 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (\nCASE kind\n    WHEN 'refund'::text THEN (state = ANY (ARRAY['open'::text, 'done'::text, 'failed'::text]))\n    WHEN 'dispute'::text THEN (state = ANY (ARRAY['open'::text, 'won'::text, 'lost'::text, 'ended'::text]))\n    ELSE (state = ANY (ARRAY['done'::text, 'failed'::text]))\nEND)"
+                },
+                {
+                    "name": "payment_adjustments_turns_check",
+                    "type": "check",
+                    "columns": [
+                        "turns"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((turns >= 0))"
                 },
                 {
                     "name": "payment_adjustments_workspace_id_fkey",
@@ -138628,6 +139075,13 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 15
+                },
+                {
+                    "name": "values_since",
+                    "type": "timestamp with time zone",
+                    "comment": "The real moment the file came, for a business on a chosen date; empty where brought_at is that moment. The days until its lines are emptied count from it.",
+                    "notNull": false,
+                    "position": 16
                 }
             ],
             "comment": "The files a business brings from another system, each once per kind. Written by the take_on functions only.",

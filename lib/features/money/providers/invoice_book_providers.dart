@@ -12,6 +12,7 @@ import '../../../core/trace/trace_logger.dart';
 import '../domain/billing_rules.dart' show BillingRules;
 import '../domain/dunning.dart';
 import '../domain/einvoice_gateway.dart';
+import '../domain/einvoice_transmissions.dart' show EInvoiceTransmissions;
 import '../domain/invoice_pdf_template.dart';
 import 'money_queries_providers.dart';
 import 'money_workspace_seam.dart';
@@ -139,14 +140,29 @@ Future<Map<String, ({int count, DateTime last})>> invoiceReminders(
 
 /// Whether this workspace can SEND an e-invoice (0073) — the affordance
 /// only shows when the owner has configured a platform and the function is
-/// deployed.
+/// deployed. The function is not asked where the database says that no
+/// platform is stored: sending is off then, and it could only say the same.
 @Riverpod(keepAlive: true)
 Future<EInvoiceGatewayConfig> eInvoiceGateway(Ref ref) async {
+  final transmissions = ref.watch(eInvoiceTransmissionsProvider);
+  // Read, not watched: a right that arrives later is no reason to ask again.
+  final readsStatus = ref.read(myPermissionsProvider).contains(WorkspacePermission.manageIntegrations);
   final workspaceId = await currentWorkspaceId(ref);
-  if (workspaceId == null) return EInvoiceGatewayConfig.notConfigured;
-  return ref
-      .read(eInvoiceTransmissionsProvider)
-      .fetchEInvoiceGateway(workspaceId);
+  if (workspaceId == null || (readsStatus && await _sendingIsOff(transmissions, workspaceId))) {
+    return EInvoiceGatewayConfig.notConfigured;
+  }
+  return transmissions.fetchEInvoiceGateway(workspaceId);
+}
+
+/// Whether the database says that [workspaceId] stored no platform. Asked only for whoever may set it up, whom alone it
+/// answers. An answer that fails is no "off": the function is asked then.
+Future<bool> _sendingIsOff(EInvoiceTransmissions transmissions, String workspaceId) async {
+  try {
+    return !(await transmissions.fetchEInvoiceStatus(workspaceId)).configured;
+  } on Object catch (e, st) {
+    TraceLogger.instance.warn('money', 'whether sending e-invoices is on was not read', error: e, stackTrace: st);
+    return false;
+  }
 }
 
 /// The owner-visible state of the platform credentials (0071): non-secret

@@ -4304,6 +4304,55 @@
   "billOutstanding": "À régler",
   "billOverage": "{extra, plural, one{{extra} demi-journée supplémentaire} other{{extra} demi-journées supplémentaires}}",
   "billPackages": "Forfaits de jours",
+  "billPartDocuments": "Reste à payer sur les factures : {amount}",
+  "@billPartDocuments": {
+    "description": "Beside the balance of a month: what its invoices still ask, named where something else of the month is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartNotAssigned": "Paiements et crédits pas encore utilisés pour une facture : {amount}",
+  "@billPartNotAssigned": {
+    "description": "Beside the balance of a month: payments and credits that no invoice has used yet; they are taken off the balance. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartNotInvoiced": "Pas encore facturé : {amount}",
+  "@billPartNotInvoiced": {
+    "description": "Beside the balance of a month: what was used and is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartRefund": "À rembourser sur les avoirs : {amount}",
+  "@billPartRefund": {
+    "description": "Beside the balance of a month: what its credit notes still give back, named where something else of the month is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartUnread": "Ce qui a été utilisé ce mois-ci et n’est pas encore facturé n’a pas pu être lu : aucun montant n’est affiché.",
+  "@billPartUnread": {
+    "description": "In place of the balance of a month: what was used and is on no invoice could not be read, so no amount is shown."
+  },
+  "billPartWaiting": "Payé et en attente d’approbation, encore compté comme à payer : {amount}",
+  "@billPartWaiting": {
+    "description": "Beside the balance of a month: a payment that waits for its approval and is still counted in what is to be paid. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "billParticipation": "Participation {pct}",
   "@billParticipation": {
     "description": "The recurring position on an ASSOCIATION's bill and invoice (#870). A non-profit collects a member participation, not a subscription: 'abonnement' reads as a commercial supply and can pull the association into the VAT-liable trading sector, so the wording follows the seller kind. The percentage arrives already formatted by the formatting boundary (AppFormat.ratePercent).",
@@ -6637,6 +6686,20 @@
   "@conversationYesterday": {
     "description": "#687 - messaging centre"
   },
+  "counterHangingEnded": "Terminée sans ticket, paiement par carte encore à rembourser",
+  "counterHangingFinish": "Terminer la vente",
+  "counterHangingFinishNo": "La vente ne peut pas être terminée maintenant. {reason}",
+  "counterHangingGiveBack": "Rembourser le paiement par carte",
+  "counterHangingGiveBackHint": "DesKilo ne déplace pas d’argent. Remboursez d’abord {amount} au terminal de paiement, puis saisissez ici la référence de son ticket. La vente se termine sans ticket de caisse.",
+  "counterHangingGiveBackNo": "Le paiement par carte ne peut pas être remboursé maintenant. {reason}",
+  "counterHangingGivenBack": "Enregistré : {amount} remboursés au terminal. La vente est terminée sans ticket.",
+  "counterHangingLeft": "Reste à payer : {amount}",
+  "counterHangingPaid": "La carte a payé {amount} le {date}.",
+  "counterHangingReasonUnknown": "Le serveur indique une raison que cette version de l’application ne connaît pas. Mettez l’application à jour, puis regardez de nouveau.",
+  "counterHangingReference": "Référence sur le ticket du terminal",
+  "counterHangingRestHint": "La carte a payé une partie de cette vente. Encaissez maintenant le reste, puis terminez la vente.",
+  "counterHangingTitle": "Payé par carte, pas encore de ticket",
+  "counterHangingUnread": "Les ventes payées par carte et sans ticket n’ont pas pu être lues. Il peut en manquer ci-dessous.",
   "counterLotsExpired": "Seuls {held} des {asked} demandés sont vendables ici : {expired} de plus ont dépassé leur date. Rien n'a été vendu.",
   "counterLotsShort": "Seuls {held} des {asked} demandés sont ici. Rien n'a été vendu.",
   "counterPaymentListed": "Paiement de facture {number}",
@@ -6654,7 +6717,6 @@
   "counterSaleCardNoAnswer": "Pas de réponse",
   "counterSaleCardRefused": "Refusée",
   "counterSaleCardWaiting": "La réponse de la carte n'est pas réglée ici. Ne redemandez pas la carte : la vente attend dans Tickets, où une personne autorisée à voir les finances indique la réponse du terminal d'après son journal (référence {reference}) et la termine une seule fois.",
-  "counterSaleComplete": "Terminer la vente",
   "counterSaleCompleted": "Vente {number} terminée.",
   "counterSaleCorrect": "Corriger cette vente",
   "counterSaleCorrectHint": "Une correction est un nouveau ticket qui crédite la vente ; la vente elle-même ne change jamais. Elle ne rembourse rien et ne reprend aucune marchandise : ce sont des étapes distinctes.",
@@ -11408,6 +11470,7 @@
   "exportSheetNameBookProfiles": "Profils comptables",
   "exportSheetNameChargingStations": "Bornes de recharge",
   "exportSheetNameCheckIns": "Présences",
+  "exportSheetNameCounterGoodsShort": "Marchandises à compter",
   "exportSheetNameCreditProducts": "Carnets proposés",
   "exportSheetNameDecisions": "Décisions",
   "exportSheetNameDesks": "Bureaux",
@@ -13952,6 +14015,20 @@
   "@goodsReceivedBack": {
     "description": "Goods of a cancelled invoice: goodsReceivedBack"
   },
+  "goodsToCountBack": "{quantity} rapportés · {place}",
+  "goodsToCountHint": "Ces articles ont été vendus et payés, mais le stock n’a pas pu l’enregistrer. Comptez chaque article à son emplacement : la ligne disparaît ensuite.",
+  "goodsToCountLedgerOff": "Le stock n’était pas tenu au moment de la vente.",
+  "goodsToCountLot": "Le lot vendu n’était pas là.",
+  "goodsToCountNoPlace": "aucun emplacement",
+  "goodsToCountNoPlaceSet": "Aucun emplacement n’était défini pour les ventes en caisse. Choisissez l’emplacement dans les réglages de la caisse.",
+  "goodsToCountNotEnough": "Il y en avait moins que ce qui a été vendu.",
+  "goodsToCountNotKept": "L’article n’était plus suivi en stock au moment de la vente. Suivez-le de nouveau en stock pour le compter.",
+  "goodsToCountOut": "{quantity} vendus · {place}",
+  "goodsToCountPiece": "La pièce vendue n’était pas là.",
+  "goodsToCountReceipt": "Ticket {number}, {date}",
+  "goodsToCountRefused": "Le stock n’a pas accepté le mouvement.",
+  "goodsToCountTitle": "Marchandises à compter",
+  "goodsToCountUnread": "Les marchandises à compter n’ont pas pu être lues.",
   "goodsToDeliverTitle": "À livrer",
   "@goodsToDeliverTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -26972,7 +27049,7 @@
   "refusalClockMissing": "Cette heure n’existe pas ce jour-là : on passe à l’heure d’été. Choisissez-en une autre.",
   "refusalClockNoDate": "Choisissez une date et une heure.",
   "refusalClockOff": "Le choix d’une date est désactivé pour cette entreprise.",
-  "refusalClockOutside": "Cette entreprise a une date choisie : rien ne part vers l’administration ni la comptabilité. Revenez d’abord à l’heure réelle.",
+  "refusalClockOutside": "Cette entreprise a une date choisie : rien ne part vers l’administration, la comptabilité ni les prestataires de paiement. Revenez d’abord à l’heure réelle.",
   "refusalClockReal": "Une entreprise réelle a toujours l’heure réelle.",
   "refusalClockStaysTest": "Cette entreprise a eu une date choisie et reste une entreprise de test. Commencez pour de vrai avec une nouvelle.",
   "refusalClockStopped": "Une tâche du jour s’est arrêtée. La liste des jours indique laquelle.",
@@ -27152,6 +27229,7 @@
   "refusalOtherServerOwn": "Cette invitation vient de votre propre serveur. Elle est destinée à une entreprise sur un autre serveur.",
   "refusalOtherServerPartyLinked": "Ce fournisseur ou ce client est déjà connecté à une entreprise sur un autre serveur. Mettez d'abord fin à cette connexion.",
   "refusalOtherServerSilent": "L'autre serveur ne répond pas. Réessayez plus tard.",
+  "refusalPackageNoPrice": "Ce forfait n’a pas de prix et ne peut pas être acheté ici. S’il vous faut plus de temps, utilisez « {action} » dans « Mes finances » : votre entreprise décide de la demande.",
   "refusalPayableHeld": "Cette facture est bloquée : elle diffère des marchandises acceptées. Une personne qui approuve les dépenses la débloque avant son paiement.",
   "refusalPayableRelease": "La facture bloquée n’a pas été débloquée : indiquez pourquoi elle peut être payée.",
   "refusalPaymentTermProfile": "Ce profil de paiement ne peut pas être utilisé : choisissez un profil actif de l'entreprise.",
@@ -27196,6 +27274,18 @@
   "refusalRosterNothingOpen": "Rien n'est dû pour cette place.",
   "refusalRosterPlaceSettled": "Cette place a été réglée autrement entre-temps. Rien n'a été facturé.",
   "refusalRosterPurchaseRunning": "Cette place est en cours de paiement en ligne. Attendez la fin de ce paiement.",
+  "refusalSaleEnded": "Cette vente a été close sans ticket. Elle ne peut plus être terminée : remboursez le paiement par carte.",
+  "refusalSaleLine": "La ligne {line} du panier ne peut pas être vendue telle quelle : l’article a été modifié ou retiré, ou son prix ou sa TVA manque. Enlevez la ligne ou faites vérifier l’article.",
+  "refusalSaleNotHanging": "Cette vente a son ticket, ou n’est pas connue ici. L’argent d’un ticket se rembourse par une correction dans Tickets.",
+  "refusalSaleNothingBack": "Aucun paiement par carte de cette vente n’est à rembourser. Il a peut-être déjà été enregistré.",
+  "refusalSaleReceiptIssued": "Cette vente a déjà son ticket : {number}.",
+  "refusalSaleReference": "Saisissez la référence du ticket du terminal, 200 caractères au plus.",
+  "refusalSaleTaxBeyond": "La TVA de cette vente dépasse son total. Vérifiez les prix et les consignes reprises dans le panier.",
+  "refusalSaleTenderOpen": "Un paiement par carte de cette vente est encore ouvert. Dans Tickets, indiquez d’abord la réponse du terminal ou rapprochez le paiement.",
+  "refusalSaleTseClosing": "La signature de cette vente a pris fin à la fermeture de la caisse. Elle ne peut plus être terminée : remboursez le paiement par carte.",
+  "refusalSaleTseFinal": "Cette vente est déjà signée. Terminez-la d’abord, puis rendez l’argent par une correction.",
+  "refusalSaleTseUnsigned": "Le module de sécurité (TSE) n’a pas signé cette vente. Réessayez dans un instant ; s’il reste indisponible, faites vérifier la configuration de la caisse.",
+  "refusalSaleZero": "Il n’y a rien à payer sur cette vente, elle n’a donc pas de ticket. Un carnet ou un pass de cours gratuit se remet depuis la page de la personne.",
   "refusalServerTakesNoBusiness": "Ce serveur n'accepte pas de nouvelle entreprise pour le moment. Demandez à son exploitant ou utilisez un autre serveur.",
   "refusalServiceCategory": "Cette catégorie de services ne peut pas être utilisée : choisissez-en une que l’entreprise propose, ou demandez au propriétaire de la rétablir.",
   "@refusalServiceCategory": {
@@ -37748,18 +37838,23 @@
   "systemDateProgress": "Jour {done} sur {total}",
   "systemDateReal": "Heure réelle : {moment}",
   "systemDateRealWord": "Heure réelle",
+  "systemDateReallyMade": "Créé en réalité le {moment}",
   "systemDateReset": "Revenir à l’heure réelle",
+  "systemDateResetAsk": "Redonner l’heure réelle à cette entreprise ? Ce qui a été créé à la date choisie reste.",
   "systemDateRowHint": "Choisissez le jour où elle se trouve, ou revenez à l’heure réelle",
   "systemDateRunsOn": "Continue à partir de là",
   "systemDateRunsOnHint": "Désactivé : l’heure ne bouge pas jusqu’à ce que vous la changiez.",
   "systemDateSecondHour": "La seconde fois",
   "systemDateStop": "Arrêter après ce jour",
   "systemDateStopped": "La journée du {day} n’a pas pu être terminée. Cette tâche s’est arrêtée : {job}. L’entreprise se trouve à la veille et rien de ce jour n’a été gardé. Corrigez la cause, puis réessayez ce jour.",
+  "systemDateStuck": "Entreprises de test avec une journée bloquée",
   "systemDateTakenBack": "Annulée avec le jour",
   "systemDateTryDay": "Réessayer ce jour",
   "systemDateUnread": "La date de cette entreprise de test n’est pas encore connue. Rien n’est enregistré d’ici là.",
   "systemDateWaiting": "{count, plural, one{{count} jour attend} other{{count} jours attendent}}",
   "systemDateWasChanged": "Changée le {moment}, heure réelle",
+  "systemDateWasChangedBy": "Changée le {moment}, heure réelle, par {name}",
+  "systemDateWasChangedByGone": "Changée le {moment}, heure réelle, par une personne qui n’est pas dans cette entreprise aujourd’hui",
   "systemDateWhyApproval": "Ici, l’émission demande une validation. Permettez au propriétaire d’émettre sans validation ou émettez la facture à la main, puis relancez la journée.",
   "systemDateWhyBusiness": "Il manque des informations sur l’entreprise pour la facture. Complétez son adresse et ses données fiscales, puis relancez la journée.",
   "systemDateWhyClosed": "L’émission de factures est désactivée pour cette entreprise. Activez-la sous Fonctionnalités, puis relancez la journée.",
@@ -39079,6 +39174,8 @@
   "tillBillsNone": "Chaque facture payée depuis une caisse est enregistrée comme payée.",
   "tillBillsTitle": "Factures payées depuis la caisse",
   "tillBillsWait": "{count, plural, one{{count} facture payée depuis la caisse n’est pas enregistrée comme payée} other{{count} factures payées depuis la caisse ne sont pas enregistrées comme payées}}",
+  "tillCardPaidKept": "La vente est conservée, mais elle n’a pas encore de ticket. Ne débitez pas la carte une seconde fois. Terminez la vente ici, ou plus tard dans Tickets : elle s’y trouve tout en haut.",
+  "tillCardPaidTitle": "La carte a payé {amount}",
   "tillCashExact": "Compte juste",
   "tillCashExactAmount": "Compte juste : {amount}",
   "tillCashGiven": "Espèces remises",
@@ -39630,7 +39727,7 @@
   "tillLayoutKindFunction": "Touche de fonction",
   "tillLayoutKindItem": "Touche article",
   "tillLayoutKindKeypad": "Pavé numérique",
-  "tillLayoutKindPasses": "Abonnements du studio",
+  "tillLayoutKindPasses": "Abonnements et carnets",
   "tillLayoutKindTotal": "Total et monnaie",
   "tillLayoutKindUnknown": "Un élément que cette application ne connaît pas",
   "tillLayoutLoadNew": "Charger la nouvelle disposition",

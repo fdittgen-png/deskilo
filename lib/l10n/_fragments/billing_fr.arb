@@ -35,6 +35,7 @@
   "buyPackageTitle": "Acheter un forfait",
   "buyPackageDays": "{days, plural, one{{days} jour} other{{days} jours}}",
   "buyPackageNone": "Aucun forfait disponible pour l'instant.",
+  "refusalPackageNoPrice": "Ce forfait n’a pas de prix et ne peut pas être acheté ici. S’il vous faut plus de temps, utilisez « {action} » dans « Mes finances » : votre entreprise décide de la demande.",
   "buyPackageDone": "Jours ajoutés — profitez-en.",
   "payConfigTitle": "Paiements en ligne",
   "payOnlineDiagBusiness": "Entreprise : {business}",

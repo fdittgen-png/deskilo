@@ -1,0 +1,107 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The Demo's paid sales without a receipt, by the server's rules: a sale whose card paid is
+// finished or its card payment recorded as given back.
+import '../../../codes/dk_code.dart';
+import '../../../data/server_error.dart';
+import '../../../failure/app_failure.dart' show Refusal;
+import '../../../trace/trace_logger.dart';
+import '../demo_till_parts.dart' show demoTillRefused;
+import 'demo_till_domain.dart';
+import 'demo_till_sale.dart';
+import 'demo_till_setup.dart';
+import 'demo_till_store.dart';
+
+/// The two ways out of a paid sale at the Demo's till.
+class DemoTillHanging implements CounterHangingPort {
+  DemoTillHanging(this._t, this._s, this._sale);
+
+  final DemoTillSetup _t;
+  final DemoTillStore _s;
+  final DemoTillSale _sale;
+
+  /// The card payments of [rec] the terminal accepted and nobody has given back.
+  static List<CounterBookTender> _paid(DemoTillReceipt rec) => [
+    for (final t in rec.tenders)
+      if (t.tenderKind == TenderKind.card && t.tenderState == TenderState.accepted) t,
+  ];
+
+  @override
+  Future<List<HangingSale>> hanging(String workspaceId) async => [
+    for (final rec in _s.book.values)
+      if (rec.kind == 'sale' && rec.state == 'draft' && _paid(rec).isNotEmpty) _hanging(workspaceId, rec),
+  ];
+
+  HangingSale _hanging(String workspaceId, DemoTillReceipt rec) {
+    final paid = _paid(rec).fold<int>(0, (a, t) => a + t.amountMinor);
+    Refusal? no;
+    try {
+      _sale.check(workspaceId, rec.id);
+    } on Object catch (e, st) {
+      // the refusal is the answer: the page shows it in the place of the button
+      TraceLogger.instance.log(
+        TraceLevel.debug,
+        'money',
+        'a paid sale cannot be finished now',
+        error: e,
+        stackTrace: st,
+      );
+      no = Refusal(code: serverErrorCode(e), message: serverErrorMessage(e), details: serverErrorDetails(e));
+    }
+    return HangingSale(
+      receipt: rec.read(),
+      paidMinor: paid,
+      leftMinor: rec.totals.grossMinor - paid,
+      paidAt: _s.paidAt[rec.id],
+      finish: HangingWay(open: no == null, refusal: no),
+      giveBack: const HangingWay(open: true),
+    );
+  }
+
+  @override
+  Future<int> giveBack(
+    String workspaceId, {
+    required String requestId,
+    required String receiptId,
+    required String reference,
+    String? approvalId,
+  }) async {
+    final again = _s.replayed[requestId];
+    if (again is int) return again;
+    final ref = reference.trim();
+    if (ref.isEmpty || ref.length > counterSlipReferenceMaxLength) {
+      throw demoTillRefused(DkCode.dkl02, 'the reference on the slip is needed', reason: 'give_back_reference');
+    }
+    final rec = _s.book[receiptId];
+    if (rec == null || rec.state == 'finalized') {
+      throw demoTillRefused(DkCode.dkl04, 'this receipt is issued or unknown', reason: 'not_hanging');
+    }
+    final paid = _paid(rec).fold<int>(0, (a, t) => a + t.amountMinor);
+    if (rec.state != 'draft' || paid == 0) {
+      throw demoTillRefused(DkCode.dkl11, 'nothing to give back', reason: 'nothing_to_give_back');
+    }
+    final second = _t.drawer?.second;
+    if (second != null && second.wanted(TillSecondPersonAction.refund, paid)) {
+      await second.check(
+        workspaceId,
+        TillSecondPersonAsk(
+          requestId: requestId,
+          action: TillSecondPersonAction.refund,
+          subjectId: receiptId,
+          amountMinor: paid,
+        ),
+        measuredMinor: paid,
+        currency: rec.totals.currency,
+        reference: ref,
+        approvalId: approvalId,
+      );
+    }
+    // an ended draft is no sale: it is neither priced nor finished any more
+    rec.state = 'ended';
+    _s.drafts.remove(receiptId);
+    _s.lines.remove(receiptId);
+    _s.tillOf.remove(receiptId);
+    _s.replayed[requestId] = paid;
+    return paid;
+  }
+}

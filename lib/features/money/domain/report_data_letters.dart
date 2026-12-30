@@ -46,6 +46,7 @@ Map<String, Object?> statementReportData(
   final currency = documentMoneyFormat(currencyCode, locale: strings.formatLocale);
   final dates = DateFormat.yMMMd(strings.documentDateLocale);
   final printedAt = facts.printedAt;
+  final balance = monthBalanceCents(statement.balanceCents, facts.settlement);
   final servicesCents = bill?.sections.servicesTotalCents ?? 0;
   final packagesCents = bill?.sections.packagesTotalCents ?? 0;
   final chargesCents = statement.feeCents +
@@ -66,9 +67,9 @@ Map<String, Object?> statementReportData(
     'issued': printedAt == null ? periodLabel : dates.format(printedAt),
     'issued_by': workspaceName,
     'replaces': '',
-    // #4892 — once an invoice covers the month, what it still owes (#4851).
-    ...documentTotalData(currencyCode, currency,
-        monthBalanceCents(statement.balanceCents, facts.settlement).abs()),
+    // #4892 — once an invoice covers the month, what is still to pay (#4851).
+    ...documentTotalData(currencyCode, currency, balance?.abs() ?? 0),
+    if (balance == null) 'total': '—',
     // #4957 -- paid and credited of every document the balance counts.
     ...invoiceBalanceData(strings, currencyCode, switch (facts.settlement) { final s? => monthBalanceOf(s), null => null }),
     'net_total': currency.formatMinor(chargesCents),

@@ -29,17 +29,20 @@ final workspaceClockRepositoryProvider = Provider<WorkspaceClockRepository>((ref
   return SupabaseWorkspaceClockRepository((id) => id == linked ? selected : home);
 }, name: 'workspaceClockRepositoryProvider');
 
-/// The clock of a test business with the instant this device heard it; null for a real business, for one this person does not
-/// belong to or waits to be let into, and on a server older than the chosen date. Read again when the row of the clock changes, after
+/// The clock of a test business with the instant this device heard it; null for a real business, for one this person neither
+/// belongs to nor operates or waits to be let into, and on a server older than the chosen date. Read again when the row of the clock changes, after
 /// a pause, and once the business lets the person in.
 final workspaceClockProvider = FutureProvider.family<({WorkspaceClock clock, DateTime heard})?, String>((ref, workspaceId) async {
   final linked = ref.watch(selectedWorkspaceHostProvider.select((host) => host?.workspaceId == workspaceId));
   // whether a date may be chosen hangs on its function too: switched on or off, the clock is read again
-  (bool, bool?) seen(Workspace? w) => (w?.id == workspaceId && w!.isDevelopment, w?.featureFlags[WorkspaceFeature.systemDate.name]);
-  final (test, _) = linked // the list of the person holds the businesses of their own server only
+  (bool, bool?, bool) seen(Workspace? w) =>
+      (w?.id == workspaceId && w!.isDevelopment, w?.featureFlags[WorkspaceFeature.systemDate.name], w?.id == workspaceId);
+  final (test, _, own) = linked // the list of the person holds the businesses of their own server only
       ? await ref.watch(currentWorkspaceProvider.selectAsync(seen))
       : await ref.watch(myWorkspacesProvider.selectAsync((all) => seen(all.where((w) => w.id == workspaceId).firstOrNull)));
-  if (!test || !linked && !await _letIn(ref, workspaceId)) return null;
+  // somebody else's business: only the operator of the installation helps one whose day is stuck, and opens its page for that
+  final visits = !own && !linked && await ref.watch(isPlatformOwnerProvider.future);
+  if (!visits && (!test || !linked && !await _letIn(ref, workspaceId))) return null;
   final real = ref.read(realClockProvider);
   try {
     final clock = await ref.watch(workspaceClockRepositoryProvider).read(workspaceId);

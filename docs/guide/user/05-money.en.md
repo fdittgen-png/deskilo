@@ -35,6 +35,7 @@ You want to know where the month stands: what you used, what it costs and what i
 **Good to know**
 
 - A booked morning or afternoon counts as half a day, so you may see values like 0.5 days.
+- When an invoice covers the month, the balance is what your invoices still ask plus what you used that is on no invoice yet. Where there are both, the page names each with its amount.
 - Without a plan the page says **You have no plan** and shows no monthly fee and no half-days, only the balance and what you used.
 - The card also states your plan's rule. With pay as you go it always shows the rate of extra days; with the other two rules it tells you to ask an administrator or to buy a package once all your days are used.
 - A line marked "pending validation" is waiting for someone to confirm it and is not counted yet.
@@ -1082,7 +1083,7 @@ Everything a customer buys to use the business is listed on one page: the member
 2. Open **Settings**, then **Master data**, then **Passes and memberships catalogue**. **Memberships**, **Passes** and **Single uses** list what is offered; **No longer offered** lists the rest.
 3. Tap a studio pass or membership to change it here; **Add a product** creates one, the archive button stops offering it and **Offer again** brings it back. The shares and fee bands, the carnets, the day packages and the guest passes still open the page where they are edited.
 4. On a member's page, **What they hold** shows their membership in force and the uses they have left in each unit.
-5. With the counter on, the till button of a carnet or a day package names the till item that sells it. Selling that item at the till gives the customer the carnet or the month's extra half days; a corrected receipt takes them back.
+5. With the counter on, the till button of a carnet or a day package names the till item that sells it. Selling that item at the till gives the customer the carnet or the month's extra half days; a corrected receipt takes them back. The key is there whether the item is kept in stock or not. A receipt of 0.00 is not made, so the till sells no carnet and no class pass at 0.00: whoever issues the invoices hands them out from the person's page, without a charge. A member cannot buy a day package without a price; they can use **Request extra half-days** in **My finances**, and your business decides.
 
 **Good to know**
 
@@ -2941,6 +2942,15 @@ You take a card at the counter, or a sale needs to be corrected afterwards, and 
 
 **Take card** asks the terminal for the total; the terminal's answer decides the sale: **Accepted** makes it, **Declined** leaves the basket to be paid another way, and **No answer** leaves the sale under **Waiting for a card answer** in **Counter receipts** (opened with **Receipts** from the till), where it is never asked again. Someone who may see the finances records what the terminal showed, and the sale is completed once.
 
+**The sale is checked before the card.** The till looks at the stock, the prices and the open till before it asks the terminal. When something stands in the way, the basket stays as it is, the till says why, and nobody holds a card to the terminal.
+
+**The card has paid and there is no receipt yet.** The till then shows **The card paid** with the amount and keeps the sale: do not take the card again. **Finish the sale** makes the receipt, and **Next customer** lets the queue go on. In **Counter receipts** such a sale stands on top under **Paid by card, no receipt yet**:
+
+- **Finish the sale** makes the receipt over the amount the card paid, also when the goods were sold elsewhere meanwhile. When the card paid only a part, the rest is taken first.
+- **Give the card payment back** ends the sale without a receipt. DesKilo moves no money: first give the amount back at the terminal, then enter the **Reference on the terminal's slip**. A second person approves it where your business asks for one.
+
+When one of the two is not possible now, the reason stands in its place, with what to do.
+
 **Counter receipts** lists what the till made. **Correct this sale** issues a correction as a new receipt that cites the original, for the quantity of each line you name (at most what the line has left) with a **Reason**. **Give money back** gives back the amount of a correction (at most what it credits) and the goods taken back are recorded against it; nothing is ever given back twice.
 
 **A second person for a refund.** Your business can ask that somebody else approves money given back: under **Second person for a refund** in the settings it is **Never** (as long as nobody chooses otherwise), **Always** or **Above the limit**, with the amount in **Refund limit without a second person**. What counts is everything given back for the same sale, over all its corrections, and for a payment of an invoice taken back everything given back at the till for that invoice. The till then asks for the approval: choose who approves, and they type their PIN on this device. The refund goes on at once. **Cancel** keeps the refund open with everything you entered. Only people who may record outgoing payments are offered, and never yourself; after several wrong PINs their approvals are locked for a while. Where nobody else may approve, you go on alone, and the activity log and the audit trail say so. A till without a connection gives no money back: the refund waits until it is online again.
@@ -3064,6 +3074,8 @@ If the goods left on a delivery of an order that still takes goods, a return fro
 - A return or a correction never exceeds what the movement it reverses allows, however many times it is sent.
 - No payment, refund or credit is made by it: if money is involved, correct it in the invoice or the supplier payment.
 - Sending the same form again, after a lost answer, records it once.
+
+**Goods to be counted.** When a sale the card had paid took goods the stock did not have, the article stands above the counts under **Goods to be counted**: how much, at which place, on which receipt, and why. **Count** opens the count of that article at that place. After the count the line is gone; without such goods the section is not shown.
 
 <!-- anchor: user.money.stock.cycle -->
 ### Cycle counts

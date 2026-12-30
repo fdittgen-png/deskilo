@@ -275,16 +275,19 @@ begin
     v_vat := 0;
   end if;
 
-  -- a bill being made is waited for: this stands on it or on the next
-  perform pg_advisory_xact_lock(hashtext(p_workspace_id::text));
-  v_bill := public.member_open_charge_period(p_member_id, v_period);
-  insert into public.ledger_entries
-    (workspace_id, member_id, kind, category, amount_cents, description, period, vat_percent, occurred_on, text_facts)
-  values (p_workspace_id, p_member_id, 'charge', 'package', v_product.price_cents,
-          v_product.name, v_bill, v_vat,
-          case when v_bill <> v_period then v_day end,
-          case when v_bill <> v_period then public.charge_day_facts(v_product.name, v_day) end)
-  returning id into v_ledger;
+  -- a carnet at 0.00 leaves no charge on the account
+  if v_product.price_cents > 0 then
+    -- a bill being made is waited for: this stands on it or on the next
+    perform pg_advisory_xact_lock(hashtext(p_workspace_id::text));
+    v_bill := public.member_open_charge_period(p_member_id, v_period);
+    insert into public.ledger_entries
+      (workspace_id, member_id, kind, category, amount_cents, description, period, vat_percent, occurred_on, text_facts)
+    values (p_workspace_id, p_member_id, 'charge', 'package', v_product.price_cents,
+            v_product.name, v_bill, v_vat,
+            case when v_bill <> v_period then v_day end,
+            case when v_bill <> v_period then public.charge_day_facts(v_product.name, v_day) end)
+    returning id into v_ledger;
+  end if;
 
   insert into public.member_credits
     (workspace_id, member_id, product_id, half_days, purchased_at, expires_at,
@@ -332,6 +335,10 @@ begin
   v_day := public.workspace_today(p_workspace_id);
   v_period := to_char(v_day, 'YYYY-MM');
 
+  if v_unit <= 0 then
+    perform public.refuse('DKG11', '{"field": "price", "reason": "package_no_price"}'::jsonb,
+                          'a package without a price is not bought');
+  end if;
   insert into public.quota_extensions
     (workspace_id, member_id, period, half_days)
   values (p_workspace_id, v_member.id, v_period, v_pkg.days * 2)

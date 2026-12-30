@@ -15,12 +15,14 @@ import 'instance_trace_report.dart';
 import 'instance_trace_timings.dart';
 import 'linked_servers.dart';
 import 'operator_old_records.dart';
+import 'workspace_clock.dart' show StuckBusiness;
 
 export '../../../core/instance/instance_jobs.dart';
 export 'business_rest.dart';
 export 'instance_capacity.dart';
 export 'linked_servers.dart';
 export 'operator_old_records.dart';
+export 'workspace_clock.dart' show StuckBusiness;
 
 /// What the signed-in person is for the installation.
 enum InstanceRole { owner, delegate }
@@ -162,6 +164,9 @@ abstract interface class InstanceRepository {
 
   /// What the jobs of the installation did, for its operator only; null from a server that does not say it yet.
   Future<InstallationJobs?> jobs();
+
+  /// The businesses whose chosen date is stuck on a day, for its operator only; null from a server that does not say it yet.
+  Future<List<StuckBusiness>?> stuckBusinesses();
 
   /// The other servers this one names, and its own address; null from a server that has no such list yet.
   Future<LinkedServers?> linkedServers();

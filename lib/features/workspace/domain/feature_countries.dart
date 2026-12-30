@@ -30,6 +30,10 @@ bool featureAvailableIn(Set<String>? availableIn, String? country) {
           ActiveTaxReference.current.isEu(code));
 }
 
+/// Whether a till of a business in [country] signs its sales by the German rule. The country is the business's, as the
+/// server's own rule reads it, whatever the place of the till. Where the country is not known it may.
+bool germanSigningIn(String? country) => featureAvailableIn(featureManifest[WorkspaceFeature.counterTseDe]?.availableIn, country);
+
 /// The features among [enabled] that [country] does not offer: what switching
 /// to that country would turn off (the stored switches are kept).
 List<WorkspaceFeature> featuresLostInCountry(

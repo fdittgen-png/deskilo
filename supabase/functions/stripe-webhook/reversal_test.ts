@@ -18,12 +18,13 @@ const OURS = { workspace_id: "ws-1", config: { webhook_secret: SECRET, secret_ke
 const OTHER = { workspace_id: "ws-other", config: { webhook_secret: "whsec_other", secret_key: "sk_live_other" } };
 
 /** The books with one payment of 100, captured unless [status] says other. */
-const books = (opts: { status?: string; order?: string; businesses?: Row[]; rpcErrors?: Record<string, string> } = {}) =>
+const books = (opts: { status?: string; order?: string; businesses?: Row[]; rpcErrors?: Record<string, string>; chosenDate?: string[] } = {}) =>
   intentsFake({
     rows: [{ id: "i-1", provider: "stripe", order_id: opts.order ?? "cs_1", workspace_id: "ws-1", status: opts.status ?? "captured" }],
     credentials: OURS.config,
     businesses: opts.businesses ?? [OTHER, OURS],
     rpcErrors: opts.rpcErrors,
+    chosenDate: opts.chosenDate,
   });
 
 /** Stripe as it answers: each list by its path, a number is a status without a
@@ -61,6 +62,22 @@ Deno.test("the events of refunds and disputes that are handled", () => {
   for (const t of ["refund.created", "refund.updated", "refund.failed", "charge.refunded"]) assertEquals(isReversalEvent(t), true, t);
   for (const t of ["created", "updated", "closed", "funds_withdrawn", "funds_reinstated"]) assertEquals(isReversalEvent(`charge.dispute.${t}`), true, t);
   for (const t of ["charge.succeeded", "checkout.session.completed", "payout.paid", undefined]) assertEquals(isReversalEvent(t), false);
+});
+
+Deno.test("on a chosen date a refund asks Stripe nothing and keeps nothing, and comes again; back in real time it is kept", async () => {
+  const dated = books({ chosenDate: ["ws-1"] }), s = stripe({ refunds: [refund("re_1", 2000)] });
+  assertEquals(await run(dated, event("charge.refunded", charge), s), 503);
+  assertEquals([s.asked, dated.kept()], [[], []]);
+  const real = books({ chosenDate: ["ws-other"] });
+  assertEquals(await run(real, event("charge.refunded", charge), s), 200);
+  assertEquals(real.kept(), ["refund re_1 done 2000 EUR"]);
+});
+
+Deno.test("two businesses share an account: the key of the one in real time never reads the lists of the one on a chosen date", async () => {
+  const twin = { workspace_id: "ws-twin", config: { webhook_secret: SECRET, secret_key: "sk_live_1" } };
+  const f = books({ chosenDate: ["ws-1"], businesses: [OURS, twin] }), s = stripe({ refunds: [refund("re_1", 2000)] });
+  assertEquals(await run(f, event("charge.refunded", charge), s), 503);
+  assertEquals([s.asked, f.kept()], [["/v1/checkout/sessions sk_live_1"], []]);
 });
 
 Deno.test("20 and 30 are two refunds, also for a webhook that sends only charge.refunded, and twice changes nothing", async () => {

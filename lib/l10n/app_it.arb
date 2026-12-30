@@ -4304,6 +4304,55 @@
   "billOutstanding": "Aperto",
   "billOverage": "{extra, plural, one{{extra} mezza giornata extra} other{{extra} mezze giornate extra}}",
   "billPackages": "Pacchetti di giorni",
+  "billPartDocuments": "Ancora da pagare sulle fatture: {amount}",
+  "@billPartDocuments": {
+    "description": "Beside the balance of a month: what its invoices still ask, named where something else of the month is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartNotAssigned": "Pagamenti e crediti non ancora usati per una fattura: {amount}",
+  "@billPartNotAssigned": {
+    "description": "Beside the balance of a month: payments and credits that no invoice has used yet; they are taken off the balance. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartNotInvoiced": "Non ancora fatturato: {amount}",
+  "@billPartNotInvoiced": {
+    "description": "Beside the balance of a month: what was used and is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartRefund": "Da rimborsare sulle note di credito: {amount}",
+  "@billPartRefund": {
+    "description": "Beside the balance of a month: what its credit notes still give back, named where something else of the month is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartUnread": "Non è stato possibile leggere ciò che è stato usato questo mese e non è ancora fatturato: per questo non viene mostrato alcun importo.",
+  "@billPartUnread": {
+    "description": "In place of the balance of a month: what was used and is on no invoice could not be read, so no amount is shown."
+  },
+  "billPartWaiting": "Pagato e in attesa di approvazione, conta ancora come da pagare: {amount}",
+  "@billPartWaiting": {
+    "description": "Beside the balance of a month: a payment that waits for its approval and is still counted in what is to be paid. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "billParticipation": "Partecipazione {pct}",
   "@billParticipation": {
     "description": "The recurring position on an ASSOCIATION's bill and invoice (#870). A non-profit collects a member participation, not a subscription: 'abonnement' reads as a commercial supply and can pull the association into the VAT-liable trading sector, so the wording follows the seller kind. The percentage arrives already formatted by the formatting boundary (AppFormat.ratePercent).",
@@ -6637,6 +6686,20 @@
   "@conversationYesterday": {
     "description": "#687 - messaging centre"
   },
+  "counterHangingEnded": "Chiusa senza scontrino, pagamento con carta ancora da restituire",
+  "counterHangingFinish": "Concludere la vendita",
+  "counterHangingFinishNo": "La vendita non può essere conclusa adesso. {reason}",
+  "counterHangingGiveBack": "Restituire il pagamento con carta",
+  "counterHangingGiveBackHint": "DesKilo non sposta denaro. Rimborsi prima {amount} sul terminale di pagamento, poi inserisca qui il riferimento della sua ricevuta. La vendita si chiude senza scontrino.",
+  "counterHangingGiveBackNo": "Il pagamento con carta non può essere restituito adesso. {reason}",
+  "counterHangingGivenBack": "Registrato: {amount} restituiti sul terminale. La vendita è chiusa.",
+  "counterHangingLeft": "Ancora da pagare: {amount}",
+  "counterHangingPaid": "La carta ha pagato {amount} il {date}.",
+  "counterHangingReasonUnknown": "Il server indica un motivo che questa versione dell’app non conosce. Aggiorni l’app e guardi di nuovo.",
+  "counterHangingReference": "Riferimento sulla ricevuta del terminale",
+  "counterHangingRestHint": "La carta ha pagato una parte di questa vendita. Incassi ora il resto, poi concluda la vendita.",
+  "counterHangingTitle": "Pagato con carta, ancora senza scontrino",
+  "counterHangingUnread": "Non è stato possibile leggere le vendite pagate con carta e senza scontrino. Qui sotto potrebbero mancarne alcune.",
   "counterLotsExpired": "Solo {held} dei {asked} richiesti sono vendibili qui: altri {expired} sono scaduti. Non è stato venduto nulla.",
   "counterLotsShort": "Qui ci sono solo {held} dei {asked} richiesti. Non è stato venduto nulla.",
   "counterPaymentListed": "Pagamento di fattura {number}",
@@ -6654,7 +6717,6 @@
   "counterSaleCardNoAnswer": "Nessuna risposta",
   "counterSaleCardRefused": "Rifiutata",
   "counterSaleCardWaiting": "La risposta della carta non si definisce qui. Non richieda di nuovo la carta: la vendita attende in Scontrini, dove chi può vedere le finanze registra la risposta del terminale dal suo giornale (riferimento {reference}) e la completa una sola volta.",
-  "counterSaleComplete": "Completare la vendita",
   "counterSaleCompleted": "Vendita {number} completata.",
   "counterSaleCorrect": "Rettificare questa vendita",
   "counterSaleCorrectHint": "Una rettifica è un nuovo scontrino che accredita la vendita; la vendita stessa non cambia mai. Non restituisce denaro né riprende merce: sono passaggi distinti.",
@@ -11408,6 +11470,7 @@
   "exportSheetNameBookProfiles": "Profili contabili",
   "exportSheetNameChargingStations": "Colonnine di ricarica",
   "exportSheetNameCheckIns": "Presenze",
+  "exportSheetNameCounterGoodsShort": "Merce da contare",
   "exportSheetNameCreditProducts": "Tipi di carnet",
   "exportSheetNameDecisions": "Decisioni",
   "exportSheetNameDesks": "Scrivanie",
@@ -13952,6 +14015,20 @@
   "@goodsReceivedBack": {
     "description": "Goods of a cancelled invoice: goodsReceivedBack"
   },
+  "goodsToCountBack": "{quantity} riportati · {place}",
+  "goodsToCountHint": "Questi articoli sono stati venduti e pagati, ma il magazzino non ha potuto registrarlo. Conti ogni articolo al suo posto: la riga poi scompare.",
+  "goodsToCountLedgerOff": "Il magazzino non era gestito al momento della vendita.",
+  "goodsToCountLot": "Il lotto venduto non c’era.",
+  "goodsToCountNoPlace": "nessun posto",
+  "goodsToCountNoPlaceSet": "Non era impostato alcun posto per le vendite in cassa. Scelga il posto nelle impostazioni della cassa.",
+  "goodsToCountNotEnough": "Ce n’erano meno di quanto venduto.",
+  "goodsToCountNotKept": "L’articolo non era più gestito a magazzino al momento della vendita. Lo gestisca di nuovo a magazzino per contarlo.",
+  "goodsToCountOut": "{quantity} venduti · {place}",
+  "goodsToCountPiece": "Il pezzo venduto non c’era.",
+  "goodsToCountReceipt": "Scontrino {number}, {date}",
+  "goodsToCountRefused": "Il magazzino non ha accettato il movimento.",
+  "goodsToCountTitle": "Merci da contare",
+  "goodsToCountUnread": "Non è stato possibile leggere le merci da contare.",
   "goodsToDeliverTitle": "Da consegnare",
   "@goodsToDeliverTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -26972,7 +27049,7 @@
   "refusalClockMissing": "Quest’ora non esiste in quel giorno perché l’orologio va avanti. Ne scelga un’altra.",
   "refusalClockNoDate": "Scelga una data e un’ora.",
   "refusalClockOff": "La scelta di una data è disattivata per questa attività.",
-  "refusalClockOutside": "Questa attività ha una data scelta, quindi nulla va alle autorità o alla contabilità. Torni prima all’ora reale.",
+  "refusalClockOutside": "Questa attività ha una data scelta, quindi nulla va alle autorità, alla contabilità o ai fornitori di pagamento. Torni prima all’ora reale.",
   "refusalClockReal": "Un’attività reale ha sempre l’ora reale.",
   "refusalClockStaysTest": "Questa attività ha avuto una data scelta e resta di prova. Inizi davvero con una nuova.",
   "refusalClockStopped": "Un’operazione del giorno si è fermata. L’elenco dei giorni dice quale.",
@@ -27152,6 +27229,7 @@
   "refusalOtherServerOwn": "Questo invito proviene dal suo stesso server. È destinato a un'azienda su un altro server.",
   "refusalOtherServerPartyLinked": "Questo fornitore o cliente è già collegato con un'azienda su un altro server. Prima chiuda quel collegamento.",
   "refusalOtherServerSilent": "L'altro server non risponde. Riprovi più tardi.",
+  "refusalPackageNoPrice": "Questo pacchetto non ha un prezzo e non può essere acquistato qui. Se Le serve più tempo, usi «{action}» in «Le mie finanze»: la Sua attività decide sulla richiesta.",
   "refusalPayableHeld": "Questa fattura è bloccata: è diversa dalla merce accettata. Una persona che approva le spese la sblocca prima del pagamento.",
   "refusalPayableRelease": "La fattura bloccata non è stata sbloccata: indicate perché può essere pagata.",
   "refusalPaymentTermProfile": "Questo profilo di pagamento non si può usare: scelga uno attivo dell'azienda.",
@@ -27196,6 +27274,18 @@
   "refusalRosterNothingOpen": "Per questo posto non è dovuto nulla.",
   "refusalRosterPlaceSettled": "Questo posto è stato pagato in altro modo nel frattempo. Nulla è stato addebitato.",
   "refusalRosterPurchaseRunning": "Questo posto è in corso di pagamento online. Attenda la fine del pagamento.",
+  "refusalSaleEnded": "Questa vendita è stata chiusa senza scontrino. Non può più essere conclusa: restituisca il pagamento con carta.",
+  "refusalSaleLine": "La riga {line} del carrello non si può vendere così: l’articolo è stato modificato o ritirato, o manca il prezzo o l’IVA. Tolga la riga o faccia controllare l’articolo.",
+  "refusalSaleNotHanging": "Questa vendita ha il suo scontrino o non è nota qui. Il denaro di uno scontrino si restituisce con una correzione in Scontrini.",
+  "refusalSaleNothingBack": "Nessun pagamento con carta di questa vendita è da restituire. Forse è già stato registrato.",
+  "refusalSaleReceiptIssued": "Questa vendita ha già il suo scontrino: {number}.",
+  "refusalSaleReference": "Inserisca il riferimento della ricevuta del terminale, al massimo 200 caratteri.",
+  "refusalSaleTaxBeyond": "L’IVA di questa vendita supera il totale. Controlli i prezzi e le cauzioni rese nel carrello.",
+  "refusalSaleTenderOpen": "Un pagamento con carta di questa vendita è ancora aperto. In Scontrini, registri prima la risposta del terminale o riconcili il pagamento.",
+  "refusalSaleTseClosing": "La firma di questa vendita è terminata alla chiusura della cassa. Non può più essere conclusa: restituisca il pagamento con carta.",
+  "refusalSaleTseFinal": "Questa vendita è già firmata. La concluda prima, poi restituisca il denaro con una correzione.",
+  "refusalSaleTseUnsigned": "Il modulo di sicurezza (TSE) non ha firmato questa vendita. Riprovi tra un momento; se resta non disponibile, faccia controllare la configurazione della cassa.",
+  "refusalSaleZero": "In questa vendita non c’è nulla da pagare, quindi non ha scontrino. Un carnet o un pass gratuito per le lezioni si consegna dalla pagina della persona.",
   "refusalServerTakesNoBusiness": "Questo server al momento non accetta nuove aziende. Chieda al suo gestore o usi un altro server.",
   "refusalServiceCategory": "Questa categoria di servizi non può essere usata: scegliere una che l’attività offre, oppure chiedere al titolare di ripristinarla.",
   "@refusalServiceCategory": {
@@ -37748,18 +37838,23 @@
   "systemDateProgress": "Giorno {done} di {total}",
   "systemDateReal": "Ora reale: {moment}",
   "systemDateRealWord": "Ora reale",
+  "systemDateReallyMade": "Creato in realtà il {moment}",
   "systemDateReset": "Torna all’ora reale",
+  "systemDateResetAsk": "Riportare questa attività all’ora reale? Ciò che è stato creato alla data scelta resta.",
   "systemDateRowHint": "Scelga il giorno in cui si trova o torni all’ora reale",
   "systemDateRunsOn": "Prosegue da lì",
   "systemDateRunsOnHint": "Disattivato: l’ora resta ferma finché non la cambia.",
   "systemDateSecondHour": "La seconda volta",
   "systemDateStop": "Ferma dopo questo giorno",
   "systemDateStopped": "Il {day} non si è potuto finire. Questo lavoro si è fermato: {job}. L’azienda si trova al giorno prima e nulla di quel giorno è rimasto. Corregga la causa e riprovi il giorno.",
+  "systemDateStuck": "Attività di prova con un giorno bloccato",
   "systemDateTakenBack": "Annullato con il giorno",
   "systemDateTryDay": "Riprova il giorno",
   "systemDateUnread": "La data di questa azienda di prova non è ancora nota. Fino ad allora non si salva nulla.",
   "systemDateWaiting": "{count, plural, one{un giorno in attesa} other{{count} giorni in attesa}}",
   "systemDateWasChanged": "Cambiata il {moment}, ora reale",
+  "systemDateWasChangedBy": "Cambiata il {moment}, ora reale, da {name}",
+  "systemDateWasChangedByGone": "Cambiata il {moment}, ora reale, da una persona che ora non è in questa attività",
   "systemDateWhyApproval": "Qui l’emissione richiede un’approvazione. Consenta al titolare di emettere senza approvazione o emetta la fattura a mano, poi riprovi il giorno.",
   "systemDateWhyBusiness": "Nella fattura mancano dati dell’attività. Completi l’indirizzo e i dati fiscali, poi riprovi il giorno.",
   "systemDateWhyClosed": "L’emissione di fatture è disattivata per questa attività. La attivi in Funzioni, poi riprovi il giorno.",
@@ -39079,6 +39174,8 @@
   "tillBillsNone": "Ogni fattura pagata da una cassa è registrata come pagata.",
   "tillBillsTitle": "Fatture pagate dalla cassa",
   "tillBillsWait": "{count, plural, one{1 fattura pagata dalla cassa non è registrata come pagata} other{{count} fatture pagate dalla cassa non sono registrate come pagate}}",
+  "tillCardPaidKept": "La vendita è conservata, ma non ha ancora uno scontrino. Non addebiti di nuovo la carta. Concluda la vendita qui, o più tardi in Scontrini: lì è in cima.",
+  "tillCardPaidTitle": "La carta ha pagato {amount}",
   "tillCashExact": "Importo esatto",
   "tillCashExactAmount": "Esatto: {amount}",
   "tillCashGiven": "Contanti dati",
@@ -39630,7 +39727,7 @@
   "tillLayoutKindFunction": "Tasto funzione",
   "tillLayoutKindItem": "Tasto articolo",
   "tillLayoutKindKeypad": "Tastierino numerico",
-  "tillLayoutKindPasses": "Abbonamenti dello studio",
+  "tillLayoutKindPasses": "Abbonamenti e carnet",
   "tillLayoutKindTotal": "Totale e resto",
   "tillLayoutKindUnknown": "Un elemento che questa app non conosce",
   "tillLayoutLoadNew": "Carichi il nuovo layout",

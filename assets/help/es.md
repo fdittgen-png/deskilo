@@ -2616,6 +2616,7 @@ Quiere saber cómo va el mes: lo que ha usado, lo que cuesta y lo que queda por 
 **Conviene saber**
 
 - Una mañana o una tarde reservada cuenta como media jornada, por lo que puede ver valores como 0,5 días.
+- Cuando una factura cubre el mes, el saldo es lo que sus facturas todavía piden más lo que usted ha usado y no está aún en ninguna factura. Si hay las dos cosas, la página nombra cada una con su importe.
 - Sin plan, la página dice **No tiene ningún plan** y no muestra cuota mensual ni medias jornadas, solo el saldo y lo que ha usado.
 - La tarjeta indica también la regla de su plan. Con pago por uso muestra siempre la tarifa de los días extra; con las otras dos reglas le indica que pida más a un administrador o compre un paquete cuando haya usado todos sus días.
 - Una línea marcada «pendiente de validación» espera a que alguien la confirme y todavía no se cuenta.
@@ -3617,7 +3618,7 @@ Todo lo que un cliente compra para usar la empresa aparece en una sola página: 
 2. Abra **Ajustes**, luego **Datos maestros** y luego **Catálogo de abonos y bonos**. **Abonos**, **Bonos** y **Usos únicos** listan lo que se ofrece; **Ya no se ofrecen** lista el resto.
 3. Toque un bono o abono del estudio para cambiarlo aquí; **Añadir un producto** crea uno, el botón de archivo deja de ofrecerlo y **Volver a ofrecer** lo recupera. Las cuotas y los tramos de tarifa, los bonos, los paquetes de días y los pases de invitado siguen abriendo la página donde se editan.
 4. En la ficha de un miembro, **Lo que tiene** muestra su abono en vigor y los usos que le quedan en cada unidad.
-5. Con la caja activada, el botón de caja de un bono o de un paquete de días indica el artículo de caja que lo vende. Vender ese artículo en la caja da al cliente el bono o las medias jornadas extra del mes; un ticket corregido las retira.
+5. Con la caja activada, el botón de caja de un bono o de un paquete de días indica el artículo de caja que lo vende. Vender ese artículo en la caja da al cliente el bono o las medias jornadas extra del mes; un ticket corregido las retira. La tecla está, tanto si el artículo se lleva en existencias como si no. No se hace un ticket de 0,00, así que la caja no vende ningún bono ni pase de clase a 0,00: quien emite las facturas los entrega desde la página de la persona, sin cargo. Un miembro no puede comprar un paquete de días sin precio; puede usar **Solicitar medias jornadas extra** en **Mis finanzas**, y su negocio decide.
 
 **Conviene saber**
 
@@ -5396,6 +5397,15 @@ Cobra con tarjeta en el mostrador, o una venta debe corregirse después, y quier
 
 **Cobrar con tarjeta** pide el total al terminal; la respuesta del terminal decide la venta: **Aceptada** la completa, **Rechazada** deja la cesta para pagarla de otro modo y **Sin respuesta** deja la venta en **A la espera de una respuesta de tarjeta** dentro de **Tickets de caja** (se abre con **Tickets** desde la caja), donde la tarjeta no se vuelve a pedir. Quien puede ver las finanzas registra lo que mostró el terminal y la venta se completa una sola vez.
 
+**La venta se comprueba antes de la tarjeta.** La caja mira las existencias, los precios y si la caja está abierta antes de preguntar al terminal. Si algo lo impide, la cesta queda como está, la caja dice por qué y nadie acerca una tarjeta al terminal.
+
+**La tarjeta ha pagado y aún no hay ticket.** La caja muestra entonces **La tarjeta pagó** con el importe y guarda la venta: no vuelva a cobrar la tarjeta. **Terminar la venta** hace el ticket, y **Siguiente cliente** deja avanzar la cola. En **Tickets de caja**, una venta así aparece la primera bajo **Pagado con tarjeta, aún sin ticket**:
+
+- **Terminar la venta** hace el ticket por el importe que pagó la tarjeta, también si la mercancía se vendió entretanto en otro lugar. Si la tarjeta pagó solo una parte, primero se cobra el resto.
+- **Devolver el pago con tarjeta** termina la venta sin ticket. DesKilo no mueve dinero: devuelva primero el importe en el terminal y escriba después la **Referencia del comprobante del terminal**. Una segunda persona lo aprueba si su negocio lo pide.
+
+Si uno de los dos caminos no es posible ahora, en su lugar aparece el motivo y lo que debe hacer.
+
 **Tickets de caja** lista lo que hizo la caja. **Corregir esta venta** emite una corrección como un ticket nuevo que cita el original, por la cantidad de cada línea indicada (como máximo lo que le queda a la línea) con un **Motivo**. **Devolver dinero** devuelve el importe de una corrección (como máximo lo que abona) y los artículos devueltos se registran contra ella; nada se devuelve dos veces.
 
 **Una segunda persona para un reembolso.** Su negocio puede pedir que otra persona apruebe el dinero devuelto: en **Segunda persona para un reembolso**, en los ajustes, está **Nunca** (mientras nadie elija otra cosa), **Siempre** o **Por encima del límite**, con el importe en **Límite de reembolso sin segunda persona**. Cuenta todo lo devuelto por la misma venta, con todas sus correcciones, y para el pago de una factura devuelto, todo lo devuelto en la caja por esa factura. La caja abre entonces la aprobación: elija quién aprueba, y esa persona introduce su PIN en este dispositivo. El reembolso continúa enseguida. **Cancelar** deja el reembolso abierto con todo lo que introdujo. Solo se ofrecen personas que pueden registrar pagos salientes, y nunca usted; tras varios PIN erróneos, sus aprobaciones quedan bloqueadas un tiempo. Si nadie más puede aprobar, usted continúa a solas, y el registro de actividad y la pista de auditoría lo indican. Una caja sin conexión no devuelve dinero: el reembolso espera a que vuelva a estar en línea.
@@ -5512,6 +5522,8 @@ Si los artículos salieron con una entrega de un pedido que todavía admite entr
 - Una devolución o corrección nunca supera lo que permite el movimiento que revierte, cuantas veces se envíe.
 - No hace ningún pago, reembolso ni abono: si hay dinero de por medio, corríjalo en la factura o en el pago al proveedor.
 - Enviar el mismo formulario otra vez tras una respuesta perdida lo registra una sola vez.
+
+**Mercancía por contar.** Cuando una venta ya pagada con tarjeta tomó artículos que no había en existencias, el artículo aparece encima de los recuentos bajo **Mercancía por contar**: cuánto, en qué lugar, en qué ticket y por qué. **Contar** abre el recuento de ese artículo en ese lugar. Tras el recuento, la línea desaparece; sin artículos así, la sección no se muestra.
 
 ### Recuentos cíclicos
 
@@ -7415,7 +7427,7 @@ Usted elige el día en que está una empresa de prueba, para ver un fin de mes o
 5. Si un día se detiene, corrija la causa y pulse **Volver a intentar el día**.
 6. Pulse **Volver a la hora real** al terminar. Las facturas y las reservas conservan su fecha.
 
-Todos en la empresa ven la fecha en la parte superior de cada página. Una empresa que tuvo una fecha elegida sigue siendo de prueba.
+Todos en la empresa ven la fecha en la parte superior de cada página. Una empresa que tuvo una fecha elegida sigue siendo de prueba. Desde ahí el propietario también vuelve a la hora real. Las facturas, los pedidos, los pagos en línea y las reservas dicen cuándo se crearon en realidad, y la lista de cambios dice quién cambió la fecha.
 
 **Véase también:** [Dibujar salas, mesas y asientos](help:user.space.editor.rooms)
 
@@ -11102,7 +11114,7 @@ Su servidor hace una parte del trabajo por sí mismo, a horas fijas: recordatori
 
 **Pasos**
 
-1. Abra **Diagnóstico** y luego **Tareas**. Las que alguien debe mirar están en **Para revisar**, las demás en **Nada que hacer**. Cada una dice qué hace, cuándo se ejecutó por última vez y, si lleva la cuenta, cuánto ha hecho.
+1. Abra **Diagnóstico** y luego **Tareas**. Las que alguien debe mirar están en **Para revisar**, las demás en **Nada que hacer**. Cada una dice qué hace, cuándo se ejecutó por última vez y, si lleva la cuenta, cuánto ha hecho. Una empresa de prueba cuya fecha elegida se quedó parada en un día aparece encima; púlsela para abrir su página de la fecha.
 2. Busque en esta tabla lo que dice la tarea:
 
 | Lo que dice | Lo que significa | Qué hacer |

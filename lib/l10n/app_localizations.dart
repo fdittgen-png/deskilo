@@ -11936,6 +11936,42 @@ abstract class AppLocalizations {
   /// **'Day packages'**
   String get billPackages;
 
+  /// Beside the balance of a month: what its invoices still ask, named where something else of the month is on no invoice yet. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to pay on invoices: {amount}'**
+  String billPartDocuments(String amount);
+
+  /// Beside the balance of a month: payments and credits that no invoice has used yet; they are taken off the balance. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments and credits not used for an invoice yet: {amount}'**
+  String billPartNotAssigned(String amount);
+
+  /// Beside the balance of a month: what was used and is on no invoice yet. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not invoiced yet: {amount}'**
+  String billPartNotInvoiced(String amount);
+
+  /// Beside the balance of a month: what its credit notes still give back, named where something else of the month is on no invoice yet. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'To be paid back on credit notes: {amount}'**
+  String billPartRefund(String amount);
+
+  /// In place of the balance of a month: what was used and is on no invoice could not be read, so no amount is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'What was used this month and is not invoiced yet could not be read, so no amount is shown.'**
+  String get billPartUnread;
+
+  /// Beside the balance of a month: a payment that waits for its approval and is still counted in what is to be paid. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid and waiting for approval, still counted as to be paid: {amount}'**
+  String billPartWaiting(String amount);
+
   /// The recurring position on an ASSOCIATION's bill and invoice (#870). A non-profit collects a member participation, not a subscription: 'abonnement' reads as a commercial supply and can pull the association into the VAT-liable trading sector, so the wording follows the seller kind. The percentage arrives already formatted by the formatting boundary (AppFormat.ratePercent).
   ///
   /// In en, this message translates to:
@@ -20332,6 +20368,90 @@ abstract class AppLocalizations {
   /// **'Yesterday'**
   String get conversationYesterday;
 
+  /// Chip on an ended sale for which a card payment arrived late.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended, card payment still to be given back'**
+  String get counterHangingEnded;
+
+  /// Button: issues the receipt of a sale the card already paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the sale'**
+  String get counterHangingFinish;
+
+  /// Why the finish of a paid sale is closed; the reason is a full sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'It cannot be finished now. {reason}'**
+  String counterHangingFinishNo(String reason);
+
+  /// Button and sheet title: records that the card payment of a sale without a receipt was given back at the terminal.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the card payment back'**
+  String get counterHangingGiveBack;
+
+  /// Sheet: says what giving a card payment back does and does not do; amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'DesKilo moves no money. Refund {amount} at the payment terminal first, then enter the reference on its slip here. The sale ends without a receipt.'**
+  String counterHangingGiveBackHint(String amount);
+
+  /// Why giving the card payment back is closed; the reason is a full sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'The card payment cannot be given back now. {reason}'**
+  String counterHangingGiveBackNo(String reason);
+
+  /// Said after a give-back was recorded; amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded: {amount} given back at the terminal. The sale is ended.'**
+  String counterHangingGivenBack(String amount);
+
+  /// The part of the sale the card did not pay; amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to be paid: {amount}'**
+  String counterHangingLeft(String amount);
+
+  /// Line under a paid sale without a receipt; amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'The card paid {amount} on {date}.'**
+  String counterHangingPaid(String amount, String date);
+
+  /// Fallback for a refusal reason of a later server.
+  ///
+  /// In en, this message translates to:
+  /// **'The server names a reason this version of the app does not know. Update the app, then look again.'**
+  String get counterHangingReasonUnknown;
+
+  /// Field: the reference of the refund made at the terminal.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference on the terminal’s slip'**
+  String get counterHangingReference;
+
+  /// Sheet: the rest of a sale the card paid in part.
+  ///
+  /// In en, this message translates to:
+  /// **'The card paid part of this sale. Take the rest now, then finish the sale.'**
+  String get counterHangingRestHint;
+
+  /// Chip on a sale the card paid that has no receipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by card, no receipt yet'**
+  String get counterHangingTitle;
+
+  /// Notice on the page of receipts when that list could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'The sales the card paid that have no receipt could not be read. Some may be missing below.'**
+  String get counterHangingUnread;
+
   /// #4436 a counter sale refused for its lots (DKG03, scope lots)
   ///
   /// In en, this message translates to:
@@ -20433,12 +20553,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The card\'s answer is not settled here. Do not ask the card again: the sale waits in Receipts, where someone who may see the finances records the terminal\'s answer from its journal (reference {reference}) and completes it once.'**
   String counterSaleCardWaiting(String reference);
-
-  /// #4185 the counter sale: card at the till, receipts, corrections, refunds, returns
-  ///
-  /// In en, this message translates to:
-  /// **'Complete the sale'**
-  String get counterSaleComplete;
 
   /// #4185 the counter sale: card at the till, receipts, corrections, refunds, returns; the number is the receipt's reference as issued
   ///
@@ -33889,6 +34003,12 @@ abstract class AppLocalizations {
   /// **'Attendance'**
   String get exportSheetNameCheckIns;
 
+  /// exportSheetName: the label for case 'counter_goods_short'.
+  ///
+  /// In en, this message translates to:
+  /// **'Goods to count'**
+  String get exportSheetNameCounterGoodsShort;
+
   /// #3485 exportSheetName: the label for case 'credit_products'.
   ///
   /// In en, this message translates to:
@@ -41259,6 +41379,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Received back'**
   String get goodsReceivedBack;
+
+  /// How much was brought back and where to; quantity arrives formatted, with its unit.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} brought back · {place}'**
+  String goodsToCountBack(String quantity, String place);
+
+  /// Explains the goods to be counted.
+  ///
+  /// In en, this message translates to:
+  /// **'These were sold and paid, but the stock could not record it. Count each article at its place: the line then goes away.'**
+  String get goodsToCountHint;
+
+  /// Reason: the stock ledger was off.
+  ///
+  /// In en, this message translates to:
+  /// **'The stock was not being kept when it was sold.'**
+  String get goodsToCountLedgerOff;
+
+  /// Reason: the lot was missing.
+  ///
+  /// In en, this message translates to:
+  /// **'The batch that was sold was not there.'**
+  String get goodsToCountLot;
+
+  /// Stands where no place is known.
+  ///
+  /// In en, this message translates to:
+  /// **'no place'**
+  String get goodsToCountNoPlace;
+
+  /// Reason: no selling place.
+  ///
+  /// In en, this message translates to:
+  /// **'No place was set for goods sold at the till. Choose the place in the till’s settings.'**
+  String get goodsToCountNoPlaceSet;
+
+  /// Reason: not enough on hand.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer were on hand than were sold.'**
+  String get goodsToCountNotEnough;
+
+  /// Reason: the article is not kept in stock.
+  ///
+  /// In en, this message translates to:
+  /// **'The article was no longer kept in stock when it was sold. Keep it in stock again to count it.'**
+  String get goodsToCountNotKept;
+
+  /// How much was sold and where from; quantity arrives formatted, with its unit.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} sold · {place}'**
+  String goodsToCountOut(String quantity, String place);
+
+  /// Reason: the named piece was missing.
+  ///
+  /// In en, this message translates to:
+  /// **'The piece that was sold was not there.'**
+  String get goodsToCountPiece;
+
+  /// The receipt the goods were sold on; number is the receipt's reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt {number}, {date}'**
+  String goodsToCountReceipt(String number, String date);
+
+  /// Reason: refused for another cause, or a reason of a later server.
+  ///
+  /// In en, this message translates to:
+  /// **'The stock did not accept the movement.'**
+  String get goodsToCountRefused;
+
+  /// Section on the page of stock counts.
+  ///
+  /// In en, this message translates to:
+  /// **'Goods to be counted'**
+  String get goodsToCountTitle;
+
+  /// Said when the list could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'The goods to be counted could not be read.'**
+  String get goodsToCountUnread;
 
   /// #4561 the goods delivery of an invoice or a quote
   ///
@@ -83719,10 +83923,10 @@ abstract class AppLocalizations {
   /// **'Choosing a date is switched off for this business.'**
   String get refusalClockOff;
 
-  /// A refusal about the chosen date of a test business: This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first.
+  /// A refusal about the chosen date of a test business: This business has a chosen date, so nothing goes out to authorities, accounting or payment providers. Go back to real time first.
   ///
   /// In en, this message translates to:
-  /// **'This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first.'**
+  /// **'This business has a chosen date, so nothing goes out to authorities, accounting or payment providers. Go back to real time first.'**
   String get refusalClockOutside;
 
   /// A refusal about the chosen date of a test business: A real business always has real time.
@@ -84439,6 +84643,12 @@ abstract class AppLocalizations {
   /// **'The other server does not answer. Try again later.'**
   String get refusalOtherServerSilent;
 
+  /// Refused: a member chose a day package without a price; action is the button quotaRequestButton
+  ///
+  /// In en, this message translates to:
+  /// **'This package has no price, so it cannot be bought here. If you need more time, use “{action}” in My finances: your business decides on the request.'**
+  String refusalPackageNoPrice(String action);
+
   /// #4968 purchase controls
   ///
   /// In en, this message translates to:
@@ -84612,6 +84822,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This place is being paid online. Wait until that payment ends.'**
   String get refusalRosterPurchaseRunning;
+
+  /// Refusal: the draft was ended.
+  ///
+  /// In en, this message translates to:
+  /// **'This sale was ended without a receipt. It cannot be finished any more: give the card payment back.'**
+  String get refusalSaleEnded;
+
+  /// Refusal: something of one line is missing or not acceptable.
+  ///
+  /// In en, this message translates to:
+  /// **'Line {line} of the basket cannot be sold as it is: the article was changed or withdrawn, or its price or VAT is missing. Take the line out, or have the article checked.'**
+  String refusalSaleLine(String line);
+
+  /// Refusal: only a paid sale without a receipt is given back this way.
+  ///
+  /// In en, this message translates to:
+  /// **'This sale has its receipt, or is not known here. Money of a receipt is given back with a correction in Receipts.'**
+  String get refusalSaleNotHanging;
+
+  /// Refusal: nothing is left to give back.
+  ///
+  /// In en, this message translates to:
+  /// **'No card payment of this sale waits to be given back. It may have been recorded already.'**
+  String get refusalSaleNothingBack;
+
+  /// Refusal: a receipt was already issued for the same sale; number is that receipt's reference.
+  ///
+  /// In en, this message translates to:
+  /// **'This sale already has its receipt: {number}.'**
+  String refusalSaleReceiptIssued(String number);
+
+  /// Refusal and field error: the reference is missing or too long.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the reference on the terminal’s slip, up to 200 characters.'**
+  String get refusalSaleReference;
+
+  /// Refusal: tax beyond the total.
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT of this sale is more than its total. Check the prices and the returned deposits in the basket.'**
+  String get refusalSaleTaxBeyond;
+
+  /// Refusal: an authorization waits for its answer or its reconciliation.
+  ///
+  /// In en, this message translates to:
+  /// **'A card payment of this sale is still open. In Receipts, record the terminal’s answer or reconcile the payment first.'**
+  String get refusalSaleTenderOpen;
+
+  /// Refusal: the German TSE transaction of the sale was closed.
+  ///
+  /// In en, this message translates to:
+  /// **'The signing of this sale was ended when its till was closed. It cannot be finished any more: give the card payment back.'**
+  String get refusalSaleTseClosing;
+
+  /// Refusal: a signed sale is finished, then corrected.
+  ///
+  /// In en, this message translates to:
+  /// **'This sale is already signed. Finish it first, then give the money back with a correction.'**
+  String get refusalSaleTseFinal;
+
+  /// Refusal: the German TSE did not sign the sale.
+  ///
+  /// In en, this message translates to:
+  /// **'The security module (TSE) has not signed this sale. Try again in a moment; if it stays unavailable, have the till’s setup checked.'**
+  String get refusalSaleTseUnsigned;
+
+  /// Refusal: the total of the basket is zero.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to pay on this sale, so it gets no receipt. A free carnet or class pass is handed out from the person’s page.'**
+  String get refusalSaleZero;
 
   /// the server refused a new business because it is full or its operator closed it; also the sentence the first step of creating a business shows instead of its form
   ///
@@ -115016,11 +115298,23 @@ abstract class AppLocalizations {
   /// **'Real time'**
   String get systemDateRealWord;
 
+  /// The chosen date of a test business: Really made on {moment}
+  ///
+  /// In en, this message translates to:
+  /// **'Really made on {moment}'**
+  String systemDateReallyMade(String moment);
+
   /// The page and the banner of the chosen date of a test business: Back to real time
   ///
   /// In en, this message translates to:
   /// **'Back to real time'**
   String get systemDateReset;
+
+  /// The chosen date of a test business: Give this business real time again? What was made on the chosen date stays.
+  ///
+  /// In en, this message translates to:
+  /// **'Give this business real time again? What was made on the chosen date stays.'**
+  String get systemDateResetAsk;
 
   /// The page and the banner of the chosen date of a test business: Choose the day it stands on, or go back to real time
   ///
@@ -115058,6 +115352,12 @@ abstract class AppLocalizations {
   /// **'{day} could not be finished. This job stopped: {job}. The business stands on the day before and nothing of that day was kept. Repair the cause, then try the day again.'**
   String systemDateStopped(String day, String job);
 
+  /// Heading on the Diagnostics page of the operator: Test businesses with a stuck day
+  ///
+  /// In en, this message translates to:
+  /// **'Test businesses with a stuck day'**
+  String get systemDateStuck;
+
   /// The page and the banner of the chosen date of a test business: Undone with the day
   ///
   /// In en, this message translates to:
@@ -115087,6 +115387,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Changed on {moment}, real time'**
   String systemDateWasChanged(String moment);
+
+  /// The chosen date of a test business: Changed on {moment}, real time, by {name}
+  ///
+  /// In en, this message translates to:
+  /// **'Changed on {moment}, real time, by {name}'**
+  String systemDateWasChangedBy(String moment, String name);
+
+  /// The chosen date of a test business: Changed on {moment}, real time, by somebody who is not in this business now
+  ///
+  /// In en, this message translates to:
+  /// **'Changed on {moment}, real time, by somebody who is not in this business now'**
+  String systemDateWasChangedByGone(String moment);
 
   /// The page of the chosen date of a test business: why a day stopped, and what to do.
   ///
@@ -119958,6 +120270,18 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 bill paid from the drawer is not recorded as paid} other{{count} bills paid from the drawer are not recorded as paid}}'**
   String tillBillsWait(int count);
 
+  /// Till: said when the card is paid and the sale failed or got no answer.
+  ///
+  /// In en, this message translates to:
+  /// **'The sale is kept, but it has no receipt yet. Do not take the card again. Finish the sale here, or later in Receipts: it stands at the top there.'**
+  String get tillCardPaidKept;
+
+  /// Till: title once the terminal accepted the card and the sale has no receipt yet; amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'The card paid {amount}'**
+  String tillCardPaidTitle(String amount);
+
   /// #4366 the till
   ///
   /// In en, this message translates to:
@@ -121903,7 +122227,7 @@ abstract class AppLocalizations {
   /// #4448 the till layout editor
   ///
   /// In en, this message translates to:
-  /// **'Studio passes'**
+  /// **'Passes'**
   String get tillLayoutKindPasses;
 
   /// #4448 the till layout editor

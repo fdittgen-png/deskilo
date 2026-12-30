@@ -126,6 +126,16 @@ Deno.test("a payment that does not carry the named intent attaches and settles n
   assertEquals(f.rpcCalls, []);
 });
 
+Deno.test("on a chosen date Mollie is not asked, and sends its message again", async () => {
+  const f = fake({ chosenDate: true });
+  let asked = 0;
+  const { status } = await call(f, `?intent=${INTENT}`, () => {
+    asked++;
+    return Promise.resolve(Response.json(payment({})));
+  });
+  assertEquals([status, asked, f.rpcCalls.length], [503, 0, 0]);
+});
+
 Deno.test("an unreachable Mollie changes nothing and is retried", async () => {
   const f = fake();
   const { status } = await call(
@@ -193,7 +203,7 @@ Deno.test("a business that has left: the notice is kept and accepted, nothing is
   const before = JSON.stringify(f.rows);
   const asked: Array<[string, Record<string, unknown>]> = [];
   f.admin.rpc = ((name: string, args: Record<string, unknown>) => {
-    asked.push([name, args]);
+    if (name !== "refuse_payment_provider_v1") asked.push([name, args]);
     return Promise.resolve({ data: true, error: null });
     // deno-lint-ignore no-explicit-any
   }) as any;
