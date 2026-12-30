@@ -6,6 +6,7 @@ import test from 'node:test';
 import { ACTS, isDone, wayOf } from './acts.mjs';
 import { centsBelow, figuresOf } from './compare.mjs';
 import { bandIn, shareIn } from './fees.mjs';
+import { letMembersBook } from './rules.mjs';
 import { rateOn } from './till.mjs';
 
 test('who joined is not done before they have the share of the plan', () => {
@@ -60,4 +61,11 @@ test('what is owed to suppliers is read below its heading, or in the total of a 
 test('half-days that a member uses are no pass to sell', () => {
   assert.equal(wayOf({}, { line: { kind: 'Pass', qty: '-2' } }), null);
   assert.ok(wayOf({}, { line: { kind: 'Pass', qty: '10' } }));
+});
+
+test('members are let book on the step that the guide of the setup has under "Later"', async () => {
+  const seen = [];
+  const app = { words: async () => ['button: Later (13)'], has: async () => false, idle: async () => {}, tap: async (what) => seen.push(what), see: async (what) => seen.push('sees ' + what) };
+  await letMembersBook(app, (key) => key);
+  assert.deepEqual(seen.slice(-4), ['Later (13)', 'setupStepTitleMemberRights', 'readinessGrantMembers', 'sees readinessGrantMembersDone']);
 });

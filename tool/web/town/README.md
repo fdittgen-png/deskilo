@@ -34,7 +34,7 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
 - **outfit.mjs** gives each business its legal identity, its bank account with the first balance, its customers, suppliers
   and items from files, and its classes with teacher, room, timetable and memberships.
 - **people.mjs** brings people into a business: they join with its code in windows of their own, and its owner lets them in.
-- **rules.mjs** says how a business asks for its money: the days to pay, the series of its credit notes, when reminders
+- **rules.mjs** lets the members book ("membersBook") and says how a business asks for its money: the days to pay, the series of its credit notes, when reminders
   are due, and the passes it sells.
 - **days.mjs** lives the days in order, one business after the other, and counts the kinds of line that have no way yet;
   **acts.mjs** holds the way of each kind, and says for which of its lines there is one.

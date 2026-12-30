@@ -9,7 +9,7 @@ import { open, openSetting } from '../walk/ways.mjs';
 import { setBands } from './fees.mjs';
 
 /** Gives the business [id] its rules through [person], who owns it and stands in it. */
-export async function setRules({ book, t }, person, id, { termDays, reminders, passes = [], feeBands }) {
+export async function setRules({ book, t }, person, id, { termDays, reminders, passes = [], feeBands, membersBook }) {
   const once = (what, words, act) => book.once(id + '/' + what, { look: async () => null, act: () => person.step(words, act) });
   await once('series', 'gives the credit notes a series of their own', async (app) => {
     await openSetting(app, t, t('numberSequencesTitle'));
@@ -18,6 +18,7 @@ export async function setRules({ book, t }, person, id, { termDays, reminders, p
     const first = (await app.words()).find((line) => line.includes('Next number once saved') && line.includes('Credit'));
     if (first) throw new Error('the credit notes have no series of their own yet');
   });
+  if (membersBook) await once('members book', 'lets members book', (app) => letMembersBook(app, t));
   if (termDays !== undefined) {
     await once('terms', 'gives customers ' + termDays + ' days to pay', async (app) => {
       await open(app, [t('uxNavWorkspace')], t('deploymentKindMasterData'));
@@ -56,4 +57,17 @@ export async function setRules({ book, t }, person, id, { termDays, reminders, p
       await app.see(name);
     });
   }
+}
+
+/**
+ * Lets the members of a business book, see the calendar and their own account: a new business gives them none of it, and
+ * its guide for the setup has the step only under "Later". The time on projects is a right of its own and not part of it.
+ */
+export async function letMembersBook(app, t) {
+  await openSetting(app, t, t('configureWorkspaceTitle'));
+  const later = (await app.words()).find((words) => /^button: Later \(\d+\)/.test(words));
+  if (later) await app.tap(later.slice('button: '.length));
+  await app.tap(t('setupStepTitleMemberRights'));
+  await app.tap(t('readinessGrantMembers'));
+  await app.see(t('readinessGrantMembersDone'));
 }
