@@ -734,7 +734,7 @@ no-space on  /settings/retention-policies -> /me
 no-space on  /settings/roles-of-this-space -> /me
 no-space on  /settings/sites -> /me
 no-space on  /settings/system-date -> /me
-no-space on  /settings/system-date/:business -> /me
+no-space on  /settings/system-date/:business -> (open)
 no-space on  /settings/units -> /me
 no-space on  /settings/values -> /me
 no-space on  /settings/what-you-can-do -> /me
@@ -998,7 +998,7 @@ no-space off /settings/retention-policies -> /me
 no-space off /settings/roles-of-this-space -> /me
 no-space off /settings/sites -> /me
 no-space off /settings/system-date -> /me
-no-space off /settings/system-date/:business -> /me
+no-space off /settings/system-date/:business -> (open)
 no-space off /settings/units -> /me
 no-space off /settings/values -> /me
 no-space off /settings/what-you-can-do -> /me

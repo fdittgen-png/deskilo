@@ -83,4 +83,4 @@ select pg_temp.patch('payment_reconciliation_due', 'where public.payment_open_li
   $a$where public.payment_open_lifetime(i.provider) is not null
      and (i.order_id like 'pending:%' or public.payment_provider_open(i.workspace_id, i.provider))$a$);
 
-select public.set_deskilo_schema_version(1548);
+select public.set_deskilo_schema_version(1549);

@@ -26,6 +26,7 @@ class SupabaseWorkspaceClockRepository implements WorkspaceClockRepository {
   @override
   Future<DateTime?> madeAt(String workspaceId, MadeRecord record, String id) async {
     // the rules of the table decide who reads it, as for the record itself
+    // consumer-contract: invoices, customer_orders, payment_intents, reservations
     final row = await _clientOf(workspaceId).from(_tableOf(record)).select('created_datetime').eq('id', id).maybeSingle();
     return row == null ? null : JsonReader.of(row, context: 'created_datetime').dateTimeOrNull('created_datetime');
   }

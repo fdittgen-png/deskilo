@@ -29,6 +29,7 @@ import '../../features/money/providers/money_providers.dart';
 import '../../features/workspace/domain/member.dart';
 import '../../features/workspace/domain/member_term_answer.dart';
 import '../../features/workspace/domain/member_term_change.dart';
+import '../../features/workspace/providers/business_date_provider.dart';
 import '../../features/workspace/providers/member_term_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../../l10n/app_localizations.dart';
@@ -75,8 +76,6 @@ String _outcomeText(
     MemberChangeOutcome.failed => l.membersOutcomeFailed,
   };
 }
-
-DateTime _dayOf(DateTime t) => DateTime(t.year, t.month, t.day);
 
 /// What the task is set to: the share, its date, the pause's days.
 class _Draft {
@@ -143,7 +142,7 @@ class _MemberChangeTaskState extends ConsumerState<_MemberChangeTask> {
     final l = context.l10n;
     final format = appFormatOf(context);
     final names = ref.watch(memberNamesProvider).value ?? const {}; // empty-ok: an unread name shows blank, the outcome still shows
-    final today = _dayOf(ref.watch(clockProvider).now());
+    final today = ref.watch(businessDateOfProvider)(ref.watch(clockProvider).now());
     final results = _results;
     final change = widget.change;
     final offered =
@@ -442,7 +441,7 @@ class _Commands implements MemberChangeCommands {
       .read(workspaceRepositoryProvider)
       .scheduleMemberPause(
         member.id,
-        from ?? _dayOf(_ref.read(clockProvider).now()),
+        from ?? _ref.read(businessDateOfProvider)(_ref.read(clockProvider).now()),
         until,
         newRequestId(),
       );

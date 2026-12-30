@@ -5,6 +5,7 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/time/work_hours.dart';
 import 'package:deskilo/core/ui/kit/radio_row.dart';
 import 'package:deskilo/features/workspace/domain/booking_granularity.dart';
@@ -24,6 +25,7 @@ import '../../helpers/mock_providers.dart';
 Future<FakeWorkspaceRepository> pumpAvailability(
   WidgetTester tester, {
   FakeWorkspaceRepository? workspace,
+  Clock? clock,
 }) async {
   workspace ??= FakeWorkspaceRepository.withWorkspace();
   // The 0032 granularity radios outgrew the 800×600 default surface;
@@ -33,7 +35,7 @@ Future<FakeWorkspaceRepository> pumpAvailability(
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(workspace: workspace),
+      overrides: standardTestOverrides(workspace: workspace, clock: clock),
       child: const DeskiloApp(),
     ),
   );
@@ -250,6 +252,19 @@ void main() {
     expect(find.text('Christmas Eve'), findsOneWidget);
     expect(find.text('August 15, 2026'), findsOneWidget);
     expect(find.text('No closure days.'), findsNothing);
+  });
+
+  testWidgets('just after midnight the new day is offered, not the one before it', (tester) async {
+    // ten past midnight in Paris; as a moment in UTC it is still the day before
+    final workspace = await pumpAvailability(tester, clock: FixedClock(DateTime.utc(2026, 12, 31, 23, 10)));
+    await tester.ensureVisible(find.text('Add closure day'));
+    await tester.tap(find.text('Add closure day'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(FilledButton).last);
+    await tester.pumpAndSettle();
+    expect(workspace.closureDays.single.day, DateTime(2027));
   });
 
   testWidgets('deleting a closure day removes it', (tester) async {
