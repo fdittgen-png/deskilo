@@ -7970,7 +7970,7 @@ routine public.payment_adjustment_asked_for() -> interval | function | invoker |
 routine public.payment_adjustment_choices_v1(p_intent_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:2b9e9099da8b
 routine public.payment_adjustment_holds(p_state text) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:323c59e2aa99
 routine public.payment_adjustment_put_v1(p_intent_id uuid, p_kind text, p_number text, p_state text, p_amount_cents bigint, p_currency text, p_occurred_at timestamp with time zone, p_reason text, p_whole_list_no_other_holds boolean) -> text | function | definer | volatile | exec:service_role | body:e6112704dde3
-routine public.payment_adjustment_say_v1(p_adjustment_id uuid, p_what text, p_seen_state text, p_credit_note_id uuid, p_refund_id uuid, p_sentence text, p_owes text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d8f0496eaf76
+routine public.payment_adjustment_say_v1(p_adjustment_id uuid, p_what text, p_seen_state text, p_credit_note_id uuid, p_refund_id uuid, p_sentence text, p_owes text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:41de75d9d117
 routine public.payment_adjustment_turned() -> trigger | function | invoker | volatile | exec:service_role | body:56ac38b397dc
 routine public.payment_adjustment_waits(p_record payment_adjustments) -> boolean | function | invoker | stable | exec:authenticated,service_role | body:5cbce93e6dbd
 routine public.payment_adjustments_v1(p_workspace_id uuid, p_intent_id uuid, p_all boolean) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:94b4cfecd32a

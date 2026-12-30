@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async' show TimeoutException;
+
 import 'package:deskilo/core/settings/setting_defaults.g.dart';
 import 'package:deskilo/features/money/domain/invoice_commands.dart';
 import 'package:deskilo/features/money/domain/payment_claims.dart';
@@ -77,6 +79,9 @@ class DemoPaymentGateway implements PaymentGatewayRepository {
   /// The refunds, disputes and fees of the space's payments.
   late final _reports = DemoPaymentReports(_m);
 
+  /// What the server refuses an answer about a record with, before anything is kept.
+  Object? refusesSaying;
+
   /// False: a server that keeps no single records, as the releases before them met.
   bool keepsReports = true;
 
@@ -94,8 +99,15 @@ class DemoPaymentGateway implements PaymentGatewayRepository {
       keepsReports ? _reports.one(workspaceId, intentId) : null;
 
   @override
-  Future<ReportedPayment> sayWhatItWas(PaymentAdjustment record, AdjustmentStatement statement) async =>
-      _reports.say(record, statement);
+  Future<ReportedPayment> sayWhatItWas(PaymentAdjustment record, AdjustmentStatement statement) async {
+    if (refusesSaying case final refusal?) throw refusal;
+    final said = _reports.say(record, statement);
+    if (loseNextAnswer) {
+      loseNextAnswer = false;
+      throw TimeoutException('the answer was lost');
+    }
+    return said;
+  }
 
   @override
   Future<void> reviewPaymentReversal(String intentId) async {

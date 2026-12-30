@@ -50,6 +50,8 @@
   "payRecordGapSentence": "Écrivez une phrase.",
   "payRecordGapOwes": "Dites si le client le doit à nouveau.",
   "payRecordRefused": "Votre réponse n’a pas été enregistrée. Vérifiez-la et enregistrez à nouveau.",
+  "payRecordNotCertain": "Le serveur n’a pas répondu : personne ne sait si votre réponse a été enregistrée. Vous pouvez l’enregistrer à nouveau, la même réponse ne compte qu’une fois.",
+  "payRecordDocumentGone": "Cet avoir ou ce remboursement n’existe plus pour ce client. Choisissez-en un autre.",
   "payRecordChanged": "Le prestataire l’a modifié entre-temps. Maintenant : {state}. Vérifiez votre réponse et enregistrez à nouveau.",
   "payRecordInvoiceHint": "Pour redemander {amount}, établissez une nouvelle facture. Rien n’est encore enregistré. Texte de la ligne :",
   "payRecordInvoiceLine": "Paiement {reference} du {paid}, reparti le {back}",

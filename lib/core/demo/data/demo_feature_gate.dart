@@ -77,6 +77,9 @@ class DemoMoneyFunctions {
     return space != null && effectivePermissions(_state.myMember, space).any(_paymentRights.contains);
   }
 
+  /// The record of the person of the Demo in the business that is open.
+  String get myMemberId => _state.myMember.id;
+
   /// Refuses whoever does not answer for the payments of [workspaceId].
   void requirePayments(String workspaceId) =>
       require(WorkspaceFeature.moneyTab, workspaceId, oneOf: _paymentRights);

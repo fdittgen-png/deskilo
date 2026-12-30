@@ -50,6 +50,8 @@
   "payRecordGapSentence": "Escriba una frase.",
   "payRecordGapOwes": "Diga si el cliente lo debe de nuevo.",
   "payRecordRefused": "Su respuesta no se guardó. Revísela y guarde de nuevo.",
+  "payRecordNotCertain": "El servidor no respondió: nadie sabe si su respuesta se guardó. Puede guardarla de nuevo; la misma respuesta cuenta una sola vez.",
+  "payRecordDocumentGone": "Esta factura rectificativa o devolución ya no existe para este cliente. Elija otra.",
   "payRecordChanged": "El proveedor lo cambió entretanto. Ahora: {state}. Revise su respuesta y guarde de nuevo.",
   "payRecordInvoiceHint": "Para volver a pedir {amount}, emita una factura nueva. Aún no se ha contabilizado nada. Texto de la línea:",
   "payRecordInvoiceLine": "Pago {reference} del {paid}, devuelto el {back}",

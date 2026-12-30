@@ -46071,6 +46071,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get payRecordDisputeOpen => 'la banca non ha ancora deciso';
 
   @override
+  String get payRecordDocumentGone =>
+      'Questa nota di credito o questo rimborso non esiste più per questo cliente. Ne scelga un altro.';
+
+  @override
   String get payRecordDone => 'completato';
 
   @override
@@ -46159,6 +46163,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get payRecordNoRefunds =>
       'Per questo cliente non è registrato alcun rimborso. Lo registri sulla nota di credito, poi risponda qui.';
+
+  @override
+  String get payRecordNotCertain =>
+      'Il server non ha risposto: nessuno sa se la Sua risposta è stata salvata. Può salvarla di nuovo: la stessa risposta conta una volta sola.';
 
   @override
   String get payRecordNotShown =>

@@ -46191,6 +46191,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get payRecordDisputeOpen => 'la banque n’a pas encore tranché';
 
   @override
+  String get payRecordDocumentGone =>
+      'Cet avoir ou ce remboursement n’existe plus pour ce client. Choisissez-en un autre.';
+
+  @override
   String get payRecordDone => 'terminé';
 
   @override
@@ -46279,6 +46283,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get payRecordNoRefunds =>
       'Aucun remboursement n’est enregistré pour ce client. Enregistrez-le sur l’avoir, puis répondez ici.';
+
+  @override
+  String get payRecordNotCertain =>
+      'Le serveur n’a pas répondu : personne ne sait si votre réponse a été enregistrée. Vous pouvez l’enregistrer à nouveau, la même réponse ne compte qu’une fois.';
 
   @override
   String get payRecordNotShown => 'Ce paiement ne peut pas être affiché ici.';

@@ -36,12 +36,12 @@ begin
   if p_what = 'credit_note' and not exists (
        select 1 from public.invoices c where c.id = p_credit_note_id and c.workspace_id = v_record.workspace_id
           and c.credit_of_invoice_id is not null and c.voided_at is null and public.member_pays_for(v_intent.member_id, c.member_id)) then
-    raise exception 'this is not a credit note of the customer' using errcode = 'DK409';
+    raise exception 'this is not a credit note of the customer' using errcode = 'DK409', detail = 'document_gone';
   end if;
   if p_what = 'refund' and not exists (
        select 1 from public.credit_note_refunds f where f.id = p_refund_id and f.workspace_id = v_record.workspace_id
           and f.status = 'confirmed' and public.member_pays_for(v_intent.member_id, f.member_id)) then
-    raise exception 'this is not a recorded refund of the customer' using errcode = 'DK409';
+    raise exception 'this is not a recorded refund of the customer' using errcode = 'DK409', detail = 'document_gone';
   end if;
   -- asked wherever it is not a fee, and only there
   if (p_what = 'fee' or v_record.kind = 'fee') <> (p_owes is null) or p_owes not in ('yes', 'no', 'undecided') then

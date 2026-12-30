@@ -50,6 +50,8 @@
   "payRecordGapSentence": "Scriva una frase.",
   "payRecordGapOwes": "Dica se il cliente lo deve di nuovo.",
   "payRecordRefused": "La Sua risposta non è stata salvata. La controlli e salvi di nuovo.",
+  "payRecordNotCertain": "Il server non ha risposto: nessuno sa se la Sua risposta è stata salvata. Può salvarla di nuovo: la stessa risposta conta una volta sola.",
+  "payRecordDocumentGone": "Questa nota di credito o questo rimborso non esiste più per questo cliente. Ne scelga un altro.",
   "payRecordChanged": "Il fornitore lo ha modificato nel frattempo. Ora: {state}. Controlli la risposta e salvi di nuovo.",
   "payRecordInvoiceHint": "Per chiedere di nuovo {amount}, emetta una nuova fattura. Non è ancora registrato nulla. Testo della riga:",
   "payRecordInvoiceLine": "Pagamento {reference} del {paid}, uscito il {back}",

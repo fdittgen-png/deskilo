@@ -3,7 +3,7 @@
 -- a refund recorded here, a fee or a sentence, and whether the customer owes the money again. A record the provider turns afterwards waits
 -- again, and what was said before stays. Nothing is booked. Rolled back.
 begin;
-select plan(45);
+select plan(46);
 
 create function pg_temp.u(n int) returns uuid language sql as $$ select ('00000000-0000-4000-8000-00015743' || lpad(n::text, 4, '0'))::uuid; $$;
 -- the payment with the order [p_order], and its record with the number [p_number]
@@ -191,6 +191,16 @@ select throws_ok($$select pg_temp.say(1, 're_b', 'refund', p_refund => pg_temp.u
 select throws_ok($$select pg_temp.say(1, 're_b', 'words', p_sentence => '  ')$$, 'DK409', null, 'a sentence is required where nothing else is named');
 select throws_ok($$select pg_temp.say(1, 're_b', 'words', p_sentence => 'x', p_owes => null)$$, 'DK409', null, 'whether the customer owes the money again is never assumed');
 select throws_ok($$select pg_temp.say(1, 're_b', 'fee', p_owes => 'yes')$$, 'DK409', null, 'a fee is not owed by the customer');
+create function pg_temp.why(p_note uuid, p_refund uuid) returns text language plpgsql as $$
+declare v text;
+begin
+  perform pg_temp.say(1, 're_b', case when p_note is null then 'refund' else 'credit_note' end, p_note => p_note, p_refund => p_refund);
+  return 'taken';
+exception when others then
+  get stacked diagnostics v = pg_exception_detail;
+  return v;
+end $$;
+select is(pg_temp.why(pg_temp.u(302), null) || ' ' || pg_temp.why(null, pg_temp.u(499)), 'document_gone document_gone', 'a document that is not there is named as the reason');
 select is(coalesce(pg_temp.answers('re_b'), 'none') || ' ' || pg_temp.waits(), 'none re_b', 'what was refused left nothing');
 
 -- ── who reads what ───────────────────────────────────────────────────────

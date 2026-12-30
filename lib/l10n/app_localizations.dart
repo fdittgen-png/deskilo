@@ -69699,6 +69699,12 @@ abstract class AppLocalizations {
   /// **'the bank has not decided yet'**
   String get payRecordDisputeOpen;
 
+  /// After Save: the credit note or refund that was chosen is gone or belongs to another customer.
+  ///
+  /// In en, this message translates to:
+  /// **'This credit note or refund is no longer there for this customer. Choose another one.'**
+  String get payRecordDocumentGone;
+
   /// State of a refund or fee that is complete.
   ///
   /// In en, this message translates to:
@@ -69836,6 +69842,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No refund is recorded for this customer. Record it on the credit note, then answer here.'**
   String get payRecordNoRefunds;
+
+  /// After Save, when the connection was lost or no answer came: it is not known whether the answer was saved, and saving again is safe.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not answer, so nobody knows whether your answer was saved. You can save it again: the same answer is kept only once.'**
+  String get payRecordNotCertain;
 
   /// The payment is unknown or not the reader's.
   ///

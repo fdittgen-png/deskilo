@@ -61132,6 +61132,10 @@
   "@payRecordDisputeOpen": {
     "description": "State of a dispute: the bank has not decided."
   },
+  "payRecordDocumentGone": "This credit note or refund is no longer there for this customer. Choose another one.",
+  "@payRecordDocumentGone": {
+    "description": "After Save: the credit note or refund that was chosen is gone or belongs to another customer."
+  },
   "payRecordDone": "done",
   "@payRecordDone": {
     "description": "State of a refund or fee that is complete."
@@ -61257,6 +61261,10 @@
   "payRecordNoRefunds": "No refund is recorded for this customer. Record it on the credit note, then answer here.",
   "@payRecordNoRefunds": {
     "description": "No refund to choose; what to do."
+  },
+  "payRecordNotCertain": "The server did not answer, so nobody knows whether your answer was saved. You can save it again: the same answer is kept only once.",
+  "@payRecordNotCertain": {
+    "description": "After Save, when the connection was lost or no answer came: it is not known whether the answer was saved, and saving again is safe."
   },
   "payRecordNotShown": "This payment cannot be shown here.",
   "@payRecordNotShown": {

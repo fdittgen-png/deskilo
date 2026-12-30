@@ -45990,6 +45990,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get payRecordDisputeOpen => 'el banco aún no ha decidido';
 
   @override
+  String get payRecordDocumentGone =>
+      'Esta factura rectificativa o devolución ya no existe para este cliente. Elija otra.';
+
+  @override
   String get payRecordDone => 'hecho';
 
   @override
@@ -46078,6 +46082,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get payRecordNoRefunds =>
       'No hay ninguna devolución registrada para este cliente. Regístrela en la factura rectificativa y responda después aquí.';
+
+  @override
+  String get payRecordNotCertain =>
+      'El servidor no respondió: nadie sabe si su respuesta se guardó. Puede guardarla de nuevo; la misma respuesta cuenta una sola vez.';
 
   @override
   String get payRecordNotShown => 'Este pago no se puede mostrar aquí.';

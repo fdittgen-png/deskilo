@@ -1,18 +1,23 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // What a person sees of the refunds, disputes and fees a payment provider reported, and how they say what each was.
+import 'dart:async';
+
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/money/demo_payment_reports.dart';
+import 'package:deskilo/core/realtime/realtime_providers.dart';
 import 'package:deskilo/features/money/domain/reported_payment.dart';
 import 'package:deskilo/features/money/presentation/online_payments/online_payment_page.dart';
 import 'package:deskilo/features/money/presentation/online_payments/say_what_it_was_sheet.dart';
 import 'package:deskilo/features/money/presentation/screens/recorded_payments_screen.dart';
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show Invoice, InvoiceLine;
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show CreditNoteRefund, Invoice, InvoiceLine;
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/demo_money.dart';
+import '../../helpers/fake_realtime_sync.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
@@ -51,15 +56,23 @@ DemoMoney _money(List<DemoPaymentReport> records) => DemoMoney()
   ..paymentReports.addAll(records);
 
 /// Shows [page] over [money].
-Future<void> _show(WidgetTester tester, DemoMoney money, Widget page, {Size size = const Size(800, 1600), double textScale = 1, Locale? locale}) async {
+Future<void> _show(WidgetTester tester, DemoMoney money, Widget page, {Size size = const Size(800, 1600), double textScale = 1, Locale? locale, FakeRealtimeSync? realtime}) async {
   if (textScale != 1) {
     tester.platformDispatcher.textScaleFactorTestValue = textScale;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
   }
   await pumpApp(
     tester,
-    page,
-    overrides: standardTestOverrides(workspace: FakeWorkspaceRepository.withWorkspace(), money: money),
+    // the shell of the app is what listens to the server
+    realtime == null
+        ? page
+        : Consumer(
+            builder: (_, ref, _) {
+              ref.watch(realtimeInvalidatorProvider(RealtimeTarget.workspace));
+              return page;
+            },
+          ),
+    overrides: standardTestOverrides(workspace: FakeWorkspaceRepository.withWorkspace(), money: money, realtime: realtime),
     size: size,
     locale: locale ?? const Locale('en'),
   );
@@ -78,6 +91,21 @@ Future<void> _tap(WidgetTester tester, String key) async {
   await tester.ensureVisible(target);
   await tester.tap(target);
   await tester.pumpAndSettle();
+}
+
+/// A credit note of the customer of that payment.
+final _creditNote = Invoice(
+  id: 'cn-1', number: 'A-2', workspaceId: 'ws-1', memberId: 'm-1', issuedAt: DateTime.utc(2027, 1, 4),
+  title: 'Credit', lines: const <InvoiceLine>[], totalCents: -2000, currency: 'EUR', creditOfInvoiceId: 'bill-1',
+  memberName: 'Ada', memberAddress: '', workspaceName: 'Office', workspaceAddress: '', issuerName: 'Owner', signature: '',
+);
+
+/// Opens the form of the record r-1 on the page of its payment and answers it with a sentence, ready to be saved.
+Future<void> _writeSentence(WidgetTester tester) async {
+  await _tap(tester, 'pay-record-say-r-1');
+  await _tap(tester, 'pay-record-what-words');
+  await tester.enterText(find.byKey(const ValueKey('pay-record-sentence')), 'agreed on the phone');
+  await _tap(tester, 'pay-record-owes-no');
 }
 
 void main() {
@@ -140,11 +168,7 @@ void main() {
 
   testWidgets('a credit note of the customer is chosen from the list by its number', (tester) async {
     final money = _money([_record('r-1', 2000, 3)]);
-    money.invoices.add(Invoice(
-      id: 'cn-1', number: 'A-2', workspaceId: 'ws-1', memberId: 'm-1', issuedAt: DateTime.utc(2027, 1, 4),
-      title: 'Credit', lines: const <InvoiceLine>[], totalCents: -2000, currency: 'EUR', creditOfInvoiceId: 'bill-1',
-      memberName: 'Ada', memberAddress: '', workspaceName: 'Office', workspaceAddress: '', issuerName: 'Owner', signature: '',
-    ));
+    money.invoices.add(_creditNote);
     await _show(tester, money, _page);
     await _tap(tester, 'pay-record-say-r-1');
     await _tap(tester, 'pay-record-what-credit_note');
@@ -154,6 +178,102 @@ void main() {
     await _tap(tester, 'pay-record-save');
     expect(money.paymentReports.single.answers.single.$2.creditNoteNumber, 'A-2');
     expect(find.text('Credit note A-2'), findsOneWidget);
+  });
+
+  testWidgets('a refund recorded here is chosen from the list, one that waits for its approval is not offered', (tester) async {
+    final money = _money([_record('r-1', 2000, 3)])..invoices.add(_creditNote);
+    CreditNoteRefund paid(String id, int cents, {bool pending = false}) =>
+        CreditNoteRefund(id: id, invoiceId: 'cn-1', amountCents: cents, paidAt: DateTime.utc(2027, 1, 5, 12), pending: pending);
+    money.creditNoteRefundsStore['cn-1'] = [paid('rf-1', 1500), paid('rf-2', 500, pending: true)];
+    await _show(tester, money, _page);
+    await _tap(tester, 'pay-record-say-r-1');
+    await _tap(tester, 'pay-record-what-refund');
+    await _tap(tester, 'pay-record-owes-no');
+    await _tap(tester, 'pay-record-save');
+    expect(find.byKey(const ValueKey('pay-record-missing-refund')), findsOneWidget);
+    expect(find.byKey(const ValueKey('pay-record-document-rf-2')), findsNothing);
+    await _tap(tester, 'pay-record-document-rf-1');
+    await _tap(tester, 'pay-record-save');
+    final answer = money.paymentReports.single.answers.single.$2;
+    expect((answer.what, answer.refundId, answer.refundCents), (AdjustmentWhat.refund, 'rf-1', 1500));
+    expect(find.textContaining('Refund recorded here'), findsOneWidget);
+    expect(find.byKey(const ValueKey('pay-record-waits-r-1')), findsNothing);
+  });
+
+  testWidgets('a further record and an answer of somebody else reach the open page and the card', (tester) async {
+    final money = _money([_record('r-1', 2000, 3)]);
+    final realtime = FakeRealtimeSync();
+    await _show(tester, money, _page, realtime: realtime);
+    money.paymentReports.add(_record('r-2', 3000, 9));
+    realtime.emit('payment_intents');
+    await tester.pump(kRealtimeDebounce * 2);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('pay-record-r-2')), findsOneWidget);
+    expect(_textIn(tester, _left), contains('50.00'));
+
+    await _show(tester, money, const RecordedPaymentsScreen(), realtime: realtime);
+    expect(find.byKey(const ValueKey('waiting-record-r-1')), findsOneWidget);
+    final seen = (await money.paymentGateway.fetchPaymentReport('ws-1', 'pi-1'))!.records.first;
+    await money.paymentGateway.sayWhatItWas(seen, const AdjustmentStatement(what: AdjustmentWhat.words, sentence: 'a gift', owes: OwesAgain.no));
+    realtime.emit('payment_intents');
+    await tester.pump(kRealtimeDebounce * 2);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('waiting-record-r-1')), findsNothing);
+    expect(find.byKey(const ValueKey('waiting-record-r-2')), findsOneWidget);
+  });
+
+  testWidgets('no answer of the server: nobody knows, and saving again adds nothing', (tester) async {
+    final money = _money([_record('r-1', 2000, 3)])..paymentGateway.loseNextAnswer = true;
+    await _show(tester, money, _page);
+    await _writeSentence(tester);
+    await _tap(tester, 'pay-record-save');
+    expect(find.textContaining('nobody knows whether your answer was saved'), findsOneWidget);
+    expect(find.textContaining('was not saved'), findsNothing);
+    expect(find.text('agreed on the phone'), findsOneWidget);
+    await _tap(tester, 'pay-record-save');
+    expect(find.byKey(const ValueKey('pay-record-sentence')), findsNothing);
+    expect(money.paymentReports.single.answers, hasLength(1));
+  });
+
+  testWidgets('no connection keeps what was typed and does not say it was refused', (tester) async {
+    final money = _money([_record('r-1', 2000, 3)])..paymentGateway.refusesSaying = TimeoutException('no connection');
+    await _show(tester, money, _page);
+    await _writeSentence(tester);
+    await _tap(tester, 'pay-record-save');
+    expect(find.textContaining('nobody knows whether your answer was saved'), findsOneWidget);
+    expect(find.text('agreed on the phone'), findsOneWidget);
+    expect(money.paymentReports.single.answers, isEmpty);
+  });
+
+  for (final (name, refusal, words) in const [
+    ('no right', PostgrestException(message: 'not allowed', code: DkCode.dkn01), 'You do not have the permission for this'),
+    ('the function switched off', PostgrestException(message: 'off', code: DkCode.dkg01, details: '{"feature": "onlinePayments"}'), 'switched off'),
+    ('anything else', PostgrestException(message: 'nothing the app knows', code: 'P0001'), 'Your answer was not saved'),
+  ]) {
+    testWidgets('$name is refused in its own words, and what was typed stays', (tester) async {
+      final money = _money([_record('r-1', 2000, 3)])..paymentGateway.refusesSaying = refusal;
+      await _show(tester, money, _page);
+      await _writeSentence(tester);
+      await _tap(tester, 'pay-record-save');
+      expect(find.textContaining(words), findsOneWidget);
+      expect(find.text('agreed on the phone'), findsOneWidget);
+    });
+  }
+
+  testWidgets('a credit note that is gone is said, and the list is read again', (tester) async {
+    final money = _money([_record('r-1', 2000, 3)])..invoices.add(_creditNote);
+    await _show(tester, money, _page);
+    await _tap(tester, 'pay-record-say-r-1');
+    await _tap(tester, 'pay-record-what-credit_note');
+    await _tap(tester, 'pay-record-document-cn-1');
+    await _tap(tester, 'pay-record-owes-no');
+    money.invoices.clear();
+    await _tap(tester, 'pay-record-save');
+    expect(find.textContaining('no longer there for this customer'), findsOneWidget);
+    expect(find.byKey(const ValueKey('pay-record-none')), findsOneWidget);
+    expect(money.paymentReports.single.answers, isEmpty);
+    await _tap(tester, 'pay-record-save');
+    expect(find.byKey(const ValueKey('pay-record-missing-creditNote')), findsOneWidget);
   });
 
   testWidgets('a form that is closed again answers nothing and saves nothing', (tester) async {

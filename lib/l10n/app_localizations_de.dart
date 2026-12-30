@@ -46139,6 +46139,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get payRecordDisputeOpen => 'die Bank hat noch nicht entschieden';
 
   @override
+  String get payRecordDocumentGone =>
+      'Diese Gutschrift oder Erstattung gibt es für diesen Kunden nicht mehr. Wählen Sie eine andere.';
+
+  @override
   String get payRecordDone => 'erledigt';
 
   @override
@@ -46227,6 +46231,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get payRecordNoRefunds =>
       'Für diesen Kunden ist keine Erstattung erfasst. Erfassen Sie sie an der Gutschrift und antworten Sie dann hier.';
+
+  @override
+  String get payRecordNotCertain =>
+      'Der Server hat nicht geantwortet. Ob Ihre Antwort gespeichert ist, weiß deshalb niemand. Speichern Sie ruhig noch einmal: Dieselbe Antwort zählt nur einmal.';
 
   @override
   String get payRecordNotShown =>

@@ -8,6 +8,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -34,16 +35,22 @@ Future<AdjustmentStatement?> showSayWhatItWas(
       validate: () => form._errors(l10n),
       onSubmit: () async {
         final statement = form._statement;
-        final (ended, now) = await sayWhatRecordWas(
+        final said = await sayWhatRecordWas(
           ref, workspaceId: workspaceId, intentId: payment.id, record: form.record, statement: statement,
         );
         // the form shows the record as it is now, and keeps what was typed
-        form.record = now;
-        if (ended == SayingEnded.saved) form.said = statement;
-        return switch (ended) {
+        form.record = said.record;
+        if (said.ended == SayingEnded.saved) form.said = statement;
+        if (said.ended == SayingEnded.documentGone) form.creditNoteId = form.refundId = null;
+        return switch (said.ended) {
           SayingEnded.saved => null,
-          SayingEnded.changedMeanwhile => l10n.payRecordChanged(recordStateWord(l10n, now)),
-          SayingEnded.refused => l10n.payRecordRefused,
+          SayingEnded.changedMeanwhile => l10n.payRecordChanged(recordStateWord(l10n, said.record)),
+          SayingEnded.documentGone => l10n.payRecordDocumentGone,
+          SayingEnded.unanswered => l10n.payRecordNotCertain,
+          SayingEnded.refused => switch (said.refusal) {
+            final refusal? => knownRefusalText(l10n, refusal) ?? l10n.payRecordRefused,
+            null => l10n.payRecordRefused,
+          },
         };
       },
       builder: (context, refresh) => form.fields(context, refresh, (workspaceId: workspaceId, intentId: payment.id)),

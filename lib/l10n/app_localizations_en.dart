@@ -45694,6 +45694,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payRecordDisputeOpen => 'the bank has not decided yet';
 
   @override
+  String get payRecordDocumentGone =>
+      'This credit note or refund is no longer there for this customer. Choose another one.';
+
+  @override
   String get payRecordDone => 'done';
 
   @override
@@ -45782,6 +45786,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get payRecordNoRefunds =>
       'No refund is recorded for this customer. Record it on the credit note, then answer here.';
+
+  @override
+  String get payRecordNotCertain =>
+      'The server did not answer, so nobody knows whether your answer was saved. You can save it again: the same answer is kept only once.';
 
   @override
   String get payRecordNotShown => 'This payment cannot be shown here.';

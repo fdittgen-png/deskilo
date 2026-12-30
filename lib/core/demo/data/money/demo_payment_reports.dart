@@ -165,16 +165,22 @@ class DemoPaymentReports {
   /// Every payment with a record, the newest report first.
   List<ReportedPayment> all(String workspaceId) {
     final finances = _finances(workspaceId);
-    return [for (final p in _m.paymentIntents) _read(p, finances: finances)]
+    return [for (final p in _m.paymentIntents) if (finances || p.memberId == _m.functions?.myMemberId) _read(p, finances: finances)]
       ..removeWhere((p) => p.records.isEmpty)
       ..sort((a, b) => b.records.last.reportedAt.compareTo(a.records.last.reportedAt));
   }
 
-  /// One payment, or null for an unknown one.
+  /// One payment, or null for an unknown one and for that of another customer.
   ReportedPayment? one(String workspaceId, String intentId) {
     final p = _m.paymentIntents.where((p) => p.id == intentId).firstOrNull;
-    return p == null ? null : _read(p, finances: _finances(workspaceId), one: true);
+    final finances = _finances(workspaceId);
+    if (p == null || !finances && p.memberId != _m.functions?.myMemberId) return null;
+    return _read(p, finances: finances, one: true);
   }
+
+  /// Whether [a] says what [b] says.
+  static bool _same(AdjustmentAnswer a, AdjustmentAnswer b) =>
+      (a.what, a.owes, a.sentence, a.creditNoteId, a.refundId) == (b.what, b.owes, b.sentence, b.creditNoteId, b.refundId);
 
   /// Says what a record was, refused as the server refuses it.
   ReportedPayment say(PaymentAdjustment seen, AdjustmentStatement said) {
@@ -193,25 +199,28 @@ class DemoPaymentReports {
     final note = choices.notes.where((n) => n.id == said.creditNoteId).firstOrNull;
     final refund = choices.refunds.where((n) => n.id == said.refundId).firstOrNull;
     if (!record.asks ||
-        said.gapsFor(seen).isNotEmpty ||
-        (what == AdjustmentWhat.creditNote && note == null) ||
-        (what == AdjustmentWhat.refund && refund == null)) {
+        said.gapsFor(seen).isNotEmpty) {
       throw const PostgrestException(message: 'this answer does not fit the record', code: DkCode.dk409);
     }
-    record.answers.insert(0, (
-      record.turns,
-      AdjustmentAnswer(
-        what: what!,
-        saidAt: _m.clock(),
-        owes: AdjustmentStatement.asksOwes(seen, what) ? said.owes : null,
-        sentence: what == AdjustmentWhat.words ? said.sentence.trim() : '',
-        creditNoteId: what == AdjustmentWhat.creditNote ? note!.id : null,
-        creditNoteNumber: what == AdjustmentWhat.creditNote ? note!.number : '',
-        refundId: what == AdjustmentWhat.refund ? refund!.id : null,
-        refundCents: what == AdjustmentWhat.refund ? refund!.cents : null,
-        refundPaidAt: what == AdjustmentWhat.refund ? refund!.day : null,
-      ),
-    ));
+    if ((what == AdjustmentWhat.creditNote && note == null) || (what == AdjustmentWhat.refund && refund == null)) {
+      throw const PostgrestException(message: 'the customer has no such document', code: DkCode.dk409, details: documentGoneDetail);
+    }
+    final answer = AdjustmentAnswer(
+      what: what!,
+      saidAt: _m.clock(),
+      owes: AdjustmentStatement.asksOwes(seen, what) ? said.owes : null,
+      sentence: what == AdjustmentWhat.words ? said.sentence.trim() : '',
+      creditNoteId: what == AdjustmentWhat.creditNote ? note!.id : null,
+      creditNoteNumber: what == AdjustmentWhat.creditNote ? note!.number : '',
+      refundId: what == AdjustmentWhat.refund ? refund!.id : null,
+      refundCents: what == AdjustmentWhat.refund ? refund!.cents : null,
+      refundPaidAt: what == AdjustmentWhat.refund ? refund!.day : null,
+    );
+    // the same answer again, after one that got lost on its way back, adds nothing
+    if (record.answers.firstOrNull case (final turns, final last)? when turns == record.turns && _same(last, answer)) {
+      return _read(payment, finances: true, one: true);
+    }
+    record.answers.insert(0, (record.turns, answer));
     // released apps read the mark on the payment itself
     final i = _m.paymentIntents.indexOf(payment);
     final open = _of(payment).any((r) => r.kind != AdjustmentKind.fee && r.waits);

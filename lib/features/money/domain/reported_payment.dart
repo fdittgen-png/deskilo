@@ -118,6 +118,9 @@ class WaitingReports {
   Iterable<DateTime?> get since => older?.map((p) => p.reversedAt) ?? [for (final p in payments) for (final r in p.waiting) r.day ?? r.reportedAt];
 }
 
+/// The detail with which the server refuses an answer that names a credit note or a refund the customer does not have.
+const documentGoneDetail = 'document_gone';
+
 /// What is missing before an answer can be saved.
 enum StatementGap { what, creditNote, refund, sentence, owes }
 
