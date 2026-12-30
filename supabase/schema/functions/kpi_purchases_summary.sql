@@ -36,7 +36,7 @@ begin
   if v_currency is null or btrim(v_currency) = '' then
     raise exception 'the workspace has no currency' using errcode = '22023';
   end if;
-  v_now_month := to_char(now() at time zone v_tz, 'YYYY-MM');
+  v_now_month := to_char(public.business_now(p_workspace_id) at time zone v_tz, 'YYYY-MM');
   v_start := to_date(p_from, 'YYYY-MM');
   v_cut := (to_date(p_to, 'YYYY-MM') + interval '1 month')::date - 1;
 
@@ -54,7 +54,7 @@ begin
       from public.purchase_settlement_allocations a
       left join public.outgoing_payments p on p.workspace_id = a.workspace_id and p.id = a.payment_id
      where a.workspace_id = p_workspace_id
-       and coalesce(p.reported_paid_on, (a.created_datetime at time zone v_tz)::date) <= v_cut
+       and coalesce(p.reported_paid_on, (coalesce(a.happened_at, a.created_datetime) at time zone v_tz)::date) <= v_cut
      group by 1
   ), standing as (
     select o.creditor_kind, o.currency,
@@ -137,6 +137,6 @@ begin
     'outflows_confirmed_minor', v_confirmed::text,
     'quality', to_jsonb(v_quality),
     'reasons', to_jsonb(v_reasons),
-    'computed_at', now());
+    'computed_at', public.business_now(p_workspace_id));
 end
 $function$

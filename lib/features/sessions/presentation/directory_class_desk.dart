@@ -137,7 +137,9 @@ class _DirectoryActs implements ClassActs {
 
   ClassDirectory get _directory => ref.read(classDirectoryProvider(null));
   AppFormat get _format => personalFormatOf(context);
-  DateTime get _now => ref.read(clockProvider).now();
+
+  /// The present moment of the business of a class, which is rarely the selected one.
+  DateTime _nowAt(ClassListing row) => ref.read(nowOfProvider)(row.workspace);
 
   /// The directory takes no turns on a waiting list and gives none up: a full class has no button.
   @override
@@ -207,7 +209,7 @@ class _DirectoryActs implements ClassActs {
 
   /// The class, the business it is booked with and its day there are said before anything is given up.
   Future<void> _cancel(ClassListing row) async {
-    final l10n = context.l10n, late = row.deadline?.isBefore(_now) ?? false;
+    final l10n = context.l10n, late = row.deadline?.isBefore(_nowAt(row)) ?? false;
     final when = classBookedWords(context, _format, row).when;
     final go = await showAppDialog<bool>(
       context: context,
@@ -245,14 +247,14 @@ class _DirectoryActs implements ClassActs {
   /// closes, so the classes are read again; one booked there is confirmed as one booked here.
   Future<void> _buy(ClassListing row) async {
     final router = GoRouter.maybeOf(context), directory = _directory, format = _format;
-    final clock = ref.read(clockProvider);
+    final nowOf = ref.read(nowOfProvider);
     final outcome = await showAppDialog<ClassBuyOutcome>(
       context: context,
       builder: (_) => ClassBuyDialog(
         directory: directory,
         row: row,
         format: format,
-        now: clock.now,
+        now: () => nowOf(row.workspace),
         // the person's invoices of that business, where the purchase is paid
         onPay: (_) => router?.push('${Routes.accountActivity}?workspace=${row.workspace}'),
       ),

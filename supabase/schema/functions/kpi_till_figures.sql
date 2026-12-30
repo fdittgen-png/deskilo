@@ -20,5 +20,5 @@ AS $function$
           (select coalesce(sum(t.amount_minor), 0) from sold s join public.counter_tenders t on t.workspace_id = p_workspace_id and t.receipt_id = s.id and t.state = 'accepted'
             where s.kind = 'sale')
           - (select coalesce(sum(f.amount_minor), 0) from public.counter_refunds f join public.counter_receipts k on k.id = f.receipt_id and upper(k.currency) = upper(p_currency)
-              where f.workspace_id = p_workspace_id and f.created_datetime >= p_since and f.created_datetime < p_until))::text)) end;
+              where f.workspace_id = p_workspace_id and coalesce(f.happened_at, f.created_datetime) >= p_since and coalesce(f.happened_at, f.created_datetime) < p_until))::text)) end;
 $function$

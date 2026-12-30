@@ -38,7 +38,7 @@ begin
                        or public.has_permission(v_ws.id, 'manageServices')
                        or public.has_permission(v_ws.id, 'viewFinances'));
     begin
-      v_day := (now() at time zone v_ws.zone)::date;
+      v_day := (public.business_now(v_ws.id) at time zone v_ws.zone)::date;
       v_start := v_day::timestamp at time zone v_ws.zone;
       v_end := (v_day + 1)::timestamp at time zone v_ws.zone;
       v_row := jsonb_build_object(
@@ -60,7 +60,7 @@ begin
         v_overdue := public.kpi_overdue_receivables(v_ws.id, to_char(v_day, 'YYYY-MM'), to_char(v_day, 'YYYY-MM'));
         select count(*) filter (where (s.state ->> 'collectible_cents')::bigint > 0)::int into v_unpaid
           from public.invoices i
-          cross join lateral public.invoice_dunning_state_core(i.id, now()) s(state)
+          cross join lateral public.invoice_dunning_state_core(i.id, public.business_now(v_ws.id)) s(state)
          where i.workspace_id = v_ws.id and i.voided_at is null and i.settled_by_invoice_id is null and i.total_cents > 0;
       end if;
       v_row := v_row || jsonb_build_object(

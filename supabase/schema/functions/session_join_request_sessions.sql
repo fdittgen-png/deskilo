@@ -10,6 +10,6 @@ AS $function$
    where s.workspace_id = p_r.workspace_id
      and (s.id = p_r.session_id
           or (p_r.course_series_id is not null and s.course_series_id = p_r.course_series_id and s.state = 'scheduled'
-              and s.starts_at > now()))
+              and s.starts_at > public.business_now(p_r.workspace_id)))
    order by s.starts_at, s.id
 $function$

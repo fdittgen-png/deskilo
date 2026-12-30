@@ -14,7 +14,7 @@ begin
   select * into v_s from public.sessions s where s.workspace_id = p_workspace_id and s.id = p_session_id;
   v_rules := public.session_booking_rules(p_workspace_id, v_s.service_id);
   if v_s.state <> 'scheduled'
-     or now() >= v_s.starts_at - make_interval(mins => (v_rules ->> 'promote_until_minutes')::int)
+     or public.business_now(p_workspace_id) >= v_s.starts_at - make_interval(mins => (v_rules ->> 'promote_until_minutes')::int)
      or public.session_places_taken(v_s.id) >= v_s.capacity then
     return null;
   end if;
@@ -36,7 +36,7 @@ begin
     -- nothing pays for this person now: the place is held for them, and they are told
     update public.session_bookings
        set state = 'offered', waiting_position = null,
-           offered_until = least(now() + make_interval(mins => (v_rules ->> 'offer_hold_minutes')::int), v_s.starts_at),
+           offered_until = least(public.business_now(p_workspace_id) + make_interval(mins => (v_rules ->> 'offer_hold_minutes')::int), v_s.starts_at),
            cancel_deadline = v_s.starts_at - make_interval(hours => (v_rules ->> 'cancel_hours')::int)
      where id = v_w.id
     returning * into v_w;

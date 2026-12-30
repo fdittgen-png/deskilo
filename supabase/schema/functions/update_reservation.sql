@@ -50,7 +50,7 @@ begin
     if p_starts_at <> v_res.starts_at then
       raise exception 'a running booking keeps its start' using errcode = 'DKK31';
     end if;
-    if p_ends_at <= now() then
+    if p_ends_at <= public.business_now(v_res.workspace_id) then
       raise exception 'the new end must lie ahead' using errcode = 'DKK32';
     end if;
     -- Walk-up shape checks: the END must land on a canonical edge /

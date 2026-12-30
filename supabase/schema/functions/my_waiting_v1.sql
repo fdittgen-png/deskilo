@@ -44,7 +44,7 @@ begin
                    and r.involved = coalesce(me.id in (e.actor_member_id, e.subject_member_id), false)
              where me.user_id = auth.uid() and me.status = 'active'
                -- an older one is settled by sweep_pending_events the moment its business opens: nobody would find it there
-               and e.created_at >= now() - make_interval(days => 7)
+               and e.created_at >= public.business_now(e.workspace_id) - make_interval(days => 7)
                and public.event_type_waits_for_decision(e.type) is true
                and not exists (select 1 from public.event_decisions d where d.event_id = e.id and d.member_id = me.id)
                and public.booking_event_visible(e.workspace_id, e.reservation_id)
@@ -78,7 +78,7 @@ begin
 
   begin
     select coalesce(jsonb_object_agg(x.ws, x.said), '{}'::jsonb) into v_invoices
-      from (select i.workspace_id as ws, jsonb_build_object('count', count(*), 'since', min(i.created_datetime)) as said
+      from (select i.workspace_id as ws, jsonb_build_object('count', count(*), 'since', min(coalesce(i.happened_at, i.created_datetime))) as said
               from public.members me
               cross join lateral public.einvoice_inbox_rights(me.workspace_id) r
               join public.einvoice_inbox i on i.workspace_id = me.workspace_id and i.status = 'received'

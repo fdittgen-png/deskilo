@@ -1,0 +1,8 @@
+# Restates the three functions that follow the payment of an invoice from their snapshots (supabase/schema/functions, pg_get_functiondef
+# of the schema replayed up to 1540), which carry the patch of 1299. Compared line by line: the match and the total each one read are
+# replaced by invoice_paid_answer, which keeps invoice_settled_by_payment for an invoice that stands alone, the rule 1299 brought in.
+# The money that came too late is written as before; for an invoice in a collective one it is left when the same amount stands there.
+# The moment of settling is the time of the business now. Locks, states, order of the steps and notices are unchanged. pgTAP 778 and 814 run the earlier rules, 1541 the new ones.
+session_deposits_follow_settlement@1541
+session_entitlements_follow_settlement@1541
+session_place_purchases_follow@1541

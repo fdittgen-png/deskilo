@@ -13,12 +13,13 @@ import 'me_calendar_style.dart';
 
 /// [item] on the person's own clock. A date without an hour or an end is a whole day; the detail says which day of a
 /// project it is, its business, what the person does in a class they lead, the business's time where it keeps another
-/// clock ([zones]), and a document's number and amount.
+/// clock ([zones]), a document's number and amount, and the date chosen for the business where it is another ([dateThere]).
 BoardItem<MeCalendarItem> meBoardItem(
   AppLocalizations l10n,
   AppFormat format,
   MeCalendarItem item, {
   Map<String, String> zones = const {},
+  String? dateThere,
 }) {
   const zone = PersonalZone();
   final until = item.until, day = Day.fromDate(item.shownOn);
@@ -33,6 +34,7 @@ BoardItem<MeCalendarItem> meBoardItem(
       ?meCalendarSiteTimeText(l10n, format, item, zones),
       ?item.billedAs,
       ?meCalendarDocumentText(l10n, format, item),
+      ?dateThere,
     ].join(', '),
     placement: until == null || item.allDay
         ? Placement(start: zone.instantOf(day, 0), end: zone.instantOf(day + 1, 0), allDay: true)

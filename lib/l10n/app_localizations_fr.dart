@@ -40388,8 +40388,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get memberNoActions =>
-      'Seul le propriétaire de l\'espace peut modifier ce membre.';
+  String get memberNoActions => 'Vous n\'avez rien à modifier pour ce membre.';
 
   @override
   String get memberNoSubscription => 'Sans abonnement';
@@ -60965,6 +60964,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'reçu, note de frais, rembourser';
 
   @override
+  String get searchWordsFunctionSystemDate =>
+      'un autre jour, changer la date, régler l’horloge, voyage dans le temps, simuler un mois, essayer le mois prochain, fin de mois, fin d’année, faire passer les jours, aujourd’hui';
+
+  @override
   String get searchWordsFunctionWorkingHours => 'ouverture, fermeture, fermé';
 
   @override
@@ -81367,6 +81370,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tillOfflineReasonClock =>
       'L\'horloge de l\'appareil était en avance.';
+
+  @override
+  String get tillOfflineReasonDateSetBack =>
+      'La date de cette entreprise a été reculée après la vente.';
 
   @override
   String get tillOfflineReasonItem => 'L\'article n\'est plus vendu.';

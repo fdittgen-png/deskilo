@@ -40349,7 +40349,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get memberNoActions =>
-      'Nur der Inhaber des Workspace kann dieses Mitglied ändern.';
+      'Für dieses Mitglied können Sie hier nichts ändern.';
 
   @override
   String get memberNoSubscription => 'Kein Abo';
@@ -60899,6 +60899,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'beleg, quittung, auslagen, erstatten';
 
   @override
+  String get searchWordsFunctionSystemDate =>
+      'anderer Tag, Datum ändern, Uhr stellen, Zeitreise, Monat durchspielen, nächsten Monat ausprobieren, Monatsende, Jahresende, Tage laufen lassen, heute ist';
+
+  @override
   String get searchWordsFunctionWorkingHours =>
       'öffnungszeiten, geschlossen, geöffnet';
 
@@ -81183,6 +81187,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tillOfflineReasonClock => 'Die Uhr des Geräts ging vor.';
+
+  @override
+  String get tillOfflineReasonDateSetBack =>
+      'Das Datum dieses Betriebs wurde nach dem Verkauf zurückgestellt.';
 
   @override
   String get tillOfflineReasonItem => 'Der Artikel wird nicht mehr verkauft.';

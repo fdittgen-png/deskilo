@@ -4,11 +4,13 @@ import 'dart:async';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../core/cache/cache_store.dart';
+import '../core/time/clock.dart';
 import '../core/trace/trace_logger.dart';
 import '../features/auth/providers/auth_providers.dart';
 import '../features/plan/domain/level.dart';
 import '../features/plan/providers/floor_plan_providers.dart';
 import '../features/reservations/providers/reservation_providers.dart';
+import '../features/workspace/providers/workspace_clock_providers.dart' show workspaceClockProvider;
 import '../features/workspace/providers/workspace_providers.dart';
 
 part 'boot.g.dart';
@@ -24,7 +26,7 @@ const Duration _bootBudget = Duration(seconds: 6);
 /// can be slow but never stuck or fatal.
 @Riverpod(keepAlive: true)
 Future<void> bootReady(Ref ref) async {
-  final started = DateTime.now();
+  final started = DateTime.now(); // how long the start took, not a time of the business
   try {
     await _warm(ref).timeout(_bootBudget);
   } on Object catch (e, st) {
@@ -87,11 +89,16 @@ Future<void> _warm(Ref ref) async {
     }
   }
 
+  // The day of the business: a test business may stand on a chosen date, which is read first. A real one is not asked about it.
+  Future<void> bookingsOfToday() async {
+    await tolerant(ref.read(workspaceClockProvider(workspace.id).future));
+    final today = ref.read(businessDateOfProvider)(ref.read(clockProvider).now());
+    await tolerant(ref.read(reservationsForDayProvider(dayKeyOf(today)).future));
+  }
+
   await Future.wait([
     levelsThenPlan(),
-    tolerant(
-      ref.read(reservationsForDayProvider(dayKeyOf(ref.read(businessDateOfProvider)(DateTime.now()))).future),
-    ),
+    bookingsOfToday(),
     tolerant(ref.read(myMemberProvider.future)),
     tolerant(ref.read(bookingGranularityProvider.future)),
   ]);

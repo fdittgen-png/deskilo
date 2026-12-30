@@ -41,7 +41,7 @@ begin
   select w.timezone into v_tz from public.workspaces w where w.id = p_workspace_id;
   select a.since into v_since from public.analytics_history a
    where a.workspace_id = p_workspace_id;
-  v_since := coalesce(v_since, now());
+  v_since := coalesce(v_since, public.business_now(p_workspace_id));
   select c.covered, c.open_time into v_covered, v_open from public.kpi_capacity_open(p_workspace_id, p_from, p_to) c;
   select count(*)::int,
          coalesce(sum(public.kpi_multirange_hours(m.open_time)), 0),
@@ -87,7 +87,7 @@ begin
   if v_overlap > 0 then
     v_reasons := v_reasons || 'overlapping_reservations'::text;
   end if;
-  if v_rooms > 0 and p_from < now() then
+  if v_rooms > 0 and p_from < public.business_now(p_workspace_id) then
     v_reasons := v_reasons || 'rooms_current_structure'::text;
   end if;
   return jsonb_build_object(
@@ -106,7 +106,7 @@ begin
     'unattributed_reservations', v_unattributed,
     'quality', to_jsonb(v_quality),
     'reasons', to_jsonb(v_reasons),
-    'computed_at', now())
+    'computed_at', public.business_now(p_workspace_id))
     || public.kpi_resource_counts(p_workspace_id, p_from, p_to, p_level_id);
 end
 $function$

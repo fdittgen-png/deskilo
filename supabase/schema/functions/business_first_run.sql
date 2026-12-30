@@ -59,7 +59,7 @@ begin
   if public.feature_effective_in(w.feature_flags, 'paymentReminders') and coalesce((w.dunning_rules ->> 'automatic')::boolean, false) then
     select count(*) into v_reminders from public.invoices i
      where i.workspace_id = p_workspace_id and i.voided_at is null and i.total_cents > 0 and i.settled_by_invoice_id is null
-       and coalesce((public.invoice_dunning_state_core(i.id, now()) ->> 'automatic_allowed')::boolean, false);
+       and coalesce((public.invoice_dunning_state_core(i.id, public.business_now(p_workspace_id)) ->> 'automatic_allowed')::boolean, false);
   end if;
   if public.feature_effective_in(w.feature_flags, 'scheduledExpenses') then
     for r in

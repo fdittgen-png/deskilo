@@ -36,7 +36,7 @@ begin
   if not (v_start >= 0 and v_start < v_half and v_half < v_end and v_end <= 1440) then
     v_start := 480; v_half := 720; v_end := 1020;
   end if;
-  v_today := (now() at time zone v_zone)::date;
+  v_today := (public.business_now(p_workspace_id) at time zone v_zone)::date;
   v_day := v_today;
   while not v_free and v_day <= v_today + coalesce((v_rules ->> 'advance_horizon_days')::int, 90) loop
     for t in
@@ -62,7 +62,7 @@ begin
     loop
       v_from := (v_day + make_interval(mins => t.from_minute)) at time zone v_zone;
       v_to := (v_day + make_interval(mins => t.to_minute)) at time zone v_zone;
-      continue when v_to <= now();
+      continue when v_to <= public.business_now(p_workspace_id);
       begin
         perform public.enforce_booking_rules(p_workspace_id, v_from, v_to, false, t.seat);
         v_open := true;

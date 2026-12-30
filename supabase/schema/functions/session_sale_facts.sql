@@ -82,5 +82,5 @@ AS $function$
           select a.*, a.written_at, s.state, s.ends_at from public.session_sale_allocations a
             join public.sessions s on s.workspace_id = a.workspace_id and s.id = a.session_id
            where a.workspace_id = p_workspace_id and a.kind <> 'use' and a.written_at >= p_from and a.written_at < p_to and s.starts_at < a.written_at) v
-   where v.state = 'completed' or (v.state = 'scheduled' and v.ends_at <= now())
+   where v.state = 'completed' or (v.state = 'scheduled' and v.ends_at <= public.business_now(p_workspace_id))
 $function$

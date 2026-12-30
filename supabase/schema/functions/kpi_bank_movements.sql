@@ -25,7 +25,7 @@ begin
   end if;
 
   select coalesce(nullif(w.timezone, ''), 'UTC') into v_tz from public.workspaces w where w.id = p_workspace_id;
-  v_now_month := to_char(now() at time zone v_tz, 'YYYY-MM');
+  v_now_month := to_char(public.business_now(p_workspace_id) at time zone v_tz, 'YYYY-MM');
   v_start := to_date(p_from, 'YYYY-MM');
   v_cut := (to_date(p_to, 'YYYY-MM') + make_interval(months => 1))::date - 1;
 
@@ -139,6 +139,6 @@ begin
     'currencies', v_currencies,
     'quality', to_jsonb(v_quality),
     'reasons', to_jsonb(v_reasons),
-    'computed_at', now());
+    'computed_at', public.business_now(p_workspace_id));
 end
 $function$

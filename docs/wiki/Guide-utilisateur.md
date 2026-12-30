@@ -8546,7 +8546,8 @@ Vous voulez savoir quel réglage se trouve où, et qui peut le modifier.
 
 **Bon à savoir**
 
-- Les changements de facturation et d'adhésion relèvent du propriétaire. Les administrateurs fixent les limites de réservation.
+- Toute personne qui a le droit de gérer les membres met une adhésion en pause, la réactive et change l'abonnement. Si votre entreprise fait confirmer un tel changement, il attend que quelqu'un ait décidé. Ce qui se passe quand les jours sont épuisés et la copropriété relèvent du propriétaire. Les administrateurs fixent les limites de réservation.
+- L'adhésion d'un propriétaire n'est pas mise en pause : il transmet d'abord l'entreprise. Le compte d'un propriétaire ou d'un copropriétaire ne devient pas une borne.
 - Vous ne pouvez jamais modifier vos propres limites ni votre propre copropriété.
 - La plupart de ces lignes ne sont proposées que pour les membres actifs.
 
@@ -10767,6 +10768,7 @@ Un membre a plusieurs factures ouvertes et ne doit en payer qu'une.
 - La nouvelle facture est celle qui est due et relancée. Les originales restent lisibles derrière elle.
 - Les lignes et la TVA sont reprises ; la déclaration de TVA compte les originales une seule fois.
 - Une commande dont la facture est regroupée montre le paiement de la nouvelle facture et y mène. Un paiement s’enregistre sur la nouvelle facture, pas sur les originales, et aucune relance ne part pour une originale. Dans **Mes entreprises**, la nouvelle facture compte parmi les impayées et les factures en retard, les originales n’y comptent plus.
+- Ce pour quoi une facture a été établie suit aussi la nouvelle facture : dès qu’elle est payée en entier, un pass est valable, un rendez-vous qui attendait son acompte est confirmé et une place dans un cours est réservée. Un paiement partiel ne change encore rien.
 
 **Voir aussi:** [Factures en cours](#suivre-une-facture)
 

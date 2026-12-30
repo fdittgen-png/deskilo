@@ -12,6 +12,7 @@ import 'dart:async';
 import 'package:deskilo/app/boot.dart';
 import 'package:deskilo/core/cache/cache_store.dart';
 import 'package:deskilo/core/demo/data/stores.dart';
+import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:deskilo/features/plan/domain/floor_plan.dart';
 import 'package:deskilo/features/plan/domain/level.dart';
@@ -20,11 +21,13 @@ import 'package:deskilo/features/reservations/providers/reservation_providers.da
 import 'package:deskilo/features/workspace/domain/booking_granularity.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
+import 'package:deskilo/features/workspace/providers/workspace_clock_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _ws = Workspace(
+  environment: 'prod', // a test business asks for its date as well, once it knows the person
   id: 'ws-a',
   name: 'ws-a',
   countryCode: 'DE',
@@ -110,5 +113,29 @@ void main() {
       ['day', 'granularity', 'levels', 'member'],
       ['plan'],
     ]);
+  });
+
+  test('the day warmed up is the day the business stands on, not the one of the device', () async {
+    String? warmed;
+    final c = ProviderContainer(
+      overrides: [
+        cacheStoreProvider.overrideWithValue(InMemoryCacheStore()),
+        authStateProvider.overrideWith((ref) => Stream.value('user-1')),
+        currentWorkspaceProvider.overrideWith((ref) async => _ws),
+        workspaceClockProvider.overrideWith((ref, id) async => null),
+        clockProvider.overrideWithValue(FixedClock(DateTime.utc(2027, 3, 2, 9))),
+        levelsProvider.overrideWith((ref) async => const []),
+        reservationsForDayProvider.overrideWith((ref, day) async {
+          warmed = day.toString();
+          return const [];
+        }),
+        myMemberProvider.overrideWith((ref) async => null),
+        bookingGranularityProvider.overrideWith((ref) async => BookingGranularity.flexible),
+      ],
+    );
+    addTearDown(c.dispose);
+    addTearDown(c.listen(authStateProvider, (_, _) {}).close);
+    await c.read(bootReadyProvider.future);
+    expect(warmed, contains('2027-03-02'));
   });
 }

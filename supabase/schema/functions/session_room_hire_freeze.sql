@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.session_room_hire_freeze(p_workspace_id uuid, 
  SET search_path TO 'public'
 AS $function$
 begin
-  update public.session_room_hires h set superseded_at = now()
+  update public.session_room_hires h set superseded_at = public.business_now(p_workspace_id)
    where h.workspace_id = p_workspace_id and h.reservation_id = p_reservation_id and h.superseded_at is null;
   if p_terms is null then
     return;

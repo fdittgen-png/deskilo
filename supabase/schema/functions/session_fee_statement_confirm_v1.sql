@@ -68,7 +68,7 @@ begin
   update public.session_fee_lines l set member_id = p.member_id, owner_known = p.had_account
     from public.session_practitioners p where l.statement_id = t.id and p.id = l.practitioner_id;
   update public.session_fee_statements x
-     set state = 'confirmed', confirmed_at = now(), confirmed_by = v_me, document_id = d.id, document_origin = t.document_origin,
+     set state = 'confirmed', confirmed_at = public.business_now(p_workspace_id), confirmed_by = v_me, document_id = d.id, document_origin = t.document_origin,
          accepted_difference_minor = nullif(v_difference, 0), revision = x.revision + 1
    where x.id = t.id;
   return public.purchase_request_end(p_workspace_id, p_request_id, 'fee_confirm', v_digest, public.session_fee_answer(t.id, 'done'));

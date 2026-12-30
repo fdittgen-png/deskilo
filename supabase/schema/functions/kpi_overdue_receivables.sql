@@ -16,7 +16,7 @@ begin
   with states as (
     select s.state
       from public.invoices i
-      cross join lateral public.invoice_dunning_state_core(i.id, now()) s(state)
+      cross join lateral public.invoice_dunning_state_core(i.id, public.business_now(p_workspace_id)) s(state)
      where i.workspace_id = p_workspace_id and i.voided_at is null
        and i.settled_by_invoice_id is null and i.total_cents > 0
   )
@@ -43,6 +43,6 @@ begin
     'value', case when v_mixed then null else v_amount::text end,
     'count', v_count, 'unknown_due_count', v_unknown, 'held_count', v_held,
     'quality', to_jsonb(v_quality), 'reasons', to_jsonb(v_reasons),
-    'computed_at', now());
+    'computed_at', public.business_now(p_workspace_id));
 end
 $function$

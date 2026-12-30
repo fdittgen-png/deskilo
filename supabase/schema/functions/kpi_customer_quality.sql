@@ -42,7 +42,7 @@ begin
     raise exception 'the workspace has no currency' using errcode = '22023';
   end if;
   v_currency := upper(v_currency);
-  v_now_month := to_char(now() at time zone v_tz, 'YYYY-MM');
+  v_now_month := to_char(public.business_now(p_workspace_id) at time zone v_tz, 'YYYY-MM');
   v_start := to_date(p_from, 'YYYY-MM');
   v_cut := (to_date(p_to, 'YYYY-MM') + interval '1 month')::date - 1;
   v_names := public.has_permission(p_workspace_id, 'viewPersonalData');
@@ -125,7 +125,7 @@ begin
        and i.total_cents > 0
        and upper(coalesce(i.currency, v_currency)) <> v_currency
        and (i.issued_at at time zone v_tz)::date <= v_cut
-       and (public.invoice_dunning_state_core(i.id, now()) ->> 'collectible_cents')::bigint > 0);
+       and (public.invoice_dunning_state_core(i.id, public.business_now(p_workspace_id)) ->> 'collectible_cents')::bigint > 0);
 
   with due as (
     select * from jsonb_to_recordset(v_due) d(
@@ -232,7 +232,7 @@ begin
   ), owed as (
     select public.member_record_kept(i.member_id) as member_id, sum((s.state ->> 'collectible_cents')::bigint) as open
       from public.invoices i
-      cross join lateral public.invoice_dunning_state_core(i.id, now()) s(state)
+      cross join lateral public.invoice_dunning_state_core(i.id, public.business_now(p_workspace_id)) s(state)
      where i.workspace_id = p_workspace_id and i.voided_at is null
        and i.total_cents > 0
        and (i.issued_at at time zone v_tz)::date <= v_cut
@@ -310,6 +310,6 @@ begin
     'concentration', v_top,
     'quality', to_jsonb(v_quality),
     'reasons', to_jsonb(v_reasons),
-    'computed_at', now());
+    'computed_at', public.business_now(p_workspace_id));
 end
 $function$

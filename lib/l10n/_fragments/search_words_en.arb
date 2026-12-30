@@ -195,6 +195,10 @@
   "@searchWordsFunctionSupplyExpenses": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Supplies from expenses\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionSystemDate": "another day, change the date, set the clock, time travel, simulate a month, try out next month, month end, year end, run days, today is",
+  "@searchWordsFunctionSystemDate": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the date and time of a test business; words a person would type, not a translation"
+  },
   "searchWordsFunctionStockManagement": "inventory, warehouse, products, cupboard, storage room, delivered not invoiced, goods still with the customer, received back, goods of a cancelled invoice, goods of a cancelled credit note, open an order again",
   "@searchWordsFunctionStockManagement": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Stock: items, places, deliveries, moves\"; words a person would type, not a translation"

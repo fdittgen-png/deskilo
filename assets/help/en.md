@@ -8168,7 +8168,8 @@ You want to know which setting lives where, and who may change it.
 
 **Good to know**
 
-- Billing and membership changes belong to the owner. Administrators set the booking limits.
+- Whoever holds the right to manage members pauses a membership, takes it up again and changes the subscription. If your business has such a change confirmed, it waits until somebody has decided on it. What happens when the days run out and co-ownership belong to the owner. Administrators set the booking limits.
+- An owner's membership is not paused: the owner hands the business over first. An owner's or a co-owner's account does not become a kiosk device.
 - You can never change your own limits or co-ownership.
 - Only active members offer most of these rows.
 
@@ -10236,6 +10237,7 @@ A member has several open invoices and should pay a single one.
 - The new invoice is what is owed and chased. The originals stay readable behind it.
 - Lines and VAT are carried over; the VAT declaration counts the originals once.
 - An order whose invoice is regrouped shows the payment of the new invoice and leads to it. A payment is recorded on the new invoice, not on the originals, and nobody is reminded of an original. In **My businesses** the new invoice counts among the unpaid and overdue ones, the originals no longer do.
+- What an invoice was written for follows the new invoice too: once that one is paid in full, a pass is valid, an appointment that waited for its deposit is confirmed and a place in a class is booked. A part payment changes nothing yet.
 
 **See also:** [Open invoices](help:user.invoicing.open)
 
