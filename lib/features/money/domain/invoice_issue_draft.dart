@@ -5,6 +5,7 @@
 // freeze. The app judges what the configured channel will need on exactly
 // those parties, with the function the send sheet uses on the stored ones.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
 import 'einvoice_channel_check.dart';
 
@@ -32,10 +33,7 @@ class IssueDraft {
       buyer: parties is Map && parties['buyer'] is Map
           ? InvoiceParty.fromSnapshot(parties['buyer'] as Map)
           : null,
-      sendingInUse: switch (map['sending_in_use']) {
-        final bool said => said,
-        _ => null,
-      },
+      sendingInUse: JsonReader.of(map, context: 'invoice_issue_draft').boolOrNull('sending_in_use'),
     );
   }
 
