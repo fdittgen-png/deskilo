@@ -7295,7 +7295,7 @@ Somebody you have only invoiced so far is found too when you book or sell and ma
 - The **Open** column and the **With an open amount** chip are there only for whoever holds **View workspace finances** or **Issue invoices & match payments**. Each currency stands on its own line; amounts in two currencies are never added.
 - A missing product is made from the sale with **New pass or membership**, if you may manage the services. A sale writes an invoice: while invoices to customers are switched off, it is refused and says so. If the connection drops, tap **Sell a pass** again: it is sold once.
 - Whoever manages the billing also finds **Valid at once, paid later** in the sale. Use it when you bill first and are paid afterwards, for example by an employer at the end of the month: the pass counts from the day of the sale, its invoice stays open, and the reason you give is kept with the pass. Leave it off when the person pays now or online: the pass then counts once it is paid.
-- The invoice of a pass and that of a month of a membership are due by the payment terms of the customer, or else by those of your business. An invoice paid at the desk at once is due the same day.
+- The invoice of a pass and that of a month of a membership are due by the payment terms of the customer, or else by those of your business. Paid at the desk at once, it is settled, whatever day it names.
 - When the invoice of a pass is cancelled, or credit notes give it back in full, the pass ends: it pays for nothing more, and the visits made with it stay in the history. Places booked with it for later stay booked, and you decide about them. An invoice credited in part changes nothing.
 
 <!-- anchor: user.sessions.fees -->
