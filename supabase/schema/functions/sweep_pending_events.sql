@@ -17,18 +17,18 @@ begin
   select e.id, null, 'accept', true from public.events e
     where e.workspace_id = p_workspace_id and e.status = 'pending'
       and e.action in ('created','modified')
-      and e.created_at < now() - interval '7 days';
+      and e.created_at < public.business_now(p_workspace_id) - interval '7 days';
   update public.events
-    set status = 'confirmed', decided_at = now()
+    set status = 'confirmed', decided_at = public.business_now(p_workspace_id)
     where workspace_id = p_workspace_id and status = 'pending'
       and action in ('created','modified')
-      and created_at < now() - interval '7 days';
+      and created_at < public.business_now(p_workspace_id) - interval '7 days';
   -- destructive (cancellations) or debits: auto-expire and undo tentative
   update public.reservations r set status = 'cancelled'
     from public.events e
     where e.workspace_id = p_workspace_id and e.status = 'pending'
       and e.action not in ('created','modified')
-      and e.created_at < now() - interval '7 days'
+      and e.created_at < public.business_now(p_workspace_id) - interval '7 days'
       and r.id = e.reservation_id and r.status in ('reserved','checked_in');
   -- #816 — an expired invoice_payment releases what it held, like a reject.
   for v_id in
@@ -36,7 +36,7 @@ begin
      where e.workspace_id = p_workspace_id and e.status = 'pending'
        and e.type = 'invoice_payment' and public.match_credit_taken_by(e.id) is null
        and e.action not in ('created','modified')
-       and e.created_at < now() - interval '7 days'
+       and e.created_at < public.business_now(p_workspace_id) - interval '7 days'
   loop
     perform public.release_invoice_payment(v_id);
   end loop;
@@ -45,11 +45,11 @@ begin
     join lateral (select public.match_credit_taken_by(e.id) as number) taken on taken.number is null
     where e.workspace_id = p_workspace_id and e.status = 'pending'
       and e.action not in ('created','modified')
-      and e.created_at < now() - interval '7 days';
+      and e.created_at < public.business_now(p_workspace_id) - interval '7 days';
   update public.events
-    set status = 'expired', decided_at = now()
+    set status = 'expired', decided_at = public.business_now(p_workspace_id)
     where workspace_id = p_workspace_id and status = 'pending'
       and action not in ('created','modified') and public.match_credit_taken_by(id) is null
-      and created_at < now() - interval '7 days';
+      and created_at < public.business_now(p_workspace_id) - interval '7 days';
 end;
 $function$

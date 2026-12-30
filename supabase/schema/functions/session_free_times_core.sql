@@ -29,8 +29,8 @@ begin
   end if;
   select w0.timezone into v_zone from public.workspaces w0 where w0.id = p_workspace_id;
   v_rules := public.session_booking_rules(p_workspace_id, p_service_id);
-  v_earliest := now() + make_interval(mins => (v_rules ->> 'closes_minutes')::int);
-  v_latest := now() + make_interval(days => (v_rules ->> 'opens_days')::int);
+  v_earliest := public.business_now(p_workspace_id) + make_interval(mins => (v_rules ->> 'closes_minutes')::int);
+  v_latest := public.business_now(p_workspace_id) + make_interval(days => (v_rules ->> 'opens_days')::int);
   for p in
     select sp.id
       from public.session_practitioners sp

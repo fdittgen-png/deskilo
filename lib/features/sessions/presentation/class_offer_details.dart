@@ -122,7 +122,12 @@ class _ClassOfferDetailsState extends ConsumerState<ClassOfferDetails> {
 
   /// All about [offer]; one that is no longer [here] among [classes] only says what it was.
   Widget _details(ClassOffer offer, {required bool here, required List<ClassOffer> classes}) {
-    final l10n = context.l10n, format = widget.desk.formatOf(context), now = ref.watch(clockProvider).now();
+    final l10n = context.l10n, format = widget.desk.formatOf(context);
+    // a class found in the directory belongs to a business of its own, with a time of its own
+    final now = switch (offer.business?.id) {
+      null => ref.watch(clockProvider).now(),
+      final id => ref.watch(nowOfProvider)(id),
+    };
     final movable = here && _acts.moves(offer), choosing = _choosing && movable;
     final others = [
       for (final other in offer.otherDates(classes, now))

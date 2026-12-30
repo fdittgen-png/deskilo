@@ -178,7 +178,7 @@ export async function enterBusiness(app, t, { timeout = 20000 } = {}) {
 }
 
 /** Opens [page] from the settings of the business. */
-async function openSetting(app, t, page) {
+export async function openSetting(app, t, page) {
   await app.tap(t('settingsTitle'));
   await app.idle();
   if (await app.has(t('uxSettingsSpace'))) await app.tap(t('uxSettingsSpace'));
@@ -315,9 +315,14 @@ export async function addSupplier(person, t, name) {
   });
 }
 
-/** Types an item of the stock: its [name], and its [list] price with VAT in it. */
-export async function typeItem(app, t, { name, list }) {
+/** Goes to the list of the items and types one there: newItem. */
+export async function typeItem(app, t, item) {
   await open(app, [t('permModuleStock')], t('stockItemsTitle'));
+  await newItem(app, t, item);
+}
+
+/** Opens the form of a new item from the list and types what every item asks for: its [name], and its [list] price with VAT in it. */
+export async function newItem(app, t, { name, list }) {
   // The business has no service that could become an item, so there is nothing to choose: the form opens at once.
   await app.tap(t('stockItemAddButton'));
   await app.fill(t('stockItemNewName'), name);

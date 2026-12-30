@@ -36,7 +36,7 @@ begin
      or v_old.state not in ('scheduled', 'held_for_payment') then
     perform public.refuse('DKO08', '{"reason": "not_movable"}'::jsonb, 'only an appointment still to come is moved');
   end if;
-  if v_b.cancel_deadline is not null and now() > v_b.cancel_deadline then
+  if v_b.cancel_deadline is not null and public.business_now(p_workspace_id) > v_b.cancel_deadline then
     perform public.refuse('DKO08', '{"reason": "too_late"}'::jsonb, 'an appointment is moved only while its free cancellation lasts');
   end if;
   select * into v_d from public.session_deposits d where d.booking_id = v_b.id for update;
@@ -49,7 +49,7 @@ begin
   -- the old time is given up first, so the new one may overlap it; a refusal below takes all of it back
   perform set_config('deskilo.appointment_move', v_b.id::text, true);
   update public.session_bookings
-     set state = 'cancelled', held_until = null, cancelled_at = now(), cancelled_by = v_me, cancelled_late = false
+     set state = 'cancelled', held_until = null, cancelled_at = public.business_now(p_workspace_id), cancelled_by = v_me, cancelled_late = false
    where id = v_b.id;
   perform set_config('deskilo.appointment_move', '', true);
   update public.sessions set state = 'cancelled', state_reason = 'rescheduled', hold_until = null where id = v_old.id;

@@ -2,15 +2,18 @@
 //
 // Which calls say the date in view: those made with a test business selected, never those with a real one.
 import 'package:deskilo/core/backend/business_date_gate.dart';
-import 'package:deskilo/core/codes/dk_code.dart';
-import 'package:deskilo/core/time/clock_doubt.dart';
-import 'package:deskilo/core/trace/guarded.dart';
+import 'package:deskilo/core/backend/context_client_providers.dart';
+import 'package:deskilo/core/backend/own_writes.dart';
+import 'package:deskilo/features/workspace/application/system_date_commands.dart';
+import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_clock.dart';
 import 'package:deskilo/features/workspace/providers/workspace_clock_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../helpers/test_clock.dart';
@@ -19,6 +22,10 @@ const _real = Workspace(id: 'real', name: 'R', countryCode: 'FR', currencyCode: 
 
 /// A test business.
 Workspace _test(String id) => _real.copyWith(id: id, environment: 'dev');
+
+/// The person as a member of [id].
+Member _me(String id, [MemberStatus status = MemberStatus.active]) =>
+    Member(id: 'm-$id', workspaceId: id, userId: 'u', isAdmin: false, isOwner: false, status: status);
 
 /// The clock a server tells for [id], or the failure to tell it.
 class _Clocks implements WorkspaceClockRepository {
@@ -33,17 +40,41 @@ class _Clocks implements WorkspaceClockRepository {
     return WorkspaceClock(workspaceId: id, revision: revisions[id] ?? 0, timezone: 'Europe/Paris', now: kTestNow, realNow: kTestNow);
   }
 
+  /// Three days wait after a choice; each day that runs is a change of the date, as on the server.
+  int left = 0;
+  void Function()? onDay;
+
+  Future<WorkspaceClock> _changed(String id) async {
+    revisions[id] = (revisions[id] ?? 0) + 1;
+    return WorkspaceClock(workspaceId: id, revision: revisions[id]!, timezone: 'Europe/Paris', now: kTestNow, realNow: kTestNow, daysLeft: left);
+  }
+
+  @override
+  Future<WorkspaceClock> choose(String id, DateTime local, {required int revision, bool runs = false, ClockHour? hour}) {
+    left = 3;
+    return _changed(id);
+  }
+
+  @override
+  Future<WorkspaceClock> runDay(String id) {
+    onDay?.call();
+    left--;
+    return _changed(id);
+  }
+
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 void main() {
   late Workspace selected;
+  late List<Member> mine;
   late _Clocks clocks;
   late SupabaseClient client;
   late ProviderContainer container;
   setUp(() {
     selected = _real;
+    mine = [_me('a'), _me('b')];
     clocks = _Clocks();
     client = SupabaseClient('https://host.example', 'key', authOptions: const AuthClientOptions(autoRefreshToken: false));
     container = ProviderContainer(
@@ -53,8 +84,15 @@ void main() {
         workspaceClockRepositoryProvider.overrideWithValue(clocks),
         myWorkspacesProvider.overrideWith((ref) async => [_real, _test('a'), _test('b')]),
         currentWorkspaceProvider.overrideWith((ref) async => selected),
+        myMembershipsProvider.overrideWith((ref) async => mine),
+        myMemberProvider.overrideWith((ref) async {
+          final open = await ref.watch(currentWorkspaceProvider.future);
+          return mine.where((m) => m.workspaceId == open?.id).firstOrNull;
+        }),
       ],
-    )..listen(clockHeaderProvider, (_, _) {});
+    )
+      ..listen(clockHeaderProvider, (_, _) {})
+      ..listen(selectedWorkspaceHostProvider, (_, _) {}); // a selection belongs to a session, which is read first
     addTearDown(container.dispose);
     addTearDown(client.dispose);
   });
@@ -83,6 +121,52 @@ void main() {
     expect(clocks.asked, isEmpty);
   });
 
+  test('each day of a longer jump is run with the date the day before left behind', () async {
+    clocks.revisions['a'] = 1;
+    expect(await saidIn(_test('a')), 'a:1');
+    final said = <String?>[];
+    clocks.onDay = () => said.add(client.rest.headers[clockHeader]);
+    container.listen(systemDateCommandsProvider('a'), (_, _) {});
+    await container.read(systemDateCommandsProvider('a').notifier).choose(DateTime(2027), revision: 1, runs: false);
+    expect(said, ['a:2', 'a:3', 'a:4']);
+  });
+
+  test('the clock is read again when choosing a date is switched on', () async {
+    final all = [_test('a')];
+    final own = ProviderContainer(retry: (_, _) => null, overrides: [
+      selectedWorkspaceClientProvider.overrideWithValue(client),
+      workspaceClockRepositoryProvider.overrideWithValue(clocks),
+      myWorkspacesProvider.overrideWith((ref) async => [...all]),
+      myMembershipsProvider.overrideWith((ref) async => mine),
+      currentWorkspaceProvider.overrideWith((ref) async => null),
+    ]);
+    addTearDown(own.dispose);
+    own.listen(workspaceClockProvider('a'), (_, _) {});
+    await pumpEventQueue();
+    expect(clocks.asked, ['a']);
+    all[0] = _test('a').copyWith(featureFlags: {'systemDate': true});
+    own.invalidate(myWorkspacesProvider);
+    await pumpEventQueue();
+    expect(clocks.asked, ['a', 'a']);
+  });
+
+  test('who waits to be let in is told no date and can still write; let in, they hear it', () async {
+    clocks.revisions['a'] = 3;
+    mine = []; // right after joining the business is there before the membership
+    expect(await saidIn(_test('a')), isNull);
+    mine = [_me('a', MemberStatus.pending)];
+    container.invalidate(myMemberProvider);
+    expect(await saidIn(_test('a')), isNull);
+    expect(clocks.asked, isEmpty);
+    final headers = <String, String>{}; // of their own write, which leaves and says no date
+    await businessDateGate.hold('POST', Uri.parse('https://host.example/rest/v1/rpc/x'), headers, body: () => '{"p_workspace_id":"a"}');
+    expect(headers, isEmpty);
+    mine = [_me('a')];
+    container.invalidate(myMemberProvider);
+    expect(await saidIn(_test('a')), 'a:3');
+    expect(clocks.asked, ['a']);
+  });
+
   test('while the date cannot be read the calls say so, and the next answer sets them right', () async {
     clocks
       ..down = true
@@ -93,12 +177,33 @@ void main() {
     expect(await saidIn(_test('a')), 'a:5');
   });
 
-  test('a call refused for an old date asks for the date again', () async {
-    final before = clockDoubts.value;
-    await guardSave(
-      domain: 'test', message: 'an old date', problem: (_) => 'refused',
-      action: () async => throw const PostgrestException(message: 'changed', code: DkCode.dkt03),
+  test('a write to a test business that is not selected says its own date, read when it is made, and again after a refusal', () async {
+    final sent = <String?>[];
+    final calls = OwnWritesClient(MockClient((request) async {
+      sent.add(request.headers[clockHeader]);
+      return http.Response('{}', sent.length == 1 ? 409 : 200);
+    }));
+    Future<void> book(String business) => calls.post(
+      Uri.parse('https://host.example/rest/v1/rpc/book_session_once'), headers: {...client.rest.headers}, body: '{"p_workspace_id":"$business"}',
     );
-    expect(clockDoubts.value, before + 1);
+    clocks.revisions
+      ..['a'] = 3
+      ..['b'] = 5;
+    await saidIn(_test('a'));
+    expect(clocks.asked, ['a']);
+    await book('b');
+    clocks.revisions['b'] = 6; // the owner had chosen another date meanwhile
+    await book('b');
+    await book('real');
+    expect(sent, ['b:5', 'b:6', null]);
+    container.dispose();
+    expect(businessDateGate.hold('POST', Uri.parse('https://host.example/rest/v1/rpc/x'), {}, body: () => '{"p_workspace_id":"b"}'), isNull);
+  });
+
+  test('a test business on a linked server is asked about too', () async {
+    clocks.revisions['far'] = 2;
+    await pumpEventQueue();
+    container.read(selectedWorkspaceHostProvider.notifier).select('far', 'https://other.example');
+    expect(await saidIn(_test('far')), 'far:2');
   });
 }

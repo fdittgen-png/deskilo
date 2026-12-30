@@ -16,7 +16,7 @@ begin
   v_answer := jsonb_build_object(
     'kpi', 'sessions.held', 'version', 1, 'from', p_from, 'to', p_to,
     'timezone', (select coalesce(nullif(w.timezone, ''), 'UTC') from public.workspaces w where w.id = p_workspace_id),
-    'cut', p_cut, 'filter_by', p_filter_by, 'filter_value', p_filter_value, 'computed_at', now());
+    'cut', p_cut, 'filter_by', p_filter_by, 'filter_value', p_filter_value, 'computed_at', public.business_now(p_workspace_id));
   v_withheld := public.session_kpi_withheld(p_workspace_id, p_from, p_to, p_filter_by, p_filter_value);
   if v_withheld then
     return v_answer || '{"sessions": null, "figures": {}, "parts": [], "others": null, "parts_overlap": false,
@@ -59,7 +59,7 @@ begin
     v_quality := v_quality || 'partial'::text;
     v_reasons := v_reasons || 'attendance_open'::text;
   end if;
-  if p_to > now() then
+  if p_to > public.business_now(p_workspace_id) then
     v_quality := case when 'partial' = any (v_quality) then v_quality else v_quality || 'partial'::text end;
     v_reasons := v_reasons || 'period_not_over'::text;
   end if;

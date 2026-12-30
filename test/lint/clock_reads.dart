@@ -4,8 +4,6 @@
 // `clock_reads_sorted_test.dart`; the lists stand beside it in `test/lint/clock_reads/`.
 import 'dart:io';
 
-import 'lint_sources.dart';
-
 /// The folder of the lists.
 const clockListFolder = 'test/lint/clock_reads';
 
@@ -41,32 +39,21 @@ int stampReads(String sql) {
   return _systemStamp.allMatches(open.replaceAll(_comment, '').replaceAll(_happened, '')).length;
 }
 
-/// One function on a list: how many of its reads belong to the business and how many stay real, and the branch that
-/// moves the first kind to the time of the business (null: nothing is to move).
-typedef SortedClock = ({String list, int business, int real, int? branch});
+/// The functions that ask for the time and mean the real one, with the number of their reads. A name that stands twice is an error of the list.
+Map<String, int> sortedClocks({String folder = clockListFolder}) => _counted(File('$folder/real.txt'));
 
-/// Every line of the lists of the functions that ask for the time. A name that stands twice is an error of the lists.
-Map<String, SortedClock> sortedClocks({String folder = clockListFolder}) {
-  final result = <String, SortedClock>{};
-  for (final file in filesWithExtension(folder, '.txt')) {
-    final list = file.uri.pathSegments.last.replaceAll('.txt', '');
-    if (list == 'system_stamps') continue;
-    for (final fields in _rows(file)) {
-      final counts = [for (final f in fields.skip(1)) int.parse(f)];
-      if (result.containsKey(fields.first)) throw FormatException('${fields.first} stands on two lists');
-      result[fields.first] = list == 'real'
-          ? (list: list, business: 0, real: counts.single, branch: null)
-          : (list: list, business: counts[0], real: counts[1], branch: int.parse(list.split('_').first));
-    }
+/// The readers of the system stamps that mean the evidence, with the number of their reads.
+Map<String, int> sortedStamps({String folder = clockListFolder}) => _counted(File('$folder/system_stamps.txt'));
+
+/// A list as name and number.
+Map<String, int> _counted(File file) {
+  final result = <String, int>{};
+  for (final fields in _rows(file)) {
+    if (result.containsKey(fields.first)) throw FormatException('${fields.first} stands twice in ${file.path}');
+    result[fields.first] = int.parse(fields[1]);
   }
   return result;
 }
-
-/// The readers of the system stamps: how often, and the branch that gives them a date of the business (null: evidence).
-Map<String, (int, int?)> sortedStamps({String folder = clockListFolder}) => {
-      for (final fields in _rows(File('$folder/system_stamps.txt')))
-        fields.first: (int.parse(fields[1]), int.tryParse(fields[2])),
-    };
 
 /// The lines of a list, cut into their fields, without its head.
 Iterable<List<String>> _rows(File file) => file

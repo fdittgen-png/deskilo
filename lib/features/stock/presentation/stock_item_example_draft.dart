@@ -49,6 +49,6 @@ List<Listenable> itemExampleFields(StockItemFormDraft form) => [
   form.fields[StockItemFormField.price],
   ?form.pricing?.cost,
   for (final p in form.uses?.settings.units ?? const <Never>[]) ...[p.unit, p.num, p.den, p.price],
-  for (final v in form.uses?.variants?.rows ?? const <Never>[]) v.price,
+  for (final v in form.uses?.variants?.rows ?? const <Never>[]) if (v.active) v.price,
   for (final c in form.uses?.components?.rows ?? const <Never>[]) ...[c.amount, c.waste],
 ];

@@ -28,6 +28,7 @@ begin
       raise log 'the day of the business % is left to the next run (%)', v.workspace_id, sqlstate;
     end;
   end loop;
+  perform public.business_minutes_tick();
   return v_n;
 end
 $function$

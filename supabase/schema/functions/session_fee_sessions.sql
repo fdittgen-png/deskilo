@@ -23,7 +23,7 @@ AS $function$
        and s.starts_at >= least(p_statement.period_start, (select min(c.period_start) from confirmed c)) - 2
        -- a session the timetable replaced was never called off: the one that took its place is there
        and (s.state = 'completed' or (s.state = 'cancelled' and s.state_reason is distinct from 'entry_changed')
-            or (s.state in ('scheduled', 'held_for_payment') and s.ends_at < now()))
+            or (s.state in ('scheduled', 'held_for_payment') and s.ends_at < public.business_now(p_statement.workspace_id)))
        and ((d.day >= p_statement.period_start and d.day < p_statement.period_end)
             or exists (select 1 from confirmed c where d.day >= c.period_start and d.day < c.period_end))
   ), paid as (

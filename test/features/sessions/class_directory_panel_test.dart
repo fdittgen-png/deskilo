@@ -116,6 +116,7 @@ Future<void> _open(
   _Directory directory, {
   String? booking,
   Size size = const Size(1200, 900),
+  Map<String, BusinessMoment> dated = const {},
 }) async {
   _saved.clear();
   await pumpApp(
@@ -126,6 +127,7 @@ Future<void> _open(
       withdrawalPortProvider.overrideWith((ref, workspace) => const DemoWithdrawals()),
       classDirectoryProvider.overrideWith((ref, _) => directory),
       clockProvider.overrideWithValue(FixedClock(_now)), realClockProvider.overrideWithValue(FixedClock(_now)),
+      datedBusinessesProvider.overrideWithValue(dated),
       typedFileSaverProvider.overrideWithValue(({required Uint8List bytes, required String fileName}) async {
         _saved[fileName] = utf8.decode(bytes);
         return SavedFile('/downloads/$fileName');
@@ -197,6 +199,17 @@ void main() {
     expect(_key('class-booked'), findsNothing);
     expect(_saved, isEmpty);
     expect(_key('session-cancel-c1'), findsOneWidget);
+  });
+
+  testWidgets('whether a cancellation is late goes by the date of the business of the class', (tester) async {
+    final past = BusinessMoment(stood: DateTime.utc(2026, 12, 14, 8), heard: _now);
+    for (final dated in [const <String, BusinessMoment>{}, {'ws-1': past}]) {
+      await _open(tester, _Directory([_yoga(booked: true)]), dated: dated);
+      await tester.tap(_key('session-cancel-c1'));
+      await _frames(tester);
+      expect(find.text('Cancel this late?'), dated.isEmpty ? findsNothing : findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
   });
 
   testWidgets('a cancellation says the class and its business first, and gives the place back', (tester) async {

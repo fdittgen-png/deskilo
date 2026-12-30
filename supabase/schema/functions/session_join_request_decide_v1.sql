@@ -79,13 +79,13 @@ begin
     end;
     perform set_config('deskilo.session_join_accepting', 'off', true);
     update public.session_join_requests
-       set state = 'accepted', decided_at = now(), decided_by = v_me.id, booking_id = v_first.id,
+       set state = 'accepted', decided_at = public.business_now(p_workspace_id), decided_by = v_me.id, booking_id = v_first.id,
            enrolment_id = v_enrolment, outcome = case when v_first.state = 'waiting' then 'waiting' else 'booked' end
      where id = v_r.id
     returning * into v_r;
   else
     update public.session_join_requests
-       set state = 'declined', decided_at = now(), decided_by = v_me.id, decline_reason = v_reason
+       set state = 'declined', decided_at = public.business_now(p_workspace_id), decided_by = v_me.id, decline_reason = v_reason
      where id = v_r.id
     returning * into v_r;
   end if;

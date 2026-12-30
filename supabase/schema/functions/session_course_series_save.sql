@@ -48,7 +48,7 @@ begin
   if v_occurrences < c.occurrences then
     select count(*)::int into v_held from public.sessions s
      where s.workspace_id = p_workspace_id and s.course_series_id = c.id and s.state in ('scheduled', 'completed')
-       and (s.starts_at <= now()
+       and (s.starts_at <= public.business_now(p_workspace_id)
             or exists (select 1 from public.session_bookings b where b.session_id = s.id and b.state <> 'cancelled'));
     if v_occurrences < v_held then
       raise exception 'the course has % sessions already held or booked', v_held using errcode = 'DKO01',

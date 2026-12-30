@@ -36,7 +36,7 @@ begin
   if public.session_join_mode(v_s) <> 'request' then
     perform public.refuse('DKO08', '{"reason": "request_direct"}'::jsonb, 'This class is booked directly — book a place');
   end if;
-  if now() >= v_s.starts_at - make_interval(hours => v_close) then
+  if public.business_now(p_workspace_id) >= v_s.starts_at - make_interval(hours => v_close) then
     perform public.refuse('DKO08', jsonb_build_object('reason', 'requests_closed', 'hours', v_close),
       format('Requests close %s hours before the start', v_close));
   end if;

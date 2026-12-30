@@ -40,6 +40,7 @@ class CacheEntry {
   final DateTime storedAt;
   final Duration ttl;
 
+  /// How long ago it was kept, in real time: a chosen date makes nothing kept older or newer.
   Duration get age => DateTime.now().difference(storedAt);
   bool get isExpired => age > ttl;
 }

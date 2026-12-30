@@ -144,6 +144,7 @@ class LocalNotificationService implements NotificationService {
         await _plugin.cancel(id: id);
       }
       for (final reminder in reminders) {
+        // real time, by which the device rings; a business on a chosen date has no reminders (check_in_reminders.dart)
         if (reminder.remindAt.isBefore(DateTime.now())) continue;
         _reminderIds.add(reminder.reservationId.hashCode);
         await _plugin.zonedSchedule(
@@ -240,7 +241,8 @@ class LocalNotificationService implements NotificationService {
   }) async {
     try {
       await _plugin.show(
-        id: DateTime.now().millisecondsSinceEpoch & 0x3fffffff,
+        id: // a number no other notice has; real time, whatever date a business has
+            DateTime.now().millisecondsSinceEpoch & 0x3fffffff,
         title: title,
         body: body,
         notificationDetails: const NotificationDetails(android: _pushChannel),

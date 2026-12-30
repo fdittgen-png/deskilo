@@ -6,13 +6,19 @@ CREATE OR REPLACE FUNCTION public.session_deposits_on_settlement()
  SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
+declare
+  v_id uuid;
 begin
   if tg_op in ('UPDATE', 'DELETE') then
-    perform public.session_deposits_follow_settlement(old.invoice_id);
+    for v_id in select x from public.invoices_collected_by(old.invoice_id) x loop
+      perform public.session_deposits_follow_settlement(v_id);
+    end loop;
   end if;
   if tg_op in ('INSERT', 'UPDATE') and (tg_op = 'INSERT' or new.invoice_id is distinct from old.invoice_id
                                         or new.status is distinct from old.status or new.paid_cents is distinct from old.paid_cents) then
-    perform public.session_deposits_follow_settlement(new.invoice_id);
+    for v_id in select x from public.invoices_collected_by(new.invoice_id) x loop
+      perform public.session_deposits_follow_settlement(v_id);
+    end loop;
   end if;
   return null;
 end;

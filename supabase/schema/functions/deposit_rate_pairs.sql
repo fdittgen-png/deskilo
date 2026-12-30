@@ -67,7 +67,10 @@ begin
       return null;
     end if;
 
-    select coalesce((select max((m.matched_at at time zone coalesce(v_ws.timezone, 'UTC'))::date) from public.invoice_matches m
+    select coalesce((select a.completed_on from public.customer_quote_deposits q
+                      cross join lateral public.invoice_paid_answer(q.invoice_id) a
+                     where q.invoice_id = (v_d #>> '{l,commercial,deposit,invoice_id}')::uuid and q.payment_ledger_id is null and a.collected),
+                    (select max((m.matched_at at time zone coalesce(v_ws.timezone, 'UTC'))::date) from public.invoice_matches m
                       join public.customer_quote_deposits q on q.invoice_id = m.invoice_id and q.payment_ledger_id is null
                      where m.invoice_id = (v_d #>> '{l,commercial,deposit,invoice_id}')::uuid and m.status = 'confirmed'), (v_d ->> 'day')::date) into v_paid_on;
     v_cum := 0;

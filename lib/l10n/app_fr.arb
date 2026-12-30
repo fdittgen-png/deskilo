@@ -30321,6 +30321,10 @@
   "searchWordsFunctionStockReorder": "rupture, réassort",
   "searchWordsFunctionSubscriptionInvoices": "récurrent, tous les mois, mensuel",
   "searchWordsFunctionSupplyExpenses": "reçu, note de frais, rembourser",
+  "searchWordsFunctionSystemDate": "un autre jour, changer la date, régler l’horloge, voyage dans le temps, simuler un mois, essayer le mois prochain, fin de mois, fin d’année, faire passer les jours, aujourd’hui",
+  "@searchWordsFunctionSystemDate": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the date and time of a test business; words a person would type, not a translation"
+  },
   "searchWordsFunctionWorkingHours": "ouverture, fermeture, fermé",
   "searchWordsFunctionWorkspaceBranding": "logo, apparence, charte graphique",
   "searchWordsMemberTime": "feuille de temps, heures travaillées, saisir des heures, mes heures, chronomètre, minuteur, démarrer et arrêter, réserver une salle pour un projet, lier une réservation",
@@ -36730,18 +36734,32 @@
   "@stockVariantPrice": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockVariantsAdd": "Ajouter une variante",
-  "@stockVariantsAdd": {
-    "description": "#4169 the stock editors: a label or message"
-  },
+  "stockVariantsFillCodes": "Numéroter les codes-barres",
+  "stockVariantsFillPrices": "Recopier le prix vers le bas",
+  "stockVariantsFilled": "{count, plural, one{{count} ligne a été remplie.} other{{count} lignes ont été remplies.}}",
+  "stockVariantsFurther": "Autres codes",
+  "stockVariantsGoesOff": "Sera désactivée à l’enregistrement, pas supprimée. Son stock et ses documents restent.",
   "stockVariantsHint": "Une variante est une valeur de chaque dimension, par exemple rouge et taille M. Le stock est tenu par variante.",
   "@stockVariantsHint": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockVariantsMore": "{count, plural, one{Afficher {count} ligne de plus} other{Afficher {count} lignes de plus}}",
   "stockVariantsNoDimensions": "Ajoutez d’abord une dimension, comme la couleur ou la taille.",
   "@stockVariantsNoDimensions": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockVariantsNone": "Choisissez au moins une valeur et cochez au moins une combinaison.",
+  "stockVariantsNothingToFill": "Rien n’a été rempli. Saisissez une valeur dans la première ligne cochée ; les lignes vides en dessous la reprennent.",
+  "stockVariantsOff": "Désactivée, pas supprimée",
+  "stockVariantsPasteCodes": "Coller les codes-barres",
+  "stockVariantsPasteEmpty": "Il n’y a pas de texte à coller. Copiez d’abord la colonne dans votre tableur.",
+  "stockVariantsPasteLeft": "{count, plural, one{La liste était trop courte pour {count} ligne de plus : {lines}.} other{La liste était trop courte pour {count} lignes de plus : {lines}.}}",
+  "stockVariantsPastePrices": "Coller les prix",
+  "stockVariantsPasteShort": "{count, plural, one{{count} ligne cochée n’a rien reçu.} other{{count} lignes cochées n’ont rien reçu.}}",
+  "stockVariantsPasteWide": "Seules les deux premières colonnes ont été reprises, comme prix et code-barres.",
+  "stockVariantsPasted": "{count, plural, one{{count} ligne a été collée.} other{{count} lignes ont été collées.}}",
+  "stockVariantsTicked": "Cochées : {ticked} sur {all}. Seules les combinaisons cochées sont créées.",
+  "stockVariantsTooMany": "Cela ferait {combinations} combinaisons. Un article peut en avoir {max} au plus. Choisissez moins de valeurs, ou créez deux articles, par exemple un par tissu.",
   "stockWhenLabel": "Quand",
   "stockWhereIsAway": "Sorti ou venu de l'extérieur",
   "stockWhereIsCameIn": "{quantity} en entrée",
@@ -39620,6 +39638,7 @@
   "@tillOfflineReasonClock": {
     "description": "#4373 why the server refused an offline sale: Clock"
   },
+  "tillOfflineReasonDateSetBack": "La date de cette entreprise a été reculée après la vente.",
   "tillOfflineReasonItem": "L'article n'est plus vendu.",
   "@tillOfflineReasonItem": {
     "description": "#4373 why the server refused an offline sale: Item"

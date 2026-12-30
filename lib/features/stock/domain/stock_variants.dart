@@ -7,6 +7,8 @@
 // units by an explicit save, never by a name.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'stock_config.dart' show StockCodeDraft;
+
 /// One allowed value of a dimension (Red, Blue).
 class StockDimensionValue {
   const StockDimensionValue({
@@ -63,6 +65,7 @@ class StockVariant {
     required this.priceCents,
     required this.active,
     required this.label,
+    this.codes,
   });
 
   /// Null for a variant not saved yet.
@@ -76,11 +79,20 @@ class StockVariant {
   /// `Colour: Red · Size: M`, as the server reads it.
   final String label;
 
+  /// All codes that name the variant; null where they were not read, and then a save leaves them as they are.
+  final List<StockCodeDraft>? codes;
+
+  /// This variant with [codes].
+  StockVariant withCodes(List<StockCodeDraft>? codes) =>
+      StockVariant(id: id, values: values, priceCents: priceCents, active: active, label: label, codes: codes);
+
+  /// The line of a save: the codes only where they are known.
   Map<String, Object?> toJson() => {
     'id': id,
     'values': values,
     'price_cents': priceCents,
     'active': active,
+    if (codes case final codes?) 'codes': [for (final c in codes) {'code': c.code, 'kind': c.kind, 'unit': c.unit}],
   };
 }
 

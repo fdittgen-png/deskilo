@@ -167,6 +167,7 @@ class TraceLogger {
     String? source,
   }) {
     final entry = TraceEntry(
+      // real time in the whole of this file, whatever date a test business stands on: a trace says when the fault happened
       ts: DateTime.now().toUtc(),
       level: level,
       area: area,

@@ -48,9 +48,9 @@ begin
     if v_b.state = 'cancelled' or v_s.state <> 'scheduled' or p_n.occasion <> 'r' || v_s.revision then
       return 'superseded';
     end if;
-    if v_s.starts_at <= now() then return 'lapsed'; end if;
+    if v_s.starts_at <= public.business_now(p_n.workspace_id) then return 'lapsed'; end if;
   elsif p_n.kind = 'session_place_offered' then
-    if v_b.state <> 'offered' or v_b.offered_until <= now() or v_s.state <> 'scheduled' then return 'superseded'; end if;
+    if v_b.state <> 'offered' or v_b.offered_until <= public.business_now(p_n.workspace_id) or v_s.state <> 'scheduled' then return 'superseded'; end if;
   elsif p_n.kind = 'session_booked'
         and exists (select 1 from public.session_join_requests r
                      where r.workspace_id = p_n.workspace_id and r.state = 'accepted'
@@ -58,17 +58,17 @@ begin
     return 'superseded';
   elsif p_n.kind in ('session_booked', 'session_booked_late') then
     if v_b.state <> 'booked' or v_s.state <> 'scheduled' then return 'superseded'; end if;
-    if v_s.starts_at <= now() then return 'lapsed'; end if;
+    if v_s.starts_at <= public.business_now(p_n.workspace_id) then return 'lapsed'; end if;
   elsif p_n.kind = 'session_cancelled_late' then
     if v_s.state <> 'scheduled' then return 'superseded'; end if;
-    if v_s.starts_at <= now() then return 'lapsed'; end if;
+    if v_s.starts_at <= public.business_now(p_n.workspace_id) then return 'lapsed'; end if;
   elsif p_n.kind = 'session_below_minimum' then
     if v_s.state <> 'cancelled' or v_s.state_reason is distinct from 'below_minimum' then return 'superseded'; end if;
   elsif p_n.kind = 'session_reminder' then
     if v_b.state <> 'booked' or v_s.state <> 'scheduled' or p_n.occasion <> public.session_reminder_occasion(v_s) then
       return 'superseded';
     end if;
-    if v_s.starts_at <= now() then return 'lapsed'; end if;
+    if v_s.starts_at <= public.business_now(p_n.workspace_id) then return 'lapsed'; end if;
   end if;
   if p_n.kind in ('session_booked', 'session_reminder', 'session_booked_late', 'session_cancelled_late',
                   'session_below_minimum')

@@ -8,11 +8,13 @@ CREATE OR REPLACE FUNCTION public.analytics_workspace_changed()
 AS $function$
 declare
   v_new record; v_old record;
+  v_now timestamptz := public.business_now(new.id);
+  v_dated boolean := public.workspace_was_dated(new.id);
 begin
   select * into v_new from public.analytics_hours_of(coalesce(new.booking_rules, '{}'::jsonb));
   if tg_op = 'INSERT' then
     insert into public.analytics_history (workspace_id, since)
-    values (new.id, now()) on conflict (workspace_id) do nothing;
+    values (new.id, v_now) on conflict (workspace_id) do nothing;
   else
     select * into v_old from public.analytics_hours_of(coalesce(old.booking_rules, '{}'::jsonb));
     if (v_new.open_weekdays, v_new.work_start_minutes, v_new.work_end_minutes)
@@ -22,14 +24,14 @@ begin
     end if;
   end if;
   delete from public.opening_hours_history
-   where workspace_id = new.id and upper_inf(valid) and lower(valid) >= now();
+   where workspace_id = new.id and (upper_inf(valid) or v_dated) and lower(valid) >= v_now;
   update public.opening_hours_history
-     set valid = tstzrange(lower(valid), now(), '[)')
-   where workspace_id = new.id and upper_inf(valid);
+     set valid = tstzrange(lower(valid), v_now, '[)')
+   where workspace_id = new.id and (upper_inf(valid) or v_dated and upper(valid) > v_now);
   insert into public.opening_hours_history (workspace_id, open_weekdays,
               work_start_minutes, work_end_minutes, valid)
   values (new.id, v_new.open_weekdays, v_new.work_start_minutes,
-          v_new.work_end_minutes, tstzrange(now(), null, '[)'));
+          v_new.work_end_minutes, tstzrange(v_now, null, '[)'));
   return null;
 end
 $function$

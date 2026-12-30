@@ -15,7 +15,7 @@ begin
   end if;
   select * into v_r from public.session_room_reservations x where x.workspace_id = p_workspace_id and x.id = p_reservation_id;
   if v_r.id is null
-     or not public.session_room_hire_reads(p_workspace_id, v_r.practitioner_id, v_r.created_datetime) then
+     or not public.session_room_hire_reads(p_workspace_id, v_r.practitioner_id, coalesce(v_r.happened_at, v_r.created_datetime)) then
     perform public.refuse('DKO17', '{"reason": "unknown"}'::jsonb, 'no such reservation');
   end if;
   return jsonb_build_object(
@@ -28,7 +28,7 @@ begin
         'service_date', c.service_date, 'invoice_id', c.invoice_id, 'invoice_number', i.number, 'held_reason', c.held_reason)
         from public.session_room_hire_charges c left join public.invoices i on i.id = c.invoice_id
        where c.workspace_id = p_workspace_id and c.reservation_id = v_r.id),
-    'cancel_now_minor', case when v_r.state <> 'cancelled' and v_r.ends_at > now()
+    'cancel_now_minor', case when v_r.state <> 'cancelled' and v_r.ends_at > public.business_now(p_workspace_id)
                              then public.session_room_hire_late_due(v_r, v_me) end);
 end;
 $function$

@@ -9,7 +9,7 @@ AS $function$
   select l.id, coalesce(h.starts_on, '-infinity'),
          lead(h.starts_on, 1, 'infinity') over (partition by l.id order by h.starts_on nulls first),
          x.site_id, coalesce(s.name, h.site_name),
-         case when h.taken_over then public.business_day(p_workspace_id, h.created_datetime) end
+         case when h.taken_over then public.business_day(p_workspace_id, coalesce(h.happened_at, h.created_datetime)) end
     from public.levels l
     left join public.sites d on d.workspace_id = l.workspace_id and d.is_default
     left join public.level_sites h on h.floor_id = l.id and h.workspace_id = l.workspace_id

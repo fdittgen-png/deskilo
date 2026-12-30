@@ -14,6 +14,9 @@ AS $function$
      where n.id <> all (w.seen)
   ), collecting as (
     select c.id, c.number, c.member_id, c.voided_at is not null as voided, w.step > 0 as other,
+           c.kind = 'settlement' and c.total_cents <= 0 and exists (
+             select 1 from public.events e where e.workspace_id = c.workspace_id and e.type = 'invoice_payment'
+                and e.payload ->> 'kind' = 'settlement' and e.payload ->> 'invoice_id' = c.id::text and e.status in ('pending', 'rejected')) as unapproved,
            b.total, b.paid, b.credited, b.given_up, greatest(b.total - b.paid - b.given_up, 0) as open
       from (select * from way order by step desc limit 1) w
       join public.invoices c on c.id = w.id
@@ -21,6 +24,7 @@ AS $function$
   ), said as (
     select c.*, case when c.voided then 'void'
                      when c.open > 0 then case when c.paid > 0 then 'partly' else 'unpaid' end
+                     when c.unapproved then 'unpaid'
                      when c.credited > 0 and c.total <= 0 then 'credited'
                      -- given up is a word of its own: such an invoice was never paid, and nothing is asked for it any more
                      when c.given_up > 0 then 'given_up' else 'paid' end as state

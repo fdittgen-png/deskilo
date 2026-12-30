@@ -10,6 +10,7 @@ import 'package:deskilo/features/stock/domain/stock_config_commands.dart';
 import 'package:deskilo/features/stock/domain/stock_drafts.dart';
 import 'package:deskilo/features/stock/domain/stock_registry.dart';
 import 'package:deskilo/features/stock/domain/stock_service_creator.dart';
+import 'package:deskilo/features/stock/domain/stock_variants.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Every port in one: it writes down what is sent, and fails the calls named in [fails] once.
@@ -85,13 +86,12 @@ void main() {
     expect(s.log, ['service null 600 r-2 null', 'home p-1']);
   });
 
-  test('a new barcode replaces the item\'s own; every other setting, unit and code stays', () async {
+  test('a new barcode replaces the item\'s own; every other setting, unit and code stays, and the codes of its variants are said to stay', () async {
     final s = _Server();
     await _save(s).save(_values(barcode: 'A-2'));
     expect(s.saved!.toSave(), {
       ..._config.toSave(),
       'codes': [
-        {'code': 'V-1', 'kind': 'own', 'unit': null, 'variant_id': 'v-1'},
         {'code': 'A-2', 'kind': 'own', 'unit': null},
         {'code': 'B-1', 'kind': 'own', 'unit': 'box'},
       ],
@@ -198,13 +198,15 @@ void main() {
   test('the Demo keeps the code of a variant when the barcode of its item changes', () async {
     final commands = DemoStockConfigCommands('ws-1');
     final mugs = (await commands.item('ws-1', 'demo-item-mugs'))!;
-    await commands.saveItem(
+    final colour = (await commands.dimensions('ws-1')).firstWhere((d) => d.values.length > 1);
+    await commands.saveVariants(
       'ws-1',
-      StockItemConfig(
-        itemId: mugs.itemId, revision: mugs.revision, stockable: true, purchasable: true, sellable: true, inventoryUnit: 'piece', tracking: 'none',
-        shelfLifeDays: null, units: mugs.units, codes: [...mugs.codes, const StockCodeDraft(code: 'MUG-RED', kind: 'own', variantId: 'v-red')],
-      ),
-      'r-1',
+      mugs.itemId,
+      variants: [
+        StockVariant(id: 'v-red', values: {colour.id: colour.values.first.id!}, priceCents: null, active: true, label: '', codes: const [StockCodeDraft(code: 'MUG-RED', kind: 'own')]),
+      ],
+      expectedRevision: mugs.revision,
+      requestId: 'r-1',
     );
     const stored = StockItemValues(name: 'Mugs', priceCents: 900, vatRateId: '', unit: 'piece', barcode: 'MUG-001');
     final save = StockItemSave(services: _Server(), commands: commands, registry: _Server(), workspaceId: 'ws-1', itemId: mugs.itemId, stored: stored);
