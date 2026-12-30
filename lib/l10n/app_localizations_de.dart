@@ -56123,6 +56123,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der andere Server antwortet nicht. Versuchen Sie es später noch einmal.';
 
   @override
+  String refusalPackageNoPrice(String action) {
+    return 'Dieses Paket hat keinen Preis und kann hier nicht gekauft werden. Wenn Sie mehr Zeit brauchen, nutzen Sie „$action“ unter „Meine Finanzen“: Ihr Betrieb entscheidet über den Antrag.';
+  }
+
+  @override
   String get refusalPayableHeld =>
       'Diese Rechnung ist gesperrt: sie weicht von der angenommenen Ware ab. Eine Person, die Ausgaben genehmigt, gibt sie vor der Zahlung frei.';
 
@@ -56287,7 +56292,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get refusalSaleZero =>
-      'Bei diesem Verkauf ist nichts zu zahlen, deshalb gibt es keinen Beleg. Einen kostenlosen Pass geben Sie auf der Seite der Person aus.';
+      'Bei diesem Verkauf ist nichts zu zahlen, deshalb gibt es keinen Beleg. Eine kostenlose Karte oder einen kostenlosen Kurspass geben Sie auf der Seite der Person aus.';
 
   @override
   String get refusalServerTakesNoBusiness =>
@@ -81393,7 +81398,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillLayoutKindKeypad => 'Ziffernblock';
 
   @override
-  String get tillLayoutKindPasses => 'Studiokarten';
+  String get tillLayoutKindPasses => 'Karten und Pakete';
 
   @override
   String get tillLayoutKindTotal => 'Summe und Rückgeld';

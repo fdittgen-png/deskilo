@@ -38,7 +38,7 @@
   "refusalSaleTseClosing": "Die Signierung dieses Verkaufs endete mit dem Schließen der Kasse. Er kann nicht mehr abgeschlossen werden: Geben Sie die Kartenzahlung zurück.",
   "refusalSaleTseFinal": "Dieser Verkauf ist bereits signiert. Schließen Sie ihn zuerst ab und geben Sie das Geld dann mit einer Korrektur zurück.",
   "refusalSaleTseUnsigned": "Die technische Sicherheitseinrichtung (TSE) hat diesen Verkauf nicht signiert. Versuchen Sie es gleich noch einmal; bleibt sie nicht erreichbar, lassen Sie die Einrichtung der Kasse prüfen.",
-  "refusalSaleZero": "Bei diesem Verkauf ist nichts zu zahlen, deshalb gibt es keinen Beleg. Einen kostenlosen Pass geben Sie auf der Seite der Person aus.",
+  "refusalSaleZero": "Bei diesem Verkauf ist nichts zu zahlen, deshalb gibt es keinen Beleg. Eine kostenlose Karte oder einen kostenlosen Kurspass geben Sie auf der Seite der Person aus.",
   "tillCardPaidKept": "Der Verkauf ist gespeichert, hat aber noch keinen Beleg. Belasten Sie die Karte nicht noch einmal. Schließen Sie den Verkauf hier ab oder später unter Belege: Dort steht er ganz oben.",
   "tillCardPaidTitle": "Die Karte hat {amount} bezahlt"
 }

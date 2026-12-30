@@ -84445,6 +84445,12 @@ abstract class AppLocalizations {
   /// **'The other server does not answer. Try again later.'**
   String get refusalOtherServerSilent;
 
+  /// Refused: a member chose a day package without a price; action is the button quotaRequestButton
+  ///
+  /// In en, this message translates to:
+  /// **'This package has no price, so it cannot be bought here. If you need more time, use “{action}” in My finances: your business decides on the request.'**
+  String refusalPackageNoPrice(String action);
+
   /// #4968 purchase controls
   ///
   /// In en, this message translates to:
@@ -84688,7 +84694,7 @@ abstract class AppLocalizations {
   /// Refusal: the total of the basket is zero.
   ///
   /// In en, this message translates to:
-  /// **'There is nothing to pay on this sale, so it gets no receipt. A free pass is handed out from the person’s page.'**
+  /// **'There is nothing to pay on this sale, so it gets no receipt. A free carnet or class pass is handed out from the person’s page.'**
   String get refusalSaleZero;
 
   /// the server refused a new business because it is full or its operator closed it; also the sentence the first step of creating a business shows instead of its form
@@ -121993,7 +121999,7 @@ abstract class AppLocalizations {
   /// #4448 the till layout editor
   ///
   /// In en, this message translates to:
-  /// **'Studio passes'**
+  /// **'Passes'**
   String get tillLayoutKindPasses;
 
   /// #4448 the till layout editor

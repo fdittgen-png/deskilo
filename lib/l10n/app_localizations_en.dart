@@ -55585,6 +55585,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'The other server does not answer. Try again later.';
 
   @override
+  String refusalPackageNoPrice(String action) {
+    return 'This package has no price, so it cannot be bought here. If you need more time, use “$action” in My finances: your business decides on the request.';
+  }
+
+  @override
   String get refusalPayableHeld =>
       'This bill is held: it differs from the goods accepted. A person who approves expenses releases it before it is paid.';
 
@@ -55750,7 +55755,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refusalSaleZero =>
-      'There is nothing to pay on this sale, so it gets no receipt. A free pass is handed out from the person’s page.';
+      'There is nothing to pay on this sale, so it gets no receipt. A free carnet or class pass is handed out from the person’s page.';
 
   @override
   String get refusalServerTakesNoBusiness =>
@@ -80556,7 +80561,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillLayoutKindKeypad => 'Numeric keypad';
 
   @override
-  String get tillLayoutKindPasses => 'Studio passes';
+  String get tillLayoutKindPasses => 'Passes';
 
   @override
   String get tillLayoutKindTotal => 'Total and change';

@@ -222,7 +222,7 @@
   "@refusalSaleTseUnsigned": {
     "description": "Refusal: the German TSE did not sign the sale."
   },
-  "refusalSaleZero": "There is nothing to pay on this sale, so it gets no receipt. A free pass is handed out from the person’s page.",
+  "refusalSaleZero": "There is nothing to pay on this sale, so it gets no receipt. A free carnet or class pass is handed out from the person’s page.",
   "@refusalSaleZero": {
     "description": "Refusal: the total of the basket is zero."
   },

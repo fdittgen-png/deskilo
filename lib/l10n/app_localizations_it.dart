@@ -56034,6 +56034,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'L\'altro server non risponde. Riprovi più tardi.';
 
   @override
+  String refusalPackageNoPrice(String action) {
+    return 'Questo pacchetto non ha un prezzo e non può essere acquistato qui. Se Le serve più tempo, usi «$action» in «Le mie finanze»: la Sua attività decide sulla richiesta.';
+  }
+
+  @override
   String get refusalPayableHeld =>
       'Questa fattura è bloccata: è diversa dalla merce accettata. Una persona che approva le spese la sblocca prima del pagamento.';
 
@@ -56199,7 +56204,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get refusalSaleZero =>
-      'In questa vendita non c’è nulla da pagare, quindi non ha scontrino. Un pass gratuito si consegna dalla pagina della persona.';
+      'In questa vendita non c’è nulla da pagare, quindi non ha scontrino. Un carnet o un pass gratuito per le lezioni si consegna dalla pagina della persona.';
 
   @override
   String get refusalServerTakesNoBusiness =>
@@ -81258,7 +81263,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillLayoutKindKeypad => 'Tastierino numerico';
 
   @override
-  String get tillLayoutKindPasses => 'Abbonamenti dello studio';
+  String get tillLayoutKindPasses => 'Abbonamenti e carnet';
 
   @override
   String get tillLayoutKindTotal => 'Totale e resto';

@@ -6180,7 +6180,7 @@ routine public.business_time_stamp() -> trigger | function | definer | volatile 
 routine public.businesses_back() -> TABLE(departure_id uuid, business_id uuid, name text, address text, at_rest boolean, gone boolean) | function | definer | stable | exec: | body:a08a14784313
 routine public.businesses_of_row(p_table text, p_row jsonb) -> uuid[] | function | definer | stable | exec:service_role | body:130bff8c83ae
 routine public.businesses_share_environment(p_a uuid, p_b uuid) -> boolean | function | definer | stable | exec:service_role | body:9dd7bc1c0c1b
-routine public.buy_package(p_workspace_id uuid, p_package_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:10cb13c32a7d
+routine public.buy_package(p_workspace_id uuid, p_package_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:41dd88ec020e
 routine public.buy_package_once(p_workspace_id uuid, p_package_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d35f45a167a0
 routine public.calendar_items(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_kinds text[], p_member_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:975faa47b40a
 routine public.can_discuss_workspace_application(p_event_id uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:72a2d4f87c06
@@ -8912,7 +8912,7 @@ routine public.session_entitlement_grant_v1(p_workspace_id uuid, p_request_id uu
 routine public.session_entitlement_payers(p_workspace_id uuid, p_member_id uuid, p_session_id uuid) -> TABLE(entitlement_id uuid, units integer, "position" integer) | function | definer | stable | exec:service_role | body:dbbc27efd4a0
 routine public.session_entitlement_product_for_sale(p_workspace_id uuid, p_product_id uuid, p_holder uuid) -> session_entitlement_products | function | invoker | volatile | exec:service_role | body:02931ae6f124
 routine public.session_entitlement_rules() -> trigger | function | invoker | volatile | exec:service_role | body:a67cee88cadb
-routine public.session_entitlement_sell_core(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product_id uuid, p_credit_reason text, p_actor members) -> jsonb | function | definer | volatile | exec:service_role | body:35061fecf9ea
+routine public.session_entitlement_sell_core(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product_id uuid, p_credit_reason text, p_actor members) -> jsonb | function | definer | volatile | exec:service_role | body:8ea519a23974
 routine public.session_entitlement_sell_v1(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product_id uuid, p_policy text, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6f0f4877707d
 routine public.session_entitlement_snapshot(p_product session_entitlement_products) -> jsonb | function | invoker | immutable | exec:service_role | body:3e2e343cc260
 routine public.session_entitlement_take(p_workspace_id uuid, p_booking_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:f4d975b11fcb

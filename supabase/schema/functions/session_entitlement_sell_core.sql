@@ -19,6 +19,12 @@ declare
   v_invoice uuid;
   v_line_id uuid;
 begin
+  if p_actor.id is null then
+    select m.id into v_me from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
+    if v_me is null or not public.has_permission(p_workspace_id, 'issueInvoices') then
+      perform public.refuse('DKN01', null, 'a pass is sold and handed out by whoever issues the invoices');
+    end if;
+  end if;
   select * into v_e from public.session_entitlements e where e.workspace_id = p_workspace_id and e.request_id = p_request_id;
   -- a replay answers only the same sale: the same holder, the same product, sold. Otherwise a request id seen once
   -- would hand someone else's pass, or another product's, to whoever repeats it.
@@ -41,9 +47,10 @@ begin
       perform public.refuse('DKO07', '{"reason": "credit_reason"}'::jsonb, 'a sale on credit says why');
     end if;
   end if;
-  select m.id into v_me from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid();
   v_today := public.workspace_today(p_workspace_id);
   if v_p.price_minor = 0 and p_actor.id is null then
+    -- to the same people an invoice could name
+    perform public.standalone_invoice_subject(p_workspace_id, p_holder);
     insert into public.session_entitlements (workspace_id, member_id, product_id, product, sessions_left, valid_from, valid_until,
                                              state, source_kind, granted_by_member_id, request_id)
     values (p_workspace_id, p_holder, v_p.id, public.session_entitlement_snapshot(v_p), v_p.sessions, v_today,

@@ -1052,8 +1052,9 @@ revoke execute on function public.counter_goods_short_v1(uuid) from public, anon
 grant execute on function public.counter_goods_short_v1(uuid) to authenticated;
 
 -- ── a pass at 0.00 ──────────────────────────────────────────────────────────────────────────────────────────────
--- A pass whose price is 0.00 is handed out like any other. The account carries no charge of zero, and no invoice of 0.00 is
--- issued: a class pass without a price is handed out at once, in the name of who does it.
+-- Whoever issues invoices hands out a carnet or a class pass at 0.00 like any other: the account carries no charge of zero,
+-- and no invoice of 0.00 is issued. A person takes a day package for themself, so one without a price, in the catalogue or
+-- agreed, is refused.
 create or replace function pg_temp.place_replace(p_def text, p_pattern text, p_new text)
 returns text language plpgsql as $f$
 begin
@@ -1072,15 +1073,32 @@ begin
   execute v_def;
 
   v_def := pg_temp.place_replace(pg_get_functiondef('public.buy_package(uuid, uuid)'::regprocedure),
-    'insert into public\.ledger_entries[^;]*;', E'if v_unit > 0 then\n  \\&\n  end if;');
+    'insert into public\.quota_extensions',
+    E'if v_unit <= 0 then\n    perform public.refuse(''DKG11'', ''{"field": "price", "reason": "package_no_price"}''::jsonb,'
+      '\n                          ''a package without a price is not bought'');\n  end if;\n  \\&');
   if v_def is null then raise exception '1549: the place of buy_package is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   v_def := pg_get_functiondef('public.session_entitlement_sell_core(uuid, uuid, uuid, uuid, text, public.members)'::regprocedure);
+  -- the right first, before a repeat is answered and before anything is written: a sale without an actor of its own is
+  -- made by whoever issues invoices, whatever it costs
+  v_def := pg_temp.anchor_replace(v_def, $o$begin
+  select * into v_e from public.session_entitlements e$o$, $n$begin
+  if p_actor.id is null then
+    select m.id into v_me from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
+    if v_me is null or not public.has_permission(p_workspace_id, 'issueInvoices') then
+      perform public.refuse('DKN01', null, 'a pass is sold and handed out by whoever issues the invoices');
+    end if;
+  end if;
+  select * into v_e from public.session_entitlements e$n$);
+  v_def := pg_temp.anchor_replace(v_def, $o$  select m.id into v_me from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid();
+$o$, '');
   -- the repeat of a pass handed out at 0.00 finds it by the same request
   v_def := pg_temp.anchor_replace(v_def, $o$                             or v_e.source_kind is distinct from 'sale') then$o$,
     $n$                             or (v_e.source_kind is distinct from 'sale' and not (v_e.source_kind = 'grant' and v_e.grant_reason is null))) then$n$);
   v_def := pg_temp.anchor_replace(v_def, $o$  v_digits := public.currency_minor_digits(v_p.currency);$o$, $n$  if v_p.price_minor = 0 and p_actor.id is null then
+    -- to the same people an invoice could name
+    perform public.standalone_invoice_subject(p_workspace_id, p_holder);
     insert into public.session_entitlements (workspace_id, member_id, product_id, product, sessions_left, valid_from, valid_until,
                                              state, source_kind, granted_by_member_id, request_id)
     values (p_workspace_id, p_holder, v_p.id, public.session_entitlement_snapshot(v_p), v_p.sessions, v_today,

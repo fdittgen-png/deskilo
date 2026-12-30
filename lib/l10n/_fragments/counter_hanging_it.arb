@@ -38,7 +38,7 @@
   "refusalSaleTseClosing": "La firma di questa vendita è terminata alla chiusura della cassa. Non può più essere conclusa: restituisca il pagamento con carta.",
   "refusalSaleTseFinal": "Questa vendita è già firmata. La concluda prima, poi restituisca il denaro con una correzione.",
   "refusalSaleTseUnsigned": "Il modulo di sicurezza (TSE) non ha firmato questa vendita. Riprovi tra un momento; se resta non disponibile, faccia controllare la configurazione della cassa.",
-  "refusalSaleZero": "In questa vendita non c’è nulla da pagare, quindi non ha scontrino. Un pass gratuito si consegna dalla pagina della persona.",
+  "refusalSaleZero": "In questa vendita non c’è nulla da pagare, quindi non ha scontrino. Un carnet o un pass gratuito per le lezioni si consegna dalla pagina della persona.",
   "tillCardPaidKept": "La vendita è conservata, ma non ha ancora uno scontrino. Non addebiti di nuovo la carta. Concluda la vendita qui, o più tardi in Scontrini: lì è in cima.",
   "tillCardPaidTitle": "La carta ha pagato {amount}"
 }

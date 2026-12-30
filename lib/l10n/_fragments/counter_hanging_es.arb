@@ -38,7 +38,7 @@
   "refusalSaleTseClosing": "La firma de esta venta terminó al cerrar la caja. Ya no se puede terminar: devuelva el pago con tarjeta.",
   "refusalSaleTseFinal": "Esta venta ya está firmada. Termínela primero y devuelva después el dinero con una corrección.",
   "refusalSaleTseUnsigned": "El módulo de seguridad (TSE) no ha firmado esta venta. Inténtelo de nuevo en un momento; si sigue sin responder, haga revisar la configuración de la caja.",
-  "refusalSaleZero": "En esta venta no hay nada que pagar, por eso no lleva ticket. Un pase gratuito se entrega desde la página de la persona.",
+  "refusalSaleZero": "En esta venta no hay nada que pagar, por eso no lleva ticket. Un bono o un pase de clase gratuito se entrega desde la página de la persona.",
   "tillCardPaidKept": "La venta queda guardada, pero aún no tiene ticket. No vuelva a cobrar la tarjeta. Termine la venta aquí o más tarde en Tickets: allí aparece la primera.",
   "tillCardPaidTitle": "La tarjeta pagó {amount}"
 }

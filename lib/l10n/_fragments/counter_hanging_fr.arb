@@ -38,7 +38,7 @@
   "refusalSaleTseClosing": "La signature de cette vente a pris fin à la fermeture de la caisse. Elle ne peut plus être terminée : remboursez le paiement par carte.",
   "refusalSaleTseFinal": "Cette vente est déjà signée. Terminez-la d’abord, puis rendez l’argent par une correction.",
   "refusalSaleTseUnsigned": "Le module de sécurité (TSE) n’a pas signé cette vente. Réessayez dans un instant ; s’il reste indisponible, faites vérifier la configuration de la caisse.",
-  "refusalSaleZero": "Il n’y a rien à payer sur cette vente, elle n’a donc pas de ticket. Un pass gratuit se remet depuis la page de la personne.",
+  "refusalSaleZero": "Il n’y a rien à payer sur cette vente, elle n’a donc pas de ticket. Un carnet ou un pass de cours gratuit se remet depuis la page de la personne.",
   "tillCardPaidKept": "La vente est conservée, mais elle n’a pas encore de ticket. Ne débitez pas la carte une seconde fois. Terminez la vente ici, ou plus tard dans Tickets : elle s’y trouve tout en haut.",
   "tillCardPaidTitle": "La carte a payé {amount}"
 }

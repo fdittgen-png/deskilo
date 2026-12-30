@@ -73910,6 +73910,15 @@
   "@refusalOtherServerSilent": {
     "description": "DKR08: the other server gave no answer"
   },
+  "refusalPackageNoPrice": "This package has no price, so it cannot be bought here. If you need more time, use “{action}” in My finances: your business decides on the request.",
+  "@refusalPackageNoPrice": {
+    "description": "Refused: a member chose a day package without a price; action is the button quotaRequestButton",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
   "refusalPayableHeld": "This bill is held: it differs from the goods accepted. A person who approves expenses releases it before it is paid.",
   "@refusalPayableHeld": {
     "description": "#4968 purchase controls"
@@ -74105,7 +74114,7 @@
   "@refusalSaleTseUnsigned": {
     "description": "Refusal: the German TSE did not sign the sale."
   },
-  "refusalSaleZero": "There is nothing to pay on this sale, so it gets no receipt. A free pass is handed out from the person’s page.",
+  "refusalSaleZero": "There is nothing to pay on this sale, so it gets no receipt. A free carnet or class pass is handed out from the person’s page.",
   "@refusalSaleZero": {
     "description": "Refusal: the total of the basket is zero."
   },
@@ -105398,7 +105407,7 @@
   "@tillLayoutKindKeypad": {
     "description": "#4448 the till layout editor"
   },
-  "tillLayoutKindPasses": "Studio passes",
+  "tillLayoutKindPasses": "Passes",
   "@tillLayoutKindPasses": {
     "description": "#4448 the till layout editor"
   },
