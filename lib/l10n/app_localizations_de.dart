@@ -22324,6 +22324,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Aus Rechnungen und Zahlungen rekonstruiert — DesKilo führt keine doppelte Buchführung, dies sind also nicht Ihre vollständigen Bücher. Ihre Steuerberatung ergänzt sie.';
 
   @override
+  String exportNoInvoiceInYear(String year) {
+    return '$year gibt es keine Rechnung. Diese Datei wird aus Rechnungen erstellt und enthielte keinen Verkauf an der Kasse.';
+  }
+
+  @override
   String get exportSheetNameAbout => 'Über diesen Export';
 
   @override
@@ -22557,6 +22562,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get exportSheetNameWorkspaceRoleMembers => 'Rolleninhaber';
+
+  @override
+  String get exportTillUnread =>
+      'Die Verkäufe an der Kasse konnten nicht gelesen werden. Ob es etwas zu exportieren gibt, ist deshalb nicht bekannt. Versuchen Sie es noch einmal.';
+
+  @override
+  String exportTillYearUnread(String year) {
+    return 'Die Verkäufe an der Kasse konnten nicht gelesen werden. Dies sind die Dateien für $year, das Jahr der letzten Rechnung. Ein späteres Jahr, in dem nur die Kasse verkauft hat, würde hier fehlen.';
+  }
 
   @override
   String get exportUncertifiedSoftware =>
@@ -27949,6 +27963,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get handoffSave => 'Datei und Bericht speichern';
+
+  @override
+  String handoffTillLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Zeilen für die Kasse',
+      one: '$count Zeile für die Kasse',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get handoffTitle => 'Vor dem Speichern';
@@ -40724,6 +40749,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get memberTermsTitle => 'Geplante Änderungen';
 
   @override
+  String get memberTimeAddMe => 'Mich hinzufügen';
+
+  @override
+  String get memberTimeAddMeHow =>
+      'Nehmen Sie sich in eines Ihrer offenen Projekte auf und sagen Sie, zu welchem Satz eine Stunde von Ihnen berechnet wird. Dann können Sie hier Ihre Zeit erfassen.';
+
+  @override
   String get memberTimeAllClosed =>
       'Alle Ihre Projekte sind abgeschlossen. Sie nehmen keine Zeit mehr auf.';
 
@@ -40756,8 +40788,19 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sie können auf diesem Projekt noch keine Zeit erfassen. Wer das Projekt betreut, muss zuerst Ihren Satz eintragen.';
 
   @override
+  String get memberTimeNoRateOwn =>
+      'Ihre Zeit hat auf diesem Projekt noch keinen Satz. Legen Sie fest, zu welchem Satz eine Stunde von Ihnen berechnet wird, und speichern Sie dann noch einmal.';
+
+  @override
   String get memberTimeNoneHow =>
       'Erfassen Sie die Zeit, die Sie an einem Projekt gearbeitet haben. Hier sehen Sie dann, ob sie angenommen wurde.';
+
+  @override
+  String get memberTimeNoneOpen => 'Kein Projekt ist offen';
+
+  @override
+  String get memberTimeNoneOpenHow =>
+      'Legen Sie ein Projekt an. Dann nehmen Sie sich darin auf und erfassen hier Ihre Zeit.';
 
   @override
   String get memberTimeNotSaved =>
@@ -84248,6 +84291,28 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get vatReportPositions => 'Positionen';
+
+  @override
+  String vatReportTill(String name) {
+    return 'Kasse $name';
+  }
+
+  @override
+  String get vatReportTillUnread =>
+      'Die Liste wurde nicht erstellt: Die Verkäufe an der Kasse konnten nicht gelesen werden, und ohne sie würde sie nicht zur Voranmeldung passen. Versuchen Sie es noch einmal.';
+
+  @override
+  String vatReportTillUnsplit(int count, String numbers, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Belege der Kasse nennen keinen Steuersatz und stehen weder in dieser Liste noch in der Voranmeldung: $numbers, zusammen $amount.',
+      one:
+          '$count Beleg der Kasse nennt keinen Steuersatz und steht weder in dieser Liste noch in der Voranmeldung: $numbers, $amount.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get vatReportTotals => 'Summen des Zeitraums';

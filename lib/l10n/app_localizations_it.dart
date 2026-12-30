@@ -22285,6 +22285,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ricostruito da fatture e pagamenti — DesKilo non tiene una contabilità in partita doppia, quindi non sono i suoi libri completi. Il suo commercialista li completa.';
 
   @override
+  String exportNoInvoiceInYear(String year) {
+    return 'Nel $year non c’è nessuna fattura. Questo file è creato dalle fatture e non conterrebbe nessuna vendita alla cassa.';
+  }
+
+  @override
   String get exportSheetNameAbout => 'Informazioni sull\'esportazione';
 
   @override
@@ -22514,6 +22519,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get exportSheetNameWorkspaceRoleMembers => 'Titolari dei ruoli';
+
+  @override
+  String get exportTillUnread =>
+      'Non è stato possibile leggere le vendite alla cassa, quindi non si sa se c’è qualcosa da esportare. Riprovi.';
+
+  @override
+  String exportTillYearUnread(String year) {
+    return 'Non è stato possibile leggere le vendite alla cassa. Questi sono i file per il $year, l’anno dell’ultima fattura. Qui mancherebbe un anno successivo in cui ha venduto solo la cassa.';
+  }
 
   @override
   String get exportUncertifiedSoftware =>
@@ -27888,6 +27902,17 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get handoffSave => 'Salva file e rapporto';
+
+  @override
+  String handoffTillLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count righe per la cassa',
+      one: '$count riga per la cassa',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get handoffTitle => 'Prima di salvare';
@@ -40659,6 +40684,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get memberTermsTitle => 'Modifiche programmate';
 
   @override
+  String get memberTimeAddMe => 'Aggiungimi';
+
+  @override
+  String get memberTimeAddMeHow =>
+      'Si aggiunga a uno dei Suoi progetti aperti e indichi a quale tariffa viene fatturata una Sua ora. Poi potrà registrare qui il Suo tempo.';
+
+  @override
   String get memberTimeAllClosed =>
       'Tutti i Suoi progetti sono chiusi. Non accettano più tempo.';
 
@@ -40691,8 +40723,19 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non può ancora registrare tempo su questo progetto. Chi segue il progetto deve prima inserire la Sua tariffa.';
 
   @override
+  String get memberTimeNoRateOwn =>
+      'Il Suo tempo non ha ancora una tariffa su questo progetto. Indichi a quale tariffa viene fatturata una Sua ora, poi salvi di nuovo.';
+
+  @override
   String get memberTimeNoneHow =>
       'Registri il tempo che ha lavorato a un progetto. Qui vedrà poi se è stato accettato.';
+
+  @override
+  String get memberTimeNoneOpen => 'Nessun progetto è aperto';
+
+  @override
+  String get memberTimeNoneOpenHow =>
+      'Crei un progetto. Poi si aggiunga al progetto e registri qui il Suo tempo.';
 
   @override
   String get memberTimeNotSaved => 'Non è stato modificato nulla. Riprovi.';
@@ -84111,6 +84154,28 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get vatReportPositions => 'Posizioni';
+
+  @override
+  String vatReportTill(String name) {
+    return 'Cassa $name';
+  }
+
+  @override
+  String get vatReportTillUnread =>
+      'L’elenco non è stato creato: non è stato possibile leggere le vendite della cassa e, senza di esse, non corrisponderebbe alla dichiarazione. Riprovi.';
+
+  @override
+  String vatReportTillUnsplit(int count, String numbers, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count scontrini della cassa non indicano alcuna aliquota IVA e non sono né in questo elenco né nella dichiarazione: $numbers, $amount in totale.',
+      one:
+          '$count scontrino della cassa non indica alcuna aliquota IVA e non è né in questo elenco né nella dichiarazione: $numbers, $amount.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get vatReportTotals => 'Totali del periodo';

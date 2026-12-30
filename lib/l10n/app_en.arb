@@ -29933,6 +29933,15 @@
   "@exportNoCompleteBooks": {
     "description": "#1868 - accounting capability: no complete posted books"
   },
+  "exportNoInvoiceInYear": "There is no invoice in {year}. This file is made from invoices and would hold none of the sales at the till.",
+  "@exportNoInvoiceInYear": {
+    "description": "Shown in the row of a file made from invoices, in a year in which only the till sold",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
   "exportSheetNameAbout": "About this export",
   "@exportSheetNameAbout": {
     "description": "#3485 exportSheetName: the label for case 'about'."
@@ -30236,6 +30245,19 @@
   "exportSheetNameWorkspaceRoleMembers": "Role holders",
   "@exportSheetNameWorkspaceRoleMembers": {
     "description": "#3485 exportSheetName: the label for case 'workspace_role_members'."
+  },
+  "exportTillUnread": "The sales at the till could not be read, so it is not known whether there is anything to export. Try again.",
+  "@exportTillUnread": {
+    "description": "Shown where a business without an invoice opens the accounting export and its till cannot be read; a button to try again follows"
+  },
+  "exportTillYearUnread": "The sales at the till could not be read. These are the files for {year}, the year of the latest invoice. A later year with sales at the till only would be missing here.",
+  "@exportTillYearUnread": {
+    "description": "Shown above the files of the accounting export while nobody can say in which years the till sold; a button to try again follows",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
   },
   "exportUncertifiedSoftware": "Built to the published spec, but DesKilo is not certified software in this country — check with your accountant whether that is required of you.",
   "@exportUncertifiedSoftware": {
@@ -37061,6 +37083,15 @@
   "handoffSave": "Save file and report",
   "@handoffSave": {
     "description": "#1640 accountant_handoff"
+  },
+  "handoffTillLines": "{count, plural, one{{count} line for the till} other{{count} lines for the till}}",
+  "@handoffTillLines": {
+    "description": "Shown before the accountant's list is saved: how many of its lines are closed days of the till, with their sum after it",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "handoffTitle": "Before you save",
   "@handoffTitle": {
@@ -53926,6 +53957,14 @@
   "@memberTermsTitle": {
     "description": "#3858 a member's dated plan terms"
   },
+  "memberTimeAddMe": "Add me",
+  "@memberTimeAddMe": {
+    "description": "Time of members on projects: memberTimeAddMe."
+  },
+  "memberTimeAddMeHow": "Add yourself to one of your open projects and say what an hour of yours is invoiced at. Then you can record your time here.",
+  "@memberTimeAddMeHow": {
+    "description": "Time of members on projects: memberTimeAddMeHow."
+  },
   "memberTimeAllClosed": "All your projects are closed. They take no more time.",
   "@memberTimeAllClosed": {
     "description": "Time of members on projects: memberTimeAllClosed."
@@ -53962,9 +54001,21 @@
   "@memberTimeNoRate": {
     "description": "Time of members on projects: memberTimeNoRate."
   },
+  "memberTimeNoRateOwn": "Your time has no rate on this project yet. Set what an hour of yours is invoiced at, then save again.",
+  "@memberTimeNoRateOwn": {
+    "description": "Time of members on projects: memberTimeNoRateOwn."
+  },
   "memberTimeNoneHow": "Record the time you worked on a project. Here you then see whether it was accepted.",
   "@memberTimeNoneHow": {
     "description": "Time of members on projects: memberTimeNoneHow."
+  },
+  "memberTimeNoneOpen": "No project is open",
+  "@memberTimeNoneOpen": {
+    "description": "Time of members on projects: memberTimeNoneOpen."
+  },
+  "memberTimeNoneOpenHow": "Create a project. Then add yourself to it and record your time here.",
+  "@memberTimeNoneOpenHow": {
+    "description": "Time of members on projects: memberTimeNoneOpenHow."
   },
   "memberTimeNotSaved": "Nothing was changed. Please try again.",
   "@memberTimeNotSaved": {
@@ -109017,6 +109068,34 @@
   "vatReportPositions": "Positions",
   "@vatReportPositions": {
     "description": "#878 VAT review / report: vatReportPositions"
+  },
+  "vatReportTill": "Till {name}",
+  "@vatReportTill": {
+    "description": "VAT report: who bought, for the sales of one day at a till; name is the name of the till",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vatReportTillUnread": "The list was not made: the sales at the till could not be read, and without them it would not match the return. Try again.",
+  "@vatReportTillUnread": {
+    "description": "Said instead of the VAT report when the sales at the till could not be read"
+  },
+  "vatReportTillUnsplit": "{count, plural, one{{count} receipt of the till keeps no VAT rate and is neither in this list nor in the return: {numbers}, {amount}.} other{{count} receipts of the till keep no VAT rate and are neither in this list nor in the return: {numbers}, {amount} in total.}}",
+  "@vatReportTillUnsplit": {
+    "description": "Under the VAT report: receipts of the till that keep no VAT rate; numbers is their list, amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "numbers": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "vatReportTotals": "Period totals",
   "@vatReportTotals": {

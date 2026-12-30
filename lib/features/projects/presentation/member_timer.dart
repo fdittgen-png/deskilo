@@ -12,6 +12,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/business_calendar.dart';
 import '../../../core/time/clock.dart';
+import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/inline_banner.dart';
 import '../../../core/ui/kit/status_chip.dart';
@@ -19,8 +20,10 @@ import '../application/time_draft_keeper.dart';
 import '../domain/member_time.dart';
 import '../domain/project_dates.dart';
 import '../domain/time_draft.dart';
+import '../providers/member_time_providers.dart';
 import '../providers/time_draft_providers.dart';
 import 'member_time_form.dart';
+import 'member_time_rate.dart';
 import 'member_time_words.dart';
 import 'member_timer_changes.dart';
 import 'project_time_words.dart';
@@ -270,6 +273,22 @@ class _DraftCard extends ConsumerWidget {
     );
   }
 
+  /// Asks for the rate the draft was refused without on [project]; once it is there the draft says nothing of it any more.
+  Future<void> _setRate(BuildContext context, WidgetRef ref, MemberProject project) async {
+    final stays = context.l10n.memberTimeNoRateOwn;
+    final said = await setOwnRate(ref, workspaceId, project: project, stays: stays);
+    if (!context.mounted) return;
+    if (said != null) {
+      // left open it needs no word: the card says it still
+      if (said != stays) AppSnack.error(context, said);
+      return;
+    }
+    await changeTimer(context, 'rate', () async {
+      await ref.read(timeDraftsProvider(workspaceId).notifier).settle((d) => d.unrefused(draft.id));
+      return true;
+    });
+  }
+
   /// Opens the form on [book], filled from the draft.
   void _finish(BuildContext context, WidgetRef ref, MemberTimeBook book) {
     final calendar = ref.read(businessCalendarProvider);
@@ -295,6 +314,10 @@ class _DraftCard extends ConsumerWidget {
       book?.project(draft.project),
       draft.span(ref.watch(businessCalendarProvider)),
     );
+    // the device keeps the words the person read, also those from before they could set the rate themselves
+    final unrated =
+        ref.watch(joinsProjectsProvider) && {l10n.memberTimeNoRate, l10n.memberTimeNoRateOwn}.contains(draft.refusal);
+    final project = book?.project(draft.project);
     return Card(
       key: ValueKey('member-timer-draft-${draft.id}'),
       child: Padding(
@@ -306,9 +329,16 @@ class _DraftCard extends ConsumerWidget {
             if (draft.label.isNotEmpty) Text(draft.label, style: theme.textTheme.titleSmall),
             Text(line),
             StatusChip(label: l10n.memberTimerUnsaved, tone: StatusTone.warn, whole: true),
-            if (draft.refusal case final words?) Text(words, style: TextStyle(color: theme.colorScheme.error)),
+            if (draft.refusal case final words?)
+              Text(unrated ? l10n.memberTimeNoRateOwn : words, style: TextStyle(color: theme.colorScheme.error)),
             Wrap(
               children: [
+                if (unrated && project != null)
+                  TextButton(
+                    key: ValueKey('member-timer-set-rate-${draft.id}'),
+                    onPressed: () => unawaited(_setRate(context, ref, project)),
+                    child: Text(l10n.projectTeamRateSet),
+                  ),
                 // where every project is closed there is nothing to save it on; the page says so
                 if (book == null || book.open.isNotEmpty)
                   TextButton(

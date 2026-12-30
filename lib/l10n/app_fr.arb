@@ -11418,6 +11418,7 @@
   "@exportNoCompleteBooks": {
     "description": "#1868 - accounting capability: no complete posted books"
   },
+  "exportNoInvoiceInYear": "Il n’y a aucune facture en {year}. Ce fichier est établi à partir des factures et ne contiendrait aucune vente à la caisse.",
   "exportSheetNameAbout": "À propos de cet export",
   "exportSheetNameAssetValuationBatches": "Évaluations d'actifs",
   "exportSheetNameAssetValuationRows": "Lignes d'évaluation",
@@ -11494,6 +11495,8 @@
   "exportSheetNameWorkspaceFieldDefinitions": "Questions",
   "exportSheetNameWorkspaceFieldValues": "Réponses",
   "exportSheetNameWorkspaceRoleMembers": "Titulaires des rôles",
+  "exportTillUnread": "Les ventes à la caisse n’ont pas pu être lues. On ne sait donc pas s’il y a quelque chose à exporter. Réessayez.",
+  "exportTillYearUnread": "Les ventes à la caisse n’ont pas pu être lues. Voici les fichiers de {year}, l’année de la dernière facture. Une année plus récente où seule la caisse a vendu manquerait ici.",
   "exportUncertifiedSoftware": "Conforme à la spécification publiée, mais DesKilo n’est pas un logiciel certifié dans ce pays — vérifiez avec votre comptable si cela vous est imposé.",
   "@exportUncertifiedSoftware": {
     "description": "#669 - accounting export formats"
@@ -14323,6 +14326,7 @@
   "handoffPayments": "Payé : {confirmed} confirmé, {pending} en attente",
   "handoffRowMismatch": "Les lignes du fichier ne correspondent pas aux documents ({detail})",
   "handoffSave": "Enregistrer le fichier et le rapport",
+  "handoffTillLines": "{count, plural, one{{count} ligne pour la caisse} other{{count} lignes pour la caisse}}",
   "handoffTitle": "Avant d’enregistrer",
   "handoffTransfersQuoted": "Le rapport reprend la liste des transferts de l'année : {files, plural, one{{files} fichier remis} other{{files} fichiers remis}} et {deliveries, plural, one{{deliveries} document transmis} other{{deliveries} documents transmis}} à une connexion, chacun avec son SHA-256",
   "handoffUnsupportedCurrency": "{number} : sa devise n’a pas de nombre de décimales vérifié",
@@ -21090,6 +21094,8 @@
   "memberTermScheduled": "Programmé",
   "memberTermShare": "{share} à partir du {date} : figure d'abord sur le relevé de {month}",
   "memberTermsTitle": "Changements programmés",
+  "memberTimeAddMe": "M’ajouter",
+  "memberTimeAddMeHow": "Ajoutez-vous à l’un de vos projets ouverts et indiquez à quel tarif votre heure est facturée. Vous pourrez alors saisir votre temps ici.",
   "memberTimeAllClosed": "Tous vos projets sont clos. Ils n’acceptent plus de temps.",
   "memberTimeClosed": "Ce projet est clos et n’accepte plus de temps",
   "memberTimeCorrect": "Corriger et renvoyer",
@@ -21099,7 +21105,10 @@
   "memberTimeNoProject": "Aucun projet ne vous nomme encore",
   "memberTimeNoProjectHow": "Demandez à la personne qui suit le projet de vous ajouter à son équipe. Vous pourrez alors saisir votre temps ici.",
   "memberTimeNoRate": "Vous ne pouvez pas encore saisir de temps sur ce projet. La personne qui suit le projet doit d’abord indiquer votre tarif.",
+  "memberTimeNoRateOwn": "Votre temps n’a pas encore de tarif sur ce projet. Indiquez à quel tarif votre heure est facturée, puis enregistrez de nouveau.",
   "memberTimeNoneHow": "Saisissez le temps passé sur un projet. Vous verrez ensuite ici s’il a été accepté.",
+  "memberTimeNoneOpen": "Aucun projet n’est ouvert",
+  "memberTimeNoneOpenHow": "Créez un projet. Ajoutez-vous ensuite à ce projet et saisissez votre temps ici.",
   "memberTimeNotSaved": "Rien n’a été modifié. Veuillez réessayer.",
   "memberTimeNotTheirs": "Vous ne pouvez plus saisir de temps sur ce projet. Adressez-vous à la personne qui le suit.",
   "memberTimeRecord": "Saisir du temps",
@@ -41637,6 +41646,34 @@
   "vatReportPositions": "Positions",
   "@vatReportPositions": {
     "description": "#878 VAT review / report: vatReportPositions"
+  },
+  "vatReportTill": "Caisse {name}",
+  "@vatReportTill": {
+    "description": "VAT report: who bought, for the sales of one day at a till; name is the name of the till",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vatReportTillUnread": "La liste n’a pas été établie : les ventes à la caisse n’ont pas pu être lues et, sans elles, la liste ne correspondrait pas à la déclaration. Réessayez.",
+  "@vatReportTillUnread": {
+    "description": "Said instead of the VAT report when the sales at the till could not be read"
+  },
+  "vatReportTillUnsplit": "{count, plural, one{{count} ticket de caisse n’indique aucun taux de TVA et ne figure ni dans cette liste ni dans la déclaration : {numbers}, {amount}.} other{{count} tickets de caisse n’indiquent aucun taux de TVA et ne figurent ni dans cette liste ni dans la déclaration : {numbers}, {amount} au total.}}",
+  "@vatReportTillUnsplit": {
+    "description": "Under the VAT report: receipts of the till that keep no VAT rate; numbers is their list, amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "numbers": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "vatReportTotals": "Totaux de la période",
   "@vatReportTotals": {
