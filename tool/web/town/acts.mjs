@@ -4,8 +4,9 @@
 // plan of its business, and keeps what the app gave under the ID of the line in the book.
 import { codeOf, join, joinRecords, letIn, personCalled } from './people.mjs';
 import { ownerOf } from './standing.mjs';
+import { joinsWithShare, setShare } from './fees.mjs';
 import { recordHours, recordsHours } from './hours.mjs';
-import { billPass, billsPass, sellPass } from './passes.mjs';
+import { billPass, billsPass, manageMember, sellPass } from './passes.mjs';
 import { checkStock, takenBySales } from './stock.mjs';
 import { closeDay, closesTill, sell, sellsAtTill } from './till.mjs';
 import { bill, documentOf, goodsOf, invoice, match, order, pays, receive, settle } from './trade.mjs';
@@ -30,8 +31,8 @@ export function wayOf(context, the, acts = ACTS) {
  * Whether the book of [context] has [line] of the business of [plan] with all its parts: an act of several parts names
  * those after its first, and a run that was stopped between two of them goes on with the next.
  */
-export const isDone = ({ book }, { line, plan }, acts = ACTS) => book.of(line.id)?.state === 'done'
-  && (acts[line.kind]?.parts?.({ line, plan }) ?? []).every((part) => book.of(line.id + part)?.state === 'done');
+export const isDone = ({ book, file }, { line, plan }, acts = ACTS) => book.of(line.id)?.state === 'done'
+  && (acts[line.kind]?.parts?.({ line, plan }, { file }) ?? []).every((part) => book.of(line.id + part)?.state === 'done');
 
 /** Whether [plan] has a customer from its file with the name that [line] says; who joins gets that record too. */
 const isCustomer = ({ line, plan }) => !!plan.outfit?.customers?.some((c) => c.name === line.party);
@@ -56,7 +57,7 @@ export const ACTS = {
     },
   }),
 
-  /** Somebody joins with the code, the owner lets them in, and their customer record becomes one with the new member. */
+  /** Somebody joins with the code, the owner lets them in, their customer record becomes one with the new member, and they get their share. */
   Join: async (context, { line, plan }) => {
     const who = personCalled(context.file, plan.id, line.party);
     const code = await codeOf(context, await ownerOf(context, plan), plan);
@@ -65,10 +66,11 @@ export const ACTS = {
     if (isCustomer({ line, plan })) {
       await joinRecords(context, await ownerOf(context, plan), who, line.id + '/one');
     }
+    await setShare(context, await ownerOf(context, plan), plan, who, line.id + '/share', manageMember);
   },
 
   /** The owner sells the member the pass with as many half-days as the line says; its bill may have sold it already. */
   Pass: sellPass,
 };
-/** The owner lets them in, and joins their two records. */
-ACTS.Join.parts = (the) => ['/in', ...(isCustomer(the) ? ['/one'] : [])];
+/** The owner lets them in, joins their two records and gives them their share. */
+ACTS.Join.parts = (the, context) => ['/in', ...(isCustomer(the) ? ['/one'] : []), ...(joinsWithShare(context, the) ? ['/share'] : [])];

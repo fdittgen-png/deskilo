@@ -19,6 +19,7 @@ import { count, countTable, readScenario } from './reader.mjs';
 import { plannedBusinesses, setUp } from './setup.mjs';
 import { receiptIn } from './till.mjs';
 import { billsPass } from './passes.mjs';
+import { bandIn, shareIn } from './fees.mjs';
 import { heldAfter, takenBySales } from './stock.mjs';
 import { goodsOf, invoice, priceOf } from './trade.mjs';
 import { MOST, Windows } from './windows.mjs';
@@ -475,4 +476,23 @@ test('who joined is not done before they are let in and their two records are on
   assert.ok(isDone({ book }, { ...the, plan: { outfit: { customers: [] } } }, ACTS)); // nobody has a record of them
   states.set('E1/one', 'done');
   assert.ok(isDone({ book }, the, ACTS));
+});
+
+test('who joined is not done before they have the share of the plan', () => {
+  const file = { People: [['ID', 'Name', 'Test email'], [['P001', 'Ada Moss', 'a@example.test']]], Roles: [['Person', 'Space'], [['Ada Moss', 'BA']]] };
+  const states = new Map([['E1', 'done'], ['E1/in', 'done']]);
+  const book = { of: (id) => (states.has(id) ? { state: states.get(id) } : undefined) };
+  const the = (shares) => ({ line: { id: 'E1', kind: 'Join', party: 'Ada' }, plan: { id: 'BA', outfit: { shares } } });
+  assert.ok(!isDone({ book, file }, the({ P001: 50 }), ACTS));
+  assert.ok(isDone({ book, file }, the({ P002: 50 }), ACTS)); // the plan says nothing of this person
+  states.set('E1/share', 'done');
+  assert.ok(isDone({ book, file }, the({ P001: 50 }), ACTS));
+});
+
+test('a band of the fees is found by both its ends, and the button for a share by its own words', () => {
+  const words = ['button: 0% to 25% €0.00', 'button: More actions for 25% to 50%', 'button: 50 % to 100 % €250.00'];
+  assert.equal(bandIn(words, 25, 50), '25% to 50%');
+  assert.equal(bandIn(words, 50, 100), '50 % to 100 %');
+  assert.equal(bandIn(words, 0, 50), undefined);
+  assert.equal(shareIn(['radio: 5%', 'radio: 50%', 'radio: 100%'], 50), 'radio: 50%');
 });

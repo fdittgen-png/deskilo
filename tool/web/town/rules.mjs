@@ -6,9 +6,10 @@
 //
 // The series of its credit notes is saved in any case: until then a credit note takes a number of the invoices.
 import { open, openSetting } from '../walk/ways.mjs';
+import { setBands } from './fees.mjs';
 
 /** Gives the business [id] its rules through [person], who owns it and stands in it. */
-export async function setRules({ book, t }, person, id, { termDays, reminders, passes = [] }) {
+export async function setRules({ book, t }, person, id, { termDays, reminders, passes = [], feeBands }) {
   const once = (what, words, act) => book.once(id + '/' + what, { look: async () => null, act: () => person.step(words, act) });
   await once('series', 'gives the credit notes a series of their own', async (app) => {
     await openSetting(app, t, t('numberSequencesTitle'));
@@ -43,6 +44,7 @@ export async function setRules({ book, t }, person, id, { termDays, reminders, p
       await app.see(t('dunningSaved'));
     });
   }
+  if (feeBands) await setBands({ book, t }, person, id, feeBands);
   for (const { name, halfDays, price } of passes) {
     await once('pass/' + name, 'offers the pass "' + name + '"', async (app) => {
       await openSetting(app, t, t('billingTitle'));

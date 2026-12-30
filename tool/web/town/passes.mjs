@@ -9,7 +9,7 @@ import { ownerOf } from './standing.mjs';
 import { documentOf, euros, numberShown } from './trade.mjs';
 
 /** Opens what the owner may do for the member called [name]: their page, from the list of the members. */
-async function manageMember(app, t, name) {
+export async function manageMember(app, t, name) {
   await app.press('Escape'); // a sheet of the line before may still be open
   await app.idle();
   await app.tap('Members', { exact: true }); // the menu names the list and its page with this word alone

@@ -5,6 +5,9 @@
 import { open, openSetting } from '../walk/ways.mjs';
 import { table } from './reader.mjs';
 import { enter, openAccount, says } from './setup.mjs';
+import { setShare, shareOf } from './fees.mjs';
+import { manageMember } from './passes.mjs';
+import { ownerOf } from './standing.mjs';
 
 /** Whoever has a business already and joins another is asked for its events before they are let in: a fault of the app that stops nothing. */
 const REFUSED_WHILE_WAITING = { status: 400, path: /\/sweep_(pending_events|day_end)$/ };
@@ -121,9 +124,11 @@ export async function gather(context, owner, plan) {
     await context.giveWay();
     await join(context, who, plan.name, code, id + '/join/' + who.id);
   }
-  if (context.book.of(id + '/let-in')?.state === 'done') return;
-  const again = await openAccount(context, plan.owner); // the window may have been closed meanwhile
+  const open = plan.members.filter((who) => shareOf(plan, who) !== undefined && context.book.of(id + '/share/' + who.id)?.state !== 'done');
+  if (context.book.of(id + '/let-in')?.state === 'done' && !open.length) return;
+  const again = await ownerOf(context, plan); // the window may have been closed meanwhile
   await letIn(context, again, plan, plan.members.length, id + '/let-in');
+  for (const who of open) await setShare(context, again, plan, who, id + '/share/' + who.id, manageMember);
 }
 
 /**
