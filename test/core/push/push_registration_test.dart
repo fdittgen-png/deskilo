@@ -228,6 +228,17 @@ void main() {
     expect(store.address, PushAddress.giveUp);
   });
 
+  testWidgets('a person leaves although the storage of the device stays silent', (tester) async {
+    var renewed = 0;
+    final registration = PushRegistration(() async => [], renewAddress: () async => renewed++, store: _SilentStore());
+    var left = false;
+    unawaited(registration.signingOut().then((_) => left = true));
+    await tester.pump(NetTimeouts.leaving - const Duration(milliseconds: 1));
+    expect(left, isFalse);
+    await tester.pump(const Duration(milliseconds: 1));
+    expect((left, renewed), (true, 1));
+  });
+
   test('a store that cannot be read counts as an address to give up', () async {
     var renewed = 0;
     final registration = PushRegistration(
@@ -240,7 +251,16 @@ void main() {
   });
 }
 
-/// A device storage that answers nothing.
+/// A device storage that takes every question and never answers one.
+class _SilentStore implements PushAddressStore {
+  @override
+  Future<PushAddress> read() => Completer<PushAddress>().future;
+
+  @override
+  Future<void> write(PushAddress address) => Completer<void>().future;
+}
+
+/// A device storage that refuses every question.
 class _BrokenStore implements PushAddressStore {
   @override
   Future<PushAddress> read() async => throw StateError('no storage');

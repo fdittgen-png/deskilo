@@ -118,7 +118,7 @@ class PushRegistration {
       ended = true;
     } finally {
       // the connection still stands, so the device goes back on it
-      await _answered(takenOff: takenOff || !ended);
+      unawaited(_answered(takenOff: takenOff || !ended));
       if (!ended) unawaited(serversChanged());
     }
   });
@@ -139,22 +139,23 @@ class PushRegistration {
       TraceLogger.instance.warn('push', 'a server did not answer before the sign-out', error: e.runtimeType, stackTrace: st);
     }
     if (takenOff) _registered = false;
-    await _answered(takenOff: takenOff);
+    unawaited(_answered(takenOff: takenOff));
   }
 
-  /// A take-off begins: until its answer is there, a restart gives up the address.
+  /// A take-off begins: until its answer is there, a restart gives up the address. A storage that does not answer holds
+  /// nobody up, and counts as one that names an address.
   Future<void> _asking() async {
-    await _remembered;
     _untold++;
-    await _remember();
+    await _remembered.then((_) => _remember()).timeout(NetTimeouts.leaving, onTimeout: () => _registered = true);
   }
 
   /// A take-off ended. A server that could not be told holds an address the device gives up, and nobody waits for that.
   Future<void> _answered({required bool takenOff}) async {
     _untold--;
     if (!takenOff) _stale = true;
-    await _remember();
+    final kept = _remember();
     if (_stale) unawaited(_giveUpAddress());
+    await kept;
   }
 
   /// Reads what the app before this start left to do. A store that cannot be read counts as left to do.
