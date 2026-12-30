@@ -6,7 +6,7 @@ begin;
 select plan(87);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
-  select ('00000000-0000-4000-8000-00001552' || lpad(n::text, 4, '0'))::uuid;
+  select ('00000000-0000-4000-8000-00001553' || lpad(n::text, 4, '0'))::uuid;
 $$;
 create function pg_temp.act_as(n int) returns void language sql as $f$
   select set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(n), 'role', 'authenticated')::text, true);
@@ -56,10 +56,10 @@ exception when check_violation then get stacked diagnostics rule = constraint_na
 $f$;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
-select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'own1552-' || n || '@example.test', '', now(), now(), now()
+select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'own1553-' || n || '@example.test', '', now(), now(), now()
   from generate_series(1, 6) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions) values
-  (pg_temp.u(101), 'Own hours 1552', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
+  (pg_temp.u(101), 'Own hours 1553', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
    '{"workspaceOverview": true, "standaloneInvoicing": true, "purchases": true, "projectTime": true, "projectMilestones": true, "projectMetrics": true, "billingCustomers": true, "invoicing": true}',
    '{"co_owner": ["issueInvoices", "recordProjectTime"], "admin": ["viewFinances"], "member": ["recordProjectTime"]}');
 -- 201 the owner, 202 who invoices and is on the team without a rate, 203 on the team with a rate, 204 on the team without one, 205 not

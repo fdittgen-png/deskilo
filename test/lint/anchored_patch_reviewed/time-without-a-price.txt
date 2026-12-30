@@ -1,7 +1,7 @@
 # restates two functions from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry
 # the earlier patches, the one of 1527 that reads a member's own work through project_own_work too. Compared with those snapshots
 # only these lines differ: project_work_v1 takes "billable" of new time and the price of time that becomes billable, and
-# project_member_time takes time without a rate and says whether there is one. pgTAP 1552 runs what is new; 1381, 1392, 1398, 1407,
+# project_member_time takes time without a rate and says whether there is one. pgTAP 1553 runs what is new; 1381, 1392, 1398, 1407,
 # 1415, 1420, 1438, 1445 and 762 what stood.
-project_work_v1@1552
-project_member_time@1552
+project_work_v1@1553
+project_member_time@1553
