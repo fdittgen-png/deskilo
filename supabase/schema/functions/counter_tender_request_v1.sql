@@ -14,6 +14,7 @@ declare
   v_part int;
   v_tender public.counter_tenders;
   v_held bigint;
+  v_no jsonb;
   v_result jsonb;
 begin
   v_me := public.counter_actor(p_workspace_id);
@@ -38,6 +39,12 @@ begin
   select coalesce(sum(t.amount_minor), 0) into v_held from public.counter_tenders t where t.receipt_id = v_rec.id and t.state in ('requested', 'accepted');
   if v_held + p_amount_minor > coalesce(v_rec.total_minor, 0) then
     raise exception 'the tenders would exceed the total' using errcode = 'DKL06', detail = 'tender_sum';
+  end if;
+  -- the sale is asked before the card is: what the finalize would refuse is said now, in the same words
+  v_no := public.counter_sale_check(p_workspace_id, v_me, v_rec, p_amount_minor,
+    exists (select 1 from public.counter_tenders t where t.receipt_id = v_rec.id and t.kind = 'card' and t.state = 'accepted'));
+  if v_no is not null then
+    raise exception '%', v_no ->> 'message' using errcode = v_no ->> 'code', detail = coalesce(v_no ->> 'detail', ''), hint = coalesce(v_no ->> 'hint', '');
   end if;
   select coalesce(max(t.part), 0) + 1 into v_part from public.counter_tenders t where t.receipt_id = v_rec.id;
   insert into public.counter_tenders (workspace_id, receipt_id, part, kind, amount_minor, state, provider_key, request_id, offered_revision, recorded_by_member_id)
