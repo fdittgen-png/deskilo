@@ -113,7 +113,7 @@ select is((select issue_date::text || ' ' || (created_datetime >= now()) from pu
 select is(pg_temp.as_(5, 'select public.stuck_business_days_v1()::text'), '[]', 'no day is stuck');
 create function pg_temp.breaks() returns trigger language plpgsql as $f$ begin raise exception 'synthetic' using errcode = 'DKX99'; end $f$;
 create trigger zz_breaks before insert or update on public.billing_runs for each row execute function pg_temp.breaks();
-select pg_temp.as_(1, format('select ''ok'' from public.set_workspace_clock_v1(%L, ''2026-02-01T16:30'', %s) x', pg_temp.u(101), pg_temp.rev()));
+select pg_temp.as_(1, format('select ''set'' from public.set_workspace_clock_v1(%L, ''2026-02-01T16:30'', %s) x', pg_temp.u(101), pg_temp.rev()));
 select is(pg_temp.as_(1, format('select x -> ''stopped'' ->> ''day'' from public.workspace_day_run_v1(%L) x', pg_temp.u(101))), '2026-02-01', 'the next day stops');
 select is(pg_temp.as_(5, 'select (x - ''workspace_id'' - ''reason'')::text from jsonb_array_elements(public.stuck_business_days_v1()) x'),
   '{"day": "2026-02-01", "job": "deskilo-billing-invoices", "code": "DKX99", "name": "January 1"}', 'the platform owner reads which business stands still, on which day, for which job, and nothing it holds');
