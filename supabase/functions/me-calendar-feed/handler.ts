@@ -17,6 +17,8 @@ export type FeedItem = {
   all_day?: boolean | null;
   title?: string | null;
   business?: string | null;
+  /** Where in the business or outside it the date takes place, when it says so. */
+  place?: string | null;
 };
 export type Feed = { detail: string; items: FeedItem[] };
 
@@ -124,7 +126,8 @@ export function calendarText(items: FeedItem[], now: Date): string {
       lines.push(`DTSTART:${instant(item.start)}`, `DTEND:${instant(item.start)}`);
     }
     lines.push(`SUMMARY:${escapeText(item.title ?? "")}`);
-    if (item.business) lines.push(`LOCATION:${escapeText(item.business)}`);
+    const where = [item.place, item.business].filter((w) => w).join(", ");
+    if (where) lines.push(`LOCATION:${escapeText(where)}`);
     lines.push(timed ? "TRANSP:OPAQUE" : "TRANSP:TRANSPARENT", "END:VEVENT");
   }
   lines.push("END:VCALENDAR");

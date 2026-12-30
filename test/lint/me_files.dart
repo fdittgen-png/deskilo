@@ -53,6 +53,7 @@ const List<String> meHanded = [
   'lib/features/money/presentation/widgets/finance_claim_state.dart',
   'lib/features/money/presentation/widgets/finance_continue_payment.dart',
   'lib/features/money/presentation/widgets/finance_document_views.dart',
+  'lib/features/money/presentation/widgets/finance_invoice_peek.dart',
   'lib/features/money/presentation/widgets/finance_selection_bar.dart',
   'lib/features/money/presentation/widgets/finance_selection_confirm.dart',
   'lib/features/money/presentation/widgets/finances_lists.dart',
