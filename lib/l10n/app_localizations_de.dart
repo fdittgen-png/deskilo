@@ -55393,6 +55393,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein ausgetretenes Mitglied kommt als neues Mitglied zurück: Setzen Sie es auf aktiv, um es wieder aufzunehmen.';
 
   @override
+  String get refusalMemberWaitsForJoinDecision =>
+      'Diese Person wartet auf ihre Aufnahme. Darüber entscheidet die Beitrittsanfrage unter den Anfragen.';
+
+  @override
   String get refusalMoneyLocaleLocked =>
       'Währung und Land stehen fest, sobald dieser Space ein Dokument ausgestellt oder Geld erfasst hat. Es wurde nichts gespeichert.';
 

@@ -223,6 +223,7 @@ Quiere saber dónde está cada ajuste y quién puede cambiarlo.
 
 - Quien tiene el derecho de gestionar miembros pausa una membresía, la reactiva y cambia la suscripción. Si su empresa hace confirmar un cambio así, este espera hasta que alguien haya decidido. Lo que ocurre cuando se acaban los días y la copropiedad corresponden al propietario. Los administradores fijan los límites de reserva.
 - La membresía de un propietario no se pausa: antes traspasa la empresa. La cuenta de un propietario o de un copropietario no se convierte en quiosco.
+- Quien espera ser admitido lo es por la decisión de ingreso. Lo mismo vale para quien se fue y es readmitido: si su empresa hace confirmar los ingresos, espera entre las solicitudes, y quien lo pidió no decide solo. Una vez admitido, tiene lo que tiene un miembro nuevo. Si se rechaza la solicitud, su ficha queda como estaba.
 - Nunca puede cambiar sus propios límites ni su copropiedad.
 - La mayoría de estas filas solo se ofrecen para miembros activos.
 

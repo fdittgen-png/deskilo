@@ -133,6 +133,7 @@ void wireDecisionEffects(
     await _applyTerms(e, workspaces);
     switch (e.type) {
       case EventType.memberJoin:
+        await _letInAgain(e, workspaces);
         await memberStatus(e.subjectMemberId, MemberStatus.active);
       case EventType.reservationDelete:
         cancel(e.payload['reservation_id'] as String? ?? e.reservationId,
@@ -251,6 +252,32 @@ void _wireStatusRequests(FakeEventRepository events, FakeWorkspaceRepository wor
   }
 
   workspaces
+    ..askReturn = ((memberId) async {
+      if (!events.policies.any((p) => p.eventType == EventType.memberJoin.dbName)) {
+        await workspaces.letInAsNew(memberId);
+        return null;
+      }
+      final id = 'return-${events.events.length + 1}';
+      events.events.add(WorkspaceEvent(
+        id: id,
+        workspaceId: events.workspaceId,
+        type: EventType.memberJoin,
+        action: EventAction.submitted,
+        actorMemberId: events.respondingMemberId,
+        subjectMemberId: memberId,
+        payload: const {'as_admin': false, 'claimed': false, 'returning': true},
+        status: EventStatus.pending,
+        createdAt: now(),
+      ));
+      await workspaces.applyMemberStatus(memberId, MemberStatus.pending);
+      try {
+        await events.respond(id, accept: true);
+      } on PostgrestException catch (e) {
+        // this yes is not the asking person's to give: somebody else decides
+        if (!const {DkCode.dkn01, '42501'}.contains(e.code)) rethrow;
+      }
+      return workspaces.memberRow(memberId)?.status == MemberStatus.pending ? id : null;
+    })
     ..askStatusChange = ((memberId, {required before, required after}) {
       if (!confirmed()) return null;
       final waiting = events.events.where(
@@ -286,12 +313,26 @@ Future<void> _plannedPauseDecided(
   }
 }
 
+/// Lets the person of the accepted request [e] in as a new member when they left before and wait to be let in again.
+Future<void> _letInAgain(WorkspaceEvent e, FakeWorkspaceRepository workspaces) async {
+  if (e.payload['returning'] != true) return;
+  if (workspaces.memberRow(e.subjectMemberId)?.status != MemberStatus.pending) return;
+  await workspaces.letInAsNew(e.subjectMemberId);
+}
+
 /// Gives the person of the accepted request [e] the share or the status it asked for; any other request changes neither.
 Future<void> _applyTerms(WorkspaceEvent e, FakeWorkspaceRepository workspaces) async {
   if (e.type == EventType.subscriptionChange) await _applyShare(e, workspaces);
   if (e.type != EventType.memberStatusChange || e.payload.containsKey('change_id')) return;
   final after = MemberStatus.values.where((s) => s.name == e.payload['after']).firstOrNull;
-  if (after != null) await workspaces.applyMemberStatus(e.subjectMemberId, after);
+  final now = workspaces.memberRow(e.subjectMemberId)?.status;
+  // whoever waits, or waited when this was asked, is let in by the join decision alone
+  if (after == null || now == MemberStatus.pending || e.payload['before'] == MemberStatus.pending.name) return;
+  if (now == MemberStatus.exited && after == MemberStatus.active) {
+    await workspaces.askReturn?.call(e.subjectMemberId);
+  } else {
+    await workspaces.applyMemberStatus(e.subjectMemberId, after);
+  }
 }
 
 /// Gives the person of the accepted request [e] the share it asked for.

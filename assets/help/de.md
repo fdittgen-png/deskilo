@@ -8170,6 +8170,7 @@ Sie möchten wissen, welche Einstellung wo liegt und wer sie ändern darf.
 
 - Wer das Recht hat, Mitglieder zu verwalten, pausiert eine Mitgliedschaft, reaktiviert sie und ändert das Abo. Lässt Ihr Unternehmen eine solche Änderung bestätigen, wartet sie, bis jemand darüber entschieden hat. Was geschieht, wenn die Tage aufgebraucht sind, und die Mit-Inhaberschaft liegen beim Inhaber. Administratoren legen die Buchungslimits fest.
 - Die Mitgliedschaft eines Inhabers wird nicht pausiert: Er übergibt das Unternehmen zuerst. Das Konto eines Inhabers oder Mit-Inhabers wird kein Kiosk-Gerät.
+- Wer auf die Aufnahme wartet, wird durch die Entscheidung über den Beitritt aufgenommen. Das gilt auch für jemanden, der ausgetreten ist und zurückgeholt wird: Lässt Ihr Unternehmen Beitritte bestätigen, wartet die Person bei den Anfragen, und wer gefragt hat, entscheidet nicht allein. Nach der Aufnahme hat sie, was ein neues Mitglied hat. Wird die Anfrage abgelehnt, bleibt ihr Eintrag, wie er war.
 - Ihre eigenen Limits oder Ihre eigene Mit-Inhaberschaft können Sie nie ändern.
 - Die meisten dieser Zeilen gibt es nur bei aktiven Mitgliedern.
 

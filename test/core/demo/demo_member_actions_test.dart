@@ -59,6 +59,64 @@ void main() {
     expect(person(other).status, MemberStatus.active);
   });
 
+  test('who waits to be let in, or left and is taken back, is let in by the join decision', () async {
+    open(DemoPersona.admin);
+    final rule = fixture.events.policies.first;
+    fixture.events.policies.removeWhere((p) => p.eventType == EventType.memberJoin.dbName);
+    final id = ordinary().id;
+    await fixture.workspaces.applyMemberStatus(id, MemberStatus.pending);
+    for (final status in [MemberStatus.active, MemberStatus.paused, MemberStatus.exited]) {
+      await expectLater(fixture.workspaces.updateMemberStatus(id, status), _refusedWith(DkCode.dkm02));
+    }
+    // no joining is confirmed: at once
+    await fixture.workspaces.applyMemberStatus(id, MemberStatus.exited);
+    await fixture.workspaces.updateMemberStatus(id, MemberStatus.active);
+    expect(person(id).status, MemberStatus.active);
+    // joining is confirmed: one request, which whoever asked does not decide
+    fixture.events.policies.add(rule.copyWith(eventType: EventType.memberJoin.dbName));
+    await fixture.workspaces.applyMemberStatus(id, MemberStatus.exited);
+    await expectLater(
+      fixture.workspaces.updateMemberStatus(id, MemberStatus.active),
+      throwsA(isA<PendingValidationException>()),
+    );
+    expect(person(id).status, MemberStatus.pending);
+    const kinds = {EventType.memberJoin, EventType.memberStatusChange};
+    final asked = fixture.events.events.where((e) => e.isPending && e.subjectMemberId == id && kinds.contains(e.type));
+    expect(asked.map((e) => e.type), [EventType.memberJoin]);
+  });
+
+  test('a declined return leaves the person as they were, an accepted one lets a new member in', () async {
+    open(DemoPersona.admin);
+    final rule = fixture.events.policies.first;
+    fixture.events.policies
+      ..removeWhere((p) => p.eventType == EventType.memberJoin.dbName)
+      ..add(rule.copyWith(eventType: EventType.memberJoin.dbName));
+    final all = [fixture.workspaces.myMember, ...fixture.workspaces.otherMembers];
+    final owner = all.firstWhere((m) => m.isOwner).id;
+    final id = ordinary().id;
+    final others = fixture.workspaces.otherMembers;
+    final at = others.indexWhere((m) => m.id == id);
+    for (final accept in [false, true]) {
+      others[at] = others[at].copyWith(isAdmin: true, status: MemberStatus.pending);
+      fixture.events.events.add(
+        WorkspaceEvent(
+          id: 'return-$accept',
+          workspaceId: fixture.events.workspaceId,
+          type: EventType.memberJoin,
+          action: EventAction.submitted,
+          actorMemberId: owner,
+          subjectMemberId: id,
+          payload: const {'returning': true},
+          status: EventStatus.pending,
+          createdAt: DateTime.now(),
+        ),
+      );
+      await fixture.events.respond('return-$accept', accept: accept);
+      expect(person(id).status, accept ? MemberStatus.active : MemberStatus.exited);
+      expect(person(id).isAdmin, !accept, reason: 'a right of before ends when they are let in');
+    }
+  });
+
   test('an owner is not paused, and who left is not either', () async {
     open(DemoPersona.admin);
     final all = [fixture.workspaces.myMember, ...fixture.workspaces.otherMembers];

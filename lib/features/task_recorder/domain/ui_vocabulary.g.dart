@@ -23303,6 +23303,7 @@ const Set<String> uiLabelKeys = {
   'refusalLinkedServersTooMany',
   'refusalMasterReference',
   'refusalMemberReturnsAsNew',
+  'refusalMemberWaitsForJoinDecision',
   'refusalMoneyLocaleLocked',
   'refusalMoveCodeMember',
   'refusalMoveCodeReplaced',

@@ -8170,6 +8170,7 @@ Vous voulez savoir quel réglage se trouve où, et qui peut le modifier.
 
 - Toute personne qui a le droit de gérer les membres met une adhésion en pause, la réactive et change l'abonnement. Si votre entreprise fait confirmer un tel changement, il attend que quelqu'un ait décidé. Ce qui se passe quand les jours sont épuisés et la copropriété relèvent du propriétaire. Les administrateurs fixent les limites de réservation.
 - L'adhésion d'un propriétaire n'est pas mise en pause : il transmet d'abord l'entreprise. Le compte d'un propriétaire ou d'un copropriétaire ne devient pas une borne.
+- Qui attend d'être admis l'est par la décision d'adhésion. Il en va de même pour une personne partie que l'on reprend : si votre entreprise fait confirmer les adhésions, elle attend parmi les demandes, et la personne qui a demandé ne décide pas seule. Une fois admise, elle a ce qu'a un nouveau membre. Si la demande est refusée, sa fiche reste comme elle était.
 - Vous ne pouvez jamais modifier vos propres limites ni votre propre copropriété.
 - La plupart de ces lignes ne sont proposées que pour les membres actifs.
 

@@ -55453,6 +55453,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un membre parti revient comme nouveau membre : rendez-le actif pour l’accueillir de nouveau.';
 
   @override
+  String get refusalMemberWaitsForJoinDecision =>
+      'Cette personne attend d’être admise. C’est sa demande d’adhésion, parmi les demandes, qui l’admet ou la refuse.';
+
+  @override
   String get refusalMoneyLocaleLocked =>
       'La devise et le pays sont figés dès que l\'espace a émis un document ou enregistré de l\'argent. Rien n\'a été enregistré.';
 

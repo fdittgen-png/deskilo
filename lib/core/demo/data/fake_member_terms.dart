@@ -136,10 +136,17 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
       if (requestId != null) _statusAnswers[requestId] = (memberId: memberId, status: status, eventId: eventId);
     }
 
+    _refuseWaiting(memberId);
     _refuseOwner(memberId);
     final before = _statusOf(memberId);
     if (before == MemberStatus.exited && status == MemberStatus.paused) {
       throw const PostgrestException(message: 'a member who left comes back as a new member', code: DkCode.dkm01);
+    }
+    if (askReturn case final takeBack? when before == MemberStatus.exited && status == MemberStatus.active) {
+      final eventId = await takeBack(memberId);
+      keep(eventId);
+      if (eventId != null) throw PendingValidationException(eventId);
+      return;
     }
     final leaves = _leaves(before, status);
     if (leaves && leavingNeedsValidator) {
@@ -161,6 +168,24 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
   /// Whether the change from [before] to [after] ends a membership.
   static bool _leaves(MemberStatus? before, MemberStatus after) =>
       after == MemberStatus.exited && (before == MemberStatus.active || before == MemberStatus.paused);
+
+  /// Refuses a change of the status of somebody who waits to be let in: the join decision lets them in.
+  void _refuseWaiting(String memberId) {
+    if (_statusOf(memberId) != MemberStatus.pending) return;
+    throw const PostgrestException(
+      message: 'whoever waits to be let in is let in by the join decision',
+      code: DkCode.dkm02,
+    );
+  }
+
+  /// Lets [memberId] in again as a new member: with a new member's share and none of the rights of before.
+  Future<void> letInAsNew(String memberId) async {
+    Member fresh(Member m) => m.copyWith(isAdmin: false, coOwner: CoOwnerStatus.none, subscriptionPct: 100);
+    if (myMember.id == memberId) myMember = fresh(myMember);
+    final i = otherMembers.indexWhere((m) => m.id == memberId);
+    if (i >= 0) otherMembers[i] = fresh(otherMembers[i]);
+    await applyMemberStatus(memberId, MemberStatus.active);
+  }
 
   /// Refuses a change of the status of an owner, who hands the business over first.
   void _refuseOwner(String memberId) {
@@ -308,6 +333,7 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
     String requestId,
   ) async {
     demoRequireRight(this, WorkspacePermission.manageMembers);
+    _refuseWaiting(memberId);
     _refuseOwner(memberId);
     if (from.isBefore(termToday)) throw MemberTermDateRefused(termToday);
     final group = 'pause-${memberTermChanges.length + 1}';
