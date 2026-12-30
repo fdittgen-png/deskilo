@@ -131,4 +131,4 @@ grant execute on function public.till_vat_days_v1(uuid, date, date) to authentic
 revoke execute on function public.till_sale_years_v1(uuid) from public, anon;
 grant execute on function public.till_sale_years_v1(uuid) to authenticated;
 
-select public.set_deskilo_schema_version(1546);
+select public.set_deskilo_schema_version(1547);

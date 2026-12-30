@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The VAT report holds the till as the return does. The pgTAP file 1546_till_days_of_the_return.sql proves that the days it pins come
+// The VAT report holds the till as the return does. The pgTAP file 1547_till_days_of_the_return.sql proves that the days it pins come
 // to the return's amounts at each rate; here the list is made of that very answer, beside the invoice of the same month that was
 // paid at the till.
 import 'dart:convert';
@@ -32,7 +32,7 @@ import 'till_in_returns_fake.dart';
 
 /// The answer of the server the database test pins, between its two marks.
 TillVatDays _pinned() {
-  final sql = File('supabase/tests/database/1546_till_days_of_the_return.sql').readAsStringSync();
+  final sql = File('supabase/tests/database/1547_till_days_of_the_return.sql').readAsStringSync();
   final marked = sql.split('-- MONTH\n')[1].split('-- END OF MONTH')[0].trim();
   return tillVatDaysOf(jsonDecode(marked.substring(1, marked.length - 1)));
 }
