@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { wayOf } from './acts.mjs';
 import { Book } from './book.mjs';
 import { daysOf, live, minuteOf, Tally } from './days.mjs';
 import { giveWay, overdue } from './others.mjs';
@@ -14,6 +15,7 @@ import { assertTestBusiness, assertTestName } from './guard.mjs';
 import { personCalled, personIn } from './people.mjs';
 import { count, countTable, readScenario } from './reader.mjs';
 import { plannedBusinesses } from './setup.mjs';
+import { goodsOf, priceOf } from './trade.mjs';
 
 const CALENDAR = ['ID', 'Date', 'Start', 'End', 'Space', 'Action', 'Party', 'Detail', 'Link', 'Qty', 'Unit', 'Resources', 'People and contacts'];
 
@@ -203,6 +205,27 @@ test('a kind without a way is counted and named, and no business is opened for i
   const tally = await live({ book, log: assert.fail }, [{ id: 'BA' }], days, { Quote: assert.fail });
   assert.match(String(tally), /^PO +done 0, no way yet 1\nQuote +done 1, no way yet 0$/);
   assert.equal(String(new Tally()), '');
+});
+
+test('goods are ordered at the price before VAT of their bill, and only what the book knows an invoice of is paid', () => {
+  const Documents = [['ID', 'Seller', 'Buyer', 'Description', 'EUR', 'CCY', 'Link'], [
+    ['F1', 'Mill', 'BA', 'Flour × 10', 30, 'EUR', 'L1'], ['F2', 'BA', 'Ada', 'Bread', 5, 'EUR', 'L2']]];
+  const file = { ...town([['E1', '2031-01-02', '08:00', 'BA', 'Document', 'F2 · Bread']]), Documents };
+  const order = { id: 'O1', kind: 'PO', business: 'BA', link: 'L1', qty: 10, detail: 'Flour' };
+  const goods = goodsOf(file, order);
+  assert.deepEqual([goods.supplier, goods.item, goods.quantity, goods.number], ['Mill', 'Flour', '10', 'F1']);
+  assert.equal(priceOf(goods, { outfit: { identity: { vatId: 'X' } } }), '2.50');
+  assert.equal(priceOf(goods, { outfit: { identity: {} } }), '3.00');
+  assert.throws(() => priceOf({ gross: 1, quantity: '3' }, { outfit: {} }), /more than two decimals/);
+
+  const plan = { id: 'BA' };
+  const paid = { id: 'S1', kind: 'Settlement', business: 'BA', detail: 'F2 · card' };
+  const book = { of: (id) => (id === 'E1' ? { state: 'done', gave: { number: 'INV-1' } } : undefined) };
+  assert.ok(wayOf({ book, file }, { line: paid, plan }));
+  assert.equal(wayOf({ book: { of: () => undefined }, file }, { line: paid, plan }), null); // nothing to pay yet
+  assert.ok(wayOf({ file }, { line: order, plan }));
+  assert.equal(wayOf({ file }, { line: { ...order, qty: 3 }, plan }), null); // no bill says what they cost
+  assert.equal(wayOf({ file }, { line: { kind: 'Stock', detail: 'Issue' }, plan }), null);
 });
 
 test('a customer who is a person of the business is written down as one, any other as a company', () => {

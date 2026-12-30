@@ -3,14 +3,8 @@
 // How each kind of line of the scenario is done in the app, by the person it belongs to. An act gets the line and the
 // plan of its business, and keeps what the app gave under the ID of the line in the book.
 import { codeOf, join, joinRecords, letIn, personCalled } from './people.mjs';
-import { enter, openAccount } from './setup.mjs';
-
-/** The owner of the business of [plan], standing in it. */
-export async function ownerOf(context, plan) {
-  const person = await openAccount(context, plan.owner);
-  if (person.inside !== plan.name) await enter(person, context, plan.name);
-  return person;
-}
+import { ownerOf } from './standing.mjs';
+import { bill, documentOf, goodsOf, invoice, match, order, pays, receive, settle } from './trade.mjs';
 
 /** Opens what the owner may do for the member called [name]: their page, from the list of the members. */
 async function manageMember(app, t, name) {
@@ -24,8 +18,32 @@ async function manageMember(app, t, name) {
   await app.idle();
 }
 
-/** Each kind that has a way, with what is done for one of its lines. */
+/** Whether [line] is the bill of a supplier, of the business of [plan] or of one that is not in the town. */
+const buys = ({ file }, { line, plan }) => documentOf(file, line)?.Buyer === plan.id;
+
+/** Whether [line] sells what an invoice with a line of text can say: a pass and a class have a sale of their own. */
+const invoices = ({ file }, { line, plan }) => {
+  const doc = documentOf(file, line);
+  return doc?.Seller === plan.id && doc.CCY === 'EUR' && /association dues|^Lease/.test(doc.Description);
+};
+
+/** What [context] can do for the line of [the], or null: a kind may have a way for some of its lines only. */
+export function wayOf(context, the, acts = ACTS) {
+  if (!Object.hasOwn(acts, the.line.kind)) return null;
+  const way = acts[the.line.kind];
+  return typeof way === 'function' ? way : way.find(({ can }) => can(context, the))?.act ?? null;
+}
+
+/** Each kind that has a way, with what is done for one of its lines: one act, or the first of several that can do it. */
 export const ACTS = {
+  PO: [{ can: ({ file }, { line }) => !!goodsOf(file, line), act: order }],
+  // what a sale takes from the stock is no step of its own yet
+  Stock: [{ can: ({ file }, { line }) => line.detail === 'Receipt' && !!goodsOf(file, line), act: receive }],
+  Document: [{ can: buys, act: bill }, { can: invoices, act: invoice }],
+  'Supplier bill': [{ can: buys, act: bill }],
+  Settlement: [{ can: pays, act: settle }],
+  'Bank match': [{ can: pays, act: match }],
+
   /** The balance at the beginning came with the setup, as the first statement of the bank. */
   Opening: ({ book }, { line }) => book.once(line.id, {
     look: async () => null,

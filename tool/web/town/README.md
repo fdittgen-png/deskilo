@@ -37,7 +37,9 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
 - **rules.mjs** says how a business asks for its money: the days to pay, the series of its credit notes, when reminders
   are due, and the passes it sells.
 - **days.mjs** lives the days in order, one business after the other, and counts the kinds of line that have no way yet;
-  **acts.mjs** holds the way of each kind.
+  **acts.mjs** holds the way of each kind, and says for which of its lines there is one.
+- **trade.mjs** orders goods, takes them in, records and approves the bills, issues invoices, and reads the payments of a
+  day in as one statement; a payment has a way only once the book knows the number of its invoice.
 - **others.mjs** looks who waits for memory on this computer. `live` asks between two lines: when a job over 2900 MB has
   waited for 5 minutes, or any other for 10, it closes the browser, gives the booking back and goes on when there is a
   place again. `setup` asks between two businesses and ends with exit code 75; the next run goes on from the book. The

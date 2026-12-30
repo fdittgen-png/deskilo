@@ -3,7 +3,7 @@
 // Lives the days of the scenario: one day after the other, on each day one business after the other, each line by the
 // person it belongs to. How a kind of line is done stands in ACTS (acts.mjs); a kind that has no way there yet is
 // counted and named at the end, never passed over.
-import { ACTS } from './acts.mjs';
+import { ACTS, wayOf } from './acts.mjs';
 import { chooseDate, enter, openAccount } from './setup.mjs';
 
 /** The minute of the day in "07:15". */
@@ -48,23 +48,29 @@ export async function live(context, plans, days, acts = ACTS) {
   const tally = new Tally();
   for (const { date, id, lines } of days) {
     const plan = plans.find((p) => p.id === id);
-    const todo = lines.filter((line) => {
-      const way = Object.hasOwn(acts, line.kind);
-      if (!way || book.of(line.id)?.state === 'done') tally.add(line.kind, way ? 'done' : 'open');
-      return way && book.of(line.id)?.state !== 'done';
-    });
-    if (!todo.length) continue;
+    const ready = (line) => book.of(line.id)?.state === 'done' || wayOf(context, { line, plan, all: lines }, acts);
+    // a payment has a way only once its invoice is there, so what is open is asked again when its turn comes
+    if (!lines.some((line) => book.of(line.id)?.state !== 'done' && ready(line))) {
+      for (const line of lines) tally.add(line.kind, ready(line) ? 'done' : 'open');
+      continue;
+    }
+    const todo = lines.filter((line) => book.of(line.id)?.state !== 'done');
+    let done = lines.length - todo.length;
+    for (const line of lines) if (!todo.includes(line)) tally.add(line.kind, 'done');
     await context.giveWay();
     const owner = await openAccount(context, plan.owner);
     await enter(owner, context, plan.name);
     // One moment for the whole day: each choice of a time is a page of its own, and no line needs a minute of its own.
     await chooseDate(context, owner, plan, { date, minute: minuteOf(todo[0].start), id: 'day/' + id + '/' + date });
     for (const line of todo) {
+      const act = wayOf(context, { line, plan, all: lines }, acts);
+      if (!act) { tally.add(line.kind, 'open'); continue; }
       await context.giveWay(); // an act asks for its windows itself, so none is missed after a break
-      await acts[line.kind](context, { line, plan });
+      await act(context, { line, plan, all: lines });
       tally.add(line.kind, 'done');
+      done++;
     }
-    log(date + ' ' + id + ': ' + todo.length + ' of ' + lines.length + ' lines done');
+    log(date + ' ' + id + ': ' + done + ' of ' + lines.length + ' lines done');
   }
   return tally;
 }

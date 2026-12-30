@@ -1,0 +1,227 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// How a business of the town buys, bills and is paid: orders with their goods and bills, bills without goods, invoices,
+// and the payments on the statement of the bank. The amounts are those of the scenario, tax included.
+import { open, readStatement, startOver } from '../walk/ways.mjs';
+import { personIn } from './people.mjs';
+import { table } from './reader.mjs';
+import { ownerOf } from './standing.mjs';
+
+/** The usual rate, which the prices of a business that charges VAT have in them. */
+const USUAL_RATE = 1.2;
+
+/** The document that [line] of the scenario [file] names, such as "F00001 · Dues", or undefined. */
+export function documentOf(file, line) {
+  const number = /^F\d+/.exec(line.detail ?? '')?.[0];
+  return number && table(file, 'Documents').find((d) => d.ID === number);
+}
+
+/** The bill for the goods that [line], an order or its delivery, moves: {supplier, item, quantity, gross, number}, or undefined. */
+export function goodsOf(file, line) {
+  const quantity = String(Math.abs(Number(line.qty)));
+  const bill = table(file, 'Documents').find((d) =>
+    d.Link === line.link && d.Buyer === line.business && d.Description.endsWith(' × ' + quantity));
+  return bill && { supplier: bill.Seller, item: bill.Description.split(' × ')[0], quantity, gross: Number(bill.EUR), number: bill.ID };
+}
+
+/** The price of one piece without VAT, as an order asks for it; who charges no VAT orders at the whole price. */
+export function priceOf({ gross, quantity }, plan) {
+  const net = gross / Number(quantity) / (plan.outfit.identity?.vatId ? USUAL_RATE : 1);
+  if (Math.abs(net * 100 - Math.round(net * 100)) > 1e-6) throw new Error('a price of ' + net + ' has more than two decimals');
+  return net.toFixed(2);
+}
+
+/** The order for goods that belongs to [line], from the lines [all] of the same day and business. */
+const orderOf = (all, line) => all.find((l) => l.kind === 'PO' && l.link === line.link);
+
+/** What a step asks when nobody knows whether it was done: a second bill or invoice would be worse than a stop. */
+const byHand = (line) => async () => { throw new Error(line.id + ': it is not known whether this was done; look at the pages by hand'); };
+
+/** Opens the page of the order [number] from the list of the orders. */
+async function openOrder(app, t, number) {
+  await open(app, [t('navPurchasesGroup')], t('purchaseOrdersTitle'));
+  await app.tap(number);
+}
+
+/** Orders the goods of [line] at their supplier and marks the order as sent. */
+export async function order(context, { line, plan }) {
+  const { book, t, file } = context;
+  const goods = goodsOf(file, line);
+  const owner = await ownerOf(context, plan);
+  await book.once(line.id, {
+    look: byHand(line),
+    act: () => owner.step('orders ' + goods.quantity + ' of "' + goods.item + '" at "' + goods.supplier + '"', async (app) => {
+      await open(app, [t('navPurchasesGroup')], t('purchaseOrdersTitle'));
+      await app.tap(t('purchaseOrderNew'));
+      await app.choose(t('purchaseOrderSupplier'), goods.supplier);
+      await app.choose(t('purchaseOrderItem'), goods.item, { nth: -1 });
+      await app.fill(t('purchasesQuantity'), goods.quantity, { nth: -1 });
+      await app.fill(t('purchaseOrderColumnPrice'), priceOf(goods, plan), { nth: -1 });
+      await app.tap(t('purchaseOrderSaveSent'));
+      await app.see(t('purchaseOrderReceive'));
+      const number = /\b[A-Z]{2,}-\d{4}-\d+\b/.exec((await app.words()).join('\n'))?.[0];
+      if (!number) throw new Error('the page of the order shows no number');
+      return { number };
+    }),
+  });
+}
+
+/** Records that the goods of [line] arrived, on the page of their order. */
+export async function receive(context, { line, plan, all }) {
+  const { book, t } = context;
+  const { number } = book.of(orderOf(all, line).id).gave;
+  const owner = await ownerOf(context, plan);
+  await book.once(line.id, {
+    look: () => owner.step('looks whether the goods of ' + number + ' are here', async (app) => {
+      await openOrder(app, t, number);
+      await app.idle();
+      return await app.has(t('purchaseOrderStateReceived')) ? { number } : null;
+    }),
+    act: () => owner.step('records the delivery of ' + number, async (app) => {
+      await openOrder(app, t, number);
+      await app.tap(t('purchaseOrderReceive'));
+      await app.tap(t('purchaseOrderReceiveSubmit'));
+      await app.see(t('bankOutRecordBill'));
+      return { number };
+    }),
+  });
+}
+
+/** Sends the open bill for approval; nobody else can decide here, so the owner approves it alone. */
+async function approve(owner, t) {
+  await owner.step('sends the bill for approval and approves it alone', async (app) => {
+    await app.tap(t('purchasesSubmitAction'));
+    await app.see(t('purchasesStatePending'));
+    await app.tap(t('decideAloneAction', { action: t('purchasesApproveAction') }));
+    await app.see(t('purchasesStateApproved'));
+  });
+}
+
+/** Records the supplier's bill that [line] names, from the order of its goods when there is one, and approves it. */
+export async function bill(context, { line, plan, all }) {
+  const { book, t, file } = context;
+  const doc = documentOf(file, line);
+  const ordered = / × \d+$/.test(doc.Description) && orderOf(all, line);
+  const owner = await ownerOf(context, plan);
+  await book.once(line.id, {
+    look: byHand(line),
+    act: async () => {
+      if (ordered) {
+        const { number } = book.of(ordered.id).gave;
+        await owner.step('records the bill ' + doc.ID + ' of the order ' + number, async (app) => {
+          await openOrder(app, t, number);
+          await app.tap(t('bankOutRecordBill'));
+          await app.fill(t('purchasesReference'), doc.ID);
+          await app.tap(t('purchasesSave'));
+          await app.see(t('purchaseOrderStateReceived')); // the open form hides the order under it
+          await app.tap(doc.ID);
+          await app.see(t('purchasesSubmitAction'));
+        });
+      } else {
+        await owner.step('records the bill ' + doc.ID + ' of "' + doc.Seller + '"', async (app) => {
+          await open(app, [t('navPurchasesGroup')], t('hubPurchasesTitle'));
+          await app.tap(t('purchaseEntryAdd'));
+          await app.tap(t('purchaseEntryUnpaid'));
+          await app.choose(t('purchaseBillOptional', { label: t('purchasesSupplier') }), doc.Seller);
+          await app.fill(t('purchasesReference'), doc.ID);
+          await app.fill(t('purchasesGross'), Number(doc.EUR).toFixed(2));
+          await app.tap(t('purchaseBillMore'));
+          await app.fill(t('purchasesDescription'), doc.Description);
+          await app.tap(t('purchasesSave'));
+          await app.see(t('purchaseEntryAdd'));
+          await app.tap(doc.ID);
+          await app.see(t('purchasesSubmitAction'));
+        });
+      }
+      await owner.expectAmount(t('purchasesTotal') + ':', Math.round(Number(doc.EUR) * 100));
+      await approve(owner, t);
+      return { bill: doc.ID };
+    },
+  });
+}
+
+/** Issues the invoice that [line] names to its customer; the number of the scenario stands in its text. */
+export async function invoice(context, { line, plan }) {
+  const { book, t, file } = context;
+  const doc = documentOf(file, line);
+  const customer = personIn(file, plan.id, doc.Buyer)?.name ?? doc.Buyer;
+  const owner = await ownerOf(context, plan);
+  await book.once(line.id, {
+    look: byHand(line),
+    act: () => owner.step('issues the invoice ' + doc.ID + ' to "' + customer + '"', async (app) => {
+      await open(app, [t('uxNavSales')], t('featureInvoicing'));
+      await app.tap(t('invoiceCreate'));
+      await app.idle();
+      if (await app.has(t('invoiceNewGoodsOrServices'))) await app.tap(t('invoiceNewGoodsOrServices')); // asked only when a month can be billed too
+      await app.choose(t('invoicingColCustomer'), customer);
+      await app.fill(t('standaloneInvoiceLineDescription'), doc.ID + ' ' + doc.Description, { nth: -1 });
+      await app.fill(t('standaloneInvoiceLineQuantity'), '1', { nth: -1 });
+      await app.choose(t('standaloneInvoiceLineUnit'), t('standaloneUnitPiece'), { nth: -1 });
+      await app.fill(t('standaloneInvoiceLinePrice'), Number(doc.EUR).toFixed(2), { nth: -1 });
+      await app.tap(t('standaloneInvoicePreview'));
+      await app.see(new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(doc.EUR));
+      await app.tap(t('standaloneInvoiceIssue'));
+      const said = await app.see(t('standaloneInvoiceIssued', { number: '' }).split('  ')[0].trim());
+      const number = /\b[A-Z]{2,}-\d{4}-\d+\b/.exec(said.text + '\n' + (await app.words()).join('\n'))?.[0];
+      if (!number) throw new Error('the page shows no number of the invoice');
+      return { number };
+    }),
+  });
+}
+
+/** The line that made the invoice which [line] pays. */
+const invoicedBy = (file, plan, line) => table(file, 'Calendar')
+  .map((row) => ({ id: row.ID, business: row.Space, kind: row.Action, detail: row.Detail }))
+  .find((l) => l.kind === 'Document' && l.business === plan.id && l.detail.startsWith(documentOf(file, line).ID));
+
+/** Whether [line] pays an invoice that the book knows with its number, in the money of the business. */
+export function pays({ book, file }, { line, plan }) {
+  const doc = documentOf(file, line);
+  return !!doc && doc.Seller === plan.id && doc.CCY === 'EUR' && !!book.of(invoicedBy(file, plan, line)?.id)?.gave?.number;
+}
+
+/** The payments of the day come as one statement: the first line of them brings it, the others are on it. */
+export async function settle(context, { line, plan, all }) {
+  const { book, t, file } = context;
+  const payments = all.filter((l) => l.kind === 'Settlement' && pays(context, { line: l, plan }));
+  const id = 'bank/' + plan.id + '/' + line.date;
+  await book.once(id, {
+    look: async () => null, // the app says of a statement it knows that it was imported before
+    act: async () => {
+      const owner = await ownerOf(context, plan);
+      await startOver(owner, t); // the page of the bank does not know the new invoices yet
+      await readStatement(owner, t, payments.map((l) => ({
+        date: l.date, amount: Number(documentOf(file, l).EUR).toFixed(2),
+        text: book.of(invoicedBy(file, plan, l).id).gave.number + ' ' + l.party,
+      })));
+      return { lines: payments.map((l) => l.id) };
+    },
+  });
+  if (!book.of(id).gave.lines.includes(line.id)) throw new Error(line.id + ': its payment is not on the statement of the day');
+  await book.once(line.id, { look: async () => null, act: async () => ({ by: id }) });
+}
+
+/** Confirms that the payments of the day settle their invoices, all of them at once. */
+export async function match(context, { line, plan, all }) {
+  const { book, t, file } = context;
+  const matches = all.filter((l) => l.kind === 'Bank match' && pays(context, { line: l, plan }));
+  const cents = matches.reduce((sum, l) => sum + Math.round(Number(documentOf(file, l).EUR) * 100), 0);
+  const id = 'match/' + plan.id + '/' + line.date;
+  await book.once(id, {
+    look: byHand(line),
+    act: async () => {
+      const owner = await ownerOf(context, plan);
+      await owner.step('confirms ' + matches.length + ' sure matches', async (app) => {
+        const total = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(cents / 100);
+        const confirm = t('bankSureConfirm', { count: matches.length, total });
+        await app.tap(confirm);
+        await app.see(t('bankBatchTitle'));
+        await app.tap(confirm); // the question's own button says the same
+        await app.see(t('bankLineMatched', { number: book.of(invoicedBy(file, plan, matches.at(-1)).id).gave.number }));
+      });
+      return { lines: matches.map((l) => l.id) };
+    },
+  });
+  if (!book.of(id).gave.lines.includes(line.id)) throw new Error(line.id + ': it was not among the matches of the day');
+  await book.once(line.id, { look: async () => null, act: async () => ({ by: id }) });
+}
