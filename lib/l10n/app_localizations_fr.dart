@@ -8097,6 +8097,35 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billPackages => 'Forfaits de jours';
 
   @override
+  String billPartDocuments(String amount) {
+    return 'Reste à payer sur les factures : $amount';
+  }
+
+  @override
+  String billPartNotAssigned(String amount) {
+    return 'Paiements et crédits pas encore utilisés pour une facture : $amount';
+  }
+
+  @override
+  String billPartNotInvoiced(String amount) {
+    return 'Pas encore facturé : $amount';
+  }
+
+  @override
+  String billPartRefund(String amount) {
+    return 'À rembourser sur les avoirs : $amount';
+  }
+
+  @override
+  String get billPartUnread =>
+      'Ce qui a été utilisé ce mois-ci et n’est pas encore facturé n’a pas pu être lu : aucun montant n’est affiché.';
+
+  @override
+  String billPartWaiting(String amount) {
+    return 'Payé et en attente d’approbation, encore compté comme à payer : $amount';
+  }
+
+  @override
   String billParticipation(String pct) {
     return 'Participation $pct';
   }

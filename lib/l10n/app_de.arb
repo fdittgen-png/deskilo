@@ -4278,6 +4278,55 @@
   "billOutstanding": "Offen",
   "billOverage": "{extra, plural, one{{extra} zusätzlicher halber Tag} other{{extra} zusätzliche halbe Tage}}",
   "billPackages": "Tagespakete",
+  "billPartDocuments": "Auf Rechnungen noch zu zahlen: {amount}",
+  "@billPartDocuments": {
+    "description": "Beside the balance of a month: what its invoices still ask, named where something else of the month is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartNotAssigned": "Zahlungen und Guthaben, die noch für keine Rechnung verwendet wurden: {amount}",
+  "@billPartNotAssigned": {
+    "description": "Beside the balance of a month: payments and credits that no invoice has used yet; they are taken off the balance. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartNotInvoiced": "Noch nicht berechnet: {amount}",
+  "@billPartNotInvoiced": {
+    "description": "Beside the balance of a month: what was used and is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartRefund": "Auf Gutschriften zurückzuzahlen: {amount}",
+  "@billPartRefund": {
+    "description": "Beside the balance of a month: what its credit notes still give back, named where something else of the month is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartUnread": "Was in diesem Monat genutzt und noch nicht berechnet wurde, konnte nicht gelesen werden. Deshalb wird kein Betrag angezeigt.",
+  "@billPartUnread": {
+    "description": "In place of the balance of a month: what was used and is on no invoice could not be read, so no amount is shown."
+  },
+  "billPartWaiting": "Bezahlt und wartet auf Genehmigung, zählt noch als zu zahlen: {amount}",
+  "@billPartWaiting": {
+    "description": "Beside the balance of a month: a payment that waits for its approval and is still counted in what is to be paid. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "billParticipation": "Beitrag {pct}",
   "@billParticipation": {
     "description": "The recurring position on an ASSOCIATION's bill and invoice (#870). A non-profit collects a member participation, not a subscription: 'abonnement' reads as a commercial supply and can pull the association into the VAT-liable trading sector, so the wording follows the seller kind. The percentage arrives already formatted by the formatting boundary (AppFormat.ratePercent).",

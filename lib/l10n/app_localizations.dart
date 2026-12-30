@@ -11780,6 +11780,42 @@ abstract class AppLocalizations {
   /// **'Day packages'**
   String get billPackages;
 
+  /// Beside the balance of a month: what its invoices still ask, named where something else of the month is on no invoice yet. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to pay on invoices: {amount}'**
+  String billPartDocuments(String amount);
+
+  /// Beside the balance of a month: payments and credits that no invoice has used yet; they are taken off the balance. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments and credits not used for an invoice yet: {amount}'**
+  String billPartNotAssigned(String amount);
+
+  /// Beside the balance of a month: what was used and is on no invoice yet. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not invoiced yet: {amount}'**
+  String billPartNotInvoiced(String amount);
+
+  /// Beside the balance of a month: what its credit notes still give back, named where something else of the month is on no invoice yet. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'To be paid back on credit notes: {amount}'**
+  String billPartRefund(String amount);
+
+  /// In place of the balance of a month: what was used and is on no invoice could not be read, so no amount is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'What was used this month and is not invoiced yet could not be read, so no amount is shown.'**
+  String get billPartUnread;
+
+  /// Beside the balance of a month: a payment that waits for its approval and is still counted in what is to be paid. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid and waiting for approval, still counted as to be paid: {amount}'**
+  String billPartWaiting(String amount);
+
   /// The recurring position on an ASSOCIATION's bill and invoice (#870). A non-profit collects a member participation, not a subscription: 'abonnement' reads as a commercial supply and can pull the association into the VAT-liable trading sector, so the wording follows the seller kind. The percentage arrives already formatted by the formatting boundary (AppFormat.ratePercent).
   ///
   /// In en, this message translates to:

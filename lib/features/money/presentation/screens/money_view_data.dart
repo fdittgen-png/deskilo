@@ -59,13 +59,15 @@ class MoneyViewData {
     final statementAsync = ref.watch(myStatementProvider(period));
     final invoices = ref.watch(shownInvoicesProvider);
     final matches = ref.watch(invoiceMatchesProvider);
+    // The member's month is asked for once they are known; the page waits for them anyway.
+    final settlement = member == null ? null : ref.watch(monthSettlementProvider(member.id, period));
     final ledger = ref.watch(myLedgerProvider);
     final events = ref.watch(eventsProvider);
     final intents = ref.watch(myPaymentIntentsProvider);
     return MoneyViewData._(
       // #3680 — the bill is shown only when every read it is built from
       // answered; the empty fallbacks below are never on screen otherwise.
-      reads: ReadsAnswer.of([invoices, matches, ledger, events, intents]),
+      reads: ReadsAnswer.of([invoices, matches, ?settlement, ledger, events, intents]),
       workspace: ref.watch(currentWorkspaceProvider).value,
     format: ref.watch(appFormatProvider),
       member: member,
@@ -73,13 +75,9 @@ class MoneyViewData {
       // #510 — once an invoice covers the browsed month, the DOCUMENT
       // decides settled/outstanding (its payment usually lands in a later
       // month). RLS scopes both providers to the member's own rows.
-      settlement: settlementOfPeriod(
-        period,
-        member?.id ?? '',
-        invoices.value ?? const [], // empty-ok: shown only when `reads` answered
-        matches.value ?? const {}, // empty-ok: shown only when `reads` answered
-        currency: ref.watch(currentWorkspaceProvider).settled?.currencyCode,
-      ),
+      // The value of the read before stays while the same month is read again: without it a paid month would show the
+      // ledger's balance for a moment.
+      settlement: settlement?.value,
       ledger: ledger.value ?? const <LedgerEntry>[], // empty-ok: shown only when `reads` answered
       pendingEvents: events.value ?? const [], // empty-ok: shown only when `reads` answered
       // #1637 — the month's online attempts the provider has not confirmed.
@@ -99,11 +97,16 @@ class MoneyViewData {
 
   /// Repeats the reads the bill is built from.
   static void retry(WidgetRef ref) => ref
+    ..invalidate(monthSettlementProvider)
     ..invalidate(invoicesProvider)
     ..invalidate(invoiceMatchesProvider)
     ..invalidate(myLedgerProvider)
     ..invalidate(eventsProvider)
     ..invalidate(myPaymentIntentsProvider);
+
+  /// The month's balance as every page states it; null while there is no statement, or while the part that no invoice
+  /// holds is not known.
+  int? get monthBalance => switch (statement) { final s? => monthBalanceCents(s.balanceCents, settlement), null => null };
 
   /// #4628 — what a page shows while its business is not read: the progress, or the failure with Try again; never a
   /// blank page.

@@ -21,9 +21,11 @@ import '../../../../core/ui/kit/records_table.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/account_standing.dart';
 import '../../domain/member_account.dart';
+import '../../domain/month_parts.dart';
 import '../../domain/statement.dart';
 import '../invoice_status.dart';
 import 'bill_view_cards.dart';
+import 'month_parts_note.dart';
 
 /// #5222 -- the note under the account across months, by its standing.
 String _accountNote(AppLocalizations l, MemberAccount? account) => switch (accountStandingOf(account)) {
@@ -102,6 +104,7 @@ class StatementDesk extends StatefulWidget {
     required this.statement,
     required this.currencyCode,
     this.settlement,
+    this.onRetryMonth,
     this.cards = const [],
     this.account,
     this.showAccount = false,
@@ -114,6 +117,9 @@ class StatementDesk extends StatefulWidget {
   /// The invoice covering the month, when one does (#510): it decides the
   /// balance and is shown as the phone shows it.
   final PeriodSettlement? settlement;
+
+  /// Reads the month again after what no invoice holds could not be read.
+  final VoidCallback? onRetryMonth;
 
   /// The month's other cards, as the phone shows them above or below the
   /// bill: the online attempts and the account across months.
@@ -138,6 +144,22 @@ class _StatementDeskState extends State<StatementDesk> {
   void _choose(StatementLineKind kind) =>
       setState(() => _only = _only == kind ? null : kind);
 
+  /// The month's balance as a figure, with what it means for the person or what it leaves out.
+  Widget _balanceTile(AppLocalizations l, String Function(int cents) money) {
+    final balance = monthBalanceCents(widget.statement.balanceCents, widget.settlement);
+    return KpiTile(
+      label: l.bookReportBalance,
+      figure: balance == null ? '—' : money(balance),
+      // #4959 -- a document awaiting verification is not in the figure: said, never read as settled.
+      note: monthCoverageIncomplete(widget.settlement)
+          ? l.billBalanceIncomplete
+          : balance == null
+          ? null // the words under the figures say why
+          : _balanceNote(l, balance),
+      figureKey: const ValueKey('statement-desk-balance'),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -149,7 +171,6 @@ class _StatementDeskState extends State<StatementDesk> {
         if (_only == null || line.kind == _only) line,
     ];
     final allowance = s.includedHalfDays + s.grantedHalfDays;
-    final balance = monthBalanceCents(s.balanceCents, widget.settlement);
     final drawn = _hasMovements(lines);
     // #4863 — choosing a tile filters the table: only a tile whose lines
     // the drawn table holds is a button.
@@ -165,13 +186,7 @@ class _StatementDeskState extends State<StatementDesk> {
         DashboardGrid(
           minTileWidth: kpiTileMinWidth,
           children: [
-            KpiTile(
-              label: l.bookReportBalance,
-              figure: money.formatMinor(balance),
-              // #4959 -- a document awaiting verification is not in the figure: said, never read as settled.
-              note: monthCoverageIncomplete(widget.settlement) ? l.billBalanceIncomplete : _balanceNote(l, balance),
-              figureKey: const ValueKey('statement-desk-balance'),
-            ),
+            _balanceTile(l, money.formatMinor),
             if (widget.showAccount)
               KpiTile(
                 label: l.statementDeskAccountTitle,
@@ -205,6 +220,8 @@ class _StatementDeskState extends State<StatementDesk> {
             ),
           ],
         ),
+        if (monthPartsOf(settlement).isNotEmpty)
+          MonthPartsNote(settlement: settlement, money: money.formatMinor, onRetry: widget.onRetryMonth),
         if (!s.hasPlan) const BillNoPlanCard(),
         if (settlement != null)
           BillInvoiceCard(settlement: settlement, money: money.formatMinor),

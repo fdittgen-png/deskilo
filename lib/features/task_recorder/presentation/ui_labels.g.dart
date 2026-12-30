@@ -10282,6 +10282,7 @@ Map<String, _Getter> _part14() => {
   'biSessionsAttendance': (l) => l.biSessionsAttendance,
   'biVendorDeliveryLate': (l) => l.biVendorDeliveryLate,
   'biViewPeriodMoves': (l) => l.biViewPeriodMoves,
+  'billPartUnread': (l) => l.billPartUnread,
   'billingAccessCheck': (l) => l.billingAccessCheck,
   'billingAccessReasonTooLong': (l) => l.billingAccessReasonTooLong,
   'billingCustomerArchivedNote': (l) => l.billingCustomerArchivedNote,
