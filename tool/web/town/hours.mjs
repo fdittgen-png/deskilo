@@ -73,7 +73,7 @@ export async function startProjects({ book, t }, person, plan) {
       }),
     });
     for (const member of team) {
-      const who = plan.members.find((one) => one.id === member);
+      const who = plan.members.find((one) => one.id === member) ?? plan.known.get(member); // who joined on a day of the scenario is no member of the setup
       await book.once(id + '/project/' + customer + '/' + name + '/' + member, {
         look: () => person.step('looks whether "' + who.name + '" is in the team', async (app) => {
           await open(app, [t('uxNavSales')], t('projectsMenu'));

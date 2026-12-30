@@ -26,7 +26,7 @@ const buys = ({ file }, { line, plan }) => documentOf(file, line)?.Buyer === pla
 /** Whether [line] sells what an invoice with a line of text can say: a pass and a class have a sale of their own. */
 const invoices = ({ file }, { line, plan }) => {
   const doc = documentOf(file, line);
-  return doc?.Seller === plan.id && doc.CCY === 'EUR' && /association dues|^Lease|^Workshop room|^Salon · \d+ classes|^Sketch workshop/.test(doc.Description);
+  return doc?.Seller === plan.id && doc.CCY === 'EUR' && /association dues|^Lease|^Workshop room|^Salon · \d+ classes|^Sketch workshop|^Annexe hire|^Substitute teaching|outside invoice|^Lamp$/.test(doc.Description);
 };
 
 /** What [context] can do for the line of [the], or null: a kind may have a way for some of its lines only. */

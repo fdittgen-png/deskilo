@@ -33,7 +33,7 @@ export function plannedBusinesses(scenario, plan, only) {
   return plan.businesses.filter((b) => !only || only.includes(b.id)).map((b) => {
     const owner = people.get(b.owner);
     if (!businesses.has(b.id) || !owner) throw new Error('the scenario knows no business ' + b.id + ' or no person ' + b.owner);
-    return { ...b, ...(b.outfit ? { outfit: outfitOf(scenario, b) } : {}), name: assertTestName(businesses.get(b.id).Business), owner, members: (b.members ?? []).map((id) => {
+    return { ...b, known: people, ...(b.outfit ? { outfit: outfitOf(scenario, b) } : {}), name: assertTestName(businesses.get(b.id).Business), owner, members: (b.members ?? []).map((id) => {
       if (!people.has(id)) throw new Error('the scenario knows no person ' + id);
       return people.get(id);
     }) };

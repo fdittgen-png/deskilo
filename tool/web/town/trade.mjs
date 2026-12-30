@@ -269,10 +269,12 @@ export async function invoice(context, { line, plan }) {
 /** [cents] as the app writes them. */
 export const euros = (cents) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(cents / 100);
 
-/** The line that made the invoice, or brought the bill, which [line] pays. */
-export const invoicedBy = (file, plan, line) => table(file, 'Calendar')
-  .map((row) => ({ id: row.ID, business: row.Space, kind: row.Action, detail: row.Detail }))
-  .find((l) => ['Document', 'Supplier bill'].includes(l.kind) && l.business === plan.id && l.detail.startsWith(documentOf(file, line).ID));
+/** The line that made the invoice, or brought the bill, which [line] pays, or undefined: money given back pays none. */
+export const invoicedBy = (file, plan, line) => {
+  const doc = documentOf(file, line);
+  return doc && table(file, 'Calendar').map((row) => ({ id: row.ID, business: row.Space, kind: row.Action, detail: row.Detail }))
+    .find((l) => ['Document', 'Supplier bill'].includes(l.kind) && l.business === plan.id && l.detail.startsWith(doc.ID));
+};
 
 /** Whether [line] pays an invoice or a pass that the book knows, in the money of the business. */
 export function pays({ book, file }, { line, plan }) {

@@ -4,6 +4,7 @@
 // each what came of it. And the memory that goes back between two of them. With a tiny town of its own.
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { wayOf } from './acts.mjs';
 import { figuresAgain } from './again.mjs';
 import { liveNight } from './night.mjs';
 import { leaveRoom } from './others.mjs';
@@ -90,4 +91,9 @@ test('the figures of a day that is over are read again there, and the business g
   assert.match(row, /^AA 2031-01-31: as before .*stands on 2031-02-01$/);
   assert.deepEqual([...book.entries.keys()].filter((key) => key.includes('/again ')).map((key) => key.split('/').slice(0, 3).join('/')), ['day/AA/2031-01-31', 'compared/AA/2031-01-31', 'day/AA/2031-02-01']);
   await assert.rejects(figuresAgain(context, [PLANS[0]], '2031-03-31'), /AA has not come to 2031-03-31/);
+});
+
+test('the bank line of a credit note has no way, and ends no night', () => {
+  const line = { id: 'AA9', kind: 'Bank match', detail: 'CN-F10 · card refund', party: 'Mill' };
+  assert.equal(wayOf({ file: FILE, book: { of: () => undefined } }, { line, plan: PLANS[0], all: [line] }), null);
 });
