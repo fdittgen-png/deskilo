@@ -61776,6 +61776,17 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get sellPassPaidLater => 'Valable tout de suite, payée plus tard';
+
+  @override
+  String get sellPassPaidLaterHint =>
+      'La carte compte dès aujourd\'hui, avant le paiement de sa facture. Indiquez pourquoi : le motif est conservé avec la carte.';
+
+  @override
+  String get sellPassPaidLaterNote =>
+      'Une facture est émise pour le produit choisi. La carte est valable tout de suite et sa facture est payée plus tard.';
+
+  @override
   String get sellerFactsAnswerRequired =>
       'Choisissez l’une des trois réponses.';
 

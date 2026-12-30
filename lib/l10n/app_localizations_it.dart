@@ -61616,6 +61616,17 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get sellPassPaidLater => 'Valida subito, pagata più tardi';
+
+  @override
+  String get sellPassPaidLaterHint =>
+      'La tessera vale da oggi, prima che la sua fattura sia pagata. Indica il motivo: resta registrato con la tessera.';
+
+  @override
+  String get sellPassPaidLaterNote =>
+      'Viene emessa una fattura per il prodotto scelto. La tessera è valida subito e la sua fattura viene pagata più tardi.';
+
+  @override
   String get sellerFactsAnswerRequired => 'Scelga una delle tre risposte.';
 
   @override

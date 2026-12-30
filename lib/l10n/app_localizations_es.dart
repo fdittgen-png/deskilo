@@ -61511,6 +61511,17 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get sellPassPaidLater => 'Válido enseguida, pagado más tarde';
+
+  @override
+  String get sellPassPaidLaterHint =>
+      'El bono cuenta desde hoy, antes de que se pague su factura. Indique por qué: el motivo se guarda con el bono.';
+
+  @override
+  String get sellPassPaidLaterNote =>
+      'Se emite una factura por el producto elegido. El bono es válido enseguida y su factura se paga más tarde.';
+
+  @override
   String get sellerFactsAnswerRequired => 'Elija una de las tres respuestas.';
 
   @override

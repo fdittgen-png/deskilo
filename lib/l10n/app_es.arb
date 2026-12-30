@@ -30644,6 +30644,9 @@
       }
     }
   },
+  "sellPassPaidLater": "Válido enseguida, pagado más tarde",
+  "sellPassPaidLaterHint": "El bono cuenta desde hoy, antes de que se pague su factura. Indique por qué: el motivo se guarda con el bono.",
+  "sellPassPaidLaterNote": "Se emite una factura por el producto elegido. El bono es válido enseguida y su factura se paga más tarde.",
   "sellerFactsAnswerRequired": "Elija una de las tres respuestas.",
   "sellerFactsEnter": "Introducirlo ahora",
   "sellerFactsIntro": "Solo se pide lo que aún falta. Guárdelo y volverá a su documento.",

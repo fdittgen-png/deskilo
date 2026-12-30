@@ -3,7 +3,8 @@
 // The sale of a pass at the desk, before any booking: the client first, unless the sale was opened from one, then the
 // product with its price and what it gives. The product missing can be made from here by whoever may make one. The
 // sale writes an invoice: refused while the invoices to customers are switched off, whoever may switch them on is shown
-// the page. An answer that was lost is asked for again by the same button, and the pass is sold once.
+// the page. Whoever manages the billing may sell it valid at once and paid later, saying why. An answer that was lost is
+// asked for again by the same button, and the pass is sold once.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -64,6 +65,9 @@ String _productOffer(AppLocalizations l10n, AppFormat format, SessionProduct p, 
   sessionProductLineTerms(l10n, p),
 ].join(' · ');
 
+/// The field of the reason why a pass is paid later, by the key its problem is shown under.
+const _creditReasonField = 'credit-reason';
+
 /// The sale's form: the client, then the product.
 class _SellPassSheet extends ConsumerStatefulWidget {
   const _SellPassSheet({required this.workspaceId, this.customer});
@@ -79,7 +83,11 @@ class _SellPassSheet extends ConsumerStatefulWidget {
 
 class _SellPassSheetState extends ConsumerState<_SellPassSheet> {
   final _picker = ClientPickerController();
+  final _fields = FormControllers({_creditReasonField: ''});
   String? _product;
+
+  /// The pass is to be valid at once and paid later, as chosen here; [_onCredit] says whether the sale is one.
+  bool _paidLater = false;
 
   /// The sale was refused because the business writes no invoices to customers.
   bool _invoicesOff = false;
@@ -87,6 +95,7 @@ class _SellPassSheetState extends ConsumerState<_SellPassSheet> {
   @override
   void dispose() {
     _picker.dispose();
+    _fields.dispose();
     super.dispose();
   }
 
@@ -101,6 +110,14 @@ class _SellPassSheetState extends ConsumerState<_SellPassSheet> {
     return sold.length == 1 ? sold.single.id : null;
   }
 
+  /// Whether a pass paid later is offered: to whoever manages the billing, for a product that has a price.
+  bool get _offersCredit =>
+      ref.read(myPermissionsProvider).contains(WorkspacePermission.manageBilling) &&
+      (_onSale ?? const []).any((p) => p.id == _chosen && p.priceMinor > 0); // empty-ok: nothing is chosen before the read
+
+  /// Whether this sale is one whose pass is valid at once and paid later.
+  bool get _onCredit => _paidLater && _offersCredit;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -113,10 +130,16 @@ class _SellPassSheetState extends ConsumerState<_SellPassSheet> {
       validate: () => {
         if (widget.customer == null && _picker.chosen == null) 'client': l10n.sessionSaleClientNeeded,
         if (_chosen == null) 'choice': l10n.deskTaskProductMissing,
+        if (_onCredit)
+          _creditReasonField: ?switch (deskReasonProblem(_fields[_creditReasonField].text)) {
+            null => null,
+            DeskTaskProblem.reasonTooLong => l10n.deskTaskReasonTooLong(deskTaskReasonMax),
+            _ => l10n.deskTaskReasonMissing,
+          },
       },
       onSubmit: _sell,
       builder: (context, refresh) => [
-        Text(l10n.deskTaskSellNote),
+        Text(_onCredit ? l10n.sellPassPaidLaterNote : l10n.deskTaskSellNote),
         const FormGap(),
         if (widget.customer case final customer?)
           Text(customer.name, style: Theme.of(context).textTheme.titleMedium)
@@ -140,6 +163,7 @@ class _SellPassSheetState extends ConsumerState<_SellPassSheet> {
               onPressed: _newProduct,
             ),
           ),
+        if (_offersCredit) ..._creditFields(l10n, refresh),
         if (_invoicesOff && held.contains(WorkspacePermission.manageConfiguration))
           Align(
             alignment: AlignmentDirectional.centerStart,
@@ -193,6 +217,34 @@ class _SellPassSheetState extends ConsumerState<_SellPassSheet> {
     );
   }
 
+  /// The choice that the pass is valid at once and paid later, with its reason while it is chosen; what was typed stays
+  /// when the choice is taken back.
+  List<Widget> _creditFields(AppLocalizations l10n, VoidCallback refresh) => [
+    SwitchListTile(
+      key: const ValueKey('sell-pass-paid-later'),
+      contentPadding: EdgeInsets.zero,
+      title: Text(l10n.sellPassPaidLater),
+      value: _paidLater,
+      onChanged: (on) {
+        _paidLater = on;
+        refresh();
+      },
+    ),
+    if (_paidLater) ...[
+      // under the line, not in it: with large text on a phone the line would not fit what is seen of the form
+      Text(l10n.sellPassPaidLaterHint, style: Theme.of(context).textTheme.bodySmall),
+      const FormGap(),
+      AppTextField(
+        key: const ValueKey('sell-pass-credit-reason'),
+        controller: _fields[_creditReasonField],
+        fieldKey: _creditReasonField,
+        label: l10n.deskTaskReason,
+        maxLength: deskTaskReasonMax,
+        textCapitalization: TextCapitalization.sentences,
+      ),
+    ],
+  ];
+
   /// Makes a product without leaving the sale, and chooses it.
   Future<void> _newProduct() async {
     final before = {for (final p in _onSale ?? const <SessionProduct>[]) p.id}; // empty-ok: then the first new one is chosen
@@ -221,7 +273,7 @@ class _SellPassSheetState extends ConsumerState<_SellPassSheet> {
       task: DeskTask.sell,
       memberId: buyer.id,
       choice: product,
-      reason: '',
+      reason: _onCredit ? _fields[_creditReasonField].text : '',
       from: null,
       to: null,
     ));

@@ -11,39 +11,42 @@ import '../demo_clock.dart' show demoDateOf;
 /// none).
 typedef DemoPassSold = ({String name, int priceMinor, String currency, String serviceId});
 
-/// Issues the invoice of [sold] to [holderId] in [money]'s books, one line at its price with VAT, due today;
-/// answers its id, whose payment makes the pass active.
+/// Issues the invoice of [sold] to [holderId] in [money]'s books, one line at its price with VAT, due on [dueOn] (null:
+/// today); answers its id, whose payment makes the pass active.
 Future<String> issueDemoPassInvoice(
   DemoMoney money,
   String workspaceId, {
   required String requestId,
   required String holderId,
   required DemoPassSold sold,
+  DateTime? dueOn,
 }) async {
   final issued = await issueDemoInvoiceLine(
     money,
     workspaceId,
     requestId: 'pass-$requestId',
     memberId: holderId,
+    dueOn: dueOn,
     line: (description: sold.name, minor: sold.priceMinor, currency: sold.currency, serviceId: sold.serviceId),
   );
   return issued.invoiceId;
 }
 
 /// Issues an invoice with the one [line] to [memberId] in the Demo's own invoices, by the commands
-/// its other invoices are made with: its receipt is found by [requestId].
+/// its other invoices are made with: its receipt is found by [requestId]. It is due on [dueOn] (null: today).
 Future<StandaloneIssued> issueDemoInvoiceLine(
   DemoMoney money,
   String workspaceId, {
   required String requestId,
   required String memberId,
   required ({String description, int minor, String currency, String? serviceId}) line,
+  DateTime? dueOn,
 }) async {
   final commands = money.standaloneInvoiceCommands;
   final today = demoDateOf(money.clock());
   final saved = await commands.saveDraft(
     workspaceId: workspaceId,
-    draft: StandaloneDraft(subjectMemberId: memberId, serviceDate: today, dueOn: today, lines: [
+    draft: StandaloneDraft(subjectMemberId: memberId, serviceDate: today, dueOn: dueOn ?? today, lines: [
       StandaloneLine(
         description: line.description,
         quantity: '1',

@@ -61715,6 +61715,17 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get sellPassPaidLater => 'Sofort gültig, später bezahlt';
+
+  @override
+  String get sellPassPaidLaterHint =>
+      'Die Karte gilt ab heute, bevor ihre Rechnung bezahlt ist. Geben Sie den Grund an: Er wird bei der Karte festgehalten.';
+
+  @override
+  String get sellPassPaidLaterNote =>
+      'Für das gewählte Produkt wird eine Rechnung ausgestellt. Die Karte ist sofort gültig, die Rechnung wird später bezahlt.';
+
+  @override
   String get sellerFactsAnswerRequired => 'Wählen Sie eine der drei Antworten.';
 
   @override

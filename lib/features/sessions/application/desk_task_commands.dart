@@ -10,7 +10,8 @@ import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/session_desk_tasks.dart';
 
-/// One task as the desk fills it in: what it is, for whom, and what it names.
+/// One task as the desk fills it in: what it is, for whom, and what it names. A sale with a reason is one on credit: the
+/// pass is valid at once and paid later.
 typedef DeskTaskDraft = ({DeskTask task, String memberId, String choice, String reason, DateTime? from, DateTime? to});
 
 /// Sends the desk's tasks through [_port], one request id per intent until it is answered.
@@ -57,7 +58,13 @@ class DeskTaskCommands {
     final reason = draft.reason.trim();
     switch (draft.task) {
       case DeskTask.sell:
-        await _port.sell(workspaceId, requestId: id, holderId: draft.memberId, productId: draft.choice);
+        await _port.sell(
+          workspaceId,
+          requestId: id,
+          holderId: draft.memberId,
+          productId: draft.choice,
+          creditReason: reason.isEmpty ? null : reason,
+        );
       case DeskTask.grant:
         await _port.grant(
           workspaceId,

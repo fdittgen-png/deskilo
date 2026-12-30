@@ -92729,6 +92729,24 @@ abstract class AppLocalizations {
   /// **'Seat {seat} today'**
   String seatDayTitle(String seat);
 
+  /// the sale of a pass: a switch, the pass is valid at once and its invoice is paid later
+  ///
+  /// In en, this message translates to:
+  /// **'Valid at once, paid later'**
+  String get sellPassPaidLater;
+
+  /// the sale of a pass: what the switch does, and that a reason is asked for
+  ///
+  /// In en, this message translates to:
+  /// **'The pass counts from today, before its invoice is paid. Say why: the reason is kept with the pass.'**
+  String get sellPassPaidLaterHint;
+
+  /// the sale of a pass: what the sale does while the pass is valid at once and paid later
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice is issued for the chosen product. The pass is valid at once, and its invoice is paid later.'**
+  String get sellPassPaidLaterNote;
+
   /// The short sheet that asks what the business's invoices must state: sellerFactsAnswerRequired
   ///
   /// In en, this message translates to:

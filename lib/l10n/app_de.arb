@@ -30644,6 +30644,9 @@
       }
     }
   },
+  "sellPassPaidLater": "Sofort gültig, später bezahlt",
+  "sellPassPaidLaterHint": "Die Karte gilt ab heute, bevor ihre Rechnung bezahlt ist. Geben Sie den Grund an: Er wird bei der Karte festgehalten.",
+  "sellPassPaidLaterNote": "Für das gewählte Produkt wird eine Rechnung ausgestellt. Die Karte ist sofort gültig, die Rechnung wird später bezahlt.",
   "sellerFactsAnswerRequired": "Wählen Sie eine der drei Antworten.",
   "sellerFactsEnter": "Jetzt eintragen",
   "sellerFactsIntro": "Gefragt wird nur, was noch fehlt. Nach dem Speichern sind Sie wieder in Ihrem Dokument.",

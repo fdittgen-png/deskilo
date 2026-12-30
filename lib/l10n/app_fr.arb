@@ -30644,6 +30644,9 @@
       }
     }
   },
+  "sellPassPaidLater": "Valable tout de suite, payée plus tard",
+  "sellPassPaidLaterHint": "La carte compte dès aujourd'hui, avant le paiement de sa facture. Indiquez pourquoi : le motif est conservé avec la carte.",
+  "sellPassPaidLaterNote": "Une facture est émise pour le produit choisi. La carte est valable tout de suite et sa facture est payée plus tard.",
   "sellerFactsAnswerRequired": "Choisissez l’une des trois réponses.",
   "sellerFactsEnter": "Le saisir maintenant",
   "sellerFactsIntro": "Seul ce qui manque encore est demandé. Enregistrez, et vous revenez à votre document.",

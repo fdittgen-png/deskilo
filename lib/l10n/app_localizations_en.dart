@@ -61095,6 +61095,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get sellPassPaidLater => 'Valid at once, paid later';
+
+  @override
+  String get sellPassPaidLaterHint =>
+      'The pass counts from today, before its invoice is paid. Say why: the reason is kept with the pass.';
+
+  @override
+  String get sellPassPaidLaterNote =>
+      'An invoice is issued for the chosen product. The pass is valid at once, and its invoice is paid later.';
+
+  @override
   String get sellerFactsAnswerRequired => 'Choose one of the three answers.';
 
   @override

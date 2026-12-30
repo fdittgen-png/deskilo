@@ -24,6 +24,7 @@ export 'package:deskilo/features/me/providers/me_providers.dart'
         workspaceAccessRepositoryProvider,
         workspaceExportRepositoryProvider;
 export 'package:deskilo/features/money/domain/hmrc_submission.dart';
+export 'package:deskilo/features/money/domain/payment_term_profile.dart' show offeredDueOn, profileInForce;
 export 'package:deskilo/features/money/providers/bank_statement_providers.dart';
 export 'package:deskilo/features/money/providers/billing_customer_providers.dart'
     show
@@ -45,6 +46,8 @@ export 'package:deskilo/features/money/providers/guest_pass_providers.dart';
 export 'package:deskilo/features/money/providers/hmrc_providers.dart';
 export 'package:deskilo/features/money/providers/invoice_original_providers.dart';
 export 'package:deskilo/features/money/providers/money_providers.dart';
+export 'package:deskilo/features/money/providers/payment_term_profile_providers.dart'
+    show documentPaymentTermProfilesProvider, paymentTermProfileRepositoryProvider;
 export 'package:deskilo/features/money/providers/provider_fee_providers.dart';
 export 'package:deskilo/features/money/providers/purchase_order_providers.dart';
 export 'package:deskilo/features/money/providers/purchase_providers.dart';
