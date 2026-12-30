@@ -38534,6 +38534,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meCalendarDownload => 'Guardar como archivo de calendario';
 
   @override
+  String meCalendarDueSettled(String number) {
+    return '$number · no queda nada por pagar';
+  }
+
+  @override
+  String meCalendarDueToPay(String number, String amount) {
+    return '$number · quedan $amount por pagar';
+  }
+
+  @override
+  String meCalendarDueWaits(String number) {
+    return '$number · el pago espera aprobación';
+  }
+
+  @override
   String get meCalendarEmpty => 'Nada en estos días.';
 
   @override
