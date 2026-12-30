@@ -57,6 +57,7 @@
   "settingHintInstanceOldRecordsDays": "Quando un’attività si è trasferita su un altro server, i suoi dati restano qui, chiusi. Dopo questi giorni si chiede al proprietario se si possono cancellare. Senza un sì, restano.",
   "settingLabelInstanceMoveRestMinutes": "Minuti di riposo di un’azienda prima della sua ultima copia",
   "settingHintInstanceMoveRestMinutes": "Un’azienda che si trasferisce su un altro server riposa per questo tempo prima della sua ultima copia. Un caricamento permesso prima del riposo può ancora finire in questo tempo.",
+  "searchWordsSettingInstanceOldRecords": "vecchi dati, cancellare dopo il trasferimento, azienda trasferita",
   "searchWordsSettingInstanceMoveRest": "trasferimento, altro server, ultima copia, riposo",
   "refusalMoveNotOwner": "Solo il proprietario decide dove va l’azienda.",
   "refusalMoveSecondFactor": "Confermi prima con il Suo secondo fattore.",

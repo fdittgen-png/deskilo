@@ -27413,6 +27413,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'absence': 'Abra la ausencia deseada.',
       'bill': 'Abra la factura deseada.',
       'booking': 'Abra la reserva deseada.',
+      'business': 'Abra la empresa deseada.',
       'conversation': 'Abra la conversación deseada.',
       'count': 'Abra el recuento deseado.',
       'customer': 'Abra el cliente deseado.',
@@ -27546,6 +27547,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'absence': 'Ausencia',
       'bill': 'Factura',
       'booking': 'Reserva',
+      'business': 'Empresa',
       'conversation': 'Conversación',
       'count': 'Recuento',
       'customer': 'Cliente',
@@ -60351,6 +60353,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get searchWordsSettingInstanceMoveRest =>
       'mudanza, otro servidor, última copia, reposo';
+
+  @override
+  String get searchWordsSettingInstanceOldRecords =>
+      'datos antiguos, borrar tras la mudanza, empresa trasladada';
 
   @override
   String get searchWordsSettingLocaleDefaultCurrency =>

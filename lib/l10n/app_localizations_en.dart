@@ -27237,6 +27237,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'absence': 'absence',
       'bill': 'bill',
       'booking': 'booking',
+      'business': 'business',
       'conversation': 'conversation',
       'count': 'stock count',
       'customer': 'customer',
@@ -27370,6 +27371,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'absence': 'Absence',
       'bill': 'Bill',
       'booking': 'Booking',
+      'business': 'Business',
       'conversation': 'Conversation',
       'count': 'Count',
       'customer': 'Customer',
@@ -59956,6 +59958,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get searchWordsSettingInstanceMoveRest =>
       'move, other server, last copy, rest';
+
+  @override
+  String get searchWordsSettingInstanceOldRecords =>
+      'old data, delete after a move, moved business';
 
   @override
   String get searchWordsSettingLocaleDefaultCurrency => 'euro, pound, dollar';

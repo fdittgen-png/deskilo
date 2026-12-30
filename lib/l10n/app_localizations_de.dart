@@ -27512,6 +27512,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'absence': 'Öffnen Sie die gemeinte Abwesenheit.',
       'bill': 'Öffnen Sie die gemeinte Rechnung.',
       'booking': 'Öffnen Sie die gemeinte Buchung.',
+      'business': 'Öffnen Sie den gemeinten Betrieb.',
       'conversation': 'Öffnen Sie die gemeinte Unterhaltung.',
       'count': 'Öffnen Sie die gemeinte Zählung.',
       'customer': 'Öffnen Sie den gemeinten Kunden.',
@@ -27647,6 +27648,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'absence': 'Abwesenheit',
       'bill': 'Rechnung',
       'booking': 'Buchung',
+      'business': 'Betrieb',
       'conversation': 'Unterhaltung',
       'count': 'Zählung',
       'customer': 'Kunde',
@@ -60551,6 +60553,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchWordsSettingInstanceMoveRest =>
       'Umzug, anderer Server, letzte Kopie, Ruhe';
+
+  @override
+  String get searchWordsSettingInstanceOldRecords =>
+      'alte Daten, löschen nach dem Umzug, umgezogener Betrieb';
 
   @override
   String get searchWordsSettingLocaleDefaultCurrency =>

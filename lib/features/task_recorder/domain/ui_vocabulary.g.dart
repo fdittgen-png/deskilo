@@ -24320,6 +24320,7 @@ const Set<String> uiLabelKeys = {
   'searchWordsSettingInstanceBusinesses',
   'searchWordsSettingInstanceLinks',
   'searchWordsSettingInstanceMoveRest',
+  'searchWordsSettingInstanceOldRecords',
   'searchWordsSettingLocaleDefaultCurrency',
   'searchWordsSettingMenuMemberFirstActivity',
   'searchWordsSettingMenuStaffFirstActivity',

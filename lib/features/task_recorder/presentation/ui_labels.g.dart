@@ -6252,6 +6252,7 @@ Map<String, _Getter> _part8() => {
   'searchWordsFunctionSessionAppointments': (l) => l.searchWordsFunctionSessionAppointments,
   'searchWordsFunctionSupplyExpenses': (l) => l.searchWordsFunctionSupplyExpenses,
   'searchWordsFunctionWorkingHours': (l) => l.searchWordsFunctionWorkingHours,
+  'searchWordsSettingInstanceOldRecords': (l) => l.searchWordsSettingInstanceOldRecords,
   'searchWordsSettingSessionsBookingOpensDays': (l) => l.searchWordsSettingSessionsBookingOpensDays,
   'seatDayFree': (l) => l.seatDayFree,
   'seriesPreviewFailing': (l) => l.seriesPreviewFailing,

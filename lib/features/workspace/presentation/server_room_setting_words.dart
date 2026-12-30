@@ -33,6 +33,7 @@ String? serverRoomSettingHint(AppLocalizations l10n, String key, String? Functio
 String? serverRoomSettingWords(AppLocalizations l10n, String key, String? Function(AppLocalizations, String) rest) => switch (key) {
   'instance.max_businesses' || 'instance.new_businesses' => l10n.searchWordsSettingInstanceBusinesses,
   'instance.move_rest_minutes' => l10n.searchWordsSettingInstanceMoveRest,
+  'instance.old_records_days' => l10n.searchWordsSettingInstanceOldRecords,
   'instance.linked_servers' || 'instance.link_invitation_days' || 'instance.link_tell_after_days' => l10n.searchWordsSettingInstanceLinks,
   _ => rest(l10n, key),
 };

@@ -57,6 +57,7 @@
   "settingHintInstanceOldRecordsDays": "Quand une entreprise est partie sur un autre serveur, ses données restent ici, fermées. Après ces jours, son propriétaire est invité à dire si elles peuvent être supprimées. Sans un oui, elles restent.",
   "settingLabelInstanceMoveRestMinutes": "Minutes de repos d’une entreprise avant sa dernière copie",
   "settingHintInstanceMoveRestMinutes": "Une entreprise qui déménage vers un autre serveur se repose ce temps avant sa dernière copie. Un envoi de fichier permis avant le repos peut encore finir pendant ce temps.",
+  "searchWordsSettingInstanceOldRecords": "anciennes données, supprimer après le déménagement, entreprise partie",
   "searchWordsSettingInstanceMoveRest": "déménagement, autre serveur, dernière copie, repos",
   "refusalMoveNotOwner": "Seul le propriétaire décide où va l’entreprise.",
   "refusalMoveSecondFactor": "Confirmez d’abord avec votre second facteur.",

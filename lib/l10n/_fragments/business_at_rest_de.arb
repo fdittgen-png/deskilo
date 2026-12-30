@@ -57,6 +57,7 @@
   "settingHintInstanceOldRecordsDays": "Nach dem Umzug auf einen anderen Server bleiben die Daten eines Betriebs hier geschlossen liegen. Nach diesen Tagen wird sein Inhaber gefragt, ob sie gelöscht werden dürfen. Ohne ein Ja bleiben sie.",
   "settingLabelInstanceMoveRestMinutes": "Minuten, die ein Betrieb vor seiner letzten Kopie ruht",
   "settingHintInstanceMoveRestMinutes": "So lange ruht ein Betrieb, der auf einen anderen Server umzieht, bevor seine letzte Kopie entsteht. In dieser Zeit kann ein Hochladen, das vorher erlaubt wurde, noch enden.",
+  "searchWordsSettingInstanceOldRecords": "alte Daten, löschen nach dem Umzug, umgezogener Betrieb",
   "searchWordsSettingInstanceMoveRest": "Umzug, anderer Server, letzte Kopie, Ruhe",
   "refusalMoveNotOwner": "Nur wem der Betrieb gehört, entscheidet, wohin er geht.",
   "refusalMoveSecondFactor": "Bestätigen Sie zuerst mit Ihrem zweiten Faktor.",

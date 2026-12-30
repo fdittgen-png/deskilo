@@ -291,6 +291,10 @@
   "@settingHintInstanceMoveRestMinutes": {
     "description": "Setting of the installation instance.move_rest_minutes: what it decides"
   },
+  "searchWordsSettingInstanceOldRecords": "old data, delete after a move, moved business",
+  "@searchWordsSettingInstanceOldRecords": {
+    "description": "Everyday words that lead to the setting instance.old_records_days"
+  },
   "searchWordsSettingInstanceMoveRest": "move, other server, last copy, rest",
   "@searchWordsSettingInstanceMoveRest": {
     "description": "Everyday words that lead to the setting instance.move_rest_minutes"
