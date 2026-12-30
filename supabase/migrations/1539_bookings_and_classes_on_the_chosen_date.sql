@@ -166,4 +166,4 @@ select pg_temp.patch('session_sale_row', array[
   ['p_basis, p_at', 'p_basis, coalesce(p_at, public.business_now(p_workspace_id))'],
   ['(p_at at time zone', '(coalesce(p_at, public.business_now(p_workspace_id)) at time zone']]);
 
-select public.set_deskilo_schema_version(1537);
+select public.set_deskilo_schema_version(1539);

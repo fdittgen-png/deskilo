@@ -357,4 +357,4 @@ select pg_temp.patch('workspace_day_run', array[
       v_row.business_at := (v_detail::jsonb ->> 'at')::timestamptz; v_row.started_at := v_moved; v_code := v_detail::jsonb ->> 'code';
     end if;$a$]]);
 
-select public.set_deskilo_schema_version(1538);
+select public.set_deskilo_schema_version(1540);

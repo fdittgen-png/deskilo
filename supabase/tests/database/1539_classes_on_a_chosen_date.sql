@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- 1537: the same eight days of bookings and classes in two test businesses, as 1530 does it with money: the first on a server that really
+-- 1539: the same eight days of bookings and classes in two test businesses, as 1530 does it with money: the first on a server that really
 -- is on those days and whose jobs run as the scheduler starts them, the second on a chosen date with days that are run through. In the
 -- end every table of the two is compared, and each step must have written its rows. Rolled back.
 begin;
