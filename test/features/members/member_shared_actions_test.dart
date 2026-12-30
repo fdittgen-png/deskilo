@@ -6,6 +6,7 @@
 import 'package:deskilo/features/members/presentation/screens/member_page.dart';
 import 'package:deskilo/features/workspace/application/member_admin_commands.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
+import 'package:deskilo/features/workspace/domain/member_badge.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -116,7 +117,7 @@ void main() {
   testWidgets('the sheet reads the role anew each time it opens', (tester) async {
     final workspace = await pumpSurface(tester, SurfaceOf.sheet, SurfaceViewer.owner, SurfaceSubject.active);
     final container = ProviderScope.containerOf(tester.element(find.text('Flo')));
-    expect(actionsShown(tester, SurfaceOf.sheet), contains('subscription'));
+    expect(actionsShown(tester, SurfaceOf.sheet), contains('overage'));
     await tester.tapAt(const Offset(5, 5));
     await tester.pumpAndSettle();
     workspace.myMember = workspace.myMember.copyWith(isOwner: false);
@@ -124,14 +125,75 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Ana').first);
     await tester.pumpAndSettle();
-    expect(actionsShown(tester, SurfaceOf.sheet), isNot(contains('subscription')));
+    expect(actionsShown(tester, SurfaceOf.sheet), isNot(contains('overage')));
     expect(actionsShown(tester, SurfaceOf.sheet), contains('reservationLimit'));
   });
 
+  for (final (surface, width) in [
+    for (final surface in SurfaceOf.values)
+      for (final width in [390.0, 1440.0]) (surface, width),
+  ]) {
+    testWidgets('who manages members pauses and changes a subscription, on the ${surface.name} at ${width.toInt()} px', (
+      tester,
+    ) async {
+      /// Taps [action] for the active member, then [choice] where it asks; the change waits when [confirmed].
+      Future<Member> run(String action, {String? choice, required bool confirmed}) async {
+        final space = await pumpSurface(tester, surface, SurfaceViewer.manageMembers, SurfaceSubject.active);
+        tester.view.physicalSize = Size(width, 3200);
+        await tester.pumpAndSettle();
+        if (confirmed) {
+          space
+            ..askStatusChange = ((_, {required before, required after}) => 'waits')
+            ..askShareChange = (_, {required before, required after}) => true;
+        }
+        await _tap(tester, _action(surface, action));
+        if (choice != null) {
+          await tester.enterText(find.byType(TextField).last, choice);
+          await _tap(tester, find.byKey(const ValueKey('member-subscription-action-save')));
+        }
+        expect(tester.takeException(), isNull);
+        expect(
+          find.text('Sent for validation — it applies once approved.'),
+          confirmed ? findsOneWidget : findsNothing,
+          reason: action,
+        );
+        return space.otherMembers.first;
+      }
+
+      expect((await run('pauseOrReactivate', confirmed: false)).status, MemberStatus.paused);
+      expect((await run('pauseOrReactivate', confirmed: true)).status, MemberStatus.active);
+      expect((await run('subscription', choice: '35', confirmed: false)).subscriptionPct, 35);
+      expect((await run('subscription', choice: '35', confirmed: true)).subscriptionPct, isNot(35));
+    });
+  }
+
+  for (final surface in SurfaceOf.values) {
+    testWidgets('with QR badges off the ${surface.name} still shows and takes back a badge, and offers no new one', (
+      tester,
+    ) async {
+      for (final off in [false, true]) {
+        final space = await pumpSurface(
+          tester,
+          surface,
+          SurfaceViewer.operateKiosk,
+          SurfaceSubject.active,
+          off: {if (off) 'qrBadges'},
+        );
+        space.badges.add(
+          MemberBadge(id: 'b1', workspaceId: 'ws-1', memberId: 'member-2', label: 'Key', createdAt: DateTime(2026)),
+        );
+        await _tap(tester, _action(surface, 'badges'));
+        expect(find.byKey(const ValueKey('badge-issue-button')), off ? findsNothing : findsOneWidget);
+        await _tap(tester, find.byKey(const ValueKey('badge-manager-dialog-revoke-b1')));
+        expect(space.badges.single.isActive, isFalse);
+      }
+    });
+  }
+
   testWidgets('a viewer with nothing to do for a member is told so', (tester) async {
-    await pumpSurface(tester, SurfaceOf.sheet, SurfaceViewer.manageMembers, SurfaceSubject.pending);
+    await pumpSurface(tester, SurfaceOf.sheet, SurfaceViewer.manageServices, SurfaceSubject.pending);
     expect(actionsShown(tester, SurfaceOf.sheet), isEmpty);
-    expect(find.text('Only the workspace owner can change this member.'), findsOneWidget);
+    expect(find.text('There is nothing for you to change on this member.'), findsOneWidget);
   });
 
   group('the picker of a booking cap', () {

@@ -5,8 +5,8 @@
 // stored, labelled as that), the day a pause began when it is recorded
 // (#3858), the scheduled changes with what they cost, and the estimated
 // next invoice from the statement of the current period with its parts,
-// its period and the day it was read. The owner changes the plan, pauses
-// and resumes here as short tasks.
+// its period and the day it was read. Whoever manages the members
+// changes the plan, pauses and resumes here as short tasks.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -109,7 +109,8 @@ class MemberPlanTab extends ConsumerWidget {
                 ),
                 child: Text(l.memberSubscriptionLabel),
               ),
-              OutlinedButton(
+              // an owner hands the business over first
+              if (!member.isOwner) OutlinedButton(
                 key: const ValueKey('member-plan-pause'),
                 onPressed: () => showMemberChangeTask(
                   context,

@@ -105,6 +105,9 @@ class MemberActionFacts {
   /// Whether the viewer records services on other people's bills.
   bool get recordsServices => administers || may(WorkspacePermission.manageServices);
 
+  /// Whether the viewer pauses memberships and changes subscriptions.
+  bool get managesMembers => may(WorkspacePermission.manageMembers);
+
   /// Whether the viewer reads what other people pay.
   bool get readsFinances => may(WorkspacePermission.viewFinances) || may(WorkspacePermission.issueInvoices);
 
@@ -135,12 +138,12 @@ bool _offers(MemberAction action, MemberActionFacts f) => switch (action) {
   MemberAction.kioskToggle => _kioskToggle(f),
   MemberAction.kioskSelfRevert => f.isSelf && f.member.isKiosk,
   MemberAction.addRole => f.on(WorkspaceFeature.roleAssignment) && f.givesThemARole,
-  MemberAction.subscription ||
+  MemberAction.subscription => f.managesMembers && !f.member.isKiosk,
+  MemberAction.pauseOrReactivate => _pauseOrReactivate(f),
   MemberAction.overage ||
   MemberAction.makeAdminOrMember ||
   MemberAction.coOwnerAppoint ||
-  MemberAction.coOwnerActivate ||
-  MemberAction.pauseOrReactivate => f.isOwner && _ownersAction(action, f),
+  MemberAction.coOwnerActivate => f.isOwner && _ownersAction(action, f),
 };
 
 /// Who waits to be let in is decided on by whoever administers the business, never by themselves.
@@ -162,16 +165,26 @@ bool _service(MemberActionFacts f) =>
 bool _badges(MemberActionFacts f) =>
     f.may(WorkspacePermission.operateKiosk) && f.activePerson && !f.member.isOwner;
 
-/// An account becomes a terminal while the switch is on, and is taken back at any time.
+/// A membership is paused and taken up again by whoever manages the members. An owner hands the business over first, and
+/// who left comes back as a new member.
+bool _pauseOrReactivate(MemberActionFacts f) =>
+    f.managesMembers &&
+    !f.member.isOwner &&
+    f.member.status != MemberStatus.exited &&
+    // who waits to be let in is decided on by the join decision
+    (f.isOwner || f.member.status != MemberStatus.pending);
+
+/// An account becomes a terminal while the switch is on, and is taken back at any time. An owner's and a co-owner's never
+/// does, also while the co-owner is only named.
 bool _kioskToggle(MemberActionFacts f) =>
     f.may(WorkspacePermission.operateKiosk) &&
     !f.member.isOwner &&
+    f.member.coOwner == CoOwnerStatus.none &&
     f.active &&
     (f.member.isKiosk || f.on(WorkspaceFeature.kioskMode));
 
 /// Whether the state of the member of [f] takes [action], one of those only the owners are offered.
 bool _ownersAction(MemberAction action, MemberActionFacts f) => switch (action) {
-  MemberAction.subscription => !f.member.isKiosk,
   MemberAction.overage => f.activePerson,
   // with roles that are given, the administrator is one of them
   MemberAction.makeAdminOrMember =>
@@ -180,7 +193,6 @@ bool _ownersAction(MemberAction action, MemberActionFacts f) => switch (action) 
     f.on(WorkspaceFeature.coOwner) && !f.isSelf && f.activePerson && !f.member.isOwner,
   MemberAction.coOwnerActivate =>
     f.on(WorkspaceFeature.coOwner) && f.active && f.member.coOwner != CoOwnerStatus.none,
-  MemberAction.pauseOrReactivate => f.member.status != MemberStatus.exited,
   _ => false,
 };
 

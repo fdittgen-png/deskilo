@@ -24,6 +24,12 @@ void demoRequireFeature(
   if (refusal != null) throw refusal;
 }
 
+/// Refuses as the server does when the signed-in person of [state] does not hold [right].
+void demoRequireRight(FakeWorkspaceState state, WorkspacePermission right) {
+  if (state.heldRights?.call().contains(right) ?? true) return;
+  throw const PostgrestException(message: 'you may not do this', code: DkCode.dkn01);
+}
+
 /// What [demoRequireFeature] throws, as a value, or null while [feature] is on: for the bookings of the Demo, whose
 /// refusals have a shape of their own.
 PostgrestException? demoFeatureRefusal(
@@ -67,6 +73,22 @@ class DemoMoneyFunctions {
   /// Whether [feature] is on in [workspaceId].
   bool isOn(WorkspaceFeature feature, String workspaceId) =>
       demoFeatureRefusal(_state, feature, workspaceId: workspaceId) == null;
+
+  /// The rights that read and give the answers about a payment a provider gave back.
+  static const _paymentRights = [WorkspacePermission.viewFinances, WorkspacePermission.issueInvoices];
+
+  /// Whether the person of the Demo answers for the payments of [workspaceId].
+  bool answersForPayments(String workspaceId) {
+    final space = _state.target(workspaceId);
+    return space != null && effectivePermissions(_state.myMember, space).any(_paymentRights.contains);
+  }
+
+  /// The record of the person of the Demo in the business that is open.
+  String get myMemberId => _state.myMember.id;
+
+  /// Refuses whoever does not answer for the payments of [workspaceId].
+  void requirePayments(String workspaceId) =>
+      require(WorkspaceFeature.moneyTab, workspaceId, oneOf: _paymentRights);
 
   /// Refuses while [feature] is off in [workspaceId]; whoever holds none of [oneOf] hears that first.
   void require(

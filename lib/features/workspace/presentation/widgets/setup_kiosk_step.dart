@@ -138,10 +138,10 @@ class _SetupKioskStepState extends ConsumerState<SetupKioskStep> {
       for (final m in active)
         if (m.isKiosk) m,
     ];
-    // An owner made a kiosk would lock themselves to the plan.
+    // An owner made a kiosk would lock themselves to the plan; a co-owner's account is none either, also while only named.
     final candidates = [
       for (final m in active)
-        if (!m.isKiosk && !m.isOwner) m,
+        if (!m.isKiosk && !m.isOwner && m.coOwner == CoOwnerStatus.none) m,
     ];
     final badgesOn = ref
         .watch(enabledFeaturesSyncProvider)

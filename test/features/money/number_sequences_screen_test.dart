@@ -3,6 +3,7 @@
 // #925 — the one screen for every number series: reached from Settings
 // by the owner, live preview while typing, save through the repository.
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
@@ -17,6 +18,7 @@ import '../../helpers/settings_sections.dart';
 Future<DemoMoney> pumpSettings(
   WidgetTester tester, {
   Map<String, dynamic> featureFlags = const {},
+  Clock? clock,
 }) async {
   final money = DemoMoney();
   final workspace = FakeWorkspaceRepository.withWorkspace(
@@ -24,7 +26,7 @@ Future<DemoMoney> pumpSettings(
   );
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(money: money, workspace: workspace),
+      overrides: standardTestOverrides(money: money, workspace: workspace, clock: clock),
       child: const DeskiloApp(),
     ),
   );
@@ -39,8 +41,8 @@ const _on = {'invoicing': true, 'numberSequences': true};
 final _tile = find.byKey(const ValueKey('settings-number-sequences'));
 
 /// Settings, then the number sequences screen, with [flags] on.
-Future<void> openSeries(WidgetTester tester, Map<String, dynamic> flags) async {
-  await pumpSettings(tester, featureFlags: flags);
+Future<void> openSeries(WidgetTester tester, Map<String, dynamic> flags, {Clock? clock}) async {
+  await pumpSettings(tester, featureFlags: flags, clock: clock);
   await tester.scrollUntilVisible(_tile, 300, scrollable: find.byType(Scrollable).first);
   await tester.ensureVisible(_tile);
   await tester.pumpAndSettle();
@@ -52,6 +54,12 @@ void main() {
   testWidgets('the tile is absent while the feature is off', (tester) async {
     await pumpSettings(tester, featureFlags: {'invoicing': true});
     expect(_tile, findsNothing);
+  });
+
+  testWidgets('the year of the next number is that of the business, wherever the device is', (tester) async {
+    // half past midnight on 1 January in the business; still 31 December in Greenwich
+    await openSeries(tester, _on, clock: FixedClock(DateTime.utc(2026, 12, 31, 23, 30)));
+    expect(find.textContaining('INV-2027-0001'), findsOneWidget);
   });
 
   testWidgets('every series on one screen, previewed on the workspace clock',
