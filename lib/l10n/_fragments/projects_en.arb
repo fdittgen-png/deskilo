@@ -849,6 +849,18 @@
   "@projectsNotBillable": {
     "description": "How far a time or a sale of a project is, and the button that says so: nobody is billed for it."
   },
+  "projectsNotBillableHelp": "No price is needed. The time counts in the hours and the cost, and goes on no invoice.",
+  "@projectsNotBillableHelp": {
+    "description": "Under the switch \"Not billable\" in the form of time on a project."
+  },
+  "projectsMakeBillable": "Make billable",
+  "@projectsMakeBillable": {
+    "description": "Title of the small form that asks for the price of time that had none, so that it can be invoiced."
+  },
+  "projectsPricedMeanwhile": "This time was given a price meanwhile. The page shows how it stands now.",
+  "@projectsPricedMeanwhile": {
+    "description": "In the small form that asks for the price of time: somebody else gave it one while the form was open."
+  },
   "projectsBillable": "Billable",
   "@projectsBillable": {
     "description": "Button on a time or a sale that nobody is billed for: from now on it may go on an invoice."

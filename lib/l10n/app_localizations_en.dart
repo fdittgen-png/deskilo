@@ -40689,10 +40689,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'You cannot record time on this project yet. Whoever looks after the project must enter your rate first.';
 
   @override
-  String get memberTimeNoRateOwn =>
-      'Your time has no rate on this project yet. Set what an hour of yours is invoiced at, then save again.';
-
-  @override
   String get memberTimeNoneHow =>
       'Record the time you worked on a project. Here you then see whether it was accepted.';
 
@@ -40702,6 +40698,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get memberTimeNoneOpenHow =>
       'Create a project. Then add yourself to it and record your time here.';
+
+  @override
+  String get memberTimeNotBillable =>
+      'Without a rate on this project, this time is recorded as not billable.';
 
   @override
   String get memberTimeNotSaved => 'Nothing was changed. Please try again.';
@@ -50116,8 +50116,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectTeamNoRate => 'No rate';
 
   @override
-  String get projectTeamNoRateYet =>
-      'No rate: this member cannot record time yet';
+  String get projectTeamNoRateYet => 'No rate: time counts but is not billable';
 
   @override
   String projectTeamRate(String rate) {
@@ -50783,6 +50782,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsLogTime => 'Log as billable time';
 
   @override
+  String get projectsMakeBillable => 'Make billable';
+
+  @override
   String get projectsMargin => 'Margin';
 
   @override
@@ -50835,6 +50837,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsNotBillable => 'Not billable';
+
+  @override
+  String get projectsNotBillableHelp =>
+      'No price is needed. The time counts in the hours and the cost, and goes on no invoice.';
 
   @override
   String projectsOfPlanned(String planned) {
@@ -50892,6 +50898,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String projectsPeriod(String starts, String ends) {
     return '$starts – $ends';
   }
+
+  @override
+  String get projectsPricedMeanwhile =>
+      'This time was given a price meanwhile. The page shows how it stands now.';
 
   @override
   String projectsRate(String label, String rate) {

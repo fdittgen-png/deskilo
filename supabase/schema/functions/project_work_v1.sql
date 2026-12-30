@@ -28,7 +28,7 @@ begin
  -- a member's own time has rules of its own; whoever may invoice goes on below, also when they are on the team, unless they record time
  -- without a word of its price, as the page of a member does: that is their own time like everybody's
  if op in ('mine','submit','withdraw') or (op in ('add','remove') and not public.has_permission(w,'issueInvoices'))
-  or (op='add' and data->>'kind'='Time' and not data ?| array['sell','worker','supplier','milestone']
+  or (op='add' and data->>'kind'='Time' and not data ?| array['sell','billable','worker','supplier','milestone']
    and public.has_permission(w,'recordProjectTime') and public.feature_effective(w,'projectTime')) then
   return public.project_member_time(w,op,data);
  end if;
@@ -159,7 +159,7 @@ begin
     -- the unit the price was said for stays, also when the item gets another one
     coalesce(nullif(btrim(data->>'unit'),''),(select i.inventory_unit from public.services i where i.workspace_id=w and i.id=(data->>'item')::uuid)),
     (data->>'item')::uuid,(data->>'variant')::uuid,(booked->>'reservation')::uuid,mark.id,
-    public.project_milestone_bills(mark,data->>'kind',(data->>'extra')::boolean),nullif(btrim(data->>'place'),''))
+    (data->>'billable')::boolean is not false and public.project_milestone_bills(mark,data->>'kind',(data->>'extra')::boolean),nullif(btrim(data->>'place'),''))
    on conflict do nothing returning * into e;
   if e.id is null then perform public.refuse('DKG30', null, 'this id already holds another entry'); end if;
   select timezone into strict zone_name from public.workspaces where id=w;
@@ -209,9 +209,14 @@ begin
  if op='set_billable' then
   if state is null then perform public.refuse('DKG11', '{"field": "id", "reason": "not_billable_kind"}'::jsonb, 'only time and sales are invoiced'); end if;
   if data->>'billable' is null then perform public.refuse('DKG11', '{"field": "billable", "reason": "missing"}'::jsonb, 'billable or not is required'); end if;
+  -- a price is given once, with the word that makes time billable; the price an entry has is changed by nobody here
+  if data->>'sell' is not null and (not (data->>'billable')::boolean or e.sell is not null and (not e.billable or e.sell<>(data->>'sell')::numeric)) then
+   perform public.refuse('DKG11', '{"field": "sell", "reason": "unexpected"}'::jsonb, 'no price is expected here');
+  end if;
   if e.billable=(data->>'billable')::boolean then return '{"replayed": true}'; end if;
   if state in ('in_review','invoiced') then perform public.refuse('DKG11', jsonb_build_object('field','id','reason','not_ready','state',state), 'the work is on an invoice or its draft'); end if;
-  update public.project_entries set billable=not e.billable where id=e.id; return '{}';
+  if e.sell is null then perform public.project_fields_check(w,'add',jsonb_build_object('kind',e.kind,'label',e.label,'day',e.day,'minutes',e.minutes,'sell',data->'sell')); end if;
+  update public.project_entries set billable=not e.billable,sell=coalesce(e.sell,(data->>'sell')::numeric) where id=e.id; return '{}';
  end if;
  if op='remove' then perform public.project_milestone_line_kept(e); end if;
  if op='remove' and e.bill is null and coalesce(state,'ready') in ('ready','not_billable','returned') then
