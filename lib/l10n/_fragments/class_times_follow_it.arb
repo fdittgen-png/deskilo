@@ -1,0 +1,21 @@
+{
+  "@@locale": "it",
+  "classFollowTitle": "Sessioni previste di {service}",
+  "classFollowCount": "{count, plural, one{1 sessione futura mantiene ciò con cui è stata pianificata.} other{{count} sessioni future mantengono ciò con cui sono state pianificate.}}",
+  "classFollowPlaces": "Posti: prima {before}, ora {now}.",
+  "classFollowRoomKind": "Tipo di sala ora: {kind}.",
+  "classFollowStaying": "{count, plural, one{1 di queste resta com’è, perché i posti occupati sono più di quelli che ci sono ora:} other{{count} di queste restano come sono, perché i posti occupati sono più di quelli che ci sono ora:}}",
+  "classFollowStayingRow": "{when}: {count, plural, one{1 posto occupato} other{{count} posti occupati}}",
+  "classFollowRoom": "Nuova sala",
+  "classFollowRoomChoice": "{room}, {places, plural, one{1 posto} other{{places} posti}}",
+  "classFollowRoomMissing": "Scelga la sala per queste sessioni.",
+  "classFollowNoRoom": "Non c’è ancora una sala di questo tipo. Fino ad allora le sessioni mantengono la loro sala.",
+  "classFollowTells": "Le persone iscritte passano nella nuova sala e vengono avvisate.",
+  "classFollowTellsNobody": "Giorno, ora e sala restano uguali, quindi nessuno viene avvisato.",
+  "classFollowAct": "{count, plural, one{Modifica 1 sessione} other{Modifica {count} sessioni}}",
+  "classFollowDone": "{count, plural, =0{Non c’era più nulla da modificare.} one{1 sessione prevista segue la modifica.} other{{count} sessioni previste seguono la modifica.}}",
+  "classFollowLost": "Non è arrivata alcuna risposta. Prema di nuovo: nulla viene modificato due volte.",
+  "classFollowRefused": "{reason} Nessuna sessione prevista è stata modificata.",
+  "classFollowStands": "{reason} Nessuna sessione prevista è stata modificata. Le modifiche attendono come bozza nel calendario dei corsi.",
+  "classFollowUnread": "Non è stato possibile leggere le sessioni previste di {service}. Mantengono i posti e la sala con cui sono state pianificate."
+}

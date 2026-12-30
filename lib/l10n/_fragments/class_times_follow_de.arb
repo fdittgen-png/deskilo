@@ -1,0 +1,21 @@
+{
+  "@@locale": "de",
+  "classFollowTitle": "Geplante Termine von {service}",
+  "classFollowCount": "{count, plural, one{1 geplanter Termin behält, womit er geplant wurde.} other{{count} geplante Termine behalten, womit sie geplant wurden.}}",
+  "classFollowPlaces": "Plätze: bisher {before}, jetzt {now}.",
+  "classFollowRoomKind": "Art des Raums jetzt: {kind}.",
+  "classFollowStaying": "{count, plural, one{1 davon bleibt, wie er ist, weil mehr Plätze belegt sind, als es jetzt gibt:} other{{count} davon bleiben, wie sie sind, weil mehr Plätze belegt sind, als es jetzt gibt:}}",
+  "classFollowStayingRow": "{when}: {count, plural, one{1 Platz belegt} other{{count} Plätze belegt}}",
+  "classFollowRoom": "Neuer Raum",
+  "classFollowRoomChoice": "{room}, {places, plural, one{1 Platz} other{{places} Plätze}}",
+  "classFollowRoomMissing": "Wählen Sie den Raum für diese Termine.",
+  "classFollowNoRoom": "Es gibt noch keinen Raum dieser Art. Bis dahin behalten die Termine ihren Raum.",
+  "classFollowTells": "Die Gebuchten ziehen in den neuen Raum mit um und werden benachrichtigt.",
+  "classFollowTellsNobody": "Tag, Uhrzeit und Raum bleiben gleich, deshalb wird niemand benachrichtigt.",
+  "classFollowAct": "{count, plural, one{1 Termin ändern} other{{count} Termine ändern}}",
+  "classFollowDone": "{count, plural, =0{Es gab nichts mehr zu ändern.} one{1 geplanter Termin folgt der Änderung.} other{{count} geplante Termine folgen der Änderung.}}",
+  "classFollowLost": "Es kam keine Antwort. Drücken Sie noch einmal: Nichts wird doppelt geändert.",
+  "classFollowRefused": "{reason} Es wurde kein geplanter Termin geändert.",
+  "classFollowStands": "{reason} Es wurde kein geplanter Termin geändert. Die Änderungen warten als Entwurf im Kurskalender.",
+  "classFollowUnread": "Die geplanten Termine von {service} konnten nicht gelesen werden. Sie behalten Plätze und Raum, mit denen sie geplant wurden."
+}

@@ -5,6 +5,8 @@
 // draft somebody may be working on; a refused one is emptied and closed, so no draft is left that nobody knows of.
 import 'dart:convert';
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
+
 import '../../../core/ids/request_id.dart';
 import '../../../core/time/workspace_calendar.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -17,7 +19,8 @@ import 'session_plan_commands.dart';
 
 /// What became of the times that were to follow: how many did; or the refusal; or [lost] when no answer came (the same
 /// press again asks for the same publication). [stands]: the changes wait in the planner, where they can be taken out.
-typedef ClassFollowed = ({int followed, PublishRefusal? refusal, bool lost, bool stands});
+/// [published] is what the planner answered: the dates it could not make so, and whether the people moved were told.
+typedef ClassFollowed = ({int followed, PublishRefusal? refusal, bool lost, bool stands, PlanPublished? published});
 
 /// Reads what a changed class left alone, and brings it along.
 class ClassLeftAloneCommands {
@@ -39,8 +42,8 @@ class ClassLeftAloneCommands {
   /// Publishes, and keeps the request id of a publication whose answer was lost.
   final SessionPlanCommands _plan;
 
-  /// The draft whose publication lost its answer, with how many times it brings along.
-  ({SessionChangeSet draft, int following})? _unanswered;
+  /// The draft whose publication lost its answer, with the days it brings along.
+  ({SessionChangeSet draft, List<DateTime> days})? _unanswered;
 
   /// A course goes on past the weeks the timetable is made for: its sessions, and the closed days it steps over.
   static const _weeksOfACourse = 53;
@@ -85,10 +88,12 @@ class ClassLeftAloneCommands {
   /// Brings along what [change] left as it was and can follow, all of it or nothing.
   Future<ClassFollowed> follow(String workspaceId, ClassChange change, WorkspaceCalendar calendar, {String? roomId}) async {
     final waiting = _unanswered;
-    if (waiting != null) return _publish(workspaceId, waiting.draft, waiting.following);
+    if (waiting != null) return _publish(workspaceId, waiting.draft, waiting.days);
     final (:left, rooms: _) = await read(workspaceId, change, calendar, roomId: roomId);
-    if (left.changes.isEmpty) return (followed: 0, refusal: null, lost: false, stands: false);
-    return _publish(workspaceId, await _draftOf(workspaceId, left.changes), left.following);
+    if (left.changes.isEmpty) return (followed: 0, refusal: null, lost: false, stands: false, published: null);
+    return _publish(workspaceId, await _draftOf(workspaceId, left.changes), [
+      for (final s in left.followers) calendar.dateOf(s.startsAt),
+    ]);
   }
 
   /// [changes] as a draft of their own: the one that holds just them already, when the answer to its save was lost.
@@ -98,15 +103,18 @@ class ClassLeftAloneCommands {
     return open != null && said(open.changes) == said(changes) ? open : await _drafts.save(workspaceId, changes);
   }
 
-  /// Publishes [draft]; a refused one is taken back.
-  Future<ClassFollowed> _publish(String workspaceId, SessionChangeSet draft, int following) async {
+  /// Publishes [draft], which brings the times on [days] along; a refused one is taken back. A day whose room is taken by
+  /// something else then is not carried out, and is not counted.
+  Future<ClassFollowed> _publish(String workspaceId, SessionChangeSet draft, List<DateTime> days) async {
     final outcome = await _plan.publish(workspaceId, draft);
-    _unanswered = outcome.lost ? (draft: draft, following: following) : null;
+    _unanswered = outcome.lost ? (draft: draft, days: days) : null;
+    final notGiven = {for (final d in outcome.published?.notGiven ?? const <DateNotGiven>[]) isoDay(d.day)};
     return (
-      followed: outcome.published == null ? 0 : following,
+      followed: outcome.published == null ? 0 : days.where((d) => !notGiven.contains(isoDay(d))).length,
       refusal: outcome.refusal,
       lost: outcome.lost,
       stands: outcome.lost || (outcome.refusal != null && !await _takenBack(workspaceId, draft)),
+      published: outcome.published,
     );
   }
 

@@ -1,0 +1,21 @@
+{
+  "@@locale": "fr",
+  "classFollowTitle": "Séances prévues de {service}",
+  "classFollowCount": "{count, plural, one{1 séance à venir garde ce avec quoi elle a été prévue.} other{{count} séances à venir gardent ce avec quoi elles ont été prévues.}}",
+  "classFollowPlaces": "Places : {before} avant, {now} maintenant.",
+  "classFollowRoomKind": "Type de salle maintenant : {kind}.",
+  "classFollowStaying": "{count, plural, one{1 d’entre elles reste telle quelle, car plus de places sont prises qu’il n’y en a maintenant :} other{{count} d’entre elles restent telles quelles, car plus de places sont prises qu’il n’y en a maintenant :}}",
+  "classFollowStayingRow": "{when} : {count, plural, one{1 place prise} other{{count} places prises}}",
+  "classFollowRoom": "Nouvelle salle",
+  "classFollowRoomChoice": "{room}, {places, plural, one{1 place} other{{places} places}}",
+  "classFollowRoomMissing": "Choisissez la salle de ces séances.",
+  "classFollowNoRoom": "Il n’y a pas encore de salle de ce type. D’ici là, les séances gardent leur salle.",
+  "classFollowTells": "Les personnes inscrites passent dans la nouvelle salle et en sont informées.",
+  "classFollowTellsNobody": "Le jour, l’heure et la salle restent les mêmes : personne n’est prévenu.",
+  "classFollowAct": "{count, plural, one{Modifier 1 séance} other{Modifier {count} séances}}",
+  "classFollowDone": "{count, plural, =0{Il n’y avait plus rien à modifier.} one{1 séance prévue suit la modification.} other{{count} séances prévues suivent la modification.}}",
+  "classFollowLost": "Aucune réponse n’est revenue. Appuyez à nouveau : rien n’est modifié deux fois.",
+  "classFollowRefused": "{reason} Aucune séance prévue n’a été modifiée.",
+  "classFollowStands": "{reason} Aucune séance prévue n’a été modifiée. Les modifications attendent comme brouillon dans le calendrier des cours.",
+  "classFollowUnread": "Les séances prévues de {service} n’ont pas pu être lues. Elles gardent les places et la salle avec lesquelles elles ont été prévues."
+}

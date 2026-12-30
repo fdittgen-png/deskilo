@@ -12698,6 +12698,127 @@ class AppLocalizationsFr extends AppLocalizations {
   String get classFilterNone => 'Aucun cours ne correspond à ces filtres.';
 
   @override
+  String classFollowAct(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Modifier $count séances',
+      one: 'Modifier 1 séance',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classFollowCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count séances à venir gardent ce avec quoi elles ont été prévues.',
+      one: '1 séance à venir garde ce avec quoi elle a été prévue.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classFollowDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count séances prévues suivent la modification.',
+      one: '1 séance prévue suit la modification.',
+      zero: 'Il n’y avait plus rien à modifier.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get classFollowLost =>
+      'Aucune réponse n’est revenue. Appuyez à nouveau : rien n’est modifié deux fois.';
+
+  @override
+  String get classFollowNoRoom =>
+      'Il n’y a pas encore de salle de ce type. D’ici là, les séances gardent leur salle.';
+
+  @override
+  String classFollowPlaces(int before, int now) {
+    return 'Places : $before avant, $now maintenant.';
+  }
+
+  @override
+  String classFollowRefused(String reason) {
+    return '$reason Aucune séance prévue n’a été modifiée.';
+  }
+
+  @override
+  String get classFollowRoom => 'Nouvelle salle';
+
+  @override
+  String classFollowRoomChoice(String room, int places) {
+    String _temp0 = intl.Intl.pluralLogic(
+      places,
+      locale: localeName,
+      other: '$places places',
+      one: '1 place',
+    );
+    return '$room, $_temp0';
+  }
+
+  @override
+  String classFollowRoomKind(String kind) {
+    return 'Type de salle maintenant : $kind.';
+  }
+
+  @override
+  String get classFollowRoomMissing => 'Choisissez la salle de ces séances.';
+
+  @override
+  String classFollowStands(String reason) {
+    return '$reason Aucune séance prévue n’a été modifiée. Les modifications attendent comme brouillon dans le calendrier des cours.';
+  }
+
+  @override
+  String classFollowStaying(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count d’entre elles restent telles quelles, car plus de places sont prises qu’il n’y en a maintenant :',
+      one: '1 d’entre elles reste telle quelle, car plus de places sont prises qu’il n’y en a maintenant :',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classFollowStayingRow(String when, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places prises',
+      one: '1 place prise',
+    );
+    return '$when : $_temp0';
+  }
+
+  @override
+  String get classFollowTells =>
+      'Les personnes inscrites passent dans la nouvelle salle et en sont informées.';
+
+  @override
+  String get classFollowTellsNobody =>
+      'Le jour, l’heure et la salle restent les mêmes : personne n’est prévenu.';
+
+  @override
+  String classFollowTitle(String service) {
+    return 'Séances prévues de $service';
+  }
+
+  @override
+  String classFollowUnread(String service) {
+    return 'Les séances prévues de $service n’ont pas pu être lues. Elles gardent les places et la salle avec lesquelles elles ont été prévues.';
+  }
+
+  @override
   String classFrom(String date) {
     return 'à partir du $date';
   }

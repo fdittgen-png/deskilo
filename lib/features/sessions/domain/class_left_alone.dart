@@ -65,7 +65,7 @@ String _kind(String kind) => kind.trim().toLowerCase();
 /// The planned times of a changed class that keep the old places or room.
 @immutable
 class ClassLeftAlone {
-  const ClassLeftAlone({this.times = const [], this.staying = const [], this.changes = const []});
+  const ClassLeftAlone({this.times = const [], this.staying = const [], this.changes = const [], this.needsRoom = false});
 
   /// All of them, by start.
   final List<PlannedSession> times;
@@ -75,6 +75,12 @@ class ClassLeftAlone {
 
   /// The changes for the others, in the order they are published.
   final List<PlanChange> changes;
+
+  /// Whether one of [times] is in a room of another kind, so that a new room has to be chosen.
+  final bool needsRoom;
+
+  /// The times that are to follow: all but those that stay.
+  List<PlannedSession> get followers => [for (final s in times) if (!staying.contains(s)) s];
 
   /// How many times [changes] bring along.
   int get following => times.length - staying.length;
@@ -106,6 +112,7 @@ ClassLeftAlone classLeftAlone(ClassChange change, TimetableRead read, {String? r
   return ClassLeftAlone(
     times: times,
     staying: times.where(stays).toList(),
+    needsRoom: times.any((s) => !stays(s) && change.oldRoom(s.roomId, read.rooms)),
     changes: [
       for (final entry in entries.values)
         ..._EntryFollows(change, read, roomId, entry, [
