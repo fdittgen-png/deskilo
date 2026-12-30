@@ -21,6 +21,14 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
+/// The time of the business: the real one until its date is known.
+class _Moved implements Clock {
+  DateTime at = kTestNow;
+
+  @override
+  DateTime now() => at;
+}
+
 void main() {
   testWidgets('the totals, the net and the members come from the status',
       (tester) async {
@@ -49,18 +57,13 @@ void main() {
   });
 
   testWidgets('opened before the date of the test business is known, it offers the months of that date', (tester) async {
-    final date = Completer<({WorkspaceClock clock, DateTime heard})?>();
+    final clock = _Moved(), date = Completer<({WorkspaceClock clock, DateTime heard})?>();
     final businesses = FakeWorkspaceRepository.withWorkspace();
     businesses.workspaces[0] = businesses.workspaces[0].copyWith(environment: 'dev');
     final workspace = businesses.workspaces[0];
     await tester.pumpWidget(ProviderScope(
       overrides: [
-        ...standardTestOverrides(money: DemoMoney(), workspace: businesses),
-        realClockProvider.overrideWithValue(FixedClock(kTestNow)),
-        clockProvider.overrideWith((ref) {
-          final real = ref.watch(realClockProvider), moment = ref.watch(businessMomentProvider);
-          return moment == null ? real : ChosenClock(moment, real);
-        }),
+        ...standardTestOverrides(money: DemoMoney(), workspace: businesses, clock: clock),
         workspaceClockProvider.overrideWith((ref, id) => date.future),
         ...systemDateFromApp,
       ],
@@ -68,7 +71,7 @@ void main() {
     ));
     await tester.pump();
     await tester.pump();
-    final at = DateTime.utc(2027, 1, 31, 15, 30);
+    final at = clock.at = DateTime.utc(2027, 1, 31, 15, 30);
     date.complete((clock: WorkspaceClock(workspaceId: workspace.id, revision: 1, timezone: 'Europe/Paris', now: at, realNow: kTestNow, chosenAt: at), heard: kTestNow));
     await tester.pumpAndSettle();
     expect(find.textContaining('Jan 2027'), findsWidgets);

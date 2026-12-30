@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../core/time/clock.dart';
+import '../features/workspace/domain/workspace.dart';
 import '../features/workspace/providers/workspace_clock_providers.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 

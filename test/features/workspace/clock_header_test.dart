@@ -2,9 +2,9 @@
 //
 // Which calls say the date in view: those made with a test business selected, never those with a real one.
 import 'package:deskilo/core/backend/business_date_gate.dart';
-import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/backend/context_client_providers.dart';
 import 'package:deskilo/core/backend/own_writes.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/workspace/application/system_date_commands.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
@@ -176,7 +176,8 @@ void main() {
       ..onChoice = (() => said.add(client.rest.headers[clockHeader]))
       ..revisions['a'] = 2;
     await commands.choose(kTestNow, revision: 1, runs: false);
-    expect((clocks.sent, said), ([1, 2], ['a:1', 'a:2']));
+    expect(clocks.sent, [1, 2]);
+    expect(said, ['a:1', 'a:2'], reason: 'the header follows too');
     clocks
       ..chosen = kTestNow.add(const Duration(days: 1))
       ..revisions['a'] = 9;
