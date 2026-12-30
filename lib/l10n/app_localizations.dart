@@ -58452,6 +58452,24 @@ abstract class AppLocalizations {
   /// **'Save as calendar file'**
   String get meCalendarDownload;
 
+  /// the due day of an invoice on which nothing is to pay any more; number is a reference
+  ///
+  /// In en, this message translates to:
+  /// **'{number} · nothing left to pay'**
+  String meCalendarDueSettled(String number);
+
+  /// the due day of an invoice of which something is still to pay; amount is formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{number} · {amount} still to pay'**
+  String meCalendarDueToPay(String number, String amount);
+
+  /// the due day of an invoice whose last payment waits for the business to accept it; number is a reference
+  ///
+  /// In en, this message translates to:
+  /// **'{number} · the payment waits for approval'**
+  String meCalendarDueWaits(String number);
+
   /// #4735 a period with no item
   ///
   /// In en, this message translates to:

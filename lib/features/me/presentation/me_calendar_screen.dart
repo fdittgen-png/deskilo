@@ -206,7 +206,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
         days: days,
         zone: _zone,
         uid: (item) => meCalendarUid(item.data),
-        place: (item) => item.data.business,
+        place: (item) => [?item.data.place, item.data.business].join(', '),
       ),
       from: days.first,
       name: context.l10n.meCalendarTitle,
@@ -231,6 +231,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
     final record = widget.openRecord;
     if (item.kind == MeCalendarKind.attendedClass || item.kind == MeCalendarKind.teaching && record == null) return null;
     if (item.kind.received) {
+      if (record != null) return () => unawaited(record(context, ref, item));
       final received = Uri(path: '/account-activity', queryParameters: {'workspace': item.businessId});
       return () => unawaited(context.push(received.toString()));
     }

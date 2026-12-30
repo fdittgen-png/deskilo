@@ -76,9 +76,11 @@ class MeCalendarItemPeek extends ConsumerWidget {
               item.business,
               key: const ValueKey('me-calendar-peek-place'),
             ),
+          if (item.place case final place?) line(Icons.place_outlined, place, 'me-calendar-peek-at'),
           line(Icons.schedule, when, 'me-calendar-peek-when'),
           if (meCalendarSiteTimeText(l10n, format, item, ref.watch(meCalendarZonesProvider)) case final there?)
             line(Icons.public, there, 'me-calendar-peek-there'),
+          if (item.billedAs case final name?) line(Icons.person_outline, name, 'me-calendar-peek-billed-as'),
           if (meCalendarDocumentText(l10n, format, item) case final document?)
             line(Icons.receipt_long_outlined, document, 'me-calendar-peek-document'),
         ],
