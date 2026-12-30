@@ -1,0 +1,5 @@
+# restates einvoice_inbox_rights (1385) and remote_order_placed (1494) from their snapshots (supabase/schema/functions,
+# pg_get_functiondef of the replayed schema), which carry every patch; against them one right changes in the first, and one more
+# answer stands before the draft in the second. pgTAP 969_counted_is_open and 1533_open_orders_of_a_connection run both.
+einvoice_inbox_rights@1536
+remote_order_placed@1536

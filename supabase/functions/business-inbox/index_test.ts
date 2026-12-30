@@ -52,6 +52,15 @@ Deno.test("what the database decides about an order is an answer, never an outag
   }
 });
 
+Deno.test("an order that was not taken says why when its sender can act on it, and no other reason", async () => {
+  const said = async (answer: unknown) => (await post(database({ data: { outcome: "order_refused", answer }, error: null }), "{}")).body;
+  assertEquals(await said({ reason: "too_many_open", count: 200 }), { outcome: "order_refused", answer: { reason: "too_many_open" } });
+  assertEquals(await said({ reason: "of the inside" }), { outcome: "order_refused" });
+  assertEquals(await said(undefined), { outcome: "order_refused" });
+  const other = await post(database({ data: { outcome: "too_many_lines", answer: { reason: "too_many_open" } }, error: null }), "{}");
+  assertEquals(other.body, { outcome: "too_many_lines" });
+});
+
 Deno.test("an unknown outcome and a database that fails are a 500", async () => {
   assertEquals((await post(database({ data: { outcome: "maybe" }, error: null }), "{}")).status, 500);
   const failed = await post(database({ data: null, error: { message: "secret words" } }), "{}");
