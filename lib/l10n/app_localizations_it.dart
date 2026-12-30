@@ -8188,6 +8188,35 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billPackages => 'Pacchetti di giorni';
 
   @override
+  String billPartDocuments(String amount) {
+    return 'Ancora da pagare sulle fatture: $amount';
+  }
+
+  @override
+  String billPartNotAssigned(String amount) {
+    return 'Pagamenti e crediti non ancora usati per una fattura: $amount';
+  }
+
+  @override
+  String billPartNotInvoiced(String amount) {
+    return 'Non ancora fatturato: $amount';
+  }
+
+  @override
+  String billPartRefund(String amount) {
+    return 'Da rimborsare sulle note di credito: $amount';
+  }
+
+  @override
+  String get billPartUnread =>
+      'Non è stato possibile leggere ciò che è stato usato questo mese e non è ancora fatturato: per questo non viene mostrato alcun importo.';
+
+  @override
+  String billPartWaiting(String amount) {
+    return 'Pagato e in attesa di approvazione, conta ancora come da pagare: $amount';
+  }
+
+  @override
   String billParticipation(String pct) {
     return 'Partecipazione $pct';
   }
@@ -55466,7 +55495,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get refusalClockOutside =>
-      'Questa attività ha una data scelta, quindi nulla va alle autorità o alla contabilità. Torni prima all’ora reale.';
+      'Questa attività ha una data scelta, quindi nulla va alle autorità, alla contabilità o ai fornitori di pagamento. Torni prima all’ora reale.';
 
   @override
   String get refusalClockReal => 'Un’attività reale ha sempre l’ora reale.';
@@ -76162,7 +76191,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get systemDateRealWord => 'Ora reale';
 
   @override
+  String systemDateReallyMade(String moment) {
+    return 'Creato in realtà il $moment';
+  }
+
+  @override
   String get systemDateReset => 'Torna all’ora reale';
+
+  @override
+  String get systemDateResetAsk =>
+      'Riportare questa attività all’ora reale? Ciò che è stato creato alla data scelta resta.';
 
   @override
   String get systemDateRowHint =>
@@ -76185,6 +76223,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String systemDateStopped(String day, String job) {
     return 'Il $day non si è potuto finire. Questo lavoro si è fermato: $job. L’azienda si trova al giorno prima e nulla di quel giorno è rimasto. Corregga la causa e riprovi il giorno.';
   }
+
+  @override
+  String get systemDateStuck => 'Attività di prova con un giorno bloccato';
 
   @override
   String get systemDateTakenBack => 'Annullato con il giorno';
@@ -76210,6 +76251,16 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String systemDateWasChanged(String moment) {
     return 'Cambiata il $moment, ora reale';
+  }
+
+  @override
+  String systemDateWasChangedBy(String moment, String name) {
+    return 'Cambiata il $moment, ora reale, da $name';
+  }
+
+  @override
+  String systemDateWasChangedByGone(String moment) {
+    return 'Cambiata il $moment, ora reale, da una persona che ora non è in questa attività';
   }
 
   @override

@@ -2731,6 +2731,7 @@ Vuole sapere a che punto è il mese: che cosa ha utilizzato, quanto costa e che 
 **Da sapere**
 
 - Una mattina o un pomeriggio prenotati valgono mezza giornata: può quindi vedere valori come 0,5 giorni.
+- Quando una fattura copre il mese, il saldo è ciò che le Sue fatture chiedono ancora, più ciò che ha usato e che non è ancora in nessuna fattura. Se ci sono entrambe le cose, la pagina indica ciascuna con il suo importo.
 - Senza piano la pagina dice **Non ha alcun piano** e non mostra né costo mensile né mezze giornate, solo il saldo e ciò che ha usato.
 - La scheda indica anche la regola del suo piano. Con il pagamento a consumo mostra sempre la tariffa dei giorni extra; con le altre due regole la invita a chiedere a un amministratore o ad acquistare un pacchetto una volta utilizzati tutti i giorni.
 - Una riga contrassegnata come «in attesa di convalida» attende che qualcuno la confermi e non è ancora conteggiata.
@@ -7757,7 +7758,7 @@ Lei sceglie il giorno in cui si trova un’azienda di prova, per vedere una fine
 5. Se un giorno si ferma, corregga la causa e prema **Riprova il giorno**.
 6. Prema **Torna all’ora reale** quando ha finito. Fatture e prenotazioni mantengono la loro data.
 
-Tutti nell’azienda vedono la data in cima a ogni pagina. Un’azienda che ha avuto una data scelta resta di prova.
+Tutti nell’azienda vedono la data in cima a ogni pagina. Un’azienda che ha avuto una data scelta resta di prova. Da lì il titolare torna anche all’ora reale. Fatture, ordini, pagamenti online e prenotazioni dicono quando sono stati creati in realtà, e l’elenco delle modifiche dice chi ha cambiato la data.
 
 **Vedi anche:** [Disegnare stanze, scrivanie e posti](#disegnare-stanze-scrivanie-e-posti)
 
@@ -11668,7 +11669,7 @@ Il Suo server fa da solo una parte del lavoro, a orari fissi: solleciti di pagam
 
 **Passaggi**
 
-1. Apra **Diagnostica**, poi **Attività**. Quelle che qualcuno deve guardare stanno sotto **Da controllare**, le altre sotto **Niente da fare**. Ognuna dice che cosa fa, quando è partita l'ultima volta e, se tiene il conto, quanto ha fatto.
+1. Apra **Diagnostica**, poi **Attività**. Quelle che qualcuno deve guardare stanno sotto **Da controllare**, le altre sotto **Niente da fare**. Ognuna dice che cosa fa, quando è partita l'ultima volta e, se tiene il conto, quanto ha fatto. Un’azienda di prova la cui data scelta è ferma su un giorno sta sopra di esse; la tocchi per aprire la sua pagina della data.
 2. Cerchi in questa tabella che cosa dice l'attività:
 
 | Che cosa dice | Che cosa significa | Che cosa fare |

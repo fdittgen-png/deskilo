@@ -2617,6 +2617,7 @@ Vous voulez savoir où en est le mois : ce que vous avez utilisé, ce que cela c
 **Bon à savoir**
 
 - Une matinée ou un après-midi réservé compte pour une demi-journée : vous pouvez donc voir des valeurs comme 0,5 jour.
+- Quand une facture couvre le mois, le solde est ce que vos factures demandent encore, plus ce que vous avez utilisé et qui n'est encore sur aucune facture. S'il y a les deux, la page nomme chacun avec son montant.
 - Sans formule, la page indique **Vous n'avez pas de formule** et n'affiche ni montant mensuel ni demi-journées, seulement le solde et ce que vous avez utilisé.
 - La carte indique aussi la règle de votre formule. En paiement à l'usage, elle affiche toujours le tarif des jours en plus ; avec les deux autres règles, elle vous invite à demander à un administrateur ou à acheter un forfait une fois tous vos jours utilisés.
 - Une ligne marquée « en attente de validation » attend qu'une personne la confirme et n'est pas encore comptée.
@@ -7415,7 +7416,7 @@ Vous choisissez le jour où se trouve une entreprise de test, pour voir une fin 
 5. Si un jour s’arrête, corrigez la cause et appuyez sur **Réessayer ce jour**.
 6. Appuyez sur **Revenir à l’heure réelle** à la fin. Les factures et les réservations gardent leur date.
 
-Tous ceux qui travaillent dans l’entreprise voient la date en haut de chaque page. Une entreprise qui a eu une date choisie reste une entreprise de test.
+Tous ceux qui travaillent dans l’entreprise voient la date en haut de chaque page. Une entreprise qui a eu une date choisie reste une entreprise de test. De là, le propriétaire revient aussi à l’heure réelle. Les factures, commandes, paiements en ligne et réservations disent quand ils ont été créés en réalité, et la liste des changements dit qui a changé la date.
 
 **Voir aussi:** [Dessiner pièces, tables et places](help:user.space.editor.rooms)
 
@@ -11100,7 +11101,7 @@ Votre serveur fait une partie du travail de lui-même, à heures fixes : rappels
 
 **Étapes**
 
-1. Ouvrez **Diagnostic**, puis **Tâches**. Celles que quelqu'un doit regarder figurent sous **À regarder**, les autres sous **Rien à faire**. Chacune dit ce qu'elle fait, sa dernière exécution et, quand elle compte, combien elle a traité.
+1. Ouvrez **Diagnostic**, puis **Tâches**. Celles que quelqu'un doit regarder figurent sous **À regarder**, les autres sous **Rien à faire**. Chacune dit ce qu'elle fait, sa dernière exécution et, quand elle compte, combien elle a traité. Une entreprise de test dont la date choisie est bloquée sur un jour figure au-dessus ; appuyez dessus pour ouvrir sa page de la date.
 2. Cherchez dans ce tableau ce que dit la tâche :
 
 | Ce qu'elle dit | Ce que cela signifie | Que faire |

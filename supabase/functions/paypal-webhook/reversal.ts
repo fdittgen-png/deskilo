@@ -20,6 +20,7 @@
 // Then the payment's refunds and disputes are read whole, whatever the event
 // says, so a report that was missed heals with the next one. What PayPal refuses
 // for good leaves what the event itself says; a passing failure is a 5xx.
+import { chosenDateStop } from "../_shared/chosen_date.ts";
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { captureIdOf, disputedCaptures, isDisputeEvent, processesEvents, REFUND_EVENTS, relatedOrderOf, reversalReason } from "./event_rules.ts";
 import { carriesSignature, type PaypalConfig, paypalConfig, PaypalUnanswered, verifyMessage, withEnvironment } from "./account.ts";
@@ -98,22 +99,42 @@ async function disputed(admin: SupabaseClient, dispute: Row): Promise<Known | nu
   return null;
 }
 
+/** Whether an account may be asked now: one of its [holders] stands in real time or holds a test access, or it is the
+ * installation's own (null). */
+async function mayAsk(holders: Array<string | null>, deps: ReversalDeps): Promise<boolean> {
+  for (const id of holders) {
+    if (!id || !await chosenDateStop(FN, deps.admin, id, "paypal")) return true;
+  }
+  return false;
+}
+
 /** The account whose own webhook verifies the message, each asked once; null
  * when none does. Throws when one could not be asked now and no other verifies.
  * Each delivery begins at another account, so that none stays out of reach. */
 async function verifier(event: Row, headers: Headers, deps: ReversalDeps): Promise<Account | null> {
   const { data, error } = await deps.admin.from("payment_credentials").select("workspace_id, config").eq("provider", "paypal");
   if (error) throw new Error("credential lookup failed");
-  const stored = ((data ?? []) as Array<{ config: Record<string, string> | null }>).map((row) => row.config ?? {});
-  const accounts = new Map([...stored, {}].map((one) => withEnvironment(one, deps.env))
-    .filter((cfg) => cfg.webhook_id && cfg.client_id).map((cfg) => [`${cfg.webhook_id} ${cfg.client_id}`, cfg]));
+  const stored = (data ?? []) as Array<{ workspace_id: string; config: Record<string, string> | null }>;
+  // each account once, with the businesses that hold it; the installation's own belongs to none
+  const accounts = new Map<string, { cfg: PaypalConfig; holders: Array<string | null> }>();
+  for (const one of [...stored, { workspace_id: null, config: {} }]) {
+    const cfg = withEnvironment(one.config ?? {}, deps.env);
+    if (!cfg.webhook_id || !cfg.client_id) continue;
+    const name = `${cfg.webhook_id} ${cfg.client_id}`;
+    accounts.set(name, { cfg, holders: [...accounts.get(name)?.holders ?? [], one.workspace_id] });
+  }
   const end = deps.now() + ACCOUNTS_LIMIT_MS;
   const left = () => end - deps.now();
   const all = [...accounts.values()];
   const first = all.length ? deps.now() % all.length : 0;
   let unasked: unknown = null;
-  for (const cfg of [...all.slice(first), ...all.slice(0, first)]) {
+  let rests = false;
+  for (const { cfg, holders } of [...all.slice(first), ...all.slice(0, first)]) {
     if (left() <= 0) throw new AccountsNotAllAsked("accounts not all asked in time");
+    if (!await mayAsk(holders, deps)) {
+      rests = true;
+      continue;
+    }
     try {
       const { token, status } = await verifyMessage(cfg, headers, event, deps.fetch, left);
       if (status === "SUCCESS") return { cfg, token };
@@ -124,6 +145,8 @@ async function verifier(event: Row, headers: Headers, deps: ReversalDeps): Promi
     }
   }
   if (unasked) throw left() <= 0 ? new AccountsNotAllAsked("accounts not all asked in time") : unasked;
+  // one that rests may be the one the message is for: it comes again
+  if (rests) throw new AccountsNotAllAsked("an account rests on a chosen date");
   return null;
 }
 
@@ -157,6 +180,8 @@ export async function handleReversal(event: Row, headers: Headers, deps: Reversa
   try {
     payment = dispute ? await disputed(deps.admin, resource) : await refunded(deps.admin, resource, named);
     if (payment) {
+      // With a chosen date a live access asks nobody, not even whether the message is genuine; PayPal sends it again.
+      if (await chosenDateStop(FN, deps.admin, payment.workspace_id, "paypal")) return respond("chosen_date", 503);
       const cfg = await paypalConfig(deps.admin, payment.workspace_id, deps.env);
       if (!cfg.webhook_id || !cfg.client_id) {
         logLine("info", FN, "not_configured_for_workspace", { detail: payment.workspace_id });
@@ -199,6 +224,8 @@ export async function handleReversal(event: Row, headers: Headers, deps: Reversa
       logLine("info", FN, "reversal_of_another_order_ignoring", { type });
       return respond("ok", 200);
     }
+    // found over an account another business shares: its own stands on a chosen date all the same
+    if (!payment && await chosenDateStop(FN, deps.admin, found.workspace_id, "paypal")) return respond("chosen_date", 503);
     const kind = dispute || type === "PAYMENT.CAPTURE.REVERSED" ? "chargeback" : "refund";
     if (await tookLate(deps.admin, FN, { provider: "paypal", number: found.order_id, kind })) return respond("ok", 200);
     const capture = found.capture_id ?? named;

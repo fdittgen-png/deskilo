@@ -8,12 +8,9 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/lexicon.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/time/clock.dart';
-import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../../../l10n/app_localizations.dart';
-import '../../../money/domain/member_account.dart';
 import '../../../money/presentation/widgets/account_card.dart';
+import '../../../money/presentation/widgets/month_in_progress.dart';
 import '../../../money/presentation/widgets/move_credit_dialog.dart';
 import '../../../money/providers/money_providers.dart';
 import '../../../workspace/domain/workspace_permission.dart';
@@ -51,7 +48,7 @@ class MemberMoneyCard extends ConsumerWidget {
   final String memberId;
   final bool isSelf;
 
-  /// The three reads the card is built from, asked again.
+  /// The reads the card is built from, asked again.
   void _retry(WidgetRef ref) => ref
     ..invalidate(memberAccountProvider(memberId))
     ..invalidate(memberInvoicesProvider(memberId))
@@ -77,13 +74,6 @@ class MemberMoneyCard extends ConsumerWidget {
     final accountAsync = ref.watch(memberAccountProvider(memberId));
     final invoicesAsync = ref.watch(memberInvoicesProvider(memberId));
     final ledgerAsync = ref.watch(memberLedgerProvider(memberId));
-    // The WORKSPACE's period, the same helper the Money tab uses — a
-    // profile that computed "this month" its own way is a profile that
-    // can disagree with the bill.
-    final period = currentPeriod(ref.watch(clockProvider).now());
-    final statement =
-        ref.watch(memberStatementProvider(memberId, period)).value;
-
     // A failed read says so (#709). Before, a provider error left every
     // value null and the card vanished — indistinguishable from "this
     // member has no money history", which is the one thing an admin
@@ -118,7 +108,7 @@ class MemberMoneyCard extends ConsumerWidget {
     // Remaining per open invoice, so a row can say "partly paid" rather
     // than just "open" — the account RPC already computed it.
     final remaining = {
-      for (final open in account?.openInvoices ?? const <OpenInvoicePosition>[])
+      for (final open in [...?account?.openInvoices])
         open.invoiceId: open,
     };
 
@@ -194,76 +184,8 @@ class MemberMoneyCard extends ConsumerWidget {
               ]),
             ),
         ],
-        // The month being consumed right now — what the next invoice
-        // will be made of, before it exists.
-        if (statement != null) ...[
-          label(l10n.memberMonthInProgress),
-          _MonthInProgress(halfDays: statement.halfDays, balanceMinor: statement.balanceCents, money: currency.formatMinor),
-        ],
+        MonthInProgressSection(memberId: memberId, heading: label(l10n.memberMonthInProgress), money: currency.formatMinor),
       ],
-    );
-  }
-}
-
-/// The running month in words: the half-days used of those there are, and
-/// what is to pay. A person without half-days has the second alone. One under
-/// the other on a phone, side by side where the window and the card have room.
-class _MonthInProgress extends StatelessWidget {
-  const _MonthInProgress({
-    required this.halfDays,
-    required this.balanceMinor,
-    required this.money,
-  });
-
-  /// The least a card needs for two columns of one line each.
-  static const double _twoColumnsMinWidth = 480;
-
-  /// The half-days used of those there are; null without any to speak of.
-  final ({int used, int included})? halfDays;
-
-  /// The month's balance: below zero the person owes it.
-  final int balanceMinor;
-  final String Function(int minor) money;
-
-  /// What the month's balance means for the person, in words.
-  String _balance(AppLocalizations l10n) => switch (balanceMinor) {
-    < 0 => l10n.memberMonthToPay(money(-balanceMinor)),
-    0 => l10n.memberMonthNothingToPay,
-    _ => l10n.memberMonthInCredit(money(balanceMinor)),
-  };
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final style = Theme.of(context).textTheme.bodyMedium;
-    final lines = [
-      if (halfDays case (:final used, :final included))
-        Text(
-          l10n.moneyUsage(used, included),
-          key: const ValueKey('member-month-half-days'),
-          style: style,
-        ),
-      Text(
-        _balance(l10n),
-        key: const ValueKey('member-month-balance'),
-        style: style,
-      ),
-    ];
-    final wideWindow = WindowClass.of(context).atLeast(WindowClass.medium);
-    return LayoutBuilder(
-      builder: (context, box) =>
-          // content-fit: a card beside the members' table is narrow in a wide window
-          wideWindow && box.maxWidth >= _twoColumnsMinWidth
-          ? Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: AppSpacing.lg,
-              children: [for (final line in lines) Expanded(child: line)],
-            )
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: AppSpacing.xxs,
-              children: lines,
-            ),
     );
   }
 }

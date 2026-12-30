@@ -74,6 +74,13 @@ final instanceJobsProvider = FutureProvider.autoDispose<InstallationJobs?>(
   name: 'instanceJobsProvider',
 );
 
+/// The businesses whose chosen date is stuck on a day, for the operator of the installation; null from an older server.
+final stuckBusinessesProvider = FutureProvider.autoDispose<List<StuckBusiness>?>(
+  (ref) => ref.watch(instanceRepositoryProvider).stuckBusinesses(),
+  retry: (_, _) => null,
+  name: 'stuckBusinessesProvider',
+);
+
 /// The other servers this one names, for its operator; null from a server that has no such list yet.
 final linkedServersProvider = FutureProvider.autoDispose<LinkedServers?>(
   (ref) => ref.watch(instanceRepositoryProvider).linkedServers(),

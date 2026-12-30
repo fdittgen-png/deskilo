@@ -57,7 +57,7 @@ class MoneyBody extends ConsumerWidget {
     // the split reads: my balance and what I can do, left; the detail,
     // right.
     final balanceCard = MoneyBalanceCard(
-      balanceCents: data.statement?.balanceCents,
+      balanceCents: data.monthBalance,
       currency: data.currency,
     );
     final classic = _ClassicColumn(

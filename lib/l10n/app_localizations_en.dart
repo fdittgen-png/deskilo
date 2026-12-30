@@ -8119,6 +8119,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billPackages => 'Day packages';
 
   @override
+  String billPartDocuments(String amount) {
+    return 'Still to pay on invoices: $amount';
+  }
+
+  @override
+  String billPartNotAssigned(String amount) {
+    return 'Payments and credits not used for an invoice yet: $amount';
+  }
+
+  @override
+  String billPartNotInvoiced(String amount) {
+    return 'Not invoiced yet: $amount';
+  }
+
+  @override
+  String billPartRefund(String amount) {
+    return 'To be paid back on credit notes: $amount';
+  }
+
+  @override
+  String get billPartUnread =>
+      'What was used this month and is not invoiced yet could not be read, so no amount is shown.';
+
+  @override
+  String billPartWaiting(String amount) {
+    return 'Paid and waiting for approval, still counted as to be paid: $amount';
+  }
+
+  @override
   String billParticipation(String pct) {
     return 'Participation $pct';
   }
@@ -55020,7 +55049,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refusalClockOutside =>
-      'This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first.';
+      'This business has a chosen date, so nothing goes out to authorities, accounting or payment providers. Go back to real time first.';
 
   @override
   String get refusalClockReal => 'A real business always has real time.';
@@ -75515,7 +75544,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get systemDateRealWord => 'Real time';
 
   @override
+  String systemDateReallyMade(String moment) {
+    return 'Really made on $moment';
+  }
+
+  @override
   String get systemDateReset => 'Back to real time';
+
+  @override
+  String get systemDateResetAsk =>
+      'Give this business real time again? What was made on the chosen date stays.';
 
   @override
   String get systemDateRowHint =>
@@ -75538,6 +75576,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String systemDateStopped(String day, String job) {
     return '$day could not be finished. This job stopped: $job. The business stands on the day before and nothing of that day was kept. Repair the cause, then try the day again.';
   }
+
+  @override
+  String get systemDateStuck => 'Test businesses with a stuck day';
 
   @override
   String get systemDateTakenBack => 'Undone with the day';
@@ -75563,6 +75604,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String systemDateWasChanged(String moment) {
     return 'Changed on $moment, real time';
+  }
+
+  @override
+  String systemDateWasChangedBy(String moment, String name) {
+    return 'Changed on $moment, real time, by $name';
+  }
+
+  @override
+  String systemDateWasChangedByGone(String moment) {
+    return 'Changed on $moment, real time, by somebody who is not in this business now';
   }
 
   @override

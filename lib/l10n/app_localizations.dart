@@ -11942,6 +11942,42 @@ abstract class AppLocalizations {
   /// **'Day packages'**
   String get billPackages;
 
+  /// Beside the balance of a month: what its invoices still ask, named where something else of the month is on no invoice yet. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to pay on invoices: {amount}'**
+  String billPartDocuments(String amount);
+
+  /// Beside the balance of a month: payments and credits that no invoice has used yet; they are taken off the balance. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments and credits not used for an invoice yet: {amount}'**
+  String billPartNotAssigned(String amount);
+
+  /// Beside the balance of a month: what was used and is on no invoice yet. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not invoiced yet: {amount}'**
+  String billPartNotInvoiced(String amount);
+
+  /// Beside the balance of a month: what its credit notes still give back, named where something else of the month is on no invoice yet. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'To be paid back on credit notes: {amount}'**
+  String billPartRefund(String amount);
+
+  /// In place of the balance of a month: what was used and is on no invoice could not be read, so no amount is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'What was used this month and is not invoiced yet could not be read, so no amount is shown.'**
+  String get billPartUnread;
+
+  /// Beside the balance of a month: a payment that waits for its approval and is still counted in what is to be paid. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid and waiting for approval, still counted as to be paid: {amount}'**
+  String billPartWaiting(String amount);
+
   /// The recurring position on an ASSOCIATION's bill and invoice (#870). A non-profit collects a member participation, not a subscription: 'abonnement' reads as a commercial supply and can pull the association into the VAT-liable trading sector, so the wording follows the seller kind. The percentage arrives already formatted by the formatting boundary (AppFormat.ratePercent).
   ///
   /// In en, this message translates to:
@@ -83641,10 +83677,10 @@ abstract class AppLocalizations {
   /// **'Choosing a date is switched off for this business.'**
   String get refusalClockOff;
 
-  /// A refusal about the chosen date of a test business: This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first.
+  /// A refusal about the chosen date of a test business: This business has a chosen date, so nothing goes out to authorities, accounting or payment providers. Go back to real time first.
   ///
   /// In en, this message translates to:
-  /// **'This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first.'**
+  /// **'This business has a chosen date, so nothing goes out to authorities, accounting or payment providers. Go back to real time first.'**
   String get refusalClockOutside;
 
   /// A refusal about the chosen date of a test business: A real business always has real time.
@@ -114938,11 +114974,23 @@ abstract class AppLocalizations {
   /// **'Real time'**
   String get systemDateRealWord;
 
+  /// The chosen date of a test business: Really made on {moment}
+  ///
+  /// In en, this message translates to:
+  /// **'Really made on {moment}'**
+  String systemDateReallyMade(String moment);
+
   /// The page and the banner of the chosen date of a test business: Back to real time
   ///
   /// In en, this message translates to:
   /// **'Back to real time'**
   String get systemDateReset;
+
+  /// The chosen date of a test business: Give this business real time again? What was made on the chosen date stays.
+  ///
+  /// In en, this message translates to:
+  /// **'Give this business real time again? What was made on the chosen date stays.'**
+  String get systemDateResetAsk;
 
   /// The page and the banner of the chosen date of a test business: Choose the day it stands on, or go back to real time
   ///
@@ -114980,6 +115028,12 @@ abstract class AppLocalizations {
   /// **'{day} could not be finished. This job stopped: {job}. The business stands on the day before and nothing of that day was kept. Repair the cause, then try the day again.'**
   String systemDateStopped(String day, String job);
 
+  /// Heading on the Diagnostics page of the operator: Test businesses with a stuck day
+  ///
+  /// In en, this message translates to:
+  /// **'Test businesses with a stuck day'**
+  String get systemDateStuck;
+
   /// The page and the banner of the chosen date of a test business: Undone with the day
   ///
   /// In en, this message translates to:
@@ -115009,6 +115063,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Changed on {moment}, real time'**
   String systemDateWasChanged(String moment);
+
+  /// The chosen date of a test business: Changed on {moment}, real time, by {name}
+  ///
+  /// In en, this message translates to:
+  /// **'Changed on {moment}, real time, by {name}'**
+  String systemDateWasChangedBy(String moment, String name);
+
+  /// The chosen date of a test business: Changed on {moment}, real time, by somebody who is not in this business now
+  ///
+  /// In en, this message translates to:
+  /// **'Changed on {moment}, real time, by somebody who is not in this business now'**
+  String systemDateWasChangedByGone(String moment);
 
   /// The page of the chosen date of a test business: why a day stopped, and what to do.
   ///

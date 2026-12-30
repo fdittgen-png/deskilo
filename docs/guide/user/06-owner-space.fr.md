@@ -1834,7 +1834,7 @@ Vous choisissez le jour où se trouve une entreprise de test, pour voir une fin 
 5. Si un jour s’arrête, corrigez la cause et appuyez sur **Réessayer ce jour**.
 6. Appuyez sur **Revenir à l’heure réelle** à la fin. Les factures et les réservations gardent leur date.
 
-Tous ceux qui travaillent dans l’entreprise voient la date en haut de chaque page. Une entreprise qui a eu une date choisie reste une entreprise de test.
+Tous ceux qui travaillent dans l’entreprise voient la date en haut de chaque page. Une entreprise qui a eu une date choisie reste une entreprise de test. De là, le propriétaire revient aussi à l’heure réelle. Les factures, commandes, paiements en ligne et réservations disent quand ils ont été créés en réalité, et la liste des changements dit qui a changé la date.
 
 **Voir aussi:** [Dessiner pièces, tables et places](help:user.space.editor.rooms)
 

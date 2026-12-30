@@ -149,5 +149,15 @@ select is(public.record_hmrc_acceptance(pg_temp.u(421), 'holder-001', 'receipt',
 select is(pg_temp.files(1), '', 'and the return carries its receipt');
 select ok(not has_function_privilege('authenticated', 'public.claim_hmrc_sandbox_submission_v1(uuid, text, integer, text, text)', 'execute')
       and not has_function_privilege('service_role', 'public.claim_hmrc_submission_core(uuid, text, integer, text, text)', 'execute'), 'only the server of this app says which office it is');
+
+-- ── a payment on a day that is gone through twice ──
+create function pg_temp.pays() returns text language sql as $f$
+  select pg_temp.as_(1, format('select (public.record_payment(%L, %L, 1500, ''Synthetic'', ''cash'', ''2026-01-29'', null, null, %L) is not null)::text', pg_temp.u(101), pg_temp.u(212), pg_temp.u(999))) $f$;
+create function pg_temp.paid() returns text language sql as $f$
+  select count(*) || ' ' || coalesce(string_agg(payload ->> 'paid_on', ','), '') from public.events where workspace_id = pg_temp.u(101) and type = 'payment' and payload ->> 'note' = 'Synthetic' $f$;
+select is(pg_temp.set_(1, 1, '2026-01-29T10:00') || pg_temp.pays() || ' ' || pg_temp.paid(), 'oktrue 1 2026-01-29', 'a payment on the twenty-ninth');
+select is(pg_temp.set_(1, 1, '2026-02-02T10:00') || pg_temp.days_(1, 1), 'ok0', 'the days go on');
+select is(pg_temp.set_(1, 1, '2026-01-29T10:00') || pg_temp.pays() || pg_temp.set_(1, 1, '2026-02-02T10:00') || pg_temp.days_(1, 1), 'oktrueok0', 'back on that day the same payment is sent once more, and the days run again');
+select is(pg_temp.paid(), '1 2026-01-29', 'it is there once');
 select * from finish();
 rollback;

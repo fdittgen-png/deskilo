@@ -20,10 +20,10 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <table><tbody>
 <tr><th>Source</th><td>PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay</td></tr>
 <tr><th>Application schema</th><td>public</td></tr>
-<tr><th>Schema marker (last migration)</th><td>1544</td></tr>
+<tr><th>Schema marker (last migration)</th><td>1547</td></tr>
 <tr><th>PostgreSQL major version</th><td>17</td></tr>
 <tr><th>Counts</th><td>0 enums, 0 views, 539 tables, 8778 columns, 0 domains, 0 partitions, 1471 foreignKeys</td></tr>
-<tr><th>Catalogue checksum (sha-256)</th><td>baf6cc00317682e3efcb2f8dbb5462535202b941c0375c6f2131e4e25409c32b</td></tr>
+<tr><th>Catalogue checksum (sha-256)</th><td>1dc36d6906b3a40170b6b6c349a056cd81c1061a9d206f9ecb86cab6f4807611</td></tr>
 <tr><th>Not in this document</th><td>pg_catalog; information_schema; pg_toast; objects owned by an extension; managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations; row values, function bodies, view definitions</td></tr>
 </tbody></table>
 <input id="q" type="search" placeholder="Search tables and columns" aria-label="Search tables and columns"></header><main>
@@ -12192,7 +12192,7 @@ END)</code></td></tr>
 <tr><td><code>members_customer_group_id_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (workspace_id, customer_group_id) REFERENCES customer_groups(workspace_id, id)</code></td></tr>
 <tr><td><code>members_customer_has_no_login</code></td><td>check</td><td><code>CHECK (((status &lt;&gt; 'customer'::text) OR (user_id IS NULL)))</code></td></tr>
 <tr><td><code>members_default_payment_method_check</code></td><td>check</td><td><code>CHECK (((default_payment_method IS NULL) OR (default_payment_method = ANY (payment_method_ids()))))</code></td></tr>
-<tr><td><code>members_group_only_on_customer</code></td><td>check</td><td><code>CHECK (((customer_group_id IS NULL) OR (status = ANY (ARRAY['customer'::text, 'active'::text, 'paused'::text, 'exited'::text]))))</code></td></tr>
+<tr><td><code>members_group_only_on_customer</code></td><td>check</td><td><code>CHECK (((customer_group_id IS NULL) OR (status = ANY (ARRAY['customer'::text, 'active'::text, 'paused'::text, 'exited'::text, 'pending'::text]))))</code></td></tr>
 <tr><td><code>members_home_site_id_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (home_site_id) REFERENCES sites(id) ON DELETE SET NULL</code></td></tr>
 <tr><td><code>members_joined_into_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (joined_into) REFERENCES members(id)</code></td></tr>
 <tr><td><code>members_managed_by_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (managed_by) REFERENCES auth.users(id) ON DELETE SET NULL</code></td></tr>

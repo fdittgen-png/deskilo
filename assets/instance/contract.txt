@@ -8046,6 +8046,7 @@ routine public.payment_open_lifetime_mollie() -> interval | function | invoker |
 routine public.payment_open_lifetime_paypal() -> interval | function | invoker | immutable | exec:service_role | body:206192da74b0
 routine public.payment_open_lifetime_stripe() -> interval | function | invoker | immutable | exec:service_role | body:97019dac1355
 routine public.payment_paypal_gone_after() -> interval | function | invoker | immutable | exec:service_role | body:d57a2ac4e08e
+routine public.payment_provider_open(p_workspace_id uuid, p_provider text) -> boolean | function | definer | stable | exec:service_role | body:a0365ae6ce9b
 routine public.payment_read_after(p_provider text) -> interval | function | invoker | immutable | exec:service_role | body:57073085f19b
 routine public.payment_read_after_mollie() -> interval | function | invoker | immutable | exec:service_role | body:7cd7636990f5
 routine public.payment_read_after_paypal() -> interval | function | invoker | immutable | exec:service_role | body:17b2c15ce7c6
@@ -8053,7 +8054,7 @@ routine public.payment_read_after_stripe() -> interval | function | invoker | im
 routine public.payment_reconcile_backoff(p_checks integer) -> interval | function | invoker | immutable | exec:service_role | body:8d52934e7f1f
 routine public.payment_reconciliation_begin_v1() -> timestamp with time zone | function | definer | volatile | exec:service_role | body:89ee38fd3675
 routine public.payment_reconciliation_claim_v1(p_lease_seconds integer, p_run_started timestamp with time zone, p_limit integer, p_with_adjustments boolean) -> TABLE(workspace_id uuid, lease_token uuid, intents jsonb) | function | definer | volatile | exec:service_role | body:a8bc710ab76d
-routine public.payment_reconciliation_due(p_workspace_id uuid, p_with_adjustments boolean) -> TABLE(intent_id uuid, last_checked_at timestamp with time zone, created_at timestamp with time zone) | function | definer | stable | exec:service_role | body:4f002e588788
+routine public.payment_reconciliation_due(p_workspace_id uuid, p_with_adjustments boolean) -> TABLE(intent_id uuid, last_checked_at timestamp with time zone, created_at timestamp with time zone) | function | definer | stable | exec:service_role | body:4e75e365cc43
 routine public.payment_reconciliation_finish_v1(p_workspace_id uuid, p_lease_token uuid, p_result jsonb) -> boolean | function | definer | volatile | exec:service_role | body:8c18c64820fc
 routine public.payment_reconciliation_retention() -> interval | function | invoker | immutable | exec:service_role | body:ffdd0cdefdbc
 routine public.payment_reconciliation_tick() -> text | function | definer | volatile | exec:service_role | body:eddab0b00001
@@ -8411,6 +8412,7 @@ routine public.refuse_match_of_moved_credit() -> trigger | function | definer | 
 routine public.refuse_move_of_taken_back_credit() -> trigger | function | definer | volatile | exec:service_role | body:9ae225a383e6
 routine public.refuse_outside_with_chosen_date(p_workspace_id uuid, p_what text) -> void | function | definer | volatile | exec:service_role | body:7923d0a44c36
 routine public.refuse_own_decision(p_workspace_id uuid, p_permission text, p_member_id uuid, p_message text, p_also text, p_limit_counts boolean) -> void | function | definer | stable | exec:service_role | body:df5bf2611071
+routine public.refuse_payment_provider_v1(p_workspace_id uuid, p_provider text) -> void | function | definer | volatile | exec:service_role | body:1c449cd19c78
 routine public.refuse_waiting_match_credit(p_ledger_id uuid) -> void | function | definer | stable | exec:service_role | body:6c314c7b6b3f
 routine public.register_asset_candidate_v1(p_workspace_id uuid, p_purchase_id uuid, p_line_no integer, p_description text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b5137c57cdf6
 routine public.register_asset_candidate_v1(p_workspace_id uuid, p_purchase_line_id uuid, p_description text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c55d031a8ede
@@ -9269,7 +9271,7 @@ routine public.settle_invoices_v1(p_workspace_id uuid, p_member_id uuid, p_invoi
 routine public.settle_lease_charges_v1(p_workspace_id uuid, p_lease_id uuid, p_revision integer, p_period_start date, p_period_end date, p_actual_cents bigint, p_due_on date, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:77c86fc8ab86
 routine public.settle_online_payment(p_provider text, p_order_id text, p_capture_id text, p_amount_cents integer) -> void | function | definer | volatile | exec:service_role | body:d97641cebf70
 routine public.settle_recorded_event(p_event_id uuid) -> boolean | function | definer | volatile | exec:service_role | body:eb2182b15361
-routine public.settlement_poll_claim_v1(p_provider text, p_lease_seconds integer, p_run_started timestamp with time zone) -> TABLE(workspace_id uuid, backfilled boolean, continuation text, lease_token uuid, api_key text) | function | definer | volatile | exec:service_role | body:d460bbb4a021
+routine public.settlement_poll_claim_v1(p_provider text, p_lease_seconds integer, p_run_started timestamp with time zone) -> TABLE(workspace_id uuid, backfilled boolean, continuation text, lease_token uuid, api_key text) | function | definer | volatile | exec:service_role | body:aabac3755f0b
 routine public.settlement_poll_finish_v1(p_workspace_id uuid, p_provider text, p_lease_token uuid, p_result jsonb) -> boolean | function | definer | volatile | exec:service_role | body:5ec10120c8eb
 routine public.settlement_poll_tick() -> text | function | definer | volatile | exec:service_role | body:e04f60df2f29
 routine public.setup_basics_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:759386ccda27
@@ -9524,6 +9526,7 @@ routine public.store_invoice_original(p_invoice_id uuid, p_pdf_sha256 text, p_xm
 routine public.store_setting(p_workspace uuid, p_key text, p_value jsonb, p_note text, p_by uuid) -> boolean | function | definer | volatile | exec:service_role | body:419fbcd53d8e
 routine public.strip_template_configuration(p_export jsonb, p_entities text[]) -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:99c23ac48e71
 routine public.strip_template_plan(p_tree jsonb) -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:c15ae0421c77
+routine public.stuck_business_days_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7f616f64f175
 routine public.stuck_decision_events(p_workspace_id uuid, p_me uuid) -> TABLE(event_id uuid, subject_member_id uuid, kind text, amount_minor bigint, mine boolean) | function | definer | stable | exec:service_role | body:f32363239cdf
 routine public.stuck_decisions_json(p_workspace_id uuid, p_me uuid) -> jsonb | function | definer | stable | exec:service_role | body:f0903589caee
 routine public.stuck_decisions_settle_v1(p_workspace_id uuid, p_request_id uuid, p_member_id uuid, p_revision text, p_book boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c8da61f3d73b
@@ -9944,7 +9947,7 @@ routine public.workspace_clock_actor(p_workspace_id uuid, p_revision bigint) -> 
 routine public.workspace_clock_changes_append_only() -> trigger | function | definer | volatile | exec:service_role | body:25aaed3bdb5b
 routine public.workspace_clock_days_open(p_clock workspace_clocks) -> integer | function | definer | stable | exec:service_role | body:6f963faf6030
 routine public.workspace_clock_days_tick() -> integer | function | definer | volatile | exec:service_role | body:c1bc3360c13a
-routine public.workspace_clock_days_v1(p_workspace_id uuid, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:03d9d53c9954
+routine public.workspace_clock_days_v1(p_workspace_id uuid, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d6bb7c884597
 routine public.workspace_clock_hold(p_workspace_id uuid) -> void | function | definer | volatile | exec:service_role | body:e9fbdf80649e
 routine public.workspace_clock_may(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:95b3b7e89cbf
 routine public.workspace_clock_moment(p_clock workspace_clocks, p_real timestamp with time zone) -> timestamp with time zone | function | invoker | stable | exec:service_role | body:1e215100ad6d

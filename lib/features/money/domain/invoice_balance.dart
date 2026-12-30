@@ -7,6 +7,8 @@ import 'dart:math' as math;
 
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
+import 'month_unbilled.dart';
+
 /// Where an invoice stands in the 0067 lifecycle. Derived from the
 /// document plus its match — ONE definition, used by the archive rows,
 /// the open cards and the detail sheet, so a badge can never say one
@@ -261,12 +263,18 @@ InvoiceBalance invoiceBalanceOf(
   );
 }
 
-/// #4851 — the month's balance as the member reads it, one rule for the
-/// phone and the desk, signed as the statement (negative = owed): once an
-/// invoice covers the month, what that invoice still owes; before, the
-/// statement's own ledger balance.
-int monthBalanceCents(int statementBalanceCents, PeriodSettlement? settlement) =>
-    settlement == null ? statementBalanceCents : -settlement.monthRemainingCents;
+/// #4851 — the month's balance as the member reads it, one rule for every
+/// page and every printed document, signed as the statement (negative =
+/// owed): once an invoice covers the month, what its documents still owe
+/// and what of the month none of them holds; before, the statement's own
+/// ledger balance. Null when the part without a document is not known: no
+/// amount is stated then.
+int? monthBalanceCents(int statementBalanceCents, PeriodSettlement? settlement) {
+  if (settlement == null) return statementBalanceCents;
+  final unbilled = settlement.unbilled;
+  if (unbilled == null) return null;
+  return unbilled.paymentsCents + unbilled.creditsCents - unbilled.chargesCents - settlement.monthRemainingCents;
+}
 
 /// How one billing PERIOD stands once an invoice covers it (#510): the
 /// covering document, its lifecycle, and its [InvoiceBalance].
@@ -283,6 +291,9 @@ typedef PeriodSettlement = ({
   /// #4957 -- every effective document of the month, oldest first, each with its own state and balance: the bill's
   /// breakdown. A credit note linked to an invoice is inside that invoice's balance, not a document of its own here.
   List<PeriodDocument> documents,
+
+  /// What of the month none of its documents holds, null when that is not known.
+  MonthUnbilled? unbilled,
 });
 
 /// One effective document of a month as its member reads it (#4957).
@@ -300,11 +311,15 @@ typedef PeriodDocument = ({Invoice invoice, InvoiceLifecycle lifecycle, InvoiceB
 ///
 /// #4957 -- with [currency], a document in another currency is not of this month's bill: amounts in two currencies are
 /// never added.
+///
+/// [monthLines] are the lines a bill of the whole month is made of today (`previewInvoice`), null when they could not
+/// be read: what of them no document holds is the month's other part.
 PeriodSettlement? settlementOfPeriod(
   String period,
   String memberId,
   List<Invoice> invoices,
   Map<String, InvoiceMatch> matches, {
+  required Iterable<InvoiceLine>? monthLines,
   String? currency,
 }) {
   final replaced = {for (final i in invoices) ?i.replacesInvoiceId};
@@ -346,22 +361,31 @@ PeriodSettlement? settlementOfPeriod(
     balance: invoiceBalanceOf(covering, match, all: invoices, matches: matches),
     monthRemainingCents: remaining,
     documents: documents..sort((a, b) => a.invoice.issuedAt.compareTo(b.invoice.issuedAt)),
+    unbilled: unbilledOf(monthLines, [for (final d in documents) d.invoice]),
   );
 }
 
 /// #4959 -- a document of the month awaits verification: what it still owes is not in the month's balance, and every
 /// surface that states that balance says so.
 bool monthCoverageIncomplete(PeriodSettlement? settlement) =>
-    settlement != null && monthBalanceOf(settlement).remainingUnknown;
+    settlement != null &&
+    (settlement.documents.isEmpty
+        ? settlement.balance.remainingUnknown
+        : settlement.documents.any((d) => d.balance.remainingUnknown));
 
 /// #4957 -- the month's balance as one [InvoiceBalance]: every document of [settlement] added up (what they total, what
 /// was paid and credited on them, what they still owe), so a printed statement states paid and credited for the same
 /// documents its balance counts. A settlement without its documents reads its covering invoice's balance.
+///
+/// What no document holds is in it too: what was used in the total, a payment in what was paid, another credit in what
+/// was credited, so that the figures a document prints together also add up.
 InvoiceBalance monthBalanceOf(PeriodSettlement settlement) {
   final documents = settlement.documents;
-  if (documents.isEmpty) return settlement.balance;
-  var total = 0, paid = 0, credited = 0, remaining = 0;
-  var unknown = false;
+  final unbilled = settlement.unbilled;
+  if (documents.isEmpty && unbilled == (chargesCents: 0, paymentsCents: 0, creditsCents: 0)) return settlement.balance;
+  final charges = unbilled?.chargesCents ?? 0, payments = unbilled?.paymentsCents ?? 0, credits = unbilled?.creditsCents ?? 0;
+  var total = charges, paid = payments, credited = credits, remaining = charges - payments - credits;
+  var unknown = unbilled == null;
   for (final d in documents) {
     total += d.balance.totalCents;
     paid += d.balance.paidCents;

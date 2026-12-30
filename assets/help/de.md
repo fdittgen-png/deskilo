@@ -2617,6 +2617,7 @@ Sie möchten wissen, wo der Monat steht: was Sie genutzt haben, was es kostet un
 **Gut zu wissen**
 
 - Ein gebuchter Vor- oder Nachmittag zählt als halber Tag, daher sehen Sie vielleicht Werte wie 0,5 Tage.
+- Wenn eine Rechnung den Monat abdeckt, ist der Saldo das, was auf Ihren Rechnungen noch offen ist, und dazu das, was Sie genutzt haben und was noch auf keiner Rechnung steht. Gibt es beides, nennt die Seite jedes mit seinem Betrag.
 - Ohne Tarif steht dort **Sie haben keinen Tarif**, ohne Monatsgebühr und ohne halbe Tage: nur der Saldo und was Sie genutzt haben.
 - Die Karte nennt auch die Regel Ihres Tarifs. Bei Abrechnung nach Verbrauch zeigt sie immer den Satz für Zusatztage; bei den beiden anderen Regeln weist sie Sie darauf hin, eine:n Administrator:in zu fragen oder ein Paket zu kaufen, sobald alle Ihre Tage genutzt sind.
 - Eine Zeile mit dem Vermerk „wartet auf Bestätigung“ muss noch von jemandem bestätigt werden und zählt noch nicht.
@@ -7415,7 +7416,7 @@ Sie wählen den Tag, auf dem ein Testbetrieb steht, um ein Monatsende oder eine 
 5. Hält ein Tag an, beheben Sie die Ursache und drücken Sie **Den Tag noch einmal versuchen**.
 6. Drücken Sie am Ende **Zurück zur echten Zeit**. Rechnungen und Buchungen behalten ihr Datum.
 
-Alle im Betrieb sehen das Datum oben auf jeder Seite. Ein Betrieb, der je ein gewähltes Datum hatte, bleibt ein Testbetrieb.
+Alle im Betrieb sehen das Datum oben auf jeder Seite. Ein Betrieb, der je ein gewähltes Datum hatte, bleibt ein Testbetrieb. Von dort kehren Sie als Inhaber auch zur echten Zeit zurück. Rechnungen, Aufträge, Online-Zahlungen und Buchungen sagen, wann sie wirklich erstellt wurden, und die Liste der Änderungen sagt, wer das Datum geändert hat.
 
 **Siehe auch:** [Räume, Tische und Plätze zeichnen](help:user.space.editor.rooms)
 
@@ -11100,7 +11101,7 @@ Ihr Server erledigt einen Teil der Arbeit von selbst, zu festen Zeiten: Zahlungs
 
 **Schritte**
 
-1. Öffnen Sie **Diagnose**, dann **Aufträge**. Was jemand ansehen muss, steht unter **Bitte ansehen**, das Übrige unter **Nichts zu tun**. Jeder Auftrag sagt, was er tut, wann er zuletzt lief und, wo er mitzählt, wie viel er erledigt hat.
+1. Öffnen Sie **Diagnose**, dann **Aufträge**. Was jemand ansehen muss, steht unter **Bitte ansehen**, das Übrige unter **Nichts zu tun**. Jeder Auftrag sagt, was er tut, wann er zuletzt lief und, wo er mitzählt, wie viel er erledigt hat. Ein Testbetrieb, dessen gewähltes Datum an einem Tag hängen bleibt, steht darüber; tippen Sie darauf, um seine Seite des Datums zu öffnen.
 2. Suchen Sie in dieser Tabelle, was beim Auftrag steht:
 
 | Was dort steht | Was es bedeutet | Was Sie tun |

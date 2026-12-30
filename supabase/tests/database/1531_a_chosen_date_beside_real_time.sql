@@ -69,5 +69,14 @@ rollback to savepoint only_read;
 select throws_ok(format('update public.workspaces set environment = ''prod'' where id = %L', pg_temp.u(101)), 'DKT02', null, 'a business with a date does not become real');
 select lives_ok(format('update public.workspaces set environment = ''prod'' where id = %L', pg_temp.u(102)), 'its partner without one does');
 select is(pg_temp.as_(2, format('select ''ok'' from public.set_workspace_clock_v1(%L, ''2026-01-31T16:30'', 0) x', pg_temp.u(102))), 'ERR DKT02', 'and then gets none');
+
+-- ── towards a linked real business ──
+insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name, workspace_name, issuer_name, signature, period, kind, issued_at, due_on, vat_totals, parties, source, service_date)
+values (pg_temp.u(502), pg_temp.u(101), pg_temp.u(301), pg_temp.u(201), 'S-2', 't', '[{"kind": "service", "label": "A", "quantity": 1, "amount_cents": 12000, "vat_percent": 20}]', 12000, 'EUR', 'Synthetic 2', 'Synthetic 1', 'O', 'sig', null, 'full',
+        public.business_now(pg_temp.u(101)), public.workspace_today(pg_temp.u(101)) + 14, '[{"percent": 20, "net_cents": 10000, "vat_cents": 2000, "gross_cents": 12000}]', '{"seller": {"name": "Synthetic 1", "vat_id": "DE123456789"}}', 'standalone', public.workspace_today(pg_temp.u(101)));
+update public.workspaces set feature_flags = feature_flags || '{"interWorkspaceOrders": true, "salesOrders": true, "purchaseOrders": true}' where id in (pg_temp.u(101), pg_temp.u(102));
+select is(pg_temp.as_(1, format('select concat_ws('' '', x ->> ''state'', x ->> ''reason'') from public.deliver_linked_invoice_v1(%L, gen_random_uuid()) x', pg_temp.u(502))), 'not_delivered copy', 'an invoice does not go over');
+select is((select count(*)::int from public.einvoice_inbox where workspace_id = pg_temp.u(102)), 1, 'the real business has only the one from before');
+select throws_ok(format('select public.interworkspace_pair(%L, %L, false)', pg_temp.u(101), pg_temp.u(102)), 'DKQ22', 'a live business and a test business exchange nothing', 'nor an order: the two may not pair');
 select * from finish();
 rollback;

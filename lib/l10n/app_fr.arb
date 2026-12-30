@@ -4305,6 +4305,55 @@
   "billOutstanding": "À régler",
   "billOverage": "{extra, plural, one{{extra} demi-journée supplémentaire} other{{extra} demi-journées supplémentaires}}",
   "billPackages": "Forfaits de jours",
+  "billPartDocuments": "Reste à payer sur les factures : {amount}",
+  "@billPartDocuments": {
+    "description": "Beside the balance of a month: what its invoices still ask, named where something else of the month is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartNotAssigned": "Paiements et crédits pas encore utilisés pour une facture : {amount}",
+  "@billPartNotAssigned": {
+    "description": "Beside the balance of a month: payments and credits that no invoice has used yet; they are taken off the balance. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartNotInvoiced": "Pas encore facturé : {amount}",
+  "@billPartNotInvoiced": {
+    "description": "Beside the balance of a month: what was used and is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartRefund": "À rembourser sur les avoirs : {amount}",
+  "@billPartRefund": {
+    "description": "Beside the balance of a month: what its credit notes still give back, named where something else of the month is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartUnread": "Ce qui a été utilisé ce mois-ci et n’est pas encore facturé n’a pas pu être lu : aucun montant n’est affiché.",
+  "@billPartUnread": {
+    "description": "In place of the balance of a month: what was used and is on no invoice could not be read, so no amount is shown."
+  },
+  "billPartWaiting": "Payé et en attente d’approbation, encore compté comme à payer : {amount}",
+  "@billPartWaiting": {
+    "description": "Beside the balance of a month: a payment that waits for its approval and is still counted in what is to be paid. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "billParticipation": "Participation {pct}",
   "@billParticipation": {
     "description": "The recurring position on an ASSOCIATION's bill and invoice (#870). A non-profit collects a member participation, not a subscription: 'abonnement' reads as a commercial supply and can pull the association into the VAT-liable trading sector, so the wording follows the seller kind. The percentage arrives already formatted by the formatting boundary (AppFormat.ratePercent).",
@@ -26959,7 +27008,7 @@
   "refusalClockMissing": "Cette heure n’existe pas ce jour-là : on passe à l’heure d’été. Choisissez-en une autre.",
   "refusalClockNoDate": "Choisissez une date et une heure.",
   "refusalClockOff": "Le choix d’une date est désactivé pour cette entreprise.",
-  "refusalClockOutside": "Cette entreprise a une date choisie : rien ne part vers l’administration ni la comptabilité. Revenez d’abord à l’heure réelle.",
+  "refusalClockOutside": "Cette entreprise a une date choisie : rien ne part vers l’administration, la comptabilité ni les prestataires de paiement. Revenez d’abord à l’heure réelle.",
   "refusalClockReal": "Une entreprise réelle a toujours l’heure réelle.",
   "refusalClockStaysTest": "Cette entreprise a eu une date choisie et reste une entreprise de test. Commencez pour de vrai avec une nouvelle.",
   "refusalClockStopped": "Une tâche du jour s’est arrêtée. La liste des jours indique laquelle.",
@@ -37735,18 +37784,23 @@
   "systemDateProgress": "Jour {done} sur {total}",
   "systemDateReal": "Heure réelle : {moment}",
   "systemDateRealWord": "Heure réelle",
+  "systemDateReallyMade": "Créé en réalité le {moment}",
   "systemDateReset": "Revenir à l’heure réelle",
+  "systemDateResetAsk": "Redonner l’heure réelle à cette entreprise ? Ce qui a été créé à la date choisie reste.",
   "systemDateRowHint": "Choisissez le jour où elle se trouve, ou revenez à l’heure réelle",
   "systemDateRunsOn": "Continue à partir de là",
   "systemDateRunsOnHint": "Désactivé : l’heure ne bouge pas jusqu’à ce que vous la changiez.",
   "systemDateSecondHour": "La seconde fois",
   "systemDateStop": "Arrêter après ce jour",
   "systemDateStopped": "La journée du {day} n’a pas pu être terminée. Cette tâche s’est arrêtée : {job}. L’entreprise se trouve à la veille et rien de ce jour n’a été gardé. Corrigez la cause, puis réessayez ce jour.",
+  "systemDateStuck": "Entreprises de test avec une journée bloquée",
   "systemDateTakenBack": "Annulée avec le jour",
   "systemDateTryDay": "Réessayer ce jour",
   "systemDateUnread": "La date de cette entreprise de test n’est pas encore connue. Rien n’est enregistré d’ici là.",
   "systemDateWaiting": "{count, plural, one{{count} jour attend} other{{count} jours attendent}}",
   "systemDateWasChanged": "Changée le {moment}, heure réelle",
+  "systemDateWasChangedBy": "Changée le {moment}, heure réelle, par {name}",
+  "systemDateWasChangedByGone": "Changée le {moment}, heure réelle, par une personne qui n’est pas dans cette entreprise aujourd’hui",
   "systemDateWhyApproval": "Ici, l’émission demande une validation. Permettez au propriétaire d’émettre sans validation ou émettez la facture à la main, puis relancez la journée.",
   "systemDateWhyBusiness": "Il manque des informations sur l’entreprise pour la facture. Complétez son adresse et ses données fiscales, puis relancez la journée.",
   "systemDateWhyClosed": "L’émission de factures est désactivée pour cette entreprise. Activez-la sous Fonctionnalités, puis relancez la journée.",

@@ -26,7 +26,7 @@ begin
     join public.payment_credentials c on c.workspace_id = p.workspace_id and c.provider = p.provider
    where p.provider = p_provider
      and coalesce(c.config ->> 'api_key', '') <> ''
-     and public.feature_effective(p.workspace_id, 'onlinePayments') and not public.business_at_rest(p.workspace_id)
+     and public.feature_effective(p.workspace_id, 'onlinePayments') and public.payment_provider_open(p.workspace_id, p_provider) and not public.business_at_rest(p.workspace_id)
      and (p.lease_until is null or p.lease_until < now())
      and (p.next_attempt_at is null or p.next_attempt_at <= now())
      and (p.last_attempt_at is null or p.last_attempt_at < p_run_started)
