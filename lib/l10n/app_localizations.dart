@@ -9666,17 +9666,17 @@ abstract class AppLocalizations {
   /// **'Width'**
   String get biEditorWidth;
 
-  /// A sentence behind an estimate of a money figure: it is worked out from invoices alone
+  /// A sentence behind an estimate of a money figure: it is worked out from invoices alone; estimate is the sentence of the estimate, already worded
   ///
   /// In en, this message translates to:
-  /// **'Drawn from invoices only.'**
-  String get biEstimateInvoicesOnly;
+  /// **'{estimate} Drawn from invoices only.'**
+  String biEstimateInvoicesOnly(String estimate);
 
-  /// A sentence behind an estimate of a money figure: it is worked out from invoices and the sales at the till
+  /// A sentence behind an estimate of a money figure: it is worked out from invoices and the sales at the till; estimate is the sentence of the estimate, already worded
   ///
   /// In en, this message translates to:
-  /// **'Drawn from the invoices and the sales at the till.'**
-  String get biEstimateWithTill;
+  /// **'{estimate} Drawn from the invoices and the sales at the till.'**
+  String biEstimateWithTill(String estimate);
 
   /// Business analytics dashboard: biEvolutionTitle
   ///

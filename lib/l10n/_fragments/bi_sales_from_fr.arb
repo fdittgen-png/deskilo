@@ -4,8 +4,8 @@
   "biSalesInvoicesOnly": "Les ventes comprises sont uniquement les factures.",
   "biSalesTillCurrency": "Un ticket de la caisse est dans une autre devise ; des montants de devises différentes ne s'additionnent pas, aucun n'est donc affiché.",
   "biSalesTillLines": "Les lignes d'un ticket de la caisse manquent ou ne donnent pas son total. Le montant vendu hors taxe ne peut pas y être lu, aucun montant n'est donc affiché.",
-  "biEstimateInvoicesOnly": "Calculé à partir des factures seulement.",
-  "biEstimateWithTill": "Calculé à partir des factures et des ventes à la caisse.",
+  "biEstimateInvoicesOnly": "{estimate} Calculé à partir des factures seulement.",
+  "biEstimateWithTill": "{estimate} Calculé à partir des factures et des ventes à la caisse.",
   "biPaceInvoicesOnly": "{change} (factures seulement)",
   "biPaceWithTill": "{change} (factures et caisse)"
 }

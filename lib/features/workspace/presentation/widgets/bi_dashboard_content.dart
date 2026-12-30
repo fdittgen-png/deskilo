@@ -301,8 +301,8 @@ class _DashboardBuilder {
 
   /// [estimate] with the sales it is drawn from behind it; a figure that holds none keeps its sentence.
   String _drawnFrom(String estimate) => switch (biSalesFrom(module.id, result.total.current)) {
-    BiSalesFrom.invoices => '$estimate ${l10n.biEstimateInvoicesOnly}',
-    BiSalesFrom.invoicesAndTill => '$estimate ${l10n.biEstimateWithTill}',
+    BiSalesFrom.invoices => l10n.biEstimateInvoicesOnly(estimate),
+    BiSalesFrom.invoicesAndTill => l10n.biEstimateWithTill(estimate),
     null => estimate,
   };
 

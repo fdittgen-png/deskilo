@@ -6542,11 +6542,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biEditorWidth => 'Width';
 
   @override
-  String get biEstimateInvoicesOnly => 'Drawn from invoices only.';
+  String biEstimateInvoicesOnly(String estimate) {
+    return '$estimate Drawn from invoices only.';
+  }
 
   @override
-  String get biEstimateWithTill =>
-      'Drawn from the invoices and the sales at the till.';
+  String biEstimateWithTill(String estimate) {
+    return '$estimate Drawn from the invoices and the sales at the till.';
+  }
 
   @override
   String get biEvolutionTitle => 'Evolution';

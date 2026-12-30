@@ -114,13 +114,13 @@ void main() {
 
   test('an estimate says which sales it is drawn from, on the page and on paper', () {
     final invoiced = _content('finance.invoiced', const BiMeasure(numerator: 900));
-    expect(invoiced.runRate, endsWith(l10n.biEstimateInvoicesOnly));
-    expect(invoiced.projectionBasis, endsWith(l10n.biEstimateInvoicesOnly));
+    expect(invoiced.runRate, endsWith(l10n.biEstimateInvoicesOnly('')));
+    expect(invoiced.projectionBasis, endsWith(l10n.biEstimateInvoicesOnly('')));
     final sold = _content(_contribution, costMeasure(_answer(till: both), _contribution));
-    expect(sold.runRate, endsWith(l10n.biEstimateWithTill));
-    expect(sold.projectionBasis, endsWith(l10n.biEstimateWithTill));
+    expect(sold.runRate, endsWith(l10n.biEstimateWithTill('')));
+    expect(sold.projectionBasis, endsWith(l10n.biEstimateWithTill('')));
     final older = _content(_contribution, costMeasure(_answer(), _contribution));
-    expect(older.runRate, endsWith(l10n.biEstimateInvoicesOnly));
+    expect(older.runRate, endsWith(l10n.biEstimateInvoicesOnly('')));
     final costs = _content('purchases.operating_costs', costMeasure(_answer(till: both), 'purchases.operating_costs'));
     expect(costs.runRate, isNotNull);
     expect(costs.runRate, isNot(contains('rawn from')));

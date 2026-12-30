@@ -3412,8 +3412,8 @@
   "@biEditorWidth": {
     "description": "#2580 BI report editor"
   },
-  "biEstimateInvoicesOnly": "Nur aus Rechnungen hochgerechnet.",
-  "biEstimateWithTill": "Aus den Rechnungen und den Verkäufen an der Kasse hochgerechnet.",
+  "biEstimateInvoicesOnly": "{estimate} Nur aus Rechnungen hochgerechnet.",
+  "biEstimateWithTill": "{estimate} Aus den Rechnungen und den Verkäufen an der Kasse hochgerechnet.",
   "biEvolutionTitle": "Entwicklung",
   "@biEvolutionTitle": {
     "description": "Business analytics dashboard: biEvolutionTitle"

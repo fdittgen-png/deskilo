@@ -13564,8 +13564,6 @@ const Set<String> uiLabelKeys = {
   'biEditorVisuals',
   'biEditorWider',
   'biEditorWidth',
-  'biEstimateInvoicesOnly',
-  'biEstimateWithTill',
   'biEvolutionTitle',
   'biExportAction',
   'biExportFailedEmpty',

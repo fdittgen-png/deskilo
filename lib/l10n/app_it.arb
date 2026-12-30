@@ -3412,8 +3412,8 @@
   "@biEditorWidth": {
     "description": "#2580 BI report editor"
   },
-  "biEstimateInvoicesOnly": "Calcolato solo dalle fatture.",
-  "biEstimateWithTill": "Calcolato dalle fatture e dalle vendite alla cassa.",
+  "biEstimateInvoicesOnly": "{estimate} Calcolato solo dalle fatture.",
+  "biEstimateWithTill": "{estimate} Calcolato dalle fatture e dalle vendite alla cassa.",
   "biEvolutionTitle": "Evoluzione",
   "@biEvolutionTitle": {
     "description": "Business analytics dashboard: biEvolutionTitle"

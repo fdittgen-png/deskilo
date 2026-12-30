@@ -128,7 +128,7 @@ end$n$)
   ) as t(place, old_text, new_text) order by place loop
     v := pg_temp.anchor_replace(pg_get_functiondef('public.kpi_costs_summary(uuid, text, text)'::regprocedure), k.old_text, k.new_text);
     if v is null then
-      raise exception '1548: place % of kpi_costs_summary is not there, or not once', k.place;
+      raise exception '1548: place % of kpi_costs_summary is not there, or not once', k.place using errcode = 'P0001';
     end if;
     execute v;
   end loop;

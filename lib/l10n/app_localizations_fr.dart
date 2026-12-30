@@ -6617,12 +6617,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get biEditorWidth => 'Largeur';
 
   @override
-  String get biEstimateInvoicesOnly =>
-      'Calculé à partir des factures seulement.';
+  String biEstimateInvoicesOnly(String estimate) {
+    return '$estimate Calculé à partir des factures seulement.';
+  }
 
   @override
-  String get biEstimateWithTill =>
-      'Calculé à partir des factures et des ventes à la caisse.';
+  String biEstimateWithTill(String estimate) {
+    return '$estimate Calculé à partir des factures et des ventes à la caisse.';
+  }
 
   @override
   String get biEvolutionTitle => 'Évolution';

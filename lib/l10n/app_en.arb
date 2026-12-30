@@ -8710,13 +8710,23 @@
   "@biEditorWidth": {
     "description": "#2580 BI report editor"
   },
-  "biEstimateInvoicesOnly": "Drawn from invoices only.",
+  "biEstimateInvoicesOnly": "{estimate} Drawn from invoices only.",
   "@biEstimateInvoicesOnly": {
-    "description": "A sentence behind an estimate of a money figure: it is worked out from invoices alone"
+    "description": "A sentence behind an estimate of a money figure: it is worked out from invoices alone; estimate is the sentence of the estimate, already worded",
+    "placeholders": {
+      "estimate": {
+        "type": "String"
+      }
+    }
   },
-  "biEstimateWithTill": "Drawn from the invoices and the sales at the till.",
+  "biEstimateWithTill": "{estimate} Drawn from the invoices and the sales at the till.",
   "@biEstimateWithTill": {
-    "description": "A sentence behind an estimate of a money figure: it is worked out from invoices and the sales at the till"
+    "description": "A sentence behind an estimate of a money figure: it is worked out from invoices and the sales at the till; estimate is the sentence of the estimate, already worded",
+    "placeholders": {
+      "estimate": {
+        "type": "String"
+      }
+    }
   },
   "biEvolutionTitle": "Evolution",
   "@biEvolutionTitle": {

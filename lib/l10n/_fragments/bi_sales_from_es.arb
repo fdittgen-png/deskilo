@@ -4,8 +4,8 @@
   "biSalesInvoicesOnly": "Las ventas que contiene son solo las facturas.",
   "biSalesTillCurrency": "Un recibo de la caja está en otra moneda; los importes en monedas distintas no se suman, así que no se muestra ninguno.",
   "biSalesTillLines": "Las líneas de un recibo de la caja faltan o no suman su total. No se puede leer lo vendido sin impuestos, así que no se muestra ningún importe.",
-  "biEstimateInvoicesOnly": "Calculado solo a partir de las facturas.",
-  "biEstimateWithTill": "Calculado a partir de las facturas y las ventas en la caja.",
+  "biEstimateInvoicesOnly": "{estimate} Calculado solo a partir de las facturas.",
+  "biEstimateWithTill": "{estimate} Calculado a partir de las facturas y las ventas en la caja.",
   "biPaceInvoicesOnly": "{change} (solo facturas)",
   "biPaceWithTill": "{change} (facturas y caja)"
 }
