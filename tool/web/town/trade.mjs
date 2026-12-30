@@ -19,6 +19,9 @@ export function documentOf(file, line) {
   return number && table(file, 'Documents').find((d) => d.ID === number);
 }
 
+/** The name that [who], a buyer or a seller of a document, has in the lists: a business of the town is written there by its whole name. */
+const listedAs = (file, who) => table(file, 'Workspaces').find((w) => w.ID === who)?.Business ?? who;
+
 /** The bill for the goods that [line], an order or its delivery, moves: {supplier, item, quantity, gross, number}, or undefined. */
 export function goodsOf(file, line) {
   const quantity = String(Math.abs(Number(line.qty)));
@@ -73,7 +76,8 @@ export async function order(context, { line, plan, all }) {
       await app.choose(t('purchaseOrderSupplier'), goods.supplier);
       await app.choose(t('purchaseOrderItem'), goods.item, { nth: -1 });
       await app.fill(t('purchasesQuantity'), goods.quantity, { nth: -1 });
-      await app.fill(t('purchaseOrderColumnPrice'), priceOf(goods, plan), { nth: -1 });
+      // the field says which price it asks for: who charges no VAT is asked for the one with tax in it
+      await app.fill(t(plan.outfit.identity?.vatId ? 'purchaseOrderColumnPrice' : 'purchaseOrderColumnPriceWithTax'), priceOf(goods, plan), { nth: -1 });
       await chooseRate(app, t('purchaseOrderSummaryVat'), plan);
       await app.tap(t('purchaseOrderSaveSent'));
       await app.see(t('purchaseOrderReceive'));
@@ -122,7 +126,14 @@ export async function bill(context, { line, plan, all }) {
   const ordered = / × \d+$/.test(doc.Description) && orderOf(all, line);
   const owner = await ownerOf(context, plan);
   await book.once(line.id, {
-    look: byHand(line),
+    look: () => owner.step('looks whether the bill ' + doc.ID + ' is there', async (app) => {
+      await open(app, [t('navPurchasesGroup')], t('hubPurchasesTitle'));
+      await app.idle();
+      const row = (await app.words()).find((words) => words.startsWith('button: ') && words.includes(' ' + doc.ID + ' '));
+      if (!row) return null;
+      if (!row.includes(t('purchasesStateApproved')) && !row.includes(t('cashHubToPay'))) throw new Error('the bill ' + doc.ID + ' is there and not approved yet; look by hand');
+      return { bill: doc.ID };
+    }),
     act: async () => {
       if (ordered) {
         const { number } = book.of(ordered.id).gave;
@@ -140,7 +151,7 @@ export async function bill(context, { line, plan, all }) {
           await open(app, [t('navPurchasesGroup')], t('hubPurchasesTitle'));
           await app.tap(t('purchaseEntryAdd'));
           await app.tap(t('purchaseEntryUnpaid'));
-          await app.choose(t('purchaseBillOptional', { label: t('purchasesSupplier') }), doc.Seller);
+          await app.choose(t('purchaseBillOptional', { label: t('purchasesSupplier') }), listedAs(file, doc.Seller));
           await app.fill(t('purchasesReference'), doc.ID);
           await app.fill(t('purchasesGross'), Number(doc.EUR).toFixed(2));
           await chooseRate(app, t('expenseVatRate'), plan);
@@ -174,7 +185,7 @@ async function numberShown(app, t) {
 export async function invoice(context, { line, plan }) {
   const { book, t, file } = context;
   const doc = documentOf(file, line);
-  const customer = personIn(file, plan.id, doc.Buyer)?.name ?? doc.Buyer;
+  const customer = personIn(file, plan.id, doc.Buyer)?.name ?? listedAs(file, doc.Buyer);
   const owner = await ownerOf(context, plan);
   const listed = (app) => open(app, [t('uxNavSales')], t('featureInvoicing'));
   await book.once(line.id, {
