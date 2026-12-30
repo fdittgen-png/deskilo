@@ -120,6 +120,7 @@ void wireDecisionEffects(
     _refundDecided(money, e, accepted: accepted);
     demoMatchDecided(money, e, accepted: accepted);
     _writeOffDecided(money, e, accepted: accepted);
+    await _plannedPauseDecided(e, workspaces, accepted: accepted);
     if (!accepted) {
       // A refusal frees what the request held, and ends a waiting join.
       cancel(e.reservationId, const {ReservationStatus.reserved, ReservationStatus.checkedIn});
@@ -226,18 +227,11 @@ void _wireShareRequests(FakeEventRepository events, FakeWorkspaceRepository work
 }
 
 /// A pause, or a membership taken up again, waits in [events] where the business has a rule for it, as
-/// request_member_status_change has it; asked for twice it stays one request.
+/// request_member_status_change has it: asked for twice it stays one request. A planned pause waits as
+/// schedule_member_pause has it, its request naming the change.
 void _wireStatusRequests(FakeEventRepository events, FakeWorkspaceRepository workspaces, DateTime Function() now) {
-  workspaces.askStatusChange = (memberId, {required before, required after}) {
-    if (!events.policies.any((p) => p.eventType == EventType.memberStatusChange.dbName)) return null;
-    final waiting = events.events.where(
-      (e) =>
-          e.isPending &&
-          e.type == EventType.memberStatusChange &&
-          e.subjectMemberId == memberId &&
-          e.payload['after'] == after.name,
-    );
-    if (waiting.firstOrNull case final event?) return event.id;
+  bool confirmed() => events.policies.any((p) => p.eventType == EventType.memberStatusChange.dbName);
+  String file(String memberId, MemberStatus before, MemberStatus after, [Map<String, Object?> planned = const {}]) {
     final id = 'status-${events.events.length + 1}';
     events.events.add(WorkspaceEvent(
       id: id,
@@ -246,18 +240,53 @@ void _wireStatusRequests(FakeEventRepository events, FakeWorkspaceRepository wor
       action: EventAction.submitted,
       actorMemberId: events.respondingMemberId,
       subjectMemberId: memberId,
-      payload: {'member_id': memberId, 'before': before.name, 'after': after.name},
+      payload: {'member_id': memberId, 'before': before.name, 'after': after.name, ...planned},
       status: EventStatus.pending,
       createdAt: now(),
     ));
     return id;
-  };
+  }
+
+  workspaces
+    ..askStatusChange = ((memberId, {required before, required after}) {
+      if (!confirmed()) return null;
+      final waiting = events.events.where(
+        (e) =>
+            e.isPending &&
+            e.type == EventType.memberStatusChange &&
+            e.subjectMemberId == memberId &&
+            e.payload['after'] == after.name &&
+            !e.payload.containsKey('change_id'),
+      );
+      return waiting.firstOrNull?.id ?? file(memberId, before, after);
+    })
+    ..askPlannedPause = (memberId, {required before, required changeId, required from, until}) {
+      if (!confirmed()) return false;
+      file(memberId, before, MemberStatus.paused, {
+        'change_id': changeId,
+        'effective_on': isoDay(from),
+        'until': until == null ? null : isoDay(until),
+      });
+      return true;
+    };
+}
+
+/// Carries out or drops the planned pause the request [e] names; any other request names none.
+Future<void> _plannedPauseDecided(
+  WorkspaceEvent e,
+  FakeWorkspaceRepository workspaces, {
+  required bool accepted,
+}) async {
+  if (e.type != EventType.memberStatusChange) return;
+  if (e.payload['change_id'] case final String change) {
+    await workspaces.decidePlannedPause(change, accepted: accepted);
+  }
 }
 
 /// Gives the person of the accepted request [e] the share or the status it asked for; any other request changes neither.
 Future<void> _applyTerms(WorkspaceEvent e, FakeWorkspaceRepository workspaces) async {
   if (e.type == EventType.subscriptionChange) await _applyShare(e, workspaces);
-  if (e.type != EventType.memberStatusChange) return;
+  if (e.type != EventType.memberStatusChange || e.payload.containsKey('change_id')) return;
   final after = MemberStatus.values.where((s) => s.name == e.payload['after']).firstOrNull;
   if (after != null) await workspaces.applyMemberStatus(e.subjectMemberId, after);
 }

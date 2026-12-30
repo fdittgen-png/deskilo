@@ -473,6 +473,8 @@ class _MembersView {
           id: id,
           label: label,
           icon: icon,
+          // an owner hands the business over first
+          takes: change is PauseMembers ? (key) => !rows.any((m) => m.id == key && m.isOwner) : null,
           onRun: (keys) => showMemberChangeTask(
             context,
             members: [

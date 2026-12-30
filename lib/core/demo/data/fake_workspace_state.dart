@@ -53,6 +53,17 @@ abstract class FakeWorkspaceState {
   /// answers its event; null where the change holds at once. Wired like [askShareChange].
   String? Function(String memberId, {required MemberStatus before, required MemberStatus after})? askStatusChange;
 
+  /// Files the request for a planned pause of a member from [from] until [until], the change [changeId], where the
+  /// business has a rule for it, and says whether it did. Wired like [askShareChange].
+  bool Function(
+    String memberId, {
+    required MemberStatus before,
+    required String changeId,
+    required DateTime from,
+    DateTime? until,
+  })?
+  askPlannedPause;
+
   /// The rights the signed-in person holds, by their role and by the roles of the business. Wired by the Demo; without it
   /// no right is asked.
   Set<WorkspacePermission> Function()? heldRights;

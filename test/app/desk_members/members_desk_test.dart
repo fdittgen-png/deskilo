@@ -245,6 +245,28 @@ void main() {
     expect(space.memberOf('member-3')?.status, MemberStatus.pending);
   });
 
+  testWidgets('a pause of a selection leaves an owner out, and is not offered for owners alone', (tester) async {
+    final space = await _open(tester, owner: true);
+    Future<void> tick(String id) => _settled(
+      tester,
+      tester.tap(find.descendant(of: find.byKey(ValueKey('records-row-$id')), matching: find.byType(Checkbox))),
+    );
+    final pause = find.byKey(const ValueKey('records-bulk-pause'));
+    await tick('member-1');
+    expect(find.byKey(const ValueKey('records-bulk-plan')), findsOneWidget);
+    expect(pause, findsNothing);
+
+    await tick('member-2');
+    await tick('member-3');
+    expect(find.descendant(of: pause, matching: find.textContaining('2')), findsOneWidget);
+    await _settled(tester, tester.tap(pause));
+    await _settled(tester, tester.tap(find.byKey(const ValueKey('member-change-apply'))));
+    expect(find.text('1 changed out of 2 members'), findsOneWidget);
+    expect(find.byKey(const ValueKey('member-change-outcome-member-1')), findsNothing);
+    expect(space.memberOf('member-1')?.status, MemberStatus.active);
+    expect(space.memberOf('member-2')?.status, MemberStatus.paused);
+  });
+
   group('#3858 dated terms', () {
     MemberTermChange change(
       String id,

@@ -9,6 +9,7 @@ import 'package:deskilo/core/demo/demo_session.dart';
 import 'package:deskilo/core/validation/pending_validation.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
+import 'package:deskilo/features/workspace/domain/member_term_change.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -94,6 +95,39 @@ void main() {
     final pause = waiting(EventType.memberStatusChange).single;
     open(DemoPersona.owner, confirmed: const {EventType.memberStatusChange, EventType.subscriptionChange});
     await fixture.events.respond(pause.id, accept: true);
+    expect(person(id).status, MemberStatus.paused);
+  });
+
+  test('a planned pause waits where it is confirmed, is carried out when accepted and dropped when declined', () async {
+    const confirmed = {EventType.memberStatusChange};
+    open(DemoPersona.admin, confirmed: confirmed);
+    final spaces = fixture.workspaces;
+    final id = ordinary().id;
+    final today = spaces.termToday;
+    final later = DateTime(today.year, today.month, today.day + 10);
+    final end = DateTime(today.year, today.month, today.day + 20);
+
+    /// Plans a pause from [from], has it decided and returns how its start and its end stand.
+    Future<List<(DateTime, MemberTermState)>> decided(DateTime from, {required bool accept}) async {
+      open(DemoPersona.admin, confirmed: confirmed);
+      final before = spaces.memberTermChanges.length;
+      final answer = await spaces.scheduleMemberPause(id, from, end, 'r-$before');
+      expect(answer.state, MemberTermState.pending);
+      final planned = spaces.memberTermChanges.skip(before);
+      expect([for (final c in planned) c.state], [MemberTermState.pending, MemberTermState.pending]);
+      expect(person(id).status, MemberStatus.active);
+      final request = fixture.events.events.singleWhere((e) => e.isPending && e.payload['change_id'] == planned.first.id);
+      expect(request.subjectMemberId, id);
+      open(DemoPersona.owner, confirmed: confirmed);
+      await fixture.events.respond(request.id, accept: accept);
+      return [for (final c in spaces.memberTermChanges.skip(before)) (c.dueOn, c.state)];
+    }
+
+    expect(await decided(today, accept: false), [(today, MemberTermState.refused), (end, MemberTermState.refused)]);
+    expect(person(id).status, MemberStatus.active);
+    expect(await decided(later, accept: true), [(later, MemberTermState.scheduled), (end, MemberTermState.scheduled)]);
+    expect(person(id).status, MemberStatus.active);
+    expect(await decided(today, accept: true), [(today, MemberTermState.applied), (end, MemberTermState.scheduled)]);
     expect(person(id).status, MemberStatus.paused);
   });
 

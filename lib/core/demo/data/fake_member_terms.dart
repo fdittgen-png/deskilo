@@ -195,25 +195,31 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
     memberInvoicedMonths[memberId] ?? const <DateTime>{},
   );
 
-  MemberTermChange _term(
-    String memberId,
-    MemberTermKind kind,
-    DateTime on, {
-    int? pct,
-    String? status,
-    String? group,
-  }) => MemberTermChange(
+  /// How a change that nobody has to confirm any more stands when it is due on [on].
+  MemberTermState _stateOn(DateTime on) => on.isAfter(termToday) ? MemberTermState.scheduled : MemberTermState.applied;
+
+  /// A new change of the share of [memberId] to [pct], due on [on].
+  MemberTermChange _shareTerm(String memberId, DateTime on, int pct) => MemberTermChange(
     id: 'term-${memberTermChanges.length + 1}',
     memberId: memberId,
-    kind: kind,
+    kind: MemberTermKind.share,
     toPct: pct,
-    toStatus: status,
     dueOn: on,
-    state: on.isAfter(termToday)
-        ? MemberTermState.scheduled
-        : MemberTermState.applied,
-    groupId: group,
+    state: _stateOn(on),
   );
+
+  /// One end of the pause [group] of [memberId], due on [on]: its start, or with [status] active its end. It stands as
+  /// pending when it [waits] for a decision.
+  MemberTermChange _pauseTerm(String memberId, DateTime on, MemberStatus status, String group, {required bool waits}) =>
+      MemberTermChange(
+        id: 'term-${memberTermChanges.length + 1}',
+        memberId: memberId,
+        kind: MemberTermKind.status,
+        toStatus: status.name,
+        dueOn: on,
+        state: waits ? MemberTermState.pending : _stateOn(on),
+        groupId: group,
+      );
 
   /// Asks for the share [pct] for [memberId]: it waits where the business has
   /// a rule for changes of plan, else it holds as [applyMemberShare] says.
@@ -249,7 +255,7 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
   Future<MemberTermAnswer> applyMemberShare(String memberId, int pct) async {
     final today = termToday;
     final on = _earliestOpen(memberId, today);
-    final dated = _term(memberId, MemberTermKind.share, on, pct: pct);
+    final dated = _shareTerm(memberId, on, pct);
     // written by the immediate command, not scheduled by a person
     final change = MemberTermChange(
       id: dated.id,
@@ -286,7 +292,7 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
         _earliestOpen(memberId, DateTime(on.year, on.month + 1)),
       );
     }
-    final change = _term(memberId, MemberTermKind.share, on, pct: pct);
+    final change = _shareTerm(memberId, on, pct);
     memberTermChanges.add(change);
     if (change.state == MemberTermState.applied) {
       await super.updateMemberSubscription(memberId, pct);
@@ -305,24 +311,19 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
     _refuseOwner(memberId);
     if (from.isBefore(termToday)) throw MemberTermDateRefused(termToday);
     final group = 'pause-${memberTermChanges.length + 1}';
-    final start = _term(
-      memberId,
-      MemberTermKind.status,
-      from,
-      status: 'paused',
-      group: group,
-    );
+    final waits =
+        askPlannedPause?.call(
+          memberId,
+          before: _statusOf(memberId) ?? MemberStatus.active,
+          changeId: 'term-${memberTermChanges.length + 1}',
+          from: from,
+          until: until,
+        ) ??
+        false;
+    final start = _pauseTerm(memberId, from, MemberStatus.paused, group, waits: waits);
     memberTermChanges.add(start);
     if (until != null) {
-      memberTermChanges.add(
-        _term(
-          memberId,
-          MemberTermKind.status,
-          until,
-          status: 'active',
-          group: group,
-        ),
-      );
+      memberTermChanges.add(_pauseTerm(memberId, until, MemberStatus.active, group, waits: waits));
     }
     if (start.state == MemberTermState.applied) {
       await applyMemberStatus(memberId, MemberStatus.paused);
@@ -338,5 +339,31 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
       charged: money.charged,
       firstFree: money.free.isEmpty ? null : money.free.first,
     );
+  }
+
+  /// Ends the waiting of the planned pause [changeId]: once [accepted] its start and its end hold from their days, none
+  /// before today, and a start that is due pauses the member; declined, both are dropped.
+  Future<void> decidePlannedPause(String changeId, {required bool accepted}) async {
+    final start = memberTermChanges.where((c) => c.id == changeId && c.state == MemberTermState.pending).firstOrNull;
+    if (start == null) return;
+    final today = termToday;
+    final from = start.dueOn.isBefore(today) ? today : start.dueOn;
+    final next = DateTime(from.year, from.month, from.day + 1);
+    for (var i = 0; i < memberTermChanges.length; i++) {
+      final change = memberTermChanges[i];
+      if (change.groupId != start.groupId || change.state != MemberTermState.pending) continue;
+      final on = change.id == changeId ? from : (change.dueOn.isBefore(next) ? next : change.dueOn);
+      memberTermChanges[i] = MemberTermChange(
+        id: change.id,
+        memberId: change.memberId,
+        kind: change.kind,
+        toStatus: change.toStatus,
+        dueOn: accepted ? on : change.dueOn,
+        state: accepted ? _stateOn(on) : MemberTermState.refused,
+        reason: accepted ? '' : 'not approved',
+        groupId: change.groupId,
+      );
+    }
+    if (accepted && !from.isAfter(today)) await applyMemberStatus(start.memberId, MemberStatus.paused);
   }
 }
