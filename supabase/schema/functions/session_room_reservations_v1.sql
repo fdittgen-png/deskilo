@@ -46,7 +46,8 @@ begin
           left join public.session_room_hire_charges c on c.workspace_id = h.workspace_id and c.reservation_id = h.reservation_id
          where v_bills and h.workspace_id = x.workspace_id and h.reservation_id = x.id and h.superseded_at is null
            and (c.id is not null
-                or (x.state = 'reserved' and not public.session_room_hire_employed(x.workspace_id, h.practitioner_id, h.starts_at)))) i on true
+                or (x.state = 'reserved'
+                    and not (h.employment_asked and public.session_room_hire_employed(x.workspace_id, h.practitioner_id, h.starts_at))))) i on true
      where x.workspace_id = p_workspace_id and x.state in ('requested', 'reserved')
        and x.occupied && tstzrange(p_from, p_to, '[)')), '[]'::jsonb);
 end;

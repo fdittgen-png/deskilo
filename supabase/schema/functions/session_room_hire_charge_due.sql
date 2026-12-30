@@ -19,7 +19,8 @@ AS $function$
    where x.workspace_id = p_workspace_id and (p_reservation_id is null or x.id = p_reservation_id)
      and x.state = 'reserved' and x.ends_at <= now()
      and not exists (select 1 from public.session_room_hire_charges c where c.reservation_id = x.id)
-     and not public.session_room_hire_employed(x.workspace_id, h.practitioner_id, h.starts_at)
+     -- what was agreed stays; only what was over before that rule still asks for the employment
+     and not (h.employment_asked and public.session_room_hire_employed(x.workspace_id, h.practitioner_id, h.starts_at))
    order by x.starts_at, x.id
      -- a cancelling that began before the end is waited for, and its outcome read
      for update of x

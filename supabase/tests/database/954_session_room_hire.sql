@@ -369,15 +369,15 @@ select is((select i.issuer_member_id from public.session_room_hire_charges c joi
 select is(pg_temp.f(pg_temp.invoice(1, 9200, 9023), 'x'), 'DKO17 hire_not_due', 'a reservation to come is not invoiced');
 select is(pg_temp.shift(9023, pg_temp.at(0, '00:00') - interval '1 day') || ' ' || pg_temp.invoice(4, 9201, 9023) || ' ' || pg_temp.invoice(3, 9201, 9023), 'reserved ERR DKN01 ERR DKN01', 'nor by who does not issue invoices');
 update public.profiles set display_name = 'Dalia Roy', street = '2 rue Y', postal_code = '75002', city = 'Paris', country_code = 'FR' where id = pg_temp.u(3);
--- an employee on the day itself, whatever was true when it was reserved
-select is(pg_temp.f(pg_temp.invoice(1, 9202, 9023), 'x'), 'DKO17 hire_not_due', 'a day worked as an employee is not charged');
-update public.session_practitioner_engagements set valid_until = (now() at time zone 'Europe/Paris')::date - 5 where id = pg_temp.u(521);
+-- the price was agreed for a day on which Dalia hires; that she is an employee on the day it was used takes nothing away
+select is(public.session_room_hire_employed(pg_temp.u(101), pg_temp.u(503), pg_temp.at(-1, '12:00'))::text, 'true', 'Dalia is an employee on the day the room was used');
 create temp table answers as select 1 as n, pg_temp.invoice(1, 9203, 9023) as a;
 insert into answers select 2, pg_temp.invoice(1, 9203, 9023);
 insert into answers select 3, pg_temp.invoice(1, 9204, 9023);
 select is((select string_agg(pg_temp.f(a, 'replayed'), ' ' order by n) || ' ' || count(distinct a::jsonb ->> 'invoice_id') from answers), 'false true true 1',
   'invoiced once; after a lost answer, and under another request, it is the same invoice');
-select is(pg_temp.owed(9023), 'hire 4800 4800/1', 'for the price told, though the engagement has ended');
+select is(pg_temp.owed(9023), 'hire 4800 4800/1', 'for the price told, though she was employed that day');
+update public.session_practitioner_engagements set valid_until = (now() at time zone 'Europe/Paris')::date - 5 where id = pg_temp.u(521);
 select is(pg_temp.setting('invoicing', '"reservation"') || ' ' || pg_temp.bill(1) || ' ' || pg_temp.owed(9031) || ', ' || pg_temp.owed(9033), 'saved 2 late_cancellation 3600 3600/1, late_cancellation 3600 3600/1',
   'a business that invoices each reservation does not wait for the month''s end');
 

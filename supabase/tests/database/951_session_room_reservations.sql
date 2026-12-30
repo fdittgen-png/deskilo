@@ -14,7 +14,7 @@
 -- whether it is free, or why not in the words a reservation would meet. Whoever only issues invoices reads the rooms hired, with
 -- the state of the hire and no more. Rolled back.
 begin;
-select plan(153);
+select plan(154);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009511' || lpad(n::text, 4, '0'))::uuid;
@@ -525,7 +525,9 @@ update public.session_room_reservations set starts_at = now() - interval '3 hour
 select is(split_part(pg_temp.holds(4, 101, now() - interval '3 hours', now() - interval '2 hours'), ' ', 4), 'due', 'a hire is owed once the room was used');
 delete from public.session_practitioner_engagements where practitioner_id = pg_temp.u(501);
 insert into public.session_practitioner_engagements (workspace_id, practitioner_id, kind, valid_from) values (pg_temp.u(101), pg_temp.u(501), 'employee', '2026-01-01');
-select is(split_part(pg_temp.holds(4, 101, now() - interval '3 hours', now() - interval '2 hours'), ' ', 3), '', 'for an employee nothing will be invoiced, so the room is only taken');
+select is(split_part(pg_temp.holds(4, 101, now() - interval '3 hours', now() - interval '2 hours'), ' ', 4), 'due', 'an employment entered later changes nothing about it');
+update public.session_room_hires set employment_asked = true where reservation_id = pg_temp.rid(9401);
+select is(split_part(pg_temp.holds(4, 101, now() - interval '3 hours', now() - interval '2 hours'), ' ', 3), '', 'one that was over before agreed prices stayed will not be invoiced, so the room is only taken');
 update public.workspaces set role_permissions = '{"member": ["viewRoster"]}' where id = pg_temp.u(101);
 select is(pg_temp.holds(4), '11 Treatment, 13 Treatment, 15 Treatment, 16 Studio, 17 Quiet', 'whoever may see the roster reads that the rooms are taken');
 update public.workspaces set role_permissions = '{"member": ["issueInvoices"]}', feature_flags = feature_flags || '{"sessionRoomHire": false}' where id = pg_temp.u(101);

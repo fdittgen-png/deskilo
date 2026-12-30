@@ -12,6 +12,5 @@ AS $function$
      where h.reservation_id = p_r.id and h.superseded_at is null and p.member_id = p_me
        -- a request costs nothing to withdraw, unless it stood before and its practitioner moved it after the deadline
        and (p_r.state = 'reserved' or p_r.hire_deadline_kept is not null) and now() > h.cancel_until
-       and public.session_room_hire_on(p_r.workspace_id)
-       and not public.session_room_hire_employed(p_r.workspace_id, h.practitioner_id, h.starts_at)), 0)
+       and public.session_room_hire_on(p_r.workspace_id)), 0)
 $function$
