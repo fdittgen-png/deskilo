@@ -24,6 +24,7 @@
 // (`amount_refunded`, `currency`, `payment_intent`), "List all Checkout
 // Sessions" (`payment_intent` filter) -- field names as documented, not
 // verified against a live account.
+import { chosenDateStop } from "../_shared/chosen_date.ts";
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { toMajor } from "../_shared/money.ts";
 import { allowsTestPayments } from "../_shared/test_payments.ts";
@@ -129,17 +130,18 @@ export async function handleReversal(
     return new Response("not_ready", { status: 500 });
   }
   // Every key whose secret signed the event, the installation's own last.
-  const keys: string[] = [];
+  const signed: Array<{ workspaceId: string | null; key: string }> = [];
   const candidates = [
-    ...((data ?? []) as Array<{ config: Row | null }>).map((row) => (row.config ?? {}) as Record<string, string>),
-    { webhook_secret: deps.env("STRIPE_WEBHOOK_SECRET") ?? "", secret_key: deps.env("STRIPE_SECRET_KEY") ?? "" },
+    ...((data ?? []) as Array<{ workspace_id: string; config: Row | null }>).map((row) => ({
+      workspaceId: row.workspace_id as string | null,
+      config: (row.config ?? {}) as Record<string, string>,
+    })),
+    { workspaceId: null, config: { webhook_secret: deps.env("STRIPE_WEBHOOK_SECRET") ?? "", secret_key: deps.env("STRIPE_SECRET_KEY") ?? "" } },
   ];
-  for (const config of candidates) {
-    if (config.webhook_secret && config.secret_key && (await verify(config.webhook_secret))) {
-      if (!keys.includes(config.secret_key)) keys.push(config.secret_key);
-    }
+  for (const { workspaceId, config } of candidates) {
+    if (config.webhook_secret && config.secret_key && (await verify(config.webhook_secret))) signed.push({ workspaceId, key: config.secret_key });
   }
-  if (keys.length === 0) {
+  if (signed.length === 0) {
     logLine("info", FN, "reversal_no_workspace_signed_it_ignoring");
     return new Response("ok", { status: 200 });
   }
@@ -152,6 +154,14 @@ export async function handleReversal(
   if (!paymentIntent) {
     logLine("info", FN, "reversal_no_payment_intent_ignoring");
     return new Response("ok", { status: 200 });
+  }
+  // A key only businesses with a chosen date hold asks nobody. Another business may share it and stand in real time.
+  const keys: string[] = [];
+  let rests = false;
+  for (const { workspaceId, key } of signed) {
+    if (keys.includes(key)) continue;
+    if (workspaceId && await chosenDateStop(FN, admin, workspaceId, "stripe")) rests = true;
+    else keys.push(key);
   }
   let session: Session | null = null;
   let sessionKey = "";
@@ -171,6 +181,8 @@ export async function handleReversal(
   }
   if (!session) {
     if (unread) return new Response("session_read_failed", { status: 500 });
+    // it may be a payment of the business that was not asked for: Stripe sends it again
+    if (rests) return new Response("chosen_date", { status: 503 });
     logLine("info", FN, "reversal_no_session_of_ours_ignoring");
     return new Response("ok", { status: 200 });
   }
@@ -178,7 +190,8 @@ export async function handleReversal(
   const kind = carries === "dispute" ? "chargeback" : "refund";
   if (await tookLate(admin, FN, { provider: "stripe", number: session.id, kind })) return new Response("ok", { status: 200 });
   const byColumn = (column: string, value: string) =>
-    admin.from("payment_intents").select("id, provider, order_id").eq("provider", "stripe").eq(column, value).maybeSingle<KeptPayment>();
+    admin.from("payment_intents").select("id, provider, order_id, workspace_id").eq("provider", "stripe").eq(column, value)
+      .maybeSingle<KeptPayment & { workspace_id: string }>();
   let found = await byColumn("order_id", session.id);
   // An attempt whose order request got no certain answer does not know its
   // session yet: the payment's own notice places it, and this one comes again.
@@ -195,6 +208,8 @@ export async function handleReversal(
     logLine("info", FN, waiting?.data ? "reversal_session_not_placed_yet_retry" : "reversal_unknown_session_ignoring", { session: session.id });
     return waiting?.data ? new Response("not_ready", { status: 503 }) : new Response("ok", { status: 200 });
   }
+  // found over the key of another business: its own stands on a chosen date all the same
+  if (await chosenDateStop(FN, admin, payment.workspace_id, "stripe")) return new Response("chosen_date", { status: 503 });
   let reading;
   try {
     reading = await readStripeAdjustments(deps.fetch, stripeApi(deps.env), sessionKey, paymentIntent);

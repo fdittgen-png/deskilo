@@ -200,7 +200,10 @@ Deno.test("a failed read of the intents is a 500, nothing written", async () => 
 
 Deno.test("#4126: a settlement that throws after the capture is answered 500, as before", async () => {
   const f = fake();
-  f.admin.rpc = () => Promise.reject(new Error("connection lost"));
+  f.admin.rpc = (name: string) =>
+    name === "refuse_payment_provider_v1"
+      ? Promise.resolve({ data: null, error: null })
+      : Promise.reject(new Error("connection lost"));
   assertEquals((await call(f, approved())).status, 500);
 });
 

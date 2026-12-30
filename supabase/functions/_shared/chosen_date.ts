@@ -17,7 +17,7 @@ async function answered(ask: () => PromiseLike<{ error: unknown }>): Promise<{ e
   try {
     return await ask();
   } catch (error) {
-    return { error }; // the caller says it in the log
+    return { error }; // handled: the caller logs it and stops
   }
 }
 

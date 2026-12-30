@@ -279,7 +279,10 @@ Deno.test("a payout event signed by a workspace's secret is recorded, not looked
       };
       return chain;
     },
-    rpc(name: string) { if (name === "payment_late_note_v1") return Promise.resolve({ data: false, error: null }); rpcs.push(name); return Promise.resolve({ data: { reconciled: true }, error: null }); },
+    rpc(name: string) {
+      if (name === "payment_late_note_v1") return Promise.resolve({ data: false, error: null });
+      if (name === "refuse_payment_provider_v1") return Promise.resolve({ data: null, error: null });
+      rpcs.push(name); return Promise.resolve({ data: { reconciled: true }, error: null }); },
   };
   const body = JSON.stringify({ type: "payout.paid", data: { object: { id: "po_1", amount: 1000, currency: "eur", arrival_date: 1773532800 } } });
   const req = new Request("http://x/stripe-webhook", { method: "POST", body, headers: { "stripe-signature": await signed(body) } });
