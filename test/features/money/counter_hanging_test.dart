@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // A sale the card paid that has no receipt, on the page of receipts: it stands on top with both ways out, each offered only
-// when the server says it is open, and a closed one says why in words. A list that cannot be read says so.
+// when the server says it is open, and a closed one says why in words. A list that cannot be read says so. The buttons open
+// showCounterHangingRestSheet, for what the card did not pay, and showCounterHangingGiveBackSheet.
 import 'package:deskilo/app/refusals_wiring.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
@@ -74,7 +75,7 @@ class _Closed extends NoHangingSales {
         paidMinor: 210,
         leftMinor: 0,
         finish: HangingWay(open: false, refusal: Refusal(code: DkCode.dkl12, details: '{"reason": "till_open_first"}')),
-        giveBack: HangingWay(open: false, refusal: Refusal(code: 'DKX99')),
+        giveBack: HangingWay(open: false, refusal: Refusal(code: 'later')),
       ),
     ];
   }
@@ -154,7 +155,7 @@ void main() {
       'paid_at': '2026-12-30T10:00:00Z', 'till_id': null, 'till_name': null, 'session_open': false, 'financial_subject_id': null,
       'lines': [{'line_no': 1, 'description': 'Oat milk', 'quantity': '2', 'gross_minor': 500}],
       'cards': [{'tender_id': 't', 'amount_minor': 300, 'state': 'accepted', 'provider_ref': null, 'paid_at': null, 'reconciliation': reconciliation}],
-      'finish': {'open': false, 'refusal': {'code': 'DKL04', 'message': 'x', 'detail': '{"reason": "ended"}'}},
+      'finish': {'open': false, 'refusal': {'code': DkCode.dkl04, 'message': 'x', 'detail': '{"reason": "ended"}'}},
       'give_back': {'open': true, 'refusal': null},
     };
     final ended = HangingSale.fromJson(row('ended', 'needed'));

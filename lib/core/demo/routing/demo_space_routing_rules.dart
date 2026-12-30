@@ -5,6 +5,7 @@
 import '../../settings/settings.dart' show SettingsSet;
 import '../data/till/demo_second_person.dart' show DemoSecondPersonRule;
 import '../data/till/demo_till_domain.dart' show TillSecondPersonAction;
+import '../data/till/demo_till_domain.dart' show DrawerSettings;
 import 'demo_routing_features.dart';
 
 /// Whether [me] is an active administrator or owner of the space.

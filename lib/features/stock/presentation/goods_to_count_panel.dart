@@ -16,6 +16,7 @@ import '../domain/goods_to_count.dart';
 import '../providers/goods_to_count_providers.dart';
 
 /// Why the stock could not record it, as a sentence.
+@visibleForTesting
 String goodsToCountReasonText(AppLocalizations l10n, GoodsToCountReason reason) => switch (reason) {
   GoodsToCountReason.notEnough => l10n.goodsToCountNotEnough,
   GoodsToCountReason.lot => l10n.goodsToCountLot,
@@ -24,6 +25,7 @@ String goodsToCountReasonText(AppLocalizations l10n, GoodsToCountReason reason) 
   GoodsToCountReason.ledgerOff => l10n.goodsToCountLedgerOff,
   GoodsToCountReason.noPlace => l10n.goodsToCountNoPlaceSet,
   GoodsToCountReason.refused => l10n.goodsToCountRefused,
+  GoodsToCountReason.unknown => l10n.counterHangingReasonUnknown,
 };
 
 /// The section of the goods to be counted in the business [workspaceId].
@@ -39,6 +41,7 @@ class GoodsToCountPanel extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final read = ref.watch(goodsToCountProvider(workspaceId)).settledRead;
+    // #4414 kept: the page shows two lists, and the words name the one that is missing
     if (read.hasError) {
       return InlineBanner(
         key: const ValueKey('goods-to-count-unread'),

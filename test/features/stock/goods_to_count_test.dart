@@ -124,8 +124,8 @@ void main() {
     });
   }
 
-  test('every reason has its sentence; one of a later server is a refusal, never nothing', () {
+  test('every reason has its sentence; one of a later server is said to be unknown', () {
     expect({for (final r in GoodsToCountReason.values) goodsToCountReasonText(_en, r)}, hasLength(GoodsToCountReason.values.length));
-    expect(GoodsToCountReason.of('swallowed'), GoodsToCountReason.refused);
+    expect(GoodsToCountReason.of('swallowed'), GoodsToCountReason.unknown);
   });
 }

@@ -96,7 +96,9 @@ class DemoTillTenders {
       reconciliation: moved ? 'needed' : null,
       providerRef: providerRef,
     );
-    if (rec.tenders[at].tenderState == TenderState.accepted) _s.paidAt[rec.id] = demoTillStamp(_t.clock, 10, _s.sales + 1);
+    if (rec.tenders[at].tenderState == TenderState.accepted) {
+      _s.paidAt[rec.id] = demoTillStamp(_t.clock, 10, _s.sales + 1);
+    }
     final answer = (state: outcome, reconciliation: moved ? 'needed' : null);
     _s.replayed[requestId] = answer;
     return answer;

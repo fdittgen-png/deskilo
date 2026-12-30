@@ -22,7 +22,7 @@
   },
   "counterHangingGiveBackHint": "DesKilo moves no money. Refund {amount} at the payment terminal first, then enter the reference on its slip here. The sale ends without a receipt.",
   "@counterHangingGiveBackHint": {
-    "description": "Sheet: says what giving a card payment back does and does not do.",
+    "description": "Sheet: says what giving a card payment back does and does not do; amount arrives formatted.",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -40,7 +40,7 @@
   },
   "counterHangingGivenBack": "Recorded: {amount} given back at the terminal. The sale is ended.",
   "@counterHangingGivenBack": {
-    "description": "Said after a give-back was recorded.",
+    "description": "Said after a give-back was recorded; amount arrives formatted.",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -49,7 +49,7 @@
   },
   "counterHangingLeft": "Still to be paid: {amount}",
   "@counterHangingLeft": {
-    "description": "The part of the sale the card did not pay.",
+    "description": "The part of the sale the card did not pay; amount arrives formatted.",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -58,7 +58,7 @@
   },
   "counterHangingPaid": "The card paid {amount} on {date}.",
   "@counterHangingPaid": {
-    "description": "Line under a paid sale without a receipt.",
+    "description": "Line under a paid sale without a receipt; amount arrives formatted.",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -90,7 +90,7 @@
   },
   "goodsToCountBack": "{quantity} brought back · {place}",
   "@goodsToCountBack": {
-    "description": "How much was brought back and where to.",
+    "description": "How much was brought back and where to; quantity arrives formatted, with its unit.",
     "placeholders": {
       "quantity": {
         "type": "String"
@@ -130,7 +130,7 @@
   },
   "goodsToCountOut": "{quantity} sold · {place}",
   "@goodsToCountOut": {
-    "description": "How much was sold and where from.",
+    "description": "How much was sold and where from; quantity arrives formatted, with its unit.",
     "placeholders": {
       "quantity": {
         "type": "String"
@@ -146,7 +146,7 @@
   },
   "goodsToCountReceipt": "Receipt {number}, {date}",
   "@goodsToCountReceipt": {
-    "description": "The receipt the goods were sold on.",
+    "description": "The receipt the goods were sold on; number is the receipt's reference.",
     "placeholders": {
       "number": {
         "type": "String"
@@ -191,7 +191,7 @@
   },
   "refusalSaleReceiptIssued": "This sale already has its receipt: {number}.",
   "@refusalSaleReceiptIssued": {
-    "description": "Refusal: a receipt was already issued for the same sale.",
+    "description": "Refusal: a receipt was already issued for the same sale; number is that receipt's reference.",
     "placeholders": {
       "number": {
         "type": "String"
@@ -232,7 +232,7 @@
   },
   "tillCardPaidTitle": "The card paid {amount}",
   "@tillCardPaidTitle": {
-    "description": "Till: title once the terminal accepted the card and the sale has no receipt yet.",
+    "description": "Till: title once the terminal accepted the card and the sale has no receipt yet; amount arrives formatted.",
     "placeholders": {
       "amount": {
         "type": "String"

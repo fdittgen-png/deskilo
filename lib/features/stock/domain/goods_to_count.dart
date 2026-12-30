@@ -13,15 +13,18 @@ enum GoodsToCountReason {
   ledgerOff('ledger_off'),
   noPlace('no_place'),
 
-  /// Refused for another cause, or for a reason of a later server.
-  refused('refused');
+  /// Refused for another cause.
+  refused('refused'),
+
+  /// A reason of a later server, which this app does not know.
+  unknown('');
 
   const GoodsToCountReason(this.wire);
 
   final String wire;
 
-  /// The reason the server names, or [refused] for one this app does not know.
-  static GoodsToCountReason of(String wire) => values.firstWhere((r) => r.wire == wire, orElse: () => refused);
+  /// The reason the server names, or [unknown] for one this app does not know.
+  static GoodsToCountReason of(String wire) => values.firstWhere((r) => r.wire == wire, orElse: () => unknown);
 }
 
 /// One article of a paid sale to be counted.

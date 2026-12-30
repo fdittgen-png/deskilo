@@ -177,7 +177,8 @@ class DemoTillSale {
   void check(String workspaceId, String receiptId, {int cardMinor = 0}) {
     final draft = _s.drafts[receiptId];
     final rec = _s.book[receiptId];
-    final paid = rec == null ? 0 : rec.tenders.where((t) => t.kind == 'card' && t.settles).fold<int>(0, (a, t) => a + t.amountMinor);
+    final cards = rec == null ? const <CounterBookTender>[] : rec.tenders.where((t) => t.kind == 'card' && t.settles);
+    final paid = cards.fold<int>(0, (a, t) => a + t.amountMinor);
     final rest = (draft?.totals.grossMinor ?? 0) - paid;
     _checked(
       workspaceId,
@@ -284,7 +285,13 @@ class DemoTillSale {
       totals: draft.totals,
       lines: traced,
     );
-    await _s.keepShort(workspaceId, short, number: sold.number, at: demoTillStamp(_t.clock, 10, _s.sales), lines: _s.lines[receiptId] ?? const []);
+    await _s.keepShort(
+      workspaceId,
+      short,
+      number: sold.number,
+      at: demoTillStamp(_t.clock, 10, _s.sales),
+      lines: _s.lines[receiptId] ?? const [],
+    );
     final at = _t.clock?.call();
     if (at != null) {
       for (final l in traced) {

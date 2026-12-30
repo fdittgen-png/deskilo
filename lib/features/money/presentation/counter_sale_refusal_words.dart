@@ -3,18 +3,17 @@
 // Why a sale cannot be made, finished or given back, in the words of the reason the server gives with it. The codes have
 // a general sentence of their own; here is what each reason means for the person at the till and what to do today. The
 // check before the card, the sale after it and the page of receipts all read these words.
-import 'dart:convert';
-
 import '../../../core/codes/dk_code.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/counter_sale_refusal_from_json.dart';
 
 /// Registers the words of a refused sale.
-void registerCounterSaleRefusals() => FeatureRefusals.register(counterSaleRefusalWords);
+void registerCounterSaleRefusals() => FeatureRefusals.register(_counterSaleRefusalWords);
 
 /// The sentence for the refusal [code] with its [details], or null when the general words of the code say enough.
-String? counterSaleRefusalWords(AppLocalizations l10n, String code, String? details) {
-  final said = _Detail.of(details);
+String? _counterSaleRefusalWords(AppLocalizations l10n, String code, String? details) {
+  final said = counterSaleRefusalFromJson(details);
   return switch ((code, said.reason)) {
     (DkCode.dkl01, 'tse_unsigned') => l10n.refusalSaleTseUnsigned,
     (DkCode.dkl02, 'total_not_positive') => l10n.refusalSaleZero,
@@ -47,30 +46,4 @@ String _signedWords(AppLocalizations l10n, String? waitsFor) {
     _ => null,
   };
   return [l10n.refusalSaleTseFinal, ?stops].join(' ');
-}
-
-/// What a refusal's detail says: its reason, plain or as the JSON's `reason`, and the keys the words use.
-class _Detail {
-  const _Detail(this.reason, {this.number, this.waitsFor});
-
-  /// Reads [details]; text that is not a JSON object is the reason itself.
-  factory _Detail.of(String? details) {
-    final raw = (details ?? '').trim();
-    if (!raw.startsWith('{')) return _Detail(raw);
-    try {
-      final json = jsonDecode(raw) as Map;
-      return _Detail('${json['reason'] ?? ''}', number: json['number'] as String?, waitsFor: json['waits_for'] as String?);
-    } on FormatException {
-      // cut or foreign text names no reason: the code's general words stand
-      return const _Detail('');
-    }
-  }
-
-  final String reason;
-
-  /// The receipt already issued for the same sale.
-  final String? number;
-
-  /// The code of what stops the finish of a signed sale.
-  final String? waitsFor;
 }

@@ -81,7 +81,15 @@ typedef DemoSeededLine = ({
 /// Goods a paid sale could not take: how much of which article on which receipt. [countedBefore] is the counts of the
 /// article there were at the sale, so only a later one answers the row.
 class DemoShortGoods {
-  DemoShortGoods({required this.itemId, required this.itemName, required this.quantity, required this.unit, required this.number, required this.soldAt, required this.countedBefore});
+  DemoShortGoods({
+    required this.itemId,
+    required this.itemName,
+    required this.quantity,
+    required this.unit,
+    required this.number,
+    required this.soldAt,
+    required this.countedBefore,
+  });
 
   final String itemId, itemName, quantity, unit, number;
   final DateTime soldAt;
@@ -129,11 +137,24 @@ class DemoTillStore {
   Future<Set<String>> Function(String workspaceId, String itemId)? countIds;
 
   /// Writes down the goods [short] of the sale [number] made at [at], named as the basket's [lines] name them.
-  Future<void> keepShort(String workspaceId, List<DemoCounterGoodsLine> short, {required String number, required DateTime at, required List<TillLine> lines}) async {
+  Future<void> keepShort(
+    String workspaceId,
+    List<DemoCounterGoodsLine> short, {
+    required String number,
+    required DateTime at,
+    required List<TillLine> lines,
+  }) async {
     for (final g in short) {
       final line = lines[g.n - 1];
-      shortGoods.add(DemoShortGoods(itemId: g.itemId, itemName: line.name, quantity: g.quantity.text, unit: line.unit, number: number, soldAt: at,
-          countedBefore: await countIds?.call(workspaceId, g.itemId) ?? const {}));
+      shortGoods.add(DemoShortGoods(
+        itemId: g.itemId,
+        itemName: line.name,
+        quantity: g.quantity.text,
+        unit: line.unit,
+        number: number,
+        soldAt: at,
+        countedBefore: await countIds?.call(workspaceId, g.itemId) ?? const {},
+      ));
     }
   }
 

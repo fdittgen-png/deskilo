@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../../settings/settings.dart' show SettingScope, SettingVersion;
+import '../data/demo_goods_to_count.dart';
 import '../data/demo_money.dart';
 import '../data/demo_till.dart';
 import '../data/demo_till_card_weekend.dart' show seedDemoCardWeekend;
@@ -19,7 +20,6 @@ import '../data/demo_tse_counter.dart';
 import '../data/demo_tse_signer.dart';
 import '../data/event_repository.dart' show FakeEventRepository;
 import '../data/till/demo_till_commissioning.dart';
-import '../data/till/demo_till_hanging.dart';
 import '../data/till/demo_till_sales_left_out.dart';
 import '../demo_fixture.dart';
 import '../demo_space_pick.dart';
@@ -139,15 +139,6 @@ class DemoTills {
   };
 }
 
-/// The counts of an article at the place [place] the till sells from that stand, by their ids: a count rejected or
-/// cancelled answers nothing.
-Future<Set<String>> Function(String workspaceId, String itemId) _countIds(StockReversals reversals, String? Function() place) =>
-    (workspaceId, itemId) async => {
-      for (final c in await reversals.counts(workspaceId))
-        if (c.itemId == itemId && c.locationId == place())
-          if (c.state == StockCountState.recorded || c.state == StockCountState.applied) c.countId,
-    };
-
 /// The till ports of the space being looked at.
 List<Override> demoTillOverrides(DemoTills tills, DemoStocks stocks, DemoFixture fixture) => [
   // #4811 -- a sale's goods leave the business's own stock ledger (the till checks the ledger is its business's)
@@ -155,7 +146,7 @@ List<Override> demoTillOverrides(DemoTills tills, DemoStocks stocks, DemoFixture
     final stock = stocks.of(ref);
     return tills.of(ref)
       ..goods = (() => stock.ledger)
-      ..countsFrom(_countIds(stock.reversals, () => stock.ledger.tillPlace?.id));
+      ..countsFrom(demoCountIds(stock.reversals, () => stock.ledger.tillPlace?.id));
   }),
   counterBookPortProvider.overrideWith((ref) => tills.of(ref)),
   counterHangingPortProvider.overrideWith((ref) => tills.of(ref).hanging),
@@ -165,7 +156,7 @@ List<Override> demoTillOverrides(DemoTills tills, DemoStocks stocks, DemoFixture
     return DemoGoodsToCount(
       store: () => till.shortGoods,
       place: () => stock.ledger.tillPlace,
-      counts: _countIds(stock.reversals, () => stock.ledger.tillPlace?.id),
+      counts: demoCountIds(stock.reversals, () => stock.ledger.tillPlace?.id),
     );
   }),
   tillSalesLeftOutReaderProvider.overrideWith((ref) {

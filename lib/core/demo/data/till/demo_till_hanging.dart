@@ -1,14 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The Demo's paid sales without a receipt and the goods to be counted, by the server's rules: a sale whose card paid is
-// finished or its card payment recorded as given back, and what the stock did not have waits until it is counted.
-import 'package:deskilo/features/money/domain/counter_hanging.dart';
-import 'package:deskilo/features/stock/domain/goods_to_count.dart';
-import 'package:deskilo/features/stock/domain/stock_config.dart' show StockPlaceConfig;
-
+// The Demo's paid sales without a receipt, by the server's rules: a sale whose card paid is
+// finished or its card payment recorded as given back.
 import '../../../codes/dk_code.dart';
 import '../../../data/server_error.dart';
 import '../../../failure/app_failure.dart' show Refusal;
+import '../../../trace/trace_logger.dart';
 import '../demo_till_parts.dart' show demoTillRefused;
 import 'demo_till_domain.dart';
 import 'demo_till_sale.dart';
@@ -40,7 +37,15 @@ class DemoTillHanging implements CounterHangingPort {
     Refusal? no;
     try {
       _sale.check(workspaceId, rec.id);
-    } on Object catch (e) {
+    } on Object catch (e, st) {
+      // the refusal is the answer: the page shows it in the place of the button
+      TraceLogger.instance.log(
+        TraceLevel.debug,
+        'money',
+        'a paid sale cannot be finished now',
+        error: e,
+        stackTrace: st,
+      );
       no = Refusal(code: serverErrorCode(e), message: serverErrorMessage(e), details: serverErrorDetails(e));
     }
     return HangingSale(
@@ -54,7 +59,13 @@ class DemoTillHanging implements CounterHangingPort {
   }
 
   @override
-  Future<int> giveBack(String workspaceId, {required String requestId, required String receiptId, required String reference, String? approvalId}) async {
+  Future<int> giveBack(
+    String workspaceId, {
+    required String requestId,
+    required String receiptId,
+    required String reference,
+    String? approvalId,
+  }) async {
     final again = _s.replayed[requestId];
     if (again is int) return again;
     final ref = reference.trim();
@@ -73,7 +84,12 @@ class DemoTillHanging implements CounterHangingPort {
     if (second != null && second.wanted(TillSecondPersonAction.refund, paid)) {
       await second.check(
         workspaceId,
-        TillSecondPersonAsk(requestId: requestId, action: TillSecondPersonAction.refund, subjectId: receiptId, amountMinor: paid),
+        TillSecondPersonAsk(
+          requestId: requestId,
+          action: TillSecondPersonAction.refund,
+          subjectId: receiptId,
+          amountMinor: paid,
+        ),
         measuredMinor: paid,
         currency: rec.totals.currency,
         reference: ref,
@@ -87,42 +103,5 @@ class DemoTillHanging implements CounterHangingPort {
     _s.tillOf.remove(receiptId);
     _s.replayed[requestId] = paid;
     return paid;
-  }
-}
-
-/// The goods the Demo's paid sales could not take: each is answered by a count of its article at its place recorded
-/// after the sale.
-class DemoGoodsToCount implements GoodsToCountPort {
-  const DemoGoodsToCount({required this.store, required this.place, required this.counts});
-
-  /// The rows the till wrote down.
-  final List<DemoShortGoods> Function() store;
-
-  /// Where the till takes its goods from.
-  final StockPlaceConfig? Function() place;
-
-  /// The counts recorded so far, by their ids, for an article.
-  final Future<Set<String>> Function(String workspaceId, String itemId) counts;
-
-  @override
-  Future<List<GoodsToCount>> goodsToCount(String workspaceId) async {
-    final at = place();
-    final out = <GoodsToCount>[];
-    for (final (i, s) in store().indexed) {
-      if ((await counts(workspaceId, s.itemId)).difference(s.countedBefore).isNotEmpty) continue;
-      out.add(GoodsToCount(
-        id: 'demo-short-$i',
-        itemId: s.itemId,
-        itemName: s.itemName,
-        quantity: s.quantity,
-        unit: s.unit,
-        reason: at == null ? GoodsToCountReason.noPlace : GoodsToCountReason.notEnough,
-        number: s.number,
-        soldAt: s.soldAt,
-        locationId: at?.id,
-        locationName: at == null ? null : (at.name.isEmpty ? at.code : at.name),
-      ));
-    }
-    return out;
   }
 }

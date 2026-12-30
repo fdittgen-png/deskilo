@@ -111,7 +111,8 @@ List<DemoCounterGoodsLine> _kept(DemoCounterGoods goods, List<TillLine> lines) =
     var there = 0, beyond = (line.quantity.micro ~/ ExactQuantity.parse('1').micro).toInt() + 1;
     while (beyond - there > 1) {
       final half = (there + beyond) ~/ 2;
-      serves([...leaves, (n: line.n, itemId: line.itemId, quantity: ExactQuantity.parse('$half'))]) ? there = half : beyond = half;
+      final tried = (n: line.n, itemId: line.itemId, quantity: ExactQuantity.parse('$half'));
+      serves([...leaves, tried]) ? there = half : beyond = half;
     }
     final held = ExactQuantity.parse('$there');
     if (there > 0) leaves.add((n: line.n, itemId: line.itemId, quantity: held));

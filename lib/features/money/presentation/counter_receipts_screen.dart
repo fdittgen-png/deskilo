@@ -130,6 +130,7 @@ class _Book extends ConsumerWidget {
         ),
       ),
     );
+    // #4414 kept: the receipts stay readable, and the words name the list that is missing
     if (!read.hasError) return table;
     return Column(
       children: [

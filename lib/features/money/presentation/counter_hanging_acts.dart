@@ -12,6 +12,7 @@ import '../../../core/failure/app_failure.dart' show Refusal;
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/realtime/saved_to.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
@@ -20,7 +21,6 @@ import '../domain/counter_book.dart' show TenderKind;
 import '../domain/counter_hanging.dart';
 import '../domain/counter_till.dart' show TillTender;
 import '../domain/till_second_person.dart';
-import '../providers/counter_book_providers.dart';
 import '../providers/counter_hanging_providers.dart';
 import '../providers/till_providers.dart';
 import '../providers/till_second_person_providers.dart';
@@ -33,7 +33,7 @@ import 'till_text.dart';
 final Map<String, String> _ids = {};
 
 /// Why a way out is closed, as a sentence; a reason of a later server says that the app does not know it.
-String counterHangingReason(AppLocalizations l10n, Refusal? refusal) {
+String _reason(AppLocalizations l10n, Refusal? refusal) {
   final said = refusal == null ? null : tillProblemText(l10n, refusal);
   return said == null || said == l10n.tillFailed ? l10n.counterHangingReasonUnknown : said;
 }
@@ -49,6 +49,7 @@ class CounterHangingActs extends ConsumerWidget {
   /// read again either way: a refusal may say that somebody else was faster.
   Future<String?> _send(WidgetRef ref, AppLocalizations l10n, String content, Future<void> Function(String requestId) act) async {
     final id = _ids['${sale.id}|${sale.receipt.revision}|$content'] ??= newRequestId();
+    final written = SavedTables(ref, const ['counter_receipts', 'stock_movements']);
     try {
       await sentRequests.send(id, () => act(id));
       return null;
@@ -56,10 +57,7 @@ class CounterHangingActs extends ConsumerWidget {
       TraceLogger.instance.error('money', 'a paid sale was not settled', error: e, stackTrace: st);
       return tillProblemText(l10n, e);
     } finally {
-      ref
-        ..invalidate(counterBookProvider(workspaceId))
-        ..invalidate(counterHangingProvider(workspaceId))
-        ..invalidate(tillStockProvider(workspaceId));
+      unawaited(written.refresh());
     }
   }
 
@@ -134,12 +132,12 @@ class CounterHangingActs extends ConsumerWidget {
         if (sale.finish.open)
           FilledButton(key: ValueKey('counter-finish-${sale.id}'), onPressed: () => unawaited(_finish(context, ref)), child: Text(l10n.counterHangingFinish))
         else if (!sale.ended)
-          Text(l10n.counterHangingFinishNo(counterHangingReason(l10n, sale.finish.refusal)), key: ValueKey('counter-finish-no-${sale.id}')),
+          Text(l10n.counterHangingFinishNo(_reason(l10n, sale.finish.refusal)), key: ValueKey('counter-finish-no-${sale.id}')),
         const SizedBox(height: AppSpacing.sm),
         if (sale.giveBack.open)
           OutlinedButton(key: ValueKey('counter-give-back-${sale.id}'), onPressed: () => unawaited(_giveBack(context, ref)), child: Text(l10n.counterHangingGiveBack))
         else
-          Text(l10n.counterHangingGiveBackNo(counterHangingReason(l10n, sale.giveBack.refusal)), key: ValueKey('counter-give-back-no-${sale.id}')),
+          Text(l10n.counterHangingGiveBackNo(_reason(l10n, sale.giveBack.refusal)), key: ValueKey('counter-give-back-no-${sale.id}')),
       ],
     );
   }

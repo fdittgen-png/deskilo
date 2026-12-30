@@ -270,7 +270,8 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
     final price = deal?.itemPrice('packages', packageId) ?? package?.priceCents;
     // refused before anything is kept, at the agreed price when there is one, as buy_package does
     if (price != null && price <= 0) {
-      throw demoRefused(DkCode.dkg11, 'a package without a price is not bought', {'field': 'price', 'reason': 'package_no_price'});
+      const why = {'field': 'price', 'reason': 'package_no_price'};
+      throw demoRefused(DkCode.dkg11, 'a package without a price is not bought', why);
     }
     _m.boughtPackages.add((workspaceId, packageId));
     if (member != null && package != null && price != null) {

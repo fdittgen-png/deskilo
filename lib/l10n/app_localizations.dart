@@ -20296,7 +20296,7 @@ abstract class AppLocalizations {
   /// **'Give the card payment back'**
   String get counterHangingGiveBack;
 
-  /// Sheet: says what giving a card payment back does and does not do.
+  /// Sheet: says what giving a card payment back does and does not do; amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'DesKilo moves no money. Refund {amount} at the payment terminal first, then enter the reference on its slip here. The sale ends without a receipt.'**
@@ -20308,19 +20308,19 @@ abstract class AppLocalizations {
   /// **'The card payment cannot be given back now. {reason}'**
   String counterHangingGiveBackNo(String reason);
 
-  /// Said after a give-back was recorded.
+  /// Said after a give-back was recorded; amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'Recorded: {amount} given back at the terminal. The sale is ended.'**
   String counterHangingGivenBack(String amount);
 
-  /// The part of the sale the card did not pay.
+  /// The part of the sale the card did not pay; amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'Still to be paid: {amount}'**
   String counterHangingLeft(String amount);
 
-  /// Line under a paid sale without a receipt.
+  /// Line under a paid sale without a receipt; amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'The card paid {amount} on {date}.'**
@@ -41278,7 +41278,7 @@ abstract class AppLocalizations {
   /// **'Received back'**
   String get goodsReceivedBack;
 
-  /// How much was brought back and where to.
+  /// How much was brought back and where to; quantity arrives formatted, with its unit.
   ///
   /// In en, this message translates to:
   /// **'{quantity} brought back · {place}'**
@@ -41326,7 +41326,7 @@ abstract class AppLocalizations {
   /// **'The article was no longer kept in stock when it was sold. Keep it in stock again to count it.'**
   String get goodsToCountNotKept;
 
-  /// How much was sold and where from.
+  /// How much was sold and where from; quantity arrives formatted, with its unit.
   ///
   /// In en, this message translates to:
   /// **'{quantity} sold · {place}'**
@@ -41338,7 +41338,7 @@ abstract class AppLocalizations {
   /// **'The piece that was sold was not there.'**
   String get goodsToCountPiece;
 
-  /// The receipt the goods were sold on.
+  /// The receipt the goods were sold on; number is the receipt's reference.
   ///
   /// In en, this message translates to:
   /// **'Receipt {number}, {date}'**
@@ -84649,7 +84649,7 @@ abstract class AppLocalizations {
   /// **'No card payment of this sale waits to be given back. It may have been recorded already.'**
   String get refusalSaleNothingBack;
 
-  /// Refusal: a receipt was already issued for the same sale.
+  /// Refusal: a receipt was already issued for the same sale; number is that receipt's reference.
   ///
   /// In en, this message translates to:
   /// **'This sale already has its receipt: {number}.'**
@@ -120048,7 +120048,7 @@ abstract class AppLocalizations {
   /// **'The sale is kept, but it has no receipt yet. Do not take the card again. Finish the sale here, or later in Receipts: it stands at the top there.'**
   String get tillCardPaidKept;
 
-  /// Till: title once the terminal accepted the card and the sale has no receipt yet.
+  /// Till: title once the terminal accepted the card and the sale has no receipt yet; amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'The card paid {amount}'**

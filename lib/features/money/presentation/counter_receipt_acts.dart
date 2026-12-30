@@ -14,6 +14,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/realtime/saved_to.dart';
 import '../../../core/share/text_sharer.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -24,7 +25,6 @@ import '../domain/counter_hanging.dart';
 import '../domain/till_invoice_payment.dart';
 import '../domain/till_second_person.dart';
 import '../providers/counter_book_providers.dart';
-import '../providers/counter_hanging_providers.dart';
 import '../providers/till_invoice_payment_providers.dart';
 import '../providers/till_second_person_providers.dart';
 import 'counter_hanging_acts.dart';
@@ -50,9 +50,7 @@ class CounterReceiptActs extends ConsumerWidget {
   CounterBookPort _port(WidgetRef ref) => ref.read(counterBookPortProvider);
 
   /// Reads the book and the paid sales without a receipt again.
-  void _readAgain(WidgetRef ref) => ref
-    ..invalidate(counterBookProvider(workspaceId))
-    ..invalidate(counterHangingProvider(workspaceId));
+  void _readAgain(WidgetRef ref) => unawaited(savedTo(ref, const ['counter_receipts']));
 
   /// After an act: the book is read again, and the act is said.
   void _done(BuildContext context, WidgetRef ref, String text) {

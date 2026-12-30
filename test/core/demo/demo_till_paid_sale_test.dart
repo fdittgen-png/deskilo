@@ -3,11 +3,11 @@
 // The Demo's till between the basket and the receipt, by the server's rules: a sale the stock cannot serve asks for no card;
 // once the card paid, the receipt comes even when the goods left meanwhile, and what was missing waits to be counted.
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/demo/data/demo_goods_to_count.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_stock_reversals.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
-import 'package:deskilo/core/demo/data/till/demo_till_hanging.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/features/money/domain/counter_till.dart';
 import 'package:deskilo/features/stock/domain/goods_to_count.dart';
