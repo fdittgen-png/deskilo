@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/failure/app_failure.dart';
+import '../core/trace/trace_logger.dart';
 import '../features/me/domain/me_calendar.dart';
 import '../features/projects/data/member_time_repository.dart';
 import '../features/projects/data/project_repository.dart';
@@ -35,8 +36,8 @@ MeBusinessDates meOwnWorkFromApp(Ref ref) => (workspaceId, business, from, to) a
   try {
     final book = await MemberTimeRepository(ref.read(projectCommandProvider)).mine(workspaceId);
     return meOwnWorkItems(book, workspaceId, business, from, to);
-  } on Refusal {
-    // trace-exempt: a refusal is the answer here, that this business has no page Time for the person.
+  } on Refusal catch (e, st) {
+    TraceLogger.instance.warn('me', 'a business has no page Time for the person', error: e, stackTrace: st);
     return const [];
   }
 };
