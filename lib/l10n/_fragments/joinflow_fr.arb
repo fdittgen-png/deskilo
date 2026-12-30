@@ -1,4 +1,5 @@
 {
+  "eventMemberJoinOf": "Nouveau membre : {name}",
   "eventTypeMemberJoin": "Nouveau membre",
   "memberStatusPending": "En attente",
   "pendingApprovalTitle": "Adhésion à l’espace en attente d’approbation",

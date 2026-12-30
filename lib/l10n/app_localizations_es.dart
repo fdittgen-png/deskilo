@@ -20818,6 +20818,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String eventMemberJoinOf(String name) {
+    return 'Nuevo miembro: $name';
+  }
+
+  @override
   String eventMemberRolesLeft(Object actor, Object roles) {
     return '$actor se ha ido: $roles. Siguen sin esa persona.';
   }

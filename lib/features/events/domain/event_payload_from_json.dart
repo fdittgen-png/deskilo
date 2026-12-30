@@ -141,6 +141,12 @@ extension EventPayloadValues on WorkspaceEvent {
 
   /// #4008 -- this house's welcome decided the join.
   bool get houseWelcomed => payload['by'] == 'house_welcome';
+
+  /// The other house of the organisation a member who joins comes from, null for anybody else.
+  String? get joinedFrom => switch (payload['from_workspace_name']) {
+    final String name => name,
+    _ => null,
+  };
 }
 
 /// What a consumption that awaits validation is of: the service's name and how many.

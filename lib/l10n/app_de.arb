@@ -10694,6 +10694,7 @@
   "eventLineForSubject": "{line} für {name}",
   "eventLineRepeated": "{line} ×{count}",
   "eventMemberAbsenceLine": "{person} ist nicht da",
+  "eventMemberJoinOf": "Neues Mitglied: {name}",
   "eventMemberRolesLeft": "{actor} ist gegangen: {roles}. Diese bleiben ohne die Person.",
   "eventOpenSource": "Einkaufsbeleg öffnen",
   "eventOrderOpenAgain": "Auftrag {number} ist wieder offen",

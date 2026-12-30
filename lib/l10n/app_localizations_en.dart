@@ -20687,6 +20687,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String eventMemberJoinOf(String name) {
+    return 'New member: $name';
+  }
+
+  @override
   String eventMemberRolesLeft(Object actor, Object roles) {
     return '$actor left: $roles. These stay without them.';
   }
