@@ -21,7 +21,7 @@ insert into auth.users (id, instance_id, aud, role, email, encrypted_password, e
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'class-' || n || '@example.test', '', now(), now(), now() from generate_series(1, 4) n;
 insert into public.workspaces (id, name, environment, country_code, currency_code, timezone, created_by, street, city, postal_code, vat_regime, vat_id, legal_id, vat_regime_confirmed_at, feature_flags, role_permissions, booking_rules)
 select pg_temp.u(100 + n), 'Same', 'dev', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '1 Synthetic Street', 'Capital', '1000', 'vat_registered', 'FR40303265045', '30326504500014', now(),
-  '{"systemDate": true, "invoicing": true, "standaloneInvoicing": true, "onlinePayments": true, "invoiceCreditNotes": true, "services": true, "sessions": true, "sessionPasses": true, "sessionNotices": true, "sessionAppointments": true, "sessionRequests": true, "autoCheckInOut": true, "stockManagement": true, "stockCounts": true, "stockCycleCounts": true, "workspaceOverview": true, "workspaceStatus": true, "capacityKpi": true, "multiSite": true}',
+  '{"systemDate": true, "invoicing": true, "standaloneInvoicing": true, "onlinePayments": true, "invoiceCreditNotes": true, "services": true, "sessions": true, "sessionPasses": true, "sessionNotices": true, "sessionAppointments": true, "sessionRequests": true, "autoCheckInOut": true, "stockManagement": true, "stockCounts": true, "stockCycleCounts": true, "workspaceOverview": true, "workspaceStatus": true, "capacityKpi": true, "multiSite": true, "purchases": true, "purchaseAnalytics": true, "expenses": true, "moneyTab": true, "accountingBook": true, "bankImport": true, "stockReorder": true, "customerQuotes": true, "salesOrders": true, "counterReceipts": true, "counterTillSessions": true, "projects": true}',
   '{"member": ["makeReservations"]}', '{"granularity": "minutes_30", "open_weekdays": [1, 2, 3, 4, 5, 6, 7], "work_start_minutes": 0, "work_end_minutes": 1440}' from generate_series(1, 2) n;
 update public.workspaces set vat_regime_confirmed_at = now() where id in (pg_temp.u(101), pg_temp.u(102));
 delete from public.validation_policies where workspace_id in (pg_temp.u(101), pg_temp.u(102));
@@ -57,6 +57,11 @@ insert into public.session_entitlement_products (id, workspace_id, kind, name, s
 select pg_temp.u(950 + w), pg_temp.u(100 + w), 'session_pass', 'Ten classes', 10, null, null, 180, '{}', 12000, 'EUR' from generate_series(1, 2) w;
 insert into public.session_entitlements (id, workspace_id, member_id, product_id, product, sessions_left, valid_from, valid_until, state, source_kind, granted_by_member_id, grant_reason)
 select pg_temp.u(960 + w), pg_temp.u(100 + w), pg_temp.u(202 + 10 * w), pg_temp.u(950 + w), '{"kind": "session_pass", "name": "Ten classes", "sessions": 10, "validity_days": 180, "category_ids": []}', 10, '2031-01-01', '2031-03-10', 'active', 'grant', pg_temp.u(201 + 10 * w), 'welcome' from generate_series(1, 2) w;
+
+-- each business alone in a group, and one project in each
+insert into public.organisations (id, name, head_workspace_id) select pg_temp.u(1000 + w), 'Synthetic group', pg_temp.u(100 + w) from generate_series(1, 2) w;
+update public.workspaces w set organisation_id = o.id from public.organisations o where o.head_workspace_id = w.id and w.id in (pg_temp.u(101), pg_temp.u(102));
+insert into public.freelance_projects (id, workspace_id, customer, title, starts) select pg_temp.u(1010 + w), pg_temp.u(100 + w), pg_temp.u(202 + 10 * w), 'Synthetic project', '2031-03-01' from generate_series(1, 2) w;
 
 -- ── the server on those days ──
 create schema clock;
@@ -211,13 +216,16 @@ begin
     end if;
   end loop;
   perform pg_temp.reads(w, 'line of the overview' || v_when, 'select x from jsonb_path_query(public.my_businesses_summary_v1(), ''$.** ? (@.workspace_id == $w)'', jsonb_build_object(''w'', $1)) x limit 1');
+  perform pg_temp.reads(w, 'what waits for a person' || v_when, 'select jsonb_path_query_array(to_jsonb(public.my_waiting_v1()), ''$.** ? (@.workspace_id == $w)'', jsonb_build_object(''w'', $1))');
+  perform pg_temp.reads(w, 'overview of the group' || v_when, format('select to_jsonb(public.organisation_overview_v1(%L, %L, %L))', pg_temp.u(1000 + w), to_char(p_from, 'YYYY-MM'), to_char(p_until, 'YYYY-MM')));
+  perform pg_temp.reads(w, 'overview of the project' || v_when, format('select to_jsonb(public.project_overview($1, %L))', pg_temp.u(1010 + w)));
   perform pg_temp.reads(w, 'what waits' || v_when, 'select public.workspace_waiting_v1($1)');
   perform pg_temp.reads(w, 'first run' || v_when, 'select to_jsonb(public.business_first_run($1))');
   perform pg_temp.reads(w, 'turnover' || v_when, format('select jsonb_agg(to_jsonb(t)) from public.small_business_turnover_of($1, %s) t', extract(year from p_until)));
   perform pg_temp.reads(w, 'calendar' || v_when, format('select to_jsonb(public.calendar_items($1, %L, %L))', p_from, p_until + 30));
 end $f$;
 create function pg_temp.eight_days(w int) returns void language plpgsql as $f$
-declare b uuid := pg_temp.u(100 + w);
+declare b uuid := pg_temp.u(100 + w); d date;
 begin
   perform pg_temp.to_(w, '2031-03-03T10:00');
   perform pg_temp.seat(w, 2, 'a seat for tomorrow', '2031-03-04T09:00', '2031-03-04T12:00');
@@ -229,6 +237,7 @@ begin
   perform pg_temp.books(w, 2, 2); perform pg_temp.books(w, 3, 2);
   perform pg_temp.books(w, 3, 3); perform pg_temp.books(w, 4, 4);
   perform pg_temp.does(w, 3, 'an appointment with a deposit', format('select public.book_appointment_once(%L, %L, %L, %L, %L, %L)::text', b, gen_random_uuid(), pg_temp.u(303 + 10 * w), pg_temp.u(802 + 10 * w), timestamptz '2031-03-07 09:00+01', pg_temp.u(203 + 10 * w)));
+  perform pg_temp.all_figures(w, '2031-03-01', '2031-03-03');
   perform pg_temp.to_(w, '2031-03-04T09:00');
   perform pg_temp.does(w, 2, 'the check-in', format('select public.check_in_reservation(%L)::text', pg_temp.stay(w, '2031-03-04T09:00')));
   perform pg_temp.to_(w, '2031-03-04T11:30');
@@ -236,12 +245,19 @@ begin
   perform pg_temp.leaves(w, 2, 1); -- the next one of the waiting list is offered the place
   perform pg_temp.to_(w, '2031-03-04T17:00');
   perform pg_temp.does(w, 1, 'the class is attended', format('select public.session_check_in_v1(%L, %L, %L)::text', b, gen_random_uuid(), pg_temp.place(w, 2, 2)));
+  perform pg_temp.all_figures(w, '2031-03-01', '2031-03-04');
+  perform pg_temp.to_(w, '2031-03-05T10:00');
+  perform pg_temp.all_figures(w, '2031-03-01', '2031-03-05');
   perform pg_temp.to_(w, '2031-03-06T09:00');
   perform pg_temp.does(w, 2, 'the end of the day', format('select public.sweep_day_end(%L)::text', b));
   perform pg_temp.does(w, 4, 'a seat is given back', format('select public.cancel_reservation(%L)::text', pg_temp.stay(w, '2031-03-07T09:00')));
   perform pg_temp.all_figures(w, '2031-03-01', '2031-03-06');
   perform pg_temp.to_(w, '2031-03-07T08:00');
   perform pg_temp.leaves(w, 3, 3); -- two hours before: late
+  for d in select x::date from generate_series(date '2031-03-07', '2031-03-10', '1 day') x loop
+    if d > '2031-03-07' then perform pg_temp.to_(w, d + time '10:00'); end if;
+    perform pg_temp.all_figures(w, '2031-03-01', d);
+  end loop;
   perform pg_temp.to_(w, '2031-03-11T10:00');
   perform pg_temp.books(w, 2, 5);
   perform pg_temp.does(w, 2, 'a seat now', format('select public.create_reservation(%L, %L, null, %L, %L, true)::text', b, pg_temp.u(730 + w), timestamptz '2031-03-11 10:00+01', timestamptz '2031-03-11 11:00+01'));
