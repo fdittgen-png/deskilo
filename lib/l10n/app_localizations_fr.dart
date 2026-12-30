@@ -342,7 +342,8 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get accessRuleEvents => 'Vous, le membre qui a agi, et les admins.';
+  String get accessRuleEvents =>
+      'Vous, la personne qui a agi, celles dont le rôle montre ce type d\'événement et celles qui en décident.';
 
   @override
   String accessRuleManagedProfile(String people) {
@@ -24531,6 +24532,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get featureSystemDateDesc =>
+      'Le propriétaire d’une entreprise de test choisit la date et l’heure, avance jour par jour avec les tâches de chaque jour, puis revient à l’heure réelle. Une entreprise qui a eu une date choisie reste une entreprise de test.';
+
+  @override
+  String get featureSystemDateTitle => 'Date et heure d’une entreprise de test';
+
+  @override
   String get featureTaskRecorderDesc =>
       'Permet d\'enregistrer les étapes d\'une tâche sur les écrans de cet espace, sur son propre appareil, de les relire et d\'exporter un fichier sans aucune valeur saisie. Rien n\'est envoyé. Désactivé : personne n\'enregistre ici.';
 
@@ -30113,6 +30121,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Envoi d\'un message sur un cours';
 
   @override
+  String get instanceJobKindPass => 'Carte de cours';
+
+  @override
   String get instanceJobKindPerson => 'Compte';
 
   @override
@@ -30158,6 +30169,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get instanceJobNameClassPurchaseHolds =>
       'Libérer les places de cours non payées';
+
+  @override
+  String get instanceJobNameClockDays =>
+      'Exécuter le nouveau jour des entreprises de test dont l’horloge avance';
 
   @override
   String get instanceJobNameCounterJournalSign =>
@@ -44805,6 +44820,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'La connexion a pris fin alors que la commande était en route. Demandez à l\'autre entreprise si elle a la commande avant tout nouvel envoi.';
 
   @override
+  String get otherOrderCheckEnough =>
+      'Le fournisseur ne prend pas d\'autre commande tant que certaines de celles en attente n\'ont pas reçu de réponse. Vous pourrez renvoyer celle-ci plus tard.';
+
+  @override
   String get otherOrderCheckLines =>
       'L\'autre serveur accepte moins de lignes par commande. Répartissez-la en plusieurs commandes.';
 
@@ -55101,6 +55120,52 @@ class AppLocalizationsFr extends AppLocalizations {
       'Choisissez chaque jour de la semaine une seule fois.';
 
   @override
+  String get refusalClockChanged =>
+      'La date de cette entreprise a changé entre-temps. Vérifiez-la à nouveau.';
+
+  @override
+  String get refusalClockKept => 'La trace de la date choisie est conservée.';
+
+  @override
+  String get refusalClockLiveTse =>
+      'La caisse signe avec une unité réelle. Connectez une unité de test avant de choisir une date.';
+
+  @override
+  String get refusalClockMissing =>
+      'Cette heure n’existe pas ce jour-là : on passe à l’heure d’été. Choisissez-en une autre.';
+
+  @override
+  String get refusalClockNoDate => 'Choisissez une date et une heure.';
+
+  @override
+  String get refusalClockOff =>
+      'Le choix d’une date est désactivé pour cette entreprise.';
+
+  @override
+  String get refusalClockOutside =>
+      'Cette entreprise a une date choisie : rien ne part vers l’administration ni la comptabilité. Revenez d’abord à l’heure réelle.';
+
+  @override
+  String get refusalClockReal =>
+      'Une entreprise réelle a toujours l’heure réelle.';
+
+  @override
+  String get refusalClockStaysTest =>
+      'Cette entreprise a eu une date choisie et reste une entreprise de test. Commencez pour de vrai avec une nouvelle.';
+
+  @override
+  String get refusalClockStopped =>
+      'Une tâche du jour s’est arrêtée. La liste des jours indique laquelle.';
+
+  @override
+  String get refusalClockTwice =>
+      'Cette heure existe deux fois ce jour-là : on passe à l’heure d’hiver. Indiquez la première ou la seconde.';
+
+  @override
+  String get refusalClockWasReal =>
+      'Cette entreprise a été réelle. Créez une nouvelle entreprise de test pour choisir une date.';
+
+  @override
   String refusalComponentExpired(String component) {
     return 'Il reste trop peu de $component non périmé, et ce qui est périmé n’est jamais vendu. Rien n’a été vendu ni sorti du stock.';
   }
@@ -60875,6 +60940,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'réduction, rabais, ristourne';
 
   @override
+  String get searchWordsSettingSalesOpenOrdersPerConnection =>
+      'limite de commandes, trop de commandes, commandes d\'autres serveurs, commandes sans réponse';
+
+  @override
   String get searchWordsSettingSalesPartialDelivery =>
       'livraison partielle, reliquat, reste plus tard';
 
@@ -65442,6 +65511,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'La remise maximale, en pourcentage, qui peut être accordée sur une commande client entière. 100 ne fixe aucune limite ; 0 n\'en autorise aucune. Une remise plus élevée est refusée, sauf celle avec laquelle une commande a déjà été confirmée.';
 
   @override
+  String get settingHintSalesOpenOrdersPerConnection =>
+      'Combien de commandes d\'un client sur un autre serveur peuvent attendre votre réponse en même temps. Quand ce nombre est atteint, la suivante n\'est pas prise ; le client lit pourquoi et peut la renvoyer plus tard. Un nombre plus petit laisse telles quelles les commandes qui attendent.';
+
+  @override
   String get settingHintSalesPartialDelivery =>
       'Désactivé : une commande part en une livraison avec tout ce qu’il en reste, sauf si le groupe de clients, le client, la commande ou une ligne dit autre chose.';
 
@@ -66286,6 +66359,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelSalesMaxOrderDiscount =>
       'Remise maximale sur une commande';
+
+  @override
+  String get settingLabelSalesOpenOrdersPerConnection =>
+      'Commandes en attente par connexion';
 
   @override
   String get settingLabelSalesPartialDelivery =>

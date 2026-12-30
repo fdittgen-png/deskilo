@@ -62,6 +62,7 @@ void main() {
     }
     HmrcRefusal? refusal(CommandOutcome<HmrcFiling> o) => hmrcRefusalOf(o)?.refusal;
     expect(refusal(await _submit(_repository((_) async => _json(409, {'error': 'already_submitted'})))), HmrcRefusal.alreadySubmitted);
+    expect(refusal(await _submit(_repository((_) async => _json(409, {'error': 'chosen_date'})))), HmrcRefusal.chosenDate);
     expect(refusal(await _submit(_repository((_) async => _json(401, {'error': 'token'})))), HmrcRefusal.signInAgain);
     expect(refusal(await _submit(_repository((_) async => _json(503, {'error': 'submission_unavailable'})))), HmrcRefusal.unreachable);
     expect(refusal(await _submit(_repository((_) async => _json(403, {'error': 'x'})))), HmrcRefusal.notAllowed);

@@ -70,6 +70,7 @@
   "instanceJobKindMembershipSnapshot": "Lista de membresías para otro servidor",
   "instanceJobKindNotice": "Mensaje sobre una clase",
   "instanceJobKindNoticeDelivery": "Entrega de un mensaje sobre una clase",
+  "instanceJobKindPass": "Bono de clases",
   "instanceJobKindPerson": "Cuenta",
   "instanceJobKindPlacePurchase": "Compra de una plaza de clase",
   "instanceJobKindReminderAttempt": "Recordatorio de pago",

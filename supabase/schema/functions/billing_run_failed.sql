@@ -12,6 +12,6 @@ begin
     return;
   end if;
   perform public.billing_refusal_keep(p_workspace_id, null, p_kind, p_workspace_id,
-                                      to_char(now() at time zone 'UTC', 'YYYY-MM'), p_sqlstate, null);
+                                      to_char(public.business_now(p_workspace_id) at time zone 'UTC', 'YYYY-MM'), p_sqlstate, null);
 end;
 $function$

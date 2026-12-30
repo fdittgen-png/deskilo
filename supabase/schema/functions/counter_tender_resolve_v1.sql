@@ -51,7 +51,7 @@ begin
   end if;
   -- the provider key is the request's own and is never overwritten: the provider's reference is kept beside it
   update public.counter_tenders set state = p_outcome, provider_ref = nullif(p_provider_ref, ''), resolved_by_member_id = v_me,
-         reconciliation = v_recon, resolved_at = case when p_outcome = 'unknown' then null else now() end,
+         reconciliation = v_recon, resolved_at = case when p_outcome = 'unknown' then null else public.business_now(p_workspace_id) end,
          authorized_minor = case when p_outcome = 'accepted' then coalesce(p_authorized_minor, v_tender.amount_minor) end
    where id = v_tender.id;
   v_result := jsonb_build_object('tender_id', v_tender.id, 'state', p_outcome, 'reconciliation', v_recon,

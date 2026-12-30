@@ -37,7 +37,7 @@ begin
                                'amounts_per_payment_type', '[]'::jsonb);
   if v_open.id is null then
     insert into public.counter_tse_transactions (workspace_id, receipt_id, draft_revision, till_id, signed_data, started_at)
-    values (p_workspace_id, p_receipt_id, v_rec.revision, v_till, v_data, now())
+    values (p_workspace_id, p_receipt_id, v_rec.revision, v_till, v_data, now()) -- real time: the signing unit has its own clock
     returning * into v_open;
   else
     update public.counter_tse_transactions set draft_revision = v_rec.revision, signed_data = v_data

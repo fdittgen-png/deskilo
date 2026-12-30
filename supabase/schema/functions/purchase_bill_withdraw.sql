@@ -34,7 +34,7 @@ begin
     from public.document_exchange_rates x
    where x.workspace_id = b.workspace_id and x.document_kind = 'purchase' and x.document_id = b.id;
   update public.purchase_documents x
-     set state = 'approved', decided_by_member_id = p_member_id, decided_at = now(),
+     set state = 'approved', decided_by_member_id = p_member_id, decided_at = public.business_now(b.workspace_id),
          supplier_snapshot = b.supplier_snapshot, recipient_snapshot = b.recipient_snapshot
    where x.id = v_id;
   insert into public.purchase_settlement_allocations (workspace_id, obligation_id, kind, amount_cents, credit_document_id, request_id, actor_member_id)

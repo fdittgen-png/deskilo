@@ -339,7 +339,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get accessRuleEvents => 'You, the member who acted, and the admins.';
+  String get accessRuleEvents =>
+      'You, the person who acted, whoever may see this kind of event by their role, and whoever decides on it.';
 
   @override
   String accessRuleManagedProfile(String people) {
@@ -24260,6 +24261,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get featureSystemDateDesc =>
+      'The owner of a test business chooses the date and time it stands on, goes on day by day with the jobs of each day, and goes back to real time. A business that ever had a chosen date stays a test business.';
+
+  @override
+  String get featureSystemDateTitle => 'Date and time of a test business';
+
+  @override
   String get featureTaskRecorderDesc =>
       'Lets a person record the steps of a task on this workspace\'s screens, on their own device, review them and export a file without any value they typed. Nothing is uploaded. Off: nobody records here.';
 
@@ -29783,6 +29791,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Delivery of a message about a class';
 
   @override
+  String get instanceJobKindPass => 'Pass for classes';
+
+  @override
   String get instanceJobKindPerson => 'Account';
 
   @override
@@ -29828,6 +29839,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get instanceJobNameClassPurchaseHolds =>
       'Free class places that were not paid';
+
+  @override
+  String get instanceJobNameClockDays =>
+      'Run the new day of test businesses with a running clock';
 
   @override
   String get instanceJobNameCounterJournalSign =>
@@ -44320,6 +44335,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The connection ended while the order was under way. Ask the other business whether they have the order before anything is sent again.';
 
   @override
+  String get otherOrderCheckEnough =>
+      'The supplier takes no further order until some of the open ones are answered. You can send this one again later.';
+
+  @override
   String get otherOrderCheckLines =>
       'The other server takes fewer lines in one order. Split it into several orders.';
 
@@ -54511,6 +54530,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String get refusalClassWeekdays => 'Choose each day of the week once.';
 
   @override
+  String get refusalClockChanged =>
+      'The date of this business was changed meanwhile. Look at it again.';
+
+  @override
+  String get refusalClockKept => 'The record of the chosen date stays.';
+
+  @override
+  String get refusalClockLiveTse =>
+      'The till signs with a live signing unit. Connect a test unit before you choose a date.';
+
+  @override
+  String get refusalClockMissing =>
+      'This time does not exist on that day, because the clocks go forward. Choose another one.';
+
+  @override
+  String get refusalClockNoDate => 'Choose a date and a time.';
+
+  @override
+  String get refusalClockOff =>
+      'Choosing a date is switched off for this business.';
+
+  @override
+  String get refusalClockOutside =>
+      'This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first.';
+
+  @override
+  String get refusalClockReal => 'A real business always has real time.';
+
+  @override
+  String get refusalClockStaysTest =>
+      'This business had a chosen date and stays a test business. Begin for real in a new one.';
+
+  @override
+  String get refusalClockStopped =>
+      'A job of the day stopped. The list of the days says which one.';
+
+  @override
+  String get refusalClockTwice =>
+      'This time comes twice on that day, because the clocks go back. Say whether you mean the first or the second.';
+
+  @override
+  String get refusalClockWasReal =>
+      'This business was a real one before. Create a new test business to choose a date.';
+
+  @override
   String refusalComponentExpired(String component) {
     return 'Too little $component is still within its date, and expired goods are never sold. Nothing was sold or taken out of stock.';
   }
@@ -60211,6 +60275,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'rebate, price reduction';
 
   @override
+  String get searchWordsSettingSalesOpenOrdersPerConnection =>
+      'order limit, too many orders, orders from other servers, unanswered orders';
+
+  @override
   String get searchWordsSettingSalesPartialDelivery => 'back order, rest later';
 
   @override
@@ -64726,6 +64794,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The largest discount, in percent, that may be given on a whole sales order. 100 sets no limit; 0 allows none. A larger one is refused, except the one an order was already confirmed with.';
 
   @override
+  String get settingHintSalesOpenOrdersPerConnection =>
+      'How many orders of one customer on another server may wait for your answer at the same time. When as many wait, the next one is not taken; the customer reads why and can send it again later. A lower number leaves the orders that wait as they are.';
+
+  @override
   String get settingHintSalesPartialDelivery =>
       'Off: an order leaves in one delivery with all that is left of it, unless its customer group, its customer, the order or one of its lines says otherwise.';
 
@@ -65547,6 +65619,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelSalesMaxOrderDiscount =>
       'Largest discount on an order';
+
+  @override
+  String get settingLabelSalesOpenOrdersPerConnection =>
+      'Open orders per connection';
 
   @override
   String get settingLabelSalesPartialDelivery => 'Deliver orders in parts';

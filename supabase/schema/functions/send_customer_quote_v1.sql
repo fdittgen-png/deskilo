@@ -59,10 +59,10 @@ begin
                                  'currency', v_dry #> '{result,currency}',
                                  'vat_totals', v_dry #> '{result,vat_totals}'));
   update public.customer_quote_revisions r
-     set superseded_at = now()
+     set superseded_at = public.business_now(p_workspace_id)
    where r.quote_id = v_q.id and r.status = 'sent' and r.superseded_at is null;
   update public.customer_quote_revisions set
-    status = 'sent', frozen = v_frozen, sent_at = now(), sent_by_member_id = v_actor.id,
+    status = 'sent', frozen = v_frozen, sent_at = public.business_now(p_workspace_id), sent_by_member_id = v_actor.id,
     content_digest = encode(sha256(convert_to(v_frozen::text, 'UTF8')), 'hex')
    where id = v_rev.id returning * into v_rev;
   update public.customer_quotes set status = 'sent' where id = v_q.id;

@@ -489,7 +489,8 @@ enum WorkspaceFeature {
   stockRecipes,
 
   /// A supplier or a customer is a business on another server: the two connect by an invitation.
-  businessesOnOtherServers;
+  businessesOnOtherServers,
+  systemDate;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;

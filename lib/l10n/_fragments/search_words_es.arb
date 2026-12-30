@@ -12,6 +12,7 @@
   "searchWordsSettingCounterFiscalYearStartMonth": "año fiscal, año contable",
   "searchWordsSettingSalesDeliveryCharges": "gastos de envío, portes, mensajería",
   "searchWordsSettingSalesDefaultDeliveryMode": "recogida en tienda, recoger, envío",
+  "searchWordsSettingSalesOpenOrdersPerConnection": "límite de pedidos, demasiados pedidos, pedidos de otros servidores, pedidos sin respuesta",
   "searchWordsSettingSalesPartialDelivery": "entrega parcial, pendiente de entrega, resto más tarde",
   "searchWordsSettingStockAllowNegative": "agotado, sin stock, sobreventa",
   "searchWordsSettingStockWeighedGoods": "balanza, báscula, pesar, a granel",

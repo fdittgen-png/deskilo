@@ -341,7 +341,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get accessRuleEvents => 'Usted, el miembro que actuó y los admins.';
+  String get accessRuleEvents =>
+      'Usted, la persona que actuó, quienes por su rol ven este tipo de evento y quienes deciden sobre él.';
 
   @override
   String accessRuleManagedProfile(String people) {
@@ -24423,6 +24424,13 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get featureSystemDateDesc =>
+      'El propietario de un negocio de prueba elige la fecha y la hora, avanza día a día con las tareas de cada día y vuelve a la hora real. Un negocio que tuvo una fecha elegida sigue siendo un negocio de prueba.';
+
+  @override
+  String get featureSystemDateTitle => 'Fecha y hora de un negocio de prueba';
+
+  @override
   String get featureTaskRecorderDesc =>
       'Permite grabar los pasos de una tarea en las pantallas de este espacio, en el propio dispositivo, revisarlos y exportar un archivo sin ningún valor escrito. No se envía nada. Desactivado: nadie graba aquí.';
 
@@ -29982,6 +29990,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Entrega de un mensaje sobre una clase';
 
   @override
+  String get instanceJobKindPass => 'Bono de clases';
+
+  @override
   String get instanceJobKindPerson => 'Cuenta';
 
   @override
@@ -30027,6 +30038,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get instanceJobNameClassPurchaseHolds =>
       'Liberar las plazas de clase que no se pagaron';
+
+  @override
+  String get instanceJobNameClockDays =>
+      'Ejecutar el nuevo día de los negocios de prueba con el reloj en marcha';
 
   @override
   String get instanceJobNameCounterJournalSign =>
@@ -44607,6 +44622,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'La conexión terminó mientras el pedido estaba en camino. Pregunte a la otra empresa si tiene el pedido antes de enviar algo de nuevo.';
 
   @override
+  String get otherOrderCheckEnough =>
+      'El proveedor no acepta más pedidos hasta que se respondan algunos de los pendientes. Puede enviar este de nuevo más tarde.';
+
+  @override
   String get otherOrderCheckLines =>
       'El otro servidor acepta menos líneas por pedido. Divídalo en varios pedidos.';
 
@@ -54864,6 +54883,51 @@ class AppLocalizationsEs extends AppLocalizations {
       'Elija cada día de la semana una sola vez.';
 
   @override
+  String get refusalClockChanged =>
+      'La fecha de este negocio ha cambiado entretanto. Vuelva a mirarla.';
+
+  @override
+  String get refusalClockKept => 'El registro de la fecha elegida se conserva.';
+
+  @override
+  String get refusalClockLiveTse =>
+      'La caja firma con una unidad real. Conecte una unidad de prueba antes de elegir una fecha.';
+
+  @override
+  String get refusalClockMissing =>
+      'Esta hora no existe ese día porque se adelanta el reloj. Elija otra.';
+
+  @override
+  String get refusalClockNoDate => 'Elija una fecha y una hora.';
+
+  @override
+  String get refusalClockOff =>
+      'Elegir una fecha está desactivado en este negocio.';
+
+  @override
+  String get refusalClockOutside =>
+      'Este negocio tiene una fecha elegida, por eso no se envía nada a las autoridades ni a contabilidad. Vuelva antes a la hora real.';
+
+  @override
+  String get refusalClockReal => 'Un negocio real tiene siempre la hora real.';
+
+  @override
+  String get refusalClockStaysTest =>
+      'Este negocio tuvo una fecha elegida y sigue siendo de prueba. Empiece de verdad con uno nuevo.';
+
+  @override
+  String get refusalClockStopped =>
+      'Una tarea del día se detuvo. La lista de los días indica cuál.';
+
+  @override
+  String get refusalClockTwice =>
+      'Esta hora se repite ese día porque se atrasa el reloj. Indique si es la primera o la segunda.';
+
+  @override
+  String get refusalClockWasReal =>
+      'Este negocio fue real antes. Cree un nuevo negocio de prueba para elegir una fecha.';
+
+  @override
   String refusalComponentExpired(String component) {
     return 'Queda muy poco $component sin caducar, y lo caducado nunca se vende. No se ha vendido ni retirado nada.';
   }
@@ -60611,6 +60675,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'rebaja, reducción, bonificación';
 
   @override
+  String get searchWordsSettingSalesOpenOrdersPerConnection =>
+      'límite de pedidos, demasiados pedidos, pedidos de otros servidores, pedidos sin respuesta';
+
+  @override
   String get searchWordsSettingSalesPartialDelivery =>
       'entrega parcial, pendiente de entrega, resto más tarde';
 
@@ -65150,6 +65218,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'El mayor descuento, en porcentaje, que puede darse en un pedido de cliente completo. 100 no pone límite; 0 no permite ninguno. Uno mayor se rechaza, salvo aquel con el que un pedido ya se confirmó.';
 
   @override
+  String get settingHintSalesOpenOrdersPerConnection =>
+      'Cuántos pedidos de un cliente en otro servidor pueden esperar su respuesta a la vez. Cuando esperan tantos, el siguiente no se acepta; el cliente lee por qué y puede enviarlo de nuevo más tarde. Un número menor deja como están los pedidos que esperan.';
+
+  @override
   String get settingHintSalesPartialDelivery =>
       'Desactivado: un pedido sale en una sola entrega con todo lo que queda, salvo que el grupo de clientes, el cliente, el pedido o una línea digan otra cosa.';
 
@@ -65997,6 +66069,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelSalesMaxOrderDiscount =>
       'Descuento máximo de un pedido';
+
+  @override
+  String get settingLabelSalesOpenOrdersPerConnection =>
+      'Pedidos pendientes por conexión';
 
   @override
   String get settingLabelSalesPartialDelivery =>

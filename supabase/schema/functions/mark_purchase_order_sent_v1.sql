@@ -28,7 +28,7 @@ begin
   end if;
   perform public.purchase_order_no_send_in_flight(v_order.id);
   update public.purchase_orders
-     set state = 'sent', sent_at = now(), sent_via = 'print', revision = revision + 1
+     set state = 'sent', sent_at = public.business_now(p_workspace_id), sent_via = 'print', revision = revision + 1
    where id = v_order.id;
   return public.purchase_request_end(p_workspace_id, p_request_id, 'order_sent', v_digest,
                                      public.purchase_order_json(v_order.id));

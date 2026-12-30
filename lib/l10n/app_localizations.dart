@@ -677,7 +677,7 @@ abstract class AppLocalizations {
   /// #718/#719 - calendar hub
   ///
   /// In en, this message translates to:
-  /// **'You, the member who acted, and the admins.'**
+  /// **'You, the person who acted, whoever may see this kind of event by their role, and whoever decides on it.'**
   String get accessRuleEvents;
 
   /// #914 access rule: profile
@@ -37314,6 +37314,18 @@ abstract class AppLocalizations {
   /// **'Switch on {feature}?'**
   String featureSwitchOnTitle(String feature);
 
+  /// what the feature switch systemDate does, on the features page
+  ///
+  /// In en, this message translates to:
+  /// **'The owner of a test business chooses the date and time it stands on, goes on day by day with the jobs of each day, and goes back to real time. A business that ever had a chosen date stays a test business.'**
+  String get featureSystemDateDesc;
+
+  /// the name of the feature switch systemDate
+  ///
+  /// In en, this message translates to:
+  /// **'Date and time of a test business'**
+  String get featureSystemDateTitle;
+
   /// #1865 task recorder: the feature's description
   ///
   /// In en, this message translates to:
@@ -45328,6 +45340,12 @@ abstract class AppLocalizations {
   /// **'Delivery of a message about a class'**
   String get instanceJobKindNoticeDelivery;
 
+  /// Diagnostics, Jobs, one stuck record: the kind of record pass, a pass, trial or membership for classes whose end is told.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass for classes'**
+  String get instanceJobKindPass;
+
   /// Diagnostics, Jobs, one stuck record: the kind of record person.
   ///
   /// In en, this message translates to:
@@ -45405,6 +45423,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Free class places that were not paid'**
   String get instanceJobNameClassPurchaseHolds;
+
+  /// The job of the server that gives a test business whose chosen clock runs on its new day after midnight.
+  ///
+  /// In en, this message translates to:
+  /// **'Run the new day of test businesses with a running clock'**
+  String get instanceJobNameClockDays;
 
   /// Diagnostics, Jobs, and the check of the installation: what the job counter-journal-sign does, as the name of its row.
   ///
@@ -67625,6 +67649,12 @@ abstract class AppLocalizations {
   /// **'The connection ended while the order was under way. Ask the other business whether they have the order before anything is sent again.'**
   String get otherOrderCheckEnded;
 
+  /// please check: as many orders wait at the supplier as it takes at one time
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier takes no further order until some of the open ones are answered. You can send this one again later.'**
+  String get otherOrderCheckEnough;
+
   /// please check: too many lines for the other server
   ///
   /// In en, this message translates to:
@@ -82897,6 +82927,78 @@ abstract class AppLocalizations {
   /// **'Choose each day of the week once.'**
   String get refusalClassWeekdays;
 
+  /// A refusal about the chosen date of a test business: The date of this business was changed meanwhile. Look at it again.
+  ///
+  /// In en, this message translates to:
+  /// **'The date of this business was changed meanwhile. Look at it again.'**
+  String get refusalClockChanged;
+
+  /// A refusal about the chosen date of a test business: The record of the chosen date stays.
+  ///
+  /// In en, this message translates to:
+  /// **'The record of the chosen date stays.'**
+  String get refusalClockKept;
+
+  /// A refusal about the chosen date of a test business: The till signs with a live signing unit. Connect a test unit before you choose a date.
+  ///
+  /// In en, this message translates to:
+  /// **'The till signs with a live signing unit. Connect a test unit before you choose a date.'**
+  String get refusalClockLiveTse;
+
+  /// A refusal about the chosen date of a test business: This time does not exist on that day, because the clocks go forward. Choose another one.
+  ///
+  /// In en, this message translates to:
+  /// **'This time does not exist on that day, because the clocks go forward. Choose another one.'**
+  String get refusalClockMissing;
+
+  /// A refusal about the chosen date of a test business: Choose a date and a time.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date and a time.'**
+  String get refusalClockNoDate;
+
+  /// A refusal about the chosen date of a test business: Choosing a date is switched off for this business.
+  ///
+  /// In en, this message translates to:
+  /// **'Choosing a date is switched off for this business.'**
+  String get refusalClockOff;
+
+  /// A refusal about the chosen date of a test business: This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first.
+  ///
+  /// In en, this message translates to:
+  /// **'This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first.'**
+  String get refusalClockOutside;
+
+  /// A refusal about the chosen date of a test business: A real business always has real time.
+  ///
+  /// In en, this message translates to:
+  /// **'A real business always has real time.'**
+  String get refusalClockReal;
+
+  /// A refusal about the chosen date of a test business: This business had a chosen date and stays a test business. Begin for real in a new one.
+  ///
+  /// In en, this message translates to:
+  /// **'This business had a chosen date and stays a test business. Begin for real in a new one.'**
+  String get refusalClockStaysTest;
+
+  /// A refusal about the chosen date of a test business: A job of the day stopped. The list of the days says which one.
+  ///
+  /// In en, this message translates to:
+  /// **'A job of the day stopped. The list of the days says which one.'**
+  String get refusalClockStopped;
+
+  /// A refusal about the chosen date of a test business: This time comes twice on that day, because the clocks go back. Say whether you mean the first or the second.
+  ///
+  /// In en, this message translates to:
+  /// **'This time comes twice on that day, because the clocks go back. Say whether you mean the first or the second.'**
+  String get refusalClockTwice;
+
+  /// A refusal about the chosen date of a test business: This business was a real one before. Create a new test business to choose a date.
+  ///
+  /// In en, this message translates to:
+  /// **'This business was a real one before. Create a new test business to choose a date.'**
+  String get refusalClockWasReal;
+
   /// A sale of an item made of others was refused because what is missing of a component is there but past its date
   ///
   /// In en, this message translates to:
@@ -91403,6 +91505,12 @@ abstract class AppLocalizations {
   /// **'rebate, price reduction'**
   String get searchWordsSettingSalesMaxOrderDiscountPercent;
 
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Open orders per connection"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'order limit, too many orders, orders from other servers, unanswered orders'**
+  String get searchWordsSettingSalesOpenOrdersPerConnection;
+
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Deliver orders in parts"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -98272,6 +98380,12 @@ abstract class AppLocalizations {
   /// **'The largest discount, in percent, that may be given on a whole sales order. 100 sets no limit; 0 allows none. A larger one is refused, except the one an order was already confirmed with.'**
   String get settingHintSalesMaxOrderDiscount;
 
+  /// what the setting sales.open_orders_per_connection does
+  ///
+  /// In en, this message translates to:
+  /// **'How many orders of one customer on another server may wait for your answer at the same time. When as many wait, the next one is not taken; the customer reads why and can send it again later. A lower number leaves the orders that wait as they are.'**
+  String get settingHintSalesOpenOrdersPerConnection;
+
   /// what the setting sales.partial_delivery does
   ///
   /// In en, this message translates to:
@@ -99597,6 +99711,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Largest discount on an order'**
   String get settingLabelSalesMaxOrderDiscount;
+
+  /// the name of the setting sales.open_orders_per_connection
+  ///
+  /// In en, this message translates to:
+  /// **'Open orders per connection'**
+  String get settingLabelSalesOpenOrdersPerConnection;
 
   /// the name of the setting sales.partial_delivery
   ///

@@ -181,7 +181,7 @@
       }
     }
   },
-  "accessRuleEvents": "Lei, il membro che ha agito e gli admin.",
+  "accessRuleEvents": "Lei, la persona che ha agito, chi per il suo ruolo vede questo tipo di evento e chi decide in merito.",
   "@accessRuleEvents": {
     "description": "#718/#719 - calendar hub"
   },
@@ -12513,6 +12513,8 @@
   "featureSwitchOffUnread": "Ciò che è stato registrato resta memorizzato. Non è stato possibile leggere quanto.",
   "featureSwitchOnNeeds": "Necessario per {features}: {needs}. {count, plural, one{Verrà attivata {count} funzione.} other{Verranno attivate {count} funzioni.}}",
   "featureSwitchOnTitle": "Attivare {feature}?",
+  "featureSystemDateDesc": "Il titolare di un’attività di prova sceglie la data e l’ora, avanza giorno per giorno con le operazioni di ogni giorno e torna all’ora reale. Un’attività che ha avuto una data scelta resta un’attività di prova.",
+  "featureSystemDateTitle": "Data e ora di un’attività di prova",
   "featureTaskRecorderDesc": "Consente di registrare i passaggi di un'attività sulle schermate di questo spazio, sul proprio dispositivo, rivederli ed esportare un file senza alcun valore digitato. Nulla viene inviato. Disattivato: qui nessuno registra.",
   "@featureTaskRecorderDesc": {
     "description": "#1865 task recorder: the feature's description"
@@ -14987,6 +14989,7 @@
   "instanceJobKindMembershipSnapshot": "Elenco delle iscrizioni per un altro server",
   "instanceJobKindNotice": "Messaggio su un corso",
   "instanceJobKindNoticeDelivery": "Consegna di un messaggio su un corso",
+  "instanceJobKindPass": "Tessera per i corsi",
   "instanceJobKindPerson": "Account utente",
   "instanceJobKindPlacePurchase": "Acquisto di un posto in un corso",
   "instanceJobKindReminderAttempt": "Sollecito di pagamento",
@@ -15000,6 +15003,7 @@
   "instanceJobNameBillingInvoices": "Creare le fatture da emettere",
   "instanceJobNameBusinessOutbox": "Inviare messaggi alle aziende su altri server",
   "instanceJobNameClassPurchaseHolds": "Liberare i posti dei corsi non pagati",
+  "instanceJobNameClockDays": "Eseguire il nuovo giorno delle attività di prova con l’orologio in funzione",
   "instanceJobNameCounterJournalSign": "Firmare le registrazioni del giornale di cassa",
   "instanceJobNameEinvoiceReceive": "Recuperare le fatture elettroniche dei fornitori",
   "instanceJobNameEinvoiceSweep": "Segnalare le fatture elettroniche il cui invio si è interrotto",
@@ -22539,6 +22543,7 @@
   "otherOrderCheckCancelled": "Questo ordine era confermato e poi è stato annullato qui. L'altra azienda non lo viene a sapere da sola: la avvisi.",
   "otherOrderCheckCurrency": "Il fornitore accetta ordini in un'altra valuta. Cambi la valuta, oppure invii l'ordine in altro modo.",
   "otherOrderCheckEnded": "Il collegamento è terminato mentre l'ordine era in viaggio. Chieda all'altra azienda se ha l'ordine prima di inviare di nuovo.",
+  "otherOrderCheckEnough": "Il fornitore non accetta altri ordini finché non ha risposto ad alcuni di quelli in attesa. Può inviare questo di nuovo più tardi.",
   "otherOrderCheckLines": "L'altro server accetta meno righe per ordine. Lo divida in più ordini.",
   "otherOrderCheckMessage": "L'altro server non ha potuto leggere il messaggio. Chieda ai due gestori di confrontare le versioni e intanto chiarisca l'ordine con l'altra azienda.",
   "otherOrderCheckNotTaken": "L'altra azienda al momento non accetta ordini da altri server. Chieda di attivarlo, oppure invii l'ordine in altro modo.",
@@ -26835,6 +26840,18 @@
   "refusalClassOwnNameMissing": "Il Suo account non ha ancora un nome. Lo inserisca nel profilo e salvi di nuovo.",
   "refusalClassTeacherUnknown": "Questa persona non tiene più lezioni qui. Ne scelga un'altra.",
   "refusalClassWeekdays": "Scelga ogni giorno della settimana una sola volta.",
+  "refusalClockChanged": "La data di questa attività è cambiata nel frattempo. La controlli di nuovo.",
+  "refusalClockKept": "La traccia della data scelta resta.",
+  "refusalClockLiveTse": "La cassa firma con un’unità reale. Colleghi un’unità di prova prima di scegliere una data.",
+  "refusalClockMissing": "Quest’ora non esiste in quel giorno perché l’orologio va avanti. Ne scelga un’altra.",
+  "refusalClockNoDate": "Scelga una data e un’ora.",
+  "refusalClockOff": "La scelta di una data è disattivata per questa attività.",
+  "refusalClockOutside": "Questa attività ha una data scelta, quindi nulla va alle autorità o alla contabilità. Torni prima all’ora reale.",
+  "refusalClockReal": "Un’attività reale ha sempre l’ora reale.",
+  "refusalClockStaysTest": "Questa attività ha avuto una data scelta e resta di prova. Inizi davvero con una nuova.",
+  "refusalClockStopped": "Un’operazione del giorno si è fermata. L’elenco dei giorni dice quale.",
+  "refusalClockTwice": "Quest’ora c’è due volte in quel giorno perché l’orologio va indietro. Indichi se è la prima o la seconda.",
+  "refusalClockWasReal": "Questa attività era reale in passato. Crei una nuova attività di prova per scegliere una data.",
   "refusalComponentExpired": "Di {component} ne resta troppo poco non scaduto, e la merce scaduta non si vende mai. Non è stato venduto né prelevato nulla.",
   "refusalComponentPieces": "{component} è tracciato pezzo per pezzo, e in un articolo composto i suoi pezzi non si possono indicare. Venda {component} su una riga a parte. Non è stato venduto né prelevato nulla.",
   "refusalComponentShort": "Per questa vendita {component} non basta. Non è stato venduto né prelevato nulla.",
@@ -30339,6 +30356,7 @@
   "searchWordsSettingSalesDefaultDeliveryMode": "ritiro in negozio, ritirare, spedizione",
   "searchWordsSettingSalesDeliveryCharges": "spese di spedizione, trasporto, corriere",
   "searchWordsSettingSalesMaxOrderDiscountPercent": "riduzione, ribasso, abbuono",
+  "searchWordsSettingSalesOpenOrdersPerConnection": "limite di ordini, troppi ordini, ordini da altri server, ordini senza risposta",
   "searchWordsSettingSalesPartialDelivery": "consegna parziale, resto dopo, arretrato",
   "searchWordsSettingSecurityBadgeLockoutFailures": "pin sbagliato, codice errato, bloccato",
   "searchWordsSettingSecurityBadgePinMinLength": "password, codice segreto",
@@ -32398,6 +32416,7 @@
   "@settingHintSalesMaxOrderDiscount": {
     "description": "what the setting sales.max_order_discount_percent does"
   },
+  "settingHintSalesOpenOrdersPerConnection": "Quanti ordini di un cliente su un altro server possono attendere la Sua risposta nello stesso momento. Quando attendono in tanti, il successivo non viene accettato; il cliente legge perché e può inviarlo di nuovo più tardi. Un numero più basso lascia come sono gli ordini in attesa.",
   "settingHintSalesPartialDelivery": "Disattivato: un ordine parte in una sola consegna con tutto ciò che resta, salvo che il gruppo di clienti, il cliente, l’ordine o una riga dicano altro.",
   "settingHintSecurityBadgeIdentifyPerSourceLimit": "Quante letture possono venire da un luogo nel periodo di blocco prima che la lettura chieda di attendere. Il limite può solo essere ridotto.",
   "settingHintSecurityBadgeIdentifyPerTagLimit": "Quante volte un badge può essere letto nel periodo di blocco prima che la lettura chieda di attendere. Il limite può solo essere ridotto.",
@@ -32814,6 +32833,7 @@
   "@settingLabelSalesMaxOrderDiscount": {
     "description": "the name of the setting sales.max_order_discount_percent"
   },
+  "settingLabelSalesOpenOrdersPerConnection": "Ordini in attesa per collegamento",
   "settingLabelSalesPartialDelivery": "Consegnare gli ordini in più volte",
   "settingLabelSecurityBadgeIdentifyPerSourceLimit": "Letture da un luogo",
   "settingLabelSecurityBadgeIdentifyPerTagLimit": "Letture di un badge",

@@ -14,7 +14,7 @@ begin
     do update set journal = public.number_sequences.journal
   returning * into v_seq;
   v_key := public.number_sequence_period_key(p_workspace_id,
-             public.number_sequence_effective_reset(v_seq.date_part, v_seq.reset));
+             public.number_sequence_effective_reset(v_seq.date_part, v_seq.reset), public.business_now(p_workspace_id));
   if public.number_sequence_restarts(v_seq.period_key, v_key) then
     v_value := 1;
     update public.number_sequences set period_key = v_key, next_value = 2
@@ -29,6 +29,6 @@ begin
                              then greatest(period_key, v_key) else v_key end
      where workspace_id = p_workspace_id and journal = p_journal;
   end if;
-  return public.number_sequence_format(p_workspace_id, v_seq, v_value);
+  return public.number_sequence_format(p_workspace_id, v_seq, v_value, public.number_sequence_moment(p_workspace_id, v_seq.period_key, v_key));
 end;
 $function$

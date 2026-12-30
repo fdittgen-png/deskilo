@@ -52,7 +52,7 @@ begin
       md5('invoice_goods_again:' || p_invoice_id::text || ':' || v_line)::uuid);
     perform set_config('deskilo.invoice_links', 'on', true);
     v_moved := public.stock_apply_lines(p_workspace_id, p_actor, md5('invoice_goods_again_sale:' || p_invoice_id::text || ':' || v_line)::uuid,
-      v_parts, 'sale', now(), jsonb_build_object('invoice_id', p_invoice_id), 'generic');
+      v_parts, 'sale', public.business_now(p_workspace_id), jsonb_build_object('invoice_id', p_invoice_id), 'generic');
     perform set_config('deskilo.invoice_links', 'off', true);
     if public.feature_effective(p_workspace_id, 'goodsDelivery') then
       -- where goods are delivered on their own, the new invoice is delivered on the day they left

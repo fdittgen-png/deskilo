@@ -355,6 +355,7 @@
         "supplierContacts": false,
         "supplyClassification": false,
         "supplyExpenses": true,
+        "systemDate": false,
         "taskRecorder": false,
         "tillCategories": false,
         "uiAnimations": true,

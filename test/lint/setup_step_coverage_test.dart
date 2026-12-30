@@ -205,6 +205,8 @@ const _switches = <WorkspaceFeature>{
   WorkspaceFeature.interWorkspaceOrders,
   // Businesses on other servers: nothing to set up.
   WorkspaceFeature.businessesOnOtherServers,
+  // Date and time of a test business: nothing to set up.
+  WorkspaceFeature.systemDate,
 };
 
 Set<WorkspaceFeature> _levelled() => {

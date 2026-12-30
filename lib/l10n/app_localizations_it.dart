@@ -340,7 +340,8 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get accessRuleEvents => 'Lei, il membro che ha agito e gli admin.';
+  String get accessRuleEvents =>
+      'Lei, la persona che ha agito, chi per il suo ruolo vede questo tipo di evento e chi decide in merito.';
 
   @override
   String accessRuleManagedProfile(String people) {
@@ -24465,6 +24466,13 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get featureSystemDateDesc =>
+      'Il titolare di un’attività di prova sceglie la data e l’ora, avanza giorno per giorno con le operazioni di ogni giorno e torna all’ora reale. Un’attività che ha avuto una data scelta resta un’attività di prova.';
+
+  @override
+  String get featureSystemDateTitle => 'Data e ora di un’attività di prova';
+
+  @override
   String get featureTaskRecorderDesc =>
       'Consente di registrare i passaggi di un\'attività sulle schermate di questo spazio, sul proprio dispositivo, rivederli ed esportare un file senza alcun valore digitato. Nulla viene inviato. Disattivato: qui nessuno registra.';
 
@@ -30023,6 +30031,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Consegna di un messaggio su un corso';
 
   @override
+  String get instanceJobKindPass => 'Tessera per i corsi';
+
+  @override
   String get instanceJobKindPerson => 'Account utente';
 
   @override
@@ -30068,6 +30079,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get instanceJobNameClassPurchaseHolds =>
       'Liberare i posti dei corsi non pagati';
+
+  @override
+  String get instanceJobNameClockDays =>
+      'Eseguire il nuovo giorno delle attività di prova con l’orologio in funzione';
 
   @override
   String get instanceJobNameCounterJournalSign =>
@@ -44690,6 +44705,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il collegamento è terminato mentre l\'ordine era in viaggio. Chieda all\'altra azienda se ha l\'ordine prima di inviare di nuovo.';
 
   @override
+  String get otherOrderCheckEnough =>
+      'Il fornitore non accetta altri ordini finché non ha risposto ad alcuni di quelli in attesa. Può inviare questo di nuovo più tardi.';
+
+  @override
   String get otherOrderCheckLines =>
       'L\'altro server accetta meno righe per ordine. Lo divida in più ordini.';
 
@@ -54951,6 +54970,51 @@ class AppLocalizationsIt extends AppLocalizations {
       'Scelga ogni giorno della settimana una sola volta.';
 
   @override
+  String get refusalClockChanged =>
+      'La data di questa attività è cambiata nel frattempo. La controlli di nuovo.';
+
+  @override
+  String get refusalClockKept => 'La traccia della data scelta resta.';
+
+  @override
+  String get refusalClockLiveTse =>
+      'La cassa firma con un’unità reale. Colleghi un’unità di prova prima di scegliere una data.';
+
+  @override
+  String get refusalClockMissing =>
+      'Quest’ora non esiste in quel giorno perché l’orologio va avanti. Ne scelga un’altra.';
+
+  @override
+  String get refusalClockNoDate => 'Scelga una data e un’ora.';
+
+  @override
+  String get refusalClockOff =>
+      'La scelta di una data è disattivata per questa attività.';
+
+  @override
+  String get refusalClockOutside =>
+      'Questa attività ha una data scelta, quindi nulla va alle autorità o alla contabilità. Torni prima all’ora reale.';
+
+  @override
+  String get refusalClockReal => 'Un’attività reale ha sempre l’ora reale.';
+
+  @override
+  String get refusalClockStaysTest =>
+      'Questa attività ha avuto una data scelta e resta di prova. Inizi davvero con una nuova.';
+
+  @override
+  String get refusalClockStopped =>
+      'Un’operazione del giorno si è fermata. L’elenco dei giorni dice quale.';
+
+  @override
+  String get refusalClockTwice =>
+      'Quest’ora c’è due volte in quel giorno perché l’orologio va indietro. Indichi se è la prima o la seconda.';
+
+  @override
+  String get refusalClockWasReal =>
+      'Questa attività era reale in passato. Crei una nuova attività di prova per scegliere una data.';
+
+  @override
   String refusalComponentExpired(String component) {
     return 'Di $component ne resta troppo poco non scaduto, e la merce scaduta non si vende mai. Non è stato venduto né prelevato nulla.';
   }
@@ -60713,6 +60777,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'riduzione, ribasso, abbuono';
 
   @override
+  String get searchWordsSettingSalesOpenOrdersPerConnection =>
+      'limite di ordini, troppi ordini, ordini da altri server, ordini senza risposta';
+
+  @override
   String get searchWordsSettingSalesPartialDelivery =>
       'consegna parziale, resto dopo, arretrato';
 
@@ -65258,6 +65326,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Lo sconto massimo, in percentuale, che può essere concesso su un intero ordine cliente. 100 non pone limiti; 0 non ne consente alcuno. Uno maggiore viene rifiutato, tranne quello con cui un ordine è già stato confermato.';
 
   @override
+  String get settingHintSalesOpenOrdersPerConnection =>
+      'Quanti ordini di un cliente su un altro server possono attendere la Sua risposta nello stesso momento. Quando attendono in tanti, il successivo non viene accettato; il cliente legge perché e può inviarlo di nuovo più tardi. Un numero più basso lascia come sono gli ordini in attesa.';
+
+  @override
   String get settingHintSalesPartialDelivery =>
       'Disattivato: un ordine parte in una sola consegna con tutto ciò che resta, salvo che il gruppo di clienti, il cliente, l’ordine o una riga dicano altro.';
 
@@ -66101,6 +66173,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingLabelSalesMaxOrderDiscount => 'Sconto massimo su un ordine';
+
+  @override
+  String get settingLabelSalesOpenOrdersPerConnection =>
+      'Ordini in attesa per collegamento';
 
   @override
   String get settingLabelSalesPartialDelivery =>

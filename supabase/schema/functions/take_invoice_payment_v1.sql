@@ -81,7 +81,7 @@ begin
   else
     v_waits := exists (select 1 from public.effective_validation_policy(p_workspace_id, 'payment'));
     if not v_waits then
-      update public.events set status = 'confirmed', decided_at = now() where id = v_event.id;
+      update public.events set status = 'confirmed', decided_at = public.business_now(p_workspace_id) where id = v_event.id;
       perform public.event_ledger_entry(v_event);
     end if;
   end if;

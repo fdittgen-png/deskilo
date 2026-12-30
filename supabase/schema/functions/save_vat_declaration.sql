@@ -56,7 +56,7 @@ begin
            currency = v_currency,
            invoice_count = v_sum.invoice_count,
            filer = v_filer,
-           created_at = now()
+           created_at = public.business_now(p_workspace_id)
      where id = v_existing.id;
     perform set_config('deskilo.vat_return_writer', '', true);
     return v_existing.id;

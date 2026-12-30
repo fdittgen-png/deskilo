@@ -19,7 +19,7 @@
 // or an empty answer is UNCONFIRMED: nothing is filed, no receipt is invented
 // and nothing is retried here; a later duplicate is HMRC's to report.
 
-import { hmrcEndpoints } from "../_shared/hmrc_endpoints.ts";
+import { HMRC_ENVIRONMENTS, hmrcEndpoints } from "../_shared/hmrc_endpoints.ts";
 import {
   differingBoxes,
   hasAcquisitionLines,
@@ -150,6 +150,7 @@ async function prepare(
   | { response: Response }
   | {
     api: string;
+    sandbox: boolean;
     token: string;
     vrn: string;
     fraud: Record<string, string>;
@@ -228,7 +229,7 @@ async function prepare(
     }
     throw e;
   }
-  return { api: endpoints.api, token, vrn, fraud, context };
+  return { api: endpoints.api, sandbox: endpoints === HMRC_ENVIRONMENTS.sandbox, token, vrn, fraud, context };
 }
 
 const boxesOf = (raw: unknown): NineBoxes | null => {
@@ -333,7 +334,10 @@ export async function hmrcSubmit(
       ...keys.map((k) => [k, pence(boxes[k])]),
     ]),
   );
-  const claim = await deps.service().rpc("claim_hmrc_submission_v2", {
+  // The database cannot know which office this server reaches. The sandbox is
+  // asked for by its own name; the other name means the real one, and is
+  // refused to a business that stands on a chosen date.
+  const claim = await deps.service().rpc(p.sandbox ? "claim_hmrc_sandbox_submission_v1" : "claim_hmrc_submission_v2", {
     p_declaration_id: c.declaration_id,
     p_holder: holder,
     p_seconds: 60,
@@ -351,6 +355,9 @@ export async function hmrcSubmit(
       charge_ref_number?: string;
     }
     | null;
+  if ((claim.error as { code?: string } | null)?.code === "DKT05") {
+    return json({ error: "chosen_date" }, 409);
+  }
   if (claim.error || !claimed) {
     return json({ error: "submission_unavailable" }, 503);
   }

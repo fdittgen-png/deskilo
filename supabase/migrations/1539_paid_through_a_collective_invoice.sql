@@ -152,7 +152,7 @@ begin
     if found and exists (select 1 from public.session_bookings b where b.id = v_d.booking_id and b.state = 'held') then
       update public.sessions set state = 'scheduled', hold_until = null where id = v_d.session_id;
       update public.session_bookings set state = 'booked', held_until = null where id = v_d.booking_id;
-      update public.session_deposits set state = 'paid', settled_at = now() where id = v_d.id; -- real time: the moment it was settled
+      update public.session_deposits set state = 'paid', settled_at = public.business_now(v_d.workspace_id) where id = v_d.id;
     end if;
   elsif v_d.state = 'lapsed' and not (v_a.collected and public.session_late_known(v_d.late_sources, p_invoice_id) = v_a.cents) then
     perform public.session_deposit_late(v_d.id, 'match', p_invoice_id, v_a.cents, null);
@@ -175,14 +175,14 @@ begin
     return;
   end if;
   select * into v_a from public.invoice_paid_answer(p_invoice_id);
-  if v_pp.state = 'held' and v_pp.hold_until > now() -- real time: a hold ends by the clock of the server
+  if v_pp.state = 'held' and v_pp.hold_until > now() -- real time: the hold is written and ended by the server's clock, and all three move together
      and (v_a.whole or v_a.given_up) then
     select * into v_b from public.session_bookings b where b.id = v_pp.booking_id and b.state = 'held' for update;
     if v_b.id is not null then
       begin
         update public.session_bookings set state = 'booked', held_until = null where id = v_b.id;
         -- paid first: the pass counts only once its purchase is paid, so it is activated now and then used here
-        update public.session_place_purchases set state = 'paid', settled_at = now() where id = v_pp.id; -- real time: the moment it was settled
+        update public.session_place_purchases set state = 'paid', settled_at = public.business_now(v_pp.workspace_id) where id = v_pp.id;
         perform public.session_entitlements_follow_settlement(v_pp.workspace_id, p_invoice_id);
         perform public.session_entitlement_take(v_pp.workspace_id, v_b.id);
       exception when sqlstate 'DKO03' then

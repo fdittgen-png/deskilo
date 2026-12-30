@@ -252,6 +252,16 @@ void main() {
     expect(said.last, startsWith('0 currency units · '));
   });
 
+  test('how many orders of a connection may wait has its everyday words in every language', () {
+    String? words(String language) =>
+        settingWords(lookupAppLocalizations(Locale(language)), 'sales.open_orders_per_connection');
+    expect(words('en'), contains('too many orders'));
+    expect(words('de'), contains('zu viele bestellungen'));
+    expect(words('fr'), contains('trop de commandes'));
+    expect(words('es'), contains('demasiados pedidos'));
+    expect(words('it'), contains('troppi ordini'));
+  });
+
   testWidgets('a member finds nothing for "approve"', (tester) async {
     await _pump(tester, rights: defaultPermissionsFor(PermissionRole.member));
     await _find(tester, 'approve below');

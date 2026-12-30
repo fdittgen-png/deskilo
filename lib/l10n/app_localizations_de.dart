@@ -342,7 +342,8 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get accessRuleEvents => 'Sie, das handelnde Mitglied und die Admins.';
+  String get accessRuleEvents =>
+      'Sie, die handelnde Person, alle, deren Rolle diese Art von Ereignis zeigt, und alle, die darüber entscheiden.';
 
   @override
   String accessRuleManagedProfile(String people) {
@@ -24503,6 +24504,13 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get featureSystemDateDesc =>
+      'Der Inhaber eines Testbetriebs wählt Datum und Uhrzeit, geht Tag für Tag mit den Aufgaben jedes Tages weiter und kehrt zur echten Zeit zurück. Ein Betrieb, der einmal ein gewähltes Datum hatte, bleibt ein Testbetrieb.';
+
+  @override
+  String get featureSystemDateTitle => 'Datum und Uhrzeit eines Testbetriebs';
+
+  @override
   String get featureTaskRecorderDesc =>
       'Erlaubt, die Schritte einer Aufgabe auf den Bildschirmen dieses Arbeitsbereichs auf dem eigenen Gerät aufzuzeichnen, sie zu prüfen und eine Datei ohne eingegebene Werte zu exportieren. Nichts wird hochgeladen. Aus: Hier zeichnet niemand auf.';
 
@@ -30092,6 +30100,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zustellung einer Nachricht zu einem Kurs';
 
   @override
+  String get instanceJobKindPass => 'Karte für Kurse';
+
+  @override
   String get instanceJobKindPerson => 'Konto';
 
   @override
@@ -30137,6 +30148,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get instanceJobNameClassPurchaseHolds =>
       'Kursplätze freigeben, die nicht bezahlt wurden';
+
+  @override
+  String get instanceJobNameClockDays =>
+      'Neuen Tag der Testbetriebe mit laufender Uhr ausführen';
 
   @override
   String get instanceJobNameCounterJournalSign =>
@@ -44751,6 +44766,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Verbindung endete, während die Bestellung unterwegs war. Fragen Sie das andere Unternehmen, ob es die Bestellung hat, bevor noch etwas gesendet wird.';
 
   @override
+  String get otherOrderCheckEnough =>
+      'Der Lieferant nimmt keine weitere Bestellung an, bis einige der offenen beantwortet sind. Sie können diese später noch einmal senden.';
+
+  @override
   String get otherOrderCheckLines =>
       'Der andere Server nimmt weniger Positionen in einer Bestellung an. Teilen Sie sie in mehrere Bestellungen auf.';
 
@@ -55041,6 +55060,51 @@ class AppLocalizationsDe extends AppLocalizations {
   String get refusalClassWeekdays => 'Wählen Sie jeden Wochentag nur einmal.';
 
   @override
+  String get refusalClockChanged =>
+      'Das Datum dieses Betriebs wurde inzwischen geändert. Sehen Sie es sich noch einmal an.';
+
+  @override
+  String get refusalClockKept => 'Der Nachweis über das gewählte Datum bleibt.';
+
+  @override
+  String get refusalClockLiveTse =>
+      'Die Kasse signiert mit einer echten TSE. Verbinden Sie eine Test-TSE, bevor Sie ein Datum wählen.';
+
+  @override
+  String get refusalClockMissing =>
+      'Diese Uhrzeit gibt es an dem Tag nicht, weil die Uhr vorgestellt wird. Wählen Sie eine andere.';
+
+  @override
+  String get refusalClockNoDate => 'Wählen Sie ein Datum und eine Uhrzeit.';
+
+  @override
+  String get refusalClockOff =>
+      'Die Wahl eines Datums ist für diesen Betrieb ausgeschaltet.';
+
+  @override
+  String get refusalClockOutside =>
+      'Dieser Betrieb hat ein gewähltes Datum. Deshalb geht nichts an Behörden oder die Buchhaltung. Kehren Sie zuerst zur echten Zeit zurück.';
+
+  @override
+  String get refusalClockReal => 'Ein echter Betrieb hat immer die echte Zeit.';
+
+  @override
+  String get refusalClockStaysTest =>
+      'Dieser Betrieb hatte ein gewähltes Datum und bleibt ein Testbetrieb. Beginnen Sie mit einem neuen Betrieb richtig.';
+
+  @override
+  String get refusalClockStopped =>
+      'Eine Aufgabe des Tages ist stehen geblieben. Die Liste der Tage nennt sie.';
+
+  @override
+  String get refusalClockTwice =>
+      'Diese Uhrzeit gibt es an dem Tag zweimal, weil die Uhr zurückgestellt wird. Geben Sie an, ob die erste oder die zweite gemeint ist.';
+
+  @override
+  String get refusalClockWasReal =>
+      'Dieser Betrieb war früher ein echter. Legen Sie einen neuen Testbetrieb an, um ein Datum zu wählen.';
+
+  @override
   String refusalComponentExpired(String component) {
     return 'Von $component ist zu wenig noch haltbar, und Abgelaufenes wird nie verkauft. Es wurde nichts verkauft und nichts entnommen.';
   }
@@ -60812,6 +60876,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'nachlass, preisnachlass, prozente';
 
   @override
+  String get searchWordsSettingSalesOpenOrdersPerConnection =>
+      'höchstzahl aufträge, zu viele bestellungen, bestellungen von anderen servern, unbeantwortete aufträge';
+
+  @override
   String get searchWordsSettingSalesPartialDelivery =>
       'teillieferung, nachlieferung, rückstand';
 
@@ -65366,6 +65434,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der höchste Rabatt in Prozent, der auf einen ganzen Kundenauftrag gegeben werden darf. 100 setzt keine Grenze, 0 erlaubt keinen. Ein höherer wird abgelehnt, außer dem, mit dem ein Auftrag bereits bestätigt wurde.';
 
   @override
+  String get settingHintSalesOpenOrdersPerConnection =>
+      'Wie viele Aufträge eines Kunden auf einem anderen Server gleichzeitig auf Ihre Antwort warten können. Warten so viele, wird der nächste nicht angenommen; der Kunde liest, warum, und kann ihn später noch einmal senden. Eine kleinere Zahl lässt die wartenden Aufträge, wie sie sind.';
+
+  @override
   String get settingHintSalesPartialDelivery =>
       'Aus: Ein Auftrag wird in einer Lieferung mit allem, was offen ist, geliefert, sofern Kundengruppe, Kunde, Auftrag oder Zeile nichts anderes sagen.';
 
@@ -66198,6 +66270,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelSalesMaxOrderDiscount =>
       'Höchster Rabatt auf einen Auftrag';
+
+  @override
+  String get settingLabelSalesOpenOrdersPerConnection =>
+      'Offene Aufträge je Verbindung';
 
   @override
   String get settingLabelSalesPartialDelivery => 'Aufträge in Teilen liefern';
