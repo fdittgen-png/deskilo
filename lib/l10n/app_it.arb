@@ -31255,7 +31255,7 @@
   "@sessionHeldPending": {
     "description": "#3633 what I hold"
   },
-  "sessionHeldRevoked": "Ritirato dall'attività",
+  "sessionHeldRevoked": "Non più valido",
   "@sessionHeldRevoked": {
     "description": "#3633 what I hold"
   },

@@ -94875,7 +94875,7 @@ abstract class AppLocalizations {
   /// #3633 what I hold
   ///
   /// In en, this message translates to:
-  /// **'Withdrawn by the business'**
+  /// **'No longer valid'**
   String get sessionHeldRevoked;
 
   /// #3633 what I hold

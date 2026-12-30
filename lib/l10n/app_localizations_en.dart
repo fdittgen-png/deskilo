@@ -62519,7 +62519,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionHeldPending => 'Waiting for its payment';
 
   @override
-  String get sessionHeldRevoked => 'Withdrawn by the business';
+  String get sessionHeldRevoked => 'No longer valid';
 
   @override
   String sessionHeldUntil(String date) {

@@ -62943,7 +62943,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionHeldPending => 'Pendiente de pago';
 
   @override
-  String get sessionHeldRevoked => 'Retirado por el negocio';
+  String get sessionHeldRevoked => 'Ya no es válido';
 
   @override
   String sessionHeldUntil(String date) {

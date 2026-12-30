@@ -82621,7 +82621,7 @@
   "@sessionHeldPending": {
     "description": "#3633 what I hold"
   },
-  "sessionHeldRevoked": "Withdrawn by the business",
+  "sessionHeldRevoked": "No longer valid",
   "@sessionHeldRevoked": {
     "description": "#3633 what I hold"
   },

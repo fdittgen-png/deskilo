@@ -63158,7 +63158,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionHeldPending => 'Wartet auf die Zahlung';
 
   @override
-  String get sessionHeldRevoked => 'Vom Betrieb zurückgenommen';
+  String get sessionHeldRevoked => 'Nicht mehr gültig';
 
   @override
   String sessionHeldUntil(String date) {

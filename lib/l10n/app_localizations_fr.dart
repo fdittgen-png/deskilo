@@ -63219,7 +63219,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionHeldPending => 'En attente de son paiement';
 
   @override
-  String get sessionHeldRevoked => 'Retiré par l\'entreprise';
+  String get sessionHeldRevoked => 'N\'est plus valable';
 
   @override
   String sessionHeldUntil(String date) {

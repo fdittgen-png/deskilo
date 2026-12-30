@@ -15,7 +15,7 @@
   "@sessionHeldPending": {
     "description": "#3633 what I hold"
   },
-  "sessionHeldRevoked": "Vom Betrieb zurückgenommen",
+  "sessionHeldRevoked": "Nicht mehr gültig",
   "@sessionHeldRevoked": {
     "description": "#3633 what I hold"
   },

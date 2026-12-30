@@ -31255,7 +31255,7 @@
   "@sessionHeldPending": {
     "description": "#3633 what I hold"
   },
-  "sessionHeldRevoked": "Retiré par l'entreprise",
+  "sessionHeldRevoked": "N'est plus valable",
   "@sessionHeldRevoked": {
     "description": "#3633 what I hold"
   },

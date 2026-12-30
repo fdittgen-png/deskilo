@@ -63049,7 +63049,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionHeldPending => 'In attesa del pagamento';
 
   @override
-  String get sessionHeldRevoked => 'Ritirato dall\'attività';
+  String get sessionHeldRevoked => 'Non più valido';
 
   @override
   String sessionHeldUntil(String date) {
