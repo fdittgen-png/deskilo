@@ -109,6 +109,10 @@ void main() {
     s.one.down = true;
     await s.container.read(pushRegistrationProvider).leave(s.one.origin, () => s.pool.disconnect(s.one.origin));
     expect([for (final c in await s.pool.list()) c.endpoint.url], [s.two.origin]);
+    // the address that server still holds is given up, and the others get the next one
+    await s.settle();
+    expect(s.two.endpoints, contains((s.two.member, 'fcm:first again')));
+    expect(s.root.endpoints, contains((s.root.member, 'fcm:first again')));
   });
 
   test('a server that does not answer stops none of the others and is asked again', () async {

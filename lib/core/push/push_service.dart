@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -66,8 +67,14 @@ class PushService {
   /// means local notifications only.
   Future<void> start() async {
     final available = await _connector.initialize(
-      onNewEndpoint: _onNewEndpoint,
-      onUnregistered: _onUnregistered,
+      // nothing comes back to the transport: one that waited for the registration while it renews the address would wait for
+      // itself, since a registration waits for the renewal
+      onNewEndpoint: (url) {
+        unawaited(_onNewEndpoint(url));
+      },
+      onUnregistered: () {
+        unawaited(_onUnregistered());
+      },
       onMessage: onMessage,
       onOpened: onOpened,
     );
