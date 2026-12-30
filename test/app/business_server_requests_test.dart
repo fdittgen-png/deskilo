@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // A business on a connected server is asked on that server, also when the person's own server holds a business of the same
-// id: its public page, its inquiries, what is shown of the administrators and who is employed.
+// id: its public page, its inquiries, its groups, what is shown of the administrators and who is employed.
 import 'package:deskilo/features/directory/providers/directory_providers.dart';
+import 'package:deskilo/features/directory/providers/message_marks_providers.dart';
 import 'package:deskilo/features/directory/providers/messenger_providers.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -16,6 +17,11 @@ final _asks = <String, (String, Future<Object?> Function(TwoServers))>{
   ),
   'the inquiries': ('workspace_inquiries', (s) => s.container.read(workspaceInquiriesProvider(sameBusiness).future)),
   'whether administrators are shown': ('my_admin_visibility', (s) => s.container.read(adminVisibilityProvider(sameBusiness).future)),
+  'what a group of the business says of itself': (
+    'conversation_details',
+    (s) => s.container.read(conversationDetailsProvider('conversation-1').future),
+  ),
+  'whom a message in the business reached': ('message_info', (s) => s.container.read(messageReachProvider('message-1').future)),
   'who is employed': ('member_employment_status', (s) => s.container.read(employmentStatusProvider('member-1').future)),
 };
 

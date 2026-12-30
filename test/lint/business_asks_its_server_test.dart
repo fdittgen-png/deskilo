@@ -130,6 +130,19 @@ void main() {
     expect(_mayAskTheOwnServer.keys.where((name) => !ways.containsKey(name)), isEmpty, reason: 'these need no reason any more');
   });
 
+  test('the pages of a business write its messages on the server of the business', () {
+    final ownSource = RegExp(r"\b(messenger|accountContact)(Actions|Repository)Provider\(\)|source: ''");
+    expect(
+      [
+        for (final file in handWrittenDartFiles('lib/features/workspace/presentation'))
+          for (final (i, line) in file.readAsLinesSync().indexed)
+            if (ownSource.hasMatch(line)) '${file.path}:${i + 1}',
+      ],
+      isEmpty,
+      reason: 'Give the source of openBusinessSourceProvider.',
+    );
+  });
+
   test('the way is found through a repository and through an empty source', () {
     const file = '''
 final homeRepositoryProvider = Provider((ref) => Home(ref.watch(personalClientProvider)));
