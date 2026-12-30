@@ -130,7 +130,9 @@ status() {
 case "${1:-}" in
   # One compiler, measured at 4.8 GB: without the last word a second one runs beside it, a trial for WebAssembly, and both
   # together took 7.1 GB.
-  build) python3 "$TOOLS/ram.py" run town-web 4900 "${TOWN_WAIT_S:-1800}" -- \
+  # A working copy with build/.keep is spared by what clears those folders to make room: the web app is part of the town.
+  build) mkdir -p build && touch build/.keep
+    python3 "$TOOLS/ram.py" run town-web 4900 "${TOWN_WAIT_S:-1800}" -- \
     flutter build web --profile --no-web-resources-cdn --pwa-strategy=none --no-wasm-dry-run ;;
   start) start "${2:-one}" ;;
   status) status "${2:-one}" ;;

@@ -45,7 +45,8 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
 - **hours.mjs** makes the projects with their teams and records the hours of each person on them. A project needs a
   customer, so work for the business itself is kept on one whose customer is the business.
 - What the town keeps lies in `~/.deskilo-town` (or `TOWN_HOME`), never in `build/`: the book and the sign-ins of the
-  people cannot be made again, and without them the data on the server is of no use.
+  people cannot be made again, and without them the data on the server is of no use. After each run a copy of both goes
+  to `kept/` there, and the last three stay; to go on from one, copy what is in it back to `<stack>/`.
 - **others.mjs** looks who waits for memory on this computer. `live` asks between two lines: when a job over 2900 MB has
   waited for 5 minutes, or any other for 10, it closes the browser, gives the booking back and goes on when there is a
   place again. `setup` asks between two businesses and ends with exit code 75; the next run goes on from the book. The

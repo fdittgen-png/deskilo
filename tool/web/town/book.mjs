@@ -17,6 +17,29 @@ function append(to, text) {
 /** Where the town keeps its book, its sign-ins and its stacks: outside of build/, which is cleared; server.sh says the same. */
 export const homeOf = ({ TOWN_HOME, HOME }) => TOWN_HOME ?? path.join(HOME, '.deskilo-town');
 
+/** So many copies of a town stay; an older one goes when a new one is there. */
+const COPIES = 3;
+
+/**
+ * Copies the book of the stack [name] in [home], the name of its data and the sign-ins of its people to home/kept, and
+ * answers the folder. Without them the data on the server cannot be gone on with, so a run never ends without a copy.
+ */
+export function keepCopy(home, name, now = new Date()) {
+  const kept = path.join(home, 'kept');
+  const to = path.join(kept, name + '-' + now.toISOString().replaceAll(':', '-'));
+  const half = path.join(kept, '.half');
+  fs.rmSync(half, { recursive: true, force: true });
+  fs.mkdirSync(half, { recursive: true, mode: 0o700 }); // the sign-ins are for the person at this computer only
+  for (const one of ['book.jsonl', 'born', 'people']) {
+    const from = path.join(home, name, one);
+    if (fs.existsSync(from)) fs.cpSync(from, path.join(half, one), { recursive: true });
+  }
+  fs.renameSync(half, to); // whole or not there: an old copy goes only after this one
+  const older = fs.readdirSync(kept).filter((one) => one.startsWith(name + '-')).sort().slice(0, -COPIES);
+  for (const one of older) fs.rmSync(path.join(kept, one), { recursive: true });
+  return to;
+}
+
 export class Book {
   /**
    * Opens the book at [file] for the town named [town], the address and the first start of its server together: a book of

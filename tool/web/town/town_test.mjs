@@ -2,12 +2,13 @@
 //
 // Tests the robot of the town without a browser: node --test tool/web/town/town_test.mjs. The scenario here is made up.
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { wayOf } from './acts.mjs';
-import { Book, homeOf } from './book.mjs';
+import { Book, homeOf, keepCopy } from './book.mjs';
 import { daysOf, live, minuteOf, Tally } from './days.mjs';
 import { giveWay, overdue } from './others.mjs';
 import { fileOf, outfitOf } from './outfit.mjs';
@@ -341,4 +342,28 @@ test('the number of a receipt is read after its word, whatever its form', () => 
   const t = (_, { number }) => 'Receipt ' + number;
   assert.equal(receiptIn(['Receipts', 'Sold', 'Receipt R2031-000007 €7.50'], t), 'R2031-000007');
   assert.equal(receiptIn(['button: Receipts', 'Show the Receipt here'], t), undefined);
+});
+
+test('each run leaves a copy of the book and the sign-ins, and the last three stay', (t) => {
+  const home = path.dirname(folder(t));
+  fs.mkdirSync(path.join(home, 'one/people'), { recursive: true });
+  fs.writeFileSync(path.join(home, 'one/people/P001.json'), '{}', { mode: 0o600 });
+  fs.mkdirSync(path.join(home, 'kept/two-2030'), { recursive: true });
+  for (const day of [1, 2, 3, 4]) {
+    fs.writeFileSync(path.join(home, 'one/book.jsonl'), 'day ' + day);
+    keepCopy(home, 'one', new Date(Date.UTC(2031, 0, day)));
+  }
+  const kept = fs.readdirSync(path.join(home, 'kept')).sort();
+  assert.deepEqual(kept.map((one) => one.slice(0, 14)), ['one-2031-01-02', 'one-2031-01-03', 'one-2031-01-04', 'two-2030']);
+  assert.equal(fs.readFileSync(path.join(home, 'kept', kept[2], 'book.jsonl'), 'utf8'), 'day 4');
+  assert.equal(fs.statSync(path.join(home, 'kept', kept[2], 'people/P001.json')).mode & 0o777, 0o600);
+});
+
+test('the build marks its folder as one to keep, before the long work begins', (t) => {
+  const repo = path.dirname(folder(t));
+  fs.mkdirSync(path.join(repo, 'tool/web/town'), { recursive: true });
+  fs.copyFileSync(new URL('server.sh', import.meta.url), path.join(repo, 'tool/web/town/server.sh'));
+  fs.writeFileSync(path.join(repo, 'ram.py'), 'import os, sys\nsys.exit(0 if os.path.exists("build/.keep") else 9)\n'); // stands for the compiler
+  execFileSync('bash', [path.join(repo, 'tool/web/town/server.sh'), 'build'], { env: { ...process.env, TOWN_LANE_TOOLS: repo } });
+  assert.ok(fs.existsSync(path.join(repo, 'build/.keep')));
 });

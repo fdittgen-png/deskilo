@@ -13,7 +13,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertLocal, failureReport, stackOf, wordsFrom } from '../walk/guard.mjs';
-import { Book, homeOf } from './book.mjs';
+import { Book, homeOf, keepCopy } from './book.mjs';
 import { daysOf, live } from './days.mjs';
 import { giveWay, whoWaits } from './others.mjs';
 import { countTable, readFile, readScenario } from './reader.mjs';
@@ -66,6 +66,7 @@ async function withTown(act) {
   } finally {
     await windows.close();
     book.close();
+    keepCopy(homeOf(process.env), opt('stack', 'one'));
   }
 }
 
