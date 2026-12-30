@@ -41,7 +41,7 @@ void main() {
       final port = _Port();
       final container = ProviderContainer(
         overrides: [
-          clockProvider.overrideWithValue(FixedClock(_now)),
+          clockProvider.overrideWithValue(FixedClock(_now)), realClockProvider.overrideWithValue(FixedClock(_now)),
           sessionBookingPortProvider.overrideWithValue(port),
           sessionWeeksAheadProvider('ws-1').overrideWith((ref) async => 6),
         ],

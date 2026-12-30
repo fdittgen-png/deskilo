@@ -158,7 +158,7 @@ class EntryIntents extends _$EntryIntents {
     final raw = await ref.read(entryIntentStoreProvider).read();
     if (raw == null) return;
     final draft = EntryIntentDraft.decode(raw);
-    final now = ref.read(clockProvider).now();
+    final now = ref.read(realClockProvider).now();
     final installation = await _installation();
     final user = ref.read(authStateProvider).value;
     final valid = draft != null &&
@@ -178,7 +178,7 @@ class EntryIntents extends _$EntryIntents {
   /// A fresh continuation id. Two captures in the same instant still
   /// differ; two app runs differ by the clock.
   String nextId() =>
-      '${ref.read(clockProvider).now().toUtc().millisecondsSinceEpoch}'
+      '${ref.read(realClockProvider).now().toUtc().millisecondsSinceEpoch}'
       '-${++_sequence}';
 
   /// Replaces the current continuation with [intent] and writes the
@@ -192,7 +192,7 @@ class EntryIntents extends _$EntryIntents {
       intent: intent,
       installation: await _installation(),
       userId: user,
-      expiresAt: ref.read(clockProvider).now().add(_kEntryIntentLifetime),
+      expiresAt: ref.read(realClockProvider).now().add(_kEntryIntentLifetime),
     );
     await ref.read(entryIntentStoreProvider).write(draft.encode());
   }

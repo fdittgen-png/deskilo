@@ -27,7 +27,7 @@ void presenceBootstrap(Ref ref) {
     // when a beat actually fires, and its failures stay inside the
     // heartbeat's best-effort catch.
     touch: () => ref.read(profileRepositoryProvider).touchLastSeen(),
-    clock: ref.watch(clockProvider),
+    clock: ref.watch(realClockProvider),
   );
   final lifecycle = AppLifecycleListener(
     // #3098 — inactive (focus lost, a system sheet) is still in front.

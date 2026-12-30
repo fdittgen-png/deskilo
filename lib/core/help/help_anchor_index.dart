@@ -8,6 +8,7 @@ import 'help_anchors.dart';
 const helpAnchorIndex = <String>{
   HelpAnchor.workspacePublicPage,
   HelpAnchor.workspaceMove,
+  HelpAnchor.workspaceClock,
   HelpAnchor.workspaceMoved,
   HelpAnchor.workspaceOldRecords,
   HelpAnchor.memberBefore,
@@ -73,6 +74,7 @@ const helpAnchorIndex = <String>{
   MoneyHelpAnchor.moneyStockItem,
   MoneyHelpAnchor.moneyStockComposition,
   MoneyHelpAnchor.moneyStockItemForm,
+  MoneyHelpAnchor.moneyStockSizes,
   MoneyHelpAnchor.moneyStockActions,
   MoneyHelpAnchor.moneyStockGroups,
   MoneyHelpAnchor.moneyStockLabels,

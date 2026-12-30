@@ -43,7 +43,7 @@ Future<String> _said(WidgetTester tester, String language, String error) async {
     ProviderScope(
       key: UniqueKey(),
       overrides: [
-        clockProvider.overrideWithValue(FixedClock(DateTime(2026, 12, 28, 9))),
+        clockProvider.overrideWithValue(FixedClock(DateTime(2026, 12, 28, 9))), realClockProvider.overrideWithValue(FixedClock(DateTime(2026, 12, 28, 9))),
         accountingTransfersProvider.overrideWith((ref, key) async => _transfers(error)),
       ],
       child: MaterialApp(

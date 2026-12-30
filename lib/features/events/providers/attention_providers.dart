@@ -58,7 +58,7 @@ class UpdateReadState {
 class UpdatesSeen extends _$UpdatesSeen {
   @override
   Future<UpdateReadState> build(String scope) async {
-    final now = ref.watch(clockProvider).now();
+    final now = ref.watch(realClockProvider).now();
     final store = ref.read(updateSeenStoreProvider('workspace_updates_seen_$scope'));
     final stored = DateTime.tryParse(await store.read() ?? '');
     final cutoff = stored ?? now;
@@ -80,7 +80,7 @@ class UpdatesSeen extends _$UpdatesSeen {
       final loaded = await future;
       if (!ref.mounted) return;
       final previous = state.value ?? loaded;
-      final now = ref.read(clockProvider).now();
+      final now = ref.read(realClockProvider).now();
       state = AsyncData(UpdateReadState(categories.isEmpty ? now : previous.seenUntil,
         newVisit ? previous.seenUntil : previous.visitCutoff,
         categories: {...previous.categories, for (final category in categories) category: now},

@@ -5,6 +5,10 @@ import '../../l10n/app_localizations.dart';
 import '../codes/dk_code.dart';
 import '../data/server_error.dart';
 
+/// Whether a chosen time was refused because the clocks go back over it, so that it exists twice.
+bool chosenTimeComesTwice(Object error) =>
+    serverErrorCode(error) == DkCode.dkt04 && (serverErrorDetails(error) ?? '').contains('"twice"');
+
 /// The sentence of a refusal about the chosen date of a test business, by the reason in its details; null for any other error.
 String? chosenDateRefusalText(AppLocalizations l10n, Object error) {
   final details = serverErrorDetails(error) ?? '';

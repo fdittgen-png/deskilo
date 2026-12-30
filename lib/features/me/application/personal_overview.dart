@@ -59,30 +59,29 @@ bool _stands(ReservationStatus status) =>
     status == ReservationStatus.checkedIn;
 
 /// The earliest commitment of [composition] (the place bookings) and, #3634, of [sessions] (the classes the person
-/// holds a place in) that still stands at [now]; a host of either that is still read, has more or failed says so.
+/// holds a place in) that still stands at [now], or at the moment [nowOf] its business where one stands on another date: the
+/// earliest is then the one that comes soonest there; a host of either that is still read, has more or failed says so.
 NextCommitment nextCommitmentOf(
   MyReservationsComposition composition,
   DateTime now, {
   MySessionsComposition? sessions,
+  DateTime Function(String businessId)? nowOf,
 }) {
+  DateTime at(String business) => nowOf?.call(business) ?? now;
   PersonalCommitment? commitment;
+  Duration ahead(PersonalCommitment c) => c.startsAt.difference(at(c.businessId));
   for (final e in composition.visible) {
-    if (_stands(e.item.status) && e.item.endsAt.isAfter(now)) {
-      commitment = commitmentOfReservation(
-        e.item,
-        now: now,
-        source: e.source,
-        zone: e.zone,
-      );
-      break;
-    }
+    final there = at(e.item.workspaceId);
+    if (!_stands(e.item.status) || !e.item.endsAt.isAfter(there)) continue;
+    final booking = commitmentOfReservation(e.item, now: there, source: e.source, zone: e.zone);
+    final earlier = commitment;
+    if (earlier == null || ahead(booking) < ahead(earlier)) commitment = booking;
   }
   for (final e in sessions?.visible ?? const <HostEntry<MySessionItem>>[]) {
-    final session = commitmentOfSession(e.item, now: now, source: e.source, zone: e.zone);
+    final session = commitmentOfSession(e.item, now: at(e.item.workspaceId), source: e.source, zone: e.zone);
     if (session == null || !session.stands) continue;
     final earlier = commitment;
-    if (earlier == null || session.startsAt.isBefore(earlier.startsAt)) commitment = session;
-    break;
+    if (earlier == null || ahead(session) < ahead(earlier)) commitment = session;
   }
   // A host of an older release has no sessions to read: it supplies none, it did not fail.
   final slots = <HostSlot<MyReservationsSource, HostRow, Object?>>[

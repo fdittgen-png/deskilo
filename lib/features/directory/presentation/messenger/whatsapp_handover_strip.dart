@@ -50,7 +50,7 @@ class WhatsappWay {
   Future<void> start({bool saved = false}) async {
     final l10n = context.l10n;
     final newest = bodies.take(WhatsappHandoverRules.maxAsked).toList();
-    final asked = ref.read(clockProvider).now();
+    final asked = ref.read(realClockProvider).now();
     final answer = await _now(ref, place, [for (final m in newest) if (!m.locked) m.id]);
     if (!context.mounted) return;
     ref.invalidate(whatsappHandoverProvider(place));

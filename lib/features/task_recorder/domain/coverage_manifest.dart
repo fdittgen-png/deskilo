@@ -180,6 +180,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage.excluded('/nfc-config', ProtectedSurface.secrets, title: 'nfcConfigTitle'),
   // #3675 — a device credential is answered on this page: never recorded.
   RouteCoverage.excluded('/badge-kiosks', ProtectedSurface.secrets, title: 'kioskDevicesTitle'),
+  RouteCoverage('/settings/system-date', CoverageStatus.planned, owner: '#1884', title: 'systemDatePageTitle'),
   // the code that opens the copy on the new server stands here
   RouteCoverage.excluded('/settings/business-move', ProtectedSurface.secrets, title: 'businessMoveTitle'),
   RouteCoverage.excluded('/settings/old-records', ProtectedSurface.secrets, title: 'oldRecordsTitle'),

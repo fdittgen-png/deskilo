@@ -41,7 +41,7 @@ Future<void> _open(
 }) async {
   await tester.pumpWidget(ProviderScope(
     overrides: [
-      clockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 12, 29, 12))),
+      clockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 12, 29, 12))), realClockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 12, 29, 12))),
       businessDateOfProvider.overrideWithValue((t) {
         final there = t.toUtc().add(const Duration(hours: 13));
         return DateTime(there.year, there.month, there.day);

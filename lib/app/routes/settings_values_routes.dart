@@ -14,6 +14,7 @@ import '../../features/mcp/presentation/old_records_screen.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/presentation/screens/settings_values_screen.dart';
+import '../../features/workspace/presentation/screens/system_date_screen.dart';
 import '../route_access.dart';
 import '../route_env.dart';
 
@@ -30,6 +31,12 @@ List<GoRoute> settingsValuesRoutes(RouteEnv env) => [
       ),
     ),
     builder: (context, state) => const BusinessMoveScreen(),
+  ),
+  // a date in force must stay changeable when the function is switched off later: the page itself says that no new one can be chosen
+  GoRoute(
+    path: Routes.systemDate,
+    redirect: env.guard(const RouteAccess(bypass: RoleBypass.owner, to: Routes.settings)),
+    builder: (context, state) => const SystemDateScreen(),
   ),
   // no function closes it: the server let the business go, so its page shows whatever is switched on
   GoRoute(path: Routes.businessMoved, builder: (context, state) => const BusinessMovedScreen(actions: [AccountPortalEntry()])),

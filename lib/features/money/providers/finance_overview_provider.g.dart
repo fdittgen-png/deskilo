@@ -253,4 +253,4 @@ final class FinanceNowProvider
   }
 }
 
-String _$financeNowHash() => r'19bcdbd0276a1415f2f8802aae126461d6400843';
+String _$financeNowHash() => r'2ae9a53d4668d50deb4ef7a3ea67ca5dfebc4f61';

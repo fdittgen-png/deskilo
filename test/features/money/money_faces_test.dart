@@ -133,11 +133,11 @@ void main() {
       (tester) async {
     await pumpFaces(tester);
     await face(tester, MoneyFace.documents);
-    expect(find.byKey(const ValueKey('agreement-report-button')), findsOneWidget);
-    expect(find.byKey(const ValueKey('payments-report-button')), findsOneWidget);
-    expect(find.byKey(const ValueKey('statement-pdf-button')), findsOneWidget);
-    expect(find.byKey(const ValueKey('document-library-button')),
-        findsOneWidget);
+    // the buttons stand below the member's own prices, which grow with the catalogue
+    for (final button in ['agreement-report-button', 'payments-report-button', 'statement-pdf-button', 'document-library-button']) {
+      await tester.scrollUntilVisible(find.byKey(ValueKey(button)), 200, scrollable: find.byType(Scrollable).last);
+      expect(find.byKey(ValueKey(button)), findsOneWidget);
+    }
     expect(find.byKey(const ValueKey('invoices-button')), findsNothing);
   });
 

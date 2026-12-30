@@ -202,7 +202,7 @@ void main() {
           size: const Size(420, 1400),
           overrides: [
             ..._signedIn(_Choice(hidden)),
-            clockProvider.overrideWithValue(FixedClock(_now)),
+            clockProvider.overrideWithValue(FixedClock(_now)), realClockProvider.overrideWithValue(FixedClock(_now)),
             meCalendarRepositoryProvider.overrideWithValue(_Calendar()),
           ],
         );

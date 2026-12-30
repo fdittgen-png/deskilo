@@ -62,7 +62,7 @@ ProviderContainer openWaiting(SupabaseClient client, {bool filmed = false, Set<S
       sourcesReadByListProvider.overrideWithValue(app.read(sourcesReadByListProvider)),
       invalidationLookupProvider.overrideWithValue(invalidationFor),
       waitingFiguresProvider.overrideWithValue(SupabaseWaitingFigures(client)),
-      clockProvider.overrideWithValue(clock ?? FixedClock(DateTime.utc(2026, 12, 10, 9))),
+      clockProvider.overrideWithValue(clock ?? FixedClock(DateTime.utc(2026, 12, 10, 9))), realClockProvider.overrideWithValue(clock ?? FixedClock(DateTime.utc(2026, 12, 10, 9))),
       testContextClients(client: client),
       currentAccountIdProvider.overrideWith((ref) => ref.watch(openAccount)),
       currentWorkspaceProvider.overrideWith(

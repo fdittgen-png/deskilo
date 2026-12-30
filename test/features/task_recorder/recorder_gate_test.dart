@@ -381,6 +381,8 @@ void main() {
           ),
           clockProvider.overrideWithValue(
             FixedClock(DateTime.utc(2026, 12, 23)),
+          ), realClockProvider.overrideWithValue(
+            FixedClock(DateTime.utc(2026, 12, 23)),
           ),
           recorderLogBackendProvider.overrideWithValue(storage),
           ..._fetchedBy(() async {

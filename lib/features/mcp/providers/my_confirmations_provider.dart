@@ -15,7 +15,7 @@ import 'mcp_providers.dart';
 final myActionConfirmationsProvider =
     FutureProvider.autoDispose<List<ActionConfirmation>>((ref) async {
       final since = ref
-          .watch(clockProvider)
+          .watch(realClockProvider)
           .now()
           .subtract(answeredRequestsShown);
       final target = ref.watch(activeMcpTargetProvider.future);

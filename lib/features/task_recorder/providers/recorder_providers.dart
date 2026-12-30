@@ -47,7 +47,7 @@ RecorderStore? recorderStore(Ref ref) {
       backendUrl: ref.watch(bootedBackendUrlProvider),
       userId: account,
     ),
-    clock: ref.watch(clockProvider),
+    clock: ref.watch(realClockProvider),
   );
 }
 
@@ -63,7 +63,7 @@ GuideStore? guideStore(Ref ref) {
       backendUrl: ref.watch(bootedBackendUrlProvider),
       userId: account,
     ),
-    now: ref.watch(clockProvider).now,
+    now: ref.watch(realClockProvider).now,
   );
 }
 

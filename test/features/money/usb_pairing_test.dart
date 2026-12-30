@@ -137,7 +137,7 @@ Future<({_Boards port, void Function(String) scan})> _pump(WidgetTester tester, 
     size: size,
     overrides: [
       usbLinkHostProvider.overrideWithValue(host),
-      clockProvider.overrideWithValue(FixedClock(kTestNow)),
+      clockProvider.overrideWithValue(FixedClock(kTestNow)), realClockProvider.overrideWithValue(FixedClock(kTestNow)),
       pairingWaitsStoreProvider.overrideWithValue(InMemoryPairingWaitsStore()),
       recoveryWaitsStoreProvider.overrideWithValue(InMemoryRecoveryWaitsStore()), readyWaitsStoreProvider.overrideWithValue(InMemoryReadyWaitsStore()),
       tillBoardPortProvider.overrideWithValue(port),
@@ -271,7 +271,7 @@ void main() {
             usbLinkHostProvider.overrideWithValue(_Host(board: false)),
             pairingWaitsStoreProvider.overrideWithValue(store),
             recoveryWaitsStoreProvider.overrideWithValue(InMemoryRecoveryWaitsStore()), readyWaitsStoreProvider.overrideWithValue(InMemoryReadyWaitsStore()),
-            clockProvider.overrideWithValue(FixedClock(kTestNow)),
+            clockProvider.overrideWithValue(FixedClock(kTestNow)), realClockProvider.overrideWithValue(FixedClock(kTestNow)),
             tillBoardPortProvider.overrideWithValue(_Boards()),
           ],
         );

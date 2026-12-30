@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import '../net/net_timeouts.dart';
 import '../trace/timings/timing_hooks.dart';
 import '../trace/timings/timing_recorder.dart' show TimingKind;
+import 'business_date_gate.dart';
 import 'own_writes.dart';
 
 /// Never follow a redirect carrying any installation's key or bearer elsewhere.
@@ -17,6 +18,12 @@ class OriginOnlyClient extends http.BaseClient {
       throw StateError('cross-origin request refused');
     }
     request.followRedirects = false;
+    final date = businessDateGate.hold(request.method, request.url, request.headers);
+    return date == null ? _send(request) : date.then((_) => _send(request));
+  }
+
+  /// Sends a request that may leave now, and tells of it once it is answered.
+  Future<http.StreamedResponse> _send(http.BaseRequest request) {
     final recorder = TimingHooks.recorder;
     final sent = recorder == null
         ? inner.send(request).timeout(NetTimeouts.request)

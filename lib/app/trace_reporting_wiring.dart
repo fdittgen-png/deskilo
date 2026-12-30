@@ -41,7 +41,7 @@ final traceReportingProvider = Provider<void>((ref) {
       : registryDefault;
   final store = ref.read(traceReportDeviceStoreProvider);
   final trace = ref.read(traceLoggerProvider);
-  final clock = ref.read(clockProvider);
+  final clock = ref.read(realClockProvider);
   final reporter = TraceReporter(
     entries: trace.added,
     report: (entry) async => traceReportOf(

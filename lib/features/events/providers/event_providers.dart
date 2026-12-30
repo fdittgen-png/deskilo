@@ -55,7 +55,7 @@ EventRepository eventRepository(Ref ref) => SupabaseEventRepository(
       // #3099 — read at each sweep, never watched: a settings change must
       // not rebuild the repository (and lose the throttle's memory).
       sweeps: SweepThrottle(
-        clock: ref.watch(clockProvider),
+        clock: ref.watch(realClockProvider),
         interval: () => ref.read(_inboxSweepIntervalProvider),
       ),
     );

@@ -50,7 +50,7 @@ Future<_Purchases> _open(WidgetTester tester, {Size size = const Size(1440, 900)
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        clockProvider.overrideWithValue(FixedClock(_now)),
+        clockProvider.overrideWithValue(FixedClock(_now)), realClockProvider.overrideWithValue(FixedClock(_now)),
         purchaseRepositoryProvider.overrideWithValue(purchases),
         suppliersProvider.overrideWith((ref, ws) async => const [Supplier(id: 's-1', number: '401', name: 'Agence Numa')]),
         supplierCountryProvider.overrideWith((ref, key) async => ''),

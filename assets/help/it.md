@@ -4906,7 +4906,7 @@ Apra **Magazzino → Articoli**. Ogni articolo mostra il suo nome, il suo prezzo
 
 Lei vuole cambiare una cosa di un articolo — il prezzo, l’ubicazione, il gruppo — senza aprirne la pagina.
 
-- **Su un telefono**, ogni scheda termina con una fila di chip, ciascuno un’icona e una parola: **Modifica** (nome, prezzo e IVA), **Ubicazione**, **Gruppo**, **Tag**, **Varianti** e **Fornitori**. Faccia scorrere la fila di lato quando non ci sta. Un chip apre lo stesso editor della pagina dell’articolo; tocchi la scheda stessa per aprire la pagina.
+- **Su un telefono**, ogni scheda termina con una fila di chip, ciascuno un’icona e una parola: **Modifica** (nome, prezzo e IVA), **Ubicazione**, **Gruppo**, **Tag**, **Varianti** e **Fornitori**. Faccia scorrere la fila di lato quando non ci sta. **Modifica**, **Gruppo** e **Varianti** aprono [il modulo dell’articolo](help:user.money.stock.item-form) in quel punto; tocchi la scheda stessa per aprire la pagina.
 - **Su un tablet tenuto in orizzontale o su un computer**, spunti la casella all’inizio di una riga. La barra sopra la tabella nomina allora l’articolo e offre **Modifica l’articolo**, **Ubicazione**, **Gruppo**, **Tag**, **Varianti**, **Articoli del fornitore** e **Apri**. La casella sceglie soltanto l’articolo per la barra; un clic in qualsiasi altro punto della riga apre l’articolo accanto alla lista. Le frecce scorrono le righe, Spazio ne spunta una e Invio la apre; **Annulla la selezione** toglie la spunta. Le stesse azioni sono nel menu di ogni riga: faccia clic sui suoi tre puntini, o con il tasto destro sulla riga.
 - Senza nulla di spuntato, la barra dice *Spunti un articolo per agire su di esso* e offre **Aggiungi un articolo**. La ricerca, l’ubicazione e *Senza ubicazione abituale* stanno alla sua sinistra.
 
@@ -4930,14 +4930,14 @@ Su un telefono, tocchi la scheda di un articolo in **Magazzino → Articoli**: s
 - **Una scheda per ogni uso**: **Vendo questo articolo**, **Acquisto questo articolo**, **Lo tengo a magazzino**, **Ha lotti o una data di scadenza** e **In scatole o confezioni**. Ognuna mostra ciò che è salvato: il prezzo e l’unità di vendita, l’unità di acquisto, l’ubicazione abituale e il punto di riordino, ogni confezione con il suo prezzo e il suo codice. Un uso che l’articolo non ha dice **No**. Sotto un valore che il gruppo propone sta **Dal gruppo Bevande** o **Valore proprio**. **Modifica** apre [il modulo dell’articolo](help:user.money.stock.item-form) in quel punto.
 - **Magazzino**: ciò che è disponibile e l’ubicazione abituale, dell’articolo o di ogni variante, e **Dove si trova**: le prime ubicazioni che lo contengono (**Tutte le ubicazioni** le mostra tutte). **Modifica l’ubicazione abituale** dice dove va l’articolo: la sua corsia, scaffale o cassetto. È un’indicazione per sistemare, contare e prelevare: la merce può stare altrove e cambiarla non sposta nulla. Per un articolo si apre il modulo, per una sola taglia una piccola scheda.
 - **Gruppo e tag**, dove l’attività li usa: il gruppo dell’articolo. **Modifica il gruppo** apre il modulo in quel punto; **Etichetta e valori del gruppo** mostra che cos’altro dà il gruppo e da quando, come l’etichetta e il suo formato; **Modifica i tag** associa o ritira i suoi tag.
-- **In taglie o colori**: le taglie e i colori in vendita, con i loro prezzi. **Modifica** ne aggiunge o li cambia.
+- **In taglie o colori**: le taglie e i colori in vendita, con i loro prezzi. **Modifica** apre il modulo in quel punto e ne aggiunge. Legga [Molte taglie e colori in una volta](help:user.money.stock.sizes).
 - **Fatto di**, dove l’azienda lo usa: i componenti di un piatto o di un kit, e quanti se ne possono ancora fare. **Modifica** apre il modulo in quel punto, e **Modifica i componenti** sotto una taglia cambia quelli di quella taglia. Legga [Di cosa è fatto un articolo](help:user.money.stock.composition).
 - **Articoli del fornitore**: gli articoli dei fornitori che indicano questo articolo. **Modifica gli articoli del fornitore** ne associa un altro. Un articolo senza unità propria segue l'unità in cui il gruppo del suo articolo lo acquista; la prima scelta dell'elenco, **Dal gruppo dell'articolo**, riporta al gruppo. **Cosa ordinare** e l'ordine in bozza che ne nasce acquistano in quell'unità, in unità intere. Il prezzo è nella valuta degli ordini a quel fornitore, altrimenti in quella della Sua attività; **Altra valuta** la cambia. L'elenco dice che cosa chiede ciascun fornitore, per esempio **Atelier Plume · AP-204 · 215,00 € per pezzo · 5 giorni**. **Non usare più questo articolo** vale subito, e **Annulla** torna indietro: un articolo così sta sotto **Non più usati**, non propone né prezzo né ordine, e **Usare di nuovo questo articolo** lo riporta in uso.
 
 **Da sapere**
 
 - **Modifica l’articolo** richiede il diritto di gestire i servizi o quello di gestire il magazzino; ogni altra azione quello di gestire il magazzino. Chi può solo vedere il magazzino legge la panoramica, il magazzino e le varianti, senza alcuna azione.
-- **Unità di vendita** e **Unità di acquisto**, nell'editor dell'articolo, sono le unità in cui parte una riga. Lasciate vuote, seguono il gruppo dell'articolo in tempo reale: il campo indica *Gruppo: <unità>*. Quella scelta è dell'articolo, e **Usi quella del gruppo** la restituisce. L'unità di giacenza è fissa quando la giacenza si è già mossa in essa.
+- **Unità di vendita** e **Unità di acquisto**, nel modulo dell'articolo, sono le unità in cui parte una riga. Finché l'articolo non ne ha una propria, vale sempre quella del suo gruppo, e sotto c'è **Dal gruppo Bevande**. Se ne sceglie un'altra, la riga dice **Valore proprio**; **Usa il valore del gruppo** la riporta indietro. L'unità di giacenza è fissa quando la giacenza si è già mossa in essa.
 - I contrassegni in cima alla pagina dicono che cosa manca ancora all’articolo.
 - Dopo un salvataggio la pagina mostra subito il nuovo valore, e così la lista.
 
@@ -4951,7 +4951,7 @@ Vende qualcosa che prepara da sé, un piatto o una confezione regalo, e vuole sa
 
 Apra l’articolo in **Magazzino → Articoli** (serve la funzione *Di cosa è fatto un articolo*). La scheda **Fatto di** elenca i suoi componenti.
 
-1. Scelga **Modifica i componenti** e il primo **Componente**. Indichi la **Quantità** che entra in una unità dell’articolo, la sua **Unità** e lo **Scarto (%)**.
+1. Scelga **Modifica** su questa scheda. Il modulo dell’articolo si apre in quel punto. Scelga il primo **Componente**. Indichi la **Quantità** che entra in una unità dell’articolo, la sua **Unità** e lo **Scarto (%)**.
 2. **Aggiungi un componente** aggiunge il successivo, **Rimuovi questo componente** ne toglie uno.
 3. Salvi. La scheda mostra i componenti e, per esempio, **Basta per 14**.
 
@@ -4980,6 +4980,8 @@ Apra l’articolo in **Magazzino → Articoli** (serve la funzione *Di cosa è f
 
 Lei vuole dire che cos’è un articolo, quanto costa e se lo vende, lo acquista o entrambe le cose.
 
+![](assets/help/images/user-stock-item-form.it.b976ef10c.jpg)
+
 **Nuovo articolo** e **Modifica l’articolo** sono un unico modulo. Chiede il nome, se Lei vende e acquista l’articolo, il **Prezzo IVA inclusa** con l’**Aliquota IVA** accanto, l’unità in cui l’articolo è **contato**, il codice a barre e la posizione abituale. Sotto il prezzo c’è quanto resta prima dell’IVA, calcolato mentre scrive; un’azienda che non applica l’IVA vede un prezzo e nessuna aliquota. Un nuovo articolo parte dall’aliquota dell’ultimo articolo creato e, se c’è una sola posizione, da quella.
 
 **A che cosa serve l’articolo.** Lo dicono due interruttori; in un nuovo articolo sono entrambi attivi.
@@ -4993,7 +4995,7 @@ Lei vuole dire che cos’è un articolo, quanto costa e se lo vende, lo acquista
 - **Lo tengo a magazzino**: il suo posto fisso, e quando va riordinato.
 - **Ha lotti o una data di scadenza**: per lotto o per data, e la durata.
 - **In scatole o confezioni**: ogni confezione con la sua quantità, il suo prezzo e il suo codice.
-- **In taglie o colori**: una riga per ogni taglia o colore.
+- **In taglie o colori**: una riga per ogni taglia o colore, tutte in una volta. Legga [Molte taglie e colori in una volta](help:user.money.stock.sizes).
 - **Fatto di altri articoli**: che cosa contiene e quanto.
 
 **L’esempio.** Sotto gli usi si trova **Esempio**: che cosa fanno al magazzino e al denaro l’acquisto e la vendita di questo articolo, calcolato da ciò che c’è nel modulo in quel momento. Con un’unità di acquisto ne arrivano due; senza, ne arrivano dieci nell’unità in cui si conta. Poi si vende un pezzo e uno di ogni confezione, al massimo tre confezioni. Ogni riga dice che cosa resta in magazzino e che cosa paga il cliente. Un articolo in taglie mostra l’esempio per una sola taglia. Per un articolo fatto di altri, il blocco elenca che cosa esce dal magazzino quando se ne vende uno. L’esempio non salva nulla e non sposta nulla: lo fa solo **Salva**. Viene ricalcolato mezzo secondo dopo la Sua ultima modifica.
@@ -5032,6 +5034,33 @@ La cassa vende solo pezzi singoli. Una confezione si vende su una fattura e, se 
 - **Chi può modificare che cosa.** Nome, prezzo, aliquota e descrizione richiedono il diritto di gestire i servizi, il resto quello di gestire le scorte. Ciò che Lei non può modificare è in grigio, con il diritto necessario.
 
 **Vedi anche:** [La pagina di un articolo](help:user.money.stock.item) · [Il registro degli articoli](help:user.money.stock.registry)
+
+### Molte taglie e colori in una volta
+
+**Destinatari:** Amministratore · Proprietario
+
+Lei vende una camicia in 4 colori, 5 taglie e 2 tessuti. Sono 40 varianti, e le crea insieme all’articolo in un solo modulo.
+
+![](assets/help/images/user-stock-sizes.it.b976ef10c.jpg)
+
+**Passaggi**
+
+1. Apra **Magazzino → Articoli** e scelga **Aggiungi un articolo** e, se appare un elenco, **Crea un nuovo articolo**. Scriva il nome e il prezzo che costa la maggior parte delle camicie.
+2. Attivi **In taglie o colori**.
+3. Se il colore, la taglia o il tessuto mancano ancora, scelga **Gestire le dimensioni** e poi **Aggiungere una dimensione**. Scriva il nome, per esempio Colore, e ogni colore con **Aggiungere un valore**. Salvi e faccia lo stesso per la taglia e il tessuto. Lo fa una volta sola: ogni altro articolo li propone.
+4. Tocchi i 4 colori, le 5 taglie e i 2 tessuti. Sotto c’è una riga per ogni combinazione e, sopra le righe, *Spuntate: 40 su 40*. Se una combinazione non esiste, le tolga la spunta.
+5. Se alcune costano di più, scriva il loro prezzo. Un campo vuoto mostra in grigio il prezzo dell’articolo, ed è quello che vale. **Copia il prezzo in basso** scrive il primo prezzo proprio nelle righe vuote sotto.
+6. Scriva un codice a barre nella prima riga, per esempio CAMICIA-001, e scelga **Numera i codici a barre**. Le righe sotto ricevono CAMICIA-002, CAMICIA-003 e così via.
+7. Salvi. L’articolo è nell’elenco, e ognuna delle sue 40 varianti ha le proprie scorte.
+
+**Da sapere**
+
+- **Da un foglio di calcolo.** Se ha già i prezzi o i codici a barre in un foglio di calcolo, copi lì la colonna e scelga **Incolla i prezzi** o **Incolla i codici a barre**. Due colonne affiancate sono lette come prezzo e codice a barre. Il modulo dice quante righe sono state compilate.
+- **Nulla viene eliminato.** Se toglie la spunta a una variante salvata, viene disattivata al salvataggio. Le sue scorte e i suoi documenti restano, e la spunta la riporta. Una nuova taglia si aggiunge più tardi nella pagina dell’articolo con **Modifica**; le altre righe restano come sono.
+- **Se qualcosa viene rifiutato**, per esempio un codice a barre che un altro articolo ha già, il modulo resta aperto e lo dice alla riga. Ciò che Lei ha scritto resta. Cambi la riga e salvi di nuovo.
+- Un articolo ha al massimo 500 combinazioni. Se sono di più, crei due articoli, per esempio uno per tessuto.
+
+**Vedi anche:** [Nuovo articolo e Modifica l’articolo](help:user.money.stock.item-form) · [La pagina di un articolo](help:user.money.stock.item)
 
 ### Gruppi di articoli
 
@@ -7341,6 +7370,23 @@ Ha disegnato la piantina sopra una fotografia e vuole che la stanza si veda attr
 
 - Abbassi l'opacità perché la foto di sfondo di un piano si veda attraverso i tavoli.
 - La porti al 100% quando i posti contano più della stanza.
+
+**Vedi anche:** [Disegnare stanze, scrivanie e posti](help:user.space.editor.rooms)
+
+### Impostare la data e l’ora di un’azienda di prova
+
+**Destinatari:** Proprietario
+
+Lei sceglie il giorno in cui si trova un’azienda di prova, per vedere una fine mese o un sollecito senza aspettare. Un’azienda reale ha sempre l’ora reale.
+
+1. Attivi **Data e ora di un’azienda di prova** nelle funzioni.
+2. Apra **Data e ora di questa azienda di prova** nelle impostazioni dell’azienda.
+3. Scelga una data e un’ora, oppure prema **Giorno dopo** o **Inizio del mese dopo**.
+4. Legga che cosa succederà e prema **Imposta questa data**. I giorni intermedi vengono percorsi uno dopo l’altro, ciascuno con i suoi lavori.
+5. Se un giorno si ferma, corregga la causa e prema **Riprova il giorno**.
+6. Prema **Torna all’ora reale** quando ha finito. Fatture e prenotazioni mantengono la loro data.
+
+Tutti nell’azienda vedono la data in cima a ogni pagina. Un’azienda che ha avuto una data scelta resta di prova.
 
 **Vedi anche:** [Disegnare stanze, scrivanie e posti](help:user.space.editor.rooms)
 

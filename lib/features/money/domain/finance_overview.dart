@@ -475,9 +475,9 @@ class FinanceOverview {
   Map<String, int> get inMyFavourByCurrency => _openByCurrency(-1);
 
   /// What is still to pay on my invoices past their due day, per currency.
-  Map<String, int> overdueByCurrency(DateTime now) => _byCode([
+  Map<String, int> overdueByCurrency(DateTime Function(String businessId) nowOf) => _byCode([
         for (final i in payable)
-          if (i.overdueAt(now)) (i.currency, i.remainingCents),
+          if (i.overdueAt(nowOf(i.networkId))) (i.currency, i.remainingCents),
       ]);
 
   factory FinanceOverview.fromJson(Map<String, dynamic> j) {

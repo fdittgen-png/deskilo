@@ -99,7 +99,7 @@ MyReservationsPage _pageOf(List<MyReservationItem> items, {MyReservationsCursor?
 List<Override> _overrides(_FakeRepository repository, {List<MyReservationsSource> sources = const [_a]}) => [
       myReservationsRepositoryProvider.overrideWithValue(repository),
       myReservationsSourcesProvider.overrideWith((ref) async => sources),
-      clockProvider.overrideWithValue(FixedClock(kTestNow)),
+      clockProvider.overrideWithValue(FixedClock(kTestNow)), realClockProvider.overrideWithValue(FixedClock(kTestNow)),
       // #2553 C4: the guest visits beside the bookings; none here.
       myGuestVisitsProvider.overrideWith((ref) async => const []),
     ];
@@ -265,7 +265,7 @@ void main() {
         ),
       ),
       // the last evening of 2031 in London is New Year's Day in Auckland
-      overrides: [clockProvider.overrideWithValue(FixedClock(DateTime.utc(2031, 12, 31, 22)))],
+      overrides: [clockProvider.overrideWithValue(FixedClock(DateTime.utc(2031, 12, 31, 22))), realClockProvider.overrideWithValue(FixedClock(DateTime.utc(2031, 12, 31, 22)))],
       size: const Size(1280, 900),
     );
     await tester.pump();

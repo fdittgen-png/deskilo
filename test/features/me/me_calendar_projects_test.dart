@@ -121,7 +121,7 @@ Future<List<String>> _pump(WidgetTester tester, Size size, {Map<String, Uint8Lis
     ),
     size: size,
     overrides: [
-      clockProvider.overrideWithValue(FixedClock(_now)),
+      clockProvider.overrideWithValue(FixedClock(_now)), realClockProvider.overrideWithValue(FixedClock(_now)),
       meCalendarRepositoryProvider.overrideWithValue(_Calendar(_all)),
       fileDeliveryModeProvider.overrideWithValue(FileDeliveryMode.direct),
       typedFileSaverProvider.overrideWithValue(({required bytes, required fileName}) async {

@@ -116,6 +116,11 @@ class MyReservationsPage implements HostPage<MyReservationItem, MyReservationsCu
   @override
   final Map<String, String> zones;
 
+  /// This page with other [items].
+  MyReservationsPage withItems(List<MyReservationItem> items) => MyReservationsPage(
+        source: source, items: List.unmodifiable(items), next: next, hasMore: hasMore, zones: zones, unreadable: unreadable,
+      );
+
   /// This page with the [zones] its host named.
   MyReservationsPage withZones(Map<String, String> zones) => MyReservationsPage(
         source: source,

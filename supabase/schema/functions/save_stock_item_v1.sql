@@ -24,7 +24,6 @@ declare
   v_unit text;
   v_num bigint;
   v_den bigint;
-  v_kind text;
   v_code text;
   v_seen text[] := array[]::text[];
   v_resulting text[];
@@ -35,12 +34,14 @@ declare
   v_dim_new text;
   v_result jsonb;
   v_kept_codes jsonb;
+  -- the caller sends the codes of the item itself; those of its variants are saved with the variants
+  v_variants_kept boolean := coalesce(p_item ->> 'variant_codes', '') = 'kept';
 begin
   v_me := public.stock_config_actor(p_workspace_id);
   if p_request_id is null or p_expected_revision is null
      or coalesce(jsonb_typeof(p_item), '') <> 'object'
      or jsonb_typeof(v_units) <> 'array' or jsonb_typeof(v_codes) <> 'array'
-     or jsonb_array_length(v_units) > 50 or jsonb_array_length(v_codes) > 50 then
+     or jsonb_array_length(v_units) > 50 or jsonb_array_length(v_codes) > 1000 then
     perform public.stock_config_refuse('request', 'malformed');
   end if;
   v_digest := md5('stock_item_save|' || p_item_id::text || '|' || p_expected_revision::text || '|' || p_item::text);
@@ -140,37 +141,37 @@ begin
   v_resulting := case when v_units_given then v_seen
                       else coalesce((select array_agg(u.unit) from public.item_units u where u.item_id = p_item_id), array[]::text[]) end;
 
+  if v_codes_given then
+    if v_variants_kept then
+      for e in select jsonb_build_object('n', t.nr - 1) from jsonb_array_elements(v_codes) with ordinality t(y, nr)
+                 join public.item_codes c on c.item_id = p_item_id and c.variant_id is not null and c.code = btrim(t.y ->> 'code') order by t.nr loop
+        perform public.stock_config_refuse(format('codes[%s].code', e ->> 'n'), 'code_duplicate');
+      end loop;
+      -- behind the caller's own, so that its codes keep their numbers in a refusal
+      select v_codes || coalesce(jsonb_agg(jsonb_build_object('code', c.code, 'kind', c.kind, 'unit', c.unit, 'variant_id', c.variant_id)), '[]'::jsonb)
+        into v_codes from public.item_codes c where c.item_id = p_item_id and c.variant_id is not null;
+    else
+      -- a caller that does not say which variant a code names does not know it: the code goes on naming it
+      select coalesce(jsonb_agg(case when c.variant_id is null or t.y ? 'variant_id' then t.y
+                                     else t.y || jsonb_build_object('variant_id', c.variant_id) end order by t.nr), '[]'::jsonb)
+        into v_codes from jsonb_array_elements(v_codes) with ordinality t(y, nr)
+        left join public.item_codes c on c.item_id = p_item_id and c.code = btrim(t.y ->> 'code');
+    end if;
+  end if;
+
   i := 0;
   for e in select value from jsonb_array_elements(v_codes) loop
     i := i + 1;
     v_code := btrim(coalesce(e ->> 'code', ''));
-    v_kind := coalesce(e ->> 'kind', '');
     v_unit := nullif(btrim(coalesce(e ->> 'unit', '')), '');
     if nullif(e ->> 'variant_id', '') is not null and not exists (select 1 from public.item_variants x
          where x.id = nullif(e ->> 'variant_id', '')::uuid and x.workspace_id = p_workspace_id and x.item_id = p_item_id) then
       perform public.stock_config_refuse(format('codes[%s].variant_id', i - 1), 'variant_unknown');
     end if;
-    if v_kind not in ('gtin', 'own') then
-      perform public.stock_config_refuse(format('codes[%s].kind', i - 1), 'kind_unknown');
-    end if;
-    if v_code !~ '^[0-9A-Za-z._/-]{1,64}$' then
-      perform public.stock_config_refuse(format('codes[%s].code', i - 1), 'code_malformed');
-    end if;
-    if v_kind = 'gtin' then
-      if v_code !~ '^[0-9]+$' or char_length(v_code) not in (8, 12, 13, 14) then
-        perform public.stock_config_refuse(format('codes[%s].code', i - 1), 'gtin_length');
-      end if;
-      if not public.stock_gtin_valid(v_code) then
-        perform public.stock_config_refuse(format('codes[%s].code', i - 1), 'gtin_check');
-      end if;
-    end if;
+    perform public.item_code_check(p_workspace_id, p_item_id, format('codes[%s]', i - 1), e);
     if v_unit is not null and not (v_unit = any (v_resulting)) then
       perform public.stock_config_refuse(format('codes[%s].unit', i - 1), 'unit_unknown');
     end if;
-    perform public.refuse('DKG11', jsonb_build_object('field', format('codes[%s].code', i - 1), 'reason', 'code_duplicate',
-                                                      'item_id', s.id, 'item_name', s.name), 'another item has this code')
-       from public.item_codes c join public.services s on s.id = c.item_id
-      where c.workspace_id = p_workspace_id and c.code = v_code and c.item_id <> p_item_id;
     if v_code = any (v_codes_seen) then
       perform public.stock_config_refuse(format('codes[%s].code', i - 1), 'code_duplicate');
     end if;
