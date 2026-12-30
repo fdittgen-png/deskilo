@@ -21,7 +21,9 @@ const VARIANTS = DIMENSIONS.reduce((all, { values }) => all * values.length, 1);
 async function addPackages(owner, t) {
   for (const { code, name } of PACKAGES) {
     await owner.step('adds the unit "' + name + '"', async (app) => {
-      await openSetting(app, t, t('featureUnitsOfMeasureTitle'));
+      await openSetting(app, t, t('deploymentKindMasterData'));
+      await app.tap(t('featureUnitsOfMeasureTitle'));
+      await app.idle();
       await app.tap(t('measureUnitNew'));
       await app.fill(t('measureUnitCodeField'), code);
       await app.fill(t('measureUnitNameField'), name);
