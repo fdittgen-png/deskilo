@@ -9,6 +9,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:deskilo/core/backend/operation_context.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/core/vat/tax_reference_snapshot.dart';
 import 'package:deskilo/features/money/data/supabase_einvoice_transmissions.dart';
@@ -31,6 +32,7 @@ import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show AuthClientOptions, SupabaseClient;
 
 import '../../helpers/pump_app.dart';
+import '../../helpers/real_async.dart';
 
 const _ws = 'ws-1';
 
@@ -66,7 +68,7 @@ class _Server {
       return say({'configured': stored, 'provider': stored ? 'peppol' : 'generic', 'missing': <String>[]});
     }
     database.add(r.url.pathSegments.last);
-    if (statusFails) return say({'code': 'DKN01', 'message': 'no'}, 400);
+    if (statusFails) return say({'code': DkCode.dkn01, 'message': 'no'}, 400);
     return say({'configured': stored, 'provider': 'peppol', 'fields': <String, Object?>{}, 'secrets_set': <String>[]});
   }
 }
@@ -189,18 +191,9 @@ Future<List<IssueJudgement>> _judgeMonth(
       )).then(judged.add),
     );
     final before = judged.length;
-    await _until(tester, () => judged.length > before);
+    await untilRealAndPumped(tester, () => judged.length > before, what: 'the check of a bill');
   }
   return judged;
-}
-
-/// Lets the client's isolate and the test's clock run in turn until [done].
-Future<void> _until(WidgetTester tester, bool Function() done) async {
-  for (var i = 0; i < 400 && !done(); i++) {
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
-    await tester.pump(const Duration(milliseconds: 10));
-  }
-  expect(done(), isTrue, reason: 'no answer came');
 }
 
 void main() {
@@ -325,7 +318,11 @@ void main() {
     testWidgets('two businesses are checked with the one call', (tester) async {
       final server = _Server();
       await open(tester, server, 'business');
-      await _until(tester, () => find.textContaining('Issue 2 invoices').evaluate().isNotEmpty);
+      await untilRealAndPumped(
+        tester,
+        () => find.textContaining('Issue 2 invoices').evaluate().isNotEmpty,
+        what: 'the check of the month',
+      );
       expect(server.service, ['config']);
       await tester.pumpAndSettle();
     });

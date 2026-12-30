@@ -10,13 +10,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/state/settled_value.dart';
 import '../../../core/trace/trace_logger.dart';
-import '../../workspace/providers/workspace_providers.dart';
-import '../../workspace/providers/workspace_tax_reference.dart';
 import '../domain/e_invoice_routing.dart';
 import '../domain/einvoice_channel_check.dart';
 import '../domain/einvoice_gateway.dart';
 import '../domain/invoice_issue_draft.dart';
 import '../providers/money_providers.dart';
+import '../providers/money_workspace_seam.dart';
+import 'invoice_actions.dart' show workspaceTaxReference;
 
 /// One issue to judge: whose, which month, and what it corrects.
 typedef IssueAsk = ({
