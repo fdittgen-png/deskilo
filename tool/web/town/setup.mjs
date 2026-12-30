@@ -14,6 +14,7 @@ import { fitOut, outfitOf } from './outfit.mjs';
 import { gather, peopleOf } from './people.mjs';
 import { table } from './reader.mjs';
 import { setRules } from './rules.mjs';
+import { addTill } from './till.mjs';
 
 /** Whether the page says [words] now. */
 export const says = (app, words) => app.see(words, { timeout: 0 }).then(() => true, () => false);
@@ -234,6 +235,7 @@ export async function setUp(context, plans) {
     await addFunctions(context, person, plan);
     if (plan.date) await chooseDate(context, person, plan, { date: plan.date, minute: plan.minute ?? 0 });
     if (plan.outfit) await fitOut(context, person, plan);
+    if (plan.outfit?.till) await addTill(context, person, 'setup/' + plan.id, plan.outfit.till);
     if (plan.outfit?.rules) await setRules(context, person, 'setup/' + plan.id, plan.outfit.rules);
     await gather(context, person, plan);
     context.log(plan.id + ' is set up');

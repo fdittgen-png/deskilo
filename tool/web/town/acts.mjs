@@ -4,6 +4,7 @@
 // plan of its business, and keeps what the app gave under the ID of the line in the book.
 import { codeOf, join, joinRecords, letIn, personCalled } from './people.mjs';
 import { ownerOf } from './standing.mjs';
+import { closeDay, closesTill, sell, sellsAtTill } from './till.mjs';
 import { bill, documentOf, goodsOf, invoice, match, order, pays, receive, settle } from './trade.mjs';
 
 /** Opens what the owner may do for the member called [name]: their page, from the list of the members. */
@@ -39,7 +40,8 @@ export const ACTS = {
   PO: [{ can: ({ file }, { line }) => !!goodsOf(file, line), act: order }],
   // what a sale takes from the stock is no step of its own yet
   Stock: [{ can: ({ file }, { line }) => line.detail === 'Receipt' && !!goodsOf(file, line), act: receive }],
-  Document: [{ can: buys, act: bill }, { can: invoices, act: invoice }],
+  Document: [{ can: buys, act: bill }, { can: invoices, act: invoice }, { can: closesTill, act: closeDay }],
+  Receipt: [{ can: sellsAtTill, act: sell }],
   'Supplier bill': [{ can: buys, act: bill }],
   Settlement: [{ can: pays, act: settle }],
   'Bank match': [{ can: pays, act: match }],

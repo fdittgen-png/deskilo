@@ -2,7 +2,7 @@
 //
 // How a business of the town buys, bills and is paid: orders with their goods and bills, bills without goods, invoices,
 // and the payments on the statement of the bank. The amounts are those of the scenario, tax included.
-import { open, readStatement, startOver } from '../walk/ways.mjs';
+import { open, readStatement, startOver, typedDate } from '../walk/ways.mjs';
 import { personIn } from './people.mjs';
 import { table } from './reader.mjs';
 import { ownerOf } from './standing.mjs';
@@ -40,6 +40,11 @@ export function priceOf({ gross, quantity }, plan) {
 /** Chooses the usual rate for a purchase; who charges no VAT deducts none and is not asked. */
 async function chooseRate(app, field, plan) {
   if (plan.outfit.identity?.vatId) await app.choose(field, 'Standard 20 %', { nth: -1 });
+}
+
+/** States the day on which the bill [doc] of the scenario is due; without one the app works it out from its terms. */
+async function fillDue(app, t, doc) {
+  if (doc.Due) await app.fill(t('purchaseBillOptional', { label: t('purchasesDueDate') }), typedDate(doc.Due));
 }
 
 /** The order for goods that belongs to [line], from the lines [all] of the same day and business. */
@@ -141,6 +146,7 @@ export async function bill(context, { line, plan, all }) {
           await openOrder(app, t, number);
           await app.tap(t('bankOutRecordBill'));
           await app.fill(t('purchasesReference'), doc.ID);
+          await fillDue(app, t, doc);
           await app.tap(t('purchasesSave'));
           await app.see(t('purchaseOrderStateReceived')); // the open form hides the order under it
           await app.tap(doc.ID);
@@ -153,6 +159,7 @@ export async function bill(context, { line, plan, all }) {
           await app.tap(t('purchaseEntryUnpaid'));
           await app.choose(t('purchaseBillOptional', { label: t('purchasesSupplier') }), listedAs(file, doc.Seller));
           await app.fill(t('purchasesReference'), doc.ID);
+          await fillDue(app, t, doc);
           await app.fill(t('purchasesGross'), Number(doc.EUR).toFixed(2));
           await chooseRate(app, t('expenseVatRate'), plan);
           await app.tap(t('purchaseBillMore'));
@@ -219,6 +226,7 @@ export async function invoice(context, { line, plan }) {
       await app.fill(t('standaloneInvoiceLineQuantity'), '1', { nth: -1 });
       await app.choose(t('standaloneInvoiceLineUnit'), t('standaloneUnitPiece'), { nth: -1 });
       await app.fill(t('standaloneInvoiceLinePrice'), Number(doc.EUR).toFixed(2), { nth: -1 });
+      if (doc.Due) await app.fill(t('standaloneInvoiceDueDate'), typedDate(doc.Due)); // the scenario has days of its own for some
       await app.tap(t('standaloneInvoicePreview'));
       await app.see(euros(Math.round(Number(doc.EUR) * 100)));
       await app.tap(t('standaloneInvoiceIssue'));

@@ -42,6 +42,12 @@ export class Tally {
   }
 }
 
+/** The day on which the business [id] stands, by the last choice of a date that [book] knows, or undefined. */
+export function standsOn(book, id) {
+  const last = [...book.entries].filter(([key, { state }]) => key.startsWith('day/' + id + '/') && state === 'done').at(-1);
+  return last?.[0].split('/')[2];
+}
+
 /** Lives the [days] of daysOf in the businesses of [plans]; what is done already, the book knows. */
 export async function live(context, plans, days, acts = ACTS) {
   const { book, log } = context;
@@ -61,7 +67,11 @@ export async function live(context, plans, days, acts = ACTS) {
     const owner = await openAccount(context, plan.owner);
     await enter(owner, context, plan.name);
     // One moment for the whole day: each choice of a time is a page of its own, and no line needs a minute of its own.
-    await chooseDate(context, owner, plan, { date, minute: minuteOf(todo[0].start), id: 'day/' + id + '/' + date });
+    if (standsOn(book, id) !== date) {
+      // who comes back to an earlier day chooses it again, under an entry of its own
+      const before = [...book.entries.keys()].filter((key) => key.startsWith('day/' + id + '/' + date)).length;
+      await chooseDate(context, owner, plan, { date, minute: minuteOf(todo[0].start), id: 'day/' + id + '/' + date + (before ? '/' + before : '') });
+    }
     for (const line of todo) {
       const act = wayOf(context, { line, plan, all: lines }, acts);
       if (!act) { tally.add(line.kind, 'open'); continue; }

@@ -15,7 +15,7 @@ import { assertTestBusiness, assertTestName } from './guard.mjs';
 import { personCalled, personIn } from './people.mjs';
 import { count, countTable, readScenario } from './reader.mjs';
 import { plannedBusinesses } from './setup.mjs';
-import { goodsOf, priceOf } from './trade.mjs';
+import { goodsOf, invoice, priceOf } from './trade.mjs';
 
 const CALENDAR = ['ID', 'Date', 'Start', 'End', 'Space', 'Action', 'Party', 'Detail', 'Link', 'Qty', 'Unit', 'Resources', 'People and contacts'];
 
@@ -253,10 +253,62 @@ test('the town asks who waits before each line', async () => {
   const person = { place: 'business', who: 'P1', step: async () => {}, app: { words: async () => ['Baker UAT', 'mark'] } };
   const context = {
     log: () => {}, t: () => 'mark', giveWay: async () => seen.push('asks'),
-    book: { of: () => undefined, once: async () => ({}) },
+    book: { entries: new Map(), of: () => undefined, once: async () => ({}) },
     windows: { of: async () => person, server: async () => 'http://127.0.0.1:1' },
   };
   const act = async (_, { line }) => seen.push(line.id);
   await live(context, [{ id: 'BA', name: 'Baker UAT', owner: { id: 'P1' } }], days, { PO: act });
   assert.deepEqual(seen, ['asks', 'asks', 'E1', 'asks', 'E2']);
+});
+
+/** A context whose only person stands in "Baker UAT" and whose page says [words]; what is typed and pressed is put into [seen]. */
+function scene(t, file, seen, words) {
+  const app = new Proxy({ words: async () => words, has: async () => false }, {
+    get: (known, name) => (name === 'then' ? undefined : known[name] ?? (async (...what) => { seen.push([name, ...what.filter((w) => typeof w === 'string')].join(' ')); })),
+  });
+  const person = { place: 'business', inside: 'Baker UAT', who: 'P1', step: (_, act) => act(app) };
+  const book = new Book(path.join(folder(t), 'book.jsonl'), 'here');
+  t.after(() => book.close());
+  const said = (key, values) => (key === 'billInvoiceCard' ? 'Invoice ' + values.number : [key, ...Object.values(values ?? {})].join(' '));
+  return {
+    file, book, t: said, log: () => {}, giveWay: async () => {},
+    windows: { of: async () => person, server: async () => 'http://127.0.0.1:1' },
+  };
+}
+
+test('an invoice is due on the day of the scenario', async (t) => {
+  const Documents = [['ID', 'Seller', 'Buyer', 'Description', 'EUR', 'CCY', 'Due'], [['F1', 'BA', 'Ada', 'Bread', 5, 'EUR', '2031-01-09']]];
+  const [seen, plan] = [[], { id: 'BA', name: 'Baker UAT', owner: { id: 'P1' } }];
+  const file = { ...town([]), Documents };
+  const context = scene(t, file, seen, ['Invoice INV-2031-0001', 'mark']);
+  await invoice(context, { line: { id: 'E1', business: 'BA', detail: 'F1 · Bread' }, plan });
+  assert.ok(seen.includes('fill standaloneInvoiceDueDate 09/01/2031'), seen.join('\n'));
+  assert.equal(context.book.of('E1').gave.number, 'INV-2031-0001');
+});
+
+test('a receipt has a way at a till that sells its meal at its price, and only with a card', () => {
+  const Tickets = [['Date', 'Space', 'Receipt', 'Covers', 'EUR'], [['2031-01-02', 'BA', 'F1-01', 3, 7.5], ['2031-01-02', 'BA', 'F1-02', 1, 9]]];
+  const file = { ...town([]), Tickets };
+  const plan = { id: 'BA', outfit: { till: { name: 'Till 1', float: '100.00', item: 'Bread', price: '2.50' } } };
+  const receipt = (detail) => ({ id: 'U1', kind: 'Receipt', business: 'BA', date: '2031-01-02', detail });
+  assert.ok(wayOf({ file }, { line: receipt('F1-01 · card'), plan }));
+  assert.equal(wayOf({ file }, { line: receipt('F1-02 · card'), plan }), null); // 9.00 is no whole number of loaves
+  assert.equal(wayOf({ file }, { line: receipt('F1-01 · cash'), plan }), null);
+  assert.equal(wayOf({ file }, { line: receipt('F1-01 · card'), plan: { id: 'BA', outfit: {} } }), null);
+});
+
+test('a business that went on is brought back before a line of an earlier day is lived', async () => {
+  const days = daysOf(readScenario(town([['E1', '2031-01-02', '08:00', 'BA', 'PO']])), { from: '2031-01-01', to: '2031-01-31' });
+  const [chosen, person] = [[], { place: 'business', who: 'P1', step: async () => {}, app: { words: async () => ['Baker UAT', 'mark'] } }];
+  const entries = new Map([['day/BA/2031-01-02', { state: 'done' }], ['day/BA/2031-01-05', { state: 'done' }]]);
+  const context = {
+    log: () => {}, t: () => 'mark', giveWay: async () => {}, windows: { of: async () => person, server: async () => 'http://127.0.0.1:1' },
+    book: { entries, of: () => undefined, once: async (id) => { chosen.push(id); return {}; } },
+  };
+  await live(context, [{ id: 'BA', name: 'Baker UAT', owner: { id: 'P1' } }], days, { PO: async () => {} });
+  assert.ok(chosen.includes('day/BA/2031-01-02/1'), chosen.join('\n'));
+  entries.set('day/BA/2031-01-02/1', { state: 'done' });
+  chosen.length = 0;
+  await live(context, [{ id: 'BA', name: 'Baker UAT', owner: { id: 'P1' } }], days, { PO: async () => {} });
+  assert.ok(!chosen.some((id) => id.startsWith('day/')), chosen.join('\n')); // it stands there already
 });
