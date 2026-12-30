@@ -230,6 +230,8 @@ export async function readRoster(context, { line, plan, all }) {
       await app.tap(one.name, { nth: 0 });
       await app.idle();
       await app.sleep(1500);
+      const room = line.detail.split(' · ')[1], shown = await app.words();
+      if (!shown.some((words) => words.includes(room))) throw new Error('the page of "' + one.name + '" does not name "' + room + '": ' + shown.join('; '));
       const rows = new Set();
       let came = [];
       for (let i = 0; i < 6 && came.length < due.length; i++) {
@@ -239,7 +241,7 @@ export async function readRoster(context, { line, plan, all }) {
       }
       if (came.length !== due.length) throw new Error(due.length + ' of the file came, and the roster says so of ' + came.length + ': ' + [...rows].join('; '));
       if (places.booked !== due.length) throw new Error(due.length + ' booked by the file, ' + places.booked + ' by the roster');
-      return { compared: { came: came.length, ...places } };
+      return { compared: { came: came.length, room, ...places } };
     }),
   });
 }

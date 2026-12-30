@@ -55,7 +55,10 @@ export async function live(context, plans, days, acts = ACTS) {
     // a payment has a way only once its invoice is there, so what is open is asked again when its turn comes
     if (!lines.some((line) => !isIn(line) && ready(line))) {
       for (const line of lines) tally.add(line.kind, ready(line) ? 'done' : 'open');
-      if (context.file && standsOn(book, id) === date) await compareDay(context, { plan, date }); // it was lived before there was a comparison
+      if (context.file && standsOn(book, id) === date) { // it was lived before there was a comparison, or a run ended before it
+        await compareDay(context, { plan, date });
+        await compareMemberships(context, { plan, date });
+      }
       continue;
     }
     const todo = lines.filter((line) => !isIn(line));

@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { ACTS, wayOf } from './acts.mjs';
-import { numbersOf } from './before.mjs';
+import { numbersOf, statementsIn } from './before.mjs';
 import { Book } from './book.mjs';
 import { holding, roomOf } from './classes.mjs';
 import { live } from './days.mjs';
@@ -103,6 +103,11 @@ test('the scenario says in which room a class of one day is, and a membership th
   assert.equal(roomOf(FILE, PLAN, { name: 'Stretch', date: '2031-01-14' }), undefined);
   const rows = ['Ada MOSS All month\nAll month: waits', 'Bo Reed All month: waits'];
   assert.deepEqual(holding(['Ada Moss', 'Bo Reed'], 'All month', rows, 'All month: waits'), ['Ada Moss']);
+});
+
+test('two statements of the same days are told apart by their place', () => {
+  const day = 'Account · 1 Jan 2031 – 1 Jan 2031';
+  assert.deepEqual(statementsIn(['button: ' + day + ' CSV · 1 movement, 1 to do', 'button: Sales', 'button: ' + day + ' CSV · 3 movements, 0 to do']), [{ title: day, nth: 0 }, { title: day, nth: 1 }]);
 });
 
 test('the opening balance is ticked by its amount on the page, without going back to the first day', async (t) => {

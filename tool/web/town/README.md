@@ -42,8 +42,10 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
   whoever hires it, since a booking is for a member; the plan names "featureLevelBooking" among the functions then. Half-days of a pass have no way: the app counts a whole day in one booking as one.
 - **classes.mjs** has the members book a place in a class and come in to it on their own page of today; whoever has another
   booking at that time is checked in by the teacher. The teacher reads on the roster who came, and the owner sells a
-  membership or a pass at the desk, which issues its invoice. A class whose room is not that of the timetable has no way
-  yet. A sale that a stopped run began is looked for by its invoice, and nobody is sold what they hold and have not paid.
+  membership or a pass at the desk, which issues its invoice. Where the scenario has a class in another room than the
+  timetable ("otherRooms" in the plan), the owner moves that one date in the calendar and publishes it before anybody books.
+  Once their payments are matched, the memberships have to be valid on the page of the clients. A class without a price takes
+  nothing from a membership. A sale that a stopped run began is looked for by its invoice, and nobody is sold what they hold and have not paid.
 - **rules.mjs** lets the members book ("membersBook") and says how a business asks for its money: the days to pay, the series of its credit notes, when reminders
   are due, and the passes it sells.
 - **openings.mjs** closes the business on the public holidays of its year ("holidays" in the rules) and says what may happen
@@ -55,7 +57,11 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
 - **days.mjs** lives the days in order, one business after the other, and counts the kinds of line that have no way yet;
   **acts.mjs** holds the way of each kind, and says for which of its lines there is one.
 - **trade.mjs** orders goods, takes them in, records and approves the bills, issues invoices, and reads the payments of a
-  day in as one statement; a payment has a way only once the book knows the number of its invoice.
+  day in as one statement, those to suppliers as money out; a payment has a way only once the book knows its invoice or its
+  bill. The sure matches are confirmed at once, a supplier's bill is paid with its own movement.
+- **before.mjs** is what a step that sells, bills or pays looks for first, also when the book knows nothing of it: what it
+  made before, in this business and by its own ID. An invoice, a bill or half a statement that nobody can explain ends the
+  run. The till has no such look: a receipt names no ID, so a sale whose end is not known is looked at by hand.
 - **till.mjs** opens the till with its float, sells what each table had and takes the card, counts the drawer, closes the
   day and compares its report with the sum of the scenario. "vat" in the plan changes the rate of what it sells on a day. The till has no commissioning: the app only warns.
 - **passes.mjs** sells a pass on the page of the member: it is a charge of their month.

@@ -34,9 +34,12 @@ export function figuresOf(file, book, id, date) {
   return sum;
 }
 
-/** The sum of the amounts in [words], the lines below the heading of what is owed to suppliers; a list without it says its own total. */
-export const centsBelow = (words, heading) => (words.some((line) => line.endsWith(heading))
-  ? words.slice(words.findIndex((line) => line.endsWith(heading)) + 1) : words.filter((line) => / shown .*Total/.test(line)))
+/**
+ * The sum of the amounts in [words], the lines below the heading of what is owed to suppliers; a list without it says its
+ * own total. The list keeps a bill that is paid, with its whole amount: a line with the word [paid] is owed no more.
+ */
+export const centsBelow = (words, heading, paid = 'Paid on') => (words.some((line) => line.endsWith(heading))
+  ? words.slice(words.findIndex((line) => line.endsWith(heading)) + 1).filter((line) => !line.includes(paid)) : words.filter((line) => / shown .*Total/.test(line)))
   .flatMap((line) => line.match(/€[\d,]+\.\d\d/g)?.slice(-1) ?? [])
   .reduce((sum, amount) => sum + Math.round(Number(amount.replace(/[€,]/g, '')) * 100), 0);
 
@@ -69,7 +72,8 @@ export async function compareDay(context, { plan, date }) {
         await open(app, [t('navPurchasesGroup')], t('cashHubToPay'));
         await app.idle();
         words = await app.words();
-        expect('owed to suppliers', due.toPay, centsBelow(words, t('purchasesOwedSuppliers')) === due.toPay);
+        const owed = centsBelow(words, t('purchasesOwedSuppliers'), t('billStatePaidOn', { date: '' }).trim());
+        if (owed !== due.toPay) wrong.push('owed to suppliers is not ' + euros(due.toPay) + ' but ' + euros(owed) + ' in: ' + words.filter((w) => w.includes('€') || w.endsWith(t('purchasesOwedSuppliers'))).join('; '));
       }
       await app.press('Escape'); // what is still to pay lies over the page, and would cover what comes next
       if (wrong.length) throw new Error(wrong.join('; '));

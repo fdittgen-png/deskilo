@@ -16,6 +16,12 @@ export function doubtful(line, what) {
   throw new Error(line.id + ': ' + what + ', and it is not known who made it; look at the pages by hand');
 }
 
+/** The statements among [words] of the page of the bank, as {title, nth}: two of the same days have the same title, and nth tells them apart. */
+export function statementsIn(words) {
+  const titles = words.map((one) => /^button: (.* \d{4}) .*, \d+ to do$/s.exec(one)?.[1]).filter(Boolean);
+  return titles.map((title, i) => ({ title, nth: titles.slice(0, i).filter((one) => one === title).length }));
+}
+
 /** Opens the page of the bank and chooses one statement after the other until [there] holds of its words; answers whether it did. */
 export async function throughStatements(app, t, there) {
   await app.press('Escape');
@@ -23,8 +29,8 @@ export async function throughStatements(app, t, there) {
   await app.idle();
   if (there(await app.words())) return true;
   // the page has every statement as a button, and the movements of the one that is chosen
-  for (const one of (await app.words()).filter((words) => /^button: .*, \d+ to do$/s.test(words))) {
-    await app.tap(one.slice('button: '.length));
+  for (const { title, nth } of statementsIn(await app.words())) {
+    await app.tap(title, { nth });
     await app.idle();
     if (there(await app.words())) return true;
   }

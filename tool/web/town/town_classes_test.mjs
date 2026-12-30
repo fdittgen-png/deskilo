@@ -76,7 +76,7 @@ test('whose own page names another booking is checked in by the teacher on the r
 
 test('the roster at the end of the class has to say who came and how many places there are', async (t) => {
   assert.deepEqual(placesOf(['button: Stretch, 18:30, 2 booked of 8 places'], { name: 'Stretch' }), { booked: 2, places: 8 });
-  const { context } = scene(t, ['button: Stretch, 18:30–19:30, 2 booked of 8 places', 'group: Ada Moss sessionRosterStateAttended', 'group: Bo Reed sessionRosterStateBooked']);
+  const { context } = scene(t, ['button: Stretch, 18:30–19:30, 2 booked of 8 places', 'Hall', 'group: Ada Moss sessionRosterStateAttended', 'group: Bo Reed sessionRosterStateBooked']);
   const two = { ...COMES, id: 'E4', party: 'Bo' };
   await assert.rejects(ACTS.Yoga[0].act(context, { line: HELD, plan: PLAN, all: [HELD, COMES, two] }), /2 .*came.*1/s);
 });
