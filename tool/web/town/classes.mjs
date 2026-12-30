@@ -276,3 +276,41 @@ export async function compareMemberships(context, { plan, date }) {
     }),
   });
 }
+
+/**
+ * How many classes each member has taken from a membership with a number a month, by the lines that are done up to [date]:
+ * [{who, product, used, aMonth}]. A place that was booked before the membership was paid, or in a class without a price, takes nothing from it.
+ */
+export function usesOf({ file, book }, { plan, date }) {
+  const studio = plan.outfit?.studio, counted = (studio?.products ?? []).filter(({ aMonth }) => aMonth);
+  const rows = counted.length ? table(file, 'Calendar').filter((row) => row.Space === plan.id && row.Date <= date && book.of(row.ID)?.state === 'done') : [];
+  return rows.filter((row) => row.Action === 'Bank match').flatMap((paid) => {
+    const doc = documentOf(file, { detail: paid.Detail }), product = doc?.Seller === plan.id && counted.find(({ name }) => name === doc.Description);
+    if (!product) return [];
+    const taken = rows.filter((row) => row.Action === 'Reservation' && row.Party === doc.Buyer && row.Date > paid.Date).map((row) => row.Detail.split(' · '))
+      .filter(([name, on]) => on?.slice(0, 7) === date.slice(0, 7) && Number(studio.classes.find((one) => one.name === name)?.price) > 0);
+    return [{ who: doc.Buyer, product: product.name, used: taken.length, aMonth: Number(product.aMonth) }];
+  });
+}
+
+/** Compares on the page "What I hold" of each member of usesOf how many classes of the month came out of their membership. */
+export async function compareUses(context, { plan, date }) {
+  const { book, t } = context;
+  for (const { who, product, used, aMonth } of usesOf(context, { plan, date })) {
+    const id = 'uses/' + plan.id + '/' + date + '/' + who;
+    if (book.of(id)?.state === 'done') continue;
+    const member = await memberOf(context, { line: { party: who }, plan });
+    await book.once(id, {
+      look: async () => null, // it only reads
+      act: () => member.step('reads that ' + used + ' of ' + aMonth + ' classes came out of "' + product + '"', async (app) => {
+        await app.press('Escape');
+        await app.tap(t('tabMoney'));
+        await app.idle();
+        await app.tap(t('sessionHoldingsTitle'));
+        const says = t('sessionHeldUsedThisMonth', { used, quota: aMonth });
+        if (!await soon(app, (words) => words.some((one) => one.includes(says)))) throw new Difference('the page does not say "' + says + '" but ' + (await app.words()).join('; '));
+        return { compared: { used, aMonth } };
+      }),
+    });
+  }
+}

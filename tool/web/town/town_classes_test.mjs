@@ -9,8 +9,9 @@ import path from 'node:path';
 import test from 'node:test';
 import { ACTS, wayOf } from './acts.mjs';
 import { Book } from './book.mjs';
-import { classIn, placesOf, sameName } from './classes.mjs';
+import { classIn, compareUses, placesOf, sameName, usesOf } from './classes.mjs';
 import { momentOf } from './moments.mjs';
+import { Difference } from './stops.mjs';
 
 const line = (more) => ({ business: 'BA', date: '2031-01-07', start: '18:30', end: '19:30', link: 'BA2031-01-07', ...more });
 const BOOKS = line({ id: 'E1', kind: 'Reservation', date: '2031-01-06', start: '10:15', party: 'Ada', detail: 'Stretch · 2031-01-07' });
@@ -103,4 +104,25 @@ test('a membership of the plan is sold as one, whatever else the business invoic
   const sale = line({ id: 'E5', kind: 'Document', party: 'Ada', detail: 'F1 · All month' });
   assert.ok(has(sale, [sale]));
   assert.ok(!has(sale, [sale], { ...PLAN, outfit: {} }));
+});
+
+test('a class with a price that is booked after the membership was paid comes out of it, and the member reads so', async (t) => {
+  const studio = { ...PLAN.outfit.studio, classes: [{ ...PLAN.outfit.studio.classes[0], price: '18.00' }], products: [{ name: 'All month', aMonth: '8' }] };
+  const plan = { ...PLAN, outfit: { studio } };
+  const Calendar = [['ID', 'Date', 'Space', 'Action', 'Party', 'Detail'], [
+    ['B0', '2031-01-06', 'BA', 'Reservation', 'Ada', 'Stretch · 2031-01-07'], ['M1', '2031-01-06', 'BA', 'Bank match', 'Ada', 'F1 · SEPA'],
+    ['B1', '2031-01-13', 'BA', 'Reservation', 'Ada', 'Stretch · 2031-01-14'], ['B2', '2031-01-14', 'BA', 'Reservation', 'Ada', 'Stretch · 2031-01-21'], ['B3', '2031-01-28', 'BA', 'Reservation', 'Ada', 'Stretch · 2031-02-04']]];
+  const right = scene(t, ['sessionHeldUsedThisMonth 2 8']);
+  right.context.file = { ...FILE, Calendar };
+  for (const [id] of Calendar[1]) if (id !== 'B2') right.book.write(id, { state: 'done', gave: {} });
+  const uses = (date, of = plan) => usesOf(right.context, { plan: of, date }).map(({ used }) => used);
+  assert.deepEqual([uses('2031-01-05'), uses('2031-01-06'), uses('2031-01-14')], [[], [0], [1]], 'B2 is a gap and takes nothing');
+  right.book.write('B2', { state: 'done', gave: {} });
+  assert.deepEqual(uses('2031-01-31'), [2]);
+  assert.deepEqual(uses('2031-01-31', { ...plan, outfit: { studio: { ...studio, classes: PLAN.outfit.studio.classes } } }), [0], 'a class without a price takes nothing');
+  await compareUses(right.context, { plan, date: '2031-01-31' });
+  assert.deepEqual(right.book.of('uses/BA/2031-01-31/Ada').gave.compared, { used: 2, aMonth: 8 });
+  const wrong = scene(t, ['sessionHeldUsedThisMonth 1 8']);
+  Object.assign(wrong.context, { file: right.context.file, book: right.book });
+  await assert.rejects(compareUses(wrong.context, { plan, date: '2031-01-30' }), Difference);
 });

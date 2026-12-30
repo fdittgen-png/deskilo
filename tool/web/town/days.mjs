@@ -4,7 +4,7 @@
 // person it belongs to. How a kind of line is done stands in ACTS (acts.mjs). A line without a way there, or one that
 // fails, is a gap with its reason in the table at the end (span.mjs), and the days go on; what ends them stands in stops.mjs.
 import { ACTS, isDone, wayOf } from './acts.mjs';
-import { compareMemberships } from './classes.mjs';
+import { compareMemberships, compareUses } from './classes.mjs';
 import { compareDay, comparedOn } from './compare.mjs';
 import { minuteOf, momentOf, standsOn } from './moments.mjs';
 import { needsOf } from './needs.mjs';
@@ -140,6 +140,7 @@ class Day {
     const e = await twice(context, async () => {
       await compareDay(context, { plan, date });
       await compareMemberships(context, { plan, date });
+      await compareUses(context, { plan, date });
     });
     if (e) this.count('figures', e);
   }

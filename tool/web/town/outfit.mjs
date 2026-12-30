@@ -12,8 +12,9 @@
 //
 //   {"studio": {"teacher": "Ada Moss", "room": "Studio", "places": "10",
 //    "classes": [{"name": "Yoga", "price": "18.00", "minutes": "60", "on": [{"weekday": "Tuesday", "minute": 1110}]}],
-//    "products": [{"name": "Month", "kind": "sessionProductKindMembership", "price": "89.00"}]}}
+//    "products": [{"name": "Month", "kind": "sessionProductKindMembership", "price": "89.00", "aMonth": "8"}]}}
 //
+// "aMonth" is there when a membership has so many classes a month; without it there is no limit, and the app counts none.
 // "leaveOut" are names that stand for no customer or supplier, "items" the price of each item with VAT in it. What the
 // app can read from a file is handed over as one; a person with sixty customers would do the same.
 import { open, pickTime, SAVE, readStatement, typeBankAccount, typeIdentity } from '../walk/ways.mjs';
@@ -179,13 +180,17 @@ async function openStudio({ book, t }, person, id, { teacher, room, otherRooms =
     await app.see(name);
   });
   await addRoom('room', room);
-  for (const { name, kind, price } of products) {
+  for (const { name, kind, price, aMonth } of products) {
     await once('product/' + name, 'sells "' + name + '" from now on', async (app) => {
       await open(app, inSetup, t('sessionProductsTitle'));
       await app.tap(t('sessionProductAdd'));
       await app.tap(t(kind));
       await app.fill(t('servicesName'), name);
       await app.fill(t('servicesPrice'), price);
+      if (aMonth) {
+        await app.tap(t('sessionProductQuotaMonth'));
+        await app.fill(t('sessionProductQuota'), aMonth);
+      }
       await app.tap(SAVE);
       await app.see(name);
     });

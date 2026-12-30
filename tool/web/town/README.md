@@ -44,7 +44,8 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
   booking at that time is checked in by the teacher. The teacher reads on the roster who came, and the owner sells a
   membership or a pass at the desk, which issues its invoice. Where the scenario has a class in another room than the
   timetable ("otherRooms" in the plan), the owner moves that one date in the calendar and publishes it before anybody books.
-  Once their payments are matched, the memberships have to be valid on the page of the clients. A class without a price takes
+  Once their payments are matched, the memberships have to be valid on the page of the clients, and where a membership has a
+  number of classes a month ("aMonth"), the page "What I hold" of the member has to say how many came out of it. A class without a price takes
   nothing from a membership. A sale that a stopped run began is looked for by its invoice, and nobody is sold what they hold and have not paid.
 - **rules.mjs** lets the members book ("membersBook") and says how a business asks for its money: the days to pay, the series of its credit notes, when reminders
   are due, and the passes it sells.
