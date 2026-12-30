@@ -23,6 +23,6 @@ const Map<WorkspaceFeature, FeatureManifestEntry> shellFeatureManifest = {
     surface: FeatureSurface.settings,
     tier: FeatureTier.platform,
     defaultOn: false,
-    since: 1521,
+    since: 1527,
   ),
 };
