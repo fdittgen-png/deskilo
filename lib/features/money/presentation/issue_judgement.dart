@@ -50,7 +50,7 @@ Future<IssueJudgement> judgeIssue(
   if (seller == null || buyer == null) {
     return (missing: draft.missing, gaps: const <ChannelGap>[]);
   }
-  if (!_mayGoElectronically(ref, workspaceId, ask.memberId, seller)) {
+  if (_sendingIsOff(ref, draft) || !_mayGoElectronically(ref, workspaceId, ask.memberId, seller)) {
     return (missing: draft.missing, gaps: const <ChannelGap>[]);
   }
   final gateway = await _gateway(ref);
@@ -63,6 +63,19 @@ Future<IssueJudgement> judgeIssue(
       iban: iban,
     ),
   );
+}
+
+/// Whether the check of the bill, [draft], says that no platform sends for this business, so that the sending service is not
+/// asked. Whoever may set the platform up reads its state in the database instead (`eInvoiceGatewayProvider`). A check that
+/// does not say leaves the question open, as does a page left meanwhile.
+bool _sendingIsOff(WidgetRef ref, IssueDraft draft) {
+  if (draft.sendingInUse != false) return false;
+  try {
+    return !ref.read(myPermissionsProvider).contains(WorkspacePermission.manageIntegrations);
+  } on Object catch (e, st) {
+    TraceLogger.instance.warn('money', 'who may set up the sending platform was not known', error: e, stackTrace: st);
+    return false;
+  }
 }
 
 /// Whether the bill of [memberId], sold by [seller], may go out electronically ([billMayGoElectronically]), so that the
