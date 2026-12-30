@@ -73,7 +73,7 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions) values
   (pg_temp.u(101), 'Returns A', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
    '{"services": true, "invoicing": true, "stockManagement": true, "stockLots": true, "stockTakeOut": true, "stockReturns": true}',
-   '{"member": ["viewStock"], "clerk": ["manageStock"]}'),
+   '{"member": ["viewStock"]}'),
   (pg_temp.u(102), 'Returns B', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(4),
    '{"services": true, "invoicing": true, "stockManagement": true, "stockReturns": true}', '{}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values

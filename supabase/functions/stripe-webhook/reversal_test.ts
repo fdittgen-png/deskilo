@@ -1,175 +1,185 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3905 -- a dispute or a refund at Stripe marks its online payment reversed:
-// the checkout session is found from the charge's payment intent with the key
-// of the workspace whose own secret signed the event. A charge of no session of
-// ours, an event no workspace signed and a test-mode event record nothing and
-// are acknowledged; a transient read failure asks for a redelivery.
+// A refund or a dispute at Stripe is kept on its online payment by Stripe's own
+// number: the checkout session is found from the payment intent with the key of
+// the workspace whose own secret signed the event, and the refunds and disputes
+// are read from Stripe's lists. A charge of no session of ours, an event no
+// workspace signed and a test-mode event record nothing and are acknowledged; a
+// passing failure asks for a redelivery.
 import { assertEquals } from "jsr:@std/assert@1";
+import { handle } from "./index.ts";
 import { handleReversal, ignoresTestEvent, isReversalEvent } from "./reversal.ts";
+import { intentsFake } from "../_shared/testing/intents_fake.ts";
+
+type Row = Record<string, unknown>;
 
 const SECRET = "whsec_ws1";
+const OURS = { workspace_id: "ws-1", config: { webhook_secret: SECRET, secret_key: "sk_live_1" } };
+const OTHER = { workspace_id: "ws-other", config: { webhook_secret: "whsec_other", secret_key: "sk_live_other" } };
 
-type Result = { data: unknown; error: { message: string } | null };
+/** The books with one payment of 100, captured unless [status] says other. */
+const books = (opts: { status?: string; order?: string; businesses?: Row[]; rpcErrors?: Record<string, string> } = {}) =>
+  intentsFake({
+    rows: [{ id: "i-1", provider: "stripe", order_id: opts.order ?? "cs_1", workspace_id: "ws-1", status: opts.status ?? "captured" }],
+    credentials: OURS.config,
+    businesses: opts.businesses ?? [OTHER, OURS],
+    rpcErrors: opts.rpcErrors,
+  });
 
-function fakeAdmin(opts: { credentials?: Result; rpc?: Result } = {}) {
-  const calls: Array<{ name: string; args: Record<string, unknown> }> = [];
-  const admin = {
-    from() {
-      const chain = {
-        select: () => chain,
-        eq: () =>
-          Promise.resolve(
-            opts.credentials ?? {
-              data: [
-                { workspace_id: "ws-other", config: { webhook_secret: "whsec_other", secret_key: "sk_live_other" } },
-                { workspace_id: "ws-1", config: { webhook_secret: SECRET, secret_key: "sk_live_1" } },
-              ],
-              error: null,
-            },
-          ),
-      };
-      return chain;
-    },
-    rpc(name: string, args: Record<string, unknown>) {
-      // asked before every booking: the business is still here
-      if (name === "payment_late_note_v1") return Promise.resolve({ data: false, error: null });
-      calls.push({ name, args });
-      return Promise.resolve(opts.rpc ?? { data: "reversed", error: null });
-    },
-  };
-  return { admin, calls };
+/** Stripe as it answers: each list by its path, a number is a status without a
+ * body. `asked` holds each path with the key it was asked with. */
+function stripe(lists: { sessions?: Row[] | number; refunds?: Row[] | number; disputes?: Row[] | number } = {}, refuses: string[] = []) {
+  const asked: string[] = [];
+  const fetchFn = ((input: string, init?: RequestInit) => {
+    const path = new URL(input).pathname;
+    const key = new Headers(init?.headers).get("authorization")?.replace("Bearer ", "") ?? "";
+    asked.push(`${path} ${key}`);
+    if (refuses.includes(key)) return Promise.resolve(new Response("", { status: 403 }));
+    const answer = path.endsWith("/sessions")
+      ? lists.sessions ?? [{ id: "cs_1" }]
+      : path.endsWith("/refunds")
+      ? lists.refunds ?? []
+      : path.endsWith("/disputes")
+      ? lists.disputes ?? []
+      : [];
+    return Promise.resolve(typeof answer === "number" ? new Response("", { status: answer }) : Response.json({ data: answer }));
+  }) as unknown as typeof fetch;
+  return { fetchFn, asked };
 }
 
-const dispute = (over: Record<string, unknown> = {}) => ({
-  type: "charge.dispute.created",
-  livemode: true,
-  data: { object: { id: "dp_1", object: "dispute", charge: "ch_1", payment_intent: "pi_1", amount: 1200, currency: "eur" } },
-  ...over,
+const refund = (id: string, amount: number, status = "succeeded") => ({ id, object: "refund", payment_intent: "pi_1", amount, currency: "eur", status, created: 1767225600 });
+const dispute = (status = "needs_response", over: Row = {}) => ({ id: "dp_1", object: "dispute", charge: "ch_1", payment_intent: "pi_1", amount: 1200, currency: "eur", status, ...over });
+const charge = { id: "ch_1", object: "charge", payment_intent: "pi_1", amount_refunded: 500, currency: "eur" };
+const event = (type: string, object: Row, over: Row = {}) => ({ type, livemode: true, data: { object }, ...over });
+const opened = (over: Row = {}) => event("charge.dispute.created", dispute(), over);
+
+/** One report of Stripe, signed with [secret]. */
+const run = async (f: ReturnType<typeof books>, e: Row, s = stripe(), secret = SECRET, env: Record<string, string> = {}) =>
+  (await handleReversal(e, (one) => Promise.resolve(one === secret), { admin: () => f.admin, env: (n) => env[n], fetch: s.fetchFn })).status;
+
+Deno.test("the events of refunds and disputes that are handled", () => {
+  for (const t of ["refund.created", "refund.updated", "refund.failed", "charge.refunded"]) assertEquals(isReversalEvent(t), true, t);
+  for (const t of ["created", "updated", "closed", "funds_withdrawn", "funds_reinstated"]) assertEquals(isReversalEvent(`charge.dispute.${t}`), true, t);
+  for (const t of ["charge.succeeded", "checkout.session.completed", "payout.paid", undefined]) assertEquals(isReversalEvent(t), false);
 });
 
-const sessions = (ids: string[], status = 200) => () =>
-  Promise.resolve(new Response(JSON.stringify({ data: ids.map((id) => ({ id })) }), { status }));
+Deno.test("20 and 30 are two refunds, also for a webhook that sends only charge.refunded, and twice changes nothing", async () => {
+  const f = books();
+  assertEquals(await run(f, event("charge.refunded", charge), stripe({ refunds: [refund("re_1", 2000)] })), 200);
+  const both = stripe({ refunds: [refund("re_2", 3000), refund("re_1", 2000)] });
+  for (let i = 0; i < 2; i++) assertEquals(await run(f, event("charge.refunded", charge), both), 200);
+  assertEquals(f.kept(), ["refund re_1 done 2000 EUR", "refund re_2 done 3000 EUR"]);
+  assertEquals(f.rows[0].status, "reversed");
+  assertEquals(both.asked.slice(0, 3), ["/v1/checkout/sessions sk_live_1", "/v1/refunds sk_live_1", "/v1/disputes sk_live_1"]);
+});
 
-const run = (
-  fake: ReturnType<typeof fakeAdmin>,
-  event: Record<string, unknown>,
-  fetchFn: typeof fetch,
-  secret = SECRET,
-  env: Record<string, string> = {},
-) =>
-  handleReversal(
-    event,
-    (s) => Promise.resolve(s === secret),
-    // deno-lint-ignore no-explicit-any
-    { admin: () => fake.admin as any, env: (n) => env[n], fetch: fetchFn },
-  );
+Deno.test("a refund that fails afterwards: the payment stands again", async () => {
+  const f = books();
+  await run(f, event("refund.created", refund("re_1", 2000, "pending")), stripe({ refunds: [refund("re_1", 2000, "pending")] }));
+  assertEquals([f.kept(), f.rows[0].status], [["refund re_1 open 2000 EUR"], "reversed"]);
+  assertEquals(await run(f, event("refund.failed", refund("re_1", 2000, "failed")), stripe({ refunds: [refund("re_1", 2000, "failed")] })), 200);
+  assertEquals([f.kept(), f.rows[0].status], [["refund re_1 failed 2000 EUR"], "captured"]);
+});
 
-Deno.test("the reversal event types recorded", () => {
-  for (const t of ["charge.dispute.created", "charge.refunded"]) assertEquals(isReversalEvent(t), true);
-  for (const t of ["charge.succeeded", "checkout.session.completed", "payout.paid", undefined]) {
-    assertEquals(isReversalEvent(t), false);
+Deno.test("a dispute that is won gives the payment back, one that is lost does not; its fee is kept once", async () => {
+  const fee = { balance_transactions: [{ id: "txn_1", fee: 1500, currency: "eur" }] };
+  for (const [state, payment] of [["won", "captured"], ["lost", "reversed"]]) {
+    const f = books();
+    assertEquals(await run(f, opened(), stripe({ disputes: [dispute()] })), 200);
+    assertEquals(f.rows[0].status, "reversed");
+    const s = stripe({ disputes: [dispute(state, fee)] });
+    for (const type of ["charge.dispute.funds_withdrawn", "charge.dispute.closed"]) assertEquals(await run(f, event(type, dispute(state, fee)), s), 200);
+    assertEquals([f.kept(), f.rows[0].status], [[`dispute dp_1 ${state} 1200 EUR`, "fee txn_1 done 1500 EUR"], payment]);
   }
 });
 
-Deno.test("a dispute marks the payment of its checkout session reversed, with the signing workspace's key", async () => {
-  const fake = fakeAdmin();
-  const seen: Array<{ url: string; key: string }> = [];
-  const fetchFn = ((url: string, init?: RequestInit) => {
-    seen.push({ url, key: String((init?.headers as Record<string, string>)?.Authorization ?? "") });
-    return sessions(["cs_1"])();
-  }) as unknown as typeof fetch;
-  const res = await run(fake, dispute(), fetchFn);
-  assertEquals(res.status, 200);
-  assertEquals(seen.length, 1);
-  assertEquals(seen[0].url.includes("payment_intent=pi_1"), true);
-  assertEquals(seen[0].key, "Bearer sk_live_1");
-  assertEquals(fake.calls, [{
-    name: "mark_payment_reversed",
-    args: { p_provider: "stripe", p_order_id: "cs_1", p_reason: "charge.dispute.created 12.00 EUR" },
-  }]);
+Deno.test("a refund before its payment is kept, and the payment is there too", async () => {
+  const f = books({ status: "created" });
+  assertEquals(await run(f, event("refund.created", refund("re_1", 2000)), stripe({ refunds: [refund("re_1", 2000)] })), 200);
+  assertEquals([f.kept(), f.rows[0].status], [["refund re_1 done 2000 EUR"], "created"]);
+  const body = JSON.stringify(event("checkout.session.completed", { id: "cs_1", payment_status: "paid", payment_intent: "pi_1", amount_total: 10000 }));
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`1000.${body}`)));
+  const signature = `t=1000,v1=${[...mac].map((b) => b.toString(16).padStart(2, "0")).join("")}`;
+  const paid = await handle(new Request("http://x", { method: "POST", body, headers: { "stripe-signature": signature } }),
+    { admin: () => f.admin, env: () => undefined, nowS: () => 1000, fetch: stripe().fetchFn });
+  assertEquals(paid.status, 200);
+  assertEquals(f.rpcCalls.filter((c) => c.name === "settle_online_payment").map((c) => c.args.p_amount_cents), [10000]);
+  assertEquals([f.kept(), f.rows[0].status], [["refund re_1 done 2000 EUR"], "reversed"]);
 });
 
-Deno.test("a refund made at Stripe marks the payment reversed", async () => {
-  const fake = fakeAdmin();
-  const event = {
-    type: "charge.refunded",
-    livemode: true,
-    data: { object: { id: "ch_1", object: "charge", payment_intent: "pi_1", amount_refunded: 500, currency: "eur" } },
-  };
-  assertEquals((await run(fake, event, sessions(["cs_1"]) as unknown as typeof fetch)).status, 200);
-  assertEquals(fake.calls.map((c) => [c.args.p_order_id, c.args.p_reason]), [["cs_1", "charge.refunded 5.00 EUR"]]);
+Deno.test("lists Stripe refuses for good: what the event itself says is kept", async () => {
+  const refused = () => stripe({ refunds: 403, disputes: 403 });
+  const f = books();
+  assertEquals(await run(f, event("refund.created", refund("re_1", 2000)), refused()), 200);
+  assertEquals(await run(f, opened(), refused()), 200);
+  assertEquals(f.kept(), ["refund re_1 done 2000 EUR", "dispute dp_1 open 1200 EUR"]);
+  // a charge names only a sum: one record, its amount not reported
+  const g = books();
+  assertEquals(await run(g, event("charge.refunded", charge), refused()), 200);
+  assertEquals([g.kept(), g.rows[0].status], [["refund - done ?"], "reversed"]);
+  assertEquals(g.rpcCalls.map((c) => c.args.p_reason), ["charge.refunded 5.00 EUR"]);
 });
 
-Deno.test("a charge of no session of ours records nothing and is acknowledged", async () => {
-  const fake = fakeAdmin();
-  assertEquals((await run(fake, dispute(), sessions([]) as unknown as typeof fetch)).status, 200);
-  assertEquals(fake.calls, []);
+Deno.test("a passing failure asks for a redelivery and keeps nothing", async () => {
+  for (const s of [stripe({ refunds: 503 }), stripe({ disputes: 429 }), stripe({ sessions: 503 })]) {
+    const f = books();
+    assertEquals(await run(f, opened(), s), 500);
+    assertEquals(f.rpcCalls, []);
+  }
+  assertEquals(await run(books({ rpcErrors: { payment_adjustment_put_v1: "at rest" } }), opened(), stripe({ disputes: [dispute()] })), 500);
 });
 
-Deno.test("an event no workspace signed records nothing and is acknowledged", async () => {
-  const fake = fakeAdmin();
-  assertEquals((await run(fake, dispute(), sessions(["cs_1"]) as unknown as typeof fetch, "whsec_nobody")).status, 200);
-  assertEquals(fake.calls, []);
+Deno.test("a session whose attempt does not know it yet asks for a redelivery; an attempt of another installation does not", async () => {
+  const id = "00000000-0000-4000-8000-000000005743";
+  const f = books({ order: "pending:5743" });
+  const named = stripe({ sessions: [{ id: "cs_1", metadata: { deskilo_intent: id } }] });
+  assertEquals(await run(f, opened(), named), 200);
+  f.rows[0].id = id;
+  assertEquals(await run(f, opened(), named), 503);
+  // an attempt that knows its session already is not this session's
+  f.rows[0].order_id = "cs_other";
+  assertEquals(await run(f, opened(), named), 200);
+  assertEquals(f.kept(), []);
 });
 
-Deno.test("a test-mode reversal records nothing", async () => {
-  const fake = fakeAdmin();
-  assertEquals((await run(fake, dispute({ livemode: false }), sessions(["cs_1"]) as unknown as typeof fetch)).status, 200);
-  assertEquals(fake.calls, []);
+Deno.test("nothing of ours: no session, no known session, no workspace signed it, or a test-mode event", async () => {
+  const f = books();
+  assertEquals(await run(f, opened(), stripe({ sessions: [] })), 200);
+  assertEquals(await run(f, opened(), stripe({ sessions: [{ id: "cs_unknown" }] })), 200);
+  assertEquals(await run(f, opened(), stripe(), "whsec_nobody"), 200);
+  assertEquals(await run(f, opened({ livemode: false })), 200);
+  assertEquals(f.rpcCalls, []);
 });
 
 Deno.test("a key Stripe refuses asks for a redelivery, never a lost reversal", async () => {
-  const fake = fakeAdmin();
-  assertEquals((await run(fake, dispute(), sessions([], 401) as unknown as typeof fetch)).status, 500);
-  assertEquals(fake.calls, []);
+  const f = books();
+  assertEquals(await run(f, opened(), stripe({ sessions: 401 })), 500);
+  assertEquals(f.rpcCalls, []);
 });
 
-Deno.test("two workspaces share the signing secret: the next one's key finds the session", async () => {
-  const fake = fakeAdmin({
-    credentials: {
-      data: [
-        { workspace_id: "ws-a", config: { webhook_secret: SECRET, secret_key: "sk_live_a" } },
-        { workspace_id: "ws-b", config: { webhook_secret: SECRET, secret_key: "sk_live_b" } },
-      ],
-      error: null,
-    },
-  });
-  const fetchFn = ((_url: string, init?: RequestInit) => {
-    const key = String((init?.headers as Record<string, string>)?.Authorization ?? "");
-    return key === "Bearer sk_live_b" ? sessions(["cs_1"])() : sessions([], 403)();
-  }) as unknown as typeof fetch;
-  assertEquals((await run(fake, dispute(), fetchFn)).status, 200);
-  assertEquals(fake.calls.map((c) => c.args.p_order_id), ["cs_1"]);
+Deno.test("two workspaces share the signing secret: the one whose key finds the session also reads its lists", async () => {
+  const f = books({ businesses: [
+    { workspace_id: "ws-a", config: { webhook_secret: SECRET, secret_key: "sk_live_a" } },
+    { workspace_id: "ws-1", config: { webhook_secret: SECRET, secret_key: "sk_live_b" } },
+  ] });
+  const s = stripe({ disputes: [dispute()] }, ["sk_live_a"]);
+  assertEquals(await run(f, opened(), s), 200);
+  assertEquals(f.kept(), ["dispute dp_1 open 1200 EUR"]);
+  assertEquals(s.asked.at(-1), "/v1/disputes sk_live_b");
 });
 
-Deno.test("an installation on the environment's secret and key records the reversal", async () => {
-  const fake = fakeAdmin({ credentials: { data: [], error: null } });
-  const res = await run(fake, dispute(), sessions(["cs_1"]) as unknown as typeof fetch, "whsec_env", {
-    STRIPE_WEBHOOK_SECRET: "whsec_env",
-    STRIPE_SECRET_KEY: "sk_live_env",
-  });
-  assertEquals(res.status, 200);
-  assertEquals(fake.calls.map((c) => c.args.p_order_id), ["cs_1"]);
+Deno.test("an installation on the environment's secret and key keeps the dispute", async () => {
+  const f = books({ businesses: [] });
+  const env = { STRIPE_WEBHOOK_SECRET: "whsec_env", STRIPE_SECRET_KEY: "sk_live_env" };
+  assertEquals(await run(f, opened(), stripe(), "whsec_env", env), 200);
+  assertEquals(f.kept(), ["dispute dp_1 open 1200 EUR"]);
 });
 
-Deno.test("a reversal before its capture is recorded asks for a redelivery", async () => {
-  const fake = fakeAdmin({ rpc: { data: "created", error: null } });
-  assertEquals((await run(fake, dispute(), sessions(["cs_1"]) as unknown as typeof fetch)).status, 503);
-});
-
-Deno.test("a transient session read failure asks for a redelivery", async () => {
-  const fake = fakeAdmin();
-  assertEquals((await run(fake, dispute(), sessions([], 503) as unknown as typeof fetch)).status, 500);
-  assertEquals(fake.calls, []);
-});
-
-Deno.test("with test payments on, a test-mode reversal is recorded", async () => {
-  const fake = fakeAdmin();
-  const on = { DESKILO_ALLOW_TEST_PAYMENTS: "true" };
-  const res = await run(fake, dispute({ livemode: false }), sessions(["cs_1"]) as unknown as typeof fetch, SECRET, on);
-  assertEquals(res.status, 200);
-  assertEquals(fake.calls.length, 1);
+Deno.test("with test payments on, a test-mode dispute is kept", async () => {
+  const f = books();
+  assertEquals(await run(f, opened({ livemode: false }), stripe(), SECRET, { DESKILO_ALLOW_TEST_PAYMENTS: "true" }), 200);
+  assertEquals(f.kept().length, 1);
 });
 
 Deno.test("a test-mode event is ignored only while test payments are off", () => {

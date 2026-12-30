@@ -216,10 +216,11 @@ const Map<String, ({int allowed, String reason})> classifiedLiterals = {
         'the English-speaking spaces, not application interface labels',
   ),
   'lib/core/diagnostics/doctor_english.dart': (
-    // 30: the five answers about the read and write rights and the three about
-    // the jobs of the database are findings of the same kind, worded for the
-    // panel by instanceDoctorGrants* and instanceDoctorJobs*
-    allowed: 30,
+    // 31: the five answers about the read and write rights, the three about
+    // the jobs of the database and the one about a business that moved and is
+    // here again are findings of the same kind, worded for the panel by
+    // instanceDoctorGrants*, instanceDoctorJobs* and instanceDoctorMovedBack*
+    allowed: 31,
     reason: "the operator's English: what the command line and the support "
         'bundle print for a typed doctor finding; the panel words the same '
         'findings from the ARB catalogue (instanceDoctor*) in the '

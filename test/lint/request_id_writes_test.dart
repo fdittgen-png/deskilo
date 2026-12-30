@@ -57,8 +57,6 @@ const _withoutRequestId = <String, String>{
   'request_invoice_issue': _toDo,
   'request_invoice_void': _toDo,
   'request_invoice_writeoff': _refusedByState, // an invoice already cancelled or mapped is refused
-  'request_matrix_change': _toDo,
-  'request_matrix_permission': _toDo,
   'request_payment_term_profile_change': _toDo,
   'request_payment_terms_change': _toDo,
   'request_quota_extension': _toDo,

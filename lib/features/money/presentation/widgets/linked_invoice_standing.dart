@@ -15,14 +15,15 @@ import '../../domain/billing_party_link.dart';
 import '../../providers/credit_providers.dart' show invoicingBusinessProvider;
 import '../../providers/linked_invoice_providers.dart';
 import '../screens/money_view_data.dart';
+import 'linked_became_note.dart';
 import 'linked_delivery.dart';
 
 /// One business an invoice can be sent to, and whether the customer is linked with others too.
 typedef _Target = ({String id, String name, bool ofSeveral});
 
-/// Where an invoice stands: the businesses it can be sent [to], and when it was delivered to the [business] that has it, or
+/// Where an invoice stands: the businesses it can be sent [to], and its [own] delivery to the [business] that has it, or
 /// whose link has ended.
-typedef _Stand = ({LinkedStanding standing, List<_Target> to, String business, DateTime? deliveredAt});
+typedef _Stand = ({LinkedStanding standing, List<_Target> to, String business, LinkedInvoiceDelivery? own});
 
 /// Where [invoice] stands with the businesses its customer is linked with. Null without the right to issue invoices, for a
 /// customer without a link, and on a server that delivers nothing.
@@ -58,7 +59,7 @@ _Stand? _watchStanding(WidgetRef ref, Invoice invoice) {
         ),
     ],
     business: linkedBusinessName(ref, customer, linked, businessId: first?.businessId, business: has),
-    deliveredAt: own?.at,
+    own: own,
   );
 }
 
@@ -75,7 +76,7 @@ Future<void> _sendInvoice(BuildContext context, String invoiceId, _Target target
 /// linked with; nothing for any other.
 List<(String, String?, VoidCallback?)> linkedSendEntries(BuildContext context, WidgetRef ref, Invoice invoice) =>
     switch (_watchStanding(ref, invoice)) {
-      (standing: LinkedStanding.older, :final to, business: _, deliveredAt: _) => [
+      (standing: LinkedStanding.older, :final to, business: _, own: _) => [
         for (final target in to)
           (
             _keyOf('invoice-more-linked-send', to, target),
@@ -134,12 +135,18 @@ class _LinkedInvoiceStandingState extends ConsumerState<LinkedInvoiceStanding> {
     final l10n = context.l10n;
     final now = _watchStanding(ref, widget.invoice);
     if (now == null) return const SizedBox.shrink();
-    final (:standing, :to, :business, :deliveredAt) = now;
+    final (:standing, :to, :business, :own) = now;
     final dayOf = ref.watch(invoicingBusinessProvider).dayOf;
     return switch (standing) {
-      LinkedStanding.delivered => Text(
-        l10n.linkedDeliveredOn(business, appFormatOf(context).dates(DateShape.date).format(dayOf(deliveredAt!))),
-        key: const ValueKey('linked-invoice-delivered'),
+      LinkedStanding.delivered => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.linkedDeliveredOn(business, appFormatOf(context).dates(DateShape.date).format(dayOf(own!.at))),
+            key: const ValueKey('linked-invoice-delivered'),
+          ),
+          LinkedBecameNote(delivery: own, business: business),
+        ],
       ),
       LinkedStanding.notDelivered => Wrap(
         key: const ValueKey('linked-invoice-not-delivered'),

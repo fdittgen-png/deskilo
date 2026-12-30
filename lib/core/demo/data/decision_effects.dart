@@ -16,9 +16,7 @@
 // named in the audit.
 import 'dart:math';
 
-import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
-import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -27,7 +25,9 @@ import '../../codes/dk_code.dart';
 import '../demo_fixture.dart';
 import '../demo_spaces.dart';
 import 'demo_booking_refusal.dart';
+import 'demo_events_domain.dart';
 import 'demo_money.dart';
+import 'demo_workspace_domain.dart';
 import 'event_repository.dart';
 import 'money/demo_credit_note_refund.dart';
 import 'money/demo_payment_apply.dart' show demoInvoiceBalance, demoStillDue;
@@ -112,6 +112,7 @@ void wireDecisionEffects(
     ..beforeConfirming = ((e) {
       demoRefuseClosedPayment(money, e);
       _refuseWaitingWriteOff(money, e);
+      _refuseStaleRole(workspaces, e);
     })
     ..onDecided = (e, {required accepted}) async {
     endDemoDeal(e, money, accepted: accepted);
@@ -126,6 +127,7 @@ void wireDecisionEffects(
       await refusedJoin(e);
       return;
     }
+    _roleAgreed(workspaces, e);
     switch (e.type) {
       case EventType.memberJoin:
         await memberStatus(e.subjectMemberId, MemberStatus.active);
@@ -159,6 +161,12 @@ void wireDecisionEffects(
     }
   };
 }
+
+/// A yes to a change of a role is refused once the change can no longer be made.
+void _refuseStaleRole(FakeWorkspaceRepository workspaces, WorkspaceEvent e) => workspaces.roleChanges?.beforeAgreed(e);
+
+/// A role changes once somebody agreed to it.
+void _roleAgreed(FakeWorkspaceRepository workspaces, WorkspaceEvent e) => workspaces.roleChanges?.agreed(e);
 
 /// A payout of a credit note is paid once it is approved; a part that waited counts then, and goes when it is refused or
 /// taken back.

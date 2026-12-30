@@ -35,6 +35,10 @@ enum DoctorWords {
 
   /// The jobs of the database; its first fact, a `JobCheck`, says which.
   jobs,
+
+  /// A business that moved away and is here again with a restored backup. Its facts: the name, the address where it lives now, and
+  /// whether it is at rest here already.
+  movedBack,
 }
 
 /// What the comparison of the read and write rights found: the first of the
@@ -73,6 +77,7 @@ enum DoctorProbe {
   appUrl,
   factDelivery,
   jobs,
+  movedBack,
 }
 
 /// How serious a finding is. [alarm] means people are affected right now.

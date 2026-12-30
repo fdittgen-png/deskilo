@@ -6,7 +6,7 @@
 // invoicing of his own business, a payment of EUR 300.00 is recorded against
 // it, and what is left owed to him and by him reads as the scenario states:
 // EUR 642.00 invoiced, EUR 342.00 left on it, EUR 60.00 on the other open
-// invoice (EUR 402.00 to collect in all), the paid one gone from the list, and
+// invoice (EUR 417.00 to collect in all), the paid one gone from the list, and
 // the printer's EUR 120.00 to pay. The figures are arithmetic fixtures, not a
 // tax treatment of any jurisdiction.
 import 'dart:async';
@@ -297,7 +297,7 @@ void main() {
   });
 
   test('after EUR 300.00 is paid on it, EUR 342.00 is left on the new '
-      'invoice and Bruno\'s business is owed EUR 402.00; the paid invoice is '
+      'invoice and Bruno\'s business is owed EUR 417.00; the paid invoice is '
       'not owed and the printer is owed EUR 120.00', () async {
     final quote = await theQuote();
     final prep = (await commands.prepareConversion(
@@ -346,8 +346,8 @@ void main() {
     expect(summary.rows.single.currency, 'EUR');
     expect(
       summary.rows.single.toCollectCents,
-      34200,
-      reason: 'what is left of the converted quote',
+      34200 + 1500,
+      reason: 'what is left of the converted quote, and the invoice Lindner Beratung refused',
     );
     expect(
       summary.rows.single.declaredCents,
@@ -356,12 +356,12 @@ void main() {
     );
     expect(
       summary.rows.single.receivableCents,
-      34200 + 6000,
-      reason: 'the 402.00 Me shows to collect, the declared 60.00 included',
+      34200 + 1500 + 6000,
+      reason: 'the 417.00 Me shows to collect, the declared 60.00 included',
     );
     expect(
       summary.rows.single.invoices,
-      2,
+      3,
       reason: 'the paid invoice is not owed',
     );
     expect(owed.single.remainingCents, 12000);

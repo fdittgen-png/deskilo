@@ -104,6 +104,7 @@ final Map<String, _Row> _inventory = {
     'and knowing it costs every person a server read',
   ),
   'I3': _in('assistantAccess'),
+  'I4': _in('oldRecords'),
   // The member's own work in this business: the "Yours" section, last.
   'Y1': _in('placeOffers'),
   'Y2': _in('lostBookings'),

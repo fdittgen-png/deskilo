@@ -3311,14 +3311,38 @@ Une entreprise liée qui vous fournit vous envoie sa facture directement. Person
 
 **Bon à savoir**
 
-- **À vérifier** nomme ce qu’il faut regarder : une autre facture avec ce numéro est déjà là, le numéro fiscal n’est pas celui que vous avez enregistré, ou la facture est arrivée deux fois avec des comptes à payer différents. Vous pouvez tout de même reprendre la facture.
+- **À vérifier** nomme ce qu’il faut regarder : une autre facture avec ce numéro est déjà là (si elle est presque identique, ce qui diffère est nommé), le numéro fiscal n’est pas celui que vous avez enregistré, ou la facture est arrivée deux fois avec des comptes à payer différents. Vous pouvez tout de même reprendre la facture.
 - **Nouveau compte.** L’application dit **Nouveau compte. Demandez à … avant de payer** avec le nom de l’entreprise quand vous n’avez encore décidé d’aucune facture de cette entreprise avec ce compte. Demandez par un moyen que vous connaissez déjà, pas avec les coordonnées de la facture. **Écrire** envoie un message à l’entreprise : la facture reste ouverte telle que vous l’avez laissée, et **Ouvrir la conversation** vous y conduit. La fiche du fournisseur n’est pas modifiée. La mention figure aussi sur la page de l’achat jusqu’à son approbation ou son refus.
 - **Un avoir** s’ouvre avec la facture qu’il corrige. Si l’application ne trouve chez vous aucune facture approuvée, choisissez-la sous **Quelle facture corrige-t-il ?**. Enregistrez-le ensuite comme dans [Enregistrer l'avoir d'un fournisseur](#enregistrer-lavoir-dun-fournisseur).
 - **Reprise une seule fois.** Si quelqu’un a été plus rapide, l’application le dit et ouvre ce brouillon.
 - **Sans le droit d’enregistrer des achats** (**Saisir les factures fournisseur**), vous pouvez lire la facture, et une personne qui gère les achats la reprend. Pour la voir, il vous faut **Consulter les finances de l'espace**.
-- Rien n’est approuvé, comptabilisé ni payé tout seul, et le vendeur n’apprend pas ce que vous faites de la facture.
+- Rien n’est approuvé, comptabilisé ni payé tout seul. Le vendeur n’apprend pas ce que vous faites de la facture, sauf si vous activez qu’il soit prévenu d’un refus : voir [Refuser une facture et prévenir le fournisseur](#refuser-une-facture-et-prévenir-le-fournisseur).
 
 **Voir aussi:** [Envoyer une facture directement à une entreprise liée](#envoyer-une-facture-directement-à-une-entreprise-liée) · [Travailler avec une entreprise liée](#travailler-avec-une-entreprise-liée) · [Une facture fournisseur, de la saisie à l'approbation](#une-facture-fournisseur-de-la-saisie-à-lapprobation)
+
+<!-- anchor: user.money.purchases.refusal -->
+### Refuser une facture et prévenir le fournisseur
+
+**Public:** Administrateur·rice · Propriétaire
+
+Une facture d’une entreprise liée est fausse, et le fournisseur doit pouvoir lire pourquoi sans que vous l’appeliez. Un interrupteur au lien s’en charge. Il est désactivé au départ.
+
+**Étapes**
+
+1. Ouvrez le fournisseur et choisissez **Gérer** sous **Entreprise liée**.
+2. Activez **Prévenir … quand vous refusez une facture** ; le nom du fournisseur y figure.
+3. Si une facture est fausse, ouvrez **Factures électroniques reçues** depuis [Comptabilité et TVA](https://fdittgen-png.github.io/deskilo/#/money/accounting), cherchez-la sous **Factures fournisseurs** et touchez **Rejeter**.
+4. Écrivez le **Motif**. Avant le bouton, vous lisez **Le fournisseur lira ce motif.** Touchez ensuite **Rejeter**.
+
+**Bon à savoir**
+
+- **Ce que le fournisseur lit.** Votre motif et le jour, et si une facture a été ouverte. Rien d’autre n’est jamais dit : ni qui l’a refusée, ni si une facture est comptabilisée ou payée.
+- **À partir de quand.** À partir de l’activation. Ce que vous avez refusé avant n’est pas dit, et le fournisseur n’apprend si une facture a été ouverte que pour celles qui arrivent ensuite. Un refus qui a été dit reste chez le fournisseur, même si vous désactivez l’interrupteur ou si le lien prend fin.
+- **Tant que c’est désactivé,** le fournisseur lit **Remise** pour chaque facture, que vous l’ayez ouverte, refusée, ou ni l’un ni l’autre.
+- **Refusez avant de reprendre.** Une facture qui est déjà un achat chez vous ne peut plus y être rejetée, et un rejet ne se retire pas. Le fournisseur corrige une facture refusée par un avoir et en envoie une nouvelle.
+- **Qui peut le faire.** Il vous faut **Approuver les dépenses** et **Consulter les finances de l’espace**. L’interrupteur n’est là que si votre entreprise a **Factures électroniques reçues**, c’est-à-dire avec **Factures** et **Remise des factures au client** dans les [Fonctionnalités](https://fdittgen-png.github.io/deskilo/#/features). S’il est déjà activé, il reste jusqu’à ce que vous le désactiviez. Pour une entreprise sur un autre serveur, cet interrupteur n’existe pas.
+
+**Voir aussi:** [Une facture d’une entreprise liée](#une-facture-dune-entreprise-liée) · [Factures électroniques reçues](#factures-électroniques-reçues) · [Travailler avec une entreprise liée](#travailler-avec-une-entreprise-liée)
 
 <!-- anchor: user.money.purchases.category -->
 ### La catégorie d'une facture fournisseur
@@ -3958,6 +3982,7 @@ Lorsqu’un client, un fournisseur ou un enseignant est une entreprise qui utili
 - **Écrire.** **Écrire** sur la fiche envoie un message à la personne qui a accepté le lien. Le menu d’une facture, d’une commande ou d’une facture fournisseur le propose aussi ; le message commence alors par le numéro du document.
 - **Affaires avec ce client.** La fiche d’un client affiche **Doit** (ce qui reste dû, avant les paiements pas encore rapprochés), **Commandes en cours** (brouillons et confirmées) et **Nouveau**, qui commence un devis, une commande ou une facture pour ce client.
 - **Commandes d’une entreprise liée.** Au lien d’un client ou d’un fournisseur, un interrupteur reprend automatiquement ce que cette entreprise envoie sur les commandes. Il est désactivé au départ : voir [Reprendre automatiquement ce qu’une entreprise liée envoie](#reprendre-automatiquement-ce-quune-entreprise-liée-envoie).
+- **Factures refusées.** Au lien d’un fournisseur, un second interrupteur prévient cette entreprise quand vous refusez une de ses factures, et lui dit pourquoi. Il est désactivé au départ : voir [Refuser une facture et prévenir le fournisseur](#refuser-une-facture-et-prévenir-le-fournisseur).
 - **Ce que vous louez.** Si une entreprise vous a comme client lié, **Entreprises liées** affiche sous **Ce que vous louez aux entreprises liées** chaque place réservée en location ou avec des frais de location, l’horaire et le montant facturé, à partir du jour où le lien a été confirmé. Il faut le droit de gérer les achats.
 - Demander requiert le droit de gérer les clients facturés pour un client, les achats pour un fournisseur et les prestations pour un enseignant.
 - Un code mal saisi, utilisé, expiré ou révoqué est refusé avec les mêmes mots. Redemander après une réponse perdue ne demande qu’une fois ; après un refus, utilisez un nouveau code.
@@ -4250,10 +4275,35 @@ Votre client est une entreprise liée, et votre facture doit y arriver sans pass
 - **L'avoir suit sa facture.** Il va à l'entreprise qui a la facture, et l'application ne pose pas la question une seconde fois.
 - **Quand le lien a pris fin.** L'entreprise garde la facture qu'elle a. Un avoir sur cette facture affiche **Ne va pas à … : la liaison a pris fin**, avec le nom de l'entreprise, et ne va à aucune autre. Envoyez-le en PDF.
 - **Plusieurs factures à la fois.** Chaque client a sa propre ligne, et les factures sont remises l'une après l'autre. Celles qui n'ont pas été remises sont nommées.
-- Vous voyez que la facture a été remise, et rien d'autre : si l'autre entreprise l'a lue, approuvée ou payée, c'est elle qui vous le dit.
+- Sous **Remise à**, un mot dit ce que la facture est devenue : voir [Ce qu’est devenue une facture envoyée](#ce-quest-devenue-une-facture-envoyée). Si elle est approuvée ou payée, c’est l’autre entreprise qui vous le dit.
 - La ligne manque tant que le lien attend sa réponse. Une facture annulée ne peut pas être envoyée.
 
 **Voir aussi:** [Travailler avec une entreprise liée](#travailler-avec-une-entreprise-liée) · [Une facture client sans mois](#une-facture-client-sans-mois) · [Une facture d’une entreprise liée](#une-facture-dune-entreprise-liée)
+
+<!-- anchor: user.money.invoices.became -->
+### Ce qu’est devenue une facture envoyée
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous avez envoyé une facture à une entreprise liée et vous voulez savoir si elle est arrivée et si l’entreprise l’accepte.
+
+**Étapes**
+
+1. Ouvrez la facture. Sous **Remise à**, avec le nom et le jour, figure l’une de ces trois mentions :
+   - **Remise** : l’entreprise a la facture. Rien de plus n’est dit.
+   - **Ouverte par personne pour l’instant** : la facture est là-bas, et personne ne l’a ouverte jusqu’ici.
+   - **Refusée**, avec le jour : l’entreprise n’accepte pas la facture. Le motif qu’elle donne figure en dessous.
+2. Si la facture a été refusée et que l’entreprise a raison, corrigez-la : choisissez **Plus** → **Corrections** → **Émettre un avoir** et reprenez toute la facture (voir [Avoirs](#avoirs)). L’avoir va à la même entreprise.
+3. Écrivez une nouvelle facture avec les bons chiffres. Elle est remise comme toute autre.
+
+**Bon à savoir**
+
+- **Aucune des trois mentions ne dit que la facture est payée.** Vous ne voyez les paiements que dans votre propre entreprise.
+- **Remise** ne dit rien de plus. Vous le lisez aussi quand l’entreprise ne vous en dit pas davantage, même si elle a ouvert ou refusé la facture. C’est l’autre entreprise qui en décide, à son lien avec vous.
+- **Un refus ne change rien de lui-même.** La facture reste émise et ouverte jusqu’à ce que vous la corrigiez.
+- **Quand le lien a pris fin,** vous lisez toujours un refus qui a été dit avant. Un avoir affiche alors **Ne va pas à … : la liaison a pris fin**, avec le nom de l’entreprise. Envoyez-le autrement : ouvrez-le, enregistrez le PDF et transmettez-le vous-même.
+
+**Voir aussi:** [Envoyer une facture directement à une entreprise liée](#envoyer-une-facture-directement-à-une-entreprise-liée) · [Avoirs](#avoirs) · [Refuser une facture et prévenir le fournisseur](#refuser-une-facture-et-prévenir-le-fournisseur)
 
 <!-- anchor: user.money.invoices.standalone -->
 ### Une facture client sans mois
@@ -5152,6 +5202,18 @@ Vous voulez dire ce qu’est un article, combien il coûte, et si vous le vendez
 - **En cartons ou en paquets** : chaque paquet avec sa quantité, son prix et son code.
 - **En tailles ou en couleurs** : une ligne par taille ou couleur.
 - **Composé d’autres articles** : ce qui entre dedans, et combien.
+
+**L’exemple.** Sous les usages se trouve **Exemple** : ce que l’achat et la vente de cet article font au stock et à l’argent, calculé à partir de ce que contient le formulaire à ce moment. Avec une unité d’achat, deux arrivent ; sans elle, dix arrivent dans l’unité de comptage. Puis une pièce est vendue, et un de chaque lot, trois lots au plus. Chaque ligne dit ce qui reste en stock et ce que paie le client. Un article en tailles montre l’exemple pour une seule taille. Pour un article composé d’autres articles, le bloc énumère ce qui sort du stock quand il est vendu. L’exemple n’enregistre rien et ne déplace rien : seul **Enregistrer** le fait. Il est recalculé une demi-seconde après votre dernière modification.
+
+- **Gagné hors TVA** est ce que paie le client sans la TVA, moins ce que vous payez. Cette ligne n’apparaît que si le prix d’achat est connu, et seulement pour les personnes qui peuvent voir les finances. Une entreprise qui ne facture pas de TVA lit **Gagné**.
+- **Un lot coûte plus que ses pièces une par une** : vérifiez le prix du lot.
+- **Vous perdez de l’argent dessus** : le prix hors TVA est inférieur au prix d’achat. Cela aussi n’apparaît que pour les personnes qui peuvent voir les finances.
+- **Pas un nombre entier** : le lot contient une partie de l’unité de comptage, par exemple un tiers de rouleau, et le stock peut afficher beaucoup de décimales.
+- **En promotion aujourd’hui** : l’exemple utilise le prix de la promotion.
+
+Aucune de ces remarques ne vous arrête : vous pouvez tout de même enregistrer l’article. Si l’exemple ne peut pas être calculé, touchez **Réessayer**. Si un champ est illisible, le bloc le nomme.
+
+La caisse ne vend que des pièces à l’unité. Un lot se vend sur une facture, et si votre entreprise a une caisse, la ligne du lot le dit.
 
 **Le groupe.** Choisissez le **Groupe** de l’article : ce que dit le groupe va dans les champs, c’est-à-dire la façon de distinguer la marchandise, la durée de conservation, l’unité, le taux de TVA, l’unité de vente et, pour un nouvel article, son emplacement habituel. Si le groupe ne dit rien, le groupe au-dessus compte. Sous un tel champ figure **Du groupe Boissons**. Si vous changez la valeur, la ligne dit **Valeur propre** ; **Utiliser la valeur du groupe** y revient. Ce que vous avez saisi avant de choisir le groupe reste. Ce que le groupe apporte sans champ dans ce formulaire est indiqué sous lui.
 
@@ -7347,6 +7409,7 @@ Votre entreprise a des sites à l'étranger, dans un autre pays ou une autre dev
 - Dans Mes lieux, les maisons sont regroupées sous le nom de l'organisation : la tête d'abord, puis par pays.
 - Dans une maison, touchez le nom de l'entreprise en haut pour passer à une autre maison de l'organisation.
 - Les montants dans des devises différentes sont affichés côte à côte et jamais additionnés.
+- **Vue d’ensemble** met les chiffres des maisons côte à côte. Dès qu’il y a plus d’une maison, on lit sous **Totaux par devise** : **Comprend ce que ces entreprises se sont facturé entre elles.** Si une maison facture quelque chose à une autre, ce montant est dans le total et n’en est pas retiré.
 - La tête part en dernier : retirez d'abord les autres maisons.
 - Seul un propriétaire de l'entreprise et de la tête peut modifier l'organisation.
 
@@ -7656,6 +7719,30 @@ Un établissement peut déménager vers un autre serveur DesKilo. Si vous l’ou
 5. Appuyez sur **Voir l’établissement tel qu’il était** pour le consulter. Vous pouvez lire, pas modifier.
 
 Le propriétaire y trouve aussi l’accès à la page du déménagement.
+
+Quand le propriétaire accepte la suppression des anciennes données, la page indique le jour. Allez sur le nouveau serveur avant ce jour : ensuite, votre code ne fonctionne plus.
+
+<!-- anchor: user.workspace.old-records -->
+### Anciennes données sur ce serveur
+
+**Public:** Propriétaire
+
+Votre établissement a déménagé, et ses anciennes données sont encore sur l’ancien serveur. Vous décidez si elles sont supprimées. Sans votre accord, elles restent.
+
+1. Sur l’ancien serveur, ouvrez **Ce qui vous attend** et appuyez sur la ligne des anciennes données. Elle apparaît quelques jours avant la question du serveur.
+2. Si la page propose un fichier, appuyez sur **Enregistrer le fichier** ou **Je n’en ai pas besoin**. Il contient ce que seul l’ancien serveur sait : qui a lu quel enregistrement, et les paiements arrivés tard.
+3. Lisez ce qui part et ce qui reste. La page nomme le serveur à côté de votre établissement. Appuyez sur **Oui, les supprimer** ou **Non, les garder**.
+4. Pour un oui, saisissez le nom de l’établissement et confirmez avec votre second facteur.
+
+**Bon à savoir**
+
+- L’opérateur du serveur fixe après combien de jours vous êtes interrogé. Au départ, c’est 30.
+- Les anciennes données sont supprimées sept jours après votre oui, pendant la nuit. Jusque-là, **Retirer mon accord** les garde.
+- Après un non, elles restent, et la question revient plus tard.
+- Ce qui est supprimé ne peut pas être récupéré. L’ancien serveur garde le nom de l’établissement, où il est désormais et le jour du déménagement. Les partenaires y gardent les commandes qu’ils partagent avec vous.
+- Dès que la suppression commence, les codes de l’ancien serveur ne fonctionnent plus. Avant de dire oui, regardez sur le nouveau serveur qui n’est pas encore venu.
+
+**Voir aussi :** [Quand votre établissement a déménagé](#quand-votre-établissement-a-déménagé)
 
 <!-- anchor: user.workspace.member-before -->
 ### J’étais déjà membre
@@ -8930,7 +9017,7 @@ Vous voulez que les membres règlent une facture en cours en ligne, sur votre pr
 
 Les clés viennent du tableau de bord du prestataire : **Client ID**, **Secret**, **Environnement**, **ID du webhook** et **URL de retour** pour PayPal ; **Clé secrète**, **Secret de signature du webhook** et **URL de retour** pour Stripe ; **Clé API** et **URL de retour** pour Mollie et Wero. Gardez les clés de test et de production séparées : toutes les clés que vous saisissez doivent appartenir au même mode.
 
-Un espace réel n'encaisse qu'avec des clés de production : avec des clés de test, le paiement en ligne d'un membre est refusé. Pour Stripe, le point de terminaison du webhook écoute aussi **charge.dispute.created** et **charge.refunded** : un paiement que le prestataire annule (un remboursement ou une contestation) est alors marqué annulé, et vous corrigez le solde du membre. Tant qu'une personne qui voit les finances ne l'a pas marqué **Examiné** sous **Annulés par le prestataire** sur l'écran des paiements, l'aperçu indique combien d'annulations attendent.
+Un espace réel n'encaisse qu'avec des clés de production : avec des clés de test, le paiement en ligne d'un membre est refusé. Pour Stripe, le point de terminaison du webhook écoute aussi **charge.dispute.created** et **charge.refunded** : un paiement que le prestataire annule (un remboursement ou une contestation) est alors marqué annulé, et vous corrigez le solde du membre. Choisissez aussi **refund.created**, **refund.updated**, **refund.failed**, **charge.dispute.updated**, **charge.dispute.closed**, **charge.dispute.funds_withdrawn** et **charge.dispute.funds_reinstated** : chaque remboursement et chaque contestation est alors conservé avec son propre montant, et un paiement est de nouveau valable quand son remboursement a échoué ou que sa contestation a été gagnée. Un point de terminaison qui n'envoie que les deux premiers continue de fonctionner. Tant qu'une personne qui voit les finances ne l'a pas marqué **Examiné** sous **Annulés par le prestataire** sur l'écran des paiements, l'aperçu indique combien d'annulations attendent.
 
 Une installation qui ne fait que répéter les paiements peut définir `DESKILO_ALLOW_TEST_PAYMENTS=true` dans l'environnement de ses fonctions : les commandes s'ouvrent alors avec des clés de test et les événements en mode test sont traités ; ce réglage ne doit jamais être défini sur une installation qui encaisse de vrais paiements.
 
@@ -10008,10 +10095,11 @@ Vous trouvez les factures électroniques de vos fournisseurs au même endroit et
 
 **Bon à savoir**
 
-- Une facture adressée à une autre entreprise est mise de côté, tout comme une facture déjà présente : même fournisseur, même numéro. Elle y attend qu'une personne décide.
+- Une facture adressée à une autre entreprise est mise de côté, tout comme une facture déjà présente : la même une seconde fois, ou une facture dont vous avez saisi vous-même le numéro avec une facture de ce fournisseur. Elle y attend qu’une personne décide.
+- **Même numéro, mais pas la même.** Deux factures peuvent avoir le même numéro, le même jour et le même total et différer quand même, par exemple par l’échéance, les lignes ou les coordonnées bancaires. La seconde affiche alors **Même numéro que la facture du …, mais …** et nomme ce qui diffère. Rien n’a été mis de côté : les deux sont ici, et une personne décide laquelle est la bonne.
 - Un fichier illisible y reste avec sa raison : un PDF sans données de facture, un fichier endommagé, des totaux qui ne concordent pas. Enregistrez le fichier et saisissez la facture à la main.
 - Un PDF peut peser 10 Mo au plus. Si vous ajoutez à nouveau le même PDF, il n'est pas gardé deux fois.
-- Votre fournisseur n'apprend pas par DesKilo que vous avez rejeté une facture. Refusez-la aussi sur votre plateforme.
+- Un fournisseur qui est une entreprise liée n’apprend votre refus que si vous l’avez activé : voir [Refuser une facture et prévenir le fournisseur](#refuser-une-facture-et-prévenir-le-fournisseur). Tout autre fournisseur ne l’apprend pas par DesKilo. Refusez la facture aussi sur votre plateforme.
 - Qui voit les finances peut lire cette page sans s'occuper des connexions. Pour classer, rapprocher et rejeter, il faut aussi l'autorisation **Approuver les dépenses** : ce qui est arrivé attend qu'une personne ayant les deux ouvre la page.
 
 **Voir aussi:** [Recevoir les factures électroniques de vos fournisseurs](#recevoir-les-factures-électroniques-de-vos-fournisseurs) · [La plateforme de facturation électronique](#la-plateforme-de-facturation-électronique)

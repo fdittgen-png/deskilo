@@ -47,6 +47,7 @@ travels | bank_line_unreconciliations, bank_statement_lines, bank_statements, ou
 travels | till_deposit_matches, till_bill_payments | which movement or payment the money of the till went into
 travels | small_business_till_told | which limits its people have read to be passed only by the till
 travels | payment_intents, payment_reconciliation_checks, payment_reconciliation_runs | its bank lines and payments
+travels | payment_adjustments | what the payment provider paid back or disputed of its payments
 travels | payment_term_profiles, provider_fee_kinds, provider_payouts, provider_settlement_costs | its bank lines and payments
 travels | provider_settlement_reviews | its bank lines and payments
 travels | accounting_deliveries, accounting_export_profiles, accounting_maps, analytics_history | its books, taxes and filings
@@ -165,6 +166,7 @@ stays | me_meetings, personal_invoice_group_items, personal_invoice_groups | bel
 stays | platform_admins, presence, privacy_notice_acknowledgments | belongs to a person or an operator, not to one business
 stays | profile_birthdays, profiles, public_person_cards | belongs to a person or an operator, not to one business
 stays | workspace_creation_requests | belongs to a person or an operator, not to one business
+stays | business_old_records, business_names_kept | how far the old records of a business that left are, and the name its partners read
 stays | business_departures, business_move_codes, business_move_passes, business_move_tries, business_places | which businesses left this server or have a place on it, and who runs the switch
 stays | database_administrators, database_authority_audit, enrolled_installations | how this server works and whom it trusts
 stays | federation_inbox_receipts, federation_keys, identity_authority, identity_bindings | how this server works and whom it trusts

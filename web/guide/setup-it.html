@@ -626,6 +626,13 @@
 <li>Crei un nuovo codice per la persona giusta. I vecchi codici di questa scheda non valgono mai più, e ciò che è personale sul vecchio server non tornerà più.</li>
 </ol>
 <p><strong>Qualcun altro ha il codice di questa persona</strong> accanto a un nome significa che un altro account ha scritto il codice giusto del vecchio server. Chieda chi è arrivato e termini l’iscrizione se era la persona sbagliata.</p>
+<p><strong>I vecchi dati sul vecchio server</strong></p>
+<p>Dopo il trasferimento i dati restano sul vecchio server finché il proprietario non accetta che vengano cancellati. In <strong>Diagnostica</strong>, <strong>Aziende</strong> l’operatore trova l’elenco <strong>Attività trasferite altrove</strong>: quando ciascuna si è trasferita, quanto era grande l’ultima copia, a che punto è la domanda e che cosa la blocca. <strong>Chiedere di nuovo al proprietario</strong> fa arrivare la domanda adesso. Solo il proprietario può dire sì, e qui nessun pulsante cancella qualcosa.</p>
+<p><strong>Quando ripristina un backup del vecchio server</strong></p>
+<ul>
+<li>Un’attività trasferita può essere di nuovo qui. <strong>Avvia il controllo di sicurezza</strong> dice allora <strong>Un’attività trasferita è di nuovo qui</strong> e indica l’indirizzo dove si trova ora. Il server la mette a riposo la notte seguente e chiede di nuovo al suo proprietario. Anche l’elenco lo dice.</li>
+<li>Un backup precedente al trasferimento non ne sa nulla. Metta lei stesso l’attività a riposo prima di far entrare qualcuno.</li>
+</ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="it.html">I passi del proprietario</a></p>
 </div></article></section><section class="chapter" id="setup.place.overview"><header><span class="no">Capitolo 03</span><h2>Costruire il luogo</h2><div class="intro"><p>Questo capitolo costruisce il primo livello, <strong>Aprire</strong>: dove si trova lo spazio, che aspetto ha, quando è aperto e quali sono le regole di prenotazione. In circa venti minuti lo spazio può essere prenotato. L’esempio è <em>Atelier du Marché</em>, un’associazione a Pézenas con due piani e una sala.</p>
 <p>In questo capitolo:</p>
@@ -2181,7 +2188,9 @@
 <li>Per impostazione predefinita un amministratore può leggere tutte le finanze e i dati personali di ogni membro. Se i suoi amministratori sono volontari, valuti se debba essere così.</li>
 <li><strong>Gli admin emettono fatture</strong> (una funzionalità, disattivata per impostazione predefinita, sotto <strong>Fatture</strong>) dà agli amministratori <strong>Emettere fatture e riconciliare pagamenti</strong> a prescindere da ciò che dice la matrice. Preferisca la spunta nella matrice, o un ruolo proprio, che è più preciso.</li>
 <li>Togliere la spunta a un permesso lo rimuove ovunque in una volta sola; lo verifica il server, non solo il menu.</li>
-<li>Ogni modifica della matrice viene registrata come evento. La funzionalità <strong>Gestione dei ruoli</strong> mostra soltanto la schermata; se è disattivata, la matrice che ha salvato continua ad applicarsi, semplicemente non può più modificarla.</li>
+<li>Ogni modifica della matrice, e di ciò che può fare un ruolo suo, viene registrata: chi ha modificato quale ruolo, che cosa è stato aggiunto e che cosa è stato tolto. La funzionalità <strong>Gestione dei ruoli</strong> mostra soltanto la schermata; se è disattivata, la matrice che ha salvato continua ad applicarsi, semplicemente non può più modificarla.</li>
+<li>Un proprietario o un comproprietario può dare a un ruolo tutti i permessi. Chiunque altro gestisca i ruoli dà solo ciò che ha, e mai il diritto di gestire i ruoli. Un permesso che non ha è bloccato e dice perché; se è attivo, può toglierlo, ma non rimetterlo.</li>
+<li>Se prima deve essere d’accordo una seconda persona, aggiunga una regola per <strong>Modifica della matrice dei permessi</strong> nelle regole di convalida. La modifica allora attende, anche quella che arriva con una configurazione importata.</li>
 </ul>
 <p><strong>Risultato</strong> Una matrice che sa spiegare in una frase per ruolo.</p>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="it.html#user.roles.matrix">La matrice dei ruoli</a> · <a href="#setup.before.who">Chi fa che cosa</a></p>

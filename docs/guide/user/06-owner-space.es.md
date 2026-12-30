@@ -1552,6 +1552,7 @@ Su negocio tiene sedes en el extranjero, en otro país o en otra moneda. Cada un
 - En Mis lugares, las casas aparecen juntas bajo el nombre de la organización: primero la sede y después por país.
 - Dentro de una casa, toque el nombre del negocio arriba para pasar a otra casa de la organización.
 - Los importes en monedas distintas se muestran uno al lado del otro y nunca se suman.
+- **Vista general** pone las cifras de las casas una al lado de otra. Cuando hay más de una casa, debajo de **Totales por moneda** se lee: **Incluye lo que estas empresas se han facturado entre sí.** Si una casa factura algo a otra, ese importe está en el total y no se descuenta.
 - La sede sale la última: saque primero las demás casas.
 - Solo un propietario del negocio y de la sede puede cambiar la organización.
 
@@ -1861,6 +1862,30 @@ Un negocio puede mudarse a otro servidor DesKilo. Si después lo abre aquí, una
 5. Pulse **Ver el negocio como estaba** para consultarlo. Puede leer, no cambiar.
 
 El propietario encuentra allí también el acceso a la página de la mudanza.
+
+Cuando el propietario acepta que se borren los datos antiguos, la página indica el día. Vaya al servidor nuevo antes de ese día: después su código ya no sirve.
+
+<!-- anchor: user.workspace.old-records -->
+### Datos antiguos en este servidor
+
+**Público:** Propietario
+
+Su negocio se ha mudado y sus datos antiguos siguen en el servidor antiguo. Usted decide si se borran. Sin su sí, se quedan.
+
+1. En el servidor antiguo abra **Lo que le espera** y pulse la línea de los datos antiguos. Aparece unos días antes de que el servidor le pregunte.
+2. Si la página ofrece un archivo, pulse **Guardar el archivo** o **No lo necesito**. Contiene lo que solo sabe el servidor antiguo: quién leyó qué registro y los pagos que llegaron tarde.
+3. Lea qué se va y qué se queda. La página nombra el servidor junto a su negocio. Pulse **Sí, borrarlos** o **No, conservarlos**.
+4. Para un sí, escriba el nombre del negocio y confirme con su segundo factor.
+
+**Conviene saber**
+
+- El operador del servidor fija después de cuántos días se le pregunta. Al principio son 30.
+- Los datos antiguos se borran siete días después de su sí, durante la noche. Hasta entonces, **Retirar mi sí** los conserva.
+- Después de un no se quedan, y se le pregunta de nuevo más adelante.
+- Lo que se borra no se puede recuperar. El servidor antiguo guarda el nombre del negocio, dónde está ahora y el día de la mudanza. Los socios de allí conservan los pedidos que comparten con usted.
+- En cuanto empieza el borrado, los códigos del servidor antiguo ya no sirven. Antes de decir sí, mire en el servidor nuevo quién no ha venido todavía.
+
+**Véase también:** [Cuando su negocio se ha mudado](#cuando-su-negocio-se-ha-mudado)
 
 <!-- anchor: user.workspace.member-before -->
 ### Ya era miembro

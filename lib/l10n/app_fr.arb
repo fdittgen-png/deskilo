@@ -1152,6 +1152,7 @@
   "@attentionMatchPayments": {
     "description": "What needs you: the line for invoices to match to their payments"
   },
+  "attentionOldRecords": "Les anciennes données de {business} sont encore sur ce serveur. Les supprimer ?",
   "attentionOtherServerAgree": "Donner votre accord à la connexion avec une entreprise sur un autre serveur",
   "attentionOtherServerMessage": "Un message à une entreprise sur un autre serveur n’est pas arrivé",
   "attentionOtherServerOrder": "Répondre à la commande de {business}",
@@ -6461,6 +6462,7 @@
   "configurationLeftUnlinked": "Ce à quoi il se rapporte n'est pas arrivé ; choisissez-le ici :",
   "configurationLeftValue": "La valeur n'est pas admise ici, donc cela reste tel quel :",
   "configurationLeftVatRate": "Cette entreprise n'a pas ce taux de taxe ; choisissez-en un ici :",
+  "configurationLeftWaits": "Attend l'accord d'une deuxième personne :",
   "configurationNamesAPerson": "{part}, {field} : un texte nomme une personne ou contient une adresse, un numéro ou un compte. Retirez-le à cet endroit, puis enregistrez à nouveau.",
   "configurationNamesAPersonHere": "{field} : ce texte nomme une personne ou contient une adresse, un numéro ou un compte. Retirez-le ci-dessus, puis enregistrez à nouveau.",
   "configurationPreviewStays": "Ce que cette entreprise a sous le même nom reste tel quel. Vous lisez ensuite ce qui n'est pas arrivé.",
@@ -9248,6 +9250,10 @@
   "@eInvoiceContactPhoneField": {
     "description": "#2358 field: seller contact telephone"
   },
+  "eInvoiceDiffersDue": "à payer le {day} au lieu du {before}",
+  "eInvoiceDiffersDueOther": "avec une autre échéance",
+  "eInvoiceDiffersLines": "avec d’autres lignes",
+  "eInvoiceDiffersPayTo": "avec d’autres coordonnées bancaires",
   "eInvoiceDocumentUnconfirmed": "La plateforme n'a pas encore confirmé ce document. Interrogez-la de nouveau plus tard.",
   "eInvoiceDraftAct": "Créer l'achat",
   "eInvoiceDraftAlreadyLinked": "Cette facture est déjà le justificatif d'un autre achat.",
@@ -9585,6 +9591,7 @@
   "eInvoiceResolveRejected": "La plateforme a refusé l'envoi",
   "eInvoiceResolveSubmit": "Consigner",
   "eInvoiceResolveTitle": "Régler cet envoi",
+  "eInvoiceSameNumberBut": "Même numéro que la facture du {day}, mais {differences}",
   "eInvoiceSendTodayAccount": "le compte bancaire de l'entreprise",
   "@eInvoiceSendTodayAccount": {
     "description": "#4120 a value sent as today’s: the bank account"
@@ -10757,6 +10764,7 @@
   },
   "eventReservationModified": "{actor} a modifié la réservation de {target}",
   "eventReservationMovedBy": "{actor} a modifié une réservation : {before} devient {after}",
+  "eventRoleDefined": "{actor} crée le rôle {role}",
   "eventRoleDemote": "{actor} demande à retirer le rôle Administrateur·rice",
   "eventRoleGiven": "{actor} attribue le rôle {role} à {member}",
   "@eventRoleGiven": {
@@ -10773,7 +10781,12 @@
       }
     }
   },
+  "eventRoleInUse": "Le rôle est de nouveau en usage.",
   "eventRolePromote": "{actor} demande à attribuer le rôle Administrateur·rice",
+  "eventRolePutAside": "Le rôle n'est plus en usage.",
+  "eventRoleRightsAdded": "Ajouté : {rights}",
+  "eventRoleRightsChanged": "{actor} modifie ce que le rôle {role} peut faire",
+  "eventRoleRightsTaken": "Retiré : {rights}",
   "eventRoleSupplier": "{count, plural, one{{count} fiche fournisseur} other{{count} fiches fournisseur}}",
   "eventRoleTakenBack": "{actor} retire le rôle {role} à {member}",
   "@eventRoleTakenBack": {
@@ -14383,6 +14396,7 @@
   "helpTopicScheduledExpenses": "Dépenses programmées",
   "helpTopicServer": "votre propre serveur",
   "helpTopicSettings": "Réglages et profil",
+  "helpTopicSupplierTold": "Ce qu’un fournisseur apprend",
   "helpTopicTrace": "Le journal",
   "helpTopicTwoRecords": "Deux fiches d’une même personne",
   "helpTopicVat": "TVA",
@@ -14856,6 +14870,9 @@
   "instanceDoctorJobsStuckTitle": "{count, plural, one{{count} élément est bloqué dans une tâche de la base de données} other{{count} éléments sont bloqués dans des tâches de la base de données}}",
   "instanceDoctorJobsUnansweredDetail": "Ce serveur est plus ancien que la question. Mettez-le à jour, et la vérification dira comment tournent ses tâches.",
   "instanceDoctorJobsUnansweredTitle": "Tâches de la base de données non vérifiées",
+  "instanceDoctorMovedBackDetail": "{business} se trouve maintenant à l’adresse {address}. Une sauvegarde restaurée a ramené ses anciennes données. Elle reste au repos ici, et son propriétaire est interrogé de nouveau avant leur suppression.",
+  "instanceDoctorMovedBackOpenDetail": "{business} se trouve maintenant à l’adresse {address}. Une sauvegarde restaurée a ramené ses anciennes données. Elle est mise au repos ici la nuit prochaine. D’ici là, ce qui est saisi ici manque sur le nouveau serveur.",
+  "instanceDoctorMovedBackTitle": "Une entreprise déménagée est de nouveau ici",
   "instanceDoctorNeedsHuman": "{count, plural, one{{count} constat demande une personne.} other{{count} constats demandent une personne.}}",
   "instanceDoctorPassed": "{count, plural, one{{count} contrôle réussi} other{{count} contrôles réussis}}",
   "instanceDoctorPoliciesMatchDetail": "{count, plural, one{{count} politique, exactement l'ensemble que créent les migrations} other{{count} politiques, exactement l'ensemble que créent les migrations}}",
@@ -14870,6 +14887,7 @@
   "instanceDoctorProbeGrants": "Droits de lecture et d'écriture",
   "instanceDoctorProbeHardening": "Durcissement",
   "instanceDoctorProbeJobs": "Tâches de la base de données",
+  "instanceDoctorProbeMovedBack": "Entreprises déménagées",
   "instanceDoctorProbePolicies": "Politiques",
   "instanceDoctorProbePush": "Configuration des notifications",
   "instanceDoctorProbeRoles": "Rôles de l'installation",
@@ -14982,6 +15000,7 @@
   "instanceJobNameMembershipFactTick": "Signaler les adhésions aux serveurs d'origine des personnes",
   "instanceJobNameMembershipSnapshotTick": "Comparer les adhésions avec les serveurs d'origine des personnes",
   "instanceJobNameMoveBefore": "Vider ce qui était conservé pour annuler une arrivée après un déménagement",
+  "instanceJobNameOldRecords": "Demander pour les anciennes données d’une entreprise partie, et les supprimer",
   "instanceJobNamePaymentReconcile": "Vérifier ce que sont devenus les paiements en ligne ouverts",
   "instanceJobNamePaymentReminders": "Envoyer les rappels de paiement",
   "instanceJobNameReminderReconcile": "Vérifier si les rappels de paiement sont arrivés",
@@ -19222,6 +19241,13 @@
   "linkedAccountsSectionLinked": "Connexions liées",
   "linkedAccountsTitle": "Comptes liés",
   "linkedAccountsUnlink": "Délier",
+  "linkedBecameHandedOver": "Remise",
+  "linkedBecameHandedOverHint": "{business} a la facture. Rien de plus n’est dit ici.",
+  "linkedBecameRefused": "Refusée",
+  "linkedBecameRefusedHint": "{business} n’accepte pas cette facture et donne ce motif :",
+  "linkedBecameRefusedOn": "Refusée · {day}",
+  "linkedBecameUnopened": "Ouverte par personne pour l’instant",
+  "linkedBecameUnopenedHint": "La facture est dans la boîte de réception de {business} et personne ne l’y a ouverte jusqu’ici.",
   "linkedBusinessAgain": "Confirmer à nouveau",
   "linkedBusinessAskCustomer": "{business} souhaite vous ajouter comme fournisseur. Elle achète chez vous : l’ajouter à vos clients ?",
   "linkedBusinessAskSupplier": "{business} souhaite vous ajouter comme client. Vous achetez chez elle : l’ajouter à vos fournisseurs ?",
@@ -19261,7 +19287,7 @@
   "linkedDeliveryChoose": "Non remise : choisissez sur la facture à quelle entreprise elle va",
   "linkedDeliveryCopy": "Non remise : une entreprise réelle et une entreprise de test n’échangent pas de factures",
   "linkedDeliveryCount": "{done, plural, =0{Aucune facture remise} one{{done} facture remise} other{{done} factures remises}}",
-  "linkedDeliveryEnded": "Ne va pas à {business} : la liaison a pris fin",
+  "linkedDeliveryEnded": "Ne va pas à {business} : la liaison a pris fin. Envoyez-la autrement, par exemple en PDF.",
   "linkedDeliveryNoLink": "Non remise : les deux entreprises ne sont pas liées dans les deux sens",
   "linkedDeliveryNoPurchases": "{business} ne reçoit pas de factures ici",
   "linkedDeliveryNotDelivered": "Non remise",
@@ -20353,6 +20379,9 @@
   "meNeedsBusinessesToday": "depuis aujourd'hui",
   "meNeedsBusinessesUnavailable": "Ce qui attend dans vos entreprises n'a pas pu être lu.",
   "meNeedsBusinessesYesterday": "depuis hier",
+  "meNeedsServersAgree": "{count, plural, one{{count} connexion avec un autre serveur à accepter} other{{count} connexions avec d’autres serveurs à accepter}}",
+  "meNeedsServersMessages": "{count, plural, one{{count} connexion avec un autre serveur à vérifier} other{{count} connexions avec d’autres serveurs à vérifier}}",
+  "meNeedsServersOrders": "{count, plural, one{{count} commande avec un autre serveur à traiter ou à vérifier} other{{count} commandes avec d’autres serveurs à traiter ou à vérifier}}",
   "meNeedsVerbOpen": "Ouvrir",
   "meNeedsVerbPay": "Payer",
   "meNeedsVerbReply": "Répondre",
@@ -21327,6 +21356,12 @@
   "moveRunCounts": "Au démarrage de l’entreprise ici, sont dus : factures : {invoices, plural, one{{invoices}} other{{invoices}}}. Relances : {reminders, plural, one{{reminders}} other{{reminders}}}. Écritures récurrentes : {entries, plural, one{{entries}} other{{entries}}}.",
   "moveRunTitle": "Ce que fait le premier passage",
   "moveRunWaits": "Ceci attend d’être reconnecté : {names}.",
+  "movedGoneNotice": "{business} a déménagé sur un autre serveur.",
+  "movedGoneShow": "Où il est maintenant",
+  "movedRecordsAsked": "À partir du {date}, il est demandé au propriétaire si les anciennes données de ce serveur peuvent être supprimées. Allez avant sur le nouveau serveur.",
+  "movedRecordsGo": "Les anciennes données de ce serveur sont supprimées à partir du {date}. Ensuite, votre code ne fonctionne plus. Allez avant sur le nouveau serveur.",
+  "movedRecordsGone": "Si vous n’êtes pas encore venu, demandez au propriétaire de l’établissement de vous laisser entrer.",
+  "movedServerUnknown": "L’application ne peut pas dire où se trouve cette entreprise : le serveur où elle était n’est pas connecté à cette application. Reconnectez ce serveur ou demandez au propriétaire de l’entreprise.",
   "movedValueActive": "{on, select, yes{actif} other{inactif}}",
   "movedValueBy": "Modifié par {name} le {date}.",
   "movedValueKeep": "Garder ma saisie",
@@ -21863,6 +21898,33 @@
   "occurrenceScheduledAmount": "Validé : {amount}",
   "occurrenceSentForValidation": "Envoyé aux validateurs — ça comptera une fois confirmé.",
   "officeSupplementLabel": "Réservations de bureau",
+  "oldRecordsAgreed": "Vous avez donné votre accord. Les anciennes données sont supprimées à partir du {date}, pendant la nuit. D’ici là, vous pouvez le retirer.",
+  "oldRecordsAsk": "Les anciennes données peuvent-elles être supprimées ? Sans réponse de votre part, elles restent.",
+  "oldRecordsBack": "Retirer mon accord",
+  "oldRecordsCopy": "Dernière copie pour le nouveau serveur : {date}, enregistrements : {rows}, fichiers : {files}.",
+  "oldRecordsFile": "{count, plural, one{{count} ligne n’est connue que de ce serveur} other{{count} lignes ne sont connues que de ce serveur}}, après la dernière copie : qui a lu quelles données, et les paiements arrivés en retard.",
+  "oldRecordsFileFailed": "Le fichier n’a pas été enregistré. Réessayez.",
+  "oldRecordsFileFirst": "Avant de dire oui, enregistrez ce fichier ou dites que vous n’en avez pas besoin.",
+  "oldRecordsFileReady": "Le fichier est réglé : il est enregistré, ou vous n’en avez pas besoin.",
+  "oldRecordsFileSave": "Enregistrer le fichier",
+  "oldRecordsFileSkip": "Je n’en ai pas besoin",
+  "oldRecordsGoes": "Ce qui est supprimé : clients, membres, réservations, factures, paiements, fichiers et clés de cet établissement. C’est définitif : personne ne peut les faire revenir.",
+  "oldRecordsGone": "Les anciennes données de ce serveur sont en cours de suppression, ou déjà supprimées. L’établissement est à l’adresse {address}.",
+  "oldRecordsHere": "{business} sur le serveur {server}",
+  "oldRecordsKept": "Les anciennes données restent. La question vous sera reposée le {date}.",
+  "oldRecordsName": "Nom de l’établissement",
+  "oldRecordsNameWrong": "Écrivez le nom tel qu’il est ici : {business}",
+  "oldRecordsNo": "Non, les garder",
+  "oldRecordsNone": "Cet établissement travaille ici. Il n’y a pas d’anciennes données à supprimer.",
+  "oldRecordsNotDone": "Cela n’a pas été fait. Vérifiez votre connexion et réessayez.",
+  "oldRecordsPeople": "Personnes qui appartiennent à l’établissement ici : {people}. Le nouveau serveur vous dit qui n’est pas encore venu.",
+  "oldRecordsStays": "Ce qui reste : le nom de l’établissement, son adresse actuelle et le jour du déménagement. Les partenaires sur ce serveur gardent les commandes communes, et chacun garde son compte.",
+  "oldRecordsTitle": "Anciennes données sur ce serveur",
+  "oldRecordsUnknownHere": "Ce serveur ne pose pas encore la question des anciennes données. Son exploitant doit le mettre à jour.",
+  "oldRecordsWaits": "Le {date}, il vous sera demandé si les anciennes données peuvent être supprimées. Sans votre accord, rien n’est supprimé.",
+  "oldRecordsWhere": "{business} est à l’adresse {address} depuis le {date}. Ses anciennes données sont encore sur ce serveur.",
+  "oldRecordsYes": "Oui, les supprimer",
+  "oldRecordsYesText": "Les anciennes données sont supprimées sept jours après votre accord. D’ici là, vous pouvez le retirer.",
   "onboardingChange": "Modifier",
   "onboardingChangeNamed": "Modifier : {what}",
   "onboardingConfirmIntro": "Voici ce qui sera créé :",
@@ -21927,6 +21989,25 @@
     "description": "#987/#989 environment pairs: onboardingWithTwinHint"
   },
   "onboardingWorkIntro": "Rempli comme d'habitude. Changez ce qui est différent chez vous.",
+  "operatorRecordsAgreed": "Le propriétaire a accepté. Les données seront supprimées à partir du {date}.",
+  "operatorRecordsAsk": "Interroger de nouveau le propriétaire",
+  "operatorRecordsAsked": "Le propriétaire est interrogé depuis le {date} et n’a pas encore répondu.",
+  "operatorRecordsAskedNow": "Le propriétaire de {business} est interrogé dès maintenant.",
+  "operatorRecordsBack": "L’entreprise est de nouveau ici. Plus rien d’elle n’est supprimé, et ses fichiers restent.",
+  "operatorRecordsBusy": "Les données étaient en cours d’utilisation. Le serveur réessaie de lui-même.",
+  "operatorRecordsDone": "Tout a été supprimé le {date}.",
+  "operatorRecordsEmpty": "Aucune entreprise n’a quitté ce serveur.",
+  "operatorRecordsFileLeft": "Un fichier n’a pas encore pu être supprimé. Le serveur réessaie de lui-même.",
+  "operatorRecordsFiles": "Les {rows} enregistrements sont supprimés. Les fichiers sont en cours de suppression.",
+  "operatorRecordsMoved": "Sur {address} depuis le {date}.",
+  "operatorRecordsNotAsked": "Le propriétaire n’a pas été interrogé. Veuillez réessayer.",
+  "operatorRecordsRuns": "Les données sont en cours de suppression : {rows} enregistrements supprimés.",
+  "operatorRecordsSize": "Dernière copie : {rows} enregistrements, {files} fichiers.",
+  "operatorRecordsStopped": "La suppression s’est arrêtée. Le serveur réessaie de lui-même ; si cela persiste, signalez ce code : {what}",
+  "operatorRecordsText": "Leurs anciennes données restent sur ce serveur jusqu’à ce que le propriétaire de l’entreprise accepte leur suppression. Lui seul peut dire oui.",
+  "operatorRecordsTitle": "Entreprises parties sur un autre serveur",
+  "operatorRecordsUndecided": "Rien n’est encore supprimé : cette version du serveur ne sait pas quoi faire de {what}. Mettez le serveur à jour ; si cela persiste, signalez ces noms.",
+  "operatorRecordsWaits": "Le propriétaire sera interrogé le {date}.",
   "orderAddressRefused": "La marchandise est livrée, mais la commande n’a pas d’adresse de livraison. Choisissez-en une dans la commande, ou un autre mode de remise.",
   "orderAdvanceHint": "Une fois confirmé, ce paiement est un crédit sur le compte du client, que vous affectez plus tard à la facture.",
   "orderAdvancePending": "{amount} enregistrés d'avance, en attente de confirmation",
@@ -22337,6 +22418,7 @@
   "organisationName": "Nom de l’organisation",
   "organisationNone": "Cette entreprise n’est dans aucune organisation. Une entreprise dans un autre pays ou une autre devise est une maison à part entière dans l’organisation de sa tête.",
   "organisationOverviewAsOf": "{amount}, à {time}",
+  "organisationOverviewBetween": "Comprend ce que ces entreprises se sont facturé entre elles.",
   "organisationOverviewCardLine": "{label} : {amount}",
   "organisationOverviewCountry": "Pays",
   "organisationOverviewCurrency": "Devise",
@@ -26819,6 +26901,10 @@
   "@refusalNothingToRefund": {
     "description": "Refusal DKI11: a payout of a credit note is asked for while nothing is to be paid back on it, because the credit note only lowers what its invoice still owes or because its invoice is not paid"
   },
+  "refusalOldName": "Ce n’est pas le nom de l’établissement.",
+  "refusalOldNotAsked": "La question n’est pas encore posée. Rouvrez cette page le jour indiqué.",
+  "refusalOldNotMoved": "Cet établissement n’a pas déménagé, ou il est revenu. Ses données restent.",
+  "refusalOldRecordsGo": "Les anciennes données sont déjà en cours de suppression. On ne peut plus revenir en arrière.",
   "refusalOpenStock": "Ouvrir le stock",
   "@refusalOpenStock": {
     "description": "#4170 a sale refused for what the main store holds"
@@ -26883,6 +26969,9 @@
   "@refusalRetentionHold": {
     "description": "#4534 privacy records: refusalRetentionHold"
   },
+  "refusalRightsNotHandedOn": "Vous ne pouvez donner à un rôle que les permissions que vous avez vous-même. Rien n'a été modifié.",
+  "refusalRoleAskerMayNoLonger": "La personne qui a fait cette demande ne peut plus donner ces permissions. Rien n'a été modifié ; vous pouvez refuser la demande.",
+  "refusalRoleChangedSince": "Le rôle a changé depuis cette demande. Rien n'a été modifié ; refusez la demande et refaites-la.",
   "refusalRosterNothingOpen": "Rien n'est dû pour cette place.",
   "refusalRosterPlaceSettled": "Cette place a été réglée autrement entre-temps. Rien n'a été facturé.",
   "refusalRosterPurchaseRunning": "Cette place est en cours de paiement en ligne. Attendez la fin de ce paiement.",
@@ -29359,6 +29448,7 @@
       }
     }
   },
+  "roleActiveLocked": "Ce rôle contient des permissions que vous n'avez pas : vous ne pouvez pas le remettre en usage.",
   "roleAdmin": "Administrateur·rice",
   "@roleAdmin": {
     "description": "Role label (#513)"
@@ -29421,6 +29511,7 @@
   "@roleEditorNotYourself": {
     "description": "#1528 the roles of a space: roleEditorNotYourself"
   },
+  "roleEditorOwnersOnly": "Seul un propriétaire ou un copropriétaire modifie ce rôle. Vous voyez ici ce qu'il ajoute et qui le détient.",
   "roleEditorPermissions": "Ce qu'il ajoute",
   "@roleEditorPermissions": {
     "description": "#1528 the roles of a space: roleEditorPermissions"
@@ -29475,6 +29566,11 @@
   "@roleRenameAdministrator": {
     "description": "#2085 giving roles: roleRenameAdministrator"
   },
+  "roleRightLockedOff": "Vous n'avez pas vous-même cette permission : vous ne pouvez pas la donner à un rôle.",
+  "roleRightLockedOn": "Vous n'avez pas vous-même cette permission. Vous pouvez la retirer, mais pas la remettre.",
+  "roleRightTakeAway": "Retirer",
+  "roleRightTakeAwayBody": "Vous n'avez pas vous-même cette permission : vous ne pourrez pas la remettre. Un propriétaire le peut.",
+  "roleRightTakeAwayTitle": "Retirer « {right} » ?",
   "roleTakeBackFailed": "Le rôle n'a pas été retiré.",
   "@roleTakeBackFailed": {
     "description": "#2085 giving roles: roleTakeBackFailed"
@@ -30153,6 +30249,7 @@
   "searchWordsSettingInstanceBusinesses": "serveur plein, capacité, limite, combien, nouvelle entreprise, fermer le serveur, locataires",
   "searchWordsSettingInstanceLinks": "autre serveur, adresse du serveur, connecter, invitation, message",
   "searchWordsSettingInstanceMoveRest": "déménagement, autre serveur, dernière copie, repos",
+  "searchWordsSettingInstanceOldRecords": "anciennes données, supprimer après le déménagement, entreprise partie",
   "searchWordsSettingLocaleDefaultCurrency": "euro, franc suisse, livre sterling, dollar, monnaie",
   "searchWordsSettingMenuMemberFirstActivity": "accueil, page de départ, première page",
   "searchWordsSettingMenuStaffFirstActivity": "accueil, page de départ, première page",
@@ -32100,6 +32197,7 @@
   "settingHintInstanceMaxBusinesses": "Combien d'entreprises ce serveur accepte. L'exploitant du serveur le modifie sous Diagnostic.",
   "settingHintInstanceMoveRestMinutes": "Une entreprise qui déménage vers un autre serveur se repose ce temps avant sa dernière copie. Un envoi de fichier permis avant le repos peut encore finir pendant ce temps.",
   "settingHintInstanceNewBusinesses": "Si ce serveur accepte de nouvelles entreprises. L'exploitant du serveur le modifie sous Diagnostic.",
+  "settingHintInstanceOldRecordsDays": "Quand une entreprise est partie sur un autre serveur, ses données restent ici, fermées. Après ces jours, son propriétaire est invité à dire si elles peuvent être supprimées. Sans un oui, elles restent.",
   "settingHintKpiCapacityRangeDays": "Fixée par la plateforme : la période la plus longue qu’un indicateur de capacité peut couvrir. Elle borne la requête.",
   "@settingHintKpiCapacityRangeDays": {
     "description": "#2487 settings: Setting hint."
@@ -32515,6 +32613,7 @@
   "settingLabelInstanceMaxBusinesses": "Entreprises sur ce serveur",
   "settingLabelInstanceMoveRestMinutes": "Minutes de repos d’une entreprise avant sa dernière copie",
   "settingLabelInstanceNewBusinesses": "Nouvelles entreprises sur ce serveur",
+  "settingLabelInstanceOldRecordsDays": "Jours avant de demander au propriétaire ce que deviennent les anciennes données",
   "settingLabelKpiCapacityRangeDays": "Période de l’indicateur de capacité",
   "@settingLabelKpiCapacityRangeDays": {
     "description": "#2487 settings: Setting label."
@@ -35125,6 +35224,32 @@
   "stockItemEditHome": "Changer l’emplacement de rangement",
   "stockItemEditSuppliers": "Modifier les articles fournisseur",
   "stockItemEditTags": "Modifier les puces",
+  "stockItemExampleArrives": "{count, plural, one{{count} × {what} arrive} other{{count} × {what} arrivent}} : {stock} en stock",
+  "stockItemExampleEarned": "Gagné hors TVA : {amount}",
+  "stockItemExampleEarnedNoVat": "Gagné : {amount}",
+  "stockItemExampleFailed": "L’exemple n’a pas pu être calculé. Vous pouvez quand même enregistrer l’article.",
+  "stockItemExampleFieldCost": "Prix d’achat",
+  "stockItemExampleFieldOther": "Un champ de ce formulaire",
+  "stockItemExampleFieldPack": "Contenu ou prix d’un lot",
+  "stockItemExampleFieldPart": "Un article qui le compose",
+  "stockItemExampleFieldSize": "Prix d’une taille ou d’une couleur",
+  "stockItemExampleOneSize": "L’exemple vaut pour une taille ou une couleur, à son propre prix si elle en a un.",
+  "stockItemExamplePack": "{unit} de {holds}",
+  "stockItemExamplePackDearer": "1 × {unit} coûte {amount}. À l’unité, son contenu coûte {other}, donc moins. Vous pouvez quand même enregistrer.",
+  "stockItemExampleParts": "Quand un article est vendu, ceci sort du stock :",
+  "stockItemExamplePromotion": "Cet article est en promotion aujourd’hui, et l’exemple utilise ce prix. Vous pouvez quand même enregistrer.",
+  "stockItemExampleRemainder": "1 × {unit} vaut {fraction} × {counted}, pas un nombre entier : le stock peut afficher de longues décimales. Vous pouvez quand même enregistrer.",
+  "stockItemExampleSold": "Vente de 1 × {what} : reste {stock}, {amount}",
+  "stockItemExampleSoldInvoice": "Vente de 1 × {what} sur une facture : reste {stock}, {amount}",
+  "stockItemExampleSoldInvoiceMoney": "Vente de 1 × {what} sur une facture : {amount}",
+  "stockItemExampleSoldInvoiceStock": "Vente de 1 × {what} sur une facture : reste {stock}",
+  "stockItemExampleSoldMoney": "Vente de 1 × {what} : {amount}",
+  "stockItemExampleSoldStock": "Vente de 1 × {what} : reste {stock}",
+  "stockItemExampleTitle": "Exemple",
+  "stockItemExampleUnderCost": "1 × {unit} rapporte {amount} hors TVA, mais vous coûte {other} : vous perdez de l’argent. Vous pouvez quand même enregistrer.",
+  "stockItemExampleUnderCostNoVat": "1 × {unit} rapporte {amount}, mais vous coûte {other} : vous perdez de l’argent. Vous pouvez quand même enregistrer.",
+  "stockItemExampleUnreadable": "Pas encore d’exemple, car ceci est illisible : {fields}",
+  "stockItemExampleWaiting": "L’exemple est en cours de recalcul",
   "stockItemFactBarcode": "Code-barres",
   "stockItemFactCost": "Dernier coût connu",
   "stockItemFactVat": "TVA",
@@ -37051,6 +37176,11 @@
   "@supplierTermsTitle": {
     "description": "#4518 supplier contacts: supplierTermsTitle"
   },
+  "supplierToldBefore": "Le fournisseur lira ce motif.",
+  "supplierToldChanged": "Rien n’a été refusé : le fait que le fournisseur lise le motif vient de changer. Choisissez de nouveau Rejeter.",
+  "supplierToldHint": "{business} lit alors le motif que vous donnez et le jour, et si une facture a été ouverte. Rien d’autre n’est dit : ni qui a refusé, ni si une facture est comptabilisée ou payée. Cela vaut à partir de l’activation.",
+  "supplierToldNotYours": "C’est réglé par la personne qui traite les factures reçues.",
+  "supplierToldSwitch": "Prévenir {business} quand vous refusez une facture",
   "suppliersAdd": "Ajouter un fournisseur",
   "@suppliersAdd": {
     "description": "#2567 suppliers"

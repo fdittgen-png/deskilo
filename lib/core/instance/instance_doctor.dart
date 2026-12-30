@@ -27,6 +27,7 @@ import 'instance_auth_check.dart';
 import 'instance_builder.dart';
 import 'instance_grants.dart';
 import 'instance_jobs_check.dart';
+import 'instance_moved_back_check.dart';
 import 'instance_security_checks.dart';
 import 'management_api.dart';
 import 'schema_compatibility.dart';
@@ -95,6 +96,7 @@ class InstanceDoctor {
         ...await _probe(DoctorProbe.factDelivery,
             () async => checkFactDelivery(await api.query(ref, factDeliverySql))),
         ...await _probe(DoctorProbe.jobs, () async => checkJobs(await api.query(ref, jobsSql))),
+        ...await _probe(DoctorProbe.movedBack, () async => checkMovedBack(await api.query(ref, movedBackSql))),
         ...await _probe(DoctorProbe.push,
             () async => checkPushConfig(await api.query(ref, pushConfigSql), ref: ref)),
         // #3916 -- the app address of the functions that link back to the app.

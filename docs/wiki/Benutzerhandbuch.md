@@ -3311,14 +3311,38 @@ Ein verknüpftes Unternehmen, das Sie beliefert, sendet Ihnen seine Rechnung dir
 
 **Gut zu wissen**
 
-- **Zu prüfen** nennt, worauf Sie achten sollten: Eine andere Rechnung mit dieser Nummer ist da, die Steuernummer ist nicht die erfasste, oder die Rechnung kam zweimal mit verschiedenen Konten für die Zahlung. Übernehmen können Sie die Rechnung trotzdem.
+- **Zu prüfen** nennt, worauf Sie achten sollten: Eine andere Rechnung mit dieser Nummer ist da (ist sie fast gleich, steht dabei, was abweicht), die Steuernummer ist nicht die erfasste, oder die Rechnung kam zweimal mit verschiedenen Konten für die Zahlung. Übernehmen können Sie die Rechnung trotzdem.
 - **Neues Konto.** Die App sagt **Neues Konto. Fragen Sie …, bevor Sie zahlen** mit dem Namen des Unternehmens, wenn Sie noch über keine Rechnung dieses Unternehmens mit diesem Konto entschieden haben. Fragen Sie auf einem Weg, den Sie schon kennen, nicht mit den Angaben auf der Rechnung. **Schreiben** sendet dem Unternehmen eine Nachricht: Die Rechnung bleibt offen, wie Sie sie verlassen haben, und **Zur Unterhaltung** bringt Sie dorthin. Der Datensatz des Lieferanten wird nicht geändert. Der Hinweis steht auch auf der Seite des Einkaufs, bis er genehmigt oder abgelehnt ist.
 - **Eine Gutschrift** öffnet sich mit der Rechnung, die sie berichtigt. Findet die App keine genehmigte Rechnung bei Ihnen, wählen Sie sie unter **Welche Rechnung berichtigt sie?**. Speichern Sie sie dann wie in [Die Gutschrift eines Lieferanten erfassen](#die-gutschrift-eines-lieferanten-erfassen).
 - **Einmal übernommen.** War jemand schneller, sagt die App es und öffnet diesen Entwurf.
 - **Ohne das Recht, Einkäufe zu erfassen** (**Lieferantenrechnungen erfassen**), können Sie die Rechnung lesen, und wer die Einkäufe verwaltet, übernimmt sie. Um sie überhaupt zu sehen, brauchen Sie **Workspace-Finanzen einsehen**.
-- Nichts wird von selbst genehmigt, gebucht oder bezahlt, und der Verkäufer erfährt nicht, was Sie mit der Rechnung tun.
+- Nichts wird von selbst genehmigt, gebucht oder bezahlt. Der Verkäufer erfährt nicht, was Sie mit der Rechnung tun, außer Sie schalten ein, dass er von einer Ablehnung erfährt: siehe [Eine Rechnung ablehnen und es dem Lieferanten sagen](#eine-rechnung-ablehnen-und-es-dem-lieferanten-sagen).
 
 **Siehe auch:** [Eine Rechnung direkt an ein verknüpftes Unternehmen senden](#eine-rechnung-direkt-an-ein-verknüpftes-unternehmen-senden) · [Mit einem verknüpften Unternehmen arbeiten](#mit-einem-verknüpften-unternehmen-arbeiten) · [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](#eine-lieferantenrechnung-von-der-erfassung-bis-zur-genehmigung)
+
+<!-- anchor: user.money.purchases.refusal -->
+### Eine Rechnung ablehnen und es dem Lieferanten sagen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Eine Rechnung eines verknüpften Unternehmens stimmt nicht, und der Lieferant soll den Grund lesen, ohne dass Sie anrufen. Ein Schalter an der Verknüpfung erledigt das. Er ist anfangs ausgeschaltet.
+
+**Schritte**
+
+1. Öffnen Sie den Lieferanten und wählen Sie **Verwalten** unter **Verknüpftes Unternehmen**.
+2. Schalten Sie **… sagen, wenn Sie eine Rechnung ablehnen** ein; der Name des Lieferanten steht darin.
+3. Stimmt eine Rechnung nicht, öffnen Sie **Empfangene E-Rechnungen** über [Buchhaltung & MwSt](https://fdittgen-png.github.io/deskilo/#/money/accounting), suchen Sie sie unter **Lieferantenrechnungen** und tippen Sie auf **Ablehnen**.
+4. Schreiben Sie den **Grund**. Vor der Schaltfläche lesen Sie **Der Lieferant wird diesen Grund lesen.** Tippen Sie dann auf **Ablehnen**.
+
+**Gut zu wissen**
+
+- **Was der Lieferant liest.** Ihren Grund und den Tag, und ob eine Rechnung geöffnet wurde. Sonst wird nie etwas gesagt: nicht, wer sie abgelehnt hat, und nicht, ob eine Rechnung gebucht oder bezahlt ist.
+- **Ab wann es gilt.** Ab dem Einschalten. Was Sie vorher abgelehnt haben, bleibt ungesagt, und ob eine Rechnung geöffnet wurde, erfährt der Lieferant nur von denen, die danach eintreffen. Eine Ablehnung, die gesagt wurde, bleibt beim Lieferanten, auch wenn Sie ausschalten oder die Verknüpfung endet.
+- **Solange es ausgeschaltet ist,** liest der Lieferant bei jeder Rechnung **Übergeben**, ob Sie sie geöffnet, abgelehnt oder nichts davon getan haben.
+- **Lehnen Sie ab, bevor Sie übernehmen.** Eine Rechnung, die schon ein Einkauf bei Ihnen ist, lässt sich dort nicht mehr ablehnen, und eine Ablehnung lässt sich nicht zurücknehmen. Der Lieferant korrigiert eine abgelehnte Rechnung mit einer Gutschrift und sendet eine neue.
+- **Wer es darf.** Sie brauchen **Ausgaben genehmigen** und **Workspace-Finanzen einsehen**. Der Schalter ist nur da, wo Ihr Unternehmen **Empfangene E-Rechnungen** hat, also mit **Rechnungen** und **E-Rechnungszustellung an Kunden** in den [Funktionen](https://fdittgen-png.github.io/deskilo/#/features). Ist er schon eingeschaltet, bleibt er, bis Sie ihn ausschalten. Für ein Unternehmen auf einem anderen Server gibt es diesen Schalter nicht.
+
+**Siehe auch:** [Eine Rechnung eines verknüpften Unternehmens](#eine-rechnung-eines-verknüpften-unternehmens) · [Empfangene E-Rechnungen](#empfangene-e-rechnungen) · [Mit einem verknüpften Unternehmen arbeiten](#mit-einem-verknüpften-unternehmen-arbeiten)
 
 <!-- anchor: user.money.purchases.category -->
 ### Die Kategorie einer Lieferantenrechnung
@@ -3958,6 +3982,7 @@ Wenn ein Kunde, ein Lieferant oder eine Lehrkraft von Ihnen ein Unternehmen ist,
 - **Schreiben.** **Schreiben** im Datensatz schickt eine Nachricht an die Person, die der Verknüpfung zugestimmt hat. Auch das Menü einer Rechnung, eines Auftrags oder einer Lieferantenrechnung hat es; die Nachricht beginnt dann mit der Nummer des Dokuments.
 - **Geschäfte mit diesem Kunden.** Der Datensatz eines Kunden zeigt **Schuldet** (noch offen, vor nicht zugeordneten Zahlungen), **Offene Aufträge** (Entwürfe und bestätigte) und **Neu**; damit beginnen Sie ein Angebot, einen Auftrag oder eine Rechnung für diesen Kunden.
 - **Bestellungen eines verknüpften Unternehmens.** An der Verknüpfung eines Kunden oder Lieferanten übernimmt ein Schalter von selbst, was dieses Unternehmen zu Bestellungen sendet. Er ist anfangs ausgeschaltet: siehe [Von selbst übernehmen, was ein verbundener Betrieb sendet](#von-selbst-übernehmen-was-ein-verbundener-betrieb-sendet).
+- **Abgelehnte Rechnungen.** An der Verknüpfung eines Lieferanten sagt ein zweiter Schalter diesem Unternehmen, wenn Sie eine seiner Rechnungen ablehnen, und warum. Er ist anfangs ausgeschaltet: siehe [Eine Rechnung ablehnen und es dem Lieferanten sagen](#eine-rechnung-ablehnen-und-es-dem-lieferanten-sagen).
 - **Was Sie mieten.** Führt ein Unternehmen Sie als verknüpften Kunden, zeigt **Verknüpfte Unternehmen** unter **Was Sie bei verknüpften Unternehmen mieten** jeden Platz, der als Vermietung gebucht ist oder für den Miete berechnet wurde, mit der Zeit und dem Betrag, ab dem Tag, an dem die Verknüpfung bestätigt wurde. Dafür brauchen Sie das Recht, Einkäufe zu verwalten.
 - Zum Anfragen brauchen Sie für einen Kunden das Recht, Rechnungskunden zu verwalten, für einen Lieferanten das für Einkäufe und für eine Lehrkraft das für Leistungen.
 - Ein vertippter, benutzter, abgelaufener oder widerrufener Code wird mit denselben Worten abgelehnt. Eine erneute Anfrage nach einer verlorenen Antwort fragt nur einmal; nach einer Ablehnung nehmen Sie einen neuen Code.
@@ -4250,10 +4275,35 @@ Ihr Kunde ist ein verknüpftes Unternehmen, und Ihre Rechnung soll dort ohne Umw
 - **Die Gutschrift folgt ihrer Rechnung.** Sie geht an das Unternehmen, das die Rechnung hat, und die App fragt nicht noch einmal.
 - **Wenn die Verknüpfung beendet ist.** Das Unternehmen behält die Rechnung, die es hat. Eine Gutschrift dazu sagt **Geht nicht an …: Die Verknüpfung ist beendet**, mit dem Namen des Unternehmens, und geht an kein anderes. Senden Sie sie als PDF.
 - **Mehrere Rechnungen auf einmal.** Jeder Kunde hat seine eigene Zeile, und die Rechnungen werden nacheinander zugestellt. Nicht zugestellte werden genannt.
-- Sie sehen, dass die Rechnung zugestellt wurde, und sonst nichts: Ob das andere Unternehmen sie gelesen, genehmigt oder bezahlt hat, sagt es Ihnen selbst.
+- Unter **Zugestellt an** sagt ein Wort, was aus der Rechnung geworden ist: siehe [Was aus einer gesendeten Rechnung geworden ist](#was-aus-einer-gesendeten-rechnung-geworden-ist). Ob sie genehmigt oder bezahlt ist, sagt Ihnen das andere Unternehmen selbst.
 - Die Zeile fehlt, solange die Verknüpfung auf ihre Antwort wartet. Eine stornierte Rechnung kann nicht gesendet werden.
 
 **Siehe auch:** [Mit einem verknüpften Unternehmen arbeiten](#mit-einem-verknüpften-unternehmen-arbeiten) · [Eine Kundenrechnung ohne Monat](#eine-kundenrechnung-ohne-monat) · [Eine Rechnung eines verknüpften Unternehmens](#eine-rechnung-eines-verknüpften-unternehmens)
+
+<!-- anchor: user.money.invoices.became -->
+### Was aus einer gesendeten Rechnung geworden ist
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie haben eine Rechnung an ein verknüpftes Unternehmen gesendet und möchten wissen, ob sie angekommen ist und ob das Unternehmen sie annimmt.
+
+**Schritte**
+
+1. Öffnen Sie die Rechnung. Unter **Zugestellt an**, mit dem Namen und dem Tag, steht eines von drei Worten:
+   - **Übergeben**: Das Unternehmen hat die Rechnung. Mehr wird nicht gesagt.
+   - **Noch von niemandem geöffnet**: Die Rechnung liegt dort, und bisher hat sie niemand geöffnet.
+   - **Abgelehnt**, mit dem Tag: Das Unternehmen nimmt die Rechnung nicht an. Der Grund, den es nennt, steht darunter.
+2. Wurde die Rechnung abgelehnt und hat das Unternehmen recht, korrigieren Sie sie: Wählen Sie **Mehr** → **Korrekturen** → **Gutschrift ausstellen** und nehmen Sie die ganze Rechnung zurück (siehe [Gutschriften](#gutschriften)). Die Gutschrift geht an dasselbe Unternehmen.
+3. Schreiben Sie eine neue Rechnung mit den richtigen Angaben. Sie wird zugestellt wie jede andere.
+
+**Gut zu wissen**
+
+- **Keines der drei Worte sagt, dass die Rechnung bezahlt ist.** Zahlungen sehen Sie nur in Ihrem eigenen Unternehmen.
+- **Übergeben** sagt nicht mehr als das. Sie lesen es auch, wenn das Unternehmen Ihnen nicht mehr sagt, selbst wenn es die Rechnung geöffnet oder abgelehnt hat. Das entscheidet das andere Unternehmen an seiner Verknüpfung mit Ihnen.
+- **Eine Ablehnung ändert von selbst nichts.** Die Rechnung bleibt ausgestellt und offen, bis Sie sie korrigieren.
+- **Wenn die Verknüpfung beendet ist,** lesen Sie eine vorher gesagte Ablehnung weiter. Eine Gutschrift sagt dann **Geht nicht an …: Die Verknüpfung ist beendet**, mit dem Namen des Unternehmens. Senden Sie sie auf einem anderen Weg: Öffnen Sie sie, speichern Sie das PDF und geben Sie es selbst weiter.
+
+**Siehe auch:** [Eine Rechnung direkt an ein verknüpftes Unternehmen senden](#eine-rechnung-direkt-an-ein-verknüpftes-unternehmen-senden) · [Gutschriften](#gutschriften) · [Eine Rechnung ablehnen und es dem Lieferanten sagen](#eine-rechnung-ablehnen-und-es-dem-lieferanten-sagen)
 
 <!-- anchor: user.money.invoices.standalone -->
 ### Eine Kundenrechnung ohne Monat
@@ -5152,6 +5202,18 @@ Sie möchten festlegen, was ein Artikel ist, was er kostet und ob Sie ihn verkau
 - **In Kisten oder Packungen**: jede Packung mit ihrer Menge, ihrem Preis und ihrem Code.
 - **In Größen oder Farben**: eine Zeile für jede Größe oder Farbe.
 - **Aus anderen Artikeln gemacht**: was hineinkommt und wie viel.
+
+**Das Beispiel.** Unter den Verwendungen steht **Beispiel**: was Einkauf und Verkauf dieses Artikels mit dem Bestand und dem Geld machen, ausgerechnet aus dem, was gerade im Formular steht. Mit einer Einkaufseinheit kommen zwei davon an, ohne eine kommen zehn in der Einheit an, in der gezählt wird. Dann wird ein Stück verkauft und je eine Packung, höchstens drei Packungen. Jede Zeile sagt, was im Bestand bleibt und was der Kunde zahlt. Ein Artikel in Größen zeigt das Beispiel für eine Größe. Bei einem Artikel, der aus anderen gemacht ist, listet der Block auf, was beim Verkauf vom Bestand abgeht. Das Beispiel speichert nichts und bewegt nichts: Das tut erst **Speichern**. Es wird eine halbe Sekunde nach Ihrer letzten Änderung neu ausgerechnet.
+
+- **Verdient vor MwSt.** ist, was der Kunde ohne MwSt. zahlt, abzüglich dessen, was Sie zahlen. Es steht nur da, wenn der Einkaufspreis bekannt ist, und nur für Personen, die die Finanzen sehen dürfen. Ein Unternehmen, das keine MwSt. berechnet, liest **Verdient**.
+- **Eine Packung kostet mehr als ihre Stücke einzeln**: Prüfen Sie den Preis der Packung.
+- **Sie verlieren Geld damit**: Der Preis vor MwSt. liegt unter dem Einkaufspreis. Auch das steht nur für Personen da, die die Finanzen sehen dürfen.
+- **Keine ganze Zahl**: Die Packung enthält einen Teil der Einheit, in der Sie zählen, zum Beispiel ein Drittel einer Rolle. Der Bestand kann dann viele Nachkommastellen zeigen.
+- **Heute im Angebot**: Das Beispiel rechnet mit dem Angebotspreis.
+
+Keiner dieser Hinweise hält Sie auf: Sie können den Artikel trotzdem speichern. Lässt sich das Beispiel nicht ausrechnen, tippen Sie auf **Erneut versuchen**. Lässt sich ein Feld nicht lesen, nennt der Block es.
+
+Die Kasse verkauft nur einzelne Stücke. Eine Packung wird auf einer Rechnung verkauft, und wo Ihr Unternehmen eine Kasse hat, sagt die Zeile der Packung das.
 
 **Die Gruppe.** Wählen Sie die **Gruppe** des Artikels, dann kommt in die Felder, was die Gruppe vorgibt: wie die Ware unterschieden wird, die Haltbarkeit, die Einheit, der Steuersatz, die Verkaufseinheit und bei einem neuen Artikel der Stammplatz. Sagt die Gruppe nichts, gilt die Gruppe darüber. Unter einem solchen Feld steht **Von Getränke**. Ändern Sie den Wert, steht dort **Eigener Wert**; **Wert der Gruppe verwenden** nimmt es zurück. Was Sie vor der Wahl der Gruppe eingegeben haben, bleibt. Was die Gruppe ohne ein Feld in diesem Formular vorgibt, steht unter ihr.
 
@@ -7347,6 +7409,7 @@ Ihr Unternehmen hat Standorte im Ausland, in einem anderen Land oder einer ander
 - In Meine Orte stehen die Häuser zusammen unter dem Namen der Organisation: zuerst der Hauptsitz, dann nach Land.
 - In einem Haus tippen Sie oben auf den Namen des Unternehmens, um in ein anderes Haus der Organisation zu wechseln.
 - Beträge in verschiedenen Währungen stehen nebeneinander und werden nie addiert.
+- **Übersicht** stellt die Zahlen der Häuser nebeneinander. Bei mehr als einem Haus steht unter **Summen je Währung**: **Enthält, was diese Unternehmen einander berechnet haben.** Berechnet ein Haus einem anderen etwas, steckt dieser Betrag in der Summe und wird nicht herausgerechnet.
 - Der Hauptsitz geht zuletzt: Nehmen Sie zuerst die anderen Häuser heraus.
 - Nur ein Inhaber des Unternehmens und des Hauptsitzes darf die Organisation ändern.
 
@@ -7656,6 +7719,30 @@ Ein Betrieb kann auf einen anderen DesKilo-Server umziehen. Öffnen Sie ihn dana
 5. Drücken Sie **Den Betrieb ansehen, wie er war**, um ihn anzusehen. Sie können lesen, nicht ändern.
 
 Der Inhaber findet dort auch den Weg zu **Umzug auf einen anderen Server**.
+
+Stimmt der Inhaber zu, dass die alten Daten gelöscht werden, nennt die Seite den Tag. Gehen Sie vorher auf den neuen Server: Danach gilt Ihr Code nicht mehr.
+
+<!-- anchor: user.workspace.old-records -->
+### Alte Daten auf diesem Server
+
+**Zielgruppe:** Inhaber
+
+Ihr Betrieb ist umgezogen, und seine alten Daten liegen noch auf dem alten Server. Sie entscheiden, ob sie gelöscht werden. Ohne Ihr Ja bleiben sie.
+
+1. Öffnen Sie auf dem alten Server **Was auf Sie wartet** und drücken Sie die Zeile zu den alten Daten. Sie kommt einige Tage, bevor der Server Sie fragt.
+2. Bietet die Seite eine Datei an, drücken Sie **Datei speichern** oder **Ich brauche sie nicht**. In der Datei steht, was nur der alte Server weiß: wer welchen Datensatz gelesen hat, und Zahlungen, die spät kamen.
+3. Lesen Sie, was geht und was bleibt. Die Seite nennt neben Ihrem Betrieb den Server. Drücken Sie **Ja, löschen** oder **Nein, behalten**.
+4. Für ein Ja geben Sie den Namen des Betriebs ein und bestätigen mit Ihrem zweiten Faktor.
+
+**Gut zu wissen**
+
+- Der Betreiber des Servers legt fest, nach wie vielen Tagen Sie gefragt werden. Am Anfang sind es 30.
+- Die alten Daten werden sieben Tage nach Ihrem Ja gelöscht, in der Nacht. Bis dahin behalten Sie sie mit **Mein Ja zurücknehmen**.
+- Nach einem Nein bleiben sie, und Sie werden später wieder gefragt.
+- Was gelöscht ist, lässt sich nicht zurückholen. Der alte Server behält den Namen des Betriebs, wo er jetzt ist und den Tag des Umzugs. Partner dort behalten die Bestellungen, die sie mit Ihnen teilen.
+- Sobald das Löschen beginnt, gelten die Codes des alten Servers nicht mehr. Sehen Sie vor Ihrem Ja auf dem neuen Server nach, wer noch nicht gekommen ist.
+
+**Siehe auch:** [Wenn Ihr Betrieb umgezogen ist](#wenn-ihr-betrieb-umgezogen-ist)
 
 <!-- anchor: user.workspace.member-before -->
 ### Ich war schon Mitglied
@@ -8930,7 +9017,7 @@ Sie möchten, dass Mitglieder eine offene Rechnung online auf Ihr eigenes Anbiet
 
 Die Schlüssel stammen aus dem eigenen Dashboard des Anbieters: **Client-ID**, **Secret**, **Umgebung**, **Webhook-ID** und **Rückkehr-URL** für PayPal; **Secret Key**, **Webhook-Signaturgeheimnis** und **Rückkehr-URL** für Stripe; **API-Schlüssel** und **Rückkehr-URL** für Mollie und Wero. Halten Sie Test- und Live-Schlüssel getrennt: Alle Schlüssel, die Sie eingeben, müssen zum selben Modus gehören.
 
-Ein echter Bereich nimmt Zahlungen nur mit Live-Schlüsseln an: Mit Testschlüsseln wird die Online-Zahlung eines Mitglieds abgelehnt. Für Stripe hört der Webhook-Endpunkt auch auf **charge.dispute.created** und **charge.refunded**: Eine Zahlung, die der Anbieter rückgängig macht (eine Erstattung oder ein Widerspruch), wird dann als rückgängig gemacht markiert, und Sie berichtigen den Saldo des Mitglieds. Solange niemand, der die Finanzen sieht, sie unter **Vom Anbieter rückgängig gemacht** auf dem Zahlungsbildschirm als **Angesehen** markiert hat, nennt die Übersicht, wie viele Rückbuchungen warten.
+Ein echter Bereich nimmt Zahlungen nur mit Live-Schlüsseln an: Mit Testschlüsseln wird die Online-Zahlung eines Mitglieds abgelehnt. Für Stripe hört der Webhook-Endpunkt auch auf **charge.dispute.created** und **charge.refunded**: Eine Zahlung, die der Anbieter rückgängig macht (eine Erstattung oder ein Widerspruch), wird dann als rückgängig gemacht markiert, und Sie berichtigen den Saldo des Mitglieds. Wählen Sie dort auch **refund.created**, **refund.updated**, **refund.failed**, **charge.dispute.updated**, **charge.dispute.closed**, **charge.dispute.funds_withdrawn** und **charge.dispute.funds_reinstated**: Dann wird jede Erstattung und jeder Widerspruch mit dem eigenen Betrag festgehalten, und eine Zahlung gilt wieder, wenn die Erstattung fehlschlug oder der Widerspruch gewonnen wurde. Ein Endpunkt, der nur die ersten beiden sendet, arbeitet weiter. Solange niemand, der die Finanzen sieht, sie unter **Vom Anbieter rückgängig gemacht** auf dem Zahlungsbildschirm als **Angesehen** markiert hat, nennt die Übersicht, wie viele Rückbuchungen warten.
 
 Eine Installation, die Zahlungen nur probt, kann `DESKILO_ALLOW_TEST_PAYMENTS=true` in der Umgebung ihrer Funktionen setzen: Dann werden Bestellungen mit Testschlüsseln eröffnet und Ereignisse im Testmodus verarbeitet; auf einer Installation, die echte Zahlungen annimmt, darf diese Einstellung nie gesetzt sein.
 
@@ -10008,10 +10095,11 @@ Sie finden die elektronischen Rechnungen Ihrer Lieferanten an einem Ort und ents
 
 **Gut zu wissen**
 
-- Eine Rechnung an ein anderes Unternehmen wird beiseitegelegt, ebenso eine, die schon da ist: derselbe Lieferant, dieselbe Nummer. Sie wartet dort, bis jemand entscheidet.
+- Eine Rechnung an ein anderes Unternehmen wird beiseitegelegt, ebenso eine, die schon da ist: dieselbe Rechnung noch einmal, oder eine, deren Nummer Sie selbst mit einer Rechnung dieses Lieferanten erfasst haben. Sie wartet dort, bis jemand entscheidet.
+- **Gleiche Nummer, aber nicht gleich.** Zwei Rechnungen können dieselbe Nummer, denselben Tag und denselben Gesamtbetrag haben und sich trotzdem unterscheiden, zum Beispiel im Fälligkeitstag, in den Positionen oder in der Bankverbindung. Die spätere sagt dann **Gleiche Nummer wie die Rechnung vom …, aber …** und nennt, was abweicht. Nichts wurde beiseitegelegt: Beide stehen hier, und ein Mensch entscheidet, welche gilt.
 - Eine Datei, die sich nicht lesen lässt, bleibt mit ihrem Grund dort: ein PDF ohne Rechnungsdaten, eine beschädigte Datei, Summen, die nicht stimmen. Speichern Sie die Datei und geben Sie die Rechnung von Hand ein.
 - Ein PDF darf höchstens 10 MB groß sein. Fügen Sie dasselbe PDF noch einmal hinzu, wird es nicht zweimal abgelegt.
-- Ihr Lieferant erfährt nicht durch DesKilo, dass Sie eine Rechnung abgelehnt haben. Lehnen Sie sie auch auf Ihrer Plattform ab.
+- Ein Lieferant, der ein verknüpftes Unternehmen ist, erfährt von Ihrer Ablehnung nur, wenn Sie das eingeschaltet haben: siehe [Eine Rechnung ablehnen und es dem Lieferanten sagen](#eine-rechnung-ablehnen-und-es-dem-lieferanten-sagen). Jeder andere Lieferant erfährt es nicht durch DesKilo. Lehnen Sie die Rechnung auch auf Ihrer Plattform ab.
 - Wer die Finanzen sieht, kann diese Seite lesen, ohne sich um die Verbindungen zu kümmern. Zum Ablegen, Zuordnen und Ablehnen braucht es auch die Berechtigung **Ausgaben genehmigen**: Was angekommen ist, wartet, bis jemand mit beiden die Seite öffnet.
 
 **Siehe auch:** [E-Rechnungen Ihrer Lieferanten empfangen](#e-rechnungen-ihrer-lieferanten-empfangen) · [Die E-Rechnungs-Plattform](#die-e-rechnungs-plattform)

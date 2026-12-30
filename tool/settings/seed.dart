@@ -3653,6 +3653,25 @@ final List<({SettingSeed row, String since})> settingSeeds = [
     ),
   ),
   (
+    since: 'old_records',
+    row: (
+      key: 'instance.old_records_days',
+      type: 'int',
+      defaultValue: 30,
+      min: 0,
+      max: 90,
+      unit: 'days',
+      group: 'diagnostics',
+      scopes: ['platform'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'decided 29 Dec 2026: the closed records go after 30 days, and never without asking',
+      note: 'After how many days the server asks the owner whether the old records of a business that moved may be deleted.',
+    ),
+  ),
+  (
     since: 'links_across_servers',
     row: (
       key: 'instance.link_tell_after_days',

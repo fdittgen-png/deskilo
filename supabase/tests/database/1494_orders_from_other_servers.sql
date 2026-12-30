@@ -197,8 +197,8 @@ select is(pg_temp.place(106, 18, jsonb_build_array(pg_temp.line(1, 'ONE'))) ->> 
 insert into public.remote_orders (id, workspace_id, link_id, order_ref, generation, side, state)
   select format('00000000-0000-0000-0000-%s', lpad(n::text, 12, '0'))::uuid, l.workspace_id, l.link_id, gen_random_uuid(), l.generation, 'seller', 'withdrawn'
     from public.remote_business_links l, generate_series(1, 101) n where l.link_id = pg_temp.u(50);
-select is(pg_temp.as_user(1, format('select jsonb_array_length(l) || '' '' || jsonb_array_length(jsonb_path_query_array(l, ''$[*] ? (@.state == "open")'')) from public.remote_orders_v1(%L) l', pg_temp.v('ws'))), '100 2',
-  'what waits is among the hundred, however many others there are');
+select is(pg_temp.as_user(1, format('select jsonb_array_length(l) || '' '' || jsonb_array_length(jsonb_path_query_array(l, ''$[*] ? (@.state == "open")'')) from public.remote_orders_v1(%L) l', pg_temp.v('ws'))), '104 2',
+  'what waits is all there, and a hundred of the others');
 do $do$ begin update public.remote_business_links set they_paused_at = now(); end $do$;
 select is(pg_temp.confirmed(106) || ' ' || pg_temp.taken(), 'confirmed nothing', 'over a pause the answer waits');
 do $do$ begin update public.remote_business_links set they_paused_at = null; end $do$;

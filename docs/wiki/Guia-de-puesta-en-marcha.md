@@ -427,6 +427,15 @@ En la página **Trasladar a otro servidor** el propietario ve a las personas del
 
 **Otra persona tiene el código de esta persona** junto a un nombre significa que otra cuenta ha escrito el código correcto del servidor anterior. Pregunte quién ha venido y termine la afiliación si era la persona equivocada.
 
+**Los datos antiguos en el servidor anterior**
+
+Después de la mudanza los datos se quedan en el servidor anterior hasta que el propietario acepta que se borren. En **Diagnóstico**, **Empresas**, el operador encuentra la lista **Negocios que se han mudado**: cuándo se mudó cada uno, el tamaño de la última copia, cómo va la pregunta y qué la impide. **Preguntar de nuevo al propietario** hace que la pregunta llegue ahora. Solo el propietario puede decir sí, y ningún botón borra nada aquí.
+
+**Cuando restaura una copia de seguridad del servidor anterior**
+
+- Un negocio que se había mudado puede estar de nuevo aquí. **Ejecutar la comprobación de seguridad** dice entonces **Un negocio que se había mudado está de nuevo aquí** y nombra la dirección donde está ahora. El servidor lo pone en reposo la noche siguiente y pregunta de nuevo a su propietario. La lista también lo dice.
+- Una copia anterior a la mudanza no sabe nada de ella. Ponga usted mismo el negocio en reposo antes de dejar entrar a nadie.
+
 **Véase también:** [Los pasos del propietario](Guia-de-usuario#trasladar-un-negocio-a-otro-servidor)
 
 <!-- anchor: setup.place.overview -->
@@ -1271,7 +1280,9 @@ Un administrador no tiene **Gestionar roles y permisos**, **Configurar reglas de
 - Por defecto, un administrador puede leer todas las finanzas y los datos personales de todos los miembros. Si sus administradores son voluntarios, piense si deberían poder.
 - **Los admins emiten facturas** (una función, desactivada por defecto, bajo **Facturas**) da a los administradores **Emitir facturas y conciliar pagos** diga lo que diga la matriz. Es preferible la marca en la matriz, o un rol propio, que es más preciso.
 - Desmarcar un permiso lo retira en todas partes a la vez; lo comprueba el servidor, no solo el menú.
-- Cada cambio de la matriz queda registrado como un evento. La función **Gestión de roles** solo muestra la pantalla; desactivada, la matriz que guardó sigue aplicándose, solo que no se puede editar.
+- Cada cambio de la matriz, y de lo que puede hacer un rol propio, queda registrado: quién cambió qué rol, qué se añadió y qué se quitó. La función **Gestión de roles** solo muestra la pantalla; desactivada, la matriz que guardó sigue aplicándose, solo que no se puede editar.
+- Un propietario o copropietario puede dar a un rol todos los permisos. Cualquier otra persona que gestione los roles da solo lo que ella misma tiene, y nunca el derecho a gestionar roles. Un permiso que no tiene está bloqueado y dice por qué; si está marcado, puede quitarlo, pero no volver a ponerlo.
+- Si antes debe estar de acuerdo una segunda persona, añada una regla para **Cambio de la matriz de permisos** en las reglas de validación. El cambio espera entonces, también el que llega con una configuración importada.
 
 **Resultado** Una matriz que puede explicar en una frase por rol.
 

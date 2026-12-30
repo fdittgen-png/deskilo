@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/i18n/app_format.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/links/link_launcher.dart';
 import '../../../../core/navigation/conversation_address.dart';
@@ -34,6 +36,14 @@ class InboxToCheck extends StatelessWidget {
   Widget build(BuildContext context) {
     if (document.checkReasons.isEmpty) return const SizedBox.shrink();
     final l10n = context.l10n;
+    final dates = appFormatOf(context).dates(DateShape.date);
+    final as = document.sameNumberAs;
+    final differs = as == null
+        ? null
+        : sameNumberText(l10n, as, document.dueDate, (d) => switch (DateTime.tryParse(d)) {
+            final at? => dates.format(at),
+            null => d,
+          });
     return Padding(
       key: ValueKey('inbox-to-check-${document.id}'),
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -42,7 +52,11 @@ class InboxToCheck extends StatelessWidget {
         children: [
           Text(l10n.eInvoiceToCheck, style: Theme.of(context).textTheme.labelLarge),
           // two reasons a newer server gives can have the same sentence
-          for (final said in {for (final r in document.checkReasons) inboxCheckText(l10n, r)}) Text(said),
+          for (final said in {
+            for (final r in document.checkReasons)
+              if (r == InboxCheck.sameNumber) differs ?? inboxCheckText(l10n, r) else inboxCheckText(l10n, r),
+          })
+            Text(said),
         ],
       ),
     );

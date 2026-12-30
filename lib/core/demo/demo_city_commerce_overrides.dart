@@ -84,7 +84,8 @@ import 'routing/demo_routing_features.dart'
         personalBillingAccessRepositoryProvider,
         providerFeeRepositoryProvider,
         remoteLinkRepositoryProvider,
-        remoteOrderRepositoryProvider;
+        remoteOrderRepositoryProvider,
+        supplierToldRepositoryProvider;
 import 'routing/demo_space_stock_kit.dart' show DemoStocks;
 import 'routing/demo_space_stock_ports.dart' show demoContributionOf, demoStockSeeded, demoSupplyOf;
 import 'seed/demo_business_link_seed.dart';
@@ -96,6 +97,7 @@ import 'seed/demo_party_link_seed.dart' show demoPartyLinkEngagements, demoParty
 import 'seed/demo_purchase_seed.dart';
 import 'seed/demo_remote_link_seed.dart' show demoRemoteLinks;
 import 'seed/demo_remote_order_seed.dart';
+import 'seed/demo_supplier_told_seed.dart' show demoSupplierTold;
 
 DemoCapacityKpiRepository demoCapacityKpi(Ref ref, DemoFixture fixture) {
   final key = demoOpenSpace(ref);
@@ -217,13 +219,7 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
       return demoBillingPartyLinks(fixture);
     }),
     // an issued invoice of a linked customer goes straight to that business
-    linkedInvoiceRepositoryProvider.overrideWith(
-      (ref) => demoLinkedInvoices(
-        fixture,
-        workspaceId: () => ref.read(currentWorkspaceProvider).value?.id,
-        now: () => ref.read(clockProvider).now(),
-      ),
-    ),
+    ..._linkedInvoiceOverrides(fixture),
     // a quote or an order of a linked business is proposed and answered between the two
     counterpartRepositoryProvider.overrideWith((ref) => demoCounterparts(fixture)),
     businessLinkRepositoryProvider.overrideWith((ref) => demoBusinessLinks(fixture)),
@@ -235,6 +231,7 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     // #4690 -- the teachers' and suppliers' links, the same way: one set.
     partyLinkRepositoryProvider.overrideWith((ref) {
       demoBusinessLinks(fixture);
+      demoSupplierTold(fixture);
       return demoPartyLinkEngagements(fixture, demoPartyLinks(fixture, buying.home.suppliers), demoEngagementsNow(ref));
     }),
     ..._orderDepositOverrides(fixture),
@@ -522,6 +519,25 @@ DemoRecordJoinings _joiningsOf(Ref ref, DemoSpaces<DemoSpaceStores> stores) {
   return demoPickSpace(ref, demoMapSpaces(stores, (s) => s.recordJoinings))
     ..employees = employees;
 }
+
+/// The invoices linked businesses send each other: what the open business sent, and what it tells those that send it some.
+List<Override> _linkedInvoiceOverrides(DemoFixture fixture) => [
+  linkedInvoiceRepositoryProvider.overrideWith(
+    (ref) => demoLinkedInvoices(
+      fixture,
+      workspaceId: () => ref.read(currentWorkspaceProvider).value?.id,
+      now: () => ref.read(clockProvider).now(),
+    ),
+  ),
+  // what the open business tells the suppliers that send it invoices by a link
+  supplierToldRepositoryProvider.overrideWith(
+    (ref) => demoSupplierTold(
+      fixture,
+      workspaceId: () => ref.read(currentWorkspaceProvider).value?.id,
+      now: () => ref.read(clockProvider).now(),
+    ),
+  ),
+];
 
 /// The deposits asked of the space's orders, and the payments on those orders that have no document, through the same money.
 List<Override> _orderDepositOverrides(DemoFixture fixture) {

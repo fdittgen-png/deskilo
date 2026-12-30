@@ -57,6 +57,15 @@ class SupabaseLinkedInvoiceRepository implements LinkedInvoiceRepository {
           r.dateTime('delivered_at'),
           businessId: r.stringOrNull('business_id'),
           business: r.stringOrNull('business') ?? '',
+          became: switch (r.stringOrNull('state')) {
+            'refused' => LinkedBecame.refused,
+            'unopened' => LinkedBecame.unopened,
+            null => null,
+            // a word of a newer server says no more than this
+            _ => LinkedBecame.handedOver,
+          },
+          refusedOn: DateTime.tryParse(r.stringOrNull('refused_on') ?? ''),
+          refusedReason: r.stringOrNull('refused_reason') ?? '',
         ),
     };
   }

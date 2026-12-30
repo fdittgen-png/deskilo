@@ -245,4 +245,13 @@ Sur la page **Déménager vers un autre serveur**, le propriétaire voit les per
 
 **Quelqu’un d’autre a le code de cette personne** à côté d’un nom signifie qu’un autre compte a saisi le bon code de l’ancien serveur. Demandez qui est venu, et mettez fin à l’adhésion si c’était la mauvaise personne.
 
+**Les anciennes données sur l’ancien serveur**
+
+Après le déménagement, les données restent sur l’ancien serveur jusqu’à ce que le propriétaire accepte leur suppression. Sous **Diagnostic**, **Entreprises**, l’opérateur trouve la liste **Entreprises parties sur un autre serveur** : quand chacune a déménagé, la taille de la dernière copie, où en est la question et ce qui bloque. **Interroger de nouveau le propriétaire** fait venir la question maintenant. Seul le propriétaire peut dire oui, et aucun bouton ne supprime quoi que ce soit ici.
+
+**Quand vous restaurez une sauvegarde de l’ancien serveur**
+
+- Une entreprise déménagée peut être de nouveau ici. **Lancer le contrôle de sécurité** indique alors **Une entreprise déménagée est de nouveau ici** et l’adresse où elle se trouve maintenant. Le serveur la met au repos la nuit suivante et interroge de nouveau son propriétaire. La liste l’indique aussi.
+- Une sauvegarde d’avant le déménagement ne sait rien de celui-ci. Mettez vous-même l’entreprise au repos avant de laisser entrer quelqu’un.
+
 **Voir aussi :** [Les étapes du propriétaire](Guide-utilisateur#déménager-une-entreprise-vers-un-autre-serveur)

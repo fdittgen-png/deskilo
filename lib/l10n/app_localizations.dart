@@ -3904,6 +3904,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Match 1 invoice to its payment} other{Match {count} invoices to their payments}}'**
   String attentionMatchPayments(int count);
 
+  /// A line under What needs you, for the owner of a business that moved.
+  ///
+  /// In en, this message translates to:
+  /// **'The old records of {business} are still on this server. Delete them?'**
+  String attentionOldRecords(String business);
+
   /// a connection with a business on another server waits for this side
   ///
   /// In en, this message translates to:
@@ -19552,6 +19558,12 @@ abstract class AppLocalizations {
   /// **'This business has no such tax rate; choose one here:'**
   String get configurationLeftVatRate;
 
+  /// Over the parts of a setup that wait for a second person
+  ///
+  /// In en, this message translates to:
+  /// **'Waits for a second person to agree:'**
+  String get configurationLeftWaits;
+
   /// A save is refused because a text of a part names a person
   ///
   /// In en, this message translates to:
@@ -27906,6 +27918,30 @@ abstract class AppLocalizations {
   /// **'Invoicing contact telephone'**
   String get eInvoiceContactPhoneField;
 
+  /// A part of eInvoiceSameNumberBut.
+  ///
+  /// In en, this message translates to:
+  /// **'due on {day} instead of {before}'**
+  String eInvoiceDiffersDue(String day, String before);
+
+  /// A part of eInvoiceSameNumberBut, where one of the two names no due date.
+  ///
+  /// In en, this message translates to:
+  /// **'with another due date'**
+  String get eInvoiceDiffersDueOther;
+
+  /// A part of eInvoiceSameNumberBut: other positions or quantities.
+  ///
+  /// In en, this message translates to:
+  /// **'with other lines'**
+  String get eInvoiceDiffersLines;
+
+  /// A part of eInvoiceSameNumberBut: another account to pay to.
+  ///
+  /// In en, this message translates to:
+  /// **'with other bank details'**
+  String get eInvoiceDiffersPayTo;
+
   /// #3881 under a document the national platform took but has not confirmed yet
   ///
   /// In en, this message translates to:
@@ -28505,6 +28541,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settle this submission'**
   String get eInvoiceResolveTitle;
+
+  /// In the inbox: a second invoice with one number, date and total; differences is a list of the texts eInvoiceDiffers…, joined by commas.
+  ///
+  /// In en, this message translates to:
+  /// **'Same number as the invoice of {day}, but {differences}'**
+  String eInvoiceSameNumberBut(String day, String differences);
 
   /// #4120 a value sent as today’s: the bank account
   ///
@@ -31597,6 +31639,12 @@ abstract class AppLocalizations {
   /// **'{actor} changed a booking: {before} is now {after}'**
   String eventReservationMovedBy(String actor, String before, String after);
 
+  /// An entry: a new role of the business
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} sets up the role {role}'**
+  String eventRoleDefined(String actor, String role);
+
   /// Feed line of a role-change event that removes admin
   ///
   /// In en, this message translates to:
@@ -31609,11 +31657,41 @@ abstract class AppLocalizations {
   /// **'{actor} gives the role {role} to {member}'**
   String eventRoleGiven(String actor, String role, String member);
 
+  /// Under the entry of a role that was put aside and is used again
+  ///
+  /// In en, this message translates to:
+  /// **'The role is in use again.'**
+  String get eventRoleInUse;
+
   /// Feed line of a role-change event that grants admin
   ///
   /// In en, this message translates to:
   /// **'{actor} asks to give the Administrator role'**
   String eventRolePromote(String actor);
+
+  /// Under the entry of a role that was put aside
+  ///
+  /// In en, this message translates to:
+  /// **'The role is no longer in use.'**
+  String get eventRolePutAside;
+
+  /// Under the entry of a role: the permissions added, by name
+  ///
+  /// In en, this message translates to:
+  /// **'Added: {rights}'**
+  String eventRoleRightsAdded(String rights);
+
+  /// An entry: the rights of a role
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} changes what the role {role} may do'**
+  String eventRoleRightsChanged(String actor, String role);
+
+  /// Under the entry of a role: the permissions taken away, by name
+  ///
+  /// In en, this message translates to:
+  /// **'Taken away: {rights}'**
+  String eventRoleRightsTaken(String rights);
 
   /// #3855/#4690 the events feed: the supplier records left without their person (a count: the names are for those who manage purchases)
   ///
@@ -42797,6 +42875,12 @@ abstract class AppLocalizations {
   /// **'Settings & profile'**
   String get helpTopicSettings;
 
+  /// The name of the help symbol at the switch that tells a supplier of a refused invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'What a supplier is told'**
+  String get helpTopicSupplierTold;
+
   /// Shown as the topic of a help symbol in developer screen (profile).
   ///
   /// In en, this message translates to:
@@ -44674,6 +44758,24 @@ abstract class AppLocalizations {
   /// **'The jobs of the database not checked'**
   String get instanceDoctorJobsUnansweredTitle;
 
+  /// Instance doctor: the business is at rest here already.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} lives at {address} now. A restored backup brought its old records back. It stays at rest here, and its owner is asked again before they are deleted.'**
+  String instanceDoctorMovedBackDetail(String business, String address);
+
+  /// Instance doctor: the business is not at rest here yet.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} lives at {address} now. A restored backup brought its old records back. It is put to rest here in the coming night. Until then, what is entered here is missing on the new server.'**
+  String instanceDoctorMovedBackOpenDetail(String business, String address);
+
+  /// Instance doctor: a restored backup brought back a business that lives on another server.
+  ///
+  /// In en, this message translates to:
+  /// **'A business that moved is here again'**
+  String get instanceDoctorMovedBackTitle;
+
   /// #3489 Instance doctor report footer: how many findings are problems.
   ///
   /// In en, this message translates to:
@@ -44757,6 +44859,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Jobs of the database'**
   String get instanceDoctorProbeJobs;
+
+  /// Instance doctor: the name of the question whether a business that moved is here again.
+  ///
+  /// In en, this message translates to:
+  /// **'Businesses that moved'**
+  String get instanceDoctorProbeMovedBack;
 
   /// #3489 Doctor probe name: policies.
   ///
@@ -45363,6 +45471,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Empty what was kept to undo a wrong arrival after a move'**
   String get instanceJobNameMoveBefore;
+
+  /// Server page, list of nightly jobs: the job that asks owners about the old records of a business that moved, and deletes them after a yes
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about and delete the old records of a business that moved'**
+  String get instanceJobNameOldRecords;
 
   /// Diagnostics, Jobs, and the check of the installation: what the job payment-reconcile does, as the name of its row.
   ///
@@ -55146,6 +55260,48 @@ abstract class AppLocalizations {
   /// **'Unlink'**
   String get linkedAccountsUnlink;
 
+  /// What became of a delivered invoice, for the seller: no more is told. Never says paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Handed over'**
+  String get linkedBecameHandedOver;
+
+  /// Explains Handed over.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} has the invoice. More is not told here.'**
+  String linkedBecameHandedOverHint(String business);
+
+  /// What became of a delivered invoice, for the seller, without a day.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused'**
+  String get linkedBecameRefused;
+
+  /// Above the reason, which the other business wrote.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} does not take this invoice and gives this reason:'**
+  String linkedBecameRefusedHint(String business);
+
+  /// The same with the day of the refusal.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused · {day}'**
+  String linkedBecameRefusedOn(String day);
+
+  /// What became of a delivered invoice, for the seller.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened by nobody yet'**
+  String get linkedBecameUnopened;
+
+  /// Explains Opened by nobody yet.
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice is in the inbox of {business}, and nobody there has opened it so far.'**
+  String linkedBecameUnopenedHint(String business);
+
   /// Button after a record was not made: tries with the choice shown.
   ///
   /// In en, this message translates to:
@@ -55383,7 +55539,7 @@ abstract class AppLocalizations {
   /// Of a credit note: its invoice is at this business, and the two are linked no more.
   ///
   /// In en, this message translates to:
-  /// **'Does not go to {business}: the link has ended'**
+  /// **'Does not go to {business}: the link has ended. Send it another way, for example as a PDF.'**
   String linkedDeliveryEnded(String business);
 
   /// Why an invoice was not delivered.
@@ -59652,6 +59808,24 @@ abstract class AppLocalizations {
   /// **'since yesterday'**
   String get meNeedsBusinessesYesterday;
 
+  /// a line of a business on Me, under Needs you: connections with businesses on other servers the person has to agree to; opens the customer, the supplier or their list
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} connection with another server to agree to} other{{count} connections with other servers to agree to}}'**
+  String meNeedsServersAgree(int count);
+
+  /// a line of a business on Me, under Needs you: connections with businesses on other servers to look at: a message did not arrive, or the business moved; opens the customer, the supplier or their list
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} connection with another server to look at} other{{count} connections with other servers to look at}}'**
+  String meNeedsServersMessages(int count);
+
+  /// a line of a business on Me, under Needs you: orders with businesses on other servers to answer or to look at; opens the order or the list of orders
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} order with another server to answer or look at} other{{count} orders with other servers to answer or look at}}'**
+  String meNeedsServersOrders(int count);
+
   /// The button on a Needs-you row for a business in which something waits: opens that business on its list of what needs the person.
   ///
   /// In en, this message translates to:
@@ -63090,6 +63264,42 @@ abstract class AppLocalizations {
   /// **'This waits until it is connected again: {names}.'**
   String moveRunWaits(String names);
 
+  /// On the personal page: a business the person opened last has moved and is not here any more.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} has moved to another server.'**
+  String movedGoneNotice(String business);
+
+  /// The button of that notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Where it is now'**
+  String get movedGoneShow;
+
+  /// For a member of a moved business: the owner will be asked, or was asked, on this day.
+  ///
+  /// In en, this message translates to:
+  /// **'From {date} on, the owner is asked whether the old records on this server may be deleted. Go to the new server before that.'**
+  String movedRecordsAsked(String date);
+
+  /// For a member of a moved business: the old records are deleted on this day.
+  ///
+  /// In en, this message translates to:
+  /// **'The old records on this server are deleted from {date} on. After that your code does not work any more. Go to the new server before.'**
+  String movedRecordsGo(String date);
+
+  /// For a member who has not come when the old records are gone.
+  ///
+  /// In en, this message translates to:
+  /// **'If you have not come yet, ask the owner of the business to let you in.'**
+  String get movedRecordsGone;
+
+  /// The page of a moved business, when the server that knows it is not connected
+  ///
+  /// In en, this message translates to:
+  /// **'The app cannot say where this business is: the server it was on is not connected to this app. Connect that server again, or ask the owner of the business.'**
+  String get movedServerUnknown;
+
   /// In movedValueSentence: whether the item is active.
   ///
   /// In en, this message translates to:
@@ -64962,6 +65172,168 @@ abstract class AppLocalizations {
   /// **'Office reservations'**
   String get officeSupplementLabel;
 
+  /// The owner agreed; the day of the deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'You agreed. The old records are deleted from {date} on, during the night. Until then you can take it back.'**
+  String oldRecordsAgreed(String date);
+
+  /// The question to the owner.
+  ///
+  /// In en, this message translates to:
+  /// **'May the old records be deleted? If you do not answer, they stay.'**
+  String get oldRecordsAsk;
+
+  /// The button that takes the yes back.
+  ///
+  /// In en, this message translates to:
+  /// **'Take my yes back'**
+  String get oldRecordsBack;
+
+  /// What the last copy for the new server held.
+  ///
+  /// In en, this message translates to:
+  /// **'Last copy for the new server: {date}, records: {rows}, files: {files}.'**
+  String oldRecordsCopy(String date, String rows, String files);
+
+  /// What the file of the owner holds; the count is the number of lines.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{This server alone knows one line} other{This server alone knows {count} lines}} from the time after the last copy: who read which record, and payments that came late.'**
+  String oldRecordsFile(int count);
+
+  /// The file was not handed out.
+  ///
+  /// In en, this message translates to:
+  /// **'The file was not saved. Try again.'**
+  String get oldRecordsFileFailed;
+
+  /// Why the yes waits.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you say yes, save this file or say that you do not need it.'**
+  String get oldRecordsFileFirst;
+
+  /// The file was saved or is not needed.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is settled: it was saved, or you do not need it.'**
+  String get oldRecordsFileReady;
+
+  /// The button that saves the file.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the file'**
+  String get oldRecordsFileSave;
+
+  /// The button of an owner who does not need the file.
+  ///
+  /// In en, this message translates to:
+  /// **'I do not need it'**
+  String get oldRecordsFileSkip;
+
+  /// What a deletion takes away.
+  ///
+  /// In en, this message translates to:
+  /// **'What goes: customers, members, bookings, invoices, payments, files and keys of this business. This is final: nobody can bring it back.'**
+  String get oldRecordsGoes;
+
+  /// The deletion runs or is done.
+  ///
+  /// In en, this message translates to:
+  /// **'The old records on this server are being deleted, or are gone already. The business is at {address}.'**
+  String oldRecordsGone(String address);
+
+  /// Names the business and the server whose old records the owner decides about
+  ///
+  /// In en, this message translates to:
+  /// **'{business} on the server {server}'**
+  String oldRecordsHere(String business, String server);
+
+  /// Said after a no, or after a yes was taken back.
+  ///
+  /// In en, this message translates to:
+  /// **'The old records stay. You are asked again on {date}.'**
+  String oldRecordsKept(String date);
+
+  /// The field in which the owner types the name of the business.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the business'**
+  String get oldRecordsName;
+
+  /// The typed name is not the one of the business.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the name as it stands here: {business}'**
+  String oldRecordsNameWrong(String business);
+
+  /// The button that keeps the old records.
+  ///
+  /// In en, this message translates to:
+  /// **'No, keep them'**
+  String get oldRecordsNo;
+
+  /// The business has not moved.
+  ///
+  /// In en, this message translates to:
+  /// **'This business works here. There are no old records of it to delete.'**
+  String get oldRecordsNone;
+
+  /// The step did not reach the server.
+  ///
+  /// In en, this message translates to:
+  /// **'That was not done. Check your connection and try again.'**
+  String get oldRecordsNotDone;
+
+  /// How many people belong to the business on this server.
+  ///
+  /// In en, this message translates to:
+  /// **'People who belong to the business here: {people}. Who has not come yet, you read on the new server.'**
+  String oldRecordsPeople(String people);
+
+  /// What stays after a deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'What stays: the name of the business, where it is now and the day it moved. Partners on this server keep the orders they share with it, and people keep their accounts.'**
+  String get oldRecordsStays;
+
+  /// The title of the page about the old records.
+  ///
+  /// In en, this message translates to:
+  /// **'Old records on this server'**
+  String get oldRecordsTitle;
+
+  /// The server is older than the question.
+  ///
+  /// In en, this message translates to:
+  /// **'This server does not ask about old records yet. Its operator has to update it.'**
+  String get oldRecordsUnknownHere;
+
+  /// When the owner is asked.
+  ///
+  /// In en, this message translates to:
+  /// **'On {date} you are asked whether the old records may be deleted. Without your yes nothing is deleted.'**
+  String oldRecordsWaits(String date);
+
+  /// Where the business is now, and what still lies here.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} is at {address} since {date}. Its old records are still on this server.'**
+  String oldRecordsWhere(String business, String address, String date);
+
+  /// The button that opens the form of the yes, and its title.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, delete them'**
+  String get oldRecordsYes;
+
+  /// What the yes means, in the form.
+  ///
+  /// In en, this message translates to:
+  /// **'The old records are deleted seven days after your yes. Until then you can take it back.'**
+  String get oldRecordsYesText;
+
   /// Leads back to the screen of a row on the last screen
   ///
   /// In en, this message translates to:
@@ -65309,6 +65681,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Filled in as usual for you. Change what is different.'**
   String get onboardingWorkIntro;
+
+  /// The owner agreed
+  ///
+  /// In en, this message translates to:
+  /// **'The owner agreed. The records are deleted from {date} on.'**
+  String operatorRecordsAgreed(String date);
+
+  /// Button: let the question to the owner come now
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the owner again'**
+  String get operatorRecordsAsk;
+
+  /// The owner is asked and has not answered
+  ///
+  /// In en, this message translates to:
+  /// **'The owner has been asked since {date} and has not answered yet.'**
+  String operatorRecordsAsked(String date);
+
+  /// Said after the operator let the question come
+  ///
+  /// In en, this message translates to:
+  /// **'The owner of {business} is asked from now on.'**
+  String operatorRecordsAskedNow(String business);
+
+  /// What holds the deletion up: the business stands on this server again
+  ///
+  /// In en, this message translates to:
+  /// **'The business is here again. Nothing more of it is deleted, and its files stay.'**
+  String get operatorRecordsBack;
+
+  /// The records were in use
+  ///
+  /// In en, this message translates to:
+  /// **'The records were in use. The server tries again by itself.'**
+  String get operatorRecordsBusy;
+
+  /// Everything is deleted
+  ///
+  /// In en, this message translates to:
+  /// **'Everything was deleted on {date}.'**
+  String operatorRecordsDone(String date);
+
+  /// No business has moved away
+  ///
+  /// In en, this message translates to:
+  /// **'No business has moved away from this server.'**
+  String get operatorRecordsEmpty;
+
+  /// A file could not be deleted yet
+  ///
+  /// In en, this message translates to:
+  /// **'A file could not be deleted yet. The server tries again by itself.'**
+  String get operatorRecordsFileLeft;
+
+  /// The records are gone, the files go
+  ///
+  /// In en, this message translates to:
+  /// **'All {rows} records are gone. The files are being deleted.'**
+  String operatorRecordsFiles(String rows);
+
+  /// Where the business is now and since when
+  ///
+  /// In en, this message translates to:
+  /// **'At {address} since {date}.'**
+  String operatorRecordsMoved(String address, String date);
+
+  /// The question could not be sent
+  ///
+  /// In en, this message translates to:
+  /// **'The owner was not asked. Please try again.'**
+  String get operatorRecordsNotAsked;
+
+  /// The deletion runs
+  ///
+  /// In en, this message translates to:
+  /// **'The records are being deleted: {rows} are gone.'**
+  String operatorRecordsRuns(String rows);
+
+  /// Size of the last copy
+  ///
+  /// In en, this message translates to:
+  /// **'Last copy: {rows} records, {files} files.'**
+  String operatorRecordsSize(String rows, String files);
+
+  /// An unexpected error, with its code
+  ///
+  /// In en, this message translates to:
+  /// **'The deletion stopped. The server tries again by itself; if this stays, report this code: {what}'**
+  String operatorRecordsStopped(String what);
+
+  /// Says who decides about the old records
+  ///
+  /// In en, this message translates to:
+  /// **'Their old records stay on this server until the owner of the business agrees that they are deleted. Only the owner can say yes.'**
+  String get operatorRecordsText;
+
+  /// Heading of the list of businesses that moved away, on the operator page
+  ///
+  /// In en, this message translates to:
+  /// **'Businesses that have moved away'**
+  String get operatorRecordsTitle;
+
+  /// Names of tables, stores or links nobody has decided about; the deletion waits
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is deleted yet: this version of the server does not know what to do with {what}. Update the server; if this stays, report these names.'**
+  String operatorRecordsUndecided(String what);
+
+  /// When the owner will be asked
+  ///
+  /// In en, this message translates to:
+  /// **'The owner is asked on {date}.'**
+  String operatorRecordsWaits(String date);
 
   /// The confirmation of an order was refused: its goods are delivered and it has no address.
   ///
@@ -66803,6 +67289,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{amount}, as of {time}'**
   String organisationOverviewAsOf(String amount, String time);
+
+  /// Below the totals of an organisation with more than one business.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes what these businesses invoiced to each other.'**
+  String get organisationOverviewBetween;
 
   /// #4007 One line of a house's card on a phone: a figure's name and its amount in the house's currency
   ///
@@ -82873,6 +83365,30 @@ abstract class AppLocalizations {
   /// **'Nothing is to be paid back on this credit note: it lowers what its invoice still owes.'**
   String get refusalNothingToRefund;
 
+  /// Refused: the typed name is another one.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not the name of the business.'**
+  String get refusalOldName;
+
+  /// Refused: the question has not come yet.
+  ///
+  /// In en, this message translates to:
+  /// **'The question has not come yet. Read this page again on the day it names.'**
+  String get refusalOldNotAsked;
+
+  /// Refused: the business has not moved.
+  ///
+  /// In en, this message translates to:
+  /// **'This business has not moved, or it came back. Its records stay.'**
+  String get refusalOldNotMoved;
+
+  /// Refused: the deletion has begun.
+  ///
+  /// In en, this message translates to:
+  /// **'The old records are being deleted already. This cannot be taken back.'**
+  String get refusalOldRecordsGo;
+
   /// #4170 a sale refused for what the main store holds
   ///
   /// In en, this message translates to:
@@ -83130,6 +83646,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This hold was not placed: its issuer, its class of record or its reason was refused.'**
   String get refusalRetentionHold;
+
+  /// The server refuses a change of a role that adds a permission the person does not hold
+  ///
+  /// In en, this message translates to:
+  /// **'You can only give a role the permissions you hold yourself. Nothing was changed.'**
+  String get refusalRightsNotHandedOn;
+
+  /// A waiting change of a role is not agreed to: the person who asked may no longer make it
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever asked for this may no longer give these permissions. Nothing was changed; you can refuse the request.'**
+  String get refusalRoleAskerMayNoLonger;
+
+  /// A waiting change of a role is not agreed to: the role has changed since
+  ///
+  /// In en, this message translates to:
+  /// **'The role has changed since this was asked for. Nothing was changed; refuse the request and ask again.'**
+  String get refusalRoleChangedSince;
 
   /// refusal DKO14 nothing_open
   ///
@@ -88451,6 +88985,12 @@ abstract class AppLocalizations {
   /// **'Refused: {reason}'**
   String rightsStatusRefused(String reason);
 
+  /// Under the switch of a role that the reader may not put in use
+  ///
+  /// In en, this message translates to:
+  /// **'This role holds permissions you do not hold yourself, so you cannot put it in use.'**
+  String get roleActiveLocked;
+
   /// Role label (#513)
   ///
   /// In en, this message translates to:
@@ -88528,6 +89068,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You cannot give a role to yourself.'**
   String get roleEditorNotYourself;
+
+  /// Over a role of the business opened by somebody who may give it but not change it
+  ///
+  /// In en, this message translates to:
+  /// **'Only an owner or a co-owner changes this role. Here you see what it adds and who holds it.'**
+  String get roleEditorOwnersOnly;
 
   /// #1528 the roles of a space: roleEditorPermissions
   ///
@@ -88618,6 +89164,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rename'**
   String get roleRenameAdministrator;
+
+  /// Under a permission that is off and that the reader may not give to a role
+  ///
+  /// In en, this message translates to:
+  /// **'You do not hold this permission yourself, so you cannot give it to a role.'**
+  String get roleRightLockedOff;
+
+  /// Under a permission that is on and that the reader may only take away
+  ///
+  /// In en, this message translates to:
+  /// **'You do not hold this permission yourself. You can take it away, but you cannot put it back.'**
+  String get roleRightLockedOn;
+
+  /// The button that takes the permission away
+  ///
+  /// In en, this message translates to:
+  /// **'Take away'**
+  String get roleRightTakeAway;
+
+  /// Why it is asked
+  ///
+  /// In en, this message translates to:
+  /// **'You do not hold this permission yourself, so you cannot put it back. An owner can.'**
+  String get roleRightTakeAwayBody;
+
+  /// Asked before a permission is taken away that the reader cannot put back
+  ///
+  /// In en, this message translates to:
+  /// **'Take away “{right}”?'**
+  String roleRightTakeAwayTitle(String right);
 
   /// #2085 giving roles: roleTakeBackFailed
   ///
@@ -90682,6 +91258,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'move, other server, last copy, rest'**
   String get searchWordsSettingInstanceMoveRest;
+
+  /// Everyday words that lead to the setting instance.old_records_days
+  ///
+  /// In en, this message translates to:
+  /// **'old data, delete after a move, moved business'**
+  String get searchWordsSettingInstanceOldRecords;
 
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Default currency"; words a person would type, not a translation
   ///
@@ -97312,6 +97894,12 @@ abstract class AppLocalizations {
   /// **'Whether this server takes new businesses. The server\'s operator changes it under Diagnostics.'**
   String get settingHintInstanceNewBusinesses;
 
+  /// Setting of the installation instance.old_records_days: what it decides
+  ///
+  /// In en, this message translates to:
+  /// **'After a business has moved to another server, its records stay here, closed. After these days its owner is asked whether they may be deleted. Without a yes they stay.'**
+  String get settingHintInstanceOldRecordsDays;
+
   /// #2487 settings: Setting hint.
   ///
   /// In en, this message translates to:
@@ -98631,6 +99219,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New businesses on this server'**
   String get settingLabelInstanceNewBusinesses;
+
+  /// Setting of the installation instance.old_records_days: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Days until the owner is asked about the old records'**
+  String get settingLabelInstanceOldRecordsDays;
 
   /// #2487 settings: Setting label.
   ///
@@ -107523,6 +108117,170 @@ abstract class AppLocalizations {
   /// **'Edit tags'**
   String get stockItemEditTags;
 
+  /// The first line of the example: count of a unit or pack (what) arrive, and what is in stock then with its unit, as in: 2 × box of 12 arrive: 24 bottle in stock
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} × {what} arrives} other{{count} × {what} arrive}}: {stock} in stock'**
+  String stockItemExampleArrives(int count, String what, String stock);
+
+  /// Under a line about one sold: the price before VAT less the buying price; can be negative. The amount arrives formatted, with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'Earned before VAT: {amount}'**
+  String stockItemExampleEarned(String amount);
+
+  /// Under a line about one sold in a business that charges no VAT: the price less the buying price; can be negative. The amount arrives formatted, with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'Earned: {amount}'**
+  String stockItemExampleEarnedNoVat(String amount);
+
+  /// Said in place of the example when it could not be worked out; a button to try again stands below
+  ///
+  /// In en, this message translates to:
+  /// **'The example could not be worked out. You can save the item all the same.'**
+  String get stockItemExampleFailed;
+
+  /// What the example calls the buying price when it cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'Buying price'**
+  String get stockItemExampleFieldCost;
+
+  /// What the example calls a field that cannot be read and that this version of the app has no name for
+  ///
+  /// In en, this message translates to:
+  /// **'A field of this form'**
+  String get stockItemExampleFieldOther;
+
+  /// What the example calls a pack whose content, unit or price cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'What a pack holds or costs'**
+  String get stockItemExampleFieldPack;
+
+  /// What the example calls an item this one is made of, when its amount cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'An item it is made of'**
+  String get stockItemExampleFieldPart;
+
+  /// What the example calls the price of a size or colour that cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'Price of a size or colour'**
+  String get stockItemExampleFieldSize;
+
+  /// Under the example of an item that comes in sizes or colours
+  ///
+  /// In en, this message translates to:
+  /// **'The example is for one size or colour, at its own price if it has one.'**
+  String get stockItemExampleOneSize;
+
+  /// A pack with what it holds, as in: box of 12. It stands inside the sentence about goods that arrive
+  ///
+  /// In en, this message translates to:
+  /// **'{unit} of {holds}'**
+  String stockItemExamplePack(String unit, String holds);
+
+  /// A hint: a pack costs more than the pieces in it bought one by one (other); saving is still possible. The amounts arrive formatted, with their currency
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {unit} costs {amount}. Its pieces one by one cost {other}, which is less. You can save it all the same.'**
+  String stockItemExamplePackDearer(String unit, String amount, String other);
+
+  /// Above the list of the items that leave the stock when one of an item made of others is sold
+  ///
+  /// In en, this message translates to:
+  /// **'When one is sold, this leaves the stock:'**
+  String get stockItemExampleParts;
+
+  /// A hint: the item has a special offer today and the example counts its price; saving is still possible
+  ///
+  /// In en, this message translates to:
+  /// **'This item is on special offer today, and the example uses that price. You can save it all the same.'**
+  String get stockItemExamplePromotion;
+
+  /// A hint: a pack holds no whole number of the counted unit, as in: 1 × carton is 1/3 of: roll; saving is still possible
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {unit} is {fraction} × {counted}, not a whole number: the stock can show long decimals. You can save it all the same.'**
+  String stockItemExampleRemainder(
+    String unit,
+    String fraction,
+    String counted,
+  );
+
+  /// A line of the example: one unit or pack is sold, what is left in stock with its unit, and what the customer pays. The amount arrives formatted, with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {what} is sold: {stock} left, {amount}'**
+  String stockItemExampleSold(String what, String stock, String amount);
+
+  /// As the line about one sold, for a pack in a business with a till: the till sells single pieces only, a pack is sold on an invoice. The amount arrives formatted, with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {what} is sold on an invoice: {stock} left, {amount}'**
+  String stockItemExampleSoldInvoice(String what, String stock, String amount);
+
+  /// As the line about one pack sold on an invoice, without a stock. The amount arrives formatted, with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {what} is sold on an invoice: {amount}'**
+  String stockItemExampleSoldInvoiceMoney(String what, String amount);
+
+  /// One pack is sold on an invoice, because the till sells single pieces only, and the money is not known. The stock arrives with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {what} is sold on an invoice: {stock} left'**
+  String stockItemExampleSoldInvoiceStock(String what, String stock);
+
+  /// A line of the example for something without a stock: one is sold and what the customer pays. The amount arrives formatted, with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {what} is sold: {amount}'**
+  String stockItemExampleSoldMoney(String what, String amount);
+
+  /// One is sold and the money is not known, as in: 1 × piece is sold: 23 pieces left. The stock arrives with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {what} is sold: {stock} left'**
+  String stockItemExampleSoldStock(String what, String stock);
+
+  /// The heading of the block in the form of an item that shows with an example what buying and selling it does
+  ///
+  /// In en, this message translates to:
+  /// **'Example'**
+  String get stockItemExampleTitle;
+
+  /// A hint: what is left of the price before VAT (amount) is less than the buying price (other); saving is still possible. The amounts arrive formatted, with their currency
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {unit} brings in {amount} before VAT, but costs you {other}: you lose money on it. You can save it all the same.'**
+  String stockItemExampleUnderCost(String unit, String amount, String other);
+
+  /// A hint in a business that charges no VAT: the price (amount) is less than the buying price (other); saving is still possible. The amounts arrive formatted, with their currency
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {unit} brings in {amount}, but costs you {other}: you lose money on it. You can save it all the same.'**
+  String stockItemExampleUnderCostNoVat(
+    String unit,
+    String amount,
+    String other,
+  );
+
+  /// Said in place of the example while fields of the form hold something that is no number; fields names them
+  ///
+  /// In en, this message translates to:
+  /// **'No example yet, because this cannot be read: {fields}'**
+  String stockItemExampleUnreadable(String fields);
+
+  /// Read out for the small sign beside the heading of the example while a newer example is worked out
+  ///
+  /// In en, this message translates to:
+  /// **'The example is being worked out again'**
+  String get stockItemExampleWaiting;
+
   /// #4480 the page of one stock item: the label above one of its facts
   ///
   /// In en, this message translates to:
@@ -112445,6 +113203,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Terms agreed with this supplier'**
   String get supplierTermsTitle;
+
+  /// In the dialog that rejects an invoice of a linked supplier, before the button.
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier will read this reason.'**
+  String get supplierToldBefore;
+
+  /// The setting changed between opening the dialog and pressing the button; nothing happened.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was refused: whether the supplier reads the reason has just changed. Choose Reject again.'**
+  String get supplierToldChanged;
+
+  /// Below the switch: what the supplier reads and what it never reads.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} then reads the reason you give and the day, and whether an invoice was opened. Nothing else is told: not who refused, nor whether an invoice is booked or paid. It counts from the moment you switch it on.'**
+  String supplierToldHint(String business);
+
+  /// Below the switch, for a person who may read but not set it.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever answers the inbox of bills sets this.'**
+  String get supplierToldNotYours;
+
+  /// The switch at the link with a supplier; off from the start.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell {business} when you refuse an invoice'**
+  String supplierToldSwitch(String business);
 
   /// #2567 suppliers
   ///

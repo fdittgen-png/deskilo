@@ -23,9 +23,7 @@ export function attachableOrderId(type: unknown, resource: Record<string, unknow
   if (typeof type === "string" && type.startsWith("CHECKOUT.ORDER.")) {
     return typeof resource.id === "string" ? resource.id : "";
   }
-  const related = ((resource.supplementary_data as Record<string, unknown> | undefined)
-    ?.related_ids as Record<string, unknown> | undefined)?.order_id;
-  return typeof related === "string" ? related : "";
+  return relatedOrderOf(resource) ?? "";
 }
 
 /** #3905 -- the capture a refund-shaped resource belongs to: its `up` link
@@ -45,11 +43,38 @@ export function reversalReason(type: string, resource: Record<string, unknown>):
   return [type, amount.value, amount.currency_code].filter((p) => typeof p === "string" && p).join(" ");
 }
 
-/** #3905 -- the events that reverse a captured payment. */
-const REVERSALS = new Set(["PAYMENT.CAPTURE.REVERSED", "PAYMENT.CAPTURE.REFUNDED"]);
+/** The events of a refund, with the state each stands for: a refund's own word
+ * is not listed by PayPal, so the event says it. */
+export const REFUND_EVENTS: Record<string, "open" | "done" | "failed"> = {
+  "PAYMENT.CAPTURE.REFUNDED": "done",
+  "PAYMENT.CAPTURE.REVERSED": "done",
+  "PAYMENT.REFUND.PENDING": "open",
+  "PAYMENT.REFUND.FAILED": "failed",
+};
 
+/** Whether [type] is an event of a dispute. */
+export const isDisputeEvent = (type: unknown): boolean =>
+  typeof type === "string" && ["CREATED", "UPDATED", "RESOLVED"].some((one) => type === `CUSTOMER.DISPUTE.${one}`);
+
+/** Whether [type] is an event of a refund or of a dispute. */
 export const isReversalEvent = (type: unknown): boolean =>
-  typeof type === "string" && REVERSALS.has(type);
+  typeof type === "string" && (Object.hasOwn(REFUND_EVENTS, type) || isDisputeEvent(type));
+
+/** The order a capture or a refund names as related; null when it names none. */
+export function relatedOrderOf(resource: Record<string, unknown>): string | null {
+  const related = ((resource.supplementary_data as Record<string, unknown> | undefined)
+    ?.related_ids as Record<string, unknown> | undefined)?.order_id;
+  return typeof related === "string" && related !== "" ? related : null;
+}
+
+/** The seller's numbers of the payments a dispute is about, ten at most: each
+ * is asked for, and nobody has verified the message yet. PayPal does not say
+ * that such a number is a capture's, so it only counts where we hold it. */
+export const disputedCaptures = (dispute: Record<string, unknown>): string[] =>
+  ((Array.isArray(dispute.disputed_transactions) ? dispute.disputed_transactions : []) as Array<Record<string, unknown> | null>)
+    .map((one) => one?.seller_transaction_id)
+    .filter((id): id is string => typeof id === "string" && id !== "")
+    .slice(0, 10);
 
 /** #3905 -- only a live configuration's events reach a production ledger. */
 export const takesRealMoney = (cfg: Record<string, string>): boolean => cfg.env === "live";

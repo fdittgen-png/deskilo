@@ -256,6 +256,10 @@
   "@instanceJobNameEinvoiceReceive": {
     "description": "Diagnostics, Jobs, and the check of the installation: what the job einvoice-receive does, as the name of its row."
   },
+  "instanceJobNameOldRecords": "Ask about and delete the old records of a business that moved",
+  "@instanceJobNameOldRecords": {
+    "description": "Server page, list of nightly jobs: the job that asks owners about the old records of a business that moved, and deletes them after a yes"
+  },
   "instanceJobNameMoveBefore": "Empty what was kept to undo a wrong arrival after a move",
   "@instanceJobNameMoveBefore": {
     "description": "Server page, list of nightly jobs: the job that deletes, after thirty days, the values from before somebody took over a member record after a business moved"

@@ -1552,6 +1552,7 @@ La Sua attività ha sedi all'estero, in un altro paese o in un'altra valuta. Ogn
 - Nella pagina I miei posti, le case sono raggruppate sotto il nome dell'organizzazione: prima la sede, poi per paese.
 - Dentro una casa, tocchi il nome dell'attività in alto per passare a un'altra casa dell'organizzazione.
 - Gli importi in valute diverse sono mostrati uno accanto all'altro e mai sommati.
+- **Panoramica** mette i dati delle case uno accanto all’altro. Quando c’è più di una casa, sotto **Totali per valuta** si legge: **Comprende ciò che queste aziende si sono fatturate tra loro.** Se una casa fattura qualcosa a un’altra, quell’importo è nel totale e non viene tolto.
 - La sede esce per ultima: tolga prima le altre case.
 - Solo un titolare dell'attività e della sede può modificare l'organizzazione.
 
@@ -1861,6 +1862,30 @@ Un’attività può trasferirsi su un altro server DesKilo. Se poi la apre qui, 
 5. Prema **Vedi l’attività com’era** per consultarla. Può leggere, non modificare.
 
 Il titolare vi trova anche l’accesso alla pagina del trasferimento.
+
+Quando il proprietario accetta che i vecchi dati vengano cancellati, la pagina indica il giorno. Vada sul nuovo server prima di quel giorno: dopo, il suo codice non vale più.
+
+<!-- anchor: user.workspace.old-records -->
+### Vecchi dati su questo server
+
+**Destinatari:** Proprietario
+
+La sua attività si è trasferita e i suoi vecchi dati sono ancora sul vecchio server. Lei decide se vengono cancellati. Senza il suo sì restano.
+
+1. Sul vecchio server apra **Cosa la aspetta** e prema la riga dei vecchi dati. Compare alcuni giorni prima che il server glielo chieda.
+2. Se la pagina offre un file, prema **Salvare il file** o **Non mi serve**. Contiene ciò che sa solo il vecchio server: chi ha letto quale registrazione e i pagamenti arrivati tardi.
+3. Legga che cosa se ne va e che cosa resta. La pagina nomina il server accanto alla sua attività. Prema **Sì, cancellarli** o **No, conservarli**.
+4. Per un sì scriva il nome dell’attività e confermi con il suo secondo fattore.
+
+**Da sapere**
+
+- L’operatore del server stabilisce dopo quanti giorni riceve la domanda. All’inizio sono 30.
+- I vecchi dati vengono cancellati sette giorni dopo il suo sì, durante la notte. Fino ad allora **Ritirare il mio sì** li conserva.
+- Dopo un no restano, e la domanda torna più avanti.
+- Ciò che è cancellato non si può recuperare. Il vecchio server conserva il nome dell’attività, dove si trova ora e il giorno del trasferimento. I partner lì conservano gli ordini che condividono con lei.
+- Appena comincia la cancellazione, i codici del vecchio server non valgono più. Prima di dire sì guardi sul nuovo server chi non è ancora arrivato.
+
+**Vedi anche:** [Quando la sua attività si è trasferita](#quando-la-sua-attività-si-è-trasferita)
 
 <!-- anchor: user.workspace.member-before -->
 ### Ero già membro

@@ -1552,6 +1552,7 @@ Votre entreprise a des sites à l'étranger, dans un autre pays ou une autre dev
 - Dans Mes lieux, les maisons sont regroupées sous le nom de l'organisation : la tête d'abord, puis par pays.
 - Dans une maison, touchez le nom de l'entreprise en haut pour passer à une autre maison de l'organisation.
 - Les montants dans des devises différentes sont affichés côte à côte et jamais additionnés.
+- **Vue d’ensemble** met les chiffres des maisons côte à côte. Dès qu’il y a plus d’une maison, on lit sous **Totaux par devise** : **Comprend ce que ces entreprises se sont facturé entre elles.** Si une maison facture quelque chose à une autre, ce montant est dans le total et n’en est pas retiré.
 - La tête part en dernier : retirez d'abord les autres maisons.
 - Seul un propriétaire de l'entreprise et de la tête peut modifier l'organisation.
 
@@ -1861,6 +1862,30 @@ Un établissement peut déménager vers un autre serveur DesKilo. Si vous l’ou
 5. Appuyez sur **Voir l’établissement tel qu’il était** pour le consulter. Vous pouvez lire, pas modifier.
 
 Le propriétaire y trouve aussi l’accès à la page du déménagement.
+
+Quand le propriétaire accepte la suppression des anciennes données, la page indique le jour. Allez sur le nouveau serveur avant ce jour : ensuite, votre code ne fonctionne plus.
+
+<!-- anchor: user.workspace.old-records -->
+### Anciennes données sur ce serveur
+
+**Public:** Propriétaire
+
+Votre établissement a déménagé, et ses anciennes données sont encore sur l’ancien serveur. Vous décidez si elles sont supprimées. Sans votre accord, elles restent.
+
+1. Sur l’ancien serveur, ouvrez **Ce qui vous attend** et appuyez sur la ligne des anciennes données. Elle apparaît quelques jours avant la question du serveur.
+2. Si la page propose un fichier, appuyez sur **Enregistrer le fichier** ou **Je n’en ai pas besoin**. Il contient ce que seul l’ancien serveur sait : qui a lu quel enregistrement, et les paiements arrivés tard.
+3. Lisez ce qui part et ce qui reste. La page nomme le serveur à côté de votre établissement. Appuyez sur **Oui, les supprimer** ou **Non, les garder**.
+4. Pour un oui, saisissez le nom de l’établissement et confirmez avec votre second facteur.
+
+**Bon à savoir**
+
+- L’opérateur du serveur fixe après combien de jours vous êtes interrogé. Au départ, c’est 30.
+- Les anciennes données sont supprimées sept jours après votre oui, pendant la nuit. Jusque-là, **Retirer mon accord** les garde.
+- Après un non, elles restent, et la question revient plus tard.
+- Ce qui est supprimé ne peut pas être récupéré. L’ancien serveur garde le nom de l’établissement, où il est désormais et le jour du déménagement. Les partenaires y gardent les commandes qu’ils partagent avec vous.
+- Dès que la suppression commence, les codes de l’ancien serveur ne fonctionnent plus. Avant de dire oui, regardez sur le nouveau serveur qui n’est pas encore venu.
+
+**Voir aussi :** [Quand votre établissement a déménagé](#quand-votre-établissement-a-déménagé)
 
 <!-- anchor: user.workspace.member-before -->
 ### J’étais déjà membre

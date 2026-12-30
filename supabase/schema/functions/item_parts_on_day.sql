@@ -6,7 +6,7 @@ CREATE OR REPLACE FUNCTION public.item_parts_on_day(p_item_id uuid, p_variant_id
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  select o.item_id, o.variant_id, round(o.quantity * p_quantity, 6), c.id, c.revision
+  select o.item_id, o.variant_id, public.stock_kept(o.quantity * p_quantity), c.id, c.revision
     from public.item_parts_of_one(p_item_id, p_variant_id, p_day) o
     left join public.item_composition_in_use(p_item_id, p_variant_id, p_day) c on true
    order by o.item_id, o.variant_id nulls first

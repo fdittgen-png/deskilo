@@ -5,6 +5,7 @@
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart' show allServicesProvider, vatRatesProvider;
+import 'package:deskilo/features/stock/domain/item_example.dart';
 import 'package:deskilo/features/stock/domain/item_groups.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_reorder.dart';
@@ -30,12 +31,25 @@ import 'stock_items_fakes.dart';
 class _Priced extends FakeItemConfig {
   int read = 0;
 
+  /// Whether the buying prices cannot be read.
+  bool costsFail = false;
+
+  /// The draft the example was asked for last.
+  Map<String, Object?>? asked;
+
+  @override
+  Future<ItemExample?> itemExample(String workspaceId, Map<String, Object?> draft) async {
+    asked = draft;
+    return const ItemExample(lines: [ItemExampleLine(arrives: false, quantity: '1', unit: 'piece', stock: '9', amountMinor: 700)]);
+  }
+
   @override
   Future<StockItemConfig?> item(String workspaceId, String itemId) async => FakeItemConfig.wine;
 
   @override
   Future<List<SupplierItemMapping>> mappings(String workspaceId) async {
     read++;
+    if (costsFail) throw StateError('no connection');
     return const [
       SupplierItemMapping(id: 'm-1', revision: 1, supplierId: 's-1', itemId: 'i-Wine', variantId: null, articleRef: 'A-1', purchaseUnit: null, active: true, terms: MappingTerms(netPriceCents: 400, priceCurrency: 'EUR')),
     ];
@@ -44,9 +58,9 @@ class _Priced extends FakeItemConfig {
 
 /// The groups of a shop whose wine is in Drinks, with a margin of half its cost.
 class _Groups extends UsesShop {
-  _Groups({bool boughtWithVat = false}) {
+  _Groups({bool boughtWithVat = false, bool margin = true}) {
     this.group = 'g-drinks'; // not the group of tests of the same name
-    drinks = usesDrinks({'target_margin_bps': 5000, 'price_rounding': '0.10', if (boughtWithVat) groupParamPurchaseVat: 'r-std'});
+    drinks = usesDrinks({if (margin) ...{'target_margin_bps': 5000, 'price_rounding': '0.10'}, if (boughtWithVat) groupParamPurchaseVat: 'r-std'});
   }
 }
 
@@ -78,9 +92,9 @@ String _from(WidgetTester tester) => tester.widget<Text>(usesKey('stock-item-pri
 /// to look at it where they may not [changeStock]. With [reorder] the business says when it
 /// orders again; [boughtWithVat] names the rate its goods are bought at. A
 /// [newItem] opens the form for one that is not stored yet; [groups] stands for the groups of the shop.
-Future<_Priced> _open(WidgetTester tester, Set<WorkspacePermission> more, {bool changeStock = true, _Points? reorder, FakeWorkspaceRepository? of, bool boughtWithVat = false, bool newItem = false, _Groups? groups}) async {
+Future<_Priced> _open(WidgetTester tester, Set<WorkspacePermission> more, {bool changeStock = true, _Points? reorder, FakeWorkspaceRepository? of, bool boughtWithVat = false, bool newItem = false, _Groups? groups, bool groupsOn = true, bool costsFail = false}) async {
   final money = DemoMoney()..services.add(const ServiceItem(id: 'i-Wine', workspaceId: 'ws-1', name: 'Wine', priceCents: 1500, active: true, stockable: true));
-  final config = _Priced();
+  final config = _Priced()..costsFail = costsFail;
   final workspace = of ?? _shop('vat_registered');
   await pumpApp(
     tester,
@@ -107,7 +121,7 @@ Future<_Priced> _open(WidgetTester tester, Set<WorkspacePermission> more, {bool 
       itemGroupsProvider.overrideWithValue(groups ?? _Groups(boughtWithVat: boughtWithVat)),
       if (reorder != null) stockReorderProvider.overrideWithValue(reorder),
       myPermissionsProvider.overrideWithValue({WorkspacePermission.viewStock, if (changeStock) WorkspacePermission.manageStock, ...more}),
-      enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.stockManagement, WorkspaceFeature.stockItemGroups, if (reorder != null) WorkspaceFeature.stockReorder}),
+      enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.stockManagement, if (groupsOn) WorkspaceFeature.stockItemGroups, if (reorder != null) WorkspaceFeature.stockReorder}),
     ],
   );
   await settleStock(tester);
@@ -136,6 +150,50 @@ void main() {
     final config = await _open(tester, {WorkspacePermission.manageServices, WorkspacePermission.viewFinances});
     expect(config.read, 1);
     expect(usesKey('stock-item-price-from'), findsOneWidget);
+  });
+
+  testWidgets('the form its page opens shows the example, and sends the buying price only for whoever sees the finances', (tester) async {
+    for (final may in [true, false]) {
+      final config = await _open(tester, {WorkspacePermission.manageServices, if (may) WorkspacePermission.viewFinances});
+      await tester.pump(const Duration(milliseconds: 500));
+      await settleStock(tester);
+      expect(tester.widget<Text>(usesKey('stock-item-example-0')).data, contains('7.00'));
+      expect(config.asked, containsPair('item_id', 'i-Wine'));
+      expect(config.asked?['cost'], may ? {'minor': 400, 'num': 1, 'den': 1} : null);
+      expect(config.asked!.containsKey('cost'), may);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  for (final (name, groupsOn) in [('whose group names no margin', true), ('in a business without groups', false)]) {
+    testWidgets('an item $name sends its buying price for the example, and only for whoever sees the finances', (tester) async {
+      for (final may in [true, false]) {
+        final config = await _open(tester, {WorkspacePermission.manageServices, if (may) WorkspacePermission.viewFinances}, groups: _Groups(margin: false), groupsOn: groupsOn);
+        await tester.pump(const Duration(milliseconds: 500));
+        await settleStock(tester);
+        expect(config.read, may ? 1 : 0);
+        expect(config.asked!.containsKey('cost'), may);
+        if (may) expect(config.asked!['cost'], {'minor': 400, 'num': 1, 'den': 1});
+        expect(usesKey('stock-item-cost'), findsNothing, reason: 'nobody is asked for a cost without a margin');
+        await tester.pumpWidget(const SizedBox());
+      }
+    });
+  }
+
+  testWidgets('without groups the VAT an item is bought with is a part of its cost where the business gets none back', (tester) async {
+    final config = await _open(tester, {WorkspacePermission.manageServices, WorkspacePermission.viewFinances}, of: _shop('not_subject'), groups: _Groups()..effectiveOf = const {groupParamPurchaseVat: EffectiveParam(value: 'r-std', source: 'item')}, groupsOn: false);
+    await tester.pump(const Duration(milliseconds: 500));
+    await settleStock(tester);
+    expect(config.asked!['cost'], {'minor': 480, 'num': 1, 'den': 1});
+  });
+
+  testWidgets('a buying price that cannot be read is left out of the example and is never a zero', (tester) async {
+    final config = await _open(tester, {WorkspacePermission.manageServices, WorkspacePermission.viewFinances}, groupsOn: false, costsFail: true);
+    await tester.pump(const Duration(milliseconds: 500));
+    await settleStock(tester);
+    expect(config.read, 1);
+    expect(config.asked, isNot(contains('cost')));
+    expect(usesKey('stock-item-example-0'), findsOneWidget);
   });
 
   testWidgets('the reorder point is read and shown only for whoever may change the stock', (tester) async {

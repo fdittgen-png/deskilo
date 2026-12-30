@@ -427,6 +427,15 @@ Auf der Seite **Umzug auf einen anderen Server** sieht der Inhaber die Personen 
 
 **Jemand anderes hat den Code dieser Person** bei einem Namen heißt: Ein anderes Konto hat den richtigen Code des alten Servers eingegeben. Fragen Sie nach, wer gekommen ist, und beenden Sie die Mitgliedschaft, wenn es die falsche Person war.
 
+**Die alten Daten auf dem alten Server**
+
+Nach dem Umzug bleiben die Daten auf dem alten Server, bis der Inhaber zustimmt, dass sie gelöscht werden. Unter **Diagnose**, **Betriebe** findet der Betreiber die Liste **Weggezogene Betriebe**: wann jeder umgezogen ist, wie groß die letzte Kopie war, wie weit die Frage ist und was im Weg steht. **Den Inhaber erneut fragen** lässt die Frage jetzt kommen. Nur der Inhaber kann Ja sagen, und kein Knopf löscht hier etwas.
+
+**Wenn Sie eine Sicherung des alten Servers zurückspielen**
+
+- Ein weggezogener Betrieb kann wieder hier sein. **Sicherheitsprüfung starten** sagt dann **Ein weggezogener Betrieb ist wieder hier** und nennt die Adresse, unter der er jetzt zu Hause ist. Der Server legt ihn in der folgenden Nacht zur Ruhe und fragt den Inhaber neu. Auch die Liste nennt ihn.
+- Eine Sicherung von vor dem Umzug weiß nichts vom Umzug. Legen Sie den Betrieb selbst zur Ruhe, bevor Sie jemanden hineinlassen.
+
 **Siehe auch:** [Die Schritte des Inhabers](Benutzerhandbuch#einen-betrieb-auf-einen-anderen-server-umziehen)
 
 <!-- anchor: setup.place.overview -->
@@ -1271,7 +1280,9 @@ Ein Administrator hat nicht **Rollen & Berechtigungen verwalten**, **Validierung
 - Standardmäßig kann ein Administrator alle Finanzen und die persönlichen Daten jedes Mitglieds lesen. Sind Ihre Administratoren Ehrenamtliche, überlegen Sie, ob sie das sollen.
 - **Admins stellen Rechnungen aus** (eine Funktion, standardmäßig aus, unter **Rechnungen**) gibt Administratoren **Rechnungen ausstellen & Zahlungen zuordnen**, was auch immer die Matrix sagt. Besser ist der Haken in der Matrix oder eine eigene Rolle, was genauer ist.
 - Entfernen Sie eine Berechtigung, verschwindet sie überall zugleich; der Server prüft sie, nicht nur das Menü.
-- Jede Änderung der Matrix wird als Ereignis festgehalten. Die Funktion **Rollenverwaltung** zeigt nur den Bildschirm; ist sie aus, gilt die gespeicherte Matrix weiter, Sie können sie nur nicht bearbeiten.
+- Jede Änderung der Matrix und dessen, was eine eigene Rolle darf, wird festgehalten: wer welche Rolle geändert hat, was dazukam und was weggenommen wurde. Die Funktion **Rollenverwaltung** zeigt nur den Bildschirm; ist sie aus, gilt die gespeicherte Matrix weiter, Sie können sie nur nicht bearbeiten.
+- Ein Inhaber oder Mitinhaber kann einer Rolle jedes Recht geben. Wer sonst die Rollen verwaltet, gibt nur, was er selbst hat, und nie das Recht, Rollen zu verwalten. Ein Recht, das er nicht hat, ist gesperrt und sagt warum; ist es gesetzt, kann er es wegnehmen, aber nicht zurückgeben.
+- Soll zuerst eine zweite Person zustimmen, fügen Sie bei den Freigaberegeln eine Regel für **Änderung der Berechtigungsmatrix** hinzu. Eine Änderung wartet dann, auch eine aus einer importierten Einrichtung.
 
 **Ergebnis** Eine Matrix, die Sie pro Rolle in einem Satz erklären können.
 

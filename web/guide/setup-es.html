@@ -626,6 +626,13 @@
 <li>Cree un código nuevo para la persona correcta. Los códigos anteriores de esta ficha no vuelven a servir, y lo personal del servidor anterior no volverá nunca.</li>
 </ol>
 <p><strong>Otra persona tiene el código de esta persona</strong> junto a un nombre significa que otra cuenta ha escrito el código correcto del servidor anterior. Pregunte quién ha venido y termine la afiliación si era la persona equivocada.</p>
+<p><strong>Los datos antiguos en el servidor anterior</strong></p>
+<p>Después de la mudanza los datos se quedan en el servidor anterior hasta que el propietario acepta que se borren. En <strong>Diagnóstico</strong>, <strong>Empresas</strong>, el operador encuentra la lista <strong>Negocios que se han mudado</strong>: cuándo se mudó cada uno, el tamaño de la última copia, cómo va la pregunta y qué la impide. <strong>Preguntar de nuevo al propietario</strong> hace que la pregunta llegue ahora. Solo el propietario puede decir sí, y ningún botón borra nada aquí.</p>
+<p><strong>Cuando restaura una copia de seguridad del servidor anterior</strong></p>
+<ul>
+<li>Un negocio que se había mudado puede estar de nuevo aquí. <strong>Ejecutar la comprobación de seguridad</strong> dice entonces <strong>Un negocio que se había mudado está de nuevo aquí</strong> y nombra la dirección donde está ahora. El servidor lo pone en reposo la noche siguiente y pregunta de nuevo a su propietario. La lista también lo dice.</li>
+<li>Una copia anterior a la mudanza no sabe nada de ella. Ponga usted mismo el negocio en reposo antes de dejar entrar a nadie.</li>
+</ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="es.html#user.workspace.settings.move">Los pasos del propietario</a></p>
 </div></article></section><section class="chapter" id="setup.place.overview"><header><span class="no">Capítulo 03</span><h2>Construir el lugar</h2><div class="intro"><p>Este capítulo levanta el primer nivel, <em>Abrir</em>: dónde está el espacio, cómo es, cuándo abre y cuáles son las reglas de reserva. En unos veinte minutos el espacio ya se puede reservar. El ejemplo es <em>Atelier du Marché</em>, una asociación de Pézenas con dos plantas y una sala.</p>
 <p>En este capítulo:</p>
@@ -2181,7 +2188,9 @@
 <li>Por defecto, un administrador puede leer todas las finanzas y los datos personales de todos los miembros. Si sus administradores son voluntarios, piense si deberían poder.</li>
 <li><strong>Los admins emiten facturas</strong> (una función, desactivada por defecto, bajo <strong>Facturas</strong>) da a los administradores <strong>Emitir facturas y conciliar pagos</strong> diga lo que diga la matriz. Es preferible la marca en la matriz, o un rol propio, que es más preciso.</li>
 <li>Desmarcar un permiso lo retira en todas partes a la vez; lo comprueba el servidor, no solo el menú.</li>
-<li>Cada cambio de la matriz queda registrado como un evento. La función <strong>Gestión de roles</strong> solo muestra la pantalla; desactivada, la matriz que guardó sigue aplicándose, solo que no se puede editar.</li>
+<li>Cada cambio de la matriz, y de lo que puede hacer un rol propio, queda registrado: quién cambió qué rol, qué se añadió y qué se quitó. La función <strong>Gestión de roles</strong> solo muestra la pantalla; desactivada, la matriz que guardó sigue aplicándose, solo que no se puede editar.</li>
+<li>Un propietario o copropietario puede dar a un rol todos los permisos. Cualquier otra persona que gestione los roles da solo lo que ella misma tiene, y nunca el derecho a gestionar roles. Un permiso que no tiene está bloqueado y dice por qué; si está marcado, puede quitarlo, pero no volver a ponerlo.</li>
+<li>Si antes debe estar de acuerdo una segunda persona, añada una regla para <strong>Cambio de la matriz de permisos</strong> en las reglas de validación. El cambio espera entonces, también el que llega con una configuración importada.</li>
 </ul>
 <p><strong>Resultado</strong> Una matriz que puede explicar en una frase por rol.</p>
 <p class="see-also"><strong>Véase también:</strong> <a href="es.html#user.roles.matrix">La matriz de roles</a> · <a href="#qui%C3%A9n-hace-qu%C3%A9">Quién hace qué</a></p>

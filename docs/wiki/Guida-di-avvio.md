@@ -427,6 +427,15 @@ Nella pagina **Trasferire su un altro server** il titolare vede le persone dell�
 
 **Qualcun altro ha il codice di questa persona** accanto a un nome significa che un altro account ha scritto il codice giusto del vecchio server. Chieda chi è arrivato e termini l’iscrizione se era la persona sbagliata.
 
+**I vecchi dati sul vecchio server**
+
+Dopo il trasferimento i dati restano sul vecchio server finché il proprietario non accetta che vengano cancellati. In **Diagnostica**, **Aziende** l’operatore trova l’elenco **Attività trasferite altrove**: quando ciascuna si è trasferita, quanto era grande l’ultima copia, a che punto è la domanda e che cosa la blocca. **Chiedere di nuovo al proprietario** fa arrivare la domanda adesso. Solo il proprietario può dire sì, e qui nessun pulsante cancella qualcosa.
+
+**Quando ripristina un backup del vecchio server**
+
+- Un’attività trasferita può essere di nuovo qui. **Avvia il controllo di sicurezza** dice allora **Un’attività trasferita è di nuovo qui** e indica l’indirizzo dove si trova ora. Il server la mette a riposo la notte seguente e chiede di nuovo al suo proprietario. Anche l’elenco lo dice.
+- Un backup precedente al trasferimento non ne sa nulla. Metta lei stesso l’attività a riposo prima di far entrare qualcuno.
+
 **Vedi anche:** [I passi del proprietario](Guida-utente#trasferire-unattività-su-un-altro-server)
 
 <!-- anchor: setup.place.overview -->
@@ -1271,7 +1280,9 @@ Un amministratore non detiene **Gestire ruoli e permessi**, **Configurare le reg
 - Per impostazione predefinita un amministratore può leggere tutte le finanze e i dati personali di ogni membro. Se i suoi amministratori sono volontari, valuti se debba essere così.
 - **Gli admin emettono fatture** (una funzionalità, disattivata per impostazione predefinita, sotto **Fatture**) dà agli amministratori **Emettere fatture e riconciliare pagamenti** a prescindere da ciò che dice la matrice. Preferisca la spunta nella matrice, o un ruolo proprio, che è più preciso.
 - Togliere la spunta a un permesso lo rimuove ovunque in una volta sola; lo verifica il server, non solo il menu.
-- Ogni modifica della matrice viene registrata come evento. La funzionalità **Gestione dei ruoli** mostra soltanto la schermata; se è disattivata, la matrice che ha salvato continua ad applicarsi, semplicemente non può più modificarla.
+- Ogni modifica della matrice, e di ciò che può fare un ruolo suo, viene registrata: chi ha modificato quale ruolo, che cosa è stato aggiunto e che cosa è stato tolto. La funzionalità **Gestione dei ruoli** mostra soltanto la schermata; se è disattivata, la matrice che ha salvato continua ad applicarsi, semplicemente non può più modificarla.
+- Un proprietario o un comproprietario può dare a un ruolo tutti i permessi. Chiunque altro gestisca i ruoli dà solo ciò che ha, e mai il diritto di gestire i ruoli. Un permesso che non ha è bloccato e dice perché; se è attivo, può toglierlo, ma non rimetterlo.
+- Se prima deve essere d’accordo una seconda persona, aggiunga una regola per **Modifica della matrice dei permessi** nelle regole di convalida. La modifica allora attende, anche quella che arriva con una configurazione importata.
 
 **Risultato** Una matrice che sa spiegare in una frase per ruolo.
 

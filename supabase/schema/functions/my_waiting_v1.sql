@@ -117,29 +117,11 @@ begin
     v_orders := null;
   end;
 
-  -- connections with businesses on other servers: agree to one or to its new keys, or look at a message that did not arrive
+  -- the connections and the orders with businesses on other servers: what this person can open of them, by its three parts
   begin
-    select coalesce(jsonb_object_agg(x.ws, x.said), '{}'::jsonb) into v_servers
-      from (select me.workspace_id as ws, jsonb_build_object('count', count(*), 'since', min(w.since)) as said
-              from public.members me
-              join public.remote_business_links l on l.workspace_id = me.workspace_id and (l.ended_at is null or exists (select 1 from public.remote_orders_waiting(l.link_id)))
-              left join public.remote_link_handshakes h on h.link_id = l.link_id and h.inviting and l.active_at is not null
-                   and h.generation > l.generation
-              cross join lateral (values (l.attention is not null and l.ended_at is null and l.moved_to is null, l.attention_at),
-                                         -- until this side has opened the new invitation
-                                         (l.moved_to is not null and l.ended_at is null and h.link_id is null and not exists (
-                                            select 1 from public.remote_link_handshakes n where n.link_id = l.link_id and not n.inviting), l.moved_said_at),
-                                         -- until the invitation is made
-                                         (public.remote_link_needs_invitation(l) and h.link_id is null and public.is_admin_of(l.workspace_id) and not exists (
-                                            select 1 from public.remote_link_invitations i where i.link_id = l.link_id and i.used_at is null and i.revoked_at is null
-                                               and i.expires_at > now()), l.created_datetime),
-                                         (l.state = 'waiting_us' and l.active_at is null and public.is_admin_of(l.workspace_id), l.created_datetime),
-                                         (h.link_id is not null and l.ended_at is null and public.is_admin_of(l.workspace_id), null)
-                                 union all select true, r from public.remote_orders_waiting(l.link_id) r) w(waits, since)
-             where me.user_id = auth.uid() and me.status = 'active' and w.waits
-               and public.feature_effective(me.workspace_id, 'businessesOnOtherServers')
-               and public.has_permission(me.workspace_id, case l.side when 'buyer' then 'managePurchases' else 'manageBillingCustomers' end)
-             group by 1) x;
+    select coalesce(jsonb_object_agg(me.workspace_id, public.remote_waiting(me.workspace_id)), '{}'::jsonb) into v_servers
+      from public.members me
+     where me.user_id = auth.uid() and me.status = 'active';
   exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' then
     v_servers := null;
   end;
@@ -151,7 +133,7 @@ begin
              (me.is_admin or me.is_owner) and public.has_permission(me.workspace_id, 'manageMembers') as links,
              (select r.files or r.linked from public.einvoice_inbox_rights(me.workspace_id) r) as invoices,
              (select r.sells or r.buys from public.interworkspace_rights(me.workspace_id) r) as orders,
-             public.has_permission(me.workspace_id, 'managePurchases') or public.has_permission(me.workspace_id, 'manageBillingCustomers') as servers
+             cardinality(public.remote_link_sides(me.workspace_id) || public.remote_order_sides(me.workspace_id)) > 0 as servers
         from public.members me
        where me.user_id = auth.uid() and me.status = 'active')
     select jsonb_agg(jsonb_build_object('workspace_id', b.id, 'failed', (

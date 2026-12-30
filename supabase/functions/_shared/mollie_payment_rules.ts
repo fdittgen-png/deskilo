@@ -9,11 +9,12 @@
 // a test-mode payment never credits a ledger, unless the installation takes
 // test payments; then the payment's mode is the key's.
 //
-// #3905 -- a paid payment Mollie shows charged back or refunded is reversed:
-// recorded on its online payment, never settled.
+// #3905 -- a paid payment Mollie shows charged back or refunded names a running
+// total of each; the single ones stand in its own lists (mollie_adjustments.ts).
 
 import { toMinor } from "../_shared/money.ts";
 import { mollieKeyMode } from "../_shared/providers.ts";
+import type { Unnumbered } from "./payment_adjustments.ts";
 
 export type Intent = {
   workspace_id: string;
@@ -43,16 +44,14 @@ export function mismatch(
   return null;
 }
 
-/** The reversal a fetched [payment] shows (`chargeback` before `refund`),
- * with the amount reversed and its currency, or null when nothing of it was
- * charged back or refunded. */
-export function reversalOf(payment: Record<string, unknown>): string | null {
-  for (const [field, kind] of [["amountChargedBack", "chargeback"], ["amountRefunded", "refund"]]) {
+/** The running totals a fetched [payment] shows charged back and refunded, the
+ * chargebacks first; the reason names the amount with its currency. */
+export function reversalsOf(payment: Record<string, unknown>): Unnumbered[] {
+  const totals = [["amountChargedBack", "dispute", "chargeback"], ["amountRefunded", "refund", "refund"]] as const;
+  return totals.flatMap(([field, kind, word]) => {
     const amount = (payment[field] ?? {}) as Record<string, unknown>;
     const value = Number(amount.value ?? 0);
-    if (Number.isFinite(value) && value > 0) {
-      return `${kind} ${String(amount.value)} ${String(amount.currency ?? "").toUpperCase()}`.trim();
-    }
-  }
-  return null;
+    if (!Number.isFinite(value) || value <= 0) return [];
+    return [{ kind, reason: `${word} ${String(amount.value)} ${String(amount.currency ?? "").toUpperCase()}`.trim() }];
+  });
 }

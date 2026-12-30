@@ -9,6 +9,9 @@ AS $function$
 declare
   v public.business_departures;
 begin
+  if auth.uid() is not null and public.business_moved_gone(p_workspace_id) is not null then
+    return public.business_moved_gone(p_workspace_id);
+  end if;
   if auth.uid() is null or not exists (select 1 from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid()
                                                                         and m.status <> 'exited') then
     perform public.refuse('DKN01', null, 'not a member of this workspace');
@@ -21,6 +24,8 @@ begin
   end if;
   if v.id is null then return '{"moved": false}'; end if;
   return jsonb_build_object('moved', true, 'name', v.to_label, 'address', v.to_address, 'country', v.to_country, 'key', v.to_key,
-                            'server', v.to_server, 'moved_at', v.released_at);
+                            'server', v.to_server, 'moved_at', v.released_at)
+    || coalesce((select jsonb_build_object('records_asked_at', r.asks_at, 'records_go_at', r.goes_at) from public.business_old_records r
+                  where r.departure_id = v.id and (r.agreed_at is not null or r.asks_at <= now() + public.business_old_records_notice())), '{}');
 end
 $function$

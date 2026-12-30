@@ -311,6 +311,32 @@ void main() {
         expect(find.text('Send again'), findsNothing);
       });
 
+      for (final (became, word) in const [
+        (LinkedBecame.handedOver, 'Handed over'),
+        (LinkedBecame.unopened, 'Opened by nobody yet'),
+        (LinkedBecame.refused, 'Refused · '),
+      ]) {
+        testWidgets('says "$word" where the server tells it, and never that it is paid', (tester) async {
+          final refused = became == LinkedBecame.refused;
+          server.delivered['inv-1'] = LinkedInvoiceDelivery(
+            deliveredTo('Agence Numa').at,
+            businessId: deliveredTo('Agence Numa').businessId,
+            business: 'Agence Numa',
+            became: became,
+            refusedOn: refused ? DateTime(2026, 12, 22) : null,
+            refusedReason: refused ? 'Wrong price' : '',
+          );
+          await openInvoice(tester, width);
+          final note = find.byKey(const ValueKey('linked-invoice-became'));
+          final said = [
+            for (final t in tester.widgetList<Text>(find.descendant(of: note, matching: find.byType(Text)))) t.data ?? '',
+          ];
+          expect(said.first, startsWith(word));
+          expect(said.join(' ').toLowerCase(), isNot(contains('paid')));
+          expect(find.text('Wrong price'), refused ? findsOneWidget : findsNothing);
+        });
+      }
+
       testWidgets('not delivered since the link, it is sent again and then says so', (tester) async {
         server.answers['inv-1'] = [StateError('lost')];
         await openInvoice(tester, width);

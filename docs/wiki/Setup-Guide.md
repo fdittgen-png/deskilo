@@ -427,6 +427,15 @@ On the page **Move to another server** the owner sees the people of the business
 
 **Somebody else has the code of this person** at a name means that another account typed the right code of the old server. Ask who came, and end the membership if it was the wrong person.
 
+**The old records on the old server**
+
+After the move the records stay on the old server until the owner agrees that they are deleted. Under **Diagnostics**, **Businesses** its operator finds the list **Businesses that have moved away**: when each one moved, how large the last copy was, how far the question is and what is in the way. **Ask the owner again** lets the question come now. Only the owner can say yes, and no button here deletes anything.
+
+**When you restore a backup of the old server**
+
+- A business that moved can be here again. **Run the security check** then says **A business that moved is here again** and names the address where it lives now. The server puts it to rest in the following night and asks its owner anew. The list names it too.
+- A backup from before the move knows nothing of the move. Put the business to rest yourself before you let people in.
+
 **See also:** [The steps of the owner](User-Guide#move-a-business-to-another-server)
 
 <!-- anchor: setup.place.overview -->
@@ -1271,7 +1280,9 @@ An administrator does not hold **Manage roles & permissions**, **Configure valid
 - By default an administrator can read all finances and the personal data of every member. If your administrators are volunteers, think about whether they should.
 - **Admins issue invoices** (a feature, off by default, under **Invoices**) gives administrators **Issue invoices & match payments** whatever the matrix says. Prefer the tick in the matrix, or a role of your own, which is more precise.
 - Unticking a permission removes it everywhere at once; the server checks it, not only the menu.
-- Every change of the matrix is recorded as an event. The **Role management** feature only shows the screen; switched off, the matrix you saved still applies, you just cannot edit it.
+- Every change of the matrix, and of what a role of your own may do, is recorded: who changed which role, what was added and what was taken away. The **Role management** feature only shows the screen; switched off, the matrix you saved still applies, you just cannot edit it.
+- An owner or a co-owner can give a role every permission. Anyone else who manages the roles gives only what they hold themselves, and never the right to manage roles. A permission they do not hold is locked and says why; one that is on they can take away, but not put back.
+- If a second person should agree first, add a rule for **Permission matrix change** under the validation rules. A change then waits, also one that comes with an imported setup.
 
 **Result** A matrix you can explain in one sentence per role.
 

@@ -2549,6 +2549,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String attentionOldRecords(String business) {
+    return 'The old records of $business are still on this server. Delete them?';
+  }
+
+  @override
   String get attentionOtherServerAgree =>
       'Agree to a connection with a business on another server';
 
@@ -13191,6 +13196,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'This business has no such tax rate; choose one here:';
 
   @override
+  String get configurationLeftWaits => 'Waits for a second person to agree:';
+
+  @override
   String configurationNamesAPerson(String part, String field) {
     return '$part, $field: a text names a person or holds an address, a number or an account. Take it out there, then save again.';
   }
@@ -18534,6 +18542,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eInvoiceContactPhoneField => 'Invoicing contact telephone';
 
   @override
+  String eInvoiceDiffersDue(String day, String before) {
+    return 'due on $day instead of $before';
+  }
+
+  @override
+  String get eInvoiceDiffersDueOther => 'with another due date';
+
+  @override
+  String get eInvoiceDiffersLines => 'with other lines';
+
+  @override
+  String get eInvoiceDiffersPayTo => 'with other bank details';
+
+  @override
   String get eInvoiceDocumentUnconfirmed =>
       'The platform has not confirmed this document yet. Ask it again later.';
 
@@ -18886,6 +18908,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eInvoiceResolveTitle => 'Settle this submission';
+
+  @override
+  String eInvoiceSameNumberBut(String day, String differences) {
+    return 'Same number as the invoice of $day, but $differences';
+  }
 
   @override
   String get eInvoiceSendTodayAccount => 'the business\'s bank account';
@@ -20817,6 +20844,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String eventRoleDefined(String actor, String role) {
+    return '$actor sets up the role $role';
+  }
+
+  @override
   String eventRoleDemote(String actor) {
     return '$actor asks to take back the Administrator role';
   }
@@ -20827,8 +20859,29 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get eventRoleInUse => 'The role is in use again.';
+
+  @override
   String eventRolePromote(String actor) {
     return '$actor asks to give the Administrator role';
+  }
+
+  @override
+  String get eventRolePutAside => 'The role is no longer in use.';
+
+  @override
+  String eventRoleRightsAdded(String rights) {
+    return 'Added: $rights';
+  }
+
+  @override
+  String eventRoleRightsChanged(String actor, String role) {
+    return '$actor changes what the role $role may do';
+  }
+
+  @override
+  String eventRoleRightsTaken(String rights) {
+    return 'Taken away: $rights';
   }
 
   @override
@@ -27995,6 +28048,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get helpTopicSettings => 'Settings & profile';
 
   @override
+  String get helpTopicSupplierTold => 'What a supplier is told';
+
+  @override
   String get helpTopicTrace => 'The trace';
 
   @override
@@ -29303,6 +29359,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'The jobs of the database not checked';
 
   @override
+  String instanceDoctorMovedBackDetail(String business, String address) {
+    return '$business lives at $address now. A restored backup brought its old records back. It stays at rest here, and its owner is asked again before they are deleted.';
+  }
+
+  @override
+  String instanceDoctorMovedBackOpenDetail(String business, String address) {
+    return '$business lives at $address now. A restored backup brought its old records back. It is put to rest here in the coming night. Until then, what is entered here is missing on the new server.';
+  }
+
+  @override
+  String get instanceDoctorMovedBackTitle =>
+      'A business that moved is here again';
+
+  @override
   String instanceDoctorNeedsHuman(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -29374,6 +29444,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get instanceDoctorProbeJobs => 'Jobs of the database';
+
+  @override
+  String get instanceDoctorProbeMovedBack => 'Businesses that moved';
 
   @override
   String get instanceDoctorProbePolicies => 'Policies';
@@ -29797,6 +29870,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get instanceJobNameMoveBefore =>
       'Empty what was kept to undo a wrong arrival after a move';
+
+  @override
+  String get instanceJobNameOldRecords =>
+      'Ask about and delete the old records of a business that moved';
 
   @override
   String get instanceJobNamePaymentReconcile =>
@@ -36223,6 +36300,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkedAccountsUnlink => 'Unlink';
 
   @override
+  String get linkedBecameHandedOver => 'Handed over';
+
+  @override
+  String linkedBecameHandedOverHint(String business) {
+    return '$business has the invoice. More is not told here.';
+  }
+
+  @override
+  String get linkedBecameRefused => 'Refused';
+
+  @override
+  String linkedBecameRefusedHint(String business) {
+    return '$business does not take this invoice and gives this reason:';
+  }
+
+  @override
+  String linkedBecameRefusedOn(String day) {
+    return 'Refused · $day';
+  }
+
+  @override
+  String get linkedBecameUnopened => 'Opened by nobody yet';
+
+  @override
+  String linkedBecameUnopenedHint(String business) {
+    return 'The invoice is in the inbox of $business, and nobody there has opened it so far.';
+  }
+
+  @override
   String get linkedBusinessAgain => 'Confirm again';
 
   @override
@@ -36389,7 +36495,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String linkedDeliveryEnded(String business) {
-    return 'Does not go to $business: the link has ended';
+    return 'Does not go to $business: the link has ended. Send it another way, for example as a PDF.';
   }
 
   @override
@@ -39014,6 +39120,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meNeedsBusinessesYesterday => 'since yesterday';
 
   @override
+  String meNeedsServersAgree(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count connections with other servers to agree to',
+      one: '$count connection with another server to agree to',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String meNeedsServersMessages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count connections with other servers to look at',
+      one: '$count connection with another server to look at',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String meNeedsServersOrders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count orders with other servers to answer or look at',
+      one: '$count order with another server to answer or look at',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get meNeedsVerbOpen => 'Open';
 
   @override
@@ -41294,6 +41433,32 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String movedGoneNotice(String business) {
+    return '$business has moved to another server.';
+  }
+
+  @override
+  String get movedGoneShow => 'Where it is now';
+
+  @override
+  String movedRecordsAsked(String date) {
+    return 'From $date on, the owner is asked whether the old records on this server may be deleted. Go to the new server before that.';
+  }
+
+  @override
+  String movedRecordsGo(String date) {
+    return 'The old records on this server are deleted from $date on. After that your code does not work any more. Go to the new server before.';
+  }
+
+  @override
+  String get movedRecordsGone =>
+      'If you have not come yet, ask the owner of the business to let you in.';
+
+  @override
+  String get movedServerUnknown =>
+      'The app cannot say where this business is: the server it was on is not connected to this app. Connect that server again, or ask the owner of the business.';
+
+  @override
   String movedValueActive(String on) {
     String _temp0 = intl.Intl.selectLogic(on, {
       'yes': 'active',
@@ -42417,6 +42582,122 @@ class AppLocalizationsEn extends AppLocalizations {
   String get officeSupplementLabel => 'Office reservations';
 
   @override
+  String oldRecordsAgreed(String date) {
+    return 'You agreed. The old records are deleted from $date on, during the night. Until then you can take it back.';
+  }
+
+  @override
+  String get oldRecordsAsk =>
+      'May the old records be deleted? If you do not answer, they stay.';
+
+  @override
+  String get oldRecordsBack => 'Take my yes back';
+
+  @override
+  String oldRecordsCopy(String date, String rows, String files) {
+    return 'Last copy for the new server: $date, records: $rows, files: $files.';
+  }
+
+  @override
+  String oldRecordsFile(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'This server alone knows $count lines',
+      one: 'This server alone knows one line',
+    );
+    return '$_temp0 from the time after the last copy: who read which record, and payments that came late.';
+  }
+
+  @override
+  String get oldRecordsFileFailed => 'The file was not saved. Try again.';
+
+  @override
+  String get oldRecordsFileFirst =>
+      'Before you say yes, save this file or say that you do not need it.';
+
+  @override
+  String get oldRecordsFileReady =>
+      'The file is settled: it was saved, or you do not need it.';
+
+  @override
+  String get oldRecordsFileSave => 'Save the file';
+
+  @override
+  String get oldRecordsFileSkip => 'I do not need it';
+
+  @override
+  String get oldRecordsGoes =>
+      'What goes: customers, members, bookings, invoices, payments, files and keys of this business. This is final: nobody can bring it back.';
+
+  @override
+  String oldRecordsGone(String address) {
+    return 'The old records on this server are being deleted, or are gone already. The business is at $address.';
+  }
+
+  @override
+  String oldRecordsHere(String business, String server) {
+    return '$business on the server $server';
+  }
+
+  @override
+  String oldRecordsKept(String date) {
+    return 'The old records stay. You are asked again on $date.';
+  }
+
+  @override
+  String get oldRecordsName => 'Name of the business';
+
+  @override
+  String oldRecordsNameWrong(String business) {
+    return 'Type the name as it stands here: $business';
+  }
+
+  @override
+  String get oldRecordsNo => 'No, keep them';
+
+  @override
+  String get oldRecordsNone =>
+      'This business works here. There are no old records of it to delete.';
+
+  @override
+  String get oldRecordsNotDone =>
+      'That was not done. Check your connection and try again.';
+
+  @override
+  String oldRecordsPeople(String people) {
+    return 'People who belong to the business here: $people. Who has not come yet, you read on the new server.';
+  }
+
+  @override
+  String get oldRecordsStays =>
+      'What stays: the name of the business, where it is now and the day it moved. Partners on this server keep the orders they share with it, and people keep their accounts.';
+
+  @override
+  String get oldRecordsTitle => 'Old records on this server';
+
+  @override
+  String get oldRecordsUnknownHere =>
+      'This server does not ask about old records yet. Its operator has to update it.';
+
+  @override
+  String oldRecordsWaits(String date) {
+    return 'On $date you are asked whether the old records may be deleted. Without your yes nothing is deleted.';
+  }
+
+  @override
+  String oldRecordsWhere(String business, String address, String date) {
+    return '$business is at $address since $date. Its old records are still on this server.';
+  }
+
+  @override
+  String get oldRecordsYes => 'Yes, delete them';
+
+  @override
+  String get oldRecordsYesText =>
+      'The old records are deleted seven days after your yes. Until then you can take it back.';
+
+  @override
   String get onboardingChange => 'Change';
 
   @override
@@ -42659,6 +42940,91 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get onboardingWorkIntro =>
       'Filled in as usual for you. Change what is different.';
+
+  @override
+  String operatorRecordsAgreed(String date) {
+    return 'The owner agreed. The records are deleted from $date on.';
+  }
+
+  @override
+  String get operatorRecordsAsk => 'Ask the owner again';
+
+  @override
+  String operatorRecordsAsked(String date) {
+    return 'The owner has been asked since $date and has not answered yet.';
+  }
+
+  @override
+  String operatorRecordsAskedNow(String business) {
+    return 'The owner of $business is asked from now on.';
+  }
+
+  @override
+  String get operatorRecordsBack =>
+      'The business is here again. Nothing more of it is deleted, and its files stay.';
+
+  @override
+  String get operatorRecordsBusy =>
+      'The records were in use. The server tries again by itself.';
+
+  @override
+  String operatorRecordsDone(String date) {
+    return 'Everything was deleted on $date.';
+  }
+
+  @override
+  String get operatorRecordsEmpty =>
+      'No business has moved away from this server.';
+
+  @override
+  String get operatorRecordsFileLeft =>
+      'A file could not be deleted yet. The server tries again by itself.';
+
+  @override
+  String operatorRecordsFiles(String rows) {
+    return 'All $rows records are gone. The files are being deleted.';
+  }
+
+  @override
+  String operatorRecordsMoved(String address, String date) {
+    return 'At $address since $date.';
+  }
+
+  @override
+  String get operatorRecordsNotAsked =>
+      'The owner was not asked. Please try again.';
+
+  @override
+  String operatorRecordsRuns(String rows) {
+    return 'The records are being deleted: $rows are gone.';
+  }
+
+  @override
+  String operatorRecordsSize(String rows, String files) {
+    return 'Last copy: $rows records, $files files.';
+  }
+
+  @override
+  String operatorRecordsStopped(String what) {
+    return 'The deletion stopped. The server tries again by itself; if this stays, report this code: $what';
+  }
+
+  @override
+  String get operatorRecordsText =>
+      'Their old records stay on this server until the owner of the business agrees that they are deleted. Only the owner can say yes.';
+
+  @override
+  String get operatorRecordsTitle => 'Businesses that have moved away';
+
+  @override
+  String operatorRecordsUndecided(String what) {
+    return 'Nothing is deleted yet: this version of the server does not know what to do with $what. Update the server; if this stays, report these names.';
+  }
+
+  @override
+  String operatorRecordsWaits(String date) {
+    return 'The owner is asked on $date.';
+  }
 
   @override
   String get orderAddressRefused =>
@@ -43736,6 +44102,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String organisationOverviewAsOf(String amount, String time) {
     return '$amount, as of $time';
   }
+
+  @override
+  String get organisationOverviewBetween =>
+      'Includes what these businesses invoiced to each other.';
 
   @override
   String organisationOverviewCardLine(String label, String amount) {
@@ -54486,6 +54856,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'Nothing is to be paid back on this credit note: it lowers what its invoice still owes.';
 
   @override
+  String get refusalOldName => 'This is not the name of the business.';
+
+  @override
+  String get refusalOldNotAsked =>
+      'The question has not come yet. Read this page again on the day it names.';
+
+  @override
+  String get refusalOldNotMoved =>
+      'This business has not moved, or it came back. Its records stay.';
+
+  @override
+  String get refusalOldRecordsGo =>
+      'The old records are being deleted already. This cannot be taken back.';
+
+  @override
   String get refusalOpenStock => 'Open the stock';
 
   @override
@@ -54658,6 +55043,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalRetentionHold =>
       'This hold was not placed: its issuer, its class of record or its reason was refused.';
+
+  @override
+  String get refusalRightsNotHandedOn =>
+      'You can only give a role the permissions you hold yourself. Nothing was changed.';
+
+  @override
+  String get refusalRoleAskerMayNoLonger =>
+      'Whoever asked for this may no longer give these permissions. Nothing was changed; you can refuse the request.';
+
+  @override
+  String get refusalRoleChangedSince =>
+      'The role has changed since this was asked for. Nothing was changed; refuse the request and ask again.';
 
   @override
   String get refusalRosterNothingOpen => 'This place owes nothing.';
@@ -58158,6 +58555,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get roleActiveLocked =>
+      'This role holds permissions you do not hold yourself, so you cannot put it in use.';
+
+  @override
   String get roleAdmin => 'Administrator';
 
   @override
@@ -58201,6 +58602,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roleEditorNotYourself => 'You cannot give a role to yourself.';
+
+  @override
+  String get roleEditorOwnersOnly =>
+      'Only an owner or a co-owner changes this role. Here you see what it adds and who holds it.';
 
   @override
   String get roleEditorPermissions => 'What it adds';
@@ -58257,6 +58662,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roleRenameAdministrator => 'Rename';
+
+  @override
+  String get roleRightLockedOff =>
+      'You do not hold this permission yourself, so you cannot give it to a role.';
+
+  @override
+  String get roleRightLockedOn =>
+      'You do not hold this permission yourself. You can take it away, but you cannot put it back.';
+
+  @override
+  String get roleRightTakeAway => 'Take away';
+
+  @override
+  String get roleRightTakeAwayBody =>
+      'You do not hold this permission yourself, so you cannot put it back. An owner can.';
+
+  @override
+  String roleRightTakeAwayTitle(String right) {
+    return 'Take away “$right”?';
+  }
 
   @override
   String get roleTakeBackFailed => 'The role was not taken back.';
@@ -59688,6 +60113,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get searchWordsSettingInstanceMoveRest =>
       'move, other server, last copy, rest';
+
+  @override
+  String get searchWordsSettingInstanceOldRecords =>
+      'old data, delete after a move, moved business';
 
   @override
   String get searchWordsSettingLocaleDefaultCurrency => 'euro, pound, dollar';
@@ -64041,6 +64470,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Whether this server takes new businesses. The server\'s operator changes it under Diagnostics.';
 
   @override
+  String get settingHintInstanceOldRecordsDays =>
+      'After a business has moved to another server, its records stay here, closed. After these days its owner is asked whether they may be deleted. Without a yes they stay.';
+
+  @override
   String get settingHintKpiCapacityRangeDays =>
       'Fixed by the platform: the longest period one capacity figure may cover. It bounds the query.';
 
@@ -64874,6 +65307,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelInstanceNewBusinesses =>
       'New businesses on this server';
+
+  @override
+  String get settingLabelInstanceOldRecordsDays =>
+      'Days until the owner is asked about the old records';
 
   @override
   String get settingLabelKpiCapacityRangeDays => 'Capacity figure range';
@@ -70601,6 +71038,132 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockItemEditTags => 'Edit tags';
 
   @override
+  String stockItemExampleArrives(int count, String what, String stock) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count × $what arrive',
+      one: '$count × $what arrives',
+    );
+    return '$_temp0: $stock in stock';
+  }
+
+  @override
+  String stockItemExampleEarned(String amount) {
+    return 'Earned before VAT: $amount';
+  }
+
+  @override
+  String stockItemExampleEarnedNoVat(String amount) {
+    return 'Earned: $amount';
+  }
+
+  @override
+  String get stockItemExampleFailed =>
+      'The example could not be worked out. You can save the item all the same.';
+
+  @override
+  String get stockItemExampleFieldCost => 'Buying price';
+
+  @override
+  String get stockItemExampleFieldOther => 'A field of this form';
+
+  @override
+  String get stockItemExampleFieldPack => 'What a pack holds or costs';
+
+  @override
+  String get stockItemExampleFieldPart => 'An item it is made of';
+
+  @override
+  String get stockItemExampleFieldSize => 'Price of a size or colour';
+
+  @override
+  String get stockItemExampleOneSize =>
+      'The example is for one size or colour, at its own price if it has one.';
+
+  @override
+  String stockItemExamplePack(String unit, String holds) {
+    return '$unit of $holds';
+  }
+
+  @override
+  String stockItemExamplePackDearer(String unit, String amount, String other) {
+    return '1 × $unit costs $amount. Its pieces one by one cost $other, which is less. You can save it all the same.';
+  }
+
+  @override
+  String get stockItemExampleParts =>
+      'When one is sold, this leaves the stock:';
+
+  @override
+  String get stockItemExamplePromotion =>
+      'This item is on special offer today, and the example uses that price. You can save it all the same.';
+
+  @override
+  String stockItemExampleRemainder(
+    String unit,
+    String fraction,
+    String counted,
+  ) {
+    return '1 × $unit is $fraction × $counted, not a whole number: the stock can show long decimals. You can save it all the same.';
+  }
+
+  @override
+  String stockItemExampleSold(String what, String stock, String amount) {
+    return '1 × $what is sold: $stock left, $amount';
+  }
+
+  @override
+  String stockItemExampleSoldInvoice(String what, String stock, String amount) {
+    return '1 × $what is sold on an invoice: $stock left, $amount';
+  }
+
+  @override
+  String stockItemExampleSoldInvoiceMoney(String what, String amount) {
+    return '1 × $what is sold on an invoice: $amount';
+  }
+
+  @override
+  String stockItemExampleSoldInvoiceStock(String what, String stock) {
+    return '1 × $what is sold on an invoice: $stock left';
+  }
+
+  @override
+  String stockItemExampleSoldMoney(String what, String amount) {
+    return '1 × $what is sold: $amount';
+  }
+
+  @override
+  String stockItemExampleSoldStock(String what, String stock) {
+    return '1 × $what is sold: $stock left';
+  }
+
+  @override
+  String get stockItemExampleTitle => 'Example';
+
+  @override
+  String stockItemExampleUnderCost(String unit, String amount, String other) {
+    return '1 × $unit brings in $amount before VAT, but costs you $other: you lose money on it. You can save it all the same.';
+  }
+
+  @override
+  String stockItemExampleUnderCostNoVat(
+    String unit,
+    String amount,
+    String other,
+  ) {
+    return '1 × $unit brings in $amount, but costs you $other: you lose money on it. You can save it all the same.';
+  }
+
+  @override
+  String stockItemExampleUnreadable(String fields) {
+    return 'No example yet, because this cannot be read: $fields';
+  }
+
+  @override
+  String get stockItemExampleWaiting => 'The example is being worked out again';
+
+  @override
   String get stockItemFactBarcode => 'Barcode';
 
   @override
@@ -73782,6 +74345,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supplierTermsTitle => 'Terms agreed with this supplier';
+
+  @override
+  String get supplierToldBefore => 'The supplier will read this reason.';
+
+  @override
+  String get supplierToldChanged =>
+      'Nothing was refused: whether the supplier reads the reason has just changed. Choose Reject again.';
+
+  @override
+  String supplierToldHint(String business) {
+    return '$business then reads the reason you give and the day, and whether an invoice was opened. Nothing else is told: not who refused, nor whether an invoice is booked or paid. It counts from the moment you switch it on.';
+  }
+
+  @override
+  String get supplierToldNotYours =>
+      'Whoever answers the inbox of bills sets this.';
+
+  @override
+  String supplierToldSwitch(String business) {
+    return 'Tell $business when you refuse an invoice';
+  }
 
   @override
   String get suppliersAdd => 'Add supplier';
