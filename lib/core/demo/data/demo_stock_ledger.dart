@@ -491,6 +491,9 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
   List<StockPlaceConfig> get sellingPlaces =>
       [for (final p in _config.placeMap.values) if (takesGoods(p.id)) p]..sort((a, b) => a.code.compareTo(b.code));
 
+  /// The place the Demo's tills sell from, the main store; null when it takes no goods any more.
+  StockPlaceConfig? get tillPlace => sellingPlaces.where((p) => p.id == DemoStockPlace.main).firstOrNull;
+
   /// #4811 -- the goods of a counter sale leave the main store (the business's selling place, MAIN, where the Demo's
   /// tills sell from) for the customer, linked to the receipt, as counter_receipt_finalize posts them.
   @override

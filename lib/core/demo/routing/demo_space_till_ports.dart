@@ -139,11 +139,13 @@ class DemoTills {
   };
 }
 
-/// The counts of an article in [reversals], by their ids.
-Future<Set<String>> Function(String workspaceId, String itemId) _countIds(StockReversals reversals) =>
+/// The counts of an article at the place [place] the till sells from that stand, by their ids: a count rejected or
+/// cancelled answers nothing.
+Future<Set<String>> Function(String workspaceId, String itemId) _countIds(StockReversals reversals, String? Function() place) =>
     (workspaceId, itemId) async => {
       for (final c in await reversals.counts(workspaceId))
-        if (c.itemId == itemId) c.countId,
+        if (c.itemId == itemId && c.locationId == place())
+          if (c.state == StockCountState.recorded || c.state == StockCountState.applied) c.countId,
     };
 
 /// The till ports of the space being looked at.
@@ -153,7 +155,7 @@ List<Override> demoTillOverrides(DemoTills tills, DemoStocks stocks, DemoFixture
     final stock = stocks.of(ref);
     return tills.of(ref)
       ..goods = (() => stock.ledger)
-      ..countsFrom(_countIds(stock.reversals));
+      ..countsFrom(_countIds(stock.reversals, () => stock.ledger.tillPlace?.id));
   }),
   counterBookPortProvider.overrideWith((ref) => tills.of(ref)),
   counterHangingPortProvider.overrideWith((ref) => tills.of(ref).hanging),
@@ -162,8 +164,8 @@ List<Override> demoTillOverrides(DemoTills tills, DemoStocks stocks, DemoFixture
     final stock = stocks.of(ref);
     return DemoGoodsToCount(
       store: () => till.shortGoods,
-      place: () => stock.ledger.sellingPlaces.firstOrNull,
-      counts: _countIds(stock.reversals),
+      place: () => stock.ledger.tillPlace,
+      counts: _countIds(stock.reversals, () => stock.ledger.tillPlace?.id),
     );
   }),
   tillSalesLeftOutReaderProvider.overrideWith((ref) {
