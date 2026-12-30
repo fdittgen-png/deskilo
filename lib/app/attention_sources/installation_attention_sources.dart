@@ -18,6 +18,7 @@ import '../../features/mcp/providers/old_records_providers.dart';
 import '../../features/workspace/domain/attention.dart';
 import '../../features/workspace/domain/business_old_records.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
+import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/providers/attention_sources.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 
@@ -29,6 +30,7 @@ final installationAttentionSources = [_assistantAccessAttention, _oldRecordsAtte
 final _oldRecordsAttention = AttentionSource(
   id: 'oldRecords',
   feature: WorkspaceFeature.businessesOnOtherServers,
+  permissions: {WorkspacePermission.workspaceSettings},
   reads: [currentWorkspaceProvider, myMemberProvider, businessMovedProvider, oldRecordsProvider],
   lines: (ref) async {
     final workspace = await ref.watch(currentWorkspaceProvider.future);
