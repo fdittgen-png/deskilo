@@ -81,7 +81,7 @@ export class Book {
     this.entries.set(id, { ...this.entries.get(id), ...entry });
   }
 
-  /** What is known of the line [id]: undefined, or {state: 'started' | 'done' | 'failed' | 'undone', gave, reason, seconds}. */
+  /** What is known of the line [id]: undefined, or {state: 'started' | 'done' | 'failed' | 'undone' | 'read', gave, reason, seconds}. */
   of(id) { return this.entries.get(id); }
 
   /**
@@ -91,7 +91,7 @@ export class Book {
    * [first] in any case; [look] is told what the book knows, and throws when it finds what it cannot tell for its own.
    */
   async once(id, { act, look, first = false }) {
-    const known = this.of(id)?.state === 'undone' ? undefined : this.of(id); // a document that was cancelled is made anew
+    const known = ['undone', 'read'].includes(this.of(id)?.state) ? undefined : this.of(id); // a document that was cancelled is made anew
     if (known?.state === 'done') return known.gave;
     const from = Date.now();
     const found = known || first ? await look(known) : null;

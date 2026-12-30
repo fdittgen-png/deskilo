@@ -331,10 +331,51 @@ export async function settle(context, the) {
   await context.book.once(the.line.id, { look: async () => null, act: async () => ({ by: id }) });
 }
 
-/** Confirms that the payments of the day settle their invoices, all of them at once. */
+/** Whether the customer of [line] named an invoice that was cancelled since (corrections.mjs): the bank is not sure of its match. */
+const namesCancelled = ({ book, file }, plan, line) => !!book.of('corrected/' + plan.id + '/' + invoicedBy(file, plan, line)?.id)?.gave
+  && !!book.of('bank/' + plan.id + '/' + line.date)?.gave?.lines.some((id) => documentIn(file, id) === documentOf(file, line)?.ID);
+
+/** The document that the line [id] of the scenario [file] names. */
+const documentIn = (file, id) => /^F\d+/.exec(table(file, 'Calendar').find((row) => row.ID === id)?.Detail ?? '')?.[0];
+
+/** Chooses the invoice of [line] for its payment by hand, the way an owner does when the payment names another one. */
+async function matchAlone(context, { line, plan }) {
+  const { book, t, file } = context, doc = documentOf(file, line);
+  const { number } = book.of(invoicedBy(file, plan, line).id).gave, text = payment(doc, line.party);
+  const amount = euros(Math.round(Number(doc.EUR) * 100)), done = t('bankLineMatched', { number });
+  const owner = await ownerOf(context, plan);
+  const row = (words) => words.find((one) => one.includes(text));
+  const ofDay = book.of('bank/' + plan.id + '/' + line.date).gave.lines.map((id) => documentIn(file, id));
+  /** Brings the payment onto the page and answers its row: the statement of the day first, then down to it. */
+  const show = async (app) => {
+    const there = row(await app.words());
+    if (there) return there;
+    await throughStatements(app, t, (words) => words.some((one) => ofDay.some((id) => one.includes(id + ' '))));
+    const found = row(await wordsThrough(app, () => context.windows.scroll(owner.who), (words) => !!row(words)));
+    if (!found) throw new Error(line.id + ': the bank has no movement "' + text + '"');
+    return found;
+  };
+  await book.once(line.id, {
+    first: true,
+    look: () => owner.step('looks whether the payment "' + text + '" is matched', async (app) => ((await show(app)).includes(done) ? { by: number } : null)),
+    act: () => owner.step('matches the payment "' + text + '" with ' + number, async (app) => {
+      await show(app);
+      await app.tap(text);
+      await app.fill(t('bankReviewSearch'), number); // the list of all open invoices holds only the rows in view
+      await app.tap(number);
+      await app.see(t('bankSplitReviewTitle'));
+      await app.tap(t('bankReviewConfirm', { count: 1, amount }));
+      await app.see(done);
+      return { by: number };
+    }),
+  });
+}
+
+/** Confirms that the payments of the day settle their invoices, all of them at once; one that names a cancelled invoice alone. */
 export async function match(context, { line, plan, all }) {
   const { book, t, file } = context;
-  const sure = all.filter((l) => l.kind === 'Bank match' && matches(context, { line: l, plan }));
+  if (namesCancelled(context, plan, line)) return matchAlone(context, { line, plan });
+  const sure = all.filter((l) => l.kind === 'Bank match' && matches(context, { line: l, plan }) && !namesCancelled(context, plan, l));
   const cents = sure.reduce((sum, l) => sum + Math.round(Number(documentOf(file, l).EUR) * 100), 0);
   const id = 'match/' + plan.id + '/' + line.date;
   const confirm = t('bankSureConfirm', { count: sure.length, total: euros(cents) });

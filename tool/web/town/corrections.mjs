@@ -25,22 +25,28 @@ const KINDS = {
       await numberShown(app, t);
     },
     total: (app, t) => invoiceTotal(app, t),
-    /** The list keeps the open invoices only, and these are not paid: whichever is not under its customer any more is cancelled. */
+    /** The list keeps the open invoices only, and these are not paid: one that shows every row, and none of the customer with it, has it cancelled. */
     isGone: async (app, t, { file, line, plan, number }) => {
       await openInvoices(app, t);
+      await app.sleep(3000);
       await app.idle();
-      const customer = customerOf(file, plan, documentOf(file, line));
-      if (await app.has(t('recordsFilter'))) await app.fill(t('recordsFilter'), customer);
-      await app.idle();
-      if (!(await app.words()).some((words) => words.startsWith('button: ' + customer))) return true;
-      await app.tap(customer);
-      await app.idle();
-      return !(await app.words()).some((words) => words.includes(number));
+      const customer = customerOf(file, plan, documentOf(file, line)), words = await app.words();
+      if (words.some((one) => one.startsWith('button: ' + customer))) {
+        await app.tap(customer);
+        await app.idle();
+        return !(await app.words()).some((one) => one.includes(number));
+      }
+      const all = Number(/^group: (\d+) shown /.exec(words.find((one) => /^group: \d+ shown /.test(one)) ?? '')?.[1]);
+      const rows = words.filter((one) => /^button: .* \d+ (Due|Overdue).* €[\d,.]+$/.test(one)).length;
+      if (rows !== all) throw new Doubt(line.id + ': the list of the invoices does not show all its rows; look by hand whether ' + number + ' is cancelled');
+      return true;
     },
     cancel: async (app, t) => {
       await app.tap(MORE, { exact: true, nth: -1 }); // the list beside it has a menu of its own
       await app.tap(t('invoicePageMoreCancel'));
       await app.tap(t('invoiceVoidAction')); // the question's own button
+      await app.see(t('invoiceVoided'));
+      return { cancelled: true };
     },
     make: invoice,
   },
@@ -102,7 +108,7 @@ export async function putRight(context, plan, lines, kinds = KINDS, asOwner = ow
     if (!seen) throw new Error(line.id + ': the page of ' + number + ' says no total'); // not read is not wrong
     if (seen === due(file, line, lines)) continue;
     if (before) throw new Doubt(line.id + ': ' + number + ' was made to put ' + before.wrong + ' right, and is wrong again; look by hand');
-    book.write('corrected/' + plan.id + '/' + line.id, { state: 'started', wrong: number, cents: seen });
+    book.write('corrected/' + plan.id + '/' + line.id, { state: 'read', wrong: number, cents: seen });
     wrong.push({ line, number, seen });
   }
   const last = Object.keys(kinds);
@@ -121,6 +127,7 @@ export async function putRight(context, plan, lines, kinds = KINDS, asOwner = ow
         await kind.show(app, t, the);
         const said = await kind.cancel(app, t);
         await app.idle();
+        // what the page itself said is enough; else the list is asked
         if (!said && !await cancelled(app)) throw new Error('the page does not say that ' + number + ' is cancelled');
         return { number, cents: seen, ...said };
       }),
