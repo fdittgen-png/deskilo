@@ -55,6 +55,7 @@ import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/purchase_status.dart' show BillState;
 import 'package:deskilo/features/money/domain/recorded_payments.dart';
 import 'package:deskilo/features/money/domain/recurring_cost.dart';
+import 'package:deskilo/features/money/domain/reported_payment.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/domain/usage_record.dart';
@@ -675,6 +676,8 @@ const List<Type> walkRowTypes = [
               RecordsHeader<ReportPage>,
               RecordRow<RightsRequest>,
               RecordsHeader<RightsRequest>,
+              RecordRow<ReportedPayment>,
+              RecordsHeader<ReportedPayment>,
               RecordRow<RecordedPayment>,
               RecordsHeader<RecordedPayment>,
               RecordRow<LedgerEntry>,
@@ -724,6 +727,7 @@ const List<Type> walkTableTypes = [
               RecordsHeader<FeatureManifestEntry>,
               RecordsHeader<ReportPage>,
               RecordsHeader<RightsRequest>,
+              RecordsHeader<ReportedPayment>,
               RecordsHeader<RecordedPayment>,
               RecordsHeader<LedgerEntry>,
               RecordsHeader<UsageRecord>,

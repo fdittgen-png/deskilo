@@ -62,5 +62,10 @@
   "payRecordListTitle": "Devoluciones, reclamaciones y comisiones",
   "helpTopicReportedPayments": "Devoluciones, reclamaciones y comisiones",
   "payRecordListEmpty": "Ningún proveedor ha comunicado una devolución, una reclamación o una comisión.",
-  "payRecordWaitCount": "{count, plural, one{1 por explicar} other{{count} por explicar}}"
+  "payRecordWaitCount": "{count, plural, one{1 por explicar} other{{count} por explicar}}",
+  "payRecordColReported": "Último aviso",
+  "payRecordColPaid": "Pagado",
+  "payRecordColLeft": "Queda",
+  "payRecordColWaiting": "Por explicar",
+  "payRecordLeftNotKnown": "no se sabe"
 }

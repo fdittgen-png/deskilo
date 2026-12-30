@@ -46200,6 +46200,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get payRecordChooseWords => 'Autre chose, avec vos mots';
 
   @override
+  String get payRecordColLeft => 'Reste';
+
+  @override
+  String get payRecordColPaid => 'Payé';
+
+  @override
+  String get payRecordColReported => 'Dernier signalement';
+
+  @override
+  String get payRecordColWaiting => 'Encore à expliquer';
+
+  @override
   String get payRecordDispute => 'Contestation auprès de la banque';
 
   @override
@@ -46272,6 +46284,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String payRecordInvoiceLine(String reference, String paid, String back) {
     return 'Paiement $reference du $paid, reparti le $back';
   }
+
+  @override
+  String get payRecordLeftNotKnown => 'non connu';
 
   @override
   String get payRecordLeftUnknown =>

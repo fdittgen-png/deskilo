@@ -62,5 +62,10 @@
   "payRecordListTitle": "Remboursements, contestations et frais",
   "helpTopicReportedPayments": "Remboursements, contestations et frais",
   "payRecordListEmpty": "Aucun prestataire n’a signalé de remboursement, de contestation ou de frais.",
-  "payRecordWaitCount": "{count, plural, one{{count} encore à expliquer} other{{count} encore à expliquer}}"
+  "payRecordWaitCount": "{count, plural, one{{count} encore à expliquer} other{{count} encore à expliquer}}",
+  "payRecordColReported": "Dernier signalement",
+  "payRecordColPaid": "Payé",
+  "payRecordColLeft": "Reste",
+  "payRecordColWaiting": "Encore à expliquer",
+  "payRecordLeftNotKnown": "non connu"
 }

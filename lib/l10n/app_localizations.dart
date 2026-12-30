@@ -69705,6 +69705,30 @@ abstract class AppLocalizations {
   /// **'Something else, in your own words'**
   String get payRecordChooseWords;
 
+  /// Column: what refunds and disputes leave of the payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get payRecordColLeft;
+
+  /// Column: what was paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get payRecordColPaid;
+
+  /// Column: the day the payment provider last reported something about the payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Last report'**
+  String get payRecordColReported;
+
+  /// Column: how many reports nobody has explained yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to explain'**
+  String get payRecordColWaiting;
+
   /// What a provider reported: the customer disputes the payment at the bank.
   ///
   /// In en, this message translates to:
@@ -69818,6 +69842,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payment {reference} of {paid}, gone back on {back}'**
   String payRecordInvoiceLine(String reference, String paid, String back);
+
+  /// In the column of what is left: an amount was not reported.
+  ///
+  /// In en, this message translates to:
+  /// **'not known'**
+  String get payRecordLeftNotKnown;
 
   /// Why no sum is shown.
   ///

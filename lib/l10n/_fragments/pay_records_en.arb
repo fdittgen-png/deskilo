@@ -334,5 +334,25 @@
         "type": "int"
       }
     }
+  },
+  "payRecordColReported": "Last report",
+  "@payRecordColReported": {
+    "description": "Column: the day the payment provider last reported something about the payment."
+  },
+  "payRecordColPaid": "Paid",
+  "@payRecordColPaid": {
+    "description": "Column: what was paid."
+  },
+  "payRecordColLeft": "Left",
+  "@payRecordColLeft": {
+    "description": "Column: what refunds and disputes leave of the payment."
+  },
+  "payRecordColWaiting": "Still to explain",
+  "@payRecordColWaiting": {
+    "description": "Column: how many reports nobody has explained yet."
+  },
+  "payRecordLeftNotKnown": "not known",
+  "@payRecordLeftNotKnown": {
+    "description": "In the column of what is left: an amount was not reported."
   }
 }

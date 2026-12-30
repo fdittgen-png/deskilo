@@ -62,5 +62,10 @@
   "payRecordListTitle": "Rimborsi, contestazioni e commissioni",
   "helpTopicReportedPayments": "Rimborsi, contestazioni e commissioni",
   "payRecordListEmpty": "Nessun fornitore ha segnalato un rimborso, una contestazione o una commissione.",
-  "payRecordWaitCount": "{count, plural, one{1 ancora da spiegare} other{{count} ancora da spiegare}}"
+  "payRecordWaitCount": "{count, plural, one{1 ancora da spiegare} other{{count} ancora da spiegare}}",
+  "payRecordColReported": "Ultima segnalazione",
+  "payRecordColPaid": "Pagato",
+  "payRecordColLeft": "Resta",
+  "payRecordColWaiting": "Ancora da spiegare",
+  "payRecordLeftNotKnown": "non noto"
 }

@@ -11,13 +11,13 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/state/settled_value.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../domain/reported_payment.dart';
 import '../../providers/money_workspace_seam.dart';
 import '../../providers/payment_reversals_provider.dart';
 import 'payment_record_words.dart';
+import 'reported_payments_table.dart';
 
 /// The list, the newest report first; each row opens the page of its payment.
 class ReportedPaymentsPage extends ConsumerWidget {
@@ -38,12 +38,9 @@ class ReportedPaymentsPage extends ConsumerWidget {
       body: AsyncReadBody<List<ReportedPayment>>(
         value: ref.watch(provider),
         onRetry: () => ref.invalidate(provider),
-        data: (payments) => ListView(
-          padding: AppSpacing.mdAll,
-          children: [
-            if (payments.isEmpty) Text(l10n.payRecordListEmpty, key: const ValueKey('pay-record-list-empty')),
-            for (final p in payments) _PaymentRow(payment: p),
-          ],
+        data: (payments) => ReportedPaymentsTable(
+          payments: payments,
+          cardBuilder: (_, p) => _PaymentRow(payment: p),
         ),
       ),
     );

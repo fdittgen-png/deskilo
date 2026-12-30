@@ -61141,6 +61141,22 @@
   "@payRecordChooseWords": {
     "description": "Choice in the form: a sentence of one's own."
   },
+  "payRecordColLeft": "Left",
+  "@payRecordColLeft": {
+    "description": "Column: what refunds and disputes leave of the payment."
+  },
+  "payRecordColPaid": "Paid",
+  "@payRecordColPaid": {
+    "description": "Column: what was paid."
+  },
+  "payRecordColReported": "Last report",
+  "@payRecordColReported": {
+    "description": "Column: the day the payment provider last reported something about the payment."
+  },
+  "payRecordColWaiting": "Still to explain",
+  "@payRecordColWaiting": {
+    "description": "Column: how many reports nobody has explained yet."
+  },
   "payRecordDispute": "Dispute at the bank",
   "@payRecordDispute": {
     "description": "What a provider reported: the customer disputes the payment at the bank."
@@ -61250,6 +61266,10 @@
         "type": "String"
       }
     }
+  },
+  "payRecordLeftNotKnown": "not known",
+  "@payRecordLeftNotKnown": {
+    "description": "In the column of what is left: an amount was not reported."
   },
   "payRecordLeftUnknown": "An amount was not reported. What is left of the payment is therefore not known.",
   "@payRecordLeftUnknown": {

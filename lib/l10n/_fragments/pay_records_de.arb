@@ -62,5 +62,10 @@
   "payRecordListTitle": "Erstattungen, Rückbuchungen und Gebühren",
   "helpTopicReportedPayments": "Erstattungen, Rückbuchungen und Gebühren",
   "payRecordListEmpty": "Kein Zahlungsanbieter hat eine Erstattung, eine Rückbuchung oder eine Gebühr gemeldet.",
-  "payRecordWaitCount": "{count, plural, one{1 noch zu erklären} other{{count} noch zu erklären}}"
+  "payRecordWaitCount": "{count, plural, one{1 noch zu erklären} other{{count} noch zu erklären}}",
+  "payRecordColReported": "Letzte Meldung",
+  "payRecordColPaid": "Bezahlt",
+  "payRecordColLeft": "Bleibt",
+  "payRecordColWaiting": "Noch zu erklären",
+  "payRecordLeftNotKnown": "nicht bekannt"
 }
