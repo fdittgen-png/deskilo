@@ -6,6 +6,7 @@ import 'package:flutter/material.dart' show ValueKey;
 import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/routes.dart';
+import '../../core/ui/with_business_time.dart';
 import '../../features/members/presentation/screens/directory_screen.dart';
 import '../../features/money/presentation/screens/money_screen.dart';
 import '../../features/reservations/presentation/screens/reserve_screen.dart';
@@ -98,7 +99,7 @@ StatefulShellRoute shellRoute(RouteEnv env) => StatefulShellRoute.indexedStack(
         GoRoute(
           path: '/money',
           redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.moneyTab])),
-          builder: (context, state) => const MoneyScreen(),
+          builder: (context, state) => const WithBusinessTime(child: MoneyScreen()),
         ),
       ],
     ),
@@ -116,11 +117,13 @@ StatefulShellRoute shellRoute(RouteEnv env) => StatefulShellRoute.indexedStack(
               ? env.withoutPlaces()
               : env.guard(const RouteAccess(features: [WorkspaceFeature.placeBooking]))(context, state),
           builder: (context, state) {
-            final page = ReserveScreen(
-              key: ValueKey(state.uri.query),
-              resource: state.uri.queryParameters[_resourceParam],
-              initialDay: DateTime.tryParse(state.uri.queryParameters[_dayParam] ?? ''),
-              agenda: (day, resource) => ResourceAgenda(day, resource: resource),
+            final page = WithBusinessTime(
+              child: ReserveScreen(
+                key: ValueKey(state.uri.query),
+                resource: state.uri.queryParameters[_resourceParam],
+                initialDay: DateTime.tryParse(state.uri.queryParameters[_dayParam] ?? ''),
+                agenda: (day, resource) => ResourceAgenda(day, resource: resource),
+              ),
             );
             final ask = ProjectReserveAsk.of(state.uri);
             return ask == null ? page : ReserveForProject(key: ValueKey(state.uri.query), ask: ask, child: page);

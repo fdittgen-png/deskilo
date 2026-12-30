@@ -12,6 +12,9 @@ import '../../core/navigation/routes.dart';
 import '../../core/net/net_timeouts.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/time/clock_doubt.dart';
+import '../../core/trace/guarded.dart';
+import '../../core/ui/adaptive/window_class.dart';
+import '../../features/workspace/application/system_date_commands.dart';
 import '../../features/workspace/domain/workspace_clock.dart';
 import '../../features/workspace/presentation/clock_words.dart';
 import '../../features/workspace/providers/workspace_clock_providers.dart';
@@ -30,6 +33,9 @@ class ChosenDateBanner extends ConsumerStatefulWidget {
 
 class _ChosenDateBannerState extends ConsumerState<ChosenDateBanner> {
   String get _id => widget.workspaceId;
+
+  /// The way back to real time was pressed and waits for the answer to its one question.
+  bool _asksReset = false;
 
   /// Whether the date is on its way for so long that the person should know.
   bool _late = false;
@@ -52,6 +58,17 @@ class _ChosenDateBannerState extends ConsumerState<ChosenDateBanner> {
   /// A call was refused for an old date: the new one is read, and with it the next call goes through.
   void _readAgain() => ref.invalidate(workspaceClockProvider(_id));
 
+  /// Gives the business real time again, after the question; a refusal is said and the date stays.
+  Future<void> _reset(WorkspaceClock clock) async {
+    setState(() => _asksReset = false);
+    await runGuarded(
+      context,
+      domain: 'workspace',
+      message: 'going back to real time failed',
+      action: () => ref.read(systemDateCommandsProvider(_id).notifier).reset(revision: clock.revision),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n, read = ref.watch(workspaceClockProvider(_id)), seen = ref.watch(seenClockRevisionProvider(_id));
@@ -63,8 +80,7 @@ class _ChosenDateBannerState extends ConsumerState<ChosenDateBanner> {
       return _Strip(
         stripKey: 'chosen-date-unread',
         text: l10n.systemDateUnread,
-        action: l10n.commonRetry,
-        onAction: _readAgain,
+        actions: [('action', l10n.commonRetry, _readAgain)],
       );
     }
     // The first date a device sees is the one its forms are opened with.
@@ -74,19 +90,32 @@ class _ChosenDateBannerState extends ConsumerState<ChosenDateBanner> {
       mainAxisSize: MainAxisSize.min,
       children: [
         // one strip at a time: after a change by somebody else it says the new date and asks for a second look
-        if (clock.dated && !changed)
+        if (clock.dated && !changed && clock.mayChange && _asksReset)
+          // the question stands in the strip itself: this place is above the pages, where no dialog can open
+          _Strip(
+            stripKey: 'chosen-date-reset',
+            text: l10n.systemDateResetAsk,
+            actions: [
+              ('yes', l10n.systemDateReset, () => unawaited(_reset(clock))),
+              ('no', l10n.commonCancel, () => setState(() => _asksReset = false)),
+            ],
+          )
+        else if (clock.dated && !changed)
           _Strip(
             stripKey: 'chosen-date-banner',
             text: _said(clock),
-            action: clock.mayChange ? l10n.systemDateChange : null,
-            onAction: () => unawaited(ref.read(routerProvider).push(Routes.systemDate)),
+            actions: [
+              if (clock.mayChange) ...[
+                ('action', l10n.systemDateChange, () => unawaited(ref.read(routerProvider).push(Routes.systemDate))),
+                ('reset', l10n.systemDateReset, () => setState(() => _asksReset = true)),
+              ],
+            ],
           ),
         if (changed)
           _Strip(
             stripKey: 'chosen-date-changed',
             text: l10n.systemDateLookAgain(clockMoment(ref.watch(appFormatProvider), clock, clock.now)),
-            action: l10n.systemDateLooked,
-            onAction: () => ref.read(seenClockRevisionProvider(_id).notifier).saw(clock.revision),
+            actions: [('action', l10n.systemDateLooked, () => ref.read(seenClockRevisionProvider(_id).notifier).saw(clock.revision))],
           ),
       ],
     );
@@ -100,25 +129,29 @@ class _ChosenDateBannerState extends ConsumerState<ChosenDateBanner> {
   }
 }
 
-/// One line of the banner with at most one thing to do.
+/// One line of the banner with the things to do about it, each with its key, its word and its action.
 class _Strip extends StatelessWidget {
-  const _Strip({required this.stripKey, required this.text, required this.action, required this.onAction});
+  const _Strip({required this.stripKey, required this.text, required this.actions});
 
   final String stripKey, text;
-  final String? action;
-  final VoidCallback onAction;
+  final List<(String key, String word, VoidCallback act)> actions;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    // Large text leaves no room beside the button on a phone: it goes under the sentence then.
-    final under = MediaQuery.textScalerOf(context).scale(1) > 1.3;
-    final button = action == null
+    // Large text leaves no room beside a button on a phone, and two never have it: they go under the sentence then.
+    final under = MediaQuery.textScalerOf(context).scale(1) > 1.3 || actions.length > 1 && WindowClass.of(context) == WindowClass.compact;
+    final buttons = actions.isEmpty
         ? null
-        : TextButton(
-            key: ValueKey('$stripKey-action'),
-            onPressed: onAction,
-            child: Text(action!, style: TextStyle(color: scheme.onTertiaryContainer)),
+        : Wrap(
+            children: [
+              for (final (key, word, act) in actions)
+                TextButton(
+                  key: ValueKey('$stripKey-$key'),
+                  onPressed: act,
+                  child: Text(word, style: TextStyle(color: scheme.onTertiaryContainer)),
+                ),
+            ],
           );
     return Material(
       key: ValueKey(stripKey),
@@ -142,12 +175,12 @@ class _Strip extends StatelessWidget {
                         liveRegion: true,
                         child: Text(text, style: Theme.of(context).textTheme.labelMedium?.copyWith(color: scheme.onTertiaryContainer)),
                       ),
-                      if (under) ?button,
+                      if (under) ?buttons,
                     ],
                   ),
                 ),
               ),
-              if (!under) ?button,
+              if (!under) ?buttons,
             ],
           ),
         ),

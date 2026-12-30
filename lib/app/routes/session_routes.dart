@@ -9,6 +9,7 @@ import 'package:schedule_board/schedule_board.dart' show Day;
 
 import '../../core/navigation/routes.dart';
 import '../../core/ui/board/board_zones.dart' show BoardDay;
+import '../../core/ui/with_business_time.dart';
 import '../../features/members/presentation/widgets/member_money_card.dart';
 import '../../features/sessions/domain/studio_pages.dart' show mayReadDeskCustomers;
 import '../../features/sessions/presentation/absence_screen.dart';
@@ -112,9 +113,11 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
   GoRoute(
     path: Routes.sessionRoster,
     redirect: env.guard(const RouteAccess(permission: WorkspacePermission.viewRoster, features: [WorkspaceFeature.sessions])),
-    builder: (context, state) => SessionRosterDayScreen(
-      initialDay: Day.tryParse(state.uri.queryParameters[SessionRosterDayScreen.dayQuery])?.date,
-      mine: bool.tryParse(state.uri.queryParameters[SessionRosterDayScreen.mineQuery] ?? ''),
+    builder: (context, state) => WithBusinessTime(
+      child: SessionRosterDayScreen(
+        initialDay: Day.tryParse(state.uri.queryParameters[SessionRosterDayScreen.dayQuery])?.date,
+        mine: bool.tryParse(state.uri.queryParameters[SessionRosterDayScreen.mineQuery] ?? ''),
+      ),
     ),
   ),
   // a practitioner's own rooms: the server answers each reader their own reservations and refuses who has none to read

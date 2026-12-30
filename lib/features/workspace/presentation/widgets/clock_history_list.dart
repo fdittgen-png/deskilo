@@ -8,6 +8,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/workspace_clock.dart';
 import '../../providers/workspace_clock_providers.dart';
 import '../clock_words.dart';
@@ -35,7 +36,7 @@ class ClockHistoryList extends ConsumerWidget {
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   title: Text(switch (change.after) { null => l10n.systemDateRealWord, final at => clockMoment(format, clock, at) }),
-                  subtitle: Text(l10n.systemDateWasChanged(clockMoment(format, clock, change.changedAt))),
+                  subtitle: Text(_changed(l10n, clockMoment(format, clock, change.changedAt), change.by)),
                 ),
             ],
           ),
@@ -50,6 +51,13 @@ class ClockHistoryList extends ConsumerWidget {
     );
   }
 }
+
+/// When the date was changed and [by] whom, as far as the server says it.
+String _changed(AppLocalizations l10n, String moment, ClockChanger? by) => switch (by) {
+  null => l10n.systemDateWasChanged(moment),
+  (name: null) => l10n.systemDateWasChangedByGone(moment),
+  (name: final String name) => l10n.systemDateWasChangedBy(moment, name),
+};
 
 /// One closed part of the history, or the sentence that says it is empty.
 class _Part extends StatelessWidget {

@@ -83671,10 +83671,10 @@ abstract class AppLocalizations {
   /// **'Choosing a date is switched off for this business.'**
   String get refusalClockOff;
 
-  /// A refusal about the chosen date of a test business: This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first.
+  /// A refusal about the chosen date of a test business: This business has a chosen date, so nothing goes out to authorities, accounting or payment providers. Go back to real time first.
   ///
   /// In en, this message translates to:
-  /// **'This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first.'**
+  /// **'This business has a chosen date, so nothing goes out to authorities, accounting or payment providers. Go back to real time first.'**
   String get refusalClockOutside;
 
   /// A refusal about the chosen date of a test business: A real business always has real time.
@@ -114968,11 +114968,23 @@ abstract class AppLocalizations {
   /// **'Real time'**
   String get systemDateRealWord;
 
+  /// The chosen date of a test business: Really made on {moment}
+  ///
+  /// In en, this message translates to:
+  /// **'Really made on {moment}'**
+  String systemDateReallyMade(String moment);
+
   /// The page and the banner of the chosen date of a test business: Back to real time
   ///
   /// In en, this message translates to:
   /// **'Back to real time'**
   String get systemDateReset;
+
+  /// The chosen date of a test business: Give this business real time again? What was made on the chosen date stays.
+  ///
+  /// In en, this message translates to:
+  /// **'Give this business real time again? What was made on the chosen date stays.'**
+  String get systemDateResetAsk;
 
   /// The page and the banner of the chosen date of a test business: Choose the day it stands on, or go back to real time
   ///
@@ -115010,6 +115022,12 @@ abstract class AppLocalizations {
   /// **'{day} could not be finished. This job stopped: {job}. The business stands on the day before and nothing of that day was kept. Repair the cause, then try the day again.'**
   String systemDateStopped(String day, String job);
 
+  /// Heading on the Diagnostics page of the operator: Test businesses with a stuck day
+  ///
+  /// In en, this message translates to:
+  /// **'Test businesses with a stuck day'**
+  String get systemDateStuck;
+
   /// The page and the banner of the chosen date of a test business: Undone with the day
   ///
   /// In en, this message translates to:
@@ -115039,6 +115057,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Changed on {moment}, real time'**
   String systemDateWasChanged(String moment);
+
+  /// The chosen date of a test business: Changed on {moment}, real time, by {name}
+  ///
+  /// In en, this message translates to:
+  /// **'Changed on {moment}, real time, by {name}'**
+  String systemDateWasChangedBy(String moment, String name);
+
+  /// The chosen date of a test business: Changed on {moment}, real time, by somebody who is not in this business now
+  ///
+  /// In en, this message translates to:
+  /// **'Changed on {moment}, real time, by somebody who is not in this business now'**
+  String systemDateWasChangedByGone(String moment);
 
   /// The page of the chosen date of a test business: why a day stopped, and what to do.
   ///

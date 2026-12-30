@@ -20,6 +20,7 @@ AS $function$
     join public.payment_intents i on i.id = t.id
     left join public.payment_reconciliation_checks c on c.intent_id = i.id
    where public.payment_open_lifetime(i.provider) is not null
+     and (i.order_id like 'pending:%' or public.payment_provider_open(i.workspace_id, i.provider))
      and (c.last_checked_at is null
           or c.last_checked_at < now() - case
                when i.created_at > now() - public.payment_open_lifetime(i.provider)

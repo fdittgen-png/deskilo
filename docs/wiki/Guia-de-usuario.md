@@ -7757,7 +7757,7 @@ Usted elige el día en que está una empresa de prueba, para ver un fin de mes o
 5. Si un día se detiene, corrija la causa y pulse **Volver a intentar el día**.
 6. Pulse **Volver a la hora real** al terminar. Las facturas y las reservas conservan su fecha.
 
-Todos en la empresa ven la fecha en la parte superior de cada página. Una empresa que tuvo una fecha elegida sigue siendo de prueba.
+Todos en la empresa ven la fecha en la parte superior de cada página. Una empresa que tuvo una fecha elegida sigue siendo de prueba. Desde ahí el propietario también vuelve a la hora real. Las facturas, los pedidos, los pagos en línea y las reservas dicen cuándo se crearon en realidad, y la lista de cambios dice quién cambió la fecha.
 
 **Véase también:** [Dibujar salas, mesas y asientos](#dibujar-salas-mesas-y-asientos)
 
@@ -11667,7 +11667,7 @@ Su servidor hace una parte del trabajo por sí mismo, a horas fijas: recordatori
 
 **Pasos**
 
-1. Abra **Diagnóstico** y luego **Tareas**. Las que alguien debe mirar están en **Para revisar**, las demás en **Nada que hacer**. Cada una dice qué hace, cuándo se ejecutó por última vez y, si lleva la cuenta, cuánto ha hecho.
+1. Abra **Diagnóstico** y luego **Tareas**. Las que alguien debe mirar están en **Para revisar**, las demás en **Nada que hacer**. Cada una dice qué hace, cuándo se ejecutó por última vez y, si lleva la cuenta, cuánto ha hecho. Una empresa de prueba cuya fecha elegida se quedó parada en un día aparece encima; púlsela para abrir su página de la fecha.
 2. Busque en esta tabla lo que dice la tarea:
 
 | Lo que dice | Lo que significa | Qué hacer |

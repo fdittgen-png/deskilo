@@ -90,6 +90,8 @@ const Map<String, String> _notWorkspace = {
   '/installation/assistants': 'platform',
   // #4731 — installation-wide; the server (1127) refuses everyone else.
   '/installation/diagnostics': 'platform',
+  // a test business whose day is stuck; the server refuses the date to everybody it does not concern
+  '/settings/system-date/:business': 'platform',
   '/oauth/consent': 'account',
   '/account-activity': 'account',
   '/discover': 'entry',

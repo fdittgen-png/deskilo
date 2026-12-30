@@ -5,6 +5,7 @@
 // resolves the payment_intents row → workspace → that workspace's Stripe
 // webhook secret (table first, env fallback). Settlement is idempotent.
 
+import { chosenDateStop } from "../_shared/chosen_date.ts";
 import { env as readEnv, KEYS } from "../_shared/config.ts";
 import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { stripeFeeOf } from "../_shared/provider_settlement.ts";
@@ -291,6 +292,8 @@ export async function handle(
     logLine("info", FN, "test_event_ignored");
     return new Response("ok", { status: 200 });
   }
+  // With a chosen date a live key asks nobody; the provider sends its message again, and in real time it is taken.
+  if (await chosenDateStop(FN, admin, intent.workspace_id, "stripe")) return new Response("chosen_date", { status: 503 });
   // `completed` means the checkout finished, NOT that the money
   // arrived. A delayed method — SEPA direct debit, Bacs, konbini — ends
   // the session with `payment_status: "unpaid"` and settles days later,

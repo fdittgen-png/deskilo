@@ -38,6 +38,11 @@ List<GoRoute> settingsValuesRoutes(RouteEnv env) => [
     redirect: env.guard(const RouteAccess(bypass: RoleBypass.owner, to: Routes.settings)),
     builder: (context, state) => const SystemDateScreen(),
   ),
+  // the operator of the installation helps a business whose day is stuck; nobody else is shown a date there, and the server refuses them
+  GoRoute(
+    path: '${Routes.systemDate}/:${SystemDateScreen.businessParam}',
+    builder: (context, state) => SystemDateScreen(business: state.pathParameters[SystemDateScreen.businessParam]),
+  ),
   // no function closes it: the server let the business go, so its page shows whatever is switched on
   GoRoute(path: Routes.businessMoved, builder: (context, state) => const BusinessMovedScreen(actions: [AccountPortalEntry()])),
   // open to whoever is signed in: once the old records are gone nobody belongs to the business here
