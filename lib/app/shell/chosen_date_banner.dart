@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/i18n/format_controller.dart';
 import '../../core/l10n/context_l10n.dart';
 import '../../core/navigation/routes.dart';
+import '../../core/net/net_timeouts.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/time/clock_doubt.dart';
 import '../../features/workspace/domain/workspace_clock.dart';
@@ -38,7 +39,7 @@ class _ChosenDateBannerState extends ConsumerState<ChosenDateBanner> {
   void initState() {
     super.initState();
     clockDoubts.addListener(_readAgain);
-    _patience = Timer(const Duration(seconds: 1), () => setState(() => _late = true));
+    _patience = Timer(NetTimeouts.businessDateLate, () => setState(() => _late = true));
   }
 
   @override
@@ -57,6 +58,7 @@ class _ChosenDateBannerState extends ConsumerState<ChosenDateBanner> {
     final clock = read.value?.clock;
     if (clock == null) {
       // A real business, or a server older than the chosen date: nothing to say. Nor about a date that is only just on its way.
+      // #4414 kept: the strip below says that the date is missing, with its own Try again
       if (read.hasValue || !read.hasError && !_late) return const SizedBox.shrink();
       return _Strip(
         stripKey: 'chosen-date-unread',

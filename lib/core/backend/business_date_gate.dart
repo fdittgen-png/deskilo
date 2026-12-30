@@ -4,6 +4,9 @@
 // form that forgot to ask would else save for the wrong day.
 import 'dart:async';
 
+import '../failure/app_failure.dart';
+import '../net/net_timeouts.dart';
+
 /// The header by which a call says which date the person who made it had in view.
 const clockHeader = 'x-deskilo-clock';
 
@@ -14,7 +17,7 @@ const _unknown = '?';
 const _asksForTheDate = 'workspace_clock_v1';
 
 /// A call was not sent because the date of its test business is not known.
-class BusinessDateUnknown implements Exception {
+class BusinessDateUnknown implements TypedRefusal {
   const BusinessDateUnknown();
 
   @override
@@ -23,7 +26,7 @@ class BusinessDateUnknown implements Exception {
 
 /// The dates calls wait for, by business. A real business is never among them.
 class BusinessDateGate {
-  BusinessDateGate({this.patience = const Duration(seconds: 15)});
+  BusinessDateGate({this.patience = NetTimeouts.businessDate});
 
   /// How long a call waits for a date before it is given up.
   final Duration patience;
