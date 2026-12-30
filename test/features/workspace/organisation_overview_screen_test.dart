@@ -70,7 +70,7 @@ Future<List<String>> _pump(
     size: size,
     overrides: [
       organisationRepositoryProvider.overrideWithValue(repository),
-      clockProvider.overrideWithValue(FixedClock(DateTime(2026, 11, 15))),
+      clockProvider.overrideWithValue(FixedClock(DateTime(2026, 11, 15))), realClockProvider.overrideWithValue(FixedClock(DateTime(2026, 11, 15))),
     ],
   );
   await tester.pumpAndSettle();

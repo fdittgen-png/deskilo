@@ -100,7 +100,7 @@ Widget _app(_World w, String locale) => purchaseOrdersApp([
   stockConfigCommandsProvider.overrideWithValue(w.config),
   stockReceivingCommandsProvider.overrideWithValue(DemoStockReceivingCommands('ws-1', w.repo, w.config, w.ledger)),
   servicesProvider.overrideWith((ref) async => const <ServiceItem>[]),
-  clockProvider.overrideWithValue(FixedClock(_today)),
+  clockProvider.overrideWithValue(FixedClock(_today)), realClockProvider.overrideWithValue(FixedClock(_today)),
 ]);
 
 Future<void> _settle(WidgetTester tester) async {
@@ -254,7 +254,7 @@ void main() {
           appFormatProvider.overrideWithValue(const AppFormat(locale: 'en_GB', currencyCode: 'EUR')),
           supplierRepositoryProvider.overrideWithValue(w.suppliers),
           purchaseOrderRepositoryProvider.overrideWithValue(w.repo),
-          clockProvider.overrideWithValue(FixedClock(_today)),
+          clockProvider.overrideWithValue(FixedClock(_today)), realClockProvider.overrideWithValue(FixedClock(_today)),
         ],
         child: MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,

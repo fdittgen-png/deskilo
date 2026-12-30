@@ -159,7 +159,7 @@ class _InboxList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n, by = state._by, marks = inboxMarksOf(ref), inbox = this.inbox;
-    final format = ref.watch(appFormatProvider), now = format.wall(ref.watch(clockProvider).now());
+    final format = ref.watch(appFormatProvider), now = format.wall(ref.watch(realClockProvider).now());
     final servers = ref.watch(serverLabelsProvider).value ?? const {}, searched = by.words.trim().isNotEmpty;
     final shown = inboxShown(inbox.entries, by, marks);
     final under = inboxByHeading(shown, pinned: marks.pinned, daysAgo: (at) => calendarDaysBetween(format.wall(at), now));

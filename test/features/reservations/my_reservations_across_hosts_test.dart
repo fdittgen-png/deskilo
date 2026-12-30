@@ -123,7 +123,7 @@ class _Hosts implements MyReservationsRepository {
 List<Override> _overrides(_Hosts hosts, List<MyReservationsSource> sources) => [
       myReservationsRepositoryProvider.overrideWithValue(hosts),
       myReservationsSourcesProvider.overrideWith((ref) async => sources),
-      clockProvider.overrideWithValue(FixedClock(kTestNow)),
+      clockProvider.overrideWithValue(FixedClock(kTestNow)), realClockProvider.overrideWithValue(FixedClock(kTestNow)),
       // #2553 C4: the guest visits beside the bookings; none here.
       myGuestVisitsProvider.overrideWith((ref) async => const []),
     ];

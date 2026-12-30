@@ -73,7 +73,7 @@ class _WaitingRowState extends ConsumerState<_WaitingRow> {
 
   /// Until when an offered place is kept, with the day where that is not today.
   String _until(DateTime instant) {
-    final at = _wall(instant), today = DateUtils.isSameDay(at, _wall(ref.watch(clockProvider).now()));
+    final at = _wall(instant), today = DateUtils.isSameDay(at, _wall(ref.watch(realClockProvider).now()));
     return today ? widget.format.wallTime(at) : _day(at);
   }
 

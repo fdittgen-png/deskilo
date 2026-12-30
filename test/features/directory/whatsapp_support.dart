@@ -127,7 +127,7 @@ Future<void> pumpSheet(
       ),
       overrides: [
         recordingPrivacyProvider.overrideWithValue(filmed),
-        clockProvider.overrideWithValue(clock),
+        clockProvider.overrideWithValue(clock), realClockProvider.overrideWithValue(clock),
         linkAnswerKnownProvider.overrideWithValue(known),
         linkLauncherProvider.overrideWithValue((uri) async {
           opened?.add(uri);

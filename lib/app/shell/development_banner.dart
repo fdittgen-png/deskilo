@@ -20,6 +20,7 @@ import '../../core/theme/app_typography.dart';
 import '../../core/theme/status_colors.dart';
 import '../../features/workspace/domain/workspace.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
+import 'chosen_date_banner.dart';
 
 /// Keeps the active workspace's environment visible. Demo has its own
 /// persistent strip; Me and the unloaded state have no workspace context.
@@ -39,6 +40,7 @@ class DevelopmentBanner extends ConsumerWidget {
     return Column(
       children: [
         if (show) _DevelopmentStrip(development: workspace.isDevelopment),
+        if (!hidden && workspace != null && workspace.isDevelopment) ChosenDateBanner(workspace.id, key: ValueKey('chosen-date-${workspace.id}')),
         Expanded(key: const ValueKey('layer-body'),
             child: Semantics(container: true, child: child)),
       ],

@@ -59,5 +59,247 @@
   "instanceJobNameClockDays": "Run the new day of test businesses with a running clock",
   "@instanceJobNameClockDays": {
     "description": "The job of the server that gives a test business whose chosen clock runs on its new day after midnight."
+  },
+  "systemDatePageTitle": "Date and time of this test business",
+  "@systemDatePageTitle": {
+    "description": "The page and the banner of the chosen date of a test business: Date and time of this test business"
+  },
+  "systemDateRowHint": "Choose the day it stands on, or go back to real time",
+  "@systemDateRowHint": {
+    "description": "The page and the banner of the chosen date of a test business: Choose the day it stands on, or go back to real time"
+  },
+  "systemDateIntro": "Everything in this test business then happens on the day you choose, for everybody who works in it: bookings, bills, the till and the jobs of each day. No other business changes.",
+  "@systemDateIntro": {
+    "description": "The page and the banner of the chosen date of a test business: Everything in this test business then happens on the day you choose, for everybody who works in it: bookings, bills, the till and the jobs of each day. No other business changes."
+  },
+  "systemDateInForce": "Date in force",
+  "@systemDateInForce": {
+    "description": "The page and the banner of the chosen date of a test business: Date in force"
+  },
+  "systemDateIsReal": "This business has real time.",
+  "@systemDateIsReal": {
+    "description": "The page and the banner of the chosen date of a test business: This business has real time."
+  },
+  "systemDateReal": "Real time: {moment}",
+  "@systemDateReal": {
+    "description": "The page and the banner of the chosen date of a test business: Real time: {moment}",
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "systemDateNew": "New date",
+  "@systemDateNew": {
+    "description": "The page and the banner of the chosen date of a test business: New date"
+  },
+  "systemDateNextDay": "Next day",
+  "@systemDateNextDay": {
+    "description": "The page and the banner of the chosen date of a test business: Next day"
+  },
+  "systemDateNextMonth": "Start of next month",
+  "@systemDateNextMonth": {
+    "description": "The page and the banner of the chosen date of a test business: Start of next month"
+  },
+  "systemDateRunsOn": "Runs on from there",
+  "@systemDateRunsOn": {
+    "description": "The page and the banner of the chosen date of a test business: Runs on from there"
+  },
+  "systemDateRunsOnHint": "Off: the time stands still until you change it.",
+  "@systemDateRunsOnHint": {
+    "description": "The page and the banner of the chosen date of a test business: Off: the time stands still until you change it."
+  },
+  "systemDateFirstHour": "The first time",
+  "@systemDateFirstHour": {
+    "description": "The page and the banner of the chosen date of a test business: The first time"
+  },
+  "systemDateSecondHour": "The second time",
+  "@systemDateSecondHour": {
+    "description": "The page and the banner of the chosen date of a test business: The second time"
+  },
+  "systemDateWill": "What will happen",
+  "@systemDateWill": {
+    "description": "The page and the banner of the chosen date of a test business: What will happen"
+  },
+  "systemDateWillDays": "{count, plural, one{One day is run} other{{count} days are run}}, each with its jobs: {jobs}.",
+  "@systemDateWillDays": {
+    "description": "The page and the banner of the chosen date of a test business: {count, plural, one{One day is run} other{{count} days are run}}, each with its jobs: {jobs}.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "jobs": {
+        "type": "String"
+      }
+    }
+  },
+  "systemDateWillNone": "No day is run, and nothing is made.",
+  "@systemDateWillNone": {
+    "description": "The page and the banner of the chosen date of a test business: No day is run, and nothing is made."
+  },
+  "systemDateWillStay": "The business stays a test business for good. To begin for real, create a new one.",
+  "@systemDateWillStay": {
+    "description": "The page and the banner of the chosen date of a test business: The business stays a test business for good. To begin for real, create a new one."
+  },
+  "systemDateWillKeep": "When you go back, bills and bookings keep the date they have.",
+  "@systemDateWillKeep": {
+    "description": "The page and the banner of the chosen date of a test business: When you go back, bills and bookings keep the date they have."
+  },
+  "systemDateApply": "Set this date",
+  "@systemDateApply": {
+    "description": "The page and the banner of the chosen date of a test business: Set this date"
+  },
+  "systemDateReset": "Back to real time",
+  "@systemDateReset": {
+    "description": "The page and the banner of the chosen date of a test business: Back to real time"
+  },
+  "systemDateProgress": "Day {done} of {total}",
+  "@systemDateProgress": {
+    "description": "The page and the banner of the chosen date of a test business: Day {done} of {total}",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "systemDateStop": "Stop after this day",
+  "@systemDateStop": {
+    "description": "The page and the banner of the chosen date of a test business: Stop after this day"
+  },
+  "systemDateGoOn": "Go on",
+  "@systemDateGoOn": {
+    "description": "The page and the banner of the chosen date of a test business: Go on"
+  },
+  "systemDateWaiting": "{count, plural, one{one day waits} other{{count} days wait}}",
+  "@systemDateWaiting": {
+    "description": "The page and the banner of the chosen date of a test business: {count, plural, one{one day waits} other{{count} days wait}}",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "systemDateStopped": "{day} could not be finished. This job stopped: {job}. The business stands on the day before and nothing of that day was kept. Repair the cause, then try the day again.",
+  "@systemDateStopped": {
+    "description": "The page and the banner of the chosen date of a test business: {day} could not be finished. This job stopped: {job}. The business stands on the day before and nothing of that day was kept. Repair the cause, then try the day again.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "job": {
+        "type": "String"
+      }
+    }
+  },
+  "systemDateCode": "Code for support: {code}",
+  "@systemDateCode": {
+    "description": "The page and the banner of the chosen date of a test business: Code for support: {code}",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "systemDateTryDay": "Try the day again",
+  "@systemDateTryDay": {
+    "description": "The page and the banner of the chosen date of a test business: Try the day again"
+  },
+  "systemDateChanges": "Changes of the date",
+  "@systemDateChanges": {
+    "description": "The page and the banner of the chosen date of a test business: Changes of the date"
+  },
+  "systemDateDays": "Days and their jobs",
+  "@systemDateDays": {
+    "description": "The page and the banner of the chosen date of a test business: Days and their jobs"
+  },
+  "systemDateNoDays": "No day has been run yet.",
+  "@systemDateNoDays": {
+    "description": "The page and the banner of the chosen date of a test business: No day has been run yet."
+  },
+  "systemDateNoChanges": "The date was never changed.",
+  "@systemDateNoChanges": {
+    "description": "The page and the banner of the chosen date of a test business: The date was never changed."
+  },
+  "systemDateWasChanged": "Changed on {moment}, real time",
+  "@systemDateWasChanged": {
+    "description": "The page and the banner of the chosen date of a test business: Changed on {moment}, real time",
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "systemDateRealWord": "Real time",
+  "@systemDateRealWord": {
+    "description": "The page and the banner of the chosen date of a test business: Real time"
+  },
+  "systemDateDone": "{count, plural, =0{Done, nothing was due} one{Done, one made} other{Done, {count} made}}",
+  "@systemDateDone": {
+    "description": "The page and the banner of the chosen date of a test business: {count, plural, =0{Done, nothing was due} one{Done, one made} other{Done, {count} made}}",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "systemDateFailed": "Stopped",
+  "@systemDateFailed": {
+    "description": "The page and the banner of the chosen date of a test business: Stopped"
+  },
+  "systemDateTakenBack": "Undone with the day",
+  "@systemDateTakenBack": {
+    "description": "The page and the banner of the chosen date of a test business: Undone with the day"
+  },
+  "systemDateOlder": "An earlier run",
+  "@systemDateOlder": {
+    "description": "The page and the banner of the chosen date of a test business: An earlier run"
+  },
+  "systemDateDayItself": "Begin the day",
+  "@systemDateDayItself": {
+    "description": "The page and the banner of the chosen date of a test business: Begin the day"
+  },
+  "systemDateNotOwner": "Only the owner of this business chooses its date.",
+  "@systemDateNotOwner": {
+    "description": "The page and the banner of the chosen date of a test business: Only the owner of this business chooses its date."
+  },
+  "systemDateNone": "This business has real time, and no date can be chosen for it.",
+  "@systemDateNone": {
+    "description": "The page and the banner of the chosen date of a test business: This business has real time, and no date can be chosen for it."
+  },
+  "systemDateBanner": "Chosen date: {moment} · {zone}",
+  "@systemDateBanner": {
+    "description": "The page and the banner of the chosen date of a test business: Chosen date: {moment} · {zone}",
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      },
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "systemDateChange": "Change",
+  "@systemDateChange": {
+    "description": "The page and the banner of the chosen date of a test business: Change"
+  },
+  "systemDateUnread": "The date of this test business could not be read.",
+  "@systemDateUnread": {
+    "description": "The page and the banner of the chosen date of a test business: The date of this test business could not be read."
+  },
+  "systemDateLookAgain": "The date of this business is now {moment}. Look again at what you have open, then save it. What you typed is still there.",
+  "@systemDateLookAgain": {
+    "description": "The page and the banner of the chosen date of a test business: The date of this business was changed. Look again at what you have open, then save it. What you typed is still there.",
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "systemDateLooked": "I have looked",
+  "@systemDateLooked": {
+    "description": "The page and the banner of the chosen date of a test business: I have looked"
   }
 }

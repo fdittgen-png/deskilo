@@ -185,7 +185,7 @@ class MeSpaceCard extends ConsumerWidget {
                   // The "recently used" sort remembers when I went in.
                   unawaited(ref
                       .read(spacePrefsProvider.notifier)
-                      .touch(spaceRowKeyOf(space), ref.read(clockProvider).now()));
+                      .touch(spaceRowKeyOf(space), ref.read(realClockProvider).now()));
                   final box = buttonContext.findRenderObject() as RenderBox?;
                   final from = box == null
                       ? null

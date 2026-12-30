@@ -33,6 +33,7 @@ import 'app/space_rental/place_rate_card.dart' show openPlaceRateCardFromApp;
 import 'app/space_rental/rentable_places.dart' show planPlacesFromApp, rentOutPlacesFromApp;
 import 'app/space_rental/rented_rooms_way.dart' show openRentedRoomsFromApp;
 import 'app/space_rental/room_rate_card.dart' show openRoomRateCardFromApp;
+import 'app/system_date_wiring.dart';
 import 'app/take_on_wiring.dart';
 import 'app/till_wiring.dart';
 import 'app/time_drafts_wiring.dart';
@@ -180,6 +181,7 @@ Future<void> main() async {
         counterBookPortFromApp, tillInvoicePaymentFromApp, tillSecondPersonFromApp, // #4185, #4970
         tillLayoutPortFromApp, tillBoardPortFromApp, deviceScopeFromApp, tillLayoutsOnFromApp, mayLayOutTillsFromApp, tillPrinterOnFromApp, tillBusinessFromApp, usbLinkHostFromApp, boardInstallTargetFromApp, boardInstallerFromApp, // #4448, #4368, #4906, #4466
         businessDayFromApp, // #4426
+        ...systemDateFromApp,
         businessIconFromApp,
         privateValuesFromAccount, // #2552
         eventSourceOpenersFromMoney, // #2573

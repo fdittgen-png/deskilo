@@ -118,7 +118,7 @@ class _Corner extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = MeTokens.of(context), format = ref.watch(appFormatProvider);
-    final now = format.wall(ref.watch(clockProvider).now()), at = format.wall(entry.lastAt);
+    final now = format.wall(ref.watch(realClockProvider).now()), at = format.wall(entry.lastAt);
     Widget mark(String key, IconData icon) =>
         Icon(icon, key: ValueKey('$key-${entry.contextId}'), size: MeSpace.s4, color: t.secondaryText);
     return Visibility(

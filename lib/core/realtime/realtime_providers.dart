@@ -110,7 +110,7 @@ class RealtimeInvalidator extends _$RealtimeInvalidator {
         _pending.add(kResyncSignal);
         _batchWindow ??= Timer(kRealtimeDebounce, _flush);
       },
-      now: () => ref.read(clockProvider).now(),
+      now: () => ref.read(realClockProvider).now(),
       threshold: () => ref.read(resumeResyncAfterProvider),
     );
     WidgetsBinding.instance.addObserver(_observer!);

@@ -86,6 +86,8 @@ Future<void> _open(
     overrides: [
       clockProvider.overrideWithValue(
         FixedClock(now ?? DateTime(2026, 6, 2, 10)),
+      ), realClockProvider.overrideWithValue(
+        FixedClock(now ?? DateTime(2026, 6, 2, 10)),
       ),
       enabledFeatureKeysProvider.overrideWithValue(features),
       myPermissionsProvider.overrideWithValue(permissions),

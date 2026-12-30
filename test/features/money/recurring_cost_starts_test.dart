@@ -68,7 +68,7 @@ Future<void> _pump(WidgetTester tester, DemoMoney money, Widget body, {Size size
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        clockProvider.overrideWithValue(FixedClock(_now)),
+        clockProvider.overrideWithValue(FixedClock(_now)), realClockProvider.overrideWithValue(FixedClock(_now)),
         enabledFeaturesSyncProvider.overrideWithValue(const {
           WorkspaceFeature.purchases,
           WorkspaceFeature.scheduledExpenses,

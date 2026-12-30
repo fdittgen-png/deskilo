@@ -653,6 +653,7 @@ List<Override> standardTestOverrides({
     // The clock is defaulted here rather than per-test so a screen that
     // starts reading it does not quietly re-arm the time bomb.
     clockProvider.overrideWithValue(clock ?? FixedClock(kTestNow)),
+    realClockProvider.overrideWithValue(clock ?? FixedClock(kTestNow)),
     // #3659 — a pinned clock never reaches a midnight: no real timer.
     dayBoundarySchedulerProvider.overrideWithValue(const PinnedDayBoundaries()),
 

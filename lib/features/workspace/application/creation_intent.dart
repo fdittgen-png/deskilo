@@ -307,7 +307,7 @@ CreationDrafts creationDrafts(Ref ref) {
   return CreationDrafts(
     ref.watch(creationDraftStoreProvider),
     () => auth.currentUserId,
-    ref.watch(clockProvider),
+    ref.watch(realClockProvider),
     creation.isHeld,
   );
 }

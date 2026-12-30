@@ -22,7 +22,7 @@ Future<void> saveBoardFile(
   required Day from,
   required String name,
 }) async {
-  final text = writeICalendar(events, productId: calendarProductId, stamp: ref.read(clockProvider).now(), name: name);
+  final text = writeICalendar(events, productId: calendarProductId, stamp: ref.read(realClockProvider).now(), name: name);
   final delivery = await deliverFile(context, ref, bytes: utf8.encode(text), fileName: 'calendar-${from.iso}.ics');
   if (context.mounted) announceFileDelivery(context, delivery);
 }

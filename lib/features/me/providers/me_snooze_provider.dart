@@ -49,7 +49,7 @@ class _MeSnoozeNotifier extends AsyncNotifier<Map<String, String>> {
   @override
   Future<Map<String, String>> build() async {
     try {
-      final now = ref.watch(clockProvider).now();
+      final now = ref.watch(realClockProvider).now();
       // A row whose day has passed is forgotten: the store never grows with old choices.
       return {
         for (final e in (await ref.watch(meSnoozeStoreProvider).read()).entries)
@@ -63,7 +63,7 @@ class _MeSnoozeNotifier extends AsyncNotifier<Map<String, String>> {
 
   /// Hides [key] until the same time tomorrow.
   Future<void> snooze(String key) async =>
-      _set({...?state.value, key: ref.read(clockProvider).now().add(_snoozeFor).toUtc().toIso8601String()});
+      _set({...?state.value, key: ref.read(realClockProvider).now().add(_snoozeFor).toUtc().toIso8601String()});
 
   /// Shows [key] again (Undo).
   Future<void> wake(String key) async => _set({...?state.value}..remove(key));

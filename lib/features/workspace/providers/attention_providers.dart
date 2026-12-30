@@ -232,7 +232,7 @@ class AttentionMenuCount extends _$AttentionMenuCount {
       ..addAll(unread);
     _timer?.cancel();
     _changedAt = null;
-    _unheardAt = ref.read(clockProvider).now();
+    _unheardAt = ref.read(realClockProvider).now();
     _show(work);
   }
 
@@ -263,7 +263,7 @@ class AttentionMenuCount extends _$AttentionMenuCount {
   void _changed(String table) {
     _touched.addAll(sourcesTouchedBy(ref, table));
     if (!readsAfter(table) || _touched.isEmpty) return;
-    final now = ref.read(clockProvider).now();
+    final now = ref.read(realClockProvider).now();
     final latest = (_changedAt ??= now).add(menuCountRest);
     var due = now.add(menuCountQuiet);
     if (due.isAfter(latest)) due = latest;
@@ -285,7 +285,7 @@ class AttentionMenuCount extends _$AttentionMenuCount {
       _readList();
       return;
     }
-    final now = ref.read(clockProvider).now();
+    final now = ref.read(realClockProvider).now();
     final unheardAt = _unheardAt;
     if (unheardAt == null ||
         now.difference(unheardAt).abs() >= menuCountUnheard) {
@@ -322,7 +322,7 @@ class AttentionMenuCount extends _$AttentionMenuCount {
   void _begin() {
     _touched.clear();
     _changedAt = null;
-    _readAt = ref.read(clockProvider).now();
+    _readAt = ref.read(realClockProvider).now();
   }
 
   /// Listens to [read] until it has an answer, hands it to [take] and lets it

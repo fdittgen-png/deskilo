@@ -80,7 +80,7 @@ Future<(_Port, List<String>)> _pump(WidgetTester tester, List<PersonalWaitingPla
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        clockProvider.overrideWithValue(FixedClock(_now)),
+        clockProvider.overrideWithValue(FixedClock(_now)), realClockProvider.overrideWithValue(FixedClock(_now)),
         mySessionBookingPortProvider.overrideWith((ref, source) {
           hosts.add(source.installationId);
           return port;

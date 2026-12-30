@@ -74703,6 +74703,188 @@ class AppLocalizationsEn extends AppLocalizations {
   String get symbolTitle => 'Letters';
 
   @override
+  String get systemDateApply => 'Set this date';
+
+  @override
+  String systemDateBanner(String moment, String zone) {
+    return 'Chosen date: $moment · $zone';
+  }
+
+  @override
+  String get systemDateChange => 'Change';
+
+  @override
+  String get systemDateChanges => 'Changes of the date';
+
+  @override
+  String systemDateCode(String code) {
+    return 'Code for support: $code';
+  }
+
+  @override
+  String get systemDateDayItself => 'Begin the day';
+
+  @override
+  String get systemDateDays => 'Days and their jobs';
+
+  @override
+  String systemDateDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Done, $count made',
+      one: 'Done, one made',
+      zero: 'Done, nothing was due',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get systemDateFailed => 'Stopped';
+
+  @override
+  String get systemDateFirstHour => 'The first time';
+
+  @override
+  String get systemDateGoOn => 'Go on';
+
+  @override
+  String get systemDateInForce => 'Date in force';
+
+  @override
+  String get systemDateIntro =>
+      'Everything in this test business then happens on the day you choose, for everybody who works in it: bookings, bills, the till and the jobs of each day. No other business changes.';
+
+  @override
+  String get systemDateIsReal => 'This business has real time.';
+
+  @override
+  String systemDateLookAgain(String moment) {
+    return 'The date of this business is now $moment. Look again at what you have open, then save it. What you typed is still there.';
+  }
+
+  @override
+  String get systemDateLooked => 'I have looked';
+
+  @override
+  String get systemDateNew => 'New date';
+
+  @override
+  String get systemDateNextDay => 'Next day';
+
+  @override
+  String get systemDateNextMonth => 'Start of next month';
+
+  @override
+  String get systemDateNoChanges => 'The date was never changed.';
+
+  @override
+  String get systemDateNoDays => 'No day has been run yet.';
+
+  @override
+  String get systemDateNone =>
+      'This business has real time, and no date can be chosen for it.';
+
+  @override
+  String get systemDateNotOwner =>
+      'Only the owner of this business chooses its date.';
+
+  @override
+  String get systemDateOlder => 'An earlier run';
+
+  @override
+  String get systemDatePageTitle => 'Date and time of this test business';
+
+  @override
+  String systemDateProgress(int done, int total) {
+    return 'Day $done of $total';
+  }
+
+  @override
+  String systemDateReal(String moment) {
+    return 'Real time: $moment';
+  }
+
+  @override
+  String get systemDateRealWord => 'Real time';
+
+  @override
+  String get systemDateReset => 'Back to real time';
+
+  @override
+  String get systemDateRowHint =>
+      'Choose the day it stands on, or go back to real time';
+
+  @override
+  String get systemDateRunsOn => 'Runs on from there';
+
+  @override
+  String get systemDateRunsOnHint =>
+      'Off: the time stands still until you change it.';
+
+  @override
+  String get systemDateSecondHour => 'The second time';
+
+  @override
+  String get systemDateStop => 'Stop after this day';
+
+  @override
+  String systemDateStopped(String day, String job) {
+    return '$day could not be finished. This job stopped: $job. The business stands on the day before and nothing of that day was kept. Repair the cause, then try the day again.';
+  }
+
+  @override
+  String get systemDateTakenBack => 'Undone with the day';
+
+  @override
+  String get systemDateTryDay => 'Try the day again';
+
+  @override
+  String get systemDateUnread =>
+      'The date of this test business could not be read.';
+
+  @override
+  String systemDateWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days wait',
+      one: 'one day waits',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String systemDateWasChanged(String moment) {
+    return 'Changed on $moment, real time';
+  }
+
+  @override
+  String get systemDateWill => 'What will happen';
+
+  @override
+  String systemDateWillDays(int count, String jobs) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days are run',
+      one: 'One day is run',
+    );
+    return '$_temp0, each with its jobs: $jobs.';
+  }
+
+  @override
+  String get systemDateWillKeep =>
+      'When you go back, bills and bookings keep the date they have.';
+
+  @override
+  String get systemDateWillNone => 'No day is run, and nothing is made.';
+
+  @override
+  String get systemDateWillStay =>
+      'The business stays a test business for good. To begin for real, create a new one.';
+
+  @override
   String get tabCalendar => 'Calendar';
 
   @override

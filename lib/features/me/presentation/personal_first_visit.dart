@@ -135,7 +135,7 @@ bool? _profileFact(AsyncValue<Profile?> profile) {
 /// Reads the sources once for the first-visit decision and the checklist.
 HomeState homeStateOf(WidgetRef ref) {
   final profile = ref.watch(myProfileProvider);
-  final now = ref.watch(clockProvider).now();
+  final now = ref.watch(realClockProvider).now();
   final spaces = _spacesRead(ref);
   final bookings = _bookingsRead(ref, now);
   // Nothing waiting: no unpaid document, undecided request or unread message.

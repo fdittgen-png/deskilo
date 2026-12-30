@@ -84,7 +84,7 @@ class _BusinessRow extends ConsumerWidget {
       country: business.countryCode,
     );
     unawaited(
-      ref.read(spacePrefsProvider.notifier).touch(spaceRowKeyOf(business), ref.read(clockProvider).now()),
+      ref.read(spacePrefsProvider.notifier).touch(spaceRowKeyOf(business), ref.read(realClockProvider).now()),
     );
     unawaited(
       enterSpace(
@@ -106,7 +106,7 @@ class _BusinessRow extends ConsumerWidget {
       return DateTime.utc(wall.year, wall.month, wall.day);
     }
 
-    return switch (dayOf(ref.watch(clockProvider).now()).difference(dayOf(since)).inDays) {
+    return switch (dayOf(ref.watch(realClockProvider).now()).difference(dayOf(since)).inDays) {
       <= 0 => l10n.meNeedsBusinessesToday,
       1 => l10n.meNeedsBusinessesYesterday,
       _ => l10n.meNeedsBusinessesSince(format.date(since)),

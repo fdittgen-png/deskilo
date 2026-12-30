@@ -329,6 +329,7 @@
   "user.workspace.settings.pattern": "Muster",
   "user.workspace.settings.branding": "Symbol des Betriebs",
   "user.workspace.settings.desk-transparency": "Tisch-Transparenz",
+  "user.workspace.settings.clock": "Datum und Uhrzeit eines Testbetriebs setzen",
   "user.workspace.settings.move": "Einen Betrieb auf einen anderen Server umziehen",
   "user.workspace.moved": "Wenn Ihr Betrieb umgezogen ist",
   "user.workspace.old-records": "Alte Daten auf diesem Server",

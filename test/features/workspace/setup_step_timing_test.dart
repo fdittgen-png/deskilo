@@ -64,7 +64,7 @@ _start(FakeLocalSetupRepository server, {bool filming = false}) {
   final container = ProviderContainer(
     overrides: [
       localSetupRepositoryProvider.overrideWithValue(server),
-      clockProvider.overrideWithValue(clock),
+      clockProvider.overrideWithValue(clock), realClockProvider.overrideWithValue(clock),
       recordingPrivacyProvider.overrideWithValue(filming),
     ],
   );

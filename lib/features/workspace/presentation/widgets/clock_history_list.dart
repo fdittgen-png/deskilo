@@ -1,0 +1,91 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// What happened to the date of a test business: who changed it when, and each day with its jobs.
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../core/i18n/app_format.dart';
+import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/async_read_body.dart';
+import '../../domain/workspace_clock.dart';
+import '../../providers/workspace_clock_providers.dart';
+import '../clock_words.dart';
+
+/// The changes and the days of the business [workspaceId], newest first, both closed until somebody looks for them.
+class ClockHistoryList extends ConsumerWidget {
+  const ClockHistoryList(this.workspaceId, {super.key});
+
+  final String workspaceId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n, format = ref.watch(appFormatProvider);
+    return AsyncReadBody<ClockHistory>.part(
+      value: ref.watch(clockHistoryProvider(workspaceId)),
+      onRetry: () => ref.invalidate(clockHistoryProvider(workspaceId)),
+      data: (history) => Column(
+        children: [
+          _Part(
+            partKey: 'system-date-changes',
+            title: l10n.systemDateChanges,
+            empty: l10n.systemDateNoChanges,
+            rows: [
+              for (final change in history.changes)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(switch (change.after) { null => l10n.systemDateRealWord, final at => clockMoment(format, at) }),
+                  subtitle: Text(l10n.systemDateWasChanged(clockMoment(format, change.changedAt))),
+                ),
+            ],
+          ),
+          _Part(
+            partKey: 'system-date-days',
+            title: l10n.systemDateDays,
+            empty: l10n.systemDateNoDays,
+            rows: [for (final job in history.days) _JobRow(job, format)],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// One closed part of the history, or the sentence that says it is empty.
+class _Part extends StatelessWidget {
+  const _Part({required this.partKey, required this.title, required this.empty, required this.rows});
+
+  final String partKey, title, empty;
+  final List<Widget> rows;
+
+  @override
+  Widget build(BuildContext context) => ExpansionTile(
+    key: ValueKey(partKey),
+    tilePadding: EdgeInsets.zero,
+    title: Text(title),
+    children: rows.isEmpty ? [Align(alignment: AlignmentDirectional.centerStart, child: Text(empty))] : rows,
+  );
+}
+
+/// One job of one day with its result.
+class _JobRow extends StatelessWidget {
+  const _JobRow(this.job, this.format);
+
+  final ClockDayJob job;
+  final AppFormat format;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final outcome = switch (job.outcome) {
+      'done' => l10n.systemDateDone(job.made ?? 0),
+      'failed' => l10n.systemDateFailed,
+      _ => l10n.systemDateTakenBack,
+    };
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text('${clockDay(format, job.day)} · ${clockJobName(l10n, job.job)}'),
+      subtitle: Text([outcome, ?job.code, if (!job.counts) l10n.systemDateOlder].join(' · ')),
+    );
+  }
+}

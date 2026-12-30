@@ -95,7 +95,7 @@ class ContextThreadList extends ConsumerWidget {
       children: [
         ConversationDaySeparator(
           day: format.wall(message.createdAt),
-          today: format.wall(ref.watch(clockProvider).now()),
+          today: format.wall(ref.watch(realClockProvider).now()),
         ),
         bubble,
       ],

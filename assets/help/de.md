@@ -7338,6 +7338,23 @@ Sie haben den Plan über ein Foto gezeichnet und möchten, dass der Raum durch d
 
 **Siehe auch:** [Räume, Tische und Plätze zeichnen](help:user.space.editor.rooms)
 
+### Datum und Uhrzeit eines Testbetriebs setzen
+
+**Zielgruppe:** Inhaber
+
+Sie wählen den Tag, auf dem ein Testbetrieb steht, um ein Monatsende oder eine Mahnung zu sehen, ohne darauf zu warten. Ein echter Betrieb hat immer die echte Zeit.
+
+1. Schalten Sie in den Funktionen **Datum und Uhrzeit eines Testbetriebs** ein.
+2. Öffnen Sie in den Einstellungen des Betriebs **Datum und Uhrzeit dieses Testbetriebs**.
+3. Wählen Sie Datum und Uhrzeit, oder drücken Sie **Nächster Tag** oder **Anfang des nächsten Monats**.
+4. Lesen Sie, was geschieht, und drücken Sie **Dieses Datum setzen**. Die Tage dazwischen werden nacheinander durchlaufen, jeder mit seinen Aufgaben.
+5. Hält ein Tag an, beheben Sie die Ursache und drücken Sie **Den Tag noch einmal versuchen**.
+6. Drücken Sie am Ende **Zurück zur echten Zeit**. Rechnungen und Buchungen behalten ihr Datum.
+
+Alle im Betrieb sehen das Datum oben auf jeder Seite. Ein Betrieb, der je ein gewähltes Datum hatte, bleibt ein Testbetrieb.
+
+**Siehe auch:** [Räume, Tische und Plätze zeichnen](help:user.space.editor.rooms)
+
 ### Einen Betrieb auf einen anderen Server umziehen
 
 **Zielgruppe:** Inhaber

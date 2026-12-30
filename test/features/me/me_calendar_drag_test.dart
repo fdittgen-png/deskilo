@@ -119,7 +119,7 @@ Future<_Meetings> _pump(WidgetTester tester, {_Calendar? calendar}) async {
     router: router,
     size: _desk,
     overrides: [
-      clockProvider.overrideWithValue(FixedClock(_now)),
+      clockProvider.overrideWithValue(FixedClock(_now)), realClockProvider.overrideWithValue(FixedClock(_now)),
       meCalendarRepositoryProvider.overrideWithValue(calendar ?? _Calendar(meetings)),
       meMeetingRepositoryProvider.overrideWithValue(meetings),
     ],

@@ -163,7 +163,7 @@ class _NextBody extends ConsumerWidget {
     }
     // #3634 -- the classes the person holds a place in, from the same hosts and window.
     final sessions = ref.watch(shownMySessionsProvider(query));
-    final next = nextCommitmentOf(composition, ref.watch(clockProvider).now(), sessions: sessions);
+    final next = nextCommitmentOf(composition, ref.watch(realClockProvider).now(), sessions: sessions);
     final format = ref.watch(personalFormatProvider);
     final composer = ref.read(myReservationsComposerProvider(query).notifier);
     final commitment = next.commitment;
@@ -209,7 +209,7 @@ class _NextBody extends ConsumerWidget {
             commitment: commitment,
             format: format,
             checkIn: checkIn,
-            now: ref.watch(clockProvider).now(),
+            now: ref.watch(realClockProvider).now(),
           )
         else if (next.complete)
           const _NothingBooked(key: ValueKey('me-overview-next-none'))
@@ -222,7 +222,7 @@ class _NextBody extends ConsumerWidget {
           ),
         // #3634 -- the places waited for or offered: their own rows, never the commitment above.
         PersonalWaitingPlaces(
-          places: waitingPlacesOf(sessions, ref.watch(clockProvider).now()),
+          places: waitingPlacesOf(sessions, ref.watch(realClockProvider).now()),
           format: format,
           afterChange: () => ref.invalidate(mySessionsComposerProvider(query)),
         ),

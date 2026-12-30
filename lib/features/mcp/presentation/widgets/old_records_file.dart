@@ -59,7 +59,7 @@ class _OldRecordsFileStepState extends ConsumerState<OldRecordsFileStep> {
     final commands = ref.read(oldRecordsCommandsProvider);
     final file = await commands.file(of);
     if (!mounted) return null;
-    final delivery = await deliverFile(context, ref, bytes: file.bytes, fileName: OldRecordsFile.fileName(ref.read(clockProvider).now()));
+    final delivery = await deliverFile(context, ref, bytes: file.bytes, fileName: OldRecordsFile.fileName(ref.read(realClockProvider).now()));
     if (!fileHandedOut(delivery)) return l10n.oldRecordsFileFailed;
     await commands.fileDone(of, file.lines);
     return null;

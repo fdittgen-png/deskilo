@@ -128,7 +128,7 @@ Future<({List<String> asked, Map<String, int> builds})> _open(WidgetTester teste
         if (figures) waitingFiguresFromServer,
         attentionAfterThePage,
         authRepositoryProvider.overrideWithValue(FakeAuthRepository.signedIn()),
-        clockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 12, 10, 9))),
+        clockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 12, 10, 9))), realClockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 12, 10, 9))),
         testContextClients(client: client),
         currentWorkspaceProvider.overrideWith(
           (ref) async => Workspace(
