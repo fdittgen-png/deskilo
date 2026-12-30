@@ -3208,6 +3208,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get availabilityTitle => 'Disponibilidad';
 
   @override
+  String availabilityWholeDayRule(String day) {
+    return 'A partir del $day, un día se cuenta por el tiempo reservado: un día completo usa dos medias jornadas.';
+  }
+
+  @override
   String get availabilityWorkEnd => 'Fin de la jornada';
 
   @override

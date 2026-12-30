@@ -3215,6 +3215,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get availabilityTitle => 'Disponibilità';
 
   @override
+  String availabilityWholeDayRule(String day) {
+    return 'Dal $day una giornata si conta in base al tempo prenotato: una giornata intera usa due mezze giornate.';
+  }
+
+  @override
   String get availabilityWorkEnd => 'Fine giornata';
 
   @override

@@ -3175,6 +3175,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get availabilityTitle => 'Availability';
 
   @override
+  String availabilityWholeDayRule(String day) {
+    return 'From $day on, a day is counted by the time booked on it: a whole day uses two half-days.';
+  }
+
+  @override
   String get availabilityWorkEnd => 'Day ends';
 
   @override

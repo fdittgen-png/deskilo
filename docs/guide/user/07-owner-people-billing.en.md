@@ -687,6 +687,7 @@ You rent equipment with a place, such as a monitor or a chair, and charge a supp
 **Good to know**
 
 - The list shows each supplement as an amount "per half-day", or **No supplement**.
+- The supplement is charged for each half-day the place is used: a whole day costs it twice.
 - Like services, accessories are deactivated, never deleted.
 - The feature must be on in [Features](help:user.features.switch).
 

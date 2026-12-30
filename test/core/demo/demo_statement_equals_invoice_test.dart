@@ -87,6 +87,15 @@ void main() {
     expect(await m.both('2027-03'), (16400, 16400));
   });
 
+  test('a whole day with the screen costs it for both half-days, on both', () async {
+    final m = _Month()
+      ..bookings.reservations.add(Reservation(
+        id: 'whole', workspaceId: 'ws-1', memberId: _member, seatId: 'seat-x', status: ReservationStatus.completed,
+        startsAt: DateTime.utc(2027, 3, 2, 8), endsAt: DateTime.utc(2027, 3, 2, 17)));
+    expect(m.money.accountQueries.statementSource!.usedHalfDays(_member, '2027-03'), 2);
+    expect(await m.both('2027-03'), (21000, 21000));
+  });
+
   test('a package bought and used up is charged once; what goes beyond it is charged', () async {
     final m = _Month();
     final package = m.money.packages.firstWhere((p) => p.workspaceId == 'ws-1');

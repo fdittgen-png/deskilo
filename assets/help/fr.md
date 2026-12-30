@@ -910,6 +910,7 @@ Vous avez touché une place libre et la feuille s'ouvre. Elle montre ce que vous
 
 - Si la période choisie n'est pas autorisée, une ligne rouge sous la période en donne la raison et **Réserver** reste grisé.
 - Sous votre choix figure ce que cette réservation utilise : des demi-journées du plan, par exemple « Dans le plan : 13 sur 46 demi-journées », des demi-journées d'un carnet, ou le montant de ce qui est hors plan. Quand le plan n'en accepte plus, c'est dit au même endroit, avec ce qu'il faut faire. Si vous réservez pour quelqu'un d'autre, son nom est placé devant. Une répétition le dit pour chaque mois.
+- Une journée est comptée selon le temps qui y est réservé. Elle utilise deux demi-journées quand des réservations commencent le matin et l'après-midi, ou quand le temps réservé passe d'une moitié à l'autre et dépasse la plus longue moitié de la journée de travail ; sinon une seule. Avec les horaires habituels, 08:30 à 17:30 utilise deux demi-journées et 11:30 à 12:30 une seule.
 - Lorsqu'un chiffre manque, par exemple parce que vous ne pouvez pas voir les carnets du membre, la feuille indique que le montant figure sur le relevé.
 - Si une autre réservation suit sur la même place, la feuille indique que la place est réservée à partir de cette heure et arrête votre réservation là.
 - Les administrateurs voient **Réserver pour** et, pour bloquer une place, **Gérer la ressource**.
@@ -8643,6 +8644,7 @@ Vous louez du matériel avec une place, comme un écran ou une chaise, et vous f
 **Bon à savoir**
 
 - La liste affiche chaque supplément comme un montant « par demi-journée », ou **Sans supplément**.
+- Le supplément est facturé pour chaque demi-journée d'utilisation de la place : une journée entière le compte deux fois.
 - Comme les services, les accessoires sont désactivés, jamais supprimés.
 - La fonctionnalité doit être activée dans [Fonctionnalités](help:user.features.switch).
 
@@ -13133,6 +13135,8 @@ L'espace de démonstration a trois paliers tarifaires, en euros et TVA comprise.
 **Bon à savoir**
 
 - Un prix de dépassement de 0,00 signifie que les demi-journées supplémentaires ne coûtent rien au paiement à l'usage.
+- Une journée est comptée selon le temps qui y est réservé. Elle utilise deux demi-journées quand des réservations commencent le matin et l'après-midi, ou quand le temps réservé passe d'une moitié à l'autre et dépasse la plus longue moitié de la journée de travail ; sinon une seule. Avec les horaires habituels, 08:30 à 17:30 utilise deux demi-journées et 11:30 à 12:30 une seule.
+- Un espace déjà en activité quand son serveur a reçu cette règle compte ainsi à partir du premier jour du mois suivant. Les mois précédents gardent leur relevé et leur facture. Une réservation déjà faite pour un mois ultérieur reste, même si le mois ne tient plus dans le plan : elle peut être raccourcie, déplacée ou annulée à tout moment.
 - Le relevé que voit un membre montre les mêmes lignes : tarif, inclus, utilisé, en plus, dépassement.
 - Les prix s'affichent TTC quand la TVA est activée ; la taxe en est extraite.
 - Si vous convenez avec un membre de conditions différentes, voir [la négociation des prix](help:setup.money.negotiation).

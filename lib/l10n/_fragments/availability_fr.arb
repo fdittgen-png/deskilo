@@ -20,6 +20,7 @@
   "availabilityGranularityHours": "Heures réelles (de–à exact, demi/journées en raccourcis)",
   "availabilityWorkHoursTitle": "Horaires de travail",
   "availabilityWorkHoursDescription": "Les créneaux demi-journée et journée complète partout — réservations, check-in et facturation — suivent ces horaires.",
+  "availabilityWholeDayRule": "À partir du {day}, une journée est comptée selon le temps réservé : une journée complète utilise deux demi-journées.",
   "availabilityWorkStart": "Début de journée",
   "availabilityHalfBoundary": "Limite de demi-journée",
   "availabilityWorkEnd": "Fin de journée",

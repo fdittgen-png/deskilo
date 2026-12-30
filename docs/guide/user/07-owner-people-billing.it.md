@@ -687,6 +687,7 @@ Noleggia attrezzatura insieme a un posto, come un monitor o una sedia, e applica
 **Da sapere**
 
 - L'elenco mostra ogni supplemento come importo «per mezza giornata», oppure **Nessun supplemento**.
+- Il supplemento si paga per ogni mezza giornata in cui il posto è usato: una giornata intera lo costa due volte.
 - Come i servizi, gli accessori si disattivano, non si eliminano mai.
 - La funzione deve essere attiva in [Funzionalità](help:user.features.switch).
 
