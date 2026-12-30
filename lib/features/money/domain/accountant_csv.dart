@@ -7,6 +7,7 @@ import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:meta/meta.dart';
 
 import '../../../core/text/csv.dart';
+import 'accountant_till_lines.dart';
 import 'billing_rules.dart';
 
 /// A plain, self-describing CSV of the period's invoices and settlements
@@ -112,14 +113,7 @@ Map<String, int> _taxesOf(Invoice invoice) {
 String _taxComponentsJson(Invoice invoice) => jsonEncode([
   for (final total in invoice.vatTotals)
     if (total.components.isEmpty)
-      {
-        'key': accountantTaxKey(total),
-        'category': total.category,
-        'percent': total.percent,
-        'base_cents': total.netCents,
-        'tax_cents': total.vatCents,
-        'split': false,
-      }
+      _unsplitTax(total)
     else
       for (final c in total.components)
         {
@@ -129,6 +123,16 @@ String _taxComponentsJson(Invoice invoice) => jsonEncode([
           if (total.jurisdiction.isNotEmpty) 'jurisdiction': total.jurisdiction,
         },
 ]);
+
+/// A [total] that keeps no components, marked so.
+Map<String, Object> _unsplitTax(InvoiceVatTotal total) => {
+  'key': accountantTaxKey(total),
+  'category': total.category,
+  'percent': total.percent,
+  'base_cents': total.netCents,
+  'tax_cents': total.vatCents,
+  'split': false,
+};
 
 /// The fixed columns, in order; the tax key columns of the period follow.
 @visibleForTesting
@@ -160,11 +164,13 @@ const List<String> accountantCsvColumns = [
 /// three months later with no message attached.
 /// A document with no currency keeps its currency cell empty (#3184): the
 /// euro is never assumed, and the handoff report blocks the file on it.
+/// [till] follows the documents: what the closed days of a till sold, which no document holds.
 String buildAccountantCsv({
   required List<Invoice> invoices,
   required Map<String, InvoiceMatch> matches,
   required DateTime generatedAt,
   required String workspaceName,
+  List<AccountantTillLine> till = const [],
 }) {
   String day(DateTime? d) =>
       d == null ? '' : d.toIso8601String().split('T').first;
@@ -182,7 +188,11 @@ String buildAccountantCsv({
 
   // #2378 — one column per tax key of the period, in order of appearance.
   final taxes = {for (final i in rows) i.id: _taxesOf(i)};
-  final taxKeys = <String>{for (final t in taxes.values) ...t.keys};
+  final taxKeys = <String>{
+    for (final t in taxes.values) ...t.keys,
+    for (final l in till)
+      if (l.vatCents != 0) accountantTaxKey(_tillTotal(l)),
+  };
   final columns = [...accountantCsvColumns, ...taxKeys];
 
   final buffer = StringBuffer()
@@ -195,6 +205,10 @@ String buildAccountantCsv({
     // an accountant must not mistake it for a mapped journal.
     ..writeln('# NOT a journal: no account numbers, no double entry. '
         'These are the documents as issued.')
+    ..write(till.isEmpty
+        ? ''
+        : '# ${till.length} line(s) of the till: a closed day or a correction at one rate; '
+              'an invoice paid at the till is in the invoices only\n')
     ..writeln(columns.join(','));
 
   for (final invoice in rows) {
@@ -245,7 +259,45 @@ String buildAccountantCsv({
         _amountText(taxes[invoice.id]![key] ?? 0, invoice.currency),
     ].join(','));
   }
+  for (final line in till) {
+    buffer.writeln(_tillRow(line, day(line.day), taxKeys));
+  }
   return buffer.toString();
+}
+
+/// The tax of a till's [line] as a document keeps it, for the same column names and the same breakdown.
+InvoiceVatTotal _tillTotal(AccountantTillLine line) =>
+    InvoiceVatTotal(
+      category: line.category,
+      percent: line.percent,
+      grossCents: line.grossCents,
+      netCents: line.netCents,
+      vatCents: line.vatCents,
+    );
+
+/// The row of a till's [line] of the day written as [on], in the columns of a document. Who paid, and how, is in no line: the day
+/// report of the till says it, so those cells stay empty.
+String _tillRow(AccountantTillLine line, String on, Set<String> taxKeys) {
+  final total = _tillTotal(line);
+  final key = accountantTaxKey(total);
+  final cells = {
+    'invoice_number': _accountantCsvText(line.number),
+    'issued_on': on,
+    'period': on.substring(0, 'yyyy-MM'.length),
+    'customer': _accountantCsvText(line.till),
+    'title': _accountantCsvText(line.title),
+    'currency': _accountantCsvText(line.currency),
+    'net': _amountText(line.netCents, line.currency),
+    'vat': _amountText(line.vatCents, line.currency),
+    'gross': _amountText(line.grossCents, line.currency),
+    'vat_rates': _accountantCsvText('${line.percent.toStringAsFixed(2)}%'),
+    'status': accountantTillStatus,
+    'tax_components': _accountantCsvText(jsonEncode([_unsplitTax(total)])),
+  };
+  return [
+    for (final column in accountantCsvColumns) cells[column] ?? '',
+    for (final k in taxKeys) _amountText(k == key ? line.vatCents : 0, line.currency),
+  ].join(',');
 }
 
 /// The note of [match]; for a credit note that was paid back in parts or kept as credit it says each part after it, its

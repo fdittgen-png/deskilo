@@ -67,11 +67,11 @@ class TillVatDays {
   Iterable<TillVatDay> get notClosed => inReturn.where((d) => d.open && !d.isCorrection);
 
   /// What the return leaves out, summed by currency.
-  List<TillSalesLeftOut> get leftOut => _tillSumsOf(days.where((d) => d.leftOut));
+  List<TillSalesLeftOut> get leftOut => tillSumsOf(days.where((d) => d.leftOut));
 }
 
 /// The number and the sum of the sales and of the corrections in [days], by currency.
-List<TillSalesLeftOut> _tillSumsOf(Iterable<TillVatDay> days) {
+List<TillSalesLeftOut> tillSumsOf(Iterable<TillVatDay> days) {
   final sums = <String, TillSalesLeftOut>{};
   for (final d in days) {
     final seen = sums[d.currency] ?? (currency: d.currency, sales: 0, salesMinor: 0, corrections: 0, correctionsMinor: 0);

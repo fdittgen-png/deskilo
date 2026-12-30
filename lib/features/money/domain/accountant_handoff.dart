@@ -20,13 +20,15 @@ import 'package:meta/meta.dart';
 
 import '../../../core/trace/trace_logger.dart';
 import 'accountant_csv.dart';
+import 'accountant_csv_rows.dart';
+import 'accountant_till_lines.dart';
 import 'accounting_connection.dart';
 import 'archive_bundle.dart' show kZipEntryTime;
 import 'billing_rules.dart';
 
 /// A sum of documents in one currency and one lifecycle.
 class HandoffTotals {
-  static const issued = 'issued', voided = 'voided'; // #4418: the two sides a currency's totals are kept under
+  static const issued = 'issued', voided = 'voided', till = accountantTillStatus; // #4418: the sides a currency's totals are kept under
   int count = 0;
   int netMinor = 0;
   int vatMinor = 0;
@@ -111,6 +113,7 @@ class AccountantHandoff {
     required this.csvBytes,
     required this.csvRows,
     required this.columns,
+    this.tillLines = 0,
     this.transfers,
   });
 
@@ -118,6 +121,9 @@ class AccountantHandoff {
 
   /// Documents written as rows.
   final int included;
+
+  /// Lines of the till written beside the documents.
+  final int tillLines;
 
   /// Documents loaded but not written, by reason.
   final Map<String, int> excluded;
@@ -147,20 +153,53 @@ class AccountantHandoff {
 
   /// This report quoting [transfers], the Transfers list of the period;
   /// null quotes none.
-  AccountantHandoff quoting(AccountingTransfers? transfers) =>
-      AccountantHandoff._(
-        generatedAt: generatedAt,
-        included: included,
-        excluded: excluded,
-        totals: totals,
-        payments: payments,
-        findings: findings,
-        csvSha256: csvSha256,
-        csvBytes: csvBytes,
-        csvRows: csvRows,
-        columns: columns,
-        transfers: transfers,
-      );
+  AccountantHandoff quoting(AccountingTransfers? transfers) => _copy(transfers: transfers);
+
+  /// This report with the [lines] of the till that the file holds beside the documents: a side of its own in the totals, and
+  /// the same count in the file.
+  AccountantHandoff withTill(List<AccountantTillLine> lines) {
+    final held = csvRows - included;
+    final sums = {for (final MapEntry(:key, :value) in totals.entries) key: {...value}};
+    for (final line in lines) {
+      sums.putIfAbsent(line.currency, () => {}).putIfAbsent(HandoffTotals.till, HandoffTotals.new)
+        ..count += 1
+        ..netMinor += line.netCents
+        ..vatMinor += line.vatCents
+        ..grossMinor += line.grossCents;
+    }
+    return _copy(
+      totals: sums,
+      tillLines: lines.length,
+      findings: [
+        ...findings,
+        // a report with documents missing says so already
+        if (held != lines.length && !findings.any((f) => f.kind == HandoffFindingKind.rowCountMismatch))
+          HandoffFinding(HandoffFindingKind.rowCountMismatch, '$held != ${lines.length}'),
+      ],
+      transfers: transfers,
+    );
+  }
+
+  /// This report with what is given changed; [transfers] is what the copy quotes, none included.
+  AccountantHandoff _copy({
+    required AccountingTransfers? transfers,
+    Map<String, Map<String, HandoffTotals>>? totals,
+    int? tillLines,
+    List<HandoffFinding>? findings,
+  }) => AccountantHandoff._(
+    generatedAt: generatedAt,
+    included: included,
+    tillLines: tillLines ?? this.tillLines,
+    excluded: excluded,
+    totals: totals ?? this.totals,
+    payments: payments,
+    findings: findings ?? this.findings,
+    csvSha256: csvSha256,
+    csvBytes: csvBytes,
+    csvRows: csvRows,
+    columns: columns,
+    transfers: transfers,
+  );
 
   /// Nothing blocking: the file may be handed over as it is.
   bool get clean => !findings.any((f) => f.blocking);
@@ -173,6 +212,7 @@ class AccountantHandoff {
     'columns': columns,
     'generated_at': generatedAt.toUtc().toIso8601String(),
     'included': included,
+    if (tillLines > 0) 'till_lines': tillLines,
     // #1885 — keys in a fixed order, so the same books read in another
     // order give the same bytes (the CSV is ordered; its report must be).
     'excluded': {for (final k in excluded.keys.toList()..sort()) k: excluded[k]},
@@ -248,50 +288,8 @@ Map<String, Object> _transfersJson(AccountingTransfers t) {
   };
 }
 
-/// The data rows of an emitted accountant CSV: `#` preamble lines and
-/// the header skipped, quoted fields (with doubled quotes and embedded
-/// delimiters) honoured. Used to check the bytes, not to build them.
-List<List<String>> _parseAccountantCsvRows(String csv) {
-  final rows = <List<String>>[];
-  final lines = const LineSplitter().convert(csv);
-  var headerSeen = false;
-  for (final line in lines) {
-    if (line.isEmpty || line.startsWith('#')) continue;
-    if (!headerSeen) {
-      headerSeen = true;
-      continue;
-    }
-    final cells = <String>[];
-    final cell = StringBuffer();
-    var quoted = false;
-    for (var i = 0; i < line.length; i++) {
-      final ch = line[i];
-      if (quoted) {
-        if (ch == '"' && i + 1 < line.length && line[i + 1] == '"') {
-          cell.write('"');
-          i++;
-        } else if (ch == '"') {
-          quoted = false;
-        } else {
-          cell.write(ch);
-        }
-      } else if (ch == '"') {
-        quoted = true;
-      } else if (ch == ',') {
-        cells.add(cell.toString());
-        cell.clear();
-      } else {
-        cell.write(ch);
-      }
-    }
-    cells.add(cell.toString());
-    rows.add(cells);
-  }
-  return rows;
-}
-
 /// The report for [csv], which [buildAccountantCsv] made from the same
-/// [invoices] and [matches].
+/// [invoices] and [matches]. Lines of the till in it are added with [AccountantHandoff.withTill].
 AccountantHandoff buildAccountantHandoff({
   required List<Invoice> invoices,
   required Map<String, InvoiceMatch> matches,
@@ -396,10 +394,10 @@ AccountantHandoff buildAccountantHandoff({
     }
   }
 
-  final rows = _parseAccountantCsvRows(csv).length;
-  if (rows != included) {
+  final documents = accountantCsvDocuments(csv);
+  if (documents != included) {
     findings.add(HandoffFinding(
-        HandoffFindingKind.rowCountMismatch, '$rows != $included'));
+        HandoffFindingKind.rowCountMismatch, '$documents != $included'));
   }
   final bytes = utf8.encode(csv);
   return AccountantHandoff._(
@@ -411,19 +409,9 @@ AccountantHandoff buildAccountantHandoff({
     findings: findings,
     csvSha256: sha256.convert(bytes).toString(),
     csvBytes: bytes.length,
-    csvRows: rows,
-    columns: _accountantCsvHeader(csv),
+    csvRows: accountantCsvRowsOf(csv).length,
+    columns: accountantCsvHeaderOf(csv),
   );
-}
-
-/// #2378 — the header line of an emitted accountant CSV, split: its names
-/// are never quoted ([accountantTaxKey] keeps them plain).
-List<String> _accountantCsvHeader(String csv) {
-  for (final line in const LineSplitter().convert(csv)) {
-    if (line.isEmpty || line.startsWith('#')) continue;
-    return line.split(',');
-  }
-  return const [];
 }
 
 /// #2365 — [accountantSourceDigest] of the documents in [kept] only: an
