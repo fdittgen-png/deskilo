@@ -20272,6 +20272,90 @@ abstract class AppLocalizations {
   /// **'Yesterday'**
   String get conversationYesterday;
 
+  /// Chip on an ended sale for which a card payment arrived late.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended, card payment still to be given back'**
+  String get counterHangingEnded;
+
+  /// Button: issues the receipt of a sale the card already paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the sale'**
+  String get counterHangingFinish;
+
+  /// Why the finish of a paid sale is closed; the reason is a full sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'It cannot be finished now. {reason}'**
+  String counterHangingFinishNo(String reason);
+
+  /// Button and sheet title: records that the card payment of a sale without a receipt was given back at the terminal.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the card payment back'**
+  String get counterHangingGiveBack;
+
+  /// Sheet: says what giving a card payment back does and does not do.
+  ///
+  /// In en, this message translates to:
+  /// **'DesKilo moves no money. Refund {amount} at the payment terminal first, then enter the reference on its slip here. The sale ends without a receipt.'**
+  String counterHangingGiveBackHint(String amount);
+
+  /// Why giving the card payment back is closed; the reason is a full sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'The card payment cannot be given back now. {reason}'**
+  String counterHangingGiveBackNo(String reason);
+
+  /// Said after a give-back was recorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded: {amount} given back at the terminal. The sale is ended.'**
+  String counterHangingGivenBack(String amount);
+
+  /// The part of the sale the card did not pay.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to be paid: {amount}'**
+  String counterHangingLeft(String amount);
+
+  /// Line under a paid sale without a receipt.
+  ///
+  /// In en, this message translates to:
+  /// **'The card paid {amount} on {date}.'**
+  String counterHangingPaid(String amount, String date);
+
+  /// Fallback for a refusal reason of a later server.
+  ///
+  /// In en, this message translates to:
+  /// **'The server names a reason this version of the app does not know. Update the app, then look again.'**
+  String get counterHangingReasonUnknown;
+
+  /// Field: the reference of the refund made at the terminal.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference on the terminal’s slip'**
+  String get counterHangingReference;
+
+  /// Sheet: the rest of a sale the card paid in part.
+  ///
+  /// In en, this message translates to:
+  /// **'The card paid part of this sale. Take the rest now, then finish the sale.'**
+  String get counterHangingRestHint;
+
+  /// Chip on a sale the card paid that has no receipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by card, no receipt yet'**
+  String get counterHangingTitle;
+
+  /// Notice on the page of receipts when that list could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'The sales the card paid that have no receipt could not be read. Some may be missing below.'**
+  String get counterHangingUnread;
+
   /// #4436 a counter sale refused for its lots (DKG03, scope lots)
   ///
   /// In en, this message translates to:
@@ -41199,6 +41283,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Received back'**
   String get goodsReceivedBack;
+
+  /// How much was brought back and where to.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} brought back · {place}'**
+  String goodsToCountBack(String quantity, String place);
+
+  /// Explains the goods to be counted.
+  ///
+  /// In en, this message translates to:
+  /// **'These were sold and paid, but the stock could not record it. Count each article at its place: the line then goes away.'**
+  String get goodsToCountHint;
+
+  /// Reason: the stock ledger was off.
+  ///
+  /// In en, this message translates to:
+  /// **'The stock was not being kept when it was sold.'**
+  String get goodsToCountLedgerOff;
+
+  /// Reason: the lot was missing.
+  ///
+  /// In en, this message translates to:
+  /// **'The batch that was sold was not there.'**
+  String get goodsToCountLot;
+
+  /// Stands where no place is known.
+  ///
+  /// In en, this message translates to:
+  /// **'no place'**
+  String get goodsToCountNoPlace;
+
+  /// Reason: no selling place.
+  ///
+  /// In en, this message translates to:
+  /// **'No place was set for goods sold at the till.'**
+  String get goodsToCountNoPlaceSet;
+
+  /// Reason: not enough on hand.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer were on hand than were sold.'**
+  String get goodsToCountNotEnough;
+
+  /// Reason: the article is not kept in stock.
+  ///
+  /// In en, this message translates to:
+  /// **'The article was no longer kept in stock when it was sold.'**
+  String get goodsToCountNotKept;
+
+  /// How much was sold and where from.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} sold · {place}'**
+  String goodsToCountOut(String quantity, String place);
+
+  /// Reason: the named piece was missing.
+  ///
+  /// In en, this message translates to:
+  /// **'The piece that was sold was not there.'**
+  String get goodsToCountPiece;
+
+  /// The receipt the goods were sold on.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt {number}, {date}'**
+  String goodsToCountReceipt(String number, String date);
+
+  /// Reason: refused for another cause, or a reason of a later server.
+  ///
+  /// In en, this message translates to:
+  /// **'The stock did not accept the movement.'**
+  String get goodsToCountRefused;
+
+  /// Section on the page of stock counts.
+  ///
+  /// In en, this message translates to:
+  /// **'Goods to be counted'**
+  String get goodsToCountTitle;
+
+  /// Said when the list could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'The goods to be counted could not be read.'**
+  String get goodsToCountUnread;
 
   /// #4561 the goods delivery of an invoice or a quote
   ///
@@ -84457,6 +84625,78 @@ abstract class AppLocalizations {
   /// **'This place is being paid online. Wait until that payment ends.'**
   String get refusalRosterPurchaseRunning;
 
+  /// Refusal: the draft was ended.
+  ///
+  /// In en, this message translates to:
+  /// **'This sale was ended without a receipt. It cannot be finished any more: give the card payment back.'**
+  String get refusalSaleEnded;
+
+  /// Refusal: something of one line is missing or not acceptable.
+  ///
+  /// In en, this message translates to:
+  /// **'Line {line} of the basket cannot be sold as it is: the article was changed or withdrawn, or its price or VAT is missing. Take the line out, or have the article checked.'**
+  String refusalSaleLine(String line);
+
+  /// Refusal: only a paid sale without a receipt is given back this way.
+  ///
+  /// In en, this message translates to:
+  /// **'This sale has its receipt, or is not known here. Money of a receipt is given back with a correction in Receipts.'**
+  String get refusalSaleNotHanging;
+
+  /// Refusal: nothing is left to give back.
+  ///
+  /// In en, this message translates to:
+  /// **'No card payment of this sale waits to be given back. It may have been recorded already.'**
+  String get refusalSaleNothingBack;
+
+  /// Refusal: a receipt was already issued for the same sale.
+  ///
+  /// In en, this message translates to:
+  /// **'This sale already has its receipt: {number}.'**
+  String refusalSaleReceiptIssued(String number);
+
+  /// Refusal and field error: the reference is missing or too long.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the reference on the terminal’s slip, up to 200 characters.'**
+  String get refusalSaleReference;
+
+  /// Refusal: tax beyond the total.
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT of this sale is more than its total. Check the prices and the returned deposits in the basket.'**
+  String get refusalSaleTaxBeyond;
+
+  /// Refusal: an authorization waits for its answer or its reconciliation.
+  ///
+  /// In en, this message translates to:
+  /// **'A card payment of this sale is still open. In Receipts, record the terminal’s answer or reconcile the payment first.'**
+  String get refusalSaleTenderOpen;
+
+  /// Refusal: the German TSE transaction of the sale was closed.
+  ///
+  /// In en, this message translates to:
+  /// **'The signing of this sale was ended when its till was closed. It cannot be finished any more: give the card payment back.'**
+  String get refusalSaleTseClosing;
+
+  /// Refusal: a signed sale is finished, then corrected.
+  ///
+  /// In en, this message translates to:
+  /// **'This sale is already signed. Finish it first, then give the money back with a correction.'**
+  String get refusalSaleTseFinal;
+
+  /// Refusal: the German TSE did not sign the sale.
+  ///
+  /// In en, this message translates to:
+  /// **'The security module (TSE) has not signed this sale. Try again in a moment; if it stays unavailable, have the till’s setup checked.'**
+  String get refusalSaleTseUnsigned;
+
+  /// Refusal: the total of the basket is zero.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to pay on this sale, so it gets no receipt. A free pass is handed out from the person’s page.'**
+  String get refusalSaleZero;
+
   /// the server refused a new business because it is full or its operator closed it; also the sentence the first step of creating a business shows instead of its form
   ///
   /// In en, this message translates to:
@@ -119801,6 +120041,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{1 bill paid from the drawer is not recorded as paid} other{{count} bills paid from the drawer are not recorded as paid}}'**
   String tillBillsWait(int count);
+
+  /// Till: said when the card is paid and the sale failed or got no answer.
+  ///
+  /// In en, this message translates to:
+  /// **'The sale is kept, but it has no receipt yet. Do not take the card again. Finish the sale here, or later in Receipts: it stands at the top there.'**
+  String get tillCardPaidKept;
+
+  /// Till: title once the terminal accepted the card and the sale has no receipt yet.
+  ///
+  /// In en, this message translates to:
+  /// **'The card paid {amount}'**
+  String tillCardPaidTitle(String amount);
 
   /// #4366 the till
   ///

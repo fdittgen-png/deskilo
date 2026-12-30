@@ -210,10 +210,10 @@ class TillBasket extends StatelessWidget {
               _ => null,
             },
           )
-        : state.unconfirmed
+        : state.unconfirmed && !state.cardPaid
         ? SingleChildScrollView(child: TillUnconfirmedPanel(state: state, onConfirm: onConfirm))
         : state.card != null
-        ? SingleChildScrollView(child: TillCardPanel(state: state, money: money, onAnswer: onCardAnswer, onNext: onNext))
+        ? SingleChildScrollView(child: TillCardPanel(state: state, money: money, onAnswer: onCardAnswer, onNext: onNext, onFinish: onConfirm))
         : TillPayFooter(
             state: state,
             money: money,

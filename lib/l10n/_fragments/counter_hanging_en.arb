@@ -1,0 +1,242 @@
+{
+  "counterHangingEnded": "Ended, card payment still to be given back",
+  "@counterHangingEnded": {
+    "description": "Chip on an ended sale for which a card payment arrived late."
+  },
+  "counterHangingFinish": "Finish the sale",
+  "@counterHangingFinish": {
+    "description": "Button: issues the receipt of a sale the card already paid."
+  },
+  "counterHangingFinishNo": "It cannot be finished now. {reason}",
+  "@counterHangingFinishNo": {
+    "description": "Why the finish of a paid sale is closed; the reason is a full sentence.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "counterHangingGiveBack": "Give the card payment back",
+  "@counterHangingGiveBack": {
+    "description": "Button and sheet title: records that the card payment of a sale without a receipt was given back at the terminal."
+  },
+  "counterHangingGiveBackHint": "DesKilo moves no money. Refund {amount} at the payment terminal first, then enter the reference on its slip here. The sale ends without a receipt.",
+  "@counterHangingGiveBackHint": {
+    "description": "Sheet: says what giving a card payment back does and does not do.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "counterHangingGiveBackNo": "The card payment cannot be given back now. {reason}",
+  "@counterHangingGiveBackNo": {
+    "description": "Why giving the card payment back is closed; the reason is a full sentence.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "counterHangingGivenBack": "Recorded: {amount} given back at the terminal. The sale is ended.",
+  "@counterHangingGivenBack": {
+    "description": "Said after a give-back was recorded.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "counterHangingLeft": "Still to be paid: {amount}",
+  "@counterHangingLeft": {
+    "description": "The part of the sale the card did not pay.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "counterHangingPaid": "The card paid {amount} on {date}.",
+  "@counterHangingPaid": {
+    "description": "Line under a paid sale without a receipt.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "counterHangingReasonUnknown": "The server names a reason this version of the app does not know. Update the app, then look again.",
+  "@counterHangingReasonUnknown": {
+    "description": "Fallback for a refusal reason of a later server."
+  },
+  "counterHangingReference": "Reference on the terminal’s slip",
+  "@counterHangingReference": {
+    "description": "Field: the reference of the refund made at the terminal."
+  },
+  "counterHangingRestHint": "The card paid part of this sale. Take the rest now, then finish the sale.",
+  "@counterHangingRestHint": {
+    "description": "Sheet: the rest of a sale the card paid in part."
+  },
+  "counterHangingTitle": "Paid by card, no receipt yet",
+  "@counterHangingTitle": {
+    "description": "Chip on a sale the card paid that has no receipt."
+  },
+  "counterHangingUnread": "The sales the card paid that have no receipt could not be read. Some may be missing below.",
+  "@counterHangingUnread": {
+    "description": "Notice on the page of receipts when that list could not be read."
+  },
+  "goodsToCountBack": "{quantity} brought back · {place}",
+  "@goodsToCountBack": {
+    "description": "How much was brought back and where to.",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsToCountHint": "These were sold and paid, but the stock could not record it. Count each article at its place: the line then goes away.",
+  "@goodsToCountHint": {
+    "description": "Explains the goods to be counted."
+  },
+  "goodsToCountLedgerOff": "The stock was not being kept when it was sold.",
+  "@goodsToCountLedgerOff": {
+    "description": "Reason: the stock ledger was off."
+  },
+  "goodsToCountLot": "The batch that was sold was not there.",
+  "@goodsToCountLot": {
+    "description": "Reason: the lot was missing."
+  },
+  "goodsToCountNoPlace": "no place",
+  "@goodsToCountNoPlace": {
+    "description": "Stands where no place is known."
+  },
+  "goodsToCountNoPlaceSet": "No place was set for goods sold at the till.",
+  "@goodsToCountNoPlaceSet": {
+    "description": "Reason: no selling place."
+  },
+  "goodsToCountNotEnough": "Fewer were on hand than were sold.",
+  "@goodsToCountNotEnough": {
+    "description": "Reason: not enough on hand."
+  },
+  "goodsToCountNotKept": "The article was no longer kept in stock when it was sold.",
+  "@goodsToCountNotKept": {
+    "description": "Reason: the article is not kept in stock."
+  },
+  "goodsToCountOut": "{quantity} sold · {place}",
+  "@goodsToCountOut": {
+    "description": "How much was sold and where from.",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsToCountPiece": "The piece that was sold was not there.",
+  "@goodsToCountPiece": {
+    "description": "Reason: the named piece was missing."
+  },
+  "goodsToCountReceipt": "Receipt {number}, {date}",
+  "@goodsToCountReceipt": {
+    "description": "The receipt the goods were sold on.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsToCountRefused": "The stock did not accept the movement.",
+  "@goodsToCountRefused": {
+    "description": "Reason: refused for another cause, or a reason of a later server."
+  },
+  "goodsToCountTitle": "Goods to be counted",
+  "@goodsToCountTitle": {
+    "description": "Section on the page of stock counts."
+  },
+  "goodsToCountUnread": "The goods to be counted could not be read.",
+  "@goodsToCountUnread": {
+    "description": "Said when the list could not be read."
+  },
+  "refusalSaleEnded": "This sale was ended without a receipt. It cannot be finished any more: give the card payment back.",
+  "@refusalSaleEnded": {
+    "description": "Refusal: the draft was ended."
+  },
+  "refusalSaleLine": "Line {line} of the basket cannot be sold as it is: the article was changed or withdrawn, or its price or VAT is missing. Take the line out, or have the article checked.",
+  "@refusalSaleLine": {
+    "description": "Refusal: something of one line is missing or not acceptable.",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalSaleNotHanging": "This sale has its receipt, or is not known here. Money of a receipt is given back with a correction in Receipts.",
+  "@refusalSaleNotHanging": {
+    "description": "Refusal: only a paid sale without a receipt is given back this way."
+  },
+  "refusalSaleNothingBack": "No card payment of this sale waits to be given back. It may have been recorded already.",
+  "@refusalSaleNothingBack": {
+    "description": "Refusal: nothing is left to give back."
+  },
+  "refusalSaleReceiptIssued": "This sale already has its receipt: {number}.",
+  "@refusalSaleReceiptIssued": {
+    "description": "Refusal: a receipt was already issued for the same sale.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalSaleReference": "Enter the reference on the terminal’s slip, up to 200 characters.",
+  "@refusalSaleReference": {
+    "description": "Refusal and field error: the reference is missing or too long."
+  },
+  "refusalSaleTaxBeyond": "The VAT of this sale is more than its total. Check the prices and the returned deposits in the basket.",
+  "@refusalSaleTaxBeyond": {
+    "description": "Refusal: tax beyond the total."
+  },
+  "refusalSaleTenderOpen": "A card payment of this sale is still open. In Receipts, record the terminal’s answer or reconcile the payment first.",
+  "@refusalSaleTenderOpen": {
+    "description": "Refusal: an authorization waits for its answer or its reconciliation."
+  },
+  "refusalSaleTseClosing": "The signing of this sale was ended when its till was closed. It cannot be finished any more: give the card payment back.",
+  "@refusalSaleTseClosing": {
+    "description": "Refusal: the German TSE transaction of the sale was closed."
+  },
+  "refusalSaleTseFinal": "This sale is already signed. Finish it first, then give the money back with a correction.",
+  "@refusalSaleTseFinal": {
+    "description": "Refusal: a signed sale is finished, then corrected."
+  },
+  "refusalSaleTseUnsigned": "The security module (TSE) has not signed this sale. Try again in a moment; if it stays unavailable, have the till’s setup checked.",
+  "@refusalSaleTseUnsigned": {
+    "description": "Refusal: the German TSE did not sign the sale."
+  },
+  "refusalSaleZero": "There is nothing to pay on this sale, so it gets no receipt. A free pass is handed out from the person’s page.",
+  "@refusalSaleZero": {
+    "description": "Refusal: the total of the basket is zero."
+  },
+  "tillCardPaidKept": "The sale is kept, but it has no receipt yet. Do not take the card again. Finish the sale here, or later in Receipts: it stands at the top there.",
+  "@tillCardPaidKept": {
+    "description": "Till: said when the card is paid and the sale failed or got no answer."
+  },
+  "tillCardPaidTitle": "The card paid {amount}",
+  "@tillCardPaidTitle": {
+    "description": "Till: title once the terminal accepted the card and the sale has no receipt yet.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
+}
