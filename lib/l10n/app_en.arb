@@ -7086,11 +7086,11 @@
   "@baseRoleUser": {
     "description": "the mandatory base role"
   },
-  "biAfterDepreciationDefinition": "Invoiced less recorded operating costs, less the book depreciation of the same months. Shown only when that depreciation is known.",
+  "biAfterDepreciationDefinition": "Sales less recorded operating costs, less the book depreciation of the same months. Shown only when that depreciation is known.",
   "@biAfterDepreciationDefinition": {
     "description": "#2582 purchase analytics"
   },
-  "biAfterDepreciationTitle": "Invoiced less operating costs and depreciation",
+  "biAfterDepreciationTitle": "Sales less operating costs and depreciation",
   "@biAfterDepreciationTitle": {
     "description": "#2582 purchase analytics"
   },
@@ -7632,7 +7632,7 @@
       }
     }
   },
-  "biContributionDefinition": "The invoiced sales of the months, net of their tax (credit notes subtract), less the recorded operating costs of the same months.",
+  "biContributionDefinition": "What was sold in the months, net of tax (credit notes and corrections subtract), less the recorded operating costs of the same months.",
   "@biContributionDefinition": {
     "description": "#2582 cost figures"
   },
@@ -7640,7 +7640,7 @@
   "@biContributionNotProfit": {
     "description": "#2582 cost figures"
   },
-  "biContributionTitle": "Invoiced less recorded operating costs",
+  "biContributionTitle": "Sales less recorded operating costs",
   "@biContributionTitle": {
     "description": "#2582 cost figures"
   },
@@ -8710,6 +8710,14 @@
   "@biEditorWidth": {
     "description": "#2580 BI report editor"
   },
+  "biEstimateInvoicesOnly": "Drawn from invoices only.",
+  "@biEstimateInvoicesOnly": {
+    "description": "A sentence behind an estimate of a money figure: it is worked out from invoices alone"
+  },
+  "biEstimateWithTill": "Drawn from the invoices and the sales at the till.",
+  "@biEstimateWithTill": {
+    "description": "A sentence behind an estimate of a money figure: it is worked out from invoices and the sales at the till"
+  },
   "biEvolutionTitle": "Evolution",
   "@biEvolutionTitle": {
     "description": "Business analytics dashboard: biEvolutionTitle"
@@ -9173,6 +9181,15 @@
   "@biOpenSource": {
     "description": "#1923 B Web-BI toolbar and module section"
   },
+  "biPaceInvoicesOnly": "{change} (invoices only)",
+  "@biPaceInvoicesOnly": {
+    "description": "On an overview tile, behind a comparison that is an estimate while the month runs; change is that comparison, already worded",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
   "biPaceVsPrevious": "At this pace {change} vs previous period",
   "@biPaceVsPrevious": {
     "description": "A comparison while the period is still running: the change the period is heading for against the previous one, e.g. \"At this pace +12 % vs previous period\". The change arrives already formatted.",
@@ -9185,6 +9202,15 @@
   "biPaceVsYearAgo": "At this pace {change} vs last year",
   "@biPaceVsYearAgo": {
     "description": "A comparison while the period is still running: the change the period is heading for against the same period last year. The change arrives already formatted.",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "biPaceWithTill": "{change} (invoices and till)",
+  "@biPaceWithTill": {
+    "description": "On an overview tile, behind a comparison that is an estimate while the month runs; change is that comparison, already worded",
     "placeholders": {
       "change": {
         "type": "String"
@@ -9736,6 +9762,10 @@
   "@biRunningLabel": {
     "description": "Business analytics dashboard: biRunningLabel"
   },
+  "biSalesInvoicesOnly": "The sales in it are the invoices only.",
+  "@biSalesInvoicesOnly": {
+    "description": "Under how the sales less costs are counted on the analysis page: only invoices are in the figure"
+  },
   "biSalesKindAccessories": "Supplements",
   "@biSalesKindAccessories": {
     "description": "#3294 step 3 sales analytics"
@@ -9876,6 +9906,18 @@
   "biSalesServiceTitle": "Sales by service",
   "@biSalesServiceTitle": {
     "description": "#3294 step 3 sales analytics"
+  },
+  "biSalesTillCurrency": "A receipt of the till is in another currency; amounts in different currencies are not added, so none is shown.",
+  "@biSalesTillCurrency": {
+    "description": "Why the sales less costs have no amount: a receipt of the till is in another currency"
+  },
+  "biSalesTillLines": "The lines of a receipt of the till are missing or do not make up its total. What was sold without tax cannot be read from it, so no amount is shown.",
+  "@biSalesTillLines": {
+    "description": "Why the sales less costs have no amount: the lines of a till receipt cannot give what was sold without tax"
+  },
+  "biSalesWithTill": "The sales in it are the invoices and the sales at the till, less corrections. An invoice paid at the till counts once, as the invoice.",
+  "@biSalesWithTill": {
+    "description": "Under how the sales less costs are counted on the analysis page: which sales are in the figure, for a business that sells at a till"
   },
   "biSeatCentre": "of all seat time",
   "@biSeatCentre": {

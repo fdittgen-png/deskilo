@@ -7842,13 +7842,13 @@ abstract class AppLocalizations {
   /// #2582 purchase analytics
   ///
   /// In en, this message translates to:
-  /// **'Invoiced less recorded operating costs, less the book depreciation of the same months. Shown only when that depreciation is known.'**
+  /// **'Sales less recorded operating costs, less the book depreciation of the same months. Shown only when that depreciation is known.'**
   String get biAfterDepreciationDefinition;
 
   /// #2582 purchase analytics
   ///
   /// In en, this message translates to:
-  /// **'Invoiced less operating costs and depreciation'**
+  /// **'Sales less operating costs and depreciation'**
   String get biAfterDepreciationTitle;
 
   /// #2582 cost allocation
@@ -8412,7 +8412,7 @@ abstract class AppLocalizations {
   /// #2582 cost figures
   ///
   /// In en, this message translates to:
-  /// **'The invoiced sales of the months, net of their tax (credit notes subtract), less the recorded operating costs of the same months.'**
+  /// **'What was sold in the months, net of tax (credit notes and corrections subtract), less the recorded operating costs of the same months.'**
   String get biContributionDefinition;
 
   /// #2582 cost figures
@@ -8424,7 +8424,7 @@ abstract class AppLocalizations {
   /// #2582 cost figures
   ///
   /// In en, this message translates to:
-  /// **'Invoiced less recorded operating costs'**
+  /// **'Sales less recorded operating costs'**
   String get biContributionTitle;
 
   /// #2582 cost figures
@@ -9666,6 +9666,18 @@ abstract class AppLocalizations {
   /// **'Width'**
   String get biEditorWidth;
 
+  /// A sentence behind an estimate of a money figure: it is worked out from invoices alone
+  ///
+  /// In en, this message translates to:
+  /// **'Drawn from invoices only.'**
+  String get biEstimateInvoicesOnly;
+
+  /// A sentence behind an estimate of a money figure: it is worked out from invoices and the sales at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Drawn from the invoices and the sales at the till.'**
+  String get biEstimateWithTill;
+
   /// Business analytics dashboard: biEvolutionTitle
   ///
   /// In en, this message translates to:
@@ -10182,6 +10194,12 @@ abstract class AppLocalizations {
   /// **'Open the source'**
   String get biOpenSource;
 
+  /// On an overview tile, behind a comparison that is an estimate while the month runs; change is that comparison, already worded
+  ///
+  /// In en, this message translates to:
+  /// **'{change} (invoices only)'**
+  String biPaceInvoicesOnly(String change);
+
   /// A comparison while the period is still running: the change the period is heading for against the previous one, e.g. "At this pace +12 % vs previous period". The change arrives already formatted.
   ///
   /// In en, this message translates to:
@@ -10193,6 +10211,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'At this pace {change} vs last year'**
   String biPaceVsYearAgo(String change);
+
+  /// On an overview tile, behind a comparison that is an estimate while the month runs; change is that comparison, already worded
+  ///
+  /// In en, this message translates to:
+  /// **'{change} (invoices and till)'**
+  String biPaceWithTill(String change);
 
   /// Shown as a text in capacity evidence (workspace).
   ///
@@ -10842,6 +10866,12 @@ abstract class AppLocalizations {
   /// **'running'**
   String get biRunningLabel;
 
+  /// Under how the sales less costs are counted on the analysis page: only invoices are in the figure
+  ///
+  /// In en, this message translates to:
+  /// **'The sales in it are the invoices only.'**
+  String get biSalesInvoicesOnly;
+
   /// #3294 step 3 sales analytics
   ///
   /// In en, this message translates to:
@@ -10984,6 +11014,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sales by service'**
   String get biSalesServiceTitle;
+
+  /// Why the sales less costs have no amount: a receipt of the till is in another currency
+  ///
+  /// In en, this message translates to:
+  /// **'A receipt of the till is in another currency; amounts in different currencies are not added, so none is shown.'**
+  String get biSalesTillCurrency;
+
+  /// Why the sales less costs have no amount: the lines of a till receipt cannot give what was sold without tax
+  ///
+  /// In en, this message translates to:
+  /// **'The lines of a receipt of the till are missing or do not make up its total. What was sold without tax cannot be read from it, so no amount is shown.'**
+  String get biSalesTillLines;
+
+  /// Under how the sales less costs are counted on the analysis page: which sales are in the figure, for a business that sells at a till
+  ///
+  /// In en, this message translates to:
+  /// **'The sales in it are the invoices and the sales at the till, less corrections. An invoice paid at the till counts once, as the invoice.'**
+  String get biSalesWithTill;
 
   /// Business analytics dashboard: biSeatCentre
   ///

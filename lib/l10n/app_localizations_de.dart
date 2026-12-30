@@ -5414,11 +5414,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biAfterDepreciationDefinition =>
-      'Fakturiert abzüglich erfasster Betriebskosten, abzüglich der bilanziellen Abschreibungen derselben Monate. Nur angezeigt, wenn diese Abschreibungen bekannt sind.';
+      'Verkäufe abzüglich erfasster Betriebskosten, abzüglich der bilanziellen Abschreibungen derselben Monate. Nur angezeigt, wenn diese Abschreibungen bekannt sind.';
 
   @override
   String get biAfterDepreciationTitle =>
-      'Fakturiert abzüglich Betriebskosten und Abschreibungen';
+      'Verkäufe abzüglich Betriebskosten und Abschreibungen';
 
   @override
   String biAllocationBasis(String direct, String shared, String unallocated) {
@@ -5809,7 +5809,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biContributionDefinition =>
-      'Die fakturierten Verkäufe der Monate, netto (Gutschriften werden abgezogen), abzüglich des erfassten Betriebsaufwands derselben Monate.';
+      'Was in den Monaten verkauft wurde, netto (Gutschriften und Korrekturen werden abgezogen), abzüglich des erfassten Betriebsaufwands derselben Monate.';
 
   @override
   String get biContributionNotProfit =>
@@ -5817,7 +5817,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biContributionTitle =>
-      'Fakturiert abzüglich erfasstem Betriebsaufwand';
+      'Verkäufe abzüglich erfasstem Betriebsaufwand';
 
   @override
   String get biCostsOperatingDefinition =>
@@ -6615,6 +6615,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get biEditorWidth => 'Breite';
 
   @override
+  String get biEstimateInvoicesOnly => 'Nur aus Rechnungen hochgerechnet.';
+
+  @override
+  String get biEstimateWithTill =>
+      'Aus den Rechnungen und den Verkäufen an der Kasse hochgerechnet.';
+
+  @override
   String get biEvolutionTitle => 'Entwicklung';
 
   @override
@@ -6989,6 +6996,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get biOpenSource => 'Quelle öffnen';
 
   @override
+  String biPaceInvoicesOnly(String change) {
+    return '$change (nur Rechnungen)';
+  }
+
+  @override
   String biPaceVsPrevious(String change) {
     return 'Bei diesem Tempo $change gg. Vorperiode';
   }
@@ -6996,6 +7008,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String biPaceVsYearAgo(String change) {
     return 'Bei diesem Tempo $change gg. Vorjahr';
+  }
+
+  @override
+  String biPaceWithTill(String change) {
+    return '$change (Rechnungen und Kasse)';
   }
 
   @override
@@ -7427,6 +7444,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get biRunningLabel => 'laufend';
 
   @override
+  String get biSalesInvoicesOnly =>
+      'Die Verkäufe darin sind nur die Rechnungen.';
+
+  @override
   String get biSalesKindAccessories => 'Zuschläge';
 
   @override
@@ -7531,6 +7552,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biSalesServiceTitle => 'Umsatz nach Leistung';
+
+  @override
+  String get biSalesTillCurrency =>
+      'Ein Beleg der Kasse lautet auf eine andere Währung; Beträge in verschiedenen Währungen werden nicht addiert, daher wird keiner angezeigt.';
+
+  @override
+  String get biSalesTillLines =>
+      'Die Positionen eines Belegs der Kasse fehlen oder ergeben nicht seine Summe. Was ohne Steuer verkauft wurde, lässt sich daraus nicht lesen, daher wird kein Betrag angezeigt.';
+
+  @override
+  String get biSalesWithTill =>
+      'Die Verkäufe darin sind die Rechnungen und die Verkäufe an der Kasse, abzüglich Korrekturen. Eine an der Kasse bezahlte Rechnung zählt einmal, als Rechnung.';
 
   @override
   String get biSeatCentre => 'der gesamten Platzzeit';

@@ -2326,8 +2326,8 @@
   "@baseRoleUser": {
     "description": "the mandatory base role"
   },
-  "biAfterDepreciationDefinition": "Lo facturado menos los gastos de explotación registrados, menos la amortización contable de los mismos meses. Solo se muestra cuando esa amortización es conocida.",
-  "biAfterDepreciationTitle": "Facturado menos gastos de explotación y amortización",
+  "biAfterDepreciationDefinition": "Las ventas menos los gastos de explotación registrados, menos la amortización contable de los mismos meses. Solo se muestra cuando esa amortización es conocida.",
+  "biAfterDepreciationTitle": "Ventas menos gastos de explotación y amortización",
   "biAllocationBasis": "{direct} directo, {shared} compartido, {unallocated} sin repartir",
   "biAllocationConflicts": "{count, plural, one{1 línea la reclaman dos reglas, o una regla y el lugar que nombra, y queda sin repartir mientras sigan ambos.} other{{count} líneas las reclaman dos reglas, o una regla y el lugar que nombran, y quedan sin repartir mientras sigan ambos.}}",
   "biAllocationDefinition": "Los gastos de explotación de los meses, cada línea de coste repartida una sola vez entre plantas, oficinas, mesas y puestos según la regla vigente en la fecha de su documento, por el mayor resto al céntimo, de modo que un trimestre es la suma de sus meses. Una línea que nombra su recurso cuenta en él; una que solo nombra su sede y que ninguna regla reparte cuenta en la sede. Directo, compartido y sin repartir suman siempre los gastos de explotación.",
@@ -2636,7 +2636,7 @@
       }
     }
   },
-  "biContributionDefinition": "Las ventas facturadas de los meses, sin impuestos (los abonos se restan), menos los gastos de explotación registrados de los mismos meses.",
+  "biContributionDefinition": "Lo vendido en los meses, sin impuestos (los abonos y las correcciones se restan), menos los gastos de explotación registrados de los mismos meses.",
   "@biContributionDefinition": {
     "description": "#2582 cost figures"
   },
@@ -2644,7 +2644,7 @@
   "@biContributionNotProfit": {
     "description": "#2582 cost figures"
   },
-  "biContributionTitle": "Facturado menos gastos de explotación registrados",
+  "biContributionTitle": "Ventas menos gastos de explotación registrados",
   "@biContributionTitle": {
     "description": "#2582 cost figures"
   },
@@ -3412,6 +3412,8 @@
   "@biEditorWidth": {
     "description": "#2580 BI report editor"
   },
+  "biEstimateInvoicesOnly": "Calculado solo a partir de las facturas.",
+  "biEstimateWithTill": "Calculado a partir de las facturas y las ventas en la caja.",
   "biEvolutionTitle": "Evolución",
   "@biEvolutionTitle": {
     "description": "Business analytics dashboard: biEvolutionTitle"
@@ -3632,8 +3634,10 @@
     "description": "Business analytics dashboard: biOnPace"
   },
   "biOpenSource": "Abrir la fuente",
+  "biPaceInvoicesOnly": "{change} (solo facturas)",
   "biPaceVsPrevious": "A este ritmo {change} vs periodo anterior",
   "biPaceVsYearAgo": "A este ritmo {change} vs año pasado",
+  "biPaceWithTill": "{change} (facturas y caja)",
   "biPastBasis": "Recalculado con los datos disponibles hoy, no con los conocidos entonces.",
   "biPdfEstimateNote": "Las líneas discontinuas y las bandas sombreadas son estimaciones de periodos pasados, no mediciones.",
   "@biPdfEstimateNote": {
@@ -4033,6 +4037,7 @@
   "@biRunningLabel": {
     "description": "Business analytics dashboard: biRunningLabel"
   },
+  "biSalesInvoicesOnly": "Las ventas que contiene son solo las facturas.",
   "biSalesKindAccessories": "Suplementos",
   "biSalesKindAdjustment": "Ajustes",
   "biSalesKindBasis": "{gross} con IVA, {lines} líneas en {invoices} facturas",
@@ -4056,6 +4061,9 @@
   "biSalesServiceBasis": "{count, plural, one{1 servicio y paquete} other{{count} servicios y paquetes}}",
   "biSalesServiceDefinition": "Las líneas de servicios y paquetes de las facturas del periodo, sin IVA, por la descripción con la que se vendieron.",
   "biSalesServiceTitle": "Ventas por servicio",
+  "biSalesTillCurrency": "Un recibo de la caja está en otra moneda; los importes en monedas distintas no se suman, así que no se muestra ninguno.",
+  "biSalesTillLines": "Las líneas de un recibo de la caja faltan o no suman su total. No se puede leer lo vendido sin impuestos, así que no se muestra ningún importe.",
+  "biSalesWithTill": "Las ventas que contiene son las facturas y las ventas en la caja, menos las correcciones. Una factura pagada en la caja cuenta una vez, como factura.",
   "biSeatCentre": "del tiempo total de puestos",
   "@biSeatCentre": {
     "description": "Business analytics dashboard: biSeatCentre"

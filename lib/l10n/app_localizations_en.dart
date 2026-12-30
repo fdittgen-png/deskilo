@@ -5349,11 +5349,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biAfterDepreciationDefinition =>
-      'Invoiced less recorded operating costs, less the book depreciation of the same months. Shown only when that depreciation is known.';
+      'Sales less recorded operating costs, less the book depreciation of the same months. Shown only when that depreciation is known.';
 
   @override
   String get biAfterDepreciationTitle =>
-      'Invoiced less operating costs and depreciation';
+      'Sales less operating costs and depreciation';
 
   @override
   String biAllocationBasis(String direct, String shared, String unallocated) {
@@ -5742,14 +5742,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biContributionDefinition =>
-      'The invoiced sales of the months, net of their tax (credit notes subtract), less the recorded operating costs of the same months.';
+      'What was sold in the months, net of tax (credit notes and corrections subtract), less the recorded operating costs of the same months.';
 
   @override
   String get biContributionNotProfit =>
       'Not a profit: no depreciation or payroll is in it, and only the bank charges you recorded are.';
 
   @override
-  String get biContributionTitle => 'Invoiced less recorded operating costs';
+  String get biContributionTitle => 'Sales less recorded operating costs';
 
   @override
   String get biCostsOperatingDefinition =>
@@ -6542,6 +6542,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biEditorWidth => 'Width';
 
   @override
+  String get biEstimateInvoicesOnly => 'Drawn from invoices only.';
+
+  @override
+  String get biEstimateWithTill =>
+      'Drawn from the invoices and the sales at the till.';
+
+  @override
   String get biEvolutionTitle => 'Evolution';
 
   @override
@@ -6914,6 +6921,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biOpenSource => 'Open the source';
 
   @override
+  String biPaceInvoicesOnly(String change) {
+    return '$change (invoices only)';
+  }
+
+  @override
   String biPaceVsPrevious(String change) {
     return 'At this pace $change vs previous period';
   }
@@ -6921,6 +6933,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String biPaceVsYearAgo(String change) {
     return 'At this pace $change vs last year';
+  }
+
+  @override
+  String biPaceWithTill(String change) {
+    return '$change (invoices and till)';
   }
 
   @override
@@ -7349,6 +7366,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biRunningLabel => 'running';
 
   @override
+  String get biSalesInvoicesOnly => 'The sales in it are the invoices only.';
+
+  @override
   String get biSalesKindAccessories => 'Supplements';
 
   @override
@@ -7453,6 +7473,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biSalesServiceTitle => 'Sales by service';
+
+  @override
+  String get biSalesTillCurrency =>
+      'A receipt of the till is in another currency; amounts in different currencies are not added, so none is shown.';
+
+  @override
+  String get biSalesTillLines =>
+      'The lines of a receipt of the till are missing or do not make up its total. What was sold without tax cannot be read from it, so no amount is shown.';
+
+  @override
+  String get biSalesWithTill =>
+      'The sales in it are the invoices and the sales at the till, less corrections. An invoice paid at the till counts once, as the invoice.';
 
   @override
   String get biSeatCentre => 'of all seat time';

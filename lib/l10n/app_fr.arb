@@ -2326,8 +2326,8 @@
   "@baseRoleUser": {
     "description": "the mandatory base role"
   },
-  "biAfterDepreciationDefinition": "Le facturé moins les charges d'exploitation enregistrées, moins les amortissements comptables des mêmes mois. Affiché seulement quand ces amortissements sont connus.",
-  "biAfterDepreciationTitle": "Facturé moins charges d'exploitation et amortissements",
+  "biAfterDepreciationDefinition": "Les ventes moins les charges d'exploitation enregistrées, moins les amortissements comptables des mêmes mois. Affiché seulement quand ces amortissements sont connus.",
+  "biAfterDepreciationTitle": "Ventes moins charges d'exploitation et amortissements",
   "biAllocationBasis": "{direct} direct, {shared} partagé, {unallocated} non réparti",
   "biAllocationConflicts": "{count, plural, one{{count} ligne est revendiquée par deux règles, ou par une règle et le lieu qu'elle nomme, et reste non répartie tant que les deux demeurent.} other{{count} lignes sont revendiquées par deux règles, ou par une règle et le lieu qu'elles nomment, et restent non réparties tant que les deux demeurent.}}",
   "biAllocationDefinition": "Les charges d'exploitation des mois, chaque ligne de coût répartie une seule fois entre niveaux, bureaux, postes et places selon la règle en vigueur à la date de son document, au plus fort reste au centime près, de sorte qu'un trimestre est la somme de ses mois. Une ligne qui nomme sa ressource y est comptée ; une ligne qui ne nomme que son site et qu'aucune règle ne répartit est comptée sur le site. Direct, partagé et non réparti font toujours le total des charges d'exploitation.",
@@ -2636,7 +2636,7 @@
       }
     }
   },
-  "biContributionDefinition": "Les ventes facturées des mois, hors taxe (les avoirs se déduisent), moins les charges d'exploitation enregistrées des mêmes mois.",
+  "biContributionDefinition": "Ce qui a été vendu pendant les mois, hors taxe (les avoirs et les corrections se déduisent), moins les charges d'exploitation enregistrées des mêmes mois.",
   "@biContributionDefinition": {
     "description": "#2582 cost figures"
   },
@@ -2644,7 +2644,7 @@
   "@biContributionNotProfit": {
     "description": "#2582 cost figures"
   },
-  "biContributionTitle": "Facturé moins charges d'exploitation enregistrées",
+  "biContributionTitle": "Ventes moins charges d'exploitation enregistrées",
   "@biContributionTitle": {
     "description": "#2582 cost figures"
   },
@@ -3412,6 +3412,8 @@
   "@biEditorWidth": {
     "description": "#2580 BI report editor"
   },
+  "biEstimateInvoicesOnly": "Calculé à partir des factures seulement.",
+  "biEstimateWithTill": "Calculé à partir des factures et des ventes à la caisse.",
   "biEvolutionTitle": "Évolution",
   "@biEvolutionTitle": {
     "description": "Business analytics dashboard: biEvolutionTitle"
@@ -3632,8 +3634,10 @@
     "description": "Business analytics dashboard: biOnPace"
   },
   "biOpenSource": "Ouvrir la source",
+  "biPaceInvoicesOnly": "{change} (factures seulement)",
   "biPaceVsPrevious": "À ce rythme {change} vs période précédente",
   "biPaceVsYearAgo": "À ce rythme {change} vs l'an dernier",
+  "biPaceWithTill": "{change} (factures et caisse)",
   "biPastBasis": "Recalculé à partir des données disponibles aujourd’hui, et non des seules données connues à l’époque.",
   "biPdfEstimateNote": "Les lignes en pointillés et les zones ombrées sont des estimations tirées des périodes passées, pas des mesures.",
   "@biPdfEstimateNote": {
@@ -4033,6 +4037,7 @@
   "@biRunningLabel": {
     "description": "Business analytics dashboard: biRunningLabel"
   },
+  "biSalesInvoicesOnly": "Les ventes comprises sont uniquement les factures.",
   "biSalesKindAccessories": "Suppléments",
   "biSalesKindAdjustment": "Ajustements",
   "biSalesKindBasis": "{gross} TTC, {lines} lignes sur {invoices} factures",
@@ -4056,6 +4061,9 @@
   "biSalesServiceBasis": "{count, plural, one{{count} service et forfait} other{{count} services et forfaits}}",
   "biSalesServiceDefinition": "Les lignes de services et de forfaits des factures de la période, hors TVA, par le libellé sous lequel elles ont été vendues.",
   "biSalesServiceTitle": "Ventes par service",
+  "biSalesTillCurrency": "Un ticket de la caisse est dans une autre devise ; des montants de devises différentes ne s'additionnent pas, aucun n'est donc affiché.",
+  "biSalesTillLines": "Les lignes d'un ticket de la caisse manquent ou ne donnent pas son total. Le montant vendu hors taxe ne peut pas y être lu, aucun montant n'est donc affiché.",
+  "biSalesWithTill": "Les ventes comprises sont les factures et les ventes à la caisse, moins les corrections. Une facture payée à la caisse compte une seule fois, comme facture.",
   "biSeatCentre": "du temps total des places",
   "@biSeatCentre": {
     "description": "Business analytics dashboard: biSeatCentre"
