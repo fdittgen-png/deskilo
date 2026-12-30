@@ -7,6 +7,9 @@ import { personIn } from './people.mjs';
 import { table } from './reader.mjs';
 import { ownerOf } from './standing.mjs';
 
+/** The number of an order or of an invoice in the words of a page. */
+const NUMBER = /\b[A-Z]{2,}-\d{4}-\d+\b/;
+
 /** The usual rate, which the prices of a business that charges VAT have in them. */
 const USUAL_RATE = 1.2;
 
@@ -31,6 +34,11 @@ export function priceOf({ gross, quantity }, plan) {
   return net.toFixed(2);
 }
 
+/** Chooses the usual rate for a purchase; who charges no VAT deducts none and is not asked. */
+async function chooseRate(app, field, plan) {
+  if (plan.outfit.identity?.vatId) await app.choose(field, 'Standard 20 %', { nth: -1 });
+}
+
 /** The order for goods that belongs to [line], from the lines [all] of the same day and business. */
 const orderOf = (all, line) => all.find((l) => l.kind === 'PO' && l.link === line.link);
 
@@ -43,13 +51,22 @@ async function openOrder(app, t, number) {
   await app.tap(number);
 }
 
+/** The order at [supplier] in the list of the orders that no line of [all] has, or null: this day's is the only new one. */
+async function orderThere(app, t, book, all, supplier) {
+  await open(app, [t('navPurchasesGroup')], t('purchaseOrdersTitle'));
+  await app.idle();
+  const known = all.map((l) => book.of(l.id)?.gave?.number).filter(Boolean);
+  const row = (await app.words()).find((line) => line.includes(supplier) && !known.some((number) => line.includes(number)));
+  return row ? { number: NUMBER.exec(row)?.[0] } : null;
+}
+
 /** Orders the goods of [line] at their supplier and marks the order as sent. */
-export async function order(context, { line, plan }) {
+export async function order(context, { line, plan, all }) {
   const { book, t, file } = context;
   const goods = goodsOf(file, line);
   const owner = await ownerOf(context, plan);
   await book.once(line.id, {
-    look: byHand(line),
+    look: () => owner.step('looks whether the order is there', (app) => orderThere(app, t, book, all, goods.supplier)),
     act: () => owner.step('orders ' + goods.quantity + ' of "' + goods.item + '" at "' + goods.supplier + '"', async (app) => {
       await open(app, [t('navPurchasesGroup')], t('purchaseOrdersTitle'));
       await app.tap(t('purchaseOrderNew'));
@@ -57,9 +74,10 @@ export async function order(context, { line, plan }) {
       await app.choose(t('purchaseOrderItem'), goods.item, { nth: -1 });
       await app.fill(t('purchasesQuantity'), goods.quantity, { nth: -1 });
       await app.fill(t('purchaseOrderColumnPrice'), priceOf(goods, plan), { nth: -1 });
+      await chooseRate(app, t('purchaseOrderSummaryVat'), plan);
       await app.tap(t('purchaseOrderSaveSent'));
       await app.see(t('purchaseOrderReceive'));
-      const number = /\b[A-Z]{2,}-\d{4}-\d+\b/.exec((await app.words()).join('\n'))?.[0];
+      const number = NUMBER.exec((await app.words()).join('\n'))?.[0];
       if (!number) throw new Error('the page of the order shows no number');
       return { number };
     }),
@@ -125,6 +143,7 @@ export async function bill(context, { line, plan, all }) {
           await app.choose(t('purchaseBillOptional', { label: t('purchasesSupplier') }), doc.Seller);
           await app.fill(t('purchasesReference'), doc.ID);
           await app.fill(t('purchasesGross'), Number(doc.EUR).toFixed(2));
+          await chooseRate(app, t('expenseVatRate'), plan);
           await app.tap(t('purchaseBillMore'));
           await app.fill(t('purchasesDescription'), doc.Description);
           await app.tap(t('purchasesSave'));
@@ -140,17 +159,48 @@ export async function bill(context, { line, plan, all }) {
   });
 }
 
+/** The number of the invoice whose page is open, once it is there. */
+async function numberShown(app, t) {
+  const words = new RegExp(t('billInvoiceCard', { number: '' }).trim() + ' (' + NUMBER.source.replaceAll('\\b', '') + ')');
+  for (let i = 0; i < 40; i++) {
+    const number = words.exec((await app.words()).join('\n'))?.[1];
+    if (number) return number;
+    await app.sleep(500);
+  }
+  throw new Error('the page shows no number of the invoice');
+}
+
 /** Issues the invoice that [line] names to its customer; the number of the scenario stands in its text. */
 export async function invoice(context, { line, plan }) {
   const { book, t, file } = context;
   const doc = documentOf(file, line);
   const customer = personIn(file, plan.id, doc.Buyer)?.name ?? doc.Buyer;
   const owner = await ownerOf(context, plan);
+  const listed = (app) => open(app, [t('uxNavSales')], t('featureInvoicing'));
   await book.once(line.id, {
-    look: byHand(line),
+    look: () => owner.step('looks whether the invoice ' + doc.ID + ' is there', async (app) => {
+      await listed(app);
+      await app.idle();
+      if (!(await app.words()).some((words) => words.includes(customer))) return null;
+      await app.tap(customer);
+      await app.idle();
+      const theirs = new Set((await app.words()).filter((words) => words.startsWith('button: ')).map((words) => NUMBER.exec(words)?.[0]).filter(Boolean));
+      for (const number of theirs) {
+        await app.tap(number);
+        await numberShown(app, t);
+        if ((await app.words()).some((words) => words.includes(doc.ID))) return { number };
+        await listed(app);
+        await app.tap(customer);
+        await app.idle();
+      }
+      return null; // whatever is there names other documents of the scenario
+    }),
     act: () => owner.step('issues the invoice ' + doc.ID + ' to "' + customer + '"', async (app) => {
-      await open(app, [t('uxNavSales')], t('featureInvoicing'));
-      await app.tap(t('invoiceCreate'));
+      await listed(app);
+      await app.idle();
+      // the empty list says "New invoice", one with invoices in it only "New"
+      if (await app.has(t('invoiceCreate'))) await app.tap(t('invoiceCreate'));
+      else await app.tap(t('customerFiguresNew'), { exact: true });
       await app.idle();
       if (await app.has(t('invoiceNewGoodsOrServices'))) await app.tap(t('invoiceNewGoodsOrServices')); // asked only when a month can be billed too
       await app.choose(t('invoicingColCustomer'), customer);
@@ -159,15 +209,16 @@ export async function invoice(context, { line, plan }) {
       await app.choose(t('standaloneInvoiceLineUnit'), t('standaloneUnitPiece'), { nth: -1 });
       await app.fill(t('standaloneInvoiceLinePrice'), Number(doc.EUR).toFixed(2), { nth: -1 });
       await app.tap(t('standaloneInvoicePreview'));
-      await app.see(new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(doc.EUR));
+      await app.see(euros(Math.round(Number(doc.EUR) * 100)));
       await app.tap(t('standaloneInvoiceIssue'));
-      const said = await app.see(t('standaloneInvoiceIssued', { number: '' }).split('  ')[0].trim());
-      const number = /\b[A-Z]{2,}-\d{4}-\d+\b/.exec(said.text + '\n' + (await app.words()).join('\n'))?.[0];
-      if (!number) throw new Error('the page shows no number of the invoice');
-      return { number };
+      await app.idle();
+      return { number: await numberShown(app, t) };
     }),
   });
 }
+
+/** [cents] as the app writes them. */
+const euros = (cents) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(cents / 100);
 
 /** The line that made the invoice which [line] pays. */
 const invoicedBy = (file, plan, line) => table(file, 'Calendar')
@@ -212,8 +263,7 @@ export async function match(context, { line, plan, all }) {
     act: async () => {
       const owner = await ownerOf(context, plan);
       await owner.step('confirms ' + matches.length + ' sure matches', async (app) => {
-        const total = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(cents / 100);
-        const confirm = t('bankSureConfirm', { count: matches.length, total });
+        const confirm = t('bankSureConfirm', { count: matches.length, total: euros(cents) });
         await app.tap(confirm);
         await app.see(t('bankBatchTitle'));
         await app.tap(confirm); // the question's own button says the same
