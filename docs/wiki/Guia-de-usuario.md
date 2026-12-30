@@ -2730,6 +2730,7 @@ Quiere saber cómo va el mes: lo que ha usado, lo que cuesta y lo que queda por 
 **Conviene saber**
 
 - Una mañana o una tarde reservada cuenta como media jornada, por lo que puede ver valores como 0,5 días.
+- Cuando una factura cubre el mes, el saldo es lo que sus facturas todavía piden más lo que usted ha usado y no está aún en ninguna factura. Si hay las dos cosas, la página nombra cada una con su importe.
 - Sin plan, la página dice **No tiene ningún plan** y no muestra cuota mensual ni medias jornadas, solo el saldo y lo que ha usado.
 - La tarjeta indica también la regla de su plan. Con pago por uso muestra siempre la tarifa de los días extra; con las otras dos reglas le indica que pida más a un administrador o compre un paquete cuando haya usado todos sus días.
 - Una línea marcada «pendiente de validación» espera a que alguien la confirme y todavía no se cuenta.
@@ -7767,7 +7768,7 @@ Usted elige el día en que está una empresa de prueba, para ver un fin de mes o
 5. Si un día se detiene, corrija la causa y pulse **Volver a intentar el día**.
 6. Pulse **Volver a la hora real** al terminar. Las facturas y las reservas conservan su fecha.
 
-Todos en la empresa ven la fecha en la parte superior de cada página. Una empresa que tuvo una fecha elegida sigue siendo de prueba.
+Todos en la empresa ven la fecha en la parte superior de cada página. Una empresa que tuvo una fecha elegida sigue siendo de prueba. Desde ahí el propietario también vuelve a la hora real. Las facturas, los pedidos, los pagos en línea y las reservas dicen cuándo se crearon en realidad, y la lista de cambios dice quién cambió la fecha.
 
 **Véase también:** [Dibujar salas, mesas y asientos](#dibujar-salas-mesas-y-asientos)
 
@@ -10538,7 +10539,7 @@ Sin cronómetro, toque **Registrar tiempo** junto a **Mi tiempo** y rellene el m
 - **Solo en este dispositivo.** El cronómetro se queda en el dispositivo en el que lo empezó y sigue con la aplicación cerrada. **Empezar** y **Detener** no necesitan conexión; **Guardar**, sí.
 - **Descartar** elimina para siempre un tiempo que no ha guardado.
 - **Antes de guardar.** Nadie más ve ese tiempo, y no cuenta.
-- **Quién puede registrar.** **Tiempo** está en el menú mientras **Tiempo de los miembros** esté activado en [Funciones](https://fdittgen-png.github.io/deskilo/#/features), para quien tiene el derecho **Anotar el propio tiempo en proyectos**. El formulario ofrece los proyectos abiertos cuyo equipo le nombra. Si dice que falta su tarifa, pregunte a quien lleva el proyecto.
+- **Quién puede registrar.** **Tiempo** está en el menú mientras **Tiempo de los miembros** esté activado en [Funciones](https://fdittgen-png.github.io/deskilo/#/features), para quien tiene el derecho **Anotar el propio tiempo en proyectos**. El formulario ofrece los proyectos abiertos cuyo equipo le nombra. Si dice que falta su tarifa, pregunte a quien lleva el proyecto. Si usted mismo emite facturas, no tiene que pedírselo a nadie: si ningún proyecto abierto le nombra, **Añadirme** en la página le incorpora a uno con su tarifa, o **Nuevo proyecto** crea el primero. Si solo falta la tarifa, el formulario ofrece **Fijar tarifa**, y lo que escribió o cronometró se conserva.
 - **Una sala para su trabajo.** **Reservar un espacio** en la página **Tiempo** abre la [página de reserva](#reservar-una-plaza); su reserva figura después en **Mis tareas**. **Vincular esta reserva a un proyecto** hace lo mismo con una reserva anterior. El tiempo que registre a partir de ella toma el día y el horario de la reserva.
 - **Lo que el formulario rechaza.** Un día que aún no ha llegado, un día fuera de las fechas del proyecto y más de 24 horas en una entrada. Lo dice en el campo, antes de enviar nada.
 - **Hasta que se acepta.** En **Mi tiempo** dice **A la espera de una decisión**; **Retirar** se lo devuelve. Un tiempo rechazado, o que nadie responde en siete días, también vuelve a usted: dice **Aún no cuenta: corríjalo o quítelo**, con el motivo si se dio alguno. Toque **Corregir y volver a enviar** o **Quitar**: hasta entonces no cuenta.
@@ -11258,7 +11259,7 @@ Quiere el lado de compras del análisis: lo que el espacio gastó, todavía debe
 **Pasos**
 
 1. Abra [Análisis de negocio](https://fdittgen-png.github.io/deskilo/#/bi) y elija los meses.
-2. Lea **Gastos de explotación (registrados)**, **Facturado menos gastos de explotación registrados**, **Amortización contable (registrada)** y **Equipamiento adquirido (activado)**.
+2. Lea **Gastos de explotación (registrados)**, **Ventas menos gastos de explotación registrados**, **Amortización contable (registrada)** y **Equipamiento adquirido (activado)**.
 3. Lea **Pagado (registrado)**, **Pendiente de facturar (contratos)** y **Previsto a pagar (debido + contratos)** para la tesorería.
 4. Lea **Costes compartidos por recurso**, y toque **Reglas de reparto** para decir cómo se reparte una categoría de compra entre plantas y despachos.
 5. En una regla, elija la **Categoría de compra** (o **Una línea de compra**), los **Pesos (números enteros; vacío o 0: sin parte)**, la **Base (por qué estos pesos)** y **Vigente desde**, y guarde. **Detener la regla** la termina a partir de este mes.
@@ -11267,7 +11268,9 @@ Quiere el lado de compras del análisis: lo que el espacio gastó, todavía debe
 
 - Una regla puede nombrar una **sede** entera, no solo una planta, una sala, una mesa o un puesto. La parte de la sede va a sus salas a partes iguales, al céntimo; una sala que además tiene su propio peso recibe las dos. Una planta que no nombra ninguna sede cuenta para la sede predeterminada. Para repartir de otro modo el alquiler de un edificio, por ejemplo por superficie, quite la sede de la regla y dé un peso a cada sala.
 - Una sede sin ninguna sala conserva su parte. En las líneas detrás de los importes figura bajo la sede, con la regla que la dejó ahí. Las salas de una sede son las del plano de hoy, también para los meses anteriores.
-- Las cifras dicen lo que cuentan. **Facturado menos gastos de explotación registrados** no es un beneficio: no incluye amortizaciones ni nóminas, y de las comisiones bancarias solo las que registró. **Pagado (registrado)** son pagos registrados, no un saldo bancario conciliado. Debajo, la tarjeta dice cuánto confirmó el banco: la parte de esos pagos que llevan las líneas bancarias importadas, contada en el mes en que se declaró cada pago, aunque el banco lo haya contabilizado después. Un pago devuelto no está confirmado.
+- Las cifras dicen lo que cuentan. **Ventas menos gastos de explotación registrados** no es un beneficio: no incluye amortizaciones ni nóminas, y de las comisiones bancarias solo las que registró. **Pagado (registrado)** son pagos registrados, no un saldo bancario conciliado. Debajo, la tarjeta dice cuánto confirmó el banco: la parte de esos pagos que llevan las líneas bancarias importadas, contada en el mes en que se declaró cada pago, aunque el banco lo haya contabilizado después. Un pago devuelto no está confirmado.
+- Como ventas cuentan ahí sus facturas y las ventas en su caja, menos los abonos y las correcciones, todo sin impuestos. Una venta en la caja cuenta el día de su recibo. Una factura pagada en la caja cuenta una vez, como factura. Si un recibo está en otra moneda, o sus líneas no suman su total, la cifra queda vacía y la tarjeta dice por qué. Los artículos que compra son gastos del mes de la compra, no del mes en que los vende.
+- **Una estimación dice de dónde sale.** Detrás del ritmo del mes en curso y de la proyección se indica qué ventas contienen: **Calculado solo a partir de las facturas.** o **Calculado a partir de las facturas y las ventas en la caja.** Las tarjetas del resumen lo dicen entre paréntesis. **Facturado** nunca contiene lo que vendió la caja; eso figura debajo, en una línea propia.
 - La amortización solo se conoce si los valores contables confirmados por su asesor cubren exactamente los meses elegidos; si no, es desconocida, nunca 0.
 - Un coste que ninguna regla reparte queda sin asignar, nunca dividido a partes iguales. El reparto es un análisis: no se factura a ningún miembro ni cambia ningún documento.
 - Cada línea de coste se reparte una sola vez: un trimestre es, al céntimo, la suma de sus meses. Una línea de compra que nombra su mesa, su despacho o su planta cuenta allí antes de cualquier regla de categoría; una que solo nombra su sede y que ninguna regla reparte cuenta en la sede. **Líneas detrás de los importes** abre, para cada recurso y cada sede, las líneas de coste que forman su importe, con la regla y la revisión que repartieron cada una.
@@ -11675,7 +11678,7 @@ Su servidor hace una parte del trabajo por sí mismo, a horas fijas: recordatori
 
 **Pasos**
 
-1. Abra **Diagnóstico** y luego **Tareas**. Las que alguien debe mirar están en **Para revisar**, las demás en **Nada que hacer**. Cada una dice qué hace, cuándo se ejecutó por última vez y, si lleva la cuenta, cuánto ha hecho.
+1. Abra **Diagnóstico** y luego **Tareas**. Las que alguien debe mirar están en **Para revisar**, las demás en **Nada que hacer**. Cada una dice qué hace, cuándo se ejecutó por última vez y, si lleva la cuenta, cuánto ha hecho. Una empresa de prueba cuya fecha elegida se quedó parada en un día aparece encima; púlsela para abrir su página de la fecha.
 2. Busque en esta tabla lo que dice la tarea:
 
 | Lo que dice | Lo que significa | Qué hacer |

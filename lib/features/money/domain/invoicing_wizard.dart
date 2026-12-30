@@ -7,6 +7,9 @@ import '../../events/domain/workspace_event.dart';
 import 'billing_rules.dart';
 import 'invoice_balance.dart';
 import 'invoice_queries.dart' show LeftMonth;
+import 'month_unbilled.dart';
+
+export 'month_unbilled.dart' show lineBelongsTo;
 
 /// #827 — the invoicing wizard's pure side: which RUN the calendar
 /// calls for, which PERIOD and invoice KIND it works on, and the plan of
@@ -69,17 +72,6 @@ WizardRun suggestedRun(DateTime now, BillingRules rules) {
   final startFrom = advanceStart < 20 ? advanceStart : 20;
   return now.day >= startFrom ? WizardRun.startOfMonth : WizardRun.endOfMonth;
 }
-
-/// Whether [line] belongs to [kind]'s document — the server's own split
-/// (`invoice_lines_for`, 0142): subscription lines alone, or everything
-/// else.
-bool lineBelongsTo(InvoiceLine line, InvoiceKind kind) => switch (kind) {
-      InvoiceKind.subscription => line.kind == 'subscription',
-      InvoiceKind.usage => line.kind != 'subscription',
-      InvoiceKind.full || InvoiceKind.settlement => true,
-      // #3730 — a kind this app does not know claims no line.
-      InvoiceKind.unknown => false,
-    };
 
 /// #4947 -- what of [period] is still to invoice for [memberId], by the server's own rule (create_invoice, DKI07: a
 /// month's non-voided invoice refuses another of its kind and a full one; a full one refuses every other): the whole

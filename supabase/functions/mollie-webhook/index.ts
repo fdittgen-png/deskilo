@@ -26,6 +26,7 @@
 // before the payment never hides it, and a report that was missed heals with
 // the next one.
 
+import { chosenDateStop } from "../_shared/chosen_date.ts";
 import { env as readEnv, KEYS } from "../_shared/config.ts";
 import { configOf } from "../_shared/webhook_guard.ts";
 import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2";
@@ -165,6 +166,8 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
     logLine("info", FN, "not_configured_for_workspace", { workspace_id: intent.workspace_id });
     return respond("not_configured", 200);
   }
+  // With a chosen date a live key asks nobody; the provider sends its message again, and in real time it is taken.
+  if (await chosenDateStop(FN, admin, intent.workspace_id, settleProvider)) return respond("chosen_date", 503);
 
   let payment: Record<string, unknown>;
   try {

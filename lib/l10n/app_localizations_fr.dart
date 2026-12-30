@@ -5487,11 +5487,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get biAfterDepreciationDefinition =>
-      'Le facturé moins les charges d\'exploitation enregistrées, moins les amortissements comptables des mêmes mois. Affiché seulement quand ces amortissements sont connus.';
+      'Les ventes moins les charges d\'exploitation enregistrées, moins les amortissements comptables des mêmes mois. Affiché seulement quand ces amortissements sont connus.';
 
   @override
   String get biAfterDepreciationTitle =>
-      'Facturé moins charges d\'exploitation et amortissements';
+      'Ventes moins charges d\'exploitation et amortissements';
 
   @override
   String biAllocationBasis(String direct, String shared, String unallocated) {
@@ -5883,7 +5883,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get biContributionDefinition =>
-      'Les ventes facturées des mois, hors taxe (les avoirs se déduisent), moins les charges d\'exploitation enregistrées des mêmes mois.';
+      'Ce qui a été vendu pendant les mois, hors taxe (les avoirs et les corrections se déduisent), moins les charges d\'exploitation enregistrées des mêmes mois.';
 
   @override
   String get biContributionNotProfit =>
@@ -5891,7 +5891,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get biContributionTitle =>
-      'Facturé moins charges d\'exploitation enregistrées';
+      'Ventes moins charges d\'exploitation enregistrées';
 
   @override
   String get biCostsOperatingDefinition =>
@@ -6690,6 +6690,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get biEditorWidth => 'Largeur';
 
   @override
+  String biEstimateInvoicesOnly(String estimate) {
+    return '$estimate Calculé à partir des factures seulement.';
+  }
+
+  @override
+  String biEstimateWithTill(String estimate) {
+    return '$estimate Calculé à partir des factures et des ventes à la caisse.';
+  }
+
+  @override
   String get biEvolutionTitle => 'Évolution';
 
   @override
@@ -7066,6 +7076,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get biOpenSource => 'Ouvrir la source';
 
   @override
+  String biPaceInvoicesOnly(String change) {
+    return '$change (factures seulement)';
+  }
+
+  @override
   String biPaceVsPrevious(String change) {
     return 'À ce rythme $change vs période précédente';
   }
@@ -7073,6 +7088,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String biPaceVsYearAgo(String change) {
     return 'À ce rythme $change vs l\'an dernier';
+  }
+
+  @override
+  String biPaceWithTill(String change) {
+    return '$change (factures et caisse)';
   }
 
   @override
@@ -7506,6 +7526,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get biRunningLabel => 'en cours';
 
   @override
+  String get biSalesInvoicesOnly =>
+      'Les ventes comprises sont uniquement les factures.';
+
+  @override
   String get biSalesKindAccessories => 'Suppléments';
 
   @override
@@ -7611,6 +7635,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get biSalesServiceTitle => 'Ventes par service';
+
+  @override
+  String get biSalesTillCurrency =>
+      'Un ticket de la caisse est dans une autre devise ; des montants de devises différentes ne s’additionnent pas, aucun n’est donc affiché.';
+
+  @override
+  String get biSalesTillLines =>
+      'Les lignes d’un ticket de la caisse manquent ou ne donnent pas son total. Le montant vendu hors taxe ne peut pas y être lu, aucun montant n’est donc affiché.';
+
+  @override
+  String get biSalesWithTill =>
+      'Les ventes comprises sont les factures et les ventes à la caisse, moins les corrections. Une facture payée à la caisse compte une seule fois, comme facture.';
 
   @override
   String get biSeatCentre => 'du temps total des places';
@@ -8168,6 +8204,35 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get billPackages => 'Forfaits de jours';
+
+  @override
+  String billPartDocuments(String amount) {
+    return 'Reste à payer sur les factures : $amount';
+  }
+
+  @override
+  String billPartNotAssigned(String amount) {
+    return 'Paiements et crédits pas encore utilisés pour une facture : $amount';
+  }
+
+  @override
+  String billPartNotInvoiced(String amount) {
+    return 'Pas encore facturé : $amount';
+  }
+
+  @override
+  String billPartRefund(String amount) {
+    return 'À rembourser sur les avoirs : $amount';
+  }
+
+  @override
+  String get billPartUnread =>
+      'Ce qui a été utilisé ce mois-ci et n’est pas encore facturé n’a pas pu être lu : aucun montant n’est affiché.';
+
+  @override
+  String billPartWaiting(String amount) {
+    return 'Payé et en attente d’approbation, encore compté comme à payer : $amount';
+  }
 
   @override
   String billParticipation(String pct) {
@@ -40949,6 +41014,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get memberTermsTitle => 'Changements programmés';
 
   @override
+  String get memberTimeAddMe => 'M’ajouter';
+
+  @override
+  String get memberTimeAddMeHow =>
+      'Ajoutez-vous à l’un de vos projets ouverts et indiquez à quel tarif votre heure est facturée. Vous pourrez alors saisir votre temps ici.';
+
+  @override
   String get memberTimeAllClosed =>
       'Tous vos projets sont clos. Ils n’acceptent plus de temps.';
 
@@ -40981,8 +41053,19 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous ne pouvez pas encore saisir de temps sur ce projet. La personne qui suit le projet doit d’abord indiquer votre tarif.';
 
   @override
+  String get memberTimeNoRateOwn =>
+      'Votre temps n’a pas encore de tarif sur ce projet. Indiquez à quel tarif votre heure est facturée, puis enregistrez de nouveau.';
+
+  @override
   String get memberTimeNoneHow =>
       'Saisissez le temps passé sur un projet. Vous verrez ensuite ici s’il a été accepté.';
+
+  @override
+  String get memberTimeNoneOpen => 'Aucun projet n’est ouvert';
+
+  @override
+  String get memberTimeNoneOpenHow =>
+      'Créez un projet. Ajoutez-vous ensuite à ce projet et saisissez votre temps ici.';
 
   @override
   String get memberTimeNotSaved => 'Rien n’a été modifié. Veuillez réessayer.';
@@ -55668,7 +55751,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get refusalClockOutside =>
-      'Cette entreprise a une date choisie : rien ne part vers l’administration ni la comptabilité. Revenez d’abord à l’heure réelle.';
+      'Cette entreprise a une date choisie : rien ne part vers l’administration, la comptabilité ni les prestataires de paiement. Revenez d’abord à l’heure réelle.';
 
   @override
   String get refusalClockReal =>
@@ -76503,7 +76586,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get systemDateRealWord => 'Heure réelle';
 
   @override
+  String systemDateReallyMade(String moment) {
+    return 'Créé en réalité le $moment';
+  }
+
+  @override
   String get systemDateReset => 'Revenir à l’heure réelle';
+
+  @override
+  String get systemDateResetAsk =>
+      'Redonner l’heure réelle à cette entreprise ? Ce qui a été créé à la date choisie reste.';
 
   @override
   String get systemDateRowHint =>
@@ -76526,6 +76618,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String systemDateStopped(String day, String job) {
     return 'La journée du $day n’a pas pu être terminée. Cette tâche s’est arrêtée : $job. L’entreprise se trouve à la veille et rien de ce jour n’a été gardé. Corrigez la cause, puis réessayez ce jour.';
   }
+
+  @override
+  String get systemDateStuck => 'Entreprises de test avec une journée bloquée';
 
   @override
   String get systemDateTakenBack => 'Annulée avec le jour';
@@ -76551,6 +76646,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String systemDateWasChanged(String moment) {
     return 'Changée le $moment, heure réelle';
+  }
+
+  @override
+  String systemDateWasChangedBy(String moment, String name) {
+    return 'Changée le $moment, heure réelle, par $name';
+  }
+
+  @override
+  String systemDateWasChangedByGone(String moment) {
+    return 'Changée le $moment, heure réelle, par une personne qui n’est pas dans cette entreprise aujourd’hui';
   }
 
   @override

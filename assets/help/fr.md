@@ -2616,6 +2616,7 @@ Vous voulez savoir où en est le mois : ce que vous avez utilisé, ce que cela c
 **Bon à savoir**
 
 - Une matinée ou un après-midi réservé compte pour une demi-journée : vous pouvez donc voir des valeurs comme 0,5 jour.
+- Quand une facture couvre le mois, le solde est ce que vos factures demandent encore, plus ce que vous avez utilisé et qui n'est encore sur aucune facture. S'il y a les deux, la page nomme chacun avec son montant.
 - Sans formule, la page indique **Vous n'avez pas de formule** et n'affiche ni montant mensuel ni demi-journées, seulement le solde et ce que vous avez utilisé.
 - La carte indique aussi la règle de votre formule. En paiement à l'usage, elle affiche toujours le tarif des jours en plus ; avec les deux autres règles, elle vous invite à demander à un administrateur ou à acheter un forfait une fois tous vos jours utilisés.
 - Une ligne marquée « en attente de validation » attend qu'une personne la confirme et n'est pas encore comptée.
@@ -7425,7 +7426,7 @@ Vous choisissez le jour où se trouve une entreprise de test, pour voir une fin 
 5. Si un jour s’arrête, corrigez la cause et appuyez sur **Réessayer ce jour**.
 6. Appuyez sur **Revenir à l’heure réelle** à la fin. Les factures et les réservations gardent leur date.
 
-Tous ceux qui travaillent dans l’entreprise voient la date en haut de chaque page. Une entreprise qui a eu une date choisie reste une entreprise de test.
+Tous ceux qui travaillent dans l’entreprise voient la date en haut de chaque page. Une entreprise qui a eu une date choisie reste une entreprise de test. De là, le propriétaire revient aussi à l’heure réelle. Les factures, commandes, paiements en ligne et réservations disent quand ils ont été créés en réalité, et la liste des changements dit qui a changé la date.
 
 **Voir aussi:** [Dessiner pièces, tables et places](help:user.space.editor.rooms)
 
@@ -10049,7 +10050,7 @@ Sans chronomètre, touchez **Saisir du temps** à côté de **Mon temps** et rem
 - **Sur cet appareil seulement.** Le chronomètre reste sur l'appareil où vous l'avez démarré et continue quand l'application est fermée. **Démarrer** et **Arrêter** n'ont pas besoin de connexion ; **Enregistrer**, si.
 - **Abandonner** retire définitivement un temps que vous n'avez pas enregistré.
 - **Avant d'enregistrer.** Personne d'autre ne voit ce temps, et il ne compte pas.
-- **Qui peut saisir.** **Temps** figure dans le menu tant que **Temps des membres** est activé sous [Fonctionnalités](app:/features), pour qui a le droit **Saisir son temps sur les projets**. Le formulaire propose les projets ouverts dont l'équipe vous nomme. S'il dit que votre tarif manque, demandez à la personne qui suit le projet.
+- **Qui peut saisir.** **Temps** figure dans le menu tant que **Temps des membres** est activé sous [Fonctionnalités](app:/features), pour qui a le droit **Saisir son temps sur les projets**. Le formulaire propose les projets ouverts dont l'équipe vous nomme. S'il dit que votre tarif manque, demandez à la personne qui suit le projet. Si vous émettez vous-même les factures, vous n'avez personne à solliciter : si aucun projet ouvert ne vous nomme, **M'ajouter** sur la page vous inscrit à l'un d'eux avec votre tarif, ou **Nouveau projet** crée le premier. S'il ne manque que le tarif, le formulaire propose **Définir le tarif**, et ce que vous avez saisi ou chronométré reste.
 - **Une salle pour votre travail.** **Réserver un espace** sur la page **Temps** ouvre la [page de réservation](help:user.reserve.book) ; votre réservation apparaît ensuite sous **Mes tâches**. **Lier cette réservation à un projet** fait de même pour une réservation antérieure. Le temps que vous en saisissez prend son jour et ses horaires de la réservation.
 - **Ce que le formulaire refuse.** Un jour à venir, un jour en dehors des dates du projet et plus de 24 heures dans une saisie. Il le dit au champ, avant tout envoi.
 - **Tant qu'il n'est pas accepté.** Sous **Mon temps**, il indique **En attente d'une décision** ; **Retirer** vous le rend. Un temps refusé, ou resté sept jours sans réponse, vous revient aussi : il indique **Pas encore compté : corrigez-le ou retirez-le**, avec le motif s'il y en a un. Touchez **Corriger et renvoyer** ou **Retirer** : d'ici là, il ne compte pas.
@@ -10708,7 +10709,7 @@ Vous voulez le côté achats de l'analyse : ce que l'espace a dépensé, doit en
 **Étapes**
 
 1. Ouvrez [Analyse d’activité](app:/bi) et choisissez les mois.
-2. Lisez **Charges d'exploitation (enregistrées)**, **Facturé moins charges d'exploitation enregistrées**, **Amortissements comptables (enregistrés)** et **Équipement acquis (immobilisé)**.
+2. Lisez **Charges d'exploitation (enregistrées)**, **Ventes moins charges d'exploitation enregistrées**, **Amortissements comptables (enregistrés)** et **Équipement acquis (immobilisé)**.
 3. Lisez **Payé (enregistré)**, **Reste à facturer (contrats)** et **À payer attendu (dû + contrats)** pour la trésorerie.
 4. Lisez **Charges partagées par ressource**, et touchez **Règles de répartition** pour dire comment une catégorie d'achat se répartit sur les étages et les bureaux.
 5. Dans une règle, choisissez la **Catégorie d'achat** (ou **Une ligne d'achat**), les **Poids (nombres entiers ; vide ou 0 : aucune part)**, la **Base (pourquoi ces poids)** et **En vigueur à partir du**, puis enregistrez. **Arrêter la règle** y met fin à partir de ce mois.
@@ -10717,7 +10718,9 @@ Vous voulez le côté achats de l'analyse : ce que l'espace a dépensé, doit en
 
 - Une règle peut nommer un **site** entier, pas seulement un étage, une salle, une table ou une place. La part du site va à ses salles à parts égales, au centime près ; une salle qui a aussi son propre poids reçoit les deux. Un étage qui ne nomme aucun site compte pour le site par défaut. Pour partager autrement le loyer d'un bâtiment, par exemple selon la surface, retirez le site de la règle et donnez un poids à chaque salle.
 - Un site sans aucune salle garde sa part. Dans les lignes derrière les montants, elle figure sous le site, avec la règle qui l'y a laissée. Les salles d'un site sont celles du plan d'aujourd'hui, aussi pour les mois passés.
-- Les chiffres disent ce qu'ils comptent. **Facturé moins charges d'exploitation enregistrées** n'est pas un bénéfice : ni amortissements, ni salaires, et seulement les frais bancaires que vous avez enregistrés. **Payé (enregistré)** reprend les paiements enregistrés, pas un solde bancaire rapproché. En dessous, la carte dit combien en a confirmé la banque : la part de ces paiements que portent les lignes bancaires importées, comptée dans le mois où chaque paiement a été déclaré, même si la banque l'a comptabilisé plus tard. Un paiement revenu n'est pas confirmé.
+- Les chiffres disent ce qu'ils comptent. **Ventes moins charges d'exploitation enregistrées** n'est pas un bénéfice : ni amortissements, ni salaires, et seulement les frais bancaires que vous avez enregistrés. **Payé (enregistré)** reprend les paiements enregistrés, pas un solde bancaire rapproché. En dessous, la carte dit combien en a confirmé la banque : la part de ces paiements que portent les lignes bancaires importées, comptée dans le mois où chaque paiement a été déclaré, même si la banque l'a comptabilisé plus tard. Un paiement revenu n'est pas confirmé.
+- Comptent ici comme ventes vos factures et les ventes à votre caisse, moins les avoirs et les corrections, le tout hors taxe. Une vente à la caisse compte le jour de son ticket. Une facture payée à la caisse compte une seule fois, comme facture. Si un ticket est dans une autre devise, ou si ses lignes ne donnent pas son total, le chiffre reste vide et la carte dit pourquoi. Les marchandises que vous achetez sont des charges du mois de l'achat, pas du mois où vous les vendez.
+- **Une estimation dit à partir de quoi elle est calculée.** Derrière le rythme du mois en cours et derrière la projection figure ce qu'elles comprennent : **Calculé à partir des factures seulement.** ou **Calculé à partir des factures et des ventes à la caisse.** Les tuiles de l'aperçu le disent entre parenthèses. **Facturé** ne comprend jamais ce que la caisse a vendu ; cela figure en dessous, sur une ligne à part.
 - Les amortissements ne sont connus que si les valeurs comptables confirmées par votre expert-comptable couvrent exactement les mois choisis ; sinon ils sont inconnus, jamais 0.
 - Une charge qu'aucune règle ne répartit reste non affectée, jamais partagée à parts égales. La répartition est une analyse : aucun membre n'est facturé et aucun document ne change.
 - Chaque ligne de coût est répartie une seule fois : un trimestre est donc, au centime près, la somme de ses mois. Une ligne d'achat qui nomme son poste, son bureau ou son étage y est comptée avant toute règle de catégorie ; une ligne qui ne nomme que son site et qu'aucune règle ne répartit est comptée sur le site. **Lignes derrière les montants** ouvre, pour chaque ressource et chaque site, les lignes de coût qui font son montant, avec la règle et la révision qui ont réparti chacune.
@@ -11107,7 +11110,7 @@ Votre serveur fait une partie du travail de lui-même, à heures fixes : rappels
 
 **Étapes**
 
-1. Ouvrez **Diagnostic**, puis **Tâches**. Celles que quelqu'un doit regarder figurent sous **À regarder**, les autres sous **Rien à faire**. Chacune dit ce qu'elle fait, sa dernière exécution et, quand elle compte, combien elle a traité.
+1. Ouvrez **Diagnostic**, puis **Tâches**. Celles que quelqu'un doit regarder figurent sous **À regarder**, les autres sous **Rien à faire**. Chacune dit ce qu'elle fait, sa dernière exécution et, quand elle compte, combien elle a traité. Une entreprise de test dont la date choisie est bloquée sur un jour figure au-dessus ; appuyez dessus pour ouvrir sa page de la date.
 2. Cherchez dans ce tableau ce que dit la tâche :
 
 | Ce qu'elle dit | Ce que cela signifie | Que faire |

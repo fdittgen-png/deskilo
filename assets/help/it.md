@@ -2616,6 +2616,7 @@ Vuole sapere a che punto è il mese: che cosa ha utilizzato, quanto costa e che 
 **Da sapere**
 
 - Una mattina o un pomeriggio prenotati valgono mezza giornata: può quindi vedere valori come 0,5 giorni.
+- Quando una fattura copre il mese, il saldo è ciò che le Sue fatture chiedono ancora, più ciò che ha usato e che non è ancora in nessuna fattura. Se ci sono entrambe le cose, la pagina indica ciascuna con il suo importo.
 - Senza piano la pagina dice **Non ha alcun piano** e non mostra né costo mensile né mezze giornate, solo il saldo e ciò che ha usato.
 - La scheda indica anche la regola del suo piano. Con il pagamento a consumo mostra sempre la tariffa dei giorni extra; con le altre due regole la invita a chiedere a un amministratore o ad acquistare un pacchetto una volta utilizzati tutti i giorni.
 - Una riga contrassegnata come «in attesa di convalida» attende che qualcuno la confermi e non è ancora conteggiata.
@@ -7425,7 +7426,7 @@ Lei sceglie il giorno in cui si trova un’azienda di prova, per vedere una fine
 5. Se un giorno si ferma, corregga la causa e prema **Riprova il giorno**.
 6. Prema **Torna all’ora reale** quando ha finito. Fatture e prenotazioni mantengono la loro data.
 
-Tutti nell’azienda vedono la data in cima a ogni pagina. Un’azienda che ha avuto una data scelta resta di prova.
+Tutti nell’azienda vedono la data in cima a ogni pagina. Un’azienda che ha avuto una data scelta resta di prova. Da lì il titolare torna anche all’ora reale. Fatture, ordini, pagamenti online e prenotazioni dicono quando sono stati creati in realtà, e l’elenco delle modifiche dice chi ha cambiato la data.
 
 **Vedi anche:** [Disegnare stanze, scrivanie e posti](help:user.space.editor.rooms)
 
@@ -10049,7 +10050,7 @@ Senza cronometro, tocchi **Registra tempo** accanto a **Il mio tempo** e compili
 - **Solo su questo dispositivo.** Il cronometro resta sul dispositivo su cui l'ha avviato e continua anche con l'app chiusa. **Avvia** e **Interrompi** non richiedono la connessione; **Salva** sì.
 - **Scarti** rimuove per sempre un tempo che non ha salvato.
 - **Prima di salvare.** Nessun altro vede quel tempo, e non conta.
-- **Chi può registrare.** **Tempo** è nel menu finché **Tempo dei membri** è attivo in [Funzionalità](app:/features), per chi ha il diritto **Registrare il proprio tempo sui progetti**. Il modulo offre i progetti aperti il cui team La nomina. Se dice che manca la Sua tariffa, chieda a chi segue il progetto.
+- **Chi può registrare.** **Tempo** è nel menu finché **Tempo dei membri** è attivo in [Funzionalità](app:/features), per chi ha il diritto **Registrare il proprio tempo sui progetti**. Il modulo offre i progetti aperti il cui team La nomina. Se dice che manca la Sua tariffa, chieda a chi segue il progetto. Se emette Lei le fatture, non deve chiedere a nessuno: se nessun progetto aperto La nomina, **Aggiungimi** nella pagina La inserisce in uno con la Sua tariffa, oppure **Nuovo progetto** crea il primo. Se manca solo la tariffa, il modulo offre **Imposta tariffa**, e ciò che ha scritto o cronometrato resta.
 - **Una sala per il Suo lavoro.** **Prenota uno spazio** nella pagina **Tempo** apre la [pagina di prenotazione](help:user.reserve.book); la Sua prenotazione figura poi in **I miei incarichi**. **Collega questa prenotazione a un progetto** fa lo stesso per una prenotazione precedente. Il tempo che ne registra prende il giorno e gli orari dalla prenotazione.
 - **Che cosa rifiuta il modulo.** Un giorno che deve ancora venire, un giorno fuori dalle date del progetto e più di 24 ore in una voce. Lo dice al campo, prima di inviare qualcosa.
 - **Finché non è accettato.** In **Il mio tempo** dice **In attesa di una decisione**; **Ritira** lo restituisce a Lei. Anche un tempo rifiutato, o a cui nessuno risponde per sette giorni, torna a Lei: dice **Non conta ancora: lo corregga o lo rimuova**, con il motivo se è stato dato. Tocchi **Correggi e invia di nuovo** o **Rimuovere**: fino ad allora non conta.
@@ -10708,7 +10709,7 @@ Vuole il lato acquisti dell'analisi: ciò che lo spazio ha speso, deve ancora e 
 **Passaggi**
 
 1. Apra [Analisi aziendale](app:/bi) e scelga i mesi.
-2. Legga **Costi operativi (registrati)**, **Fatturato meno costi operativi registrati**, **Ammortamenti contabili (registrati)** e **Attrezzature acquistate (capitalizzate)**.
+2. Legga **Costi operativi (registrati)**, **Vendite meno costi operativi registrati**, **Ammortamenti contabili (registrati)** e **Attrezzature acquistate (capitalizzate)**.
 3. Legga **Pagato (registrato)**, **Ancora da fatturare (contratti)** e **Previsto da pagare (dovuto + contratti)** per la cassa.
 4. Legga **Costi condivisi per risorsa**, e tocchi **Regole di ripartizione** per dire come una categoria di acquisto si ripartisce su piani e uffici.
 5. In una regola, scelga la **Categoria di acquisto** (o **Una riga di acquisto**), i **Pesi (numeri interi; vuoto o 0: nessuna quota)**, la **Base (perché questi pesi)** e **In vigore dal**, poi salvi. **Ferma la regola** la termina da questo mese.
@@ -10717,7 +10718,9 @@ Vuole il lato acquisti dell'analisi: ciò che lo spazio ha speso, deve ancora e 
 
 - Una regola può indicare un'intera **sede**, non solo un piano, una sala, un tavolo o un posto. La quota della sede va alle sue sale in parti uguali, al centesimo; una sala che ha anche un proprio peso riceve entrambe. Un piano che non indica alcuna sede conta per la sede predefinita. Per dividere diversamente l'affitto di un edificio, per esempio in base alla superficie, tolga la sede dalla regola e dia un peso a ogni sala.
 - Una sede senza sale tiene la sua quota. Nelle righe dietro gli importi si trova sotto la sede, con la regola che l'ha lasciata lì. Le sale di una sede sono quelle della pianta di oggi, anche per i mesi passati.
-- Le cifre dicono che cosa contano. **Fatturato meno costi operativi registrati** non è un utile: non contiene ammortamenti né stipendi, e delle spese bancarie solo quelle registrate. **Pagato (registrato)** sono pagamenti registrati, non un saldo bancario riconciliato. Sotto, la scheda dice quanto ne ha confermato la banca: la parte di quei pagamenti che le righe bancarie importate riportano, contata nel mese in cui ogni pagamento è stato dichiarato, anche se la banca l'ha registrato più tardi. Un pagamento tornato indietro non è confermato.
+- Le cifre dicono che cosa contano. **Vendite meno costi operativi registrati** non è un utile: non contiene ammortamenti né stipendi, e delle spese bancarie solo quelle registrate. **Pagato (registrato)** sono pagamenti registrati, non un saldo bancario riconciliato. Sotto, la scheda dice quanto ne ha confermato la banca: la parte di quei pagamenti che le righe bancarie importate riportano, contata nel mese in cui ogni pagamento è stato dichiarato, anche se la banca l'ha registrato più tardi. Un pagamento tornato indietro non è confermato.
+- Come vendite contano qui le Sue fatture e le vendite alla Sua cassa, meno le note di credito e le correzioni, tutto al netto delle imposte. Una vendita alla cassa conta nel giorno del suo scontrino. Una fattura pagata alla cassa conta una volta sola, come fattura. Se uno scontrino è in un'altra valuta, o se le sue righe non danno il suo totale, la cifra resta vuota e la scheda dice perché. La merce che acquista è un costo del mese dell'acquisto, non del mese in cui la vende.
+- **Una stima dice da che cosa è calcolata.** Dopo il ritmo del mese in corso e dopo la proiezione è scritto quali vendite contengono: **Calcolato solo dalle fatture.** oppure **Calcolato dalle fatture e dalle vendite alla cassa.** I riquadri della panoramica lo dicono tra parentesi. **Fatturato** non contiene mai ciò che ha venduto la cassa; questo sta sotto, su una riga propria.
 - Gli ammortamenti sono noti solo se i valori contabili confermati dal Suo commercialista coprono esattamente i mesi scelti; altrimenti sono sconosciuti, mai 0.
 - Un costo che nessuna regola ripartisce resta non attribuito, mai diviso in parti uguali. La ripartizione è un'analisi: nessun membro viene fatturato e nessun documento cambia.
 - Ogni riga di costo è ripartita una sola volta: un trimestre è quindi, al centesimo, la somma dei suoi mesi. Una riga d'acquisto che indica la sua scrivania, il suo ufficio o il suo piano conta lì prima di ogni regola di categoria; una che indica solo la sua sede e che nessuna regola ripartisce conta sulla sede. **Righe dietro gli importi** apre, per ogni risorsa e ogni sede, le righe di costo che formano il suo importo, con la regola e la revisione che hanno ripartito ciascuna.
@@ -11107,7 +11110,7 @@ Il Suo server fa da solo una parte del lavoro, a orari fissi: solleciti di pagam
 
 **Passaggi**
 
-1. Apra **Diagnostica**, poi **Attività**. Quelle che qualcuno deve guardare stanno sotto **Da controllare**, le altre sotto **Niente da fare**. Ognuna dice che cosa fa, quando è partita l'ultima volta e, se tiene il conto, quanto ha fatto.
+1. Apra **Diagnostica**, poi **Attività**. Quelle che qualcuno deve guardare stanno sotto **Da controllare**, le altre sotto **Niente da fare**. Ognuna dice che cosa fa, quando è partita l'ultima volta e, se tiene il conto, quanto ha fatto. Un’azienda di prova la cui data scelta è ferma su un giorno sta sopra di esse; la tocchi per aprire la sua pagina della data.
 2. Cerchi in questa tabella che cosa dice l'attività:
 
 | Che cosa dice | Che cosa significa | Che cosa fare |

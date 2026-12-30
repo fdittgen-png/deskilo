@@ -150,6 +150,25 @@ Deno.test("a refund of a capture nobody knows yet: the business whose webhook ve
   assertEquals(f.kept(), ["refund REF-1 done 2000 EUR"]);
 });
 
+Deno.test("on a chosen date a refund asks PayPal nothing and keeps nothing, its payment known or not; in real time it is kept", async () => {
+  const event = refundEvent("PAYMENT.CAPTURE.REFUNDED", refund("REF-1", "20.00")), answers = pages([refund("REF-1", "20.00")]);
+  for (const over of [{}, early]) {
+    const f = books(over, { chosenDate: ["ws-1", "ws-other"] });
+    const { status, asked } = await call(f, event, answers);
+    assertEquals([status, asked, f.kept()], [503, [], []]);
+  }
+  const real = books({}, { chosenDate: ["ws-other"] });
+  assertEquals((await call(real, event, answers)).status, 200);
+  assertEquals(real.kept(), ["refund REF-1 done 2000 EUR"]);
+});
+
+Deno.test("an account another business shares is asked, the payment of the one on a chosen date is left for later", async () => {
+  const twin = { workspace_id: "ws-twin", config: CONFIG }, capture = { "/v2/payments/captures/CAP-1": { id: "CAP-1", supplementary_data: { related_ids: { order_id: "O-1" } } } };
+  const f = books(early, { chosenDate: ["ws-1"], businesses: [OURS, twin] });
+  const { status } = await call(f, refundEvent("PAYMENT.CAPTURE.REFUNDED", refund("REF-1", "20.00")), { ...pages([refund("REF-1", "20.00")]), ...capture });
+  assertEquals([status, f.kept()], [503, []]);
+});
+
 Deno.test("a capture whose order PayPal does not name comes again; one of another order is left alone", async () => {
   const f = books(early);
   const event = refundEvent("PAYMENT.CAPTURE.REFUNDED", refund("REF-1", "20.00"));

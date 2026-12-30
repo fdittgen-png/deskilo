@@ -66,12 +66,12 @@ void main() {
   group('settlementOfPeriod (#510)', () {
     test('no covering invoice → null (the ledger balance stays '
         'authoritative)', () {
-      expect(settlementOfPeriod(kTestPeriod, 'member-1', const [], const {}),
+      expect(settlementOfPeriod(kTestPeriod, 'member-1', const [], const {}, monthLines: const []),
           isNull);
       // Another period's invoice does not cover this one.
       expect(
         settlementOfPeriod(kTestPeriod, 'member-1',
-            [_invoice('a', period: '2025-01')], const {}),
+            [_invoice('a', period: '2025-01')], const {}, monthLines: const []),
         isNull,
       );
       // Another MEMBER's invoice never covers my month — admins hold
@@ -79,7 +79,7 @@ void main() {
       expect(
         settlementOfPeriod(
             kTestPeriod, 'member-1', [_invoice('a', memberId: 'other')],
-            const {}),
+            const {}, monthLines: const []),
         isNull,
       );
     });
@@ -90,11 +90,11 @@ void main() {
       final replacement =
           _invoice('new', replaces: 'old', issuedAt: DateTime(2026, 5, 2));
       final s = settlementOfPeriod(
-          kTestPeriod, 'member-1', [old, replacement], const {});
+          kTestPeriod, 'member-1', [old, replacement], const {}, monthLines: const []);
       expect(s!.invoice.id, 'new');
       expect(
         settlementOfPeriod(
-            kTestPeriod, 'member-1', [_invoice('v', voided: true)], const {}),
+            kTestPeriod, 'member-1', [_invoice('v', voided: true)], const {}, monthLines: const []),
         isNull,
       );
     });
@@ -103,7 +103,7 @@ void main() {
         'the remainder while partially paid, zero once closed', () {
       final invoice = _invoice('i');
       int remaining(InvoiceMatch? m) => settlementOfPeriod(
-              kTestPeriod, 'member-1', [invoice], {'i': ?m})!
+              kTestPeriod, 'member-1', [invoice], {'i': ?m}, monthLines: const [])!
           .balance.remainingCents;
       expect(remaining(null), 7050);
       expect(remaining(_match('i', status: 'pending')), 7050);
@@ -124,13 +124,13 @@ void main() {
         'the workspace owes; refunded closes it', () {
       final note = _invoice('c', totalCents: -800);
       expect(
-        settlementOfPeriod(kTestPeriod, 'member-1', [note], const {})!
+        settlementOfPeriod(kTestPeriod, 'member-1', [note], const {}, monthLines: const [])!
             .balance.remainingCents,
         -800,
       );
       expect(
         settlementOfPeriod(kTestPeriod, 'member-1', [note],
-                {'c': _match('c', paidCents: 800, resolution: 'refunded')})!
+                {'c': _match('c', paidCents: 800, resolution: 'refunded')}, monthLines: const [])!
             .balance.remainingCents,
         0,
       );
@@ -197,7 +197,10 @@ void main() {
       'an open credit note (#508) reads "the workspace owes you" and the '
       'month is NOT outstanding for the member', (tester) async {
     final money = DemoMoney();
-    money.invoices.add(_invoice('cn', totalCents: -800));
+    // A document of the whole month states its lines: nothing of the month is left beside it.
+    money.invoices.add(
+      _invoice('cn', totalCents: -800).copyWith(lines: money.derivedLines('member-1', kTestPeriod)),
+    );
     await pumpMoney(tester, money: money);
 
     await tester.scrollUntilVisible(

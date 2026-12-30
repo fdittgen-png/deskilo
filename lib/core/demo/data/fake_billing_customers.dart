@@ -28,7 +28,13 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
   void Function(String workspaceId)? requireCustomers;
 
   /// The members of this business; a test that wires none has a business where a customer may become one.
-  DemoCustomerToMember? members;
+  /// The members are then answered with the rows of these customers, as the server answers them.
+  DemoCustomerToMember? get members => _members;
+  set members(DemoCustomerToMember? value) {
+    _members = value?..listCustomers(of);
+  }
+
+  DemoCustomerToMember? _members;
 
   /// Who has access to the invoices of these customers; unset, nobody has.
   FakeBillingAccessRepository? access;

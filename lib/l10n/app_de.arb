@@ -2344,8 +2344,8 @@
   "@baseRoleUser": {
     "description": "the mandatory base role"
   },
-  "biAfterDepreciationDefinition": "Fakturiert abzüglich erfasster Betriebskosten, abzüglich der bilanziellen Abschreibungen derselben Monate. Nur angezeigt, wenn diese Abschreibungen bekannt sind.",
-  "biAfterDepreciationTitle": "Fakturiert abzüglich Betriebskosten und Abschreibungen",
+  "biAfterDepreciationDefinition": "Verkäufe abzüglich erfasster Betriebskosten, abzüglich der bilanziellen Abschreibungen derselben Monate. Nur angezeigt, wenn diese Abschreibungen bekannt sind.",
+  "biAfterDepreciationTitle": "Verkäufe abzüglich Betriebskosten und Abschreibungen",
   "biAllocationBasis": "{direct} direkt, {shared} geteilt, {unallocated} nicht verteilt",
   "biAllocationConflicts": "{count, plural, one{1 Zeile beanspruchen zwei Regeln oder eine Regel und der Ort, den sie nennt; sie bleibt nicht verteilt, bis eines davon endet.} other{{count} Zeilen beanspruchen zwei Regeln oder eine Regel und der Ort, den sie nennen; sie bleiben nicht verteilt, bis eines davon endet.}}",
   "biAllocationDefinition": "Die Betriebskosten der Monate, jede Kostenzeile einmal auf Ebenen, Büros, Schreibtische und Plätze verteilt nach der Regel, die am Datum ihres Belegs galt, nach größtem Rest auf den Cent genau, sodass ein Quartal die Summe seiner Monate ist. Eine Zeile, die ihre Ressource nennt, zählt dort; eine, die nur ihren Standort nennt und die keine Regel verteilt, zählt beim Standort. Direkt, geteilt und nicht verteilt ergeben immer die Betriebskosten.",
@@ -2654,7 +2654,7 @@
       }
     }
   },
-  "biContributionDefinition": "Die fakturierten Verkäufe der Monate, netto (Gutschriften werden abgezogen), abzüglich des erfassten Betriebsaufwands derselben Monate.",
+  "biContributionDefinition": "Was in den Monaten verkauft wurde, netto (Gutschriften und Korrekturen werden abgezogen), abzüglich des erfassten Betriebsaufwands derselben Monate.",
   "@biContributionDefinition": {
     "description": "#2582 cost figures"
   },
@@ -2662,7 +2662,7 @@
   "@biContributionNotProfit": {
     "description": "#2582 cost figures"
   },
-  "biContributionTitle": "Fakturiert abzüglich erfasstem Betriebsaufwand",
+  "biContributionTitle": "Verkäufe abzüglich erfasstem Betriebsaufwand",
   "@biContributionTitle": {
     "description": "#2582 cost figures"
   },
@@ -3430,6 +3430,8 @@
   "@biEditorWidth": {
     "description": "#2580 BI report editor"
   },
+  "biEstimateInvoicesOnly": "{estimate} Nur aus Rechnungen hochgerechnet.",
+  "biEstimateWithTill": "{estimate} Aus den Rechnungen und den Verkäufen an der Kasse hochgerechnet.",
   "biEvolutionTitle": "Entwicklung",
   "@biEvolutionTitle": {
     "description": "Business analytics dashboard: biEvolutionTitle"
@@ -3650,8 +3652,10 @@
     "description": "Business analytics dashboard: biOnPace"
   },
   "biOpenSource": "Quelle öffnen",
+  "biPaceInvoicesOnly": "{change} (nur Rechnungen)",
   "biPaceVsPrevious": "Bei diesem Tempo {change} gg. Vorperiode",
   "biPaceVsYearAgo": "Bei diesem Tempo {change} gg. Vorjahr",
+  "biPaceWithTill": "{change} (Rechnungen und Kasse)",
   "biPastBasis": "Aus den heute verfügbaren Daten neu berechnet, kein damaliger Wissensstand.",
   "biPdfEstimateNote": "Gestrichelte Linien und schattierte Bereiche sind Schätzungen aus vergangenen Perioden, keine Messungen.",
   "@biPdfEstimateNote": {
@@ -4051,6 +4055,7 @@
   "@biRunningLabel": {
     "description": "Business analytics dashboard: biRunningLabel"
   },
+  "biSalesInvoicesOnly": "Die Verkäufe darin sind nur die Rechnungen.",
   "biSalesKindAccessories": "Zuschläge",
   "biSalesKindAdjustment": "Korrekturen",
   "biSalesKindBasis": "{gross} inkl. MwSt., {lines} Positionen auf {invoices} Rechnungen",
@@ -4074,6 +4079,9 @@
   "biSalesServiceBasis": "{count, plural, one{1 Leistung und Paket} other{{count} Leistungen und Pakete}}",
   "biSalesServiceDefinition": "Die Leistungs- und Paketpositionen der Rechnungen des Zeitraums, netto, nach der Bezeichnung, unter der sie verkauft wurden.",
   "biSalesServiceTitle": "Umsatz nach Leistung",
+  "biSalesTillCurrency": "Ein Beleg der Kasse lautet auf eine andere Währung; Beträge in verschiedenen Währungen werden nicht addiert, daher wird keiner angezeigt.",
+  "biSalesTillLines": "Die Positionen eines Belegs der Kasse fehlen oder ergeben nicht seine Summe. Was ohne Steuer verkauft wurde, lässt sich daraus nicht lesen, daher wird kein Betrag angezeigt.",
+  "biSalesWithTill": "Die Verkäufe darin sind die Rechnungen und die Verkäufe an der Kasse, abzüglich Korrekturen. Eine an der Kasse bezahlte Rechnung zählt einmal, als Rechnung.",
   "biSeatCentre": "der gesamten Platzzeit",
   "@biSeatCentre": {
     "description": "Business analytics dashboard: biSeatCentre"
@@ -4296,6 +4304,55 @@
   "billOutstanding": "Offen",
   "billOverage": "{extra, plural, one{{extra} zusätzlicher halber Tag} other{{extra} zusätzliche halbe Tage}}",
   "billPackages": "Tagespakete",
+  "billPartDocuments": "Auf Rechnungen noch zu zahlen: {amount}",
+  "@billPartDocuments": {
+    "description": "Beside the balance of a month: what its invoices still ask, named where something else of the month is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartNotAssigned": "Zahlungen und Guthaben, die noch für keine Rechnung verwendet wurden: {amount}",
+  "@billPartNotAssigned": {
+    "description": "Beside the balance of a month: payments and credits that no invoice has used yet; they are taken off the balance. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartNotInvoiced": "Noch nicht berechnet: {amount}",
+  "@billPartNotInvoiced": {
+    "description": "Beside the balance of a month: what was used and is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartRefund": "Auf Gutschriften zurückzuzahlen: {amount}",
+  "@billPartRefund": {
+    "description": "Beside the balance of a month: what its credit notes still give back, named where something else of the month is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartUnread": "Was in diesem Monat genutzt und noch nicht berechnet wurde, konnte nicht gelesen werden. Deshalb wird kein Betrag angezeigt.",
+  "@billPartUnread": {
+    "description": "In place of the balance of a month: what was used and is on no invoice could not be read, so no amount is shown."
+  },
+  "billPartWaiting": "Bezahlt und wartet auf Genehmigung, zählt noch als zu zahlen: {amount}",
+  "@billPartWaiting": {
+    "description": "Beside the balance of a month: a payment that waits for its approval and is still counted in what is to be paid. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "billParticipation": "Beitrag {pct}",
   "@billParticipation": {
     "description": "The recurring position on an ASSOCIATION's bill and invoice (#870). A non-profit collects a member participation, not a subscription: 'abonnement' reads as a commercial supply and can pull the association into the VAT-liable trading sector, so the wording follows the seller kind. The percentage arrives already formatted by the formatting boundary (AppFormat.ratePercent).",
@@ -21093,6 +21150,8 @@
   "memberTermScheduled": "Geplant",
   "memberTermShare": "{share} ab {date}: zuerst auf der Abrechnung für {month}",
   "memberTermsTitle": "Geplante Änderungen",
+  "memberTimeAddMe": "Mich hinzufügen",
+  "memberTimeAddMeHow": "Nehmen Sie sich in eines Ihrer offenen Projekte auf und sagen Sie, zu welchem Satz eine Stunde von Ihnen berechnet wird. Dann können Sie hier Ihre Zeit erfassen.",
   "memberTimeAllClosed": "Alle Ihre Projekte sind abgeschlossen. Sie nehmen keine Zeit mehr auf.",
   "memberTimeClosed": "Dieses Projekt ist abgeschlossen und nimmt keine Zeit mehr auf",
   "memberTimeCorrect": "Berichtigen und erneut senden",
@@ -21102,7 +21161,10 @@
   "memberTimeNoProject": "Noch kein Projekt nennt Sie",
   "memberTimeNoProjectHow": "Bitten Sie die Person, die das Projekt betreut, Sie ins Team aufzunehmen. Dann können Sie hier Ihre Zeit erfassen.",
   "memberTimeNoRate": "Sie können auf diesem Projekt noch keine Zeit erfassen. Wer das Projekt betreut, muss zuerst Ihren Satz eintragen.",
+  "memberTimeNoRateOwn": "Ihre Zeit hat auf diesem Projekt noch keinen Satz. Legen Sie fest, zu welchem Satz eine Stunde von Ihnen berechnet wird, und speichern Sie dann noch einmal.",
   "memberTimeNoneHow": "Erfassen Sie die Zeit, die Sie an einem Projekt gearbeitet haben. Hier sehen Sie dann, ob sie angenommen wurde.",
+  "memberTimeNoneOpen": "Kein Projekt ist offen",
+  "memberTimeNoneOpenHow": "Legen Sie ein Projekt an. Dann nehmen Sie sich darin auf und erfassen hier Ihre Zeit.",
   "memberTimeNotSaved": "Es wurde nichts geändert. Bitte versuchen Sie es erneut.",
   "memberTimeNotTheirs": "Sie können auf diesem Projekt keine Zeit mehr erfassen. Fragen Sie die Person, die es betreut.",
   "memberTimeRecord": "Zeit erfassen",
@@ -26973,7 +27035,7 @@
   "refusalClockMissing": "Diese Uhrzeit gibt es an dem Tag nicht, weil die Uhr vorgestellt wird. Wählen Sie eine andere.",
   "refusalClockNoDate": "Wählen Sie ein Datum und eine Uhrzeit.",
   "refusalClockOff": "Die Wahl eines Datums ist für diesen Betrieb ausgeschaltet.",
-  "refusalClockOutside": "Dieser Betrieb hat ein gewähltes Datum. Deshalb geht nichts an Behörden oder die Buchhaltung. Kehren Sie zuerst zur echten Zeit zurück.",
+  "refusalClockOutside": "Dieser Betrieb hat ein gewähltes Datum. Deshalb geht nichts an Behörden, die Buchhaltung oder Zahlungsanbieter. Kehren Sie zuerst zur echten Zeit zurück.",
   "refusalClockReal": "Ein echter Betrieb hat immer die echte Zeit.",
   "refusalClockStaysTest": "Dieser Betrieb hatte ein gewähltes Datum und bleibt ein Testbetrieb. Beginnen Sie mit einem neuen Betrieb richtig.",
   "refusalClockStopped": "Eine Aufgabe des Tages ist stehen geblieben. Die Liste der Tage nennt sie.",
@@ -37762,18 +37824,23 @@
   "systemDateProgress": "Tag {done} von {total}",
   "systemDateReal": "Echte Zeit: {moment}",
   "systemDateRealWord": "Echte Zeit",
+  "systemDateReallyMade": "Wirklich erstellt am {moment}",
   "systemDateReset": "Zurück zur echten Zeit",
+  "systemDateResetAsk": "Diesem Betrieb wieder die echte Zeit geben? Was am gewählten Datum erstellt wurde, bleibt.",
   "systemDateRowHint": "Wählen Sie den Tag, auf dem er steht, oder kehren Sie zur echten Zeit zurück",
   "systemDateRunsOn": "Läuft von dort weiter",
   "systemDateRunsOnHint": "Aus: Die Zeit steht still, bis Sie sie ändern.",
   "systemDateSecondHour": "Das zweite Mal",
   "systemDateStop": "Nach diesem Tag anhalten",
   "systemDateStopped": "Der {day} konnte nicht beendet werden. Diese Aufgabe hielt an: {job}. Der Betrieb steht auf dem Tag davor, und nichts von jenem Tag blieb. Beheben Sie die Ursache und versuchen Sie den Tag noch einmal.",
+  "systemDateStuck": "Testbetriebe mit einem angehaltenen Tag",
   "systemDateTakenBack": "Mit dem Tag zurückgenommen",
   "systemDateTryDay": "Den Tag noch einmal versuchen",
   "systemDateUnread": "Das Datum dieses Testbetriebs ist noch nicht bekannt. Bis dahin wird nichts gespeichert.",
   "systemDateWaiting": "{count, plural, one{ein Tag wartet} other{{count} Tage warten}}",
   "systemDateWasChanged": "Geändert am {moment}, echte Zeit",
+  "systemDateWasChangedBy": "Geändert am {moment}, echte Zeit, von {name}",
+  "systemDateWasChangedByGone": "Geändert am {moment}, echte Zeit, von jemandem, der jetzt nicht in diesem Betrieb ist",
   "systemDateWhyApproval": "Das Ausstellen braucht hier eine Freigabe. Erlauben Sie der Inhaberin oder dem Inhaber das Ausstellen ohne Freigabe oder stellen Sie die Rechnung von Hand aus. Versuchen Sie den Tag dann noch einmal.",
   "systemDateWhyBusiness": "Auf der Rechnung fehlen Angaben zum Betrieb. Ergänzen Sie Adresse und Steuerdaten und versuchen Sie den Tag dann noch einmal.",
   "systemDateWhyClosed": "Das Ausstellen von Rechnungen ist für diesen Betrieb ausgeschaltet. Schalten Sie es unter Funktionen ein und versuchen Sie den Tag dann noch einmal.",

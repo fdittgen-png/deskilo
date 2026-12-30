@@ -27,29 +27,58 @@ import '../../providers/workspace_providers.dart';
 import '../clock_words.dart';
 import '../widgets/clock_history_list.dart';
 
-/// The date of the selected test business, for its owner.
+/// The date of the selected test business, for its owner; or the one of another [business], for the operator of the installation, who
+/// came from the list of stuck days and reads its name above the page.
 class SystemDateScreen extends ConsumerWidget {
-  const SystemDateScreen({super.key});
+  const SystemDateScreen({this.business, super.key});
+
+  /// Where the address of the page names the business that is visited.
+  static const businessParam = 'business';
+
+  final String? business;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n, workspace = ref.watch(currentWorkspaceProvider).settled;
+    final l10n = context.l10n, id = business ?? ref.watch(currentWorkspaceProvider).settled?.id;
     return Scaffold(
       appBar: pageBar(context, title: l10n.systemDatePageTitle),
-      body: workspace == null
+      body: id == null
           ? const LoadingView()
           : AsyncReadBody(
-              value: ref.watch(workspaceClockProvider(workspace.id)),
-              onRetry: () => ref.invalidate(workspaceClockProvider(workspace.id)),
+              value: ref.watch(workspaceClockProvider(id)),
+              onRetry: () => ref.invalidate(workspaceClockProvider(id)),
               data: (read) => SingleChildScrollView(
                 padding: const EdgeInsets.all(AppSpacing.lg),
-                child: switch (read?.clock) {
-                  null => Text(l10n.systemDateNone, key: const ValueKey('system-date-none')),
-                  WorkspaceClock(mayChange: false) => Text(l10n.systemDateNotOwner, key: const ValueKey('system-date-not-owner')),
-                  final clock => _OwnersClock(clock, key: ValueKey(clock.workspaceId)),
-                },
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (business != null && read != null) _VisitedName(id),
+                    switch (read?.clock) {
+                      null => Text(l10n.systemDateNone, key: const ValueKey('system-date-none')),
+                      WorkspaceClock(mayChange: false) => Text(l10n.systemDateNotOwner, key: const ValueKey('system-date-not-owner')),
+                      final clock => _OwnersClock(clock, key: ValueKey(clock.workspaceId)),
+                    },
+                  ],
+                ),
               ),
             ),
+    );
+  }
+}
+
+/// The name of the business the operator visits, so that nobody changes the date of the wrong one.
+class _VisitedName extends ConsumerWidget {
+  const _VisitedName(this.id);
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final all = ref.watch(allWorkspacesProvider).settled ?? const []; // empty-ok: the id stands there while no name is read
+    final name = all.where((w) => w.id == id).firstOrNull?.name ?? id;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.md),
+      child: Text(name, key: const ValueKey('system-date-business'), style: Theme.of(context).textTheme.titleLarge),
     );
   }
 }

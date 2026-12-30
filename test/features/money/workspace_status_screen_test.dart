@@ -1,11 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #934 — the treasurer's view reads the database's status and prints it.
+import 'dart:async';
+
+import 'package:deskilo/app/system_date_wiring.dart';
+import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/core/ui/with_business_time.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/workspace_status.dart';
 import 'package:deskilo/features/money/presentation/screens/workspace_status_screen.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_clock.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/providers/workspace_clock_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,6 +20,14 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
+
+/// The time of the business: the real one until its date is known.
+class _Moved implements Clock {
+  DateTime at = kTestNow;
+
+  @override
+  DateTime now() => at;
+}
 
 void main() {
   testWidgets('the totals, the net and the members come from the status',
@@ -39,6 +54,27 @@ void main() {
     expect(find.byKey(const ValueKey('status-member-m1')), findsOneWidget);
     expect(find.text('Ma Petite Entreprise'), findsOneWidget);
     expect(find.byKey(const ValueKey('status-print')), findsOneWidget);
+  });
+
+  testWidgets('opened before the date of the test business is known, it offers the months of that date', (tester) async {
+    final clock = _Moved(), date = Completer<({WorkspaceClock clock, DateTime heard})?>();
+    final businesses = FakeWorkspaceRepository.withWorkspace();
+    businesses.workspaces[0] = businesses.workspaces[0].copyWith(environment: 'dev');
+    final workspace = businesses.workspaces[0];
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        ...standardTestOverrides(money: DemoMoney(), workspace: businesses, clock: clock),
+        workspaceClockProvider.overrideWith((ref, id) => date.future),
+        ...systemDateFromApp,
+      ],
+      child: const MaterialApp(home: WithBusinessTime(child: WorkspaceStatusScreen())),
+    ));
+    await tester.pump();
+    await tester.pump();
+    final at = clock.at = DateTime.utc(2027, 1, 31, 15, 30);
+    date.complete((clock: WorkspaceClock(workspaceId: workspace.id, revision: 1, timezone: 'Europe/Paris', now: at, realNow: kTestNow, chosenAt: at), heard: kTestNow));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Jan 2027'), findsWidgets);
   });
 
   testWidgets('#4864 — a member the status leaves unnamed is named as the '

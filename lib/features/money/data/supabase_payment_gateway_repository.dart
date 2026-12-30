@@ -2,6 +2,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/codes/dk_code.dart';
 import '../../../core/data/paged_fetch.dart';
 import '../../../core/data/released_call.dart';
 import '../domain/payment_claims.dart';
@@ -300,6 +301,10 @@ class SupabasePaymentGatewayRepository implements PaymentGatewayRepository {
     } on FunctionException catch (e, st) {
       // trace-exempt: not silent — rethrown as PaymentGatewayException via
       // throwWithStackTrace; the caller's runGuarded traces it.
+      if (e.details case {'code': DkCode.dkt05}) {
+        // a refusal the app has words for keeps its code
+        Error.throwWithStackTrace(const PostgrestException(message: 'chosen date', code: DkCode.dkt05), st);
+      }
       Error.throwWithStackTrace(
         PaymentGatewayException(
           e.status,

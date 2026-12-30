@@ -68,7 +68,15 @@ final Override tillPortFromApp = tillPortProvider.overrideWith(
 
 /// #4367 -- the live cash drawer of the till, in the same scope.
 final Override tillDrawerPortFromApp = tillDrawerPortProvider.overrideWith(
-  (ref) => SupabaseTillDrawer(ref.watch(selectedWorkspaceClientProvider), release: () => ref.read(appVersionProvider.future)),
+  (ref) => SupabaseTillDrawer(
+    ref.watch(selectedWorkspaceClientProvider),
+    release: () => ref.read(appVersionProvider.future),
+    // Asked at each close. A business not read, or another one than the till's, says nothing: it may sign.
+    signsSales: (workspaceId) {
+      final business = ref.read(currentWorkspaceProvider).settled;
+      return business == null || business.id != workspaceId || germanSigningIn(business.countryCode);
+    },
+  ),
 );
 
 /// #4371 -- the French till journal's closes and archives, in the same scope.

@@ -7950,13 +7950,13 @@ abstract class AppLocalizations {
   /// #2582 purchase analytics
   ///
   /// In en, this message translates to:
-  /// **'Invoiced less recorded operating costs, less the book depreciation of the same months. Shown only when that depreciation is known.'**
+  /// **'Sales less recorded operating costs, less the book depreciation of the same months. Shown only when that depreciation is known.'**
   String get biAfterDepreciationDefinition;
 
   /// #2582 purchase analytics
   ///
   /// In en, this message translates to:
-  /// **'Invoiced less operating costs and depreciation'**
+  /// **'Sales less operating costs and depreciation'**
   String get biAfterDepreciationTitle;
 
   /// #2582 cost allocation
@@ -8520,7 +8520,7 @@ abstract class AppLocalizations {
   /// #2582 cost figures
   ///
   /// In en, this message translates to:
-  /// **'The invoiced sales of the months, net of their tax (credit notes subtract), less the recorded operating costs of the same months.'**
+  /// **'What was sold in the months, net of tax (credit notes and corrections subtract), less the recorded operating costs of the same months.'**
   String get biContributionDefinition;
 
   /// #2582 cost figures
@@ -8532,7 +8532,7 @@ abstract class AppLocalizations {
   /// #2582 cost figures
   ///
   /// In en, this message translates to:
-  /// **'Invoiced less recorded operating costs'**
+  /// **'Sales less recorded operating costs'**
   String get biContributionTitle;
 
   /// #2582 cost figures
@@ -9774,6 +9774,18 @@ abstract class AppLocalizations {
   /// **'Width'**
   String get biEditorWidth;
 
+  /// A sentence behind an estimate of a money figure: it is worked out from invoices alone; estimate is the sentence of the estimate, already worded
+  ///
+  /// In en, this message translates to:
+  /// **'{estimate} Drawn from invoices only.'**
+  String biEstimateInvoicesOnly(String estimate);
+
+  /// A sentence behind an estimate of a money figure: it is worked out from invoices and the sales at the till; estimate is the sentence of the estimate, already worded
+  ///
+  /// In en, this message translates to:
+  /// **'{estimate} Drawn from the invoices and the sales at the till.'**
+  String biEstimateWithTill(String estimate);
+
   /// Business analytics dashboard: biEvolutionTitle
   ///
   /// In en, this message translates to:
@@ -10290,6 +10302,12 @@ abstract class AppLocalizations {
   /// **'Open the source'**
   String get biOpenSource;
 
+  /// On an overview tile, behind a comparison that is an estimate while the month runs; change is that comparison, already worded
+  ///
+  /// In en, this message translates to:
+  /// **'{change} (invoices only)'**
+  String biPaceInvoicesOnly(String change);
+
   /// A comparison while the period is still running: the change the period is heading for against the previous one, e.g. "At this pace +12 % vs previous period". The change arrives already formatted.
   ///
   /// In en, this message translates to:
@@ -10301,6 +10319,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'At this pace {change} vs last year'**
   String biPaceVsYearAgo(String change);
+
+  /// On an overview tile, behind a comparison that is an estimate while the month runs; change is that comparison, already worded
+  ///
+  /// In en, this message translates to:
+  /// **'{change} (invoices and till)'**
+  String biPaceWithTill(String change);
 
   /// Shown as a text in capacity evidence (workspace).
   ///
@@ -10950,6 +10974,12 @@ abstract class AppLocalizations {
   /// **'running'**
   String get biRunningLabel;
 
+  /// Under how the sales less costs are counted on the analysis page: only invoices are in the figure
+  ///
+  /// In en, this message translates to:
+  /// **'The sales in it are the invoices only.'**
+  String get biSalesInvoicesOnly;
+
   /// #3294 step 3 sales analytics
   ///
   /// In en, this message translates to:
@@ -11092,6 +11122,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sales by service'**
   String get biSalesServiceTitle;
+
+  /// Why the sales less costs have no amount: a receipt of the till is in another currency
+  ///
+  /// In en, this message translates to:
+  /// **'A receipt of the till is in another currency; amounts in different currencies are not added, so none is shown.'**
+  String get biSalesTillCurrency;
+
+  /// Why the sales less costs have no amount: the lines of a till receipt cannot give what was sold without tax
+  ///
+  /// In en, this message translates to:
+  /// **'The lines of a receipt of the till are missing or do not make up its total. What was sold without tax cannot be read from it, so no amount is shown.'**
+  String get biSalesTillLines;
+
+  /// Under how the sales less costs are counted on the analysis page: which sales are in the figure, for a business that sells at a till
+  ///
+  /// In en, this message translates to:
+  /// **'The sales in it are the invoices and the sales at the till, less corrections. An invoice paid at the till counts once, as the invoice.'**
+  String get biSalesWithTill;
 
   /// Business analytics dashboard: biSeatCentre
   ///
@@ -11887,6 +11935,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Day packages'**
   String get billPackages;
+
+  /// Beside the balance of a month: what its invoices still ask, named where something else of the month is on no invoice yet. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to pay on invoices: {amount}'**
+  String billPartDocuments(String amount);
+
+  /// Beside the balance of a month: payments and credits that no invoice has used yet; they are taken off the balance. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments and credits not used for an invoice yet: {amount}'**
+  String billPartNotAssigned(String amount);
+
+  /// Beside the balance of a month: what was used and is on no invoice yet. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not invoiced yet: {amount}'**
+  String billPartNotInvoiced(String amount);
+
+  /// Beside the balance of a month: what its credit notes still give back, named where something else of the month is on no invoice yet. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'To be paid back on credit notes: {amount}'**
+  String billPartRefund(String amount);
+
+  /// In place of the balance of a month: what was used and is on no invoice could not be read, so no amount is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'What was used this month and is not invoiced yet could not be read, so no amount is shown.'**
+  String get billPartUnread;
+
+  /// Beside the balance of a month: a payment that waits for its approval and is still counted in what is to be paid. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid and waiting for approval, still counted as to be paid: {amount}'**
+  String billPartWaiting(String amount);
 
   /// The recurring position on an ASSOCIATION's bill and invoice (#870). A non-profit collects a member participation, not a subscription: 'abonnement' reads as a commercial supply and can pull the association into the VAT-liable trading sector, so the wording follows the seller kind. The percentage arrives already formatted by the formatting boundary (AppFormat.ratePercent).
   ///
@@ -61902,6 +61986,18 @@ abstract class AppLocalizations {
   /// **'Scheduled changes'**
   String get memberTermsTitle;
 
+  /// Time of members on projects: memberTimeAddMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Add me'**
+  String get memberTimeAddMe;
+
+  /// Time of members on projects: memberTimeAddMeHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Add yourself to one of your open projects and say what an hour of yours is invoiced at. Then you can record your time here.'**
+  String get memberTimeAddMeHow;
+
   /// Time of members on projects: memberTimeAllClosed.
   ///
   /// In en, this message translates to:
@@ -61956,11 +62052,29 @@ abstract class AppLocalizations {
   /// **'You cannot record time on this project yet. Whoever looks after the project must enter your rate first.'**
   String get memberTimeNoRate;
 
+  /// Time of members on projects: memberTimeNoRateOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your time has no rate on this project yet. Set what an hour of yours is invoiced at, then save again.'**
+  String get memberTimeNoRateOwn;
+
   /// Time of members on projects: memberTimeNoneHow.
   ///
   /// In en, this message translates to:
   /// **'Record the time you worked on a project. Here you then see whether it was accepted.'**
   String get memberTimeNoneHow;
+
+  /// Time of members on projects: memberTimeNoneOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'No project is open'**
+  String get memberTimeNoneOpen;
+
+  /// Time of members on projects: memberTimeNoneOpenHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a project. Then add yourself to it and record your time here.'**
+  String get memberTimeNoneOpenHow;
 
   /// Time of members on projects: memberTimeNotSaved.
   ///
@@ -83725,10 +83839,10 @@ abstract class AppLocalizations {
   /// **'Choosing a date is switched off for this business.'**
   String get refusalClockOff;
 
-  /// A refusal about the chosen date of a test business: This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first.
+  /// A refusal about the chosen date of a test business: This business has a chosen date, so nothing goes out to authorities, accounting or payment providers. Go back to real time first.
   ///
   /// In en, this message translates to:
-  /// **'This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first.'**
+  /// **'This business has a chosen date, so nothing goes out to authorities, accounting or payment providers. Go back to real time first.'**
   String get refusalClockOutside;
 
   /// A refusal about the chosen date of a test business: A real business always has real time.
@@ -115100,11 +115214,23 @@ abstract class AppLocalizations {
   /// **'Real time'**
   String get systemDateRealWord;
 
+  /// The chosen date of a test business: Really made on {moment}
+  ///
+  /// In en, this message translates to:
+  /// **'Really made on {moment}'**
+  String systemDateReallyMade(String moment);
+
   /// The page and the banner of the chosen date of a test business: Back to real time
   ///
   /// In en, this message translates to:
   /// **'Back to real time'**
   String get systemDateReset;
+
+  /// The chosen date of a test business: Give this business real time again? What was made on the chosen date stays.
+  ///
+  /// In en, this message translates to:
+  /// **'Give this business real time again? What was made on the chosen date stays.'**
+  String get systemDateResetAsk;
 
   /// The page and the banner of the chosen date of a test business: Choose the day it stands on, or go back to real time
   ///
@@ -115142,6 +115268,12 @@ abstract class AppLocalizations {
   /// **'{day} could not be finished. This job stopped: {job}. The business stands on the day before and nothing of that day was kept. Repair the cause, then try the day again.'**
   String systemDateStopped(String day, String job);
 
+  /// Heading on the Diagnostics page of the operator: Test businesses with a stuck day
+  ///
+  /// In en, this message translates to:
+  /// **'Test businesses with a stuck day'**
+  String get systemDateStuck;
+
   /// The page and the banner of the chosen date of a test business: Undone with the day
   ///
   /// In en, this message translates to:
@@ -115171,6 +115303,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Changed on {moment}, real time'**
   String systemDateWasChanged(String moment);
+
+  /// The chosen date of a test business: Changed on {moment}, real time, by {name}
+  ///
+  /// In en, this message translates to:
+  /// **'Changed on {moment}, real time, by {name}'**
+  String systemDateWasChangedBy(String moment, String name);
+
+  /// The chosen date of a test business: Changed on {moment}, real time, by somebody who is not in this business now
+  ///
+  /// In en, this message translates to:
+  /// **'Changed on {moment}, real time, by somebody who is not in this business now'**
+  String systemDateWasChangedByGone(String moment);
 
   /// The page of the chosen date of a test business: why a day stopped, and what to do.
   ///

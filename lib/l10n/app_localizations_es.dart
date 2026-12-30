@@ -5467,11 +5467,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get biAfterDepreciationDefinition =>
-      'Lo facturado menos los gastos de explotación registrados, menos la amortización contable de los mismos meses. Solo se muestra cuando esa amortización es conocida.';
+      'Las ventas menos los gastos de explotación registrados, menos la amortización contable de los mismos meses. Solo se muestra cuando esa amortización es conocida.';
 
   @override
   String get biAfterDepreciationTitle =>
-      'Facturado menos gastos de explotación y amortización';
+      'Ventas menos gastos de explotación y amortización';
 
   @override
   String biAllocationBasis(String direct, String shared, String unallocated) {
@@ -5862,7 +5862,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get biContributionDefinition =>
-      'Las ventas facturadas de los meses, sin impuestos (los abonos se restan), menos los gastos de explotación registrados de los mismos meses.';
+      'Lo vendido en los meses, sin impuestos (los abonos y las correcciones se restan), menos los gastos de explotación registrados de los mismos meses.';
 
   @override
   String get biContributionNotProfit =>
@@ -5870,7 +5870,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get biContributionTitle =>
-      'Facturado menos gastos de explotación registrados';
+      'Ventas menos gastos de explotación registrados';
 
   @override
   String get biCostsOperatingDefinition =>
@@ -6668,6 +6668,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get biEditorWidth => 'Ancho';
 
   @override
+  String biEstimateInvoicesOnly(String estimate) {
+    return '$estimate Calculado solo a partir de las facturas.';
+  }
+
+  @override
+  String biEstimateWithTill(String estimate) {
+    return '$estimate Calculado a partir de las facturas y las ventas en la caja.';
+  }
+
+  @override
   String get biEvolutionTitle => 'Evolución';
 
   @override
@@ -7040,6 +7050,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get biOpenSource => 'Abrir la fuente';
 
   @override
+  String biPaceInvoicesOnly(String change) {
+    return '$change (solo facturas)';
+  }
+
+  @override
   String biPaceVsPrevious(String change) {
     return 'A este ritmo $change vs periodo anterior';
   }
@@ -7047,6 +7062,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String biPaceVsYearAgo(String change) {
     return 'A este ritmo $change vs año pasado';
+  }
+
+  @override
+  String biPaceWithTill(String change) {
+    return '$change (facturas y caja)';
   }
 
   @override
@@ -7475,6 +7495,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get biRunningLabel => 'en curso';
 
   @override
+  String get biSalesInvoicesOnly =>
+      'Las ventas que contiene son solo las facturas.';
+
+  @override
   String get biSalesKindAccessories => 'Suplementos';
 
   @override
@@ -7579,6 +7603,18 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get biSalesServiceTitle => 'Ventas por servicio';
+
+  @override
+  String get biSalesTillCurrency =>
+      'Un recibo de la caja está en otra moneda; los importes en monedas distintas no se suman, así que no se muestra ninguno.';
+
+  @override
+  String get biSalesTillLines =>
+      'Las líneas de un recibo de la caja faltan o no suman su total. No se puede leer lo vendido sin impuestos, así que no se muestra ningún importe.';
+
+  @override
+  String get biSalesWithTill =>
+      'Las ventas que contiene son las facturas y las ventas en la caja, menos las correcciones. Una factura pagada en la caja cuenta una vez, como factura.';
 
   @override
   String get biSeatCentre => 'del tiempo total de puestos';
@@ -8133,6 +8169,35 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get billPackages => 'Paquetes de días';
+
+  @override
+  String billPartDocuments(String amount) {
+    return 'Pendiente de pago en facturas: $amount';
+  }
+
+  @override
+  String billPartNotAssigned(String amount) {
+    return 'Pagos y abonos aún no usados para una factura: $amount';
+  }
+
+  @override
+  String billPartNotInvoiced(String amount) {
+    return 'Aún sin facturar: $amount';
+  }
+
+  @override
+  String billPartRefund(String amount) {
+    return 'Por devolver en notas de crédito: $amount';
+  }
+
+  @override
+  String get billPartUnread =>
+      'No se ha podido leer lo que se ha usado este mes y aún no está facturado, por eso no se muestra ningún importe.';
+
+  @override
+  String billPartWaiting(String amount) {
+    return 'Pagado y pendiente de aprobación, todavía cuenta como por pagar: $amount';
+  }
 
   @override
   String billParticipation(String pct) {
@@ -40775,6 +40840,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get memberTermsTitle => 'Cambios programados';
 
   @override
+  String get memberTimeAddMe => 'Añadirme';
+
+  @override
+  String get memberTimeAddMeHow =>
+      'Añádase a uno de sus proyectos abiertos e indique a qué tarifa se factura su hora. Después podrá registrar aquí su tiempo.';
+
+  @override
   String get memberTimeAllClosed =>
       'Todos sus proyectos están cerrados. Ya no admiten tiempo.';
 
@@ -40807,8 +40879,19 @@ class AppLocalizationsEs extends AppLocalizations {
       'Todavía no puede registrar tiempo en este proyecto. Quien lleva el proyecto debe indicar primero su tarifa.';
 
   @override
+  String get memberTimeNoRateOwn =>
+      'Su tiempo todavía no tiene tarifa en este proyecto. Indique a qué tarifa se factura su hora y guarde de nuevo.';
+
+  @override
   String get memberTimeNoneHow =>
       'Registre el tiempo que ha trabajado en un proyecto. Aquí verá después si se ha aceptado.';
+
+  @override
+  String get memberTimeNoneOpen => 'Ningún proyecto está abierto';
+
+  @override
+  String get memberTimeNoneOpenHow =>
+      'Cree un proyecto. Después añádase a él y registre aquí su tiempo.';
 
   @override
   String get memberTimeNotSaved =>
@@ -55430,7 +55513,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get refusalClockOutside =>
-      'Este negocio tiene una fecha elegida, por eso no se envía nada a las autoridades ni a contabilidad. Vuelva antes a la hora real.';
+      'Este negocio tiene una fecha elegida, por eso no se envía nada a las autoridades, a contabilidad ni a los proveedores de pago. Vuelva antes a la hora real.';
 
   @override
   String get refusalClockReal => 'Un negocio real tiene siempre la hora real.';
@@ -76169,7 +76252,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get systemDateRealWord => 'Hora real';
 
   @override
+  String systemDateReallyMade(String moment) {
+    return 'Creado en realidad el $moment';
+  }
+
+  @override
   String get systemDateReset => 'Volver a la hora real';
+
+  @override
+  String get systemDateResetAsk =>
+      '¿Devolver la hora real a este negocio? Lo creado en la fecha elegida se queda.';
 
   @override
   String get systemDateRowHint =>
@@ -76192,6 +76284,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String systemDateStopped(String day, String job) {
     return 'El $day no se pudo terminar. Esta tarea se detuvo: $job. La empresa está en el día anterior y no se guardó nada de ese día. Corrija la causa y vuelva a intentarlo.';
   }
+
+  @override
+  String get systemDateStuck => 'Negocios de prueba con un día detenido';
 
   @override
   String get systemDateTakenBack => 'Anulada con el día';
@@ -76217,6 +76312,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String systemDateWasChanged(String moment) {
     return 'Cambiada el $moment, hora real';
+  }
+
+  @override
+  String systemDateWasChangedBy(String moment, String name) {
+    return 'Cambiada el $moment, hora real, por $name';
+  }
+
+  @override
+  String systemDateWasChangedByGone(String moment) {
+    return 'Cambiada el $moment, hora real, por alguien que ahora no está en este negocio';
   }
 
   @override

@@ -2616,6 +2616,7 @@ You want to know where the month stands: what you used, what it costs and what i
 **Good to know**
 
 - A booked morning or afternoon counts as half a day, so you may see values like 0.5 days.
+- When an invoice covers the month, the balance is what your invoices still ask plus what you used that is on no invoice yet. Where there are both, the page names each with its amount.
 - Without a plan the page says **You have no plan** and shows no monthly fee and no half-days, only the balance and what you used.
 - The card also states your plan's rule. With pay as you go it always shows the rate of extra days; with the other two rules it tells you to ask an administrator or to buy a package once all your days are used.
 - A line marked "pending validation" is waiting for someone to confirm it and is not counted yet.
@@ -7425,7 +7426,7 @@ You choose the day a test business stands on, to see a month end or a reminder w
 5. If a day stops, repair the cause and press **Try the day again**.
 6. Press **Back to real time** when you are done. Bills and bookings keep the date they have.
 
-Everybody in the business sees the date at the top of each page. A business that ever had a chosen date stays a test business.
+Everybody in the business sees the date at the top of each page. A business that ever had a chosen date stays a test business. The owner also goes back to real time from there. Invoices, orders, online payments and bookings say when they were really made, and the list of changes says who changed the date.
 
 **See also:** [Draw rooms, desks and seats](help:user.space.editor.rooms)
 
@@ -10049,7 +10050,7 @@ Without a timer, tap **Record time** beside **My time** and fill in the same for
 - **On this device only.** The timer is kept on the device you started it on, and goes on while the app is closed. **Start** and **Stop** need no connection; **Save** does.
 - **Discard** removes a time you have not saved, for good.
 - **Before you save.** Nobody else sees the time, and it counts for nothing.
-- **Who can record.** **Time** stands in the menu while **Members' time** is on under [Features](app:/features), for whoever has the right **Record own time on projects**. The form offers the open projects whose team names you. If it says that your rate is missing, ask the person who looks after the project.
+- **Who can record.** **Time** stands in the menu while **Members' time** is on under [Features](app:/features), for whoever has the right **Record own time on projects**. The form offers the open projects whose team names you. If it says that your rate is missing, ask the person who looks after the project. If you issue invoices yourself, you need to ask nobody: with no open project of yours, **Add me** on the page puts you on one at your rate, or **New project** makes the first. Where only the rate is missing, the form has **Set rate**, and what you typed or timed stays.
 - **A room for your work.** **Reserve space** on the page **Time** opens the [booking page](help:user.reserve.book); your booking becomes one of **My assignments**. **Link this booking to a project** does the same for a booking you made before. Time you record from it takes its day and its times from the booking.
 - **What the form refuses.** A day still to come, a day outside the dates of the project, and more than 24 hours in one entry. It says so at the field, before anything is sent.
 - **Until it is accepted.** Under **My time** it says **Waiting for a decision**; **Take back** returns it to you. A time that is declined, or that nobody answers for seven days, comes back too: it says **Not counted yet: correct it or remove it**, with the reason if one was given. Tap **Correct and send again** or **Remove**: until then it counts for nothing.
@@ -10708,7 +10709,7 @@ You want the purchase side of the analytics: what the space spent, still owes an
 **Steps**
 
 1. Open [Business analytics](app:/bi) and choose the months.
-2. Read **Operating costs (recorded)**, **Invoiced less recorded operating costs**, **Book depreciation (recorded)** and **Equipment bought (capitalised)**.
+2. Read **Operating costs (recorded)**, **Sales less recorded operating costs**, **Book depreciation (recorded)** and **Equipment bought (capitalised)**.
 3. Read **Paid out (recorded)**, **Still to be billed (contracts)** and **Expected to pay (owed + contracts)** for the cash side.
 4. Read **Shared costs by resource**, and tap **Allocation rules** to say how a purchase category is spread over levels and offices.
 5. In a rule, choose the **Purchase category** (or **One purchase line**), the **Weights (whole numbers; empty or 0 is no share)**, the **Basis (why these weights)** and **In force from**, then save. **Stop the rule** ends it from this month on.
@@ -10717,7 +10718,9 @@ You want the purchase side of the analytics: what the space spent, still owes an
 
 - A rule can name a whole **site**, not only a floor, a room, a table or a seat. The site's share goes to its rooms in equal parts, to the cent; a room that also has its own weight gets both. A floor that names no site counts for the default site. To share out the rent of a building differently, for example by size, take the site off the rule and give each room its own weight.
 - A site without any room keeps its share. In **The cost lines behind each amount** it stands under the site, with the rule that left it there. The rooms of a site are those on the plan today, also for earlier months.
-- Figures say what they count. **Invoiced less recorded operating costs** is not a profit: no depreciation or payroll is in it, and only the bank charges you recorded are. **Paid out (recorded)** is recorded payments, not a reconciled bank balance. Beneath it the card says how much of it the bank confirmed: the part of those payments that imported bank lines carry, counted in the month each payment was reported, even when the bank booked it later. A payment that came back is not confirmed.
+- Figures say what they count. **Sales less recorded operating costs** is not a profit: no depreciation or payroll is in it, and only the bank charges you recorded are. **Paid out (recorded)** is recorded payments, not a reconciled bank balance. Beneath it the card says how much of it the bank confirmed: the part of those payments that imported bank lines carry, counted in the month each payment was reported, even when the bank booked it later. A payment that came back is not confirmed.
+- What counts as sales there are your invoices and the sales at your till, less credit notes and corrections, all net of tax. A sale at the till counts on the day of its receipt. An invoice paid at the till counts once, as the invoice. If a receipt is in another currency, or its lines do not make up its total, the figure stays empty and the card says why. Goods you buy are costs of the month of the purchase, not of the month in which you sell them.
+- **An estimate says what it is drawn from.** Behind the pace of the running month and behind the projection stands which sales are in them: **Drawn from invoices only.** or **Drawn from the invoices and the sales at the till.** The tiles of the overview say it in brackets. **Invoiced** never holds what the till sold; that stands on a line of its own beneath it.
 - Depreciation is known only when your accountant's confirmed book values cover exactly the chosen months; otherwise it is unknown, never 0.
 - A cost no rule spreads stays unallocated, never split evenly. The allocation is an analysis: no member is billed and no document changes.
 - Each cost line is spread once, so a quarter is the sum of its months, to the cent. A purchase line that names its desk, office or level is counted there before any category rule; one that names only its site and that no rule spreads is counted on the site. **The cost lines behind each amount** opens, for each resource and site, the cost lines that make its amount, with the rule and revision that spread each one.
@@ -11107,7 +11110,7 @@ Your server does part of the work by itself, at set times: payment reminders, in
 
 **Steps**
 
-1. Open **Diagnostics**, then **Jobs**. The jobs somebody has to look at stand under **Needs a look**, the others under **Nothing to do**. Each says what it does, when it last ran and, where it keeps count, how many it did.
+1. Open **Diagnostics**, then **Jobs**. The jobs somebody has to look at stand under **Needs a look**, the others under **Nothing to do**. Each says what it does, when it last ran and, where it keeps count, how many it did. A test business whose chosen date is stuck on a day stands above them; press it to open its page of the date.
 2. Find what the job says in this table:
 
 | What it says | What it means | What to do |

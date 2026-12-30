@@ -2344,8 +2344,8 @@
   "@baseRoleUser": {
     "description": "the mandatory base role"
   },
-  "biAfterDepreciationDefinition": "Le facturé moins les charges d'exploitation enregistrées, moins les amortissements comptables des mêmes mois. Affiché seulement quand ces amortissements sont connus.",
-  "biAfterDepreciationTitle": "Facturé moins charges d'exploitation et amortissements",
+  "biAfterDepreciationDefinition": "Les ventes moins les charges d'exploitation enregistrées, moins les amortissements comptables des mêmes mois. Affiché seulement quand ces amortissements sont connus.",
+  "biAfterDepreciationTitle": "Ventes moins charges d'exploitation et amortissements",
   "biAllocationBasis": "{direct} direct, {shared} partagé, {unallocated} non réparti",
   "biAllocationConflicts": "{count, plural, one{{count} ligne est revendiquée par deux règles, ou par une règle et le lieu qu'elle nomme, et reste non répartie tant que les deux demeurent.} other{{count} lignes sont revendiquées par deux règles, ou par une règle et le lieu qu'elles nomment, et restent non réparties tant que les deux demeurent.}}",
   "biAllocationDefinition": "Les charges d'exploitation des mois, chaque ligne de coût répartie une seule fois entre niveaux, bureaux, postes et places selon la règle en vigueur à la date de son document, au plus fort reste au centime près, de sorte qu'un trimestre est la somme de ses mois. Une ligne qui nomme sa ressource y est comptée ; une ligne qui ne nomme que son site et qu'aucune règle ne répartit est comptée sur le site. Direct, partagé et non réparti font toujours le total des charges d'exploitation.",
@@ -2654,7 +2654,7 @@
       }
     }
   },
-  "biContributionDefinition": "Les ventes facturées des mois, hors taxe (les avoirs se déduisent), moins les charges d'exploitation enregistrées des mêmes mois.",
+  "biContributionDefinition": "Ce qui a été vendu pendant les mois, hors taxe (les avoirs et les corrections se déduisent), moins les charges d'exploitation enregistrées des mêmes mois.",
   "@biContributionDefinition": {
     "description": "#2582 cost figures"
   },
@@ -2662,7 +2662,7 @@
   "@biContributionNotProfit": {
     "description": "#2582 cost figures"
   },
-  "biContributionTitle": "Facturé moins charges d'exploitation enregistrées",
+  "biContributionTitle": "Ventes moins charges d'exploitation enregistrées",
   "@biContributionTitle": {
     "description": "#2582 cost figures"
   },
@@ -3430,6 +3430,8 @@
   "@biEditorWidth": {
     "description": "#2580 BI report editor"
   },
+  "biEstimateInvoicesOnly": "{estimate} Calculé à partir des factures seulement.",
+  "biEstimateWithTill": "{estimate} Calculé à partir des factures et des ventes à la caisse.",
   "biEvolutionTitle": "Évolution",
   "@biEvolutionTitle": {
     "description": "Business analytics dashboard: biEvolutionTitle"
@@ -3650,8 +3652,10 @@
     "description": "Business analytics dashboard: biOnPace"
   },
   "biOpenSource": "Ouvrir la source",
+  "biPaceInvoicesOnly": "{change} (factures seulement)",
   "biPaceVsPrevious": "À ce rythme {change} vs période précédente",
   "biPaceVsYearAgo": "À ce rythme {change} vs l'an dernier",
+  "biPaceWithTill": "{change} (factures et caisse)",
   "biPastBasis": "Recalculé à partir des données disponibles aujourd’hui, et non des seules données connues à l’époque.",
   "biPdfEstimateNote": "Les lignes en pointillés et les zones ombrées sont des estimations tirées des périodes passées, pas des mesures.",
   "@biPdfEstimateNote": {
@@ -4051,6 +4055,7 @@
   "@biRunningLabel": {
     "description": "Business analytics dashboard: biRunningLabel"
   },
+  "biSalesInvoicesOnly": "Les ventes comprises sont uniquement les factures.",
   "biSalesKindAccessories": "Suppléments",
   "biSalesKindAdjustment": "Ajustements",
   "biSalesKindBasis": "{gross} TTC, {lines} lignes sur {invoices} factures",
@@ -4074,6 +4079,9 @@
   "biSalesServiceBasis": "{count, plural, one{{count} service et forfait} other{{count} services et forfaits}}",
   "biSalesServiceDefinition": "Les lignes de services et de forfaits des factures de la période, hors TVA, par le libellé sous lequel elles ont été vendues.",
   "biSalesServiceTitle": "Ventes par service",
+  "biSalesTillCurrency": "Un ticket de la caisse est dans une autre devise ; des montants de devises différentes ne s’additionnent pas, aucun n’est donc affiché.",
+  "biSalesTillLines": "Les lignes d’un ticket de la caisse manquent ou ne donnent pas son total. Le montant vendu hors taxe ne peut pas y être lu, aucun montant n’est donc affiché.",
+  "biSalesWithTill": "Les ventes comprises sont les factures et les ventes à la caisse, moins les corrections. Une facture payée à la caisse compte une seule fois, comme facture.",
   "biSeatCentre": "du temps total des places",
   "@biSeatCentre": {
     "description": "Business analytics dashboard: biSeatCentre"
@@ -4296,6 +4304,55 @@
   "billOutstanding": "À régler",
   "billOverage": "{extra, plural, one{{extra} demi-journée supplémentaire} other{{extra} demi-journées supplémentaires}}",
   "billPackages": "Forfaits de jours",
+  "billPartDocuments": "Reste à payer sur les factures : {amount}",
+  "@billPartDocuments": {
+    "description": "Beside the balance of a month: what its invoices still ask, named where something else of the month is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartNotAssigned": "Paiements et crédits pas encore utilisés pour une facture : {amount}",
+  "@billPartNotAssigned": {
+    "description": "Beside the balance of a month: payments and credits that no invoice has used yet; they are taken off the balance. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartNotInvoiced": "Pas encore facturé : {amount}",
+  "@billPartNotInvoiced": {
+    "description": "Beside the balance of a month: what was used and is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartRefund": "À rembourser sur les avoirs : {amount}",
+  "@billPartRefund": {
+    "description": "Beside the balance of a month: what its credit notes still give back, named where something else of the month is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartUnread": "Ce qui a été utilisé ce mois-ci et n’est pas encore facturé n’a pas pu être lu : aucun montant n’est affiché.",
+  "@billPartUnread": {
+    "description": "In place of the balance of a month: what was used and is on no invoice could not be read, so no amount is shown."
+  },
+  "billPartWaiting": "Payé et en attente d’approbation, encore compté comme à payer : {amount}",
+  "@billPartWaiting": {
+    "description": "Beside the balance of a month: a payment that waits for its approval and is still counted in what is to be paid. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "billParticipation": "Participation {pct}",
   "@billParticipation": {
     "description": "The recurring position on an ASSOCIATION's bill and invoice (#870). A non-profit collects a member participation, not a subscription: 'abonnement' reads as a commercial supply and can pull the association into the VAT-liable trading sector, so the wording follows the seller kind. The percentage arrives already formatted by the formatting boundary (AppFormat.ratePercent).",
@@ -21093,6 +21150,8 @@
   "memberTermScheduled": "Programmé",
   "memberTermShare": "{share} à partir du {date} : figure d'abord sur le relevé de {month}",
   "memberTermsTitle": "Changements programmés",
+  "memberTimeAddMe": "M’ajouter",
+  "memberTimeAddMeHow": "Ajoutez-vous à l’un de vos projets ouverts et indiquez à quel tarif votre heure est facturée. Vous pourrez alors saisir votre temps ici.",
   "memberTimeAllClosed": "Tous vos projets sont clos. Ils n’acceptent plus de temps.",
   "memberTimeClosed": "Ce projet est clos et n’accepte plus de temps",
   "memberTimeCorrect": "Corriger et renvoyer",
@@ -21102,7 +21161,10 @@
   "memberTimeNoProject": "Aucun projet ne vous nomme encore",
   "memberTimeNoProjectHow": "Demandez à la personne qui suit le projet de vous ajouter à son équipe. Vous pourrez alors saisir votre temps ici.",
   "memberTimeNoRate": "Vous ne pouvez pas encore saisir de temps sur ce projet. La personne qui suit le projet doit d’abord indiquer votre tarif.",
+  "memberTimeNoRateOwn": "Votre temps n’a pas encore de tarif sur ce projet. Indiquez à quel tarif votre heure est facturée, puis enregistrez de nouveau.",
   "memberTimeNoneHow": "Saisissez le temps passé sur un projet. Vous verrez ensuite ici s’il a été accepté.",
+  "memberTimeNoneOpen": "Aucun projet n’est ouvert",
+  "memberTimeNoneOpenHow": "Créez un projet. Ajoutez-vous ensuite à ce projet et saisissez votre temps ici.",
   "memberTimeNotSaved": "Rien n’a été modifié. Veuillez réessayer.",
   "memberTimeNotTheirs": "Vous ne pouvez plus saisir de temps sur ce projet. Adressez-vous à la personne qui le suit.",
   "memberTimeRecord": "Saisir du temps",
@@ -26973,7 +27035,7 @@
   "refusalClockMissing": "Cette heure n’existe pas ce jour-là : on passe à l’heure d’été. Choisissez-en une autre.",
   "refusalClockNoDate": "Choisissez une date et une heure.",
   "refusalClockOff": "Le choix d’une date est désactivé pour cette entreprise.",
-  "refusalClockOutside": "Cette entreprise a une date choisie : rien ne part vers l’administration ni la comptabilité. Revenez d’abord à l’heure réelle.",
+  "refusalClockOutside": "Cette entreprise a une date choisie : rien ne part vers l’administration, la comptabilité ni les prestataires de paiement. Revenez d’abord à l’heure réelle.",
   "refusalClockReal": "Une entreprise réelle a toujours l’heure réelle.",
   "refusalClockStaysTest": "Cette entreprise a eu une date choisie et reste une entreprise de test. Commencez pour de vrai avec une nouvelle.",
   "refusalClockStopped": "Une tâche du jour s’est arrêtée. La liste des jours indique laquelle.",
@@ -37762,18 +37824,23 @@
   "systemDateProgress": "Jour {done} sur {total}",
   "systemDateReal": "Heure réelle : {moment}",
   "systemDateRealWord": "Heure réelle",
+  "systemDateReallyMade": "Créé en réalité le {moment}",
   "systemDateReset": "Revenir à l’heure réelle",
+  "systemDateResetAsk": "Redonner l’heure réelle à cette entreprise ? Ce qui a été créé à la date choisie reste.",
   "systemDateRowHint": "Choisissez le jour où elle se trouve, ou revenez à l’heure réelle",
   "systemDateRunsOn": "Continue à partir de là",
   "systemDateRunsOnHint": "Désactivé : l’heure ne bouge pas jusqu’à ce que vous la changiez.",
   "systemDateSecondHour": "La seconde fois",
   "systemDateStop": "Arrêter après ce jour",
   "systemDateStopped": "La journée du {day} n’a pas pu être terminée. Cette tâche s’est arrêtée : {job}. L’entreprise se trouve à la veille et rien de ce jour n’a été gardé. Corrigez la cause, puis réessayez ce jour.",
+  "systemDateStuck": "Entreprises de test avec une journée bloquée",
   "systemDateTakenBack": "Annulée avec le jour",
   "systemDateTryDay": "Réessayer ce jour",
   "systemDateUnread": "La date de cette entreprise de test n’est pas encore connue. Rien n’est enregistré d’ici là.",
   "systemDateWaiting": "{count, plural, one{{count} jour attend} other{{count} jours attendent}}",
   "systemDateWasChanged": "Changée le {moment}, heure réelle",
+  "systemDateWasChangedBy": "Changée le {moment}, heure réelle, par {name}",
+  "systemDateWasChangedByGone": "Changée le {moment}, heure réelle, par une personne qui n’est pas dans cette entreprise aujourd’hui",
   "systemDateWhyApproval": "Ici, l’émission demande une validation. Permettez au propriétaire d’émettre sans validation ou émettez la facture à la main, puis relancez la journée.",
   "systemDateWhyBusiness": "Il manque des informations sur l’entreprise pour la facture. Complétez son adresse et ses données fiscales, puis relancez la journée.",
   "systemDateWhyClosed": "L’émission de factures est désactivée pour cette entreprise. Activez-la sous Fonctionnalités, puis relancez la journée.",

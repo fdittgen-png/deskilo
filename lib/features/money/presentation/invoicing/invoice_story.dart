@@ -58,7 +58,7 @@ class InvoiceStory extends ConsumerWidget {
     final read = ref.watch(workspaceMembersProvider);
     // #4414 kept: a sentence the page leaves out while the members are unknown; the list of members says its own failure
     final members = read.hasError ? null : read.value;
-    final member = members?.where((m) => m.id == invoice.memberId).firstOrNull;
+    final member = members?.withCustomers.where((m) => m.id == invoice.memberId).firstOrNull;
     if (member == null) return null;
     if (member.isManaged) return false;
     return member.status == MemberStatus.active ? true : null;

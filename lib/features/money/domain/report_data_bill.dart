@@ -11,6 +11,7 @@ import '../../events/domain/event_payload_from_json.dart';
 import '../../events/domain/workspace_event.dart';
 import 'bill_sections.dart';
 import 'invoice_balance.dart';
+import 'month_parts.dart';
 import 'report_facts.dart';
 
 /// The words that stand inside the rows of a bill, or depend on its figures. The titles of its sections are the
@@ -31,6 +32,7 @@ class BillWords {
     required this.outstanding,
     this.unverified = '',
     this.incomplete = '',
+    this.part,
     this.onInvoice = '{number}',
   });
 
@@ -52,6 +54,9 @@ class BillWords {
 
   /// The sentence that says what a balance not fully known leaves out.
   final String incomplete;
+
+  /// The sentence that names one part of the balance with its amount.
+  final String Function(MonthPartKind kind, String amount)? part;
 
   /// Which invoice a charge invoiced separately is on, as one message with `{number}`.
   final String onInvoice;
@@ -117,13 +122,17 @@ Map<String, Object?> billReportData(
           currency.formatMinor(entry.amountCents),
         ),
     ],
-    'balance_state': incomplete && words.unverified.isNotEmpty
+    'balance_state': (incomplete || cents == null) && words.unverified.isNotEmpty
         ? words.unverified
-        : cents >= 0
+        : cents != null && cents >= 0
             ? words.settled
             : words.outstanding,
-    'balance_amount': currency.formatMinor(cents),
-    'balance_note': incomplete ? words.incomplete : '',
+    'balance_amount': cents == null ? '—' : currency.formatMinor(cents),
+    'balance_note': [
+      if (incomplete) words.incomplete,
+      if (words.part case final part?)
+        for (final (:kind, cents: amount) in monthPartsOf(facts.settlement)) part(kind, currency.formatMinor(amount)),
+    ].join(' · '),
   };
 }
 

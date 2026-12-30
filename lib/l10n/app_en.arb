@@ -7199,11 +7199,11 @@
   "@baseRoleUser": {
     "description": "the mandatory base role"
   },
-  "biAfterDepreciationDefinition": "Invoiced less recorded operating costs, less the book depreciation of the same months. Shown only when that depreciation is known.",
+  "biAfterDepreciationDefinition": "Sales less recorded operating costs, less the book depreciation of the same months. Shown only when that depreciation is known.",
   "@biAfterDepreciationDefinition": {
     "description": "#2582 purchase analytics"
   },
-  "biAfterDepreciationTitle": "Invoiced less operating costs and depreciation",
+  "biAfterDepreciationTitle": "Sales less operating costs and depreciation",
   "@biAfterDepreciationTitle": {
     "description": "#2582 purchase analytics"
   },
@@ -7745,7 +7745,7 @@
       }
     }
   },
-  "biContributionDefinition": "The invoiced sales of the months, net of their tax (credit notes subtract), less the recorded operating costs of the same months.",
+  "biContributionDefinition": "What was sold in the months, net of tax (credit notes and corrections subtract), less the recorded operating costs of the same months.",
   "@biContributionDefinition": {
     "description": "#2582 cost figures"
   },
@@ -7753,7 +7753,7 @@
   "@biContributionNotProfit": {
     "description": "#2582 cost figures"
   },
-  "biContributionTitle": "Invoiced less recorded operating costs",
+  "biContributionTitle": "Sales less recorded operating costs",
   "@biContributionTitle": {
     "description": "#2582 cost figures"
   },
@@ -8823,6 +8823,24 @@
   "@biEditorWidth": {
     "description": "#2580 BI report editor"
   },
+  "biEstimateInvoicesOnly": "{estimate} Drawn from invoices only.",
+  "@biEstimateInvoicesOnly": {
+    "description": "A sentence behind an estimate of a money figure: it is worked out from invoices alone; estimate is the sentence of the estimate, already worded",
+    "placeholders": {
+      "estimate": {
+        "type": "String"
+      }
+    }
+  },
+  "biEstimateWithTill": "{estimate} Drawn from the invoices and the sales at the till.",
+  "@biEstimateWithTill": {
+    "description": "A sentence behind an estimate of a money figure: it is worked out from invoices and the sales at the till; estimate is the sentence of the estimate, already worded",
+    "placeholders": {
+      "estimate": {
+        "type": "String"
+      }
+    }
+  },
   "biEvolutionTitle": "Evolution",
   "@biEvolutionTitle": {
     "description": "Business analytics dashboard: biEvolutionTitle"
@@ -9286,6 +9304,15 @@
   "@biOpenSource": {
     "description": "#1923 B Web-BI toolbar and module section"
   },
+  "biPaceInvoicesOnly": "{change} (invoices only)",
+  "@biPaceInvoicesOnly": {
+    "description": "On an overview tile, behind a comparison that is an estimate while the month runs; change is that comparison, already worded",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
   "biPaceVsPrevious": "At this pace {change} vs previous period",
   "@biPaceVsPrevious": {
     "description": "A comparison while the period is still running: the change the period is heading for against the previous one, e.g. \"At this pace +12 % vs previous period\". The change arrives already formatted.",
@@ -9298,6 +9325,15 @@
   "biPaceVsYearAgo": "At this pace {change} vs last year",
   "@biPaceVsYearAgo": {
     "description": "A comparison while the period is still running: the change the period is heading for against the same period last year. The change arrives already formatted.",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "biPaceWithTill": "{change} (invoices and till)",
+  "@biPaceWithTill": {
+    "description": "On an overview tile, behind a comparison that is an estimate while the month runs; change is that comparison, already worded",
     "placeholders": {
       "change": {
         "type": "String"
@@ -9849,6 +9885,10 @@
   "@biRunningLabel": {
     "description": "Business analytics dashboard: biRunningLabel"
   },
+  "biSalesInvoicesOnly": "The sales in it are the invoices only.",
+  "@biSalesInvoicesOnly": {
+    "description": "Under how the sales less costs are counted on the analysis page: only invoices are in the figure"
+  },
   "biSalesKindAccessories": "Supplements",
   "@biSalesKindAccessories": {
     "description": "#3294 step 3 sales analytics"
@@ -9989,6 +10029,18 @@
   "biSalesServiceTitle": "Sales by service",
   "@biSalesServiceTitle": {
     "description": "#3294 step 3 sales analytics"
+  },
+  "biSalesTillCurrency": "A receipt of the till is in another currency; amounts in different currencies are not added, so none is shown.",
+  "@biSalesTillCurrency": {
+    "description": "Why the sales less costs have no amount: a receipt of the till is in another currency"
+  },
+  "biSalesTillLines": "The lines of a receipt of the till are missing or do not make up its total. What was sold without tax cannot be read from it, so no amount is shown.",
+  "@biSalesTillLines": {
+    "description": "Why the sales less costs have no amount: the lines of a till receipt cannot give what was sold without tax"
+  },
+  "biSalesWithTill": "The sales in it are the invoices and the sales at the till, less corrections. An invoice paid at the till counts once, as the invoice.",
+  "@biSalesWithTill": {
+    "description": "Under how the sales less costs are counted on the analysis page: which sales are in the figure, for a business that sells at a till"
   },
   "biSeatCentre": "of all seat time",
   "@biSeatCentre": {
@@ -10748,6 +10800,55 @@
   "billPackages": "Day packages",
   "@billPackages": {
     "description": "Bill section header for day packages bought this period (migration 0042); charge lines render trailing"
+  },
+  "billPartDocuments": "Still to pay on invoices: {amount}",
+  "@billPartDocuments": {
+    "description": "Beside the balance of a month: what its invoices still ask, named where something else of the month is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartNotAssigned": "Payments and credits not used for an invoice yet: {amount}",
+  "@billPartNotAssigned": {
+    "description": "Beside the balance of a month: payments and credits that no invoice has used yet; they are taken off the balance. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartNotInvoiced": "Not invoiced yet: {amount}",
+  "@billPartNotInvoiced": {
+    "description": "Beside the balance of a month: what was used and is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartRefund": "To be paid back on credit notes: {amount}",
+  "@billPartRefund": {
+    "description": "Beside the balance of a month: what its credit notes still give back, named where something else of the month is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartUnread": "What was used this month and is not invoiced yet could not be read, so no amount is shown.",
+  "@billPartUnread": {
+    "description": "In place of the balance of a month: what was used and is on no invoice could not be read, so no amount is shown."
+  },
+  "billPartWaiting": "Paid and waiting for approval, still counted as to be paid: {amount}",
+  "@billPartWaiting": {
+    "description": "Beside the balance of a month: a payment that waits for its approval and is still counted in what is to be paid. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "billParticipation": "Participation {pct}",
   "@billParticipation": {
@@ -54198,6 +54299,14 @@
   "@memberTermsTitle": {
     "description": "#3858 a member's dated plan terms"
   },
+  "memberTimeAddMe": "Add me",
+  "@memberTimeAddMe": {
+    "description": "Time of members on projects: memberTimeAddMe."
+  },
+  "memberTimeAddMeHow": "Add yourself to one of your open projects and say what an hour of yours is invoiced at. Then you can record your time here.",
+  "@memberTimeAddMeHow": {
+    "description": "Time of members on projects: memberTimeAddMeHow."
+  },
   "memberTimeAllClosed": "All your projects are closed. They take no more time.",
   "@memberTimeAllClosed": {
     "description": "Time of members on projects: memberTimeAllClosed."
@@ -54234,9 +54343,21 @@
   "@memberTimeNoRate": {
     "description": "Time of members on projects: memberTimeNoRate."
   },
+  "memberTimeNoRateOwn": "Your time has no rate on this project yet. Set what an hour of yours is invoiced at, then save again.",
+  "@memberTimeNoRateOwn": {
+    "description": "Time of members on projects: memberTimeNoRateOwn."
+  },
   "memberTimeNoneHow": "Record the time you worked on a project. Here you then see whether it was accepted.",
   "@memberTimeNoneHow": {
     "description": "Time of members on projects: memberTimeNoneHow."
+  },
+  "memberTimeNoneOpen": "No project is open",
+  "@memberTimeNoneOpen": {
+    "description": "Time of members on projects: memberTimeNoneOpen."
+  },
+  "memberTimeNoneOpenHow": "Create a project. Then add yourself to it and record your time here.",
+  "@memberTimeNoneOpenHow": {
+    "description": "Time of members on projects: memberTimeNoneOpenHow."
   },
   "memberTimeNotSaved": "Nothing was changed. Please try again.",
   "@memberTimeNotSaved": {
@@ -73310,9 +73431,9 @@
   "@refusalClockOff": {
     "description": "A refusal about the chosen date of a test business: Choosing a date is switched off for this business."
   },
-  "refusalClockOutside": "This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first.",
+  "refusalClockOutside": "This business has a chosen date, so nothing goes out to authorities, accounting or payment providers. Go back to real time first.",
   "@refusalClockOutside": {
-    "description": "A refusal about the chosen date of a test business: This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first."
+    "description": "A refusal about the chosen date of a test business: This business has a chosen date, so nothing goes out to authorities, accounting or payment providers. Go back to real time first."
   },
   "refusalClockReal": "A real business always has real time.",
   "@refusalClockReal": {
@@ -99474,9 +99595,22 @@
   "@systemDateRealWord": {
     "description": "The page and the banner of the chosen date of a test business: Real time"
   },
+  "systemDateReallyMade": "Really made on {moment}",
+  "@systemDateReallyMade": {
+    "description": "The chosen date of a test business: Really made on {moment}",
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
   "systemDateReset": "Back to real time",
   "@systemDateReset": {
     "description": "The page and the banner of the chosen date of a test business: Back to real time"
+  },
+  "systemDateResetAsk": "Give this business real time again? What was made on the chosen date stays.",
+  "@systemDateResetAsk": {
+    "description": "The chosen date of a test business: Give this business real time again? What was made on the chosen date stays."
   },
   "systemDateRowHint": "Choose the day it stands on, or go back to real time",
   "@systemDateRowHint": {
@@ -99510,6 +99644,10 @@
       }
     }
   },
+  "systemDateStuck": "Test businesses with a stuck day",
+  "@systemDateStuck": {
+    "description": "Heading on the Diagnostics page of the operator: Test businesses with a stuck day"
+  },
   "systemDateTakenBack": "Undone with the day",
   "@systemDateTakenBack": {
     "description": "The page and the banner of the chosen date of a test business: Undone with the day"
@@ -99534,6 +99672,27 @@
   "systemDateWasChanged": "Changed on {moment}, real time",
   "@systemDateWasChanged": {
     "description": "The page and the banner of the chosen date of a test business: Changed on {moment}, real time",
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "systemDateWasChangedBy": "Changed on {moment}, real time, by {name}",
+  "@systemDateWasChangedBy": {
+    "description": "The chosen date of a test business: Changed on {moment}, real time, by {name}",
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "systemDateWasChangedByGone": "Changed on {moment}, real time, by somebody who is not in this business now",
+  "@systemDateWasChangedByGone": {
+    "description": "The chosen date of a test business: Changed on {moment}, real time, by somebody who is not in this business now",
     "placeholders": {
       "moment": {
         "type": "String"

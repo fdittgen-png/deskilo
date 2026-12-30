@@ -5475,11 +5475,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biAfterDepreciationDefinition =>
-      'Il fatturato meno i costi operativi registrati, meno gli ammortamenti contabili degli stessi mesi. Mostrato solo quando quegli ammortamenti sono noti.';
+      'Le vendite meno i costi operativi registrati, meno gli ammortamenti contabili degli stessi mesi. Mostrato solo quando quegli ammortamenti sono noti.';
 
   @override
   String get biAfterDepreciationTitle =>
-      'Fatturato meno costi operativi e ammortamenti';
+      'Vendite meno costi operativi e ammortamenti';
 
   @override
   String biAllocationBasis(String direct, String shared, String unallocated) {
@@ -5874,14 +5874,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biContributionDefinition =>
-      'Le vendite fatturate dei mesi, al netto delle imposte (le note di credito si sottraggono), meno i costi operativi registrati degli stessi mesi.';
+      'Quanto è stato venduto nei mesi, al netto delle imposte (le note di credito e le correzioni si sottraggono), meno i costi operativi registrati degli stessi mesi.';
 
   @override
   String get biContributionNotProfit =>
       'Non è un utile: non comprende ammortamenti né stipendi, e solo le spese bancarie che ha registrato.';
 
   @override
-  String get biContributionTitle => 'Fatturato meno costi operativi registrati';
+  String get biContributionTitle => 'Vendite meno costi operativi registrati';
 
   @override
   String get biCostsOperatingDefinition =>
@@ -6679,6 +6679,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biEditorWidth => 'Larghezza';
 
   @override
+  String biEstimateInvoicesOnly(String estimate) {
+    return '$estimate Calcolato solo dalle fatture.';
+  }
+
+  @override
+  String biEstimateWithTill(String estimate) {
+    return '$estimate Calcolato dalle fatture e dalle vendite alla cassa.';
+  }
+
+  @override
   String get biEvolutionTitle => 'Evoluzione';
 
   @override
@@ -7051,6 +7061,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biOpenSource => 'Apri la fonte';
 
   @override
+  String biPaceInvoicesOnly(String change) {
+    return '$change (solo fatture)';
+  }
+
+  @override
   String biPaceVsPrevious(String change) {
     return 'A questo ritmo $change vs periodo precedente';
   }
@@ -7058,6 +7073,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String biPaceVsYearAgo(String change) {
     return 'A questo ritmo $change vs anno scorso';
+  }
+
+  @override
+  String biPaceWithTill(String change) {
+    return '$change (fatture e cassa)';
   }
 
   @override
@@ -7488,6 +7508,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biRunningLabel => 'in corso';
 
   @override
+  String get biSalesInvoicesOnly => 'Le vendite comprese sono solo le fatture.';
+
+  @override
   String get biSalesKindAccessories => 'Supplementi';
 
   @override
@@ -7592,6 +7615,18 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biSalesServiceTitle => 'Vendite per servizio';
+
+  @override
+  String get biSalesTillCurrency =>
+      'Uno scontrino della cassa è in un\'altra valuta; importi in valute diverse non si sommano, quindi non ne viene mostrato nessuno.';
+
+  @override
+  String get biSalesTillLines =>
+      'Le righe di uno scontrino della cassa mancano o non danno il suo totale. Non si può leggere quanto è stato venduto al netto delle imposte, quindi non viene mostrato alcun importe.';
+
+  @override
+  String get biSalesWithTill =>
+      'Le vendite comprese sono le fatture e le vendite alla cassa, meno le correzioni. Una fattura pagata alla cassa conta una volta sola, come fattura.';
 
   @override
   String get biSeatCentre => 'del tempo totale dei posti';
@@ -8146,6 +8181,35 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get billPackages => 'Pacchetti di giorni';
+
+  @override
+  String billPartDocuments(String amount) {
+    return 'Ancora da pagare sulle fatture: $amount';
+  }
+
+  @override
+  String billPartNotAssigned(String amount) {
+    return 'Pagamenti e crediti non ancora usati per una fattura: $amount';
+  }
+
+  @override
+  String billPartNotInvoiced(String amount) {
+    return 'Non ancora fatturato: $amount';
+  }
+
+  @override
+  String billPartRefund(String amount) {
+    return 'Da rimborsare sulle note di credito: $amount';
+  }
+
+  @override
+  String get billPartUnread =>
+      'Non è stato possibile leggere ciò che è stato usato questo mese e non è ancora fatturato: per questo non viene mostrato alcun importo.';
+
+  @override
+  String billPartWaiting(String amount) {
+    return 'Pagato e in attesa di approvazione, conta ancora come da pagare: $amount';
+  }
 
   @override
   String billParticipation(String pct) {
@@ -40847,6 +40911,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get memberTermsTitle => 'Modifiche programmate';
 
   @override
+  String get memberTimeAddMe => 'Aggiungimi';
+
+  @override
+  String get memberTimeAddMeHow =>
+      'Si aggiunga a uno dei Suoi progetti aperti e indichi a quale tariffa viene fatturata una Sua ora. Poi potrà registrare qui il Suo tempo.';
+
+  @override
   String get memberTimeAllClosed =>
       'Tutti i Suoi progetti sono chiusi. Non accettano più tempo.';
 
@@ -40879,8 +40950,19 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non può ancora registrare tempo su questo progetto. Chi segue il progetto deve prima inserire la Sua tariffa.';
 
   @override
+  String get memberTimeNoRateOwn =>
+      'Il Suo tempo non ha ancora una tariffa su questo progetto. Indichi a quale tariffa viene fatturata una Sua ora, poi salvi di nuovo.';
+
+  @override
   String get memberTimeNoneHow =>
       'Registri il tempo che ha lavorato a un progetto. Qui vedrà poi se è stato accettato.';
+
+  @override
+  String get memberTimeNoneOpen => 'Nessun progetto è aperto';
+
+  @override
+  String get memberTimeNoneOpenHow =>
+      'Crei un progetto. Poi si aggiunga al progetto e registri qui il Suo tempo.';
 
   @override
   String get memberTimeNotSaved => 'Non è stato modificato nulla. Riprovi.';
@@ -55521,7 +55603,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get refusalClockOutside =>
-      'Questa attività ha una data scelta, quindi nulla va alle autorità o alla contabilità. Torni prima all’ora reale.';
+      'Questa attività ha una data scelta, quindi nulla va alle autorità, alla contabilità o ai fornitori di pagamento. Torni prima all’ora reale.';
 
   @override
   String get refusalClockReal => 'Un’attività reale ha sempre l’ora reale.';
@@ -76272,7 +76354,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get systemDateRealWord => 'Ora reale';
 
   @override
+  String systemDateReallyMade(String moment) {
+    return 'Creato in realtà il $moment';
+  }
+
+  @override
   String get systemDateReset => 'Torna all’ora reale';
+
+  @override
+  String get systemDateResetAsk =>
+      'Riportare questa attività all’ora reale? Ciò che è stato creato alla data scelta resta.';
 
   @override
   String get systemDateRowHint =>
@@ -76295,6 +76386,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String systemDateStopped(String day, String job) {
     return 'Il $day non si è potuto finire. Questo lavoro si è fermato: $job. L’azienda si trova al giorno prima e nulla di quel giorno è rimasto. Corregga la causa e riprovi il giorno.';
   }
+
+  @override
+  String get systemDateStuck => 'Attività di prova con un giorno bloccato';
 
   @override
   String get systemDateTakenBack => 'Annullato con il giorno';
@@ -76320,6 +76414,16 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String systemDateWasChanged(String moment) {
     return 'Cambiata il $moment, ora reale';
+  }
+
+  @override
+  String systemDateWasChangedBy(String moment, String name) {
+    return 'Cambiata il $moment, ora reale, da $name';
+  }
+
+  @override
+  String systemDateWasChangedByGone(String moment) {
+    return 'Cambiata il $moment, ora reale, da una persona che ora non è in questa attività';
   }
 
   @override
