@@ -100,5 +100,8 @@
   "otherServerNotArrivedRefused": "Der andere Server hat sie nicht angenommen. Bitten Sie das Unternehmen, das mit seinem Betreiber anzusehen; neue Schlüssel helfen oft.",
   "otherServerNotDone": "Das wurde nicht ausgeführt. Versuchen Sie es noch einmal.",
   "attentionOtherServerAgree": "Einer Verbindung mit einem Unternehmen auf einem anderen Server zustimmen",
-  "attentionOtherServerMessage": "Eine Nachricht an ein Unternehmen auf einem anderen Server kam nicht an"
+  "attentionOtherServerMessage": "Eine Nachricht an ein Unternehmen auf einem anderen Server kam nicht an",
+  "meNeedsServersAgree": "{count, plural, one{{count} Verbindung mit einem anderen Server zustimmen} other{{count} Verbindungen mit anderen Servern zustimmen}}",
+  "meNeedsServersMessages": "{count, plural, one{{count} Verbindung mit einem anderen Server prüfen} other{{count} Verbindungen mit anderen Servern prüfen}}",
+  "meNeedsServersOrders": "{count, plural, one{{count} Bestellung mit einem anderen Server beantworten oder prüfen} other{{count} Bestellungen mit anderen Servern beantworten oder prüfen}}"
 }

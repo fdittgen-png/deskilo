@@ -6,6 +6,6 @@ CREATE OR REPLACE FUNCTION public.remote_orders_waiting(p_link_id uuid)
  STABLE SECURITY DEFINER
  SET search_path TO ''
 AS $function$
-  select case o.state when 'open' then o.created_datetime else o.acted_at end from public.remote_orders o
-   where o.link_id = p_link_id and (o.state = 'open' or o.state = 'check' and o.seen_at is null)
+  select public.remote_order_waits_since(o) from public.remote_orders o
+   where o.link_id = p_link_id and public.remote_order_waits_since(o) is not null
 $function$

@@ -17,6 +17,7 @@ import '../../../core/ui/me_kit/me_entry.dart';
 import '../../../core/ui/me_kit/me_item_keys.dart';
 import '../../../core/ui/me_kit/me_stagger.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../workspace/domain/workspace.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/presentation/widgets/workspace_avatar.dart';
@@ -74,9 +75,9 @@ class _BusinessRow extends ConsumerWidget {
 
   final WaitingBusiness row;
 
-  /// Opens the business on its list of what needs the person, on this very side. One that keeps no such list opens
-  /// where it always does.
-  void _open(BuildContext context, WidgetRef ref) {
+  /// Opens the business, on this very side, at [location], or else on its list of what needs the person. One that keeps no
+  /// such list opens where it always does.
+  void _open(BuildContext context, WidgetRef ref, [String? location]) {
     final business = row.business;
     final features = effectiveFeatures(
       resolveEnabledFeatures(business.featureFlags),
@@ -90,14 +91,13 @@ class _BusinessRow extends ConsumerWidget {
         context,
         ref,
         business,
-        recordLocation: features.contains(WorkspaceFeature.decisionSurface) ? Routes.attention : null,
+        recordLocation: location ?? (features.contains(WorkspaceFeature.decisionSurface) ? Routes.attention : null),
       ),
     );
   }
 
   /// "since yesterday", or since the day it was; null when the server gave no time.
-  String? _since(BuildContext context, WidgetRef ref) {
-    final since = row.waiting.since;
+  String? _since(BuildContext context, WidgetRef ref, DateTime? since) {
     if (since == null) return null;
     final l10n = context.l10n;
     final format = ref.watch(personalFormatProvider);
@@ -117,10 +117,10 @@ class _BusinessRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final business = row.business;
+    final waiting = row.waiting;
     final words = [
       if (!business.env.isProduction) l10n.meTestBusiness,
-      l10n.meNeedsBusinessesCount(row.waiting.count),
-      ?_since(context, ref),
+      if (waiting.rest > 0) ...[l10n.meNeedsBusinessesCount(waiting.rest), ?_since(context, ref, waiting.restSince)],
     ];
     void open() => _open(context, ref);
     final hue = MeTokens.of(context).sourceHueOf(business.id);
@@ -131,7 +131,15 @@ class _BusinessRow extends ConsumerWidget {
         title: business.name,
         hue: hue,
         face: WorkspaceAvatar(workspace: business),
-        lines: [Text(words.join(' · '))],
+        lines: [
+          if (words.isNotEmpty) Text(words.join(' · ')),
+          for (final part in waiting.otherServers)
+            MeLineAct(
+              [_partText(l10n, part), ?_since(context, ref, part.since)].join(' · '),
+              key: ValueKey('me-needs-business-${part.part.name}-${business.id}'),
+              onPressed: () => _open(context, ref, otherServersAddress(part)),
+            ),
+        ],
         button: MeNeedsVerb(
           buttonKey: ValueKey('me-needs-business-open-${business.id}'),
           label: l10n.meNeedsVerbOpen,
@@ -142,3 +150,25 @@ class _BusinessRow extends ConsumerWidget {
     );
   }
 }
+
+/// How many of [waiting] there are, and what is to be done for them.
+String _partText(AppLocalizations l10n, OtherServersWaiting waiting) => switch (waiting.part) {
+  OtherServersPart.agree => l10n.meNeedsServersAgree(waiting.count),
+  OtherServersPart.messages => l10n.meNeedsServersMessages(waiting.count),
+  OtherServersPart.orders => l10n.meNeedsServersOrders(waiting.count),
+};
+
+/// Where [waiting] is acted on: the one record it is about, else the list of its side; null when it is on both sides, which the
+/// business's own list of what needs the person shows together.
+@visibleForTesting
+String? otherServersAddress(OtherServersWaiting waiting) => switch ((waiting.part, waiting.side, waiting.record)) {
+  (_, null, _) => null,
+  (OtherServersPart.orders, OtherServersSide.buyer, final id?) => Routes.purchaseOrder(id),
+  (OtherServersPart.orders, OtherServersSide.buyer, null) => '/money/purchase-orders',
+  (OtherServersPart.orders, OtherServersSide.seller, final id?) => Routes.moneyOrder(id),
+  (OtherServersPart.orders, OtherServersSide.seller, null) => Routes.moneyOrders,
+  (_, OtherServersSide.buyer, final id?) => '/money/suppliers/${Uri.encodeComponent(id)}',
+  (_, OtherServersSide.buyer, null) => '/money/suppliers',
+  (_, OtherServersSide.seller, final id?) => Routes.moneyCustomer(id),
+  (_, OtherServersSide.seller, null) => Routes.moneyCustomers,
+};

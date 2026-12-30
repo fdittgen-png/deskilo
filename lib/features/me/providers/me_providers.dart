@@ -44,7 +44,7 @@ import '../domain/workspace_export.dart';
 import 'me_read_retry.dart';
 import 'space_prefs_provider.dart';
 
-export '../domain/my_waiting.dart' show BusinessWaiting, MyWaitingPort;
+export '../domain/my_waiting.dart' show BusinessWaiting, MyWaitingPort, OtherServersPart, OtherServersSide, OtherServersWaiting;
 export 'my_waiting_provider.dart' show myWaitingPortProvider;
 
 part 'me_providers.g.dart';

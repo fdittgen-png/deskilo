@@ -292,8 +292,12 @@ const remoteDeclineMax = 300;
 
 /// Where the orders with other servers are read and changed. The Demo and the tests answer it from memory.
 abstract interface class RemoteOrderRepository {
-  /// The last hundred of [workspaceId] the person may see, or those of one document; empty where the server has none of it.
+  /// Those of [workspaceId] the person may see: every one that waits, the longest first, and the last hundred of the others; or
+  /// those of one document. Empty where the server has none of it.
   Future<List<RemoteOrder>> of(String workspaceId, {String? documentId});
+
+  /// Those of the documents [documentIds], newest first and however old they are.
+  Future<List<RemoteOrder>> ofDocuments(String workspaceId, List<String> documentIds);
 
   /// Sends the draft purchase order to its supplier's server; the same [requestId] sends it once.
   Future<void> send(String purchaseOrderId, String requestId);
