@@ -9,12 +9,12 @@ AS $function$
   select jsonb_build_object(
            'invoice_id', i.id, 'number', i.number, 'percent', d.percent, 'amount_minor', d.amount_minor,
            'net_minor', a.net, 'vat_minor', d.amount_minor - a.net, 'currency', d.currency,
-           'credited_minor', c.credited, 'due_minor', s.due, 'given_up_minor', n.given_up, 'collective', public.invoice_collective_json(i.id),
+           'credited_minor', c.credited, 'due_minor', s.due, 'given_up_minor', n.given_up,
            'state', case when s.due <= 0 and n.given_up > 0 then 'given_up' when s.due <= 0 then 'paid'
                          when q.awaiting then 'awaiting_approval'
                          when s.due < d.amount_minor - c.credited or n.state = 'partly' then 'partly' else 'unpaid' end,
            'asked_on', (d.asked_at at time zone w.timezone)::date, 'due_on', i.due_on,
-           'paid_on', case when s.due <= 0 and n.given_up = 0 then (p.paid_at at time zone w.timezone)::date end)
+           'paid_on', case when s.due <= 0 and n.given_up = 0 then (p.paid_at at time zone w.timezone)::date end) || jsonb_strip_nulls(jsonb_build_object('collective', public.invoice_collective_json(i.id)))
     from public.quote_deposit_standing(p_quote_id) d
     join public.invoices i on i.id = d.invoice_id
     join public.workspaces w on w.id = d.workspace_id

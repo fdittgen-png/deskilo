@@ -9,12 +9,12 @@ AS $function$
   select coalesce((
     -- the state follows the invoice that collects the money, the amounts are those of the order's own invoice
     select jsonb_build_object(
-             'state', s.state, 'invoice_id', i.invoice_id, 'paid_minor', s.paid, 'open_minor', s.open, 'given_up_minor', s.given_up,
-             'collective', public.invoice_collective_json(i.invoice_id))
+             'state', s.state, 'invoice_id', i.invoice_id, 'paid_minor', s.paid, 'open_minor', s.open, 'given_up_minor', s.given_up)
+             || jsonb_strip_nulls(jsonb_build_object('collective', public.invoice_collective_json(i.invoice_id)))
       from public.customer_order_invoicings i
      cross join lateral public.invoice_standing(i.invoice_id) s
      where i.order_id = o.id),
-    jsonb_build_object('state', 'none', 'invoice_id', null, 'paid_minor', 0, 'open_minor', 0, 'given_up_minor', 0, 'collective', null))
+    jsonb_build_object('state', 'none', 'invoice_id', null, 'paid_minor', 0, 'open_minor', 0, 'given_up_minor', 0))
   || (select jsonb_build_object(
                'advance_minor', coalesce(sum(a.left_minor), 0),
                -- one that counts and has no credit yet awaits its confirmation

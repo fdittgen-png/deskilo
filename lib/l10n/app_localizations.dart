@@ -65928,7 +65928,7 @@ abstract class AppLocalizations {
   /// **'History'**
   String get orderHistoryTitle;
 
-  /// on the page of an order: its invoice was taken into a collective invoice, whose number arrives as printed; the button below opens it
+  /// on the page of an order: its invoice was taken into a collective invoice, whose number is a reference and arrives as printed; the button below opens it
   ///
   /// In en, this message translates to:
   /// **'Its invoice is in collective invoice {number}. The payment is asked and recorded there.'**
@@ -66084,7 +66084,7 @@ abstract class AppLocalizations {
   /// **'Back to the order'**
   String get orderPaymentBack;
 
-  /// Refusal DKQ03: a payment was entered on an order whose invoice is in a collective invoice, whose number arrives as printed
+  /// Refusal DKQ03: a payment was entered on an order whose invoice is in a collective invoice, whose number is a reference and arrives as printed
   ///
   /// In en, this message translates to:
   /// **'The invoice of this order is in collective invoice {number}. Record the payment there.'**

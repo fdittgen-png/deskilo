@@ -22099,7 +22099,7 @@
   "orderHistoryTitle": "Historial",
   "orderInCollective": "Su factura está en la factura agrupada {number}. El pago se pide y se registra allí.",
   "@orderInCollective": {
-    "description": "on the page of an order: its invoice was taken into a collective invoice, whose number arrives as printed; the button below opens it",
+    "description": "on the page of an order: its invoice was taken into a collective invoice, whose number is a reference and arrives as printed; the button below opens it",
     "placeholders": {
       "number": {
         "type": "String"
@@ -22162,7 +22162,7 @@
   "orderPaymentBack": "Volver al pedido",
   "orderPaymentCollected": "La factura de este pedido está en la factura agrupada {number}. Registre el pago allí.",
   "@orderPaymentCollected": {
-    "description": "Refusal DKQ03: a payment was entered on an order whose invoice is in a collective invoice, whose number arrives as printed",
+    "description": "Refusal DKQ03: a payment was entered on an order whose invoice is in a collective invoice, whose number is a reference and arrives as printed",
     "placeholders": {
       "number": {
         "type": "String"

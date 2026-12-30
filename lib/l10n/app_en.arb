@@ -57520,7 +57520,7 @@
   },
   "orderInCollective": "Its invoice is in collective invoice {number}. The payment is asked and recorded there.",
   "@orderInCollective": {
-    "description": "on the page of an order: its invoice was taken into a collective invoice, whose number arrives as printed; the button below opens it",
+    "description": "on the page of an order: its invoice was taken into a collective invoice, whose number is a reference and arrives as printed; the button below opens it",
     "placeholders": {
       "number": {
         "type": "String"
@@ -57663,7 +57663,7 @@
   },
   "orderPaymentCollected": "The invoice of this order is in collective invoice {number}. Record the payment there.",
   "@orderPaymentCollected": {
-    "description": "Refusal DKQ03: a payment was entered on an order whose invoice is in a collective invoice, whose number arrives as printed",
+    "description": "Refusal DKQ03: a payment was entered on an order whose invoice is in a collective invoice, whose number is a reference and arrives as printed",
     "placeholders": {
       "number": {
         "type": "String"

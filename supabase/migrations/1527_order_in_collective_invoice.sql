@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
 -- apps: additive
--- (one more key, collective, in the payment of an order, in a deposit and nowhere else; the words and the kinds of the others stay)
+-- (one more key, collective, in the payment of an order and in a deposit, only where there is such an invoice; the others stay as they are)
 --
 -- A customer pays several invoices with one collective invoice. No payment is ever matched to an invoice that was taken into another
 -- one, so whoever asked that invoice alone read "unpaid" for good. What became of it is now read from the invoice that collects its
@@ -82,12 +82,12 @@ language sql stable set search_path = public as $fn$
   select coalesce((
     -- the state follows the invoice that collects the money, the amounts are those of the order's own invoice
     select jsonb_build_object(
-             'state', s.state, 'invoice_id', i.invoice_id, 'paid_minor', s.paid, 'open_minor', s.open, 'given_up_minor', s.given_up,
-             'collective', public.invoice_collective_json(i.invoice_id))
+             'state', s.state, 'invoice_id', i.invoice_id, 'paid_minor', s.paid, 'open_minor', s.open, 'given_up_minor', s.given_up)
+             || jsonb_strip_nulls(jsonb_build_object('collective', public.invoice_collective_json(i.invoice_id)))
       from public.customer_order_invoicings i
      cross join lateral public.invoice_standing(i.invoice_id) s
      where i.order_id = o.id),
-    jsonb_build_object('state', 'none', 'invoice_id', null, 'paid_minor', 0, 'open_minor', 0, 'given_up_minor', 0, 'collective', null))
+    jsonb_build_object('state', 'none', 'invoice_id', null, 'paid_minor', 0, 'open_minor', 0, 'given_up_minor', 0))
   || (select jsonb_build_object(
                'advance_minor', coalesce(sum(a.left_minor), 0),
                -- one that counts and has no credit yet awaits its confirmation
@@ -97,6 +97,7 @@ language sql stable set search_path = public as $fn$
                                     filter (where a.left_minor > 0), '[]'::jsonb))
         from public.customer_order_advances(o) a) || public.order_deposits_json(o);
 $fn$;
+revoke execute on function public.customer_order_payment(public.customer_orders) from public, anon;
 
 -- Money for an order whose invoice was taken into a collective invoice is recorded there: the refusal names that invoice. The code
 -- is the one an app of before knows for an order that has its invoice.
@@ -130,15 +131,20 @@ begin
   end if;
 end
 $fn$;
+revoke execute on function public.order_deposit_unpaid_refused(public.customer_orders) from public, anon;
 
 select pg_temp.patch('public.order_deposits_json(public.customer_orders)', array[
   array[$a$'due_minor', greatest(b.total - b.paid - b.given_up, 0), 'given_up_minor', b.given_up,$a$,
-        $n$'due_minor', b.open, 'given_up_minor', b.given_up, 'collective', public.invoice_collective_json(i.id),$n$],
+        $n$'due_minor', b.open, 'given_up_minor', b.given_up,$n$],
+  array[$a$'asked_on', (d.asked_at at time zone w.timezone)::date) order by$a$,
+        $n$'asked_on', (d.asked_at at time zone w.timezone)::date) || jsonb_strip_nulls(jsonb_build_object('collective', public.invoice_collective_json(i.id))) order by$n$],
   array[$a$cross join lateral public.invoice_balance(i.id) b$a$, $n$cross join lateral public.invoice_standing(i.id) b$n$]]);
 
 select pg_temp.patch('public.quote_deposit_json(uuid)', array[
   array[$a$'due_minor', s.due, 'given_up_minor', b.given_up,$a$,
-        $n$'due_minor', s.due, 'given_up_minor', n.given_up, 'collective', public.invoice_collective_json(i.id),$n$],
+        $n$'due_minor', s.due, 'given_up_minor', n.given_up,$n$],
+  array[$a$then (p.paid_at at time zone w.timezone)::date end)$a$,
+        $n$then (p.paid_at at time zone w.timezone)::date end) || jsonb_strip_nulls(jsonb_build_object('collective', public.invoice_collective_json(i.id)))$n$],
   array[$a$when s.due <= 0 and b.given_up > 0 then 'given_up'$a$, $n$when s.due <= 0 and n.given_up > 0 then 'given_up'$n$],
   array[$a$when s.due < d.amount_minor - c.credited then$a$, $n$when s.due < d.amount_minor - c.credited or n.state = 'partly' then$n$],
   array[$a$when s.due <= 0 and b.given_up = 0 then$a$, $n$when s.due <= 0 and n.given_up = 0 then$n$],
@@ -187,4 +193,4 @@ select pg_temp.patch('public.stock_trace_step(uuid,public.stock_movements)', arr
   $n$'still_due_cents', case when i.settled_by_invoice_id is null then public.invoice_still_due_cents(i.id)
                                    else (select s.open from public.invoice_standing(i.id) s) end,$n$]]);
 
-select public.set_deskilo_schema_version(1525);
+select public.set_deskilo_schema_version(1527);
