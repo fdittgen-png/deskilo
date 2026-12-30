@@ -15,7 +15,7 @@ AS $function$
     'credit_number', c.number, 'credit_minor', c.credit_minor, 'currency', i.currency,
     'last_step', l.step, 'reason', l.reason, 'note', coalesce(l.note, ''), 'last_step_at', l.at)
     from public.invoices i join public.workspaces w on w.id = i.workspace_id
-    left join lateral (select s.step, s.reason, s.note, s.created_datetime as at from public.session_withdrawal_steps s
+    left join lateral (select s.step, s.reason, s.note, coalesce(s.happened_at, s.created_datetime) as at from public.session_withdrawal_steps s
                         where s.notice_id = p_n.id order by s.ord desc limit 1) l on true
     left join lateral (select ci.number, s.credit_minor from public.session_withdrawal_steps s
                          join public.invoices ci on ci.id = s.credit_note_id

@@ -43,7 +43,7 @@ begin
              cross join lateral (select coalesce(nullif(w.timezone, ''), 'UTC') as tz) z
        where g.principal_user_id = v_me and g.accepted_at is not null
       union all
-      select k.workspace_id, 4, 'guest', (k.created_datetime at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date, null, false
+      select k.workspace_id, 4, 'guest', (coalesce(k.happened_at, k.created_datetime) at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date, null, false
         from public.class_guest_keys k join public.workspaces w on w.id = k.workspace_id
        where k.account_id = v_me and k.member_id = public.class_guest_of(k.workspace_id, v_me)
     ),

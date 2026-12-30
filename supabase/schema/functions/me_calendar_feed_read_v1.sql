@@ -8,8 +8,8 @@ CREATE OR REPLACE FUNCTION public.me_calendar_feed_read_v1(p_token text)
 AS $function$
 declare
   v_row public.me_calendar_feeds;
-  v_from timestamptz := date_trunc('day', now()) - make_interval(days => 60);
-  v_to timestamptz := date_trunc('day', now()) + make_interval(days => 300);
+  v_from timestamptz := date_trunc('day', now()) - make_interval(days => 60); -- real time: the calendar that reads it stands on the real day
+  v_to timestamptz := date_trunc('day', now()) + make_interval(days => 300); -- real time: the calendar that reads it stands on the real day
   v_page jsonb;
   v_next jsonb;
   v_out jsonb := '[]'::jsonb;

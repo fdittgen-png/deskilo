@@ -80,7 +80,7 @@ begin
   select m.work_start, m.half_boundary, m.work_end, m.tz into v_start, v_half, v_end, v_tz
     from public.mcp_booking_period_minutes(p_workspace_id) m;
   v_tz := coalesce(v_tz, 'UTC');
-  v_today := (now() at time zone v_tz)::date;
+  v_today := (public.business_now(p_workspace_id) at time zone v_tz)::date;
 
   -- Its own places: ordinary seats on its own levels, outside rented rooms.
   v_seats := array(
@@ -152,9 +152,9 @@ begin
           insert into public.reservations
             (workspace_id, seat_id, member_id, starts_at, ends_at, status, checked_in_at, checked_out_at)
           values (p_workspace_id, v_seat, v_members[i], v_from, v_to,
-                  case when v_to <= now() then 'completed' else 'reserved' end,
-                  case when v_to <= now() then v_from end,
-                  case when v_to <= now() then v_to end)
+                  case when v_to <= public.business_now(p_workspace_id) then 'completed' else 'reserved' end,
+                  case when v_to <= public.business_now(p_workspace_id) then v_from end,
+                  case when v_to <= public.business_now(p_workspace_id) then v_to end)
           returning id into v_res;
           v_reservations := v_reservations || v_res;
         exception when raise_exception or exclusion_violation or unique_violation

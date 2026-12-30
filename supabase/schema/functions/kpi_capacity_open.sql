@@ -11,7 +11,7 @@ declare
 begin
   select w.timezone into v_tz from public.workspaces w where w.id = p_workspace_id;
   select a.since into v_since from public.analytics_history a where a.workspace_id = p_workspace_id;
-  v_since := coalesce(v_since, now());
+  v_since := coalesce(v_since, public.business_now(p_workspace_id));
   covered := case when greatest(p_from, v_since) < p_to
                     then tstzmultirange(tstzrange(greatest(p_from, v_since), p_to, '[)'))
                     else '{}'::tstzmultirange end;

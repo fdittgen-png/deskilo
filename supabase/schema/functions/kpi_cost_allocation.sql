@@ -34,7 +34,7 @@ begin
   if v_currency is null or btrim(v_currency) = '' then
     raise exception 'the workspace has no currency' using errcode = '22023';
   end if;
-  v_now_month := to_char(now() at time zone v_tz, 'YYYY-MM');
+  v_now_month := to_char(public.business_now(p_workspace_id) at time zone v_tz, 'YYYY-MM');
   v_start := to_date(p_from, 'YYYY-MM');
   v_cut := (to_date(p_to, 'YYYY-MM') + interval '1 month')::date - 1;
 
@@ -119,6 +119,6 @@ begin
     'sites', v_sites,
     'quality', to_jsonb(v_quality),
     'reasons', to_jsonb(v_reasons),
-    'computed_at', now());
+    'computed_at', public.business_now(p_workspace_id));
 end
 $function$
