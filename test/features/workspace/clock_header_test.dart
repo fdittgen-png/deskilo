@@ -9,6 +9,7 @@ import 'package:deskilo/features/workspace/application/system_date_commands.dart
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_clock.dart';
+import 'package:deskilo/features/workspace/providers/instance_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_clock_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -88,6 +89,7 @@ void main() {
   late Workspace selected;
   late List<Member> mine;
   late bool operator;
+  var stuckAsked = 0;
   late _Clocks clocks;
   late SupabaseClient client;
   late ProviderContainer container;
@@ -104,6 +106,10 @@ void main() {
         workspaceClockRepositoryProvider.overrideWithValue(clocks),
         myWorkspacesProvider.overrideWith((ref) async => [_real, _test('a'), _test('b')]),
         currentWorkspaceProvider.overrideWith((ref) async => selected),
+        stuckBusinessesProvider.overrideWith((ref) {
+          stuckAsked++;
+          return const [];
+        }),
         isPlatformOwnerProvider.overrideWith((ref) async => operator),
         myMembershipsProvider.overrideWith((ref) async => mine),
         myMemberProvider.overrideWith((ref) async {
@@ -164,6 +170,18 @@ void main() {
     container.listen(systemDateCommandsProvider('a'), (_, _) {});
     await container.read(systemDateCommandsProvider('a').notifier).choose(DateTime(2027), revision: 1, runs: false);
     expect(said, ['a:2', 'a:3', 'a:4']);
+  });
+
+  test('the list of stuck businesses is read again when a day was run from its page', () async {
+    clocks.revisions['a'] = 1;
+    await saidIn(_test('a'));
+    stuckAsked = 0;
+    container.listen(stuckBusinessesProvider, (_, _) {});
+    await container.read(stuckBusinessesProvider.future);
+    expect(stuckAsked, 1);
+    await container.read(systemDateCommandsProvider('a').notifier).choose(DateTime(2027), revision: 1, runs: false);
+    await container.read(stuckBusinessesProvider.future);
+    expect(stuckAsked, greaterThan(1), reason: 'the day may have gone through');
   });
 
   test('a day the server ran by itself since the page was read does not refuse the choice; a date somebody else chose does', () async {
