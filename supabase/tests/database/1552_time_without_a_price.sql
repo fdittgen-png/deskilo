@@ -6,7 +6,7 @@ begin;
 select plan(94);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
-  select ('00000000-0000-4000-8000-00001548' || lpad(n::text, 4, '0'))::uuid;
+  select ('00000000-0000-4000-8000-00001552' || lpad(n::text, 4, '0'))::uuid;
 $$;
 create function pg_temp.act_as(n int) returns void language sql as $f$
   select set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(n), 'role', 'authenticated')::text, true);
@@ -56,10 +56,10 @@ exception when check_violation then get stacked diagnostics rule = constraint_na
 $f$;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
-select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'own1548-' || n || '@example.test', '', now(), now(), now()
+select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'own1552-' || n || '@example.test', '', now(), now(), now()
   from generate_series(1, 6) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions) values
-  (pg_temp.u(101), 'Own hours 1548', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
+  (pg_temp.u(101), 'Own hours 1552', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
    '{"standaloneInvoicing": true, "purchases": true, "projectTime": true, "projectMilestones": true, "projectMetrics": true, "billingCustomers": true, "invoicing": true}',
    '{"co_owner": ["issueInvoices", "recordProjectTime"], "admin": ["viewFinances"], "member": ["recordProjectTime"]}');
 -- 201 the owner, 202 who invoices and is on the team without a rate, 203 on the team with a rate, 204 on the team without one, 205 not
@@ -126,7 +126,7 @@ select matches(pg_temp.got(6, 'add', pg_temp.hours(511, '{"billable": false}')),
 select is(pg_temp.got(5, 'add', pg_temp.hours(511, '{"billable": false}')), 'DKN01 {"reason": "team"}', 'nor a member of no team of the project');
 
 -- ── a member on their own page ──
-do $$ begin perform set_config('time1548.review', 'on', true); end $$;
+do $$ begin perform set_config('time1552.review', 'on', true); end $$;
 select is((select string_agg(right(x ->> 'id', 3) || ' ' || (x ->> 'rated'), ', ' order by x ->> 'id') from jsonb_array_elements(pg_temp.got(n, 'mine')::jsonb -> 'projects') x), wants, what)
   from (values (1, 3, '401 true', 'who has a rate reads that they have one'), (2, 4, '401 false, 402 true', 'who has none on one project reads it of that one'),
     (3, 2, '401 false', 'also who may invoice')) c(o, n, wants, what) order by o;

@@ -425,4 +425,4 @@ begin
 end $function$;
 revoke execute on function public.project_member_time(uuid, text, jsonb) from public, anon, authenticated;
 
-select public.set_deskilo_schema_version(1548);
+select public.set_deskilo_schema_version(1552);
