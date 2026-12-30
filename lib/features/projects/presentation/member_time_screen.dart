@@ -23,6 +23,7 @@ import '../domain/member_time.dart';
 import '../domain/project_work_filter.dart';
 import '../providers/member_time_providers.dart';
 import '../providers/time_draft_providers.dart';
+import 'member_time_alone.dart';
 import 'member_time_cards.dart';
 import 'member_time_form.dart';
 import 'member_timer.dart';
@@ -113,16 +114,19 @@ class MemberTimeScreen extends ConsumerWidget {
     VoidCallback? again(String project, String label) => book.project(project)?.open ?? false
         ? () => unawaited(TimerPresses(context, ref, w).start(project: project, label: label))
         : null;
+    // who invoices the work needs nobody to put them on a project
+    final joins = book.open.isEmpty && ref.watch(joinsProjectsProvider);
     return [
-      if (book.projects.isEmpty)
+      if (book.projects.isEmpty && !joins)
         EmptyState(
           key: const ValueKey('member-time-no-project'),
           icon: Icons.group_add_outlined,
           title: l10n.memberTimeNoProject,
           subtitle: l10n.memberTimeNoProjectHow,
         )
-      else if (book.open.isEmpty)
+      else if (book.projects.isNotEmpty && book.open.isEmpty)
         Text(l10n.memberTimeAllClosed, key: const ValueKey('member-time-all-closed')),
+      if (joins) MemberTimeAlone(workspaceId: w),
       if (book.projects.isNotEmpty || book.times.isNotEmpty) ...[
         _Heading(
           l10n.memberTimeMine,

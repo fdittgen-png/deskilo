@@ -40699,6 +40699,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get memberTermsTitle => 'Cambios programados';
 
   @override
+  String get memberTimeAddMe => 'Añadirme';
+
+  @override
+  String get memberTimeAddMeHow =>
+      'Añádase a uno de sus proyectos abiertos e indique a qué tarifa se factura su hora. Después podrá registrar aquí su tiempo.';
+
+  @override
   String get memberTimeAllClosed =>
       'Todos sus proyectos están cerrados. Ya no admiten tiempo.';
 
@@ -40731,8 +40738,19 @@ class AppLocalizationsEs extends AppLocalizations {
       'Todavía no puede registrar tiempo en este proyecto. Quien lleva el proyecto debe indicar primero su tarifa.';
 
   @override
+  String get memberTimeNoRateOwn =>
+      'Su tiempo todavía no tiene tarifa en este proyecto. Indique a qué tarifa se factura su hora y guarde de nuevo.';
+
+  @override
   String get memberTimeNoneHow =>
       'Registre el tiempo que ha trabajado en un proyecto. Aquí verá después si se ha aceptado.';
+
+  @override
+  String get memberTimeNoneOpen => 'Ningún proyecto está abierto';
+
+  @override
+  String get memberTimeNoneOpenHow =>
+      'Cree un proyecto. Después añádase a él y registre aquí su tiempo.';
 
   @override
   String get memberTimeNotSaved =>
