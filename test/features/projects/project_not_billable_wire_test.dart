@@ -5,10 +5,11 @@ import 'package:deskilo/features/projects/data/member_time_repository.dart';
 import 'package:deskilo/features/projects/data/project_repository.dart';
 import 'package:deskilo/features/projects/domain/project.dart';
 import 'package:deskilo/features/projects/domain/project_draft.dart';
+import 'package:deskilo/features/projects/domain/project_milestone_pick.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Two hours of work with a price typed, [billable] or not.
-ProjectEntryDraft _hours({required bool billable}) => ProjectEntryDraft(
+ProjectEntryDraft _hours({required bool billable, ProjectMilestonePick? milestone}) => ProjectEntryDraft(
   id: 'e-1',
   kind: ProjectKind.time,
   project: 'p-1',
@@ -17,6 +18,7 @@ ProjectEntryDraft _hours({required bool billable}) => ProjectEntryDraft(
   minutes: 120,
   sell: '80',
   billable: billable,
+  milestone: milestone,
 );
 
 void main() {
@@ -31,6 +33,16 @@ void main() {
   test('time that is not billable is sent without its price, also under a new id', () async {
     await repository.add('w', _hours(billable: false).under('e-2'), converting: false);
     expect((sent.single['id'], sent.single['billable'], sent.single['sell']), ('e-2', false, null));
+  });
+
+  test('under a milestone only billable time says that it is invoiced beside the price', () async {
+    for (final billable in [true, false]) {
+      final pick = ProjectMilestonePick(null)
+        ..choose('m-1')
+        ..sayExtra(extra: true);
+      await repository.add('w', _hours(billable: billable, milestone: pick), converting: false);
+    }
+    expect([for (final s in sent) (s['milestone'], s['extra'])], [('m-1', true), ('m-1', null)]);
   });
 
   test('billable time is sent as before', () async {
