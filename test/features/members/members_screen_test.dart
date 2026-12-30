@@ -202,7 +202,7 @@ void main() {
     await pumpMembers(tester, money: money);
 
     await openSheet(tester, 'Ana');
-    await tester.tap(find.text('Add service for Ana'));
+    await tester.tap(find.text('Add a service'));
     await tester.pumpAndSettle();
     await chooseService(tester, 'Coffee — €1.50');
     await tester.tap(find.byKey(const ValueKey('consumption-submit')));
