@@ -28,7 +28,7 @@ begin
          outcome = p_outcome,
          refusal_reason = btrim(p_refusal_reason),
          decided_by = auth.uid(),
-         completed_at = now()
+         completed_at = public.business_now(v_row.workspace_id)
    where id = p_request_id
   returning * into v_row;
   return to_jsonb(v_row);

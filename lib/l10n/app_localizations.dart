@@ -42425,6 +42425,12 @@ abstract class AppLocalizations {
   /// **'Enter the place of the delivery term, for example Lyon, on one line of at most 80 characters.'**
   String get handoverTermPlaceMissing;
 
+  /// On the classes a customer shares: the customer is a test business that had a chosen date, so a real business reads none.
+  ///
+  /// In en, this message translates to:
+  /// **'No hours of {teacher}: this customer is a test business with a chosen date. A real business receives nothing from it.'**
+  String heldClassesChosenDate(String teacher);
+
   /// Beside a customer that shares hours: none can be shown for this teacher, because the customer has no engagement through the reading business.
   ///
   /// In en, this message translates to:
@@ -69082,6 +69088,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'End the link of {name} to its business?'**
   String partyLinkEndAsk(String name);
+
+  /// On a teacher's link whose hours are shared: the open business is a test that had a chosen date, so the real one reads none.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} reads no hours: your business is a test with a chosen date, and a real business receives nothing from it.'**
+  String partyLinkHoursChosenDate(String business);
 
   /// The field for the first day whose hours are shared.
   ///

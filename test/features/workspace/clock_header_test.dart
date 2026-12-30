@@ -44,6 +44,15 @@ class _Clocks implements WorkspaceClockRepository {
   int left = 0;
   void Function()? onDay;
 
+  /// Told when the days of a date are read.
+  void Function()? onHistory;
+
+  @override
+  Future<ClockHistory> history(String id) async {
+    onHistory?.call();
+    return const ClockHistory();
+  }
+
   Future<WorkspaceClock> _changed(String id) async {
     revisions[id] = (revisions[id] ?? 0) + 1;
     return WorkspaceClock(workspaceId: id, revision: revisions[id]!, timezone: 'Europe/Paris', now: kTestNow, realNow: kTestNow, daysLeft: left);
@@ -119,6 +128,20 @@ void main() {
   test('a real business says nothing and is not asked about', () async {
     expect(await saidIn(_real), isNull);
     expect(clocks.asked, isEmpty);
+  });
+
+  test('the days are read with the date as it is after the change, not as it was before', () async {
+    clocks.revisions['a'] = 3;
+    await saidIn(_test('a'));
+    final said = <String?>[];
+    clocks.onHistory = () => said.add(client.rest.headers[clockHeader]);
+    container.listen(clockHistoryProvider('a'), (_, _) {});
+    await container.read(clockHistoryProvider('a').future);
+    clocks.revisions['a'] = 4;
+    container.invalidate(workspaceClockProvider('a'));
+    await container.read(clockHistoryProvider('a').future);
+    await pumpEventQueue();
+    expect(said, ['a:3', 'a:4'], reason: 'the server refuses a call that says the date before the change');
   });
 
   test('each day of a longer jump is run with the date the day before left behind', () async {
