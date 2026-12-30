@@ -24,12 +24,16 @@ begin
   -- the invoices and the payments of the deposits are held until this invoice stands, then read again: a payment taken back,
   -- a credit note or a void at the same moment is either seen here or waits. A preview gives them free with its block.
   perform 1 from public.invoices i
-   where i.id in (select d.invoice_id from public.order_deposits_standing(p_draft.origin_order_id, v_quote) d) order by i.id for update;
+   where i.id in (select x.id from public.order_deposits_standing(p_draft.origin_order_id, v_quote) d
+                   cross join lateral public.invoice_standing(d.invoice_id) s
+                   cross join lateral unnest(array[d.invoice_id, s.collector_id]) x(id)) order by i.id for update;
   perform 1 from public.invoice_matches x
-   where x.invoice_id in (select d.invoice_id from public.order_deposits_standing(p_draft.origin_order_id, v_quote) d) order by x.invoice_id for update;
+   where x.invoice_id in (select c.id from public.order_deposits_standing(p_draft.origin_order_id, v_quote) d
+                          cross join lateral public.invoice_standing(d.invoice_id) s
+                          cross join lateral unnest(array[d.invoice_id, s.collector_id]) c(id)) order by x.invoice_id for update;
   for v_d in select * from public.order_deposits_standing(p_draft.origin_order_id, v_quote) d order by d.asked_at, d.id loop
     v_count := v_count + 1;
-    if (select b.total > b.paid + b.given_up from public.invoice_balance(v_d.invoice_id) b) then
+    if (select b.open > 0 from public.invoice_standing(v_d.invoice_id) b) then
       return '{"lines": [], "missing": ["deposit_unpaid"]}'::jsonb;
     end if;
     if v_d.currency is distinct from p_currency then return '{"lines": [], "missing": ["currency"]}'::jsonb; end if;

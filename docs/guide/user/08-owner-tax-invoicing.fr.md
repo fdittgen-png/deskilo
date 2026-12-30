@@ -1624,6 +1624,7 @@ Un membre a plusieurs factures ouvertes et ne doit en payer qu'une.
 
 - La nouvelle facture est celle qui est due et relancée. Les originales restent lisibles derrière elle.
 - Les lignes et la TVA sont reprises ; la déclaration de TVA compte les originales une seule fois.
+- Une commande dont la facture est regroupée montre le paiement de la nouvelle facture et y mène. Un paiement s’enregistre sur la nouvelle facture, pas sur les originales, et aucune relance ne part pour une originale. Dans **Mes entreprises**, la nouvelle facture compte parmi les impayées et les factures en retard, les originales n’y comptent plus.
 
 **Voir aussi:** [Factures en cours](help:user.invoicing.open)
 

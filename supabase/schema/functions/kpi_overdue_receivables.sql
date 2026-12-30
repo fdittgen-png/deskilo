@@ -18,7 +18,7 @@ begin
       from public.invoices i
       cross join lateral public.invoice_dunning_state_core(i.id, now()) s(state)
      where i.workspace_id = p_workspace_id and i.voided_at is null
-       and i.kind <> 'settlement' and i.total_cents > 0
+       and i.settled_by_invoice_id is null and i.total_cents > 0
   )
   select coalesce(sum((state ->> 'collectible_cents')::bigint) filter (
            where state ->> 'phase' = 'overdue' and state ->> 'hold' is null), 0),

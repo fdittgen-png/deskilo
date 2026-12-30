@@ -205,11 +205,11 @@ class DemoOverviewKpiRepository implements OverviewKpiRepository {
     computedAt: now,
   );
 
-  /// #4621 -- the issued invoices of [workspaceId] with something still to collect on [today], as the server's summary
-  /// counts them (the same invoices and the same collectible remainder as the overdue figure).
+  /// The issued invoices of [workspaceId] with something still to collect on [today], as the server's summary counts them
+  /// (the same invoices and the same collectible remainder as the overdue figure): a collective invoice, not those in it.
   int unpaidCount(String workspaceId, DateTime today) => money.invoices
       .where((i) => i.workspaceId == workspaceId && i.voidedAt == null)
-      .where((i) => i.kind != InvoiceKind.settlement && i.totalCents > 0)
+      .where((i) => i.settledByInvoiceId == null && i.totalCents > 0)
       .where((i) => _dunningFactsOf(i, money, today).phase != _DunningPhase.settled)
       .length;
 
@@ -217,6 +217,7 @@ class DemoOverviewKpiRepository implements OverviewKpiRepository {
   String _currencyOf(String workspaceId) =>
       workspaces.workspaces.where((w) => w.id == workspaceId).firstOrNull?.currencyCode.trim().toUpperCase() ?? '';
 
+  /// What is overdue on [today]: a collective invoice counts with its own due day, the invoices in it do not count again.
   OverviewFigure _overdue(String workspaceId, bool current, DateTime today) {
     final currency = _currencyOf(workspaceId);
     var amount = 0, overdue = 0, unknown = 0, held = 0;
@@ -224,7 +225,7 @@ class DemoOverviewKpiRepository implements OverviewKpiRepository {
     for (final i in money.invoices) {
       if (i.workspaceId != workspaceId ||
           i.voidedAt != null ||
-          i.kind == InvoiceKind.settlement ||
+          i.settledByInvoiceId != null ||
           i.totalCents <= 0) {
         continue;
       }

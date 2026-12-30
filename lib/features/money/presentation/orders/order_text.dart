@@ -67,9 +67,11 @@ String? orderStandingText(BuildContext context, CustomerOrder o, {required bool 
     OrderStanding(countsLines: true) => l10n.orderStandLinesDelivered(s.delivered!, s.ordered!),
     _ => l10n.orderStandDelivered(s.delivered!, s.ordered!),
   };
-  final number = s.invoice?.number ?? l10n.orderStatusInvoiced;
+  // the money is asked on the collective invoice, once the order's own was taken into it
+  final number = s.payment.collective?.number ?? s.invoice?.number ?? l10n.orderStatusInvoiced;
   final money = switch (s.payment.state) {
     _ when s.invoice == null => goods == null ? l10n.orderStandNotInvoicedAlone : l10n.orderStandNotInvoiced,
+    OrderPaymentState.partly when !s.payment.amountsKnown => '$number · ${l10n.orderPaymentPartly}',
     OrderPaymentState.unpaid || OrderPaymentState.partly => l10n.orderStandToPay(number, _openAmount(context, o)),
     OrderPaymentState.paid => '$number · ${l10n.invoicingStatusPaidUndated}',
     OrderPaymentState.voided => '$number · ${l10n.orderPaymentVoid}',
@@ -135,10 +137,12 @@ String _amountOf(BuildContext context, CustomerOrder o, int minor) => personalFo
     .formatMinor(minor);
 
 /// What of the invoice of [o] was paid and what was given up, side by side: one of them alone would read as the whole.
-String _paidAndGivenUp(BuildContext context, CustomerOrder o) => context.l10n.orderPaymentGivenUp(
-  _amountOf(context, o, o.payment.paidMinor),
-  _amountOf(context, o, o.payment.givenUpMinor),
-);
+String _paidAndGivenUp(BuildContext context, CustomerOrder o) => o.payment.amountsKnown
+    ? context.l10n.orderPaymentGivenUp(
+        _amountOf(context, o, o.payment.paidMinor),
+        _amountOf(context, o, o.payment.givenUpMinor),
+      )
+    : context.l10n.orderPaymentPartlyGivenUp;
 
 /// The state of the payment of [o]'s invoice as a chip, in the words and tones
 /// the invoices use for the same meaning; null while the order has no invoice:
@@ -149,6 +153,7 @@ StatusChip? orderPaymentChip(BuildContext context, CustomerOrder o, {Key? key}) 
   final (label, kind) = switch (o.payment.state) {
     OrderPaymentState.none => (null, InvoiceStatusKind.draft),
     OrderPaymentState.unpaid => (l10n.orderPaymentUnpaid(open()), InvoiceStatusKind.dueIn),
+    OrderPaymentState.partly when !o.payment.amountsKnown => (l10n.orderPaymentPartly, InvoiceStatusKind.partlyPaid),
     OrderPaymentState.partly => (l10n.invoicingStatusPartlyPaid(open()), InvoiceStatusKind.partlyPaid),
     OrderPaymentState.paid => (l10n.invoicingStatusPaidUndated, InvoiceStatusKind.paid),
     OrderPaymentState.voided => (l10n.orderPaymentVoid, InvoiceStatusKind.cancelled),
@@ -247,6 +252,10 @@ String orderRefusalText(AppLocalizations l10n, OrderRefusal refusal, {AppFormat 
   OrderRefusalKind.stale => l10n.orderStale,
   OrderRefusalKind.needsReview => l10n.orderInvoiceNeedsReview,
   OrderRefusalKind.state => l10n.orderStateRefused,
+  OrderRefusalKind.collected => switch (refusal.missing.firstOrNull) {
+    final number? => l10n.orderPaymentCollected(number),
+    null => l10n.orderPaymentCollectedUnnamed,
+  },
   OrderRefusalKind.buyerDone => l10n.orderCancelBuyerDone,
   OrderRefusalKind.incomplete => l10n.orderIncomplete(refusal.missing.isEmpty ? '-' : _missingText(l10n, refusal.missing)),
   OrderRefusalKind.pricesChanged => linePricesRefusalText(l10n, refusal.missing, format),
