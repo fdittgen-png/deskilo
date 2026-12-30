@@ -19,9 +19,11 @@ class SupabaseWorkspaceClockRepository implements WorkspaceClockRepository {
   Future<WorkspaceClock> read(String workspaceId) async =>
       WorkspaceClock.fromJson(await _clientOf(workspaceId).rpc<Object?>('workspace_clock_v1', params: {'p_workspace_id': workspaceId}));
 
+  // Read with GET: right after a new date the call may still carry the one before it, and the server refuses that for everything but a read.
   @override
-  Future<ClockHistory> history(String workspaceId) async =>
-      ClockHistory.fromJson(await _clientOf(workspaceId).rpc<Object?>('workspace_clock_days_v1', params: {'p_workspace_id': workspaceId}));
+  Future<ClockHistory> history(String workspaceId) async => ClockHistory.fromJson(
+    await _clientOf(workspaceId).rpc<Object?>('workspace_clock_days_v1', params: {'p_workspace_id': workspaceId}, get: true),
+  );
 
   @override
   Future<DateTime?> madeAt(String workspaceId, MadeRecord record, String id) async {
