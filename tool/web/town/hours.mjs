@@ -7,11 +7,12 @@
 //
 // "basis" says which hours it takes: the first word behind the number of a time entry of the scenario, "T1 · Payroll · Oven",
 // and "about", where it stands, a word that has to be in the rest. The owner needs no place in the team;
-// without a customer it is work for the business itself.
+// without a customer it is work for the business itself, and without a "rate" its hours are written down as not billable.
 import { addCustomer, open, typedDate } from '../walk/ways.mjs';
 import { wordsThrough } from './before.mjs';
 import { missed } from './corrections.mjs';
 import { personCalled, personIn } from './people.mjs';
+import { standsOn } from './moments.mjs';
 import { ownerOf } from './standing.mjs';
 import { Doubt } from './stops.mjs';
 
@@ -28,14 +29,11 @@ export const typedLength = (minutes) => Math.floor(minutes / 60) + ':' + String(
 export const projectOf = (plan, line) => plan.outfit?.projects?.find((p) =>
   p.basis.includes(hoursOf(line).basis) && (!p.about || line.detail.includes(p.about)));
 
-/**
- * Whether the hours of [line] have a project with a price for the hour, and their person is in its team. The page of the
- * project takes no hours without a price above zero, so work for the business itself has no way through it.
- */
+/** Whether the hours of [line] have a project, and their person is in its team. */
 export function recordsHours({ file }, { line, plan }) {
   const project = projectOf(plan, line);
   const who = project && personIn(file, plan.id, line.party)?.id;
-  return !!project?.rate && !!who && [plan.owner.id, ...project.team].includes(who);
+  return !!project && !!who && [plan.owner.id, ...project.team].includes(who);
 }
 
 /** Opens the list of the work of the project called [name]. */
@@ -112,7 +110,10 @@ async function workOf(app, t, name, scroll, there) {
 /** Whether [words] have the entry [number]. */
 const hasEntry = (number) => (words) => words.some((one) => one.includes(number + ' '));
 
-/** Records the hours of [line] for the person who worked them; the number of the scenario stands in the kind of the work. */
+/**
+ * Records the hours of [line] for the person who worked them; the number of the scenario stands in the kind of the work.
+ * Those of a project without a rate are not billable: the app asks for no price then.
+ */
 export async function recordHours(context, { line, plan }, asOwner = ownerOf) {
   const { book, t, file, windows } = context;
   const { number, work, minutes } = hoursOf(line);
@@ -130,7 +131,8 @@ export async function recordHours(context, { line, plan }, asOwner = ownerOf) {
       await app.fill(t('sessionHoursExceptionDate'), typedDate(line.date)); // hours that were missed are recorded later
       await app.fill(t('projectsFieldTime'), typedLength(minutes));
       if (plan.members?.length) await app.choose(t('projectsFieldWorker'), who.name); // who works alone is not asked
-      await app.fill(t('projectsFieldSellHourly'), rate);
+      if (rate) await app.fill(t('projectsFieldSellHourly'), rate);
+      else await app.set(t('projectsNotBillable'), true);
       await app.tap(t('commonSave'));
       await app.idle();
       if (!there(await app.words()) && !there(await workOf(app, t, name, scroll, there))) throw new Error('the project "' + name + '" does not show ' + number);
@@ -139,10 +141,13 @@ export async function recordHours(context, { line, plan }, asOwner = ownerOf) {
   });
 }
 
-/** Records those of [lines] that failed on their day, for that day. Answers a row of words for each. */
-export async function hoursMissed(context, plan, lines, asOwner = ownerOf) {
+/** Whether [line] is a day the business of [plan] has behind it, and its hours are not in the [book]: what had no way on its day. */
+export const notYet = (book, line, plan) => book.of(line.id)?.state !== 'done' && line.date <= (standsOn(book, plan.id) ?? '');
+
+/** Records those of [lines] that failed on their day, or all that [which] names, each for its own day. Answers a row of words for each. */
+export async function hoursMissed(context, plan, lines, asOwner = ownerOf, which = missed) {
   const { book, file } = context, rows = [];
-  for (const line of lines.filter((one) => one.kind === 'Time entry' && missed(book, one) && recordsHours({ file }, { line: one, plan }))) {
+  for (const line of lines.filter((one) => one.kind === 'Time entry' && which(book, one, plan) && recordsHours({ file }, { line: one, plan }))) {
     await recordHours(context, { line, plan }, asOwner);
     rows.push(line.id + ' ' + hoursOf(line).number + ' of ' + line.date + ' recorded later');
   }

@@ -7,7 +7,7 @@
 export const firstLine = (e) => String(e?.message ?? e).split('\n')[0];
 
 /** The names of [kinds] with how often each is there, the most often first: "4 Time entry, 2 Tab". */
-function counted(kinds) {
+export function counted(kinds) {
   const times = new Map();
   for (const kind of kinds) times.set(kind, (times.get(kind) ?? 0) + 1);
   return [...times].sort((a, b) => b[1] - a[1]).map(([kind, n]) => n + ' ' + kind).join(', ');

@@ -125,11 +125,15 @@ class Day {
     for (let at; (at = waiting.findIndex((line) => !this.whyNot(line))) >= 0;) {
       const [line] = waiting.splice(at, 1);
       await context.giveWay(); // an act asks for its windows itself, so none is missed after a break
-      const e = await twice(context, () => this.way(line)(context, this.of(line)));
-      if (!e) continue;
-      this.tried.add(line.id);
-      context.book.write('gap/' + line.id, { state: 'gap', reason: firstLine(e) });
-      this.count(line.kind, e);
+      try {
+        const e = await twice(context, () => this.way(line)(context, this.of(line)));
+        if (!e) continue;
+        this.tried.add(line.id);
+        context.book.write('gap/' + line.id, { state: 'gap', reason: firstLine(e) });
+        this.count(line.kind, e);
+      } catch (stop) { // whoever reads the end of the run wants to know at which line it was
+        throw Object.assign(stop, { line: line.id + ' ' + line.kind });
+      }
     }
   }
 

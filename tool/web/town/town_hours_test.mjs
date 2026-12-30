@@ -4,8 +4,9 @@
 // recorded twice count once. The page is a stand-in that shows four entries at a time and does what is tapped.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { typedDate } from '../walk/ways.mjs';
 import { correctedIn } from './corrections.mjs';
-import { billableIn, hoursMissed, hoursOnce, recordHours } from './hours.mjs';
+import { billableIn, hoursMissed, hoursOnce, notYet, recordHours } from './hours.mjs';
 
 const file = { People: [['ID', 'Name'], [['P4', 'Ada Low']]], Roles: [['Space', 'Person', 'Role'], [['AT', 'Ada Low', 'Owner']]] };
 const plan = { id: 'AT', owner: { id: 'P4', name: 'Ada Low' }, outfit: { projects: [{ name: 'Barn', basis: ['Billable'], customer: 'Mill', rate: '65', team: [] }] } };
@@ -34,7 +35,7 @@ function office(entries) {
       if (beside) (seen().find((one) => beside.endsWith(one.number + ' ') && !one.off) ?? seen().find((one) => !one.off)).off = true;
       if (words === 'commonSave') entries.push({ number: typed.projectsFieldWorkType.split(' ')[0], minutes: 30 });
     },
-    fill: async (label, value) => { typed[label] = value; if (label === 'sessionHoursExceptionDate') taps.push(value); }, choose: async () => {}, idle: async () => {}, sleep: async () => {}, press: async () => {}, see: async () => {},
+    set: async (label, on) => { taps.push(label + ' ' + on); }, fill: async (label, value) => { typed[label] = value; if (label === 'sessionHoursExceptionDate') taps.push(value); }, choose: async () => {}, idle: async () => {}, sleep: async () => {}, press: async () => {}, see: async () => {},
     words: async () => {
       const minutes = entries.filter((one) => !one.off).reduce((sum, one) => sum + one.minutes, 0);
       return ['Billable hours ' + Math.floor(minutes / 60) + ' h ' + minutes % 60 + ' min', ...seen().map((one) => 'group: projectsKindTime · ' + one.number + ' Brief')];
@@ -89,4 +90,17 @@ test('the billable hours are read with and without minutes', () => {
   assert.equal(billableIn(['Billable hours 27 h']), 1620);
   assert.equal(billableIn(['Billable hours 30 min']), 30);
   assert.throws(() => billableIn(['Hours 3 h']), /does not say its billable hours/);
+});
+
+test('hours of the house are not billable and get no price; each day that is over gets its own later', async () => {
+  const { context, entries, asOwner, book, taps } = office([]);
+  const house = { ...plan, outfit: { projects: [{ name: 'Office', basis: ['Overhead'], team: [] }] } };
+  const own = (id, number, date) => ({ ...line(id, number), date, detail: number + ' · Overhead · Accounts' });
+  book.write('U1', { state: 'done', gave: { number: 'T1' } });
+  book.write('day/AT/2031-02-01', { state: 'done' });
+  const rows = await hoursMissed(context, house, [own('U1', 'T1', '2031-01-06'), own('U2', 'T2', '2031-01-07'), own('U3', 'T3', '2031-02-02'), line('U4', 'T4')], asOwner, notYet);
+  assert.deepEqual(rows, ['U2 T2 of 2031-01-07 recorded later']); // done, not due yet, and of no project of the plan
+  assert.deepEqual(entries.map((one) => one.number), ['T2']);
+  assert.ok(taps.includes('projectsNotBillable true'));
+  assert.ok(taps.includes(typedDate('2031-01-07')));
 });

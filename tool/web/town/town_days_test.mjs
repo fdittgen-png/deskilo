@@ -62,6 +62,7 @@ test('the rate of what the till sells changes on its day and not before', () => 
 test('what is owed to suppliers is read below its heading, or in the total of a list without one', () => {
   assert.equal(centsBelow(['€9.00', 'Owed to suppliers', 'button: Mill · €163.80 · Due €163.80', 'button: Gas €1,250.00'], 'Owed to suppliers'), 141380);
   assert.equal(centsBelow(['Owed to suppliers', 'button: Mill To pay €48.00', 'button: Gas Paid on 9 Jan 2031 €620.00'], 'Owed to suppliers'), 4800, 'the list keeps what is paid');
+  assert.equal(centsBelow(['Owed to suppliers', 'Still to pay: €48.00', 'button: Mill To pay €48.00'], 'Owed to suppliers'), 4800, 'the sum of the list is no bill');
   assert.equal(centsBelow(['group: 2 shown Total of the rows shown €1,413.80', 'button: Mill €163.80 €163.80'], 'Owed to suppliers'), 141380);
 });
 

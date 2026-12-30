@@ -457,12 +457,13 @@ test('the running town books 100 MB, and 1000 MB only before its browser opens a
   assert.match(script, /^ {2}resume\) book_again 1000 ;;$/m);
 });
 
-test('hours without a price have no way through the page of a project, which refuses them', () => {
+test('hours of the house have a way without a price, but only for who is in the team', () => {
   const file = { People: [['ID', 'Name', 'Test email'], [['P001', 'Ada Moss', 'a@example.test']]], Roles: [['Person', 'Space'], [['Ada Moss', 'BA']]] };
   const line = { detail: 'T1 · Payroll · Oven', qty: 30, party: 'Ada' };
-  const plan = (rate) => ({ id: 'BA', owner: { id: 'P001' }, outfit: { projects: [{ name: 'Oven', basis: ['Payroll'], team: [], rate }] } });
+  const plan = (rate) => ({ id: 'BA', owner: { id: 'P001' }, outfit: { projects: [{ name: 'Oven', basis: ['Payroll'], team: ['P001'], rate }] } });
   assert.ok(recordsHours({ file }, { line, plan: plan('65') }));
-  assert.ok(!recordsHours({ file }, { line, plan: plan(undefined) }));
+  assert.ok(recordsHours({ file }, { line, plan: plan(undefined) }));
+  assert.ok(!recordsHours({ file }, { line: { ...line, detail: 'T1 · Private · Oven' }, plan: plan(undefined) })); // no project takes them
 });
 
 test('who joined is not done before they are let in and their two records are one', () => {

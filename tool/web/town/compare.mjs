@@ -41,10 +41,11 @@ export function figuresOf(file, book, id, date) {
 
 /**
  * The sum of the amounts in [words], the lines below the heading of what is owed to suppliers; a list without it says its
- * own total. The list keeps a bill that is paid, with its whole amount: a line with the word [paid] is owed no more.
+ * own total. The list keeps a bill that is paid, with its whole amount: a line with the word [paid] is owed no more. The
+ * list also says its sum in a line of its own, which begins with [total] and is no bill.
  */
-export const centsBelow = (words, heading, paid = 'Paid on') => (words.some((line) => line.endsWith(heading))
-  ? words.slice(words.findIndex((line) => line.endsWith(heading)) + 1).filter((line) => !line.includes(paid)) : words.filter((line) => / shown .*Total/.test(line)))
+export const centsBelow = (words, heading, paid = 'Paid on', total = 'Still to pay: ') => (words.some((line) => line.endsWith(heading))
+  ? words.slice(words.findIndex((line) => line.endsWith(heading)) + 1).filter((line) => !line.includes(paid) && !line.startsWith(total)) : words.filter((line) => / shown .*Total/.test(line)))
   .flatMap((line) => line.match(/€[\d,]+\.\d\d/g)?.slice(-1) ?? [])
   .reduce((sum, amount) => sum + Math.round(Number(amount.replace(/[€,]/g, '')) * 100), 0);
 
@@ -77,7 +78,10 @@ export async function suppliersWrong(app, t, due) {
   await open(app, [t('navPurchasesGroup')], t('cashHubToPay'));
   await app.idle();
   const words = await app.words();
-  const owed = centsBelow(words, t('purchasesOwedSuppliers'), t('billStatePaidOn', { date: '' }).trim());
+  const total = t('toPayTotal', { amount: '' });
+  const owed = centsBelow(words, t('purchasesOwedSuppliers'), t('billStatePaidOn', { date: '' }).trim(), total);
+  const own = words.find((line) => line.startsWith(total)); // the sum that the app itself gives, where the list has one
+  if (own && !own.includes(euros(due.toPay))) return ['owed to suppliers is not ' + euros(due.toPay) + ' in: ' + own];
   return owed === due.toPay ? [] : ['owed to suppliers is not ' + euros(due.toPay) + ' but ' + euros(owed) + ' in: ' + words.filter((w) => w.includes('€') || w.endsWith(t('purchasesOwedSuppliers'))).join('; ')];
 }
 

@@ -69,6 +69,13 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
   then becomes a gap with its reason; so does each line that builds on it (**needs.mjs**). **acts.mjs** holds the way of each
   kind, and says for which of its lines there is one. Started again, the run goes on where it stopped; what failed stays a gap until
   `--retry` asks for it.
+- **night.mjs** lives a month of several businesses with nobody looking on: `town.mjs night SCENARIO PLAN --month 2031-01 --only BA,MI`,
+  in that order, each to its close on the first day of the next month. What stops one business ends that one only, with its line and a
+  picture; the next begins in new windows. Too little memory or disk, and a page outside of a test business, end the night. Its report lies in
+  `~/.deskilo-town/<stack>/night/` and is written anew after each business. When a job waits for memory between two of them, the town
+  gives back all it has, its server too, and starts it again once there is a place. Given again, the command goes on where it was.
+- **again.mjs** reads the figures of a day that is over once more, `town.mjs figures SCENARIO PLAN --on 2031-01-31 --only BA`: after
+  new migrations, which must not have changed one. A business that went on comes back to that day for it, and goes forward again.
 - **stops.mjs** names the few things that end a run: a figure that differs from the scenario (it is read twice), an invoice, a bill, a
   statement or a payment that nobody can explain, a page outside the test business, the third failure of one kind of line, and too
   little disk or memory. **span.mjs** is the table at the end, printed also when a run stops: day, lines done of those due, figures, minutes, gaps.
@@ -103,8 +110,9 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
   The first balance of the account is set aside with its reason before, since the books have no opening entry for it.
 - **stock.mjs** compares what is left of an item once the sales and the tabs of the day are done.
 - **hours.mjs** makes the projects with their teams and records the hours of each person on them. A project needs a
-  customer, so work for the business itself is kept on one whose customer is the business. Its hours have no way yet: neither the
-  page of a project nor the page of the member's own time takes any without a rate above zero.
+  customer, so work for the business itself is kept on one whose customer is the business. A project without a "rate" in the plan takes
+  hours that are not billable: the app asks for no price then. `town.mjs hours SCENARIO PLAN --only BA` records what had no
+  way on its day, each entry for its own day, whatever day the business stands on.
 - What the town keeps lies in `~/.deskilo-town` (or `TOWN_HOME`), never in `build/`: the book and the sign-ins of the
   people cannot be made again, and without them the data on the server is of no use. After each run a copy of both goes
   to `kept/` there, and the last three stay; to go on from one, copy what is in it back to `<stack>/`.

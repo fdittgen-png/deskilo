@@ -33,17 +33,17 @@ export function enough(dir, { free = freeOn, pressure = pressureNow } = {}) {
   if (pressure() >= CRITICAL) throw new Shortage('the memory of this computer is short');
 }
 
-/** The jobs in [status], as "ram.py status" prints it, that have waited too long: {name, seconds} each. */
-export function overdue(status) {
+/** The jobs in [status], as "ram.py status" prints it, that have waited for more than [patience] seconds: {name, seconds} each. */
+export function overdue(status, patience = PATIENCE) {
   return [...status.matchAll(/^\s*waits (\S+) (\d+) MB .*?, (\d+) s, pid/gm)]
     .map(([, name, , seconds]) => ({ name, seconds: Number(seconds) }))
-    .filter(({ seconds }) => seconds > PATIENCE);
+    .filter(({ seconds }) => seconds > patience);
 }
 
-/** The jobs on this computer that have waited too long now; none where nobody books memory. */
-export function whoWaits() {
+/** The jobs on this computer that have waited for more than [patience] seconds now; none where nobody books memory. */
+export function whoWaits(patience = PATIENCE) {
   const tool = path.join(process.env.TOWN_LANE_TOOLS ?? path.join(os.homedir(), '.claude/lane-tools'), 'ram.py');
-  try { return overdue(execFileSync('python3', [tool, 'status'], { encoding: 'utf8' })); } catch { return []; }
+  try { return overdue(execFileSync('python3', [tool, 'status'], { encoding: 'utf8' }), patience); } catch { return []; }
 }
 
 /** Has server.sh do [command], such as "resume"; its exit code 75 becomes that of the run. */
@@ -73,6 +73,37 @@ export async function giveWay({ windows, log, who = whoWaits, call = server, sle
     waits = who();
   }
   call('resume'); // waits in the row for the place of the browser
+  await windows.start();
+  call('settle');
+  log('goes on');
+  return true;
+}
+
+/** So often the town asks again for a place for its server, and so many seconds it waits between two times. */
+const ASKS = 24, BETWEEN = 600;
+
+/**
+ * Gives back all the memory of the town, that of its server too, when anybody waits at all: for the moment between two
+ * businesses, where nothing is under way. It comes back once nobody waits, or after half an hour, when the computer
+ * has a place for it. True when it was away.
+ */
+export async function leaveRoom({ windows, log, who = () => whoWaits(0), call = server, sleep = (ms) => new Promise((done) => { setTimeout(done, ms); }) }) {
+  let waits = who();
+  if (!waits.length) return false;
+  log('gives all its memory to ' + waits.map((w) => w.name).join(', '));
+  await windows.close();
+  call('off');
+  for (let away = 0; waits.length && away < AWAY; away += 10) {
+    await sleep(10000);
+    waits = who();
+  }
+  for (let asked = 1; ; asked++) {
+    try { call('start'); break; } catch (e) {
+      if (e.status !== 75 || asked >= ASKS) throw e;
+      await sleep(BETWEEN * 1000);
+    }
+  }
+  process.exitCode = undefined; // a place that came late is no failure
   await windows.start();
   call('settle');
   log('goes on');

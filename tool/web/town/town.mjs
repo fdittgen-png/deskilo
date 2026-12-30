@@ -6,6 +6,9 @@
 //   node tool/web/town/town.mjs prices SCENARIO
 //   node tool/web/town/town.mjs correct SCENARIO PLAN --only BA [--stack one]
 //   node tool/web/town/town.mjs setup SCENARIO PLAN [--only BA,MI] [--stack one] [--web build/web]
+//   node tool/web/town/town.mjs hours SCENARIO PLAN --only BA [--stack one]
+//   node tool/web/town/town.mjs figures SCENARIO PLAN --on 2031-01-31 --only BA,MI [--stack one]
+//   node tool/web/town/town.mjs night SCENARIO PLAN --month 2031-01 --only BA,MI [--stack one]
 //   node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05 [--only BA,MI] [--retry]
 //
 // SCENARIO and PLAN are private files; what the run keeps and what a failure leaves lies in ~/.deskilo-town/<stack>.
@@ -17,14 +20,18 @@ import { fileURLToPath } from 'node:url';
 import { assertLocal, failureReport, stackOf, wordsFrom } from '../walk/guard.mjs';
 import { Book, homeOf, keepCopy } from './book.mjs';
 import { wayOf } from './acts.mjs';
+import { figuresAgain } from './again.mjs';
+import { monthOf } from './closing.mjs';
 import { againstFile } from './compare.mjs';
 import { matchesMissed, putRight } from './corrections.mjs';
 import { daysOf, live } from './days.mjs';
-import { hoursMissed, hoursOnce } from './hours.mjs';
-import { enough, giveWay } from './others.mjs';
+import { hoursMissed, hoursOnce, notYet } from './hours.mjs';
+import { liveNight } from './night.mjs';
+import { enough, giveWay, leaveRoom } from './others.mjs';
 import { pricesTable, provePrices } from './prices.mjs';
 import { countTable, readFile, readScenario } from './reader.mjs';
 import { enter, openAccount, plannedBusinesses, setUp } from './setup.mjs';
+import { ownerOf } from './standing.mjs';
 import { untilTold } from './stops.mjs';
 import { Windows, within } from './windows.mjs';
 
@@ -74,7 +81,7 @@ async function withTown(act) {
   try {
     await windows.start();
     execFileSync(path.join(repo, 'tool/web/town/server.sh'), ['settle'], { stdio: 'inherit' });
-    await untilTold(() => act({ book, windows, t, fault, log: console.log, giveWay: () => giveWay({ windows, log: console.log }), enough: () => enough(dir),
+    await untilTold(() => act({ book, windows, t, fault, log: console.log, giveWay: () => giveWay({ windows, log: console.log }), picture: (e) => keepFailure(windows, dir, e), enough: () => enough(dir),
       save: () => keepCopy(homeOf(process.env), opt('stack', 'one')), keep: async (e) => console.log('failed: ' + e.message.split('\n')[0] + '\n  ' + await keepFailure(windows, dir, e)) }));
   } catch (e) {
     if (e.report) console.log('the table so far:\n' + e.report);
@@ -113,6 +120,50 @@ const COMMANDS = {
         console.log(one.id + ': ' + (rows.join('\n  ') || 'nothing to put right'));
       }
     });
+  },
+  /**
+   * Records the hours of the businesses of --only that had no way on their day, each entry for its own day, whatever day
+   * they stand on by now; those of a project without a rate are not billable.
+   */
+  hours: async ([scenario, plan]) => {
+    if (!scenario || !plan || !opt('only')) throw new Error('hours needs the scenario, the plan and --only');
+    const file = readFile(scenario), lines = readScenario(file);
+    await withTown(async (context) => {
+      for (const one of plannedBusinesses(file, readFile(plan), opt('only').split(','))) {
+        await context.giveWay();
+        await context.windows.only(one.owner.id);
+        const rows = await hoursMissed({ ...context, file }, one, lines.filter((line) => line.business === one.id), ownerOf, notYet);
+        console.log(one.id + ': ' + rows.length + ' entries recorded for their own day');
+      }
+    });
+  },
+  /** Reads the figures of the day --on once more in the businesses of --only, wherever they stand, and says whether one is another. */
+  figures: async ([scenario, plan]) => {
+    if (!scenario || !plan || !opt('on') || !opt('only')) throw new Error('figures needs the scenario, the plan, --on and --only');
+    const file = readFile(scenario), planned = plannedBusinesses(file, readFile(plan), opt('only').split(','));
+    await withTown(async (context) => console.log((await figuresAgain({ ...context, file }, planned, opt('on'))).join('\n')));
+  },
+  /**
+   * Lives the month of --month in the businesses of --only, one after the other in that order, with nobody looking on: each to its close
+   * on the first day after it. The report is a file of its own in the folder "night" of the stack, written anew after each business.
+   */
+  night: async ([scenario, plan]) => {
+    const [month, only] = [opt('month'), opt('only')?.split(',')];
+    if (!scenario || !plan || !month || !only) throw new Error('night needs the scenario, the plan, --month and --only');
+    const file = readFile(scenario), [from, to] = monthOf(month + '-01');
+    const planned = plannedBusinesses(file, readFile(plan), only).toSorted((a, b) => only.indexOf(a.id) - only.indexOf(b.id));
+    for (const one of planned) provePrices(file, one);
+    const report = path.join(homeOf(process.env), opt('stack', 'one'), 'night', month + '-' + new Date().toISOString().replaceAll(':', '-').slice(0, 19) + '.txt');
+    fs.mkdirSync(path.dirname(report), { recursive: true });
+    console.log('process ' + process.pid + ', the report: ' + report);
+    fs.writeFileSync(report, 'not begun yet\n');
+    try {
+      await withTown((context) => liveNight({ ...context, file }, planned, readScenario(file), { from, to,
+        write: (words) => fs.writeFileSync(report, words), leaveRoom: () => leaveRoom({ windows: context.windows, log: console.log }) }));
+    } catch (e) { // from outside of a business: the report says it too, since nobody looks at the window of the command
+      fs.appendFileSync(report, 'the night ended before its end: ' + e.message + '\n');
+      throw e;
+    }
   },
   /** Sets up the businesses of the plan, or those of --only; what is done already is left alone. */
   setup: async ([scenario, plan]) => {
