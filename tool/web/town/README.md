@@ -30,7 +30,8 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
 - **windows.mjs** gives each person a window of their own, in the time zone of the town, two at most at once, and closes it when they are
   done, in a browser with a profile of its own that reaches no other machine. After each choice of a date every open
   window is loaded again: the server of the town runs without the part that tells windows of a change. A window or a browser
-  that does not close in 15 seconds is ended with what hangs in it, so a run always comes to its end.
+  that does not close in 15 seconds is ended with what hangs in it, so a run always comes to its end. Ctrl+C or a plain `kill` ends a run
+  the same way: the windows are closed, the book is let go, and the next run looks up the step that was going on.
 - **setup.mjs** makes the accounts, the businesses and their functions, and chooses their date. The plan says what each
   business is; its shape stands at the top of the file.
 - **outfit.mjs** gives each business its legal identity, its bank account with the first balance, its customers, suppliers

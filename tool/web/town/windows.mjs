@@ -43,6 +43,8 @@ export class Windows {
     // started as a program of its own, so that it can be ended when it does not close (close)
     this.program = await chromium.launchServer({
       host: '127.0.0.1',
+      // else the browser alone is closed when this program is told to end, and the run would open the next one
+      handleSIGINT: false, handleSIGTERM: false, handleSIGHUP: false,
       ...(this.executablePath ? { executablePath: this.executablePath } : {}),
       args: [
         '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',

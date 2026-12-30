@@ -2,7 +2,9 @@
 //
 // The end of a run: whatever hangs, its windows and its browser are closed and it ends. "node --test tool/web/town".
 import assert from 'node:assert/strict';
+import { EventEmitter } from 'node:events';
 import test from 'node:test';
+import { Stop, untilTold } from './stops.mjs';
 import { Windows, within } from './windows.mjs';
 
 /** What never answers, as a page or a browser that hangs. */
@@ -32,4 +34,12 @@ test('what fails or takes too long answers nothing', { timeout: 2000 }, async ()
   assert.equal(await within(1000, async () => 'words'), 'words');
   assert.equal(await within(1000, async () => { throw new Error('closed'); }), undefined);
   assert.equal(await within(20, never), undefined);
+});
+
+test('a run that is told to end stops, and listens no longer', { timeout: 2000 }, async () => {
+  const program = new EventEmitter();
+  setTimeout(() => program.emit('SIGTERM', 'SIGTERM'), 5);
+  await assert.rejects(untilTold(never, program), (e) => e instanceof Stop && /ended by hand \(SIGTERM\)/.test(e.message));
+  assert.equal(await untilTold(async () => 'done', program), 'done');
+  assert.equal(program.listenerCount('SIGTERM'), 0);
 });

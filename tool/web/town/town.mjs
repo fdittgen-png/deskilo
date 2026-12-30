@@ -24,6 +24,7 @@ import { enough, giveWay } from './others.mjs';
 import { pricesTable, provePrices } from './prices.mjs';
 import { countTable, readFile, readScenario } from './reader.mjs';
 import { enter, openAccount, plannedBusinesses, setUp } from './setup.mjs';
+import { untilTold } from './stops.mjs';
 import { Windows, within } from './windows.mjs';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -72,8 +73,8 @@ async function withTown(act) {
   try {
     await windows.start();
     execFileSync(path.join(repo, 'tool/web/town/server.sh'), ['settle'], { stdio: 'inherit' });
-    await act({ book, windows, t, fault, log: console.log, giveWay: () => giveWay({ windows, log: console.log }), enough: () => enough(dir),
-      save: () => keepCopy(homeOf(process.env), opt('stack', 'one')), keep: async (e) => console.log('failed: ' + e.message.split('\n')[0] + '\n  ' + await keepFailure(windows, dir, e)) });
+    await untilTold(() => act({ book, windows, t, fault, log: console.log, giveWay: () => giveWay({ windows, log: console.log }), enough: () => enough(dir),
+      save: () => keepCopy(homeOf(process.env), opt('stack', 'one')), keep: async (e) => console.log('failed: ' + e.message.split('\n')[0] + '\n  ' + await keepFailure(windows, dir, e)) }));
   } catch (e) {
     if (e.report) console.log('the table so far:\n' + e.report);
     throw new Error('stopped: ' + e.message + '\nWhat the windows showed: ' + await keepFailure(windows, dir, e));
