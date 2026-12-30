@@ -718,11 +718,11 @@
     },
     {
      "click": [
-      "15 movements",
-      "15 Bewegungen",
-      "15 mouvements",
-      "15 movimientos",
-      "15 movimenti"
+      "16 movements",
+      "16 Bewegungen",
+      "16 mouvements",
+      "16 movimientos",
+      "16 movimenti"
      ],
      "wait": 2500
     },
@@ -739,6 +739,72 @@
     {
      "id": "f",
      "from": "@bankNotInvoice"
+    }
+   ],
+   "clip": false
+  },
+  {
+   "id": "user-money-bank-cards",
+   "fresh": true,
+   "persona": "owner",
+   "view": "phone",
+   "shows": "The weekend's card sales chosen for the bank's payment of the Monday, the difference said to be its charge.",
+   "steps": [
+    {
+     "viewport": [
+      390,
+      2600
+     ]
+    },
+    {
+     "hash": "#/money/bank",
+     "wait": 4000
+    },
+    {
+     "click": [
+      "16 movements",
+      "16 Bewegungen",
+      "16 mouvements",
+      "16 movimientos",
+      "16 movimenti"
+     ],
+     "wait": 2500
+    },
+    {
+     "click": "CARD TERMINAL",
+     "wait": 2500
+    },
+    {
+     "click": "@bankNotInvoice",
+     "wait": 2500
+    },
+    {
+     "click": "@bankTillCardsTitle",
+     "wait": 2500
+    },
+    {
+     "click": "420",
+     "wait": 1000
+    },
+    {
+     "click": "310",
+     "wait": 1500
+    },
+    {
+     "click": [
+      "Die Bank hat 4",
+      "The bank kept",
+      "La banque a retenu",
+      "El banco se quedó",
+      "La banca ha trattenuto"
+     ],
+     "wait": 1500
+    }
+   ],
+   "parts": [
+    {
+     "id": "f",
+     "from": "@bankTillCardsTitle"
     }
    ],
    "clip": false
@@ -762,11 +828,11 @@
     },
     {
      "click": [
-      "15 movements",
-      "15 Bewegungen",
-      "15 mouvements",
-      "15 movimientos",
-      "15 movimenti"
+      "16 movements",
+      "16 Bewegungen",
+      "16 mouvements",
+      "16 movimientos",
+      "16 movimenti"
      ],
      "wait": 2500
     },
@@ -825,11 +891,11 @@
     },
     {
      "click": [
-      "15 movements",
-      "15 Bewegungen",
-      "15 mouvements",
-      "15 movimientos",
-      "15 movimenti"
+      "16 movements",
+      "16 Bewegungen",
+      "16 mouvements",
+      "16 movimientos",
+      "16 movimenti"
      ],
      "wait": 2500
     }

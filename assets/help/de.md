@@ -3531,6 +3531,7 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 18. Geldausgang für eine Rechnung, die noch nicht bezahlt werden kann: Tippen Sie auf die Bewegung. DesKilo nennt die Rechnung dieses Lieferanten über denselben Betrag und sagt, warum sie wartet, etwa *FN-9, 49,90 €, ist angehalten: sie weicht von der angenommenen Ware ab*. Tippen Sie auf **Rechnung öffnen**, um sie zu lesen. Geben Sie sie im [Einkauf](app:/money/purchases) frei, genehmigen oder vervollständigen Sie sie dort und bestätigen Sie dann hier die Zahlung. **Lieferantenrechnung erfassen** ist für eine Rechnung, die Sie noch nicht erfasst haben.
 19. Geldausgang für eine Rechnung, die stimmt und bezahlt ist: Erfassen Sie sie von der Bewegung aus mit **Lieferantenrechnung erfassen**, oder öffnen Sie die Bewegung, von der aus sie erfasst wurde, und tippen Sie auf **Die Rechnung stimmt und ist bezahlt · 793,43 €**. Die Rechnung ist dann freigegeben und die Bewegung ihr zugeordnet. Die Schaltfläche erscheint, wenn Sie diese Rechnung freigeben dürfen und die Rechnung ihr Datum, die Währung der Bewegung und genau den Betrag hat, der von der Bewegung übrig ist. Sonst sagt DesKilo, warum, etwa *Die Rechnung ist 10,00 € höher.* oder *Wartet auf: Marc, um die Rechnung freizugeben*. Ändert jemand die Rechnung inzwischen, wird nichts freigegeben, und Sie sehen die Rechnung, wie sie jetzt ist.
 20. Bargeld aus einer Kasse, das jemand zur Bank gebracht hat: Tippen Sie auf die Bewegung. **Bargeld aus einer Kasse?** zeigt die Abschlüsse der Kassen, deren Bargeld noch nicht angekommen ist, jeweils mit Kasse, Tag und Betrag. Einer, der passt, trägt **Vorschlag: Betrag und Tag passen**; tippen Sie auf ihn oder auf einen anderen. Sticht keiner heraus, tippen Sie auf **Keine Rechnung** und **Bargeld aus einer Kasse ist eingegangen**, um alle zu sehen. Eine Bewegung kann das Bargeld mehrerer Abschlüsse bringen, und ein Abschluss kann in mehreren Bewegungen ankommen. Was von der Bewegung übrig ist, lässt sich nur mit **Den Rest als Ertrag buchen** buchen. Tippen Sie erneut auf die Bewegung und auf **Zuordnung zur Kasse rückgängig machen**, um sie zurückzunehmen.
+21. Was die Bank für Kartenumsätze der Kasse bezahlt hat: Tippen Sie auf die Bewegung, wählen Sie die Tage, die sie bezahlt, und tippen Sie auf **Diese Tage als bezahlt markieren**. Der ganze Weg, mit der Gebühr der Bank und einem Rest, der noch kommt, steht unter [Kartenumsätze der Kasse](help:user.money.bank.cards).
 
 Eine Bankgebühr, die Kategorie ist schon gewählt:
 
@@ -3576,6 +3577,32 @@ Eine Kartenauszahlung mit der Gebühr, die die Bank einbehalten hat:
 - Auch die Bewegung einer Erstattung trägt nichts Neues ein: Die Erstattung ist auf der Gutschrift schon erfasst, und sie oder einer ihrer Teile muss über diesen Betrag bestätigt sein. Die Rücknahme öffnet die Bewegung mit einem Grund wieder; die Erstattung bleibt.
 - Eine Rechnung bezahlen oder diese Zahlung zurücknehmen erfordert **Zahlungen an Mitglieder erfassen**; einen Geldeingang zuordnen oder als Zahlung eines Kunden erfassen erfordert **Rechnungen ausstellen & Zahlungen zuordnen**. Auch Kosten zu buchen oder zurückzunehmen erfordert **Zahlungen an Mitglieder erfassen**; ein Ertrag und die einbehaltene Gebühr einer Auszahlung erfordern **Rechnungen ausstellen & Zahlungen zuordnen**. Nur eine Bewegung in der Währung Ihres Unternehmens lässt sich als Kosten oder Ertrag buchen.
 - Die Erstattung eines Lieferanten nimmt den kleineren Betrag: was von der Bewegung oder was von der Gutschrift übrig ist. Eine größere Bewegung bleibt mit dem Rest offen, für eine andere Gutschrift desselben Lieferanten. Kosten und Umsatzsteuer werden nicht gebucht: Das hat die Gutschrift schon getan. Zum Zurücknehmen tippen Sie auf die Bewegung, auf **Erstattung rückgängig machen**, falls ein Teil noch offen ist, und nennen den Grund: Der Lieferant schuldet den Betrag wieder. In einem abgeschlossenen Buchungszeitraum geht beides nicht. Beides erfordert **Zahlungen an Mitglieder erfassen**.
+
+### Kartenumsätze der Kasse
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Die Bank Ihres Kartengeräts zahlt die Kartenumsätze einige Tage später aus, oft für mehrere Tage zusammen und abzüglich ihrer Gebühr. Als Ertrag zählen die Verkäufe schon an dem Tag, an dem verkauft wurde. Hier sagen Sie nur, welche Tage eine Zahlung der Bank bezahlt. So zählt nichts doppelt.
+
+**Schritte**
+
+1. Schließen Sie zuerst die Kasse jedes Tages ab: Ein Tag wird erst angeboten, wenn er abgeschlossen ist.
+2. Öffnen Sie [Kontoauszüge](app:/money/bank) und tippen Sie auf die Bewegung der Bank. Ist ihr Betrag genau der von einigen Tagen, öffnet sich **Kartenumsätze der Kasse** von selbst, und diese Tage sind gewählt. Sonst tippen Sie auf **Keine Rechnung** und dann auf **Kartenumsätze der Kasse**. In einem breiten Fenster stehen die passenden Tage neben der Bewegung.
+3. Haken Sie die Tage an, die diese Bewegung bezahlt. Darunter steht, was Sie gewählt haben und was die Bank bezahlt hat.
+4. Hat die Bank weniger bezahlt, sagen Sie, was die Differenz ist. **Die Bank hat 4,37 € als Gebühr behalten** bucht sie als **Bankspesen**. **Der Rest von 4,37 € kommt noch** lässt sie am letzten Tag offen, für eine spätere Bewegung.
+5. Tippen Sie auf **Diese Tage als bezahlt markieren**.
+
+![](assets/help/images/user-money-bank-cards--f.de.b7e3474ee.jpg)
+
+**Gut zu wissen**
+
+- Ein Beispiel: Am Samstag wurden 420,00 € und am Sonntag 310,00 € mit Karte bezahlt, und am Montag zahlt die Bank 725,63 €. Wählen Sie beide Tage und die Gebühr von 4,37 €. Beide Tage sind erledigt, die Gebühr ist ein Aufwand, und Ihre Umsätze bleiben, wie sie waren.
+- Geld, das Sie auf eine Karte zurückgegeben haben, wird an dem Tag abgezogen, an dem Sie es zurückgegeben haben. Ein Tag, an dem mehr zurückgezahlt als verkauft wurde, steht unter null in der Liste: Haken Sie ihn mit den anderen Tagen derselben Zahlung an.
+- Hat die Bank mehr bezahlt als die gewählten Tage, wählen Sie einen weiteren Tag. DesKilo bucht die Differenz nie von selbst.
+- **So nehmen Sie es zurück:** Tippen Sie erneut auf die Bewegung, geben Sie einen Grund an und tippen Sie auf **Zurücknehmen**. Die Bewegung und ihre Tage sind wieder offen, und die Gebühr entfällt. In einem abgeschlossenen Zeitraum der Bücher geht das nicht.
+- **Haben Sie eine solche Zahlung früher als „Zinsen oder anderer Ertrag“ gebucht?** Dann zählt der Verkauf doppelt. Machen Sie diese Buchung zuerst rückgängig: Tippen Sie auf die Bewegung und dann auf das Symbol zum Rückgängigmachen neben der Buchung. Danach wählen Sie hier die Tage.
+- Hat die Bank einen Tag nach zehn Tagen noch nicht bezahlt, nennt ihn **Geht der Zeitraum auf?**. Die Zahl der Tage, und wie weit zurück Tage angeboten werden, lässt sich in den Einstellungen des Arbeitsbereichs ändern.
+- Dafür brauchen Sie **Rechnungen ausstellen & Zahlungen zuordnen**. Ordnen zwei Personen dieselbe Bewegung gleichzeitig zu, wird sie nur einmal bezahlt.
 
 ### Katalog der Mitgliedschaften und Karten
 

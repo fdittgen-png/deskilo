@@ -970,6 +970,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get acctKindSupplierPayment => 'Payment to a supplier';
 
   @override
+  String get acctKindTillCards => 'Card takings at the bank';
+
+  @override
   String get acctKindTillCorrection => 'Correction at the till';
 
   @override
@@ -5205,6 +5208,75 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankTakeBackTitle => 'Take back this payment?';
+
+  @override
+  String get bankTillCardsBody =>
+      'Choose the days whose card sales the bank paid with this movement. Nothing is counted as income a second time.';
+
+  @override
+  String get bankTillCardsCharge => 'Charge of the bank';
+
+  @override
+  String bankTillCardsDay(String till, String day) {
+    return 'Card sales $till, $day';
+  }
+
+  @override
+  String bankTillCardsDayOnly(String day) {
+    return 'Card sales, $day';
+  }
+
+  @override
+  String bankTillCardsFee(String amount) {
+    return 'The bank kept $amount as its charge';
+  }
+
+  @override
+  String get bankTillCardsFits =>
+      'Suggested: these days fit the amount exactly';
+
+  @override
+  String get bankTillCardsMatch => 'Mark these days as paid';
+
+  @override
+  String get bankTillCardsMatched => 'The card sales are marked as paid.';
+
+  @override
+  String bankTillCardsOver(String amount) {
+    return 'The bank paid $amount more than these days. Choose a further day, or cancel and book the movement another way.';
+  }
+
+  @override
+  String get bankTillCardsRefunds => 'More was given back than sold';
+
+  @override
+  String bankTillCardsRest(String amount) {
+    return 'The rest of $amount is still to come';
+  }
+
+  @override
+  String bankTillCardsShort(String amount) {
+    return 'The bank paid $amount less. What is the difference?';
+  }
+
+  @override
+  String bankTillCardsSum(String chosen, String paid) {
+    return 'Chosen: $chosen · Paid by the bank: $paid';
+  }
+
+  @override
+  String get bankTillCardsTakeBack => 'Take back';
+
+  @override
+  String get bankTillCardsTakeBackBody =>
+      'If you take this back, the movement and all its days are open again, and the charge is removed. The taking back stays on record.';
+
+  @override
+  String get bankTillCardsTakenBack =>
+      'Taken back. The movement and its days are open again.';
+
+  @override
+  String get bankTillCardsTitle => 'Card sales of the till';
 
   @override
   String bankTillDeposit(String till, String day) {
@@ -22272,6 +22344,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportSheetNameTillBillPayments => 'Bills paid from the drawer';
 
   @override
+  String get exportSheetNameTillCardMatches => 'Card takings at the bank';
+
+  @override
   String get exportSheetNameTillDepositMatches => 'Till money at the bank';
 
   @override
@@ -28067,6 +28142,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpTopicBookingLimits => 'Booking limits';
+
+  @override
+  String get helpTopicCardSales => 'Card sales of the till';
 
   @override
   String get helpTopicDeployment => 'Deploying';
@@ -46813,6 +46891,34 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String periodCheckTillCards(
+    int count,
+    String amount,
+    String from,
+    String to,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Card takings of $count days from $from to $to: the bank has not paid $amount yet',
+      one: 'Card takings of $from: the bank has not paid $amount yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodCheckTillCardsHelp(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'More than $days days have passed.',
+      one: 'More than one day has passed.',
+    );
+    return '$_temp0 Open the bank and match the movement that paid these days. If there is none, ask your bank.';
+  }
+
+  @override
   String periodCheckTillDayOpen(
     int count,
     String day,
@@ -56416,6 +56522,49 @@ class AppLocalizationsEn extends AppLocalizations {
       'This movement is dated inside a closed period of the books, so it cannot be matched to the credit note. Nothing was changed; only the owner can reopen the period.';
 
   @override
+  String get refusalTillCardsChanged =>
+      'These days changed meanwhile, or somebody already marked them as paid. Check the list and choose again.';
+
+  @override
+  String get refusalTillCardsClosedPeriod =>
+      'The movement is dated in a closed period of the books. This can only change once the owner reopens that period.';
+
+  @override
+  String get refusalTillCardsCurrency =>
+      'The movement is in another currency than the till. Book it another way.';
+
+  @override
+  String get refusalTillCardsDifference =>
+      'The bank paid less than these days. Say whether the difference is its charge or is still to come.';
+
+  @override
+  String get refusalTillCardsMoneyOut =>
+      'Money that left the account cannot pay card sales. Book this movement as a cost.';
+
+  @override
+  String get refusalTillCardsNoCharges =>
+      'The category \"Bank charges\" is not in use. Take it into use in the cost categories, then try again.';
+
+  @override
+  String get refusalTillCardsNoDays => 'Choose at least one day of card sales.';
+
+  @override
+  String get refusalTillCardsNotOpen =>
+      'Somebody already decided this movement. Open it again in the list to see what it became.';
+
+  @override
+  String get refusalTillCardsNothing =>
+      'This movement carries no card sales any more. Somebody may have taken them back already.';
+
+  @override
+  String get refusalTillCardsSupplierRefund =>
+      'This movement is the refund of a supplier. Undo that first.';
+
+  @override
+  String get refusalTillCardsTooMuch =>
+      'The bank paid more than these days. Choose a further day, or book the movement another way.';
+
+  @override
   String get refusalTillDepositClosedPeriod =>
       'The movement is dated in a closed period of the books. The match can only change once the owner reopens that period.';
 
@@ -60494,6 +60643,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get searchWordsPageItems =>
       'not for sale, not sold, only bought, I sell this, I buy this, free, free of charge, gift, giveaway, supplies';
+
+  @override
+  String get searchWordsSettingBankCardDaysUnpaid =>
+      'card terminal, card machine, card payments';
 
   @override
   String get searchWordsSettingBookingCheckInLeewayMinutes => 'arrive early';
@@ -64611,6 +64764,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'The most rows one batch of the accountant\'s valuations may carry, one row per asset. A larger file is refused as a whole; split it before importing.';
 
   @override
+  String get settingHintBankCardDaysOffered =>
+      'How many days before a movement of the bank the card takings of the till may lie that are offered to choose from.';
+
+  @override
+  String get settingHintBankCardDaysUnpaid =>
+      'After how many days the check of the month names card takings of the till that the bank has not paid yet.';
+
+  @override
   String get settingHintBankImportMaxBytes =>
       'A larger file is refused whole before it is read.';
 
@@ -65488,6 +65649,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelAssetsValuationMaxRows => 'Valuation rows per batch';
+
+  @override
+  String get settingLabelBankCardDaysOffered =>
+      'A bank movement may pay card takings of the last';
+
+  @override
+  String get settingLabelBankCardDaysUnpaid =>
+      'Card takings of the till are overdue after';
 
   @override
   String get settingLabelBankImportMaxBytes => 'Largest bank statement file';

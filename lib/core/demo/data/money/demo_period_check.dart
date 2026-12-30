@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../../../../features/money/providers/period_check_providers.dart';
+import '../../../settings/setting_defaults.g.dart';
 import '../../demo_fixture.dart';
 import '../../demo_space_pick.dart';
 import '../book_period_repository.dart';
@@ -380,7 +381,28 @@ class DemoPeriodCheckReader implements PeriodCheckReader {
           },
       for (final b in book.blockers)
         {'reason': 'blocked', 'block': wire(b.block), 'subject': b.subject},
+      ?_cardsUnpaid(end),
     ]);
+  }
+
+  /// The card sales of the till before [end] that the bank should have paid by now, as one line; null without any.
+  Map<String, Object?>? _cardsUnpaid(DateTime end) {
+    const days = SettingDefaults.bankCardDaysUnpaid;
+    final last = now().subtract(const Duration(days: days + 1));
+    final late = [
+      for (final d in _money.till()?.cardsOpen(_money.cardsPaid) ?? const <({DateTime day, int cents})>[])
+        if (isoDay(d.day).compareTo(isoDay(end)) < 0 && isoDay(d.day).compareTo(isoDay(last)) <= 0) d,
+    ];
+    if (late.isEmpty) return null;
+    return {
+      'reason': 'till_cards_unpaid',
+      'day': isoDay(late.first.day),
+      'last_day': isoDay(late.last.day),
+      'count': late.length,
+      'days': days,
+      'total_cents': late.fold<int>(0, (sum, d) => sum + d.cents),
+      'currency': _ledgerCurrency,
+    };
   }
 
   /// The documents that no file of the log holds as they are now. A space that keeps neither periods nor connected

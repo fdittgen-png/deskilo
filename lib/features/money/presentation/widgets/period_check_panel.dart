@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The accounting page asks whether a period adds up. The check reads a lot, so it runs only when the person asks for it;
-// what it answered stays on the page until the person asks again, and then says whether anything changed in between.
+// what it answered stays on the page until the person asks again, or until a movement of the bank became something else,
+// and then says whether anything changed in between.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -54,6 +57,10 @@ class _PeriodCheckPanelState extends ConsumerState<PeriodCheckPanel> {
 
   /// When the check before the shown one was read, and whether the books changed since; null after a first check.
   ({DateTime readAt, bool changed})? _since;
+
+  /// The issuer the last question was about, and what the bank's movements were then.
+  String? _asked;
+  Object? _bank;
   bool _running = false;
   bool _failed = false;
 
@@ -74,6 +81,7 @@ class _PeriodCheckPanelState extends ConsumerState<PeriodCheckPanel> {
     _question++;
     _check = null;
     _since = null;
+    _asked = null;
     _running = false;
     _failed = false;
   }
@@ -108,6 +116,8 @@ class _PeriodCheckPanelState extends ConsumerState<PeriodCheckPanel> {
   /// Runs the check for [siteId] and keeps its answer. A failure is said on the page and traced.
   Future<void> _run(String siteId) async {
     final question = ++_question;
+    _asked = siteId;
+    _bank = ref.read(periodCheckChangeProvider);
     final before = _check;
     final period = _period;
     setState(() {
@@ -155,6 +165,15 @@ class _PeriodCheckPanelState extends ConsumerState<PeriodCheckPanel> {
     final theme = Theme.of(context);
     // the month before follows the business's midnight
     ref.watch(businessDayProvider);
+    // card sales the bank paid since then no longer wait. Watched and not listened to: a page under another one hears of
+    // it once it is seen again, so a person who works through many movements asks for one answer.
+    final bank = ref.watch(periodCheckChangeProvider);
+    if (_asked case final siteId? when !identical(bank, _bank)) {
+      _bank = bank;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _asked == siteId) unawaited(_run(siteId));
+      });
+    }
     final sites = ref.watch(sitesProvider).settled;
     final site =
         sites?.where((s) => s.id == _siteId).firstOrNull ??

@@ -979,6 +979,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get acctKindSupplierPayment => 'Paiement fournisseur';
 
   @override
+  String get acctKindTillCards => 'Encaissements par carte en banque';
+
+  @override
   String get acctKindTillCorrection => 'Correction à la caisse';
 
   @override
@@ -5268,6 +5271,76 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankTakeBackTitle => 'Reprendre ce paiement ?';
+
+  @override
+  String get bankTillCardsBody =>
+      'Choisissez les jours dont la banque a versé les ventes par carte avec ce mouvement. Rien n’est compté deux fois comme produit.';
+
+  @override
+  String get bankTillCardsCharge => 'Frais de la banque';
+
+  @override
+  String bankTillCardsDay(String till, String day) {
+    return 'Ventes par carte $till, $day';
+  }
+
+  @override
+  String bankTillCardsDayOnly(String day) {
+    return 'Ventes par carte, $day';
+  }
+
+  @override
+  String bankTillCardsFee(String amount) {
+    return 'La banque a retenu $amount de frais';
+  }
+
+  @override
+  String get bankTillCardsFits =>
+      'Suggestion : ces jours correspondent exactement au montant';
+
+  @override
+  String get bankTillCardsMatch => 'Marquer ces jours comme payés';
+
+  @override
+  String get bankTillCardsMatched =>
+      'Les ventes par carte sont marquées comme payées.';
+
+  @override
+  String bankTillCardsOver(String amount) {
+    return 'La banque a versé $amount de plus que ces jours. Choisissez un autre jour, ou annulez et comptabilisez le mouvement autrement.';
+  }
+
+  @override
+  String get bankTillCardsRefunds => 'Plus de remboursements que de ventes';
+
+  @override
+  String bankTillCardsRest(String amount) {
+    return 'Le reste de $amount doit encore arriver';
+  }
+
+  @override
+  String bankTillCardsShort(String amount) {
+    return 'La banque a versé $amount de moins. À quoi correspond la différence ?';
+  }
+
+  @override
+  String bankTillCardsSum(String chosen, String paid) {
+    return 'Choisi : $chosen · Versé par la banque : $paid';
+  }
+
+  @override
+  String get bankTillCardsTakeBack => 'Annuler cette affectation';
+
+  @override
+  String get bankTillCardsTakeBackBody =>
+      'Si vous annulez, le mouvement et tous ses jours sont de nouveau ouverts, et les frais sont retirés. L’annulation reste enregistrée.';
+
+  @override
+  String get bankTillCardsTakenBack =>
+      'Annulé. Le mouvement et ses jours sont de nouveau ouverts.';
+
+  @override
+  String get bankTillCardsTitle => 'Ventes par carte de la caisse';
 
   @override
   String bankTillDeposit(String till, String day) {
@@ -22516,6 +22589,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exportSheetNameTillBillPayments => 'Factures payées par la caisse';
 
   @override
+  String get exportSheetNameTillCardMatches => 'Cartes de la caisse en banque';
+
+  @override
   String get exportSheetNameTillDepositMatches =>
       'Argent de la caisse en banque';
 
@@ -28369,6 +28445,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get helpTopicBookingLimits => 'Limites de réservation';
+
+  @override
+  String get helpTopicCardSales => 'Ventes par carte de la caisse';
 
   @override
   String get helpTopicDeployment => 'Déployer';
@@ -47319,6 +47398,35 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String periodCheckTillCards(
+    int count,
+    String amount,
+    String from,
+    String to,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Encaissements par carte de $count jours du $from au $to : la banque n’a pas encore versé $amount',
+      one:
+          'Encaissements par carte de $count jour, le $from : la banque n’a pas encore versé $amount',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodCheckTillCardsHelp(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Plus de $days jours se sont écoulés.',
+      one: 'Plus de $days jour s’est écoulé.',
+    );
+    return '$_temp0 Ouvrez la banque et rapprochez le mouvement qui a payé ces jours. S’il n’y en a pas, demandez à votre banque.';
+  }
+
+  @override
   String periodCheckTillDayOpen(
     int count,
     String day,
@@ -57014,6 +57122,50 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce mouvement est daté dans une période comptable clôturée : il ne peut pas être rapproché de l\'avoir. Rien n\'a été modifié ; seul le propriétaire peut rouvrir la période.';
 
   @override
+  String get refusalTillCardsChanged =>
+      'Ces jours ont changé entre-temps, ou quelqu’un les a déjà marqués comme payés. Vérifiez la liste et choisissez de nouveau.';
+
+  @override
+  String get refusalTillCardsClosedPeriod =>
+      'Le mouvement est daté dans une période clôturée. Rien ne peut changer tant que le propriétaire ne rouvre pas cette période.';
+
+  @override
+  String get refusalTillCardsCurrency =>
+      'Le mouvement est dans une autre devise que la caisse. Comptabilisez-le autrement.';
+
+  @override
+  String get refusalTillCardsDifference =>
+      'La banque a versé moins que ces jours. Indiquez si la différence correspond à ses frais ou doit encore arriver.';
+
+  @override
+  String get refusalTillCardsMoneyOut =>
+      'L’argent sorti du compte ne peut pas payer des ventes par carte. Comptabilisez ce mouvement comme une dépense.';
+
+  @override
+  String get refusalTillCardsNoCharges =>
+      'La catégorie « Frais bancaires » n’est pas utilisée. Remettez-la en service dans les catégories de dépenses, puis réessayez.';
+
+  @override
+  String get refusalTillCardsNoDays =>
+      'Choisissez au moins un jour de ventes par carte.';
+
+  @override
+  String get refusalTillCardsNotOpen =>
+      'Quelqu’un a déjà traité ce mouvement. Rouvrez-le dans la liste pour voir le résultat.';
+
+  @override
+  String get refusalTillCardsNothing =>
+      'Ce mouvement ne porte plus de ventes par carte. Quelqu’un les a peut-être déjà annulées.';
+
+  @override
+  String get refusalTillCardsSupplierRefund =>
+      'Ce mouvement est le remboursement d’un fournisseur. Annulez d’abord cela.';
+
+  @override
+  String get refusalTillCardsTooMuch =>
+      'La banque a versé plus que ces jours. Choisissez un autre jour, ou comptabilisez le mouvement autrement.';
+
+  @override
   String get refusalTillDepositClosedPeriod =>
       'Le mouvement est daté dans une période clôturée des livres. Le rapprochement ne peut changer que si le propriétaire rouvre cette période.';
 
@@ -61154,6 +61306,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get searchWordsPageItems =>
       'pas à vendre, non vendu, acheté seulement, je vends cet article, j’achète cet article, j\'achète, gratuit, offert, cadeau, consommables';
+
+  @override
+  String get searchWordsSettingBankCardDaysUnpaid =>
+      'terminal de paiement, tpe, carte bancaire';
 
   @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>
@@ -65330,6 +65486,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le plus grand nombre de lignes d\'un lot de valorisations du comptable, une par bien. Un fichier plus grand est refusé en entier ; scindez-le avant l\'import.';
 
   @override
+  String get settingHintBankCardDaysOffered =>
+      'Combien de jours avant un mouvement bancaire peuvent dater les encaissements par carte de la caisse proposés au choix.';
+
+  @override
+  String get settingHintBankCardDaysUnpaid =>
+      'Après combien de jours le contrôle du mois signale les encaissements par carte de la caisse que la banque n’a pas encore versés.';
+
+  @override
   String get settingHintBankImportMaxBytes =>
       'Un fichier plus grand est refusé en entier avant d\'être lu.';
 
@@ -66210,6 +66374,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelAssetsValuationMaxRows =>
       'Lignes de valorisation par lot';
+
+  @override
+  String get settingLabelBankCardDaysOffered =>
+      'Un mouvement bancaire peut payer les encaissements par carte des derniers';
+
+  @override
+  String get settingLabelBankCardDaysUnpaid =>
+      'Les encaissements par carte de la caisse sont en retard après';
 
   @override
   String get settingLabelBankImportMaxBytes =>

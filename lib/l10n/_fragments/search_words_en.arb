@@ -315,6 +315,10 @@
   "@searchWordsFunctionCalendarFileExport": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Calendar file of a booking\"; words a person would type, not a translation"
   },
+  "searchWordsSettingBankCardDaysUnpaid": "card terminal, card machine, card payments",
+  "@searchWordsSettingBankCardDaysUnpaid": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting for unpaid card takings; words a person would type, not a translation"
+  },
   "searchWordsFunctionWorkspaceBranding": "logo, look",
   "@searchWordsFunctionWorkspaceBranding": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Workspace colours\"; words a person would type, not a translation"

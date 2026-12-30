@@ -30,7 +30,7 @@ mixin DemoBankTillDeposits on DemoBankLineEnds, DemoBankLineReceipts, DemoBankSu
     final free = line.isMoneyIn && line.status == BankLineStatus.open && receiptsOf(line).isEmpty;
     final left = free ? leftOnLine(line) : 0;
     if (left <= 0 || line.supplierMoney.refunds.isNotEmpty || line.currency != tillCurrency() || !mayUnmatch()) {
-      return line.copyWith(tillMoney: BankTillMoney(deposits: line.tillMoney.deposits));
+      return line.copyWith(tillMoney: BankTillMoney(deposits: line.tillMoney.deposits, cards: line.tillMoney.cards));
     }
     final open = [for (final d in tillCash()) if (_onItsWay(d) case final cents when cents > 0) (sent: d, left: cents)];
     final same = open.where((o) => o.left == left).length;
@@ -42,6 +42,7 @@ mixin DemoBankTillDeposits on DemoBankLineEnds, DemoBankLineReceipts, DemoBankSu
     return line.copyWith(
       supplierMoney: line.tillMoney.carries ? const BankSupplierMoney() : null,
       tillMoney: BankTillMoney(
+        cards: line.tillMoney.cards,
         deposits: line.tillMoney.deposits,
         candidates: [
           for (final o in open)
@@ -101,6 +102,7 @@ mixin DemoBankTillDeposits on DemoBankLineEnds, DemoBankLineReceipts, DemoBankSu
         status: cents == left ? BankLineStatus.matched : BankLineStatus.open,
         supplierMoney: const BankSupplierMoney(),
         tillMoney: BankTillMoney(
+          cards: line.tillMoney.cards,
           deposits: [
             ...line.tillMoney.deposits,
             TillDeposit(
@@ -122,11 +124,16 @@ mixin DemoBankTillDeposits on DemoBankLineEnds, DemoBankLineReceipts, DemoBankSu
     final (:line, :done) = _asked(lineId, requestId, asked);
     if (done) return line.status;
     if (reason.trim().isEmpty) demoBankRefuse(DkCode.dkb02, 'state why the match is undone');
-    if (!line.tillMoney.carries) demoBankRefuse(DkCode.dkb01, 'this movement carries no money brought from the till');
+    if (!line.tillMoney.carriesCash) {
+      demoBankRefuse(DkCode.dkb01, 'this movement carries no money brought from the till');
+    }
     if (demoBooksClosedOn(line.valueDate, booksClosedThrough)) {
       demoBankRefuse(DkCode.dkb06, 'this movement is dated inside a closed period of the books');
     }
     _depositRequests[requestId] = asked;
-    return changeLine(lineId, (l) => l.copyWith(status: BankLineStatus.open, tillMoney: const BankTillMoney()));
+    return changeLine(
+      lineId,
+      (l) => l.copyWith(status: BankLineStatus.open, tillMoney: BankTillMoney(cards: l.tillMoney.cards)),
+    );
   }
 }

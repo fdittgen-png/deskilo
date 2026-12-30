@@ -21,6 +21,10 @@ typedef DemoTillAccounts = ({
   BookRole Function(BookRole goods, BookRole otherwise, DateTime day, {String? qualifier}) goodsRole,
 });
 
+/// Card sales of one day and till a movement of the bank paid, as the books read them: [cents] below zero takes an earlier
+/// one back, both on the day the money arrived.
+typedef DemoCardsPaid = ({String id, String? tillId, DateTime day, int cents, DateTime receivedOn, String reference});
+
 /// The till beside the invoices, as the figures take it.
 typedef DemoTillKpi = ({int salesMinor, int correctionsMinor, int sales, int receivedMinor});
 
@@ -258,6 +262,40 @@ class DemoTillFigures {
           ],
         ),
   ];
+
+  /// The card sales of the closed days that none of [paid] paid whole, the oldest first, each with what is still to come.
+  List<({DateTime day, int cents})> cardsOpen(Iterable<DemoCardsPaid> paid) => [
+    for (final s in _drawer?.cardSales() ?? const <({String tillId, String till, String day, int minor})>[])
+      if (DateTime.parse('${s.day}T00:00:00Z') case final day)
+        if (paid.where((p) => p.tillId == s.tillId && p.day == day).fold(s.minor, (left, p) => left - p.cents)
+            case final left when left != 0)
+          (day: day, cents: left),
+  ];
+
+  /// The entries of the card sales [paid] by the bank: the whole takings leave the card receipts, named by the closing of
+  /// their day; the charge the bank kept is an entry of its own.
+  List<Posting> cardPostings(Iterable<DemoCardsPaid> paid, DemoTillAccounts book) => [
+    for (final p in paid)
+      Posting(
+        journal: PostingJournal.bank,
+        date: p.receivedOn,
+        kind: PostingKind.tillCards,
+        documentId: p.id,
+        documentNumber: _closingOf(p.day),
+        valueDate: p.receivedOn,
+        bankReference: p.reference,
+        lines: [
+          ?_line(book, BookRole.bank, p.cents, p.receivedOn),
+          ?_line(book, BookRole.cardReceipts, -p.cents, p.receivedOn),
+        ],
+      ),
+  ];
+
+  /// The number the closing of [day] has; the day itself where none has one.
+  String _closingOf(DateTime day) {
+    final text = day.toIso8601String().substring(0, 10);
+    return _drawer?.closedDays.where((d) => d.businessDate == text).firstOrNull?.number ?? text;
+  }
 
   /// The entry of the closed day [d].
   Posting _day(DayReport d, DemoTillAccounts book, String Function(num percent) groupOf) {

@@ -17,6 +17,7 @@ import 'bank_statement_repository.dart';
 import 'bank_unmatch_in.dart' show demoRequireIssueRight;
 import 'demo_bank_domain.dart';
 import 'demo_money.dart';
+import 'demo_till_card_weekend.dart' show demoCardPayout;
 
 // #5203 -- the bank of the reference organisation reads what its lease expects.
 export 'bank_accounts_and_returns.dart' show DemoExpectedWiring;
@@ -47,7 +48,7 @@ const _demoDeclaredCents = 36000;
 /// The demo space's last statement: two open invoices paid with their printed references (QR, RF), a third with its
 /// number in the text, one transfer whose
 /// payer gave neither, a reimbursement and a supplier's bill going out and that transfer coming back (#5286), the card
-/// provider's payout arriving (L6), the bank's monthly fee to set aside (L8), a customer's transfer already declared
+/// provider's payout arriving (L6), what the terminal's bank paid for a weekend at the till, the bank's monthly fee to set aside (L8), a customer's transfer already declared
 /// for three invoices (#5213), and the refund of a credit note going out (#5204).
 FakeBankStatementRepository seedDemoBankStatements(
   DemoMoney money,
@@ -135,6 +136,7 @@ FakeBankStatementRepository seedDemoBankStatements(
     // #5202 -- one transfer for two bills of the space: each is paid from it in turn.
     if (pair.length == 2)
       line(11, -(pair[0].remainingCents + pair[1].remainingCents), text: 'Two invoices', payer: pair[0].supplier),
+    _demoCardPayout(day, currency),
     _demoToSavings(day, currency), // #5285 -- the other side is _demoSavingsStatement
     // BK1 (#5204) -- the refund paid on a credit note, when the space refunded one.
     if (_refunded(money, currency) case final r?)
@@ -248,6 +250,22 @@ void _seedReportFile(FakeBankStatementRepository repo, String xml, String name) 
   );
   repo.originals['ws-1/$digest'] = Uint8List.fromList(bytes);
   repo.seedStatement(statement, digest, name);
+}
+
+/// What the bank of the card terminal paid on a Monday for the weekend at the till, less its charge.
+BankLine _demoCardPayout(DateTime day, String currency) {
+  final paid = demoCardPayout(day);
+  return BankLine(
+    position: 16,
+    bookingDate: paid.day,
+    valueDate: paid.day,
+    amountCents: paid.minor,
+    currency: currency,
+    transactionId: 'DEMO-16',
+    counterpartyName: 'Postfinance',
+    remittance: 'CARD TERMINAL',
+    kind: BankLineKind.transfer,
+  );
 }
 
 /// #5285 -- the current account's 2,000.00 to the savings account, two days before it arrives there.
