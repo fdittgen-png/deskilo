@@ -393,7 +393,7 @@ In Io trova cinque pagine: **Oggi**, **Calendario**, **I miei posti**, **Messagg
 
 **Da sapere**
 
-- Finché un'attività apre le presenze, **Check-in** compare accanto alla prenotazione o alla lezione in **In arrivo**. Se l'attività rifiuta (troppo presto, o il personale L'ha segnata come assente), il messaggio dice perché.
+- Finché un'attività apre le presenze, **Check-in** compare accanto alla prenotazione o alla lezione in **In arrivo**. Se l'attività rifiuta (troppo presto, o il personale L'ha segnata come assente), il messaggio dice perché. Una lezione iniziata mostra **In corso** finché il suo arrivo non è registrato, e il suo **Check-in** resta lì anche quando un'altra prenotazione della stessa ora viene prima.
 - Se fa parte di più attività, **La aspetta** nomina anche ciascuna di quelle in cui qualcosa La aspetta: quante cose ci sono da decidere e da quando. **Apri** porta all'elenco di quell'attività. Un'attività di prova è indicata come tale e viene per ultima.
 - Il numero accanto a un posto conta ciò che La aspetta lì. Un posto in cui la sua richiesta è ancora aperta mostra **Richiesta inviata · in attesa di risposta** invece del suo ruolo.
 - Un posto che si trova su un altro server sta sotto il nome di quel server e si apre lì, con l'account che ha su quel server.

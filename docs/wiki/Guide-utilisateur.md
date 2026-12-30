@@ -393,7 +393,7 @@ Moi compte cinq pages : **Aujourd'hui**, **Agenda**, **Mes lieux**, **Messages**
 
 **Bon à savoir**
 
-- Tant qu'une entreprise ouvre le pointage, **S'installer** figure à côté de la réservation ou du cours dans **À venir**. Si l'entreprise le refuse (trop tôt, ou l'équipe vous a noté absent), le message dit pourquoi.
+- Tant qu'une entreprise ouvre le pointage, **S'installer** figure à côté de la réservation ou du cours dans **À venir**. Si l'entreprise le refuse (trop tôt, ou l'équipe vous a noté absent), le message dit pourquoi. Un cours commencé affiche **En cours** jusqu'à votre arrivée enregistrée, et son **S'installer** s'y trouve aussi quand une autre réservation de la même heure passe en premier.
 - Si vous faites partie de plusieurs entreprises, **Vous attend** nomme aussi chacune de celles où quelque chose vous attend : combien de choses à décider et depuis quand. **Ouvrir** mène à la liste de cette entreprise. Une entreprise de test est signalée comme telle et vient en dernier.
 - Le nombre à côté d'un lieu compte ce qui vous y attend. Un lieu où votre demande est encore ouverte affiche **Demande envoyée · en attente de réponse** à la place de votre rôle.
 - Un lieu hébergé sur un autre serveur figure sous le nom de ce serveur et s'ouvre là-bas, avec le compte que vous y avez.

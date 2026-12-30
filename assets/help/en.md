@@ -372,7 +372,7 @@ Me has five pages: **Today**, **Calendar**, **My places**, **Messages** and **Di
 
 **Good to know**
 
-- While a business opens its check-in, **Check in** stands at the booking or the class in **Next up**. If the business refuses (too early, or staff marked you as not come), the message says why.
+- While a business opens its check-in, **Check in** stands at the booking or the class in **Next up**. If the business refuses (too early, or staff marked you as not come), the message says why. A class that has begun reads **In progress** until you are checked in, and its **Check in** stands there also while another booking of the same hour comes first.
 - If you belong to several businesses, **Needs you** also names each one in which something waits for you: how many things there are to decide and since when. **Open** takes you to that business's own list. A test business says so and comes last.
 - The number at a place counts what waits for you there. A place where your request is still open says **Request sent · waiting for an answer** instead of your role.
 - A place that lives on another server stands under the name of that server and opens there, with your account on it.
