@@ -130,6 +130,7 @@ import '../locale/locale_controller.dart';
 import '../navigation/event_sources.dart';
 import '../navigation/navigation_style.dart';
 import '../notifications/notification_providers.dart';
+import '../push/push_address_store.dart';
 import '../push/push_opt_out.dart';
 import '../push/push_providers.dart';
 import '../realtime/realtime_providers.dart';
@@ -429,6 +430,7 @@ List<Override> demoOverrides(DemoFixture fixture) {
           .overrideWithValue(fixture.prefs.navigationStyle),
       ..._shellPrefOverrides(fixture.prefs),
       pushOptOutStoreProvider.overrideWithValue(fixture.prefs.pushOptOut),
+      pushAddressStoreProvider.overrideWithValue(fixture.prefs.pushAddress),
       webMcpSwitchStoreProvider.overrideWithValue(fixture.prefs.webMcpSwitch),
       frontCameraStoreProvider.overrideWithValue(fixture.prefs.frontCamera),
       activeWorkspaceStoreProvider

@@ -4,9 +4,12 @@
 // connection to it. A server that could not be told holds an address that reaches nobody: the device takes another one.
 import 'dart:async';
 
+import 'package:deskilo/core/demo/data/device_prefs.dart';
 import 'package:deskilo/core/net/net_timeouts.dart';
+import 'package:deskilo/core/push/push_address_store.dart';
 import 'package:deskilo/core/push/push_registration.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 
 /// A server that takes every request and never answers one.
 PushServer _silent(String source) => PushServer(
@@ -34,6 +37,7 @@ void main() {
     final registration = PushRegistration(
       () async => unread ? throw PushServersUnread([_answering('', home)]) : [_answering('', home), _silent('far')],
       renewAddress: () async => renewed++,
+      store: InMemoryPushAddressStore(),
     );
     unread = true;
     await registration.endpointIs('fcm:first');
@@ -49,7 +53,7 @@ void main() {
 
   testWidgets('signing out goes on although a server stays silent, and the device gives up its address', (tester) async {
     var renewed = 0;
-    final registration = PushRegistration(() async => [_silent(''), _silent('far')], renewAddress: () async => renewed++);
+    final registration = PushRegistration(() async => [_silent(''), _silent('far')], renewAddress: () async => renewed++, store: InMemoryPushAddressStore());
     unawaited(registration.endpointIs('fcm:first'));
     await tester.pump();
     var left = false;
@@ -70,6 +74,7 @@ void main() {
     registration = PushRegistration(
       () async => [_answering('', home), if (connected) _silent('far')],
       renewAddress: () async => unawaited(registration.endpointIs('fcm:second')),
+      store: InMemoryPushAddressStore(),
     );
     unawaited(registration.endpointIs('fcm:first'));
     await tester.pump(NetTimeouts.request);
@@ -89,6 +94,7 @@ void main() {
     final registration = PushRegistration(
       () async => [_answering('', home), _answering('far', far)],
       renewAddress: () async => renewed++,
+      store: InMemoryPushAddressStore(),
     );
     await registration.endpointIs('fcm:first');
     await registration.signingOut();
@@ -118,6 +124,7 @@ void main() {
         renewed++;
         unawaited(registration.endpointIs('fcm:second'));
       },
+      store: InMemoryPushAddressStore(),
     );
     await registration.endpointIs('fcm:first');
     offline = true;
@@ -130,4 +137,64 @@ void main() {
     await pumpEventQueue();
     expect([home, renewed], [{'fcm:second'}, 1]);
   });
+
+  testWidgets('the app ends while a server owes its answer: the next start gives up the address first', (tester) async {
+    final store = InMemoryPushAddressStore();
+    final before = PushRegistration(() async => [_silent('')], renewAddress: () async {}, store: store);
+    unawaited(before.endpointIs('fcm:first'));
+    await tester.pump();
+    unawaited(before.signingOut());
+    await tester.pump();
+    expect(store.giveUp, isTrue);
+
+    // the next run: the transport still names the old address, and giving it up fails at first
+    final home = <String>[];
+    var offline = true;
+    late final PushRegistration next;
+    next = PushRegistration(
+      () async => [
+        PushServer(
+          source: '',
+          account: 'next',
+          register: (endpoint) async {
+            home.add(endpoint);
+            return true;
+          },
+          remove: (_) async {},
+        ),
+      ],
+      renewAddress: () async {
+        if (offline) throw StateError('offline');
+        unawaited(next.endpointIs('fcm:second'));
+      },
+      store: store,
+    );
+    await next.endpointIs('fcm:first');
+    expect([home, store.giveUp], [<String>[], true]);
+    offline = false;
+    await next.signedIn();
+    await tester.pump();
+    expect([home.toSet(), store.giveUp], [{'fcm:second'}, false]);
+    await tester.pump(NetTimeouts.request * 2);
+  });
+
+  test('a store that cannot be read counts as an address to give up', () async {
+    var renewed = 0;
+    final registration = PushRegistration(
+      () async => [_answering('', <String>{})],
+      renewAddress: () async => renewed++,
+      store: _BrokenStore(),
+    );
+    await registration.endpointIs('fcm:first');
+    expect(renewed, 1);
+  });
+}
+
+/// A device storage that answers nothing.
+class _BrokenStore implements PushAddressStore {
+  @override
+  Future<bool> read() async => throw StateError('no storage');
+
+  @override
+  Future<void> write({required bool giveUp}) async => throw StateError('no storage');
 }

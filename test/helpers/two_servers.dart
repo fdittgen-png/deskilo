@@ -12,7 +12,9 @@ import 'package:deskilo/core/backend/connected_installations.dart';
 import 'package:deskilo/core/backend/context_client_providers.dart';
 import 'package:deskilo/core/backend/context_clients.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
+import 'package:deskilo/core/demo/data/device_prefs.dart';
 import 'package:deskilo/core/notifications/notification_providers.dart';
+import 'package:deskilo/core/push/push_address_store.dart';
 import 'package:deskilo/core/push/push_connector.dart';
 import 'package:deskilo/core/push/push_opt_out.dart';
 import 'package:deskilo/core/push/push_providers.dart';
@@ -228,6 +230,7 @@ class TwoServers {
         activeWorkspaceIdProvider.overrideWith(_Ids.new),
         pushConnectorProvider.overrideWithValue(push),
         pushOptOutStoreProvider.overrideWithValue(_OptOut()),
+        pushAddressStoreProvider.overrideWithValue(InMemoryPushAddressStore()),
         if (router != null) routerProvider.overrideWithValue(router),
         notificationServiceProvider.overrideWithValue(FakeNotificationService()),
       ],

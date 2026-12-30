@@ -16,6 +16,7 @@ import '../l10n/context_l10n.dart';
 import '../notifications/notification_providers.dart';
 import '../notifications/notification_taps.dart';
 import '../trace/trace_logger.dart';
+import 'push_address_store.dart';
 import 'push_endpoint_repository.dart';
 import 'push_opt_out.dart';
 import 'push_registration.dart';
@@ -127,7 +128,7 @@ PushRegistration pushRegistration(Ref ref) => PushRegistration(() async {
     TraceLogger.instance.warn('push', 'the connected servers were not read', error: e.runtimeType, stackTrace: st);
     throw PushServersUnread([home]);
   }
-}, renewAddress: () => ref.read(pushConnectorProvider).renewAddress());
+}, renewAddress: () => ref.read(pushConnectorProvider).renewAddress(), store: ref.watch(pushAddressStoreProvider));
 
 /// Starts the push pipeline once per app run (#72/#428). Watched from
 /// the shell; a missing distributor or platform just means local-only.

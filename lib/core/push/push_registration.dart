@@ -7,6 +7,7 @@ import 'dart:async';
 
 import '../net/net_timeouts.dart';
 import '../trace/trace_logger.dart';
+import 'push_address_store.dart';
 
 /// One server the person has an account on, as this device registers there.
 class PushServer {
@@ -38,7 +39,7 @@ class PushServersUnread implements Exception {
 /// start, the next address of the device or the next change of the servers. What is asked of ONE server runs one after the
 /// other, so a take-off never overtakes the registration it is meant to undo.
 class PushRegistration {
-  PushRegistration(this._servers, {required this._renewAddress});
+  PushRegistration(this._servers, {required this._renewAddress, required this._store});
 
   /// The servers of the person as they are now, the own one first; throws [PushServersUnread] when some may be missing.
   final Future<List<PushServer>> Function() _servers;
@@ -46,8 +47,17 @@ class PushRegistration {
   /// Gives up the device's address for another one: what a server still sends to the old one arrives nowhere.
   final Future<void> Function() _renewAddress;
 
-  /// Whether a server may still hold the address of somebody who left, because giving it up failed too.
+  /// Keeps over a restart that the address has to be given up.
+  final PushAddressStore _store;
+
+  /// Whether a server may still hold the address for somebody who left. Nothing is registered until it is given up.
   bool _stale = false;
+
+  /// How many take-offs wait for their answer. The app may end before it comes, so the store counts them as not done.
+  int _untold = 0;
+
+  /// What the app before this start left to do, read once.
+  late final Future<void> _remembered = _recall();
 
   /// The attempt to give up the address that is under way.
   Future<void>? _givingUp;
@@ -65,6 +75,7 @@ class PushRegistration {
   Future<void> endpointIs(String endpoint) async {
     final before = _endpoint == endpoint ? null : _endpoint;
     _endpoint = endpoint;
+    if (!await _addressIsFree()) return;
     await _each((server) async {
       await _register(server, endpoint, again: server.source.isEmpty);
       if (before != null && !_leaving) await _ask(server, 'push endpoint removal failed', () => server.remove(before));
@@ -73,18 +84,16 @@ class PushRegistration {
 
   /// A server was connected, or push was switched on in a business: whoever does not hold the device yet gets it.
   Future<void> serversChanged() async {
+    if (_endpoint == null || !await _addressIsFree()) return;
     final endpoint = _endpoint;
     if (endpoint == null) return;
     await _each((server) => _register(server, endpoint));
   }
 
-  /// Somebody is signed in: the servers are those of this account from now on. An address the person before could not take
-  /// off everywhere is given up first.
-  Future<void> signedIn() async {
-    await _givingUp;
-    if (_stale) await _giveUpAddress();
+  /// Somebody is signed in: the servers are those of this account from now on.
+  Future<void> signedIn() {
     _leaving = false;
-    await serversChanged();
+    return serversChanged();
   }
 
   /// Takes the device off the server [source] and then ends the connection with [disconnect], while its session still
@@ -93,6 +102,7 @@ class PushRegistration {
     final endpoint = _endpoint;
     var takenOff = endpoint == null;
     if (endpoint != null) {
+      await _asking();
       final (:servers, complete: _) = await _known();
       for (final server in servers) {
         if (server.source != source) continue;
@@ -100,17 +110,15 @@ class PushRegistration {
       }
     }
     _held.remove(source);
+    final asked = endpoint != null;
     var ended = false;
     try {
       await disconnect();
       ended = true;
     } finally {
       // the connection still stands, so the device goes back on it
-      if (!ended) {
-        unawaited(serversChanged());
-      } else if (!takenOff) {
-        unawaited(_giveUpAddress());
-      }
+      if (asked) await _answered(takenOff: takenOff || !ended);
+      if (!ended) unawaited(serversChanged());
     }
   });
 
@@ -119,28 +127,74 @@ class PushRegistration {
   /// address.
   Future<void> signingOut() async {
     _leaving = true;
+    final endpoint = _endpoint;
+    if (endpoint == null) return;
+    await _asking();
     var takenOff = false;
     try {
       // one limit for all of it: a server may still owe the answer to what was asked before
-      takenOff = await _takeOffEverywhere(_endpoint).timeout(NetTimeouts.leaving);
+      takenOff = await _takeOffEverywhere(endpoint).timeout(NetTimeouts.leaving);
     } on TimeoutException catch (e, st) {
       TraceLogger.instance.warn('push', 'a server did not answer before the sign-out', error: e.runtimeType, stackTrace: st);
     }
-    if (!takenOff) unawaited(_giveUpAddress());
+    await _answered(takenOff: takenOff);
+  }
+
+  /// A take-off begins: until its answer is there, a restart gives up the address.
+  Future<void> _asking() async {
+    await _remembered;
+    _untold++;
+    await _remember();
+  }
+
+  /// A take-off ended. A server that could not be told holds an address the device gives up, and nobody waits for that.
+  Future<void> _answered({required bool takenOff}) async {
+    _untold--;
+    if (!takenOff) _stale = true;
+    await _remember();
+    if (_stale) unawaited(_giveUpAddress());
+  }
+
+  /// Reads what the app before this start left to do. A store that cannot be read counts as left to do.
+  Future<void> _recall() async {
+    try {
+      if (await _store.read()) _stale = true;
+    } on Object catch (e, st) {
+      _stale = true;
+      TraceLogger.instance.warn('push', 'the state of the address was not read', error: e.runtimeType, stackTrace: st);
+    }
+  }
+
+  /// Writes down whether the address still has to be given up.
+  Future<void> _remember() async {
+    try {
+      await _store.write(giveUp: _stale || _untold > 0);
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('push', 'the state of the address was not kept', error: e.runtimeType, stackTrace: st);
+    }
+  }
+
+  /// Whether the address may be registered: one that has to be given up is given up first, and stays unregistered when that
+  /// fails. The next start, address, server or person tries again.
+  Future<bool> _addressIsFree() async {
+    await _remembered;
+    await _givingUp;
+    if (_stale) await _giveUpAddress();
+    return !_stale;
   }
 
   /// Gives up the device's address, so that a server which could not be told sends to nobody. The next one is registered
-  /// like every new address; when this fails, it is tried again before the next person is registered.
-  Future<void> _giveUpAddress() => _givingUp = _renew();
+  /// like every new address. Whoever asks while an attempt is under way waits for that one.
+  Future<void> _giveUpAddress() => _givingUp ??= _renew().whenComplete(() => _givingUp = null);
 
   /// One attempt to replace the address; [_stale] says afterwards whether it still has to be done.
   Future<void> _renew() async {
     final old = _endpoint;
-    _stale = true;
     try {
       await _renewAddress().timeout(NetTimeouts.request);
       _stale = false;
       if (_endpoint == old) _endpoint = null;
+      await _remember();
     } on Object catch (e, st) {
       TraceLogger.instance.error('push', 'the address of this device was not given up', error: e.runtimeType, stackTrace: st);
     }
@@ -167,7 +221,7 @@ class PushRegistration {
 
   /// Saves [endpoint] at [server] unless it already holds it for this account; [again] saves it all the same.
   Future<void> _register(PushServer server, String endpoint, {bool again = false}) async {
-    if (_leaving || endpoint != _endpoint) return;
+    if (_leaving || _stale || endpoint != _endpoint) return;
     if (!again && _held[server.source] == (server.account, endpoint)) return;
     await _ask(server, 'push endpoint save failed', () async {
       if (await server.register(endpoint)) _held[server.source] = (server.account, endpoint);

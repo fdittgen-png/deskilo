@@ -5,6 +5,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:deskilo/core/demo/data/device_prefs.dart';
 import 'package:deskilo/core/notifications/notification_taps.dart';
 import 'package:deskilo/core/push/push_connector.dart';
 import 'package:deskilo/core/push/push_endpoint_repository.dart';
@@ -95,7 +96,7 @@ class FakePushEndpointRepository implements PushEndpointRepository {
         },
         remove: repository.removeEndpoint,
       ),
-    ], renewAddress: connector.renewAddress),
+    ], renewAddress: connector.renewAddress, store: InMemoryPushAddressStore()),
     notifications: notifications,
     texts: PushTexts(
       title: 'DesKilo',

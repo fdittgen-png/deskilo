@@ -88,7 +88,8 @@ class FirebasePushConnector implements PushConnector {
 
   @override
   Future<void> renewAddress() async {
-    if (_onNewEndpoint == null) return; // never started: there is no token
+    // not started: Firebase may still hold a token of the run before
+    if (_onNewEndpoint == null) throw StateError('the transport has not started');
     await (tokenDropper ?? FirebaseMessaging.instance.deleteToken)();
     await register();
   }
