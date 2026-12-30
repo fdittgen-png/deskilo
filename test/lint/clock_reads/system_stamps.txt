@@ -20,6 +20,8 @@ begin_purchase_order_send_v1 | 1 | -
 begin_reminder_email_v1 | 1 | -
 business_move_confirm | 1 | -
 business_move_undo_v1 | 2 | -
+business_old_records_go | 1 | -
+business_old_records_lines | 3 | -
 business_outbox_settle | 1 | -
 business_payables_page_v1 | 4 | -
 business_rest_note | 1 | -
