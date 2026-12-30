@@ -5,6 +5,7 @@
 -- is emptied after the days that really passed, so a chosen date neither empties them at once nor keeps them for ever. For a business
 -- without a chosen date nothing changes: business_now is now(), and the new column stays empty.
 
+-- audience: all row readers
 alter table public.take_on_batches add column values_since timestamptz;
 comment on column public.take_on_batches.values_since is 'The real moment the file came, for a business on a chosen date; empty where brought_at is that moment. The days until its lines are emptied count from it.';
 
