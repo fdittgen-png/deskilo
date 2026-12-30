@@ -13821,6 +13821,65 @@ class AppLocalizationsIt extends AppLocalizations {
   String get conversationYesterday => 'Ieri';
 
   @override
+  String get counterHangingEnded =>
+      'Chiusa senza scontrino, pagamento con carta ancora da restituire';
+
+  @override
+  String get counterHangingFinish => 'Concludere la vendita';
+
+  @override
+  String counterHangingFinishNo(String reason) {
+    return 'La vendita non può essere conclusa adesso. $reason';
+  }
+
+  @override
+  String get counterHangingGiveBack => 'Restituire il pagamento con carta';
+
+  @override
+  String counterHangingGiveBackHint(String amount) {
+    return 'DesKilo non sposta denaro. Rimborsi prima $amount sul terminale di pagamento, poi inserisca qui il riferimento della sua ricevuta. La vendita si chiude senza scontrino.';
+  }
+
+  @override
+  String counterHangingGiveBackNo(String reason) {
+    return 'Il pagamento con carta non può essere restituito adesso. $reason';
+  }
+
+  @override
+  String counterHangingGivenBack(String amount) {
+    return 'Registrato: $amount restituiti sul terminale. La vendita è chiusa.';
+  }
+
+  @override
+  String counterHangingLeft(String amount) {
+    return 'Ancora da pagare: $amount';
+  }
+
+  @override
+  String counterHangingPaid(String amount, String date) {
+    return 'La carta ha pagato $amount il $date.';
+  }
+
+  @override
+  String get counterHangingReasonUnknown =>
+      'Il server indica un motivo che questa versione dell’app non conosce. Aggiorni l’app e guardi di nuovo.';
+
+  @override
+  String get counterHangingReference =>
+      'Riferimento sulla ricevuta del terminale';
+
+  @override
+  String get counterHangingRestHint =>
+      'La carta ha pagato una parte di questa vendita. Incassi ora il resto, poi concluda la vendita.';
+
+  @override
+  String get counterHangingTitle => 'Pagato con carta, ancora senza scontrino';
+
+  @override
+  String get counterHangingUnread =>
+      'Non è stato possibile leggere le vendite pagate con carta e senza scontrino. Qui sotto potrebbero mancarne alcune.';
+
+  @override
   String counterLotsExpired(String held, String asked, String expired) {
     return 'Solo $held dei $asked richiesti sono vendibili qui: altri $expired sono scaduti. Non è stato venduto nulla.';
   }
@@ -13893,9 +13952,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String counterSaleCardWaiting(String reference) {
     return 'La risposta della carta non si definisce qui. Non richieda di nuovo la carta: la vendita attende in Scontrini, dove chi può vedere le finanze registra la risposta del terminale dal suo giornale (riferimento $reference) e la completa una sola volta.';
   }
-
-  @override
-  String get counterSaleComplete => 'Completare la vendita';
 
   @override
   String counterSaleCompleted(String number) {
@@ -22430,6 +22486,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get exportSheetNameCheckIns => 'Presenze';
 
   @override
+  String get exportSheetNameCounterGoodsShort => 'Merce da contare';
+
+  @override
   String get exportSheetNameCreditProducts => 'Tipi di carnet';
 
   @override
@@ -27146,6 +27205,60 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get goodsReceivedBack => 'Ricevuto indietro';
+
+  @override
+  String goodsToCountBack(String quantity, String place) {
+    return '$quantity riportati · $place';
+  }
+
+  @override
+  String get goodsToCountHint =>
+      'Questi articoli sono stati venduti e pagati, ma il magazzino non ha potuto registrarlo. Conti ogni articolo al suo posto: la riga poi scompare.';
+
+  @override
+  String get goodsToCountLedgerOff =>
+      'Il magazzino non era gestito al momento della vendita.';
+
+  @override
+  String get goodsToCountLot => 'Il lotto venduto non c’era.';
+
+  @override
+  String get goodsToCountNoPlace => 'nessun posto';
+
+  @override
+  String get goodsToCountNoPlaceSet =>
+      'Non era impostato alcun posto per le vendite in cassa. Scelga il posto nelle impostazioni della cassa.';
+
+  @override
+  String get goodsToCountNotEnough => 'Ce n’erano meno di quanto venduto.';
+
+  @override
+  String get goodsToCountNotKept =>
+      'L’articolo non era più gestito a magazzino al momento della vendita. Lo gestisca di nuovo a magazzino per contarlo.';
+
+  @override
+  String goodsToCountOut(String quantity, String place) {
+    return '$quantity venduti · $place';
+  }
+
+  @override
+  String get goodsToCountPiece => 'Il pezzo venduto non c’era.';
+
+  @override
+  String goodsToCountReceipt(String number, String date) {
+    return 'Scontrino $number, $date';
+  }
+
+  @override
+  String get goodsToCountRefused =>
+      'Il magazzino non ha accettato il movimento.';
+
+  @override
+  String get goodsToCountTitle => 'Merci da contare';
+
+  @override
+  String get goodsToCountUnread =>
+      'Non è stato possibile leggere le merci da contare.';
 
   @override
   String get goodsToDeliverTitle => 'Da consegnare';
@@ -56008,6 +56121,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'L\'altro server non risponde. Riprovi più tardi.';
 
   @override
+  String refusalPackageNoPrice(String action) {
+    return 'Questo pacchetto non ha un prezzo e non può essere acquistato qui. Se Le serve più tempo, usi «$action» in «Le mie finanze»: la Sua attività decide sulla richiesta.';
+  }
+
+  @override
   String get refusalPayableHeld =>
       'Questa fattura è bloccata: è diversa dalla merce accettata. Una persona che approva le spese la sblocca prima del pagamento.';
 
@@ -56124,6 +56242,56 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalRosterPurchaseRunning =>
       'Questo posto è in corso di pagamento online. Attenda la fine del pagamento.';
+
+  @override
+  String get refusalSaleEnded =>
+      'Questa vendita è stata chiusa senza scontrino. Non può più essere conclusa: restituisca il pagamento con carta.';
+
+  @override
+  String refusalSaleLine(String line) {
+    return 'La riga $line del carrello non si può vendere così: l’articolo è stato modificato o ritirato, o manca il prezzo o l’IVA. Tolga la riga o faccia controllare l’articolo.';
+  }
+
+  @override
+  String get refusalSaleNotHanging =>
+      'Questa vendita ha il suo scontrino o non è nota qui. Il denaro di uno scontrino si restituisce con una correzione in Scontrini.';
+
+  @override
+  String get refusalSaleNothingBack =>
+      'Nessun pagamento con carta di questa vendita è da restituire. Forse è già stato registrato.';
+
+  @override
+  String refusalSaleReceiptIssued(String number) {
+    return 'Questa vendita ha già il suo scontrino: $number.';
+  }
+
+  @override
+  String get refusalSaleReference =>
+      'Inserisca il riferimento della ricevuta del terminale, al massimo 200 caratteri.';
+
+  @override
+  String get refusalSaleTaxBeyond =>
+      'L’IVA di questa vendita supera il totale. Controlli i prezzi e le cauzioni rese nel carrello.';
+
+  @override
+  String get refusalSaleTenderOpen =>
+      'Un pagamento con carta di questa vendita è ancora aperto. In Scontrini, registri prima la risposta del terminale o riconcili il pagamento.';
+
+  @override
+  String get refusalSaleTseClosing =>
+      'La firma di questa vendita è terminata alla chiusura della cassa. Non può più essere conclusa: restituisca il pagamento con carta.';
+
+  @override
+  String get refusalSaleTseFinal =>
+      'Questa vendita è già firmata. La concluda prima, poi restituisca il denaro con una correzione.';
+
+  @override
+  String get refusalSaleTseUnsigned =>
+      'Il modulo di sicurezza (TSE) non ha firmato questa vendita. Riprovi tra un momento; se resta non disponibile, faccia controllare la configurazione della cassa.';
+
+  @override
+  String get refusalSaleZero =>
+      'In questa vendita non c’è nulla da pagare, quindi non ha scontrino. Un carnet o un pass gratuito per le lezioni si consegna dalla pagina della persona.';
 
   @override
   String get refusalServerTakesNoBusiness =>
@@ -79904,6 +80072,15 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get tillCardPaidKept =>
+      'La vendita è conservata, ma non ha ancora uno scontrino. Non addebiti di nuovo la carta. Concluda la vendita qui, o più tardi in Scontrini: lì è in cima.';
+
+  @override
+  String tillCardPaidTitle(String amount) {
+    return 'La carta ha pagato $amount';
+  }
+
+  @override
   String get tillCashExact => 'Importo esatto';
 
   @override
@@ -81195,7 +81372,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillLayoutKindKeypad => 'Tastierino numerico';
 
   @override
-  String get tillLayoutKindPasses => 'Abbonamenti dello studio';
+  String get tillLayoutKindPasses => 'Abbonamenti e carnet';
 
   @override
   String get tillLayoutKindTotal => 'Totale e resto';

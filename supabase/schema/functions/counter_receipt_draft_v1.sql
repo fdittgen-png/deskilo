@@ -94,7 +94,7 @@ begin
       raise exception 'the card tenders of this sale exceed the new total' using errcode = 'DKL06', detail = 'tender_sum';
     end if;
     update public.counter_tenders set reconciliation = 'needed'
-     where receipt_id = v_rec.id and kind = 'card' and state = 'accepted' and reconciliation is null;
+     where receipt_id = v_rec.id and kind = 'card' and state = 'accepted' and reconciliation is distinct from 'needed';
     update public.counter_receipts set currency = v_cur, price_basis = v_basis, financial_subject_id = v_subject,
            source_kind = v_kind, source_ref = v_ref, note = v_note, revision = revision + 1,
            total_minor = (v_calc #>> '{totals,gross_minor}')::bigint, tax_minor = (v_calc #>> '{totals,tax_minor}')::bigint

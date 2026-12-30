@@ -89,6 +89,7 @@ class TillCardFlow {
     if (card == null ||
         draft == null ||
         _host.current.cardUnknown ||
+        _host.current.cardPaid ||
         _host.current.sold != null) {
       return;
     }
@@ -109,6 +110,7 @@ class TillCardFlow {
       _answerAttempt = null;
       switch (TenderState.of(answer.state)) {
         case TenderState.accepted:
+          _host.show(_host.current.withCardPaid(value: true));
           await _host.sellBy(
             draft,
             TillTender(

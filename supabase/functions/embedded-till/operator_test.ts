@@ -298,3 +298,22 @@ Deno.test("a request id held by another cashier's request, or by other values, l
   const res = await handle(post(command("finalize", { request_id: REQUEST, receipt_id: REQUEST, expected_revision: 2, tenders: [] })), d.deps);
   assertEquals(await res.json(), { ok: false, reason: "refused", code: "DKL04", detail: null });
 });
+
+Deno.test("goods that are not there: the board gets the refusal it knows, with the reason, and nothing is sold", async () => {
+  for (const [code, detail] of [["DKG03", '{"reason":"not_enough","item":"Plate"}'], ["DKL12", '{"reason":"closed"}']]) {
+    const d = deps(await lease(), { status: 400, text: JSON.stringify({ code, message: "not enough", details: detail, hint: null }) });
+    const args = { request_id: crypto.randomUUID(), receipt_id: crypto.randomUUID(), expected_revision: 1, tenders: [{ kind: "cash", amount_minor: 1200 }] };
+    const res = await handle(post(command("finalize", args)), d.deps);
+    assertEquals([res.status, await res.json()], [200, { ok: false, reason: "refused", code, detail }]);
+    assertEquals(d.restCalls.length, 1);
+  }
+});
+
+Deno.test("a board takes no card: it has no command that asks a terminal, so nothing it sends holds a paid sale back", async () => {
+  for (const op of ["tender_request", "card", "receipt_end"]) {
+    const d = deps(await lease());
+    const res = await handle(post(command(op, { receipt_id: crypto.randomUUID(), amount_minor: 1200 })), d.deps);
+    assertEquals((await res.json()).reason, "protocol_unsupported");
+    assertEquals([d.restCalls.length, d.rpcCalls.length], [0, 0]);
+  }
+});

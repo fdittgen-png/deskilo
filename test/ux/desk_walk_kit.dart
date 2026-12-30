@@ -63,6 +63,7 @@ import 'package:deskilo/features/money/providers/billing_customer_providers.dart
 import 'package:deskilo/features/money/providers/book_period_providers.dart';
 import 'package:deskilo/features/money/providers/book_profile_providers.dart';
 import 'package:deskilo/features/money/providers/counter_book_providers.dart';
+import 'package:deskilo/features/money/providers/counter_hanging_providers.dart';
 import 'package:deskilo/features/money/providers/guest_pass_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
@@ -109,6 +110,7 @@ import '../helpers/demo_money.dart';
 import '../helpers/fake_accessory_repository.dart';
 import '../helpers/fake_profile_repository.dart';
 import '../helpers/mock_providers.dart';
+import '../helpers/no_hanging_sales.dart';
 import '../helpers/which_me.dart';
 import 'experience_guards.dart';
 import 'walked_fees.dart';
@@ -536,6 +538,7 @@ Future<void> openWalkPage(
       counterBookPortProvider.overrideWithValue(
         DemoTill(country: 'FR', currency: 'EUR', vatPercent: 20),
       ),
+      counterHangingPortProvider.overrideWithValue(const NoHangingSales()),
       tseConnectionPortProvider.overrideWithValue(DemoTseConnection()),
       tillBoardPortProvider.overrideWithValue(DemoTillBoards()..seed()),
       billingCustomerRepositoryProvider.overrideWithValue(billed),

@@ -169,8 +169,14 @@ class InMemorySessionDeskTasks implements DeskTasksPort, HeldPasses {
   }) async {
     await _mayRun(DeskTask.sell);
     if (_replayed(DeskTask.sell, requestId, '$holderId|$productId')) return;
-    if (!invoicesOn()) throw _refused(DkCode.dki01, 'invoice_feature_disabled');
     final product = await _product(workspaceId, productId);
+    // a pass without a price is handed out at once, without an invoice of zero
+    if (product.priceMinor == 0) {
+      _give(requestId, holderId, product, HeldState.active);
+      _answered['${DeskTask.sell.name}|$requestId'] = '$holderId|$productId';
+      return;
+    }
+    if (!invoicesOn()) throw _refused(DkCode.dki01, 'invoice_feature_disabled');
     final id = await invoice(workspaceId, requestId: requestId, holderId: holderId, product: product);
     _give(requestId, holderId, product, HeldState.pending);
     _sales['demo-given-$requestId'] = (invoiceId: id, days: product.validityDays);

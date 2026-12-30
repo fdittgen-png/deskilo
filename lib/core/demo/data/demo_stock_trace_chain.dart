@@ -6,9 +6,8 @@
 // the Demo's till takes no goods from the ledger, so such a line has no movement to list.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
-import '../../../features/stock/domain/stock_config.dart';
-import '../../../features/stock/domain/stock_page.dart';
 import '../../../features/stock/domain/stock_trace_chain.dart';
+import 'demo_stock_domain.dart';
 import 'demo_stock_ledger.dart';
 import 'demo_till.dart';
 

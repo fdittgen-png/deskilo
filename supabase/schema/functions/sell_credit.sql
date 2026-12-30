@@ -45,11 +45,13 @@ begin
     v_vat := 0;
   end if;
 
+  if v_product.price_cents > 0 then
   insert into public.ledger_entries
     (workspace_id, member_id, kind, category, amount_cents, description, period, vat_percent)
   values (p_workspace_id, p_member_id, 'charge', 'package', v_product.price_cents,
           v_product.name, v_period, v_vat)
   returning id into v_ledger;
+  end if;
 
   insert into public.member_credits
     (workspace_id, member_id, product_id, half_days, purchased_at, expires_at,
