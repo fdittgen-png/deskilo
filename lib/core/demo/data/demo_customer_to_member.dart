@@ -62,7 +62,8 @@ class DemoCustomerToMember {
   }
 
   /// Has the members answered with the rows of those among [customers] who are only a customer, archived ones too.
-  void listCustomers(List<BillingParty> Function(String workspaceId) customers) => _members.customerRows = (workspaceId) => [
+  void listCustomers(List<BillingParty> Function(String workspaceId) customers) =>
+      _members.customerRows = (workspaceId) => [
     for (final party in customers(workspaceId))
       if (party.isCustomerOnly)
         customerOnlyRow(

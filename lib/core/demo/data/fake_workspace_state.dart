@@ -28,7 +28,13 @@ import 'demo_workspace_domain.dart' show WorkspacePermission;
 
 /// The row the server keeps among the members of [workspaceId] for [id], who is only a customer: no account, no role and
 /// no share of a membership.
-Member customerOnlyRow(String id, String workspaceId, {String? capacity, String? paymentMethod, bool oneTime = false}) =>
+Member customerOnlyRow(
+  String id,
+  String workspaceId, {
+  String? capacity,
+  String? paymentMethod,
+  bool oneTime = false,
+}) =>
     Member(
       id: id,
       workspaceId: workspaceId,
