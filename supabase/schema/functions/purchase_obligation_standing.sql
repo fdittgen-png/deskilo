@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.purchase_obligation_standing(p_ob purchase_obligations, OUT left_cents bigint, OUT settled_on date)
- RETURNS record
+CREATE OR REPLACE FUNCTION public.purchase_obligation_standing(p_ob purchase_obligations)
+ RETURNS TABLE(left_cents bigint, settled_on date)
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
@@ -26,5 +26,6 @@ begin
      where a.workspace_id = p_ob.workspace_id and a.obligation_id = p_ob.id and a.amount_cents > 0
        and not exists (select 1 from public.purchase_settlement_allocations r where r.original_allocation_id = a.id);
   end if;
+  return next;
 end;
 $function$

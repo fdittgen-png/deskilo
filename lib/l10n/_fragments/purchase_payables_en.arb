@@ -61,7 +61,7 @@
   },
   "toPayTotal": "Still to pay: {amount}",
   "@toPayTotal": {
-    "description": "What all open purchases of one kind of creditor and one currency leave to pay together, below the heading of the group.",
+    "description": "What all open purchases of one kind of creditor and one currency leave to pay together, below the heading of the group. The amount arrives formatted.",
     "placeholders": {
       "amount": {
         "type": "String",
@@ -71,7 +71,7 @@
   },
   "toPayTotalHeld": "Still to pay: {amount}, {held} of it on hold",
   "@toPayTotalHeld": {
-    "description": "The same total when a part of it is on hold and cannot be paid yet.",
+    "description": "The same total when a part of it is on hold and cannot be paid yet. Both amounts arrive formatted.",
     "placeholders": {
       "amount": {
         "type": "String",
@@ -95,7 +95,7 @@
   },
   "toPayOfWhole": "of {amount}",
   "@toPayOfWhole": {
-    "description": "Below what is left of a purchase paid in part: its whole amount.",
+    "description": "Below what is left of a purchase paid in part: its whole amount, which arrives formatted.",
     "placeholders": {
       "amount": {
         "type": "String",

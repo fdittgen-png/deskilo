@@ -8287,7 +8287,7 @@ routine public.purchase_obligation_credit_link() -> trigger | function | definer
 routine public.purchase_obligation_invoice(p_ob purchase_obligations) -> jsonb | function | definer | stable | exec:service_role | body:1b9672ee6aa2
 routine public.purchase_obligation_json(p_ob purchase_obligations) -> jsonb | function | definer | stable | exec:service_role | body:bd21c682ca75
 routine public.purchase_obligation_own(p_ob purchase_obligations) -> jsonb | function | definer | stable | exec:service_role | body:0bf99f56936f
-routine public.purchase_obligation_standing(p_ob purchase_obligations, OUT left_cents bigint, OUT settled_on date) -> record | function | definer | stable | exec:service_role | body:3e4052a463a4
+routine public.purchase_obligation_standing(p_ob purchase_obligations) -> TABLE(left_cents bigint, settled_on date) | function | definer | stable | exec:service_role | body:4ddb25e08561
 routine public.purchase_obligation_sync(p_purchase_id uuid) -> void | function | definer | volatile | exec:service_role | body:75dc2eeabe2e
 routine public.purchase_obligations_guard() -> trigger | function | invoker | volatile | exec:service_role | body:964677fdeeaa
 routine public.purchase_order_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:4983d38061cd

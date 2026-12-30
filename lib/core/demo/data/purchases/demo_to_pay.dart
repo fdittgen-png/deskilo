@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The two lists of what the Demo's space owes for its purchases, from the same payables its other pages read.
-import '../../../../features/money/domain/purchase.dart';
-import '../../../../features/money/domain/to_pay.dart';
+import 'demo_purchases_domain.dart';
 
 /// Answers the open and the paid list as the server does: the same order, the same pages, the same totals.
 mixin DemoToPay implements PurchaseRepository {

@@ -124189,7 +124189,7 @@ abstract class AppLocalizations {
   /// **'Not read'**
   String get toPayNotRead;
 
-  /// Below what is left of a purchase paid in part: its whole amount.
+  /// Below what is left of a purchase paid in part: its whole amount, which arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'of {amount}'**
@@ -124219,13 +124219,13 @@ abstract class AppLocalizations {
   /// **'{shown} of {total} shown'**
   String toPayShown(int shown, int total);
 
-  /// What all open purchases of one kind of creditor and one currency leave to pay together, below the heading of the group.
+  /// What all open purchases of one kind of creditor and one currency leave to pay together, below the heading of the group. The amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'Still to pay: {amount}'**
   String toPayTotal(String amount);
 
-  /// The same total when a part of it is on hold and cannot be paid yet.
+  /// The same total when a part of it is on hold and cannot be paid yet. Both amounts arrive formatted.
   ///
   /// In en, this message translates to:
   /// **'Still to pay: {amount}, {held} of it on hold'**

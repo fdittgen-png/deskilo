@@ -1204,8 +1204,8 @@ grant execute on function public.member_charge_month_v1(uuid, uuid, text) to aut
 -- ── 7. what is still to pay, apart from what is paid ─────────────────────
 -- What is left to pay of one purchase, as the bill itself says it, and once nothing is left the day that settled it: the last payment, offset or
 -- credit note that still stands, or the invoice that carried the claim. Null while something is left.
-create function public.purchase_obligation_standing(p_ob public.purchase_obligations, out left_cents bigint, out settled_on date)
-language plpgsql stable security definer set search_path = public as $$
+create function public.purchase_obligation_standing(p_ob public.purchase_obligations)
+returns table (left_cents bigint, settled_on date) language plpgsql stable security definer set search_path = public as $$
 declare
   v_inv jsonb := public.purchase_obligation_invoice(p_ob);
 begin
@@ -1226,6 +1226,7 @@ begin
      where a.workspace_id = p_ob.workspace_id and a.obligation_id = p_ob.id and a.amount_cents > 0
        and not exists (select 1 from public.purchase_settlement_allocations r where r.original_allocation_id = a.id);
   end if;
+  return next;
 end;
 $$;
 revoke execute on function public.purchase_obligation_standing(public.purchase_obligations) from public, anon, authenticated;

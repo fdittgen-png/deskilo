@@ -41,7 +41,7 @@
 1 lib/features/money/presentation/screens/purchase_orders_desk.dart
 1 lib/features/money/presentation/screens/purchases_desk.dart
 2 lib/features/money/presentation/screens/repartition_wizard_screen.dart
-2 lib/features/money/presentation/screens/suppliers_desk.dart
+1 lib/features/money/presentation/screens/suppliers_desk.dart
 1 lib/features/money/presentation/screens/suppliers_screen.dart
 1 lib/features/money/presentation/sent_purchase_order.dart
 1 lib/features/money/presentation/standalone/document_buyer.dart
