@@ -11,13 +11,13 @@ declare
   v_b public.session_bookings;
   v_cost text;
   v_closed int := 0;
-  v_started timestamptz := clock_timestamp();
+  v_started timestamptz := clock_timestamp(); -- real time: how long the job took
   v_failures jsonb := '[]'::jsonb;
 begin
   for v_s in
     select s.* from public.sessions s
      where s.state = 'scheduled'
-       and s.ends_at + public.session_setting_minutes(s.workspace_id, 'sessions.attendance_close_minutes') < now()
+       and s.ends_at + public.session_setting_minutes(s.workspace_id, 'sessions.attendance_close_minutes') < public.business_job_now() and public.business_job_serves(s.workspace_id)
      order by s.ends_at, s.id
      for update skip locked
   loop

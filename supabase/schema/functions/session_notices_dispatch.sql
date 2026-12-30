@@ -21,10 +21,10 @@ declare
   v_reminders int := 0;
   v_sent int := 0;
   v_dropped int := 0;
-  v_started timestamptz := clock_timestamp();
+  v_started timestamptz := clock_timestamp(); -- real time: how long the job took
   v_failures jsonb := '[]'::jsonb;
 begin
-  v_answers := public.session_notice_answers();
+  v_answers := case when public.business_job_for() is null then public.session_notice_answers() else '{"answered": 0, "failures": []}'::jsonb end;
   v_answered := (v_answers ->> 'answered')::int;
   v_failures := v_answers -> 'failures';
   -- each pass that ends is written on its own; when they cannot even be looked for, the notices that wait are still sent
@@ -39,7 +39,8 @@ begin
 
   for v_d in select * from public.session_notice_deliveries d
               -- a business at rest can neither be told nor marked: its records wait, and take nobody's place
-              where d.state = 'retry' and d.next_attempt_at <= now() and not public.business_at_rest(d.workspace_id)
+              where d.state = 'retry' and d.next_attempt_at <= now() -- real time: the sending by a provider
+                and public.business_job_for() is null and not public.business_at_rest(d.workspace_id)
               order by d.next_attempt_at limit p_limit for update skip locked
   loop
     begin
@@ -55,7 +56,7 @@ begin
       v_failures := v_failures || public.maintenance_failure('notice_delivery', v_d.id::text, sqlstate);
       -- as long as after a request that could not be queued; a row that cannot be written at all keeps its place
       begin
-        update public.session_notice_deliveries set next_attempt_at = now() + make_interval(mins => 2 * greatest(v_d.attempts, 1))
+        update public.session_notice_deliveries set next_attempt_at = now() + make_interval(mins => 2 * greatest(v_d.attempts, 1)) -- real time: the sending by a provider
          where id = v_d.id and state = 'retry';
       exception when others then
         if public.maintenance_run_ends(sqlstate) then raise; end if;
@@ -70,13 +71,13 @@ begin
       join public.sessions s on s.workspace_id = b.workspace_id and s.id = b.session_id
      cross join lateral (select (public.setting_value(b.workspace_id, 'sessions.reminder_lead_minutes') #>> '{}')::int as lead) l
      where b.state = 'booked' and s.state = 'scheduled'
-       and s.starts_at > now()
-       and l.lead > 0 and s.starts_at - make_interval(mins => l.lead) <= now()
+       and s.starts_at > public.business_job_now()
+       and l.lead > 0 and s.starts_at - make_interval(mins => l.lead) <= public.business_job_now()
        and b.created_datetime < s.starts_at - make_interval(mins => l.lead)
        and not exists (select 1 from public.session_notices n
                         where n.workspace_id = b.workspace_id and n.booking_id = b.id and n.kind = 'session_reminder'
                           and n.occasion = public.session_reminder_occasion(s))
-       and public.feature_effective(b.workspace_id, 'sessionNotices') and not public.business_at_rest(b.workspace_id)
+       and public.feature_effective(b.workspace_id, 'sessionNotices') and not public.business_at_rest(b.workspace_id) and public.business_job_serves(b.workspace_id)
      order by s.starts_at
   loop
     exit when v_reminders >= p_limit;
@@ -91,14 +92,14 @@ begin
 
   for v_n in select * from public.session_notices q
               -- what was tried was due before; the second condition ends the walk through the index at what is not due yet
-              where q.state = 'queued' and q.due_at <= now() and coalesce(q.tried_at, q.due_at) <= now()
-                and not public.business_at_rest(q.workspace_id)
+              where q.state = 'queued' and q.due_at <= public.business_job_now() and coalesce(q.tried_at, q.due_at) <= public.business_job_now()
+                and not public.business_at_rest(q.workspace_id) and public.business_job_serves(q.workspace_id)
               order by coalesce(q.tried_at, q.due_at) limit p_limit for update skip locked
   loop
     begin
       v_reason := public.session_notice_drop_reason(v_n);
       if v_reason is not null then
-        update public.session_notices set state = 'dropped', dropped_reason = v_reason, decided_at = now() where id = v_n.id;
+        update public.session_notices set state = 'dropped', dropped_reason = v_reason, decided_at = public.business_now(v_n.workspace_id) where id = v_n.id;
         v_dropped := v_dropped + 1;
         continue;
       end if;
@@ -129,7 +130,7 @@ begin
       values (v_n.workspace_id, v_n.id, v_n.member_id, v_n.kind, 'feed', v_n.revision, 'delivered', v_event),
              (v_n.workspace_id, v_n.id, v_n.member_id, v_n.kind, 'push', v_n.revision, 'pending', v_event)
       on conflict (workspace_id, notice_id, member_id, kind, channel) do nothing;
-      update public.session_notices set state = 'sent', event_id = v_event, delivered_at = now(), decided_at = now()
+      update public.session_notices set state = 'sent', event_id = v_event, delivered_at = public.business_now(v_n.workspace_id), decided_at = public.business_now(v_n.workspace_id)
        where id = v_n.id;
       select * into v_d from public.session_notice_deliveries d
        where d.workspace_id = v_n.workspace_id and d.notice_id = v_n.id and d.channel = 'push';
@@ -140,7 +141,7 @@ begin
       v_failures := v_failures || public.maintenance_failure('notice', v_n.id::text, sqlstate);
       -- its next turn comes after those that wait; a row that cannot be written at all keeps its place
       begin
-        update public.session_notices set tried_at = now() where id = v_n.id;
+        update public.session_notices set tried_at = public.business_now(v_n.workspace_id) where id = v_n.id;
       exception when others then
         if public.maintenance_run_ends(sqlstate) then raise; end if;
       end;

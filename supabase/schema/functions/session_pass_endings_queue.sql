@@ -22,7 +22,7 @@ begin
       join public.members m on m.workspace_id = e.workspace_id and m.id = e.member_id
      where l.lead > 0
        and public.feature_effective(w.id, 'sessionNotices') and public.feature_effective(w.id, 'sessionPasses')
-       and not public.business_at_rest(w.id)
+       and not public.business_at_rest(w.id) and public.business_job_serves(w.id)
        and e.legacy is null and coalesce(e.sessions_left, 1) > 0
        and m.status = 'active' and m.user_id is not null
        and not exists (select 1 from public.session_notices n

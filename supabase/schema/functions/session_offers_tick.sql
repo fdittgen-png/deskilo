@@ -14,13 +14,13 @@ declare
   v_called int := 0;
   v_id uuid;
   v_n int;
-  v_started timestamptz := clock_timestamp();
+  v_started timestamptz := clock_timestamp(); -- real time: how long the job took
   v_failures jsonb := '[]'::jsonb;
 begin
   for v_s in select s.* from public.sessions s
               where s.state = 'scheduled'
                 and exists (select 1 from public.session_bookings b where b.session_id = s.id and b.state = 'offered'
-                                                                      and b.offered_until <= now())
+                                                                      and b.offered_until <= public.business_job_now()) and public.business_job_serves(s.workspace_id)
               order by s.id
   loop
     v_id := v_s.id;
@@ -28,10 +28,10 @@ begin
     begin
       perform 1 from public.sessions s where s.id = v_s.id for update;
       for v_b in select * from public.session_bookings b
-                  where b.session_id = v_s.id and b.state = 'offered' and b.offered_until <= now() for update
+                  where b.session_id = v_s.id and b.state = 'offered' and b.offered_until <= public.business_now(v_s.workspace_id) for update
       loop
         update public.session_bookings
-           set state = 'cancelled', offered_until = null, cancelled_at = now(), cancelled_late = false
+           set state = 'cancelled', offered_until = null, cancelled_at = public.business_now(v_s.workspace_id), cancelled_late = false
          where id = v_b.id;
         v_n := v_n + 1;
         perform public.session_promote_first(v_s.workspace_id, v_s.id);
@@ -43,13 +43,13 @@ begin
       v_failures := v_failures || public.maintenance_failure('session', v_id::text, sqlstate);
     end;
   end loop;
-  for v_s in select s.* from public.sessions s where s.state = 'scheduled' and s.starts_at > now() order by s.id
+  for v_s in select s.* from public.sessions s where s.state = 'scheduled' and s.starts_at > public.business_job_now() and public.business_job_serves(s.workspace_id) order by s.id
   loop
     v_id := v_s.id;
     begin
       v_rules := public.session_booking_rules(v_s.workspace_id, v_s.service_id);
       continue when (v_rules ->> 'min_participants')::int = 0
-                 or now() < v_s.starts_at - make_interval(hours => (v_rules ->> 'min_check_hours')::int);
+                 or public.business_now(v_s.workspace_id) < v_s.starts_at - make_interval(hours => (v_rules ->> 'min_check_hours')::int);
       select * into v_s from public.sessions s where s.id = v_s.id for update;
       continue when v_s.state <> 'scheduled'
                  or (select count(*) from public.session_bookings b where b.session_id = v_s.id
@@ -61,7 +61,7 @@ begin
       loop
         update public.session_bookings
            set state = 'cancelled', waiting_position = null, offered_until = null, held_until = null,
-               cancelled_at = now(), cancelled_late = false
+               cancelled_at = public.business_now(v_s.workspace_id), cancelled_late = false
          where id = v_b.id;
         perform public.session_entitlement_give_back(v_s.workspace_id, v_b.id);
         perform public.session_enrolment_follow(v_b.enrolment_id, 'business');

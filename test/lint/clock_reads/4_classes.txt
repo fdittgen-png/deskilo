@@ -1,9 +1,0 @@
-# Classes, appointments and their notices. These functions of a business still ask the server for the time. Branch 4 puts them on business_now(<business>).
-# name | reads that belong to the business | reads that stay real (0: none)
-session_attendance_close_tick | 1 | 1
-session_deposit_holds_tick | 1 | 1
-session_generate_ahead | 1 | 0
-session_join_requests_lapse_tick | 2 | 1
-session_notices_dispatch | 8 | 3
-session_offers_tick | 6 | 1
-session_place_purchase_holds_tick | 1 | 1

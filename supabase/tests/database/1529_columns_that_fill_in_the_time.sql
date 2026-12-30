@@ -73,8 +73,9 @@ select is((select count(*)::int from known), (select count(distinct col)::int fr
 select cmp_ok((select count(*)::int from known where kind = 'the business, branch 4'), '<=', 1, 'the columns that wait for the date of the business only become fewer');
 select is((select string_agg(col, ' ' order by col collate "C") from known where kind = 'the business, by its trigger'),
   (select string_agg(c.relname || '.' || a, ' ' order by (c.relname || '.' || a) collate "C") from pg_trigger t join pg_class c on c.oid = t.tgrelid,
-     regexp_split_to_table(rtrim(encode(t.tgargs, 'escape'), '\000'), '\\000') a where t.tgname = 'a0_business_time'),
+     regexp_split_to_table(rtrim(encode(t.tgargs, 'escape'), '\000'), '\\000') a where t.tgfoid = 'public.business_time_stamp'::regproc),
   'each of the columns has the trigger that puts the time of the business into it');
+-- a decision learns its business in a trigger from its event: only there the moment is asked for afterwards
 select is((select string_agg(c.relname, ' ' order by c.relname) from pg_class c where exists (select 1 from pg_trigger t where t.tgrelid = c.oid and t.tgname = 'a0_business_time')
    and (select min(t.tgname::text collate "C") from pg_trigger t where t.tgrelid = c.oid and not t.tgisinternal) <> 'a0_business_time'), null,
   'and it comes before every other trigger of its table, which read the date of the row');
