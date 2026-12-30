@@ -106,7 +106,7 @@ Future<_Demo> _receiveFive(WidgetTester tester, Size size) async {
     itemGroupsProvider.overrideWithValue(groups),
     nfcUidReaderProvider.overrideWithValue(nfc),
     servicesProvider.overrideWith((ref) async => const <ServiceItem>[]),
-    clockProvider.overrideWithValue(FixedClock(_today)),
+    clockProvider.overrideWithValue(FixedClock(_today)), realClockProvider.overrideWithValue(FixedClock(_today)),
   ]));
   await _settle(tester);
   await openOrder(tester, '2026-0001');

@@ -150,7 +150,7 @@ void main() {
       ProviderScope(
         overrides: [
           purchaseRepositoryProvider.overrideWithValue(repo),
-          clockProvider.overrideWithValue(FixedClock(today)),
+          clockProvider.overrideWithValue(FixedClock(today)), realClockProvider.overrideWithValue(FixedClock(today)),
           vatRatesProvider.overrideWith((ref) async => billRates), // the bill is complete but for its date
         ],
         child: const MaterialApp(

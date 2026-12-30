@@ -118,7 +118,7 @@ bool _sourceFailed(WidgetRef ref, NextCommitment? next) {
   final sessions = window == null
       ? null
       : ref.watch(shownMySessionsProvider(MyReservationsQuery(from: window.from, to: window.to)));
-  final next = composition == null ? null : nextCommitmentOf(composition, now, sessions: sessions);
+  final next = composition == null ? null : nextCommitmentOf(composition, now, sessions: sessions, nowOf: ref.watch(nowOfProvider));
   if (composition == null || next == null || next.reading) {
     return (next: next, fact: null);
   }
@@ -135,7 +135,7 @@ bool? _profileFact(AsyncValue<Profile?> profile) {
 /// Reads the sources once for the first-visit decision and the checklist.
 HomeState homeStateOf(WidgetRef ref) {
   final profile = ref.watch(myProfileProvider);
-  final now = ref.watch(clockProvider).now();
+  final now = ref.watch(realClockProvider).now();
   final spaces = _spacesRead(ref);
   final bookings = _bookingsRead(ref, now);
   // Nothing waiting: no unpaid document, undecided request or unread message.

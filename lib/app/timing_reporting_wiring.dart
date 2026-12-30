@@ -70,7 +70,7 @@ final _timingReportingProvider = Provider<void>((ref) {
       settings != null && settings.definitions.containsKey(key)
       ? settings.read<int>(key)
       : registryDefault;
-  final clock = ref.read(clockProvider);
+  final clock = ref.read(realClockProvider);
   final trace = ref.read(traceLoggerProvider);
   final recorder = TimingRecorder(
     now: clock.now,

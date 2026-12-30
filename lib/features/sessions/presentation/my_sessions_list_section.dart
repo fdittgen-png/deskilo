@@ -40,9 +40,9 @@ class MySessionsListSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final composed = ref.watch(shownMySessionsProvider(query));
-    final now = ref.watch(clockProvider).now();
+    final nowOf = ref.watch(nowOfProvider);
     if (composed == null) return orElse == null ? const SizedBox.shrink() : const _Reading();
-    final shown = MySessionsSelection(composed, tab: tab, now: now, source: source, workspaceId: workspaceId);
+    final shown = MySessionsSelection(composed, tab: tab, nowOf: nowOf, source: source, workspaceId: workspaceId);
     final failed = shown.failed;
     final courses = watchMyCourses(ref, composed, shown);
     // the dates of a course stand in its entry

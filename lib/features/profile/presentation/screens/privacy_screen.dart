@@ -291,7 +291,7 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
     );
     // #4661 — the page may have closed during the read: nothing is shared from a page no longer shown
     if (!ok || data == null || !context.mounted) return;
-    final now = ref.read(clockProvider).now();
+    final now = ref.read(realClockProvider).now();
     final bytes = Uint8List.fromList(
       utf8.encode(const JsonEncoder.withIndent('  ').convert(data)),
     );

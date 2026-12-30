@@ -35,7 +35,7 @@ begin
     end if;
   elsif v_open is not null then
     update public.events
-       set payload = payload || jsonb_build_object('ended', 'cleared', 'ended_at', now())
+       set payload = payload || jsonb_build_object('ended', 'cleared', 'ended_at', public.business_now(v_pt.workspace_id))
      where id = v_open;
   end if;
 end;

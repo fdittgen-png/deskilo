@@ -49,11 +49,11 @@ begin
   end if;
   perform set_config('deskilo.invoice_links', 'on', true);
   v_moved := public.stock_apply_lines(p_workspace_id, p_actor, v_return,
-    v_lines, 'return_in', now(), jsonb_build_object('invoice_id', p_invoice_id), 'return');
+    v_lines, 'return_in', public.business_now(p_workspace_id), jsonb_build_object('invoice_id', p_invoice_id), 'return');
   perform set_config('deskilo.invoice_links', 'off', true);
   -- the void is recorded as the return it is: one return, one reversal per sale, each naming the movement that brought it back
   insert into public.stock_returns (workspace_id, return_id, kind, digest, request_id, actor_member_id, occurred_at, result)
-  values (p_workspace_id, v_return, 'customer', md5('invoice_void:' || v_return::text), v_return, p_actor, now(),
+  values (p_workspace_id, v_return, 'customer', md5('invoice_void:' || v_return::text), v_return, p_actor, public.business_now(p_workspace_id),
           jsonb_build_object('return_id', v_return, 'kind', 'customer', 'invoice_id', p_invoice_id, 'lines', (
             select jsonb_agg(jsonb_build_object(
                      'return_line_id', md5('invoice_return_line:' || (s ->> 'source'))::uuid, 'movement_id', mv ->> 'id',

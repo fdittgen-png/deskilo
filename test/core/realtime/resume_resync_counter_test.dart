@@ -89,7 +89,7 @@ void main() {
         ...realtimeSyncOverrides(_Sync()),
         floorPlanRepositoryProvider.overrideWithValue(plans),
         currentWorkspaceProvider.overrideWith((ref) async => _ws),
-        clockProvider.overrideWithValue(clock),
+        clockProvider.overrideWithValue(clock), realClockProvider.overrideWithValue(clock),
       ],
     );
     addTearDown(container.dispose);

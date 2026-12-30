@@ -71,7 +71,7 @@ begin
     perform public.refuse('DKG11', '{"field": "paid_on", "reason": "missing"}'::jsonb, 'state the date the money was paid');
   end if;
   select w.timezone into v_tz from public.workspaces w where w.id = p_workspace_id;
-  if p_paid_on > (now() at time zone coalesce(nullif(v_tz, ''), 'UTC'))::date then
+  if p_paid_on > (public.business_now(p_workspace_id) at time zone coalesce(nullif(v_tz, ''), 'UTC'))::date then
     perform public.refuse('DKG11', '{"field": "paid_on", "reason": "future"}'::jsonb, 'a payment dated in the future is not a payment yet');
   end if;
   select coalesce(sum(a.amount_cents), 0) into v_paid

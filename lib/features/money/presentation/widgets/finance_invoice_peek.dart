@@ -23,7 +23,7 @@ class FinanceInvoicePeek extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n, format = personalFormatOf(context), now = ref.watch(financeNowProvider);
+    final l10n = context.l10n, format = personalFormatOf(context), now = ref.watch(financeNowOfProvider)(invoice.networkId);
     final due = invoice.dueOn, asks = invoice.isOpen && !invoice.isCreditNote && due != null;
     final amount = format.moneyNamed(invoice.currency).formatMinor(invoice.shownCents);
     return MeSheet(

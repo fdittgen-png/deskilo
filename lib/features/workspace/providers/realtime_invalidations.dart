@@ -12,6 +12,7 @@ import 'conversation_providers.dart';
 import 'local_setup_providers.dart';
 import 'overview_kpi_providers.dart';
 import 'site_figures_providers.dart';
+import 'workspace_clock_providers.dart';
 import 'workspace_providers.dart';
 
 final workspaceInvalidations = [
@@ -39,6 +40,8 @@ final workspaceInvalidations = [
   // Flags, granularity, rules and the availability config all derive from
   // the workspace row. #2561 L4: the open days and the working day are the
   // calendar the context captured, so the context re-captures.
+  // the date of a test business, for every device in it
+  InvalidationContribution(const ['workspace_clocks'], [workspaceClockProvider]),
   InvalidationContribution(
     const ['workspaces'],
     [

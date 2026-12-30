@@ -13,6 +13,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/time/clock.dart';
+import '../../../core/ui/me_kit/me_business_date.dart';
 import '../../../core/ui/me_kit/me_entry.dart';
 import '../../../core/ui/me_kit/me_item_keys.dart';
 import '../../../core/ui/me_kit/me_stagger.dart';
@@ -84,7 +85,7 @@ class _BusinessRow extends ConsumerWidget {
       country: business.countryCode,
     );
     unawaited(
-      ref.read(spacePrefsProvider.notifier).touch(spaceRowKeyOf(business), ref.read(clockProvider).now()),
+      ref.read(spacePrefsProvider.notifier).touch(spaceRowKeyOf(business), ref.read(realClockProvider).now()),
     );
     unawaited(
       enterSpace(
@@ -106,7 +107,7 @@ class _BusinessRow extends ConsumerWidget {
       return DateTime.utc(wall.year, wall.month, wall.day);
     }
 
-    return switch (dayOf(ref.watch(clockProvider).now()).difference(dayOf(since)).inDays) {
+    return switch (dayOf(ref.watch(nowOfProvider)(row.business.id)).difference(dayOf(since)).inDays) {
       <= 0 => l10n.meNeedsBusinessesToday,
       1 => l10n.meNeedsBusinessesYesterday,
       _ => l10n.meNeedsBusinessesSince(format.date(since)),
@@ -120,6 +121,7 @@ class _BusinessRow extends ConsumerWidget {
     final waiting = row.waiting;
     final words = [
       if (!business.env.isProduction) l10n.meTestBusiness,
+      ?businessDateWords(ref, l10n, ref.watch(personalFormatProvider), business.id),
       if (waiting.rest > 0) ...[l10n.meNeedsBusinessesCount(waiting.rest), ?_since(context, ref, waiting.restSince)],
     ];
     void open() => _open(context, ref);

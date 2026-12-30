@@ -279,7 +279,7 @@ void openMySpace(WidgetRef ref, BuildContext context, Workspace space) {
   unawaited(
     ref
         .read(spacePrefsProvider.notifier)
-        .touch(spaceRowKeyOf(space), ref.read(clockProvider).now()),
+        .touch(spaceRowKeyOf(space), ref.read(realClockProvider).now()),
   );
   unawaited(enterSpace(context, ref, space));
 }

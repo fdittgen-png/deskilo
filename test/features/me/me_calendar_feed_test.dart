@@ -291,7 +291,7 @@ void main() {
         router: router,
         size: const Size(420, 1400),
         overrides: [
-          clockProvider.overrideWithValue(FixedClock(_now)),
+          clockProvider.overrideWithValue(FixedClock(_now)), realClockProvider.overrideWithValue(FixedClock(_now)),
           meCalendarRepositoryProvider.overrideWithValue(_Calendar()),
           meCalendarFeedRepositoryProvider.overrideWithValue(
             DemoMeCalendarFeedRepository(),

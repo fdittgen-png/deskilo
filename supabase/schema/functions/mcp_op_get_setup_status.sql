@@ -52,8 +52,8 @@ begin
     'first_goal', v_status->'first_goal',
     'next_milestone', v_next_milestone,
     'next_step', coalesce(public.setup_goal_next_step(v_status), v_next_step),
-    'levels', public.setup_current_levels(
+    'levels', public.setup_current_levels_on(
       (select coalesce(feature_flags, '{}'::jsonb) from public.workspaces where id = c.workspace_id),
-      (select country_code from public.workspaces where id = c.workspace_id))));
+      (select country_code from public.workspaces where id = c.workspace_id), public.business_country_day(c.workspace_id))));
 end;
 $function$

@@ -54,9 +54,9 @@ begin
   insert into public.member_credits
     (workspace_id, member_id, product_id, half_days, purchased_at, expires_at,
      source, price_cents, vat_rate_id, ledger_entry_id)
-  values (p_workspace_id, p_member_id, v_product.id, v_product.half_days, now(),
+  values (p_workspace_id, p_member_id, v_product.id, v_product.half_days, public.business_now(p_workspace_id),
           case when v_product.validity_months is null then null
-               else now() + make_interval(months => v_product.validity_months) end,
+               else public.business_now(p_workspace_id) + make_interval(months => v_product.validity_months) end,
           'carnet', v_product.price_cents, v_product.vat_rate_id, v_ledger)
   returning id into v_credit;
   return v_credit;

@@ -13,7 +13,7 @@ begin
   v_me := public.book_actor(p_workspace_id, true);
   perform pg_advisory_xact_lock(hashtext('book-periods:' || p_workspace_id));
   if p_from is null or p_to is null or p_to < p_from then raise exception 'the period ends before it starts'; end if;
-  if p_to > public.book_local_day(p_workspace_id, now()) then
+  if p_to > public.book_local_day(p_workspace_id, public.business_now(p_workspace_id)) then
     raise exception 'a period that has not ended cannot be closed';
   end if;
   if exists (select 1 from public.book_periods x

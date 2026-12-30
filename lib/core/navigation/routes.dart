@@ -56,6 +56,9 @@ abstract final class Routes {
   /// The move of the business to another server, for its owner.
   static const businessMove = '/settings/business-move';
 
+  /// The chosen date of a test business, for its owner.
+  static const systemDate = '/settings/system-date';
+
   /// Where a business is that this server has let go, for each of its members.
   static const businessMoved = '/moved';
 

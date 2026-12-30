@@ -34,7 +34,7 @@ begin
   end if;
   if v_event.status = 'pending' then
     update public.events
-       set status = 'withdrawn', decided_at = now(), payload = payload || jsonb_build_object('withdrawn_by', v_me)
+       set status = 'withdrawn', decided_at = public.business_now(p_workspace_id), payload = payload || jsonb_build_object('withdrawn_by', v_me)
      where id = p_event_id;
   end if;
   return public.command_request_end(p_workspace_id, p_request_id,

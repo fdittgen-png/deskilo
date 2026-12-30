@@ -149,7 +149,7 @@ Future<_Receiving> _openPutAway(WidgetTester tester, Size size, String delivered
     itemGroupsProvider.overrideWithValue(_Groups()),
     nfcUidReaderProvider.overrideWithValue(FakeNfcUidReader()),
     servicesProvider.overrideWith((ref) async => const <ServiceItem>[]),
-    clockProvider.overrideWithValue(FixedClock(_today)),
+    clockProvider.overrideWithValue(FixedClock(_today)), realClockProvider.overrideWithValue(FixedClock(_today)),
   ]));
   await _settle(tester);
   await openOrder(tester, '2026-0001');

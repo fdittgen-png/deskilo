@@ -53,7 +53,7 @@ begin
   select coalesce(display_name, '') into v_actor_name
     from public.profiles where id = v_actor.user_id;
   update public.invoices
-     set voided_at = now(), voided_by_name = v_actor_name
+     set voided_at = public.business_now(v_invoice.workspace_id), voided_by_name = v_actor_name
    where id = p_invoice_id;
   if v_invoice.kind = 'settlement' then
     update public.invoices set settled_by_invoice_id = null

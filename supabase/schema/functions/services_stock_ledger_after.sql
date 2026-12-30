@@ -11,7 +11,7 @@ begin
      and public.feature_effective(new.workspace_id, 'stockManagement') then
     perform public.stock_apply_lines(new.workspace_id, public.stock_count_actor(new.workspace_id), gen_random_uuid(), jsonb_build_array(jsonb_build_object(
         'item_id', new.id, 'from', public.stock_place(new.workspace_id, 'opening'), 'to', public.stock_place(new.workspace_id, 'warehouse'),
-        'quantity', new.stock::text)), 'opening', now(), '{}'::jsonb, 'open');
+        'quantity', new.stock::text)), 'opening', public.business_now(new.workspace_id), '{}'::jsonb, 'open');
   end if;
   return null;
 end;

@@ -83,7 +83,7 @@ Future<void> _pump(
     null,
     router: router,
     overrides: [
-      clockProvider.overrideWithValue(FixedClock(DateTime(2026, 12, 22, 12))),
+      clockProvider.overrideWithValue(FixedClock(DateTime(2026, 12, 22, 12))), realClockProvider.overrideWithValue(FixedClock(DateTime(2026, 12, 22, 12))),
       invoicesProvider.overrideWith((ref) async => [_sold, taken ?? _taken, _paidSold, _owed]),
       invoiceMatchesProvider.overrideWith(
         (ref) async => {

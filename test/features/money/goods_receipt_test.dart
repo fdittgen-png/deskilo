@@ -106,7 +106,7 @@ Widget _app(
   supplierRepositoryProvider.overrideWithValue(s),
   purchaseOrderRepositoryProvider.overrideWithValue(repo),
   servicesProvider.overrideWith((ref) async => const <ServiceItem>[]),
-  clockProvider.overrideWithValue(FixedClock(_today)),
+  clockProvider.overrideWithValue(FixedClock(_today)), realClockProvider.overrideWithValue(FixedClock(_today)),
 ]);
 
 PurchaseOrderReceiptDraft _delivery(

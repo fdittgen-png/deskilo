@@ -175,7 +175,7 @@ class _MeetingBody extends ConsumerWidget {
                 final set = await showMeMeetingForm(
                   context,
                   ref.read(meMeetingCommandsProvider),
-                  now: ref.read(clockProvider).now,
+                  now: ref.read(realClockProvider).now,
                   toChange: (meeting: meeting, readAgain: () => _refresh(ref)),
                 );
                 if (set) _refresh(ref);

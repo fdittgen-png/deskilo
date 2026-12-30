@@ -86,7 +86,7 @@ begin
     when v_legal ->> 'vat_exigibility' = 'payment' then 'cash'
   end;
   select b.rule, b.backstop into v_ws_rule, v_ws_backstop
-    from public.vat_tax_point_basis(v_country, v_option) b;
+    from public.vat_tax_point_basis_on(v_country, v_option, public.business_country_day(p_workspace_id)) b;
 
   for inv in
     with shares as materialized (
@@ -236,7 +236,7 @@ begin
     v_backstop := v_ws_backstop;
     v_frozen := inv.legal_snapshot ->> 'vat_exigibility';
     select * into v_policy
-      from public.vat_tax_point_policy(coalesce(inv.legal_snapshot ->> 'seller_country', ''));
+      from public.vat_tax_point_policy_on(coalesce(inv.legal_snapshot ->> 'seller_country', ''), public.business_country_day(p_workspace_id));
     if v_frozen = 'payment' and v_rule <> 'receipt' then
       v_rule := 'receipt';
       v_backstop := v_policy.cash_backstop;

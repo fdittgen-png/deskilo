@@ -105,7 +105,7 @@ Future<(_Host, _Actions)> _pump(WidgetTester tester) async {
       myReservationsRepositoryProvider.overrideWithValue(host),
       myReservationActionsProvider.overrideWithValue(actions),
       myReservationsSourcesProvider.overrideWith((ref) async => const [_host]),
-      clockProvider.overrideWithValue(FixedClock(kTestNow)),
+      clockProvider.overrideWithValue(FixedClock(kTestNow)), realClockProvider.overrideWithValue(FixedClock(kTestNow)),
       myGuestVisitsProvider.overrideWith((ref) async => const []),
     ],
     size: const Size(800, 1600),

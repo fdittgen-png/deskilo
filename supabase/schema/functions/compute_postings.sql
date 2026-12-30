@@ -409,7 +409,7 @@ begin
 
     for pay in
       select a.amount_cents::bigint as amount, pd.id, pd.original_reference, pd.currency,
-             coalesce(p.reported_paid_on, public.posting_day(a.created_datetime, v_tz, v_utc_days)) as paid_on,
+             coalesce(p.reported_paid_on, public.posting_day(coalesce(a.happened_at, a.created_datetime), v_tz, v_utc_days)) as paid_on,
              o.creditor_kind, a.payment_id
         from public.purchase_settlement_allocations a
         join public.purchase_obligations o on o.id = a.obligation_id
@@ -418,7 +418,7 @@ begin
        where a.workspace_id = p_workspace_id and a.kind = 'payment'
          and pd.state = 'approved' and pd.kind in ('bill', 'credit_note', 'member_receipt')
          and not exists (select 1 from public.purchase_settlement_allocations r where r.original_allocation_id = a.id)
-       order by 5, a.created_datetime, a.id
+       order by 5, coalesce(a.happened_at, a.created_datetime), a.id
     loop
       if pay.paid_on between p_from and p_to then
         v_postings := array_append(v_postings, (public.posting_entry('bank',

@@ -38979,6 +38979,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meDataWorkspacesTitle => 'Ihre Daten in jedem Betrieb';
 
   @override
+  String meDateThere(String date) {
+    return 'Datum dort: $date';
+  }
+
+  @override
   String get meDemoSessionBadgeHint =>
       'Sie erkunden einen Demonstrationsbetrieb. Nichts davon verlässt dieses Gerät.';
 
@@ -44764,6 +44769,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get otherOrderCheckEnded =>
       'Die Verbindung endete, während die Bestellung unterwegs war. Fragen Sie das andere Unternehmen, ob es die Bestellung hat, bevor noch etwas gesendet wird.';
+
+  @override
+  String get otherOrderCheckEnough =>
+      'Der Lieferant nimmt keine weitere Bestellung an, bis einige der offenen beantwortet sind. Sie können diese später noch einmal senden.';
 
   @override
   String get otherOrderCheckLines =>
@@ -60872,6 +60881,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'nachlass, preisnachlass, prozente';
 
   @override
+  String get searchWordsSettingSalesOpenOrdersPerConnection =>
+      'höchstzahl aufträge, zu viele bestellungen, bestellungen von anderen servern, unbeantwortete aufträge';
+
+  @override
   String get searchWordsSettingSalesPartialDelivery =>
       'teillieferung, nachlieferung, rückstand';
 
@@ -65426,6 +65439,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der höchste Rabatt in Prozent, der auf einen ganzen Kundenauftrag gegeben werden darf. 100 setzt keine Grenze, 0 erlaubt keinen. Ein höherer wird abgelehnt, außer dem, mit dem ein Auftrag bereits bestätigt wurde.';
 
   @override
+  String get settingHintSalesOpenOrdersPerConnection =>
+      'Wie viele Aufträge eines Kunden auf einem anderen Server gleichzeitig auf Ihre Antwort warten können. Warten so viele, wird der nächste nicht angenommen; der Kunde liest, warum, und kann ihn später noch einmal senden. Eine kleinere Zahl lässt die wartenden Aufträge, wie sie sind.';
+
+  @override
   String get settingHintSalesPartialDelivery =>
       'Aus: Ein Auftrag wird in einer Lieferung mit allem, was offen ist, geliefert, sofern Kundengruppe, Kunde, Auftrag oder Zeile nichts anderes sagen.';
 
@@ -66258,6 +66275,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelSalesMaxOrderDiscount =>
       'Höchster Rabatt auf einen Auftrag';
+
+  @override
+  String get settingLabelSalesOpenOrdersPerConnection =>
+      'Offene Aufträge je Verbindung';
 
   @override
   String get settingLabelSalesPartialDelivery => 'Aufträge in Teilen liefern';
@@ -75523,6 +75544,189 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get symbolTitle => 'Buchstaben';
+
+  @override
+  String get systemDateApply => 'Dieses Datum setzen';
+
+  @override
+  String systemDateBanner(String moment, String zone) {
+    return 'Gewähltes Datum: $moment · $zone';
+  }
+
+  @override
+  String get systemDateChange => 'Ändern';
+
+  @override
+  String get systemDateChanges => 'Änderungen des Datums';
+
+  @override
+  String systemDateCode(String code) {
+    return 'Code für die Hilfe: $code';
+  }
+
+  @override
+  String get systemDateDayItself => 'Den Tag beginnen';
+
+  @override
+  String get systemDateDays => 'Tage und ihre Aufgaben';
+
+  @override
+  String systemDateDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Erledigt, $count erstellt',
+      one: 'Erledigt, eines erstellt',
+      zero: 'Erledigt, nichts war fällig',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get systemDateFailed => 'Angehalten';
+
+  @override
+  String get systemDateFirstHour => 'Das erste Mal';
+
+  @override
+  String get systemDateGoOn => 'Weiter';
+
+  @override
+  String get systemDateInForce => 'Geltendes Datum';
+
+  @override
+  String get systemDateIntro =>
+      'Alles in diesem Testbetrieb geschieht dann an dem Tag, den Sie wählen, für alle, die darin arbeiten: Buchungen, Rechnungen, die Kasse und die Aufgaben jedes Tages. Kein anderer Betrieb ändert sich.';
+
+  @override
+  String get systemDateIsReal => 'Dieser Betrieb hat die echte Zeit.';
+
+  @override
+  String systemDateLookAgain(String moment) {
+    return 'Das Datum dieses Betriebs ist jetzt $moment. Sehen Sie Offenes noch einmal an, dann speichern Sie. Ihre Eingaben sind noch da.';
+  }
+
+  @override
+  String get systemDateLooked => 'Angesehen';
+
+  @override
+  String get systemDateNew => 'Neues Datum';
+
+  @override
+  String get systemDateNextDay => 'Nächster Tag';
+
+  @override
+  String get systemDateNextMonth => 'Anfang des nächsten Monats';
+
+  @override
+  String get systemDateNoChanges => 'Das Datum wurde nie geändert.';
+
+  @override
+  String get systemDateNoDays => 'Noch kein Tag wurde durchlaufen.';
+
+  @override
+  String get systemDateNone =>
+      'Dieser Betrieb hat die echte Zeit, für ihn kann kein Datum gewählt werden.';
+
+  @override
+  String get systemDateNotOwner =>
+      'Nur der Inhaber dieses Betriebs wählt sein Datum.';
+
+  @override
+  String get systemDateOlder => 'Ein früherer Durchlauf';
+
+  @override
+  String get systemDatePageTitle => 'Datum und Uhrzeit dieses Testbetriebs';
+
+  @override
+  String systemDateProgress(String done, String total) {
+    return 'Tag $done von $total';
+  }
+
+  @override
+  String systemDateReal(String moment) {
+    return 'Echte Zeit: $moment';
+  }
+
+  @override
+  String get systemDateRealWord => 'Echte Zeit';
+
+  @override
+  String get systemDateReset => 'Zurück zur echten Zeit';
+
+  @override
+  String get systemDateRowHint =>
+      'Wählen Sie den Tag, auf dem er steht, oder kehren Sie zur echten Zeit zurück';
+
+  @override
+  String get systemDateRunsOn => 'Läuft von dort weiter';
+
+  @override
+  String get systemDateRunsOnHint =>
+      'Aus: Die Zeit steht still, bis Sie sie ändern.';
+
+  @override
+  String get systemDateSecondHour => 'Das zweite Mal';
+
+  @override
+  String get systemDateStop => 'Nach diesem Tag anhalten';
+
+  @override
+  String systemDateStopped(String day, String job) {
+    return 'Der $day konnte nicht beendet werden. Diese Aufgabe hielt an: $job. Der Betrieb steht auf dem Tag davor, und nichts von jenem Tag blieb. Beheben Sie die Ursache und versuchen Sie den Tag noch einmal.';
+  }
+
+  @override
+  String get systemDateTakenBack => 'Mit dem Tag zurückgenommen';
+
+  @override
+  String get systemDateTryDay => 'Den Tag noch einmal versuchen';
+
+  @override
+  String get systemDateUnread =>
+      'Das Datum dieses Testbetriebs ist noch nicht bekannt. Bis dahin wird nichts gespeichert.';
+
+  @override
+  String systemDateWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage warten',
+      one: 'ein Tag wartet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String systemDateWasChanged(String moment) {
+    return 'Geändert am $moment, echte Zeit';
+  }
+
+  @override
+  String get systemDateWill => 'Was geschieht';
+
+  @override
+  String systemDateWillDays(int count, String jobs) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage werden durchlaufen',
+      one: 'Ein Tag wird durchlaufen',
+    );
+    return '$_temp0, jeder mit seinen Aufgaben: $jobs.';
+  }
+
+  @override
+  String get systemDateWillKeep =>
+      'Wenn Sie zurückgehen, behalten Rechnungen und Buchungen ihr Datum.';
+
+  @override
+  String get systemDateWillNone =>
+      'Kein Tag wird durchlaufen, und es entsteht nichts.';
+
+  @override
+  String get systemDateWillStay =>
+      'Der Betrieb bleibt für immer ein Testbetrieb. Für den echten Beginn legen Sie einen neuen an.';
 
   @override
   String get tabCalendar => 'Kalender';

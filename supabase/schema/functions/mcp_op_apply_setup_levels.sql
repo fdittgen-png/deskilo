@@ -45,7 +45,7 @@ begin
   end;
   return public.mcp_outcome('completed', jsonb_build_object('changes', v->'changes',
     'switch_on', v->'switch_on', 'switch_off', v->'switch_off',
-    'levels', public.setup_current_levels(
+    'levels', public.setup_current_levels_on(
       (select coalesce(feature_flags, '{}'::jsonb) from public.workspaces where id = c.workspace_id),
-      (select country_code from public.workspaces where id = c.workspace_id))));
+      (select country_code from public.workspaces where id = c.workspace_id), public.business_country_day(c.workspace_id))));
 end $function$

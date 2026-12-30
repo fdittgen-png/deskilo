@@ -78,7 +78,7 @@ class GuestVisitEntry extends ConsumerWidget {
       from: from,
       to: to,
       lines: [
-        Text(visitWhen(format, visit, now: ref.watch(clockProvider).now())),
+        Text(visitWhen(format, visit, now: ref.watch(clockOfProvider(visit.workspaceId)).now())),
         MeStandingWords(
           visitStatusWords(context.l10n, visit.status),
           key: ValueKey('me-visit-status-${visit.status.name}'),

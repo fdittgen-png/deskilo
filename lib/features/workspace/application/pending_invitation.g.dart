@@ -103,7 +103,7 @@ final class PendingInvitationsProvider
 }
 
 String _$pendingInvitationsHash() =>
-    r'1acb4169bf3dcff7ad2a55102b45cdf2e4b56652';
+    r'f15b778d32f94e9b4e363173024a179b9c1e93a7';
 
 @ProviderFor(arrivedInvitations)
 final arrivedInvitationsProvider = ArrivedInvitationsProvider._();

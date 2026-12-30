@@ -84,15 +84,15 @@ begin
     'totals', jsonb_build_object('total_cents', v_dry #> '{result,total_cents}',
                                  'currency', v_dry #> '{result,currency}',
                                  'vat_totals', v_dry #> '{result,vat_totals}'));
-  update public.customer_order_revisions set superseded_at = now() where id = v_rev.id;
+  update public.customer_order_revisions set superseded_at = public.business_now(p_workspace_id) where id = v_rev.id;
   insert into public.customer_order_revisions
     (order_id, workspace_id, revision, ordered_on, requested_on, buyer_reference, notes, lines, payment_term_profile_id,
      header, status, frozen, confirmed_at, confirmed_by_member_id, content_digest)
   values (v_o.id, v_o.workspace_id, v_rev.revision + 1, v_rev.ordered_on, v_rev.requested_on, v_rev.buyer_reference,
-          v_rev.notes, v_lines, v_rev.payment_term_profile_id, v_rev.header, 'confirmed', v_frozen, now(), v_actor.id,
+          v_rev.notes, v_lines, v_rev.payment_term_profile_id, v_rev.header, 'confirmed', v_frozen, public.business_now(p_workspace_id), v_actor.id,
           encode(sha256(convert_to(v_frozen::text, 'UTF8')), 'hex'));
   update public.customer_orders
-     set closed_at = now(), close_reason = v_reason, closed_by_member_id = v_actor.id,
+     set closed_at = public.business_now(p_workspace_id), close_reason = v_reason, closed_by_member_id = v_actor.id,
          closed_revision = v_rev.revision + 1, close_request_id = p_request_id,
          closed_ordered = case when v_units = 1 then v_ordered end,
          closed_delivered = case when v_units = 1 then v_delivered end

@@ -329,6 +329,7 @@
   "user.workspace.settings.pattern": "Motivo",
   "user.workspace.settings.branding": "Icono de la empresa",
   "user.workspace.settings.desk-transparency": "Transparencia de mesas",
+  "user.workspace.settings.clock": "Poner la fecha y la hora de una empresa de prueba",
   "user.workspace.settings.move": "Trasladar un negocio a otro servidor",
   "user.workspace.moved": "Cuando su negocio se ha mudado",
   "user.workspace.old-records": "Datos antiguos en este servidor",

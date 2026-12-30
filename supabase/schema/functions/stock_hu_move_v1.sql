@@ -56,7 +56,7 @@ begin
     v_owner := v_owner || r.uid;
   end loop;
   if jsonb_array_length(v_lines) > 0 then
-    v_out := public.stock_apply_lines(p_workspace_id, v_me, p_request_id, v_lines, 'transfer', now(), '{}'::jsonb, 'generic');
+    v_out := public.stock_apply_lines(p_workspace_id, v_me, p_request_id, v_lines, 'transfer', public.business_now(p_workspace_id), '{}'::jsonb, 'generic');
     for m in select value from jsonb_array_elements(v_out) loop
       insert into public.stock_movement_handling_units (workspace_id, movement_id, unit_id)
       values (p_workspace_id, (m ->> 'id')::uuid, v_owner[(m ->> 'line_no')::int])

@@ -28,7 +28,7 @@ class AvailabilityAnswers extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l10n, comparison = compareOffers(result.offers, ref.read(clockProvider).now());
+    final l = context.l10n, comparison = compareOffers(result.offers, ref.read(realClockProvider).now());
     final unanswered = result.hosts.where((h) => h.outcome == HostOutcome.unreachable).length;
     // one installation hosts several businesses under one origin: an offer is its business's through the answer it
     // came in, never by its source alone

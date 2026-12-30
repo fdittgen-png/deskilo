@@ -28,7 +28,7 @@ begin
                                        'values', jsonb_build_object('of', v_facts)) end)
   returning id into v_credit;
   update public.reservation_charges
-     set ledger_reversal_id = v_credit, reversed_at = now()
+     set ledger_reversal_id = v_credit, reversed_at = public.business_now(c.workspace_id)
    where id = c.id;
 end;
 $function$

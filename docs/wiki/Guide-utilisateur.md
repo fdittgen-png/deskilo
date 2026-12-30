@@ -4194,6 +4194,7 @@ Il vous faut le droit **Émettre les factures et rapprocher les paiements**, et 
 - **Vous confirmez ce qui a été commandé.** Le texte, la quantité et le prix restent tels que l’acheteur les a envoyés, sans remise et sans les frais que DesKilo ajoute sinon de lui-même. Si autre chose doit valoir, refusez et dites ce que vous pouvez proposer.
 - **Vendre tel qu'écrit** ne rattache la ligne à aucun de vos articles ; votre stock ne la compte donc pas.
 - **Reprise.** Si l’acheteur reprend la commande avant votre réponse, le brouillon disparaît de lui-même. Une fois que vous avez confirmé, aucun des deux côtés ne peut modifier la commande tant que la connexion dure.
+- **Combien peuvent attendre.** La connexion d'un client garde jusqu'à 200 commandes en attente, ou le nombre que vous fixez sous **Argent** dans [Valeurs des réglages](https://fdittgen-png.github.io/deskilo/#/settings/values) : **Commandes en attente par connexion**. Quand ce nombre est atteint, la commande suivante n'est pas prise : aucun brouillon n'est créé, et le client lit qu'il peut la renvoyer plus tard. Dès que vous en confirmez ou refusez une, ou que le client en reprend une, il y a de nouveau de la place. Une commande à vérifier compte jusqu'à ce que son brouillon soit confirmé ou retiré.
 - **Dans la démo,** avec le regard **Le propriétaire**, une commande d’Atelier Lumi attend parmi les commandes clients, avec une ligne à choisir.
 
 **Voir aussi:** [Où en est une commande vers un autre serveur](#où-en-est-une-commande-vers-un-autre-serveur) · [Quand une commande indique À vérifier](#quand-une-commande-indique-à-vérifier) · [Ce qui passe entre deux serveurs](#ce-qui-passe-entre-deux-serveurs)
@@ -4215,6 +4216,7 @@ Il s’est passé quelque chose qu’aucun serveur ne peut décider à votre pla
 | Le fournisseur prend les commandes dans une autre devise. | Changez la devise, ou envoyez la commande autrement. |
 | L’autre serveur accepte moins de lignes. | Répartissez la commande en plusieurs. |
 | Le serveur du fournisseur n’a pas pu en faire un brouillon. | Demandez au fournisseur ce qui manque, puis renvoyez-la. |
+| Le fournisseur ne prend pas d'autre commande tant que certaines de celles en attente n'ont pas reçu de réponse. | Renvoyez la commande plus tard, ou demandez au fournisseur. |
 | L’un des côtés est une entreprise réelle, l’autre une entreprise de test. | Connectez-vous au bon côté de l’autre entreprise. |
 | L’autre serveur n’a pas pu lire le message. | Demandez aux deux exploitants de comparer leurs versions, et réglez la commande directement en attendant. |
 
@@ -7678,6 +7680,24 @@ Vous avez dessiné le plan sur une photo et voulez que la pièce apparaisse à t
 
 - Baissez l'opacité pour que la photo de fond d'un étage apparaisse à travers les tables.
 - Remontez-la à 100 % quand les places comptent plus que la pièce.
+
+**Voir aussi:** [Dessiner pièces, tables et places](#dessiner-pièces-tables-et-places)
+
+<!-- anchor: user.workspace.settings.clock -->
+### Régler la date et l’heure d’une entreprise de test
+
+**Public:** Propriétaire
+
+Vous choisissez le jour où se trouve une entreprise de test, pour voir une fin de mois ou un rappel sans attendre. Une vraie entreprise est toujours à l’heure réelle.
+
+1. Activez **Date et heure d’une entreprise de test** dans les fonctions.
+2. Ouvrez **Date et heure de cette entreprise de test** dans les réglages de l’entreprise.
+3. Choisissez une date et une heure, ou appuyez sur **Jour suivant** ou **Début du mois suivant**.
+4. Lisez ce qui va se passer, puis appuyez sur **Appliquer cette date**. Les jours intermédiaires sont parcourus un par un, chacun avec ses tâches.
+5. Si un jour s’arrête, corrigez la cause et appuyez sur **Réessayer ce jour**.
+6. Appuyez sur **Revenir à l’heure réelle** à la fin. Les factures et les réservations gardent leur date.
+
+Tous ceux qui travaillent dans l’entreprise voient la date en haut de chaque page. Une entreprise qui a eu une date choisie reste une entreprise de test.
 
 **Voir aussi:** [Dessiner pièces, tables et places](#dessiner-pièces-tables-et-places)
 

@@ -4194,6 +4194,7 @@ Le serve il diritto **Emettere fatture e riconciliare pagamenti**, e **Ordini cl
 - **Lei conferma ciò che è stato ordinato.** Testo, quantità e prezzo restano come li ha inviati l’acquirente, senza sconto e senza i supplementi che DesKilo altrimenti aggiunge da solo. Se deve valere altro, rifiuti e dica che cosa può offrire.
 - **Vendi come scritto** non lega la riga a nessun Suo articolo; il Suo magazzino quindi non la conta.
 - **Ritirato.** Se l’acquirente ritira l’ordine prima della Sua risposta, la bozza scompare da sola. Dopo la conferma nessuna delle due parti può modificare l’ordine finché dura il collegamento.
+- **Quanti possono attendere.** Il collegamento di un cliente tiene fino a 200 ordini in attesa, o il numero che Lei imposta in **Denaro**, dentro [Valori delle impostazioni](https://fdittgen-png.github.io/deskilo/#/settings/values), come **Ordini in attesa per collegamento**. Quando attendono in tanti, il successivo non viene accettato: non nasce nessuna bozza, e il cliente legge che può inviarlo di nuovo più tardi. Appena ne conferma o rifiuta uno, o il cliente ne ritira uno, c'è di nuovo posto. Un ordine da controllare conta finché la sua bozza non è confermata o tolta.
 - **Nella demo,** con lo sguardo di **Proprietario**, un ordine di Atelier Lumi attende tra gli ordini clienti, con una riga da scegliere.
 
 **Vedere anche:** [A che punto è un ordine verso un altro server](#a-che-punto-è-un-ordine-verso-un-altro-server) · [Quando un ordine dice Da controllare](#quando-un-ordine-dice-da-controllare) · [Che cosa passa tra due server](#che-cosa-passa-tra-due-server)
@@ -4215,6 +4216,7 @@ Le serve il diritto **Emettere fatture e riconciliare pagamenti**, e **Ordini cl
 | Il fornitore accetta ordini in un’altra valuta. | Cambi la valuta, oppure invii l’ordine in altro modo. |
 | L’altro server accetta meno righe. | Divida l’ordine in più ordini. |
 | Il server del fornitore non ha potuto farne una bozza. | Chieda al fornitore che cosa manca, poi lo invii di nuovo. |
+| Il fornitore non accetta altri ordini finché non ha risposto ad alcuni di quelli in attesa. | Invii l'ordine di nuovo più tardi, o chieda al fornitore. |
 | Una parte è un’azienda reale e l’altra di prova. | Si colleghi con la parte giusta dell’altra azienda. |
 | L’altro server non ha potuto leggere il messaggio. | Chieda ai due gestori di confrontare le versioni e intanto chiarisca l’ordine direttamente. |
 
@@ -7678,6 +7680,24 @@ Ha disegnato la piantina sopra una fotografia e vuole che la stanza si veda attr
 
 - Abbassi l'opacità perché la foto di sfondo di un piano si veda attraverso i tavoli.
 - La porti al 100% quando i posti contano più della stanza.
+
+**Vedi anche:** [Disegnare stanze, scrivanie e posti](#disegnare-stanze-scrivanie-e-posti)
+
+<!-- anchor: user.workspace.settings.clock -->
+### Impostare la data e l’ora di un’azienda di prova
+
+**Destinatari:** Proprietario
+
+Lei sceglie il giorno in cui si trova un’azienda di prova, per vedere una fine mese o un sollecito senza aspettare. Un’azienda reale ha sempre l’ora reale.
+
+1. Attivi **Data e ora di un’azienda di prova** nelle funzioni.
+2. Apra **Data e ora di questa azienda di prova** nelle impostazioni dell’azienda.
+3. Scelga una data e un’ora, oppure prema **Giorno dopo** o **Inizio del mese dopo**.
+4. Legga che cosa succederà e prema **Imposta questa data**. I giorni intermedi vengono percorsi uno dopo l’altro, ciascuno con i suoi lavori.
+5. Se un giorno si ferma, corregga la causa e prema **Riprova il giorno**.
+6. Prema **Torna all’ora reale** quando ha finito. Fatture e prenotazioni mantengono la loro data.
+
+Tutti nell’azienda vedono la data in cima a ogni pagina. Un’azienda che ha avuto una data scelta resta di prova.
 
 **Vedi anche:** [Disegnare stanze, scrivanie e posti](#disegnare-stanze-scrivanie-e-posti)
 

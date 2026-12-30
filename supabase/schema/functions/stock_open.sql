@@ -37,9 +37,9 @@ begin
     update public.services set stockable = true where id = r.id and not stockable;
     if r.counted > 0 then
       perform public.stock_apply_lines(p_workspace_id, null, gen_random_uuid(), jsonb_build_array(jsonb_build_object(
-          'item_id', r.id, 'from', v_opening, 'to', v_main, 'quantity', r.counted::text)), 'opening', now(), '{}'::jsonb, 'open');
+          'item_id', r.id, 'from', v_opening, 'to', v_main, 'quantity', r.counted::text)), 'opening', public.business_now(p_workspace_id), '{}'::jsonb, 'open');
     end if;
   end loop;
-  update public.workspaces set stock_initialized_at = now() where id = p_workspace_id;
+  update public.workspaces set stock_initialized_at = public.business_now(p_workspace_id) where id = p_workspace_id;
 end;
 $function$

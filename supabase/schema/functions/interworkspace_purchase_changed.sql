@@ -19,17 +19,17 @@ begin
   select * into s from public.interworkspace_firm(v_order, 'seller');
   select * into b from public.interworkspace_firm(v_order, 'buyer');
   select * into v_theirs from public.interworkspace_changes c where c.order_id = v_order.id and c.side = 'seller' and c.state = 'pending';
-  update public.interworkspace_changes c set state = 'superseded', answered_at = now()
+  update public.interworkspace_changes c set state = 'superseded', answered_at = public.business_now(new.workspace_id)
    where c.order_id = v_order.id and c.side = 'buyer' and c.state = 'pending';
   if new.state = 'cancelled' then
     update public.interworkspace_changes c set state = case c.kind when 'cancel' then 'applied' else 'refused' end,
-      refusal = case c.kind when 'cancel' then '' else 'cancelled' end, answered_by = v_me, answered_at = now() where c.id = v_theirs.id;
+      refusal = case c.kind when 'cancel' then '' else 'cancelled' end, answered_by = v_me, answered_at = public.business_now(new.workspace_id) where c.id = v_theirs.id;
     if s.state <> 'cancelled' then
       v_said := public.interworkspace_say(v_order, 'buyer', 'cancel', null, new.cancel_reason, v_me, null);
     end if;
   else
     if v_theirs.kind = 'revise' and public.interworkspace_agree(v_order, v_theirs.payload, b.terms) then
-      update public.interworkspace_changes c set state = 'applied', answered_by = v_me, answered_at = now(), agreed_by = v_me, agreed_at = now(),
+      update public.interworkspace_changes c set state = 'applied', answered_by = v_me, answered_at = public.business_now(new.workspace_id), agreed_by = v_me, agreed_at = public.business_now(new.workspace_id),
         terms_before = b.terms, terms_after = b.terms where c.id = v_theirs.id;
     end if;
     if s.state <> 'cancelled' and not public.interworkspace_agree(v_order, s.terms, b.terms) then

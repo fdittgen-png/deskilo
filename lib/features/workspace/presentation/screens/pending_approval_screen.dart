@@ -67,7 +67,7 @@ class _PendingApprovalScreenState extends ConsumerState<PendingApprovalScreen> {
     setState(() {
       _checking = false;
       _notUpdated = failed;
-      if (!failed) _lastChecked = ref.read(clockProvider).now();
+      if (!failed) _lastChecked = ref.read(realClockProvider).now();
     });
   }
 

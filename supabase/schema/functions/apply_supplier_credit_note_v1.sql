@@ -92,7 +92,7 @@ begin
   v_settles := least(v_amount, greatest(o.amount_cents - v_paid, 0));
 
   update public.purchase_documents
-     set state = 'approved', decided_by_member_id = v_me, decided_at = now(),
+     set state = 'approved', decided_by_member_id = v_me, decided_at = public.business_now(p_workspace_id),
          submitted_by_member_id = d.submitter_member_id,
          supplier_snapshot = b.supplier_snapshot, recipient_snapshot = b.recipient_snapshot
    where id = d.id;

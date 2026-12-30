@@ -62,7 +62,7 @@ begin
     if coalesce(p_expected_revision, 0) <> 0 then
       raise exception 'a new order has no revision yet' using errcode = '40001';
     end if;
-    v_year := extract(year from (now() at time zone v_tz))::int;
+    v_year := extract(year from (public.business_now(p_workspace_id) at time zone v_tz))::int;
     insert into public.purchase_order_counters (workspace_id, year, last_number)
     values (p_workspace_id, v_year, 1)
     on conflict (workspace_id, year) do update

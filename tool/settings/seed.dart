@@ -2798,6 +2798,25 @@ final List<({SettingSeed row, String since})> settingSeeds = [
     ),
   ),
   (
+    since: 'open_orders_of_a_connection',
+    row: (
+      key: 'sales.open_orders_per_connection',
+      type: 'int',
+      defaultValue: 200,
+      min: 1,
+      max: 10000,
+      unit: '',
+      group: 'business',
+      scopes: ['workspace'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'orders between servers (#5771)',
+      note: 'How many orders of one connection to a business on another server may wait for an answer at the same time. When as many wait, the next one is not taken and the customer can send it again later. A lower number leaves the orders that wait as they are.',
+    ),
+  ),
+  (
     since: 'till_price_registry',
     row: (
       key: 'counter.max_discount_percent',

@@ -4194,6 +4194,7 @@ You need the right **Issue invoices & match payments**, and **Sales orders** and
 - **You confirm what was ordered.** Text, quantity and price stay as the buyer sent them, without a discount and without the charges DesKilo otherwise adds by itself. If something else is to apply, decline and say what you can offer.
 - **Sell it as written** ties the line to no item of yours, so your stock does not count it.
 - **Taken back.** If the buyer takes the order back before you answer, the draft goes away by itself. After you confirmed, neither side can change the order as long as the connection lasts.
+- **How many may wait.** A customer's connection holds up to 200 open orders, or the number you set as **Open orders per connection** under **Money** in [Settings values](https://fdittgen-png.github.io/deskilo/#/settings/values). When as many wait, the next order is not taken: no draft is made, and the customer reads that they can send it again later. Confirm, decline, or let the customer take an order back, and there is room again. An order that has to be looked at counts until its draft is confirmed or removed.
 - **In the demo,** looking through **The owner**, an order of Atelier Lumi waits among the sales orders, with one line to choose for.
 
 **See also:** [Where an order to another server stands](#where-an-order-to-another-server-stands) · [When an order says Please check](#when-an-order-says-please-check) · [What goes between two servers](#what-goes-between-two-servers)
@@ -4215,6 +4216,7 @@ Something happened that no server may decide for you. The order says why, and [W
 | The supplier takes orders in another currency. | Change the currency, or send the order another way. |
 | The other server takes fewer lines. | Split the order into several. |
 | The supplier's server could not make a draft of it. | Ask the supplier what is missing there, then send it again. |
+| The supplier takes no further order until some of the open ones are answered. | Send the order again later, or ask the supplier. |
 | One side is a live business, the other a test business. | Connect with the right side of the other business. |
 | The other server could not read the message. | Ask both operators to compare their versions, and settle the order directly meanwhile. |
 
@@ -7678,6 +7680,24 @@ You drew the plan over a photograph and want the room to show through the furnit
 
 - Lower the opacity so a level's background photo shows through the tables.
 - Turn it up to 100% when the places matter more than the room.
+
+**See also:** [Draw rooms, desks and seats](#draw-rooms-desks-and-seats)
+
+<!-- anchor: user.workspace.settings.clock -->
+### Set the date and time of a test business
+
+**Audience:** Owner
+
+You choose the day a test business stands on, to see a month end or a reminder without waiting for it. A real business always has real time.
+
+1. Switch on **Date and time of a test business** in the features.
+2. Open **Workspace**, **Business**, **Date and time of this test business**.
+3. Pick a date and a time, or press **Next day** or **Start of next month**.
+4. Read what will happen, then press **Set this date**. The days in between are run one after the other, each with its jobs.
+5. If a day stops, repair the cause and press **Try the day again**.
+6. Press **Back to real time** when you are done. Bills and bookings keep the date they have.
+
+Everybody in the business sees the date at the top of each page. A business that ever had a chosen date stays a test business.
 
 **See also:** [Draw rooms, desks and seats](#draw-rooms-desks-and-seats)
 

@@ -77,7 +77,7 @@ class _TaskRecorderScreenState extends ConsumerState<TaskRecorderScreen> {
     final title = typed.isNotEmpty
         ? typed
         : l10n.taskRecorderDefaultName(
-            appFormatOf(context).dateTime(ref.read(clockProvider).now()),
+            appFormatOf(context).dateTime(ref.read(realClockProvider).now()),
           );
     final started =
         scope != null &&
