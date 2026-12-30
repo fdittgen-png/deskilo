@@ -17,19 +17,17 @@ declare
   v_open int[];
   v_rules jsonb;
   v_gran text;
-  v_bound int;
   v_half_minutes numeric;
+  v_two_from date;
 begin
   select w.timezone,
          coalesce((select array_agg(x::int)
                      from jsonb_array_elements_text(w.booking_rules->'open_weekdays') x),
                   array[1,2,3,4,5]),
-         w.booking_rules
-    into v_tz, v_open, v_rules
+         w.booking_rules, w.whole_day_counts_two_from
+    into v_tz, v_open, v_rules, v_two_from
     from public.workspaces w where w.id = p_workspace_id;
   v_gran := v_rules->>'granularity';
-  v_bound := coalesce((v_rules->>'half_boundary_minutes')::int, 720);
-  if v_bound <= 0 or v_bound >= 1440 then v_bound := 720; end if;
   v_half_minutes := greatest(1, coalesce((v_rules->>'half_day_hours')::int, 4)) * 60.0;
 
   return query
@@ -48,22 +46,24 @@ begin
       join public.members mb on mb.id = pr.m and mb.workspace_id = p_workspace_id
   ),
   counted as (
-    select mm.m, mm.p, r as res
+    select mm.m, mm.p, mm.first, r as res
       from mem mm
       join public.reservations r
         on r.member_id = mm.m
        and r.status in ('reserved', 'checked_in', 'completed')
-       and r.starts_at >= mm.ps and r.starts_at < mm.pe
+       -- by halves a booking belongs to the months of its days, by the hour to the one it begins in
+       and r.starts_at < mm.pe and (r.starts_at >= mm.ps or (v_gran is distinct from 'hours' and r.ends_at > mm.ps))
      where public.reservation_counts_for_usage(r, v_rules, v_tz)
        and public.reservation_uses_seat_quota(r)
   ),
   slots as (
-    select c.m, c.p,
-           count(distinct (date_trunc('day', (c.res).starts_at at time zone v_tz)::date,
-             case when extract(hour from (c.res).starts_at at time zone v_tz)::int * 60
-                     + extract(minute from (c.res).starts_at at time zone v_tz)::int < v_bound
-                  then 0 else 1 end))::int as used
-      from counted c group by c.m, c.p
+    select u.m, u.p, sum(u.units)::int as used
+      from (select c.m, c.p, public.day_half_days(d.day, v_two_from, v_rules, min(d.begins), max(d.begins), max(d.ends), sum(d.ends - d.begins)) as units
+              from counted c
+              cross join lateral public.booking_days((c.res).starts_at, (c.res).ends_at, v_tz, v_two_from) d
+             where d.day >= c.first and d.day < c.first + make_interval(months => 1)
+             group by c.m, c.p, d.day) u
+     group by u.m, u.p
   ),
   hours as (
     select d.m, d.p, coalesce(sum(least(2, greatest(1, ceil(d.day_minutes / v_half_minutes)::int))), 0)::int as used

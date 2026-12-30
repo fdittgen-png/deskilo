@@ -174,6 +174,8 @@ List<TemplateFieldSpec> _workspaceColumns() => [
           reason: 'when this space first opened its stock ledger (#4170): history, never a setting'),
       _f('workspace.live_since', 'workspace', TemplateFieldType.date, p: _never,
           reason: 'when this space first went live: history, never a setting'),
+      _f('workspace.whole_day_counts_two_from', 'workspace', TemplateFieldType.date, p: _never,
+          reason: 'the first day that is counted by the time booked on it: kept by the server, never a setting'),
       _f('workspace.vat_regime_confirmed_at', 'identity', TemplateFieldType.date, p: _never,
           reason: 'when the owner last confirmed the VAT regime on its editor (#3703): history, never a setting'),
       _f('workspace.organisation_id', 'workspace', _text, p: _never,

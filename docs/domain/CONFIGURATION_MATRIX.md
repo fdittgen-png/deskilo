@@ -78,6 +78,7 @@ configuration.
 | stock_initialized_at | `workspaces.stock_initialized_at` | E | never — when this business first opened its stock ledger (the old shelf count was imported once, then); written by the server, it is history | — | #4170 | `495_stock_paths` |
 | vat_regime_confirmed_at | `workspaces.vat_regime_confirmed_at` | E | never — when the owner last confirmed the VAT regime on its editor; stamped by the server, it is history | — | #3703 | `737_setup_answer_sources` |
 | live_since | `workspaces.live_since` | E | never — since when this business was live for the first time; kept by the server, it is history, and a copy starts its own life | — | #5435 | `979_decide_alone_on_test_side` |
+| whole_day_counts_two_from | `workspaces.whole_day_counts_two_from` | E | never — the first day that is counted by the time booked on it, so that a whole day uses two half-days; kept by the server for the months before it, and a copy begins with the rule | — | #5801 | `1549_whole_day_money` |
 | organisation_id | `workspaces.organisation_id` | E | never — the organisation this business is a house of on this installation, written by the server; its owners set it up again | — | #4004 | `433_organisations` |
 | created_by, created_at, id | `workspaces.*` | E | never | — | — | — |
 | created_datetime, modified_datetime, company_id, site_id, created_by_user, modified_by_user | system columns | C | never | — | #992 | `system_columns_test` |
