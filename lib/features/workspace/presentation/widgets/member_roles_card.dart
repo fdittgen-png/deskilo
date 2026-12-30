@@ -33,6 +33,7 @@ import '../../domain/member.dart';
 import '../../domain/role_assignment.dart';
 import '../../domain/workspace_permission.dart';
 import '../../domain/workspace_role.dart';
+import '../../providers/member_admin_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../../providers/workspace_roles_providers.dart';
 import '../member_admin_actions.dart';
@@ -50,13 +51,7 @@ String roleRefusalText(AppLocalizations l10n, RoleRefusal refusal) =>
       RoleRefusal.notAssignable => l10n.roleRefusalNotAssignable,
     };
 
-/// Whether [caller] may give anybody any role at all: the owner asks for
-/// the Administrator role, manageRoles gives the workspace's own roles.
-bool canGiveRoles(Member? caller, Set<WorkspacePermission> permissions) =>
-    caller != null &&
-    (caller.actsAsOwner ||
-        permissions.contains(WorkspacePermission.manageRoles));
-
+/// The roles a member holds, and the way to one more.
 class MemberRolesCard extends ConsumerWidget {
   const MemberRolesCard({super.key, required this.member, required this.name});
 
@@ -204,9 +199,7 @@ class MemberRolesCard extends ConsumerWidget {
                   style: theme.textTheme.bodySmall,
                 ),
               )
-            else if (canGiveRoles(me, perms) &&
-                !member.isKiosk &&
-                member.status == MemberStatus.active)
+            else if (ref.watch(memberActionFactsProvider(member)).givesThemARole)
               Padding(
                 padding: const EdgeInsets.only(top: AppSpacing.sm),
                 child: ActionChip(

@@ -5,11 +5,11 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/format_controller.dart';
-import '../../../money/presentation/widgets/consumption_sheet.dart';
 import '../../../money/presentation/widgets/member_billing_tiles.dart';
 import '../../../money/presentation/widgets/negotiation_card.dart';
 import '../../../workspace/domain/booking_policies.dart';
 import '../../../workspace/domain/member.dart';
+import '../../../workspace/domain/member_actions.dart';
 import '../../../workspace/domain/overage_policy.dart';
 import '../../../workspace/domain/site.dart';
 import '../../../workspace/domain/workspace_feature.dart';
@@ -18,11 +18,11 @@ import '../../../workspace/presentation/member_admin_actions.dart';
 import '../../../workspace/presentation/member_customer_capacity.dart';
 import '../../../workspace/presentation/member_einvoice_address_tile.dart';
 import '../../../workspace/presentation/member_vat_treatment.dart';
-import '../../../workspace/presentation/widgets/open_conversation.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import 'member_admin_tiles.dart';
 import 'member_page_context.dart';
 
+/// What the member has left and has shown: carnets, allowance, tax papers.
 List<Widget> _memberMoneyTiles(
   Member m,
   Set<WorkspaceFeature> f,
@@ -59,138 +59,77 @@ List<Widget> _memberMoneyTiles(
       canManage: true,
     ), // #2362
 ];
-List<Widget> memberQuickActions(MemberPageContext c) {
-  final context = c.context;
-  final ref = c.ref;
-  final member = c.member;
-  final name = c.name;
-  final l10n = c.l10n;
-  final perms = c.perms;
-  final email = c.email;
-  final isSelf = c.isSelf;
-  final active = c.active;
-  final canAdmin = c.canAdmin;
-  final onWhatsapp = c.onWhatsapp;
-  final canMessage = c.canMessage;
-  final servicesOn = c.servicesOn;
-  final reportsOn = c.reportsOn;
-  return <Widget>[
-    if (canMessage)
-      FilledButton.tonalIcon(
-        key: const ValueKey('member-page-action-message'),
-        icon: const Icon(Icons.chat_bubble_outline),
-        label: Text(l10n.messagesTitle),
-        onPressed: () =>
-            openDirectConversation(context, ref, memberId: member.id),
-      ),
-    if (onWhatsapp != null)
-      FilledButton.tonalIcon(
-        key: const ValueKey('member-page-action-wa'),
-        icon: const Icon(Icons.chat_outlined),
-        label: Text(l10n.directoryWhatsapp),
-        onPressed: onWhatsapp,
-      ),
-    if (email.isNotEmpty && !isSelf)
-      FilledButton.tonalIcon(
-        key: const ValueKey('member-page-action-email'),
-        icon: const Icon(Icons.mail_outline),
-        label: Text(l10n.memberPageEmailAction),
-        onPressed: () =>
-            c.launch(Uri(scheme: 'mailto', path: email)),
-      ),
-    // #2137 — record_service_charge accepts manageServices too.
-    if (servicesOn &&
-        (canAdmin || perms.contains(WorkspacePermission.manageServices)) &&
-        !member.isKiosk &&
-        active)
-      FilledButton.tonalIcon(
-        key: const ValueKey('member-page-action-service'),
-        icon: const Icon(Icons.room_service_outlined),
-        label: Text(l10n.memberPageAddService),
-        onPressed: () => showConsumptionSheet(
-          context,
-          ref,
-          subjectMemberId: member.id,
-          subjectName: name,
-        ),
-      ),
-    if (reportsOn && canAdmin && !member.isKiosk && active)
-      FilledButton.tonalIcon(
-        key: const ValueKey('member-page-action-agreement'),
-        icon: const Icon(Icons.handshake_outlined),
-        label: Text(l10n.memberSendAgreement),
-        onPressed: () => sendMemberAgreement(context, ref, member, name),
-      ),
-  ];
-}
 
+/// The button of [action] under [key] among the quick actions; none where the page does not offer it.
+List<Widget> _quickAction(MemberPageContext c, MemberAction action, {required Key key}) => [
+  if (c.look(action) case final look?)
+    FilledButton.tonalIcon(key: key, icon: Icon(look.icon), label: Text(look.label), onPressed: look.run),
+];
+
+/// What the viewer may do at once: write, call, record a service, send the agreement.
+List<Widget> memberQuickActions(MemberPageContext c) => <Widget>[
+  ..._quickAction(c, MemberAction.message, key: const ValueKey('member-page-action-message')),
+  if (c.onWhatsapp != null)
+    FilledButton.tonalIcon(
+      key: const ValueKey('member-page-action-wa'),
+      icon: const Icon(Icons.chat_outlined),
+      label: Text(c.l10n.directoryWhatsapp),
+      onPressed: c.onWhatsapp,
+    ),
+  if (c.email.isNotEmpty && !c.isSelf)
+    FilledButton.tonalIcon(
+      key: const ValueKey('member-page-action-email'),
+      icon: const Icon(Icons.mail_outline),
+      label: Text(c.l10n.memberPageEmailAction),
+      onPressed: () => c.launch(Uri(scheme: 'mailto', path: c.email)),
+    ),
+  ..._quickAction(c, MemberAction.service, key: const ValueKey('member-page-action-service')),
+  ..._quickAction(c, MemberAction.agreement, key: const ValueKey('member-page-action-agreement')),
+];
+
+/// How much the member may reserve, with who they are as a customer between the limits and the whole level.
 List<Widget> memberBookingTiles(MemberPageContext c) {
-  final context = c.context;
-  final ref = c.ref;
   final member = c.member;
   final l10n = c.l10n;
-  final perms = c.perms;
-  final policies = c.policies;
-  final isSelf = c.isSelf;
-  final active = c.active;
-  final canAdmin = c.canAdmin;
-  final levelOn = c.levelOn;
   return <Widget>[
-    // #2137 — the booking allowances are also manageReservations'.
-    if ((canAdmin || perms.contains(WorkspacePermission.manageReservations)) &&
-        !isSelf &&
-        !member.isKiosk &&
-        active) ...[
-      MemberManageTile(
-        tileKey: const ValueKey('member-page-reservation-limit'),
-        icon: Icons.stacked_bar_chart_outlined,
-        title: l10n.memberReservationLimitLabel,
-        subtitle: member.maxActiveReservations == null
-            ? (l10n.memberReservationLimitNone)
-            : '${member.maxActiveReservations}',
-        onTap: () => pickMemberReservationLimit(context, ref, member),
+    ...memberActionRow(
+      c,
+      MemberAction.reservationLimit,
+      tileKey: const ValueKey('member-page-reservation-limit'),
+      subtitle: member.maxActiveReservations == null
+          ? l10n.memberReservationLimitNone
+          : '${member.maxActiveReservations}',
+    ),
+    ...memberActionRow(
+      c,
+      MemberAction.simultaneousLimit,
+      tileKey: const ValueKey('member-page-simultaneous'),
+      subtitle: member.maxSimultaneousReservations == null
+          ? l10n.memberPageWorkspaceDefaultValue(BookingPolicies.allowanceFor(null, c.policies))
+          : '${member.maxSimultaneousReservations}',
+    ),
+    // the customer rows stand in this group for whoever sets the allowances
+    if (c.facts.setsAllowances) ..._memberCustomerTiles(c),
+    if (c.look(MemberAction.levelPermission) case final look?)
+      SwitchListTile(
+        key: const ValueKey('member-page-level'),
+        secondary: Icon(look.icon),
+        title: Text(l10n.memberPageLevelTitle),
+        subtitle: Text(look.label),
+        value: member.canReserveLevel,
+        onChanged: (_) => look.run(),
       ),
-      MemberManageTile(
-        tileKey: const ValueKey('member-page-simultaneous'),
-        icon: Icons.splitscreen_outlined,
-        title: l10n.memberSimultaneousLimitLabel,
-        subtitle: member.maxSimultaneousReservations == null
-            ? (l10n.memberPageWorkspaceDefaultValue(
-                BookingPolicies.allowanceFor(null, policies),
-              ))
-            : '${member.maxSimultaneousReservations}',
-        onTap: () => pickMemberSimultaneousLimit(context, ref, member),
-      ),
-      ..._memberCustomerTiles(c),
-      if (levelOn)
-        SwitchListTile(
-          key: const ValueKey('member-page-level'),
-          secondary: Icon(
-            member.canReserveLevel ? Icons.layers : Icons.layers_outlined,
-          ),
-          title: Text(l10n.memberPageLevelTitle),
-          subtitle: Text(
-            member.canReserveLevel
-                ? (l10n.levelPermissionAllowed)
-                : (l10n.levelPermissionDenied),
-          ),
-          value: member.canReserveLevel,
-          onChanged: (_) => toggleMemberLevelPermission(context, ref, member),
-        ),
-    ],
   ];
 }
-
-/// Who the member is as a customer: VAT treatment, business or consumer,
 
 /// Who the member is as a customer: VAT treatment, business or consumer,
 /// e-invoice address and the site their documents carry.
 List<Widget> _memberCustomerTiles(MemberPageContext c) {
-  final invoicer = c.perms.contains(WorkspacePermission.issueInvoices) &&
-      c.features.contains(WorkspaceFeature.invoicing);
+  final invoicer = c.facts.may(WorkspacePermission.issueInvoices) &&
+      c.facts.on(WorkspaceFeature.invoicing);
   return <Widget>[
     // #985 — who this member is for VAT.
-    if (c.canAdmin && c.features.contains(WorkspaceFeature.vatCounterparty))
+    if (c.canAdmin && c.facts.on(WorkspaceFeature.vatCounterparty))
       MemberManageTile(
         tileKey: const ValueKey('member-page-vat-treatment'),
         icon: Icons.account_balance_outlined,
@@ -214,7 +153,7 @@ List<Widget> _memberCustomerTiles(MemberPageContext c) {
     if (invoicer)
       MemberEInvoiceAddressTile(member: c.member),
     // #945 — the site whose address this member's documents carry.
-    if (c.canAdmin && c.features.contains(WorkspaceFeature.multiSite))
+    if (c.canAdmin && c.facts.on(WorkspaceFeature.multiSite))
       MemberManageTile(
         tileKey: const ValueKey('member-page-home-site'),
         icon: Icons.location_city_outlined,
@@ -234,46 +173,29 @@ List<Widget> _memberCustomerTiles(MemberPageContext c) {
   ];
 }
 
+/// What the member has, pays and agreed on.
 List<Widget> memberBillingTiles(MemberPageContext c) {
-  final context = c.context;
-  final ref = c.ref;
   final member = c.member;
-  final name = c.name;
   final l10n = c.l10n;
-  final features = c.features;
-  final perms = c.perms;
-  final active = c.active;
-  final isOwner = c.isOwner;
-  final negotiationVisible = c.negotiationVisible;
   return <Widget>[
-    ..._memberMoneyTiles(member, features, perms),
-    if (isOwner && !member.isKiosk)
-      MemberManageTile(
-        tileKey: const ValueKey('member-page-subscription'),
-        icon: Icons.percent,
-        title: l10n.memberSubscriptionLabel,
-        subtitle: subscriptionText(l10n, appFormatOf(context), member.subscriptionPct),
-        onTap: () => pickMemberSubscription(context, ref, member),
-      ),
-    if (isOwner && !member.isKiosk && active)
-      MemberManageTile(
-        tileKey: const ValueKey('member-page-overage'),
-        icon: member.overagePolicy == OveragePolicy.blocked
-            ? Icons.speed_outlined
-            : Icons.speed,
-        title: l10n.memberOveragePolicyLabel,
-        subtitle: switch (member.overagePolicy) {
-          OveragePolicy.blocked => l10n.overagePolicyBlocked,
-          OveragePolicy.payg => l10n.overagePolicyPayg,
-          OveragePolicy.package => l10n.overagePolicyPackage,
-        },
-        onTap: () => pickMemberOveragePolicy(context, ref, member),
-      ),
-    if (negotiationVisible && !member.isKiosk && active)
-      MemberNegotiationTile(
-        memberId: member.id,
-        memberName: name,
-        isOwner: isOwner,
-      ),
+    ..._memberMoneyTiles(member, c.facts.features, c.facts.rights),
+    ...memberActionRow(
+      c,
+      MemberAction.subscription,
+      tileKey: const ValueKey('member-page-subscription'),
+      subtitle: subscriptionText(l10n, appFormatOf(c.context), member.subscriptionPct),
+    ),
+    ...memberActionRow(
+      c,
+      MemberAction.overage,
+      tileKey: const ValueKey('member-page-overage'),
+      subtitle: switch (member.overagePolicy) {
+        OveragePolicy.blocked => l10n.overagePolicyBlocked,
+        OveragePolicy.payg => l10n.overagePolicyPayg,
+        OveragePolicy.package => l10n.overagePolicyPackage,
+      },
+    ),
+    if (c.offers(MemberAction.negotiation))
+      MemberNegotiationTile(memberId: member.id, memberName: c.name, isOwner: c.isOwner),
   ];
 }
