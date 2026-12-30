@@ -823,4 +823,4 @@ grant execute on function public.workspace_day_run_v1(uuid) to authenticated;
 
 alter publication supabase_realtime add table public.workspace_clocks;
 
-select public.set_deskilo_schema_version(1527);
+select public.set_deskilo_schema_version(1528);

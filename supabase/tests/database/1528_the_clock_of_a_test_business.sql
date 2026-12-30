@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- 1527: a test business stands on a date its owner chose. The time itself, who may, what is refused, the days with their jobs,
+-- 1528: a test business stands on a date its owner chose. The time itself, who may, what is refused, the days with their jobs,
 -- going back, the numbers and the closed period, the header of the app. Rolled back.
 begin;
 select no_plan();
