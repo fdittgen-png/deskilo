@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/cache/cache_store.dart';
+import '../../../core/push/push_providers.dart';
 import '../../../core/storage/active_workspace_store.dart';
 import '../../../core/trace/trace_logger.dart';
 import 'auth_providers.dart';
@@ -40,6 +43,9 @@ import 'auth_providers.dart';
 /// entries that remember where they were are cleared before the session
 /// ends, while the account can still be named. The server default
 /// (`profiles.default_workspace_id`) stays: it is theirs, on their row.
+///
+/// This device is taken off every server that notifies it, while the
+/// sessions it needs for that still stand.
 Future<void> signOutAndForget(WidgetRef ref) async {
   CacheSession.instance.invalidate();
   final account = ref.read(authRepositoryProvider).currentUserId;
@@ -61,5 +67,15 @@ Future<void> signOutAndForget(WidgetRef ref) async {
           .warn('cache', 'sign-out sweep failed', error: e, stackTrace: st);
     }
   }
-  await ref.read(authRepositoryProvider).signOut();
+  final auth = ref.read(authRepositoryProvider);
+  final push = ref.read(pushRegistrationProvider);
+  await push.signingOut();
+  var left = false;
+  try {
+    await auth.signOut();
+    left = true;
+  } finally {
+    // the person is still here, so this device goes back on their servers
+    if (!left) unawaited(push.signedIn());
+  }
 }

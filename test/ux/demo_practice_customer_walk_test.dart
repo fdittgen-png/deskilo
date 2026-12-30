@@ -69,7 +69,7 @@ void main() {
     expect(practice.name, 'Lindner Beratung');
     expect(practice.takesInquiries, isTrue);
     final publication = await container
-        .read(publicationRepositoryProvider)
+        .read(publicationRepositoryProvider(practice.id))
         .ownPage(practice.id);
     expect(publication['published'], isTrue);
     expect((publication['document'] as Map)['name'], practice.name);

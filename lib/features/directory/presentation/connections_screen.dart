@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/backend/connected_installation_providers.dart';
 import '../../../core/backend/connected_installations.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/push/push_providers.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/board/board_tools.dart';
@@ -128,14 +129,13 @@ class _ConnectionTile extends ConsumerWidget {
     }
 
     Future<void> disconnect() async {
+      final pool = ref.read(connectedInstallationsProvider);
       final ok = await runGuarded(
         context,
         domain: 'account',
         message: 'disconnect installation failed',
         errorText: l.portalConnectionFailed,
-        action: () => ref
-            .read(connectedInstallationsProvider)
-            .disconnect(source),
+        action: () => ref.read(pushRegistrationProvider).leave(source, () => pool.disconnect(source)),
       );
       if (ok && context.mounted) {
         ref.invalidate(connectedSourcesProvider);

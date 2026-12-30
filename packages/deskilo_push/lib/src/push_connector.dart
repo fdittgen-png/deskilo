@@ -28,6 +28,11 @@ abstract class PushConnector {
   /// deliberately asked for notifications; a start never prompts. Answers
   /// whether notifications are allowed.
   Future<bool> register({bool ask = false});
+
+  /// Gives up the address of this device, so that nothing sent to it arrives
+  /// any more, and asks for another one, which comes through the
+  /// `onNewEndpoint` of [initialize]. Throws when the address still stands.
+  Future<void> renewAddress();
 }
 
 /// What a connector reports when something goes wrong: the app hands

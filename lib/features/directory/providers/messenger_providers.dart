@@ -10,6 +10,7 @@ import '../../../core/net/net_timeouts.dart';
 import '../../../core/settings/messaging_windows.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../auth/providers/auth_providers.dart';
+import '../../workspace/providers/business_server_providers.dart';
 import '../application/messenger_actions.dart';
 import '../data/supabase_messenger_repository.dart';
 import '../domain/inbox_composition.dart';
@@ -256,10 +257,11 @@ Future<List<HostRosterEntry>> hostRoster(
     .watch(messengerRepositoryProvider(source: source))
     .hostRoster(workspace);
 
-/// The space's Inquiries view: what outside people wrote to it.
+/// The space's Inquiries view: what outside people wrote to it, on its own server.
 @riverpod
-Future<List<InquirySummary>> workspaceInquiries(Ref ref, String workspace) =>
-    ref.watch(messengerRepositoryProvider()).workspaceInquiries(workspace);
+Future<List<InquirySummary>> workspaceInquiries(Ref ref, String workspace) => ref
+    .watch(messengerRepositoryProvider(source: ref.watch(businessSourceProvider(workspace))))
+    .workspaceInquiries(workspace);
 
 /// #2216 — the signed-in account, which a group mention names.
 @riverpod

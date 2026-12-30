@@ -76,24 +76,29 @@ HalfDayCount _countOf(FakeWorkspaceRepository workspaces, _Built built) {
   );
 }
 
-/// The half-days of the month [period] the bookings [some] use, judged [among] all the person holds.
+/// From a day before the month [period] to a day after it, on the clock of the business. A booking counts on its own days,
+/// and whether one outside the working hours counts is judged by the others of the day it begins on: nothing further away
+/// changes the month.
+({DateTime from, DateTime until}) _around(String period, WorkspaceCalendar calendar) {
+  final first = DateTime.parse('$period-01');
+  return (from: calendar.at(first.year, first.month, 0), until: calendar.at(first.year, first.month + 1, 2));
+}
+
+/// The half-days of the month [period] the bookings [some] use, judged [among] all the person holds around it.
 int _halfDaysIn(HalfDayCount count, String period, Iterable<CountedBooking> some, List<CountedBooking> among) => [
   for (final MapEntry(key: day, value: units) in count.byDay(some, among: among).entries)
     if (yearMonth(day.year, day.month) == period) units,
 ].fold(0, (sum, units) => sum + units);
 
 /// What the active accessories of the seats in [held] cost in [period]: each seat for the half-days it was used, as
-/// member_statement counts them; nothing where the space keeps no [registry] or has the supplements switched off.
-int _accessoryCents(FakeWorkspaceRepository workspaces, FakeAccessoryRepository? registry, _Built built,
-    String period, List<(String?, CountedBooking)> held) {
-  final workspaceId = built.id;
-  if (registry == null || !_switchedOn(workspaces, workspaceId, const ['accessorySupplements'])) return 0;
+/// member_statement counts them by [count].
+int _accessoryCents(FakeAccessoryRepository registry, String workspaceId, HalfDayCount count, String period,
+    List<(String?, CountedBooking)> held) {
   final costs = {
     for (final a in registry.accessories)
       if (a.active && a.workspaceId == workspaceId) a.id: a.supplementCents,
   };
   final all = [for (final (_, booking) in held) booking];
-  final count = _countOf(workspaces, built);
   return [
     for (final seat in {for (final (seat, _) in held) ?seat})
       _halfDaysIn(count, period, [
@@ -126,10 +131,15 @@ DemoStatementSource demoStatementSource(
   Iterable<Reservation> held(String memberId) => reservations.reservations.where((r) =>
       r.memberId == memberId &&
       const {ReservationStatus.reserved, ReservationStatus.checkedIn, ReservationStatus.completed}.contains(r.status));
-  // The same as bookings to count, each with its seat.
-  List<(String?, CountedBooking)> counted(String memberId) => [
-    for (final r in held(memberId)) (r.seatId, (start: r.startsAt, end: r.endsAt, usesHalfDays: true)),
-  ];
+  // Those around the month [period] as bookings to count, each with its seat.
+  List<(String?, CountedBooking)> counted(String memberId, String period, HalfDayCount count) {
+    final (:from, :until) = _around(period, count.calendar);
+    return [
+      for (final r in held(memberId))
+        if (r.startsAt.isBefore(until) && r.endsAt.isAfter(from))
+          (r.seatId, (start: r.startsAt, end: r.endsAt, usesHalfDays: true)),
+    ];
+  }
 
   return (
     months: DemoMemberMonths(workspaces),
@@ -156,12 +166,17 @@ DemoStatementSource demoStatementSource(
     },
     // Each day by the time booked on it, on the space's clock.
     usedHalfDays: (memberId, period) {
-      final all = [for (final (_, booking) in counted(memberId)) booking];
-      return _halfDaysIn(_countOf(workspaces, built), period, all, all);
+      final count = _countOf(workspaces, built);
+      final all = [for (final (_, booking) in counted(memberId, period, count)) booking];
+      return _halfDaysIn(count, period, all, all);
     },
     dealsOn: () => _switchedOn(workspaces, workspaceId, const ['priceNegotiations', 'moneyTab']),
-    accessoryCents: (memberId, period) =>
-        _accessoryCents(workspaces, accessories, built, period, counted(memberId)),
+    // Nothing where the space keeps no accessories or has their supplements switched off.
+    accessoryCents: (memberId, period) {
+      if (accessories == null || !_switchedOn(workspaces, workspaceId, const ['accessorySupplements'])) return 0;
+      final count = _countOf(workspaces, built);
+      return _accessoryCents(accessories, workspaceId, count, period, counted(memberId, period, count));
+    },
     // The month's live credit uses (0237 member_credit_uses_in_period).
     creditHalfDays: (memberId, period) {
       bool inMonth(DateTime at) {
