@@ -42,7 +42,9 @@ begin
 end
 $function$;
 comment on function public.business_job_serves(uuid) is 'Whether this run of a job works for a business: the run of the server leaves out who stands on a chosen date, a run for one business knows only that one.';
-revoke execute on function public.business_job_for(), public.business_job_now(), public.business_job_serves(uuid) from public, anon, authenticated;
+revoke execute on function public.business_job_for() from public, anon, authenticated;
+revoke execute on function public.business_job_now() from public, anon, authenticated;
+revoke execute on function public.business_job_serves(uuid) from public, anon, authenticated;
 
 -- ── 2. the nine jobs ─────────────────────────────────────────────────────────────────────────────────────────────────
 select pg_temp.patch('session_attendance_close_tick', array[
@@ -130,6 +132,7 @@ select pg_temp.patch('maintenance_run_keep', array[
   -- two runs of one job at once keep$a$]]);
 
 -- ── 3. the minutes of a business ─────────────────────────────────────────────────────────────────────────────────────
+-- audience: all row readers
 alter table public.workspace_clocks add column jobs_at timestamptz;
 comment on column public.workspace_clocks.jobs_at is 'The minute of the business up to which its jobs by the minute and the hour have run.';
 create function public.workspace_clocks_jobs_follow() returns trigger
@@ -164,7 +167,7 @@ comment on function public.business_minute_on(timestamptz, integer, integer) is 
 create function public.business_next_minute(p_workspace_id uuid, p_after timestamptz, p_until timestamptz) returns timestamptz
 language sql stable security definer set search_path to 'public' as $function$
   -- What can fall due is read from the rows. An hour is looked back, because a job of the hour comes up to an hour after what it is for.
-  with span as (select p_after - interval '1 hour' as low, p_until as high),
+  with span as (select p_after - make_interval(hours => 1) as low, p_until as high),
   days as (select d::timestamp at time zone z as at from (select public.workspace_zone(p_workspace_id)) t(z), span,
              generate_series((low at time zone z)::date, (high at time zone z)::date, '1 day') d),
   rules as (select x.service_id, (r ->> 'min_participants')::integer as least_, make_interval(hours => (r ->> 'min_check_hours')::integer) as before
@@ -260,7 +263,7 @@ declare
   v_now jsonb;
 begin
   loop
-    v_at := case when v_again then v_at + interval '1 minute' else public.business_next_minute(p_workspace_id, v_at, p_until) end;
+    v_at := case when v_again then v_at + make_interval(mins => 1) else public.business_next_minute(p_workspace_id, v_at, p_until) end;
     exit when v_at is null or v_at > p_until;
     v_now := public.business_minute_run(p_workspace_id, v_at, v_at, p_stops);
     -- The timetable counts each entry it looked at, also when nothing was new. A notice that is told makes nothing else due, but a run
@@ -305,9 +308,14 @@ begin
 end
 $function$;
 comment on function public.business_minutes_tick() is 'Every minute: the jobs by the minute and the hour for each business that stands on a chosen date, by its time.';
-revoke execute on function public.workspace_clocks_jobs_follow(), public.business_minute_jobs(), public.business_minute_on(timestamptz, integer, integer),
-  public.business_next_minute(uuid, timestamptz, timestamptz), public.business_minute_job(text), public.business_minute_run(uuid, timestamptz, timestamptz, boolean),
-  public.business_minutes_run(uuid, timestamptz, timestamptz, boolean, jsonb), public.business_minutes_tick() from public, anon, authenticated;
+revoke execute on function public.workspace_clocks_jobs_follow() from public, anon, authenticated;
+revoke execute on function public.business_minute_jobs() from public, anon, authenticated;
+revoke execute on function public.business_minute_on(timestamptz, integer, integer) from public, anon, authenticated;
+revoke execute on function public.business_next_minute(uuid, timestamptz, timestamptz) from public, anon, authenticated;
+revoke execute on function public.business_minute_job(text) from public, anon, authenticated;
+revoke execute on function public.business_minute_run(uuid, timestamptz, timestamptz, boolean) from public, anon, authenticated;
+revoke execute on function public.business_minutes_run(uuid, timestamptz, timestamptz, boolean, jsonb) from public, anon, authenticated;
+revoke execute on function public.business_minutes_tick() from public, anon, authenticated;
 
 -- ── 4. what the comparison found ───────────────────────────────────────────────────────────────────────────────────
 -- A decision learns its business from its event, in a trigger: the moment is asked for after that, before it nobody's clock is found.

@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.business_next_minute(p_workspace_id uuid, p_af
  SET search_path TO 'public'
 AS $function$
   -- What can fall due is read from the rows. An hour is looked back, because a job of the hour comes up to an hour after what it is for.
-  with span as (select p_after - interval '1 hour' as low, p_until as high),
+  with span as (select p_after - make_interval(hours => 1) as low, p_until as high),
   days as (select d::timestamp at time zone z as at from (select public.workspace_zone(p_workspace_id)) t(z), span,
              generate_series((low at time zone z)::date, (high at time zone z)::date, '1 day') d),
   rules as (select x.service_id, (r ->> 'min_participants')::integer as least_, make_interval(hours => (r ->> 'min_check_hours')::integer) as before

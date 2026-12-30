@@ -13,7 +13,7 @@ declare
   v_now jsonb;
 begin
   loop
-    v_at := case when v_again then v_at + interval '1 minute' else public.business_next_minute(p_workspace_id, v_at, p_until) end;
+    v_at := case when v_again then v_at + make_interval(mins => 1) else public.business_next_minute(p_workspace_id, v_at, p_until) end;
     exit when v_at is null or v_at > p_until;
     v_now := public.business_minute_run(p_workspace_id, v_at, v_at, p_stops);
     -- The timetable counts each entry it looked at, also when nothing was new. A notice that is told makes nothing else due, but a run

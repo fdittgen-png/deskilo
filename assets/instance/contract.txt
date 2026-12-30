@@ -6003,7 +6003,7 @@ routine public.business_minute_job(p_job text) -> integer | function | definer |
 routine public.business_minute_jobs() -> TABLE(job text, place integer, every integer, minute integer) | function | invoker | immutable | exec:service_role | body:4fcb0eee7376
 routine public.business_minute_on(p_at timestamp with time zone, p_every integer, p_minute integer) -> timestamp with time zone | function | invoker | immutable | exec:service_role | body:a74a1a004083
 routine public.business_minute_run(p_workspace_id uuid, p_minute timestamp with time zone, p_at timestamp with time zone, p_stops boolean) -> jsonb | function | definer | volatile | exec:service_role | body:55b2085e672e
-routine public.business_minutes_run(p_workspace_id uuid, p_from timestamp with time zone, p_until timestamp with time zone, p_stops boolean, p_made jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:34b3d1a0572d
+routine public.business_minutes_run(p_workspace_id uuid, p_from timestamp with time zone, p_until timestamp with time zone, p_stops boolean, p_made jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:9a9094a1024a
 routine public.business_minutes_tick() -> integer | function | definer | volatile | exec:service_role | body:7d1d6460b6a3
 routine public.business_moment_stamp() -> trigger | function | definer | volatile | exec:service_role | body:0e6ee4c04367
 routine public.business_move_agree_v1(p_workspace_id uuid, p_place jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:50a51cd2a0f0
@@ -6070,7 +6070,7 @@ routine public.business_moved_settled(o business_outbox, p_outcome text) -> json
 routine public.business_moved_tell(p_rooms uuid[], p_address text) -> void | function | definer | volatile | exec: | body:5b6e3aca89d5
 routine public.business_moved_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:a42925c73a0d
 routine public.business_name_kept(p_business uuid) -> text | function | definer | stable | exec: | body:75583b605a21
-routine public.business_next_minute(p_workspace_id uuid, p_after timestamp with time zone, p_until timestamp with time zone) -> timestamp with time zone | function | definer | stable | exec:service_role | body:ba314f81fb95
+routine public.business_next_minute(p_workspace_id uuid, p_after timestamp with time zone, p_until timestamp with time zone) -> timestamp with time zone | function | definer | stable | exec:service_role | body:e22cbf1292fc
 routine public.business_now(p_workspace_id uuid) -> timestamp with time zone | function | definer | stable | exec:service_role | body:d766ce78691f
 routine public.business_old_files(p_rooms uuid[]) -> TABLE(bucket text, name text) | function | definer | stable | exec: | body:423fd38b5491
 routine public.business_old_files_claim_v1(p_lease_seconds integer) -> TABLE(lease_token uuid, files jsonb) | function | definer | volatile | exec:service_role | body:df3c3da3ae1f

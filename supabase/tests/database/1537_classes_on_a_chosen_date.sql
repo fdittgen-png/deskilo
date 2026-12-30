@@ -22,7 +22,7 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
 insert into public.workspaces (id, name, environment, country_code, currency_code, timezone, created_by, street, city, postal_code, vat_regime, vat_id, legal_id, vat_regime_confirmed_at, feature_flags, role_permissions, booking_rules)
 select pg_temp.u(100 + n), 'Same', 'dev', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '1 Synthetic Street', 'Capital', '1000', 'vat_registered', 'FR40303265045', '30326504500014', now(),
   '{"systemDate": true, "invoicing": true, "standaloneInvoicing": true, "onlinePayments": true, "invoiceCreditNotes": true, "services": true, "sessions": true, "sessionPasses": true, "sessionNotices": true, "sessionAppointments": true, "sessionRequests": true, "autoCheckInOut": true, "stockManagement": true, "stockCounts": true, "stockCycleCounts": true}',
-  '{"member": ["makeReservations"]}', '{"granularity": "minutes_30"}' from generate_series(1, 2) n;
+  '{"member": ["makeReservations"]}', '{"granularity": "minutes_30", "open_weekdays": [1, 2, 3, 4, 5, 6, 7], "work_start_minutes": 0, "work_end_minutes": 1440}' from generate_series(1, 2) n;
 update public.workspaces set vat_regime_confirmed_at = now() where id in (pg_temp.u(101), pg_temp.u(102));
 delete from public.validation_policies where workspace_id in (pg_temp.u(101), pg_temp.u(102));
 insert into public.vat_rates (id, workspace_id, label, percent, category, is_default, active, valid_from) select pg_temp.u(600 + w), pg_temp.u(100 + w), 'Synthetic standard', 20, 'S', true, true, '2000-01-01' from generate_series(1, 2) w on conflict do nothing;
