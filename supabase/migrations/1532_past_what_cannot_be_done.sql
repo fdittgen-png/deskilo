@@ -234,4 +234,4 @@ select pg_temp.patch('public.session_notices_dispatch(integer)', array[
     v_ending := (v_passes ->> 'queued')::int;
     v_failures := v_failures || (v_passes -> 'failures');$b$]]);
 
-select public.set_deskilo_schema_version(1531);
+select public.set_deskilo_schema_version(1532);
