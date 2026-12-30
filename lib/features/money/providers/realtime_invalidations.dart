@@ -158,7 +158,7 @@ final moneyInvalidations = [
       purchaseApprovalDetailProvider,
       purchaseDecisionProvider,
       supplierBalancesProvider,
-      supplierPayablesPageProvider,
+      toPayProvider,
       purchaseExchangeRateProvider,
       supplierCreditsProvider,
     ],
@@ -171,7 +171,7 @@ final moneyInvalidations = [
   // Money a supplier paid back changes what the credit note still has.
   InvalidationContribution(
     const ['purchase_supplier_refunds'],
-    [bankWorkListProvider, purchasesProvider, purchaseDetailProvider, supplierBalancesProvider, supplierCreditsProvider],
+    [bankWorkListProvider, purchasesProvider, purchaseDetailProvider, supplierBalancesProvider, supplierCreditsProvider, toPayProvider],
   ),
   // An open answer of the month's check names takings the bank has not paid: it is asked for again.
   InvalidationContribution(const ['bank_statement_lines', 'till_card_matches'], [periodCheckChangeProvider]),
@@ -187,7 +187,7 @@ final moneyInvalidations = [
       purchaseDetailProvider,
       payablesProvider,
       supplierBalancesProvider,
-      supplierPayablesPageProvider,
+      toPayProvider,
     ],
   ),
   InvalidationContribution(

@@ -15,6 +15,7 @@ import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/purchase.dart';
 import '../../domain/purchase_status.dart';
+import '../../domain/to_pay.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/purchase_providers.dart';
 import '../../providers/supplier_balance_provider.dart';
@@ -57,16 +58,16 @@ String? payableLiveText(AppLocalizations l10n, PurchaseObligation o, {bool filmi
     ? liveDecisionText(l10n, o.own?.rule, o.own?.live ?? noDecisionWaits, filming: filming)
     : null;
 
-/// The To-pay list: what the space still owes for approved purchases, one
-/// group per kind of creditor. A row opens the document behind it.
-class PurchasePayablesView extends ConsumerWidget {
+/// The To-pay page: what the space still owes for approved purchases, one group per kind of creditor with its total, and
+/// what is paid under a heading of its own that is closed at first. A row opens the document behind it, where a payment
+/// can be taken back; the bill then stands among the open ones again.
+class PurchasePayablesView extends StatelessWidget {
   const PurchasePayablesView({
     required this.workspaceId,
     required this.onOpen,
     this.canPay = false,
     this.canOffset = false,
-    this.supplierRows,
-    this.onPayablesChanged,
+    this.supplierId,
     super.key,
   });
 
@@ -80,128 +81,22 @@ class PurchasePayablesView extends ConsumerWidget {
   /// The signed-in person may also settle an invoice (issueInvoices).
   final bool canOffset;
 
-  /// A supplier-scoped page assembled by the explicit-continuation reader.
-  /// Null keeps the existing workspace-wide list.
-  final List<PayableRow>? supplierRows;
-  final VoidCallback? onPayablesChanged;
-
-  Future<void> _offset(
-    BuildContext context,
-    WidgetRef ref,
-    PurchaseObligation claim,
-  ) async {
-    final saved = await showOffsetDialog(context, workspaceId, claim);
-    ref
-      ..invalidate(payablesProvider(workspaceId))
-      ..invalidate(supplierBalancesProvider(workspaceId))
-      ..invalidate(supplierPayablesPageProvider);
-    onPayablesChanged?.call();
-    if (saved != true || !context.mounted) return;
-    ref.invalidate(invoiceMatchesProvider);
-    AppSnack.success(context, context.l10n.purchasesOffsetSaved);
-  }
-
-  Future<void> _pay(
-    BuildContext context,
-    WidgetRef ref,
-    PurchaseObligation claim,
-  ) async {
-    final saved = await showReimbursementDialog(context, workspaceId, claim);
-    // Saved or not, the claim is read again: a lost answer may have landed.
-    ref
-      ..invalidate(payablesProvider(workspaceId))
-      ..invalidate(supplierBalancesProvider(workspaceId))
-      ..invalidate(supplierPayablesPageProvider);
-    onPayablesChanged?.call();
-    if (saved != true || !context.mounted) return;
-    AppSnack.success(context, context.l10n.purchasesPaySaved);
-  }
+  /// The only supplier shown, on the page of a supplier; null shows members and suppliers.
+  final String? supplierId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final payables = supplierRows == null
-        ? ref.watch(payablesProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider))
-        : AsyncValue.data(supplierRows!);
-    final names = ref.watch(memberLabelsProvider);
-    final filming = ref.watch(recordingPrivacyProvider);
-    final rows = payables.value;
-    if (rows == null) {
-      // A failed read is said, never shown as nothing owed.
-      return payables.hasError
-          ? ReadFailureBanner(
-              error: payables.error!,
-              onRetry: () => ref.invalidate(payablesProvider(workspaceId)),
-            )
-          : const LoadingView();
-    }
-    Widget group(String title, CreditorKind kind) {
-      final mine = [
-        for (final r in rows)
-          if (r.obligation.creditorKind == kind) r,
-      ];
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title, style: theme.textTheme.titleSmall),
-          if (mine.isEmpty)
-            Text(
-              l10n.purchasesOwedEmpty,
-              key: ValueKey('payables-empty-${kind.wire}'),
-            ),
-          for (final r in mine)
-            ListTile(
-              key: ValueKey('payable-${r.obligation.id}'),
-              contentPadding: EdgeInsets.zero,
-              title: Text(
-                l10n.purchasesClaimOwedTo(
-                  r.obligation.creditorName ??
-                      names[r.obligation.creditorId] ??
-                      l10n.seatDayMine,
-                ),
-              ),
-              subtitle: Text(
-                [
-                  purchaseKindLabel(l10n, r.purchase.kind),
-                  if (r.purchase.category.isNotEmpty) r.purchase.category,
-                  claimStatusLabel(l10n, r.obligation, appFormatOf(context)),
-                  if (payableWaits(r.obligation)) decisionWaitingText(l10n, r.obligation.own!.waits, filming: filming),
-                  ?payableLiveText(l10n, r.obligation, filming: filming),
-                ].join(' · '),
-              ),
-              trailing: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    appFormatOf(context).moneyIn(r.obligation.currency).formatMinor(r.obligation.amountCents),
-                  ),
-                  if (canPay && r.obligation.payable && r.obligation.stepAllowed)
-                    IconButton(
-                      key: ValueKey('payable-pay-${r.obligation.id}'),
-                      tooltip: ownActionLabel(l10n, l10n.purchasesPayAction, r.obligation.own?.rule),
-                      icon: const Icon(Icons.payments_outlined),
-                      onPressed: () => _pay(context, ref, r.obligation),
-                    ),
-                  if (canPay &&
-                      canOffset &&
-                      r.obligation.payable &&
-                      r.obligation.offsetAllowed &&
-                      r.obligation.creditorKind == CreditorKind.member)
-                    IconButton(
-                      key: ValueKey('payable-offset-${r.obligation.id}'),
-                      tooltip: ownActionLabel(l10n, l10n.purchasesOffsetAction, r.obligation.own?.offsetRule),
-                      icon: const Icon(Icons.swap_horiz),
-                      onPressed: () => _offset(context, ref, r.obligation),
-                    ),
-                ],
-              ),
-              onTap: () => onOpen(r.purchase.id),
-            ),
-        ],
-      );
-    }
-
+    Widget list(ToPayList list, CreditorKind? kind) => _ToPayRows(
+      // another list starts at its first page again
+      key: ValueKey((workspaceId, supplierId, list, kind)),
+      workspaceId: workspaceId,
+      question: (list: list, kind: kind, supplierId: supplierId),
+      canPay: canPay,
+      canOffset: canOffset,
+      onOpen: onOpen,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -212,11 +107,190 @@ class PurchasePayablesView extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.md),
-        if (supplierRows == null) ...[
-          group(l10n.purchasesOwedMembers, CreditorKind.member),
+        if (supplierId == null) ...[
+          Text(l10n.purchasesOwedMembers, style: theme.textTheme.titleSmall),
+          list(ToPayList.open, CreditorKind.member),
           const SizedBox(height: AppSpacing.md),
         ],
-        group(l10n.purchasesOwedSuppliers, CreditorKind.supplier),
+        Text(l10n.purchasesOwedSuppliers, style: theme.textTheme.titleSmall),
+        list(ToPayList.open, CreditorKind.supplier),
+        const SizedBox(height: AppSpacing.md),
+        // its rows are built, and so read, only while it is open
+        ExpansionTile(
+          key: const ValueKey('payables-paid'),
+          tilePadding: EdgeInsets.zero,
+          title: Text(l10n.toPayPaidHeading, style: theme.textTheme.titleSmall),
+          children: [list(ToPayList.paid, supplierId == null ? null : CreditorKind.supplier)],
+        ),
+      ],
+    );
+  }
+}
+
+/// One of the lists of the To-pay page: the total of the open ones, the rows read so far, and the button that reads on.
+class _ToPayRows extends ConsumerStatefulWidget {
+  const _ToPayRows({
+    required this.workspaceId,
+    required this.question,
+    required this.canPay,
+    required this.canOffset,
+    required this.onOpen,
+    super.key,
+  });
+
+  final String workspaceId;
+  final ToPayQuestion question;
+  final bool canPay;
+  final bool canOffset;
+  final void Function(String purchaseId) onOpen;
+
+  @override
+  ConsumerState<_ToPayRows> createState() => _ToPayRowsState();
+}
+
+/// Holds how many pages the person asked for.
+class _ToPayRowsState extends ConsumerState<_ToPayRows> {
+  var _pages = 1;
+
+  bool get _paid => widget.question.list == ToPayList.paid;
+
+  /// The word that tells the keys of this list from those of the others.
+  String get _name => _paid ? 'paid' : (widget.question.kind?.wire ?? 'all');
+
+  /// Opens [dialog] for a claim, then reads again what a payment changes, saved or not: a lost answer may have landed.
+  /// Says [saved] when it was.
+  Future<void> _settle(Future<bool?> Function() dialog, String saved, {bool invoices = false}) async {
+    final done = await dialog();
+    if (!mounted) return;
+    ref
+      ..invalidate(payablesProvider(widget.workspaceId))
+      ..invalidate(supplierBalancesProvider(widget.workspaceId))
+      ..invalidate(toPayProvider);
+    if (done != true) return;
+    if (invoices) ref.invalidate(invoiceMatchesProvider);
+    AppSnack.success(context, saved);
+  }
+
+  /// What is owed in all in one currency, also on pages not read yet; an amount nobody could read makes it unknown.
+  Widget _total(ToPayTotal total) {
+    final l10n = context.l10n;
+    final money = appFormatOf(context).moneyIn(total.currency);
+    return Text(
+      switch ((total.remainingCents, total.heldCents ?? 0)) {
+        (null, _) => l10n.toPayTotalUnknown(total.currency),
+        (final left?, 0) => l10n.toPayTotal(money.formatMinor(left)),
+        (final left?, final held) => l10n.toPayTotalHeld(money.formatMinor(left), money.formatMinor(held)),
+      },
+      key: ValueKey('payables-total-$_name-${total.currency}'),
+      style: Theme.of(context).textTheme.bodyMedium,
+    );
+  }
+
+  /// Where the claim [o] stands; on the paid list with the day of payment, where the words do not name it.
+  String _standing(PurchaseObligation o, DateTime? paidOn) {
+    final format = appFormatOf(context);
+    final words = claimStatusLabel(context.l10n, o, format);
+    if (paidOn == null) return words;
+    final day = format.dates(DateShape.date).format(paidOn);
+    if (words == context.l10n.billStatePaid) return context.l10n.billStatePaidOn(day);
+    return words.contains(day) ? words : '$words · $day';
+  }
+
+  /// What is left of the claim [o], with the whole amount below it when a part is paid; the whole amount once all is.
+  Widget _amount(PurchaseObligation o) {
+    final money = appFormatOf(context).moneyIn(o.currency);
+    if (_paid || o.remainingCents == o.amountCents) return Text(money.formatMinor(o.amountCents));
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Text(money.formatMinor(o.remainingCents)),
+        Text(context.l10n.toPayOfWhole(money.formatMinor(o.amountCents)), style: Theme.of(context).textTheme.bodySmall),
+      ],
+    );
+  }
+
+  /// One purchase: whom it is owed to, where it stands, its amount and the steps the reader may take.
+  Widget _row(PayableRow r) {
+    final l10n = context.l10n;
+    final o = r.obligation;
+    final filming = ref.watch(recordingPrivacyProvider);
+    final name = o.creditorName ?? ref.watch(memberLabelsProvider)[o.creditorId] ?? l10n.seatDayMine;
+    return ListTile(
+      key: ValueKey('payable-${o.id}'),
+      contentPadding: EdgeInsets.zero,
+      title: Text(_paid ? l10n.toPayPaidTo(name) : l10n.purchasesClaimOwedTo(name)),
+      subtitle: Text(
+        [
+          purchaseKindLabel(l10n, r.purchase.kind),
+          if (r.purchase.category.isNotEmpty) r.purchase.category,
+          _standing(o, r.paidOn),
+          if (payableWaits(o)) decisionWaitingText(l10n, o.own!.waits, filming: filming),
+          ?payableLiveText(l10n, o, filming: filming),
+        ].join(' · '),
+      ),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _amount(o),
+          if (widget.canPay && o.payable && o.stepAllowed)
+            IconButton(
+              key: ValueKey('payable-pay-${o.id}'),
+              tooltip: ownActionLabel(l10n, l10n.purchasesPayAction, o.own?.rule),
+              icon: const Icon(Icons.payments_outlined),
+              onPressed: () => _settle(() => showReimbursementDialog(context, widget.workspaceId, o), l10n.purchasesPaySaved),
+            ),
+          if (widget.canPay && widget.canOffset && o.payable && o.offsetAllowed && o.creditorKind == CreditorKind.member)
+            IconButton(
+              key: ValueKey('payable-offset-${o.id}'),
+              tooltip: ownActionLabel(l10n, l10n.purchasesOffsetAction, o.own?.offsetRule),
+              icon: const Icon(Icons.swap_horiz),
+              onPressed: () =>
+                  _settle(() => showOffsetDialog(context, widget.workspaceId, o), l10n.purchasesOffsetSaved, invoices: true),
+            ),
+        ],
+      ),
+      onTap: () => widget.onOpen(r.purchase.id),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final keep = ref.watch(keepsShownPeopleProvider);
+    AsyncValue<ToPayPage> read(int pages) => ref
+        .watch(toPayProvider((workspaceId: widget.workspaceId, question: widget.question, pages: pages)))
+        .shownRead(keep: keep);
+    final asked = read(_pages);
+    // while one page more is read, or when that failed, the rows before it stay
+    final page = asked.value ?? (_pages > 1 ? read(_pages - 1).value : null);
+    final failure = asked.hasError
+        ? ReadFailureBanner(
+            error: asked.error!,
+            retryKey: ValueKey('payables-retry-$_name'),
+            onRetry: () => ref.invalidate(toPayProvider),
+          )
+        : null;
+    // A failed read is said, never shown as nothing owed.
+    if (page == null) return failure ?? const SizedBox(height: AppSpacing.xl, child: LoadingView());
+    final all = page.totals.fold<int>(0, (sum, t) => sum + t.count);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final t in page.totals) _total(t),
+        if (page.rows.isEmpty)
+          Text(_paid ? l10n.toPayPaidEmpty : l10n.purchasesOwedEmpty, key: ValueKey('payables-empty-$_name')),
+        for (final r in page.rows) _row(r),
+        ?failure,
+        if (page.next != null) ...[
+          if (all > page.rows.length)
+            Text(l10n.toPayShown(page.rows.length, all), key: ValueKey('payables-shown-$_name')),
+          TextButton(
+            key: ValueKey('payables-more-$_name'),
+            onPressed: asked.isLoading || asked.hasError ? null : () => setState(() => _pages++),
+            child: Text(l10n.suppliersLoadMore),
+          ),
+        ],
       ],
     );
   }

@@ -40302,6 +40302,15 @@
   "tipWorkspaceSettingsSave": "Para conservar sus cambios: toque «Guardar» abajo antes de salir.",
   "tipWorkspaceSettingsWording": "Para llamar las cosas a su manera —puestos, plantas, reservas—: cambie los términos.",
   "titleDashDetail": "{first} — {second}",
+  "toPayNotRead": "No leído",
+  "toPayOfWhole": "de {amount}",
+  "toPayPaidEmpty": "Todavía no se ha pagado nada.",
+  "toPayPaidHeading": "Pagado",
+  "toPayPaidTo": "Pagado a {name}",
+  "toPayShown": "Se muestran {shown} de {total}",
+  "toPayTotal": "Queda por pagar: {amount}",
+  "toPayTotalHeld": "Queda por pagar: {amount}, de ellos {held} en espera",
+  "toPayTotalUnknown": "Total en {currency} desconocido: no se pudo leer un importe",
   "ukFacilitiesPackage": "Vendemos un paquete de servicios de oficina",
   "@ukFacilitiesPackage": {
     "description": "#2359: ukFacilitiesPackage"

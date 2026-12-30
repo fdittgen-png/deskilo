@@ -82715,6 +82715,45 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get toPayNotRead => 'Non letto';
+
+  @override
+  String toPayOfWhole(String amount) {
+    return 'su $amount';
+  }
+
+  @override
+  String get toPayPaidEmpty => 'Non è ancora stato pagato nulla.';
+
+  @override
+  String get toPayPaidHeading => 'Pagato';
+
+  @override
+  String toPayPaidTo(String name) {
+    return 'Pagato a $name';
+  }
+
+  @override
+  String toPayShown(int shown, int total) {
+    return '$shown di $total mostrati';
+  }
+
+  @override
+  String toPayTotal(String amount) {
+    return 'Ancora da pagare: $amount';
+  }
+
+  @override
+  String toPayTotalHeld(String amount, String held) {
+    return 'Ancora da pagare: $amount, di cui $held in sospeso';
+  }
+
+  @override
+  String toPayTotalUnknown(String currency) {
+    return 'Totale in $currency sconosciuto: un importo non è leggibile';
+  }
+
+  @override
   String get ukFacilitiesPackage =>
       'Vendiamo un pacchetto di servizi per ufficio';
 

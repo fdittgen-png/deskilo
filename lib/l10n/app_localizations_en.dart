@@ -82001,6 +82001,45 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get toPayNotRead => 'Not read';
+
+  @override
+  String toPayOfWhole(String amount) {
+    return 'of $amount';
+  }
+
+  @override
+  String get toPayPaidEmpty => 'Nothing has been paid yet.';
+
+  @override
+  String get toPayPaidHeading => 'Paid';
+
+  @override
+  String toPayPaidTo(String name) {
+    return 'Paid to $name';
+  }
+
+  @override
+  String toPayShown(int shown, int total) {
+    return '$shown of $total shown';
+  }
+
+  @override
+  String toPayTotal(String amount) {
+    return 'Still to pay: $amount';
+  }
+
+  @override
+  String toPayTotalHeld(String amount, String held) {
+    return 'Still to pay: $amount, $held of it on hold';
+  }
+
+  @override
+  String toPayTotalUnknown(String currency) {
+    return 'Total in $currency not known: an amount could not be read';
+  }
+
+  @override
   String get ukFacilitiesPackage => 'We sell a serviced package of facilities';
 
   @override

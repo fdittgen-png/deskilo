@@ -124183,6 +124183,60 @@ abstract class AppLocalizations {
   /// **'{first} — {second}'**
   String titleDashDetail(String first, String second);
 
+  /// In the column of what a supplier is still owed when the amount could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Not read'**
+  String get toPayNotRead;
+
+  /// Below what is left of a purchase paid in part: its whole amount.
+  ///
+  /// In en, this message translates to:
+  /// **'of {amount}'**
+  String toPayOfWhole(String amount);
+
+  /// Below that heading when no purchase is paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has been paid yet.'**
+  String get toPayPaidEmpty;
+
+  /// Heading of the purchases nothing is left to pay of; it is closed at first.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get toPayPaidHeading;
+
+  /// Title of a paid purchase: the supplier or member who got the money.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid to {name}'**
+  String toPayPaidTo(String name);
+
+  /// Above the button that loads more of a list: how many rows are shown and how many there are.
+  ///
+  /// In en, this message translates to:
+  /// **'{shown} of {total} shown'**
+  String toPayShown(int shown, int total);
+
+  /// What all open purchases of one kind of creditor and one currency leave to pay together, below the heading of the group.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to pay: {amount}'**
+  String toPayTotal(String amount);
+
+  /// The same total when a part of it is on hold and cannot be paid yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to pay: {amount}, {held} of it on hold'**
+  String toPayTotalHeld(String amount, String held);
+
+  /// Instead of the total of one currency when the amount of a purchase in it is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Total in {currency} not known: an amount could not be read'**
+  String toPayTotalUnknown(String currency);
+
   /// #2359: ukFacilitiesPackage
   ///
   /// In en, this message translates to:

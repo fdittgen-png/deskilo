@@ -40302,6 +40302,15 @@
   "tipWorkspaceSettingsSave": "Pour garder vos changements : touchez « Enregistrer » en bas avant de quitter.",
   "tipWorkspaceSettingsWording": "Pour nommer les choses à votre façon — places, niveaux, réservations : changez les termes.",
   "titleDashDetail": "{first} — {second}",
+  "toPayNotRead": "Non lu",
+  "toPayOfWhole": "sur {amount}",
+  "toPayPaidEmpty": "Rien n’a encore été payé.",
+  "toPayPaidHeading": "Payé",
+  "toPayPaidTo": "Payé à {name}",
+  "toPayShown": "{shown} sur {total} affichés",
+  "toPayTotal": "Reste à payer : {amount}",
+  "toPayTotalHeld": "Reste à payer : {amount}, dont {held} en attente",
+  "toPayTotalUnknown": "Total en {currency} inconnu : un montant n’a pas pu être lu",
   "ukFacilitiesPackage": "Nous vendons un forfait de services de bureau équipé",
   "@ukFacilitiesPackage": {
     "description": "#2359: ukFacilitiesPackage"

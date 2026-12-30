@@ -58,5 +58,14 @@
   "purchasesClaimsTitle": "Remboursement",
   "@purchasesClaimsTitle": {
     "description": "#2574 purchase payables"
-  }
+  },
+  "toPayTotal": "Reste à payer : {amount}",
+  "toPayTotalHeld": "Reste à payer : {amount}, dont {held} en attente",
+  "toPayTotalUnknown": "Total en {currency} inconnu : un montant n’a pas pu être lu",
+  "toPayOfWhole": "sur {amount}",
+  "toPayPaidHeading": "Payé",
+  "toPayPaidEmpty": "Rien n’a encore été payé.",
+  "toPayPaidTo": "Payé à {name}",
+  "toPayShown": "{shown} sur {total} affichés",
+  "toPayNotRead": "Non lu"
 }

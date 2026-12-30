@@ -310,7 +310,7 @@ class ReimbursementCommand {
 
 /// One line of the To-pay list: the claim and the document behind it.
 class PayableRow {
-  const PayableRow({required this.obligation, required this.purchase});
+  const PayableRow({required this.obligation, required this.purchase, this.paidOn});
 
   factory PayableRow.fromJson(Object? raw) {
     final r = JsonReader.of(raw, context: 'payable');
@@ -318,6 +318,7 @@ class PayableRow {
     final p = JsonReader.of(r.raw('purchase'), context: 'payable purchase');
     return PayableRow(
       obligation: o,
+      paidOn: DateTime.tryParse(r.stringOr('paid_on')),
       purchase: PurchaseSummary(
         id: o.purchaseId,
         kind: PurchaseKind.of(p.stringOrNull('kind')),
@@ -334,6 +335,9 @@ class PayableRow {
 
   final PurchaseObligation obligation;
   final PurchaseSummary purchase;
+
+  /// The day that settled it, on the list of the paid ones only.
+  final DateTime? paidOn;
 }
 
 /// An offset to record: [amountCents] of a claim against one invoice of the

@@ -67,7 +67,6 @@
 1 lib/features/money/presentation/widgets/settlement_sheet.dart
 1 lib/features/money/presentation/widgets/supplier_order_defaults.dart
 1 lib/features/money/presentation/widgets/supplier_party_member_card.dart
-1 lib/features/money/presentation/widgets/supplier_payables_view.dart
 3 lib/features/money/presentation/widgets/template_live_data.dart
 2 lib/features/money/presentation/widgets/usage_face.dart
 1 lib/features/money/presentation/widgets/wizard_context.dart

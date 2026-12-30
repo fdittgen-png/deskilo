@@ -65,7 +65,8 @@ class PurchaseDecisionSection extends ConsumerWidget {
       ..invalidate(purchaseDecisionProvider)
       ..invalidate(purchaseApprovalPageProvider)
       ..invalidate(purchaseDetailProvider)
-      ..invalidate(payablesProvider(workspaceId));
+      ..invalidate(payablesProvider(workspaceId))
+      ..invalidate(toPayProvider);
   }
 
   @override

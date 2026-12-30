@@ -2,8 +2,10 @@
 //
 // The surfaces whoever keeps the money opens. The administrator walks, who holds the finance rights without being the owner.
 import 'package:deskilo/core/demo/demo_persona.dart';
+import 'package:deskilo/features/money/domain/purchase.dart';
+import 'package:deskilo/features/money/domain/to_pay.dart';
 import 'package:deskilo/features/money/providers/premises_lease_providers.dart';
-import 'package:deskilo/features/money/providers/supplier_balance_provider.dart';
+import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 
 import 'role_walk_kit.dart';
@@ -22,11 +24,11 @@ Future<List<String>> _lease(RoleApp app) async => [
     for (final t in l.terms) '${t.id} ${t.amountCents} ${t.effectiveFrom}',
 ];
 
-/// The bills the landlord of the Demo is owed for, in the order its record lists them.
+/// The bills the landlord of the Demo is still owed for, in the order its record lists them.
 Future<List<String>> _owed(RoleApp app) async {
   final page = await app.app
-      .read(supplierBalanceRepositoryProvider)
-      .fetchPayables(app.workspace.id, 'demo-supplier-landlord');
+      .read(purchaseRepositoryProvider)
+      .fetchToPay(app.workspace.id, (list: ToPayList.open, kind: CreditorKind.supplier, supplierId: 'demo-supplier-landlord'));
   return [for (final r in page.rows) r.obligation.id];
 }
 
