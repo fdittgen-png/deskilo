@@ -113,7 +113,7 @@ export async function recordHours(context, { line, plan }) {
       await app.tap(t('projectsAddKind', { kind: t('projectsKindTime') }));
       await app.fill(t('projectsFieldWorkType'), number + ' ' + work);
       await app.fill(t('projectsFieldTime'), typedLength(minutes));
-      await app.choose(t('projectsFieldWorker'), who.name);
+      if (plan.members?.length) await app.choose(t('projectsFieldWorker'), who.name); // who works alone is not asked
       await app.fill(t('projectsFieldSellHourly'), rate);
       await app.tap(t('commonSave'));
       await app.see(number + ' ');

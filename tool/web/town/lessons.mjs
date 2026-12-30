@@ -42,12 +42,16 @@ export function sellsTicket({ file }, { line, plan }) {
 export const bookingsOf = (plan, rows, party, one) => rows.filter((row) => ['Online', 'Phone', 'Promote'].includes(row.Action) && row.Party === party
   && lessonIn(plan, { detail: row.Detail, link: row.Link })?.date === one.date).map((row) => row.ID);
 
-/** Opens the roster of the lesson [one], from [today], the day on which the business stands. */
+/** Opens the roster of the lesson [one], whatever day it shows; on its first opening that is [today]. */
 async function openLesson(app, t, one, today) {
   await open(app, [t('featureSessionsTitle')], t('sessionRosterTitle'));
   await app.idle();
-  for (let days = Math.round((Date.parse(one.date) - Date.parse(today)) / 86400000); days > 0; days--) {
-    await app.tap(t('sessionRosterNextDay'));
+  // the roster stays on the day at which it was left, so the way starts from the day that it shows
+  const shown = (await app.words()).map((words) => /^button: \w{3}, (\d+ \w+ \d{4})$/.exec(words)?.[1]).find(Boolean);
+  const from = shown ? Date.parse(shown + ' UTC') : Date.parse(today);
+  const days = Math.round((Date.parse(one.date) - from) / 86400000);
+  for (let i = 0; i < Math.abs(days); i++) {
+    await app.tap(t(days > 0 ? 'sessionRosterNextDay' : 'sessionRosterPreviousDay'));
     await app.idle();
   }
   await soon(app, (words) => words.some((words) => words.includes(one.name)));

@@ -88,6 +88,13 @@ test('the desk books a client by name on the roster of the day of the lesson, an
   assert.deepEqual(needsOf(context, { line: line('E6'), plan: school, all: [line('E6')] }), ['E5']);
 });
 
+test('the roster is turned back when it was left on a later day', async () => {
+  const { said, context } = standIn(['Spoken Latin', 'button: Thu, 9 Jan 2031']);
+  await bookForClient(context, { line: line('E5'), plan: school }, { ownerOf: async () => context.owner, nameOf: () => 'Ada Low' });
+  assert.equal(said.filter((words) => words === 'tap sessionRosterPreviousDay').length, 2);
+  assert.ok(!said.includes('tap sessionRosterNextDay'));
+});
+
 test('a business without automatic bills has no schedule to switch off, and one with a schedule gets it switched off', async () => {
   for (const [shows, changed] of [[['workspacePaymentsBillingTitle'], false], [['billingRulesTitle'], true]]) {
     const { said, known, context } = standIn(shows);
