@@ -53,11 +53,12 @@ base class _Builds extends ProviderObserver {
 ///
 /// The plans of all floors are four of them, whatever the number of floors.
 ///
-/// The orders with businesses on other servers are one more, read once for both sides.
-const _requests = 54;
+/// The orders with businesses on other servers are one more, read once for both sides. One asks for the owner whether the business has
+/// moved, which the app reads anyway to know its first page.
+const _requests = 55;
 
 /// The same where the server gives no figures of What needs you: each of the sixteen reads its own list.
-const _requestsByList = 69;
+const _requestsByList = 70;
 
 /// Asked twice for two different things: on which installation the person's own documents are at home, and on which one those of
 /// the open business are.

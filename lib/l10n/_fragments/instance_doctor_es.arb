@@ -66,5 +66,9 @@
   "instanceDoctorAppUrlForeignDetail": "{functions}\n        Solución: dart run tool/instance.dart auth --ref <ref> --site-url <dirección web de la app>",
   "instanceDoctorProbeFactDelivery": "Envío de hechos de pertenencia",
   "instanceDoctorFactBacklogTitle": "Hay hechos de pertenencia que esperan más de un periodo de actualización",
-  "instanceDoctorFactBacklogDetail": "{overdue} de {waiting} hechos en espera tienen más de un periodo de actualización; hay {live} relaciones vivas y un periodo entrega {capacity}.\n        Solución: suba federation.fact_drain_batch (o alargue el periodo de actualización) para que lote x periodo / 60 supere las relaciones vivas."
+  "instanceDoctorFactBacklogDetail": "{overdue} de {waiting} hechos en espera tienen más de un periodo de actualización; hay {live} relaciones vivas y un periodo entrega {capacity}.\n        Solución: suba federation.fact_drain_batch (o alargue el periodo de actualización) para que lote x periodo / 60 supere las relaciones vivas.",
+  "instanceDoctorProbeMovedBack": "Negocios que se han mudado",
+  "instanceDoctorMovedBackTitle": "Un negocio que se había mudado está de nuevo aquí",
+  "instanceDoctorMovedBackDetail": "{business} está ahora en {address}. Una copia de seguridad restaurada ha traído de vuelta sus datos antiguos. Aquí sigue en reposo, y se pregunta de nuevo a su propietario antes de borrarlos.",
+  "instanceDoctorMovedBackOpenDetail": "{business} está ahora en {address}. Una copia de seguridad restaurada ha traído de vuelta sus datos antiguos. Aquí se pone en reposo la próxima noche. Hasta entonces, lo que se introduce aquí falta en el servidor nuevo."
 }

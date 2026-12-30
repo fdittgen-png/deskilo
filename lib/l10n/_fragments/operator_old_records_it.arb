@@ -1,0 +1,21 @@
+{
+  "operatorRecordsTitle": "Attività trasferite altrove",
+  "operatorRecordsText": "I loro vecchi dati restano su questo server finché il proprietario dell’attività non accetta che vengano eliminati. Solo il proprietario può dire di sì.",
+  "operatorRecordsEmpty": "Nessuna attività ha lasciato questo server.",
+  "operatorRecordsMoved": "Su {address} dal {date}.",
+  "operatorRecordsSize": "Ultima copia: {rows} registrazioni, {files} file.",
+  "operatorRecordsWaits": "Il proprietario riceverà la domanda il {date}.",
+  "operatorRecordsAsked": "Il proprietario ha la domanda dal {date} e non ha ancora risposto.",
+  "operatorRecordsAgreed": "Il proprietario ha accettato. I dati vengono eliminati dal {date}.",
+  "operatorRecordsRuns": "I dati vengono eliminati: {rows} registrazioni eliminate.",
+  "operatorRecordsFiles": "Tutte le {rows} registrazioni sono eliminate. I file sono in corso di eliminazione.",
+  "operatorRecordsDone": "Tutto è stato eliminato il {date}.",
+  "operatorRecordsUndecided": "Non viene ancora eliminato nulla: questa versione del server non sa che cosa fare con {what}. Aggiorni il server; se resta così, segnali questi nomi.",
+  "operatorRecordsFileLeft": "Un file non è ancora stato eliminato. Il server riprova da solo.",
+  "operatorRecordsBusy": "I dati erano in uso. Il server riprova da solo.",
+  "operatorRecordsStopped": "L’eliminazione si è fermata. Il server riprova da solo; se resta così, segnali questo codice: {what}",
+  "operatorRecordsAsk": "Chiedere di nuovo al proprietario",
+  "operatorRecordsAskedNow": "Da ora il proprietario di {business} riceve la domanda.",
+  "operatorRecordsNotAsked": "Il proprietario non ha ricevuto la domanda. Riprovi.",
+  "operatorRecordsBack": "L’attività è di nuovo qui. Non ne viene cancellato altro e i suoi file restano."
+}

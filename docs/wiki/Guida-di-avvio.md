@@ -427,6 +427,15 @@ Nella pagina **Trasferire su un altro server** il titolare vede le persone dell�
 
 **Qualcun altro ha il codice di questa persona** accanto a un nome significa che un altro account ha scritto il codice giusto del vecchio server. Chieda chi è arrivato e termini l’iscrizione se era la persona sbagliata.
 
+**I vecchi dati sul vecchio server**
+
+Dopo il trasferimento i dati restano sul vecchio server finché il proprietario non accetta che vengano cancellati. In **Diagnostica**, **Aziende** l’operatore trova l’elenco **Attività trasferite altrove**: quando ciascuna si è trasferita, quanto era grande l’ultima copia, a che punto è la domanda e che cosa la blocca. **Chiedere di nuovo al proprietario** fa arrivare la domanda adesso. Solo il proprietario può dire sì, e qui nessun pulsante cancella qualcosa.
+
+**Quando ripristina un backup del vecchio server**
+
+- Un’attività trasferita può essere di nuovo qui. **Avvia il controllo di sicurezza** dice allora **Un’attività trasferita è di nuovo qui** e indica l’indirizzo dove si trova ora. Il server la mette a riposo la notte seguente e chiede di nuovo al suo proprietario. Anche l’elenco lo dice.
+- Un backup precedente al trasferimento non ne sa nulla. Metta lei stesso l’attività a riposo prima di far entrare qualcuno.
+
 **Vedi anche:** [I passi del proprietario](Guida-utente#trasferire-unattività-su-un-altro-server)
 
 <!-- anchor: setup.place.overview -->

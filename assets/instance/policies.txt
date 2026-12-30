@@ -131,6 +131,10 @@ public.business_move_undone.business_move_undone_select
 public.business_move_undone.mcp_delegated_deny
 public.business_moves.business_moves_select
 public.business_moves.mcp_delegated_deny
+public.business_names_kept.mcp_delegated_deny
+public.business_names_kept.personal_native_session
+public.business_old_records.mcp_delegated_deny
+public.business_old_records.personal_native_session
 public.business_outbox.mcp_delegated_deny
 public.business_places.mcp_delegated_deny
 public.business_places.personal_native_session
@@ -597,6 +601,9 @@ public.party_link_decisions.party_link_decisions_select
 public.party_links.mcp_delegated_deny
 public.party_links.party_links_by_kind
 public.party_links.party_links_select
+public.payment_adjustments.mcp_delegated_deny
+public.payment_adjustments.payment_adjustments_own
+public.payment_adjustments.payment_adjustments_select
 public.payment_credentials.mcp_delegated_deny
 public.payment_intents.mcp_delegated_deny
 public.payment_intents.payment_intents_select

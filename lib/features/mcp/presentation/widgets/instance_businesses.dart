@@ -23,6 +23,7 @@ import '../../../workspace/domain/instance_capacity.dart';
 import '../../../workspace/providers/instance_providers.dart';
 import 'instance_businesses_at_rest.dart';
 import 'instance_linked_servers.dart';
+import 'instance_old_records.dart';
 import 'second_factor_sheet.dart';
 
 /// The form's number of businesses, by its key.
@@ -48,6 +49,7 @@ class InstanceBusinessesTab extends ConsumerWidget {
           ),
           const LinkedServersSection(),
           const BusinessesAtRestSection(),
+          const OldRecordsSection(),
         ],
       ),
     ),

@@ -14,7 +14,7 @@
 // No Flutter, no client, no provider: the facts arrive as functions.
 import 'package:meta/meta.dart';
 
-import '../navigation/routes.dart' show kHomeAddress;
+import '../navigation/routes.dart' show Routes, kHomeAddress;
 import '../trace/trace_logger.dart';
 
 /// The reference version this build reads (send-push `REFERENCE_VERSION`).
@@ -137,6 +137,7 @@ String notificationLocation(String kind) => switch (kind) {
       'member_note' || 'member_mention' => '/messages',
       'invoice_reminder' || 'invoice_issued' => '/invoices',
       'reservation_cancelled' => '/reserve',
+      'business_moved' || 'old_records_question' || 'old_records_goes' => Routes.businessMoved,
       _ => kHomeAddress,
     };
 
@@ -175,6 +176,16 @@ final class OpenInWorkspace extends TapDestination {
   final NotificationReference reference;
   final String location;
   final String? source;
+}
+
+/// The page of a business that has moved and whose old records are gone here: the account belongs to it no more, and the page still says
+/// where it is.
+final class OpenMovedBusiness extends TapDestination {
+  const OpenMovedBusiness(this.workspaceId, {required this.installationId});
+  final String workspaceId;
+
+  /// The server that sent the message: only it is asked where the business went.
+  final String installationId;
 }
 
 /// The neutral landing: nothing private, nothing of another account.
@@ -224,11 +235,14 @@ Future<TapDestination> resolveNotificationTap(
     final known = await facts();
     if (known == null) return const NeutralLanding(NeutralTapReason.signedOut);
     final location = notificationLocation(reference.kind);
+    // the account reaches the business there no more: a message of a move still says where it is, any other lands neutrally
+    final gone = location == Routes.businessMoved
+        ? OpenMovedBusiness(reference.workspaceId, installationId: reference.installationId)
+        : const NeutralLanding(NeutralTapReason.unknownSource);
     if (reference.installationId == known.homeInstallationId) {
       final mine = await known.homeWorkspaceIds();
-      return mine.contains(reference.workspaceId)
-          ? OpenInWorkspace(reference: reference, location: location)
-          : const NeutralLanding(NeutralTapReason.unknownSource);
+      if (mine.contains(reference.workspaceId)) return OpenInWorkspace(reference: reference, location: location);
+      return gone;
     }
     final source = await known.connectedSourceOf(reference.installationId);
     if (source == null) {
@@ -240,7 +254,7 @@ Future<TapDestination> resolveNotificationTap(
             location: location,
             source: source,
           )
-        : const NeutralLanding(NeutralTapReason.unknownSource);
+        : gone;
   } on Object catch (e, st) {
     // An unverifiable source is a neutral landing, never the record and
     // never a crash.

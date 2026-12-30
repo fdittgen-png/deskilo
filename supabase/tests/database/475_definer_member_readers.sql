@@ -30,6 +30,8 @@ insert into listed (sig, reason) values
    'the owner alone, with the second factor (business_move_owner_step): the one record the code is for, held or free; it answers with the code and never with a member'),
   ('business_move_people_v1(uuid)',
    'the owner alone, with the second factor (business_move_owner_require): the list of who has come since the move and who has not, which has to name the ones who left as well'),
+  ('business_old_records_v1(uuid)',
+   'the owner alone (business_old_records_owner): how many people still have a sign-in in the business that moved, a number and no name; paused ones count, for their sign-in ends too'),
   ('business_move_undo_v1(uuid,uuid,text)',
    'the owner alone, with the second factor (business_move_owner_step): the record whose membership ends and what the same coming brought in the other room; it answers with no member'),
   ('client_record_create_v1(uuid,uuid,uuid,text,text,uuid)',
@@ -343,7 +345,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 121, 'the list holds 121 reasoned exceptions');
+select ok((select count(*) from listed) = 122, 'the list holds 122 reasoned exceptions');
 
 select * from finish();
 rollback;

@@ -427,6 +427,15 @@ En la página **Trasladar a otro servidor** el propietario ve a las personas del
 
 **Otra persona tiene el código de esta persona** junto a un nombre significa que otra cuenta ha escrito el código correcto del servidor anterior. Pregunte quién ha venido y termine la afiliación si era la persona equivocada.
 
+**Los datos antiguos en el servidor anterior**
+
+Después de la mudanza los datos se quedan en el servidor anterior hasta que el propietario acepta que se borren. En **Diagnóstico**, **Empresas**, el operador encuentra la lista **Negocios que se han mudado**: cuándo se mudó cada uno, el tamaño de la última copia, cómo va la pregunta y qué la impide. **Preguntar de nuevo al propietario** hace que la pregunta llegue ahora. Solo el propietario puede decir sí, y ningún botón borra nada aquí.
+
+**Cuando restaura una copia de seguridad del servidor anterior**
+
+- Un negocio que se había mudado puede estar de nuevo aquí. **Ejecutar la comprobación de seguridad** dice entonces **Un negocio que se había mudado está de nuevo aquí** y nombra la dirección donde está ahora. El servidor lo pone en reposo la noche siguiente y pregunta de nuevo a su propietario. La lista también lo dice.
+- Una copia anterior a la mudanza no sabe nada de ella. Ponga usted mismo el negocio en reposo antes de dejar entrar a nadie.
+
 **Véase también:** [Los pasos del propietario](Guia-de-usuario#trasladar-un-negocio-a-otro-servidor)
 
 <!-- anchor: setup.place.overview -->

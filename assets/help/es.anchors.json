@@ -331,6 +331,7 @@
   "user.workspace.settings.desk-transparency": "Transparencia de mesas",
   "user.workspace.settings.move": "Trasladar un negocio a otro servidor",
   "user.workspace.moved": "Cuando su negocio se ha mudado",
+  "user.workspace.old-records": "Datos antiguos en este servidor",
   "user.workspace.member-before": "Ya era miembro",
   "user.workspace.settings.public-page": "Página pública del espacio",
   "user.roles.matrix": "La matriz de roles",

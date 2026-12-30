@@ -1,0 +1,239 @@
+{
+  "oldRecordsTitle": "Old records on this server",
+  "@oldRecordsTitle": {
+    "description": "The title of the page about the old records."
+  },
+  "oldRecordsWhere": "{business} is at {address} since {date}. Its old records are still on this server.",
+  "@oldRecordsWhere": {
+    "description": "Where the business is now, and what still lies here.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "oldRecordsCopy": "Last copy for the new server: {date}, records: {rows}, files: {files}.",
+  "@oldRecordsCopy": {
+    "description": "What the last copy for the new server held.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "rows": {
+        "type": "String"
+      },
+      "files": {
+        "type": "String"
+      }
+    }
+  },
+  "oldRecordsPeople": "People who belong to the business here: {people}. Who has not come yet, you read on the new server.",
+  "@oldRecordsPeople": {
+    "description": "How many people belong to the business on this server.",
+    "placeholders": {
+      "people": {
+        "type": "String"
+      }
+    }
+  },
+  "oldRecordsGoes": "What goes: customers, members, bookings, invoices, payments, files and keys of this business. This is final: nobody can bring it back.",
+  "@oldRecordsGoes": {
+    "description": "What a deletion takes away."
+  },
+  "oldRecordsStays": "What stays: the name of the business, where it is now and the day it moved. Partners on this server keep the orders they share with it, and people keep their accounts.",
+  "@oldRecordsStays": {
+    "description": "What stays after a deletion."
+  },
+  "oldRecordsWaits": "On {date} you are asked whether the old records may be deleted. Without your yes nothing is deleted.",
+  "@oldRecordsWaits": {
+    "description": "When the owner is asked.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "oldRecordsAsk": "May the old records be deleted? If you do not answer, they stay.",
+  "@oldRecordsAsk": {
+    "description": "The question to the owner."
+  },
+  "oldRecordsYes": "Yes, delete them",
+  "@oldRecordsYes": {
+    "description": "The button that opens the form of the yes, and its title."
+  },
+  "oldRecordsNo": "No, keep them",
+  "@oldRecordsNo": {
+    "description": "The button that keeps the old records."
+  },
+  "oldRecordsYesText": "The old records are deleted seven days after your yes. Until then you can take it back.",
+  "@oldRecordsYesText": {
+    "description": "What the yes means, in the form."
+  },
+  "oldRecordsName": "Name of the business",
+  "@oldRecordsName": {
+    "description": "The field in which the owner types the name of the business."
+  },
+  "oldRecordsNameWrong": "Type the name as it stands here: {business}",
+  "@oldRecordsNameWrong": {
+    "description": "The typed name is not the one of the business.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "oldRecordsAgreed": "You agreed. The old records are deleted from {date} on, during the night. Until then you can take it back.",
+  "@oldRecordsAgreed": {
+    "description": "The owner agreed; the day of the deletion.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "oldRecordsBack": "Take my yes back",
+  "@oldRecordsBack": {
+    "description": "The button that takes the yes back."
+  },
+  "oldRecordsKept": "The old records stay. You are asked again on {date}.",
+  "@oldRecordsKept": {
+    "description": "Said after a no, or after a yes was taken back.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "oldRecordsGone": "The old records on this server are being deleted, or are gone already. The business is at {address}.",
+  "@oldRecordsGone": {
+    "description": "The deletion runs or is done.",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "oldRecordsNone": "This business works here. There are no old records of it to delete.",
+  "@oldRecordsNone": {
+    "description": "The business has not moved."
+  },
+  "oldRecordsUnknownHere": "This server does not ask about old records yet. Its operator has to update it.",
+  "@oldRecordsUnknownHere": {
+    "description": "The server is older than the question."
+  },
+  "oldRecordsNotDone": "That was not done. Check your connection and try again.",
+  "@oldRecordsNotDone": {
+    "description": "The step did not reach the server."
+  },
+  "oldRecordsFile": "{count, plural, one{This server alone knows one line} other{This server alone knows {count} lines}} from the time after the last copy: who read which record, and payments that came late.",
+  "@oldRecordsFile": {
+    "description": "What the file of the owner holds; the count is the number of lines.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "oldRecordsFileSave": "Save the file",
+  "@oldRecordsFileSave": {
+    "description": "The button that saves the file."
+  },
+  "oldRecordsFileSkip": "I do not need it",
+  "@oldRecordsFileSkip": {
+    "description": "The button of an owner who does not need the file."
+  },
+  "oldRecordsFileReady": "The file is settled: it was saved, or you do not need it.",
+  "@oldRecordsFileReady": {
+    "description": "The file was saved or is not needed."
+  },
+  "oldRecordsFileFirst": "Before you say yes, save this file or say that you do not need it.",
+  "@oldRecordsFileFirst": {
+    "description": "Why the yes waits."
+  },
+  "oldRecordsFileFailed": "The file was not saved. Try again.",
+  "@oldRecordsFileFailed": {
+    "description": "The file was not handed out."
+  },
+  "movedRecordsAsked": "From {date} on, the owner is asked whether the old records on this server may be deleted. Go to the new server before that.",
+  "@movedRecordsAsked": {
+    "description": "For a member of a moved business: the owner will be asked, or was asked, on this day.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "movedRecordsGo": "The old records on this server are deleted from {date} on. After that your code does not work any more. Go to the new server before.",
+  "@movedRecordsGo": {
+    "description": "For a member of a moved business: the old records are deleted on this day.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "movedRecordsGone": "If you have not come yet, ask the owner of the business to let you in.",
+  "@movedRecordsGone": {
+    "description": "For a member who has not come when the old records are gone."
+  },
+  "movedGoneNotice": "{business} has moved to another server.",
+  "@movedGoneNotice": {
+    "description": "On the personal page: a business the person opened last has moved and is not here any more.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "movedGoneShow": "Where it is now",
+  "@movedGoneShow": {
+    "description": "The button of that notice."
+  },
+  "attentionOldRecords": "The old records of {business} are still on this server. Delete them?",
+  "@attentionOldRecords": {
+    "description": "A line under What needs you, for the owner of a business that moved.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalOldNotMoved": "This business has not moved, or it came back. Its records stay.",
+  "@refusalOldNotMoved": {
+    "description": "Refused: the business has not moved."
+  },
+  "refusalOldRecordsGo": "The old records are being deleted already. This cannot be taken back.",
+  "@refusalOldRecordsGo": {
+    "description": "Refused: the deletion has begun."
+  },
+  "refusalOldNotAsked": "The question has not come yet. Read this page again on the day it names.",
+  "@refusalOldNotAsked": {
+    "description": "Refused: the question has not come yet."
+  },
+  "refusalOldName": "This is not the name of the business.",
+  "@refusalOldName": {
+    "description": "Refused: the typed name is another one."
+  },
+  "movedServerUnknown": "The app cannot say where this business is: the server it was on is not connected to this app. Connect that server again, or ask the owner of the business.",
+  "@movedServerUnknown": {
+    "description": "The page of a moved business, when the server that knows it is not connected"
+  },
+  "oldRecordsHere": "{business} on the server {server}",
+  "@oldRecordsHere": {
+    "description": "Names the business and the server whose old records the owner decides about",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "server": {
+        "type": "String"
+      }
+    }
+  }
+}
