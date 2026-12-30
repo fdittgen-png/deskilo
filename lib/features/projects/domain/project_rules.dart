@@ -115,9 +115,9 @@ int projectEntryMinor(ProjectEntry entry, ExactDecimal price, int digits) => swi
 };
 
 /// The hourly rates already used on [entries], one per kind of work (the
-/// newest entry's): offered again when time is logged.
+/// newest entry's that has a price): offered again when time is logged.
 List<ProjectEntry> projectRates(List<ProjectEntry> entries) => {
-  for (final e in entries.where((e) => e.kind == ProjectKind.time)) e.label: e,
+  for (final e in entries.where((e) => e.kind == ProjectKind.time && !e.unpriced)) e.label: e,
 }.values.toList();
 
 /// The roles a supplier holds as a partner on [entries].

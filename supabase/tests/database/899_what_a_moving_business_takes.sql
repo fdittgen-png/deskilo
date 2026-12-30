@@ -45,6 +45,7 @@ travels | bank_line_links, bank_line_pairs, bank_line_payment_reversals, bank_li
 travels | bank_line_receipts, bank_line_reopenings, bank_line_unlinks, bank_line_unmatches | its bank lines and payments
 travels | bank_line_unreconciliations, bank_statement_lines, bank_statements, outgoing_payments | its bank lines and payments
 travels | till_deposit_matches, till_bill_payments, till_card_matches | which movement or payment the money of the till went into
+travels | counter_goods_short | the goods a paid sale took that somebody still has to count
 travels | small_business_till_told | which limits its people have read to be passed only by the till
 travels | payment_intents, payment_reconciliation_checks, payment_reconciliation_runs | its bank lines and payments
 travels | payment_adjustment_answers, payment_adjustments | what the payment provider paid back or disputed of its payments, and what was said of it
@@ -60,7 +61,7 @@ travels | billing_parties, billing_refusals, billing_runs, charge_codes, credit_
 travels | credit_products, invoice_dunning_holds, invoice_email_sends, invoice_issue_notices | its invoices and what is owed
 travels | invoice_line_tracks, invoice_match_history, invoice_match_payments, invoice_matches | its invoices and what is owed
 travels | invoice_maturities, invoice_originals, invoice_reminders, invoice_transmission_artifacts | its invoices and what is owed
-travels | invoice_transmissions, invoices, ledger_credit_moves, ledger_entries, number_sequences | its invoices and what is owed
+travels | invoice_transmissions, invoices, ledger_charge_moves, ledger_credit_moves, ledger_entries, number_sequences | its invoices and what is owed
 travels | reminder_attempts, reminder_email_sends, reminder_intents, standalone_invoice_drafts | its invoices and what is owed
 travels | trade_businesses | its invoices and what is owed
 travels | class_listings, class_public_workspaces, service_categories | its classes, services and teachers

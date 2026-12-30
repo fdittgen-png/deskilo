@@ -12,7 +12,7 @@ declare
   v_me uuid;
   v_size int;
   v_longest int;
-  v_query text := lower(btrim(coalesce(p_query, '')));
+  v_query text := public.fold_for_search(btrim(coalesce(p_query, '')));
   v_like text;
   v_fresh boolean;
   v_status text := 'ready';
@@ -23,24 +23,24 @@ begin
   perform public.mcp_require_native();
   v_me := auth.uid();
   if p_section is null or p_section not in ('workspaces', 'people', 'groups') then
-    raise exception 'the section is workspaces, people or groups' using errcode = '22023';
+    raise exception 'the section is workspaces, people or groups' using errcode = 'DKN02';
   end if;
   if (p_section = 'people') <> (p_workspace_network_id is not null) then
     raise exception 'people take one workspace reference, the other sections none'
-      using errcode = '22023';
+      using errcode = 'DKN02';
   end if;
   if p_workspace_network_id is not null and p_workspace_network_id !~ c_ref then
-    raise exception 'a workspace reference is installation:workspace' using errcode = '22023';
+    raise exception 'a workspace reference is installation:workspace' using errcode = 'DKN02';
   end if;
   if p_after_key is not null
      and p_after_key !~ (case when p_section = 'workspaces' then c_ref else c_uuid end) then
-    raise exception 'the cursor does not belong to this section' using errcode = '22023';
+    raise exception 'the cursor does not belong to this section' using errcode = 'DKN02';
   end if;
   -- Resolved once, before the rows: a missing registry row raises here.
   v_size := (public.setting_value(null::uuid, 'personal.message_directory_page_size') #>> '{}')::int;
   v_longest := (public.setting_value(null::uuid, 'personal.message_directory_query_length') #>> '{}')::int;
-  if length(v_query) > v_longest then
-    raise exception 'the search is longer than % characters', v_longest using errcode = '22023';
+  if length(btrim(coalesce(p_query, ''))) > v_longest then
+    raise exception 'the search is longer than % characters', v_longest using errcode = 'DKN02';
   end if;
   v_like := '%' || replace(replace(replace(v_query, '\', '\\'), '%', '\%'), '_', '\_') || '%';
 
@@ -59,7 +59,7 @@ begin
                -- the test side of a business whose live side I share: the same people, listed once
                and not r.live_side_listed
                and (p_after_key is null or r.network_id collate "C" > p_after_key collate "C")
-               and (v_query = '' or lower(coalesce(r.permitted_name, '')) like v_like escape '\')
+               and (v_query = '' or public.fold_for_search(coalesce(r.permitted_name, '')) like v_like escape '\')
              order by r.network_id collate "C"
              limit v_size + 1) x;
     select case when count(*) filter (where not r.fresh) = 0 then 'ready'
@@ -73,7 +73,7 @@ begin
       from public.personal_directory_relationships(v_me) r
      where r.network_id = p_workspace_network_id;
     if v_fresh is null then
-      raise exception 'not a workspace of yours' using errcode = '42501';
+      raise exception 'not a workspace of yours' using errcode = 'DKN01';
     end if;
     if not v_fresh then
       v_status := 'unavailable';
@@ -103,7 +103,7 @@ begin
                          and (p_after_key is null or c.id > p_after_key::uuid)) x
                where (x.v->>'can_message')::boolean
                  and (v_query = ''
-                      or lower(coalesce(x.v->'identity'->>'name', '')) like v_like escape '\')
+                      or public.fold_for_search(coalesce(x.v->'identity'->>'name', '')) like v_like escape '\')
                order by x.id
                limit v_size + 1) y;
     end if;
@@ -120,7 +120,7 @@ begin
               join public.account_group_members gm
                 on gm.group_id = g.id and gm.user_id = v_me and gm.left_at is null
              where (p_after_key is null or g.id > p_after_key::uuid)
-               and (v_query = '' or lower(g.title) like v_like escape '\')
+               and (v_query = '' or public.fold_for_search(g.title) like v_like escape '\')
              order by g.id
              limit v_size + 1) x;
   end if;

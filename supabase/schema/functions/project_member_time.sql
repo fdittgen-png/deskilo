@@ -27,7 +27,8 @@ begin
         select x.* from public.freelance_projects x where x.workspace_id=w
           and exists(select from public.project_entries t where t.workspace_id=w and t.project=x.id and t.kind='Partner' and t.worker=me.id))
       select jsonb_build_object(
-        'projects',(select coalesce(jsonb_agg(jsonb_build_object('id',t.id,'title',t.title,'starts',t.starts,'ends',t.ends,'closed_on',t.closed_on)
+        'projects',(select coalesce(jsonb_agg(jsonb_build_object('id',t.id,'title',t.title,'starts',t.starts,'ends',t.ends,'closed_on',t.closed_on,
+            'rated',exists(select from public.project_entries r where r.workspace_id=w and r.project=t.id and r.kind='Partner' and r.worker=me.id and r.sell is not null))
           order by t.starts desc,t.id),'[]') from team t),
         'entries',(select coalesce(jsonb_agg(jsonb_build_object('id',x.id,'project',x.project,'day',x.day,'at_time',x.at_time,'minutes',x.minutes,
             'label',x.label,'state',coalesce(x.review,'posted'),
@@ -86,8 +87,8 @@ begin
     e.id:=key_id; e.workspace_id:=w; e.project:=p.id; e.kind:='Time'; e.worker:=me.id;
     e.sell:=(select t.sell from public.project_entries t where t.workspace_id=w and t.project=p.id and t.kind='Partner' and t.worker=me.id
       order by t.sell is null,t.created_datetime desc,t.id limit 1);
-    -- the member is told that something is missing on the team, never what
-    if e.sell is null then perform public.refuse('DKG11', '{"field": "team", "reason": "no_rate"}'::jsonb, 'the team row has no rate yet'); end if;
+    -- without a rate it is time for the business itself until somebody gives it a price
+    e.billable:=e.sell is not null;
   else
     if was.id is null and op='remove' and not exists(select from public.project_entries x where x.workspace_id=w and x.project=p.id and x.id=key_id) then
       return '{"replayed": true}'; -- it is out already
@@ -115,7 +116,7 @@ begin
     return '{}';
   end if;
   if p.closed_on is not null then perform public.refuse('DKG11', '{"field": "project", "reason": "closed"}'::jsonb, 'the project is closed'); end if;
-  perform public.project_fields_check(w,'add',jsonb_build_object('kind','Time','label',e.label,'day',e.day,'minutes',e.minutes,'sell',e.sell,'worker',me.id));
+  perform public.project_fields_check(w,'add',jsonb_build_object('kind','Time','label',e.label,'day',e.day,'minutes',e.minutes,'sell',e.sell,'billable',e.billable or e.sell is not null,'worker',me.id));
   if e.minutes>1440 then perform public.refuse('DKG11', '{"field": "minutes", "reason": "too_large"}'::jsonb, 'a day has 24 hours'); end if;
   if e.day>public.workspace_today(w) then perform public.refuse('DKG11', '{"field": "day", "reason": "in_future"}'::jsonb, 'the day is still to come'); end if;
   if e.day<p.starts or e.day>p.ends or (e.at_time at time zone zone_name)::date<>e.day
@@ -129,8 +130,8 @@ begin
     e.event:=gen_random_uuid();
   end if;
   if op='add' then
-    insert into public.project_entries(id,workspace_id,project,kind,label,worker,day,at_time,minutes,sell,review,event)
-      values(e.id,w,p.id,'Time',e.label,me.id,e.day,e.at_time,e.minutes,e.sell,e.review,e.event) on conflict do nothing;
+    insert into public.project_entries(id,workspace_id,project,kind,label,worker,day,at_time,minutes,sell,billable,review,event)
+      values(e.id,w,p.id,'Time',e.label,me.id,e.day,e.at_time,e.minutes,e.sell,e.billable,e.review,e.event) on conflict do nothing;
     if not found then perform public.refuse('DKG30', null, 'this id already holds another entry'); end if;
   else
     update public.project_entries set label=e.label,day=e.day,at_time=e.at_time,minutes=e.minutes,review=e.review,event=e.event where id=e.id;

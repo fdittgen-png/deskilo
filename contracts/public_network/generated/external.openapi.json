@@ -193,7 +193,7 @@
           {
             "name": "search_text",
             "in": "query",
-            "description": "ilike %query% with % and _ escaped; omitted for a blank query",
+            "description": "ilike %query% with \\, % and _ escaped, the query folded where the source advertises folded_search; omitted for a blank query",
             "schema": {
               "type": "string"
             }
@@ -248,7 +248,7 @@
           "directory.workspaces.search": {
             "summary": "Search the published workspace cards of one installation by name or address.",
             "filters": {
-              "search_text": "ilike %query% with % and _ escaped; omitted for a blank query"
+              "search_text": "ilike %query% with \\, % and _ escaped, the query folded where the source advertises folded_search; omitted for a blank query"
             },
             "order": "name.asc,workspace_id.asc",
             "pagination": {

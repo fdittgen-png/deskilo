@@ -312,6 +312,10 @@ void main() {
     await tester.tap(find.byKey(ValueKey('supplier-payables-$supplier')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('payable-partial')), findsOneWidget);
+    expect(find.byKey(const ValueKey('payable-settled')), findsNothing, reason: 'a paid bill is under its own heading');
+    await tester.ensureVisible(find.byKey(const ValueKey('payables-paid')));
+    await tester.tap(find.byKey(const ValueKey('payables-paid')));
+    await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('payable-settled')), findsOneWidget);
     expect(find.byKey(const ValueKey('payable-other')), findsNothing);
   });

@@ -29,7 +29,7 @@ bool demoAsksAsMember(String op, DemoProjectRow data, DemoViewer? viewer) =>
         data['kind'] == 'Time' &&
         viewer.recordsTime &&
         viewer.timeIsOn &&
-        !const ['sell', 'worker', 'supplier'].any(data.containsKey) ||
+        !const ['sell', 'billable', 'worker', 'supplier', 'milestone'].any(data.containsKey) ||
     const {'mine', 'submit', 'withdraw'}.contains(op) ||
     const {'add', 'remove'}.contains(op) && viewer != null && !viewer.invoices;
 
@@ -118,7 +118,12 @@ class DemoMemberTime {
     const span = ['id', 'project', 'day', 'at_time', 'minutes', 'label'];
     return {
       'projects': [
-        for (final p in teams) only(p, const ['id', 'title', 'starts', 'ends', 'closed_on']),
+        for (final p in teams)
+          {
+            ...only(p, const ['id', 'title', 'starts', 'ends', 'closed_on']),
+            // whether there is a rate, never which
+            'rated': _rateOf(p, me) != null,
+          },
       ],
       'entries': [
         for (final e in entries)
@@ -166,7 +171,10 @@ class DemoMemberTime {
     return {};
   }
 
-  /// Files new time of [me] on [project] at the rate of their place on the team.
+  /// What an hour of [me] on [project] is invoiced at; null where their place on the team has no rate.
+  Object? _rateOf(DemoProjectRow project, String me) => _places(project, me).map((e) => e['sell']).nonNulls.firstOrNull;
+
+  /// Files new time of [me] on [project] at the rate of their place on the team; without one it is not billable.
   DemoProjectRow _add(DemoProjectRow project, String me, DemoProjectRow data, {required bool reviewed}) {
     if (data['kind'] != 'Time') throw demoProjectRefused('kind', 'unexpected');
     final key = 'add:${data['id']}', content = jsonEncode(data);
@@ -174,9 +182,15 @@ class DemoMemberTime {
     if (asked.containsKey(key) || entries.any((e) => e['id'] == data['id'])) {
       throw const Refusal(code: DkCode.dkg30, message: 'this id already holds another record');
     }
-    final rate = _places(project, me).map((e) => e['sell']).nonNulls.firstOrNull;
-    if (rate == null) throw demoProjectRefused('team', 'no_rate');
-    final e = <String, Object?>{'id': data['id'], 'project': project['id'], 'kind': 'Time', 'worker': me, 'sell': rate};
+    final rate = _rateOf(project, me);
+    final e = <String, Object?>{
+      'id': data['id'],
+      'project': project['id'],
+      'kind': 'Time',
+      'worker': me,
+      'sell': rate,
+      if (rate == null) 'billable': false,
+    };
     _say(project, e, data, reviewed: reviewed);
     entries.insert(0, e);
     asked[key] = (content: content, draft: null, bills: const []);

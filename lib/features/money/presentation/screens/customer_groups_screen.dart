@@ -99,7 +99,7 @@ class _GroupsTable extends ConsumerWidget {
           label: l10n.customerGroupCode,
           flex: 2,
           hideable: false,
-          sortKey: (g) => g.code.toLowerCase(),
+          sortKey: (g) => g.code,
           cell: (_, g) => Text(g.code, overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(
@@ -107,7 +107,7 @@ class _GroupsTable extends ConsumerWidget {
           label: l10n.customerGroupName,
           flex: 4,
           hideable: false,
-          sortKey: (g) => g.name.toLowerCase(),
+          sortKey: (g) => g.name,
           cell: (_, g) => Text(g.name, key: ValueKey('customer-group-open-${g.id}'), overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(id: 'state', label: l10n.masterListState, flex: 2, cell: (_, g) => Text(state(g))),

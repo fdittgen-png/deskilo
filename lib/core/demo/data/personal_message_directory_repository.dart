@@ -12,6 +12,7 @@ import '../../../features/directory/domain/personal_message_directory.dart';
 import '../../../features/directory/domain/public_workspace.dart';
 import '../../../features/directory/providers/personal_directory_providers.dart';
 import '../../settings/setting_defaults.g.dart';
+import '../../text/collation.dart';
 
 /// The demonstration's reader: [reachable], [groups] and which businesses are [testSides], at every call.
 Override demoPersonalDirectory(
@@ -96,11 +97,11 @@ class FakePersonalMessageDirectoryRepository
     String query = '',
   }) async {
     _check();
-    final q = query.trim().toLowerCase();
+    final q = foldForSearch(query.trim());
     final all = [
       for (final p in reachable())
         if (p.workspaceId == networkId &&
-            (q.isEmpty || p.name.toLowerCase().contains(q)))
+            (q.isEmpty || foldForSearch(p.name).contains(q)))
           DirectoryPerson(id: p.id, workspaceRef: networkId, name: p.name),
     ]..sort((a, b) => a.id.compareTo(b.id));
     return _slice(all, (p) => p.id, after);

@@ -2,7 +2,7 @@
 //
 // #4185 (CS2) -- what can still be done to one counter receipt, as one row of buttons: share it, correct it by a NEW
 // receipt, give money back and take goods back against a correction, record a card answer that was lost, reconcile
-// a card and complete the sale, once. #4795 slice 8 -- the same buttons in the receipt's card on a phone and in its
+// a card; a sale the card paid that has no receipt brings its two ways out (counter_hanging_acts.dart). #4795 slice 8 -- the same buttons in the receipt's card on a phone and in its
 // row of the table at the desk.
 import 'dart:async';
 
@@ -14,17 +14,20 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/realtime/saved_to.dart';
 import '../../../core/share/text_sharer.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/open_modal.dart';
 import '../domain/counter_book.dart';
+import '../domain/counter_hanging.dart';
 import '../domain/till_invoice_payment.dart';
 import '../domain/till_second_person.dart';
 import '../providers/counter_book_providers.dart';
 import '../providers/till_invoice_payment_providers.dart';
 import '../providers/till_second_person_providers.dart';
+import 'counter_hanging_acts.dart';
 import 'counter_receipt_sheets.dart';
 import 'till_invoice_payment_task.dart' show tillOpenSessionId;
 import 'till_second_person_dialog.dart';
@@ -35,17 +38,23 @@ final Map<String, String> _onceIds = {};
 
 /// The acts still open on [receipt] of [book], in the business [workspaceId].
 class CounterReceiptActs extends ConsumerWidget {
-  const CounterReceiptActs({super.key, required this.workspaceId, required this.book, required this.receipt});
+  const CounterReceiptActs({super.key, required this.workspaceId, required this.book, required this.receipt, this.hanging});
 
   final String workspaceId;
   final CounterBook book;
   final CounterBookReceipt receipt;
 
+  /// Set for a sale the card paid that has no receipt: its two ways out stand with the other acts.
+  final HangingSale? hanging;
+
   CounterBookPort _port(WidgetRef ref) => ref.read(counterBookPortProvider);
+
+  /// Reads the book and the paid sales without a receipt again.
+  void _readAgain(WidgetRef ref) => unawaited(savedTo(ref, const ['counter_receipts']));
 
   /// After an act: the book is read again, and the act is said.
   void _done(BuildContext context, WidgetRef ref, String text) {
-    ref.invalidate(counterBookProvider(workspaceId));
+    _readAgain(ref);
     if (context.mounted) AppSnack.success(context, text);
   }
 
@@ -113,7 +122,7 @@ class CounterReceiptActs extends ConsumerWidget {
     if (ok && context.mounted) _done(context, ref, context.l10n.counterSaleRecordAnswer);
   }
 
-  /// A one-tap act (reconcile, complete): the same act on the same receipt revision goes under the same request id, so
+  /// A one-tap act (reconcile, reverse): the same act on the same receipt revision goes under the same request id, so
   /// a tap again after a lost answer is answered by the act already made; a refusal is said in words.
   Future<void> _act(BuildContext context, WidgetRef ref, String what, Future<String> Function(String requestId) act) async {
     final l10n = context.l10n;
@@ -124,7 +133,7 @@ class CounterReceiptActs extends ConsumerWidget {
     } on Object catch (e, st) {
       TraceLogger.instance.error('money', 'counter $what refused', error: e, stackTrace: st);
       if (context.mounted) AppSnack.error(context, tillProblemText(l10n, e));
-      ref.invalidate(counterBookProvider(workspaceId));
+      _readAgain(ref);
     }
   }
 
@@ -192,7 +201,7 @@ class CounterReceiptActs extends ConsumerWidget {
     final reverser = ref.watch(tillInvoicePaymentPortProvider);
     final canReverse = reverser != null && r.isPayment && r.finalized && r.correctsId == null
         && !book.receipts.any((x) => x.isPayment && x.correctsId == r.id);
-    return Wrap(
+    final acts = Wrap(
       spacing: AppSpacing.sm,
       runSpacing: AppSpacing.sm,
       children: [
@@ -226,16 +235,13 @@ class CounterReceiptActs extends ConsumerWidget {
             onPressed: () => unawaited(_reverse(context, ref, reverser)),
             child: Text(l10n.counterPaymentReverse),
           ),
-        if (r.completable)
-          FilledButton(
-            key: ValueKey('counter-complete-${r.id}'),
-            onPressed: () => unawaited(_act(context, ref, 'completion', (id) async {
-              final number = await _port(ref).complete(workspaceId, requestId: id, receiptId: r.id, expectedRevision: r.revision, tenderIds: r.settlingCardTenders);
-              return l10n.counterSaleCompleted(number);
-            })),
-            child: Text(l10n.counterSaleComplete),
-          ),
       ],
+    );
+    final paid = hanging;
+    if (paid == null) return acts;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [CounterHangingActs(workspaceId: workspaceId, sale: paid), acts],
     );
   }
 }

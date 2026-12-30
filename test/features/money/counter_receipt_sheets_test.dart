@@ -12,6 +12,8 @@ import 'package:deskilo/features/money/domain/counter_till.dart';
 import 'package:deskilo/features/money/presentation/counter_receipt_sheets.dart';
 import 'package:deskilo/features/money/presentation/counter_receipts_screen.dart';
 import 'package:deskilo/features/money/providers/counter_book_providers.dart';
+import 'package:deskilo/features/money/providers/counter_hanging_providers.dart';
+import 'package:deskilo/features/money/providers/till_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -30,7 +32,7 @@ Future<DemoTill> _open(WidgetTester tester, Size size, {Future<void> Function(De
     tester,
     const CounterReceiptsScreen(workspaceId: 'ws-1'),
     size: size,
-    overrides: [...standardTestOverrides(), counterBookPortProvider.overrideWithValue(till)],
+    overrides: [...standardTestOverrides(), counterBookPortProvider.overrideWithValue(till), counterHangingPortProvider.overrideWithValue(till.hanging), tillPortProvider.overrideWithValue(till)],
   );
   await _settle(tester);
   return till;
@@ -166,7 +168,7 @@ void main() {
         expect(sale.openAuthorizations, isEmpty);
         expect(sale.tenders.single.state, 'accepted');
         expect(find.byKey(ValueKey('counter-answer-${tender.id}')), findsNothing);
-        expect(find.byKey(const ValueKey('counter-complete-$_waiting')), findsOneWidget);
+        expect(find.byKey(const ValueKey('counter-finish-$_waiting')), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
     });

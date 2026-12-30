@@ -79,7 +79,9 @@ Future<List<Object?>> _askedAfterClose(FutureOr<Workspace?> Function() business,
         count: const DrawerCount(countedMinor: 0, bankedMinor: 0),
       );
   expect(closed.sessionId, _session, reason: 'the close is answered whatever the signing service does');
-  await pumpEventQueue();
+  // The sweep is sent beside the close, on a thread of its own that takes the calls in their order: once a later call is
+  // answered, a sweep would have been asked before it, on a slow machine too.
+  await client.functions.invoke('after-the-close', body: const <String, Object?>{});
   return asked;
 }
 

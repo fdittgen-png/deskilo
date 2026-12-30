@@ -319,7 +319,7 @@ A supplier bill or member expense becomes a purchase document with review, oblig
 - **Needs:** The purchase features enabled; an eligible supplier or member expense and the permissions to capture, review or settle it.
 - **Limits:** Unqualified tax information remains unknown rather than zero. Supplier approval requires a different authorized person from the submitter. The workflow records obligations and reported outgoing payments; it does not execute a bank transfer or prove statutory VAT deductibility.
 - **Feature flags:** `purchases`, `supplyExpenses`, `inputVat`
-- `unit` · **gated** · [`test/features/money/supplier_payables_view_test.dart`](../../test/features/money/supplier_payables_view_test.dart)
+- `unit` · **gated** · [`test/features/money/to_pay_list_test.dart`](../../test/features/money/to_pay_list_test.dart)
 - `local_integration` · **gated** · [`supabase/tests/database/206_purchases.sql`](../../supabase/tests/database/206_purchases.sql)
 - `local_integration` · **gated** · [`supabase/tests/database/213_supplier_bills.sql`](../../supabase/tests/database/213_supplier_bills.sql)
 - `local_integration` · **gated** · [`supabase/tests/database/339_supplier_balance_reads.sql`](../../supabase/tests/database/339_supplier_balance_reads.sql)

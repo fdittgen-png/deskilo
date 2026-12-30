@@ -89,6 +89,7 @@ scripts/till_last_lot_race.sh
 scripts/billing_run_race.sh
 scripts/composed_item_race.sh
 scripts/till_last_weight_race.sh
+scripts/till_paid_last_piece_race.sh
 scripts/einvoice_claim_race.sh
 scripts/einvoice_filing_race.sh
 scripts/linked_invoice_race.sh

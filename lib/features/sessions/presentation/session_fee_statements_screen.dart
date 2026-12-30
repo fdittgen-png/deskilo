@@ -160,7 +160,7 @@ class _SuppliersTable extends StatelessWidget {
           label: l10n.purchasesSupplier,
           flex: 3,
           hideable: false,
-          sortKey: (s) => s.name.toLowerCase(),
+          sortKey: (s) => s.name,
           cell: (_, s) => Text(s.name, overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(

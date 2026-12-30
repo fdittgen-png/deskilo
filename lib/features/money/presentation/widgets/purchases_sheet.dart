@@ -24,7 +24,6 @@ import 'purchase_document_list.dart';
 import 'purchase_labels.dart';
 import 'purchase_payables.dart';
 import 'purchase_receipt_sheet.dart';
-import 'supplier_payables_view.dart';
 
 /// Opens the purchase documents of [workspaceId]. The caller decides when to
 /// offer it; the server shows a member their own documents and a manager all.
@@ -133,7 +132,7 @@ class _PurchasesViewState extends ConsumerState<PurchasesView> {
           ),
         const SizedBox(height: AppSpacing.sm),
         if (widget.supplierId case final supplierId?)
-          SupplierPayablesView(
+          PurchasePayablesView(
             workspaceId: workspaceId,
             supplierId: supplierId,
             canPay: widget.canPay,

@@ -2,8 +2,8 @@
 //
 // #4185 (CS2) -- the counter's receipts: the sales the till made and their corrections, each as it was frozen, with
 // what can still be done to it. A sale is shared as the immutable document it is and is corrected by a NEW receipt; a
-// correction is what money is given back and goods are taken back against, each its own act; a sale whose card answer
-// was lost waits at the top until the terminal's answer is recorded and the sale is completed, once.
+// correction is what money is given back and goods are taken back against, each its own act. On top stand the sales the
+// card paid that have no receipt, each with its two ways out, then those whose card answer was lost.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -14,8 +14,10 @@ import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/async_read_body.dart';
+import '../../../core/ui/inline_banner.dart';
 import '../../../core/ui/kit/kit_card.dart';
 import '../../../core/ui/kit/master_list_page.dart';
 import '../../../core/ui/kit/records_table.dart';
@@ -23,8 +25,10 @@ import '../../../core/ui/kit/status_chip.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/counter_book.dart';
+import '../domain/counter_hanging.dart';
 import '../domain/till_drawer.dart' show DrawerTill;
 import '../providers/counter_book_providers.dart';
+import '../providers/counter_hanging_providers.dart';
 import '../providers/till_drawer_providers.dart' show tillDrawerProvider;
 import 'counter_receipt_acts.dart';
 import 'counter_receipt_view.dart' show showCounterReceiptSheet;
@@ -48,7 +52,8 @@ class CounterReceiptsScreen extends ConsumerWidget {
           : AsyncReadBody<CounterBook>(
               value: ref.watch(counterBookProvider(workspaceId)),
               onRetry: () => ref.invalidate(counterBookProvider(workspaceId)),
-              isEmpty: (book) => book.receipts.isEmpty,
+              // an empty book still says when the paid sales could not be read: the table has the words for nothing at all
+              isEmpty: (_) => false,
               data: (book) => _Book(workspaceId: workspaceId, book: book),
             ),
     );
@@ -65,14 +70,21 @@ class _Book extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final money = appFormatOf(context).moneyIn;
-    // the sales waiting for a card answer first, then the issued ones, the newest first (#4873): the order a cashier
+    // a paid sale stands on top whatever the book holds of it; until the list is read the drafts stand as they are waiting
+    final read = ref.watch(counterHangingProvider(workspaceId)).settledRead;
+    final hanging = {for (final h in read.value ?? const <HangingSale>[]) h.id: h}; // empty-ok: unread is said above the table
+    // then the sales waiting for a card answer, then the issued ones, the newest first (#4873): the order a cashier
     // looks for the sale just made in
     final issued = [...book.issued]
       ..sort((a, b) => (b.finalizedAt ?? DateTime(0)).compareTo(a.finalizedAt ?? DateTime(0)));
-    final rows = [...book.waiting, ...issued];
+    final rows = [
+      for (final h in hanging.values) h.receipt,
+      for (final r in book.waiting) if (!hanging.containsKey(r.id)) r,
+      ...issued,
+    ];
     String title(CounterBookReceipt r) => _title(l10n, book, r, money(r.currency));
-    Widget acts(CounterBookReceipt r) => CounterReceiptActs(workspaceId: workspaceId, book: book, receipt: r);
-    return RecordsTable<CounterBookReceipt>(
+    Widget acts(CounterBookReceipt r) => CounterReceiptActs(workspaceId: workspaceId, book: book, receipt: r, hanging: hanging[r.id]);
+    final table = RecordsTable<CounterBookReceipt>(
       key: const ValueKey('counter-receipts'),
       tableId: 'till-receipts',
       rows: rows,
@@ -88,7 +100,7 @@ class _Book extends ConsumerWidget {
           id: 'receipt',
           label: l10n.counterSaleShareTitle,
           flex: 2,
-          cell: (context, r) => _Heading(workspaceId: workspaceId, book: book, receipt: r, title: title(r)),
+          cell: (context, r) => _Heading(workspaceId: workspaceId, book: book, receipt: r, title: title(r), hanging: hanging[r.id]),
         ),
         RecordColumn(id: 'lines', label: l10n.standaloneInvoiceLines, flex: 3, cell: (context, r) => _Lines(book: book, receipt: r)),
         RecordColumn(
@@ -107,7 +119,7 @@ class _Book extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _Heading(workspaceId: workspaceId, book: book, receipt: r, title: title(r), keyed: false),
+            _Heading(workspaceId: workspaceId, book: book, receipt: r, title: title(r), hanging: hanging[r.id], keyed: false),
             Text(_totals(l10n, r, money(r.currency))),
             const SizedBox(height: AppSpacing.sm),
             _Lines(book: book, receipt: r),
@@ -117,6 +129,20 @@ class _Book extends ConsumerWidget {
           ],
         ),
       ),
+    );
+    // #4414 kept: the receipts stay readable, and the words name the list that is missing
+    if (!read.hasError) return table;
+    return Column(
+      children: [
+        InlineBanner(
+          key: const ValueKey('counter-hanging-unread'),
+          icon: Icons.sync_problem_outlined,
+          text: l10n.counterHangingUnread,
+          actionLabel: l10n.commonRetry,
+          onAction: () => ref.invalidate(counterHangingProvider(workspaceId)),
+        ),
+        Expanded(child: table),
+      ],
     );
   }
 }
@@ -156,12 +182,15 @@ String _tenderKind(AppLocalizations l10n, CounterBookTender t) => switch (t.tend
 /// A receipt's name, when and on which till it was issued, why it was corrected, and whether it waits for a card
 /// answer. [keyed]: the row's own key on the name, at the desk; a phone's card carries it.
 class _Heading extends ConsumerWidget {
-  const _Heading({required this.workspaceId, required this.book, required this.receipt, required this.title, this.keyed = true});
+  const _Heading({required this.workspaceId, required this.book, required this.receipt, required this.title, this.hanging, this.keyed = true});
 
   final String workspaceId;
   final CounterBook book;
   final CounterBookReceipt receipt;
   final String title;
+
+  /// Set for a sale the card paid that has no receipt.
+  final HangingSale? hanging;
   final bool keyed;
 
   @override
@@ -177,7 +206,14 @@ class _Heading extends ConsumerWidget {
         if (_issuedOn(context, ref, workspaceId, r) case final issuedOn?)
           Text(key: ValueKey('counter-receipt-when-${r.id}'), issuedOn, style: theme.textTheme.bodySmall),
         if (r.reason.isNotEmpty) Text(l10n.tillDaySessionReason(r.reason)),
-        if (book.waiting.any((w) => w.id == r.id))
+        if (hanging case final paid?)
+          StatusChip(
+            key: ValueKey('counter-receipt-hanging-${r.id}'),
+            label: paid.ended ? l10n.counterHangingEnded : l10n.counterHangingTitle,
+            tone: StatusTone.warn,
+            whole: true,
+          )
+        else if (book.waiting.any((w) => w.id == r.id))
           StatusChip(key: ValueKey('counter-receipt-waiting-${r.id}'), label: l10n.counterSaleWaitingTitle, tone: StatusTone.warn, whole: true),
       ],
     );

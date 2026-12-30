@@ -51,7 +51,7 @@ class ReportedPaymentsTable extends ConsumerWidget {
           id: 'customer',
           label: l10n.invoicingColCustomer,
           flex: 3,
-          sortKey: (p) => nameOf(p).toLowerCase(),
+          sortKey: nameOf,
           cell: (_, p) => Text(nameOf(p), overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(

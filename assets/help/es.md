@@ -3235,7 +3235,8 @@ Quiere ver lo que el espacio todavía debe y registrar lo que se pagó.
 **Pasos**
 
 1. En **Compras**, abra la pestaña **Por pagar**, o abra [Tesorería](app:/money/cash) y toque **Por pagar**.
-2. Lea **Debido a proveedores** para las facturas aprobadas y **Debido a miembros** para los reembolsos de justificantes aprobados.
+2. Lea **Debido a proveedores** para las facturas aprobadas y **Debido a miembros** para los reembolsos de justificantes aprobados. El vencimiento más antiguo va primero, y el total cuenta todo lo pendiente. Una compra pagada en parte muestra lo que queda junto a su importe completo.
+   - **Pagado**, debajo, abre las compras ya pagadas, la última primero, cada una con su día de pago.
 3. Toque **Registrar pago** en una línea. Introduzca el **Importe pagado**, la fecha (**Pagado el**), el **Método** y, si lo desea, una **Referencia (opcional)**.
 4. Para un miembro que también debe dinero al espacio, toque en su lugar **Compensar con una factura**. Elija la **Factura**: el crédito liquida esa factura abierta en lugar de pagarse.
 5. Para aplicar el abono de un proveedor, toque **Aplicar a su factura** en el abono. Para introducir uno, véase [Registrar el abono de un proveedor](help:user.money.purchases.credit-note).
@@ -3243,7 +3244,7 @@ Quiere ver lo que el espacio todavía debe y registrar lo que se pagó.
 **Conviene saber**
 
 - Registre solo el dinero realmente pagado. El pago lo declara usted; el banco no lo confirma.
-- Un pago erróneo nunca se borra. Toque **Revertir** e indique el motivo. Un pago ya aplicado a una factura no puede revertirse.
+- Un pago erróneo nunca se borra. Abra **Pagado** y toque la compra. Toque **Revertir** e indique el motivo. Un pago ya aplicado a una factura no puede revertirse. La compra vuelve entonces a estar entre las pendientes.
 - Una compensación mantiene las ventas y el IVA de la factura; solo se explica su pago.
 - Un abono se aplica a una factura aprobada del mismo proveedor, también a una en espera o pagada, y nunca devuelve más de lo que la factura cobró. Lo que supere el importe pendiente se lo debe el proveedor: vea [En qué estado está una factura de proveedor](help:user.money.purchases.bill-state). Lo aplica una persona distinta de quien lo registró, y una persona distinta del miembro a quien se le debe paga, compensa o revierte un reembolso, salvo que nadie más pueda o el importe sea inferior al del ajuste **Una sola persona puede aprobar una factura de menos de**. Ese importe está en la moneda del espacio; un reembolso o un abono en otra moneda cuenta al tipo de cambio que otra persona registró para él.
 - En los ajustes del espacio, **Una segunda persona registra los pagos desde** significa que un pago de al menos ese importe no puede registrarlo la persona que aprobó la factura que paga. Un importe en otra moneda cuenta al tipo de cambio que otra persona registró para él; si no lo hay, otra persona registra el pago. 0 desactiva la regla. Si quien aprobó es la única persona que puede registrar pagos, lo registra, y eso queda en los eventos.
@@ -3618,7 +3619,7 @@ Todo lo que un cliente compra para usar la empresa aparece en una sola página: 
 2. Abra **Ajustes**, luego **Datos maestros** y luego **Catálogo de abonos y bonos**. **Abonos**, **Bonos** y **Usos únicos** listan lo que se ofrece; **Ya no se ofrecen** lista el resto.
 3. Toque un bono o abono del estudio para cambiarlo aquí; **Añadir un producto** crea uno, el botón de archivo deja de ofrecerlo y **Volver a ofrecer** lo recupera. Las cuotas y los tramos de tarifa, los bonos, los paquetes de días y los pases de invitado siguen abriendo la página donde se editan.
 4. En la ficha de un miembro, **Lo que tiene** muestra su abono en vigor y los usos que le quedan en cada unidad.
-5. Con la caja activada, el botón de caja de un bono o de un paquete de días indica el artículo de caja que lo vende. Vender ese artículo en la caja da al cliente el bono o las medias jornadas extra del mes; un ticket corregido las retira.
+5. Con la caja activada, el botón de caja de un bono o de un paquete de días indica el artículo de caja que lo vende. Vender ese artículo en la caja da al cliente el bono o las medias jornadas extra del mes; un ticket corregido las retira. La tecla está, tanto si el artículo se lleva en existencias como si no. No se hace un ticket de 0,00, así que la caja no vende ningún bono ni pase de clase a 0,00: quien emite las facturas los entrega desde la página de la persona, sin cargo. Un miembro no puede comprar un paquete de días sin precio; puede usar **Solicitar medias jornadas extra** en **Mis finanzas**, y su negocio decide.
 
 **Conviene saber**
 
@@ -5397,6 +5398,15 @@ Cobra con tarjeta en el mostrador, o una venta debe corregirse después, y quier
 
 **Cobrar con tarjeta** pide el total al terminal; la respuesta del terminal decide la venta: **Aceptada** la completa, **Rechazada** deja la cesta para pagarla de otro modo y **Sin respuesta** deja la venta en **A la espera de una respuesta de tarjeta** dentro de **Tickets de caja** (se abre con **Tickets** desde la caja), donde la tarjeta no se vuelve a pedir. Quien puede ver las finanzas registra lo que mostró el terminal y la venta se completa una sola vez.
 
+**La venta se comprueba antes de la tarjeta.** La caja mira las existencias, los precios y si la caja está abierta antes de preguntar al terminal. Si algo lo impide, la cesta queda como está, la caja dice por qué y nadie acerca una tarjeta al terminal.
+
+**La tarjeta ha pagado y aún no hay ticket.** La caja muestra entonces **La tarjeta pagó** con el importe y guarda la venta: no vuelva a cobrar la tarjeta. **Terminar la venta** hace el ticket, y **Siguiente cliente** deja avanzar la cola. En **Tickets de caja**, una venta así aparece la primera bajo **Pagado con tarjeta, aún sin ticket**:
+
+- **Terminar la venta** hace el ticket por el importe que pagó la tarjeta, también si la mercancía se vendió entretanto en otro lugar. Si la tarjeta pagó solo una parte, primero se cobra el resto.
+- **Devolver el pago con tarjeta** termina la venta sin ticket. DesKilo no mueve dinero: devuelva primero el importe en el terminal y escriba después la **Referencia del comprobante del terminal**. Una segunda persona lo aprueba si su negocio lo pide.
+
+Si uno de los dos caminos no es posible ahora, en su lugar aparece el motivo y lo que debe hacer.
+
 **Tickets de caja** lista lo que hizo la caja. **Corregir esta venta** emite una corrección como un ticket nuevo que cita el original, por la cantidad de cada línea indicada (como máximo lo que le queda a la línea) con un **Motivo**. **Devolver dinero** devuelve el importe de una corrección (como máximo lo que abona) y los artículos devueltos se registran contra ella; nada se devuelve dos veces.
 
 **Una segunda persona para un reembolso.** Su negocio puede pedir que otra persona apruebe el dinero devuelto: en **Segunda persona para un reembolso**, en los ajustes, está **Nunca** (mientras nadie elija otra cosa), **Siempre** o **Por encima del límite**, con el importe en **Límite de reembolso sin segunda persona**. Cuenta todo lo devuelto por la misma venta, con todas sus correcciones, y para el pago de una factura devuelto, todo lo devuelto en la caja por esa factura. La caja abre entonces la aprobación: elija quién aprueba, y esa persona introduce su PIN en este dispositivo. El reembolso continúa enseguida. **Cancelar** deja el reembolso abierto con todo lo que introdujo. Solo se ofrecen personas que pueden registrar pagos salientes, y nunca usted; tras varios PIN erróneos, sus aprobaciones quedan bloqueadas un tiempo. Si nadie más puede aprobar, usted continúa a solas, y el registro de actividad y la pista de auditoría lo indican. Una caja sin conexión no devuelve dinero: el reembolso espera a que vuelva a estar en línea.
@@ -5513,6 +5523,8 @@ Si los artículos salieron con una entrega de un pedido que todavía admite entr
 - Una devolución o corrección nunca supera lo que permite el movimiento que revierte, cuantas veces se envíe.
 - No hace ningún pago, reembolso ni abono: si hay dinero de por medio, corríjalo en la factura o en el pago al proveedor.
 - Enviar el mismo formulario otra vez tras una respuesta perdida lo registra una sola vez.
+
+**Mercancía por contar.** Cuando una venta ya pagada con tarjeta tomó artículos que no había en existencias, el artículo aparece encima de los recuentos bajo **Mercancía por contar**: cuánto, en qué lugar, en qué ticket y por qué. **Contar** abre el recuento de ese artículo en ese lugar. Tras el recuento, la línea desaparece; sin artículos así, la sección no se muestra.
 
 ### Recuentos cíclicos
 
@@ -8582,6 +8594,7 @@ Vende algo que no es un puesto: una taquilla, impresión, café. Lo da de alta u
 - Si otra persona cambió el mismo campo de un servicio mientras usted lo tenía abierto, no se sobrescribe nada: el formulario indica debajo del campo lo que está guardado ahora y lo que usted vio, y usted toma ese valor o conserva el suyo.
 - Un servicio que procede de un stock muestra cuántas unidades quedan, o **Agotado**.
 - Para registrar uno a un miembro, use **Añadir un servicio** en su ficha. Elija el servicio y la cantidad; el botón nombra el importe. El mes es el actual; **Otro mes** permite volver atrás.
+- Cuando el mes ya está facturado, el formulario lo dice antes de guardar: «Ya facturado: enero. Esto irá en la factura de febrero.» La entrada conserva el día en que se tomó el servicio, y ese día figura en la factura.
 - **Mostrar en nuestra página pública**: la página pública, su ficha en Descubrir y la búsqueda por servicio recogen los 12 primeros servicios públicos, en el orden de la lista de servicios (categoría y luego nombre). La lista indica cuántos servicios son públicos y señala los que la página no muestra.
 - **Condiciones de comparación**: una vez público un servicio, indique por qué se entiende su precio, qué ofrece, para cuántas personas, quién puede contratarlo y los cargos adicionales. Los visitantes solo comparan su precio con el de otro lugar si se indica cada una de estas condiciones, en la misma moneda; una condición en **No indicado** muestra el servicio por separado, nunca clasificado.
 
@@ -9922,6 +9935,8 @@ El mes que acaba de terminar tiene clientes por facturar, y los factura de una v
 - Un dato que falta a su empresa se dice una sola vez, arriba, con un solo **Completar**; no se emite nada mientras falte.
 - Lo que no se hizo queda en **Pendiente**, y **Reintentar para estas** lo intenta de nuevo sin emitir nada dos veces.
 - Quien se fue también aparece en la lista, con «Era miembro hasta» y el mes, hasta que se factura su último mes. Qué se factura por él: [Termine una membresía](help:user.members.leaving).
+- **Aún en ninguna factura** aparece encima de la lista solo mientras algo aceptado después de emitir una factura no figure en ninguna. **Poner en la factura de** y el mes lo hace para una entrada, y un botón para todas las seguras. El día se conserva y nada se factura dos veces.
+- Una entrada **Por comprobar** quizá ya figure en la factura de su mes: mire usted primero esa factura. Cuando no basta un toque, la línea dice por qué: no habrá más facturas para quien se fue, o las cuentas de ese día están cerradas.
 - **Ver la proforma** muestra la factura de un cliente antes de que exista.
 
 **Véase también:** [La pantalla de Facturación](help:user.invoicing.hub) · [Pagar una nota de crédito](help:user.invoicing.refunds)
@@ -9988,7 +10003,7 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 - **Una reserva sin proyecto.** Una reserva que esperaba una decisión, o que no pudo entrar en el proyecto, figura en **Reservas sin proyecto**. **Vincular esta reserva al proyecto** crea su evento, una sola vez aunque lo pida varias.
 - **¿Ya ocupado?** Si introduce un evento a una hora en la que esa persona tiene otro trabajo, el formulario indica **También previsto** con ese trabajo. Es un aviso; puede guardar igualmente.
 - En la pestaña **Equipo**, **Añadir al equipo** incorpora a un miembro o a un proveedor, con lo que hace. Un proveedor no recibe una cuenta por ello. Quien puede hacer pedidos abre un **Nuevo pedido de compra** desde la ficha de un proveedor del equipo; el proveedor y el proyecto ya están elegidos.
-- **La tarifa de un miembro.** Mientras **Tiempo de los miembros** esté activado, los miembros del equipo [registran su propio tiempo](help:user.invoicing.project-time). En la pestaña **Equipo**, **Fijar tarifa** dice a qué precio se factura una hora suya. Sin tarifa, un miembro no puede registrar tiempo; una tarifa nueva vale solo para el tiempo que se registre después.
+- **La tarifa de un miembro.** Mientras **Tiempo de los miembros** esté activado, los miembros del equipo [registran su propio tiempo](help:user.invoicing.project-time). En la pestaña **Equipo**, **Fijar tarifa** dice a qué precio se factura una hora suya. Sin tarifa, su tiempo cuenta en las horas y no es facturable; una tarifa nueva vale solo para el tiempo que se registre después.
 - **El tiempo que espera.** En la pestaña **Trabajo**, **A la espera de una decisión** muestra el tiempo de los miembros que nadie ha aceptado todavía o que se les devolvió. No cuenta en ningún total ni llega a ninguna factura. Mientras haya tiempo en espera, el proyecto no se puede cerrar: quien puede decidir lo acepta o lo rechaza en [Eventos](app:/events).
 
 ![](assets/help/images/user-invoicing-project-waiting.es.b2f8d7b70.jpg)
@@ -9999,7 +10014,7 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 - **Lo que no marca sigue listo** para la próxima factura. Una línea que quita del borrador también vuelve a estar lista. Nada se factura dos veces.
 - **La factura del proveedor se prepara a la vez.** Debajo del total, una sola marca crea un borrador de factura para cada proveedor cuyo trabajo está marcado, con una línea por entrada. Sin esa marca, crea la factura más tarde con **Crear borrador** en la entrada.
 - Esa factura añade el IVA, al tipo de la última factura de ese proveedor o, si no, a su propio tipo general. Compárela con el documento antes de enviarla. El proyecto sigue contando el coste que usted introdujo, aunque la factura indique otro importe. El trabajo de los proveedores y sus facturas solo se ven con el permiso **Registrar facturas de proveedor**.
-- **No facturable**, en un tiempo o una venta aún por facturar, lo deja fuera de toda factura; su coste cuenta igualmente. **Facturable** lo deshace. Cuando el trabajo está en un borrador, no se ofrece ninguno de los dos.
+- **No facturable**, en un tiempo o una venta aún por facturar, lo deja fuera de toda factura; su coste cuenta igualmente. El formulario del tiempo también lo ofrece, para las horas que trabaja para la propia empresa: entonces no pide ningún precio. **Facturable** lo deshace; si el tiempo no tiene precio, antes se le pide uno. Cuando el trabajo está en un borrador, no se ofrece ninguno de los dos.
 - **Artículos en una venta.** Si lleva existencias, **Vendido de las existencias**, en el formulario de una venta, rellena el nombre, la unidad y el precio sin IVA de una unidad. Es el precio fijado para el día de la venta: con otro día se vuelve a pedir, salvo que haya escrito el suyo. Los artículos salen de las existencias con la factura.
 - **Cerrar proyecto**, en la parte superior del resumen, pone fin al trabajo: ya no se puede añadir ni facturar nada, y todo sigue siendo legible. Mientras quede trabajo por facturar o en un borrador, el proyecto sigue abierto y dice cuánto falta: factúrelo o márquelo como **No facturable**, emita los borradores y ciérrelo después. **Reabrir** deshace el cierre.
 - El **Inicio** es hoy hasta que lo cambie. Indique el **Fin** o una **Duración** en días, semanas o meses: cuenta lo último que escribió y calcula lo otro. Un nuevo inicio deja el fin donde está.
@@ -10041,7 +10056,7 @@ Sin cronómetro, toque **Registrar tiempo** junto a **Mi tiempo** y rellene el m
 - **Solo en este dispositivo.** El cronómetro se queda en el dispositivo en el que lo empezó y sigue con la aplicación cerrada. **Empezar** y **Detener** no necesitan conexión; **Guardar**, sí.
 - **Descartar** elimina para siempre un tiempo que no ha guardado.
 - **Antes de guardar.** Nadie más ve ese tiempo, y no cuenta.
-- **Quién puede registrar.** **Tiempo** está en el menú mientras **Tiempo de los miembros** esté activado en [Funciones](app:/features), para quien tiene el derecho **Anotar el propio tiempo en proyectos**. El formulario ofrece los proyectos abiertos cuyo equipo le nombra. Si dice que falta su tarifa, pregunte a quien lleva el proyecto. Si usted mismo emite facturas, no tiene que pedírselo a nadie: si ningún proyecto abierto le nombra, **Añadirme** en la página le incorpora a uno con su tarifa, o **Nuevo proyecto** crea el primero. Si solo falta la tarifa, el formulario ofrece **Fijar tarifa**, y lo que escribió o cronometró se conserva.
+- **Quién puede registrar.** **Tiempo** está en el menú mientras **Tiempo de los miembros** esté activado en [Funciones](app:/features), para quien tiene el derecho **Anotar el propio tiempo en proyectos**. El formulario ofrece los proyectos abiertos cuyo equipo le nombra. Si no tiene tarifa en él, el formulario dice que ese tiempo se registra como no facturable; quien lleva el proyecto puede darle un precio más tarde. Si usted mismo emite facturas, no tiene que pedírselo a nadie: si ningún proyecto abierto le nombra, **Añadirme** en la página le incorpora a uno con su tarifa, o **Nuevo proyecto** crea el primero. Si solo falta la tarifa, el formulario ofrece **Fijar tarifa** junto a esa línea, y lo que escribió o cronometró se conserva.
 - **Una sala para su trabajo.** **Reservar un espacio** en la página **Tiempo** abre la [página de reserva](help:user.reserve.book); su reserva figura después en **Mis tareas**. **Vincular esta reserva a un proyecto** hace lo mismo con una reserva anterior. El tiempo que registre a partir de ella toma el día y el horario de la reserva.
 - **Lo que el formulario rechaza.** Un día que aún no ha llegado, un día fuera de las fechas del proyecto y más de 24 horas en una entrada. Lo dice en el campo, antes de enviar nada.
 - **Hasta que se acepta.** En **Mi tiempo** dice **A la espera de una decisión**; **Retirar** se lo devuelve. Un tiempo rechazado, o que nadie responde en siete días, también vuelve a usted: dice **Aún no cuenta: corríjalo o quítelo**, con el motivo si se dio alguno. Toque **Corregir y volver a enviar** o **Quitar**: hasta entonces no cuenta.

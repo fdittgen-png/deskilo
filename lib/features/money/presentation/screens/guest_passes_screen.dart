@@ -146,7 +146,7 @@ class _GuestPassesScreenState extends ConsumerState<GuestPassesScreen> {
                   label: l10n.guestPassName,
                   flex: 3,
                   hideable: false,
-                  sortKey: (o) => o.name.toLowerCase(),
+                  sortKey: (o) => o.name,
                   cell: (_, o) => Text(
                     o.name,
                     key: ValueKey('guest-pass-offer-${o.id}'),

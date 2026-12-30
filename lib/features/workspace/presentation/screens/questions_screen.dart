@@ -118,7 +118,7 @@ class _QuestionsScreenState extends ConsumerState<QuestionsScreen> {
             label: l10n.questionsColumn,
             flex: 4,
             hideable: false,
-            sortKey: (f) => f.labelIn(locale).toLowerCase(),
+            sortKey: (f) => f.labelIn(locale),
             cell: (_, f) => Text(f.labelIn(locale), key: QuestionsScreen.rowKeyFor(f.key), overflow: TextOverflow.ellipsis),
           ),
           RecordColumn(

@@ -42,8 +42,9 @@ class InMemorySessionClients implements SessionClientsPort {
   /// The clients and the customers of the invoices whose name holds [query], by name.
   @override
   Future<List<SessionClient>> find(String workspaceId, String query) async {
-    final q = foldForSearch(query.trim());
-    if (q.length < clientSearchMinLength) return const [];
+    final typed = query.trim();
+    if (typed.length < clientSearchMinLength) return const [];
+    final q = foldForSearch(typed);
     return ([
       for (final c in [..._clients, ...?await customers?.call(workspaceId)])
         if (foldForSearch(c.name).contains(q)) c,

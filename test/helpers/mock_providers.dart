@@ -61,6 +61,7 @@ import 'package:deskilo/core/demo/data/mcp_connection_repository.dart';
 import 'package:deskilo/core/demo/data/mcp_onboarding_repository.dart';
 import 'package:deskilo/core/demo/data/me_repository.dart';
 import 'package:deskilo/core/demo/data/messenger_repository.dart';
+import 'package:deskilo/core/demo/data/money/demo_charge_bills.dart';
 import 'package:deskilo/core/demo/data/money/demo_credit_moves.dart';
 import 'package:deskilo/core/demo/data/money/demo_invoice_original_repository.dart';
 import 'package:deskilo/core/demo/data/money/demo_settlement_reviews.dart';
@@ -161,6 +162,7 @@ import 'package:deskilo/features/money/domain/vat_filing_profile.dart';
 import 'package:deskilo/features/money/providers/account_activity_providers.dart';
 import 'package:deskilo/features/money/providers/accounting_export_profile_providers.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
+import 'package:deskilo/features/money/providers/charge_bill_providers.dart';
 import 'package:deskilo/features/money/providers/company_lookup_providers.dart';
 import 'package:deskilo/features/money/providers/credit_move_providers.dart';
 import 'package:deskilo/features/money/providers/credit_providers.dart';
@@ -1094,6 +1096,7 @@ List<Override> _moneyOverrides(
       commercialTermsProvider.overrideWithValue(money.commercialTerms),
       expenseRepositoryProvider.overrideWithValue(money.expenses),
       memberAccountCommandsProvider.overrideWithValue(money.accountCommands),
+      chargeBillPortProvider.overrideWithValue(DemoChargeBills(money)),
       dunningRepositoryProvider.overrideWithValue(money.dunning),
       smallBusinessTurnoverReaderProvider.overrideWithValue(smallBusinessTurnover ?? DemoSmallBusinessTurnover.of(money)),
       billingRulesRepositoryProvider.overrideWithValue(money.billing),

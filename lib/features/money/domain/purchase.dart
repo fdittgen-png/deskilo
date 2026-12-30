@@ -10,6 +10,7 @@ import 'purchase_tax_points.dart';
 import 'purchase_withdrawal.dart';
 import 'supplier_credit.dart';
 import 'supplier_credit_note.dart';
+import 'to_pay.dart';
 
 export 'document_exchange_rate.dart';
 export 'own_decision.dart';
@@ -360,7 +361,7 @@ class PurchaseDetail {
 }
 
 /// The purchase documents of a workspace and their commands.
-abstract interface class PurchaseRepository {
+abstract interface class PurchaseRepository implements ToPayReads {
   /// Newest first; the server shows a member their own and a manager all.
   Future<List<PurchaseSummary>> fetchPurchases(String workspaceId);
 

@@ -265,6 +265,9 @@ class ProjectEntry {
       (kind == ProjectKind.time || kind == ProjectKind.sale) &&
       (state == null ? open : state == ProjectEntryState.ready);
 
+  /// Whether it is time without a price: nobody is billed for it until it gets one.
+  bool get unpriced => kind == ProjectKind.time && sell == null;
+
   /// A draft may be made from it: a sales draft, or the bill of its supplier that is still missing.
   bool get draftable => switch (kind) {
     ProjectKind.purchase => open,

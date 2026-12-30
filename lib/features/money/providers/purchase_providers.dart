@@ -6,6 +6,7 @@ import '../application/state_purchase_tax.dart';
 import '../data/supabase_purchase_repository.dart';
 import '../data/supabase_purchase_tax_repository.dart';
 import '../domain/purchase_tax_repository.dart';
+import '../domain/to_pay.dart';
 import 'credit_providers.dart';
 import 'recorded_purchases.dart';
 import 'supplier_providers.dart' show shownWithSuppliers;
@@ -75,6 +76,19 @@ final payablesProvider = FutureProvider.autoDispose
         (rows, keys) => [for (final r in rows) recordingPayable(r, keys)],
       ),
       name: 'payablesProvider',
+    );
+
+/// The first `pages` pages of what is still to pay, or of what is paid. It is read again from its start, so after a change the
+/// pages always follow one another. The creditors are invented while the app is filmed.
+final toPayProvider = FutureProvider.autoDispose
+    .family<ToPayPage, ({String workspaceId, ToPayQuestion question, int pages})>(
+      (ref, key) => shownWithSuppliers(
+        ref,
+        key.workspaceId,
+        readToPay(ref.watch(purchaseRepositoryProvider), key.workspaceId, key.question, pages: key.pages),
+        recordingToPay,
+      ),
+      name: 'toPayProvider',
     );
 
 /// What the suppliers owe the space for credit notes, as the server lists it: what is left first, the newest first. The

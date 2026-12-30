@@ -12,7 +12,6 @@ import 'package:deskilo/core/navigation/list_detail_route.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/supplier_balance.dart';
 import 'package:deskilo/features/money/domain/supplier_party_link.dart';
-import 'package:deskilo/features/money/domain/supplier_payables_page.dart';
 import 'package:deskilo/features/money/presentation/screens/billing_customers_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/suppliers_desk.dart';
 import 'package:deskilo/features/money/presentation/widgets/supplier_party_member_card.dart';
@@ -119,10 +118,6 @@ class _Balances implements SupplierBalanceRepository {
       SupplierBalance(supplierId: 's-mats', currency: 'EUR', remainingCents: 99900, heldCents: 0),
     ];
   }
-
-  @override
-  Future<SupplierPayablesPage> fetchPayables(String workspaceId, String supplierId, {SupplierPayablesCursor? after}) async =>
-      const SupplierPayablesPage(rows: [], next: null);
 }
 
 /// The suppliers with a count of the reads of their links.

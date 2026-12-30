@@ -426,10 +426,10 @@ Future<bool> _counterBookJourney(_World w) async {
     final card = waiting.openAuthorizations.single;
     await till.resolveTender(demoFirstSpaceId, requestId: 'r1', tenderId: card.id, outcome: 'accepted', providerRef: 'T-881');
     book = await till.book(demoFirstSpaceId);
-    final number = await till.complete(demoFirstSpaceId, requestId: 'r2', receiptId: waiting.id,
-        expectedRevision: waiting.revision, tenderIds: book.byId(waiting.id)!.settlingCardTenders);
-    final again = await till.complete(demoFirstSpaceId, requestId: 'r2', receiptId: waiting.id,
-        expectedRevision: waiting.revision, tenderIds: const []);
+    Future<String> finish() async =>
+        (await till.finalize(demoFirstSpaceId, requestId: 'r2', receiptId: waiting.id, expectedRevision: waiting.revision, tenders: const [])).number;
+    final number = await finish();
+    final again = await finish();
     book = await till.book(demoFirstSpaceId);
     final cashSale = book.issued.firstWhere((r) => r.number == 'R-00001');
     final milk = cashSale.lines.first;

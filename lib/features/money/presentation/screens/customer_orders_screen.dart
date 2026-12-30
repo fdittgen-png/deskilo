@@ -368,6 +368,7 @@ class _OrdersTable extends StatelessWidget {
           flex: 2,
           hideable: false,
           sortKey: (o) => o.reference ?? '',
+          sortsAsWritten: true,
           cell: (_, o) => Text(o.reference ?? ''),
         ),
         RecordColumn(
@@ -382,7 +383,7 @@ class _OrdersTable extends StatelessWidget {
           id: 'customer',
           label: l10n.invoicingColCustomer,
           flex: 4,
-          sortKey: (o) => customer(o).toLowerCase(),
+          sortKey: customer,
           cell: (_, o) => Text(customer(o), overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(

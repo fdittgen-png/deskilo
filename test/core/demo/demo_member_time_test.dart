@@ -99,7 +99,7 @@ void main() {
     expect(await got('add', hours('n-2', {'project': 'another'})), 'DKN01 {"reason":"team"}');
     expect(await got('add', hours('n-2')), isEmpty);
     final mine = await got('mine');
-    expect(_rows(mine, 'projects').single.keys.toSet(), {'id', 'title', 'starts', 'ends', 'closed_on'});
+    expect(_rows(mine, 'projects').single.keys.toSet(), {'id', 'title', 'starts', 'ends', 'closed_on', 'rated'});
     expect(_rows(mine, 'entries').first.keys.toSet(), {
       'id',
       'project',
@@ -165,7 +165,42 @@ void main() {
     expect(await got('rate', rate('chiara', const {}), owner), contains('"field":"sell","reason":"missing"'));
     expect(await got('rate', rate('tour'), owner), contains('"reason":"not_a_member"'));
     expect(await got('rate', rate('bruno', {'sell': null}), owner), isEmpty);
-    expect(await got('add', hours('n-4')), contains('"field":"team","reason":"no_rate"'));
     expect((await time('open-house-signs'))['state'], 'awaiting', reason: 'what was recorded stays as it is');
+
+    // without a rate the time is taken in, not billable; of the rate the member reads only whether there is one
+    Future<Object?> rated() async =>
+        _rows(await got('mine'), 'projects').firstWhere((p) => p['id'] == demoOpenHouseId)['rated'];
+    expect(await rated(), isFalse);
+    expect(await got('add', hours('n-4')), isEmpty);
+    expect(await got('rate', rate('bruno'), owner), isEmpty);
+    expect(await rated(), isTrue);
+    final kept = _rows(await got('list', const {'states': true}, owner), 'entries').firstWhere((e) => e['id'] == 'n-4');
+    expect(kept['sell'], isNull, reason: 'a rate set later changes nothing that stands');
+  });
+
+  test('time on a project that is not billable needs no price, and gets one when it becomes billable', () async {
+    const owner = DemoPersona.owner;
+    final day = _rows(await got('list', const {}, owner), 'projects').firstWhere((p) => p['id'] == demoOpenHouseId)['starts'];
+    _Row own([_Row more = const {}]) => {'id': 'own-1', 'project': demoOpenHouseId, ...more};
+    _Row work(_Row more) => own({'kind': 'Time', 'label': 'Accounts', 'day': day, 'minutes': 60, 'billable': false, ...more});
+    Future<_Row> stands() async =>
+        _rows(await got('list', const {'states': true}, owner), 'entries').firstWhere((e) => e['id'] == 'own-1');
+
+    expect(await got('add', work(const {'sell': '80'}), owner), contains('"field":"sell","reason":"unexpected"'));
+    expect(await got('add', work(const {'kind': 'Sale'}), owner), contains('"field":"billable","reason":"unexpected"'));
+    expect(await got('add', work(const {'billable': true}), owner), contains('"field":"sell","reason":"missing"'));
+    expect(await got('add', work(const {}), owner), isEmpty);
+    expect(await got('add', work(const {}), owner), {'replayed': true});
+    expect(((await stands())['state'], (await stands())['sell']), ('not_billable', null));
+
+    Future<Object?> bill(_Row more) => got('set_billable', own({'billable': true, ...more}), owner);
+    expect(await bill(const {}), contains('"field":"sell","reason":"missing"'));
+    expect(await bill(const {'sell': '0'}), contains('"field":"sell","reason":"not_positive"'));
+    expect(await bill(const {'sell': '1.005'}), contains('"reason":"precision"'));
+    expect((await stands())['state'], 'not_billable', reason: 'a refusal changes nothing');
+    expect(await bill(const {'sell': '50.5'}), isEmpty);
+    expect(await bill(const {'sell': '50.50'}), {'replayed': true});
+    expect(await bill(const {'sell': '60'}), contains('"field":"sell","reason":"unexpected"'));
+    expect(((await stands())['state'], (await stands())['sell']), ('ready', 50.5));
   });
 }

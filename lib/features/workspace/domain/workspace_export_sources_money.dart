@@ -88,6 +88,7 @@ const List<ExportSource> workspaceTakeOnExportSources = [
 const List<ExportSource> workspaceTillExportSources = [
   ExportSource.everyColumn('till_deposit_matches'),
   ExportSource.everyColumn('till_card_matches'),
+  ExportSource.everyColumn('counter_goods_short'),
   ExportSource.everyColumn('till_bill_payments'),
   ExportSource.everyColumn('small_business_till_told'),
 ];

@@ -11,7 +11,9 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../demo_money.dart';
+import '../purchases/demo_purchase_rules.dart' show demoRefused;
 import '../workspace_repository.dart';
+import 'demo_charge_bills.dart';
 
 /// #2591 — what is recorded against a member's account, in the demo: answered
 /// from one space's in-memory money store ([DemoMoney]); every other
@@ -231,6 +233,7 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
     // Mirror the record_service_charge RPC: it only files a PENDING
     // service_charge event — the ledger charge appears on confirmation.
     final events = _m.eventRepository;
+    final bill = demoOpenChargePeriod(_m, subjectMemberId, period);
     if (events != null) {
       await events.record(
         WorkspaceEvent(
@@ -250,7 +253,9 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
             'quantity': quantity,
             'amount_cents': unit * quantity,
             'vat_percent': _vatPercentOf(service.vatRateId),
-            'period': period,
+            'period': bill,
+            'day': events.now().toIso8601String().split('T').first,
+            if (bill != period) 'wanted_period': period,
           },
           status: EventStatus.pending,
           createdAt: events.now(),
@@ -262,14 +267,21 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
 
   @override
   Future<String> buyPackage(String workspaceId, String packageId) async {
-    _m.boughtPackages.add((workspaceId, packageId));
     final member = _m.accountQueries.statementSource?.caller();
     final package = _m.packages.where((p) => p.id == packageId && p.workspaceId == workspaceId).firstOrNull;
-    if (member != null && package != null) {
-      // As buy_package: the month's paid half-days and the charge, at the agreed price when there is one.
-      final now = _m.clock();
+    final now = _m.clock();
+    final deal = member != null && _dealsOn(workspaceId) ? demoDealIn(_m, member.id, now) : null;
+    final price = deal?.itemPrice('packages', packageId) ?? package?.priceCents;
+    // refused before anything is kept, at the agreed price when there is one, as buy_package does
+    if (price != null && price <= 0) {
+      const why = {'field': 'price', 'reason': 'package_no_price'};
+      throw demoRefused(DkCode.dkg11, 'a package without a price is not bought', why);
+    }
+    _m.boughtPackages.add((workspaceId, packageId));
+    if (member != null && package != null && price != null) {
+      // As buy_package: the month's paid half-days and the charge.
       final period = yearMonth(now.year, now.month);
-      final deal = _dealsOn(workspaceId) ? demoDealIn(_m, member.id, now) : null;
+      final bill = demoOpenChargePeriod(_m, member.id, period);
       _m.useCatalogue.extensions
           .add((memberId: member.id, period: period, halfDays: package.days * 2, lineId: null, paid: true));
       _m.ledger.add(LedgerEntry(
@@ -277,9 +289,10 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
         memberId: member.id,
         kind: LedgerKind.charge,
         category: LedgerCategory.package,
-        amountCents: deal?.itemPrice('packages', packageId) ?? package.priceCents,
+        amountCents: price,
         description: '${package.name} (${package.days}d)',
-        period: period,
+        period: bill,
+        occurredOn: bill == period ? null : now,
         createdAt: now,
       ));
     }

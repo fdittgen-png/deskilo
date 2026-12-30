@@ -12,7 +12,7 @@ bool memberTimeWaits(Object error) => _ofTheTime(error, 'not_ready');
 /// Whether [error] refused to change a time because it was decided: accepted, or decided a moment ago.
 bool memberTimeDecided(Object error) => _ofTheTime(error, 'posted') || serverErrorCode(error) == DkCode.dkd01;
 
-/// Whether [error] says that the team has no rate for the member yet.
+/// Whether [error] says that the team has no rate for the member yet: only a server of before refuses time for it.
 bool memberTimeWithoutRate(Object error) => switch (projectRefusalOf(error)) {
   (field: RefusedField.team, reason: 'no_rate', digits: _, entries: _) => true,
   _ => false,

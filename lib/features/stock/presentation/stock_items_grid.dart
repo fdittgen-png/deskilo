@@ -13,7 +13,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/text/collation.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/adaptive/window_class.dart';
 import '../../../core/ui/kit/list_detail_open.dart';
@@ -40,18 +39,18 @@ List<StockRegistryRow> _sortRows(
   List<RecordColumn<StockRegistryRow>> columns,
   RecordsQuery sort,
 ) {
-  final key = columns
-      .where((c) => c.id == sort.sortColumn)
-      .firstOrNull
-      ?.sortKey;
-  if (key == null) return rows;
-  final indexed = [for (final (i, r) in rows.indexed) (i, r)]
+  final column = columns
+      .where((c) => c.id == sort.sortColumn && c.sortKey != null)
+      .firstOrNull;
+  if (column == null) return rows;
+  final keys = sortKeysOf(column, rows);
+  final order = [for (var i = 0; i < rows.length; i++) i]
     ..sort((a, b) {
-      final c = key(a.$2).compareTo(key(b.$2));
-      final order = sort.ascending ? c : -c;
-      return order != 0 ? order : a.$1.compareTo(b.$1);
+      final c = keys[a].compareTo(keys[b]);
+      final way = sort.ascending ? c : -c;
+      return way != 0 ? way : a.compareTo(b);
     });
-  return [for (final (_, r) in indexed) r];
+  return [for (final i in order) rows[i]];
 }
 
 /// The grid of [rows] (the items the filters keep), with the row ticked, [selected] (its `StockRegistryRow.key`).
@@ -169,7 +168,7 @@ class _StockItemsGridState extends ConsumerState<StockItemsGrid> {
         label: l10n.stockItemNewName,
         flex: 3,
         hideable: false,
-        sortKey: (r) => foldForSearch(r.label),
+        sortKey: (r) => r.label,
         cell: (context, r) => Text(
           r.label,
           key: ValueKey('stock-item-name-${r.key}'),

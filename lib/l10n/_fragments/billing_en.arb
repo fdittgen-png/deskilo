@@ -163,6 +163,15 @@
   "@buyPackageNone": {
     "description": "Snackbar when the owner has defined no packages yet"
   },
+  "refusalPackageNoPrice": "This package has no price, so it cannot be bought here. If you need more time, use “{action}” in My finances: your business decides on the request.",
+  "@refusalPackageNoPrice": {
+    "description": "Refused: a member chose a day package without a price; action is the button quotaRequestButton",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
   "buyPackageDone": "Days added — enjoy the extra time.",
   "@buyPackageDone": {
     "description": "Snackbar after a member bought a package"

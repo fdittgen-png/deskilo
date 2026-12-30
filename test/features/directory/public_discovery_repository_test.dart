@@ -194,7 +194,7 @@ void main() {
     expect((await repository().workspaces(homeSource, '')).cards, hasLength(1));
   });
 
-  test('a blank query sends no filter; % and _ are escaped', () async {
+  test('a blank query sends no filter; %, _ and a backslash are escaped', () async {
     await repository().workspaces(homeSource, '  ');
     expect(
       seen
@@ -211,6 +211,40 @@ void main() {
           .queryParameters['search_text'],
       r'ilike.%50\%\_off%',
     );
+    seen.clear();
+    await repository().workspaces(homeSource, r'a\b');
+    expect(
+      seen.firstWhere((r) => _listsCards(r.url.path)).url.queryParameters['search_text'],
+      r'ilike.%a\\b%',
+    );
+  });
+
+  group('a search without accents', () {
+    /// What [remote] is sent for [typed].
+    Future<String?> sent(String typed) async {
+      final page = await repository().workspaces(remoteSource, typed);
+      expect(page.uncovered, isFalse);
+      expect(page.cards, isNotEmpty);
+      return seen.lastWhere((r) => _listsCards(r.url.path)).url.queryParameters['search_text'];
+    }
+
+    test('a source that finds folded words is sent them folded, with the signs as letters', () async {
+      descriptors[remote] = fixture('descriptor_current')['descriptor'];
+      expect(await sent(' Pézenas '), 'ilike.%pezenas%');
+      expect(await sent(r'Süd_50%'), r'ilike.%sud\_50\%%');
+    });
+
+    test('a source that does not say so is sent the words as typed, and answers', () async {
+      descriptors[remote] = {
+        ...fixture('descriptor_current')['descriptor'] as Map<String, dynamic>,
+        'capabilities': ['kind_filter', 'operation_header', 'profile_facets'],
+      };
+      expect(await sent('Pézenas'), 'ilike.%Pézenas%');
+    });
+
+    test('a server from before it says what it can do is sent the words as typed, and answers', () async {
+      expect(await sent('Pézenas'), 'ilike.%Pézenas%');
+    });
   });
 
   test('DISC-07: a card with an unknown required term is refused and its '

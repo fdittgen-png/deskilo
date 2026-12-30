@@ -7,7 +7,7 @@ import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
 
 import '../../../core/settings/setting_defaults.g.dart';
 import '../../money/domain/purchase.dart' show PurchaseKind, PurchaseState, PurchaseSummary;
-import '../../money/providers/purchase_providers.dart' show payablesProvider, purchasesProvider;
+import '../../money/providers/purchase_providers.dart' show payablesProvider, purchasesProvider, toPayProvider;
 import '../../money/providers/supplier_providers.dart' show shownWithSuppliers;
 import '../../workspace/domain/workspace_feature.dart' show WorkspaceFeature;
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
@@ -161,4 +161,5 @@ void refreshFees(void Function(ProviderOrFamily provider) invalidate, String wor
   myFeeStatementsProvider,
   purchasesProvider(workspaceId),
   payablesProvider(workspaceId),
+  toPayProvider,
 ].forEach(invalidate);
