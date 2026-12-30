@@ -19,6 +19,7 @@ import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
+import 'package:deskilo/features/money/domain/to_pay.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_orders_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quote_screen.dart';
@@ -158,6 +159,12 @@ class _Purchases extends Fake implements PurchaseRepository {
   Future<List<PayableRow>> fetchPayables(String workspaceId, {CreditorKind? kind}) async => const [
     PayableRow(obligation: _claim, purchase: _bill),
   ];
+
+  @override
+  Future<ToPayPage> fetchToPay(String workspaceId, ToPayQuestion question, {ToPayCursor? after}) async =>
+      question.kind == CreditorKind.supplier
+      ? const ToPayPage(rows: [PayableRow(obligation: _claim, purchase: _bill)])
+      : const ToPayPage(rows: []);
 }
 
 /// One received invoice of the supplier.

@@ -3379,7 +3379,8 @@ Quiere ver lo que el espacio todavía debe y registrar lo que se pagó.
 **Pasos**
 
 1. En **Compras**, abra la pestaña **Por pagar**, o abra [Tesorería](https://fdittgen-png.github.io/deskilo/#/money/cash) y toque **Por pagar**.
-2. Lea **Debido a proveedores** para las facturas aprobadas y **Debido a miembros** para los reembolsos de justificantes aprobados.
+2. Lea **Debido a proveedores** para las facturas aprobadas y **Debido a miembros** para los reembolsos de justificantes aprobados. El vencimiento más antiguo va primero, y el total cuenta todo lo pendiente. Una compra pagada en parte muestra lo que queda junto a su importe completo.
+   - **Pagado**, debajo, abre las compras ya pagadas, la última primero, cada una con su día de pago.
 3. Toque **Registrar pago** en una línea. Introduzca el **Importe pagado**, la fecha (**Pagado el**), el **Método** y, si lo desea, una **Referencia (opcional)**.
 4. Para un miembro que también debe dinero al espacio, toque en su lugar **Compensar con una factura**. Elija la **Factura**: el crédito liquida esa factura abierta en lugar de pagarse.
 5. Para aplicar el abono de un proveedor, toque **Aplicar a su factura** en el abono. Para introducir uno, véase [Registrar el abono de un proveedor](#registrar-el-abono-de-un-proveedor).
@@ -3387,7 +3388,7 @@ Quiere ver lo que el espacio todavía debe y registrar lo que se pagó.
 **Conviene saber**
 
 - Registre solo el dinero realmente pagado. El pago lo declara usted; el banco no lo confirma.
-- Un pago erróneo nunca se borra. Toque **Revertir** e indique el motivo. Un pago ya aplicado a una factura no puede revertirse.
+- Un pago erróneo nunca se borra. Abra **Pagado** y toque la compra. Toque **Revertir** e indique el motivo. Un pago ya aplicado a una factura no puede revertirse. La compra vuelve entonces a estar entre las pendientes.
 - Una compensación mantiene las ventas y el IVA de la factura; solo se explica su pago.
 - Un abono se aplica a una factura aprobada del mismo proveedor, también a una en espera o pagada, y nunca devuelve más de lo que la factura cobró. Lo que supere el importe pendiente se lo debe el proveedor: vea [En qué estado está una factura de proveedor](#en-qué-estado-está-una-factura-de-proveedor). Lo aplica una persona distinta de quien lo registró, y una persona distinta del miembro a quien se le debe paga, compensa o revierte un reembolso, salvo que nadie más pueda o el importe sea inferior al del ajuste **Una sola persona puede aprobar una factura de menos de**. Ese importe está en la moneda del espacio; un reembolso o un abono en otra moneda cuenta al tipo de cambio que otra persona registró para él.
 - En los ajustes del espacio, **Una segunda persona registra los pagos desde** significa que un pago de al menos ese importe no puede registrarlo la persona que aprobó la factura que paga. Un importe en otra moneda cuenta al tipo de cambio que otra persona registró para él; si no lo hay, otra persona registra el pago. 0 desactiva la regla. Si quien aprobó es la única persona que puede registrar pagos, lo registra, y eso queda en los eventos.

@@ -3379,7 +3379,8 @@ Vuole vedere ciò che lo spazio deve ancora e registrare ciò che è stato pagat
 **Passaggi**
 
 1. In **Acquisti**, apra la scheda **Da pagare**, oppure apra [Cassa](https://fdittgen-png.github.io/deskilo/#/money/cash) e tocchi **Da pagare**.
-2. Legga **Dovuto ai fornitori** per le fatture approvate e **Dovuto ai soci** per i rimborsi delle ricevute approvate.
+2. Legga **Dovuto ai fornitori** per le fatture approvate e **Dovuto ai soci** per i rimborsi delle ricevute approvate. La scadenza più vecchia viene per prima, e il totale conta tutto ciò che è aperto. Un acquisto pagato in parte mostra quanto resta accanto all'importo intero.
+   - **Pagato**, più sotto, apre gli acquisti già pagati, l'ultimo per primo, ognuno con il suo giorno di pagamento.
 3. Tocchi **Registra pagamento** su una riga. Inserisca l'**Importo pagato**, la data (**Pagato il**), il **Metodo** e, se vuole, un **Riferimento (facoltativo)**.
 4. Per un socio che deve anche denaro allo spazio, tocchi invece **Compensa con una fattura**. Scelga la **Fattura**: il credito salda quella fattura aperta invece di essere pagato.
 5. Per applicare una nota di credito del fornitore, tocchi **Applica alla sua fattura** sulla nota di credito. Per inserirne una, veda [Registrare la nota di credito di un fornitore](#registrare-la-nota-di-credito-di-un-fornitore).
@@ -3387,7 +3388,7 @@ Vuole vedere ciò che lo spazio deve ancora e registrare ciò che è stato pagat
 **Da sapere**
 
 - Registri solo il denaro effettivamente pagato. Il pagamento è dichiarato da Lei; la banca non lo conferma.
-- Un pagamento errato non viene mai cancellato. Tocchi **Storna** e indichi il motivo. Un pagamento già applicato a una fattura non può essere stornato.
+- Un pagamento errato non viene mai cancellato. Apra **Pagato** e tocchi l'acquisto. Tocchi **Storna** e indichi il motivo. Un pagamento già applicato a una fattura non può essere stornato. L'acquisto torna allora tra quelli aperti.
 - Una compensazione mantiene le vendite e l'IVA della fattura; ne spiega solo il pagamento.
 - Una nota di credito si applica a una fattura approvata dello stesso fornitore, anche in sospeso o pagata, e non storna mai più di quanto la fattura ha addebitato. Ciò che supera l'importo aperto glielo deve il fornitore: veda [A che punto è una fattura fornitore](#a-che-punto-è-una-fattura-fornitore). La applica una persona diversa da chi l'ha registrata, e una persona diversa dal membro a cui è dovuto paga, compensa o storna un rimborso, salvo che nessun altro possa o che l'importo sia sotto quello dell'impostazione **Una sola persona può approvare una fattura sotto**. Questo importo è nella valuta dello spazio; un rimborso o una nota di credito in un'altra valuta conta al cambio che un'altra persona ha registrato per esso.
 - Nelle impostazioni dello spazio, **Una seconda persona registra i pagamenti a partire da** significa che un pagamento di almeno quell'importo non può essere registrato dalla persona che ha approvato la fattura che paga. Un importo in un'altra valuta conta al cambio che un'altra persona ha registrato per esso; altrimenti un'altra persona registra il pagamento. 0 disattiva la regola. Se chi ha approvato è l'unica persona che può registrare pagamenti, lo registra, e ciò resta negli eventi.

@@ -88,6 +88,7 @@ purchase_commitment_page_v1 | 1 | -
 purchase_detail_v1 | 3 | -
 purchase_order_send_json | 1 | -
 purchase_payables_page_v1 | 4 | -
+purchase_payables_page_v2 | 1 | -
 record_accounting_delivery | 3 | -
 record_join_row | 2 | -
 records_separate_v1 | 1 | -

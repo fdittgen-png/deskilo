@@ -2571,7 +2571,11 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <h4 class="lbl lbl-steps">Étapes</h4>
 <ol>
 <li>Dans <strong>Achats</strong>, ouvrez l'onglet <strong>À payer</strong>, ou ouvrez <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/cash">Trésorerie</a> et touchez <strong>À payer</strong>.</li>
-<li>Lisez <strong>Dû aux fournisseurs</strong> pour les factures approuvées et <strong>Dû aux membres</strong> pour les remboursements des justificatifs approuvés.</li>
+<li>Lisez <strong>Dû aux fournisseurs</strong> pour les factures approuvées et <strong>Dû aux membres</strong> pour les remboursements des justificatifs approuvés. La plus ancienne échéance vient en premier, et le total compte tout ce qui reste ouvert. Un achat payé en partie montre le reste à côté de son montant entier.
+<ul>
+<li><strong>Payé</strong>, plus bas, ouvre les achats déjà payés, le dernier en premier, chacun avec son jour de paiement.</li>
+</ul>
+</li>
 <li>Touchez <strong>Enregistrer le paiement</strong> sur une ligne. Saisissez le <strong>Montant versé</strong>, la date (<strong>Payé le</strong>), le <strong>Mode de paiement</strong> et, si vous le souhaitez, une <strong>Référence (facultatif)</strong>.</li>
 <li>Pour un membre qui doit aussi de l'argent à l'espace, touchez plutôt <strong>Compenser avec une facture</strong>. Choisissez la <strong>Facture</strong> : la créance règle cette facture ouverte au lieu d'être versée.</li>
 <li>Pour appliquer un avoir fournisseur, touchez <strong>Appliquer à sa facture</strong> sur l'avoir. Pour en saisir un, voir <a href="#user.money.purchases.credit-note">Enregistrer l'avoir d'un fournisseur</a>.</li>
@@ -2579,7 +2583,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <h4 class="lbl lbl-know">Bon à savoir</h4>
 <ul>
 <li>N'enregistrez que de l'argent réellement versé. Le paiement est déclaré par vous ; il n'est pas confirmé par la banque.</li>
-<li>Un paiement erroné n'est jamais supprimé. Touchez <strong>Annuler</strong> et donnez la raison. Un paiement déjà appliqué à une facture ne peut pas être annulé.</li>
+<li>Un paiement erroné n'est jamais supprimé. Ouvrez <strong>Payé</strong> et touchez l’achat. Touchez <strong>Annuler</strong> et donnez la raison. Un paiement déjà appliqué à une facture ne peut pas être annulé. Il revient alors parmi les achats ouverts.</li>
 <li>Une compensation garde les ventes et la TVA de la facture ; seul son paiement est expliqué.</li>
 <li>Un avoir s'applique à une facture approuvée du même fournisseur, même en attente ou payée, et ne reprend jamais plus que ce qu'elle a facturé. Ce qui dépasse le montant ouvert, le fournisseur vous le doit: voir <a href="#o%C3%B9-en-est-une-facture-fournisseur">Où en est une facture fournisseur</a>. Une autre personne que celle qui l'a saisi l'applique, et une autre personne que le membre à qui il est dû paie, compense ou annule un remboursement, sauf si personne d'autre ne le peut ou si le montant est inférieur à celui du réglage <strong>Une seule personne peut approuver une facture de moins de</strong>. Ce montant est dans la devise de l'espace ; un remboursement ou un avoir dans une autre devise compte au taux de change qu'une autre personne a enregistré pour lui.</li>
 <li>Dans les paramètres de l'espace, <strong>Une seconde personne enregistre les paiements à partir de</strong> signifie qu'un paiement d'au moins ce montant ne peut pas être enregistré par la personne qui a approuvé la facture qu'il paie. Un montant dans une autre devise compte au taux de change qu'une autre personne a enregistré pour lui ; sinon, une autre personne enregistre le paiement. 0 désactive la règle. Si la personne qui a approuvé est la seule à pouvoir enregistrer des paiements, elle l'enregistre, et cela reste dans les événements.</li>

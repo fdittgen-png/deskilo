@@ -3379,7 +3379,8 @@ You want to see what the space still owes, and record what was paid.
 **Steps**
 
 1. In **Purchases**, open the **To pay** tab, or open [Cash](https://fdittgen-png.github.io/deskilo/#/money/cash) and tap **To pay**.
-2. Read **Owed to suppliers** for approved bills and **Owed to members** for the reimbursements of approved receipts.
+2. Read **Owed to suppliers** for approved bills and **Owed to members** for the reimbursements of approved receipts. The oldest due date comes first, and the total counts every open one. A purchase paid in part shows what is left beside its whole amount.
+   - **Paid**, below, opens the purchases already paid, the last one first, each with its day of payment.
 3. Tap **Record payment** on a line. Enter the **Amount paid**, the date (**Paid on**), the **Method** and, if you wish, a **Reference (optional)**.
 4. For a member who also owes the space, tap **Offset against an invoice** instead. Choose the **Invoice**: the claim settles that open invoice rather than being paid out.
 5. To apply a supplier credit note, tap **Apply to its bill** on the credit note. To enter one, see [Record a supplier's credit note](#record-a-suppliers-credit-note).
@@ -3387,7 +3388,7 @@ You want to see what the space still owes, and record what was paid.
 **Good to know**
 
 - Record only money that was actually paid. The payment is reported by you; it is not confirmed by the bank.
-- A wrong payment is never deleted. Tap **Reverse** and state the reason. A payment already applied to an invoice cannot be reversed.
+- A wrong payment is never deleted. Open **Paid** and tap the purchase. Tap **Reverse** and state the reason. A payment already applied to an invoice cannot be reversed. It then stands among the open ones again.
 - An offset keeps the invoice's sales and VAT; only its payment is explained.
 - A credit note goes to an approved bill of the same supplier, also one that is on hold or paid, and never takes back more than the bill charged. What goes beyond the open amount, the supplier owes you: see [Where a supplier bill stands](#where-a-supplier-bill-stands). Another person than the one who captured it applies it, and another person than the member it is owed to pays, offsets or reverses a reimbursement, unless nobody else can or the amount is below the one of the setting **One person may approve a bill below**. That amount is in the space's own currency; a reimbursement or a credit note in another currency counts at the exchange rate another person recorded for it.
 - In the workspace settings, **A second person records payments from** means a payment of at least that amount cannot be recorded by the person who approved the bill it pays. An amount in another currency counts at the exchange rate another person recorded for it; otherwise another person records the payment. 0 switches the rule off. If the approver is the only one who can record payments, they record it, and that is kept under **Events**.

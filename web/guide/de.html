@@ -2571,7 +2571,11 @@ Eine Platzbuchung bietet außerdem <strong>Platz ändern</strong>: Tippen Sie au
 <h4 class="lbl lbl-steps">Schritte</h4>
 <ol>
 <li>Öffnen Sie in <strong>Einkäufe</strong> den Reiter <strong>Zu zahlen</strong>, oder öffnen Sie <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/cash">Geld</a> und tippen Sie auf <strong>Zu zahlen</strong>.</li>
-<li>Lesen Sie <strong>Lieferanten geschuldet</strong> für genehmigte Rechnungen und <strong>Den Mitgliedern geschuldet</strong> für die Erstattungen genehmigter Belege.</li>
+<li>Lesen Sie <strong>Lieferanten geschuldet</strong> für genehmigte Rechnungen und <strong>Den Mitgliedern geschuldet</strong> für die Erstattungen genehmigter Belege. Die älteste Fälligkeit steht zuerst, und die Summe zählt alles Offene. Ein teilweise bezahlter Einkauf zeigt den Rest neben dem ganzen Betrag.
+<ul>
+<li><strong>Bezahlt</strong>, darunter, öffnet die schon bezahlten Einkäufe, den zuletzt bezahlten zuerst, jeden mit seinem Zahlungstag.</li>
+</ul>
+</li>
 <li>Tippen Sie in einer Zeile auf <strong>Zahlung erfassen</strong>. Geben Sie den <strong>Gezahlter Betrag</strong>, das Datum (<strong>Bezahlt am</strong>), die <strong>Zahlungsart</strong> und, wenn Sie möchten, eine <strong>Referenz (optional)</strong> ein.</li>
 <li>Für ein Mitglied, das dem Raum ebenfalls Geld schuldet, tippen Sie stattdessen auf <strong>Mit einer Rechnung verrechnen</strong>. Wählen Sie die <strong>Rechnung</strong>: Die Forderung begleicht diese offene Rechnung, statt ausgezahlt zu werden.</li>
 <li>Um eine Lieferantengutschrift anzuwenden, tippen Sie bei der Gutschrift auf <strong>Auf die Rechnung anwenden</strong>. Wie Sie eine eingeben: siehe <a href="#user.money.purchases.credit-note">Die Gutschrift eines Lieferanten erfassen</a>.</li>
@@ -2579,7 +2583,7 @@ Eine Platzbuchung bietet außerdem <strong>Platz ändern</strong>: Tippen Sie au
 <h4 class="lbl lbl-know">Gut zu wissen</h4>
 <ul>
 <li>Erfassen Sie nur Geld, das tatsächlich gezahlt wurde. Die Zahlung wird von Ihnen gemeldet; die Bank bestätigt sie nicht.</li>
-<li>Eine falsche Zahlung wird nie gelöscht. Tippen Sie auf <strong>Stornieren</strong> und nennen Sie den Grund. Eine Zahlung, die schon einer Rechnung zugeordnet ist, kann nicht storniert werden.</li>
+<li>Eine falsche Zahlung wird nie gelöscht. Öffnen Sie <strong>Bezahlt</strong> und tippen Sie auf den Einkauf. Tippen Sie auf <strong>Stornieren</strong> und nennen Sie den Grund. Eine Zahlung, die schon einer Rechnung zugeordnet ist, kann nicht storniert werden. Er steht dann wieder unter den offenen.</li>
 <li>Eine Verrechnung lässt Umsatz und Umsatzsteuer der Rechnung unverändert; nur ihre Zahlung wird erklärt.</li>
 <li>Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten, auch für eine gesperrte oder bezahlte, und nimmt nie mehr zurück, als die Rechnung berechnet hat. Was über den offenen Betrag hinausgeht, schuldet der Lieferant Ihnen: siehe <a href="#user.money.purchases.bill-state">Wo eine Lieferantenrechnung steht</a>. Eine andere Person als die, die sie erfasst hat, wendet sie an, und eine andere Person als das Mitglied, dem sie zusteht, bezahlt, verrechnet oder storniert eine Erstattung, außer es kann sonst niemand oder der Betrag liegt unter dem der Einstellung <strong>Eine Person darf Rechnungen allein genehmigen unter</strong>. Dieser Betrag gilt in der Währung des Raums; eine Erstattung oder Gutschrift in einer anderen Währung zählt mit dem Wechselkurs, den eine andere Person dafür erfasst hat.</li>
 <li>In den Einstellungen des Raums bedeutet <strong>Eine zweite Person erfasst Zahlungen ab</strong>: Eine Zahlung ab diesem Betrag kann nicht von der Person erfasst werden, die die bezahlte Rechnung genehmigt hat. Ein Betrag in einer anderen Währung zählt mit dem Wechselkurs, den eine andere Person dafür erfasst hat; sonst erfasst eine andere Person die Zahlung. 0 schaltet die Regel aus. Kann nur die genehmigende Person Zahlungen erfassen, erfasst sie sie selbst, und das bleibt in den Ereignissen.</li>
