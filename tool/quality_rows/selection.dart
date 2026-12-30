@@ -19,10 +19,10 @@
 //              test/app/desk_measures_test.dart (moved from core), except the
 //              files the other shards name here
 //   money      test/features/money/ files named a..m, the desk guards of the
-//              money pages (test/ux/desk_guard_money_pages*) and the role walks
-//              (test/ux/role_walk_*)
+//              money pages (test/ux/desk_guard_money_pages*)
 //   reservations  test/features/reservations/ (#4746: "money a-m and reservations" hit its
-//              30-minute limit three times on 9 Dec 2026), test/a11y/ and
+//              30-minute limit three times on 9 Dec 2026), test/features/sessions/,
+//              test/features/stock/, test/a11y/ and
 //              test/app/shell/ (moved from core by measured weight), and the desk
 //              guards of the other feature pages and the settings pages
 //              (test/ux/desk_guard_rest_pages*, desk_guard_settings_pages*)
