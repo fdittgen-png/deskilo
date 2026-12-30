@@ -34,8 +34,8 @@ select is((select pg_temp.day((said::jsonb ->> 'received_at')::timestamptz) || '
 select is((select (said::jsonb ->> 'received_at')::timestamptz from mine where w = 2), now(), 'and is real where no date was chosen');
 
 -- ── how long something is kept, and how long a check is good ──
-select is((select string_agg(pg_temp.try(format('select public.retention_assess(%L, null, ''{invoice}'', ''2020-03-01'') ->> ''disposition'' = ''retain''', pg_temp.u(100 + w))), ' ' order by w) from generate_series(1, 2) w),
-  'false true', 'an invoice of March 2020 need not be kept any more on the chosen day, and still is in real time');
+select is((select string_agg(pg_temp.try(format('select public.retention_assess(%L, null, ''{invoice}'', ''2024-03-01'') ->> ''disposition'' = ''retain''', pg_temp.u(100 + w))), ' ' order by w) from generate_series(1, 2) w),
+  'false true', 'an invoice of March 2024 need not be kept any more on the chosen day, and still is in real time');
 insert into public.retention_holds (workspace_id, doc_class, reason, placed_by) select pg_temp.u(100 + w), 'invoice', 'Synthetic', pg_temp.u(1) from generate_series(1, 2) w;
 select is((select string_agg(pg_temp.day(placed_at), ' ' order by workspace_id) from public.retention_holds where workspace_id in (pg_temp.u(101), pg_temp.u(102))), '2031-02-10 ' || pg_temp.day(now()), 'a hold is placed on the day of its business');
 select public.record_workspace_export(pg_temp.u(100 + w), repeat('a', 64), 1) from generate_series(1, 2) w;
