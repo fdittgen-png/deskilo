@@ -315,8 +315,7 @@ List<Override> demoOverrides(DemoFixture fixture) {
   return [
       // The clock first: everything the fixture seeded is relative to it,
       // and it stands still on one fixed day, which the Demo bar names.
-      realClockProvider.overrideWithValue(FixedClock(fixture.seededAt)),
-      clockProvider.overrideWith(clock), ...demoWorkspaceClockOverrides(fixture.seededAt),
+      ...demoWorkspaceClockOverrides(fixture.seededAt),
 
       // The repositories. Each of these would otherwise be constructed
       // from `Supabase.instance.client`; inside this scope none of them
