@@ -35,7 +35,7 @@ void main() {
     final home = <String>{};
     var unread = false, renewed = 0;
     final registration = PushRegistration(
-      () async => unread ? throw PushServersUnread([_answering('', home)]) : [_answering('', home), _silent('far')],
+      () async => [_answering('', home), unread ? PushServer.unread(StateError('no list'), StackTrace.empty) : _silent('far')],
       renewAddress: () async => renewed++,
       store: InMemoryPushAddressStore(),
     );

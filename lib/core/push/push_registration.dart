@@ -13,6 +13,11 @@ import 'push_address_store.dart';
 class PushServer {
   const PushServer({required this.source, required this.account, required this.register, required this.remove});
 
+  /// Stands for the servers a list that failed with [error] does not name: nothing is registered there, and a take-off fails
+  /// with the same error, because nobody knows which server still holds the address.
+  PushServer.unread(Object error, StackTrace stack)
+    : this(source: '?', account: '', register: (_) async => false, remove: (_) => Future.error(error, stack));
+
   /// The server's address, '' for the one the app is signed in to. Never written to the trace.
   final String source;
 
@@ -26,13 +31,6 @@ class PushServer {
   final Future<void> Function(String endpoint) remove;
 }
 
-/// Not every server of the person could be read. [known] are those that are known all the same.
-class PushServersUnread implements Exception {
-  const PushServersUnread(this.known);
-
-  final List<PushServer> known;
-}
-
 /// Keeps the address of this device at every server of the person.
 ///
 /// Each server is asked on its own: one that does not answer stops none of the others, and is asked again with the next
@@ -41,7 +39,7 @@ class PushServersUnread implements Exception {
 class PushRegistration {
   PushRegistration(this._servers, {required this._renewAddress, required this._store});
 
-  /// The servers of the person as they are now, the own one first; throws [PushServersUnread] when some may be missing.
+  /// The servers of the person as they are now, the own one first, with a [PushServer.unread] when some may be missing.
   final Future<List<PushServer>> Function() _servers;
 
   /// Gives up the device's address for another one: what a server still sends to the old one arrives nowhere.
@@ -258,7 +256,7 @@ class PushRegistration {
       return (servers: await _servers(), complete: true);
     } on Object catch (e, st) {
       TraceLogger.instance.warn('push', 'the servers of this device were not read', error: e.runtimeType, stackTrace: st);
-      return (servers: e is PushServersUnread ? e.known : const <PushServer>[], complete: false);
+      return (servers: const <PushServer>[], complete: false);
     }
   }
 

@@ -126,7 +126,7 @@ PushRegistration pushRegistration(Ref ref) => PushRegistration(() async {
   } on Object catch (e, st) {
     // the own server never waits for a list of the others that cannot be read
     TraceLogger.instance.warn('push', 'the connected servers were not read', error: e.runtimeType, stackTrace: st);
-    throw PushServersUnread([home]);
+    return [home, PushServer.unread(e, st)];
   }
 }, renewAddress: () => ref.read(pushConnectorProvider).renewAddress(), store: ref.watch(pushAddressStoreProvider));
 
