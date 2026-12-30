@@ -71,6 +71,7 @@ void main() {
     OveragePolicy policy = OveragePolicy.blocked,
     Size size = const Size(390, 1600),
     bool oneCatalogue = false,
+    bool halfDays = false,
   }) async {
     await pumpHub(
       tester,
@@ -79,7 +80,8 @@ void main() {
       credits: FakeCreditRepository()..balances['member-2'] = carnet,
       configureWorkspace: (w) {
         final space = w.workspaces[0];
-        w.workspaces[0] = space.copyWith(vatRegime: 'vat_registered', featureFlags: {...space.featureFlags, 'bookForOthers': true, 'useCatalogue': oneCatalogue});
+        if (halfDays) w.bookingGranularities[space.id] = BookingGranularity.halfDay;
+        w.workspaces[0] = space.copyWith(vatRegime: 'vat_registered', wholeDayCountsTwoFrom: DateTime(2000), featureFlags: {...space.featureFlags, 'bookForOthers': true, 'useCatalogue': oneCatalogue});
         w.memberNames = {'member-1': 'Flo', 'member-2': 'Ines'};
         w.otherMembers
           ..clear()
@@ -113,6 +115,16 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('a full day reads two half-days, a morning one', (tester) async {
+    await openForInes(tester, halfDays: true);
+    await tester.tap(find.text('Full day').last);
+    await tester.pump();
+    expect(find.text('Ines — Uses 2 of 10 carnet half-days'), findsOneWidget);
+    await tester.tap(find.text('Morning').last);
+    await tester.pump();
+    expect(find.text('Ines — Uses 1 of 10 carnet half-days'), findsOneWidget);
+  });
 
   testWidgets('without a carnet the desk reads the refusal before the tap, and what to do next', (tester) async {
     await openForInes(tester, carnet: 0);

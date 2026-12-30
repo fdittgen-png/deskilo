@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 539,
-            "columns": 8778,
+            "tables": 540,
+            "columns": 8796,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1471
+            "foreignKeys": 1477
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "1dc36d6906b3a40170b6b6c349a056cd81c1061a9d206f9ecb86cab6f4807611",
+        "checksum": "95820ed32032d34e1f1278b211f72fc62ebe00c1ca2b795bfbe8dc7fc2e6ae81",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1547,
+        "schemaMarker": 1550,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -140744,6 +140744,403 @@
                     "definition": "FOREIGN KEY (workspace_id, outgoing_payment_id) REFERENCES outgoing_payments(workspace_id, id) ON DELETE CASCADE",
                     "references": {
                         "table": "outgoing_payments",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "till_card_matches",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "till_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 3
+                },
+                {
+                    "name": "day",
+                    "type": "date",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "line_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "amount_cents",
+                    "type": "bigint",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "received_on",
+                    "type": "date",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "fee_entry_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "original_match_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "reason",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "request_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "actor_member_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 12
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 13
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 14
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 16
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 17
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 18
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "till_card_matches_day",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX till_card_matches_day ON public.till_card_matches USING btree (workspace_id, day)"
+                },
+                {
+                    "name": "till_card_matches_line",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX till_card_matches_line ON public.till_card_matches USING btree (line_id)"
+                },
+                {
+                    "name": "till_card_matches_once",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX till_card_matches_once ON public.till_card_matches USING btree (original_match_id)"
+                },
+                {
+                    "name": "till_card_matches_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX till_card_matches_pkey ON public.till_card_matches USING btree (id)"
+                },
+                {
+                    "name": "till_card_matches_workspace_id_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX till_card_matches_workspace_id_id_key ON public.till_card_matches USING btree (workspace_id, id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                },
+                {
+                    "name": "till_card_matches_amount_cents_check",
+                    "type": "check",
+                    "columns": [
+                        "amount_cents"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((amount_cents <> 0))"
+                },
+                {
+                    "name": "till_card_matches_check",
+                    "type": "check",
+                    "columns": [
+                        "original_match_id",
+                        "reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((original_match_id IS NULL) = (reason = ''::text)))"
+                },
+                {
+                    "name": "till_card_matches_once",
+                    "type": "unique",
+                    "columns": [
+                        "original_match_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (original_match_id)"
+                },
+                {
+                    "name": "till_card_matches_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "till_card_matches_reason_check",
+                    "type": "check",
+                    "columns": [
+                        "reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(reason) <= 300))"
+                },
+                {
+                    "name": "till_card_matches_workspace_id_actor_member_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "actor_member_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, actor_member_id) REFERENCES members(workspace_id, id)",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "till_card_matches_workspace_id_fee_entry_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "fee_entry_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, fee_entry_id) REFERENCES bank_line_entries(workspace_id, id)",
+                    "references": {
+                        "table": "bank_line_entries",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "till_card_matches_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "till_card_matches_workspace_id_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, id)"
+                },
+                {
+                    "name": "till_card_matches_workspace_id_line_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "line_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, line_id) REFERENCES bank_statement_lines(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "bank_statement_lines",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "till_card_matches_workspace_id_original_match_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "original_match_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, original_match_id) REFERENCES till_card_matches(workspace_id, id)",
+                    "references": {
+                        "table": "till_card_matches",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "till_card_matches_workspace_id_till_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "till_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, till_id) REFERENCES counter_tills(workspace_id, id)",
+                    "references": {
+                        "table": "counter_tills",
                         "schema": "public",
                         "columns": [
                             "workspace_id",

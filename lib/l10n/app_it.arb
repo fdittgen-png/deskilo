@@ -1360,6 +1360,7 @@
   "availabilitySearchStop": "Interrompi",
   "availabilitySearchTitle": "Cerca disponibilità",
   "availabilityTitle": "Disponibilità",
+  "availabilityWholeDayRule": "Dal {day} una giornata si conta in base al tempo prenotato: una giornata intera usa due mezze giornate.",
   "availabilityWorkEnd": "Fine giornata",
   "availabilityWorkHoursDescription": "Le finestre di mezza giornata e giornata intera ovunque — prenotazioni, check-in e fatturazione — seguono questo orario.",
   "availabilityWorkHoursInvalid": "Deve valere: inizio < limite di mezza giornata < fine.",

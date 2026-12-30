@@ -20,6 +20,7 @@
   "availabilityGranularityHours": "Orari reali (da–a esatto, mezze/giornate come scorciatoie)",
   "availabilityWorkHoursTitle": "Orario di lavoro",
   "availabilityWorkHoursDescription": "Le finestre di mezza giornata e giornata intera ovunque — prenotazioni, check-in e fatturazione — seguono questo orario.",
+  "availabilityWholeDayRule": "Dal {day} una giornata si conta in base al tempo prenotato: una giornata intera usa due mezze giornate.",
   "availabilityWorkStart": "Inizio giornata",
   "availabilityHalfBoundary": "Limite di mezza giornata",
   "availabilityWorkEnd": "Fine giornata",

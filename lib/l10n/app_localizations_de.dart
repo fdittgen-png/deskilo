@@ -3223,6 +3223,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get availabilityTitle => 'Verfügbarkeit';
 
   @override
+  String availabilityWholeDayRule(String day) {
+    return 'Ab dem $day zählt ein Tag nach der gebuchten Zeit: Ein ganzer Tag verbraucht zwei halbe Tage.';
+  }
+
+  @override
   String get availabilityWorkEnd => 'Tagesende';
 
   @override
