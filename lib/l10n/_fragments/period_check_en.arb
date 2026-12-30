@@ -578,7 +578,7 @@
   },
   "periodCheckTillCards": "{count, plural, one{Card takings of {from}: the bank has not paid {amount} yet} other{Card takings of {count} days from {from} to {to}: the bank has not paid {amount} yet}}",
   "@periodCheckTillCards": {
-    "description": "period check: card takings of the till that the bank has not paid; from and to are dates, amount is money with its currency",
+    "description": "period check: card takings of the till that the bank has not paid; amount (money with its currency), from and to (dates) arrive formatted",
     "placeholders": {"count": {"type": "int"}, "amount": {"type": "String"}, "from": {"type": "String"}, "to": {"type": "String"}}
   },
   "periodCheckTillCardsHelp": "{days, plural, one{More than one day has passed.} other{More than {days} days have passed.}} Open the bank and match the movement that paid these days. If there is none, ask your bank.",

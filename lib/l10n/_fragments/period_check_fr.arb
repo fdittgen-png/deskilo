@@ -84,6 +84,6 @@
   "periodCheckTillTransitIn": "{what} : {amount} entrés dans la caisse attendent sur le compte de l’argent en transit.",
   "periodCheckTillTransitReasonHelp": "Choisissez un compte pour ce motif dans les motifs d’espèces. Il vaut à partir du jour que vous fixez.",
   "periodCheckTillTransitDepositHelp": "Ouvrez la banque et rapprochez ces espèces du mouvement qui les a apportées.",
-  "periodCheckTillCards": "{count, plural, one{Encaissements par carte du {from} : la banque n’a pas encore versé {amount}} other{Encaissements par carte de {count} jours du {from} au {to} : la banque n’a pas encore versé {amount}}}",
-  "periodCheckTillCardsHelp": "{days, plural, one{Plus d’un jour s’est écoulé.} other{Plus de {days} jours se sont écoulés.}} Ouvrez la banque et rapprochez le mouvement qui a payé ces jours. S’il n’y en a pas, demandez à votre banque."
+  "periodCheckTillCards": "{count, plural, one{Encaissements par carte de {count} jour, le {from} : la banque n’a pas encore versé {amount}} other{Encaissements par carte de {count} jours du {from} au {to} : la banque n’a pas encore versé {amount}}}",
+  "periodCheckTillCardsHelp": "{days, plural, one{Plus de {days} jour s’est écoulé.} other{Plus de {days} jours se sont écoulés.}} Ouvrez la banque et rapprochez le mouvement qui a payé ces jours. S’il n’y en a pas, demandez à votre banque."
 }

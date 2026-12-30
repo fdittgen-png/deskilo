@@ -47020,7 +47020,7 @@ class AppLocalizationsFr extends AppLocalizations {
       other:
           'Encaissements par carte de $count jours du $from au $to : la banque n’a pas encore versé $amount',
       one:
-          'Encaissements par carte du $from : la banque n’a pas encore versé $amount',
+          'Encaissements par carte de $count jour, le $from : la banque n’a pas encore versé $amount',
     );
     return '$_temp0';
   }
@@ -47031,7 +47031,7 @@ class AppLocalizationsFr extends AppLocalizations {
       days,
       locale: localeName,
       other: 'Plus de $days jours se sont écoulés.',
-      one: 'Plus d’un jour s’est écoulé.',
+      one: 'Plus de $days jour s’est écoulé.',
     );
     return '$_temp0 Ouvrez la banque et rapprochez le mouvement qui a payé ces jours. S’il n’y en a pas, demandez à votre banque.';
   }

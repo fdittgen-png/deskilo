@@ -70887,7 +70887,7 @@ abstract class AppLocalizations {
   /// **'{number}: {amount} of tax belongs to another month.'**
   String periodCheckTaxOtherMonth(String number, String amount);
 
-  /// period check: card takings of the till that the bank has not paid; from and to are dates, amount is money with its currency
+  /// period check: card takings of the till that the bank has not paid; amount (money with its currency), from and to (dates) arrive formatted
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{Card takings of {from}: the bank has not paid {amount} yet} other{Card takings of {count} days from {from} to {to}: the bank has not paid {amount} yet}}'**
