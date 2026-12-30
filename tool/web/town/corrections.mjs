@@ -84,9 +84,13 @@ const MORE = 'More';
 /** Why an order is cancelled, as its page says it. */
 const REASON = 'The VAT was put on top of a price that has it in it';
 
+/** Whether a payment was matched with the document of [line]: of its amount to the cent, and the list of the open invoices has it no more. */
+const isPaid = ({ book, file }, line, lines) => lines.some((one) => one.kind === 'Bank match' && book.of(one.id)?.state === 'done' && documentOf(file, one) === documentOf(file, line));
+
 /** Which of [lines], those of one business, have a document of their own that can be put right, by the book. */
 export const madeOf = ({ book, file }, plan, lines) => lines.filter((line) => Object.hasOwn(KINDS, line.kind) && book.of(line.id)?.gave?.number
-  && (line.kind !== 'Document' || (documentOf(file, line)?.Seller === plan.id && !book.of(line.id).gave.onMonth && /^[A-Z]+-/.test(book.of(line.id).gave.number))));
+  && (line.kind !== 'Document' || (documentOf(file, line)?.Seller === plan.id && !isPaid({ book, file }, line, lines)
+    && !book.of(line.id).gave.onMonth && /^[A-Z]+-/.test(book.of(line.id).gave.number))));
 
 /**
  * Reads the total of each document of [lines] in the business of [plan] on its page, cancels those that differ from the

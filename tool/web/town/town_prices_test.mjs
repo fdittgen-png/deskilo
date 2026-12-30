@@ -3,7 +3,7 @@
 // Whether a price has the VAT in it, for each business; what is made with another total stops the run, and is put right.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { correctedIn, putRight } from './corrections.mjs';
+import { correctedIn, madeOf, putRight } from './corrections.mjs';
 import { CHARGES_VAT, pricesTable, proofOf, provePrices, sameTotal, totalIn, vatInPrice } from './prices.mjs';
 import { stopIn, WrongDocument } from './stops.mjs';
 
@@ -101,4 +101,13 @@ test('what is right stays as it is, and a run that was stopped after a cancellat
   book.write('corrected/AR/E3', { state: 'done', wrong: 'NR-3', cents: 2160, gave: { number: 'NR-3', cents: 2160 } });
   await run();
   assert.deepEqual(said, ['makes E3']);
+});
+
+test('an invoice is not read again once its payment was matched', () => {
+  const book = new Map([['E3', { state: 'done', gave: { number: 'INV-1' } }], ['U3', { state: 'failed' }]]);
+  const lines = [{ id: 'E3', kind: 'Document', detail: 'F1 · Ticket' }, { id: 'U3', kind: 'Bank match', detail: 'F1 · card' }];
+  const made = () => madeOf({ book: { of: (id) => book.get(id) }, file: { Documents: [['ID', 'Seller', 'EUR'], [['F1', 'AR', 18]]] } }, { id: 'AR' }, lines).map((one) => one.id);
+  assert.deepEqual(made(), ['E3']);
+  book.set('U3', { state: 'done' });
+  assert.deepEqual(made(), []);
 });

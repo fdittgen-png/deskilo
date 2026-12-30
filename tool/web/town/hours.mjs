@@ -167,8 +167,9 @@ export async function hoursOnce(context, plan, lines, asOwner = ownerOf) {
         const more = await over(app);
         if (more !== left) throw new Doubt(line.id + ': "' + project.name + '" has ' + more + ' minutes more than the book, not ' + left + '; look by hand');
         const beside = t('projectsKindTime') + ' · ' + number + ' ', button = t('projectsNotBillable');
-        // the entry may be built with its buttons still below the edge
-        for (let i = 0; i < 60 && !await app.has(button, { beside }); i++) await scroll(200);
+        // the list is put anew while it is scrolled, and a click would meet the entry above: it has to have come to rest
+        if (!await app.reaches(button, { beside, timeout: 60000 })) throw new Error('"' + project.name + '" shows no second ' + number + ' that is billable');
+        await app.sleep(2000);
         await app.tap(button, { beside });
         await app.idle();
         if (await over(app) !== left - minutes) throw new Error('"' + project.name + '" still counts ' + number + ' twice');

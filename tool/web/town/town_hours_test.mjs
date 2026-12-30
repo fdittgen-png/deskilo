@@ -26,7 +26,12 @@ function office(entries) {
   };
   const seen = () => entries.slice(top, top + 4);
   const app = {
-    has: async (words, { beside } = {}) => (beside ? seen().some((one) => beside.endsWith(one.number + ' ') && !one.off) : true),
+    has: async () => true,
+    /** Turns the page until the entry [beside] is in view, as the driver does. */
+    reaches: async (words, { beside }) => {
+      top = Math.max(0, entries.findIndex((one) => beside.endsWith(one.number + ' ') && !one.off));
+      return seen().some((one) => beside.endsWith(one.number + ' ') && !one.off);
+    },
     tap: async (words, { beside } = {}) => {
       taps.push(words);
       if (beside) seen().find((one) => beside.endsWith(one.number + ' ') && !one.off).off = true;
