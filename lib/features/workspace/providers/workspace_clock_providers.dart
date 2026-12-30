@@ -3,6 +3,7 @@
 // The date of the test businesses of a person. A real business is never asked about: it has real time.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/backend/business_date_gate.dart';
 import '../../../core/codes/pg_code.dart';
 import '../../../core/data/server_error.dart';
 import '../../../core/time/business_day.dart';
@@ -46,24 +47,29 @@ final clockHistoryProvider = FutureProvider.autoDispose.family<ClockHistory, Str
 /// The moment a [clock] heard at [heard] stands on, for the clock of the app; null: real time. While days wait the date does not run.
 BusinessMoment? businessMomentOf(WorkspaceClock clock, DateTime heard) {
   if (!clock.dated) return null;
-  if (!clock.runs || clock.daysLeft > 0) return BusinessMoment(stood: clock.now, heard: heard);
-  return BusinessMoment(stood: clock.now, heard: heard, until: switch (businessTodayAt(clock.now, clock.timezone)) {
+  if (!clock.runs || clock.daysLeft > 0) return BusinessMoment(stood: clock.now, heard: heard, zone: clock.timezone);
+  return BusinessMoment(stood: clock.now, heard: heard, zone: clock.timezone, until: switch (businessTodayAt(clock.now, clock.timezone)) {
     KnownBusinessDay(:final nextBoundary) => nextBoundary.subtract(const Duration(milliseconds: 1)),
     _ => clock.now, // no known zone, no known midnight: it stands
   });
 }
 
-/// The header by which a call says which date the person who made it had in view.
-const clockHeader = 'x-deskilo-clock';
-
 /// Puts the date in view on every call to the server of the selected business, once that business ever had one; the server refuses
-/// a call made with an older date. It goes on the calls of the database alone: the functions of the server read no such header.
+/// a call made with an older date. While the date of a test business is not known, a call that may write waits for it. It goes on the calls of the database alone: the functions of the server read no such header.
 final clockHeaderProvider = Provider<void>((ref) {
-  final id = ref.watch(currentWorkspaceProvider.select((w) => w.value?.id));
-  final revision = id == null ? 0 : ref.watch(workspaceClockProvider(id).select((c) => c.value?.clock.revision ?? 0));
-  if (revision == 0) return;
+  final (id, test) = ref.watch(currentWorkspaceProvider.select((w) => (w.value?.id, w.value?.isDevelopment ?? false)));
+  if (id == null || !test) return;
+  final (known, unread, revision) = ref.watch(
+    workspaceClockProvider(id).select((c) => (c.hasValue, c.hasError, c.value?.clock.revision ?? 0)),
+  );
+  if (known) {
+    businessDateGate.known(id, revision);
+  } else {
+    unread ? businessDateGate.unreadable(id) : businessDateGate.ask(id);
+  }
+  if (known && revision == 0) return;
   final headers = ref.watch(selectedWorkspaceClientProvider).rest.headers;
-  headers[clockHeader] = '$id:$revision';
+  headers[clockHeader] = known ? '$id:$revision' : BusinessDateGate.unknownHeader(id);
   ref.onDispose(() => headers.remove(clockHeader));
 }, name: 'clockHeaderProvider');
 

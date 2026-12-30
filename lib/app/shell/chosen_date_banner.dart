@@ -11,7 +11,6 @@ import '../../core/l10n/context_l10n.dart';
 import '../../core/navigation/routes.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/time/clock_doubt.dart';
-import '../../core/ui/async_read_body.dart';
 import '../../features/workspace/domain/workspace_clock.dart';
 import '../../features/workspace/presentation/clock_words.dart';
 import '../../features/workspace/providers/workspace_clock_providers.dart';
@@ -31,15 +30,21 @@ class ChosenDateBanner extends ConsumerStatefulWidget {
 class _ChosenDateBannerState extends ConsumerState<ChosenDateBanner> {
   String get _id => widget.workspaceId;
 
+  /// Whether the date is on its way for so long that the person should know.
+  bool _late = false;
+  Timer? _patience;
+
   @override
   void initState() {
     super.initState();
     clockDoubts.addListener(_readAgain);
+    _patience = Timer(const Duration(seconds: 1), () => setState(() => _late = true));
   }
 
   @override
   void dispose() {
     clockDoubts.removeListener(_readAgain);
+    _patience?.cancel();
     super.dispose();
   }
 
@@ -51,13 +56,13 @@ class _ChosenDateBannerState extends ConsumerState<ChosenDateBanner> {
     final l10n = context.l10n, read = ref.watch(workspaceClockProvider(_id)), seen = ref.watch(seenClockRevisionProvider(_id));
     final clock = read.value?.clock;
     if (clock == null) {
-      if (read.isLoading) return const SizedBox.shrink(); // nothing is said about a date that is on its way
-      return AsyncReadBody.part(
-        value: read,
-        onRetry: _readAgain,
-        retryKey: const ValueKey('chosen-date-unread-action'),
-        refusal: (_) => l10n.systemDateUnread,
-        data: (_) => const SizedBox.shrink(),
+      // A real business, or a server older than the chosen date: nothing to say. Nor about a date that is only just on its way.
+      if (read.hasValue || !read.hasError && !_late) return const SizedBox.shrink();
+      return _Strip(
+        stripKey: 'chosen-date-unread',
+        text: l10n.systemDateUnread,
+        action: l10n.commonRetry,
+        onAction: _readAgain,
       );
     }
     // The first date a device sees is the one its forms are opened with.

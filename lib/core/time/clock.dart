@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:flutter_riverpod/flutter_riverpod.dart' show Provider;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'clock.g.dart';
@@ -40,7 +41,7 @@ final class FixedClock implements Clock {
 
 /// Where the chosen date of a test business stood when the server answered: the business's moment and this device's own at that instant.
 final class BusinessMoment {
-  const BusinessMoment({required this.stood, required this.heard, this.until});
+  const BusinessMoment({required this.stood, required this.heard, this.until, this.zone});
 
   /// The moment the business stood on.
   final DateTime stood;
@@ -51,11 +52,15 @@ final class BusinessMoment {
   /// Null: the date stands still. Else it runs on at normal speed, up to this moment: the new day begins on the server, with its jobs.
   final DateTime? until;
 
-  @override
-  bool operator ==(Object other) => other is BusinessMoment && other.stood == stood && other.heard == heard && other.until == until;
+  /// The time zone of the business, by whose calendar its day is read.
+  final String? zone;
 
   @override
-  int get hashCode => Object.hash(stood, heard, until);
+  bool operator ==(Object other) =>
+      other is BusinessMoment && other.stood == stood && other.heard == heard && other.until == until && other.zone == zone;
+
+  @override
+  int get hashCode => Object.hash(stood, heard, until, zone);
 }
 
 /// The clock of a business on a chosen date. It never passes midnight by itself: the next day arrives with the answer that its jobs have run.
@@ -98,3 +103,12 @@ Clock clock(Ref ref) {
 /// The time of one business of a person, for a line of Me that belongs to it. The app installs who knows the businesses.
 @Riverpod(keepAlive: true)
 Clock clockOf(Ref ref, String workspaceId) => ref.watch(realClockProvider);
+
+/// The test businesses of the person that stand on a chosen date, by their id; empty for everybody else. The app installs it.
+final datedBusinessesProvider = Provider<Map<String, BusinessMoment>>((ref) => const {}, name: 'datedBusinessesProvider');
+
+/// The present moment of any business of the person, for a list whose lines belong to several: the date chosen for it, else real time.
+final nowOfProvider = Provider<DateTime Function(String businessId)>((ref) {
+  final real = ref.watch(realClockProvider), dated = ref.watch(datedBusinessesProvider);
+  return (id) => switch (dated[id]) { null => real.now(), final moment => ChosenClock(moment, real).now() };
+}, name: 'nowOfProvider');

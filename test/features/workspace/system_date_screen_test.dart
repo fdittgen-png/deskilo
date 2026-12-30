@@ -156,6 +156,7 @@ void main() {
   testWidgets('no banner with real time; a date that cannot be read says so and is read again', (tester) async {
     final server = _Server()..readFailure = StateError('no line');
     await _pump(tester, server, const Column(children: [ChosenDateBanner('w')]));
+    expect(find.textContaining('Nothing is saved until it is'), findsOneWidget);
     server.readFailure = null;
     await tester.tap(find.byKey(const ValueKey('chosen-date-unread-action')));
     await tester.pumpAndSettle();
