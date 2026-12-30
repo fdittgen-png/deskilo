@@ -151,7 +151,8 @@ test('the half-days of a plan are read in the form of a desk that nobody has tha
 test('a closure day is found in the words of the page, and the year begins on its first day', () => {
   assert.equal(newYear({ date: '2031-02-03' }), '2031-01-01');
   assert.ok(isClosed(['Wednesday, January 1, 2031 New Year'], '2031-01-01'));
-  assert.ok(!isClosed(['January 11, 2031'], '2031-01-01'));
+  assert.ok(isClosed(['1 January 2031'], '2031-01-01'));
+  assert.ok(!isClosed(['January 11, 2031', '11 January 2031', '31 December 2030'], '2031-01-01'));
 });
 
 test('the figures of the file stand beside those of the lines that are done', () => {

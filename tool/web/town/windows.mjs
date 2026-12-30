@@ -71,6 +71,7 @@ export class Windows {
     const known = this.known(who, email);
     const context = await this.browser.newContext({
       viewport: { width: 1440, height: 900 }, locale: 'en-US', serviceWorkers: 'block',
+      timezoneId: 'Europe/Paris', // the people of the town live in its time, wherever this computer stands
       // the app is served on another port each time, and what the browser keeps belongs to the address
       storageState: { cookies: [], origins: [{ origin: this.base, localStorage: known.storage }] },
     });
