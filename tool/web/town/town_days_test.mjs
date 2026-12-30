@@ -10,7 +10,7 @@ import { bandIn, shareIn } from './fees.mjs';
 import { momentOf } from './moments.mjs';
 import { isClosed, newYear } from './openings.mjs';
 import { isIn, partOf } from './places.mjs';
-import { freeDesk, includedIn } from './plans.mjs';
+import { includedIn } from './plans.mjs';
 import { letMembersBook } from './rules.mjs';
 import { chargeService, takenOn } from './tabs.mjs';
 import { rateOn } from './till.mjs';
@@ -137,15 +137,12 @@ test('a room that is booked as one is reserved, and no other', () => {
   assert.equal(wayOf({}, { line: { ...line, resources: 'Shop' }, plan, all: [line] }), null);
 });
 
-test('the half-days of a plan are read in the form of a desk that nobody has that day', () => {
-  const plan = { id: 'BA', outfit: { places: [{ floor: 'Floor 1', rooms: [{ name: 'Hall', desks: ['Desk 1', 'Desk 2'] }] }] } };
+test('the half-days of a plan are read on the page of the member', () => {
   const line = { kind: 'Entitlement', detail: 'Monthly desk days', party: 'Ada', qty: 20, unit: 'days' };
-  const all = [line, { kind: 'Reservation', detail: 'Floor 1 · desk 1 · A1' }];
-  assert.deepEqual(freeDesk(plan, all), { floor: 'Floor 1', desk: 'Desk 2' });
-  assert.ok(wayOf({}, { line, plan, all }));
-  assert.equal(wayOf({}, { line, plan, all: [...all, { kind: 'Reservation', detail: 'Floor 1 · desk 2 · A2' }] }), null);
-  assert.equal(includedIn(['Desk 2', 'Within the plan: 1 of 40 half-days used']), 40);
-  assert.equal(includedIn(['Desk 2']), undefined);
+  assert.ok(wayOf({}, { line, plan: { id: 'BA' }, all: [line] }));
+  assert.equal(wayOf({}, { line: { ...line, unit: 'classes' }, plan: { id: 'BA' }, all: [line] }), null);
+  assert.equal(includedIn(['January 2031', 'Desk 2 of 40 half-days']), 40);
+  assert.equal(includedIn(['120 half-days left']), undefined);
 });
 
 test('a closure day is found in the words of the page, and the year begins on its first day', () => {

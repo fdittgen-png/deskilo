@@ -54,7 +54,7 @@ export async function memberOf(context, { line, plan }) {
 }
 
 /** Opens the place of [at] for [app] and says whether it is a booking of their own. */
-export async function openDesk(app, t, at) {
+async function openDesk(app, t, at) {
   await listPlaces(app, t, at.floor);
   await app.tap(t('editorSeatNameNumbered', { number: 1 }), { under: at.desk });
   await app.idle();
