@@ -87,6 +87,9 @@ const Map<String, int> _catchAllReviewed = {
   // hold the others up or leave a table's triggers off. Each handler undoes the piece of one business and keeps the code of the error for
   // the operator, or in the log of the server where the business has no row yet. pgTAP 1526 runs them.
   'old_records.sql': 3,
+  // the notices about passes that end (session_pass_endings_queue): one that cannot be written may not stop the others. The handler
+  // ends the run when the server does and names the pass, with its reason, in the record of the job. pgTAP 1533 runs it.
+  'past_what_cannot_be_done.sql': 1,
 };
 
 final _whenOthers = RegExp(r'exception\s+when\s+others\b', caseSensitive: false);

@@ -64,7 +64,8 @@ grant execute on function public.counter_journal_tried_v1(uuid) to service_role;
 comment on function public.counter_journal_tried_v1(uuid) is
   'Notes that an entry of the till journal could not be signed just now, so that its next turn comes after those that wait. Does nothing for a signed entry or a business at rest. Called by counter-journal-sign alone.';
 
--- restates 1498
+-- restates 1072
+-- (as 1498 left it: a business at rest is passed by)
 create or replace function public.counter_journal_unsigned_v1(p_limit integer DEFAULT 100, p_skip uuid[] DEFAULT '{}'::uuid[])
  RETURNS TABLE(entry_id uuid, workspace_id uuid, hash text)
  LANGUAGE sql
