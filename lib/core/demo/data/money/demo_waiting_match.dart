@@ -89,6 +89,53 @@ String? demoAskForMatch(DemoMoney m, Invoice invoice, int paidCents, MatchResolu
   return id;
 }
 
+/// Files the request that decides the collective invoice [settlement], where payments are approved, as `settle_invoices` does.
+void demoAskForSettlement(DemoMoney m, Invoice settlement) {
+  final requests = m.eventRepository;
+  if (!m.matchPolicyConfigured || requests == null) return;
+  requests.events.add(
+    WorkspaceEvent(
+      id: 'invsettle-${requests.events.length + 1}',
+      workspaceId: settlement.workspaceId,
+      type: EventType.invoicePayment,
+      action: EventAction.created,
+      actorMemberId: requests.respondingMemberId,
+      subjectMemberId: settlement.memberId,
+      payload: {
+        'invoice_id': settlement.id,
+        'number': settlement.number,
+        'kind': 'settlement',
+        'amount_cents': settlement.totalCents,
+      },
+      status: EventStatus.pending,
+      createdAt: m.clock(),
+    ),
+  );
+}
+
+/// Whether the collective invoice [settlement] owes nothing and still waits for its yes, or got a no: what it collects is not
+/// paid then. With something to pay the confirmed payment decides.
+bool demoSettlementUnapproved(DemoMoney m, Invoice settlement) =>
+    settlement.kind == InvoiceKind.settlement &&
+    settlement.totalCents <= 0 &&
+    (m.eventRepository?.events ?? const <WorkspaceEvent>[]).any(
+      (e) =>
+          e.type == EventType.invoicePayment &&
+          e.payload['kind'] == 'settlement' &&
+          e.payload['invoice_id'] == settlement.id &&
+          (e.status == EventStatus.pending || e.status == EventStatus.rejected),
+    );
+
+/// A no to the collective invoice [payload] names lets its invoices go and voids it, as `release_invoice_payment` does.
+void demoSettlementRefused(DemoMoney m, Map<String, dynamic> payload) {
+  for (final (at, invoice) in m.invoices.indexed.toList()) {
+    if (invoice.settledByInvoiceId == payload['invoice_id']) m.invoices[at] = invoice.copyWith(settledByInvoiceId: null);
+    if (invoice.id == payload['invoice_id'] && !invoice.isVoided) {
+      m.invoices[at] = invoice.copyWith(voidedAt: m.clock(), voidedByName: 'validation');
+    }
+  }
+}
+
 /// Keeps [part], a further payment of an invoice under its standing match, as a row that waits: the match grows only once
 /// the payment is approved.
 void demoAddWaitingPart(DemoMoney m, InvoiceMatch standing, InvoiceMatch part) {
