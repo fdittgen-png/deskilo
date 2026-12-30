@@ -81,6 +81,7 @@
   "searchWordsFunctionMemberEnvironments": "DEV, PROD, desarrollo, producción",
   "searchWordsFunctionCustomRoles": "derechos, quién puede",
   "searchWordsFunctionCalendarFileExport": "ical, outlook, google calendar",
+  "searchWordsSettingBankCardDaysUnpaid": "datáfono, tpv, terminal de tarjetas",
   "searchWordsFunctionWorkspaceBranding": "logotipo, aspecto, diseño",
   "searchWordsActionNewInvoice": "cobrar, cuenta, minuta",
   "searchWordsActionNewQuote": "oferta, cotización, propuesta",

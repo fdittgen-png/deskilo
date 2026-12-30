@@ -141,6 +141,37 @@ void main() {
     expect(lines[4].text, l.periodCheckUnknown);
   });
 
+  testWidgets('card takings the bank has not paid are named with their days, their sum and the way to the movements', (tester) async {
+    PeriodCheckFinding cards(Map<String, Object?> more) =>
+        PeriodCheckFinding.read({'reason': 'till_cards_unpaid', 'currency': 'EUR', 'days': 10, 'total_cents': 73000, ...more});
+    late List<PeriodCheckLine> lines;
+    await tester.pumpWidget(ProviderScope(
+      child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(builder: (context) {
+          lines = [
+            for (final f in [
+              cards(const {'day': '2026-11-14', 'last_day': '2026-11-15', 'count': 2}),
+              cards(const {'day': '2026-11-14', 'last_day': '2026-11-14', 'count': 1}),
+              cards(const {'count': 1}),
+              cards(const {'reason': 'a_reason_of_next_year'}),
+            ])
+              periodCheckLine(AppLocalizations.of(context)!, appFormatOf(context), f),
+          ];
+          return const SizedBox();
+        }),
+      ),
+    ));
+    await tester.pump();
+    expect(lines[0].text, allOf(contains('730.00'), contains('14'), contains('15'), contains('2 days')));
+    expect(lines[0].why, contains('10 days'));
+    expect(lines[0].path, Routes.moneyBankToMatch);
+    expect(lines[1].text, allOf(contains('730.00'), isNot(contains('2 days'))));
+    // without its day, and for a reason of a later server, a sentence stands and no empty line
+    expect((lines[2].text, lines[3].text), (AppLocalizationsEn().periodCheckUnknown, AppLocalizationsEn().periodCheckUnknown));
+  });
+
   test('the check and the export ask for what the books leave out', () async {
     final s = _server({'till_sales_not_in_books_v1', 'till_sales_left_out_v1'});
     expect((await s.reader.read(_december)).single.sales, 3);

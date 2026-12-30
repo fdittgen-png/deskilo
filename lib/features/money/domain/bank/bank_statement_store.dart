@@ -272,6 +272,21 @@ abstract interface class BankStatementRepository {
   /// its way again. The same [requestId] again changes nothing.
   Future<BankLineStatus?> unmatchTillDeposit(String lineId, {required String reason, required String requestId});
 
+  /// Money in paid the card sales of [days]: they are closed together. What the movement brought less is the charge of
+  /// the bank ([feeCents]) or, with [restOpen], still to come; the server refuses a difference nobody explained. The
+  /// same [requestId] again changes nothing.
+  Future<BankLineStatus?> matchTillCards(
+    String lineId, {
+    required List<TillCardDay> days,
+    required bool restOpen,
+    required String requestId,
+    int? feeCents,
+  });
+
+  /// Takes back every day of card sales that money in paid, with the charge, for [reason]. The same [requestId] again
+  /// changes nothing.
+  Future<BankLineStatus?> unmatchTillCards(String lineId, {required String reason, required String requestId});
+
   /// BK1 (#5204) -- undoes [reconcileRefund] for [reason]: the movement is open
   /// again and the refund stays recorded. The same [requestId] again changes
   /// nothing.

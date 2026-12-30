@@ -3689,6 +3689,7 @@ Each movement of an imported statement waits until a person says what it is. A s
 18. Money out for a bill that is not ready to be paid: tap the movement. DesKilo names the bill of that supplier for the same amount and says why it waits, such as *FN-9, €49.90, is on hold: it differs from the goods accepted*. Tap **Open the bill** to read it. Release, approve or complete it in [Purchases](https://fdittgen-png.github.io/deskilo/#/money/purchases), then confirm the payment here. **Record the supplier's bill** is for a bill you have not recorded yet.
 19. Money out for a bill that is right and paid: record it from the movement with **Record the supplier's bill**, or open the movement it was recorded from, then tap **The bill is right and paid · €793.43**. The bill is approved and the movement is matched to it. The button is there when you may approve that bill and the bill has its date, the currency of the movement and exactly the amount that is left of it. Otherwise DesKilo says why, such as *The bill is €10.00 higher.* or *Waiting for: Marc to approve the bill*. If somebody changes the bill in the meantime, nothing is approved and you see the bill as it is now.
 20. Cash of a till that somebody brought to the bank: tap the movement. **Cash brought from a till?** lists the closings of the tills whose cash has not arrived yet, each with its till, its day and its amount. One that fits is marked **Suggested: the amount and the day fit**; tap it, or another one. Where none stands out, tap **Not an invoice** and **Cash from a till arrived** to see them all. A movement can bring the cash of several closings, and one closing can arrive in several movements. What is left of the movement can only be booked with **Book the rest as income**. Tap the movement again and **Undo the match with the till** to take it back.
+21. What the bank paid for card sales of the till: tap the movement, choose the days it pays and tap **Mark these days as paid**. The whole way, with the bank's charge and a rest still to come, is under [Card sales of the till](#card-sales-of-the-till).
 
 A bank charge, its category already chosen:
 
@@ -3734,6 +3735,33 @@ A card payout with the fee the bank kept:
 - A refund's movement records nothing new either: the refund is already recorded on the credit note, and it, or one of its parts, must be confirmed for that amount. Undoing it opens the movement again with a reason; the refund stays.
 - Paying a bill or undoing that payment needs **Record payments to members**; matching money in or taking a customer's payment needs **Issue invoices & match payments**. Booking or undoing a cost needs **Record payments to members** too; an income and the fee kept of a payout need **Issue invoices & match payments**. Only a movement in the currency of your business can be booked as a cost or an income.
 - A supplier's refund takes the smaller of what is left of the movement and what is left of the credit note. A larger movement stays open with the rest, for another credit note of the same supplier. It books no cost and no VAT: the credit note already did. To take it back, tap the movement, tap **Undo the refund** if part of it is still open, and say why: the supplier owes the amount again. Neither is possible inside a closed period of the books. Both need **Record payments to members**.
+
+<!-- anchor: user.money.bank.cards -->
+### Card sales of the till
+
+**Audience:** Administrator · Owner
+
+The bank of your card terminal pays the card sales some days later, several days at once and often less its charge. The sales already count as income on the day they were sold. Here you only say which days a payment of the bank pays, so nothing counts twice.
+
+**Steps**
+
+1. Close the till of each day first: a day is only offered once it is closed.
+2. Open [Bank statements](https://fdittgen-png.github.io/deskilo/#/money/bank) and tap the movement the bank paid. If its amount is exactly that of some days, **Card sales of the till** opens by itself with these days chosen. Otherwise tap **Not an invoice**, then **Card sales of the till**. On a wide window the days that fit stand beside the movement.
+3. Tick the days this movement pays. Below them stands what you have chosen and what the bank paid.
+4. If the bank paid less, say what the difference is. **The bank kept €4.37 as its charge** books it as **Bank charges**. **The rest of €4.37 is still to come** leaves it open on the last day, for a later movement.
+5. Tap **Mark these days as paid**.
+
+<p><img src="images/user-money-bank-cards--f.en.b7e3474ee.jpg" width="280"></p>
+
+**Good to know**
+
+- An example: €420.00 on Saturday and €310.00 on Sunday were paid by card, and on Monday the bank pays €725.63. Choose both days and the charge of €4.37. Both days are done, the charge is a cost, and your sales stay as they were.
+- Money you gave back by card is taken off on the day you gave it back. A day with more given back than sold stands in the list below zero: tick it with the other days of the same payment.
+- If the bank paid more than the days you chose, choose a further day. DesKilo never books the difference by itself.
+- **To take it back**, tap the movement again, give a reason and tap **Take back**. The movement and its days are open again and the charge is removed. This is not possible inside a closed period of the books.
+- **Did you book such a payment as "Interest or other income" before?** Then the sale counts twice. Undo that booking first: tap the movement, then the undo symbol beside the entry. After that choose the days here.
+- When the bank has not paid a day after ten days, **Does the period add up?** names it. Your workspace settings can change the number of days, and how far back days are offered.
+- It needs **Issue invoices & match payments**. If two people match the same movement at the same time, it is only paid once.
 
 <!-- anchor: user.money.use.catalogue -->
 ### Passes and memberships catalogue
@@ -8549,6 +8577,7 @@ You want to know which setting lives where, and who may change it.
 
 - Whoever holds the right to manage members pauses a membership, takes it up again and changes the subscription. If your business has such a change confirmed, it waits until somebody has decided on it. What happens when the days run out and co-ownership belong to the owner. Administrators set the booking limits.
 - An owner's membership is not paused: the owner hands the business over first. An owner's or a co-owner's account does not become a kiosk device.
+- Who waits to be let in is let in by the join decision. Somebody who left and is taken back is let in by it too: where your business confirms who joins, they wait among the requests, and the one who asked does not decide alone. Once let in, they have what a new member has. If the request is declined, their record stays as it was.
 - You can never change your own limits or co-ownership.
 - Only active members offer most of these rows.
 
@@ -9911,6 +9940,7 @@ A return you declared before the till was in it does not change. The page says h
 
 - **Bills can be missing from a return.** The return names each one, and filing asks you first: see [Bills missing from the VAT return](#bills-missing-from-the-vat-return).
 - It exists only under the VAT-registered regime. The note at the top says when the period's VAT falls due.
+- **The VAT report holds the till as the return does**: one line for each closed day of a till, for each day nobody closed and for each correction, with its rate and the number it has in your books. Days not closed, and what neither the list nor the return holds, are named with their amount.
 - The server computes the figures, from the invoices, the payments recorded one by one and each invoice's tax point. Each rate is split by category: standard, reverse charge, exempt and zero-rated stay apart. Settlements are left out; their payment counts for the invoices they regroup.
 - **Sales without VAT** stand apart by their kind in the returns of Germany, France, Switzerland and Spain: goods sold abroad, services for customers abroad, work on buildings abroad, sales for which the customer owes the VAT, and exempt sales. The returns of the United Kingdom and Italy count work on buildings abroad in their total of sales. A return you have already filed keeps its boxes. If a return is prepared but not filed, prepare it again.
 - In every other country, **work on buildings abroad** stands on a line of its own, with its amount before VAT. It is taxed where the building stands and is in no box of the return. Enter the amount where your tax office asks for it; when in doubt, ask your tax adviser.
@@ -10946,7 +10976,7 @@ Your accountant's software knows your journals by its own codes, and you want ev
 
 You hand the year's invoices and payments to your accountant.
 
-What you sell at the till is not in these files yet. The app says how many sales are missing and their total before you choose a file, and the folder for your accountant says it too; the day report has the figures for the books.
+The files written from the books hold the closed days of the till. The list for your accountant (CSV) has a line for each closed day and VAT rate and one for each correction; an invoice paid at the till is in it once, as the invoice. The other files made from invoices hold no sale at the till: before you choose a file, the app says how many are missing and their total. A day you have not closed is not in the books or in the list yet, and the folder for your accountant says so. If you sell only at the till, you get your files too: they are for the newest year with an invoice or a sale at the till.
 
 <p><img src="images/user-invoicing-accounting-export.en.b8fa17aa9.jpg" width="280"></p>
 

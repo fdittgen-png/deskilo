@@ -12,4 +12,5 @@ AS $function$
     join public.party_links s on s.workspace_id = e.workspace_id and s.subject_kind = 'supplier' and s.supplier_id = es.supplier_id
                              and s.target_workspace_id = l.target_workspace_id and s.state = 'confirmed'
    where e.workspace_id = l.workspace_id and e.practitioner_id = l.practitioner_id
+     and not public.dated_beside_real(l.workspace_id, l.target_workspace_id)
 $function$

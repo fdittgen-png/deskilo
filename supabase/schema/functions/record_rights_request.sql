@@ -19,8 +19,8 @@ begin
   if v_member.id is null then
     raise exception 'that person is not a member of this space';
   end if;
-  if p_received_at is null or p_received_at > now()
-     or p_received_at < now() - interval '1 year' then
+  if p_received_at is null or p_received_at > public.business_now(p_workspace_id)
+     or p_received_at < public.business_now(p_workspace_id) - interval '1 year' then
     raise exception 'a rights request is received in the past year, not in the future';
   end if;
   select coalesce(nullif(w.timezone, ''), 'UTC') into v_tz

@@ -200,6 +200,6 @@ begin
         'ok', false, 'code', sqlstate, 'message', left(sqlerrm, 200)));
     end;
   end loop;
-  return jsonb_build_object('computed_at', now(), 'results', v_out);
+  return jsonb_build_object('computed_at', public.business_now(p_workspace_id), 'results', v_out);
 end;
 $function$

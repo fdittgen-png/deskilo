@@ -35,5 +35,36 @@
   "tillSalesLeftOutOpen": "Open the day reports",
   "@tillSalesLeftOutOpen": {
     "description": "Button beside the number of missing sales: opens the page with the reports of the closed days of the till"
+  },
+  "exportTillUnread": "The sales at the till could not be read, so it is not known whether there is anything to export. Try again.",
+  "@exportTillUnread": {
+    "description": "Shown where a business without an invoice opens the accounting export and its till cannot be read; a button to try again follows"
+  },
+  "exportTillYearUnread": "The sales at the till could not be read. These are the files for {year}, the year of the latest invoice. A later year with sales at the till only would be missing here.",
+  "@exportTillYearUnread": {
+    "description": "Shown above the files of the accounting export while nobody can say in which years the till sold; a button to try again follows",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "exportNoInvoiceInYear": "There is no invoice in {year}. This file is made from invoices and would hold none of the sales at the till.",
+  "@exportNoInvoiceInYear": {
+    "description": "Shown in the row of a file made from invoices, in a year in which only the till sold",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "handoffTillLines": "{count, plural, one{{count} line for the till} other{{count} lines for the till}}",
+  "@handoffTillLines": {
+    "description": "Shown before the accountant's list is saved: how many of its lines are closed days of the till, with their sum after it",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

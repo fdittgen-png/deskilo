@@ -37,7 +37,7 @@ begin
      client_request_id, received_at, timezone, due_on)
   values (p_workspace_id, auth.uid(), v_member.id, p_kind,
           coalesce(btrim(p_details), ''), 'authenticated_session',
-          p_client_request_id, now(), v_tz, public.rights_due_on(now(), v_tz, 1))
+          p_client_request_id, public.business_now(p_workspace_id), v_tz, public.rights_due_on(public.business_now(p_workspace_id), v_tz, 1))
   returning * into v_row;
   return to_jsonb(v_row);
 end $function$

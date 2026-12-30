@@ -81,7 +81,7 @@ void main() {
                 onPressed: () => showAccountingExportSheet(
                   context,
                   formats: formatsFor('FR', reference: ActiveTaxReference.current),
-                  tillSales: (
+                  tillSales: ExportSheetTill(
                     files: ExportTillSales(
                       workspaceId: 'w',
                       year: 2026,
@@ -160,7 +160,8 @@ void main() {
     Finder under(String heading) => find.ancestor(of: find.text(heading), matching: find.byType(Column)).first;
     expect(find.descendant(of: under('2026'), matching: find.textContaining('2 sales at the till')), findsOneWidget);
     final l10n = lookupAppLocalizations(const Locale('en'));
-    final documents = [for (final id in ['accountant_csv', 'audit_trail']) accountingFormatName(l10n, exportFormatOf(id)!)];
+    // the accountant's list has lines for the closed days of the till
+    final documents = [accountingFormatName(l10n, exportFormatOf('audit_trail')!)];
     expect(
       find.descendant(of: under('2026 · ${documents.join(', ')}'), matching: find.textContaining('40 sales at the till')),
       findsOneWidget,

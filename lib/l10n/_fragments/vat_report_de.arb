@@ -35,5 +35,33 @@
   "invoiceGapBuyerVatIdFormat": "Die USt-IdNr. des Kunden hat nicht die Form ihres Landes — bitte prüfen.",
   "@invoiceGapBuyerVatIdFormat": {
     "description": "#878 VAT review / report: invoiceGapBuyerVatIdFormat"
+  },
+  "vatReportTill": "Kasse {name}",
+  "@vatReportTill": {
+    "description": "VAT report: who bought, for the sales of one day at a till; name is the name of the till",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vatReportTillUnread": "Die Liste wurde nicht erstellt: Die Verkäufe an der Kasse konnten nicht gelesen werden, und ohne sie würde sie nicht zur Voranmeldung passen. Versuchen Sie es noch einmal.",
+  "@vatReportTillUnread": {
+    "description": "Said instead of the VAT report when the sales at the till could not be read"
+  },
+  "vatReportTillUnsplit": "{count, plural, one{{count} Beleg der Kasse nennt keinen Steuersatz und steht weder in dieser Liste noch in der Voranmeldung: {numbers}, {amount}.} other{{count} Belege der Kasse nennen keinen Steuersatz und stehen weder in dieser Liste noch in der Voranmeldung: {numbers}, zusammen {amount}.}}",
+  "@vatReportTillUnsplit": {
+    "description": "Under the VAT report: receipts of the till that keep no VAT rate; numbers is their list, amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "numbers": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
   }
 }

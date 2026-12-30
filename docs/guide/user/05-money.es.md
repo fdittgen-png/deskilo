@@ -994,6 +994,7 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 18. Dinero pagado por una factura que aún no se puede pagar: toque el movimiento. DesKilo nombra la factura de ese proveedor por el mismo importe y dice por qué espera, por ejemplo *FN-9, 49,90 €, está retenida: difiere de la mercancía aceptada*. Toque **Abrir la factura** para leerla. Libérela, apruébela o complétela en [Compras](app:/money/purchases) y después confirme aquí el pago. **Registrar la factura del proveedor** sirve para una factura que usted aún no ha registrado.
 19. Dinero salido por una factura que es correcta y está pagada: regístrela desde el movimiento con **Registrar la factura del proveedor**, o abra el movimiento desde el que se registró, y toque **La factura es correcta y está pagada · 793,43 €**. La factura queda aprobada y el movimiento conciliado con ella. El botón aparece cuando usted puede aprobar esa factura y la factura tiene su fecha, la moneda del movimiento y exactamente el importe que queda de él. Si no, DesKilo dice por qué, por ejemplo *La factura es 10,00 € más alta.* o *A la espera de: Marc, para aprobar la factura*. Si alguien modifica la factura entretanto, no se aprueba nada y usted ve la factura como está ahora.
 20. Efectivo de una caja que alguien llevó al banco: toque el movimiento. **¿Efectivo de una caja?** muestra los cierres de las cajas cuyo efectivo aún no ha llegado, cada uno con su caja, su día y su importe. El que encaja lleva **Sugerencia: el importe y el día coinciden**; tóquelo, o toque otro. Si ninguno destaca, toque **No es una factura** y **Ha llegado efectivo de una caja** para verlos todos. Un movimiento puede traer el efectivo de varios cierres, y un cierre puede llegar en varios movimientos. Lo que queda del movimiento solo se puede registrar con **Registrar el resto como ingreso**. Toque de nuevo el movimiento y **Deshacer la conciliación con la caja** para anularlo.
+21. Lo que el banco pagó por las ventas con tarjeta de la caja: toque el movimiento, elija los días que paga y toque **Marcar estos días como pagados**. Todo el camino, con la comisión del banco y un resto por llegar, está en [Ventas con tarjeta de la caja](help:user.money.bank.cards).
 
 Una comisión bancaria, con la categoría ya elegida:
 
@@ -1039,6 +1040,33 @@ Un abono de tarjetas con la comisión que el banco retuvo:
 - El movimiento de un reembolso tampoco registra nada nuevo: el reembolso ya está registrado en la rectificativa, y él, o una de sus partes, debe estar confirmado por ese importe. Deshacerlo vuelve a abrir el movimiento con un motivo; el reembolso queda.
 - Pagar una factura o deshacer ese pago requiere **Registrar pagos a miembros**; conciliar dinero recibido o registrar el pago de un cliente requiere **Emitir facturas y conciliar pagos**. Contabilizar o deshacer un gasto requiere también **Registrar pagos a miembros**; un ingreso y la comisión retenida de un abono requieren **Emitir facturas y conciliar pagos**. Solo un movimiento en la moneda de su negocio se puede contabilizar como gasto o ingreso.
 - El reembolso de un proveedor toma el menor de los dos importes: lo que queda del movimiento o lo que queda del abono. Un movimiento mayor sigue abierto con el resto, para otro abono del mismo proveedor. No se registra ningún gasto ni IVA: ya lo hizo el abono. Para deshacerlo, toque el movimiento, luego **Deshacer el reembolso** si una parte sigue abierta, y diga por qué: el proveedor vuelve a deber el importe. Dentro de un periodo contable cerrado no es posible ninguna de las dos cosas. Ambas requieren **Registrar pagos a miembros**.
+
+<!-- anchor: user.money.bank.cards -->
+### Ventas con tarjeta de la caja
+
+**Público:** Administrador/a · Propietario
+
+El banco de su terminal paga las ventas con tarjeta unos días después, a menudo varios días juntos y menos su comisión. Las ventas ya cuentan como ingreso el día en que se hicieron. Aquí solo indica qué días paga un abono del banco, para que nada cuente dos veces.
+
+**Pasos**
+
+1. Cierre primero la caja de cada día: un día solo se ofrece cuando está cerrado.
+2. Abra [Extractos bancarios](app:/money/bank) y toque el movimiento del banco. Si su importe es exactamente el de algunos días, **Ventas con tarjeta de la caja** se abre sola con esos días elegidos. Si no, toque **No es una factura** y después **Ventas con tarjeta de la caja**. En una ventana ancha, los días que coinciden están junto al movimiento.
+3. Marque los días que paga este movimiento. Debajo figuran lo que ha elegido y lo que pagó el banco.
+4. Si el banco pagó menos, indique a qué se debe la diferencia. **El banco se quedó 4,37 € como comisión** la registra como **Comisiones bancarias**. **El resto de 4,37 € aún está por llegar** la deja abierta en el último día, para un movimiento posterior.
+5. Toque **Marcar estos días como pagados**.
+
+<p><img src="images/user-money-bank-cards--f.es.jpg" width="280"></p>
+
+**Conviene saber**
+
+- Un ejemplo: el sábado se pagaron con tarjeta 420,00 € y el domingo 310,00 €, y el lunes el banco paga 725,63 €. Elija los dos días y la comisión de 4,37 €. Los dos días quedan resueltos, la comisión es un gasto y sus ventas siguen como estaban.
+- El dinero devuelto a una tarjeta se resta el día en que lo devolvió. Un día en que se devolvió más de lo que se vendió aparece en la lista por debajo de cero: márquelo con los otros días del mismo pago.
+- Si el banco pagó más que los días elegidos, elija otro día. DesKilo nunca registra la diferencia por su cuenta.
+- **Para retirarlo**, toque de nuevo el movimiento, indique un motivo y toque **Retirar**. El movimiento y sus días vuelven a estar abiertos y se quita la comisión. No es posible dentro de un periodo cerrado de la contabilidad.
+- **¿Registró antes un pago así como «Intereses u otro ingreso»?** Entonces la venta cuenta dos veces. Deshaga primero ese registro: toque el movimiento y después el símbolo de deshacer junto al registro. Luego elija aquí los días.
+- Cuando el banco no ha pagado un día al cabo de diez días, **¿Cuadra el periodo?** lo indica. En los ajustes del espacio se puede cambiar ese número de días y hasta cuándo atrás se ofrecen.
+- Hace falta el permiso **Emitir facturas y conciliar pagos**. Si dos personas asignan el mismo movimiento a la vez, solo se paga una vez.
 
 <!-- anchor: user.money.use.catalogue -->
 ### Catálogo de abonos y bonos

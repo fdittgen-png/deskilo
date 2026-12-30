@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// What a bank movement has to do with the cash of the tills: the deposits money
-// in carries, and those that are still on their way to the bank. Pure Dart.
+// What a bank movement has to do with the money of the tills: the deposits of
+// cash money in carries, those still on their way to the bank, and the card
+// sales. Pure Dart.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
+
+import 'bank_till_cards.dart';
 
 /// The cash one closing of a till sent to the bank, as a movement names it: carried by it already ([matchId] set), or
 /// still open.
@@ -56,15 +59,16 @@ class TillDeposit {
   final bool suggested;
 }
 
-/// Everything a movement says of the cash of the tills; empty for a business without a till.
+/// Everything a movement says of the money of the tills; empty for a business without a till.
 @immutable
 class BankTillMoney {
-  const BankTillMoney({this.deposits = const [], this.candidates = const []});
+  const BankTillMoney({this.deposits = const [], this.candidates = const [], this.cards = const BankTillCards()});
 
   /// Read from the movement's own row.
   factory BankTillMoney.fromJson(JsonReader r) => BankTillMoney(
     deposits: [for (final x in r.list('till_deposits')) TillDeposit.fromJson(x)],
     candidates: [for (final x in r.list('till_deposit_candidates')) TillDeposit.fromJson(x)],
+    cards: BankTillCards.fromJson(r),
   );
 
   /// The deposits money in carries.
@@ -73,16 +77,25 @@ class BankTillMoney {
   /// The deposits still on their way that money in could be, the likeliest first.
   final List<TillDeposit> candidates;
 
-  /// Whether the movement carries a deposit: what is left of it is then more cash of a till or an income, never a
-  /// payment of an invoice.
-  bool get carries => deposits.isNotEmpty;
+  /// The card sales the movement paid, and those it could pay.
+  final BankTillCards cards;
+
+  /// Whether the movement carries cash of a till.
+  bool get carriesCash => deposits.isNotEmpty;
+
+  /// Whether the movement carries money of a till: what is left of it is then more of it or an income, never a payment
+  /// of an invoice.
+  bool get carries => carriesCash || cards.carries;
 
   /// Whether another closing could take what is left of a movement that carries one: the server offers none once nothing
   /// is left.
   bool get goesOn => carries && candidates.isNotEmpty;
 
-  /// What the deposits took of the movement, together.
-  int get depositedCents => deposits.fold(0, (sum, d) => sum + d.amountCents);
+  /// What the deposits and the card sales took of the movement, together.
+  int get depositedCents => deposits.fold(cards.paidCents, (sum, d) => sum + d.amountCents);
+
+  /// This with other [cards].
+  BankTillMoney withCards(BankTillCards cards) => BankTillMoney(deposits: deposits, candidates: candidates, cards: cards);
 
   /// The one a person most likely wants; null when none stands out.
   TillDeposit? get suggested => candidates.where((d) => d.suggested).firstOrNull;

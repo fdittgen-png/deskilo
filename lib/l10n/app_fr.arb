@@ -495,6 +495,7 @@
   "acctKindSupplierBillWithdrawn": "Pièce retirée, remplacée par la facture",
   "acctKindSupplierCreditNote": "Avoir fournisseur",
   "acctKindSupplierPayment": "Paiement fournisseur",
+  "acctKindTillCards": "Encaissements par carte en banque",
   "acctKindTillCorrection": "Correction à la caisse",
   "acctKindTillDay": "Journée de caisse",
   "acctKindTillDeposit": "Espèces de la caisse à la banque",
@@ -2274,6 +2275,23 @@
   "bankSureConfirm": "{count, plural, one{Confirmer {count} rapprochement sûr · {total}} other{Confirmer les {count} rapprochements sûrs · {total}}}",
   "bankTakeBackBody": "Le paiement est annulé sur le compte du client par une correction et le mouvement est de nouveau ouvert. La raison reste consignée.",
   "bankTakeBackTitle": "Reprendre ce paiement ?",
+  "bankTillCardsBody": "Choisissez les jours dont la banque a versé les ventes par carte avec ce mouvement. Rien n’est compté deux fois comme produit.",
+  "bankTillCardsCharge": "Frais de la banque",
+  "bankTillCardsDay": "Ventes par carte {till}, {day}",
+  "bankTillCardsDayOnly": "Ventes par carte, {day}",
+  "bankTillCardsFee": "La banque a retenu {amount} de frais",
+  "bankTillCardsFits": "Suggestion : ces jours correspondent exactement au montant",
+  "bankTillCardsMatch": "Marquer ces jours comme payés",
+  "bankTillCardsMatched": "Les ventes par carte sont marquées comme payées.",
+  "bankTillCardsOver": "La banque a versé {amount} de plus que ces jours. Choisissez un autre jour, ou annulez et comptabilisez le mouvement autrement.",
+  "bankTillCardsRefunds": "Plus de remboursements que de ventes",
+  "bankTillCardsRest": "Le reste de {amount} doit encore arriver",
+  "bankTillCardsShort": "La banque a versé {amount} de moins. À quoi correspond la différence ?",
+  "bankTillCardsSum": "Choisi : {chosen} · Versé par la banque : {paid}",
+  "bankTillCardsTakeBack": "Annuler cette affectation",
+  "bankTillCardsTakeBackBody": "Si vous annulez, le mouvement et tous ses jours sont de nouveau ouverts, et les frais sont retirés. L’annulation reste enregistrée.",
+  "bankTillCardsTakenBack": "Annulé. Le mouvement et ses jours sont de nouveau ouverts.",
+  "bankTillCardsTitle": "Ventes par carte de la caisse",
   "bankTillDeposit": "Espèces de {till}, {day}",
   "bankTillDepositBody": "Choisissez la clôture de caisse d'où vient cet argent. Rapproché, le mouvement solde l'argent en transit ; il n'enregistre aucun produit et ne règle aucune facture.",
   "bankTillDepositRest": "Enregistrer le reste en produit",
@@ -11377,6 +11395,7 @@
   "@exportNoCompleteBooks": {
     "description": "#1868 - accounting capability: no complete posted books"
   },
+  "exportNoInvoiceInYear": "Il n’y a aucune facture en {year}. Ce fichier est établi à partir des factures et ne contiendrait aucune vente à la caisse.",
   "exportSheetNameAbout": "À propos de cet export",
   "exportSheetNameAssetValuationBatches": "Évaluations d'actifs",
   "exportSheetNameAssetValuationRows": "Lignes d'évaluation",
@@ -11442,6 +11461,7 @@
   "exportSheetNameTakeOnRows": "Lignes reprises",
   "exportSheetNameTaxExemptionCertificates": "Attestations d'exonération",
   "exportSheetNameTillBillPayments": "Factures payées par la caisse",
+  "exportSheetNameTillCardMatches": "Encaissements par carte en banque",
   "exportSheetNameTillDepositMatches": "Argent de la caisse en banque",
   "exportSheetNameUsageRecords": "Utilisation",
   "exportSheetNameUsers": "Membres",
@@ -11453,6 +11473,8 @@
   "exportSheetNameWorkspaceFieldDefinitions": "Questions",
   "exportSheetNameWorkspaceFieldValues": "Réponses",
   "exportSheetNameWorkspaceRoleMembers": "Titulaires des rôles",
+  "exportTillUnread": "Les ventes à la caisse n’ont pas pu être lues. On ne sait donc pas s’il y a quelque chose à exporter. Réessayez.",
+  "exportTillYearUnread": "Les ventes à la caisse n’ont pas pu être lues. Voici les fichiers de {year}, l’année de la dernière facture. Une année plus récente où seule la caisse a vendu manquerait ici.",
   "exportUncertifiedSoftware": "Conforme à la spécification publiée, mais DesKilo n’est pas un logiciel certifié dans ce pays — vérifiez avec votre comptable si cela vous est imposé.",
   "@exportUncertifiedSoftware": {
     "description": "#669 - accounting export formats"
@@ -14282,6 +14304,7 @@
   "handoffPayments": "Payé : {confirmed} confirmé, {pending} en attente",
   "handoffRowMismatch": "Les lignes du fichier ne correspondent pas aux documents ({detail})",
   "handoffSave": "Enregistrer le fichier et le rapport",
+  "handoffTillLines": "{count, plural, one{{count} ligne pour la caisse} other{{count} lignes pour la caisse}}",
   "handoffTitle": "Avant d’enregistrer",
   "handoffTransfersQuoted": "Le rapport reprend la liste des transferts de l'année : {files, plural, one{{files} fichier remis} other{{files} fichiers remis}} et {deliveries, plural, one{{deliveries} document transmis} other{{deliveries} documents transmis}} à une connexion, chacun avec son SHA-256",
   "handoffUnsupportedCurrency": "{number} : sa devise n’a pas de nombre de décimales vérifié",
@@ -14316,6 +14339,7 @@
   "handoverTermNone": "Aucune",
   "handoverTermPlaceField": "Lieu de la condition de livraison",
   "handoverTermPlaceMissing": "Saisissez le lieu de la condition de livraison, par exemple Lyon, sur une ligne de 80 caractères au plus.",
+  "heldClassesChosenDate": "Aucune heure de {teacher} : ce client est une entreprise de test avec une date choisie. Une entreprise réelle n’en reçoit rien.",
   "heldClassesNoEngagement": "Aucune heure de {teacher} : chez ce client, aucun engagement ne passe par votre entreprise. Demandez au client de l’ajouter.",
   "heldClassesNone": "Aucun cours donné ce mois-ci.",
   "heldClassesTitle": "Cours donnés pour ce client",
@@ -14409,6 +14433,7 @@
   "helpTopicAlreadyHere": "Qui est déjà ici",
   "helpTopicBilling": "Facturation",
   "helpTopicBookingLimits": "Limites de réservation",
+  "helpTopicCardSales": "Ventes par carte de la caisse",
   "helpTopicDeployment": "Déployer",
   "helpTopicDocumentLibrary": "bibliothèque de documents",
   "helpTopicEinvoice": "facture électronique",
@@ -22896,6 +22921,7 @@
   "partyLinkAskedSupplier": "{host} demande de lier son fournisseur {name} à cette entreprise",
   "partyLinkAskedTeacher": "{host} demande de lier son enseignant {name} à cette entreprise",
   "partyLinkEndAsk": "Mettre fin au lien de {name} avec son entreprise ?",
+  "partyLinkHoursChosenDate": "{business} ne lit aucune heure : votre entreprise est une entreprise de test avec une date choisie, et une entreprise réelle n’en reçoit rien.",
   "partyLinkHoursDay": "Premier jour partagé",
   "partyLinkHoursDayAhead": "Ce jour n’est pas encore arrivé. Rien n’a été enregistré.",
   "partyLinkHoursNoEngagement": "{business} ne lit encore aucune heure : aucun engagement de cet enseignant ne passe par cette entreprise. Ajoutez un engagement avec cette entreprise comme fournisseur.",
@@ -23477,6 +23503,8 @@
   "periodCheckStateNotChecked": "Non vérifié",
   "periodCheckStateNotLogged": "Non enregistré",
   "periodCheckTaxOtherMonth": "{number} : {amount} de taxe relèvent d’un autre mois.",
+  "periodCheckTillCards": "{count, plural, one{Encaissements par carte de {count} jour, le {from} : la banque n’a pas encore versé {amount}} other{Encaissements par carte de {count} jours du {from} au {to} : la banque n’a pas encore versé {amount}}}",
+  "periodCheckTillCardsHelp": "{days, plural, one{Plus de {days} jour s’est écoulé.} other{Plus de {days} jours se sont écoulés.}} Ouvrez la banque et rapprochez le mouvement qui a payé ces jours. S’il n’y en a pas, demandez à votre banque.",
   "periodCheckTillDayOpen": "{day}, {till} : non clôturée. {count, plural, one{{count} vente, {amount}, n’est pas dans les livres.} other{{count} ventes, {amount}, ne sont pas dans les livres.}}",
   "periodCheckTillDayOtherDate": "Le rapport de caisse {number} a été clôturé le {closed}. Ses ventes du {day} sont comptabilisées au {day}.",
   "periodCheckTillTransitBillHelp": "Des espèces ont quitté la caisse pour des factures et ne sont pas encore enregistrées comme leur paiement. Ouvrez les factures payées depuis la caisse.",
@@ -27041,6 +27069,7 @@
   },
   "refusalMasterReference": "Ce pays, cette devise ou cette langue n’est pas connu de l’application : choisissez-le dans la liste.",
   "refusalMemberReturnsAsNew": "Un membre parti revient comme nouveau membre : rendez-le actif pour l’accueillir de nouveau.",
+  "refusalMemberWaitsForJoinDecision": "Cette personne attend d’être admise. C’est sa demande d’adhésion, parmi les demandes, qui l’admet ou la refuse.",
   "refusalMoneyLocaleLocked": "La devise et le pays sont figés dès que l'espace a émis un document ou enregistré de l'argent. Rien n'a été enregistré.",
   "@refusalMoneyLocaleLocked": {
     "description": "#2332: refusalMoneyLocaleLocked"
@@ -27447,6 +27476,17 @@
   "refusalSupplierCreditUsedUp": "Il ne reste rien de cet avoir : une facture ou un autre mouvement l'a utilisé entre-temps. Rien n'a été modifié.",
   "refusalSupplierReferenceTaken": "Ce numéro de facture est déjà enregistré pour ce fournisseur, même si cette facture a été annulée ou créditée.",
   "refusalSupplierRefundClosedPeriod": "Ce mouvement est daté dans une période comptable clôturée : il ne peut pas être rapproché de l'avoir. Rien n'a été modifié ; seul le propriétaire peut rouvrir la période.",
+  "refusalTillCardsChanged": "Ces jours ont changé entre-temps, ou quelqu’un les a déjà marqués comme payés. Vérifiez la liste et choisissez de nouveau.",
+  "refusalTillCardsClosedPeriod": "Le mouvement est daté dans une période clôturée. Rien ne peut changer tant que le propriétaire ne rouvre pas cette période.",
+  "refusalTillCardsCurrency": "Le mouvement est dans une autre devise que la caisse. Comptabilisez-le autrement.",
+  "refusalTillCardsDifference": "La banque a versé moins que ces jours. Indiquez si la différence correspond à ses frais ou doit encore arriver.",
+  "refusalTillCardsMoneyOut": "L’argent sorti du compte ne peut pas payer des ventes par carte. Comptabilisez ce mouvement comme une dépense.",
+  "refusalTillCardsNoCharges": "La catégorie « Frais bancaires » n’est pas utilisée. Remettez-la en service dans les catégories de dépenses, puis réessayez.",
+  "refusalTillCardsNoDays": "Choisissez au moins un jour de ventes par carte.",
+  "refusalTillCardsNotOpen": "Quelqu’un a déjà traité ce mouvement. Rouvrez-le dans la liste pour voir le résultat.",
+  "refusalTillCardsNothing": "Ce mouvement ne porte plus de ventes par carte. Quelqu’un les a peut-être déjà annulées.",
+  "refusalTillCardsSupplierRefund": "Ce mouvement est le remboursement d’un fournisseur. Annulez d’abord cela.",
+  "refusalTillCardsTooMuch": "La banque a versé plus que ces jours. Choisissez un autre jour, ou comptabilisez le mouvement autrement.",
   "refusalTillDepositClosedPeriod": "Le mouvement est daté dans une période clôturée des livres. Le rapprochement ne peut changer que si le propriétaire rouvre cette période.",
   "refusalTillDepositDayNotInBooks": "Cette journée se trouve dans une période clôturée dont les livres ne contiennent aucune écriture de la caisse. La personne qui a clôturé la période peut la rouvrir, ou vous comptabilisez le mouvement autrement.",
   "refusalTillDepositDayOpen": "Cette journée de caisse n’est pas encore clôturée : ce qui est parti à la banque peut encore changer. Clôturez d’abord la journée, puis rapprochez le mouvement.",
@@ -30410,6 +30450,7 @@
   "@searchWordsPageItems": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the page of the items, where an item is said to be sold, bought or free of charge; words a person would type, not a translation"
   },
+  "searchWordsSettingBankCardDaysUnpaid": "terminal de paiement, tpe, carte bancaire",
   "searchWordsSettingBookingCheckInLeewayMinutes": "arriver en avance, arrivée, trop tôt",
   "searchWordsSettingBusinessFirstGoal": "premier objectif, mise en place, démarrer, par où commencer",
   "searchWordsSettingCalendarHours": "horaires, ouverture, début de journée",
@@ -32245,6 +32286,8 @@
   "@settingHintAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
   },
+  "settingHintBankCardDaysOffered": "Combien de jours avant un mouvement bancaire peuvent dater les encaissements par carte de la caisse proposés au choix.",
+  "settingHintBankCardDaysUnpaid": "Après combien de jours le contrôle du mois signale les encaissements par carte de la caisse que la banque n’a pas encore versés.",
   "settingHintBankImportMaxBytes": "Un fichier plus grand est refusé en entier avant d'être lu.",
   "settingHintBankImportMaxLines": "Un relevé qui en contient davantage est refusé en entier ; scindez-le par période à la banque.",
   "settingHintBankMatchWindowDays": "Combien de jours avant un paiement sa facture peut avoir été émise pour être proposée d'après le seul montant et le payeur. Un versement d'un prestataire est proposé quand son jour prévu est à autant de jours du paiement. Une personne confirme toujours.",
@@ -32662,6 +32705,8 @@
   "@settingLabelAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
   },
+  "settingLabelBankCardDaysOffered": "Un mouvement bancaire peut payer les encaissements par carte des derniers",
+  "settingLabelBankCardDaysUnpaid": "Les encaissements par carte de la caisse sont en retard après",
   "settingLabelBankImportMaxBytes": "Taille maximale d'un relevé bancaire",
   "settingLabelBankImportMaxLines": "Mouvements par relevé bancaire",
   "settingLabelBankMatchWindowDays": "Un paiement sans référence est comparé aux factures des derniers",
@@ -41593,6 +41638,34 @@
   "vatReportPositions": "Positions",
   "@vatReportPositions": {
     "description": "#878 VAT review / report: vatReportPositions"
+  },
+  "vatReportTill": "Caisse {name}",
+  "@vatReportTill": {
+    "description": "VAT report: who bought, for the sales of one day at a till; name is the name of the till",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vatReportTillUnread": "La liste n’a pas été établie : les ventes à la caisse n’ont pas pu être lues et, sans elles, la liste ne correspondrait pas à la déclaration. Réessayez.",
+  "@vatReportTillUnread": {
+    "description": "Said instead of the VAT report when the sales at the till could not be read"
+  },
+  "vatReportTillUnsplit": "{count, plural, one{{count} ticket de caisse n’indique aucun taux de TVA et ne figure ni dans cette liste ni dans la déclaration : {numbers}, {amount}.} other{{count} tickets de caisse n’indiquent aucun taux de TVA et ne figurent ni dans cette liste ni dans la déclaration : {numbers}, {amount} au total.}}",
+  "@vatReportTillUnsplit": {
+    "description": "Under the VAT report: receipts of the till that keep no VAT rate; numbers is their list, amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "numbers": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "vatReportTotals": "Totaux de la période",
   "@vatReportTotals": {

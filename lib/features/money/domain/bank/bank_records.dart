@@ -33,6 +33,7 @@ export 'bank_refund_part.dart';
 export 'bank_statement_records.dart';
 export 'bank_statement_store.dart';
 export 'bank_supplier_money.dart';
+export 'bank_till_cards.dart';
 export 'bank_till_money.dart';
 
 /// The private original could not be found or accessed. Storage intentionally

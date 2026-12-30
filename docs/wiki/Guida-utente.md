@@ -3689,6 +3689,7 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 18. Denaro in uscita per una fattura che non si può ancora pagare: tocchi il movimento. DesKilo indica la fattura di quel fornitore dello stesso importo e dice perché attende, per esempio *FN-9, 49,90 €, è bloccata: differisce dalla merce accettata*. Tocchi **Aprire la fattura** per leggerla. La sblocchi, la approvi o la completi in [Acquisti](https://fdittgen-png.github.io/deskilo/#/money/purchases), poi confermi qui il pagamento. **Registrare la fattura del fornitore** serve per una fattura che non ha ancora registrato.
 19. Denaro in uscita per una fattura corretta e pagata: la registri dal movimento con **Registrare la fattura del fornitore**, oppure apra il movimento da cui è stata registrata, poi tocchi **La fattura è corretta e pagata · 793,43 €**. La fattura è approvata e il movimento le è abbinato. Il pulsante c'è quando Lei può approvare quella fattura e la fattura ha la sua data, la valuta del movimento ed esattamente l'importo che ne resta. Altrimenti DesKilo dice perché, per esempio *La fattura è più alta di 10,00 €.* o *In attesa di: Marc, per approvare la fattura*. Se qualcuno modifica la fattura nel frattempo, nulla è approvato e Lei vede la fattura com'è ora.
 20. Contante di una cassa che qualcuno ha portato in banca: tocchi il movimento. **Contanti di una cassa?** elenca le chiusure delle casse il cui contante non è ancora arrivato, ognuna con la cassa, il giorno e l'importo. Quella che corrisponde riporta **Suggerimento: importo e giorno corrispondono**; la tocchi, oppure ne tocchi un'altra. Se nessuna spicca, tocchi **Non è una fattura** e **Sono arrivati contanti da una cassa** per vederle tutte. Un movimento può portare il contante di più chiusure, e una chiusura può arrivare in più movimenti. Ciò che resta del movimento si può registrare solo con **Registra il resto come ricavo**. Tocchi di nuovo il movimento e **Annulla l'abbinamento con la cassa** per tornare indietro.
+21. Ciò che la banca ha pagato per le vendite con carta della cassa: tocchi il movimento, scelga i giorni che paga e tocchi **Segna questi giorni come pagati**. Tutto il percorso, con la commissione della banca e un resto ancora in arrivo, è in [Vendite con carta della cassa](#vendite-con-carta-della-cassa).
 
 Una commissione bancaria, con la categoria già scelta:
 
@@ -3734,6 +3735,33 @@ Un accredito di carte con la commissione che la banca ha trattenuto:
 - Anche il movimento di un rimborso non registra nulla di nuovo: il rimborso è già registrato sulla nota di credito, e il rimborso stesso, o una sua parte, deve essere confermato per quell'importo. L'annullamento riapre il movimento con un motivo; il rimborso resta.
 - Pagare una fattura o annullare quel pagamento richiede **Registrare i pagamenti ai soci**; abbinare denaro in entrata o registrare il pagamento di un cliente richiede **Emettere fatture e riconciliare pagamenti**. Anche registrare o annullare un costo richiede **Registrare i pagamenti ai soci**; un ricavo e la commissione trattenuta da un accredito richiedono **Emettere fatture e riconciliare pagamenti**. Solo un movimento nella valuta della Sua attività si può registrare come costo o ricavo.
 - Il rimborso di un fornitore prende il minore dei due importi: quanto resta del movimento o quanto resta della nota di credito. Un movimento più grande resta aperto con il resto, per un'altra nota di credito dello stesso fornitore. Non viene registrato alcun costo né IVA: lo ha già fatto la nota di credito. Per tornare indietro, tocchi il movimento, poi **Annulla il rimborso** se una parte è ancora aperta, e dica perché: il fornitore deve di nuovo l'importo. In un periodo contabile chiuso non è possibile né l'una né l'altra cosa. Entrambe richiedono **Registrare i pagamenti ai soci**.
+
+<!-- anchor: user.money.bank.cards -->
+### Vendite con carta della cassa
+
+**Destinatari:** Amministratore · Proprietario
+
+La banca del Suo terminale paga le vendite con carta qualche giorno dopo, spesso più giorni insieme e meno la sua commissione. Le vendite contano già come ricavo il giorno in cui sono state fatte. Qui indica solo quali giorni paga un accredito della banca, così nulla conta due volte.
+
+**Passaggi**
+
+1. Chiuda prima la cassa di ogni giorno: un giorno viene proposto solo quando è chiuso.
+2. Apra [Estratti conto](https://fdittgen-png.github.io/deskilo/#/money/bank) e tocchi il movimento della banca. Se il suo importo è esattamente quello di alcuni giorni, **Vendite con carta della cassa** si apre da sola con questi giorni scelti. Altrimenti tocchi **Non è una fattura** e poi **Vendite con carta della cassa**. In una finestra larga i giorni che corrispondono stanno accanto al movimento.
+3. Spunti i giorni che questo movimento paga. Sotto si legge che cosa ha scelto e che cosa ha pagato la banca.
+4. Se la banca ha pagato meno, indichi a cosa è dovuta la differenza. **La banca ha trattenuto 4,37 € di commissioni** la registra come **Spese bancarie**. **Il resto di 4,37 € deve ancora arrivare** la lascia aperta sull'ultimo giorno, per un movimento successivo.
+5. Tocchi **Segna questi giorni come pagati**.
+
+<p><img src="images/user-money-bank-cards--f.it.b7e3474ee.jpg" width="280"></p>
+
+**Da sapere**
+
+- Un esempio: sabato sono stati pagati con carta 420,00 € e domenica 310,00 €, e lunedì la banca paga 725,63 €. Scelga i due giorni e la commissione di 4,37 €. I due giorni sono a posto, la commissione è un costo e le Sue vendite restano com'erano.
+- Il denaro restituito su una carta viene tolto dal giorno in cui l'ha restituito. Un giorno in cui è stato restituito più di quanto venduto sta nell'elenco sotto zero: lo spunti insieme agli altri giorni dello stesso pagamento.
+- Se la banca ha pagato più dei giorni scelti, scelga un altro giorno. DesKilo non registra mai la differenza da solo.
+- **Per tornare indietro**, tocchi di nuovo il movimento, indichi un motivo e tocchi **Ritira**. Il movimento e i suoi giorni sono di nuovo aperti e la commissione viene tolta. Non è possibile in un periodo chiuso della contabilità.
+- **Ha registrato prima un pagamento simile come «Interessi o altro ricavo»?** Allora la vendita conta due volte. Annulli prima quella registrazione: tocchi il movimento, poi il simbolo di annullamento accanto alla registrazione. Poi scelga qui i giorni.
+- Quando la banca non ha pagato un giorno dopo dieci giorni, **Il periodo quadra?** lo segnala. Nelle impostazioni dello spazio si possono cambiare questo numero di giorni e fino a quando indietro vengono proposti.
+- Serve il permesso **Emettere fatture e riconciliare pagamenti**. Se due persone assegnano lo stesso movimento nello stesso momento, viene pagato una volta sola.
 
 <!-- anchor: user.money.use.catalogue -->
 ### Catalogo di abbonamenti e carnet
@@ -8549,6 +8577,7 @@ Vuole sapere dove si trova ogni impostazione e chi può modificarla.
 
 - Chi ha il diritto di gestire i membri sospende un'iscrizione, la riattiva e cambia l'abbonamento. Se la Sua azienda fa confermare una modifica di questo tipo, essa attende finché qualcuno non ha deciso. Ciò che accade quando i giorni finiscono e la comproprietà spettano al proprietario. Gli amministratori impostano i limiti di prenotazione.
 - L'iscrizione di un proprietario non viene sospesa: prima cede l'azienda. L'account di un proprietario o di un comproprietario non diventa un chiosco.
+- Chi attende di essere ammesso lo è con la decisione di adesione. Vale anche per chi è andato via e viene ripreso: se la Sua azienda fa confermare le adesioni, attende tra le richieste, e chi ha chiesto non decide da solo. Una volta ammesso, ha ciò che ha un nuovo membro. Se la richiesta viene rifiutata, la sua scheda resta com'era.
 - Non può mai modificare i Suoi limiti né la Sua comproprietà.
 - Solo i membri attivi offrono la maggior parte di queste righe.
 
@@ -9911,6 +9940,7 @@ Una dichiarazione che Lei ha presentato prima che contenesse la cassa non cambia
 
 - **In una dichiarazione possono mancare fatture.** La dichiarazione le nomina una per una, e prima della presentazione l'app Le chiede conferma: veda [Fatture che mancano nella dichiarazione IVA](#fatture-che-mancano-nella-dichiarazione-iva).
 - Esiste solo con il regime di soggetto IVA. La nota in alto indica quando l'IVA del periodo diventa esigibile.
+- **Il report IVA contiene la cassa come la dichiarazione**: una riga per ogni giorno chiuso di una cassa, per ogni giorno che nessuno ha chiuso e per ogni correzione, con la sua aliquota e il numero che ha nei Suoi libri. I giorni non chiusi, e ciò che non è né nell’elenco né nella dichiarazione, sono indicati con il loro importo.
 - Il server calcola gli importi dalle fatture, dagli incassi registrati uno per uno e dall'esigibilità di ogni fattura. Ogni aliquota è suddivisa per categoria: aliquota ordinaria, inversione contabile, esente e aliquota zero restano separate. Le fatture di raggruppamento sono escluse; il loro pagamento conta per le fatture che raggruppano.
 - **Le vendite senza IVA** sono separate per tipo nelle dichiarazioni di Germania, Francia, Svizzera e Spagna: beni venduti all'estero, servizi per clienti all'estero, lavori su immobili all'estero, vendite per cui il cliente deve l'IVA e vendite esenti. Le dichiarazioni del Regno Unito e dell'Italia contano i lavori su immobili all'estero nel totale delle vendite. Una dichiarazione già presentata mantiene i suoi righi. Se una dichiarazione è preparata ma non presentata, la prepari di nuovo.
 - Negli altri Paesi, **i lavori su immobili all'estero** stanno su una riga a parte, con il loro importo IVA esclusa. Sono tassati dove si trova l'immobile e non sono in nessun rigo della dichiarazione. Indichi l'importo dove il Suo ufficio fiscale lo richiede; in caso di dubbio, chieda al Suo commercialista.
@@ -10946,7 +10976,7 @@ Il software del suo commercialista conosce i suoi registri con codici propri, e 
 
 Consegna al Suo commercialista le fatture e i pagamenti dell'anno.
 
-Ciò che Lei vende alla cassa non è ancora in questi file. Prima che Lei scelga un file, l’app dice quante vendite mancano e il loro totale, e lo dice anche la cartella per il Suo commercialista; il rapporto di giornata ha le cifre per i libri.
+I file creati dai libri contengono le giornate chiuse della cassa. L’elenco per il Suo commercialista (CSV) ha una riga per ogni giornata chiusa e aliquota IVA e una per ogni correzione; una fattura pagata alla cassa vi compare una sola volta, come fattura. Gli altri file creati dalle fatture non contengono nessuna vendita alla cassa: prima che Lei scelga un file, l’app dice quante ne mancano e il loro totale. Una giornata che Lei non ha chiuso non è ancora nei libri né nell’elenco, e la cartella per il Suo commercialista lo dice. Se Lei vende solo alla cassa, ottiene comunque i Suoi file: riguardano l’anno più recente con una fattura o una vendita alla cassa.
 
 <p><img src="images/user-invoicing-accounting-export.it.b8fa17aa9.jpg" width="280"></p>
 

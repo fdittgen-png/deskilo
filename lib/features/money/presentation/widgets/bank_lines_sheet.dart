@@ -166,12 +166,12 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
   }
 
   /// Asks what becomes of [item] and writes it. Beside the movement at the desk the person chose an invoice ([proposed]),
-  /// other [money] (a supplier's credit, the cash of a till) or the [ends] that are no invoice; [repeats]: the end of an equal movement last time.
+  /// other [money] (a supplier's credit, the cash of a till, its card sales) or the [ends] that are no invoice; [repeats]: the end of an equal movement last time.
   Future<void> _decide(
     BankWorkList list,
     BankWorkItem item, {
     String? proposed,
-    ({SupplierRefund? credit, TillDeposit? deposit})? money,
+    ({SupplierRefund? credit, TillDeposit? deposit, bool cards})? money,
     bool repeats = false,
     bool ends = false,
   }) async {
@@ -192,6 +192,7 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
         credit: money?.credit,
         deposit: money?.deposit,
         ends: ends,
+        cards: money?.cards ?? false,
         canMatch: widget.canMatch,
         names: ref.read(memberNamesProvider).value ?? const {}, // empty-ok: names are labels, never a figure
         bills: (workspaceId: widget.workspaceId, canRecordBill: widget.canRecordBill),
@@ -406,8 +407,8 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
               : BankCandidatesPane(
                   item: item,
                   open: list.open,
-                  onDecide: _busy ? null : ({proposed, credit, deposit, ends = false}) =>
-                          _decide(list, item, proposed: proposed, money: (credit: credit, deposit: deposit), ends: ends),
+                  onDecide: _busy ? null : ({proposed, credit, deposit, ends = false, cards = false}) =>
+                          _decide(list, item, proposed: proposed, money: (credit: credit, deposit: deposit, cards: cards), ends: ends),
                 ),
         ),
       ],
