@@ -32,7 +32,7 @@ begin
     end if;
     update public.stock_tagged_units set state = 'retired' where id = t.piece_id;
   end if;
-  update public.stock_tags set state = 'retired', retired_at = now(), retired_reason = coalesce(p_reason, ''), retired_by_member_id = v_me
+  update public.stock_tags set state = 'retired', retired_at = public.business_now(p_workspace_id), retired_reason = coalesce(p_reason, ''), retired_by_member_id = v_me
    where id = t.id;
   v_result := jsonb_build_object('tag_id', t.id, 'code', v_code, 'retired', true);
   return public.purchase_request_end(p_workspace_id, p_request_id, 'stock_tag_retire', v_digest, v_result);

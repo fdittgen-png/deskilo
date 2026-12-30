@@ -73,7 +73,7 @@ begin
   end if;
   update public.bank_statement_lines
      set payment_ledger_id = v_ledger, invoice_id = p_invoice_id,
-         matched_by_member_id = v_me, matched_at = now()
+         matched_by_member_id = v_me, matched_at = public.business_now(v_ws)
    where id = p_line_id;
   perform public.match_invoice(p_invoice_id, v_ledger, p_resolution, coalesce(p_note, ''));
   select * into v_line from public.bank_statement_lines where id = p_line_id;

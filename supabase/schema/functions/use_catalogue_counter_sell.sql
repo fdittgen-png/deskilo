@@ -12,8 +12,8 @@ begin
   if p_p.legacy ->> 'table' = 'credit_products' then
     insert into public.member_credits
       (workspace_id, member_id, product_id, half_days, purchased_at, expires_at, source, price_cents, vat_rate_id, counter_line_id)
-    select c.workspace_id, p_member, c.id, c.half_days, now(),
-           case when c.validity_months is null then null else now() + make_interval(months => c.validity_months) end,
+    select c.workspace_id, p_member, c.id, c.half_days, public.business_now(c.workspace_id),
+           case when c.validity_months is null then null else public.business_now(c.workspace_id) + make_interval(months => c.validity_months) end,
            'carnet', c.price_cents, c.vat_rate_id, p_line
       from public.credit_products c, generate_series(1, p_units)
      where c.workspace_id = p_p.workspace_id and c.id = (p_p.legacy ->> 'id')::uuid;

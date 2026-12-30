@@ -85,11 +85,11 @@ begin
           'item_id', v_c.item_id, 'lot_id', v_c.lot_id, 'variant_id', v_c.variant_id, 'quantity', abs(v_diff)::text, 'expired_ack', true,
           'from', case when v_diff > 0 then v_loss else v_c.location_id end,
           'to', case when v_diff > 0 then v_c.location_id else v_loss end))),
-        'adjustment', now(), '{}'::jsonb, 'count') -> 0 ->> 'id')::uuid;
+        'adjustment', public.business_now(p_workspace_id), '{}'::jsonb, 'count') -> 0 ->> 'id')::uuid;
     end if;
   end if;
   update public.stock_counts
-     set state = v_state, decided_by_member_id = v_me.id, decided_at = now(), decision_note = coalesce(p_note, ''),
+     set state = v_state, decided_by_member_id = v_me.id, decided_at = public.business_now(p_workspace_id), decision_note = coalesce(p_note, ''),
          applied_movement_id = v_mid
    where id = v_c.id;
   v_result := jsonb_build_object('count_id', v_c.count_id, 'state', v_state, 'movement_id', v_mid,

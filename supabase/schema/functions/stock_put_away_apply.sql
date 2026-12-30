@@ -292,7 +292,7 @@ begin
     v_msg text;
     v_detail text;
   begin
-    v_moved := public.stock_apply_lines(p_workspace_id, p_actor, p_command, v_lines, 'receipt', now(), '{}'::jsonb, 'put_away');
+    v_moved := public.stock_apply_lines(p_workspace_id, p_actor, p_command, v_lines, 'receipt', public.business_now(p_workspace_id), '{}'::jsonb, 'put_away');
   exception when sqlstate 'DKG22' or sqlstate 'DKG23' or sqlstate 'DKG25' or sqlstate 'DKG26' then
     get stacked diagnostics v_sqlstate = returned_sqlstate, v_msg = message_text, v_detail = pg_exception_detail;
     raise exception '%', v_msg using errcode = v_sqlstate,

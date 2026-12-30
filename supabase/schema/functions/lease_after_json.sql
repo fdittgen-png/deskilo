@@ -32,7 +32,7 @@ begin
       select * from unnest(v_ids, v_lasts) as u(id, last)
     ), standing as materialized (
       select s.*, e.last from public.lease_places_standing(p_lease.workspace_id, v_kinds, v_ids,
-               greatest(now(), ((select min(m.last) from ended m) + 1)::timestamp at time zone v_tz), null) s
+               greatest(public.business_now(p_lease.workspace_id), ((select min(m.last) from ended m) + 1)::timestamp at time zone v_tz), null) s
         join ended e on e.id = s.place_id and s.ends_at > (e.last + 1)::timestamp at time zone v_tz
     ), covered as materialized (
       select i.inner_ids, public.lease_days_covered(p_lease, i.inner_ids) as days from (select distinct s.inner_ids from standing s) i

@@ -108,7 +108,7 @@ begin
   end if;
   if v_acquisition and not exists (
        select 1 from public.workspaces w
-        cross join lateral (select (now() at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date as d) today
+        cross join lateral (select (public.business_now(p_workspace_id) at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date as d) today
         join public.tax_reference r
           on r.domain = 'form_box' and r.country = upper(btrim(coalesce(w.country_code, '')))
          and r.valid_from <= today.d and (r.valid_to is null or r.valid_to > today.d)

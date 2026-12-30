@@ -31,7 +31,7 @@ AS $function$
   ), policies as materialized (
     select c.country, p.standard
       from (select distinct docs.country from docs) c
-      cross join lateral public.vat_tax_point_policy(c.country) p
+      cross join lateral public.vat_tax_point_policy_on(c.country, public.business_country_day(p_workspace_id)) p
   ), taxed as (
     -- one line that cannot be counted keeps the whole document out, as an entry of the books is whole or not at all
     select l.*, bool_or(coalesce(l.tax_rate_percent, 0) <= 0) over w as unrated,

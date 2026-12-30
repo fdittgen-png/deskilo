@@ -43,7 +43,7 @@ begin
               'schedule_id', v_s.id,
               'occurrence_id', v_o.id,
               'auto_validated', true),
-            'confirmed', now())
+            'confirmed', public.business_now(v_o.workspace_id))
     returning id into v_event_id;
     insert into public.ledger_entries
       (workspace_id, member_id, kind, category, amount_cents, description,

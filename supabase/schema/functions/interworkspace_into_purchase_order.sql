@@ -88,7 +88,7 @@ begin
       state = case o.state when 'draft' then 'draft' else public.purchase_order_arrival_state(o.id) end where o.id = v_order.id returning * into v_order;
     update public.interworkspace_orders o set line_matches = v_matches where o.id = p_order.id;
     update public.interworkspace_changes c set state = 'applied', first_line = v_first, terms_after = public.interworkspace_purchase_terms(v_order),
-      agreed_by = coalesce(c.agreed_by, p_by), agreed_at = coalesce(c.agreed_at, now()), answered_by = p_by, answered_at = now(),
+      agreed_by = coalesce(c.agreed_by, p_by), agreed_at = coalesce(c.agreed_at, public.business_now(p_order.buyer_workspace_id)), answered_by = p_by, answered_at = public.business_now(p_order.buyer_workspace_id),
       answered_request_id = coalesce(p_request_id, c.answered_request_id) where c.id = p_change_id;
     perform set_config('deskilo.interworkspace_change', '', true);
     perform public.interworkspace_wish_follows(p_order.id, public.interworkspace_purchase_terms(v_order));

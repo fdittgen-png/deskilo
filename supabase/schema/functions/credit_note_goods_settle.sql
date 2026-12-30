@@ -62,7 +62,7 @@ begin
         raise exception 'pieces are not there' using errcode = 'DKG22';
       end if;
       v_moved := public.stock_apply_lines(p_workspace_id, p_actor, md5('credit_note_goods_gone:' || p_credit_id::text || ':' || g.line_id)::uuid,
-        v_parts, 'correction', now(), jsonb_build_object('invoice_id', p_credit_id), 'return');
+        v_parts, 'correction', public.business_now(p_workspace_id), jsonb_build_object('invoice_id', p_credit_id), 'return');
     exception when sqlstate 'DKG03' or sqlstate 'DKG05' or sqlstate 'DKG22' or sqlstate 'DKG23' or sqlstate 'DKG25' or sqlstate 'DKG26' then
       raise exception 'the goods of this credit note are not at their place any more' using errcode = 'DKI04',
         detail = jsonb_build_object('reason', 'goods_not_there', 'goods', g.name, 'place', coalesce(g.place, ''))::text;
@@ -75,7 +75,7 @@ begin
   end loop;
   if jsonb_array_length(v_rows) > 0 then
     insert into public.stock_returns (workspace_id, return_id, kind, digest, request_id, actor_member_id, occurred_at, result)
-    values (p_workspace_id, v_return, 'correction', md5('credit_note_goods_gone:' || p_credit_id::text), v_return, p_actor, now(),
+    values (p_workspace_id, v_return, 'correction', md5('credit_note_goods_gone:' || p_credit_id::text), v_return, p_actor, public.business_now(p_workspace_id),
             jsonb_build_object('return_id', v_return, 'kind', 'correction', 'invoice_id', p_credit_id, 'lines', (
               select jsonb_agg(jsonb_build_object('return_line_id', x ->> 'line', 'movement_id', x ->> 'movement',
                        'source_movement_id', x ->> 'source', 'quantity', x ->> 'quantity')) from jsonb_array_elements(v_rows) x)));

@@ -25,7 +25,7 @@ begin
       join public.stock_location_kinds kf on kf.key = lf.kind
       join public.stock_locations lt on lt.id = m.to_location_id
       join public.stock_location_kinds kt on kt.key = lt.kind
-     where m.workspace_id = p_workspace_id and m.occurred_at <= coalesce(p_at, now())
+     where m.workspace_id = p_workspace_id and m.occurred_at <= coalesce(p_at, public.business_now(p_workspace_id))
      group by m.item_id, m.lot_id
   )
   select coalesce(jsonb_agg(jsonb_build_object(
@@ -37,11 +37,11 @@ begin
     into v_rows
     from q left join lateral (
       -- without the VAT that counts only from later
-      select s.cost_state, s.quantity_received, s.total_cost_minor - public.stock_lot_vat_after(s.id, coalesce(p_at, now())) as total_cost_minor
+      select s.cost_state, s.quantity_received, s.total_cost_minor - public.stock_lot_vat_after(s.id, coalesce(p_at, public.business_now(p_workspace_id))) as total_cost_minor
         from public.stock_lots s where s.id = q.lot_id) l on true
    where q.quantity <> 0;
   return jsonb_build_object(
-    'at', coalesce(p_at, now()),
+    'at', coalesce(p_at, public.business_now(p_workspace_id)),
     'items', v_rows,
     'rows_without_cost', (select count(*) from jsonb_array_elements(v_rows) r where r ->> 'value_minor' is null),
     'total_minor', coalesce((select sum((r ->> 'value_minor')::numeric)

@@ -18,6 +18,6 @@ AS $function$
     limits = case when c.limits is not null and n.terms <> c.payload
       -- the limit stays beside a wish that no longer asks, so that it is weighed the next time too
       then (c.limits - '{asks,over,was,now,line}'::text[]) || public.interworkspace_weigh(o, 'buyer', n.terms, c.limits - '{asks,over,was,now,line}'::text[]) else c.limits end,
-    state = case when n.done then 'applied' else c.state end, agreed_at = case when n.done then coalesce(c.agreed_at, now()) else c.agreed_at end,
-    answered_at = case when n.done then now() end from n join public.interworkspace_orders o on o.id = n.order_id where n.id = c.id;
+    state = case when n.done then 'applied' else c.state end, agreed_at = case when n.done then coalesce(c.agreed_at, public.business_now(o.workspace_id)) else c.agreed_at end,
+    answered_at = case when n.done then public.business_now(o.workspace_id) end from n join public.interworkspace_orders o on o.id = n.order_id where n.id = c.id;
 $function$

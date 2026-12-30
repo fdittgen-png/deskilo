@@ -10,7 +10,7 @@ declare
   v_me uuid;
   v_digest text;
   v_done jsonb;
-  v_at timestamptz := coalesce(p_occurred_at, now());
+  v_at timestamptz := coalesce(p_occurred_at, public.business_now(p_workspace_id));
   v_links jsonb := coalesce(p_links, '{}'::jsonb);
   v_out jsonb;
 begin
@@ -36,7 +36,7 @@ begin
      or coalesce(jsonb_typeof(p_lines), '') <> 'array'
      or jsonb_array_length(p_lines) not between 1 and 200
      or jsonb_typeof(v_links) <> 'object'
-     or v_at > now() + interval '5 minutes' then
+     or v_at > public.business_now(p_workspace_id) + interval '5 minutes' then
     raise exception 'a move has a request id, a known reason, a past time and 1 to 200 lines'
       using errcode = 'DKG07';
   end if;
