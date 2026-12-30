@@ -97,11 +97,57 @@ async function bring({ book, t }, person, id, kind, records) {
   });
 }
 
+/**
+ * Gives the classes and the room, which came in with an earlier run, the price and the places that the plan has now.
+ * A class that nobody is booked into follows the price by itself, but the places are said once more in its hours.
+ */
+async function correctStudio({ book, t }, id, once, { inSetup, room, places, classes }) {
+  for (const { name, price } of classes) {
+    await once('class/' + name + '/' + price + '/' + places, 'offers "' + name + '" for ' + price + ' and ' + places + ' people', async (app) => {
+      await open(app, [t('uxNavSales'), t('navLevelSetup')], t('servicesTitle'));
+      await app.tap(name, { nth: 0 });
+      await app.idle();
+      await app.fill(t('servicesPrice'), price);
+      await app.fill(t('servicesUsualCapacity'), places);
+      await app.tap(t('commonSave'));
+      await app.idle();
+      await app.see(name);
+    });
+  }
+  await once('room/' + room + '/' + places, 'has ' + places + ' places in "' + room + '"', async (app) => {
+    await open(app, inSetup, t('sessionRoomsTitle'));
+    await app.tap(room, { nth: 0 });
+    await app.idle();
+    await app.fill(t('sessionRoomCapacity'), places);
+    await app.tap(SAVE);
+    await app.idle();
+    await app.see(room);
+  });
+  // an entry of the timetable keeps the places that it was made with
+  for (const { name, on } of classes) {
+    for (const { weekday, minute } of on) {
+      if (book.of(id + '/hours/' + name + '/' + weekday + '/' + minute)?.state !== 'done') continue;
+      await once('hours/' + name + '/' + weekday + '/' + minute + '/' + places, 'gives "' + name + '" of each ' + weekday + ' ' + places + ' places', async (app) => {
+        await open(app, [t('featureSessionsTitle')], t('sessionTimetableTitle'));
+        await app.tap(name + ', ' + weekday, { nth: 0 });
+        await app.see(t('sessionTimetableEdit'));
+        await app.idle();
+        await app.fill(t('sessionTimetableCapacity'), places);
+        await app.tap(SAVE);
+        const said = await app.see('Saved');
+        return { said: said.text };
+      });
+    }
+  }
+}
+
 /** Sets up what a business with classes offers: the classes, who gives them and where, their hours, and what is sold for them. */
 async function openStudio({ book, t }, person, id, { teacher, room, places, classes, products = [] }) {
   const inClasses = [t('featureSessionsTitle')];
   const inSetup = [...inClasses, t('navLevelSetup')];
   const once = (what, words, act) => book.once(id + '/' + what, { look: async () => null, act: () => person.step(words, act) });
+  const there = book.of(id + '/room')?.state === 'done'; // it came in with an earlier run, and the plan may say something else now
+  if (there) await correctStudio({ book, t }, id, once, { inSetup, room, places, classes });
   for (const one of classes) {
     await once('class/' + one.name, 'offers "' + one.name + '" as a class', async (app) => {
       await open(app, [t('uxNavSales'), t('navLevelSetup')], t('servicesTitle'));

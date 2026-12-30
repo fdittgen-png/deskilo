@@ -125,10 +125,15 @@ export async function gather(context, owner, plan) {
     await join(context, who, plan.name, code, id + '/join/' + who.id);
   }
   const open = plan.members.filter((who) => shareOf(plan, who) !== undefined && context.book.of(id + '/share/' + who.id)?.state !== 'done');
-  if (context.book.of(id + '/let-in')?.state === 'done' && !open.length) return;
+  // at the desk of a business with classes a member and a customer of one name stand beside each other, and a sale to the
+  // wrong one of the two never pays for the place of the other
+  const twice = plan.outfit?.studio ? plan.members.filter((who) => plan.outfit.customers?.some(({ person }) => person?.id === who.id)
+    && context.book.of(id + '/one/' + who.id)?.state !== 'done') : [];
+  if (context.book.of(id + '/let-in')?.state === 'done' && !open.length && !twice.length) return;
   const again = await ownerOf(context, plan); // the window may have been closed meanwhile
   await letIn(context, again, plan, plan.members.length, id + '/let-in');
   for (const who of open) await setShare(context, again, plan, who, id + '/share/' + who.id, manageMember);
+  for (const who of twice) await joinRecords(context, again, who, id + '/one/' + who.id);
 }
 
 /**

@@ -10,6 +10,7 @@ import { billMonth, billsMonth, chargePass } from './months.mjs';
 import { billsPass, manageMember, sellPass } from './passes.mjs';
 import { checkStock, takenBySales } from './stock.mjs';
 import { booksDesk, booksRoom, comeIn, reserveDesk, reserveRoom } from './bookings.mjs';
+import { bookPlace, comeToClass, isOfClass, readRoster, sellProduct, sellsProduct } from './classes.mjs';
 import { comparePlan, readsPlan } from './plans.mjs';
 import { putOnTab, putsOnTab, takenByTab } from './tabs.mjs';
 import { closeDay, closesTill, sell, sellsAtTill } from './till.mjs';
@@ -45,10 +46,12 @@ const isCustomer = ({ line, plan }) => !!plan.outfit?.customers?.some((c) => c.n
 export const ACTS = {
   PO: [{ can: ({ file }, { line }) => !!goodsOf(file, line), act: order }],
   Stock: [{ can: ({ file }, { line }) => line.detail === 'Receipt' && !!goodsOf(file, line), act: receive }, { can: takenBySales, act: checkStock }, { can: takenByTab, act: checkStock }],
-  Document: [{ can: buys, act: bill }, { can: invoices, act: invoice }, { can: billsPass, act: chargePass }, { can: billsMonth, act: billMonth }, { can: closesTill, act: closeDay }],
+  Document: [{ can: buys, act: bill }, { can: invoices, act: invoice }, { can: sellsProduct, act: sellProduct }, { can: billsPass, act: chargePass }, { can: billsMonth, act: billMonth }, { can: closesTill, act: closeDay }],
   'Time entry': [{ can: recordsHours, act: recordHours }],
   Receipt: [{ can: sellsAtTill, act: sell }],
-  Reservation: [{ can: booksDesk, act: reserveDesk }],
+  Reservation: [{ can: booksDesk, act: reserveDesk }, { can: isOfClass, act: bookPlace }],
+  Yoga: [{ can: isOfClass, act: readRoster }],
+  Attendance: [{ can: isOfClass, act: comeToClass }],
   'Check-in': [{ can: booksDesk, act: comeIn }],
   Room: [{ can: booksRoom, act: reserveRoom }],
   Entitlement: [{ can: readsPlan, act: comparePlan }],

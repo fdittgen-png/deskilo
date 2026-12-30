@@ -5,8 +5,8 @@
 /** The minute of the day in "07:15". */
 export const minuteOf = (time) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
 
-/** The minute at which the day of [lines] is lived: that of the first who comes in, because the app takes nobody in much earlier. */
-export const momentOf = (lines) => minuteOf((lines.find(({ kind }) => kind === 'Check-in') ?? lines[0]).start);
+/** The minute at which the day of [lines] is lived: that of the first who comes in or of a class, because the app takes nobody in much earlier. */
+export const momentOf = (lines) => minuteOf((lines.find(({ kind }) => kind === 'Check-in' || kind === 'Attendance') ?? lines[0]).start);
 
 /** The day on which the business [id] stands, by the last choice of a date that [book] knows, or undefined. */
 export function standsOn(book, id) {
