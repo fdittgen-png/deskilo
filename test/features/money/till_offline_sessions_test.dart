@@ -9,6 +9,7 @@ import 'dart:async';
 import 'package:deskilo/features/money/domain/till_offline.dart';
 import 'package:deskilo/features/money/domain/till_offline_queue.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/offline_store_faults.dart';
 
@@ -117,6 +118,30 @@ void main() {
     expect(port.calls, 3);
     expect(of(all, 'A').acceptedCount, 3);
     expect(q.pendingCount, 0);
+  });
+
+  test('a sale keeps the time of its business through a change of the date, and a refused call sends the same sales again', () async {
+    final store = FaultyOfflineStore(), chosen = t0.add(const Duration(days: 40));
+    final q = make(store);
+    await q.cachePrices(const [bread]);
+    await q.goOffline(sessionId: 'A', now: chosen);
+    await q.record(basket: basket, cashGivenMinor: 120, now: chosen.add(const Duration(minutes: 5)));
+    // the date is set back meanwhile, so that the first call is refused as a whole: it carried an older date
+    final sent = <List<OfflineSale>>[];
+    final port = _Port()..fail['A'] = const PostgrestException(message: 'another date', code: 'DKT03');
+    final first = await q.sync(port, workspaceId: 'w', minorDigits: 2);
+    expect(of(first, 'A').kept, 1, reason: 'the sale stays on the device');
+    port
+      ..fail.clear()
+      ..answer = (sales) {
+        sent.add(sales);
+        return OfflineSyncAnswer(results: [for (final s in sales) _result(s)], gaps: const []);
+      };
+    final again = make(store); // also after the app was closed
+    await again.load();
+    await again.sync(port, workspaceId: 'w', minorDigits: 2);
+    expect(sent.single.single.occurredAt, chosen.add(const Duration(minutes: 5)));
+    expect(again.pendingCount, 0);
   });
 
   test('an empty answer stops the send of that session after one call and loses no sale', () async {

@@ -91307,6 +91307,12 @@ abstract class AppLocalizations {
   /// **'receipt, pay back'**
   String get searchWordsFunctionSupplyExpenses;
 
+  /// never shown: everyday words, separated by commas, that lead the search to the date and time of a test business; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'another day, change the date, set the clock, time travel, simulate a month, try out next month, month end, year end, run days, today is'**
+  String get searchWordsFunctionSystemDate;
+
   /// never shown: everyday words, separated by commas, that lead the search to the function "Working hours"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -121377,6 +121383,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The device clock was ahead.'**
   String get tillOfflineReasonClock;
+
+  /// Why the server refused an offline sale of a test business: its chosen date was set back after the sale
+  ///
+  /// In en, this message translates to:
+  /// **'The date of this business was set back after the sale.'**
+  String get tillOfflineReasonDateSetBack;
 
   /// #4373 why the server refused an offline sale: Item
   ///

@@ -60544,6 +60544,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get searchWordsFunctionSupplyExpenses => 'recibo, tique, reembolso';
 
   @override
+  String get searchWordsFunctionSystemDate =>
+      'otro día, cambiar la fecha, poner el reloj, viaje en el tiempo, simular un mes, probar el mes que viene, fin de mes, fin de año, pasar los días, hoy es';
+
+  @override
   String get searchWordsFunctionWorkingHours =>
       'horario de apertura, abierto, cerrado';
 
@@ -80641,6 +80645,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get tillOfflineReasonClock =>
       'El reloj del dispositivo estaba adelantado.';
+
+  @override
+  String get tillOfflineReasonDateSetBack =>
+      'La fecha de esta empresa se atrasó después de la venta.';
 
   @override
   String get tillOfflineReasonItem => 'El artículo ya no se vende.';

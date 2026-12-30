@@ -4,6 +4,7 @@
 // (its cash stays in the drawer count), the numbers it finds missing, and, when it refused the whole send because the session was
 // closed (DKL12), that the sales stay on the device for a manager.
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/codes/dk_code.dart';
 import '../../../core/i18n/format_controller.dart';
@@ -11,6 +12,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/ui/open_modal.dart';
+import '../../workspace/providers/workspace_clock_providers.dart' show businessHadDateProvider;
 import '../domain/till_offline_sync.dart';
 import 'till_offline_mode.dart';
 import 'till_text.dart';
@@ -54,15 +56,15 @@ class _OfflineReportBody extends StatelessWidget {
 }
 
 /// What came of one session's send.
-class _SessionLines extends StatelessWidget {
+class _SessionLines extends ConsumerWidget {
   const _SessionLines({super.key, required this.session, this.titled = false});
 
   final OfflineSessionSync session;
   final bool titled;
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n, dated = ref.watch(businessHadDateProvider);
     final failure = session.failure;
     final since = session.offlineSince;
     return Column(
@@ -74,7 +76,7 @@ class _SessionLines extends StatelessWidget {
         if (session.acceptedCount > 0) Text(l10n.tillOfflineReportAccepted(session.acceptedCount), key: const ValueKey('till-offline-accepted')),
         for (final r in session.refused) ...[
           const SizedBox(height: AppSpacing.sm),
-          Text(l10n.tillOfflineReportRefused(r.seq, tillOfflineReasonText(l10n, r.refusal)), key: ValueKey('till-offline-refused-${r.seq}')),
+          Text(l10n.tillOfflineReportRefused(r.seq, tillOfflineReasonText(l10n, r.refusal, dated: dated)), key: ValueKey('till-offline-refused-${r.seq}')),
         ],
         if (session.gaps.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.sm),

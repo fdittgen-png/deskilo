@@ -7,6 +7,7 @@ import '../../../core/backend/business_date_gate.dart';
 import '../../../core/backend/context_client_providers.dart' show personalClientProvider, selectedWorkspaceHostProvider;
 import '../../../core/codes/pg_code.dart';
 import '../../../core/data/server_error.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/time/business_day.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/time/clock_doubt.dart';
@@ -14,6 +15,7 @@ import '../../../core/trace/trace_logger.dart';
 import '../data/supabase_workspace_clock_repository.dart';
 import '../domain/workspace.dart';
 import '../domain/workspace_clock.dart';
+import '../domain/workspace_feature.dart';
 import 'workspace_providers.dart';
 
 /// Reads and changes the date on the server of its business: a selected one on a linked server is asked there, all others on the
@@ -50,6 +52,14 @@ final businessHadDateProvider = Provider<bool>((ref) {
   final id = ref.watch(currentWorkspaceProvider.select((w) => w.value?.id));
   return id != null && (ref.watch(workspaceClockProvider(id)).value?.clock.revision ?? 0) > 0;
 }, name: 'businessHadDateProvider');
+
+/// Whether the page of the date is open to the person in this business: only to who may choose it, in a test business alone, while
+/// the feature is on; with a date in force it stays, so that the way back to real time is never shut.
+final systemDateOfferedProvider = Provider.family<bool, String>((ref, workspaceId) {
+  final clock = ref.watch(workspaceClockProvider(workspaceId)).settled?.clock;
+  if (clock == null || !clock.mayChange) return false;
+  return clock.dated || ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.systemDate);
+}, name: 'systemDateOfferedProvider');
 
 /// The test businesses of the person on the server they are signed in to; the same set until it changes.
 final testBusinessIdsProvider = Provider<Set<String>>((ref) {

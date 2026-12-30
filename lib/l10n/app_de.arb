@@ -30320,6 +30320,10 @@
   "searchWordsFunctionStockReorder": "nachbestellen, ausverkauft",
   "searchWordsFunctionSubscriptionInvoices": "monatlich, wiederkehrend, jeden monat",
   "searchWordsFunctionSupplyExpenses": "beleg, quittung, auslagen, erstatten",
+  "searchWordsFunctionSystemDate": "anderer Tag, Datum ändern, Uhr stellen, Zeitreise, Monat durchspielen, nächsten Monat ausprobieren, Monatsende, Jahresende, Tage laufen lassen, heute ist",
+  "@searchWordsFunctionSystemDate": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the date and time of a test business; words a person would type, not a translation"
+  },
   "searchWordsFunctionWorkingHours": "öffnungszeiten, geschlossen, geöffnet",
   "searchWordsFunctionWorkspaceBranding": "logo, aussehen, design",
   "searchWordsMemberTime": "Stundenzettel, Arbeitsstunden, Stunden erfassen, meine Stunden, Timer, Stoppuhr, Start und Stopp, Raum für ein Projekt reservieren, Buchung verknüpfen",
@@ -39616,6 +39620,7 @@
   "@tillOfflineReasonClock": {
     "description": "#4373 why the server refused an offline sale: Clock"
   },
+  "tillOfflineReasonDateSetBack": "Das Datum dieses Betriebs wurde nach dem Verkauf zurückgestellt.",
   "tillOfflineReasonItem": "Der Artikel wird nicht mehr verkauft.",
   "@tillOfflineReasonItem": {
     "description": "#4373 why the server refused an offline sale: Item"
