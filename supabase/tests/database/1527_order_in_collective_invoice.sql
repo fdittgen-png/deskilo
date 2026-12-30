@@ -5,7 +5,7 @@
 -- after the collective one is void it is as before. A payment for it is refused with the way to the collective invoice, nobody is
 -- reminded of it, and its project keeps the sale. Orders of 100.00 each. Rolled back.
 begin;
-select plan(40);
+select plan(58);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00576100' || lpad(n::text, 4, '0'))::uuid;
@@ -48,6 +48,8 @@ insert into public.vat_rates (id, workspace_id, label, percent, category, is_def
 values (pg_temp.u(301), pg_temp.u(101), 'A quarter', 25, 'S', true, true, '2000-01-01');
 delete from public.validation_policies where workspace_id = pg_temp.u(101);
 
+-- the customer whose orders, collective invoices and payments are made from now on: the setting oc.customer, else 203
+create function pg_temp.customer() returns uuid language sql as $$ select pg_temp.u(coalesce(nullif(current_setting('oc.customer', true), ''), '203')::int) $$;
 create function pg_temp.today() returns date language sql stable security definer as $$ select public.workspace_today(pg_temp.u(101)) $$;
 -- whether a payment and a payout wait for an approval from now on
 create function pg_temp.approvals(p_on boolean) returns void language sql as $$
@@ -65,7 +67,7 @@ create function pg_temp.sale(k text) returns void language plpgsql as $f$
 declare v_o text; v_prep jsonb;
 begin
   v_o := pg_temp.must(pg_temp.as_user(1, format($s$select public.save_customer_order_draft_v1(%L, null, null, %L, null, null, %L, 'Work', %L::jsonb)::text$s$,
-    pg_temp.u(101), pg_temp.u(203), 'PO-' || k, jsonb_build_array(jsonb_build_object('description', 'Work', 'quantity', '1', 'unit_price', '80', 'vat_rate_id', pg_temp.u(301),
+    pg_temp.u(101), pg_temp.customer(), 'PO-' || k, jsonb_build_array(jsonb_build_object('description', 'Work', 'quantity', '1', 'unit_price', '80', 'vat_rate_id', pg_temp.u(301),
       'basis', 'net', 'supply', 'general', 'base_quantity', '1', 'unit', jsonb_build_object('code', 'piece', 'label', 'pc', 'un_ece_code', 'C62'))))))::jsonb ->> 'order_id';
   perform pg_temp.must(pg_temp.as_user(1, format('select public.confirm_customer_order_v1(%L, %L, 1, 1)::text', pg_temp.u(101), v_o)));
   v_prep := pg_temp.must(pg_temp.as_user(1, format($s$select public.prepare_order_invoice_v1(%L, %L, pg_temp.today(), pg_temp.today() + 10)::text$s$, pg_temp.u(101), v_o)))::jsonb;
@@ -80,7 +82,7 @@ create function pg_temp.pay(k text, p_cents int, p_resolution text default 'unde
 declare v uuid;
 begin
   insert into public.ledger_entries (workspace_id, member_id, kind, category, amount_cents, description, period, allocation_mode)
-  values (pg_temp.u(101), pg_temp.u(203), 'credit', 'payment', coalesce(p_received, p_cents), 'Transfer', to_char(pg_temp.today(), 'YYYY-MM'), 'explicit') returning id into v;
+  values (pg_temp.u(101), pg_temp.customer(), 'credit', 'payment', coalesce(p_received, p_cents), 'Transfer', to_char(pg_temp.today(), 'YYYY-MM'), 'explicit') returning id into v;
   return pg_temp.as_user(2, format('select public.match_invoice(%L, %L, %L, %L, %s)::text', pg_temp.inv(k), v, p_resolution, 'a note', p_cents));
 end $f$;
 -- the invoice credited by p_quantity of its one line: oc.i<p_note> names the credit note
@@ -128,7 +130,7 @@ $$;
 -- the invoices of the letters p_ks taken into one collective invoice, named by p_into
 create function pg_temp.gather(p_into text, p_ks text[]) returns void language plpgsql as $f$
 begin
-  perform set_config('oc.i' || p_into, pg_temp.must(pg_temp.as_user(2, format('select public.settle_invoices(%L, %L, %L::uuid[])::text', pg_temp.u(101), pg_temp.u(203),
+  perform set_config('oc.i' || p_into, pg_temp.must(pg_temp.as_user(2, format('select public.settle_invoices(%L, %L, %L::uuid[])::text', pg_temp.u(101), pg_temp.customer(),
     (select array_agg(pg_temp.inv(k)) from unnest(p_ks) k)))), false);
 end $f$;
 -- one key of the order's payment
@@ -142,6 +144,35 @@ $$;
 create function pg_temp.project() returns text language sql as $$
   select concat_ws(' ', x #>> '{orders,invoiced}', x #>> '{orders,paid}', x ->> 'unpaid') from (select public.project_overview(pg_temp.u(101), pg_temp.u(401)) as x) y
 $$;
+-- what the final invoice of an order would take off for its deposit, or the reason why it cannot be made yet
+create function pg_temp.taken_off(k text) returns text language sql as $$
+  select coalesce(x #>> '{missing,0}', x #>> '{lines,0,amount_cents}', 'nothing') from (select public.standalone_invoice_deposit_lines(
+    jsonb_populate_record(null::public.standalone_invoice_drafts, jsonb_build_object('id', pg_temp.u(501), 'workspace_id', pg_temp.u(101),
+      'subject_member_id', pg_temp.u(203), 'origin_order_id', current_setting('oc.o' || k))), null, 'EUR') as x) y
+$$;
+-- the deposit of the quote 502: state, still due, the collective invoice it is in
+create function pg_temp.quoted() returns text language sql as $$
+  select concat_ws(' ', d ->> 'state', d ->> 'due_minor', d #>> '{collective,number}') from (select public.quote_deposit_json(pg_temp.u(502)) as d) x
+$$;
+-- what an item sold with the invoice still owes in the trace of the item
+create function pg_temp.traced(k text) returns text language sql as $$
+  select public.stock_trace_step(pg_temp.u(101), jsonb_populate_record(null::public.stock_movements,
+    jsonb_build_object('id', pg_temp.u(503), 'workspace_id', pg_temp.u(101), 'invoice_id', pg_temp.inv(k), 'reason', 'sale'))) #>> '{document,still_due_cents}'
+$$;
+-- what is overdue in the business, and the summary of the owner's businesses: amount and count, then overdue and unpaid invoices
+create function pg_temp.overdue() returns text language sql as $$
+  select concat_ws(' ', k ->> 'value', k ->> 'count', '|', s ->> 'overdue_minor', s ->> 'overdue_count', s ->> 'unpaid_count')
+    from (select pg_temp.as_user(1, format('select public.kpi_overdue_receivables(%L, %L, %L)::text', pg_temp.u(101), m, m))::jsonb as k,
+                 pg_temp.as_user(1, 'select public.my_businesses_summary_v1() -> 0')::jsonb as s
+            from (select to_char(pg_temp.today(), 'YYYY-MM') as m) t) x
+$$;
+-- the invoices of the letters were due five days ago
+create function pg_temp.late(p_ks text[]) returns void language plpgsql as $f$
+begin
+  set local session_replication_role = replica;
+  update public.invoice_maturities set due_on = pg_temp.today() - 5 where invoice_id in (select pg_temp.inv(k) from unnest(p_ks) k);
+  set local session_replication_role = origin;
+end $f$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 
 -- ── 1: two orders in one collective invoice, paid in two parts ───────────
@@ -180,12 +211,15 @@ select is(pg_temp.ordered('b'), 'paid 10000 0 0', '... and the other');
 select is(pg_temp.said('a', '{collective,divided}'), 'true', '... with amounts that are known');
 select is(pg_temp.document('a'), 'paid', 'the project says paid');
 select is(pg_temp.project(), '8000 8000 0', '... in its figures too');
+select is(pg_temp.as_user(1, format('select public.kpi_project_margin(%L, %L, %L)::text', pg_temp.u(101), to_char(pg_temp.today(), 'YYYY-MM'), to_char(pg_temp.today(), 'YYYY-MM')))::jsonb #>> '{projects,0,sales_minor}',
+  '8000', 'the contribution of the project keeps the sale');
 
 -- ── 2: the collective invoice is voided ──────────────────────────────────
 do $s$ begin
   perform pg_temp.sale('c'); perform pg_temp.sale('d'); perform pg_temp.gather('t', array['c', 'd']);
 end $s$;
 select is(pg_temp.said('c', '{collective,invoice_id}'), pg_temp.inv('t')::text, 'in a collective invoice');
+select is(pg_temp.traced('c') || ' ' || pg_temp.traced('a'), '10000 0', 'an item sold with it owes its whole price, one of the paid collective invoice nothing');
 select is(pg_temp.as_user(1, format('select public.void_invoice(%L)::text', pg_temp.inv('t'))), 'ok', 'which is voided');
 select is(pg_temp.ordered('c'), 'unpaid 0 10000 0', 'the order is as before');
 select is(pg_temp.said('c', '{collective}'), null, '... in no collective invoice');
@@ -211,16 +245,86 @@ do $s$ begin
   set local session_replication_role = origin;
   insert into public.customer_quote_deposits (workspace_id, order_id, invoice_id, amount_minor, currency, asked_by_member_id)
   values (pg_temp.u(101), current_setting('oc.oj')::uuid, pg_temp.inv('g'), 10000, 'EUR', pg_temp.u(201));
+  -- and the one of h for the deposit of a quote
+  insert into public.customer_quotes (id, workspace_id, subject_member_id) values (pg_temp.u(502), pg_temp.u(101), pg_temp.u(203));
+  insert into public.customer_quote_deposits (workspace_id, quote_id, invoice_id, percent, amount_minor, currency, asked_by_member_id)
+  values (pg_temp.u(101), pg_temp.u(502), pg_temp.inv('h'), 30, 10000, 'EUR', pg_temp.u(201));
   perform pg_temp.gather('w', array['g', 'h']);
 end $s$;
 select is(pg_temp.said('j', '{deposits,0,due_minor}'), '10000', 'the deposit is still to be paid');
 select is(pg_temp.said('j', '{deposits,0,collective,invoice_id}'), pg_temp.inv('w')::text, '... on the collective invoice');
 select is(pg_temp.as_user(1, format('select public.record_order_payment_v1(%L, %L, 1000, %L, pg_temp.today(), %L, %L)::text', pg_temp.u(101), current_setting('oc.oj'), 'transfer', '', gen_random_uuid()))
     like 'ERR DKQ23 %' || (select number from public.invoices where id = pg_temp.inv('w')) || '%', true, 'its money is recorded there, and the refusal says so');
-do $s$ begin perform pg_temp.must(pg_temp.pay('w', 20000, 'exact')); end $s$;
+select is(pg_temp.quoted(), 'unpaid 10000 ' || (select number from public.invoices where id = pg_temp.inv('w')), 'the deposit of a quote says the same');
+select is(pg_temp.taken_off('j'), 'deposit_unpaid', 'the final invoice waits for its money');
+do $s$ begin perform pg_temp.must(pg_temp.pay('w', 5000)); end $s$;
+select is(split_part(pg_temp.quoted(), ' ', 1), 'partly', 'a part of the collective invoice is a part for the quote');
+select is(pg_temp.taken_off('j'), 'deposit_unpaid', '... and not enough for the final invoice');
+do $s$ begin perform pg_temp.must(pg_temp.pay('w', 15000, 'exact')); end $s$;
 select is(pg_temp.said('j', '{deposits,0,due_minor}'), '0', 'paid with the collective invoice, the deposit is paid');
+select is(split_part(pg_temp.quoted(), ' ', 1), 'paid', '... the one of the quote too');
+-- the row written anew is free of what the recording of the payment held
+do $s$ begin
+  set local session_replication_role = replica;
+  create temp table held on commit drop as select * from public.invoice_matches where invoice_id = pg_temp.inv('w');
+  delete from public.invoice_matches where invoice_id = pg_temp.inv('w');
+  insert into public.invoice_matches select * from held;
+  set local session_replication_role = origin;
+end $s$;
+select is((select string_agg(distinct (m.xmax::text = '0')::text, ',') from public.invoice_matches m where m.invoice_id = pg_temp.inv('w')), 'true', 'nobody holds the payment of the collective invoice');
+select is(pg_temp.taken_off('j'), '-10000', 'and the final invoice takes it off');
+select is((select string_agg(distinct (m.xmax::text = '0')::text, ',') from public.invoice_matches m where m.invoice_id = pg_temp.inv('w')), 'false', '... while it holds that payment, as it holds one of the deposit itself');
 
--- ── 5: who may read it, a chain and a circle ─────────────────────────────
+-- a deposit made from a payment that was undone and then taken into a collective invoice: its money was paid in advance once
+do $s$ declare v_e uuid := gen_random_uuid(); v_l uuid; begin
+  perform pg_temp.sale('k'); perform pg_temp.sale('l'); perform pg_temp.sale('m');
+  set local session_replication_role = replica;
+  delete from public.customer_order_invoicings where order_id = current_setting('oc.ok')::uuid;
+  update public.customer_orders set status = 'confirmed' where id = current_setting('oc.ok')::uuid;
+  set local session_replication_role = origin;
+  insert into public.events (id, workspace_id, type, action, status, actor_member_id, subject_member_id, payload)
+  values (v_e, pg_temp.u(101), 'payment', 'created', 'confirmed', pg_temp.u(201), pg_temp.u(203), '{"amount_cents": 10000}');
+  insert into public.ledger_entries (workspace_id, member_id, kind, category, amount_cents, description, period, allocation_mode, event_id)
+  values (pg_temp.u(101), pg_temp.u(203), 'credit', 'payment', 10000, 'Advance', to_char(pg_temp.today(), 'YYYY-MM'), 'explicit', v_e) returning id into v_l;
+  insert into public.customer_order_payments (workspace_id, order_id, event_id, request_id) values (pg_temp.u(101), current_setting('oc.ok')::uuid, v_e, gen_random_uuid());
+  insert into public.customer_quote_deposits (workspace_id, order_id, invoice_id, amount_minor, currency, asked_by_member_id, payment_ledger_id)
+  values (pg_temp.u(101), current_setting('oc.ok')::uuid, pg_temp.inv('l'), 10000, 'EUR', pg_temp.u(201), v_l);
+end $s$;
+create function pg_temp.prepaid() returns text language sql as $$
+  select public.customer_order_prepaid_minor(o)::text from public.customer_orders o where o.id = current_setting('oc.ok')::uuid
+$$;
+select is(pg_temp.prepaid(), '10000', 'the deposit alone: 100.00 in advance');
+do $s$ begin perform pg_temp.gather('x', array['l', 'm']); end $s$;
+select is(pg_temp.prepaid(), '10000', '... and no more in a collective invoice');
+
+-- ── 5: the figures of the business ───────────────────────────────────────
+do $s$ begin perform pg_temp.sale('n'); perform pg_temp.sale('p'); perform pg_temp.late(array['n', 'p']); perform set_config('oc.before', pg_temp.overdue(), false); end $s$;
+select is(split_part(current_setting('oc.before'), ' | ', 1), '20000 2', 'two invoices of 100.00 are overdue');
+do $s$ begin perform pg_temp.gather('y', array['n', 'p']); perform pg_temp.late(array['y']); end $s$;
+select is(pg_temp.overdue(), '20000 1 | 20000 1 ' || (split_part(current_setting('oc.before'), ' ', 6)::int - 1), 'taken together the same money is overdue, on one invoice');
+
+-- ── 6: the record of the customer is joined into another one ─────────────
+do $s$ begin
+  insert into public.members (id, workspace_id, status) values (pg_temp.u(205), pg_temp.u(101), 'active');
+  insert into public.billing_parties (member_id, workspace_id, first_name, last_name, company, vat_id, country_code)
+  values (pg_temp.u(205), pg_temp.u(101), 'Sophie', 'Martin', '', '', 'FR');
+  perform set_config('oc.customer', '205', false);
+  perform pg_temp.sale('q'); perform pg_temp.sale('r'); perform pg_temp.gather('z', array['q', 'r']);
+  -- a collective invoice is made for a member and a customer is what is joined: a record of both, as an import can leave it
+  set local session_replication_role = replica;
+  update public.members set status = 'customer' where id = pg_temp.u(205);
+  set local session_replication_role = origin;
+  perform pg_temp.must(pg_temp.as_user(1, format('select public.records_join_v1(%L, %L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(203), pg_temp.u(205),
+    pg_temp.must(pg_temp.as_user(1, format('select public.records_join_preview_v1(%L, %L, %L)::text', pg_temp.u(101), pg_temp.u(203), pg_temp.u(205))))::jsonb #>> '{one_stays,revision}', pg_temp.u(504))));
+  perform set_config('oc.customer', '203', false);
+end $s$;
+select is(pg_temp.ordered('q') || ' ' || pg_temp.said('q', '{collective,number}'), 'unpaid 0 10000 0 ' || (select number from public.invoices where id = pg_temp.inv('z')), 'its order still leads to the collective invoice');
+do $s$ begin perform set_config('request.jwt.claims', json_build_object('sub', pg_temp.u(3), 'role', 'authenticated', 'aal', 'aal2')::text, true); end $s$;
+select is(public.invoice_collective_json(pg_temp.inv('q')) ->> 'number', (select number from public.invoices where id = pg_temp.inv('z')), 'and whoever it was joined into may open that invoice');
+select is(pg_temp.pay('z', 20000, 'exact'), 'ok', 'their payment pays it');
+select is(pg_temp.ordered('q'), 'paid 10000 0 0', '... and the order with it');
+
+-- ── 7: who may read it, a chain and a circle ─────────────────────────────
 do $s$ begin perform set_config('request.jwt.claims', json_build_object('sub', pg_temp.u(4), 'role', 'authenticated', 'aal', 'aal2')::text, true); end $s$;
 select is(public.invoice_collective_json(pg_temp.inv('a')), '{"invoice_id": null, "number": null, "divided": true}'::jsonb, 'whoever may not open the collective invoice gets no number and no way');
 do $s$ begin

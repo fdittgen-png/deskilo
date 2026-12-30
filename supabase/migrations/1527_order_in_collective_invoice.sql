@@ -161,7 +161,21 @@ select pg_temp.patch('public.quote_deposit_json(uuid)', array[
 -- the final invoice takes a deposit off once its money is here, also where a collective invoice brought it
 select pg_temp.patch('public.standalone_invoice_deposit_lines(public.standalone_invoice_drafts,jsonb,text)', array[array[
   $a$(select b.total > b.paid + b.given_up from public.invoice_balance(v_d.invoice_id) b)$a$,
-  $n$(select b.open > 0 from public.invoice_standing(v_d.invoice_id) b)$n$]]);
+  $n$(select b.open > 0 from public.invoice_standing(v_d.invoice_id) b)$n$],
+  -- the collective invoice and its payment are held with the deposit's own: undone at the same moment, it is seen here or waits
+  array[$a$   where i.id in (select d.invoice_id from public.order_deposits_standing(p_draft.origin_order_id, v_quote) d) order by i.id for update;$a$,
+        $n$   where i.id in (select x.id from public.order_deposits_standing(p_draft.origin_order_id, v_quote) d
+                   cross join lateral public.invoice_standing(d.invoice_id) s
+                   cross join lateral unnest(array[d.invoice_id, s.collector_id]) x(id)) order by i.id for update;$n$],
+  array[$a$   where x.invoice_id in (select d.invoice_id from public.order_deposits_standing(p_draft.origin_order_id, v_quote) d) order by x.invoice_id for update;$a$,
+        $n$   where x.invoice_id in (select c.id from public.order_deposits_standing(p_draft.origin_order_id, v_quote) d
+                          cross join lateral public.invoice_standing(d.invoice_id) s
+                          cross join lateral unnest(array[d.invoice_id, s.collector_id]) c(id)) order by x.invoice_id for update;$n$]]);
+-- a deposit made from a payment that was undone since waits for its money: in a collective invoice too, or it counted twice
+select pg_temp.patch('public.customer_order_prepaid_minor(public.customer_orders)', array[array[
+  $a$(select public.invoice_still_due_cents(d.invoice_id) from$a$,
+  $n$(select coalesce((select s.open from public.invoice_standing(d.invoice_id) s where s.collector_id is not null),
+                                 public.invoice_still_due_cents(d.invoice_id)) from$n$]]);
 
 -- ── 4. projects and their contribution ───────────────────────────────────
 -- An invoice in a collective one is a sale as before: the collective invoice names no project, so without this the sale was gone.
@@ -192,5 +206,13 @@ select pg_temp.patch('public.stock_trace_step(uuid,public.stock_movements)', arr
   $a$'still_due_cents', public.invoice_still_due_cents(i.id),$a$,
   $n$'still_due_cents', case when i.settled_by_invoice_id is null then public.invoice_still_due_cents(i.id)
                                    else (select s.open from public.invoice_standing(i.id) s) end,$n$]]);
+
+-- ── 6. what is overdue and unpaid in a business ───────────────────────────
+-- The debt of the invoices in a collective one is asked for with the collective invoice: it counts, they do not count again. Until
+-- now it was left out as if it were a second sale, so its debt was missing from both figures.
+select pg_temp.patch('public.kpi_overdue_receivables(uuid,text,text)', array[array[
+  $a$i.kind <> 'settlement' and i.total_cents > 0$a$, $n$i.settled_by_invoice_id is null and i.total_cents > 0$n$]]);
+select pg_temp.patch('public.my_businesses_summary_v1()', array[array[
+  $a$i.kind <> 'settlement' and i.total_cents > 0$a$, $n$i.settled_by_invoice_id is null and i.total_cents > 0$n$]]);
 
 select public.set_deskilo_schema_version(1527);
