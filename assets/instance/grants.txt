@@ -95,6 +95,7 @@ counter_fiscal_exports authenticated select
 counter_grand_totals authenticated select
 counter_journal_entries authenticated select
 counter_journal_keys authenticated select
+counter_journal_tries authenticated select
 counter_offline_sales authenticated select
 counter_payment_reversals authenticated select
 counter_receipt_copies authenticated select
@@ -610,6 +611,9 @@ vat_rates authenticated select
 vat_return_entries authenticated select
 verifactu_records authenticated select
 workspace_assets authenticated select
+workspace_clock_changes authenticated select
+workspace_clock_days authenticated select
+workspace_clocks authenticated select
 workspace_documents authenticated delete
 workspace_documents authenticated insert
 workspace_documents authenticated select

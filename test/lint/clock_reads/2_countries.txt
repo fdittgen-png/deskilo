@@ -1,0 +1,11 @@
+# The tables of a country: rates, thresholds and what applies from which day. These functions know no business and take the row of the
+# server's day. Branch 2 has each caller hand in the day of its business, so that a rate applies in a test business from its own day.
+# name | reads that belong to the business | reads that stay real (0: none)
+feature_available_in | 2 | 0
+issuing_gate_of | 2 | 0
+sales_tax_status | 4 | 0
+sales_tax_zip_rate | 2 | 0
+tax_reference | 2 | 0
+tax_threshold_cents | 2 | 0
+vat_percent_components | 2 | 0
+vat_tax_point_policy | 2 | 0

@@ -8,8 +8,14 @@ CREATE OR REPLACE FUNCTION public.mcp_pre_request()
 AS $function$
 declare
   v_path text := coalesce(current_setting('request.path', true), '');
+  v_clock text;
   v_method text := upper(coalesce(current_setting('request.method', true), ''));
 begin
+  -- An app that shows a chosen date says which one. A read goes through, and so does the call that asks for the date itself.
+  v_clock := nullif(current_setting('request.headers', true), '')::json ->> 'x-deskilo-clock';
+  if v_clock is not null and v_method not in ('GET', 'HEAD') and v_path <> '/rpc/workspace_clock_v1' and auth.uid() is not null then
+    perform public.clock_header_check(v_clock);
+  end if;
   if not public.mcp_is_delegated() then
     return;
   end if;

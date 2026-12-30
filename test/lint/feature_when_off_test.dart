@@ -36,9 +36,9 @@ const _helpers = <({String reason, Set<String> names})>[
     'set_workspace_field', 'space_rental_book_v2', 'standalone_invoice_goods_post', 'stock_count_record_core',
     'stock_cycle_count_line_v1', 'stock_take_out',
   }),
-  (reason: 'answers yes or no for the switch, and the function that asks it refuses on no', names: {
+  (reason: 'answers yes or no for the switch, or with the reason for a no, and the function that asks it refuses on no', names: {
     'customer_item_codes_on', 'invoice_issuing_enabled', 'level_booking_enabled', 'project_own_work_closed',
-    'resource_kind_enabled',
+    'resource_kind_enabled', 'workspace_clock_refusal',
   }),
 ];
 

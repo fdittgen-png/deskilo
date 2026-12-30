@@ -181,7 +181,7 @@
       }
     }
   },
-  "accessRuleEvents": "Sie, das handelnde Mitglied und die Admins.",
+  "accessRuleEvents": "Sie, die handelnde Person, alle, deren Rolle diese Art von Ereignis zeigt, und alle, die darüber entscheiden.",
   "@accessRuleEvents": {
     "description": "#718/#719 - calendar hub"
   },
@@ -8494,6 +8494,19 @@
   "depositHoldPartly": "Die Anzahlungsrechnung {number} ist erst zum Teil bezahlt: {amount} sind noch fällig. Der Rest kann abgerechnet werden, sobald sie ganz bezahlt oder mit einer Gutschrift storniert ist.",
   "depositHoldRateChanged": "Der Umsatzsteuersatz dieses Verkaufs hat sich geändert, und die Anzahlungsrechnung hat noch den früheren Satz. Die App kann die Schlussrechnung deshalb nicht erstellen. Eine Steuerberatung kann sagen, wie dieser Verkauf abgerechnet wird.",
   "depositHoldUnpaid": "Die Anzahlungsrechnung {number} ist noch nicht bezahlt: {amount} sind fällig. Der Rest kann abgerechnet werden, sobald sie bezahlt oder mit einer Gutschrift storniert ist.",
+  "depositInCollective": "Diese Anzahlungsrechnung steckt in der Sammelrechnung {number}. Die Zahlung wird dort verlangt und erfasst.",
+  "@depositInCollective": {
+    "description": "beside a deposit of a quote or an order: its invoice was taken into a collective invoice, whose number is a reference and arrives as printed; the button below opens it",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "depositInCollectiveUnnamed": "Diese Anzahlungsrechnung steckt in einer Sammelrechnung. Die Zahlung wird dort verlangt und erfasst.",
+  "@depositInCollectiveUnnamed": {
+    "description": "the same for a reader who may not open the collective invoice, or when its number is unknown"
+  },
   "deskCustomerBookingCancelled": "Storniert",
   "deskCustomerBookingCancelledLate": "Verspätet storniert",
   "deskCustomerBookingUnnamed": "Termin",
@@ -12500,6 +12513,8 @@
   "featureSwitchOffUnread": "Was erfasst wurde, bleibt gespeichert. Wie viel es ist, konnte nicht gelesen werden.",
   "featureSwitchOnNeeds": "Gebraucht für {features}: {needs}. {count, plural, one{{count} Funktion wird eingeschaltet.} other{{count} Funktionen werden eingeschaltet.}}",
   "featureSwitchOnTitle": "{feature} einschalten?",
+  "featureSystemDateDesc": "Der Inhaber eines Testbetriebs wählt Datum und Uhrzeit, geht Tag für Tag mit den Aufgaben jedes Tages weiter und kehrt zur echten Zeit zurück. Ein Betrieb, der einmal ein gewähltes Datum hatte, bleibt ein Testbetrieb.",
+  "featureSystemDateTitle": "Datum und Uhrzeit eines Testbetriebs",
   "featureTaskRecorderDesc": "Erlaubt, die Schritte einer Aufgabe auf den Bildschirmen dieses Arbeitsbereichs auf dem eigenen Gerät aufzuzeichnen, sie zu prüfen und eine Datei ohne eingegebene Werte zu exportieren. Nichts wird hochgeladen. Aus: Hier zeichnet niemand auf.",
   "@featureTaskRecorderDesc": {
     "description": "#1865 task recorder: the feature's description"
@@ -14974,6 +14989,7 @@
   "instanceJobKindMembershipSnapshot": "Liste der Mitgliedschaften für einen anderen Server",
   "instanceJobKindNotice": "Nachricht zu einem Kurs",
   "instanceJobKindNoticeDelivery": "Zustellung einer Nachricht zu einem Kurs",
+  "instanceJobKindPass": "Karte für Kurse",
   "instanceJobKindPerson": "Konto",
   "instanceJobKindPlacePurchase": "Kauf eines Kursplatzes",
   "instanceJobKindReminderAttempt": "Zahlungserinnerung",
@@ -14987,6 +15003,7 @@
   "instanceJobNameBillingInvoices": "Fällige Rechnungen erstellen",
   "instanceJobNameBusinessOutbox": "Nachrichten an Betriebe auf anderen Servern senden",
   "instanceJobNameClassPurchaseHolds": "Kursplätze freigeben, die nicht bezahlt wurden",
+  "instanceJobNameClockDays": "Neuen Tag der Testbetriebe mit laufender Uhr ausführen",
   "instanceJobNameCounterJournalSign": "Einträge des Kassenjournals signieren",
   "instanceJobNameEinvoiceReceive": "E-Rechnungen der Lieferanten abholen",
   "instanceJobNameEinvoiceSweep": "E-Rechnungen melden, deren Versand stecken blieb",
@@ -22188,6 +22205,19 @@
   },
   "orderHistoryEarlier": "Frühere anzeigen",
   "orderHistoryTitle": "Verlauf",
+  "orderInCollective": "Die Rechnung steckt in der Sammelrechnung {number}. Die Zahlung wird dort verlangt und erfasst.",
+  "@orderInCollective": {
+    "description": "on the page of an order: its invoice was taken into a collective invoice, whose number is a reference and arrives as printed; the button below opens it",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderInCollectiveUnnamed": "Die Rechnung steckt in einer Sammelrechnung. Die Zahlung wird dort verlangt und erfasst.",
+  "@orderInCollectiveUnnamed": {
+    "description": "the same for a reader who may not open the collective invoice, or when its number is unknown"
+  },
   "orderIncomplete": "Der Auftrag ist noch nicht vollständig: {missing}.",
   "orderInvoice": "Diesen Auftrag berechnen",
   "@orderInvoice": {
@@ -22238,6 +22268,19 @@
   "orderPageTitle": "Auftrag {number}",
   "orderPaymentAlreadySent": "Die Antwort auf die zuerst gesendete Zahlung ging verloren, sie kann schon erfasst sein. Jetzt wurde nichts weiter erfasst. Gehen Sie zum Auftrag zurück und sehen Sie seine Zahlungen an, bevor Sie eine weitere erfassen.",
   "orderPaymentBack": "Zurück zum Auftrag",
+  "orderPaymentCollected": "Die Rechnung dieses Auftrags steckt in der Sammelrechnung {number}. Erfassen Sie die Zahlung dort.",
+  "@orderPaymentCollected": {
+    "description": "Refusal DKQ03: a payment was entered on an order whose invoice is in a collective invoice, whose number is a reference and arrives as printed",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderPaymentCollectedUnnamed": "Die Rechnung dieses Auftrags steckt in einer Sammelrechnung. Erfassen Sie die Zahlung dort.",
+  "@orderPaymentCollectedUnnamed": {
+    "description": "the same refusal when the number of the collective invoice did not arrive"
+  },
   "orderPaymentGivenUp": "{paid} bezahlt, {givenUp} erlassen",
   "@orderPaymentGivenUp": {
     "description": "an invoiced order whose invoice was paid in part and the rest given up: what was paid and what was given up, as money",
@@ -22256,6 +22299,14 @@
   "orderPaymentMethodLine": "Zahlungsart: {method}",
   "orderPaymentMethodNone": "Keine",
   "orderPaymentNotRecorded": "Die Zahlung wurde nicht erfasst.",
+  "orderPaymentPartly": "Teilweise bezahlt",
+  "@orderPaymentPartly": {
+    "description": "the payment of an order whose invoice is in a collective invoice that is partly paid; no amount, for the part is not divided among the invoices in it"
+  },
+  "orderPaymentPartlyGivenUp": "Teilweise bezahlt, der Rest erlassen",
+  "@orderPaymentPartlyGivenUp": {
+    "description": "the payment of an order whose invoice is in a collective invoice that was partly paid and whose rest was given up; no amount, for neither is divided"
+  },
   "orderPaymentUnpaid": "Unbezahlt · {amount} offen",
   "orderPaymentUnreached": "Die Antwort kam nicht zurück, daher ist unklar, ob die Zahlung erfasst wurde. Drücken Sie noch einmal auf die Schaltfläche, ohne etwas zu ändern: Dieselbe Zahlung wird nie zweimal erfasst. Oder gehen Sie zum Auftrag zurück, um seinen Stand zu sehen.",
   "orderPaymentVoid": "Rechnung storniert",
@@ -26849,6 +26900,18 @@
   "refusalClassOwnNameMissing": "Ihr Konto hat noch keinen Namen. Tragen Sie ihn in Ihrem Profil ein und speichern Sie noch einmal.",
   "refusalClassTeacherUnknown": "Diese Person gibt hier keine Kurse mehr. Wählen Sie jemand anderen.",
   "refusalClassWeekdays": "Wählen Sie jeden Wochentag nur einmal.",
+  "refusalClockChanged": "Das Datum dieses Betriebs wurde inzwischen geändert. Sehen Sie es sich noch einmal an.",
+  "refusalClockKept": "Der Nachweis über das gewählte Datum bleibt.",
+  "refusalClockLiveTse": "Die Kasse signiert mit einer echten TSE. Verbinden Sie eine Test-TSE, bevor Sie ein Datum wählen.",
+  "refusalClockMissing": "Diese Uhrzeit gibt es an dem Tag nicht, weil die Uhr vorgestellt wird. Wählen Sie eine andere.",
+  "refusalClockNoDate": "Wählen Sie ein Datum und eine Uhrzeit.",
+  "refusalClockOff": "Die Wahl eines Datums ist für diesen Betrieb ausgeschaltet.",
+  "refusalClockOutside": "Dieser Betrieb hat ein gewähltes Datum. Deshalb geht nichts an Behörden oder die Buchhaltung. Kehren Sie zuerst zur echten Zeit zurück.",
+  "refusalClockReal": "Ein echter Betrieb hat immer die echte Zeit.",
+  "refusalClockStaysTest": "Dieser Betrieb hatte ein gewähltes Datum und bleibt ein Testbetrieb. Beginnen Sie mit einem neuen Betrieb richtig.",
+  "refusalClockStopped": "Eine Aufgabe des Tages ist stehen geblieben. Die Liste der Tage nennt sie.",
+  "refusalClockTwice": "Diese Uhrzeit gibt es an dem Tag zweimal, weil die Uhr zurückgestellt wird. Geben Sie an, ob die erste oder die zweite gemeint ist.",
+  "refusalClockWasReal": "Dieser Betrieb war früher ein echter. Legen Sie einen neuen Testbetrieb an, um ein Datum zu wählen.",
   "refusalComponentExpired": "Von {component} ist zu wenig noch haltbar, und Abgelaufenes wird nie verkauft. Es wurde nichts verkauft und nichts entnommen.",
   "refusalComponentPieces": "{component} wird stückweise verfolgt, und in einem zusammengesetzten Artikel lassen sich die Stücke nicht nennen. Verkaufen Sie {component} auf einer eigenen Zeile. Es wurde nichts verkauft und nichts entnommen.",
   "refusalComponentShort": "Für diesen Verkauf ist zu wenig {component} vorhanden. Es wurde nichts verkauft und nichts entnommen.",

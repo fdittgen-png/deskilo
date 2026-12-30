@@ -58,6 +58,7 @@ scripts/credit_note_cancel_race.sh
 scripts/invoice_void_return_race.sh
 scripts/counter_return_race.sh
 scripts/till_second_person_race.sh
+scripts/counter_tse_sweep_race.sh
 scripts/take_on_race.sh
 scripts/room_for_businesses_race.sh
 scripts/reimbursement_offset_race.sh
@@ -72,6 +73,7 @@ scripts/business_move_check.sh
 scripts/business_move_in_check.sh
 scripts/business_move_switch_check.sh
 scripts/business_rest_race.sh
+scripts/workspace_clock_race.sh
 scripts/purchase_decision_race.sh
 scripts/credit_move_match_race.sh
 scripts/order_deposit_race.sh

@@ -70,6 +70,7 @@
   "instanceJobKindMembershipSnapshot": "Liste des adhésions pour un autre serveur",
   "instanceJobKindNotice": "Message sur un cours",
   "instanceJobKindNoticeDelivery": "Envoi d'un message sur un cours",
+  "instanceJobKindPass": "Carte de cours",
   "instanceJobKindPerson": "Compte",
   "instanceJobKindPlacePurchase": "Achat d'une place de cours",
   "instanceJobKindReminderAttempt": "Rappel de paiement",

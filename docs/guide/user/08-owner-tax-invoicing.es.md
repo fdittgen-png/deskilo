@@ -1624,6 +1624,7 @@ Un miembro tiene varias facturas abiertas y debería pagar una sola.
 
 - La nueva factura es la que se debe y se reclama. Las originales siguen siendo legibles detrás de ella.
 - Las líneas y el IVA se trasladan; la declaración de IVA cuenta las originales una sola vez.
+- Un pedido cuya factura está agrupada muestra el pago de la nueva factura y lleva a ella. Un pago se registra en la nueva factura, no en las originales, y no se envía ningún recordatorio de una original. En **Mis negocios** la nueva factura cuenta entre las no pagadas y las vencidas; las originales ya no.
 
 **Véase también:** [Facturas abiertas](help:user.invoicing.open)
 

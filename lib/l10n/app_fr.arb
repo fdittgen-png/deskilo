@@ -181,7 +181,7 @@
       }
     }
   },
-  "accessRuleEvents": "Vous, le membre qui a agi, et les admins.",
+  "accessRuleEvents": "Vous, la personne qui a agi, celles dont le rôle montre ce type d'événement et celles qui en décident.",
   "@accessRuleEvents": {
     "description": "#718/#719 - calendar hub"
   },
@@ -8494,6 +8494,19 @@
   "depositHoldPartly": "La facture d’acompte {number} n’est payée qu’en partie : {amount} restent dus. Le solde peut être facturé dès qu’elle est entièrement payée, ou annulée par un avoir.",
   "depositHoldRateChanged": "Le taux de TVA de cette vente a changé et la facture d'acompte porte l'ancien taux : l'application ne peut donc pas établir la facture finale. Un conseiller fiscal peut dire comment facturer cette vente.",
   "depositHoldUnpaid": "La facture d’acompte {number} n’est pas encore payée : {amount} restent dus. Le solde peut être facturé dès qu’elle est payée, ou annulée par un avoir.",
+  "depositInCollective": "Cette facture d’acompte est dans la facture regroupée {number}. Le paiement y est demandé et enregistré.",
+  "@depositInCollective": {
+    "description": "beside a deposit of a quote or an order: its invoice was taken into a collective invoice, whose number is a reference and arrives as printed; the button below opens it",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "depositInCollectiveUnnamed": "Cette facture d’acompte est dans une facture regroupée. Le paiement y est demandé et enregistré.",
+  "@depositInCollectiveUnnamed": {
+    "description": "the same for a reader who may not open the collective invoice, or when its number is unknown"
+  },
   "deskCustomerBookingCancelled": "Annulée",
   "deskCustomerBookingCancelledLate": "Annulée tardivement",
   "deskCustomerBookingUnnamed": "Séance",
@@ -12500,6 +12513,8 @@
   "featureSwitchOffUnread": "Ce qui a été saisi reste enregistré. La quantité n'a pas pu être lue.",
   "featureSwitchOnNeeds": "Nécessaire pour {features} : {needs}. {count, plural, one{{count} fonction sera activée.} other{{count} fonctions seront activées.}}",
   "featureSwitchOnTitle": "Activer {feature} ?",
+  "featureSystemDateDesc": "Le propriétaire d’une entreprise de test choisit la date et l’heure, avance jour par jour avec les tâches de chaque jour, puis revient à l’heure réelle. Une entreprise qui a eu une date choisie reste une entreprise de test.",
+  "featureSystemDateTitle": "Date et heure d’une entreprise de test",
   "featureTaskRecorderDesc": "Permet d'enregistrer les étapes d'une tâche sur les écrans de cet espace, sur son propre appareil, de les relire et d'exporter un fichier sans aucune valeur saisie. Rien n'est envoyé. Désactivé : personne n'enregistre ici.",
   "@featureTaskRecorderDesc": {
     "description": "#1865 task recorder: the feature's description"
@@ -14974,6 +14989,7 @@
   "instanceJobKindMembershipSnapshot": "Liste des adhésions pour un autre serveur",
   "instanceJobKindNotice": "Message sur un cours",
   "instanceJobKindNoticeDelivery": "Envoi d'un message sur un cours",
+  "instanceJobKindPass": "Carte de cours",
   "instanceJobKindPerson": "Compte",
   "instanceJobKindPlacePurchase": "Achat d'une place de cours",
   "instanceJobKindReminderAttempt": "Rappel de paiement",
@@ -14987,6 +15003,7 @@
   "instanceJobNameBillingInvoices": "Établir les factures à émettre",
   "instanceJobNameBusinessOutbox": "Envoyer les messages aux entreprises sur d'autres serveurs",
   "instanceJobNameClassPurchaseHolds": "Libérer les places de cours non payées",
+  "instanceJobNameClockDays": "Exécuter le nouveau jour des entreprises de test dont l’horloge avance",
   "instanceJobNameCounterJournalSign": "Signer les écritures du journal de caisse",
   "instanceJobNameEinvoiceReceive": "Récupérer les factures électroniques des fournisseurs",
   "instanceJobNameEinvoiceSweep": "Signaler les factures électroniques dont l'envoi s'est arrêté",
@@ -22188,6 +22205,19 @@
   },
   "orderHistoryEarlier": "Afficher les précédents",
   "orderHistoryTitle": "Historique",
+  "orderInCollective": "Sa facture est dans la facture regroupée {number}. Le paiement y est demandé et enregistré.",
+  "@orderInCollective": {
+    "description": "on the page of an order: its invoice was taken into a collective invoice, whose number is a reference and arrives as printed; the button below opens it",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderInCollectiveUnnamed": "Sa facture est dans une facture regroupée. Le paiement y est demandé et enregistré.",
+  "@orderInCollectiveUnnamed": {
+    "description": "the same for a reader who may not open the collective invoice, or when its number is unknown"
+  },
   "orderIncomplete": "La commande n'est pas encore complète : {missing}.",
   "orderInvoice": "Facturer cette commande",
   "@orderInvoice": {
@@ -22238,6 +22268,19 @@
   "orderPageTitle": "Commande {number}",
   "orderPaymentAlreadySent": "La réponse au premier paiement envoyé s'est perdue, et il est peut-être déjà enregistré. Rien de plus n'a été enregistré maintenant. Revenez à la commande et regardez ses paiements avant d'en enregistrer un autre.",
   "orderPaymentBack": "Revenir à la commande",
+  "orderPaymentCollected": "La facture de cette commande est dans la facture regroupée {number}. Enregistrez le paiement sur celle-ci.",
+  "@orderPaymentCollected": {
+    "description": "Refusal DKQ03: a payment was entered on an order whose invoice is in a collective invoice, whose number is a reference and arrives as printed",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderPaymentCollectedUnnamed": "La facture de cette commande est dans une facture regroupée. Enregistrez le paiement sur celle-ci.",
+  "@orderPaymentCollectedUnnamed": {
+    "description": "the same refusal when the number of the collective invoice did not arrive"
+  },
   "orderPaymentGivenUp": "{paid} payés, {givenUp} abandonnés",
   "@orderPaymentGivenUp": {
     "description": "an invoiced order whose invoice was paid in part and the rest given up: what was paid and what was given up, as money",
@@ -22256,6 +22299,14 @@
   "orderPaymentMethodLine": "Moyen de paiement : {method}",
   "orderPaymentMethodNone": "Aucun",
   "orderPaymentNotRecorded": "Le paiement n'a pas été enregistré.",
+  "orderPaymentPartly": "Payée en partie",
+  "@orderPaymentPartly": {
+    "description": "the payment of an order whose invoice is in a collective invoice that is partly paid; no amount, for the part is not divided among the invoices in it"
+  },
+  "orderPaymentPartlyGivenUp": "Payée en partie, le reste abandonné",
+  "@orderPaymentPartlyGivenUp": {
+    "description": "the payment of an order whose invoice is in a collective invoice that was partly paid and whose rest was given up; no amount, for neither is divided"
+  },
   "orderPaymentUnpaid": "Non payée · {amount} restant",
   "orderPaymentUnreached": "La réponse n'est pas revenue : on ne sait pas si le paiement a été enregistré. Appuyez de nouveau sur le bouton sans rien changer : le même paiement n'est jamais enregistré deux fois. Ou revenez à la commande pour voir où elle en est.",
   "orderPaymentVoid": "Facture annulée",
@@ -26849,6 +26900,18 @@
   "refusalClassOwnNameMissing": "Votre compte n'a pas encore de nom. Indiquez-le dans votre profil, puis enregistrez à nouveau.",
   "refusalClassTeacherUnknown": "Cette personne ne donne plus de cours ici. Choisissez-en une autre.",
   "refusalClassWeekdays": "Choisissez chaque jour de la semaine une seule fois.",
+  "refusalClockChanged": "La date de cette entreprise a changé entre-temps. Vérifiez-la à nouveau.",
+  "refusalClockKept": "La trace de la date choisie est conservée.",
+  "refusalClockLiveTse": "La caisse signe avec une unité réelle. Connectez une unité de test avant de choisir une date.",
+  "refusalClockMissing": "Cette heure n’existe pas ce jour-là : on passe à l’heure d’été. Choisissez-en une autre.",
+  "refusalClockNoDate": "Choisissez une date et une heure.",
+  "refusalClockOff": "Le choix d’une date est désactivé pour cette entreprise.",
+  "refusalClockOutside": "Cette entreprise a une date choisie : rien ne part vers l’administration ni la comptabilité. Revenez d’abord à l’heure réelle.",
+  "refusalClockReal": "Une entreprise réelle a toujours l’heure réelle.",
+  "refusalClockStaysTest": "Cette entreprise a eu une date choisie et reste une entreprise de test. Commencez pour de vrai avec une nouvelle.",
+  "refusalClockStopped": "Une tâche du jour s’est arrêtée. La liste des jours indique laquelle.",
+  "refusalClockTwice": "Cette heure existe deux fois ce jour-là : on passe à l’heure d’hiver. Indiquez la première ou la seconde.",
+  "refusalClockWasReal": "Cette entreprise a été réelle. Créez une nouvelle entreprise de test pour choisir une date.",
   "refusalComponentExpired": "Il reste trop peu de {component} non périmé, et ce qui est périmé n’est jamais vendu. Rien n’a été vendu ni sorti du stock.",
   "refusalComponentPieces": "{component} est suivi pièce par pièce, et ses exemplaires ne peuvent pas être nommés dans un article composé. Vendez {component} sur une ligne à part. Rien n’a été vendu ni sorti du stock.",
   "refusalComponentShort": "Il n’y a pas assez de {component} pour cette vente. Rien n’a été vendu ni sorti du stock.",
