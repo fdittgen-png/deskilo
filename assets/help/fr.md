@@ -8626,7 +8626,7 @@ Les secrets sont stockés sur le serveur et ne sont plus jamais affichés. Un se
 
 Un prestataire de paiement a signalé après coup quelque chose au sujet d’un paiement en ligne. Vous voulez voir ce qu’il reste de ce paiement.
 
-![](assets/help/images/user-money-payments-reported.fr.jpg)
+![](assets/help/images/user-money-payments-reported.fr.b424f8897.jpg)
 
 **Étapes**
 
@@ -8650,7 +8650,7 @@ Un prestataire de paiement a signalé après coup quelque chose au sujet d’un 
 
 Vous voulez que la prochaine personne qui ouvre le paiement sache pourquoi l’argent est reparti.
 
-![](assets/help/images/user-money-payments-say-what.fr.jpg)
+![](assets/help/images/user-money-payments-say-what.fr.b424f8897.jpg)
 
 **Étapes**
 

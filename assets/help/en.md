@@ -8626,7 +8626,7 @@ Secrets are stored on the server and never shown again. A saved one reads **Set 
 
 A payment provider reported something about an online payment afterwards. You want to see how much of the payment is still there.
 
-![](assets/help/images/user-money-payments-reported.en.jpg)
+![](assets/help/images/user-money-payments-reported.en.b424f8897.jpg)
 
 **Steps**
 
@@ -8650,7 +8650,7 @@ A payment provider reported something about an online payment afterwards. You wa
 
 You want the next person who opens the payment to know why the money went back.
 
-![](assets/help/images/user-money-payments-say-what.en.jpg)
+![](assets/help/images/user-money-payments-say-what.en.b424f8897.jpg)
 
 **Steps**
 

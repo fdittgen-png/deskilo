@@ -9037,7 +9037,7 @@ Secrets are stored on the server and never shown again. A saved one reads **Set 
 
 A payment provider reported something about an online payment afterwards. You want to see how much of the payment is still there.
 
-<p><img src="images/user-money-payments-reported.en.jpg" width="280"></p>
+<p><img src="images/user-money-payments-reported.en.b424f8897.jpg" width="280"></p>
 
 **Steps**
 
@@ -9062,7 +9062,7 @@ A payment provider reported something about an online payment afterwards. You wa
 
 You want the next person who opens the payment to know why the money went back.
 
-<p><img src="images/user-money-payments-say-what.en.jpg" width="280"></p>
+<p><img src="images/user-money-payments-say-what.en.b424f8897.jpg" width="280"></p>
 
 **Steps**
 

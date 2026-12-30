@@ -8626,7 +8626,7 @@ Geheimnisse werden auf dem Server gespeichert und nie wieder angezeigt. Ein gesp
 
 Ein Zahlungsanbieter hat zu einer Online-Zahlung nachträglich etwas gemeldet. Sie möchten sehen, wie viel von der Zahlung noch da ist.
 
-![](assets/help/images/user-money-payments-reported.de.jpg)
+![](assets/help/images/user-money-payments-reported.de.b424f8897.jpg)
 
 **Schritte**
 
@@ -8650,7 +8650,7 @@ Ein Zahlungsanbieter hat zu einer Online-Zahlung nachträglich etwas gemeldet. S
 
 Sie möchten, dass jeder, der die Zahlung später öffnet, weiß, warum das Geld zurückging.
 
-![](assets/help/images/user-money-payments-say-what.de.jpg)
+![](assets/help/images/user-money-payments-say-what.de.b424f8897.jpg)
 
 **Schritte**
 

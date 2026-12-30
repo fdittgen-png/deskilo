@@ -8626,7 +8626,7 @@ Los secretos se guardan en el servidor y no vuelven a mostrarse. Uno ya guardado
 
 Un proveedor de pagos comunicó algo después sobre un pago en línea. Usted quiere ver cuánto queda de ese pago.
 
-![](assets/help/images/user-money-payments-reported.es.jpg)
+![](assets/help/images/user-money-payments-reported.es.b424f8897.jpg)
 
 **Pasos**
 
@@ -8650,7 +8650,7 @@ Un proveedor de pagos comunicó algo después sobre un pago en línea. Usted qui
 
 Usted quiere que la próxima persona que abra el pago sepa por qué se devolvió el dinero.
 
-![](assets/help/images/user-money-payments-say-what.es.jpg)
+![](assets/help/images/user-money-payments-say-what.es.b424f8897.jpg)
 
 **Pasos**
 

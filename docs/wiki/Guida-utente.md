@@ -9037,7 +9037,7 @@ I segreti sono conservati sul server e non vengono mai più mostrati. Un segreto
 
 Un fornitore di pagamenti ha segnalato in seguito qualcosa su un pagamento online. Lei vuole vedere quanto resta di quel pagamento.
 
-<p><img src="images/user-money-payments-reported.it.jpg" width="280"></p>
+<p><img src="images/user-money-payments-reported.it.b424f8897.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -9062,7 +9062,7 @@ Un fornitore di pagamenti ha segnalato in seguito qualcosa su un pagamento onlin
 
 Lei vuole che la prossima persona che apre il pagamento sappia perché il denaro è tornato indietro.
 
-<p><img src="images/user-money-payments-say-what.it.jpg" width="280"></p>
+<p><img src="images/user-money-payments-say-what.it.b424f8897.jpg" width="280"></p>
 
 **Passaggi**
 

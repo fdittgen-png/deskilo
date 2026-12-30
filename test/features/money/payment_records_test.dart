@@ -327,6 +327,18 @@ void main() {
     expect(tester.widget<SelectableText>(find.byKey(const ValueKey('pay-record-line-r-1'))).data, contains('PAY-2026-0001'));
   });
 
+  testWidgets('with many records that wait, the way to all of them is in sight, and on a wide screen each button stands beside its record', (tester) async {
+    final money = _money([for (var n = 1; n <= 9; n++) _record('r-$n', 100, n)]);
+    await _show(tester, money, const RecordedPaymentsScreen(), size: const Size(390, 844));
+    expect(find.byKey(const ValueKey('reported-payments-all')).hitTestable(), findsOneWidget);
+    final line = find.byKey(const ValueKey('waiting-record-r-1'));
+    final say = find.byKey(const ValueKey('waiting-record-say-r-1'));
+    expect(tester.getTopLeft(say).dy, greaterThanOrEqualTo(tester.getBottomLeft(line).dy));
+    await _show(tester, money, const RecordedPaymentsScreen(), size: const Size(1440, 900));
+    expect(find.descendant(of: line, matching: say), findsOneWidget);
+    expect(find.byKey(const ValueKey('reported-payments-all')).hitTestable(), findsOneWidget);
+  });
+
   testWidgets('a server without the records keeps the card of its reversed payments', (tester) async {
     final money = _money(const [])..paymentGateway.keepsReports = false;
     await _show(tester, money, const RecordedPaymentsScreen());

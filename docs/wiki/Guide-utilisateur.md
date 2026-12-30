@@ -9037,7 +9037,7 @@ Les secrets sont stockés sur le serveur et ne sont plus jamais affichés. Un se
 
 Un prestataire de paiement a signalé après coup quelque chose au sujet d’un paiement en ligne. Vous voulez voir ce qu’il reste de ce paiement.
 
-<p><img src="images/user-money-payments-reported.fr.jpg" width="280"></p>
+<p><img src="images/user-money-payments-reported.fr.b424f8897.jpg" width="280"></p>
 
 **Étapes**
 
@@ -9062,7 +9062,7 @@ Un prestataire de paiement a signalé après coup quelque chose au sujet d’un 
 
 Vous voulez que la prochaine personne qui ouvre le paiement sache pourquoi l’argent est reparti.
 
-<p><img src="images/user-money-payments-say-what.fr.jpg" width="280"></p>
+<p><img src="images/user-money-payments-say-what.fr.b424f8897.jpg" width="280"></p>
 
 **Étapes**
 
