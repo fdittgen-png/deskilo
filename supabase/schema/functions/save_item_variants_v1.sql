@@ -23,6 +23,12 @@ declare
   v_new uuid;
   v_price int;
   v_result jsonb;
+  c jsonb;
+  n int;
+  v_code text;
+  v_codes_seen text[] := array[]::text[];
+  -- the stored variants whose codes this request states anew
+  v_recoded uuid[] := array[]::uuid[];
 begin
   perform public.stock_config_actor(p_workspace_id);
   if p_request_id is null or p_expected_revision is null
@@ -40,6 +46,8 @@ begin
     raise exception 'the stock configuration of this item changed since it was read' using errcode = 'DKG10';
   end if;
 
+  select coalesce(array_agg(nullif(y ->> 'id', '')::uuid), array[]::uuid[]) into v_recoded
+    from jsonb_array_elements(p_variants) y where y ? 'codes' and nullif(y ->> 'id', '') is not null;
   for e in select value from jsonb_array_elements(p_variants) loop
     i := i + 1;
     v_values := e -> 'values';
@@ -85,6 +93,25 @@ begin
                 and x.id is distinct from v_vid) then
       perform public.stock_config_refuse(format('variants[%s].values', i - 1), 'variant_combination_duplicate');
     end if;
+    -- the codes of a variant are its complete list; a caller that does not send them leaves them as they are
+    if e ? 'codes' then
+      if jsonb_typeof(e -> 'codes') <> 'array' then perform public.stock_config_refuse('request', 'malformed'); end if;
+      n := 0;
+      for c in select value from jsonb_array_elements(e -> 'codes') loop
+        v_code := public.item_code_check(p_workspace_id, p_item_id, format('variants[%s].codes[%s]', i - 1, n), c);
+        if nullif(c ->> 'unit', '') is not null
+           and not exists (select 1 from public.item_units u where u.item_id = p_item_id and u.unit = c ->> 'unit') then
+          perform public.stock_config_refuse(format('variants[%s].codes[%s].unit', i - 1, n), 'unit_unknown');
+        end if;
+        if v_code = any (v_codes_seen)
+           or exists (select 1 from public.item_codes x where x.item_id = p_item_id and x.code = v_code
+                       and (x.variant_id is null or not (x.variant_id = any (v_recoded)))) then
+          perform public.stock_config_refuse(format('variants[%s].codes[%s].code', i - 1, n), 'code_duplicate');
+        end if;
+        v_codes_seen := v_codes_seen || v_code;
+        n := n + 1;
+      end loop;
+    end if;
   end loop;
 
   -- a variant with stock stays active: deactivating one strands its stock
@@ -94,7 +121,12 @@ begin
                 and x.id not in (select nullif(y ->> 'id', '')::uuid from jsonb_array_elements(p_variants) y
                                   where nullif(y ->> 'id', '') is not null
                                     and coalesce((y ->> 'active')::boolean, true))) then
-    perform public.stock_config_refuse('variants', 'variant_has_stock');
+    -- "at" names the first such line that was sent; an app that does not know it goes on reading "field"
+    perform public.refuse('DKG11', jsonb_strip_nulls(jsonb_build_object('field', 'variants', 'reason', 'variant_has_stock', 'at',
+      (select format('variants[%s].active', min(t.nr) - 1) from jsonb_array_elements(p_variants) with ordinality t(y, nr)
+        where not coalesce((t.y ->> 'active')::boolean, true)
+          and exists (select 1 from public.stock_balances b where b.variant_id = nullif(t.y ->> 'id', '')::uuid and b.quantity <> 0)
+       having min(t.nr) is not null))), 'a variant with stock stays in use');
   end if;
   -- an item with active variants is never moved without one: stock that has
   -- none is counted out first and received per variant
@@ -103,6 +135,8 @@ begin
     perform public.stock_config_refuse('variants', 'stock_without_variant');
   end if;
 
+  -- all of them go before the first is written: two variants may have changed codes with each other
+  delete from public.item_codes where item_id = p_item_id and variant_id = any (v_recoded);
   i := 0;
   for e in select value from jsonb_array_elements(p_variants) loop
     i := i + 1;
@@ -121,6 +155,9 @@ begin
     end if;
     insert into public.item_variant_values (workspace_id, variant_id, dimension_id, value_id)
     select p_workspace_id, v_new, k::uuid, val::uuid from jsonb_each_text(v_values) as t(k, val);
+    insert into public.item_codes (workspace_id, item_id, unit, code, kind, variant_id)
+    select p_workspace_id, p_item_id, nullif(x ->> 'unit', ''), btrim(x ->> 'code'), x ->> 'kind', v_new
+      from jsonb_array_elements(case when e ? 'codes' then e -> 'codes' else '[]'::jsonb end) x;
     v_ids := v_ids || v_new;
   end loop;
   update public.item_variants set active = false
