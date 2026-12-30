@@ -11,6 +11,7 @@ import '../../core/l10n/context_l10n.dart';
 import '../../core/navigation/routes.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/time/clock_doubt.dart';
+import '../../core/ui/async_read_body.dart';
 import '../../features/workspace/domain/workspace_clock.dart';
 import '../../features/workspace/presentation/clock_words.dart';
 import '../../features/workspace/providers/workspace_clock_providers.dart';
@@ -50,9 +51,14 @@ class _ChosenDateBannerState extends ConsumerState<ChosenDateBanner> {
     final l10n = context.l10n, read = ref.watch(workspaceClockProvider(_id)), seen = ref.watch(seenClockRevisionProvider(_id));
     final clock = read.value?.clock;
     if (clock == null) {
-      return read.hasError
-          ? _Strip(text: l10n.systemDateUnread, action: l10n.commonRetry, onAction: _readAgain, stripKey: 'chosen-date-unread')
-          : const SizedBox.shrink();
+      if (read.isLoading) return const SizedBox.shrink(); // nothing is said about a date that is on its way
+      return AsyncReadBody.part(
+        value: read,
+        onRetry: _readAgain,
+        retryKey: const ValueKey('chosen-date-unread-action'),
+        refusal: (_) => l10n.systemDateUnread,
+        data: (_) => const SizedBox.shrink(),
+      );
     }
     // The first date a device sees is the one its forms are opened with.
     if (seen == null) scheduleMicrotask(() => mounted ? ref.read(seenClockRevisionProvider(_id).notifier).saw(clock.revision) : null);
@@ -71,7 +77,7 @@ class _ChosenDateBannerState extends ConsumerState<ChosenDateBanner> {
         if (changed)
           _Strip(
             stripKey: 'chosen-date-changed',
-            text: l10n.systemDateLookAgain(clockMoment(ref.watch(appFormatProvider), clock.now)),
+            text: l10n.systemDateLookAgain(clockMoment(ref.watch(appFormatProvider), clock, clock.now)),
             action: l10n.systemDateLooked,
             onAction: () => ref.read(seenClockRevisionProvider(_id).notifier).saw(clock.revision),
           ),
@@ -81,7 +87,7 @@ class _ChosenDateBannerState extends ConsumerState<ChosenDateBanner> {
 
   /// The date in force, with the days that still wait.
   String _said(WorkspaceClock clock) {
-    final l10n = context.l10n, at = clockMoment(ref.watch(appFormatProvider), clock.now);
+    final l10n = context.l10n, at = clockMoment(ref.watch(appFormatProvider), clock, clock.now);
     final said = l10n.systemDateBanner(at, clock.timezone);
     return clock.daysLeft == 0 ? said : '$said · ${l10n.systemDateWaiting(clock.daysLeft)}';
   }

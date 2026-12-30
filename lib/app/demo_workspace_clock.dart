@@ -7,12 +7,14 @@ import 'package:timezone/timezone.dart' as tz;
 import '../core/time/clock.dart';
 import '../core/time/zone_database.dart';
 import '../features/workspace/domain/workspace_clock.dart';
-import '../features/workspace/presentation/clock_words.dart';
 import '../features/workspace/providers/workspace_clock_providers.dart';
 
+/// The jobs of a day, as the server names them.
+const _jobs = ['deskilo-billing-invoices', 'deskilo-member-terms', 'deskilo-expense-schedules', 'deskilo-payment-reminders'];
+
 /// Holds the date of each test business of the Demo, and stands in for the server in tests.
-class FakeWorkspaceClockRepository implements WorkspaceClockRepository {
-  FakeWorkspaceClockRepository({required this.now, this.timezone = 'Europe/Paris'});
+class DemoWorkspaceClockRepository implements WorkspaceClockRepository {
+  DemoWorkspaceClockRepository({required this.now, this.timezone = 'Europe/Paris'});
 
   /// Real time.
   final DateTime Function() now;
@@ -67,7 +69,7 @@ class FakeWorkspaceClockRepository implements WorkspaceClockRepository {
     final at = tz.TZDateTime(_zone, wall.year, wall.month, wall.day - left, wall.hour, wall.minute).toUtc();
     final day = tz.TZDateTime.from(at, _zone).toIso8601String().substring(0, 10);
     _days.putIfAbsent(workspaceId, () => []).insertAll(0, [
-      for (final job in clockDayJobs) ClockDayJob(day: day, job: job, startedAt: now(), outcome: 'done', made: 0),
+      for (final job in _jobs) ClockDayJob(day: day, job: job, startedAt: now(), outcome: ClockOutcome.done, made: 0),
     ]);
     return _clocks[workspaceId] = _clock(workspaceId, revision: c.revision, at: at, chosen: chosen, runs: c.runs, left: left);
   }
@@ -82,7 +84,7 @@ class FakeWorkspaceClockRepository implements WorkspaceClockRepository {
 
 /// The dates of the test businesses of the Demo, which has no server a call could tell its date to.
 List<Override> demoWorkspaceClockOverrides(DateTime seededAt) {
-  final clocks = FakeWorkspaceClockRepository(now: () => seededAt);
+  final clocks = DemoWorkspaceClockRepository(now: () => seededAt);
   return [
     workspaceClockRepositoryProvider.overrideWith((ref) {
       ref.watch(realClockProvider);

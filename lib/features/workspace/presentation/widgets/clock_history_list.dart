@@ -12,15 +12,15 @@ import '../../domain/workspace_clock.dart';
 import '../../providers/workspace_clock_providers.dart';
 import '../clock_words.dart';
 
-/// The changes and the days of the business [workspaceId], newest first, both closed until somebody looks for them.
+/// The changes and the days of the business of this [clock], newest first, both closed until somebody looks for them.
 class ClockHistoryList extends ConsumerWidget {
-  const ClockHistoryList(this.workspaceId, {super.key});
+  const ClockHistoryList(this.clock, {super.key});
 
-  final String workspaceId;
+  final WorkspaceClock clock;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n, format = ref.watch(appFormatProvider);
+    final l10n = context.l10n, format = ref.watch(appFormatProvider), workspaceId = clock.workspaceId;
     return AsyncReadBody<ClockHistory>.part(
       value: ref.watch(clockHistoryProvider(workspaceId)),
       onRetry: () => ref.invalidate(clockHistoryProvider(workspaceId)),
@@ -34,8 +34,8 @@ class ClockHistoryList extends ConsumerWidget {
               for (final change in history.changes)
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: Text(switch (change.after) { null => l10n.systemDateRealWord, final at => clockMoment(format, at) }),
-                  subtitle: Text(l10n.systemDateWasChanged(clockMoment(format, change.changedAt))),
+                  title: Text(switch (change.after) { null => l10n.systemDateRealWord, final at => clockMoment(format, clock, at) }),
+                  subtitle: Text(l10n.systemDateWasChanged(clockMoment(format, clock, change.changedAt))),
                 ),
             ],
           ),
@@ -78,9 +78,9 @@ class _JobRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final outcome = switch (job.outcome) {
-      'done' => l10n.systemDateDone(job.made ?? 0),
-      'failed' => l10n.systemDateFailed,
-      _ => l10n.systemDateTakenBack,
+      ClockOutcome.done => l10n.systemDateDone(job.made ?? 0),
+      ClockOutcome.failed => l10n.systemDateFailed,
+      ClockOutcome.takenBack => l10n.systemDateTakenBack,
     };
     return ListTile(
       contentPadding: EdgeInsets.zero,

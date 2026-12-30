@@ -158,10 +158,10 @@
     "description": "The page and the banner of the chosen date of a test business: Day {done} of {total}",
     "placeholders": {
       "done": {
-        "type": "int"
+        "type": "String"
       },
       "total": {
-        "type": "int"
+        "type": "String"
       }
     }
   },

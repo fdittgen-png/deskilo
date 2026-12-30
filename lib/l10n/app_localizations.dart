@@ -113940,7 +113940,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Day {done} of {total}'**
-  String systemDateProgress(int done, int total);
+  String systemDateProgress(String done, String total);
 
   /// The page and the banner of the chosen date of a test business: Real time: {moment}
   ///

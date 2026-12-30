@@ -74796,7 +74796,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get systemDatePageTitle => 'Date and time of this test business';
 
   @override
-  String systemDateProgress(int done, int total) {
+  String systemDateProgress(String done, String total) {
     return 'Day $done of $total';
   }
 

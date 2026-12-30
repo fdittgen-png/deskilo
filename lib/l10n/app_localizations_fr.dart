@@ -75670,7 +75670,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get systemDatePageTitle => 'Date et heure de cette entreprise de test';
 
   @override
-  String systemDateProgress(int done, int total) {
+  String systemDateProgress(String done, String total) {
     return 'Jour $done sur $total';
   }
 
@@ -75723,7 +75723,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count jours attendent',
-      one: 'un jour attend',
+      one: '$count jour attend',
     );
     return '$_temp0';
   }
@@ -75742,7 +75742,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count jours sont parcourus',
-      one: 'Un jour est parcouru',
+      one: '$count jour est parcouru',
     );
     return '$_temp0, chacun avec ses tâches : $jobs.';
   }

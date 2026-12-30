@@ -4,6 +4,7 @@
 // a refusal and the way back.
 import 'package:deskilo/app/demo_workspace_clock.dart';
 import 'package:deskilo/app/shell/chosen_date_banner.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/time/clock_doubt.dart';
 import 'package:deskilo/features/workspace/domain/workspace_clock.dart';
 import 'package:deskilo/features/workspace/presentation/screens/system_date_screen.dart';
@@ -16,7 +17,7 @@ import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
 /// The server of a test business: it stops at [stopsAt] days left until repaired, and refuses with [refusal].
-class _Server extends FakeWorkspaceClockRepository {
+class _Server extends DemoWorkspaceClockRepository {
   _Server() : super(now: () => kTestNow, timezone: 'UTC');
 
   PostgrestException? refusal;
@@ -43,7 +44,7 @@ class _Server extends FakeWorkspaceClockRepository {
     if (c.daysLeft != stopsAt) return super.runDay(workspaceId);
     return WorkspaceClock(
       workspaceId: c.workspaceId, revision: c.revision, timezone: c.timezone, now: c.now, realNow: c.realNow, chosenAt: c.chosenAt,
-      daysLeft: c.daysLeft, mayChange: true, stopped: (day: '2026-08-03', job: 'deskilo-billing-invoices', code: 'DKI01'),
+      daysLeft: c.daysLeft, mayChange: true, stopped: (day: '2026-08-03', job: 'deskilo-billing-invoices', code: DkCode.dkt06),
     );
   }
 }
@@ -110,8 +111,9 @@ void main() {
   });
 
   testWidgets('a time that comes twice is asked about, and the picked date stays', (tester) async {
-    final server = _Server()..refusal = const PostgrestException(message: 'twice', code: 'DKT04', details: '{"reason": "twice"}');
+    final server = _Server()..refusal = const PostgrestException(message: 'twice', code: DkCode.dkt04, details: '{"reason": "twice"}');
     await _pump(tester, server, const SystemDateScreen());
+    expect(find.byKey(const ValueKey('system-date-day')), findsOneWidget);
     await _press(tester, 'system-date-next-day');
     final picked = _text(tester, 'system-date-will');
     await _press(tester, 'system-date-apply');
@@ -127,6 +129,9 @@ void main() {
     final server = _Server();
     await _pump(tester, server, const SystemDateScreen(), narrow: true);
     await _press(tester, 'system-date-next-month');
+    await _press(tester, 'system-date-time');
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
 

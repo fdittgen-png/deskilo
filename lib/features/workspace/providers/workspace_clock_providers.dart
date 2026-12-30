@@ -7,6 +7,7 @@ import '../../../core/codes/pg_code.dart';
 import '../../../core/data/server_error.dart';
 import '../../../core/time/business_day.dart';
 import '../../../core/time/clock.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../data/supabase_workspace_clock_repository.dart';
 import '../domain/workspace.dart';
 import '../domain/workspace_clock.dart';
@@ -29,9 +30,10 @@ final workspaceClockProvider = FutureProvider.family<({WorkspaceClock clock, Dat
   try {
     final clock = await ref.watch(workspaceClockRepositoryProvider).read(workspaceId);
     return (clock: clock, heard: real.now());
-  } on Object catch (error) {
-    if (serverErrorCode(error) == PgCode.pgrstFunctionNotFound) return null;
-    rethrow;
+  } on Object catch (error, st) {
+    if (serverErrorCode(error) != PgCode.pgrstFunctionNotFound) rethrow;
+    TraceLogger.instance.log(TraceLevel.info, 'workspace', 'the server is older than the chosen date', error: error, stackTrace: st);
+    return null;
   }
 }, name: 'workspaceClockProvider');
 

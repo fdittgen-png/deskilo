@@ -1246,7 +1246,7 @@ const Set<String> uiKeys = {
   'choose-items-search',
   'chosen-date-banner',
   'chosen-date-changed',
-  'chosen-date-unread',
+  'chosen-date-unread-action',
   'class-booked',
   'class-booked-business',
   'class-booked-calendar',

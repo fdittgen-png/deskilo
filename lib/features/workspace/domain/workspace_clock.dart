@@ -2,6 +2,31 @@
 //
 // The date and time of a test business: real time, or a moment its owner chose. The server decides; this is what it answers.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+import 'package:timezone/timezone.dart' as tz;
+
+import '../../../core/time/zone_database.dart';
+
+/// Why no date can be chosen for a business.
+enum ClockRefusal {
+  real, wasReal, switchedOff, liveTse;
+
+  /// The reason in the words of the server; one it does not know yet reads as a real business.
+  static ClockRefusal? of(String? word) => switch (word) {
+    null => null,
+    'was_real' => wasReal,
+    'switched_off' => switchedOff,
+    'live_tse' => liveTse,
+    _ => real,
+  };
+}
+
+/// What became of a job of a day.
+enum ClockOutcome {
+  done, failed, takenBack;
+
+  /// The result in the words of the server; one it does not know yet counts as failed, so that somebody looks.
+  static ClockOutcome of(String word) => switch (word) { 'done' => done, 'taken_back' => takenBack, _ => failed };
+}
 
 /// Why a day of a chosen date could not be finished.
 typedef StoppedDay = ({String day, String job, String? code});
@@ -39,7 +64,7 @@ class WorkspaceClock {
       stopped: stopped == null ? null : (day: stopped.string('day'), job: stopped.string('job'), code: stopped.stringOrNull('code')),
       staysTest: r.isTrue('stays_test'),
       mayChange: r.isTrue('may_change'),
-      refusal: r.stringOrNull('refusal'),
+      refusal: ClockRefusal.of(r.stringOrNull('refusal')),
     );
   }
 
@@ -69,10 +94,16 @@ class WorkspaceClock {
   final bool mayChange;
 
   /// Why no date can be chosen here; null when one can.
-  final String? refusal;
+  final ClockRefusal? refusal;
 
   /// Whether a chosen date is in force.
   bool get dated => chosenAt != null;
+
+  /// The local date and time an [instant] has in this business.
+  DateTime wall(DateTime instant) {
+    loadTimeZones();
+    return tz.TZDateTime.from(instant, tz.getLocation(timezone));
+  }
 }
 
 /// One job of one day a chosen date went through.
@@ -84,8 +115,7 @@ class ClockDayJob {
   /// When it ran in real time.
   final DateTime startedAt;
 
-  /// done, failed or taken_back.
-  final String outcome;
+  final ClockOutcome outcome;
 
   /// How many documents or lines it made.
   final int? made;
@@ -109,7 +139,7 @@ class ClockHistory {
     return ClockHistory(
       days: r.objects('days', (d) =>
           ClockDayJob(
-            day: d.string('day'), job: d.string('job'), startedAt: DateTime.parse(d.string('started_at')), outcome: d.string('outcome'),
+            day: d.string('day'), job: d.string('job'), startedAt: DateTime.parse(d.string('started_at')), outcome: ClockOutcome.of(d.string('outcome')),
             made: d.intOrNull('made'), code: d.stringOrNull('code'), counts: d.isTrue('counts'),
           )),
       changes: r.objects('changes', (c) =>
