@@ -2573,7 +2573,11 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <h4 class="lbl lbl-steps">Steps</h4>
 <ol>
 <li>In <strong>Purchases</strong>, open the <strong>To pay</strong> tab, or open <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/cash">Cash</a> and tap <strong>To pay</strong>.</li>
-<li>Read <strong>Owed to suppliers</strong> for approved bills and <strong>Owed to members</strong> for the reimbursements of approved receipts.</li>
+<li>Read <strong>Owed to suppliers</strong> for approved bills and <strong>Owed to members</strong> for the reimbursements of approved receipts. The oldest due date comes first, and the total counts every open one. A purchase paid in part shows what is left beside its whole amount.
+<ul>
+<li><strong>Paid</strong>, below, opens the purchases already paid, the last one first, each with its day of payment.</li>
+</ul>
+</li>
 <li>Tap <strong>Record payment</strong> on a line. Enter the <strong>Amount paid</strong>, the date (<strong>Paid on</strong>), the <strong>Method</strong> and, if you wish, a <strong>Reference (optional)</strong>.</li>
 <li>For a member who also owes the space, tap <strong>Offset against an invoice</strong> instead. Choose the <strong>Invoice</strong>: the claim settles that open invoice rather than being paid out.</li>
 <li>To apply a supplier credit note, tap <strong>Apply to its bill</strong> on the credit note. To enter one, see <a href="#user.money.purchases.credit-note">Record a supplier's credit note</a>.</li>
@@ -2581,7 +2585,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>Record only money that was actually paid. The payment is reported by you; it is not confirmed by the bank.</li>
-<li>A wrong payment is never deleted. Tap <strong>Reverse</strong> and state the reason. A payment already applied to an invoice cannot be reversed.</li>
+<li>A wrong payment is never deleted. Open <strong>Paid</strong> and tap the purchase. Tap <strong>Reverse</strong> and state the reason. A payment already applied to an invoice cannot be reversed. It then stands among the open ones again.</li>
 <li>An offset keeps the invoice's sales and VAT; only its payment is explained.</li>
 <li>A credit note goes to an approved bill of the same supplier, also one that is on hold or paid, and never takes back more than the bill charged. What goes beyond the open amount, the supplier owes you: see <a href="#user.money.purchases.bill-state">Where a supplier bill stands</a>. Another person than the one who captured it applies it, and another person than the member it is owed to pays, offsets or reverses a reimbursement, unless nobody else can or the amount is below the one of the setting <strong>One person may approve a bill below</strong>. That amount is in the space's own currency; a reimbursement or a credit note in another currency counts at the exchange rate another person recorded for it.</li>
 <li>In the workspace settings, <strong>A second person records payments from</strong> means a payment of at least that amount cannot be recorded by the person who approved the bill it pays. An amount in another currency counts at the exchange rate another person recorded for it; otherwise another person records the payment. 0 switches the rule off. If the approver is the only one who can record payments, they record it, and that is kept under <strong>Events</strong>.</li>
@@ -6565,6 +6569,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li>When somebody else changed the same field of a service while you had it open, nothing is overwritten: the form says under the field what is stored now and what you saw, and you take that value or keep yours.</li>
 <li>A service that comes from a stock shows how many are left, or <strong>Out of stock</strong>.</li>
 <li>To record one for a member, use <strong>Add a service</strong> on their page. Choose the service and the quantity; the button names the amount. The month is the current one; <strong>Another month</strong> lets you go back.</li>
+<li>When the month is billed already, the form says so before you save: “January is billed already. This goes onto the bill for February.” The entry keeps the day it was taken on, and that day stands on the bill.</li>
 <li><strong>Show on our public page</strong>: the public page, its card in Discover and the search by service carry the first 12 public services, in the order of the services list (category, then name). The list says how many services are public and marks the ones the page does not show.</li>
 <li><strong>Terms for comparison</strong>: once a service is public, say what its price is per, what it offers, for how many, who may take it and the fees on top. Visitors compare its price with another place's only when every one of these is stated, in the same currency; a term left at <strong>Not stated</strong> shows the service on its own, never ranked.</li>
 </ul>
@@ -7548,6 +7553,8 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li>A detail your business is missing is said once, on top, with one <strong>Fix</strong>; nothing is issued until it is complete.</li>
 <li>What was not done stays in <strong>To do</strong>, and <strong>Retry for these</strong> tries again without issuing anything twice.</li>
 <li>Somebody who left stands in the list too, with “Was a member until” and the month, until their last month is invoiced. What is invoiced for it: <a href="#user.members.leaving">End a membership</a>.</li>
+<li><strong>On no bill yet</strong> appears above the list only while something accepted after a bill went out stands on no bill. <strong>Put on the bill for</strong> and the month does it for one entry, and one button does it for all sure ones. The day stays, and nothing is billed twice.</li>
+<li>An entry <strong>To be checked</strong> may stand on the bill of its month already: look at that bill first. Where nothing can be done with one tap, the line says why: no later bill comes for somebody who left, or the books of that day are closed.</li>
 <li><strong>Preview the proforma</strong> shows a customer's invoice before it exists.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#user.invoicing.hub">The Invoicing screen</a> · <a href="#user.invoicing.refunds">Pay out a credit note</a></p>

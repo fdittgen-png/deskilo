@@ -1182,6 +1182,8 @@ Il mese appena concluso ha clienti ancora da fatturare, e lei li fattura in una 
 - Un dato che manca alla sua attività è detto una sola volta, in alto, con un solo **Completa**; non si emette niente finché manca.
 - Ciò che non è stato fatto resta in **Da fare**, e **Riprova per queste** riprova senza emettere niente due volte.
 - Anche chi se n'è andato compare nell'elenco, con «Era membro fino a» e il mese, finché il suo ultimo mese non è fatturato. Che cosa si fattura per quel mese: [Terminare un'iscrizione](help:user.members.leaving).
+- **Ancora su nessuna fattura** compare sopra l’elenco solo finché qualcosa di accettato dopo l’invio di una fattura non è su nessuna. **Metti sulla fattura di** con il mese lo fa per una voce, e un pulsante per tutte quelle sicure. Il giorno resta, e niente viene fatturato due volte.
+- Una voce **Da controllare** è forse già sulla fattura del suo mese: guardi prima quella fattura. Quando un tocco non basta, la riga dice perché: per chi se n’è andato non arriveranno altre fatture, oppure la contabilità di quel giorno è chiusa.
 - **Vedi la proforma** mostra la fattura di un cliente prima che esista.
 
 **Vedi anche:** [La schermata Fatturazione](help:user.invoicing.hub) · [Pagare una nota di credito](help:user.invoicing.refunds)

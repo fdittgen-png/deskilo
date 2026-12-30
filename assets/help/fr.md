@@ -3235,7 +3235,8 @@ Vous voulez voir ce que l'espace doit encore, et enregistrer ce qui a été pay�
 **Étapes**
 
 1. Dans **Achats**, ouvrez l'onglet **À payer**, ou ouvrez [Trésorerie](app:/money/cash) et touchez **À payer**.
-2. Lisez **Dû aux fournisseurs** pour les factures approuvées et **Dû aux membres** pour les remboursements des justificatifs approuvés.
+2. Lisez **Dû aux fournisseurs** pour les factures approuvées et **Dû aux membres** pour les remboursements des justificatifs approuvés. La plus ancienne échéance vient en premier, et le total compte tout ce qui reste ouvert. Un achat payé en partie montre le reste à côté de son montant entier.
+   - **Payé**, plus bas, ouvre les achats déjà payés, le dernier en premier, chacun avec son jour de paiement.
 3. Touchez **Enregistrer le paiement** sur une ligne. Saisissez le **Montant versé**, la date (**Payé le**), le **Mode de paiement** et, si vous le souhaitez, une **Référence (facultatif)**.
 4. Pour un membre qui doit aussi de l'argent à l'espace, touchez plutôt **Compenser avec une facture**. Choisissez la **Facture** : la créance règle cette facture ouverte au lieu d'être versée.
 5. Pour appliquer un avoir fournisseur, touchez **Appliquer à sa facture** sur l'avoir. Pour en saisir un, voir [Enregistrer l'avoir d'un fournisseur](help:user.money.purchases.credit-note).
@@ -3243,7 +3244,7 @@ Vous voulez voir ce que l'espace doit encore, et enregistrer ce qui a été pay�
 **Bon à savoir**
 
 - N'enregistrez que de l'argent réellement versé. Le paiement est déclaré par vous ; il n'est pas confirmé par la banque.
-- Un paiement erroné n'est jamais supprimé. Touchez **Annuler** et donnez la raison. Un paiement déjà appliqué à une facture ne peut pas être annulé.
+- Un paiement erroné n'est jamais supprimé. Ouvrez **Payé** et touchez l’achat. Touchez **Annuler** et donnez la raison. Un paiement déjà appliqué à une facture ne peut pas être annulé. Il revient alors parmi les achats ouverts.
 - Une compensation garde les ventes et la TVA de la facture ; seul son paiement est expliqué.
 - Un avoir s'applique à une facture approuvée du même fournisseur, même en attente ou payée, et ne reprend jamais plus que ce qu'elle a facturé. Ce qui dépasse le montant ouvert, le fournisseur vous le doit: voir [Où en est une facture fournisseur](help:user.money.purchases.bill-state). Une autre personne que celle qui l'a saisi l'applique, et une autre personne que le membre à qui il est dû paie, compense ou annule un remboursement, sauf si personne d'autre ne le peut ou si le montant est inférieur à celui du réglage **Une seule personne peut approuver une facture de moins de**. Ce montant est dans la devise de l'espace ; un remboursement ou un avoir dans une autre devise compte au taux de change qu'une autre personne a enregistré pour lui.
 - Dans les paramètres de l'espace, **Une seconde personne enregistre les paiements à partir de** signifie qu'un paiement d'au moins ce montant ne peut pas être enregistré par la personne qui a approuvé la facture qu'il paie. Un montant dans une autre devise compte au taux de change qu'une autre personne a enregistré pour lui ; sinon, une autre personne enregistre le paiement. 0 désactive la règle. Si la personne qui a approuvé est la seule à pouvoir enregistrer des paiements, elle l'enregistre, et cela reste dans les événements.
@@ -8593,6 +8594,7 @@ Vous vendez autre chose qu'une place : un casier, de l'impression, du café. Vou
 - Si quelqu'un d'autre a modifié le même champ d'un service pendant que vous l'aviez ouvert, rien n'est écrasé : le formulaire indique sous le champ ce qui est enregistré maintenant et ce que vous avez vu, et vous prenez cette valeur ou gardez la vôtre.
 - Un service issu d'un stock indique combien il en reste, ou **Épuisé**.
 - Pour en enregistrer un pour un membre, utilisez **Ajouter un service** sur sa page. Choisissez le service et la quantité ; le bouton nomme le montant. Le mois est celui en cours ; **Un autre mois** permet de revenir en arrière.
+- Quand le mois est déjà facturé, le formulaire le dit avant l’enregistrement : « Déjà facturé : janvier. Ceci ira sur la facture de février. » L’entrée garde le jour où le service a été pris, et ce jour figure sur la facture.
 - **Afficher sur notre page publique** : la page publique, sa fiche dans Découvrir et la recherche par service reprennent les 12 premiers services publics, dans l'ordre de la liste des services (catégorie, puis nom). La liste indique combien de services sont publics et signale ceux que la page n'affiche pas.
 - **Conditions de comparaison** : une fois un service public, indiquez par quoi son prix s'entend, ce qu'il propose, pour combien de personnes, qui peut en bénéficier et les frais en plus. Les visiteurs ne comparent son prix avec celui d'un autre lieu que si chacune de ces conditions est indiquée, dans la même devise ; une condition laissée à **Non indiqué** présente le service seul, jamais classé.
 
@@ -9933,6 +9935,8 @@ Le mois qui vient de s'achever a des clients encore à facturer, et vous les fac
 - Une information qui manque à votre entreprise est dite une seule fois, en haut, avec un seul **Compléter** ; rien n'est émis tant qu'elle manque.
 - Ce qui n'a pas été fait reste dans **À faire**, et **Réessayer pour celles-ci** réessaie sans rien émettre deux fois.
 - Qui est parti figure aussi dans la liste, avec « Était membre jusqu'en » et le mois, jusqu'à ce que son dernier mois soit facturé. Ce qui est facturé pour ce mois : [Mettre fin à une adhésion](help:user.members.leaving).
+- **Sur aucune facture** n’apparaît au-dessus de la liste que tant qu’un montant accepté après l’envoi d’une facture ne figure sur aucune. **Mettre sur la facture de** suivi du mois le fait pour une entrée, et un bouton pour toutes celles qui sont sûres. Le jour reste, et rien n’est facturé deux fois.
+- Une entrée **À vérifier** figure peut-être déjà sur la facture de son mois : regardez d’abord cette facture. Quand un geste ne suffit pas, la ligne dit pourquoi : aucune autre facture ne viendra pour une personne partie, ou les comptes de ce jour sont clos.
 - **Voir la proforma** montre la facture d'un client avant qu'elle n'existe.
 
 **Voir aussi:** [L'écran Facturation](help:user.invoicing.hub) · [Rembourser un avoir](help:user.invoicing.refunds)

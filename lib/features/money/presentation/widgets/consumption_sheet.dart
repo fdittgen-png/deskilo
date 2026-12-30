@@ -10,19 +10,23 @@ import '../../../../core/i18n/item_price.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/read_task.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/kit_card.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../events/providers/event_providers.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/record_consumption.dart';
 import '../../domain/price_negotiation.dart';
 import '../../domain/service_item.dart';
+import '../../providers/charge_bill_providers.dart';
 import '../../providers/money_providers.dart';
 import 'month_stepper.dart';
 
@@ -53,6 +57,7 @@ Future<void> showConsumptionSheet(
   if (workspace == null) return;
   final dealsOn = ref.read(priceNegotiationsOnProvider);
   final title = subjectName == null ? l10n.consumptionAdd : l10n.consumptionAddForMember(subjectName);
+  String? period;
   final filed = await showReadTask<bool>(
     context,
     size: TaskSize.standard,
@@ -68,10 +73,30 @@ Future<void> showConsumptionSheet(
       dealsOn: dealsOn,
       currency: appFormatOf(context).moneyIn(workspace.currencyCode),
       today: ref.read(clockProvider).now(),
+      onFiled: (month) => period = month,
     ),
   );
   if (!(filed ?? false) || !context.mounted) return;
-  AppSnack.success(context, l10n.consumptionRecorded);
+  final billed = await _billAfterSaving(ref, workspace.id, subjectMemberId, period);
+  if (!context.mounted) return;
+  AppSnack.success(
+    context,
+    billed == null || !billed.goesOn
+        ? l10n.consumptionRecorded
+        : _chargeGoesOnText(l10n, appFormatOf(context), billed, saved: true),
+  );
+}
+
+/// The month whose bill takes what was just filed for [period], asked again after the saving; null when it cannot be
+/// read: the entry is filed all the same.
+Future<ChargeMonth?> _billAfterSaving(WidgetRef ref, String workspaceId, String memberId, String? period) async {
+  if (period == null) return null;
+  try {
+    return await ref.read(chargeBillPortProvider).monthOf(workspaceId, memberId: memberId, period: period);
+  } on Object catch (e, st) {
+    TraceLogger.instance.warn('money', 'the month of the bill was not read', error: e, stackTrace: st);
+    return null;
+  }
 }
 
 /// One open consumption sheet, over what was read for it: the services offered and the subject's deal.
@@ -85,6 +110,7 @@ class _ConsumptionForm extends ConsumerStatefulWidget {
     required this.dealsOn,
     required this.currency,
     required this.today,
+    required this.onFiled,
   });
 
   final String title;
@@ -97,6 +123,9 @@ class _ConsumptionForm extends ConsumerStatefulWidget {
   final bool dealsOn;
   final MoneyFormat currency;
   final DateTime today;
+
+  /// Told the month 'yyyy-MM' the entry was filed for.
+  final ValueChanged<String> onFiled;
 
   @override
   ConsumerState<_ConsumptionForm> createState() => _ConsumptionFormState();
@@ -150,7 +179,7 @@ class _ConsumptionFormState extends ConsumerState<_ConsumptionForm> {
       onSubmit: () => _submit(l10n, service!),
       builder: (context, refresh) => none
           ? [Text(l10n.consumptionNoServices, key: const ValueKey('consumption-no-services'))]
-          : [_serviceField(l10n, refresh), _quantityRow(l10n, refresh), _monthLine(l10n, refresh)],
+          : [_serviceField(l10n, refresh), _quantityRow(l10n, refresh), _monthLine(l10n, refresh), _billLine(l10n)],
     );
   }
 
@@ -187,9 +216,28 @@ class _ConsumptionFormState extends ConsumerState<_ConsumptionForm> {
     // is said under its field, never swallowed.
     _refused = _refusalFields(l10n, outcome);
     if (_refused.isNotEmpty) return _refused.values.first;
+    widget.onFiled(period);
     if (mounted) ref.invalidate(eventsProvider);
     return null;
   }
+
+  /// The month whose bill takes the entry, said only when the server answers that the month chosen is billed already.
+  /// While it is asked, or when the answer cannot be read, nothing is said of a month.
+  Widget _billLine(AppLocalizations l10n) => Consumer(
+    builder: (context, ref, _) {
+      final month = ref.watch(chargeMonthProvider((
+        workspaceId: widget.workspaceId,
+        memberId: widget.subjectMemberId,
+        period: currentPeriod(_month),
+      ))).settled;
+      if (month == null || !month.goesOn) return const SizedBox.shrink();
+      return QuietLine(
+        _chargeGoesOnText(l10n, appFormatOf(context), month),
+        key: const ValueKey('consumption-billed-already'),
+        icon: Icons.info_outline,
+      );
+    },
+  );
 
   Widget _serviceField(AppLocalizations l10n, VoidCallback refresh) => AppDropdownField<ServiceItem>(
     // #731 — labels grew a stock suffix; never let them clip.
@@ -250,6 +298,14 @@ class _ConsumptionFormState extends ConsumerState<_ConsumptionForm> {
             ),
           ],
         );
+}
+
+/// That the month asked for is billed already, and which bill takes the charge.
+/// [saved] says it of what was filed just now.
+String _chargeGoesOnText(AppLocalizations l10n, AppFormat format, ChargeMonth month, {bool saved = false}) {
+  String named(String period) => format.dates(DateShape.monthYear).format(DateTime.parse('$period-01'));
+  final asked = named(month.period), next = named(month.billPeriod);
+  return saved ? l10n.consumptionRecordedLaterBill(asked, next) : l10n.consumptionBilledAlready(asked, next);
 }
 
 /// The fields a refusal of the rules names, with its sentence; empty when

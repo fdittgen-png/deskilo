@@ -19,12 +19,15 @@ import 'package:deskilo/features/money/domain/member_account_commands.dart';
 import 'package:deskilo/features/money/domain/price_negotiation.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/presentation/widgets/consumption_sheet.dart';
+import 'package:deskilo/features/money/providers/charge_bill_providers.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../helpers/linked_invoices.dart' show soldTo;
 import '../../helpers/screens/money_screen.dart' show pumpMoney;
 import '../../helpers/test_clock.dart' show kTestPeriod;
 
@@ -77,6 +80,16 @@ class _FlakyTerms extends DemoCommercialTerms {
     if (fails) throw StateError('the deal could not be read');
     return super.fetchPriceNegotiation(memberId);
   }
+}
+
+/// A Demo store in which the running month of the signed-in person is billed.
+DemoMoney _billedMoney() => _money()..invoices.add(soldTo('member-1').copyWith(period: kTestPeriod, kind: InvoiceKind.usage));
+
+/// The sentence of the running month and the bill of the next one.
+String _goesOn() {
+  final month = DateTime.parse('$kTestPeriod-01');
+  String named(DateTime m) => DateFormat.yMMMM('en').format(m);
+  return '${named(month)} is billed already. This goes onto the bill for ${named(DateTime(month.year, month.month + 1))}.';
 }
 
 Future<void> _openSheet(WidgetTester tester) async {
@@ -158,6 +171,31 @@ void main() {
     await _choose(tester, 'Coffee — €1.50');
     await _submit(tester);
     expect(money.recordedServiceCharges.single.period, DateFormat('yyyy-MM').format(before));
+  });
+
+  testWidgets('a month that is billed already is said before saving, with the bill that takes the entry', (tester) async {
+    final money = _billedMoney();
+    await pumpMoney(tester, money: money, events: money.eventRepository);
+    await _openSheet(tester);
+    expect(find.byKey(const ValueKey('consumption-billed-already')), findsOneWidget);
+    expect(find.text(_goesOn()), findsOneWidget);
+    await _choose(tester, 'Coffee — €1.50');
+    await _submit(tester);
+    expect(find.textContaining(RegExp(r'^Recorded, .* so this goes onto the bill for ')), findsOneWidget, reason: 'the saving says it too');
+    expect(money.recordedServiceCharges.single.period, kTestPeriod, reason: 'the month asked for is sent, the server decides');
+  });
+
+  testWidgets('an answer that cannot be read says nothing of a month, and the saving tells it', (tester) async {
+    final money = _billedMoney();
+    await pumpMoney(tester, money: money, events: money.eventRepository, extraOverrides: [
+      chargeMonthProvider.overrideWith((ref, asked) => throw StateError('unreadable')),
+    ]);
+    await _openSheet(tester);
+    expect(find.byKey(const ValueKey('consumption-billed-already')), findsNothing);
+    await _choose(tester, 'Coffee — €1.50');
+    await _submit(tester);
+    expect(money.recordedServiceCharges, hasLength(1));
+    expect(find.textContaining(RegExp(r'^Recorded, .* so this goes onto the bill for ')), findsOneWidget);
   });
 
   testWidgets('the deal in force is the price shown and the price filed', (tester) async {

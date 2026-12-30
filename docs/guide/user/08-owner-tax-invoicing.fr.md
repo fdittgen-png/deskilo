@@ -1182,6 +1182,8 @@ Le mois qui vient de s'achever a des clients encore à facturer, et vous les fac
 - Une information qui manque à votre entreprise est dite une seule fois, en haut, avec un seul **Compléter** ; rien n'est émis tant qu'elle manque.
 - Ce qui n'a pas été fait reste dans **À faire**, et **Réessayer pour celles-ci** réessaie sans rien émettre deux fois.
 - Qui est parti figure aussi dans la liste, avec « Était membre jusqu'en » et le mois, jusqu'à ce que son dernier mois soit facturé. Ce qui est facturé pour ce mois : [Mettre fin à une adhésion](help:user.members.leaving).
+- **Sur aucune facture** n’apparaît au-dessus de la liste que tant qu’un montant accepté après l’envoi d’une facture ne figure sur aucune. **Mettre sur la facture de** suivi du mois le fait pour une entrée, et un bouton pour toutes celles qui sont sûres. Le jour reste, et rien n’est facturé deux fois.
+- Une entrée **À vérifier** figure peut-être déjà sur la facture de son mois : regardez d’abord cette facture. Quand un geste ne suffit pas, la ligne dit pourquoi : aucune autre facture ne viendra pour une personne partie, ou les comptes de ce jour sont clos.
 - **Voir la proforma** montre la facture d'un client avant qu'elle n'existe.
 
 **Voir aussi:** [L'écran Facturation](help:user.invoicing.hub) · [Rembourser un avoir](help:user.invoicing.refunds)

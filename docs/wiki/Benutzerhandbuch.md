@@ -3381,7 +3381,8 @@ Sie möchten sehen, was der Raum noch schuldet, und erfassen, was bezahlt wurde.
 **Schritte**
 
 1. Öffnen Sie in **Einkäufe** den Reiter **Zu zahlen**, oder öffnen Sie [Geld](https://fdittgen-png.github.io/deskilo/#/money/cash) und tippen Sie auf **Zu zahlen**.
-2. Lesen Sie **Lieferanten geschuldet** für genehmigte Rechnungen und **Den Mitgliedern geschuldet** für die Erstattungen genehmigter Belege.
+2. Lesen Sie **Lieferanten geschuldet** für genehmigte Rechnungen und **Den Mitgliedern geschuldet** für die Erstattungen genehmigter Belege. Die älteste Fälligkeit steht zuerst, und die Summe zählt alles Offene. Ein teilweise bezahlter Einkauf zeigt den Rest neben dem ganzen Betrag.
+   - **Bezahlt**, darunter, öffnet die schon bezahlten Einkäufe, den zuletzt bezahlten zuerst, jeden mit seinem Zahlungstag.
 3. Tippen Sie in einer Zeile auf **Zahlung erfassen**. Geben Sie den **Gezahlter Betrag**, das Datum (**Bezahlt am**), die **Zahlungsart** und, wenn Sie möchten, eine **Referenz (optional)** ein.
 4. Für ein Mitglied, das dem Raum ebenfalls Geld schuldet, tippen Sie stattdessen auf **Mit einer Rechnung verrechnen**. Wählen Sie die **Rechnung**: Die Forderung begleicht diese offene Rechnung, statt ausgezahlt zu werden.
 5. Um eine Lieferantengutschrift anzuwenden, tippen Sie bei der Gutschrift auf **Auf die Rechnung anwenden**. Wie Sie eine eingeben: siehe [Die Gutschrift eines Lieferanten erfassen](#die-gutschrift-eines-lieferanten-erfassen).
@@ -3389,7 +3390,7 @@ Sie möchten sehen, was der Raum noch schuldet, und erfassen, was bezahlt wurde.
 **Gut zu wissen**
 
 - Erfassen Sie nur Geld, das tatsächlich gezahlt wurde. Die Zahlung wird von Ihnen gemeldet; die Bank bestätigt sie nicht.
-- Eine falsche Zahlung wird nie gelöscht. Tippen Sie auf **Stornieren** und nennen Sie den Grund. Eine Zahlung, die schon einer Rechnung zugeordnet ist, kann nicht storniert werden.
+- Eine falsche Zahlung wird nie gelöscht. Öffnen Sie **Bezahlt** und tippen Sie auf den Einkauf. Tippen Sie auf **Stornieren** und nennen Sie den Grund. Eine Zahlung, die schon einer Rechnung zugeordnet ist, kann nicht storniert werden. Er steht dann wieder unter den offenen.
 - Eine Verrechnung lässt Umsatz und Umsatzsteuer der Rechnung unverändert; nur ihre Zahlung wird erklärt.
 - Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten, auch für eine gesperrte oder bezahlte, und nimmt nie mehr zurück, als die Rechnung berechnet hat. Was über den offenen Betrag hinausgeht, schuldet der Lieferant Ihnen: siehe [Wo eine Lieferantenrechnung steht](#wo-eine-lieferantenrechnung-steht). Eine andere Person als die, die sie erfasst hat, wendet sie an, und eine andere Person als das Mitglied, dem sie zusteht, bezahlt, verrechnet oder storniert eine Erstattung, außer es kann sonst niemand oder der Betrag liegt unter dem der Einstellung **Eine Person darf Rechnungen allein genehmigen unter**. Dieser Betrag gilt in der Währung des Raums; eine Erstattung oder Gutschrift in einer anderen Währung zählt mit dem Wechselkurs, den eine andere Person dafür erfasst hat.
 - In den Einstellungen des Raums bedeutet **Eine zweite Person erfasst Zahlungen ab**: Eine Zahlung ab diesem Betrag kann nicht von der Person erfasst werden, die die bezahlte Rechnung genehmigt hat. Ein Betrag in einer anderen Währung zählt mit dem Wechselkurs, den eine andere Person dafür erfasst hat; sonst erfasst eine andere Person die Zahlung. 0 schaltet die Regel aus. Kann nur die genehmigende Person Zahlungen erfassen, erfasst sie sie selbst, und das bleibt in den Ereignissen.
@@ -8996,6 +8997,7 @@ Sie verkaufen etwas, das kein Sitzplatz ist: ein Schließfach, Drucken, Kaffee. 
 - Hat jemand anderes dasselbe Feld einer Leistung geändert, während Sie sie geöffnet hatten, wird nichts überschrieben: Das Formular nennt unter dem Feld, was jetzt gespeichert ist und was Sie gesehen haben, und Sie übernehmen diesen Wert oder behalten Ihren.
 - Eine Leistung, die aus einem Bestand stammt, zeigt, wie viele noch übrig sind, oder **Ausverkauft**.
 - Um eine für ein Mitglied zu erfassen, nutzen Sie **Leistung hinzufügen** auf seiner Seite. Wählen Sie die Leistung und die Menge; die Schaltfläche nennt den Betrag. Es gilt der laufende Monat; mit **Anderer Monat** gehen Sie zurück.
+- Ist der Monat schon abgerechnet, sagt es das Formular vor dem Speichern: „Januar ist schon abgerechnet. Das kommt auf die Rechnung für Februar.“ Der Eintrag behält den Tag, an dem die Leistung genommen wurde, und dieser Tag steht auf der Rechnung.
 - **Auf unserer öffentlichen Seite zeigen**: Die öffentliche Seite, ihre Karte in Entdecken und die Suche nach Leistungen zeigen die ersten 12 öffentlichen Leistungen, in der Reihenfolge der Leistungsliste (Kategorie, dann Name). Die Liste nennt, wie viele Leistungen öffentlich sind, und markiert die, die die Seite nicht zeigt.
 - **Vergleichsbedingungen**: Ist eine Leistung öffentlich, geben Sie an, wofür der Preis gilt, was sie bietet, für wie viele Personen, wer sie nutzen darf und welche Gebühren hinzukommen. Besucher vergleichen ihren Preis nur dann mit dem eines anderen Ortes, wenn jede dieser Angaben gemacht ist, in derselben Währung; eine Angabe auf **Nicht angegeben** zeigt die Leistung für sich, nie in einer Rangfolge.
 
@@ -10419,6 +10421,8 @@ Im gerade beendeten Monat sind noch Kunden abzurechnen, und Sie stellen ihre Rec
 - Fehlt eine Angabe Ihres Betriebs, wird das einmal oben gesagt, mit einem einzigen **Ergänzen**; nichts wird ausgestellt, solange sie fehlt.
 - Was nicht erledigt wurde, bleibt in **Zu tun**, und **Für diese wiederholen** versucht es erneut, ohne etwas doppelt auszustellen.
 - Auch wer gegangen ist, steht in der Liste, mit „War Mitglied bis“ und dem Monat, bis der letzte Monat berechnet ist. Was dafür berechnet wird: [Eine Mitgliedschaft beenden](#eine-mitgliedschaft-beenden).
+- **Noch auf keiner Rechnung** erscheint über der Liste nur, solange etwas auf keiner Rechnung steht, das nach der Rechnung angenommen wurde. **Auf die Rechnung für** mit dem Monat erledigt es für einen Eintrag, eine Schaltfläche für alle eindeutigen. Der Tag bleibt, und nichts wird doppelt berechnet.
+- Ein Eintrag **Zu prüfen** steht vielleicht schon auf der Rechnung seines Monats: Sehen Sie zuerst dort nach. Wo ein Tipp nicht reicht, nennt die Zeile den Grund: Für jemanden, der gegangen ist, kommt keine weitere Rechnung, oder die Bücher dieses Tages sind geschlossen.
 - **Proforma ansehen** zeigt die Rechnung eines Kunden, bevor es sie gibt.
 
 **Siehe auch:** [Der Bildschirm Rechnungsstellung](#der-bildschirm-rechnungsstellung) · [Eine Gutschrift auszahlen](#eine-gutschrift-auszahlen)

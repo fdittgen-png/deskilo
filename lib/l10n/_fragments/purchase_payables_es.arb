@@ -58,5 +58,14 @@
   "purchasesClaimsTitle": "Reembolso",
   "@purchasesClaimsTitle": {
     "description": "#2574 purchase payables"
-  }
+  },
+  "toPayTotal": "Queda por pagar: {amount}",
+  "toPayTotalHeld": "Queda por pagar: {amount}, de ellos {held} en espera",
+  "toPayTotalUnknown": "Total en {currency} desconocido: no se pudo leer un importe",
+  "toPayOfWhole": "de {amount}",
+  "toPayPaidHeading": "Pagado",
+  "toPayPaidEmpty": "Todavía no se ha pagado nada.",
+  "toPayPaidTo": "Pagado a {name}",
+  "toPayShown": "Se muestran {shown} de {total}",
+  "toPayNotRead": "No leído"
 }

@@ -27,14 +27,16 @@ import '../../../../core/ui/kit/records_table.dart';
 import '../../domain/money_tool_rights.dart';
 import '../../domain/party_link.dart';
 import '../../domain/purchase.dart';
+import '../../domain/supplier_balance.dart';
 import '../../domain/supplier_party_link.dart' show billingCustomersManagePermission;
 import '../../domain/supplier_standing.dart';
 import '../../providers/purchase_providers.dart';
+import '../../providers/supplier_balance_provider.dart';
 import '../../providers/supplier_providers.dart';
 import '../widgets/party_link_card.dart';
+import '../widgets/purchase_payables.dart';
 import '../widgets/recurring_cost_form.dart';
 import '../widgets/supplier_party_member_card.dart';
-import '../widgets/supplier_payables_view.dart';
 import '../widgets/suppliers_sheet.dart';
 import 'purchases_desk.dart';
 
@@ -90,16 +92,11 @@ class SuppliersDesk extends ConsumerWidget {
           const <PurchaseSummary>[],
       year: ref.watch(clockProvider).now().year,
     );
-    // What each supplier is still owed, per currency; null while unread.
-    final payables = ref
-        .watch(payablesProvider(workspaceId))
-        .value; // empty-ok: an unread payable leaves the open column empty
+    // What each supplier is still owed, per currency, as the server sums it over every open bill.
+    final balances = ref.watch(supplierBalancesProvider(workspaceId)).settledRead;
     final open = <String, Map<String, int>>{};
-    for (final p in payables ?? const <PayableRow>[]) {
-      final o = p.obligation;
-      if (o.creditorKind != CreditorKind.supplier) continue;
-      final byCurrency = open[o.creditorId] ??= {};
-      byCurrency[o.currency] = (byCurrency[o.currency] ?? 0) + o.remainingCents;
+    for (final b in balances.value ?? const <SupplierBalance>[]) { // empty-ok: the column says that it was not read
+      (open[b.supplierId] ??= {})[b.currency] = b.remainingCents;
     }
     return RecordsTable<Supplier>(
       tableId: 'suppliers',
@@ -157,6 +154,9 @@ class SuppliersDesk extends ConsumerWidget {
           cell: (_, s) => Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
+              // what could not be read is said, never left blank like nothing owed
+              // #4414 kept: one cell of a row; the banner would stand in every row
+              if (canOpen && balances.hasError) Text(l.toPayNotRead),
               for (final e in (open[s.id] ?? const <String, int>{}).entries)
                 if (e.value > 0)
                   Text(format.moneyIn(e.key).formatMinor(e.value)),
@@ -271,7 +271,7 @@ class SupplierRecord extends ConsumerWidget {
                     keyName: 'supplier-recurring',
                     facts: () => (supplierId: supplier.id, title: supplier.name, amountCents: null, startsOn: null),
                   ),
-                SupplierPayablesView(
+                PurchasePayablesView(
                   workspaceId: workspaceId,
                   supplierId: supplierId,
                   canPay: held.contains(purchasePayPermission),

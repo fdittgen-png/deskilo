@@ -20146,6 +20146,12 @@ abstract class AppLocalizations {
   /// **'Add service for {name}'**
   String consumptionAddForMember(String name);
 
+  /// Under the month of a service, before it is saved: the bill of that month is made already. Month names with their year.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} is billed already. This goes onto the bill for {next}.'**
+  String consumptionBilledAlready(String month, String next);
+
   /// The button of the sheet that adds a service, switched off, while none is chosen; also the hint in the list of services.
   ///
   /// In en, this message translates to:
@@ -20169,6 +20175,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Consumption recorded — waiting for confirmation.'**
   String get consumptionRecorded;
+
+  /// Said after a service was filed for a month that has its bill; the months arrive formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded, waiting for confirmation. {month} is billed already, so this goes onto the bill for {next}.'**
+  String consumptionRecordedLaterBill(String month, String next);
 
   /// #1449 consumption_refusals
   ///
@@ -32010,6 +32022,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} ×{quantity} — {amount}'**
   String eventServiceChargeTitle(String name, int quantity, String amount);
+
+  /// Behind a recorded service in the list of entries, when the bill of its own month had gone out: its day and the month that bills it.
+  ///
+  /// In en, this message translates to:
+  /// **'taken on {day}, on the bill for {month}'**
+  String eventServiceLaterBill(String day, String month);
 
   /// the account entry of whoever teaches: the session was called off at its check time, too few people booked
   ///
@@ -56537,6 +56555,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Who takes the appointments: {names}'**
   String localSlotWhoTreats(String names);
+
+  /// Under a charge that the bill of its month may hold in other words.
+  ///
+  /// In en, this message translates to:
+  /// **'To be checked: look at the bill of that month first.'**
+  String get looseChargeCheck;
+
+  /// Under a charge whose month is closed in the books.
+  ///
+  /// In en, this message translates to:
+  /// **'The books of that day are closed. Reopen them to put this onto the next bill.'**
+  String get looseChargeClosed;
+
+  /// Under a charge of somebody who gets no later bill.
+  ///
+  /// In en, this message translates to:
+  /// **'No later bill comes for this person. Correct the last bill to add it.'**
+  String get looseChargeLeft;
+
+  /// One charge of the card: person, what, day, amount; the day and the amount arrive formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{member}: {what}, {day}, {amount}'**
+  String looseChargeLine(String member, String what, String day, String amount);
+
+  /// Button on one charge: puts it onto the next bill, whose month it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Put on the bill for {month}'**
+  String looseChargeMove(String month);
+
+  /// What the card lists and that nothing is moved by itself.
+  ///
+  /// In en, this message translates to:
+  /// **'These were accepted, but the bill of their month does not hold them. Nothing moves until you put it onto the next bill.'**
+  String get looseChargesIntro;
+
+  /// Button for all charges that are surely on no bill.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Put 1 on the next bill} other{Put all {count} on the next bill}}'**
+  String looseChargesMoveAll(int count);
+
+  /// Said after the action.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 goes onto the next bill.} other{{count} go onto the next bill.}}'**
+  String looseChargesMoved(int count);
+
+  /// Said when the list changed in between and nothing was left to move.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was moved: the list has changed.'**
+  String get looseChargesNoneMoved;
+
+  /// The action failed without a known reason.
+  ///
+  /// In en, this message translates to:
+  /// **'This could not be put onto the next bill. Please try again.'**
+  String get looseChargesNotMoved;
+
+  /// Title of the card on the invoicing page: accepted charges that no bill holds.
+  ///
+  /// In en, this message translates to:
+  /// **'On no bill yet'**
+  String get looseChargesTitle;
 
   /// Invoice page: opens the customer's record, where the missing e-mail address is entered
   ///
@@ -124446,6 +124530,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{first} — {second}'**
   String titleDashDetail(String first, String second);
+
+  /// In the column of what a supplier is still owed when the amount could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Not read'**
+  String get toPayNotRead;
+
+  /// Below what is left of a purchase paid in part: its whole amount, which arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'of {amount}'**
+  String toPayOfWhole(String amount);
+
+  /// Below that heading when no purchase is paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has been paid yet.'**
+  String get toPayPaidEmpty;
+
+  /// Heading of the purchases nothing is left to pay of; it is closed at first.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get toPayPaidHeading;
+
+  /// Title of a paid purchase: the supplier or member who got the money.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid to {name}'**
+  String toPayPaidTo(String name);
+
+  /// Above the button that loads more of a list: how many rows are shown and how many there are. The numbers are a place in the list, as in 'page 1 of 3', with no noun to agree with. [not a count: shown, total]
+  ///
+  /// In en, this message translates to:
+  /// **'{shown} of {total} shown'**
+  String toPayShown(int shown, int total);
+
+  /// What all open purchases of one kind of creditor and one currency leave to pay together, below the heading of the group. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to pay: {amount}'**
+  String toPayTotal(String amount);
+
+  /// The same total when a part of it is on hold and cannot be paid yet. Both amounts arrive formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to pay: {amount}, {held} of it on hold'**
+  String toPayTotalHeld(String amount, String held);
+
+  /// Instead of the total of one currency when the amount of a purchase in it is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Total in {currency} not known: an amount could not be read'**
+  String toPayTotalUnknown(String currency);
 
   /// #2359: ukFacilitiesPackage
   ///
