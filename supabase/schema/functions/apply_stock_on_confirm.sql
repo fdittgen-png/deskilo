@@ -51,7 +51,7 @@ begin
       select inventory_unit into v_unit from public.services where id = v_service_id;
       perform public.stock_apply_lines(new.workspace_id, new.actor_member_id, new.id, jsonb_build_array(jsonb_build_object(
           'item_id', v_service_id, 'from', public.stock_place(new.workspace_id, 'supplier'), 'to', public.stock_place(new.workspace_id, 'warehouse'),
-          'quantity', v_qty::text)), 'receipt', now(), jsonb_build_object('event_id', new.id), 'bridge');
+          'quantity', v_qty::text)), 'receipt', public.business_now(new.workspace_id), jsonb_build_object('event_id', new.id), 'bridge');
     end if;
     update public.events
        set payload = payload || jsonb_build_object('supply',
@@ -77,7 +77,7 @@ begin
       perform 1 from public.services s where s.id = v_service_id for update;
       perform public.stock_apply_lines(new.workspace_id, new.actor_member_id, new.id,
         public.charge_goods_lines(new.workspace_id, v_service_id, v_main, v_qty),
-        'sale', now(), jsonb_build_object('event_id', new.id), 'bridge');
+        'sale', public.business_now(new.workspace_id), jsonb_build_object('event_id', new.id), 'bridge');
     elsif not v_ledger then
       update public.services
          set stock = case when public.stock_initialized(new.workspace_id) then stock else greatest(0, stock - v_qty) end

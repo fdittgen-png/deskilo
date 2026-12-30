@@ -46,6 +46,6 @@ AS $function$
     left join public.counter_day_closes c on c.workspace_id = r.workspace_id and c.id = s.day_close_id
     cross join lateral (select (r.finalized_at at time zone p_tz)::date as day,
                                ((coalesce(o.finalized_at, r.finalized_at) at time zone p_tz)::date + 1)::timestamp at time zone p_tz as over) d
-    cross join lateral (select case when s.id is not null then c.created_datetime when d.over <= now() then d.over end as at) f
+    cross join lateral (select case when s.id is not null then c.created_datetime when d.over <= public.business_now(p_workspace_id) then d.over end as at) f
    where r.kind in ('sale', 'correction');
 $function$

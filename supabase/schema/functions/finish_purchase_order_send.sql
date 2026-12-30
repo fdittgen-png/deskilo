@@ -22,11 +22,11 @@ begin
   end if;
   update public.purchase_order_sends
      set state = p_outcome, provider_id = left(coalesce(p_provider_id, ''), 200),
-         reason = left(coalesce(p_reason, ''), 300), finished_at = now()
+         reason = left(coalesce(p_reason, ''), 300), finished_at = now() -- real time: the end of an attempt to send
    where id = v_send.id;
   if p_outcome = 'accepted' then
     update public.purchase_orders
-       set state = 'sent', sent_at = now(), sent_via = 'email', revision = revision + 1
+       set state = 'sent', sent_at = public.business_now(s.workspace_id), sent_via = 'email', revision = revision + 1
      where id = v_send.order_id and state = 'draft';
   end if;
   return public.purchase_order_send_json(v_send.id);
