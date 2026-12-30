@@ -3,7 +3,7 @@
 // Lives the days of the scenario: one day after the other, on each day one business after the other, each line by the
 // person it belongs to. How a kind of line is done stands in ACTS (acts.mjs); a kind that has no way there yet is
 // counted and named at the end, never passed over.
-import { ACTS, wayOf } from './acts.mjs';
+import { ACTS, isDone, wayOf } from './acts.mjs';
 import { chooseDate, enter, openAccount } from './setup.mjs';
 
 /** The minute of the day in "07:15". */
@@ -54,13 +54,14 @@ export async function live(context, plans, days, acts = ACTS) {
   const tally = new Tally();
   for (const { date, id, lines } of days) {
     const plan = plans.find((p) => p.id === id);
-    const ready = (line) => book.of(line.id)?.state === 'done' || wayOf(context, { line, plan, all: lines }, acts);
+    const isIn = (line) => isDone(context, { line, plan }, acts);
+    const ready = (line) => isIn(line) || wayOf(context, { line, plan, all: lines }, acts);
     // a payment has a way only once its invoice is there, so what is open is asked again when its turn comes
-    if (!lines.some((line) => book.of(line.id)?.state !== 'done' && ready(line))) {
+    if (!lines.some((line) => !isIn(line) && ready(line))) {
       for (const line of lines) tally.add(line.kind, ready(line) ? 'done' : 'open');
       continue;
     }
-    const todo = lines.filter((line) => book.of(line.id)?.state !== 'done');
+    const todo = lines.filter((line) => !isIn(line));
     let done = lines.length - todo.length;
     for (const line of lines) if (!todo.includes(line)) tally.add(line.kind, 'done');
     await context.giveWay();

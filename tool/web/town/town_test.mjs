@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { wayOf } from './acts.mjs';
+import { ACTS, isDone, wayOf } from './acts.mjs';
 import { Book, homeOf, keepCopy } from './book.mjs';
 import { daysOf, live, minuteOf, Tally } from './days.mjs';
 import { giveWay, overdue } from './others.mjs';
@@ -463,4 +463,16 @@ test('hours without a price have no way through the page of a project, which ref
   const plan = (rate) => ({ id: 'BA', owner: { id: 'P001' }, outfit: { projects: [{ name: 'Oven', basis: ['Payroll'], team: [], rate }] } });
   assert.ok(recordsHours({ file }, { line, plan: plan('65') }));
   assert.ok(!recordsHours({ file }, { line, plan: plan(undefined) }));
+});
+
+test('who joined is not done before they are let in and their two records are one', () => {
+  const states = new Map([['E1', 'done']]);
+  const book = { of: (id) => (states.has(id) ? { state: states.get(id) } : undefined) };
+  const the = { line: { id: 'E1', kind: 'Join', party: 'Ada' }, plan: { outfit: { customers: [{ name: 'Ada' }] } } };
+  assert.ok(!isDone({ book }, the, ACTS));
+  states.set('E1/in', 'done').set('E1/one', 'failed');
+  assert.ok(!isDone({ book }, the, ACTS));
+  assert.ok(isDone({ book }, { ...the, plan: { outfit: { customers: [] } } }, ACTS)); // nobody has a record of them
+  states.set('E1/one', 'done');
+  assert.ok(isDone({ book }, the, ACTS));
 });

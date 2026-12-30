@@ -26,6 +26,16 @@ export function wayOf(context, the, acts = ACTS) {
   return typeof way === 'function' ? way : way.find(({ can }) => can(context, the))?.act ?? null;
 }
 
+/**
+ * Whether the book of [context] has [line] of the business of [plan] with all its parts: an act of several parts names
+ * those after its first, and a run that was stopped between two of them goes on with the next.
+ */
+export const isDone = ({ book }, { line, plan }, acts = ACTS) => book.of(line.id)?.state === 'done'
+  && (acts[line.kind]?.parts?.({ line, plan }) ?? []).every((part) => book.of(line.id + part)?.state === 'done');
+
+/** Whether [plan] has a customer from its file with the name that [line] says; who joins gets that record too. */
+const isCustomer = ({ line, plan }) => !!plan.outfit?.customers?.some((c) => c.name === line.party);
+
 /** Each kind that has a way, with what is done for one of its lines: one act, or the first of several that can do it. */
 export const ACTS = {
   PO: [{ can: ({ file }, { line }) => !!goodsOf(file, line), act: order }],
@@ -52,7 +62,7 @@ export const ACTS = {
     const code = await codeOf(context, await ownerOf(context, plan), plan);
     await join(context, who, plan.name, code, line.id);
     await letIn(context, await ownerOf(context, plan), plan, 1, line.id + '/in');
-    if (plan.outfit.customers.some((c) => c.name === line.party)) {
+    if (isCustomer({ line, plan })) {
       await joinRecords(context, await ownerOf(context, plan), who, line.id + '/one');
     }
   },
@@ -60,3 +70,5 @@ export const ACTS = {
   /** The owner sells the member the pass with as many half-days as the line says; its bill may have sold it already. */
   Pass: sellPass,
 };
+/** The owner lets them in, and joins their two records. */
+ACTS.Join.parts = (the) => ['/in', ...(isCustomer(the) ? ['/one'] : [])];
