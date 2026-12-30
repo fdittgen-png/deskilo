@@ -111,6 +111,8 @@ signed-out on  /money/expense-categories -> /auth
 signed-out on  /money/fee-statements -> /auth
 signed-out on  /money/fee-statements/:supplierId -> /auth
 signed-out on  /money/guest-passes -> /auth
+signed-out on  /money/online-payments -> /auth
+signed-out on  /money/online-payments/:id -> /auth
 signed-out on  /money/orders -> /auth
 signed-out on  /money/orders/:id -> /auth
 signed-out on  /money/orders/:id/edit -> /auth
@@ -371,6 +373,8 @@ signed-out off /money/expense-categories -> /auth
 signed-out off /money/fee-statements -> /auth
 signed-out off /money/fee-statements/:supplierId -> /auth
 signed-out off /money/guest-passes -> /auth
+signed-out off /money/online-payments -> /auth
+signed-out off /money/online-payments/:id -> /auth
 signed-out off /money/orders -> /auth
 signed-out off /money/orders/:id -> /auth
 signed-out off /money/orders/:id/edit -> /auth
@@ -631,6 +635,8 @@ no-space on  /money/expense-categories -> /me
 no-space on  /money/fee-statements -> /me
 no-space on  /money/fee-statements/:supplierId -> /me
 no-space on  /money/guest-passes -> /me
+no-space on  /money/online-payments -> /me
+no-space on  /money/online-payments/:id -> /me
 no-space on  /money/orders -> /me
 no-space on  /money/orders/:id -> /me
 no-space on  /money/orders/:id/edit -> /me
@@ -891,6 +897,8 @@ no-space off /money/expense-categories -> /me
 no-space off /money/fee-statements -> /me
 no-space off /money/fee-statements/:supplierId -> /me
 no-space off /money/guest-passes -> /me
+no-space off /money/online-payments -> /me
+no-space off /money/online-payments/:id -> /me
 no-space off /money/orders -> /me
 no-space off /money/orders/:id -> /me
 no-space off /money/orders/:id/edit -> /me
@@ -1151,6 +1159,8 @@ member on  /money/expense-categories -> /reserve
 member on  /money/fee-statements -> /reserve
 member on  /money/fee-statements/:supplierId -> /reserve
 member on  /money/guest-passes -> /reserve
+member on  /money/online-payments -> /reserve
+member on  /money/online-payments/:id -> (open)
 member on  /money/orders -> /money
 member on  /money/orders/:id -> /money
 member on  /money/orders/:id/edit -> /money
@@ -1411,6 +1421,8 @@ member off /money/expense-categories -> /messages
 member off /money/fee-statements -> /messages
 member off /money/fee-statements/:supplierId -> /messages
 member off /money/guest-passes -> /messages
+member off /money/online-payments -> /messages
+member off /money/online-payments/:id -> /messages
 member off /money/orders -> /messages
 member off /money/orders/:id -> /messages
 member off /money/orders/:id/edit -> /messages
@@ -1671,6 +1683,8 @@ admin on  /money/expense-categories -> /calendar
 admin on  /money/fee-statements -> /calendar
 admin on  /money/fee-statements/:supplierId -> /calendar
 admin on  /money/guest-passes -> /money
+admin on  /money/online-payments -> (open)
+admin on  /money/online-payments/:id -> (open)
 admin on  /money/orders -> /money
 admin on  /money/orders/:id -> /money
 admin on  /money/orders/:id/edit -> /money
@@ -1932,6 +1946,8 @@ admin off /money/expense-categories -> /messages
 admin off /money/fee-statements -> /messages
 admin off /money/fee-statements/:supplierId -> /messages
 admin off /money/guest-passes -> /messages
+admin off /money/online-payments -> /messages
+admin off /money/online-payments/:id -> /messages
 admin off /money/orders -> /messages
 admin off /money/orders/:id -> /messages
 admin off /money/orders/:id/edit -> /messages
@@ -2192,6 +2208,8 @@ owner on  /money/expense-categories -> (open)
 owner on  /money/fee-statements -> /calendar
 owner on  /money/fee-statements/:supplierId -> /calendar
 owner on  /money/guest-passes -> /money
+owner on  /money/online-payments -> (open)
+owner on  /money/online-payments/:id -> (open)
 owner on  /money/orders -> /money
 owner on  /money/orders/:id -> /money
 owner on  /money/orders/:id/edit -> /money
@@ -2453,6 +2471,8 @@ owner off /money/expense-categories -> /messages
 owner off /money/fee-statements -> /messages
 owner off /money/fee-statements/:supplierId -> /messages
 owner off /money/guest-passes -> /messages
+owner off /money/online-payments -> /messages
+owner off /money/online-payments/:id -> /messages
 owner off /money/orders -> /messages
 owner off /money/orders/:id -> /messages
 owner off /money/orders/:id/edit -> /messages

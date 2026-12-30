@@ -213,6 +213,7 @@ const List<DeskWalkPage> deskWalkPages = [
   ('/money/payments', PageKind.records, 'money', 'payments'),
   // the refunds, disputes and fees a payment provider reported
   ('/money/online-payments', PageKind.records, 'money', 'online-payments'),
+  ('/money/online-payments/pi-walk', PageKind.document, 'money', 'online-payment'),
   // #3627 — my money at the desk: the month a dashboard, the faces tables.
   ('/money?face=statement', PageKind.dashboard, 'money', 'money-month'),
   ('/money?face=invoices', PageKind.records, 'money', 'money-invoices'),

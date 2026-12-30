@@ -5,6 +5,8 @@
 // answer leaves the books, the invoices and the payments list telling one
 // story, and a second confirmation of the same order never credits twice.
 import 'package:deskilo/core/demo/data/money/demo_payment_gateway_repository.dart';
+import 'package:deskilo/features/money/domain/payment_adjustment.dart';
+import 'package:deskilo/features/money/domain/reported_payment.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/demo_outbox_journeys.dart';
@@ -24,7 +26,7 @@ void main() {
         expect(p.reference, startsWith('PAY-'));
         expect(p.createdAt.isAfter(f.seededAt), isFalse);
       }
-      final reversed = intents.singleWhere((p) => p.status == 'reversed');
+      final reversed = intents.firstWhere((p) => p.status == 'reversed');
       expect(reversed.awaitsReview, isTrue);
       expect(reversed.reversedMinor('EUR'), isNotNull);
       expect(reversed.reversedAt, isNotNull);
@@ -36,6 +38,24 @@ void main() {
             f.money.invoiceMatchesStore[i.id]?.paidCents ?? 0,
       ].fold(0, (a, b) => a + b);
       expect(paid, greaterThanOrEqualTo(captured.amountCents));
+    });
+  });
+
+  test('the Demo shows two refunds of 20 and 30 out of 100, an open dispute and one that was won, and says what one was', () async {
+    await withDemoSession((f, outbox, c) async {
+      final gateway = gatewayOf(c);
+      final all = await gateway.fetchPaymentReports('ws-1');
+      final parts = all.singleWhere((p) => p.records.length == 2);
+      expect((parts.paidCents, parts.remainder.goneCents, parts.remainder.leftCents), (10000, 5000, 5000));
+      final states = [for (final p in all) for (final r in p.records) (r.kind, r.state)];
+      expect(states, containsAll([(AdjustmentKind.dispute, AdjustmentState.open), (AdjustmentKind.dispute, AdjustmentState.won)]));
+      final waiting = (await gateway.fetchWaitingReports('ws-1')).count;
+      final now = await gateway.sayWhatItWas(
+        parts.records.first,
+        const AdjustmentStatement(what: AdjustmentWhat.words, sentence: 'a class that did not take place', owes: OwesAgain.no),
+      );
+      expect(now.waiting.length, 1);
+      expect((await gateway.fetchWaitingReports('ws-1')).count, waiting - 1);
     });
   });
 
