@@ -4,7 +4,7 @@
 // (Person.task): a simple item, one bought in boxes and sold in packs, and a shirt in 40 variants. The form grew for the
 // last two, and the first may not cost more for it. What comes before a task is set-up and counts for nothing: the
 // business, the box and the pack among its units, and its dimensions with their values.
-import { createBusiness, newItem, open, openSetting, registerForVat, signIn, startOver, switchOn } from '../ways.mjs';
+import { createBusiness, newItem, open, openSetting, registerForVat, signIn, startOver } from '../ways.mjs';
 
 /** What the goods come in; the code of a unit is what the app keeps it under. */
 const PACKAGES = [{ code: 'box', name: 'Box' }, { code: 'pack', name: 'Pack' }];
@@ -17,9 +17,8 @@ const DIMENSIONS = [
 ];
 const VARIANTS = DIMENSIONS.reduce((all, { values }) => all * values.length, 1);
 
-/** Makes the box and the pack: an item can only be bought or sold in a unit of the business. */
+/** Makes the box and the pack: an item can only be bought or sold in a unit of the business. A new shop has units switched on. */
 async function addPackages(owner, t) {
-  await switchOn(owner, t, ['featureUnitsOfMeasureTitle']);
   for (const { code, name } of PACKAGES) {
     await owner.step('adds the unit "' + name + '"', async (app) => {
       await openSetting(app, t, t('featureUnitsOfMeasureTitle'));
@@ -53,7 +52,8 @@ async function addDimensions(owner, t) {
         await app.fill(t('stockDimensionValue'), value, { nth: -1 });
       }
       await app.tap(t('stockEditSave'));
-      await app.see(values.join(', ')); // the list says it, the closed form does not
+      await app.see(t('stockDimensionAdd')); // the open form hides the list under it
+      await app.see(name);
     });
   }
   await startOver(owner, t);
