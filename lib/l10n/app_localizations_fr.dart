@@ -22625,8 +22625,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exportSheetNameTillBillPayments => 'Factures payées par la caisse';
 
   @override
-  String get exportSheetNameTillCardMatches =>
-      'Encaissements par carte en banque';
+  String get exportSheetNameTillCardMatches => 'Cartes de la caisse en banque';
 
   @override
   String get exportSheetNameTillDepositMatches =>
