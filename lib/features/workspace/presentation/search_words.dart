@@ -129,6 +129,7 @@ String? _featureWordsFromS(AppLocalizations l10n, WorkspaceFeature f) => switch 
   WorkspaceFeature.stockReorder => l10n.searchWordsFunctionStockReorder,
   WorkspaceFeature.subscriptionInvoices => l10n.searchWordsFunctionSubscriptionInvoices,
   WorkspaceFeature.supplyExpenses => l10n.searchWordsFunctionSupplyExpenses,
+  WorkspaceFeature.systemDate => l10n.searchWordsFunctionSystemDate,
   WorkspaceFeature.workingHours => l10n.searchWordsFunctionWorkingHours,
   WorkspaceFeature.workspaceBranding => l10n.searchWordsFunctionWorkspaceBranding,
   _ => null,
