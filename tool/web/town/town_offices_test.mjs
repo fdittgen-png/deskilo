@@ -8,6 +8,8 @@ import { wayOf } from './acts.mjs';
 import { letInByTeacher, roomIn } from './classes.mjs';
 import { bookForClient, lessonIn } from './lessons.mjs';
 import { needsOf } from './needs.mjs';
+import { wordsThrough } from './before.mjs';
+import { noVatOnTop } from './trade.mjs';
 import { setRules } from './rules.mjs';
 import { makeOrder, offerOf, sendQuote } from './quotes.mjs';
 
@@ -55,6 +57,7 @@ test('a quote is written and sent, and its number is kept', async () => {
   assert.equal(known.E1.gave.number, 'QT-2031-0001');
   assert.ok(said.includes('choose invoicingColCustomer Mill'));
   assert.ok(said.includes('fill standaloneInvoiceLinePrice 65.00'));
+  assert.ok(!said.includes('set standaloneInvoiceLineGross'), 'who charges no VAT is not asked');
   assert.ok(said.includes('tap quoteSend'));
 });
 
@@ -111,6 +114,24 @@ test('who stands below the edge of the roster is brought into view before they a
     assert.equal(said.filter((words) => words.startsWith('tap sessionRosterCheckIn')).length, taps);
     assert.equal(!!done.found, !taps);
   }
+});
+
+test('a long statement is read to its end: what stands below the edge counts too', async () => {
+  const pages = [['F1 Ada'], ['F1 Ada', 'F2 Bo'], ['F2 Bo', 'Confirm']];
+  let at = 0;
+  const app = { words: async () => pages[at], sleep: async () => {} }, scroll = async () => { at = Math.min(at + 1, 2); };
+  assert.deepEqual(await wordsThrough(app, scroll, (words) => words.includes('Confirm')), ['F1 Ada', 'F2 Bo', 'Confirm']);
+  at = 0;
+  assert.deepEqual(await wordsThrough(app, scroll, (words) => words.includes('F1 Ada')), ['F1 Ada'], 'it goes no further than it has to');
+});
+
+test('who charges VAT says that the price has it in it, and an amount with VAT on top of it is refused', async () => {
+  const taxed = { ...office, outfit: { ...office.outfit, identity: { vatId: 'FR1' } } };
+  const { said, context } = standIn(['Quote QT-2031-0001', 'Total €2,600.00']);
+  await sendQuote(context, { line: line('E1'), plan: taxed }, async () => context.owner);
+  assert.ok(said.indexOf('set standaloneInvoiceLineGross') > said.indexOf('fill standaloneInvoiceLinePrice 65.00'));
+  assert.doesNotThrow(() => noVatOnTop(['Net €15.00', 'Total €18.00'], 1800));
+  assert.throws(() => noVatOnTop(['Net €18.00', 'Total €21.60'], 1800), /21\.60/);
 });
 
 test('a business without automatic bills has no schedule to switch off, and one with a schedule gets it switched off', async () => {

@@ -7,7 +7,7 @@ import { numbersOf } from './before.mjs';
 import { table } from './reader.mjs';
 import { ownerOf } from './standing.mjs';
 import { Doubt } from './stops.mjs';
-import { documentOf, euros, numberShown } from './trade.mjs';
+import { documentOf, euros, noVatOnTop, numberShown, priceWithVat } from './trade.mjs';
 
 /** The number of a quote or of an order in the words of a page. */
 const NUMBER = /\b[A-Z]{2,}-\d{4}-\d+\b/;
@@ -56,8 +56,10 @@ export async function sendQuote(context, { line, plan }, asOwner = ownerOf) {
       await app.fill(t('standaloneInvoiceLineQuantity'), offer.quantity, { nth: -1 });
       await app.choose(t('standaloneInvoiceLineUnit'), t(offer.unit), { nth: -1 });
       await app.fill(t('standaloneInvoiceLinePrice'), offer.price, { nth: -1 });
+      await priceWithVat(app, t, plan);
       await app.tap(t('quoteSend'));
       await app.see(t('quoteRecordAnswer'));
+      noVatOnTop(await app.words(), Math.round(Number(offer.price) * 100 * Number(offer.quantity)));
       return { number: await newNumber(app) };
     }),
   });
@@ -111,6 +113,7 @@ export async function billProject(context, the) {
       await app.idle();
       await app.tap(t('standaloneInvoicePreview'));
       await app.see(euros(Math.round(Number(doc.EUR) * 100)));
+      noVatOnTop(await app.words(), Math.round(Number(doc.EUR) * 100));
       await app.tap(t('standaloneInvoiceIssue'));
       await app.idle();
       const number = await numberShown(app, t);

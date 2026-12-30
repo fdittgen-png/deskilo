@@ -3,7 +3,7 @@
 // How a business of the town buys, bills and is paid: orders with their goods and bills, bills without goods, invoices,
 // and the payments on the statement of the bank. The amounts are those of the scenario, tax included.
 import { open, readStatement, startOver, typedDate } from '../walk/ways.mjs';
-import { broughtBefore, doubtful, numbersOf, throughStatements } from './before.mjs';
+import { broughtBefore, doubtful, numbersOf, throughStatements, wordsThrough } from './before.mjs';
 import { personIn } from './people.mjs';
 import { table } from './reader.mjs';
 import { ownerOf } from './standing.mjs';
@@ -11,6 +11,19 @@ import { Doubt } from './stops.mjs';
 
 /** The number of an order or of an invoice in the words of a page. */
 const NUMBER = /\b[A-Z]{2,}-\d{4}-\d+\b/;
+
+/** Says in the details of the last line that its price has the VAT in it, as every price of the scenario; who charges none is not asked. */
+export async function priceWithVat(app, t, plan) {
+  if (!plan.outfit?.identity?.vatId) return;
+  await app.tap(t('lineMore'), { nth: -1 });
+  await app.set(t('standaloneInvoiceLineGross'), true, { nth: -1 });
+}
+
+/** Refuses a page whose [words] have the amount [cents] of the scenario with VAT on top of it: the net amount beside it looks right. */
+export function noVatOnTop(words, cents) {
+  const more = euros(Math.round(cents * USUAL_RATE));
+  if (words.some((one) => one.includes(more))) throw new Error('the page says ' + more + ': the VAT was put on top of ' + euros(cents));
+}
 
 /** The usual rate, which the prices of a business that charges VAT have in them. */
 const USUAL_RATE = 1.2;
@@ -229,9 +242,11 @@ export async function invoice(context, { line, plan }) {
       await app.fill(t('standaloneInvoiceLineQuantity'), '1', { nth: -1 });
       await app.choose(t('standaloneInvoiceLineUnit'), t('standaloneUnitPiece'), { nth: -1 });
       await app.fill(t('standaloneInvoiceLinePrice'), Number(doc.EUR).toFixed(2), { nth: -1 });
+      await priceWithVat(app, t, plan);
       if (doc.Due) await app.fill(t('standaloneInvoiceDueDate'), typedDate(doc.Due)); // the scenario has days of its own for some
       await app.tap(t('standaloneInvoicePreview'));
       await app.see(euros(Math.round(Number(doc.EUR) * 100)));
+      noVatOnTop(await app.words(), Math.round(Number(doc.EUR) * 100));
       await app.tap(t('standaloneInvoiceIssue'));
       await app.idle();
       return { number: await numberShown(app, t) };
@@ -310,24 +325,28 @@ export async function match(context, { line, plan, all }) {
   const sure = all.filter((l) => l.kind === 'Bank match' && matches(context, { line: l, plan }));
   const cents = sure.reduce((sum, l) => sum + Math.round(Number(documentOf(file, l).EUR) * 100), 0);
   const id = 'match/' + plan.id + '/' + line.date;
+  const confirm = t('bankSureConfirm', { count: sure.length, total: euros(cents) });
+  /** The words of the statement down to its button, which stands below the payments. */
+  const toButton = (app, owner) => wordsThrough(app, () => context.windows.scroll(owner.who), (words) => words.some((one) => one.includes(confirm)));
   const settled = (l) => t('bankLineMatched', { number: book.of(invoicedBy(file, plan, l).id).gave.number });
   await book.once(id, {
     first: true,
     look: async (known) => {
-      const words = await (await ownerOf(context, plan)).step('looks whether a payment is matched already', async (app) => {
+      const owner = await ownerOf(context, plan);
+      const words = await owner.step('looks whether a payment is matched already', async (app) => {
         // a run that was stopped, or a window that is new, does not stand on the statement any more
         await throughStatements(app, t, (all) => all.some((one) => one.includes(payment(documentOf(file, sure[0]), sure[0].party))));
-        return app.words();
+        return known ? toButton(app, owner) : app.words();
       });
       const there = sure.filter((l) => words.some((said) => said.includes(settled(l))));
       if (known && there.length === sure.length) return { lines: sure.map((l) => l.id) };
-      if (known && !words.some((said) => said.includes(t('bankSureConfirm', { count: sure.length, total: euros(cents) })))) return byHand(line)();
+      if (known && !words.some((said) => said.includes(confirm))) return byHand(line)();
       return there.length ? doubtful(there[0], 'its payment is matched already') : null;
     },
     act: async () => {
       const owner = await ownerOf(context, plan);
       await owner.step('confirms ' + sure.length + ' sure matches', async (app) => {
-        const confirm = t('bankSureConfirm', { count: sure.length, total: euros(cents) });
+        await toButton(app, owner);
         await app.tap(confirm);
         await app.see(t('bankBatchTitle'));
         await app.tap(confirm); // the question's own button says the same

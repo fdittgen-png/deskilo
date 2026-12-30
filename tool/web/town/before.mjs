@@ -23,6 +23,20 @@ export function statementsIn(words) {
   return titles.map((title, i) => ({ title, nth: titles.slice(0, i).filter((one) => one === title).length }));
 }
 
+/**
+ * All words of a page that is longer than its window, read downwards with [scroll] until [there] says that it has what
+ * is looked for, or the end is reached.
+ */
+export async function wordsThrough(app, scroll, there) {
+  const seen = new Set(await app.words());
+  for (let i = 0; i < 8 && !there([...seen]); i++) {
+    await scroll();
+    await app.sleep(500);
+    for (const words of await app.words()) seen.add(words);
+  }
+  return [...seen];
+}
+
 /** Opens the page of the bank and chooses one statement after the other until [there] holds of its words; answers whether it did. */
 export async function throughStatements(app, t, there) {
   await app.press('Escape');
