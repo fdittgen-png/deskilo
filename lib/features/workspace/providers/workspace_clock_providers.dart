@@ -39,7 +39,7 @@ final workspaceClockProvider = FutureProvider.family<({WorkspaceClock clock, Dat
   final (test, _) = linked // the list of the person holds the businesses of their own server only
       ? await ref.watch(currentWorkspaceProvider.selectAsync(seen))
       : await ref.watch(myWorkspacesProvider.selectAsync((all) => seen(all.where((w) => w.id == workspaceId).firstOrNull)));
-  if (!test || !linked && await _waitsToBeLetIn(ref, workspaceId)) return null;
+  if (!test || !linked && !await _letIn(ref, workspaceId)) return null;
   final real = ref.read(realClockProvider);
   try {
     final clock = await ref.watch(workspaceClockRepositoryProvider).read(workspaceId);
@@ -51,16 +51,17 @@ final workspaceClockProvider = FutureProvider.family<({WorkspaceClock clock, Dat
   }
 }, name: 'workspaceClockProvider');
 
-/// Whether the person has joined the business [workspaceId] and is not let in yet: until then the server tells them no date, and what
-/// they send, such as taking their request back, goes out without one. Memberships that cannot be read keep nobody from the date.
-Future<bool> _waitsToBeLetIn(Ref ref, String workspaceId) async {
+/// Whether the business [workspaceId] has let the person in, as the server asks it: until then it tells them no date, and what they
+/// send, such as taking their request back, goes out without one. Right after joining the business is in their list before the
+/// membership is, so one that is not there yet counts as not let in. Memberships that cannot be read keep nobody from the date.
+Future<bool> _letIn(Ref ref, String workspaceId) async {
   try {
     return await ref.watch(
-      myMembershipsProvider.selectAsync((mine) => mine.any((m) => m.workspaceId == workspaceId && m.status == MemberStatus.pending)),
+      myMembershipsProvider.selectAsync((mine) => mine.any((m) => m.workspaceId == workspaceId && const {MemberStatus.active, MemberStatus.paused}.contains(m.status))),
     );
   } on Object catch (error, st) {
     TraceLogger.instance.warn('workspace', 'whether the person waits to be let in is not known', error: error, stackTrace: st);
-    return false;
+    return true;
   }
 }
 

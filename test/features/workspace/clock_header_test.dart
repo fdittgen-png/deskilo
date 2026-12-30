@@ -23,6 +23,10 @@ const _real = Workspace(id: 'real', name: 'R', countryCode: 'FR', currencyCode: 
 /// A test business.
 Workspace _test(String id) => _real.copyWith(id: id, environment: 'dev');
 
+/// The person as a member of [id].
+Member _me(String id, [MemberStatus status = MemberStatus.active]) =>
+    Member(id: 'm-$id', workspaceId: id, userId: 'u', isAdmin: false, isOwner: false, status: status);
+
 /// The clock a server tells for [id], or the failure to tell it.
 class _Clocks implements WorkspaceClockRepository {
   final revisions = <String, int>{};
@@ -70,7 +74,7 @@ void main() {
   late ProviderContainer container;
   setUp(() {
     selected = _real;
-    mine = [];
+    mine = [_me('a'), _me('b')];
     clocks = _Clocks();
     client = SupabaseClient('https://host.example', 'key', authOptions: const AuthClientOptions(autoRefreshToken: false));
     container = ProviderContainer(
@@ -143,16 +147,19 @@ void main() {
 
   test('who waits to be let in is told no date and can still write; let in, they hear it', () async {
     clocks.revisions['a'] = 3;
-    Member me(MemberStatus status) => Member(id: 'm', workspaceId: 'a', userId: 'u', isAdmin: false, isOwner: false, status: status);
-    mine = [me(MemberStatus.pending)];
+    mine = []; // right after joining the business is there before the membership
+    expect(await saidIn(_test('a')), isNull);
+    mine = [_me('a', MemberStatus.pending)];
+    container.invalidate(myMembershipsProvider);
     expect(await saidIn(_test('a')), isNull);
     expect(clocks.asked, isEmpty);
     final headers = <String, String>{}; // of their own write, which leaves and says no date
     await businessDateGate.hold('POST', Uri.parse('https://host.example/rest/v1/rpc/x'), headers, body: () => '{"p_workspace_id":"a"}');
     expect(headers, isEmpty);
-    mine = [me(MemberStatus.active)];
+    mine = [_me('a')];
     container.invalidate(myMembershipsProvider);
     expect(await saidIn(_test('a')), 'a:3');
+    expect(clocks.asked, ['a']);
   });
 
   test('while the date cannot be read the calls say so, and the next answer sets them right', () async {
