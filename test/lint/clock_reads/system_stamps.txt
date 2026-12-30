@@ -25,7 +25,7 @@ business_payables_page_v1 | 4 | -
 business_rest_note | 1 | -
 class_passes_v1 | 1 | -
 class_purchase_terms | 1 | 4
-client_record_access | 2 | 4
+client_record_access_of | 2 | 4
 client_record_anonymised_stamp | 2 | -
 compute_postings | 5 | 2
 configuration_list_export | 1 | -
@@ -53,6 +53,7 @@ customer_statement_items_of | 3 | 2
 customer_statement_moves | 1 | 2
 customer_statement_period_v1 | 1 | 2
 einvoice_account_to_pay | 1 | 2
+einvoice_same_number_as | 1 | -
 einvoice_sweep | 1 | -
 ensure_system_columns | 7 | -
 export_my_data | 6 | -
@@ -68,6 +69,7 @@ interworkspace_refused_back | 2 | -
 invoice_email_send_json | 1 | -
 invoice_email_state_v1 | 1 | -
 invoice_goods_tracks_freeze | 1 | -
+invoice_link_refusal_unsigned | 2 | -
 invoice_match_history_from | 1 | -
 invoice_payment_numbers | 4 | -
 invoice_sale_place | 1 | -
@@ -86,7 +88,7 @@ member_status_days | 2 | 4
 my_blocks | 2 | -
 my_business_capacities_v1 | 2 | 4
 my_favorites | 1 | -
-my_waiting_v1 | 3 | 4
+my_waiting_v1 | 1 | 4
 national_channel_from_transmission | 1 | -
 order_backlog_v1 | 1 | -
 outgoing_payments_guard | 1 | -
@@ -119,8 +121,9 @@ remote_links_v1 | 1 | -
 remote_order_json | 1 | 2
 remote_order_mine | 1 | -
 remote_order_send_v1 | 2 | -
-remote_orders_v1 | 2 | -
-remote_orders_waiting | 1 | 2
+remote_order_waits_since | 1 | -
+remote_orders_v1 | 3 | -
+remote_waiting | 2 | -
 resolve_invoice_email_v1 | 1 | -
 resolve_purchase_order_send_v1 | 1 | -
 resolve_reminder_email_v1 | 1 | -

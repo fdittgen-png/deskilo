@@ -33,7 +33,6 @@ invoice_match_last_day | 1 | 0
 invoice_part_dated | 1 | 1
 invoice_provenance_stamp | 1 | 0
 lease_after_json | 1 | 0
-mark_payment_reversed | 1 | 0
 mark_settlement_review_handled_v1 | 1 | 0
 mark_vat_declaration_submitted | 1 | 0
 match_bank_line_v1 | 1 | 0
@@ -50,6 +49,7 @@ record_invoice_reminder | 1 | 0
 record_member_reimbursement_v1 | 1 | 0
 record_national_channel_acceptance_v1 | 1 | 0
 record_supplier_payment_v1 | 1 | 0
+refuse_einvoice_v1 | 1 | 0
 reject_einvoice | 1 | 0
 release_dunning_hold | 1 | 0
 release_invoice_payment | 1 | 0

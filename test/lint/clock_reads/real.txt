@@ -94,6 +94,7 @@ discard_setup_step_draft | 1
 edit_message | 8
 einvoice_entry_follow_approval | 1
 einvoice_entry_follow_link | 1
+einvoice_inbox_entry_v1 | 1
 einvoice_receive_claim_v1 | 5
 einvoice_receive_finish_v1 | 3
 einvoice_receive_leased | 1
@@ -202,12 +203,13 @@ operator_revoke_installation | 1
 operator_set_federation_key | 1
 outgoing_payments_guard | 1
 party_link_ends_notice | 1
+payment_adjustment_put_v1 | 1
 payment_attempt_notice_end | 1
 payment_claim_charge_state | 1
 payment_intent_claim_open | 1
 payment_reconciliation_begin_v1 | 3
 payment_reconciliation_claim_v1 | 6
-payment_reconciliation_due | 4
+payment_reconciliation_due | 5
 payment_reconciliation_finish_v1 | 4
 payment_reconciliation_tick | 3
 payment_term_profile_retire_v1 | 1
@@ -252,6 +254,7 @@ remote_link_set_state_v1 | 1
 remote_link_told | 3
 remote_link_withdraw_v1 | 1
 remote_links_v1 | 1
+remote_waiting | 1
 remove_account_group_member | 1
 remove_conversation_participant | 1
 request_billing_party_link_by_code_v1 | 2
@@ -278,6 +281,7 @@ revoke_member_badge | 1
 revoke_my_badge | 1
 revoke_my_identity_binding | 1
 revoke_party_link_v1 | 2
+role_change_needs_second | 1
 rollback_deployment | 1
 save_setup_step_draft | 2
 send_inquiry_message_v1 | 2
@@ -297,6 +301,7 @@ set_deskilo_schema_version | 2
 set_einvoice_credentials | 2
 set_einvoice_receiving_v1 | 2
 set_payment_credentials | 2
+set_supplier_told_of_refusals_v1 | 1
 set_workspace_clock_v1 | 2
 set_workspace_visibility | 1
 settlement_poll_claim_v1 | 4

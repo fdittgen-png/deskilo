@@ -16,7 +16,7 @@ class_passes_v1 | 1 | 0
 class_publish_v1 | 1 | 0
 class_reserve_v1 | 1 | 0
 class_visible_v1 | 1 | 0
-client_record_access | 2 | 0
+client_record_access_of | 2 | 0
 client_record_disposal_judge | 1 | 0
 member_roles_released | 1 | 0
 move_session_room_reservation_v1 | 1 | 0

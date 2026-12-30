@@ -119,7 +119,7 @@ ends 'the other hears that it has changed' second 3 'DKT03'
 is 'one change is written down' "select count(*) from public.workspace_clock_changes where workspace_id = '$WS';" 1
 
 # A date is being chosen while somebody makes the business real, and the other way round: never both.
-hold 'read committed' "$(choose "$WS" -15 "$(revision "$WS")")"
+hold 'read committed' "$(choose "$WS" -25 "$(revision "$WS")")"
 beside "$(real "$WS")"
 until_it_waits
 touch "$DIR/go"
@@ -134,7 +134,7 @@ ends 'a business that became real gets no date' second 3 'DKT02'
 is 'none is real and dated' "select string_agg(w.environment || ' ' || (c.workspace_id is not null), ', ' order by w.environment) from public.workspaces w left join public.workspace_clocks c on c.workspace_id = w.id where w.id in ('$WS', '$OTHER');" 'dev true, prod false'
 
 # A day is being run while a date is chosen: the choice was made looking at the day before, so it is refused.
-sql "$(choose "$WS" -11 "$(revision "$WS")")" > /dev/null
+sql "$(choose "$WS" -21 "$(revision "$WS")")" > /dev/null
 ran="select count(*) filter (where counts) || ' ' || count(distinct (day, job)) filter (where counts) || ' ' || count(distinct day) filter (where counts) from public.workspace_clock_days where workspace_id = '$WS';"
 seen=$(revision "$WS")
 hold 'read committed' "$run_day"
