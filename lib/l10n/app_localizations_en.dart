@@ -38571,6 +38571,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meDataWorkspacesTitle => 'Your records in each business';
 
   @override
+  String meDateThere(String date) {
+    return 'Date there: $date';
+  }
+
+  @override
   String get meDemoSessionBadgeHint =>
       'You are exploring a demonstration business. Nothing here leaves this device.';
 
@@ -74856,7 +74861,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get systemDateUnread =>
-      'The date of this test business could not be read.';
+      'The date of this test business is not known yet. Nothing is saved until it is.';
 
   @override
   String systemDateWaiting(int count) {

@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/shell/space_entry.dart';
 import '../../../core/demo/presentation/demo_environment.dart';
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -17,6 +18,7 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/theme/status_colors.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/ui/adaptive/window_class.dart';
+import '../../../core/ui/me_kit/me_business_date.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/domain/member.dart';
 import '../../workspace/domain/workspace.dart';
@@ -124,7 +126,7 @@ class MeSpaceCard extends ConsumerWidget {
     final isProd = space.env.isProduction;
     final environment = demo ? l10n.demoSessionBadge : isProd
         ? null
-        : l10n.meTestBusiness;
+        : [l10n.meTestBusiness, ?businessDateWords(ref, l10n, ref.watch(personalFormatProvider), space.id)].join(' · ');
     final status = _pending
         ? (l10n.meSpacePending)
         : role;

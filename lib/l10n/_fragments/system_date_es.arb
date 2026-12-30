@@ -57,7 +57,8 @@
   "systemDateNone": "Esta empresa tiene la hora real y no se puede elegir una fecha para ella.",
   "systemDateBanner": "Fecha elegida: {moment} · {zone}",
   "systemDateChange": "Cambiar",
-  "systemDateUnread": "No se pudo leer la fecha de esta empresa de prueba.",
+  "systemDateUnread": "La fecha de esta empresa de prueba aún no se conoce. Hasta entonces no se guarda nada.",
   "systemDateLookAgain": "La fecha de esta empresa es ahora {moment}. Revise lo que tiene abierto y guárdelo. Lo que escribió sigue ahí.",
-  "systemDateLooked": "Revisado"
+  "systemDateLooked": "Revisado",
+  "meDateThere": "Fecha allí: {date}"
 }

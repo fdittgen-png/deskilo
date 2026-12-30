@@ -58944,6 +58944,12 @@ abstract class AppLocalizations {
   /// **'Your records in each business'**
   String get meDataWorkspacesTitle;
 
+  /// Me: on a line of a test business that stands on a chosen date, that date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date there: {date}'**
+  String meDateThere(String date);
+
   /// Me, a business card: hint of the badge on a demonstration business (#3555: Me says business; the workspace screens keep demoSessionBadgeHint)
   ///
   /// In en, this message translates to:
@@ -114029,7 +114035,7 @@ abstract class AppLocalizations {
   /// The page and the banner of the chosen date of a test business: The date of this test business could not be read.
   ///
   /// In en, this message translates to:
-  /// **'The date of this test business could not be read.'**
+  /// **'The date of this test business is not known yet. Nothing is saved until it is.'**
   String get systemDateUnread;
 
   /// The page and the banner of the chosen date of a test business: {count, plural, one{one day waits} other{{count} days wait}}

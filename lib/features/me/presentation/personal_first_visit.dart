@@ -118,7 +118,7 @@ bool _sourceFailed(WidgetRef ref, NextCommitment? next) {
   final sessions = window == null
       ? null
       : ref.watch(shownMySessionsProvider(MyReservationsQuery(from: window.from, to: window.to)));
-  final next = composition == null ? null : nextCommitmentOf(composition, now, sessions: sessions);
+  final next = composition == null ? null : nextCommitmentOf(composition, now, sessions: sessions, nowOf: ref.watch(nowOfProvider));
   if (composition == null || next == null || next.reading) {
     return (next: next, fact: null);
   }

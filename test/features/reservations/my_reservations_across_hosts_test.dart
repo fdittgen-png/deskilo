@@ -400,7 +400,7 @@ void main() {
       MyReservationsSelection of(MyReservationsBusiness? business) => MyReservationsSelection(
         composition,
         tab: MyReservationsTab.upcoming,
-        now: at.subtract(const Duration(days: 1)),
+        nowOf: (_) => at.subtract(const Duration(days: 1)),
         business: business,
       );
       expect(of((source: 'inst-a', id: 'ws-a')).entries.map((e) => e.item.id), ['mine']);

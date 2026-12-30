@@ -216,7 +216,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
   Future<void> _open(MeCalendarItem item) async {
     if (item.kind == MeCalendarKind.meeting) return showMeMeetingSheet(context, item.id);
     // #4921 S9 -- seen in Me's peek, as every Me item is; a class to come is changed or left there
-    final ahead = item.kind == MeCalendarKind.attendedClass && item.at.isAfter(ref.read(realClockProvider).now());
+    final ahead = item.kind == MeCalendarKind.attendedClass && item.at.isAfter(ref.read(nowOfProvider)(item.businessId));
     await MePeek.show<void>(
       context,
       builder: (_) => ahead

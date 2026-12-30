@@ -71,7 +71,7 @@ class _Port implements SessionBookingPort {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-Future<(_Port, List<String>)> _pump(WidgetTester tester, List<PersonalWaitingPlace> places, {double width = 390}) async {
+Future<(_Port, List<String>)> _pump(WidgetTester tester, List<PersonalWaitingPlace> places, {double width = 390, Map<String, BusinessMoment> dated = const {}}) async {
   tester.view.physicalSize = Size(width, 800);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -81,6 +81,7 @@ Future<(_Port, List<String>)> _pump(WidgetTester tester, List<PersonalWaitingPla
     ProviderScope(
       overrides: [
         clockProvider.overrideWithValue(FixedClock(_now)), realClockProvider.overrideWithValue(FixedClock(_now)),
+        datedBusinessesProvider.overrideWithValue(dated),
         mySessionBookingPortProvider.overrideWith((ref, source) {
           hosts.add(source.installationId);
           return port;
@@ -120,9 +121,24 @@ void main() {
       expect(places.last.zone, 'Europe/London');
     });
 
+    test('the time of its business decides whether a place is still waited for', () {
+      final sessions = _composed([_row('waits', SessionBookingState.waiting, position: 1, inHours: 40)]);
+      expect(waitingPlacesOf(sessions, _now, nowOf: (_) => _now.add(const Duration(days: 3))), isEmpty);
+    });
+
     test('no sessions read: no waiting places', () {
       expect(waitingPlacesOf(null, _now), isEmpty);
     });
+  });
+
+  testWidgets('a line of a test business says the date chosen there, and one in real time says none', (tester) async {
+    final places = waitingPlacesOf(_composed([_row('w1', SessionBookingState.waiting, position: 3)]), _now);
+    await _pump(tester, places);
+    expect(find.textContaining('Date there'), findsNothing);
+    await _pump(tester, places, dated: {'ws-studio': BusinessMoment(stood: DateTime.utc(2027, 3, 2, 9), heard: _now)});
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Date there'), findsOneWidget);
+    expect(find.textContaining('2027'), findsOneWidget);
   });
 
   for (final width in [320.0, 390.0]) {

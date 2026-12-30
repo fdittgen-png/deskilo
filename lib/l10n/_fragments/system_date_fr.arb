@@ -57,7 +57,8 @@
   "systemDateNone": "Cette entreprise est à l’heure réelle, aucune date ne peut être choisie pour elle.",
   "systemDateBanner": "Date choisie : {moment} · {zone}",
   "systemDateChange": "Modifier",
-  "systemDateUnread": "La date de cette entreprise de test n’a pas pu être lue.",
+  "systemDateUnread": "La date de cette entreprise de test n’est pas encore connue. Rien n’est enregistré d’ici là.",
   "systemDateLookAgain": "La date de cette entreprise est maintenant {moment}. Vérifiez ce qui est ouvert, puis enregistrez. Votre saisie est toujours là.",
-  "systemDateLooked": "J’ai vérifié"
+  "systemDateLooked": "J’ai vérifié",
+  "meDateThere": "Date là-bas : {date}"
 }

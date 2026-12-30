@@ -14,6 +14,7 @@ import '../../../core/i18n/time_zones.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/me_kit/me_business_date.dart';
 import '../../../core/ui/me_kit/me_entry.dart';
 import '../../../core/ui/me_kit/me_says.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
@@ -73,7 +74,7 @@ class _WaitingRowState extends ConsumerState<_WaitingRow> {
 
   /// Until when an offered place is kept, with the day where that is not today.
   String _until(DateTime instant) {
-    final at = _wall(instant), today = DateUtils.isSameDay(at, _wall(ref.watch(realClockProvider).now()));
+    final at = _wall(instant), today = DateUtils.isSameDay(at, _wall(ref.watch(nowOfProvider)(widget.place.businessId)));
     return today ? widget.format.wallTime(at) : _day(at);
   }
 
@@ -153,7 +154,11 @@ class _WaitingRowState extends ConsumerState<_WaitingRow> {
       to: to,
       lines: [
         Text(
-          '${widget.format.dates(DateShape.weekday).format(start)}, ${widget.format.wallTime(start)} · ${p.businessName}',
+          [
+            '${widget.format.dates(DateShape.weekday).format(start)}, ${widget.format.wallTime(start)}',
+            p.businessName,
+            ?businessDateWords(ref, l10n, widget.format, p.businessId),
+          ].join(' · '),
         ),
         MeStandingWords(status, standing: MeStanding.waiting),
       ],

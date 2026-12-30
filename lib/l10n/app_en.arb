@@ -51521,6 +51521,15 @@
   "@meDataWorkspacesTitle": {
     "description": "#2557 C3 the per-workspace export card title."
   },
+  "meDateThere": "Date there: {date}",
+  "@meDateThere": {
+    "description": "Me: on a line of a test business that stands on a chosen date, that date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "meDemoSessionBadgeHint": "You are exploring a demonstration business. Nothing here leaves this device.",
   "@meDemoSessionBadgeHint": {
     "description": "Me, a business card: hint of the badge on a demonstration business (#3555: Me says business; the workspace screens keep demoSessionBadgeHint)"
@@ -98460,7 +98469,7 @@
   "@systemDateTryDay": {
     "description": "The page and the banner of the chosen date of a test business: Try the day again"
   },
-  "systemDateUnread": "The date of this test business could not be read.",
+  "systemDateUnread": "The date of this test business is not known yet. Nothing is saved until it is.",
   "@systemDateUnread": {
     "description": "The page and the banner of the chosen date of a test business: The date of this test business could not be read."
   },

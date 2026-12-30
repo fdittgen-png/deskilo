@@ -57,7 +57,8 @@
   "systemDateNone": "Dieser Betrieb hat die echte Zeit, für ihn kann kein Datum gewählt werden.",
   "systemDateBanner": "Gewähltes Datum: {moment} · {zone}",
   "systemDateChange": "Ändern",
-  "systemDateUnread": "Das Datum dieses Testbetriebs konnte nicht gelesen werden.",
+  "systemDateUnread": "Das Datum dieses Testbetriebs ist noch nicht bekannt. Bis dahin wird nichts gespeichert.",
   "systemDateLookAgain": "Das Datum dieses Betriebs ist jetzt {moment}. Sehen Sie Offenes noch einmal an, dann speichern Sie. Ihre Eingaben sind noch da.",
-  "systemDateLooked": "Angesehen"
+  "systemDateLooked": "Angesehen",
+  "meDateThere": "Datum dort: {date}"
 }

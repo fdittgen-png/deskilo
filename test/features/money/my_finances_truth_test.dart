@@ -161,7 +161,7 @@ void main() {
       expect(o.payable.map((i) => i.id), ['a']);
       expect(o.owedByCurrency, {'EUR': 3000});
       expect(o.beingValidatedByCurrency, {'CHF': 12000, 'EUR': 12000});
-      expect(o.overdueByCurrency(_now).keys, ['EUR']);
+      expect(o.overdueByCurrency((_) => _now).keys, ['EUR']);
     });
 
     test('a credit of its business is not taken off it', () {

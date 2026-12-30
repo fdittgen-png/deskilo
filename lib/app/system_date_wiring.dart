@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../core/time/clock.dart';
+import '../features/workspace/domain/workspace.dart';
 import '../features/workspace/providers/workspace_clock_providers.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 
@@ -20,5 +21,14 @@ final List<Override> systemDateFromApp = [
     final real = ref.watch(realClockProvider), heard = ref.watch(workspaceClockProvider(workspaceId)).value;
     final moment = heard == null ? null : businessMomentOf(heard.clock, heard.heard);
     return moment == null ? real : ChosenClock(moment, real);
+  }),
+  datedBusinessesProvider.overrideWith((ref) {
+    final tests = ref.watch(myWorkspacesProvider.select((all) => [for (final w in all.value ?? const <Workspace>[]) if (w.isDevelopment) w.id].join(' ')));
+    final dated = {
+      for (final id in tests.split(' '))
+        if (id.isNotEmpty)
+          if (ref.watch(workspaceClockProvider(id)).value case final heard?) id: ?businessMomentOf(heard.clock, heard.heard),
+    };
+    return dated.isEmpty ? const {} : dated;
   }),
 ];

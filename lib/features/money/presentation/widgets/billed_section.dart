@@ -40,10 +40,11 @@ import 'finance_reference_row.dart';
 import 'finance_selection_confirm.dart';
 
 class BilledSection extends StatelessWidget {
-  const BilledSection({super.key, required this.groups, required this.now, required this.roomy});
+  const BilledSection({super.key, required this.groups, required this.nowOf, required this.roomy});
 
   final List<BilledSubject> groups;
-  final DateTime now;
+  /// The present moment of a business: the date chosen for a test business, else real time.
+  final DateTime Function(String businessId) nowOf;
 
   /// Whether the window is not read over a shoulder: amounts are then in plain sight.
   final bool roomy;
@@ -74,7 +75,7 @@ class BilledSection extends StatelessWidget {
           ),
         ),
         for (final g in groups)
-          _BilledCard(key: ValueKey('billed-${g.networkId}-${g.subjectId}'), group: g, now: now, roomy: roomy),
+          _BilledCard(key: ValueKey('billed-${g.networkId}-${g.subjectId}'), group: g, now: nowOf(g.networkId), roomy: roomy),
       ],
     );
   }

@@ -285,7 +285,7 @@
   "@systemDateChange": {
     "description": "The page and the banner of the chosen date of a test business: Change"
   },
-  "systemDateUnread": "The date of this test business could not be read.",
+  "systemDateUnread": "The date of this test business is not known yet. Nothing is saved until it is.",
   "@systemDateUnread": {
     "description": "The page and the banner of the chosen date of a test business: The date of this test business could not be read."
   },
@@ -301,5 +301,14 @@
   "systemDateLooked": "I have looked",
   "@systemDateLooked": {
     "description": "The page and the banner of the chosen date of a test business: I have looked"
+  },
+  "meDateThere": "Date there: {date}",
+  "@meDateThere": {
+    "description": "Me: on a line of a test business that stands on a chosen date, that date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

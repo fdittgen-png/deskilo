@@ -17,7 +17,7 @@ import 'me_money_ports.dart';
 /// "not known" in the answer, so the other part is still said.
 final openAtBusinessProvider = FutureProvider.autoDispose
     .family<OpenAtBusiness, String>((ref, workspaceId) async {
-      final now = ref.watch(realClockProvider).now();
+      final now = ref.watch(nowOfProvider)(workspaceId);
       // All watched before the first await; one that fails while another is awaited must not go unhandled.
       final limitsAnswer = ref.watch(myReservationsLimitsProvider.future)..ignore();
       final sourcesAnswer = ref.watch(myReservationsSourcesProvider.future)..ignore();

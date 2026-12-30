@@ -20,6 +20,7 @@ import '../../../core/trace/guarded.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/me_kit/me_business_date.dart';
 import '../../../core/ui/me_kit/me_entry.dart';
 import '../../../core/ui/me_kit/me_face.dart';
 import '../../../core/ui/me_kit/me_says.dart';
@@ -162,8 +163,8 @@ class _NextBody extends ConsumerWidget {
           : const SectionLoading(key: ValueKey('me-overview-next-loading'));
     }
     // #3634 -- the classes the person holds a place in, from the same hosts and window.
-    final sessions = ref.watch(shownMySessionsProvider(query));
-    final next = nextCommitmentOf(composition, ref.watch(realClockProvider).now(), sessions: sessions);
+    final sessions = ref.watch(shownMySessionsProvider(query)), nowOf = ref.watch(nowOfProvider);
+    final next = nextCommitmentOf(composition, ref.watch(realClockProvider).now(), sessions: sessions, nowOf: nowOf);
     final format = ref.watch(personalFormatProvider);
     final composer = ref.read(myReservationsComposerProvider(query).notifier);
     final commitment = next.commitment;
@@ -209,7 +210,8 @@ class _NextBody extends ConsumerWidget {
             commitment: commitment,
             format: format,
             checkIn: checkIn,
-            now: ref.watch(realClockProvider).now(),
+            now: nowOf(commitment.businessId),
+            dateThere: businessDateWords(ref, l10n, format, commitment.businessId),
           )
         else if (next.complete)
           const _NothingBooked(key: ValueKey('me-overview-next-none'))
@@ -222,7 +224,7 @@ class _NextBody extends ConsumerWidget {
           ),
         // #3634 -- the places waited for or offered: their own rows, never the commitment above.
         PersonalWaitingPlaces(
-          places: waitingPlacesOf(sessions, ref.watch(realClockProvider).now()),
+          places: waitingPlacesOf(sessions, ref.watch(realClockProvider).now(), nowOf: nowOf),
           format: format,
           afterChange: () => ref.invalidate(mySessionsComposerProvider(query)),
         ),
@@ -239,11 +241,15 @@ class _Commitment extends StatelessWidget {
     required this.format,
     required this.checkIn,
     required this.now,
+    this.dateThere,
   });
 
   final PersonalCommitment commitment;
   final AppFormat format;
   final DateTime now;
+
+  /// The chosen date of its business in words; null in real time.
+  final String? dateThere;
   final Future<String?> Function(PersonalCommitment c) checkIn;
 
   @override
@@ -325,6 +331,7 @@ class _Commitment extends StatelessWidget {
             commitmentKindWords(l10n, c),
             leaderNamesJoined(l10n, c.leaderNames),
             c.businessName,
+            ?dateThere,
           ].where((words) => words.isNotEmpty).join(' · '),
           style: quiet,
         ),
