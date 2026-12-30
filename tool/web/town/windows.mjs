@@ -128,6 +128,15 @@ export class Windows {
     return JSON.parse(await this.open_.get(who).page.evaluate(() => localStorage.getItem('flutter.backend_supabase_url')));
   }
 
+  /** Turns the wheel over the right half of the window of [who], where a record stands beside its list: a list holds only the rows in view. */
+  async scroll(who) {
+    const { page } = this.open_.get(who);
+    const { width, height } = page.viewportSize();
+    await page.mouse.move(width * 0.8, height * 0.7);
+    await page.mouse.wheel(0, 400);
+    await page.waitForTimeout(700);
+  }
+
   /** Takes a picture of the window of [who] into the file [to]. */
   async picture(who, to) {
     fs.mkdirSync(path.dirname(to), { recursive: true });

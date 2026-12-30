@@ -39,7 +39,7 @@ function scene(t, words) {
     tap: async (what) => void seen.push(who + ' taps ' + what),
   }, { get: (own, name) => own[name] ?? (async () => {}) })) });
   const said = (key, values) => (key === 'sessionActOn' ? values.action + ': ' + values.target : [key, ...Object.values(values ?? {})].join(' '));
-  return { seen, book, context: { file: FILE, book, t: said, windows: { of: async (who) => windowOf(who) } } };
+  return { seen, book, context: { file: FILE, book, t: said, windows: { of: async (who) => windowOf(who), scroll: async (who) => void seen.push(who + ' scrolls') } } };
 }
 
 test('a line of a class names its class and its day, by the timetable of the plan', () => {
@@ -67,9 +67,16 @@ test('the member books a place, and is let in to no other class', async (t) => {
   assert.equal(book.of('E1').state, 'done');
 });
 
+test('whose own page names another booking is checked in by the teacher on the roster', async (t) => {
+  const { seen, book, context } = scene(t, ['mySpacesDiscover', 'group: Desk 1 The office UAT', 'button: Stretch, 18:30, 2 of 8 places']);
+  await ACTS.Attendance[0].act(context, { line: COMES, plan: PLAN, all: [HELD, COMES] });
+  assert.ok(seen.includes('P9 taps sessionRosterCheckIn'));
+  assert.equal(book.of('E3').gave.by, 'teacher');
+});
+
 test('the roster at the end of the class has to say who came and how many places there are', async (t) => {
   assert.deepEqual(placesOf(['button: Stretch, 18:30, 2 booked of 8 places'], { name: 'Stretch' }), { booked: 2, places: 8 });
-  const { context } = scene(t, ['button: Stretch, 18:30–19:30, 1 booked of 8 places', 'sessionRosterStateAttended']);
+  const { context } = scene(t, ['button: Stretch, 18:30–19:30, 2 booked of 8 places', 'group: Ada Moss sessionRosterStateAttended', 'group: Bo Reed sessionRosterStateBooked']);
   const two = { ...COMES, id: 'E4', party: 'Bo' };
   await assert.rejects(ACTS.Yoga[0].act(context, { line: HELD, plan: PLAN, all: [HELD, COMES, two] }), /2 .*came.*1/s);
 });

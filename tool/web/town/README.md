@@ -28,7 +28,8 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
 - **guard.mjs** asks the page after every change of business: the name ends in " UAT", the app marks the business as a test
   one, and the server is this machine. The first no ends the run.
 - **windows.mjs** gives each person a window of their own, in the time zone of the town, two at most at once, and closes it when they are
-  done, in a browser with a profile of its own that reaches no other machine.
+  done, in a browser with a profile of its own that reaches no other machine. After each choice of a date every open
+  window is loaded again: the server of the town runs without the part that tells windows of a change.
 - **setup.mjs** makes the accounts, the businesses and their functions, and chooses their date. The plan says what each
   business is; its shape stands at the top of the file.
 - **outfit.mjs** gives each business its legal identity, its bank account with the first balance, its customers, suppliers
@@ -39,6 +40,10 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
   A day with a check-in is lived at the time of the first one (**moments.mjs**): the app takes nobody in much earlier. Leaving
   is no step: the app ends the stay with the booking. The owner reserves a room that is booked as one in their own name for
   whoever hires it, since a booking is for a member; the plan names "featureLevelBooking" among the functions then. Half-days of a pass have no way: the app counts a whole day in one booking as one.
+- **classes.mjs** has the members book a place in a class and come in to it on their own page of today; whoever has another
+  booking at that time is checked in by the teacher. The teacher reads on the roster who came, and the owner sells a
+  membership or a pass at the desk, which issues its invoice. A class whose room is not that of the timetable has no way
+  yet. A sale that a stopped run began is looked for by its invoice, and nobody is sold what they hold and have not paid.
 - **rules.mjs** lets the members book ("membersBook") and says how a business asks for its money: the days to pay, the series of its credit notes, when reminders
   are due, and the passes it sells.
 - **openings.mjs** closes the business on the public holidays of its year ("holidays" in the rules) and says what may happen

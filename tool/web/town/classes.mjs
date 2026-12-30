@@ -6,6 +6,7 @@ import { open } from '../walk/ways.mjs';
 import { memberOf } from './bookings.mjs';
 import { personCalled } from './people.mjs';
 import { table } from './reader.mjs';
+import { openAccount } from './setup.mjs';
 import { ownerOf } from './standing.mjs';
 import { documentOf } from './trade.mjs';
 
@@ -133,12 +134,74 @@ export async function sellProduct(context, { line, plan }) {
   });
 }
 
-/** The member of [the] comes in to the class they booked. */
+/** The member of [the] comes in to the class they booked, on their own page of today, which names it with its business. */
 export async function comeToClass(context, the) {
-  throw new Error('no way yet');
+  const { t, book } = context, one = classIn(the.plan, the.line);
+  const member = await openAccount(context, personCalled(context.file, the.plan.id, the.line.party));
+  const byThemselves = () => member.step('comes in to "' + one.name + '" of ' + one.date, async (app) => {
+      // a window opened just now shows neither the business one was in last time nor one's own page
+      const at = await soon(app, (words) => [t('spaceBackToMe'), t('mySpacesDiscover')].find((one) => words.some((line) => line.includes(one))));
+      if (at === t('spaceBackToMe')) await app.tap(at);
+      member.place = 'me';
+      member.inside = undefined;
+      await app.idle();
+      await app.tap(t('meTabToday'), { exact: true, nth: 0 });
+      const card = await soon(app, (words) => words.find((line) => line.startsWith('group: ' + one.name) && line.includes(the.plan.name)));
+      if (!card) return null; // it names only the next booking of all businesses, and theirs is another one
+      await app.tap(t('myReservationsCheckIn'), { exact: true });
+      await app.idle();
+      const gone = await soon(app, (words) => !words.some((line) => line === 'button: ' + t('myReservationsCheckIn')));
+      if (!gone) throw new Error('the page still offers to check in');
+      return { class: one.name, on: one.date };
+    });
+  await book.once(the.line.id, {
+    look: async () => null, // who is in already is not offered it again
+    act: async () => await byThemselves() ?? letInByTeacher(context, the, one),
+  });
+}
+
+/** The teacher checks the member of [the] in to the class [one] on the roster, for whom the own page offers no way. */
+async function letInByTeacher(context, { line, plan }, one) {
+  const { t } = context, who = personCalled(context.file, plan.id, line.party).name;
+  const owner = await ownerOf(context, plan);
+  return owner.step('checks ' + who + ' in to "' + one.name + '"', async (app) => {
+    await open(app, [t('featureSessionsTitle')], t('sessionRosterTitle'));
+    await soon(app, (words) => placesOf(words, one));
+    await app.tap(one.name, { nth: 0 });
+    await app.idle();
+    await app.sleep(1500);
+    await app.tap(t('sessionRosterCheckIn'), { beside: who });
+    await app.see(t('sessionRosterCheckedIn', { person: who }));
+    return { class: one.name, on: one.date, by: 'teacher' };
+  });
 }
 
 /** The teacher reads on the roster who came to the class of [the], and compares it with the lines of the day. */
 export async function readRoster(context, { line, plan, all }) {
-  throw new Error('no way yet');
+  const { t } = context, one = classIn(plan, line);
+  const due = all.filter((l) => l.kind === 'Attendance' && l.link === line.link).map((l) => personCalled(context.file, plan.id, l.party).name);
+  const owner = await ownerOf(context, plan);
+  await context.book.once(line.id, {
+    look: async () => null, // it only reads
+    act: () => owner.step('reads who came to "' + one.name + '" of ' + one.date, async (app) => {
+      await open(app, [t('featureSessionsTitle')], t('sessionRosterTitle'));
+      await app.idle();
+      const places = await soon(app, (words) => placesOf(words, one));
+      if (!places) throw new Error('the roster has no "' + one.name + '"');
+      await app.tap(one.name, { nth: 0 });
+      await app.idle();
+      await app.sleep(1500);
+      const rows = new Set();
+      let came = [];
+      for (let i = 0; i < 6 && came.length < due.length; i++) {
+        if (i) await context.windows.scroll(owner.who);
+        for (const words of await app.words()) if (words.includes(t('sessionRosterStateAttended'))) rows.add(words);
+        came = due.filter((who) => [...rows].some((words) => sameName(who, words)));
+      }
+      if (came.length !== due.length) throw new Error(due.length + ' of the file came, and the roster says so of ' + came.length + ': ' + [...rows].join('; '));
+      if (places.booked !== due.length) throw new Error(due.length + ' booked by the file, ' + places.booked + ' by the roster');
+      return { compared: { came: came.length, ...places } };
+    }),
+  });
 }
+readRoster.last = true;
