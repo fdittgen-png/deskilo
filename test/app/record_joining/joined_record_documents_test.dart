@@ -192,8 +192,8 @@ void main() {
       billingCustomerRepositoryProvider.overrideWithValue(customers),
       myPermissionsProvider.overrideWithValue(const {WorkspacePermission.issueInvoices, WorkspacePermission.viewFinances}),
     ]);
-    expect(find.text('S. Martin'), findsOneWidget);
-    expect(find.text('Lena Martin'), findsNothing);
+    expect(find.text('S. MARTIN'), findsOneWidget);
+    expect(find.text('Lena MARTIN'), findsNothing);
   });
 
   testWidgets('the archive filters by one customer, not by two', (tester) async {

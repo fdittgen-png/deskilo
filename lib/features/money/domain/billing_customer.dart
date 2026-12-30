@@ -10,6 +10,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../core/failure/app_failure.dart';
 import '../../../core/parties/customer_capacity.dart';
+import '../../profile/domain/personal_info.dart';
 import 'customer_address.dart';
 import 'customer_group.dart';
 import 'customer_vat_number.dart';
@@ -197,12 +198,9 @@ class BillingParty {
     return isCustomerOnly && !archived && !oneTime && person.isNotEmpty ? person : null;
   }
 
-  /// The company, else the person: what a list and an invoice call them.
-  String get displayName {
-    final company = draft.company.trim();
-    if (company.isNotEmpty) return company;
-    return '${draft.firstName} ${draft.lastName}'.trim();
-  }
+  /// The company, else the person with the family name in capitals: every list writes a customer as the invoice does.
+  String get displayName =>
+      PersonalInfo(firstName: draft.firstName, lastName: draft.lastName, company: draft.company).fullName;
 }
 
 /// A problem a form shows under its own field.
