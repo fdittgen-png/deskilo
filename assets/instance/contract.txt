@@ -6730,7 +6730,7 @@ routine public.einvoice_inbox_differs(p_entry einvoice_inbox, p_due_date date, p
 routine public.einvoice_inbox_entry_v1(p_inbox_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:46d3d0078168
 routine public.einvoice_inbox_file_v1(p_inbox_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d6d324dcd19a
 routine public.einvoice_inbox_put_linked(p_invoice invoices, p_buyer uuid, p_link_id uuid) -> void | function | definer | volatile | exec:service_role | body:d429a790a4a9
-routine public.einvoice_inbox_rights(p_workspace_id uuid, OUT files boolean, OUT linked boolean) -> record | function | definer | stable | exec:service_role | body:c55bc4781ab3
+routine public.einvoice_inbox_rights(p_workspace_id uuid, OUT files boolean, OUT linked boolean) -> record | function | definer | stable | exec:service_role | body:5a9e64f79aa9
 routine public.einvoice_inbox_same_content(p_entry einvoice_inbox, p_parsed jsonb) -> boolean | function | invoker | immutable | exec:service_role | body:9afa7fdae639
 routine public.einvoice_inbox_same_number(p_workspace_id uuid, p_parsed jsonb, p_supplier_id uuid) -> SETOF einvoice_inbox | function | definer | stable | exec:service_role | body:98f8cb252192
 routine public.einvoice_inbox_take(p_workspace_id uuid, p_syntax text, p_xml text, p_parsed jsonb, p_compare boolean, OUT inbox_id uuid, OUT outcome text) -> record | function | definer | volatile | exec:service_role | body:1661b3274779
@@ -8431,11 +8431,11 @@ routine public.remote_order_line_here(p_workspace_id uuid, p_customer uuid, p_li
 routine public.remote_order_max_lines() -> integer | function | invoker | immutable | exec:service_role | body:34b3fa664e6f
 routine public.remote_order_mine(p_document_id uuid) -> remote_orders | function | definer | volatile | exec:service_role | body:369a71f74639
 routine public.remote_order_no_other_way(p_purchase_order_id uuid) -> void | function | definer | stable | exec:service_role | body:e062f416727b
-routine public.remote_order_placed(l remote_business_links, p_ref uuid, p_body jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:532bf50772b2
+routine public.remote_order_placed(l remote_business_links, p_ref uuid, p_body jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:d61870fcd754
 routine public.remote_order_reopen(p_id uuid) -> void | function | definer | volatile | exec:service_role | body:bd4231a7e663
 routine public.remote_order_seen_v1(p_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5591341e54a5
 routine public.remote_order_send_v1(p_purchase_order_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0343653c2e98
-routine public.remote_order_settled(o business_outbox, p_outcome text, p_answer jsonb) -> boolean | function | definer | volatile | exec:service_role | body:accf7243eb10
+routine public.remote_order_settled(o business_outbox, p_outcome text, p_answer jsonb) -> boolean | function | definer | volatile | exec:service_role | body:11d2578056c3
 routine public.remote_order_sides(p_workspace_id uuid) -> text[] | function | definer | stable | exec:service_role | body:1b36ff726c11
 routine public.remote_order_taken(l remote_business_links, p_body jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:50659b423e4b
 routine public.remote_order_terms(p_order purchase_orders) -> jsonb | function | definer | stable | exec:service_role | body:b977fc707294

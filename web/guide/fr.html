@@ -3195,6 +3195,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <li><strong>Vous confirmez ce qui a été commandé.</strong> Le texte, la quantité et le prix restent tels que l’acheteur les a envoyés, sans remise et sans les frais que DesKilo ajoute sinon de lui-même. Si autre chose doit valoir, refusez et dites ce que vous pouvez proposer.</li>
 <li><strong>Vendre tel qu'écrit</strong> ne rattache la ligne à aucun de vos articles ; votre stock ne la compte donc pas.</li>
 <li><strong>Reprise.</strong> Si l’acheteur reprend la commande avant votre réponse, le brouillon disparaît de lui-même. Une fois que vous avez confirmé, aucun des deux côtés ne peut modifier la commande tant que la connexion dure.</li>
+<li><strong>Combien peuvent attendre.</strong> La connexion d'un client garde jusqu'à 200 commandes en attente, ou le nombre que vous fixez sous <strong>Argent</strong> dans <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/settings/values">Valeurs des réglages</a> : <strong>Commandes en attente par connexion</strong>. Quand ce nombre est atteint, la commande suivante n'est pas prise : aucun brouillon n'est créé, et le client lit qu'il peut la renvoyer plus tard. Dès que vous en confirmez ou refusez une, ou que le client en reprend une, il y a de nouveau de la place. Une commande à vérifier compte jusqu'à ce que son brouillon soit confirmé ou retiré.</li>
 <li><strong>Dans la démo,</strong> avec le regard <strong>Le propriétaire</strong>, une commande d’Atelier Lumi attend parmi les commandes clients, avec une ligne à choisir.</li>
 </ul>
 <p class="see-also"><strong>Voir aussi:</strong> <a href="#o%C3%B9-en-est-une-commande-vers-un-autre-serveur">Où en est une commande vers un autre serveur</a> · <a href="#quand-une-commande-indique-%C3%A0-v%C3%A9rifier">Quand une commande indique À vérifier</a> · <a href="#user.money.customers.other-server.exchange">Ce qui passe entre deux serveurs</a></p>
@@ -3238,6 +3239,10 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <tr>
 <td>Le serveur du fournisseur n’a pas pu en faire un brouillon.</td>
 <td>Demandez au fournisseur ce qui manque, puis renvoyez-la.</td>
+</tr>
+<tr>
+<td>Le fournisseur ne prend pas d'autre commande tant que certaines de celles en attente n'ont pas reçu de réponse.</td>
+<td>Renvoyez la commande plus tard, ou demandez au fournisseur.</td>
 </tr>
 <tr>
 <td>L’un des côtés est une entreprise réelle, l’autre une entreprise de test.</td>

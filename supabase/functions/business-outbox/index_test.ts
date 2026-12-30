@@ -181,6 +181,14 @@ Deno.test("an order for a business at rest on another server waits, and arrives 
   assertEquals((await (await handle(post({}, asJob), deps(again.db, there))).json()).sent, { delivered: 1 });
 });
 
+Deno.test("why an order was not taken reaches the database with the refusal", async () => {
+  const answer = { reason: "too_many_open" };
+  const there = () => Promise.resolve(Response.json({ outcome: "order_refused", answer }, { status: 422 }));
+  const one = outbox([message("order")]);
+  await handle(post({}, asJob), deps(one.db, there));
+  assertEquals(one.answers.order, { outcome: "order_refused", answer });
+});
+
 Deno.test("the old server of a business that moved says where it is: the message waits, and the database hears the address", async () => {
   const answer = { address: "https://new.example.org" };
   const there = () => Promise.resolve(Response.json({ outcome: "moved", answer }, { status: 503 }));

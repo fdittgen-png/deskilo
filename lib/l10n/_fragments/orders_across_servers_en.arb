@@ -162,6 +162,18 @@
   "@otherOrderCheckLines": {
     "description": "please check: too many lines for the other server"
   },
+  "otherOrderCheckEnough": "The supplier takes no further order until some of the open ones are answered. You can send this one again later.",
+  "@otherOrderCheckEnough": {
+    "description": "please check: as many orders wait at the supplier as it takes at one time"
+  },
+  "settingLabelSalesOpenOrdersPerConnection": "Open orders per connection",
+  "@settingLabelSalesOpenOrdersPerConnection": {
+    "description": "the name of the setting sales.open_orders_per_connection"
+  },
+  "settingHintSalesOpenOrdersPerConnection": "How many orders of one customer on another server may wait for your answer at the same time. When as many wait, the next one is not taken; the customer reads why and can send it again later. A lower number leaves the orders that wait as they are.",
+  "@settingHintSalesOpenOrdersPerConnection": {
+    "description": "what the setting sales.open_orders_per_connection does"
+  },
   "otherOrderCheckRefused": "The supplier's server could not make a draft of this order. Ask the supplier what is missing there, then send it again.",
   "@otherOrderCheckRefused": {
     "description": "please check: no draft could be made of the order there"

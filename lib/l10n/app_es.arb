@@ -22543,6 +22543,7 @@
   "otherOrderCheckCancelled": "Este pedido estaba confirmado y después se anuló aquí. La otra empresa no se entera por sí sola: avísele.",
   "otherOrderCheckCurrency": "El proveedor acepta pedidos en otra moneda. Cambie la moneda o envíe el pedido de otra forma.",
   "otherOrderCheckEnded": "La conexión terminó mientras el pedido estaba en camino. Pregunte a la otra empresa si tiene el pedido antes de enviar algo de nuevo.",
+  "otherOrderCheckEnough": "El proveedor no acepta más pedidos hasta que se respondan algunos de los pendientes. Puede enviar este de nuevo más tarde.",
   "otherOrderCheckLines": "El otro servidor acepta menos líneas por pedido. Divídalo en varios pedidos.",
   "otherOrderCheckMessage": "El otro servidor no pudo leer el mensaje. Pida a ambos operadores que comparen sus versiones y, mientras tanto, aclare el pedido con la otra empresa.",
   "otherOrderCheckNotTaken": "La otra empresa no acepta ahora pedidos de otros servidores. Pídale que lo active o envíe el pedido de otra forma.",
@@ -30355,6 +30356,7 @@
   "searchWordsSettingSalesDefaultDeliveryMode": "recogida en tienda, recoger, envío",
   "searchWordsSettingSalesDeliveryCharges": "gastos de envío, portes, mensajería",
   "searchWordsSettingSalesMaxOrderDiscountPercent": "rebaja, reducción, bonificación",
+  "searchWordsSettingSalesOpenOrdersPerConnection": "límite de pedidos, demasiados pedidos, pedidos de otros servidores, pedidos sin respuesta",
   "searchWordsSettingSalesPartialDelivery": "entrega parcial, pendiente de entrega, resto más tarde",
   "searchWordsSettingSecurityBadgeLockoutFailures": "pin incorrecto, código erróneo, bloqueado",
   "searchWordsSettingSecurityBadgePinMinLength": "contraseña, clave, código",
@@ -32414,6 +32416,7 @@
   "@settingHintSalesMaxOrderDiscount": {
     "description": "what the setting sales.max_order_discount_percent does"
   },
+  "settingHintSalesOpenOrdersPerConnection": "Cuántos pedidos de un cliente en otro servidor pueden esperar su respuesta a la vez. Cuando esperan tantos, el siguiente no se acepta; el cliente lee por qué y puede enviarlo de nuevo más tarde. Un número menor deja como están los pedidos que esperan.",
   "settingHintSalesPartialDelivery": "Desactivado: un pedido sale en una sola entrega con todo lo que queda, salvo que el grupo de clientes, el cliente, el pedido o una línea digan otra cosa.",
   "settingHintSecurityBadgeIdentifyPerSourceLimit": "Cuántas lecturas pueden venir de un mismo lugar durante el período de bloqueo antes de que la lectura pida esperar. Solo se puede reducir.",
   "settingHintSecurityBadgeIdentifyPerTagLimit": "Cuántas veces puede leerse una credencial durante el período de bloqueo antes de que la lectura pida esperar. Solo se puede reducir.",
@@ -32830,6 +32833,7 @@
   "@settingLabelSalesMaxOrderDiscount": {
     "description": "the name of the setting sales.max_order_discount_percent"
   },
+  "settingLabelSalesOpenOrdersPerConnection": "Pedidos pendientes por conexión",
   "settingLabelSalesPartialDelivery": "Entregar los pedidos por partes",
   "settingLabelSecurityBadgeIdentifyPerSourceLimit": "Lecturas desde un lugar",
   "settingLabelSecurityBadgeIdentifyPerTagLimit": "Lecturas de una credencial",
