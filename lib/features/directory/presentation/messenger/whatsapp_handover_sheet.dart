@@ -166,7 +166,7 @@ class _WhatsappHandoverSheetState extends ConsumerState<WhatsappHandoverSheet> {
   bool get _holds {
     final confirmed = _confirmed;
     if (confirmed == null || confirmed.choice != _choice) return false;
-    final age = ref.read(clockProvider).now().difference(confirmed.asked);
+    final age = ref.read(realClockProvider).now().difference(confirmed.asked);
     return !age.isNegative && age <= WhatsappHandoverRules.answerHolds;
   }
 
@@ -215,7 +215,7 @@ class _WhatsappHandoverSheetState extends ConsumerState<WhatsappHandoverSheet> {
     final question = ++_question;
     final taken = _taken;
     final about = _about;
-    final asked = ref.read(clockProvider).now();
+    final asked = ref.read(realClockProvider).now();
     final now = await widget.fresh(ref, {for (final m in taken) m.id, ?about?.id}.toList());
     if (!mounted || question != _question) return false;
     final said = switch (now) {

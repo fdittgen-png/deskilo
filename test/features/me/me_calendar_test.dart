@@ -95,7 +95,7 @@ Future<({_Calendar calendar, List<String> opened, GoRouter router})> _pump(Widge
     router: router,
     size: size,
     overrides: [
-      clockProvider.overrideWithValue(FixedClock(_now)),
+      clockProvider.overrideWithValue(FixedClock(_now)), realClockProvider.overrideWithValue(FixedClock(_now)),
       meCalendarRepositoryProvider.overrideWithValue(calendar),
     ],
   );

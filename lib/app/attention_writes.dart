@@ -31,6 +31,7 @@ const attentionWrites = <String, Set<String>>{
     'set_member_simultaneous_limit', 'set_member_vat_treatment', 'set_personal_preferences',
     'stuck_decisions_settle_v1', 'supply_customer_country_v1', 'take_counterpart_v1', 'take_invoice_payment_v1', 'take_on_apply_v1',
     'take_on_check_v1', 'unchosen_plans_clear_v1', 'unset_my_kiosk', 'update_managed_identity',
+    'workspace_day_run_v1',
   },
   // a payment on its way back, and somebody who looked at it
   'reversals': {
@@ -111,6 +112,7 @@ const attentionWrites = <String, Set<String>>{
     'session_subscriptions_bill_due', 'session_withdrawal_settle_v1', 'settle_invoices', 'settle_invoices_v1',
     'stuck_decisions_settle_v1', 'take_invoice_payment_v1', 'unallocate_bank_line_v1', 'unmatch_bank_line_in_v1',
     'withdraw_goods_proof_v1',
+    'workspace_day_run_v1',
   },
   // a request noted, extended or answered
   'rightsRequests': {

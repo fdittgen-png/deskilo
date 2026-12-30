@@ -27,7 +27,7 @@ AS $function$
     union all
     -- undone from its bank line: the part is gone, its record tells when it was applied and when it was undone
     select u.invoice_id, u.payment_ledger_id, u.amount_cents, null, u.resolution, coalesce(e.created_at, u.matched_at),
-           coalesce(e.decided_at, u.matched_at), u.created_datetime
+           coalesce(e.decided_at, u.matched_at), coalesce(u.happened_at, u.created_datetime)
       from public.bank_line_unmatches u left join public.events e on e.id = u.original_event_id
      where u.workspace_id = p_workspace_id
     union all
@@ -108,9 +108,9 @@ AS $function$
           from backed b where b.money_id = m.id) r
       left join lateral (
         select y.at as gone_at, y.what from (
-          select c.created_datetime as at, 'moved' as what from public.ledger_credit_moves c where m.id in (c.from_credit_id, c.reversal_ledger_id)
+          select c.moved_at as at, 'moved' as what from public.ledger_credit_moves c where m.id in (c.from_credit_id, c.reversal_ledger_id)
           union all select c.reversed_at, 'reversed' from public.counter_payment_reversals c where c.payment_ledger_id = m.id
-          union all select c.created_datetime, 'reversed' from public.bank_line_payment_reversals c where c.payment_ledger_id = m.id) y
+          union all select coalesce(c.happened_at, c.created_datetime), 'reversed' from public.bank_line_payment_reversals c where c.payment_ledger_id = m.id) y
          order by y.at limit 1) g on true
       left join lateral (
         select bool_or(i.issued_at < p_a and (i.voided_at is null or i.voided_at >= p_a)) as at_a,

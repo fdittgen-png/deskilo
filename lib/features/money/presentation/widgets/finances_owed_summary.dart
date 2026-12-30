@@ -16,11 +16,12 @@ import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../domain/finance_overview.dart';
 
 class FinancesOwedSummary extends ConsumerStatefulWidget {
-  const FinancesOwedSummary({super.key, required this.data, required this.now, this.hides = false});
+  const FinancesOwedSummary({super.key, required this.data, required this.nowOf, this.hides = false});
 
   /// My production documents, as the lists show them.
   final FinanceOverview data;
-  final DateTime now;
+  /// The present moment of a business: the date chosen for a test business, else real time.
+  final DateTime Function(String businessId) nowOf;
 
   /// Whether the sums wait until they are asked for, as the amounts of the documents under them do: on a phone, which is
   /// read where others can see it.
@@ -49,8 +50,8 @@ class _OwedState extends ConsumerState<FinancesOwedSummary> with HidesAgain {
     final l10n = context.l10n, t = MeTokens.of(context), data = widget.data;
     final money = personalFormatOf(context);
     final shown = !widget.hides || (_shown ?? !ref.watch(privateValuesMaskedProvider));
-    final late = data.overdueByCurrency(widget.now);
-    final overdue = data.payable.where((i) => i.overdueAt(widget.now)).length;
+    final late = data.overdueByCurrency(widget.nowOf);
+    final overdue = data.payable.where((i) => i.overdueAt(widget.nowOf(i.networkId))).length;
     String amount(String currency, int cents) =>
         shown ? money.moneyNamed(currency).formatMinor(cents) : l10n.financesAmountMasked(currency);
     MeSum sum(String key, MapEntry<String, int> e, String word, IconData sign, Color color) => MeSum(

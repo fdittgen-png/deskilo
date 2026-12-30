@@ -29,6 +29,7 @@ const mappedTables = [
   'reservations',
   'members',
   'workspaces',
+  'workspace_clocks',
   'closure_days',
   'profiles',
   'levels',

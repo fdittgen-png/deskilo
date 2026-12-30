@@ -96,4 +96,4 @@ final class CreationDraftsProvider
   }
 }
 
-String _$creationDraftsHash() => r'c30597b04bae1814166ba71dfa84b0362b7b0ea5';
+String _$creationDraftsHash() => r'748555a81410168dbf43b467ad1aa3eddec23ba3';

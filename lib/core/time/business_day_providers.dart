@@ -30,6 +30,8 @@ final class _TimerDayBoundaryScheduler implements DayBoundaryScheduler {
 
   @override
   void Function() at(DateTime instant, void Function() fire) {
+    // A chosen date passes no midnight by itself: the new day comes with a new clock, and a timer would only spin before it.
+    if (clock is ChosenClock) return () {};
     final wait = instant.difference(clock.now());
     final timer = Timer(wait.isNegative ? Duration.zero : wait, fire);
     return timer.cancel;

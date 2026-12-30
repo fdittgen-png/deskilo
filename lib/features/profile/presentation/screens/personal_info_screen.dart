@@ -172,7 +172,7 @@ class _PersonalInfoScreenState extends ConsumerState<PersonalInfoScreen> {
                 BirthdayField(
                   key: const ValueKey('personal-info-birthday-field'),
                   value: _birthday,
-                  today: ref.read(clockProvider).now(),
+                  today: ref.read(realClockProvider).now(),
                   enabled: !_saving,
                   onChanged: (d) => setState(() => _birthday = d),
                 ),

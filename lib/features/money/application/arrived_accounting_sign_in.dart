@@ -64,7 +64,7 @@ class ArrivedAccountingSignIn {
 final arrivedAccountingSignInProvider = Provider<ArrivedAccountingSignIn>((
   ref,
 ) {
-  final arrived = ArrivedAccountingSignIn(() => ref.read(clockProvider).now());
+  final arrived = ArrivedAccountingSignIn(() => ref.read(realClockProvider).now());
   // A person who signs in to complete keeps it; one who signs out, or
   // another account, does not.
   ref.listen(sessionStateProvider, (before, after) {

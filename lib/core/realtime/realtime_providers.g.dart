@@ -171,7 +171,7 @@ final class RealtimeInvalidatorProvider
 }
 
 String _$realtimeInvalidatorHash() =>
-    r'9d1eef95ac41933adf4cec0fb71bf4a00f749dc2';
+    r'0880067dd8a2fbd6c64edf6e3e31432ebf37001a';
 
 /// Subscribes to ONE target's change feed and invalidates
 /// exactly the providers of that target's scope that cache each table — so every device,

@@ -205,6 +205,7 @@ signed-out on  /settings/questions -> /auth
 signed-out on  /settings/retention-policies -> /auth
 signed-out on  /settings/roles-of-this-space -> /auth
 signed-out on  /settings/sites -> /auth
+signed-out on  /settings/system-date -> /auth
 signed-out on  /settings/units -> /auth
 signed-out on  /settings/values -> /auth
 signed-out on  /settings/what-you-can-do -> /auth
@@ -467,6 +468,7 @@ signed-out off /settings/questions -> /auth
 signed-out off /settings/retention-policies -> /auth
 signed-out off /settings/roles-of-this-space -> /auth
 signed-out off /settings/sites -> /auth
+signed-out off /settings/system-date -> /auth
 signed-out off /settings/units -> /auth
 signed-out off /settings/values -> /auth
 signed-out off /settings/what-you-can-do -> /auth
@@ -729,6 +731,7 @@ no-space on  /settings/questions -> /me
 no-space on  /settings/retention-policies -> /me
 no-space on  /settings/roles-of-this-space -> /me
 no-space on  /settings/sites -> /me
+no-space on  /settings/system-date -> /me
 no-space on  /settings/units -> /me
 no-space on  /settings/values -> /me
 no-space on  /settings/what-you-can-do -> /me
@@ -991,6 +994,7 @@ no-space off /settings/questions -> /me
 no-space off /settings/retention-policies -> /me
 no-space off /settings/roles-of-this-space -> /me
 no-space off /settings/sites -> /me
+no-space off /settings/system-date -> /me
 no-space off /settings/units -> /me
 no-space off /settings/values -> /me
 no-space off /settings/what-you-can-do -> /me
@@ -1253,6 +1257,7 @@ member on  /settings/questions -> /reserve
 member on  /settings/retention-policies -> /reserve
 member on  /settings/roles-of-this-space -> /reserve
 member on  /settings/sites -> /reserve
+member on  /settings/system-date -> /reserve
 member on  /settings/units -> /reserve
 member on  /settings/values -> /reserve
 member on  /settings/what-you-can-do -> (open)
@@ -1515,6 +1520,7 @@ member off /settings/questions -> /messages
 member off /settings/retention-policies -> /messages
 member off /settings/roles-of-this-space -> /messages
 member off /settings/sites -> /messages
+member off /settings/system-date -> /messages
 member off /settings/units -> /messages
 member off /settings/values -> /messages
 member off /settings/what-you-can-do -> /settings
@@ -1777,6 +1783,7 @@ admin on  /settings/questions -> /calendar
 admin on  /settings/retention-policies -> /calendar
 admin on  /settings/roles-of-this-space -> /calendar
 admin on  /settings/sites -> /settings
+admin on  /settings/system-date -> /calendar
 admin on  /settings/units -> /calendar
 admin on  /settings/values -> /calendar
 admin on  /settings/what-you-can-do -> (open)
@@ -2040,6 +2047,7 @@ admin off /settings/questions -> /messages
 admin off /settings/retention-policies -> /messages
 admin off /settings/roles-of-this-space -> /messages
 admin off /settings/sites -> /settings
+admin off /settings/system-date -> /messages
 admin off /settings/units -> /messages
 admin off /settings/values -> /messages
 admin off /settings/what-you-can-do -> /settings
@@ -2302,6 +2310,7 @@ owner on  /settings/questions -> /settings
 owner on  /settings/retention-policies -> /settings/master-data
 owner on  /settings/roles-of-this-space -> /settings
 owner on  /settings/sites -> /settings
+owner on  /settings/system-date -> (open)
 owner on  /settings/units -> (open)
 owner on  /settings/values -> (open)
 owner on  /settings/what-you-can-do -> (open)
@@ -2565,6 +2574,7 @@ owner off /settings/questions -> /settings
 owner off /settings/retention-policies -> /settings/master-data
 owner off /settings/roles-of-this-space -> /settings
 owner off /settings/sites -> /settings
+owner off /settings/system-date -> (open)
 owner off /settings/units -> (open)
 owner off /settings/values -> /settings
 owner off /settings/what-you-can-do -> /settings

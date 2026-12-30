@@ -107,13 +107,17 @@ PersonalCommitment? commitmentOfSession(
 }
 
 /// #3634 -- the places the person waits for or is offered in [sessions], in its order: a session still to come, and an
-/// offer only while it holds. Each keeps its host, so it is given back or taken where it was read.
-List<PersonalWaitingPlace> waitingPlacesOf(MySessionsComposition? sessions, DateTime now) => [
+/// offer only while it holds, by the time of its business ([nowOf], else [now]). Each keeps its host, so it is given back or taken where it was read.
+List<PersonalWaitingPlace> waitingPlacesOf(
+  MySessionsComposition? sessions,
+  DateTime now, {
+  DateTime Function(String businessId)? nowOf,
+}) => [
   for (final slot in sessions?.slots ?? const <HostSlot<PersonalSource, MySessionItem, HostCursor>>[])
     for (final item in slot.items)
       if (item.state.waits &&
-          item.startsAt.isAfter(now) &&
-          (item.state != SessionBookingState.offered || (item.offeredUntil?.isAfter(now) ?? false)))
+          item.startsAt.isAfter(nowOf?.call(item.workspaceId) ?? now) &&
+          (item.state != SessionBookingState.offered || (item.offeredUntil?.isAfter(nowOf?.call(item.workspaceId) ?? now) ?? false)))
         PersonalWaitingPlace(
           id: item.id,
           host: slot.source,

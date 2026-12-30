@@ -199,7 +199,7 @@ Widget _actionsBody(
             title: Text(l10n.messengerCopy),
             onTap: () => Navigator.of(sheet).pop(_Action.copy),
           ),
-        if (message.editableAt(ref.read(clockProvider).now(), _editWindow(ref, message.kind)))
+        if (message.editableAt(ref.read(realClockProvider).now(), _editWindow(ref, message.kind)))
           ListTile(
             key: const ValueKey('message-action-edit'),
             leading: const Icon(Icons.edit_outlined),

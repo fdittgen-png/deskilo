@@ -51,7 +51,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         sessionSourceProvider.overrideWithValue(session),
-        clockProvider.overrideWithValue(_Clock()),
+        clockProvider.overrideWithValue(_Clock()), realClockProvider.overrideWithValue(_Clock()),
       ],
     );
     addTearDown(container.dispose);

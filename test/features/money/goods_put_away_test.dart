@@ -109,7 +109,7 @@ Widget _app(_World w, Set<WorkspacePermission> rights, {StockReceivingCommands? 
   stockConfigCommandsProvider.overrideWithValue(w.config),
   stockReceivingCommandsProvider.overrideWithValue(receiving ?? w.receiving),
   servicesProvider.overrideWith((ref) async => const <ServiceItem>[]),
-  clockProvider.overrideWithValue(FixedClock(_today)),
+  clockProvider.overrideWithValue(FixedClock(_today)), realClockProvider.overrideWithValue(FixedClock(_today)),
 ]);
 
 Future<void> _settle(WidgetTester tester) async {

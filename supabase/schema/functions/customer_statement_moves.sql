@@ -39,7 +39,7 @@ AS $function$
           case
             when m.pa = 0 and le.created_at = p_at then case le.category when 'payment' then 'payment' else 'credit' end
             when exists (select 1 from public.ledger_credit_moves cm
-                          where (cm.from_credit_id = m.id or cm.reversal_ledger_id = m.id) and cm.created_datetime = p_at) then 'moved'
+                          where (cm.from_credit_id = m.id or cm.reversal_ledger_id = m.id) and cm.moved_at = p_at) then 'moved'
             when exists (select 1 from public.invoices x
                           where x.workspace_id = p_workspace_id and x.member_id = le.member_id
                             and x.period = le.period and x.issued_at = p_at) then 'applied'

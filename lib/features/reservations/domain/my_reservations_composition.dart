@@ -86,7 +86,7 @@ class MyReservationsSelection {
   MyReservationsSelection(
     MyReservationsComposition composition, {
     required this.tab,
-    required DateTime now,
+    required DateTime Function(String businessId) nowOf,
     this.business,
   })  : slots = List.unmodifiable([
           for (final s in composition.slots)
@@ -95,7 +95,7 @@ class MyReservationsSelection {
         entries = List.unmodifiable([
           for (final e in composition.visible)
             if ((business == null || e.source == business.source && e.item.workspaceId == business.id) &&
-                MyReservationsTab.of(e.item, now) == tab)
+                MyReservationsTab.of(e.item, nowOf(e.item.workspaceId)) == tab)
               e,
         ]);
 

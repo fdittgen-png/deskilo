@@ -58968,6 +58968,12 @@ abstract class AppLocalizations {
   /// **'Your records in each business'**
   String get meDataWorkspacesTitle;
 
+  /// Me: on a line of a test business that stands on a chosen date, that date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date there: {date}'**
+  String meDateThere(String date);
+
   /// Me, a business card: hint of the badge on a demonstration business (#3555: Me says business; the workspace screens keep demoSessionBadgeHint)
   ///
   /// In en, this message translates to:
@@ -114265,6 +114271,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Letters'**
   String get symbolTitle;
+
+  /// The page and the banner of the chosen date of a test business: Set this date
+  ///
+  /// In en, this message translates to:
+  /// **'Set this date'**
+  String get systemDateApply;
+
+  /// The page and the banner of the chosen date of a test business: Chosen date: {moment} · {zone}
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen date: {moment} · {zone}'**
+  String systemDateBanner(String moment, String zone);
+
+  /// The page and the banner of the chosen date of a test business: Change
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get systemDateChange;
+
+  /// The page and the banner of the chosen date of a test business: Changes of the date
+  ///
+  /// In en, this message translates to:
+  /// **'Changes of the date'**
+  String get systemDateChanges;
+
+  /// The page and the banner of the chosen date of a test business: Code for support: {code}
+  ///
+  /// In en, this message translates to:
+  /// **'Code for support: {code}'**
+  String systemDateCode(String code);
+
+  /// The page and the banner of the chosen date of a test business: Begin the day
+  ///
+  /// In en, this message translates to:
+  /// **'Begin the day'**
+  String get systemDateDayItself;
+
+  /// The page and the banner of the chosen date of a test business: Days and their jobs
+  ///
+  /// In en, this message translates to:
+  /// **'Days and their jobs'**
+  String get systemDateDays;
+
+  /// The page and the banner of the chosen date of a test business: {count, plural, =0{Done, nothing was due} one{Done, one made} other{Done, {count} made}}
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Done, nothing was due} one{Done, one made} other{Done, {count} made}}'**
+  String systemDateDone(int count);
+
+  /// The page and the banner of the chosen date of a test business: Stopped
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped'**
+  String get systemDateFailed;
+
+  /// The page and the banner of the chosen date of a test business: The first time
+  ///
+  /// In en, this message translates to:
+  /// **'The first time'**
+  String get systemDateFirstHour;
+
+  /// The page and the banner of the chosen date of a test business: Go on
+  ///
+  /// In en, this message translates to:
+  /// **'Go on'**
+  String get systemDateGoOn;
+
+  /// The page and the banner of the chosen date of a test business: Date in force
+  ///
+  /// In en, this message translates to:
+  /// **'Date in force'**
+  String get systemDateInForce;
+
+  /// The page and the banner of the chosen date of a test business: Everything in this test business then happens on the day you choose, for everybody who works in it: bookings, bills, the till and the jobs of each day. No other business changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in this test business then happens on the day you choose, for everybody who works in it: bookings, bills, the till and the jobs of each day. No other business changes.'**
+  String get systemDateIntro;
+
+  /// The page and the banner of the chosen date of a test business: This business has real time.
+  ///
+  /// In en, this message translates to:
+  /// **'This business has real time.'**
+  String get systemDateIsReal;
+
+  /// The page and the banner of the chosen date of a test business: The date of this business was changed. Look again at what you have open, then save it. What you typed is still there.
+  ///
+  /// In en, this message translates to:
+  /// **'The date of this business is now {moment}. Look again at what you have open, then save it. What you typed is still there.'**
+  String systemDateLookAgain(String moment);
+
+  /// The page and the banner of the chosen date of a test business: I have looked
+  ///
+  /// In en, this message translates to:
+  /// **'I have looked'**
+  String get systemDateLooked;
+
+  /// The page and the banner of the chosen date of a test business: New date
+  ///
+  /// In en, this message translates to:
+  /// **'New date'**
+  String get systemDateNew;
+
+  /// The page and the banner of the chosen date of a test business: Next day
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get systemDateNextDay;
+
+  /// The page and the banner of the chosen date of a test business: Start of next month
+  ///
+  /// In en, this message translates to:
+  /// **'Start of next month'**
+  String get systemDateNextMonth;
+
+  /// The page and the banner of the chosen date of a test business: The date was never changed.
+  ///
+  /// In en, this message translates to:
+  /// **'The date was never changed.'**
+  String get systemDateNoChanges;
+
+  /// The page and the banner of the chosen date of a test business: No day has been run yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No day has been run yet.'**
+  String get systemDateNoDays;
+
+  /// The page and the banner of the chosen date of a test business: This business has real time, and no date can be chosen for it.
+  ///
+  /// In en, this message translates to:
+  /// **'This business has real time, and no date can be chosen for it.'**
+  String get systemDateNone;
+
+  /// The page and the banner of the chosen date of a test business: Only the owner of this business chooses its date.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner of this business chooses its date.'**
+  String get systemDateNotOwner;
+
+  /// The page and the banner of the chosen date of a test business: An earlier run
+  ///
+  /// In en, this message translates to:
+  /// **'An earlier run'**
+  String get systemDateOlder;
+
+  /// The page and the banner of the chosen date of a test business: Date and time of this test business
+  ///
+  /// In en, this message translates to:
+  /// **'Date and time of this test business'**
+  String get systemDatePageTitle;
+
+  /// The page and the banner of the chosen date of a test business: Day {done} of {total}
+  ///
+  /// In en, this message translates to:
+  /// **'Day {done} of {total}'**
+  String systemDateProgress(String done, String total);
+
+  /// The page and the banner of the chosen date of a test business: Real time: {moment}
+  ///
+  /// In en, this message translates to:
+  /// **'Real time: {moment}'**
+  String systemDateReal(String moment);
+
+  /// The page and the banner of the chosen date of a test business: Real time
+  ///
+  /// In en, this message translates to:
+  /// **'Real time'**
+  String get systemDateRealWord;
+
+  /// The page and the banner of the chosen date of a test business: Back to real time
+  ///
+  /// In en, this message translates to:
+  /// **'Back to real time'**
+  String get systemDateReset;
+
+  /// The page and the banner of the chosen date of a test business: Choose the day it stands on, or go back to real time
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the day it stands on, or go back to real time'**
+  String get systemDateRowHint;
+
+  /// The page and the banner of the chosen date of a test business: Runs on from there
+  ///
+  /// In en, this message translates to:
+  /// **'Runs on from there'**
+  String get systemDateRunsOn;
+
+  /// The page and the banner of the chosen date of a test business: Off: the time stands still until you change it.
+  ///
+  /// In en, this message translates to:
+  /// **'Off: the time stands still until you change it.'**
+  String get systemDateRunsOnHint;
+
+  /// The page and the banner of the chosen date of a test business: The second time
+  ///
+  /// In en, this message translates to:
+  /// **'The second time'**
+  String get systemDateSecondHour;
+
+  /// The page and the banner of the chosen date of a test business: Stop after this day
+  ///
+  /// In en, this message translates to:
+  /// **'Stop after this day'**
+  String get systemDateStop;
+
+  /// The page and the banner of the chosen date of a test business: {day} could not be finished. This job stopped: {job}. The business stands on the day before and nothing of that day was kept. Repair the cause, then try the day again.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} could not be finished. This job stopped: {job}. The business stands on the day before and nothing of that day was kept. Repair the cause, then try the day again.'**
+  String systemDateStopped(String day, String job);
+
+  /// The page and the banner of the chosen date of a test business: Undone with the day
+  ///
+  /// In en, this message translates to:
+  /// **'Undone with the day'**
+  String get systemDateTakenBack;
+
+  /// The page and the banner of the chosen date of a test business: Try the day again
+  ///
+  /// In en, this message translates to:
+  /// **'Try the day again'**
+  String get systemDateTryDay;
+
+  /// The page and the banner of the chosen date of a test business: The date of this test business could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'The date of this test business is not known yet. Nothing is saved until it is.'**
+  String get systemDateUnread;
+
+  /// The page and the banner of the chosen date of a test business: {count, plural, one{one day waits} other{{count} days wait}}
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{one day waits} other{{count} days wait}}'**
+  String systemDateWaiting(int count);
+
+  /// The page and the banner of the chosen date of a test business: Changed on {moment}, real time
+  ///
+  /// In en, this message translates to:
+  /// **'Changed on {moment}, real time'**
+  String systemDateWasChanged(String moment);
+
+  /// The page and the banner of the chosen date of a test business: What will happen
+  ///
+  /// In en, this message translates to:
+  /// **'What will happen'**
+  String get systemDateWill;
+
+  /// The page and the banner of the chosen date of a test business: {count, plural, one{One day is run} other{{count} days are run}}, each with its jobs: {jobs}.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One day is run} other{{count} days are run}}, each with its jobs: {jobs}.'**
+  String systemDateWillDays(int count, String jobs);
+
+  /// The page and the banner of the chosen date of a test business: When you go back, bills and bookings keep the date they have.
+  ///
+  /// In en, this message translates to:
+  /// **'When you go back, bills and bookings keep the date they have.'**
+  String get systemDateWillKeep;
+
+  /// The page and the banner of the chosen date of a test business: No day is run, and nothing is made.
+  ///
+  /// In en, this message translates to:
+  /// **'No day is run, and nothing is made.'**
+  String get systemDateWillNone;
+
+  /// The page and the banner of the chosen date of a test business: The business stays a test business for good. To begin for real, create a new one.
+  ///
+  /// In en, this message translates to:
+  /// **'The business stays a test business for good. To begin for real, create a new one.'**
+  String get systemDateWillStay;
 
   /// Bottom-navigation label for the reservations calendar tab
   ///

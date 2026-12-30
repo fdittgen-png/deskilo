@@ -134,7 +134,7 @@ class _FileState extends ConsumerState<_File> {
       if (_card.currentContext case final card?) Scrollable.maybeOf(card)?.position.jumpTo(0);
     }
     if (now?.step == TakeOnStep.takenBack && before?.step == TakeOnStep.takingBack) {
-      _backAt = ref.read(clockProvider).now();
+      _backAt = ref.read(realClockProvider).now();
     }
   }
 

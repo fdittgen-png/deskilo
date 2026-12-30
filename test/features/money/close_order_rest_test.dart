@@ -126,7 +126,7 @@ Future<void> _openPurchase(
       supplierRepositoryProvider.overrideWithValue(suppliers),
       purchaseOrderRepositoryProvider.overrideWithValue(repo),
       servicesProvider.overrideWith((ref) async => const <ServiceItem>[]),
-      clockProvider.overrideWithValue(FixedClock(_today)),
+      clockProvider.overrideWithValue(FixedClock(_today)), realClockProvider.overrideWithValue(FixedClock(_today)),
     ]),
   );
   await tester.pumpAndSettle();

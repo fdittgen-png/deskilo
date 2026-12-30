@@ -35,6 +35,7 @@ import '../../features/workspace/domain/member_note.dart';
 import '../../features/workspace/presentation/kind_words.dart';
 import '../../features/workspace/providers/conversation_providers.dart';
 import '../../features/workspace/providers/my_business_kind_providers.dart';
+import '../../features/workspace/providers/workspace_clock_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../webmcp_confirmation_sheet.dart';
@@ -57,6 +58,7 @@ void watchShellEffects(WidgetRef ref, AppLocalizations l10n) {
   _announceWebMcpActions(ref, l10n);
   _askWebMcpConfirmations(ref);
   watchSnackScope(ref);
+  ref.watch(clockHeaderProvider); // each call says the chosen date in view, so that an older one is refused
   watchHouseBirthNotice(ref);
   watchSharedDecisions(ref, l10n);
 }
@@ -231,6 +233,7 @@ void _installWorkspaceAmbients(WidgetRef ref) {
   // and hours are not left standing for it.
   final calendar = ref.watch(readyWorkspaceContextProvider)?.calendar;
   WorkspaceTime.install(calendar?.timezone);
+  // The date somebody chose for a test business: the clock follows it by itself (system_date_wiring.dart).
 
   // The working day (#446) is ambient for the same reason as the
   // clock: the HalfDayWindows builders travel as function references.
@@ -272,7 +275,7 @@ void _scheduleCheckInReminders(WidgetRef ref, AppLocalizations l10n) {
       final reminders = upcomingCheckInReminders(
         reservations: upcoming,
         myMemberId: member.id,
-        now: ref.read(clockProvider).now(),
+        now: ref.read(realClockProvider).now(),
         targetNames: targets,
         lookahead: ref.read(bookingWindowsProvider).reminderLookahead,
         before: ref.read(bookingWindowsProvider).reminderLead,

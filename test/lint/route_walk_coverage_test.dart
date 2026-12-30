@@ -33,6 +33,7 @@ const Map<String, String> _noLayoutOfItsOwn = {
   '/stock/value': '#4173 a total and two lists; its widget tests render it at phone and desk widths',
   '/stock/opening': 'a list of lines and one Confirm; its widget tests render it at phone and desk widths',
   '/stock/units': '#4435 a list and sheets; widget tests render it at phone and desk',
+  '/settings/system-date': 'needs a test business and its switch; its widget tests render it at 360 with double text',
   '/settings/values': 'sections of rows and a filter; its widget tests render it at phone, tablet and desk widths',
   '/installation/settings': 'the same page as /settings/values, for the operator',
   '/settings/units': '#4442 a list by dimension and a sheet; widget tests render it at phone and desk',

@@ -125,7 +125,7 @@ Future<void> _open(
       ...formatPinOverrides(),
       withdrawalPortProvider.overrideWith((ref, workspace) => const DemoWithdrawals()),
       classDirectoryProvider.overrideWith((ref, _) => directory),
-      clockProvider.overrideWithValue(FixedClock(_now)),
+      clockProvider.overrideWithValue(FixedClock(_now)), realClockProvider.overrideWithValue(FixedClock(_now)),
       typedFileSaverProvider.overrideWithValue(({required Uint8List bytes, required String fileName}) async {
         _saved[fileName] = utf8.decode(bytes);
         return SavedFile('/downloads/$fileName');

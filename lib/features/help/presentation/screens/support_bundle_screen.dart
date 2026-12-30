@@ -67,7 +67,7 @@ class _SupportBundleScreenState extends ConsumerState<SupportBundleScreen> {
   Future<void> _prepare() async {
     final generation = ++_generation;
     final scope = _scope();
-    final now = ref.read(clockProvider).now().toUtc();
+    final now = ref.read(realClockProvider).now().toUtc();
     final from = now.subtract(Duration(hours: _hours));
     // Freeze counts before awaiting the local package metadata. Raw trace text
     // is never copied, inspected for redaction, or serialized.

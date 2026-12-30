@@ -42,7 +42,7 @@ class _Facts {
 
   /// Read for a build, which follows what changes in it.
   _Facts.watch(BuildContext context, WidgetRef ref, HostEntry<MySessionItem> entry)
-    : this(context.l10n, ref.watch(appFormatProvider), ref.watch(clockProvider).now(), entry);
+    : this(context.l10n, ref.watch(appFormatProvider), ref.watch(nowOfProvider)(entry.item.workspaceId), entry);
 
   final AppLocalizations l10n;
   final AppFormat format;
@@ -125,7 +125,7 @@ mixin _Acting<W extends ConsumerStatefulWidget> on ConsumerState<W> {
   Future<bool> _asks(MySessionAct act) async {
     if (act == MySessionAct.take) return true;
     final l10n = context.l10n;
-    final facts = _Facts(l10n, ref.read(appFormatProvider), ref.read(clockProvider).now(), entry), item = facts.item;
+    final facts = _Facts(l10n, ref.read(appFormatProvider), ref.read(nowOfProvider)(entry.item.workspaceId), entry), item = facts.item;
     final late = act == MySessionAct.cancel && !inCourse && facts.late;
     final question = act == MySessionAct.giveUp
         ? l10n.meWaitingGiveUpConfirm(item.serviceName, item.workspaceName, facts.when)
