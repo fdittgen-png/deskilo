@@ -15,6 +15,7 @@
 --     charged for the past by surprise. A marked one follows the rule it had: it is charged only when the employment is
 --     ended before its day.
 
+-- audience: all row readers (who sees the finances; it names no person)
 alter table public.session_room_hires add column if not exists employment_asked boolean not null default false;
 comment on column public.session_room_hires.employment_asked is
   'Marked once, for a room that was used before agreed prices stayed and was not charged because its practitioner was employed that day: its employment is still asked before it is charged. False for every other.';
@@ -37,7 +38,7 @@ $upgrade$;
 
 -- Writes what the hires that are over owe, of reservation [p_reservation_id] only when given, at the price agreed. One that
 -- still waits for its approval or was cancelled owes nothing here.
--- restates 1286: 2 of 25 lines change
+-- restates 1286: 2 of 26 lines change
 CREATE OR REPLACE FUNCTION public.session_room_hire_charge_due(p_workspace_id uuid, p_reservation_id uuid DEFAULT NULL::uuid)
  RETURNS void
  LANGUAGE sql
@@ -87,7 +88,7 @@ revoke execute on function public.session_room_hire_late_due(public.session_room
 
 -- The rooms reserved between [p_from] and [p_to], each with as much as the caller may read of it. Whoever invoices reads how
 -- the hire of an agreed room stands: to come, due or invoiced.
--- restates 1316: 2 of 51 lines change
+-- restates 1316: 2 of 52 lines change
 CREATE OR REPLACE FUNCTION public.session_room_reservations_v1(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -140,5 +141,7 @@ begin
        and x.occupied && tstzrange(p_from, p_to, '[)')), '[]'::jsonb);
 end;
 $function$;
+revoke execute on function public.session_room_reservations_v1(uuid, timestamptz, timestamptz) from public, anon;
+grant execute on function public.session_room_reservations_v1(uuid, timestamptz, timestamptz) to authenticated;
 
 select public.set_deskilo_schema_version(1528);
