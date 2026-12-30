@@ -1676,6 +1676,12 @@ abstract class AppLocalizations {
   /// **'Payment to a supplier'**
   String get acctKindSupplierPayment;
 
+  /// Accounting: the posting kind of card takings of the till that the bank paid, or of their taking-back.
+  ///
+  /// In en, this message translates to:
+  /// **'Card takings at the bank'**
+  String get acctKindTillCards;
+
   /// Accounting: the posting kind of the correction of a sale at the till.
   ///
   /// In en, this message translates to:
@@ -7635,6 +7641,108 @@ abstract class AppLocalizations {
   /// **'Take back this payment?'**
   String get bankTakeBackTitle;
 
+  /// Explains on that page what choosing days does.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the days whose card sales the bank paid with this movement. Nothing is counted as income a second time.'**
+  String get bankTillCardsBody;
+
+  /// Row below the paid days: what the bank kept of the money.
+  ///
+  /// In en, this message translates to:
+  /// **'Charge of the bank'**
+  String get bankTillCardsCharge;
+
+  /// One day of card sales at one till, in a list and as the status of a movement. till is the name of the till, day the business day.
+  ///
+  /// In en, this message translates to:
+  /// **'Card sales {till}, {day}'**
+  String bankTillCardsDay(String till, String day);
+
+  /// One day of card sales made without a named till. day is the business day.
+  ///
+  /// In en, this message translates to:
+  /// **'Card sales, {day}'**
+  String bankTillCardsDayOnly(String day);
+
+  /// First answer to that question. amount is an amount of money, already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'The bank kept {amount} as its charge'**
+  String bankTillCardsFee(String amount);
+
+  /// Above the days that are chosen already because their sum is exactly the movement.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested: these days fit the amount exactly'**
+  String get bankTillCardsFits;
+
+  /// Button: the bank paid the chosen days with this movement.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark these days as paid'**
+  String get bankTillCardsMatch;
+
+  /// Said once the days are closed with the movement.
+  ///
+  /// In en, this message translates to:
+  /// **'The card sales are marked as paid.'**
+  String get bankTillCardsMatched;
+
+  /// Says that the bank paid more than the chosen days and what to do. amount is an amount of money, already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'The bank paid {amount} more than these days. Choose a further day, or cancel and book the movement another way.'**
+  String bankTillCardsOver(String amount);
+
+  /// Below a day of card sales whose amount is below zero.
+  ///
+  /// In en, this message translates to:
+  /// **'More was given back than sold'**
+  String get bankTillCardsRefunds;
+
+  /// Second answer to that question: a later movement brings the difference. amount is an amount of money, already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'The rest of {amount} is still to come'**
+  String bankTillCardsRest(String amount);
+
+  /// Asks what the difference is when the bank paid less than the chosen days. amount is an amount of money, already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'The bank paid {amount} less. What is the difference?'**
+  String bankTillCardsShort(String amount);
+
+  /// The sum of the chosen days beside the amount of the movement. chosen and paid are amounts of money, already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen: {chosen} · Paid by the bank: {paid}'**
+  String bankTillCardsSum(String chosen, String paid);
+
+  /// Button that takes back which days a movement paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Take back'**
+  String get bankTillCardsTakeBack;
+
+  /// Explains what taking back does.
+  ///
+  /// In en, this message translates to:
+  /// **'If you take this back, the movement and all its days are open again, and the charge is removed. The taking back stays on record.'**
+  String get bankTillCardsTakeBackBody;
+
+  /// Said once the days of a movement are taken back.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken back. The movement and its days are open again.'**
+  String get bankTillCardsTakenBack;
+
+  /// Title of the page that asks which days of card sales a bank movement paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Card sales of the till'**
+  String get bankTillCardsTitle;
+
   /// Offer and status of money in at the bank: the cash one closing of a till sent there. till is the name of the till, day the business day.
   ///
   /// In en, this message translates to:
@@ -7842,13 +7950,13 @@ abstract class AppLocalizations {
   /// #2582 purchase analytics
   ///
   /// In en, this message translates to:
-  /// **'Invoiced less recorded operating costs, less the book depreciation of the same months. Shown only when that depreciation is known.'**
+  /// **'Sales less recorded operating costs, less the book depreciation of the same months. Shown only when that depreciation is known.'**
   String get biAfterDepreciationDefinition;
 
   /// #2582 purchase analytics
   ///
   /// In en, this message translates to:
-  /// **'Invoiced less operating costs and depreciation'**
+  /// **'Sales less operating costs and depreciation'**
   String get biAfterDepreciationTitle;
 
   /// #2582 cost allocation
@@ -8412,7 +8520,7 @@ abstract class AppLocalizations {
   /// #2582 cost figures
   ///
   /// In en, this message translates to:
-  /// **'The invoiced sales of the months, net of their tax (credit notes subtract), less the recorded operating costs of the same months.'**
+  /// **'What was sold in the months, net of tax (credit notes and corrections subtract), less the recorded operating costs of the same months.'**
   String get biContributionDefinition;
 
   /// #2582 cost figures
@@ -8424,7 +8532,7 @@ abstract class AppLocalizations {
   /// #2582 cost figures
   ///
   /// In en, this message translates to:
-  /// **'Invoiced less recorded operating costs'**
+  /// **'Sales less recorded operating costs'**
   String get biContributionTitle;
 
   /// #2582 cost figures
@@ -9666,6 +9774,18 @@ abstract class AppLocalizations {
   /// **'Width'**
   String get biEditorWidth;
 
+  /// A sentence behind an estimate of a money figure: it is worked out from invoices alone; estimate is the sentence of the estimate, already worded
+  ///
+  /// In en, this message translates to:
+  /// **'{estimate} Drawn from invoices only.'**
+  String biEstimateInvoicesOnly(String estimate);
+
+  /// A sentence behind an estimate of a money figure: it is worked out from invoices and the sales at the till; estimate is the sentence of the estimate, already worded
+  ///
+  /// In en, this message translates to:
+  /// **'{estimate} Drawn from the invoices and the sales at the till.'**
+  String biEstimateWithTill(String estimate);
+
   /// Business analytics dashboard: biEvolutionTitle
   ///
   /// In en, this message translates to:
@@ -10182,6 +10302,12 @@ abstract class AppLocalizations {
   /// **'Open the source'**
   String get biOpenSource;
 
+  /// On an overview tile, behind a comparison that is an estimate while the month runs; change is that comparison, already worded
+  ///
+  /// In en, this message translates to:
+  /// **'{change} (invoices only)'**
+  String biPaceInvoicesOnly(String change);
+
   /// A comparison while the period is still running: the change the period is heading for against the previous one, e.g. "At this pace +12 % vs previous period". The change arrives already formatted.
   ///
   /// In en, this message translates to:
@@ -10193,6 +10319,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'At this pace {change} vs last year'**
   String biPaceVsYearAgo(String change);
+
+  /// On an overview tile, behind a comparison that is an estimate while the month runs; change is that comparison, already worded
+  ///
+  /// In en, this message translates to:
+  /// **'{change} (invoices and till)'**
+  String biPaceWithTill(String change);
 
   /// Shown as a text in capacity evidence (workspace).
   ///
@@ -10842,6 +10974,12 @@ abstract class AppLocalizations {
   /// **'running'**
   String get biRunningLabel;
 
+  /// Under how the sales less costs are counted on the analysis page: only invoices are in the figure
+  ///
+  /// In en, this message translates to:
+  /// **'The sales in it are the invoices only.'**
+  String get biSalesInvoicesOnly;
+
   /// #3294 step 3 sales analytics
   ///
   /// In en, this message translates to:
@@ -10984,6 +11122,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sales by service'**
   String get biSalesServiceTitle;
+
+  /// Why the sales less costs have no amount: a receipt of the till is in another currency
+  ///
+  /// In en, this message translates to:
+  /// **'A receipt of the till is in another currency; amounts in different currencies are not added, so none is shown.'**
+  String get biSalesTillCurrency;
+
+  /// Why the sales less costs have no amount: the lines of a till receipt cannot give what was sold without tax
+  ///
+  /// In en, this message translates to:
+  /// **'The lines of a receipt of the till are missing or do not make up its total. What was sold without tax cannot be read from it, so no amount is shown.'**
+  String get biSalesTillLines;
+
+  /// Under how the sales less costs are counted on the analysis page: which sales are in the figure, for a business that sells at a till
+  ///
+  /// In en, this message translates to:
+  /// **'The sales in it are the invoices and the sales at the till, less corrections. An invoice paid at the till counts once, as the invoice.'**
+  String get biSalesWithTill;
 
   /// Business analytics dashboard: biSeatCentre
   ///
@@ -11779,6 +11935,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Day packages'**
   String get billPackages;
+
+  /// Beside the balance of a month: what its invoices still ask, named where something else of the month is on no invoice yet. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to pay on invoices: {amount}'**
+  String billPartDocuments(String amount);
+
+  /// Beside the balance of a month: payments and credits that no invoice has used yet; they are taken off the balance. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments and credits not used for an invoice yet: {amount}'**
+  String billPartNotAssigned(String amount);
+
+  /// Beside the balance of a month: what was used and is on no invoice yet. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not invoiced yet: {amount}'**
+  String billPartNotInvoiced(String amount);
+
+  /// Beside the balance of a month: what its credit notes still give back, named where something else of the month is on no invoice yet. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'To be paid back on credit notes: {amount}'**
+  String billPartRefund(String amount);
+
+  /// In place of the balance of a month: what was used and is on no invoice could not be read, so no amount is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'What was used this month and is not invoiced yet could not be read, so no amount is shown.'**
+  String get billPartUnread;
+
+  /// Beside the balance of a month: a payment that waits for its approval and is still counted in what is to be paid. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid and waiting for approval, still counted as to be paid: {amount}'**
+  String billPartWaiting(String amount);
 
   /// The recurring position on an ASSOCIATION's bill and invoice (#870). A non-profit collects a member participation, not a subscription: 'abonnement' reads as a commercial supply and can pull the association into the VAT-liable trading sector, so the wording follows the seller kind. The percentage arrives already formatted by the formatting boundary (AppFormat.ratePercent).
   ///
@@ -33655,6 +33847,12 @@ abstract class AppLocalizations {
   /// **'Rebuilt from invoices and payments — DesKilo keeps no double-entry ledger, so this is not your complete books. Your accountant completes it.'**
   String get exportNoCompleteBooks;
 
+  /// Shown in the row of a file made from invoices, in a year in which only the till sold
+  ///
+  /// In en, this message translates to:
+  /// **'There is no invoice in {year}. This file is made from invoices and would hold none of the sales at the till.'**
+  String exportNoInvoiceInYear(String year);
+
   /// #3485 exportSheetName: the label for case 'about'.
   ///
   /// In en, this message translates to:
@@ -34045,6 +34243,12 @@ abstract class AppLocalizations {
   /// **'Bills paid from the drawer'**
   String get exportSheetNameTillBillPayments;
 
+  /// exportSheetName: the label for case 'till_card_matches'.
+  ///
+  /// In en, this message translates to:
+  /// **'Card takings at the bank'**
+  String get exportSheetNameTillCardMatches;
+
   /// exportSheetName: the label for case 'till_deposit_matches'.
   ///
   /// In en, this message translates to:
@@ -34110,6 +34314,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Role holders'**
   String get exportSheetNameWorkspaceRoleMembers;
+
+  /// Shown where a business without an invoice opens the accounting export and its till cannot be read; a button to try again follows
+  ///
+  /// In en, this message translates to:
+  /// **'The sales at the till could not be read, so it is not known whether there is anything to export. Try again.'**
+  String get exportTillUnread;
+
+  /// Shown above the files of the accounting export while nobody can say in which years the till sold; a button to try again follows
+  ///
+  /// In en, this message translates to:
+  /// **'The sales at the till could not be read. These are the files for {year}, the year of the latest invoice. A later year with sales at the till only would be missing here.'**
+  String exportTillYearUnread(String year);
 
   /// #669 - accounting export formats
   ///
@@ -42221,6 +42437,12 @@ abstract class AppLocalizations {
   /// **'Save file and report'**
   String get handoffSave;
 
+  /// Shown before the accountant's list is saved: how many of its lines are closed days of the till, with their sum after it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} line for the till} other{{count} lines for the till}}'**
+  String handoffTillLines(int count);
+
   /// #1640 accountant_handoff
   ///
   /// In en, this message translates to:
@@ -42424,6 +42646,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter the place of the delivery term, for example Lyon, on one line of at most 80 characters.'**
   String get handoverTermPlaceMissing;
+
+  /// On the classes a customer shares: the customer is a test business that had a chosen date, so a real business reads none.
+  ///
+  /// In en, this message translates to:
+  /// **'No hours of {teacher}: this customer is a test business with a chosen date. A real business receives nothing from it.'**
+  String heldClassesChosenDate(String teacher);
 
   /// Beside a customer that shares hours: none can be shown for this teacher, because the customer has no engagement through the reading business.
   ///
@@ -42838,6 +43066,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Booking limits'**
   String get helpTopicBookingLimits;
+
+  /// Topic of the help symbol on the page of the card sales of the till: the heading of its guide section
+  ///
+  /// In en, this message translates to:
+  /// **'Card sales of the till'**
+  String get helpTopicCardSales;
 
   /// Guide-heading needle for the deployment help symbols (#1022)
   ///
@@ -69113,6 +69347,12 @@ abstract class AppLocalizations {
   /// **'End the link of {name} to its business?'**
   String partyLinkEndAsk(String name);
 
+  /// On a teacher's link whose hours are shared: the open business is a test that had a chosen date, so the real one reads none.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} reads no hours: your business is a test with a chosen date, and a real business receives nothing from it.'**
+  String partyLinkHoursChosenDate(String business);
+
   /// The field for the first day whose hours are shared.
   ///
   /// In en, this message translates to:
@@ -71324,6 +71564,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{number}: {amount} of tax belongs to another month.'**
   String periodCheckTaxOtherMonth(String number, String amount);
+
+  /// period check: card takings of the till that the bank has not paid; amount (money with its currency), from and to (dates) arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Card takings of {from}: the bank has not paid {amount} yet} other{Card takings of {count} days from {from} to {to}: the bank has not paid {amount} yet}}'**
+  String periodCheckTillCards(int count, String amount, String from, String to);
+
+  /// period check: under card takings of the till the bank has not paid; days is the number of the setting
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{More than one day has passed.} other{More than {days} days have passed.}} Open the bank and match the movement that paid these days. If there is none, ask your bank.'**
+  String periodCheckTillCardsHelp(int days);
 
   /// period check: the sales at one till on a day that nobody closed, so the books do not hold them; amount arrives formatted
   ///
@@ -83419,10 +83671,10 @@ abstract class AppLocalizations {
   /// **'Choosing a date is switched off for this business.'**
   String get refusalClockOff;
 
-  /// A refusal about the chosen date of a test business: This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first.
+  /// A refusal about the chosen date of a test business: This business has a chosen date, so nothing goes out to authorities, accounting or payment providers. Go back to real time first.
   ///
   /// In en, this message translates to:
-  /// **'This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first.'**
+  /// **'This business has a chosen date, so nothing goes out to authorities, accounting or payment providers. Go back to real time first.'**
   String get refusalClockOutside;
 
   /// A refusal about the chosen date of a test business: A real business always has real time.
@@ -83826,6 +84078,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A member who left comes back as a new member: set them active to welcome them back.'**
   String get refusalMemberReturnsAsNew;
+
+  /// Refusal DKM02: a change of status asked for somebody who waits to be let in; the join decision decides
+  ///
+  /// In en, this message translates to:
+  /// **'This person waits to be let in. The join decision among the requests lets them in or turns them down.'**
+  String get refusalMemberWaitsForJoinDecision;
 
   /// #2332: refusalMoneyLocaleLocked
   ///
@@ -85512,6 +85770,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This movement is dated inside a closed period of the books, so it cannot be matched to the credit note. Nothing was changed; only the owner can reopen the period.'**
   String get refusalSupplierRefundClosedPeriod;
+
+  /// Refusal: the card sales of a chosen day changed, or somebody closed them.
+  ///
+  /// In en, this message translates to:
+  /// **'These days changed meanwhile, or somebody already marked them as paid. Check the list and choose again.'**
+  String get refusalTillCardsChanged;
+
+  /// Refusal: the bank movement is dated in a closed period.
+  ///
+  /// In en, this message translates to:
+  /// **'The movement is dated in a closed period of the books. This can only change once the owner reopens that period.'**
+  String get refusalTillCardsClosedPeriod;
+
+  /// Refusal: the movement is in another currency than the tills.
+  ///
+  /// In en, this message translates to:
+  /// **'The movement is in another currency than the till. Book it another way.'**
+  String get refusalTillCardsCurrency;
+
+  /// Refusal: the movement brought less and nobody said why.
+  ///
+  /// In en, this message translates to:
+  /// **'The bank paid less than these days. Say whether the difference is its charge or is still to come.'**
+  String get refusalTillCardsDifference;
+
+  /// Refusal: money that left the account pays no card sales.
+  ///
+  /// In en, this message translates to:
+  /// **'Money that left the account cannot pay card sales. Book this movement as a cost.'**
+  String get refusalTillCardsMoneyOut;
+
+  /// Refusal: the cost category for bank charges is not in use.
+  ///
+  /// In en, this message translates to:
+  /// **'The category \"Bank charges\" is not in use. Take it into use in the cost categories, then try again.'**
+  String get refusalTillCardsNoCharges;
+
+  /// Refusal: no day was chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one day of card sales.'**
+  String get refusalTillCardsNoDays;
+
+  /// Refusal: somebody else decided the movement meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody already decided this movement. Open it again in the list to see what it became.'**
+  String get refusalTillCardsNotOpen;
+
+  /// Refusal: the movement carries no card sales any more.
+  ///
+  /// In en, this message translates to:
+  /// **'This movement carries no card sales any more. Somebody may have taken them back already.'**
+  String get refusalTillCardsNothing;
+
+  /// Refusal: the movement is matched to the refund of a supplier.
+  ///
+  /// In en, this message translates to:
+  /// **'This movement is the refund of a supplier. Undo that first.'**
+  String get refusalTillCardsSupplierRefund;
+
+  /// Refusal: the movement brought more than the chosen days.
+  ///
+  /// In en, this message translates to:
+  /// **'The bank paid more than these days. Choose a further day, or book the movement another way.'**
+  String get refusalTillCardsTooMuch;
 
   /// Refusal: the bank movement is dated in a closed period, so its match with a till deposit cannot change.
   ///
@@ -91792,6 +92116,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'not for sale, not sold, only bought, I sell this, I buy this, free, free of charge, gift, giveaway, supplies'**
   String get searchWordsPageItems;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting for unpaid card takings; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'card terminal, card machine, card payments'**
+  String get searchWordsSettingBankCardDaysUnpaid;
 
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Check-in opens before the start"; words a person would type, not a translation
   ///
@@ -98074,6 +98404,18 @@ abstract class AppLocalizations {
   /// **'The most rows one batch of the accountant\'s valuations may carry, one row per asset. A larger file is refused as a whole; split it before importing.'**
   String get settingHintAssetsValuationMaxRows;
 
+  /// Settings: hint below the number of days back the card takings of the till may lie to be offered.
+  ///
+  /// In en, this message translates to:
+  /// **'How many days before a movement of the bank the card takings of the till may lie that are offered to choose from.'**
+  String get settingHintBankCardDaysOffered;
+
+  /// Settings: hint below the number of days after which unpaid card takings of the till are named.
+  ///
+  /// In en, this message translates to:
+  /// **'After how many days the check of the month names card takings of the till that the bank has not paid yet.'**
+  String get settingHintBankCardDaysUnpaid;
+
   /// #2380 Settings hint: the largest bank file.
   ///
   /// In en, this message translates to:
@@ -99405,6 +99747,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Valuation rows per batch'**
   String get settingLabelAssetsValuationMaxRows;
+
+  /// Settings: label of how many days back the card takings lie that a bank movement is offered to pay; the number and its unit follow.
+  ///
+  /// In en, this message translates to:
+  /// **'A bank movement may pay card takings of the last'**
+  String get settingLabelBankCardDaysOffered;
+
+  /// Settings: label of the number of days after which unpaid card takings of the till are named; the number and its unit follow.
+  ///
+  /// In en, this message translates to:
+  /// **'Card takings of the till are overdue after'**
+  String get settingLabelBankCardDaysUnpaid;
 
   /// #2380 Settings: the largest bank file read.
   ///
@@ -114614,11 +114968,23 @@ abstract class AppLocalizations {
   /// **'Real time'**
   String get systemDateRealWord;
 
+  /// The chosen date of a test business: Really made on {moment}
+  ///
+  /// In en, this message translates to:
+  /// **'Really made on {moment}'**
+  String systemDateReallyMade(String moment);
+
   /// The page and the banner of the chosen date of a test business: Back to real time
   ///
   /// In en, this message translates to:
   /// **'Back to real time'**
   String get systemDateReset;
+
+  /// The chosen date of a test business: Give this business real time again? What was made on the chosen date stays.
+  ///
+  /// In en, this message translates to:
+  /// **'Give this business real time again? What was made on the chosen date stays.'**
+  String get systemDateResetAsk;
 
   /// The page and the banner of the chosen date of a test business: Choose the day it stands on, or go back to real time
   ///
@@ -114656,6 +115022,12 @@ abstract class AppLocalizations {
   /// **'{day} could not be finished. This job stopped: {job}. The business stands on the day before and nothing of that day was kept. Repair the cause, then try the day again.'**
   String systemDateStopped(String day, String job);
 
+  /// Heading on the Diagnostics page of the operator: Test businesses with a stuck day
+  ///
+  /// In en, this message translates to:
+  /// **'Test businesses with a stuck day'**
+  String get systemDateStuck;
+
   /// The page and the banner of the chosen date of a test business: Undone with the day
   ///
   /// In en, this message translates to:
@@ -114685,6 +115057,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Changed on {moment}, real time'**
   String systemDateWasChanged(String moment);
+
+  /// The chosen date of a test business: Changed on {moment}, real time, by {name}
+  ///
+  /// In en, this message translates to:
+  /// **'Changed on {moment}, real time, by {name}'**
+  String systemDateWasChangedBy(String moment, String name);
+
+  /// The chosen date of a test business: Changed on {moment}, real time, by somebody who is not in this business now
+  ///
+  /// In en, this message translates to:
+  /// **'Changed on {moment}, real time, by somebody who is not in this business now'**
+  String systemDateWasChangedByGone(String moment);
 
   /// The page of the chosen date of a test business: why a day stopped, and what to do.
   ///
@@ -126360,6 +126744,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Positions'**
   String get vatReportPositions;
+
+  /// VAT report: who bought, for the sales of one day at a till; name is the name of the till
+  ///
+  /// In en, this message translates to:
+  /// **'Till {name}'**
+  String vatReportTill(String name);
+
+  /// Said instead of the VAT report when the sales at the till could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The list was not made: the sales at the till could not be read, and without them it would not match the return. Try again.'**
+  String get vatReportTillUnread;
+
+  /// Under the VAT report: receipts of the till that keep no VAT rate; numbers is their list, amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} receipt of the till keeps no VAT rate and is neither in this list nor in the return: {numbers}, {amount}.} other{{count} receipts of the till keep no VAT rate and are neither in this list nor in the return: {numbers}, {amount} in total.}}'**
+  String vatReportTillUnsplit(int count, String numbers, String amount);
 
   /// #878 VAT review / report: vatReportTotals
   ///

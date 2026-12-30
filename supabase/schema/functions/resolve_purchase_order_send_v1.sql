@@ -29,7 +29,8 @@ begin
    where id = v_send.id;
   if p_delivered then
     update public.purchase_orders
-       set state = 'sent', sent_at = coalesce(v_send.finished_at, now()), sent_via = 'email',
+       set state = 'sent', sent_at = case when public.workspace_was_dated(p_workspace_id) then public.business_now(p_workspace_id)
+                                               else coalesce(v_send.finished_at, now()) end, sent_via = 'email',
            revision = revision + 1
      where id = v_send.order_id and state = 'draft';
   end if;

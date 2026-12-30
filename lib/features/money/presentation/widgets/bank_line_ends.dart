@@ -30,6 +30,7 @@ import 'bank_invoice_list.dart' show BankMovementFacts;
 import 'bank_last_time.dart';
 import 'bank_line_close_dialogs.dart';
 import 'bank_review_sending.dart';
+import 'bank_till_cards_page.dart';
 
 /// Where a movement goes on from its ends: a customer's payment, a provider's payout, cash of a till, a supplier's bill, the invoices
 /// of the business, or set aside.
@@ -197,6 +198,23 @@ class _BankLineEndsState extends ConsumerState<_BankLineEnds> with BankReviewSen
     if (aside != null && mounted) _leave(BankEnd.setAside, aside: aside);
   }
 
+  /// Opens the card sales of the tills over this page: whoever leaves them is back here, whoever closed them is done.
+  Future<void> _tillCards() async {
+    var done = false;
+    final page = BankReviewPage(
+      open: widget.page.open,
+      readAgain: widget.page.readAgain,
+      onSettled: (said) {
+        done = true;
+        widget.page.onSettled(said);
+      },
+      listBeside: widget.page.listBeside,
+      answerWait: widget.page.answerWait,
+    );
+    await showBankTillCards(context, line: _line, commands: widget.commands.tillDeposits.cards, page: page);
+    if (done && mounted) Navigator.of(context).pop();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -309,9 +327,10 @@ class _BankLineEndsState extends ConsumerState<_BankLineEnds> with BankReviewSen
     ),
   ];
 
-  /// The ends that ask something else, each where it applies; a movement partly used has none.
+  /// The ends that ask something else, each where it applies; beside cash of a till only card sales go on.
   List<Widget> _otherEnds({required bool enabled}) {
-    if (!_isWhole) return const [];
+    final cards = _line.tillMoney.cards.candidates.isNotEmpty;
+    if (!_isWhole && !cards) return const [];
     final l10n = context.l10n;
     Widget end(String key, String label, VoidCallback act) => OutlinedButton(
       key: ValueKey(key),
@@ -324,12 +343,13 @@ class _BankLineEndsState extends ConsumerState<_BankLineEnds> with BankReviewSen
       Wrap(
         spacing: AppSpacing.sm,
         children: [
-          if (_line.isMoneyIn) end('bank-match-as-payment', l10n.bankMatchAsPayment, () => _leave(BankEnd.payment)),
-          if (_line.isMoneyIn && _line.payoutCandidates.isNotEmpty)
+          if (_isWhole && _line.isMoneyIn) end('bank-match-as-payment', l10n.bankMatchAsPayment, () => _leave(BankEnd.payment)),
+          if (_isWhole && _line.isMoneyIn && _line.payoutCandidates.isNotEmpty)
             end('bank-match-as-payout', l10n.bankMatchAsPayout, () => _leave(BankEnd.payout)),
-          if (_line.tillMoney.candidates.isNotEmpty)
+          if (cards) end('bank-match-as-till-cards', l10n.bankTillCardsTitle, () => unawaited(_tillCards())),
+          if (_isWhole && _line.tillMoney.candidates.isNotEmpty)
             end('bank-match-as-till-deposit', l10n.bankMatchAsTillDeposit, () => _leave(BankEnd.tillDeposit)),
-          end('bank-match-set-aside', l10n.bankSetAsideAction, () => unawaited(_setAside())),
+          if (_isWhole) end('bank-match-set-aside', l10n.bankSetAsideAction, () => unawaited(_setAside())),
         ],
       ),
     ];

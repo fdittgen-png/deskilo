@@ -44,7 +44,7 @@ Future<_TillDepositChoice?> _askWhichDeposit(BuildContext context, StoredBankLin
                 Text(l10n.bankTillDepositBody),
                 const FormGap.small(),
                 for (final d in money.deposits) BankTillDepositTile(deposit: d, currency: line.currency),
-                if (money.carries && left > 0) ...[
+                if (money.carriesCash && left > 0) ...[
                   Text(l10n.bankLineLeftToMap(amount(left), amount(line.amountCents))),
                   const FormGap.small(),
                 ],
@@ -59,18 +59,18 @@ Future<_TillDepositChoice?> _askWhichDeposit(BuildContext context, StoredBankLin
               onPressed: () => Navigator.of(context).pop(),
               child: Text(l10n.commonCancel),
             ),
-            if (money.carries)
+            if (money.carriesCash)
               TextButton(
                 key: const ValueKey('bank-till-undo'),
                 onPressed: () => answer(undo: true),
                 child: Text(l10n.bankTillDepositUndo),
               ),
             // Beside cash of a till the server takes nothing but an income.
-            if (!money.carries || left > 0)
+            if (!money.carriesCash || left > 0)
               TextButton(
                 key: const ValueKey('bank-till-else'),
                 onPressed: answer,
-                child: Text(money.carries ? l10n.bankTillDepositRest : l10n.bankPairElse),
+                child: Text(money.carriesCash ? l10n.bankTillDepositRest : l10n.bankPairElse),
               ),
           ],
         );
@@ -99,7 +99,7 @@ Future<BankTillDepositAnswer> askBankTillDeposit(
     write: () => commands.match(line, sessionId: deposit.sessionId, requestId: requestId),
   );
   if (chosen != null) return match(chosen);
-  if (!money.carries && !wanted && (money.suggested == null || shownBeside)) return (decided: false, write: null);
+  if (!money.carriesCash && !wanted && (money.suggested == null || shownBeside)) return (decided: false, write: null);
   // Fully taken there is one thing left to do: its undo.
   if (line.status != BankLineStatus.matched) {
     final choice = await _askWhichDeposit(context, line);

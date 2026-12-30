@@ -13,3 +13,7 @@ export '../domain/period_check.dart' show PeriodCheck, PeriodCheckReader;
 final periodCheckReaderProvider = Provider<PeriodCheckReader>(
   (ref) => SupabasePeriodCheckReader(ref.watch(moneyClientProvider)),
 );
+
+/// Something the check of a period reads outside the documents changed: what became of a movement of the bank. Only the
+/// sign is renewed; a page that shows an answer asks again for it, and no page that shows none asks for anything.
+final periodCheckChangeProvider = Provider<Object>((ref) => Object(), name: 'periodCheckChangeProvider');

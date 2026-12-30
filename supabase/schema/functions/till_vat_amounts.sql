@@ -6,19 +6,9 @@ CREATE OR REPLACE FUNCTION public.till_vat_amounts(p_workspace_id uuid, p_from d
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  select x.day, x.percent, x.category, x.back, sum(x.gross)::bigint, sum(x.net)::bigint
-    from (select r.day, k.percent, r.kind = 'correction' as back,
-                 coalesce(case when k.percent = 0 and public.vat_return_states_apart(w.country_code)
-                               then nullif(public.vat_return_untaxed_category(l.frozen, '', w.country_code), '') end,
-                          nullif(l.frozen ->> 'vat_category', ''),
-                          case when k.percent > 0 then 'S' when w.vat_regime = 'vat_registered' then 'S' when w.vat_regime = 'exempt' then 'E' else 'O' end) as category,
-                 case when r.kind = 'correction' then -l.gross_minor else l.gross_minor end as gross,
-                 case when r.kind = 'correction' then -l.net_minor else l.net_minor end as net
-            from public.workspaces w
-            cross join lateral public.till_return_receipts(w.id, p_from, p_to) r
-            join public.counter_receipt_lines l on l.workspace_id = w.id and l.receipt_id = r.id
-            cross join lateral (select coalesce(trim_scale((l.frozen ->> 'vat_percent')::numeric), 0) as percent) k
-           where w.id = p_workspace_id and not r.left_out) x
+  select v.day, v.percent, v.category, v.kind = 'correction', sum(v.gross_cents)::bigint, sum(v.net_cents)::bigint
+    from public.till_vat_receipts(p_workspace_id, p_from, p_to) v
+   where not v.left_out
    group by 1, 2, 3, 4
-  having sum(x.gross) <> 0 or sum(x.net) <> 0;
+  having sum(v.gross_cents) <> 0 or sum(v.net_cents) <> 0;
 $function$

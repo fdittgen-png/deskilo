@@ -80,7 +80,7 @@ begin
   end loop;
   v_wish := jsonb_strip_nulls((v_now - 'net_cents') || jsonb_build_object('lines', v_lines, 'wanted_on', p_wanted_on));
   if v_wish = v_now - 'net_cents' then
-    update public.interworkspace_changes c set state = 'superseded', answered_at = now() where c.order_id = o.id and c.side = 'buyer' and c.state = 'pending';
+    update public.interworkspace_changes c set state = 'superseded', answered_at = public.business_now(p_workspace_id) where c.order_id = o.id and c.side = 'buyer' and c.state = 'pending';
   else
     v_change := public.interworkspace_say(o, 'buyer', 'revise', v_wish || case when (select bool_and(x.l ? 'unit_price_cents') from jsonb_array_elements(v_lines) x(l))
       then jsonb_build_object('net_cents', (select sum(round((x.l ->> 'quantity')::numeric * (x.l ->> 'unit_price_cents')::bigint))::bigint from jsonb_array_elements(v_lines) x(l)))

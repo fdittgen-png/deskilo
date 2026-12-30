@@ -5,7 +5,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/bank_statement_repository.dart';
-import '../data/demo_bank_domain.dart' show TillDeposit;
+import '../data/demo_bank_domain.dart' show TillCardDay, TillDeposit;
 import '../data/purchase_repository.dart';
 import '../data/purchases/demo_purchase_tax.dart' show demoInputVatOn;
 import '../demo_fixture.dart';
@@ -47,5 +47,9 @@ FakeBankStatementRepository demoBankOf(Ref ref, DemoSpaces<FakeBankStatementRepo
           day: DateTime.parse('${s.day}T00:00:00Z'),
           amountCents: s.minor,
         ),
+    ])
+    ..tillCardSales = (() => [
+      for (final s in drawer.cardSales())
+        TillCardDay(day: DateTime.parse('${s.day}T00:00:00Z'), cents: s.minor, tillId: s.tillId, till: s.till),
     ]);
 }

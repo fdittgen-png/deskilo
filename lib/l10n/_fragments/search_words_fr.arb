@@ -81,6 +81,7 @@
   "searchWordsFunctionMemberEnvironments": "DEV, PROD, développement, production",
   "searchWordsFunctionCustomRoles": "droits, autorisations",
   "searchWordsFunctionCalendarFileExport": "ical, outlook, google agenda",
+  "searchWordsSettingBankCardDaysUnpaid": "terminal de paiement, tpe, carte bancaire",
   "searchWordsFunctionWorkspaceBranding": "logo, apparence, charte graphique",
   "searchWordsActionNewInvoice": "note, addition, honoraires",
   "searchWordsActionNewQuote": "offre, estimation, proposition",

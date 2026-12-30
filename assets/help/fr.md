@@ -2616,6 +2616,7 @@ Vous voulez savoir où en est le mois : ce que vous avez utilisé, ce que cela c
 **Bon à savoir**
 
 - Une matinée ou un après-midi réservé compte pour une demi-journée : vous pouvez donc voir des valeurs comme 0,5 jour.
+- Quand une facture couvre le mois, le solde est ce que vos factures demandent encore, plus ce que vous avez utilisé et qui n'est encore sur aucune facture. S'il y a les deux, la page nomme chacun avec son montant.
 - Sans formule, la page indique **Vous n'avez pas de formule** et n'affiche ni montant mensuel ni demi-journées, seulement le solde et ce que vous avez utilisé.
 - La carte indique aussi la règle de votre formule. En paiement à l'usage, elle affiche toujours le tarif des jours en plus ; avec les deux autres règles, elle vous invite à demander à un administrateur ou à acheter un forfait une fois tous vos jours utilisés.
 - Une ligne marquée « en attente de validation » attend qu'une personne la confirme et n'est pas encore comptée.
@@ -3531,6 +3532,7 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 18. Argent sorti pour une facture qui ne peut pas encore être payée : touchez le mouvement. DesKilo nomme la facture de ce fournisseur pour le même montant et dit pourquoi elle attend, par exemple *FN-9, 49,90 €, est bloquée : elle diffère des marchandises acceptées*. Touchez **Ouvrir la facture** pour la lire. Débloquez-la, approuvez-la ou complétez-la dans [Achats](app:/money/purchases), puis confirmez le paiement ici. **Saisir la facture du fournisseur** sert pour une facture que vous n'avez pas encore saisie.
 19. Argent sorti pour une facture juste et payée : enregistrez-la depuis le mouvement avec **Saisir la facture du fournisseur**, ou ouvrez le mouvement depuis lequel elle a été saisie, puis touchez **La facture est juste et payée · 793,43 €**. La facture est approuvée et le mouvement en est rapproché. Le bouton est là quand vous pouvez approuver cette facture et que la facture a sa date, la devise du mouvement et exactement le montant qui en reste. Sinon, DesKilo dit pourquoi, par exemple *La facture est plus élevée de 10,00 €.* ou *En attente de : Marc, pour approuver la facture*. Si quelqu'un modifie la facture entre-temps, rien n'est approuvé et vous voyez la facture telle qu'elle est maintenant.
 20. Des espèces d'une caisse que quelqu'un a déposées à la banque : touchez le mouvement. **Des espèces d'une caisse ?** liste les clôtures des caisses dont les espèces ne sont pas encore arrivées, chacune avec sa caisse, son jour et son montant. Celle qui convient porte **Suggestion : le montant et le jour correspondent** ; touchez-la, ou une autre. Si aucune ne se détache, touchez **Pas une facture** et **Des espèces d'une caisse sont arrivées** pour les voir toutes. Un mouvement peut apporter les espèces de plusieurs clôtures, et une clôture peut arriver en plusieurs mouvements. Ce qui reste du mouvement ne peut être enregistré qu'avec **Enregistrer le reste en produit**. Touchez de nouveau le mouvement, puis **Annuler le rapprochement avec la caisse** pour revenir en arrière.
+21. Ce que la banque a versé pour les ventes par carte de la caisse : touchez le mouvement, choisissez les jours qu'il paie et touchez **Marquer ces jours comme payés**. Tout le chemin, avec les frais de la banque et un reste à venir, est décrit sous [Ventes par carte de la caisse](help:user.money.bank.cards).
 
 Des frais bancaires, la catégorie est déjà choisie :
 
@@ -3576,6 +3578,32 @@ Un versement de cartes avec les frais que la banque a retenus :
 - Le mouvement d'un remboursement n'enregistre rien de nouveau non plus : le remboursement est déjà enregistré sur l'avoir, et lui-même, ou l'une de ses parts, doit être confirmé pour ce montant. L'annulation rouvre le mouvement avec une raison ; le remboursement reste.
 - Payer une facture ou annuler ce paiement demande **Enregistrer les paiements aux membres** ; rapprocher l'argent reçu ou enregistrer le paiement d'un client demande **Émettre les factures et rapprocher les paiements**. Comptabiliser ou annuler une charge demande aussi **Enregistrer les paiements aux membres** ; un produit et les frais retenus d'un versement demandent **Émettre les factures et rapprocher les paiements**. Seul un mouvement dans la monnaie de votre entreprise peut être comptabilisé en charge ou en produit.
 - Le remboursement d'un fournisseur prend le plus petit des deux montants : ce qui reste du mouvement ou ce qui reste de l'avoir. Un mouvement plus grand reste ouvert avec le reste, pour un autre avoir du même fournisseur. Aucune charge ni TVA n'est comptabilisée : l'avoir l'a déjà fait. Pour revenir en arrière, touchez le mouvement, puis **Annuler le remboursement** si une partie est encore ouverte, et dites pourquoi : le fournisseur doit de nouveau le montant. Dans une période comptable clôturée, ni l'un ni l'autre n'est possible. Les deux demandent **Enregistrer les paiements aux membres**.
+
+### Ventes par carte de la caisse
+
+**Public:** Administrateur·rice · Propriétaire
+
+La banque de votre terminal verse les ventes par carte quelques jours plus tard, souvent plusieurs jours à la fois et moins ses frais. Les ventes comptent déjà comme produit le jour où elles ont été faites. Ici, vous dites seulement quels jours un versement de la banque paie : rien ne compte deux fois.
+
+**Étapes**
+
+1. Clôturez d'abord la caisse de chaque jour : un jour n'est proposé qu'une fois clôturé.
+2. Ouvrez [Relevés bancaires](app:/money/bank) et touchez le mouvement de la banque. Si son montant est exactement celui de certains jours, **Ventes par carte de la caisse** s'ouvre de lui-même avec ces jours choisis. Sinon, touchez **Pas une facture**, puis **Ventes par carte de la caisse**. Dans une fenêtre large, les jours qui conviennent se trouvent à côté du mouvement.
+3. Cochez les jours que ce mouvement paie. En dessous figurent ce que vous avez choisi et ce que la banque a versé.
+4. Si la banque a versé moins, dites à quoi correspond la différence. **La banque a retenu 4,37 € de frais** la comptabilise en **Frais bancaires**. **Le reste de 4,37 € doit encore arriver** la laisse ouverte sur le dernier jour, pour un mouvement suivant.
+5. Touchez **Marquer ces jours comme payés**.
+
+![](assets/help/images/user-money-bank-cards--f.fr.b7e3474ee.jpg)
+
+**Bon à savoir**
+
+- Un exemple : 420,00 € samedi et 310,00 € dimanche ont été payés par carte, et lundi la banque verse 725,63 €. Choisissez les deux jours et les frais de 4,37 €. Les deux jours sont réglés, les frais sont une charge, et vos ventes restent telles quelles.
+- L'argent rendu sur une carte est retiré du jour où vous l'avez rendu. Un jour avec plus de remboursements que de ventes figure dans la liste en dessous de zéro : cochez-le avec les autres jours du même versement.
+- Si la banque a versé plus que les jours choisis, choisissez un autre jour. DesKilo ne comptabilise jamais la différence de lui-même.
+- **Pour annuler**, touchez de nouveau le mouvement, indiquez une raison et touchez **Annuler cette affectation**. Le mouvement et ses jours sont de nouveau ouverts, et les frais sont retirés. Ce n'est pas possible dans une période close de la comptabilité.
+- **Avez-vous déjà comptabilisé un tel versement en « Intérêts ou autre produit » ?** Alors la vente compte deux fois. Annulez d'abord cette écriture : touchez le mouvement, puis le symbole d'annulation à côté de l'écriture. Choisissez ensuite les jours ici.
+- Quand la banque n'a pas payé un jour au bout de dix jours, **La période est-elle juste ?** le signale. Les paramètres de l'espace permettent de changer ce nombre de jours, et jusqu'où remontent les jours proposés.
+- Il faut le droit **Émettre les factures et rapprocher les paiements**. Si deux personnes affectent le même mouvement en même temps, il n'est payé qu'une fois.
 
 ### Catalogue des abonnements et carnets
 
@@ -7387,7 +7415,7 @@ Vous choisissez le jour où se trouve une entreprise de test, pour voir une fin 
 5. Si un jour s’arrête, corrigez la cause et appuyez sur **Réessayer ce jour**.
 6. Appuyez sur **Revenir à l’heure réelle** à la fin. Les factures et les réservations gardent leur date.
 
-Tous ceux qui travaillent dans l’entreprise voient la date en haut de chaque page. Une entreprise qui a eu une date choisie reste une entreprise de test.
+Tous ceux qui travaillent dans l’entreprise voient la date en haut de chaque page. Une entreprise qui a eu une date choisie reste une entreprise de test. De là, le propriétaire revient aussi à l’heure réelle. Les factures, commandes, paiements en ligne et réservations disent quand ils ont été créés en réalité, et la liste des changements dit qui a changé la date.
 
 **Voir aussi:** [Dessiner pièces, tables et places](help:user.space.editor.rooms)
 
@@ -8171,6 +8199,7 @@ Vous voulez savoir quel réglage se trouve où, et qui peut le modifier.
 
 - Toute personne qui a le droit de gérer les membres met une adhésion en pause, la réactive et change l'abonnement. Si votre entreprise fait confirmer un tel changement, il attend que quelqu'un ait décidé. Ce qui se passe quand les jours sont épuisés et la copropriété relèvent du propriétaire. Les administrateurs fixent les limites de réservation.
 - L'adhésion d'un propriétaire n'est pas mise en pause : il transmet d'abord l'entreprise. Le compte d'un propriétaire ou d'un copropriétaire ne devient pas une borne.
+- Qui attend d'être admis l'est par la décision d'adhésion. Il en va de même pour une personne partie que l'on reprend : si votre entreprise fait confirmer les adhésions, elle attend parmi les demandes, et la personne qui a demandé ne décide pas seule. Une fois admise, elle a ce qu'a un nouveau membre. Si la demande est refusée, sa fiche reste comme elle était.
 - Vous ne pouvez jamais modifier vos propres limites ni votre propre copropriété.
 - La plupart de ces lignes ne sont proposées que pour les membres actifs.
 
@@ -9458,6 +9487,7 @@ Une déclaration que vous avez déposée avant que la caisse y figure ne change 
 
 - **Des factures peuvent manquer dans une déclaration.** Elle nomme chacune d'elles, et l'application vous interroge avant le dépôt : voir [Les factures absentes de la déclaration de TVA](help:user.money.vat.left-out).
 - Elle n'existe que sous le régime des assujettis à la TVA. La note en haut indique quand la TVA de la période devient exigible.
+- **Le rapport de TVA contient la caisse comme la déclaration** : une ligne pour chaque journée clôturée d’une caisse, pour chaque journée que personne n’a clôturée et pour chaque correction, avec son taux et le numéro qu’elle porte dans vos livres. Les journées non clôturées, et ce qui ne figure ni dans la liste ni dans la déclaration, sont nommés avec leur montant.
 - Le serveur calcule les montants, à partir des factures, des encaissements enregistrés un à un et de l'exigibilité de chaque facture. Chaque taux est ventilé par catégorie : taux normal, autoliquidation, exonération et taux zéro restent séparés. Les factures de regroupement sont écartées ; leur paiement compte pour les factures qu'elles regroupent.
 - **Les ventes sans TVA** figurent séparément selon leur nature dans les déclarations de l'Allemagne, de la France, de la Suisse et de l'Espagne : biens vendus à l'étranger, services pour des clients à l'étranger, travaux sur des immeubles à l'étranger, ventes pour lesquelles le client doit la TVA et ventes exonérées. Les déclarations du Royaume-Uni et de l'Italie comptent les travaux sur des immeubles à l'étranger dans le total des ventes. Une déclaration déjà déposée garde ses cases. Si une déclaration est préparée mais pas déposée, préparez-la de nouveau.
 - Dans les autres pays, **les travaux sur des immeubles à l'étranger** figurent sur une ligne à part, avec leur montant hors TVA. Ils sont taxés là où se trouve l'immeuble et ne figurent dans aucune case de la déclaration. Inscrivez ce montant là où votre administration fiscale le demande ; en cas de doute, demandez à votre conseiller fiscal.
@@ -10407,7 +10437,7 @@ Le logiciel de votre comptable connaît vos journaux sous ses propres codes, et 
 
 Vous remettez à votre comptable les factures et les paiements de l'année.
 
-Ce que vous vendez à la caisse n’est pas encore dans ces fichiers. Avant que vous choisissiez un fichier, l’application dit combien de ventes manquent et leur total, et le dossier pour votre comptable le dit aussi ; le rapport de journée a les chiffres pour les comptes.
+Les fichiers établis à partir des livres contiennent les journées clôturées de la caisse. La liste pour votre comptable (CSV) a une ligne pour chaque journée clôturée et chaque taux de TVA, et une pour chaque correction ; une facture payée à la caisse y figure une seule fois, comme facture. Les autres fichiers établis à partir des factures ne contiennent aucune vente à la caisse : avant que vous choisissiez un fichier, l’application dit combien il en manque et leur total. Une journée que vous n’avez pas clôturée n’est encore ni dans les livres ni dans la liste, et le dossier pour votre comptable le dit. Si vous ne vendez qu’à la caisse, vous obtenez aussi vos fichiers : ils portent sur l’année la plus récente avec une facture ou une vente à la caisse.
 
 ![](assets/help/images/user-invoicing-accounting-export.fr.b8fa17aa9.jpg)
 
@@ -10668,7 +10698,7 @@ Vous voulez le côté achats de l'analyse : ce que l'espace a dépensé, doit en
 **Étapes**
 
 1. Ouvrez [Analyse d’activité](app:/bi) et choisissez les mois.
-2. Lisez **Charges d'exploitation (enregistrées)**, **Facturé moins charges d'exploitation enregistrées**, **Amortissements comptables (enregistrés)** et **Équipement acquis (immobilisé)**.
+2. Lisez **Charges d'exploitation (enregistrées)**, **Ventes moins charges d'exploitation enregistrées**, **Amortissements comptables (enregistrés)** et **Équipement acquis (immobilisé)**.
 3. Lisez **Payé (enregistré)**, **Reste à facturer (contrats)** et **À payer attendu (dû + contrats)** pour la trésorerie.
 4. Lisez **Charges partagées par ressource**, et touchez **Règles de répartition** pour dire comment une catégorie d'achat se répartit sur les étages et les bureaux.
 5. Dans une règle, choisissez la **Catégorie d'achat** (ou **Une ligne d'achat**), les **Poids (nombres entiers ; vide ou 0 : aucune part)**, la **Base (pourquoi ces poids)** et **En vigueur à partir du**, puis enregistrez. **Arrêter la règle** y met fin à partir de ce mois.
@@ -10677,7 +10707,9 @@ Vous voulez le côté achats de l'analyse : ce que l'espace a dépensé, doit en
 
 - Une règle peut nommer un **site** entier, pas seulement un étage, une salle, une table ou une place. La part du site va à ses salles à parts égales, au centime près ; une salle qui a aussi son propre poids reçoit les deux. Un étage qui ne nomme aucun site compte pour le site par défaut. Pour partager autrement le loyer d'un bâtiment, par exemple selon la surface, retirez le site de la règle et donnez un poids à chaque salle.
 - Un site sans aucune salle garde sa part. Dans les lignes derrière les montants, elle figure sous le site, avec la règle qui l'y a laissée. Les salles d'un site sont celles du plan d'aujourd'hui, aussi pour les mois passés.
-- Les chiffres disent ce qu'ils comptent. **Facturé moins charges d'exploitation enregistrées** n'est pas un bénéfice : ni amortissements, ni salaires, et seulement les frais bancaires que vous avez enregistrés. **Payé (enregistré)** reprend les paiements enregistrés, pas un solde bancaire rapproché. En dessous, la carte dit combien en a confirmé la banque : la part de ces paiements que portent les lignes bancaires importées, comptée dans le mois où chaque paiement a été déclaré, même si la banque l'a comptabilisé plus tard. Un paiement revenu n'est pas confirmé.
+- Les chiffres disent ce qu'ils comptent. **Ventes moins charges d'exploitation enregistrées** n'est pas un bénéfice : ni amortissements, ni salaires, et seulement les frais bancaires que vous avez enregistrés. **Payé (enregistré)** reprend les paiements enregistrés, pas un solde bancaire rapproché. En dessous, la carte dit combien en a confirmé la banque : la part de ces paiements que portent les lignes bancaires importées, comptée dans le mois où chaque paiement a été déclaré, même si la banque l'a comptabilisé plus tard. Un paiement revenu n'est pas confirmé.
+- Comptent ici comme ventes vos factures et les ventes à votre caisse, moins les avoirs et les corrections, le tout hors taxe. Une vente à la caisse compte le jour de son ticket. Une facture payée à la caisse compte une seule fois, comme facture. Si un ticket est dans une autre devise, ou si ses lignes ne donnent pas son total, le chiffre reste vide et la carte dit pourquoi. Les marchandises que vous achetez sont des charges du mois de l'achat, pas du mois où vous les vendez.
+- **Une estimation dit à partir de quoi elle est calculée.** Derrière le rythme du mois en cours et derrière la projection figure ce qu'elles comprennent : **Calculé à partir des factures seulement.** ou **Calculé à partir des factures et des ventes à la caisse.** Les tuiles de l'aperçu le disent entre parenthèses. **Facturé** ne comprend jamais ce que la caisse a vendu ; cela figure en dessous, sur une ligne à part.
 - Les amortissements ne sont connus que si les valeurs comptables confirmées par votre expert-comptable couvrent exactement les mois choisis ; sinon ils sont inconnus, jamais 0.
 - Une charge qu'aucune règle ne répartit reste non affectée, jamais partagée à parts égales. La répartition est une analyse : aucun membre n'est facturé et aucun document ne change.
 - Chaque ligne de coût est répartie une seule fois : un trimestre est donc, au centime près, la somme de ses mois. Une ligne d'achat qui nomme son poste, son bureau ou son étage y est comptée avant toute règle de catégorie ; une ligne qui ne nomme que son site et qu'aucune règle ne répartit est comptée sur le site. **Lignes derrière les montants** ouvre, pour chaque ressource et chaque site, les lignes de coût qui font son montant, avec la règle et la révision qui ont réparti chacune.
@@ -11067,7 +11099,7 @@ Votre serveur fait une partie du travail de lui-même, à heures fixes : rappels
 
 **Étapes**
 
-1. Ouvrez **Diagnostic**, puis **Tâches**. Celles que quelqu'un doit regarder figurent sous **À regarder**, les autres sous **Rien à faire**. Chacune dit ce qu'elle fait, sa dernière exécution et, quand elle compte, combien elle a traité.
+1. Ouvrez **Diagnostic**, puis **Tâches**. Celles que quelqu'un doit regarder figurent sous **À regarder**, les autres sous **Rien à faire**. Chacune dit ce qu'elle fait, sa dernière exécution et, quand elle compte, combien elle a traité. Une entreprise de test dont la date choisie est bloquée sur un jour figure au-dessus ; appuyez dessus pour ouvrir sa page de la date.
 2. Cherchez dans ce tableau ce que dit la tâche :
 
 | Ce qu'elle dit | Ce que cela signifie | Que faire |

@@ -337,7 +337,7 @@ class ReserveHubHeader extends ConsumerWidget {
               : m.isAdmin
                   ? MembershipStanding.administrator
                   : MembershipStanding.member,
-          _ => MembershipStanding.inactive,
+          MemberStatus.paused || MemberStatus.exited || MemberStatus.customer => MembershipStanding.inactive,
         };
 
   /// How many spaces the browsed floor offers to book.

@@ -34,7 +34,7 @@ begin
     select jsonb_agg(jsonb_build_object(
              'link_id', h.id, 'teacher', h.display_name, 'shared_from', h.since,
              -- which step is left is the host's business; the one that reads is told that no engagement leads to it
-             'missing', case when h.missing is not null then 'engagement' end,
+             'missing', case when h.missing = 'chosen_date' then h.missing when h.missing is not null then 'engagement' end,
              'classes', coalesce((
                select jsonb_agg(jsonb_build_object(
                         'day', d.day, 'starts_at', s.starts_at, 'ends_at', s.ends_at,

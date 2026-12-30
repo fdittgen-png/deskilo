@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show isEuCountry;
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show CustomerCapacity, isEuCountry;
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceSet;
 
 /// How a structured invoice TRAVELS — the question an XML export leaves
@@ -154,4 +154,19 @@ EInvoiceRoute? eInvoiceRouteFor(
 }) {
   if (!isEuCountry(countryCode, reference: reference)) return null;
   return _routes[countryCode.toUpperCase()] ?? _euDefault;
+}
+
+/// Whether a bill issued from [sellerCountry] to a customer who buys as [buyer] may go out as an electronic invoice, so
+/// that the sending service is worth asking about it: not from a country with no channel, and not to a private person,
+/// except where the platform of the state receives the bill first: it may want that of a private person too.
+/// What is not known counts as yes: no [reference] read yet, no country, a customer nobody described.
+bool billMayGoElectronically({
+  required String sellerCountry,
+  required CustomerCapacity buyer,
+  required TaxReferenceSet? reference,
+}) {
+  if (reference == null || sellerCountry.trim().isEmpty) return true;
+  final route = eInvoiceRouteFor(sellerCountry.trim(), reference: reference);
+  if (route == null) return false;
+  return buyer != CustomerCapacity.consumer || route.transport == EInvoiceTransport.clearance;
 }

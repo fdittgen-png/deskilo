@@ -90,8 +90,10 @@ List<_Regular> _regulars(DateTime now, String windowSeat) => [
   ),
 ];
 
-String _seatOf(String memberId, String windowSeat) => switch (memberId) {
-  'member-1' => windowSeat,
+/// The seat a regular takes. The invoices of the months [longAgo] state the plan alone, so Ada then had the desk that asks
+/// no extra price; since last month she has the window, whose extra price no invoice states yet.
+String _seatOf(String memberId, String windowSeat, {required bool longAgo}) => switch (memberId) {
+  'member-1' => longAgo ? 'demo-seat-1' : windowSeat,
   'member-2' => 'demo-seat-1',
   _ => DemoSpace.studioSeats.last,
 };
@@ -131,6 +133,7 @@ void seedDemoHistoryBookings(
 ) {
   final window = plan.seats.first.id;
   final today = demoDateOf(now); // #2327 — the space's calendar
+  final lastMonth = DateTime(today.year, today.month - 1);
   final closed = {
     for (final c in workspaces.closureDays)
       DateTime(c.day.year, c.day.month, c.day.day),
@@ -162,7 +165,7 @@ void seedDemoHistoryBookings(
         Reservation(
           id: 'demo-h-${regular.memberId}-${day.year}-${day.month}-${day.day}',
           workspaceId: 'ws-1',
-          seatId: _seatOf(regular.memberId, window),
+          seatId: _seatOf(regular.memberId, window, longAgo: day.isBefore(lastMonth)),
           memberId: regular.memberId,
           startsAt: starts,
           endsAt: ends,

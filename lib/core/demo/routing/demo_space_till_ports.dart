@@ -10,6 +10,7 @@ import 'package:meta/meta.dart' show visibleForTesting;
 import '../../settings/settings.dart' show SettingScope, SettingVersion;
 import '../data/demo_money.dart';
 import '../data/demo_till.dart';
+import '../data/demo_till_card_weekend.dart' show seedDemoCardWeekend;
 import '../data/demo_till_drawer.dart';
 import '../data/demo_till_saturday.dart' show seedDemoSaturday;
 import '../data/demo_till_second_person.dart';
@@ -204,10 +205,13 @@ DemoSpaces<DemoTill> demoTills(
     ],
   );
   return switch (key) {
+    // the weekend before it first: the closings are numbered in the order of their days
     DemoSpaceKey.home => seedDemoSaturday(
-      till
-        ..seed()
-        ..seedGiftBaskets(),
+      seedDemoCardWeekend(
+        till
+          ..seed()
+          ..seedGiftBaskets(),
+      ),
     ), // #4367, #4372
     DemoSpaceKey.shop => seedDemoShopClosedAlone(till),
     DemoSpaceKey.leipzig => seedDemoTseCounter(

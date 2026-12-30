@@ -20,7 +20,7 @@ begin
     raise exception 'a hold is released with its reason' using errcode = 'DKX07', detail = 'hold_reason';
   end if;
   update public.client_record_holds
-     set released_at = now(), released_by_member_id = v_me, release_reason = btrim(p_reason)
+     set released_at = public.business_now(p_workspace_id), released_by_member_id = v_me, release_reason = btrim(p_reason)
    where id = p_hold_id and workspace_id = p_workspace_id and released_at is null;
   if not found then
     raise exception 'no such hold in place' using errcode = 'DKX07', detail = 'hold_unknown';

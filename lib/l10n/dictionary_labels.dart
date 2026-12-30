@@ -222,6 +222,7 @@ extension DictionaryLabels on AppLocalizations {
     'purchase_supplier_credits' => exportSheetNamePurchaseSupplierCredits,
     'purchase_supplier_refunds' => exportSheetNamePurchaseSupplierRefunds,
     'till_deposit_matches' => exportSheetNameTillDepositMatches,
+    'till_card_matches' => exportSheetNameTillCardMatches,
     'till_bill_payments' => exportSheetNameTillBillPayments,
     'small_business_till_told' => exportSheetNameSmallBusinessTillTold,
     'bank_line_entries' => exportSheetNameBankLineEntries,

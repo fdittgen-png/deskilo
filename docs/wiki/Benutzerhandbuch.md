@@ -2730,6 +2730,7 @@ Sie möchten wissen, wo der Monat steht: was Sie genutzt haben, was es kostet un
 **Gut zu wissen**
 
 - Ein gebuchter Vor- oder Nachmittag zählt als halber Tag, daher sehen Sie vielleicht Werte wie 0,5 Tage.
+- Wenn eine Rechnung den Monat abdeckt, ist der Saldo das, was auf Ihren Rechnungen noch offen ist, und dazu das, was Sie genutzt haben und was noch auf keiner Rechnung steht. Gibt es beides, nennt die Seite jedes mit seinem Betrag.
 - Ohne Tarif steht dort **Sie haben keinen Tarif**, ohne Monatsgebühr und ohne halbe Tage: nur der Saldo und was Sie genutzt haben.
 - Die Karte nennt auch die Regel Ihres Tarifs. Bei Abrechnung nach Verbrauch zeigt sie immer den Satz für Zusatztage; bei den beiden anderen Regeln weist sie Sie darauf hin, eine:n Administrator:in zu fragen oder ein Paket zu kaufen, sobald alle Ihre Tage genutzt sind.
 - Eine Zeile mit dem Vermerk „wartet auf Bestätigung“ muss noch von jemandem bestätigt werden und zählt noch nicht.
@@ -3689,6 +3690,7 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 18. Geldausgang für eine Rechnung, die noch nicht bezahlt werden kann: Tippen Sie auf die Bewegung. DesKilo nennt die Rechnung dieses Lieferanten über denselben Betrag und sagt, warum sie wartet, etwa *FN-9, 49,90 €, ist angehalten: sie weicht von der angenommenen Ware ab*. Tippen Sie auf **Rechnung öffnen**, um sie zu lesen. Geben Sie sie im [Einkauf](https://fdittgen-png.github.io/deskilo/#/money/purchases) frei, genehmigen oder vervollständigen Sie sie dort und bestätigen Sie dann hier die Zahlung. **Lieferantenrechnung erfassen** ist für eine Rechnung, die Sie noch nicht erfasst haben.
 19. Geldausgang für eine Rechnung, die stimmt und bezahlt ist: Erfassen Sie sie von der Bewegung aus mit **Lieferantenrechnung erfassen**, oder öffnen Sie die Bewegung, von der aus sie erfasst wurde, und tippen Sie auf **Die Rechnung stimmt und ist bezahlt · 793,43 €**. Die Rechnung ist dann freigegeben und die Bewegung ihr zugeordnet. Die Schaltfläche erscheint, wenn Sie diese Rechnung freigeben dürfen und die Rechnung ihr Datum, die Währung der Bewegung und genau den Betrag hat, der von der Bewegung übrig ist. Sonst sagt DesKilo, warum, etwa *Die Rechnung ist 10,00 € höher.* oder *Wartet auf: Marc, um die Rechnung freizugeben*. Ändert jemand die Rechnung inzwischen, wird nichts freigegeben, und Sie sehen die Rechnung, wie sie jetzt ist.
 20. Bargeld aus einer Kasse, das jemand zur Bank gebracht hat: Tippen Sie auf die Bewegung. **Bargeld aus einer Kasse?** zeigt die Abschlüsse der Kassen, deren Bargeld noch nicht angekommen ist, jeweils mit Kasse, Tag und Betrag. Einer, der passt, trägt **Vorschlag: Betrag und Tag passen**; tippen Sie auf ihn oder auf einen anderen. Sticht keiner heraus, tippen Sie auf **Keine Rechnung** und **Bargeld aus einer Kasse ist eingegangen**, um alle zu sehen. Eine Bewegung kann das Bargeld mehrerer Abschlüsse bringen, und ein Abschluss kann in mehreren Bewegungen ankommen. Was von der Bewegung übrig ist, lässt sich nur mit **Den Rest als Ertrag buchen** buchen. Tippen Sie erneut auf die Bewegung und auf **Zuordnung zur Kasse rückgängig machen**, um sie zurückzunehmen.
+21. Was die Bank für Kartenumsätze der Kasse bezahlt hat: Tippen Sie auf die Bewegung, wählen Sie die Tage, die sie bezahlt, und tippen Sie auf **Diese Tage als bezahlt markieren**. Der ganze Weg, mit der Gebühr der Bank und einem Rest, der noch kommt, steht unter [Kartenumsätze der Kasse](#kartenumsätze-der-kasse).
 
 Eine Bankgebühr, die Kategorie ist schon gewählt:
 
@@ -3734,6 +3736,33 @@ Eine Kartenauszahlung mit der Gebühr, die die Bank einbehalten hat:
 - Auch die Bewegung einer Erstattung trägt nichts Neues ein: Die Erstattung ist auf der Gutschrift schon erfasst, und sie oder einer ihrer Teile muss über diesen Betrag bestätigt sein. Die Rücknahme öffnet die Bewegung mit einem Grund wieder; die Erstattung bleibt.
 - Eine Rechnung bezahlen oder diese Zahlung zurücknehmen erfordert **Zahlungen an Mitglieder erfassen**; einen Geldeingang zuordnen oder als Zahlung eines Kunden erfassen erfordert **Rechnungen ausstellen & Zahlungen zuordnen**. Auch Kosten zu buchen oder zurückzunehmen erfordert **Zahlungen an Mitglieder erfassen**; ein Ertrag und die einbehaltene Gebühr einer Auszahlung erfordern **Rechnungen ausstellen & Zahlungen zuordnen**. Nur eine Bewegung in der Währung Ihres Unternehmens lässt sich als Kosten oder Ertrag buchen.
 - Die Erstattung eines Lieferanten nimmt den kleineren Betrag: was von der Bewegung oder was von der Gutschrift übrig ist. Eine größere Bewegung bleibt mit dem Rest offen, für eine andere Gutschrift desselben Lieferanten. Kosten und Umsatzsteuer werden nicht gebucht: Das hat die Gutschrift schon getan. Zum Zurücknehmen tippen Sie auf die Bewegung, auf **Erstattung rückgängig machen**, falls ein Teil noch offen ist, und nennen den Grund: Der Lieferant schuldet den Betrag wieder. In einem abgeschlossenen Buchungszeitraum geht beides nicht. Beides erfordert **Zahlungen an Mitglieder erfassen**.
+
+<!-- anchor: user.money.bank.cards -->
+### Kartenumsätze der Kasse
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Die Bank Ihres Kartengeräts zahlt die Kartenumsätze einige Tage später aus, oft für mehrere Tage zusammen und abzüglich ihrer Gebühr. Als Ertrag zählen die Verkäufe schon an dem Tag, an dem verkauft wurde. Hier sagen Sie nur, welche Tage eine Zahlung der Bank bezahlt. So zählt nichts doppelt.
+
+**Schritte**
+
+1. Schließen Sie zuerst die Kasse jedes Tages ab: Ein Tag wird erst angeboten, wenn er abgeschlossen ist.
+2. Öffnen Sie [Kontoauszüge](https://fdittgen-png.github.io/deskilo/#/money/bank) und tippen Sie auf die Bewegung der Bank. Ist ihr Betrag genau der von einigen Tagen, öffnet sich **Kartenumsätze der Kasse** von selbst, und diese Tage sind gewählt. Sonst tippen Sie auf **Keine Rechnung** und dann auf **Kartenumsätze der Kasse**. In einem breiten Fenster stehen die passenden Tage neben der Bewegung.
+3. Haken Sie die Tage an, die diese Bewegung bezahlt. Darunter steht, was Sie gewählt haben und was die Bank bezahlt hat.
+4. Hat die Bank weniger bezahlt, sagen Sie, was die Differenz ist. **Die Bank hat 4,37 € als Gebühr behalten** bucht sie als **Bankspesen**. **Der Rest von 4,37 € kommt noch** lässt sie am letzten Tag offen, für eine spätere Bewegung.
+5. Tippen Sie auf **Diese Tage als bezahlt markieren**.
+
+<p><img src="images/user-money-bank-cards--f.de.b7e3474ee.jpg" width="280"></p>
+
+**Gut zu wissen**
+
+- Ein Beispiel: Am Samstag wurden 420,00 € und am Sonntag 310,00 € mit Karte bezahlt, und am Montag zahlt die Bank 725,63 €. Wählen Sie beide Tage und die Gebühr von 4,37 €. Beide Tage sind erledigt, die Gebühr ist ein Aufwand, und Ihre Umsätze bleiben, wie sie waren.
+- Geld, das Sie auf eine Karte zurückgegeben haben, wird an dem Tag abgezogen, an dem Sie es zurückgegeben haben. Ein Tag, an dem mehr zurückgezahlt als verkauft wurde, steht unter null in der Liste: Haken Sie ihn mit den anderen Tagen derselben Zahlung an.
+- Hat die Bank mehr bezahlt als die gewählten Tage, wählen Sie einen weiteren Tag. DesKilo bucht die Differenz nie von selbst.
+- **So nehmen Sie es zurück:** Tippen Sie erneut auf die Bewegung, geben Sie einen Grund an und tippen Sie auf **Zurücknehmen**. Die Bewegung und ihre Tage sind wieder offen, und die Gebühr entfällt. In einem abgeschlossenen Zeitraum der Bücher geht das nicht.
+- **Haben Sie eine solche Zahlung früher als „Zinsen oder anderer Ertrag“ gebucht?** Dann zählt der Verkauf doppelt. Machen Sie diese Buchung zuerst rückgängig: Tippen Sie auf die Bewegung und dann auf das Symbol zum Rückgängigmachen neben der Buchung. Danach wählen Sie hier die Tage.
+- Hat die Bank einen Tag nach zehn Tagen noch nicht bezahlt, nennt ihn **Geht der Zeitraum auf?**. Die Zahl der Tage, und wie weit zurück Tage angeboten werden, lässt sich in den Einstellungen des Arbeitsbereichs ändern.
+- Dafür brauchen Sie **Rechnungen ausstellen & Zahlungen zuordnen**. Ordnen zwei Personen dieselbe Bewegung gleichzeitig zu, wird sie nur einmal bezahlt.
 
 <!-- anchor: user.money.use.catalogue -->
 ### Katalog der Mitgliedschaften und Karten
@@ -7728,7 +7757,7 @@ Sie wählen den Tag, auf dem ein Testbetrieb steht, um ein Monatsende oder eine 
 5. Hält ein Tag an, beheben Sie die Ursache und drücken Sie **Den Tag noch einmal versuchen**.
 6. Drücken Sie am Ende **Zurück zur echten Zeit**. Rechnungen und Buchungen behalten ihr Datum.
 
-Alle im Betrieb sehen das Datum oben auf jeder Seite. Ein Betrieb, der je ein gewähltes Datum hatte, bleibt ein Testbetrieb.
+Alle im Betrieb sehen das Datum oben auf jeder Seite. Ein Betrieb, der je ein gewähltes Datum hatte, bleibt ein Testbetrieb. Von dort kehren Sie als Inhaber auch zur echten Zeit zurück. Rechnungen, Aufträge, Online-Zahlungen und Buchungen sagen, wann sie wirklich erstellt wurden, und die Liste der Änderungen sagt, wer das Datum geändert hat.
 
 **Siehe auch:** [Räume, Tische und Plätze zeichnen](#räume-tische-und-plätze-zeichnen)
 
@@ -8549,6 +8578,7 @@ Sie möchten wissen, welche Einstellung wo liegt und wer sie ändern darf.
 
 - Wer das Recht hat, Mitglieder zu verwalten, pausiert eine Mitgliedschaft, reaktiviert sie und ändert das Abo. Lässt Ihr Unternehmen eine solche Änderung bestätigen, wartet sie, bis jemand darüber entschieden hat. Was geschieht, wenn die Tage aufgebraucht sind, und die Mit-Inhaberschaft liegen beim Inhaber. Administratoren legen die Buchungslimits fest.
 - Die Mitgliedschaft eines Inhabers wird nicht pausiert: Er übergibt das Unternehmen zuerst. Das Konto eines Inhabers oder Mit-Inhabers wird kein Kiosk-Gerät.
+- Wer auf die Aufnahme wartet, wird durch die Entscheidung über den Beitritt aufgenommen. Das gilt auch für jemanden, der ausgetreten ist und zurückgeholt wird: Lässt Ihr Unternehmen Beitritte bestätigen, wartet die Person bei den Anfragen, und wer gefragt hat, entscheidet nicht allein. Nach der Aufnahme hat sie, was ein neues Mitglied hat. Wird die Anfrage abgelehnt, bleibt ihr Eintrag, wie er war.
 - Ihre eigenen Limits oder Ihre eigene Mit-Inhaberschaft können Sie nie ändern.
 - Die meisten dieser Zeilen gibt es nur bei aktiven Mitgliedern.
 
@@ -9911,6 +9941,7 @@ Eine Meldung, die Sie abgegeben haben, bevor die Kasse darin stand, ändert sich
 
 - **In einer Voranmeldung können Rechnungen fehlen.** Sie nennt jede einzelne, und vor der Abgabe fragt die App nach: siehe [Rechnungen, die in der Voranmeldung fehlen](#rechnungen-die-in-der-voranmeldung-fehlen).
 - Es gibt sie nur beim Regime „umsatzsteuerpflichtig“. Der Hinweis oben sagt, wann die Umsatzsteuer des Zeitraums entsteht.
+- **Der MwSt-Bericht enthält die Kasse wie die Voranmeldung**: eine Zeile für jeden abgeschlossenen Tag einer Kasse, für jeden nicht abgeschlossenen Tag und für jede Korrektur, mit ihrem Steuersatz und der Nummer aus Ihren Büchern. Nicht abgeschlossene Tage und alles, was weder in der Liste noch in der Voranmeldung steht, werden mit ihrem Betrag genannt.
 - Der Server berechnet die Beträge aus den Rechnungen, den einzeln erfassten Zahlungseingängen und dem Steuerzeitpunkt jeder Rechnung. Jeder Steuersatz wird nach Kategorie aufgeteilt: Regelsatz, Reverse Charge, steuerfrei und Nullsatz bleiben getrennt. Sammelrechnungen bleiben außen vor; ihre Zahlung zählt für die zusammengefassten Rechnungen.
 - **Umsätze ohne MwSt.** stehen in den Voranmeldungen von Deutschland, Frankreich, der Schweiz und Spanien nach ihrer Art getrennt: ins Ausland verkaufte Waren, Leistungen für Kunden im Ausland, Arbeiten an Gebäuden im Ausland, Umsätze, für die der Kunde die MwSt. schuldet, und steuerfreie Umsätze. Die Voranmeldungen des Vereinigten Königreichs und Italiens zählen Arbeiten an Gebäuden im Ausland in der Summe der Umsätze mit. Eine bereits eingereichte Voranmeldung behält ihre Felder. Ist eine Voranmeldung vorbereitet, aber nicht eingereicht, bereiten Sie sie noch einmal vor.
 - In jedem anderen Land stehen **Arbeiten an Gebäuden im Ausland** in einer eigenen Zeile, mit ihrem Betrag ohne MwSt. Sie werden dort besteuert, wo das Gebäude steht, und stehen in keinem Feld der Voranmeldung. Tragen Sie den Betrag dort ein, wo Ihr Finanzamt danach fragt; fragen Sie im Zweifel Ihre Steuerberatung.
@@ -10946,7 +10977,7 @@ Die Software Ihrer Steuerberatung kennt Ihre Journale unter eigenen Codes, und j
 
 Sie übergeben Ihrer Buchhaltung die Rechnungen und Zahlungen des Jahres.
 
-Was Sie an der Kasse verkaufen, steht noch nicht in diesen Dateien. Bevor Sie eine Datei wählen, sagt die App, wie viele Verkäufe fehlen und wie hoch ihre Summe ist; auch im Ordner für Ihr Steuerbüro steht es. Die Zahlen für die Bücher stehen im Tagesbericht.
+Die Dateien aus den Büchern enthalten die abgeschlossenen Tage der Kasse. Die Liste für Ihr Steuerbüro (CSV) hat eine Zeile für jeden abgeschlossenen Tag und Steuersatz und eine für jede Korrektur; eine an der Kasse bezahlte Rechnung steht darin einmal, als Rechnung. Die übrigen Dateien aus Rechnungen enthalten keinen Verkauf an der Kasse: Bevor Sie eine Datei wählen, sagt die App, wie viele fehlen und wie hoch ihre Summe ist. Ein Tag, den Sie nicht abgeschlossen haben, steht noch nicht in den Büchern und nicht in der Liste; der Ordner für Ihr Steuerbüro sagt es. Auch wenn Sie nur an der Kasse verkaufen, erhalten Sie Ihre Dateien: Sie gelten für das neueste Jahr mit einer Rechnung oder einem Verkauf an der Kasse.
 
 <p><img src="images/user-invoicing-accounting-export.de.b8fa17aa9.jpg" width="280"></p>
 
@@ -11217,7 +11248,7 @@ Sie möchten die Einkaufsseite der Analyse: was der Raum ausgegeben hat, noch sc
 **Schritte**
 
 1. Öffnen Sie [Geschäftsanalyse](https://fdittgen-png.github.io/deskilo/#/bi) und wählen Sie die Monate.
-2. Lesen Sie **Betriebsaufwand (erfasst)**, **Fakturiert abzüglich erfasstem Betriebsaufwand**, **Bilanzielle Abschreibungen (erfasst)** und **Angeschaffte Ausstattung (aktiviert)**.
+2. Lesen Sie **Betriebsaufwand (erfasst)**, **Verkäufe abzüglich erfasstem Betriebsaufwand**, **Bilanzielle Abschreibungen (erfasst)** und **Angeschaffte Ausstattung (aktiviert)**.
 3. Lesen Sie **Ausgezahlt (erfasst)**, **Noch abzurechnen (Verträge)** und **Voraussichtlich zu zahlen (offen + Verträge)** für die Geldseite.
 4. Lesen Sie **Geteilte Kosten nach Ressource** und tippen Sie auf **Verteilungsregeln**, um festzulegen, wie eine Einkaufskategorie auf Etagen und Büros verteilt wird.
 5. Wählen Sie in einer Regel die **Einkaufskategorie** (oder **Eine Einkaufszeile**), die **Gewichte (ganze Zahlen; leer oder 0: kein Anteil)**, die **Grundlage (warum diese Gewichte)** und **Gültig ab**, dann speichern. **Regel beenden** beendet sie ab diesem Monat.
@@ -11226,7 +11257,9 @@ Sie möchten die Einkaufsseite der Analyse: was der Raum ausgegeben hat, noch sc
 
 - Eine Regel kann einen ganzen **Standort** nennen, nicht nur eine Etage, einen Raum, einen Tisch oder einen Platz. Der Anteil des Standorts geht zu gleichen Teilen an seine Räume, auf den Cent genau; ein Raum mit eigenem Gewicht bekommt beides. Eine Etage ohne Standort zählt zum Hauptstandort. Um die Miete eines Gebäudes anders aufzuteilen, etwa nach Fläche, nehmen Sie den Standort aus der Regel und geben Sie jedem Raum sein eigenes Gewicht.
 - Ein Standort ohne Raum behält seinen Anteil. In den Zeilen hinter den Beträgen steht er unter dem Standort, mit der Regel, die ihn dort gelassen hat. Die Räume eines Standorts sind die des heutigen Plans, auch für frühere Monate.
-- Die Zahlen sagen, was sie zählen. **Fakturiert abzüglich erfasstem Betriebsaufwand** ist kein Gewinn: Abschreibungen und Löhne fehlen, und von den Bankgebühren zählen nur die erfassten. **Ausgezahlt (erfasst)** sind erfasste Zahlungen, kein abgestimmter Kontostand. Darunter sagt die Karte, wie viel davon die Bank bestätigt hat: der Teil dieser Zahlungen, den importierte Kontoauszugszeilen tragen, gezählt im Monat, in dem die Zahlung gemeldet wurde, auch wenn die Bank sie später gebucht hat. Eine zurückgekommene Zahlung ist nicht bestätigt.
+- Die Zahlen sagen, was sie zählen. **Verkäufe abzüglich erfasstem Betriebsaufwand** ist kein Gewinn: Abschreibungen und Löhne fehlen, und von den Bankgebühren zählen nur die erfassten. **Ausgezahlt (erfasst)** sind erfasste Zahlungen, kein abgestimmter Kontostand. Darunter sagt die Karte, wie viel davon die Bank bestätigt hat: der Teil dieser Zahlungen, den importierte Kontoauszugszeilen tragen, gezählt im Monat, in dem die Zahlung gemeldet wurde, auch wenn die Bank sie später gebucht hat. Eine zurückgekommene Zahlung ist nicht bestätigt.
+- Als Verkäufe zählen dort Ihre Rechnungen und die Verkäufe an Ihrer Kasse, abzüglich Gutschriften und Korrekturen, alles netto. Ein Verkauf an der Kasse zählt am Tag seines Belegs. Eine an der Kasse bezahlte Rechnung zählt einmal, als Rechnung. Lautet ein Beleg auf eine andere Währung oder ergeben seine Positionen nicht seine Summe, bleibt die Zahl leer und die Karte sagt, warum. Eingekaufte Waren sind Kosten des Monats, in dem Sie sie einkaufen, nicht des Monats, in dem Sie sie verkaufen.
+- **Eine Schätzung sagt, woraus sie hochgerechnet ist.** Hinter dem Tempo des laufenden Monats und hinter der Prognose steht, welche Verkäufe darin sind: **Nur aus Rechnungen hochgerechnet.** oder **Aus den Rechnungen und den Verkäufen an der Kasse hochgerechnet.** Die Kacheln der Übersicht sagen es in Klammern. **Fakturiert** enthält nie, was die Kasse verkauft hat; das steht in einer eigenen Zeile darunter.
 - Abschreibungen sind nur bekannt, wenn bestätigte Buchwerte Ihrer Steuerberatung genau die gewählten Monate abdecken; sonst unbekannt, nie 0.
 - Kosten, die keine Regel verteilt, bleiben unverteilt, nie gleichmäßig geteilt. Die Verteilung ist eine Analyse: Kein Mitglied wird belastet und kein Beleg ändert sich.
 - Jede Kostenzeile wird einmal verteilt, ein Quartal ist also auf den Cent die Summe seiner Monate. Eine Einkaufszeile, die ihren Schreibtisch, ihr Büro oder ihre Etage nennt, zählt dort vor jeder Kategorieregel; eine, die nur ihren Standort nennt und die keine Regel verteilt, zählt beim Standort. **Zeilen hinter den Beträgen** öffnet für jede Ressource und jeden Standort die Kostenzeilen hinter dem Betrag, mit der Regel und der Fassung, die jede verteilt hat.
@@ -11634,7 +11667,7 @@ Ihr Server erledigt einen Teil der Arbeit von selbst, zu festen Zeiten: Zahlungs
 
 **Schritte**
 
-1. Öffnen Sie **Diagnose**, dann **Aufträge**. Was jemand ansehen muss, steht unter **Bitte ansehen**, das Übrige unter **Nichts zu tun**. Jeder Auftrag sagt, was er tut, wann er zuletzt lief und, wo er mitzählt, wie viel er erledigt hat.
+1. Öffnen Sie **Diagnose**, dann **Aufträge**. Was jemand ansehen muss, steht unter **Bitte ansehen**, das Übrige unter **Nichts zu tun**. Jeder Auftrag sagt, was er tut, wann er zuletzt lief und, wo er mitzählt, wie viel er erledigt hat. Ein Testbetrieb, dessen gewähltes Datum an einem Tag hängen bleibt, steht darüber; tippen Sie darauf, um seine Seite des Datums zu öffnen.
 2. Suchen Sie in dieser Tabelle, was beim Auftrag steht:
 
 | Was dort steht | Was es bedeutet | Was Sie tun |

@@ -69,12 +69,12 @@ reset role;
 select is((select count(*)::int from public.reservations
   where workspace_id = current_setting('deskilo.gs.ws')::uuid), 0,
   'the refused booking created no reservation');
--- Reuse the existing owner admission command; the member never self-promotes.
+-- The owner decides the request to join; the member never self-promotes.
 select pg_temp.act_as('00000000-0000-4000-8000-000000001654');
-select is((public.request_member_status_change(
+select lives_ok($$ select public.decide_workspace_application(
   (select id from public.members where workspace_id = current_setting('deskilo.gs.ws')::uuid
-    and user_id = '00000000-0000-4000-8000-000000001655'), 'active')->>'pending'),
-  'false', 'the authorized owner admits the member through the existing command');
+    and user_id = '00000000-0000-4000-8000-000000001655'), true) $$,
+  'the authorized owner admits the member through the join decision');
 reset role;
 select pg_temp.act_as('00000000-0000-4000-8000-000000001655');
 select is((select status::text from public.members

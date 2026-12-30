@@ -347,6 +347,24 @@
       }
     }
   },
+  "partyLinkHoursChosenDate": "{business} reads no hours: your business is a test with a chosen date, and a real business receives nothing from it.",
+  "@partyLinkHoursChosenDate": {
+    "description": "On a teacher's link whose hours are shared: the open business is a test that had a chosen date, so the real one reads none.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "heldClassesChosenDate": "No hours of {teacher}: this customer is a test business with a chosen date. A real business receives nothing from it.",
+  "@heldClassesChosenDate": {
+    "description": "On the classes a customer shares: the customer is a test business that had a chosen date, so a real business reads none.",
+    "placeholders": {
+      "teacher": {
+        "type": "String"
+      }
+    }
+  },
   "partyLinkHoursNoSupplierLink": "{business} reads no hours yet: the supplier in this teacher’s engagement is not linked with it. Link that supplier with the business.",
   "@partyLinkHoursNoSupplierLink": {
     "description": "On a teacher's link whose hours are shared: the supplier in the engagement is not linked with the business, so it reads none.",

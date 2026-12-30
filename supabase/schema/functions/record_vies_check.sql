@@ -21,7 +21,7 @@ begin
   if p_number_id is not null then
     update public.customer_vat_numbers n
        set vies_vat_id = left(btrim(coalesce(p_vat_id, '')), 40), vies_status = p_status,
-           vies_consultation = left(btrim(coalesce(p_consultation, '')), 80), vies_checked_at = now(),
+           vies_consultation = left(btrim(coalesce(p_consultation, '')), 80), vies_checked_at = public.business_now(n.workspace_id),
            vies_detail = left(btrim(coalesce(p_detail, '')), 200)
      where n.id = p_number_id and n.member_id = p_member_id and n.vat_id = p_vat_id
     returning * into v_number;
@@ -34,7 +34,7 @@ begin
      set vies_vat_id = left(btrim(coalesce(p_vat_id, '')), 40),
          vies_status = p_status,
          vies_consultation = left(btrim(coalesce(p_consultation, '')), 80),
-         vies_checked_at = now(),
+         vies_checked_at = public.business_now(workspace_id),
          vies_detail = left(btrim(coalesce(p_detail, '')), 200)
    where id = p_member_id
   returning * into v_row;

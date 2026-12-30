@@ -66,7 +66,8 @@ List<String> _purchaseMeaning(BiMeasure m, AppLocalizations l10n, bool count) =>
 CostSummaryKpi? _cost(BiMeasure m) => m.detail as CostSummaryKpi?;
 
 /// #2582 C2 — a cost card: what it leaves out or cannot know, and how it is
-/// computed.
+/// computed. A figure made [ofSales] says which sales are in it, and why they
+/// are unknown where a receipt of the till could not be counted.
 BiModuleView _costView(
   String Function(AppLocalizations l10n) title,
   String Function(AppLocalizations l10n) definition, {
@@ -74,6 +75,7 @@ BiModuleView _costView(
   String Function(AppLocalizations l10n)? method,
   String Function(CostSummaryKpi k, AppLocalizations l10n, String locale)?
   basis,
+  bool ofSales = false,
 }) => BiModuleView(
   title: title,
   value: biMoneyCell,
@@ -81,9 +83,11 @@ BiModuleView _costView(
     final k? when basis != null => basis(k, l10n, locale),
     _ => '',
   },
-  note: (m, l10n, locale) => _costMeaning(m, l10n, leftOut).firstOrNull,
+  note: (m, l10n, locale) => _costMeaning(m, l10n, leftOut, ofSales: ofSales).firstOrNull,
   counted: (m, l10n, locale) => [
-    ..._costMeaning(m, l10n, leftOut).skip(1),
+    ..._costMeaning(m, l10n, leftOut, ofSales: ofSales).skip(1),
+    if (_cost(m) case final k? when ofSales)
+      if (k.tillCounted) l10n.biSalesWithTill else l10n.biSalesInvoicesOnly,
     if (_cost(m) case final k? when k.unqualifiedLines > 0)
       l10n.biCostsUnqualified(k.unqualifiedLines),
     if (method != null) method(l10n),
@@ -102,11 +106,16 @@ BiModuleView _costView(
 List<String> _costMeaning(
   BiMeasure m,
   AppLocalizations l10n,
-  String Function(AppLocalizations l10n)? always,
-) => biMeaning(
+  String Function(AppLocalizations l10n)? always, {
+  bool ofSales = false,
+}) => biMeaning(
   m,
   l10n,
   dash: [
+    if (ofSales && m.unknown && m.reasons.contains('till_currency_mix'))
+      l10n.biSalesTillCurrency,
+    if (ofSales && m.unknown && m.reasons.contains('till_lines_missing'))
+      l10n.biSalesTillLines,
     if (m.unknown && m.reasons.contains('asset_register_off'))
       l10n.biAssetsRegisterOff,
     if (m.unknown && m.reasons.contains('book_coverage_incomplete'))
@@ -223,6 +232,7 @@ final purchaseModuleViews = <String, BiModuleView>{
     (l10n) => l10n.biContributionTitle,
     (l10n) => l10n.biContributionDefinition,
     leftOut: (l10n) => l10n.biContributionNotProfit,
+    ofSales: true,
   ),
   'assets.book_depreciation': _costView(
     (l10n) => l10n.biDepreciationTitle,
@@ -233,6 +243,7 @@ final purchaseModuleViews = <String, BiModuleView>{
     (l10n) => l10n.biAfterDepreciationTitle,
     (l10n) => l10n.biAfterDepreciationDefinition,
     leftOut: (l10n) => l10n.biContributionNotProfit,
+    ofSales: true,
   ),
   'purchases.unbilled_commitments': _costView(
     (l10n) => l10n.biCommitmentsTitle,

@@ -12,6 +12,7 @@ import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/real_moment_line.dart';
 import '../../domain/reported_payment.dart';
 import '../../providers/money_workspace_seam.dart';
 import '../../providers/payment_reversals_provider.dart';
@@ -49,6 +50,7 @@ class OnlinePaymentPage extends ConsumerWidget {
               ? [Text(l10n.payRecordNotShown, key: const ValueKey('pay-record-not-shown'))]
               : [
                   _Paid(payment: payment),
+                  RealMomentLine.onlinePayment(workspaceId: workspace.id, id: payment.id),
                   const SizedBox(height: AppSpacing.md),
                   if (payment.records.isEmpty)
                     Text(l10n.payRecordNothing, key: const ValueKey('pay-record-nothing'))

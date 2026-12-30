@@ -102,11 +102,11 @@
   "@biAssetsRegisterOff": {
     "description": "#2582 cost figures"
   },
-  "biContributionTitle": "Fakturiert abzüglich erfasstem Betriebsaufwand",
+  "biContributionTitle": "Verkäufe abzüglich erfasstem Betriebsaufwand",
   "@biContributionTitle": {
     "description": "#2582 cost figures"
   },
-  "biContributionDefinition": "Die fakturierten Verkäufe der Monate, netto (Gutschriften werden abgezogen), abzüglich des erfassten Betriebsaufwands derselben Monate.",
+  "biContributionDefinition": "Was in den Monaten verkauft wurde, netto (Gutschriften und Korrekturen werden abgezogen), abzüglich des erfassten Betriebsaufwands derselben Monate.",
   "@biContributionDefinition": {
     "description": "#2582 cost figures"
   },
@@ -136,8 +136,8 @@
   "biDepreciationDefinition": "Die Abschreibungen der bestätigten Buchwerte, deren Zeiträume die gewählten Monate genau abdecken. Rein steuerliche, unvollständige oder sich überschneidende Werte ergeben keine Zahl.",
   "biDepreciationNoCash": "Eine Abschreibung bewegt kein Geld.",
   "biDepreciationIncomplete": "Keine bestätigten Buchwerte decken genau diese Monate ab: die Abschreibung ist unbekannt, nie 0.",
-  "biAfterDepreciationTitle": "Fakturiert abzüglich Betriebskosten und Abschreibungen",
-  "biAfterDepreciationDefinition": "Fakturiert abzüglich erfasster Betriebskosten, abzüglich der bilanziellen Abschreibungen derselben Monate. Nur angezeigt, wenn diese Abschreibungen bekannt sind.",
+  "biAfterDepreciationTitle": "Verkäufe abzüglich Betriebskosten und Abschreibungen",
+  "biAfterDepreciationDefinition": "Verkäufe abzüglich erfasster Betriebskosten, abzüglich der bilanziellen Abschreibungen derselben Monate. Nur angezeigt, wenn diese Abschreibungen bekannt sind.",
   "biCommitmentsTitle": "Noch abzurechnen (Verträge)",
   "biCommitmentsDefinition": "Was Mietverträge und angemietete Räume in den Monaten erwarten, abzüglich bereits zugeordneter Lieferantenrechnungen. Noch nicht erzeugte Fälligkeiten werden aus ihrem Plan genommen.",
   "biCommitmentsBasis": "{overdue} überfällig, {upcoming} noch nicht fällig",

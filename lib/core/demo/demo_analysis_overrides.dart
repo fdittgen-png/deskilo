@@ -6,7 +6,6 @@
 // its own currency. #3797 — each space's own purchases, register and lease
 // (Leipzig's are empty), and each space's month and day read on the Demo's
 // clock in the space's own time zone, as the server reads them.
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show Invoice;
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
@@ -23,6 +22,7 @@ import 'data/asset_valuation_repository.dart';
 import 'data/demo_class_week.dart' show demoClassesOf;
 import 'data/demo_cost_allocation_repository.dart';
 import 'data/demo_cost_kpi_repository.dart';
+import 'data/demo_money.dart' show DemoMoney;
 import 'data/demo_overview_kpi_repository.dart';
 import 'data/demo_session_analysis.dart';
 import 'data/demo_session_clients.dart' show DemoBookableCustomers;
@@ -43,7 +43,7 @@ import 'demo_fixture.dart';
 import 'demo_space_pick.dart';
 import 'demo_space_rentals.dart' show demoRentalCharges;
 import 'demo_space_stores.dart';
-import 'routing/demo_space_stock_ports.dart' show demoGoodsToReorder, demoStockWorthOf;
+import 'routing/demo_space_stock_ports.dart' show demoGoodsToReorder, demoStockSeeded, demoStockWorthOf;
 import 'routing/demo_space_till_ports.dart' show demoCounterSales;
 import 'seed/demo_course_features.dart'
     show deskCustomersPortProvider, sessionAnalysisPortProvider, sessionBookingPortProvider;
@@ -109,6 +109,7 @@ List<Override> _analysisOverrides(
         timezoneOf: timezoneOf,
         features: () => ref.read(enabledFeaturesSyncProvider),
         now: now,
+        ready: demoStockSeeded(ref),
       ),
     ),
     costAllocationRepositoryProvider.overrideWith(
@@ -267,13 +268,14 @@ List<Override> demoBookFigureOverrides(
   final DemoSpaces<FakeLeaseCommitmentRepository> commitments = demoMapSpaces(figures, (f) => f.commitments);
   DemoCostSources sources(
     DemoPurchasing p,
-    List<Invoice> Function() invoices,
+    DemoMoney Function() money,
     DemoSpaceContracts c,
     FakeAssetValuationRepository v,
     FakeLeaseCommitmentRepository l,
   ) => (
     purchases: p.purchases,
-    invoices: invoices,
+    invoices: () => money().invoices,
+    till: () => money().till(),
     assets: c.assets,
     valuations: v,
     commitments: l,
@@ -292,7 +294,7 @@ List<Override> demoBookFigureOverrides(
       demoSpacesOf(
         (key) => sources(
           purchasing.at(key),
-          () => fixture.space(key).money.invoices,
+          () => fixture.space(key).money,
           spaces.at(key),
           valuations.at(key),
           commitments.at(key),

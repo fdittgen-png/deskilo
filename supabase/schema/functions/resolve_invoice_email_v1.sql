@@ -30,7 +30,7 @@ begin
   update public.invoice_email_sends
      set state = case when p_delivered then 'delivered' else 'not_delivered' end,
          resolved_by_member_id = v_actor.id,
-         finished_at = coalesce(finished_at, now())
+         finished_at = coalesce(finished_at, public.business_now(v_send.workspace_id))
    where id = v_send.id;
   return public.invoice_email_send_json(v_send.id);
 end;

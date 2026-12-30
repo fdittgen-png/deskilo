@@ -495,6 +495,7 @@
   "acctKindSupplierBillWithdrawn": "Documento retirado, sustituido por la factura",
   "acctKindSupplierCreditNote": "Abono de proveedor",
   "acctKindSupplierPayment": "Pago a un proveedor",
+  "acctKindTillCards": "Cobros con tarjeta en el banco",
   "acctKindTillCorrection": "Corrección en caja",
   "acctKindTillDay": "Día de caja",
   "acctKindTillDeposit": "Dinero de la caja en el banco",
@@ -2274,6 +2275,23 @@
   "bankSureConfirm": "{count, plural, one{Confirmar la conciliación segura · {total}} other{Confirmar las {count} conciliaciones seguras · {total}}}",
   "bankTakeBackBody": "El pago se anula en la cuenta del cliente con una corrección y el movimiento vuelve a estar abierto. El motivo queda registrado.",
   "bankTakeBackTitle": "¿Retirar este pago?",
+  "bankTillCardsBody": "Elija los días cuyas ventas con tarjeta pagó el banco con este movimiento. Nada se cuenta dos veces como ingreso.",
+  "bankTillCardsCharge": "Comisión del banco",
+  "bankTillCardsDay": "Ventas con tarjeta {till}, {day}",
+  "bankTillCardsDayOnly": "Ventas con tarjeta, {day}",
+  "bankTillCardsFee": "El banco se quedó {amount} como comisión",
+  "bankTillCardsFits": "Sugerencia: estos días coinciden exactamente con el importe",
+  "bankTillCardsMatch": "Marcar estos días como pagados",
+  "bankTillCardsMatched": "Las ventas con tarjeta están marcadas como pagadas.",
+  "bankTillCardsOver": "El banco pagó {amount} más que estos días. Elija otro día, o cancele y registre el movimiento de otra manera.",
+  "bankTillCardsRefunds": "Se devolvió más de lo que se vendió",
+  "bankTillCardsRest": "El resto de {amount} aún está por llegar",
+  "bankTillCardsShort": "El banco pagó {amount} menos. ¿A qué se debe la diferencia?",
+  "bankTillCardsSum": "Elegido: {chosen} · Pagado por el banco: {paid}",
+  "bankTillCardsTakeBack": "Retirar",
+  "bankTillCardsTakeBackBody": "Si lo retira, el movimiento y todos sus días vuelven a estar abiertos y se quita la comisión. La retirada queda registrada.",
+  "bankTillCardsTakenBack": "Retirado. El movimiento y sus días vuelven a estar abiertos.",
+  "bankTillCardsTitle": "Ventas con tarjeta de la caja",
   "bankTillDeposit": "Efectivo de {till}, {day}",
   "bankTillDepositBody": "Elija el cierre de caja del que procede este dinero. Una vez conciliado, el movimiento salda el dinero en tránsito; no registra ningún ingreso ni paga ninguna factura.",
   "bankTillDepositRest": "Registrar el resto como ingreso",
@@ -2326,8 +2344,8 @@
   "@baseRoleUser": {
     "description": "the mandatory base role"
   },
-  "biAfterDepreciationDefinition": "Lo facturado menos los gastos de explotación registrados, menos la amortización contable de los mismos meses. Solo se muestra cuando esa amortización es conocida.",
-  "biAfterDepreciationTitle": "Facturado menos gastos de explotación y amortización",
+  "biAfterDepreciationDefinition": "Las ventas menos los gastos de explotación registrados, menos la amortización contable de los mismos meses. Solo se muestra cuando esa amortización es conocida.",
+  "biAfterDepreciationTitle": "Ventas menos gastos de explotación y amortización",
   "biAllocationBasis": "{direct} directo, {shared} compartido, {unallocated} sin repartir",
   "biAllocationConflicts": "{count, plural, one{1 línea la reclaman dos reglas, o una regla y el lugar que nombra, y queda sin repartir mientras sigan ambos.} other{{count} líneas las reclaman dos reglas, o una regla y el lugar que nombran, y quedan sin repartir mientras sigan ambos.}}",
   "biAllocationDefinition": "Los gastos de explotación de los meses, cada línea de coste repartida una sola vez entre plantas, oficinas, mesas y puestos según la regla vigente en la fecha de su documento, por el mayor resto al céntimo, de modo que un trimestre es la suma de sus meses. Una línea que nombra su recurso cuenta en él; una que solo nombra su sede y que ninguna regla reparte cuenta en la sede. Directo, compartido y sin repartir suman siempre los gastos de explotación.",
@@ -2636,7 +2654,7 @@
       }
     }
   },
-  "biContributionDefinition": "Las ventas facturadas de los meses, sin impuestos (los abonos se restan), menos los gastos de explotación registrados de los mismos meses.",
+  "biContributionDefinition": "Lo vendido en los meses, sin impuestos (los abonos y las correcciones se restan), menos los gastos de explotación registrados de los mismos meses.",
   "@biContributionDefinition": {
     "description": "#2582 cost figures"
   },
@@ -2644,7 +2662,7 @@
   "@biContributionNotProfit": {
     "description": "#2582 cost figures"
   },
-  "biContributionTitle": "Facturado menos gastos de explotación registrados",
+  "biContributionTitle": "Ventas menos gastos de explotación registrados",
   "@biContributionTitle": {
     "description": "#2582 cost figures"
   },
@@ -3412,6 +3430,8 @@
   "@biEditorWidth": {
     "description": "#2580 BI report editor"
   },
+  "biEstimateInvoicesOnly": "{estimate} Calculado solo a partir de las facturas.",
+  "biEstimateWithTill": "{estimate} Calculado a partir de las facturas y las ventas en la caja.",
   "biEvolutionTitle": "Evolución",
   "@biEvolutionTitle": {
     "description": "Business analytics dashboard: biEvolutionTitle"
@@ -3632,8 +3652,10 @@
     "description": "Business analytics dashboard: biOnPace"
   },
   "biOpenSource": "Abrir la fuente",
+  "biPaceInvoicesOnly": "{change} (solo facturas)",
   "biPaceVsPrevious": "A este ritmo {change} vs periodo anterior",
   "biPaceVsYearAgo": "A este ritmo {change} vs año pasado",
+  "biPaceWithTill": "{change} (facturas y caja)",
   "biPastBasis": "Recalculado con los datos disponibles hoy, no con los conocidos entonces.",
   "biPdfEstimateNote": "Las líneas discontinuas y las bandas sombreadas son estimaciones de periodos pasados, no mediciones.",
   "@biPdfEstimateNote": {
@@ -4033,6 +4055,7 @@
   "@biRunningLabel": {
     "description": "Business analytics dashboard: biRunningLabel"
   },
+  "biSalesInvoicesOnly": "Las ventas que contiene son solo las facturas.",
   "biSalesKindAccessories": "Suplementos",
   "biSalesKindAdjustment": "Ajustes",
   "biSalesKindBasis": "{gross} con IVA, {lines} líneas en {invoices} facturas",
@@ -4056,6 +4079,9 @@
   "biSalesServiceBasis": "{count, plural, one{1 servicio y paquete} other{{count} servicios y paquetes}}",
   "biSalesServiceDefinition": "Las líneas de servicios y paquetes de las facturas del periodo, sin IVA, por la descripción con la que se vendieron.",
   "biSalesServiceTitle": "Ventas por servicio",
+  "biSalesTillCurrency": "Un recibo de la caja está en otra moneda; los importes en monedas distintas no se suman, así que no se muestra ninguno.",
+  "biSalesTillLines": "Las líneas de un recibo de la caja faltan o no suman su total. No se puede leer lo vendido sin impuestos, así que no se muestra ningún importe.",
+  "biSalesWithTill": "Las ventas que contiene son las facturas y las ventas en la caja, menos las correcciones. Una factura pagada en la caja cuenta una vez, como factura.",
   "biSeatCentre": "del tiempo total de puestos",
   "@biSeatCentre": {
     "description": "Business analytics dashboard: biSeatCentre"
@@ -4278,6 +4304,55 @@
   "billOutstanding": "Pendiente",
   "billOverage": "{extra, plural, one{{extra} media jornada extra} other{{extra} medias jornadas extra}}",
   "billPackages": "Paquetes de días",
+  "billPartDocuments": "Pendiente de pago en facturas: {amount}",
+  "@billPartDocuments": {
+    "description": "Beside the balance of a month: what its invoices still ask, named where something else of the month is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartNotAssigned": "Pagos y abonos aún no usados para una factura: {amount}",
+  "@billPartNotAssigned": {
+    "description": "Beside the balance of a month: payments and credits that no invoice has used yet; they are taken off the balance. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartNotInvoiced": "Aún sin facturar: {amount}",
+  "@billPartNotInvoiced": {
+    "description": "Beside the balance of a month: what was used and is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartRefund": "Por devolver en notas de crédito: {amount}",
+  "@billPartRefund": {
+    "description": "Beside the balance of a month: what its credit notes still give back, named where something else of the month is on no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartUnread": "No se ha podido leer lo que se ha usado este mes y aún no está facturado, por eso no se muestra ningún importe.",
+  "@billPartUnread": {
+    "description": "In place of the balance of a month: what was used and is on no invoice could not be read, so no amount is shown."
+  },
+  "billPartWaiting": "Pagado y pendiente de aprobación, todavía cuenta como por pagar: {amount}",
+  "@billPartWaiting": {
+    "description": "Beside the balance of a month: a payment that waits for its approval and is still counted in what is to be paid. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "billParticipation": "Participación {pct}",
   "@billParticipation": {
     "description": "The recurring position on an ASSOCIATION's bill and invoice (#870). A non-profit collects a member participation, not a subscription: 'abonnement' reads as a commercial supply and can pull the association into the VAT-liable trading sector, so the wording follows the seller kind. The percentage arrives already formatted by the formatting boundary (AppFormat.ratePercent).",
@@ -11369,6 +11444,7 @@
   "@exportNoCompleteBooks": {
     "description": "#1868 - accounting capability: no complete posted books"
   },
+  "exportNoInvoiceInYear": "No hay ninguna factura en {year}. Este archivo se hace con las facturas y no contendría ninguna venta en caja.",
   "exportSheetNameAbout": "Acerca de esta exportación",
   "exportSheetNameAssetValuationBatches": "Valoraciones de activos",
   "exportSheetNameAssetValuationRows": "Líneas de valoración",
@@ -11434,6 +11510,7 @@
   "exportSheetNameTakeOnRows": "Líneas traídas",
   "exportSheetNameTaxExemptionCertificates": "Certificados de exención",
   "exportSheetNameTillBillPayments": "Facturas pagadas desde la caja",
+  "exportSheetNameTillCardMatches": "Cobros con tarjeta en el banco",
   "exportSheetNameTillDepositMatches": "Dinero de la caja en el banco",
   "exportSheetNameUsageRecords": "Uso",
   "exportSheetNameUsers": "Miembros",
@@ -11445,6 +11522,8 @@
   "exportSheetNameWorkspaceFieldDefinitions": "Preguntas",
   "exportSheetNameWorkspaceFieldValues": "Respuestas",
   "exportSheetNameWorkspaceRoleMembers": "Titulares de roles",
+  "exportTillUnread": "No se han podido leer las ventas en caja, así que no se sabe si hay algo que exportar. Inténtelo de nuevo.",
+  "exportTillYearUnread": "No se han podido leer las ventas en caja. Estos son los archivos de {year}, el año de la última factura. Aquí faltaría un año posterior en el que solo se vendió en caja.",
   "exportUncertifiedSoftware": "Generado según la especificación publicada, pero DesKilo no es software certificado en este país — consulte con su asesor si se le exige.",
   "@exportUncertifiedSoftware": {
     "description": "#669 - accounting export formats"
@@ -14274,6 +14353,7 @@
   "handoffPayments": "Pagado: {confirmed} confirmado, {pending} pendiente",
   "handoffRowMismatch": "Las filas del archivo no coinciden con los documentos ({detail})",
   "handoffSave": "Guardar archivo e informe",
+  "handoffTillLines": "{count, plural, one{{count} línea de la caja} other{{count} líneas de la caja}}",
   "handoffTitle": "Antes de guardar",
   "handoffTransfersQuoted": "El informe cita la lista de transferencias del año: {files, plural, one{{files} archivo entregado} other{{files} archivos entregados}} y {deliveries, plural, one{{deliveries} documento enviado} other{{deliveries} documentos enviados}} a una conexión, cada uno con su SHA-256",
   "handoffUnsupportedCurrency": "{number}: su moneda no tiene un número de decimales verificado",
@@ -14308,6 +14388,7 @@
   "handoverTermNone": "Ninguna",
   "handoverTermPlaceField": "Lugar de la condición de entrega",
   "handoverTermPlaceMissing": "Indique el lugar de la condición de entrega, por ejemplo Lyon, en una línea de 80 caracteres como máximo.",
+  "heldClassesChosenDate": "Ninguna hora de {teacher}: este cliente es una empresa de prueba con una fecha elegida. Una empresa real no recibe nada de ella.",
   "heldClassesNoEngagement": "Ninguna hora de {teacher}: en este cliente ningún vínculo de trabajo pasa por su empresa. Pida al cliente que lo añada.",
   "heldClassesNone": "Ninguna clase impartida este mes.",
   "heldClassesTitle": "Clases impartidas para este cliente",
@@ -14401,6 +14482,7 @@
   "helpTopicAlreadyHere": "Quién ya está aquí",
   "helpTopicBilling": "Facturación",
   "helpTopicBookingLimits": "Límites de reserva",
+  "helpTopicCardSales": "Ventas con tarjeta de la caja",
   "helpTopicDeployment": "Desplegar",
   "helpTopicDocumentLibrary": "biblioteca de documentos",
   "helpTopicEinvoice": "factura electrónica",
@@ -22893,6 +22975,7 @@
   "partyLinkAskedSupplier": "{host} pide vincular a su proveedor {name} con esta empresa",
   "partyLinkAskedTeacher": "{host} pide vincular a su profesor {name} con esta empresa",
   "partyLinkEndAsk": "¿Terminar el vínculo de {name} con su empresa?",
+  "partyLinkHoursChosenDate": "{business} no lee ninguna hora: su empresa es de prueba y tiene una fecha elegida, y una empresa real no recibe nada de ella.",
   "partyLinkHoursDay": "Primer día compartido",
   "partyLinkHoursDayAhead": "Ese día aún no ha llegado. No se guardó nada.",
   "partyLinkHoursNoEngagement": "{business} aún no lee ninguna hora: ningún vínculo de trabajo de este profesor pasa por esa empresa. Añada uno con esa empresa como proveedor.",
@@ -23474,6 +23557,8 @@
   "periodCheckStateNotChecked": "No comprobado",
   "periodCheckStateNotLogged": "No registrado",
   "periodCheckTaxOtherMonth": "{number}: {amount} de impuesto corresponden a otro mes.",
+  "periodCheckTillCards": "{count, plural, one{Cobros con tarjeta del {from}: el banco aún no ha abonado {amount}} other{Cobros con tarjeta de {count} días del {from} al {to}: el banco aún no ha abonado {amount}}}",
+  "periodCheckTillCardsHelp": "{days, plural, one{Ha pasado más de un día.} other{Han pasado más de {days} días.}} Abra el banco y concilie el movimiento que pagó estos días. Si no hay ninguno, pregunte a su banco.",
   "periodCheckTillDayOpen": "{day}, {till}: sin cerrar. {count, plural, one{{count} venta, {amount}, no está en los libros.} other{{count} ventas, {amount}, no están en los libros.}}",
   "periodCheckTillDayOtherDate": "El informe de caja {number} se cerró el {closed}. Sus ventas del {day} están contabilizadas el {day}.",
   "periodCheckTillTransitBillHelp": "Salió efectivo de la caja para facturas y aún no está registrado como su pago. Abra las facturas pagadas desde la caja.",
@@ -26922,7 +27007,7 @@
   "refusalClockMissing": "Esta hora no existe ese día porque se adelanta el reloj. Elija otra.",
   "refusalClockNoDate": "Elija una fecha y una hora.",
   "refusalClockOff": "Elegir una fecha está desactivado en este negocio.",
-  "refusalClockOutside": "Este negocio tiene una fecha elegida, por eso no se envía nada a las autoridades ni a contabilidad. Vuelva antes a la hora real.",
+  "refusalClockOutside": "Este negocio tiene una fecha elegida, por eso no se envía nada a las autoridades, a contabilidad ni a los proveedores de pago. Vuelva antes a la hora real.",
   "refusalClockReal": "Un negocio real tiene siempre la hora real.",
   "refusalClockStaysTest": "Este negocio tuvo una fecha elegida y sigue siendo de prueba. Empiece de verdad con uno nuevo.",
   "refusalClockStopped": "Una tarea del día se detuvo. La lista de los días indica cuál.",
@@ -27038,6 +27123,7 @@
   },
   "refusalMasterReference": "La aplicación no conoce este país, esta moneda o este idioma: elíjalo de la lista.",
   "refusalMemberReturnsAsNew": "Un miembro que se fue vuelve como miembro nuevo: actívelo para darle de nuevo la bienvenida.",
+  "refusalMemberWaitsForJoinDecision": "Esta persona espera ser admitida. Lo decide su solicitud de ingreso, entre las solicitudes.",
   "refusalMoneyLocaleLocked": "La moneda y el país quedan fijados en cuanto el espacio ha emitido un documento o registrado dinero. No se ha guardado nada.",
   "@refusalMoneyLocaleLocked": {
     "description": "#2332: refusalMoneyLocaleLocked"
@@ -27444,6 +27530,17 @@
   "refusalSupplierCreditUsedUp": "No queda nada de este abono: una factura u otro movimiento lo ha utilizado entretanto. No se cambió nada.",
   "refusalSupplierReferenceTaken": "Este número de factura ya está registrado para este proveedor, aunque esa factura se haya anulado o abonado.",
   "refusalSupplierRefundClosedPeriod": "Este movimiento tiene fecha dentro de un periodo contable cerrado, por lo que no se puede conciliar con el abono. No se cambió nada; solo el propietario puede reabrir el periodo.",
+  "refusalTillCardsChanged": "Estos días han cambiado entretanto, o alguien ya los marcó como pagados. Revise la lista y elija de nuevo.",
+  "refusalTillCardsClosedPeriod": "El movimiento está fechado en un período cerrado. Esto solo puede cambiar cuando el propietario reabra ese período.",
+  "refusalTillCardsCurrency": "El movimiento está en otra moneda que la caja. Regístrelo de otra manera.",
+  "refusalTillCardsDifference": "El banco pagó menos que estos días. Indique si la diferencia es su comisión o aún está por llegar.",
+  "refusalTillCardsMoneyOut": "El dinero que salió de la cuenta no puede pagar ventas con tarjeta. Registre este movimiento como gasto.",
+  "refusalTillCardsNoCharges": "La categoría «Comisiones bancarias» no está en uso. Actívela en las categorías de gastos y vuelva a intentarlo.",
+  "refusalTillCardsNoDays": "Elija al menos un día de ventas con tarjeta.",
+  "refusalTillCardsNotOpen": "Alguien ya decidió sobre este movimiento. Ábralo de nuevo en la lista para ver el resultado.",
+  "refusalTillCardsNothing": "Este movimiento ya no lleva ventas con tarjeta. Quizá alguien ya las retiró.",
+  "refusalTillCardsSupplierRefund": "Este movimiento es la devolución de un proveedor. Deshaga eso primero.",
+  "refusalTillCardsTooMuch": "El banco pagó más que estos días. Elija otro día o registre el movimiento de otra manera.",
   "refusalTillDepositClosedPeriod": "El movimiento tiene fecha en un período cerrado de los libros. La conciliación solo puede cambiar cuando el propietario reabra ese período.",
   "refusalTillDepositDayNotInBooks": "Este día está en un período cerrado cuyos libros no contienen asientos de la caja. Quien cerró el período puede reabrirlo, o usted contabiliza el movimiento de otra forma.",
   "refusalTillDepositDayOpen": "Este día de la caja aún no está cerrado, así que lo enviado al banco puede cambiar. Cierre primero el día y después concilie el movimiento.",
@@ -30407,6 +30504,7 @@
   "@searchWordsPageItems": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the page of the items, where an item is said to be sold, bought or free of charge; words a person would type, not a translation"
   },
+  "searchWordsSettingBankCardDaysUnpaid": "datáfono, tpv, terminal de tarjetas",
   "searchWordsSettingBookingCheckInLeewayMinutes": "llegar antes, llegar temprano",
   "searchWordsSettingBusinessFirstGoal": "primer objetivo, configuración, empezar, por dónde empezar",
   "searchWordsSettingCalendarHours": "horario, apertura, inicio del día",
@@ -32242,6 +32340,8 @@
   "@settingHintAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
   },
+  "settingHintBankCardDaysOffered": "Cuántos días antes de un movimiento del banco pueden ser los cobros con tarjeta de la caja que se ofrecen para elegir.",
+  "settingHintBankCardDaysUnpaid": "Después de cuántos días la comprobación del mes indica los cobros con tarjeta de la caja que el banco aún no ha abonado.",
   "settingHintBankImportMaxBytes": "Un archivo mayor se rechaza entero antes de leerse.",
   "settingHintBankImportMaxLines": "Un extracto con más se rechaza entero; divídalo por periodo en el banco.",
   "settingHintBankMatchWindowDays": "Cuántos días antes de un pago puede haberse emitido su factura para proponerla solo por el importe y el pagador. Una liquidación de un proveedor se propone cuando su día previsto dista como mucho esos días del pago. Siempre confirma una persona.",
@@ -32659,6 +32759,8 @@
   "@settingLabelAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
   },
+  "settingLabelBankCardDaysOffered": "Un movimiento del banco puede pagar cobros con tarjeta de los últimos",
+  "settingLabelBankCardDaysUnpaid": "Los cobros con tarjeta de la caja se retrasan a partir de",
   "settingLabelBankImportMaxBytes": "Tamaño máximo de un extracto bancario",
   "settingLabelBankImportMaxLines": "Movimientos por extracto bancario",
   "settingLabelBankMatchWindowDays": "Un pago sin referencia se compara con facturas de los últimos",
@@ -37681,18 +37783,23 @@
   "systemDateProgress": "Día {done} de {total}",
   "systemDateReal": "Hora real: {moment}",
   "systemDateRealWord": "Hora real",
+  "systemDateReallyMade": "Creado en realidad el {moment}",
   "systemDateReset": "Volver a la hora real",
+  "systemDateResetAsk": "¿Devolver la hora real a este negocio? Lo creado en la fecha elegida se queda.",
   "systemDateRowHint": "Elija el día en que está o vuelva a la hora real",
   "systemDateRunsOn": "Sigue corriendo desde ahí",
   "systemDateRunsOnHint": "Desactivado: la hora no se mueve hasta que la cambie.",
   "systemDateSecondHour": "La segunda vez",
   "systemDateStop": "Parar después de este día",
   "systemDateStopped": "El {day} no se pudo terminar. Esta tarea se detuvo: {job}. La empresa está en el día anterior y no se guardó nada de ese día. Corrija la causa y vuelva a intentarlo.",
+  "systemDateStuck": "Negocios de prueba con un día detenido",
   "systemDateTakenBack": "Anulada con el día",
   "systemDateTryDay": "Volver a intentar el día",
   "systemDateUnread": "La fecha de esta empresa de prueba aún no se conoce. Hasta entonces no se guarda nada.",
   "systemDateWaiting": "{count, plural, one{un día espera} other{{count} días esperan}}",
   "systemDateWasChanged": "Cambiada el {moment}, hora real",
+  "systemDateWasChangedBy": "Cambiada el {moment}, hora real, por {name}",
+  "systemDateWasChangedByGone": "Cambiada el {moment}, hora real, por alguien que ahora no está en este negocio",
   "systemDateWhyApproval": "Aquí, emitir necesita una aprobación. Permita que el propietario emita sin ella o emita la factura a mano, y vuelva a intentar el día.",
   "systemDateWhyBusiness": "Faltan datos del negocio en la factura. Complete su dirección y sus datos fiscales y vuelva a intentar el día.",
   "systemDateWhyClosed": "La emisión de facturas está desactivada para este negocio. Actívela en Funciones y vuelva a intentar el día.",
@@ -41590,6 +41697,34 @@
   "vatReportPositions": "Posiciones",
   "@vatReportPositions": {
     "description": "#878 VAT review / report: vatReportPositions"
+  },
+  "vatReportTill": "Caja {name}",
+  "@vatReportTill": {
+    "description": "VAT report: who bought, for the sales of one day at a till; name is the name of the till",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vatReportTillUnread": "No se ha hecho la lista: no se han podido leer las ventas de la caja y, sin ellas, no coincidiría con la declaración. Inténtelo de nuevo.",
+  "@vatReportTillUnread": {
+    "description": "Said instead of the VAT report when the sales at the till could not be read"
+  },
+  "vatReportTillUnsplit": "{count, plural, one{{count} recibo de la caja no indica ningún tipo de IVA y no está ni en esta lista ni en la declaración: {numbers}, {amount}.} other{{count} recibos de la caja no indican ningún tipo de IVA y no están ni en esta lista ni en la declaración: {numbers}, {amount} en total.}}",
+  "@vatReportTillUnsplit": {
+    "description": "Under the VAT report: receipts of the till that keep no VAT rate; numbers is their list, amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "numbers": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "vatReportTotals": "Totales del periodo",
   "@vatReportTotals": {

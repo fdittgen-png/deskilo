@@ -22,6 +22,9 @@ class _Server extends DemoWorkspaceClockRepository {
 
   PostgrestException? refusal;
   Object? readFailure;
+
+  /// Who reads may change the date.
+  bool may = true;
   int? stopsAt;
   int runs = 0;
 
@@ -29,6 +32,7 @@ class _Server extends DemoWorkspaceClockRepository {
   Future<WorkspaceClock> read(String workspaceId) async {
     if (readFailure case final failure?) Error.throwWithStackTrace(failure, StackTrace.current);
     final c = await super.read(workspaceId);
+    if (!may) return WorkspaceClock(workspaceId: c.workspaceId, revision: c.revision, timezone: c.timezone, now: c.now, realNow: c.realNow, chosenAt: c.chosenAt);
     return _stands && c.daysLeft == stopsAt ? _stopped(c) : c;
   }
 
@@ -157,6 +161,61 @@ void main() {
     await tester.tap(find.text('OK'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('who may not change the date reads it in the banner and on the page why, and finds nothing to press', (tester) async {
+    final server = _Server();
+    await server.choose('w', DateTime(2026, 1, 31, 16, 30), revision: 0);
+    server.may = false;
+    await _pump(tester, server, const Column(children: [ChosenDateBanner('w')]), narrow: true);
+    expect(find.textContaining('2026').hitTestable(), findsOneWidget);
+    expect(find.byType(TextButton), findsNothing);
+    await _pump(tester, server, const SystemDateScreen(business: 'w'));
+    expect(find.byKey(const ValueKey('system-date-not-owner')), findsOneWidget);
+    for (final control in ['system-date-apply', 'system-date-reset', 'system-date-day', 'system-date-changes', 'system-date-days']) {
+      expect(find.byKey(ValueKey(control)), findsNothing, reason: control);
+    }
+  });
+
+  testWidgets('the banner goes back to real time after one question, on a narrow screen with large German text', (tester) async {
+    final server = _Server();
+    await server.choose('w', DateTime(2026, 1, 31, 16, 30), revision: 0);
+    await _pump(tester, server, const Column(children: [ChosenDateBanner('w')]), narrow: true);
+    await _press(tester, 'chosen-date-banner-reset');
+    expect((await server.read('w')).dated, isTrue, reason: 'it asks first');
+    await _press(tester, 'chosen-date-reset-no');
+    expect(find.byKey(const ValueKey('chosen-date-banner')), findsOneWidget);
+    await _press(tester, 'chosen-date-banner-reset');
+    await _press(tester, 'chosen-date-reset-yes');
+    expect((await server.read('w')).dated, isFalse);
+    expect(find.byType(TextButton), findsNothing, reason: 'nothing stands here in real time');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the record names who changed the date, and each day with its jobs and what they did', (tester) async {
+    final server = _Server()..by = (name: 'Ada Lovelace');
+    await _pump(tester, server, const SystemDateScreen());
+    await _press(tester, 'system-date-next-day');
+    await _press(tester, 'system-date-apply');
+    server.by = (name: null);
+    await _press(tester, 'system-date-reset');
+    await _press(tester, 'system-date-changes');
+    expect(find.textContaining(RegExp(r'^Changed on .*2026.*, real time, by Ada Lovelace$')), findsOneWidget);
+    expect(find.textContaining(RegExp(r'^Changed on .*2026.*, real time, by somebody who is not in this business now$')), findsOneWidget);
+    await _press(tester, 'system-date-days');
+    expect(find.textContaining(RegExp(r'2026 · Send payment reminders$')), findsOneWidget);
+    expect(find.text('Done, nothing was due'), findsWidgets);
+  });
+
+  test('the server says the name, that the person is gone, or nothing of it', () {
+    final read = ClockHistory.fromJson({
+      'days': const <Object?>[],
+      'changes': [
+        for (final who in [{'changed_by_name': 'Ada'}, {'changed_by_name': null}, {'changed_by_name': ''}, const <String, Object?>{}])
+          {'changed_at': '2026-12-30T13:03:00Z', 'chosen_before': null, 'chosen_after': null, ...who},
+      ],
+    });
+    expect([for (final change in read.changes) change.by], [(name: 'Ada'), (name: null), null, null]);
   });
 
   testWidgets('the banner says the date, and after a refused call the new one with a second look', (tester) async {

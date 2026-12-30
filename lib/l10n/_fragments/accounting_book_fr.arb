@@ -137,6 +137,7 @@
   "acctKindTillRefund": "Remboursement à la caisse",
   "acctKindTillPayment": "Facture payée à la caisse",
   "acctKindTillPaymentReversed": "Paiement à la caisse annulé",
+  "acctKindTillCards": "Encaissements par carte en banque",
   "acctKindTillDeposit": "Espèces de la caisse à la banque",
   "acctTillReceipts": "{count, plural, one{{count} ticket, {first}} other{{count} tickets, {first} à {last}}}",
   "acctTillSoldOn": "vendu le {day}",

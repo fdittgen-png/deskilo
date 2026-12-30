@@ -4,7 +4,7 @@
 -- Sessions of the seller, the buyer, a person of the buyer without the right to purchase, an assistant and a third business.
 -- Rolled back.
 begin;
-select plan(160);
+select plan(161);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8001-%s', lpad((n + 509400000)::text, 12, '0'))::uuid
@@ -285,6 +285,15 @@ select is(pg_temp.bought('b') || ' ' || pg_temp.stands('b'), 'sent 5 9: 1 Chair 
 do $do$ begin perform pg_temp.joined('c', jsonb_build_array(pg_temp.line(21, 'Table', '2', '200'))); perform pg_temp.must(pg_temp.sets('c', 21, '{"unit_price": "210"}'));
   perform pg_temp.must(pg_temp.wish('c', jsonb_build_array(pg_temp.want('c', 1, '3')))); end $do$;
 select is((select string_agg(e ->> 'side', ' ') from jsonb_array_elements(pg_temp.reads(2, 102, 'c') -> 'changes') e), 'seller buyer', 'the seller changes a price while the buyer wishes a quantity: both are shown');
+savepoint dated;
+set constraints all immediate;
+alter table public.interworkspace_changes disable trigger user; alter table public.workspace_clocks disable trigger user;
+update public.interworkspace_changes set created_datetime = made_at, modified_datetime = made_at, made_at = made_at + case side when 'seller' then interval '5 years' else interval '0' end where order_id = (select id from t where k = 'c');
+insert into public.workspace_clocks (workspace_id, company_id, chosen_at, stands_at) values (pg_temp.u(101), pg_temp.u(101), now() + interval '5 years', now() + interval '5 years');
+select set_config('deskilo.clock', '', true);
+select is((select string_agg(e ->> 'side', ' ') from jsonb_array_elements(pg_temp.reads(2, 102, 'c') -> 'changes') e) || ' ' || (public.interworkspace_sync(pg_temp.row_of('c'))).state,
+  'seller buyer pending_buyer', 'a seller on a date years ahead made its change first all the same, and that one is answered first');
+rollback to savepoint dated;
 do $do$ begin perform pg_temp.must(pg_temp.sets('c', 21, '{"unit_price": "220"}')); end $do$;
 select is(pg_temp.answer(2, 102, 'c', 'seller', p_number => 1), 'ERR DKQ20 stale', 'an acceptance of the older price is refused');
 select is(pg_temp.bought('c'), 'sent 2: 1 Table 2 20000', 'and writes nothing');

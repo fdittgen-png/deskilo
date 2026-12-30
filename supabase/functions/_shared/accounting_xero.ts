@@ -754,7 +754,7 @@ export function xeroAccounting(ctx: AdapterContext): PostingAdapter {
             return { ok: true, remote: entryRemote(row, p, entity) };
           }
           // spec: ManualJournals — no line on an account of the type BANK.
-          if (p.kind === "till_deposit" && accountOf(org, maps, ROLE.bank)?.Type === "BANK") {
+          if ((p.kind === "till_deposit" || p.kind === "till_cards") && accountOf(org, maps, ROLE.bank)?.Type === "BANK") {
             return refused(
               `account bank → ${codeOf(maps, "account", ROLE.bank)}: Xero takes no journal on a bank account. Nothing was sent. ` +
                 `Enter this money in Xero by hand: received on the bank account, against the account of ${p.lines.filter((l) => l.role !== ROLE.bank).map(roleKey).join(", ")}.`,

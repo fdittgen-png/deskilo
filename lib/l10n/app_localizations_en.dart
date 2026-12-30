@@ -970,6 +970,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get acctKindSupplierPayment => 'Payment to a supplier';
 
   @override
+  String get acctKindTillCards => 'Card takings at the bank';
+
+  @override
   String get acctKindTillCorrection => 'Correction at the till';
 
   @override
@@ -5207,6 +5210,75 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankTakeBackTitle => 'Take back this payment?';
 
   @override
+  String get bankTillCardsBody =>
+      'Choose the days whose card sales the bank paid with this movement. Nothing is counted as income a second time.';
+
+  @override
+  String get bankTillCardsCharge => 'Charge of the bank';
+
+  @override
+  String bankTillCardsDay(String till, String day) {
+    return 'Card sales $till, $day';
+  }
+
+  @override
+  String bankTillCardsDayOnly(String day) {
+    return 'Card sales, $day';
+  }
+
+  @override
+  String bankTillCardsFee(String amount) {
+    return 'The bank kept $amount as its charge';
+  }
+
+  @override
+  String get bankTillCardsFits =>
+      'Suggested: these days fit the amount exactly';
+
+  @override
+  String get bankTillCardsMatch => 'Mark these days as paid';
+
+  @override
+  String get bankTillCardsMatched => 'The card sales are marked as paid.';
+
+  @override
+  String bankTillCardsOver(String amount) {
+    return 'The bank paid $amount more than these days. Choose a further day, or cancel and book the movement another way.';
+  }
+
+  @override
+  String get bankTillCardsRefunds => 'More was given back than sold';
+
+  @override
+  String bankTillCardsRest(String amount) {
+    return 'The rest of $amount is still to come';
+  }
+
+  @override
+  String bankTillCardsShort(String amount) {
+    return 'The bank paid $amount less. What is the difference?';
+  }
+
+  @override
+  String bankTillCardsSum(String chosen, String paid) {
+    return 'Chosen: $chosen · Paid by the bank: $paid';
+  }
+
+  @override
+  String get bankTillCardsTakeBack => 'Take back';
+
+  @override
+  String get bankTillCardsTakeBackBody =>
+      'If you take this back, the movement and all its days are open again, and the charge is removed. The taking back stays on record.';
+
+  @override
+  String get bankTillCardsTakenBack =>
+      'Taken back. The movement and its days are open again.';
+
+  @override
+  String get bankTillCardsTitle => 'Card sales of the till';
+
+  @override
   String bankTillDeposit(String till, String day) {
     return 'Cash from $till, $day';
   }
@@ -5349,11 +5421,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biAfterDepreciationDefinition =>
-      'Invoiced less recorded operating costs, less the book depreciation of the same months. Shown only when that depreciation is known.';
+      'Sales less recorded operating costs, less the book depreciation of the same months. Shown only when that depreciation is known.';
 
   @override
   String get biAfterDepreciationTitle =>
-      'Invoiced less operating costs and depreciation';
+      'Sales less operating costs and depreciation';
 
   @override
   String biAllocationBasis(String direct, String shared, String unallocated) {
@@ -5742,14 +5814,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biContributionDefinition =>
-      'The invoiced sales of the months, net of their tax (credit notes subtract), less the recorded operating costs of the same months.';
+      'What was sold in the months, net of tax (credit notes and corrections subtract), less the recorded operating costs of the same months.';
 
   @override
   String get biContributionNotProfit =>
       'Not a profit: no depreciation or payroll is in it, and only the bank charges you recorded are.';
 
   @override
-  String get biContributionTitle => 'Invoiced less recorded operating costs';
+  String get biContributionTitle => 'Sales less recorded operating costs';
 
   @override
   String get biCostsOperatingDefinition =>
@@ -6542,6 +6614,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biEditorWidth => 'Width';
 
   @override
+  String biEstimateInvoicesOnly(String estimate) {
+    return '$estimate Drawn from invoices only.';
+  }
+
+  @override
+  String biEstimateWithTill(String estimate) {
+    return '$estimate Drawn from the invoices and the sales at the till.';
+  }
+
+  @override
   String get biEvolutionTitle => 'Evolution';
 
   @override
@@ -6914,6 +6996,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biOpenSource => 'Open the source';
 
   @override
+  String biPaceInvoicesOnly(String change) {
+    return '$change (invoices only)';
+  }
+
+  @override
   String biPaceVsPrevious(String change) {
     return 'At this pace $change vs previous period';
   }
@@ -6921,6 +7008,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String biPaceVsYearAgo(String change) {
     return 'At this pace $change vs last year';
+  }
+
+  @override
+  String biPaceWithTill(String change) {
+    return '$change (invoices and till)';
   }
 
   @override
@@ -7349,6 +7441,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biRunningLabel => 'running';
 
   @override
+  String get biSalesInvoicesOnly => 'The sales in it are the invoices only.';
+
+  @override
   String get biSalesKindAccessories => 'Supplements';
 
   @override
@@ -7453,6 +7548,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biSalesServiceTitle => 'Sales by service';
+
+  @override
+  String get biSalesTillCurrency =>
+      'A receipt of the till is in another currency; amounts in different currencies are not added, so none is shown.';
+
+  @override
+  String get biSalesTillLines =>
+      'The lines of a receipt of the till are missing or do not make up its total. What was sold without tax cannot be read from it, so no amount is shown.';
+
+  @override
+  String get biSalesWithTill =>
+      'The sales in it are the invoices and the sales at the till, less corrections. An invoice paid at the till counts once, as the invoice.';
 
   @override
   String get biSeatCentre => 'of all seat time';
@@ -8005,6 +8112,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get billPackages => 'Day packages';
+
+  @override
+  String billPartDocuments(String amount) {
+    return 'Still to pay on invoices: $amount';
+  }
+
+  @override
+  String billPartNotAssigned(String amount) {
+    return 'Payments and credits not used for an invoice yet: $amount';
+  }
+
+  @override
+  String billPartNotInvoiced(String amount) {
+    return 'Not invoiced yet: $amount';
+  }
+
+  @override
+  String billPartRefund(String amount) {
+    return 'To be paid back on credit notes: $amount';
+  }
+
+  @override
+  String get billPartUnread =>
+      'What was used this month and is not invoiced yet could not be read, so no amount is shown.';
+
+  @override
+  String billPartWaiting(String amount) {
+    return 'Paid and waiting for approval, still counted as to be paid: $amount';
+  }
 
   @override
   String billParticipation(String pct) {
@@ -22069,6 +22205,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Rebuilt from invoices and payments — DesKilo keeps no double-entry ledger, so this is not your complete books. Your accountant completes it.';
 
   @override
+  String exportNoInvoiceInYear(String year) {
+    return 'There is no invoice in $year. This file is made from invoices and would hold none of the sales at the till.';
+  }
+
+  @override
   String get exportSheetNameAbout => 'About this export';
 
   @override
@@ -22267,6 +22408,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportSheetNameTillBillPayments => 'Bills paid from the drawer';
 
   @override
+  String get exportSheetNameTillCardMatches => 'Card takings at the bank';
+
+  @override
   String get exportSheetNameTillDepositMatches => 'Till money at the bank';
 
   @override
@@ -22298,6 +22442,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportSheetNameWorkspaceRoleMembers => 'Role holders';
+
+  @override
+  String get exportTillUnread =>
+      'The sales at the till could not be read, so it is not known whether there is anything to export. Try again.';
+
+  @override
+  String exportTillYearUnread(String year) {
+    return 'The sales at the till could not be read. These are the files for $year, the year of the latest invoice. A later year with sales at the till only would be missing here.';
+  }
 
   @override
   String get exportUncertifiedSoftware =>
@@ -27642,6 +27795,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get handoffSave => 'Save file and report';
 
   @override
+  String handoffTillLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines for the till',
+      one: '$count line for the till',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get handoffTitle => 'Before you save';
 
   @override
@@ -27782,6 +27946,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get handoverTermPlaceMissing =>
       'Enter the place of the delivery term, for example Lyon, on one line of at most 80 characters.';
+
+  @override
+  String heldClassesChosenDate(String teacher) {
+    return 'No hours of $teacher: this customer is a test business with a chosen date. A real business receives nothing from it.';
+  }
 
   @override
   String heldClassesNoEngagement(String teacher) {
@@ -28037,6 +28206,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpTopicBookingLimits => 'Booking limits';
+
+  @override
+  String get helpTopicCardSales => 'Card sales of the till';
 
   @override
   String get helpTopicDeployment => 'Deploying';
@@ -45323,6 +45495,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String partyLinkHoursChosenDate(String business) {
+    return '$business reads no hours: your business is a test with a chosen date, and a real business receives nothing from it.';
+  }
+
+  @override
   String get partyLinkHoursDay => 'First shared day';
 
   @override
@@ -46775,6 +46952,34 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String periodCheckTaxOtherMonth(String number, String amount) {
     return '$number: $amount of tax belongs to another month.';
+  }
+
+  @override
+  String periodCheckTillCards(
+    int count,
+    String amount,
+    String from,
+    String to,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Card takings of $count days from $from to $to: the bank has not paid $amount yet',
+      one: 'Card takings of $from: the bank has not paid $amount yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodCheckTillCardsHelp(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'More than $days days have passed.',
+      one: 'More than one day has passed.',
+    );
+    return '$_temp0 Open the bank and match the movement that paid these days. If there is none, ask your bank.';
   }
 
   @override
@@ -54839,7 +55044,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refusalClockOutside =>
-      'This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first.';
+      'This business has a chosen date, so nothing goes out to authorities, accounting or payment providers. Go back to real time first.';
 
   @override
   String get refusalClockReal => 'A real business always has real time.';
@@ -55142,6 +55347,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalMemberReturnsAsNew =>
       'A member who left comes back as a new member: set them active to welcome them back.';
+
+  @override
+  String get refusalMemberWaitsForJoinDecision =>
+      'This person waits to be let in. The join decision among the requests lets them in or turns them down.';
 
   @override
   String get refusalMoneyLocaleLocked =>
@@ -56375,6 +56584,49 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSupplierRefundClosedPeriod =>
       'This movement is dated inside a closed period of the books, so it cannot be matched to the credit note. Nothing was changed; only the owner can reopen the period.';
+
+  @override
+  String get refusalTillCardsChanged =>
+      'These days changed meanwhile, or somebody already marked them as paid. Check the list and choose again.';
+
+  @override
+  String get refusalTillCardsClosedPeriod =>
+      'The movement is dated in a closed period of the books. This can only change once the owner reopens that period.';
+
+  @override
+  String get refusalTillCardsCurrency =>
+      'The movement is in another currency than the till. Book it another way.';
+
+  @override
+  String get refusalTillCardsDifference =>
+      'The bank paid less than these days. Say whether the difference is its charge or is still to come.';
+
+  @override
+  String get refusalTillCardsMoneyOut =>
+      'Money that left the account cannot pay card sales. Book this movement as a cost.';
+
+  @override
+  String get refusalTillCardsNoCharges =>
+      'The category \"Bank charges\" is not in use. Take it into use in the cost categories, then try again.';
+
+  @override
+  String get refusalTillCardsNoDays => 'Choose at least one day of card sales.';
+
+  @override
+  String get refusalTillCardsNotOpen =>
+      'Somebody already decided this movement. Open it again in the list to see what it became.';
+
+  @override
+  String get refusalTillCardsNothing =>
+      'This movement carries no card sales any more. Somebody may have taken them back already.';
+
+  @override
+  String get refusalTillCardsSupplierRefund =>
+      'This movement is the refund of a supplier. Undo that first.';
+
+  @override
+  String get refusalTillCardsTooMuch =>
+      'The bank paid more than these days. Choose a further day, or book the movement another way.';
 
   @override
   String get refusalTillDepositClosedPeriod =>
@@ -60455,6 +60707,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get searchWordsPageItems =>
       'not for sale, not sold, only bought, I sell this, I buy this, free, free of charge, gift, giveaway, supplies';
+
+  @override
+  String get searchWordsSettingBankCardDaysUnpaid =>
+      'card terminal, card machine, card payments';
 
   @override
   String get searchWordsSettingBookingCheckInLeewayMinutes => 'arrive early';
@@ -64572,6 +64828,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'The most rows one batch of the accountant\'s valuations may carry, one row per asset. A larger file is refused as a whole; split it before importing.';
 
   @override
+  String get settingHintBankCardDaysOffered =>
+      'How many days before a movement of the bank the card takings of the till may lie that are offered to choose from.';
+
+  @override
+  String get settingHintBankCardDaysUnpaid =>
+      'After how many days the check of the month names card takings of the till that the bank has not paid yet.';
+
+  @override
   String get settingHintBankImportMaxBytes =>
       'A larger file is refused whole before it is read.';
 
@@ -65449,6 +65713,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelAssetsValuationMaxRows => 'Valuation rows per batch';
+
+  @override
+  String get settingLabelBankCardDaysOffered =>
+      'A bank movement may pay card takings of the last';
+
+  @override
+  String get settingLabelBankCardDaysUnpaid =>
+      'Card takings of the till are overdue after';
 
   @override
   String get settingLabelBankImportMaxBytes => 'Largest bank statement file';
@@ -75267,7 +75539,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get systemDateRealWord => 'Real time';
 
   @override
+  String systemDateReallyMade(String moment) {
+    return 'Really made on $moment';
+  }
+
+  @override
   String get systemDateReset => 'Back to real time';
+
+  @override
+  String get systemDateResetAsk =>
+      'Give this business real time again? What was made on the chosen date stays.';
 
   @override
   String get systemDateRowHint =>
@@ -75290,6 +75571,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String systemDateStopped(String day, String job) {
     return '$day could not be finished. This job stopped: $job. The business stands on the day before and nothing of that day was kept. Repair the cause, then try the day again.';
   }
+
+  @override
+  String get systemDateStuck => 'Test businesses with a stuck day';
 
   @override
   String get systemDateTakenBack => 'Undone with the day';
@@ -75315,6 +75599,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String systemDateWasChanged(String moment) {
     return 'Changed on $moment, real time';
+  }
+
+  @override
+  String systemDateWasChangedBy(String moment, String name) {
+    return 'Changed on $moment, real time, by $name';
+  }
+
+  @override
+  String systemDateWasChangedByGone(String moment) {
+    return 'Changed on $moment, real time, by somebody who is not in this business now';
   }
 
   @override
@@ -83358,6 +83652,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vatReportPositions => 'Positions';
+
+  @override
+  String vatReportTill(String name) {
+    return 'Till $name';
+  }
+
+  @override
+  String get vatReportTillUnread =>
+      'The list was not made: the sales at the till could not be read, and without them it would not match the return. Try again.';
+
+  @override
+  String vatReportTillUnsplit(int count, String numbers, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count receipts of the till keep no VAT rate and are neither in this list nor in the return: $numbers, $amount in total.',
+      one:
+          '$count receipt of the till keeps no VAT rate and is neither in this list nor in the return: $numbers, $amount.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get vatReportTotals => 'Period totals';
