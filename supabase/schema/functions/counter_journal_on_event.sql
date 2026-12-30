@@ -16,7 +16,7 @@ begin
     perform public.counter_journal_append(v_ws,
       public.counter_journal_stream((select r.till_session_id from public.counter_receipts r where r.id = new.receipt_id)),
       'duplicata', new.id, jsonb_build_object('receipt_id', new.receipt_id, 'copy_no', new.copy_no,
-        'number', (select r.number from public.counter_receipts r where r.id = new.receipt_id), 'at', new.created_datetime));
+        'number', (select r.number from public.counter_receipts r where r.id = new.receipt_id), 'at', coalesce(new.happened_at, new.created_datetime)));
   when 'counter_till_sessions' then
     if tg_op = 'INSERT' then
       perform public.counter_journal_append(v_ws, 'till:' || new.till_id::text, 'till_opened', new.id,
@@ -31,11 +31,11 @@ begin
   when 'counter_cash_entries' then
     perform public.counter_journal_append(v_ws, public.counter_journal_stream(new.session_id), 'cash_entry', new.id,
       jsonb_build_object('entry_id', new.id, 'kind', new.kind, 'amount_minor', new.amount_minor, 'reason', new.reason,
-                         'at', new.created_datetime));
+                         'at', coalesce(new.happened_at, new.created_datetime)));
   when 'counter_tills' then
-    if tg_op = 'INSERT' or (v_new - public.system_column_names()) is distinct from (to_jsonb(old) - public.system_column_names()) then
+    if tg_op = 'INSERT' or (v_new - (public.system_column_names() || 'happened_at'::text)) is distinct from (to_jsonb(old) - (public.system_column_names() || 'happened_at'::text)) then
       perform public.counter_journal_append(v_ws, 'till:' || new.id::text, 'parameter_changed', new.id,
-        jsonb_build_object('till', v_new - public.system_column_names()));
+        jsonb_build_object('till', v_new - (public.system_column_names() || 'happened_at'::text)));
     end if;
   when 'setting_values' then
     if v_new ->> 'scope' = 'workspace' and v_new ->> 'key' like 'counter.%' then

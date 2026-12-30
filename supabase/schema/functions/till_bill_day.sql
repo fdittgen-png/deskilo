@@ -6,5 +6,5 @@ CREATE OR REPLACE FUNCTION public.till_bill_day(e counter_cash_entries)
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  select (e.created_datetime at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date from public.workspaces w where w.id = e.workspace_id;
+  select (coalesce(e.happened_at, e.created_datetime) at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date from public.workspaces w where w.id = e.workspace_id;
 $function$

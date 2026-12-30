@@ -45,7 +45,7 @@ begin
         'payment_id', a.payment_id, 'original_allocation_id', a.original_allocation_id,
         'supplier_credit_id', a.supplier_credit_id,
         'paid_on', coalesce(p.reported_paid_on,
-                            (a.created_datetime at time zone 'UTC')::date),
+                            (coalesce(a.happened_at, a.created_datetime) at time zone 'UTC')::date),
         'method', case when a.kind in ('offset', 'credit') then a.kind
                        when a.credit_document_id is not null then 'credit' else p.method end,
         'reference', case a.kind
@@ -57,7 +57,7 @@ begin
                        else p.reference end,
         'reversed', exists (select 1 from public.purchase_settlement_allocations r
                              where r.original_allocation_id = a.id))
-        order by a.created_datetime, a.id)
+        order by coalesce(a.happened_at, a.created_datetime), a.id)
         from public.purchase_settlement_allocations a
         left join public.outgoing_payments p
           on p.workspace_id = a.workspace_id and p.id = a.payment_id

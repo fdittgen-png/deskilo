@@ -11,12 +11,12 @@ declare
 begin
   if v_refusal is not null then return v_refusal; end if;
   return public.mcp_outcome('completed', public.setup_level_catalogue() || jsonb_build_object(
-    'current', public.setup_current_levels(
+    'current', public.setup_current_levels_on(
       (select coalesce(feature_flags, '{}'::jsonb) from public.workspaces where id = c.workspace_id),
-      (select country_code from public.workspaces where id = c.workspace_id)),
+      (select country_code from public.workspaces where id = c.workspace_id), public.business_country_day(c.workspace_id)),
     -- #3704 each addition on, off or partial (some of its features on: kept until switched)
-    'current_additions', public.setup_current_additions(
+    'current_additions', public.setup_current_additions_on(
       (select coalesce(feature_flags, '{}'::jsonb) from public.workspaces where id = c.workspace_id),
-      (select country_code from public.workspaces where id = c.workspace_id))));
+      (select country_code from public.workspaces where id = c.workspace_id), public.business_country_day(c.workspace_id))));
 end;
 $function$

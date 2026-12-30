@@ -84,19 +84,19 @@ begin
       from receipts r where r.kind = 'correction'
     union all
     -- money given back outside a session: another way than cash, or from a drawer that is not counted
-    select 'till_refund', f.id, k.number, t.site_id is null, y.day, public.till_book_day(p_workspace_id, y.day, f.created_datetime, p_tz), k.currency,
+    select 'till_refund', f.id, k.number, t.site_id is null, y.day, public.till_book_day(p_workspace_id, y.day, coalesce(f.happened_at, f.created_datetime), p_tz), k.currency,
            jsonb_build_array(jsonb_build_object('role', 'customers', 'amount', f.amount_minor),
              jsonb_build_object('role', case when f.kind = 'cash' then 'cash' else 'card_receipts' end, 'amount', -f.amount_minor,
                'qualifier', case when f.kind <> 'cash' and not exists (select 1 from public.counter_tenders x
                   where x.workspace_id = p_workspace_id and x.receipt_id = o.id and x.state = 'accepted' and x.kind = 'card') then 'other' end)),
            -- all of them bear the number of their correction
-           row_number() over (partition by f.receipt_id order by f.created_datetime, f.id), null
+           row_number() over (partition by f.receipt_id order by coalesce(f.happened_at, f.created_datetime), f.id), null
       from public.counter_refunds f
       join public.counter_receipts k on k.workspace_id = f.workspace_id and k.id = f.receipt_id
       join public.counter_receipts o on o.workspace_id = k.workspace_id and o.id = k.corrects_receipt_id
       left join public.counter_till_sessions s on s.workspace_id = o.workspace_id and s.id = o.till_session_id
       left join public.counter_tills t on t.workspace_id = s.workspace_id and t.id = s.till_id
-      cross join lateral (select (f.created_datetime at time zone p_tz)::date as day) y
+      cross join lateral (select (coalesce(f.happened_at, f.created_datetime) at time zone p_tz)::date as day) y
      where f.workspace_id = p_workspace_id and (f.kind <> 'cash' or f.till_session_id is null)
        and (t.site_id = p_issuer_site_id or (t.site_id is null and p_unassigned))
     union all
