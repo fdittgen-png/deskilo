@@ -29774,6 +29774,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Delivery of a message about a class';
 
   @override
+  String get instanceJobKindPass => 'Pass for classes';
+
+  @override
   String get instanceJobKindPerson => 'Account';
 
   @override

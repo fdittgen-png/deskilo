@@ -39688,6 +39688,10 @@
   "@instanceJobKindNoticeDelivery": {
     "description": "Diagnostics, Jobs, one stuck record: the kind of record notice_delivery."
   },
+  "instanceJobKindPass": "Pass for classes",
+  "@instanceJobKindPass": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record pass, a pass, trial or membership for classes whose end is told."
+  },
   "instanceJobKindPerson": "Account",
   "@instanceJobKindPerson": {
     "description": "Diagnostics, Jobs, one stuck record: the kind of record person."

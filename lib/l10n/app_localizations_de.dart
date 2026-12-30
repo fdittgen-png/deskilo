@@ -30083,6 +30083,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zustellung einer Nachricht zu einem Kurs';
 
   @override
+  String get instanceJobKindPass => 'Karte für Kurse';
+
+  @override
   String get instanceJobKindPerson => 'Konto';
 
   @override

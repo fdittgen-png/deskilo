@@ -45316,6 +45316,12 @@ abstract class AppLocalizations {
   /// **'Delivery of a message about a class'**
   String get instanceJobKindNoticeDelivery;
 
+  /// Diagnostics, Jobs, one stuck record: the kind of record pass, a pass, trial or membership for classes whose end is told.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass for classes'**
+  String get instanceJobKindPass;
+
   /// Diagnostics, Jobs, one stuck record: the kind of record person.
   ///
   /// In en, this message translates to:

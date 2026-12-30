@@ -29973,6 +29973,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Entrega de un mensaje sobre una clase';
 
   @override
+  String get instanceJobKindPass => 'Bono de clases';
+
+  @override
   String get instanceJobKindPerson => 'Cuenta';
 
   @override

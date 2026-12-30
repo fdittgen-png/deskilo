@@ -14974,6 +14974,7 @@
   "instanceJobKindMembershipSnapshot": "Elenco delle iscrizioni per un altro server",
   "instanceJobKindNotice": "Messaggio su un corso",
   "instanceJobKindNoticeDelivery": "Consegna di un messaggio su un corso",
+  "instanceJobKindPass": "Tessera per i corsi",
   "instanceJobKindPerson": "Account utente",
   "instanceJobKindPlacePurchase": "Acquisto di un posto in un corso",
   "instanceJobKindReminderAttempt": "Sollecito di pagamento",

@@ -30104,6 +30104,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Envoi d\'un message sur un cours';
 
   @override
+  String get instanceJobKindPass => 'Carte de cours';
+
+  @override
   String get instanceJobKindPerson => 'Compte';
 
   @override

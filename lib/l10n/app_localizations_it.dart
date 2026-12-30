@@ -30014,6 +30014,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Consegna di un messaggio su un corso';
 
   @override
+  String get instanceJobKindPass => 'Tessera per i corsi';
+
+  @override
   String get instanceJobKindPerson => 'Account utente';
 
   @override

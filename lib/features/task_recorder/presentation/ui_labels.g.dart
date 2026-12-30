@@ -16208,6 +16208,7 @@ Map<String, _Getter> _part22() => {
   'instanceClaimDone': (l) => l.instanceClaimDone,
   'instanceDoctorProbeGrants': (l) => l.instanceDoctorProbeGrants,
   'instanceEnrolAccepting': (l) => l.instanceEnrolAccepting,
+  'instanceJobKindPass': (l) => l.instanceJobKindPass,
   'instanceJobKindPerson': (l) => l.instanceJobKindPerson,
   'instanceJobNameTakeOnValues': (l) => l.instanceJobNameTakeOnValues,
   'instanceJobsNotRunning': (l) => l.instanceJobsNotRunning,

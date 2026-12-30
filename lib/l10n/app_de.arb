@@ -14974,6 +14974,7 @@
   "instanceJobKindMembershipSnapshot": "Liste der Mitgliedschaften für einen anderen Server",
   "instanceJobKindNotice": "Nachricht zu einem Kurs",
   "instanceJobKindNoticeDelivery": "Zustellung einer Nachricht zu einem Kurs",
+  "instanceJobKindPass": "Karte für Kurse",
   "instanceJobKindPerson": "Konto",
   "instanceJobKindPlacePurchase": "Kauf eines Kursplatzes",
   "instanceJobKindReminderAttempt": "Zahlungserinnerung",
