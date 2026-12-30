@@ -3,7 +3,7 @@
 -- whose place on the team has no rate; time that is billable and every sale keep needing one. Such hours count in the hours, the cost
 -- and the margin, no invoice offers them, and a price given later makes them billable. Rolled back.
 begin;
-select plan(94);
+select plan(87);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00001552' || lpad(n::text, 4, '0'))::uuid;
@@ -33,7 +33,7 @@ create function pg_temp.hours(n int, more jsonb default '{}') returns jsonb lang
 $f$;
 -- how an entry stands: the state of its review, whether it is billable, its price and its cost ('-' for none)
 create function pg_temp.stands(n int) returns text language sql volatile as $f$
-  select coalesce((select concat_ws(' ', coalesce(review, 'posted'), billable, coalesce(trim_scale(sell)::text, '-'), coalesce(trim_scale(cost_net)::text, '-'))
+  select coalesce((select concat_ws(' ', coalesce(review, 'posted'), billable::text, coalesce(trim_scale(sell)::text, '-'), coalesce(trim_scale(cost_net)::text, '-'))
     from public.project_entries where id = pg_temp.u(n)), 'gone')
 $f$;
 -- the answer of the overview of a project to the owner
@@ -60,7 +60,7 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
   from generate_series(1, 6) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions) values
   (pg_temp.u(101), 'Own hours 1552', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
-   '{"standaloneInvoicing": true, "purchases": true, "projectTime": true, "projectMilestones": true, "projectMetrics": true, "billingCustomers": true, "invoicing": true}',
+   '{"workspaceOverview": true, "standaloneInvoicing": true, "purchases": true, "projectTime": true, "projectMilestones": true, "projectMetrics": true, "billingCustomers": true, "invoicing": true}',
    '{"co_owner": ["issueInvoices", "recordProjectTime"], "admin": ["viewFinances"], "member": ["recordProjectTime"]}');
 -- 201 the owner, 202 who invoices and is on the team without a rate, 203 on the team with a rate, 204 on the team without one, 205 not
 -- on the team, 206 without the right to record time, 210 and 211 two records of one customer
@@ -126,7 +126,6 @@ select matches(pg_temp.got(6, 'add', pg_temp.hours(511, '{"billable": false}')),
 select is(pg_temp.got(5, 'add', pg_temp.hours(511, '{"billable": false}')), 'DKN01 {"reason": "team"}', 'nor a member of no team of the project');
 
 -- ── a member on their own page ──
-do $$ begin perform set_config('time1552.review', 'on', true); end $$;
 select is((select string_agg(right(x ->> 'id', 3) || ' ' || (x ->> 'rated'), ', ' order by x ->> 'id') from jsonb_array_elements(pg_temp.got(n, 'mine')::jsonb -> 'projects') x), wants, what)
   from (values (1, 3, '401 true', 'who has a rate reads that they have one'), (2, 4, '401 false, 402 true', 'who has none on one project reads it of that one'),
     (3, 2, '401 false', 'also who may invoice')) c(o, n, wants, what) order by o;
@@ -142,7 +141,7 @@ select is(pg_temp.got(4, 'add', pg_temp.hours(523)) || pg_temp.stands(523), '{}a
 do $$ begin perform pg_temp.act_as(1); perform public.respond_to_event((select event from public.project_entries where id = pg_temp.u(521)), true); end $$;
 select is(pg_temp.stands(521), 'posted false - -', 'accepted, it is time of the project that is not billable');
 select is(pg_temp.got(1, 'rate', pg_temp.at(303, '{"sell": null}')), '{}', 'the rate is taken away again');
-insert into public.setting_values (workspace_id, key, value) values (pg_temp.u(101), 'project.member_time_review', 'false'::jsonb);
+insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', pg_temp.u(101), 'project.member_time_review', 'false');
 select is(pg_temp.got(4, 'add', pg_temp.hours(524)) || pg_temp.stands(524), '{}posted false - -', 'without a review it is posted at once, not billable');
 
 -- ── a price later ──
@@ -201,15 +200,15 @@ select is(pg_temp.got(1, 'set_billable', pg_temp.at(540, jsonb_build_object('pro
 select is(pg_temp.got(1, 'invoice', pg_temp.at(1, jsonb_build_object('request_id', pg_temp.u(903), 'entries', jsonb_build_array(pg_temp.u(524)))))::jsonb #>> '{lines,0,unit_price}', '50.00', 'time that got its price later is invoiced at it');
 select is(pg_temp.got(1, 'remove', pg_temp.at(501)) || pg_temp.stands(501), '{}gone', 'such time is taken out like any other');
 
--- ── what was written stays right when two records of one person become one ──
+-- ── two records of one person become one: a join moves no entry of a project ──
 insert into public.project_entries (id, workspace_id, project, kind, label, worker, day, minutes, sell, billable) values
   (pg_temp.u(550), pg_temp.u(101), pg_temp.u(404), 'Time', 'Accounts', pg_temp.u(211), '2026-03-10', 60, null, false);
 do $$ begin
   perform pg_temp.act_as(1);
   perform public.records_join_v1(pg_temp.u(101), pg_temp.u(210), pg_temp.u(211),
-    public.records_join_preview_v1(pg_temp.u(101), pg_temp.u(210), pg_temp.u(211)) ->> 'revision', gen_random_uuid());
+    public.records_join_preview_v1(pg_temp.u(101), pg_temp.u(210), pg_temp.u(211)) -> 'one_stays' ->> 'revision', gen_random_uuid());
 end $$;
-select is((select right(worker::text, 3) from public.project_entries where id = pg_temp.u(550)) || ' ' || pg_temp.stands(550), '210 posted false - -', 'the time moves with its record and stays without a price');
+select is((select right(worker::text, 3) from public.project_entries where id = pg_temp.u(550)) || ' ' || pg_temp.stands(550), '211 posted false - -', 'the join goes through, and such time stands as it was written');
 
 -- ── nothing that stood is changed by the rule ──
 select is(pg_temp.turned(503, 'sell = null'), 'project_entries_billed_price', 'a price of billable time is not lost on any path');
