@@ -310,6 +310,7 @@ packages authenticated select
 packages authenticated update
 party_link_decisions authenticated select
 party_links authenticated select
+payment_adjustment_answers authenticated select
 payment_adjustments authenticated select
 payment_intents authenticated select
 payment_term_profiles authenticated select

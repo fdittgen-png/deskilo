@@ -53,9 +53,9 @@ begin
             into v_said from public.members m
            where m.workspace_id = p_workspace_id and m.status = 'pending';
         when 'reversals' then
-          select jsonb_build_object('count', count(*), 'since', min(i.reversed_at))
-            into v_said from public.payment_intents i
-           where i.workspace_id = p_workspace_id and i.status = 'reversed' and i.reversal_reviewed_at is null;
+          select jsonb_build_object('count', count(*), 'since', min(coalesce(a.occurred_at, a.first_reported_at)))
+            into v_said from public.payment_adjustments a
+           where a.workspace_id = p_workspace_id and public.payment_adjustment_waits(a);
         when 'purchaseApprovals' then
           v_said := jsonb_build_object('count',
             public.purchase_approval_page_v1(p_workspace_id, p_limit => 1) -> 'count');

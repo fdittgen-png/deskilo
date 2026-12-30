@@ -47,7 +47,7 @@ travels | bank_line_unreconciliations, bank_statement_lines, bank_statements, ou
 travels | till_deposit_matches, till_bill_payments | which movement or payment the money of the till went into
 travels | small_business_till_told | which limits its people have read to be passed only by the till
 travels | payment_intents, payment_reconciliation_checks, payment_reconciliation_runs | its bank lines and payments
-travels | payment_adjustments | what the payment provider paid back or disputed of its payments
+travels | payment_adjustment_answers, payment_adjustments | what the payment provider paid back or disputed of its payments, and what was said of it
 travels | payment_term_profiles, provider_fee_kinds, provider_payouts, provider_settlement_costs | its bank lines and payments
 travels | provider_settlement_reviews | its bank lines and payments
 travels | accounting_deliveries, accounting_export_profiles, accounting_maps, analytics_history | its books, taxes and filings

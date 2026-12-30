@@ -43,6 +43,15 @@ begin
       v_old.id := v_unnumbered;
     else
       -- the number has its record already: the report without one is that record and goes
+      -- what a person said of it belongs to the numbered record from now on
+      update public.payment_adjustment_answers s
+         set adjustment_id = v_old.id,
+             position = s.position - (select max(n.position) from public.payment_adjustment_answers n where n.adjustment_id = v_unnumbered)
+                          + coalesce((select least(min(o.position), 1) from public.payment_adjustment_answers o where o.adjustment_id = v_old.id), 1) - 1,
+             turns = case when s.turns = (select u.turns from public.payment_adjustments u where u.id = v_unnumbered)
+                          then v_old.turns + (public.payment_adjustment_holds(v_state) <> public.payment_adjustment_holds(v_old.state))::integer
+                          else -1 end
+       where s.adjustment_id = v_unnumbered;
       delete from public.payment_adjustments where id = v_unnumbered;
     end if;
   end if;

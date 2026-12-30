@@ -9,7 +9,7 @@ AS $function$
 declare
   v_intent public.payment_intents;
 begin
-  select * into v_intent from public.payment_intents where id = p_intent_id;
+  select * into v_intent from public.payment_intents where id = p_intent_id for update;
   if v_intent.id is null then
     raise exception 'unknown payment' using errcode = '22023';
   end if;
@@ -20,8 +20,13 @@ begin
   if v_intent.status <> 'reversed' then
     raise exception 'only a reversed payment is reviewed' using errcode = '22023';
   end if;
+  insert into public.payment_adjustment_answers (workspace_id, adjustment_id, position, what, turns, said_by_member_id)
+  select a.workspace_id, a.id, greatest(coalesce((select max(n.position) from public.payment_adjustment_answers n where n.adjustment_id = a.id), 0), 0) + 1,
+         'earlier_app', a.turns, (select m.id from public.members m where m.workspace_id = a.workspace_id and m.user_id = auth.uid() and m.status = 'active')
+    from public.payment_adjustments a
+   where a.intent_id = v_intent.id and public.payment_adjustment_waits(a);
   update public.payment_intents
-     set reversal_reviewed_at = coalesce(reversal_reviewed_at, now())
+     set reversal_reviewed_at = coalesce(reversal_reviewed_at, now()) -- real time: when a person pressed the button
    where id = p_intent_id
   returning reversal_reviewed_at into v_intent.reversal_reviewed_at;
   return v_intent.reversal_reviewed_at;
