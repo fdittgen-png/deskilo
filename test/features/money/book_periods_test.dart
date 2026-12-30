@@ -154,6 +154,25 @@ void main() {
     expect(days.nothingToClose, isFalse);
   });
 
+  test('days reopened in between can be closed again when everything after them is closed up to yesterday', () {
+    final september = _closed(DateTime(2026, 9), DateTime(2026, 10, 17));
+    final days = BookPeriodDays.of([
+      september,
+      _closed(DateTime(2026, 8), DateTime(2026, 8, 31), reopenedAt: DateTime(2026, 10, 18)),
+      _closed(DateTime(2026, 7), DateTime(2026, 7, 31)),
+    ], _today);
+    expect(days.nothingToClose, isFalse);
+    expect(days.proposed, DateTime(2026, 8));
+    expect(days.lastDayFor(days.proposed), DateTime(2026, 8, 31));
+    expect(days.lastDayFor(DateTime(2026, 6, 20)), DateTime(2026, 6, 30));
+    final short = BookPeriodDays.of([
+      _closed(DateTime(2026, 8, 20), DateTime(2026, 10, 17)),
+      _closed(DateTime(2026, 8), DateTime(2026, 8, 19), reopenedAt: DateTime(2026, 10, 18)),
+    ], _today);
+    expect(short.lastDayFor(short.proposed), DateTime(2026, 8, 19), reason: 'the next closed period starts on the 20th');
+    expect(BookPeriodDays.of([september], _today).nothingToClose, isTrue, reason: 'nothing before it was ever closed');
+  });
+
   test('a refused closing says why and from which day it works', () async {
     await initializeDateFormatting();
     registerMoneyRefusals();
