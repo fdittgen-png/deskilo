@@ -470,18 +470,18 @@ void main() {
     await tester.tap(find.text('Members & plans'));
     await tester.pumpAndSettle();
 
-    // Ana's sheet for an ADMIN: limit + badges, none of the owner knobs.
+    // Ana's sheet for an administrator, who manages members: none of what stays with the owner.
     await openSheet(tester, 'Ana');
     expect(find.text('Reservation limit'), findsOneWidget);
     expect(find.text('Badges'), findsOneWidget);
-    expect(find.text('Subscription'), findsNothing);
+    expect(find.text('Subscription'), findsOneWidget);
     expect(find.text('Give the Administrator role'), findsNothing);
     expect(find.text('Add a role'), findsNothing);
     // #982 — the admin row holds operateKiosk by default: the kiosk
     // action is theirs now; the owner-only ones below stay hidden.
     expect(find.text('Make kiosk device'), findsOneWidget);
     expect(find.text('When days run out'), findsNothing);
-    expect(find.text('Pause membership'), findsNothing);
+    expect(find.text('Pause membership'), findsOneWidget);
 
     await tester.tap(find.text('Reservation limit'));
     await tester.pumpAndSettle();

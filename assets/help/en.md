@@ -2665,6 +2665,7 @@ You want to settle your balance and know how the workspace expects the money.
 - The instructions appear only while something is owed, and only if the workspace has set them up. If there is nothing, ask your administrator how to pay.
 - An online payment the provider has not confirmed shows as **Online payment pending**: the balance keeps showing what is owed until it is confirmed.
 - Under **Requests** you can also submit an expense, ask for **Request extra half-days** or, if your plan works with packages, **Buy a package**.
+- If the payment provider later reports a refund or a dispute about your online payment, the bill of the month of the payment says so. Tap it to read what went back and what is left.
 
 **See also:** [Record a payment](help:user.money.payments.record) · [Submit an expense](help:user.money.expense)
 
@@ -8168,7 +8169,8 @@ You want to know which setting lives where, and who may change it.
 
 **Good to know**
 
-- Billing and membership changes belong to the owner. Administrators set the booking limits.
+- Whoever holds the right to manage members pauses a membership, takes it up again and changes the subscription. If your business has such a change confirmed, it waits until somebody has decided on it. What happens when the days run out and co-ownership belong to the owner. Administrators set the booking limits.
+- An owner's membership is not paused: the owner hands the business over first. An owner's or a co-owner's account does not become a kiosk device.
 - You can never change your own limits or co-ownership.
 - Only active members offer most of these rows.
 
@@ -8659,11 +8661,59 @@ You want members to pay an outstanding bill online, into your own provider accou
 
 The keys come from the provider's own dashboard: **Client ID**, **Secret**, **Environment**, **Webhook ID** and **Return URL** for PayPal; **Secret key**, **Webhook signing secret** and **Return URL** for Stripe; **API key** and **Return URL** for Mollie and Wero. Keep test and live keys apart: all keys you enter must belong to the same mode.
 
-A real workspace takes payments with live keys only: with test keys, a member's online payment is refused. For Stripe, the webhook endpoint also listens to **charge.dispute.created** and **charge.refunded**: a payment the provider reverses (a refund or a dispute) is then marked reversed, and you correct the member's balance. Choose **refund.created**, **refund.updated**, **refund.failed**, **charge.dispute.updated**, **charge.dispute.closed**, **charge.dispute.funds_withdrawn** and **charge.dispute.funds_reinstated** as well: each refund and each dispute is then kept with its own amount, and a payment stands again when its refund failed or its dispute was won. An endpoint that sends only the first two goes on working. Until someone who sees the finances marks it **Looked at** under **Reversed by the provider** on the payments screen, the overview says how many reversals wait.
+A real workspace takes payments with live keys only: with test keys, a member's online payment is refused. For Stripe, the webhook endpoint also listens to **charge.dispute.created** and **charge.refunded**: a payment the provider reverses (a refund or a dispute) is then marked reversed, and you correct the member's balance. Choose **refund.created**, **refund.updated**, **refund.failed**, **charge.dispute.updated**, **charge.dispute.closed**, **charge.dispute.funds_withdrawn** and **charge.dispute.funds_reinstated** as well: each refund and each dispute is then kept with its own amount, and a payment stands again when its refund failed or its dispute was won. An endpoint that sends only the first two goes on working. The overview says how many of them nobody has explained yet: see [Refunds, disputes and fees](help:user.money.payments.reported).
 
 An installation that only rehearses payments can set `DESKILO_ALLOW_TEST_PAYMENTS=true` in the environment of its functions, so that orders open under test keys and test-mode events are processed; it must never be set on an installation that takes real payments.
 
 Secrets are stored on the server and never shown again. A saved one reads **Set — leave blank to keep**; type a new value to replace it.
+
+### Refunds, disputes and fees
+
+**Audience:** Billing administrator · Owner
+
+A payment provider reported something about an online payment afterwards. You want to see how much of the payment is still there.
+
+![](assets/help/images/user-money-payments-reported.en.b424f8897.jpg)
+
+**Steps**
+
+1. Open [Payments received](app:/money/payments). **Say what these were** lists what nobody has explained yet.
+2. Tap **All refunds, disputes and fees** to see every payment the provider reported on, and tap one.
+3. Read what was paid, each report with its day and its amount, and what is left.
+4. Tap **Say what it was**, as described in [Say what a refund or a dispute was](help:user.money.payments.say-what).
+
+**Good to know**
+
+- A **Refund** is money the provider gave back to the customer. A **Dispute at the bank** means the customer asked the bank for the money back: until the bank decides, the amount counts as gone.
+- A refund that failed or a dispute that was won changes nothing: the payment stands.
+- **A fee of the payment provider** is your cost. It does not lessen what the customer paid.
+- If the provider did not report an amount, the page says that what is left is not known.
+
+**See also:** [Say what a refund or a dispute was](help:user.money.payments.say-what) · [The payment provider](help:user.money.payments.provider)
+
+### Say what a refund or a dispute was
+
+**Audience:** Billing administrator · Owner
+
+You want the next person who opens the payment to know why the money went back.
+
+![](assets/help/images/user-money-payments-say-what.en.b424f8897.jpg)
+
+**Steps**
+
+1. On the page of the payment, tap **Say what it was**.
+2. Choose **A credit note**, **A refund recorded here**, **A fee of the payment provider** or **Something else, in your own words**.
+3. Answer **Does the customer owe this money again?** For a fee, this is not asked.
+4. Tap **Save**.
+
+**Good to know**
+
+- **Yes, the customer owes it again** does nothing by itself: no booking, no invoice, no message. To ask for the money again, tap **Write a new invoice** on the page of the payment; a text for the line stands ready beside it.
+- You can tap **Change the answer** at any time. Earlier answers stay readable.
+- If the money comes back and is taken again later, you are asked again. If you lose a dispute that you have already explained, your answer stays: check then whether it is still right.
+- Customers see the refunds and disputes of their own payments and what is left, never your answer.
+
+**See also:** [Refunds, disputes and fees](help:user.money.payments.reported)
 
 ### Scheduled expenses
 

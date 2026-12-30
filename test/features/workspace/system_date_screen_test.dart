@@ -28,8 +28,18 @@ class _Server extends DemoWorkspaceClockRepository {
   @override
   Future<WorkspaceClock> read(String workspaceId) async {
     if (readFailure case final failure?) Error.throwWithStackTrace(failure, StackTrace.current);
-    return super.read(workspaceId);
+    final c = await super.read(workspaceId);
+    return _stands && c.daysLeft == stopsAt ? _stopped(c) : c;
   }
+
+  /// A day was tried and stopped; every later read says so until it is repaired.
+  bool _stands = false;
+
+  /// [c] with the day that stopped.
+  WorkspaceClock _stopped(WorkspaceClock c) => WorkspaceClock(
+    workspaceId: c.workspaceId, revision: c.revision, timezone: c.timezone, now: c.now, realNow: c.realNow, chosenAt: c.chosenAt,
+    daysLeft: c.daysLeft, mayChange: true, stopped: (day: '2026-08-03', job: 'deskilo-session-attendance', code: DkCode.dkt06, reason: DkCode.dkg07),
+  );
 
   @override
   Future<WorkspaceClock> choose(String workspaceId, DateTime local, {required int revision, bool runs = false, ClockHour? hour}) {
@@ -42,10 +52,8 @@ class _Server extends DemoWorkspaceClockRepository {
     runs++;
     final c = await read(workspaceId);
     if (c.daysLeft != stopsAt) return super.runDay(workspaceId);
-    return WorkspaceClock(
-      workspaceId: c.workspaceId, revision: c.revision, timezone: c.timezone, now: c.now, realNow: c.realNow, chosenAt: c.chosenAt,
-      daysLeft: c.daysLeft, mayChange: true, stopped: (day: '2026-08-03', job: 'deskilo-billing-invoices', code: DkCode.dkt06),
-    );
+    _stands = true;
+    return _stopped(c);
   }
 }
 
@@ -70,13 +78,16 @@ Future<void> _pump(WidgetTester tester, _Server server, Widget child, {bool narr
   await tester.pumpAndSettle();
 }
 
-/// Presses what carries [key], wherever it stands on the page.
-Future<void> _press(WidgetTester tester, String key) async {
-  await tester.ensureVisible(find.byKey(ValueKey(key)));
+/// Presses what [finder] finds, wherever it stands on the page.
+Future<void> _tap(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
   await tester.pumpAndSettle();
-  await tester.tap(find.byKey(ValueKey(key)));
+  await tester.tap(finder);
   await tester.pumpAndSettle();
 }
+
+/// Presses what carries [key].
+Future<void> _press(WidgetTester tester, String key) => _tap(tester, find.byKey(ValueKey(key)));
 
 String _text(WidgetTester tester, String key) => tester.widget<Text>(find.byKey(ValueKey(key))).data!;
 
@@ -102,11 +113,25 @@ void main() {
     await _press(tester, 'system-date-next-day');
     await _press(tester, 'system-date-next-day');
     await _press(tester, 'system-date-apply');
+    expect(_text(tester, 'system-date-stopped'), contains('This job stopped: Close the attendance of past classes.'));
+    expect(_text(tester, 'system-date-why'), startsWith('A rule of the app refused what the job wanted to write.'));
+    expect(find.text('Code for support: DKT06 · DKG07'), findsOneWidget);
     expect((await server.read('w')).dated, isFalse); // another business is untouched
     server.stopsAt = null;
     await _press(tester, 'system-date-go-on');
     expect(find.byKey(const ValueKey('system-date-go-on')), findsNothing);
     expect(find.byKey(const ValueKey('system-date-apply')), findsOneWidget);
+  });
+
+  testWidgets('for an earlier day it says what the pages show of the time before the business existed', (tester) async {
+    await _pump(tester, _Server(), const SystemDateScreen());
+    await _press(tester, 'system-date-next-day');
+    expect(find.byKey(const ValueKey('system-date-before')), findsNothing);
+    for (final part in [find.byTooltip('Select date'), find.byTooltip('Previous month'), find.text('15'), find.text('OK')]) {
+      await _tap(tester, part);
+    }
+    expect(_text(tester, 'system-date-before'), 'For the days before the business was created, lists stay empty and figures show nothing or zero.');
+    expect(_text(tester, 'system-date-will'), 'No day is run, and nothing is made.');
   });
 
   testWidgets('a time that comes twice is asked about, and the picked date stays', (tester) async {

@@ -69,17 +69,35 @@ Map<String, Object?> _rows(int n) {
           'created_datetime': '2026-12-0${id.substring(2)}T08:00:00Z'.replaceFirst('-00T', '-09T'),
         },
     ],
-    'payment_intents': each(n, (i) => {
-      'id': 'pay-$i',
-      'member_id': 'm-1',
-      'provider': 'stripe',
-      'order_id': 'o-$i',
-      'period': '2026-12',
-      'amount_cents': 500,
-      'status': 'reversed',
-      'created_at': '2026-12-01T08:00:00Z',
-      'reversed_at': '2026-12-0${i + 1}T08:00:00Z',
-    }),
+    // one payment: its records are counted, never the payment, and one that was explained is not counted
+    'payment_adjustments_v1': [
+      if (n > 0)
+        {
+          'id': 'pay-1',
+          'member_id': 'm-1',
+          'provider': 'stripe',
+          'reference': 'PAY-1',
+          'amount_cents': 5000,
+          'currency': 'EUR',
+          'status': 'reversed',
+          'created_at': '2026-12-01T08:00:00Z',
+          'finances': true,
+          'records': [
+            ...each(n, (i) => {
+              'id': 'rec-$i',
+              'kind': 'refund',
+              'state': 'done',
+              'amount_cents': 500,
+              'currency': 'EUR',
+              'day': '2026-12-0${i + 1}T08:00:00Z',
+              'reported_at': '2026-12-09T08:00:00Z',
+              'holds': true,
+              'waits': true,
+            }),
+            {'id': 'rec-said', 'kind': 'fee', 'state': 'done', 'reported_at': '2026-12-01T09:00:00Z', 'waits': false},
+          ],
+        },
+    ],
     'purchase_approval_page_v1': {'count': n, 'version': 'v', 'rows': <Object?>[], 'next': null},
     'provider_settlement_reviews': [
       ...each(n, (i) => {'id': 'rev-$i', 'settlement_id': 's-$i', 'reason': 'costs_changed'}),

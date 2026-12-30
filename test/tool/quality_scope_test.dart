@@ -88,7 +88,11 @@ void main() {
       ),
       'a deleted test file still selects its shard by rule': (
         ['test/features/stock/gone_test.dart'],
-        'gate,rest',
+        'gate,reservations',
+      ),
+      'role walks and session tests select their new shards together': (
+        ['test/ux/role_walk_new_test.dart', 'test/features/sessions/x_test.dart'],
+        'gate,gate2,reservations',
       ),
       'a lib file selects the tests that import it transitively': (
         ['lib/features/money/b.dart'],

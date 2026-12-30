@@ -47,6 +47,9 @@ enum SurfaceSubject {
   managed,
   owner,
   coOwner,
+
+  /// Named co-owner, and not active yet.
+  appointed,
   self,
   selfKiosk;
 
@@ -67,6 +70,7 @@ const surfaceSwitches = [
   'coOwner',
   'roleAssignment',
   'priceNegotiations',
+  'qrBadges',
 ];
 
 /// The id of each action by the key it is drawn under on the sheet.
@@ -148,7 +152,11 @@ Member subjectRecord(SurfaceSubject subject) => Member(
   isAdmin: subject == SurfaceSubject.owner || subject == SurfaceSubject.coOwner,
   isOwner: subject == SurfaceSubject.owner,
   isKiosk: subject == SurfaceSubject.kiosk,
-  coOwner: subject == SurfaceSubject.coOwner ? CoOwnerStatus.active : CoOwnerStatus.none,
+  coOwner: switch (subject) {
+    SurfaceSubject.coOwner => CoOwnerStatus.active,
+    SurfaceSubject.appointed => CoOwnerStatus.passive,
+    _ => CoOwnerStatus.none,
+  },
   status: switch (subject) {
     SurfaceSubject.pending => MemberStatus.pending,
     SurfaceSubject.paused => MemberStatus.paused,

@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/payment_intent.dart';
 import '../../domain/payment_provider.dart';
@@ -78,6 +80,11 @@ class OnlinePaymentStatusCard extends StatelessWidget {
                 PaymentIntentStatus.unknown => l10n.payOnlinePendingTitle,
               }),
               subtitle: Text(_detail(l10n, intent, currency)),
+              // what the provider reported stands on the page of the payment
+              onTap: intent.state == PaymentIntentStatus.reversed
+                  ? () => context.push(Routes.moneyOnlinePayment(intent.id))
+                  : null,
+              trailing: intent.state == PaymentIntentStatus.reversed ? const Icon(Icons.chevron_right) : null,
             ),
         ],
       ),

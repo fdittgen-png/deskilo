@@ -125,8 +125,8 @@ List<Widget> _memberManagedTiles(MemberPageContext c) {
   ];
 }
 
-/// The owner pauses or reactivates the member and, without role
-/// assignment, makes them an administrator or a member again.
+/// Whoever manages the members pauses or reactivates this one; without role assignment, the owner makes them an
+/// administrator or a member again.
 List<Widget> _memberStandingTiles(MemberPageContext c) => <Widget>[
   ...memberActionRow(
     c,

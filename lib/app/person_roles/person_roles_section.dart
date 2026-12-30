@@ -30,6 +30,7 @@ import '../../features/money/presentation/widgets/supplier_party_member_card.dar
 import '../../features/sessions/presentation/session_practitioners_screen.dart';
 import '../../features/sessions/providers/session_providers.dart';
 import '../../features/workspace/domain/member.dart';
+import '../../features/workspace/providers/business_date_provider.dart';
 import 'person_roles.dart';
 
 /// The roles of the person [who]. On the record of a customer [customer] is that record and [onEdit] opens its form, null
@@ -114,7 +115,7 @@ class PersonRolesSection extends ConsumerWidget {
   /// a customer it leads to the page of the member.
   Widget? _membership(BuildContext context, WidgetRef ref, PersonRoles roles, {required bool runs, required bool left}) {
     if (!runs && !left) return null;
-    final l10n = context.l10n;
+    final l10n = context.l10n, joined = roles.member?.joinedAt;
     final onRecord = customer != null;
     return _line(
       key: ValueKey(switch ((runs, onRecord)) {
@@ -125,7 +126,7 @@ class PersonRolesSection extends ConsumerWidget {
       icon: Icons.badge_outlined,
       title: runs && onRecord ? l10n.billingCustomerMemberIs : l10n.personRoleMember,
       when: runs
-          ? _days(context, roles.member?.joinedAt, null)
+          ? _days(context, joined == null ? null : ref.watch(businessDateOfProvider)(joined), null)
           : wasMemberText(context, customer?.wasMember ?? (until: roles.facts?.leftOn)),
       onTap: onRecord && MoneyViewData.mayOpenMembers(ref)
           ? () => openMemberProfile(context, ref, memberId: who.personId)

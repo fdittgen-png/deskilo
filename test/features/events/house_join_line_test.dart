@@ -2,7 +2,7 @@
 //
 // #4008 — a join from another house of the organisation says where the
 // person comes from, and whether this house's welcome decided it; any other
-// join reads as before.
+// join names the person, so that two requests that wait never read the same.
 import 'package:deskilo/core/i18n/money_format.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/presentation/event_lines.dart';
@@ -41,8 +41,8 @@ void main() {
       );
       expect(
         _line(en, const {}),
-        isNot(contains('Atelier du Marché')),
-        reason: 'a join with a code reads as before',
+        'New member: Bruno',
+        reason: 'who asks with a code is named',
       );
     },
   );
