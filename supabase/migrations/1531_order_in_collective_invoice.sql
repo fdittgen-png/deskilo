@@ -215,4 +215,4 @@ select pg_temp.patch('public.kpi_overdue_receivables(uuid,text,text)', array[arr
 select pg_temp.patch('public.my_businesses_summary_v1()', array[array[
   $a$i.kind <> 'settlement' and i.total_cents > 0$a$, $n$i.settled_by_invoice_id is null and i.total_cents > 0$n$]]);
 
-select public.set_deskilo_schema_version(1530);
+select public.set_deskilo_schema_version(1531);
