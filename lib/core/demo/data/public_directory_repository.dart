@@ -4,6 +4,7 @@ import '../../../features/directory/domain/public_workspace.dart';
 import '../../public_network/public_network_codec.dart';
 import '../../public_network/public_network_negotiator.dart';
 import '../../public_network/public_network_operations.dart';
+import '../../text/collation.dart';
 
 /// #1847 — one in-memory directory behind all three interfaces: what the
 /// public reads, what the owner manages and what a participant asks.
@@ -60,16 +61,16 @@ class FakeDirectoryRepository
     });
   }
 
-  /// #3553 — a query finds a card by its name or by a published service's
-  /// name or category, as the server's search text does.
+  /// Whether [query] finds [w]: in its name, its address and the name and
+  /// category of each published service, with or without accents, as the
+  /// server's search text does.
   static bool _matches(PublicWorkspace w, String query) {
-    final q = query.toLowerCase();
-    return w.name.toLowerCase().contains(q) ||
-        w.services.any(
-          (s) =>
-              s.name.toLowerCase().contains(q) ||
-              (s.category?.toLowerCase().contains(q) ?? false),
-        );
+    final words = [
+      w.name,
+      w.text('address'),
+      for (final s in w.services) ...[s.name, ?s.category],
+    ];
+    return foldForSearch(words.join(' ')).contains(foldForSearch(query.trim()));
   }
 
   /// #2832 — origins whose installation predates the facet filters: they do
@@ -280,12 +281,18 @@ class FakeAccountContactRepository implements AccountContactRepository {
     return this.employed[member] ?? false;
   }
 
+  /// The accounts whose name holds [query], with or without accents; nobody
+  /// for fewer than two letters, as on the server.
   @override
   Future<List<Map<String, dynamic>>> search(
     String query, {
     String? before,
-  }) async =>
-      people.where((p) => (p['name'] as String).contains(query)).toList();
+  }) async {
+    final typed = query.trim();
+    if (typed.length < 2) return [];
+    final words = foldForSearch(typed);
+    return people.where((p) => foldForSearch(p['name'] as String).contains(words)).toList();
+  }
   @override
   Future<List<ReachablePerson>> reachablePeople() async {
     if (failReachable) throw StateError('directory unavailable');
