@@ -252,10 +252,6 @@
   "@stockVariantsHint": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockVariantsAdd": "Aggiungere una variante",
-  "@stockVariantsAdd": {
-    "description": "#4169 the stock editors: a label or message"
-  },
   "stockVariantsNoDimensions": "Aggiungere prima una dimensione, come il colore o la taglia.",
   "@stockVariantsNoDimensions": {
     "description": "#4169 the stock editors: a label or message"

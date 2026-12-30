@@ -74536,15 +74536,115 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockVariantPrice => 'Prix propre (facultatif)';
 
   @override
-  String get stockVariantsAdd => 'Ajouter une variante';
+  String get stockVariantsFillCodes => 'Numéroter les codes-barres';
+
+  @override
+  String get stockVariantsFillPrices => 'Recopier le prix vers le bas';
+
+  @override
+  String stockVariantsFilled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes ont été remplies.',
+      one: '$count ligne a été remplie.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockVariantsFurther => 'Autres codes';
+
+  @override
+  String get stockVariantsGoesOff =>
+      'Sera désactivée à l’enregistrement, pas supprimée. Son stock et ses documents restent.';
 
   @override
   String get stockVariantsHint =>
       'Une variante est une valeur de chaque dimension, par exemple rouge et taille M. Le stock est tenu par variante.';
 
   @override
+  String stockVariantsMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Afficher $count lignes de plus',
+      one: 'Afficher $count ligne de plus',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get stockVariantsNoDimensions =>
       'Ajoutez d’abord une dimension, comme la couleur ou la taille.';
+
+  @override
+  String get stockVariantsNone =>
+      'Choisissez au moins une valeur et cochez au moins une combinaison.';
+
+  @override
+  String get stockVariantsNothingToFill =>
+      'Rien n’a été rempli. Saisissez une valeur dans la première ligne cochée ; les lignes vides en dessous la reprennent.';
+
+  @override
+  String get stockVariantsOff => 'Désactivée, pas supprimée';
+
+  @override
+  String get stockVariantsPasteCodes => 'Coller les codes-barres';
+
+  @override
+  String get stockVariantsPasteEmpty =>
+      'Il n’y a pas de texte à coller. Copiez d’abord la colonne dans votre tableur.';
+
+  @override
+  String stockVariantsPasteLeft(int count, String lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'La liste était trop courte pour $count lignes de plus : $lines.',
+      one: 'La liste était trop courte pour $count ligne de plus : $lines.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockVariantsPastePrices => 'Coller les prix';
+
+  @override
+  String stockVariantsPasteShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes cochées n’ont rien reçu.',
+      one: '$count ligne cochée n’a rien reçu.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockVariantsPasteWide =>
+      'Seules les deux premières colonnes ont été reprises, comme prix et code-barres.';
+
+  @override
+  String stockVariantsPasted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes ont été collées.',
+      one: '$count ligne a été collée.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stockVariantsTicked(String ticked, String all) {
+    return 'Cochées : $ticked sur $all. Seules les combinaisons cochées sont créées.';
+  }
+
+  @override
+  String stockVariantsTooMany(String combinations, String max) {
+    return 'Cela ferait $combinations combinaisons. Un article peut en avoir $max au plus. Choisissez moins de valeurs, ou créez deux articles, par exemple un par tissu.';
+  }
 
   @override
   String get stockWhenLabel => 'Quand';

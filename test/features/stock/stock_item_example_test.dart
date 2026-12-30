@@ -226,6 +226,7 @@ void main() {
     await _pause(tester);
     expect(asked['units'], isEmpty);
     await usesTap(tester, 'stock-item-use-variants');
+    await usesTap(tester, 'stock-variants-value-m');
     await _pause(tester);
     expect(asked, contains('variant'));
     await usesTap(tester, 'stock-item-use-keep');

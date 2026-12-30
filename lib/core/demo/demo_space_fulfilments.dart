@@ -5,6 +5,7 @@
 // (it reads them and changes none). Kessler Conseil's training engagement is done
 // before its invoice.
 import 'data/fake_service_fulfilments.dart';
+import 'data/money/demo_invoice_standing.dart' show demoPaidAnswer;
 import 'demo_fixture.dart';
 import 'demo_spaces.dart';
 import 'seed/demo_freelancer_seed.dart';
@@ -20,6 +21,10 @@ FakeServiceFulfilmentRepository demoServiceFulfilments(DemoFixture fixture, Demo
         quotes: stores.customerQuotes,
         invoices: () => fixture.space(key).money.invoices,
         matches: () => fixture.space(key).money.invoiceMatchesStore,
+        paidInCollective: (invoice) => switch (demoPaidAnswer(fixture.space(key).money, invoice)) {
+          (collected: true, :final cents, whole: _, givenUp: _, completedAt: _) => cents,
+          _ => null,
+        },
         hasCustomer: (id) => stores.billingCustomers.of(key.id).any((p) => p.subjectId == id),
         actor: () => fixture.actor.memberId,
         clock: () => fixture.seededAt,

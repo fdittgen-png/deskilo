@@ -112,7 +112,7 @@ class OneItemServer implements StockServiceCreator, StockConfigCommands, StockRe
   @override
   Future<StockSaved> saveVariants(String workspaceId, String itemId, {required List<StockVariant> variants, required int expectedRevision, required String requestId}) async =>
       _once('variants', requestId, '${[for (final v in variants) v.toJson()]}', expectedRevision, () {
-        kept = [for (final v in variants) StockVariant(id: v.id ?? 'v-${++_ids}', values: v.values, priceCents: v.priceCents, active: v.active, label: '')];
+        kept = [for (final v in variants) StockVariant(id: v.id ?? 'v-${++_ids}', values: v.values, priceCents: v.priceCents, active: v.active, label: '', codes: v.codes)];
         _put();
       });
 

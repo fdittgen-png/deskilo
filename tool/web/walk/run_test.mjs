@@ -269,6 +269,14 @@ await test('the amount before a label is the last one before it', () => {
 /** A node of a page as the driver reads it, in view and in the row at [y]. */
 const node = (text, y, more = {}) => ({ text, y, x: 0, width: 100, height: 20, role: 'button', shown: true, whole: true, ...more });
 
+await test('a field is found below the words above it, whatever is called the same further up', () => {
+  const field = (text, y) => node(text, y, { role: 'field' });
+  const all = [field('Barcode', 90), field('Barcode', 60), node('Ticked: 2 of 2.', 40, { role: '' }), field('Barcode', 10)];
+  assert.equal(fieldsOf(all, 'Barcode').length, 3);
+  assert.deepEqual(fieldsOf(all, 'Barcode', { below: 'Ticked: 2 of 2.' }).map((n) => n.y), [60, 90]);
+  assert.deepEqual(fieldsOf(all, 'Barcode', { below: 'Ticked: 9 of 9.' }), []);
+});
+
 await test('a control is found by its whole name first, by the name of a field with its value, and in its row', () => {
   const all = [node('Unit price', 0), node('Unit\npiece', 20), node('Unit', 40, { role: '' })];
   assert.equal(controlOf(all, 'Unit')[0].y, 20);

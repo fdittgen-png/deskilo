@@ -14,6 +14,7 @@ import '../domain/item_group_params.dart';
 import 'stock_item_form_at.dart';
 import 'stock_item_form_fields.dart' show stockTrackingFixedText;
 import 'stock_item_uses_draft.dart';
+import 'stock_variants_table.dart';
 
 /// The name of [use], as its row says it.
 String stockItemUseName(AppLocalizations l10n, StockItemUse use) => switch (use) {
@@ -162,8 +163,7 @@ class StockItemUsesSection extends StatelessWidget {
       StockItemUse.packs => uses.settings.packFields(context, refresh),
       StockItemUse.variants => [
         const FormGap.small(),
-        ...?uses.variants?.build(context, refresh),
-        ...uses.settings.sizeCodeFields(context, refresh, sizeOf: (id) => uses.stored.variants.where((v) => v.id == id).firstOrNull?.label),
+        if (uses.variants case final variants?) StockVariantsTable(draft: variants, refresh: refresh),
       ],
       StockItemUse.components => [const FormGap.small(), ...?uses.components?.build(context, refresh)],
     };
