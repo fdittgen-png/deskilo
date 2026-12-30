@@ -134,7 +134,7 @@ class DemoMeMeetings implements MeMeetingRepository {
   @override
   Future<List<MeMeetingPerson>> invitable(String query) async => [
     for (final p in _people())
-      if (p.name.toLowerCase().contains(query.toLowerCase())) p,
+      if (foldForSearch(p.name).contains(foldForSearch(query.trim()))) p,
   ];
 
   @override

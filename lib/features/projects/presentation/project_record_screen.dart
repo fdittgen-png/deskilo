@@ -52,6 +52,7 @@ import 'project_orders.dart';
 import 'project_overview_head.dart';
 import 'project_parts.dart';
 import 'project_people_shown.dart';
+import 'project_price_form.dart';
 import 'project_record_actions.dart';
 import 'project_words.dart';
 import 'project_work_list.dart';
@@ -348,7 +349,13 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen>
         },
         setBillable: project.closed
             ? null
-            : (e, {required billable}) => onEntry(w, 'billable', (acts) => acts.setBillable(w, e, billable: billable)),
+            : (e, {required billable}) {
+                if (!billable || !e.unpriced) {
+                  unawaited(onEntry(w, 'billable', (acts) => acts.setBillable(w, e, billable: billable)));
+                } else if (!busy && current) {
+                  unawaited(openProjectPrice(context, w, e));
+                }
+              },
         milestone: project.closed || !_parts.contains(ProjectTab.milestones)
             ? null
             : (e, known) => unawaited(openProjectEntryMilestone(context, w, e, known)),

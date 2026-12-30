@@ -150,7 +150,7 @@ class GuestPassRecords extends ConsumerWidget {
           label: l10n.guestPassHolder,
           flex: 3,
           hideable: false,
-          sortKey: (p) => holder(p).toLowerCase(),
+          sortKey: holder,
           cell: (_, p) => Text(holder(p), overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(

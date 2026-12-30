@@ -362,6 +362,9 @@ const Map<String, String> _notExported = {
       '#2380 — the record of a match of money in undone: it names a bank line, '
           'an invoice, a payment credit and two events of this server, which are '
           'exported or kept themselves',
+  'ledger_charge_moves':
+      'the record of a charge put onto the next bill: it names three ledger entries, their person and who did it, and the '
+          'entries themselves are exported',
   'ledger_credit_moves':
       '#2380 — the record of a payment credit moved to another member: it names '
           'two ledger entries, a reversal and two members of this server, which '

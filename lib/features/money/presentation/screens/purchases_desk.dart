@@ -360,7 +360,7 @@ class _PurchasesTable extends StatelessWidget {
           label: l.purchasesSupplier,
           flex: 4,
           hideable: false,
-          sortKey: (r) => r.supplier.toLowerCase(),
+          sortKey: (r) => r.supplier,
           // the one column that is always there, in a narrow window and beside an open bill too, so the mark never goes with it
           cell: (context, r) => _marked(r, _supplierText(context, l, r, suppliersRead)),
         ),
@@ -369,7 +369,7 @@ class _PurchasesTable extends StatelessWidget {
           label: l.servicesCategory,
           staysBeside: false,
           flex: 3,
-          sortKey: (r) => _categoryText(l, r.doc).toLowerCase(),
+          sortKey: (r) => _categoryText(l, r.doc),
           cell: (_, r) => Text(_categoryText(l, r.doc), overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(
@@ -377,7 +377,7 @@ class _PurchasesTable extends StatelessWidget {
           label: l.billStateColumn,
           staysBeside: false,
           flex: 4,
-          sortKey: (r) => billStateWord(l, r.state, doc: r.doc).toLowerCase(),
+          sortKey: (r) => billStateWord(l, r.state, doc: r.doc),
           cell: (_, r) => _stateMark(l, r),
         ),
         RecordColumn(

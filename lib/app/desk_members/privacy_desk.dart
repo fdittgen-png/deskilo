@@ -97,7 +97,7 @@ class PrivacyDesk extends ConsumerWidget {
           label: l.privacyRequestsColWho,
           flex: 3,
           hideable: false,
-          sortKey: (r) => (names[r.memberId] ?? '').toLowerCase(),
+          sortKey: (r) => names[r.memberId] ?? '',
           cell: (_, r) =>
               Text(names[r.memberId] ?? '', overflow: TextOverflow.ellipsis),
         ),

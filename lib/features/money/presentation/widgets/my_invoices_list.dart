@@ -317,6 +317,7 @@ class MyInvoicesTable extends ConsumerWidget {
           flex: 2,
           hideable: false,
           sortKey: (i) => i.number,
+          sortsAsWritten: true,
           cell: (_, i) => Text(i.number),
         ),
         RecordColumn(

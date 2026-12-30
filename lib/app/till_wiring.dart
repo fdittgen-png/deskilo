@@ -20,6 +20,7 @@ import '../core/text/collation.dart' show compareNames;
 import '../core/time/clock.dart';
 import '../features/money/data/secure_offline_store.dart';
 import '../features/money/data/supabase_counter_book.dart';
+import '../features/money/data/supabase_counter_hanging.dart';
 import '../features/money/data/supabase_counter_offline.dart';
 import '../features/money/data/supabase_counter_till.dart';
 import '../features/money/data/supabase_dsfinvk.dart';
@@ -36,6 +37,7 @@ import '../features/money/domain/till_drawer.dart';
 import '../features/money/providers/billing_customer_names.dart' show billingCustomersReadableProvider;
 import '../features/money/providers/billing_customer_providers.dart' show billingCustomersProvider;
 import '../features/money/providers/counter_book_providers.dart';
+import '../features/money/providers/counter_hanging_providers.dart';
 import '../features/money/providers/money_providers.dart' show servicesProvider;
 import '../features/money/providers/till_drawer_providers.dart';
 import '../features/money/providers/till_invoice_payment_providers.dart';
@@ -45,6 +47,7 @@ import '../features/money/providers/till_printer_providers.dart';
 import '../features/money/providers/till_providers.dart';
 import '../features/money/providers/till_second_person_providers.dart';
 import '../features/money/providers/usb_link_providers.dart';
+import '../features/money/providers/use_catalogue_providers.dart' show useCatalogueProvider;
 import '../features/sessions/providers/session_product_providers.dart' show sessionProductsProvider;
 import '../features/stock/presentation/stock_nfc_button.dart';
 import '../features/workspace/domain/member.dart';
@@ -147,26 +150,37 @@ final Override tillSellingPlaceFromApp = tillSellingPlaceOfferedProvider.overrid
   (ref) => ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockManagement),
 );
 
-/// #4578 -- the studio's passes at the till: each active session product the business sells as a till catalogue item,
-/// named by the product and priced as its item, while the session passes are on. Selling one activates what the customer
-/// holds when the receipt is final (#3633, 1077); the server refuses a pass sold without a customer.
+/// The passes at the till: each active session product, carnet or day package the business sells as a till catalogue item,
+/// named by the pass and priced as its item, whether the item is kept in stock or not. Selling one hands the customer what
+/// they hold when the receipt is final; the server refuses a pass sold without a customer.
 final Override tillPassKeysFromApp = tillPassKeysProvider.overrideWith((ref, workspaceId) {
-  if (!ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionPasses)) return const [];
+  final on = ref.watch(enabledFeaturesSyncProvider);
+  final classes = on.contains(WorkspaceFeature.sessionPasses), catalogue = on.contains(WorkspaceFeature.useCatalogue);
+  if (!classes && !catalogue) return const [];
   // Kept while a re-read fails, as the till's prices (till_route.dart), and only the items of this business.
   final items = {
     for (final s in [...?ref.watch(servicesProvider).value])
       if (s.workspaceId == workspaceId) s.id: s,
   };
+  final named = [
+    if (classes)
+      for (final p in [...?ref.watch(sessionProductsProvider(workspaceId)).value])
+        if (p.active) (itemId: p.catalogueItemId, name: p.name),
+    // the class passes stand in the use catalogue too: only the carnets and the day packages are taken from it
+    if (catalogue)
+      for (final e in [...?ref.watch(useCatalogueProvider(workspaceId)).value])
+        if (e.active && e.takesTillKey) (itemId: e.catalogueItemId, name: e.name),
+  ];
   return [
-    for (final p in [...?ref.watch(sessionProductsProvider(workspaceId)).value])
-      if (p.catalogueItemId case final itemId? when p.active && (items[itemId]?.active ?? false))
-        TillKey(id: itemId, name: p.name, unit: '', grossMinor: items[itemId]!.priceCents),
+    for (final n in named)
+      if (n.itemId case final itemId? when items[itemId]?.active ?? false)
+        TillKey(id: itemId, name: n.name, unit: '', grossMinor: items[itemId]!.priceCents),
   ];
 });
 
-/// #4578 -- a till layout may hold the studio's passes while the session passes are on.
+/// A till layout may hold the passes while the session passes or the use catalogue are on.
 final Override tillPassesOfferedFromApp = tillPassesOfferedProvider.overrideWith(
-  (ref) => ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionPasses),
+  (ref) => ref.watch(enabledFeaturesSyncProvider).any(const {WorkspaceFeature.sessionPasses, WorkspaceFeature.useCatalogue}.contains),
 );
 
 /// #4367 -- how this business counts its drawer, read from its settings (the registry default stands where it set nothing).
@@ -320,6 +334,11 @@ final Override tillInvoicePaymentFromApp = tillInvoicePaymentPortProvider.overri
 /// The till asks a second person on the same server.
 final Override tillSecondPersonFromApp = tillSecondPersonPortProvider.overrideWith(
   (ref) => SupabaseTillSecondPerson(ref.watch(selectedWorkspaceClientProvider)),
+);
+
+/// The paid sales without a receipt on the same server.
+final Override counterHangingPortFromApp = counterHangingPortProvider.overrideWith(
+  (ref) => SupabaseCounterHanging(ref.watch(selectedWorkspaceClientProvider)),
 );
 
 final Override counterBookPortFromApp = counterBookPortProvider.overrideWith(

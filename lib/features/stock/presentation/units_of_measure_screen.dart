@@ -159,7 +159,7 @@ class _Units extends StatelessWidget {
           label: l10n.measureUnitNameField,
           flex: 3,
           hideable: false,
-          sortKey: (u) => measureUnitName(l10n, u).toLowerCase(),
+          sortKey: (u) => measureUnitName(l10n, u),
           cell: (_, u) => Text(measureUnitName(l10n, u), overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(

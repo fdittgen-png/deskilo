@@ -109,7 +109,7 @@ class FeaturesTable extends StatelessWidget {
           label: l.featuresColFeature,
           flex: 3,
           hideable: false,
-          sortKey: (e) => featureName(l, e.feature).toLowerCase(),
+          sortKey: (e) => featureName(l, e.feature),
           cell: (_, e) => Wrap(
             spacing: AppSpacing.sm,
             crossAxisAlignment: WrapCrossAlignment.center,

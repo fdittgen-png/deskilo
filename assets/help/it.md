@@ -3235,7 +3235,8 @@ Vuole vedere ciò che lo spazio deve ancora e registrare ciò che è stato pagat
 **Passaggi**
 
 1. In **Acquisti**, apra la scheda **Da pagare**, oppure apra [Cassa](app:/money/cash) e tocchi **Da pagare**.
-2. Legga **Dovuto ai fornitori** per le fatture approvate e **Dovuto ai soci** per i rimborsi delle ricevute approvate.
+2. Legga **Dovuto ai fornitori** per le fatture approvate e **Dovuto ai soci** per i rimborsi delle ricevute approvate. La scadenza più vecchia viene per prima, e il totale conta tutto ciò che è aperto. Un acquisto pagato in parte mostra quanto resta accanto all'importo intero.
+   - **Pagato**, più sotto, apre gli acquisti già pagati, l'ultimo per primo, ognuno con il suo giorno di pagamento.
 3. Tocchi **Registra pagamento** su una riga. Inserisca l'**Importo pagato**, la data (**Pagato il**), il **Metodo** e, se vuole, un **Riferimento (facoltativo)**.
 4. Per un socio che deve anche denaro allo spazio, tocchi invece **Compensa con una fattura**. Scelga la **Fattura**: il credito salda quella fattura aperta invece di essere pagato.
 5. Per applicare una nota di credito del fornitore, tocchi **Applica alla sua fattura** sulla nota di credito. Per inserirne una, veda [Registrare la nota di credito di un fornitore](help:user.money.purchases.credit-note).
@@ -3243,7 +3244,7 @@ Vuole vedere ciò che lo spazio deve ancora e registrare ciò che è stato pagat
 **Da sapere**
 
 - Registri solo il denaro effettivamente pagato. Il pagamento è dichiarato da Lei; la banca non lo conferma.
-- Un pagamento errato non viene mai cancellato. Tocchi **Storna** e indichi il motivo. Un pagamento già applicato a una fattura non può essere stornato.
+- Un pagamento errato non viene mai cancellato. Apra **Pagato** e tocchi l'acquisto. Tocchi **Storna** e indichi il motivo. Un pagamento già applicato a una fattura non può essere stornato. L'acquisto torna allora tra quelli aperti.
 - Una compensazione mantiene le vendite e l'IVA della fattura; ne spiega solo il pagamento.
 - Una nota di credito si applica a una fattura approvata dello stesso fornitore, anche in sospeso o pagata, e non storna mai più di quanto la fattura ha addebitato. Ciò che supera l'importo aperto glielo deve il fornitore: veda [A che punto è una fattura fornitore](help:user.money.purchases.bill-state). La applica una persona diversa da chi l'ha registrata, e una persona diversa dal membro a cui è dovuto paga, compensa o storna un rimborso, salvo che nessun altro possa o che l'importo sia sotto quello dell'impostazione **Una sola persona può approvare una fattura sotto**. Questo importo è nella valuta dello spazio; un rimborso o una nota di credito in un'altra valuta conta al cambio che un'altra persona ha registrato per esso.
 - Nelle impostazioni dello spazio, **Una seconda persona registra i pagamenti a partire da** significa che un pagamento di almeno quell'importo non può essere registrato dalla persona che ha approvato la fattura che paga. Un importo in un'altra valuta conta al cambio che un'altra persona ha registrato per esso; altrimenti un'altra persona registra il pagamento. 0 disattiva la regola. Se chi ha approvato è l'unica persona che può registrare pagamenti, lo registra, e ciò resta negli eventi.
@@ -3618,7 +3619,7 @@ Tutto ciò che un cliente acquista per usare l'azienda è su una sola pagina: gl
 2. Apra **Impostazioni**, poi **Dati di base**, poi **Catalogo di abbonamenti e carnet**. **Abbonamenti**, **Carnet** e **Usi singoli** elencano ciò che è offerto; **Non più offerti** elenca il resto.
 3. Tocchi un carnet o un abbonamento dello studio per modificarlo qui; **Aggiungi un prodotto** ne crea uno, il pulsante di archivio smette di offrirlo e **Offrire di nuovo** lo rimette in vendita. Le quote e le fasce tariffarie, i carnet, i pacchetti di giorni e i pass ospite aprono ancora la pagina in cui si modificano.
 4. Nella scheda di un membro, **Ciò che possiede** mostra l'abbonamento in corso e gli usi che gli restano in ogni unità.
-5. Con la cassa attiva, il pulsante di cassa di un carnet o di un pacchetto di giorni indica l'articolo di cassa che lo vende. Vendere quell'articolo alla cassa dà al cliente il carnet o le mezze giornate in più del mese; uno scontrino corretto le riprende.
+5. Con la cassa attiva, il pulsante di cassa di un carnet o di un pacchetto di giorni indica l'articolo di cassa che lo vende. Vendere quell'articolo alla cassa dà al cliente il carnet o le mezze giornate in più del mese; uno scontrino corretto le riprende. Il tasto c'è, che l'articolo sia gestito a magazzino o no. Non si fa uno scontrino da 0,00, quindi la cassa non vende carnet né pass per le lezioni a 0,00: chi emette le fatture li consegna dalla pagina della persona, senza addebito. Un membro non può acquistare un pacchetto di giorni senza prezzo; può usare **Richiedi mezze giornate extra** in **Le mie finanze**, e la Sua attività decide.
 
 **Da sapere**
 
@@ -5397,6 +5398,15 @@ Incassa con carta al banco, oppure una vendita va rettificata dopo, e vuole vede
 
 **Incassare con carta** chiede il totale al terminale; la risposta del terminale decide la vendita: **Accettata** la conclude, **Rifiutata** lascia il carrello da pagare in altro modo e **Nessuna risposta** lascia la vendita sotto **In attesa della risposta della carta** negli **Scontrini di cassa** (si aprono con **Scontrini** dalla cassa), dove la carta non viene mai richiesta di nuovo. Chi può vedere le finanze registra ciò che il terminale ha mostrato e la vendita viene conclusa una sola volta.
 
+**La vendita è controllata prima della carta.** La cassa guarda le giacenze, i prezzi e se la cassa è aperta prima di interrogare il terminale. Se qualcosa lo impedisce, il carrello resta com'è, la cassa dice perché e nessuno avvicina una carta al terminale.
+
+**La carta ha pagato e non c'è ancora uno scontrino.** La cassa mostra allora **La carta ha pagato** con l'importo e conserva la vendita: non addebiti di nuovo la carta. **Concludere la vendita** fa lo scontrino, e **Cliente successivo** lascia avanzare la fila. Negli **Scontrini di cassa** una vendita così sta in cima sotto **Pagato con carta, ancora senza scontrino**:
+
+- **Concludere la vendita** fa lo scontrino per l'importo pagato dalla carta, anche se la merce nel frattempo è stata venduta altrove. Se la carta ha pagato solo una parte, prima si incassa il resto.
+- **Restituire il pagamento con carta** chiude la vendita senza scontrino. DesKilo non muove denaro: restituisca prima l'importo al terminale, poi inserisca il **Riferimento sulla ricevuta del terminale**. Una seconda persona approva dove la Sua attività lo chiede.
+
+Se una delle due vie ora non è possibile, al suo posto c'è il motivo, con cosa fare.
+
 Gli **Scontrini di cassa** elencano ciò che la cassa ha fatto. **Rettificare questa vendita** emette una rettifica come nuovo scontrino che cita l'originale, per la quantità di ogni riga indicata (al massimo quanto resta alla riga) con un **Motivo**. **Restituire denaro** restituisce l'importo di una rettifica (al massimo quanto accredita) e la merce ripresa viene registrata su di essa; nulla viene mai restituito due volte.
 
 **Una seconda persona per un rimborso.** La Sua attività può chiedere che un'altra persona approvi il denaro restituito: in **Seconda persona per un rimborso**, nelle impostazioni, c'è **Mai** (finché nessuno sceglie altro), **Sempre** oppure **Oltre il limite**, con l'importo in **Limite di rimborso senza seconda persona**. Conta tutto ciò che è stato restituito per la stessa vendita, con tutte le correzioni, e per il pagamento di una fattura restituito, tutto ciò che è stato restituito alla cassa per quella fattura. La cassa apre allora l'approvazione: scelga chi approva, e quella persona inserisce il proprio PIN su questo dispositivo. Il rimborso prosegue subito. **Annulla** lascia il rimborso aperto con tutto ciò che ha inserito. Sono proposte solo le persone che possono registrare pagamenti in uscita, e mai Lei; dopo più PIN errati le loro approvazioni restano bloccate per un po'. Se nessun altro può approvare, Lei prosegue da solo, e il registro delle attività e la traccia di controllo lo indicano. Una cassa senza connessione non restituisce denaro: il rimborso attende che torni in linea.
@@ -5513,6 +5523,8 @@ Se la merce è uscita con una consegna di un ordine che accetta ancora consegne,
 - Un reso o una correzione non supera mai ciò che consente il movimento che annulla, quante volte sia inviato.
 - Non fa alcun pagamento, rimborso o nota di credito: se c’è di mezzo del denaro, lo corregga nella fattura o nel pagamento al fornitore.
 - Inviare di nuovo lo stesso modulo dopo una risposta persa lo registra una sola volta.
+
+**Merci da contare.** Quando una vendita già pagata con carta ha preso merce che non risultava in magazzino, l'articolo compare sopra i conteggi sotto **Merci da contare**: quanto, in quale posto, su quale scontrino e perché. **Conta** apre il conteggio di quell'articolo in quel posto. Dopo il conteggio la riga scompare; senza merce simile la sezione non è mostrata.
 
 ### Conteggi ciclici
 
@@ -8582,6 +8594,7 @@ Vende qualcosa che non è un posto: un armadietto, la stampa, il caffè. Lo elen
 - Se qualcun altro ha modificato lo stesso campo di un servizio mentre Lei lo aveva aperto, nulla viene sovrascritto: il modulo indica sotto il campo che cosa è salvato ora e che cosa Lei ha visto, e Lei prende quel valore o tiene il Suo.
 - Un servizio che proviene da una scorta mostra quanti ne restano, oppure **Esaurito**.
 - Per registrarne uno per un membro, usi **Aggiungi un servizio** sulla sua pagina. Scelga il servizio e la quantità; il pulsante indica l'importo. Il mese è quello in corso; **Un altro mese** permette di tornare indietro.
+- Quando il mese è già fatturato, il modulo lo dice prima di salvare: «Già fatturato: gennaio. Questo andrà sulla fattura di febbraio.» La voce conserva il giorno in cui il servizio è stato preso, e quel giorno compare sulla fattura.
 - **Mostra sulla nostra pagina pubblica**: la pagina pubblica, la sua scheda in Scopri e la ricerca per servizio riportano i primi 12 servizi pubblici, nell'ordine dell'elenco dei servizi (categoria, poi nome). L'elenco indica quanti servizi sono pubblici e segnala quelli che la pagina non mostra.
 - **Condizioni di confronto**: una volta pubblico un servizio, indichi per cosa si intende il prezzo, cosa offre, per quante persone, chi può usufruirne e i costi aggiuntivi. I visitatori confrontano il suo prezzo con quello di un altro luogo solo se ognuna di queste condizioni è indicata, nella stessa valuta; una condizione lasciata su **Non indicato** mostra il servizio a sé, mai in classifica.
 
@@ -9922,6 +9935,8 @@ Il mese appena concluso ha clienti ancora da fatturare, e lei li fattura in una 
 - Un dato che manca alla sua attività è detto una sola volta, in alto, con un solo **Completa**; non si emette niente finché manca.
 - Ciò che non è stato fatto resta in **Da fare**, e **Riprova per queste** riprova senza emettere niente due volte.
 - Anche chi se n'è andato compare nell'elenco, con «Era membro fino a» e il mese, finché il suo ultimo mese non è fatturato. Che cosa si fattura per quel mese: [Terminare un'iscrizione](help:user.members.leaving).
+- **Ancora su nessuna fattura** compare sopra l’elenco solo finché qualcosa di accettato dopo l’invio di una fattura non è su nessuna. **Metti sulla fattura di** con il mese lo fa per una voce, e un pulsante per tutte quelle sicure. Il giorno resta, e niente viene fatturato due volte.
+- Una voce **Da controllare** è forse già sulla fattura del suo mese: guardi prima quella fattura. Quando un tocco non basta, la riga dice perché: per chi se n’è andato non arriveranno altre fatture, oppure la contabilità di quel giorno è chiusa.
 - **Vedi la proforma** mostra la fattura di un cliente prima che esista.
 
 **Vedi anche:** [La schermata Fatturazione](help:user.invoicing.hub) · [Pagare una nota di credito](help:user.invoicing.refunds)
@@ -9988,7 +10003,7 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 - **Una prenotazione senza progetto.** Una prenotazione che attendeva una decisione, o che non è potuta entrare nel progetto, figura in **Prenotazioni senza progetto**. **Collega questa prenotazione al progetto** crea il suo evento, una volta sola anche se lo chiede più volte.
 - **Già occupato?** Se inserisce un evento a un'ora in cui quella persona ha altro lavoro, il modulo indica **Anche previsto** con quel lavoro. È un avviso; può salvare comunque.
 - Nella scheda **Team**, **Aggiungi al team** inserisce un membro o un fornitore, con ciò che fa. Un fornitore non riceve per questo un account. Chi può ordinare apre un **Nuovo ordine di acquisto** dalla voce di un fornitore del team; il fornitore e il progetto sono già scelti.
-- **La tariffa di un membro.** Finché **Tempo dei membri** è attivo, i membri del team [registrano da sé il proprio tempo](help:user.invoicing.project-time). Nella scheda **Team**, **Imposta tariffa** dice a quale prezzo si fattura una loro ora. Senza tariffa un membro non può registrare tempo; una nuova tariffa vale solo per il tempo registrato da allora in poi.
+- **La tariffa di un membro.** Finché **Tempo dei membri** è attivo, i membri del team [registrano da sé il proprio tempo](help:user.invoicing.project-time). Nella scheda **Team**, **Imposta tariffa** dice a quale prezzo si fattura una loro ora. Senza tariffa il suo tempo conta nelle ore e non è fatturabile; una nuova tariffa vale solo per il tempo registrato da allora in poi.
 - **Il tempo in attesa.** Nella scheda **Lavoro**, **In attesa di una decisione** elenca il tempo dei membri che nessuno ha ancora accettato o che è stato loro restituito. Non conta in nessun totale e non arriva su nessuna fattura. Finché c'è tempo in attesa, il progetto non si può chiudere: chi può decidere lo accetta o lo rifiuta in [Eventi](app:/events).
 
 ![](assets/help/images/user-invoicing-project-waiting.it.b2f8d7b70.jpg)
@@ -9999,7 +10014,7 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 - **Ciò che non si spunta resta pronto** per la prossima fattura. Anche una riga tolta dalla bozza è di nuovo pronta. Nulla viene fatturato due volte.
 - **La fattura del fornitore viene preparata insieme.** Sotto il totale, una sola spunta crea una bozza di fattura per ogni fornitore il cui lavoro è spuntato, con una riga per voce. Senza questa spunta, la fattura si crea più tardi con **Creare la bozza** sulla voce.
 - Questa fattura aggiunge l'IVA, all'aliquota dell'ultima fattura di quel fornitore, altrimenti alla Sua aliquota ordinaria. Confrontarla con il documento prima di inviarla. Il progetto continua a contare il costo che Lei ha inserito, anche se la fattura riporta un altro importo. Il lavoro dei fornitori e le relative fatture si vedono solo con il permesso **Registrare le fatture dei fornitori**.
-- **Non fatturabile**, su un tempo o una vendita ancora da fatturare, li tiene fuori da ogni fattura; il loro costo conta comunque. **Fatturabile** annulla questa scelta. Quando il lavoro è in una bozza, nessuno dei due viene proposto.
+- **Non fatturabile**, su un tempo o una vendita ancora da fatturare, li tiene fuori da ogni fattura; il loro costo conta comunque. Anche il modulo del tempo lo offre, per le ore che lavora per l'azienda stessa: allora non chiede alcun prezzo. **Fatturabile** annulla questa scelta; per un tempo senza prezzo ne viene prima chiesto uno. Quando il lavoro è in una bozza, nessuno dei due viene proposto.
 - **Articoli in una vendita.** Se si tengono scorte, **Venduto dalle scorte**, nel modulo di una vendita, compila il nome, l'unità e il prezzo senza IVA di un'unità. È il prezzo fissato per il giorno della vendita: con un altro giorno viene richiesto di nuovo, a meno che Lei non abbia inserito il Suo. Gli articoli escono dalle scorte con la fattura.
 - **Chiudi progetto**, in alto nella panoramica, conclude il lavoro: non si può più aggiungere né fatturare nulla, e tutto resta leggibile. Finché c'è lavoro da fatturare o in una bozza, il progetto resta aperto e dice quanto ne manca: fatturarlo o segnarlo come **Non fatturabile**, emettere le bozze, poi chiudere. **Riapri** annulla la chiusura.
 - L'**Inizio** è oggi finché non lo si cambia. Indicare la **Fine** o una **Durata** in giorni, settimane o mesi: vale l'ultima inserita e calcola l'altra. Un nuovo inizio lascia la fine dov'è.
@@ -10041,7 +10056,7 @@ Senza cronometro, tocchi **Registra tempo** accanto a **Il mio tempo** e compili
 - **Solo su questo dispositivo.** Il cronometro resta sul dispositivo su cui l'ha avviato e continua anche con l'app chiusa. **Avvia** e **Interrompi** non richiedono la connessione; **Salva** sì.
 - **Scarti** rimuove per sempre un tempo che non ha salvato.
 - **Prima di salvare.** Nessun altro vede quel tempo, e non conta.
-- **Chi può registrare.** **Tempo** è nel menu finché **Tempo dei membri** è attivo in [Funzionalità](app:/features), per chi ha il diritto **Registrare il proprio tempo sui progetti**. Il modulo offre i progetti aperti il cui team La nomina. Se dice che manca la Sua tariffa, chieda a chi segue il progetto. Se emette Lei le fatture, non deve chiedere a nessuno: se nessun progetto aperto La nomina, **Aggiungimi** nella pagina La inserisce in uno con la Sua tariffa, oppure **Nuovo progetto** crea il primo. Se manca solo la tariffa, il modulo offre **Imposta tariffa**, e ciò che ha scritto o cronometrato resta.
+- **Chi può registrare.** **Tempo** è nel menu finché **Tempo dei membri** è attivo in [Funzionalità](app:/features), per chi ha il diritto **Registrare il proprio tempo sui progetti**. Il modulo offre i progetti aperti il cui team La nomina. Se lì non ha una tariffa, il modulo dice che questo tempo viene registrato come non fatturabile; chi segue il progetto può dargli un prezzo più tardi. Se emette Lei le fatture, non deve chiedere a nessuno: se nessun progetto aperto La nomina, **Aggiungimi** nella pagina La inserisce in uno con la Sua tariffa, oppure **Nuovo progetto** crea il primo. Se manca solo la tariffa, il modulo offre **Imposta tariffa** accanto a questa riga, e ciò che ha scritto o cronometrato resta.
 - **Una sala per il Suo lavoro.** **Prenota uno spazio** nella pagina **Tempo** apre la [pagina di prenotazione](help:user.reserve.book); la Sua prenotazione figura poi in **I miei incarichi**. **Collega questa prenotazione a un progetto** fa lo stesso per una prenotazione precedente. Il tempo che ne registra prende il giorno e gli orari dalla prenotazione.
 - **Che cosa rifiuta il modulo.** Un giorno che deve ancora venire, un giorno fuori dalle date del progetto e più di 24 ore in una voce. Lo dice al campo, prima di inviare qualcosa.
 - **Finché non è accettato.** In **Il mio tempo** dice **In attesa di una decisione**; **Ritira** lo restituisce a Lei. Anche un tempo rifiutato, o a cui nessuno risponde per sette giorni, torna a Lei: dice **Non conta ancora: lo corregga o lo rimuova**, con il motivo se è stato dato. Tocchi **Correggi e invia di nuovo** o **Rimuovere**: fino ad allora non conta.

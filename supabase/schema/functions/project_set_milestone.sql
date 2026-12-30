@@ -32,6 +32,11 @@ begin
   if data->>'milestone' is not null then named:=public.project_milestone_named(w,p.id,(data->>'milestone')::uuid); end if;
   if e.kind='Time' and named.amount is not null then bills:=public.project_milestone_bills(named,e.kind,(data->>'extra')::boolean); end if;
  end if;
+ -- time without a price is billable nowhere: asked for on top of a milestone's price it says what is missing, else it stays as it is
+ if bills and e.kind='Time' and e.sell is null then
+  if named.amount is not null then perform public.refuse('DKG11', '{"field": "sell", "reason": "missing"}'::jsonb, 'time on top of the price needs one of its own'); end if;
+  bills:=false;
+ end if;
  select s.state into stands from public.project_entry_state(w,p.id) s where s.entry=e.id;
  if stands not in ('ready','not_billable') then
   perform public.refuse('DKG11', jsonb_build_object('field','id','reason','not_ready','state',stands), 'the work is not open to change');

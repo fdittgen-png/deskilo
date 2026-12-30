@@ -67,12 +67,12 @@ void main() {
       find.byKey(const ValueKey('payable-demo-payable-demo-bill-cleaning')),
       findsOneWidget,
     );
-    expect(
-      find.byKey(
-        const ValueKey('payable-demo-payable-demo-bill-cleaning-paid'),
-      ),
-      findsOneWidget,
-    );
+    final paid = find.byKey(const ValueKey('payable-demo-payable-demo-bill-cleaning-paid'));
+    expect(paid, findsNothing, reason: 'the paid bill is not among the open ones');
+    await tester.ensureVisible(find.byKey(const ValueKey('payables-paid')));
+    await tester.tap(find.byKey(const ValueKey('payables-paid')));
+    await tester.pumpAndSettle();
+    expect(paid, findsOneWidget);
     expect(
       find.byKey(const ValueKey('payable-demo-payable-demo-bill-bank')),
       findsNothing,

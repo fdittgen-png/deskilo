@@ -327,11 +327,11 @@
       "outcome": "A supplier bill or member expense becomes a purchase document with review, obligations and recorded settlement; supplier balances preserve each currency and expose all payables through continuation pages.",
       "status": "shipped",
       "features": ["purchases", "supplyExpenses", "inputVat"],
-      "component": ["lib/features/money/domain/purchase.dart", "lib/features/money/domain/purchase_obligation.dart", "lib/features/money/domain/supplier_balance.dart", "lib/features/money/presentation/widgets/supplier_payables_view.dart"],
+      "component": ["lib/features/money/domain/purchase.dart", "lib/features/money/domain/purchase_obligation.dart", "lib/features/money/domain/supplier_balance.dart", "lib/features/money/presentation/widgets/purchase_payables.dart"],
       "prerequisites": "The purchase features enabled; an eligible supplier or member expense and the permissions to capture, review or settle it.",
       "limitations": "Unqualified tax information remains unknown rather than zero. Supplier approval requires a different authorized person from the submitter. The workflow records obligations and reported outgoing payments; it does not execute a bank transfer or prove statutory VAT deductibility.",
       "evidence": [
-        {"scope": "unit", "ref": "test/features/money/supplier_payables_view_test.dart"},
+        {"scope": "unit", "ref": "test/features/money/to_pay_list_test.dart"},
         {"scope": "local_integration", "ref": "supabase/tests/database/206_purchases.sql"},
         {"scope": "local_integration", "ref": "supabase/tests/database/213_supplier_bills.sql"},
         {"scope": "local_integration", "ref": "supabase/tests/database/339_supplier_balance_reads.sql"}

@@ -19,19 +19,19 @@ begin
   end if;
   if tg_table_name = 'counter_receipts' then
     if tg_op = 'DELETE' then
-      if old.state = 'finalized' then
+      if old.state in ('finalized', 'ended') then
         raise exception 'a finalized receipt is never deleted' using errcode = 'DKL03';
       end if;
       return old;
     end if;
-    if old.state = 'finalized' then
+    if old.state in ('finalized', 'ended') then
       raise exception 'a finalized receipt is never edited: a correction is a new receipt' using errcode = 'DKL03';
     end if;
     return new;
   elsif tg_table_name = 'counter_receipt_lines' then
     -- the receipt the line belongs to and, on an update, the one it would join: neither is finalized
     if exists (select 1 from public.counter_receipts r
-                where r.state = 'finalized'
+                where r.state in ('finalized', 'ended')
                   and (r.id = old.receipt_id or (tg_op = 'UPDATE' and r.id = new.receipt_id))) then
       raise exception 'the lines of a finalized receipt are never edited' using errcode = 'DKL03';
     end if;
@@ -40,8 +40,15 @@ begin
     if tg_op = 'DELETE' then
       raise exception 'a tender is never deleted' using errcode = 'DKL03';
     end if;
-    v_old := to_jsonb(old) - v_sys - array['state', 'provider_ref', 'reconciliation', 'resolved_at', 'resolved_by_member_id', 'authorized_minor'];
-    v_new := to_jsonb(new) - v_sys - array['state', 'provider_ref', 'reconciliation', 'resolved_at', 'resolved_by_member_id', 'authorized_minor'];
+    -- given back once, as a whole (when, by whom, with which reference), and only a card payment that was accepted before
+    if (new.given_back_at, new.given_back_by_member_id, new.given_back_ref)
+         is distinct from (old.given_back_at, old.given_back_by_member_id, old.given_back_ref)
+       and (old.given_back_at is not null or old.kind <> 'card' or old.state <> 'accepted' or new.state <> 'accepted'
+            or num_nulls(new.given_back_at, new.given_back_by_member_id, new.given_back_ref) > 0) then
+      raise exception 'a card payment given back is recorded once, as a whole, after it was accepted' using errcode = 'DKL03';
+    end if;
+    v_old := to_jsonb(old) - v_sys - array['state', 'provider_ref', 'reconciliation', 'resolved_at', 'resolved_by_member_id', 'authorized_minor', 'given_back_at', 'given_back_by_member_id', 'given_back_ref'];
+    v_new := to_jsonb(new) - v_sys - array['state', 'provider_ref', 'reconciliation', 'resolved_at', 'resolved_by_member_id', 'authorized_minor', 'given_back_at', 'given_back_by_member_id', 'given_back_ref'];
     if v_old is distinct from v_new then
       raise exception 'what a tender is for and how much is never edited' using errcode = 'DKL03';
     end if;

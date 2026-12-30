@@ -134,7 +134,7 @@ class _CostList extends ConsumerWidget {
                 id: 'supplier',
                 label: l10n.purchaseOrderSupplier,
                 flex: 3,
-                sortKey: (c) => supplierOf(c).toLowerCase(),
+                sortKey: supplierOf,
                 cell: (_, c) => Text(supplierOf(c), overflow: TextOverflow.ellipsis),
               ),
               RecordColumn(
@@ -142,7 +142,7 @@ class _CostList extends ConsumerWidget {
                 label: l10n.recurringCostColWhat,
                 flex: 3,
                 hideable: false,
-                sortKey: (c) => c.title.toLowerCase(),
+                sortKey: (c) => c.title,
                 cell: (_, c) => Text(c.title, overflow: TextOverflow.ellipsis),
               ),
               RecordColumn(

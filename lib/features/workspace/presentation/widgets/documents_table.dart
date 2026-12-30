@@ -131,7 +131,7 @@ class DocumentsTable extends StatelessWidget {
           label: l10n.membersColName,
           flex: 4,
           hideable: false,
-          sortKey: (d) => d.title.toLowerCase(),
+          sortKey: (d) => d.title,
           cell: (_, d) => Text(d.title, key: ValueKey('document-${d.id}')),
         ),
         RecordColumn(

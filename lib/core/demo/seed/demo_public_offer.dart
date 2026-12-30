@@ -8,12 +8,12 @@
 // Services is on the page and in the search at once. Only the business the
 // Demo publishes has a page; the others publish nothing.
 import '../../../features/directory/domain/public_facets.dart';
-import '../../../features/money/domain/service_item.dart';
 import '../../../features/workspace/domain/business_profile.dart';
 import '../../../features/workspace/domain/workspace.dart';
 import '../../../features/workspace/domain/workspace_feature.dart';
 import '../data/public_directory_repository.dart';
 import '../demo_setting_seed.dart';
+import 'demo_offer_domain.dart' show ServiceItem;
 
 /// The services a published card carries at most (the projection's limit).
 const int _publishedServices = 12;

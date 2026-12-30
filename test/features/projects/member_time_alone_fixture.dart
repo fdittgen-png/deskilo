@@ -42,7 +42,10 @@ ProjectRow place(num? sell, {String id = 't-1', String project = 'p-1'}) => {
 
 /// A door that keeps what it is told.
 class KeepingDoor extends FakeProjectDoor {
-  KeepingDoor({super.projects, super.entries});
+  KeepingDoor({super.projects, super.entries, this.before = false});
+
+  /// Whether it is a server of before: it says of no project whether the person has a rate, and refuses time without one.
+  final bool before;
 
   /// Closes the project [id], as somebody else does it meanwhile.
   void close(String id) => projects.firstWhere((p) => p['id'] == id)['closed_on'] = '2026-12-01';
@@ -50,6 +53,9 @@ class KeepingDoor extends FakeProjectDoor {
   /// The places of the person on the team of [project].
   Iterable<ProjectRow> _places(Object? project) =>
       entries.where((e) => e['project'] == project && e['kind'] == 'Partner' && e['worker'] == me.id);
+
+  /// Whether the person has a rate on [project].
+  bool _rated(Object? project) => _places(project).any((e) => e['sell'] != null);
 
   @override
   Future<ProjectRow> call(String w, String op, ProjectRow data) async {
@@ -61,7 +67,7 @@ class KeepingDoor extends FakeProjectDoor {
         return {
           'projects': [
             for (final p in projects)
-              if (_places(p['id']).isNotEmpty) p,
+              if (_places(p['id']).isNotEmpty) {...p, if (!before) 'rated': _rated(p['id'])},
           ],
           'entries': [
             for (final e in entries)
@@ -75,12 +81,17 @@ class KeepingDoor extends FakeProjectDoor {
     }
     final project = projects.firstWhere((p) => p['id'] == data['project']);
     final ownTime = op == 'add' && data['kind'] == 'Time';
-    if (ownTime && _places(project['id']).every((e) => e['sell'] == null)) throw demoProjectRefused('team', 'no_rate');
+    final unrated = ownTime && !_rated(project['id']);
+    if (before && unrated) throw demoProjectRefused('team', 'no_rate');
     if (project['closed_on'] != null) throw demoProjectRefused('project', 'closed');
     if (op == 'rate') {
       entries.firstWhere((e) => e['id'] == data['id'])['sell'] = num.parse('${data['sell']}');
     } else if (entries.every((e) => e['id'] != data['id'])) {
-      entries.add({...data, if (data['sell'] case final sell?) 'sell': num.parse('$sell')});
+      entries.add({
+        ...data,
+        if (data['sell'] case final sell?) 'sell': num.parse('$sell'),
+        if (unrated) 'billable': false,
+      });
     }
     return {};
   }

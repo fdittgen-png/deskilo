@@ -56,6 +56,7 @@ List<RecordColumn<Invoice>> invoiceRegisterColumns(
       flex: 2,
       hideable: false,
       sortKey: (i) => i.number,
+      sortsAsWritten: true,
       sample: longestNumber.isEmpty ? null : longestNumber, // read whole
       cell: (_, i) => Text(i.number, key: ValueKey('invoice-number-${i.id}')),
     ),
@@ -73,7 +74,7 @@ List<RecordColumn<Invoice>> invoiceRegisterColumns(
         label: l10n.invoiceRegisterName,
         flex: 3,
         hideable: false,
-        sortKey: (i) => i.memberName.toLowerCase(),
+        sortKey: (i) => i.memberName,
         cell: (_, i) => Text(i.memberName, overflow: TextOverflow.ellipsis),
       ),
     RecordColumn(

@@ -228,6 +228,7 @@ class ProjectEntryDraft {
     this.atTime,
     this.supplier,
     this.sell,
+    this.billable = true,
     this.costNet,
     this.doer,
     this.quantity,
@@ -245,6 +246,9 @@ class ProjectEntryDraft {
   final int minutes;
   final DateTime? atTime;
   final String? supplier, sell;
+
+  /// Whether somebody is billed for it. Time the business works for itself is not: it is filed without its price.
+  final bool billable;
 
   /// What the supplier asks before VAT.
   final String? costNet;
@@ -278,6 +282,7 @@ class ProjectEntryDraft {
     atTime: atTime,
     supplier: supplier,
     sell: sell,
+    billable: billable,
     costNet: costNet,
     doer: doer,
     quantity: quantity,

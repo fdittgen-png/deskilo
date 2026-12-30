@@ -45,6 +45,8 @@ class DemoTillTenders {
     if (held + amountMinor > rec.totals.grossMinor) {
       throw demoTillRefused(DkCode.dkl06, 'tender_sum');
     }
+    // the sale is checked before the card is asked: what it would refuse is said now
+    _sale.check(workspaceId, receiptId, cardMinor: amountMinor);
     final tender = CounterBookTender(
       id: 'demo-tender-${++_s.tenderSeq}',
       part: rec.tenders.length + 1,
@@ -94,6 +96,9 @@ class DemoTillTenders {
       reconciliation: moved ? 'needed' : null,
       providerRef: providerRef,
     );
+    if (rec.tenders[at].tenderState == TenderState.accepted) {
+      _s.paidAt[rec.id] = demoTillStamp(_t.clock, 10, _s.sales + 1);
+    }
     final answer = (state: outcome, reconciliation: moved ? 'needed' : null);
     _s.replayed[requestId] = answer;
     return answer;
@@ -114,26 +119,6 @@ class DemoTillTenders {
     }
     rec.tenders[at] = demoTenderWith(rec.tenders[at], reconciliation: 'done');
     _s.replayed[requestId] = true;
-  }
-
-  Future<String> complete(
-    String workspaceId, {
-    required String requestId,
-    required String receiptId,
-    required int expectedRevision,
-    required List<String> tenderIds,
-  }) async {
-    final sold = await _sale.finalize(
-      workspaceId,
-      requestId: requestId,
-      receiptId: receiptId,
-      expectedRevision: expectedRevision,
-      tenders: [
-        for (final id in tenderIds)
-          TillTender(kind: 'card', amountMinor: 0, tenderId: id),
-      ],
-    );
-    return sold.number;
   }
 
   Future<OfflineSyncAnswer> sync(

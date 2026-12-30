@@ -7,6 +7,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../money/domain/usage_record.dart';
 import '../domain/event_decision.dart';
 import '../domain/event_payload_from_json.dart';
+import '../domain/later_bill_from_json.dart';
 import '../domain/party_roles_from_json.dart';
 import '../domain/payment_terms_change_from_json.dart';
 import '../domain/session_notice_from_json.dart';
@@ -40,6 +41,13 @@ String roleNameIn(Object? names, String locale, String fallback) {
     if (own is String && own.trim().isNotEmpty) return own;
   }
   return fallback;
+}
+
+/// The day of a service and the month of its bill, when the bill of its own month had gone out before; null otherwise.
+String? _laterBill(AppLocalizations l10n, WorkspaceEvent event, AppFormat? format) {
+  final bill = laterBillFromJson(event.payload);
+  if (format == null || bill == null) return null;
+  return l10n.eventServiceLaterBill(format.date(bill.day), format.dates(DateShape.monthYear).format(bill.month));
 }
 
 /// The sentence [event] is shown with: who did or asks what, and under it what was said of the goods of a cancellation.
@@ -85,11 +93,14 @@ String eventLine(
                   event.payload['deviation_reason'] as String,
                 )}'
             : ''),
-    (EventType.serviceCharge, _) => l10n.eventServiceChargeTitle(
-          event.payload['name'] as String? ?? '',
-          (event.payload['quantity'] as num?)?.toInt() ?? 0,
-          amount,
-        ),
+    (EventType.serviceCharge, _) => [
+          l10n.eventServiceChargeTitle(
+            event.payload['name'] as String? ?? '',
+            (event.payload['quantity'] as num?)?.toInt() ?? 0,
+            amount,
+          ),
+          ?_laterBill(l10n, event, format),
+        ].join(' · '),
     (EventType.quota, _) => l10n.eventQuotaRequested(
           actor,
           (event.payload['half_days'] as num?)?.toInt() ?? 0,

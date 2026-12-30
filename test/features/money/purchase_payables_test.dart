@@ -174,7 +174,10 @@ void main() {
     await tester.tap(find.text('To pay'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Owed to Alex Martin'), findsNWidgets(2));
+    expect(find.text('Owed to Alex Martin'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('payables-paid')));
+    await tester.pumpAndSettle();
+    expect(find.text('Paid to Alex Martin'), findsOneWidget);
     expect(find.textContaining('Applied to invoice INV-7'), findsOneWidget);
     expect(find.textContaining('remaining'), findsOneWidget);
     expect(

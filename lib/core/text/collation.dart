@@ -5,13 +5,16 @@
 // ignored, the order total so a list does not jitter. Dart's `compareTo` is
 // UTF-16 code-unit order and puts every accented initial after `Z`.
 //
-// The fold covers Latin-1 and Latin Extended-A (92 lower-case
-// letters); a character outside it keeps its own code point. The sorts of
-// the database (`ORDER BY`) follow its collation and are not touched here.
+// The fold covers the letters of Latin-1 and Latin Extended-A that stand
+// for a plain one, also written as a plain letter with a separate accent
+// mark; a character outside it keeps its own code point. The server folds
+// the same way (`public.fold_for_search`): both read the same test words
+// (`supabase/tests/database/search_without_accents.sql`).
+
+import 'package:meta/meta.dart';
 
 /// The lower-case letters folded to their plain Latin form.
 const Map<String, String> _fold = {
-  'i̇': 'i',
   'ß': 'ss',
   'à': 'a',
   'á': 'a',
@@ -105,23 +108,49 @@ const Map<String, String> _fold = {
   'ž': 'z',
 };
 
+/// The letters of [_fold] by their code point, which is how a text is walked.
+final Map<int, String> _foldOf = {for (final MapEntry(:key, :value) in _fold.entries) key.runes.single: value};
+
+/// Whether [rune] is an accent mark that stands apart from its letter, as some computers and files write `é`.
+bool _isAccentMark(int rune) => rune >= 0x300 && rune <= 0x36F;
+
 /// [name] lower-cased with its diacritics (and `ß`, `œ`, `æ`) folded away:
 /// what a search compares, so `Zurich` finds `Zürich`.
-String foldForSearch(String name) => _folded(name);
-
-String _folded(String name) {
+String foldForSearch(String name) {
   final lower = name.toLowerCase();
+  // most texts hold plain letters only: there is nothing to fold
+  if (lower.codeUnits.every((unit) => unit < 0x80)) return lower;
   final out = StringBuffer();
   for (final rune in lower.runes) {
-    final c = String.fromCharCode(rune);
-    out.write(_fold[c] ?? c);
+    if (_isAccentMark(rune)) continue;
+    final folded = _foldOf[rune];
+    folded == null ? out.writeCharCode(rune) : out.write(folded);
   }
-  return out.toString();
+  // accent marks alone stay: an empty search would find everything
+  return out.isEmpty ? lower : out.toString();
 }
 
-/// Orders two names by their folded form, then by the raw strings, so equal
-/// folds (`Uber`, `Über`) still have one fixed order.
-int compareNames(String a, String b) {
-  final folded = _folded(a).compareTo(_folded(b));
-  return folded != 0 ? folded : a.compareTo(b);
+/// A name folded once and kept beside what was written, so that a long list
+/// is sorted without folding a name again for every comparison.
+@immutable
+class FoldedName implements Comparable<FoldedName> {
+  /// Folds [written].
+  FoldedName(this.written) : folded = foldForSearch(written);
+
+  /// The name as a person wrote it.
+  final String written;
+
+  /// The name as a search and a sort compare it.
+  final String folded;
+
+  /// By the folded form, then by the raw strings, so equal folds (`Uber`,
+  /// `Über`) still have one fixed order.
+  @override
+  int compareTo(FoldedName other) {
+    final order = folded.compareTo(other.folded);
+    return order != 0 ? order : written.compareTo(other.written);
+  }
 }
+
+/// Orders two names as [FoldedName] does.
+int compareNames(String a, String b) => FoldedName(a).compareTo(FoldedName(b));

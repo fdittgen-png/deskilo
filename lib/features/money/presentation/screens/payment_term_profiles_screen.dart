@@ -360,7 +360,7 @@ class _Profiles extends ConsumerWidget {
           label: l10n.expenseCategoryName,
           flex: 3,
           hideable: false,
-          sortKey: (p) => paymentTermProfileName(l10n, p).toLowerCase(),
+          sortKey: (p) => paymentTermProfileName(l10n, p),
           cell: (_, p) => Text(
             paymentTermProfileName(l10n, p),
             key: ValueKey('payment-term-profile-open-${p.id}'),
