@@ -11,7 +11,7 @@ import { needsOf } from './needs.mjs';
 import { wordsThrough } from './before.mjs';
 import { noVatOnTop } from './trade.mjs';
 import { setRules } from './rules.mjs';
-import { makeOrder, offerOf, sendQuote } from './quotes.mjs';
+import { billProject, makeOrder, offerOf, sendQuote } from './quotes.mjs';
 
 const CALENDAR = ['ID', 'Date', 'Start', 'Space', 'Action', 'Party', 'Detail', 'Link', 'Qty'];
 const file = {
@@ -38,6 +38,7 @@ function standIn(shows = [], known = {}) {
   const said = [], book = { of: (id) => known[id], once: async (id, { act }) => { known[id] = { state: 'done', gave: await act() }; return known[id].gave; }, entries: new Map() };
   const app = new Proxy({}, { get: (_, name) => async (...words) => {
     if (name === 'words') return shows;
+    if (name === 'amount') return 78000;
     if (name === 'has') return shows.includes(words[0]);
     said.push([name, ...words.filter((word) => typeof word === 'string')].join(' '));
     return true;
@@ -158,4 +159,14 @@ test('the ticket of a lesson is an invoice, and the hours of a project are bille
   const doc = (id, business, detail) => ({ id, date: '2031-01-07', start: '17:55', business, kind: 'Document', party: '', detail, link: '', qty: 1 });
   assert.ok(wayOf(context, { line: doc('E8', 'LA', 'F2 · Latin ticket'), plan: school, all: [] }));
   assert.equal(wayOf(context, { line: doc('E9', 'AT', 'F1 · Barn · 12 h × 65'), plan: office, all: [] })?.name, 'billProject');
+});
+
+test('hours whose price has the VAT in it are billed by an invoice of their own', async () => {
+  const taxed = { ...office, outfit: { ...office.outfit, identity: { vatId: 'FR1' } } };
+  const { said, context } = standIn(['Net €650.00', 'Total €780.00', 'billInvoiceCard INV-2031-0001']);
+  Object.assign(context.owner, { place: 'business', inside: taxed.name });
+  context.windows = { of: async () => context.owner };
+  await billProject(context, { line: { id: 'E9', date: '2031-01-07', business: 'AT', kind: 'Document', party: 'Mill', detail: 'F1 · Barn · 12 h × 65' }, plan: taxed, all: [] });
+  assert.ok(said.includes('fill standaloneInvoiceLinePrice 780.00') && said.includes('set standaloneInvoiceLineGross'), said.join('\n'));
+  assert.ok(!said.includes('tap projectsInvoice'));
 });

@@ -8,7 +8,7 @@ import { invoiceTotal, sameTotal, totalIn, vatInPrice } from './prices.mjs';
 import { table } from './reader.mjs';
 import { ownerOf } from './standing.mjs';
 import { Doubt } from './stops.mjs';
-import { documentOf, euros, noVatOnTop, numberShown, priceWithVat } from './trade.mjs';
+import { documentOf, euros, invoice, noVatOnTop, numberShown, priceWithVat } from './trade.mjs';
 
 /** The number of a quote or of an order in the words of a page. */
 const NUMBER = /\b[A-Z]{2,}-\d{4}-\d+\b/;
@@ -113,20 +113,6 @@ export async function makeOrder(context, { line, plan }, asOwner = ownerOf) {
   });
 }
 
-/**
- * Says on each line of the open draft that its price has the VAT in it. The page of a project knows only a price before VAT, and
- * the price for the hour of the scenario has none in whole cents (65.00 would be 54.1666...): the draft is where the owner can say so.
- */
-async function pricesWithVat(app, t) {
-  const count = (await app.words()).filter((words) => words === 'button: ' + t('lineMore')).length;
-  if (!count) throw new Error('the draft shows no line');
-  for (let nth = 0; nth < count; nth++) {
-    await app.tap(t('lineMore'), { nth });
-    await app.set(t('standaloneInvoiceLineGross'), true, { nth: -1 });
-    await app.tap(t('lineMore'), { nth }); // closed again, so that the next one is the last open one
-  }
-}
-
 /** The project of [plan] whose hours the document of [line] bills, or undefined. */
 const billedProject = ({ file }, { line, plan }) => {
   const doc = documentOf(file, line);
@@ -136,9 +122,14 @@ const billedProject = ({ file }, { line, plan }) => {
 /** Whether the document of [line] bills the hours of a project of the plan. */
 export const billsProject = (context, the) => !!billedProject(context, the);
 
-/** Bills what is ready on the project of [line] and issues the invoice. An amount that is not the one of the scenario is not issued. */
+/**
+ * Bills what is ready on the project of [line] and issues the invoice. An amount that is not the one of the scenario is not
+ * issued. A business whose prices have the VAT in them writes an invoice of its own instead: a project knows only a price
+ * before VAT in whole cents (65.00 would be 54.1666...), and an invoice from it takes at most 100 entries, a line each.
+ */
 export async function billProject(context, the) {
   const { line, plan } = the, { book, t, file } = context;
+  if (vatInPrice(plan)) return invoice(context, the);
   const doc = documentOf(file, line), { name } = billedProject(context, the);
   const owner = await ownerOf(context, plan), known = numbersOf(context, plan);
   await book.once(line.id, {
@@ -151,7 +142,6 @@ export async function billProject(context, the) {
       if (await app.has(t('projectsChoiceAll'))) await app.tap(t('projectsChoiceAll'));
       await app.tap(t('projectsCreateDraft'));
       await app.idle();
-      if (vatInPrice(plan)) await pricesWithVat(app, t);
       await app.tap(t('standaloneInvoicePreview'));
       await app.see(euros(Math.round(Number(doc.EUR) * 100)));
       noVatOnTop(await app.words(), Math.round(Number(doc.EUR) * 100));

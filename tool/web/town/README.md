@@ -53,8 +53,8 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
   books each client by name, also who booked on the page in the scenario, since a member cannot take a class with a price
   before they hold what pays for it. The ticket is an invoice, and the teacher ticks on the roster who came.
 - **quotes.mjs** writes and sends a quote, records that the customer accepted and makes the order from it, and bills the hours of
-  a project from its page. A quote with a cap offers that many hours. A project knows only a price before VAT, so the draft of its
-  invoice says on each line that the price has the VAT in it.
+  a project from its page. A quote with a cap offers that many hours. A project knows only a price before VAT, and its
+  invoice takes at most 100 entries: a business whose prices have the VAT in them writes an invoice of its own for its hours.
 - **rules.mjs** lets the members book ("membersBook") and says how a business asks for its money: the days to pay, the series of its credit notes, when reminders
   are due, the passes it sells, and the services ("services") that the owner puts on the month of a member, as the parking. A new
   business bills the subscriptions of the next month by itself three days before it begins; "automaticBills": false is for one whose scenario bills by hand.
