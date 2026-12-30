@@ -8,7 +8,7 @@ create temp table sorted (kind text, columns text);
 insert into sorted values
 ('the business, branch 2',
   'book_periods.closed_at counter_journal_entries.occurred_at counter_payment_reversals.reversed_at counter_till_sessions.opened_at
-   customer_order_invoicings.invoiced_at customer_quote_conversions.converted_at customer_quote_decisions.recorded_at customer_quote_deposits.asked_at
+   customer_order_invoicings.invoiced_at customer_quote_conversions.converted_at customer_quote_decisions.recorded_at customer_quote_deposits.asked_at event_decisions.decided_at events.created_at
    expense_occurrences.created_at goods_deliveries.delivered_at goods_home_vat_records.recorded_at goods_proof_records.recorded_at guest_passes.sold_at
    interworkspace_changes.made_at interworkspace_orders.proposed_at invoice_dunning_holds.placed_at invoice_link_deliveries.delivered_at
    invoice_match_history.at invoice_match_payments.matched_at invoice_matches.matched_at invoice_reminders.sent_at invoices.issued_at
@@ -16,7 +16,7 @@ insert into sorted values
    remote_orders.acted_at service_fulfilment_transitions.occurred_at setting_values.valid_from stock_repacks.made_at
    tax_exemption_certificates.valid_from vat_declarations.created_at'),
 ('the business, branch 4',
-  'analytics_history.since event_decisions.decided_at events.created_at guest_participations.requested_at member_term_changes.released_at
+  'analytics_history.since guest_participations.requested_at member_term_changes.released_at
    members.joined_at quota_extensions.created_at reservations.created_at session_notices.due_at session_sale_allocations.written_at
    session_teacher_placements.placed_at session_withdrawal_notices.received_at usage_records.created_at'),
 ('evidence',
