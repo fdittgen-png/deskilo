@@ -7,7 +7,7 @@ select no_plan();
 create temp table sorted (kind text, columns text);
 insert into sorted values
 ('the business, by its trigger',
-  'book_periods.closed_at counter_journal_entries.occurred_at counter_payment_reversals.reversed_at counter_till_sessions.opened_at
+  'book_exports.exported_at book_periods.closed_at client_record_note_revisions.written_at client_records.created_at counter_journal_entries.occurred_at counter_payment_reversals.reversed_at counter_till_sessions.opened_at
    customer_order_invoicings.invoiced_at customer_quote_conversions.converted_at customer_quote_decisions.recorded_at customer_quote_deposits.asked_at event_decisions.decided_at events.created_at
    expense_occurrences.created_at goods_deliveries.delivered_at goods_home_vat_records.recorded_at goods_proof_records.recorded_at guest_passes.sold_at
    guest_participations.requested_at interworkspace_changes.made_at interworkspace_orders.proposed_at invoice_dunning_holds.placed_at invoice_link_deliveries.delivered_at
@@ -17,16 +17,20 @@ insert into sorted values
    setting_values.valid_from stock_repacks.made_at take_on_batches.brought_at usage_records.created_at vat_declarations.created_at'),
 -- set_tax_exemption_certificate always hands in the day of the business
 ('the business, always handed in', 'tax_exemption_certificates.valid_from'),
+-- Three that look like a day of the business and are not: member_notes.created_at and space_inquiries.created_at are messages between people,
+-- in one order with those of the same person's other businesses and with when they were read; member_badges.created_at is when a badge began
+-- to open doors, beside its attempts and its end. A party_links.requested_at is agreed between two businesses, of which only one may stand on
+-- a chosen date: real, as its answer, its end and the same request to a customer (billing_party_links).
 ('evidence',
   'accessories.created_at account_badge_pins.pin_set_at account_conversations.updated_at account_group_members.joined_at
    account_group_messages.created_at account_groups.created_at account_groups.last_message_at account_messages.created_at
    account_public_profiles.published_at account_whatsapp_shares.since badge_auth_attempts.attempted_at bank_statements.imported_at
    billing_access_grants.expires_at billing_access_grants.invited_at billing_party_link_codes.created_at billing_party_links.requested_at
-   billing_refusals.first_at billing_refusals.last_at book_exports.exported_at business_departures.agreed_at business_move_before.came_at
+   billing_refusals.first_at billing_refusals.last_at business_departures.agreed_at business_move_before.came_at
    business_move_undone.ended_at business_moves.moved_at business_outbox.next_attempt_at business_places.made_at businesses_at_rest.rested_at
    capability_states.changed_at charging_stations.created_at client_record_assignments.assigned_at client_record_consents.effective_at
-   client_record_disposals.disposed_at client_record_exports.exported_at client_record_holds.placed_at client_record_note_revisions.written_at
-   client_record_reads.read_at client_records.created_at closure_days.created_at conversation_participants.joined_at conversations.created_at
+   client_record_disposals.disposed_at client_record_exports.exported_at client_record_holds.placed_at
+   client_record_reads.read_at closure_days.created_at conversation_participants.joined_at conversations.created_at
    conversations.last_message_at counter_discount_approvals.decided_at counter_evidence.recorded_at counter_exemptions.granted_at
    counter_fiscal_exports.exported_at counter_journal_keys.created_at counter_second_person_approvals.decided_at counter_tse_reopenings.decided_at
    credit_products.created_at data_access_log.at database_administrators.granted_at database_authority_audit.at deployments.created_at
