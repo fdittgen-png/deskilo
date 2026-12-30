@@ -10,6 +10,7 @@ import 'package:deskilo/features/projects/domain/member_time.dart';
 import 'package:deskilo/features/projects/domain/project.dart';
 import 'package:deskilo/features/projects/domain/project_amount.dart';
 import 'package:deskilo/features/projects/domain/project_invoice_choice.dart';
+import 'package:deskilo/features/projects/domain/project_rules.dart';
 import 'package:deskilo/features/projects/domain/project_work_columns.dart';
 import 'package:deskilo/features/projects/domain/project_work_csv.dart';
 import 'package:deskilo/features/projects/domain/project_work_filter.dart';
@@ -224,6 +225,24 @@ void main() {
       '2026-12-01,time,b,,,60,,80.00,80.00,ready,,,',
       '2026-12-01,time,c,,,60,,,,ready,,,',
     ]);
+  });
+
+  test('hours without a price count with their cost, and have no price anywhere, never 0.00', () {
+    final own = _entry('own', minutes: 120, sell: null, costNet: '40', state: ProjectEntryState.notBillable);
+    final report = _report([_entry('sold'), own]);
+    final totals = report.totals;
+    expect((totals.minutes, totals.billableMinutes, totals.net, totals.cost), (180, 60, 8000, 8000));
+    expect(_file(report).last, '2026-12-01,time,own,,,120,,,,notBillable,,80.00,');
+    expect(_report([own]).totals.net, 0);
+    final choice = ProjectInvoiceChoice.of([own], today: _today);
+    expect(choice.offered, isEmpty);
+    expect(choice.withheld.single.id, 'own');
+  });
+
+  test('a rate offered again is one that was a price, also after the same work without one', () {
+    final rates = projectRates([_entry('sold', label: 'Design'), _entry('own', label: 'Design', sell: null)]);
+    expect([for (final e in rates) e.id], ['sold']);
+    expect(projectRates([_entry('own', sell: null)]), isEmpty);
   });
 
   test('a description that begins like a formula is text in the file', () {

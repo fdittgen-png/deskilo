@@ -54352,10 +54352,6 @@
   "@memberTimeNoRate": {
     "description": "Time of members on projects: memberTimeNoRate."
   },
-  "memberTimeNoRateOwn": "Your time has no rate on this project yet. Set what an hour of yours is invoiced at, then save again.",
-  "@memberTimeNoRateOwn": {
-    "description": "Time of members on projects: memberTimeNoRateOwn."
-  },
   "memberTimeNoneHow": "Record the time you worked on a project. Here you then see whether it was accepted.",
   "@memberTimeNoneHow": {
     "description": "Time of members on projects: memberTimeNoneHow."
@@ -54367,6 +54363,10 @@
   "memberTimeNoneOpenHow": "Create a project. Then add yourself to it and record your time here.",
   "@memberTimeNoneOpenHow": {
     "description": "Time of members on projects: memberTimeNoneOpenHow."
+  },
+  "memberTimeNotBillable": "Without a rate on this project, this time is recorded as not billable.",
+  "@memberTimeNotBillable": {
+    "description": "Under the project in the form of a member's own time: they have no rate there, so the time is recorded but nobody is billed for it."
   },
   "memberTimeNotSaved": "Nothing was changed. Please try again.",
   "@memberTimeNotSaved": {
@@ -66771,7 +66771,7 @@
   "@projectTeamNoRate": {
     "description": "Time of members on projects: projectTeamNoRate."
   },
-  "projectTeamNoRateYet": "No rate: this member cannot record time yet",
+  "projectTeamNoRateYet": "No rate: time counts but is not billable",
   "@projectTeamNoRateYet": {
     "description": "Time of members on projects: projectTeamNoRateYet."
   },
@@ -67665,6 +67665,10 @@
   "@projectsLogTime": {
     "description": "Button that turns a scheduled event into billable time."
   },
+  "projectsMakeBillable": "Make billable",
+  "@projectsMakeBillable": {
+    "description": "Title of the small form that asks for the price of time that had none, so that it can be invoiced."
+  },
   "projectsMargin": "Margin",
   "@projectsMargin": {
     "description": "The sales of a project less its costs."
@@ -67751,6 +67755,10 @@
   "@projectsNotBillable": {
     "description": "How far a time or a sale of a project is, and the button that says so: nobody is billed for it."
   },
+  "projectsNotBillableHelp": "No price is needed. The time counts in the hours and the cost, and goes on no invoice.",
+  "@projectsNotBillableHelp": {
+    "description": "Under the switch \"Not billable\" in the form of time on a project."
+  },
   "projectsOfPlanned": "of {planned} planned",
   "@projectsOfPlanned": {
     "description": "Under the time recorded on a project: the planned hours.",
@@ -67819,6 +67827,10 @@
         "type": "String"
       }
     }
+  },
+  "projectsPricedMeanwhile": "This time was given a price meanwhile. The page shows how it stands now.",
+  "@projectsPricedMeanwhile": {
+    "description": "In the small form that asks for the price of time: somebody else gave it one while the form was open."
   },
   "projectsRate": "{label} · {rate}/h",
   "@projectsRate": {
