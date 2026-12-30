@@ -19895,7 +19895,7 @@
   "meCalendarDownload": "Enregistrer comme fichier d'agenda",
   "meCalendarDueSettled": "{number} · plus rien à payer",
   "@meCalendarDueSettled": {
-    "description": "the due day of an invoice on which nothing is to pay any more",
+    "description": "the due day of an invoice on which nothing is to pay any more; number is a reference",
     "placeholders": {
       "number": {
         "type": "String"
@@ -19916,7 +19916,7 @@
   },
   "meCalendarDueWaits": "{number} · le paiement attend une validation",
   "@meCalendarDueWaits": {
-    "description": "the due day of an invoice whose last payment waits for the business to accept it",
+    "description": "the due day of an invoice whose last payment waits for the business to accept it; number is a reference",
     "placeholders": {
       "number": {
         "type": "String"

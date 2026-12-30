@@ -36,6 +36,7 @@ MeBusinessDates meOwnWorkFromApp(Ref ref) => (workspaceId, business, from, to) a
     final book = await MemberTimeRepository(ref.read(projectCommandProvider)).mine(workspaceId);
     return meOwnWorkItems(book, workspaceId, business, from, to);
   } on Refusal {
+    // trace-exempt: a refusal is the answer here, that this business has no page Time for the person.
     return const [];
   }
 };

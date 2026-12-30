@@ -85,12 +85,15 @@ class _MyFinancesState extends ConsumerState<MyFinancesScreen> with FinancePayin
     WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_showAsked()));
   }
 
+  /// Says that the invoice asked for can no longer be read, or takes the words back.
+  void _sayUnreadable(bool unreadable) => setState(() => _askedUnreadable = unreadable);
+
   /// Shows the invoice another page asked for, from what is read now, or says that it can no longer be read. A read that fails
   /// is said by the page itself.
   Future<void> _showAsked() async {
     final asked = mounted ? ref.read(askedInvoiceProvider.notifier).take() : null;
     if (asked == null) return;
-    setState(() => _askedUnreadable = false);
+    _sayUnreadable(false);
     try {
       await refreshMyFinances(ref);
     } on Object catch (e, st) {
@@ -103,7 +106,7 @@ class _MyFinancesState extends ConsumerState<MyFinancesScreen> with FinancePayin
     final invoice = [...read.billed, ...read.invoices]
         .where((i) => i.id == asked.invoiceId && i.workspaceId == asked.workspaceId)
         .firstOrNull;
-    if (invoice == null) return setState(() => _askedUnreadable = true);
+    if (invoice == null) return _sayUnreadable(true);
     await MePeek.show<void>(context, builder: (_) => FinanceInvoicePeek(invoice: invoice));
   }
 

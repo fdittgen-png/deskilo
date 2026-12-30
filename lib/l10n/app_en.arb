@@ -50900,7 +50900,7 @@
   },
   "meCalendarDueSettled": "{number} · nothing left to pay",
   "@meCalendarDueSettled": {
-    "description": "the due day of an invoice on which nothing is to pay any more",
+    "description": "the due day of an invoice on which nothing is to pay any more; number is a reference",
     "placeholders": {
       "number": {
         "type": "String"
@@ -50921,7 +50921,7 @@
   },
   "meCalendarDueWaits": "{number} · the payment waits for approval",
   "@meCalendarDueWaits": {
-    "description": "the due day of an invoice whose last payment waits for the business to accept it",
+    "description": "the due day of an invoice whose last payment waits for the business to accept it; number is a reference",
     "placeholders": {
       "number": {
         "type": "String"

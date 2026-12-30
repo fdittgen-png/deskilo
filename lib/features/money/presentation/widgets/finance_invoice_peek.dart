@@ -29,12 +29,12 @@ class FinanceInvoicePeek extends ConsumerWidget {
     return MeSheet(
       key: const ValueKey('finance-invoice-peek'),
       title: invoice.number,
+      about: Text(invoice.workspaceName),
       closeKey: const ValueKey('finance-invoice-peek-close'),
       fills: true,
       child: ListView(
         padding: const EdgeInsets.only(top: MeSpace.s3),
         children: [
-          MeFact(Icons.storefront_outlined, invoice.workspaceName),
           if (invoice.billedAs case final name? when name.isNotEmpty) MeFact(Icons.person_outline, name),
           MeFact(Icons.payments_outlined, amount, key: const ValueKey('finance-invoice-peek-amount')),
           MeFact(

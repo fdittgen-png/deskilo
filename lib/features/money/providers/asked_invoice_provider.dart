@@ -8,7 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 typedef AskedInvoice = ({String workspaceId, String invoiceId});
 
 /// Holds the invoice that was asked for until my finances take it.
-class AskedInvoiceController extends Notifier<AskedInvoice?> {
+class _AskedInvoiceController extends Notifier<AskedInvoice?> {
   @override
   AskedInvoice? build() => null;
 
@@ -24,7 +24,7 @@ class AskedInvoiceController extends Notifier<AskedInvoice?> {
 }
 
 /// The invoice my finances are asked to show, until they show it.
-final askedInvoiceProvider = NotifierProvider<AskedInvoiceController, AskedInvoice?>(
-  AskedInvoiceController.new,
+final askedInvoiceProvider = NotifierProvider<_AskedInvoiceController, AskedInvoice?>(
+  _AskedInvoiceController.new,
   name: 'askedInvoiceProvider',
 );
