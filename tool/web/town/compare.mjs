@@ -76,3 +76,22 @@ export async function compareDay(context, { plan, date }) {
     }),
   });
 }
+
+/** The lines of the business [id] up to [date] whose document is in another currency: no figure has them. */
+const foreignLines = (file, id, date) => {
+  const foreign = new Set(table(file, 'Documents').filter((d) => d.CCY !== 'EUR').map((d) => d.ID));
+  return table(file, 'Calendar').filter((row) => row.Space === id && row.Date <= date && row.Action !== 'Bank match' && foreign.has(/^F\d+/.exec(row.Detail)?.[0])).map((row) => row.ID);
+};
+
+/**
+ * What the scenario itself says of the business [id] at the end of [date], beside what the lines that are done make of
+ * it, as words: every difference belongs to the lines that are named, or something is wrong.
+ */
+export function againstFile(file, book, id, date) {
+  const now = figuresOf(file, book, id, date), whole = figuresOf(file, { of: () => ({ state: 'done' }) }, id, date);
+  const foreign = foreignLines(file, id, date);
+  const names = { invoiced: 'invoiced', received: 'received', owed: 'owed by customers', toPay: 'owed to suppliers' };
+  return [id + ' ' + date + ':', ...Object.entries(names).map(([key, name]) => '  ' + name.padEnd(20) + 'file ' + euros(whole[key]).padStart(12) + '   done ' + euros(now[key]).padStart(12)
+    + (whole[key] === now[key] ? '' : '   differs by ' + euros(whole[key] - now[key]))), '  without: ' + (now.open.join(', ') || 'none'),
+  ...(foreign.length ? ['  in another currency: ' + foreign.join(', ')] : [])].join('\n');
+}

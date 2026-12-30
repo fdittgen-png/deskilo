@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// What the sales of a day take from the stock. The till takes it itself with each sale, so the line of the scenario that
+// What the sales of a day take from the stock. The till and the tab of a member take it themselves with each sale, so the line of the scenario that
 // says so is no step but a figure: once the day is sold, the item has to hold what came in less what went out.
 import { open } from '../walk/ways.mjs';
 import { ownerOf } from './standing.mjs';
@@ -19,7 +19,7 @@ export const heldAfter = (file, id, item, date) => table(file, 'Calendar')
 /** Compares what the list of the items holds of the thing in [line] with the scenario. */
 export async function checkStock(context, { line, plan, all }) {
   const { book, t, file } = context;
-  const sales = all.filter((l) => ticketOf(file, l));
+  const sales = all.filter((l) => l.kind === 'Tab' || ticketOf(file, l));
   if (sales.some((l) => book.of(l.id)?.state !== 'done')) throw new Error(line.id + ': the sales of the day are not all done');
   const held = heldAfter(file, plan.id, line.party, line.date);
   const owner = await ownerOf(context, plan);

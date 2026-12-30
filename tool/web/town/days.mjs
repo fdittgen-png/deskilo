@@ -5,10 +5,10 @@
 // counted and named at the end, never passed over.
 import { ACTS, isDone, wayOf } from './acts.mjs';
 import { compareDay } from './compare.mjs';
-import { minuteOf, momentOf } from './moments.mjs';
+import { minuteOf, momentOf, standsOn } from './moments.mjs';
 import { chooseDate, enter, openAccount } from './setup.mjs';
 
-export { minuteOf };
+export { minuteOf, standsOn };
 
 /**
  * The lines of [lines] from [from] to [to], by day and business: [{date, id, lines}], in the order of the days and,
@@ -41,12 +41,6 @@ export class Tally {
   toString() {
     return [...this.kinds].sort((a, b) => b[1].open - a[1].open).map(([kind, { done, open }]) => kind.padEnd(20) + ' done ' + done + ', no way yet ' + open).join('\n');
   }
-}
-
-/** The day on which the business [id] stands, by the last choice of a date that [book] knows, or undefined. */
-export function standsOn(book, id) {
-  const last = [...book.entries].filter(([key, { state }]) => key.startsWith('day/' + id + '/') && state === 'done').at(-1);
-  return last?.[0].split('/')[2];
 }
 
 /** Lives the [days] of daysOf in the businesses of [plans]; what is done already, the book knows. */

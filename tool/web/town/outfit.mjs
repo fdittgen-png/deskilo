@@ -162,6 +162,25 @@ async function openStudio({ book, t }, person, id, { teacher, room, places, clas
   }
 }
 
+/** Gives each of the [items], which came in with an earlier run, the price that the plan has now; the app says no other price then. */
+async function correctPrices({ book, t }, person, id, items) {
+  for (const { name, price } of items) {
+    await book.once(id + '/price/' + name + '/' + price, {
+      look: async () => null, // the same price typed twice changes nothing
+      act: () => person.step('sells "' + name + '" for ' + price, async (app) => {
+        await open(app, [t('permModuleStock')], t('stockItemsTitle'));
+        await app.tap(name, { nth: 0 });
+        await app.idle();
+        await app.tap(t('stockItemEditDetails'));
+        await app.fill(t('servicesPrice'), price);
+        await app.tap(SAVE);
+        await app.idle();
+        await app.see('€' + Number(price).toFixed(2));
+      }),
+    });
+  }
+}
+
 /** Fits the business of [plan] out through [person], who owns it and stands in it. */
 export async function fitOut(context, person, plan) {
   const { book, t } = context;
@@ -193,6 +212,8 @@ export async function fitOut(context, person, plan) {
   }
   await bring(context, person, id, 'customers', customers);
   await bring(context, person, id, 'suppliers', suppliers);
+  const there = book.of(id + '/items')?.state === 'done';
   await bring(context, person, id, 'items', items);
+  if (there) await correctPrices(context, person, id, items);
   if (studio) await openStudio(context, person, id, studio);
 }

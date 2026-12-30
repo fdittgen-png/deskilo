@@ -5,6 +5,7 @@
 import { pickTime } from '../walk/ways.mjs';
 import { minuteOf } from './moments.mjs';
 import { personCalled } from './people.mjs';
+import { ownerOf } from './standing.mjs';
 import { enter, openAccount } from './setup.mjs';
 
 /** The floor and the desk that the detail of a line names, as the drawing calls them: {floor, desk}, or null. */
@@ -46,19 +47,31 @@ async function listPlaces(app, t, floor) {
 }
 
 /** The member of [line], in a window of their own and in the business of [plan]. */
-async function memberOf(context, { line, plan }) {
+export async function memberOf(context, { line, plan }) {
   const person = await openAccount(context, personCalled(context.file, plan.id, line.party));
   if (person.inside !== plan.name) await enter(person, context, plan.name);
   return person;
 }
 
 /** Opens the place of [at] for [app] and says whether it is a booking of their own. */
-async function openDesk(app, t, at) {
+export async function openDesk(app, t, at) {
   await listPlaces(app, t, at.floor);
   await app.tap(t('editorSeatNameNumbered', { number: 1 }), { under: at.desk });
   await app.idle();
   await app.sleep(800);
   return !(await app.words()).some((words) => words.startsWith('button: ' + t('planUntilLabel'))); // the form of a new booking asks for its end
+}
+
+/** Fills in the form of a new booking from [start] to [end] and reserves. */
+async function reserveFrom(app, t, start, end) {
+  for (const [label, time] of [['planFromLabel', start], ['planUntilLabel', end]]) {
+    if ((await app.words()).some((words) => words.startsWith('button: ' + t(label)) && words.endsWith(time))) continue;
+    await app.tap(t(label));
+    await app.idle();
+    await pickTime(app, minuteOf(time));
+    await app.idle();
+  }
+  await app.tap(t('planReserveButton'), { exact: true, nth: -1 });
 }
 
 /** The member reserves the desk of [line] for the hours of their day. */
@@ -70,14 +83,7 @@ export async function reserveDesk(context, the) {
     look: () => member.step('looks whether "' + at.desk + '" is theirs', async (app) => (await openDesk(app, t, at) ? { desk: at.desk } : null)),
     act: () => member.step('reserves "' + at.desk + '"', async (app) => {
       await openDesk(app, t, at);
-      for (const [label, time] of [['planFromLabel', start], ['planUntilLabel', end]]) {
-        if ((await app.words()).some((words) => words.startsWith('button: ' + t(label)) && words.endsWith(time))) continue;
-        await app.tap(t(label));
-        await app.idle();
-        await pickTime(app, minuteOf(time));
-        await app.idle();
-      }
-      await app.tap(t('planReserveButton'), { exact: true, nth: -1 });
+      await reserveFrom(app, t, start, end);
       await app.see(at.desk);
       await app.idle();
       return { desk: at.desk, from: start, to: end };
@@ -97,6 +103,34 @@ export async function comeIn(context, the) {
       await app.tap(t('myReservationsCheckIn'), { exact: true });
       await app.idle();
       return { desk: at.desk };
+    }),
+  });
+}
+
+/** The floor with the room of [line] in the drawing of [plan]: a room that is booked as one, or undefined. */
+export const roomIn = (plan, line) => plan.outfit?.places?.find(({ rooms }) => rooms.some(({ name, whole }) => whole && name === line.resources))?.floor;
+
+/** Whether [line] is a room of the drawing that is booked as one. */
+export const booksRoom = (_, { line, plan }) => !!roomIn(plan, line);
+
+/**
+ * The owner reserves the room of [line] in their own name: a booking is for a member, and who hires the room is a
+ * customer. An evening needs a business that allows bookings outside its hours ("evenings" of its rules, openings.mjs).
+ */
+export async function reserveRoom(context, { line, plan }) {
+  const { t } = context, room = line.resources, floor = roomIn(plan, line);
+  const owner = await ownerOf(context, plan);
+  await context.book.once(line.id, {
+    look: async () => { throw new Error(line.id + ': it is not known whether "' + room + '" is reserved; look by hand'); },
+    act: () => owner.step('reserves "' + room + '" from ' + line.start + ' to ' + line.end, async (app) => {
+      await listPlaces(app, t, floor);
+      await app.tap(room);
+      await app.idle();
+      await app.sleep(800);
+      await reserveFrom(app, t, line.start, line.end);
+      await app.see(room);
+      await app.idle();
+      return { room, from: line.start, to: line.end };
     }),
   });
 }

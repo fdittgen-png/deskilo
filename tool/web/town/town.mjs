@@ -14,6 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertLocal, failureReport, stackOf, wordsFrom } from '../walk/guard.mjs';
 import { Book, homeOf, keepCopy } from './book.mjs';
+import { againstFile } from './compare.mjs';
 import { daysOf, live } from './days.mjs';
 import { giveWay } from './others.mjs';
 import { countTable, readFile, readScenario } from './reader.mjs';
@@ -82,6 +83,15 @@ const COMMANDS = {
     if (!scenario || !plan) throw new Error('setup needs the file of the scenario and the file of the plan');
     const planned = plannedBusinesses(readFile(scenario), readFile(plan), opt('only')?.split(','));
     await withTown((context) => setUp(context, planned));
+  },
+  /** Prints for --only and the days from --from to --to what the scenario says and what the lines done make of it; opens no window. */
+  against: ([scenario]) => {
+    const file = readFile(scenario), dir = path.join(homeOf(process.env), opt('stack', 'one'));
+    const book = new Book(path.join(dir, 'book.jsonl'), fs.readFileSync(path.join(dir, 'born'), 'utf8').trim());
+    try {
+      const days = daysOf(readScenario(file), { from: opt('from'), to: opt('to'), only: opt('only')?.split(',') });
+      for (const { id, date } of days) console.log(againstFile(file, book, id, date));
+    } finally { book.close(); }
   },
   /** Lives the days from --from to --to in the businesses of the plan, or in those of --only, and says what is still open. */
   live: async ([scenario, plan]) => {

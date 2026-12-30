@@ -9,7 +9,9 @@ import { recordHours, recordsHours } from './hours.mjs';
 import { billMonth, billsMonth, chargePass } from './months.mjs';
 import { billsPass, manageMember, sellPass } from './passes.mjs';
 import { checkStock, takenBySales } from './stock.mjs';
-import { booksDesk, comeIn, reserveDesk } from './bookings.mjs';
+import { booksDesk, booksRoom, comeIn, reserveDesk, reserveRoom } from './bookings.mjs';
+import { comparePlan, readsPlan } from './plans.mjs';
+import { putOnTab, putsOnTab, takenByTab } from './tabs.mjs';
 import { closeDay, closesTill, sell, sellsAtTill } from './till.mjs';
 import { bill, documentOf, goodsOf, invoice, match, matches, order, pays, receive, settle } from './trade.mjs';
 
@@ -42,12 +44,15 @@ const isCustomer = ({ line, plan }) => !!plan.outfit?.customers?.some((c) => c.n
 /** Each kind that has a way, with what is done for one of its lines: one act, or the first of several that can do it. */
 export const ACTS = {
   PO: [{ can: ({ file }, { line }) => !!goodsOf(file, line), act: order }],
-  Stock: [{ can: ({ file }, { line }) => line.detail === 'Receipt' && !!goodsOf(file, line), act: receive }, { can: takenBySales, act: checkStock }],
+  Stock: [{ can: ({ file }, { line }) => line.detail === 'Receipt' && !!goodsOf(file, line), act: receive }, { can: takenBySales, act: checkStock }, { can: takenByTab, act: checkStock }],
   Document: [{ can: buys, act: bill }, { can: invoices, act: invoice }, { can: billsPass, act: chargePass }, { can: billsMonth, act: billMonth }, { can: closesTill, act: closeDay }],
   'Time entry': [{ can: recordsHours, act: recordHours }],
   Receipt: [{ can: sellsAtTill, act: sell }],
   Reservation: [{ can: booksDesk, act: reserveDesk }],
   'Check-in': [{ can: booksDesk, act: comeIn }],
+  Room: [{ can: booksRoom, act: reserveRoom }],
+  Entitlement: [{ can: readsPlan, act: comparePlan }],
+  Tab: [{ can: putsOnTab, act: putOnTab }],
   'Supplier bill': [{ can: buys, act: bill }],
   Settlement: [{ can: pays, act: settle }],
   'Bank match': [{ can: matches, act: match }],

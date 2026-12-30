@@ -4,12 +4,15 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { ACTS, isDone, wayOf } from './acts.mjs';
-import { centsBelow, figuresOf } from './compare.mjs';
+import { againstFile, centsBelow, figuresOf } from './compare.mjs';
 import { deskIn } from './bookings.mjs';
 import { bandIn, shareIn } from './fees.mjs';
 import { momentOf } from './moments.mjs';
+import { isClosed, newYear } from './openings.mjs';
 import { isIn, partOf } from './places.mjs';
+import { freeDesk, includedIn } from './plans.mjs';
 import { letMembersBook } from './rules.mjs';
+import { chargeService, takenOn } from './tabs.mjs';
 import { rateOn } from './till.mjs';
 
 test('who joined is not done before they have the share of the plan', () => {
@@ -105,4 +108,59 @@ test('a desk that is paid with half-days of a pass has no way yet', () => {
 test('a day is lived when its first person comes in, and else at its first line', () => {
   assert.equal(momentOf([{ kind: 'PO', start: '07:15' }, { kind: 'Check-in', start: '08:30' }]), 510);
   assert.equal(momentOf([{ kind: 'PO', start: '07:15' }]), 435);
+});
+
+test('what a member takes now and pays later goes on their month, and the stock is compared after it', () => {
+  const plan = { id: 'BA', outfit: { items: [{ name: 'Juice', price: '2.00' }] } };
+  const stock = { kind: 'Stock', detail: 'Issue', party: 'Juice', link: 'Ada1', start: '17:15' };
+  const tab = { kind: 'Tab', detail: 'Juice · deferred', party: 'Ada', link: 'Ada1', start: '17:15', qty: 2 };
+  const all = [stock, tab, { ...stock, party: 'Cake', link: 'Ben1' }];
+  assert.equal(takenOn(all, tab), 'Juice');
+  assert.ok(wayOf({}, { line: tab, plan, all }));
+  assert.ok(wayOf({}, { line: stock, plan, all }).last, 'after the tabs of the day');
+  assert.equal(wayOf({}, { line: all[2], plan, all }), null, 'no tab says who took the cake');
+  assert.equal(wayOf({}, { line: tab, plan: { id: 'BA', outfit: { items: [] } }, all }), null, 'the business does not sell it');
+});
+
+test('a tab is charged only when the button says its amount', async () => {
+  const seen = [];
+  const app = { press: async () => {}, idle: async () => {}, has: async () => true, words: async () => [], see: async () => {}, choose: async (_, what) => seen.push(what), tap: async (what) => seen.push(what) };
+  await chargeService(app, (key, facts) => (facts?.price === undefined ? key : key + ' ' + facts.price), { name: 'Ada Moss', service: 'Juice', cents: 200 });
+  assert.ok(seen.includes('consumptionAddFor €2.00'), seen.join(', '));
+  assert.equal(seen.at(-1), 'eventAccept');
+});
+
+test('a room that is booked as one is reserved, and no other', () => {
+  const plan = { id: 'BA', outfit: { places: [{ floor: 'Floor 2', rooms: [{ name: 'Hall', whole: true }, { name: 'Shop', desks: ['Desk 1'] }] }] } };
+  const line = { kind: 'Room', detail: 'Choir · 10 seats', resources: 'Hall', start: '17:45', end: '19:45' };
+  assert.ok(wayOf({}, { line, plan, all: [line] }));
+  assert.equal(wayOf({}, { line: { ...line, resources: 'Shop' }, plan, all: [line] }), null);
+});
+
+test('the half-days of a plan are read in the form of a desk that nobody has that day', () => {
+  const plan = { id: 'BA', outfit: { places: [{ floor: 'Floor 1', rooms: [{ name: 'Hall', desks: ['Desk 1', 'Desk 2'] }] }] } };
+  const line = { kind: 'Entitlement', detail: 'Monthly desk days', party: 'Ada', qty: 20, unit: 'days' };
+  const all = [line, { kind: 'Reservation', detail: 'Floor 1 · desk 1 · A1' }];
+  assert.deepEqual(freeDesk(plan, all), { floor: 'Floor 1', desk: 'Desk 2' });
+  assert.ok(wayOf({}, { line, plan, all }));
+  assert.equal(wayOf({}, { line, plan, all: [...all, { kind: 'Reservation', detail: 'Floor 1 · desk 2 · A2' }] }), null);
+  assert.equal(includedIn(['Desk 2', 'Within the plan: 1 of 40 half-days used']), 40);
+  assert.equal(includedIn(['Desk 2']), undefined);
+});
+
+test('a closure day is found in the words of the page, and the year begins on its first day', () => {
+  assert.equal(newYear({ date: '2031-02-03' }), '2031-01-01');
+  assert.ok(isClosed(['Wednesday, January 1, 2031 New Year'], '2031-01-01'));
+  assert.ok(!isClosed(['January 11, 2031'], '2031-01-01'));
+});
+
+test('the figures of the file stand beside those of the lines that are done', () => {
+  const file = {
+    Documents: [['ID', 'Seller', 'Buyer', 'CCY', 'EUR'], [['F1', 'BA', 'Ada', 'EUR', 30], ['F2', 'BA', 'Ben', 'EUR', 12], ['F3', 'BA', 'Cy', 'GBP', 9]]],
+    Calendar: [['ID', 'Date', 'Space', 'Action', 'Detail'], [['E1', '2031-01-02', 'BA', 'Document', 'F1 · Dues'], ['E2', '2031-01-02', 'BA', 'Document', 'F2 · Dues'], ['E3', '2031-01-02', 'BA', 'Document', 'F3 · Ticket']]],
+  };
+  const words = againstFile(file, { of: (id) => (id === 'E1' ? { state: 'done' } : undefined) }, 'BA', '2031-01-02');
+  assert.match(words, /invoiced +file +€42\.00 +done +€30\.00 +differs by €12\.00/);
+  assert.match(words, /without: E2$/m);
+  assert.match(words, /in another currency: E3/);
 });

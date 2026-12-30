@@ -8,8 +8,9 @@
 // end of it goes onto an invoice of its own.
 import { open, startOver } from '../walk/ways.mjs';
 import { personCalled } from './people.mjs';
-import { billOfMember, manageMember, passOf, sellPass } from './passes.mjs';
+import { billOfMember, passOf, sellPass } from './passes.mjs';
 import { ownerOf } from './standing.mjs';
+import { chargeService } from './tabs.mjs';
 import { documentOf, euros, invoice, payment } from './trade.mjs';
 
 /** The bill is issued, and the app asks for its sending as an e-invoice, whose function this server does not run. */
@@ -93,15 +94,7 @@ async function addParking(context, { line, plan, who, times }) {
   await book.once(line.id + '/parking', {
     look: async () => { throw new Error(line.id + ': it is not known whether the parking is on the month; look by hand'); },
     act: () => owner.step('puts ' + times + ' × "' + service + '" on the month of "' + who.name + '"', async (app) => {
-      await manageMember(app, t, who.name);
-      await app.tap(t('memberPageAddService'));
-      await app.choose('Service', service);
-      for (let i = 1; i < times; i++) await app.tap(t('a11yIncrease'));
-      await app.tap(t('consumptionAddFor', { price: '' }).trim());
-      await app.see(t('consumptionRecorded'));
-      await app.tap(t('tabEvents'));
-      await app.tap(t('eventAccept'), { nth: 0 });
-      await app.idle();
+      await chargeService(app, t, { name: who.name, service, times });
       return { times };
     }),
   });
