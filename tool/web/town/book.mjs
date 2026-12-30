@@ -87,13 +87,14 @@ export class Book {
   /**
    * Takes the step [id] once and for all and answers what the app gave for it, such as {number: 'INV-2027-0001'}. [act]
    * takes it. When an earlier run began it and nobody knows how that ended, [look] looks on the screen first and answers
-   * what the app gave then, or null when it is not there: only then is it taken.
+   * what the app gave then, or null when it is not there: only then is it taken. A step that sells, bills or pays looks
+   * [first] in any case; [look] is told what the book knows, and throws when it finds what it cannot tell for its own.
    */
-  async once(id, { act, look }) {
+  async once(id, { act, look, first = false }) {
     const known = this.of(id);
     if (known?.state === 'done') return known.gave;
     const from = Date.now();
-    const found = known ? await look() : null;
+    const found = known || first ? await look(known) : null;
     if (!found) this.write(id, { state: 'started' });
     let gave = found;
     try {

@@ -7,6 +7,7 @@
 // Where a month was billed early all the same, the book says so under earlyBill, and what the member has to pay at the
 // end of it goes onto an invoice of its own.
 import { open, startOver } from '../walk/ways.mjs';
+import { doubtful, numbersOf, throughStatements } from './before.mjs';
 import { personCalled } from './people.mjs';
 import { billOfMember, passOf, sellPass } from './passes.mjs';
 import { ownerOf } from './standing.mjs';
@@ -56,9 +57,13 @@ export async function billMonth(context, { line, plan }) {
   await addParking(context, { line, plan, who, times: Number(MONTH.exec(doc.Description)[1]) });
   const owner = await ownerOf(context, plan);
   const { number } = await book.once(line.id, {
-    look: () => owner.step('looks whether the month of "' + who.name + '" is billed', async (app) => {
+    first: true,
+    look: (known) => owner.step('looks whether the month of "' + who.name + '" is billed', async (app) => {
       await open(app, [t('uxNavSales')], t('featureInvoicing'));
-      return billOfMember(app, t, who.name, cents);
+      const there = await billOfMember(app, t, who.name, cents);
+      if (known || !there) return there;
+      if (!numbersOf(context, plan).has(there.number)) doubtful(line, '"' + who.name + '" has the bill ' + there.number);
+      return null; // the bill of another month, over the same amount
     }),
     act: () => owner.step('bills the month of "' + who.name + '" (' + doc.ID + ')', async (app) => {
       await app.press('Escape');
@@ -109,15 +114,8 @@ async function settlePart(context, { plan, pass, number, party }) {
     act: async () => {
       await startOver(owner, t); // the page of the bank does not know the new bill yet
       return owner.step('matches the payment of "' + party + '" with ' + number, async (app) => {
-        await open(app, [t('uxNavFinance')], t('bankStatementsTitle'));
-        await app.idle();
         const waits = payment(pass.doc, party);
-        const statements = (await app.words()).filter((words) => /^button: .*, [1-9]\d* to do$/s.test(words)).map((words) => words.slice(8));
-        for (const one of statements) {
-          if (await app.has(waits)) break; // the page has every statement as a button, and the movements of the one that is chosen
-          await app.tap(one);
-          await app.idle();
-        }
+        await throughStatements(app, t, (words) => words.some((one) => one.includes(waits)));
         await app.tap(waits);
         await app.tap(number);
         await app.tap(t('bankReviewConfirmPartial', { amount: euros(Math.round(Number(pass.doc.EUR) * 100)) }));

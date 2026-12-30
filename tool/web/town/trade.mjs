@@ -3,6 +3,7 @@
 // How a business of the town buys, bills and is paid: orders with their goods and bills, bills without goods, invoices,
 // and the payments on the statement of the bank. The amounts are those of the scenario, tax included.
 import { open, readStatement, startOver, typedDate } from '../walk/ways.mjs';
+import { broughtBefore, doubtful, numbersOf, throughStatements } from './before.mjs';
 import { personIn } from './people.mjs';
 import { table } from './reader.mjs';
 import { ownerOf } from './standing.mjs';
@@ -131,6 +132,7 @@ export async function bill(context, { line, plan, all }) {
   const ordered = / × \d+$/.test(doc.Description) && orderOf(all, line);
   const owner = await ownerOf(context, plan);
   await book.once(line.id, {
+    first: true,
     look: () => owner.step('looks whether the bill ' + doc.ID + ' is there', async (app) => {
       await open(app, [t('navPurchasesGroup')], t('hubPurchasesTitle'));
       await app.idle();
@@ -195,23 +197,23 @@ export async function invoice(context, { line, plan }) {
   const customer = personIn(file, plan.id, doc.Buyer)?.name ?? listedAs(file, doc.Buyer);
   const owner = await ownerOf(context, plan);
   const listed = (app) => open(app, [t('uxNavSales')], t('featureInvoicing'));
+  const known = numbersOf(context, plan);
   await book.once(line.id, {
+    first: true,
     look: () => owner.step('looks whether the invoice ' + doc.ID + ' is there', async (app) => {
       await listed(app);
       await app.idle();
       if (!(await app.words()).some((words) => words.includes(customer))) return null;
       await app.tap(customer);
       await app.idle();
-      const theirs = new Set((await app.words()).filter((words) => words.startsWith('button: ')).map((words) => NUMBER.exec(words)?.[0]).filter(Boolean));
+      const theirs = new Set((await app.words()).filter((words) => words.startsWith('button: ')).map((words) => NUMBER.exec(words)?.[0]).filter((number) => number && !known.has(number)));
       for (const number of theirs) {
         await app.tap(number);
         await numberShown(app, t);
         if ((await app.words()).some((words) => words.includes(doc.ID))) return { number };
-        await listed(app);
-        await app.tap(customer);
-        await app.idle();
+        doubtful(line, '"' + customer + '" has the invoice ' + number + ' without ' + doc.ID);
       }
-      return null; // whatever is there names other documents of the scenario
+      return null; // the lines of the book made whatever is there
     }),
     act: () => owner.step('issues the invoice ' + doc.ID + ' to "' + customer + '"', async (app) => {
       await listed(app);
@@ -239,10 +241,10 @@ export async function invoice(context, { line, plan }) {
 /** [cents] as the app writes them. */
 export const euros = (cents) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(cents / 100);
 
-/** The line that made the invoice which [line] pays. */
+/** The line that made the invoice, or brought the bill, which [line] pays. */
 const invoicedBy = (file, plan, line) => table(file, 'Calendar')
   .map((row) => ({ id: row.ID, business: row.Space, kind: row.Action, detail: row.Detail }))
-  .find((l) => l.kind === 'Document' && l.business === plan.id && l.detail.startsWith(documentOf(file, line).ID));
+  .find((l) => ['Document', 'Supplier bill'].includes(l.kind) && l.business === plan.id && l.detail.startsWith(documentOf(file, line).ID));
 
 /** Whether [line] pays an invoice or a pass that the book knows, in the money of the business. */
 export function pays({ book, file }, { line, plan }) {
@@ -255,24 +257,36 @@ export function pays({ book, file }, { line, plan }) {
 export const matches = (context, the) => pays(context, the)
   && !context.book.of(invoicedBy(context.file, the.plan, the.line).id).gave.onMonth;
 
-/** What the bank says of a payment by [party] for [doc], which has no number of the app yet. */
+/** Whether [line] pays, or matches the payment of, a supplier's bill that the book knows, in the money of the business. */
+export function paysSupplier({ book, file }, { line, plan }) {
+  const doc = documentOf(file, line);
+  return doc?.Buyer === plan.id && doc.CCY === 'EUR' && book.of(invoicedBy(file, plan, line)?.id)?.state === 'done';
+}
+
+/** Whether the bank has [line] on the statement of its day: the payment of a customer, or one to a supplier. */
+export const onStatement = (context, the) => pays(context, the) || paysSupplier(context, the);
+
+/** What the bank says of a payment by or to [party] for [doc], by the ID of the scenario; a bill has it as its number too. */
 export const payment = (doc, party) => doc.ID + ' ' + party;
 
 /** The payments of the day come as one statement: the first line of them brings it, the others are on it. */
 export async function settle(context, { line, plan, all }) {
   const { book, t, file } = context;
-  const payments = all.filter((l) => l.kind === 'Settlement' && pays(context, { line: l, plan }));
+  const payments = all.filter((l) => l.kind === 'Settlement' && onStatement(context, { line: l, plan }));
   const id = 'bank/' + plan.id + '/' + line.date;
+  const gave = { lines: payments.map((l) => l.id) };
   await book.once(id, {
-    look: async () => null, // the app says of a statement it knows that it was imported before
+    first: true,
+    look: async () => (await ownerOf(context, plan)).step('looks whether the bank has the payments of ' + line.date, async (app) =>
+      (await broughtBefore(app, t, line, payments.map((l) => documentOf(file, l).ID)) ? gave : null)),
     act: async () => {
       const owner = await ownerOf(context, plan);
       await startOver(owner, t); // the page of the bank does not know the new invoices yet
       await readStatement(owner, t, payments.map((l) => ({
-        date: l.date, amount: Number(documentOf(file, l).EUR).toFixed(2),
-        text: matches(context, { line: l, plan }) ? book.of(invoicedBy(file, plan, l).id).gave.number + ' ' + l.party : payment(documentOf(file, l), l.party),
+        date: l.date, amount: (paysSupplier(context, { line: l, plan }) ? '-' : '') + Number(documentOf(file, l).EUR).toFixed(2),
+        text: (matches(context, { line: l, plan }) ? book.of(invoicedBy(file, plan, l).id).gave.number + ' ' : '') + payment(documentOf(file, l), l.party),
       })));
-      return { lines: payments.map((l) => l.id) };
+      return gave;
     },
   });
   if (!book.of(id).gave.lines.includes(line.id)) throw new Error(line.id + ': its payment is not on the statement of the day');
@@ -285,8 +299,15 @@ export async function match(context, { line, plan, all }) {
   const sure = all.filter((l) => l.kind === 'Bank match' && matches(context, { line: l, plan }));
   const cents = sure.reduce((sum, l) => sum + Math.round(Number(documentOf(file, l).EUR) * 100), 0);
   const id = 'match/' + plan.id + '/' + line.date;
+  const settled = (l) => t('bankLineMatched', { number: book.of(invoicedBy(file, plan, l).id).gave.number });
   await book.once(id, {
-    look: byHand(line),
+    first: true,
+    look: async (known) => {
+      if (known) return byHand(line)();
+      const words = await (await ownerOf(context, plan)).step('looks whether a payment is matched already', (app) => app.words());
+      const one = sure.find((l) => words.some((said) => said.includes(settled(l))));
+      return one ? doubtful(one, 'its payment is matched already') : null;
+    },
     act: async () => {
       const owner = await ownerOf(context, plan);
       await owner.step('confirms ' + sure.length + ' sure matches', async (app) => {
@@ -294,11 +315,33 @@ export async function match(context, { line, plan, all }) {
         await app.tap(confirm);
         await app.see(t('bankBatchTitle'));
         await app.tap(confirm); // the question's own button says the same
-        await app.see(t('bankLineMatched', { number: book.of(invoicedBy(file, plan, sure.at(-1)).id).gave.number }));
+        await app.see(settled(sure.at(-1)));
       });
       return { lines: sure.map((l) => l.id) };
     },
   });
   if (!book.of(id).gave.lines.includes(line.id)) throw new Error(line.id + ': it was not among the matches of the day');
   await book.once(line.id, { look: async () => null, act: async () => ({ by: id }) });
+}
+
+/** Confirms that the payment on the bank account pays the supplier's bill of [line], the whole of it. */
+export async function matchSupplier(context, { line, plan }) {
+  const { book, t, file } = context;
+  const doc = documentOf(file, line), text = payment(doc, line.party);
+  const settles = t('bankReviewSettles', { numbers: doc.ID });
+  const owner = await ownerOf(context, plan);
+  await book.once(line.id, {
+    first: true,
+    look: () => owner.step('looks whether the bill ' + doc.ID + ' is paid', async (app) => {
+      if (!await throughStatements(app, t, (words) => words.some((one) => one.includes(text)))) throw new Error(line.id + ': the bank has no movement "' + text + '"');
+      return (await app.words()).some((one) => one.includes(settles)) ? { bill: doc.ID } : null;
+    }),
+    act: () => owner.step('pays the bill ' + doc.ID + ' of "' + line.party + '" with its movement', async (app) => {
+      await app.tap(text);
+      await app.see(t('bankSplitReviewTitle')); // the bank's text names the bill, so it is chosen
+      await app.tap(t('bankOutConfirmBill', { amount: euros(Math.round(Number(doc.EUR) * 100)), number: doc.ID }));
+      await app.see(settles);
+      return { bill: doc.ID };
+    }),
+  });
 }

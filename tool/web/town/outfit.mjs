@@ -142,7 +142,7 @@ async function correctStudio({ book, t }, id, once, { inSetup, room, places, cla
 }
 
 /** Sets up what a business with classes offers: the classes, who gives them and where, their hours, and what is sold for them. */
-async function openStudio({ book, t }, person, id, { teacher, room, places, classes, products = [] }) {
+async function openStudio({ book, t }, person, id, { teacher, room, otherRooms = [], places, classes, products = [] }) {
   const inClasses = [t('featureSessionsTitle')];
   const inSetup = [...inClasses, t('navLevelSetup')];
   const once = (what, words, act) => book.once(id + '/' + what, { look: async () => null, act: () => person.step(words, act) });
@@ -170,14 +170,15 @@ async function openStudio({ book, t }, person, id, { teacher, room, places, clas
     await app.tap(SAVE);
     await app.see(teacher);
   });
-  await once('room', 'adds a room', async (app) => {
+  const addRoom = (what, name) => once(what, 'adds the room "' + name + '"', async (app) => {
     await open(app, inSetup, t('sessionRoomsTitle'));
     await app.tap(t('sessionRoomAdd'));
-    await app.fill(t('servicesName'), room);
+    await app.fill(t('servicesName'), name);
     await app.fill(t('sessionRoomCapacity'), places);
     await app.tap(SAVE);
-    await app.see(room);
+    await app.see(name);
   });
+  await addRoom('room', room);
   for (const { name, kind, price } of products) {
     await once('product/' + name, 'sells "' + name + '" from now on', async (app) => {
       await open(app, inSetup, t('sessionProductsTitle'));
@@ -206,6 +207,8 @@ async function openStudio({ book, t }, person, id, { teacher, room, places, clas
       });
     }
   }
+  // after the hours: as long as there is one room, the form of the timetable has it chosen already
+  for (const name of otherRooms) await addRoom('another room/' + name, name);
 }
 
 /** Gives each of the [items], which came in with an earlier run, the price that the plan has now; the app says no other price then. */

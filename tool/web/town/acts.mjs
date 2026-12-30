@@ -2,6 +2,7 @@
 //
 // How each kind of line of the scenario is done in the app, by the person it belongs to. An act gets the line and the
 // plan of its business, and keeps what the app gave under the ID of the line in the book.
+import { doubtful, throughStatements } from './before.mjs';
 import { codeOf, join, joinRecords, letIn, personCalled } from './people.mjs';
 import { ownerOf } from './standing.mjs';
 import { joinsWithShare, setShare } from './fees.mjs';
@@ -14,7 +15,7 @@ import { bookPlace, comeToClass, isOfClass, readRoster, sellProduct, sellsProduc
 import { comparePlan, readsPlan } from './plans.mjs';
 import { putOnTab, putsOnTab, takenByTab } from './tabs.mjs';
 import { closeDay, closesTill, sell, sellsAtTill } from './till.mjs';
-import { bill, documentOf, goodsOf, invoice, match, matches, order, pays, receive, settle } from './trade.mjs';
+import { bill, documentOf, euros, goodsOf, invoice, match, matches, matchSupplier, onStatement, order, paysSupplier, receive, settle } from './trade.mjs';
 
 /** Whether [line] is the bill of a supplier, of the business of [plan] or of one that is not in the town. */
 const buys = ({ file }, { line, plan }) => documentOf(file, line)?.Buyer === plan.id;
@@ -57,17 +58,22 @@ export const ACTS = {
   Entitlement: [{ can: readsPlan, act: comparePlan }],
   Tab: [{ can: putsOnTab, act: putOnTab }],
   'Supplier bill': [{ can: buys, act: bill }],
-  Settlement: [{ can: pays, act: settle }],
-  'Bank match': [{ can: matches, act: match }],
+  Settlement: [{ can: onStatement, act: settle }],
+  'Bank match': [{ can: matches, act: match }, { can: paysSupplier, act: matchSupplier }],
 
-  /** The balance at the beginning came with the setup, as the first statement of the bank. */
-  Opening: ({ book }, { line }) => book.once(line.id, {
-    look: async () => null,
-    act: async () => {
-      if (book.of('setup/' + line.business + '/opening')?.state !== 'done') throw new Error('the setup has not brought the opening balance');
-      return { by: 'setup' };
-    },
-  }),
+  /** The balance at the beginning came with the setup, as the first statement of the bank: the page has to show its amount. */
+  Opening: async (context, { line, plan }) => {
+    const { book, t } = context, amount = euros(Math.round(Number(line.qty) * 100));
+    if (book.of('setup/' + line.business + '/opening')?.state !== 'done') throw new Error('the setup has not brought the opening balance');
+    const owner = await ownerOf(context, plan);
+    await book.once(line.id, {
+      look: async () => null, // it only reads
+      act: () => owner.step('reads the opening balance on the page of the bank', async (app) => {
+        if (!await throughStatements(app, t, (words) => words.some((one) => one.includes('Opening balance') && one.includes(amount)))) doubtful(line, 'no movement "Opening balance" has ' + amount);
+        return { by: 'setup', compared: { cents: Math.round(Number(line.qty) * 100) } };
+      }),
+    });
+  },
 
   /** Somebody joins with the code, the owner lets them in, their customer record becomes one with the new member, and they get their share. */
   Join: async (context, { line, plan }) => {
@@ -84,5 +90,7 @@ export const ACTS = {
   /** The owner sells the member the pass with as many half-days as the line says; its document may have sold it already. Half-days used have no way yet. */
   Pass: [{ can: (_, { line }) => Number(line.qty) > 0, act: sellPass }],
 };
+/** It only reads, whatever date the business stands on: nobody goes back to the first day for it. */
+ACTS.Opening.anyDay = true;
 /** The owner lets them in, joins their two records and gives them their share. */
 ACTS.Join.parts = (the, context) => ['/in', ...(isCustomer(the) ? ['/one'] : []), ...(joinsWithShare(context, the) ? ['/share'] : [])];

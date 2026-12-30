@@ -4,6 +4,7 @@
 // person it belongs to. How a kind of line is done stands in ACTS (acts.mjs); a kind that has no way there yet is
 // counted and named at the end, never passed over.
 import { ACTS, isDone, wayOf } from './acts.mjs';
+import { compareMemberships } from './classes.mjs';
 import { compareDay } from './compare.mjs';
 import { minuteOf, momentOf, standsOn } from './moments.mjs';
 import { chooseDate, enter, openAccount } from './setup.mjs';
@@ -65,7 +66,8 @@ export async function live(context, plans, days, acts = ACTS) {
     const owner = await openAccount(context, plan.owner);
     await enter(owner, context, plan.name);
     // One moment for the whole day: each choice of a time is a page of its own, and no line needs a minute of its own.
-    if (standsOn(book, id) !== date) {
+    const needsDay = todo.map((line) => wayOf(context, { line, plan, all: lines }, acts)).some((act) => act && !act.anyDay);
+    if (needsDay && standsOn(book, id) !== date) {
       // who comes back to an earlier day chooses it again, under an entry of its own
       const before = [...book.entries.keys()].filter((key) => key.startsWith('day/' + id + '/' + date)).length;
       await chooseDate(context, owner, plan, { date, minute: momentOf(todo), id: 'day/' + id + '/' + date + (before ? '/' + before : '') });
@@ -80,7 +82,10 @@ export async function live(context, plans, days, acts = ACTS) {
       tally.add(line.kind, 'done');
       done++;
     }
-    if (context.file) await compareDay(context, { plan, date });
+    if (context.file && (needsDay || standsOn(book, id) === date)) { // the pages of another day say nothing of this one
+      await compareDay(context, { plan, date });
+      await compareMemberships(context, { plan, date });
+    }
     log(date + ' ' + id + ': ' + done + ' of ' + lines.length + ' lines done');
   }
   return tally;

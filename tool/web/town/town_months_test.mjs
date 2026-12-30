@@ -38,7 +38,8 @@ const PLAN = { id: 'BA', name: 'Baker UAT', owner: { id: 'P1' }, outfit: { rules
 function scene(t) {
   const seen = [];
   const words = ['Invoice ' + BILL, 'Ada Moss €127.00', 'Ada Moss €7.00', '€7.00', 'button: Account · 1 movement, 1 to do'];
-  const app = new Proxy({ words: async () => words, has: async () => false }, {
+  const app = new Proxy({ words: async () => words.filter((one) => !one.startsWith('Ada Moss') || seen.some((did) => did.includes('Issue'))), // no bill before one is issued
+    has: async () => false }, {
     get: (known, name) => (name === 'then' ? undefined : known[name] ?? (async (...what) => { seen.push([name, ...what.filter((w) => typeof w === 'string')].join(' ')); })),
   });
   const person = { place: 'business', inside: 'Baker UAT', who: 'P1', step: (_, act) => act(app) };

@@ -3,6 +3,7 @@
 // A business that gives classes ("studio" of its outfit, outfit.mjs): its members book a place and come in to the class in
 // windows of their own, the teacher reads on the roster who came, and the owner sells a membership at the desk.
 import { open } from '../walk/ways.mjs';
+import { doubtful, numbersOf } from './before.mjs';
 import { memberOf } from './bookings.mjs';
 import { personCalled } from './people.mjs';
 import { table } from './reader.mjs';
@@ -28,9 +29,44 @@ export function classIn(plan, { date: today, detail, kind }) {
   return one.on.some((on) => on.weekday === weekday) ? { name, date, day: dayWords(date) } : null;
 }
 
-/** Whether [line] is a class of the timetable of [plan], or a place in one, in the room where the timetable has it. */
+/** Whether [line] is a class of the timetable of [plan], or a place in one, in a room that the business has. */
 export const isOfClass = (_, { line, plan }) => !!classIn(plan, line)
-  && (line.kind === 'Reservation' || line.detail.split(' · ')[1] === plan.outfit.studio.room);
+  && (line.kind === 'Reservation' || [plan.outfit.studio.room, ...plan.outfit.studio.otherRooms ?? []].includes(line.detail.split(' · ')[1]));
+
+/** The room in which the scenario [file] has the class [one] of the business of [plan] on its day, or undefined. */
+export const roomOf = (file, plan, one) => table(file, 'Calendar')
+  .find((row) => row.Space === plan.id && row.Action === 'Yoga' && row.Date === one.date && row.Detail.startsWith(one.name + ' · '))?.Detail.split(' · ')[1];
+
+/**
+ * The owner gives the class [one] the room of the scenario on its day, before anybody books it: only this date changes,
+ * and the timetable keeps its own room. A class in the room of the timetable needs nothing.
+ */
+async function moveToItsRoom(context, plan, one) {
+  const { book, t, file } = context, room = roomOf(file, plan, one);
+  if (!room || room === plan.outfit.studio.room) return;
+  const id = 'class-room/' + plan.id + '/' + one.name + '/' + one.date;
+  if (book.of(id)?.state === 'done') return;
+  const owner = await ownerOf(context, plan);
+  await book.once(id, {
+    look: async () => null, // a class that is in the room already leaves nothing to publish, and the run stops there
+    act: () => owner.step('gives "' + one.name + '" of ' + one.date + ' the room "' + room + '"', async (app) => {
+      await app.press('Escape');
+      await app.tap(t('tabCalendar'), { exact: true, nth: 0 });
+      await app.idle();
+      await app.tap(t('calendarBoardSessions'), { exact: true });
+      await app.idle();
+      await app.tap(one.name, { nth: -1 }); // the week of today has the class of the timetable twice, and this is the later one
+      await app.see(t('sessionPlannerAddToDraft'));
+      await app.idle();
+      await app.tap(room, { exact: true });
+      await app.tap(t('sessionPlannerAddToDraft'));
+      await app.see(t('sessionPlannerDraftCount', { count: 1 }));
+      await app.tap(t('sessionPlannerPublish'));
+      await app.see(t('sessionPlannerPublished', { count: 1 }));
+      return { room };
+    }),
+  });
+}
 
 /** What a button does with the class [one], in the words that a screen reader says: "Book: Stretch, Tue, 7 Jan 2031". */
 const act = (t, key, one) => t('sessionActOn', { action: t(key), target: one.name + ', ' + one.day });
@@ -47,6 +83,7 @@ async function openClasses(app, t, one) {
 /** The member of [the] books a place in the class of its line. */
 export async function bookPlace(context, the) {
   const { t } = context, one = classIn(the.plan, the.line);
+  await moveToItsRoom(context, the.plan, one);
   const member = await memberOf(context, the);
   await context.book.once(the.line.id, {
     look: () => member.step('looks whether they have a place in "' + one.name + '"', async (app) => {
@@ -92,9 +129,6 @@ export async function sellProduct(context, { line, plan }) {
   const { book, t, file } = context;
   const doc = documentOf(file, line), who = personCalled(file, plan.id, doc.Buyer).name.normalize('NFC');
   const owner = await ownerOf(context, plan);
-  // each business counts its invoices from 1, so a number is taken only by the lines of this one
-  const mine = new Set(table(file, 'Calendar').filter((row) => row.Space === plan.id).map((row) => row.ID));
-  const known = () => [...book.entries].filter(([id]) => mine.has(id) || id.startsWith('mistake/' + plan.id + '/')).map(([, { gave }]) => gave?.number);
   const theirBill = async (app) => {
     await open(app, [t('uxNavSales')], t('featureInvoicing'));
     await app.idle();
@@ -104,11 +138,16 @@ export async function sellProduct(context, { line, plan }) {
     if (!row) return null;
     await app.tap(row.slice('button: '.length, 'button: '.length + who.length));
     await app.idle();
-    const number = await soon(app, (all) => all.flatMap((words) => words.match(/\b[A-Z]{2,}-\d{4}-\d+\b/g) ?? []).find((one) => !known().includes(one)));
+    const number = await soon(app, (all) => all.flatMap((words) => words.match(/\b[A-Z]{2,}-\d{4}-\d+\b/g) ?? []).find((one) => !numbersOf(context, plan).has(one)));
     return number ? { number } : null;
   };
   await book.once(line.id, {
-    look: () => owner.step('looks whether ' + who + ' has the invoice', theirBill),
+    first: true,
+    look: async (known) => {
+      const bill = await owner.step('looks whether ' + who + ' has the invoice', theirBill);
+      // a sale at the desk takes no word of ours, so only a sale that the book saw begin can be this one
+      return bill && !known ? doubtful(line, who + ' has the invoice ' + bill.number) : bill;
+    },
     act: async () => {
       await owner.step('sells "' + doc.Description + '" to ' + who, async (app) => {
         await open(app, [t('featureSessionsTitle')], t('deskCustomersTitle'));
@@ -205,3 +244,32 @@ export async function readRoster(context, { line, plan, all }) {
   });
 }
 readRoster.last = true;
+
+/** Which of the [names] hold [product] as paid in [rows], the words of the page of the clients; one that waits for its payment does not count. */
+export const holding = (names, product, rows, waits) => names.filter((who) => rows.some((words) => sameName(who, words) && words.replaceAll(waits, '').includes(product)));
+
+/** Compares on the page of the clients that each membership whose payment was matched on [date] is valid now. */
+export async function compareMemberships(context, { plan, date }) {
+  const { book, t, file } = context;
+  const paid = table(file, 'Calendar').filter((row) => row.Space === plan.id && row.Date === date && row.Action === 'Bank match' && book.of(row.ID)?.state === 'done')
+    .map((row) => documentOf(file, { detail: row.Detail })).filter((doc) => plan.outfit?.studio?.products?.some(({ name }) => name === doc.Description) && doc.Seller === plan.id);
+  if (!paid.length || book.of('memberships/' + plan.id + '/' + date)?.state === 'done') return;
+  const owner = await ownerOf(context, plan);
+  await book.once('memberships/' + plan.id + '/' + date, {
+    look: async () => null, // it only reads
+    act: () => owner.step('reads which memberships are valid', async (app) => {
+      await app.press('Escape');
+      await open(app, [t('featureSessionsTitle')], t('deskCustomersTitle'));
+      await app.idle();
+      const missing = [];
+      for (const doc of paid) {
+        const who = personCalled(file, plan.id, doc.Buyer).name.normalize('NFC');
+        if (await app.has(t('recordsFilter'))) await app.fill(t('recordsFilter'), who); // a long list holds only the rows in view
+        const valid = await soon(app, (words) => holding([who], doc.Description, words, t('deskCustomersPending', { name: doc.Description })).length);
+        if (!valid) missing.push(who);
+      }
+      if (missing.length) throw new Error('paid and not valid: ' + missing.join(', '));
+      return { compared: { valid: paid.length } };
+    }),
+  });
+}

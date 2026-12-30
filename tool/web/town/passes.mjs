@@ -2,7 +2,9 @@
 //
 // The passes of half-days that a business sells to its members. The app charges a pass on the bill of the month, and a
 // month can be billed only once: how a pass is paid on the day it is sold stands in months.mjs.
+import { doubtful } from './before.mjs';
 import { personCalled } from './people.mjs';
+import { table } from './reader.mjs';
 import { ownerOf } from './standing.mjs';
 import { documentOf, euros, numberShown } from './trade.mjs';
 
@@ -26,10 +28,14 @@ export async function sellPass(context, { line, plan }) {
   const who = personCalled(context.file, plan.id, line.party);
   const owner = await ownerOf(context, plan);
   const left = t('carnetBalance', { count: Number(line.qty) });
+  const earlier = table(context.file, 'Calendar').some((row) => row.Action === 'Pass' && row.Space === plan.id && row.Party === line.party && row.ID !== line.id && book.of(row.ID)?.state === 'done');
   await book.once(line.id, {
-    look: () => owner.step('looks whether "' + who.name + '" has a pass', async (app) => {
+    first: true,
+    look: (known) => owner.step('looks whether "' + who.name + '" has a pass', async (app) => {
       await manageMember(app, t, who.name);
-      return await app.has(left) ? { pass: pass.name } : null;
+      if (!await app.has(left)) return null;
+      if (known) return { pass: pass.name };
+      return earlier ? null : doubtful(line, '"' + who.name + '" has a pass that is still whole'); // one of an earlier line may be whole too
     }),
     act: () => owner.step('sells "' + pass.name + '" to "' + who.name + '"', async (app) => {
       await manageMember(app, t, who.name);
