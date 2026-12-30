@@ -133,6 +133,21 @@ class Day {
     }
   }
 
+  /** Whether [line] is done on the day after this one, first thing: a month is closed when its last day is over. */
+  isNextDay(line) { return !!this.way(line)?.nextDay; }
+
+  /** Chooses the first minute of the day after this one, and takes there what waits for it. */
+  async nextMorning() {
+    const { context, plan, date } = this;
+    const todo = this.lines.filter((line) => !this.isIn(line) && this.isNextDay(line));
+    if (!todo.some((line) => !this.whyNot(line))) return;
+    const next = new Date(Date.parse(date) + 86400000).toISOString().slice(0, 10);
+    const owner = await openAccount(context, plan.owner);
+    await enter(owner, context, plan.name);
+    if (standsOn(context.book, plan.id) !== next) await chooseDate(context, owner, plan, { date: next, minute: 0, id: 'day/' + plan.id + '/' + next });
+    await this.take(todo);
+  }
+
   /** Compares the figures of the day, where the business stands on it: the pages of another day say nothing of this one. */
   async compare() {
     const { context, plan, date } = this;
@@ -151,15 +166,16 @@ class Day {
     const from = Date.now(), { context, lines } = this;
     let shut; // why the day itself could not be opened
     try {
-      if (lines.some((line) => !this.isIn(line) && this.canBe(line))) {
+      if (lines.some((line) => !this.isIn(line) && !this.isNextDay(line) && this.canBe(line))) {
         await context.enough?.();
         await context.giveWay();
-        const todo = lines.filter((line) => !this.isIn(line));
+        const todo = lines.filter((line) => !this.isIn(line) && !this.isNextDay(line));
         shut = await twice(context, () => this.open(todo));
         if (shut) this.count('day', shut);
         else await this.take(todo);
       }
       if (!shut) await this.compare();
+      if (!shut) await this.nextMorning();
     } catch (e) {
       row.stopped = true;
       throw e;

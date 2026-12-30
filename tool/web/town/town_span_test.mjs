@@ -10,6 +10,7 @@ import test from 'node:test';
 import { StepFailure } from '../walk/person.mjs';
 import { Book } from './book.mjs';
 import { daysOf, live } from './days.mjs';
+import { standsOn } from './moments.mjs';
 import { needsOf } from './needs.mjs';
 import { enough } from './others.mjs';
 import { readScenario } from './reader.mjs';
@@ -47,7 +48,7 @@ function scene(t, { rows = ROWS, ways = {}, more = {} } = {}) {
   t.after(() => { book.close(); fs.rmSync(folder, { recursive: true }); });
   book.write('setup/P9/account', { state: 'done', gave: {} });
   for (const date of ['2031-01-06', '2031-01-07', '2031-01-08']) book.write('day/BA/' + date, { state: 'done' });
-  const [file, taken, said] = [town(rows), [], []];
+  const [file, taken, said, on] = [town(rows), [], [], []];
   const app = new Proxy({ words: async () => ['The hall UAT', 'uxTestSpaceHint', 'spaceBackToMe'], has: async () => true }, { get: (own, name) => (name === 'then' ? undefined : own[name] ?? (async () => {})) });
   const person = { who: 'P9', place: 'business', inside: PLAN.name, app, step: async (words, act) => (words.startsWith('chooses ') ? {} : act(app)) };
   const act = async (context, { line }) => {
@@ -59,8 +60,9 @@ function scene(t, { rows = ROWS, ways = {}, more = {} } = {}) {
     windows: { only: async () => {}, loadAgain: async () => {}, of: async () => person, server: async () => 'http://127.0.0.1:1', renew: async () => void taken.push('new windows') }, ...more };
   // the lines need the file, the comparison of figures has tests of its own
   const acts = Object.fromEntries(['Reservation', 'Check-in', 'Stock', 'Tab', 'Attendance', 'Yoga', 'Room'].map((kind) => [kind, act]));
+  acts.Close = Object.assign(async (own, the) => { on.push(standsOn(book, 'BA')); await act(own, the); }, { nextDay: true });
   const run = (again = {}) => live({ ...context, file, ...again }, [PLAN], daysOf(readScenario(file), { from: '2031-01-06', to: '2031-01-08' }), acts);
-  return { book, taken, said, run };
+  return { book, taken, said, on, run };
 }
 const fails = (words) => () => { throw new StepFailure('P9', 'taps', words); };
 
@@ -76,6 +78,17 @@ test('a line that fails becomes a gap with its reason, so does what builds on it
   assert.match(String(first), /^2031-01-06  BA +5 of 7 .*E1 Reservation failed: P9 taps: no desk 1; build on a gap: 1 Check-in$/);
   assert.match(String(last), /1 of 2 .*without a way: 1 Order$/);
   assert.match(String(report), /in all: 8 of 11 lines done/);
+});
+
+test('a month is closed on the day after its last, after all lines of that day, and a second run closes nothing again', async (t) => {
+  const rows = ROWS.map((row) => [...row]);
+  rows.splice(-1, 0, ['E12', '2031-01-08', '09:30', '', 'BA', 'Close', 'Bo', 'the month', 'BA01', 0]);
+  const { taken, on, run } = scene(t, { rows });
+  assert.equal((await run()).rows.at(-1).gaps.length, 1); // only the order, which has no way here
+  assert.deepEqual(on, ['2031-01-09']);
+  assert.deepEqual(taken.slice(-2), ['E11', 'E12']);
+  await run();
+  assert.equal(on.length, 1);
 });
 
 test('a line that goes through the second time is no gap', async (t) => {

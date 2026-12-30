@@ -107,7 +107,7 @@ async function closeMonth(context, { line, plan }) {
     }),
   });
 }
-closeMonth.last = true;
+closeMonth.nextDay = true;
 
 /** The page of the accounting with the sheet of the closed periods open on it. */
 async function openPeriods(app, t) {
@@ -154,7 +154,7 @@ async function lockMonth(context, { line, plan }) {
     }),
   });
 }
-lockMonth.last = true;
+lockMonth.nextDay = true;
 
 /** Reads on the page of the accounting that no movement of the bank waits for a person. */
 const noneWaits = reads('reads that no line of the bank waits', async (app, { t }) => {

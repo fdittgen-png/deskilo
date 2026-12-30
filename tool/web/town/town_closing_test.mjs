@@ -48,7 +48,7 @@ test('the close waits for the figures of the month, and the lock for the close a
   const of = (one) => needsOf({ file: undefined, book: { of: () => undefined } }, { line: one, plan: { id: 'BA' }, all });
   assert.deepEqual(of(all[3]), ['E2', 'E3']);
   assert.deepEqual(of(all[4]), ['E1', 'E4']);
-  assert.ok(ACTS.Lock.last && ACTS.Close.last && ACTS['Cut-off'].last, 'they come after the other lines of their day');
+  assert.ok(ACTS.Lock.nextDay && ACTS.Close.nextDay && ACTS['Cut-off'].last && !ACTS['Cut-off'].nextDay, 'a month is closed on the day after its last, its figures are read on that day itself');
 });
 
 test('a line of the bank that still waits ends the run, and none is kept as compared', async () => {
