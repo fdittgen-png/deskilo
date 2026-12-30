@@ -14,6 +14,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../helpers/test_clock.dart';
+
 /// A refusal of the server with [code].
 Matcher _refusedWith(String code) => throwsA(isA<PostgrestException>().having((e) => e.code, 'code', code));
 
@@ -108,7 +110,7 @@ void main() {
           subjectMemberId: id,
           payload: const {'returning': true},
           status: EventStatus.pending,
-          createdAt: DateTime.now(),
+          createdAt: kTestNow,
         ),
       );
       await fixture.events.respond('return-$accept', accept: accept);

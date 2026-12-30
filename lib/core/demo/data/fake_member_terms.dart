@@ -182,8 +182,7 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
   Future<void> letInAsNew(String memberId) async {
     Member fresh(Member m) => m.copyWith(isAdmin: false, coOwner: CoOwnerStatus.none, subscriptionPct: 100);
     if (myMember.id == memberId) myMember = fresh(myMember);
-    final i = otherMembers.indexWhere((m) => m.id == memberId);
-    if (i >= 0) otherMembers[i] = fresh(otherMembers[i]);
+    otherMembers.setAll(0, [for (final m in otherMembers) m.id == memberId ? fresh(m) : m]);
     await applyMemberStatus(memberId, MemberStatus.active);
   }
 

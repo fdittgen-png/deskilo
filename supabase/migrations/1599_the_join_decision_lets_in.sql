@@ -36,7 +36,7 @@ begin
   perform set_config('deskilo.member_return', '', true);
 end;
 $function$;
-revoke all on function public.member_return_asked(uuid) from public, anon, authenticated;
+revoke execute on function public.member_return_asked(uuid) from public, anon, authenticated;
 
 -- What a new member has, for somebody who waits: the business's share and terms, no right and no role of before.
 create or replace function public.member_return_terms(p_member uuid, p_as_admin boolean) returns void
@@ -60,10 +60,11 @@ begin
   end if;
 end;
 $function$;
-revoke all on function public.member_return_terms(uuid, boolean) from public, anon, authenticated;
+revoke execute on function public.member_return_terms(uuid, boolean) from public, anon, authenticated;
 
 -- Somebody who left is a new member who waits, with their new terms at once: for a way back that asks nobody, and for a
 -- claimed profile, whose row becomes the claiming person's.
+-- restates 1308
 create or replace function public.member_return_as_new(p_member uuid) returns void
 language plpgsql security definer set search_path to 'public' as $function$
 begin
@@ -72,7 +73,7 @@ begin
   perform public.member_return_terms(p_member, false);
 end;
 $function$;
-revoke all on function public.member_return_as_new(uuid) from public, anon, authenticated;
+revoke execute on function public.member_return_as_new(uuid) from public, anon, authenticated;
 
 -- Somebody who left is taken back by p_actor: at once where the business confirms no joining, else by the join decision.
 -- The caller's own yes goes the way every yes goes; where the rules do not take it, the request waits.
@@ -108,9 +109,10 @@ begin
   return jsonb_build_object('pending', false);
 end;
 $function$;
-revoke all on function public.member_taken_back(uuid, uuid) from public, anon, authenticated;
+revoke execute on function public.member_taken_back(uuid, uuid) from public, anon, authenticated;
 
 -- ── a change of status, asked and confirmed ──
+-- restates 0181
 CREATE OR REPLACE FUNCTION public.request_member_status_change(p_member_id uuid, p_status text, p_request_id uuid DEFAULT NULL::uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -183,6 +185,7 @@ begin
 end;
 $function$;
 
+-- restates 1504
 CREATE OR REPLACE FUNCTION public.apply_validated_decision_0181()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -253,6 +256,9 @@ begin
   return new;
 end $function$;
 
+revoke execute on function public.request_member_status_change(uuid, text, uuid) from public, anon;
+revoke execute on function public.apply_validated_decision_0181() from public, anon, authenticated;
+
 -- ── a pause from a later day, and the ways back a person takes by themselves ──
 do $patch$
 declare
@@ -300,13 +306,33 @@ begin
     $n$not ((new.status in ('active', 'paused', 'exited') or (old.status = 'exited' and new.status = 'pending'))$n$);
   if v_def is null then raise exception 'place not found once: members_customer_group_rules' using errcode = 'DKN02'; end if;
   execute v_def;
-
-  -- an assistant reads why somebody who left or who waits is not changed
-  v_def := pg_temp.place_replace(pg_get_functiondef('public.mcp_outcome_of(text, text)'::regprocedure),
-    $p$'DKN01', 'DKG01'\)$p$, $n$'DKN01', 'DKG01', 'DKM01', 'DKM02')$n$);
-  if v_def is null then raise exception 'place not found once: mcp_outcome_of' using errcode = 'DKN02'; end if;
-  execute v_def;
 end
 $patch$;
+
+-- an assistant reads why somebody who left or who waits is not changed
+-- restates 1400
+CREATE OR REPLACE FUNCTION public.mcp_outcome_of(p_sqlstate text, p_message text)
+ RETURNS jsonb
+ LANGUAGE sql
+ IMMUTABLE
+ SET search_path TO 'public'
+AS $function$
+  select case
+    when p_sqlstate = '22023' and p_message ilike '%not in this workspace%'
+      then public.mcp_outcome('not_found', null, 'not_found')
+    -- #3704 DKS02: an assistant's setup choice that is no choice
+    when p_sqlstate in ('22023', '22P02', '22007', '22008', 'DKS02')
+      then public.mcp_outcome('validation_error', null, 'invalid_arguments')
+    -- #4647
+    when p_sqlstate in ('DKP03', 'DKP04', 'DKP05', 'DKP06', 'DKP07', 'DKP08')
+      then public.mcp_outcome('validation_error', null, case p_sqlstate
+        when 'DKP03' then 'iban_shape' when 'DKP04' then 'iban_check_digits' when 'DKP05' then 'bic_shape'
+        when 'DKP06' then 'qr_iban_range' when 'DKP07' then 'bank_code_shape' else 'paypal_space' end)
+    else public.mcp_outcome('conflict',
+           jsonb_build_object('reason', case when p_sqlstate = 'P0001' or p_sqlstate like 'DKK%'
+      or p_sqlstate in ('DKI01', 'DKI03', 'DKI04', 'DKI05', 'DKI06', 'DKI07', 'DKI11', 'DKB02', 'DK409', 'DKD01', 'DKN01', 'DKG01', 'DKM01', 'DKM02') then left(p_message, 200) end), 'refused')
+  end;
+$function$;
+revoke execute on function public.mcp_outcome_of(text, text) from public, anon;
 
 select public.set_deskilo_schema_version(1599);

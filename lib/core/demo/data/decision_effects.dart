@@ -22,6 +22,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
+import '../../codes/pg_code.dart';
 import '../demo_fixture.dart';
 import '../demo_spaces.dart';
 import 'demo_booking_refusal.dart';
@@ -272,9 +273,12 @@ void _wireStatusRequests(FakeEventRepository events, FakeWorkspaceRepository wor
       await workspaces.applyMemberStatus(memberId, MemberStatus.pending);
       try {
         await events.respond(id, accept: true);
-      } on PostgrestException catch (e) {
+      } on Object catch (e, st) {
         // this yes is not the asking person's to give: somebody else decides
-        if (!const {DkCode.dkn01, '42501'}.contains(e.code)) rethrow;
+        if (e case PostgrestException(code: DkCode.dkn01 || PgCode.insufficientPrivilege)) {
+          return id;
+        }
+        Error.throwWithStackTrace(e, st);
       }
       return workspaces.memberRow(memberId)?.status == MemberStatus.pending ? id : null;
     })
