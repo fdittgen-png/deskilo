@@ -158,7 +158,7 @@ insert into public.services (id, workspace_id, name, price_cents, active, invent
 insert into public.services (id, workspace_id, name, price_cents, active, inventory_unit, tracking, stockable, tag_mode) values
   (pg_temp.u(311), pg_temp.u(101), 'Phone', 500, true, 'piece', 'serial', true, 'per_unit');
 insert into public.services (id, workspace_id, name, price_cents, active) values (pg_temp.u(312), pg_temp.u(101), 'Class pass', 500, true);
-insert into public.item_compositions (id, workspace_id, item_id, variant_id, revision, valid_from) values (pg_temp.u(901), pg_temp.u(101), pg_temp.u(308), null, 1, current_date - 30);
+insert into public.item_compositions (id, workspace_id, item_id, variant_id, revision, valid_from) values (pg_temp.u(901), pg_temp.u(101), pg_temp.u(308), null, 1, public.workspace_today(pg_temp.u(101)) - 30);
 insert into public.item_composition_parts (workspace_id, composition_id, position, component_item_id, component_variant_id, quantity, unit, waste_percent)
 values (pg_temp.u(101), pg_temp.u(901), 0, pg_temp.u(309), null, 6, 'piece', 0);
 do $d$ begin
@@ -332,7 +332,7 @@ select set_config('t.v', pg_temp.done(23, current_setting('t.p')::uuid), false);
 select is(current_setting('t.v') || ' ' || (select (till_session_id = current_setting('t.s2')::uuid)::text from public.counter_receipts where id = current_setting('t.p')::uuid), 'finalized 1200 200 true', 'and is finished in the session its till has open now');
 
 -- the day and the books: an ended draft is no takings, and neither is what was given back
-select is((select sum(gross_cents)::text from public.till_vat_receipts(pg_temp.u(101), current_date - 30, current_date + 30)) || ' ' || (select (sum(c.amount_minor) > 0)::text from public.counter_tenders c where c.given_back_at is not null),
+select is((select sum(gross_cents)::text from public.till_vat_receipts(pg_temp.u(101), public.workspace_today(pg_temp.u(101)) - 30, public.workspace_today(pg_temp.u(101)) + 30)) || ' ' || (select (sum(c.amount_minor) > 0)::text from public.counter_tenders c where c.given_back_at is not null),
   (select sum(r.total_minor)::text from public.counter_receipts r where r.state = 'finalized') || ' true',
   'the returns count the issued receipts alone, nothing of a draft that ended');
 

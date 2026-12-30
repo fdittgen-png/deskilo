@@ -1,0 +1,8 @@
+# Restates counter_receipt_finalize_v1 and counter_tender_request_v1 from their snapshots (supabase/schema/functions,
+# pg_get_functiondef of the schema replayed up to 1548), which carry every patch at an anchor before. Compared line by line: the
+# whole request stands in the new one, with the check before the card added and a coded refusal for a call without its values;
+# the inside of the finalize stands in counter_receipt_issue in the same order, its goods lines in counter_goods_plan and
+# counter_goods_move. The pgTAP files that name either function run both, the German signing, the composed articles, the lots,
+# the deposits and the commissioning among them.
+counter_receipt_finalize_v1@1549
+counter_tender_request_v1@1549

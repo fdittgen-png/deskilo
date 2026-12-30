@@ -22,7 +22,7 @@ begin
   for v_rec in select r.* from public.counter_receipts r
                 where r.workspace_id = p_workspace_id and r.kind = 'sale' and r.state in ('draft', 'ended')
                   and exists (select 1 from public.counter_tenders t where t.receipt_id = r.id and t.kind = 'card' and t.state = 'accepted' and t.given_back_at is null)
-                order by r.created_datetime, r.id limit 100 loop
+                order by r.created_datetime, r.id limit 100 loop -- real time: the order the drafts were made in
     select * into v_sess from public.counter_till_sessions s where s.id = v_rec.till_session_id;
     select * into v_till from public.counter_tills t where t.id = v_sess.till_id;
     v_paid := public.counter_card_to_give_back(v_rec.id);

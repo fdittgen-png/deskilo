@@ -19,7 +19,7 @@ declare
 begin
   v_me := public.counter_actor(p_workspace_id);
   if p_request_id is null or p_receipt_id is null or p_kind is distinct from 'card' or p_amount_minor is null or p_amount_minor <= 0 then
-    raise exception 'an authorization is asked with a request id, a card and an amount' using errcode = '22023';
+    raise exception 'an authorization is asked with a request id, a card and an amount' using errcode = 'DKL06', detail = 'tender_amount';
   end if;
   v_digest := md5(p_receipt_id::text || '|' || p_kind || '|' || p_amount_minor::text);
   v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'counter_tender_request', v_digest);

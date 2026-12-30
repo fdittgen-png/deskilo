@@ -19,6 +19,7 @@ $$;
 alter table public.counter_receipts drop constraint counter_receipts_state_check;
 alter table public.counter_receipts add constraint counter_receipts_state_check check (state in ('draft', 'finalized', 'ended'));
 -- a card payment given back at the terminal, as a person recorded it: when, by whom and the reference on the terminal's slip
+-- audience: all row readers
 alter table public.counter_tenders
   add column given_back_at timestamptz,
   add column given_back_by_member_id uuid,
@@ -48,7 +49,7 @@ begin
     v_old := to_jsonb(old) - v_sys - array['state',$b$);
   v_def := pg_temp.anchor_replace(v_def, $a$'authorized_minor']$a$, $b$'authorized_minor', 'given_back_at', 'given_back_by_member_id', 'given_back_ref']$b$);
   if v_def is null then
-    raise exception 'counter_frozen_guard is not the expected text';
+    raise exception 'counter_frozen_guard is not the expected text' using errcode = 'P0001';
   end if;
   execute v_def;
 end;
@@ -234,9 +235,8 @@ begin
       perform public.counter_goods_move(p_workspace_id, p_me, md5(p_request_id::text || ':line:' || v_no)::uuid, p_receipt_id,
         public.counter_goods_plan(p_workspace_id, p_receipt_id, p_till_id, jsonb_build_array(v_line)));
       continue;
-    exception when others then
+    exception when sqlstate 'DK000' then
       -- a refusal of the stock is written down below; a fault stops the sale as anywhere else
-      if sqlstate !~ '^DK' then raise; end if;
       v_code := sqlstate;
     end;
     select x.id into v_line_id from public.counter_receipt_lines x where x.receipt_id = p_receipt_id and x.line_no = v_no;
@@ -256,8 +256,8 @@ begin
         v_comps := jsonb_build_array(jsonb_build_object('item_id', r -> 'item_id', 'variant_id', v_variant, 'own', true,
           'quantity', public.stock_to_inventory((r ->> 'item_id')::uuid, r #>> '{line,commercial,unit,code}', (r #>> '{line,commercial,quantity}')::numeric)));
       end if;
-    exception when others then
-      if sqlstate !~ '^DK' then raise; end if;
+    exception when sqlstate 'DK000' then
+      null; -- v_comps stays empty: the line is written down whole
     end;
     if v_comps is null or r #>> '{line,kind}' = 'deposit_return' then
       v_comps := jsonb_build_array(jsonb_build_object('item_id', r -> 'item_id', 'variant_id', v_variant, 'whole', true,
@@ -286,8 +286,7 @@ begin
                 public.counter_goods_plan(p_workspace_id, p_receipt_id, p_till_id, jsonb_build_array(
                   jsonb_set(jsonb_set(jsonb_set(v_line, '{line,commercial,quantity}', '"1"'), '{line,commercial,unit,code}', to_jsonb(v_item.inventory_unit)),
                             '{input,units}', jsonb_build_array(u)))));
-            exception when others then
-              if sqlstate !~ '^DK' then raise; end if;
+            exception when sqlstate 'DK000' then
               insert into public.counter_goods_short (workspace_id, receipt_id, receipt_line_id, item_id, variant_id, lot_id, piece, location_id, quantity, unit, reason)
               values (p_workspace_id, p_receipt_id, v_line_id, v_item.id, v_variant, v_lot, left(coalesce(nullif(u ->> 'tag', ''), u ->> 'piece_id'), 200),
                       v_main, v_take, v_item.inventory_unit, 'piece');
@@ -307,7 +306,7 @@ begin
                and s.variant_id is not distinct from nullif(c ->> 'variant_id', '')::uuid and s.quantity > 0
                and (v_lot is null or s.lot_id = v_lot)
                and (v_lot is not null or v_item.tracking = 'none' or l.id is null or not public.stock_lot_expired(l.id, v_day))
-             group by 1, 2 order by min(l.expires_on) nulls last, min(pl.ord), min(l.created_datetime), 2
+             group by 1, 2 order by min(l.expires_on) nulls last, min(pl.ord), min(l.created_datetime), 2 -- real time: which lot was recorded first
           loop
             exit when v_left <= 0;
             continue when b.quantity <= 0;
@@ -322,8 +321,8 @@ begin
                   'from', b.place, 'to', public.stock_place(p_workspace_id, 'customer'), 'lot_id', b.lot, 'expired_ack', true,
                   'composition_id', c ->> 'composition_id', 'counter_line_id', v_line_id)))));
               v_left := v_left - v_take;
-            exception when others then
-              if sqlstate !~ '^DK' then raise; end if;
+            exception when sqlstate 'DK000' then
+              null; -- this place gives nothing: the next one is tried
             end;
           end loop;
         end if;
@@ -357,7 +356,7 @@ declare
 begin
   v_def := pg_temp.anchor_replace(v_def, $a$state = 'accepted' and reconciliation is null;$a$, $b$state = 'accepted' and reconciliation is distinct from 'needed';$b$);
   if v_def is null then
-    raise exception 'counter_receipt_draft_v1 is not the expected text';
+    raise exception 'counter_receipt_draft_v1 is not the expected text' using errcode = 'P0001';
   end if;
   execute v_def;
 end;
@@ -598,6 +597,7 @@ $fn$;
 revoke execute on function public.counter_receipt_issue(uuid, uuid, uuid, uuid, integer, jsonb, boolean) from public, anon, authenticated;
 
 -- Finalizes a draft into a numbered receipt, once per request.
+-- restates 1424
 create or replace function public.counter_receipt_finalize_v1(p_workspace_id uuid, p_request_id uuid, p_receipt_id uuid, p_expected_revision integer, p_tenders jsonb)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
@@ -622,6 +622,7 @@ begin
     public.counter_receipt_issue(p_workspace_id, v_me, p_request_id, p_receipt_id, p_expected_revision, p_tenders, v_paid));
 end;
 $fn$;
+revoke execute on function public.counter_receipt_finalize_v1(uuid, uuid, uuid, integer, jsonb) from public, anon;
 
 -- ── passes and packages, for the trigger and for the check ───────────────────────────────────────────────────────
 -- Hands out the passes and packages a counter sale contains. A German sale is stopped at its missing signature before
@@ -688,6 +689,7 @@ $fn$;
 revoke execute on function public.counter_products_keep(uuid) from public, anon, authenticated;
 
 -- A counter sale that becomes final hands out what it sold.
+-- restates 1123
 create or replace function public.session_entitlements_on_counter_sale()
 returns trigger language plpgsql security definer set search_path = public as $fn$
 begin
@@ -697,6 +699,7 @@ begin
   return null;
 end;
 $fn$;
+revoke execute on function public.session_entitlements_on_counter_sale() from public, anon, authenticated;
 
 -- ── ask first ────────────────────────────────────────────────────────────────────────────────────────────────────
 -- Whether this draft could be issued now, by issuing it and taking everything back: the number, the movements, the
@@ -735,9 +738,8 @@ begin
       || case when v_rest > v_cash then jsonb_build_array(jsonb_build_object('kind', 'other', 'amount_minor', v_rest - v_cash)) else '[]'::jsonb end, p_paid);
     -- the way out of the block: everything above is taken back
     perform public.refuse('DKL01', '{"reason": "sale_checked"}'::jsonb, 'this sale can be issued');
-  exception when others then
+  exception when sqlstate 'DK000' then
     get stacked diagnostics v_state = returned_sqlstate, v_message = message_text, v_detail = pg_exception_detail, v_hint = pg_exception_hint;
-    if v_state !~ '^DK' then raise; end if;
   end;
   if v_state = 'DKL01' and position('"sale_checked"' in v_detail) > 0 then
     return null;
@@ -748,9 +750,8 @@ begin
     begin
       perform public.session_entitlements_sell(p_receipt);
       perform public.refuse('DKL01', '{"reason": "sale_checked"}'::jsonb, 'this sale can be issued');
-    exception when others then
+    exception when sqlstate 'DK000' then
       get stacked diagnostics v_state = returned_sqlstate, v_message = message_text, v_detail = pg_exception_detail, v_hint = pg_exception_hint;
-      if v_state !~ '^DK' then raise; end if;
     end;
     if v_state = 'DKL01' and position('"sale_checked"' in v_detail) > 0 then
       return null;
@@ -762,6 +763,7 @@ $fn$;
 revoke execute on function public.counter_sale_check(uuid, uuid, public.counter_receipts, bigint, boolean) from public, anon, authenticated;
 
 -- Asks for a card part of a sale. The sale is checked first; only a sale that could be issued now reaches the terminal.
+-- restates 0895
 create or replace function public.counter_tender_request_v1(p_workspace_id uuid, p_request_id uuid, p_receipt_id uuid, p_kind text, p_amount_minor bigint)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
@@ -777,7 +779,7 @@ declare
 begin
   v_me := public.counter_actor(p_workspace_id);
   if p_request_id is null or p_receipt_id is null or p_kind is distinct from 'card' or p_amount_minor is null or p_amount_minor <= 0 then
-    raise exception 'an authorization is asked with a request id, a card and an amount' using errcode = '22023';
+    raise exception 'an authorization is asked with a request id, a card and an amount' using errcode = 'DKL06', detail = 'tender_amount';
   end if;
   v_digest := md5(p_receipt_id::text || '|' || p_kind || '|' || p_amount_minor::text);
   v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'counter_tender_request', v_digest);
@@ -816,6 +818,7 @@ begin
   return public.purchase_request_end(p_workspace_id, p_request_id, 'counter_tender_request', v_digest, v_result);
 end;
 $fn$;
+revoke execute on function public.counter_tender_request_v1(uuid, uuid, uuid, text, bigint) from public, anon;
 
 -- ── the two ways out of a paid sale ──────────────────────────────────────────────────────────────────────────────
 -- What the card paid on this receipt and nobody has given back yet, while the receipt is no sale: a draft or an ended one.
@@ -962,7 +965,7 @@ $b$    if v_receipt.kind = 'sale' and v_receipt.state in ('draft', 'ended') and 
   v_def := pg_temp.anchor_replace(v_def, $a$    v_measured := case v_receipt.kind when 'payment'$a$,
 $b$    v_measured := case v_receipt.kind when 'sale' then public.counter_card_given_back(v_receipt.id) + p_amount_minor when 'payment'$b$);
   if v_def is null then
-    raise exception 'counter_second_person_approve_v1 is not the expected text';
+    raise exception 'counter_second_person_approve_v1 is not the expected text' using errcode = 'P0001';
   end if;
   execute v_def;
 end;
@@ -988,7 +991,7 @@ begin
   for v_rec in select r.* from public.counter_receipts r
                 where r.workspace_id = p_workspace_id and r.kind = 'sale' and r.state in ('draft', 'ended')
                   and exists (select 1 from public.counter_tenders t where t.receipt_id = r.id and t.kind = 'card' and t.state = 'accepted' and t.given_back_at is null)
-                order by r.created_datetime, r.id limit 100 loop
+                order by r.created_datetime, r.id limit 100 loop -- real time: the order the drafts were made in
     select * into v_sess from public.counter_till_sessions s where s.id = v_rec.till_session_id;
     select * into v_till from public.counter_tills t where t.id = v_sess.till_id;
     v_paid := public.counter_card_to_give_back(v_rec.id);
@@ -1021,7 +1024,7 @@ grant execute on function public.counter_hanging_receipts_v1(uuid) to authentica
 create or replace function public.counter_goods_short_v1(p_workspace_id uuid)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
 begin
-  if auth.uid() is null or public.mcp_is_delegated()
+  if public.mcp_is_delegated()
      or not exists (select 1 from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active')
      or not (public.has_permission(p_workspace_id, 'viewStock') or public.has_permission(p_workspace_id, 'manageStock')
              or public.has_permission(p_workspace_id, 'approveStockAdjustments') or public.has_permission(p_workspace_id, 'issueInvoices')) then
@@ -1041,7 +1044,8 @@ begin
        and not exists (select 1 from public.stock_counts c
                         where c.workspace_id = g.workspace_id and c.item_id = g.item_id and c.location_id = g.location_id
                           and c.variant_id is not distinct from g.variant_id and (g.lot_id is null or c.lot_id is null or c.lot_id = g.lot_id)
-                          and c.state in ('recorded', 'applied') and c.created_datetime > g.created_datetime)), '[]'::jsonb));
+                          and c.state in ('recorded', 'applied') and c.created_datetime > g.created_datetime -- real time: counted after the sale, whatever day the business plays
+                       )), '[]'::jsonb));
 end;
 $fn$;
 revoke execute on function public.counter_goods_short_v1(uuid) from public, anon;

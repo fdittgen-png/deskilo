@@ -38,9 +38,8 @@ begin
       perform public.counter_goods_move(p_workspace_id, p_me, md5(p_request_id::text || ':line:' || v_no)::uuid, p_receipt_id,
         public.counter_goods_plan(p_workspace_id, p_receipt_id, p_till_id, jsonb_build_array(v_line)));
       continue;
-    exception when others then
+    exception when sqlstate 'DK000' then
       -- a refusal of the stock is written down below; a fault stops the sale as anywhere else
-      if sqlstate !~ '^DK' then raise; end if;
       v_code := sqlstate;
     end;
     select x.id into v_line_id from public.counter_receipt_lines x where x.receipt_id = p_receipt_id and x.line_no = v_no;
@@ -60,8 +59,8 @@ begin
         v_comps := jsonb_build_array(jsonb_build_object('item_id', r -> 'item_id', 'variant_id', v_variant, 'own', true,
           'quantity', public.stock_to_inventory((r ->> 'item_id')::uuid, r #>> '{line,commercial,unit,code}', (r #>> '{line,commercial,quantity}')::numeric)));
       end if;
-    exception when others then
-      if sqlstate !~ '^DK' then raise; end if;
+    exception when sqlstate 'DK000' then
+      null; -- v_comps stays empty: the line is written down whole
     end;
     if v_comps is null or r #>> '{line,kind}' = 'deposit_return' then
       v_comps := jsonb_build_array(jsonb_build_object('item_id', r -> 'item_id', 'variant_id', v_variant, 'whole', true,
@@ -90,8 +89,7 @@ begin
                 public.counter_goods_plan(p_workspace_id, p_receipt_id, p_till_id, jsonb_build_array(
                   jsonb_set(jsonb_set(jsonb_set(v_line, '{line,commercial,quantity}', '"1"'), '{line,commercial,unit,code}', to_jsonb(v_item.inventory_unit)),
                             '{input,units}', jsonb_build_array(u)))));
-            exception when others then
-              if sqlstate !~ '^DK' then raise; end if;
+            exception when sqlstate 'DK000' then
               insert into public.counter_goods_short (workspace_id, receipt_id, receipt_line_id, item_id, variant_id, lot_id, piece, location_id, quantity, unit, reason)
               values (p_workspace_id, p_receipt_id, v_line_id, v_item.id, v_variant, v_lot, left(coalesce(nullif(u ->> 'tag', ''), u ->> 'piece_id'), 200),
                       v_main, v_take, v_item.inventory_unit, 'piece');
@@ -111,7 +109,7 @@ begin
                and s.variant_id is not distinct from nullif(c ->> 'variant_id', '')::uuid and s.quantity > 0
                and (v_lot is null or s.lot_id = v_lot)
                and (v_lot is not null or v_item.tracking = 'none' or l.id is null or not public.stock_lot_expired(l.id, v_day))
-             group by 1, 2 order by min(l.expires_on) nulls last, min(pl.ord), min(l.created_datetime), 2
+             group by 1, 2 order by min(l.expires_on) nulls last, min(pl.ord), min(l.created_datetime), 2 -- real time: which lot was recorded first
           loop
             exit when v_left <= 0;
             continue when b.quantity <= 0;
@@ -126,8 +124,8 @@ begin
                   'from', b.place, 'to', public.stock_place(p_workspace_id, 'customer'), 'lot_id', b.lot, 'expired_ack', true,
                   'composition_id', c ->> 'composition_id', 'counter_line_id', v_line_id)))));
               v_left := v_left - v_take;
-            exception when others then
-              if sqlstate !~ '^DK' then raise; end if;
+            exception when sqlstate 'DK000' then
+              null; -- this place gives nothing: the next one is tried
             end;
           end loop;
         end if;

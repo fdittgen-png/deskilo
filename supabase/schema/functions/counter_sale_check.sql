@@ -37,9 +37,8 @@ begin
       || case when v_rest > v_cash then jsonb_build_array(jsonb_build_object('kind', 'other', 'amount_minor', v_rest - v_cash)) else '[]'::jsonb end, p_paid);
     -- the way out of the block: everything above is taken back
     perform public.refuse('DKL01', '{"reason": "sale_checked"}'::jsonb, 'this sale can be issued');
-  exception when others then
+  exception when sqlstate 'DK000' then
     get stacked diagnostics v_state = returned_sqlstate, v_message = message_text, v_detail = pg_exception_detail, v_hint = pg_exception_hint;
-    if v_state !~ '^DK' then raise; end if;
   end;
   if v_state = 'DKL01' and position('"sale_checked"' in v_detail) > 0 then
     return null;
@@ -50,9 +49,8 @@ begin
     begin
       perform public.session_entitlements_sell(p_receipt);
       perform public.refuse('DKL01', '{"reason": "sale_checked"}'::jsonb, 'this sale can be issued');
-    exception when others then
+    exception when sqlstate 'DK000' then
       get stacked diagnostics v_state = returned_sqlstate, v_message = message_text, v_detail = pg_exception_detail, v_hint = pg_exception_hint;
-      if v_state !~ '^DK' then raise; end if;
     end;
     if v_state = 'DKL01' and position('"sale_checked"' in v_detail) > 0 then
       return null;

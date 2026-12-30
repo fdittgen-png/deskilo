@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.counter_goods_short_v1(p_workspace_id uuid)
  SET search_path TO 'public'
 AS $function$
 begin
-  if auth.uid() is null or public.mcp_is_delegated()
+  if public.mcp_is_delegated()
      or not exists (select 1 from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active')
      or not (public.has_permission(p_workspace_id, 'viewStock') or public.has_permission(p_workspace_id, 'manageStock')
              or public.has_permission(p_workspace_id, 'approveStockAdjustments') or public.has_permission(p_workspace_id, 'issueInvoices')) then
@@ -27,6 +27,7 @@ begin
        and not exists (select 1 from public.stock_counts c
                         where c.workspace_id = g.workspace_id and c.item_id = g.item_id and c.location_id = g.location_id
                           and c.variant_id is not distinct from g.variant_id and (g.lot_id is null or c.lot_id is null or c.lot_id = g.lot_id)
-                          and c.state in ('recorded', 'applied') and c.created_datetime > g.created_datetime)), '[]'::jsonb));
+                          and c.state in ('recorded', 'applied') and c.created_datetime > g.created_datetime -- real time: counted after the sale, whatever day the business plays
+                       )), '[]'::jsonb));
 end;
 $function$
