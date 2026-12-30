@@ -239,7 +239,8 @@ WorkspaceStart workspaceStart(Ref ref) => switch (ref.watch(creationHostProvider
 
 /// All memberships of the active workspace (owner management + event
 /// decider computation, #107). A record joined into another is not among
-/// them; a document of before finds it with `withJoined`.
+/// them; a document of before finds it with `withJoined`. Who is only a
+/// customer is not among them either; `withCustomers` looks one up.
 // Shared by the persistent invoicing overview; workspace changes invalidate it.
 @Riverpod(keepAlive: true)
 Future<List<Member>> workspaceMembers(Ref ref) async {

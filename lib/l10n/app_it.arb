@@ -11369,6 +11369,7 @@
   "@exportNoCompleteBooks": {
     "description": "#1868 - accounting capability: no complete posted books"
   },
+  "exportNoInvoiceInYear": "Nel {year} non c’è nessuna fattura. Questo file è creato dalle fatture e non conterrebbe nessuna vendita alla cassa.",
   "exportSheetNameAbout": "Informazioni sull'esportazione",
   "exportSheetNameAssetValuationBatches": "Valutazioni dei cespiti",
   "exportSheetNameAssetValuationRows": "Righe di valutazione",
@@ -11445,6 +11446,8 @@
   "exportSheetNameWorkspaceFieldDefinitions": "Domande",
   "exportSheetNameWorkspaceFieldValues": "Risposte",
   "exportSheetNameWorkspaceRoleMembers": "Titolari dei ruoli",
+  "exportTillUnread": "Non è stato possibile leggere le vendite alla cassa, quindi non si sa se c’è qualcosa da esportare. Riprovi.",
+  "exportTillYearUnread": "Non è stato possibile leggere le vendite alla cassa. Questi sono i file per il {year}, l’anno dell’ultima fattura. Qui mancherebbe un anno successivo in cui ha venduto solo la cassa.",
   "exportUncertifiedSoftware": "Prodotto secondo la specifica pubblicata, ma DesKilo non è software certificato in questo paese — verifichi con il suo commercialista se le è richiesto.",
   "@exportUncertifiedSoftware": {
     "description": "#669 - accounting export formats"
@@ -14274,6 +14277,7 @@
   "handoffPayments": "Pagato: {confirmed} confermato, {pending} in attesa",
   "handoffRowMismatch": "Le righe del file non corrispondono ai documenti ({detail})",
   "handoffSave": "Salva file e rapporto",
+  "handoffTillLines": "{count, plural, one{{count} riga per la cassa} other{{count} righe per la cassa}}",
   "handoffTitle": "Prima di salvare",
   "handoffTransfersQuoted": "Il rapporto riporta l'elenco dei trasferimenti dell'anno: {files, plural, one{{files} file consegnato} other{{files} file consegnati}} e {deliveries, plural, one{{deliveries} documento inviato} other{{deliveries} documenti inviati}} a una connessione, ciascuno con il suo SHA-256",
   "handoffUnsupportedCurrency": "{number}: la sua valuta non ha un numero di decimali verificato",
@@ -14308,6 +14312,7 @@
   "handoverTermNone": "Nessuna",
   "handoverTermPlaceField": "Luogo della condizione di consegna",
   "handoverTermPlaceMissing": "Inserisca il luogo della condizione di consegna, per esempio Lione, su una riga di al massimo 80 caratteri.",
+  "heldClassesChosenDate": "Nessuna ora di {teacher}: questo cliente è un’azienda di prova con una data scelta. Un’azienda reale non riceve nulla da essa.",
   "heldClassesNoEngagement": "Nessuna ora di {teacher}: presso questo cliente nessun rapporto di lavoro passa per la Sua azienda. Chieda al cliente di aggiungerlo.",
   "heldClassesNone": "Nessuna lezione tenuta in questo mese.",
   "heldClassesTitle": "Lezioni tenute per questo cliente",
@@ -21040,6 +21045,8 @@
   "memberTermScheduled": "Programmato",
   "memberTermShare": "{share} dal {date}: compare per la prima volta nell'estratto di {month}",
   "memberTermsTitle": "Modifiche programmate",
+  "memberTimeAddMe": "Aggiungimi",
+  "memberTimeAddMeHow": "Si aggiunga a uno dei Suoi progetti aperti e indichi a quale tariffa viene fatturata una Sua ora. Poi potrà registrare qui il Suo tempo.",
   "memberTimeAllClosed": "Tutti i Suoi progetti sono chiusi. Non accettano più tempo.",
   "memberTimeClosed": "Questo progetto è chiuso e non accetta più tempo",
   "memberTimeCorrect": "Correggi e invia di nuovo",
@@ -21049,7 +21056,10 @@
   "memberTimeNoProject": "Nessun progetto La nomina ancora",
   "memberTimeNoProjectHow": "Chieda a chi segue il progetto di aggiungerLa al team. Poi potrà registrare qui il Suo tempo.",
   "memberTimeNoRate": "Non può ancora registrare tempo su questo progetto. Chi segue il progetto deve prima inserire la Sua tariffa.",
+  "memberTimeNoRateOwn": "Il Suo tempo non ha ancora una tariffa su questo progetto. Indichi a quale tariffa viene fatturata una Sua ora, poi salvi di nuovo.",
   "memberTimeNoneHow": "Registri il tempo che ha lavorato a un progetto. Qui vedrà poi se è stato accettato.",
+  "memberTimeNoneOpen": "Nessun progetto è aperto",
+  "memberTimeNoneOpenHow": "Crei un progetto. Poi si aggiunga al progetto e registri qui il Suo tempo.",
   "memberTimeNotSaved": "Non è stato modificato nulla. Riprovi.",
   "memberTimeNotTheirs": "Non può più registrare tempo su questo progetto. Si rivolga a chi lo segue.",
   "memberTimeRecord": "Registra tempo",
@@ -22888,6 +22898,7 @@
   "partyLinkAskedSupplier": "{host} chiede di collegare il suo fornitore {name} a questa attività",
   "partyLinkAskedTeacher": "{host} chiede di collegare il suo insegnante {name} a questa attività",
   "partyLinkEndAsk": "Terminare il collegamento di {name} con la sua attività?",
+  "partyLinkHoursChosenDate": "{business} non legge nessuna ora: la Sua azienda è di prova e ha una data scelta, e un’azienda reale non riceve nulla da essa.",
   "partyLinkHoursDay": "Primo giorno condiviso",
   "partyLinkHoursDayAhead": "Quel giorno non è ancora arrivato. Non è stato salvato nulla.",
   "partyLinkHoursNoEngagement": "{business} non legge ancora nessuna ora: nessun rapporto di lavoro di questo insegnante passa per questa azienda. Aggiunga un rapporto con questa azienda come fornitore.",
@@ -41586,6 +41597,34 @@
   "vatReportPositions": "Posizioni",
   "@vatReportPositions": {
     "description": "#878 VAT review / report: vatReportPositions"
+  },
+  "vatReportTill": "Cassa {name}",
+  "@vatReportTill": {
+    "description": "VAT report: who bought, for the sales of one day at a till; name is the name of the till",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vatReportTillUnread": "L’elenco non è stato creato: non è stato possibile leggere le vendite della cassa e, senza di esse, non corrisponderebbe alla dichiarazione. Riprovi.",
+  "@vatReportTillUnread": {
+    "description": "Said instead of the VAT report when the sales at the till could not be read"
+  },
+  "vatReportTillUnsplit": "{count, plural, one{{count} scontrino della cassa non indica alcuna aliquota IVA e non è né in questo elenco né nella dichiarazione: {numbers}, {amount}.} other{{count} scontrini della cassa non indicano alcuna aliquota IVA e non sono né in questo elenco né nella dichiarazione: {numbers}, {amount} in totale.}}",
+  "@vatReportTillUnsplit": {
+    "description": "Under the VAT report: receipts of the till that keep no VAT rate; numbers is their list, amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "numbers": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "vatReportTotals": "Totali del periodo",
   "@vatReportTotals": {

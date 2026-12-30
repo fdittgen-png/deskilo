@@ -35,5 +35,33 @@
   "invoiceGapBuyerVatIdFormat": "Le numéro de TVA du client n'a pas la forme de son pays — vérifiez-le.",
   "@invoiceGapBuyerVatIdFormat": {
     "description": "#878 VAT review / report: invoiceGapBuyerVatIdFormat"
+  },
+  "vatReportTill": "Caisse {name}",
+  "@vatReportTill": {
+    "description": "VAT report: who bought, for the sales of one day at a till; name is the name of the till",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vatReportTillUnread": "La liste n’a pas été établie : les ventes à la caisse n’ont pas pu être lues et, sans elles, la liste ne correspondrait pas à la déclaration. Réessayez.",
+  "@vatReportTillUnread": {
+    "description": "Said instead of the VAT report when the sales at the till could not be read"
+  },
+  "vatReportTillUnsplit": "{count, plural, one{{count} ticket de caisse n’indique aucun taux de TVA et ne figure ni dans cette liste ni dans la déclaration : {numbers}, {amount}.} other{{count} tickets de caisse n’indiquent aucun taux de TVA et ne figurent ni dans cette liste ni dans la déclaration : {numbers}, {amount} au total.}}",
+  "@vatReportTillUnsplit": {
+    "description": "Under the VAT report: receipts of the till that keep no VAT rate; numbers is their list, amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "numbers": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -3,15 +3,19 @@
 // The accountant handoff of one accounting export run (#1640): the CSV and
 // its report are built first, shown, rechecked against the server, and saved
 // together only on an explicit Save with nothing blocking.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/features/enabled_feature_keys.dart';
 import '../../../core/files/file_names.dart';
 import '../../../core/navigation/list_detail_route.dart';
 import '../../../core/trace/guarded.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../l10n/app_localizations.dart';
 import '../domain/accountant_csv.dart';
 import '../domain/accountant_handoff.dart';
+import '../domain/accountant_till_lines.dart';
 import '../domain/period_check_handover.dart';
 import '../providers/book_period_providers.dart';
 import '../providers/book_profile_providers.dart' show accountingExportSourceProvider;
@@ -28,6 +32,33 @@ import 'widgets/handoff_period_check.dart';
 import 'widgets/till_sales_left_out_section.dart';
 
 extension AccountantAccountingExports on AccountingExportRun {
+  /// The till of the export's year by day; null where it cannot be read, or where nobody tells it.
+  Future<TillVatDays?> _tillOfYear() async {
+    try {
+      return await ref.read(tillVatDaysReaderProvider)?.read((workspaceId: workspace.id, from: DateTime(year), to: DateTime(year, 12, 31)));
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'the till could not be read for the list of the accountant', error: e, stackTrace: st);
+      return null;
+    }
+  }
+
+  /// The lines of the list for what the till [sold], in the [words] of the business.
+  List<AccountantTillLine> _tillLines(TillVatDays sold, AppLocalizations words) => accountantTillLines(
+    sold,
+    zeroCategory: vatRegimeFromWire(workspace.vatRegime).taxCategoryCode,
+    tillName: (name) => name.isEmpty ? words.tillTitle : words.vatReportTill(name),
+    titleOf: (d) => d.isCorrection ? '${words.acctKindTillCorrection} ${d.reverses}' : words.acctKindTillDay,
+  );
+
+  /// Whether the till still says the [reviewed] lines; the person is told where it does not, or no longer answers.
+  Future<bool> _stillTheReviewedTill(List<AccountantTillLine> reviewed, AppLocalizations words) async {
+    final sold = await _tillOfYear();
+    if (!context.mounted) return false;
+    if (sold != null && _tillLines(sold, words).join('\n') == reviewed.join('\n')) return true;
+    AppSnack.error(context, l10n.handoffChanged);
+    return false;
+  }
+
   /// Hands the year's documents over: the file is built and shown, a business
   /// that keeps a book is asked whether the year adds up, and only then is
   /// the folder saved, with the result of that check in it.
@@ -39,18 +70,33 @@ extension AccountantAccountingExports on AccountingExportRun {
       message: 'accountant CSV export failed',
       errorText: l10n.workspaceGenericError,
       action: () async {
+        final business = businessDocumentLocale(ref);
+        final words = await l10nForLanguage(business.language);
+        final sold = await _tillOfYear();
+        if (!context.mounted) return;
+        // a list without a document and without the till would be a header that looks finished
+        if (sold == null && exported.isEmpty) {
+          return AppSnack.error(
+            context,
+            l10n.exportTillUnread,
+            action: SnackBarAction(key: const ValueKey('export-till-retry'), label: l10n.commonRetry, onPressed: askAgain),
+          );
+        }
+        final till = sold == null ? const <AccountantTillLine>[] : _tillLines(sold, words);
+        final leftOut = sold == null ? null : accountantTillLeftOut(sold);
         final csv = buildAccountantCsv(
           invoices: exported,
           matches: matches,
           generatedAt: now,
           workspaceName: workspace.name,
+          till: till,
         );
         final report = buildAccountantHandoff(
           invoices: exported,
           matches: matches,
           csv: csv,
           generatedAt: now,
-        ).quoting(await handoffTransfers());
+        ).withTill(till).quoting(await handoffTransfers());
         if (!context.mounted) return;
         if (!await showAccountantHandoffPreflight(
           context,
@@ -58,21 +104,24 @@ extension AccountantAccountingExports on AccountingExportRun {
           check: check,
           tillSales: TillSalesLeftOutSection(
             documents: true,
+            counted: leftOut,
             period: (workspaceId: workspace.id, from: DateTime(year), to: DateTime(year, 12, 31), issuerSiteId: null),
           ),
         )) {
           return;
         }
         if (!await _stillTheReviewedBooks()) return;
-        final business = businessDocumentLocale(ref);
-        final note = await tillSalesNote(
-          // the folder is written from the documents, which hold no sale of the till, with a book or without
-          ref.read(tillSalesNotInDocumentsReaderProvider),
-          await l10nForLanguage(business.language),
-          workspaceId: workspace.id,
-          year: year,
-          formatLocale: business.language,
-        );
+        if (sold != null && !await _stillTheReviewedTill(till, words)) return;
+        final note = leftOut != null
+            ? tillSalesNoteOf(leftOut, words, year: year, formatLocale: business.language)
+            : await tillSalesNote(
+                // the till was not read for the list, so the list holds none of its sales
+                ref.read(tillSalesNotInDocumentsReaderProvider),
+                words,
+                workspaceId: workspace.id,
+                year: year,
+                formatLocale: business.language,
+              );
         // The CSV and its report travel together, with what the till sold beside them.
         final stem = safeFileSlug('accounting ${workspace.name} $label');
         final bytes = accountantHandoffArchive(

@@ -464,7 +464,8 @@ String _$workspaceStartHash() => r'9886d7e4a95779dd2932b8b756241a7dc93f65d9';
 
 /// All memberships of the active workspace (owner management + event
 /// decider computation, #107). A record joined into another is not among
-/// them; a document of before finds it with `withJoined`.
+/// them; a document of before finds it with `withJoined`. Who is only a
+/// customer is not among them either; `withCustomers` looks one up.
 // Shared by the persistent invoicing overview; workspace changes invalidate it.
 
 @ProviderFor(workspaceMembers)
@@ -472,7 +473,8 @@ final workspaceMembersProvider = WorkspaceMembersProvider._();
 
 /// All memberships of the active workspace (owner management + event
 /// decider computation, #107). A record joined into another is not among
-/// them; a document of before finds it with `withJoined`.
+/// them; a document of before finds it with `withJoined`. Who is only a
+/// customer is not among them either; `withCustomers` looks one up.
 // Shared by the persistent invoicing overview; workspace changes invalidate it.
 
 final class WorkspaceMembersProvider
@@ -485,7 +487,8 @@ final class WorkspaceMembersProvider
     with $FutureModifier<List<Member>>, $FutureProvider<List<Member>> {
   /// All memberships of the active workspace (owner management + event
   /// decider computation, #107). A record joined into another is not among
-  /// them; a document of before finds it with `withJoined`.
+  /// them; a document of before finds it with `withJoined`. Who is only a
+  /// customer is not among them either; `withCustomers` looks one up.
   // Shared by the persistent invoicing overview; workspace changes invalidate it.
   WorkspaceMembersProvider._()
     : super(

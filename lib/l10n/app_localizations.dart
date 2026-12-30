@@ -33655,6 +33655,12 @@ abstract class AppLocalizations {
   /// **'Rebuilt from invoices and payments — DesKilo keeps no double-entry ledger, so this is not your complete books. Your accountant completes it.'**
   String get exportNoCompleteBooks;
 
+  /// Shown in the row of a file made from invoices, in a year in which only the till sold
+  ///
+  /// In en, this message translates to:
+  /// **'There is no invoice in {year}. This file is made from invoices and would hold none of the sales at the till.'**
+  String exportNoInvoiceInYear(String year);
+
   /// #3485 exportSheetName: the label for case 'about'.
   ///
   /// In en, this message translates to:
@@ -34110,6 +34116,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Role holders'**
   String get exportSheetNameWorkspaceRoleMembers;
+
+  /// Shown where a business without an invoice opens the accounting export and its till cannot be read; a button to try again follows
+  ///
+  /// In en, this message translates to:
+  /// **'The sales at the till could not be read, so it is not known whether there is anything to export. Try again.'**
+  String get exportTillUnread;
+
+  /// Shown above the files of the accounting export while nobody can say in which years the till sold; a button to try again follows
+  ///
+  /// In en, this message translates to:
+  /// **'The sales at the till could not be read. These are the files for {year}, the year of the latest invoice. A later year with sales at the till only would be missing here.'**
+  String exportTillYearUnread(String year);
 
   /// #669 - accounting export formats
   ///
@@ -42221,6 +42239,12 @@ abstract class AppLocalizations {
   /// **'Save file and report'**
   String get handoffSave;
 
+  /// Shown before the accountant's list is saved: how many of its lines are closed days of the till, with their sum after it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} line for the till} other{{count} lines for the till}}'**
+  String handoffTillLines(int count);
+
   /// #1640 accountant_handoff
   ///
   /// In en, this message translates to:
@@ -42424,6 +42448,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter the place of the delivery term, for example Lyon, on one line of at most 80 characters.'**
   String get handoverTermPlaceMissing;
+
+  /// On the classes a customer shares: the customer is a test business that had a chosen date, so a real business reads none.
+  ///
+  /// In en, this message translates to:
+  /// **'No hours of {teacher}: this customer is a test business with a chosen date. A real business receives nothing from it.'**
+  String heldClassesChosenDate(String teacher);
 
   /// Beside a customer that shares hours: none can be shown for this teacher, because the customer has no engagement through the reading business.
   ///
@@ -61584,6 +61614,18 @@ abstract class AppLocalizations {
   /// **'Scheduled changes'**
   String get memberTermsTitle;
 
+  /// Time of members on projects: memberTimeAddMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Add me'**
+  String get memberTimeAddMe;
+
+  /// Time of members on projects: memberTimeAddMeHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Add yourself to one of your open projects and say what an hour of yours is invoiced at. Then you can record your time here.'**
+  String get memberTimeAddMeHow;
+
   /// Time of members on projects: memberTimeAllClosed.
   ///
   /// In en, this message translates to:
@@ -61638,11 +61680,29 @@ abstract class AppLocalizations {
   /// **'You cannot record time on this project yet. Whoever looks after the project must enter your rate first.'**
   String get memberTimeNoRate;
 
+  /// Time of members on projects: memberTimeNoRateOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your time has no rate on this project yet. Set what an hour of yours is invoiced at, then save again.'**
+  String get memberTimeNoRateOwn;
+
   /// Time of members on projects: memberTimeNoneHow.
   ///
   /// In en, this message translates to:
   /// **'Record the time you worked on a project. Here you then see whether it was accepted.'**
   String get memberTimeNoneHow;
+
+  /// Time of members on projects: memberTimeNoneOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'No project is open'**
+  String get memberTimeNoneOpen;
+
+  /// Time of members on projects: memberTimeNoneOpenHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a project. Then add yourself to it and record your time here.'**
+  String get memberTimeNoneOpenHow;
 
   /// Time of members on projects: memberTimeNotSaved.
   ///
@@ -69082,6 +69142,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'End the link of {name} to its business?'**
   String partyLinkEndAsk(String name);
+
+  /// On a teacher's link whose hours are shared: the open business is a test that had a chosen date, so the real one reads none.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} reads no hours: your business is a test with a chosen date, and a real business receives nothing from it.'**
+  String partyLinkHoursChosenDate(String business);
 
   /// The field for the first day whose hours are shared.
   ///
@@ -126336,6 +126402,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Positions'**
   String get vatReportPositions;
+
+  /// VAT report: who bought, for the sales of one day at a till; name is the name of the till
+  ///
+  /// In en, this message translates to:
+  /// **'Till {name}'**
+  String vatReportTill(String name);
+
+  /// Said instead of the VAT report when the sales at the till could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The list was not made: the sales at the till could not be read, and without them it would not match the return. Try again.'**
+  String get vatReportTillUnread;
+
+  /// Under the VAT report: receipts of the till that keep no VAT rate; numbers is their list, amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} receipt of the till keeps no VAT rate and is neither in this list nor in the return: {numbers}, {amount}.} other{{count} receipts of the till keep no VAT rate and are neither in this list nor in the return: {numbers}, {amount} in total.}}'**
+  String vatReportTillUnsplit(int count, String numbers, String amount);
 
   /// #878 VAT review / report: vatReportTotals
   ///

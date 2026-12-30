@@ -33,7 +33,7 @@ declare
 begin
   select w.timezone, w.country_code into v_tz, v_country from public.workspaces w where w.id = p_workspace_id;
   if not found then raise exception 'no such workspace' using errcode = '22023'; end if;
-  v_today := (now() at time zone coalesce(v_tz, 'UTC'))::date;
+  v_today := (public.business_now(p_workspace_id) at time zone coalesce(v_tz, 'UTC'))::date;
   if p_issuer_site_id is null then
     v_site := public.default_site(p_workspace_id);
   else
