@@ -37,4 +37,11 @@ abstract final class NetTimeouts {
   /// An answer from the platform's management API while it provisions a
   /// server: creating a project or a function can take minutes.
   static const Duration provisioning = Duration(minutes: 3);
+
+  /// How long a call that may write waits for the date of its test business
+  /// before it is given up.
+  static const Duration businessDate = Duration(seconds: 15);
+
+  /// After which time a date that is still on its way is said to be missing.
+  static const Duration businessDateLate = Duration(seconds: 1);
 }

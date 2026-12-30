@@ -58,7 +58,7 @@ Future<ProviderContainer> _open(
     locale: locale,
     overrides: [
       siteFiguresRepositoryProvider.overrideWithValue(server),
-      clockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 7, 20, 10))),
+      clockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 7, 20, 10))), realClockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 7, 20, 10))),
       currentWorkspaceProvider.overrideWith((ref) async => look.workspace),
       enabledFeaturesSyncProvider.overrideWith((ref) => look.features),
       myPermissionsProvider.overrideWith((ref) => look.permissions),

@@ -16,6 +16,7 @@ import '../../../core/backend/connected_pool_host_resolver.dart';
 import '../../../core/backend/context_client_providers.dart';
 import '../../../core/backend/context_clients.dart'
     show ActiveInstallationHostResolver, ResolvedWorkspaceHost;
+import '../../../core/data/host_business_dates.dart';
 import '../../../core/data/host_read_loop.dart';
 import '../../../core/data/host_read_rpc.dart';
 import '../../../core/data/read_to_end.dart';
@@ -99,7 +100,7 @@ Future<MyReservationsLimits> myReservationsLimits(Ref ref) {
 class MyReservationsWindowController extends _$MyReservationsWindowController {
   @override
   Future<MyReservationsWindow> build() async {
-    final now = ref.watch(clockProvider).now();
+    final now = ref.watch(realClockProvider).now();
     final limits = await ref.watch(myReservationsLimitsProvider.future);
     return MyReservationsWindow.fromToday(
       now,
@@ -123,7 +124,7 @@ class MyPastReservationsWindowController
     extends _$MyPastReservationsWindowController {
   @override
   Future<MyReservationsWindow> build() async {
-    final now = ref.watch(clockProvider).now();
+    final now = ref.watch(realClockProvider).now();
     final limits = await ref.watch(myReservationsLimitsProvider.future);
     return MyReservationsWindow.untilToday(
       now,
@@ -197,6 +198,7 @@ class MyReservationsComposer extends _$MyReservationsComposer {
     // Both watched before the first await; a failure of the second while
     // the first is awaited must not go unhandled.
     final sourcesAnswer = ref.watch(myReservationsSourcesProvider.future)..ignore();
+    ref.watch(datedBusinessesProvider); // a business on another date answers for other days
     final limits = await limitsAnswer;
     final sources = await sourcesAnswer;
     final reads = BoundedReads(limits.concurrency);
@@ -249,22 +251,29 @@ class MyReservationsComposer extends _$MyReservationsComposer {
   }) async {
     final loop = _loop;
     if (loop == null) return;
-    final repository = ref.read(myReservationsRepositoryProvider);
-    await loop.read(generation, source, () => repository.page(source, asked), first: first);
+    await loop.read(generation, source, () => _page(source, asked), first: first);
   }
 
   /// The next page of every host that has one, or of host [only]; the
   /// pages already read stay on screen while it comes.
   void loadMore({String? only}) {
+    _loop?.loadMore(_generation, (source, cursor) => _page(source, query.continuedAfter(cursor)), only: only);
+  }
+
+  /// One page of [source], each business for the days around its own today.
+  Future<MyReservationsPage> _page(MyReservationsSource source, MyReservationsQuery asked) {
     final repository = ref.read(myReservationsRepositoryProvider);
-    _loop?.loadMore(_generation, (source, cursor) => repository.page(source, query.continuedAfter(cursor)), only: only);
+    return pageByBusinessDates<MyReservationItem, MyReservationsPage>(
+      source: source, query: asked, real: ref.read(realClockProvider), dated: ref.read(datedBusinessesProvider),
+      read: (query) => repository.page(source, query),
+      withItems: (page, items) => page.withItems(items),
+    );
   }
 
   /// Reads the first page of the host [installationId] again; the other
   /// hosts' bookings stay as they are.
   void retry(String installationId) {
-    final repository = ref.read(myReservationsRepositoryProvider);
-    _loop?.retry(_generation, installationId, (source) => repository.page(source, query));
+    _loop?.retry(_generation, installationId, (source) => _page(source, query));
   }
 
   /// C3 -- the row [reservationId] of host [installationId] and that

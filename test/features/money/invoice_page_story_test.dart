@@ -74,7 +74,7 @@ Future<void> _pump(
     tester,
     InvoicePage(invoiceId: shown.id),
     overrides: [
-      clockProvider.overrideWithValue(FixedClock(now ?? DateTime(2026, 12, 23, 12))),
+      clockProvider.overrideWithValue(FixedClock(now ?? DateTime(2026, 12, 23, 12))), realClockProvider.overrideWithValue(FixedClock(now ?? DateTime(2026, 12, 23, 12))),
       enabledFeatureKeysProvider.overrideWithValue({if (mailOn) invoiceEmailKey}),
       workspaceMembersProvider.overrideWith(
         (ref) async => [

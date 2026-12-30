@@ -113,7 +113,7 @@ class PendingInvitations {
 @riverpod
 PendingInvitations pendingInvitations(Ref ref) => PendingInvitations(
   ref.watch(pendingInvitationStoreProvider),
-  ref.watch(clockProvider),
+  ref.watch(realClockProvider),
 );
 
 /// #1652 — an invitation link the OS just opened the app with. Held in

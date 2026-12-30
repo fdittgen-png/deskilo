@@ -143,7 +143,7 @@ Future<void> _open(WidgetTester tester, _Shop shop, {Size size = const Size(1200
       ...formatPinOverrides(),
       withdrawalPortProvider.overrideWith((ref, workspace) => const DemoWithdrawals()),
       classDirectoryProvider.overrideWith((ref, _) => shop),
-      clockProvider.overrideWithValue(FixedClock(_now)),
+      clockProvider.overrideWithValue(FixedClock(_now)), realClockProvider.overrideWithValue(FixedClock(_now)),
     ],
     size: size,
   );

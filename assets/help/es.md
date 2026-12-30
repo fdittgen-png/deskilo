@@ -7344,6 +7344,23 @@ Usted dibujó el plano sobre una fotografía y quiere que la sala se transparent
 
 **Véase también:** [Dibujar salas, mesas y asientos](help:user.space.editor.rooms)
 
+### Poner la fecha y la hora de una empresa de prueba
+
+**Público:** Propietario
+
+Usted elige el día en que está una empresa de prueba, para ver un fin de mes o un recordatorio sin esperar. Una empresa real tiene siempre la hora real.
+
+1. Active **Fecha y hora de una empresa de prueba** en las funciones.
+2. Abra **Fecha y hora de esta empresa de prueba** en los ajustes de la empresa.
+3. Elija una fecha y una hora, o pulse **Día siguiente** o **Principio del mes siguiente**.
+4. Lea qué va a pasar y pulse **Poner esta fecha**. Los días intermedios se recorren uno tras otro, cada uno con sus tareas.
+5. Si un día se detiene, corrija la causa y pulse **Volver a intentar el día**.
+6. Pulse **Volver a la hora real** al terminar. Las facturas y las reservas conservan su fecha.
+
+Todos en la empresa ven la fecha en la parte superior de cada página. Una empresa que tuvo una fecha elegida sigue siendo de prueba.
+
+**Véase también:** [Dibujar salas, mesas y asientos](help:user.space.editor.rooms)
+
 ### Trasladar un negocio a otro servidor
 
 **Público:** Propietario

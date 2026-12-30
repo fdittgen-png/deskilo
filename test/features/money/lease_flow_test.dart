@@ -75,7 +75,7 @@ Future<void> _list(WidgetTester tester, _Leases repo, {PlanPlaces? plan, Size si
       overrides: [
         premisesLeaseRepositoryProvider.overrideWithValue(repo),
         planPlacesOfTest(plan),
-        clockProvider.overrideWithValue(FixedClock(_today)),
+        clockProvider.overrideWithValue(FixedClock(_today)), realClockProvider.overrideWithValue(FixedClock(_today)),
         businessDayProvider.overrideWithValue(_today),
         suppliersProvider.overrideWith((ref, ws) async => const [Supplier(id: 'sup-1', number: '1', name: 'Landlord')]),
       ],

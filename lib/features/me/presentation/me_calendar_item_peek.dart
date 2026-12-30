@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/ui/me_kit/me_business_date.dart';
 import '../../../core/ui/me_kit/me_peek.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../workspace/presentation/widgets/workspace_avatar.dart';
@@ -80,6 +81,8 @@ class MeCalendarItemPeek extends ConsumerWidget {
           line(Icons.schedule, when, 'me-calendar-peek-when'),
           if (meCalendarSiteTimeText(l10n, format, item, ref.watch(meCalendarZonesProvider)) case final there?)
             line(Icons.public, there, 'me-calendar-peek-there'),
+          if (businessDateWords(ref, l10n, format, item.businessId) case final there?)
+            line(Icons.event_repeat_outlined, there, 'me-calendar-peek-date-there'),
           if (item.billedAs case final name?) line(Icons.person_outline, name, 'me-calendar-peek-billed-as'),
           if (meCalendarDocumentText(l10n, format, item) case final document?)
             line(Icons.receipt_long_outlined, document, 'me-calendar-peek-document'),

@@ -13,11 +13,13 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/shell/space_entry.dart';
 import '../../../core/i18n/country_names.dart';
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/storage/space_prefs_store.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/ui/kit/row_menu.dart';
+import '../../../core/ui/me_kit/me_business_date.dart';
 import '../../../core/ui/me_kit/me_entry.dart';
 import '../../../core/ui/me_kit/me_menu.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
@@ -130,6 +132,7 @@ class _MePlaceState extends ConsumerState<MePlace> {
                 ? TextStyle(color: MeTokens.of(context).states.warning)
                 : null,
           ),
+          ..._dateThere(l10n, id, place),
           if (widget.where && place != null)
             if (countryAndCurrency(l10n, countryCode: place.countryCode, currencyCode: place.currencyCode) case final where
                 when where.isNotEmpty)
@@ -167,6 +170,12 @@ class _MePlaceState extends ConsumerState<MePlace> {
       ),
     );
   }
+
+  /// The line with the date of [place] where it stands on a chosen one; no line for every other place.
+  List<Widget> _dateThere(AppLocalizations l10n, String id, Workspace? place) => [
+    if (businessDateWords(ref, l10n, ref.watch(personalFormatProvider), place?.id ?? '') case final there?)
+      Text(there, key: ValueKey('my-space-date-$id')),
+  ];
 
   /// The one button the state of [entry] allows, or null.
   Widget? _button(AppLocalizations l10n, PersonalSpaceEntry entry) {
@@ -279,7 +288,7 @@ void openMySpace(WidgetRef ref, BuildContext context, Workspace space) {
   unawaited(
     ref
         .read(spacePrefsProvider.notifier)
-        .touch(spaceRowKeyOf(space), ref.read(clockProvider).now()),
+        .touch(spaceRowKeyOf(space), ref.read(realClockProvider).now()),
   );
   unawaited(enterSpace(context, ref, space));
 }
@@ -332,6 +341,7 @@ class _TestSide extends ConsumerWidget implements MeEntryControl {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n, id = entry.ref.networkId, local = entry.local;
     final waiting = ref.watch(spaceAttentionCountsProvider.select((counts) => counts[local?.id] ?? 0));
+    final there = businessDateWords(ref, l10n, ref.watch(personalFormatProvider), local?.id ?? '');
     return Align(
       key: ValueKey('my-space-test-$id'),
       alignment: AlignmentDirectional.centerStart,
@@ -348,6 +358,7 @@ class _TestSide extends ConsumerWidget implements MeEntryControl {
                     onPressed: () => openMySpace(ref, context, local),
                   ),
                 ),
+                if (there != null) Flexible(child: Text(there, key: ValueKey('my-space-date-$id'))),
                 if (waiting > 0) PlaceWaiting(key: ValueKey('my-space-waiting-$id'), waiting),
               ],
             )

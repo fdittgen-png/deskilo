@@ -13,6 +13,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/status_colors.dart';
 import '../../../../core/time/business_day.dart';
+import '../../../../core/ui/me_kit/me_business_date.dart';
 import '../../../../core/ui/me_kit/me_entry.dart';
 import '../../../../core/ui/me_kit/me_face.dart';
 import '../../../../core/ui/me_kit/me_menu.dart';
@@ -157,7 +158,7 @@ class FinanceDocumentEntry extends ConsumerWidget {
           hides: !roomy,
         ),
         lines: [
-          _whereAndWhen(context),
+          _whereAndWhen(context, ref),
           _whatItIs(context),
           FinanceClaimState(invoice),
           FinanceReferenceRow(invoice),
@@ -216,7 +217,7 @@ class FinanceDocumentEntry extends ConsumerWidget {
       : Icons.receipt_long_outlined;
 
   /// Its business, then when it is due, or how late it is, while it is open; the day it was issued where it has no other.
-  Widget _whereAndWhen(BuildContext context) {
+  Widget _whereAndWhen(BuildContext context, WidgetRef ref) {
     final states = MeTokens.of(context).states, format = personalFormatOf(context);
     final date = format.dates(DateShape.date), due = invoice.dueOn;
     final when = invoice.isOpen && due != null
@@ -237,6 +238,7 @@ class FinanceDocumentEntry extends ConsumerWidget {
         children: [
           DevLabel(name: invoice.workspaceName, small: true),
           if (when != null) Text.rich(when),
+          if (businessDateWords(ref, context.l10n, format, invoice.workspaceId) case final there?) Text(there),
         ],
       );
     }

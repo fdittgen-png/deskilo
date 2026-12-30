@@ -38844,6 +38844,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meDataWorkspacesTitle => 'Sus datos en cada negocio';
 
   @override
+  String meDateThere(String date) {
+    return 'Fecha allí: $date';
+  }
+
+  @override
   String get meDemoSessionBadgeHint =>
       'Está explorando un negocio de demostración. Nada de esto sale de este dispositivo.';
 
@@ -60543,6 +60548,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get searchWordsFunctionSupplyExpenses => 'recibo, tique, reembolso';
 
   @override
+  String get searchWordsFunctionSystemDate =>
+      'otro día, cambiar la fecha, poner el reloj, viaje en el tiempo, simular un mes, probar el mes que viene, fin de mes, fin de año, pasar los días, hoy es';
+
+  @override
   String get searchWordsFunctionWorkingHours =>
       'horario de apertura, abierto, cerrado';
 
@@ -75312,6 +75321,189 @@ class AppLocalizationsEs extends AppLocalizations {
   String get symbolTitle => 'Letras';
 
   @override
+  String get systemDateApply => 'Poner esta fecha';
+
+  @override
+  String systemDateBanner(String moment, String zone) {
+    return 'Fecha elegida: $moment · $zone';
+  }
+
+  @override
+  String get systemDateChange => 'Cambiar';
+
+  @override
+  String get systemDateChanges => 'Cambios de fecha';
+
+  @override
+  String systemDateCode(String code) {
+    return 'Código para el soporte: $code';
+  }
+
+  @override
+  String get systemDateDayItself => 'Empezar el día';
+
+  @override
+  String get systemDateDays => 'Días y sus tareas';
+
+  @override
+  String systemDateDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hecho, $count creados',
+      one: 'Hecho, uno creado',
+      zero: 'Hecho, no había nada pendiente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get systemDateFailed => 'Detenida';
+
+  @override
+  String get systemDateFirstHour => 'La primera vez';
+
+  @override
+  String get systemDateGoOn => 'Seguir';
+
+  @override
+  String get systemDateInForce => 'Fecha vigente';
+
+  @override
+  String get systemDateIntro =>
+      'Todo en esta empresa de prueba ocurre entonces el día que elija, para todos los que trabajan en ella: reservas, facturas, caja y tareas de cada día. Ninguna otra empresa cambia.';
+
+  @override
+  String get systemDateIsReal => 'Esta empresa tiene la hora real.';
+
+  @override
+  String systemDateLookAgain(String moment) {
+    return 'La fecha de esta empresa es ahora $moment. Revise lo que tiene abierto y guárdelo. Lo que escribió sigue ahí.';
+  }
+
+  @override
+  String get systemDateLooked => 'Revisado';
+
+  @override
+  String get systemDateNew => 'Fecha nueva';
+
+  @override
+  String get systemDateNextDay => 'Día siguiente';
+
+  @override
+  String get systemDateNextMonth => 'Principio del mes siguiente';
+
+  @override
+  String get systemDateNoChanges => 'La fecha nunca se ha cambiado.';
+
+  @override
+  String get systemDateNoDays => 'Todavía no se ha recorrido ningún día.';
+
+  @override
+  String get systemDateNone =>
+      'Esta empresa tiene la hora real y no se puede elegir una fecha para ella.';
+
+  @override
+  String get systemDateNotOwner =>
+      'Solo el propietario de esta empresa elige su fecha.';
+
+  @override
+  String get systemDateOlder => 'Un recorrido anterior';
+
+  @override
+  String get systemDatePageTitle => 'Fecha y hora de esta empresa de prueba';
+
+  @override
+  String systemDateProgress(String done, String total) {
+    return 'Día $done de $total';
+  }
+
+  @override
+  String systemDateReal(String moment) {
+    return 'Hora real: $moment';
+  }
+
+  @override
+  String get systemDateRealWord => 'Hora real';
+
+  @override
+  String get systemDateReset => 'Volver a la hora real';
+
+  @override
+  String get systemDateRowHint =>
+      'Elija el día en que está o vuelva a la hora real';
+
+  @override
+  String get systemDateRunsOn => 'Sigue corriendo desde ahí';
+
+  @override
+  String get systemDateRunsOnHint =>
+      'Desactivado: la hora no se mueve hasta que la cambie.';
+
+  @override
+  String get systemDateSecondHour => 'La segunda vez';
+
+  @override
+  String get systemDateStop => 'Parar después de este día';
+
+  @override
+  String systemDateStopped(String day, String job) {
+    return 'El $day no se pudo terminar. Esta tarea se detuvo: $job. La empresa está en el día anterior y no se guardó nada de ese día. Corrija la causa y vuelva a intentarlo.';
+  }
+
+  @override
+  String get systemDateTakenBack => 'Anulada con el día';
+
+  @override
+  String get systemDateTryDay => 'Volver a intentar el día';
+
+  @override
+  String get systemDateUnread =>
+      'La fecha de esta empresa de prueba aún no se conoce. Hasta entonces no se guarda nada.';
+
+  @override
+  String systemDateWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count días esperan',
+      one: 'un día espera',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String systemDateWasChanged(String moment) {
+    return 'Cambiada el $moment, hora real';
+  }
+
+  @override
+  String get systemDateWill => 'Qué va a pasar';
+
+  @override
+  String systemDateWillDays(int count, String jobs) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se recorren $count días',
+      one: 'Se recorre un día',
+    );
+    return '$_temp0, cada uno con sus tareas: $jobs.';
+  }
+
+  @override
+  String get systemDateWillKeep =>
+      'Si vuelve atrás, las facturas y las reservas conservan su fecha.';
+
+  @override
+  String get systemDateWillNone =>
+      'No se recorre ningún día y no se crea nada.';
+
+  @override
+  String get systemDateWillStay =>
+      'La empresa queda como empresa de prueba para siempre. Para empezar de verdad, cree una nueva.';
+
+  @override
   String get tabCalendar => 'Calendario';
 
   @override
@@ -80469,6 +80661,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get tillOfflineReasonClock =>
       'El reloj del dispositivo estaba adelantado.';
+
+  @override
+  String get tillOfflineReasonDateSetBack =>
+      'La fecha de esta empresa se atrasó después de la venta.';
 
   @override
   String get tillOfflineReasonItem => 'El artículo ya no se vende.';

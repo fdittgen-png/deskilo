@@ -72,7 +72,7 @@ class OldRecordsSection extends ConsumerWidget {
                 Text(l10n.operatorRecordsText),
                 const SizedBox(height: AppSpacing.sm),
                 if (moved.isEmpty) Text(l10n.operatorRecordsEmpty, key: const ValueKey('operator-records-empty')),
-                for (final business in moved) _Moved(business, now: ref.watch(clockProvider).now(), onAsk: () => _ask(context, ref, business)),
+                for (final business in moved) _Moved(business, now: ref.watch(realClockProvider).now(), onAsk: () => _ask(context, ref, business)),
               ],
             ),
     );

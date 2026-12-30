@@ -76,7 +76,7 @@ class EventsSeenCutoff extends _$EventsSeenCutoff {
 
   Future<void> markOpened() async {
     await ref.read(notificationFilterStoreProvider).writeEventsSeen(
-          ref.read(clockProvider).now(),
+          ref.read(realClockProvider).now(),
         );
   }
 }

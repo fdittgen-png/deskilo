@@ -153,7 +153,7 @@ Future<void> pumpBill(
     ProviderScope(
       retry: (_, _) => null,
       overrides: [
-        clockProvider.overrideWithValue(FixedClock(DateTime(2026, 12, 23, 10))),
+        clockProvider.overrideWithValue(FixedClock(DateTime(2026, 12, 23, 10))), realClockProvider.overrideWithValue(FixedClock(DateTime(2026, 12, 23, 10))),
         enabledFeatureKeysProvider.overrideWithValue(features),
         purchaseRepositoryProvider.overrideWithValue(purchases),
         purchaseOrderRepositoryProvider.overrideWithValue(orders ?? BillOrders(const [])),

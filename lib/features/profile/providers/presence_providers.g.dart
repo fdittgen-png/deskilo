@@ -70,4 +70,4 @@ final class PresenceBootstrapProvider
   }
 }
 
-String _$presenceBootstrapHash() => r'7076520102c65441f4514ee9f473f756f289f775';
+String _$presenceBootstrapHash() => r'd2a6e0a26b9ace8a42339955b4f8b22f369f6815';

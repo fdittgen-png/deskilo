@@ -27,7 +27,7 @@ void main() {
           reference: ActiveTaxReference.current,
         ),
       ),
-      overrides: [clockProvider.overrideWithValue(FixedClock(day))],
+      overrides: [clockProvider.overrideWithValue(FixedClock(day)), realClockProvider.overrideWithValue(FixedClock(day))],
     );
     return tester.widget<Text>(find.byKey(const ValueKey('test-legal-text'))).data!;
   }

@@ -221,7 +221,7 @@ void main() {
         ProviderScope(
           overrides: [
             // The page names the year of a period when it is not the current one: today is a day of the statement's month.
-            clockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 1, 5))),
+            clockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 1, 5))), realClockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 1, 5))),
             vatRatesProvider.overrideWith((ref) async => const [VatRate(id: 'r-20', label: 'Standard', percent: 20, isDefault: true)]),
             bankStatementRepositoryProvider.overrideWithValue(bank),
             purchaseRepositoryProvider.overrideWithValue(purchases),

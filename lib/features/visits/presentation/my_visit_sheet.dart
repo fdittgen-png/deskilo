@@ -37,7 +37,7 @@ class _MyVisitSheetState extends ConsumerState<MyVisitSheet> {
 
   GuestParticipation get _visit => widget.visit;
 
-  String get _when => visitWhen(ref.read(appFormatProvider), _visit, now: ref.read(clockProvider).now(), dated: true);
+  String get _when => visitWhen(ref.read(appFormatProvider), _visit, now: ref.read(clockOfProvider(_visit.workspaceId)).now(), dated: true);
 
   /// Asks the server to call the visit off, and puts the sheet away once it has. Whatever it answered, the list shows what
   /// it holds then.
@@ -51,7 +51,7 @@ class _MyVisitSheetState extends ConsumerState<MyVisitSheet> {
     });
     var refused = true;
     try {
-      refused = await ref.read(guestVisitActionsProvider).cancel(_visit.id) == GuestVisitCancelOutcome.refused;
+      refused = await ref.read(guestVisitActionsProvider).cancel(_visit.id, businessId: _visit.workspaceId) == GuestVisitCancelOutcome.refused;
     } on Object catch (error, st) {
       TraceLogger.instance.warn('visits', 'visit cancel failed', error: error, stackTrace: st);
     }

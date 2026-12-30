@@ -126,7 +126,7 @@ class MeCommands {
     final set = await showMeMeetingForm(
       context,
       ref.read(meMeetingCommandsProvider),
-      now: ref.read(clockProvider).now,
+      now: ref.read(realClockProvider).now,
     );
     if (set) ref.invalidate(meCalendarProvider);
   }
@@ -172,7 +172,7 @@ class MeCommands {
     final reading = MeTypedDay.reading(
       query,
       Localizations.localeOf(context).toString(),
-      year: personalDateOf(ref.read(clockProvider).now()).year,
+      year: personalDateOf(ref.read(realClockProvider).now()).year,
     );
     final l10n = context.l10n;
     final day = switch (reading) {

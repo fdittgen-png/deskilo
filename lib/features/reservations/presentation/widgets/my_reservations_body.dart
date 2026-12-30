@@ -102,7 +102,7 @@ class _MyReservationsBodyState extends ConsumerState<MyReservationsBody> {
             loaded,
             tab: filter.tab,
             business: filter.business,
-            now: ref.watch(clockProvider).now(),
+            nowOf: ref.watch(nowOfProvider),
           );
     return MePage(
       title: viewOf?.title ?? context.l10n.meDataViewReservations,
@@ -182,7 +182,7 @@ class _MyReservationsBodyState extends ConsumerState<MyReservationsBody> {
         tab: filter.tab,
         from: period.from,
         to: period.to,
-        now: ref.watch(clockProvider).now(),
+        now: ref.watch(realClockProvider).now(),
       ))
         if (business == null || visit.workspaceId == business.id) visit,
     ];
@@ -321,7 +321,7 @@ class _List extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n, days = ref.watch(appFormatProvider).dates(DateShape.weekdayDate);
-    final now = ref.watch(clockProvider).now(), entries = shown.entries;
+    final nowOf = ref.watch(nowOfProvider), entries = shown.entries;
     final nothing = shown.empty && visits.isEmpty
         ? MeNothing(
             key: const ValueKey('my-reservations-empty'),
@@ -344,7 +344,7 @@ class _List extends ConsumerWidget {
           ],
           for (final (i, e) in entries.indexed) ...[
             if (i == 0 || entries[i - 1].day != e.day)
-              MeHeading(days.format(e.day), now: DateUtils.isSameDay(e.day, e.wall(now))),
+              MeHeading(days.format(e.day), now: DateUtils.isSameDay(e.day, e.wall(nowOf(e.item.workspaceId)))),
             MyReservationCard(
               key: ValueKey('my-reservation-row-${e.source}-${e.item.id}'),
               entry: e,

@@ -91,7 +91,7 @@ class _Seats implements KpiRepository {
 ProviderContainer _container(KpiBatchReader reader) => ProviderContainer(
   overrides: [
     biBatchReaderProvider.overrideWithValue(reader),
-    clockProvider.overrideWithValue(FixedClock(DateTime(2026, 3, 15, 12))),
+    clockProvider.overrideWithValue(FixedClock(DateTime(2026, 3, 15, 12))), realClockProvider.overrideWithValue(FixedClock(DateTime(2026, 3, 15, 12))),
   ],
 );
 

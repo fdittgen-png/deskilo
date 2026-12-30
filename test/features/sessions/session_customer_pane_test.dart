@@ -70,7 +70,7 @@ Future<void> _pump(
       joinedRecordsProvider.overrideWith((ref) async => JoinedRecords.none),
       myPermissionsProvider.overrideWithValue(held),
       enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
-      clockProvider.overrideWithValue(FixedClock(_today.add(const Duration(hours: 10)))),
+      clockProvider.overrideWithValue(FixedClock(_today.add(const Duration(hours: 10)))), realClockProvider.overrideWithValue(FixedClock(_today.add(const Duration(hours: 10)))),
       businessDateOfProvider.overrideWithValue((at) => DateTime(at.year, at.month, at.day)),
       deskTasksPortProvider.overrideWithValue(tasks),
       sessionHoldingsPortProvider.overrideWithValue(

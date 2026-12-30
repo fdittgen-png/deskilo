@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/time/clock.dart' show businessHadDateProvider;
 import '../../../../core/ui/async_read_body.dart';
 import '../../domain/till_offline.dart' show OfflineList;
 import '../../providers/till_providers.dart';
@@ -35,11 +36,12 @@ class TillOfflineReview extends ConsumerWidget {
       value: value,
       retryKey: ValueKey('drawer-offline-retry-$sessionId'),
       onRetry: () => ref.invalidate(read),
-      data: (list) => _review(context, list),
+      data: (list) => _review(context, list, dated: ref.watch(businessHadDateProvider)),
     );
   }
 
-  Widget _review(BuildContext context, OfflineList list) {
+  /// The sales the server refused, each with its reason, and the numbers missing; [dated]: the business had a chosen date.
+  Widget _review(BuildContext context, OfflineList list, {required bool dated}) {
     if (list.refused.isEmpty && list.gaps.isEmpty) {
       return const SizedBox.shrink();
     }
@@ -58,7 +60,7 @@ class TillOfflineReview extends ConsumerWidget {
             Text(
               l10n.tillOfflineReportRefused(
                 r.seq,
-                tillOfflineReasonText(l10n, r.refusal),
+                tillOfflineReasonText(l10n, r.refusal, dated: dated),
               ),
               key: ValueKey('drawer-offline-refused-${r.seq}'),
             ),
