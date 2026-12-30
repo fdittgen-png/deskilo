@@ -5,7 +5,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
-import '../../../features/money/providers/charge_bill_providers.dart';
 import '../data/demo_money.dart';
 import '../data/demo_sessions.dart';
 import '../data/money/demo_charge_bills.dart';

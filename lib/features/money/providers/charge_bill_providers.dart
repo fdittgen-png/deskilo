@@ -18,11 +18,8 @@ final chargesWithoutBillProvider = FutureProvider.autoDispose.family<List<LooseC
   name: 'chargesWithoutBillProvider',
 );
 
-/// What a charge is asked for: the workspace, the person and the month 'yyyy-MM'.
-typedef ChargeMonthAsked = ({String workspaceId, String memberId, String period});
-
-/// The month whose bill takes a charge.
-final chargeMonthProvider = FutureProvider.autoDispose.family<ChargeMonth, ChargeMonthAsked>(
+/// The month whose bill takes a charge, asked for a workspace, a person and a month 'yyyy-MM'.
+final chargeMonthProvider = FutureProvider.autoDispose.family<ChargeMonth, ({String workspaceId, String memberId, String period})>(
   (ref, asked) => ref
       .watch(chargeBillPortProvider)
       .monthOf(asked.workspaceId, memberId: asked.memberId, period: asked.period),

@@ -28,7 +28,7 @@ returns text language sql stable security definer set search_path = public as $f
   with recursive months(first) as (
     select to_date(p_period || '-01', 'YYYY-MM-DD') where p_period ~ '^[0-9]{4}-(0[1-9]|1[0-2])$'
     union all
-    select (m.first + interval '1 month')::date from months m
+    select (m.first + make_interval(months => 1))::date from months m
      where exists (select 1 from public.invoices i
                     where i.member_id = p_member_id and i.period = to_char(m.first, 'YYYY-MM')
                       and i.kind in ('usage', 'full') and i.voided_at is null
@@ -83,6 +83,7 @@ insert into public.member_column_decisions (table_name, column_name, decision, n
 select public.member_column_guards_set();
 
 -- ── 3. the ways that write a charge ──────────────────────────────────────
+-- restates 1428
 CREATE OR REPLACE FUNCTION public.event_ledger_entry(p_event events)
  RETURNS void
  LANGUAGE plpgsql
@@ -141,6 +142,7 @@ begin
 end;
 $function$;
 
+-- restates 1428: 7 of 84 lines change
 CREATE OR REPLACE FUNCTION public.record_service_charge(p_workspace_id uuid, p_subject_member_id uuid, p_service_id uuid, p_quantity integer, p_period text DEFAULT NULL::text)
  RETURNS uuid
  LANGUAGE plpgsql
@@ -226,6 +228,7 @@ begin
 end;
 $function$;
 
+-- restates 0236
 CREATE OR REPLACE FUNCTION public.sell_credit(p_workspace_id uuid, p_member_id uuid, p_product_id uuid)
  RETURNS uuid
  LANGUAGE plpgsql
@@ -243,23 +246,23 @@ declare
   v_credit uuid;
 begin
   if auth.uid() is null or not public.has_permission(p_workspace_id, 'issueInvoices') then
-    raise exception 'only someone who issues invoices sells a carnet';
+    raise exception 'only someone who issues invoices sells a carnet' using errcode = 'DKN01';
   end if;
   if not public.feature_effective(p_workspace_id, 'placeBooking') then
     raise exception 'place booking is off in this workspace' using errcode = '55000';
   end if;
   if not public.feature_effective(p_workspace_id, 'carnets') then
-    raise exception 'carnets are off in this workspace';
+    raise exception 'carnets are off in this workspace' using errcode = 'DKN02';
   end if;
   select * into v_member from public.members
    where id = p_member_id and workspace_id = p_workspace_id and status = 'active';
   if v_member.id is null then
-    raise exception 'not an active member of this workspace';
+    raise exception 'not an active member of this workspace' using errcode = 'DKN02';
   end if;
   select * into v_product from public.credit_products
    where id = p_product_id and workspace_id = p_workspace_id and active;
   if v_product.id is null then
-    raise exception 'unknown or inactive carnet';
+    raise exception 'unknown or inactive carnet' using errcode = 'DKN02';
   end if;
 
   v_day := public.workspace_today(p_workspace_id);
@@ -294,6 +297,7 @@ begin
   return v_credit;
 end $function$;
 
+-- restates 0095
 CREATE OR REPLACE FUNCTION public.buy_package(p_workspace_id uuid, p_package_id uuid)
  RETURNS uuid
  LANGUAGE plpgsql
@@ -310,17 +314,17 @@ declare
   v_bill text;
   v_unit int;
 begin
-  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  if auth.uid() is null then raise exception 'not authenticated' using errcode = 'DKN01'; end if;
   select * into v_member from public.members
     where workspace_id = p_workspace_id and user_id = auth.uid() and status = 'active';
-  if v_member.id is null then raise exception 'not an active member'; end if;
+  if v_member.id is null then raise exception 'not an active member' using errcode = 'DKN01'; end if;
   if coalesce(v_member.overage_policy, 'blocked') <> 'package' then
-    raise exception 'member is not on the package plan';
+    raise exception 'member is not on the package plan' using errcode = 'DKN02';
   end if;
 
   select * into v_pkg from public.packages
     where id = p_package_id and workspace_id = p_workspace_id and active;
-  if v_pkg.id is null then raise exception 'unknown or inactive package'; end if;
+  if v_pkg.id is null then raise exception 'unknown or inactive package' using errcode = 'DKN02'; end if;
 
   -- #744 — the member's negotiated package price, the catalogue otherwise.
   v_unit := coalesce(public.negotiated_item_price(v_member.id, 'packages', v_pkg.id),
@@ -359,6 +363,7 @@ begin
 end;
 $function$;
 
+-- restates 0147
 CREATE OR REPLACE FUNCTION public.apply_expense_repartition(p_id uuid)
  RETURNS void
  LANGUAGE plpgsql
@@ -425,6 +430,7 @@ end $patch$;
 
 -- ── 4. a charge that was moved counts once ───────────────────────────────
 -- The old entry and what took it back are left out together, wherever the month or the account is summed.
+-- restates 1174
 CREATE OR REPLACE FUNCTION public.payment_used_cents(p_ledger uuid)
  RETURNS bigint
  LANGUAGE sql
@@ -442,24 +448,392 @@ AS $function$
          end;
 $function$;
 
-do $patch$
+-- restates 1213: 1 of 385 lines change
+CREATE OR REPLACE FUNCTION public.member_statement(p_member_id uuid, p_period text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
 declare
-  k record;
-  v text;
+  v_member public.members;
+  v_caller_is_admin boolean;
+  v_band public.fee_bands;
+  v_tz text;
+  v_open int[];
+  v_period_start timestamptz;
+  v_period_end timestamptz;
+  v_month_first date;
+  v_open_days int;
+  v_pct int;
+  v_included int;
+  v_used int;
+  v_base int := 0;
+  v_overage int := 0;
+  v_overage_rate int := 0;
+  v_negotiated jsonb := '{}'::jsonb;
+  v_discount numeric := 0;
+  v_credits int;
+  v_extra_half_days int := 0;
+  v_supp_on boolean := false;
+  v_supp_since timestamptz;
+  v_supplement int := 0;
+  -- #542: the same supplement broken down by VAT percent — accessories
+  -- may carry different rates, and the invoice must tax each slice at
+  -- its own rate.
+  v_supp_by_rate jsonb := '[]'::jsonb;
+  v_acc_default numeric;
+  v_tax_point date;
+  v_granted int := 0;
+  v_cap int := 0;
+  v_remaining int := 0;
+  v_level_supplement int := 0;
+  v_office_supplement int := 0;
+  -- #desk (0059)
+  v_desk_supplement int := 0;
+  -- #446 working hours
+  v_rules jsonb;
+  v_gran text;
+  v_bound int;
+  v_half_minutes numeric;
+  -- #1154 — the month's counting reservations, fetched once.
+  v_month public.reservations[];
 begin
-  for k in select * from (values
-    (1, $o$    and (le.kind <> 'charge' or public.ledger_charge_own_invoice(le.id) is null)
-$o$, $n$    and (le.kind <> 'charge' or public.ledger_charge_own_invoice(le.id) is null)
-    and not exists (select 1 from public.ledger_charge_moves cm where cm.charge_id = le.id)
-$n$)
-  ) as t(place, old_text, new_text) order by place loop
-    v := pg_temp.anchor_replace(pg_get_functiondef('public.member_statement(uuid, text)'::regprocedure), k.old_text, k.new_text);
-    if v is null then
-      raise exception '1550: place % of member_statement is not there, or not once', k.place using errcode = 'P0001';
+  select * into v_member from public.members where id = p_member_id;
+  if v_member.id is null then raise exception 'unknown member' using errcode = 'DKN01'; end if;
+  v_caller_is_admin := public.is_admin_of(v_member.workspace_id);
+  if not public.may_view_member_finances(p_member_id) then
+    raise exception 'not your statement' using errcode = 'DKN01';
+  end if;
+
+  select timezone,
+         coalesce((select array_agg(x::int)
+                     from jsonb_array_elements_text(booking_rules->'open_weekdays') x),
+                  array[1,2,3,4,5]),
+         public.feature_effective_in(feature_flags, 'accessorySupplements'),
+         accessory_supplements_since,
+         booking_rules
+    into v_tz, v_open, v_supp_on, v_supp_since, v_rules
+    from public.workspaces where id = v_member.workspace_id;
+  -- #446: the half-day boundary and the hours-mode billing equivalents
+  -- come from booking_rules; inconsistent values fall back to the
+  -- defaults exactly like the client (WorkHours.fromRules).
+  v_gran := v_rules->>'granularity';
+  v_bound := coalesce((v_rules->>'half_boundary_minutes')::int, 720);
+  if v_bound <= 0 or v_bound >= 1440 then v_bound := 720; end if;
+  v_half_minutes := greatest(1, coalesce((v_rules->>'half_day_hours')::int, 4)) * 60.0;
+  v_month_first := to_date(p_period || '-01', 'YYYY-MM-DD');
+
+  -- #512 — a month fully before the membership begins owes NOTHING:
+  -- no subscription, no entitlement. The workspace started when it
+  -- started; earlier months must not read outstanding.
+  if p_period < to_char(v_member.joined_at at time zone v_tz, 'YYYY-MM') then
+    return jsonb_build_object(
+      'period', p_period,
+      'subscription_pct', coalesce(v_member.subscription_pct, 100),
+      'fee_cents', 0, 'included_half_days', 0, 'open_days', 0,
+      'used_half_days', 0, 'extra_half_days', 0, 'overage_cents', 0,
+      'accessory_supplement_cents', 0, 'level_supplement_cents', 0,
+      'office_supplement_cents', 0, 'desk_supplement_cents', 0,
+      'credits_cents', 0, 'balance_cents', 0,
+      'overage_policy', coalesce(v_member.overage_policy, 'blocked'),
+      'overage_rate_cents', 0, 'granted_half_days', 0,
+      'remaining_half_days', 0
+    );
+  end if;
+
+  -- #3858: the share of the period
+  v_pct := public.member_pct_in(v_member.id, v_month_first, coalesce(v_member.subscription_pct, 100));
+  select * into v_band from public.fee_bands
+    where workspace_id = v_member.workspace_id
+      and from_pct < v_pct and v_pct <= to_pct;
+  if v_band.id is not null then
+    v_base := v_band.fee_cents;
+    v_overage_rate := v_band.overage_fee_cents;
+  end if;
+  -- #739 — the member's own deal, when active for this month.
+  declare
+    v_neg public.price_negotiations;
+    v_default_fee int := v_base;
+    v_default_overage int := v_overage_rate;
+  begin
+    v_neg := public.member_deal_in(p_member_id, v_month_first);
+    -- #5248: the deal is applied only while Price negotiations is on; off, it is reported, not applied
+    v_negotiated := jsonb_build_object(
+      'default_fee_cents', v_default_fee,
+      'default_overage_fee_cents', v_default_overage,
+      'fee_cents', v_neg.fee_cents,
+      'overage_fee_cents', v_neg.overage_fee_cents,
+      'discount_percent', v_neg.discount_percent,
+      'valid_from', v_neg.valid_from,
+      'active', v_neg.id is not null,
+      'applied', v_neg.id is not null and public.feature_effective(v_member.workspace_id, 'priceNegotiations'));
+    if (v_negotiated ->> 'applied')::boolean then
+      if v_neg.fee_cents is not null then v_base := v_neg.fee_cents; end if;
+      if v_neg.overage_fee_cents is not null then v_overage_rate := v_neg.overage_fee_cents; end if;
+      v_discount := coalesce(v_neg.discount_percent, 0);
     end if;
-    execute v;
-  end loop;
-end $patch$;
+  end;
+
+  -- #5157: the open days and the units used, included and extended (granted) of the month come from one calculation,
+  -- the one the booking guard and the shortfall read
+  select q.period_start, q.period_end, q.open_days, q.included_units, q.used_units, q.extended_units
+    into v_period_start, v_period_end, v_open_days, v_included, v_used, v_granted
+    from public.member_month_units(p_member_id, p_period) q;
+  -- #3858: the fee of the period
+  if public.member_period_invoiced(v_member.id, v_month_first) then
+    if (public.member_frozen_terms(v_member.id, v_month_first)).id is not null then
+      v_base := (public.member_frozen_terms(v_member.id, v_month_first)).fee_cents;
+    end if;
+  elsif public.member_paused_on(v_member.id, v_month_first, v_member.status)
+        -- nobody owes a fee for a month that began after they left
+        or (v_member.status not in ('active', 'paused') and public.member_gone_in_month(v_member.id, v_month_first)) then
+    v_base := 0;
+  end if;
+
+  select coalesce(array_agg(r), '{}') into v_month
+    from public.reservations r
+   where r.member_id = p_member_id
+     and r.status in ('reserved','checked_in','completed')
+     and r.starts_at >= v_period_start and r.starts_at < v_period_end
+     -- #624: outside-only bookings may be free or exempt
+     and public.reservation_counts_for_usage(r, v_rules, v_tz);
+
+  -- #5157: v_used is member_month_units' (above)
+
+  v_extra_half_days := public.member_units_charged(p_member_id, p_period,
+    v_used - v_included - public.member_credit_uses_in_period(p_member_id, v_period_start, v_period_end));
+  v_overage := v_extra_half_days * v_overage_rate;
+
+  -- #5157: v_granted is member_month_units' extended units (above)
+  v_cap := v_included + v_granted;
+  v_remaining := greatest(0, v_cap - v_used);
+
+  if v_supp_on and v_supp_since is not null then
+    -- The workspace's day, the tax point create_invoice takes for the same period: on the database's day (UTC) a
+    -- workspace far from UTC priced its accessories, near midnight, at another day's rate than its invoice's.
+    v_tax_point := public.workspace_vat_tax_point(v_member.workspace_id, p_period);
+    v_acc_default := public.workspace_default_vat_percent(v_member.workspace_id, v_tax_point);
+    if v_gran = 'hours' then
+      -- #446: half-day-equivalent units per seat and day. #542: seat
+      -- totals split by each accessory's VAT percent (its own active
+      -- rate, else the workspace default — the services resolution).
+      select coalesce(jsonb_agg(jsonb_build_object(
+               'percent', pr.percent, 'cents', pr.cents)
+               order by pr.percent), '[]'::jsonb),
+             coalesce(sum(pr.cents), 0)
+      into v_supp_by_rate, v_supplement
+      from (
+        select rate.percent, sum(rate.unit_cents * hd.units)::int as cents
+        from (
+          select r.seat_id,
+                 least(2, greatest(1, ceil(
+                   sum(extract(epoch from (r.ends_at - r.starts_at)) / 60.0)
+                     / v_half_minutes)::int)) as units
+          from unnest(v_month) r
+      where true
+        and r.seat_id is not null
+            and r.starts_at >= greatest(v_period_start, v_supp_since)
+          group by r.seat_id,
+                   date_trunc('day', r.starts_at at time zone v_tz)::date
+        ) hd
+        join (
+          select sa.seat_id,
+                 coalesce(public.vat_rate_percent_at(a.vat_rate_id, v_tax_point),
+                          v_acc_default) as percent,
+                 sum(a.supplement_cents)::int as unit_cents
+          from public.seat_accessories sa
+          join public.accessories a on a.id = sa.accessory_id
+          where a.active and a.supplement_cents > 0
+          group by sa.seat_id, 2
+        ) rate on rate.seat_id = hd.seat_id
+        group by rate.percent
+      ) pr;
+    else
+      select coalesce(jsonb_agg(jsonb_build_object(
+               'percent', pr.percent, 'cents', pr.cents)
+               order by pr.percent), '[]'::jsonb),
+             coalesce(sum(pr.cents), 0)
+      into v_supp_by_rate, v_supplement
+      from (
+        select rate.percent, sum(rate.unit_cents)::int as cents
+        from (
+          select distinct
+            r.seat_id,
+            date_trunc('day', r.starts_at at time zone v_tz)::date as day,
+            case when extract(hour from r.starts_at at time zone v_tz)::int * 60
+                    + extract(minute from r.starts_at at time zone v_tz)::int < v_bound
+               then 0 else 1 end as slot
+          from unnest(v_month) r
+      where true
+        and r.seat_id is not null
+            and r.starts_at >= greatest(v_period_start, v_supp_since)
+        ) hd
+        join (
+          select sa.seat_id,
+                 coalesce(public.vat_rate_percent_at(a.vat_rate_id, v_tax_point),
+                          v_acc_default) as percent,
+                 sum(a.supplement_cents)::int as unit_cents
+          from public.seat_accessories sa
+          join public.accessories a on a.id = sa.accessory_id
+          where a.active and a.supplement_cents > 0
+          group by sa.seat_id, 2
+        ) rate on rate.seat_id = hd.seat_id
+        group by rate.percent
+      ) pr;
+    end if;
+  end if;
+
+  if v_gran = 'hours' then
+    select coalesce(sum(l.price_cents * hx.units), 0) into v_level_supplement
+    from (
+      select r.level_id,
+             least(2, greatest(1, ceil(
+               sum(extract(epoch from (r.ends_at - r.starts_at)) / 60.0)
+                 / v_half_minutes)::int)) as units
+      from unnest(v_month) r
+      where true
+        and r.level_id is not null
+        and r.starts_at >= v_period_start
+      group by r.level_id,
+               date_trunc('day', r.starts_at at time zone v_tz)::date
+    ) hx
+    join public.levels l on l.id = hx.level_id;
+  else
+    select coalesce(sum(l.price_cents), 0) into v_level_supplement
+    from (
+      select distinct
+        r.level_id,
+        date_trunc('day', r.starts_at at time zone v_tz)::date as day,
+        case when extract(hour from r.starts_at at time zone v_tz)::int * 60
+                  + extract(minute from r.starts_at at time zone v_tz)::int < v_bound
+             then 0 else 1 end as slot
+      from unnest(v_month) r
+      where true
+        and r.level_id is not null
+        and r.starts_at >= v_period_start
+    ) lh
+    join public.levels l on l.id = lh.level_id;
+  end if;
+
+  -- #office: price × distinct half-days per reserved office.
+  if v_gran = 'hours' then
+    select coalesce(sum(o.price_cents * hx.units), 0) into v_office_supplement
+    from (
+      select r.office_id,
+             least(2, greatest(1, ceil(
+               sum(extract(epoch from (r.ends_at - r.starts_at)) / 60.0)
+                 / v_half_minutes)::int)) as units
+      from unnest(v_month) r
+      where true
+        and r.office_id is not null
+        and r.starts_at >= v_period_start
+      group by r.office_id,
+               date_trunc('day', r.starts_at at time zone v_tz)::date
+    ) hx
+    join public.offices o on o.id = hx.office_id;
+  else
+    select coalesce(sum(o.price_cents), 0) into v_office_supplement
+    from (
+      select distinct
+        r.office_id,
+        date_trunc('day', r.starts_at at time zone v_tz)::date as day,
+        case when extract(hour from r.starts_at at time zone v_tz)::int * 60
+                  + extract(minute from r.starts_at at time zone v_tz)::int < v_bound
+             then 0 else 1 end as slot
+      from unnest(v_month) r
+      where true
+        and r.office_id is not null
+        and r.starts_at >= v_period_start
+    ) oh
+    join public.offices o on o.id = oh.office_id;
+  end if;
+
+  -- #desk: price × distinct half-days per reserved desk (0059).
+  if v_gran = 'hours' then
+    select coalesce(sum(d.price_cents * hx.units), 0) into v_desk_supplement
+    from (
+      select r.desk_id,
+             least(2, greatest(1, ceil(
+               sum(extract(epoch from (r.ends_at - r.starts_at)) / 60.0)
+                 / v_half_minutes)::int)) as units
+      from unnest(v_month) r
+      where true
+        and r.desk_id is not null
+        and r.starts_at >= v_period_start
+      group by r.desk_id,
+               date_trunc('day', r.starts_at at time zone v_tz)::date
+    ) hx
+    join public.desks d on d.id = hx.desk_id;
+  else
+    select coalesce(sum(d.price_cents), 0) into v_desk_supplement
+    from (
+      select distinct
+        r.desk_id,
+        date_trunc('day', r.starts_at at time zone v_tz)::date as day,
+        case when extract(hour from r.starts_at at time zone v_tz)::int * 60
+                  + extract(minute from r.starts_at at time zone v_tz)::int < v_bound
+             then 0 else 1 end as slot
+      from unnest(v_month) r
+      where true
+        and r.desk_id is not null
+        and r.starts_at >= v_period_start
+    ) dh
+    join public.desks d on d.id = dh.desk_id;
+  end if;
+
+  -- #512 — a credit CONSUMED by an invoice match settled that invoice;
+  -- it must not ALSO improve its declared month's balance. Charges and
+  -- unconsumed credits stay.
+  select coalesce(sum(case when kind = 'credit' then amount_cents - public.payment_used_cents(le.id) else -amount_cents end), 0)
+  into v_credits
+  from public.ledger_entries le
+  where le.member_id = p_member_id and le.period = p_period
+    and (le.kind <> 'credit' or le.amount_cents > public.payment_used_cents(le.id))
+    and (le.kind <> 'charge' or public.ledger_charge_own_invoice(le.id) is null)
+    and not exists (select 1 from public.ledger_charge_moves cm where cm.charge_id = le.id)
+    and le.allocation_mode = 'legacy';
+
+  if v_discount > 0 then
+    -- by rate first: the invoice lines read the parts, and their sum is the supplement of the statement
+    select coalesce(jsonb_agg(jsonb_build_object('percent', x.percent, 'cents', x.cents) order by x.o), '[]'::jsonb),
+           coalesce(sum(x.cents), 0)
+      into v_supp_by_rate, v_supplement
+      from (select e.o, e.value -> 'percent' as percent,
+                   round((e.value ->> 'cents')::int * (100 - v_discount) / 100)::int as cents
+              from jsonb_array_elements(v_supp_by_rate) with ordinality e(value, o)) x;
+    v_level_supplement := round(v_level_supplement * (100 - v_discount) / 100)::int;
+    v_office_supplement := round(v_office_supplement * (100 - v_discount) / 100)::int;
+    v_desk_supplement := round(v_desk_supplement * (100 - v_discount) / 100)::int;
+  end if;
+  return jsonb_build_object(
+    'period', p_period,
+    'subscription_pct', v_pct,
+    'fee_cents', v_base,
+    'included_half_days', v_included,
+    'open_days', v_open_days,
+    'used_half_days', v_used,
+    'extra_half_days', v_extra_half_days,
+    'overage_cents', v_overage,
+    'accessory_supplement_cents', v_supplement,
+    'accessory_supplement_by_rate', v_supp_by_rate,
+    'level_supplement_cents', v_level_supplement,
+    -- #office
+    'office_supplement_cents', v_office_supplement,
+    'desk_supplement_cents', v_desk_supplement,
+    'credits_cents', v_credits,
+    'balance_cents',
+      v_credits - v_base - v_overage - v_supplement - v_level_supplement
+        - v_office_supplement - v_desk_supplement,
+    'discount_percent', v_discount,
+    'negotiated', v_negotiated,
+    'overage_policy', coalesce(v_member.overage_policy, 'blocked'),
+    'overage_rate_cents', v_overage_rate,
+    'granted_half_days', v_granted,
+    'remaining_half_days', v_remaining
+  );
+end;
+$function$;
 
 do $patch$
 declare
@@ -501,24 +875,147 @@ $n$)
   end loop;
 end $patch$;
 
-do $patch$
-declare
-  k record;
-  v text;
-begin
-  for k in select * from (values
-    (1, $o$     where le.workspace_id = p_workspace_id and le.kind = 'credit' and le.category in ('payment', 'adjustment')
-$o$, $n$     where le.workspace_id = p_workspace_id and le.kind = 'credit' and le.category in ('payment', 'adjustment')
+-- restates 1307: 1 of 140 lines change
+CREATE OR REPLACE FUNCTION public.period_check_moves(p_workspace_id uuid, p_a timestamp with time zone, p_b timestamp with time zone)
+ RETURNS TABLE(member_id uuid, currency text, kind text, item_id uuid, what text, amount_cents bigint)
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  with docs as materialized (
+    select i.id, i.member_id, i.currency, i.total_cents::bigint as total, i.issued_at, i.voided_at, coalesce(i.kind, '') = 'settlement' as grouping,
+           s.issued_at as grouped_at
+      from public.invoices i left join public.invoices s on s.id = i.settled_by_invoice_id
+     where i.workspace_id = p_workspace_id and i.total_cents <> 0
+  ), money as materialized (
+    select le.id, le.member_id, le.amount_cents::bigint as amount, le.created_at, le.period, le.allocation_mode, le.category
+      from public.ledger_entries le
+     where le.workspace_id = p_workspace_id and le.kind = 'credit' and le.category in ('payment', 'adjustment')
        and not exists (select 1 from public.ledger_charge_moves cm where cm.reversal_ledger_id = le.id)
-$n$)
-  ) as t(place, old_text, new_text) order by place loop
-    v := pg_temp.anchor_replace(pg_get_functiondef('public.period_check_moves(uuid, timestamp with time zone, timestamp with time zone)'::regprocedure), k.old_text, k.new_text);
-    if v is null then
-      raise exception '1550: place % of period_check_moves is not there, or not once', k.place using errcode = 'P0001';
-    end if;
-    execute v;
-  end loop;
-end $patch$;
+  ), used as materialized (
+    -- one use of a payment: taken from it at taken_at, paying the invoice from pays_at (null while it waits for approval,
+    -- or was refused), given back at back_at
+    select p.invoice_id, p.payment_ledger_id as money_id, p.amount_cents::bigint as amount, p.credit_ledger_id as kept_id, p.resolution,
+           case when p.booked_at is not null then greatest(p.matched_at, (select y.created_at from money y where y.id = p.payment_ledger_id))
+                else p.matched_at end as taken_at,
+           case when e.status = 'pending' then null when p.booked_at is not null then p.matched_at else coalesce(e.decided_at, p.matched_at) end as pays_at, null::timestamptz as back_at
+      from public.invoice_match_payments p left join public.events e on e.id = p.event_id
+     where p.workspace_id = p_workspace_id
+    union all
+    -- undone from its bank line: the part is gone, its record tells when it was applied and when it was undone
+    select u.invoice_id, u.payment_ledger_id, u.amount_cents, null, u.resolution, coalesce(e.created_at, u.matched_at),
+           coalesce(e.decided_at, u.matched_at), coalesce(u.happened_at, u.created_datetime)
+      from public.bank_line_unmatches u left join public.events e on e.id = u.original_event_id
+     where u.workspace_id = p_workspace_id
+    union all
+    -- reversed at the till: the event of the reversal holds the amount of the part and names the event that applied it
+    select r.invoice_id, r.payment_ledger_id, coalesce((v.payload ->> 'amount_cents')::bigint, r.amount_minor), null, v.payload ->> 'resolution',
+           coalesce(e.created_at, m.created_at), coalesce(e.decided_at, m.created_at), r.reversed_at
+      from public.counter_payment_reversals r
+      join money m on m.id = r.payment_ledger_id
+      join public.events v on v.id = r.reversal_event_id
+      left join public.events e on e.id = (v.payload ->> 'original_event_id')::uuid
+     where r.workspace_id = p_workspace_id
+    union all
+    -- refused: the payment was reserved until the decision and never paid the invoice
+    select (e.payload ->> 'invoice_id')::uuid, (e.payload ->> 'payment_ledger_id')::uuid, (e.payload ->> 'paid_cents')::bigint, null, null,
+           e.created_at, null, e.decided_at
+      from public.events e
+     where e.workspace_id = p_workspace_id and e.type = 'invoice_payment' and e.status not in ('pending', 'confirmed')
+       and e.payload ->> 'payment_ledger_id' is not null and e.decided_at is not null
+       and not exists (select 1 from public.invoice_match_payments p where p.event_id = e.id)
+  ), backed as materialized (
+    -- what is kept of a payment as a new credit does not pay the invoice
+    select u.*, k.amount as kept, case when exists (select 1 from public.invoice_match_payments q
+                                           where q.invoice_id = u.invoice_id and q.payment_ledger_id = u.money_id and q.booked_at is not null) then u.pays_at
+                             when u.pays_at is not null then greatest(k.created_at, u.pays_at) end as kept_at
+      from used u join money m on m.id = u.money_id left join money k on k.id = u.kept_id
+  ), matches as (
+    select m.invoice_id, d.total, m.paid_cents::bigint as paid, m.writeoff_at, m.resolution,
+           case when e.status = 'pending' then null else coalesce(e.decided_at, m.matched_at) end as at,
+           exists (select 1 from money y where y.id = coalesce(m.payment_ledger_id, m.credit_ledger_id)) as has_payment,
+           exists (select 1 from public.invoice_match_payments p where p.invoice_id = m.invoice_id) as has_parts
+      from public.invoice_matches m join docs d on d.id = m.invoice_id left join public.events e on e.id = m.event_id
+     where m.workspace_id = p_workspace_id and m.status = 'confirmed'
+  ), over as (
+    -- More than the invoice asked for, accepted with a note: the invoice is paid, it does not turn negative. Only where
+    -- a part says so, otherwise the excess is a mistake and must show.
+    select d.id, x.at_a, x.at_b
+      from docs d
+      cross join lateral (
+        select greatest(coalesce(sum(b.amount - coalesce(b.kept, 0)) filter (where b.pays_at < p_a and (b.back_at is null or b.back_at >= p_a)), 0) - d.total, 0) as at_a,
+               greatest(coalesce(sum(b.amount - coalesce(b.kept, 0)) filter (where b.pays_at < p_b and (b.back_at is null or b.back_at >= p_b)), 0) - d.total, 0) as at_b
+          from backed b where b.invoice_id = d.id) x
+     where d.total > 0 and d.id in (select b.invoice_id from backed b where b.resolution = 'over_forced')
+  ), used_up as (
+    -- the part of a credit note its written-off invoice used up; a credit note cancelled or grouped later gives it back
+    select d.id, greatest(d.issued_at, m.writeoff_at) as at, case when d.voided_at is not null then 'voided' else 'grouped' end as gone,
+           coalesce(d.voided_at, d.grouped_at) as gone_at,
+           public.credit_note_used_up_cents(d.id, coalesce(d.voided_at, d.grouped_at, 'infinity')) as cents
+      from docs d join public.invoices c on c.id = d.id join matches m on m.invoice_id = c.credit_of_invoice_id
+     where d.total < 0 and m.writeoff_at is not null
+  ), on_docs (id, what, at, amount) as (
+    -- a grouping replaces its invoices by one of the same amount: both sides are 'grouped' and add up to nothing
+    select d.id, case when d.grouping then 'grouped' when d.total < 0 then 'credited' else 'invoiced' end, d.issued_at, d.total from docs d
+    union all select d.id, case when d.grouping then 'grouped' else 'voided' end, d.voided_at, -d.total from docs d
+    union all select d.id, 'grouped', d.grouped_at, -d.total from docs d
+    union all select b.invoice_id, 'paid', b.pays_at, -b.amount from backed b
+    union all select b.invoice_id, 'paid', b.kept_at, b.kept from backed b
+    union all select b.invoice_id, 'reopened', b.back_at, b.amount from backed b where b.pays_at is not null
+    -- a match older than its parts says itself what was paid, and named the payment as its credit
+    union all select m.invoice_id, 'paid', m.at, -least(m.paid, m.total) from matches m where m.total > 0 and not m.has_parts and m.has_payment
+    union all select m.invoice_id, 'written_off', m.writeoff_at, -greatest(m.total - m.paid, 0) from matches m where m.total > 0
+    union all select u.id, 'written_off', u.at, u.cents from used_up u
+    union all select u.id, u.gone, u.gone_at, -u.cents from used_up u
+    -- a credit note is used up by what was paid back on it; one settled in another way is used up whole
+    union all select m.invoice_id, 'refunded', m.at, -m.total from matches m where m.total < 0 and m.resolution <> 'refunded'
+    union all select r.invoice_id, 'refunded', coalesce(e.decided_at, r.paid_at), least(r.amount_cents, -d.total)
+                from public.credit_note_refunds r join docs d on d.id = r.invoice_id left join public.events e on e.id = r.event_id
+               where r.workspace_id = p_workspace_id and r.status = 'confirmed' and d.total < 0
+                 and exists (select 1 from public.ledger_entries l where l.id = r.ledger_id)
+  ), rests as (
+    -- What is left of a customer's money at both instants, and whether it left the account as a whole by then: moved to
+    -- another customer, reversed, or deducted on an invoice of its period (as payments were before they were assigned).
+    select m.*, r.rest_a, r.rest_b, g.gone_at, g.what, coalesce(g.gone_at < p_a, false) or coalesce(x.at_a, false) as gone_a,
+           coalesce(g.gone_at < p_b, false) or coalesce(x.at_b, false) as gone_b
+      from money m
+      cross join lateral (
+        select m.amount - coalesce(sum(b.amount) filter (where b.taken_at < p_a and (b.back_at is null or b.back_at >= p_a)), 0) as rest_a,
+               m.amount - coalesce(sum(b.amount) filter (where b.taken_at < p_b and (b.back_at is null or b.back_at >= p_b)), 0) as rest_b
+          from backed b where b.money_id = m.id) r
+      left join lateral (
+        select y.at as gone_at, y.what from (
+          select c.moved_at as at, 'moved' as what from public.ledger_credit_moves c where m.id in (c.from_credit_id, c.reversal_ledger_id)
+          union all select c.reversed_at, 'reversed' from public.counter_payment_reversals c where c.payment_ledger_id = m.id
+          union all select coalesce(c.happened_at, c.created_datetime), 'reversed' from public.bank_line_payment_reversals c where c.payment_ledger_id = m.id) y
+         order by y.at limit 1) g on true
+      left join lateral (
+        select bool_or(i.issued_at < p_a and (i.voided_at is null or i.voided_at >= p_a)) as at_a,
+               bool_or(i.issued_at < p_b and (i.voided_at is null or i.voided_at >= p_b)) as at_b
+          from public.invoices i
+         where m.allocation_mode = 'legacy' and i.workspace_id = p_workspace_id and i.member_id = m.member_id and i.period = m.period
+           and i.issued_at > m.created_at) x on true
+     where m.created_at < p_b
+  ), on_money (id, what, at, amount) as (
+    select m.id, case when m.id in (select b.kept_id from backed b)
+                        or exists (select 1 from public.credit_note_refunds r where r.ledger_id = m.id and r.way = 'credit') then 'credited' else 'received' end, m.created_at, m.amount from money m
+    union all select b.money_id, 'applied', b.taken_at, -b.amount from backed b
+    union all select b.money_id, 'freed', b.back_at, b.amount from backed b
+  )
+  select d.member_id, d.currency, 'invoice', d.id, o.what, o.amount
+    from on_docs o join docs d on d.id = o.id where o.at >= p_a and o.at < p_b and o.amount <> 0
+  union all
+  select d.member_id, d.currency, 'invoice', d.id, 'overpaid', o.at_b - o.at_a from over o join docs d on d.id = o.id where o.at_b <> o.at_a
+  union all
+  select m.member_id, w.currency_code, 'credit', m.id, o.what, o.amount
+    from on_money o join money m on m.id = o.id join public.workspaces w on w.id = p_workspace_id
+   where o.at >= p_a and o.at < p_b and o.amount <> 0
+  union all
+  select r.member_id, w.currency_code, 'credit', r.id, coalesce(r.what, 'deducted'),
+         case when r.gone_a and r.created_at < p_a then r.rest_a else 0 end - case when r.gone_b then r.rest_b else 0 end
+    from rests r join public.workspaces w on w.id = p_workspace_id
+   where case when r.gone_a and r.created_at < p_a then r.rest_a else 0 end <> case when r.gone_b then r.rest_b else 0 end;
+$function$;
 
 do $patch$
 declare
@@ -703,5 +1200,15 @@ end
 $fn$;
 revoke execute on function public.member_charge_month_v1(uuid, uuid, text) from public, anon;
 grant execute on function public.member_charge_month_v1(uuid, uuid, text) to authenticated;
+
+-- the rights of the functions stated again above, as they were
+revoke execute on function public.event_ledger_entry(public.events) from public, anon, authenticated;
+revoke execute on function public.record_service_charge(uuid, uuid, uuid, integer, text) from public, anon;
+revoke execute on function public.sell_credit(uuid, uuid, uuid) from public, anon;
+revoke execute on function public.buy_package(uuid, uuid) from public, anon;
+revoke execute on function public.apply_expense_repartition(uuid) from public, anon, authenticated;
+revoke execute on function public.payment_used_cents(uuid) from public, anon;
+revoke execute on function public.member_statement(uuid, text) from public, anon;
+revoke execute on function public.period_check_moves(uuid, timestamptz, timestamptz) from public, anon, authenticated;
 
 select public.set_deskilo_schema_version(1550);

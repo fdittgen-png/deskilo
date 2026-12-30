@@ -1,6 +1,7 @@
 {
   "@@locale": "de",
   "consumptionBilledAlready": "{month} ist schon abgerechnet. Das kommt auf die Rechnung für {next}.",
+  "consumptionRecordedLaterBill": "Erfasst, wartet auf Bestätigung. {month} ist schon abgerechnet, darum kommt das auf die Rechnung für {next}.",
   "eventServiceLaterBill": "genommen am {day}, auf der Rechnung für {month}",
   "looseChargesTitle": "Noch auf keiner Rechnung",
   "looseChargesIntro": "Diese Beträge sind angenommen, stehen aber nicht auf der Rechnung ihres Monats. Nichts ändert sich, bis Sie sie auf die nächste Rechnung setzen.",

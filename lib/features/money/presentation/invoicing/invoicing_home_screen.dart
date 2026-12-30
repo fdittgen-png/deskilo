@@ -255,7 +255,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
     // #3680 — while a status read is still running, nothing is counted.
     if (ref.watch(invoicingStatusesWaitingProvider)) return const LoadingView();
     final format = appFormatOf(context);
-    final workspace = ref.watch(currentWorkspaceProvider).value;
+    final workspace = ref.watch(currentWorkspaceProvider).settled;
     final now = ref.watch(clockProvider).now();
     // The business's calendar day, from the workspace's own context.
     final dayOf =

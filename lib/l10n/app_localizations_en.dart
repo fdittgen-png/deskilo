@@ -13572,6 +13572,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Consumption recorded — waiting for confirmation.';
 
   @override
+  String consumptionRecordedLaterBill(String month, String next) {
+    return 'Recorded, waiting for confirmation. $month is billed already, so this goes onto the bill for $next.';
+  }
+
+  @override
   String get consumptionRefusedInactive =>
       'This service is no longer offered. Nothing was recorded.';
 

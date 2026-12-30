@@ -6558,6 +6558,7 @@
   "consumptionNoServices": "Nessun servizio attivo da registrare.",
   "consumptionOtherMonth": "Un altro mese",
   "consumptionRecorded": "Consumo registrato — in attesa di conferma.",
+  "consumptionRecordedLaterBill": "Registrato, in attesa di conferma. Già fatturato: {month}. Questo andrà sulla fattura di {next}.",
   "consumptionRefusedInactive": "Questo servizio non è più offerto. Non è stato registrato nulla.",
   "consumptionRefusedPeriod": "Il periodo di fatturazione deve essere un mese (AAAA-MM). Non è stato registrato nulla.",
   "consumptionRefusedPrice": "Il prezzo di questo servizio è ora {price}. Non è stato registrato nulla: verificalo e registra di nuovo.",

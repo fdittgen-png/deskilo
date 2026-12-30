@@ -17,23 +17,23 @@ declare
   v_credit uuid;
 begin
   if auth.uid() is null or not public.has_permission(p_workspace_id, 'issueInvoices') then
-    raise exception 'only someone who issues invoices sells a carnet';
+    raise exception 'only someone who issues invoices sells a carnet' using errcode = 'DKN01';
   end if;
   if not public.feature_effective(p_workspace_id, 'placeBooking') then
     raise exception 'place booking is off in this workspace' using errcode = '55000';
   end if;
   if not public.feature_effective(p_workspace_id, 'carnets') then
-    raise exception 'carnets are off in this workspace';
+    raise exception 'carnets are off in this workspace' using errcode = 'DKN02';
   end if;
   select * into v_member from public.members
    where id = p_member_id and workspace_id = p_workspace_id and status = 'active';
   if v_member.id is null then
-    raise exception 'not an active member of this workspace';
+    raise exception 'not an active member of this workspace' using errcode = 'DKN02';
   end if;
   select * into v_product from public.credit_products
    where id = p_product_id and workspace_id = p_workspace_id and active;
   if v_product.id is null then
-    raise exception 'unknown or inactive carnet';
+    raise exception 'unknown or inactive carnet' using errcode = 'DKN02';
   end if;
 
   v_day := public.workspace_today(p_workspace_id);

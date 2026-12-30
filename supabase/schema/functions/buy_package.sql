@@ -16,17 +16,17 @@ declare
   v_bill text;
   v_unit int;
 begin
-  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  if auth.uid() is null then raise exception 'not authenticated' using errcode = 'DKN01'; end if;
   select * into v_member from public.members
     where workspace_id = p_workspace_id and user_id = auth.uid() and status = 'active';
-  if v_member.id is null then raise exception 'not an active member'; end if;
+  if v_member.id is null then raise exception 'not an active member' using errcode = 'DKN01'; end if;
   if coalesce(v_member.overage_policy, 'blocked') <> 'package' then
-    raise exception 'member is not on the package plan';
+    raise exception 'member is not on the package plan' using errcode = 'DKN02';
   end if;
 
   select * into v_pkg from public.packages
     where id = p_package_id and workspace_id = p_workspace_id and active;
-  if v_pkg.id is null then raise exception 'unknown or inactive package'; end if;
+  if v_pkg.id is null then raise exception 'unknown or inactive package' using errcode = 'DKN02'; end if;
 
   -- #744 — the member's negotiated package price, the catalogue otherwise.
   v_unit := coalesce(public.negotiated_item_price(v_member.id, 'packages', v_pkg.id),

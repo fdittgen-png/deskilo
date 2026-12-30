@@ -20134,6 +20134,12 @@ abstract class AppLocalizations {
   /// **'Consumption recorded — waiting for confirmation.'**
   String get consumptionRecorded;
 
+  /// Said after a service was filed for a month that has its bill; the months arrive formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded, waiting for confirmation. {month} is billed already, so this goes onto the bill for {next}.'**
+  String consumptionRecordedLaterBill(String month, String next);
+
   /// #1449 consumption_refusals
   ///
   /// In en, this message translates to:
@@ -56358,7 +56364,7 @@ abstract class AppLocalizations {
   /// **'No later bill comes for this person. Correct the last bill to add it.'**
   String get looseChargeLeft;
 
-  /// One charge of the card: person, what, day, amount.
+  /// One charge of the card: person, what, day, amount; the day and the amount arrive formatted.
   ///
   /// In en, this message translates to:
   /// **'{member}: {what}, {day}, {amount}'**

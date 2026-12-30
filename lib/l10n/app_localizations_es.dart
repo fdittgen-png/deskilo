@@ -13655,6 +13655,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Consumo registrado — pendiente de confirmación.';
 
   @override
+  String consumptionRecordedLaterBill(String month, String next) {
+    return 'Registrado, pendiente de confirmación. Ya facturado: $month. Esto irá en la factura de $next.';
+  }
+
+  @override
   String get consumptionRefusedInactive =>
       'Este servicio ya no se ofrece. No se registró nada.';
 

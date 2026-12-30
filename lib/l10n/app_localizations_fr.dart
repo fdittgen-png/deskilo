@@ -13716,6 +13716,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Consommation enregistrée — en attente de confirmation.';
 
   @override
+  String consumptionRecordedLaterBill(String month, String next) {
+    return 'Enregistré, en attente de confirmation. Déjà facturé : $month. Ceci ira sur la facture de $next.';
+  }
+
+  @override
   String get consumptionRefusedInactive =>
       'Ce service n\'est plus proposé. Rien n\'a été enregistré.';
 
@@ -37486,7 +37491,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Mettre les $count sur la prochaine facture',
-      one: 'Mettre 1 sur la prochaine facture',
+      one: 'Mettre $count sur la prochaine facture',
     );
     return '$_temp0';
   }
@@ -37497,7 +37502,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count iront sur la prochaine facture.',
-      one: '1 ira sur la prochaine facture.',
+      one: '$count ira sur la prochaine facture.',
     );
     return '$_temp0';
   }

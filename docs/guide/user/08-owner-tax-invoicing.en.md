@@ -1182,6 +1182,8 @@ The month just ended has customers still to invoice, and you issue them in one g
 - A detail your business is missing is said once, on top, with one **Fix**; nothing is issued until it is complete.
 - What was not done stays in **To do**, and **Retry for these** tries again without issuing anything twice.
 - Somebody who left stands in the list too, with “Was a member until” and the month, until their last month is invoiced. What is invoiced for it: [End a membership](help:user.members.leaving).
+- **On no bill yet** appears above the list only while something accepted after a bill went out stands on no bill. **Put on the bill for** and the month does it for one entry, and one button does it for all sure ones. The day stays, and nothing is billed twice.
+- An entry **To be checked** may stand on the bill of its month already: look at that bill first. Where nothing can be done with one tap, the line says why: no later bill comes for somebody who left, or the books of that day are closed.
 - **Preview the proforma** shows a customer's invoice before it exists.
 
 **See also:** [The Invoicing screen](help:user.invoicing.hub) · [Pay out a credit note](help:user.invoicing.refunds)

@@ -4,8 +4,8 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
 
-import '../../../../features/events/domain/workspace_event.dart';
 import '../../../../features/money/domain/charge_bills.dart';
+import '../demo_events_domain.dart' show WorkspaceEvent;
 import '../demo_money.dart';
 
 /// The bill with the use of [period] that stands for [memberId]; a month with only its fee billed has none.
@@ -94,8 +94,9 @@ class DemoChargeBills implements ChargeBillPort {
     var moved = 0;
     for (final c in await withoutBill(workspaceId)) {
       if (!chargeIds.contains(c.id) || !c.state.canMove) continue;
-      final at = _money.ledger.indexWhere((e) => e.id == c.id);
-      _money.ledger[at] = _money.ledger[at].copyWith(period: c.toPeriod, occurredOn: c.day);
+      _money.ledger.setAll(0, [
+        for (final e in _money.ledger) if (e.id == c.id) e.copyWith(period: c.toPeriod, occurredOn: c.day) else e,
+      ]);
       moved++;
     }
     return moved;

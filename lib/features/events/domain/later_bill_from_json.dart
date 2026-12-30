@@ -7,7 +7,7 @@ typedef LaterBill = ({DateTime day, DateTime month});
 
 /// Reads [LaterBill] from the payload of a service event; null while the charge stands on the bill of its own month, and
 /// for a payload without a readable day or month.
-LaterBill? laterBillFromJson(Map<String, dynamic> payload) {
+LaterBill? laterBillFromJson(Map<String, Object?> payload) {
   if (payload['wanted_period'] == null) return null;
   final day = DateTime.tryParse('${payload['day']}');
   final month = DateTime.tryParse('${payload['period']}-01');

@@ -9,7 +9,7 @@ AS $function$
   with recursive months(first) as (
     select to_date(p_period || '-01', 'YYYY-MM-DD') where p_period ~ '^[0-9]{4}-(0[1-9]|1[0-2])$'
     union all
-    select (m.first + interval '1 month')::date from months m
+    select (m.first + make_interval(months => 1))::date from months m
      where exists (select 1 from public.invoices i
                     where i.member_id = p_member_id and i.period = to_char(m.first, 'YYYY-MM')
                       and i.kind in ('usage', 'full') and i.voided_at is null

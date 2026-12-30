@@ -5,9 +5,9 @@
 // for an unusable code, a request id that replays, an account that is not
 // handed a code twice, a revocation that erases nothing.
 import 'package:deskilo/features/money/domain/billing_access.dart';
-import 'package:deskilo/features/money/domain/billing_customer.dart';
 
 import 'demo_billing_access_constants.dart';
+import 'demo_customers_domain.dart' show BillingParty;
 
 const _inviteValidity = demoInviteValidity;
 const _seedInvitedAgo = demoSeedInvitedAgo;

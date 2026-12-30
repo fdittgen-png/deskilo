@@ -83,7 +83,7 @@ Future<void> showConsumptionSheet(
     context,
     billed == null || !billed.goesOn
         ? l10n.consumptionRecorded
-        : '${l10n.consumptionRecorded} ${chargeGoesOnText(l10n, appFormatOf(context), billed)}',
+        : _chargeGoesOnText(l10n, appFormatOf(context), billed, saved: true),
   );
 }
 
@@ -232,7 +232,7 @@ class _ConsumptionFormState extends ConsumerState<_ConsumptionForm> {
       ))).settled;
       if (month == null || !month.goesOn) return const SizedBox.shrink();
       return QuietLine(
-        chargeGoesOnText(l10n, appFormatOf(context), month),
+        _chargeGoesOnText(l10n, appFormatOf(context), month),
         key: const ValueKey('consumption-billed-already'),
         icon: Icons.info_outline,
       );
@@ -300,17 +300,16 @@ class _ConsumptionFormState extends ConsumerState<_ConsumptionForm> {
         );
 }
 
-/// The fields a refusal of the rules names, with its sentence; empty when
-/// the consumption is filed (#1449: the rules are record_consumption's).
 /// That the month asked for is billed already, and which bill takes the charge.
-String chargeGoesOnText(AppLocalizations l10n, AppFormat format, ChargeMonth month) {
-  final names = format.dates(DateShape.monthYear);
-  return l10n.consumptionBilledAlready(
-    names.format(DateTime.parse('${month.period}-01')),
-    names.format(DateTime.parse('${month.billPeriod}-01')),
-  );
+/// [saved] says it of what was filed just now.
+String _chargeGoesOnText(AppLocalizations l10n, AppFormat format, ChargeMonth month, {bool saved = false}) {
+  String named(String period) => format.dates(DateShape.monthYear).format(DateTime.parse('$period-01'));
+  final asked = named(month.period), next = named(month.billPeriod);
+  return saved ? l10n.consumptionRecordedLaterBill(asked, next) : l10n.consumptionBilledAlready(asked, next);
 }
 
+/// The fields a refusal of the rules names, with its sentence; empty when
+/// the consumption is filed (#1449: the rules are record_consumption's).
 FieldErrors _refusalFields(AppLocalizations l10n, ConsumptionOutcome outcome) =>
     switch (outcome) {
       ConsumptionOutcome.filed => const {},

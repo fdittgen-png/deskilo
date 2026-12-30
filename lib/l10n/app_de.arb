@@ -6558,6 +6558,7 @@
   "consumptionNoServices": "Keine aktiven Leistungen vorhanden.",
   "consumptionOtherMonth": "Anderer Monat",
   "consumptionRecorded": "Verbrauch erfasst — wartet auf Bestätigung.",
+  "consumptionRecordedLaterBill": "Erfasst, wartet auf Bestätigung. {month} ist schon abgerechnet, darum kommt das auf die Rechnung für {next}.",
   "consumptionRefusedInactive": "Dieser Dienst wird nicht mehr angeboten. Es wurde nichts erfasst.",
   "consumptionRefusedPeriod": "Der Abrechnungszeitraum muss ein Monat sein (JJJJ-MM). Es wurde nichts erfasst.",
   "consumptionRefusedPrice": "Der Preis dieser Leistung beträgt jetzt {price}. Nichts wurde erfasst: Prüfen Sie ihn und erfassen Sie erneut.",

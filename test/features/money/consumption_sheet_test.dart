@@ -181,7 +181,7 @@ void main() {
     expect(find.text(_goesOn()), findsOneWidget);
     await _choose(tester, 'Coffee — €1.50');
     await _submit(tester);
-    expect(find.textContaining(_goesOn()), findsOneWidget, reason: 'the saving says it too');
+    expect(find.textContaining(RegExp(r'^Recorded, .* so this goes onto the bill for ')), findsOneWidget, reason: 'the saving says it too');
     expect(money.recordedServiceCharges.single.period, kTestPeriod, reason: 'the month asked for is sent, the server decides');
   });
 
@@ -195,7 +195,7 @@ void main() {
     await _choose(tester, 'Coffee — €1.50');
     await _submit(tester);
     expect(money.recordedServiceCharges, hasLength(1));
-    expect(find.textContaining(_goesOn()), findsOneWidget);
+    expect(find.textContaining(RegExp(r'^Recorded, .* so this goes onto the bill for ')), findsOneWidget);
   });
 
   testWidgets('the deal in force is the price shown and the price filed', (tester) async {
