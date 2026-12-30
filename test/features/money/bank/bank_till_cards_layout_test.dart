@@ -3,7 +3,6 @@
 // The page of the card sales in German with text at twice the size, on a phone,
 // a tablet and at a desk: the choice with its question, and the taking back.
 import 'package:deskilo/features/money/application/bank_till_card_commands.dart';
-import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/presentation/widgets/bank_review_sending.dart';
 import 'package:deskilo/features/money/presentation/widgets/bank_till_cards_page.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
