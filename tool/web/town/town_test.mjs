@@ -8,7 +8,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { Book } from './book.mjs';
 import { daysOf, live, minuteOf, Tally } from './days.mjs';
-import { overdue } from './others.mjs';
+import { giveWay, overdue } from './others.mjs';
 import { fileOf, outfitOf } from './outfit.mjs';
 import { assertTestBusiness, assertTestName } from './guard.mjs';
 import { personCalled, personIn } from './people.mjs';
@@ -211,4 +211,29 @@ test('a customer who is a person of the business is written down as one, any oth
   assert.equal(fileOf('customers', [ada, shop], (key) => key),
     'takeOnColumnKey,exportColumnNameCompany,exportColumnNameFirstName,exportColumnNameLastName\nC001,,Ada,Moss\nC002,Paper shop,,\n');
   assert.equal(personIn({}, 'BA', 'Ada'), null);
+});
+
+test('a big job that waits too long gets the browser and the booking of the town, which come back in this order', async () => {
+  const seen = [];
+  const windows = { close: async () => seen.push('closed'), start: async () => seen.push('open') };
+  const answers = [[{ name: 'tests-long', seconds: 301 }], [{ name: 'tests-long', seconds: 311 }], []];
+  const tools = { windows, log: () => {}, who: () => answers.shift(), call: (c) => seen.push(c), sleep: async () => seen.push('waits') };
+  assert.equal(await giveWay(tools), true);
+  assert.deepEqual(seen, ['closed', 'pause', 'waits', 'waits', 'settle', 'open']);
+  assert.equal(await giveWay({ ...tools, who: () => [] }), false); // nobody waits: nothing is touched
+  assert.equal(seen.length, 6);
+});
+
+test('the town asks who waits before each line', async () => {
+  const days = daysOf(readScenario(town([['E1', '2031-01-02', '08:00', 'BA', 'PO'], ['E2', '2031-01-02', '09:00', 'BA', 'PO']])), { from: '2031-01-01', to: '2031-01-31' });
+  const seen = [];
+  const person = { place: 'business', who: 'P1', step: async () => {}, app: { words: async () => ['Baker UAT', 'mark'] } };
+  const context = {
+    log: () => {}, t: () => 'mark', giveWay: async () => seen.push('asks'),
+    book: { of: () => undefined, once: async () => ({}) },
+    windows: { of: async () => person, server: async () => 'http://127.0.0.1:1' },
+  };
+  const act = async (_, { line }) => seen.push(line.id);
+  await live(context, [{ id: 'BA', name: 'Baker UAT', owner: { id: 'P1' } }], days, { PO: act });
+  assert.deepEqual(seen, ['asks', 'asks', 'E1', 'asks', 'E2']);
 });

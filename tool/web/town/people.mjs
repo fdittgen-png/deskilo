@@ -53,7 +53,13 @@ export async function join(context, who, name, code, id) {
   return book.once(id, {
     look: () => person.step('looks whether they joined already', async (app) => {
       await app.idle();
-      return await says(app, t('pendingApprovalTitle')) || await says(app, name) ? { person: who.id } : null; // the row of the place says its name
+      // whoever has a business already may stand in that one, which says nothing about the others
+      if (await says(app, t('spaceBackToMe'))) await app.tap(t('spaceBackToMe'));
+      await app.idle();
+      if (await says(app, t('pendingApprovalTitle'))) return { person: who.id };
+      if (await says(app, t('mySpacesAll'))) await app.tap(t('mySpacesAll'));
+      await app.idle();
+      return await says(app, name) ? { person: who.id } : null; // the row of the place says its name
     }, { announce: [REFUSED_WHILE_WAITING] }),
     act: () => person.step('joins "' + name + '" with its code', async (app) => {
       await app.idle();

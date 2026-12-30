@@ -9,6 +9,7 @@
 #   server.sh status [NAME] what runs, on which addresses, and what it holds in memory and on disk
 #   server.sh stop [NAME]   stops the stack and keeps its data
 #   server.sh settle        books only what the running town may still take; town.mjs calls it once its browser is open
+#   server.sh pause         gives that booking back while the browser is closed for others; settle takes it again
 #   server.sh off           stops every stack and the virtual machine, and gives the memory back
 #   server.sh wipe NAME     deletes the data of the stack NAME, for a town from the beginning
 #
@@ -132,6 +133,7 @@ case "${1:-}" in
   status) status "${2:-one}" ;;
   stop) supabase stop --workdir "$(configure "${2:-one}")" ;;
   settle) settle ;;
+  pause) release || true ;;
   off)
     for name in one two; do [ -d "build/town/$name" ] && supabase stop --workdir "build/town/$name" >/dev/null 2>&1 || true; done
     "$COLIMA" stop || true

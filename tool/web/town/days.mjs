@@ -54,11 +54,13 @@ export async function live(context, plans, days, acts = ACTS) {
       return way && book.of(line.id)?.state !== 'done';
     });
     if (!todo.length) continue;
+    await context.giveWay();
     const owner = await openAccount(context, plan.owner);
     await enter(owner, context, plan.name);
     // One moment for the whole day: each choice of a time is a page of its own, and no line needs a minute of its own.
     await chooseDate(context, owner, plan, { date, minute: minuteOf(todo[0].start), id: 'day/' + id + '/' + date });
     for (const line of todo) {
+      await context.giveWay(); // an act asks for its windows itself, so none is missed after a break
       await acts[line.kind](context, { line, plan });
       tally.add(line.kind, 'done');
     }
