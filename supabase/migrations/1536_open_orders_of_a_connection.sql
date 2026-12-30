@@ -135,4 +135,4 @@ $a$);
 end
 $patch$;
 
-select public.set_deskilo_schema_version(1533);
+select public.set_deskilo_schema_version(1536);

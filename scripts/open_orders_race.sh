@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Two orders of one connection arrive at the same moment, and the supplier has set how many may wait for an answer (1533).
+# Two orders of one connection arrive at the same moment, and the supplier has set how many may wait for an answer (1536).
 # (A) One place is left: the first order takes it and keeps its transaction open, the second WAITS and hears that enough are
 # open; one order is there. (B) Two places are left: the second WAITS and comes in too. A first order that never took the
 # connection, or a second that never waited, fails the script. Fresh ids per run; the cleanup removes the business and puts the
