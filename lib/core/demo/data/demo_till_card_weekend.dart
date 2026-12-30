@@ -74,7 +74,8 @@ DemoTill seedDemoCardWeekend(DemoTill till) {
     final date = day.toIso8601String().substring(0, 10);
     final session = drawer.seedSession(front, _floatMinor);
     for (final (i, basket) in baskets.indexed) {
-      till.seedSale('demo-receipt-cards-$date-${i + 1}', front, day.add(Duration(hours: i)), _lines(basket), card: true);
+      final at = day.add(Duration(hours: i));
+      till.seedSale('demo-receipt-cards-$date-${i + 1}', front, at, _lines(basket), card: true);
     }
     drawer.seedClosedDay(session, countedMinor: _floatMinor, businessDate: date);
   }

@@ -13,11 +13,11 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../../../../features/money/providers/period_check_providers.dart';
+import '../../../settings/setting_defaults.g.dart';
 import '../../demo_fixture.dart';
 import '../../demo_space_pick.dart';
 import '../book_period_repository.dart';
 import '../book_profile_repository.dart';
-import '../../../settings/setting_defaults.g.dart';
 import '../demo_money.dart';
 import '../workspace_repository.dart';
 import 'demo_payment_apply.dart' show demoAccountLeft, demoCreditUsedUp, demoKeptCredit;

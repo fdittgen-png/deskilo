@@ -121,7 +121,6 @@ void main() {
     final fec = buildFecFromPostings(
       _postings,
       accountNames: tillCardsAccounts,
-      parties: const {},
       partyRule: accountingTargets.firstWhere((t) => t.id == 'fec').customerIdRule,
       journals: accountingJournalsOf(const {}),
     );
@@ -141,7 +140,6 @@ void main() {
         book: const InterchangeBook(issuerSiteId: 's', profileId: 'p', revision: 1, functionalCurrency: 'EUR'),
         period: FiscalYear(DateTime(2026), DateTime(2026, 12, 31)),
         postings: _postings,
-        parties: const {},
       ),
     );
     final [head, ...rows] = [
@@ -159,7 +157,6 @@ void main() {
       reference: ActiveTaxReference.current,
       kindText: (k) => postingKindLabel(_l, k),
       tillText: (p) => postingTillText(_l, p),
-      parties: const {},
     );
     expect([for (final r in journal.rows) (r.debit, r.credit, r.amount.minor)], [
       ('1200', '1360', 42000), ('1200', '1360', 31000), ('4970', '1200', 437), ('1200', '1360', 45000),
