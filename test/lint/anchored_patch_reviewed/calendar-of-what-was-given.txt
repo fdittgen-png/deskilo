@@ -1,4 +1,4 @@
 # restates me_calendar_page (1434) from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema),
 # which carries every patch; against it the change is the work given to a person, the invoices they look after where they are
 # a member, and what is still to pay on a due day. pgTAP 725 and 731 run it.
-me_calendar_page@1524
+me_calendar_page@1527
