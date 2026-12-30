@@ -1450,6 +1450,25 @@ final List<({SettingSeed row, String since})> settingSeeds = [
   (
     since: 'card_takings_paid',
     row: (
+      key: 'bank.card_days_offered',
+      type: 'int',
+      defaultValue: 62,
+      min: 7,
+      max: 400,
+      unit: 'days',
+      group: 'billing',
+      scopes: ['platform', 'workspace'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'decided 30 Dec 2026: two months, a bank pays within days and a movement is matched within weeks',
+      note: 'How many days before a movement of the bank the card takings may lie that it is offered to pay.',
+    ),
+  ),
+  (
+    since: 'card_takings_paid',
+    row: (
       key: 'bank.card_days_unpaid',
       type: 'int',
       defaultValue: 10,

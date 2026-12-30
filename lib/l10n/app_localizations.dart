@@ -97636,6 +97636,12 @@ abstract class AppLocalizations {
   /// **'The most rows one batch of the accountant\'s valuations may carry, one row per asset. A larger file is refused as a whole; split it before importing.'**
   String get settingHintAssetsValuationMaxRows;
 
+  /// Settings: hint below the number of days back the card takings of the till may lie to be offered.
+  ///
+  /// In en, this message translates to:
+  /// **'How many days before a movement of the bank the card takings of the till may lie that are offered to choose from.'**
+  String get settingHintBankCardDaysOffered;
+
   /// Settings: hint below the number of days after which unpaid card takings of the till are named.
   ///
   /// In en, this message translates to:
@@ -98973,6 +98979,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Valuation rows per batch'**
   String get settingLabelAssetsValuationMaxRows;
+
+  /// Settings: label of how many days back the card takings lie that a bank movement is offered to pay; the number and its unit follow.
+  ///
+  /// In en, this message translates to:
+  /// **'A bank movement may pay card takings of the last'**
+  String get settingLabelBankCardDaysOffered;
 
   /// Settings: label of the number of days after which unpaid card takings of the till are named; the number and its unit follow.
   ///

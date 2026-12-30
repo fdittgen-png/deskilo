@@ -11,7 +11,7 @@ import 'take_on_setting_words.dart';
 /// The everyday words that lead to the setting [key], or null where its name and its hint are all there is.
 String? settingWords(AppLocalizations l10n, String key) => switch (key) {
   'business.first_goal' => l10n.searchWordsSettingBusinessFirstGoal,
-  'bank.card_days_unpaid' => l10n.searchWordsSettingBankCardDaysUnpaid,
+  'bank.card_days_offered' || 'bank.card_days_unpaid' => l10n.searchWordsSettingBankCardDaysUnpaid,
   'booking.check_in_leeway_minutes' => l10n.searchWordsSettingBookingCheckInLeewayMinutes,
   'calendar.hours' => l10n.searchWordsSettingCalendarHours,
   'calendar.weekdays' => l10n.searchWordsSettingCalendarWeekdays,

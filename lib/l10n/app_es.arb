@@ -32166,6 +32166,7 @@
   "@settingHintAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
   },
+  "settingHintBankCardDaysOffered": "Cuántos días antes de un movimiento del banco pueden ser los cobros con tarjeta de la caja que se ofrecen para elegir.",
   "settingHintBankCardDaysUnpaid": "Después de cuántos días la comprobación del mes indica los cobros con tarjeta de la caja que el banco aún no ha abonado.",
   "settingHintBankImportMaxBytes": "Un archivo mayor se rechaza entero antes de leerse.",
   "settingHintBankImportMaxLines": "Un extracto con más se rechaza entero; divídalo por periodo en el banco.",
@@ -32584,6 +32585,7 @@
   "@settingLabelAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
   },
+  "settingLabelBankCardDaysOffered": "Un movimiento del banco puede pagar cobros con tarjeta de los últimos",
   "settingLabelBankCardDaysUnpaid": "Los cobros con tarjeta de la caja se retrasan a partir de",
   "settingLabelBankImportMaxBytes": "Tamaño máximo de un extracto bancario",
   "settingLabelBankImportMaxLines": "Movimientos por extracto bancario",

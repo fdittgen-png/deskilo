@@ -32166,6 +32166,7 @@
   "@settingHintAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
   },
+  "settingHintBankCardDaysOffered": "Combien de jours avant un mouvement bancaire peuvent dater les encaissements par carte de la caisse proposés au choix.",
   "settingHintBankCardDaysUnpaid": "Après combien de jours le contrôle du mois signale les encaissements par carte de la caisse que la banque n’a pas encore versés.",
   "settingHintBankImportMaxBytes": "Un fichier plus grand est refusé en entier avant d'être lu.",
   "settingHintBankImportMaxLines": "Un relevé qui en contient davantage est refusé en entier ; scindez-le par période à la banque.",
@@ -32584,6 +32585,7 @@
   "@settingLabelAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
   },
+  "settingLabelBankCardDaysOffered": "Un mouvement bancaire peut payer les encaissements par carte des derniers",
   "settingLabelBankCardDaysUnpaid": "Les encaissements par carte de la caisse sont en retard après",
   "settingLabelBankImportMaxBytes": "Taille maximale d'un relevé bancaire",
   "settingLabelBankImportMaxLines": "Mouvements par relevé bancaire",

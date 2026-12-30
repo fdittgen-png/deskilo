@@ -64937,6 +64937,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die höchste Zeilenzahl eines Stapels der Bewertungen Ihres Steuerberaters, eine je Anlage. Eine größere Datei wird ganz abgelehnt; teilen Sie sie vor dem Import.';
 
   @override
+  String get settingHintBankCardDaysOffered =>
+      'Wie viele Tage vor einer Bankbewegung die Kartenzahlungen der Kasse liegen dürfen, die zur Auswahl stehen.';
+
+  @override
   String get settingHintBankCardDaysUnpaid =>
       'Nach wie vielen Tagen die Prüfung des Monats Kartenzahlungen der Kasse nennt, die die Bank noch nicht ausgezahlt hat.';
 
@@ -65819,6 +65823,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingLabelAssetsValuationMaxRows => 'Bewertungszeilen je Stapel';
+
+  @override
+  String get settingLabelBankCardDaysOffered =>
+      'Eine Bankbewegung kann Kartenzahlungen bezahlen aus den letzten';
 
   @override
   String get settingLabelBankCardDaysUnpaid =>

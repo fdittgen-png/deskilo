@@ -2,7 +2,7 @@
 -- What the bank pays for card sales closes the card takings of those days: Utrecht sells by card on a weekend and the bank
 -- pays on Monday less its charge. Nothing is counted twice, and everything can be taken back.
 begin;
-select plan(51);
+select plan(54);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid $$;
@@ -191,6 +191,16 @@ select pg_temp.receipt(605, 'sale', '2026-11-18 11:00+01', null, null, '[[21,200
 select is(pg_temp.open(), '2026-11-18 2420', 'a day that is not closed is not offered; without a till the day closes at midnight');
 select pg_temp.line(1031, '2026-11-19', 2420);
 select is(pg_temp.pay(1031, pg_temp.days('2026-11-18'), null, false, 41), 'matched 0', 'and is paid like the others');
+
+-- ── how far back the days are offered is a setting ──
+select pg_temp.session(505, 401, 805, '2026-08-11', 0, 0);
+select pg_temp.receipt(607, 'sale', '2026-08-11 11:00+02', 505, null, '[[21,1000,210,"goods"]]', '[["card",1210,"T-7"]]');
+select pg_temp.line(1035, '2026-11-19', 1210);
+select is(pg_temp.of_line(1035, 'till_card_candidates'), '[]'::jsonb, 'a day 100 days before the movement is not offered');
+insert into public.setting_values(scope, workspace_id, key, value) values ('workspace', pg_temp.u(101), 'bank.card_days_offered', '120');
+select is(pg_temp.of_line(1035, 'till_card_candidates') -> 0 ->> 'day', '2026-08-11', 'and is once the setting says 120');
+insert into public.book_periods(workspace_id, period_from, period_to, closed_by_member_id, reason, till_left_out) values (pg_temp.u(101), '2026-08-01', '2026-08-31', pg_temp.u(201), 'owner', true);
+select is(pg_temp.of_line(1035, 'till_card_candidates'), '[]'::jsonb, 'nor is a day the books hold without the till');
 
 -- ── closed periods ──
 select pg_temp.session(504, 401, 804, '2026-10-20', 0, 0);

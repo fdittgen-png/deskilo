@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.bank_line_till_cards(l bank_statement_lines, p_open jsonb, p_matches boolean)
+CREATE OR REPLACE FUNCTION public.bank_line_till_cards(l bank_statement_lines, p_open jsonb, p_back integer)
  RETURNS jsonb
  LANGUAGE sql
  STABLE SECURITY DEFINER
@@ -8,7 +8,7 @@ CREATE OR REPLACE FUNCTION public.bank_line_till_cards(l bank_statement_lines, p
 AS $function$
   with line as (
     select greatest(l.booking_date, l.value_date) as day,
-           p_matches and p_open <> '[]'::jsonb and l.amount_cents > 0 and l.state = 'open' and l.payment_ledger_id is null
+           p_back is not null and p_open <> '[]'::jsonb and l.amount_cents > 0 and l.state = 'open' and l.payment_ledger_id is null
              and public.bank_line_status(l) = 'open' and public.bank_line_refunded_cents(l.id) = 0
              and l.currency = (select upper(w.currency_code) from public.workspaces w where w.id = l.workspace_id) as open
   )
@@ -22,5 +22,5 @@ AS $function$
     'till_card_candidates', coalesce((
         select jsonb_agg(d.v order by d.n)
           from line, jsonb_array_elements(p_open) with ordinality d(v, n)
-         where line.open and (d.v ->> 'day')::date between line.day - 62 and line.day), '[]'::jsonb));
+         where line.open and (d.v ->> 'day') collate "C" between (line.day - p_back)::text and line.day::text), '[]'::jsonb));
 $function$

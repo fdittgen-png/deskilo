@@ -79,6 +79,8 @@
   "settingHintBankImportMaxBytes": "Un file più grande viene rifiutato per intero prima di essere letto.",
   "settingLabelBankImportMaxLines": "Movimenti per estratto conto",
   "settingHintBankImportMaxLines": "Un estratto con più movimenti viene rifiutato per intero; lo suddivida per periodo presso la banca.",
+  "settingLabelBankCardDaysOffered": "Un movimento bancario può pagare gli incassi con carta degli ultimi",
+  "settingHintBankCardDaysOffered": "Quanti giorni prima di un movimento bancario possono risalire gli incassi con carta della cassa proposti nella scelta.",
   "settingLabelBankCardDaysUnpaid": "Gli incassi con carta della cassa sono in ritardo dopo",
   "settingHintBankCardDaysUnpaid": "Dopo quanti giorni il controllo del mese segnala gli incassi con carta della cassa che la banca non ha ancora versato.",
   "settingLabelBankMatchWindowDays": "Pagamento senza riferimento: confronto con fatture degli ultimi",

@@ -65015,6 +65015,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le plus grand nombre de lignes d\'un lot de valorisations du comptable, une par bien. Un fichier plus grand est refusé en entier ; scindez-le avant l\'import.';
 
   @override
+  String get settingHintBankCardDaysOffered =>
+      'Combien de jours avant un mouvement bancaire peuvent dater les encaissements par carte de la caisse proposés au choix.';
+
+  @override
   String get settingHintBankCardDaysUnpaid =>
       'Après combien de jours le contrôle du mois signale les encaissements par carte de la caisse que la banque n’a pas encore versés.';
 
@@ -65899,6 +65903,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelAssetsValuationMaxRows =>
       'Lignes de valorisation par lot';
+
+  @override
+  String get settingLabelBankCardDaysOffered =>
+      'Un mouvement bancaire peut payer les encaissements par carte des derniers';
 
   @override
   String get settingLabelBankCardDaysUnpaid =>

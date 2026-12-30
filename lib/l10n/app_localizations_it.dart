@@ -64829,6 +64829,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il numero massimo di righe di un lotto di valutazioni del commercialista, una per bene. Un file più grande è rifiutato per intero; lo divida prima di importare.';
 
   @override
+  String get settingHintBankCardDaysOffered =>
+      'Quanti giorni prima di un movimento bancario possono risalire gli incassi con carta della cassa proposti nella scelta.';
+
+  @override
   String get settingHintBankCardDaysUnpaid =>
       'Dopo quanti giorni il controllo del mese segnala gli incassi con carta della cassa che la banca non ha ancora versato.';
 
@@ -65712,6 +65716,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelAssetsValuationMaxRows =>
       'Righe di valutazione per lotto';
+
+  @override
+  String get settingLabelBankCardDaysOffered =>
+      'Un movimento bancario può pagare gli incassi con carta degli ultimi';
 
   @override
   String get settingLabelBankCardDaysUnpaid =>

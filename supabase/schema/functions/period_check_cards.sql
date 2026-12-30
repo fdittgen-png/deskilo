@@ -7,9 +7,9 @@ CREATE OR REPLACE FUNCTION public.period_check_cards(p_workspace_id uuid, p_issu
  SET search_path TO 'public'
 AS $function$
   with late as (
-    select x.day, x.left_cents, (public.setting_value(p_workspace_id, 'bank.card_days_unpaid') #>> '{}')::int as days
-      from public.till_cards_left(p_workspace_id) x
-     where x.day <= p_to and (x.site_id = p_issuer_site_id or (x.site_id is null and p_unassigned))
+    select x.day, x.left_cents, (select (public.setting_value(p_workspace_id, 'bank.card_days_unpaid') #>> '{}')::int) as days
+      from public.till_cards_left(p_workspace_id, p_to => p_to) x
+     where (x.site_id = p_issuer_site_id or (x.site_id is null and p_unassigned))
   )
   select case when count(*) > 0 then jsonb_build_array(jsonb_build_object('reason', 'till_cards_unpaid', 'day', min(l.day), 'last_day', max(l.day),
            'count', count(*), 'days', max(l.days), 'total_cents', sum(l.left_cents)::bigint,

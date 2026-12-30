@@ -55,7 +55,8 @@ begin
     perform pg_advisory_xact_lock(hashtextextended(d.key, 0));
   end loop;
   if exists (select 1 from jsonb_to_recordset(p_days) x(till_id uuid, day date, left_cents bigint)
-              left join public.till_cards_left(v_ws) o on o.till_id is not distinct from x.till_id and o.day = x.day
+              left join public.till_cards_left(v_ws, (select min(y.day) from jsonb_to_recordset(p_days) y(day date)),
+                                                    (select max(y.day) from jsonb_to_recordset(p_days) y(day date))) o on o.till_id is not distinct from x.till_id and o.day = x.day
               where x.left_cents is distinct from o.left_cents or o.left_cents is null)
      or (select count(*) <> count(distinct (coalesce(x.till_id::text, ''), x.day)) from jsonb_to_recordset(p_days) x(till_id uuid, day date)) then
     perform public.refuse('DKB02', '{"field": "card_days", "reason": "changed"}'::jsonb,

@@ -24,6 +24,8 @@ abstract final class SettingDefaults {
   static const int assetsValuationImportMaxBytes = 2097152;
   /// `assets.valuation_max_rows`
   static const int assetsValuationMaxRows = 2000;
+  /// `bank.card_days_offered`
+  static const int bankCardDaysOffered = 62;
   /// `bank.card_days_unpaid`
   static const int bankCardDaysUnpaid = 10;
   /// `bank.import_max_bytes`

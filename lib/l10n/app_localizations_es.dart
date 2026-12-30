@@ -64721,6 +64721,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'El mayor número de filas de un lote de valoraciones del contable, una por bien. Un archivo mayor se rechaza entero; divídalo antes de importar.';
 
   @override
+  String get settingHintBankCardDaysOffered =>
+      'Cuántos días antes de un movimiento del banco pueden ser los cobros con tarjeta de la caja que se ofrecen para elegir.';
+
+  @override
   String get settingHintBankCardDaysUnpaid =>
       'Después de cuántos días la comprobación del mes indica los cobros con tarjeta de la caja que el banco aún no ha abonado.';
 
@@ -65606,6 +65610,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelAssetsValuationMaxRows =>
       'Filas de valoración por lote';
+
+  @override
+  String get settingLabelBankCardDaysOffered =>
+      'Un movimiento del banco puede pagar cobros con tarjeta de los últimos';
 
   @override
   String get settingLabelBankCardDaysUnpaid =>

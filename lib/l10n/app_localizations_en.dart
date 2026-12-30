@@ -64297,6 +64297,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The most rows one batch of the accountant\'s valuations may carry, one row per asset. A larger file is refused as a whole; split it before importing.';
 
   @override
+  String get settingHintBankCardDaysOffered =>
+      'How many days before a movement of the bank the card takings of the till may lie that are offered to choose from.';
+
+  @override
   String get settingHintBankCardDaysUnpaid =>
       'After how many days the check of the month names card takings of the till that the bank has not paid yet.';
 
@@ -65178,6 +65182,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelAssetsValuationMaxRows => 'Valuation rows per batch';
+
+  @override
+  String get settingLabelBankCardDaysOffered =>
+      'A bank movement may pay card takings of the last';
 
   @override
   String get settingLabelBankCardDaysUnpaid =>

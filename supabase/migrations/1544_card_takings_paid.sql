@@ -18,6 +18,7 @@ insert into public.setting_definitions
   (key, type, default_value, min_value, max_value, unit, group_key, scopes,
    edit_permission, floor_value, editable, choices, source, note)
 values
+('bank.card_days_offered', 'int', '62'::jsonb, 7, 400, 'days', 'billing', array['platform', 'workspace'], 'workspaceSettings', null, true, null, 'decided 30 Dec 2026: two months, a bank pays within days and a movement is matched within weeks', 'How many days before a movement of the bank the card takings may lie that it is offered to pay.'),
 ('bank.card_days_unpaid', 'int', '10'::jsonb, 1, 90, 'days', 'billing', array['platform', 'workspace'], 'workspaceSettings', null, true, null, 'decided 30 Dec 2026: ten days, a bank pays within two or three', 'After how many days the check of a period names card takings of the till that the bank has not paid yet.')
 on conflict (key) do nothing;
 -- END GENERATED SEED
@@ -66,91 +67,103 @@ insert into public.export_tables (table_name, required_permission) values
 -- What each closed day of each till left on the account of the card receipts: sales and invoices paid by card, less what
 -- was given back by card. The day is the one of the closing, as its report prints it; selling without a till closes at
 -- midnight, and money given back belongs to the day it was given back. Other ways of paying (a voucher, a transfer) and
--- the online services are no money of the terminal; a day the books hold without the till is left out.
-create function public.till_card_days(p_workspace_id uuid)
+-- the online services are no money of the terminal; a day the books hold without the till is left out. Only the days from
+-- p_from to p_to are read: three years of sales are summed for each session once, not looked at one by one.
+create function public.till_card_days(p_workspace_id uuid, p_from date default '-infinity', p_to date default 'infinity')
 returns table (till_id uuid, till text, site_id uuid, day date, cents bigint)
 language sql stable security definer set search_path to 'public'
 as $$
   with zone as materialized (
-    select coalesce(nullif(w.timezone, ''), 'UTC') as tz, upper(w.currency_code) as currency, public.workspace_today(w.id) as today
+    select coalesce(nullif(w.timezone, ''), 'UTC') as tz, upper(w.currency_code) as currency, public.workspace_today(w.id) as today,
+           exists (select 1 from public.book_periods b where b.workspace_id = w.id and b.till_left_out and b.reopened_at is null) as left_out
       from public.workspaces w where w.id = p_workspace_id
-  ), moves (session_id, happened, cents, back) as (
-    select r.till_session_id, r.finalized_at, t.amount_minor, false
-      from zone z cross join public.counter_tenders t
-      join public.counter_receipts r on r.workspace_id = t.workspace_id and r.id = t.receipt_id
-     where t.workspace_id = p_workspace_id and t.kind = 'card' and t.state = 'accepted' and r.state = 'finalized'
-       and r.kind in ('sale', 'payment') and r.corrects_receipt_id is null and upper(r.currency) = z.currency
+  ), sessions as materialized (
+    select s.id, s.till_id, s.opened_at, s.day_close_id, c.business_date
+      from public.counter_till_sessions s
+      left join public.counter_day_closes c on c.workspace_id = s.workspace_id and c.id = s.day_close_id
+     where s.workspace_id = p_workspace_id
+  ), moves (session_id, own_day, cents, back) as (
+    -- the own day of a sale inside a session matters only where a day was left out of the books
+    select r.till_session_id,
+           case when r.till_session_id is null or (select z.left_out from zone z) then (r.finalized_at at time zone (select z.tz from zone z))::date end,
+           sum(t.amount_minor), false
+      from public.counter_tenders t
+      join public.counter_receipts r on r.id = t.receipt_id
+     where t.workspace_id = p_workspace_id and r.workspace_id = p_workspace_id and t.kind = 'card' and t.state = 'accepted' and r.state = 'finalized'
+       and r.kind in ('sale', 'payment') and r.corrects_receipt_id is null and upper(r.currency) = (select z.currency from zone z)
+       -- a session belongs to the day of its closing; a day to either side is enough for every time zone
+       and (r.till_session_id in (select s.id from sessions s where s.business_date between p_from and p_to)
+            or (r.till_session_id is null and r.finalized_at >= p_from - 1 and r.finalized_at < p_to + 2))
+     group by 1, 2
     union all
     -- an invoice paid by card at the till and paid back there
-    select b.till_session_id, b.finalized_at, -t.amount_minor, false
-      from zone z cross join public.counter_payment_reversals v
+    select b.till_session_id, (b.finalized_at at time zone (select z.tz from zone z))::date, -t.amount_minor, false
+      from public.counter_payment_reversals v
       join public.counter_receipts b on b.workspace_id = v.workspace_id and b.id = v.reversal_receipt_id
       join public.counter_tenders t on t.workspace_id = v.workspace_id and t.receipt_id = v.payment_receipt_id and t.kind = 'card' and t.state = 'accepted'
-     where v.workspace_id = p_workspace_id and upper(b.currency) = z.currency
+     where v.workspace_id = p_workspace_id and upper(b.currency) = (select z.currency from zone z)
     union all
     -- money given back another way than cash is card money where the sale was paid by card, as the books have it
-    select o.till_session_id, coalesce(f.happened_at, f.created_datetime), -f.amount_minor, true
-      from zone z cross join public.counter_refunds f
+    select o.till_session_id, (coalesce(f.happened_at, f.created_datetime) at time zone (select z.tz from zone z))::date, -f.amount_minor, true
+      from public.counter_refunds f
       join public.counter_receipts k on k.workspace_id = f.workspace_id and k.id = f.receipt_id
       join public.counter_receipts o on o.workspace_id = k.workspace_id and o.id = k.corrects_receipt_id
-     where f.workspace_id = p_workspace_id and f.kind <> 'cash' and upper(k.currency) = z.currency
+     where f.workspace_id = p_workspace_id and f.kind <> 'cash' and upper(k.currency) = (select z.currency from zone z)
        and exists (select 1 from public.counter_tenders x
                     where x.workspace_id = p_workspace_id and x.receipt_id = o.id and x.state = 'accepted' and x.kind = 'card')
   ), placed as (
-    select s.till_id, c.business_date, m.back, (m.happened at time zone z.tz)::date as own_day, s.id is not null as in_session, sum(m.cents) as cents
-      from zone z cross join moves m
-      left join public.counter_till_sessions s on s.workspace_id = p_workspace_id and s.id = m.session_id
-      left join public.counter_day_closes c on c.workspace_id = p_workspace_id and c.id = s.day_close_id
+    select s.till_id, s.business_date, m.back, m.own_day, s.id is not null as in_session, sum(m.cents) as cents
+      from moves m left join sessions s on s.id = m.session_id
      group by 1, 2, 3, 4, 5
   ), closed as (
     select p.till_id, case when p.back then p.own_day else coalesce(p.business_date, p.own_day) end as day, p.own_day, p.cents
       from zone z cross join placed p
      where case when p.in_session and not p.back then p.business_date is not null
                 -- what is given back waits for the closing of that day where the till is still open
-                else not exists (select 1 from public.counter_till_sessions x
-                                  where x.workspace_id = p_workspace_id and x.till_id = p.till_id and x.day_close_id is null
+                else not exists (select 1 from sessions x
+                                  where x.till_id = p.till_id and x.day_close_id is null
                                     and (x.opened_at at time zone z.tz)::date <= p.own_day)
-                     and (p.own_day < z.today or exists (select 1 from public.counter_till_sessions x
-                                  join public.counter_day_closes y on y.workspace_id = x.workspace_id and y.id = x.day_close_id
-                                 where x.workspace_id = p_workspace_id and x.till_id = p.till_id and y.business_date = p.own_day)) end
+                     and (p.own_day < z.today
+                          or exists (select 1 from sessions x where x.till_id = p.till_id and x.business_date = p.own_day)) end
   )
   select d.till_id, coalesce(t.name, ''), t.site_id, d.day, sum(d.cents)::bigint
     from closed d left join public.counter_tills t on t.workspace_id = p_workspace_id and t.id = d.till_id
-   where not public.till_day_left_out(p_workspace_id, d.own_day)
+   where d.day between p_from and p_to and not case when (select z.left_out from zone z) then public.till_day_left_out(p_workspace_id, d.own_day) else false end
    group by 1, 2, 3, 4;
 $$;
 
 -- The days of which the bank has not paid everything, each with what is left of it: worked out, never kept.
-create function public.till_cards_left(p_workspace_id uuid)
+create function public.till_cards_left(p_workspace_id uuid, p_from date default '-infinity', p_to date default 'infinity')
 returns table (till_id uuid, till text, site_id uuid, day date, left_cents bigint)
 language sql stable security definer set search_path to 'public'
 as $$
   with paid as (
-    select m.till_id, m.day, sum(m.amount_cents) as cents from public.till_card_matches m where m.workspace_id = p_workspace_id group by 1, 2
+    select m.till_id, m.day, sum(m.amount_cents) as cents from public.till_card_matches m
+     where m.workspace_id = p_workspace_id and m.day between p_from and p_to group by 1, 2
   )
   select d.till_id, d.till, d.site_id, d.day, (d.cents - coalesce(p.cents, 0))::bigint
-    from public.till_card_days(p_workspace_id) d
+    from public.till_card_days(p_workspace_id, p_from, p_to) d
     left join paid p on p.till_id is not distinct from d.till_id and p.day = d.day
    where d.cents <> coalesce(p.cents, 0);
 $$;
 
 -- The same as a list, the oldest day first.
-create function public.till_cards_open(p_workspace_id uuid) returns jsonb
+create function public.till_cards_open(p_workspace_id uuid, p_from date default '-infinity', p_to date default 'infinity') returns jsonb
 language sql stable security definer set search_path to 'public'
 as $$
   select coalesce(jsonb_agg(jsonb_build_object('till_id', x.till_id, 'till', x.till, 'day', x.day, 'left_cents', x.left_cents)
                             order by x.day, x.till collate "C", x.till_id), '[]'::jsonb)
-    from public.till_cards_left(p_workspace_id) x;
+    from public.till_cards_left(p_workspace_id, p_from, p_to) x;
 $$;
 
 -- What a movement has to do with card takings: the days it paid, and those it could pay. The bank pays within days, so
--- the list goes back two months from the movement and no further.
-create function public.bank_line_till_cards(l public.bank_statement_lines, p_open jsonb, p_matches boolean) returns jsonb
+-- the list goes back p_back days from the movement and no further; without p_back nothing is offered.
+create function public.bank_line_till_cards(l public.bank_statement_lines, p_open jsonb, p_back int) returns jsonb
 language sql stable security definer set search_path to 'public'
 as $$
   with line as (
     select greatest(l.booking_date, l.value_date) as day,
-           p_matches and p_open <> '[]'::jsonb and l.amount_cents > 0 and l.state = 'open' and l.payment_ledger_id is null
+           p_back is not null and p_open <> '[]'::jsonb and l.amount_cents > 0 and l.state = 'open' and l.payment_ledger_id is null
              and public.bank_line_status(l) = 'open' and public.bank_line_refunded_cents(l.id) = 0
              and l.currency = (select upper(w.currency_code) from public.workspaces w where w.id = l.workspace_id) as open
   )
@@ -164,7 +177,7 @@ as $$
     'till_card_candidates', coalesce((
         select jsonb_agg(d.v order by d.n)
           from line, jsonb_array_elements(p_open) with ordinality d(v, n)
-         where line.open and (d.v ->> 'day')::date between line.day - 62 and line.day), '[]'::jsonb));
+         where line.open and (d.v ->> 'day') collate "C" between (line.day - p_back)::text and line.day::text), '[]'::jsonb));
 $$;
 
 -- restates 1497
@@ -181,7 +194,7 @@ create or replace function public.bank_line_till_answer(p_line_id uuid) returns 
 language sql stable security definer set search_path to 'public'
 as $$
   select jsonb_build_object('id', l.id, 'status', public.bank_line_status(l), 'left_cents', public.bank_line_left_cents(l), 'replayed', false)
-         || public.bank_line_till_money(l, '[]'::jsonb, false) || public.bank_line_till_cards(l, '[]'::jsonb, false)
+         || public.bank_line_till_money(l, '[]'::jsonb, false) || public.bank_line_till_cards(l, '[]'::jsonb, null)
     from public.bank_statement_lines l where l.id = p_line_id;
 $$;
 
@@ -242,7 +255,8 @@ begin
     perform pg_advisory_xact_lock(hashtextextended(d.key, 0));
   end loop;
   if exists (select 1 from jsonb_to_recordset(p_days) x(till_id uuid, day date, left_cents bigint)
-              left join public.till_cards_left(v_ws) o on o.till_id is not distinct from x.till_id and o.day = x.day
+              left join public.till_cards_left(v_ws, (select min(y.day) from jsonb_to_recordset(p_days) y(day date)),
+                                                    (select max(y.day) from jsonb_to_recordset(p_days) y(day date))) o on o.till_id is not distinct from x.till_id and o.day = x.day
               where x.left_cents is distinct from o.left_cents or o.left_cents is null)
      or (select count(*) <> count(distinct (coalesce(x.till_id::text, ''), x.day)) from jsonb_to_recordset(p_days) x(till_id uuid, day date)) then
     perform public.refuse('DKB02', '{"field": "card_days", "reason": "changed"}'::jsonb,
@@ -376,9 +390,9 @@ create function public.period_check_cards(p_workspace_id uuid, p_issuer_site_id 
 language sql stable security definer set search_path to 'public'
 as $$
   with late as (
-    select x.day, x.left_cents, (public.setting_value(p_workspace_id, 'bank.card_days_unpaid') #>> '{}')::int as days
-      from public.till_cards_left(p_workspace_id) x
-     where x.day <= p_to and (x.site_id = p_issuer_site_id or (x.site_id is null and p_unassigned))
+    select x.day, x.left_cents, (select (public.setting_value(p_workspace_id, 'bank.card_days_unpaid') #>> '{}')::int) as days
+      from public.till_cards_left(p_workspace_id, p_to => p_to) x
+     where (x.site_id = p_issuer_site_id or (x.site_id is null and p_unassigned))
   )
   select case when count(*) > 0 then jsonb_build_array(jsonb_build_object('reason', 'till_cards_unpaid', 'day', min(l.day), 'last_day', max(l.day),
            'count', count(*), 'days', max(l.days), 'total_cents', sum(l.left_cents)::bigint,
@@ -398,12 +412,18 @@ begin
     select c.line_id, 'deposit', c.amount_cents, false
       from public.till_card_matches c join moved m on m.id = c.line_id$b$),
     ('bank_statement_lines_v1', $a$  v_deposits jsonb;$a$, $b$  v_deposits jsonb;
-  v_cards jsonb;$b$),
+  v_cards jsonb;
+  v_back int;$b$),
     ('bank_statement_lines_v1', $a$  v_deposits := public.till_deposits_open(v_ws);$a$, $b$  v_deposits := public.till_deposits_open(v_ws);
-  v_cards := case when public.has_permission(v_ws, 'issueInvoices') then public.till_cards_open(v_ws) else '[]'::jsonb end;$b$),
+  -- the card days its movements could pay: no day outside is read
+  if public.has_permission(v_ws, 'issueInvoices') then
+    v_back := (public.setting_value(v_ws, 'bank.card_days_offered') #>> '{}')::int;
+    select public.till_cards_open(v_ws, min(greatest(x.booking_date, x.value_date)) - v_back, max(greatest(x.booking_date, x.value_date)))
+      into v_cards from public.bank_statement_lines x where x.statement_id = p_statement_id and x.amount_cents > 0;
+  end if;$b$),
     ('bank_statement_lines_v1', $a$      || public.bank_line_till_money(l, v_deposits, public.has_permission(v_ws, 'issueInvoices'))$a$,
      $b$      || public.bank_line_till_money(l, v_deposits, public.has_permission(v_ws, 'issueInvoices'))
-      || public.bank_line_till_cards(l, v_cards, v_cards <> '[]'::jsonb)$b$),
+      || public.bank_line_till_cards(l, coalesce(v_cards, '[]'::jsonb), v_back)$b$),
     ('period_check_till', $a$  return p_section;$a$, $b$  return p_section || jsonb_build_object('known', (p_section -> 'known')
     || public.period_check_cards(p_workspace_id, p_issuer_site_id, v_unassigned, p_to));$b$)
   ) as p(fn, old, new) loop
@@ -419,10 +439,10 @@ $patch$;
 revoke execute on function public.bank_line_deposited_cents(uuid) from public, anon, authenticated;
 revoke execute on function public.bank_line_till_answer(uuid) from public, anon, authenticated;
 revoke execute on function public.till_deposit_postings(uuid, uuid, date, date, text, boolean) from public, anon, authenticated;
-revoke execute on function public.till_card_days(uuid) from public, anon, authenticated;
-revoke execute on function public.till_cards_left(uuid) from public, anon, authenticated;
-revoke execute on function public.till_cards_open(uuid) from public, anon, authenticated;
-revoke execute on function public.bank_line_till_cards(public.bank_statement_lines, jsonb, boolean) from public, anon, authenticated;
+revoke execute on function public.till_card_days(uuid, date, date) from public, anon, authenticated;
+revoke execute on function public.till_cards_left(uuid, date, date) from public, anon, authenticated;
+revoke execute on function public.till_cards_open(uuid, date, date) from public, anon, authenticated;
+revoke execute on function public.bank_line_till_cards(public.bank_statement_lines, jsonb, int) from public, anon, authenticated;
 revoke execute on function public.period_check_cards(uuid, uuid, boolean, date) from public, anon, authenticated;
 revoke execute on function public.match_bank_line_till_cards_v1(uuid, jsonb, bigint, boolean, uuid) from public, anon;
 revoke execute on function public.unmatch_bank_line_till_cards_v1(uuid, text, uuid) from public, anon;

@@ -85011,6 +85011,10 @@
   "@settingHintAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
   },
+  "settingHintBankCardDaysOffered": "How many days before a movement of the bank the card takings of the till may lie that are offered to choose from.",
+  "@settingHintBankCardDaysOffered": {
+    "description": "Settings: hint below the number of days back the card takings of the till may lie to be offered."
+  },
   "settingHintBankCardDaysUnpaid": "After how many days the check of the month names card takings of the till that the bank has not paid yet.",
   "@settingHintBankCardDaysUnpaid": {
     "description": "Settings: hint below the number of days after which unpaid card takings of the till are named."
@@ -85902,6 +85906,10 @@
   "settingLabelAssetsValuationMaxRows": "Valuation rows per batch",
   "@settingLabelAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
+  },
+  "settingLabelBankCardDaysOffered": "A bank movement may pay card takings of the last",
+  "@settingLabelBankCardDaysOffered": {
+    "description": "Settings: label of how many days back the card takings lie that a bank movement is offered to pay; the number and its unit follow."
   },
   "settingLabelBankCardDaysUnpaid": "Card takings of the till are overdue after",
   "@settingLabelBankCardDaysUnpaid": {
