@@ -3,7 +3,7 @@
 -- a refund recorded here, a fee or a sentence, and whether the customer owes the money again. A record the provider turns afterwards waits
 -- again, and what was said before stays. Nothing is booked. Rolled back.
 begin;
-select plan(42);
+select plan(45);
 
 create function pg_temp.u(n int) returns uuid language sql as $$ select ('00000000-0000-4000-8000-00015743' || lpad(n::text, 4, '0'))::uuid; $$;
 -- the payment with the order [p_order], and its record with the number [p_number]
@@ -68,7 +68,7 @@ insert into public.members (id, workspace_id, user_id, is_owner, is_admin, statu
 values (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active'), (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, false, 'active'),
        (pg_temp.u(204), pg_temp.u(101), pg_temp.u(4), false, false, 'active'), (pg_temp.u(203), pg_temp.u(102), pg_temp.u(3), true, true, 'active');
 insert into public.payment_intents (workspace_id, member_id, provider, order_id, period, amount_cents, currency, status)
-select pg_temp.u(101), pg_temp.u(202), 'stripe', o, '2026-12', 10000, 'EUR', 'created' from unnest(array['parts', 'dispute', 'old', 'fee', 'bare']) o;
+select pg_temp.u(101), pg_temp.u(202), 'stripe', o, '2026-12', 10000, 'EUR', 'created' from unnest(array['parts', 'dispute', 'old', 'fee', 'bare', 'heard']) o;
 do $$ begin
   perform public.settle_online_payment('stripe', i.order_id, 'cap-' || i.order_id, 10000) from public.payment_intents i where i.workspace_id = pg_temp.u(101);
 end $$;
@@ -148,6 +148,37 @@ do $$ begin perform pg_temp.told('old', 'dispute', 'dp_o', 'won', 900); perform 
 select is(coalesce(pg_temp.waits(), 'nothing') || ' / ' || pg_temp.answers('dp_o'), 'nothing / earlier_app',
   'the number that takes the place of a report without one keeps what was said of it');
 
+-- ── an open page hears of it ─────────────────────────────────────────────
+-- The apps hear of a change of the payment's row, and of no other: whether [p_sql] writes it.
+create temp table heard (intent uuid);
+create function pg_temp.hears() returns trigger language plpgsql security definer as $$ begin insert into heard values (new.id); return null; end $$;
+create trigger zz_heard after update on public.payment_intents for each row execute function pg_temp.hears();
+create function pg_temp.follows(p_sql text) returns text language plpgsql as $$
+begin
+  delete from heard;
+  execute p_sql;
+  return case when exists (select 1 from heard) then 'heard' else 'silent' end;
+end $$;
+insert into public.credit_note_refunds (id, workspace_id, invoice_id, member_id, amount_cents, paid_at, way, status, by_name)
+values (pg_temp.u(403), pg_temp.u(101), pg_temp.u(301), pg_temp.u(202), 700, now(), 'transfer', 'confirmed', 'O');
+do $$ begin perform pg_temp.told('heard', 'refund', 're_h1', 'done', 2000); end $$;
+select is(concat_ws(' ', pg_temp.follows($$select pg_temp.told('heard', 'refund', 're_h2', 'done', 3000)$$),
+                         pg_temp.follows($$select pg_temp.told('heard', 'fee', 'txn_h', 'done', 150)$$),
+                         pg_temp.follows($$select pg_temp.told('heard', 'dispute', 'dp_h', 'open', 1000)$$),
+                         pg_temp.follows($$select pg_temp.told('heard', 'dispute', 'dp_h', 'won', 1000)$$),
+                         pg_temp.follows($$select pg_temp.told('heard', 'dispute', 'dp_h', 'won', 1000)$$)), 'heard heard heard heard silent',
+  'a second refund, a fee, a dispute and its end each reach an open page; the same report again does not');
+select is(concat_ws(' ', pg_temp.follows($$select pg_temp.say(1, 're_h1', 'refund', p_refund => pg_temp.u(403))$$),
+                         pg_temp.follows($$select pg_temp.say(1, 're_h1', 'refund', p_refund => pg_temp.u(403))$$),
+                         pg_temp.follows($$select pg_temp.say(1, 're_h2', 'words', p_sentence => 'told nobody')$$),
+                         pg_temp.follows($$delete from public.credit_note_refunds where id = pg_temp.u(403)$$)), 'heard silent heard heard',
+  'so does each answer while others wait, and a refund that goes from under its answer; the same answer again does not');
+select ok(not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and tablename like 'payment_adjustment%')
+      and (select to_jsonb(i)::text from public.payment_intents i where order_id = 'heard') !~ 'told nobody|owes',
+  'the row the customer hears of carries no answer, and the answers themselves are published to nobody');
+drop trigger zz_heard on public.payment_intents;
+do $$ begin perform pg_temp.say(1, 're_h1', 'fee', p_owes => null); perform pg_temp.say(1, 'txn_h', 'fee', p_owes => null); end $$;
+
 -- ── what is refused ──────────────────────────────────────────────────────
 do $$ begin perform pg_temp.told('bare', 'refund', 're_b', 'done', 2000); perform pg_temp.told('bare', 'refund', 're_f', 'failed', 2000); end $$;
 select throws_ok($$select pg_temp.say(2, 're_b', 'fee', p_owes => null)$$, 'DKN01', null, 'the customer does not say what it was');
@@ -197,6 +228,6 @@ do $$ begin delete from public.businesses_at_rest where workspace_id = pg_temp.u
 select is(pg_temp.waits(), 're_b', 'the payment of an erased customer still waits for the business');
 do $$ begin perform pg_temp.say(1, 're_b', 'credit_note', p_note => pg_temp.u(301)); end $$;
 select is(coalesce(pg_temp.waits(), 'nothing'), 'nothing', 'and is said what it was');
-select is((select count(*)::int from public.ledger_entries where workspace_id = pg_temp.u(101)), 5, 'nothing was booked but the five payments');
+select is((select count(*)::int from public.ledger_entries where workspace_id = pg_temp.u(101)), 6, 'nothing was booked but the six payments');
 select * from finish();
 rollback;

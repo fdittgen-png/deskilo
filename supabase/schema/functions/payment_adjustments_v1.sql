@@ -34,7 +34,12 @@ AS $function$
      order by r.day desc nulls last, i.id
      limit case when p_all then 200 end
   )
-  select coalesce(jsonb_agg(jsonb_build_object('id', p.id, 'provider', p.provider, 'reference', p.reference, 'member_id', p.member_id,
+  select coalesce(jsonb_agg(jsonb_build_object('id', p.id, 'provider', p.provider, 'reference', p.reference,
+           -- a customer joined into another record is found, and gets a new invoice, under the one that stays
+           'member_id', coalesce((
+             with recursive k as (select m.id, m.joined_into from public.members m where m.id = p.member_id
+                                  union select n.id, n.joined_into from k join public.members n on n.id = k.joined_into)
+             select k.id from k where k.joined_into is null), p.member_id),
            'amount_cents', p.amount_cents, 'currency', coalesce(nullif(p.currency, ''), w.currency_code), 'status', p.status,
            'created_at', p.created_at, 'finances', p.finances, 'records', coalesce(p.records, '[]'::jsonb),
            'choices', case when p.finances and p_intent_id is not null then public.payment_adjustment_choices_v1(p.id) end)

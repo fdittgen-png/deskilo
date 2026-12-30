@@ -237,7 +237,12 @@ as $fn$
      order by r.day desc nulls last, i.id
      limit case when p_all then 200 end
   )
-  select coalesce(jsonb_agg(jsonb_build_object('id', p.id, 'provider', p.provider, 'reference', p.reference, 'member_id', p.member_id,
+  select coalesce(jsonb_agg(jsonb_build_object('id', p.id, 'provider', p.provider, 'reference', p.reference,
+           -- a customer joined into another record is found, and gets a new invoice, under the one that stays
+           'member_id', coalesce((
+             with recursive k as (select m.id, m.joined_into from public.members m where m.id = p.member_id
+                                  union select n.id, n.joined_into from k join public.members n on n.id = k.joined_into)
+             select k.id from k where k.joined_into is null), p.member_id),
            'amount_cents', p.amount_cents, 'currency', coalesce(nullif(p.currency, ''), w.currency_code), 'status', p.status,
            'created_at', p.created_at, 'finances', p.finances, 'records', coalesce(p.records, '[]'::jsonb),
            'choices', case when p.finances and p_intent_id is not null then public.payment_adjustment_choices_v1(p.id) end)
@@ -340,7 +345,38 @@ $a$ || v_was);
 end
 $patch$;
 
--- ── 6. What needs you ────────────────────────────────────────────────────
+-- ── 6. every open page follows ───────────────────────────────────────────
+-- An app hears of a change of the payment's row. A second refund, the end of a dispute, a fee or an answer may leave that row as it is, so it is
+-- written again, unchanged. The records and the answers are not published themselves: an app that asks an older server for a table it does not
+-- publish loses its whole channel, and the row of the payment carries nothing of an answer to the customer, who hears of it too.
+create function public.payment_heard_with_records()
+returns trigger
+language plpgsql
+security definer
+set search_path to 'public'
+as $fn$
+begin
+  if tg_table_name = 'payment_adjustments' then
+    update public.payment_intents set reversed_at = reversed_at where id = new.intent_id;
+  else
+    update public.payment_intents i set reversed_at = i.reversed_at from public.payment_adjustments a where a.id = new.adjustment_id and i.id = a.intent_id;
+  end if;
+  return null;
+end;
+$fn$;
+revoke execute on function public.payment_heard_with_records() from public, anon, authenticated;
+comment on function public.payment_heard_with_records() is
+  'Writes the row of the payment again, unchanged, when a record of its provider or an answer about one is new or changed: apps listen to that row.';
+create trigger payment_adjustments_heard after insert on public.payment_adjustments
+  for each row execute function public.payment_heard_with_records();
+-- a provider reports the same thing more than once: only what a page shows is a change
+create trigger payment_adjustments_change_heard after update on public.payment_adjustments
+  for each row when ((old.state, old.amount_cents, old.currency, old.occurred_at) is distinct from (new.state, new.amount_cents, new.currency, new.occurred_at))
+  execute function public.payment_heard_with_records();
+create trigger payment_adjustment_answers_heard after insert or update on public.payment_adjustment_answers
+  for each row execute function public.payment_heard_with_records();
+
+-- ── 7. What needs you ────────────────────────────────────────────────────
 -- Under the same name as before, now each record that waits, once, and the oldest day of them.
 do $patch$
 declare
