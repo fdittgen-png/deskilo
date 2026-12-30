@@ -1,0 +1,16 @@
+{
+  "@@locale": "fr",
+  "consumptionBilledAlready": "{month} est déjà facturé. Ceci ira sur la facture de {next}.",
+  "eventServiceLaterBill": "pris le {day}, sur la facture de {month}",
+  "looseChargesTitle": "Sur aucune facture",
+  "looseChargesIntro": "Ces montants sont acceptés, mais la facture de leur mois ne les contient pas. Rien ne change tant que vous ne les mettez pas sur la prochaine facture.",
+  "looseChargeLine": "{member}: {what}, {day}, {amount}",
+  "looseChargeMove": "Mettre sur la facture de {month}",
+  "looseChargesMoveAll": "{count, plural, one{Mettre 1 sur la prochaine facture} other{Mettre les {count} sur la prochaine facture}}",
+  "looseChargesMoved": "{count, plural, one{1 ira sur la prochaine facture.} other{{count} iront sur la prochaine facture.}}",
+  "looseChargesNoneMoved": "Rien n’a été déplacé : la liste a changé.",
+  "looseChargesNotMoved": "Impossible de le mettre sur la prochaine facture. Veuillez réessayer.",
+  "looseChargeCheck": "À vérifier : regardez d’abord la facture de ce mois.",
+  "looseChargeLeft": "Aucune autre facture ne viendra pour cette personne. Corrigez la dernière facture pour l’ajouter.",
+  "looseChargeClosed": "Les comptes de ce jour sont clos. Rouvrez-les pour mettre ceci sur la prochaine facture."
+}

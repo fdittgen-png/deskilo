@@ -1,0 +1,11 @@
+# 1550 restates six functions from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry
+# every earlier patch; against them only the month of the bill changes:
+#   record_service_charge, event_ledger_entry, sell_credit, buy_package, apply_expense_repartition: the first month without a bill for the use.
+#   payment_used_cents: what took a charge out of a billed month pays nothing.
+# pgTAP 1550 runs each of them before and after the bill.
+record_service_charge@1550
+event_ledger_entry@1550
+sell_credit@1550
+buy_package@1550
+apply_expense_repartition@1550
+payment_used_cents@1550

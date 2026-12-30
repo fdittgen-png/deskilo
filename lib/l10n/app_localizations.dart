@@ -20104,6 +20104,12 @@ abstract class AppLocalizations {
   /// **'Add service for {name}'**
   String consumptionAddForMember(String name);
 
+  /// Under the month of a service, before it is saved: the bill of that month is made already. Month names with their year.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} is billed already. This goes onto the bill for {next}.'**
+  String consumptionBilledAlready(String month, String next);
+
   /// The button of the sheet that adds a service, switched off, while none is chosen; also the hint in the list of services.
   ///
   /// In en, this message translates to:
@@ -31890,6 +31896,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} ×{quantity} — {amount}'**
   String eventServiceChargeTitle(String name, int quantity, String amount);
+
+  /// Behind a recorded service in the list of entries, when the bill of its own month had gone out: its day and the month that bills it.
+  ///
+  /// In en, this message translates to:
+  /// **'taken on {day}, on the bill for {month}'**
+  String eventServiceLaterBill(String day, String month);
 
   /// the account entry of whoever teaches: the session was called off at its check time, too few people booked
   ///
@@ -56327,6 +56339,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Who takes the appointments: {names}'**
   String localSlotWhoTreats(String names);
+
+  /// Under a charge that the bill of its month may hold in other words.
+  ///
+  /// In en, this message translates to:
+  /// **'To be checked: look at the bill of that month first.'**
+  String get looseChargeCheck;
+
+  /// Under a charge whose month is closed in the books.
+  ///
+  /// In en, this message translates to:
+  /// **'The books of that day are closed. Reopen them to put this onto the next bill.'**
+  String get looseChargeClosed;
+
+  /// Under a charge of somebody who gets no later bill.
+  ///
+  /// In en, this message translates to:
+  /// **'No later bill comes for this person. Correct the last bill to add it.'**
+  String get looseChargeLeft;
+
+  /// One charge of the card: person, what, day, amount.
+  ///
+  /// In en, this message translates to:
+  /// **'{member}: {what}, {day}, {amount}'**
+  String looseChargeLine(String member, String what, String day, String amount);
+
+  /// Button on one charge: puts it onto the next bill, whose month it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Put on the bill for {month}'**
+  String looseChargeMove(String month);
+
+  /// What the card lists and that nothing is moved by itself.
+  ///
+  /// In en, this message translates to:
+  /// **'These were accepted, but the bill of their month does not hold them. Nothing moves until you put it onto the next bill.'**
+  String get looseChargesIntro;
+
+  /// Button for all charges that are surely on no bill.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Put 1 on the next bill} other{Put all {count} on the next bill}}'**
+  String looseChargesMoveAll(int count);
+
+  /// Said after the action.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 goes onto the next bill.} other{{count} go onto the next bill.}}'**
+  String looseChargesMoved(int count);
+
+  /// Said when the list changed in between and nothing was left to move.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was moved: the list has changed.'**
+  String get looseChargesNoneMoved;
+
+  /// The action failed without a known reason.
+  ///
+  /// In en, this message translates to:
+  /// **'This could not be put onto the next bill. Please try again.'**
+  String get looseChargesNotMoved;
+
+  /// Title of the card on the invoicing page: accepted charges that no bill holds.
+  ///
+  /// In en, this message translates to:
+  /// **'On no bill yet'**
+  String get looseChargesTitle;
 
   /// Invoice page: opens the customer's record, where the missing e-mail address is entered
   ///

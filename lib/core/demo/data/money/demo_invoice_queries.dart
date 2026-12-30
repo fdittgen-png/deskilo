@@ -12,6 +12,7 @@ import '../demo_member_months.dart' show DemoLeftMonth;
 import '../demo_money.dart';
 import 'demo_book_matches.dart' show demoInvoiceInstalments;
 import 'demo_buyers.dart';
+import 'demo_charge_bills.dart';
 import 'demo_member_statement.dart';
 import 'demo_waiting_match.dart';
 
@@ -189,6 +190,7 @@ class DemoInvoiceQueries implements InvoiceQueries {
     return InvoiceLine(
       kind: entry.category.name,
       label: entry.description,
+      text: demoChargeDayFacts(entry),
       // credits net against the charges: the total is what is still owed
       amountCents: credit ? -entry.amountCents : entry.amountCents,
       sells: !credit && (rental || entry.category == LedgerCategory.package) ? 'service' : '',

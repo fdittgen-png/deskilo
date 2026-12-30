@@ -61,6 +61,7 @@ import 'invoicing_home.dart';
 import 'invoicing_list.dart';
 import 'invoicing_live_pages.dart';
 import 'invoicing_reads.dart';
+import 'loose_charges_card.dart';
 import 'not_issued_list.dart';
 
 /// #3773 — the narrowest the invoice list keeps its table (number, customer,
@@ -243,6 +244,13 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
     ref.watch(monthBillsFreshProvider((workspaceId: workspaceId, period: period)));
   }
 
+  /// What stands on no bill, for whoever may issue one.
+  Widget? _looseCharges() {
+    final workspace = ref.watch(currentWorkspaceProvider).value;
+    if (workspace == null || !ref.watch(mayIssueInvoicesProvider)) return null;
+    return LooseChargesCard(workspaceId: workspace.id, currency: workspace.currencyCode);
+  }
+
   Widget _home(BuildContext context, List<Invoice> invoices) {
     // #3680 — while a status read is still running, nothing is counted.
     if (ref.watch(invoicingStatusesWaitingProvider)) return const LoadingView();
@@ -324,6 +332,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
       searchOpen: _searchOpen,
       filter: _filter,
       legalNotes: widget.legalNotes,
+      looseCharges: _looseCharges(),
       wide: _wide,
       actions: InvoicingHomeActions(
         onOpenInvoice: (id) => _open(byId[id]),

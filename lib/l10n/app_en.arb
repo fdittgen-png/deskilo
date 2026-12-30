@@ -17895,6 +17895,18 @@
       }
     }
   },
+  "consumptionBilledAlready": "{month} is billed already. This goes onto the bill for {next}.",
+  "@consumptionBilledAlready": {
+    "description": "Under the month of a service, before it is saved: the bill of that month is made already. Month names with their year.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
   "consumptionChooseService": "Choose a service",
   "@consumptionChooseService": {
     "description": "The button of the sheet that adds a service, switched off, while none is chosen; also the hint in the list of services."
@@ -28480,6 +28492,18 @@
         "type": "int"
       },
       "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "eventServiceLaterBill": "taken on {day}, on the bill for {month}",
+  "@eventServiceLaterBill": {
+    "description": "Behind a recorded service in the list of entries, when the bill of its own month had gone out: its day and the month that bills it.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "month": {
         "type": "String"
       }
     }
@@ -49562,6 +49586,79 @@
         "type": "String"
       }
     }
+  },
+  "looseChargeCheck": "To be checked: look at the bill of that month first.",
+  "@looseChargeCheck": {
+    "description": "Under a charge that the bill of its month may hold in other words."
+  },
+  "looseChargeClosed": "The books of that day are closed. Reopen them to put this onto the next bill.",
+  "@looseChargeClosed": {
+    "description": "Under a charge whose month is closed in the books."
+  },
+  "looseChargeLeft": "No later bill comes for this person. Correct the last bill to add it.",
+  "@looseChargeLeft": {
+    "description": "Under a charge of somebody who gets no later bill."
+  },
+  "looseChargeLine": "{member}: {what}, {day}, {amount}",
+  "@looseChargeLine": {
+    "description": "One charge of the card: person, what, day, amount.",
+    "placeholders": {
+      "member": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "looseChargeMove": "Put on the bill for {month}",
+  "@looseChargeMove": {
+    "description": "Button on one charge: puts it onto the next bill, whose month it names.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "looseChargesIntro": "These were accepted, but the bill of their month does not hold them. Nothing moves until you put it onto the next bill.",
+  "@looseChargesIntro": {
+    "description": "What the card lists and that nothing is moved by itself."
+  },
+  "looseChargesMoveAll": "{count, plural, one{Put 1 on the next bill} other{Put all {count} on the next bill}}",
+  "@looseChargesMoveAll": {
+    "description": "Button for all charges that are surely on no bill.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "looseChargesMoved": "{count, plural, one{1 goes onto the next bill.} other{{count} go onto the next bill.}}",
+  "@looseChargesMoved": {
+    "description": "Said after the action.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "looseChargesNoneMoved": "Nothing was moved: the list has changed.",
+  "@looseChargesNoneMoved": {
+    "description": "Said when the list changed in between and nothing was left to move."
+  },
+  "looseChargesNotMoved": "This could not be put onto the next bill. Please try again.",
+  "@looseChargesNotMoved": {
+    "description": "The action failed without a known reason."
+  },
+  "looseChargesTitle": "On no bill yet",
+  "@looseChargesTitle": {
+    "description": "Title of the card on the invoicing page: accepted charges that no bill holds."
   },
   "mailAddressEnterAction": "Enter the e-mail address",
   "@mailAddressEnterAction": {

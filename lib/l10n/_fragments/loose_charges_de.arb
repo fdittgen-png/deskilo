@@ -1,0 +1,16 @@
+{
+  "@@locale": "de",
+  "consumptionBilledAlready": "{month} ist schon abgerechnet. Das kommt auf die Rechnung für {next}.",
+  "eventServiceLaterBill": "genommen am {day}, auf der Rechnung für {month}",
+  "looseChargesTitle": "Noch auf keiner Rechnung",
+  "looseChargesIntro": "Diese Beträge sind angenommen, stehen aber nicht auf der Rechnung ihres Monats. Nichts ändert sich, bis Sie sie auf die nächste Rechnung setzen.",
+  "looseChargeLine": "{member}: {what}, {day}, {amount}",
+  "looseChargeMove": "Auf die Rechnung für {month} setzen",
+  "looseChargesMoveAll": "{count, plural, one{1 auf die nächste Rechnung setzen} other{Alle {count} auf die nächste Rechnung setzen}}",
+  "looseChargesMoved": "{count, plural, one{1 kommt auf die nächste Rechnung.} other{{count} kommen auf die nächste Rechnung.}}",
+  "looseChargesNoneMoved": "Nichts wurde verschoben: Die Liste hat sich geändert.",
+  "looseChargesNotMoved": "Das ließ sich nicht auf die nächste Rechnung setzen. Bitte versuchen Sie es noch einmal.",
+  "looseChargeCheck": "Zu prüfen: Sehen Sie zuerst auf der Rechnung dieses Monats nach.",
+  "looseChargeLeft": "Für diese Person kommt keine weitere Rechnung. Korrigieren Sie die letzte Rechnung, um es aufzunehmen.",
+  "looseChargeClosed": "Die Bücher dieses Tages sind geschlossen. Öffnen Sie sie wieder, um dies auf die nächste Rechnung zu setzen."
+}

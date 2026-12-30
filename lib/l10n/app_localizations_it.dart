@@ -13658,6 +13658,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String consumptionBilledAlready(String month, String next) {
+    return '$month è già fatturato. Questo andrà sulla fattura di $next.';
+  }
+
+  @override
   String get consumptionChooseService => 'Scelga un servizio';
 
   @override
@@ -21206,6 +21211,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String eventServiceChargeTitle(String name, int quantity, String amount) {
     return '$name ×$quantity — $amount';
+  }
+
+  @override
+  String eventServiceLaterBill(String day, String month) {
+    return 'preso il $day, sulla fattura di $month';
   }
 
   @override
@@ -37344,6 +37354,70 @@ class AppLocalizationsIt extends AppLocalizations {
   String localSlotWhoTreats(String names) {
     return 'Chi segue gli appuntamenti: $names';
   }
+
+  @override
+  String get looseChargeCheck =>
+      'Da controllare: guardi prima la fattura di quel mese.';
+
+  @override
+  String get looseChargeClosed =>
+      'La contabilità di quel giorno è chiusa. La riapra per mettere questo sulla prossima fattura.';
+
+  @override
+  String get looseChargeLeft =>
+      'Per questa persona non arriveranno altre fatture. Corregga l’ultima fattura per aggiungerlo.';
+
+  @override
+  String looseChargeLine(
+    String member,
+    String what,
+    String day,
+    String amount,
+  ) {
+    return '$member: $what, $day, $amount';
+  }
+
+  @override
+  String looseChargeMove(String month) {
+    return 'Metti sulla fattura di $month';
+  }
+
+  @override
+  String get looseChargesIntro =>
+      'Questi importi sono accettati, ma la fattura del loro mese non li contiene. Nulla cambia finché Lei non li mette sulla prossima fattura.';
+
+  @override
+  String looseChargesMoveAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Metti tutti i $count sulla prossima fattura',
+      one: 'Metti 1 sulla prossima fattura',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String looseChargesMoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count andranno sulla prossima fattura.',
+      one: '1 andrà sulla prossima fattura.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get looseChargesNoneMoved =>
+      'Non è stato spostato nulla: l’elenco è cambiato.';
+
+  @override
+  String get looseChargesNotMoved =>
+      'Non è stato possibile metterlo sulla prossima fattura. Riprovi.';
+
+  @override
+  String get looseChargesTitle => 'Ancora su nessuna fattura';
 
   @override
   String get mailAddressEnterAction => 'Inserisci l\'indirizzo e-mail';

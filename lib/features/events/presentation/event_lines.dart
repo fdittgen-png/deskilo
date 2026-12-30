@@ -42,6 +42,14 @@ String roleNameIn(Object? names, String locale, String fallback) {
   return fallback;
 }
 
+/// The day of a service and the month of its bill, when the bill of its own month had gone out before; null otherwise.
+String? _laterBill(AppLocalizations l10n, WorkspaceEvent event, AppFormat? format) {
+  final day = DateTime.tryParse('${event.payload['day']}');
+  final month = DateTime.tryParse('${event.payload['period']}-01');
+  if (format == null || day == null || month == null || event.payload['wanted_period'] == null) return null;
+  return l10n.eventServiceLaterBill(format.date(day), format.dates(DateShape.monthYear).format(month));
+}
+
 /// The sentence [event] is shown with: who did or asks what, and under it what was said of the goods of a cancellation.
 String eventLine(
   AppLocalizations l10n,
@@ -85,11 +93,14 @@ String eventLine(
                   event.payload['deviation_reason'] as String,
                 )}'
             : ''),
-    (EventType.serviceCharge, _) => l10n.eventServiceChargeTitle(
-          event.payload['name'] as String? ?? '',
-          (event.payload['quantity'] as num?)?.toInt() ?? 0,
-          amount,
-        ),
+    (EventType.serviceCharge, _) => [
+          l10n.eventServiceChargeTitle(
+            event.payload['name'] as String? ?? '',
+            (event.payload['quantity'] as num?)?.toInt() ?? 0,
+            amount,
+          ),
+          ?_laterBill(l10n, event, format),
+        ].join(' · '),
     (EventType.quota, _) => l10n.eventQuotaRequested(
           actor,
           (event.payload['half_days'] as num?)?.toInt() ?? 0,

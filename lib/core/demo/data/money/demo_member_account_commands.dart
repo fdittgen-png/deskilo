@@ -12,6 +12,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../demo_money.dart';
 import '../workspace_repository.dart';
+import 'demo_charge_bills.dart';
 
 /// #2591 — what is recorded against a member's account, in the demo: answered
 /// from one space's in-memory money store ([DemoMoney]); every other
@@ -231,6 +232,7 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
     // Mirror the record_service_charge RPC: it only files a PENDING
     // service_charge event — the ledger charge appears on confirmation.
     final events = _m.eventRepository;
+    final bill = demoOpenChargePeriod(_m, subjectMemberId, period);
     if (events != null) {
       await events.record(
         WorkspaceEvent(
@@ -250,7 +252,9 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
             'quantity': quantity,
             'amount_cents': unit * quantity,
             'vat_percent': _vatPercentOf(service.vatRateId),
-            'period': period,
+            'period': bill,
+            'day': events.now().toIso8601String().split('T').first,
+            if (bill != period) 'wanted_period': period,
           },
           status: EventStatus.pending,
           createdAt: events.now(),
@@ -269,6 +273,7 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
       // As buy_package: the month's paid half-days and the charge, at the agreed price when there is one.
       final now = _m.clock();
       final period = yearMonth(now.year, now.month);
+      final bill = demoOpenChargePeriod(_m, member.id, period);
       final deal = _dealsOn(workspaceId) ? demoDealIn(_m, member.id, now) : null;
       _m.useCatalogue.extensions
           .add((memberId: member.id, period: period, halfDays: package.days * 2, lineId: null, paid: true));
@@ -279,7 +284,8 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
         category: LedgerCategory.package,
         amountCents: deal?.itemPrice('packages', packageId) ?? package.priceCents,
         description: '${package.name} (${package.days}d)',
-        period: period,
+        period: bill,
+        occurredOn: bill == period ? null : now,
         createdAt: now,
       ));
     }

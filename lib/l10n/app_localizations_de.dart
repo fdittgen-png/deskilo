@@ -13689,6 +13689,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String consumptionBilledAlready(String month, String next) {
+    return '$month ist schon abgerechnet. Das kommt auf die Rechnung für $next.';
+  }
+
+  @override
   String get consumptionChooseService => 'Leistung wählen';
 
   @override
@@ -21244,6 +21249,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String eventServiceChargeTitle(String name, int quantity, String amount) {
     return '$name ×$quantity — $amount';
+  }
+
+  @override
+  String eventServiceLaterBill(String day, String month) {
+    return 'genommen am $day, auf der Rechnung für $month';
   }
 
   @override
@@ -37415,6 +37425,70 @@ class AppLocalizationsDe extends AppLocalizations {
   String localSlotWhoTreats(String names) {
     return 'Wer die Termine übernimmt: $names';
   }
+
+  @override
+  String get looseChargeCheck =>
+      'Zu prüfen: Sehen Sie zuerst auf der Rechnung dieses Monats nach.';
+
+  @override
+  String get looseChargeClosed =>
+      'Die Bücher dieses Tages sind geschlossen. Öffnen Sie sie wieder, um dies auf die nächste Rechnung zu setzen.';
+
+  @override
+  String get looseChargeLeft =>
+      'Für diese Person kommt keine weitere Rechnung. Korrigieren Sie die letzte Rechnung, um es aufzunehmen.';
+
+  @override
+  String looseChargeLine(
+    String member,
+    String what,
+    String day,
+    String amount,
+  ) {
+    return '$member: $what, $day, $amount';
+  }
+
+  @override
+  String looseChargeMove(String month) {
+    return 'Auf die Rechnung für $month setzen';
+  }
+
+  @override
+  String get looseChargesIntro =>
+      'Diese Beträge sind angenommen, stehen aber nicht auf der Rechnung ihres Monats. Nichts ändert sich, bis Sie sie auf die nächste Rechnung setzen.';
+
+  @override
+  String looseChargesMoveAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Alle $count auf die nächste Rechnung setzen',
+      one: '1 auf die nächste Rechnung setzen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String looseChargesMoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kommen auf die nächste Rechnung.',
+      one: '1 kommt auf die nächste Rechnung.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get looseChargesNoneMoved =>
+      'Nichts wurde verschoben: Die Liste hat sich geändert.';
+
+  @override
+  String get looseChargesNotMoved =>
+      'Das ließ sich nicht auf die nächste Rechnung setzen. Bitte versuchen Sie es noch einmal.';
+
+  @override
+  String get looseChargesTitle => 'Noch auf keiner Rechnung';
 
   @override
   String get mailAddressEnterAction => 'E-Mail-Adresse eintragen';

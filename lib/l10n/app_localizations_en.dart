@@ -13554,6 +13554,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String consumptionBilledAlready(String month, String next) {
+    return '$month is billed already. This goes onto the bill for $next.';
+  }
+
+  @override
   String get consumptionChooseService => 'Choose a service';
 
   @override
@@ -21037,6 +21042,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String eventServiceChargeTitle(String name, int quantity, String amount) {
     return '$name ×$quantity — $amount';
+  }
+
+  @override
+  String eventServiceLaterBill(String day, String month) {
+    return 'taken on $day, on the bill for $month';
   }
 
   @override
@@ -37039,6 +37049,70 @@ class AppLocalizationsEn extends AppLocalizations {
   String localSlotWhoTreats(String names) {
     return 'Who takes the appointments: $names';
   }
+
+  @override
+  String get looseChargeCheck =>
+      'To be checked: look at the bill of that month first.';
+
+  @override
+  String get looseChargeClosed =>
+      'The books of that day are closed. Reopen them to put this onto the next bill.';
+
+  @override
+  String get looseChargeLeft =>
+      'No later bill comes for this person. Correct the last bill to add it.';
+
+  @override
+  String looseChargeLine(
+    String member,
+    String what,
+    String day,
+    String amount,
+  ) {
+    return '$member: $what, $day, $amount';
+  }
+
+  @override
+  String looseChargeMove(String month) {
+    return 'Put on the bill for $month';
+  }
+
+  @override
+  String get looseChargesIntro =>
+      'These were accepted, but the bill of their month does not hold them. Nothing moves until you put it onto the next bill.';
+
+  @override
+  String looseChargesMoveAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Put all $count on the next bill',
+      one: 'Put 1 on the next bill',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String looseChargesMoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count go onto the next bill.',
+      one: '1 goes onto the next bill.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get looseChargesNoneMoved =>
+      'Nothing was moved: the list has changed.';
+
+  @override
+  String get looseChargesNotMoved =>
+      'This could not be put onto the next bill. Please try again.';
+
+  @override
+  String get looseChargesTitle => 'On no bill yet';
 
   @override
   String get mailAddressEnterAction => 'Enter the e-mail address';
