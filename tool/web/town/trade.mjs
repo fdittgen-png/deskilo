@@ -244,11 +244,19 @@ const invoicedBy = (file, plan, line) => table(file, 'Calendar')
   .map((row) => ({ id: row.ID, business: row.Space, kind: row.Action, detail: row.Detail }))
   .find((l) => l.kind === 'Document' && l.business === plan.id && l.detail.startsWith(documentOf(file, line).ID));
 
-/** Whether [line] pays an invoice that the book knows with its number, in the money of the business. */
+/** Whether [line] pays an invoice or a pass that the book knows, in the money of the business. */
 export function pays({ book, file }, { line, plan }) {
   const doc = documentOf(file, line);
-  return !!doc && doc.Seller === plan.id && doc.CCY === 'EUR' && !!book.of(invoicedBy(file, plan, line)?.id)?.gave?.number;
+  const gave = book.of(invoicedBy(file, plan, line)?.id)?.gave;
+  return !!doc && doc.Seller === plan.id && doc.CCY === 'EUR' && !!(gave?.number || gave?.onMonth);
 }
+
+/** Whether what [line] matches is invoiced already: the payment of a pass waits for the bill of its month (months.mjs). */
+export const matches = (context, the) => pays(context, the)
+  && !context.book.of(invoicedBy(context.file, the.plan, the.line).id).gave.onMonth;
+
+/** What the bank says of a payment by [party] for [doc], which has no number of the app yet. */
+export const payment = (doc, party) => doc.ID + ' ' + party;
 
 /** The payments of the day come as one statement: the first line of them brings it, the others are on it. */
 export async function settle(context, { line, plan, all }) {
@@ -262,7 +270,7 @@ export async function settle(context, { line, plan, all }) {
       await startOver(owner, t); // the page of the bank does not know the new invoices yet
       await readStatement(owner, t, payments.map((l) => ({
         date: l.date, amount: Number(documentOf(file, l).EUR).toFixed(2),
-        text: book.of(invoicedBy(file, plan, l).id).gave.number + ' ' + l.party,
+        text: matches(context, { line: l, plan }) ? book.of(invoicedBy(file, plan, l).id).gave.number + ' ' + l.party : payment(documentOf(file, l), l.party),
       })));
       return { lines: payments.map((l) => l.id) };
     },
@@ -274,21 +282,21 @@ export async function settle(context, { line, plan, all }) {
 /** Confirms that the payments of the day settle their invoices, all of them at once. */
 export async function match(context, { line, plan, all }) {
   const { book, t, file } = context;
-  const matches = all.filter((l) => l.kind === 'Bank match' && pays(context, { line: l, plan }));
-  const cents = matches.reduce((sum, l) => sum + Math.round(Number(documentOf(file, l).EUR) * 100), 0);
+  const sure = all.filter((l) => l.kind === 'Bank match' && matches(context, { line: l, plan }));
+  const cents = sure.reduce((sum, l) => sum + Math.round(Number(documentOf(file, l).EUR) * 100), 0);
   const id = 'match/' + plan.id + '/' + line.date;
   await book.once(id, {
     look: byHand(line),
     act: async () => {
       const owner = await ownerOf(context, plan);
-      await owner.step('confirms ' + matches.length + ' sure matches', async (app) => {
-        const confirm = t('bankSureConfirm', { count: matches.length, total: euros(cents) });
+      await owner.step('confirms ' + sure.length + ' sure matches', async (app) => {
+        const confirm = t('bankSureConfirm', { count: sure.length, total: euros(cents) });
         await app.tap(confirm);
         await app.see(t('bankBatchTitle'));
         await app.tap(confirm); // the question's own button says the same
-        await app.see(t('bankLineMatched', { number: book.of(invoicedBy(file, plan, matches.at(-1)).id).gave.number }));
+        await app.see(t('bankLineMatched', { number: book.of(invoicedBy(file, plan, sure.at(-1)).id).gave.number }));
       });
-      return { lines: matches.map((l) => l.id) };
+      return { lines: sure.map((l) => l.id) };
     },
   });
   if (!book.of(id).gave.lines.includes(line.id)) throw new Error(line.id + ': it was not among the matches of the day');

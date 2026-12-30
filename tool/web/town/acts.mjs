@@ -6,10 +6,11 @@ import { codeOf, join, joinRecords, letIn, personCalled } from './people.mjs';
 import { ownerOf } from './standing.mjs';
 import { joinsWithShare, setShare } from './fees.mjs';
 import { recordHours, recordsHours } from './hours.mjs';
-import { billPass, billsPass, manageMember, sellPass } from './passes.mjs';
+import { billMonth, billsMonth, chargePass } from './months.mjs';
+import { billsPass, manageMember, sellPass } from './passes.mjs';
 import { checkStock, takenBySales } from './stock.mjs';
 import { closeDay, closesTill, sell, sellsAtTill } from './till.mjs';
-import { bill, documentOf, goodsOf, invoice, match, order, pays, receive, settle } from './trade.mjs';
+import { bill, documentOf, goodsOf, invoice, match, matches, order, pays, receive, settle } from './trade.mjs';
 
 /** Whether [line] is the bill of a supplier, of the business of [plan] or of one that is not in the town. */
 const buys = ({ file }, { line, plan }) => documentOf(file, line)?.Buyer === plan.id;
@@ -41,12 +42,12 @@ const isCustomer = ({ line, plan }) => !!plan.outfit?.customers?.some((c) => c.n
 export const ACTS = {
   PO: [{ can: ({ file }, { line }) => !!goodsOf(file, line), act: order }],
   Stock: [{ can: ({ file }, { line }) => line.detail === 'Receipt' && !!goodsOf(file, line), act: receive }, { can: takenBySales, act: checkStock }],
-  Document: [{ can: buys, act: bill }, { can: invoices, act: invoice }, { can: billsPass, act: billPass }, { can: closesTill, act: closeDay }],
+  Document: [{ can: buys, act: bill }, { can: invoices, act: invoice }, { can: billsPass, act: chargePass }, { can: billsMonth, act: billMonth }, { can: closesTill, act: closeDay }],
   'Time entry': [{ can: recordsHours, act: recordHours }],
   Receipt: [{ can: sellsAtTill, act: sell }],
   'Supplier bill': [{ can: buys, act: bill }],
   Settlement: [{ can: pays, act: settle }],
-  'Bank match': [{ can: pays, act: match }],
+  'Bank match': [{ can: matches, act: match }],
 
   /** The balance at the beginning came with the setup, as the first statement of the bank. */
   Opening: ({ book }, { line }) => book.once(line.id, {
@@ -69,7 +70,7 @@ export const ACTS = {
     await setShare(context, await ownerOf(context, plan), plan, who, line.id + '/share', manageMember);
   },
 
-  /** The owner sells the member the pass with as many half-days as the line says; its bill may have sold it already. Half-days used have no way yet. */
+  /** The owner sells the member the pass with as many half-days as the line says; its document may have sold it already. Half-days used have no way yet. */
   Pass: [{ can: (_, { line }) => Number(line.qty) > 0, act: sellPass }],
 };
 /** The owner lets them in, joins their two records and gives them their share. */

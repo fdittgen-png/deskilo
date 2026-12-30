@@ -12,12 +12,15 @@ import { euros } from './trade.mjs';
 export function figuresOf(file, book, id, date) {
   const documents = new Map(table(file, 'Documents').map((d) => [d.ID, d]));
   const batches = new Set((file.Tickets ? table(file, 'Tickets') : []).map((one) => one.Batch)); // the till has a report of its own
+  const documentLine = new Map(table(file, 'Calendar').filter((row) => row.Space === id && row.Action === 'Document').map((row) => [/^F\d+/.exec(row.Detail)?.[0], row.ID]));
   const sum = { invoiced: 0, received: 0, owed: 0, toPay: 0, open: [] };
   for (const row of table(file, 'Calendar')) {
     if (row.Space !== id || row.Date > date || !['Document', 'Supplier bill', 'Settlement'].includes(row.Action)) continue;
     const doc = documents.get(/^F\d+/.exec(row.Detail)?.[0]);
     if (!doc || doc.CCY !== 'EUR' || batches.has(doc.ID)) continue;
     if (book.of(row.ID)?.state !== 'done') { sum.open.push(row.ID); continue; }
+    const sold = documentLine.get(doc.ID); // a pass on its month counts with the bill of that month, and its payment with the match
+    if (sold && book.of(sold)?.gave?.onMonth && !book.of(sold).gave.number) { sum.open.push(row.ID); continue; }
     const cents = Math.round(Number(doc.EUR) * 100);
     const paid = row.Action === 'Settlement';
     const thisMonth = row.Date.slice(0, 7) === date.slice(0, 7);
