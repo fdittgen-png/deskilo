@@ -4,9 +4,10 @@
 // invoice is cancelled as issued by mistake, the order is cancelled, and each is made once more on the day on which the
 // business stands. Nothing is deleted; the book keeps the wrong ones under "corrected/", and "against" names them.
 import { open } from '../walk/ways.mjs';
-import { invoiceTotal, totalIn } from './prices.mjs';
+import { invoiceTotal, ownWords, totalIn } from './prices.mjs';
 import { centsOf, makeOrder, offerOf, quoteFor, sendQuote } from './quotes.mjs';
 import { ownerOf } from './standing.mjs';
+import { Doubt } from './stops.mjs';
 import { customerOf, documentOf, euros, invoice, numberShown, openInvoices } from './trade.mjs';
 
 /** The kinds of line whose document can be put right, each with where it stands, what it has to come to, and how it is made. */
@@ -24,9 +25,20 @@ const KINDS = {
       await numberShown(app, t);
     },
     total: (app, t) => invoiceTotal(app, t),
-    gone: 'invoiceVoidedChip',
+    /** The list keeps the open invoices only, and these are not paid: whichever is not under its customer any more is cancelled. */
+    isGone: async (app, t, { file, line, plan, number }) => {
+      await openInvoices(app, t);
+      await app.idle();
+      const customer = customerOf(file, plan, documentOf(file, line));
+      if (await app.has(t('recordsFilter'))) await app.fill(t('recordsFilter'), customer);
+      await app.idle();
+      if (!(await app.words()).some((words) => words.startsWith('button: ' + customer))) return true;
+      await app.tap(customer);
+      await app.idle();
+      return !(await app.words()).some((words) => words.includes(number));
+    },
     cancel: async (app, t) => {
-      await app.tap(MORE, { exact: true });
+      await app.tap(MORE, { exact: true, nth: -1 }); // the list beside it has a menu of its own
       await app.tap(t('invoicePageMoreCancel'));
       await app.tap(t('invoiceVoidAction')); // the question's own button
     },
@@ -39,8 +51,9 @@ const KINDS = {
     gone: 'quoteStatusCancelled',
     /** A quote that the customer accepted has no such entry: it stays as it is, and the new one stands beside it. */
     cancel: async (app, t) => {
-      if (await app.has(t('quoteStatusAccepted'))) return { stays: t('quoteStatusAccepted') };
-      await app.tap(MORE, { exact: true });
+      // the list beside it has a filter with the same word
+      if (ownWords(await app.words()).some((words) => words.includes(t('quoteStatusAccepted')))) return { stays: t('quoteStatusAccepted') };
+      await app.tap(MORE, { exact: true, nth: -1 }); // the list beside it has a menu of its own
       await app.tap(t('quoteCancelAction'));
     },
     make: sendQuote,
@@ -51,7 +64,7 @@ const KINDS = {
     total: async (app) => totalIn(await app.words()),
     gone: 'orderStatusCancelled',
     cancel: async (app, t) => {
-      await app.tap(MORE, { exact: true });
+      await app.tap(MORE, { exact: true, nth: -1 }); // the list beside it has a menu of its own
       await app.tap(t('orderCancelAction'));
       await app.fill(t('orderCancelReason'), REASON);
       await app.tap(t('orderCancelAction'), { nth: -1 }); // the question's own button says the same
@@ -75,23 +88,37 @@ export const madeOf = ({ book, file }, plan, lines) => lines.filter((line) => Ob
  */
 export async function putRight(context, plan, lines, kinds = KINDS, asOwner = ownerOf) {
   const { book, t, file } = context, rows = [], wrong = [];
-  for (const line of madeOf(context, plan, lines)) {
+  /** What an earlier run found wrong with [line], and whether it stopped before the new one was there. */
+  const found = (line) => book.of('corrected/' + plan.id + '/' + line.id);
+  const waits = (line) => !!found(line)?.wrong && !book.of(line.id)?.gave;
+  const made = new Set(madeOf(context, plan, lines));
+  for (const line of lines.filter((one) => made.has(one) || waits(one))) {
+    const before = found(line);
+    if (waits(line)) { wrong.push({ line, number: before.wrong, seen: before.cents }); continue; }
     const { due, show, total } = kinds[line.kind], { number } = book.of(line.id).gave;
-    const before = book.of('corrected/' + plan.id + '/' + line.id);
-    if (before?.gave?.number === number) { wrong.push({ line, number }); continue; } // cancelled by an earlier run, not made again yet
+    if (before?.wrong === number) { wrong.push({ line, number, seen: before.cents }); continue; } // an earlier run has read it, and may have cancelled it
     const owner = await asOwner(context, plan);
     const seen = await owner.step('reads the total of ' + number, async (app) => { await show(app, t, { file, line, plan, number }); return total(app, t); });
-    if (seen !== due(file, line, lines)) wrong.push({ line, number, seen });
+    if (!seen) throw new Error(line.id + ': the page of ' + number + ' says no total'); // not read is not wrong
+    if (seen === due(file, line, lines)) continue;
+    if (before) throw new Doubt(line.id + ': ' + number + ' was made to put ' + before.wrong + ' right, and is wrong again; look by hand');
+    book.write('corrected/' + plan.id + '/' + line.id, { state: 'started', wrong: number, cents: seen });
+    wrong.push({ line, number, seen });
   }
   const last = Object.keys(kinds);
   for (const { line, number, seen } of wrong.toSorted((a, b) => last.indexOf(b.line.kind) - last.indexOf(a.line.kind))) {
     const kind = kinds[line.kind], owner = await asOwner(context, plan);
-    const cancelled = async (app) => { await show(kind, app); return await app.has(t(kind.gone)) || (await app.words()).some((words) => words.includes(t(kind.gone))); };
-    const show = (one, app) => one.show(app, t, { file, line, plan, number });
+    const the = { file, line, plan, number };
+    /** Whether the pages say that it is cancelled. */
+    const cancelled = async (app) => {
+      if (kind.isGone) return kind.isGone(app, t, the);
+      await kind.show(app, t, the);
+      return (await app.words()).some((words) => words.includes(t(kind.gone)));
+    };
     await book.once('corrected/' + plan.id + '/' + line.id, {
       look: () => owner.step('looks whether ' + number + ' is cancelled', async (app) => (await cancelled(app) ? { number, cents: seen } : null)),
       act: () => owner.step('cancels ' + number, async (app) => {
-        await show(kind, app);
+        await kind.show(app, t, the);
         const said = await kind.cancel(app, t);
         await app.idle();
         if (!said && !await cancelled(app)) throw new Error('the page does not say that ' + number + ' is cancelled');
@@ -99,10 +126,10 @@ export async function putRight(context, plan, lines, kinds = KINDS, asOwner = ow
       }),
     });
   }
-  for (const { line, number } of wrong) {
+  for (const { line, number, seen } of wrong) {
     if (book.of(line.id).gave?.number === number) book.write(line.id, { state: 'undone', gave: null }); // the wrong one is not this line's any more
     await kinds[line.kind].make(context, { line, plan, all: lines }, asOwner);
-    const { gave } = book.of(line.id), was = book.of('corrected/' + plan.id + '/' + line.id).gave;
+    const { gave } = book.of(line.id), was = { cents: seen, ...found(line).gave };
     rows.push(line.id + ' ' + number + ' ' + euros(was.cents) + (was.stays ? ' stays "' + was.stays + '"' : ' cancelled') + ', ' + gave.number + ' ' + euros(kinds[line.kind].due(file, line, lines)));
   }
   return rows;

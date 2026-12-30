@@ -5,7 +5,7 @@
 import { open, readStatement, startOver, typedDate } from '../walk/ways.mjs';
 import { broughtBefore, doubtful, numbersOf, throughStatements, wordsThrough } from './before.mjs';
 import { personIn } from './people.mjs';
-import { invoiceTotal, sameTotal, vatInPrice } from './prices.mjs';
+import { invoiceTotal, ownWords, sameTotal, vatInPrice } from './prices.mjs';
 import { table } from './reader.mjs';
 import { ownerOf } from './standing.mjs';
 import { Doubt } from './stops.mjs';
@@ -23,7 +23,7 @@ export async function priceWithVat(app, t, plan) {
 /** Refuses a page whose [words] have the amount [cents] of the scenario with VAT on top of it: the net amount beside it looks right. */
 export function noVatOnTop(words, cents) {
   const more = euros(Math.round(cents * USUAL_RATE));
-  if (words.some((one) => one.includes(more))) throw new Error('the page says ' + more + ': the VAT was put on top of ' + euros(cents));
+  if (ownWords(words).some((one) => one.includes(more))) throw new Error('the page says ' + more + ': the VAT was put on top of ' + euros(cents));
 }
 
 /** The usual rate, which the prices of a business that charges VAT have in them. */

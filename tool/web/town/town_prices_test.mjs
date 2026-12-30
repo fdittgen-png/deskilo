@@ -43,8 +43,8 @@ test('hours and receipts that do not come to their document prove nothing, and n
   assert.match(proofOf(fileOf('AR'), 'IT').wrong.join(), /nothing that proves/);
 });
 
-test('the total of a page is its largest amount that stands alone, and another one than that of the scenario is a stop', () => {
-  assert.equal(totalIn(['€1,800.00', '€2,160.00', 'button: QUO-1 €31,980.00', 'Net €9,999.00']), 216000);
+test('the total of a page is its largest amount beside no list, and another one than that of the scenario is a stop', () => {
+  assert.equal(totalIn(['Mill €2,160.00 Sent Before VAT: €1,800.00', 'button: QUO-1 €31,980.00', 'group: 2 shown €34,140.00', '2 lamps × €900.00']), 216000);
   assert.equal(totalIn(['nothing']), null);
   assert.doesNotThrow(() => sameTotal({ id: 'E1' }, 'QUO-1', 1800, 1800));
   assert.throws(() => sameTotal({ id: 'E1' }, 'INV-1', 2160, 1800), (e) => stopIn(e) instanceof WrongDocument && /INV-1 says 21\.6 with VAT, the scenario 18/.test(e.message));
@@ -62,7 +62,7 @@ function office(totals) {
     return { id, kind, business: 'AR', detail: 'F1 · Ticket' };
   });
   const gone = new Set();
-  const app = { has: async (word) => word === 'gone' && gone.has(app.on), words: async () => [], idle: async () => {} };
+  const app = { words: async () => (gone.has(app.on) ? ['gone'] : []), idle: async () => {} };
   const kind = (stays) => ({
     due: () => 1800, show: async (_, __, { number }) => { app.on = number; }, total: async () => totals[app.on] ?? 1800, gone: 'gone',
     cancel: async () => { said.push('cancels ' + app.on); if (stays) return { stays }; gone.add(app.on); },
@@ -77,14 +77,28 @@ test('what differs is cancelled, the order before its quote, and made again; the
   const { said, book, run } = office({ 'NR-1': 2160, 'NR-2': 2160, 'NR-3': 2160 });
   assert.equal((await run()).length, 3);
   assert.deepEqual(said, ['cancels NR-2', 'cancels NR-1', 'cancels NR-3', 'makes E1', 'makes E2', 'makes E3']);
-  assert.deepEqual(correctedIn(book, 'AR'), ['E2 NR-2 €21.60 cancelled, now NEW-E2', 'E1 NR-1 €21.60 stays, now NEW-E1', 'E3 NR-3 €21.60 cancelled, now NEW-E3']);
+  assert.deepEqual(correctedIn(book, 'AR'), ['E1 NR-1 €21.60 stays, now NEW-E1', 'E2 NR-2 €21.60 cancelled, now NEW-E2', 'E3 NR-3 €21.60 cancelled, now NEW-E3']);
   assert.deepEqual(await run(), [], 'a second run finds nothing any more');
+});
+
+test('a run that was stopped while it made the new quote goes on with it, and then with its order', async () => {
+  const { said, book, run } = office({ 'NR-2': 2160 });
+  book.write('corrected/AR/E1', { state: 'done', wrong: 'NR-1', cents: 2160, gave: { number: 'NR-1', cents: 2160, stays: 'Accepted' } });
+  book.write('E1', { state: 'failed', gave: null });
+  await run();
+  assert.deepEqual(said, ['cancels NR-2', 'makes E1', 'makes E2']);
+});
+
+test('a page whose total cannot be read is an error, and nothing is cancelled for it', async () => {
+  const { said, run } = office({ 'NR-1': NaN });
+  await assert.rejects(run(), /NR-1 says no total/);
+  assert.deepEqual(said, []);
 });
 
 test('what is right stays as it is, and a run that was stopped after a cancellation only makes the new one', async () => {
   const { said, book, run } = office({});
   assert.deepEqual(await run(), []);
-  book.write('corrected/AR/E3', { state: 'done', gave: { number: 'NR-3', cents: 2160 } });
+  book.write('corrected/AR/E3', { state: 'done', wrong: 'NR-3', cents: 2160, gave: { number: 'NR-3', cents: 2160 } });
   await run();
   assert.deepEqual(said, ['makes E3']);
 });

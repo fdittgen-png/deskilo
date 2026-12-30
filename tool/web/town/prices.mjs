@@ -63,9 +63,12 @@ export const pricesTable = (file) => table(file, 'Workspaces').map(({ ID }) => {
   return ID.padEnd(4) + said.padEnd(18) + (wrong.length ? 'NOT PROVEN: ' + wrong.join('; ') : documents + ' documents, ' + parts + ' of them from their parts, ' + months + ' months of billed and received');
 }).join('\n');
 
-/** The total with VAT that the open page of a quote or an order says: the largest amount that stands alone; a row of the list beside it never does. */
-export const totalIn = (words) => words.map((one) => /^€([\d,]+\.\d\d)$/.exec(one.trim())?.[1]).filter(Boolean)
-  .reduce((most, one) => Math.max(most, cents(one.replaceAll(',', ''))), 0) || null;
+/** The words of the open record among [words]: the list beside it has its rows as buttons and its sums as a group. */
+export const ownWords = (words) => words.filter((one) => !/^(button|group|checkbox|field|menuitem): /.test(one));
+
+/** The total with VAT that the open page of a quote or an order says: the largest amount of its own words. */
+export const totalIn = (words) => ownWords(words).flatMap((one) => one.match(/€[\d,]+\.\d\d/g) ?? [])
+  .reduce((most, one) => Math.max(most, cents(one.replace(/[€,]/g, ''))), 0) || null;
 
 /** The total with VAT of the invoice whose page is open and which nobody has paid yet. */
 export const invoiceTotal = (app, t) => app.amount(fixedWords(t('invoicePageOpenOf')));

@@ -3,7 +3,7 @@
 // How an office of the town sells by quote: the quote is written and sent, the answer of the customer is recorded, the
 // order is made from it, and the hours of a project are billed from its page. The amounts are those of the scenario, tax included.
 import { open } from '../walk/ways.mjs';
-import { numbersOf } from './before.mjs';
+import { doubtful, numbersOf } from './before.mjs';
 import { invoiceTotal, sameTotal, totalIn, vatInPrice } from './prices.mjs';
 import { table } from './reader.mjs';
 import { ownerOf } from './standing.mjs';
@@ -46,12 +46,25 @@ async function newNumber(app, known = new Set()) {
   return number;
 }
 
+/**
+ * The number of the quote or order that a run made for [line] and did not write down, from the list [title]: the only one of
+ * its customer that the book does not know, over [cents]. One of another amount ends the run; null where there is none.
+ */
+async function madeBefore(app, t, title, line, cents, known) {
+  await open(app, [t('uxNavSales')], t(title));
+  await app.idle();
+  const row = (await app.words()).find((words) => words.startsWith('button: ') && words.includes(line.party) && NUMBER.test(words) && !known.has(NUMBER.exec(words)[0]));
+  if (!row) return null;
+  if (!row.includes(euros(cents))) doubtful(line, '"' + row.slice('button: '.length) + '" is there');
+  return { number: NUMBER.exec(row)[0] };
+}
+
 /** Writes the quote of [line] to its customer and sends it; [asOwner] stands in for the owner's window in a test. */
 export async function sendQuote(context, { line, plan }, asOwner = ownerOf) {
   const { book, t, file } = context, offer = offerOf(file, line);
   const owner = await asOwner(context, plan);
   await book.once(line.id, {
-    look: () => { throw new Doubt(line.id + ': it is not known whether the quote was sent; look at the quotes by hand'); },
+    look: () => owner.step('looks whether the quote to "' + line.party + '" is there', (app) => madeBefore(app, t, 'quotesTitle', line, centsOf(offer), numbersOf(context, plan))),
     act: () => owner.step('offers "' + offer.text + '" to "' + line.party + '"', async (app) => {
       await open(app, [t('uxNavSales')], t('quotesTitle'));
       await app.tap(t('quotesNew'));
@@ -74,9 +87,14 @@ export async function sendQuote(context, { line, plan }, asOwner = ownerOf) {
 /** Records that the customer of [line] accepted the quote, and makes the order from it; [asOwner] is for a test. */
 export async function makeOrder(context, { line, plan }, asOwner = ownerOf) {
   const { book, t, file } = context, quote = book.of(quoteFor(file, line)).gave.number;
+  const offered = table(file, 'Calendar').find((row) => row.ID === quoteFor(file, line));
+  const due = centsOf(offerOf(file, { business: plan.id, link: offered.Link, detail: offered.Detail, qty: offered.Qty }));
   const owner = await asOwner(context, plan);
   await book.once(line.id, {
-    look: () => { throw new Doubt(line.id + ': it is not known whether the order was made; look at the quote ' + quote + ' by hand'); },
+    look: () => owner.step('looks whether the order of ' + quote + ' is there', async (app) => {
+      const there = await madeBefore(app, t, 'ordersTitle', line, due, numbersOf(context, plan));
+      return there && { ...there, quote };
+    }),
     act: () => owner.step('makes the order of the quote ' + quote, async (app) => {
       await open(app, [t('uxNavSales')], t('quotesTitle'));
       await app.tap(quote);
@@ -89,8 +107,7 @@ export async function makeOrder(context, { line, plan }, asOwner = ownerOf) {
       if (await app.has(t('orderConfirm'))) await app.tap(t('orderConfirm'));
       await app.idle();
       const number = await newNumber(app, new Set([quote, ...numbersOf(context, plan)]));
-      const offered = table(file, 'Calendar').find((row) => row.ID === quoteFor(file, line));
-      sameTotal(line, number, totalIn(await app.words()), centsOf(offerOf(file, { business: plan.id, link: offered.Link, detail: offered.Detail, qty: offered.Qty })));
+      sameTotal(line, number, totalIn(await app.words()), due);
       return { number, quote };
     }),
   });
