@@ -141,6 +141,20 @@ void main() {
     expect(_seen(tester, 'stock-variant-0-price', '16'), 1, reason: 'it follows the price of the item');
   });
 
+  testWidgets('closing without saving asks first, and nothing of the forty variants is stored', (tester) async {
+    final shop = _ShirtShop();
+    await usesOpen(tester, shop);
+    await _shirts(tester);
+    await tester.binding.handlePopRoute();
+    await settleStock(tester);
+    expect(usesKey('stock-new-item-save'), findsOneWidget); // the form is still there under the question
+    await tester.tap(usesKey('unsaved-changes-discard'));
+    await settleStock(tester);
+    expect(usesKey('stock-new-item-save'), findsNothing);
+    expect((shop.made, shop.log.isEmpty, shop.held), (0, true, null));
+    expect(find.text(usesEn.stockItemKeptUnfinished('Shirt')), findsNothing);
+  });
+
   testWidgets('the help symbol beside the values leads to the chapter about many sizes at once', (tester) async {
     await usesOpen(tester, _ShirtShop());
     await _shirts(tester);
