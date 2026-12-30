@@ -72962,9 +72962,9 @@
   "@refusalClockOff": {
     "description": "A refusal about the chosen date of a test business: Choosing a date is switched off for this business."
   },
-  "refusalClockOutside": "This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first.",
+  "refusalClockOutside": "This business has a chosen date, so nothing goes out to authorities, accounting or payment providers. Go back to real time first.",
   "@refusalClockOutside": {
-    "description": "A refusal about the chosen date of a test business: This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first."
+    "description": "A refusal about the chosen date of a test business: This business has a chosen date, so nothing goes out to authorities, accounting or payment providers. Go back to real time first."
   },
   "refusalClockReal": "A real business always has real time.",
   "@refusalClockReal": {
@@ -98995,9 +98995,22 @@
   "@systemDateRealWord": {
     "description": "The page and the banner of the chosen date of a test business: Real time"
   },
+  "systemDateReallyMade": "Really made on {moment}",
+  "@systemDateReallyMade": {
+    "description": "The chosen date of a test business: Really made on {moment}",
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
   "systemDateReset": "Back to real time",
   "@systemDateReset": {
     "description": "The page and the banner of the chosen date of a test business: Back to real time"
+  },
+  "systemDateResetAsk": "Give this business real time again? What was made on the chosen date stays.",
+  "@systemDateResetAsk": {
+    "description": "The chosen date of a test business: Give this business real time again? What was made on the chosen date stays."
   },
   "systemDateRowHint": "Choose the day it stands on, or go back to real time",
   "@systemDateRowHint": {
@@ -99031,6 +99044,10 @@
       }
     }
   },
+  "systemDateStuck": "Test businesses with a stuck day",
+  "@systemDateStuck": {
+    "description": "Heading on the Diagnostics page of the operator: Test businesses with a stuck day"
+  },
   "systemDateTakenBack": "Undone with the day",
   "@systemDateTakenBack": {
     "description": "The page and the banner of the chosen date of a test business: Undone with the day"
@@ -99055,6 +99072,27 @@
   "systemDateWasChanged": "Changed on {moment}, real time",
   "@systemDateWasChanged": {
     "description": "The page and the banner of the chosen date of a test business: Changed on {moment}, real time",
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "systemDateWasChangedBy": "Changed on {moment}, real time, by {name}",
+  "@systemDateWasChangedBy": {
+    "description": "The chosen date of a test business: Changed on {moment}, real time, by {name}",
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "systemDateWasChangedByGone": "Changed on {moment}, real time, by somebody who is not in this business now",
+  "@systemDateWasChangedByGone": {
+    "description": "The chosen date of a test business: Changed on {moment}, real time, by somebody who is not in this business now",
     "placeholders": {
       "moment": {
         "type": "String"

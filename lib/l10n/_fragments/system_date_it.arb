@@ -69,5 +69,10 @@
   "systemDateWhyInvoice": "In una fattura di questo giorno mancano dati. L’elenco delle fatture non emesse da sole li indica. Li completi, poi riprovi il giorno.",
   "systemDateWhyRule": "Una regola dell’app ha rifiutato ciò che l’attività voleva scrivere. Guardi che cosa scade quel giorno, lo modifichi, poi riprovi il giorno.",
   "systemDateWhyFault": "È un errore del server, non dei suoi dati. Riprovi il giorno; se si ferma ancora, dia il codice all’assistenza.",
-  "systemDateWillBefore": "Per i giorni prima della creazione dell’attività, gli elenchi restano vuoti e le cifre non mostrano nulla o zero."
+  "systemDateWillBefore": "Per i giorni prima della creazione dell’attività, gli elenchi restano vuoti e le cifre non mostrano nulla o zero.",
+  "systemDateWasChangedBy": "Cambiata il {moment}, ora reale, da {name}",
+  "systemDateWasChangedByGone": "Cambiata il {moment}, ora reale, da una persona che ora non è in questa attività",
+  "systemDateReallyMade": "Creato in realtà il {moment}",
+  "systemDateStuck": "Attività di prova con un giorno bloccato",
+  "systemDateResetAsk": "Riportare questa attività all’ora reale? Ciò che è stato creato alla data scelta resta."
 }

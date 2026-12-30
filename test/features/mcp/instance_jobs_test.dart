@@ -5,11 +5,14 @@
 // to copy. A database without a scheduler says what does not run; a server that does not know the jobs says so.
 import 'package:deskilo/core/demo/data/instance_repository.dart';
 import 'package:deskilo/core/instance/instance_jobs.dart';
+import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/mcp/presentation/diagnostics_screen.dart';
+import 'package:deskilo/features/workspace/domain/workspace_clock.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
@@ -83,6 +86,41 @@ String _words(WidgetTester tester, String name) =>
 
 void main() {
   final en = lookupAppLocalizations(const Locale('en'));
+
+  testWidgets('a business whose day is stuck is named with the day and the job, and leads to its page of the date', (tester) async {
+    final server = _Server()
+      ..jobsNow = _all()
+      ..stuck = [
+        const StuckBusiness(id: 'w-9', name: 'Bakery North', stopped: (day: '2027-01-31', job: 'deskilo-billing-invoices', code: 'DKT06', reason: null)),
+      ];
+    final went = <String>[];
+    final router = GoRouter(routes: [
+      GoRoute(path: '/', builder: (_, _) => const DiagnosticsScreen()),
+      GoRoute(path: '${Routes.systemDate}/:business', builder: (_, state) {
+        went.add(state.pathParameters['business']!);
+        return const Scaffold(body: Text('its page'));
+      }),
+    ]);
+    addTearDown(router.dispose);
+    await pumpApp(tester, null, router: router, size: const Size(360, 780), textScale: 2, overrides: standardTestOverrides(instance: server));
+    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(const ValueKey('diagnostics-tab-jobs')));
+    final row = find.byKey(const ValueKey('stuck-business-w-9'));
+    expect(find.descendant(of: row, matching: find.text('Bakery North')), findsOneWidget);
+    expect(find.descendant(of: row, matching: find.textContaining(en.instanceJobNameBillingInvoices)), findsOneWidget);
+    expect(find.descendant(of: row, matching: find.textContaining('2027')), findsOneWidget);
+    await _tap(tester, row);
+    expect(went, ['w-9']);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('no stuck day, or a server that does not say it: no word of it', (tester) async {
+    for (final stuck in [const <StuckBusiness>[], null]) {
+      await _open(tester, _Server()..jobsNow = _all()..stuck = stuck);
+      expect(find.text(en.systemDateStuck), findsNothing);
+      expect(find.text(en.instanceJobsNeedYou), findsOneWidget);
+    }
+  });
 
   for (final width in [390.0, 768.0, 1440.0]) {
     testWidgets('at ${width.toInt()} px: every job in words, those that need somebody first', (tester) async {

@@ -165,11 +165,42 @@ class ClockDayJob {
 }
 
 /// One change of the date, in real time.
-typedef ClockChange = ({DateTime changedAt, DateTime? before, DateTime? after});
+typedef ClockChange = ({DateTime changedAt, DateTime? before, DateTime? after, ClockChanger? by});
+
+/// Who changed the date: the name in the business, or null for somebody who is not in it.
+typedef ClockChanger = ({String? name});
+
+/// A business whose day is stuck, for the operator of the installation: its name, the day with its job, nothing else of it.
+class StuckBusiness {
+  const StuckBusiness({required this.id, required this.name, required this.stopped});
+
+  /// Reads one row of stuck_business_days_v1.
+  factory StuckBusiness.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'stuck_business_days_v1');
+    return StuckBusiness(
+      id: r.string('workspace_id'),
+      name: r.string('name'),
+      stopped: (day: r.string('day'), job: r.string('job'), code: r.stringOrNull('code'), reason: r.stringOrNull('reason')),
+    );
+  }
+
+  final String id, name;
+  final StoppedDay stopped;
+}
+
+/// What the server keeps the real moment of, beside the date of the business it is shown with.
+enum MadeRecord { invoice, order, onlinePayment, booking }
 
 /// What happened to the date of a business: the days with their jobs, and who changed it when, newest first.
 class ClockHistory {
   const ClockHistory({this.days = const [], this.changes = const []});
+
+  /// Who made the change [c]; null when the server does not say it, or knows the person without a name.
+  static ClockChanger? _by(JsonReader c) {
+    if (!c.json.containsKey('changed_by_name')) return null;
+    final name = c.stringOrNull('changed_by_name');
+    return name == '' ? null : (name: name);
+  }
 
   /// Reads the answer of workspace_clock_days_v1.
   factory ClockHistory.fromJson(Object? json) {
@@ -182,7 +213,7 @@ class ClockHistory {
             made: d.intOrNull('made'), code: d.stringOrNull('code'), counts: d.isTrue('counts'),
           )),
       changes: r.objects('changes', (c) =>
-          (changedAt: DateTime.parse(c.string('changed_at')), before: at(c.stringOrNull('chosen_before')), after: at(c.stringOrNull('chosen_after')))),
+          (changedAt: DateTime.parse(c.string('changed_at')), before: at(c.stringOrNull('chosen_before')), after: at(c.stringOrNull('chosen_after')), by: _by(c))),
     );
   }
 
@@ -200,6 +231,9 @@ abstract interface class WorkspaceClockRepository {
 
   /// The days, jobs and changes, for who may choose the date.
   Future<ClockHistory> history(String workspaceId);
+
+  /// When the [record] with this [id] was really made, whatever date the business had; null when the person may not see it.
+  Future<DateTime?> madeAt(String workspaceId, MadeRecord record, String id);
 
   /// Chooses the [local] date and time of the business. [revision] is the one that was shown.
   Future<WorkspaceClock> choose(String workspaceId, DateTime local, {required int revision, bool runs, ClockHour? hour});

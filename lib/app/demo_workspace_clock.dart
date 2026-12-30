@@ -47,12 +47,18 @@ class DemoWorkspaceClockRepository implements WorkspaceClockRepository {
   Future<ClockHistory> history(String workspaceId) async =>
       ClockHistory(days: [...?_days[workspaceId]], changes: [...?_changes[workspaceId]]);
 
+  /// Who changes the date here, for the record of it.
+  ClockChanger? by;
+
+  @override
+  Future<DateTime?> madeAt(String workspaceId, MadeRecord record, String id) async => now();
+
   @override
   Future<WorkspaceClock> choose(String workspaceId, DateTime local, {required int revision, bool runs = false, ClockHour? hour}) async {
     final before = _of(workspaceId);
     final chosen = tz.TZDateTime(_zone, local.year, local.month, local.day, local.hour, local.minute).toUtc();
     final ahead = _between(before.now, chosen);
-    _changes.putIfAbsent(workspaceId, () => []).insert(0, (changedAt: now(), before: before.chosenAt, after: chosen));
+    _changes.putIfAbsent(workspaceId, () => []).insert(0, (changedAt: now(), before: before.chosenAt, after: chosen, by: by));
     return _clocks[workspaceId] = _clock(
       workspaceId, revision: before.revision + 1, at: ahead > 0 ? before.now : chosen, chosen: chosen, runs: runs, left: ahead > 0 ? ahead : 0,
     );
@@ -74,7 +80,7 @@ class DemoWorkspaceClockRepository implements WorkspaceClockRepository {
   @override
   Future<WorkspaceClock> reset(String workspaceId, {required int revision}) async {
     final before = _of(workspaceId);
-    _changes.putIfAbsent(workspaceId, () => []).insert(0, (changedAt: now(), before: before.chosenAt, after: null));
+    _changes.putIfAbsent(workspaceId, () => []).insert(0, (changedAt: now(), before: before.chosenAt, after: null, by: by));
     return _clocks[workspaceId] = _clock(workspaceId, revision: before.revision + 1, at: now());
   }
 }

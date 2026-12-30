@@ -20,6 +20,13 @@ final List<Override> systemDateFromApp = [
     final id = ref.watch(currentWorkspaceProvider.select((w) => w.value?.id));
     return id != null && (ref.watch(workspaceClockProvider(id)).value?.clock.revision ?? 0) > 0;
   }),
+  businessTimeKnownProvider.overrideWith((ref) {
+    final (loading, id, test) = ref.watch(
+      currentWorkspaceProvider.select((w) => (!w.hasValue && !w.hasError, w.value?.id, w.value?.isDevelopment ?? false)),
+    );
+    if (loading) return false;
+    return id == null || !test || ref.watch(workspaceClockProvider(id).select((c) => c.hasValue || c.hasError));
+  }),
   clockOfProvider.overrideWith((ref, workspaceId) {
     final real = ref.watch(realClockProvider), heard = ref.watch(workspaceClockProvider(workspaceId)).value;
     final moment = heard == null ? null : businessMomentOf(heard.clock, heard.heard);

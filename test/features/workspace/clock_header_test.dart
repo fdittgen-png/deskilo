@@ -2,6 +2,7 @@
 //
 // Which calls say the date in view: those made with a test business selected, never those with a real one.
 import 'package:deskilo/core/backend/business_date_gate.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/backend/context_client_providers.dart';
 import 'package:deskilo/core/backend/own_writes.dart';
 import 'package:deskilo/features/workspace/application/system_date_commands.dart';
@@ -37,12 +38,17 @@ class _Clocks implements WorkspaceClockRepository {
   Future<WorkspaceClock> read(String id) async {
     asked.add(id);
     if (down) throw const PostgrestException(message: 'down', code: '57014');
-    return WorkspaceClock(workspaceId: id, revision: revisions[id] ?? 0, timezone: 'Europe/Paris', now: kTestNow, realNow: kTestNow);
+    return WorkspaceClock(workspaceId: id, revision: revisions[id] ?? 0, timezone: 'Europe/Paris', now: kTestNow, realNow: kTestNow, chosenAt: chosen);
   }
 
   /// Three days wait after a choice; each day that runs is a change of the date, as on the server.
   int left = 0;
   void Function()? onDay;
+
+  /// The date somebody chose, and what each choice of this device was sent with.
+  DateTime? chosen;
+  final sent = <int>[];
+  void Function()? onChoice;
 
   /// Told when the days of a date are read.
   void Function()? onHistory;
@@ -59,7 +65,10 @@ class _Clocks implements WorkspaceClockRepository {
   }
 
   @override
-  Future<WorkspaceClock> choose(String id, DateTime local, {required int revision, bool runs = false, ClockHour? hour}) {
+  Future<WorkspaceClock> choose(String id, DateTime local, {required int revision, bool runs = false, ClockHour? hour}) async {
+    sent.add(revision);
+    onChoice?.call();
+    if (revision != (revisions[id] ?? 0)) throw const PostgrestException(message: 'changed meanwhile', code: DkCode.dkt03);
     left = 3;
     return _changed(id);
   }
@@ -78,11 +87,13 @@ class _Clocks implements WorkspaceClockRepository {
 void main() {
   late Workspace selected;
   late List<Member> mine;
+  late bool operator;
   late _Clocks clocks;
   late SupabaseClient client;
   late ProviderContainer container;
   setUp(() {
     selected = _real;
+    operator = false;
     mine = [_me('a'), _me('b')];
     clocks = _Clocks();
     client = SupabaseClient('https://host.example', 'key', authOptions: const AuthClientOptions(autoRefreshToken: false));
@@ -93,6 +104,7 @@ void main() {
         workspaceClockRepositoryProvider.overrideWithValue(clocks),
         myWorkspacesProvider.overrideWith((ref) async => [_real, _test('a'), _test('b')]),
         currentWorkspaceProvider.overrideWith((ref) async => selected),
+        isPlatformOwnerProvider.overrideWith((ref) async => operator),
         myMembershipsProvider.overrideWith((ref) async => mine),
         myMemberProvider.overrideWith((ref) async {
           final open = await ref.watch(currentWorkspaceProvider.future);
@@ -152,6 +164,34 @@ void main() {
     container.listen(systemDateCommandsProvider('a'), (_, _) {});
     await container.read(systemDateCommandsProvider('a').notifier).choose(DateTime(2027), revision: 1, runs: false);
     expect(said, ['a:2', 'a:3', 'a:4']);
+  });
+
+  test('a day the server ran by itself since the page was read does not refuse the choice; a date somebody else chose does', () async {
+    clocks
+      ..revisions['a'] = 1
+      ..chosen = kTestNow;
+    await saidIn(_test('a'));
+    final said = <String?>[], commands = container.read(systemDateCommandsProvider('a').notifier);
+    clocks
+      ..onChoice = (() => said.add(client.rest.headers[clockHeader]))
+      ..revisions['a'] = 2;
+    await commands.choose(kTestNow, revision: 1, runs: false);
+    expect((clocks.sent, said), ([1, 2], ['a:1', 'a:2']));
+    clocks
+      ..chosen = kTestNow.add(const Duration(days: 1))
+      ..revisions['a'] = 9;
+    final known = container.read(workspaceClockProvider('a')).value!.clock.revision;
+    await expectLater(commands.choose(kTestNow, revision: known, runs: false), throwsA(isA<PostgrestException>()));
+    expect(clocks.sent.last, known, reason: 'it is not sent again over the date of somebody else');
+  });
+
+  test('the operator of the installation reads the date of a business that is not theirs, nobody else asks for it', () async {
+    await saidIn(_real);
+    expect(await container.read(workspaceClockProvider('stuck').future), isNull);
+    expect(clocks.asked, isEmpty);
+    operator = true;
+    container.invalidate(isPlatformOwnerProvider);
+    expect((await container.read(workspaceClockProvider('stuck').future))?.clock.workspaceId, 'stuck');
   });
 
   test('the clock is read again when choosing a date is switched on', () async {

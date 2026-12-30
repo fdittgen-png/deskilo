@@ -69,5 +69,10 @@
   "systemDateWhyInvoice": "Faltan datos en una factura de este día. La lista de facturas no emitidas automáticamente los indica. Complételos y vuelva a intentar el día.",
   "systemDateWhyRule": "Una regla de la aplicación rechazó lo que la tarea quería escribir. Mire lo que vence ese día, cámbielo y vuelva a intentar el día.",
   "systemDateWhyFault": "Es un fallo del servidor, no de sus datos. Vuelva a intentar el día; si se detiene otra vez, dé el código al soporte.",
-  "systemDateWillBefore": "Para los días anteriores a la creación del negocio, las listas quedan vacías y las cifras no muestran nada o cero."
+  "systemDateWillBefore": "Para los días anteriores a la creación del negocio, las listas quedan vacías y las cifras no muestran nada o cero.",
+  "systemDateWasChangedBy": "Cambiada el {moment}, hora real, por {name}",
+  "systemDateWasChangedByGone": "Cambiada el {moment}, hora real, por alguien que ahora no está en este negocio",
+  "systemDateReallyMade": "Creado en realidad el {moment}",
+  "systemDateStuck": "Negocios de prueba con un día detenido",
+  "systemDateResetAsk": "¿Devolver la hora real a este negocio? Lo creado en la fecha elegida se queda."
 }

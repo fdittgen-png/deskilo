@@ -30,6 +30,7 @@ import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/page_more_menu.dart';
 import '../../../../core/ui/kit/record_actions.dart';
 import '../../../../core/ui/kit/record_pane_bar.dart';
+import '../../../workspace/presentation/widgets/real_moment_line.dart';
 import '../../application/customer_order_commands.dart';
 import '../../application/deliver_and_invoice.dart';
 import '../../domain/business_link.dart';
@@ -483,6 +484,7 @@ class _Content extends ConsumerWidget {
             invoiceId: order.invoice?.id,
             onDelivery: _delivered != null && MoneyViewData.gates(ref).goodsDeliveryOn ? deliveries.show : null,
           ),
+          RealMomentLine.order(workspaceId: workspaceId, id: order.id),
           // #4623 — the confirmation the customer receives, once the order was confirmed
           if (orderDocumentRevision(order) != null && order.status != OrderStatus.cancelled) ...[
             const SizedBox(height: AppSpacing.md),

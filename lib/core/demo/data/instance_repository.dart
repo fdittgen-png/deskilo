@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../../features/workspace/domain/instance_responsibles.dart';
 import '../../../features/workspace/domain/instance_trace_report.dart';
 import '../../../features/workspace/domain/instance_trace_timings.dart';
+import '../../../features/workspace/domain/workspace_clock.dart' show StuckBusiness;
 import '../../codes/dk_code.dart';
 import '../../links/demo_moved_business.dart';
 import '../../settings/setting_defaults.g.dart';
@@ -100,6 +101,12 @@ class FakeInstanceRepository implements InstanceRepository {
 
   @override
   Future<InstallationJobs?> jobs() async => jobsNow;
+
+  /// The businesses whose day is stuck; null stands for a server that does not say it yet.
+  List<StuckBusiness>? stuck = const [];
+
+  @override
+  Future<List<StuckBusiness>?> stuckBusinesses() async => stuck;
 
   /// The other servers this one names; null stands for a server that has no such list yet.
   LinkedServers? linked = const LinkedServers(

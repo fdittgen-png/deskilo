@@ -7,6 +7,7 @@ import '../../../core/trace/trace_logger.dart';
 import '../domain/instance_responsibles.dart';
 import '../domain/instance_trace_report.dart';
 import '../domain/instance_trace_timings.dart';
+import '../domain/workspace_clock.dart' show StuckBusiness;
 
 /// #1829 — the instance owner and their delegates (0314). A server older
 /// than 0314 answers "nobody is named" and refuses every change, never an
@@ -111,6 +112,13 @@ class SupabaseInstanceRepository implements InstanceRepository {
 
   @override
   Future<InstallationJobs?> jobs() => _call('instance_jobs_v1', InstallationJobs.fromJson, null);
+
+  @override
+  Future<List<StuckBusiness>?> stuckBusinesses() => _call(
+    'stuck_business_days_v1',
+    (j) => [for (final row in (j as List?) ?? const []) StuckBusiness.fromJson(row)],
+    null,
+  );
 
   @override
   Future<LinkedServers?> linkedServers() => _call('instance_linked_servers_v1', LinkedServers.fromJson, null);

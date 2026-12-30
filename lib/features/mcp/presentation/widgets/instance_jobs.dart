@@ -2,7 +2,7 @@
 //
 // The Diagnostics page's fourth tab: the jobs of the installation. Each says in plain words what it does, when it last ran, what
 // it did and which records are stuck, those that need somebody first. A database without a scheduler says what does not
-// run by itself. The server refuses anyone but its operator; no business and no person is named.
+// run by itself. The server refuses anyone but its operator; no person is named, and a business only where its chosen date is stuck.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -18,6 +18,7 @@ import '../../../../core/ui/help_row.dart';
 import '../../../../core/ui/kit/copy_value.dart';
 import '../../../../core/ui/labeled_rows.dart';
 import '../../../workspace/providers/instance_providers.dart';
+import 'stuck_businesses.dart';
 
 /// The tab: the jobs as they are read, or why there are none.
 class InstanceJobsTab extends ConsumerWidget {
@@ -39,6 +40,7 @@ class InstanceJobsTab extends ConsumerWidget {
               anchor: HelpAnchor.advancedJobs,
             ),
             const SizedBox(height: AppSpacing.lg),
+            const StuckBusinesses(),
             AsyncReadBody<InstallationJobs?>.part(
               value: ref.watch(instanceJobsProvider),
               onRetry: () => ref.invalidate(instanceJobsProvider),

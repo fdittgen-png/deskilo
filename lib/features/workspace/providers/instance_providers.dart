@@ -13,6 +13,7 @@ import '../domain/installation_features.dart';
 import '../domain/instance_responsibles.dart';
 import '../domain/instance_trace_report.dart';
 import '../domain/instance_trace_timings.dart';
+import '../domain/workspace_clock.dart' show StuckBusiness;
 import '../domain/workspace_feature.dart';
 
 part 'instance_providers.g.dart';
@@ -72,6 +73,13 @@ final instanceJobsProvider = FutureProvider.autoDispose<InstallationJobs?>(
   (ref) => ref.watch(instanceRepositoryProvider).jobs(),
   retry: (_, _) => null,
   name: 'instanceJobsProvider',
+);
+
+/// The businesses whose chosen date is stuck on a day, for the operator of the installation; null from an older server.
+final stuckBusinessesProvider = FutureProvider.autoDispose<List<StuckBusiness>?>(
+  (ref) => ref.watch(instanceRepositoryProvider).stuckBusinesses(),
+  retry: (_, _) => null,
+  name: 'stuckBusinessesProvider',
 );
 
 /// The other servers this one names, for its operator; null from a server that has no such list yet.

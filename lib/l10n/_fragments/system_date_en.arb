@@ -346,5 +346,43 @@
   "systemDateWillBefore": "For the days before the business was created, lists stay empty and figures show nothing or zero.",
   "@systemDateWillBefore": {
     "description": "The page of the chosen date of a test business, under what will happen, when an earlier date is picked."
+  },
+  "systemDateWasChangedBy": "Changed on {moment}, real time, by {name}",
+  "@systemDateWasChangedBy": {
+    "description": "The chosen date of a test business: Changed on {moment}, real time, by {name}",
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "systemDateWasChangedByGone": "Changed on {moment}, real time, by somebody who is not in this business now",
+  "@systemDateWasChangedByGone": {
+    "description": "The chosen date of a test business: Changed on {moment}, real time, by somebody who is not in this business now",
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "systemDateReallyMade": "Really made on {moment}",
+  "@systemDateReallyMade": {
+    "description": "The chosen date of a test business: Really made on {moment}",
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "systemDateStuck": "Test businesses with a stuck day",
+  "@systemDateStuck": {
+    "description": "Heading on the Diagnostics page of the operator: Test businesses with a stuck day"
+  },
+  "systemDateResetAsk": "Give this business real time again? What was made on the chosen date stays.",
+  "@systemDateResetAsk": {
+    "description": "The chosen date of a test business: Give this business real time again? What was made on the chosen date stays."
   }
 }

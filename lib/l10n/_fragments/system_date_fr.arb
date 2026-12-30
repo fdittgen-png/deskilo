@@ -69,5 +69,10 @@
   "systemDateWhyInvoice": "Il manque des informations sur une facture de cette journée. La liste des factures non émises automatiquement les indique. Complétez-les, puis relancez la journée.",
   "systemDateWhyRule": "Une règle de l’application a refusé ce que la tâche voulait écrire. Regardez ce qui est dû ce jour-là, modifiez-le, puis relancez la journée.",
   "systemDateWhyFault": "C’est une erreur du serveur, pas de vos données. Relancez la journée ; si elle s’arrête encore, donnez le code au support.",
-  "systemDateWillBefore": "Pour les jours d’avant la création de l’entreprise, les listes restent vides et les chiffres n’indiquent rien ou zéro."
+  "systemDateWillBefore": "Pour les jours d’avant la création de l’entreprise, les listes restent vides et les chiffres n’indiquent rien ou zéro.",
+  "systemDateWasChangedBy": "Changée le {moment}, heure réelle, par {name}",
+  "systemDateWasChangedByGone": "Changée le {moment}, heure réelle, par une personne qui n’est pas dans cette entreprise aujourd’hui",
+  "systemDateReallyMade": "Créé en réalité le {moment}",
+  "systemDateStuck": "Entreprises de test avec une journée bloquée",
+  "systemDateResetAsk": "Redonner l’heure réelle à cette entreprise ? Ce qui a été créé à la date choisie reste."
 }

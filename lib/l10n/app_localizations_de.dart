@@ -55365,7 +55365,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get refusalClockOutside =>
-      'Dieser Betrieb hat ein gewähltes Datum. Deshalb geht nichts an Behörden oder die Buchhaltung. Kehren Sie zuerst zur echten Zeit zurück.';
+      'Dieser Betrieb hat ein gewähltes Datum. Deshalb geht nichts an Behörden, die Buchhaltung oder Zahlungsanbieter. Kehren Sie zuerst zur echten Zeit zurück.';
 
   @override
   String get refusalClockReal => 'Ein echter Betrieb hat immer die echte Zeit.';
@@ -76037,7 +76037,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get systemDateRealWord => 'Echte Zeit';
 
   @override
+  String systemDateReallyMade(String moment) {
+    return 'Wirklich erstellt am $moment';
+  }
+
+  @override
   String get systemDateReset => 'Zurück zur echten Zeit';
+
+  @override
+  String get systemDateResetAsk =>
+      'Diesem Betrieb wieder die echte Zeit geben? Was am gewählten Datum erstellt wurde, bleibt.';
 
   @override
   String get systemDateRowHint =>
@@ -76060,6 +76069,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String systemDateStopped(String day, String job) {
     return 'Der $day konnte nicht beendet werden. Diese Aufgabe hielt an: $job. Der Betrieb steht auf dem Tag davor, und nichts von jenem Tag blieb. Beheben Sie die Ursache und versuchen Sie den Tag noch einmal.';
   }
+
+  @override
+  String get systemDateStuck => 'Testbetriebe mit einem angehaltenen Tag';
 
   @override
   String get systemDateTakenBack => 'Mit dem Tag zurückgenommen';
@@ -76085,6 +76097,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String systemDateWasChanged(String moment) {
     return 'Geändert am $moment, echte Zeit';
+  }
+
+  @override
+  String systemDateWasChangedBy(String moment, String name) {
+    return 'Geändert am $moment, echte Zeit, von $name';
+  }
+
+  @override
+  String systemDateWasChangedByGone(String moment) {
+    return 'Geändert am $moment, echte Zeit, von jemandem, der jetzt nicht in diesem Betrieb ist';
   }
 
   @override

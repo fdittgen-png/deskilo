@@ -69,5 +69,10 @@
   "systemDateWhyInvoice": "Auf einer Rechnung dieses Tages fehlen Angaben. Die Liste der nicht von selbst ausgestellten Rechnungen nennt sie. Ergänzen Sie sie und versuchen Sie den Tag dann noch einmal.",
   "systemDateWhyRule": "Eine Regel der App hat abgelehnt, was die Aufgabe schreiben wollte. Sehen Sie nach, was an diesem Tag fällig ist, ändern Sie es und versuchen Sie den Tag dann noch einmal.",
   "systemDateWhyFault": "Das ist ein Fehler des Servers, nicht Ihrer Daten. Versuchen Sie den Tag noch einmal. Hält er wieder an, geben Sie den Code dem Support.",
-  "systemDateWillBefore": "Für die Tage, bevor der Betrieb angelegt wurde, bleiben Listen leer, und Zahlen zeigen nichts oder null."
+  "systemDateWillBefore": "Für die Tage, bevor der Betrieb angelegt wurde, bleiben Listen leer, und Zahlen zeigen nichts oder null.",
+  "systemDateWasChangedBy": "Geändert am {moment}, echte Zeit, von {name}",
+  "systemDateWasChangedByGone": "Geändert am {moment}, echte Zeit, von jemandem, der jetzt nicht in diesem Betrieb ist",
+  "systemDateReallyMade": "Wirklich erstellt am {moment}",
+  "systemDateStuck": "Testbetriebe mit einem angehaltenen Tag",
+  "systemDateResetAsk": "Diesem Betrieb wieder die echte Zeit geben? Was am gewählten Datum erstellt wurde, bleibt."
 }

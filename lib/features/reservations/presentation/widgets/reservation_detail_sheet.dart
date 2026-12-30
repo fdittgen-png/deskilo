@@ -16,6 +16,7 @@ import '../../../events/presentation/widgets/event_validation_trail.dart';
 import '../../../plan/domain/seat_context.dart';
 import '../../../plan/presentation/widgets/seat_accessory_row.dart';
 import '../../../plan/providers/seat_context_providers.dart';
+import '../../../workspace/presentation/widgets/real_moment_line.dart';
 import '../../application/bound_reservation.dart';
 import '../../domain/own_booking_removal.dart';
 import '../../domain/reservation.dart';
@@ -159,6 +160,7 @@ class _ReservationDetailSheetState
             ),
             if (!mine) BookingHolderLine(memberId: r.memberId),
             ReservationStatusNote(reservation: r, now: now),
+            RealMomentLine.booking(workspaceId: r.workspaceId, id: r.id),
             if (seatId != null) SeatAccessoryRow(seatId: seatId),
             const SizedBox(height: AppSpacing.lg),
             FilledButton.icon(

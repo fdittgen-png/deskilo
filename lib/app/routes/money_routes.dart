@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/list_detail_route.dart';
 import '../../core/ui/unsaved_changes_guard.dart' show LeaveGuards;
+import '../../core/ui/with_business_time.dart';
 import '../../features/money/application/arrived_accounting_sign_in.dart';
 import '../../features/money/domain/accounting_sign_in_return.dart';
 import '../../features/money/domain/invoicing_wizard.dart';
@@ -169,9 +170,10 @@ List<RouteBase> _invoicingRoutes(RouteEnv env) {
           to: '/money',
         ),
       ),
-      builder: (context, state) => InvoicingWizardScreen(
-        initialRun: WizardRun.values
-            .asNameMap()[state.uri.queryParameters['run'] ?? ''],
+      builder: (context, state) => WithBusinessTime(
+        child: InvoicingWizardScreen(
+          initialRun: WizardRun.values.asNameMap()[state.uri.queryParameters['run'] ?? ''],
+        ),
       ),
     ),
     // #4165 — a standalone customer invoice: customer, lines, preview, issue.
@@ -250,9 +252,11 @@ List<RouteBase> _financeRoutes(RouteEnv env) {
           to: '/money',
         ),
       ),
-      builder: (context, state) => WorkspaceStatusScreen(
-        from: state.uri.queryParameters['from'],
-        to: state.uri.queryParameters['to'],
+      builder: (context, state) => WithBusinessTime(
+        child: WorkspaceStatusScreen(
+          from: state.uri.queryParameters['from'],
+          to: state.uri.queryParameters['to'],
+        ),
       ),
     ),
     // The two assistants the invoices screen opens over itself:
@@ -283,7 +287,7 @@ List<RouteBase> _financeRoutes(RouteEnv env) {
           to: '/money',
         ),
       ),
-      builder: (context, state) => const RepartitionWizardScreen(),
+      builder: (context, state) => const WithBusinessTime(child: RepartitionWizardScreen()),
     ),
     // The workspace's legal identity (0069) — owner-only, and only
     // where invoices exist at all.
