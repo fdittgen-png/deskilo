@@ -6405,7 +6405,7 @@ routine public.counter_dsfinvk_transfer_tse(p_workspace_id uuid, p_request_id uu
 routine public.counter_evidence_record_v1(p_workspace_id uuid, p_till_id uuid, p_kind text, p_reference text, p_release text, p_valid_until date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:166f6e77d027
 routine public.counter_exemption_grant_v1(p_workspace_id uuid, p_basis text, p_expires_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b02cc268ca43
 routine public.counter_finance_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:95d8874f4ca3
-routine public.counter_frozen_guard() -> trigger | function | invoker | volatile | exec:service_role | body:d4d484750fba
+routine public.counter_frozen_guard() -> trigger | function | invoker | volatile | exec:service_role | body:33b5480becf5
 routine public.counter_give_back_refusal(p_receipt counter_receipts, p_finish jsonb) -> jsonb | function | definer | stable | exec:service_role | body:5fe04d6950fb
 routine public.counter_goods_leave_paid(p_workspace_id uuid, p_me uuid, p_request_id uuid, p_receipt_id uuid, p_till_id uuid, p_lines jsonb) -> void | function | definer | volatile | exec:service_role | body:8b9846d12a84
 routine public.counter_goods_move(p_workspace_id uuid, p_me uuid, p_request_id uuid, p_receipt_id uuid, p_plan jsonb) -> void | function | definer | volatile | exec:service_role | body:6290e20fc9af

@@ -3,7 +3,7 @@
 -- back: what is refused before the card, each change between card and receipt, the goods to be counted, the two ways out
 -- of a hanging receipt, the terminal's answer twice or late. Rolled back.
 begin;
-select plan(56);
+select plan(58);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -253,6 +253,9 @@ select set_config('t.h', pg_temp.paid(20, pg_temp.goodsline(307, '1'))::text, fa
 select is(pg_temp.hang(1, current_setting('t.h')::uuid) || ' / ' || pg_temp.hang(2, current_setting('t.h')::uuid), 'draft 500 finish open back open / draft 500 finish open back DKN01', 'a hanging receipt shows both ways, and to a cashier who may not give money back why one is closed');
 select is(pg_temp.held(307) || ' ' || (select state from public.counter_receipts where id = current_setting('t.h')::uuid), '2 draft', 'reading it changes nothing');
 select is(left(pg_temp.end_it(2, 6010, current_setting('t.h')::uuid, 'slip 1'), 9) || ' ' || left(pg_temp.end_it(1, 6011, current_setting('t.h')::uuid, ' '), 9), 'ERR DKN01 ERR DKL02', 'giving back is for who may give money back, and names a reference');
+select is((select string_agg(pg_temp.look(format('update public.counter_tenders set %s where receipt_id = %L returning id', x.what, current_setting('t.h'))), ' ' order by x.n)
+             from (values (1, 'given_back_at = now()'), (2, format('given_back_by_member_id = %L', pg_temp.u(201))), (3, 'given_back_ref = ''y''')) x(n, what)),
+  'ERR DKL03 ERR DKL03 ERR DKL03', 'when, by whom and the reference are recorded together or not at all');
 select set_config('t.e', pg_temp.end_it(1, 6012, current_setting('t.h')::uuid, 'slip 77'), false);
 select is(pg_temp.f(current_setting('t.e'), 'state') || ' ' || pg_temp.f(current_setting('t.e'), 'given_back_minor') || ' ' || pg_temp.f(current_setting('t.e'), 'recorded_only'), 'ended 500 true', 'the draft is ended, and the answer says it only recorded it');
 select is(pg_temp.look(format('select given_back_ref || '' '' || (given_back_by_member_id = %L) || '' '' || (given_back_at is not null) from public.counter_tenders where receipt_id = %L', pg_temp.u(201), current_setting('t.h'))), 'slip 77 true true', 'by whom, when and with which reference');
@@ -269,6 +272,8 @@ select is(pg_temp.hang(1, current_setting('t.s')::uuid) || ' ' || left(pg_temp.d
 -- an answer that arrives after the receipt was ended
 select set_config('t.l', pg_temp.f(pg_temp.draft(1, 101, 6030, null, null, '{"lines": [' || pg_temp.line('Haircut', '1', '12.00') || ']}'), 'receipt_id'), false);
 select set_config('t.t1', pg_temp.f(pg_temp.treq(1, 6031, current_setting('t.l')::uuid, 500), 'tender_id'), false);
+select is(pg_temp.look(format('update public.counter_tenders set state = ''accepted'', given_back_at = now(), given_back_by_member_id = %L, given_back_ref = ''y'' where id = %L returning id', pg_temp.u(201), current_setting('t.t1'))),
+  'ERR DKL03', 'a card is not accepted and given back in one write');
 select is(left(pg_temp.tres(1, 6032, current_setting('t.t1')::uuid, 'accepted'), 1), '{', 'the first card of two is accepted');
 select set_config('t.t2', pg_temp.f(pg_temp.treq(1, 6033, current_setting('t.l')::uuid, 700), 'tender_id'), false);
 select is(pg_temp.hang(1, current_setting('t.l')::uuid), 'draft 500 finish DKL06 back open', 'while the second card is asked the sale waits for it');
