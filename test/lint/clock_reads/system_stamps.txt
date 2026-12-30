@@ -39,7 +39,6 @@ counter_journal_unsigned_v1 | 1 | -
 counter_selling_place | 1 | -
 counter_tse_lifecycle_v1 | 1 | -
 counter_tse_registration_v1 | 3 | -
-counter_tse_sweep_v1 | 2 | -
 counter_tse_units | 1 | -
 customer_order_advances | 1 | -
 customer_orders_v1 | 1 | -

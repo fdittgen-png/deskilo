@@ -4,6 +4,8 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
+import 'order_collective.dart';
+
 /// One deposit invoice that stands on an order.
 @immutable
 class OrderDeposit {
@@ -16,6 +18,7 @@ class OrderDeposit {
     this.givenUpMinor = 0,
     this.fromPayment = false,
     this.askedOn,
+    this.collective,
   });
 
   /// Reads one entry of the payment's `deposits`.
@@ -28,6 +31,7 @@ class OrderDeposit {
     givenUpMinor: r.intOrNull('given_up_minor') ?? 0,
     fromPayment: r.isTrue('from_payment'),
     askedOn: r.dateTimeOrNull('asked_on'),
+    collective: OrderCollective.maybeFromJson(r.objectOrNull('collective')),
   );
 
   final String invoiceId;
@@ -46,6 +50,9 @@ class OrderDeposit {
   /// Whether a payment made it; otherwise it was asked before the money.
   final bool fromPayment;
   final DateTime? askedOn;
+
+  /// The collective invoice it was taken into, where its money is recorded; null while it stands alone.
+  final OrderCollective? collective;
 
   /// Whether money is still owed on it: a payment then belongs to this invoice.
   bool get unpaid => dueMinor > 0;

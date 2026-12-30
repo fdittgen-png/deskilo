@@ -99,7 +99,7 @@
   "@accessRuleReservations": {
     "description": "#718/#719 - calendar hub"
   },
-  "accessRuleEvents": "Vous, le membre qui a agi, et les admins.",
+  "accessRuleEvents": "Vous, la personne qui a agi, celles dont le rôle montre ce type d'événement et celles qui en décident.",
   "@accessRuleEvents": {
     "description": "#718/#719 - calendar hub"
   },

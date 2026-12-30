@@ -342,7 +342,8 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get accessRuleEvents => 'Sie, das handelnde Mitglied und die Admins.';
+  String get accessRuleEvents =>
+      'Sie, die handelnde Person, alle, deren Rolle diese Art von Ereignis zeigt, und alle, die darüber entscheiden.';
 
   @override
   String accessRuleManagedProfile(String people) {
@@ -16904,6 +16905,15 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String depositInCollective(String number) {
+    return 'Diese Anzahlungsrechnung steckt in der Sammelrechnung $number. Die Zahlung wird dort verlangt und erfasst.';
+  }
+
+  @override
+  String get depositInCollectiveUnnamed =>
+      'Diese Anzahlungsrechnung steckt in einer Sammelrechnung. Die Zahlung wird dort verlangt und erfasst.';
+
+  @override
   String get deskCustomerBookingCancelled => 'Storniert';
 
   @override
@@ -30088,6 +30098,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get instanceJobKindNoticeDelivery =>
       'Zustellung einer Nachricht zu einem Kurs';
+
+  @override
+  String get instanceJobKindPass => 'Karte für Kurse';
 
   @override
   String get instanceJobKindPerson => 'Konto';
@@ -43806,6 +43819,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderHistoryTitle => 'Verlauf';
 
   @override
+  String orderInCollective(String number) {
+    return 'Die Rechnung steckt in der Sammelrechnung $number. Die Zahlung wird dort verlangt und erfasst.';
+  }
+
+  @override
+  String get orderInCollectiveUnnamed =>
+      'Die Rechnung steckt in einer Sammelrechnung. Die Zahlung wird dort verlangt und erfasst.';
+
+  @override
   String orderIncomplete(String missing) {
     return 'Der Auftrag ist noch nicht vollständig: $missing.';
   }
@@ -43902,6 +43924,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderPaymentBack => 'Zurück zum Auftrag';
 
   @override
+  String orderPaymentCollected(String number) {
+    return 'Die Rechnung dieses Auftrags steckt in der Sammelrechnung $number. Erfassen Sie die Zahlung dort.';
+  }
+
+  @override
+  String get orderPaymentCollectedUnnamed =>
+      'Die Rechnung dieses Auftrags steckt in einer Sammelrechnung. Erfassen Sie die Zahlung dort.';
+
+  @override
   String orderPaymentGivenUp(String paid, String givenUp) {
     return '$paid bezahlt, $givenUp erlassen';
   }
@@ -43927,6 +43958,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get orderPaymentNotRecorded => 'Die Zahlung wurde nicht erfasst.';
+
+  @override
+  String get orderPaymentPartly => 'Teilweise bezahlt';
+
+  @override
+  String get orderPaymentPartlyGivenUp =>
+      'Teilweise bezahlt, der Rest erlassen';
 
   @override
   String orderPaymentUnpaid(String amount) {
