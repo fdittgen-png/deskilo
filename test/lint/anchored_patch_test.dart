@@ -653,7 +653,7 @@ const _patchCeiling = 2;
 /// #4397 -- the functions past [_patchCeiling] when the ceiling came in, with their count then. A count may only fall; an entry that
 /// falls to the ceiling leaves the list. A NEW patch of one of these restates it instead (from the live definition).
 const _overPatchCeiling = <String, int>{
-  // 1549 patches buy_package (no price, no purchase) and sell_credit (no charge of zero) once more, one place each, for
+  // 1551 patches buy_package (no price, no purchase) and sell_credit (no charge of zero) once more, one place each, for
   // the reason below: their refusals stay as the apps in use read them.
   // 1428 patches these five, and settle_invoices below, once more: one word each, the server's day for the business's.
   // Restated whole they would have to refuse with codes of their own (refusal_codes_test), and the apps in use read
