@@ -16967,6 +16967,48 @@ class AppLocalizationsEn extends AppLocalizations {
       'This deposit invoice is in a collective invoice. The payment is asked and recorded there.';
 
   @override
+  String get designMovedChoose =>
+      'Choose one of the two versions for each entry first.';
+
+  @override
+  String designMovedInLanguage(String name, String language) {
+    return '$name, $language';
+  }
+
+  @override
+  String get designMovedIntro =>
+      'Nothing is saved yet. Choose which version stands.';
+
+  @override
+  String get designMovedLook => 'Look at the other version';
+
+  @override
+  String get designMovedMine => 'Take mine';
+
+  @override
+  String designMovedOther(String value) {
+    return 'The other version: $value';
+  }
+
+  @override
+  String get designMovedSubmit => 'Save this way';
+
+  @override
+  String get designMovedTaken =>
+      'Saved. The other version is on the page now; Undo brings yours back.';
+
+  @override
+  String designMovedText(String key) {
+    return 'Text “$key”';
+  }
+
+  @override
+  String get designMovedTheirs => 'Take theirs';
+
+  @override
+  String get designMovedUnknown => 'It has changed since you opened this page.';
+
+  @override
   String get deskCustomerBookingCancelled => 'Cancelled';
 
   @override
@@ -67697,6 +67739,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get setupGrowDocumentsOwn =>
       'Your invoices are printed with your own design.';
+
+  @override
+  String setupGrowDocumentsReplacedBy(String name, String date) {
+    return 'It replaced the design that $name saved on $date.';
+  }
+
+  @override
+  String get setupGrowDocumentsReplacedOther =>
+      'It replaced a design that was saved while this page was open.';
 
   @override
   String get setupGrowDocumentsReplaces =>

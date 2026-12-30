@@ -73,7 +73,7 @@ const Map<WorkspaceFeature, WhenOff> whenOffSpace = {
     'the workbook of all data and the analyses as a table',
   ),
   WorkspaceFeature.invoicePdfTemplate: Refuses(
-    ['set_invoice_pdf_template'],
+    ['set_invoice_pdf_template', 'set_invoice_pdf_template_v2'],
     "the owner's words before and after the lines of an invoice",
   ),
   WorkspaceFeature.invoiceAddressWindow: ShownNoMore('the place of the recipient where a window envelope shows it'),

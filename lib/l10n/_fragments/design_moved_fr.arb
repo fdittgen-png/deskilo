@@ -1,0 +1,16 @@
+{
+  "@@locale": "fr",
+  "designMovedIntro": "Rien n’est encore enregistré. Choisissez la version à garder.",
+  "designMovedInLanguage": "{name}, {language}",
+  "designMovedText": "Texte « {key} »",
+  "designMovedUnknown": "Ceci a changé depuis que vous avez ouvert cette page.",
+  "designMovedLook": "Voir l’autre version",
+  "designMovedOther": "L’autre version : {value}",
+  "designMovedMine": "Prendre la mienne",
+  "designMovedTheirs": "Prendre l’autre",
+  "designMovedSubmit": "Enregistrer ainsi",
+  "designMovedChoose": "Choisissez d’abord l’une des deux versions pour chaque élément.",
+  "designMovedTaken": "Enregistré. L’autre version est maintenant sur la page ; « Annuler » rétablit la vôtre.",
+  "setupGrowDocumentsReplacedBy": "Il a remplacé la mise en page que {name} a enregistrée le {date}.",
+  "setupGrowDocumentsReplacedOther": "Il a remplacé une mise en page enregistrée pendant que cette page était ouverte."
+}

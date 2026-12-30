@@ -27,6 +27,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
 import '../../workspace/domain/workspace_repository.dart';
 import '../domain/accounting_journals.dart';
 import '../domain/address_window.dart';
+import '../domain/design_part.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/report_template_repository.dart';
 import '../domain/tax_reporting_repository.dart';
@@ -71,7 +72,8 @@ class LegalIdentity {
   /// written. A moved window goes into the designs as they are stored now
   /// ([SaveDesigns]), so a design saved from the report editor while the
   /// page was open stays. A null window in the request follows the country,
-  /// and clears a stored one.
+  /// and clears a stored one. When somebody else moved the window since the
+  /// page showed it, a ValuesChangedMeanwhile says so and nothing is saved.
   ///
   /// A business that has no VAT rate gets [usualRates], whatever it answers:
   /// one that charges no VAT still buys with VAT.
@@ -88,7 +90,11 @@ class LegalIdentity {
         currentTemplate.addressWindow != request.addressWindow) {
       await SaveDesigns(_templates)(
         request.workspaceId,
-        (stored) => stored.copyWith(addressWindow: () => request.addressWindow),
+        DesignEdit(
+          opened: currentTemplate,
+          parts: {const DesignPart.addressWindow()},
+          change: (stored) => stored.copyWith(addressWindow: () => request.addressWindow),
+        ),
       );
     }
     // Before the identity: rates alone change no document, while a business that charges VAT without one can issue none.

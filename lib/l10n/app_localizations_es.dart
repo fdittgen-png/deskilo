@@ -17063,6 +17063,49 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta factura de anticipo está en una factura agrupada. El pago se pide y se registra allí.';
 
   @override
+  String get designMovedChoose =>
+      'Elija primero una de las dos versiones para cada elemento.';
+
+  @override
+  String designMovedInLanguage(String name, String language) {
+    return '$name, $language';
+  }
+
+  @override
+  String get designMovedIntro =>
+      'Todavía no se ha guardado nada. Elija qué versión queda.';
+
+  @override
+  String get designMovedLook => 'Ver la otra versión';
+
+  @override
+  String get designMovedMine => 'Tomar la mía';
+
+  @override
+  String designMovedOther(String value) {
+    return 'La otra versión: $value';
+  }
+
+  @override
+  String get designMovedSubmit => 'Guardar así';
+
+  @override
+  String get designMovedTaken =>
+      'Guardado. Ahora la otra versión está en la página; «Deshacer» recupera la suya.';
+
+  @override
+  String designMovedText(String key) {
+    return 'Texto «$key»';
+  }
+
+  @override
+  String get designMovedTheirs => 'Tomar la otra';
+
+  @override
+  String get designMovedUnknown =>
+      'Ha cambiado desde que usted abrió esta página.';
+
+  @override
   String get deskCustomerBookingCancelled => 'Cancelada';
 
   @override
@@ -68179,6 +68222,15 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get setupGrowDocumentsOwn =>
       'Sus facturas se imprimen con su propio diseño.';
+
+  @override
+  String setupGrowDocumentsReplacedBy(String name, String date) {
+    return 'Ha sustituido el diseño que $name guardó el $date.';
+  }
+
+  @override
+  String get setupGrowDocumentsReplacedOther =>
+      'Ha sustituido un diseño que se guardó mientras esta página estaba abierta.';
 
   @override
   String get setupGrowDocumentsReplaces =>

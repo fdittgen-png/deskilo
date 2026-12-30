@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:typed_data';
 
+import 'package:deskilo/core/failure/saved_as_seen.dart';
+import 'package:deskilo/features/money/domain/design_part.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/report_template_repository.dart';
 
@@ -32,6 +34,23 @@ class DemoReportTemplates implements ReportTemplateRepository {
     return within({...template.toJson()}..remove(InvoicePdfTemplate.keyAddressWindow)).toSet();
   }
 
+  /// As the server does it: a part that is no longer what was shown refuses the save, and the check of the function is
+  /// asked about the designs that would be stored.
+  @override
+  Future<void> saveDesignParts(
+    String workspaceId,
+    SeenChanges changes, {
+    required InvoicePdfTemplate whole,
+  }) async {
+    final stored = await fetchInvoicePdfTemplate(workspaceId);
+    changes.refuseMoved(
+      {for (final id in changes.changed.keys) id: DesignPart.fromId(id)?.of(stored)},
+      compared: (_, value) => DesignPart.compared(value),
+      notes: _m.designNotes,
+    );
+    await setInvoicePdfTemplate(workspaceId, withChangedParts(stored, changes));
+  }
+
   @override
   Future<void> setInvoicePdfTemplate(
     String workspaceId,
@@ -41,6 +60,11 @@ class DemoReportTemplates implements ReportTemplateRepository {
       _m.functions?.require(WorkspaceFeature.invoicePdfTemplate, workspaceId,
           oneOf: const [WorkspacePermission.designDocuments]);
     }
+    // whoever is noted for a part that says something else now did not write it
+    _m.designNotes.removeWhere((id, _) {
+      final part = DesignPart.fromId(id);
+      return DesignPart.compared(part?.of(_m.pdfTemplate)) != DesignPart.compared(part?.of(template));
+    });
     _m.pdfTemplate = template;
   }
 

@@ -14,6 +14,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/save_designs.dart';
+import '../../domain/design_part.dart';
 import '../../domain/invoice_pdf_template.dart';
 import '../../domain/report_kind.dart';
 import '../../providers/own_prices_provider.dart';
@@ -21,6 +22,7 @@ import '../design_trial.dart';
 import '../report_defaults.dart';
 import '../report_kind_labels.dart';
 import '../report_layout_actions.dart' show kindPaperOf;
+import 'design_moved_question.dart';
 import 'report_draft_actions.dart';
 import 'report_draft_documents.dart';
 import 'report_editor_dialogs.dart';
@@ -42,34 +44,26 @@ mixin ReportTemplateEditorActions on ReportDraftActions, ReportDraftDocuments {
     return (name: workspace?.name ?? '', countryCode: workspace?.countryCode ?? '');
   }
 
-  /// Stores what was changed on this page over the designs as they are stored now, so that what somebody else saved while
-  /// the page was open stays. Every changed design is printed before; when one cannot print, or the save fails, nothing is
-  /// stored, the person is told, and the draft stays open.
+  /// Stores what was changed on this page and leaves what somebody else saved while it was open. Every changed design is
+  /// printed before; when one cannot print, or the save fails, nothing is stored, the person is told, and the draft stays
+  /// open. A document somebody else changed too is asked about: with the other version taken the page stays open, so that
+  /// this step can be undone.
   Future<void> editorSave() async {
     final l10n = context.l10n;
     final workspace = ref.read(currentWorkspaceProvider).value;
     if (workspace == null) return;
-    editorUpdate(() => editorBusy = true);
-    final trials = await editorTrials();
-    if (!mounted) return;
-    final change = editorChange(editorReminderLevels);
-    final save = ref.read(saveDesignsProvider);
-    UnprintableDesign? refused;
-    final problem = await guardSave(
-      domain: 'money',
-      message: 'set invoice template failed',
-      saves: SavedTables(ref, const ['workspaces']),
-      action: () async {
-        refused = await tryDesigns(trials);
-        if (refused == null) await save(workspace.id, change);
-      },
-      problem: (e) => guardedFailureText(l10n, e, otherwise: l10n.reportDesignNotSaved),
-    );
-    if (!mounted) return;
-    editorUpdate(() => editorBusy = false);
-    if (refused case final design?) editorGoTo(design.lang, design.kind.id);
-    if (problem ?? refused?.sentence(l10n) case final why?) {
-      AppSnack.error(context, why);
+    var tookTheirs = false;
+    while (true) {
+      final moved = await _saveOnce(workspace.id);
+      if (moved == null || !mounted) return;
+      if (moved.isEmpty) break;
+      final answers = await askAboutMovedDesigns(context, moved, look: editorLookAt);
+      if (answers == null || !mounted) return;
+      if (_decide(moved, answers)) tookTheirs = true;
+    }
+    if (tookTheirs) {
+      editorUpdate(editorKeptOpen);
+      AppSnack.info(context, l10n.designMovedTaken);
       return;
     }
     editorDirty = false;
@@ -79,6 +73,51 @@ mixin ReportTemplateEditorActions on ReportDraftActions, ReportDraftDocuments {
       l10n.invoiceTemplateSaved,
       replace: true,
     );
+  }
+
+  /// One attempt to save. Answers what somebody else changed meanwhile, nothing when it is saved, and null once the person
+  /// was told why it is not.
+  Future<List<MovedDesign>?> _saveOnce(String workspaceId) async {
+    final l10n = context.l10n;
+    editorUpdate(() => editorBusy = true);
+    final trials = await editorTrials();
+    if (!mounted) return null;
+    final edit = editorEdit(editorReminderLevels);
+    final save = ref.read(saveDesignsProvider);
+    UnprintableDesign? refused;
+    var moved = const <MovedDesign>[];
+    final problem = await guardSave(
+      domain: 'money',
+      message: 'set invoice template failed',
+      saves: SavedTables(ref, const ['workspaces']),
+      action: () async {
+        refused = await tryDesigns(trials);
+        if (refused == null) moved = await movedDesignsOf(() => save(workspaceId, edit));
+      },
+      problem: (e) => guardedFailureText(l10n, e, otherwise: l10n.reportDesignNotSaved),
+    );
+    if (!mounted) return null;
+    editorUpdate(() => editorBusy = false);
+    if (refused case final design?) editorGoTo(design.lang, design.kind.id);
+    if (problem ?? refused?.sentence(l10n) case final why?) {
+      AppSnack.error(context, why);
+      return null;
+    }
+    return moved;
+  }
+
+  /// Carries out the [answers] about what [moved]: each part counts as seen as it is stored now, so that the draft goes
+  /// over that version, and where the other version was taken it becomes the draft. True when one was.
+  bool _decide(List<MovedDesign> moved, Map<DesignPart, DesignAnswer> answers) {
+    for (final (:part, :value) in moved) {
+      editorSaw(part, value.now);
+    }
+    final theirs = [for (final MapEntry(key: part, value: answer) in answers.entries) if (answer == DesignAnswer.theirs) part];
+    for (final part in theirs) {
+      editorTakeSeen(part);
+    }
+    editorRedraw();
+    return theirs.isNotEmpty;
   }
 
   /// Presets and the reset replace the bands of a document: asks first when it has some of its own.

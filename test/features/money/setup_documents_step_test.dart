@@ -102,6 +102,47 @@ void main() {
     expect(find.text('The invoice look is saved.'), findsOneWidget);
   });
 
+  testWidgets('the invoice was changed meanwhile: asked first, and mine says whose design it replaced', (tester) async {
+    final money = DemoMoney()..pdfTemplate = _own;
+    await _pump(tester, money);
+    await tester.tap(find.byKey(const ValueKey('setup-documents-look-simple')));
+    await tester.pump();
+    await money.reportTemplates.setInvoicePdfTemplate('ws-1', _own.copyWith(invoice: const ReportBands(header: 'Theirs')));
+    money.designNotes['design::invoice'] = (at: DateTime.utc(2026, 12, 24, 10), by: 'Ada');
+    await tester.tap(find.byKey(const ValueKey('setup-documents-apply')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('report-designer-replace-confirm')));
+    await tester.pumpAndSettle();
+    expect(money.pdfTemplate.header, 'Theirs');
+
+    await tester.tap(find.byKey(const ValueKey('design-moved-mine-design::invoice')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('design-moved-submit')));
+    await tester.pumpAndSettle();
+    expect(money.pdfTemplate.header, isNot('Theirs'));
+    expect(money.pdfTemplate.texts, {'greeting': 'Hello'});
+    expect(find.textContaining('It replaced the design that Ada saved on'), findsOneWidget);
+  });
+
+  testWidgets('the invoice was changed meanwhile, and theirs is taken: nothing is saved', (tester) async {
+    final money = DemoMoney()..pdfTemplate = _own;
+    await _pump(tester, money);
+    await tester.tap(find.byKey(const ValueKey('setup-documents-look-simple')));
+    await tester.pump();
+    await money.reportTemplates.setInvoicePdfTemplate('ws-1', _own.copyWith(invoice: const ReportBands(header: 'Theirs')));
+    await tester.tap(find.byKey(const ValueKey('setup-documents-apply')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('report-designer-replace-confirm')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('design-moved-theirs-design::invoice')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('design-moved-submit')));
+    await tester.pumpAndSettle();
+    expect(money.pdfTemplate.header, 'Theirs');
+    expect(find.text('The invoice look is saved.'), findsNothing);
+    expect(_inSample(find.text('Theirs')), findsOneWidget, reason: 'the sample shows it');
+  });
+
   testWidgets('one column on a phone', (tester) async {
     await _pump(tester, DemoMoney()..pdfTemplate = _own);
     expect(find.byKey(const ValueKey('setup-step-one-column')), findsOneWidget);

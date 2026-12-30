@@ -17122,6 +17122,49 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Anzahlungsrechnung steckt in einer Sammelrechnung. Die Zahlung wird dort verlangt und erfasst.';
 
   @override
+  String get designMovedChoose =>
+      'Wählen Sie zuerst für jeden Eintrag eine der beiden Fassungen.';
+
+  @override
+  String designMovedInLanguage(String name, String language) {
+    return '$name, $language';
+  }
+
+  @override
+  String get designMovedIntro =>
+      'Es ist noch nichts gespeichert. Wählen Sie, welche Fassung gelten soll.';
+
+  @override
+  String get designMovedLook => 'Andere Fassung ansehen';
+
+  @override
+  String get designMovedMine => 'Meine nehmen';
+
+  @override
+  String designMovedOther(String value) {
+    return 'Die andere Fassung: $value';
+  }
+
+  @override
+  String get designMovedSubmit => 'So speichern';
+
+  @override
+  String get designMovedTaken =>
+      'Gespeichert. Auf der Seite steht jetzt die andere Fassung; mit „Rückgängig“ holen Sie Ihre zurück.';
+
+  @override
+  String designMovedText(String key) {
+    return 'Text „$key“';
+  }
+
+  @override
+  String get designMovedTheirs => 'Die andere nehmen';
+
+  @override
+  String get designMovedUnknown =>
+      'Seit Sie diese Seite geöffnet haben, wurde das geändert.';
+
+  @override
   String get deskCustomerBookingCancelled => 'Storniert';
 
   @override
@@ -68371,6 +68414,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get setupGrowDocumentsOwn =>
       'Ihre Rechnungen werden mit Ihrem eigenen Design gedruckt.';
+
+  @override
+  String setupGrowDocumentsReplacedBy(String name, String date) {
+    return 'Er ersetzt das Design, das $name am $date gespeichert hat.';
+  }
+
+  @override
+  String get setupGrowDocumentsReplacedOther =>
+      'Er ersetzt ein Design, das gespeichert wurde, während diese Seite offen war.';
 
   @override
   String get setupGrowDocumentsReplaces =>

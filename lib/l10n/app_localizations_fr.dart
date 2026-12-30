@@ -17136,6 +17136,49 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette facture d’acompte est dans une facture regroupée. Le paiement y est demandé et enregistré.';
 
   @override
+  String get designMovedChoose =>
+      'Choisissez d’abord l’une des deux versions pour chaque élément.';
+
+  @override
+  String designMovedInLanguage(String name, String language) {
+    return '$name, $language';
+  }
+
+  @override
+  String get designMovedIntro =>
+      'Rien n’est encore enregistré. Choisissez la version à garder.';
+
+  @override
+  String get designMovedLook => 'Voir l’autre version';
+
+  @override
+  String get designMovedMine => 'Prendre la mienne';
+
+  @override
+  String designMovedOther(String value) {
+    return 'L’autre version : $value';
+  }
+
+  @override
+  String get designMovedSubmit => 'Enregistrer ainsi';
+
+  @override
+  String get designMovedTaken =>
+      'Enregistré. L’autre version est maintenant sur la page ; « Annuler » rétablit la vôtre.';
+
+  @override
+  String designMovedText(String key) {
+    return 'Texte « $key »';
+  }
+
+  @override
+  String get designMovedTheirs => 'Prendre l’autre';
+
+  @override
+  String get designMovedUnknown =>
+      'Ceci a changé depuis que vous avez ouvert cette page.';
+
+  @override
   String get deskCustomerBookingCancelled => 'Annulée';
 
   @override
@@ -68480,6 +68523,15 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get setupGrowDocumentsOwn =>
       'Vos factures sont imprimées avec votre propre mise en page.';
+
+  @override
+  String setupGrowDocumentsReplacedBy(String name, String date) {
+    return 'Il a remplacé la mise en page que $name a enregistrée le $date.';
+  }
+
+  @override
+  String get setupGrowDocumentsReplacedOther =>
+      'Il a remplacé une mise en page enregistrée pendant que cette page était ouverte.';
 
   @override
   String get setupGrowDocumentsReplaces =>
