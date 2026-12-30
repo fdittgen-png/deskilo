@@ -8795,3 +8795,4 @@ public,workspaces,table,51,organisation_id,uuid,false,,,,false,public.organisati
 public,workspaces,table,52,stock_initialized_at,timestamp with time zone,false,,,,false,,
 public,workspaces,table,53,vat_regime_confirmed_at,timestamp with time zone,false,,,,false,,
 public,workspaces,table,54,live_since,timestamp with time zone,false,,,,false,,"Since when the business was live for the first time; empty for a side that only ever was a test side. Kept by a trigger, never emptied."
+public,workspaces,table,55,whole_day_counts_two_from,date,true,'2000-01-01'::date,,,false,,"The first day that is counted by the time booked on it, so that a whole day uses two half-days; always the first of a month, so a month has one rule. Kept by a trigger: nobody changes it."
