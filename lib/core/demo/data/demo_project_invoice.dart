@@ -170,14 +170,25 @@ class DemoProjectInvoicing {
     };
   }
 
-  /// Says of [e] whether it is billable, as [data] does; whether it was so already. Work on a document is refused.
+  /// Says of [e] whether it is billable, as [data] does; whether it was so already. Work on a document is refused. Time
+  /// without a price takes the one of [data] when it becomes billable; the price an entry has is not changed.
   bool setBillable(DemoProjectRow e, DemoProjectRow data) {
     final state = stateOf(e), billable = data['billable'] as bool?;
     if (state == null) throw demoProjectRefused('id', 'not_billable_kind');
     if (billable == null) throw demoProjectRefused('billable', 'missing');
-    if ((e['billable'] ?? true) == billable) return true;
+    final billed = (e['billable'] ?? true) == true, stands = e['sell'] as num?;
+    final asked = data['sell'] == null ? null : num.parse('${data['sell']}');
+    if (asked != null && (!billable || stands != null && (!billed || stands != asked))) {
+      throw demoProjectRefused('sell', 'unexpected');
+    }
+    if (billed == billable) return true;
     if (state != demoEntryReady && state != demoEntryNotBillable) {
       throw demoProjectRefused('id', 'not_ready', more: {'state': state});
+    }
+    if (stands == null) {
+      if (asked == null) throw demoProjectRefused('sell', 'missing');
+      if (asked <= 0) throw demoProjectRefused('sell', 'not_positive');
+      e['sell'] = asked;
     }
     e['billable'] = billable;
     return false;

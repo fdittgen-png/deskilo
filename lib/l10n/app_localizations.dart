@@ -62142,12 +62142,6 @@ abstract class AppLocalizations {
   /// **'You cannot record time on this project yet. Whoever looks after the project must enter your rate first.'**
   String get memberTimeNoRate;
 
-  /// Time of members on projects: memberTimeNoRateOwn.
-  ///
-  /// In en, this message translates to:
-  /// **'Your time has no rate on this project yet. Set what an hour of yours is invoiced at, then save again.'**
-  String get memberTimeNoRateOwn;
-
   /// Time of members on projects: memberTimeNoneHow.
   ///
   /// In en, this message translates to:
@@ -62165,6 +62159,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create a project. Then add yourself to it and record your time here.'**
   String get memberTimeNoneOpenHow;
+
+  /// Under the project in the form of a member's own time: they have no rate there, so the time is recorded but nobody is billed for it.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a rate on this project, this time is recorded as not billable.'**
+  String get memberTimeNotBillable;
 
   /// Time of members on projects: memberTimeNotSaved.
   ///
@@ -76367,7 +76367,7 @@ abstract class AppLocalizations {
   /// Time of members on projects: projectTeamNoRateYet.
   ///
   /// In en, this message translates to:
-  /// **'No rate: this member cannot record time yet'**
+  /// **'No rate: time counts but is not billable'**
   String get projectTeamNoRateYet;
 
   /// Time of members on projects: projectTeamRate.
@@ -77293,6 +77293,12 @@ abstract class AppLocalizations {
   /// **'Log as billable time'**
   String get projectsLogTime;
 
+  /// Title of the small form that asks for the price of time that had none, so that it can be invoiced.
+  ///
+  /// In en, this message translates to:
+  /// **'Make billable'**
+  String get projectsMakeBillable;
+
   /// The sales of a project less its costs.
   ///
   /// In en, this message translates to:
@@ -77382,6 +77388,12 @@ abstract class AppLocalizations {
   /// **'Not billable'**
   String get projectsNotBillable;
 
+  /// Under the switch "Not billable" in the form of time on a project.
+  ///
+  /// In en, this message translates to:
+  /// **'No price is needed. The time counts in the hours and the cost, and goes on no invoice.'**
+  String get projectsNotBillableHelp;
+
   /// Under the time recorded on a project: the planned hours.
   ///
   /// In en, this message translates to:
@@ -77429,6 +77441,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{starts} – {ends}'**
   String projectsPeriod(String starts, String ends);
+
+  /// In the small form that asks for the price of time: somebody else gave it one while the form was open.
+  ///
+  /// In en, this message translates to:
+  /// **'This time was given a price meanwhile. The page shows how it stands now.'**
+  String get projectsPricedMeanwhile;
 
   /// Chip offering a rate already used on the project: the kind of work and its hourly price.
   ///

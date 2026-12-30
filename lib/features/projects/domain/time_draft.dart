@@ -85,10 +85,6 @@ class TimeDrafts {
     (d) => TimeDraft(id: d.id, start: d.start, stop: d.stop, project: d.project, label: d.label, refusal: words),
   );
 
-  /// Takes the words of the server off the draft [id]: what it missed is there now.
-  TimeDrafts unrefused(String id) =>
-      _change(id, (d) => d._with(project: d.project, label: d.label, stop: d.stop));
-
   /// Takes out the drafts [ids] that wait: the server has them, or the person discarded them. The one that runs stays.
   TimeDrafts without(Set<String> ids) => unsaved.any((d) => ids.contains(d.id))
       ? TimeDrafts(
