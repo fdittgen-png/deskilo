@@ -140,6 +140,16 @@ class SupabaseInstanceRepository implements InstanceRepository {
       _client.rpc<Object?>('operator_wake_business_v1', params: {'p_workspace_id': id});
 
   @override
+  Future<List<OperatorOldRecords>?> oldRecords() => _call(
+    'operator_old_records_v1',
+    (j) => [for (final row in (j as List?) ?? const []) OperatorOldRecords.fromJson(row)],
+    null,
+  );
+
+  @override
+  Future<void> askOldRecords(String id) => _client.rpc<Object?>('operator_old_records_ask_v1', params: {'p_business': id});
+
+  @override
   Future<String> movePass() async =>
       JsonReader.of(await _client.rpc<Object?>('operator_move_pass_v1'), context: 'operator_move_pass_v1').string('pass');
 

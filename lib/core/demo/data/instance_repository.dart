@@ -6,6 +6,7 @@ import '../../../features/workspace/domain/instance_responsibles.dart';
 import '../../../features/workspace/domain/instance_trace_report.dart';
 import '../../../features/workspace/domain/instance_trace_timings.dart';
 import '../../codes/dk_code.dart';
+import '../../links/demo_moved_business.dart';
 import '../../settings/setting_defaults.g.dart';
 import 'demo_installation_jobs.dart';
 
@@ -15,7 +16,10 @@ class FakeInstanceRepository implements InstanceRepository {
   /// [now]: the hour of the visit, for what the jobs of the server did by then; without it the server does not say.
   FakeInstanceRepository({InstanceResponsibles? state, DateTime? now})
     : current = state ?? InstanceResponsibles.unavailable,
-      jobsNow = now == null ? null : demoInstallationJobs(now);
+      jobsNow = now == null ? null : demoInstallationJobs(now),
+      _now = now;
+
+  final DateTime? _now;
 
   InstanceResponsibles current;
   final delegated = <String>[];
@@ -130,6 +134,34 @@ class FakeInstanceRepository implements InstanceRepository {
 
   @override
   Future<List<BusinessAtRest>?> businessesAtRest() async => resting;
+
+  /// The businesses that moved away; null: a server that does not say it yet. In the Demo one moved a month ago and its
+  /// owner is asked soon.
+  late List<OperatorOldRecords>? moved = [
+    OperatorOldRecords(
+      id: '3f6d1b0e-52c4-4a87-9be1-c07d85e2a964',
+      name: 'Atelier Nord',
+      livesAt: demoNewServerAddress,
+      movedAt: _visit.subtract(demoMovedAgo),
+      asksAt: (_now ?? DateTime.utc(2099)).add(demoAskedIn),
+      rows: 4812,
+      files: 37,
+    ),
+  ];
+
+  /// The hour of the visit; a day long past where none was given.
+  DateTime get _visit => _now ?? DateTime.utc(2025, 12, 31);
+
+  @override
+  Future<List<OperatorOldRecords>?> oldRecords() async => moved;
+
+  @override
+  Future<void> askOldRecords(String id) async {
+    moved = [
+      for (final m in moved ?? const <OperatorOldRecords>[])
+        if (m.id == id) m.asked(_visit) else m,
+    ];
+  }
 
   @override
   Future<BusinessLook?> lookAtBusiness(String business) async {

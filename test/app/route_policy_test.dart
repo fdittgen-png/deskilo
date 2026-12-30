@@ -127,6 +127,8 @@ final rows = <Row>[
   go('moved: its page comes before anything of the business', '/money', movedAway, '/moved', RouteReason.businessMoved),
   stay('moved: its page stays', '/moved', movedAway),
   stay('moved: the page of the move stays open for its owner', '/settings/business-move', movedAway),
+  stay('moved: the question about the old records too', '/settings/old-records', movedAway),
+  stay('gone: the page of a business nobody belongs to any more opens without a business', '/moved/ws-gone', const RouteFacts(auth: AuthFact.signedIn, space: SpaceFact.none)),
   stay('moved: the data of the person stays open', '/me/data', movedAway),
   stay('moved: the account pages stay open', '/profiles', movedAway),
   go('moved: whoever still waits reads it too', '/pending', const RouteFacts(auth: AuthFact.signedIn, membership: MembershipFact.pending, moved: MovedFact.pageFirst), '/moved', RouteReason.businessMoved),
