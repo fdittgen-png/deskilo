@@ -20,6 +20,9 @@ final _serverTime = RegExp(
 /// The two evidence columns that every table has.
 final _systemStamp = RegExp(r'\b(?:created|modified)_datetime\b', caseSensitive: false);
 
+/// The day a row happened by the date of its business, where only a business without a chosen date falls back to the evidence.
+final _happened = RegExp(r'\bcoalesce\((\w+)\.happened_at, \1\.created_datetime\)', caseSensitive: false);
+
 /// Comments of either kind.
 final _comment = RegExp(r'--[^\n]*|/\*.*?\*/', dotAll: true);
 
@@ -35,7 +38,7 @@ int clockReads(String sql) {
 /// How often [sql] reads a system stamp, with the same comment as the way to say that evidence is meant.
 int stampReads(String sql) {
   final open = sql.split('\n').where((line) => !_realTime.hasMatch(line)).join('\n');
-  return _systemStamp.allMatches(open.replaceAll(_comment, '')).length;
+  return _systemStamp.allMatches(open.replaceAll(_comment, '').replaceAll(_happened, '')).length;
 }
 
 /// One function on a list: how many of its reads belong to the business and how many stay real, and the branch that

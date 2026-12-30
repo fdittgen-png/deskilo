@@ -97,10 +97,10 @@ begin
     end if;
     v_since := null;
     if v_src in ('group', 'subgroup') then
-      select max(h.created_datetime) into v_since from public.item_group_history h
+      select max(coalesce(h.happened_at, h.created_datetime)) into v_since from public.item_group_history h
        where h.workspace_id = s.workspace_id and h.group_id = v_gid and h.parameter = v_param;
     elsif v_src = 'item' and (v_param = any (s.group_overrides) or v_kind = 'item') then
-      select max(h.created_datetime) into v_since from public.item_group_history h
+      select max(coalesce(h.happened_at, h.created_datetime)) into v_since from public.item_group_history h
        where h.workspace_id = s.workspace_id and h.item_id = s.id and h.parameter = v_param;
     end if;
     v_out := v_out || jsonb_build_object(v_param, jsonb_build_object(

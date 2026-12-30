@@ -12,6 +12,7 @@
   "searchWordsSettingCounterFiscalYearStartMonth": "wirtschaftsjahr, buchungsjahr, rechnungsjahr",
   "searchWordsSettingSalesDeliveryCharges": "versandkosten, lieferkosten, porto",
   "searchWordsSettingSalesDefaultDeliveryMode": "abholen, abholung, versand",
+  "searchWordsSettingSalesOpenOrdersPerConnection": "höchstzahl aufträge, zu viele bestellungen, bestellungen von anderen servern, unbeantwortete aufträge",
   "searchWordsSettingSalesPartialDelivery": "teillieferung, nachlieferung, rückstand",
   "searchWordsSettingStockAllowNegative": "ausverkauft, nicht auf lager, minus",
   "searchWordsSettingStockWeighedGoods": "waage, abwiegen, lose ware",

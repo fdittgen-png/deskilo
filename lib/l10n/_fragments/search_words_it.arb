@@ -12,6 +12,7 @@
   "searchWordsSettingCounterFiscalYearStartMonth": "anno fiscale, anno contabile",
   "searchWordsSettingSalesDeliveryCharges": "spese di spedizione, trasporto, corriere",
   "searchWordsSettingSalesDefaultDeliveryMode": "ritiro in negozio, ritirare, spedizione",
+  "searchWordsSettingSalesOpenOrdersPerConnection": "limite di ordini, troppi ordini, ordini da altri server, ordini senza risposta",
   "searchWordsSettingSalesPartialDelivery": "consegna parziale, resto dopo, arretrato",
   "searchWordsSettingStockAllowNegative": "esaurito, non disponibile, sottozero",
   "searchWordsSettingStockWeighedGoods": "bilancia, pesare, chili, sfuso",

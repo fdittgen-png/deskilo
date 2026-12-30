@@ -36,6 +36,13 @@ begin
     return '{"outcome": "malformed"}';
   elsif v_terms ->> 'currency' <> v_mine then
     return jsonb_build_object('outcome', 'currency_differs', 'answer', jsonb_build_object('currency', v_mine));
+  -- one order after the other: business_inbox_accept holds the row of the link until the order is kept
+  -- an order that has to be looked at counts as open until its draft is answered
+  elsif (select count(*) from public.remote_orders o left join public.customer_orders c on c.id = o.sales_order_id
+          where o.workspace_id = l.workspace_id and o.link_id = l.link_id and o.side = 'seller' and (o.state = 'open' or o.state = 'check' and c.status = 'draft'))
+        >= (public.setting_value(l.workspace_id, 'sales.open_orders_per_connection') #>> '{}')::integer then
+    -- every server knows the word; one that knows the reason too says it to its people
+    return '{"outcome": "order_refused", "answer": {"reason": "too_many_open"}}';
   end if;
   begin
     v_order := (public.interworkspace_make_sales_order_core(l.workspace_id, l.agreed_by, l.member_id, jsonb_set(v_terms, '{lines}',

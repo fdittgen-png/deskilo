@@ -44771,6 +44771,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Verbindung endete, während die Bestellung unterwegs war. Fragen Sie das andere Unternehmen, ob es die Bestellung hat, bevor noch etwas gesendet wird.';
 
   @override
+  String get otherOrderCheckEnough =>
+      'Der Lieferant nimmt keine weitere Bestellung an, bis einige der offenen beantwortet sind. Sie können diese später noch einmal senden.';
+
+  @override
   String get otherOrderCheckLines =>
       'Der andere Server nimmt weniger Positionen in einer Bestellung an. Teilen Sie sie in mehrere Bestellungen auf.';
 
@@ -60881,6 +60885,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'nachlass, preisnachlass, prozente';
 
   @override
+  String get searchWordsSettingSalesOpenOrdersPerConnection =>
+      'höchstzahl aufträge, zu viele bestellungen, bestellungen von anderen servern, unbeantwortete aufträge';
+
+  @override
   String get searchWordsSettingSalesPartialDelivery =>
       'teillieferung, nachlieferung, rückstand';
 
@@ -65435,6 +65443,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der höchste Rabatt in Prozent, der auf einen ganzen Kundenauftrag gegeben werden darf. 100 setzt keine Grenze, 0 erlaubt keinen. Ein höherer wird abgelehnt, außer dem, mit dem ein Auftrag bereits bestätigt wurde.';
 
   @override
+  String get settingHintSalesOpenOrdersPerConnection =>
+      'Wie viele Aufträge eines Kunden auf einem anderen Server gleichzeitig auf Ihre Antwort warten können. Warten so viele, wird der nächste nicht angenommen; der Kunde liest, warum, und kann ihn später noch einmal senden. Eine kleinere Zahl lässt die wartenden Aufträge, wie sie sind.';
+
+  @override
   String get settingHintSalesPartialDelivery =>
       'Aus: Ein Auftrag wird in einer Lieferung mit allem, was offen ist, geliefert, sofern Kundengruppe, Kunde, Auftrag oder Zeile nichts anderes sagen.';
 
@@ -66267,6 +66279,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelSalesMaxOrderDiscount =>
       'Höchster Rabatt auf einen Auftrag';
+
+  @override
+  String get settingLabelSalesOpenOrdersPerConnection =>
+      'Offene Aufträge je Verbindung';
 
   @override
   String get settingLabelSalesPartialDelivery => 'Aufträge in Teilen liefern';

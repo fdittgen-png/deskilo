@@ -44825,6 +44825,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'La connexion a pris fin alors que la commande était en route. Demandez à l\'autre entreprise si elle a la commande avant tout nouvel envoi.';
 
   @override
+  String get otherOrderCheckEnough =>
+      'Le fournisseur ne prend pas d\'autre commande tant que certaines de celles en attente n\'ont pas reçu de réponse. Vous pourrez renvoyer celle-ci plus tard.';
+
+  @override
   String get otherOrderCheckLines =>
       'L\'autre serveur accepte moins de lignes par commande. Répartissez-la en plusieurs commandes.';
 
@@ -60945,6 +60949,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'réduction, rabais, ristourne';
 
   @override
+  String get searchWordsSettingSalesOpenOrdersPerConnection =>
+      'limite de commandes, trop de commandes, commandes d\'autres serveurs, commandes sans réponse';
+
+  @override
   String get searchWordsSettingSalesPartialDelivery =>
       'livraison partielle, reliquat, reste plus tard';
 
@@ -65512,6 +65520,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'La remise maximale, en pourcentage, qui peut être accordée sur une commande client entière. 100 ne fixe aucune limite ; 0 n\'en autorise aucune. Une remise plus élevée est refusée, sauf celle avec laquelle une commande a déjà été confirmée.';
 
   @override
+  String get settingHintSalesOpenOrdersPerConnection =>
+      'Combien de commandes d\'un client sur un autre serveur peuvent attendre votre réponse en même temps. Quand ce nombre est atteint, la suivante n\'est pas prise ; le client lit pourquoi et peut la renvoyer plus tard. Un nombre plus petit laisse telles quelles les commandes qui attendent.';
+
+  @override
   String get settingHintSalesPartialDelivery =>
       'Désactivé : une commande part en une livraison avec tout ce qu’il en reste, sauf si le groupe de clients, le client, la commande ou une ligne dit autre chose.';
 
@@ -66356,6 +66368,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelSalesMaxOrderDiscount =>
       'Remise maximale sur une commande';
+
+  @override
+  String get settingLabelSalesOpenOrdersPerConnection =>
+      'Commandes en attente par connexion';
 
   @override
   String get settingLabelSalesPartialDelivery =>

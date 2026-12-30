@@ -24,10 +24,10 @@ begin
     -- the money given back on a correction up to the end of a day, and before that day
     select f.receipt_id, y.day, sum(sum(f.amount_minor)) over w as cum, sum(sum(f.amount_minor)) over w - sum(f.amount_minor) as before
       from ws, public.counter_refunds f
-      cross join lateral (select (f.created_datetime at time zone ws.tz)::date as day) y
+      cross join lateral (select (coalesce(f.happened_at, f.created_datetime) at time zone ws.tz)::date as day) y
      where f.workspace_id = p_workspace_id and f.receipt_id in (
              select g.receipt_id from ws, public.counter_refunds g where g.workspace_id = p_workspace_id
-                and g.created_datetime >= p_from::timestamp at time zone ws.tz and g.created_datetime < (p_to + 1)::timestamp at time zone ws.tz)
+                and coalesce(g.happened_at, g.created_datetime) >= p_from::timestamp at time zone ws.tz and coalesce(g.happened_at, g.created_datetime) < (p_to + 1)::timestamp at time zone ws.tz)
      group by f.receipt_id, y.day window w as (partition by f.receipt_id order by y.day)
   ), wanted as materialized (
     select m.id, m.number, m.kind, m.day, m.total_minor, m.sale_id, m.subject_id, true as sold from mine m

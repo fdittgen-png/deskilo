@@ -55,8 +55,7 @@ void main() {
         myWorkspacesProvider.overrideWith((ref) async => [_real, _test('a'), _test('b')]),
         currentWorkspaceProvider.overrideWith((ref) async => selected),
       ],
-    );
-    container
+    )
       ..listen(clockHeaderProvider, (_, _) {})
       ..listen(selectedWorkspaceHostProvider, (_, _) {}); // a selection belongs to a session, which is read first
     addTearDown(container.dispose);

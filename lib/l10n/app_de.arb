@@ -22544,6 +22544,7 @@
   "otherOrderCheckCancelled": "Diese Bestellung war bestätigt und wurde dann hier storniert. Das andere Unternehmen erfährt das nicht von selbst: Sagen Sie es ihm.",
   "otherOrderCheckCurrency": "Der Lieferant nimmt Bestellungen in einer anderen Währung an. Ändern Sie die Währung, oder senden Sie die Bestellung anders.",
   "otherOrderCheckEnded": "Die Verbindung endete, während die Bestellung unterwegs war. Fragen Sie das andere Unternehmen, ob es die Bestellung hat, bevor noch etwas gesendet wird.",
+  "otherOrderCheckEnough": "Der Lieferant nimmt keine weitere Bestellung an, bis einige der offenen beantwortet sind. Sie können diese später noch einmal senden.",
   "otherOrderCheckLines": "Der andere Server nimmt weniger Positionen in einer Bestellung an. Teilen Sie sie in mehrere Bestellungen auf.",
   "otherOrderCheckMessage": "Der andere Server konnte die Nachricht nicht lesen. Bitten Sie beide Betreiber, ihre Versionen zu vergleichen, und klären Sie die Bestellung solange direkt mit dem anderen Unternehmen.",
   "otherOrderCheckNotTaken": "Das andere Unternehmen nimmt zurzeit keine Bestellungen von anderen Servern an. Bitten Sie es, das einzuschalten, oder senden Sie die Bestellung anders.",
@@ -30360,6 +30361,7 @@
   "searchWordsSettingSalesDefaultDeliveryMode": "abholen, abholung, versand",
   "searchWordsSettingSalesDeliveryCharges": "versandkosten, lieferkosten, porto",
   "searchWordsSettingSalesMaxOrderDiscountPercent": "nachlass, preisnachlass, prozente",
+  "searchWordsSettingSalesOpenOrdersPerConnection": "höchstzahl aufträge, zu viele bestellungen, bestellungen von anderen servern, unbeantwortete aufträge",
   "searchWordsSettingSalesPartialDelivery": "teillieferung, nachlieferung, rückstand",
   "searchWordsSettingSecurityBadgeLockoutFailures": "gesperrt, blockiert",
   "searchWordsSettingSecurityBadgePinMinLength": "passwort, kennwort, code, geheimzahl",
@@ -32419,6 +32421,7 @@
   "@settingHintSalesMaxOrderDiscount": {
     "description": "what the setting sales.max_order_discount_percent does"
   },
+  "settingHintSalesOpenOrdersPerConnection": "Wie viele Aufträge eines Kunden auf einem anderen Server gleichzeitig auf Ihre Antwort warten können. Warten so viele, wird der nächste nicht angenommen; der Kunde liest, warum, und kann ihn später noch einmal senden. Eine kleinere Zahl lässt die wartenden Aufträge, wie sie sind.",
   "settingHintSalesPartialDelivery": "Aus: Ein Auftrag wird in einer Lieferung mit allem, was offen ist, geliefert, sofern Kundengruppe, Kunde, Auftrag oder Zeile nichts anderes sagen.",
   "settingHintSecurityBadgeIdentifyPerSourceLimit": "Wie viele Scans innerhalb des Sperrzeitraums von einem Ort kommen dürfen, bevor der Scan um Geduld bittet. Die Grenze kann nur gesenkt werden.",
   "settingHintSecurityBadgeIdentifyPerTagLimit": "Wie oft ein Badge innerhalb des Sperrzeitraums gescannt werden darf, bevor der Scan um Geduld bittet. Die Grenze kann nur gesenkt werden.",
@@ -32835,6 +32838,7 @@
   "@settingLabelSalesMaxOrderDiscount": {
     "description": "the name of the setting sales.max_order_discount_percent"
   },
+  "settingLabelSalesOpenOrdersPerConnection": "Offene Aufträge je Verbindung",
   "settingLabelSalesPartialDelivery": "Aufträge in Teilen liefern",
   "settingLabelSecurityBadgeIdentifyPerSourceLimit": "Scans von einem Ort",
   "settingLabelSecurityBadgeIdentifyPerTagLimit": "Scans eines Badges",

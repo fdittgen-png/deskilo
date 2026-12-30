@@ -67655,6 +67655,12 @@ abstract class AppLocalizations {
   /// **'The connection ended while the order was under way. Ask the other business whether they have the order before anything is sent again.'**
   String get otherOrderCheckEnded;
 
+  /// please check: as many orders wait at the supplier as it takes at one time
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier takes no further order until some of the open ones are answered. You can send this one again later.'**
+  String get otherOrderCheckEnough;
+
   /// please check: too many lines for the other server
   ///
   /// In en, this message translates to:
@@ -91511,6 +91517,12 @@ abstract class AppLocalizations {
   /// **'rebate, price reduction'**
   String get searchWordsSettingSalesMaxOrderDiscountPercent;
 
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Open orders per connection"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'order limit, too many orders, orders from other servers, unanswered orders'**
+  String get searchWordsSettingSalesOpenOrdersPerConnection;
+
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Deliver orders in parts"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -98380,6 +98392,12 @@ abstract class AppLocalizations {
   /// **'The largest discount, in percent, that may be given on a whole sales order. 100 sets no limit; 0 allows none. A larger one is refused, except the one an order was already confirmed with.'**
   String get settingHintSalesMaxOrderDiscount;
 
+  /// what the setting sales.open_orders_per_connection does
+  ///
+  /// In en, this message translates to:
+  /// **'How many orders of one customer on another server may wait for your answer at the same time. When as many wait, the next one is not taken; the customer reads why and can send it again later. A lower number leaves the orders that wait as they are.'**
+  String get settingHintSalesOpenOrdersPerConnection;
+
   /// what the setting sales.partial_delivery does
   ///
   /// In en, this message translates to:
@@ -99705,6 +99723,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Largest discount on an order'**
   String get settingLabelSalesMaxOrderDiscount;
+
+  /// the name of the setting sales.open_orders_per_connection
+  ///
+  /// In en, this message translates to:
+  /// **'Open orders per connection'**
+  String get settingLabelSalesOpenOrdersPerConnection;
 
   /// the name of the setting sales.partial_delivery
   ///
