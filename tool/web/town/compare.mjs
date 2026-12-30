@@ -31,8 +31,9 @@ export function figuresOf(file, book, id, date) {
   return sum;
 }
 
-/** The sum of the amounts in [words], the lines below the heading of what is owed to suppliers. */
-export const centsBelow = (words, heading) => words.slice(words.findIndex((line) => line.endsWith(heading)) + 1)
+/** The sum of the amounts in [words], the lines below the heading of what is owed to suppliers; a list without it says its own total. */
+export const centsBelow = (words, heading) => (words.some((line) => line.endsWith(heading))
+  ? words.slice(words.findIndex((line) => line.endsWith(heading)) + 1) : words.filter((line) => / shown .*Total/.test(line)))
   .flatMap((line) => line.match(/€[\d,]+\.\d\d/g)?.slice(-1) ?? [])
   .reduce((sum, amount) => sum + Math.round(Number(amount.replace(/[€,]/g, '')) * 100), 0);
 

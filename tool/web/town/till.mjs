@@ -4,11 +4,13 @@
 // receipt with a card, and at the end of the day the drawer is counted, the day closed and its report compared with the
 // scenario. What a business sells at its till stands in "till" of its outfit in the plan:
 //
-//   {"name": "Till 1", "float": "100.00", "item": "Bread", "price": "2.50"}
+//   {"name": "Till 1", "float": "100.00", "item": "Bread", "price": "2.50", "vat": {"from": "2031-01-03", "rate": "Reduced 10 %"}}
+//
+// "vat" is there when the rate of the item changes on a day: what was sold before keeps the rate it was sold with.
 //
 // The commissioning of a till only warns in a new business: the till sells without the certificate and the installation
 // number that a real operator has, says on each receipt that they are missing, and the robot makes none up.
-import { open } from '../walk/ways.mjs';
+import { open, SAVE } from '../walk/ways.mjs';
 import { ownerOf } from './standing.mjs';
 import { table } from './reader.mjs';
 import { euros } from './trade.mjs';
@@ -51,9 +53,32 @@ export async function addTill({ book, t }, person, id, { name }) {
   });
 }
 
+/** The rate of VAT that the thing sold at [till] gets from its day on, or undefined while the one it has stays. */
+export const rateOn = ({ vat }, date) => (vat && date >= vat.from ? vat.rate : undefined);
+
+/** Has [owner] choose the rate of VAT on the page of the item; its price with VAT stays as it is. */
+async function changeRate({ book, t }, owner, { item, price }, rate, id) {
+  await book.once(id, {
+    look: async () => null, // the same rate chosen twice changes nothing
+    act: () => owner.step('sells "' + item + '" with ' + rate, async (app) => {
+      await open(app, [t('permModuleStock')], t('stockItemsTitle'));
+      await app.tap(item, { nth: 0 });
+      await app.idle();
+      await app.tap(t('stockItemEditDetails'));
+      await app.choose(t('vatServiceRate'), rate);
+      await app.tap(SAVE);
+      await app.idle();
+      if (!(await app.words()).some((words) => words.includes(euros(Math.round(Number(price) * 100))))) throw new Error('the price with VAT is not ' + price + ' any more');
+      return { rate };
+    }),
+  });
+}
+
 /** Opens the till of [plan] with its float for the day of [line], once. */
 async function openTill(context, owner, { line, plan }) {
   const { book, t } = context;
+  const rate = rateOn(plan.outfit.till, line.date);
+  if (rate) await changeRate(context, owner, plan.outfit.till, rate, 'till/' + plan.id + '/rate ' + rate);
   const { float } = plan.outfit.till;
   await book.once('till/' + plan.id + '/' + line.date + '/open', {
     look: () => owner.step('looks whether the till is open', async (app) => {

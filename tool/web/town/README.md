@@ -41,12 +41,17 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
 - **trade.mjs** orders goods, takes them in, records and approves the bills, issues invoices, and reads the payments of a
   day in as one statement; a payment has a way only once the book knows the number of its invoice.
 - **till.mjs** opens the till with its float, sells what each table had and takes the card, counts the drawer, closes the
-  day and compares its report with the sum of the scenario. The till has no commissioning: the app only warns of it.
+  day and compares its report with the sum of the scenario. "vat" in the plan changes the rate of what it sells on a day. The till has no commissioning: the app only warns.
 - **passes.mjs** sells a pass and, where it is paid on the same day, issues the bill of the running month for it.
+- **fees.mjs** gives the bands of the fees their amounts and each member the share of the plan: the app gives whoever joins
+  the whole month. Who joins later gets theirs as the last part of joining.
+- **compare.mjs** reads at the end of each day what the business invoiced and received in the month so far, what its
+  customers owe and what it owes its suppliers, and compares it with the lines that are done; a line without a way is
+  named beside the figures. No page says how much is on a bank account, so that figure is not compared.
 - **stock.mjs** compares what is left of an item once the sales of the day are done.
 - **hours.mjs** makes the projects with their teams and records the hours of each person on them. A project needs a
-  customer, so work for the business itself is kept on one whose customer is the business. Its hours have no way yet: the
-  page of a project takes none without a price above zero.
+  customer, so work for the business itself is kept on one whose customer is the business. Its hours have no way yet: neither the
+  page of a project nor the page of the member's own time takes any without a rate above zero.
 - What the town keeps lies in `~/.deskilo-town` (or `TOWN_HOME`), never in `build/`: the book and the sign-ins of the
   people cannot be made again, and without them the data on the server is of no use. After each run a copy of both goes
   to `kept/` there, and the last three stay; to go on from one, copy what is in it back to `<stack>/`.

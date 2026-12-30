@@ -69,8 +69,8 @@ export const ACTS = {
     await setShare(context, await ownerOf(context, plan), plan, who, line.id + '/share', manageMember);
   },
 
-  /** The owner sells the member the pass with as many half-days as the line says; its bill may have sold it already. */
-  Pass: sellPass,
+  /** The owner sells the member the pass with as many half-days as the line says; its bill may have sold it already. Half-days used have no way yet. */
+  Pass: [{ can: (_, { line }) => Number(line.qty) > 0, act: sellPass }],
 };
 /** The owner lets them in, joins their two records and gives them their share. */
 ACTS.Join.parts = (the, context) => ['/in', ...(isCustomer(the) ? ['/one'] : []), ...(joinsWithShare(context, the) ? ['/share'] : [])];

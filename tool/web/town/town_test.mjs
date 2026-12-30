@@ -17,9 +17,9 @@ import { hoursOf, projectOf, recordsHours, typedLength } from './hours.mjs';
 import { gather, personCalled, personIn } from './people.mjs';
 import { count, countTable, readScenario } from './reader.mjs';
 import { plannedBusinesses, setUp } from './setup.mjs';
-import { receiptIn } from './till.mjs';
+import { rateOn, receiptIn } from './till.mjs';
 import { billsPass } from './passes.mjs';
-import { figuresOf } from './compare.mjs';
+import { centsBelow, figuresOf } from './compare.mjs';
 import { bandIn, shareIn } from './fees.mjs';
 import { heldAfter, takenBySales } from './stock.mjs';
 import { goodsOf, invoice, priceOf } from './trade.mjs';
@@ -514,4 +514,21 @@ test('the figures of a day are those of its month so far, and what a line withou
   assert.deepEqual(figures('2031-01-02'), { invoiced: 15000, received: 12000, owed: 3900, toPay: 16380, open: [] });
   done.delete('E3'); // it has no way yet, so the app cannot know it
   assert.deepEqual(figures('2031-01-02'), { invoiced: 12000, received: 12000, owed: 900, toPay: 16380, open: ['E3'] });
+});
+
+test('the rate of what the till sells changes on its day and not before', () => {
+  const till = { item: 'Bread', vat: { from: '2031-01-03', rate: 'Reduced 10 %' } };
+  assert.equal(rateOn(till, '2031-01-02'), undefined);
+  assert.equal(rateOn(till, '2031-01-03'), 'Reduced 10 %');
+  assert.equal(rateOn({ item: 'Bread' }, '2031-01-03'), undefined);
+});
+
+test('what is owed to suppliers is read below its heading, or in the total of a list without one', () => {
+  assert.equal(centsBelow(['€9.00', 'Owed to suppliers', 'button: Mill · €163.80 · Due €163.80', 'button: Gas €1,250.00'], 'Owed to suppliers'), 141380);
+  assert.equal(centsBelow(['group: 2 shown Total of the rows shown €1,413.80', 'button: Mill €163.80 €163.80'], 'Owed to suppliers'), 141380);
+});
+
+test('half-days that a member uses are no pass to sell', () => {
+  assert.equal(wayOf({}, { line: { kind: 'Pass', qty: '-2' } }), null);
+  assert.ok(wayOf({}, { line: { kind: 'Pass', qty: '10' } }));
 });
