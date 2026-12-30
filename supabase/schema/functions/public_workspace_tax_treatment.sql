@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.public_workspace_tax_treatment(p_workspace uui
  SET search_path TO 'public'
 AS $function$
   select case
-    when coalesce(public.issuing_gate_of(public.eu_country_code(w.country_code)) ->> 'tax_system',
+    when coalesce(public.issuing_gate_of_on(public.eu_country_code(w.country_code), public.business_country_day(w.id)) ->> 'tax_system',
                   'vat') = 'sales_tax'
          and public.feature_effective(w.id, 'salesTax') then 'excluded'
     when w.vat_regime = 'vat_registered' then 'included'

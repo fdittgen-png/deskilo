@@ -36,21 +36,20 @@ const _country = 'a table of a country, asked with no business at hand';
 /// function that knows its business has no place here.
 const _allowed = <String, (int, String)>{
   'eu_country_code': (2, _country),
-  'feature_available_in': (2, _country),
+  'feature_available_in': (1, _country),
   'is_eu_country': (2, _country),
-  'issuing_gate_of': (2, _country),
+  'issuing_gate_of': (1, _country),
   'retention_rule_of': (2, _country),
   'sales_tax_status': (4, _country),
   'sales_tax_zip_rate': (2, _country),
   'supplier_tax_identifier': (2, _country),
   'tax_reference': (2, _country),
-  'tax_threshold_cents': (2, _country),
+  'tax_threshold_cents': (1, _country),
   'vat_percent_components': (2, _country),
-  'vat_tax_point_policy': (2, _country),
+  'vat_tax_point_policy': (1, _country),
   'withdraw_tax_reference': (1, _country),
   'vat_tax_point': (1, 'asked with a month and no business; nothing in the database calls it: workspace_vat_tax_point took its place'),
   'me_calendar_feed_read_v1': (2, 'the calendar of a person over several businesses: a wide window of moments, no day of a sale'),
-  'settle_invoices': (1, 'the day inside the signature of a settlement, a mark that nothing computes again'),
 };
 
 void main() {

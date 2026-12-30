@@ -33,7 +33,7 @@ begin
     end if;
   elsif p_change.kind = 'revise' then
     perform public.interworkspace_into_sales_draft(p_order, p_me, p_change.payload, p_request_id);
-    update public.interworkspace_changes c set agreed_by = p_me, agreed_at = now(), answered_request_id = p_request_id, automatic = p_automatic where c.id = p_change.id;
+    update public.interworkspace_changes c set agreed_by = p_me, agreed_at = public.business_now(p_workspace_id), answered_request_id = p_request_id, automatic = p_automatic where c.id = p_change.id;
     perform public.interworkspace_settle(p_order.id);
     return public.interworkspace_told(p_workspace_id, p_order.id, p_change.id);
   else
@@ -49,7 +49,7 @@ begin
     end if;
   end if;
   update public.interworkspace_changes c set state = case when v_refusal is null then 'applied' else 'refused' end, refusal = coalesce(v_refusal, ''),
-    agreed_by = p_me, agreed_at = coalesce(c.agreed_at, now()), answered_by = p_me, answered_at = now(), answered_request_id = p_request_id,
+    agreed_by = p_me, agreed_at = coalesce(c.agreed_at, public.business_now(p_workspace_id)), answered_by = p_me, answered_at = public.business_now(p_workspace_id), answered_request_id = p_request_id,
     automatic = p_automatic where c.id = p_change.id;
   perform public.interworkspace_settle(p_order.id, v_refusal, v_detail);
   return public.interworkspace_told(p_workspace_id, p_order.id, p_change.id);

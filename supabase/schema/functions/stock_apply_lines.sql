@@ -23,7 +23,7 @@ declare
   v_id uuid;
   t record;
   v_transit uuid := public.stock_transit_place(p_workspace_id);
-  v_today date := (now() at time zone coalesce(
+  v_today date := (public.business_now(p_workspace_id) at time zone coalesce(
     (select nullif(w.timezone, '') from public.workspaces w where w.id = p_workspace_id), 'UTC'))::date;
   v_ack boolean;
   v_ok boolean;

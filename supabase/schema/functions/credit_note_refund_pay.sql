@@ -43,7 +43,7 @@ begin
        'resolution', 'refunded',
        'note', v_note) || jsonb_strip_nulls(jsonb_build_object('day', p_day, 'way', p_way)),
      case when v_has_policy then 'pending' else 'confirmed' end,
-     case when v_has_policy then null else now() end)
+     case when v_has_policy then null else public.business_now(v_invoice.workspace_id) end)
   returning id into v_event_id;
 
   insert into public.credit_note_refunds
@@ -51,7 +51,7 @@ begin
   values
     (v_invoice.workspace_id, p_invoice_id, v_invoice.member_id, v_amount,
      coalesce((p_day + time '12:00') at time zone (
-       select coalesce(nullif(w.timezone, ''), 'UTC') from public.workspaces w where w.id = v_invoice.workspace_id), now()),
+       select coalesce(nullif(w.timezone, ''), 'UTC') from public.workspaces w where w.id = v_invoice.workspace_id), public.business_now(v_invoice.workspace_id)),
      p_way, v_note, 'pending', v_event_id, coalesce(v_actor_name, ''))
   returning id into v_refund_id;
   if not v_has_policy then

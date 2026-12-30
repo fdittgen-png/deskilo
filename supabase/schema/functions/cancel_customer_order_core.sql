@@ -35,7 +35,7 @@ begin
   end if;
   delete from public.customer_order_revisions r where r.order_id = v_o.id and r.status = 'draft';
   update public.customer_orders
-     set status = 'cancelled', cancelled_at = now(), cancel_reason = coalesce(btrim(p_reason), ''),
+     set status = 'cancelled', cancelled_at = public.business_now(p_workspace_id), cancel_reason = coalesce(btrim(p_reason), ''),
          cancelled_by_member_id = v_actor.id
    where id = v_o.id;
   return jsonb_build_object('order_id', v_o.id, 'status', 'cancelled');

@@ -59,7 +59,7 @@ begin
       'quantity', v_qty::text, 'from', v_transit, 'to', v_to));
     update public.stock_transfer_lines set received = received + v_qty where id = v_line.id;
   end loop;
-  v_moves := public.stock_apply_lines(p_workspace_id, v_me, p_request_id, v_lines, 'transfer', now(), '{}'::jsonb, 'transfer_receive');
+  v_moves := public.stock_apply_lines(p_workspace_id, v_me, p_request_id, v_lines, 'transfer', public.business_now(p_workspace_id), '{}'::jsonb, 'transfer_receive');
   select exists (select 1 from public.stock_transfer_lines x where x.transfer_id = v_tr.id and x.received < x.loaded) into v_open;
   update public.stock_transfers
      set status = case when v_open then 'partly_received' else 'received' end, revision = revision + 1

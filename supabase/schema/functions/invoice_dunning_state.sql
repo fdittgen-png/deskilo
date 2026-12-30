@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.invoice_dunning_state(p_invoice_id uuid, p_at timestamp with time zone DEFAULT now())
+CREATE OR REPLACE FUNCTION public.invoice_dunning_state(p_invoice_id uuid, p_at timestamp with time zone DEFAULT NULL::timestamp with time zone)
  RETURNS jsonb
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
@@ -17,5 +17,5 @@ begin
                          where m.id = v_member and m.user_id = auth.uid())) then
     raise exception 'not allowed to read the dunning state of this invoice';
   end if;
-  return public.invoice_dunning_state_core(p_invoice_id, p_at);
+  return public.invoice_dunning_state_core(p_invoice_id, coalesce(p_at, public.business_now(v_ws)));
 end $function$

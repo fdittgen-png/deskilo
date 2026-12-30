@@ -23,7 +23,7 @@ begin
   end if;
   select m.id into v_me from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid();
   insert into public.counter_tse_reopenings (workspace_id, outage_id, reason, decided_by_member_id, open_until)
-  values (p_workspace_id, v_outage.id, btrim(p_reason), v_me, now() + public.counter_tse_outage_cutoff(p_workspace_id));
+  values (p_workspace_id, v_outage.id, btrim(p_reason), v_me, now() + public.counter_tse_outage_cutoff(p_workspace_id)); -- real time: an outage lasts real hours
   return coalesce((select e from jsonb_array_elements(public.counter_tse_outage_state(p_workspace_id, v_outage.till_id)) e
                     where e ->> 'outage_id' = v_outage.id::text), '{}'::jsonb);
 end;

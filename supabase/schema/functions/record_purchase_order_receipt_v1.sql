@@ -40,7 +40,7 @@ begin
   if v_order.revision <> coalesce(p_revision, -1) then
     raise exception 'stale revision' using errcode = '40001';
   end if;
-  if p_received_on > (now() at time zone coalesce(
+  if p_received_on > (public.business_now(p_workspace_id) at time zone coalesce(
        (select nullif(w.timezone, '') from public.workspaces w where w.id = p_workspace_id), 'UTC'))::date then
     perform public.refuse('DKG32', '{"reason": "future"}', 'a delivery is not dated in the future');
   end if;

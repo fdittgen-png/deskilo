@@ -135,7 +135,7 @@ begin
   v_regime := coalesce(public.setting_value(p_workspace_id, 'counter.fiscal_obligation') #>> '{}', 'register_required');
   v_frozen := jsonb_build_object(
     'version', 1, 'number', v_number, 'currency', v_orig.currency, 'price_basis', v_orig.price_basis,
-    'issued_at', now(), 'tax_point', v_tp,
+    'issued_at', public.business_now(p_workspace_id), 'tax_point', v_tp,
     'lines', (select jsonb_agg(x -> 'line') from jsonb_array_elements(v_rows) x),
     'totals', jsonb_build_object('net_minor', v_net::text, 'tax_minor', v_tax::text, 'gross_minor', v_gross::text, 'currency', v_orig.currency),
     'tax_breakdown', v_breakdown,
@@ -172,7 +172,7 @@ begin
                                        corrects_receipt_id, number, frozen, total_minor, tax_minor, operation_id, fiscal_assumption,
                                        created_by_member_id, finalized_by_member_id, finalized_at)
   values (p_workspace_id, 'finalized', 'correction', v_orig.currency, v_orig.price_basis, v_orig.financial_subject_id, v_orig.source_kind, '',
-          v_orig.id, v_number, v_frozen, v_gross, v_tax, v_op.id, v_regime, v_me, v_me, now())
+          v_orig.id, v_number, v_frozen, v_gross, v_tax, v_op.id, v_regime, v_me, v_me, public.business_now(p_workspace_id))
   returning * into v_rec;
   for r in select value from jsonb_array_elements(v_rows) loop
     v_lineno := v_lineno + 1;

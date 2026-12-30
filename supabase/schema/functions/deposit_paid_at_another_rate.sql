@@ -9,7 +9,7 @@ AS $function$
   select exists (
     select 1 from public.invoices i
       join public.workspaces w on w.id = i.workspace_id
-     cross join lateral public.vat_tax_point_policy(coalesce(nullif(i.legal_snapshot ->> 'seller_country', ''), w.country_code)) p
+     cross join lateral public.vat_tax_point_policy_on(coalesce(nullif(i.legal_snapshot ->> 'seller_country', ''), w.country_code), public.business_country_day(w.id)) p
      cross join lateral (
        select coalesce(le.occurred_on, (m.matched_at at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date) as day
          from (select x.matched_at, x.payment_ledger_id from public.invoice_match_payments x where x.invoice_id = i.id

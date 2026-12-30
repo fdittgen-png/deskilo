@@ -13,8 +13,8 @@ begin
       from public.tax_reference t
      where (p_domain is null or t.domain = p_domain)
        and (p_country is null or t.country = upper(btrim(p_country)) or t.country = '*')
-       and t.valid_from <= coalesce(p_on, current_date)
-       and (t.valid_to is null or t.valid_to > coalesce(p_on, current_date))
+       and t.valid_from <= coalesce(p_on, current_date) -- real time: nobody handed in a day
+       and (t.valid_to is null or t.valid_to > coalesce(p_on, current_date)) -- real time: nobody handed in a day
      order by t.domain, t.country, t.key;
 end;
 $function$

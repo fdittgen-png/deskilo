@@ -95,7 +95,7 @@ begin
   values (v_ws, p_line_id, 'refund', v_invoice.id, v_free[1], p_request_id, p_actor)
   returning id into v_link;
   update public.bank_statement_lines
-     set invoice_id = v_invoice.id, refund_id = v_free[1], matched_by_member_id = p_actor, matched_at = now()
+     set invoice_id = v_invoice.id, refund_id = v_free[1], matched_by_member_id = p_actor, matched_at = public.business_now(v_ws)
    where id = p_line_id
   returning * into v_line;
   return jsonb_build_object('id', p_line_id, 'link_id', v_link, 'invoice_id', v_invoice.id,

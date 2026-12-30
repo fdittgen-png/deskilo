@@ -28,7 +28,7 @@ begin
     update public.reminder_intents set status = p_evidence where id = v_send.intent_id;
     return;
   end if;
-  v_state := public.invoice_dunning_state_core(v_send.invoice_id, now());
+  v_state := public.invoice_dunning_state_core(v_send.invoice_id, public.business_now(v_send.workspace_id));
   insert into public.invoice_reminders (workspace_id, invoice_id, by_name, automatic, level)
   values (v_send.workspace_id, v_send.invoice_id, coalesce(v_actor_name, ''), false, v_send.level)
   returning id into v_reminder_id;

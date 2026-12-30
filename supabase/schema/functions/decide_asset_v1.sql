@@ -59,7 +59,7 @@ begin
          available_for_use_on = p_available_for_use_on, site_id = p_site_id,
          custodian_member_id = p_custodian_member_id,
          external_asset_id = left(btrim(coalesce(p_external_asset_id, '')), 100),
-         decided_by_member_id = v_me, decided_at = now(), revision = revision + 1
+         decided_by_member_id = v_me, decided_at = public.business_now(p_workspace_id), revision = revision + 1
    where id = a.id and workspace_id = p_workspace_id
   returning * into a;
 

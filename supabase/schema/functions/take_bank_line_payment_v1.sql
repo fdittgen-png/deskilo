@@ -75,7 +75,7 @@ begin
      to_char(v_line.value_date, 'YYYY-MM'), v_line.value_date, 'explicit')
   returning id into v_ledger;
   update public.bank_statement_lines
-     set payment_ledger_id = v_ledger, matched_by_member_id = v_me, matched_at = now()
+     set payment_ledger_id = v_ledger, matched_by_member_id = v_me, matched_at = public.business_now(v_ws)
    where id = p_line_id
   returning * into v_line;
   insert into public.bank_line_customer_payments

@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.stock_valuation_v1(p_workspace_id uuid, p_at t
  SET search_path TO 'public'
 AS $function$
 declare
-  v_at timestamptz := coalesce(p_at, now());
+  v_at timestamptz := coalesce(p_at, public.business_now(p_workspace_id));
   v_currency text;
   v_lines jsonb; v_uncosted jsonb;
   v_lines_n int; v_uncosted_n int;
@@ -66,7 +66,7 @@ begin
   return jsonb_build_object(
     'basis', 'operational: recorded movements at recorded lot costs; not a posted stock-book balance',
     'cutoff', v_at,
-    'calculated_at', clock_timestamp(),
+    'calculated_at', clock_timestamp(), -- real time: when it was worked out
     'currency', v_currency,
     'movements_counted', v_counted,
     'last_recorded_at', v_recorded,

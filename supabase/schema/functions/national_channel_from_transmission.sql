@@ -17,7 +17,7 @@ begin
     return new;
   end if;
   if v_cc is not null
-     and coalesce((public.issuing_gate_of(v_cc) ->> 'national_channel_required')::boolean, false) then
+     and coalesce((public.issuing_gate_of_on(v_cc, public.business_country_day(new.workspace_id)) ->> 'national_channel_required')::boolean, false) then
     perform public.record_national_channel_acceptance_v1(
       new.workspace_id, v_cc, new.provider,
       case when new.environment = 'prod' then 'production' else 'sandbox' end,

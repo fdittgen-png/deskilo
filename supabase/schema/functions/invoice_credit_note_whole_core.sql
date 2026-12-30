@@ -17,7 +17,7 @@ declare
   v_vat_totals jsonb;
   v_issuer_name text;
   v_signature text;
-  v_issued timestamptz := now();
+  v_issued timestamptz := public.business_now(p_workspace_id);
 begin
   v_digest := encode(sha256(convert_to(jsonb_build_object('invoice_id', p_invoice_id, 'whole', true)::text, 'UTF8')), 'hex');
   v_id := public.financial_receipt_replay_v1(p_workspace_id, p_actor.id, p_request_id, 'invoice_credit_note', v_digest);

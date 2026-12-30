@@ -53,7 +53,7 @@ begin
   if v_count not between 1 and public.remote_order_max_lines() then
     perform public.refuse('DKR18', jsonb_build_object('problem', 'lines', 'max', public.remote_order_max_lines()), 'an order between two servers has one to a hundred lines');
   end if;
-  update public.purchase_orders set state = 'sent', sent_at = now(), sent_via = 'linked', revision = revision + 1
+  update public.purchase_orders set state = 'sent', sent_at = public.business_now(v_order.workspace_id), sent_via = 'linked', revision = revision + 1
    where id = v_order.id returning * into v_order;
   insert into public.remote_orders (workspace_id, link_id, generation, side, purchase_order_id, state, terms, request_id, acted_by)
   values (l.workspace_id, l.link_id, l.generation, 'buyer', v_order.id, 'sending', public.remote_order_terms(v_order), p_request_id, v_me) returning * into r;
@@ -64,7 +64,7 @@ begin
   update public.remote_orders o set fingerprint = public.remote_order_fingerprint(r.terms), place_event_id = public.business_outbox_put(l.link_id, 'order.place',
            jsonb_build_object('order_ref', r.order_ref, 'fingerprint', public.remote_order_fingerprint(r.terms), 'terms', r.terms))
    where o.id = r.id returning * into r;
-  update public.remote_orders o set seen_at = now(), seen_by = v_me where o.purchase_order_id = v_order.id and o.state = 'check' and o.seen_at is null;
+  update public.remote_orders o set seen_at = public.business_now(v_order.workspace_id), seen_by = v_me where o.purchase_order_id = v_order.id and o.state = 'check' and o.seen_at is null;
   perform public.business_outbox_tick();
   return public.remote_order_json(r) || '{"replayed": false}';
 end;
