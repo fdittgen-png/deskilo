@@ -4,7 +4,7 @@
 -- in a class is booked; the payment taken back, the rest given up and a hold that ran out before do to each what they do to an invoice
 -- paid alone, which stands beside every case here. A part payment does nothing. Rolled back.
 begin;
-select plan(46);
+select plan(51);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00577200' || lpad(n::text, 4, '0'))::uuid;
@@ -253,7 +253,45 @@ select is(pg_temp.of('t.y'), 'active', '... so the pass is valid at once: no pay
 select isnt(pg_temp.of('t.x'), 'active', '... and the pass that was called off is not');
 do $s$ begin perform pg_temp.must(pg_temp.run_as(1, format('select public.void_invoice(%L)::text', current_setting('t.c10')))); end $s$;
 select is(pg_temp.of('t.y'), 'pending', 'that invoice is voided: the pass is to be paid again');
+-- where payments are approved, that collective invoice waits for its yes: a pass, and an order through the same answer
+create function pg_temp.asked(p_yes boolean) returns text language sql as $f$
+  select pg_temp.run_as(1, format('select public.respond_to_event(%L, %L)::text', e.id, p_yes)) from public.events e
+   where e.workspace_id = pg_temp.u(101) and e.status = 'pending' and e.payload ->> 'invoice_id' = current_setting('t.c10') and e.payload ->> 'kind' = 'settlement'
+$f$;
+create function pg_temp.of_order() returns text language sql as $f$
+  select public.customer_order_payment(o) ->> 'state' from public.customer_orders o where o.id = current_setting('t.order')::uuid
+$f$;
+create function pg_temp.regroup() returns void language sql as $f$
+  select set_config('t.c10', pg_temp.gather(10, array(select i.id from public.invoices i
+    where i.id in (current_setting('t.y')::uuid, current_setting('t.o')::uuid) or i.credit_of_invoice_id in (current_setting('t.x')::uuid, current_setting('t.z')::uuid)))::text, false)
+$f$;
+do $s$ declare v_o text; v_prep jsonb; begin
+  -- an order of 60.00 with its invoice t.o, and one more sale of 60.00 that was called off, t.z: the two credits pay the pass and the order
+  update public.workspaces set feature_flags = feature_flags || '{"customerQuotes": true, "salesOrders": true}' where id = pg_temp.u(101);
+  v_o := pg_temp.must(pg_temp.run_as(1, format($q$select public.save_customer_order_draft_v1(%L, null, null, %L, null, null, 'PO-1', 'Work', %L::jsonb)::text$q$,
+    pg_temp.u(101), pg_temp.u(210), jsonb_build_array(jsonb_build_object('description', 'Work', 'quantity', '1', 'unit_price', '50', 'vat_rate_id', pg_temp.u(601),
+      'basis', 'net', 'supply', 'general', 'base_quantity', '1', 'unit', jsonb_build_object('code', 'piece', 'label', 'pc', 'un_ece_code', 'C62'))))))::jsonb ->> 'order_id';
+  perform pg_temp.must(pg_temp.run_as(1, format('select public.confirm_customer_order_v1(%L, %L, 1, 1)::text', pg_temp.u(101), v_o)));
+  v_prep := pg_temp.must(pg_temp.run_as(1, format('select public.prepare_order_invoice_v1(%L, %L, %L, %L)::text', pg_temp.u(101), v_o,
+    public.workspace_today(pg_temp.u(101)), public.workspace_today(pg_temp.u(101)) + 10)))::jsonb;
+  perform pg_temp.must(pg_temp.run_as(1, format('select public.invoice_customer_order_v1(%L, %L, %s, %L)::text', pg_temp.u(101), v_o, v_prep ->> 'draft_revision', pg_temp.u(1038))));
+  perform set_config('t.order', v_o, false);
+  perform set_config('t.o', (select invoice_id::text from public.customer_order_invoicings where order_id = v_o::uuid), false);
+  perform pg_temp.must(pg_temp.run_as(1, format('select public.session_entitlement_sell_v1(%L, %L, %L, %L, %L, null)::text', pg_temp.u(101), pg_temp.u(1036), pg_temp.u(210), pg_temp.u(901), 'settled')));
+  perform set_config('t.z', (select e.source_invoice_id::text from public.session_entitlements e where e.member_id = pg_temp.u(210)
+    and e.source_invoice_id not in (current_setting('t.x')::uuid, current_setting('t.y')::uuid)), false);
+  perform public.invoice_credit_note_whole_core(pg_temp.u(101), current_setting('t.z')::uuid, (select m from public.members m where m.id = pg_temp.u(201)), pg_temp.u(1037));
+  insert into public.validation_policies (workspace_id, event_type) values (pg_temp.u(101), 'invoice_payment');
+  perform pg_temp.regroup();
+end $s$;
+select is(pg_temp.of('t.y') || ' ' || pg_temp.of_order(), 'pending unpaid', 'where payments are approved it owes nothing and still waits: the pass and the order are unpaid');
+select is(pg_temp.asked(false), 'ok', 'the request is refused');
+select is(pg_temp.of('t.y') || ' ' || pg_temp.of_order(), 'pending unpaid', '... and they stay unpaid');
+do $s$ begin perform pg_temp.regroup(); end $s$;
+select is(pg_temp.asked(true), 'ok', 'asked again, the answer is yes');
+select is(pg_temp.of('t.y') || ' ' || pg_temp.of_order(), 'active paid', '... and both are paid');
 do $s$ begin
+  delete from public.validation_policies where workspace_id = pg_temp.u(101);
   perform pg_temp.must(pg_temp.run_as(1, format('select public.session_entitlement_sell_v1(%L, %L, %L, %L, %L, null)::text', pg_temp.u(101), pg_temp.u(1034), pg_temp.u(212), pg_temp.u(901), 'settled')));
   perform pg_temp.must(pg_temp.run_as(1, format('select public.session_entitlement_sell_v1(%L, %L, %L, %L, %L, null)::text', pg_temp.u(101), pg_temp.u(1035), pg_temp.u(212), pg_temp.u(901), 'settled')));
   insert into public.validation_policies (workspace_id, event_type) values (pg_temp.u(101), 'invoice_payment');

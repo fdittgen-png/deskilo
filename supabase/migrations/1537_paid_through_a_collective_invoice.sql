@@ -23,6 +23,19 @@ end
 $fn$;
 
 -- ── 1. the one answer ────────────────────────────────────────────────────
+-- Where payments are approved, making a collective invoice asks for a yes too. One that owes nothing, an invoice with its credit, is
+-- settled by that yes alone: until it comes, and after a no, the state is unpaid, a word every app reads. With a total above 0 the
+-- confirmed payment decides, as for every invoice.
+select pg_temp.patch('public.invoice_standing(uuid)', array[
+  array[$a$select c.id, c.number, c.member_id, c.voided_at is not null as voided, w.step > 0 as other,$a$,
+        $n$select c.id, c.number, c.member_id, c.voided_at is not null as voided, w.step > 0 as other,
+           c.kind = 'settlement' and c.total_cents <= 0 and exists (
+             select 1 from public.events e where e.workspace_id = c.workspace_id and e.type = 'invoice_payment'
+                and e.payload ->> 'kind' = 'settlement' and e.payload ->> 'invoice_id' = c.id::text and e.status in ('pending', 'rejected')) as unapproved,$n$],
+  array[$a$when c.open > 0 then case when c.paid > 0 then 'partly' else 'unpaid' end$a$,
+        $n$when c.open > 0 then case when c.paid > 0 then 'partly' else 'unpaid' end
+                     when c.unapproved then 'unpaid'$n$]]);
+
 -- What the money of an invoice means for the thing it was written for: whether it is paid whole, whether its rest was given up, and how
 -- much came in for it. Of an invoice in a collective one invoice_standing says it: nothing is divided, so a part payment is no money of
 -- any single one, and paid whole each counts with its own total. completed_on is the day of the payment that completed the collective
@@ -229,34 +242,41 @@ declare
   v_id uuid;
 begin$n$]]);
 
--- An invoice taken into a collective one, or let go of it. Only unpaid invoices are taken and only an unpaid collective invoice is
--- voided, so nearly always nothing changes and nobody is asked. Two cases do change it: a collective invoice whose credit notes leave
--- nothing to pay is paid the moment it is made, and one whose request is refused after money came lets its invoices go unpaid.
+-- Asks for each of these invoices what a payment asks: each kind for all of them in the order of their ids, the kinds in the order of
+-- the triggers on a payment.
+create function public.invoices_paid_follow(p_ids uuid[]) returns void
+language plpgsql security definer set search_path = public as $fn$
+declare
+  v_id uuid;
+begin
+  for v_id in select x from unnest(p_ids) x order by x loop
+    perform public.session_deposits_follow_settlement(v_id);
+  end loop;
+  for v_id in select x from unnest(p_ids) x order by x loop
+    perform public.session_entitlements_follow_settlement((select i.workspace_id from public.invoices i where i.id = v_id), v_id);
+  end loop;
+  for v_id in select x from unnest(p_ids) x order by x loop
+    perform public.session_place_purchases_follow(v_id);
+  end loop;
+end;
+$fn$;
+revoke execute on function public.invoices_paid_follow(uuid[]) from public, anon, authenticated;
+
+-- An invoice let go of a collective one. Only an unpaid collective invoice is voided, so nearly always nothing changes and nobody is
+-- asked. Two cases do change it: a collective invoice that owed nothing, and one whose request is refused after money came. One that is
+-- taken in was unpaid and stays so: what a collective invoice that owes nothing settles is asked with its request, below.
 create function public.invoices_collected_follow() returns trigger
 language plpgsql security definer set search_path = public as $fn$
 declare
   v_ids uuid[];
-  v_id uuid;
 begin
   select array_agg(distinct x) into v_ids
     from old_rows o join new_rows n on n.id = o.id
-    join public.invoices c on c.id = coalesce(n.settled_by_invoice_id, o.settled_by_invoice_id)
+    join public.invoices c on c.id = o.settled_by_invoice_id
    cross join lateral public.invoices_collected_by(n.id) x
    where n.settled_by_invoice_id is distinct from o.settled_by_invoice_id
      and (c.total_cents <= 0 or exists (select 1 from public.invoice_matches m where m.invoice_id = c.id));
-  if v_ids is null then
-    return null;
-  end if;
-  -- each kind for all invoices in the order of their ids, the kinds in the order of the triggers on a payment
-  for v_id in select x from unnest(v_ids) x order by x loop
-    perform public.session_deposits_follow_settlement(v_id);
-  end loop;
-  for v_id in select x from unnest(v_ids) x order by x loop
-    perform public.session_entitlements_follow_settlement((select i.workspace_id from public.invoices i where i.id = v_id), v_id);
-  end loop;
-  for v_id in select x from unnest(v_ids) x order by x loop
-    perform public.session_place_purchases_follow(v_id);
-  end loop;
+  perform public.invoices_paid_follow(v_ids);
   return null;
 end;
 $fn$;
@@ -264,6 +284,22 @@ revoke execute on function public.invoices_collected_follow() from public, anon,
 create trigger invoices_collected_follow after update on public.invoices
   referencing old table as old_rows new table as new_rows
   for each statement execute function public.invoices_collected_follow();
+
+-- The request of a collective invoice that owes nothing: made where nobody approves payments it is confirmed at once, else the yes comes
+-- later. It is written after the invoices were taken in, so only here is known whether they count.
+create function public.invoices_collected_approved() returns trigger
+language plpgsql security definer set search_path = public as $fn$
+begin
+  perform public.invoices_paid_follow(array(select public.invoices_collected_by(c.id)))
+     from public.invoices c
+    where c.id::text = new.payload ->> 'invoice_id' and c.workspace_id = new.workspace_id and c.kind = 'settlement' and c.total_cents <= 0;
+  return null;
+end;
+$fn$;
+revoke execute on function public.invoices_collected_approved() from public, anon, authenticated;
+create trigger invoices_collected_approved after insert or update of status on public.events
+  for each row when (new.type = 'invoice_payment' and new.payload ->> 'kind' = 'settlement' and new.status = 'confirmed')
+  execute function public.invoices_collected_approved();
 
 -- A hold that ends holds the collecting invoice too, as a payment on it does: whoever comes second sees what the first one left.
 select pg_temp.patch('public.session_deposit_lapse(uuid)', array[array[

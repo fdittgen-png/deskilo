@@ -7181,7 +7181,7 @@ routine public.invoice_send_basis(p_invoice_id uuid) -> jsonb | function | defin
 routine public.invoice_sent_document(p_invoice_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:be6647353314
 routine public.invoice_settled_by_payment(p_invoice_id uuid) -> boolean | function | definer | stable | exec:service_role | body:c625ae8db29d
 routine public.invoice_settled_cents(p_invoice_id uuid) -> bigint | function | definer | stable | exec:service_role | body:6185e4213f0f
-routine public.invoice_standing(p_invoice_id uuid) -> TABLE(collector_id uuid, collector_number text, collector_member_id uuid, state text, paid bigint, open bigint, given_up bigint, divided boolean) | function | definer | stable | exec:service_role | body:f1ca9fd20c01
+routine public.invoice_standing(p_invoice_id uuid) -> TABLE(collector_id uuid, collector_number text, collector_member_id uuid, state text, paid bigint, open bigint, given_up bigint, divided boolean) | function | definer | stable | exec:service_role | body:dcd1d40ba2ff
 routine public.invoice_standing_payments(p_workspace_id uuid) -> TABLE(invoice_id uuid, "position" bigint, cents bigint, paid_at timestamp with time zone, moved_money boolean, from_note boolean, payment_ledger_id uuid, from_cents bigint, to_cents bigint, received_on date) | function | definer | stable | exec:service_role | body:b72d8d63a443
 routine public.invoice_still_due_cents(p_invoice_id uuid) -> bigint | function | definer | stable | exec:service_role | body:da0167c186b1
 routine public.invoice_tax_rules(p_invoice invoices) -> jsonb | function | definer | stable | exec:service_role | body:93b6f8853eba
@@ -7189,10 +7189,12 @@ routine public.invoice_transmission_ends_notice() -> trigger | function | define
 routine public.invoice_transmissions_sync_phase() -> trigger | function | invoker | volatile | exec:service_role | body:3f7ae01ba028
 routine public.invoice_void_frees_rentals() -> trigger | function | definer | volatile | exec:service_role | body:61574c3ab8c7
 routine public.invoice_writeoff_waiting_refused(p_invoice_id uuid) -> void | function | definer | stable | exec:service_role | body:ca177c2705b2
+routine public.invoices_collected_approved() -> trigger | function | definer | volatile | exec:service_role | body:69988d1b2224
 routine public.invoices_collected_by(p_invoice_id uuid) -> SETOF uuid | function | definer | stable | exec:service_role | body:f7df64d52ae4
-routine public.invoices_collected_follow() -> trigger | function | definer | volatile | exec:service_role | body:e7cfea661aee
+routine public.invoices_collected_follow() -> trigger | function | definer | volatile | exec:service_role | body:a131efe632db
 routine public.invoices_from_foreign_sites_v1(p_workspace_id uuid, p_before uuid, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6cd290b3bce9
 routine public.invoices_immutable() -> trigger | function | invoker | volatile | exec:authenticated,service_role | body:c7f20bcd9e57
+routine public.invoices_paid_follow(p_ids uuid[]) -> void | function | definer | volatile | exec:service_role | body:310d3bb0492f
 routine public.invoices_reimbursement_guard() -> trigger | function | definer | volatile | exec:service_role | body:6e42a593d2a1
 routine public.is_admin_of(ws uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:734d9b921484
 routine public.is_business_contract(p_schedule_id uuid) -> boolean | function | definer | stable | exec:service_role | body:0c395d215ac5
@@ -10705,6 +10707,7 @@ trigger events.events_subject_left CREATE TRIGGER events_subject_left BEFORE UPD
 trigger events.expense_event_schedule_vat CREATE TRIGGER expense_event_schedule_vat BEFORE INSERT ON public.events FOR EACH ROW EXECUTE FUNCTION expense_event_schedule_vat()
 trigger events.former_member_customer_decided CREATE TRIGGER former_member_customer_decided AFTER UPDATE OF status ON public.events FOR EACH ROW EXECUTE FUNCTION former_member_customer_decided()
 trigger events.invoice_part_dated_on_approval CREATE TRIGGER invoice_part_dated_on_approval AFTER UPDATE OF status ON public.events FOR EACH ROW WHEN (((new.type = 'invoice_payment'::text) AND (old.status = 'pending'::text) AND (new.status = 'confirmed'::text))) EXECUTE FUNCTION invoice_part_dated_on_approval()
+trigger events.invoices_collected_approved CREATE TRIGGER invoices_collected_approved AFTER INSERT OR UPDATE OF status ON public.events FOR EACH ROW WHEN (((new.type = 'invoice_payment'::text) AND ((new.payload ->> 'kind'::text) = 'settlement'::text) AND (new.status = 'confirmed'::text))) EXECUTE FUNCTION invoices_collected_approved()
 trigger events.member_not_joined_subject_member_id CREATE TRIGGER member_not_joined_subject_member_id BEFORE INSERT OR UPDATE OF subject_member_id ON public.events FOR EACH ROW EXECUTE FUNCTION member_not_joined('subject_member_id')
 trigger events.purchase_expense_event_bridge CREATE TRIGGER purchase_expense_event_bridge AFTER INSERT ON public.events FOR EACH ROW WHEN ((new.type = 'expense'::text)) EXECUTE FUNCTION purchase_expense_event_bridge()
 trigger events.purchase_expense_event_stamp CREATE TRIGGER purchase_expense_event_stamp BEFORE INSERT ON public.events FOR EACH ROW WHEN ((new.type = 'expense'::text)) EXECUTE FUNCTION purchase_expense_event_stamp()
