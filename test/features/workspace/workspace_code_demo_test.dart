@@ -29,8 +29,8 @@ Future<void> _open(WidgetTester tester, {required bool demo}) async {
       if (demo) demoEntryProvider.overrideWith(_InDemo.new),
     ],
   );
-  await tester.pump();
-  await tester.pump(const Duration(milliseconds: 200));
+  // the business, then its server: the page shows no code before it knows both
+  await tester.pumpAndSettle();
 }
 
 class _InDemo extends DemoEntry {
