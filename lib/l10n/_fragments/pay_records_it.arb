@@ -34,7 +34,7 @@
   "payRecordOwesNo": "No, il cliente non lo deve più",
   "payRecordOwesOpen": "Non ancora deciso",
   "payRecordBeforeChange": "detto prima della modifica del fornitore",
-  "payRecordEarlier": "Risposte precedenti ({count})",
+  "payRecordEarlier": "{count, plural, one{1 risposta precedente} other{{count} risposte precedenti}}",
   "payRecordFormTitle": "Che cos’era?",
   "payRecordChooseCreditNote": "Una nota di credito",
   "payRecordChooseRefund": "Un rimborso registrato qui",

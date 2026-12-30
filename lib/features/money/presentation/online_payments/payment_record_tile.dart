@@ -12,7 +12,6 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../domain/payment_adjustment.dart';
 import '../../domain/reported_payment.dart';
 import '../../providers/money_workspace_seam.dart';
 import 'payment_record_words.dart';

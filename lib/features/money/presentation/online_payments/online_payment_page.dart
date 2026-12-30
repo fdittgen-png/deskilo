@@ -21,6 +21,9 @@ import 'payment_record_words.dart';
 class OnlinePaymentPage extends ConsumerWidget {
   const OnlinePaymentPage({super.key, required this.intentId});
 
+  /// The payment the address [uri] ends with.
+  OnlinePaymentPage.at(Uri uri, {super.key}) : intentId = uri.pathSegments.last;
+
   final String intentId;
 
   @override

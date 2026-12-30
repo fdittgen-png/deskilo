@@ -22937,7 +22937,7 @@
   "payRecordDispute": "Contestazione presso la banca",
   "payRecordDisputeOpen": "la banca non ha ancora deciso",
   "payRecordDone": "completato",
-  "payRecordEarlier": "Risposte precedenti ({count})",
+  "payRecordEarlier": "{count, plural, one{1 risposta precedente} other{{count} risposte precedenti}}",
   "payRecordEnded": "chiusa, l’esito non è stato comunicato",
   "payRecordFailed": "non riuscito, il pagamento resta valido",
   "payRecordFee": "Una commissione del fornitore di pagamenti",

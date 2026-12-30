@@ -3,10 +3,9 @@
 // What a person sees of the refunds, disputes and fees a payment provider reported, and how they say what each was.
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/money/demo_payment_reports.dart';
-import 'package:deskilo/features/money/domain/payment_adjustment.dart';
-import 'package:deskilo/features/money/domain/payment_intent.dart';
 import 'package:deskilo/features/money/domain/reported_payment.dart';
 import 'package:deskilo/features/money/presentation/online_payments/online_payment_page.dart';
+import 'package:deskilo/features/money/presentation/online_payments/say_what_it_was_sheet.dart';
 import 'package:deskilo/features/money/presentation/screens/recorded_payments_screen.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show Invoice, InvoiceLine;
 import 'package:flutter/material.dart';
@@ -155,6 +154,29 @@ void main() {
     await _tap(tester, 'pay-record-save');
     expect(money.paymentReports.single.answers.single.$2.creditNoteNumber, 'A-2');
     expect(find.text('Credit note A-2'), findsOneWidget);
+  });
+
+  testWidgets('a form that is closed again answers nothing and saves nothing', (tester) async {
+    final money = _money([_record('r-1', 2000, 3)]);
+    final payment = (await money.paymentGateway.fetchPaymentReport('ws-1', 'pi-1'))!;
+    Object? answer = 'open';
+    await _show(
+      tester,
+      money,
+      Builder(
+        builder: (context) => TextButton(
+          key: const ValueKey('open'),
+          onPressed: () async =>
+              answer = await showSayWhatItWas(context, workspaceId: 'ws-1', payment: payment, record: payment.records.single),
+          child: const Text('open'),
+        ),
+      ),
+    );
+    await _tap(tester, 'open');
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(answer, isNull);
+    expect(money.paymentReports.single.answers, isEmpty);
   });
 
   testWidgets('a fee is proposed as a fee, asks nothing about the customer and is still confirmed', (tester) async {

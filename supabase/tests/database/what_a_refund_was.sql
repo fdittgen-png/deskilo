@@ -77,7 +77,7 @@ end $$;
 insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name, workspace_name,
                              issuer_name, signature, kind, issued_at, vat_totals, parties, source, service_date, due_on, credit_of_invoice_id)
 select pg_temp.u(v.id), pg_temp.u(101), pg_temp.u(v.m), pg_temp.u(201), v.number, 't', '[]', v.cents, 'EUR', 'P', 'Answered', 'O', 'sig', 'full', now(),
-       '[]', '{}', 'standalone', current_date, current_date, pg_temp.u(v.of)
+       '[]', '{}', 'standalone', current_date, current_date, pg_temp.u(v.of) -- utc-date: the days of these invoices decide nothing here
   from (values (300, 202, 'A-1', 5000, null), (301, 202, 'A-2', -5000, 300), (303, 204, 'A-3', 5000, null), (302, 204, 'A-4', -5000, 303)) v(id, m, number, cents, of);
 insert into public.credit_note_refunds (id, workspace_id, invoice_id, member_id, amount_cents, paid_at, way, status, by_name)
 values (pg_temp.u(401), pg_temp.u(101), pg_temp.u(301), pg_temp.u(202), 2000, now(), 'transfer', 'confirmed', 'O'),

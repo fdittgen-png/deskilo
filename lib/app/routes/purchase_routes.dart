@@ -329,6 +329,6 @@ List<RouteBase> _onlinePaymentRoutes(RouteEnv env) => [
     redirect: env.guard(
       const RouteAccess(features: [WorkspaceFeature.moneyTab], to: '/money'),
     ),
-    builder: (context, state) => OnlinePaymentPage(intentId: state.pathParameters['id'] ?? ''),
+    builder: (context, state) => OnlinePaymentPage.at(state.uri),
   ),
 ];

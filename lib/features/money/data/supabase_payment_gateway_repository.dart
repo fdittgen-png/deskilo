@@ -4,13 +4,10 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
 import '../../../core/data/released_call.dart';
-import '../domain/payment_adjustment.dart';
 import '../domain/payment_claims.dart';
 import '../domain/payment_gateway_repository.dart';
-import '../domain/payment_intent.dart';
 import '../domain/payment_provider.dart';
 import '../domain/payment_test_check.dart';
-import '../domain/reported_payment.dart';
 import '../domain/settlement_fetch.dart';
 
 /// #2591 — online payments and their provider credentials, with its own client.

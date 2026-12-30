@@ -46027,7 +46027,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String payRecordEarlier(int count) {
-    return 'Risposte precedenti ($count)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count risposte precedenti',
+      one: '1 risposta precedente',
+    );
+    return '$_temp0';
   }
 
   @override

@@ -1,13 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo/core/settings/setting_defaults.g.dart';
 import 'package:deskilo/features/money/domain/invoice_commands.dart';
-import 'package:deskilo/features/money/domain/payment_adjustment.dart';
 import 'package:deskilo/features/money/domain/payment_claims.dart';
 import 'package:deskilo/features/money/domain/payment_gateway_repository.dart';
-import 'package:deskilo/features/money/domain/payment_intent.dart';
 import 'package:deskilo/features/money/domain/payment_provider.dart';
 import 'package:deskilo/features/money/domain/payment_test_check.dart';
-import 'package:deskilo/features/money/domain/reported_payment.dart';
 import 'package:deskilo/features/money/domain/settlement_fetch.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;

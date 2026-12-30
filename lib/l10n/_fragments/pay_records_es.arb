@@ -34,7 +34,7 @@
   "payRecordOwesNo": "No, el cliente no lo debe de nuevo",
   "payRecordOwesOpen": "Aún sin decidir",
   "payRecordBeforeChange": "dicho antes de que el proveedor lo cambiara",
-  "payRecordEarlier": "Respuestas anteriores ({count})",
+  "payRecordEarlier": "{count, plural, one{1 respuesta anterior} other{{count} respuestas anteriores}}",
   "payRecordFormTitle": "¿Qué fue?",
   "payRecordChooseCreditNote": "Una factura rectificativa",
   "payRecordChooseRefund": "Una devolución registrada aquí",

@@ -3,12 +3,8 @@
 // What the Demo's provider reported about a payment afterwards, kept and answered by the rules of the server
 // (payment_adjustments_v1, payment_adjustment_say_v1): the same records wait, and the same answers are refused.
 import 'package:deskilo/core/codes/dk_code.dart';
-import 'package:deskilo/features/money/domain/payment_adjustment.dart';
-import 'package:deskilo/features/money/domain/payment_intent.dart';
 import 'package:deskilo/features/money/domain/reported_payment.dart';
-import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
-import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show CreditNoteRefund;
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show CreditNoteRefund, Invoice;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../demo_money.dart';
@@ -42,7 +38,10 @@ class DemoPaymentReport {
   final answers = <(int, AdjustmentAnswer)>[];
 
   /// Whether the state takes or holds money.
-  bool get _holds => const {AdjustmentState.open, AdjustmentState.done, AdjustmentState.lost, AdjustmentState.ended}.contains(state);
+  bool get _holds => switch (state) {
+    AdjustmentState.open || AdjustmentState.done || AdjustmentState.lost || AdjustmentState.ended => true,
+    AdjustmentState.failed || AdjustmentState.won || AdjustmentState.unknown => false,
+  };
 
   /// Whether there is something to say of it at all.
   bool get asks => kind == AdjustmentKind.fee ? state == AdjustmentState.done : _holds;
@@ -122,32 +121,25 @@ class DemoPaymentReports {
   }
 
   /// Whether the reader sees the finances of [workspaceId].
-  bool _finances(String workspaceId) {
-    try {
-      _require(workspaceId);
-      return true;
-    } on PostgrestException {
-      // the Demo's rights say no: the reader is a customer
-      return false;
-    }
-  }
+  bool _finances(String workspaceId) => _m.functions?.answersForPayments(workspaceId) ?? true;
 
   /// Refuses whoever may not answer for the payments of [workspaceId].
-  void _require(String workspaceId) => _m.functions?.require(
-    WorkspaceFeature.moneyTab,
-    workspaceId,
-    oneOf: const [WorkspacePermission.viewFinances, WorkspacePermission.issueInvoices],
-  );
+  void _require(String workspaceId) => _m.functions?.requirePayments(workspaceId);
 
   /// The credit notes and the paid refunds of the customer of [p].
   ({List<AdjustmentDocument> notes, List<AdjustmentDocument> refunds}) _choices(PaymentIntent p) {
-    final notes = [for (final i in _m.invoices) if (i.memberId == p.memberId && i.creditOfInvoiceId != null && !i.isVoided) i];
+    final notes = [
+      for (final i in _m.invoices)
+        if (i.memberId == p.memberId && i.creditOfInvoiceId != null && !i.isVoided) i,
+    ];
+    AdjustmentDocument named(String id, Invoice note, DateTime day, int cents) =>
+        AdjustmentDocument(id: id, number: note.number, day: day, cents: cents, currency: note.currency);
     return (
-      notes: [for (final n in notes) AdjustmentDocument(id: n.id, number: n.number, day: n.issuedAt, cents: n.totalCents, currency: n.currency)],
+      notes: [for (final n in notes) named(n.id, n, n.issuedAt, n.totalCents)],
       refunds: [
         for (final n in notes)
           for (final r in _m.creditNoteRefundsStore[n.id] ?? const <CreditNoteRefund>[])
-            if (!r.pending) AdjustmentDocument(id: r.id, number: n.number, day: r.paidAt, cents: r.amountCents, currency: n.currency),
+            if (!r.pending) named(r.id, n, r.paidAt, r.amountCents),
       ],
     );
   }
@@ -189,7 +181,9 @@ class DemoPaymentReports {
     // a record of the Demo belongs to the one business of this store
     _require('ws-1');
     final record = _m.paymentReports.where((r) => r.id == seen.id).firstOrNull;
-    if (record == null) throw const PostgrestException(message: 'not allowed to answer for this payment', code: DkCode.dkn01);
+    if (record == null) {
+      throw const PostgrestException(message: 'not allowed to answer for this payment', code: DkCode.dkn01);
+    }
     if (record.state.name != seen.stateWire) {
       throw const PostgrestException(message: 'the provider changed this record meanwhile', code: DkCode.dkw02);
     }
@@ -220,7 +214,8 @@ class DemoPaymentReports {
     ));
     // released apps read the mark on the payment itself
     final i = _m.paymentIntents.indexOf(payment);
-    if (payment.state == PaymentIntentStatus.reversed && !_of(payment).any((r) => r.kind != AdjustmentKind.fee && r.waits)) {
+    final open = _of(payment).any((r) => r.kind != AdjustmentKind.fee && r.waits);
+    if (payment.state == PaymentIntentStatus.reversed && !open) {
       _m.paymentIntents[i] = payment.reviewedAt(_m.clock());
     }
     return _read(_m.paymentIntents[i], finances: true, one: true);

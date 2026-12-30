@@ -3,7 +3,6 @@
 // The words for what a provider reported about an online payment and for what a person said about it.
 import '../../../../core/i18n/app_format.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../domain/payment_adjustment.dart';
 import '../../domain/payment_provider.dart';
 import '../../domain/reported_payment.dart';
 import '../payment_provider_labels.dart';

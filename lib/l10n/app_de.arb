@@ -22937,7 +22937,7 @@
   "payRecordDispute": "Rückbuchung über die Bank",
   "payRecordDisputeOpen": "die Bank hat noch nicht entschieden",
   "payRecordDone": "erledigt",
-  "payRecordEarlier": "Frühere Antworten ({count})",
+  "payRecordEarlier": "{count, plural, one{1 frühere Antwort} other{{count} frühere Antworten}}",
   "payRecordEnded": "beendet, das Ergebnis wurde nicht gemeldet",
   "payRecordFailed": "fehlgeschlagen, die Zahlung bleibt bestehen",
   "payRecordFee": "Eine Gebühr des Zahlungsanbieters",

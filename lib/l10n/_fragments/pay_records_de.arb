@@ -34,7 +34,7 @@
   "payRecordOwesNo": "Nein, der Kunde schuldet es nicht wieder",
   "payRecordOwesOpen": "Noch nicht entschieden",
   "payRecordBeforeChange": "gesagt, bevor der Anbieter es geändert hat",
-  "payRecordEarlier": "Frühere Antworten ({count})",
+  "payRecordEarlier": "{count, plural, one{1 frühere Antwort} other{{count} frühere Antworten}}",
   "payRecordFormTitle": "Was war es?",
   "payRecordChooseCreditNote": "Eine Gutschrift",
   "payRecordChooseRefund": "Eine hier erfasste Erstattung",

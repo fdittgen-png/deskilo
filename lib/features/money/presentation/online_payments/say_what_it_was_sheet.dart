@@ -4,18 +4,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/codes/dk_code.dart';
-import '../../../../core/data/server_error.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/state/settled_value.dart';
-import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/payment_reversals.dart';
-import '../../domain/payment_adjustment.dart';
 import '../../domain/reported_payment.dart';
 import '../../providers/payment_reversals_provider.dart';
 import 'payment_record_words.dart';
@@ -27,18 +24,42 @@ Future<AdjustmentStatement?> showSayWhatItWas(
   required ReportedPayment payment,
   required PaymentAdjustment record,
 }) async {
-  final form = _Answer(record, workspaceId);
-  final saved = await showScopedFormSheet(context, (ref) => form.sheet(context, ref, payment));
+  final form = _Answer(record);
+  final l10n = context.l10n;
+  final saved = await showScopedFormSheet(context, (ref) => AppFormSheet(
+      title: l10n.payRecordFormTitle,
+      submitLabel: l10n.commonSave,
+      submitKey: const ValueKey('pay-record-save'),
+      onDispose: form._fields.dispose,
+      validate: () => form._errors(l10n),
+      onSubmit: () async {
+        final statement = form._statement;
+        final (ended, now) = await sayWhatRecordWas(
+          ref, workspaceId: workspaceId, intentId: payment.id, record: form.record, statement: statement,
+        );
+        // the form shows the record as it is now, and keeps what was typed
+        form.record = now;
+        if (ended == SayingEnded.saved) form.said = statement;
+        return switch (ended) {
+          SayingEnded.saved => null,
+          SayingEnded.changedMeanwhile => l10n.payRecordChanged(recordStateWord(l10n, now)),
+          SayingEnded.refused => l10n.payRecordRefused,
+        };
+      },
+      builder: (context, refresh) => form.fields(context, refresh, (workspaceId: workspaceId, intentId: payment.id)),
+    ),
+  );
   return saved ? form.said : null;
 }
 
+/// The one field that is typed.
+const _sentence = 'sentence';
+
 /// What is typed and chosen while the form is open.
 class _Answer {
-  _Answer(this.record, this.workspaceId)
+  _Answer(this.record)
     // a fee is proposed as one; everything else starts without a choice
     : what = record.kind == AdjustmentKind.fee ? AdjustmentWhat.fee : null;
-
-  final String workspaceId;
 
   /// The record as it was last read: the provider may change it while the form is open.
   PaymentAdjustment record;
@@ -46,7 +67,7 @@ class _Answer {
   String? creditNoteId;
   String? refundId;
   OwesAgain? owes;
-  final _fields = FormControllers(const {'sentence': ''});
+  final _fields = FormControllers(const {_sentence: ''});
 
   /// What was saved.
   AdjustmentStatement? said;
@@ -56,7 +77,7 @@ class _Answer {
     what: what,
     creditNoteId: creditNoteId,
     refundId: refundId,
-    sentence: _fields['sentence'].text,
+    sentence: _fields[_sentence].text,
     owes: AdjustmentStatement.asksOwes(record, what) ? owes : null,
   );
 
@@ -72,106 +93,79 @@ class _Answer {
       },
   };
 
-  /// Saves; a refusal answers its sentence and leaves the form as it is.
-  Future<String?> _save(WidgetRef ref, AppLocalizations l10n, String intentId) async {
-    final statement = _statement;
-    try {
-      await sayWhatRecordWas(ref, record, statement);
-      said = statement;
-      return null;
-    } on Object catch (e, st) {
-      TraceLogger.instance.log(TraceLevel.warn, 'money', 'the answer about a payment was refused', error: e, stackTrace: st);
-      if (serverErrorCode(e) != DkCode.dkw02) return l10n.payRecordRefused;
-      final provider = paymentReportProvider((workspaceId: workspaceId, intentId: intentId));
-      ref.invalidate(provider);
-      final now = await ref.read(provider.future);
-      record = now?.records.where((r) => r.id == record.id).firstOrNull ?? record;
-      return l10n.payRecordChanged(recordStateWord(l10n, record));
-    }
-  }
-
-  /// The form over [payment].
-  AppFormSheet sheet(BuildContext context, WidgetRef ref, ReportedPayment payment) {
+  /// The fields, drawn again after each choice; [payments] names the payment whose credit notes and refunds are offered.
+  List<Widget> fields(BuildContext context, VoidCallback refresh, ({String workspaceId, String intentId}) payments) {
     final l10n = context.l10n;
-    final format = ref.read(appFormatProvider);
-    final payments = (workspaceId: workspaceId, intentId: payment.id);
-    return AppFormSheet(
-      title: l10n.payRecordFormTitle,
-      submitLabel: l10n.commonSave,
-      submitKey: const ValueKey('pay-record-save'),
-      onDispose: _fields.dispose,
-      validate: () => _errors(l10n),
-      onSubmit: () => _save(ref, l10n, payment.id),
-      builder: (context, refresh) {
-        final gaps = _errors(l10n);
-        void set(VoidCallback change) {
-          change();
-          refresh();
-        }
+    final format = appFormatOf(context);
+    final gaps = _errors(l10n);
+    void set(VoidCallback change) {
+      change();
+      refresh();
+    }
 
-        return [
-          Text(
-            [recordKindWord(l10n, record.kind), recordAmountWord(l10n, format, record), recordStateWord(l10n, record)].join(' · '),
-            key: const ValueKey('pay-record-now'),
-          ),
-          const FormGap(),
-          AppRadioRows<AdjustmentWhat?>(
-            selected: what,
-            onSelected: (v) => set(() => what = v),
-            rows: [
-              for (final (value, words) in [
-                (AdjustmentWhat.creditNote, l10n.payRecordChooseCreditNote),
-                (AdjustmentWhat.refund, l10n.payRecordChooseRefund),
-                (AdjustmentWhat.fee, l10n.payRecordFee),
-                (AdjustmentWhat.words, l10n.payRecordChooseWords),
-              ])
-                AppRadioRow(value: value, key: ValueKey('pay-record-what-${value.wire}'), title: Text(words)),
-            ],
-          ),
-          _FieldError('what', gaps),
-          if (what == AdjustmentWhat.creditNote || what == AdjustmentWhat.refund)
-            _Documents(
-              payment: payments,
-              of: what!,
-              chosen: what == AdjustmentWhat.refund ? refundId : creditNoteId,
-              onChosen: (id) => set(() => what == AdjustmentWhat.refund ? refundId = id : creditNoteId = id),
-            ),
-          _FieldError(what == AdjustmentWhat.refund ? 'refund' : 'creditNote', gaps),
-          if (what == AdjustmentWhat.words) ...[
-            const FormGap(),
-            AppTextField(
-              controller: _fields['sentence'],
-              key: const ValueKey('pay-record-sentence'),
-              fieldKey: 'sentence',
-              label: l10n.payRecordSentence,
-              maxLines: 3,
-            ),
-          ],
-          if (AdjustmentStatement.asksOwes(record, what)) ...[
-            const FormGap(),
-            FormSection(
-              title: l10n.payRecordOwesQuestion,
-              children: [
-                Text(l10n.payRecordOwesHint),
-                AppRadioRows<OwesAgain?>(
-                  selected: owes,
-                  onSelected: (v) => set(() => owes = v),
-                  rows: [
-                    for (final (value, words) in [
-                      (OwesAgain.yes, l10n.payRecordOwesYes),
-                      (OwesAgain.no, l10n.payRecordOwesNo),
-                      (OwesAgain.undecided, l10n.payRecordOwesOpen),
-                    ])
-                      AppRadioRow(value: value, key: ValueKey('pay-record-owes-${value.name}'), title: Text(words)),
-                  ],
-                ),
-                _FieldError('owes', gaps),
+    return [
+      Text(
+        [recordKindWord(l10n, record.kind), recordAmountWord(l10n, format, record), recordStateWord(l10n, record)].join(' · '),
+        key: const ValueKey('pay-record-now'),
+      ),
+      const FormGap(),
+      AppRadioRows<AdjustmentWhat?>(
+        key: const ValueKey('pay-record-what'),
+        selected: what,
+        onSelected: (v) => set(() => what = v),
+        rows: [
+          for (final (value, words) in [
+            (AdjustmentWhat.creditNote, l10n.payRecordChooseCreditNote),
+            (AdjustmentWhat.refund, l10n.payRecordChooseRefund),
+            (AdjustmentWhat.fee, l10n.payRecordFee),
+            (AdjustmentWhat.words, l10n.payRecordChooseWords),
+          ])
+            AppRadioRow(value: value, key: ValueKey('pay-record-what-${value.wire}'), title: Text(words)),
+        ],
+      ),
+      _FieldError('what', gaps),
+      if (what == AdjustmentWhat.creditNote || what == AdjustmentWhat.refund)
+        _Documents(
+          payment: payments,
+          of: what!,
+          chosen: what == AdjustmentWhat.refund ? refundId : creditNoteId,
+          onChosen: (id) => set(() => what == AdjustmentWhat.refund ? refundId = id : creditNoteId = id),
+        ),
+      _FieldError(what == AdjustmentWhat.refund ? 'refund' : 'creditNote', gaps),
+      if (what == AdjustmentWhat.words) ...[
+        const FormGap(),
+        AppTextField(
+          controller: _fields[_sentence],
+          key: const ValueKey('pay-record-sentence'),
+          fieldKey: _sentence,
+          label: l10n.payRecordSentence,
+          maxLines: 3,
+        ),
+      ],
+      if (AdjustmentStatement.asksOwes(record, what)) ...[
+        const FormGap(),
+        FormSection(
+          title: l10n.payRecordOwesQuestion,
+          children: [
+            Text(l10n.payRecordOwesHint),
+            AppRadioRows<OwesAgain?>(
+              key: const ValueKey('pay-record-owes'),
+              selected: owes,
+              onSelected: (v) => set(() => owes = v),
+              rows: [
+                for (final (value, words) in [
+                  (OwesAgain.yes, l10n.payRecordOwesYes),
+                  (OwesAgain.no, l10n.payRecordOwesNo),
+                  (OwesAgain.undecided, l10n.payRecordOwesOpen),
+                ])
+                  AppRadioRow(value: value, key: ValueKey('pay-record-owes-${value.name}'), title: Text(words)),
               ],
             ),
+            _FieldError('owes', gaps),
           ],
-        ];
-      },
-    );
+        ),
+      ],
+    ];
   }
 }
 
@@ -202,8 +196,9 @@ class _Documents extends ConsumerWidget {
       return Text(refunds ? l10n.payRecordNoRefunds : l10n.payRecordNoCreditNotes, key: const ValueKey('pay-record-none'));
     }
     return Padding(
-      padding: const EdgeInsetsDirectional.only(start: 24),
+      padding: const EdgeInsetsDirectional.only(start: AppSpacing.lg),
       child: AppRadioRows<String?>(
+        key: const ValueKey('pay-record-documents'),
         selected: chosen,
         onSelected: onChosen,
         rows: [

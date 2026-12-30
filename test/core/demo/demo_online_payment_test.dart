@@ -5,7 +5,6 @@
 // answer leaves the books, the invoices and the payments list telling one
 // story, and a second confirmation of the same order never credits twice.
 import 'package:deskilo/core/demo/data/money/demo_payment_gateway_repository.dart';
-import 'package:deskilo/features/money/domain/payment_adjustment.dart';
 import 'package:deskilo/features/money/domain/reported_payment.dart';
 import 'package:flutter_test/flutter_test.dart';
 

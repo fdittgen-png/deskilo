@@ -69555,7 +69555,7 @@ abstract class AppLocalizations {
   /// **'All refunds, disputes and fees'**
   String get payRecordAll;
 
-  /// Nothing of the payment is gone.
+  /// Nothing of the payment is gone. The amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'Nothing is gone: {amount} left.'**
@@ -69636,7 +69636,7 @@ abstract class AppLocalizations {
   /// Title of the folded earlier answers.
   ///
   /// In en, this message translates to:
-  /// **'Earlier answers ({count})'**
+  /// **'{count, plural, one{1 earlier answer} other{{count} earlier answers}}'**
   String payRecordEarlier(int count);
 
   /// State of a dispute that ended without a reported result.
@@ -69711,7 +69711,7 @@ abstract class AppLocalizations {
   /// **'Write a new invoice'**
   String get payRecordInvoice;
 
-  /// The money is owed again; nothing is booked.
+  /// The money is owed again; nothing is booked. The amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'To ask for {amount} again, write a new invoice. Nothing is booked yet. Text for the line:'**
@@ -69777,7 +69777,7 @@ abstract class AppLocalizations {
   /// **'The payment provider reported nothing about this payment afterwards.'**
   String get payRecordNothing;
 
-  /// One amount and its day, part of a list.
+  /// One amount and its day, part of a list. The amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'{amount} on {day}'**
@@ -69849,7 +69849,7 @@ abstract class AppLocalizations {
   /// **'reported on {day}'**
   String payRecordReportedOn(String day);
 
-  /// Answer: the credit note with this number.
+  /// Answer: the credit note with this number. The number is a reference.
   ///
   /// In en, this message translates to:
   /// **'Credit note {number}'**
@@ -69867,7 +69867,7 @@ abstract class AppLocalizations {
   /// **'A document that is no longer there'**
   String get payRecordSaidGone;
 
-  /// Answer: a refund recorded in the app.
+  /// Answer: a refund recorded in the app. The amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'Refund recorded here: {amount}, {day}'**

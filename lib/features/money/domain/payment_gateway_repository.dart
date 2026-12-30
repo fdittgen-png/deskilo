@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'payment_adjustment.dart';
 import 'payment_claims.dart';
-import 'payment_intent.dart';
 import 'payment_provider.dart';
 import 'payment_test_check.dart';
 import 'reported_payment.dart';
 import 'settlement_fetch.dart';
+
+// what the port answers with
+export 'reported_payment.dart';
 
 /// #2591 — online payments: the attempts, which providers the workspace
 /// can charge with, the owner's credentials, and starting a checkout.

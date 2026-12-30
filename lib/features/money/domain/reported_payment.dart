@@ -6,6 +6,10 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'payment_adjustment.dart';
 import 'payment_intent.dart';
 
+// a payment is read together with its records and the attempt it came from
+export 'payment_adjustment.dart';
+export 'payment_intent.dart';
+
 /// A credit note or a recorded refund of the customer that an answer can name.
 class AdjustmentDocument {
   const AdjustmentDocument({required this.id, required this.number, required this.day, required this.cents, required this.currency});

@@ -263,9 +263,7 @@ const List<RouteRule> routeRules = [
     place: 'drawer-invoices',
     measure: PageMeasure.work,
   ),
-  // #3607 — an open invoice beside the list (or its page).
-  // #3614 — an open customer beside the list (or their page).
-  RouteRule(
+  RouteRule( // #3614 — an open customer beside the list (or their page). // #3607 — an open invoice beside the list (or its page).
     '/invoices/customer/:id',
     RouteClass.workspace, namesRole: true,
     place: 'drawer-invoices',

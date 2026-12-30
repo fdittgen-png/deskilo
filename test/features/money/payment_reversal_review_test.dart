@@ -6,7 +6,6 @@
 // say it, with the amount the provider reversed.
 import 'package:deskilo/core/demo/data/account_activity_repository.dart';
 import 'package:deskilo/features/money/domain/account_activity.dart';
-import 'package:deskilo/features/money/domain/payment_intent.dart';
 import 'package:deskilo/features/money/domain/reported_payment.dart';
 import 'package:deskilo/features/money/presentation/screens/account_activity_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/recorded_payments_screen.dart';

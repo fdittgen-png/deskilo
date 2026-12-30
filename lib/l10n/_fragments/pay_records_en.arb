@@ -66,7 +66,7 @@
   },
   "payRecordOnDay": "{amount} on {day}",
   "@payRecordOnDay": {
-    "description": "One amount and its day, part of a list.",
+    "description": "One amount and its day, part of a list. The amount arrives formatted.",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -99,7 +99,7 @@
   },
   "payRecordAllThere": "Nothing is gone: {amount} left.",
   "@payRecordAllThere": {
-    "description": "Nothing of the payment is gone.",
+    "description": "Nothing of the payment is gone. The amount arrives formatted.",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -145,7 +145,7 @@
   },
   "payRecordSaidCreditNote": "Credit note {number}",
   "@payRecordSaidCreditNote": {
-    "description": "Answer: the credit note with this number.",
+    "description": "Answer: the credit note with this number. The number is a reference.",
     "placeholders": {
       "number": {
         "type": "String"
@@ -154,7 +154,7 @@
   },
   "payRecordSaidRefund": "Refund recorded here: {amount}, {day}",
   "@payRecordSaidRefund": {
-    "description": "Answer: a refund recorded in the app.",
+    "description": "Answer: a refund recorded in the app. The amount arrives formatted.",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -188,7 +188,7 @@
   "@payRecordBeforeChange": {
     "description": "Beside an answer the provider overtook."
   },
-  "payRecordEarlier": "Earlier answers ({count})",
+  "payRecordEarlier": "{count, plural, one{1 earlier answer} other{{count} earlier answers}}",
   "@payRecordEarlier": {
     "description": "Title of the folded earlier answers.",
     "placeholders": {
@@ -268,7 +268,7 @@
   },
   "payRecordInvoiceHint": "To ask for {amount} again, write a new invoice. Nothing is booked yet. Text for the line:",
   "@payRecordInvoiceHint": {
-    "description": "The money is owed again; nothing is booked.",
+    "description": "The money is owed again; nothing is booked. The amount arrives formatted.",
     "placeholders": {
       "amount": {
         "type": "String"
