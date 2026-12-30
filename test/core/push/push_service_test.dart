@@ -8,6 +8,7 @@ import 'dart:typed_data';
 import 'package:deskilo/core/notifications/notification_taps.dart';
 import 'package:deskilo/core/push/push_connector.dart';
 import 'package:deskilo/core/push/push_endpoint_repository.dart';
+import 'package:deskilo/core/push/push_registration.dart';
 import 'package:deskilo/core/push/push_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -81,9 +82,18 @@ class FakePushEndpointRepository implements PushEndpointRepository {
   final notifications = FakeNotificationService();
   final service = PushService(
     connector: connector,
-    repository: repository,
+    registration: PushRegistration(() async => [
+      PushServer(
+        source: '',
+        account: 'me',
+        register: (endpoint) async {
+          await repository.saveEndpoint(memberIds: ['member-1', 'member-9'], endpoint: endpoint);
+          return true;
+        },
+        remove: repository.removeEndpoint,
+      ),
+    ]),
     notifications: notifications,
-    myMemberIds: () async => ['member-1', 'member-9'],
     texts: PushTexts(
       title: 'DesKilo',
       bodyOf: (kind) => switch (kind) {

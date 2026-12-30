@@ -8,7 +8,7 @@ import '../notifications/notification_taps.dart';
 import '../trace/trace_logger.dart';
 import 'notification_reference.dart';
 import 'push_connector.dart';
-import 'push_endpoint_repository.dart';
+import 'push_registration.dart';
 
 /// Where the push pipeline stands (#424): surfaced in Settings so a
 /// dead setup stops being invisible.
@@ -36,7 +36,8 @@ class PushTexts {
   final String Function(String kind) bodyOf;
 }
 
-/// Push pipeline (#72, FCM-only since #428): endpoint rows on the server
+/// Push pipeline (#72, FCM-only since #428): endpoint rows on every server
+/// of the person ([PushRegistration])
 /// → generic ping when someone must confirm a pending event. Payloads
 /// carry no personal data; the client localizes the notification text.
 /// #2559 C2 — a payload's qualified reference rides on the local
@@ -44,17 +45,15 @@ class PushTexts {
 class PushService {
   PushService({
     required this._connector,
-    required this._repository,
+    required this._registration,
     required this._notifications,
-    required this._myMemberIds,
     required this._texts,
     this._taps,
   });
 
   final PushConnector _connector;
-  final PushEndpointRepository _repository;
+  final PushRegistration _registration;
   final NotificationService _notifications;
-  final Future<List<String>> Function() _myMemberIds;
   final PushTexts _texts;
   final NotificationTaps? _taps;
   bool _available = false;
@@ -62,8 +61,6 @@ class PushService {
   /// Live pipeline state for the Settings status line (#424).
   final ValueNotifier<PushStatus> status =
       ValueNotifier(PushStatus.notConfigured);
-
-  String? _endpoint;
 
   /// Best-effort start: no distributor or no platform support simply
   /// means local notifications only.
@@ -103,37 +100,20 @@ class PushService {
     ));
   }
 
+  /// The transport gave this device an address: every server hears of it.
   Future<void> _onNewEndpoint(String url) async {
-    _endpoint = url;
     status.value = PushStatus.registered;
-    try {
-      await _repository.saveEndpoint(
-        memberIds: await _myMemberIds(),
-        endpoint: url,
-      );
-    } on Object catch (e, st) {
-      debugPrint('push endpoint save failed: $e\n$st');
-      TraceLogger.instance.error('push', 'push endpoint save failed',
-          error: e, stackTrace: st);
-    }
+    await _registration.endpointIs(url);
   }
 
-  /// #1914 — the person turned push off on this device: the server
+  /// #1914 — the person turned push off on this device: every server
   /// forgets this device's endpoint, so nothing more is sent to it.
   Future<void> optOut() => _onUnregistered();
 
+  /// The device has no address any more, or shall have none.
   Future<void> _onUnregistered() async {
-    final endpoint = _endpoint;
-    _endpoint = null;
     status.value = PushStatus.notConfigured;
-    if (endpoint == null) return;
-    try {
-      await _repository.removeEndpoint(endpoint);
-    } on Object catch (e, st) {
-      debugPrint('push endpoint removal failed: $e\n$st');
-      TraceLogger.instance.error('push', 'push endpoint removal failed',
-          error: e, stackTrace: st);
-    }
+    await _registration.forget();
   }
 
   /// Decodes a push message and raises a local notification. Unknown or

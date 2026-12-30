@@ -13,6 +13,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/backend/backend_settings.dart';
+import '../../../../core/backend/connected_installation_providers.dart';
 import '../../../../core/l10n/app_language.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/language_words.dart';
@@ -25,6 +26,7 @@ import '../../../../core/ui/setup_step_layout.dart';
 import '../../../../l10n/dictionary_labels.dart';
 import '../../domain/invite_uri.dart';
 import '../../domain/workspace.dart';
+import '../../providers/business_server_providers.dart';
 import 'invite_sheet.dart';
 
 class SetupInviteStep extends ConsumerStatefulWidget {
@@ -55,9 +57,19 @@ class _SetupInviteStepState extends ConsumerState<SetupInviteStep> {
 
   @override
   Widget build(BuildContext context) {
+    final server = businessServerProvider(widget.workspace.id);
+    return AsyncReadBody(
+      value: ref.watch(server),
+      retryKey: const ValueKey('business-server-retry'),
+      onRetry: () => ref.invalidate(connectedSourcesProvider),
+      data: (target) => _step(context, target),
+    );
+  }
+
+  /// The step for a business that lives on the server [target].
+  Widget _step(BuildContext context, BackendEndpoint target) {
     final workspace = widget.workspace;
     final code = workspace.inviteCode;
-    final target = ref.watch(activeBackendProvider).value;
     final payload = InviteUriCodec.encode(
       code: code,
       role: InviteRole.user,

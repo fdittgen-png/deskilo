@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/async_read_body.dart';
+import '../../workspace/providers/business_server_providers.dart';
 import '../providers/directory_providers.dart';
 
 class MemberEmploymentTile extends ConsumerWidget {
@@ -42,7 +43,7 @@ class MemberEmploymentTile extends ConsumerWidget {
                 errorText:
                     l.portalActionFailed,
                 action: () => ref
-                    .read(accountContactActionsProvider())
+                    .read(accountContactActionsProvider(source: ref.read(openBusinessSourceProvider)))
                     .employment(member, employed: employed),
               );
               if (ok && context.mounted) {

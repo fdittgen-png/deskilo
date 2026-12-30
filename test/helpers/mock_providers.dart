@@ -683,7 +683,7 @@ List<Override> standardTestOverrides({
       workspaceHostRepositoryProvider
           .overrideWithValue(workspaceHosts ?? const LocalOnlyWorkspaceHostRepository()),
       publicDiscoveryRepositoryProvider.overrideWith((ref)=>directoryFake),
-      publicationRepositoryProvider.overrideWith((ref)=>directoryFake),
+      publicationRepositoryProvider.overrideWith((ref, _)=>directoryFake),
       directoryParticipantRepositoryProvider.overrideWith((ref)=>directoryFake),
       // #1823 — the account layer, in memory; the account is the session's.
       meRepositoryProvider.overrideWith((ref) => meFake),

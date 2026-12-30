@@ -13,7 +13,6 @@ import 'package:deskilo/core/backend/connected_installations.dart';
 import 'package:deskilo/core/backend/context_client_providers.dart';
 import 'package:deskilo/core/backend/context_clients.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
-import 'package:deskilo/core/push/push_providers.dart';
 import 'package:deskilo/core/session/session_source.dart';
 import 'package:deskilo/core/settings/settings.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
@@ -227,10 +226,6 @@ void main() {
       () => container.read(actionConfirmationRepositoryProvider).get('c-1'),
       () => container.read(mcpAdminRepositoryProvider).policy('ws-1'),
       () => container.read(mcpOnboardingRepositoryProvider).consentStatus('a-1'),
-      // #2564 O5: a push endpoint is registered at the member's host.
-      () => container
-          .read(pushEndpointRepositoryProvider)
-          .saveEndpoint(memberIds: ['m-1'], endpoint: 'e-1'),
     ];
     for (final read in reads) {
       try {

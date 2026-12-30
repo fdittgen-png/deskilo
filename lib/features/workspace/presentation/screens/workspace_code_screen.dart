@@ -7,7 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../../../../core/backend/backend_settings.dart';
+import '../../../../core/backend/connected_installation_providers.dart';
 import '../../../../core/demo/demo_entry.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
@@ -16,12 +16,14 @@ import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../core/ui/qr_png.dart';
 import '../../domain/invite_uri.dart';
+import '../../providers/business_server_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../widgets/invite_sheet.dart';
 
@@ -170,13 +172,16 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
     final isAdminInvite = _role == InviteRole.admin && isOwner;
     final demo = ref.watch(demoEntryProvider);
     final code = isAdminInvite ? _adminCode : workspace.inviteCode;
-    final payload = code == null
+    // the server the business lives on; until it is known there is no code to show
+    final server = ref.watch(businessServerProvider(workspace.id));
+    final target = server.hasError ? null : server.value;
+    final payload = code == null || target == null
         ? null
         : InviteUriCodec.encode(
             code: code,
             role: isAdminInvite ? InviteRole.admin : InviteRole.user,
             // #1652 — the QR names the server it was issued on.
-            target: ref.watch(activeBackendProvider).value,
+            target: target,
           );
 
     return Scaffold(
@@ -241,7 +246,13 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
                 SizedBox(
                   height: 240,
                   child: Center(
-                    child: _minting
+                    child: server.hasError
+                        ? ReadFailureBanner(
+                            error: server.error!,
+                            retryKey: const ValueKey('business-server-retry'),
+                            onRetry: () => ref.invalidate(connectedSourcesProvider),
+                          )
+                        : _minting || target == null
                         ? const LoadingView()
                         : OutlinedButton.icon(
                             key: const ValueKey('admin-invite-retry'),
