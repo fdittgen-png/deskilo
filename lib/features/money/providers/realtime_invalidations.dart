@@ -86,7 +86,10 @@ final moneyInvalidations = [
   ),
   // A payment the provider reversed, or one somebody looked at. After a lost
   // connection it is read again too: either may have been missed.
-  InvalidationContribution(const ['payment_intents', kResyncSignal], [paymentReversalsProvider]),
+  InvalidationContribution(
+    const ['payment_intents', kResyncSignal],
+    [paymentReversalsProvider, paymentReportsProvider, paymentReportProvider],
+  ),
   // #4843 -- a decided request for extra half-days (an event) and every money change move the month's allowance and
   // what a member holds: the member's statement and holdings refetch beside one's own.
   // A decided or withdrawn price deal changes the member's prices.

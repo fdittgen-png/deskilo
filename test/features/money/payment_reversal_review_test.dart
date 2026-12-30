@@ -7,6 +7,7 @@
 import 'package:deskilo/core/demo/data/account_activity_repository.dart';
 import 'package:deskilo/features/money/domain/account_activity.dart';
 import 'package:deskilo/features/money/domain/payment_intent.dart';
+import 'package:deskilo/features/money/domain/reported_payment.dart';
 import 'package:deskilo/features/money/presentation/screens/account_activity_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/recorded_payments_screen.dart';
 import 'package:deskilo/features/money/presentation/widgets/online_payment_status_card.dart';
@@ -57,9 +58,9 @@ class _UnreadGateway extends DemoPaymentGateway {
   final _Unread _money;
 
   @override
-  Future<List<PaymentIntent>> fetchReversalsAwaitingReview(String workspaceId) async {
+  Future<WaitingReports> fetchWaitingReports(String workspaceId) async {
     if (!_money.answers) throw StateError('no answer');
-    return super.fetchReversalsAwaitingReview(workspaceId);
+    return super.fetchWaitingReports(workspaceId);
   }
 }
 
@@ -140,10 +141,10 @@ void main() {
     );
   });
 
-  testWidgets('the payments screen lists it until it is marked looked at', (
+  testWidgets('a server without single records: the payments screen lists it until it is marked looked at', (
     tester,
   ) async {
-    final money = DemoMoney()..paymentIntents.add(_reversed());
+    final money = DemoMoney()..paymentIntents.add(_reversed())..paymentGateway.keepsReports = false;
     await pumpApp(
       tester,
       const RecordedPaymentsScreen(),
@@ -183,7 +184,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('inline-banner-action')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('read-failure')), findsNothing);
-    expect(find.byKey(const ValueKey('payment-reversal-pi-1')), findsOneWidget);
+    expect(find.byKey(const ValueKey('waiting-record-report-pi-1')), findsOneWidget);
   });
 
   testWidgets('the member\'s own history labels a reversed payment', (

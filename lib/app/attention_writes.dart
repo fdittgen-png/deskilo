@@ -35,7 +35,7 @@ const attentionWrites = <String, Set<String>>{
   // a payment on its way back, and somebody who looked at it
   'reversals': {
     'class_buy_cancel_v1', 'class_withdraw_v1', 'open_payment_intent', 'open_standalone_payment_intent_v1',
-    'payment_intents', 'review_payment_reversal_v1', 'session_withdrawal_settle_v1', 'withdraw_payment_claim',
+    'payment_adjustment_say_v1', 'payment_intents', 'review_payment_reversal_v1', 'session_withdrawal_settle_v1', 'withdraw_payment_claim',
   },
   // a bill sent for a decision, decided or changed
   'purchaseApprovals': {

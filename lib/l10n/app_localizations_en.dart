@@ -2670,8 +2670,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Look at $count payments the provider reversed',
-      one: 'Look at 1 payment the provider reversed',
+      other: 'Say what $count refunds, disputes or fees were',
+      one: 'Say what 1 refund, dispute or fee was',
     );
     return '$_temp0';
   }
@@ -45600,6 +45600,230 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get payOnlineTestKeys =>
       'Online payment isn\'t available: the payment provider is set up with test credentials. The business needs to enter its live keys.';
+
+  @override
+  String get payRecordAll => 'All refunds, disputes and fees';
+
+  @override
+  String payRecordAllThere(String amount) {
+    return 'Nothing is gone: $amount left.';
+  }
+
+  @override
+  String get payRecordAmountUnreported => 'amount not reported';
+
+  @override
+  String get payRecordBeforeChange => 'said before the provider changed it';
+
+  @override
+  String get payRecordCardHint =>
+      'The payment provider reported a refund, a dispute or a fee.';
+
+  @override
+  String get payRecordCardTitle => 'Say what these were';
+
+  @override
+  String get payRecordChange => 'Change the answer';
+
+  @override
+  String payRecordChanged(String state) {
+    return 'The provider changed this meanwhile. Now: $state. Check your answer and save again.';
+  }
+
+  @override
+  String get payRecordChooseCreditNote => 'A credit note';
+
+  @override
+  String get payRecordChooseRefund => 'A refund recorded here';
+
+  @override
+  String get payRecordChooseWords => 'Something else, in your own words';
+
+  @override
+  String get payRecordDispute => 'Dispute at the bank';
+
+  @override
+  String get payRecordDisputeOpen => 'the bank has not decided yet';
+
+  @override
+  String get payRecordDone => 'done';
+
+  @override
+  String payRecordEarlier(int count) {
+    return 'Earlier answers ($count)';
+  }
+
+  @override
+  String get payRecordEnded => 'over, the result was not reported';
+
+  @override
+  String get payRecordFailed => 'failed, the payment stands';
+
+  @override
+  String get payRecordFee => 'A fee of the payment provider';
+
+  @override
+  String get payRecordFormTitle => 'What was it?';
+
+  @override
+  String get payRecordGapCreditNote => 'Choose the credit note.';
+
+  @override
+  String get payRecordGapOwes => 'Say whether the customer owes it again.';
+
+  @override
+  String get payRecordGapRefund => 'Choose the refund.';
+
+  @override
+  String get payRecordGapSentence => 'Write a sentence.';
+
+  @override
+  String get payRecordGapWhat => 'Choose what it was.';
+
+  @override
+  String payRecordGone(String parts) {
+    return 'Gone: $parts.';
+  }
+
+  @override
+  String payRecordGoneAndLeft(String parts, String left) {
+    return 'Gone: $parts. $left left.';
+  }
+
+  @override
+  String get payRecordInvoice => 'Write a new invoice';
+
+  @override
+  String payRecordInvoiceHint(String amount) {
+    return 'To ask for $amount again, write a new invoice. Nothing is booked yet. Text for the line:';
+  }
+
+  @override
+  String payRecordInvoiceLine(String reference, String paid, String back) {
+    return 'Payment $reference of $paid, gone back on $back';
+  }
+
+  @override
+  String get payRecordLeftUnknown =>
+      'An amount was not reported. What is left of the payment is therefore not known.';
+
+  @override
+  String get payRecordListEmpty =>
+      'No payment provider has reported a refund, a dispute or a fee.';
+
+  @override
+  String get payRecordListTitle => 'Refunds, disputes and fees';
+
+  @override
+  String get payRecordLost => 'decided, the money goes back to the customer';
+
+  @override
+  String get payRecordMoreThanPaid =>
+      'Together this is more than was paid. A refund and a dispute can be about the same money.';
+
+  @override
+  String get payRecordNoCreditNotes =>
+      'This customer has no credit note. Write it from the invoice, then answer here.';
+
+  @override
+  String get payRecordNoRefunds =>
+      'No refund is recorded for this customer. Record it on the credit note, then answer here.';
+
+  @override
+  String get payRecordNotShown => 'This payment cannot be shown here.';
+
+  @override
+  String get payRecordNothing =>
+      'The payment provider reported nothing about this payment afterwards.';
+
+  @override
+  String payRecordOnDay(String amount, String day) {
+    return '$amount on $day';
+  }
+
+  @override
+  String get payRecordOther => 'Another report of the provider';
+
+  @override
+  String payRecordOtherCurrency(String parts) {
+    return 'In another currency, in no sum: $parts.';
+  }
+
+  @override
+  String get payRecordOwesHint =>
+      'Your answer books nothing and sends nothing.';
+
+  @override
+  String get payRecordOwesNo => 'No, the customer does not owe it again';
+
+  @override
+  String get payRecordOwesOpen => 'Not decided yet';
+
+  @override
+  String get payRecordOwesQuestion => 'Does the customer owe this money again?';
+
+  @override
+  String get payRecordOwesYes => 'Yes, the customer owes it again';
+
+  @override
+  String get payRecordPageTitle => 'Online payment';
+
+  @override
+  String get payRecordRefund => 'Refund';
+
+  @override
+  String get payRecordRefused =>
+      'Your answer was not saved. Check it and save again.';
+
+  @override
+  String payRecordReportedOn(String day) {
+    return 'reported on $day';
+  }
+
+  @override
+  String payRecordSaidCreditNote(String number) {
+    return 'Credit note $number';
+  }
+
+  @override
+  String get payRecordSaidEarlier => 'Looked at; what it was is not said';
+
+  @override
+  String get payRecordSaidGone => 'A document that is no longer there';
+
+  @override
+  String payRecordSaidRefund(String amount, String day) {
+    return 'Refund recorded here: $amount, $day';
+  }
+
+  @override
+  String get payRecordSay => 'Say what it was';
+
+  @override
+  String get payRecordSentence => 'What was it, in one sentence';
+
+  @override
+  String get payRecordStateUnknown => 'state not known';
+
+  @override
+  String get payRecordUnderWay => 'on its way';
+
+  @override
+  String payRecordWaitCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count still to explain',
+      one: '1 still to explain',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payRecordWaits => 'Nobody has said yet what this was.';
+
+  @override
+  String get payRecordWon => 'decided, the payment stands';
 
   @override
   String get paymentAccountNumberLabel => 'Account number';

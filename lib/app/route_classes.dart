@@ -310,6 +310,8 @@ const List<RouteRule> routeRules = [
   RouteRule('/money/guest-passes', RouteClass.workspace, namesRole: true, place: 'drawer-guest-passes', measure: PageMeasure.work), // #3614
   RouteRule('/money/purchases/approvals', RouteClass.workspace, namesRole: true, place: 'drawer-purchase-approvals', measure: PageMeasure.work), // #3615
   RouteRule('/money/payments', RouteClass.workspace, namesRole: true, place: 'drawer-tab-${ShellBranch.money}', measure: PageMeasure.work), // #3614
+  RouteRule('/money/online-payments', RouteClass.workspace, namesRole: true, place: 'drawer-tab-${ShellBranch.money}', measure: PageMeasure.work),
+  RouteRule('/money/online-payments/:id', RouteClass.workspace, namesRole: true, place: 'drawer-tab-${ShellBranch.money}', measure: PageMeasure.work),
   RouteRule('/money/suppliers', RouteClass.workspace, namesRole: true, place: 'drawer-suppliers', measure: PageMeasure.work), // #3615
   RouteRule('/money/suppliers/:id', RouteClass.workspace, namesRole: true, place: 'drawer-suppliers', measure: PageMeasure.work), // #3615
   RouteRule('/money/recurring-costs', RouteClass.workspace, namesRole: true, place: 'drawer-recurring-costs', measure: PageMeasure.work), // what the business pays regularly

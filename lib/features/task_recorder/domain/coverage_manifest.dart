@@ -277,6 +277,8 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/money/purchase-orders/:id/edit', CoverageStatus.planned, owner: '#1884', record: RecordKind.purchaseOrder),
   RouteCoverage('/suppliers', CoverageStatus.planned, owner: '#1884', title: 'bookRoleSuppliers'),
   RouteCoverage('/money/payments', CoverageStatus.planned, owner: '#1884', title: 'recordedPaymentsTitle'),
+  RouteCoverage('/money/online-payments', CoverageStatus.planned, owner: '#1884', title: 'payRecordListTitle'),
+  RouteCoverage('/money/online-payments/:id', CoverageStatus.planned, owner: '#1884', title: 'payRecordPageTitle'),
   RouteCoverage('/money/sales', CoverageStatus.planned, owner: '#1884', title: 'accountingJournalSales'),
   RouteCoverage('/money/cash', CoverageStatus.planned, owner: '#1884', title: 'hubCashTitle'),
   RouteCoverage('/money/accounting', CoverageStatus.planned, owner: '#1884', title: 'hubAccountingTitle'),

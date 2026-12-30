@@ -3523,7 +3523,7 @@
       }
     }
   },
-  "attentionReviewReversals": "{count, plural, one{Look at 1 payment the provider reversed} other{Look at {count} payments the provider reversed}}",
+  "attentionReviewReversals": "{count, plural, one{Say what 1 refund, dispute or fee was} other{Say what {count} refunds, disputes or fees were}}",
   "@attentionReviewReversals": {
     "description": "#3925 a payment the provider reversed: the decision surface's line",
     "placeholders": {
@@ -61006,6 +61006,330 @@
   "payOnlineTestKeys": "Online payment isn't available: the payment provider is set up with test credentials. The business needs to enter its live keys.",
   "@payOnlineTestKeys": {
     "description": "#3905 an online payment refused because the provider holds test credentials"
+  },
+  "payRecordAll": "All refunds, disputes and fees",
+  "@payRecordAll": {
+    "description": "Entry to the list of all such payments."
+  },
+  "payRecordAllThere": "Nothing is gone: {amount} left.",
+  "@payRecordAllThere": {
+    "description": "Nothing of the payment is gone.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payRecordAmountUnreported": "amount not reported",
+  "@payRecordAmountUnreported": {
+    "description": "Stands where the provider reported no amount."
+  },
+  "payRecordBeforeChange": "said before the provider changed it",
+  "@payRecordBeforeChange": {
+    "description": "Beside an answer the provider overtook."
+  },
+  "payRecordCardHint": "The payment provider reported a refund, a dispute or a fee.",
+  "@payRecordCardHint": {
+    "description": "Under the title of the card."
+  },
+  "payRecordCardTitle": "Say what these were",
+  "@payRecordCardTitle": {
+    "description": "Title of the card on the payments screen."
+  },
+  "payRecordChange": "Change the answer",
+  "@payRecordChange": {
+    "description": "Button that opens the form again."
+  },
+  "payRecordChanged": "The provider changed this meanwhile. Now: {state}. Check your answer and save again.",
+  "@payRecordChanged": {
+    "description": "The provider changed the record meanwhile.",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "payRecordChooseCreditNote": "A credit note",
+  "@payRecordChooseCreditNote": {
+    "description": "Choice in the form."
+  },
+  "payRecordChooseRefund": "A refund recorded here",
+  "@payRecordChooseRefund": {
+    "description": "Choice in the form."
+  },
+  "payRecordChooseWords": "Something else, in your own words",
+  "@payRecordChooseWords": {
+    "description": "Choice in the form: a sentence of one's own."
+  },
+  "payRecordDispute": "Dispute at the bank",
+  "@payRecordDispute": {
+    "description": "What a provider reported: the customer disputes the payment at the bank."
+  },
+  "payRecordDisputeOpen": "the bank has not decided yet",
+  "@payRecordDisputeOpen": {
+    "description": "State of a dispute: the bank has not decided."
+  },
+  "payRecordDone": "done",
+  "@payRecordDone": {
+    "description": "State of a refund or fee that is complete."
+  },
+  "payRecordEarlier": "Earlier answers ({count})",
+  "@payRecordEarlier": {
+    "description": "Title of the folded earlier answers.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "payRecordEnded": "over, the result was not reported",
+  "@payRecordEnded": {
+    "description": "State of a dispute that ended without a reported result."
+  },
+  "payRecordFailed": "failed, the payment stands",
+  "@payRecordFailed": {
+    "description": "State of a refund that failed."
+  },
+  "payRecordFee": "A fee of the payment provider",
+  "@payRecordFee": {
+    "description": "A fee the payment provider took; also a choice in the form."
+  },
+  "payRecordFormTitle": "What was it?",
+  "@payRecordFormTitle": {
+    "description": "Title of the form."
+  },
+  "payRecordGapCreditNote": "Choose the credit note.",
+  "@payRecordGapCreditNote": {
+    "description": "Missing in the form."
+  },
+  "payRecordGapOwes": "Say whether the customer owes it again.",
+  "@payRecordGapOwes": {
+    "description": "Missing in the form."
+  },
+  "payRecordGapRefund": "Choose the refund.",
+  "@payRecordGapRefund": {
+    "description": "Missing in the form."
+  },
+  "payRecordGapSentence": "Write a sentence.",
+  "@payRecordGapSentence": {
+    "description": "Missing in the form."
+  },
+  "payRecordGapWhat": "Choose what it was.",
+  "@payRecordGapWhat": {
+    "description": "Missing in the form."
+  },
+  "payRecordGone": "Gone: {parts}.",
+  "@payRecordGone": {
+    "description": "Each amount that is gone, where what is left is not said.",
+    "placeholders": {
+      "parts": {
+        "type": "String"
+      }
+    }
+  },
+  "payRecordGoneAndLeft": "Gone: {parts}. {left} left.",
+  "@payRecordGoneAndLeft": {
+    "description": "The line over all records: each amount that is gone, and what is left of the payment.",
+    "placeholders": {
+      "parts": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "payRecordInvoice": "Write a new invoice",
+  "@payRecordInvoice": {
+    "description": "Button to a new invoice for this customer."
+  },
+  "payRecordInvoiceHint": "To ask for {amount} again, write a new invoice. Nothing is booked yet. Text for the line:",
+  "@payRecordInvoiceHint": {
+    "description": "The money is owed again; nothing is booked.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payRecordInvoiceLine": "Payment {reference} of {paid}, gone back on {back}",
+  "@payRecordInvoiceLine": {
+    "description": "Text for the line of a new invoice.",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      },
+      "paid": {
+        "type": "String"
+      },
+      "back": {
+        "type": "String"
+      }
+    }
+  },
+  "payRecordLeftUnknown": "An amount was not reported. What is left of the payment is therefore not known.",
+  "@payRecordLeftUnknown": {
+    "description": "Why no sum is shown."
+  },
+  "payRecordListEmpty": "No payment provider has reported a refund, a dispute or a fee.",
+  "@payRecordListEmpty": {
+    "description": "The list is empty."
+  },
+  "payRecordListTitle": "Refunds, disputes and fees",
+  "@payRecordListTitle": {
+    "description": "Title of the list."
+  },
+  "payRecordLost": "decided, the money goes back to the customer",
+  "@payRecordLost": {
+    "description": "State of a dispute the business lost."
+  },
+  "payRecordMoreThanPaid": "Together this is more than was paid. A refund and a dispute can be about the same money.",
+  "@payRecordMoreThanPaid": {
+    "description": "A refund and a dispute together are more than the payment."
+  },
+  "payRecordNoCreditNotes": "This customer has no credit note. Write it from the invoice, then answer here.",
+  "@payRecordNoCreditNotes": {
+    "description": "No credit note to choose; what to do."
+  },
+  "payRecordNoRefunds": "No refund is recorded for this customer. Record it on the credit note, then answer here.",
+  "@payRecordNoRefunds": {
+    "description": "No refund to choose; what to do."
+  },
+  "payRecordNotShown": "This payment cannot be shown here.",
+  "@payRecordNotShown": {
+    "description": "The payment is unknown or not the reader's."
+  },
+  "payRecordNothing": "The payment provider reported nothing about this payment afterwards.",
+  "@payRecordNothing": {
+    "description": "A payment without any report."
+  },
+  "payRecordOnDay": "{amount} on {day}",
+  "@payRecordOnDay": {
+    "description": "One amount and its day, part of a list.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "payRecordOther": "Another report of the provider",
+  "@payRecordOther": {
+    "description": "A report this app does not know."
+  },
+  "payRecordOtherCurrency": "In another currency, in no sum: {parts}.",
+  "@payRecordOtherCurrency": {
+    "description": "Amounts in another currency than the payment.",
+    "placeholders": {
+      "parts": {
+        "type": "String"
+      }
+    }
+  },
+  "payRecordOwesHint": "Your answer books nothing and sends nothing.",
+  "@payRecordOwesHint": {
+    "description": "Under the question."
+  },
+  "payRecordOwesNo": "No, the customer does not owe it again",
+  "@payRecordOwesNo": {
+    "description": "Choice and answer: the money is not owed again."
+  },
+  "payRecordOwesOpen": "Not decided yet",
+  "@payRecordOwesOpen": {
+    "description": "Choice and answer: not decided; the record keeps waiting."
+  },
+  "payRecordOwesQuestion": "Does the customer owe this money again?",
+  "@payRecordOwesQuestion": {
+    "description": "Question in the form."
+  },
+  "payRecordOwesYes": "Yes, the customer owes it again",
+  "@payRecordOwesYes": {
+    "description": "Choice and answer: the money is owed again."
+  },
+  "payRecordPageTitle": "Online payment",
+  "@payRecordPageTitle": {
+    "description": "Title of the page of one online payment."
+  },
+  "payRecordRefund": "Refund",
+  "@payRecordRefund": {
+    "description": "What a provider reported: money paid back."
+  },
+  "payRecordRefused": "Your answer was not saved. Check it and save again.",
+  "@payRecordRefused": {
+    "description": "The answer was refused or not saved."
+  },
+  "payRecordReportedOn": "reported on {day}",
+  "@payRecordReportedOn": {
+    "description": "Stands where the provider named no day: the day of the report.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "payRecordSaidCreditNote": "Credit note {number}",
+  "@payRecordSaidCreditNote": {
+    "description": "Answer: the credit note with this number.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "payRecordSaidEarlier": "Looked at; what it was is not said",
+  "@payRecordSaidEarlier": {
+    "description": "Marked as looked at in an earlier app."
+  },
+  "payRecordSaidGone": "A document that is no longer there",
+  "@payRecordSaidGone": {
+    "description": "Answer whose document no longer exists."
+  },
+  "payRecordSaidRefund": "Refund recorded here: {amount}, {day}",
+  "@payRecordSaidRefund": {
+    "description": "Answer: a refund recorded in the app.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "payRecordSay": "Say what it was",
+  "@payRecordSay": {
+    "description": "Button that opens the form."
+  },
+  "payRecordSentence": "What was it, in one sentence",
+  "@payRecordSentence": {
+    "description": "Field for the sentence."
+  },
+  "payRecordStateUnknown": "state not known",
+  "@payRecordStateUnknown": {
+    "description": "State this app does not know."
+  },
+  "payRecordUnderWay": "on its way",
+  "@payRecordUnderWay": {
+    "description": "State of a refund that has not arrived yet."
+  },
+  "payRecordWaitCount": "{count, plural, one{1 still to explain} other{{count} still to explain}}",
+  "@payRecordWaitCount": {
+    "description": "How many records of a payment wait.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "payRecordWaits": "Nobody has said yet what this was.",
+  "@payRecordWaits": {
+    "description": "Nobody has explained this record."
+  },
+  "payRecordWon": "decided, the payment stands",
+  "@payRecordWon": {
+    "description": "State of a dispute the business won."
   },
   "paymentAccountNumberLabel": "Account number",
   "@paymentAccountNumberLabel": {

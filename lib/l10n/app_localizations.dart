@@ -4003,7 +4003,7 @@ abstract class AppLocalizations {
   /// #3925 a payment the provider reversed: the decision surface's line
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{Look at 1 payment the provider reversed} other{Look at {count} payments the provider reversed}}'**
+  /// **'{count, plural, one{Say what 1 refund, dispute or fee was} other{Say what {count} refunds, disputes or fees were}}'**
   String attentionReviewReversals(int count);
 
   /// What needs you: the line for settlement reports a payment provider sent that were kept for review
@@ -69548,6 +69548,372 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Online payment isn\'t available: the payment provider is set up with test credentials. The business needs to enter its live keys.'**
   String get payOnlineTestKeys;
+
+  /// Entry to the list of all such payments.
+  ///
+  /// In en, this message translates to:
+  /// **'All refunds, disputes and fees'**
+  String get payRecordAll;
+
+  /// Nothing of the payment is gone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is gone: {amount} left.'**
+  String payRecordAllThere(String amount);
+
+  /// Stands where the provider reported no amount.
+  ///
+  /// In en, this message translates to:
+  /// **'amount not reported'**
+  String get payRecordAmountUnreported;
+
+  /// Beside an answer the provider overtook.
+  ///
+  /// In en, this message translates to:
+  /// **'said before the provider changed it'**
+  String get payRecordBeforeChange;
+
+  /// Under the title of the card.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment provider reported a refund, a dispute or a fee.'**
+  String get payRecordCardHint;
+
+  /// Title of the card on the payments screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what these were'**
+  String get payRecordCardTitle;
+
+  /// Button that opens the form again.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the answer'**
+  String get payRecordChange;
+
+  /// The provider changed the record meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'The provider changed this meanwhile. Now: {state}. Check your answer and save again.'**
+  String payRecordChanged(String state);
+
+  /// Choice in the form.
+  ///
+  /// In en, this message translates to:
+  /// **'A credit note'**
+  String get payRecordChooseCreditNote;
+
+  /// Choice in the form.
+  ///
+  /// In en, this message translates to:
+  /// **'A refund recorded here'**
+  String get payRecordChooseRefund;
+
+  /// Choice in the form: a sentence of one's own.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else, in your own words'**
+  String get payRecordChooseWords;
+
+  /// What a provider reported: the customer disputes the payment at the bank.
+  ///
+  /// In en, this message translates to:
+  /// **'Dispute at the bank'**
+  String get payRecordDispute;
+
+  /// State of a dispute: the bank has not decided.
+  ///
+  /// In en, this message translates to:
+  /// **'the bank has not decided yet'**
+  String get payRecordDisputeOpen;
+
+  /// State of a refund or fee that is complete.
+  ///
+  /// In en, this message translates to:
+  /// **'done'**
+  String get payRecordDone;
+
+  /// Title of the folded earlier answers.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier answers ({count})'**
+  String payRecordEarlier(int count);
+
+  /// State of a dispute that ended without a reported result.
+  ///
+  /// In en, this message translates to:
+  /// **'over, the result was not reported'**
+  String get payRecordEnded;
+
+  /// State of a refund that failed.
+  ///
+  /// In en, this message translates to:
+  /// **'failed, the payment stands'**
+  String get payRecordFailed;
+
+  /// A fee the payment provider took; also a choice in the form.
+  ///
+  /// In en, this message translates to:
+  /// **'A fee of the payment provider'**
+  String get payRecordFee;
+
+  /// Title of the form.
+  ///
+  /// In en, this message translates to:
+  /// **'What was it?'**
+  String get payRecordFormTitle;
+
+  /// Missing in the form.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the credit note.'**
+  String get payRecordGapCreditNote;
+
+  /// Missing in the form.
+  ///
+  /// In en, this message translates to:
+  /// **'Say whether the customer owes it again.'**
+  String get payRecordGapOwes;
+
+  /// Missing in the form.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the refund.'**
+  String get payRecordGapRefund;
+
+  /// Missing in the form.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a sentence.'**
+  String get payRecordGapSentence;
+
+  /// Missing in the form.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what it was.'**
+  String get payRecordGapWhat;
+
+  /// Each amount that is gone, where what is left is not said.
+  ///
+  /// In en, this message translates to:
+  /// **'Gone: {parts}.'**
+  String payRecordGone(String parts);
+
+  /// The line over all records: each amount that is gone, and what is left of the payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Gone: {parts}. {left} left.'**
+  String payRecordGoneAndLeft(String parts, String left);
+
+  /// Button to a new invoice for this customer.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a new invoice'**
+  String get payRecordInvoice;
+
+  /// The money is owed again; nothing is booked.
+  ///
+  /// In en, this message translates to:
+  /// **'To ask for {amount} again, write a new invoice. Nothing is booked yet. Text for the line:'**
+  String payRecordInvoiceHint(String amount);
+
+  /// Text for the line of a new invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment {reference} of {paid}, gone back on {back}'**
+  String payRecordInvoiceLine(String reference, String paid, String back);
+
+  /// Why no sum is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'An amount was not reported. What is left of the payment is therefore not known.'**
+  String get payRecordLeftUnknown;
+
+  /// The list is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment provider has reported a refund, a dispute or a fee.'**
+  String get payRecordListEmpty;
+
+  /// Title of the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunds, disputes and fees'**
+  String get payRecordListTitle;
+
+  /// State of a dispute the business lost.
+  ///
+  /// In en, this message translates to:
+  /// **'decided, the money goes back to the customer'**
+  String get payRecordLost;
+
+  /// A refund and a dispute together are more than the payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Together this is more than was paid. A refund and a dispute can be about the same money.'**
+  String get payRecordMoreThanPaid;
+
+  /// No credit note to choose; what to do.
+  ///
+  /// In en, this message translates to:
+  /// **'This customer has no credit note. Write it from the invoice, then answer here.'**
+  String get payRecordNoCreditNotes;
+
+  /// No refund to choose; what to do.
+  ///
+  /// In en, this message translates to:
+  /// **'No refund is recorded for this customer. Record it on the credit note, then answer here.'**
+  String get payRecordNoRefunds;
+
+  /// The payment is unknown or not the reader's.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment cannot be shown here.'**
+  String get payRecordNotShown;
+
+  /// A payment without any report.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment provider reported nothing about this payment afterwards.'**
+  String get payRecordNothing;
+
+  /// One amount and its day, part of a list.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} on {day}'**
+  String payRecordOnDay(String amount, String day);
+
+  /// A report this app does not know.
+  ///
+  /// In en, this message translates to:
+  /// **'Another report of the provider'**
+  String get payRecordOther;
+
+  /// Amounts in another currency than the payment.
+  ///
+  /// In en, this message translates to:
+  /// **'In another currency, in no sum: {parts}.'**
+  String payRecordOtherCurrency(String parts);
+
+  /// Under the question.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer books nothing and sends nothing.'**
+  String get payRecordOwesHint;
+
+  /// Choice and answer: the money is not owed again.
+  ///
+  /// In en, this message translates to:
+  /// **'No, the customer does not owe it again'**
+  String get payRecordOwesNo;
+
+  /// Choice and answer: not decided; the record keeps waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Not decided yet'**
+  String get payRecordOwesOpen;
+
+  /// Question in the form.
+  ///
+  /// In en, this message translates to:
+  /// **'Does the customer owe this money again?'**
+  String get payRecordOwesQuestion;
+
+  /// Choice and answer: the money is owed again.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, the customer owes it again'**
+  String get payRecordOwesYes;
+
+  /// Title of the page of one online payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Online payment'**
+  String get payRecordPageTitle;
+
+  /// What a provider reported: money paid back.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get payRecordRefund;
+
+  /// The answer was refused or not saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer was not saved. Check it and save again.'**
+  String get payRecordRefused;
+
+  /// Stands where the provider named no day: the day of the report.
+  ///
+  /// In en, this message translates to:
+  /// **'reported on {day}'**
+  String payRecordReportedOn(String day);
+
+  /// Answer: the credit note with this number.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note {number}'**
+  String payRecordSaidCreditNote(String number);
+
+  /// Marked as looked at in an earlier app.
+  ///
+  /// In en, this message translates to:
+  /// **'Looked at; what it was is not said'**
+  String get payRecordSaidEarlier;
+
+  /// Answer whose document no longer exists.
+  ///
+  /// In en, this message translates to:
+  /// **'A document that is no longer there'**
+  String get payRecordSaidGone;
+
+  /// Answer: a refund recorded in the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund recorded here: {amount}, {day}'**
+  String payRecordSaidRefund(String amount, String day);
+
+  /// Button that opens the form.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what it was'**
+  String get payRecordSay;
+
+  /// Field for the sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'What was it, in one sentence'**
+  String get payRecordSentence;
+
+  /// State this app does not know.
+  ///
+  /// In en, this message translates to:
+  /// **'state not known'**
+  String get payRecordStateUnknown;
+
+  /// State of a refund that has not arrived yet.
+  ///
+  /// In en, this message translates to:
+  /// **'on its way'**
+  String get payRecordUnderWay;
+
+  /// How many records of a payment wait.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 still to explain} other{{count} still to explain}}'**
+  String payRecordWaitCount(int count);
+
+  /// Nobody has explained this record.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has said yet what this was.'**
+  String get payRecordWaits;
+
+  /// State of a dispute the business won.
+  ///
+  /// In en, this message translates to:
+  /// **'decided, the payment stands'**
+  String get payRecordWon;
 
   /// #711 - globalization
   ///
