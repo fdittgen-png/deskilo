@@ -9,18 +9,20 @@ import '../../helpers/screens/member_surfaces.dart';
 
 /// The sheet with every switch on.
 const _sheetOn = [
-  'approveJoin | everybody | pending',
-  'rejectJoin | everybody | pending',
-  'agreement | everybody | active managed owner coOwner self',
+  'approveJoin | owner coOwner admin adminWithoutRights | pending',
+  'rejectJoin | owner coOwner admin adminWithoutRights | pending',
+  'agreement | owner coOwner admin viewFinances | active managed owner coOwner self',
+  'agreement | adminWithoutRights manageMembers manageReservations manageServices operateKiosk manageRoles member | self',
   'message | everybody | active owner coOwner',
-  'service | everybody | active managed owner coOwner self',
+  'service | owner coOwner admin adminWithoutRights manageServices | active managed owner coOwner self',
+  'service | manageMembers manageReservations operateKiosk manageRoles viewFinances member | self',
   'subscription | owner coOwner | pending active paused exited managed owner coOwner self',
   'overage | owner coOwner | active managed owner coOwner self',
   'reservationLimit | owner coOwner admin adminWithoutRights manageReservations | active managed owner coOwner',
   'simultaneousLimit | owner coOwner admin adminWithoutRights manageReservations | active managed owner coOwner',
   'levelPermission | owner coOwner admin adminWithoutRights manageReservations | active managed owner coOwner',
   'badges | owner | active managed coOwner',
-  'badges | coOwner admin adminWithoutRights manageMembers manageReservations manageServices operateKiosk manageRoles viewFinances member | active managed coOwner self',
+  'badges | coOwner admin operateKiosk | active managed coOwner self',
   'addRole | owner coOwner manageRoles | active managed owner coOwner',
   'coOwnerAppoint | owner coOwner | active managed coOwner',
   'coOwnerActivate | owner | coOwner',
@@ -35,14 +37,14 @@ const _sheetOn = [
 
 /// The sheet with every switch off.
 const _sheetOff = [
-  'approveJoin | everybody | pending',
-  'rejectJoin | everybody | pending',
+  'approveJoin | owner coOwner admin adminWithoutRights | pending',
+  'rejectJoin | owner coOwner admin adminWithoutRights | pending',
   'subscription | owner coOwner | pending active paused exited managed owner coOwner self',
   'overage | owner coOwner | active managed owner coOwner self',
   'reservationLimit | owner coOwner admin adminWithoutRights manageReservations | active managed owner coOwner',
   'simultaneousLimit | owner coOwner admin adminWithoutRights manageReservations | active managed owner coOwner',
   'badges | owner | active managed coOwner',
-  'badges | coOwner admin adminWithoutRights manageMembers manageReservations manageServices operateKiosk manageRoles viewFinances member | active managed coOwner self',
+  'badges | coOwner admin operateKiosk | active managed coOwner self',
   'makeAdminOrMember | owner | active managed coOwner',
   'makeAdminOrMember | coOwner | active managed coOwner self',
   'kioskToggle | owner coOwner admin operateKiosk | kiosk',
@@ -56,7 +58,8 @@ const _sheetOff = [
 const _pageOn = [
   'approveJoin | owner coOwner admin adminWithoutRights | pending',
   'rejectJoin | owner coOwner admin adminWithoutRights | pending',
-  'agreement | owner coOwner admin adminWithoutRights | active managed owner coOwner self',
+  'agreement | owner coOwner admin viewFinances | active managed owner coOwner self',
+  'agreement | adminWithoutRights | self',
   'message | everybody | active owner coOwner',
   'service | owner coOwner admin adminWithoutRights manageServices | active managed owner coOwner self',
   'subscription | owner coOwner | pending active paused exited managed owner coOwner self',
@@ -65,7 +68,7 @@ const _pageOn = [
   'simultaneousLimit | owner coOwner admin adminWithoutRights manageReservations | active managed owner coOwner',
   'levelPermission | owner coOwner admin adminWithoutRights manageReservations | active managed owner coOwner',
   'badges | owner | active managed coOwner',
-  'badges | coOwner admin adminWithoutRights | active managed coOwner self',
+  'badges | coOwner admin operateKiosk | active managed coOwner self',
   'addRole | owner coOwner manageRoles | active managed owner coOwner',
   'coOwnerAppoint | owner coOwner | active managed coOwner',
   'coOwnerActivate | owner | coOwner',
@@ -90,7 +93,7 @@ const _pageOff = [
   'reservationLimit | owner coOwner admin adminWithoutRights manageReservations | active managed owner coOwner',
   'simultaneousLimit | owner coOwner admin adminWithoutRights manageReservations | active managed owner coOwner',
   'badges | owner | active managed coOwner',
-  'badges | coOwner admin adminWithoutRights | active managed coOwner self',
+  'badges | coOwner admin operateKiosk | active managed coOwner self',
   'makeAdminOrMember | owner | active managed coOwner',
   'makeAdminOrMember | coOwner | active managed coOwner self',
   'kioskToggle | owner | kiosk',
@@ -115,6 +118,18 @@ const _eachSwitch = [
   'priceNegotiations | -negotiation | +',
 ];
 
+/// The actions the two surfaces do not offer alike, and why.
+const _meant = {
+  'agreement': 'the page is one\'s own profile too: one\'s own agreement stands in Money and is not repeated there',
+  'service': 'the page is one\'s own profile too: one\'s own services are recorded in Money',
+  'kioskToggle': 'the sheet does not offer to make one\'s own account a terminal; the page does',
+  'employment': 'a row on the sheet, a section of its own on the page',
+  'handOver': 'only the page shows the identity of a managed member that is handed over',
+  'email': 'only the page shows how a member is reached',
+  'homeSite': 'only the page shows what a member\'s documents carry',
+  'customerCapacity': 'only the page shows what a member\'s documents carry',
+};
+
 void main() {
   for (final (surface, on, off) in [
     (SurfaceOf.sheet, _sheetOn, _sheetOff),
@@ -134,4 +149,15 @@ void main() {
       });
     });
   }
+
+  test('the surfaces differ only where it is meant', () {
+    String actionOf(String line) => line.split(' | ').first;
+    final onSheet = _sheetOn.toSet().difference(_pageOn.toSet()).map(actionOf).toSet();
+    final onPage = _pageOn.toSet().difference(_sheetOn.toSet()).map(actionOf).toSet();
+    expect({...onSheet, ...onPage}, _meant.keys.toSet());
+    // the shared actions among them differ on the viewer's own record alone
+    for (final line in [..._sheetOn, ..._pageOn].where((l) => const {'agreement', 'service'}.contains(actionOf(l)))) {
+      if (!_sheetOn.contains(line) || !_pageOn.contains(line)) expect(line, endsWith('| self'));
+    }
+  });
 }

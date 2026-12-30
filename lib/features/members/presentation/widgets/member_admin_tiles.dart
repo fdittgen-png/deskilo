@@ -13,14 +13,15 @@ import '../../../profile/domain/personal_info.dart';
 import '../../../profile/presentation/courtesy_words.dart';
 import '../../../workspace/domain/invite_uri.dart';
 import '../../../workspace/domain/member.dart';
+import '../../../workspace/domain/member_actions.dart';
 import '../../../workspace/domain/workspace_permission.dart';
-import '../../../workspace/presentation/member_admin_actions.dart';
 import '../../../workspace/presentation/member_labels.dart';
 import '../../../workspace/presentation/widgets/invite_sheet.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../providers/end_membership_seam.dart';
 import 'member_page_context.dart';
 
+/// One row of the page's groups: an icon, a title, the current value under it, and the way on.
 class MemberManageTile extends StatelessWidget {
   const MemberManageTile({
     super.key,
@@ -57,25 +58,17 @@ List<Widget> memberMembershipTiles(MemberPageContext c) => <Widget>[
     ..._memberKioskTiles(c),
   ];
 
+/// The row of [action] under [tileKey] with its current value [subtitle]; no row where the page does not offer it.
+List<Widget> memberActionRow(MemberPageContext c, MemberAction action, {required Key tileKey, String? subtitle}) => [
+  if (c.look(action) case final look?)
+    MemberManageTile(tileKey: tileKey, icon: look.icon, title: look.label, subtitle: subtitle, onTap: look.run),
+];
+
 /// A pending join request: the administrator approves or rejects it.
 List<Widget> _memberJoinTiles(MemberPageContext c) => <Widget>[
-    if (c.pending && !c.isSelf && c.canAdmin) ...[
-      MemberManageTile(
-        tileKey: const ValueKey('member-page-approve'),
-        icon: Icons.how_to_reg_outlined,
-        title: c.l10n.memberApprove,
-        onTap: () =>
-            decideMemberJoin(c.context, c.ref, c.member, approve: true),
-      ),
-      MemberManageTile(
-        tileKey: const ValueKey('member-page-reject'),
-        icon: Icons.person_off_outlined,
-        title: c.l10n.memberRejectJoin,
-        onTap: () =>
-            decideMemberJoin(c.context, c.ref, c.member, approve: false),
-      ),
-    ],
-  ];
+  ...memberActionRow(c, MemberAction.approveJoin, tileKey: const ValueKey('member-page-approve')),
+  ...memberActionRow(c, MemberAction.rejectJoin, tileKey: const ValueKey('member-page-reject')),
+];
 
 /// #887 — the admin runs a managed member's identity and hands the
 /// profile over with a bound invitation.
@@ -134,38 +127,20 @@ List<Widget> _memberManagedTiles(MemberPageContext c) {
 
 /// The owner pauses or reactivates the member and, without role
 /// assignment, makes them an administrator or a member again.
-List<Widget> _memberStandingTiles(MemberPageContext c) {
-  final paused = c.member.status == MemberStatus.paused;
-  return <Widget>[
-    if (c.isOwner && c.member.status != MemberStatus.exited)
-      MemberManageTile(
-        tileKey: const ValueKey('member-page-pause'),
-        icon: paused ? Icons.play_circle_outline : Icons.pause_circle_outline,
-        title: paused ? (c.l10n.memberReactivate) : (c.l10n.memberPause),
-        subtitle: memberStatusLabel(c.l10n, c.member.status),
-        onTap: () => toggleMemberPaused(c.context, c.ref, c.member),
-      ),
-    // #2085 — with roleAssignment the Roles card gives this one too.
-    if (c.isOwner &&
-        !c.member.isOwner &&
-        !c.member.isKiosk &&
-        c.active &&
-        !c.rolesOn)
-      MemberManageTile(
-        tileKey: const ValueKey('member-page-role'),
-        icon: c.member.isAdmin
-            ? Icons.remove_moderator_outlined
-            : Icons.add_moderator_outlined,
-        title: c.member.isAdmin
-            ? (c.l10n.memberMakeMember)
-            : (c.l10n.memberMakeAdmin),
-        subtitle: c.member.isAdmin
-            ? (c.l10n.memberRoleAdmin)
-            : (c.l10n.memberRoleMember),
-        onTap: () => requestMemberRoleChange(c.context, c.ref, c.member),
-      ),
-  ];
-}
+List<Widget> _memberStandingTiles(MemberPageContext c) => <Widget>[
+  ...memberActionRow(
+    c,
+    MemberAction.pauseOrReactivate,
+    tileKey: const ValueKey('member-page-pause'),
+    subtitle: memberStatusLabel(c.l10n, c.member.status),
+  ),
+  ...memberActionRow(
+    c,
+    MemberAction.makeAdminOrMember,
+    tileKey: const ValueKey('member-page-role'),
+    subtitle: c.member.isAdmin ? c.l10n.memberRoleAdmin : c.l10n.memberRoleMember,
+  ),
+];
 
 /// Ends the membership, for whoever manages the members: an owner hands the space over first, and nobody ends their own
 /// here. A terminal is no person, and who left or waits to be let in has no membership to end.
@@ -189,78 +164,32 @@ List<Widget> _memberLeavingTiles(MemberPageContext c) {
 }
 
 /// The owner names or activates a co-owner.
-List<Widget> _memberCoOwnerTiles(MemberPageContext c) {
-  if (!(c.isOwner && c.coOwnerOn && c.active)) return <Widget>[];
-  return <Widget>[
-    if (!c.member.isOwner && !c.member.isKiosk && !c.isSelf)
-      MemberManageTile(
-        tileKey: const ValueKey('member-page-coowner'),
-        icon: switch (c.member.coOwner) {
-          CoOwnerStatus.active => Icons.workspace_premium,
-          CoOwnerStatus.passive => Icons.workspace_premium_outlined,
-          CoOwnerStatus.none => Icons.badge_outlined,
-        },
-        title: c.l10n.coOwnerAction,
-        subtitle: switch (c.member.coOwner) {
-          CoOwnerStatus.active => c.l10n.memberCoOwnerChip,
-          CoOwnerStatus.passive => c.l10n.memberCoOwnerPassiveChip,
-          CoOwnerStatus.none => c.l10n.memberPageNone,
-        },
-        onTap: () => pickMemberCoOwner(c.context, c.ref, c.member),
-      ),
-    if (c.member.coOwner != CoOwnerStatus.none)
-      MemberManageTile(
-        tileKey: const ValueKey('member-page-coowner-activate'),
-        icon: Icons.military_tech_outlined,
-        title: c.l10n.coOwnerActivate,
-        onTap: () => activateMemberCoOwner(c.context, c.ref, c.member),
-      ),
-  ];
-}
+List<Widget> _memberCoOwnerTiles(MemberPageContext c) => <Widget>[
+  ...memberActionRow(
+    c,
+    MemberAction.coOwnerAppoint,
+    tileKey: const ValueKey('member-page-coowner'),
+    subtitle: switch (c.member.coOwner) {
+      CoOwnerStatus.active => c.l10n.memberCoOwnerChip,
+      CoOwnerStatus.passive => c.l10n.memberCoOwnerPassiveChip,
+      CoOwnerStatus.none => c.l10n.memberPageNone,
+    },
+  ),
+  ...memberActionRow(c, MemberAction.coOwnerActivate, tileKey: const ValueKey('member-page-coowner-activate')),
+];
 
 /// The member as a kiosk: an operator makes or unmakes one, and a kiosk
 /// reverts itself.
 List<Widget> _memberKioskTiles(MemberPageContext c) => <Widget>[
-    if (c.perms.contains(WorkspacePermission.operateKiosk) &&
-        !c.member.isOwner &&
-        c.active &&
-        (c.member.isKiosk || c.kioskOn))
-      MemberManageTile(
-        tileKey: const ValueKey('member-page-kiosk'),
-        icon: c.member.isKiosk ? Icons.tablet_mac : Icons.tablet_mac_outlined,
-        title: c.member.isKiosk
-            ? (c.l10n.memberUnmakeKiosk)
-            : (c.l10n.memberMakeKiosk),
-        onTap: () => toggleMemberKiosk(c.context, c.ref, c.member),
-      ),
-    if (c.isSelf && c.member.isKiosk)
-      MemberManageTile(
-        tileKey: const ValueKey('member-page-kiosk-self'),
-        icon: Icons.tablet_mac,
-        title: c.l10n.memberUnmakeKiosk,
-        onTap: () => revertMyKiosk(c.context, c.ref, c.member),
-      ),
-  ];
+  ...memberActionRow(c, MemberAction.kioskToggle, tileKey: const ValueKey('member-page-kiosk')),
+  ...memberActionRow(c, MemberAction.kioskSelfRevert, tileKey: const ValueKey('member-page-kiosk-self')),
+];
 
-List<Widget> memberAccessTiles(MemberPageContext c) {
-  final context = c.context;
-  final ref = c.ref;
-  final member = c.member;
-  final name = c.name;
-  final l10n = c.l10n;
-  final active = c.active;
-  final canAdmin = c.canAdmin;
-  return <Widget>[
-    if (canAdmin && !member.isKiosk && !member.isOwner && active)
-      MemberManageTile(
-        tileKey: const ValueKey('member-page-badges'),
-        icon: Icons.qr_code_2_outlined,
-        title: l10n.memberBadgesTooltip,
-        onTap: () => showMemberBadgesDialog(context, ref, member, name),
-      ),
-  ];
-}
+/// How the member gets in: their badges.
+List<Widget> memberAccessTiles(MemberPageContext c) =>
+    memberActionRow(c, MemberAction.badges, tileKey: const ValueKey('member-page-badges'));
 
+/// Takes an open handover of [member] back; the profile stays managed.
 Future<void> _revokeMemberHandover(
   BuildContext context,
   WidgetRef ref,

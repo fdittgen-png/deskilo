@@ -22,10 +22,11 @@ import '../../../reservations/domain/reservation.dart';
 import '../../../reservations/presentation/widgets/reservation_detail_sheet.dart';
 import '../../../workspace/domain/booking_policies.dart';
 import '../../../workspace/domain/member.dart';
+import '../../../workspace/domain/member_actions.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/presentation/widgets/member_roles_card.dart';
-import '../../../workspace/presentation/widgets/open_conversation.dart';
+import '../../../workspace/providers/member_admin_providers.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/directory_status.dart';
 import '../../domain/employment_overview.dart';
@@ -122,79 +123,34 @@ class _MemberPageBody extends ConsumerWidget {
   /// do, and which features are on. [onWhatsapp] is the account of the
   /// member where they show a number.
   (MemberPageContext, Set<MemberPageSection>) _facts(BuildContext context, WidgetRef ref,
-      {required Member? me, required bool isSelf, required String? onWhatsapp}) {
-    final l10n = context.l10n;
-    final features = ref.watch(enabledFeaturesSyncProvider);
-    final perms = ref.watch(myPermissionsProvider);
-    final email = ref.watch(memberEmailsProvider).value?[member.id] ?? '';
-    final policies =
-        ref.watch(bookingPoliciesProvider).value ?? const BookingPolicies();
-    final active = member.status == MemberStatus.active;
-    final pending = member.status == MemberStatus.pending;
-    final canAdmin = me?.canAdminister ?? false;
-    final isOwner = me?.actsAsOwner ?? false;
-    final whatsappOn = features.contains(WorkspaceFeature.whatsappIntegration);
+      {required String? onWhatsapp}) {
+    final facts = ref.watch(memberActionFactsProvider(member));
     final sections = memberPageSections(
       MemberPageFacts(
-        isSelf: isSelf,
-        viewerIsMember: me != null,
-        memberActive: active,
+        isSelf: facts.isSelf,
+        memberActive: facts.active,
         memberIsKiosk: member.isKiosk,
-        memberIsManaged: member.isManaged,
-        isOwner: isOwner,
-        canAdmin: canAdmin,
-        canGiveRoles: perms.contains(WorkspacePermission.manageRoles),
-        seesNegotiations:
-            perms.contains(WorkspacePermission.manageNegotiations) ||
-            perms.contains(WorkspacePermission.viewNegotiations),
-        notesOn: features.contains(WorkspaceFeature.memberNotifications),
-        negotiationsOn: features.contains(WorkspaceFeature.priceNegotiations),
-        rolesOn: features.contains(WorkspaceFeature.roleAssignment),
-        paymentTermsOn: features.contains(WorkspaceFeature.memberPaymentTerms),
+        canAdmin: facts.administers,
+        canGiveRoles: facts.may(WorkspacePermission.manageRoles),
+        rolesOn: facts.on(WorkspaceFeature.roleAssignment),
+        paymentTermsOn: facts.on(WorkspaceFeature.memberPaymentTerms),
         seesEmployment: ref.watch(employmentReachProvider(member.id)) != EmploymentReach.none,
         managesAbsences:
-            features.contains(WorkspaceFeature.memberAbsences) &&
-            perms.contains(WorkspacePermission.manageMembers),
+            facts.on(WorkspaceFeature.memberAbsences) &&
+            facts.may(WorkspacePermission.manageMembers),
       ),
     );
-    final canMessage = sections.contains(MemberPageSection.message);
-    final servicesOn = features.contains(WorkspaceFeature.services);
-    final reportsOn = features.contains(WorkspaceFeature.memberReports);
-    final kioskOn = features.contains(WorkspaceFeature.kioskMode);
-    final coOwnerOn = features.contains(WorkspaceFeature.coOwner);
-    final levelOn = features.contains(WorkspaceFeature.levelBooking);
-    final rolesOn = features.contains(WorkspaceFeature.roleAssignment);
-    final negotiationVisible = sections.contains(
-      MemberPageSection.negotiation,
-    );
-
     final c = MemberPageContext(
       context: context,
       ref: ref,
-      member: member,
+      facts: facts,
       name: name,
-      l10n: l10n,
-      me: me,
-      features: features,
-      perms: perms,
-      email: email,
-      policies: policies,
-      isSelf: isSelf,
-      active: active,
-      pending: pending,
-      canAdmin: canAdmin,
-      isOwner: isOwner,
-      onWhatsapp: whatsappOn && onWhatsapp != null
+      l10n: context.l10n,
+      email: ref.watch(memberEmailsProvider).value?[member.id] ?? '',
+      policies: ref.watch(bookingPoliciesProvider).value ?? const BookingPolicies(),
+      onWhatsapp: facts.on(WorkspaceFeature.whatsappIntegration) && onWhatsapp != null
           ? () => unawaited(WhatsappChat(onWhatsapp, name).open(context, ref))
           : null,
-      canMessage: canMessage,
-      servicesOn: servicesOn,
-      reportsOn: reportsOn,
-      kioskOn: kioskOn,
-      coOwnerOn: coOwnerOn,
-      levelOn: levelOn,
-      rolesOn: rolesOn,
-      negotiationVisible: negotiationVisible,
     );
     return (c, sections);
   }
@@ -266,8 +222,8 @@ class _MemberPageBody extends ConsumerWidget {
     final (:info, :upcoming) = memberBookingsOf(member.id, reservations, now);
 
     final (c, sections) = _facts(context, ref,
-        me: me, isSelf: isSelf, onWhatsapp: profile?.whatsappUri == null ? null : profile?.id);
-    final canMessage = c.canMessage;
+        onWhatsapp: profile?.whatsappUri == null ? null : profile?.id);
+    final message = c.look(MemberAction.message);
     final quickActions = memberQuickActions(c);
 
     // ---- the admin groups: every row carries its CURRENT value.
@@ -366,13 +322,12 @@ class _MemberPageBody extends ConsumerWidget {
         context,
         title: name,
         actions: [
-          if (canMessage)
+          if (message != null)
             IconButton(
               key: const ValueKey('member-page-message'),
-              icon: const Icon(Icons.chat_bubble_outline),
-              tooltip: l10n.messagesTitle,
-              onPressed: () =>
-                  openDirectConversation(context, ref, memberId: member.id),
+              icon: Icon(message.icon),
+              tooltip: message.label,
+              onPressed: message.run,
             ),
         ],
       ),

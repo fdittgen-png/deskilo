@@ -1,0 +1,145 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The rule of each action on a member, asked without a screen: the rights that open it, the states of a member that
+// close it, and what each surface leaves out on the viewer's own record.
+import 'package:deskilo/features/workspace/domain/member.dart';
+import 'package:deskilo/features/workspace/domain/member_actions.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// A member of the business; an ordinary active one unless told otherwise.
+Member _member({
+  String id = 'm',
+  MemberStatus status = MemberStatus.active,
+  bool admin = false,
+  bool kiosk = false,
+  bool owner = false,
+  String userId = 'u',
+  CoOwnerStatus coOwner = CoOwnerStatus.none,
+}) => Member(
+  id: id,
+  workspaceId: 'w',
+  userId: userId,
+  isAdmin: admin,
+  isOwner: owner,
+  status: status,
+  isKiosk: kiosk,
+  coOwner: coOwner,
+);
+
+final _owner = _member(id: 'me', owner: true, admin: true);
+final _admin = _member(id: 'me', admin: true);
+final _plain = _member(id: 'me');
+
+/// The facts of [me] with [rights] looking at [member]; every switch is on but those of [off].
+MemberActionFacts _facts(
+  Member member, {
+  Member? me,
+  Set<WorkspacePermission> rights = const {},
+  Set<WorkspaceFeature> off = const {},
+}) => MemberActionFacts(
+  member: member,
+  me: me ?? _plain,
+  rights: rights,
+  features: {...WorkspaceFeature.values}.difference(off),
+);
+
+void main() {
+  test('one right opens its actions to a member who administers nothing', () {
+    const opened = <WorkspacePermission, Set<MemberAction>>{
+      WorkspacePermission.manageMembers: {},
+      WorkspacePermission.manageServices: {MemberAction.service},
+      WorkspacePermission.manageReservations: {
+        MemberAction.reservationLimit,
+        MemberAction.simultaneousLimit,
+        MemberAction.levelPermission,
+      },
+      WorkspacePermission.operateKiosk: {MemberAction.badges, MemberAction.kioskToggle},
+      WorkspacePermission.manageRoles: {MemberAction.addRole},
+      WorkspacePermission.viewFinances: {MemberAction.agreement},
+      WorkspacePermission.issueInvoices: {MemberAction.agreement},
+      WorkspacePermission.viewNegotiations: {MemberAction.negotiation},
+      WorkspacePermission.manageNegotiations: {MemberAction.negotiation},
+    };
+    for (final MapEntry(key: right, value: actions) in opened.entries) {
+      for (final surface in MemberActionSurface.values) {
+        expect(
+          memberActionsOn(surface, _facts(_member(), rights: {right})).toSet(),
+          {MemberAction.message, ...actions},
+          reason: '${right.name} on the ${surface.name}',
+        );
+      }
+    }
+  });
+
+  test('an administrator is not taken for somebody who holds the rights', () {
+    expect(memberActionsOn(MemberActionSurface.page, _facts(_member(), me: _admin)).toSet(), {
+      MemberAction.message,
+      MemberAction.service,
+      MemberAction.reservationLimit,
+      MemberAction.simultaneousLimit,
+      MemberAction.levelPermission,
+    });
+  });
+
+  test('a join is decided by who administers, never by oneself', () {
+    final pending = _member(status: MemberStatus.pending);
+    const decision = [MemberAction.approveJoin, MemberAction.rejectJoin];
+    for (final surface in MemberActionSurface.values) {
+      expect(memberActionsOn(surface, _facts(pending, me: _admin)), decision);
+      expect(memberActionsOn(surface, _facts(pending, rights: {WorkspacePermission.manageMembers})), isEmpty);
+      expect(memberActionsOn(surface, _facts(pending, me: pending)), isEmpty);
+    }
+  });
+
+  test('a viewer who is not read yet is offered nothing but to write', () {
+    final facts = MemberActionFacts(member: _member(), me: null, rights: const {}, features: {...WorkspaceFeature.values});
+    expect(memberActionsOn(MemberActionSurface.page, facts), [MemberAction.message]);
+  });
+
+  test('a viewer whose own membership is paused administers nothing', () {
+    final paused = _owner.copyWith(status: MemberStatus.paused);
+    expect(memberActionsOn(MemberActionSurface.sheet, _facts(_member(), me: paused)), [MemberAction.message]);
+  });
+
+  test("on one's own record each surface leaves out what it means to", () {
+    Set<MemberAction> own(MemberActionSurface surface, Set<WorkspacePermission> rights) =>
+        memberActionsOn(surface, _facts(_plain, rights: rights)).toSet();
+    expect(own(MemberActionSurface.sheet, const {}), {MemberAction.agreement, MemberAction.service});
+    expect(own(MemberActionSurface.page, const {}), isEmpty);
+    expect(own(MemberActionSurface.page, {WorkspacePermission.manageServices}), {MemberAction.service});
+    expect(own(MemberActionSurface.page, {WorkspacePermission.viewFinances}), {MemberAction.agreement});
+    expect(
+      own(MemberActionSurface.page, {WorkspacePermission.operateKiosk}),
+      {MemberAction.badges, MemberAction.kioskToggle},
+    );
+    expect(own(MemberActionSurface.sheet, {WorkspacePermission.operateKiosk}), isNot(contains(MemberAction.kioskToggle)));
+  });
+
+  test('a passive co-owner is no owner yet, and can be made one', () {
+    final passive = _member(id: 'me', coOwner: CoOwnerStatus.passive);
+    expect(offersMemberAction(MemberAction.subscription, _facts(_member(), me: passive)), isFalse);
+    expect(
+      offersMemberAction(MemberAction.coOwnerActivate, _facts(_member(coOwner: CoOwnerStatus.passive), me: _owner)),
+      isTrue,
+    );
+  });
+
+  test('a terminal is taken back with its switch off, and none is made', () {
+    const rights = {WorkspacePermission.operateKiosk};
+    const off = {WorkspaceFeature.kioskMode};
+    expect(offersMemberAction(MemberAction.kioskToggle, _facts(_member(kiosk: true), rights: rights, off: off)), isTrue);
+    expect(offersMemberAction(MemberAction.kioskToggle, _facts(_member(), rights: rights, off: off)), isFalse);
+  });
+
+  test('the employment row: with dated terms for who reads a part of it, without them for owners and oneself', () {
+    const off = {WorkspaceFeature.employees};
+    expect(offersEmploymentRow(_facts(_member(), rights: {WorkspacePermission.viewPay})), isTrue);
+    expect(offersEmploymentRow(_facts(_member(), me: _admin)), isFalse);
+    expect(offersEmploymentRow(_facts(_member(kiosk: true), me: _owner)), isFalse);
+    expect(offersEmploymentRow(_facts(_member(), me: _owner, off: off)), isTrue);
+    expect(offersEmploymentRow(_facts(_plain, off: off)), isTrue);
+    expect(offersEmploymentRow(_facts(_member(), rights: {WorkspacePermission.viewPay}, off: off)), isFalse);
+  });
+}

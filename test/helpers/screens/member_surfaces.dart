@@ -3,11 +3,14 @@
 // The two surfaces that offer actions for one member, the sheet of the members' list and the member's page, pumped for
 // any viewer against any member, and read back as action ids: the same id for the same action on both.
 import 'package:deskilo/features/members/presentation/screens/member_page.dart';
+import 'package:deskilo/features/workspace/application/member_admin_commands.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/presentation/screens/members_screen.dart';
+import 'package:deskilo/features/workspace/providers/member_admin_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import '../mock_providers.dart';
 import '../pump_app.dart';
@@ -154,13 +157,15 @@ Member subjectRecord(SurfaceSubject subject) => Member(
   },
 );
 
-/// Pumps [surface] for [viewer] against [subject] with every switch of [surfaceSwitches] on but those of [off].
+/// Pumps [surface] for [viewer] against [subject] with every switch of [surfaceSwitches] on but those of [off];
+/// [commands] stands in for the writes.
 Future<FakeWorkspaceRepository> pumpSurface(
   WidgetTester tester,
   SurfaceOf surface,
   SurfaceViewer viewer,
   SurfaceSubject subject, {
   Set<String> off = const {},
+  MemberAdminCommands? commands,
 }) async {
   tester.view.physicalSize = const Size(800, 3200);
   tester.view.devicePixelRatio = 1;
@@ -185,12 +190,27 @@ Future<FakeWorkspaceRepository> pumpSurface(
     },
   );
   await tester.pumpWidget(const SizedBox.shrink());
+  // An action that leads to a page of its own arrives on an empty one.
+  final router = GoRouter(
+    routes: [
+      GoRoute(
+        path: '/',
+        builder: (_, _) => surface == SurfaceOf.page
+            ? MemberPage(memberId: subject.isSelf ? _viewerId : _subjectId)
+            : const MembersScreen(),
+      ),
+    ],
+    errorBuilder: (_, _) => const SizedBox.shrink(),
+  );
+  addTearDown(router.dispose);
   await pumpApp(
     tester,
-    surface == SurfaceOf.page
-        ? MemberPage(memberId: subject.isSelf ? _viewerId : _subjectId)
-        : const MembersScreen(),
-    overrides: standardTestOverrides(workspace: workspace),
+    null,
+    router: router,
+    overrides: [
+      ...standardTestOverrides(workspace: workspace),
+      if (commands != null) memberAdminCommandsProvider.overrideWithValue(commands),
+    ],
   );
   await tester.pumpAndSettle();
   if (surface == SurfaceOf.sheet) {
