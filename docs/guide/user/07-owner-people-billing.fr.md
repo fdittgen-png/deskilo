@@ -797,7 +797,7 @@ Vous voulez que la prochaine personne qui ouvre le paiement sache pourquoi l’a
 
 - **Oui, le client le doit à nouveau** ne fait rien à lui seul : aucune écriture, aucune facture, aucun message. Pour redemander l’argent, touchez **Établir une nouvelle facture** sur la page du paiement ; un texte pour la ligne est prêt à côté.
 - Vous pouvez toucher **Modifier la réponse** à tout moment. Les réponses précédentes restent lisibles.
-- Si le prestataire modifie plus tard un remboursement ou une contestation, la question vous est posée à nouveau.
+- Si l’argent revient puis est retiré une nouvelle fois, la question vous est posée à nouveau. Si vous perdez une contestation que vous aviez déjà expliquée, votre réponse reste : vérifiez alors si elle est toujours juste.
 - Les clients voient les remboursements et contestations de leurs propres paiements et ce qu’il reste, jamais votre réponse.
 
 **Voir aussi:** [Remboursements, contestations et frais](help:user.money.payments.reported)

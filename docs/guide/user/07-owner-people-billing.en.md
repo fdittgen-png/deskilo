@@ -797,7 +797,7 @@ You want the next person who opens the payment to know why the money went back.
 
 - **Yes, the customer owes it again** does nothing by itself: no booking, no invoice, no message. To ask for the money again, tap **Write a new invoice** on the page of the payment; a text for the line stands ready beside it.
 - You can tap **Change the answer** at any time. Earlier answers stay readable.
-- If the provider changes a refund or a dispute later, you are asked again.
+- If the money comes back and is taken again later, you are asked again. If you lose a dispute that you have already explained, your answer stays: check then whether it is still right.
 - Customers see the refunds and disputes of their own payments and what is left, never your answer.
 
 **See also:** [Refunds, disputes and fees](help:user.money.payments.reported)
