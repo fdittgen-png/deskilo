@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { ACTS, wayOf } from './acts.mjs';
-import { numbersOf, statementsIn } from './before.mjs';
+import { numbersOf, statementsIn, throughStatements } from './before.mjs';
 import { Book } from './book.mjs';
 import { holding, roomOf } from './classes.mjs';
 import { figuresOf } from './compare.mjs';
@@ -39,7 +39,7 @@ function scene(t, words, done = {}) {
   for (const [id, gave] of Object.entries({ 'setup/P9/account': {}, ...done })) book.write(id, { state: 'done', gave });
   const seen = [];
   const app = new Proxy({
-    words: async () => words, has: async (what) => words.some((one) => one.includes(what)), see: async (what) => ({ text: String(what) }),
+    layout: async () => ({ panes: [] }), words: async () => words, has: async (what) => words.some((one) => one.includes(what)), see: async (what) => ({ text: String(what) }),
     tap: async (what) => void seen.push('taps ' + what), upload: async (_, name, text) => void seen.push('uploads ' + text),
   }, { get: (own, name) => own[name] ?? (async () => {}) });
   const window = { who: 'P9', place: 'business', inside: PLAN.name, app, expectAmount: async () => {}, step: async (_, act) => act(app) };
@@ -140,4 +140,15 @@ test('the opening balance is ticked by its amount on the page, without going bac
   assert.deepEqual([right.book.of('E0').state, right.seen.includes('chooses a date')], ['done', false]);
   const wrong = scene(t, [...inside, 'button: Opening balance €340.00'], { 'setup/BA/opening': {} });
   await assert.rejects(live(wrong.context, [PLAN], days), /no movement "Opening balance" has €3,400.00/);
+});
+
+test('a statement that the page has only further down is looked at too, and each one once', async () => {
+  const days = Array.from({ length: 9 }, (_, i) => 'Account · ' + (9 - i) + ' Feb 2031'), buttons = days.map((day) => 'button: ' + day + ' CSV · 1 movement, 0 to do');
+  let top = 0, chosen;
+  const tapped = [];
+  const app = { press: async () => {}, idle: async () => {}, see: async () => {}, has: async () => true, tap: async (what) => { if (days.includes(what)) { tapped.push(what); chosen = what; } },
+    words: async () => [...buttons.slice(top, top + 4), ...(chosen === days[8] ? ['Opening balance'] : [])], layout: async () => ({ panes: [{ id: 'list' }] }), scroll: async (_, step) => { const old = top; top = step < 0 ? 0 : Math.min(5, top + 2); return top !== old; } };
+  assert.ok(await throughStatements(app, (key) => key, (words) => words.includes('Opening balance')));
+  assert.deepEqual(tapped, days);
+  assert.ok(!await throughStatements(app, (key) => key, (words) => words.includes('nowhere')), 'the end of the list is the end');
 });

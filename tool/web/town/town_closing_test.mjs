@@ -11,12 +11,12 @@ import { Difference, Doubt, stopIn } from './stops.mjs';
 const line = (id, kind, more = {}) => ({ id, kind, business: 'BA', date: '2031-02-28', party: 'Ada', detail: '', ...more });
 
 /** Runs the act of [kind] on a page whose words are [words]; answers what it did there, and what the book kept. */
-async function onPage(kind, words, { known = false, file = { Documents: [['ID'], []], Calendar: [['ID'], []] } } = {}) {
+async function onPage(kind, words, { known = false, opening = false, file = { Documents: [['ID'], []], Calendar: [['ID'], []] } } = {}) {
   const did = [], kept = {};
-  const app = { press: async () => {}, idle: async () => {}, words: async () => words(did), has: async (what) => words(did).includes(what), see: async () => {},
+  const app = { layout: async () => ({ panes: [] }), choose: async (field, value) => void did.push(field + ' ' + value), press: async () => {}, idle: async () => {}, words: async () => words(did), has: async (what) => words(did).includes(what), see: async () => {},
     tap: async (what, { nth } = {}) => void did.push(what + (nth === undefined ? '' : ' ' + nth)), fill: async (field, value) => void did.push(field + ' ' + value) };
   const person = { who: 'P9', place: 'business', inside: 'The hall UAT', app, step: (_, act) => act(app) };
-  const book = { of: () => undefined, once: async (id, { look, act, first }) => { kept[id] = (first || known ? await look(known) : null) ?? await act(); return kept[id]; } };
+  const book = { of: (id) => (opening && id === 'setup/BA/opening' ? { state: 'done' } : undefined), once: async (id, { look, act, first }) => { kept[id] = (first || known ? await look(known) : null) ?? await act(); return kept[id]; } };
   const context = { book, file, t: (key) => key, windows: { of: async () => person, server: async () => 'http://127.0.0.1:1' } };
   await wayOf(context, { line: line('E1', kind), plan: { id: 'BA', name: 'The hall UAT', owner: { id: 'P9', name: 'Ada' } } })(context, { line: line('E1', kind), plan: { id: 'BA', name: 'The hall UAT', owner: { id: 'P9', name: 'Ada' } } });
   return { did, kept: kept.E1 };
@@ -55,6 +55,12 @@ test('a line of the bank that still waits ends the run, and none is kept as comp
   assert.deepEqual((await onPage('Reconcile', () => ['button: accountingStatusBankToMatch 0'])).kept, { compared: { waits: 0 } });
   await assert.rejects(onPage('Reconcile', () => ['button: accountingStatusToMatch accountingStatusBankToMatch 3']), (e) => stopIn(e) instanceof Difference);
   await assert.rejects(onPage('Review close', () => ['button: 1 Feb 2031 – 3 Feb 2031, 2 to do']), (e) => stopIn(e) instanceof Difference);
+});
+
+test('the first balance of the bank is set aside with its reason before the lines that wait are counted', async () => {
+  const words = (did) => ['button: €9.00 · Opening balance bankLineOpen', 'button: accountingStatusBankToMatch ' + (did.includes('bankSetAsideAction -1') ? 0 : 1)];
+  const { did } = await onPage('Reconcile', words, { opening: true });
+  assert.deepEqual(did.slice(did.indexOf('Opening balance'), did.indexOf('bankSetAsideAction -1')), ['Opening balance', 'bankNotInvoice', 'bankSetAsideAction', 'bankSetAsideKindLabel bankSetAsideKindOther', 'bankSetAsideNoteLabel Opening balance']);
 });
 
 test('nothing is overdue where the page says so by the box of its filter alone', async () => {

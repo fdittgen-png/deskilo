@@ -28,14 +28,27 @@ export async function throughStatements(app, t, there) {
   await app.press('Escape');
   await open(app, [t('uxNavFinance')], t('bankStatementsTitle'));
   await app.idle();
+  await turn(app, -100000); // a page that was open already stands where it was left
   if (there(await app.words())) return true;
-  // the page has every statement as a button, and the movements of the one that is chosen
-  for (const { title, nth } of statementsIn(await app.words())) {
-    await app.tap(title, { nth });
-    await app.idle();
-    if (there(await app.words())) return true;
+  // the page has every statement as a button, and the movements of the one that is chosen; it holds only the buttons in view
+  for (let before = [], views = 0; views < 100; views++) {
+    const view = statementsIn(await app.words());
+    for (const { title, nth } of view.filter((one) => !before.some((old) => old.title === one.title && old.nth === one.nth))) {
+      await app.tap(title, { nth });
+      await app.idle();
+      if (there(await app.words())) return true;
+    }
+    before = view;
+    if (!await turn(app, 400)) return false;
   }
-  return false;
+  throw new Error('the page of the bank does not come to its end');
+}
+
+/** Turns the wheel by [step] over each part of the page that scrolls; false when nothing moved, which is the end of all lists. */
+async function turn(app, step) {
+  let moved = false;
+  for (const { id } of (await app.layout()).panes) moved = await app.scroll(id, step) || moved;
+  return moved;
 }
 
 /**

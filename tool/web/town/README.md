@@ -86,6 +86,7 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
 - **closing.mjs** ends a month: whoever closes it reads what was invoiced, what is owed both ways, what is overdue and what the
   bank still has to match, each on its page, walks the month-close wizard to its end, and closes the month in the books. The
   lock is the last line of its day and waits for every bill of it. It needs "Accounting periods" among the functions of the plan.
+  The first balance of the account is set aside with its reason before, since the books have no opening entry for it.
 - **stock.mjs** compares what is left of an item once the sales and the tabs of the day are done.
 - **hours.mjs** makes the projects with their teams and records the hours of each person on them. A project needs a
   customer, so work for the business itself is kept on one whose customer is the business. Its hours have no way yet: neither the

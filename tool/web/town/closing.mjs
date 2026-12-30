@@ -54,6 +54,31 @@ const reads = (words, read) => {
   return act;
 };
 
+/**
+ * Sets the first balance of the bank account aside, once: it came in as a movement, since the books have no opening entry,
+ * and would wait for an invoice for ever. The app wants it said what such a movement is.
+ */
+async function settleOpening(context, plan) {
+  const { book, t } = context, words = 'Opening balance';
+  if (book.of('setup/' + plan.id + '/opening')?.state !== 'done') return;
+  const owner = await ownerOf(context, plan);
+  await book.once('setup/' + plan.id + '/opening set aside', {
+    look: async () => null, // the act itself looks whether it still waits
+    act: () => owner.step('sets the opening balance aside', async (app) => {
+      if (!await throughStatements(app, t, (all) => all.some((one) => one.includes(words)))) throw new Error('the bank has no movement "' + words + '"');
+      if (!(await app.words()).some((one) => one.includes(words) && one.includes(t('bankLineOpen')))) return { was: 'aside' };
+      await app.tap(words);
+      await app.tap(t('bankNotInvoice'));
+      await app.tap(t('bankSetAsideAction'));
+      await app.choose(t('bankSetAsideKindLabel'), t('bankSetAsideKindOther'));
+      await app.fill(t('bankSetAsideNoteLabel'), words);
+      await app.tap(t('bankSetAsideAction'), { nth: -1 }); // the button of the form says the same as the one that opened it
+      await app.idle();
+      return { aside: words };
+    }),
+  });
+}
+
 /** The wizard for the end of the month, walked to its end by whoever closes: nothing may be left to bill, and nothing is changed. */
 async function closeMonth(context, { line, plan }) {
   const { book, t } = context, owner = await ownerOf(context, plan);
@@ -131,6 +156,15 @@ async function lockMonth(context, { line, plan }) {
 }
 lockMonth.last = true;
 
+/** Reads on the page of the accounting that no movement of the bank waits for a person. */
+const noneWaits = reads('reads that no line of the bank waits', async (app, { t }) => {
+  await open(app, [t('uxNavFinance')], t('hubAccountingTitle'));
+  await app.idle();
+  const label = t('accountingStatusBankToMatch');
+  const waits = (await app.words()).filter((line) => line.includes(label)).map((line) => /^ (\d+)/.exec(line.split(label)[1])?.[1]).find(Boolean); // "To match Bank lines to match 1"
+  return { wrong: waits === '0' ? [] : ['the bank has ' + waits + ' lines to match'], waits: 0 };
+});
+
 /** What is done for each kind of line at the end of a month. */
 export const CLOSING = {
   'Cut-off': reads('reads what was invoiced in the month', async (app, { t }, { line, due }) => (
@@ -147,19 +181,17 @@ export const CLOSING = {
     const said = centsBeside(words, label) ?? (words.some((one) => one === 'checkbox: ' + label + ' 0') || !overdue && !words.some((one) => one.includes(label)) ? 0 : undefined);
     return { wrong: said === overdue ? [] : ['overdue is not ' + euros(overdue) + ' but ' + said], overdue };
   }),
-  Reconcile: reads('reads that no line of the bank waits', async (app, { t }) => {
-    await open(app, [t('uxNavFinance')], t('hubAccountingTitle'));
-    await app.idle();
-    const label = t('accountingStatusBankToMatch');
-    const waits = (await app.words()).filter((line) => line.includes(label)).map((line) => /^ (\d+)/.exec(line.split(label)[1])?.[1]).find(Boolean); // "To match Bank lines to match 1"
-    return { wrong: waits === '0' ? [] : ['the bank has ' + waits + ' lines to match'], waits: 0 };
-  }),
+  Reconcile: Object.assign(async (context, the) => {
+    await settleOpening(context, the.plan);
+    await noneWaits(context, the);
+  }, { last: true }),
   'Review close': reads('looks through the statements of the bank', async (app, { t, file, book }, { line, plan }) => {
-    let last = [];
-    await throughStatements(app, t, (words) => { last = words; return true; });
-    const open_ = last.filter((words) => /^button: .* \d{4} .*, [1-9]\d* to do$/s.test(words));
+    const seen = [];
+    await throughStatements(app, t, (words) => { seen.push(...words); return false; }); // through all of them, to the end of the list
+    const statements = [...new Set(seen.filter((words) => statementsIn([words]).length))];
+    const open_ = statements.filter((words) => / [1-9]\d* to do$/.test(words));
     const matched = table(file, 'Calendar').filter((row) => row.Space === plan.id && row.Action === 'Bank match' && row.Date.slice(0, 7) === line.date.slice(0, 7) && book.of(row.ID)?.state === 'done').length;
-    return { wrong: open_, statements: statementsIn(last).length, matched };
+    return { wrong: open_, statements: statements.length, matched };
   }),
   Close: closeMonth,
   Lock: lockMonth,
