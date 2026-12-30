@@ -33,7 +33,6 @@ class ReportedPaymentsTable extends ConsumerWidget {
     return RecordsTable<ReportedPayment>(
       tableId: 'reported-payments',
       rows: payments,
-      complete: true,
       keyOf: (p) => p.id,
       searchText: (p) => '${p.reference} ${nameOf(p)}',
       onOpen: (p) => context.push(Routes.moneyOnlinePayment(p.id)),
