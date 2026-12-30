@@ -148,7 +148,7 @@ List<Widget> _memberLeavingTiles(MemberPageContext c) {
   final open = c.ref.watch(endMembershipOpenerProvider);
   return <Widget>[
     if (open != null &&
-        c.perms.contains(WorkspacePermission.manageMembers) &&
+        c.facts.may(WorkspacePermission.manageMembers) &&
         !c.isSelf &&
         !c.member.isOwner &&
         !c.member.isKiosk &&

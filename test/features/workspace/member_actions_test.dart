@@ -45,6 +45,10 @@ MemberActionFacts _facts(
   features: {...WorkspaceFeature.values}.difference(off),
 );
 
+/// Whether the sheet offers [action] on [facts].
+bool _offers(MemberAction action, MemberActionFacts facts) =>
+    memberActionsOn(MemberActionSurface.sheet, facts).contains(action);
+
 void main() {
   test('one right opens its actions to a member who administers nothing', () {
     const opened = <WorkspacePermission, Set<MemberAction>>{
@@ -119,9 +123,9 @@ void main() {
 
   test('a passive co-owner is no owner yet, and can be made one', () {
     final passive = _member(id: 'me', coOwner: CoOwnerStatus.passive);
-    expect(offersMemberAction(MemberAction.subscription, _facts(_member(), me: passive)), isFalse);
+    expect(_offers(MemberAction.subscription, _facts(_member(), me: passive)), isFalse);
     expect(
-      offersMemberAction(MemberAction.coOwnerActivate, _facts(_member(coOwner: CoOwnerStatus.passive), me: _owner)),
+      _offers(MemberAction.coOwnerActivate, _facts(_member(coOwner: CoOwnerStatus.passive), me: _owner)),
       isTrue,
     );
   });
@@ -129,8 +133,8 @@ void main() {
   test('a terminal is taken back with its switch off, and none is made', () {
     const rights = {WorkspacePermission.operateKiosk};
     const off = {WorkspaceFeature.kioskMode};
-    expect(offersMemberAction(MemberAction.kioskToggle, _facts(_member(kiosk: true), rights: rights, off: off)), isTrue);
-    expect(offersMemberAction(MemberAction.kioskToggle, _facts(_member(), rights: rights, off: off)), isFalse);
+    expect(_offers(MemberAction.kioskToggle, _facts(_member(kiosk: true), rights: rights, off: off)), isTrue);
+    expect(_offers(MemberAction.kioskToggle, _facts(_member(), rights: rights, off: off)), isFalse);
   });
 
   test('the employment row: with dated terms for who reads a part of it, without them for owners and oneself', () {

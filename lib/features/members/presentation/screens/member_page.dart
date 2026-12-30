@@ -22,7 +22,6 @@ import '../../../reservations/domain/reservation.dart';
 import '../../../reservations/presentation/widgets/reservation_detail_sheet.dart';
 import '../../../workspace/domain/booking_policies.dart';
 import '../../../workspace/domain/member.dart';
-import '../../../workspace/domain/member_actions.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/presentation/widgets/member_roles_card.dart';
@@ -223,7 +222,7 @@ class _MemberPageBody extends ConsumerWidget {
 
     final (c, sections) = _facts(context, ref,
         onWhatsapp: profile?.whatsappUri == null ? null : profile?.id);
-    final message = c.look(MemberAction.message);
+    final message = c.message;
     final quickActions = memberQuickActions(c);
 
     // ---- the admin groups: every row carries its CURRENT value.

@@ -125,11 +125,11 @@ List<Widget> memberBookingTiles(MemberPageContext c) {
 /// Who the member is as a customer: VAT treatment, business or consumer,
 /// e-invoice address and the site their documents carry.
 List<Widget> _memberCustomerTiles(MemberPageContext c) {
-  final invoicer = c.perms.contains(WorkspacePermission.issueInvoices) &&
-      c.features.contains(WorkspaceFeature.invoicing);
+  final invoicer = c.facts.may(WorkspacePermission.issueInvoices) &&
+      c.facts.on(WorkspaceFeature.invoicing);
   return <Widget>[
     // #985 — who this member is for VAT.
-    if (c.canAdmin && c.features.contains(WorkspaceFeature.vatCounterparty))
+    if (c.canAdmin && c.facts.on(WorkspaceFeature.vatCounterparty))
       MemberManageTile(
         tileKey: const ValueKey('member-page-vat-treatment'),
         icon: Icons.account_balance_outlined,
@@ -153,7 +153,7 @@ List<Widget> _memberCustomerTiles(MemberPageContext c) {
     if (invoicer)
       MemberEInvoiceAddressTile(member: c.member),
     // #945 — the site whose address this member's documents carry.
-    if (c.canAdmin && c.features.contains(WorkspaceFeature.multiSite))
+    if (c.canAdmin && c.facts.on(WorkspaceFeature.multiSite))
       MemberManageTile(
         tileKey: const ValueKey('member-page-home-site'),
         icon: Icons.location_city_outlined,
@@ -178,7 +178,7 @@ List<Widget> memberBillingTiles(MemberPageContext c) {
   final member = c.member;
   final l10n = c.l10n;
   return <Widget>[
-    ..._memberMoneyTiles(member, c.features, c.perms),
+    ..._memberMoneyTiles(member, c.facts.features, c.facts.rights),
     ...memberActionRow(
       c,
       MemberAction.subscription,

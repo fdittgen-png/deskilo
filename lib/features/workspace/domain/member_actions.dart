@@ -123,7 +123,7 @@ class MemberActionFacts {
 }
 
 /// Whether [action] is offered to the viewer of [f]: the one rule of each action.
-bool offersMemberAction(MemberAction action, MemberActionFacts f) => switch (action) {
+bool _offers(MemberAction action, MemberActionFacts f) => switch (action) {
   MemberAction.approveJoin || MemberAction.rejectJoin => _joinDecision(f),
   MemberAction.agreement => _agreement(f),
   MemberAction.message => _message(f),
@@ -200,7 +200,7 @@ bool _leavesOut(MemberActionSurface surface, MemberAction action, MemberActionFa
 /// The actions [surface] offers the viewer of [f], in the order of [MemberAction].
 List<MemberAction> memberActionsOn(MemberActionSurface surface, MemberActionFacts f) => [
   for (final action in MemberAction.values)
-    if (offersMemberAction(action, f) && !_leavesOut(surface, action, f)) action,
+    if (_offers(action, f) && !_leavesOut(surface, action, f)) action,
 ];
 
 /// Whether the sheet has a row for the member's employment: with dated terms the way to its section for whoever reads a

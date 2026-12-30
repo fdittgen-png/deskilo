@@ -32,7 +32,7 @@ class MemberLimitChoice {
   final String title;
   final String explanation;
 
-  /// The help the dot opens; it stands at the field, or in the title where there is none.
+  /// The help the dot opens; it stands at the field, or at the explanation where there is none.
   final String helpAnchor;
   final String resetLabel;
   final List<int> presets;
@@ -106,28 +106,33 @@ class _MemberLimitDialogState extends State<_MemberLimitDialog> {
     final l10n = context.l10n;
     final choice = widget.choice;
     final field = choice.field;
+    final help = HelpDot(l10n.helpHintMembersTopic, anchor: choice.helpAnchor);
     return AlertDialog(
       scrollable: true,
-      title: field == null
-          ? HelpDotTitle(choice.title, l10n.helpHintMembersTopic, anchor: choice.helpAnchor)
-          : Text(choice.title),
+      title: Text(choice.title),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(choice.explanation, style: Theme.of(context).textTheme.bodySmall),
+          Row(
+            children: [
+              Expanded(child: Text(choice.explanation, style: Theme.of(context).textTheme.bodySmall)),
+              if (field == null) help,
+            ],
+          ),
           const SizedBox(height: AppSpacing.md),
           _choices(choice),
           if (field != null) ...[
             const SizedBox(height: AppSpacing.md),
             AppTextField(
+              key: const ValueKey('member-admin-actions-limit-field'),
               controller: _typed,
               keyboardType: TextInputType.number,
               label: field.label,
               error: _problem,
               onChanged: (_) => setState(() => _problem = null),
               onSubmitted: (_) => _save(field),
-              help: HelpDot(l10n.helpHintMembersTopic, anchor: choice.helpAnchor),
+              help: help,
             ),
           ],
         ],

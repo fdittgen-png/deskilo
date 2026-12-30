@@ -8,8 +8,6 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/booking_policies.dart';
 import '../../../workspace/domain/member.dart';
 import '../../../workspace/domain/member_actions.dart';
-import '../../../workspace/domain/workspace_feature.dart';
-import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/presentation/member_admin/member_action_look.dart';
 
 /// What the page's tiles read, gathered once by the page's build.
@@ -40,8 +38,6 @@ class MemberPageContext {
   final Set<MemberAction> _offered;
 
   Member get member => facts.member;
-  Set<WorkspaceFeature> get features => facts.features;
-  Set<WorkspacePermission> get perms => facts.rights;
   bool get isSelf => facts.isSelf;
   bool get active => facts.active;
   bool get canAdmin => facts.administers;
@@ -49,6 +45,9 @@ class MemberPageContext {
 
   /// Whether the page offers [action].
   bool offers(MemberAction action) => _offered.contains(action);
+
+  /// How a message to the member is written from here; null where the page does not offer it.
+  MemberActionLook? get message => look(MemberAction.message);
 
   /// The icon, the words and the command of [action]; null where the page does not offer it.
   MemberActionLook? look(MemberAction action) =>
