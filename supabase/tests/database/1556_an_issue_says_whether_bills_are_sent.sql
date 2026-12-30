@@ -7,7 +7,7 @@ begin;
 select plan(12);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
-  select ('00000000-0000-4000-8000-00001556' || lpad(n::text, 4, '0'))::uuid;
+  select ('00000000-0000-4000-8000-00001555' || lpad(n::text, 4, '0'))::uuid;
 $$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
