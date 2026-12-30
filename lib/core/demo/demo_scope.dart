@@ -430,7 +430,6 @@ List<Override> demoOverrides(DemoFixture fixture) {
           .overrideWithValue(fixture.prefs.navigationStyle),
       ..._shellPrefOverrides(fixture.prefs),
       pushOptOutStoreProvider.overrideWithValue(fixture.prefs.pushOptOut),
-      pushAddressStoreProvider.overrideWithValue(fixture.prefs.pushAddress),
       webMcpSwitchStoreProvider.overrideWithValue(fixture.prefs.webMcpSwitch),
       frontCameraStoreProvider.overrideWithValue(fixture.prefs.frontCamera),
       activeWorkspaceStoreProvider
@@ -515,6 +514,7 @@ List<Override> _shellPrefOverrides(DemoDevicePrefs prefs) => [
   paneWidthStoreProvider.overrideWithValue(prefs.paneWidths),
   mainActivityFirstStoreProvider.overrideWithValue(prefs.mainActivityFirst),
   scanPrefsStoreProvider.overrideWithValue(prefs.scanPrefs),
+  pushAddressStoreProvider.overrideWithValue(prefs.pushAddress),
   pairingWaitsStoreProvider.overrideWithValue(prefs.pairingWaits),
   recoveryWaitsStoreProvider.overrideWithValue(prefs.recoveryWaits),
   readyWaitsStoreProvider.overrideWithValue(prefs.readyWaits),
