@@ -111,6 +111,10 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
 - **others.mjs** looks who waits for memory on this computer. The robot asks between two lines of a day, between two
   businesses and between two people of the setup: when a job has waited for 5 minutes, it closes the browser, gives the
   booking back and goes on when there is a place again. The virtual machine stays on: `server.sh off` gives that back too.
+- **server.sh copy one** copies the virtual machine with the data of the town into a new folder of `~/deskilo-wt/town-copies`, before
+  new migrations reach a town that has lived for long: `start` applies them unasked. It refuses while the machine runs or is booked and under
+  20 GB of free disk, and checks that every file is there with its length. Whatever else lives in that machine is in the copy
+  too, so no command brings it back: that is decided and done by hand.
 - **server.sh settle** lowers the booking to what the running town may still take; town.mjs calls it itself.
 - What stops a run lies in `~/.deskilo-town/<stack>/failures/` with the words and a picture of every window. A fault that does
   not stop it is a line in `faults.txt`.

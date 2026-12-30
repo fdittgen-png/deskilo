@@ -12,6 +12,8 @@
 #   server.sh pause         gives that booking back while the browser is closed for others
 #   server.sh resume        books the browser before it is opened again after a pause; then settle
 #   server.sh off           stops every stack and the virtual machine, and gives the memory back
+#   server.sh copy one      a copy of the whole virtual machine while it is off, into a new folder of ~/deskilo-wt/town-copies; it holds
+#                           whatever else lives in that machine too, so there is no command that brings it back
 #   server.sh wipe NAME     deletes the data of the stack NAME, for a town from the beginning
 #
 # Nothing leaves this machine: mail is off, so an account needs no confirmation by mail, and the functions through which
@@ -29,6 +31,10 @@ export DOCKER_HOST="unix://$HOME/.colima/$PROFILE/docker.sock"
 # them its data cannot be gone on with. town.mjs looks in the same place.
 HOME_OF_TOWN=${TOWN_HOME:-$HOME/.deskilo-town}
 HELD=$HOME_OF_TOWN/holder.pid
+# Where the virtual machine lies on this disk, under which name, and where its copies go.
+LIMA=${TOWN_LIMA:-$HOME/.colima/_lima}
+MACHINE=colima-$PROFILE
+COPIES=${TOWN_COPIES:-$HOME/deskilo-wt/town-copies}
 # What a walk through the screens does not need, and what could reach another machine.
 LEFT_OUT=mailpit,studio,imgproxy,edge-runtime,logflare,vector,postgres-meta,supavisor,realtime
 
@@ -125,6 +131,44 @@ start() {
   echo "stack $1 runs after $((SECONDS - from)) s"
 }
 
+# Says why the virtual machine cannot be copied now, and nothing when it can: it runs, starts, was not ended cleanly, or
+# somebody has booked it or waits for it. The list of bookings has to answer, or nobody knows.
+in_use() {
+  local booked
+  if machine_runs; then echo "the virtual machine runs"; return 0; fi
+  if [ -e "$LIMA/$MACHINE/ha.pid" ] || [ -e "$LIMA/$MACHINE/vz.pid" ] || [ -e "$LIMA/_disks/$MACHINE/in_use_by" ]; then
+    echo "the virtual machine starts, or was not ended cleanly"; return 0
+  fi
+  if [ -f "$HELD" ] && kill -0 "$(cat "$HELD")" 2>/dev/null; then echo "the town has booked the virtual machine"; return 0; fi
+  booked=$(python3 "$TOOLS/ram.py" status) || { echo "the list of bookings does not answer"; return 0; }
+  awk '($1 == "runs" || $1 == "waits") && $2 ~ /^(town$|.*colima|.*docker)/ {print $2 " " $1 " in the list of bookings"; exit}' <<<"$booked"
+}
+
+# The files of the machine under [folder] with their lengths, by name; nothing in them is opened.
+lengths() { (cd "$1" && find "$MACHINE" "_disks/$MACHINE" ! -type d -exec stat -f '%z %N' {} + | sort -k 2); }
+
+# Clones the two folders of the virtual machine, which holds the data of the town, into a new folder. A clone shares its
+# blocks with the original until one of them changes, so it takes little room at first. Nothing is written over or deleted, also
+# not a copy that went wrong: it is named and left there.
+copy_machine() {
+  local why to before after
+  why=$(in_use); [ -z "$why" ] || { echo "not copied: $why" >&2; exit 75; }
+  mkdir -p "$COPIES"; chmod 700 "$COPIES"
+  [ "$(df -g "$COPIES" | tail -1 | awk '{print $4}')" -ge "${TOWN_COPY_FREE_GB:-20}" ] || { echo "not copied: less than ${TOWN_COPY_FREE_GB:-20} GB free" >&2; exit 75; }
+  # on another disk cp would write every block instead of sharing it
+  [ "$(stat -f %d "$COPIES")" = "$(stat -f %d "$LIMA/_disks/$MACHINE")" ] || { echo "not copied: $COPIES lies on another disk" >&2; exit 1; }
+  to=$COPIES/$(date +%Y-%m-%d_%H-%M-%S)
+  mkdir "$to" # refuses one that is there
+  mkdir "$to/_disks"
+  before=$(df -k "$COPIES" | tail -1 | awk '{print $4}')
+  cp -cRp "$LIMA/$MACHINE" "$to/$MACHINE"
+  cp -cRp "$LIMA/_disks/$MACHINE" "$to/_disks/$MACHINE"
+  after=$(df -k "$COPIES" | tail -1 | awk '{print $4}')
+  why=$(in_use); [ -z "$why" ] || { echo "$to is no good copy: $why by now" >&2; exit 1; }
+  diff <(lengths "$LIMA") <(lengths "$to") >&2 || { echo "$to is no good copy: see the files above" >&2; exit 1; }
+  echo "copied to $to: $(lengths "$to" | wc -l | tr -d ' ') files, each with the same length; the free room of the disk fell by $(((before - after) / 1024)) MB"
+}
+
 status() {
   local dir=$HOME_OF_TOWN/$1
   machine_runs || { echo "the virtual machine is off"; return 0; }
@@ -155,6 +199,8 @@ case "${1:-}" in
     machine_on # the data lies in it
     supabase stop --no-backup --workdir "$(configure "$2")"
     rm -rf "$HOME_OF_TOWN/$2/born" "$HOME_OF_TOWN/$2/book.jsonl" "$HOME_OF_TOWN/$2/people" ;;
+  copy) [ "${2:-}" = one ] || { echo "which stack: one; the copy is of the whole virtual machine" >&2; exit 2; }
+    copy_machine ;;
   _hold) while sleep 60; do :; done ;;
-  *) sed -n 5,15p "$0"; exit 2 ;;
+  *) sed -n 5,17p "$0"; exit 2 ;;
 esac
