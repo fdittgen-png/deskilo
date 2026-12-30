@@ -10188,6 +10188,7 @@ A member has several open invoices and should pay a single one.
 - The new invoice is what is owed and chased. The originals stay readable behind it.
 - Lines and VAT are carried over; the VAT declaration counts the originals once.
 - An order whose invoice is regrouped shows the payment of the new invoice and leads to it. A payment is recorded on the new invoice, not on the originals, and nobody is reminded of an original. In **My businesses** the new invoice counts among the unpaid and overdue ones, the originals no longer do.
+- What an invoice was written for follows the new invoice too: once that one is paid in full, a pass is valid, an appointment that waited for its deposit is confirmed and a place in a class is booked. A part payment changes nothing yet.
 
 **See also:** [Open invoices](help:user.invoicing.open)
 
