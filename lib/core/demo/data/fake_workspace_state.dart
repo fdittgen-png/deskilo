@@ -21,6 +21,7 @@ import 'package:deskilo/features/workspace/domain/template_publication.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_document.dart';
 import 'package:deskilo/features/workspace/domain/workspace_overview.dart';
+import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/domain/workspace_settings_save.dart';
 import 'package:deskilo/features/workspace/domain/workspace_template.dart';
 
@@ -46,6 +47,17 @@ abstract class FakeWorkspaceState {
   /// where the business has a rule for it, and says whether it did. Wired by
   /// the Demo to its requests; without it every change holds at once.
   bool Function(String memberId, {required int before, required int after})? askShareChange;
+
+  /// Files the request to change a member's status from [before] to [after] where the business has a rule for it, and
+  /// answers its event; null where the change holds at once. Wired like [askShareChange].
+  String? Function(String memberId, {required MemberStatus before, required MemberStatus after})? askStatusChange;
+
+  /// The rights the signed-in person holds, by their role and by the roles of the business. Wired by the Demo; without it
+  /// no right is asked.
+  Set<WorkspacePermission> Function()? heldRights;
+
+  /// The row of [memberId] as it is now; null for whoever is not among the members.
+  Member? memberRow(String memberId) => [myMember, ...otherMembers].where((m) => m.id == memberId).firstOrNull;
 
   Member myMember = const Member(
     id: 'member-1',

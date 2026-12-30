@@ -20848,7 +20848,7 @@
       }
     }
   },
-  "memberNoActions": "Seul le propriétaire de l'espace peut modifier ce membre.",
+  "memberNoActions": "Vous n'avez rien à modifier pour ce membre.",
   "memberNoSubscription": "Sans abonnement",
   "memberNoSubscriptionPaygHint": "Sans abonnement n'est pas possible avec le paiement à l'usage : choisissez d'abord bloquer ou un forfait.",
   "memberNoteDelete": "Supprimer",

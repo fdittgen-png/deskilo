@@ -40207,7 +40207,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get memberNoActions =>
-      'Solo il proprietario dello spazio può modificare questo membro.';
+      'Non hai nulla da modificare per questo membro.';
 
   @override
   String get memberNoSubscription => 'Senza abbonamento';

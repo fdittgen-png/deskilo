@@ -10,7 +10,11 @@ import 'package:deskilo/core/failure/app_failure.dart' show Refusal;
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/validation/pending_validation.dart' show PendingValidationException;
 
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+
+import 'demo_feature_gate.dart';
 import 'demo_member_terms_domain.dart';
+import 'demo_workspace_domain.dart' show WorkspacePermission;
 import 'fake_workspace_members.dart';
 import 'fake_workspace_state.dart';
 
@@ -68,8 +72,7 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
   }
 
   /// The status of [memberId] now; null for whoever is not among the members.
-  MemberStatus? _statusOf(String memberId) =>
-      [myMember, ...otherMembers].where((m) => m.id == memberId).firstOrNull?.status;
+  MemberStatus? _statusOf(String memberId) => memberRow(memberId)?.status;
 
   /// Decides on who asks to join, and keeps the day their status changed.
   @override
@@ -121,6 +124,7 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
     final failure = failNextStatus;
     failNextStatus = null;
     if (failure != null) Error.throwWithStackTrace(failure, StackTrace.current);
+    demoRequireRight(this, WorkspacePermission.manageMembers);
     if (_statusAnswers[requestId] case final kept?) {
       if (kept.memberId != memberId || kept.status != status) {
         throw const Refusal(code: DkCode.dkg30, message: 'this request id already holds another request');
@@ -132,19 +136,51 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
       if (requestId != null) _statusAnswers[requestId] = (memberId: memberId, status: status, eventId: eventId);
     }
 
+    _refuseOwner(memberId);
     final before = _statusOf(memberId);
-    final leaves =
-        status == MemberStatus.exited && (before == MemberStatus.active || before == MemberStatus.paused);
+    if (before == MemberStatus.exited && status == MemberStatus.paused) {
+      throw const PostgrestException(message: 'a member who left comes back as a new member', code: DkCode.dkm01);
+    }
+    final leaves = _leaves(before, status);
     if (leaves && leavingNeedsValidator) {
       leavingWaits.add(memberId);
       final eventId = 'leaving-$memberId';
       keep(eventId);
       throw PendingValidationException(eventId);
     }
-    await super.updateMemberStatus(memberId, status, requestId: requestId);
+    if (before != null) {
+      if (askStatusChange?.call(memberId, before: before, after: status) case final eventId?) {
+        keep(eventId);
+        throw PendingValidationException(eventId);
+      }
+    }
+    await applyMemberStatus(memberId, status);
     keep(null);
+  }
+
+  /// Whether the change from [before] to [after] ends a membership.
+  static bool _leaves(MemberStatus? before, MemberStatus after) =>
+      after == MemberStatus.exited && (before == MemberStatus.active || before == MemberStatus.paused);
+
+  /// Refuses a change of the status of an owner, who hands the business over first.
+  void _refuseOwner(String memberId) {
+    if (!(memberRow(memberId)?.isOwner ?? false)) return;
+    throw const PostgrestException(message: 'an owner hands the workspace over first', code: DkCode.dkn01);
+  }
+
+  /// Gives [memberId] the status [status] today: what follows a change that nobody has to confirm, and a decision.
+  Future<void> applyMemberStatus(String memberId, MemberStatus status) async {
+    final before = _statusOf(memberId);
+    await super.updateMemberStatus(memberId, status);
     _keepStatusDay(memberId, before, status);
-    if (leaves) membersLeftOn[memberId] = termToday;
+    if (_leaves(before, status)) membersLeftOn[memberId] = termToday;
+  }
+
+  /// Changes a share as the server does with the same request: it waits where the business has it confirmed.
+  @override
+  Future<void> updateMemberSubscription(String memberId, int pct) async {
+    final answer = await requestMemberShare(memberId, pct);
+    if (answer.state == MemberTermState.pending) throw PendingValidationException('share-$memberId');
   }
 
   /// Today in the calendar the Demo's dated changes are measured in.
@@ -183,6 +219,7 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
   /// a rule for changes of plan, else it holds as [applyMemberShare] says.
   @override
   Future<MemberTermAnswer> requestMemberShare(String memberId, int pct) async {
+    demoRequireRight(this, WorkspacePermission.manageMembers);
     final before = [myMember, ...otherMembers]
         .where((m) => m.id == memberId)
         .firstOrNull
@@ -225,7 +262,7 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
     );
     memberTermChanges.add(change);
     if (change.state == MemberTermState.applied) {
-      await updateMemberSubscription(memberId, pct);
+      await super.updateMemberSubscription(memberId, pct);
     }
     return MemberTermAnswer(state: change.state, effectiveOn: on);
   }
@@ -252,7 +289,7 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
     final change = _term(memberId, MemberTermKind.share, on, pct: pct);
     memberTermChanges.add(change);
     if (change.state == MemberTermState.applied) {
-      await updateMemberSubscription(memberId, pct);
+      await super.updateMemberSubscription(memberId, pct);
     }
     return MemberTermAnswer(state: change.state, effectiveOn: on);
   }
@@ -264,6 +301,8 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
     DateTime? until,
     String requestId,
   ) async {
+    demoRequireRight(this, WorkspacePermission.manageMembers);
+    _refuseOwner(memberId);
     if (from.isBefore(termToday)) throw MemberTermDateRefused(termToday);
     final group = 'pause-${memberTermChanges.length + 1}';
     final start = _term(
@@ -286,7 +325,7 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
       );
     }
     if (start.state == MemberTermState.applied) {
-      await updateMemberStatus(memberId, MemberStatus.paused);
+      await applyMemberStatus(memberId, MemberStatus.paused);
     }
     final money = pauseMoneyOf(
       from,

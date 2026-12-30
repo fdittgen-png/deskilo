@@ -24,6 +24,12 @@ void demoRequireFeature(
   if (refusal != null) throw refusal;
 }
 
+/// Refuses as the server does when the signed-in person of [state] does not hold [right].
+void demoRequireRight(FakeWorkspaceState state, WorkspacePermission right) {
+  if (state.heldRights?.call().contains(right) ?? true) return;
+  throw const PostgrestException(message: 'you may not do this', code: DkCode.dkn01);
+}
+
 /// What [demoRequireFeature] throws, as a value, or null while [feature] is on: for the bookings of the Demo, whose
 /// refusals have a shape of their own.
 PostgrestException? demoFeatureRefusal(

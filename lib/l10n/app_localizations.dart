@@ -60933,7 +60933,7 @@ abstract class AppLocalizations {
   /// Empty member-sheet explainer when the viewer has no actions for this row (e.g. an admin viewing a kiosk)
   ///
   /// In en, this message translates to:
-  /// **'Only the workspace owner can change this member.'**
+  /// **'There is nothing for you to change on this member.'**
   String get memberNoActions;
 
   /// A member without a monthly subscription (subscription_pct 0) — a visitor who buys carnets (#1279)

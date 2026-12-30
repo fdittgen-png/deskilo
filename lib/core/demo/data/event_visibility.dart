@@ -42,8 +42,10 @@ void wireEventPeople(
   final changes = DemoRoleChanges(events: events, space: space, roles: roles, workspaceId: workspaceId, actor: actor);
   space.roleChanges = changes;
   roles.changes = changes;
+  final held = _viewerPermissions(space, roles, workspaceId, actor);
+  space.heldRights = held;
   events
-    ..viewerPermissions = _viewerPermissions(space, roles, workspaceId, actor)
+    ..viewerPermissions = held
     ..people = (() => [
       for (final m in [space.myMember, ...space.otherMembers])
         (

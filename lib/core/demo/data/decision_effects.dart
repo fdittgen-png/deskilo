@@ -54,7 +54,7 @@ void wireDecisionEffects(
   Future<void> memberStatus(String? id, MemberStatus to) async {
     final rows = [workspaces.myMember, ...workspaces.otherMembers];
     final m = rows.where((r) => r.id == id).firstOrNull;
-    if (m != null && m.status == MemberStatus.pending) await workspaces.updateMemberStatus(m.id, to);
+    if (m != null && m.status == MemberStatus.pending) await workspaces.applyMemberStatus(m.id, to);
   }
   // A refused request to join ends the wait: the person leaves.
   Future<void> refusedJoin(WorkspaceEvent e) async {
@@ -94,6 +94,7 @@ void wireDecisionEffects(
   }
 
   _wireShareRequests(events, workspaces, now);
+  _wireStatusRequests(events, workspaces, now);
 
   // a proposal taken back ends as a refused one does, and a payment frees the invoices it named
   events.onWithdrawn = (e) {
@@ -128,11 +129,10 @@ void wireDecisionEffects(
       return;
     }
     _roleAgreed(workspaces, e);
+    await _applyTerms(e, workspaces);
     switch (e.type) {
       case EventType.memberJoin:
         await memberStatus(e.subjectMemberId, MemberStatus.active);
-      case EventType.subscriptionChange:
-        await _applyShare(e, workspaces);
       case EventType.reservationDelete:
         cancel(e.payload['reservation_id'] as String? ?? e.reservationId,
             const {ReservationStatus.reserved, ReservationStatus.checkedIn, ReservationStatus.completed});
@@ -223,6 +223,43 @@ void _wireShareRequests(FakeEventRepository events, FakeWorkspaceRepository work
     ));
     return true;
   };
+}
+
+/// A pause, or a membership taken up again, waits in [events] where the business has a rule for it, as
+/// request_member_status_change has it; asked for twice it stays one request.
+void _wireStatusRequests(FakeEventRepository events, FakeWorkspaceRepository workspaces, DateTime Function() now) {
+  workspaces.askStatusChange = (memberId, {required before, required after}) {
+    if (!events.policies.any((p) => p.eventType == EventType.memberStatusChange.dbName)) return null;
+    final waiting = events.events.where(
+      (e) =>
+          e.isPending &&
+          e.type == EventType.memberStatusChange &&
+          e.subjectMemberId == memberId &&
+          e.payload['after'] == after.name,
+    );
+    if (waiting.firstOrNull case final event?) return event.id;
+    final id = 'status-${events.events.length + 1}';
+    events.events.add(WorkspaceEvent(
+      id: id,
+      workspaceId: events.workspaceId,
+      type: EventType.memberStatusChange,
+      action: EventAction.submitted,
+      actorMemberId: events.respondingMemberId,
+      subjectMemberId: memberId,
+      payload: {'member_id': memberId, 'before': before.name, 'after': after.name},
+      status: EventStatus.pending,
+      createdAt: now(),
+    ));
+    return id;
+  };
+}
+
+/// Gives the person of the accepted request [e] the share or the status it asked for; any other request changes neither.
+Future<void> _applyTerms(WorkspaceEvent e, FakeWorkspaceRepository workspaces) async {
+  if (e.type == EventType.subscriptionChange) await _applyShare(e, workspaces);
+  if (e.type != EventType.memberStatusChange) return;
+  final after = MemberStatus.values.where((s) => s.name == e.payload['after']).firstOrNull;
+  if (after != null) await workspaces.applyMemberStatus(e.subjectMemberId, after);
 }
 
 /// Gives the person of the accepted request [e] the share it asked for.
