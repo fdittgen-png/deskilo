@@ -85,8 +85,10 @@ final testBusinessIdsProvider = Provider<Set<String>>((ref) {
 
 /// The days, jobs and changes of a chosen date, read again after each change.
 final clockHistoryProvider = FutureProvider.autoDispose.family<ClockHistory, String>((ref, workspaceId) async {
-  await ref.watch(workspaceClockProvider(workspaceId).future); // not before the calls say the date in force
-  return ref.watch(workspaceClockRepositoryProvider).history(workspaceId);
+  final date = ref.watch(workspaceClockProvider(workspaceId).future);
+  final server = ref.watch(workspaceClockRepositoryProvider);
+  await date; // not before the calls say the date in force
+  return server.history(workspaceId);
 }, name: 'clockHistoryProvider');
 
 /// The moment a [clock] heard at [heard] stands on, for the clock of the app; null: real time. While days wait the date does not run.
