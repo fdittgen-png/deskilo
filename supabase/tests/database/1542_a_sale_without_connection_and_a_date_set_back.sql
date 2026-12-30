@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- 1541: a sale made at the till without a connection comes in after the date of its test business was set back. It keeps the moment it
+-- 1542: a sale made at the till without a connection comes in after the date of its test business was set back. It keeps the moment it
 -- was made at and belongs to the session it was made in. A business that never had a chosen date refuses a moment that cannot be. Rolled back.
 begin;
 select no_plan();

@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- 1541: what the figures, the overviews and the waiting lists say for a business on a chosen date, beside one in real time. That each
+-- 1542: what the figures, the overviews and the waiting lists say for a business on a chosen date, beside one in real time. That each
 -- figure is the one of a business that lived through those days is compared in 1530 and 1539; here stands what those cannot show: two
 -- dates in one answer, a date that goes back, and a day that stopped and is run again. Rolled back.
 begin;

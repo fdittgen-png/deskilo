@@ -235,4 +235,4 @@ select pg_temp.patch('counter_offline_sync_v1', array[
 -- a guest whose row waits for the person to confirm keeps the day it was made
 select pg_temp.patch('business_move_people_columns', array[[$a$array['workspace_id', 'account_id', 'member_id']$a$, $a$array['workspace_id', 'account_id', 'member_id', 'happened_at']$a$]]);
 
-select public.set_deskilo_schema_version(1541);
+select public.set_deskilo_schema_version(1542);
