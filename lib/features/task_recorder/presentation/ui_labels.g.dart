@@ -11113,7 +11113,6 @@ Map<String, _Getter> _part15() => {
   'conversationChoose': (l) => l.conversationChoose,
   'conversationLeaveConfirm': (l) => l.conversationLeaveConfirm,
   'counterSaleCardNoAnswer': (l) => l.counterSaleCardNoAnswer,
-  'counterSaleComplete': (l) => l.counterSaleComplete,
   'counterSaleRecordAnswer': (l) => l.counterSaleRecordAnswer,
   'counterSaleStateReconcile': (l) => l.counterSaleStateReconcile,
   'counterSaleWaitingTitle': (l) => l.counterSaleWaitingTitle,

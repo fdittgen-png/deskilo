@@ -19,6 +19,7 @@ import '../data/demo_tse_counter.dart';
 import '../data/demo_tse_signer.dart';
 import '../data/event_repository.dart' show FakeEventRepository;
 import '../data/till/demo_till_commissioning.dart';
+import '../data/till/demo_till_hanging.dart';
 import '../data/till/demo_till_sales_left_out.dart';
 import '../demo_fixture.dart';
 import '../demo_space_pick.dart';
@@ -138,14 +139,33 @@ class DemoTills {
   };
 }
 
+/// The counts of an article in [reversals], by their ids.
+Future<Set<String>> Function(String workspaceId, String itemId) _countIds(StockReversals reversals) =>
+    (workspaceId, itemId) async => {
+      for (final c in await reversals.counts(workspaceId))
+        if (c.itemId == itemId) c.countId,
+    };
+
 /// The till ports of the space being looked at.
 List<Override> demoTillOverrides(DemoTills tills, DemoStocks stocks, DemoFixture fixture) => [
   // #4811 -- a sale's goods leave the business's own stock ledger (the till checks the ledger is its business's)
   tillPortProvider.overrideWith((ref) {
-    final ledger = stocks.of(ref).ledger;
-    return tills.of(ref)..goods = (() => ledger);
+    final stock = stocks.of(ref);
+    return tills.of(ref)
+      ..goods = (() => stock.ledger)
+      ..countsFrom(_countIds(stock.reversals));
   }),
   counterBookPortProvider.overrideWith((ref) => tills.of(ref)),
+  counterHangingPortProvider.overrideWith((ref) => tills.of(ref).hanging),
+  goodsToCountPortProvider.overrideWith((ref) {
+    final till = tills.of(ref);
+    final stock = stocks.of(ref);
+    return DemoGoodsToCount(
+      store: () => till.shortGoods,
+      place: () => stock.ledger.sellingPlaces.firstOrNull,
+      counts: _countIds(stock.reversals),
+    );
+  }),
   tillSalesLeftOutReaderProvider.overrideWith((ref) {
     final till = tills.of(ref);
     return DemoTillSalesCounts(

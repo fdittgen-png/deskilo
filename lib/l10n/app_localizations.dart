@@ -20458,12 +20458,6 @@ abstract class AppLocalizations {
   /// **'The card\'s answer is not settled here. Do not ask the card again: the sale waits in Receipts, where someone who may see the finances records the terminal\'s answer from its journal (reference {reference}) and completes it once.'**
   String counterSaleCardWaiting(String reference);
 
-  /// #4185 the counter sale: card at the till, receipts, corrections, refunds, returns
-  ///
-  /// In en, this message translates to:
-  /// **'Complete the sale'**
-  String get counterSaleComplete;
-
   /// #4185 the counter sale: card at the till, receipts, corrections, refunds, returns; the number is the receipt's reference as issued
   ///
   /// In en, this message translates to:
@@ -41317,7 +41311,7 @@ abstract class AppLocalizations {
   /// Reason: no selling place.
   ///
   /// In en, this message translates to:
-  /// **'No place was set for goods sold at the till.'**
+  /// **'No place was set for goods sold at the till. Choose the place in the till’s settings.'**
   String get goodsToCountNoPlaceSet;
 
   /// Reason: not enough on hand.
@@ -41329,7 +41323,7 @@ abstract class AppLocalizations {
   /// Reason: the article is not kept in stock.
   ///
   /// In en, this message translates to:
-  /// **'The article was no longer kept in stock when it was sold.'**
+  /// **'The article was no longer kept in stock when it was sold. Keep it in stock again to count it.'**
   String get goodsToCountNotKept;
 
   /// How much was sold and where from.

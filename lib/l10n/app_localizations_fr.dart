@@ -13923,9 +13923,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get counterSaleComplete => 'Terminer la vente';
-
-  @override
   String counterSaleCompleted(String number) {
     return 'Vente $number terminée.';
   }
@@ -27238,7 +27235,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get goodsToCountNoPlaceSet =>
-      'Aucun emplacement n’était défini pour les ventes en caisse.';
+      'Aucun emplacement n’était défini pour les ventes en caisse. Choisissez l’emplacement dans les réglages de la caisse.';
 
   @override
   String get goodsToCountNotEnough =>
@@ -27246,7 +27243,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get goodsToCountNotKept =>
-      'L’article n’était plus suivi en stock au moment de la vente.';
+      'L’article n’était plus suivi en stock au moment de la vente. Suivez-le de nouveau en stock pour le compter.';
 
   @override
   String goodsToCountOut(String quantity, String place) {

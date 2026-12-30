@@ -30,7 +30,6 @@
   "counterSaleAnswerRefLabel": "Transaktionsreferenz des Terminals",
   "counterSaleAnswerRefHint": "Wie im Journal oder auf dem Beleg des Terminals gedruckt (optional).",
   "counterSaleReconcile": "Abstimmen",
-  "counterSaleComplete": "Verkauf abschließen",
   "counterSaleCompleted": "Verkauf {number} abgeschlossen.",
   "counterSaleCorrect": "Diesen Verkauf korrigieren",
   "counterSaleCorrectTitle": "Korrektur von {number}",

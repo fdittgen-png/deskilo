@@ -40,6 +40,7 @@ export 'package:deskilo/features/money/providers/billing_customer_providers.dart
         personalBillingAccessRepositoryProvider,
         supplierToldRepositoryProvider;
 export 'package:deskilo/features/money/providers/counter_book_providers.dart';
+export 'package:deskilo/features/money/providers/counter_hanging_providers.dart';
 export 'package:deskilo/features/money/providers/credit_move_providers.dart';
 export 'package:deskilo/features/money/providers/credit_providers.dart';
 export 'package:deskilo/features/money/providers/guest_pass_providers.dart';
@@ -69,6 +70,8 @@ export 'package:deskilo/features/profile/providers/profile_providers.dart'
         privacyRecordRepositoryProvider,
         profileRepositoryProvider;
 export 'package:deskilo/features/reservations/providers/reservation_providers.dart';
+export 'package:deskilo/features/stock/domain/stock_reversals.dart' show StockReversals;
+export 'package:deskilo/features/stock/providers/goods_to_count_providers.dart';
 export 'package:deskilo/features/stock/providers/item_composition_providers.dart';
 export 'package:deskilo/features/stock/providers/stock_providers.dart';
 export 'package:deskilo/features/stock/providers/workspace_units_providers.dart';

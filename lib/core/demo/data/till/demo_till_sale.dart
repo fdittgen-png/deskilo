@@ -172,16 +172,33 @@ class DemoTillSale {
     return draft;
   }
 
-  Future<TillSold> finalize(
+  /// Whether [receiptId] could be issued now if a card paid [cardMinor] of it: throws the refusal its sale would give.
+  /// Nothing is written.
+  void check(String workspaceId, String receiptId, {int cardMinor = 0}) {
+    final draft = _s.drafts[receiptId];
+    final rec = _s.book[receiptId];
+    final paid = rec == null ? 0 : rec.tenders.where((t) => t.kind == 'card' && t.settles).fold<int>(0, (a, t) => a + t.amountMinor);
+    final rest = (draft?.totals.grossMinor ?? 0) - paid;
+    _checked(
+      workspaceId,
+      receiptId: receiptId,
+      expectedRevision: draft?.revision ?? 0,
+      tenders: [if (rest > 0) TillTender(kind: 'other', amountMinor: rest)],
+      asking: cardMinor > 0,
+    );
+    _passes.check(workspaceId, rec!.subjectId, receiptId, _s.lines[receiptId]);
+  }
+
+  /// Every check of a sale, before anything of it is written: the draft, its session, its tenders and its goods. A sale a
+  /// card paid is not refused for its goods: what is not there is [short], to be counted. [asking]: a card is about to be
+  /// asked, so an authorization still open is not in the way.
+  ({TillDraft draft, DemoTillReceipt rec, List<DemoCounterGoodsLine> goods, List<DemoCounterGoodsLine> short}) _checked(
     String workspaceId, {
-    required String requestId,
     required String receiptId,
     required int expectedRevision,
     required List<TillTender> tenders,
-  }) async {
-    _line();
-    final again = _s.done[requestId];
-    if (again != null) return again;
+    bool asking = false,
+  }) {
     final draft = _s.drafts[receiptId];
     if (!_t.supported) {
       throw demoTillRefused(
@@ -196,7 +213,14 @@ class DemoTillSale {
     if (draft.revision != expectedRevision) {
       throw demoTillRefused(DkCode.dkl10, 'this receipt changed meanwhile');
     }
-    if (rec.tenders.any((t) => t.open)) {
+    if (draft.totals.grossMinor <= 0) {
+      throw demoTillRefused(DkCode.dkl02, 'total_not_positive');
+    }
+    final till = _s.tillOf[receiptId];
+    if (till != null && _t.drawer != null && !_t.drawer!.hasOpenSession(till)) {
+      throw demoTillRefused(DkCode.dkl12, 'open the till first', reason: 'closed');
+    }
+    if (!asking && rec.tenders.any((t) => t.open || t.needsReconciliation)) {
       throw demoTillRefused(DkCode.dkl06, 'tender_open');
     }
     var sum = 0;
@@ -217,9 +241,33 @@ class DemoTillSale {
     if (sum != draft.totals.grossMinor) {
       throw demoTillRefused(DkCode.dkl06, 'tender_sum');
     }
-    // #4811 -- the goods leave the selling place with the sale: a line the store cannot serve refuses it all first
+    // #4811 -- the goods leave the selling place with the sale: a line the store cannot serve refuses it all first, unless
+    // a card already paid
+    final lines = _s.lines[receiptId] ?? const <TillLine>[];
+    final paid = rec.tenders.any((t) => t.kind == 'card' && t.settles);
+    final (:goods, :short) = paid
+        ? demoCounterGoodsPaid(_goods?.call(), workspaceId, lines)
+        : (goods: demoCounterGoodsLines(_goods?.call(), workspaceId, lines), short: const <DemoCounterGoodsLine>[]);
+    return (draft: draft, rec: rec, goods: goods, short: short);
+  }
+
+  Future<TillSold> finalize(
+    String workspaceId, {
+    required String requestId,
+    required String receiptId,
+    required int expectedRevision,
+    required List<TillTender> tenders,
+  }) async {
+    _line();
+    final again = _s.done[requestId];
+    if (again != null) return again;
+    final (:draft, :rec, goods: goodsLines, :short) = _checked(
+      workspaceId,
+      receiptId: receiptId,
+      expectedRevision: expectedRevision,
+      tenders: tenders,
+    );
     final goods = _goods?.call();
-    final goodsLines = demoCounterGoodsLines(goods, workspaceId, _s.lines[receiptId] ?? const <TillLine>[]);
     _passes.sold(workspaceId, rec.subjectId, receiptId, _s.lines[receiptId]);
     for (final t in tenders) {
       if (t.tenderId == null) {
@@ -236,6 +284,7 @@ class DemoTillSale {
       totals: draft.totals,
       lines: traced,
     );
+    await _s.keepShort(workspaceId, short, number: sold.number, at: demoTillStamp(_t.clock, 10, _s.sales), lines: _s.lines[receiptId] ?? const []);
     final at = _t.clock?.call();
     if (at != null) {
       for (final l in traced) {

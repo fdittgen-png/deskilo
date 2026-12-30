@@ -20,6 +20,7 @@ import '../core/text/collation.dart' show compareNames;
 import '../core/time/clock.dart';
 import '../features/money/data/secure_offline_store.dart';
 import '../features/money/data/supabase_counter_book.dart';
+import '../features/money/data/supabase_counter_hanging.dart';
 import '../features/money/data/supabase_counter_offline.dart';
 import '../features/money/data/supabase_counter_till.dart';
 import '../features/money/data/supabase_dsfinvk.dart';
@@ -36,6 +37,7 @@ import '../features/money/domain/till_drawer.dart';
 import '../features/money/providers/billing_customer_names.dart' show billingCustomersReadableProvider;
 import '../features/money/providers/billing_customer_providers.dart' show billingCustomersProvider;
 import '../features/money/providers/counter_book_providers.dart';
+import '../features/money/providers/counter_hanging_providers.dart';
 import '../features/money/providers/money_providers.dart' show servicesProvider;
 import '../features/money/providers/till_drawer_providers.dart';
 import '../features/money/providers/till_invoice_payment_providers.dart';
@@ -312,6 +314,11 @@ final Override tillInvoicePaymentFromApp = tillInvoicePaymentPortProvider.overri
 /// The till asks a second person on the same server.
 final Override tillSecondPersonFromApp = tillSecondPersonPortProvider.overrideWith(
   (ref) => SupabaseTillSecondPerson(ref.watch(selectedWorkspaceClientProvider)),
+);
+
+/// The paid sales without a receipt on the same server.
+final Override counterHangingPortFromApp = counterHangingPortProvider.overrideWith(
+  (ref) => SupabaseCounterHanging(ref.watch(selectedWorkspaceClientProvider)),
 );
 
 final Override counterBookPortFromApp = counterBookPortProvider.overrideWith(

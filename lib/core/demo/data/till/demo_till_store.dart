@@ -4,6 +4,7 @@
 import '../../../codes/dk_code.dart';
 import '../demo_till_parts.dart' show DemoTillCopies, demoTillRefused;
 import 'demo_till_domain.dart';
+import 'demo_till_goods.dart' show DemoCounterGoodsLine;
 import 'demo_till_rules.dart' show demoTillNumber;
 
 /// A receipt of the Demo's book, as the server holds it.
@@ -77,6 +78,16 @@ typedef DemoSeededLine = ({
   bool goods,
 });
 
+/// Goods a paid sale could not take: how much of which article on which receipt. [countedBefore] is the counts of the
+/// article there were at the sale, so only a later one answers the row.
+class DemoShortGoods {
+  DemoShortGoods({required this.itemId, required this.itemName, required this.quantity, required this.unit, required this.number, required this.soldAt, required this.countedBefore});
+
+  final String itemId, itemName, quantity, unit, number;
+  final DateTime soldAt;
+  final Set<String> countedBefore;
+}
+
 /// #4718 -- everything the Demo's till remembers, in one place: the book, the drafts and the baskets they priced, the
 /// frozen documents, the request ids already answered, the counters, the offline sales and the copies printed.
 class DemoTillStore {
@@ -107,6 +118,24 @@ class DemoTillStore {
 
   /// The revision each card authorization was asked for.
   final Map<String, int> offered = {};
+
+  /// When the terminal's yes was recorded, by receipt.
+  final Map<String, DateTime> paidAt = {};
+
+  /// The goods paid sales could not take, the oldest first.
+  final List<DemoShortGoods> shortGoods = [];
+
+  /// The ids of the counts recorded so far for an article; null where the Demo keeps no stock for this business.
+  Future<Set<String>> Function(String workspaceId, String itemId)? countIds;
+
+  /// Writes down the goods [short] of the sale [number] made at [at], named as the basket's [lines] name them.
+  Future<void> keepShort(String workspaceId, List<DemoCounterGoodsLine> short, {required String number, required DateTime at, required List<TillLine> lines}) async {
+    for (final g in short) {
+      final line = lines[g.n - 1];
+      shortGoods.add(DemoShortGoods(itemId: g.itemId, itemName: line.name, quantity: g.quantity.text, unit: line.unit, number: number, soldAt: at,
+          countedBefore: await countIds?.call(workspaceId, g.itemId) ?? const {}));
+    }
+  }
 
   // #4373 -- the offline sales: the server's rules in memory (cash only, an item's price as it is now, each request
   // once, a gap reported).

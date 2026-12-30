@@ -18216,10 +18216,6 @@
       }
     }
   },
-  "counterSaleComplete": "Complete the sale",
-  "@counterSaleComplete": {
-    "description": "#4185 the counter sale: card at the till, receipts, corrections, refunds, returns"
-  },
   "counterSaleCompleted": "Sale {number} completed.",
   "@counterSaleCompleted": {
     "description": "#4185 the counter sale: card at the till, receipts, corrections, refunds, returns; the number is the receipt's reference as issued",
@@ -36225,7 +36221,7 @@
   "@goodsToCountNoPlace": {
     "description": "Stands where no place is known."
   },
-  "goodsToCountNoPlaceSet": "No place was set for goods sold at the till.",
+  "goodsToCountNoPlaceSet": "No place was set for goods sold at the till. Choose the place in the till’s settings.",
   "@goodsToCountNoPlaceSet": {
     "description": "Reason: no selling place."
   },
@@ -36233,7 +36229,7 @@
   "@goodsToCountNotEnough": {
     "description": "Reason: not enough on hand."
   },
-  "goodsToCountNotKept": "The article was no longer kept in stock when it was sold.",
+  "goodsToCountNotKept": "The article was no longer kept in stock when it was sold. Keep it in stock again to count it.",
   "@goodsToCountNotKept": {
     "description": "Reason: the article is not kept in stock."
   },
