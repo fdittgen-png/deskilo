@@ -10,7 +10,9 @@ import { Book } from './book.mjs';
 import { overdue } from './others.mjs';
 import { fileOf, outfitOf } from './outfit.mjs';
 import { assertTestBusiness, assertTestName } from './guard.mjs';
+import { personCalled } from './people.mjs';
 import { count, countTable, readScenario } from './reader.mjs';
+import { plannedBusinesses } from './setup.mjs';
 
 const CALENDAR = ['ID', 'Date', 'Start', 'End', 'Space', 'Action', 'Party', 'Detail', 'Link', 'Qty', 'Unit', 'Resources', 'People and contacts'];
 
@@ -157,4 +159,28 @@ test('the town makes room for a job that has waited too long, sooner for one tha
     '  waits pgtap 1500 MB (now 16), 601 s, pid 4, w4.noindex',
   ].join('\n');
   assert.deepEqual(overdue(status), [{ name: 'tests-long', seconds: 301 }, { name: 'pgtap', seconds: 601 }]);
+});
+
+/** A town of three people, of whom two are called Ada; one of them belongs to the baker. */
+const PEOPLED = {
+  Workspaces: [['ID', 'Business'], [['BA', 'Baker UAT']]],
+  People: [['ID', 'Name', 'Test email'], [['P1', 'Ada Moss', 'ada@town.invalid'], ['P2', 'Ada Finn', 'finn@town.invalid'], ['P3', 'Bo Reed', 'bo@town.invalid']]],
+  Roles: [['Space', 'Person'], [['BA', 'Bo Reed'], ['BA', 'Ada Moss']]],
+};
+
+test('a person of a line is found by the whole name, or by the first name in their own business', () => {
+  assert.equal(personCalled(PEOPLED, 'BA', 'Ada Finn').id, 'P2');
+  assert.equal(personCalled(PEOPLED, 'BA', 'Ada').id, 'P1');
+  assert.equal(personCalled(PEOPLED, 'BA', 'Bo • oven').email, 'bo@town.invalid');
+  assert.throws(() => personCalled(PEOPLED, 'BA', 'Cy'), /nobody is called "Cy" in BA/);
+  const two = { ...PEOPLED, Roles: [['Space', 'Person'], [['BA', 'Ada Moss'], ['BA', 'Ada Finn']]] };
+  assert.throws(() => personCalled(two, 'BA', 'Ada'), /more than one person/);
+});
+
+test('the plan names the members of a business by people whom the scenario knows', () => {
+  const plan = (members) => ({ businesses: [{ id: 'BA', owner: 'P1', members }] });
+  const [baker] = plannedBusinesses(PEOPLED, plan(['P3']));
+  assert.deepEqual(baker.members, [{ id: 'P3', name: 'Bo Reed', email: 'bo@town.invalid' }]);
+  assert.deepEqual(plannedBusinesses(PEOPLED, plan(undefined))[0].members, []);
+  assert.throws(() => plannedBusinesses(PEOPLED, plan(['P9'])), /knows no person P9/);
 });

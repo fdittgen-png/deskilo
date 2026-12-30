@@ -4,29 +4,34 @@
 // the chosen date. What each business is comes from a private file beside the scenario, never from here:
 //
 //   {"businesses": [{"id": "BA", "owner": "P001", "country": "countryNameFR", "kind": "businessKindDescShop",
-//     "answers": {}, "plan": null, "functions": ["featureSystemDateTitle"], "date": "2031-01-01", "minute": 10, "outfit": {}}]}
+//     "answers": {}, "plan": null, "functions": ["featureSystemDateTitle"], "members": ["P002"], "date": "2031-01-01", "minute": 10, "outfit": {}}]}
 //
 // The country, the kind, the answers, the plan and the functions are named by the keys of the app's texts, as in
 // tool/web/walk/ways.mjs; what "outfit" holds stands in outfit.mjs. The name of the business and the address of its owner come from the scenario.
 import { checkBusiness, describeBusiness, findFeature, openSetting, pickTime, typedDate } from '../walk/ways.mjs';
 import { assertTestBusiness, assertTestName } from './guard.mjs';
 import { fitOut, outfitOf } from './outfit.mjs';
+import { gather, peopleOf } from './people.mjs';
 import { table } from './reader.mjs';
+import { setRules } from './rules.mjs';
 
 /** Whether the page says [words] now. */
-const says = (app, words) => app.see(words, { timeout: 0 }).then(() => true, () => false);
+export const says = (app, words) => app.see(words, { timeout: 0 }).then(() => true, () => false);
 
 /** What the page says, line by line, without what kind of control says it. */
 const lines = async (app) => (await app.words()).map((line) => line.replace(/^[a-z]+: /, ''));
 
 /** The people and businesses of [scenario] that [plan], the private file, sets up, those of [only] when it is given. */
 export function plannedBusinesses(scenario, plan, only) {
-  const people = new Map(table(scenario, 'People').map((p) => [p.ID, p]));
+  const people = peopleOf(scenario);
   const businesses = new Map(table(scenario, 'Workspaces').map((w) => [w.ID, w]));
   return plan.businesses.filter((b) => !only || only.includes(b.id)).map((b) => {
     const owner = people.get(b.owner);
     if (!businesses.has(b.id) || !owner) throw new Error('the scenario knows no business ' + b.id + ' or no person ' + b.owner);
-    return { ...b, ...(b.outfit ? { outfit: outfitOf(scenario, b) } : {}), name: assertTestName(businesses.get(b.id).Business), owner: { id: b.owner, name: owner.Name, email: owner['Test email'] } };
+    return { ...b, ...(b.outfit ? { outfit: outfitOf(scenario, b) } : {}), name: assertTestName(businesses.get(b.id).Business), owner, members: (b.members ?? []).map((id) => {
+      if (!people.has(id)) throw new Error('the scenario knows no person ' + id);
+      return people.get(id);
+    }) };
   });
 }
 
@@ -95,11 +100,19 @@ export async function enter(person, context, name) {
     let looked = 0; // how often the list of places was there without this one
     for (const end = Date.now() + 60000; Date.now() < end; await app.idle()) {
       const words = await lines(app);
-      if (words.includes(t('spaceBackToMe'))) {
+      if (words.includes(t('pendingApprovalTitle'))) {
+        await app.tap(t('invoiceIssueCheckAgain')); // they were let in meanwhile
+      } else if (words.includes(t('spaceBackToMe'))) {
         if (words.includes(name)) return; // the app opens the business one was in last time by itself
         await app.tap(t('spaceBackToMe'));
+      } else if (words.includes(t('businessesSummarySubtitle'))) {
+        await app.tap(name, { timeout: 5000 }).catch(() => {}); // who has several businesses starts on their summary, whose rows open them
       } else if (words.some((line) => line === name || line.startsWith(name + ' '))) { // the row says it with the role
-        await app.tap(t('mySpacesOpenTest'), { beside: name });
+        // the list of all places has a button for it, the person's own page opens it by its row
+        // the cards stand beside each other with a button of the same words each, in the order of their menus
+        const menu = (of) => t('spaceOptions', { name: of });
+        if (words.includes(t('mySpacesOpenTest'))) await app.tap(t('mySpacesOpenTest'), { nth: words.filter((line) => line.startsWith(menu(''))).indexOf(menu(name)) });
+        else await app.tap(name, { timeout: 5000 }).catch(() => {}); // the app may have opened the last business by itself meanwhile
       } else if (words.includes(t('mySpacesAll'))) {
         await app.tap(t('mySpacesAll'));
       } else if (words.includes(t('mySpacesDiscover')) || words.some((line) => line.startsWith(t('mySpacesFilterHistory')))) {
@@ -111,6 +124,10 @@ export async function enter(person, context, name) {
       }
     }
     throw new Error('there is no way into it');
+  }).catch((failure) => {
+    // A fault of the app that lets the person in all the same; the guard below still asks whether it is the right one.
+    if (!failure.message.endsWith('page error: Error')) throw failure;
+    context.fault(person.who + ' goes from one business into "' + name + '" and the page reports an error');
   });
   person.place = 'business';
   await guard(person, context, name);
@@ -217,6 +234,8 @@ export async function setUp(context, plans) {
     await addFunctions(context, person, plan);
     if (plan.date) await chooseDate(context, person, plan, { date: plan.date, minute: plan.minute ?? 0 });
     if (plan.outfit) await fitOut(context, person, plan);
+    if (plan.outfit?.rules) await setRules(context, person, 'setup/' + plan.id, plan.outfit.rules);
+    await gather(context, person, plan);
     context.log(plan.id + ' is set up');
   }
 }

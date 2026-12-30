@@ -32,6 +32,9 @@ node tool/web/town/town.mjs setup SCENARIO PLAN --only BA,MI
   business is; its shape stands at the top of the file.
 - **outfit.mjs** gives each business its legal identity, its bank account with the first balance, its customers, suppliers
   and items from files, and its classes with teacher, room, timetable and memberships.
+- **people.mjs** brings people into a business: they join with its code in windows of their own, and its owner lets them in.
+- **rules.mjs** says how a business asks for its money: the days to pay, the series of its credit notes, when reminders
+  are due, and the passes it sells.
 - **others.mjs** looks after each business who waits for memory on this computer. When somebody has waited too long the run
   ends with exit code 75; `server.sh off` then gives everything back, and the next run goes on from the book.
 - **server.sh settle** lowers the booking to what the running town may still take; town.mjs calls it itself.
