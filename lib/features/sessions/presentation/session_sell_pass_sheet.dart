@@ -20,6 +20,7 @@ import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/dropdown_field.dart';
+import '../../../core/ui/form_choice_controls.dart' show AppSwitchRow;
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/domain/passes_by_activity.dart';
@@ -220,10 +221,9 @@ class _SellPassSheetState extends ConsumerState<_SellPassSheet> {
   /// The choice that the pass is valid at once and paid later, with its reason while it is chosen; what was typed stays
   /// when the choice is taken back.
   List<Widget> _creditFields(AppLocalizations l10n, VoidCallback refresh) => [
-    SwitchListTile(
+    AppSwitchRow(
       key: const ValueKey('sell-pass-paid-later'),
-      contentPadding: EdgeInsets.zero,
-      title: Text(l10n.sellPassPaidLater),
+      title: l10n.sellPassPaidLater,
       value: _paidLater,
       onChanged: (on) {
         _paidLater = on;

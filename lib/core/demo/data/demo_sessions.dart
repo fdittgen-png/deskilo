@@ -47,18 +47,14 @@ import '../routing/demo_routing_features.dart'
         billingCustomerRepositoryProvider,
         closureDaysProvider,
         currentWorkspaceProvider,
-        documentPaymentTermProfilesProvider,
         enabledFeaturesSyncProvider,
         eventsProvider,
-        invoiceDueDaysProvider,
         invoicesProvider,
         memberNamesProvider,
         myMemberProvider,
         myPermissionsProvider,
         myProfileProvider,
-        offeredDueOn,
-        paymentTermProfileRepositoryProvider,
-        profileInForce,
+        termsDueOnProvider,
         workspaceMembersProvider;
 import '../seed/demo_class_bookings.dart';
 import '../seed/demo_course_features.dart';
@@ -416,7 +412,7 @@ List<Override> _demoDeskOverrides(DemoMoney Function(Ref ref) money) => [
           currency: product.currency,
           serviceId: product.catalogueItemId ?? '',
         ),
-        dueOn: await _demoDueOn(ref, books, ws, holderId),
+        dueOn: await ref.read(termsDueOnProvider)(ws, holderId, demoDateOf(books.clock())),
       );
       noteDemoPassSale(books, id, counted: product.sessions != null);
       // the server tells an open app of a new invoice; here nobody else does
@@ -974,19 +970,6 @@ Future<List<SessionClient>> _demoCustomersFound(Ref ref, String workspaceId) asy
   if (!rights.contains(WorkspacePermission.bookOwnAppointments)) return const [];
   final own = await _demoOwnClients(ref, _demoRosterOf(ref), workspaceId);
   return [for (final c in people) if (own?.people.containsKey(c.memberId) ?? false) c];
-}
-
-/// The day a pass sold to [memberId] at the desk is due: after the customer's own terms of payment, else those of the business,
-/// and within the year a document allows, as `invoice_terms_due` says it.
-Future<DateTime> _demoDueOn(Ref ref, DemoMoney books, String workspaceId, String memberId) async {
-  final today = demoDateOf(books.clock());
-  final profiles = await ref.read(documentPaymentTermProfilesProvider.future);
-  final own = profiles.isEmpty
-      ? null
-      : await ref.read(paymentTermProfileRepositoryProvider).memberProfileId(workspaceId, memberId);
-  final due = offeredDueOn(today, profileInForce(profiles, own), days: ref.read(invoiceDueDaysProvider));
-  final last = DateTime(today.year, today.month, today.day + 365);
-  return due.isAfter(last) ? last : due;
 }
 
 /// Whether the invoice [id] is cancelled as a whole in [books]: voided, or its credit notes that stand add up to its total.
