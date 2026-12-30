@@ -28,9 +28,7 @@ begin
     v_paid := public.counter_card_to_give_back(v_rec.id);
     v_no := public.counter_paid_sale_refusal(v_me, v_rec);
     v_back := case when not v_may then '{"code": "DKN01", "message": "not allowed to give money back", "detail": null}'::jsonb
-                   when v_no is null and exists (select 1 from public.counter_tse_transactions t where t.workspace_id = p_workspace_id and t.receipt_id = v_rec.id
-                          and t.draft_revision = v_rec.revision and t.state in ('signed', 'failed'))
-                     then '{"code": "DKL03", "message": "this sale is signed", "detail": "{\"reason\": \"tse_final\"}"}'::jsonb end;
+                   else public.counter_give_back_refusal(v_rec, v_no) end;
     v_out := v_out || jsonb_build_array(jsonb_build_object(
       'receipt_id', v_rec.id, 'revision', v_rec.revision, 'state', v_rec.state, 'currency', v_rec.currency, 'total_minor', v_rec.total_minor,
       'paid_minor', v_paid, 'left_minor', greatest(v_rec.total_minor - v_paid, 0),

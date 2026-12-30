@@ -13,6 +13,7 @@ declare
   v_done jsonb;
   v_rec public.counter_receipts;
   v_sum bigint;
+  v_no jsonb;
   v_second jsonb := '{}'::jsonb;
   v_at timestamptz := public.business_now(p_workspace_id);
   v_tx uuid;
@@ -38,15 +39,14 @@ begin
   if v_sum = 0 then
     perform public.refuse('DKL11', '{"reason": "nothing_to_give_back"}'::jsonb, 'no card payment of this sale waits to be given back');
   end if;
-  -- what the TSE signed is a sale: it gets its receipt and is corrected, and ends here only when it can get none
-  if v_rec.state = 'draft' and exists (select 1 from public.counter_tse_transactions t where t.workspace_id = p_workspace_id
-       and t.receipt_id = v_rec.id and t.draft_revision = v_rec.revision and t.state in ('signed', 'failed'))
-     and public.counter_paid_sale_refusal(v_me, v_rec) is null then
-    perform public.refuse('DKL03', '{"reason": "tse_final"}'::jsonb, 'this sale is signed: finish it, then give the money back by a correction');
+  v_no := public.counter_give_back_refusal(v_rec, public.counter_paid_sale_refusal(v_me, v_rec));
+  if v_no is not null then
+    raise exception '%', v_no ->> 'message' using errcode = v_no ->> 'code', detail = v_no ->> 'detail';
   end if;
   if coalesce(public.setting_value(p_workspace_id, 'counter.refund_second_person') #>> '{}', 'off') <> 'off' then
     perform pg_advisory_xact_lock(hashtextextended('counter-refund-sale:' || v_rec.id::text, 0));
-    v_second := public.counter_second_person(p_workspace_id, v_me, 'refund', v_rec.id, p_request_id, v_sum, v_sum, p_approval_id);
+    v_second := public.counter_second_person(p_workspace_id, v_me, 'refund', v_rec.id, p_request_id, v_sum,
+      public.counter_card_given_back(v_rec.id) + v_sum, p_approval_id);
   end if;
   update public.counter_tenders set given_back_at = v_at, given_back_by_member_id = v_me, given_back_ref = v_ref,
          reconciliation = case when reconciliation = 'needed' then 'done' else reconciliation end

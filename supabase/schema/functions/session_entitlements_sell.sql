@@ -20,13 +20,12 @@ begin
   if not (v_passes or v_catalogue) then
     return;
   end if;
-  v_paid := exists (select 1 from public.counter_tenders t where t.workspace_id = p_sale.workspace_id and t.receipt_id = p_sale.id
-                       and t.kind = 'card' and t.state = 'accepted');
-  for l in select x.id, x.item_id, x.quantity from public.counter_receipt_lines x
+  v_paid := public.counter_sale_paid(p_sale.id);
+  for l in select x.id, x.item_id, x.quantity, x.frozen -> 'input' as asked from public.counter_receipt_lines x
             where x.workspace_id = p_sale.workspace_id and x.receipt_id = p_sale.id and x.item_id is not null order by x.line_no loop
     select * into v_p from public.session_entitlement_products p
-     where p.workspace_id = p_sale.workspace_id and p.catalogue_item_id = l.item_id and (p.active or v_paid)
-     order by p.active desc, p.created_datetime desc limit 1;
+     where p.workspace_id = p_sale.workspace_id and p.catalogue_item_id = l.item_id
+       and case when v_paid and l.asked ? 'session_product' then p.id::text = l.asked ->> 'session_product' else p.active end;
     continue when v_p.id is null;
     continue when (v_p.legacy is null and not v_passes) or (v_p.legacy is not null and not v_catalogue);
     if p_sale.financial_subject_id is null then

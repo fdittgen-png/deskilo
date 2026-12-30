@@ -23,8 +23,7 @@ begin
   end if;
   -- the receipt first: an answer of the terminal still being written is seen, or waits for this sale
   perform 1 from public.counter_receipts x where x.id = p_receipt_id and x.workspace_id = p_workspace_id for update;
-  v_paid := exists (select 1 from public.counter_tenders t where t.workspace_id = p_workspace_id and t.receipt_id = p_receipt_id
-                       and t.kind = 'card' and t.state = 'accepted');
+  v_paid := public.counter_sale_paid(p_receipt_id);
   return public.purchase_request_end(p_workspace_id, p_request_id, 'counter_finalize', v_digest,
     public.counter_receipt_issue(p_workspace_id, v_me, p_request_id, p_receipt_id, p_expected_revision, p_tenders, v_paid));
 end;

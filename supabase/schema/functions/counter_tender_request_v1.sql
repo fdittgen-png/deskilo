@@ -41,8 +41,11 @@ begin
     raise exception 'the tenders would exceed the total' using errcode = 'DKL06', detail = 'tender_sum';
   end if;
   -- the sale is asked before the card is: what the finalize would refuse is said now, in the same words
-  v_no := public.counter_sale_check(p_workspace_id, v_me, v_rec, p_amount_minor,
-    exists (select 1 from public.counter_tenders t where t.receipt_id = v_rec.id and t.kind = 'card' and t.state = 'accepted'));
+  if not exists (select 1 from public.counter_tenders t where t.receipt_id = v_rec.id and t.kind = 'card' and t.state in ('requested', 'accepted')
+                    and t.offered_revision = v_rec.revision) then
+    perform public.counter_products_keep(v_rec.id);
+  end if;
+  v_no := public.counter_sale_check(p_workspace_id, v_me, v_rec, p_amount_minor, public.counter_sale_paid(v_rec.id));
   if v_no is not null then
     raise exception '%', v_no ->> 'message' using errcode = v_no ->> 'code', detail = coalesce(v_no ->> 'detail', ''), hint = coalesce(v_no ->> 'hint', '');
   end if;

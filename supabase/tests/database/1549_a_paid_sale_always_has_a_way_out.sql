@@ -3,7 +3,7 @@
 -- back: what is refused before the card, each change between card and receipt, the goods to be counted, the two ways out
 -- of a hanging receipt, the terminal's answer twice or late. Rolled back.
 begin;
-select plan(45);
+select plan(56);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -138,8 +138,8 @@ grant execute on all functions in schema pg_temp to authenticated, anon;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'paidsale-' || n || '@deskilo.test', '', now(), now(), now() from generate_series(1, 2) n;
-insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, vat_regime, feature_flags, role_permissions) values
-  (pg_temp.u(101), 'Paid sale', 'FR', 'EUR', 'Pacific/Pago_Pago', pg_temp.u(1), 'vat_registered', '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true, "stockManagement": true, "stockTags": true}', '{"member": ["issueInvoices"]}');
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, live_since, vat_regime, feature_flags, role_permissions) values
+  (pg_temp.u(101), 'Paid sale', 'FR', 'EUR', 'Pacific/Pago_Pago', pg_temp.u(1), 'prod', now(), 'vat_registered', '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true, "stockManagement": true, "stockTags": true}', '{"member": ["issueInvoices"], "admin": ["issueInvoices", "viewFinances", "recordOutgoingPayments"]}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active'), (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, false, 'active');
 insert into public.vat_rates (id, workspace_id, label, percent, category, is_default, group_key) values (pg_temp.u(801), pg_temp.u(101), 'Standard', 20, 'S', true, 'standard');
@@ -157,6 +157,7 @@ insert into public.services (id, workspace_id, name, price_cents, active, invent
   (pg_temp.u(310), pg_temp.u(101), 'Cheese', 500, true, 'piece', 'lot', true);
 insert into public.services (id, workspace_id, name, price_cents, active, inventory_unit, tracking, stockable, tag_mode) values
   (pg_temp.u(311), pg_temp.u(101), 'Phone', 500, true, 'piece', 'serial', true, 'per_unit');
+insert into public.services (id, workspace_id, name, price_cents, active) values (pg_temp.u(312), pg_temp.u(101), 'Class pass', 500, true);
 insert into public.item_compositions (id, workspace_id, item_id, variant_id, revision, valid_from) values (pg_temp.u(901), pg_temp.u(101), pg_temp.u(308), null, 1, current_date - 30);
 insert into public.item_composition_parts (workspace_id, composition_id, position, component_item_id, component_variant_id, quantity, unit, waste_percent)
 values (pg_temp.u(101), pg_temp.u(901), 0, pg_temp.u(309), null, 6, 'piece', 0);
@@ -270,10 +271,51 @@ select is(pg_temp.f(pg_temp.end_it(1, 6034, current_setting('t.l')::uuid, 'slip 
 select is(pg_temp.f(pg_temp.tres(1, 6035, current_setting('t.t2')::uuid, 'accepted'), 'reconciliation') || ' ' || pg_temp.hang(1, current_setting('t.l')::uuid), 'needed ended 700 finish DKL04 back open', 'the late answer is not lost: its money stands to be given back');
 select is(pg_temp.f(pg_temp.end_it(1, 6036, current_setting('t.l')::uuid, 'slip 6'), 'given_back_minor') || ' ' || pg_temp.hang(1, current_setting('t.l')::uuid), '700 not listed', 'and is given back like the first');
 
+-- a draft changed after its card was accepted is no longer the sale the card paid
+select set_config('t.g', pg_temp.paid(24, pg_temp.goodsline(301, '1'))::text, false);
+select set_config('t.gt', current_setting('t.tender'), false);
+select is(pg_temp.f(pg_temp.draft(1, 101, 6060, current_setting('t.g')::uuid, 1, '{"lines": [' || pg_temp.goodsline(301, '9') || ']}'), 'revision'), '2', 'the basket can grow after the card');
+do $d$ begin perform pg_temp.trec(1, 6061, current_setting('t.gt')::uuid); end $d$;
+select is(left(pg_temp.fin(1, 101, 6062, current_setting('t.g')::uuid, 2, '[{"kind": "cash", "amount_minor": 4000}]'), 9), 'ERR DKG03', 'a changed draft gets the checks of an unpaid sale');
+do $d$ begin perform pg_temp.draft(1, 101, 6063, current_setting('t.g')::uuid, 2, '{"lines": [' || pg_temp.goodsline(301, '2') || ']}'); end $d$;
+select is((select reconciliation from public.counter_tenders where id = current_setting('t.gt')::uuid), 'needed', 'and its card is marked for reconciling at every change');
+
+-- a pass withdrawn after the card was asked is handed out, one withdrawn before is not
+insert into public.session_entitlement_products (id, workspace_id, kind, name, sessions, validity_days, price_minor, currency, catalogue_item_id) values (pg_temp.u(951), pg_temp.u(101), 'session_pass', 'Ten classes', 10, 180, 500, 'EUR', pg_temp.u(312));
+update public.workspaces set feature_flags = feature_flags || '{"sessionPasses": true, "sessions": true, "invoiceCreditNotes": true}' where id = pg_temp.u(101);
+select is(left(pg_temp.asked(25, format('{"item_id": "%s", "quantity": "1"}', pg_temp.u(312))), 9), 'ERR DKO07', 'a pass without its holder is refused before the card');
+select set_config('t.p', pg_temp.paid(26, format('{"item_id": "%s", "quantity": "1"}', pg_temp.u(312)), format(', "financial_subject_id": "%s"', pg_temp.u(202)))::text, false);
+update public.session_entitlement_products set active = false where id = pg_temp.u(951);
+select set_config('t.v', pg_temp.done(26, current_setting('t.p')::uuid), false);
+select is(current_setting('t.v') || ' ' || (select count(*) from public.session_entitlements where product_id = pg_temp.u(951)), 'finalized 500 83 1', 'a pass withdrawn after the card was asked is handed out');
+select set_config('t.p', pg_temp.paid(27, format('{"item_id": "%s", "quantity": "1", "session_product": "%s"}', pg_temp.u(312), pg_temp.u(951)), format(', "financial_subject_id": "%s"', pg_temp.u(202)))::text, false);
+select set_config('t.v', pg_temp.done(27, current_setting('t.p')::uuid), false);
+select is(current_setting('t.v') || ' ' || (select count(*) from public.session_entitlements where product_id = pg_temp.u(951)), 'finalized 500 83 1', 'a pass withdrawn before the card was asked is not, whatever the till sends');
+
 -- the second person, where the business asks for one
+insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
+values (pg_temp.u(3), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'paidsale-3@deskilo.test', '', now(), now(), now());
+insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values (pg_temp.u(203), pg_temp.u(101), pg_temp.u(3), false, true, 'active');
+insert into public.account_badge_pins (user_id, pin_hash) values (pg_temp.u(3), extensions.crypt('1234', extensions.gen_salt('bf')));
+create or replace function pg_temp.approve(p_req int, p_receipt text, p_amount int) returns text language sql as $f$
+  select pg_temp.f(pg_temp.run_as(pg_temp.u(1), format('select public.counter_second_person_approve_v1(%L, %L, ''refund'', %L, %s, %L, ''1234'')::text', pg_temp.u(101), pg_temp.u(p_req), p_receipt, p_amount, pg_temp.u(203))), 'approval_id')
+$f$;
 insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', pg_temp.u(101), 'counter.refund_second_person', '"always"');
-select is(pg_temp.run_as(pg_temp.u(1), format('select public.counter_second_person_approve_v1(%L, %L, ''refund'', %L, 1200, %L, ''1234'')::text', pg_temp.u(101), pg_temp.u(6040), current_setting('t.s'), pg_temp.u(202))) like '%"ok"%', true, 'a second person can be asked about a sale without a receipt');
-delete from public.setting_values where workspace_id = pg_temp.u(101) and key = 'counter.refund_second_person';
+select is(left(pg_temp.end_it(1, 6041, current_setting('t.s')::uuid, 'slip 7'), 4), 'ERR ', 'money given back without the second person is refused');
+select is(pg_temp.f(pg_temp.end_it(1, 6040, current_setting('t.s')::uuid, 'slip 7', pg_temp.approve(6040, current_setting('t.s'), 1200)), 'state'), 'ended', 'and recorded once the second person approved it');
+select set_config('t.m', pg_temp.f(pg_temp.draft(1, 101, 6070, null, null, '{"lines": [' || pg_temp.line('Haircut', '1', '12.00') || ']}'), 'receipt_id'), false);
+update public.setting_values set value = '"above"' where workspace_id = pg_temp.u(101) and key = 'counter.refund_second_person';
+insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', pg_temp.u(101), 'counter.refund_second_person_limit_minor', '1000');
+select set_config('t.m1', pg_temp.f(pg_temp.treq(1, 6071, current_setting('t.m')::uuid, 600), 'tender_id'), false);
+do $d$ begin perform pg_temp.tres(1, 6072, current_setting('t.m1')::uuid, 'accepted'); end $d$;
+select set_config('t.m2', pg_temp.f(pg_temp.treq(1, 6073, current_setting('t.m')::uuid, 600), 'tender_id'), false);
+select is(pg_temp.f(pg_temp.end_it(1, 6074, current_setting('t.m')::uuid, 'slip 8'), 'state'), 'ended', 'below the limit one person gives back');
+do $d$ begin
+  perform pg_temp.tres(1, 6075, current_setting('t.m2')::uuid, 'accepted');
+end $d$;
+select is(left(pg_temp.end_it(1, 6077, current_setting('t.m')::uuid, 'slip 9'), 4), 'ERR ', 'what was given back before counts towards the limit: the second small amount needs the second person');
+select is(pg_temp.f(pg_temp.end_it(1, 6076, current_setting('t.m')::uuid, 'slip 9', pg_temp.approve(6076, current_setting('t.m'), 600)), 'state'), 'ended', 'and the approval is measured the same way');
+delete from public.setting_values where workspace_id = pg_temp.u(101) and key like 'counter.refund_second_person%';
 
 -- ── the session closed ───────────────────────────────────────────────────────────────────────────────────────────
 update public.workspaces set feature_flags = feature_flags || '{"counterTillSessions": true}' where id = pg_temp.u(101);
@@ -288,6 +330,11 @@ select is(left(pg_temp.done(22, current_setting('t.p')::uuid), 9) || ' ' || pg_t
 select set_config('t.s2', pg_temp.open_till(6052), false);
 select set_config('t.v', pg_temp.done(23, current_setting('t.p')::uuid), false);
 select is(current_setting('t.v') || ' ' || (select (till_session_id = current_setting('t.s2')::uuid)::text from public.counter_receipts where id = current_setting('t.p')::uuid), 'finalized 1200 200 true', 'and is finished in the session its till has open now');
+
+-- the day and the books: an ended draft is no takings, and neither is what was given back
+select is((select sum(gross_cents)::text from public.till_vat_receipts(pg_temp.u(101), current_date - 30, current_date + 30)) || ' ' || (select (sum(c.amount_minor) > 0)::text from public.counter_tenders c where c.given_back_at is not null),
+  (select sum(r.total_minor)::text from public.counter_receipts r where r.state = 'finalized') || ' true',
+  'the returns count the issued receipts alone, nothing of a draft that ended');
 
 select * from finish();
 rollback;

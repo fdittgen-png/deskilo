@@ -339,9 +339,33 @@ end;
 $fn$;
 revoke execute on function public.counter_goods_leave_paid(uuid, uuid, uuid, uuid, uuid, jsonb) from public, anon, authenticated;
 
+-- Whether a card paid this draft as it stands: one accepted for the revision the draft has. A draft changed after its
+-- card was accepted is checked in full again, like one nobody paid.
+create or replace function public.counter_sale_paid(p_receipt_id uuid)
+returns boolean language plpgsql stable security definer set search_path = public as $fn$
+begin
+  return exists (select 1 from public.counter_tenders t join public.counter_receipts r on r.id = t.receipt_id
+                  where r.id = p_receipt_id and t.kind = 'card' and t.state = 'accepted' and t.offered_revision = r.revision);
+end;
+$fn$;
+revoke execute on function public.counter_sale_paid(uuid) from public, anon, authenticated;
+
+-- Every change of a draft marks the cards accepted on it for reconciling, those reconciled after an earlier change too.
+do $patch$
+declare
+  v_def text := pg_get_functiondef('public.counter_receipt_draft_v1(uuid, uuid, uuid, integer, jsonb)'::regprocedure);
+begin
+  v_def := pg_temp.anchor_replace(v_def, $a$state = 'accepted' and reconciliation is null;$a$, $b$state = 'accepted' and reconciliation is distinct from 'needed';$b$);
+  if v_def is null then
+    raise exception 'counter_receipt_draft_v1 is not the expected text';
+  end if;
+  execute v_def;
+end;
+$patch$;
+
 -- ── the sale itself ──────────────────────────────────────────────────────────────────────────────────────────────
 -- Issues the receipt of a draft: every check, the number, the tenders and the goods. The finalize calls it to keep it,
--- the check before a card calls it to take it back. A paid sale (p_paid: a card was accepted on it) is issued as it was
+-- the check before a card calls it to take it back. A paid sale (p_paid: a card paid this very draft) is issued as it was
 -- asked, and is refused only for what the law or its own state forbids.
 create or replace function public.counter_receipt_issue(p_workspace_id uuid, p_me uuid, p_request_id uuid, p_receipt_id uuid, p_expected_revision integer, p_tenders jsonb, p_paid boolean)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
@@ -387,8 +411,9 @@ begin
   -- the session of the sale, share-locked: a close (for update) waits for this transaction, and a session closed first refuses it
   if public.feature_effective(p_workspace_id, 'counterTillSessions') then
     select * into v_sess from public.counter_till_sessions s where s.id = v_rec.till_session_id for share;
-    -- the session of a paid sale was closed meanwhile: it is finished in the session its till has open today
-    if p_paid and v_sess.id is not null and v_sess.state <> 'open' then
+    -- the session of a sale a card paid was closed meanwhile: it is finished in the session its till has open today
+    if v_sess.id is not null and v_sess.state <> 'open'
+       and exists (select 1 from public.counter_tenders t where t.receipt_id = v_rec.id and t.kind = 'card' and t.state = 'accepted') then
       v_open := public.counter_open_session(p_workspace_id, v_sess.till_id::text);
       select * into v_sess from public.counter_till_sessions s where s.id = v_open for share;
       update public.counter_receipts set till_session_id = v_open where id = v_rec.id returning * into v_rec;
@@ -592,8 +617,7 @@ begin
   end if;
   -- the receipt first: an answer of the terminal still being written is seen, or waits for this sale
   perform 1 from public.counter_receipts x where x.id = p_receipt_id and x.workspace_id = p_workspace_id for update;
-  v_paid := exists (select 1 from public.counter_tenders t where t.workspace_id = p_workspace_id and t.receipt_id = p_receipt_id
-                       and t.kind = 'card' and t.state = 'accepted');
+  v_paid := public.counter_sale_paid(p_receipt_id);
   return public.purchase_request_end(p_workspace_id, p_request_id, 'counter_finalize', v_digest,
     public.counter_receipt_issue(p_workspace_id, v_me, p_request_id, p_receipt_id, p_expected_revision, p_tenders, v_paid));
 end;
@@ -601,8 +625,8 @@ $fn$;
 
 -- ── passes and packages, for the trigger and for the check ───────────────────────────────────────────────────────
 -- Hands out the passes and packages a counter sale contains. A German sale is stopped at its missing signature before
--- the trigger runs, so the check before a card asks here directly. A product withdrawn after the card paid is still
--- handed out: it was bought.
+-- the trigger runs, so the check before a card asks here directly. A sale the card paid hands out the product that was
+-- on sale when the card was asked for (counter_products_keep), withdrawn since or not.
 create or replace function public.session_entitlements_sell(p_sale public.counter_receipts)
 returns void language plpgsql security definer set search_path = public as $fn$
 declare
@@ -619,13 +643,12 @@ begin
   if not (v_passes or v_catalogue) then
     return;
   end if;
-  v_paid := exists (select 1 from public.counter_tenders t where t.workspace_id = p_sale.workspace_id and t.receipt_id = p_sale.id
-                       and t.kind = 'card' and t.state = 'accepted');
-  for l in select x.id, x.item_id, x.quantity from public.counter_receipt_lines x
+  v_paid := public.counter_sale_paid(p_sale.id);
+  for l in select x.id, x.item_id, x.quantity, x.frozen -> 'input' as asked from public.counter_receipt_lines x
             where x.workspace_id = p_sale.workspace_id and x.receipt_id = p_sale.id and x.item_id is not null order by x.line_no loop
     select * into v_p from public.session_entitlement_products p
-     where p.workspace_id = p_sale.workspace_id and p.catalogue_item_id = l.item_id and (p.active or v_paid)
-     order by p.active desc, p.created_datetime desc limit 1;
+     where p.workspace_id = p_sale.workspace_id and p.catalogue_item_id = l.item_id
+       and case when v_paid and l.asked ? 'session_product' then p.id::text = l.asked ->> 'session_product' else p.active end;
     continue when v_p.id is null;
     continue when (v_p.legacy is null and not v_passes) or (v_p.legacy is not null and not v_catalogue);
     if p_sale.financial_subject_id is null then
@@ -651,6 +674,19 @@ end;
 $fn$;
 revoke execute on function public.session_entitlements_sell(public.counter_receipts) from public, anon, authenticated;
 
+-- Keeps on each line of a draft the pass or package it hands out now, when its first card is asked for. What a till sent
+-- under this name is overwritten.
+create or replace function public.counter_products_keep(p_receipt_id uuid)
+returns void language plpgsql security definer set search_path = public as $fn$
+begin
+  update public.counter_receipt_lines x
+     set frozen = jsonb_set(x.frozen, '{input}', coalesce(x.frozen -> 'input', '{}'::jsonb) || jsonb_build_object('session_product',
+           (select p.id from public.session_entitlement_products p where p.workspace_id = x.workspace_id and p.catalogue_item_id = x.item_id and p.active)))
+   where x.receipt_id = p_receipt_id and x.item_id is not null;
+end;
+$fn$;
+revoke execute on function public.counter_products_keep(uuid) from public, anon, authenticated;
+
 -- A counter sale that becomes final hands out what it sold.
 create or replace function public.session_entitlements_on_counter_sale()
 returns trigger language plpgsql security definer set search_path = public as $fn$
@@ -674,7 +710,12 @@ declare
   v_detail text;
   v_hint text;
   v_rest bigint;
+  v_cash bigint;
+  -- what the TSE signed, or failed to sign, for this draft: its answer about the amounts is then final
+  v_final public.counter_tse_transactions;
 begin
+  select * into v_final from public.counter_tse_transactions t
+   where t.workspace_id = p_workspace_id and t.receipt_id = p_receipt.id and t.draft_revision = p_receipt.revision and t.state in ('signed', 'failed');
   begin
     if p_card_minor > 0 then
       update public.counter_tenders set state = 'accepted', authorized_minor = amount_minor
@@ -686,8 +727,12 @@ begin
     end if;
     select p_receipt.total_minor - coalesce(sum(t.amount_minor), 0) into v_rest
       from public.counter_tenders t where t.receipt_id = p_receipt.id and t.state = 'accepted';
+    -- the rest is paid as it was signed, in cash up to what the signature says
+    v_cash := least(greatest(v_rest, 0), coalesce((select round((a ->> 'amount')::numeric * 100) from jsonb_array_elements(v_final.signed_data -> 'amounts_per_payment_type') a
+                                                    where a ->> 'payment_type' = 'CASH'), 0));
     perform public.counter_receipt_issue(p_workspace_id, p_me, gen_random_uuid(), p_receipt.id, p_receipt.revision,
-      case when v_rest > 0 then jsonb_build_array(jsonb_build_object('kind', 'other', 'amount_minor', v_rest)) else '[]'::jsonb end, p_paid);
+      case when v_cash > 0 then jsonb_build_array(jsonb_build_object('kind', 'cash', 'amount_minor', v_cash)) else '[]'::jsonb end
+      || case when v_rest > v_cash then jsonb_build_array(jsonb_build_object('kind', 'other', 'amount_minor', v_rest - v_cash)) else '[]'::jsonb end, p_paid);
     -- the way out of the block: everything above is taken back
     perform public.refuse('DKL01', '{"reason": "sale_checked"}'::jsonb, 'this sale can be issued');
   exception when others then
@@ -699,7 +744,7 @@ begin
   end if;
   -- a German sale is signed last, after the card: without its signature everything else was right, except the passes it
   -- hands out, which come after the signature and are asked here
-  if v_state = 'DKL01' and position('"tse_unsigned"' in v_detail) > 0 then
+  if v_final.id is null and v_state = 'DKL01' and position('"tse_unsigned"' in v_detail) > 0 then
     begin
       perform public.session_entitlements_sell(p_receipt);
       perform public.refuse('DKL01', '{"reason": "sale_checked"}'::jsonb, 'this sale can be issued');
@@ -754,8 +799,11 @@ begin
     raise exception 'the tenders would exceed the total' using errcode = 'DKL06', detail = 'tender_sum';
   end if;
   -- the sale is asked before the card is: what the finalize would refuse is said now, in the same words
-  v_no := public.counter_sale_check(p_workspace_id, v_me, v_rec, p_amount_minor,
-    exists (select 1 from public.counter_tenders t where t.receipt_id = v_rec.id and t.kind = 'card' and t.state = 'accepted'));
+  if not exists (select 1 from public.counter_tenders t where t.receipt_id = v_rec.id and t.kind = 'card' and t.state in ('requested', 'accepted')
+                    and t.offered_revision = v_rec.revision) then
+    perform public.counter_products_keep(v_rec.id);
+  end if;
+  v_no := public.counter_sale_check(p_workspace_id, v_me, v_rec, p_amount_minor, public.counter_sale_paid(v_rec.id));
   if v_no is not null then
     raise exception '%', v_no ->> 'message' using errcode = v_no ->> 'code', detail = coalesce(v_no ->> 'detail', ''), hint = coalesce(v_no ->> 'hint', '');
   end if;
@@ -797,10 +845,43 @@ begin
                         and t.draft_revision = p_receipt.revision and (t.state in ('signed', 'failed') or (t.state in ('requested', 'unknown') and t.close_reason is null))) then
     return jsonb_build_object('code', 'DKL03', 'message', 'this sale''s transaction was closed', 'detail', '{"reason": "tse_closing"}');
   end if;
-  return public.counter_sale_check(p_receipt.workspace_id, p_me, p_receipt, 0, true);
+  return public.counter_sale_check(p_receipt.workspace_id, p_me, p_receipt, 0, public.counter_sale_paid(p_receipt.id));
 end;
 $fn$;
 revoke execute on function public.counter_paid_sale_refusal(uuid, public.counter_receipts) from public, anon, authenticated;
+
+-- Why the card payment of this receipt cannot be given back; null when it can. What the TSE signed, or failed to sign, is
+-- a sale: it gets its receipt and is corrected afterwards. It ends without one only where the refusal of the finish
+-- (p_finish) lasts: its source has a receipt already, its amounts are not the signed ones, or a pass on it has no
+-- holder. Anything else (the till closed, a card still open, the commissioning, the outage) is put right, then finished.
+create or replace function public.counter_give_back_refusal(p_receipt public.counter_receipts, p_finish jsonb)
+returns jsonb language plpgsql stable security definer set search_path = public as $fn$
+begin
+  if p_receipt.state <> 'draft'
+     or not exists (select 1 from public.counter_tse_transactions t where t.workspace_id = p_receipt.workspace_id and t.receipt_id = p_receipt.id
+                       and t.draft_revision = p_receipt.revision and t.state in ('signed', 'failed'))
+     or (p_finish ->> 'code' = 'DKL04' and position('"receipt_id"' in coalesce(p_finish ->> 'detail', '')) > 0)
+     or (p_finish ->> 'code' = 'DKL01' and position('"tse_unsigned"' in coalesce(p_finish ->> 'detail', '')) > 0)
+     or (p_finish ->> 'code' = 'DKL02' and p_finish ->> 'detail' in ('total_not_positive', 'tax_beyond_total'))
+     or p_finish ->> 'code' = 'DKO07' then
+    return null;
+  end if;
+  return jsonb_build_object('code', 'DKL03',
+    'message', case when p_finish is null then 'this sale is signed: finish it, then give the money back by a correction'
+                    else 'this sale is signed: put right what stops it (' || (p_finish ->> 'message') || '), then finish it' end,
+    'detail', jsonb_strip_nulls(jsonb_build_object('reason', 'tse_final', 'waits_for', p_finish ->> 'code'))::text);
+end;
+$fn$;
+revoke execute on function public.counter_give_back_refusal(public.counter_receipts, jsonb) from public, anon, authenticated;
+
+-- What was given back so far of the card payments of this receipt.
+create or replace function public.counter_card_given_back(p_receipt_id uuid)
+returns bigint language plpgsql stable security definer set search_path = public as $fn$
+begin
+  return (select coalesce(sum(t.amount_minor), 0)::bigint from public.counter_tenders t where t.receipt_id = p_receipt_id and t.given_back_at is not null);
+end;
+$fn$;
+revoke execute on function public.counter_card_given_back(uuid) from public, anon, authenticated;
 
 -- Records that the card payment of a sale without a receipt was given back at the terminal, and ends the draft. It moves
 -- no money: a person did that at the terminal, and names the reference on its slip. Whoever may give money back at the
@@ -814,6 +895,7 @@ declare
   v_done jsonb;
   v_rec public.counter_receipts;
   v_sum bigint;
+  v_no jsonb;
   v_second jsonb := '{}'::jsonb;
   v_at timestamptz := public.business_now(p_workspace_id);
   v_tx uuid;
@@ -839,15 +921,14 @@ begin
   if v_sum = 0 then
     perform public.refuse('DKL11', '{"reason": "nothing_to_give_back"}'::jsonb, 'no card payment of this sale waits to be given back');
   end if;
-  -- what the TSE signed is a sale: it gets its receipt and is corrected, and ends here only when it can get none
-  if v_rec.state = 'draft' and exists (select 1 from public.counter_tse_transactions t where t.workspace_id = p_workspace_id
-       and t.receipt_id = v_rec.id and t.draft_revision = v_rec.revision and t.state in ('signed', 'failed'))
-     and public.counter_paid_sale_refusal(v_me, v_rec) is null then
-    perform public.refuse('DKL03', '{"reason": "tse_final"}'::jsonb, 'this sale is signed: finish it, then give the money back by a correction');
+  v_no := public.counter_give_back_refusal(v_rec, public.counter_paid_sale_refusal(v_me, v_rec));
+  if v_no is not null then
+    raise exception '%', v_no ->> 'message' using errcode = v_no ->> 'code', detail = v_no ->> 'detail';
   end if;
   if coalesce(public.setting_value(p_workspace_id, 'counter.refund_second_person') #>> '{}', 'off') <> 'off' then
     perform pg_advisory_xact_lock(hashtextextended('counter-refund-sale:' || v_rec.id::text, 0));
-    v_second := public.counter_second_person(p_workspace_id, v_me, 'refund', v_rec.id, p_request_id, v_sum, v_sum, p_approval_id);
+    v_second := public.counter_second_person(p_workspace_id, v_me, 'refund', v_rec.id, p_request_id, v_sum,
+      public.counter_card_given_back(v_rec.id) + v_sum, p_approval_id);
   end if;
   update public.counter_tenders set given_back_at = v_at, given_back_by_member_id = v_me, given_back_ref = v_ref,
          reconciliation = case when reconciliation = 'needed' then 'done' else reconciliation end
@@ -879,7 +960,7 @@ $b$    if v_receipt.kind = 'sale' and v_receipt.state in ('draft', 'ended') and 
       null;
     elsif v_receipt.id is null or v_receipt.kind not in ('correction', 'payment')$b$);
   v_def := pg_temp.anchor_replace(v_def, $a$    v_measured := case v_receipt.kind when 'payment'$a$,
-$b$    v_measured := case v_receipt.kind when 'sale' then public.counter_card_to_give_back(v_receipt.id) when 'payment'$b$);
+$b$    v_measured := case v_receipt.kind when 'sale' then public.counter_card_given_back(v_receipt.id) + p_amount_minor when 'payment'$b$);
   if v_def is null then
     raise exception 'counter_second_person_approve_v1 is not the expected text';
   end if;
@@ -913,9 +994,7 @@ begin
     v_paid := public.counter_card_to_give_back(v_rec.id);
     v_no := public.counter_paid_sale_refusal(v_me, v_rec);
     v_back := case when not v_may then '{"code": "DKN01", "message": "not allowed to give money back", "detail": null}'::jsonb
-                   when v_no is null and exists (select 1 from public.counter_tse_transactions t where t.workspace_id = p_workspace_id and t.receipt_id = v_rec.id
-                          and t.draft_revision = v_rec.revision and t.state in ('signed', 'failed'))
-                     then '{"code": "DKL03", "message": "this sale is signed", "detail": "{\"reason\": \"tse_final\"}"}'::jsonb end;
+                   else public.counter_give_back_refusal(v_rec, v_no) end;
     v_out := v_out || jsonb_build_array(jsonb_build_object(
       'receipt_id', v_rec.id, 'revision', v_rec.revision, 'state', v_rec.state, 'currency', v_rec.currency, 'total_minor', v_rec.total_minor,
       'paid_minor', v_paid, 'left_minor', greatest(v_rec.total_minor - v_paid, 0),

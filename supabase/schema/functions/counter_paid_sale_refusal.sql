@@ -18,6 +18,6 @@ begin
                         and t.draft_revision = p_receipt.revision and (t.state in ('signed', 'failed') or (t.state in ('requested', 'unknown') and t.close_reason is null))) then
     return jsonb_build_object('code', 'DKL03', 'message', 'this sale''s transaction was closed', 'detail', '{"reason": "tse_closing"}');
   end if;
-  return public.counter_sale_check(p_receipt.workspace_id, p_me, p_receipt, 0, true);
+  return public.counter_sale_check(p_receipt.workspace_id, p_me, p_receipt, 0, public.counter_sale_paid(p_receipt.id));
 end;
 $function$

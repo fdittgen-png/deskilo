@@ -38,7 +38,7 @@ begin
        or (v_receipt.kind = 'payment' and (v_receipt.source_kind <> 'invoice' or v_receipt.corrects_receipt_id is not null)) then
       raise exception 'a refund follows a finalized correction or a payment of an invoice' using errcode = 'DKL04';
     end if;
-    v_measured := case v_receipt.kind when 'sale' then public.counter_card_to_give_back(v_receipt.id) when 'payment' then public.counter_invoice_given_back(p_workspace_id, v_receipt.source_ref::uuid) + v_receipt.total_minor
+    v_measured := case v_receipt.kind when 'sale' then public.counter_card_given_back(v_receipt.id) + p_amount_minor when 'payment' then public.counter_invoice_given_back(p_workspace_id, v_receipt.source_ref::uuid) + v_receipt.total_minor
                     else public.counter_sale_given_back(v_receipt) + p_amount_minor end;
   else
     select * into v_session from public.counter_till_sessions s where s.id = p_subject_id and s.workspace_id = p_workspace_id;

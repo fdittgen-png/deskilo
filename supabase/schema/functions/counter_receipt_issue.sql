@@ -48,8 +48,9 @@ begin
   -- the session of the sale, share-locked: a close (for update) waits for this transaction, and a session closed first refuses it
   if public.feature_effective(p_workspace_id, 'counterTillSessions') then
     select * into v_sess from public.counter_till_sessions s where s.id = v_rec.till_session_id for share;
-    -- the session of a paid sale was closed meanwhile: it is finished in the session its till has open today
-    if p_paid and v_sess.id is not null and v_sess.state <> 'open' then
+    -- the session of a sale a card paid was closed meanwhile: it is finished in the session its till has open today
+    if v_sess.id is not null and v_sess.state <> 'open'
+       and exists (select 1 from public.counter_tenders t where t.receipt_id = v_rec.id and t.kind = 'card' and t.state = 'accepted') then
       v_open := public.counter_open_session(p_workspace_id, v_sess.till_id::text);
       select * into v_sess from public.counter_till_sessions s where s.id = v_open for share;
       update public.counter_receipts set till_session_id = v_open where id = v_rec.id returning * into v_rec;
