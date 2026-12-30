@@ -5273,6 +5273,76 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankTakeBackTitle => 'Reprendre ce paiement ?';
 
   @override
+  String get bankTillCardsBody =>
+      'Choisissez les jours dont la banque a versé les ventes par carte avec ce mouvement. Rien n’est compté deux fois comme produit.';
+
+  @override
+  String get bankTillCardsCharge => 'Frais de la banque';
+
+  @override
+  String bankTillCardsDay(String till, String day) {
+    return 'Ventes par carte $till, $day';
+  }
+
+  @override
+  String bankTillCardsDayOnly(String day) {
+    return 'Ventes par carte, $day';
+  }
+
+  @override
+  String bankTillCardsFee(String amount) {
+    return 'La banque a retenu $amount de frais';
+  }
+
+  @override
+  String get bankTillCardsFits =>
+      'Suggestion : ces jours correspondent exactement au montant';
+
+  @override
+  String get bankTillCardsMatch => 'Marquer ces jours comme payés';
+
+  @override
+  String get bankTillCardsMatched =>
+      'Les ventes par carte sont marquées comme payées.';
+
+  @override
+  String bankTillCardsOver(String amount) {
+    return 'La banque a versé $amount de plus que ces jours. Choisissez un autre jour, ou annulez et comptabilisez le mouvement autrement.';
+  }
+
+  @override
+  String get bankTillCardsRefunds => 'Plus de remboursements que de ventes';
+
+  @override
+  String bankTillCardsRest(String amount) {
+    return 'Le reste de $amount doit encore arriver';
+  }
+
+  @override
+  String bankTillCardsShort(String amount) {
+    return 'La banque a versé $amount de moins. À quoi correspond la différence ?';
+  }
+
+  @override
+  String bankTillCardsSum(String chosen, String paid) {
+    return 'Choisi : $chosen · Versé par la banque : $paid';
+  }
+
+  @override
+  String get bankTillCardsTakeBack => 'Annuler cette affectation';
+
+  @override
+  String get bankTillCardsTakeBackBody =>
+      'Si vous annulez, le mouvement et tous ses jours sont de nouveau ouverts, et les frais sont retirés. L’annulation reste enregistrée.';
+
+  @override
+  String get bankTillCardsTakenBack =>
+      'Annulé. Le mouvement et ses jours sont de nouveau ouverts.';
+
+  @override
+  String get bankTillCardsTitle => 'Ventes par carte de la caisse';
+
+  @override
   String bankTillDeposit(String till, String day) {
     return 'Espèces de $till, $day';
   }
@@ -56726,6 +56796,50 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSupplierRefundClosedPeriod =>
       'Ce mouvement est daté dans une période comptable clôturée : il ne peut pas être rapproché de l\'avoir. Rien n\'a été modifié ; seul le propriétaire peut rouvrir la période.';
+
+  @override
+  String get refusalTillCardsChanged =>
+      'Ces jours ont changé entre-temps, ou quelqu’un les a déjà marqués comme payés. Vérifiez la liste et choisissez de nouveau.';
+
+  @override
+  String get refusalTillCardsClosedPeriod =>
+      'Le mouvement est daté dans une période clôturée. Rien ne peut changer tant que le propriétaire ne rouvre pas cette période.';
+
+  @override
+  String get refusalTillCardsCurrency =>
+      'Le mouvement est dans une autre devise que la caisse. Comptabilisez-le autrement.';
+
+  @override
+  String get refusalTillCardsDifference =>
+      'La banque a versé moins que ces jours. Indiquez si la différence correspond à ses frais ou doit encore arriver.';
+
+  @override
+  String get refusalTillCardsMoneyOut =>
+      'L’argent sorti du compte ne peut pas payer des ventes par carte. Comptabilisez ce mouvement comme une dépense.';
+
+  @override
+  String get refusalTillCardsNoCharges =>
+      'La catégorie « Frais bancaires » n’est pas utilisée. Remettez-la en service dans les catégories de dépenses, puis réessayez.';
+
+  @override
+  String get refusalTillCardsNoDays =>
+      'Choisissez au moins un jour de ventes par carte.';
+
+  @override
+  String get refusalTillCardsNotOpen =>
+      'Quelqu’un a déjà traité ce mouvement. Rouvrez-le dans la liste pour voir le résultat.';
+
+  @override
+  String get refusalTillCardsNothing =>
+      'Ce mouvement ne porte plus de ventes par carte. Quelqu’un les a peut-être déjà annulées.';
+
+  @override
+  String get refusalTillCardsSupplierRefund =>
+      'Ce mouvement est le remboursement d’un fournisseur. Annulez d’abord cela.';
+
+  @override
+  String get refusalTillCardsTooMuch =>
+      'La banque a versé plus que ces jours. Choisissez un autre jour, ou comptabilisez le mouvement autrement.';
 
   @override
   String get refusalTillDepositClosedPeriod =>

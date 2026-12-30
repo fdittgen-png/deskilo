@@ -44,6 +44,7 @@ import 'bank_split_review.dart';
 import 'bank_split_review_parts.dart' show BankOtherEnd;
 import 'bank_spread_parts.dart' show bankPartName;
 import 'bank_supplier_refund_dialog.dart';
+import 'bank_till_cards_page.dart';
 import 'bank_till_deposit_dialog.dart';
 import 'purchase_dialogs.dart' show showPurchaseBillDialog;
 import 'recurring_cost_form.dart';
@@ -64,6 +65,7 @@ class BankLineAsk {
     this.canMatch = true,
     this.credit,
     this.deposit,
+    this.cards = false,
     this.ends = false,
     this.recurring,
     this.before,
@@ -84,6 +86,8 @@ class BankLineAsk {
 
   /// The cash of a till chosen there: matched at once.
   final TillDeposit? deposit;
+  /// The card sales of the tills were chosen there.
+  final bool cards;
 
   /// Beside the movement at the desk the person said that it is no invoice: the review is left out.
   final bool ends;
@@ -117,16 +121,12 @@ class BankLineAsk {
 Future<Future<void> Function()?> askBankLineDecision(BuildContext context, BankLineAsk ask) async {
   final line = ask.line;
   if (ask.before?.pressed ?? false) return _askEnds(context, ask);
+  final elsewhere = ask.proposed != null || ask.credit != null || ask.deposit != null || ask.ends;
+  if (await askedBankTillCards(context, line, commands: ask.commands.tillDeposits.cards, page: ask.page, person: (canMatch: ask.canMatch, wanted: ask.cards, elsewhere: elsewhere)) || !context.mounted) return null;
   if (!await _goesOnFromEntries(context, ask) || !context.mounted) return null;
   final refund = await _askSupplierRefund(context, ask);
   if (refund.decided || !context.mounted) return refund.write;
-  final till = await askBankTillDeposit(
-    context,
-    line,
-    commands: ask.commands.tillDeposits,
-    chosen: ask.deposit,
-    shownBeside: ask.page.listBeside && ask.canMatch,
-  );
+  final till = await askBankTillDeposit(context, line, commands: ask.commands.tillDeposits, chosen: ask.deposit, shownBeside: ask.page.listBeside && ask.canMatch);
   if (till.decided || !context.mounted) return till.write;
   if (line.tillMoney.carries) return _askEnds(context, ask);
   final proposed = await _askProposals(context, ask);

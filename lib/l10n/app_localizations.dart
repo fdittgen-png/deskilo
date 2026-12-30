@@ -7641,6 +7641,108 @@ abstract class AppLocalizations {
   /// **'Take back this payment?'**
   String get bankTakeBackTitle;
 
+  /// Explains on that page what choosing days does.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the days whose card sales the bank paid with this movement. Nothing is counted as income a second time.'**
+  String get bankTillCardsBody;
+
+  /// Row below the paid days: what the bank kept of the money.
+  ///
+  /// In en, this message translates to:
+  /// **'Charge of the bank'**
+  String get bankTillCardsCharge;
+
+  /// One day of card sales at one till, in a list and as the status of a movement. till is the name of the till, day the business day.
+  ///
+  /// In en, this message translates to:
+  /// **'Card sales {till}, {day}'**
+  String bankTillCardsDay(String till, String day);
+
+  /// One day of card sales made without a named till. day is the business day.
+  ///
+  /// In en, this message translates to:
+  /// **'Card sales, {day}'**
+  String bankTillCardsDayOnly(String day);
+
+  /// First answer to that question. amount is an amount of money.
+  ///
+  /// In en, this message translates to:
+  /// **'The bank kept {amount} as its charge'**
+  String bankTillCardsFee(String amount);
+
+  /// Above the days that are chosen already because their sum is exactly the movement.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested: these days fit the amount exactly'**
+  String get bankTillCardsFits;
+
+  /// Button: the bank paid the chosen days with this movement.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark these days as paid'**
+  String get bankTillCardsMatch;
+
+  /// Said once the days are closed with the movement.
+  ///
+  /// In en, this message translates to:
+  /// **'The card sales are marked as paid.'**
+  String get bankTillCardsMatched;
+
+  /// Says that the bank paid more than the chosen days and what to do. amount is an amount of money.
+  ///
+  /// In en, this message translates to:
+  /// **'The bank paid {amount} more than these days. Choose a further day, or cancel and book the movement another way.'**
+  String bankTillCardsOver(String amount);
+
+  /// Below a day of card sales whose amount is below zero.
+  ///
+  /// In en, this message translates to:
+  /// **'More was given back than sold'**
+  String get bankTillCardsRefunds;
+
+  /// Second answer to that question: a later movement brings the difference. amount is an amount of money.
+  ///
+  /// In en, this message translates to:
+  /// **'The rest of {amount} is still to come'**
+  String bankTillCardsRest(String amount);
+
+  /// Asks what the difference is when the bank paid less than the chosen days. amount is an amount of money.
+  ///
+  /// In en, this message translates to:
+  /// **'The bank paid {amount} less. What is the difference?'**
+  String bankTillCardsShort(String amount);
+
+  /// The sum of the chosen days beside the amount of the movement. chosen and paid are amounts of money.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen: {chosen} · Paid by the bank: {paid}'**
+  String bankTillCardsSum(String chosen, String paid);
+
+  /// Button that takes back which days a movement paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Take back'**
+  String get bankTillCardsTakeBack;
+
+  /// Explains what taking back does.
+  ///
+  /// In en, this message translates to:
+  /// **'If you take this back, the movement and all its days are open again, and the charge is removed. The taking back stays on record.'**
+  String get bankTillCardsTakeBackBody;
+
+  /// Said once the days of a movement are taken back.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken back. The movement and its days are open again.'**
+  String get bankTillCardsTakenBack;
+
+  /// Title of the page that asks which days of card sales a bank movement paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Card sales of the till'**
+  String get bankTillCardsTitle;
+
   /// Offer and status of money in at the bank: the cash one closing of a till sent there. till is the name of the till, day the business day.
   ///
   /// In en, this message translates to:
@@ -85086,6 +85188,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This movement is dated inside a closed period of the books, so it cannot be matched to the credit note. Nothing was changed; only the owner can reopen the period.'**
   String get refusalSupplierRefundClosedPeriod;
+
+  /// Refusal: the card sales of a chosen day changed, or somebody closed them.
+  ///
+  /// In en, this message translates to:
+  /// **'These days changed meanwhile, or somebody already marked them as paid. Check the list and choose again.'**
+  String get refusalTillCardsChanged;
+
+  /// Refusal: the bank movement is dated in a closed period.
+  ///
+  /// In en, this message translates to:
+  /// **'The movement is dated in a closed period of the books. This can only change once the owner reopens that period.'**
+  String get refusalTillCardsClosedPeriod;
+
+  /// Refusal: the movement is in another currency than the tills.
+  ///
+  /// In en, this message translates to:
+  /// **'The movement is in another currency than the till. Book it another way.'**
+  String get refusalTillCardsCurrency;
+
+  /// Refusal: the movement brought less and nobody said why.
+  ///
+  /// In en, this message translates to:
+  /// **'The bank paid less than these days. Say whether the difference is its charge or is still to come.'**
+  String get refusalTillCardsDifference;
+
+  /// Refusal: money that left the account pays no card sales.
+  ///
+  /// In en, this message translates to:
+  /// **'Money that left the account cannot pay card sales. Book this movement as a cost.'**
+  String get refusalTillCardsMoneyOut;
+
+  /// Refusal: the cost category for bank charges is not in use.
+  ///
+  /// In en, this message translates to:
+  /// **'The category \"Bank charges\" is not in use. Take it into use in the cost categories, then try again.'**
+  String get refusalTillCardsNoCharges;
+
+  /// Refusal: no day was chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one day of card sales.'**
+  String get refusalTillCardsNoDays;
+
+  /// Refusal: somebody else decided the movement meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody already decided this movement. Open it again in the list to see what it became.'**
+  String get refusalTillCardsNotOpen;
+
+  /// Refusal: the movement carries no card sales any more.
+  ///
+  /// In en, this message translates to:
+  /// **'This movement carries no card sales any more. Somebody may have taken them back already.'**
+  String get refusalTillCardsNothing;
+
+  /// Refusal: the movement is matched to the refund of a supplier.
+  ///
+  /// In en, this message translates to:
+  /// **'This movement is the refund of a supplier. Undo that first.'**
+  String get refusalTillCardsSupplierRefund;
+
+  /// Refusal: the movement brought more than the chosen days.
+  ///
+  /// In en, this message translates to:
+  /// **'The bank paid more than these days. Choose a further day, or book the movement another way.'**
+  String get refusalTillCardsTooMuch;
 
   /// Refusal: the bank movement is dated in a closed period, so its match with a till deposit cannot change.
   ///
