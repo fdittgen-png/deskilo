@@ -11,6 +11,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/refusal_text.dart';
@@ -97,7 +98,7 @@ class _LooseChargesCardState extends ConsumerState<LooseChargesCard> {
           .read(chargeBillPortProvider)
           .toNextBill(widget.workspaceId, requestId: _intent.idFor(ids.join('|')), chargeIds: ids);
       if (!mounted) return;
-      ref.invalidate(chargesWithoutBillProvider(widget.workspaceId));
+      unawaited(savedTo(ref, const ['ledger_entries']));
       if (moved == 0) {
         AppSnack.info(context, l10n.looseChargesNoneMoved);
       } else {

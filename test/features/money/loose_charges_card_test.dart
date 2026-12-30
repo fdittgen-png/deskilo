@@ -2,9 +2,11 @@
 //
 // The charges that stand on no bill although their month is billed: what the card says of each, the way onto the next
 // bill for one and for all sure ones, a refusal, a read that failed; and the Demo by the rules of the server.
+import 'package:deskilo/app/realtime_invalidations.dart' show invalidationFor;
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/event_repository.dart';
 import 'package:deskilo/core/demo/data/money/demo_charge_bills.dart';
+import 'package:deskilo/core/realtime/realtime_wiring.dart' show invalidationLookupProvider;
 import 'package:deskilo/features/money/presentation/invoicing/loose_charges_card.dart';
 import 'package:deskilo/features/money/providers/charge_bill_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -57,7 +59,7 @@ class _Port implements ChargeBillPort {
 Future<void> _pump(WidgetTester tester, _Port port) async {
   await tester.pumpWidget(ProviderScope(
     retry: (_, _) => null,
-    overrides: [chargeBillPortProvider.overrideWithValue(port)],
+    overrides: [chargeBillPortProvider.overrideWithValue(port), invalidationLookupProvider.overrideWithValue(invalidationFor)],
     child: const MaterialApp(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,

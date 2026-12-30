@@ -7,6 +7,7 @@ import '../../../core/realtime/invalidation_registry.dart';
 import 'bank_statement_providers.dart';
 import 'billing_customer_providers.dart';
 import 'book_profile_providers.dart' show bookChartProvider;
+import 'charge_bill_providers.dart';
 import 'counterpart_providers.dart';
 import 'customer_item_code_providers.dart';
 import 'customer_order_providers.dart';
@@ -106,6 +107,8 @@ final moneyInvalidations = [
   // A member's bill for the month is asked again when it is no longer what is left to invoice (the overview compares),
   // not at each change of an invoice; after changes that may have been missed, always.
   InvalidationContribution(const [kResyncSignal], [monthBillsProvider]),
+  // A bill that goes out, is cancelled or is corrected, and a charge that is booked or moved, change what stands on no bill.
+  InvalidationContribution(const ['ledger_entries', 'invoices'], [chargesWithoutBillProvider, chargeMonthProvider]),
   // What a bill is made of: only the sign is renewed, and the open invoicing page asks for the month again.
   InvalidationContribution(const ['ledger_entries', 'reservations'], [billedChangeProvider]),
   InvalidationContribution(
