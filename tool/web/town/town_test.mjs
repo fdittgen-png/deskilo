@@ -16,6 +16,7 @@ import { hoursOf, projectOf, typedLength } from './hours.mjs';
 import { personCalled, personIn } from './people.mjs';
 import { count, countTable, readScenario } from './reader.mjs';
 import { plannedBusinesses } from './setup.mjs';
+import { receiptIn } from './till.mjs';
 import { goodsOf, invoice, priceOf } from './trade.mjs';
 
 const CALENDAR = ['ID', 'Date', 'Start', 'End', 'Space', 'Action', 'Party', 'Detail', 'Link', 'Qty', 'Unit', 'Resources', 'People and contacts'];
@@ -334,4 +335,10 @@ test('what the town keeps lies outside of build, for the robot and the server al
   const script = fs.readFileSync(new URL('server.sh', import.meta.url), 'utf8');
   assert.match(script, /^HOME_OF_TOWN=\$\{TOWN_HOME:-\$HOME\/\.deskilo-town\}$/m);
   assert.doesNotMatch(script, /build\/town/);
+});
+
+test('the number of a receipt is read after its word, whatever its form', () => {
+  const t = (_, { number }) => 'Receipt ' + number;
+  assert.equal(receiptIn(['Receipts', 'Sold', 'Receipt R2031-000007 €7.50'], t), 'R2031-000007');
+  assert.equal(receiptIn(['button: Receipts', 'Show the Receipt here'], t), undefined);
 });

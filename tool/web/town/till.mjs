@@ -8,12 +8,9 @@
 //
 // The commissioning of a till only warns in a new business: the till sells without the certificate and the installation
 // number that a real operator has, says on each receipt that they are missing, and the robot makes none up.
-import { enterBusiness, open } from '../walk/ways.mjs';
+import { open } from '../walk/ways.mjs';
 import { ownerOf } from './standing.mjs';
 import { table } from './reader.mjs';
-
-/** The number of a receipt or of a report in the words of a page: letters, the year where it has one, and the count. */
-const NUMBER = /\b[A-Z]{1,5}(?:-[A-Z0-9]+)*-\d+\b/;
 
 /** The ticket of the scenario that [line], a receipt, names: {number, covers, cents}, or undefined. */
 export function ticketOf(file, line) {
@@ -32,8 +29,8 @@ export function sellsAtTill({ file }, { line, plan }) {
 export const closesTill = ({ file }, { line, plan }) => !!plan.outfit?.till && line.as === 'figure'
   && table(file, 'Tickets').some((one) => one.Space === plan.id && one.Date === line.date);
 
-/** The numbers of the receipts in [words], each once. */
-export const receiptsIn = (words) => [...new Set(words.flatMap((line) => line.match(new RegExp(NUMBER, 'g')) ?? []))];
+/** The number of the receipt that [words], the page after a sale, names, or undefined. */
+export const receiptIn = (words, t) => words.map((line) => line.split(t('tillReceiptNumber', { number: '' }).trim() + ' ')[1]?.split(' ')[0]).find((number) => /\d$/.test(number ?? ''));
 
 /** Gives the business [id] its till through [person], who owns it and stands in it. */
 export async function addTill({ book, t }, person, id, { name }) {
@@ -81,16 +78,8 @@ export async function sell(context, { line, plan }) {
   const owner = await ownerOf(context, plan);
   await openTill(context, owner, { line, plan });
   await book.once(line.id, {
-    look: () => owner.step('looks whether there is a receipt that no line has', async (app) => {
-      await open(app, [t('uxNavSales')], t('tillTitle'));
-      await app.tap(t('counterSaleOpenReceipts'));
-      await app.idle();
-      const known = new Set([...book.entries.values()].map((entry) => entry.gave?.receipt).filter(Boolean));
-      const receipt = receiptsIn(await app.words()).find((one) => !known.has(one));
-      await app.reload(); // the till begins with an empty basket again
-      await enterBusiness(app, t);
-      return receipt ? { receipt } : null;
-    }),
+    // nobody can tell from a list of receipts which table one of them belongs to, and a second sale would be worse than a stop
+    look: async () => { throw new Error(line.id + ': it is not known whether this was sold; look at the receipts by hand'); },
     act: () => owner.step('sells ' + covers + ' x "' + item + '" for ' + number, async (app) => {
       if (!await app.has(t('tillNextCustomer'))) await open(app, [t('uxNavSales')], t('tillTitle'));
       else await app.tap(t('tillNextCustomer'));
@@ -106,7 +95,7 @@ export async function sell(context, { line, plan }) {
       await app.tap(t('counterSalePayCard'));
       await app.tap(t('counterSaleCardAccepted'));
       await app.see(t('tillSoldTitle'));
-      return { receipt: NUMBER.exec((await app.words()).join('\n'))?.[0] };
+      return { receipt: receiptIn(await app.words(), t) };
     }),
   });
 }
