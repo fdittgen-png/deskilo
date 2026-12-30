@@ -80,7 +80,20 @@ Future<void> offerTimesLeftAlone(
     return;
   }
   if (form.left.times.isEmpty) return;
-  final followed = await form.open(context);
+  final l10n = context.l10n;
+  final followed = await showScopedFormSheet(
+    context,
+    (ref) => AppFormSheet(
+      title: l10n.classFollowTitle(form.service),
+      submitKey: const ValueKey('class-follow-act'),
+      submitLabel: form.actLabel(l10n),
+      submitLabelNow: () => form.actLabel(l10n),
+      validate: () => {if (form.left.needsRoom && form._roomId == null) 'room': l10n.classFollowRoomMissing},
+      onSubmit: () => form._follow(l10n),
+      remedy: () => form._stands ? form._wayToPlanner(ref, l10n) : null,
+      builder: form._content,
+    ),
+  );
   if (followed && context.mounted) await form.sayDone(context);
 }
 
@@ -126,6 +139,9 @@ class _TimesFollowForm {
   /// Whether the button has something to do.
   bool get _canAct => plans && left.following > 0 && !(left.needsRoom && _rooms.isEmpty);
 
+  /// What the button says; null where there is nothing to press.
+  String? actLabel(AppLocalizations l10n) => _canAct ? l10n.classFollowAct(left.following) : null;
+
   /// Reads the times and the rooms as they are now; true once they are known.
   Future<bool> read() async {
     final (left: now, :rooms) = await commands.read(workspaceId, change, calendar);
@@ -133,24 +149,6 @@ class _TimesFollowForm {
     _rooms = rooms;
     if (rooms.length == 1) _roomId = rooms.single.id;
     return true;
-  }
-
-  /// Opens the sheet; true once the times follow.
-  Future<bool> open(BuildContext context) {
-    final l10n = context.l10n;
-    return showScopedFormSheet(
-      context,
-      (ref) => AppFormSheet(
-        title: l10n.classFollowTitle(service),
-        submitKey: const ValueKey('class-follow-act'),
-        submitLabel: _canAct ? l10n.classFollowAct(left.following) : null,
-        submitLabelNow: () => _canAct ? l10n.classFollowAct(left.following) : null,
-        validate: () => {if (left.needsRoom && _roomId == null) 'room': l10n.classFollowRoomMissing},
-        onSubmit: () => _follow(l10n),
-        remedy: () => _stands ? _wayToPlanner(ref, l10n) : null,
-        builder: _content,
-      ),
-    );
   }
 
   /// The number, what changed, who stays, the room to choose and what the press does.
