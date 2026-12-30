@@ -8546,7 +8546,8 @@ Vuole sapere dove si trova ogni impostazione e chi può modificarla.
 
 **Da sapere**
 
-- Le modifiche di fatturazione e di iscrizione spettano al proprietario. Gli amministratori impostano i limiti di prenotazione.
+- Chi ha il diritto di gestire i membri sospende un'iscrizione, la riattiva e cambia l'abbonamento. Se la Sua azienda fa confermare una modifica di questo tipo, essa attende finché qualcuno non ha deciso. Ciò che accade quando i giorni finiscono e la comproprietà spettano al proprietario. Gli amministratori impostano i limiti di prenotazione.
+- L'iscrizione di un proprietario non viene sospesa: prima cede l'azienda. L'account di un proprietario o di un comproprietario non diventa un chiosco.
 - Non può mai modificare i Suoi limiti né la Sua comproprietà.
 - Solo i membri attivi offrono la maggior parte di queste righe.
 

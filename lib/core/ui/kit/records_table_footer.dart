@@ -43,12 +43,13 @@ class RecordsBulkBar extends StatelessWidget {
           children: [
             Text(l10n.recordsSelected(count)),
             for (final a in actions)
-              FilledButton.tonalIcon(
-                key: ValueKey('records-bulk-${a.id}'),
-                icon: Icon(a.icon),
-                label: Text(a.label(count)),
-                onPressed: () => a.onRun({...keys}),
-              ),
+              if (a.taken(keys) case final taken when taken.isNotEmpty)
+                FilledButton.tonalIcon(
+                  key: ValueKey('records-bulk-${a.id}'),
+                  icon: Icon(a.icon),
+                  label: Text(a.label(taken.length)),
+                  onPressed: () => a.onRun(taken),
+                ),
             TextButton(
               key: const ValueKey('records-clear-selection'),
               onPressed: onClear,

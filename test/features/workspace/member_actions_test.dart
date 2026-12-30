@@ -52,7 +52,7 @@ bool _offers(MemberAction action, MemberActionFacts facts) =>
 void main() {
   test('one right opens its actions to a member who administers nothing', () {
     const opened = <WorkspacePermission, Set<MemberAction>>{
-      WorkspacePermission.manageMembers: {},
+      WorkspacePermission.manageMembers: {MemberAction.subscription, MemberAction.pauseOrReactivate},
       WorkspacePermission.manageServices: {MemberAction.service},
       WorkspacePermission.manageReservations: {
         MemberAction.reservationLimit,
@@ -92,7 +92,7 @@ void main() {
     const decision = [MemberAction.approveJoin, MemberAction.rejectJoin];
     for (final surface in MemberActionSurface.values) {
       expect(memberActionsOn(surface, _facts(pending, me: _admin)), decision);
-      expect(memberActionsOn(surface, _facts(pending, rights: {WorkspacePermission.manageMembers})), isEmpty);
+      expect(memberActionsOn(surface, _facts(pending, rights: {WorkspacePermission.manageMembers})), [MemberAction.subscription]);
       expect(memberActionsOn(surface, _facts(pending, me: pending)), isEmpty);
     }
   });
@@ -128,6 +128,42 @@ void main() {
       _offers(MemberAction.coOwnerActivate, _facts(_member(coOwner: CoOwnerStatus.passive), me: _owner)),
       isTrue,
     );
+  });
+
+  test('an owner is neither paused nor made a terminal, whoever looks', () {
+    final owner = _member(owner: true, admin: true);
+    for (final surface in MemberActionSurface.values) {
+      for (final viewer in [_owner, _admin, _plain]) {
+        final offered = memberActionsOn(surface, _facts(owner, me: viewer, rights: {...WorkspacePermission.values}));
+        expect(offered, contains(MemberAction.subscription));
+        expect(offered, isNot(contains(MemberAction.pauseOrReactivate)));
+        expect(offered, isNot(contains(MemberAction.kioskToggle)));
+      }
+    }
+  });
+
+  test('a co-owner is no terminal, active or only named, neither made one nor taken back by others', () {
+    const rights = {WorkspacePermission.operateKiosk};
+    for (final surface in MemberActionSurface.values) {
+      for (final status in [CoOwnerStatus.passive, CoOwnerStatus.active]) {
+        for (final kiosk in [false, true]) {
+          final facts = _facts(_member(coOwner: status, kiosk: kiosk), rights: rights);
+          expect(memberActionsOn(surface, facts), isNot(contains(MemberAction.kioskToggle)), reason: '$status $kiosk');
+        }
+      }
+    }
+  });
+
+  test('a pause and a subscription ask for the right to manage members, the overage for an owner', () {
+    const asked = {MemberAction.subscription, MemberAction.pauseOrReactivate};
+    const manages = {WorkspacePermission.manageMembers};
+    Set<MemberAction> of(Member me, Set<WorkspacePermission> rights) =>
+        memberActionsOn(MemberActionSurface.page, _facts(_member(), me: me, rights: rights)).toSet();
+    expect(of(_plain, manages), containsAll(asked));
+    expect(of(_plain, manages), isNot(contains(MemberAction.overage)));
+    expect(of(_admin, manages), containsAll(asked));
+    expect(of(_admin, const {}).intersection(asked), isEmpty);
+    expect(of(_owner, manages), containsAll({...asked, MemberAction.overage}));
   });
 
   test('a terminal is taken back with its switch off, and none is made', () {

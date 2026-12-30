@@ -8546,7 +8546,8 @@ You want to know which setting lives where, and who may change it.
 
 **Good to know**
 
-- Billing and membership changes belong to the owner. Administrators set the booking limits.
+- Whoever holds the right to manage members pauses a membership, takes it up again and changes the subscription. If your business has such a change confirmed, it waits until somebody has decided on it. What happens when the days run out and co-ownership belong to the owner. Administrators set the booking limits.
+- An owner's membership is not paused: the owner hands the business over first. An owner's or a co-owner's account does not become a kiosk device.
 - You can never change your own limits or co-ownership.
 - Only active members offer most of these rows.
 

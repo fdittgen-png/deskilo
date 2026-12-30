@@ -39870,7 +39870,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memberNoActions =>
-      'Only the workspace owner can change this member.';
+      'There is nothing for you to change on this member.';
 
   @override
   String get memberNoSubscription => 'No subscription';

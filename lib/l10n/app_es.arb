@@ -20848,7 +20848,7 @@
       }
     }
   },
-  "memberNoActions": "Solo el propietario del espacio puede modificar este miembro.",
+  "memberNoActions": "No hay nada que usted pueda cambiar en este miembro.",
   "memberNoSubscription": "Sin suscripción",
   "memberNoSubscriptionPaygHint": "Sin suscripción no es posible con pago por uso: elija primero bloquear o un paquete.",
   "memberNoteDelete": "Eliminar",

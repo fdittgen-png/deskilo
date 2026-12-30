@@ -23,6 +23,7 @@ mixin FakeBadges on FakeWorkspaceState implements BadgeRepository {
     String memberId, {
     String label = '',
   }) async {
+    demoRequireRight(this, WorkspacePermission.operateKiosk);
     demoRequireFeature(this, WorkspaceFeature.qrBadges,
         workspaceId: workspaceId, right: WorkspacePermission.operateKiosk);
     return _issue(workspaceId, memberId, label);
@@ -50,6 +51,7 @@ mixin FakeBadges on FakeWorkspaceState implements BadgeRepository {
     required String uid,
     String label = '',
   }) async {
+    demoRequireRight(this, WorkspacePermission.operateKiosk);
     demoRequireFeature(this, WorkspaceFeature.nfcBadges,
         workspaceId: workspaceId, right: WorkspacePermission.operateKiosk);
     _register(workspaceId, memberId, uid: uid, label: label);
@@ -76,6 +78,12 @@ mixin FakeBadges on FakeWorkspaceState implements BadgeRepository {
 
   @override
   Future<void> revokeMemberBadge(String badgeId) async {
+    demoRequireRight(this, WorkspacePermission.operateKiosk);
+    _takeBack(badgeId);
+  }
+
+  /// Marks the badge [badgeId] as taken back today; no switch is asked.
+  void _takeBack(String badgeId) {
     final i = badges.indexWhere((b) => b.id == badgeId);
     if (i >= 0) {
       badges[i] = badges[i].copyWith(revokedAt: kTestNow);
@@ -99,7 +107,7 @@ mixin FakeBadges on FakeWorkspaceState implements BadgeRepository {
     _register(workspaceId, myMember.id, uid: uid, label: label);
   }
   @override
-  Future<void> revokeMyBadge(String badgeId) => revokeMemberBadge(badgeId);
+  Future<void> revokeMyBadge(String badgeId) async => _takeBack(badgeId);
   @override
   Future<void> deleteRevokedBadge(String badgeId) async {
     final before = badges.length;

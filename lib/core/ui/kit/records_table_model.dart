@@ -197,6 +197,7 @@ class RecordBulkAction {
     required this.label,
     required this.icon,
     required this.onRun,
+    this.takes,
   });
 
   final String id;
@@ -205,6 +206,16 @@ class RecordBulkAction {
   final String Function(int count) label;
   final IconData icon;
   final void Function(Set<String> keys) onRun;
+
+  /// Whether the action is for the row of a key; null: for every row. The others are left out, and an action that is for
+  /// none of the selected rows is not offered.
+  final bool Function(String key)? takes;
+
+  /// Those of the [selected] rows the action is for.
+  Set<String> taken(Set<String> selected) => {
+    for (final key in selected)
+      if (takes?.call(key) ?? true) key,
+  };
 }
 
 /// A filter chip: its words and which rows it keeps.

@@ -40273,7 +40273,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get memberNoActions =>
-      'Nur der Inhaber des Workspace kann dieses Mitglied ändern.';
+      'Für dieses Mitglied können Sie hier nichts ändern.';
 
   @override
   String get memberNoSubscription => 'Kein Abo';

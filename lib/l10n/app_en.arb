@@ -53254,7 +53254,7 @@
       }
     }
   },
-  "memberNoActions": "Only the workspace owner can change this member.",
+  "memberNoActions": "There is nothing for you to change on this member.",
   "@memberNoActions": {
     "description": "Empty member-sheet explainer when the viewer has no actions for this row (e.g. an admin viewing a kiosk)"
   },
