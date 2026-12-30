@@ -13,6 +13,7 @@ import '../../../core/time/clock.dart';
 import '../../../core/time/clock_doubt.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../data/supabase_workspace_clock_repository.dart';
+import '../domain/member.dart';
 import '../domain/workspace.dart';
 import '../domain/workspace_clock.dart';
 import '../domain/workspace_feature.dart';
@@ -29,13 +30,16 @@ final workspaceClockRepositoryProvider = Provider<WorkspaceClockRepository>((ref
 }, name: 'workspaceClockRepositoryProvider');
 
 /// The clock of a test business with the instant this device heard it; null for a real business, for one this person does not
-/// belong to, and on a server older than the chosen date. Read again when the row of the clock changes, and after a pause.
+/// belong to or waits to be let into, and on a server older than the chosen date. Read again when the row of the clock changes, after
+/// a pause, and once the business lets the person in.
 final workspaceClockProvider = FutureProvider.family<({WorkspaceClock clock, DateTime heard})?, String>((ref, workspaceId) async {
   final linked = ref.watch(selectedWorkspaceHostProvider.select((host) => host?.workspaceId == workspaceId));
-  final test = linked // the list of the person holds the businesses of their own server only
-      ? await ref.watch(currentWorkspaceProvider.selectAsync((w) => w?.id == workspaceId && w!.isDevelopment))
-      : await ref.watch(myWorkspacesProvider.selectAsync((all) => all.any((w) => w.id == workspaceId && w.isDevelopment)));
-  if (!test) return null;
+  // whether a date may be chosen hangs on its function too: switched on or off, the clock is read again
+  (bool, bool?) seen(Workspace? w) => (w?.id == workspaceId && w!.isDevelopment, w?.featureFlags[WorkspaceFeature.systemDate.name]);
+  final (test, _) = linked // the list of the person holds the businesses of their own server only
+      ? await ref.watch(currentWorkspaceProvider.selectAsync(seen))
+      : await ref.watch(myWorkspacesProvider.selectAsync((all) => seen(all.where((w) => w.id == workspaceId).firstOrNull)));
+  if (!test || !linked && await _waitsToBeLetIn(ref, workspaceId)) return null;
   final real = ref.read(realClockProvider);
   try {
     final clock = await ref.watch(workspaceClockRepositoryProvider).read(workspaceId);
@@ -46,6 +50,19 @@ final workspaceClockProvider = FutureProvider.family<({WorkspaceClock clock, Dat
     return null;
   }
 }, name: 'workspaceClockProvider');
+
+/// Whether the person has joined the business [workspaceId] and is not let in yet: until then the server tells them no date, and what
+/// they send, such as taking their request back, goes out without one. Memberships that cannot be read keep nobody from the date.
+Future<bool> _waitsToBeLetIn(Ref ref, String workspaceId) async {
+  try {
+    return await ref.watch(
+      myMembershipsProvider.selectAsync((mine) => mine.any((m) => m.workspaceId == workspaceId && m.status == MemberStatus.pending)),
+    );
+  } on Object catch (error, st) {
+    TraceLogger.instance.warn('workspace', 'whether the person waits to be let in is not known', error: error, stackTrace: st);
+    return false;
+  }
+}
 
 /// Whether the page of the date is open to the person in this business: only to who may choose it, in a test business alone, while
 /// the feature is on; with a date in force it stays, so that the way back to real time is never shut.
@@ -68,7 +85,7 @@ final testBusinessIdsProvider = Provider<Set<String>>((ref) {
 
 /// The days, jobs and changes of a chosen date, read again after each change.
 final clockHistoryProvider = FutureProvider.autoDispose.family<ClockHistory, String>((ref, workspaceId) async {
-  ref.watch(workspaceClockProvider(workspaceId));
+  await ref.watch(workspaceClockProvider(workspaceId).future); // not before the calls say the date in force
   return ref.watch(workspaceClockRepositoryProvider).history(workspaceId);
 }, name: 'clockHistoryProvider');
 
