@@ -53908,6 +53908,14 @@
   "@memberTermsTitle": {
     "description": "#3858 a member's dated plan terms"
   },
+  "memberTimeAddMe": "Add me",
+  "@memberTimeAddMe": {
+    "description": "Time of members on projects: memberTimeAddMe."
+  },
+  "memberTimeAddMeHow": "Add yourself to one of your open projects and say what an hour of yours is invoiced at. Then you can record your time here.",
+  "@memberTimeAddMeHow": {
+    "description": "Time of members on projects: memberTimeAddMeHow."
+  },
   "memberTimeAllClosed": "All your projects are closed. They take no more time.",
   "@memberTimeAllClosed": {
     "description": "Time of members on projects: memberTimeAllClosed."
@@ -53944,9 +53952,21 @@
   "@memberTimeNoRate": {
     "description": "Time of members on projects: memberTimeNoRate."
   },
+  "memberTimeNoRateOwn": "Your time has no rate on this project yet. Set what an hour of yours is invoiced at, then save again.",
+  "@memberTimeNoRateOwn": {
+    "description": "Time of members on projects: memberTimeNoRateOwn."
+  },
   "memberTimeNoneHow": "Record the time you worked on a project. Here you then see whether it was accepted.",
   "@memberTimeNoneHow": {
     "description": "Time of members on projects: memberTimeNoneHow."
+  },
+  "memberTimeNoneOpen": "No project is open",
+  "@memberTimeNoneOpen": {
+    "description": "Time of members on projects: memberTimeNoneOpen."
+  },
+  "memberTimeNoneOpenHow": "Create a project. Then add yourself to it and record your time here.",
+  "@memberTimeNoneOpenHow": {
+    "description": "Time of members on projects: memberTimeNoneOpenHow."
   },
   "memberTimeNotSaved": "Nothing was changed. Please try again.",
   "@memberTimeNotSaved": {

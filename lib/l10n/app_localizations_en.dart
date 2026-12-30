@@ -40314,6 +40314,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get memberTermsTitle => 'Scheduled changes';
 
   @override
+  String get memberTimeAddMe => 'Add me';
+
+  @override
+  String get memberTimeAddMeHow =>
+      'Add yourself to one of your open projects and say what an hour of yours is invoiced at. Then you can record your time here.';
+
+  @override
   String get memberTimeAllClosed =>
       'All your projects are closed. They take no more time.';
 
@@ -40346,8 +40353,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'You cannot record time on this project yet. Whoever looks after the project must enter your rate first.';
 
   @override
+  String get memberTimeNoRateOwn =>
+      'Your time has no rate on this project yet. Set what an hour of yours is invoiced at, then save again.';
+
+  @override
   String get memberTimeNoneHow =>
       'Record the time you worked on a project. Here you then see whether it was accepted.';
+
+  @override
+  String get memberTimeNoneOpen => 'No project is open';
+
+  @override
+  String get memberTimeNoneOpenHow =>
+      'Create a project. Then add yourself to it and record your time here.';
 
   @override
   String get memberTimeNotSaved => 'Nothing was changed. Please try again.';

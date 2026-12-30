@@ -30,6 +30,7 @@ import '../domain/project_time.dart';
 import '../domain/time_draft.dart';
 import '../providers/member_time_providers.dart';
 import '../providers/time_draft_providers.dart';
+import 'member_time_rate.dart';
 import 'member_time_words.dart';
 import 'member_timer_changes.dart';
 import 'project_time_words.dart';
@@ -62,6 +63,14 @@ Future<void> openMemberTime(
       onDispose: editor.fields.dispose,
       validate: () => editor.problems(l10n),
       refusedFields: () => editor.refused,
+      remedy: () => switch (editor.unrated) {
+        final project? => (
+          label: l10n.projectTeamRateSet,
+          key: const ValueKey('member-time-set-rate'),
+          run: () => _setRate(ref, workspaceId, editor, project),
+        ),
+        null => null,
+      },
       onSubmit: () => _file(ref, workspaceId, editor),
       builder: (context, refresh) => _fields(context, editor, refresh),
     ),
@@ -71,7 +80,10 @@ Future<void> openMemberTime(
 /// Files what [editor] holds. Null once the server has it; else what to say in the form.
 Future<String?> _file(WidgetRef ref, String workspaceId, _MemberTimeEditor editor) async {
   final l10n = ref.context.l10n, timer = ref.read(timeDraftsProvider(workspaceId).notifier);
-  editor.refused = const {};
+  final joins = ref.read(joinsProjectsProvider);
+  editor
+    ..refused = const {}
+    ..unrated = null;
   String? refusal;
   final said = await guardSave(
     domain: 'projects',
@@ -82,23 +94,54 @@ Future<String?> _file(WidgetRef ref, String workspaceId, _MemberTimeEditor edito
       if (memberTimeRefused(e) case (final field, final problem)) {
         editor.refused = {field.name: memberTimeProblemText(l10n, field, problem)};
       }
-      final words = memberTimeFailureText(l10n, e);
+      if (joins && memberTimeWithoutRate(e)) editor.unrated = editor.book.project(editor.projectId);
+      final words = memberTimeFailureText(l10n, e, joins: joins);
       // an answer that did not come refused nothing
       if (!writeMayBeSaved(e)) refusal = editor.refused.values.firstOrNull ?? words;
       return words;
     },
     action: () => ref.read(memberTimeActionsProvider).save(workspaceId, editor.draft, editor.filing),
   );
-  if (editor.timed != null) await _keepUp(timer, editor.filing.id, saved: said == null, refusal: refusal);
+  if (editor.timed != null) await _keepUp(timer, editor, saved: said == null, refusal: refusal);
   return said;
 }
 
-/// Lets the draft [id] of the timer follow what came of its Save: it goes once it is [saved], and keeps the words of a
-/// [refusal]. A device that cannot do it now is no failure of the Save: the draft is recognized when the page is read.
-Future<void> _keepUp(TimeDraftsNotifier timer, String id, {required bool saved, required String? refusal}) async {
+/// Asks for the rate that [project] missed when [editor] was filed; everything typed stays as it is. Null once it is set.
+Future<String?> _setRate(WidgetRef ref, String workspaceId, _MemberTimeEditor editor, MemberProject project) async {
+  final timer = ref.read(timeDraftsProvider(workspaceId).notifier);
+  final said = await setOwnRate(ref, workspaceId, project: project, stays: ref.context.l10n.memberTimeNoRateOwn);
+  if (said != null) return said;
+  editor.unrated = null;
+  if (editor.timed case final timed?) await _follow(() => timer.settle((d) => d.unrefused(timed.id)));
+  return null;
+}
+
+/// Lets the draft of the timer follow what came of the Save of [editor]: it goes once it is [saved], and keeps the words of a
+/// [refusal]; one for a rate also keeps the project and the work as typed, for its rate is asked for there too. A device that cannot do it now is no failure of the Save: the draft is recognized when the page is read.
+Future<void> _keepUp(
+  TimeDraftsNotifier timer,
+  _MemberTimeEditor editor, {
+  required bool saved,
+  required String? refusal,
+}) async {
   if (!saved && refusal == null) return;
+  final id = editor.filing.id, label = editor.fields.text(MemberTimeField.label.name);
+  await _follow(
+    () => timer.settle(
+      (d) => saved
+          ? d.without({id})
+          : switch (editor.unrated) {
+              final project? => d.describe(id, project: project.id, label: label),
+              null => d,
+            }.refused(id, refusal!),
+    ),
+  );
+}
+
+/// Runs [change] on the drafts of the device; one it cannot make now is left in the trace.
+Future<void> _follow(Future<void> Function() change) async {
   try {
-    await timer.settle((d) => saved ? d.without({id}) : d.refused(id, refusal!));
+    await change();
   } on TimeDraftRefusal catch (e, st) {
     TraceLogger.instance.warn('projects', 'the draft did not follow its save', error: e, stackTrace: st);
   }
@@ -206,6 +249,9 @@ class _MemberTimeEditor {
 
   /// What the server refused at the last press, by field.
   FieldErrors refused = const {};
+
+  /// The project the last press was refused on because the person has no rate there, where they may set it themselves.
+  MemberProject? unrated;
 
   WorkspaceCalendar? get calendar => clock.calendar;
 
