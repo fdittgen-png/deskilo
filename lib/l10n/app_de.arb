@@ -19932,6 +19932,36 @@
     "description": "#4735 the business filter's label"
   },
   "meCalendarDownload": "Als Kalenderdatei speichern",
+  "meCalendarDueSettled": "{number} · nichts mehr zu zahlen",
+  "@meCalendarDueSettled": {
+    "description": "the due day of an invoice on which nothing is to pay any more; number is a reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarDueToPay": "{number} · noch {amount} zu zahlen",
+  "@meCalendarDueToPay": {
+    "description": "the due day of an invoice of which something is still to pay; amount is formatted",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarDueWaits": "{number} · die Zahlung wartet auf Freigabe",
+  "@meCalendarDueWaits": {
+    "description": "the due day of an invoice whose last payment waits for the business to accept it; number is a reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "meCalendarEmpty": "An diesen Tagen ist nichts.",
   "@meCalendarEmpty": {
     "description": "#4735 a period with no item"

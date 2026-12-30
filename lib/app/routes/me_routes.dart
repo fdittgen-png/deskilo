@@ -12,6 +12,8 @@
 // keeps working), and every other personal-shell address leads to the legacy
 // screen that holds the same thing. The flag is WATCHED here: the router is
 // rebuilt when it flips, which is the one way a route table changes.
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -40,7 +42,9 @@ import '../../features/me/presentation/public_person_screen.dart';
 import '../../features/me/providers/me_calendar_providers.dart';
 import '../../features/me/providers/personal_return_providers.dart';
 import '../../features/me/providers/personal_shell_providers.dart';
+import '../../features/money/presentation/my_finances_route.dart';
 import '../../features/money/presentation/screens/my_finances_screen.dart';
+import '../../features/money/providers/asked_invoice_provider.dart';
 import '../../features/profile/presentation/screens/personal_info_screen.dart';
 import '../../features/profile/presentation/screens/privacy_screen.dart';
 import '../../features/profile/presentation/screens/profiles_screen.dart';
@@ -81,10 +85,19 @@ Future<void> _openMeBusiness(BuildContext context, WidgetRef ref, String busines
   }
 }
 
+/// Opens a date of the person's calendar where it belongs: an invoice in their own finances of its business, work given to
+/// them on their page Time, anything else in the business it is a date of.
 Future<void> _openMeRecord(BuildContext context, WidgetRef ref, MeCalendarItem item) async {
+  if (item.kind.received) {
+    if (item.opensInvoice case final invoice?) {
+      ref.read(askedInvoiceProvider.notifier).ask((workspaceId: item.businessId, invoiceId: invoice));
+    }
+    return unawaited(context.push(myFinancesRoute(workspaceId: item.businessId)));
+  }
   final location = switch (item.kind) {
     MeCalendarKind.booking => Routes.reservation(Uri.encodeComponent(item.id)),
     MeCalendarKind.teaching => Routes.sessionRosterOf(Uri.encodeComponent(item.id)),
+    MeCalendarKind.project when item.own => Routes.memberTime,
     MeCalendarKind.project => Routes.moneyProject(Uri.encodeComponent(item.id), tab: ProjectTab.work),
     MeCalendarKind.request || MeCalendarKind.decision => Routes.events,
     _ => null,
