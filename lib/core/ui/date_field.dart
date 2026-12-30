@@ -18,7 +18,6 @@ import '../l10n/context_l10n.dart';
 import '../shortcuts/app_shortcuts.dart';
 import '../shortcuts/shortcut_scope.dart';
 import '../time/clock.dart';
-import '../time/workspace_time.dart';
 import '../trace/trace_logger.dart';
 import 'adaptive/task_surface.dart';
 import 'app_date_picker.dart';
@@ -171,7 +170,7 @@ class _AppDateFieldState extends State<AppDateField> {
     DateTime now;
     try {
       // the day of the business, not the one of an instant written in UTC
-      now = WorkspaceTime.dateOf(ProviderScope.containerOf(
+      now = appFormatOf(context).wall(ProviderScope.containerOf(
         context,
         listen: false,
       ).read(clockProvider).now());
