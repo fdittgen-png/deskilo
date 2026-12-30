@@ -16,17 +16,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pdf/widgets.dart' as pw show Font;
 
 /// An hour of work called [id].
-ProjectEntry _time(String id, {int minutes = 60, String label = 'Design'}) => ProjectEntry(
+ProjectEntry _time(String id, {int minutes = 60, String label = 'Design', num? sell = 80}) => ProjectEntry(
   id: id,
   project: 'p-1',
   kind: ProjectKind.time,
   label: label,
   day: '2026-12-21',
   minutes: minutes,
-  sell: projectAmount(80),
+  sell: sell == null ? null : projectAmount(sell),
   costNet: projectAmount(40),
   supplier: 's-1',
-  state: ProjectEntryState.ready,
+  state: sell == null ? ProjectEntryState.notBillable : ProjectEntryState.ready,
 );
 
 /// The sheet of [entries] for a person who reads the costs or not.
@@ -84,6 +84,16 @@ void main() {
     ]);
     expect(own.table.rows.single, isNot(contains('s-1')));
     expect(own.table.rows.single, isNot(contains('6000c')));
+  });
+
+  test('hours without a price are printed with their cost, and with no price', () async {
+    final sheet = _sheet([_time('t-1', minutes: 90, sell: null)]);
+    expect(sheet.table.rows, [
+      ['2026-12-21', 'time', 'Design', '', '90min', '', '', '', 'notBillable', 's-1', '6000c', ''],
+    ]);
+    final page = (await _pages(sheet)).single;
+    expect(page, contains('(notBillable)'));
+    expect(RegExp(r'\(\d+c\)').allMatches(page), hasLength(1), reason: 'only the cost is an amount');
   });
 
   test('the PDF writes the head, every row and the totals, and repeats the headings and the number of the page', () async {
