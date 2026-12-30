@@ -78,6 +78,19 @@ mixin DemoBankTillCards on DemoBankTillDeposits, DemoBankLineEntries {
     }
   }
 
+  /// Writes [days], paid by [line] or taken back from it, where the books read them.
+  void _post(StoredBankLine line, List<TillCardDay> days) => money.cardsPaid.addAll([
+    for (final d in days)
+      (
+        id: d.matchId!,
+        tillId: d.tillId,
+        day: d.day,
+        cents: d.cents,
+        receivedOn: line.valueDate,
+        reference: line.reference,
+      ),
+  ]);
+
   @override
   Future<BankLineStatus?> matchTillCards(
     String lineId, {
@@ -119,6 +132,7 @@ mixin DemoBankTillCards on DemoBankTillDeposits, DemoBankLineEntries {
       rest -= take;
     }
     paid.sort((a, b) => a.day.compareTo(b.day));
+    _post(line, paid);
     return changeLine(
       lineId,
       (l) => l.copyWith(
@@ -140,6 +154,10 @@ mixin DemoBankTillCards on DemoBankTillDeposits, DemoBankLineEntries {
       demoBankRefuse(DkCode.dkb06, 'a closed period', detail: {'what': 'till_cards'});
     }
     _cardRequests[requestId] = asked;
+    _post(line, [
+      for (final d in line.tillMoney.cards.days)
+        TillCardDay(day: d.day, cents: -d.cents, tillId: d.tillId, till: d.till, matchId: newId('till-cards')),
+    ]);
     changeLine(
       lineId,
       (l) => l.copyWith(status: BankLineStatus.open, tillMoney: l.tillMoney.withCards(const BankTillCards())),

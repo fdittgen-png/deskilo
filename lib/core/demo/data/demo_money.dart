@@ -377,6 +377,9 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
   /// The costs and the income booked from movements of the bank, and their taking back, in the order they were written.
   final bankEntries = <BankEntryToPost>[];
 
+  /// The card sales of the till that movements of the bank paid, and their taking back, in the order they were written.
+  final cardsPaid = <DemoCardsPaid>[];
+
   /// The credits moved to another member: credit id → the credit that member got.
   final movedCredits = <String, String>{};
 
