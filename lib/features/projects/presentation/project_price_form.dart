@@ -72,10 +72,11 @@ Future<bool> askProjectPrice(
           requestId: requestId,
           saves: SavedTables(ref, const ['project_entries']),
           problem: (e) {
-            if (projectRefusalOf(e) case (field: RefusedField.sell, :final reason, digits: final most, entries: _)) {
+            if (projectRefusalOf(e) case (field: RefusedField.sell, reason: final said, digits: final most, entries: _)) {
+              final reason = ProjectAmountRefusal.of(said);
               refused = {_sell: _refusedText(l10n, reason, most ?? 0)};
               // somebody else gave it one: the page behind the form does not show it yet
-              if (reason == _unexpected) unawaited(savedTo(ref, const ['project_entries']));
+              if (reason == ProjectAmountRefusal.unexpected) unawaited(savedTo(ref, const ['project_entries']));
             }
             // the page behind the form still offers a project that somebody closed meanwhile
             if (projectClosed(e)) unawaited(savedTo(ref, const ['freelance_projects']));
@@ -100,14 +101,11 @@ Future<bool> askProjectPrice(
   );
 }
 
-/// The server's reason to refuse a price for time that has one.
-const _unexpected = 'unexpected';
-
 /// What stands at the field when the server refused the price for [reason]; it takes at most [digits] decimals.
-String _refusedText(AppLocalizations l10n, String reason, int digits) => switch (reason) {
-  'missing' => l10n.projectsRequired,
-  _unexpected => l10n.projectsPricedMeanwhile,
-  _ when ProjectAmountRefusal.of(reason) == ProjectAmountRefusal.tooLarge => l10n.projectsTooLarge,
+String _refusedText(AppLocalizations l10n, ProjectAmountRefusal reason, int digits) => switch (reason) {
+  ProjectAmountRefusal.missing => l10n.projectsRequired,
+  ProjectAmountRefusal.unexpected => l10n.projectsPricedMeanwhile,
+  ProjectAmountRefusal.tooLarge => l10n.projectsTooLarge,
   _ => projectProblemText(l10n, ProjectFieldProblem.amount, decimals: digits),
 };
 

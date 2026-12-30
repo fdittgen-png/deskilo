@@ -90,6 +90,12 @@ ExactDecimal _decimal(BigInt units, int scale) {
 enum ProjectAmountRefusal {
   notPositive('not_positive'),
   tooLarge('too_large'),
+
+  /// There is none, and one is needed.
+  missing('missing'),
+
+  /// What it was sent for has one already.
+  unexpected('unexpected'),
   precision('precision'),
   unknown('');
 
