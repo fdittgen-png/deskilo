@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 534,
-            "columns": 8664,
+            "tables": 538,
+            "columns": 8724,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1460
+            "foreignKeys": 1466
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "6a98a0b6b995687e4f47ab144c5c1e713f2c5f0d09e233810a21810251594a23",
+        "checksum": "251581916a63f1a411651373488f932830f7ab2285c303f681643b358cffd64a",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1526,
+        "schemaMarker": 1532,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -27387,6 +27387,138 @@
         },
         {
             "kind": "table",
+            "name": "counter_journal_tries",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "entry_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "tried_at",
+                    "type": "timestamp with time zone",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                }
+            ],
+            "comment": "The entries of the till journal a run could not sign, and when it last tried. An entry leaves this list when it is signed. It says whose turn is next and is no part of the journal.",
+            "indexes": [
+                {
+                    "name": "counter_journal_tries_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX counter_journal_tries_pkey ON public.counter_journal_tries USING btree (entry_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "counter_journal_tries_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "entry_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (entry_id)"
+                },
+                {
+                    "name": "counter_journal_tries_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "counter_mandatory_operations",
             "schema": "public",
             "columns": [
@@ -32744,6 +32876,13 @@
                     "type": "jsonb",
                     "notNull": false,
                     "position": 35
+                },
+                {
+                    "name": "close_tried_at",
+                    "type": "timestamp with time zone",
+                    "comment": "When a sweep last handed the transaction over to be closed at the security device; null when none did. It says whose turn is next and nothing about the transaction.",
+                    "notNull": false,
+                    "position": 36
                 }
             ],
             "indexes": [
@@ -118928,6 +119067,14 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 27
+                },
+                {
+                    "name": "employment_asked",
+                    "type": "boolean",
+                    "comment": "Marked once, for a room that was used before agreed prices stayed and was not charged because its practitioner was employed that day: its employment is still asked before it is charged. False for every other.",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 28
                 }
             ],
             "indexes": [
@@ -145974,6 +146121,688 @@
                 },
                 {
                     "name": "workspace_assets_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "workspace_clock_changes",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "revision",
+                    "type": "bigint",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "changed_at",
+                    "type": "timestamp with time zone",
+                    "default": "clock_timestamp()",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "changed_by",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 5
+                },
+                {
+                    "name": "chosen_before",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "chosen_after",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "runs",
+                    "type": "boolean",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                }
+            ],
+            "comment": "Who chose which date for a test business, and when in real time. Lines are only added.",
+            "indexes": [
+                {
+                    "name": "workspace_clock_changes_by",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX workspace_clock_changes_by ON public.workspace_clock_changes USING btree (changed_by)"
+                },
+                {
+                    "name": "workspace_clock_changes_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX workspace_clock_changes_pkey ON public.workspace_clock_changes USING btree (id)"
+                },
+                {
+                    "name": "workspace_clock_changes_workspace_id_revision_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX workspace_clock_changes_workspace_id_revision_key ON public.workspace_clock_changes USING btree (workspace_id, revision)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                },
+                {
+                    "name": "workspace_clock_changes_changed_by_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "changed_by"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (changed_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+                    "references": {
+                        "table": "users",
+                        "schema": "auth",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "workspace_clock_changes_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "workspace_clock_changes_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "workspace_clock_changes_workspace_id_revision_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "revision"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, revision)"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "workspace_clock_days",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "day",
+                    "type": "date",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "job",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "place",
+                    "type": "integer",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "business_at",
+                    "type": "timestamp with time zone",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "started_at",
+                    "type": "timestamp with time zone",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "finished_at",
+                    "type": "timestamp with time zone",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "outcome",
+                    "type": "text",
+                    "comment": "done; failed: the day stopped here; taken_back: it had run before the one that failed, and its work was undone with the day.",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "made",
+                    "type": "integer",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "code",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "message",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "tries",
+                    "type": "integer",
+                    "default": "1",
+                    "notNull": true,
+                    "position": 13
+                },
+                {
+                    "name": "counts",
+                    "type": "boolean",
+                    "comment": "The run that holds for this day. False: it was tried again later, or the date went back before this day; the line stays as the record.",
+                    "default": "true",
+                    "notNull": true,
+                    "position": 14
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 15
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 16
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 17
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 18
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 19
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 20
+                }
+            ],
+            "comment": "The jobs run for each day a chosen date went through: when in real time, for which moment of the business, with what result.",
+            "indexes": [
+                {
+                    "name": "workspace_clock_days_all",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX workspace_clock_days_all ON public.workspace_clock_days USING btree (workspace_id, day)"
+                },
+                {
+                    "name": "workspace_clock_days_one",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX workspace_clock_days_one ON public.workspace_clock_days USING btree (workspace_id, day, job) WHERE counts"
+                },
+                {
+                    "name": "workspace_clock_days_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX workspace_clock_days_pkey ON public.workspace_clock_days USING btree (id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                },
+                {
+                    "name": "workspace_clock_days_outcome_check",
+                    "type": "check",
+                    "columns": [
+                        "outcome"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((outcome = ANY (ARRAY['done'::text, 'failed'::text, 'taken_back'::text])))"
+                },
+                {
+                    "name": "workspace_clock_days_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "workspace_clock_days_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "workspace_clocks",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "chosen_at",
+                    "type": "timestamp with time zone",
+                    "comment": "The moment somebody chose; empty: the business has real time again.",
+                    "notNull": false,
+                    "position": 2
+                },
+                {
+                    "name": "stands_at",
+                    "type": "timestamp with time zone",
+                    "comment": "The moment the business stood on at moved_at: its days are run up to this one, never further.",
+                    "notNull": false,
+                    "position": 3
+                },
+                {
+                    "name": "moved_at",
+                    "type": "timestamp with time zone",
+                    "comment": "The real moment at which stands_at was reached; the clock goes on from here.",
+                    "default": "clock_timestamp()",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "arrived",
+                    "type": "boolean",
+                    "comment": "False while days between stands_at and chosen_at wait to be run.",
+                    "default": "true",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "runs",
+                    "type": "boolean",
+                    "comment": "The clock runs on at normal speed once it has arrived; otherwise it stands still inside its minute.",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "set_at",
+                    "type": "timestamp with time zone",
+                    "default": "clock_timestamp()",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "set_by",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "revision",
+                    "type": "bigint",
+                    "default": "1",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                }
+            ],
+            "comment": "The chosen date and time of a test business. The row stays when real time comes back: it is the mark that the business stays a test.",
+            "indexes": [
+                {
+                    "name": "workspace_clocks_dated",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX workspace_clocks_dated ON public.workspace_clocks USING btree (workspace_id) WHERE (chosen_at IS NOT NULL)"
+                },
+                {
+                    "name": "workspace_clocks_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX workspace_clocks_pkey ON public.workspace_clocks USING btree (workspace_id)"
+                },
+                {
+                    "name": "workspace_clocks_set_by",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX workspace_clocks_set_by ON public.workspace_clocks USING btree (set_by)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                },
+                {
+                    "name": "workspace_clocks_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (workspace_id)"
+                },
+                {
+                    "name": "workspace_clocks_revision_check",
+                    "type": "check",
+                    "columns": [
+                        "revision"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((revision > 0))"
+                },
+                {
+                    "name": "workspace_clocks_set_by_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "set_by"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (set_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+                    "references": {
+                        "table": "users",
+                        "schema": "auth",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "workspace_clocks_whole",
+                    "type": "check",
+                    "columns": [
+                        "chosen_at",
+                        "stands_at",
+                        "arrived",
+                        "runs"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((((chosen_at IS NULL) = (stands_at IS NULL)) AND ((chosen_at IS NOT NULL) OR (arrived AND (NOT runs)))))"
+                },
+                {
+                    "name": "workspace_clocks_workspace_id_fkey",
                     "type": "foreign key",
                     "match": "SIMPLE",
                     "columns": [

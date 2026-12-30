@@ -223,7 +223,7 @@ class SupabaseStockConfigCommands implements StockConfigCommands {
   Future<List<StockVariant>> variants(String workspaceId, String itemId) async {
     final rows = await StockRpc(_client).rows('item_variants', () => _client
         .from('item_variants')
-        .select('id, price_cents, active, item_variant_values(dimension_id, value_id)')
+        .select('id, price_cents, active, item_variant_values(dimension_id, value_id), item_codes(code, kind, unit)')
         .eq('workspace_id', workspaceId)
         .eq('item_id', itemId)
         .order('canonical', ascending: true)
@@ -256,6 +256,9 @@ class SupabaseStockConfigCommands implements StockConfigCommands {
             priceCents: r.intOrNull('price_cents'),
             active: r.boolOr('active', fallback: true),
             label: labelOf(values),
+            // the one of the item's own unit first: it is the code in the line of the variant
+            codes: [for (final c in r.list('item_codes')) StockCodeDraft.fromJson(c)]
+              ..sort((a, b) => '${a.unit ?? ''} ${a.code}'.compareTo('${b.unit ?? ''} ${b.code}')),
           );
         }(),
     ];
