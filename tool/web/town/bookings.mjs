@@ -62,7 +62,7 @@ async function openDesk(app, t, at) {
   return !(await app.words()).some((words) => words.startsWith('button: ' + t('planUntilLabel'))); // the form of a new booking asks for its end
 }
 
-/** Fills in the form of a new booking from [start] to [end] and reserves. */
+/** Fills in the form of a desk from [start] to [end] and reserves it. */
 async function reserveFrom(app, t, start, end) {
   for (const [label, time] of [['planFromLabel', start], ['planUntilLabel', end]]) {
     if ((await app.words()).some((words) => words.startsWith('button: ' + t(label)) && words.endsWith(time))) continue;
@@ -121,13 +121,25 @@ export async function reserveRoom(context, { line, plan }) {
   const { t } = context, room = line.resources, floor = roomIn(plan, line);
   const owner = await ownerOf(context, plan);
   await context.book.once(line.id, {
-    look: async () => { throw new Error(line.id + ': it is not known whether "' + room + '" is reserved; look by hand'); },
+    look: async () => null, // the app refuses the same room twice at one time, and the run stops there
     act: () => owner.step('reserves "' + room + '" from ' + line.start + ' to ' + line.end, async (app) => {
       await listPlaces(app, t, floor);
+      // the form behind the sheet of a room begins with the time that stands over the list; the sheet itself names the present
+      for (const [nth, time] of [line.start, line.end].entries()) {
+        const shown = (await app.words()).map((words) => /^button: (\d\d:\d\d)$/.exec(words)?.[1]).filter(Boolean)[nth];
+        if (shown === time) continue;
+        await app.tap(shown, { exact: true });
+        await app.idle();
+        await pickTime(app, minuteOf(time));
+        await app.idle();
+      }
       await app.tap(room);
+      await app.tap(t('shellReserveButton'), { exact: true, nth: -1 });
       await app.idle();
-      await app.sleep(800);
-      await reserveFrom(app, t, line.start, line.end);
+      const said = (await app.words()).filter((words) => /^button: .*\d\d:\d\d$/.test(words));
+      for (const time of [line.start, line.end]) if (!said.some((words) => words.endsWith(time))) throw new Error('the form does not say ' + time + ' but ' + said.join(', '));
+      await app.tap(t('shellReserveButton'), { exact: true, nth: -1 });
+      await app.idle();
       await app.see(room);
       await app.idle();
       return { room, from: line.start, to: line.end };

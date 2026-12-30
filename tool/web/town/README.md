@@ -27,7 +27,7 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
   A stopped run goes on there. A step whose end is not known is looked for on the screen first.
 - **guard.mjs** asks the page after every change of business: the name ends in " UAT", the app marks the business as a test
   one, and the server is this machine. The first no ends the run.
-- **windows.mjs** gives each person a window of their own, two at most at once, and closes it when they are
+- **windows.mjs** gives each person a window of their own, in the time zone of the town, two at most at once, and closes it when they are
   done, in a browser with a profile of its own that reaches no other machine.
 - **setup.mjs** makes the accounts, the businesses and their functions, and chooses their date. The plan says what each
   business is; its shape stands at the top of the file.
@@ -37,9 +37,16 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
 - **places.mjs** draws the floors, rooms and desks of the plan in the editor of the app, each desk with one seat.
 - **bookings.mjs** has the members reserve a desk for the hours of their check-in and come in at it, each in a window of their own.
   A day with a check-in is lived at the time of the first one (**moments.mjs**): the app takes nobody in much earlier. Leaving
-  is no step: the app ends the stay with the booking. Half-days of a pass have no way: the app counts a whole day in one booking as one.
+  is no step: the app ends the stay with the booking. The owner reserves a room that is booked as one in their own name for
+  whoever hires it, since a booking is for a member; the plan names "featureLevelBooking" among the functions then. Half-days of a pass have no way: the app counts a whole day in one booking as one.
 - **rules.mjs** lets the members book ("membersBook") and says how a business asks for its money: the days to pay, the series of its credit notes, when reminders
   are due, and the passes it sells.
+- **openings.mjs** closes the business on the public holidays of its year ("holidays" in the rules) and says what may happen
+  outside the opening hours ("evenings": "Free"). The app leaves out the holidays of a month with a bill: a business that
+  was set up without them gets 1 January by hand, on that day at noon.
+- **plans.mjs** compares the half-days of a member's plan for the month, on the member's own page, with the days of the file.
+- **tabs.mjs** puts what a member takes now and pays later on their month, for the amount of the file; the app takes it from
+  the stock, and **stock.mjs** compares what is left at the end of the day.
 - **days.mjs** lives the days in order, one business after the other, and counts the kinds of line that have no way yet;
   **acts.mjs** holds the way of each kind, and says for which of its lines there is one.
 - **trade.mjs** orders goods, takes them in, records and approves the bills, issues invoices, and reads the payments of a
@@ -55,8 +62,9 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
   the whole month. Who joins later gets theirs as the last part of joining.
 - **compare.mjs** reads at the end of each day what the business invoiced and received in the month so far, what its
   customers owe and what it owes its suppliers, and compares it with the lines that are done; a line without a way is
-  named beside the figures. No page says how much is on a bank account, so that figure is not compared.
-- **stock.mjs** compares what is left of an item once the sales of the day are done.
+  named beside the figures. `town.mjs against SCENARIO --only CO --from DAY --to DAY` prints the figures of the file beside
+  those of the lines done and needs no server. No page says how much is on a bank account, so that figure is not compared.
+- **stock.mjs** compares what is left of an item once the sales and the tabs of the day are done.
 - **hours.mjs** makes the projects with their teams and records the hours of each person on them. A project needs a
   customer, so work for the business itself is kept on one whose customer is the business. Its hours have no way yet: neither the
   page of a project nor the page of the member's own time takes any without a rate above zero.
