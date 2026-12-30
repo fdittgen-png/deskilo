@@ -11,6 +11,9 @@ import '../demo_money.dart';
 /// reversal and the right one a new credit in the same month; a credit is
 /// moved once, and the same request id answers the same move.
 class DemoCreditMoves implements CreditMoveRepository {
+  /// How the id of every reversal starts: a month states neither the credit that moved nor the charge that takes it back.
+  static const reversalPrefix = 'demo-move-reversal-';
+
   DemoCreditMoves(this._m);
 
   final DemoMoney _m;
@@ -57,7 +60,7 @@ class DemoCreditMoves implements CreditMoveRepository {
     await _m.onPaymentBack?.call(creditId);
     final n = _done.length + 1;
     final reversal = credit.copyWith(
-      id: 'demo-move-reversal-$n',
+      id: '$reversalPrefix$n',
       kind: LedgerKind.charge,
       category: LedgerCategory.adjustment,
       amountCents: credit.amountCents.abs(),

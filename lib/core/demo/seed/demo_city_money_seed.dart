@@ -222,6 +222,7 @@ class _CityMoney {
           ),
           if (bookedHours > 0)
             InvoiceLine(
+              kind: 'service',
               label: 'Workspace use · $bookedHours hours at \$8/hour',
               quantity: bookedHours,
               amountCents: usage,
@@ -229,6 +230,7 @@ class _CityMoney {
             ),
           for (final rental in rentals)
             InvoiceLine(
+              kind: 'service',
               label:
                   'Exclusive monthly hire · ${workspace.sites.where((s) => s.id == rental.siteId).firstOrNull?.name ?? rental.siteId}',
               amountCents: 500000,
@@ -237,6 +239,7 @@ class _CityMoney {
           for (final (label, quantity, unit) in sales)
             if (quantity > 0)
               InvoiceLine(
+                kind: 'service',
                 label: label,
                 quantity: quantity,
                 amountCents: quantity * unit,
@@ -281,7 +284,12 @@ class _CityMoney {
       memberId: member.id,
       period: period,
       charge: charge,
-      extra: supplies + usage + rentals.length * 500000,
+      extras: [
+        if (bookedHours > 0) ('Workspace use · $bookedHours hours', usage),
+        for (final _ in rentals) ('Exclusive monthly hire', 500000),
+        for (final (label, quantity, unit) in sales)
+          if (quantity > 0) (label, quantity * unit),
+      ],
       amount: amount,
       issued: issued,
       paid: paid,
@@ -295,7 +303,7 @@ class _CityMoney {
       String memberId,
       String period,
       int charge,
-      int extra,
+      List<(String, int)> extras,
       int amount,
       DateTime issued,
       DateTime paid,
@@ -308,7 +316,7 @@ class _CityMoney {
       :memberId,
       :period,
       :charge,
-      :extra,
+      :extras,
       :amount,
       :issued,
       :paid,
@@ -326,15 +334,16 @@ class _CityMoney {
         createdAt: issued,
       ),
     );
-    if (extra > 0) {
+    // One charge for each line, as the invoice states them: what an invoice holds is told line by line.
+    for (final (i, (what, extra)) in extras.indexed) {
       money.ledger.add(
         LedgerEntry(
-          id: '$id-services',
+          id: '$id-services-$i',
           memberId: memberId,
           kind: LedgerKind.charge,
           category: LedgerCategory.service,
           amountCents: extra,
-          description: 'Workspace use and services',
+          description: what,
           period: period,
           createdAt: issued,
         ),

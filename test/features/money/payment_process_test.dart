@@ -197,7 +197,10 @@ void main() {
       'an open credit note (#508) reads "the workspace owes you" and the '
       'month is NOT outstanding for the member', (tester) async {
     final money = DemoMoney();
-    money.invoices.add(_invoice('cn', totalCents: -800));
+    // A document of the whole month states its lines: nothing of the month is left beside it.
+    money.invoices.add(
+      _invoice('cn', totalCents: -800).copyWith(lines: money.derivedLines('member-1', kTestPeriod)),
+    );
     await pumpMoney(tester, money: money);
 
     await tester.scrollUntilVisible(

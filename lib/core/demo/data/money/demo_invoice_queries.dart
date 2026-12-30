@@ -12,6 +12,7 @@ import '../demo_member_months.dart' show DemoLeftMonth;
 import '../demo_money.dart';
 import 'demo_book_matches.dart' show demoInvoiceInstalments;
 import 'demo_buyers.dart';
+import 'demo_credit_moves.dart' show DemoCreditMoves;
 import 'demo_member_statement.dart';
 import 'demo_waiting_match.dart';
 
@@ -182,15 +183,15 @@ class DemoInvoiceQueries implements InvoiceQueries {
     required String requestId,
   }) => _outcome(workspaceId, requestId);
 
-  /// The month's line of a ledger [entry]; a [rental] and a package are services by what they are, and the ledger names no
-  /// article for any other charge.
+  /// The month's line of a ledger [entry], a credit with what no invoice used of it; a [rental] and a package are services
+  /// by what they are, and the ledger names no article for any other charge.
   InvoiceLine _ledgerLine(LedgerEntry entry, {required bool rental}) {
     final credit = entry.kind == LedgerKind.credit;
     return InvoiceLine(
       kind: entry.category.name,
       label: entry.description,
       // credits net against the charges: the total is what is still owed
-      amountCents: credit ? -entry.amountCents : entry.amountCents,
+      amountCents: credit ? -_m.remainingOf(entry) : entry.amountCents,
       sells: !credit && (rental || entry.category == LedgerCategory.package) ? 'service' : '',
     );
   }
@@ -198,7 +199,8 @@ class DemoInvoiceQueries implements InvoiceQueries {
   /// Mirrors invoice_lines_for (0062): positions derive EXCLUSIVELY
   /// from the period's statement + confirmed ledger charges — nothing
   /// is accepted from the caller. #4833 -- from the member's OWN statement
-  /// where the session computes one, never a statement of the test fake.
+  /// where the session computes one, never a statement of the test fake. As on the server, a credit that invoices used up is
+  /// no line, nor one that went to another member.
   List<InvoiceLine> derivedLines(String memberId, String period) {
     final source = _m.accountQueries.statementSource;
     final s =
@@ -248,6 +250,9 @@ class DemoInvoiceQueries implements InvoiceQueries {
       for (final entry in _m.ledger.followedBy(rentals))
         if (entry.memberId == memberId &&
             entry.period == period &&
+            !_m.movedCredits.containsKey(entry.id) &&
+            !entry.id.startsWith(DemoCreditMoves.reversalPrefix) &&
+            (entry.kind != LedgerKind.credit || _m.remainingOf(entry) > 0) &&
             ((entry.kind == LedgerKind.charge &&
                     (entry.category == LedgerCategory.service ||
                         entry.category == LedgerCategory.package ||

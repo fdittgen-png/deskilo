@@ -131,6 +131,7 @@ void seedDemoHistoryBookings(
 ) {
   final window = plan.seats.first.id;
   final today = demoDateOf(now); // #2327 — the space's calendar
+  final lastMonth = DateTime(today.year, today.month - 1);
   final closed = {
     for (final c in workspaces.closureDays)
       DateTime(c.day.year, c.day.month, c.day.day),
@@ -162,7 +163,9 @@ void seedDemoHistoryBookings(
         Reservation(
           id: 'demo-h-${regular.memberId}-${day.year}-${day.month}-${day.day}',
           workspaceId: 'ws-1',
-          seatId: _seatOf(regular.memberId, window),
+          // The invoices of the months gone by state the plan alone, so Ada then took the desk that asks no extra price. Last
+          // month she had the window, whose extra price no invoice states yet.
+          seatId: day.isBefore(lastMonth) && regular.memberId == 'member-1' ? 'demo-seat-1' : _seatOf(regular.memberId, window),
           memberId: regular.memberId,
           startsAt: starts,
           endsAt: ends,
