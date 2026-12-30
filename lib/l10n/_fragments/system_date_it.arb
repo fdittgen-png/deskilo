@@ -12,7 +12,7 @@
   "refusalClockMissing": "Quest’ora non esiste in quel giorno perché l’orologio va avanti. Ne scelga un’altra.",
   "refusalClockTwice": "Quest’ora c’è due volte in quel giorno perché l’orologio va indietro. Indichi se è la prima o la seconda.",
   "refusalClockNoDate": "Scelga una data e un’ora.",
-  "refusalClockOutside": "Questa attività ha una data scelta, quindi nulla va alle autorità o alla contabilità. Torni prima all’ora reale.",
+  "refusalClockOutside": "Questa attività ha una data scelta, quindi nulla va alle autorità, alla contabilità o ai fornitori di pagamento. Torni prima all’ora reale.",
   "refusalClockStopped": "Un’operazione del giorno si è fermata. L’elenco dei giorni dice quale.",
   "instanceJobNameClockDays": "Eseguire il nuovo giorno delle attività di prova con l’orologio in funzione",
   "systemDatePageTitle": "Data e ora di questa azienda di prova",
@@ -69,5 +69,10 @@
   "systemDateWhyInvoice": "In una fattura di questo giorno mancano dati. L’elenco delle fatture non emesse da sole li indica. Li completi, poi riprovi il giorno.",
   "systemDateWhyRule": "Una regola dell’app ha rifiutato ciò che l’attività voleva scrivere. Guardi che cosa scade quel giorno, lo modifichi, poi riprovi il giorno.",
   "systemDateWhyFault": "È un errore del server, non dei suoi dati. Riprovi il giorno; se si ferma ancora, dia il codice all’assistenza.",
-  "systemDateWillBefore": "Per i giorni prima della creazione dell’attività, gli elenchi restano vuoti e le cifre non mostrano nulla o zero."
+  "systemDateWillBefore": "Per i giorni prima della creazione dell’attività, gli elenchi restano vuoti e le cifre non mostrano nulla o zero.",
+  "systemDateWasChangedBy": "Cambiata il {moment}, ora reale, da {name}",
+  "systemDateWasChangedByGone": "Cambiata il {moment}, ora reale, da una persona che ora non è in questa attività",
+  "systemDateReallyMade": "Creato in realtà il {moment}",
+  "systemDateStuck": "Attività di prova con un giorno bloccato",
+  "systemDateResetAsk": "Riportare questa attività all’ora reale? Ciò che è stato creato alla data scelta resta."
 }

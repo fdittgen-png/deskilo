@@ -150,6 +150,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage.excluded('/installation/assistants', ProtectedSurface.operator, title: 'instanceTitle'),
   RouteCoverage.excluded('/installation/settings', ProtectedSurface.operator, title: 'settingsPlatformTitle'),
   RouteCoverage.excluded('/installation/diagnostics', ProtectedSurface.operator, title: 'diagnosticsTitle'),
+  RouteCoverage.excluded('/settings/system-date/:business', ProtectedSurface.operator, record: RecordKind.organisation),
   RouteCoverage.excluded('/settings/assistants', ProtectedSurface.provider, title: 'mcpPolicyTitle'),
   RouteCoverage.excluded('/settings/assistant-setup', ProtectedSurface.provider, title: 'assistantSetupTitle'),
   RouteCoverage.excluded('/kiosk-gate', ProtectedSurface.authentication, title: 'kioskGateTitle'),

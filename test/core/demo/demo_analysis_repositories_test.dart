@@ -256,6 +256,7 @@ DemoCostKpiRepository _costs({
   sources: (
     purchases: purchases ?? _purchases(),
     invoices: _invoices,
+    till: () => null,
     assets: FakeWorkspaceAssetRepository(
       assets: const [
         WorkspaceAsset(

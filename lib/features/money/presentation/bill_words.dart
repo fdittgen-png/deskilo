@@ -4,6 +4,7 @@
 import '../../../l10n/app_localizations.dart';
 import '../domain/report_data_bill.dart';
 import '../domain/statement.dart';
+import 'widgets/month_parts_note.dart' show monthPartWords;
 
 /// The words in the rows of the bill of [statement], from [l10n].
 BillWords billWordsOf(AppLocalizations l10n, Statement statement) => BillWords(
@@ -25,5 +26,6 @@ BillWords billWordsOf(AppLocalizations l10n, Statement statement) => BillWords(
       outstanding: l10n.billOutstanding,
       unverified: l10n.invoiceStatusUnverified,
       incomplete: l10n.billBalanceIncomplete,
+      part: (kind, amount) => monthPartWords(l10n, kind, amount),
       onInvoice: l10n.billOnInvoiceNumber('{number}'),
     );

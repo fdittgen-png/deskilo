@@ -62,6 +62,7 @@ const _kindLabels = {
   PostingKind.tillPayment: 'Encaissement en caisse',
   PostingKind.tillPaymentReversed: 'Encaissement en caisse annulé',
   PostingKind.tillDeposit: 'Remise d’espèces en banque',
+  PostingKind.tillCards: 'Encaissements par carte en banque',
 };
 
 /// CompAuxLib of what is sold at the till to customers nobody names.

@@ -222,6 +222,8 @@ const List<RouteRule> routeRules = [
   RouteRule('/installation/assistants', RouteClass.nativeAccount),
   RouteRule('/installation/settings', RouteClass.nativeAccount, measure: PageMeasure.work),
   RouteRule('/installation/diagnostics', RouteClass.nativeAccount, measure: PageMeasure.reading), // #4731: lists to read
+  // reached from there: whoever runs the installation need not belong to any business
+  RouteRule('/settings/system-date/:business', RouteClass.nativeAccount, measure: PageMeasure.form),
   RouteRule('/settings/assistants', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form),
   RouteRule('/settings/assistant-setup', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form),
   // #3603 — workspace routes for authorization, the kiosk's own chrome.

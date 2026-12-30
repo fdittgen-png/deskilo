@@ -425,11 +425,7 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('purchase_supplier_credits'),
   // The money a supplier paid back for it.
   ExportSource.everyColumn('purchase_supplier_refunds'),
-  // The money of the till: what arrived at the bank, and the bills it paid.
-  ExportSource.everyColumn('till_deposit_matches'),
-  ExportSource.everyColumn('till_bill_payments'),
-  // The limits for small businesses somebody confirmed to be passed only because the till counts.
-  ExportSource.everyColumn('small_business_till_told'),
+  ...workspaceTillExportSources,
   // The date a test business stands on, who chose which one, and which jobs ran for its days.
   ExportSource.everyColumn('workspace_clocks'),
   ExportSource.everyColumn('workspace_clock_changes'),

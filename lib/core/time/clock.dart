@@ -111,6 +111,10 @@ final datedBusinessesProvider = Provider<Map<String, BusinessMoment>>((ref) => c
 /// installs it.
 final businessHadDateProvider = Provider<bool>((ref) => false, name: 'businessHadDateProvider');
 
+/// Whether the time of the selected business is known, or cannot be read; false while a test business still loads its date. The app
+/// installs it.
+final businessTimeKnownProvider = Provider<bool>((ref) => true, name: 'businessTimeKnownProvider');
+
 /// The present moment of any business of the person, for a list whose lines belong to several: the date chosen for it, else real time.
 final nowOfProvider = Provider<DateTime Function(String businessId)>((ref) {
   final real = ref.watch(realClockProvider), dated = ref.watch(datedBusinessesProvider);

@@ -16,6 +16,7 @@
 // `status`) and "List all balance transactions" (`payout`, `type`,
 // `has_more`/`starting_after`) -- field names as documented, not verified
 // against a live account.
+import { chosenDateStop } from "../_shared/chosen_date.ts";
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { tookLate } from "../_shared/late_payment.ts";
 import { describeError, logLine } from "../_shared/log.ts";
@@ -131,6 +132,8 @@ export async function handlePayout(
     logLine("error", FN, "payout_malformed_payout_ignoring");
     return new Response("ok", { status: 200 });
   }
+  // With a chosen date a live key asks nobody and nothing is recorded; Stripe sends the payout again.
+  if (await chosenDateStop(FN, admin, workspaceId, "stripe")) return new Response("chosen_date", { status: 503 });
   if (await tookLate(admin, FN, { provider: "stripe", number: payoutId, kind: "payout", workspace: workspaceId })) {
     return new Response("ok", { status: 200 });
   }

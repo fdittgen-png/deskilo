@@ -520,14 +520,16 @@ String _$invoiceRemindersHash() => r'308d2754d4fd20612e6a98fc81cc5b75b772a35e';
 
 /// Whether this workspace can SEND an e-invoice (0073) — the affordance
 /// only shows when the owner has configured a platform and the function is
-/// deployed.
+/// deployed. The function is not asked where the database says that no
+/// platform is stored: sending is off then, and it could only say the same.
 
 @ProviderFor(eInvoiceGateway)
 final eInvoiceGatewayProvider = EInvoiceGatewayProvider._();
 
 /// Whether this workspace can SEND an e-invoice (0073) — the affordance
 /// only shows when the owner has configured a platform and the function is
-/// deployed.
+/// deployed. The function is not asked where the database says that no
+/// platform is stored: sending is off then, and it could only say the same.
 
 final class EInvoiceGatewayProvider
     extends
@@ -541,7 +543,8 @@ final class EInvoiceGatewayProvider
         $FutureProvider<EInvoiceGatewayConfig> {
   /// Whether this workspace can SEND an e-invoice (0073) — the affordance
   /// only shows when the owner has configured a platform and the function is
-  /// deployed.
+  /// deployed. The function is not asked where the database says that no
+  /// platform is stored: sending is off then, and it could only say the same.
   EInvoiceGatewayProvider._()
     : super(
         from: null,
@@ -568,7 +571,7 @@ final class EInvoiceGatewayProvider
   }
 }
 
-String _$eInvoiceGatewayHash() => r'798ec8f0c69dae6531dffcfe2432a4d65cc025e6';
+String _$eInvoiceGatewayHash() => r'f7f43d64776fe2e5258426c11c377e1c3b972639';
 
 /// The owner-visible state of the platform credentials (0071): non-secret
 /// fields plus the NAMES of the secrets that are set.

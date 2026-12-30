@@ -1,0 +1,55 @@
+{
+  "@@locale": "en",
+  "biSalesWithTill": "The sales in it are the invoices and the sales at the till, less corrections. An invoice paid at the till counts once, as the invoice.",
+  "@biSalesWithTill": {
+    "description": "Under how the sales less costs are counted on the analysis page: which sales are in the figure, for a business that sells at a till"
+  },
+  "biSalesInvoicesOnly": "The sales in it are the invoices only.",
+  "@biSalesInvoicesOnly": {
+    "description": "Under how the sales less costs are counted on the analysis page: only invoices are in the figure"
+  },
+  "biSalesTillCurrency": "A receipt of the till is in another currency; amounts in different currencies are not added, so none is shown.",
+  "@biSalesTillCurrency": {
+    "description": "Why the sales less costs have no amount: a receipt of the till is in another currency"
+  },
+  "biSalesTillLines": "The lines of a receipt of the till are missing or do not make up its total. What was sold without tax cannot be read from it, so no amount is shown.",
+  "@biSalesTillLines": {
+    "description": "Why the sales less costs have no amount: the lines of a till receipt cannot give what was sold without tax"
+  },
+  "biEstimateInvoicesOnly": "{estimate} Drawn from invoices only.",
+  "@biEstimateInvoicesOnly": {
+    "description": "A sentence behind an estimate of a money figure: it is worked out from invoices alone; estimate is the sentence of the estimate, already worded",
+    "placeholders": {
+      "estimate": {
+        "type": "String"
+      }
+    }
+  },
+  "biEstimateWithTill": "{estimate} Drawn from the invoices and the sales at the till.",
+  "@biEstimateWithTill": {
+    "description": "A sentence behind an estimate of a money figure: it is worked out from invoices and the sales at the till; estimate is the sentence of the estimate, already worded",
+    "placeholders": {
+      "estimate": {
+        "type": "String"
+      }
+    }
+  },
+  "biPaceInvoicesOnly": "{change} (invoices only)",
+  "@biPaceInvoicesOnly": {
+    "description": "On an overview tile, behind a comparison that is an estimate while the month runs; change is that comparison, already worded",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "biPaceWithTill": "{change} (invoices and till)",
+  "@biPaceWithTill": {
+    "description": "On an overview tile, behind a comparison that is an estimate while the month runs; change is that comparison, already worded",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  }
+}

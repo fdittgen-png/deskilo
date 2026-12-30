@@ -16,12 +16,27 @@ import 'tse_signed_command.dart';
 const String counterTillSessionsTable = 'counter_till_sessions';
 
 class SupabaseTillDrawer implements TillDrawerPort {
-  SupabaseTillDrawer(this._client, {this.release});
+  SupabaseTillDrawer(this._client, {this.release, this.signsSales});
 
   final SupabaseClient _client;
 
   /// #4932 -- the release this app runs: a session opens for it, and keeps it.
   final Future<String> Function()? release;
+
+  /// Whether the tills of a business may hold sales for the signing service. True as long as nobody knows better: an
+  /// open transaction nobody cancels is worse than one call too many.
+  final bool Function(String workspaceId)? signsSales;
+
+  /// Whether a close in [workspaceId] is followed by the sweep. An answer that fails counts as unknown, so it is: the
+  /// session is closed by then, and a failure here must not read as a failed close.
+  bool _sweepsAfterClose(String workspaceId) {
+    try {
+      return signsSales?.call(workspaceId) ?? true;
+    } on Object catch (e, stack) {
+      TraceLogger.instance.warn('money', 'whether the till signs its sales was not known', error: e, stackTrace: stack);
+      return true;
+    }
+  }
 
   Future<Object?> _call(String fn, Map<String, Object?> params) async {
     try {
@@ -151,7 +166,7 @@ class SupabaseTillDrawer implements TillDrawerPort {
       DrawerCash.fromJson(await _call('counter_session_expected_v1', {'p_workspace_id': workspaceId, 'p_session_id': sessionId}));
 
   /// #4931 -- the close marks a German sale left as a draft for its TSE cancellation; the sweep then closes it at the TSE
-  /// without holding up the close.
+  /// without holding up the close. A business that signs no sales is not swept ([signsSales]).
   @override
   Future<DrawerClosed> closeSession(String workspaceId, {required String requestId, required String sessionId, required DrawerCount count, String? approvalId}) async {
     final closed = DrawerClosed.fromJson(await _call('counter_session_close_v1', {
@@ -169,7 +184,7 @@ class SupabaseTillDrawer implements TillDrawerPort {
           'p_unsent_minor': unsent.minor,
         },
       }));
-    unawaited(sweepTse(_client, workspaceId));
+    if (_sweepsAfterClose(workspaceId)) unawaited(sweepTse(_client, workspaceId));
     return closed;
   }
 

@@ -15,11 +15,13 @@ import '../../../events/presentation/widgets/event_validation_trail.dart';
 import '../../../workspace/domain/payment_instructions.dart';
 import '../../domain/bill_sections.dart';
 import '../../domain/money_face.dart';
+import '../../domain/month_parts.dart';
 import '../../domain/statement.dart';
 import '../invoice_status.dart';
 import 'bill_invoiced_card.dart';
 import 'bill_view_cards.dart';
 import 'how_to_pay_tiles.dart';
+import 'month_parts_note.dart';
 
 
 /// The structured monthly bill (#132, ADR 0008): subscription, consumed
@@ -166,10 +168,10 @@ class BillView extends StatelessWidget {
       ),
   ];
 
-  /// What the member still has to pay for this month: the invoice
-  /// remainder once a document covers it, the ledger deficit before.
+  /// What the member still has to pay for this month, the amount the
+  /// balance states: 0 while it is not known, so nothing is asked for.
   int get _owedCents {
-    final balance = monthBalanceCents(statement.balanceCents, settlement);
+    final balance = monthBalanceCents(statement.balanceCents, settlement) ?? 0;
     return balance < 0 ? -balance : 0;
   }
 }
@@ -356,8 +358,8 @@ class _BalanceFooter extends StatelessWidget {
     required this.money, this.prominent = false,
   });
   final Statement statement;
-  /// When set, the invoice decides settled/outstanding and the amount
-  /// shown is its remainder — not the month's ledger arithmetic (#510).
+  /// When set, the month's documents and what none of them holds decide
+  /// the amount — not the month's ledger arithmetic (#510).
   final PeriodSettlement? settlement;
   final String Function(int cents) money;
   final bool prominent;
@@ -369,9 +371,9 @@ class _BalanceFooter extends StatelessWidget {
     // owes. An open credit note reads as a positive balance — money the
     // workspace owes back — and never as outstanding.
     final balanceCents = monthBalanceCents(statement.balanceCents, settlement);
-    final isSettled = balanceCents >= 0;
+    final isSettled = balanceCents != null && balanceCents >= 0;
     // #4959 -- a document awaiting verification: the figure leaves out what it owes, so it never reads settled.
-    final incomplete = monthCoverageIncomplete(settlement);
+    final incomplete = balanceCents == null || monthCoverageIncomplete(settlement);
     final color = incomplete ? scheme.onSurfaceVariant : isSettled ? scheme.primary : scheme.error;
     final style = Theme.of(context)
         .textTheme
@@ -380,7 +382,8 @@ class _BalanceFooter extends StatelessWidget {
     final content = <Widget>[
             Text(l10n.bookReportBalance, style: prominent
                 ? Theme.of(context).textTheme.titleMedium : style),
-            ReadOnlyChip(
+            // An amount that could not be read stands in no state: the words below say why there is none.
+            if (balanceCents != null) ReadOnlyChip(
               label: incomplete ? l10n.invoiceStatusUnverified : isSettled ? (l10n.billSettled)
                   : (l10n.billOutstanding),
               compact: true,
@@ -389,7 +392,7 @@ class _BalanceFooter extends StatelessWidget {
                 side: BorderSide(color: color),
               ),
             ),
-            Text(money(balanceCents), style: prominent
+            Text(balanceCents == null ? '—' : money(balanceCents), style: prominent
                 ? Theme.of(context).textTheme.headlineSmall?.strong.copyWith(color: color)
                 : style),
     ];
@@ -401,15 +404,19 @@ class _BalanceFooter extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           if (prominent) ...[
             Wrap(spacing: AppSpacing.md, runSpacing: AppSpacing.sm,
-                crossAxisAlignment: WrapCrossAlignment.center, children: content.take(2).toList()),
+                crossAxisAlignment: WrapCrossAlignment.center, children: content.take(content.length - 1).toList()),
             const SizedBox(height: AppSpacing.md),
             content.last,
           ] else
             Wrap(spacing: AppSpacing.md, runSpacing: AppSpacing.sm,
                 crossAxisAlignment: WrapCrossAlignment.center, children: content),
-          if (incomplete) ...[
+          if (monthCoverageIncomplete(settlement)) ...[
             const SizedBox(height: AppSpacing.sm),
             Text(l10n.billBalanceIncomplete, key: const ValueKey('bill-balance-incomplete')),
+          ],
+          if (monthPartsOf(settlement).isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.sm),
+            MonthPartsNote(settlement: settlement, money: money),
           ],
         ]),
       ),

@@ -15,6 +15,7 @@
 // never settles: the RPC is only ever called with the provider's own
 // amount, in the intent's currency.
 
+import { chosenDateStop } from "../_shared/chosen_date.ts";
 import { env as readEnv, KEYS } from "../_shared/config.ts";
 import { attachableOrderId, isReversalEvent, orderIdOf, processesEvents } from "./event_rules.ts";
 import { paypalConfig, verifyMessage } from "./account.ts";
@@ -159,6 +160,8 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
     logLine("info", FN, "not_configured_for_workspace", { detail: intent.workspace_id });
     return respond("not_configured", 200);
   }
+  // With a chosen date a live key asks nobody; the provider sends its message again, and in real time it is taken.
+  if (await chosenDateStop(FN, admin, intent.workspace_id, "paypal")) return respond("chosen_date", 503);
 
   // Verify the transmission against PayPal before trusting anything. An
   // outage of the verifier is NOT a verification: 500, PayPal retries.
