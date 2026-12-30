@@ -116,12 +116,15 @@ void main() {
     s.one
       ..endpoints.clear()
       ..down = true;
-    await TraceLogger.instance.clear();
+    // heard, not cleared: the shared log may still owe a write to an earlier test of this process
+    final heard = <TraceEntry>[];
+    final hearing = TraceLogger.instance.added.listen(heard.add);
+    addTearDown(hearing.cancel);
     s.push.renew('fcm:second');
     await s.settle();
     expect(s.root.endpoints, {(s.root.member, 'fcm:second')});
     expect(s.two.endpoints, {(s.two.member, 'fcm:second')});
-    final written = TraceLogger.instance.entries.where((e) => e.area == 'push').map((e) => '${e.message} ${e.error}').join(' ');
+    final written = heard.where((e) => e.area == 'push').map((e) => '${e.message} ${e.error}').join(' ');
     expect(written, contains('push endpoint save failed'));
     for (final secret in [s.one.origin, 'one.example', s.one.endpoint.key, s.one.member, s.one.account, 'fcm:']) {
       expect(written, isNot(contains(secret)));
