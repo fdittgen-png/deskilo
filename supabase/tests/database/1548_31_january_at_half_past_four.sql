@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- 1547: 31 January at half past four in one test business. Two people work there on that day: a place is booked, an order delivered and
+-- 1548: 31 January at half past four in one test business. Two people work there on that day: a place is booked, an order delivered and
 -- invoiced, money taken, a job is due, the books are exported and read again. A linked business and one beside it keep real time. Then
 -- the date is given back, and what was written keeps its day. Rolled back.
 begin;
