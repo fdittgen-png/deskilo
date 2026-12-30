@@ -42,7 +42,8 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
   day in as one statement; a payment has a way only once the book knows the number of its invoice.
 - **till.mjs** opens the till with its float, sells what each table had and takes the card, counts the drawer, closes the
   day and compares its report with the sum of the scenario. "vat" in the plan changes the rate of what it sells on a day. The till has no commissioning: the app only warns.
-- **passes.mjs** sells a pass and, where it is paid on the same day, issues the bill of the running month for it.
+- **passes.mjs** sells a pass and, where it is paid on the same day, issues the bill of the running month for it. That
+  closes the month for whatever the member uses later; its header names the way that keeps the month open.
 - **fees.mjs** gives the bands of the fees their amounts and each member the share of the plan: the app gives whoever joins
   the whole month. Who joins later gets theirs as the last part of joining.
 - **compare.mjs** reads at the end of each day what the business invoiced and received in the month so far, what its

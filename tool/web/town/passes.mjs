@@ -2,7 +2,12 @@
 //
 // The passes of half-days that a business sells to its members. The app charges a pass on the bill of the month; one that
 // is paid on the day it is sold needs that bill at once, so the owner issues the bill of the running month. A month can
-// be billed only once: a second pass of the same person in one month could not be billed on its day.
+// be billed only once: a second pass of the same person in one month could not be billed on its day, and neither could
+// anything else they use later in the month.
+//
+// The way that leaves the month open, tried in a business of its own: sell the pass, read the payment in with the
+// statement of its day and leave it "To match", bill the month at its end with the pass and everything else, and then
+// match the payment, which settles its part and leaves the rest open. billPass does not go that way yet.
 import { open } from '../walk/ways.mjs';
 import { personCalled } from './people.mjs';
 import { ownerOf } from './standing.mjs';
