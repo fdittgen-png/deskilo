@@ -119,6 +119,8 @@ El espacio de demostración tiene tres tramos de tarifa, en euros y con el IVA i
 **Conviene saber**
 
 - Un precio de exceso de 0,00 significa que las medias jornadas adicionales no cuestan nada en pago por uso.
+- Un día se cuenta por el tiempo reservado en él. Usa dos medias jornadas cuando hay reservas que empiezan por la mañana y por la tarde, o cuando el tiempo reservado pasa de una mitad a la otra y es más largo que la mitad más larga de la jornada; si no, una. Con el horario habitual, de 08:30 a 17:30 usa dos medias jornadas y de 11:30 a 12:30, una.
+- Un espacio que ya funcionaba cuando su servidor recibió esta regla cuenta así desde el primer día del mes siguiente. Los meses anteriores conservan su extracto y su factura. Una reserva ya hecha para un mes posterior se mantiene, aunque el mes ya no quepa en el plan: puede acortarse, moverse o cancelarse en cualquier momento.
 - El extracto que ve un miembro muestra las mismas líneas: cuota, incluido, usado, adicional, exceso.
 - Los precios se muestran con el IVA incluido cuando el IVA está activado; el impuesto se extrae de ellos.
 - Si usted y un miembro acuerdan otras condiciones, véase la [negociación de precios](help:setup.money.negotiation).

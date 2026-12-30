@@ -575,6 +575,7 @@ void main() {
       expect(contextA!.calendar.timezone, 'Europe/Paris');
       expect(contextA.calendar.openWeekdays, [1, 2, 3, 4, 5]);
       expect(contextA.calendar.workHours.startMinutes, 8 * 60);
+      expect(contextA.calendar.halfDays.from, isNull, reason: 'a server that names no first day of the rule');
       expect(contextA.taxReference.set.issuesFor('FR'), isTrue);
       expect(contextA.taxReference.set.rows.single.source, 'inst-a');
       expect(await consumers(), '[1, 2, 3, 4, 5] 480 [closure-inst-a|12-25|closed at inst-a]');
@@ -584,10 +585,11 @@ void main() {
           reason: 'the legacy adapter is fed from the captured context');
 
       // W-B, same local workspace id, another zone, calendar and dataset.
-      rig.select(_ws('ws-1', 'America/New_York'), rig.b);
+      rig.select(_ws('ws-1', 'America/New_York').copyWith(wholeDayCountsTwoFrom: DateTime(2027, 3)), rig.b);
       final contextB = await settle(tester, rig.container.read(workspaceContextProvider.future));
       expect(contextB!.target.installationId, 'inst-b');
       expect(contextB.calendar.timezone, 'America/New_York');
+      expect(contextB.calendar.halfDays.from, DateTime(2027, 3));
       expect(contextB.calendar.openWeekdays, [1, 2, 3, 4, 5, 6]);
       expect(contextB.calendar.workHours.startMinutes, 7 * 60);
       expect(contextB.calendar.closures.single.reason, 'closed at inst-b');

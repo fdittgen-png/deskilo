@@ -9,7 +9,6 @@
 // Demo prices the accessories of a booked seat where the space has them, and
 // no other supplement. A month fully before the membership owes nothing.
 import 'package:deskilo/features/money/domain/statement.dart';
-import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -17,12 +16,17 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 // (latest.dart) would drop every link name, UTC among them, for every later reader of the app.
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../../time/half_day_rule.dart';
+import '../../../time/work_hours.dart';
+import '../../../time/workspace_calendar.dart';
 import '../../../time/zone_database.dart';
 import '../accessory_repository.dart';
 import '../credit_repository.dart';
 import '../demo_member_months.dart';
 import '../demo_money.dart';
 import '../reservation_repository.dart';
+import '../reservations/demo_reservations_domain.dart'
+    show CountedBooking, HalfDayCount, Reservation, ReservationStatus;
 import '../workspace_repository.dart';
 import 'demo_charge_fixture.dart';
 
@@ -44,33 +48,59 @@ typedef DemoStatementSource = ({
   DemoMemberMonths months,
 });
 
-/// The half-day boundary the server falls back to (`half_boundary_minutes`,
-/// 0109 #446): the Demo's spaces set no other.
-const _halfBoundaryMinutes = 12 * 60;
-
 /// Whether every one of [features] is on in the space [workspaceId]: on unless it was turned off.
 bool _switchedOn(FakeWorkspaceRepository workspaces, String workspaceId, List<String> features) {
   final flags = workspaces.workspaces.where((w) => w.id == workspaceId).firstOrNull?.featureFlags ?? const {};
   return features.every((f) => flags[f] != false);
 }
 
-/// What the active accessories of the seats in [held] cost: each seat once per half-day it was used, as member_statement
-/// counts them; nothing where the space keeps no [registry]
-/// or has the supplements switched off.
-int _accessoryCents(FakeWorkspaceRepository workspaces, FakeAccessoryRepository? registry, String workspaceId,
-    Iterable<(Reservation, tz.TZDateTime)> held) {
+/// What the count needs of a space, as it was when the Demo was built.
+typedef _Built = ({String id, String timezone, DateTime? countsTwoFrom});
+
+/// How the space [built] counts half-days, by its own hours and rules as they are now; as it was built while it stands in
+/// no list yet. A demonstration has the rule from its beginning, unless its space names a day.
+HalfDayCount _countOf(FakeWorkspaceRepository workspaces, _Built built) {
+  final workspaceId = built.id;
+  final workspace = workspaces.workspaces.where((w) => w.id == workspaceId).firstOrNull;
+  return HalfDayCount(
+    calendar: WorkspaceCalendar(
+      timezone: workspace?.timezone ?? built.timezone,
+      openWeekdays: workspaces.openWeekdays[workspaceId] ?? const [1, 2, 3, 4, 5],
+      workHours: workspaces.workHours[workspaceId] ?? WorkHours.defaults,
+      closures: const [],
+      wholeDayCountsTwoFrom:
+          (workspace == null ? built.countsTwoFrom : workspace.wholeDayCountsTwoFrom) ?? HalfDayRule.sinceEver,
+    ),
+    byTheHour: workspaces.bookingGranularities[workspaceId]?.isByTheHour ?? false,
+    outsideIsFree: workspaces.bookingPolicies[workspaceId]?.outsideHoursMode.isFree ?? false,
+  );
+}
+
+/// The half-days of the month [period] the bookings [some] use, judged [among] all the person holds.
+int _halfDaysIn(HalfDayCount count, String period, Iterable<CountedBooking> some, List<CountedBooking> among) => [
+  for (final MapEntry(key: day, value: units) in count.byDay(some, among: among).entries)
+    if (yearMonth(day.year, day.month) == period) units,
+].fold(0, (sum, units) => sum + units);
+
+/// What the active accessories of the seats in [held] cost in [period]: each seat for the half-days it was used, as
+/// member_statement counts them; nothing where the space keeps no [registry] or has the supplements switched off.
+int _accessoryCents(FakeWorkspaceRepository workspaces, FakeAccessoryRepository? registry, _Built built,
+    String period, List<(String?, CountedBooking)> held) {
+  final workspaceId = built.id;
   if (registry == null || !_switchedOn(workspaces, workspaceId, const ['accessorySupplements'])) return 0;
   final costs = {
     for (final a in registry.accessories)
       if (a.active && a.workspaceId == workspaceId) a.id: a.supplementCents,
   };
-  final used = {
-    for (final (r, start) in held)
-      if (r.seatId case final seat?) (seat, start.day, start.hour * 60 + start.minute < _halfBoundaryMinutes ? 0 : 1),
-  };
+  final all = [for (final (_, booking) in held) booking];
+  final count = _countOf(workspaces, built);
   return [
-    for (final (seat, _, _) in used)
-      for (final id in registry.seatAccessories[seat] ?? const <String>{}) costs[id] ?? 0,
+    for (final seat in {for (final (seat, _) in held) ?seat})
+      _halfDaysIn(count, period, [
+            for (final (of, booking) in held)
+              if (of == seat) booking,
+          ], all) *
+          (registry.seatAccessories[seat] ?? const <String>{}).fold<int>(0, (sum, id) => sum + (costs[id] ?? 0)),
   ].fold(0, (sum, cents) => sum + cents);
 }
 
@@ -85,29 +115,21 @@ DemoStatementSource demoStatementSource(
   FakeAccessoryRepository? accessories,
 }) {
   loadTimeZones();
-  final zone = tz.getLocation(
-    workspaces.workspaces.firstWhere((w) => w.id == workspaceId).timezone,
-  );
+  final space = workspaces.workspaces.firstWhere((w) => w.id == workspaceId);
+  final built = (id: workspaceId, timezone: space.timezone, countsTwoFrom: space.wholeDayCountsTwoFrom);
+  final zone = tz.getLocation(built.timezone);
   Member? memberOf(String id) => [
     workspaces.myMember,
     ...workspaces.otherMembers,
   ].where((m) => m.id == id).firstOrNull;
-  // The reservations that count, with their start on the space's clock, as
-  // member_statement scans them: held, of the member, started in the month.
-  Iterable<(Reservation, tz.TZDateTime)> held(String memberId, String period) sync* {
-    for (final r in reservations.reservations) {
-      if (r.memberId != memberId ||
-          !const {
-            ReservationStatus.reserved,
-            ReservationStatus.checkedIn,
-            ReservationStatus.completed,
-          }.contains(r.status)) {
-        continue;
-      }
-      final start = tz.TZDateTime.from(r.startsAt, zone);
-      if (yearMonth(start.year, start.month) == period) yield (r, start);
-    }
-  }
+  // What the member holds, as member_statement scans it.
+  Iterable<Reservation> held(String memberId) => reservations.reservations.where((r) =>
+      r.memberId == memberId &&
+      const {ReservationStatus.reserved, ReservationStatus.checkedIn, ReservationStatus.completed}.contains(r.status));
+  // The same as bookings to count, each with its seat.
+  List<(String?, CountedBooking)> counted(String memberId) => [
+    for (final r in held(memberId)) (r.seatId, (start: r.startsAt, end: r.endsAt, usesHalfDays: true)),
+  ];
 
   return (
     months: DemoMemberMonths(workspaces),
@@ -132,19 +154,25 @@ DemoStatementSource demoStatementSource(
       return demoHoldsSubscription(workspaceId, period,
           subscriptionPct: m?.subscriptionPct ?? 100, joinedAt: m?.joinedAt);
     },
-    // One half-day per distinct (day, half) a reservation STARTS in, on the
-    // space's clock (0109/0208): a booking across noon counts its morning.
-    usedHalfDays: (memberId, period) => {
-      for (final (_, start) in held(memberId, period))
-        (start.year, start.month, start.day,
-            start.hour * 60 + start.minute < _halfBoundaryMinutes ? 0 : 1),
-    }.length,
+    // Each day by the time booked on it, on the space's clock.
+    usedHalfDays: (memberId, period) {
+      final all = [for (final (_, booking) in counted(memberId)) booking];
+      return _halfDaysIn(_countOf(workspaces, built), period, all, all);
+    },
     dealsOn: () => _switchedOn(workspaces, workspaceId, const ['priceNegotiations', 'moneyTab']),
     accessoryCents: (memberId, period) =>
-        _accessoryCents(workspaces, accessories, workspaceId, held(memberId, period)),
+        _accessoryCents(workspaces, accessories, built, period, counted(memberId)),
     // The month's live credit uses (0237 member_credit_uses_in_period).
     creditHalfDays: (memberId, period) {
-      final ids = {for (final (r, _) in held(memberId, period)) r.id};
+      bool inMonth(DateTime at) {
+        final start = tz.TZDateTime.from(at, zone);
+        return yearMonth(start.year, start.month) == period;
+      }
+
+      final ids = {
+        for (final r in held(memberId))
+          if (inMonth(r.startsAt)) r.id,
+      };
       return (credits?.uses ?? const [])
           .where((u) => u.releasedAt == null && ids.contains(u.reservationId))
           .fold(0, (n, u) => n + u.halfDays);

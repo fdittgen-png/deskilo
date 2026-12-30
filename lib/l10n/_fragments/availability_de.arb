@@ -20,6 +20,7 @@
   "availabilityGranularityHours": "Echte Uhrzeiten (exakt von–bis, Halb-/Ganztage als Schnellwahl)",
   "availabilityWorkHoursTitle": "Arbeitszeiten",
   "availabilityWorkHoursDescription": "Die Halbtags- und Ganztagsfenster überall — Reservierungen, Check-in und Abrechnung — folgen diesen Zeiten.",
+  "availabilityWholeDayRule": "Ab dem {day} zählt ein Tag nach der gebuchten Zeit: Ein ganzer Tag verbraucht zwei halbe Tage.",
   "availabilityWorkStart": "Tagesbeginn",
   "availabilityHalfBoundary": "Halbtagsgrenze",
   "availabilityWorkEnd": "Tagesende",
