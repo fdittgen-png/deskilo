@@ -455,7 +455,7 @@ AS $function$
          end;
 $function$;
 
--- restates 1551: 1 of 385 lines change
+-- restates 1551: 1 of 371 lines change
 CREATE OR REPLACE FUNCTION public.member_statement(p_member_id uuid, p_period text)
  RETURNS jsonb
  LANGUAGE plpgsql
