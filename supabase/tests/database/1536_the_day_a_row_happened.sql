@@ -57,6 +57,7 @@ select pg_temp.runs('the check of a period is read', 'select * from public.perio
 select pg_temp.runs('what left for the books is read', 'select public.period_check_exports($1, null, ''2020-01-01'', public.workspace_today($1), ''Europe/Paris'', ''{}'')');
 select pg_temp.runs('what may become an asset is read', 'select public.asset_candidate_lines_v1($1)');
 select pg_temp.runs('the setup levels are planned', 'select public.setup_levels_plan($1, ''{}'')');
+-- utc-date: the old helper asks for the day of the server, so the new one is handed that same day
 select is((select public.setup_current_levels_on(w.feature_flags, w.country_code, current_date) from public.workspaces w where w.id = pg_temp.u(102)),
   (select public.setup_current_levels(w.feature_flags, w.country_code) from public.workspaces w where w.id = pg_temp.u(102)), 'and on the day of the server they are what they were');
 select * from finish();
