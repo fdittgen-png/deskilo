@@ -4079,8 +4079,8 @@
   "biSalesServiceBasis": "{count, plural, one{{count} service et forfait} other{{count} services et forfaits}}",
   "biSalesServiceDefinition": "Les lignes de services et de forfaits des factures de la période, hors TVA, par le libellé sous lequel elles ont été vendues.",
   "biSalesServiceTitle": "Ventes par service",
-  "biSalesTillCurrency": "Un ticket de la caisse est dans une autre devise ; des montants de devises différentes ne s'additionnent pas, aucun n'est donc affiché.",
-  "biSalesTillLines": "Les lignes d'un ticket de la caisse manquent ou ne donnent pas son total. Le montant vendu hors taxe ne peut pas y être lu, aucun montant n'est donc affiché.",
+  "biSalesTillCurrency": "Un ticket de la caisse est dans une autre devise ; des montants de devises différentes ne s’additionnent pas, aucun n’est donc affiché.",
+  "biSalesTillLines": "Les lignes d’un ticket de la caisse manquent ou ne donnent pas son total. Le montant vendu hors taxe ne peut pas y être lu, aucun montant n’est donc affiché.",
   "biSalesWithTill": "Les ventes comprises sont les factures et les ventes à la caisse, moins les corrections. Une facture payée à la caisse compte une seule fois, comme facture.",
   "biSeatCentre": "du temps total des places",
   "@biSeatCentre": {

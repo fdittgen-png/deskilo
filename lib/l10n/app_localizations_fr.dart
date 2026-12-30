@@ -7638,11 +7638,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get biSalesTillCurrency =>
-      'Un ticket de la caisse est dans une autre devise ; des montants de devises différentes ne s\'additionnent pas, aucun n\'est donc affiché.';
+      'Un ticket de la caisse est dans une autre devise ; des montants de devises différentes ne s’additionnent pas, aucun n’est donc affiché.';
 
   @override
   String get biSalesTillLines =>
-      'Les lignes d\'un ticket de la caisse manquent ou ne donnent pas son total. Le montant vendu hors taxe ne peut pas y être lu, aucun montant n\'est donc affiché.';
+      'Les lignes d’un ticket de la caisse manquent ou ne donnent pas son total. Le montant vendu hors taxe ne peut pas y être lu, aucun montant n’est donc affiché.';
 
   @override
   String get biSalesWithTill =>
