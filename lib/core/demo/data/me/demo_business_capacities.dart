@@ -66,7 +66,8 @@ List<PersonalWorkspaceRef> demoWorkspaceRefs(DemoFixture fixture, {Set<String> l
             : switch (mine[w.id]?.status) {
                 MemberStatus.paused => RefStatus.paused,
                 MemberStatus.pending => RefStatus.pending,
-                MemberStatus.exited => RefStatus.exited,
+                // who is only billed there belongs to it no more than somebody who left
+                MemberStatus.exited || MemberStatus.customer => RefStatus.exited,
                 MemberStatus.active || null => RefStatus.active,
               },
         label: w.name,

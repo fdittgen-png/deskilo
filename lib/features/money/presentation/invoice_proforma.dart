@@ -141,7 +141,7 @@ Future<Invoice?> proformaForMonth(
   if (preview.lines.isEmpty) return null;
   final names = await ref.read(memberNamesAsSentProvider); // a document names the true customer
   final members = await ref.read(workspaceMembersProvider.future);
-  final member = members.where((m) => m.id == memberId).firstOrNull;
+  final member = members.withCustomers.where((m) => m.id == memberId).firstOrNull;
   final profiles = await ref.read(memberProfilesAsSentProvider);
   final profile = member == null || member.isManaged
       ? null

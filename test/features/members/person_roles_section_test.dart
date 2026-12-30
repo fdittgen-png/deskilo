@@ -8,6 +8,7 @@ import 'package:deskilo/core/demo/data/supplier_repository.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/members/domain/employment_overview.dart';
 import 'package:deskilo/features/members/presentation/screens/member_page.dart';
+import 'package:deskilo/features/members/presentation/widgets/member_money_card.dart';
 import 'package:deskilo/features/members/providers/employment_providers.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/presentation/screens/billing_customers_screen.dart';
@@ -325,6 +326,7 @@ void main() {
       await _tap(tester, find.byKey(const ValueKey('billing-customer-row-lumi')));
       expect(_section, findsOneWidget);
       expect(find.byKey(const ValueKey('person-role-customer')), findsOneWidget);
+      expect(find.byKey(const ValueKey('billing-customer-make-member')), findsOneWidget);
       expect(_add('teacher'), findsNothing, reason: 'a teacher is a member first');
       expect(_add('employed'), findsNothing);
       await _tap(tester, _add('supplier'));
@@ -335,6 +337,24 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('the page of who is only a customer offers what makes them a member, and nothing a member has', (tester) async {
+    await _pump(
+      tester,
+      page: const MemberPage(memberId: 'lumi'),
+      before: (s) => s.customers.seed('ws-1', const BillingParty(
+        subjectId: 'lumi', revision: 1, draft: BillingPartyDraft(company: 'Atelier Lumi', countryCode: 'FR'),
+      )),
+    );
+    expect(find.text('Atelier Lumi'), findsWidgets);
+    expect(find.byKey(const ValueKey('person-role-customer')), findsOneWidget);
+    expect(find.byKey(const ValueKey('person-role-member')), findsNothing);
+    expect(find.byType(MemberMoneyCard), findsNothing);
+    for (final key in ['member-page-revoke-handover', 'member-page-end-membership', 'member-page-kiosk', 'member-page-coowner']) {
+      expect(find.byKey(ValueKey(key)), findsNothing);
+    }
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('a teacher record is not hinted at to who may not read the teachers', (tester) async {
     const teacher = SessionPractitioner(id: 't-anna', displayName: 'Anna Berg', memberId: 'anna', linkedToMember: true);

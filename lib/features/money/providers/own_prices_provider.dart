@@ -26,7 +26,7 @@ final _ownPricesProvider = FutureProvider.autoDispose.family<OwnPrices, String>(
   final mine = ref.watch(myMemberProvider).value;
   final member = mine?.id == memberId
       ? mine
-      : (await ref.watch(workspaceMembersProvider.future)).where((m) => m.id == memberId).firstOrNull;
+      : (await ref.watch(workspaceMembersProvider.future)).withCustomers.where((m) => m.id == memberId).firstOrNull;
   final joined = switch (member?.joinedAt) {
     final at? => businessDateOf(at, timezone),
     null => today,

@@ -26,11 +26,12 @@ String baseRoleLabel(AppLocalizations l10n, PermissionRole role,
       PermissionRole.member => l10n.baseRoleUser,
     };
 
-/// Active / Paused / Pending / Exited.
+/// Active / Paused / Pending / Exited, and Customer for who is no member.
 String memberStatusLabel(AppLocalizations l10n, MemberStatus status) =>
     switch (status) {
       MemberStatus.active => l10n.memberStatusActive,
       MemberStatus.paused => l10n.memberStatusPaused,
       MemberStatus.pending => l10n.memberStatusPending,
       MemberStatus.exited => l10n.memberStatusExited,
+      MemberStatus.customer => l10n.personRoleCustomer,
     };
