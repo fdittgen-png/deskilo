@@ -8,7 +8,7 @@
 //
 // The commissioning of a till only warns in a new business: the till sells without the certificate and the installation
 // number that a real operator has, says on each receipt that they are missing, and the robot makes none up.
-import { open } from '../walk/ways.mjs';
+import { enterBusiness, open } from '../walk/ways.mjs';
 import { ownerOf } from './standing.mjs';
 import { table } from './reader.mjs';
 
@@ -31,6 +31,9 @@ export function sellsAtTill({ file }, { line, plan }) {
 /** Whether [line] is the sum of the receipts of a day at the till of [plan]. */
 export const closesTill = ({ file }, { line, plan }) => !!plan.outfit?.till && line.as === 'figure'
   && table(file, 'Tickets').some((one) => one.Space === plan.id && one.Date === line.date);
+
+/** The numbers of the receipts in [words], each once. */
+export const receiptsIn = (words) => [...new Set(words.flatMap((line) => line.match(new RegExp(NUMBER, 'g')) ?? []))];
 
 /** Gives the business [id] its till through [person], who owns it and stands in it. */
 export async function addTill({ book, t }, person, id, { name }) {
@@ -78,12 +81,27 @@ export async function sell(context, { line, plan }) {
   const owner = await ownerOf(context, plan);
   await openTill(context, owner, { line, plan });
   await book.once(line.id, {
-    look: async () => { throw new Error(line.id + ': it is not known whether this was sold; look at the receipts by hand'); },
+    look: () => owner.step('looks whether there is a receipt that no line has', async (app) => {
+      await open(app, [t('uxNavSales')], t('tillTitle'));
+      await app.tap(t('counterSaleOpenReceipts'));
+      await app.idle();
+      const known = new Set([...book.entries.values()].map((entry) => entry.gave?.receipt).filter(Boolean));
+      const receipt = receiptsIn(await app.words()).find((one) => !known.has(one));
+      await app.reload(); // the till begins with an empty basket again
+      await enterBusiness(app, t);
+      return receipt ? { receipt } : null;
+    }),
     act: () => owner.step('sells ' + covers + ' x "' + item + '" for ' + number, async (app) => {
       if (!await app.has(t('tillNextCustomer'))) await open(app, [t('uxNavSales')], t('tillTitle'));
       else await app.tap(t('tillNextCustomer'));
       await app.idle();
-      for (let i = 0; i < covers; i++) await app.tap(item, { nth: 0 });
+      await app.tap(item, { nth: 0 });
+      if (covers > 1) {
+        await app.tap(item, { nth: 0 }); // it is in the basket now, whose lines stand before the keys and ask for their quantity
+        await app.see('Cancel');
+        // the cursor stands behind the 1; the field cannot be found by its name while its dialog lies over the till
+        for (const key of ['Backspace', ...String(covers), 'Enter']) await app.press(key);
+      }
       await app.see(t('tillTotalDue', { amount: euros(cents) }));
       await app.tap(t('counterSalePayCard'));
       await app.tap(t('counterSaleCardAccepted'));
@@ -105,14 +123,20 @@ export async function closeDay(context, { line, plan }) {
       await open(app, [t('uxNavSales')], t('tillDrawerManage'));
       return await app.has(t('tillDrawerOpenAction')) ? { float } : null;
     }),
-    act: () => owner.step('counts the drawer and closes the till', async (app) => {
-      await open(app, [t('uxNavSales')], t('tillDrawerManage'));
-      await app.tap(t('tillDrawerCloseAction'));
-      await app.fill(t('tillDrawerCounted'), float); // every table paid with a card: the float is all there is
-      await app.tap(t('tillDrawerCloseSubmit'));
-      await app.see(t('tillDrawerClosedSame'));
+    act: async () => {
+      await owner.step('counts the drawer and closes the till', async (app) => {
+        await open(app, [t('uxNavSales')], t('tillDrawerManage'));
+        await app.tap(t('tillDrawerCloseAction'));
+        await app.fill(t('tillDrawerCounted'), float); // every table paid with a card: the float is all there is
+        await app.tap(t('tillDrawerCloseSubmit'));
+        await app.see(t('tillDrawerClosedSame'));
+      }).catch((e) => {
+        // The till is closed and says so. The app then asks the German signing service, which this server does not run.
+        if (!/counter-tse-de answered 503 "name resolution failed"$/.test(e.message)) throw e;
+        context.fault(plan.id + ' closes its till and the app asks for a German signature');
+      });
       return { counted: float };
-    }),
+    },
   });
   await book.once(line.id, {
     look: async () => null, // a day that is closed is refused, with its words
