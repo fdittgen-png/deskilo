@@ -4974,6 +4974,8 @@ Sie verkaufen etwas, das Sie selbst zusammenstellen, ein Gericht oder ein Gesche
 
 Sie möchten festlegen, was ein Artikel ist, was er kostet und ob Sie ihn verkaufen, einkaufen oder beides.
 
+![](assets/help/images/user-stock-item-form.de.b976ef10c.jpg)
+
 **Neuer Artikel** und **Artikel bearbeiten** sind ein Formular. Es fragt nach dem Namen, danach, ob Sie den Artikel verkaufen und einkaufen, nach dem **Preis inkl. MwSt.** mit dem **Steuersatz** daneben, worin der Artikel **gezählt** wird, dem Barcode und dem Heimatort. Unter dem Preis steht, was vor der Steuer bleibt, schon während Sie tippen; ein Unternehmen, das keine MwSt. berechnet, sieht einen Preis und keinen Satz. Ein neuer Artikel beginnt mit dem Satz des zuletzt angelegten Artikels und, wenn es nur einen Ort gibt, mit diesem.
 
 **Wofür der Artikel da ist.** Zwei Schalter sagen es; bei einem neuen Artikel sind beide an.
@@ -5033,11 +5035,11 @@ Die Kasse verkauft nur einzelne Stücke. Eine Packung wird auf einer Rechnung ve
 
 Sie verkaufen ein Hemd in 4 Farben, 5 Größen und 2 Stoffen. Das sind 40 Varianten, und Sie legen sie zusammen mit dem Artikel in einem Formular an.
 
-<!-- image: user-stock-sizes -->
+![](assets/help/images/user-stock-sizes.de.b976ef10c.jpg)
 
 **Schritte**
 
-1. Öffnen Sie **Lager → Artikel** und wählen Sie **Artikel hinzufügen**. Geben Sie den Namen ein und den Preis, den die meisten Hemden kosten.
+1. Öffnen Sie **Lager → Artikel** und wählen Sie **Artikel hinzufügen**, und wenn eine Liste erscheint, **Neuen Artikel anlegen**. Geben Sie den Namen ein und den Preis, den die meisten Hemden kosten.
 2. Schalten Sie **In Größen oder Farben** ein.
 3. Fehlen Farbe, Größe oder Stoff noch, wählen Sie **Dimensionen verwalten** und dann **Dimension hinzufügen**. Geben Sie den Namen ein, zum Beispiel Farbe, und mit **Wert hinzufügen** jede Farbe. Speichern Sie, und machen Sie dasselbe für Größe und Stoff. Das tun Sie nur einmal: Jeder weitere Artikel bietet sie an.
 4. Tippen Sie die 4 Farben, die 5 Größen und die 2 Stoffe an. Darunter steht für jede Kombination eine Zeile und darüber *Angehakt: 40 von 40*. Gibt es eine Kombination nicht, nehmen Sie ihr Häkchen weg.

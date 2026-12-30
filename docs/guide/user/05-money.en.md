@@ -2494,6 +2494,8 @@ Open the item in **Stock → Items** (this needs the *What an item is made of* f
 
 You want to say what an item is, what it costs, and whether you sell it, buy it or both.
 
+<p><img src="images/user-stock-item-form.en.jpg" width="560"></p>
+
 **New item** and **Edit item** are one form. It asks the name, whether you sell and buy the item, the **Price incl. VAT** with the **VAT rate** beside it, what the item is **Counted in**, its barcode and its home place. Under the price stands what is left before VAT, worked out as you type; a business that charges no VAT sees a price and no rate. A new item starts with the rate of the item made last, and with the only place where there is just one.
 
 **What the item is for.** Two switches say it, and a new item starts with both on.
@@ -2554,11 +2556,11 @@ The till sells single pieces only. A pack is sold on an invoice, and where your 
 
 You sell a shirt in 4 colours, 5 sizes and 2 cloths. That makes 40 variants, and you add them together with the item in one form.
 
-<!-- image: user-stock-sizes -->
+<p><img src="images/user-stock-sizes.en.jpg" width="560"></p>
 
 **Steps**
 
-1. Open **Stock → Items** and choose **Add an item**. Enter the name, and the price most of the shirts cost.
+1. Open **Stock → Items** and choose **Add an item**, and if a list comes up, **Create a new item**. Enter the name, and the price most of the shirts cost.
 2. Switch on **In sizes or colours**.
 3. If colour, size or cloth is not there yet, choose **Manage dimensions** and then **Add a dimension**. Enter its name, for example Colour, and each colour with **Add a value**. Save, and do the same for size and cloth. You do this only once: every further item offers them.
 4. Tap the 4 colours, the 5 sizes and the 2 cloths. Below them stands a line for each combination, and above the lines *Ticked: 40 of 40*. If a combination does not exist, take its tick away.

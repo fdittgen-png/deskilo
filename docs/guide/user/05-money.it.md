@@ -2494,6 +2494,8 @@ Apra l’articolo in **Magazzino → Articoli** (serve la funzione *Di cosa è f
 
 Lei vuole dire che cos’è un articolo, quanto costa e se lo vende, lo acquista o entrambe le cose.
 
+<p><img src="images/user-stock-item-form.it.jpg" width="560"></p>
+
 **Nuovo articolo** e **Modifica l’articolo** sono un unico modulo. Chiede il nome, se Lei vende e acquista l’articolo, il **Prezzo IVA inclusa** con l’**Aliquota IVA** accanto, l’unità in cui l’articolo è **contato**, il codice a barre e la posizione abituale. Sotto il prezzo c’è quanto resta prima dell’IVA, calcolato mentre scrive; un’azienda che non applica l’IVA vede un prezzo e nessuna aliquota. Un nuovo articolo parte dall’aliquota dell’ultimo articolo creato e, se c’è una sola posizione, da quella.
 
 **A che cosa serve l’articolo.** Lo dicono due interruttori; in un nuovo articolo sono entrambi attivi.
@@ -2554,11 +2556,11 @@ La cassa vende solo pezzi singoli. Una confezione si vende su una fattura e, se 
 
 Lei vende una camicia in 4 colori, 5 taglie e 2 tessuti. Sono 40 varianti, e le crea insieme all’articolo in un solo modulo.
 
-<!-- image: user-stock-sizes -->
+<p><img src="images/user-stock-sizes.it.jpg" width="560"></p>
 
 **Passaggi**
 
-1. Apra **Magazzino → Articoli** e scelga **Aggiungi un articolo**. Scriva il nome e il prezzo che costa la maggior parte delle camicie.
+1. Apra **Magazzino → Articoli** e scelga **Aggiungi un articolo** e, se appare un elenco, **Crea un nuovo articolo**. Scriva il nome e il prezzo che costa la maggior parte delle camicie.
 2. Attivi **In taglie o colori**.
 3. Se il colore, la taglia o il tessuto mancano ancora, scelga **Gestire le dimensioni** e poi **Aggiungere una dimensione**. Scriva il nome, per esempio Colore, e ogni colore con **Aggiungere un valore**. Salvi e faccia lo stesso per la taglia e il tessuto. Lo fa una volta sola: ogni altro articolo li propone.
 4. Tocchi i 4 colori, le 5 taglie e i 2 tessuti. Sotto c’è una riga per ogni combinazione e, sopra le righe, *Spuntate: 40 su 40*. Se una combinazione non esiste, le tolga la spunta.

@@ -550,12 +550,22 @@
     },
     {
      "click": "@stockItemAddButton",
+     "wait": 2000
+    },
+    {
+     "click": "@stockItemNewOption",
      "wait": 2500
     },
     {
      "fill": [
       "@stockItemNewName",
       "Classic"
+     ]
+    },
+    {
+     "fill": [
+      "@stockItemFormPriceVat",
+      "35"
      ]
     },
     {
@@ -594,6 +604,63 @@
     },
     {
      "show": "@stockVariantsFillPrices"
+    },
+    {
+     "fill": [
+      "@stockVariantPrice",
+      "39"
+     ],
+     "nth": 1
+    },
+    {
+     "fill": [
+      "@stockItemNewBarcode",
+      "SHIRT-001"
+     ],
+     "nth": 1
+    },
+    {
+     "click": "@stockVariantsFillCodes"
+    },
+    {
+     "show": "@stockVariantsFillPrices"
+    }
+   ]
+  },
+  {
+   "id": "user-stock-item-form",
+   "persona": "owner",
+   "view": "desktop",
+   "fresh": true,
+   "full": false,
+   "shows": "The form of a new item: what it is used for on the left, and the fields of the uses beside it.",
+   "steps": [
+    {
+     "hash": "#/stock/items",
+     "wait": 4500
+    },
+    {
+     "click": "@stockItemAddButton",
+     "wait": 2000
+    },
+    {
+     "click": "@stockItemNewOption",
+     "wait": 2500
+    },
+    {
+     "fill": [
+      "@stockItemNewName",
+      "Classic"
+     ]
+    },
+    {
+     "fill": [
+      "@stockItemFormPriceVat",
+      "35"
+     ]
+    },
+    {
+     "wait": 2500
     }
    ]
   },

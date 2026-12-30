@@ -4974,6 +4974,8 @@ Abra el artículo en **Stock → Artículos** (requiere la función *De qué se 
 
 Quiere decir qué es un artículo, cuánto cuesta y si lo vende, lo compra o ambas cosas.
 
+![](assets/help/images/user-stock-item-form.es.b976ef10c.jpg)
+
 **Nuevo artículo** y **Editar el artículo** son un mismo formulario. Pide el nombre, si usted vende y compra el artículo, el **Precio con IVA** con el **Tipo de IVA** al lado, la unidad en que se **cuenta** el artículo, su código de barras y su ubicación habitual. Debajo del precio figura lo que queda antes del IVA, calculado mientras escribe; una empresa que no cobra IVA ve un precio y ningún tipo. Un artículo nuevo empieza con el tipo del último artículo creado y, si solo hay una ubicación, con esa.
 
 **Para qué es el artículo.** Dos interruptores lo dicen; en un artículo nuevo, ambos están activados.
@@ -5033,11 +5035,11 @@ La caja solo vende piezas sueltas. Un paquete se vende en una factura y, si su e
 
 Usted vende una camisa en 4 colores, 5 tallas y 2 tejidos. Son 40 variantes, y las crea junto con el artículo en un solo formulario.
 
-<!-- image: user-stock-sizes -->
+![](assets/help/images/user-stock-sizes.es.b976ef10c.jpg)
 
 **Pasos**
 
-1. Abra **Existencias → Artículos** y elija **Añadir un artículo**. Escriba el nombre y el precio que cuesta la mayoría de las camisas.
+1. Abra **Existencias → Artículos** y elija **Añadir un artículo** y, si aparece una lista, **Crear un artículo nuevo**. Escriba el nombre y el precio que cuesta la mayoría de las camisas.
 2. Active **En tallas o colores**.
 3. Si todavía faltan el color, la talla o el tejido, elija **Gestionar las dimensiones** y después **Añadir una dimensión**. Escriba su nombre, por ejemplo Color, y cada color con **Añadir un valor**. Guarde y haga lo mismo con la talla y el tejido. Solo lo hace una vez: todos los demás artículos los ofrecen.
 4. Toque los 4 colores, las 5 tallas y los 2 tejidos. Debajo aparece una línea para cada combinación y, encima de las líneas, *Marcadas: 40 de 40*. Si una combinación no existe, quítele la marca.

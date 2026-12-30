@@ -4974,6 +4974,8 @@ Ouvrez l’article dans **Stock → Articles** (il faut la fonction *De quoi un 
 
 Vous voulez dire ce qu’est un article, combien il coûte, et si vous le vendez, l’achetez ou les deux.
 
+![](assets/help/images/user-stock-item-form.fr.b976ef10c.jpg)
+
 **Nouvel article** et **Modifier l’article** sont un seul formulaire. Il demande le nom, si vous vendez et achetez l’article, le **Prix TTC** avec le **Taux de TVA** à côté, l’unité dans laquelle l’article est **compté**, son code-barres et son emplacement d’origine. Sous le prix figure ce qui reste hors TVA, calculé pendant la saisie ; une entreprise qui ne facture pas de TVA voit un prix et aucun taux. Un nouvel article commence avec le taux du dernier article créé et, s’il n’y a qu’un emplacement, avec celui-ci.
 
 **À quoi sert l’article.** Deux interrupteurs le disent ; pour un nouvel article, les deux sont activés.
@@ -5033,11 +5035,11 @@ La caisse ne vend que des pièces à l’unité. Un lot se vend sur une facture,
 
 Vous vendez une chemise en 4 couleurs, 5 tailles et 2 tissus. Cela fait 40 variantes, et vous les créez en même temps que l’article, dans un seul formulaire.
 
-<!-- image: user-stock-sizes -->
+![](assets/help/images/user-stock-sizes.fr.b976ef10c.jpg)
 
 **Étapes**
 
-1. Ouvrez **Stock → Articles** et choisissez **Ajouter un article**. Saisissez le nom, et le prix de la plupart des chemises.
+1. Ouvrez **Stock → Articles** et choisissez **Ajouter un article** et, si une liste apparaît, **Créer un nouvel article**. Saisissez le nom, et le prix de la plupart des chemises.
 2. Activez **En tailles ou en couleurs**.
 3. Si la couleur, la taille ou le tissu n’existe pas encore, choisissez **Gérer les dimensions**, puis **Ajouter une dimension**. Saisissez son nom, par exemple Couleur, et chaque couleur avec **Ajouter une valeur**. Enregistrez, et faites de même pour la taille et le tissu. Vous ne le faites qu’une fois : chaque autre article les propose.
 4. Touchez les 4 couleurs, les 5 tailles et les 2 tissus. Dessous figure une ligne par combinaison, et au-dessus des lignes *Cochées : 40 sur 40*. Si une combinaison n’existe pas, décochez-la.
