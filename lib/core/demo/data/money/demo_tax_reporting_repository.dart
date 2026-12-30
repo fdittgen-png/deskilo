@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo/features/money/domain/book_period_days.dart';
 import 'package:deskilo/features/money/domain/tax_reporting_repository.dart';
 import 'package:deskilo/features/money/domain/vat_period_lock.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 
+import '../book_period_repository.dart' show demoPeriodNotOver;
 import '../book_profile_repository.dart' show demoDayOf, demoTaxReference;
 import '../demo_money.dart';
 import '../demo_workspace_domain.dart';
@@ -150,6 +152,11 @@ class DemoTaxReporting implements TaxReportingRepository {
       throw StateError('the receipt reference is required');
     }
     if (!d.isPrepared) throw StateError('prepare the return before filing it');
+    // filing closes the period where the business keeps periods, so it waits until the period is over
+    if ((_m.functions?.isOn(WorkspaceFeature.accountingPeriods, d.workspaceId) ?? false) &&
+        !bookPeriodIsOver(d.periodEnd, demoDayOf(_m.clock()))) {
+      demoPeriodNotOver(d.periodEnd, ofReturn: true);
+    }
     _m.vatDeclared.addAll(
       vatDeclaredBy(_vatReturn(d.periodStart, d.periodEnd)),
     );

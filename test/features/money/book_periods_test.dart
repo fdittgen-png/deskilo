@@ -4,22 +4,33 @@
 // sending, the rules the demo twin keeps in step with the server (pgTAP 234),
 // and the sheet from the list to the dialogs. A reopening states why; an
 // owner-only door is not offered to anyone else.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/book_period_repository.dart';
 import 'package:deskilo/core/demo/seed/demo_book_period_seed.dart';
+import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/core/trace/refusal_text.dart';
 import 'package:deskilo/features/money/application/book_period_commands.dart';
+import 'package:deskilo/features/money/domain/book_period_days.dart';
+import 'package:deskilo/features/money/presentation/money_refusal_words.dart';
 import 'package:deskilo/features/money/presentation/widgets/book_periods_sheet.dart';
 import 'package:deskilo/features/money/providers/book_period_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
+import 'package:deskilo/l10n/app_localizations_de.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-Widget _app(Widget body, List<Override> overrides) => ProviderScope(
+/// [body] on a page of its own, on the day of this test.
+Widget _app(Widget body, List<Override> overrides, {Locale? locale}) => ProviderScope(
   key: UniqueKey(),
-  overrides: overrides,
+  overrides: _onTheDay(overrides),
   child: MaterialApp(
+    locale: locale,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(body: SingleChildScrollView(child: body)),
@@ -27,6 +38,42 @@ Widget _app(Widget body, List<Override> overrides) => ProviderScope(
 );
 
 final _today = DateTime(2026, 10, 18);
+
+/// [more] with the clock standing on the day of this test.
+List<Override> _onTheDay(List<Override> more) => [clockProvider.overrideWithValue(FixedClock(_today)), ...more];
+
+/// A period closed by the owner, from [from] to [to].
+BookPeriod _closed(DateTime from, DateTime to, {DateTime? reopenedAt}) =>
+    BookPeriod(id: 'p-${from.month}', from: from, to: to, reason: BookPeriodReason.owner, reopenedAt: reopenedAt);
+
+/// A refusal of the server for the closing of a period, with its detail.
+Matcher _refusal(String detail) => throwsA(isA<PostgrestException>()
+    .having((e) => e.code, 'code', DkCode.dkb09)
+    .having((e) => e.details, 'details', contains(detail)));
+
+/// Opens the sheet of an owner on [repo] and taps "Close a period".
+Future<void> _openClosing(WidgetTester tester, FakeBookPeriodRepository repo) async {
+  await tester.pumpWidget(_app(
+    const BookPeriodsView(workspaceId: 'ws', isOwner: true),
+    [bookPeriodRepositoryProvider.overrideWithValue(repo)],
+  ));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(const ValueKey('book-period-close')));
+  await tester.pumpAndSettle();
+}
+
+/// The calendar opened by the button keyed [key].
+Future<CalendarDatePicker> _calendar(WidgetTester tester, String key) async {
+  await tester.tap(find.byKey(ValueKey(key)));
+  await tester.pumpAndSettle();
+  return tester.widget<CalendarDatePicker>(find.byType(CalendarDatePicker));
+}
+
+/// Takes the day the open calendar stands on.
+Future<void> _takeDay(WidgetTester tester) async {
+  await tester.tap(find.text('OK'));
+  await tester.pumpAndSettle();
+}
 
 void main() {
   test('nothing is sent for a backwards period, a period that has not ended, or a reopening without a reason', () async {
@@ -51,7 +98,7 @@ void main() {
     expect(overview.closedOn(DateTime(2026, 1, 10)), isNull);
     await expectLater(
       repo.close('ws', DateTime(2025, 6), DateTime(2025, 6, 30)),
-      throwsStateError,
+      _refusal('overlap'),
     );
     final p = overview.periods.single;
     await repo.reopen('ws', p.id, 'again');
@@ -69,6 +116,44 @@ void main() {
     expect(exports.first.sha256, hasLength(64));
     expect(exports.first.rowCount, 2);
     expect(exports.first.byteCount, 4);
+  });
+
+  test('a period is over on the day after its last one: neither the command nor the Demo takes it on the last day', () async {
+    final repo = FakeBookPeriodRepository(today: _today);
+    final commands = BookPeriodCommands(repo);
+    expect(await commands.close('ws', DateTime(2026, 10), _today, _today), isNull);
+    await expectLater(repo.close('ws', DateTime(2026, 10), _today), _refusal('"from":"2026-10-19"'));
+    expect(repo.periods, isEmpty);
+    expect(await commands.close('ws', DateTime(2026, 10), DateTime(2026, 10, 17), _today), isNotNull);
+  });
+
+  test('the next period starts after the last closed one, without one with the month before', () {
+    expect(BookPeriodDays.of(const [], _today).proposed, DateTime(2026, 9));
+    expect(BookPeriodDays.of(const [], DateTime(2027)).proposed, DateTime(2026, 12));
+    final days = BookPeriodDays.of([
+      _closed(DateTime(2026, 6), DateTime(2026, 6, 30)),
+      _closed(DateTime(2026), DateTime(2026, 5, 31)),
+      _closed(DateTime(2026, 7), DateTime(2026, 7, 31), reopenedAt: _today),
+    ], _today);
+    expect(days.proposed, DateTime(2026, 7), reason: 'a reopened period is open');
+    expect(days.last, DateTime(2026, 10, 17));
+    expect(days.lastDayFor(DateTime(2026, 7)), DateTime(2026, 7, 31));
+    expect(days.lastDayFor(DateTime(2026, 10)), DateTime(2026, 10, 17), reason: 'this month still runs');
+    expect(days.nothingToClose, isFalse);
+  });
+
+  test('a refused closing says why and from which day it works', () async {
+    await initializeDateFormatting();
+    registerMoneyRefusals();
+    final en = AppLocalizationsEn(), de = AppLocalizationsDe();
+    String? words(AppLocalizations l10n, String? details) =>
+        knownRefusalText(l10n, PostgrestException(message: 'refused', code: DkCode.dkb09, details: details));
+    expect(words(en, '{"from": "2026-11-01", "reason": "not_over"}'), en.refusalBookPeriodNotOver('Nov 1, 2026'));
+    expect(words(de, '{"from": "2026-11-01", "reason": "not_over"}'), contains('1. Nov. 2026'));
+    expect(words(en, '{"from": "2026-11-01", "what": "return", "reason": "not_over"}'), en.refusalBookPeriodReturnNotOver('Nov 1, 2026'));
+    expect(words(en, '{"reason": "overlap"}'), en.refusalBookPeriodOverlap);
+    expect(words(en, '{"reason": "something new"}'), en.bookPeriodsRefused);
+    expect(words(en, 'no json'), en.bookPeriodsRefused);
   });
 
   test('a failed log never fails the export', () async {
@@ -132,6 +217,106 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('book-period-invalid')), findsOneWidget);
     expect(repo.periods, hasLength(1));
+  });
+
+  testWidgets('the first day opens after the last closed period, the last one at the end of that month; both end yesterday', (tester) async {
+    final repo = FakeBookPeriodRepository(
+      today: _today,
+      periods: [_closed(DateTime(2026), DateTime(2026, 8, 31))],
+    );
+    await _openClosing(tester, repo);
+    expect(find.textContaining('Oct 17, 2026'), findsOneWidget, reason: 'the last day somebody can choose is said');
+    final first = await _calendar(tester, 'book-period-from');
+    expect(first.initialDate, DateTime(2026, 9));
+    expect(first.lastDate, DateTime(2026, 10, 17));
+    await _takeDay(tester);
+    final last = await _calendar(tester, 'book-period-to');
+    expect(last.initialDate, DateTime(2026, 9, 30));
+    expect(last.lastDate, DateTime(2026, 10, 17));
+    await _takeDay(tester);
+    await tester.tap(find.byKey(const ValueKey('book-period-close-save')));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
+    expect((repo.periods.last.from, repo.periods.last.to), (DateTime(2026, 9), DateTime(2026, 9, 30)));
+    // what is closed now moves the proposal on
+    await tester.tap(find.byKey(const ValueKey('book-period-close')));
+    await tester.pumpAndSettle();
+    expect((await _calendar(tester, 'book-period-from')).initialDate, DateTime(2026, 10));
+  });
+
+  testWidgets('with nothing closed yet the first day opens on the first of the month before', (tester) async {
+    await _openClosing(tester, FakeBookPeriodRepository(today: _today));
+    expect((await _calendar(tester, 'book-period-from')).initialDate, DateTime(2026, 9));
+  });
+
+  testWidgets('a later first day asks for the last day again', (tester) async {
+    await _openClosing(tester, FakeBookPeriodRepository(today: _today));
+    await _calendar(tester, 'book-period-to');
+    await _takeDay(tester);
+    expect(find.text('Last day: Sep 30, 2026'), findsOneWidget);
+    final first = await _calendar(tester, 'book-period-from');
+    first.onDateChanged(DateTime(2026, 10, 2));
+    await tester.pumpAndSettle();
+    await _takeDay(tester);
+    expect(find.text('First day: Oct 2, 2026'), findsOneWidget);
+    expect(find.text('Last day: –'), findsOneWidget);
+  });
+
+  testWidgets('closed up to yesterday: no calendar, but the day from which something can be closed', (tester) async {
+    await tester.pumpWidget(_app(
+      const BookPeriodsView(workspaceId: 'ws', isOwner: true),
+      [
+        bookPeriodRepositoryProvider.overrideWithValue(FakeBookPeriodRepository(
+          today: _today,
+          periods: [_closed(DateTime(2026), DateTime(2026, 10, 17))],
+        )),
+      ],
+    ));
+    await tester.pumpAndSettle();
+    expect(tester.widget<FilledButton>(find.byKey(const ValueKey('book-period-close'))).onPressed, isNull);
+    expect(
+      tester.widget<Text>(find.byKey(const ValueKey('book-period-nothing-yet'))).data,
+      AppLocalizationsEn().bookPeriodsNothingYet('Oct 19, 2026'),
+    );
+  });
+
+  testWidgets('the server refuses after all: its reason is said and the days stay', (tester) async {
+    registerMoneyRefusals();
+    // the server is a day behind the device
+    final repo = FakeBookPeriodRepository(today: DateTime(2026, 9, 30));
+    await _openClosing(tester, repo);
+    await _calendar(tester, 'book-period-from');
+    await _takeDay(tester);
+    await _calendar(tester, 'book-period-to');
+    await _takeDay(tester);
+    await tester.tap(find.byKey(const ValueKey('book-period-close-save')));
+    await tester.pumpAndSettle();
+    expect(find.text(AppLocalizationsEn().refusalBookPeriodNotOver('Oct 1, 2026')), findsOneWidget);
+    expect(find.text('Last day: Sep 30, 2026'), findsOneWidget);
+    expect(repo.periods, isEmpty);
+  });
+
+  testWidgets('at 360 px and double text the sheet and the dialog hold in German', (tester) async {
+    tester.view
+      ..physicalSize = const Size(360, 740)
+      ..devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    for (final to in [DateTime(2026, 10, 17), DateTime(2026, 8, 31)]) {
+      await tester.pumpWidget(_app(
+        const BookPeriodsView(workspaceId: 'ws', isOwner: true),
+        [bookPeriodRepositoryProvider.overrideWithValue(FakeBookPeriodRepository(today: _today, periods: [_closed(DateTime(2026), to)]))],
+        locale: const Locale('de'),
+      ));
+      await tester.pumpAndSettle();
+    }
+    await tester.ensureVisible(find.byKey(const ValueKey('book-period-close')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('book-period-close')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('book-period-close-body')), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }
 

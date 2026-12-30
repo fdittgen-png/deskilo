@@ -5,6 +5,7 @@ import 'package:crypto/crypto.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../core/trace/trace_logger.dart';
+import '../domain/book_period_days.dart';
 
 /// #2365 — what is sent for the book periods. A command sends nothing when
 /// the entry cannot be right (the server decides again on every write); null
@@ -14,15 +15,14 @@ class BookPeriodCommands {
 
   final BookPeriodRepository _repository;
 
-  /// A period that ends before it starts, or that has not ended, is not sent.
+  /// A period that ends before it starts, or whose last day is not before [today] of the business, is not sent.
   Future<BookPeriod?> close(
     String workspaceId,
     DateTime from,
     DateTime to,
     DateTime today,
   ) async {
-    final lastDay = DateTime(today.year, today.month, today.day);
-    if (to.isBefore(from) || to.isAfter(lastDay)) return null;
+    if (to.isBefore(from) || !bookPeriodIsOver(to, today)) return null;
     return _repository.close(workspaceId, from, to);
   }
 

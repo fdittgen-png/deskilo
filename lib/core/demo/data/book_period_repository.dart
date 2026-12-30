@@ -1,9 +1,27 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:convert';
+
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+
+import '../../../features/money/domain/book_period_days.dart';
+import '../../codes/dk_code.dart';
+
+/// Refuses to close the books up to [to] while that day is not over, as the server does; [ofReturn]: the filing of a VAT
+/// return would close them.
+Never demoPeriodNotOver(DateTime to, {bool ofReturn = false}) => throw PostgrestException(
+  message: ofReturn ? 'the period of this return has not ended' : 'a period that has not ended cannot be closed',
+  code: DkCode.dkb09,
+  details: jsonEncode({
+    'reason': 'not_over',
+    if (ofReturn) 'what': 'return',
+    'from': isoDay(DateTime(to.year, to.month, to.day + 1)),
+  }),
+);
 
 /// #2365 — the book periods in memory, with the server's rules the screen
-/// shows: a period closes once, never overlaps another closed one, ends no
-/// later than today, and reopens with a reason.
+/// shows: a period closes once, never overlaps another closed one, ends
+/// before today, and reopens with a reason.
 class FakeBookPeriodRepository implements BookPeriodRepository {
   FakeBookPeriodRepository({
     required this.today,
@@ -31,14 +49,16 @@ class FakeBookPeriodRepository implements BookPeriodRepository {
   Future<BookPeriodsOverview> fetch(String workspaceId) async =>
       BookPeriodsOverview(periods: [...periods], exports: [...exports]);
 
+  /// Refuses a closing as the server does, with [reason] in the detail.
+  Never _refuse(String reason, String message) =>
+      throw PostgrestException(message: message, code: DkCode.dkb09, details: jsonEncode({'reason': reason}));
+
   @override
   Future<BookPeriod> close(String workspaceId, DateTime from, DateTime to) async {
-    if (to.isBefore(from)) throw StateError('the period ends before it starts');
-    if (to.isAfter(DateTime(today.year, today.month, today.day))) {
-      throw StateError('a period that has not ended cannot be closed');
-    }
+    if (to.isBefore(from)) _refuse('backwards', 'the period ends before it starts');
+    if (!bookPeriodIsOver(to, today)) demoPeriodNotOver(to);
     if (periods.any((p) => p.closed && !to.isBefore(p.from) && !from.isAfter(p.to))) {
-      throw StateError('part of this period is already closed');
+      _refuse('overlap', 'part of this period is already closed');
     }
     final period = BookPeriod(
       id: 'demo-period-${_next++}',

@@ -9931,8 +9931,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bookPeriodsClose => 'Periode abschließen';
 
   @override
-  String get bookPeriodsCloseBody =>
-      'Wählen Sie den ersten und den letzten Tag. Eine Periode, die noch nicht zu Ende ist, kann nicht abgeschlossen werden.';
+  String bookPeriodsCloseBody(String day) {
+    return 'Wählen Sie den ersten und den letzten Tag. Eine Periode, die noch nicht zu Ende ist, kann nicht abgeschlossen werden: Der letzte wählbare Tag ist der $day.';
+  }
 
   @override
   String get bookPeriodsClosedOwner => 'Von einem Eigentümer abgeschlossen';
@@ -9969,6 +9970,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bookPeriodsNoExports => 'Noch kein Export.';
+
+  @override
+  String bookPeriodsNothingYet(String day) {
+    return 'Alle vergangenen Tage sind schon abgeschlossen. Die nächste Periode können Sie ab dem $day abschließen.';
+  }
 
   @override
   String get bookPeriodsReason => 'Warum sie wieder geöffnet wird';
@@ -55708,6 +55714,20 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalBankRecordedForOther =>
       'Diese Zahlung ist für einen anderen Kunden erfasst. Nehmen Sie sie zuerst zurück.';
+
+  @override
+  String refusalBookPeriodNotOver(String day) {
+    return 'Diese Periode ist noch nicht zu Ende. Sie können sie ab dem $day abschließen.';
+  }
+
+  @override
+  String get refusalBookPeriodOverlap =>
+      'Ein Teil dieser Periode ist schon abgeschlossen. Wählen Sie Tage, die in keiner abgeschlossenen Periode liegen.';
+
+  @override
+  String refusalBookPeriodReturnNotOver(String day) {
+    return 'Der Zeitraum dieser Erklärung ist noch nicht zu Ende. Mit der Abgabe wird die Periode abgeschlossen; Sie können sie deshalb ab dem $day als abgegeben markieren.';
+  }
 
   @override
   String get refusalBooksClosedPeriodDated =>
