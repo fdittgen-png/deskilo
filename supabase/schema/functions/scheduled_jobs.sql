@@ -35,6 +35,7 @@ AS $function$
     ('deskilo-trace-timings-retention', '50 3 * * *', $job$select public.trace_timings_purge()$job$, null, null, false),
     ('deskilo-einvoice-receive', '13 * * * *', $job$select public.einvoice_receive_tick()$job$, null, 'deskilo_einvoice_receive_secret', false),
     ('deskilo-move-before', '35 4 * * *', $job$select public.business_move_before_purge()$job$, null, null, false),
+    ('deskilo-old-records', '* 1-3 * * *', $job$select public.business_old_records_go()$job$, null, null, false),
     ('deskilo-take-on-values', '20 4 * * *', $job$select public.take_on_values_purge()$job$, null, null, false),
     ('deskilo-whatsapp-group-marks', '35 4 * * *', $job$select public.whatsapp_group_marks_purge()$job$, null, null, false),
     ('deskilo-business-outbox', '* * * * *', $job$select public.business_outbox_tick()$job$, null, 'deskilo_business_outbox_secret', false),

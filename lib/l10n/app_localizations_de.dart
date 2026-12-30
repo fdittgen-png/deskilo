@@ -2574,6 +2574,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String attentionOldRecords(String business) {
+    return 'Die alten Daten von $business liegen noch auf diesem Server. Löschen?';
+  }
+
+  @override
   String get attentionOtherServerAgree =>
       'Einer Verbindung mit einem Unternehmen auf einem anderen Server zustimmen';
 
@@ -29655,6 +29660,20 @@ class AppLocalizationsDe extends AppLocalizations {
       'Aufträge der Datenbank nicht geprüft';
 
   @override
+  String instanceDoctorMovedBackDetail(String business, String address) {
+    return '$business ist jetzt unter $address zu Hause. Eine zurückgespielte Sicherung hat die alten Daten wieder hergebracht. Hier bleibt er in Ruhe, und sein Inhaber wird noch einmal gefragt, bevor sie gelöscht werden.';
+  }
+
+  @override
+  String instanceDoctorMovedBackOpenDetail(String business, String address) {
+    return '$business ist jetzt unter $address zu Hause. Eine zurückgespielte Sicherung hat die alten Daten wieder hergebracht. In der kommenden Nacht wird er hier zur Ruhe gelegt. Bis dahin fehlt auf dem neuen Server, was hier eingegeben wird.';
+  }
+
+  @override
+  String get instanceDoctorMovedBackTitle =>
+      'Ein weggezogener Betrieb ist wieder hier';
+
+  @override
   String instanceDoctorNeedsHuman(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -29727,6 +29746,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get instanceDoctorProbeJobs => 'Aufträge der Datenbank';
+
+  @override
+  String get instanceDoctorProbeMovedBack => 'Weggezogene Betriebe';
 
   @override
   String get instanceDoctorProbePolicies => 'Richtlinien';
@@ -30157,6 +30179,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get instanceJobNameMoveBefore =>
       'Leeren, was zum Rückgängigmachen nach einem Umzug aufbewahrt wurde';
+
+  @override
+  String get instanceJobNameOldRecords =>
+      'Nach den alten Daten eines umgezogenen Betriebs fragen und sie löschen';
 
   @override
   String get instanceJobNamePaymentReconcile =>
@@ -41819,6 +41845,32 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String movedGoneNotice(String business) {
+    return '$business ist auf einen anderen Server umgezogen.';
+  }
+
+  @override
+  String get movedGoneShow => 'Wo er jetzt ist';
+
+  @override
+  String movedRecordsAsked(String date) {
+    return 'Ab dem $date wird der Inhaber gefragt, ob die alten Daten auf diesem Server gelöscht werden dürfen. Gehen Sie vorher auf den neuen Server.';
+  }
+
+  @override
+  String movedRecordsGo(String date) {
+    return 'Die alten Daten auf diesem Server werden ab dem $date gelöscht. Danach gilt Ihr Code nicht mehr. Gehen Sie vorher auf den neuen Server.';
+  }
+
+  @override
+  String get movedRecordsGone =>
+      'Wenn Sie noch nicht gekommen sind, bitten Sie den Inhaber des Betriebs, Sie einzulassen.';
+
+  @override
+  String get movedServerUnknown =>
+      'Die App kann nicht sagen, wo dieser Betrieb ist: Der Server, auf dem er war, ist nicht mit dieser App verbunden. Verbinden Sie den Server wieder oder fragen Sie den Inhaber des Betriebs.';
+
+  @override
   String movedValueActive(String on) {
     String _temp0 = intl.Intl.selectLogic(on, {
       'yes': 'aktiv',
@@ -42949,6 +43001,123 @@ class AppLocalizationsDe extends AppLocalizations {
   String get officeSupplementLabel => 'Büro-Reservierungen';
 
   @override
+  String oldRecordsAgreed(String date) {
+    return 'Sie haben zugestimmt. Die alten Daten werden ab dem $date in der Nacht gelöscht. Bis dahin können Sie es zurücknehmen.';
+  }
+
+  @override
+  String get oldRecordsAsk =>
+      'Dürfen die alten Daten gelöscht werden? Wenn Sie nicht antworten, bleiben sie.';
+
+  @override
+  String get oldRecordsBack => 'Mein Ja zurücknehmen';
+
+  @override
+  String oldRecordsCopy(String date, String rows, String files) {
+    return 'Letzte Kopie für den neuen Server: $date, Datensätze: $rows, Dateien: $files.';
+  }
+
+  @override
+  String oldRecordsFile(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Zeilen kennt nur dieser Server',
+      one: 'Eine Zeile kennt nur dieser Server',
+    );
+    return '$_temp0, aus der Zeit nach der letzten Kopie: wer welche Daten gelesen hat, und Zahlungen, die spät kamen.';
+  }
+
+  @override
+  String get oldRecordsFileFailed =>
+      'Die Datei wurde nicht gespeichert. Versuchen Sie es noch einmal.';
+
+  @override
+  String get oldRecordsFileFirst =>
+      'Bevor Sie Ja sagen: Speichern Sie diese Datei, oder sagen Sie, dass Sie sie nicht brauchen.';
+
+  @override
+  String get oldRecordsFileReady =>
+      'Die Datei ist erledigt: Sie ist gespeichert, oder Sie brauchen sie nicht.';
+
+  @override
+  String get oldRecordsFileSave => 'Datei speichern';
+
+  @override
+  String get oldRecordsFileSkip => 'Ich brauche sie nicht';
+
+  @override
+  String get oldRecordsGoes =>
+      'Gelöscht werden: Kunden, Mitglieder, Buchungen, Rechnungen, Zahlungen, Dateien und Schlüssel dieses Betriebs. Das ist endgültig: Niemand kann es zurückholen.';
+
+  @override
+  String oldRecordsGone(String address) {
+    return 'Die alten Daten auf diesem Server werden gerade gelöscht oder sind schon weg. Der Betrieb ist bei $address.';
+  }
+
+  @override
+  String oldRecordsHere(String business, String server) {
+    return '$business auf dem Server $server';
+  }
+
+  @override
+  String oldRecordsKept(String date) {
+    return 'Die alten Daten bleiben. Sie werden am $date wieder gefragt.';
+  }
+
+  @override
+  String get oldRecordsName => 'Name des Betriebs';
+
+  @override
+  String oldRecordsNameWrong(String business) {
+    return 'Schreiben Sie den Namen so, wie er hier steht: $business';
+  }
+
+  @override
+  String get oldRecordsNo => 'Nein, behalten';
+
+  @override
+  String get oldRecordsNone =>
+      'Dieser Betrieb arbeitet hier. Es gibt keine alten Daten, die zu löschen wären.';
+
+  @override
+  String get oldRecordsNotDone =>
+      'Das ging nicht. Prüfen Sie Ihre Verbindung und versuchen Sie es noch einmal.';
+
+  @override
+  String oldRecordsPeople(String people) {
+    return 'Personen, die hier zum Betrieb gehören: $people. Wer noch nicht gekommen ist, lesen Sie auf dem neuen Server.';
+  }
+
+  @override
+  String get oldRecordsStays =>
+      'Es bleibt: der Name des Betriebs, wo er jetzt ist und der Tag des Umzugs. Partner auf diesem Server behalten die gemeinsamen Bestellungen, und Personen behalten ihr Konto.';
+
+  @override
+  String get oldRecordsTitle => 'Alte Daten auf diesem Server';
+
+  @override
+  String get oldRecordsUnknownHere =>
+      'Dieser Server fragt noch nicht nach alten Daten. Sein Betreiber muss ihn aktualisieren.';
+
+  @override
+  String oldRecordsWaits(String date) {
+    return 'Am $date werden Sie gefragt, ob die alten Daten gelöscht werden dürfen. Ohne Ihr Ja wird nichts gelöscht.';
+  }
+
+  @override
+  String oldRecordsWhere(String business, String address, String date) {
+    return '$business ist seit dem $date bei $address. Die alten Daten liegen noch auf diesem Server.';
+  }
+
+  @override
+  String get oldRecordsYes => 'Ja, löschen';
+
+  @override
+  String get oldRecordsYesText =>
+      'Die alten Daten werden sieben Tage nach Ihrem Ja gelöscht. Bis dahin können Sie es zurücknehmen.';
+
+  @override
   String get onboardingChange => 'Ändern';
 
   @override
@@ -43192,6 +43361,91 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get onboardingWorkIntro =>
       'Wie üblich ausgefüllt. Ändern Sie, was bei Ihnen anders ist.';
+
+  @override
+  String operatorRecordsAgreed(String date) {
+    return 'Der Inhaber hat zugestimmt. Die Daten werden ab dem $date gelöscht.';
+  }
+
+  @override
+  String get operatorRecordsAsk => 'Den Inhaber erneut fragen';
+
+  @override
+  String operatorRecordsAsked(String date) {
+    return 'Der Inhaber ist seit dem $date gefragt und hat noch nicht geantwortet.';
+  }
+
+  @override
+  String operatorRecordsAskedNow(String business) {
+    return 'Der Inhaber von $business wird ab jetzt gefragt.';
+  }
+
+  @override
+  String get operatorRecordsBack =>
+      'Der Betrieb ist wieder hier. Es wird nichts mehr von ihm gelöscht, und seine Dateien bleiben.';
+
+  @override
+  String get operatorRecordsBusy =>
+      'Die Daten waren gerade in Gebrauch. Der Server versucht es von selbst wieder.';
+
+  @override
+  String operatorRecordsDone(String date) {
+    return 'Am $date wurde alles gelöscht.';
+  }
+
+  @override
+  String get operatorRecordsEmpty =>
+      'Kein Betrieb ist von diesem Server weggezogen.';
+
+  @override
+  String get operatorRecordsFileLeft =>
+      'Eine Datei konnte noch nicht gelöscht werden. Der Server versucht es von selbst wieder.';
+
+  @override
+  String operatorRecordsFiles(String rows) {
+    return 'Alle $rows Datensätze sind weg. Die Dateien werden gelöscht.';
+  }
+
+  @override
+  String operatorRecordsMoved(String address, String date) {
+    return 'Seit $date auf $address.';
+  }
+
+  @override
+  String get operatorRecordsNotAsked =>
+      'Der Inhaber wurde nicht gefragt. Bitte versuchen Sie es erneut.';
+
+  @override
+  String operatorRecordsRuns(String rows) {
+    return 'Die Daten werden gelöscht: $rows Datensätze sind weg.';
+  }
+
+  @override
+  String operatorRecordsSize(String rows, String files) {
+    return 'Letzte Kopie: $rows Datensätze, $files Dateien.';
+  }
+
+  @override
+  String operatorRecordsStopped(String what) {
+    return 'Das Löschen ist stehen geblieben. Der Server versucht es von selbst wieder; bleibt es dabei, melden Sie diesen Code: $what';
+  }
+
+  @override
+  String get operatorRecordsText =>
+      'Ihre alten Daten bleiben auf diesem Server, bis der Inhaber des Betriebs dem Löschen zustimmt. Nur der Inhaber kann Ja sagen.';
+
+  @override
+  String get operatorRecordsTitle => 'Weggezogene Betriebe';
+
+  @override
+  String operatorRecordsUndecided(String what) {
+    return 'Noch wird nichts gelöscht: Diese Version des Servers weiß nicht, was mit $what geschehen soll. Aktualisieren Sie den Server; bleibt es dabei, melden Sie diese Namen.';
+  }
+
+  @override
+  String operatorRecordsWaits(String date) {
+    return 'Der Inhaber wird am $date gefragt.';
+  }
 
   @override
   String get orderAddressRefused =>
@@ -55132,6 +55386,21 @@ class AppLocalizationsDe extends AppLocalizations {
       'Auf diese Gutschrift ist nichts zurückzuzahlen: Sie mindert, was auf ihrer Rechnung noch offen ist.';
 
   @override
+  String get refusalOldName => 'Das ist nicht der Name des Betriebs.';
+
+  @override
+  String get refusalOldNotAsked =>
+      'Die Frage ist noch nicht gekommen. Öffnen Sie diese Seite an dem genannten Tag wieder.';
+
+  @override
+  String get refusalOldNotMoved =>
+      'Dieser Betrieb ist nicht umgezogen, oder er ist zurückgekommen. Seine Daten bleiben.';
+
+  @override
+  String get refusalOldRecordsGo =>
+      'Die alten Daten werden schon gelöscht. Das lässt sich nicht zurücknehmen.';
+
+  @override
   String get refusalOpenStock => 'Lager öffnen';
 
   @override
@@ -60442,6 +60711,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Umzug, anderer Server, letzte Kopie, Ruhe';
 
   @override
+  String get searchWordsSettingInstanceOldRecords =>
+      'alte Daten, löschen nach dem Umzug, umgezogener Betrieb';
+
+  @override
   String get searchWordsSettingLocaleDefaultCurrency =>
       'euro, franken, pfund, dollar';
 
@@ -64836,6 +65109,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ob dieser Server neue Betriebe aufnimmt. Der Betreiber des Servers ändert es unter Diagnose.';
 
   @override
+  String get settingHintInstanceOldRecordsDays =>
+      'Nach dem Umzug auf einen anderen Server bleiben die Daten eines Betriebs hier geschlossen liegen. Nach diesen Tagen wird sein Inhaber gefragt, ob sie gelöscht werden dürfen. Ohne ein Ja bleiben sie.';
+
+  @override
   String get settingHintKpiCapacityRangeDays =>
       'Von der Plattform festgelegt: der längste Zeitraum, den eine Kapazitätskennzahl abdecken darf. Er begrenzt die Abfrage.';
 
@@ -65674,6 +65951,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelInstanceNewBusinesses =>
       'Neue Betriebe auf diesem Server';
+
+  @override
+  String get settingLabelInstanceOldRecordsDays =>
+      'Tage, bis der Inhaber nach den alten Daten gefragt wird';
 
   @override
   String get settingLabelKpiCapacityRangeDays =>

@@ -208,6 +208,7 @@ void main() {
       line(AttentionKind.person, AttentionAction.answerRightsRequests, 1),
       line(AttentionKind.person, AttentionAction.answerLinkRequests, 2),
       line(AttentionKind.yours, AttentionAction.renewAssistantAccess, 1),
+      line(AttentionKind.instance, AttentionAction.answerOldRecords, 1),
       const Attention.unread('stockTransfers'),
     ]);
     final texts = tester
@@ -449,6 +450,7 @@ void main() {
       AttentionAction.checkOtherServerMessage: '/settings/customer-links',
       AttentionAction.askMovedPartner: '/settings/customer-links',
       AttentionAction.invitePartnerAgain: '/settings/customer-links',
+      AttentionAction.answerOldRecords: '/settings/old-records',
       AttentionAction.answerOtherServerOrder: '/money/orders',
       AttentionAction.checkOtherServerOrder: '/money/orders',
     };

@@ -11,6 +11,8 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/inline_banner.dart';
+import '../../../workspace/domain/business_move.dart';
+import '../../../workspace/providers/move_server_providers.dart';
 import '../../providers/business_people_providers.dart';
 
 /// The [code] in groups of four, as a person reads and types it.
@@ -20,9 +22,10 @@ String codeInGroups(String code) => [
 
 /// The button that asks for the own code, then the code and what to do with it.
 class MovedCode extends ConsumerStatefulWidget {
-  const MovedCode(this.workspaceId, {super.key});
+  const MovedCode(this.of, {super.key});
 
-  final String workspaceId;
+  /// Where the business went, with the server that said so: only it gives the code out.
+  final ServerRead<BusinessMoved?> of;
 
   @override
   ConsumerState<MovedCode> createState() => _MovedCodeState();
@@ -36,12 +39,13 @@ class _MovedCodeState extends ConsumerState<MovedCode> {
   /// Asks the server for the code of the person.
   Future<void> _show() async {
     final l10n = context.l10n;
+    final of = widget.of;
     setState(() => _asking = true);
     String? code;
     final problem = await guardSave(
       domain: 'instance',
       message: 'own code of the move not read',
-      action: () async => code = await ref.read(readMoveCodeProvider)(widget.workspaceId),
+      action: () async => code = await ref.read(readMoveCodeProvider)(of),
       problem: (error) => knownRefusalText(l10n, error) ?? l10n.businessMovedCodeFailed,
     );
     if (!mounted) return;

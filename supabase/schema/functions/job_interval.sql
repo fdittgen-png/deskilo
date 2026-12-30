@@ -10,5 +10,6 @@ AS $function$
     when p_schedule = '* * * * *' then make_interval(mins => 1)
     when p_schedule ~ '^\*/[1-9][0-9]? \* \* \* \*$' then make_interval(mins => substring(p_schedule from '^\*/([0-9]+)')::integer)
     when p_schedule ~ '^[0-9]{1,2} \* \* \* \*$' then make_interval(hours => 1)
+    when p_schedule ~ '^\* [0-9]{1,2}-[0-9]{1,2} \* \* \*$' then make_interval(days => 1)
     when p_schedule ~ '^[0-9]{1,2} [0-9]{1,2} \* \* \*$' then make_interval(days => 1) end
 $function$

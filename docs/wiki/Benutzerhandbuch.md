@@ -7720,6 +7720,30 @@ Ein Betrieb kann auf einen anderen DesKilo-Server umziehen. Öffnen Sie ihn dana
 
 Der Inhaber findet dort auch den Weg zu **Umzug auf einen anderen Server**.
 
+Stimmt der Inhaber zu, dass die alten Daten gelöscht werden, nennt die Seite den Tag. Gehen Sie vorher auf den neuen Server: Danach gilt Ihr Code nicht mehr.
+
+<!-- anchor: user.workspace.old-records -->
+### Alte Daten auf diesem Server
+
+**Zielgruppe:** Inhaber
+
+Ihr Betrieb ist umgezogen, und seine alten Daten liegen noch auf dem alten Server. Sie entscheiden, ob sie gelöscht werden. Ohne Ihr Ja bleiben sie.
+
+1. Öffnen Sie auf dem alten Server **Was auf Sie wartet** und drücken Sie die Zeile zu den alten Daten. Sie kommt einige Tage, bevor der Server Sie fragt.
+2. Bietet die Seite eine Datei an, drücken Sie **Datei speichern** oder **Ich brauche sie nicht**. In der Datei steht, was nur der alte Server weiß: wer welchen Datensatz gelesen hat, und Zahlungen, die spät kamen.
+3. Lesen Sie, was geht und was bleibt. Die Seite nennt neben Ihrem Betrieb den Server. Drücken Sie **Ja, löschen** oder **Nein, behalten**.
+4. Für ein Ja geben Sie den Namen des Betriebs ein und bestätigen mit Ihrem zweiten Faktor.
+
+**Gut zu wissen**
+
+- Der Betreiber des Servers legt fest, nach wie vielen Tagen Sie gefragt werden. Am Anfang sind es 30.
+- Die alten Daten werden sieben Tage nach Ihrem Ja gelöscht, in der Nacht. Bis dahin behalten Sie sie mit **Mein Ja zurücknehmen**.
+- Nach einem Nein bleiben sie, und Sie werden später wieder gefragt.
+- Was gelöscht ist, lässt sich nicht zurückholen. Der alte Server behält den Namen des Betriebs, wo er jetzt ist und den Tag des Umzugs. Partner dort behalten die Bestellungen, die sie mit Ihnen teilen.
+- Sobald das Löschen beginnt, gelten die Codes des alten Servers nicht mehr. Sehen Sie vor Ihrem Ja auf dem neuen Server nach, wer noch nicht gekommen ist.
+
+**Siehe auch:** [Wenn Ihr Betrieb umgezogen ist](#wenn-ihr-betrieb-umgezogen-ist)
+
 <!-- anchor: user.workspace.member-before -->
 ### Ich war schon Mitglied
 

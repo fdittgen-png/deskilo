@@ -9,6 +9,8 @@
 // first test, so a new kind of work cannot join the list unproven.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/closed_page_notice.dart';
+import 'package:deskilo/app/demo_business_move.dart';
+import 'package:deskilo/app/demo_old_records.dart';
 import 'package:deskilo/app/route_access.dart';
 import 'package:deskilo/app/route_classes.dart';
 import 'package:deskilo/app/router.dart';
@@ -70,6 +72,7 @@ import 'package:deskilo/features/stock/domain/stock_reorder.dart';
 import 'package:deskilo/features/stock/domain/stock_reversals.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
 import 'package:deskilo/features/workspace/domain/attention.dart';
+import 'package:deskilo/features/workspace/domain/business_move.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/setup_status.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -825,6 +828,19 @@ final _fixtures = <String, _Fixture>{
       ),
     ];
   }),
+  // One question, asked of the owner of a business that has moved.
+  'oldRecords': _Fixture(
+    _Shape.perRecord,
+    most: 1,
+    (n) => standardTestOverrides(
+      workspace: FakeWorkspaceRepository.withWorkspace(),
+      businessMove: FakeBusinessMoveRepository()
+        ..gone = n == 0
+            ? null
+            : BusinessMoved(name: 'New server', address: 'https://new-server.example.com', country: 'DE', movedAt: _since(30)),
+      oldRecords: FakeOldRecordsRepository(current: FakeOldRecordsRepository.asked(_since(0))),
+    ),
+  ),
   // The person's own work: a class place offered, held until a time to come.
   'placeOffers': _Fixture(_Shape.count, aged: false, (n) {
     final now = kTestNow;

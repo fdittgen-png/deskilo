@@ -51,6 +51,7 @@
   "instanceJobNameSessionRoomHire": "Facturer les salles louées par les intervenants",
   "instanceJobNameTraceTimingsRetention": "Supprimer les anciens temps des formulaires",
   "instanceJobNameEinvoiceReceive": "Récupérer les factures électroniques des fournisseurs",
+  "instanceJobNameOldRecords": "Demander pour les anciennes données d’une entreprise partie, et les supprimer",
   "instanceJobNameMoveBefore": "Vider ce qui était conservé pour annuler une arrivée après un déménagement",
   "instanceJobNameTakeOnValues": "Vider les anciens fichiers repris d'un autre système",
   "instanceJobNameWhatsappGroupMarks": "Supprimer les notes de groupes WhatsApp des personnes parties",

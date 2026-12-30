@@ -23,6 +23,10 @@ begin
   -- the index on the place lets at most one departure be let go to it
   select * into v from public.business_departures d
    where d.business_id = any (v_rooms) and d.place_id = p_place and d.released_at is not null for update;
+  if exists (select 1 from public.business_old_records r join public.business_departures d on d.id = r.departure_id
+              where d.place_id = p_place and r.began_at is not null) then
+    return public.business_move_no('records_go', 'its owner agreed that the old records are deleted, and that has begun: it cannot go on here');
+  end if;
   if v.id is null then
     return public.business_move_no('not_released', 'this server has not let go of a business to that place: wake it in the app');
   end if;
@@ -38,6 +42,7 @@ begin
   perform set_config('deskilo.at_rest', '', true);
   update public.workspaces set name = name where id = any (v_rooms);
   perform public.business_moved_is_back(v_rooms);
+  delete from public.business_old_records where departure_id = v.id;
   delete from public.business_move_codes where departure_id = v.id;
   update public.business_departures set ended_at = now(), ended_how = 'handed_back', release = null where id = v.id returning * into v;
   perform public.business_rest_note(v_rooms, 'woken', jsonb_build_object('reason', 'moved_away', 'place', p_place));

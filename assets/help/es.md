@@ -7379,6 +7379,29 @@ Un negocio puede mudarse a otro servidor DesKilo. Si después lo abre aquí, una
 
 El propietario encuentra allí también el acceso a la página de la mudanza.
 
+Cuando el propietario acepta que se borren los datos antiguos, la página indica el día. Vaya al servidor nuevo antes de ese día: después su código ya no sirve.
+
+### Datos antiguos en este servidor
+
+**Público:** Propietario
+
+Su negocio se ha mudado y sus datos antiguos siguen en el servidor antiguo. Usted decide si se borran. Sin su sí, se quedan.
+
+1. En el servidor antiguo abra **Lo que le espera** y pulse la línea de los datos antiguos. Aparece unos días antes de que el servidor le pregunte.
+2. Si la página ofrece un archivo, pulse **Guardar el archivo** o **No lo necesito**. Contiene lo que solo sabe el servidor antiguo: quién leyó qué registro y los pagos que llegaron tarde.
+3. Lea qué se va y qué se queda. La página nombra el servidor junto a su negocio. Pulse **Sí, borrarlos** o **No, conservarlos**.
+4. Para un sí, escriba el nombre del negocio y confirme con su segundo factor.
+
+**Conviene saber**
+
+- El operador del servidor fija después de cuántos días se le pregunta. Al principio son 30.
+- Los datos antiguos se borran siete días después de su sí, durante la noche. Hasta entonces, **Retirar mi sí** los conserva.
+- Después de un no se quedan, y se le pregunta de nuevo más adelante.
+- Lo que se borra no se puede recuperar. El servidor antiguo guarda el nombre del negocio, dónde está ahora y el día de la mudanza. Los socios de allí conservan los pedidos que comparten con usted.
+- En cuanto empieza el borrado, los códigos del servidor antiguo ya no sirven. Antes de decir sí, mire en el servidor nuevo quién no ha venido todavía.
+
+**Véase también:** [Cuando su negocio se ha mudado](help:user.workspace.moved)
+
 ### Ya era miembro
 
 **Público:** Todos
@@ -11750,6 +11773,15 @@ En la página **Trasladar a otro servidor** el propietario ve a las personas del
 4. Cree un código nuevo para la persona correcta. Los códigos anteriores de esta ficha no vuelven a servir, y lo personal del servidor anterior no volverá nunca.
 
 **Otra persona tiene el código de esta persona** junto a un nombre significa que otra cuenta ha escrito el código correcto del servidor anterior. Pregunte quién ha venido y termine la afiliación si era la persona equivocada.
+
+**Los datos antiguos en el servidor anterior**
+
+Después de la mudanza los datos se quedan en el servidor anterior hasta que el propietario acepta que se borren. En **Diagnóstico**, **Empresas**, el operador encuentra la lista **Negocios que se han mudado**: cuándo se mudó cada uno, el tamaño de la última copia, cómo va la pregunta y qué la impide. **Preguntar de nuevo al propietario** hace que la pregunta llegue ahora. Solo el propietario puede decir sí, y ningún botón borra nada aquí.
+
+**Cuando restaura una copia de seguridad del servidor anterior**
+
+- Un negocio que se había mudado puede estar de nuevo aquí. **Ejecutar la comprobación de seguridad** dice entonces **Un negocio que se había mudado está de nuevo aquí** y nombra la dirección donde está ahora. El servidor lo pone en reposo la noche siguiente y pregunta de nuevo a su propietario. La lista también lo dice.
+- Una copia anterior a la mudanza no sabe nada de ella. Ponga usted mismo el negocio en reposo antes de dejar entrar a nadie.
 
 **Véase también:** [Los pasos del propietario](help:user.workspace.settings.move)
 

@@ -22,7 +22,7 @@ import 'walked_routes.dart';
 
 /// #3619 — how many workspace routes the guards above hold; it only rises
 /// (the follow-up guards the rest, the most used modules first).
-const _guardedWorkspaceRoutes = 135; // the move of a business to another server
+const _guardedWorkspaceRoutes = 136; // the old records of a business that moved
 
 void main() {
   test('the guarded workspace routes only rise', () {
