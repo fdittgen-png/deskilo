@@ -7,11 +7,12 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { wayOf } from './acts.mjs';
-import { Book } from './book.mjs';
+import { Book, homeOf } from './book.mjs';
 import { daysOf, live, minuteOf, Tally } from './days.mjs';
 import { giveWay, overdue } from './others.mjs';
 import { fileOf, outfitOf } from './outfit.mjs';
 import { assertTestBusiness, assertTestName } from './guard.mjs';
+import { hoursOf, projectOf, typedLength } from './hours.mjs';
 import { personCalled, personIn } from './people.mjs';
 import { count, countTable, readScenario } from './reader.mjs';
 import { plannedBusinesses } from './setup.mjs';
@@ -311,4 +312,26 @@ test('a business that went on is brought back before a line of an earlier day is
   chosen.length = 0;
   await live(context, [{ id: 'BA', name: 'Baker UAT', owner: { id: 'P1' } }], days, { PO: async () => {} });
   assert.ok(!chosen.some((id) => id.startsWith('day/')), chosen.join('\n')); // it stands there already
+});
+
+test('hours go to the project of their kind, and only for who is in its team', () => {
+  const file = { ...town([]), People: [['ID', 'Name', 'Test email'], [['P1', 'Ada Moss', 'a@x.invalid'], ['P2', 'Bo Lind', 'b@x.invalid']]],
+    Roles: [['Space', 'Person'], [['BA', 'Ada Moss'], ['BA', 'Bo Lind']]] };
+  const projects = [{ name: 'Mill', basis: ['Billable'], about: 'Mill', team: [] }, { name: 'House', basis: ['Payroll'], team: ['P2'] }];
+  const plan = { id: 'BA', owner: { id: 'P1' }, outfit: { projects } };
+  const line = (party, detail) => ({ id: 'U1', kind: 'Time entry', business: 'BA', party, detail, qty: 150 });
+  assert.deepEqual(hoursOf(line('Bo', 'T1 · Payroll · Oven · clean')), { number: 'T1', basis: 'Payroll', work: 'Oven · clean', minutes: 150 });
+  assert.equal(typedLength(150), '2:30');
+  assert.equal(projectOf(plan, line('Ada', 'T2 · Billable · Survey · Mill01')).name, 'Mill');
+  assert.ok(wayOf({ file }, { line: line('Bo • oven', 'T1 · Payroll · Oven'), plan }));
+  assert.equal(wayOf({ file }, { line: line('Bo', 'T3 · Billable · Mill01'), plan }), null); // not in its team
+  assert.equal(wayOf({ file }, { line: line('Ada', 'T4 · Billable · Hall'), plan }), null); // no project of that name
+});
+
+test('what the town keeps lies outside of build, for the robot and the server alike', () => {
+  assert.equal(homeOf({ HOME: '/home/ada' }), '/home/ada/.deskilo-town');
+  assert.equal(homeOf({ HOME: '/home/ada', TOWN_HOME: '/srv/town' }), '/srv/town');
+  const script = fs.readFileSync(new URL('server.sh', import.meta.url), 'utf8');
+  assert.match(script, /^HOME_OF_TOWN=\$\{TOWN_HOME:-\$HOME\/\.deskilo-town\}$/m);
+  assert.doesNotMatch(script, /build\/town/);
 });

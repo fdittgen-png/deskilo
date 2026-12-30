@@ -24,7 +24,10 @@ TOOLS=${TOWN_LANE_TOOLS:-$HOME/.claude/lane-tools}
 COLIMA=${TOWN_COLIMA:-$HOME/.claude/hooks/guarded-colima.sh}
 PROFILE=${COLIMA_PROFILE:-deskilo-recovery}
 export DOCKER_HOST="unix://$HOME/.colima/$PROFILE/docker.sock"
-HELD=$REPO/build/town/holder.pid
+# Outside of build/: whatever clears that folder would take the book and the sign-ins of the town with it, and without
+# them its data cannot be gone on with. town.mjs looks in the same place.
+HOME_OF_TOWN=${TOWN_HOME:-$HOME/.deskilo-town}
+HELD=$HOME_OF_TOWN/holder.pid
 # What a walk through the screens does not need, and what could reach another machine.
 LEFT_OUT=mailpit,studio,imgproxy,edge-runtime,logflare,vector,postgres-meta,supavisor,realtime
 
@@ -37,7 +40,7 @@ first_port() {
 # Writes the folder of the stack [name]: the configuration of the repository with a name and ports of its own, and copies
 # of the migrations and mails of this working copy; the CLI reads nothing outside the folder it is given.
 configure() {
-  local dir=$REPO/build/town/$1 p
+  local dir=$HOME_OF_TOWN/$1 p
   p=$(first_port "$1")
   mkdir -p "$dir/supabase"
   rm -rf "$dir/supabase/migrations" "$dir/supabase/templates"
@@ -116,7 +119,7 @@ start() {
 }
 
 status() {
-  local dir=$REPO/build/town/$1
+  local dir=$HOME_OF_TOWN/$1
   machine_runs || { echo "the virtual machine is off"; return 0; }
   supabase status --workdir "$dir" -o env 2>/dev/null | grep -E '^API_URL' || echo "stack $1 is off"
   only_here "$1" && echo "on this machine only"
@@ -135,12 +138,12 @@ case "${1:-}" in
   settle) settle ;;
   pause) release || true ;;
   off)
-    for name in one two; do [ -d "build/town/$name" ] && supabase stop --workdir "build/town/$name" >/dev/null 2>&1 || true; done
+    for name in one two; do [ -d "$HOME_OF_TOWN/$name" ] && supabase stop --workdir "$HOME_OF_TOWN/$name" >/dev/null 2>&1 || true; done
     "$COLIMA" stop || true
     release || true ;;
   wipe) [ -n "${2:-}" ] || { echo "which stack: one or two" >&2; exit 2; }
     supabase stop --no-backup --workdir "$(configure "$2")"
-    rm -rf "build/town/$2/born" "build/town/$2/book.jsonl" "build/town/$2/people" ;;
+    rm -rf "$HOME_OF_TOWN/$2/born" "$HOME_OF_TOWN/$2/book.jsonl" "$HOME_OF_TOWN/$2/people" ;;
   _hold) while sleep 60; do :; done ;;
   *) sed -n 5,14p "$0"; exit 2 ;;
 esac

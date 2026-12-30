@@ -6,14 +6,14 @@
 //   node tool/web/town/town.mjs setup SCENARIO PLAN [--only BA,MI] [--stack one] [--web build/web]
 //   node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05 [--only BA,MI]
 //
-// SCENARIO and PLAN are private files; what the run keeps and what a failure leaves lies in build/town/<stack>.
+// SCENARIO and PLAN are private files; what the run keeps and what a failure leaves lies in ~/.deskilo-town/<stack>.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertLocal, failureReport, stackOf, wordsFrom } from '../walk/guard.mjs';
-import { Book } from './book.mjs';
+import { Book, homeOf } from './book.mjs';
 import { daysOf, live } from './days.mjs';
 import { giveWay, whoWaits } from './others.mjs';
 import { countTable, readFile, readScenario } from './reader.mjs';
@@ -39,7 +39,7 @@ function townOf(dir) {
  * reason with the words and a picture of every open window behind; the book and the sign-ins are closed in any case.
  */
 async function withTown(act) {
-  const dir = path.join(repo, 'build/town', opt('stack', 'one'));
+  const dir = path.join(homeOf(process.env), opt('stack', 'one'));
   const { stack, born } = townOf(dir);
   const book = new Book(path.join(dir, 'book.jsonl'), born);
   const windows = new Windows({ stack, web: path.resolve(repo, opt('web', 'build/web')), dir, executablePath: process.env.BROWSER_EXECUTABLE });

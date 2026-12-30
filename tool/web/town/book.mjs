@@ -14,6 +14,9 @@ function append(to, text) {
   try { fs.writeSync(file, text); fs.fsyncSync(file); } finally { fs.closeSync(file); }
 }
 
+/** Where the town keeps its book, its sign-ins and its stacks: outside of build/, which is cleared; server.sh says the same. */
+export const homeOf = ({ TOWN_HOME, HOME }) => TOWN_HOME ?? path.join(HOME, '.deskilo-town');
+
 export class Book {
   /**
    * Opens the book at [file] for the town named [town], the address and the first start of its server together: a book of

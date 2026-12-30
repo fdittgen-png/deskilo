@@ -10,6 +10,7 @@
 // tool/web/walk/ways.mjs; what "outfit" holds stands in outfit.mjs. The name of the business and the address of its owner come from the scenario.
 import { checkBusiness, describeBusiness, findFeature, openSetting, pickTime, typedDate } from '../walk/ways.mjs';
 import { assertTestBusiness, assertTestName } from './guard.mjs';
+import { startProjects } from './hours.mjs';
 import { fitOut, outfitOf } from './outfit.mjs';
 import { gather, peopleOf } from './people.mjs';
 import { table } from './reader.mjs';
@@ -238,6 +239,7 @@ export async function setUp(context, plans) {
     if (plan.outfit?.till) await addTill(context, person, 'setup/' + plan.id, plan.outfit.till);
     if (plan.outfit?.rules) await setRules(context, person, 'setup/' + plan.id, plan.outfit.rules);
     await gather(context, person, plan);
+    if (plan.outfit?.projects) await startProjects(context, person, plan);
     context.log(plan.id + ' is set up');
   }
 }

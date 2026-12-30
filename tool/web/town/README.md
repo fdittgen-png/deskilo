@@ -23,7 +23,7 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
   The stack `two` has ports of its own for a later move from one server to another.
 - **reader.mjs** puts the lines of the scenario in the order of date and time over all businesses. `kinds.mjs` holds the
   decision for each kind: a step on a screen, a figure to compare, a note, or not possible. A line that fits nothing stops it.
-- **book.mjs** keeps what is done by the ID of its line, with what the app gave for it, in `build/town/<stack>/book.jsonl`.
+- **book.mjs** keeps what is done by the ID of its line, with what the app gave for it, in `~/.deskilo-town/<stack>/book.jsonl`.
   A stopped run goes on there. A step whose end is not known is looked for on the screen first.
 - **guard.mjs** asks the page after every change of business: the name ends in " UAT", the app marks the business as a test
   one, and the server is this machine. The first no ends the run.
@@ -40,10 +40,16 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
   **acts.mjs** holds the way of each kind, and says for which of its lines there is one.
 - **trade.mjs** orders goods, takes them in, records and approves the bills, issues invoices, and reads the payments of a
   day in as one statement; a payment has a way only once the book knows the number of its invoice.
+- **till.mjs** opens the till with its float, sells what each table had and takes the card, counts the drawer, closes the
+  day and compares its report with the sum of the scenario. The till has no commissioning: the app only warns of it.
+- **hours.mjs** makes the projects with their teams and records the hours of each person on them. A project needs a
+  customer, so work for the business itself is kept on one whose customer is the business.
+- What the town keeps lies in `~/.deskilo-town` (or `TOWN_HOME`), never in `build/`: the book and the sign-ins of the
+  people cannot be made again, and without them the data on the server is of no use.
 - **others.mjs** looks who waits for memory on this computer. `live` asks between two lines: when a job over 2900 MB has
   waited for 5 minutes, or any other for 10, it closes the browser, gives the booking back and goes on when there is a
   place again. `setup` asks between two businesses and ends with exit code 75; the next run goes on from the book. The
   virtual machine stays on in both: `server.sh off` gives that back too.
 - **server.sh settle** lowers the booking to what the running town may still take; town.mjs calls it itself.
-- What stops a run lies in `build/town/<stack>/failures/` with the words and a picture of every window. A fault that does
+- What stops a run lies in `~/.deskilo-town/<stack>/failures/` with the words and a picture of every window. A fault that does
   not stop it is a line in `faults.txt`.
