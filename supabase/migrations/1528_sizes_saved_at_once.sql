@@ -36,7 +36,7 @@ begin
 end;
 $function$;
 
--- restates 1194
+-- restates 0837: 38 of 168 lines change
 CREATE OR REPLACE FUNCTION public.save_item_variants_v1(p_workspace_id uuid, p_item_id uuid, p_expected_revision integer, p_request_id uuid, p_variants jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -206,7 +206,7 @@ begin
 end;
 $function$;
 
--- restates 1194
+-- restates 1194: 22 of 249 lines change
 CREATE OR REPLACE FUNCTION public.save_stock_item_v1(p_workspace_id uuid, p_item_id uuid, p_expected_revision integer, p_request_id uuid, p_item jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql

@@ -36566,14 +36566,14 @@
   },
   "stockVariantsFillCodes": "Numera i codici a barre",
   "stockVariantsFillPrices": "Copia il prezzo in basso",
-  "stockVariantsFilled": "Righe compilate: {count}.",
+  "stockVariantsFilled": "{count, plural, one{È stata compilata una riga.} other{Sono state compilate {count} righe.}}",
   "stockVariantsFurther": "Altri codici",
   "stockVariantsGoesOff": "Viene disattivata al salvataggio, non eliminata. Le sue scorte e i suoi documenti restano.",
   "stockVariantsHint": "Una variante è un valore per ciascuna dimensione, ad esempio rosso e taglia M. La giacenza è tenuta per variante.",
   "@stockVariantsHint": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockVariantsMore": "Mostra altre {count}",
+  "stockVariantsMore": "{count, plural, one{Mostra un’altra riga} other{Mostra altre {count} righe}}",
   "stockVariantsNoDimensions": "Aggiungere prima una dimensione, come il colore o la taglia.",
   "@stockVariantsNoDimensions": {
     "description": "#4169 the stock editors: a label or message"
@@ -36583,12 +36583,12 @@
   "stockVariantsOff": "Disattivata, non eliminata",
   "stockVariantsPasteCodes": "Incolla i codici a barre",
   "stockVariantsPasteEmpty": "Non c’è testo da incollare. Copi prima la colonna nel suo foglio di calcolo.",
-  "stockVariantsPasteLeft": "L’elenco era troppo corto per altre {count}: {lines}.",
+  "stockVariantsPasteLeft": "{count, plural, one{L’elenco era troppo corto per un’altra riga: {lines}.} other{L’elenco era troppo corto per altre {count} righe: {lines}.}}",
   "stockVariantsPastePrices": "Incolla i prezzi",
-  "stockVariantsPasteShort": "Righe spuntate che non hanno ricevuto nulla: {count}.",
+  "stockVariantsPasteShort": "{count, plural, one{Una riga spuntata non ha ricevuto nulla.} other{{count} righe spuntate non hanno ricevuto nulla.}}",
   "stockVariantsPasteWide": "Sono state riprese solo le prime due colonne, come prezzo e codice a barre.",
-  "stockVariantsPasted": "Righe incollate: {count}.",
-  "stockVariantsTicked": "{ticked} combinazioni su {all} sono spuntate. Vengono create solo quelle spuntate.",
+  "stockVariantsPasted": "{count, plural, one{È stata incollata una riga.} other{Sono state incollate {count} righe.}}",
+  "stockVariantsTicked": "Spuntate: {ticked} su {all}. Vengono create solo le combinazioni spuntate.",
   "stockVariantsTooMany": "Sarebbero {count} combinazioni. Un articolo può averne al massimo {max}. Scelga meno valori, oppure crei due articoli, per esempio uno per tessuto.",
   "stockWhenLabel": "Quando",
   "stockWhereIsAway": "Uscito o venuto dall'esterno",

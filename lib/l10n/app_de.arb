@@ -36566,14 +36566,14 @@
   },
   "stockVariantsFillCodes": "Barcodes hochzählen",
   "stockVariantsFillPrices": "Preis nach unten ausfüllen",
-  "stockVariantsFilled": "Ausgefüllte Zeilen: {count}.",
+  "stockVariantsFilled": "{count, plural, one{Eine Zeile wurde ausgefüllt.} other{{count} Zeilen wurden ausgefüllt.}}",
   "stockVariantsFurther": "Weitere Codes",
   "stockVariantsGoesOff": "Wird beim Speichern ausgeschaltet, nicht gelöscht. Bestand und Belege bleiben.",
   "stockVariantsHint": "Eine Variante ist je ein Wert jeder Dimension, etwa rot und Größe M. Der Bestand wird je Variante geführt.",
   "@stockVariantsHint": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockVariantsMore": "{count} weitere anzeigen",
+  "stockVariantsMore": "{count, plural, one{Eine weitere Zeile anzeigen} other{{count} weitere Zeilen anzeigen}}",
   "stockVariantsNoDimensions": "Legen Sie zuerst eine Dimension an, etwa Farbe oder Größe.",
   "@stockVariantsNoDimensions": {
     "description": "#4169 the stock editors: a label or message"
@@ -36583,12 +36583,12 @@
   "stockVariantsOff": "Ausgeschaltet, nicht gelöscht",
   "stockVariantsPasteCodes": "Barcodes einfügen",
   "stockVariantsPasteEmpty": "Es ist kein Text zum Einfügen da. Kopieren Sie zuerst die Spalte in Ihrer Tabelle.",
-  "stockVariantsPasteLeft": "Für {count} weitere war die Liste zu kurz: {lines}.",
+  "stockVariantsPasteLeft": "{count, plural, one{Für eine weitere Zeile war die Liste zu kurz: {lines}.} other{Für {count} weitere Zeilen war die Liste zu kurz: {lines}.}}",
   "stockVariantsPastePrices": "Preise einfügen",
-  "stockVariantsPasteShort": "Angehakte Zeilen, die nichts bekommen haben: {count}.",
+  "stockVariantsPasteShort": "{count, plural, one{Eine angehakte Zeile hat nichts bekommen.} other{{count} angehakte Zeilen haben nichts bekommen.}}",
   "stockVariantsPasteWide": "Nur die ersten zwei Spalten wurden übernommen, als Preis und Barcode.",
-  "stockVariantsPasted": "Eingefügte Zeilen: {count}.",
-  "stockVariantsTicked": "{ticked} von {all} Kombinationen sind angehakt. Nur die angehakten werden angelegt.",
+  "stockVariantsPasted": "{count, plural, one{Eine Zeile wurde eingefügt.} other{{count} Zeilen wurden eingefügt.}}",
+  "stockVariantsTicked": "Angehakt: {ticked} von {all}. Nur die angehakten Kombinationen werden angelegt.",
   "stockVariantsTooMany": "Das wären {count} Kombinationen. Ein Artikel kann höchstens {max} haben. Wählen Sie weniger Werte, oder legen Sie zwei Artikel an, zum Beispiel einen je Stoff.",
   "stockWhenLabel": "Wann",
   "stockWhereIsAway": "Abgegangen oder von außen gekommen",

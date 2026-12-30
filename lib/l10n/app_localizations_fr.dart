@@ -74096,7 +74096,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String stockVariantsFilled(int count) {
-    return 'Lignes remplies : $count.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes ont été remplies.',
+      one: '$count ligne a été remplie.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -74112,7 +74118,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String stockVariantsMore(int count) {
-    return 'Afficher $count de plus';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Afficher $count lignes de plus',
+      one: 'Afficher $count ligne de plus',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -74139,7 +74151,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String stockVariantsPasteLeft(int count, String lines) {
-    return 'La liste était trop courte pour $count de plus : $lines.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'La liste était trop courte pour $count lignes de plus : $lines.',
+      one: 'La liste était trop courte pour $count ligne de plus : $lines.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -74147,7 +74165,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String stockVariantsPasteShort(int count) {
-    return 'Lignes cochées qui n’ont rien reçu : $count.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes cochées n’ont rien reçu.',
+      one: '$count ligne cochée n’a rien reçu.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -74156,16 +74180,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String stockVariantsPasted(int count) {
-    return 'Lignes collées : $count.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes ont été collées.',
+      one: '$count ligne a été collée.',
+    );
+    return '$_temp0';
   }
 
   @override
-  String stockVariantsTicked(int ticked, int all) {
-    return '$ticked combinaisons sur $all sont cochées. Seules celles-ci sont créées.';
+  String stockVariantsTicked(String ticked, String all) {
+    return 'Cochées : $ticked sur $all. Seules les combinaisons cochées sont créées.';
   }
 
   @override
-  String stockVariantsTooMany(int count, int max) {
+  String stockVariantsTooMany(String count, String max) {
     return 'Cela ferait $count combinaisons. Un article peut en avoir $max au plus. Choisissez moins de valeurs, ou créez deux articles, par exemple un par tissu.';
   }
 

@@ -67,7 +67,7 @@ class _StockVariantsTableState extends State<StockVariantsTable> {
     final small = Theme.of(context).textTheme.bodySmall;
     final red = TextStyle(color: Theme.of(context).colorScheme.error);
     final shown = _draft.rows.length < _draft.shown ? _draft.rows.length : _draft.shown;
-    final wrong = FormErrorsScope.maybeOf(context)?.errors['variants'];
+    final wrong = FormErrorsScope.maybeOf(context)?.errors[VariantsDraft.field];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
@@ -100,13 +100,13 @@ class _StockVariantsTableState extends State<StockVariantsTable> {
           ),
         ),
         if (_draft.tooMany case final count?)
-          Text(l10n.stockVariantsTooMany(count, VariantsDraft.max), key: const ValueKey('stock-variants-too-many'), style: red)
+          Text(l10n.stockVariantsTooMany(_draft.format.number(count), _draft.format.number(VariantsDraft.max)), key: const ValueKey('stock-variants-too-many'), style: red)
         else if (wrong != null)
           Text(wrong, key: const ValueKey('stock-variants-error'), style: red),
         if (_draft.rows.isNotEmpty) ...[
           Semantics(
             liveRegion: true,
-            child: Text(l10n.stockVariantsTicked(_draft.ticked, _draft.rows.length), key: const ValueKey('stock-variants-count')),
+            child: Text(l10n.stockVariantsTicked(_draft.format.number(_draft.ticked), _draft.format.number(_draft.rows.length)), key: const ValueKey('stock-variants-count')),
           ),
           Wrap(
             spacing: AppSpacing.sm,

@@ -73235,7 +73235,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String stockVariantsFilled(int count) {
-    return 'Lines filled in: $count.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines were filled in.',
+      one: 'One line was filled in.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -73251,7 +73257,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String stockVariantsMore(int count) {
-    return 'Show $count more';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count more lines',
+      one: 'Show one more line',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -73278,7 +73290,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String stockVariantsPasteLeft(int count, String lines) {
-    return 'The list was too short for $count more: $lines.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The list was too short for $count more lines: $lines.',
+      one: 'The list was too short for one more line: $lines.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -73286,7 +73304,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String stockVariantsPasteShort(int count) {
-    return 'Ticked lines that got nothing: $count.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ticked lines got nothing.',
+      one: 'One ticked line got nothing.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -73295,16 +73319,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String stockVariantsPasted(int count) {
-    return 'Lines pasted: $count.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines were pasted.',
+      one: 'One line was pasted.',
+    );
+    return '$_temp0';
   }
 
   @override
-  String stockVariantsTicked(int ticked, int all) {
-    return '$ticked of $all combinations are ticked. Only the ticked ones are made.';
+  String stockVariantsTicked(String ticked, String all) {
+    return 'Ticked: $ticked of $all. Only the ticked combinations are made.';
   }
 
   @override
-  String stockVariantsTooMany(int count, int max) {
+  String stockVariantsTooMany(String count, String max) {
     return 'These would be $count combinations. An item can have $max at most. Choose fewer values, or make two items, for example one for each cloth.';
   }
 

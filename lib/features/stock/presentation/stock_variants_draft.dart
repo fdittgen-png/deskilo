@@ -33,6 +33,9 @@ class VariantsDraft {
     _take(variants);
   }
 
+  /// The name under which a mistake of the whole list stands.
+  static const field = 'variants';
+
   /// The most variants one item can have: the server takes no more in one saving.
   static const max = 500;
 
@@ -206,8 +209,8 @@ class VariantsDraft {
 
   /// The mistakes of the list, each under its field; the lines they are in are drawn.
   FieldErrors validate(AppLocalizations l10n) {
-    if (tooMany case final count?) return {'variants': l10n.stockVariantsTooMany(count, max)};
-    if (active.isNotEmpty && _sent.isEmpty) return {'variants': l10n.stockVariantsNone};
+    if (tooMany case final count?) return {field: l10n.stockVariantsTooMany(format.number(count), format.number(max))};
+    if (active.isNotEmpty && _sent.isEmpty) return {field: l10n.stockVariantsNone};
     final errors = <String, String>{};
     final seen = <String>{};
     for (final (i, r) in rows.indexed) {
@@ -221,14 +224,17 @@ class VariantsDraft {
         }
       }
     }
-    for (final field in errors.keys) {
-      _show(field);
+    for (final at in errors.keys) {
+      _show(at);
     }
     return errors;
   }
 
   /// What a code may look like, as the server takes it.
   static final _readable = RegExp(r'^[0-9A-Za-z._/-]{1,64}$');
+
+  /// What a refusal calls the two columns, and what their fields are called here; all else is said of the whole line.
+  static const _columnOf = {'price_cents': 'price_cents', 'codes': 'code'};
 
   static final _line = RegExp(r'^variants\[(\d+)\]\.(\w+)');
 
@@ -243,8 +249,7 @@ class VariantsDraft {
     final at = _line.firstMatch(field);
     final row = at == null ? null : _sent.elementAtOrNull(int.parse(at.group(1)!));
     if (row == null) return null;
-    final column = at!.group(2)!;
-    final place = 'variants[${rows.indexOf(row)}].${column == 'price_cents' ? column : column == 'codes' ? 'code' : 'values'}';
+    final place = 'variants[${rows.indexOf(row)}].${_columnOf[at!.group(2)] ?? 'values'}';
     _show(place);
     return place;
   }

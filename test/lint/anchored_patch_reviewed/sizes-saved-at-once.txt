@@ -1,0 +1,6 @@
+# Restates save_item_variants_v1 and save_stock_item_v1 from their snapshots (supabase/schema/functions, pg_get_functiondef of the
+# schema replayed up to 1524), which carry every patch at an anchor before. Compared line by line: the variants lose one line, the
+# refusal of a variant with stock, which now names the line as well; the item loses its checks of a code, which stand word for word
+# in item_code_check, and the limit of 50 codes. pgTAP 1528_sizes_saved_at_once, 488_stock_variants and 902 go through both.
+save_item_variants_v1@1528
+save_stock_item_v1@1528

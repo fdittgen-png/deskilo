@@ -73989,7 +73989,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String stockVariantsFilled(int count) {
-    return 'Ausgefüllte Zeilen: $count.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Zeilen wurden ausgefüllt.',
+      one: 'Eine Zeile wurde ausgefüllt.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -74005,7 +74011,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String stockVariantsMore(int count) {
-    return '$count weitere anzeigen';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weitere Zeilen anzeigen',
+      one: 'Eine weitere Zeile anzeigen',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -74032,7 +74044,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String stockVariantsPasteLeft(int count, String lines) {
-    return 'Für $count weitere war die Liste zu kurz: $lines.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Für $count weitere Zeilen war die Liste zu kurz: $lines.',
+      one: 'Für eine weitere Zeile war die Liste zu kurz: $lines.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -74040,7 +74058,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String stockVariantsPasteShort(int count) {
-    return 'Angehakte Zeilen, die nichts bekommen haben: $count.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count angehakte Zeilen haben nichts bekommen.',
+      one: 'Eine angehakte Zeile hat nichts bekommen.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -74049,16 +74073,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String stockVariantsPasted(int count) {
-    return 'Eingefügte Zeilen: $count.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Zeilen wurden eingefügt.',
+      one: 'Eine Zeile wurde eingefügt.',
+    );
+    return '$_temp0';
   }
 
   @override
-  String stockVariantsTicked(int ticked, int all) {
-    return '$ticked von $all Kombinationen sind angehakt. Nur die angehakten werden angelegt.';
+  String stockVariantsTicked(String ticked, String all) {
+    return 'Angehakt: $ticked von $all. Nur die angehakten Kombinationen werden angelegt.';
   }
 
   @override
-  String stockVariantsTooMany(int count, int max) {
+  String stockVariantsTooMany(String count, String max) {
     return 'Das wären $count Kombinationen. Ein Artikel kann höchstens $max haben. Wählen Sie weniger Werte, oder legen Sie zwei Artikel an, zum Beispiel einen je Stoff.';
   }
 

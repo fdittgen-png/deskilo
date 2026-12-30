@@ -96275,7 +96275,7 @@
   "@stockVariantsFillPrices": {
     "description": "Button above the list of combinations: the first price is taken for the empty lines below it"
   },
-  "stockVariantsFilled": "Lines filled in: {count}.",
+  "stockVariantsFilled": "{count, plural, one{One line was filled in.} other{{count} lines were filled in.}}",
   "@stockVariantsFilled": {
     "description": "Said after a column of the list of combinations was filled down",
     "placeholders": {
@@ -96296,7 +96296,7 @@
   "@stockVariantsHint": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockVariantsMore": "Show {count} more",
+  "stockVariantsMore": "{count, plural, one{Show one more line} other{Show {count} more lines}}",
   "@stockVariantsMore": {
     "description": "Button below the list of combinations: shows the next lines",
     "placeholders": {
@@ -96329,7 +96329,7 @@
   "@stockVariantsPasteEmpty": {
     "description": "Said when paste is pressed above the list of combinations and nothing was copied"
   },
-  "stockVariantsPasteLeft": "The list was too short for {count} more: {lines}.",
+  "stockVariantsPasteLeft": "{count, plural, one{The list was too short for one more line: {lines}.} other{The list was too short for {count} more lines: {lines}.}}",
   "@stockVariantsPasteLeft": {
     "description": "Follows how many lines were pasted: the pasted lines beyond the end of the list, which were not taken; lines names the first of them",
     "placeholders": {
@@ -96345,7 +96345,7 @@
   "@stockVariantsPastePrices": {
     "description": "Button above the list of combinations: a column of prices copied from a spreadsheet is pasted into the ticked lines"
   },
-  "stockVariantsPasteShort": "Ticked lines that got nothing: {count}.",
+  "stockVariantsPasteShort": "{count, plural, one{One ticked line got nothing.} other{{count} ticked lines got nothing.}}",
   "@stockVariantsPasteShort": {
     "description": "Follows how many lines were pasted: fewer lines were pasted than the list has",
     "placeholders": {
@@ -96358,7 +96358,7 @@
   "@stockVariantsPasteWide": {
     "description": "Follows how many lines were pasted: the pasted table had more than two columns"
   },
-  "stockVariantsPasted": "Lines pasted: {count}.",
+  "stockVariantsPasted": "{count, plural, one{One line was pasted.} other{{count} lines were pasted.}}",
   "@stockVariantsPasted": {
     "description": "Said after lines were pasted into the list of combinations",
     "placeholders": {
@@ -96367,27 +96367,27 @@
       }
     }
   },
-  "stockVariantsTicked": "{ticked} of {all} combinations are ticked. Only the ticked ones are made.",
+  "stockVariantsTicked": "Ticked: {ticked} of {all}. Only the ticked combinations are made.",
   "@stockVariantsTicked": {
-    "description": "Above the list of combinations of sizes and colours in the form of an item: how many are ticked, of how many",
+    "description": "Above the list of combinations of sizes and colours in the form of an item: how many are ticked, of how many; both arrive formatted",
     "placeholders": {
       "ticked": {
-        "type": "int"
+        "type": "String"
       },
       "all": {
-        "type": "int"
+        "type": "String"
       }
     }
   },
   "stockVariantsTooMany": "These would be {count} combinations. An item can have {max} at most. Choose fewer values, or make two items, for example one for each cloth.",
   "@stockVariantsTooMany": {
-    "description": "Said in the form of an item before anything is sent, when the chosen sizes and colours have more combinations than an item can have",
+    "description": "Said in the form of an item before anything is sent, when the chosen sizes and colours have more combinations than an item can have; count and max arrive formatted",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "String"
       },
       "max": {
-        "type": "int"
+        "type": "String"
       }
     }
   },

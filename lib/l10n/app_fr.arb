@@ -36566,14 +36566,14 @@
   },
   "stockVariantsFillCodes": "Numéroter les codes-barres",
   "stockVariantsFillPrices": "Recopier le prix vers le bas",
-  "stockVariantsFilled": "Lignes remplies : {count}.",
+  "stockVariantsFilled": "{count, plural, one{{count} ligne a été remplie.} other{{count} lignes ont été remplies.}}",
   "stockVariantsFurther": "Autres codes",
   "stockVariantsGoesOff": "Sera désactivée à l’enregistrement, pas supprimée. Son stock et ses documents restent.",
   "stockVariantsHint": "Une variante est une valeur de chaque dimension, par exemple rouge et taille M. Le stock est tenu par variante.",
   "@stockVariantsHint": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockVariantsMore": "Afficher {count} de plus",
+  "stockVariantsMore": "{count, plural, one{Afficher {count} ligne de plus} other{Afficher {count} lignes de plus}}",
   "stockVariantsNoDimensions": "Ajoutez d’abord une dimension, comme la couleur ou la taille.",
   "@stockVariantsNoDimensions": {
     "description": "#4169 the stock editors: a label or message"
@@ -36583,12 +36583,12 @@
   "stockVariantsOff": "Désactivée, pas supprimée",
   "stockVariantsPasteCodes": "Coller les codes-barres",
   "stockVariantsPasteEmpty": "Il n’y a pas de texte à coller. Copiez d’abord la colonne dans votre tableur.",
-  "stockVariantsPasteLeft": "La liste était trop courte pour {count} de plus : {lines}.",
+  "stockVariantsPasteLeft": "{count, plural, one{La liste était trop courte pour {count} ligne de plus : {lines}.} other{La liste était trop courte pour {count} lignes de plus : {lines}.}}",
   "stockVariantsPastePrices": "Coller les prix",
-  "stockVariantsPasteShort": "Lignes cochées qui n’ont rien reçu : {count}.",
+  "stockVariantsPasteShort": "{count, plural, one{{count} ligne cochée n’a rien reçu.} other{{count} lignes cochées n’ont rien reçu.}}",
   "stockVariantsPasteWide": "Seules les deux premières colonnes ont été reprises, comme prix et code-barres.",
-  "stockVariantsPasted": "Lignes collées : {count}.",
-  "stockVariantsTicked": "{ticked} combinaisons sur {all} sont cochées. Seules celles-ci sont créées.",
+  "stockVariantsPasted": "{count, plural, one{{count} ligne a été collée.} other{{count} lignes ont été collées.}}",
+  "stockVariantsTicked": "Cochées : {ticked} sur {all}. Seules les combinaisons cochées sont créées.",
   "stockVariantsTooMany": "Cela ferait {count} combinaisons. Un article peut en avoir {max} au plus. Choisissez moins de valeurs, ou créez deux articles, par exemple un par tissu.",
   "stockWhenLabel": "Quand",
   "stockWhereIsAway": "Sorti ou venu de l'extérieur",

@@ -73868,7 +73868,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String stockVariantsFilled(int count) {
-    return 'Righe compilate: $count.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sono state compilate $count righe.',
+      one: 'È stata compilata una riga.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -73884,7 +73890,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String stockVariantsMore(int count) {
-    return 'Mostra altre $count';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mostra altre $count righe',
+      one: 'Mostra un’altra riga',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -73911,7 +73923,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String stockVariantsPasteLeft(int count, String lines) {
-    return 'L’elenco era troppo corto per altre $count: $lines.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'L’elenco era troppo corto per altre $count righe: $lines.',
+      one: 'L’elenco era troppo corto per un’altra riga: $lines.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -73919,7 +73937,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String stockVariantsPasteShort(int count) {
-    return 'Righe spuntate che non hanno ricevuto nulla: $count.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count righe spuntate non hanno ricevuto nulla.',
+      one: 'Una riga spuntata non ha ricevuto nulla.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -73928,16 +73952,22 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String stockVariantsPasted(int count) {
-    return 'Righe incollate: $count.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sono state incollate $count righe.',
+      one: 'È stata incollata una riga.',
+    );
+    return '$_temp0';
   }
 
   @override
-  String stockVariantsTicked(int ticked, int all) {
-    return '$ticked combinazioni su $all sono spuntate. Vengono create solo quelle spuntate.';
+  String stockVariantsTicked(String ticked, String all) {
+    return 'Spuntate: $ticked su $all. Vengono create solo le combinazioni spuntate.';
   }
 
   @override
-  String stockVariantsTooMany(int count, int max) {
+  String stockVariantsTooMany(String count, String max) {
     return 'Sarebbero $count combinazioni. Un articolo può averne al massimo $max. Scelga meno valori, oppure crei due articoli, per esempio uno per tessuto.';
   }
 

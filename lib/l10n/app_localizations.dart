@@ -111551,7 +111551,7 @@ abstract class AppLocalizations {
   /// Said after a column of the list of combinations was filled down
   ///
   /// In en, this message translates to:
-  /// **'Lines filled in: {count}.'**
+  /// **'{count, plural, one{One line was filled in.} other{{count} lines were filled in.}}'**
   String stockVariantsFilled(int count);
 
   /// Before the codes a combination of sizes and colours has beside the one in its line
@@ -111575,7 +111575,7 @@ abstract class AppLocalizations {
   /// Button below the list of combinations: shows the next lines
   ///
   /// In en, this message translates to:
-  /// **'Show {count} more'**
+  /// **'{count, plural, one{Show one more line} other{Show {count} more lines}}'**
   String stockVariantsMore(int count);
 
   /// #4169 the stock editors: a label or message
@@ -111617,7 +111617,7 @@ abstract class AppLocalizations {
   /// Follows how many lines were pasted: the pasted lines beyond the end of the list, which were not taken; lines names the first of them
   ///
   /// In en, this message translates to:
-  /// **'The list was too short for {count} more: {lines}.'**
+  /// **'{count, plural, one{The list was too short for one more line: {lines}.} other{The list was too short for {count} more lines: {lines}.}}'**
   String stockVariantsPasteLeft(int count, String lines);
 
   /// Button above the list of combinations: a column of prices copied from a spreadsheet is pasted into the ticked lines
@@ -111629,7 +111629,7 @@ abstract class AppLocalizations {
   /// Follows how many lines were pasted: fewer lines were pasted than the list has
   ///
   /// In en, this message translates to:
-  /// **'Ticked lines that got nothing: {count}.'**
+  /// **'{count, plural, one{One ticked line got nothing.} other{{count} ticked lines got nothing.}}'**
   String stockVariantsPasteShort(int count);
 
   /// Follows how many lines were pasted: the pasted table had more than two columns
@@ -111641,20 +111641,20 @@ abstract class AppLocalizations {
   /// Said after lines were pasted into the list of combinations
   ///
   /// In en, this message translates to:
-  /// **'Lines pasted: {count}.'**
+  /// **'{count, plural, one{One line was pasted.} other{{count} lines were pasted.}}'**
   String stockVariantsPasted(int count);
 
-  /// Above the list of combinations of sizes and colours in the form of an item: how many are ticked, of how many
+  /// Above the list of combinations of sizes and colours in the form of an item: how many are ticked, of how many; both arrive formatted
   ///
   /// In en, this message translates to:
-  /// **'{ticked} of {all} combinations are ticked. Only the ticked ones are made.'**
-  String stockVariantsTicked(int ticked, int all);
+  /// **'Ticked: {ticked} of {all}. Only the ticked combinations are made.'**
+  String stockVariantsTicked(String ticked, String all);
 
-  /// Said in the form of an item before anything is sent, when the chosen sizes and colours have more combinations than an item can have
+  /// Said in the form of an item before anything is sent, when the chosen sizes and colours have more combinations than an item can have; count and max arrive formatted
   ///
   /// In en, this message translates to:
   /// **'These would be {count} combinations. An item can have {max} at most. Choose fewer values, or make two items, for example one for each cloth.'**
-  String stockVariantsTooMany(int count, int max);
+  String stockVariantsTooMany(String count, String max);
 
   /// #4161 when a movement happened
   ///

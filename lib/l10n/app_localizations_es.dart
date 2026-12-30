@@ -73768,7 +73768,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String stockVariantsFilled(int count) {
-    return 'Líneas rellenadas: $count.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se han rellenado $count líneas.',
+      one: 'Se ha rellenado una línea.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -73784,7 +73790,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String stockVariantsMore(int count) {
-    return 'Mostrar $count más';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mostrar $count líneas más',
+      one: 'Mostrar una línea más',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -73811,7 +73823,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String stockVariantsPasteLeft(int count, String lines) {
-    return 'La lista era demasiado corta para $count más: $lines.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'La lista era demasiado corta para $count líneas más: $lines.',
+      one: 'La lista era demasiado corta para una línea más: $lines.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -73819,7 +73837,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String stockVariantsPasteShort(int count) {
-    return 'Líneas marcadas que no han recibido nada: $count.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count líneas marcadas no han recibido nada.',
+      one: 'Una línea marcada no ha recibido nada.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -73828,16 +73852,22 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String stockVariantsPasted(int count) {
-    return 'Líneas pegadas: $count.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se han pegado $count líneas.',
+      one: 'Se ha pegado una línea.',
+    );
+    return '$_temp0';
   }
 
   @override
-  String stockVariantsTicked(int ticked, int all) {
-    return '$ticked de $all combinaciones están marcadas. Solo se crean las marcadas.';
+  String stockVariantsTicked(String ticked, String all) {
+    return 'Marcadas: $ticked de $all. Solo se crean las combinaciones marcadas.';
   }
 
   @override
-  String stockVariantsTooMany(int count, int max) {
+  String stockVariantsTooMany(String count, String max) {
     return 'Serían $count combinaciones. Un artículo puede tener $max como máximo. Elija menos valores o cree dos artículos, por ejemplo uno por tejido.';
   }
 

@@ -124,7 +124,7 @@ void main() {
     draft.dimensions = [draft.dimensions[0], draft.dimensions[1], _dimension('cloth', 6)];
     draft.choose('cloth', 'cloth6', on: true);
     expect(draft.tooMany, 600);
-    expect(draft.validate(_en), {'variants': _en.stockVariantsTooMany(600, 500)});
+    expect(draft.validate(_en), {'variants': _en.stockVariantsTooMany('600', '500')});
     draft.choose('cloth', 'cloth6', on: false);
     expect((draft.rows.length, draft.rows.first.price.text), (500, '12'));
   });

@@ -95,6 +95,7 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
         StockUnitDraft(unit: 'box', factorNum: 6, factorDen: 1, defaultPurchase: true),
         StockUnitDraft(unit: 'carton', factorNum: 12, factorDen: 1),
       ],
+      ownPurchase: OwnUnit(unit: 'box'),
       codes: [
         StockCodeDraft(code: 'MUG-001', kind: 'own'),
         StockCodeDraft(code: 'MUG-CARTON', kind: 'own', unit: 'carton'),
@@ -333,7 +334,9 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
     final ofSizes = [for (final c in old.codes) if (c.variantId != null) c];
     final own = [for (final c in config.codes) if (c.variantId == null) c];
     for (final (i, c) in own.indexed) {
-      if (ofSizes.any((s) => s.code == c.code)) throw StockConfigRefused(stockCodeField(i, 'code'), StockRefusal.codeDuplicate);
+      if (ofSizes.any((s) => s.code == c.code)) {
+        throw StockConfigRefused(stockCodeField(i, 'code'), StockRefusal.codeDuplicate);
+      }
     }
     final revision = old.revision + 1;
     // the unit is fixed by the first movement; a service that has none yet takes the one chosen
@@ -558,21 +561,28 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
 
   @override
   Future<List<StockVariant>> variants(String workspaceId, String itemId) async =>
-      _mine(workspaceId) ? [for (final v in _variants[itemId] ?? const <StockVariant>[]) v.withCodes(_codesOf(itemId, v.id))] : const [];
+      _mine(workspaceId)
+          ? [for (final v in _variants[itemId] ?? const <StockVariant>[]) v.withCodes(_codesOf(itemId, v.id))]
+          : const [];
 
   /// The codes that name the variant [variantId] of the item [itemId].
   List<StockCodeDraft> _codesOf(String itemId, String? variantId) => [
-    for (final c in _items[itemId]?.codes ?? const <StockCodeDraft>[]) if (c.variantId != null && c.variantId == variantId) c,
+    for (final c in _items[itemId]?.codes ?? const <StockCodeDraft>[])
+      if (c.variantId != null && c.variantId == variantId) c,
   ];
 
   /// Refuses a code of [variants] that is not readable or that something else has, at its line, as the server does.
   void _checkVariantCodes(StockItemConfig item, List<StockVariant> variants) {
     final recoded = {for (final v in variants) if (v.codes != null) ?v.id};
-    final seen = {for (final c in item.codes) if (c.variantId == null || !recoded.contains(c.variantId)) c.code};
+    final seen = {
+      for (final c in item.codes)
+        if (c.variantId == null || !recoded.contains(c.variantId)) c.code,
+    };
     for (final (i, v) in variants.indexed) {
       for (final (n, c) in (v.codes ?? const <StockCodeDraft>[]).indexed) {
         final field = 'variants[$i].codes[$n].code';
-        final wrong = checkStockItem(units: const [], codes: [StockCodeDraft(code: c.code, kind: c.kind)]).values.firstOrNull;
+        final code = StockCodeDraft(code: c.code, kind: c.kind);
+        final wrong = checkStockItem(units: const [], codes: [code]).values.firstOrNull;
         if (wrong != null) throw StockConfigRefused(field, wrong);
         _refuseTaken(c.code, field, except: item.itemId);
         if (!seen.add(c.code)) throw StockConfigRefused(field, StockRefusal.codeDuplicate);
@@ -651,7 +661,9 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
       shelfLifeDays: item.shelfLifeDays, units: item.units,
       codes: [
         for (final c in item.codes) if (c.variantId == null || !saved.any((v) => v.id == c.variantId)) c,
-        for (final v in saved) for (final c in v.codes!) StockCodeDraft(code: c.code, kind: c.kind, unit: c.unit, variantId: v.id),
+        for (final v in saved)
+          for (final c in v.codes!)
+            StockCodeDraft(code: c.code, kind: c.kind, unit: c.unit, variantId: v.id),
       ],
       ownSale: item.ownSale, ownPurchase: item.ownPurchase, ownReceive: item.ownReceive, movedSince: item.movedSince,
     );
