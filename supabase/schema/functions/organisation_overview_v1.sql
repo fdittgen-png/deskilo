@@ -35,6 +35,7 @@ begin
      where w.organisation_id = p_organisation
        and public.is_member_of(w.id)
        and not (w.pair_id is not null and w.environment <> 'prod')
+       and not public.dated_beside_real(w.id, v_head)
      order by w.id = v_head desc, lower(w.name), w.id
   loop
     v_fin := null; v_overdue := null; v_figures := null; v_withheld := null;

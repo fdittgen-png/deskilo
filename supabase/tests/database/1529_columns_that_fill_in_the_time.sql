@@ -7,14 +7,14 @@ select no_plan();
 create temp table sorted (kind text, columns text);
 insert into sorted values
 ('the business, by its trigger',
-  'book_exports.exported_at book_periods.closed_at client_record_note_revisions.written_at client_records.created_at counter_journal_entries.occurred_at counter_payment_reversals.reversed_at counter_till_sessions.opened_at
+  'book_exports.exported_at book_periods.closed_at client_record_assignments.assigned_at client_record_consents.effective_at client_record_holds.placed_at client_record_note_revisions.written_at client_records.created_at counter_journal_entries.occurred_at counter_payment_reversals.reversed_at counter_till_sessions.opened_at
    customer_order_invoicings.invoiced_at customer_quote_conversions.converted_at customer_quote_decisions.recorded_at customer_quote_deposits.asked_at event_decisions.decided_at events.created_at
    expense_occurrences.created_at goods_deliveries.delivered_at goods_home_vat_records.recorded_at goods_proof_records.recorded_at guest_passes.sold_at
    guest_participations.requested_at interworkspace_changes.made_at interworkspace_orders.proposed_at invoice_dunning_holds.placed_at invoice_link_deliveries.delivered_at
    invoice_match_history.at invoice_match_payments.matched_at invoice_matches.matched_at invoice_reminders.sent_at invoices.issued_at
    ledger_credit_moves.moved_at ledger_entries.created_at member_credit_uses.created_at member_credits.purchased_at member_term_changes.released_at members.joined_at price_negotiations.created_at
-   analytics_history.since quota_extensions.created_at session_practitioner_accounts.linked_at remote_orders.acted_at reservations.created_at service_fulfilment_transitions.occurred_at session_notices.due_at session_sale_allocations.written_at session_teacher_placements.placed_at session_withdrawal_notices.received_at
-   setting_values.valid_from stock_repacks.made_at take_on_batches.brought_at usage_records.created_at vat_declarations.created_at'),
+   analytics_history.since quota_extensions.created_at session_practitioner_accounts.linked_at remote_orders.acted_at reservations.created_at retention_holds.placed_at service_fulfilment_transitions.occurred_at session_notices.due_at session_sale_allocations.written_at session_teacher_placements.placed_at session_withdrawal_notices.received_at
+   setting_values.valid_from stock_repacks.made_at take_on_batches.brought_at usage_records.created_at vat_declarations.created_at workspace_recovery_evidence.recorded_at'),
 -- set_tax_exemption_certificate always hands in the day of the business
 ('the business, always handed in', 'tax_exemption_certificates.valid_from'),
 -- Three that look like a day of the business and are not: member_notes.created_at and space_inquiries.created_at are messages between people,
@@ -28,8 +28,8 @@ insert into sorted values
    billing_access_grants.expires_at billing_access_grants.invited_at billing_party_link_codes.created_at billing_party_links.requested_at
    billing_refusals.first_at billing_refusals.last_at business_departures.agreed_at business_move_before.came_at
    business_move_undone.ended_at business_moves.moved_at business_outbox.next_attempt_at business_places.made_at businesses_at_rest.rested_at
-   capability_states.changed_at charging_stations.created_at client_record_assignments.assigned_at client_record_consents.effective_at
-   client_record_disposals.disposed_at client_record_exports.exported_at client_record_holds.placed_at
+   capability_states.changed_at charging_stations.created_at
+   client_record_disposals.disposed_at client_record_exports.exported_at
    client_record_reads.read_at closure_days.created_at conversation_participants.joined_at conversations.created_at
    conversations.last_message_at counter_discount_approvals.decided_at counter_evidence.recorded_at counter_exemptions.granted_at
    counter_fiscal_exports.exported_at counter_journal_keys.created_at counter_second_person_approvals.decided_at counter_tse_reopenings.decided_at
@@ -52,7 +52,7 @@ insert into sorted values
    provider_fee_kinds.chosen_at provider_settlement_reviews.first_reported_at provider_settlement_reviews.last_reported_at
    public_workspace_cards.updated_at push_endpoints.created_at readiness_acknowledgements.acknowledged_at realtime_deletions.signalled_at
    record_joinings.joined_at reminder_attempts.at reminder_attempts.created_at reminder_intents.created_at reminder_intents.prepared_at
-   reservation_origins.created_at reservation_requests.claimed_at reservation_target_history.recorded_at retention_holds.placed_at
+   reservation_origins.created_at reservation_requests.claimed_at reservation_target_history.recorded_at
    retired_invite_codes.retired_at rights_requests.created_at rights_requests.received_at sample_data_batches.created_at seat_accessories.created_at
    seats.created_at services.created_at session_notice_attempts.at setup_step_drafts.updated_at
    setup_step_timings.recorded_at sites.created_at space_inquiries.created_at space_inquiries.last_message_at space_inquiry_messages.created_at
@@ -60,7 +60,7 @@ insert into sorted values
    trace_timings.reported_at vat_rates.created_at workspace_application_messages.created_at workspace_clock_changes.changed_at workspace_clocks.moved_at
    workspace_clocks.set_at workspace_creation_requests.claimed_at workspace_documents.created_at workspace_field_definitions.created_at
    workspace_field_retention_holds.created_at workspace_field_values.created_at workspace_mcp_policy_revisions.saved_at
-   workspace_recovery_evidence.recorded_at workspace_role_members.created_at workspace_roles.created_at workspace_setup_journeys.updated_at
+   workspace_role_members.created_at workspace_roles.created_at workspace_setup_journeys.updated_at
    workspace_template_applications.applied_at workspaces.created_at');
 create temp view known as select s.kind, c as col from sorted s, regexp_split_to_table(s.columns, '\s+') c;
 create temp view found as

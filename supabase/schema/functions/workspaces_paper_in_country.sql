@@ -13,7 +13,7 @@ begin
     return new;
   end if;
   v_papers := public.country_papers(new.country_code,
-    (now() at time zone coalesce(nullif(new.timezone, ''), 'UTC'))::date) -> 'papers';
+    (public.business_now(new.id) at time zone coalesce(nullif(new.timezone, ''), 'UTC'))::date) -> 'papers';
   if not v_papers ? new.paper then
     raise exception 'documents of this country are not printed on %', new.paper
       using errcode = '22023',

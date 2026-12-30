@@ -27,7 +27,7 @@ begin
    where a.workspace_id = p_workspace_id and a.member_id = p_member_id and a.assignee_member_id = p_assignee_member_id
      and a.ended_at is null for update;
   if coalesce(p_ended, false) then
-    update public.client_record_assignments set ended_at = now(), ended_by_member_id = v_me where id = v_id;
+    update public.client_record_assignments set ended_at = public.business_now(p_workspace_id), ended_by_member_id = v_me where id = v_id;
   elsif v_id is null then
     insert into public.client_record_assignments (workspace_id, member_id, assignee_member_id, assigned_by_member_id)
     values (p_workspace_id, p_member_id, p_assignee_member_id, v_me) returning id into v_id;
