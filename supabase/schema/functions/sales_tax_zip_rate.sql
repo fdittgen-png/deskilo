@@ -10,7 +10,7 @@ AS $function$
     from public.tax_reference t
    where t.domain = 'sales_tax' and t.country = 'US'
      and t.key = public.sales_tax_zip(p_postal)
-     and t.valid_from <= coalesce(p_on, current_date)
-     and (t.valid_to is null or t.valid_to > coalesce(p_on, current_date))
+     and t.valid_from <= coalesce(p_on, current_date) -- real time: nobody handed in a day
+     and (t.valid_to is null or t.valid_to > coalesce(p_on, current_date)) -- real time: nobody handed in a day
    limit 1;
 $function$

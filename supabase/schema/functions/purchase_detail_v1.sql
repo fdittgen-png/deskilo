@@ -91,7 +91,7 @@ begin
     'service_tax_waits', d.kind in ('bill', 'credit_note') and exists (
         select 1 from public.workspaces w
           left join public.suppliers s on s.workspace_id = w.id and s.id = d.supplier_id
-         cross join lateral public.vat_tax_point_policy(public.purchase_tax_country(d.supplier_snapshot, s.country_code, w.country_code)) p
+         cross join lateral public.vat_tax_point_policy_on(public.purchase_tax_country(d.supplier_snapshot, s.country_code, w.country_code), public.business_country_day(w.id)) p
          where w.id = d.workspace_id and p.standard = 'receipt'),
     'credit_applied', d.kind = 'credit_note' and exists (
         select 1 from public.purchase_settlement_allocations a where a.workspace_id = d.workspace_id and a.credit_document_id = d.id

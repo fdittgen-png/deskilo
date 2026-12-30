@@ -35,7 +35,7 @@ begin
    where workspace_id = v_doc.workspace_id and user_id = auth.uid() and status = 'active';
   update public.einvoice_inbox
      set status = 'matched', matched_event_id = p_event_id,
-         decided_by = v_member, decided_at = now()
+         decided_by = v_member, decided_at = public.business_now(v_doc.workspace_id)
    where id = p_inbox_id;
 end;
 $function$

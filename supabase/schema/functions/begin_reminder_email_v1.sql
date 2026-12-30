@@ -37,7 +37,7 @@ begin
     -- bound after which a person decides it.
     return public.reminder_email_send_json(v_send.id) || jsonb_build_object(
       'opened', false,
-      'sendable', v_send.state = 'pending' and v_send.created_datetime >= now() - c_stuck);
+      'sendable', v_send.state = 'pending' and v_send.created_datetime >= now() - c_stuck); -- real time: how long a sending may take
   end if;
   if not public.feature_effective(p_workspace_id, 'reminderEmail') then
     raise exception 'reminders by e-mail are off in this space' using errcode = '42501';
@@ -53,7 +53,7 @@ begin
     raise exception 'invoice is settled' using errcode = '22023';
   end if;
   -- The state is read after the row lock, as the shared reminder does (#926).
-  v_state := public.invoice_dunning_state_core(p_invoice_id, now());
+  v_state := public.invoice_dunning_state_core(p_invoice_id, public.business_now(p_workspace_id));
   if (v_state ->> 'collectible_cents')::int = 0 then
     raise exception 'nothing is outstanding on this invoice' using errcode = '22023';
   end if;

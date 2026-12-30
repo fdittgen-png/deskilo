@@ -86,7 +86,7 @@ begin
       perform public.refuse('DKG11', '{"field": "supplier", "reason": "unknown"}'::jsonb, 'unknown supplier');
     end if;
     update public.purchase_documents
-       set state = 'approved', decided_by_member_id = v_me, decided_at = now(),
+       set state = 'approved', decided_by_member_id = v_me, decided_at = public.business_now(p_workspace_id),
            supplier_snapshot = v_supplier,
            recipient_snapshot = (select jsonb_build_object('workspace_id', w.id, 'name', w.name,
                                         'country_code', w.country_code)
@@ -100,7 +100,7 @@ begin
     perform public.purchase_variance_hold(v_obligation);
   else
     update public.purchase_documents
-       set state = 'rejected', decided_by_member_id = v_me, decided_at = now(),
+       set state = 'rejected', decided_by_member_id = v_me, decided_at = public.business_now(p_workspace_id),
            decision_reason = left(btrim(p_reason), 300)
      where id = d.id;
   end if;

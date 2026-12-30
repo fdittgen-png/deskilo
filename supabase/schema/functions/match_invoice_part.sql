@@ -151,7 +151,7 @@ begin
      || case when p_claim_source is null then '{}'::jsonb
              else jsonb_build_object('claim_source', p_claim_source) end,
      case when v_has_policy then 'pending' else 'confirmed' end,
-     case when v_has_policy then null else now() end)
+     case when v_has_policy then null else public.business_now(v_invoice.workspace_id) end)
   returning id into v_event_id;
 
   -- The junction row reserves the payment even while pending.
@@ -171,7 +171,7 @@ begin
             note = case when v_note = '' then note else v_note end,
             payment_ledger_id = p_payment_ledger_id,
             credit_ledger_id = coalesce(v_credit_id, credit_ledger_id),
-            matched_at = now(),
+            matched_at = public.business_now(v_invoice.workspace_id),
             by_name = v_actor_name
         where invoice_id = p_invoice_id;
     end if;

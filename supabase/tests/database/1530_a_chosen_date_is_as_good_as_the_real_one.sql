@@ -155,9 +155,6 @@ begin
   perform pg_temp.does(w, 2, 'an expense in January', format('select public.submit_expense(%L, 1234, ''other'', ''Synthetic'')', b));
   perform pg_temp.to_(w, '2031-02-10T10:00');
   perform pg_temp.does(w, 1, 'January is closed', format('select public.close_book_period_v1(%L, ''2031-01-01'', ''2031-01-31'')', b));
-  -- branch 2 lets a business on a chosen date close its month (close_book_period_v1 still asks the server); until then the month is closed for it
-  insert into public.book_periods (workspace_id, period_from, period_to, reason, closed_by_member_id)
-  select b, '2031-01-01', '2031-01-31', 'owner', pg_temp.u(201 + 10 * w) where not exists (select 1 from public.book_periods p where p.workspace_id = b);
   perform pg_temp.does(w, 1, 'February is not over', format('select public.close_book_period_v1(%L, ''2031-02-01'', ''2031-02-28'')', b));
   perform pg_temp.does(w, 1, 'a payment into closed January', format('select public.record_payment(%L, %L, 1000, '''', ''cash'', ''2031-01-15'')', b, m));
   perform pg_temp.does(w, 1, 'a payment of tomorrow', format('select public.record_payment(%L, %L, 1000, '''', ''cash'', ''2031-02-11'')', b, m));
@@ -221,9 +218,7 @@ create temp table differs as
 create temp table known (branch int, columns text);
 insert into known values
 (0, 'billing_runs.ran_at invoice_issue_notices.net_request_id invoice_issue_notices.queued_at invoice_maturities.created_at member_term_changes.seq provenance_envelopes.produced_at
-     realtime_deletions.id reminder_attempts.at reminder_attempts.created_at reminder_attempts.net_request_id reminder_intents.created_at reminder_intents.prepared_at'),
-(2, 'book_periods.closed_at events.created_at events.decided_at events.payload expense_occurrences.created_at
-     invoice_maturities.due_on invoices.issued_at provenance_envelopes.rule_revision purchase_documents.received_on');
+     realtime_deletions.id reminder_attempts.at reminder_attempts.created_at reminder_attempts.net_request_id reminder_intents.created_at reminder_intents.prepared_at');
 create temp view listed as select branch, c as col from known, regexp_split_to_table(columns, '\s+') c;
 select is((select coalesce(string_agg(col, ' ' order by col collate "C"), '') from differs where col not in (select l.col from listed l)), '',
   'a chosen date gives what the real one gives: a new difference is repaired with public.business_now(<business>), not listed');
@@ -233,7 +228,7 @@ create temp view whole as select w, tab, jsonb_object_agg(col, val)::text as bod
 select is((select count(*)::int from ((select tab, body, count(*) from whole where w = 1 group by 1, 2 except select tab, body, count(*) from whole where w = 2 group by 1, 2)) x), 0,
   'each row as a whole is the same but for those columns');
 create temp view apart as select a.what from answers a join answers b on b.what = a.what and b.w = 2 where a.w = 1 and a.answer <> b.answer;
-select is((select string_agg(what, ', ' order by what) from apart), 'January is closed', 'each step has the same answer, the refusals too, but for the one that branch 2 clears');
+select is((select string_agg(what, ', ' order by what) from apart), null, 'each step has the same answer, the refusals too');
 select is((select string_agg(what || ': ' || answer, ', ' order by step) from answers where w = 1 and answer like 'ERR%'), 'February is not over: ERR P0001 a period that has not ended cannot be closed, a payment into closed January: ERR DKB08 this payment is dated inside a closed period of the books: it is booked in the open period, a payment of tomorrow: ERR P0001 payment date is in the future',
   'on both sides a month that goes on is not closed, and nothing is booked into a closed one or on a day to come');
 -- what the months were for: the invoices, the expenses, the reminders and the end of a term are there
