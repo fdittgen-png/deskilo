@@ -89,6 +89,18 @@ test('a service that the plan names is offered once, and one that is there alrea
   assert.ok(!(await run('Oven')).includes('servicesNew'));
 });
 
+test('a business that bills by hand switches both automatic bills off, and one that says nothing keeps them', async () => {
+  const run = async (rules) => {
+    const seen = [];
+    const app = { has: async () => true, press: async () => {}, idle: async () => {}, see: async () => {}, words: async () => ['switch: billingUsageAuto'], tap: async (what) => seen.push(what), set: async (what, on, { nth }) => seen.push(what + ' ' + nth + ' ' + on) };
+    const book = { once: async (id, { act }) => (id.endsWith('/automatic bills off') ? act() : undefined) };
+    await setRules({ book, t: (key) => key }, { step: (_, act) => act(app) }, 'setup/BA', rules);
+    return seen;
+  };
+  assert.deepEqual((await run({ automaticBills: false })).slice(-4), ['billingRulesTitle', 'billingSubscriptionAuto 0 false', 'billingUsageAuto 1 false', 'commonSave']);
+  assert.deepEqual(await run({}), []);
+});
+
 test('the desks of a room are drawn in rows, each in a part of its own', () => {
   const room = { x: 100, y: 100, width: 300, height: 200 };
   const desks = [0, 1, 2, 3, 4, 5].map((nth) => partOf(room, nth, 6, 3));

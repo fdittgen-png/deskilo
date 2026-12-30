@@ -5,13 +5,16 @@
 //   {"termDays": 7, "reminders": {"first": 7, "between": 5}, "passes": [{"name": "10 half-days", "halfDays": "10", "price": "120"}],
 //    "services": [{"name": "Oven", "price": "2.00"}]}
 //
+// "automaticBills": false is for a business whose scenario bills by hand: a new business issues the subscriptions of the next
+// month by itself, three days before it begins, and the use of a month after it.
+//
 // A service is what the owner puts on the month of a member beside the things of the stock.
 // The series of its credit notes is saved in any case: until then a credit note takes a number of the invoices.
 import { open, openSetting } from '../walk/ways.mjs';
 import { setBands } from './fees.mjs';
 
 /** Gives the business [id] its rules through [person], who owns it and stands in it. */
-export async function setRules({ book, t }, person, id, { termDays, reminders, passes = [], services = [], feeBands, membersBook }) {
+export async function setRules({ book, t }, person, id, { termDays, reminders, passes = [], services = [], feeBands, membersBook, automaticBills }) {
   const once = (what, words, act) => book.once(id + '/' + what, { look: async () => null, act: () => person.step(words, act) });
   await once('series', 'gives the credit notes a series of their own', async (app) => {
     await openSetting(app, t, t('numberSequencesTitle'));
@@ -45,6 +48,19 @@ export async function setRules({ book, t }, person, id, { termDays, reminders, p
       await app.set(t('dunningAutomatic'), false); // each reminder of the scenario is sent by its person
       await app.tap(t('commonSave'));
       await app.see(t('dunningSaved'));
+    });
+  }
+  if (automaticBills === false) {
+    await once('automatic bills off', 'switches the automatic bills off', async (app) => {
+      await openSetting(app, t, t('workspaceSettingsTitle'));
+      await app.tap(t('workspacePaymentsBillingTitle'));
+      await app.idle();
+      await app.tap(t('billingRulesTitle'));
+      await app.idle();
+      await app.set(t('billingSubscriptionAuto'), false, { nth: 0 });
+      await app.set(t('billingUsageAuto'), false, { nth: 1 }); // both switches have the same words
+      await app.tap(t('commonSave'));
+      await app.idle();
     });
   }
   if (feeBands) await setBands({ book, t }, person, id, feeBands);

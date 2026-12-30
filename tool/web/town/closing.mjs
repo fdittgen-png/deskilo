@@ -142,15 +142,16 @@ export const CLOSING = {
     const overdue = overdueOf(file, book, plan.id, line.date);
     await open(app, [t('uxNavSales')], t('featureInvoicing'));
     await app.idle();
-    const said = centsBeside(await app.words(), t('invoicingOwedOverdue'));
+    const words = await app.words(), label = t('invoicingOwedOverdue');
+    // the page gives no amount where nothing is overdue, only the box of the filter with a 0
+    const said = centsBeside(words, label) ?? (words.some((one) => one === 'checkbox: ' + label + ' 0') || !overdue && !words.some((one) => one.includes(label)) ? 0 : undefined);
     return { wrong: said === overdue ? [] : ['overdue is not ' + euros(overdue) + ' but ' + said], overdue };
   }),
   Reconcile: reads('reads that no line of the bank waits', async (app, { t }) => {
     await open(app, [t('uxNavFinance')], t('hubAccountingTitle'));
     await app.idle();
-    const words = await app.words(), label = t('accountingStatusBankToMatch');
-    const at = words.findIndex((line) => line.replace(/^\w+: /, '').startsWith(label));
-    const waits = /\d+/.exec((words[at] ?? '').replace(label, ''))?.[0] ?? (at < 0 ? undefined : words[at + 1]);
+    const label = t('accountingStatusBankToMatch');
+    const waits = (await app.words()).filter((line) => line.includes(label)).map((line) => /^ (\d+)/.exec(line.split(label)[1])?.[1]).find(Boolean); // "To match Bank lines to match 1"
     return { wrong: waits === '0' ? [] : ['the bank has ' + waits + ' lines to match'], waits: 0 };
   }),
   'Review close': reads('looks through the statements of the bank', async (app, { t, file, book }, { line, plan }) => {

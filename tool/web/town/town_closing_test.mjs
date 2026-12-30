@@ -53,8 +53,13 @@ test('the close waits for the figures of the month, and the lock for the close a
 
 test('a line of the bank that still waits ends the run, and none is kept as compared', async () => {
   assert.deepEqual((await onPage('Reconcile', () => ['button: accountingStatusBankToMatch 0'])).kept, { compared: { waits: 0 } });
-  await assert.rejects(onPage('Reconcile', () => ['button: accountingStatusBankToMatch 3 accountingStatusToMatch']), (e) => stopIn(e) instanceof Difference);
+  await assert.rejects(onPage('Reconcile', () => ['button: accountingStatusToMatch accountingStatusBankToMatch 3']), (e) => stopIn(e) instanceof Difference);
   await assert.rejects(onPage('Review close', () => ['button: 1 Feb 2031 – 3 Feb 2031, 2 to do']), (e) => stopIn(e) instanceof Difference);
+});
+
+test('nothing is overdue where the page says so by the box of its filter alone', async () => {
+  assert.deepEqual((await onPage('Ageing', () => ['checkbox: invoicingOwedOverdue 0'])).kept, { compared: { overdue: 0 } });
+  await assert.rejects(onPage('Ageing', () => ['checkbox: invoicingOwedOverdue 2']), (e) => stopIn(e) instanceof Difference);
 });
 
 test('the lock closes the whole month once, and stops at a closed period that nobody knows of', async () => {
