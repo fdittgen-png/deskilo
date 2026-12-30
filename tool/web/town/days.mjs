@@ -4,6 +4,7 @@
 // person it belongs to. How a kind of line is done stands in ACTS (acts.mjs); a kind that has no way there yet is
 // counted and named at the end, never passed over.
 import { ACTS, isDone, wayOf } from './acts.mjs';
+import { compareDay } from './compare.mjs';
 import { chooseDate, enter, openAccount } from './setup.mjs';
 
 /** The minute of the day in "07:15". */
@@ -59,6 +60,7 @@ export async function live(context, plans, days, acts = ACTS) {
     // a payment has a way only once its invoice is there, so what is open is asked again when its turn comes
     if (!lines.some((line) => !isIn(line) && ready(line))) {
       for (const line of lines) tally.add(line.kind, ready(line) ? 'done' : 'open');
+      if (context.file && standsOn(book, id) === date) await compareDay(context, { plan, date }); // it was lived before there was a comparison
       continue;
     }
     const todo = lines.filter((line) => !isIn(line));
@@ -84,6 +86,7 @@ export async function live(context, plans, days, acts = ACTS) {
       tally.add(line.kind, 'done');
       done++;
     }
+    if (context.file) await compareDay(context, { plan, date });
     log(date + ' ' + id + ': ' + done + ' of ' + lines.length + ' lines done');
   }
   return tally;

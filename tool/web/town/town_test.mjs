@@ -19,6 +19,7 @@ import { count, countTable, readScenario } from './reader.mjs';
 import { plannedBusinesses, setUp } from './setup.mjs';
 import { receiptIn } from './till.mjs';
 import { billsPass } from './passes.mjs';
+import { figuresOf } from './compare.mjs';
 import { bandIn, shareIn } from './fees.mjs';
 import { heldAfter, takenBySales } from './stock.mjs';
 import { goodsOf, invoice, priceOf } from './trade.mjs';
@@ -495,4 +496,22 @@ test('a band of the fees is found by both its ends, and the button for a share b
   assert.equal(bandIn(words, 50, 100), '50 % to 100 %');
   assert.equal(bandIn(words, 0, 50), undefined);
   assert.equal(shareIn(['radio: 5%', 'radio: 50%', 'radio: 100%'], 50), 'radio: 50%');
+});
+
+test('the figures of a day are those of its month so far, and what a line without a way leaves out is named', () => {
+  const file = {
+    Documents: [['ID', 'Seller', 'Buyer', 'Issued', 'EUR', 'CCY'], [
+      ['F1', 'BA', 'Ada', '2031-01-01', 120, 'EUR'], ['F2', 'BA', 'Ben', '2031-01-02', 30, 'EUR'], ['F3', 'MI', 'BA', '2031-01-02', 163.8, 'EUR'],
+      ['F4', 'BA', 'Walk-ins', '2031-01-02', 546, 'EUR'], ['F5', 'BA', 'Ada', '2030-12-31', 9, 'EUR']]],
+    Tickets: [['Space', 'Date', 'Batch'], [['BA', '2031-01-02', 'F4']]],
+    Calendar: [['ID', 'Space', 'Date', 'Action', 'Detail'], [
+      ['E1', 'BA', '2031-01-01', 'Document', 'F1 · Pass'], ['E2', 'BA', '2031-01-01', 'Settlement', 'F1 · SEPA'], ['E3', 'BA', '2031-01-02', 'Document', 'F2 · Dues'],
+      ['E4', 'BA', '2031-01-02', 'Document', 'F3 · Flour'], ['E5', 'BA', '2031-01-02', 'Document', 'F4 · Till'], ['E6', 'BA', '2030-12-31', 'Document', 'F5 · Old'],
+      ['E7', 'BA', '2031-01-03', 'Settlement', 'F2 · SEPA']]],
+  };
+  const done = new Set(['E1', 'E2', 'E3', 'E4', 'E5', 'E6']);
+  const figures = (date) => figuresOf(file, { of: (id) => (done.has(id) ? { state: 'done' } : undefined) }, 'BA', date);
+  assert.deepEqual(figures('2031-01-02'), { invoiced: 15000, received: 12000, owed: 3900, toPay: 16380, open: [] });
+  done.delete('E3'); // it has no way yet, so the app cannot know it
+  assert.deepEqual(figures('2031-01-02'), { invoiced: 12000, received: 12000, owed: 900, toPay: 16380, open: ['E3'] });
 });
