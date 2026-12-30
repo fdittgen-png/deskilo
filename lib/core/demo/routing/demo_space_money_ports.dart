@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../data/demo_money.dart';
 import '../data/demo_sessions.dart';
+import '../data/money/demo_charge_bills.dart';
 import '../data/money/demo_credit_moves.dart';
 import '../data/money/demo_deliveries_domain.dart' show creditNoteGoodsPortProvider, goodsWithCustomerPortProvider;
 import '../data/money/demo_goods_delivery.dart';
@@ -77,6 +78,8 @@ List<Override> demoMoneyPortOverrides(
   ),
   // #3637 -- the deposits paid after their hold ended
   lateDepositPortProvider.overrideWith((ref) => DemoLateDeposits.of(money(ref))),
+  // which bill takes a charge, by the same rules as the server
+  chargeBillPortProvider.overrideWith((ref) => DemoChargeBills(money(ref))),
   // no pass is sold online in the Demo
   withdrawalPortProvider.overrideWith((ref, workspace) => const DemoWithdrawals()),
   expenseRepositoryProvider.overrideWith((ref) => money(ref).expenses..rights = () => _rightsOf(ref)),

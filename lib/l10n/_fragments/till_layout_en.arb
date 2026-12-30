@@ -87,7 +87,7 @@
   "@tillLayoutKindCustomer": {
     "description": "#4448 the till layout editor"
   },
-  "tillLayoutKindPasses": "Studio passes",
+  "tillLayoutKindPasses": "Passes",
   "@tillLayoutKindPasses": {
     "description": "#4448 the till layout editor"
   },

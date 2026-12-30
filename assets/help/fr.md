@@ -910,6 +910,7 @@ Vous avez touché une place libre et la feuille s'ouvre. Elle montre ce que vous
 
 - Si la période choisie n'est pas autorisée, une ligne rouge sous la période en donne la raison et **Réserver** reste grisé.
 - Sous votre choix figure ce que cette réservation utilise : des demi-journées du plan, par exemple « Dans le plan : 13 sur 46 demi-journées », des demi-journées d'un carnet, ou le montant de ce qui est hors plan. Quand le plan n'en accepte plus, c'est dit au même endroit, avec ce qu'il faut faire. Si vous réservez pour quelqu'un d'autre, son nom est placé devant. Une répétition le dit pour chaque mois.
+- Une journée est comptée selon le temps qui y est réservé. Elle utilise deux demi-journées quand des réservations commencent le matin et l'après-midi, ou quand le temps réservé passe d'une moitié à l'autre et dépasse la plus longue moitié de la journée de travail ; sinon une seule. Avec les horaires habituels, 08:30 à 17:30 utilise deux demi-journées et 11:30 à 12:30 une seule.
 - Lorsqu'un chiffre manque, par exemple parce que vous ne pouvez pas voir les carnets du membre, la feuille indique que le montant figure sur le relevé.
 - Si une autre réservation suit sur la même place, la feuille indique que la place est réservée à partir de cette heure et arrête votre réservation là.
 - Les administrateurs voient **Réserver pour** et, pour bloquer une place, **Gérer la ressource**.
@@ -3234,7 +3235,8 @@ Vous voulez voir ce que l'espace doit encore, et enregistrer ce qui a été pay�
 **Étapes**
 
 1. Dans **Achats**, ouvrez l'onglet **À payer**, ou ouvrez [Trésorerie](app:/money/cash) et touchez **À payer**.
-2. Lisez **Dû aux fournisseurs** pour les factures approuvées et **Dû aux membres** pour les remboursements des justificatifs approuvés.
+2. Lisez **Dû aux fournisseurs** pour les factures approuvées et **Dû aux membres** pour les remboursements des justificatifs approuvés. La plus ancienne échéance vient en premier, et le total compte tout ce qui reste ouvert. Un achat payé en partie montre le reste à côté de son montant entier.
+   - **Payé**, plus bas, ouvre les achats déjà payés, le dernier en premier, chacun avec son jour de paiement.
 3. Touchez **Enregistrer le paiement** sur une ligne. Saisissez le **Montant versé**, la date (**Payé le**), le **Mode de paiement** et, si vous le souhaitez, une **Référence (facultatif)**.
 4. Pour un membre qui doit aussi de l'argent à l'espace, touchez plutôt **Compenser avec une facture**. Choisissez la **Facture** : la créance règle cette facture ouverte au lieu d'être versée.
 5. Pour appliquer un avoir fournisseur, touchez **Appliquer à sa facture** sur l'avoir. Pour en saisir un, voir [Enregistrer l'avoir d'un fournisseur](help:user.money.purchases.credit-note).
@@ -3242,7 +3244,7 @@ Vous voulez voir ce que l'espace doit encore, et enregistrer ce qui a été pay�
 **Bon à savoir**
 
 - N'enregistrez que de l'argent réellement versé. Le paiement est déclaré par vous ; il n'est pas confirmé par la banque.
-- Un paiement erroné n'est jamais supprimé. Touchez **Annuler** et donnez la raison. Un paiement déjà appliqué à une facture ne peut pas être annulé.
+- Un paiement erroné n'est jamais supprimé. Ouvrez **Payé** et touchez l’achat. Touchez **Annuler** et donnez la raison. Un paiement déjà appliqué à une facture ne peut pas être annulé. Il revient alors parmi les achats ouverts.
 - Une compensation garde les ventes et la TVA de la facture ; seul son paiement est expliqué.
 - Un avoir s'applique à une facture approuvée du même fournisseur, même en attente ou payée, et ne reprend jamais plus que ce qu'elle a facturé. Ce qui dépasse le montant ouvert, le fournisseur vous le doit: voir [Où en est une facture fournisseur](help:user.money.purchases.bill-state). Une autre personne que celle qui l'a saisi l'applique, et une autre personne que le membre à qui il est dû paie, compense ou annule un remboursement, sauf si personne d'autre ne le peut ou si le montant est inférieur à celui du réglage **Une seule personne peut approuver une facture de moins de**. Ce montant est dans la devise de l'espace ; un remboursement ou un avoir dans une autre devise compte au taux de change qu'une autre personne a enregistré pour lui.
 - Dans les paramètres de l'espace, **Une seconde personne enregistre les paiements à partir de** signifie qu'un paiement d'au moins ce montant ne peut pas être enregistré par la personne qui a approuvé la facture qu'il paie. Un montant dans une autre devise compte au taux de change qu'une autre personne a enregistré pour lui ; sinon, une autre personne enregistre le paiement. 0 désactive la règle. Si la personne qui a approuvé est la seule à pouvoir enregistrer des paiements, elle l'enregistre, et cela reste dans les événements.
@@ -3617,7 +3619,7 @@ Tout ce qu'un client achète pour utiliser l'entreprise figure sur une seule pag
 2. Ouvrez **Paramètres**, puis **Données de base**, puis **Catalogue des abonnements et carnets**. **Abonnements**, **Carnets** et **Usages uniques** listent ce qui est proposé ; **Plus proposés** liste le reste.
 3. Touchez un carnet ou un abonnement du studio pour le modifier ici ; **Ajouter un produit** en crée un, le bouton d'archive cesse de le proposer et **Proposer de nouveau** le remet en vente. Les parts et tranches tarifaires, les carnets, les forfaits de jours et les pass invités ouvrent toujours la page où ils se modifient.
 4. Sur la fiche d'un membre, **Ce qu'il détient** montre son abonnement en cours et les usages qu'il lui reste dans chaque unité.
-5. Avec la caisse activée, le bouton de caisse d'un carnet ou d'un forfait de jours désigne l'article de caisse qui le vend. Vendre cet article à la caisse donne au client le carnet ou les demi-journées en plus du mois ; un ticket corrigé les reprend.
+5. Avec la caisse activée, le bouton de caisse d'un carnet ou d'un forfait de jours désigne l'article de caisse qui le vend. Vendre cet article à la caisse donne au client le carnet ou les demi-journées en plus du mois ; un ticket corrigé les reprend. La touche est là, que l'article soit suivi en stock ou non. Aucun ticket de 0,00 n'est fait, la caisse ne vend donc ni carnet ni pass de cours à 0,00 : la personne qui émet les factures les remet depuis la page du client, sans débit. Un membre ne peut pas acheter un forfait de jours sans prix ; il peut utiliser **Demander des demi-journées** dans **Mes finances**, et votre entreprise décide.
 
 **Bon à savoir**
 
@@ -5396,6 +5398,15 @@ Vous encaissez par carte au comptoir, ou une vente doit être corrigée après c
 
 **Encaisser par carte** demande le total au terminal ; la réponse du terminal décide de la vente : **Acceptée** la conclut, **Refusée** laisse le panier à payer autrement, et **Pas de réponse** laisse la vente sous **En attente d'une réponse de carte** dans les **Tickets de caisse** (ouverts par **Tickets** depuis la caisse), où la carte n'est jamais redemandée. Qui peut voir les finances enregistre ce que le terminal a affiché, et la vente est conclue une seule fois.
 
+**La vente est vérifiée avant la carte.** La caisse regarde le stock, les prix et l'ouverture de la caisse avant d'interroger le terminal. Si quelque chose l'empêche, le panier reste tel quel, la caisse dit pourquoi, et personne ne présente de carte au terminal.
+
+**La carte a payé et il n'y a pas encore de ticket.** La caisse affiche alors **La carte a payé** avec le montant et conserve la vente : ne débitez pas la carte une seconde fois. **Terminer la vente** fait le ticket, et **Client suivant** laisse avancer la file. Dans les **Tickets de caisse**, une telle vente se trouve tout en haut sous **Payé par carte, pas encore de ticket** :
+
+- **Terminer la vente** fait le ticket du montant que la carte a payé, même si la marchandise a été vendue ailleurs entre-temps. Si la carte n'a payé qu'une partie, le reste est d'abord encaissé.
+- **Rembourser le paiement par carte** met fin à la vente sans ticket. DesKilo ne déplace pas d'argent : remboursez d'abord le montant au terminal, puis saisissez la **Référence sur le ticket du terminal**. Une deuxième personne approuve lorsque votre entreprise le demande.
+
+Si l'une des deux voies n'est pas possible maintenant, la raison s'affiche à sa place, avec ce qu'il faut faire.
+
 Les **Tickets de caisse** listent ce que la caisse a fait. **Corriger cette vente** émet une correction comme un nouveau ticket qui cite l'original, pour la quantité de chaque ligne indiquée (au plus ce qu'il reste à la ligne) avec un **Motif**. **Rembourser** rend le montant d'une correction (au plus ce qu'elle crédite) et les articles repris sont enregistrés contre elle ; rien n'est jamais rendu deux fois.
 
 **Une deuxième personne pour un remboursement.** Votre entreprise peut demander que quelqu'un d'autre approuve l'argent rendu : sous **Deuxième personne pour un remboursement** dans les réglages, c'est **Jamais** (tant que personne ne choisit autre chose), **Toujours** ou **Au-dessus de la limite**, avec le montant dans **Limite de remboursement sans deuxième personne**. Compte tout ce qui a été rendu pour la même vente, toutes corrections comprises, et pour le paiement d'une facture repris, tout ce qui a été rendu à la caisse pour cette facture. La caisse ouvre alors l'approbation : choisissez qui approuve, et cette personne saisit son code PIN sur cet appareil. Le remboursement se poursuit aussitôt. **Annuler** laisse le remboursement ouvert avec tout ce que vous avez saisi. Seules les personnes qui peuvent enregistrer des paiements sortants sont proposées, et jamais vous-même ; après plusieurs codes PIN erronés, leurs approbations sont bloquées un moment. Si personne d'autre ne peut approuver, vous poursuivez seul, et le journal d'activité et la piste d'audit l'indiquent. Une caisse sans connexion ne rend pas d'argent : le remboursement attend qu'elle soit de nouveau en ligne.
@@ -5512,6 +5523,8 @@ Si les marchandises sont parties avec une livraison d'une commande qui accepte e
 - Un retour ou une correction ne dépasse jamais ce que permet le mouvement qu’il annule, quel que soit le nombre d’envois.
 - Aucun paiement, remboursement ni avoir n’est fait : si de l’argent est en jeu, corrigez-le dans la facture ou le paiement du fournisseur.
 - Renvoyer le même formulaire après une réponse perdue ne l’enregistre qu’une fois.
+
+**Marchandises à compter.** Quand une vente déjà payée par carte a pris des articles que le stock n'avait pas, l'article s'affiche au-dessus des comptages sous **Marchandises à compter** : combien, à quel emplacement, sur quel ticket et pourquoi. **Compter** ouvre le comptage de cet article à cet emplacement. Après le comptage, la ligne disparaît ; sans de tels articles, la section ne s'affiche pas.
 
 ### Inventaires tournants
 
@@ -8581,6 +8594,7 @@ Vous vendez autre chose qu'une place : un casier, de l'impression, du café. Vou
 - Si quelqu'un d'autre a modifié le même champ d'un service pendant que vous l'aviez ouvert, rien n'est écrasé : le formulaire indique sous le champ ce qui est enregistré maintenant et ce que vous avez vu, et vous prenez cette valeur ou gardez la vôtre.
 - Un service issu d'un stock indique combien il en reste, ou **Épuisé**.
 - Pour en enregistrer un pour un membre, utilisez **Ajouter un service** sur sa page. Choisissez le service et la quantité ; le bouton nomme le montant. Le mois est celui en cours ; **Un autre mois** permet de revenir en arrière.
+- Quand le mois est déjà facturé, le formulaire le dit avant l’enregistrement : « Déjà facturé : janvier. Ceci ira sur la facture de février. » L’entrée garde le jour où le service a été pris, et ce jour figure sur la facture.
 - **Afficher sur notre page publique** : la page publique, sa fiche dans Découvrir et la recherche par service reprennent les 12 premiers services publics, dans l'ordre de la liste des services (catégorie, puis nom). La liste indique combien de services sont publics et signale ceux que la page n'affiche pas.
 - **Conditions de comparaison** : une fois un service public, indiquez par quoi son prix s'entend, ce qu'il propose, pour combien de personnes, qui peut en bénéficier et les frais en plus. Les visiteurs ne comparent son prix avec celui d'un autre lieu que si chacune de ces conditions est indiquée, dans la même devise ; une condition laissée à **Non indiqué** présente le service seul, jamais classé.
 
@@ -8632,6 +8646,7 @@ Vous louez du matériel avec une place, comme un écran ou une chaise, et vous f
 **Bon à savoir**
 
 - La liste affiche chaque supplément comme un montant « par demi-journée », ou **Sans supplément**.
+- Le supplément est facturé pour chaque demi-journée d'utilisation de la place : une journée entière le compte deux fois.
 - Comme les services, les accessoires sont désactivés, jamais supprimés.
 - La fonctionnalité doit être activée dans [Fonctionnalités](help:user.features.switch).
 
@@ -9920,6 +9935,8 @@ Le mois qui vient de s'achever a des clients encore à facturer, et vous les fac
 - Une information qui manque à votre entreprise est dite une seule fois, en haut, avec un seul **Compléter** ; rien n'est émis tant qu'elle manque.
 - Ce qui n'a pas été fait reste dans **À faire**, et **Réessayer pour celles-ci** réessaie sans rien émettre deux fois.
 - Qui est parti figure aussi dans la liste, avec « Était membre jusqu'en » et le mois, jusqu'à ce que son dernier mois soit facturé. Ce qui est facturé pour ce mois : [Mettre fin à une adhésion](help:user.members.leaving).
+- **Sur aucune facture** n’apparaît au-dessus de la liste que tant qu’un montant accepté après l’envoi d’une facture ne figure sur aucune. **Mettre sur la facture de** suivi du mois le fait pour une entrée, et un bouton pour toutes celles qui sont sûres. Le jour reste, et rien n’est facturé deux fois.
+- Une entrée **À vérifier** figure peut-être déjà sur la facture de son mois : regardez d’abord cette facture. Quand un geste ne suffit pas, la ligne dit pourquoi : aucune autre facture ne viendra pour une personne partie, ou les comptes de ce jour sont clos.
 - **Voir la proforma** montre la facture d'un client avant qu'elle n'existe.
 
 **Voir aussi:** [L'écran Facturation](help:user.invoicing.hub) · [Rembourser un avoir](help:user.invoicing.refunds)
@@ -13122,6 +13139,8 @@ L'espace de démonstration a trois paliers tarifaires, en euros et TVA comprise.
 **Bon à savoir**
 
 - Un prix de dépassement de 0,00 signifie que les demi-journées supplémentaires ne coûtent rien au paiement à l'usage.
+- Une journée est comptée selon le temps qui y est réservé. Elle utilise deux demi-journées quand des réservations commencent le matin et l'après-midi, ou quand le temps réservé passe d'une moitié à l'autre et dépasse la plus longue moitié de la journée de travail ; sinon une seule. Avec les horaires habituels, 08:30 à 17:30 utilise deux demi-journées et 11:30 à 12:30 une seule.
+- Un espace déjà en activité quand son serveur a reçu cette règle compte ainsi à partir du premier jour du mois suivant. Les mois précédents gardent leur relevé et leur facture. Une réservation déjà faite pour un mois ultérieur reste, même si le mois ne tient plus dans le plan : elle peut être raccourcie, déplacée ou annulée à tout moment.
 - Le relevé que voit un membre montre les mêmes lignes : tarif, inclus, utilisé, en plus, dépassement.
 - Les prix s'affichent TTC quand la TVA est activée ; la taxe en est extraite.
 - Si vous convenez avec un membre de conditions différentes, voir [la négociation des prix](help:setup.money.negotiation).

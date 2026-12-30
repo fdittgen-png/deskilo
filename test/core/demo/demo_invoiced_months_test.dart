@@ -38,7 +38,7 @@ void main() {
     }
     expect(beside, {
       // Ada's window seat costs extra, and October's invoices do not state it.
-      'ws-1 member-1 2026-10': 1300,
+      'ws-1 member-1 2026-10': 2600,
       // Bruno's transfer that waits to be matched with an invoice.
       'ws-1 member-2 2026-10': -5040,
     });

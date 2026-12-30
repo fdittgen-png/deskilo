@@ -860,6 +860,7 @@
 <ul>
 <li>Si el periodo elegido no está permitido, una línea roja bajo el periodo explica por qué y <strong>Reservar</strong> permanece en gris.</li>
 <li>Bajo su elección figura lo que usa esta reserva: medias jornadas del plan, por ejemplo «Dentro del plan: 13 de 46 medias jornadas usadas», medias jornadas de un bono, o el importe de lo que queda fuera del plan. Cuando el plan no admite más, se dice en el mismo lugar, con el paso siguiente. Si reserva para otra persona, su nombre va delante. Una repetición lo dice para cada mes.</li>
+<li>Un día se cuenta por el tiempo reservado en él. Usa dos medias jornadas cuando hay reservas que empiezan por la mañana y por la tarde, o cuando el tiempo reservado pasa de una mitad a la otra y es más largo que la mitad más larga de la jornada; si no, una. Con el horario habitual, de 08:30 a 17:30 usa dos medias jornadas y de 11:30 a 12:30, una.</li>
 <li>Cuando falta un dato, por ejemplo porque usted no puede ver los bonos del miembro, la hoja dice que el importe figura en el extracto.</li>
 <li>Si otra reserva sigue en la misma plaza, la hoja indica que el asiento está reservado a partir de esa hora y detiene su reserva allí.</li>
 <li>Los administradores ven <strong>Reservar para</strong> y, para bloquear una plaza, <strong>Gestionar recurso</strong>.</li>
@@ -2572,7 +2573,11 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <h4 class="lbl lbl-steps">Pasos</h4>
 <ol>
 <li>En <strong>Compras</strong>, abra la pestaña <strong>Por pagar</strong>, o abra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/cash">Tesorería</a> y toque <strong>Por pagar</strong>.</li>
-<li>Lea <strong>Debido a proveedores</strong> para las facturas aprobadas y <strong>Debido a miembros</strong> para los reembolsos de justificantes aprobados.</li>
+<li>Lea <strong>Debido a proveedores</strong> para las facturas aprobadas y <strong>Debido a miembros</strong> para los reembolsos de justificantes aprobados. El vencimiento más antiguo va primero, y el total cuenta todo lo pendiente. Una compra pagada en parte muestra lo que queda junto a su importe completo.
+<ul>
+<li><strong>Pagado</strong>, debajo, abre las compras ya pagadas, la última primero, cada una con su día de pago.</li>
+</ul>
+</li>
 <li>Toque <strong>Registrar pago</strong> en una línea. Introduzca el <strong>Importe pagado</strong>, la fecha (<strong>Pagado el</strong>), el <strong>Método</strong> y, si lo desea, una <strong>Referencia (opcional)</strong>.</li>
 <li>Para un miembro que también debe dinero al espacio, toque en su lugar <strong>Compensar con una factura</strong>. Elija la <strong>Factura</strong>: el crédito liquida esa factura abierta en lugar de pagarse.</li>
 <li>Para aplicar el abono de un proveedor, toque <strong>Aplicar a su factura</strong> en el abono. Para introducir uno, véase <a href="#user.money.purchases.credit-note">Registrar el abono de un proveedor</a>.</li>
@@ -2580,7 +2585,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
 <li>Registre solo el dinero realmente pagado. El pago lo declara usted; el banco no lo confirma.</li>
-<li>Un pago erróneo nunca se borra. Toque <strong>Revertir</strong> e indique el motivo. Un pago ya aplicado a una factura no puede revertirse.</li>
+<li>Un pago erróneo nunca se borra. Abra <strong>Pagado</strong> y toque la compra. Toque <strong>Revertir</strong> e indique el motivo. Un pago ya aplicado a una factura no puede revertirse. La compra vuelve entonces a estar entre las pendientes.</li>
 <li>Una compensación mantiene las ventas y el IVA de la factura; solo se explica su pago.</li>
 <li>Un abono se aplica a una factura aprobada del mismo proveedor, también a una en espera o pagada, y nunca devuelve más de lo que la factura cobró. Lo que supere el importe pendiente se lo debe el proveedor: vea <a href="#en-qu%C3%A9-estado-est%C3%A1-una-factura-de-proveedor">En qué estado está una factura de proveedor</a>. Lo aplica una persona distinta de quien lo registró, y una persona distinta del miembro a quien se le debe paga, compensa o revierte un reembolso, salvo que nadie más pueda o el importe sea inferior al del ajuste <strong>Una sola persona puede aprobar una factura de menos de</strong>. Ese importe está en la moneda del espacio; un reembolso o un abono en otra moneda cuenta al tipo de cambio que otra persona registró para él.</li>
 <li>En los ajustes del espacio, <strong>Una segunda persona registra los pagos desde</strong> significa que un pago de al menos ese importe no puede registrarlo la persona que aprobó la factura que paga. Un importe en otra moneda cuenta al tipo de cambio que otra persona registró para él; si no lo hay, otra persona registra el pago. 0 desactiva la regla. Si quien aprobó es la única persona que puede registrar pagos, lo registra, y eso queda en los eventos.</li>
@@ -2861,7 +2866,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <li>Abra <strong>Ajustes</strong>, luego <strong>Datos maestros</strong> y luego <strong>Catálogo de abonos y bonos</strong>. <strong>Abonos</strong>, <strong>Bonos</strong> y <strong>Usos únicos</strong> listan lo que se ofrece; <strong>Ya no se ofrecen</strong> lista el resto.</li>
 <li>Toque un bono o abono del estudio para cambiarlo aquí; <strong>Añadir un producto</strong> crea uno, el botón de archivo deja de ofrecerlo y <strong>Volver a ofrecer</strong> lo recupera. Las cuotas y los tramos de tarifa, los bonos, los paquetes de días y los pases de invitado siguen abriendo la página donde se editan.</li>
 <li>En la ficha de un miembro, <strong>Lo que tiene</strong> muestra su abono en vigor y los usos que le quedan en cada unidad.</li>
-<li>Con la caja activada, el botón de caja de un bono o de un paquete de días indica el artículo de caja que lo vende. Vender ese artículo en la caja da al cliente el bono o las medias jornadas extra del mes; un ticket corregido las retira.</li>
+<li>Con la caja activada, el botón de caja de un bono o de un paquete de días indica el artículo de caja que lo vende. Vender ese artículo en la caja da al cliente el bono o las medias jornadas extra del mes; un ticket corregido las retira. La tecla está, tanto si el artículo se lleva en existencias como si no. No se hace un ticket de 0,00, así que la caja no vende ningún bono ni pase de clase a 0,00: quien emite las facturas los entrega desde la página de la persona, sin cargo. Un miembro no puede comprar un paquete de días sin precio; puede usar <strong>Solicitar medias jornadas extra</strong> en <strong>Mis finanzas</strong>, y su negocio decide.</li>
 </ol>
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
@@ -4216,6 +4221,13 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <p>Donde la tabla dice «todavía no», valen las mismas reglas, pero pruébelo una vez con una venta pequeña antes de confiar en ello.</p>
 </div></article><article class="section no-media" id="user.money.till.receipts" data-roles="admin owner"><header><h3>Tickets y respuestas de tarjeta en la caja <a class="permalink" href="#user.money.till.receipts" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrador/a</span><span class="role role-owner">Propietario</span></div></header><div class="body"><p>Cobra con tarjeta en el mostrador, o una venta debe corregirse después, y quiere ver lo que ha hecho la caja y lo que sigue pendiente.</p>
 <p><strong>Cobrar con tarjeta</strong> pide el total al terminal; la respuesta del terminal decide la venta: <strong>Aceptada</strong> la completa, <strong>Rechazada</strong> deja la cesta para pagarla de otro modo y <strong>Sin respuesta</strong> deja la venta en <strong>A la espera de una respuesta de tarjeta</strong> dentro de <strong>Tickets de caja</strong> (se abre con <strong>Tickets</strong> desde la caja), donde la tarjeta no se vuelve a pedir. Quien puede ver las finanzas registra lo que mostró el terminal y la venta se completa una sola vez.</p>
+<p><strong>La venta se comprueba antes de la tarjeta.</strong> La caja mira las existencias, los precios y si la caja está abierta antes de preguntar al terminal. Si algo lo impide, la cesta queda como está, la caja dice por qué y nadie acerca una tarjeta al terminal.</p>
+<p><strong>La tarjeta ha pagado y aún no hay ticket.</strong> La caja muestra entonces <strong>La tarjeta pagó</strong> con el importe y guarda la venta: no vuelva a cobrar la tarjeta. <strong>Terminar la venta</strong> hace el ticket, y <strong>Siguiente cliente</strong> deja avanzar la cola. En <strong>Tickets de caja</strong>, una venta así aparece la primera bajo <strong>Pagado con tarjeta, aún sin ticket</strong>:</p>
+<ul>
+<li><strong>Terminar la venta</strong> hace el ticket por el importe que pagó la tarjeta, también si la mercancía se vendió entretanto en otro lugar. Si la tarjeta pagó solo una parte, primero se cobra el resto.</li>
+<li><strong>Devolver el pago con tarjeta</strong> termina la venta sin ticket. DesKilo no mueve dinero: devuelva primero el importe en el terminal y escriba después la <strong>Referencia del comprobante del terminal</strong>. Una segunda persona lo aprueba si su negocio lo pide.</li>
+</ul>
+<p>Si uno de los dos caminos no es posible ahora, en su lugar aparece el motivo y lo que debe hacer.</p>
 <p><strong>Tickets de caja</strong> lista lo que hizo la caja. <strong>Corregir esta venta</strong> emite una corrección como un ticket nuevo que cita el original, por la cantidad de cada línea indicada (como máximo lo que le queda a la línea) con un <strong>Motivo</strong>. <strong>Devolver dinero</strong> devuelve el importe de una corrección (como máximo lo que abona) y los artículos devueltos se registran contra ella; nada se devuelve dos veces.</p>
 <p><strong>Una segunda persona para un reembolso.</strong> Su negocio puede pedir que otra persona apruebe el dinero devuelto: en <strong>Segunda persona para un reembolso</strong>, en los ajustes, está <strong>Nunca</strong> (mientras nadie elija otra cosa), <strong>Siempre</strong> o <strong>Por encima del límite</strong>, con el importe en <strong>Límite de reembolso sin segunda persona</strong>. Cuenta todo lo devuelto por la misma venta, con todas sus correcciones, y para el pago de una factura devuelto, todo lo devuelto en la caja por esa factura. La caja abre entonces la aprobación: elija quién aprueba, y esa persona introduce su PIN en este dispositivo. El reembolso continúa enseguida. <strong>Cancelar</strong> deja el reembolso abierto con todo lo que introdujo. Solo se ofrecen personas que pueden registrar pagos salientes, y nunca usted; tras varios PIN erróneos, sus aprobaciones quedan bloqueadas un tiempo. Si nadie más puede aprobar, usted continúa a solas, y el registro de actividad y la pista de auditoría lo indican. Una caja sin conexión no devuelve dinero: el reembolso espera a que vuelva a estar en línea.</p>
 </div></article><article class="section no-media" id="user.money.till-tags" data-roles="admin owner"><header><h3>Piezas etiquetadas en caja <a class="permalink" href="#user.money.till-tags" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrador/a</span><span class="role role-owner">Propietario</span></div></header><div class="body"><p>Vende mercancías que llevan una etiqueta, una por pieza o una por lote, y quiere que la caja las registre por su etiqueta y las recoja de la misma forma.</p>
@@ -4321,6 +4333,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <li>No hace ningún pago, reembolso ni abono: si hay dinero de por medio, corríjalo en la factura o en el pago al proveedor.</li>
 <li>Enviar el mismo formulario otra vez tras una respuesta perdida lo registra una sola vez.</li>
 </ul>
+<p><strong>Mercancía por contar.</strong> Cuando una venta ya pagada con tarjeta tomó artículos que no había en existencias, el artículo aparece encima de los recuentos bajo <strong>Mercancía por contar</strong>: cuánto, en qué lugar, en qué ticket y por qué. <strong>Contar</strong> abre el recuento de ese artículo en ese lugar. Tras el recuento, la línea desaparece; sin artículos así, la sección no se muestra.</p>
 </div></article><article class="section no-media" id="user.money.stock.cycle" data-roles="admin owner"><header><h3>Recuentos cíclicos <a class="permalink" href="#user.money.stock.cycle" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrador/a</span><span class="role role-owner">Propietario</span></div></header><div class="body"><p>Quiere revisar partes de las existencias según un calendario, con la tienda abierta, sin un inventario completo.</p>
 <p>Abra <strong>Existencias → Recuentos cíclicos</strong> (las funciones <em>Recuentos de existencias</em> y <em>Recuentos cíclicos</em> deben estar activas). La página tiene hasta tres pestañas.</p>
 <ul>
@@ -6556,6 +6569,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <li>Si otra persona cambió el mismo campo de un servicio mientras usted lo tenía abierto, no se sobrescribe nada: el formulario indica debajo del campo lo que está guardado ahora y lo que usted vio, y usted toma ese valor o conserva el suyo.</li>
 <li>Un servicio que procede de un stock muestra cuántas unidades quedan, o <strong>Agotado</strong>.</li>
 <li>Para registrar uno a un miembro, use <strong>Añadir un servicio</strong> en su ficha. Elija el servicio y la cantidad; el botón nombra el importe. El mes es el actual; <strong>Otro mes</strong> permite volver atrás.</li>
+<li>Cuando el mes ya está facturado, el formulario lo dice antes de guardar: «Ya facturado: enero. Esto irá en la factura de febrero.» La entrada conserva el día en que se tomó el servicio, y ese día figura en la factura.</li>
 <li><strong>Mostrar en nuestra página pública</strong>: la página pública, su ficha en Descubrir y la búsqueda por servicio recogen los 12 primeros servicios públicos, en el orden de la lista de servicios (categoría y luego nombre). La lista indica cuántos servicios son públicos y señala los que la página no muestra.</li>
 <li><strong>Condiciones de comparación</strong>: una vez público un servicio, indique por qué se entiende su precio, qué ofrece, para cuántas personas, quién puede contratarlo y los cargos adicionales. Los visitantes solo comparan su precio con el de otro lugar si se indica cada una de estas condiciones, en la misma moneda; una condición en <strong>No indicado</strong> muestra el servicio por separado, nunca clasificado.</li>
 </ul>
@@ -6586,6 +6600,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
 <li>La lista muestra cada suplemento como un importe «por media jornada», o <strong>Sin suplemento</strong>.</li>
+<li>El suplemento se cobra por cada media jornada de uso del puesto: un día entero lo cuesta dos veces.</li>
 <li>Igual que los servicios, los accesorios se desactivan, nunca se eliminan.</li>
 <li>La función debe estar activada en <a href="#un-interruptor-de-funci%C3%B3n">Funciones</a>.</li>
 </ul>
@@ -7538,6 +7553,8 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <li>Un dato que falta a su empresa se dice una sola vez, arriba, con un solo <strong>Completar</strong>; no se emite nada mientras falte.</li>
 <li>Lo que no se hizo queda en <strong>Pendiente</strong>, y <strong>Reintentar para estas</strong> lo intenta de nuevo sin emitir nada dos veces.</li>
 <li>Quien se fue también aparece en la lista, con «Era miembro hasta» y el mes, hasta que se factura su último mes. Qué se factura por él: <a href="#termine-una-membres%C3%ADa">Termine una membresía</a>.</li>
+<li><strong>Aún en ninguna factura</strong> aparece encima de la lista solo mientras algo aceptado después de emitir una factura no figure en ninguna. <strong>Poner en la factura de</strong> y el mes lo hace para una entrada, y un botón para todas las seguras. El día se conserva y nada se factura dos veces.</li>
+<li>Una entrada <strong>Por comprobar</strong> quizá ya figure en la factura de su mes: mire usted primero esa factura. Cuando no basta un toque, la línea dice por qué: no habrá más facturas para quien se fue, o las cuentas de ese día están cerradas.</li>
 <li><strong>Ver la proforma</strong> muestra la factura de un cliente antes de que exista.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#la-pantalla-de-facturaci%C3%B3n">La pantalla de Facturación</a> · <a href="#pagar-una-nota-de-cr%C3%A9dito">Pagar una nota de crédito</a></p>

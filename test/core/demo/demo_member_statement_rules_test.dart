@@ -3,8 +3,7 @@
 // Invariant (#3314): the Demo's member statement keeps the server's rules
 // (member_statement 0109/0208, 0237): a member reads their own statement and
 // an admin or owner anyone's; the half-days are counted on the SPACE's clock,
-// one per distinct day and half a reservation STARTS in, so a booking across
-// noon counts its morning once; and half-days a credit covered are not billed
+// each day by the time booked on it; and half-days a credit covered are not billed
 // as overage. Every expectation is stated by hand.
 import 'package:deskilo/core/demo/data/credit_repository.dart';
 import 'package:deskilo/core/demo/data/money/demo_member_statement.dart';
@@ -55,8 +54,8 @@ void main() {
         // 31 Jan 20:00 UTC = 1 Feb 09:00 in Auckland: February's morning,
         // though the device would call it January.
         _booking('across-zone', DateTime.utc(2027, 1, 31, 20), DateTime.utc(2027, 1, 31, 23)),
-        // 1 Feb 10:00–15:00 Auckland (21:00–02:00 UTC): across noon, it
-        // counts the morning it starts in — already counted above.
+        // 1 Feb 10:00–15:00 Auckland (21:00–02:00 UTC): across noon; with
+        // the afternoon below the day uses both its halves, and never more.
         _booking('across-noon', DateTime.utc(2027, 1, 31, 21), DateTime.utc(2027, 2, 1, 2)),
         // 1 Feb 13:00–17:00 Auckland: the afternoon.
         _booking('afternoon', DateTime.utc(2027, 2), DateTime.utc(2027, 2, 1, 4)),

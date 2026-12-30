@@ -3175,6 +3175,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get availabilityTitle => 'Availability';
 
   @override
+  String availabilityWholeDayRule(String day) {
+    return 'From $day on, a day is counted by the time booked on it: a whole day uses two half-days.';
+  }
+
+  @override
   String get availabilityWorkEnd => 'Day ends';
 
   @override
@@ -13583,6 +13588,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String consumptionBilledAlready(String month, String next) {
+    return '$month is billed already. This goes onto the bill for $next.';
+  }
+
+  @override
   String get consumptionChooseService => 'Choose a service';
 
   @override
@@ -13594,6 +13604,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get consumptionRecorded =>
       'Consumption recorded — waiting for confirmation.';
+
+  @override
+  String consumptionRecordedLaterBill(String month, String next) {
+    return 'Recorded, waiting for confirmation. $month is billed already, so this goes onto the bill for $next.';
+  }
 
   @override
   String get consumptionRefusedInactive =>
@@ -13712,6 +13727,64 @@ class AppLocalizationsEn extends AppLocalizations {
   String get conversationYesterday => 'Yesterday';
 
   @override
+  String get counterHangingEnded =>
+      'Ended, card payment still to be given back';
+
+  @override
+  String get counterHangingFinish => 'Finish the sale';
+
+  @override
+  String counterHangingFinishNo(String reason) {
+    return 'It cannot be finished now. $reason';
+  }
+
+  @override
+  String get counterHangingGiveBack => 'Give the card payment back';
+
+  @override
+  String counterHangingGiveBackHint(String amount) {
+    return 'DesKilo moves no money. Refund $amount at the payment terminal first, then enter the reference on its slip here. The sale ends without a receipt.';
+  }
+
+  @override
+  String counterHangingGiveBackNo(String reason) {
+    return 'The card payment cannot be given back now. $reason';
+  }
+
+  @override
+  String counterHangingGivenBack(String amount) {
+    return 'Recorded: $amount given back at the terminal. The sale is ended.';
+  }
+
+  @override
+  String counterHangingLeft(String amount) {
+    return 'Still to be paid: $amount';
+  }
+
+  @override
+  String counterHangingPaid(String amount, String date) {
+    return 'The card paid $amount on $date.';
+  }
+
+  @override
+  String get counterHangingReasonUnknown =>
+      'The server names a reason this version of the app does not know. Update the app, then look again.';
+
+  @override
+  String get counterHangingReference => 'Reference on the terminal’s slip';
+
+  @override
+  String get counterHangingRestHint =>
+      'The card paid part of this sale. Take the rest now, then finish the sale.';
+
+  @override
+  String get counterHangingTitle => 'Paid by card, no receipt yet';
+
+  @override
+  String get counterHangingUnread =>
+      'The sales the card paid that have no receipt could not be read. Some may be missing below.';
+
+  @override
   String counterLotsExpired(String held, String asked, String expired) {
     return 'Only $held of the $asked asked for is fit to sell here: $expired more is past its date. Nothing was sold.';
   }
@@ -13783,9 +13856,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String counterSaleCardWaiting(String reference) {
     return 'The card\'s answer is not settled here. Do not ask the card again: the sale waits in Receipts, where someone who may see the finances records the terminal\'s answer from its journal (reference $reference) and completes it once.';
   }
-
-  @override
-  String get counterSaleComplete => 'Complete the sale';
 
   @override
   String counterSaleCompleted(String number) {
@@ -21069,6 +21139,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String eventServiceLaterBill(String day, String month) {
+    return 'taken on $day, on the bill for $month';
+  }
+
+  @override
   String get eventSessionBelowMinimum =>
       'Your session was called off: fewer people booked than its smallest number';
 
@@ -22235,6 +22310,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportSheetNameCheckIns => 'Attendance';
+
+  @override
+  String get exportSheetNameCounterGoodsShort => 'Goods to count';
 
   @override
   String get exportSheetNameCreditProducts => 'Carnet types';
@@ -26925,6 +27003,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goodsReceivedBack => 'Received back';
+
+  @override
+  String goodsToCountBack(String quantity, String place) {
+    return '$quantity brought back · $place';
+  }
+
+  @override
+  String get goodsToCountHint =>
+      'These were sold and paid, but the stock could not record it. Count each article at its place: the line then goes away.';
+
+  @override
+  String get goodsToCountLedgerOff =>
+      'The stock was not being kept when it was sold.';
+
+  @override
+  String get goodsToCountLot => 'The batch that was sold was not there.';
+
+  @override
+  String get goodsToCountNoPlace => 'no place';
+
+  @override
+  String get goodsToCountNoPlaceSet =>
+      'No place was set for goods sold at the till. Choose the place in the till’s settings.';
+
+  @override
+  String get goodsToCountNotEnough => 'Fewer were on hand than were sold.';
+
+  @override
+  String get goodsToCountNotKept =>
+      'The article was no longer kept in stock when it was sold. Keep it in stock again to count it.';
+
+  @override
+  String goodsToCountOut(String quantity, String place) {
+    return '$quantity sold · $place';
+  }
+
+  @override
+  String get goodsToCountPiece => 'The piece that was sold was not there.';
+
+  @override
+  String goodsToCountReceipt(String number, String date) {
+    return 'Receipt $number, $date';
+  }
+
+  @override
+  String get goodsToCountRefused => 'The stock did not accept the movement.';
+
+  @override
+  String get goodsToCountTitle => 'Goods to be counted';
+
+  @override
+  String get goodsToCountUnread => 'The goods to be counted could not be read.';
 
   @override
   String get goodsToDeliverTitle => 'To deliver';
@@ -37068,6 +37198,70 @@ class AppLocalizationsEn extends AppLocalizations {
   String localSlotWhoTreats(String names) {
     return 'Who takes the appointments: $names';
   }
+
+  @override
+  String get looseChargeCheck =>
+      'To be checked: look at the bill of that month first.';
+
+  @override
+  String get looseChargeClosed =>
+      'The books of that day are closed. Reopen them to put this onto the next bill.';
+
+  @override
+  String get looseChargeLeft =>
+      'No later bill comes for this person. Correct the last bill to add it.';
+
+  @override
+  String looseChargeLine(
+    String member,
+    String what,
+    String day,
+    String amount,
+  ) {
+    return '$member: $what, $day, $amount';
+  }
+
+  @override
+  String looseChargeMove(String month) {
+    return 'Put on the bill for $month';
+  }
+
+  @override
+  String get looseChargesIntro =>
+      'These were accepted, but the bill of their month does not hold them. Nothing moves until you put it onto the next bill.';
+
+  @override
+  String looseChargesMoveAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Put all $count on the next bill',
+      one: 'Put 1 on the next bill',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String looseChargesMoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count go onto the next bill.',
+      one: '1 goes onto the next bill.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get looseChargesNoneMoved =>
+      'Nothing was moved: the list has changed.';
+
+  @override
+  String get looseChargesNotMoved =>
+      'This could not be put onto the next bill. Please try again.';
+
+  @override
+  String get looseChargesTitle => 'On no bill yet';
 
   @override
   String get mailAddressEnterAction => 'Enter the e-mail address';
@@ -55557,6 +55751,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'The other server does not answer. Try again later.';
 
   @override
+  String refusalPackageNoPrice(String action) {
+    return 'This package has no price, so it cannot be bought here. If you need more time, use “$action” in My finances: your business decides on the request.';
+  }
+
+  @override
   String get refusalPayableHeld =>
       'This bill is held: it differs from the goods accepted. A person who approves expenses releases it before it is paid.';
 
@@ -55673,6 +55872,56 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalRosterPurchaseRunning =>
       'This place is being paid online. Wait until that payment ends.';
+
+  @override
+  String get refusalSaleEnded =>
+      'This sale was ended without a receipt. It cannot be finished any more: give the card payment back.';
+
+  @override
+  String refusalSaleLine(String line) {
+    return 'Line $line of the basket cannot be sold as it is: the article was changed or withdrawn, or its price or VAT is missing. Take the line out, or have the article checked.';
+  }
+
+  @override
+  String get refusalSaleNotHanging =>
+      'This sale has its receipt, or is not known here. Money of a receipt is given back with a correction in Receipts.';
+
+  @override
+  String get refusalSaleNothingBack =>
+      'No card payment of this sale waits to be given back. It may have been recorded already.';
+
+  @override
+  String refusalSaleReceiptIssued(String number) {
+    return 'This sale already has its receipt: $number.';
+  }
+
+  @override
+  String get refusalSaleReference =>
+      'Enter the reference on the terminal’s slip, up to 200 characters.';
+
+  @override
+  String get refusalSaleTaxBeyond =>
+      'The VAT of this sale is more than its total. Check the prices and the returned deposits in the basket.';
+
+  @override
+  String get refusalSaleTenderOpen =>
+      'A card payment of this sale is still open. In Receipts, record the terminal’s answer or reconcile the payment first.';
+
+  @override
+  String get refusalSaleTseClosing =>
+      'The signing of this sale was ended when its till was closed. It cannot be finished any more: give the card payment back.';
+
+  @override
+  String get refusalSaleTseFinal =>
+      'This sale is already signed. Finish it first, then give the money back with a correction.';
+
+  @override
+  String get refusalSaleTseUnsigned =>
+      'The security module (TSE) has not signed this sale. Try again in a moment; if it stays unavailable, have the till’s setup checked.';
+
+  @override
+  String get refusalSaleZero =>
+      'There is nothing to pay on this sale, so it gets no receipt. A free carnet or class pass is handed out from the person’s page.';
 
   @override
   String get refusalServerTakesNoBusiness =>
@@ -79209,6 +79458,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tillCardPaidKept =>
+      'The sale is kept, but it has no receipt yet. Do not take the card again. Finish the sale here, or later in Receipts: it stands at the top there.';
+
+  @override
+  String tillCardPaidTitle(String amount) {
+    return 'The card paid $amount';
+  }
+
+  @override
   String get tillCashExact => 'Exact amount';
 
   @override
@@ -80491,7 +80749,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillLayoutKindKeypad => 'Numeric keypad';
 
   @override
-  String get tillLayoutKindPasses => 'Studio passes';
+  String get tillLayoutKindPasses => 'Passes';
 
   @override
   String get tillLayoutKindTotal => 'Total and change';
@@ -81970,6 +82228,45 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String titleDashDetail(String first, String second) {
     return '$first — $second';
+  }
+
+  @override
+  String get toPayNotRead => 'Not read';
+
+  @override
+  String toPayOfWhole(String amount) {
+    return 'of $amount';
+  }
+
+  @override
+  String get toPayPaidEmpty => 'Nothing has been paid yet.';
+
+  @override
+  String get toPayPaidHeading => 'Paid';
+
+  @override
+  String toPayPaidTo(String name) {
+    return 'Paid to $name';
+  }
+
+  @override
+  String toPayShown(int shown, int total) {
+    return '$shown of $total shown';
+  }
+
+  @override
+  String toPayTotal(String amount) {
+    return 'Still to pay: $amount';
+  }
+
+  @override
+  String toPayTotalHeld(String amount, String held) {
+    return 'Still to pay: $amount, $held of it on hold';
+  }
+
+  @override
+  String toPayTotalUnknown(String currency) {
+    return 'Total in $currency not known: an amount could not be read';
   }
 
   @override

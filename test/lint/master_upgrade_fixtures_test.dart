@@ -99,6 +99,10 @@ const Map<String, _Proof> _shapeChanges = {
   '1554_search_without_accents.sql': _Fixture(
     'supabase/tests/database/search_without_accents.sql',
   ),
+  // a business that exists gets the first day of its next month as the first one counted by the time booked on it
+  '1551_whole_day_counts_two_half_days.sql': _Fixture(
+    'supabase/tests/database/1551_whole_day_money.sql',
+  ),
   '1545_the_join_decision_lets_in.sql': _NoOwnerRows(
     'a check of the members table lets one state more keep its customer group, so every row that exists passes it; no row is '
     'written, the writes of master tables in the file are those of commands and of the decision on a request',

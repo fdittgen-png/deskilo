@@ -3208,6 +3208,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get availabilityTitle => 'Disponibilidad';
 
   @override
+  String availabilityWholeDayRule(String day) {
+    return 'A partir del $day, un día se cuenta por el tiempo reservado: un día completo usa dos medias jornadas.';
+  }
+
+  @override
   String get availabilityWorkEnd => 'Fin de la jornada';
 
   @override
@@ -13666,6 +13671,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String consumptionBilledAlready(String month, String next) {
+    return 'Ya facturado: $month. Esto irá en la factura de $next.';
+  }
+
+  @override
   String get consumptionChooseService => 'Elija un servicio';
 
   @override
@@ -13677,6 +13687,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get consumptionRecorded =>
       'Consumo registrado — pendiente de confirmación.';
+
+  @override
+  String consumptionRecordedLaterBill(String month, String next) {
+    return 'Registrado, pendiente de confirmación. Ya facturado: $month. Esto irá en la factura de $next.';
+  }
 
   @override
   String get consumptionRefusedInactive =>
@@ -13795,6 +13810,65 @@ class AppLocalizationsEs extends AppLocalizations {
   String get conversationYesterday => 'Ayer';
 
   @override
+  String get counterHangingEnded =>
+      'Cerrada sin ticket, pago con tarjeta aún por devolver';
+
+  @override
+  String get counterHangingFinish => 'Terminar la venta';
+
+  @override
+  String counterHangingFinishNo(String reason) {
+    return 'La venta no se puede terminar ahora. $reason';
+  }
+
+  @override
+  String get counterHangingGiveBack => 'Devolver el pago con tarjeta';
+
+  @override
+  String counterHangingGiveBackHint(String amount) {
+    return 'DesKilo no mueve dinero. Devuelva primero $amount en el terminal de pago y escriba después aquí la referencia de su comprobante. La venta se cierra sin ticket.';
+  }
+
+  @override
+  String counterHangingGiveBackNo(String reason) {
+    return 'El pago con tarjeta no se puede devolver ahora. $reason';
+  }
+
+  @override
+  String counterHangingGivenBack(String amount) {
+    return 'Registrado: $amount devueltos en el terminal. La venta queda cerrada.';
+  }
+
+  @override
+  String counterHangingLeft(String amount) {
+    return 'Falta por pagar: $amount';
+  }
+
+  @override
+  String counterHangingPaid(String amount, String date) {
+    return 'La tarjeta pagó $amount el $date.';
+  }
+
+  @override
+  String get counterHangingReasonUnknown =>
+      'El servidor indica un motivo que esta versión de la aplicación no conoce. Actualice la aplicación y vuelva a mirar.';
+
+  @override
+  String get counterHangingReference =>
+      'Referencia del comprobante del terminal';
+
+  @override
+  String get counterHangingRestHint =>
+      'La tarjeta pagó una parte de esta venta. Cobre ahora el resto y termine la venta.';
+
+  @override
+  String get counterHangingTitle => 'Pagado con tarjeta, aún sin ticket';
+
+  @override
+  String get counterHangingUnread =>
+      'No se pudieron leer las ventas pagadas con tarjeta que no tienen ticket. Puede que falten algunas abajo.';
+
+  @override
   String counterLotsExpired(String held, String asked, String expired) {
     return 'Solo $held de los $asked pedidos se pueden vender aquí: $expired más han caducado. No se vendió nada.';
   }
@@ -13867,9 +13941,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String counterSaleCardWaiting(String reference) {
     return 'La respuesta de la tarjeta no se resuelve aquí. No vuelva a pedir la tarjeta: la venta espera en Tickets, donde alguien que puede ver las finanzas registra la respuesta del terminal según su diario (referencia $reference) y la completa una sola vez.';
   }
-
-  @override
-  String get counterSaleComplete => 'Completar la venta';
 
   @override
   String counterSaleCompleted(String number) {
@@ -21202,6 +21273,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String eventServiceLaterBill(String day, String month) {
+    return 'tomado el $day, en la factura de $month';
+  }
+
+  @override
   String get eventSessionBelowMinimum =>
       'Su sesión se ha cancelado: hay menos reservas que su número mínimo';
 
@@ -22377,6 +22453,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get exportSheetNameCheckIns => 'Asistencia';
+
+  @override
+  String get exportSheetNameCounterGoodsShort => 'Mercancía por contar';
 
   @override
   String get exportSheetNameCreditProducts => 'Tipos de bono';
@@ -27101,6 +27180,59 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get goodsReceivedBack => 'Recibido de vuelta';
+
+  @override
+  String goodsToCountBack(String quantity, String place) {
+    return '$quantity devueltos · $place';
+  }
+
+  @override
+  String get goodsToCountHint =>
+      'Estos artículos se vendieron y se pagaron, pero las existencias no pudieron registrarlo. Cuente cada artículo en su lugar: la línea desaparece después.';
+
+  @override
+  String get goodsToCountLedgerOff =>
+      'No se llevaban las existencias al venderse.';
+
+  @override
+  String get goodsToCountLot => 'El lote vendido no estaba allí.';
+
+  @override
+  String get goodsToCountNoPlace => 'sin lugar';
+
+  @override
+  String get goodsToCountNoPlaceSet =>
+      'No había ningún lugar fijado para las ventas en caja. Elija el lugar en los ajustes de la caja.';
+
+  @override
+  String get goodsToCountNotEnough => 'Había menos de lo que se vendió.';
+
+  @override
+  String get goodsToCountNotKept =>
+      'El artículo ya no se llevaba en existencias al venderse. Vuelva a llevarlo en existencias para contarlo.';
+
+  @override
+  String goodsToCountOut(String quantity, String place) {
+    return '$quantity vendidos · $place';
+  }
+
+  @override
+  String get goodsToCountPiece => 'La pieza vendida no estaba allí.';
+
+  @override
+  String goodsToCountReceipt(String number, String date) {
+    return 'Ticket $number, $date';
+  }
+
+  @override
+  String get goodsToCountRefused =>
+      'Las existencias no aceptaron el movimiento.';
+
+  @override
+  String get goodsToCountTitle => 'Mercancía por contar';
+
+  @override
+  String get goodsToCountUnread => 'No se pudo leer la mercancía por contar.';
 
   @override
   String get goodsToDeliverTitle => 'Por entregar';
@@ -37316,6 +37448,70 @@ class AppLocalizationsEs extends AppLocalizations {
   String localSlotWhoTreats(String names) {
     return 'Quién atiende las citas: $names';
   }
+
+  @override
+  String get looseChargeCheck =>
+      'Por comprobar: mire primero la factura de ese mes.';
+
+  @override
+  String get looseChargeClosed =>
+      'Las cuentas de ese día están cerradas. Vuelva a abrirlas para poner esto en la próxima factura.';
+
+  @override
+  String get looseChargeLeft =>
+      'No habrá más facturas para esta persona. Corrija la última factura para añadirlo.';
+
+  @override
+  String looseChargeLine(
+    String member,
+    String what,
+    String day,
+    String amount,
+  ) {
+    return '$member: $what, $day, $amount';
+  }
+
+  @override
+  String looseChargeMove(String month) {
+    return 'Poner en la factura de $month';
+  }
+
+  @override
+  String get looseChargesIntro =>
+      'Estos importes están aceptados, pero la factura de su mes no los contiene. Nada cambia hasta que usted los ponga en la próxima factura.';
+
+  @override
+  String looseChargesMoveAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Poner los $count en la próxima factura',
+      one: 'Poner 1 en la próxima factura',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String looseChargesMoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count irán en la próxima factura.',
+      one: '1 irá en la próxima factura.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get looseChargesNoneMoved =>
+      'No se ha movido nada: la lista ha cambiado.';
+
+  @override
+  String get looseChargesNotMoved =>
+      'No se ha podido poner en la próxima factura. Inténtelo de nuevo.';
+
+  @override
+  String get looseChargesTitle => 'Aún en ninguna factura';
 
   @override
   String get mailAddressEnterAction => 'Introducir la dirección de correo';
@@ -55914,6 +56110,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'El otro servidor no responde. Inténtelo más tarde.';
 
   @override
+  String refusalPackageNoPrice(String action) {
+    return 'Este paquete no tiene precio y no se puede comprar aquí. Si necesita más tiempo, use «$action» en «Mis finanzas»: su negocio decide sobre la solicitud.';
+  }
+
+  @override
   String get refusalPayableHeld =>
       'Esta factura está retenida: difiere de las mercancías aceptadas. Una persona que aprueba gastos la libera antes de pagarla.';
 
@@ -56030,6 +56231,56 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalRosterPurchaseRunning =>
       'Esta plaza se está pagando en línea. Espere a que termine ese pago.';
+
+  @override
+  String get refusalSaleEnded =>
+      'Esta venta se cerró sin ticket. Ya no se puede terminar: devuelva el pago con tarjeta.';
+
+  @override
+  String refusalSaleLine(String line) {
+    return 'La línea $line de la cesta no se puede vender así: el artículo se cambió o se retiró, o falta su precio o su IVA. Quite la línea o haga revisar el artículo.';
+  }
+
+  @override
+  String get refusalSaleNotHanging =>
+      'Esta venta tiene su ticket o no se conoce aquí. El dinero de un ticket se devuelve con una corrección en Tickets.';
+
+  @override
+  String get refusalSaleNothingBack =>
+      'No hay ningún pago con tarjeta de esta venta por devolver. Puede que ya se haya registrado.';
+
+  @override
+  String refusalSaleReceiptIssued(String number) {
+    return 'Esta venta ya tiene su ticket: $number.';
+  }
+
+  @override
+  String get refusalSaleReference =>
+      'Escriba la referencia del comprobante del terminal, 200 caracteres como máximo.';
+
+  @override
+  String get refusalSaleTaxBeyond =>
+      'El IVA de esta venta supera su total. Revise los precios y los envases devueltos de la cesta.';
+
+  @override
+  String get refusalSaleTenderOpen =>
+      'Un pago con tarjeta de esta venta sigue abierto. En Tickets, registre primero la respuesta del terminal o concilie el pago.';
+
+  @override
+  String get refusalSaleTseClosing =>
+      'La firma de esta venta terminó al cerrar la caja. Ya no se puede terminar: devuelva el pago con tarjeta.';
+
+  @override
+  String get refusalSaleTseFinal =>
+      'Esta venta ya está firmada. Termínela primero y devuelva después el dinero con una corrección.';
+
+  @override
+  String get refusalSaleTseUnsigned =>
+      'El módulo de seguridad (TSE) no ha firmado esta venta. Inténtelo de nuevo en un momento; si sigue sin responder, haga revisar la configuración de la caja.';
+
+  @override
+  String get refusalSaleZero =>
+      'En esta venta no hay nada que pagar, por eso no lleva ticket. Un bono o un pase de clase gratuito se entrega desde la página de la persona.';
 
   @override
   String get refusalServerTakesNoBusiness =>
@@ -79779,6 +80030,15 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get tillCardPaidKept =>
+      'La venta queda guardada, pero aún no tiene ticket. No vuelva a cobrar la tarjeta. Termine la venta aquí o más tarde en Tickets: allí aparece la primera.';
+
+  @override
+  String tillCardPaidTitle(String amount) {
+    return 'La tarjeta pagó $amount';
+  }
+
+  @override
   String get tillCashExact => 'Importe exacto';
 
   @override
@@ -81065,7 +81325,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillLayoutKindKeypad => 'Teclado numérico';
 
   @override
-  String get tillLayoutKindPasses => 'Bonos del estudio';
+  String get tillLayoutKindPasses => 'Bonos';
 
   @override
   String get tillLayoutKindTotal => 'Total y cambio';
@@ -82556,6 +82816,45 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String titleDashDetail(String first, String second) {
     return '$first — $second';
+  }
+
+  @override
+  String get toPayNotRead => 'No leído';
+
+  @override
+  String toPayOfWhole(String amount) {
+    return 'de $amount';
+  }
+
+  @override
+  String get toPayPaidEmpty => 'Todavía no se ha pagado nada.';
+
+  @override
+  String get toPayPaidHeading => 'Pagado';
+
+  @override
+  String toPayPaidTo(String name) {
+    return 'Pagado a $name';
+  }
+
+  @override
+  String toPayShown(int shown, int total) {
+    return 'Se muestran $shown de $total';
+  }
+
+  @override
+  String toPayTotal(String amount) {
+    return 'Queda por pagar: $amount';
+  }
+
+  @override
+  String toPayTotalHeld(String amount, String held) {
+    return 'Queda por pagar: $amount, de ellos $held en espera';
+  }
+
+  @override
+  String toPayTotalUnknown(String currency) {
+    return 'Total en $currency desconocido: no se pudo leer un importe';
   }
 
   @override

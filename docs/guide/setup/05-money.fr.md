@@ -119,6 +119,8 @@ L'espace de démonstration a trois paliers tarifaires, en euros et TVA comprise.
 **Bon à savoir**
 
 - Un prix de dépassement de 0,00 signifie que les demi-journées supplémentaires ne coûtent rien au paiement à l'usage.
+- Une journée est comptée selon le temps qui y est réservé. Elle utilise deux demi-journées quand des réservations commencent le matin et l'après-midi, ou quand le temps réservé passe d'une moitié à l'autre et dépasse la plus longue moitié de la journée de travail ; sinon une seule. Avec les horaires habituels, 08:30 à 17:30 utilise deux demi-journées et 11:30 à 12:30 une seule.
+- Un espace déjà en activité quand son serveur a reçu cette règle compte ainsi à partir du premier jour du mois suivant. Les mois précédents gardent leur relevé et leur facture. Une réservation déjà faite pour un mois ultérieur reste, même si le mois ne tient plus dans le plan : elle peut être raccourcie, déplacée ou annulée à tout moment.
 - Le relevé que voit un membre montre les mêmes lignes : tarif, inclus, utilisé, en plus, dépassement.
 - Les prix s'affichent TTC quand la TVA est activée ; la taxe en est extraite.
 - Si vous convenez avec un membre de conditions différentes, voir [la négociation des prix](help:setup.money.negotiation).

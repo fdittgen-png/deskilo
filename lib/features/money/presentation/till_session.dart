@@ -336,11 +336,11 @@ class TillSession {
   /// #4185 -- the terminal's answer to the card asked ([TillCardFlow.answer]).
   Future<void> cardAnswer(String outcome, {String providerRef = ''}) => _serial(() => _card.answer(outcome, providerRef: providerRef));
 
-  /// Sends the sale again, under the request id it has: what a sale whose answer was lost does. The server answers with
+  /// Sends the sale again, under the request id it has: what a sale whose answer was lost, or whose card paid, does. The server answers with
   /// the sale it made, or makes it once.
   Future<void> confirmSale() => _serial(() async {
     final draft = _now.draft;
-    if (draft == null || !_now.unconfirmed) return;
+    if (draft == null || _now.sold != null || !(_now.unconfirmed || _now.cardPaid)) return;
     await _finalize(draft);
   });
 
@@ -381,13 +381,13 @@ class TillSession {
         _set(_now.copyWith(problem: () => e).withUnconfirmed(value: true));
         return;
       }
-      // The server answered: the sale was not made, whatever it said.
-      _finalAttempt = null;
       if (sent.any((t) => t.tenderId != null)) {
-        // The card's money is taken and the sale refused: it is not taken again here, the receipts settle it.
-        _set(_now.copyWith(problem: () => e).withCardUnknown(value: true).withUnconfirmed(value: false));
+        // The card's money is taken and the sale refused: it is kept, and tried again under its request id or finished in the receipts.
+        _set(_now.copyWith(problem: () => e).withUnconfirmed(value: false));
         return;
       }
+      // The server answered: the sale was not made, whatever it said.
+      _finalAttempt = null;
       _set(_now.copyWith(problem: () => e).withUnconfirmed(value: false));
       if (refusal == KnownRefusal.counterChanged || refusal == KnownRefusal.counterNotOpen) {
         // This receipt is not the one to sell: the basket is priced again as it is, and says why if that fails too.
@@ -413,12 +413,14 @@ class TillSession {
 
   /// The next customer: an empty basket and nothing left of the last sale.
   void next() {
-    if (_queued > 0 || _now.unconfirmed || (_now.card != null && !_now.cardUnknown && _now.sold == null)) return;
+    // a sale the card paid stands in the receipts: the next customer never waits for it
+    if (_queued > 0 || (!_now.cardPaid && (_now.unconfirmed || (_now.card != null && !_now.cardUnknown && _now.sold == null)))) return;
     _draftAttempt = null;
     _finalAttempt = null;
     _card.clear();
     _tenders = null;
-    if (_now.sold == null) _letGo();
+    // a sale whose card was asked is kept as it is: only one nobody was asked to pay is let go
+    if (_now.sold == null && _now.card == null) _letGo();
     _last = null;
     _offlineMode.clearSale();
     if (!_disposed) {

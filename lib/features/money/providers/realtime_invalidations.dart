@@ -7,6 +7,9 @@ import '../../../core/realtime/invalidation_registry.dart';
 import 'bank_statement_providers.dart';
 import 'billing_customer_providers.dart';
 import 'book_profile_providers.dart' show bookChartProvider;
+import 'charge_bill_providers.dart';
+import 'counter_book_providers.dart' show counterBookProvider;
+import 'counter_hanging_providers.dart' show counterHangingProvider;
 import 'counterpart_providers.dart';
 import 'customer_item_code_providers.dart';
 import 'customer_order_providers.dart';
@@ -36,6 +39,7 @@ import 'supplier_balance_provider.dart';
 import 'supplier_item_terms_provider.dart';
 import 'supplier_providers.dart';
 import 'till_bills_providers.dart' show tillBillsWaitingProvider;
+import 'till_providers.dart' show tillStockProvider;
 import 'till_sales_left_out_providers.dart';
 import 'use_catalogue_providers.dart';
 import 'vat_declaration_providers.dart';
@@ -106,6 +110,8 @@ final moneyInvalidations = [
   // A member's bill for the month is asked again when it is no longer what is left to invoice (the overview compares),
   // not at each change of an invoice; after changes that may have been missed, always.
   InvalidationContribution(const [kResyncSignal], [monthBillsProvider]),
+  // A bill that goes out, is cancelled or is corrected, and a charge that is booked or moved, change what stands on no bill.
+  InvalidationContribution(const ['ledger_entries', 'invoices'], [chargesWithoutBillProvider, chargeMonthProvider]),
   // What a bill is made of: only the sign is renewed, and the open invoicing page asks for the month again.
   InvalidationContribution(const ['ledger_entries', 'reservations'], [billedChangeProvider]),
   InvalidationContribution(
@@ -155,7 +161,7 @@ final moneyInvalidations = [
       purchaseApprovalDetailProvider,
       purchaseDecisionProvider,
       supplierBalancesProvider,
-      supplierPayablesPageProvider,
+      toPayProvider,
       purchaseExchangeRateProvider,
       supplierCreditsProvider,
     ],
@@ -168,7 +174,7 @@ final moneyInvalidations = [
   // Money a supplier paid back changes what the credit note still has.
   InvalidationContribution(
     const ['purchase_supplier_refunds'],
-    [bankWorkListProvider, purchasesProvider, purchaseDetailProvider, supplierBalancesProvider, supplierCreditsProvider],
+    [bankWorkListProvider, purchasesProvider, purchaseDetailProvider, supplierBalancesProvider, supplierCreditsProvider, toPayProvider],
   ),
   // An open answer of the month's check names takings the bank has not paid: it is asked for again.
   InvalidationContribution(const ['bank_statement_lines', 'till_card_matches'], [periodCheckChangeProvider]),
@@ -184,7 +190,7 @@ final moneyInvalidations = [
       purchaseDetailProvider,
       payablesProvider,
       supplierBalancesProvider,
-      supplierPayablesPageProvider,
+      toPayProvider,
     ],
   ),
   InvalidationContribution(
@@ -249,4 +255,7 @@ final moneyInvalidations = [
   // a customer's code stands on its two cards and on the drafts of its orders
   InvalidationContribution(const ['customer_item_codes'], [customerItemCodesProvider, customerOrderProvider]),
   InvalidationContribution(const ['invoice_matches'], [invoiceMatchesProvider]),
+  // the receipts of the counter, those the card paid that have none yet, and what the till may still sell
+  InvalidationContribution(const ['counter_receipts'], [counterBookProvider, counterHangingProvider]),
+  InvalidationContribution(const ['stock_movements'], [tillStockProvider]),
 ];

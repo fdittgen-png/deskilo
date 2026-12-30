@@ -250,6 +250,7 @@ You tapped a free place and the sheet opens. It shows what you are about to book
 
 - If the chosen period is not allowed, a line in red under the period says why and **Reserve** stays greyed out.
 - Under your choice stands what this booking uses: half-days of the plan, for example “Within the plan: 13 of 46 half-days used”, half-days of a carnet, or the amount for what lies outside the plan. When the plan refuses more, the same place says so and what to do next. When you book for somebody else, their name stands in front. A repeat says it for each month.
+- A day is counted by the time booked on it. It uses two half-days when bookings begin in the morning and in the afternoon, or when the time booked runs from one half into the other and is longer than the longer half of the working day; otherwise one. With the usual hours, 08:30 to 17:30 uses two half-days and 11:30 to 12:30 one.
 - Where a figure is missing, for example because you may not see the member's carnets, the sheet says that the charge stands on the statement.
 - If another booking follows on the same place, the sheet says that the seat is reserved from that time and stops your booking there.
 - Administrators see **Book for** and, for blocking a place, **Manage resource**.

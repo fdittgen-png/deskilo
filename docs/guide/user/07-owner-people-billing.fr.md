@@ -629,6 +629,7 @@ Vous vendez autre chose qu'une place : un casier, de l'impression, du café. Vou
 - Si quelqu'un d'autre a modifié le même champ d'un service pendant que vous l'aviez ouvert, rien n'est écrasé : le formulaire indique sous le champ ce qui est enregistré maintenant et ce que vous avez vu, et vous prenez cette valeur ou gardez la vôtre.
 - Un service issu d'un stock indique combien il en reste, ou **Épuisé**.
 - Pour en enregistrer un pour un membre, utilisez **Ajouter un service** sur sa page. Choisissez le service et la quantité ; le bouton nomme le montant. Le mois est celui en cours ; **Un autre mois** permet de revenir en arrière.
+- Quand le mois est déjà facturé, le formulaire le dit avant l’enregistrement : « Déjà facturé : janvier. Ceci ira sur la facture de février. » L’entrée garde le jour où le service a été pris, et ce jour figure sur la facture.
 - **Afficher sur notre page publique** : la page publique, sa fiche dans Découvrir et la recherche par service reprennent les 12 premiers services publics, dans l'ordre de la liste des services (catégorie, puis nom). La liste indique combien de services sont publics et signale ceux que la page n'affiche pas.
 - **Conditions de comparaison** : une fois un service public, indiquez par quoi son prix s'entend, ce qu'il propose, pour combien de personnes, qui peut en bénéficier et les frais en plus. Les visiteurs ne comparent son prix avec celui d'un autre lieu que si chacune de ces conditions est indiquée, dans la même devise ; une condition laissée à **Non indiqué** présente le service seul, jamais classé.
 
@@ -687,6 +688,7 @@ Vous louez du matériel avec une place, comme un écran ou une chaise, et vous f
 **Bon à savoir**
 
 - La liste affiche chaque supplément comme un montant « par demi-journée », ou **Sans supplément**.
+- Le supplément est facturé pour chaque demi-journée d'utilisation de la place : une journée entière le compte deux fois.
 - Comme les services, les accessoires sont désactivés, jamais supprimés.
 - La fonctionnalité doit être activée dans [Fonctionnalités](help:user.features.switch).
 

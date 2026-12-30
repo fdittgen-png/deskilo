@@ -52,7 +52,7 @@ const Set<String> shownPeopleReads = {
   'supplierBankHistoryProvider',
   'supplierContactsProvider',
   'supplierFeesProvider',
-  'supplierPayablesPageProvider',
+  'toPayProvider',
   'supplierReviewsProvider',
   'suppliersProvider',
   'workspaceAssetsProvider',

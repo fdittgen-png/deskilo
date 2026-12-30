@@ -9,6 +9,7 @@ import '../domain/business_receivables.dart';
 import '../domain/purchase.dart';
 import '../domain/purchase_order.dart';
 import '../domain/supplier_payables_page.dart';
+import '../domain/to_pay.dart';
 import '../domain/workspace_asset.dart';
 
 /// The order [id] a page showed is gone or was changed since: what was to be printed or mailed is not made.
@@ -123,7 +124,7 @@ AssetCandidateLine recordingCandidateLine(AssetCandidateLine line, String Functi
 
 /// [row] with whom the amount is owed to invented.
 PayableRow recordingPayable(PayableRow row, Map<String, String> keys) =>
-    PayableRow(obligation: _recordedObligation(row.obligation, keys), purchase: row.purchase);
+    PayableRow(obligation: _recordedObligation(row.obligation, keys), purchase: row.purchase, paidOn: row.paidOn);
 
 /// [credit] with the supplier who owes it invented; its numbers and amounts stay.
 SupplierCredit recordingSupplierCredit(SupplierCredit credit, Map<String, String> keys) => SupplierCredit(
@@ -146,6 +147,10 @@ SupplierCredit recordingSupplierCredit(SupplierCredit credit, Map<String, String
 /// [page] with everybody an amount is owed to invented; where it continues stays.
 SupplierPayablesPage recordingPayablesPage(SupplierPayablesPage page, Map<String, String> keys) =>
     SupplierPayablesPage(rows: [for (final r in page.rows) recordingPayable(r, keys)], next: page.next);
+
+/// [page] of what is owed or paid with every creditor invented; its totals and where it continues stay.
+ToPayPage recordingToPay(ToPayPage page, Map<String, String> keys) =>
+    ToPayPage(rows: [for (final r in page.rows) recordingPayable(r, keys)], next: page.next, totals: page.totals);
 
 /// [row] with its customer invented under the name of their own page; a row that says no customer is known by the
 /// name alone, so that they keep one invented name all the same.

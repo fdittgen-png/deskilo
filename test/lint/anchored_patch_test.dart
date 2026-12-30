@@ -653,13 +653,11 @@ const _patchCeiling = 2;
 /// #4397 -- the functions past [_patchCeiling] when the ceiling came in, with their count then. A count may only fall; an entry that
 /// falls to the ceiling leaves the list. A NEW patch of one of these restates it instead (from the live definition).
 const _overPatchCeiling = <String, int>{
-  // 1428 patches these five, and settle_invoices below, once more: one word each, the server's day for the business's.
+  // 1428 patches these three, and settle_invoices below, once more: one word each, the server's day for the business's.
   // Restated whole they would have to refuse with codes of their own (refusal_codes_test), and the apps in use read
   // their refusals as they are.
-  'buy_package': 3,
   'offset_member_claim_v1': 3,
   'propose_price_negotiation': 3,
-  'sell_credit': 3,
   'set_vat_rates': 3,
   // 1358 adds two figures and keeps version 1 of a third for an app already installed. That app knows a refusal of the
   // batch by 42501 alone; a restatement has to refuse with a DK code, which it would show as a broken read. 1361

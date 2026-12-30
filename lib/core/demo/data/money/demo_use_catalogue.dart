@@ -107,20 +107,19 @@ class DemoUseCatalogue implements UseCatalogueRepository {
       .where((e) => e.paid && e.memberId == memberId && e.period == period)
       .fold(0, (n, e) => n + e.halfDays);
 
-  /// #4718 P4 -- a finalized sale of [workspaceId] to [holder], its [lines] as the till's book names them: each line
-  /// whose item is a carnet's or a day package's till item writes, per unit, a carnet or the month's extension, as
-  /// session_entitlements_on_counter_sale does (1123) with the catalogue on. A pass is sold to the person who holds it,
-  /// and whole ([DemoTillUnits.units] null); otherwise the sale is refused, unwritten.
-  void soldAtTill(String workspaceId, String? holder, List<DemoTillUnits> lines) {
-    if (!_on(workspaceId)) return;
-    final carnets = {for (final c in [...?credits?.products]) 'demo-carnet-${c.id}': c};
-    final packages = {
-      for (final p in _m.packages.where((p) => p.workspaceId == workspaceId)) 'demo-package-${p.id}': p,
+  /// The passes and packages among [lines] of a till sale to [holder], as the sale would hand them out: throws what it
+  /// would refuse, and writes nothing.
+  List<(String lineId, String entryId, int units)> checkAtTill(
+    String workspaceId, String? holder, List<DemoTillUnits> lines) {
+    if (!_on(workspaceId)) return const [];
+    final known = {
+      for (final c in [...?credits?.products]) 'demo-carnet-${c.id}',
+      for (final p in _m.packages.where((p) => p.workspaceId == workspaceId)) 'demo-package-${p.id}',
     };
     final sold = <(String lineId, String entryId, int units)>[];
     for (final l in lines) {
       final entry = _tillItems.entries.where((t) => t.value == l.itemId).firstOrNull?.key;
-      if (entry == null || !(carnets.containsKey(entry) || packages.containsKey(entry))) continue;
+      if (entry == null || !known.contains(entry)) continue;
       if (holder == null) {
         throw demoTillRefused(DkCode.dko07, 'a session product is sold to the person who will hold it',
             reason: 'holder_required');
@@ -131,6 +130,19 @@ class DemoUseCatalogue implements UseCatalogueRepository {
       }
       sold.add((l.lineId, entry, units));
     }
+    return sold;
+  }
+
+  /// #4718 P4 -- a finalized sale of [workspaceId] to [holder], its [lines] as the till's book names them: each line
+  /// whose item is a carnet's or a day package's till item writes, per unit, a carnet or the month's extension, as
+  /// session_entitlements_on_counter_sale does (1123) with the catalogue on. A pass is sold to the person who holds it,
+  /// and whole ([DemoTillUnits.units] null); otherwise the sale is refused, unwritten.
+  void soldAtTill(String workspaceId, String? holder, List<DemoTillUnits> lines) {
+    final sold = checkAtTill(workspaceId, holder, lines);
+    final carnets = {for (final c in [...?credits?.products]) 'demo-carnet-${c.id}': c};
+    final packages = {
+      for (final p in _m.packages.where((p) => p.workspaceId == workspaceId)) 'demo-package-${p.id}': p,
+    };
     final period = _period(_m.clock());
     for (final (lineId, entry, units) in sold) {
       for (var u = 0; u < units; u++) {

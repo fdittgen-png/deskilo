@@ -15,6 +15,7 @@ AS $function$
     select le.id, le.member_id, le.amount_cents::bigint as amount, le.created_at, le.period, le.allocation_mode, le.category
       from public.ledger_entries le
      where le.workspace_id = p_workspace_id and le.kind = 'credit' and le.category in ('payment', 'adjustment')
+       and not exists (select 1 from public.ledger_charge_moves cm where cm.reversal_ledger_id = le.id)
   ), used as materialized (
     -- one use of a payment: taken from it at taken_at, paying the invoice from pays_at (null while it waits for approval,
     -- or was refused), given back at back_at

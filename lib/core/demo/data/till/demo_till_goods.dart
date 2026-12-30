@@ -59,7 +59,23 @@ List<DemoCounterGoodsLine> demoCounterGoodsLines(
   List<TillLine> lines,
 ) {
   if (goods == null || !goods.mine(workspaceId)) return const [];
-  final out = <DemoCounterGoodsLine>[
+  final out = _kept(goods, lines);
+  final short = out.isEmpty
+      ? null
+      : goods.shortLine([for (final g in out) (itemId: g.itemId, quantity: g.quantity)], atTill: true);
+  if (short != null) {
+    if (short.component case final refusal?) throw refusal;
+    throw demoTillRefused(
+      DkCode.dkl07,
+      'not enough at the selling place',
+      reason: 'not_enough',
+    );
+  }
+  return out;
+}
+
+/// The lines of [lines] the ledger [goods] keeps, each in its item's inventory unit.
+List<DemoCounterGoodsLine> _kept(DemoCounterGoods goods, List<TillLine> lines) => [
     for (final (i, l) in lines.indexed)
       if (!l.returned && l.depositFor == null && goods.sells(l.itemId))
         (
@@ -73,19 +89,36 @@ List<DemoCounterGoodsLine> demoCounterGoodsLines(
               ) ??
               ExactQuantity.parse(l.quantity),
         ),
-  ];
-  final short = out.isEmpty
-      ? null
-      : goods.shortLine([for (final g in out) (itemId: g.itemId, quantity: g.quantity)], atTill: true);
-  if (short != null) {
-    if (short.component case final refusal?) throw refusal;
-    throw demoTillRefused(
-      DkCode.dkl07,
-      'not enough at the selling place',
-      reason: 'not_enough',
-    );
+];
+
+/// The goods lines of a sale a card already paid: what is there leaves ([goods]), and the rest of each line is written
+/// down to be counted ([short]). It refuses nothing.
+({List<DemoCounterGoodsLine> goods, List<DemoCounterGoodsLine> short}) demoCounterGoodsPaid(
+  DemoCounterGoods? goods,
+  String workspaceId,
+  List<TillLine> lines,
+) {
+  if (goods == null || !goods.mine(workspaceId)) return (goods: const [], short: const []);
+  final leaves = <DemoCounterGoodsLine>[], short = <DemoCounterGoodsLine>[];
+  bool serves(List<DemoCounterGoodsLine> asked) =>
+      goods.shortLine([for (final g in asked) (itemId: g.itemId, quantity: g.quantity)], atTill: true) == null;
+  for (final line in _kept(goods, lines)) {
+    if (serves([...leaves, line])) {
+      leaves.add(line);
+      continue;
+    }
+    // the most whole units still there, found by halving
+    var there = 0, beyond = (line.quantity.micro ~/ ExactQuantity.parse('1').micro).toInt() + 1;
+    while (beyond - there > 1) {
+      final half = (there + beyond) ~/ 2;
+      final tried = (n: line.n, itemId: line.itemId, quantity: ExactQuantity.parse('$half'));
+      serves([...leaves, tried]) ? there = half : beyond = half;
+    }
+    final held = ExactQuantity.parse('$there');
+    if (there > 0) leaves.add((n: line.n, itemId: line.itemId, quantity: held));
+    short.add((n: line.n, itemId: line.itemId, quantity: line.quantity - held));
   }
-  return out;
+  return (goods: leaves, short: short);
 }
 
 /// The traced lines of a sale: a line the ledger served ([fromStock]) names the lots it took ([took]; none for loose

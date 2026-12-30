@@ -55,7 +55,8 @@ class PurchaseDecisionBar extends ConsumerWidget {
       ..invalidate(purchaseDecisionProvider)
       ..invalidate(purchaseDetailProvider)
       ..invalidate(purchasesProvider(workspaceId))
-      ..invalidate(payablesProvider(workspaceId));
+      ..invalidate(payablesProvider(workspaceId))
+      ..invalidate(toPayProvider);
   }
 
   /// Opens the form with everything the draft holds; the page is read again once it was saved.

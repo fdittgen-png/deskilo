@@ -111,6 +111,7 @@ class InvoicingHome extends StatefulWidget {
     this.searchOpen = false,
     this.filter,
     this.legalNotes,
+    this.looseCharges,
     this.wide,
     this.listKey,
     this.onDeskOrder,
@@ -134,6 +135,9 @@ class InvoicingHome extends StatefulWidget {
 
   /// The legal notices, collapsed under one line; null when there are none.
   final List<Widget>? legalNotes;
+
+  /// The charges that stand on no bill, for whoever may issue one.
+  final Widget? looseCharges;
 
   /// Whether the home lays itself out for a wide window, decided by the
   /// screen from the width it is given (an invoice panel beside the list
@@ -234,18 +238,11 @@ class _InvoicingHomeState extends State<InvoicingHome> {
             key: const ValueKey('invoicing-home'),
             slivers: [
               SliverPadding(
-                padding: const EdgeInsets.only(
-                  left: AppSpacing.md,
-                  top: AppSpacing.md,
-                  right: AppSpacing.md,
-                ),
+                padding: const EdgeInsets.only(left: AppSpacing.md, top: AppSpacing.md, right: AppSpacing.md),
                 sliver: SliverList.list(
                   children: [
                     for (final s in data.failed) ...[
-                      InvoicingFailedSource(
-                        source: s,
-                        onRetry: () => widget.actions.onRetry(s),
-                      ),
+                      InvoicingFailedSource(source: s, onRetry: () => widget.actions.onRetry(s)),
                       const SizedBox(height: AppSpacing.sm),
                     ],
                     // #4059 — one compact block; the to-do list opens under it.
@@ -258,6 +255,7 @@ class _InvoicingHomeState extends State<InvoicingHome> {
                       toDoCard: todo,
                       monthFigures: _monthFigures(context),
                     ),
+                    ?widget.looseCharges,
                     if (widget.legalNotes case final notes?) ...[
                       const SizedBox(height: AppSpacing.sm),
                       ExpansionTile(

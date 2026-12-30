@@ -119,6 +119,8 @@ The demo space has three fee bands, in euros and VAT included. The figures are t
 **Good to know**
 
 - An overage price of 0.00 means extra half-days cost nothing under pay-as-you-go.
+- A day is counted by the time booked on it. It uses two half-days when bookings begin in the morning and in the afternoon, or when the time booked runs from one half into the other and is longer than the longer half of the working day; otherwise one. With the usual hours, 08:30 to 17:30 uses two half-days and 11:30 to 12:30 one.
+- A space that was already running when its server learned this rule counts this way from the first day of the following month. The months before it keep their statement and their invoice. A booking already made for a later month stays, even when the month no longer fits the plan: it can be shortened, moved or cancelled at any time.
 - The statement a member sees shows the same lines: fee, included, used, extra, overage.
 - Prices are shown including VAT when VAT is on; the tax is extracted from them.
 - If a member and you agree on other conditions, see [price negotiation](help:setup.money.negotiation).

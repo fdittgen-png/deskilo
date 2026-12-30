@@ -124,6 +124,7 @@ Override testWorkspaceContext(
           rules,
           workspace.id,
           workspace.timezone,
+          wholeDayCountsTwoFrom: workspace.wholeDayCountsTwoFrom,
         ),
         taxReference: TaxReferenceSnapshot(ActiveTaxReference.current),
       );

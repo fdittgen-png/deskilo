@@ -56,8 +56,8 @@ Future<CounterDay> runCounterDay(DemoTill till) async {
   final waiting = book.waiting.single;
   await till.resolveTender(_ws, requestId: 'day-8', tenderId: waiting.openAuthorizations.single.id, outcome: 'accepted', providerRef: 'T-881');
   book = await till.book(_ws);
-  await till.complete(_ws, requestId: 'day-9', receiptId: waiting.id, expectedRevision: waiting.revision,
-      tenderIds: book.byId(waiting.id)!.settlingCardTenders);
+  await till.finalize(_ws, requestId: 'day-9', receiptId: waiting.id, expectedRevision: waiting.revision,
+      tenders: [for (final t in book.byId(waiting.id)!.tenders) TillTender(kind: t.kind, amountMinor: t.amountMinor, tenderId: t.id)]);
 
   // the morning's cash sale: one oat milk was spilt -- credited, its money given back, the carton taken back
   book = await till.book(_ws);

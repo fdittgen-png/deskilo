@@ -1,0 +1,17 @@
+{
+  "@@locale": "es",
+  "consumptionBilledAlready": "Ya facturado: {month}. Esto irá en la factura de {next}.",
+  "consumptionRecordedLaterBill": "Registrado, pendiente de confirmación. Ya facturado: {month}. Esto irá en la factura de {next}.",
+  "eventServiceLaterBill": "tomado el {day}, en la factura de {month}",
+  "looseChargesTitle": "Aún en ninguna factura",
+  "looseChargesIntro": "Estos importes están aceptados, pero la factura de su mes no los contiene. Nada cambia hasta que usted los ponga en la próxima factura.",
+  "looseChargeLine": "{member}: {what}, {day}, {amount}",
+  "looseChargeMove": "Poner en la factura de {month}",
+  "looseChargesMoveAll": "{count, plural, one{Poner 1 en la próxima factura} other{Poner los {count} en la próxima factura}}",
+  "looseChargesMoved": "{count, plural, one{1 irá en la próxima factura.} other{{count} irán en la próxima factura.}}",
+  "looseChargesNoneMoved": "No se ha movido nada: la lista ha cambiado.",
+  "looseChargesNotMoved": "No se ha podido poner en la próxima factura. Inténtelo de nuevo.",
+  "looseChargeCheck": "Por comprobar: mire primero la factura de ese mes.",
+  "looseChargeLeft": "No habrá más facturas para esta persona. Corrija la última factura para añadirlo.",
+  "looseChargeClosed": "Las cuentas de ese día están cerradas. Vuelva a abrirlas para poner esto en la próxima factura."
+}

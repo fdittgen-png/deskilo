@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/data/paged_fetch.dart';
 import '../../../core/data/server_names.dart';
 import '../domain/purchase.dart';
+import '../domain/to_pay.dart';
 
 /// The purchase documents and their RPCs (0461). The tables are read under
 /// row level security (a member sees their own, a manager all); every write
@@ -14,8 +15,8 @@ class SupabasePurchaseRepository implements PurchaseRepository {
 
   final SupabaseClient _client;
 
-  static const _payablePageSize = 100;
-  static const _maxPayablePages = 20;
+  /// The most rows the server answers at once.
+  static const _payablePageSize = 200;
 
   @override
   Future<List<PurchaseSummary>> fetchPurchases(String workspaceId) async {
@@ -122,7 +123,8 @@ class SupabasePurchaseRepository implements PurchaseRepository {
     final rows = <PayableRow>[];
     String? afterCreated;
     String? afterId;
-    for (var page = 0; page < _maxPayablePages; page++) {
+    // Read to the end: a bill missing here would look like one with nothing open. Each cursor lies behind the one before.
+    while (true) {
       final json = await _client.rpc<Object?>(
         'purchase_payables_page_v1',
         params: {
@@ -137,11 +139,27 @@ class SupabasePurchaseRepository implements PurchaseRepository {
       rows.addAll([for (final o in r.list('rows')) PayableRow.fromJson(o)]);
       final next = r.objectOrNull('next');
       if (next == null) return rows;
+      if (next.string('id') == afterId) throw StateError('the list of payables does not go on');
       afterCreated = next.string('created');
       afterId = next.string('id');
     }
-    return rows;
   }
+
+  @override
+  Future<ToPayPage> fetchToPay(String workspaceId, ToPayQuestion question, {ToPayCursor? after}) async => ToPayPage.fromJson(
+    await _client.rpc<Object?>(
+      'purchase_payables_page_v2',
+      params: {
+        'p_workspace_id': workspaceId,
+        'p_list': question.list.wire,
+        'p_creditor_kind': ?question.kind?.wire,
+        'p_supplier_id': ?question.supplierId,
+        'p_after_day': ?after?.day,
+        'p_after_created': ?after?.created,
+        'p_after_id': ?after?.id,
+      },
+    ),
+  );
 
   @override
   Future<PurchaseObligation> recordReimbursement(

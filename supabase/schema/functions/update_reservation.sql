@@ -69,10 +69,17 @@ begin
   -- one code (DKK07, DKK26); a level's booking is left to the hierarchy guard
   perform public.assert_place_free(v_res.seat_id, v_res.desk_id, v_res.office_id, p_starts_at, p_ends_at, v_res.id);
   select array_agg(e.id) into v_known from public.events e where e.reservation_id = v_res.id;
-  update public.reservations
-    set starts_at = p_starts_at, ends_at = p_ends_at
-    where id = p_reservation_id;
-  perform public.assert_member_quota(v_res.member_id, p_starts_at);
+  declare
+    v_missing int := public.member_units_missing(v_res.member_id, p_starts_at);
+  begin
+    update public.reservations
+      set starts_at = p_starts_at, ends_at = p_ends_at
+      where id = p_reservation_id;
+    -- a month already over its plan does not hold a change that uses no more than before
+    if public.member_units_missing(v_res.member_id, p_starts_at) > v_missing then
+      perform public.assert_member_quota(v_res.member_id, p_starts_at);
+    end if;
+  end;
   if v_desk is not null then perform public.booking_change_told(v_res, v_desk, v_known); end if;
 end;
 $function$

@@ -1182,6 +1182,8 @@ El mes que acaba de terminar tiene clientes por facturar, y los factura de una v
 - Un dato que falta a su empresa se dice una sola vez, arriba, con un solo **Completar**; no se emite nada mientras falte.
 - Lo que no se hizo queda en **Pendiente**, y **Reintentar para estas** lo intenta de nuevo sin emitir nada dos veces.
 - Quien se fue también aparece en la lista, con «Era miembro hasta» y el mes, hasta que se factura su último mes. Qué se factura por él: [Termine una membresía](help:user.members.leaving).
+- **Aún en ninguna factura** aparece encima de la lista solo mientras algo aceptado después de emitir una factura no figure en ninguna. **Poner en la factura de** y el mes lo hace para una entrada, y un botón para todas las seguras. El día se conserva y nada se factura dos veces.
+- Una entrada **Por comprobar** quizá ya figure en la factura de su mes: mire usted primero esa factura. Cuando no basta un toque, la línea dice por qué: no habrá más facturas para quien se fue, o las cuentas de ese día están cerradas.
 - **Ver la proforma** muestra la factura de un cliente antes de que exista.
 
 **Véase también:** [La pantalla de Facturación](help:user.invoicing.hub) · [Pagar una nota de crédito](help:user.invoicing.refunds)
