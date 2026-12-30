@@ -8,6 +8,9 @@ import { personCalled } from './people.mjs';
 import { ownerOf } from './standing.mjs';
 import { documentOf, euros, numberShown } from './trade.mjs';
 
+/** The bill is issued, and the app asks for its sending as an e-invoice, whose function this server does not run. */
+const NO_SENDING = { status: 503, path: /\/send-e-invoice$/ };
+
 /** Opens what the owner may do for the member called [name]: their page, from the list of the members. */
 export async function manageMember(app, t, name) {
   await app.press('Escape'); // a sheet of the line before may still be open
@@ -45,6 +48,15 @@ export async function sellPass(context, { line, plan }) {
   });
 }
 
+/** The number of the bill over [cents] on the page of the customer [name], opened from the list of invoices, or null. */
+async function billOfMember(app, t, name, cents) {
+  await app.idle();
+  if (!(await app.words()).some((words) => words.includes(name) && words.includes(euros(cents)))) return null;
+  await app.tap(name);
+  await app.idle();
+  return { number: await numberShown(app, t) };
+}
+
 /** The line of [all] that sells the pass which [line] bills, or undefined. */
 const passOf = (all, line) => all.find((l) => l.kind === 'Pass' && l.link === line.link);
 
@@ -61,7 +73,10 @@ export async function billPass(context, { line, plan, all }) {
   await sellPass(context, { line: passOf(all, line), plan });
   const owner = await ownerOf(context, plan);
   await book.once(line.id, {
-    look: async () => null, // the app bills a month only once and says so: taken again, this makes no second bill
+    look: () => owner.step('looks whether the month of "' + who.name + '" is billed', async (app) => {
+      await open(app, [t('uxNavSales')], t('featureInvoicing'));
+      return billOfMember(app, t, who.name, cents);
+    }),
     act: () => owner.step('bills the month of "' + who.name + '" with the pass (' + doc.ID + ')', async (app) => {
       await app.press('Escape');
       await open(app, [t('uxNavSales')], t('featureInvoicing'));
@@ -74,7 +89,10 @@ export async function billPass(context, { line, plan, all }) {
       if (!await app.has(t('invoiceRunningMonth'))) await app.tap('Next month'); // it proposes the month before
       await app.see(t('invoiceRunningMonth'));
       await app.tap(t('invoiceIssueAmount', { amount: euros(cents) }));
-      return { number: await numberShown(app, t) };
-    }),
+      await app.idle();
+      const bill = await billOfMember(app, t, who.name, cents); // the app goes back to the list, which names no number
+      if (!bill) throw new Error('the list does not have the bill of "' + who.name + '"');
+      return bill;
+    }, { announce: [NO_SENDING] }),
   });
 }
