@@ -50,6 +50,7 @@ class SystemDateCommands extends Notifier<DaysOnTheWay?> {
       state = (total: days, last: now, halting: state?.halting ?? true);
       if (now.stopped != null || now.daysLeft == 0 || now.daysLeft >= left) return;
       left = now.daysLeft;
+      await _read(); // the day that ran is a change of the date as well
     }
   }
 
@@ -68,7 +69,9 @@ class SystemDateCommands extends Notifier<DaysOnTheWay?> {
   /// Reads the clock again and notes that this device knows its date.
   Future<void> _read() async {
     final read = await ref.refresh(workspaceClockProvider(workspaceId).future);
-    if (read != null && ref.mounted) ref.read(seenClockRevisionProvider(workspaceId).notifier).saw(read.clock.revision);
+    if (!ref.mounted) return;
+    ref.read(clockHeaderProvider); // at once and not with the next frame: a call may follow right away
+    if (read != null) ref.read(seenClockRevisionProvider(workspaceId).notifier).saw(read.clock.revision);
   }
 }
 
