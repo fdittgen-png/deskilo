@@ -99,7 +99,13 @@ begin
     '     order by public.fold_for_search(public.me_meeting_name(b.user_id)) collate "C", public.me_meeting_name(b.user_id) collate "C", 1');
   if v_def is null then raise exception 'me_meeting_invitable_v1 is not as expected' using errcode = 'DKN02'; end if;
   execute v_def;
+end
+$patch$;
 
+do $patch$
+declare
+  v_def text;
+begin
   v_def := pg_temp.place_replace(pg_get_functiondef('public.search_available_accounts(text, uuid)'::regprocedure),
     $p$position\s*\(\s*lower\(btrim\(p_query\)\)\s+in\s+lower\(p\.display_name\)\s*\)\s*>\s*0$p$,
     'position(public.fold_for_search(btrim(p_query)) in public.fold_for_search(p.display_name)) > 0');
