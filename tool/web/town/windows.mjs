@@ -101,6 +101,17 @@ export class Windows {
     for (const other of [...this.open_.keys()]) if (other !== who) await this.leave(other);
   }
 
+  /**
+   * Loads the page of every open window again: the server of the town runs without the part that tells open windows of a
+   * change, so a window that stays open would go on with the date before. Whoever acts next goes into the business anew.
+   */
+  async loadAgain() {
+    for (const { person } of this.open_.values()) {
+      await person.step('loads the page again', (app) => app.reload());
+      person.inside = undefined;
+    }
+  }
+
   /** Closes the window of [who], if it is open, and keeps their sign-in. */
   async leave(who) {
     if (!this.open_.has(who)) return;

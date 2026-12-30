@@ -188,7 +188,10 @@ export async function addFunctions({ book, t }, person, plan) {
   }
 }
 
-/** Has the owner choose the day and the minute on which the business of [plan] stands, on the page for it. */
+/**
+ * Has the owner choose the day and the minute on which the business of [plan] stands, on the page for it, and loads every
+ * open window again; the owner stands in the business afterwards.
+ */
 export async function chooseDate(context, person, plan, { date, minute, id = 'setup/' + plan.id + '/date' }) {
   const { book, t } = context;
   await book.once(id, {
@@ -208,6 +211,9 @@ export async function chooseDate(context, person, plan, { date, minute, id = 'se
       await until(app, async () => !await waitingDays(app, t), 'days still wait after ' + date + ' was chosen');
     }),
   });
+  // Outside the entry of the book: a window that is opened by a later run is new and has the date already.
+  await context.windows.loadAgain();
+  await enter(person, context, plan.name);
 }
 
 /** Opens the page on which the owner chooses the date of the business. */

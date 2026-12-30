@@ -260,7 +260,7 @@ test('the town asks who waits before each line', async () => {
   const context = {
     log: () => {}, t: () => 'mark', giveWay: async () => seen.push('asks'),
     book: { entries: new Map(), of: () => undefined, once: async () => ({}) },
-    windows: { only: async () => {}, of: async () => person, server: async () => 'http://127.0.0.1:1' },
+    windows: { only: async () => {}, loadAgain: async () => {}, of: async () => person, server: async () => 'http://127.0.0.1:1' },
   };
   const act = async (_, { line }) => seen.push(line.id);
   await live(context, [{ id: 'BA', name: 'Baker UAT', owner: { id: 'P1' } }], days, { PO: act });
@@ -278,7 +278,7 @@ function scene(t, file, seen, words) {
   const said = (key, values) => (key === 'billInvoiceCard' ? 'Invoice ' + values.number : [key, ...Object.values(values ?? {})].join(' '));
   return {
     file, book, t: said, log: () => {}, giveWay: async () => {},
-    windows: { only: async () => {}, of: async () => person, server: async () => 'http://127.0.0.1:1' },
+    windows: { only: async () => {}, loadAgain: async () => {}, of: async () => person, server: async () => 'http://127.0.0.1:1' },
   };
 }
 
@@ -308,7 +308,7 @@ test('a business that went on is brought back before a line of an earlier day is
   const [chosen, person] = [[], { place: 'business', who: 'P1', step: async () => {}, app: { words: async () => ['Baker UAT', 'mark'] } }];
   const entries = new Map([['day/BA/2031-01-02', { state: 'done' }], ['day/BA/2031-01-05', { state: 'done' }]]);
   const context = {
-    log: () => {}, t: () => 'mark', giveWay: async () => {}, windows: { only: async () => {}, of: async () => person, server: async () => 'http://127.0.0.1:1' },
+    log: () => {}, t: () => 'mark', giveWay: async () => {}, windows: { only: async () => {}, loadAgain: async () => {}, of: async () => person, server: async () => 'http://127.0.0.1:1' },
     book: { entries, of: () => undefined, once: async (id) => { chosen.push(id); return {}; } },
   };
   await live(context, [{ id: 'BA', name: 'Baker UAT', owner: { id: 'P1' } }], days, { PO: async () => {} });
@@ -379,7 +379,7 @@ test('what compares a whole day comes after its other lines', async () => {
   const book = { entries: new Map([['day/BA/2031-01-02', { state: 'done' }]]), of: () => undefined, once: async () => ({}) };
   const app = { words: async () => ['Baker UAT', 'Me', 'Test'], idle: async () => {} };
   const person = { who: 'P001', place: 'business', inside: 'Baker UAT', app, step: async () => {} };
-  const context = { book, log: () => {}, giveWay: async () => {}, t: () => 'Test', windows: { only: async () => {}, of: async () => person, server: async () => 'http://127.0.0.1:1' } };
+  const context = { book, log: () => {}, giveWay: async () => {}, t: () => 'Test', windows: { only: async () => {}, loadAgain: async () => {}, of: async () => person, server: async () => 'http://127.0.0.1:1' } };
   await live(context, [{ id: 'BA', name: 'Baker UAT', owner: { id: 'P001' } }], [{ date: '2031-01-02', id: 'BA', lines }], { Stock: stock, Receipt: sale });
   assert.deepEqual(taken, ['sale', 'stock']);
 });
@@ -414,7 +414,7 @@ test('the setup makes way before each business, but not before it has done somet
     const plan = { id: 'MI', name: 'Mill UAT', owner: { id: 'P001' }, members: [] };
     await setUp({
       book, log: (words) => said.push(words), t: () => 'Test', giveWay: async () => said.push('asks'),
-      windows: { only: async () => {}, of: async () => person, server: async () => 'http://127.0.0.1:1' },
+      windows: { only: async () => {}, loadAgain: async () => {}, of: async () => person, server: async () => 'http://127.0.0.1:1' },
     }, [plan, { ...plan, id: 'BA' }]);
     return said;
   };
