@@ -11,6 +11,6 @@ AS $function$
       from public.session_room_hires h join public.session_practitioners p on p.id = h.practitioner_id
      where h.reservation_id = p_r.id and h.superseded_at is null and p.member_id = p_me
        -- a request costs nothing to withdraw, unless it stood before and its practitioner moved it after the deadline
-       and (p_r.state = 'reserved' or p_r.hire_deadline_kept is not null) and now() > h.cancel_until
+       and (p_r.state = 'reserved' or p_r.hire_deadline_kept is not null) and public.business_now(p_r.workspace_id) > h.cancel_until
        and public.session_room_hire_on(p_r.workspace_id)), 0)
 $function$

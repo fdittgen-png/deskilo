@@ -20,7 +20,7 @@ alter table public.session_room_hires add column if not exists employment_asked 
 comment on column public.session_room_hires.employment_asked is
   'Marked once, for a room that was used before agreed prices stayed and was not charged because its practitioner was employed that day: its employment is still asked before it is charged. False for every other.';
 
--- BEGIN UPGRADE 1528_agreed_room_price_stays.sql
+-- BEGIN UPGRADE 1530_agreed_room_price_stays.sql
 do $upgrade$
 begin
   -- a business at rest is marked too: it goes on one day, and its past is then not charged either
@@ -28,7 +28,7 @@ begin
   update public.session_room_hires h set employment_asked = true
     from public.session_room_reservations x
    where x.workspace_id = h.workspace_id and x.id = h.reservation_id and h.superseded_at is null
-     and x.state = 'reserved' and x.ends_at <= now()
+     and x.state = 'reserved' and x.ends_at <= public.business_now(x.workspace_id)
      and not exists (select 1 from public.session_room_hire_charges c where c.reservation_id = x.id)
      and public.session_room_hire_employed(h.workspace_id, h.practitioner_id, h.starts_at);
   perform set_config('deskilo.at_rest', '', true);
@@ -38,7 +38,7 @@ $upgrade$;
 
 -- Writes what the hires that are over owe, of reservation [p_reservation_id] only when given, at the price agreed. One that
 -- still waits for its approval or was cancelled owes nothing here.
--- restates 1286: 2 of 26 lines change
+-- restates 1286: 3 of 26 lines change
 CREATE OR REPLACE FUNCTION public.session_room_hire_charge_due(p_workspace_id uuid, p_reservation_id uuid DEFAULT NULL::uuid)
  RETURNS void
  LANGUAGE sql
@@ -56,7 +56,7 @@ AS $function$
     join public.session_room_hires h on h.reservation_id = x.id and h.superseded_at is null
     join public.workspaces w on w.id = x.workspace_id
    where x.workspace_id = p_workspace_id and (p_reservation_id is null or x.id = p_reservation_id)
-     and x.state = 'reserved' and x.ends_at <= now()
+     and x.state = 'reserved' and x.ends_at <= public.business_now(x.workspace_id)
      and not exists (select 1 from public.session_room_hire_charges c where c.reservation_id = x.id)
      -- what was agreed stays; only what was over before that rule still asks for the employment
      and not (h.employment_asked and public.session_room_hire_employed(x.workspace_id, h.practitioner_id, h.starts_at))
@@ -69,7 +69,7 @@ revoke execute on function public.session_room_hire_charge_due(uuid, uuid) from 
 
 -- What member [p_me] owes for cancelling the reservation [p_r] now: the share of the price agreed, once its deadline has
 -- passed and only when it is their own; else 0.
--- restates 1294: 1 of 14 lines change
+-- restates 1294: 2 of 14 lines change
 CREATE OR REPLACE FUNCTION public.session_room_hire_late_due(p_r session_room_reservations, p_me uuid)
  RETURNS bigint
  LANGUAGE sql
@@ -81,14 +81,14 @@ AS $function$
       from public.session_room_hires h join public.session_practitioners p on p.id = h.practitioner_id
      where h.reservation_id = p_r.id and h.superseded_at is null and p.member_id = p_me
        -- a request costs nothing to withdraw, unless it stood before and its practitioner moved it after the deadline
-       and (p_r.state = 'reserved' or p_r.hire_deadline_kept is not null) and now() > h.cancel_until
+       and (p_r.state = 'reserved' or p_r.hire_deadline_kept is not null) and public.business_now(p_r.workspace_id) > h.cancel_until
        and public.session_room_hire_on(p_r.workspace_id)), 0)
 $function$;
 revoke execute on function public.session_room_hire_late_due(public.session_room_reservations, uuid) from public, anon, authenticated;
 
 -- The rooms reserved between [p_from] and [p_to], each with as much as the caller may read of it. Whoever invoices reads how
 -- the hire of an agreed room stands: to come, due or invoiced.
--- restates 1316: 2 of 52 lines change
+-- restates 1316: 3 of 52 lines change
 CREATE OR REPLACE FUNCTION public.session_room_reservations_v1(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -129,7 +129,7 @@ begin
       -- null for a reservation that is on no invoice and will be on none
       left join lateral (
         select case when c.invoice_id is not null then 'invoiced'
-                    when c.id is not null or x.ends_at <= now() then 'due'
+                    when c.id is not null or x.ends_at <= public.business_now(p_workspace_id) then 'due'
                     else 'to_come' end as hire
           from public.session_room_hires h
           left join public.session_room_hire_charges c on c.workspace_id = h.workspace_id and c.reservation_id = h.reservation_id
@@ -144,4 +144,4 @@ $function$;
 revoke execute on function public.session_room_reservations_v1(uuid, timestamptz, timestamptz) from public, anon;
 grant execute on function public.session_room_reservations_v1(uuid, timestamptz, timestamptz) to authenticated;
 
-select public.set_deskilo_schema_version(1528);
+select public.set_deskilo_schema_version(1530);

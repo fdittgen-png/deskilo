@@ -40,7 +40,7 @@ begin
       -- null for a reservation that is on no invoice and will be on none
       left join lateral (
         select case when c.invoice_id is not null then 'invoiced'
-                    when c.id is not null or x.ends_at <= now() then 'due'
+                    when c.id is not null or x.ends_at <= public.business_now(p_workspace_id) then 'due'
                     else 'to_come' end as hire
           from public.session_room_hires h
           left join public.session_room_hire_charges c on c.workspace_id = h.workspace_id and c.reservation_id = h.reservation_id

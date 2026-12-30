@@ -89,10 +89,8 @@ session_practitioner_notice | 1 | 0
 session_prices_follow | 1 | 0
 session_promote_first | 2 | 0
 session_reminder_enqueue | 1 | 0
-session_room_hire_charge_due | 1 | 0
 session_room_hire_deadline_kept | 1 | 0
 session_room_hire_freeze | 1 | 0
-session_room_hire_late_due | 1 | 0
 session_room_hire_late_open | 1 | 0
 session_room_hire_quote_v1 | 1 | 0
 session_room_hire_v1 | 1 | 0
@@ -101,7 +99,6 @@ session_room_notice_drop_reason | 1 | 0
 session_room_reservation_check | 3 | 0
 session_room_reservation_decided | 1 | 0
 session_room_reservation_release | 2 | 0
-session_room_reservations_v1 | 1 | 0
 session_sale_called_off | 1 | 0
 session_sale_facts | 1 | 0
 session_sale_row | 1 | 0

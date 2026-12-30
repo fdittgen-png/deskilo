@@ -186,7 +186,7 @@ begin
 end $do$;
 insert into public.businesses_at_rest (workspace_id, reason) values (pg_temp.u(101), 'other');
 do $do$ begin perform set_config('deskilo.at_rest', '', true); end $do$;
--- BEGIN UPGRADE 1528_agreed_room_price_stays.sql
+-- BEGIN UPGRADE 1530_agreed_room_price_stays.sql
 do $upgrade$
 begin
   -- a business at rest is marked too: it goes on one day, and its past is then not charged either
@@ -194,7 +194,7 @@ begin
   update public.session_room_hires h set employment_asked = true
     from public.session_room_reservations x
    where x.workspace_id = h.workspace_id and x.id = h.reservation_id and h.superseded_at is null
-     and x.state = 'reserved' and x.ends_at <= now()
+     and x.state = 'reserved' and x.ends_at <= public.business_now(x.workspace_id)
      and not exists (select 1 from public.session_room_hire_charges c where c.reservation_id = x.id)
      and public.session_room_hire_employed(h.workspace_id, h.practitioner_id, h.starts_at);
   perform set_config('deskilo.at_rest', '', true);
