@@ -96,7 +96,7 @@ final class _Owed extends _Proof {
 /// Every migration from [_floor] on that changes a master's shape and writes its rows, and what proves it.
 const Map<String, _Proof> _shapeChanges = {
   // the words a public page is found by get their form without accents, on the pages that exist too
-  '1551_search_without_accents.sql': _Fixture(
+  '1554_search_without_accents.sql': _Fixture(
     'supabase/tests/database/search_without_accents.sql',
   ),
   '1545_the_join_decision_lets_in.sql': _NoOwnerRows(
