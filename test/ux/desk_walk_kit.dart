@@ -22,6 +22,7 @@ import 'package:deskilo/core/demo/data/fake_service_fulfilments.dart';
 import 'package:deskilo/core/demo/data/floor_plan_repository.dart';
 import 'package:deskilo/core/demo/data/kpi_repositories.dart';
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
+import 'package:deskilo/core/demo/data/money/demo_payment_reports.dart';
 import 'package:deskilo/core/demo/data/purchase_approval_reads.dart';
 import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
@@ -47,11 +48,14 @@ import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/domain/expense_schedule.dart';
 import 'package:deskilo/features/money/domain/fee_band.dart';
 import 'package:deskilo/features/money/domain/guest_pass.dart';
+import 'package:deskilo/features/money/domain/payment_adjustment.dart';
+import 'package:deskilo/features/money/domain/payment_intent.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/purchase_status.dart' show BillState;
 import 'package:deskilo/features/money/domain/recorded_payments.dart';
 import 'package:deskilo/features/money/domain/recurring_cost.dart';
+import 'package:deskilo/features/money/domain/reported_payment.dart' show ReportedPayment;
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/domain/usage_record.dart';
@@ -165,6 +169,19 @@ Future<void> openWalkPage(
   final features = WorkspaceFeature.values.toSet();
   // A records page is guarded with records on it: one issued invoice.
   final money = DemoMoney();
+  // an online payment of 100 with two refunds, for its page and the list
+  money.paymentIntents.add(PaymentIntent(
+    id: 'pi-walk', memberId: 'm-1', provider: 'stripe', orderId: 'cs_walk', period: '2026-12', amountCents: 10000,
+    currency: 'EUR', status: 'reversed', createdAt: DateTime.utc(2026, 12), reference: 'PAY-2026-0100',
+    reversedAt: DateTime.utc(2026, 12, 3), reversalReason: 'refund',
+  ));
+  money.paymentReports.addAll([
+    for (final (n, cents) in const [2000, 3000].indexed)
+      DemoPaymentReport(
+        id: 'rec-walk-$n', intentId: 'pi-walk', kind: AdjustmentKind.refund, state: AdjustmentState.done,
+        amountCents: cents, currency: 'EUR', day: DateTime.utc(2026, 12, 3 + n), reportedAt: DateTime.utc(2026, 12, 3 + n),
+      ),
+  ]);
   await money.invoiceCommands.createInvoice(
     workspaceId: 'ws-1',
     memberId: 'member-1',
@@ -659,6 +676,8 @@ const List<Type> walkRowTypes = [
               RecordsHeader<ReportPage>,
               RecordRow<RightsRequest>,
               RecordsHeader<RightsRequest>,
+              RecordRow<ReportedPayment>,
+              RecordsHeader<ReportedPayment>,
               RecordRow<RecordedPayment>,
               RecordsHeader<RecordedPayment>,
               RecordRow<LedgerEntry>,
@@ -708,6 +727,7 @@ const List<Type> walkTableTypes = [
               RecordsHeader<FeatureManifestEntry>,
               RecordsHeader<ReportPage>,
               RecordsHeader<RightsRequest>,
+              RecordsHeader<ReportedPayment>,
               RecordsHeader<RecordedPayment>,
               RecordsHeader<LedgerEntry>,
               RecordsHeader<UsageRecord>,

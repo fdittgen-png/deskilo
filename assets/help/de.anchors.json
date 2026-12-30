@@ -400,6 +400,8 @@
   "user.money.payments.methods": "Zahlungsarten und Zahlungshinweise",
   "user.money.payments.provider": "Der Zahlungsanbieter",
   "user.money.payments.credentials": "Zugangsdaten des Anbieters",
+  "user.money.payments.reported": "Erstattungen, Rückbuchungen und Gebühren",
+  "user.money.payments.say-what": "Sagen, was eine Erstattung oder Rückbuchung war",
   "user.money.expenses.schedule": "Geplante Ausgaben",
   "user.money.expenses.what": "Was",
   "user.money.expenses.amount": "Betrag",

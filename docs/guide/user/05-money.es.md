@@ -86,6 +86,7 @@ Quiere saldar su saldo y saber cómo espera el espacio recibir el dinero.
 - Las instrucciones solo aparecen mientras se debe algo y únicamente si el espacio las ha configurado. Si no hay nada, pregunte a su administrador cómo pagar.
 - Un pago en línea que el proveedor aún no ha confirmado se muestra como **Pago en línea pendiente**: el saldo sigue mostrando lo que se debe hasta que se confirme.
 - En **Solicitudes** también puede enviar un gasto, pedir **Solicitar medias jornadas extra** o, si su plan funciona con paquetes, **Comprar un paquete**.
+- Si el proveedor de pagos comunica más tarde una devolución o una reclamación de su pago en línea, la cuenta del mes del pago lo indica. Tóquela para leer cuánto se devolvió y cuánto queda.
 
 **Véase también:** [Registre un pago](help:user.money.payments.record) · [Envíe un gasto](help:user.money.expense)
 

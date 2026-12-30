@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async' show TimeoutException;
+
 import 'package:deskilo/core/settings/setting_defaults.g.dart';
 import 'package:deskilo/features/money/domain/invoice_commands.dart';
 import 'package:deskilo/features/money/domain/payment_claims.dart';
 import 'package:deskilo/features/money/domain/payment_gateway_repository.dart';
-import 'package:deskilo/features/money/domain/payment_intent.dart';
 import 'package:deskilo/features/money/domain/payment_provider.dart';
 import 'package:deskilo/features/money/domain/payment_test_check.dart';
 import 'package:deskilo/features/money/domain/settlement_fetch.dart';
@@ -12,6 +13,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
 
 import '../demo_money.dart';
 import '../demo_workspace_domain.dart';
+import 'demo_payment_reports.dart';
 
 /// #3961 — what the Demo's stand-in for the provider's page answers.
 enum DemoPaymentOutcome { paid, cancelled, noAnswer }
@@ -74,6 +76,39 @@ class DemoPaymentGateway implements PaymentGatewayRepository {
       if (p.awaitsReview) p,
   ];
 
+  /// The refunds, disputes and fees of the space's payments.
+  late final _reports = DemoPaymentReports(_m);
+
+  /// What the server refuses an answer about a record with, before anything is kept.
+  Exception? refusesSaying;
+
+  /// False: a server that keeps no single records, as the releases before them met.
+  bool keepsReports = true;
+
+  @override
+  Future<WaitingReports> fetchWaitingReports(String workspaceId) async => keepsReports
+      ? WaitingReports([for (final p in _reports.all(workspaceId)) if (p.waiting.isNotEmpty) p])
+      : WaitingReports.older(await fetchReversalsAwaitingReview(workspaceId));
+
+  @override
+  Future<List<ReportedPayment>> fetchPaymentReports(String workspaceId) async =>
+      keepsReports ? _reports.all(workspaceId) : const [];
+
+  @override
+  Future<ReportedPayment?> fetchPaymentReport(String workspaceId, String intentId) async =>
+      keepsReports ? _reports.one(workspaceId, intentId) : null;
+
+  @override
+  Future<ReportedPayment> sayWhatItWas(PaymentAdjustment record, AdjustmentStatement statement) async {
+    if (refusesSaying case final refusal?) throw refusal;
+    final said = _reports.say(record, statement);
+    if (loseNextAnswer) {
+      loseNextAnswer = false;
+      throw TimeoutException('the answer was lost');
+    }
+    return said;
+  }
+
   @override
   Future<void> reviewPaymentReversal(String intentId) async {
     final i = _m.paymentIntents.indexWhere((p) => p.id == intentId);
@@ -81,6 +116,7 @@ class DemoPaymentGateway implements PaymentGatewayRepository {
       throw StateError('only a reversed payment is reviewed');
     }
     final intent = _m.paymentIntents[i];
+    _reports.lookedAt(intentId);
     if (intent.reversalReviewedAt == null) {
       _m.paymentIntents[i] = intent.reviewedAt(_m.clock());
     }

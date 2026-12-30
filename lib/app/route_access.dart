@@ -51,6 +51,9 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/money/purchases/doc/:id': {_P.viewMyMoney, _P.viewFinances, _P.managePurchases},
   '/money/purchases/approvals': {_P.approveExpenses},
   '/money/payments': {_P.viewFinances},
+  '/money/online-payments': {_P.viewFinances},
+  // the page of one payment is also read by the customer who paid it; the server decides which
+  '/money/online-payments/:id': {_P.viewMyMoney, _P.viewFinances, _P.issueInvoices},
   '/money/suppliers': {_P.viewFinances, _P.manageBilling, _P.managePurchases},
   // #4164 — the list reads under the rights that read the customers' money; the
   // editor's own door needs manageBillingCustomers.

@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
+import '../../../core/data/released_call.dart';
 import '../domain/payment_claims.dart';
 import '../domain/payment_gateway_repository.dart';
-import '../domain/payment_intent.dart';
 import '../domain/payment_provider.dart';
 import '../domain/payment_test_check.dart';
 import '../domain/settlement_fetch.dart';
@@ -49,6 +50,51 @@ class SupabasePaymentGatewayRepository implements PaymentGatewayRepository {
           .order('id', ascending: true),
     );
     return [for (final row in rows) PaymentIntent.fromRow(row)];
+  }
+
+  /// The read of the payments with their records; [older] answers for a server without it.
+  Future<T> _reports<T>(Map<String, Object?> params, T Function(List<ReportedPayment>) found, Future<T> Function() older) =>
+      callOrReleased(
+        _client,
+        function: 'payment_adjustments_v1',
+        call: () async {
+          final answer = await _client.rpc<Object?>('payment_adjustments_v1', params: params);
+          return found([for (final p in answer as List? ?? const []) ReportedPayment.fromJson(JsonReader.of(p))]);
+        },
+        released: older,
+      );
+
+  @override
+  Future<WaitingReports> fetchWaitingReports(String workspaceId) => _reports(
+    {'p_workspace_id': workspaceId},
+    WaitingReports.new,
+    () async => WaitingReports.older(await fetchReversalsAwaitingReview(workspaceId)),
+  );
+
+  @override
+  Future<List<ReportedPayment>> fetchPaymentReports(String workspaceId) =>
+      _reports({'p_workspace_id': workspaceId, 'p_all': true}, (all) => all, () async => const []);
+
+  @override
+  Future<ReportedPayment?> fetchPaymentReport(String workspaceId, String intentId) =>
+      _reports({'p_workspace_id': workspaceId, 'p_intent_id': intentId}, (all) => all.firstOrNull, () async => null);
+
+  @override
+  Future<ReportedPayment> sayWhatItWas(PaymentAdjustment record, AdjustmentStatement statement) async {
+    final what = statement.what;
+    final answer = await _client.rpc<Object?>(
+      'payment_adjustment_say_v1',
+      params: {
+        'p_adjustment_id': record.id,
+        'p_what': what?.wire,
+        'p_seen_state': record.stateWire,
+        if (what == AdjustmentWhat.creditNote) 'p_credit_note_id': statement.creditNoteId,
+        if (what == AdjustmentWhat.refund) 'p_refund_id': statement.refundId,
+        if (what == AdjustmentWhat.words) 'p_sentence': statement.sentence.trim(),
+        if (AdjustmentStatement.asksOwes(record, what)) 'p_owes': statement.owes?.name,
+      },
+    );
+    return ReportedPayment.fromJson(JsonReader.of(answer));
   }
 
   @override
