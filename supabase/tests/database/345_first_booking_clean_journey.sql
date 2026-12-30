@@ -93,10 +93,9 @@ select is(public.join_workspace(current_setting('deskilo.fb.code')), pg_temp.ws(
           'the member joins with the invitation code');
 reset role;
 select pg_temp.act_as('00000000-0000-4000-8000-0000003062a1');
-select is((public.request_member_status_change(
+select lives_ok($$ select public.decide_workspace_application(
             (select id from public.members where workspace_id = pg_temp.ws()
-                and user_id = '00000000-0000-4000-8000-0000003062a2'), 'active')->>'pending'),
-          'false', 'the owner admits the member');
+                and user_id = '00000000-0000-4000-8000-0000003062a2'), true) $$, 'the owner admits the member');
 
 -- 3. One resource, then the status is read again.
 reset role;

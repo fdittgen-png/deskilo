@@ -83821,6 +83821,12 @@ abstract class AppLocalizations {
   /// **'A member who left comes back as a new member: set them active to welcome them back.'**
   String get refusalMemberReturnsAsNew;
 
+  /// Refusal DKM02: a change of status asked for somebody who waits to be let in; the join decision decides
+  ///
+  /// In en, this message translates to:
+  /// **'This person waits to be let in. The join decision among the requests lets them in or turns them down.'**
+  String get refusalMemberWaitsForJoinDecision;
+
   /// #2332: refusalMoneyLocaleLocked
   ///
   /// In en, this message translates to:

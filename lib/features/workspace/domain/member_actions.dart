@@ -166,13 +166,11 @@ bool _badges(MemberActionFacts f) =>
     f.may(WorkspacePermission.operateKiosk) && f.activePerson && !f.member.isOwner;
 
 /// A membership is paused and taken up again by whoever manages the members. An owner hands the business over first, and
-/// who left comes back as a new member.
+/// who left comes back as a new member; who waits to be let in is let in, or turned down, by the join decision alone.
 bool _pauseOrReactivate(MemberActionFacts f) =>
     f.managesMembers &&
     !f.member.isOwner &&
-    f.member.status != MemberStatus.exited &&
-    // who waits to be let in is decided on by the join decision
-    (f.isOwner || f.member.status != MemberStatus.pending);
+    (f.member.status == MemberStatus.active || f.member.status == MemberStatus.paused);
 
 /// An account becomes a terminal while the switch is on, and is taken back at any time. An owner's and a co-owner's never
 /// does, also while the co-owner is only named.

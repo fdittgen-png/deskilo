@@ -49,6 +49,10 @@ abstract class FakeWorkspaceState {
   /// the Demo to its requests; without it every change holds at once.
   bool Function(String memberId, {required int before, required int after})? askShareChange;
 
+  /// Takes back [memberId], who left, as the server does: answers the event they wait for, or null where they are in. With
+  /// [confirmedFor], who asked for the change of status that was confirmed now. Wired like [askShareChange].
+  Future<String?> Function(String memberId, {String? confirmedFor})? askReturn;
+
   /// Files the request to change a member's status from [before] to [after] where the business has a rule for it, and
   /// answers its event; null where the change holds at once. Wired like [askShareChange].
   String? Function(String memberId, {required MemberStatus before, required MemberStatus after})? askStatusChange;

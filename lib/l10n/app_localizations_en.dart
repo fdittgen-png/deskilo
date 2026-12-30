@@ -55151,6 +55151,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'A member who left comes back as a new member: set them active to welcome them back.';
 
   @override
+  String get refusalMemberWaitsForJoinDecision =>
+      'This person waits to be let in. The join decision among the requests lets them in or turns them down.';
+
+  @override
   String get refusalMoneyLocaleLocked =>
       'The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved.';
 

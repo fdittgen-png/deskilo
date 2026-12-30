@@ -93,6 +93,11 @@ void main() {
     for (final surface in MemberActionSurface.values) {
       expect(memberActionsOn(surface, _facts(pending, me: _admin)), decision);
       expect(memberActionsOn(surface, _facts(pending, rights: {WorkspacePermission.manageMembers})), [MemberAction.subscription]);
+      expect(
+        memberActionsOn(surface, _facts(pending, me: _owner, rights: {WorkspacePermission.manageMembers})),
+        isNot(contains(MemberAction.pauseOrReactivate)),
+        reason: 'the join decision lets them in, for an owner too',
+      );
       expect(memberActionsOn(surface, _facts(pending, me: pending)), isEmpty);
     }
   });
