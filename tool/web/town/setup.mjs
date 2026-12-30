@@ -61,6 +61,15 @@ export async function openAccount({ book, windows, t }, owner) {
       return finish();
     },
   });
+  if (person.place === 'out') {
+    // the account is made, and a run that was stopped kept no sign-in
+    await person.step('signs in again', async (app) => {
+      await signIn(app, t, person);
+      await app.idle();
+      if (await says(app, t('authEmailLabel'))) throw new Error('the page still asks for the sign-in');
+    });
+    person.place = 'me';
+  }
   async function finish() {
     await person.step('accepts the privacy notice', async (app) => {
       await app.tap(t('consentCheckbox'));

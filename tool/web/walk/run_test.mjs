@@ -172,10 +172,10 @@ await test('a wrong figure is kept as what was expected and what was seen, for t
 
 await test('the creation goes through its screens as far as it is told, each text named by its key', async () => {
   const t = (key) => key;
-  const page = () => {
+  const page = (offers = ['meRunASpace']) => {
     const did = [];
     return {
-      did, see: async () => {}, idle: async () => {}, tap: async (words) => { did.push(words); },
+      did, see: async () => {}, idle: async () => {}, tap: async (words) => { did.push(words); }, has: async (words) => offers.includes(words),
       fill: async (field, value) => { did.push(field + '=' + value); }, set: async (label, on) => { did.push(label + '=' + on); },
     };
   };
@@ -185,6 +185,10 @@ await test('the creation goes through its screens as far as it is told, each tex
   await describeBusiness(full, t, 'Atelier', says);
   assert.deepEqual(full.did, [...name, 'wizardNext', 'workspaceCountryLabel=land', 'wizardNext', 'shop', 'wizardNext',
     'quotes=true', 'till=false', 'wizardNext', 'tiny']);
+  // who has a place already finds the way to the next one behind "More"
+  const second = page(['More']);
+  await describeBusiness(second, t, 'Atelier', {});
+  assert.deepEqual(second.did, ['More', 'meCreateSpace', 'workspaceNameLabel=Atelier']);
   const unplanned = page();
   await createBusiness({ step: (what, run) => run(unplanned) }, t, 'Atelier', { country: 'land', kind: 'shop' });
   assert.deepEqual(unplanned.did.slice(-6), ['wizardNext', 'shop', 'wizardNext', 'wizardNext', 'wizardNext', 'onboardingCreateButton']);
