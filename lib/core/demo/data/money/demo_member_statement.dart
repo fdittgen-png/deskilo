@@ -10,7 +10,6 @@
 // no other supplement. A month fully before the membership owes nothing.
 import 'package:deskilo/features/money/domain/statement.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
-import 'package:deskilo/features/workspace/domain/workspace.dart' show Workspace;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 // The whole database, links included: loading it replaces the process-wide one, and a smaller one
@@ -55,18 +54,22 @@ bool _switchedOn(FakeWorkspaceRepository workspaces, String workspaceId, List<St
   return features.every((f) => flags[f] != false);
 }
 
+/// What the count needs of a space, as it was when the Demo was built.
+typedef _Built = ({String id, String timezone, DateTime? countsTwoFrom});
+
 /// How the space [built] counts half-days, by its own hours and rules as they are now; as it was built while it stands in
 /// no list yet. A demonstration has the rule from its beginning, unless its space names a day.
-HalfDayCount _countOf(FakeWorkspaceRepository workspaces, Workspace built) {
+HalfDayCount _countOf(FakeWorkspaceRepository workspaces, _Built built) {
   final workspaceId = built.id;
-  final workspace = workspaces.workspaces.where((w) => w.id == workspaceId).firstOrNull ?? built;
+  final workspace = workspaces.workspaces.where((w) => w.id == workspaceId).firstOrNull;
   return HalfDayCount(
     calendar: WorkspaceCalendar(
-      timezone: workspace.timezone,
+      timezone: workspace?.timezone ?? built.timezone,
       openWeekdays: workspaces.openWeekdays[workspaceId] ?? const [1, 2, 3, 4, 5],
       workHours: workspaces.workHours[workspaceId] ?? WorkHours.defaults,
       closures: const [],
-      wholeDayCountsTwoFrom: workspace.wholeDayCountsTwoFrom ?? HalfDayRule.sinceEver,
+      wholeDayCountsTwoFrom:
+          (workspace == null ? built.countsTwoFrom : workspace.wholeDayCountsTwoFrom) ?? HalfDayRule.sinceEver,
     ),
     byTheHour: workspaces.bookingGranularities[workspaceId]?.isByTheHour ?? false,
     outsideIsFree: workspaces.bookingPolicies[workspaceId]?.outsideHoursMode.isFree ?? false,
@@ -81,8 +84,8 @@ int _halfDaysIn(HalfDayCount count, String period, Iterable<CountedBooking> some
 
 /// What the active accessories of the seats in [held] cost in [period]: each seat for the half-days it was used, as
 /// member_statement counts them; nothing where the space keeps no [registry] or has the supplements switched off.
-int _accessoryCents(FakeWorkspaceRepository workspaces, FakeAccessoryRepository? registry, Workspace built, String period,
-    List<(String?, CountedBooking)> held) {
+int _accessoryCents(FakeWorkspaceRepository workspaces, FakeAccessoryRepository? registry, _Built built,
+    String period, List<(String?, CountedBooking)> held) {
   final workspaceId = built.id;
   if (registry == null || !_switchedOn(workspaces, workspaceId, const ['accessorySupplements'])) return 0;
   final costs = {
@@ -112,7 +115,8 @@ DemoStatementSource demoStatementSource(
   FakeAccessoryRepository? accessories,
 }) {
   loadTimeZones();
-  final built = workspaces.workspaces.firstWhere((w) => w.id == workspaceId);
+  final space = workspaces.workspaces.firstWhere((w) => w.id == workspaceId);
+  final built = (id: workspaceId, timezone: space.timezone, countsTwoFrom: space.wholeDayCountsTwoFrom);
   final zone = tz.getLocation(built.timezone);
   Member? memberOf(String id) => [
     workspaces.myMember,
