@@ -91,7 +91,7 @@ begin
          and (not public.workspace_has_external_level(r.workspace_id)
               or public.reservation_place_visible(r.workspace_id, r.member_id, r.seat_id,
                                                   r.desk_id, r.office_id, r.level_id, r.removed_place_hidden))
-         and r.status = 'reserved' and r.starts_at > now()
+         and r.status = 'reserved' and r.starts_at > (select public.business_now(p_workspace_id))
          and r.starts_at - make_interval(mins => (public.setting_value(p_workspace_id, 'booking.check_in_reminder_lead_minutes') #>> '{}')::int) >= p_from
          and r.starts_at - make_interval(mins => (public.setting_value(p_workspace_id, 'booking.check_in_reminder_lead_minutes') #>> '{}')::int) < p_to;
       v_items := v_items || v_rows;

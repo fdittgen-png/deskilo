@@ -37,6 +37,7 @@ declare
   v_dev uuid;
   v_devs uuid[] := '{}';
   v_base numeric;
+  v_dated boolean := public.workspace_was_dated(p_workspace_id);
   v_body_total bigint;
 begin
   v_me := public.counter_offline_actor(p_workspace_id);
@@ -102,9 +103,9 @@ begin
     -- a closed session is counted: nothing new is recorded against it, not even a refusal whose cash would change its figures
     if v_sess.state <> 'open' then
       raise exception 'open the till first' using errcode = 'DKL12', detail = '{"reason": "session"}';
-    elsif v_at > public.business_now(p_workspace_id) then
+    elsif not v_dated and v_at > public.business_now(p_workspace_id) then
       v_reason := 'clock';
-    elsif v_at < v_sess.opened_at or p_offline_since < v_sess.opened_at then
+    elsif not v_dated and (v_at < v_sess.opened_at or p_offline_since < v_sess.opened_at) then
       v_reason := 'before_session';
     elsif v_at > p_offline_since + make_interval(mins => v_max_minutes) then
       v_reason := 'too_long';

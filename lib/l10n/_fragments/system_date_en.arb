@@ -310,5 +310,41 @@
         "type": "String"
       }
     }
+  },
+  "systemDateWhyApproval": "Issuing needs an approval here. Allow the owner to issue without one, or issue the invoice by hand, then try the day again.",
+  "@systemDateWhyApproval": {
+    "description": "The page of the chosen date of a test business: why a day stopped, and what to do."
+  },
+  "systemDateWhyClosed": "Issuing invoices is switched off for this business. Switch it on under Features, then try the day again.",
+  "@systemDateWhyClosed": {
+    "description": "The page of the chosen date of a test business: why a day stopped, and what to do."
+  },
+  "systemDateWhyBusiness": "Details of the business are missing on the invoice. Complete its address and tax data, then try the day again.",
+  "@systemDateWhyBusiness": {
+    "description": "The page of the chosen date of a test business: why a day stopped, and what to do."
+  },
+  "systemDateWhyCustomer": "Details of a customer are missing on the invoice. Complete the address and tax data of that customer, then try the day again.",
+  "@systemDateWhyCustomer": {
+    "description": "The page of the chosen date of a test business: why a day stopped, and what to do."
+  },
+  "systemDateWhyVat": "The VAT number of a customer is not checked yet. Check it on the customer’s page, then try the day again.",
+  "@systemDateWhyVat": {
+    "description": "The page of the chosen date of a test business: why a day stopped, and what to do."
+  },
+  "systemDateWhyInvoice": "Details are missing on an invoice of this day. The list of invoices not issued by themselves names them. Complete them, then try the day again.",
+  "@systemDateWhyInvoice": {
+    "description": "The page of the chosen date of a test business: why a day stopped, and what to do."
+  },
+  "systemDateWhyRule": "A rule of the app refused what the job wanted to write. Look at what is due on that day, change it, then try the day again.",
+  "@systemDateWhyRule": {
+    "description": "The page of the chosen date of a test business: why a day stopped, and what to do."
+  },
+  "systemDateWhyFault": "This is a fault of the server, not of your data. Try the day again; if it stops once more, give the code to support.",
+  "@systemDateWhyFault": {
+    "description": "The page of the chosen date of a test business: why a day stopped, and what to do."
+  },
+  "systemDateWillBefore": "For the days before the business was created, lists stay empty and figures show nothing or zero.",
+  "@systemDateWillBefore": {
+    "description": "The page of the chosen date of a test business, under what will happen, when an earlier date is picked."
   }
 }

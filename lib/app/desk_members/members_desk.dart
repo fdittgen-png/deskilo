@@ -29,6 +29,7 @@ import '../../features/money/presentation/invoicing/invoicing_reads.dart';
 import '../../features/money/providers/money_providers.dart';
 import '../../features/reservations/domain/reservation.dart';
 import '../../features/workspace/domain/member.dart';
+import '../../features/workspace/domain/member_actions.dart';
 import '../../features/workspace/domain/member_term_change.dart';
 import '../../features/workspace/domain/role_assignment.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
@@ -36,7 +37,6 @@ import '../../features/workspace/domain/workspace_role.dart';
 import '../../features/workspace/presentation/subscription_text.dart';
 import '../../features/workspace/presentation/widgets/member_identity.dart';
 import '../../features/workspace/presentation/widgets/member_party_filter.dart';
-import '../../features/workspace/presentation/widgets/member_roles_card.dart';
 import '../../features/workspace/providers/member_term_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../../features/workspace/providers/workspace_roles_providers.dart';
@@ -75,7 +75,8 @@ MembersDeskRights membersDeskRights(
     seesFees:
         finance || permissions.contains(WorkspacePermission.manageBilling),
     seesOpen: finance,
-    changes: me?.actsAsOwner ?? false,
+    // the right the server asks for a pause and for another subscription
+    changes: permissions.contains(WorkspacePermission.manageMembers),
     // #3628 — the owner asks for the Administrator role, manageRoles gives
     // the space's own roles (the rule of the role card).
     givesRoles: canGiveRoles(me, permissions),
@@ -423,7 +424,8 @@ class _MembersView {
             change: const ChangePlan(0),
           ),
         ),
-      if (rights.changes)
+      // an owner hands the business over first
+      if (rights.changes && !m.isOwner)
         RecordAction(
           id: 'pause',
           label: paused ? _l.memberReactivate : _l.memberPause,
@@ -471,6 +473,8 @@ class _MembersView {
           id: id,
           label: label,
           icon: icon,
+          // an owner hands the business over first
+          takes: change is PauseMembers ? (key) => !rows.any((m) => m.id == key && m.isOwner) : null,
           onRun: (keys) => showMemberChangeTask(
             context,
             members: [

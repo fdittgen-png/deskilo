@@ -221,7 +221,8 @@ Sie möchten wissen, welche Einstellung wo liegt und wer sie ändern darf.
 
 **Gut zu wissen**
 
-- Änderungen an Abrechnung und Mitgliedschaft liegen beim Inhaber. Administratoren legen die Buchungslimits fest.
+- Wer das Recht hat, Mitglieder zu verwalten, pausiert eine Mitgliedschaft, reaktiviert sie und ändert das Abo. Lässt Ihr Unternehmen eine solche Änderung bestätigen, wartet sie, bis jemand darüber entschieden hat. Was geschieht, wenn die Tage aufgebraucht sind, und die Mit-Inhaberschaft liegen beim Inhaber. Administratoren legen die Buchungslimits fest.
+- Die Mitgliedschaft eines Inhabers wird nicht pausiert: Er übergibt das Unternehmen zuerst. Das Konto eines Inhabers oder Mit-Inhabers wird kein Kiosk-Gerät.
 - Ihre eigenen Limits oder Ihre eigene Mit-Inhaberschaft können Sie nie ändern.
 - Die meisten dieser Zeilen gibt es nur bei aktiven Mitgliedern.
 
@@ -746,11 +747,61 @@ Sie möchten, dass Mitglieder eine offene Rechnung online auf Ihr eigenes Anbiet
 
 Die Schlüssel stammen aus dem eigenen Dashboard des Anbieters: **Client-ID**, **Secret**, **Umgebung**, **Webhook-ID** und **Rückkehr-URL** für PayPal; **Secret Key**, **Webhook-Signaturgeheimnis** und **Rückkehr-URL** für Stripe; **API-Schlüssel** und **Rückkehr-URL** für Mollie und Wero. Halten Sie Test- und Live-Schlüssel getrennt: Alle Schlüssel, die Sie eingeben, müssen zum selben Modus gehören.
 
-Ein echter Bereich nimmt Zahlungen nur mit Live-Schlüsseln an: Mit Testschlüsseln wird die Online-Zahlung eines Mitglieds abgelehnt. Für Stripe hört der Webhook-Endpunkt auch auf **charge.dispute.created** und **charge.refunded**: Eine Zahlung, die der Anbieter rückgängig macht (eine Erstattung oder ein Widerspruch), wird dann als rückgängig gemacht markiert, und Sie berichtigen den Saldo des Mitglieds. Wählen Sie dort auch **refund.created**, **refund.updated**, **refund.failed**, **charge.dispute.updated**, **charge.dispute.closed**, **charge.dispute.funds_withdrawn** und **charge.dispute.funds_reinstated**: Dann wird jede Erstattung und jeder Widerspruch mit dem eigenen Betrag festgehalten, und eine Zahlung gilt wieder, wenn die Erstattung fehlschlug oder der Widerspruch gewonnen wurde. Ein Endpunkt, der nur die ersten beiden sendet, arbeitet weiter. Solange niemand, der die Finanzen sieht, sie unter **Vom Anbieter rückgängig gemacht** auf dem Zahlungsbildschirm als **Angesehen** markiert hat, nennt die Übersicht, wie viele Rückbuchungen warten.
+Ein echter Bereich nimmt Zahlungen nur mit Live-Schlüsseln an: Mit Testschlüsseln wird die Online-Zahlung eines Mitglieds abgelehnt. Für Stripe hört der Webhook-Endpunkt auch auf **charge.dispute.created** und **charge.refunded**: Eine Zahlung, die der Anbieter rückgängig macht (eine Erstattung oder ein Widerspruch), wird dann als rückgängig gemacht markiert, und Sie berichtigen den Saldo des Mitglieds. Wählen Sie dort auch **refund.created**, **refund.updated**, **refund.failed**, **charge.dispute.updated**, **charge.dispute.closed**, **charge.dispute.funds_withdrawn** und **charge.dispute.funds_reinstated**: Dann wird jede Erstattung und jeder Widerspruch mit dem eigenen Betrag festgehalten, und eine Zahlung gilt wieder, wenn die Erstattung fehlschlug oder der Widerspruch gewonnen wurde. Ein Endpunkt, der nur die ersten beiden sendet, arbeitet weiter. Die Übersicht nennt, wie viele davon noch niemand erklärt hat: siehe [Erstattungen, Rückbuchungen und Gebühren](help:user.money.payments.reported).
 
 Eine Installation, die Zahlungen nur probt, kann `DESKILO_ALLOW_TEST_PAYMENTS=true` in der Umgebung ihrer Funktionen setzen: Dann werden Bestellungen mit Testschlüsseln eröffnet und Ereignisse im Testmodus verarbeitet; auf einer Installation, die echte Zahlungen annimmt, darf diese Einstellung nie gesetzt sein.
 
 Geheimnisse werden auf dem Server gespeichert und nie wieder angezeigt. Ein gespeichertes zeigt **Gesetzt — leer lassen zum Behalten**; geben Sie einen neuen Wert ein, um es zu ersetzen.
+
+<!-- anchor: user.money.payments.reported -->
+### Erstattungen, Rückbuchungen und Gebühren
+
+**Zielgruppe:** Abrechnungsadministrator:in · Inhaber
+
+Ein Zahlungsanbieter hat zu einer Online-Zahlung nachträglich etwas gemeldet. Sie möchten sehen, wie viel von der Zahlung noch da ist.
+
+<p><img src="images/user-money-payments-reported.de.jpg" width="280"></p>
+
+**Schritte**
+
+1. Öffnen Sie [Eingegangene Zahlungen](app:/money/payments). Unter **Sagen Sie, was das war** steht, was noch niemand erklärt hat.
+2. Tippen Sie auf **Alle Erstattungen, Rückbuchungen und Gebühren**, um jede Zahlung zu sehen, zu der der Anbieter etwas gemeldet hat, und tippen Sie auf eine davon.
+3. Lesen Sie, was bezahlt wurde, jede Meldung mit Tag und Betrag und was übrig bleibt.
+4. Tippen Sie auf **Sagen, was es war**, wie unter [Sagen, was eine Erstattung oder Rückbuchung war](help:user.money.payments.say-what) beschrieben.
+
+**Gut zu wissen**
+
+- Eine **Erstattung** ist Geld, das der Anbieter dem Kunden zurückgegeben hat. Bei einer **Rückbuchung über die Bank** hat der Kunde das Geld über seine Bank zurückverlangt: Bis die Bank entscheidet, zählt der Betrag als weg.
+- Eine fehlgeschlagene Erstattung oder eine gewonnene Rückbuchung ändert nichts: Die Zahlung gilt.
+- **Eine Gebühr des Zahlungsanbieters** sind Ihre Kosten. Sie mindert nicht, was der Kunde bezahlt hat.
+- Hat der Anbieter einen Betrag nicht gemeldet, sagt die Seite, dass der Rest nicht bekannt ist.
+
+**Siehe auch:** [Sagen, was eine Erstattung oder Rückbuchung war](help:user.money.payments.say-what) · [Der Zahlungsanbieter](help:user.money.payments.provider)
+
+<!-- anchor: user.money.payments.say-what -->
+### Sagen, was eine Erstattung oder Rückbuchung war
+
+**Zielgruppe:** Abrechnungsadministrator:in · Inhaber
+
+Sie möchten, dass jeder, der die Zahlung später öffnet, weiß, warum das Geld zurückging.
+
+<p><img src="images/user-money-payments-say-what.de.jpg" width="280"></p>
+
+**Schritte**
+
+1. Tippen Sie auf der Seite der Zahlung auf **Sagen, was es war**.
+2. Wählen Sie **Eine Gutschrift**, **Eine hier erfasste Erstattung**, **Eine Gebühr des Zahlungsanbieters** oder **Etwas anderes, in eigenen Worten**.
+3. Beantworten Sie **Schuldet der Kunde dieses Geld wieder?** Bei einer Gebühr wird das nicht gefragt.
+4. Tippen Sie auf **Speichern**.
+
+**Gut zu wissen**
+
+- **Ja, der Kunde schuldet es wieder** bewirkt allein noch nichts: keine Buchung, keine Rechnung, keine Nachricht. Um das Geld wieder zu verlangen, tippen Sie auf der Seite der Zahlung auf **Neue Rechnung schreiben**; ein Text für die Position steht daneben bereit.
+- Mit **Antwort ändern** können Sie Ihre Antwort jederzeit berichtigen. Frühere Antworten bleiben lesbar.
+- Kommt das Geld zurück und wird es später noch einmal abgezogen, werden Sie wieder gefragt. Verlieren Sie eine Rückbuchung, die Sie schon erklärt haben, bleibt Ihre Antwort stehen: Prüfen Sie dann, ob sie noch stimmt.
+- Kunden sehen die Erstattungen und Rückbuchungen ihrer eigenen Zahlungen und was übrig bleibt, nie Ihre Antwort.
+
+**Siehe auch:** [Erstattungen, Rückbuchungen und Gebühren](help:user.money.payments.reported)
 
 <!-- anchor: user.money.expenses.schedule -->
 ### Geplante Ausgaben

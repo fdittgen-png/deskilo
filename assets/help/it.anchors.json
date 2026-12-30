@@ -400,6 +400,8 @@
   "user.money.payments.methods": "Metodi e istruzioni di pagamento",
   "user.money.payments.provider": "Il fornitore di pagamento",
   "user.money.payments.credentials": "Credenziali del fornitore",
+  "user.money.payments.reported": "Rimborsi, contestazioni e commissioni",
+  "user.money.payments.say-what": "Dire che cos’era un rimborso o una contestazione",
   "user.money.expenses.schedule": "Spese programmate",
   "user.money.expenses.what": "Che cosa",
   "user.money.expenses.amount": "Importo",

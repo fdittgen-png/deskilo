@@ -27,6 +27,7 @@ declare
   v_minutes jsonb := '{}';
   v_from timestamptz;
   v_detail text;
+  v_why text;
 begin
   perform public.workspace_clock_hold(p_workspace_id);
   select * into c from public.workspace_clocks w where w.workspace_id = p_workspace_id for update;
@@ -82,6 +83,9 @@ begin
     -- Another run was met, or the server ends: nothing is said about the day, the next call makes it.
     if public.billing_run_collided(sqlstate) or public.maintenance_run_ends(sqlstate) then raise; end if;
     get stacked diagnostics v_code = returned_sqlstate, v_message = message_text, v_detail = pg_exception_detail;
+    if v_code = 'DKT06' and v_detail like '{%' then
+      v_why := v_detail::jsonb ->> 'own';
+    end if;
     if v_code = 'DKT06' and v_detail like '{%' and v_detail::jsonb ? 'job' then
       v_row := null; v_row.workspace_id := p_workspace_id; v_row.day := v_day; v_row.job := v_detail::jsonb ->> 'job'; v_row.place := 10 + (v_detail::jsonb ->> 'place')::integer;
       v_row.business_at := (v_detail::jsonb ->> 'at')::timestamptz; v_row.started_at := v_moved; v_code := v_detail::jsonb ->> 'code';
@@ -89,7 +93,7 @@ begin
     for i in 1 .. cardinality(v_ran) loop v_ran[i].outcome := 'taken_back'; end loop;
     if v_row.job is null then v_row.workspace_id := p_workspace_id; v_row.day := v_day; v_row.job := 'day'; v_row.place := 0;
       v_row.business_at := v_stands; v_row.started_at := v_moved; end if;
-    v_row.outcome := 'failed'; v_row.made := null; v_row.finished_at := clock_timestamp(); v_row.code := v_code; v_row.message := left(v_message, 300);
+    v_row.outcome := 'failed'; v_row.made := null; v_row.finished_at := clock_timestamp(); v_row.code := v_code; v_row.reason := v_why; v_row.message := left(v_message, 300);
     v_ran := v_ran || v_row;
   end;
   perform set_config('request.jwt.claims', v_claims, true), set_config('request.jwt.claim.sub', v_sub, true);
@@ -97,8 +101,8 @@ begin
   select coalesce(jsonb_object_agg(d.job, d.tries), '{}') into v_tries from public.workspace_clock_days d where d.workspace_id = p_workspace_id and d.day = v_day and d.counts;
   update public.workspace_clock_days d set counts = false
    where d.workspace_id = p_workspace_id and d.day = v_day and d.counts and (d.job = 'day' or d.job in (select r.job from unnest(v_ran) r));
-  insert into public.workspace_clock_days (workspace_id, day, job, place, business_at, started_at, finished_at, outcome, made, code, message, tries)
-  select r.workspace_id, r.day, r.job, r.place, r.business_at, r.started_at, r.finished_at, r.outcome, r.made, r.code, r.message,
+  insert into public.workspace_clock_days (workspace_id, day, job, place, business_at, started_at, finished_at, outcome, made, code, reason, message, tries)
+  select r.workspace_id, r.day, r.job, r.place, r.business_at, r.started_at, r.finished_at, r.outcome, r.made, r.code, r.reason, r.message,
          1 + coalesce((v_tries ->> r.job)::integer, 0) from unnest(v_ran) r;
   perform set_config('deskilo.clock', '', true);
 end

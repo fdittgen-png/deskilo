@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'payment_claims.dart';
-import 'payment_intent.dart';
 import 'payment_provider.dart';
 import 'payment_test_check.dart';
+import 'reported_payment.dart';
 import 'settlement_fetch.dart';
+
+// what the port answers with
+export 'reported_payment.dart';
 
 /// #2591 — online payments: the attempts, which providers the workspace
 /// can charge with, the owner's credentials, and starting a checkout.
@@ -16,6 +19,21 @@ abstract interface class PaymentGatewayRepository {
   /// first. The server selects them, so the answer stays small however many
   /// payments there are.
   Future<List<PaymentIntent>> fetchReversalsAwaitingReview(String workspaceId);
+
+  /// The payments of [workspaceId] with a refund, a dispute or a fee nobody has explained yet; a server that does not
+  /// keep the single records answers the reversed payments, as [fetchReversalsAwaitingReview] does.
+  Future<WaitingReports> fetchWaitingReports(String workspaceId);
+
+  /// The payments of [workspaceId] their provider reported something about, the last 200, newest first; none from a
+  /// server that does not keep the records.
+  Future<List<ReportedPayment>> fetchPaymentReports(String workspaceId);
+
+  /// One payment with its records; null where the reader may not see it or the server does not keep them.
+  Future<ReportedPayment?> fetchPaymentReport(String workspaceId, String intentId);
+
+  /// Says of [record] what it was and answers its payment as it is now. Nothing is booked. Refused with DKW02 when the
+  /// provider changed the record after it was read.
+  Future<ReportedPayment> sayWhatItWas(PaymentAdjustment record, AdjustmentStatement statement);
 
   /// #3925 — marks a payment the provider reversed as looked at by someone
   /// who sees the finances (RPC `review_payment_reversal_v1`); refused for

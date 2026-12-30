@@ -44,6 +44,7 @@ import 'money/demo_member_account_commands.dart';
 import 'money/demo_member_account_queries.dart';
 import 'money/demo_money_seeds.dart';
 import 'money/demo_payment_gateway_repository.dart';
+import 'money/demo_payment_reports.dart';
 import 'money/demo_report_template_repository.dart';
 import 'money/demo_standalone_invoice_commands.dart';
 import 'money/demo_tax_reporting_repository.dart';
@@ -477,6 +478,9 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
 
   /// Online-payment attempts the fake reports for the export (#395).
   final paymentIntents = <PaymentIntent>[];
+
+  /// The refunds, disputes and fees the provider reported about them.
+  final paymentReports = <DemoPaymentReport>[];
 
   /// #828 — the distributions filed; [repartitionPolicyConfigured] makes
   /// them land pending (no ledger rows until a decision), else the

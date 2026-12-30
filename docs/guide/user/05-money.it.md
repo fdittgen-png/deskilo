@@ -86,6 +86,7 @@ Vuole saldare il Suo saldo e sapere come lo spazio si aspetta di ricevere il den
 - Le istruzioni compaiono solo finché c'è qualcosa da pagare e solo se lo spazio le ha configurate. Se non c'è nulla, chieda al Suo amministratore come pagare.
 - Un pagamento online non ancora confermato dal fornitore appare come **Pagamento online in sospeso**: il saldo continua a mostrare quanto è dovuto fino alla conferma.
 - Sotto **Richieste** può anche inviare una spesa, chiedere **Richiedi mezze giornate extra** oppure, se il Suo piano funziona a pacchetti, **Acquista un pacchetto**.
+- Se in seguito il fornitore di pagamenti segnala un rimborso o una contestazione del Suo pagamento online, il conto del mese del pagamento lo indica. Lo tocchi per leggere quanto è tornato indietro e quanto resta.
 
 **Vedi anche:** [Registrare un pagamento](help:user.money.payments.record) · [Inviare una spesa](help:user.money.expense)
 

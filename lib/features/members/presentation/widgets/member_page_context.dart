@@ -7,64 +7,51 @@ import '../../../../core/links/open_outside.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/booking_policies.dart';
 import '../../../workspace/domain/member.dart';
-import '../../../workspace/domain/workspace_feature.dart';
-import '../../../workspace/domain/workspace_permission.dart';
+import '../../../workspace/domain/member_actions.dart';
+import '../../../workspace/presentation/member_admin/member_action_look.dart';
 
 /// What the page's tiles read, gathered once by the page's build.
 class MemberPageContext {
-  const MemberPageContext({
+  MemberPageContext({
     required this.context,
     required this.ref,
-    required this.member,
+    required this.facts,
     required this.name,
     required this.l10n,
-    required this.me,
-    required this.features,
-    required this.perms,
     required this.email,
     required this.policies,
-    required this.isSelf,
-    required this.active,
-    required this.pending,
-    required this.canAdmin,
-    required this.isOwner,
     required this.onWhatsapp,
-    required this.canMessage,
-    required this.servicesOn,
-    required this.reportsOn,
-    required this.kioskOn,
-    required this.coOwnerOn,
-    required this.levelOn,
-    required this.rolesOn,
-    required this.negotiationVisible,
-  });
+  }) : _offered = {...memberActionsOn(MemberActionSurface.page, facts)};
 
   final BuildContext context;
   final WidgetRef ref;
-  final Member member;
+
+  /// Who looks at whom, with which rights and switches: the same facts the sheet of the members' list decides on.
+  final MemberActionFacts facts;
   final String name;
   final AppLocalizations l10n;
-  final Member? me;
-  final Set<WorkspaceFeature> features;
-  final Set<WorkspacePermission> perms;
   final String email;
   final BookingPolicies policies;
-  final bool isSelf;
-  final bool active;
-  final bool pending;
-  final bool canAdmin;
-  final bool isOwner;
 
   /// Goes on in WhatsApp with the member; null without a number, or where the business switched WhatsApp off.
   final VoidCallback? onWhatsapp;
-  final bool canMessage;
-  final bool servicesOn;
-  final bool reportsOn;
-  final bool kioskOn;
-  final bool coOwnerOn;
-  final bool levelOn;
-  final bool rolesOn;
-  final bool negotiationVisible;
+  final Set<MemberAction> _offered;
+
+  Member get member => facts.member;
+  bool get isSelf => facts.isSelf;
+  bool get active => facts.active;
+  bool get canAdmin => facts.administers;
+  bool get isOwner => facts.isOwner;
+
+  /// Whether the page offers [action].
+  bool offers(MemberAction action) => _offered.contains(action);
+
+  /// How a message to the member is written from here; null where the page does not offer it.
+  MemberActionLook? get message => look(MemberAction.message);
+
+  /// The icon, the words and the command of [action]; null where the page does not offer it.
+  MemberActionLook? look(MemberAction action) =>
+      offers(action) ? memberActionLook(context, ref, action, member: member, name: name) : null;
 
   /// Opens [uri] with the platform; a refusal is traced without the address, and told.
   Future<void> launch(Uri uri) => openOutside(context, ref, uri, domain: 'members');

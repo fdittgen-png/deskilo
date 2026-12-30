@@ -82,7 +82,7 @@ begin
      +(select count(*) from bill where net is null),0),
    -- an event without an hour is a task of its whole day, and stands before the hours of that day
    'next',(select jsonb_build_object('id',id,'label',label,'day',day,'at_time',at_time,'minutes',minutes,'worker',worker)
-     from entry where kind='Event' and done_on is null and case when at_time is null then day>=today else at_time>=now() end
+     from entry where kind='Event' and done_on is null and case when at_time is null then day>=today else at_time>=(select public.business_now(w)) end
      order by day,at_time nulls first,id limit 1))
   ||case when buys then jsonb_build_object('cost_budget',round(p.cost_budget*minor),'cost',c.net,'costs_with_vat',c.with_vat,
    'margin',case when c.with_vat=0 then s.done+o.invoiced-c.net end,

@@ -121,6 +121,18 @@ Deno.test("lists Stripe refuses for good: what the event itself says is kept", a
   assertEquals(g.rpcCalls.map((c) => c.args.p_reason), ["charge.refunded 5.00 EUR"]);
 });
 
+Deno.test("no read of Stripe waits without end: the session's has the time limit of the lists'", async () => {
+  const s = stripe({ sessions: [{ id: "cs_1" }], disputes: [dispute()] });
+  const without: string[] = [];
+  const watched = ((input: string, init?: RequestInit) => {
+    if (!(init?.signal instanceof AbortSignal)) without.push(new URL(input).pathname);
+    return s.fetchFn(input, init);
+  }) as unknown as typeof fetch;
+  assertEquals(await run(books(), opened(), { ...s, fetchFn: watched }), 200);
+  assertEquals(s.asked.length, 3);
+  assertEquals(without, []);
+});
+
 Deno.test("a passing failure asks for a redelivery and keeps nothing", async () => {
   for (const s of [stripe({ refunds: 503 }), stripe({ disputes: 429 }), stripe({ sessions: 503 })]) {
     const f = books();

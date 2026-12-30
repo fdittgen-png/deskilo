@@ -10,7 +10,7 @@ AS $function$
          || jsonb_build_object('market', x.market, 'purchased_on', x.day)
     from public.session_entitlements e,
          lateral (select upper(coalesce(nullif(i.parties #>> '{seller,country}', ''), w.country_code, '')) as market,
-                         (p_pp.created_datetime at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date as day
+                         (coalesce(p_pp.happened_at, p_pp.created_datetime) at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date as day
                     from public.invoices i join public.workspaces w on w.id = i.workspace_id
                    where i.id = p_pp.invoice_id) x
    where e.id = p_pp.entitlement_id

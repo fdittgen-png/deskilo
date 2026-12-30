@@ -182,7 +182,8 @@ class _OwnersClockState extends ConsumerState<_OwnersClock> {
             key: const ValueKey('system-date-stopped'),
             style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),
-          if (stopped.code case final code?) Text(l10n.systemDateCode(code)),
+          if (stoppedDayText(l10n, stopped) case final why?) Text(why, key: const ValueKey('system-date-why')),
+          if (stoppedDayCodes(stopped) case final codes?) Text(l10n.systemDateCode(codes)),
         ],
         const SizedBox(height: AppSpacing.sm),
         FilledButton(
@@ -261,6 +262,7 @@ class _OwnersClockState extends ConsumerState<_OwnersClock> {
             : l10n.systemDateWillNone,
         key: const ValueKey('system-date-will'),
       ),
+      if (days < 0) Text(l10n.systemDateWillBefore, key: const ValueKey('system-date-before')),
       Text(l10n.systemDateWillStay),
       Text(l10n.systemDateWillKeep),
       const SizedBox(height: AppSpacing.md),

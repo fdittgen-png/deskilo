@@ -38,7 +38,7 @@ begin
   if v_currency is null or btrim(v_currency) = '' then
     raise exception 'the workspace has no currency' using errcode = '22023';
   end if;
-  v_now_month := to_char(now() at time zone v_tz, 'YYYY-MM');
+  v_now_month := to_char(public.business_now(p_workspace_id) at time zone v_tz, 'YYYY-MM');
   -- [local midnight of the first month, local midnight after the last).
   v_start := to_date(p_from, 'YYYY-MM')::timestamp at time zone v_tz;
   v_end := (to_date(p_to, 'YYYY-MM') + interval '1 month')::timestamp
@@ -48,7 +48,7 @@ begin
          coalesce(-sum(i.total_cents) filter (where i.total_cents < 0), 0),
          count(*) filter (where i.total_cents > 0),
          bool_or(upper(coalesce(i.currency, v_currency)) <> upper(v_currency)),
-         max(i.modified_datetime)
+         case when public.workspace_was_dated(p_workspace_id) then max(i.issued_at) else max(i.modified_datetime) end
     into v_invoiced, v_credit_notes, v_invoices, v_mixed, v_last
     from public.invoices i
    where i.workspace_id = p_workspace_id and i.voided_at is null
@@ -57,7 +57,7 @@ begin
   select coalesce(sum(mp.amount_cents), 0), count(*),
          coalesce(v_mixed, false)
            or coalesce(bool_or(upper(coalesce(i.currency, v_currency)) <> upper(v_currency)), false),
-         greatest(v_last, max(mp.modified_datetime))
+         greatest(v_last, case when public.workspace_was_dated(p_workspace_id) then max(mp.matched_at) else max(mp.modified_datetime) end)
     into v_collected, v_matches, v_mixed, v_last
     from public.invoice_match_payments mp
     left join public.invoices i on i.id = mp.invoice_id
@@ -85,6 +85,6 @@ begin
     'quality', to_jsonb(v_quality),
     'reasons', to_jsonb(v_reasons),
     'last_change_at', v_last,
-    'computed_at', now()) || public.kpi_till_figures(p_workspace_id, v_start, v_end, v_currency);
+    'computed_at', public.business_now(p_workspace_id)) || public.kpi_till_figures(p_workspace_id, v_start, v_end, v_currency);
 end
 $function$

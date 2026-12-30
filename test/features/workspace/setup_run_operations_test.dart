@@ -197,6 +197,27 @@ void main() {
       _oneColumn(tester);
     });
 
+    testWidgets('no owner and no co-owner is offered, also not one who is only named', (tester) async {
+      final r = repo();
+      for (final (id, owner, coOwner) in [
+        ('other-owner', true, CoOwnerStatus.none),
+        ('co-owner', false, CoOwnerStatus.active),
+        ('named', false, CoOwnerStatus.passive),
+      ]) {
+        r.otherMembers.add(
+          r.otherMembers.first.copyWith(id: id, userId: 'user-$id', isOwner: owner, coOwner: coOwner),
+        );
+        r.memberEmails[id] = '$id@example.org';
+      }
+      await _pump(tester, 'kiosk', r);
+      await tester.tap(find.byKey(const ValueKey('setup-kiosk-pick')));
+      await tester.pumpAndSettle();
+      expect(find.text('tablet@example.org'), findsWidgets);
+      for (final id in ['other-owner', 'co-owner', 'named']) {
+        expect(find.text('$id@example.org'), findsNothing, reason: id);
+      }
+    });
+
     testWidgets('the badge switch writes the NFC feature', (tester) async {
       final r = repo();
       await _pump(tester, 'kiosk', r);

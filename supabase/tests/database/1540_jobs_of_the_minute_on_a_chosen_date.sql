@@ -61,7 +61,7 @@ select is(pg_temp.states(2), 'booked booked booked', 'by its own time no class i
 -- a week forward: the class of day two cannot be closed
 select matches(pg_temp.sets((now() at time zone 'Europe/Paris')::date + 3 + time '09:00'), '"days_left": 7', 'seven days are to be run through');
 create trigger breaks before update on public.session_bookings for each row when (new.id = '15380000-0000-4000-8000-000000000522') execute function pg_temp.breaks();
-select is((pg_temp.runs() -> 'stopped') - 'day', '{"job": "deskilo-session-attendance", "code": "DKT06"}', 'a job of the minute that fails stops the day and is named');
+select is((pg_temp.runs() -> 'stopped') - 'day', '{"job": "deskilo-session-attendance", "code": "DKT06", "reason": "P0001"}', 'a job of the minute that fails stops the day and is named, with its own code beside');
 select is(pg_temp.states(2) || ' ' || (select (stands_at = pg_temp.day_(2, '09:00')) || ' ' || (jobs_at = stands_at) from public.workspace_clocks), 'no_show booked booked true true', 'the business stands where the last whole day ended');
 select matches(pg_temp.lines(), '3 deskilo-session-attendance failed - DKT06$', 'the day has the failure in its record');
 drop trigger breaks on public.session_bookings;
