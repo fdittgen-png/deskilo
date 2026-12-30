@@ -79,7 +79,8 @@ List<Widget> _memberManagedTiles(MemberPageContext c) {
   final ref = c.ref;
   final member = c.member;
   final l10n = c.l10n;
-  if (!(member.isManaged && c.canAdmin)) return <Widget>[];
+  // a customer has no profile to hand over: "Make a member" on this page gives them one first
+  if (!(member.isManaged && c.canAdmin) || member.isOnlyCustomer) return <Widget>[];
   final identity =
       ref.watch(managedIdentityProvider(member.id)).value?.identity ??
       PersonalInfo.empty;
