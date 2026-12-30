@@ -204,6 +204,10 @@ class DemoInvoiceCommands implements InvoiceCommands {
       voidedAt: _m.clock(),
       voidedByName: demoActorOf(_m),
     );
+    // the invoices a collective invoice took stand for themselves again
+    for (final (at, invoice) in _m.invoices.indexed) {
+      if (invoice.settledByInvoiceId == invoiceId) _m.invoices[at] = invoice.copyWith(settledByInvoiceId: null);
+    }
   }
 
   @override

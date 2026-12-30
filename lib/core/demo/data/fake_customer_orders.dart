@@ -680,7 +680,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     o
       ..deposit = depositOf(o.quoteId)
       ..abroadOf = ((r) => _abroadOf(o, r))
-      ..prepaid = deposits?.json(_spaceOf(o), o),
+      ..prepaid = deposits?.json(_spaceOf(o), o)
+      ..invoiced = deposits?.invoiceJson(o),
     currency: currency,
     referenceOf: _referenceOf,
     goods: _goods(o),

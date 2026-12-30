@@ -49,6 +49,10 @@ class DemoOrderRow {
   /// What the space's money says of the payments and deposits of this order, read anew at each view; null without a money.
   Map<String, Object?>? prepaid;
 
+  /// What the space's money says of the order's invoice, read anew at each view; null where the money does not hold that
+  /// invoice, whose figures are then those a seed set.
+  Map<String, Object?>? invoiced;
+
   /// #4880 -- the invoice draft prepared in the space's money, and the digest a changed total is reviewed against.
   String? draft;
 
@@ -56,12 +60,11 @@ class DemoOrderRow {
   int? draftRevision;
   String digest = '';
 
-  /// What was paid on the order's invoice, in minor units: the Demo follows no payment of an invoice, so only a seed
-  /// sets it.
+  /// What was paid on an order's invoice that the space's money does not hold, in minor units; only a seed sets it.
   int paidMinor = 0;
 
-  /// What credit notes that stand took off the order's invoice, in minor units, and whether that invoice was cancelled;
-  /// only a seed sets them, as [paidMinor].
+  /// What credit notes that stand took off such an invoice, in minor units, and whether it was cancelled; only a seed
+  /// sets them, as [paidMinor].
   int creditedMinor = 0;
 
   /// What of the order's invoice was given up after a part was paid, in minor units; only a seed sets it.
@@ -75,9 +78,10 @@ class DemoOrderRow {
   final Map<String, DateTime> shipDates = {};
   int shipVersion = 0;
 
-  /// The payment of the order's invoice, as the server answers it: none without an invoice; with one, what was paid
-  /// ([paidMinor], never above what is owed) and what is still open of the total of the revision in force, less its
-  /// credit notes. A cancelled invoice counts for nothing. The advances are said beside it.
+  /// The payment of the order's invoice, as the server answers it: none without an invoice; with one, what the money says
+  /// of it ([invoiced]), else what a seed set: what was paid ([paidMinor], never above what is owed) and what is still open
+  /// of the total of the revision in force, less its credit notes. A cancelled invoice counts for nothing. The advances are
+  /// said beside it.
   Map<String, Object?> get paymentJson => {..._invoicePaymentJson, ..._advancesJson, ...?prepaid};
 
   /// What the confirmed payments recorded before the invoice still hold, and what awaits its confirmation.
@@ -97,6 +101,7 @@ class DemoOrderRow {
   Map<String, Object?> get _invoicePaymentJson {
     final i = invoice;
     if (i == null) return {'state': 'none', 'invoice_id': null, 'paid_minor': 0, 'open_minor': 0, 'given_up_minor': 0};
+    if (invoiced case final said?) return said;
     final total = totalInForce;
     final owed = invoiceVoided ? 0 : total - creditedMinor.clamp(0, total);
     final paid = paidMinor.clamp(0, owed);
@@ -296,7 +301,7 @@ CustomerOrder demoOrderView(
       !goods.allLeft &&
       o.revisions.any((r) => r.confirmed && !r.superseded && r.lines.any((l) => l.supply == 'goods')),
   'delivery': demoOrderDeliveryJson(goods.delivery),
-  // as the server reads it from the invoice: the Demo's orders follow no payment of their invoice
+  // as the server reads it from the invoice, or from the collective invoice that took it
   'payment': o.paymentJson,
   // the seller's ship day, moved without a revision, and whether goods are left past their day
   'ship_confirmed_on': switch (o.shipDates[demoOrderShipKey]) {
