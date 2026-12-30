@@ -2,7 +2,6 @@
 //
 // Which calls say the date in view: those made with a test business selected, never those with a real one.
 import 'package:deskilo/core/backend/business_date_gate.dart';
-import 'package:deskilo/core/backend/context_client_providers.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/time/clock_doubt.dart';
 import 'package:deskilo/core/trace/guarded.dart';
@@ -55,8 +54,7 @@ void main() {
         myWorkspacesProvider.overrideWith((ref) async => [_real, _test('a'), _test('b')]),
         currentWorkspaceProvider.overrideWith((ref) async => selected),
       ],
-    );
-    container.listen(clockHeaderProvider, (_, _) {});
+    )..listen(clockHeaderProvider, (_, _) {});
     addTearDown(container.dispose);
     addTearDown(client.dispose);
   });
