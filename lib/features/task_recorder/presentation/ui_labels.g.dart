@@ -15574,6 +15574,7 @@ Map<String, _Getter> _part21() => {
   'helpHintEditorTopic': (l) => l.helpHintEditorTopic,
   'helpHintMoney': (l) => l.helpHintMoney,
   'helpHintMoneyDocuments': (l) => l.helpHintMoneyDocuments,
+  'helpTopicCardSales': (l) => l.helpTopicCardSales,
   'helpTopicScheduledExpenses': (l) => l.helpTopicScheduledExpenses,
   'hmrcBox5': (l) => l.hmrcBox5,
   'hmrcRefusalFraudHeadersMissing': (l) => l.hmrcRefusalFraudHeadersMissing,

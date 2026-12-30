@@ -1,5 +1,6 @@
 {
   "@@locale": "es",
+  "helpTopicCardSales": "Ventas con tarjeta de la caja",
   "bankTillCardsTitle": "Ventas con tarjeta de la caja",
   "bankTillCardsBody": "Elija los días cuyas ventas con tarjeta pagó el banco con este movimiento. Nada se cuenta dos veces como ingreso.",
   "bankTillCardsDay": "Ventas con tarjeta {till}, {day}",

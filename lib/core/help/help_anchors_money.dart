@@ -10,6 +10,9 @@ abstract final class MoneyHelpAnchor {
   /// #5136 -- the movements of a statement and what each can become.
   static const moneyBankLines = 'user.money.bank.lines';
 
+  /// The card sales of the till, and the movement of the bank that pays them.
+  static const moneyBankCards = 'user.money.bank.cards';
+
   /// #4512 — the categories an expense is filed under; #4522 — the payment-term profiles; #4529 — the service categories: all kept on the Master data page.
   static const moneyExpenseCategories = 'user.money.expense.categories';
   static const moneyPaymentTermProfiles = 'user.money.payment.term.profiles';

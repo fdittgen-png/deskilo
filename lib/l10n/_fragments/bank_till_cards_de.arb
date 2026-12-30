@@ -1,5 +1,6 @@
 {
   "@@locale": "de",
+  "helpTopicCardSales": "Kartenumsätze der Kasse",
   "bankTillCardsTitle": "Kartenumsätze der Kasse",
   "bankTillCardsBody": "Wählen Sie die Tage, deren Kartenumsätze die Bank mit dieser Bewegung bezahlt hat. Nichts wird ein zweites Mal als Ertrag gezählt.",
   "bankTillCardsDay": "Kartenumsatz {till}, {day}",

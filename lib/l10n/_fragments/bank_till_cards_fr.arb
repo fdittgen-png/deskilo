@@ -1,5 +1,6 @@
 {
   "@@locale": "fr",
+  "helpTopicCardSales": "Ventes par carte de la caisse",
   "bankTillCardsTitle": "Ventes par carte de la caisse",
   "bankTillCardsBody": "Choisissez les jours dont la banque a versé les ventes par carte avec ce mouvement. Rien n’est compté deux fois comme produit.",
   "bankTillCardsDay": "Ventes par carte {till}, {day}",

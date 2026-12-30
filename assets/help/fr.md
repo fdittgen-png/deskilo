@@ -3530,6 +3530,7 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 18. Argent sorti pour une facture qui ne peut pas encore être payée : touchez le mouvement. DesKilo nomme la facture de ce fournisseur pour le même montant et dit pourquoi elle attend, par exemple *FN-9, 49,90 €, est bloquée : elle diffère des marchandises acceptées*. Touchez **Ouvrir la facture** pour la lire. Débloquez-la, approuvez-la ou complétez-la dans [Achats](app:/money/purchases), puis confirmez le paiement ici. **Saisir la facture du fournisseur** sert pour une facture que vous n'avez pas encore saisie.
 19. Argent sorti pour une facture juste et payée : enregistrez-la depuis le mouvement avec **Saisir la facture du fournisseur**, ou ouvrez le mouvement depuis lequel elle a été saisie, puis touchez **La facture est juste et payée · 793,43 €**. La facture est approuvée et le mouvement en est rapproché. Le bouton est là quand vous pouvez approuver cette facture et que la facture a sa date, la devise du mouvement et exactement le montant qui en reste. Sinon, DesKilo dit pourquoi, par exemple *La facture est plus élevée de 10,00 €.* ou *En attente de : Marc, pour approuver la facture*. Si quelqu'un modifie la facture entre-temps, rien n'est approuvé et vous voyez la facture telle qu'elle est maintenant.
 20. Des espèces d'une caisse que quelqu'un a déposées à la banque : touchez le mouvement. **Des espèces d'une caisse ?** liste les clôtures des caisses dont les espèces ne sont pas encore arrivées, chacune avec sa caisse, son jour et son montant. Celle qui convient porte **Suggestion : le montant et le jour correspondent** ; touchez-la, ou une autre. Si aucune ne se détache, touchez **Pas une facture** et **Des espèces d'une caisse sont arrivées** pour les voir toutes. Un mouvement peut apporter les espèces de plusieurs clôtures, et une clôture peut arriver en plusieurs mouvements. Ce qui reste du mouvement ne peut être enregistré qu'avec **Enregistrer le reste en produit**. Touchez de nouveau le mouvement, puis **Annuler le rapprochement avec la caisse** pour revenir en arrière.
+21. Ce que la banque a versé pour les ventes par carte de la caisse : touchez le mouvement, choisissez les jours qu'il paie et touchez **Marquer ces jours comme payés**. Tout le chemin, avec les frais de la banque et un reste à venir, est décrit sous [Ventes par carte de la caisse](help:user.money.bank.cards).
 
 Des frais bancaires, la catégorie est déjà choisie :
 
@@ -3575,6 +3576,32 @@ Un versement de cartes avec les frais que la banque a retenus :
 - Le mouvement d'un remboursement n'enregistre rien de nouveau non plus : le remboursement est déjà enregistré sur l'avoir, et lui-même, ou l'une de ses parts, doit être confirmé pour ce montant. L'annulation rouvre le mouvement avec une raison ; le remboursement reste.
 - Payer une facture ou annuler ce paiement demande **Enregistrer les paiements aux membres** ; rapprocher l'argent reçu ou enregistrer le paiement d'un client demande **Émettre les factures et rapprocher les paiements**. Comptabiliser ou annuler une charge demande aussi **Enregistrer les paiements aux membres** ; un produit et les frais retenus d'un versement demandent **Émettre les factures et rapprocher les paiements**. Seul un mouvement dans la monnaie de votre entreprise peut être comptabilisé en charge ou en produit.
 - Le remboursement d'un fournisseur prend le plus petit des deux montants : ce qui reste du mouvement ou ce qui reste de l'avoir. Un mouvement plus grand reste ouvert avec le reste, pour un autre avoir du même fournisseur. Aucune charge ni TVA n'est comptabilisée : l'avoir l'a déjà fait. Pour revenir en arrière, touchez le mouvement, puis **Annuler le remboursement** si une partie est encore ouverte, et dites pourquoi : le fournisseur doit de nouveau le montant. Dans une période comptable clôturée, ni l'un ni l'autre n'est possible. Les deux demandent **Enregistrer les paiements aux membres**.
+
+### Ventes par carte de la caisse
+
+**Public:** Administrateur·rice · Propriétaire
+
+La banque de votre terminal verse les ventes par carte quelques jours plus tard, souvent plusieurs jours à la fois et moins ses frais. Les ventes comptent déjà comme produit le jour où elles ont été faites. Ici, vous dites seulement quels jours un versement de la banque paie : rien ne compte deux fois.
+
+**Étapes**
+
+1. Clôturez d'abord la caisse de chaque jour : un jour n'est proposé qu'une fois clôturé.
+2. Ouvrez [Relevés bancaires](app:/money/bank) et touchez le mouvement de la banque. Si son montant est exactement celui de certains jours, **Ventes par carte de la caisse** s'ouvre de lui-même avec ces jours choisis. Sinon, touchez **Pas une facture**, puis **Ventes par carte de la caisse**. Dans une fenêtre large, les jours qui conviennent se trouvent à côté du mouvement.
+3. Cochez les jours que ce mouvement paie. En dessous figurent ce que vous avez choisi et ce que la banque a versé.
+4. Si la banque a versé moins, dites à quoi correspond la différence. **La banque a retenu 4,37 € de frais** la comptabilise en **Frais bancaires**. **Le reste de 4,37 € doit encore arriver** la laisse ouverte sur le dernier jour, pour un mouvement suivant.
+5. Touchez **Marquer ces jours comme payés**.
+
+<!-- image: user-money-bank-cards -->
+
+**Bon à savoir**
+
+- Un exemple : 420,00 € samedi et 310,00 € dimanche ont été payés par carte, et lundi la banque verse 725,63 €. Choisissez les deux jours et les frais de 4,37 €. Les deux jours sont réglés, les frais sont une charge, et vos ventes restent telles quelles.
+- L'argent rendu sur une carte est retiré du jour où vous l'avez rendu. Un jour avec plus de remboursements que de ventes figure dans la liste en dessous de zéro : cochez-le avec les autres jours du même versement.
+- Si la banque a versé plus que les jours choisis, choisissez un autre jour. DesKilo ne comptabilise jamais la différence de lui-même.
+- **Pour annuler**, touchez de nouveau le mouvement, indiquez une raison et touchez **Annuler cette affectation**. Le mouvement et ses jours sont de nouveau ouverts, et les frais sont retirés. Ce n'est pas possible dans une période close de la comptabilité.
+- **Avez-vous déjà comptabilisé un tel versement en « Intérêts ou autre produit » ?** Alors la vente compte deux fois. Annulez d'abord cette écriture : touchez le mouvement, puis le symbole d'annulation à côté de l'écriture. Choisissez ensuite les jours ici.
+- Quand la banque n'a pas payé un jour au bout de dix jours, **La période est-elle juste ?** le signale. Les paramètres de l'espace permettent de changer ce nombre de jours, et jusqu'où remontent les jours proposés.
+- Il faut le droit **Émettre les factures et rapprocher les paiements**. Si deux personnes affectent le même mouvement en même temps, il n'est payé qu'une fois.
 
 ### Catalogue des abonnements et carnets
 

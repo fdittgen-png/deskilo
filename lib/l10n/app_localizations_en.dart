@@ -28107,6 +28107,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get helpTopicBookingLimits => 'Booking limits';
 
   @override
+  String get helpTopicCardSales => 'Card sales of the till';
+
+  @override
   String get helpTopicDeployment => 'Deploying';
 
   @override

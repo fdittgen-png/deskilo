@@ -18005,6 +18005,7 @@ const Set<String> uiLabelKeys = {
   'helpTopicAlreadyHere',
   'helpTopicBilling',
   'helpTopicBookingLimits',
+  'helpTopicCardSales',
   'helpTopicDeployment',
   'helpTopicDocumentLibrary',
   'helpTopicEinvoice',

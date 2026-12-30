@@ -37602,6 +37602,10 @@
   "@helpTopicBookingLimits": {
     "description": "Shown as the topic of a help symbol in availability policies (workspace)."
   },
+  "helpTopicCardSales": "Card sales of the till",
+  "@helpTopicCardSales": {
+    "description": "Topic of the help symbol on the page of the card sales of the till: the heading of its guide section"
+  },
   "helpTopicDeployment": "Deploying",
   "@helpTopicDeployment": {
     "description": "Guide-heading needle for the deployment help symbols (#1022)"

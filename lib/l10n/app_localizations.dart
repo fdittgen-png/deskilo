@@ -42947,6 +42947,12 @@ abstract class AppLocalizations {
   /// **'Booking limits'**
   String get helpTopicBookingLimits;
 
+  /// Topic of the help symbol on the page of the card sales of the till: the heading of its guide section
+  ///
+  /// In en, this message translates to:
+  /// **'Card sales of the till'**
+  String get helpTopicCardSales;
+
   /// Guide-heading needle for the deployment help symbols (#1022)
   ///
   /// In en, this message translates to:

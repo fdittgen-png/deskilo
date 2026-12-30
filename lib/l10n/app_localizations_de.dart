@@ -28388,6 +28388,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get helpTopicBookingLimits => 'Buchungsgrenzen';
 
   @override
+  String get helpTopicCardSales => 'Kartenumsätze der Kasse';
+
+  @override
   String get helpTopicDeployment => 'Deployen';
 
   @override

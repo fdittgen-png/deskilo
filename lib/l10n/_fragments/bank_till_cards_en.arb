@@ -1,5 +1,9 @@
 {
   "@@locale": "en",
+  "helpTopicCardSales": "Card sales of the till",
+  "@helpTopicCardSales": {
+    "description": "Topic of the help symbol on the page of the card sales of the till: the heading of its guide section"
+  },
   "bankTillCardsTitle": "Card sales of the till",
   "@bankTillCardsTitle": {
     "description": "Title of the page that asks which days of card sales a bank movement paid."

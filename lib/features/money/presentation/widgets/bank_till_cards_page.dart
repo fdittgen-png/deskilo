@@ -7,6 +7,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../../../core/help/help_anchors_money.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
@@ -182,6 +184,7 @@ class _BankTillCardsState extends State<_BankTillCards> with BankReviewSending<_
     final idle = sending == BankSending.no;
     return TaskChoice(
       title: l10n.bankTillCardsTitle,
+      help: HelpDot(l10n.helpTopicCardSales, anchor: MoneyHelpAnchor.moneyBankCards),
       content: Column(
         key: const ValueKey('bank-cards'),
         crossAxisAlignment: CrossAxisAlignment.stretch,
