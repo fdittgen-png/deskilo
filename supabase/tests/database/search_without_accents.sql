@@ -190,7 +190,7 @@ end $setup$;
 update public.public_workspace_cards set search_text = 'Pézenas 5784 1 allée des Érables', updated_at = '2026-02-03 04:05:06+00'
  where workspace_id = pg_temp.u(102);
 -- a card of before is given its fold by the migration's own text
--- BEGIN UPGRADE 1554_search_without_accents.sql
+-- BEGIN UPGRADE 1555_search_without_accents.sql
 update public.public_workspace_cards set search_text = public.public_card_search_text(search_text);
 -- END UPGRADE
 select is(pg_temp.cards('%pezenas%') || '|' || pg_temp.cards('%allee des erables%'), 'Pézenas 5784|Pézenas 5784',

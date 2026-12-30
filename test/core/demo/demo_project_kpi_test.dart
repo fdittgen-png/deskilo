@@ -42,7 +42,7 @@ void main() {
     await desk.project('p-2', 'Logo');
     await desk.work('a', 'p-1', '2026-04-30', {'minutes': 600});
     await desk.work('b', 'p-1', '2026-05-04', {'minutes': 90});
-    await desk.work('c', 'p-2', '2026-05-13', {'minutes': 120, 'billable': false});
+    await desk.work('c', 'p-2', '2026-05-13', {'minutes': 120, 'billable': false, 'sell': null});
     await desk.work('d', 'p-2', '2026-05-12', {'minutes': 30, 'supplier': 's-1'});
     await desk.work('e', 'p-1', '2026-05-14', {'minutes': 480});
     final may = await desk.ask(demoProjectFigureOps.hours, '2026-05', '2026-05');

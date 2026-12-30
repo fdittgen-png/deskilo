@@ -218,14 +218,23 @@ class DemoProjectMilestones {
     final before = rows.where((m) => m['id'] == e['milestone']).firstOrNull;
     final hour = e['kind'] == 'Time';
     var bills = billed;
+    // the price of the milestone it stands under afterwards
+    Object? priced;
     if (e['milestone'] == next) {
+      priced = before?['amount'];
       if (extra != null && before?['amount'] != null) bills = _bills(before!, e['kind'], extra);
       if (bills == billed) return true;
     } else {
       // an hour a price included is billed again when it leaves
       bills = billed || hour && before?['amount'] != null;
       final to = next == null ? null : _named(project['id'], next);
-      if (hour && to?['amount'] != null) bills = _bills(to!, e['kind'], extra);
+      priced = to?['amount'];
+      if (hour && priced != null) bills = _bills(to!, e['kind'], extra);
+    }
+    if (bills && hour && e['sell'] == null) {
+      // on top of a milestone's price it needs one of its own; elsewhere it stays as it is
+      if (priced != null) throw demoProjectRefused('sell', 'missing');
+      bills = false;
     }
     final state = business.stateOf(e);
     if (!const [demoEntryReady, demoEntryNotBillable].contains(state)) {

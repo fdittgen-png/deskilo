@@ -12,10 +12,10 @@ $$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
-       'sending1555' || n || '@example.test', '', now(), now(), now()
+       'sending1556' || n || '@example.test', '', now(), now(), now()
   from generate_series(1, 3) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, vat_regime, feature_flags, street, city, postal_code, role_permissions)
-values (pg_temp.u(101), 'Paris 1555', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'not_subject', '{"invoicing": true}',
+values (pg_temp.u(101), 'Paris 1556', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'not_subject', '{"invoicing": true}',
         '1 rue de la Paix', 'Paris', '75002', '{"admin": ["viewFinances", "issueInvoices"]}');
 -- its first invoice waits for no answer about VAT
 update public.workspaces set vat_regime_confirmed_at = now() where id = pg_temp.u(101);

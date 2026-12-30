@@ -91,7 +91,8 @@ Future<List<Object?>> _askedForEmptied(
     await pumpEventQueue();
   }
   await (till as TillSaleCancelPort).emptied(_ws, _receipt);
-  await pumpEventQueue();
+  // The calls go out in their order, on a thread of their own: once a later one is answered, those before it were asked.
+  await client.functions.invoke('after-the-basket', body: const <String, Object?>{});
   return asked;
 }
 
