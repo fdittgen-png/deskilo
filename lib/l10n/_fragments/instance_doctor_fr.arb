@@ -66,5 +66,9 @@
   "instanceDoctorAppUrlForeignDetail": "{functions}\n        Correctif : dart run tool/instance.dart auth --ref <ref> --site-url <adresse web de l'app>",
   "instanceDoctorProbeFactDelivery": "Envoi des faits d'adhésion",
   "instanceDoctorFactBacklogTitle": "Des faits d'adhésion attendent plus longtemps qu'une période d'actualisation",
-  "instanceDoctorFactBacklogDetail": "{overdue} des {waiting} faits en attente ont plus d'une période d'actualisation ; {live} relations sont vivantes et une période en envoie {capacity}.\n        Correction : augmentez federation.fact_drain_batch (ou allongez la période d'actualisation) pour que lot x période / 60 dépasse les relations vivantes."
+  "instanceDoctorFactBacklogDetail": "{overdue} des {waiting} faits en attente ont plus d'une période d'actualisation ; {live} relations sont vivantes et une période en envoie {capacity}.\n        Correction : augmentez federation.fact_drain_batch (ou allongez la période d'actualisation) pour que lot x période / 60 dépasse les relations vivantes.",
+  "instanceDoctorProbeMovedBack": "Entreprises déménagées",
+  "instanceDoctorMovedBackTitle": "Une entreprise déménagée est de nouveau ici",
+  "instanceDoctorMovedBackDetail": "{business} se trouve maintenant à l’adresse {address}. Une sauvegarde restaurée a ramené ses anciennes données. Elle reste au repos ici, et son propriétaire est interrogé de nouveau avant leur suppression.",
+  "instanceDoctorMovedBackOpenDetail": "{business} se trouve maintenant à l’adresse {address}. Une sauvegarde restaurée a ramené ses anciennes données. Elle est mise au repos ici la nuit prochaine. D’ici là, ce qui est saisi ici manque sur le nouveau serveur."
 }

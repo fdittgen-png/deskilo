@@ -27,6 +27,11 @@ String? businessRestRefusalText(AppLocalizations l10n, Object error) {
     DkCode.dkr27 when details.contains('"same_server"') => l10n.refusalMoveSameServer,
     DkCode.dkr27 when details.contains('"place_taken"') => l10n.refusalMovePlaceTaken,
     DkCode.dkr27 when details.contains('"released"') => l10n.refusalMoveReleased,
+    DkCode.dkr27 when details.contains('"not_moved"') => l10n.refusalOldNotMoved,
+    DkCode.dkr27 when details.contains('"records_go"') => l10n.refusalOldRecordsGo,
+    DkCode.dkr27 when details.contains('"not_asked"') => l10n.refusalOldNotAsked,
+    DkCode.dkr27 when details.contains('"name"') => l10n.refusalOldName,
+    DkCode.dkr27 when details.contains('"file_first"') => l10n.oldRecordsFileFirst,
     final code => moveCodeRefusalText(l10n, code, details),
   };
 }

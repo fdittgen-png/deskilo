@@ -213,7 +213,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/help/support-bundle', RouteClass.publicEntry, measure: PageMeasure.reading),
   RouteRule('/server/new-instance/first-start', RouteClass.operator, measure: PageMeasure.reading),
   RouteRule('/onboarding', RouteClass.nativeAccount, measure: PageMeasure.reading),
-  RouteRule('/scan-join', RouteClass.nativeAccount, measure: PageMeasure.reading), RouteRule('/member-before', RouteClass.nativeAccount, measure: PageMeasure.form),
+  RouteRule('/scan-join', RouteClass.nativeAccount, measure: PageMeasure.reading), RouteRule('/member-before', RouteClass.nativeAccount, measure: PageMeasure.form), RouteRule('/moved/:business', RouteClass.nativeAccount, measure: PageMeasure.reading),
   RouteRule('/mcp/confirm/:id', RouteClass.nativeAccount),
   RouteRule('/oauth/consent', RouteClass.nativeAccount),
   RouteRule('/assistants', RouteClass.nativeAccount),
@@ -398,7 +398,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/accounting/connected', RouteClass.workspace, namesRole: true, place: 'drawer-accounting', measure: PageMeasure.reading), // #3906: a target's sign-in, completed
   RouteRule('/money/repartition-wizard', RouteClass.workspace, namesRole: true, place: 'drawer-tab-${ShellBranch.money}', measure: PageMeasure.work), // #4795: a long task
   RouteRule('/settings/wording', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form),
-  RouteRule('/settings/colours', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), RouteRule('/settings/business-move', RouteClass.workspace, namesRole: true, place: 'drawer-setup-guide', measure: PageMeasure.form),
+  RouteRule('/settings/colours', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), RouteRule('/settings/business-move', RouteClass.workspace, namesRole: true, place: 'drawer-setup-guide', measure: PageMeasure.form), RouteRule('/settings/old-records', RouteClass.workspace, namesRole: true, place: 'drawer-setup-guide', measure: PageMeasure.form),
   RouteRule('/settings/roles-of-this-space', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4795 a records page
   RouteRule('/settings/what-you-can-do', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.reading),
   RouteRule('/settings/questions', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4795 a records page

@@ -1,6 +1,6 @@
 # #4423 -- literal row-key subscripts per file outside data/ and domain/*from_json*.
 # Only falls: test/lint/row_key_budget_test.dart explains and records.
-# total 1420 in 228 files
+# total 1422 in 229 files
 8 lib/app/entry_intents.dart
 1 lib/app/resume_places.dart
 3 lib/app/route_policy.dart
@@ -15,6 +15,7 @@
 2 lib/app/routes/profile_routes.dart
 3 lib/app/routes/purchase_routes.dart
 5 lib/app/routes/reservations_routes.dart
+2 lib/app/routes/settings_values_routes.dart
 5 lib/app/routes/stock_routes.dart
 6 lib/app/routes/workspace_routes.dart
 1 lib/app/shell/chrome_role.dart

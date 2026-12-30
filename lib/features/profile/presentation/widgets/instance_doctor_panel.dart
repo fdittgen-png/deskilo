@@ -9,6 +9,7 @@ import '../../../../core/instance/instance_doctor.dart';
 import '../../../../core/instance/instance_security_checks.dart' show heldInEnglish;
 import '../../../../core/instance/management_api.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -72,7 +73,8 @@ class _InstanceDoctorPanelState extends ConsumerState<InstanceDoctorPanel> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final findings = _findings;
+    final filmed = ref.watch(recordingPrivacyProvider);
+    final findings = filmed ? _findings?.map(filmedDoctorFinding).toList() : _findings;
     final problems = [
       ...?findings?.where((f) => f.level == DoctorLevel.alarm),
       ...?findings?.where((f) => f.level == DoctorLevel.warn),
@@ -165,6 +167,7 @@ String _probe(AppLocalizations l10n, DoctorProbe probe) => switch (probe) {
   DoctorProbe.appUrl => l10n.instanceDoctorProbeAppUrl,
   DoctorProbe.factDelivery => l10n.instanceDoctorProbeFactDelivery,
   DoctorProbe.jobs => l10n.instanceDoctorProbeJobs,
+  DoctorProbe.movedBack => l10n.instanceDoctorProbeMovedBack,
 };
 
 /// The title of a finding about the read and write rights.
@@ -218,7 +221,7 @@ String _title(AppLocalizations l10n, DoctorFinding f) {
     DoctorWords.guardSecretGrants => l10n.instanceDoctorGuardSecretGrantsTitle,
     DoctorWords.guardPublicBucket => l10n.instanceDoctorGuardPublicBucketTitle,
     DoctorWords.rolesUndeclared || DoctorWords.rolesUnknown => _rolesTitle(l10n, f.words!),
-    DoctorWords.jobs => doctorJobsTitle(l10n, f),
+    DoctorWords.jobs || DoctorWords.movedBack => doctorDatabaseTitle(l10n, f),
     DoctorWords.factBacklog ||
     DoctorWords.pushOwn ||
     DoctorWords.pushForeign => _hostTitle(l10n, f.words!),
@@ -296,7 +299,7 @@ String _detail(AppLocalizations l10n, DoctorFinding f, AppFormat format) {
       l10n.instanceDoctorGuardPublicBucketDetail('${facts[0]}'),
     DoctorWords.rolesUndeclared || DoctorWords.rolesUnknown => _rolesDetail(l10n, f.words!, facts),
     DoctorWords.factBacklog => l10n.instanceDoctorFactBacklogDetail('${facts[0]}', '${facts[1]}', '${facts[2]}', '${facts[3]}'),
-    DoctorWords.jobs => doctorJobsDetail(l10n, f, format),
+    DoctorWords.jobs || DoctorWords.movedBack => doctorDatabaseDetail(l10n, f, format),
     DoctorWords.pushOwn => l10n.instanceDoctorPushOwnDetail('${facts[0]}'),
     DoctorWords.pushForeign =>
       l10n.instanceDoctorPushForeignDetail('${facts[0]}'),

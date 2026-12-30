@@ -155,6 +155,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage.excluded('/kiosk-gate', ProtectedSurface.authentication, title: 'kioskGateTitle'),
   RouteCoverage.excluded('/kiosk', ProtectedSurface.authentication, title: 'memberKioskLabel'),
   RouteCoverage.excluded('/moved', ProtectedSurface.secrets, title: 'businessMovedTitle'),
+  RouteCoverage.excluded('/moved/:business', ProtectedSurface.secrets, record: RecordKind.organisation),
   RouteCoverage.excluded('/member-before', ProtectedSurface.secrets, title: 'memberBeforeTitle'),
   RouteCoverage('/pending', CoverageStatus.planned, owner: '#1881 B', title: 'pendingApprovalTitle'),
   RouteCoverage.excluded('/messages', ProtectedSurface.messenger, title: 'messagesTitle'),
@@ -181,6 +182,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage.excluded('/badge-kiosks', ProtectedSurface.secrets, title: 'kioskDevicesTitle'),
   // the code that opens the copy on the new server stands here
   RouteCoverage.excluded('/settings/business-move', ProtectedSurface.secrets, title: 'businessMoveTitle'),
+  RouteCoverage.excluded('/settings/old-records', ProtectedSurface.secrets, title: 'oldRecordsTitle'),
   RouteCoverage.excluded('/payment-config', ProtectedSurface.payment, title: 'payConfigTitle'),
   RouteCoverage.excluded('/billing', ProtectedSurface.payment, title: 'billingTitle'),
   RouteCoverage.excluded('/invoices', ProtectedSurface.payment, title: 'myInvoicesTitle'),
