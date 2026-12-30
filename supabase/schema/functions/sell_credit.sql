@@ -12,6 +12,7 @@ declare
   v_day date;
   v_period text;
   v_vat numeric;
+  v_bill text;
   v_ledger uuid;
   v_credit uuid;
 begin
@@ -45,10 +46,15 @@ begin
     v_vat := 0;
   end if;
 
+  -- a bill being made is waited for: this stands on it or on the next
+  perform pg_advisory_xact_lock(hashtext(p_workspace_id::text));
+  v_bill := public.member_open_charge_period(p_member_id, v_period);
   insert into public.ledger_entries
-    (workspace_id, member_id, kind, category, amount_cents, description, period, vat_percent)
+    (workspace_id, member_id, kind, category, amount_cents, description, period, vat_percent, occurred_on, text_facts)
   values (p_workspace_id, p_member_id, 'charge', 'package', v_product.price_cents,
-          v_product.name, v_period, v_vat)
+          v_product.name, v_bill, v_vat,
+          case when v_bill <> v_period then v_day end,
+          case when v_bill <> v_period then public.charge_day_facts(v_product.name, v_day) end)
   returning id into v_ledger;
 
   insert into public.member_credits

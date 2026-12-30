@@ -13,6 +13,7 @@ declare
   v_period text;
   v_ext_id uuid;
   v_vat numeric;
+  v_bill text;
   v_unit int;
 begin
   if auth.uid() is null then raise exception 'not authenticated'; end if;
@@ -47,12 +48,17 @@ begin
     v_vat := 0;
   end if;
 
+  -- the half-days are of this month; what they cost goes onto the first bill that is still to come
+  perform pg_advisory_xact_lock(hashtext(p_workspace_id::text));
+  v_bill := public.member_open_charge_period(v_member.id, v_period);
   insert into public.ledger_entries
     (workspace_id, member_id, kind, category, amount_cents, description,
-     period, vat_percent)
+     period, vat_percent, occurred_on, text_facts)
   values (
     p_workspace_id, v_member.id, 'charge', 'package', v_unit,
-    v_pkg.name || ' (' || v_pkg.days || 'd)', v_period, v_vat
+    v_pkg.name || ' (' || v_pkg.days || 'd)', v_bill, v_vat,
+    case when v_bill <> v_period then v_day end,
+    case when v_bill <> v_period then public.charge_day_facts(v_pkg.name || ' (' || v_pkg.days || 'd)', v_day) end
   );
 
   return v_ext_id;
