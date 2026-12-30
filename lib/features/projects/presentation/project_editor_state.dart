@@ -20,6 +20,7 @@ import '../domain/project_milestone_pick.dart';
 import '../domain/project_rules.dart';
 import '../domain/project_time.dart';
 import 'project_editor_names.dart';
+import 'project_editor_refusal.dart';
 import 'project_editor_request.dart';
 import 'project_words.dart';
 import 'project_worker_choice.dart';
@@ -370,74 +371,12 @@ class ProjectEditorState {
   FieldErrors refusalAt(AppLocalizations l10n, ProjectRefusal? refusal, {ProjectWorkerOffer? worker}) {
     // a country beside another kind of service is said at the kind: the country has no field then
     final misplaced = refusal?.field == RefusedField.placeCountry && !asksPlace;
-    final key = misplaced ? ProjectField.supply : _fieldOf[refusal?.field];
+    final key = misplaced ? ProjectField.supply : projectFieldRefused(refusal?.field);
     if (refusal == null || key == null) return const {};
     if (key == ProjectField.worker && worker?.shown != true) return const {};
-    final text = _refusalText(l10n, key, refusal);
+    final text = projectRefusalText(l10n, key, refusal, kind: kind, decimals: decimals);
     return text == null ? const {} : {key: text};
   }
-
-  /// The server's names of what a person types, and the field each is typed in.
-  static const _fieldOf = {
-    RefusedField.title: ProjectField.label,
-    RefusedField.label: ProjectField.label,
-    RefusedField.place: ProjectField.place,
-    RefusedField.starts: ProjectField.start,
-    RefusedField.day: ProjectField.start,
-    RefusedField.ends: ProjectField.end,
-    RefusedField.atTime: ProjectField.at,
-    RefusedField.minutes: ProjectField.minutes,
-    RefusedField.hours: ProjectField.hours,
-    RefusedField.budget: ProjectField.budget,
-    RefusedField.sell: ProjectField.sell,
-    RefusedField.cost: ProjectField.cost,
-    RefusedField.costNet: ProjectField.cost,
-    RefusedField.supplier: ProjectField.supplier,
-    RefusedField.category: ProjectField.category,
-    RefusedField.lead: ProjectField.lead,
-    RefusedField.supply: ProjectField.supply,
-    RefusedField.placeCountry: ProjectField.placeCountry,
-    RefusedField.vatRate: ProjectField.vatRate,
-    RefusedField.costBudget: ProjectField.costBudget,
-    RefusedField.worker: ProjectField.worker,
-    RefusedField.quantity: ProjectField.quantity,
-    RefusedField.unit: ProjectField.saleUnit,
-    RefusedField.item: ProjectField.item,
-    RefusedField.variant: ProjectField.variant,
-  };
-
-  /// What to say of [refusal] under the field [key], in the words the form's own check uses where it has one; null for
-  /// a reason it does not know.
-  String? _refusalText(AppLocalizations l10n, String key, ProjectRefusal refusal) => switch ((key, refusal.reason)) {
-    (ProjectField.minutes, _) => l10n.projectsTimeUnread,
-    (ProjectField.at, _) => l10n.projectsTimeInvalid,
-    (ProjectField.supplier, _) => l10n.projectsChooseSupplier,
-    (ProjectField.lead, _) => l10n.projectsLeadGone,
-    (ProjectField.worker, 'missing') => l10n.projectsChooseMember,
-    (ProjectField.worker, 'unknown') => l10n.projectsWorkerGone,
-    (ProjectField.supply, 'unexpected') || (ProjectField.placeCountry, 'unexpected') => l10n.buildingPlaceNotExpected,
-    (ProjectField.placeCountry, _) => l10n.buildingPlaceUnknown,
-    (ProjectField.supply, _) => l10n.projectsSupplyUnknown,
-    (ProjectField.vatRate, _) => l10n.projectsRateGone,
-    (ProjectField.start, 'missing') => l10n.dateFieldRequired,
-    (ProjectField.variant, 'missing') => l10n.standaloneInvoiceLineVariantHint,
-    (ProjectField.saleUnit || ProjectField.item || ProjectField.variant, _) => l10n.masterDataUnlisted,
-    (_, 'outside_project') => l10n.projectsDayOutside,
-    (_, 'missing') => l10n.projectsRequired,
-    (_, 'before_start') => l10n.projectsEndBeforeStart,
-    (_, 'too_long') => l10n.projectsTooLong(_longest(key)),
-    (_, 'too_large') => l10n.projectsTooLarge,
-    (ProjectField.hours, 'not_positive') => l10n.projectsHoursPositive,
-    (_, 'not_positive' || 'precision') => l10n.projectsAmount(refusal.digits ?? decimals),
-    _ => null,
-  };
-
-  /// The most characters the text field [key] may hold: a category's name, a project's or an entry's.
-  int _longest(String key) => switch (key) {
-    ProjectField.category => 60,
-    ProjectField.place => longestProjectPlace,
-    _ => kind == ProjectKind.project ? 90 : 180,
-  };
 
   /// The decimals planned hours are kept with.
   static const _hourDecimals = 2;
