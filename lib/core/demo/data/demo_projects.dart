@@ -183,7 +183,9 @@ demoProjects(
     final fresh = _fresh(book, op, data, _bookingsOf(visit, w, viewer));
     if (fresh == null) return _replayed;
     data = fresh;
-    if (const {'create', 'update', 'add', 'convert', 'rate'}.contains(op)) _checkDecimals(data, _decimalsOf(visit, w));
+    if (const {'create', 'update', 'add', 'convert', 'rate', 'set_billable'}.contains(op)) {
+      _checkDecimals(data, _decimalsOf(visit, w));
+    }
     if (op == 'create' || op == 'update') _checkFacts(visit, w, _projectOf(book, data), data);
     if (op == 'create') return _create(book, data);
     if (op == 'update') return _change(book, data);
@@ -462,6 +464,7 @@ Future<_Row> _onProject(
       final DemoStandaloneInvoiceCommands commands => commands.goods,
       _ => null,
     };
+    _checkBilled(data);
     demoCheckGoods(data, goods);
     final kept = {...milestones.marked(data), ...demoGoodsKept(data, goods)};
     _file(book, project, kept, team, converting: op == 'convert');
@@ -520,6 +523,16 @@ bool _asked(_Book book, String op, _Row data) {
 /// Keeps the request [op] with [data] as carried out.
 void _keep(_Book book, String op, _Row data) =>
     book.asked['$op:${data['id']}'] = (content: jsonEncode(data), draft: null, bills: const []);
+
+/// Refuses new work of [data] whose price does not go with what it says of being billed: time that is not billable takes
+/// none, billable time and every sale need one.
+void _checkBilled(_Row data) {
+  final own = data['billable'] == false, priced = data['sell'] != null;
+  if (own && data['kind'] != 'Time') throw demoProjectRefused('billable', 'unexpected');
+  if (own && priced) throw demoProjectRefused('sell', 'unexpected');
+  if (own && data['extra'] == true) throw demoProjectRefused('extra', 'unexpected');
+  if (!own && !priced && const {'Time', 'Sale'}.contains(data['kind'])) throw demoProjectRefused('sell', 'missing');
+}
 
 /// Refuses an amount of [data] with more than [decimals] decimals.
 void _checkDecimals(_Row data, int decimals) {

@@ -65,6 +65,8 @@ class MemberTimeRepository {
     starts: r.string('starts'),
     ends: r.stringOrNull('ends'),
     closedOn: r.stringOrNull('closed_on'),
+    // a server of before says nothing of it
+    rated: r.raw('rated') != false,
   );
 
   static MemberTime _time(JsonReader r) => MemberTime(

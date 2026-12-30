@@ -142,7 +142,9 @@ class ProjectRepository {
     'at_time': d.atTime?.toUtc().toIso8601String(),
     'minutes': d.minutes,
     'supplier': d.supplier,
-    'sell': d.sell,
+    'sell': d.billable ? d.sell : null,
+    // said only where it is not: a server of before takes the rest as it always did
+    if (!d.billable) 'billable': false,
     'cost_net': d.costNet,
     // a key that is not there leaves it to the server who does it; null says nobody
     if (d.doer case final doer?) 'worker': doer.member,
@@ -229,9 +231,9 @@ class ProjectRepository {
   }
 
   /// Says that the time or the sale [entry] is [billable], or that nobody is billed for it. The server refuses it once the
-  /// entry is on a draft.
-  Future<void> setBillable(String workspace, ProjectEntry entry, {required bool billable}) =>
-      _send(workspace, 'set_billable', {..._key(entry), 'billable': billable});
+  /// entry is on a draft. Time without a price needs [sell], as decimal text, to become billable.
+  Future<void> setBillable(String workspace, ProjectEntry entry, {required bool billable, String? sell}) =>
+      _send(workspace, 'set_billable', {..._key(entry), 'billable': billable, 'sell': ?sell});
 
   /// Closes [project] today, by the business's calendar. The server refuses it while work is still to be invoiced.
   Future<void> close(String workspace, String project) => _send(workspace, 'close_project', {'project': project});
