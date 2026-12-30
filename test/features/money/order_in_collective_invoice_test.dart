@@ -73,11 +73,14 @@ Future<void> _showPage(WidgetTester tester, String state, Map<String, Object?> c
   final workspaceId = container.read(currentWorkspaceProvider).value!.id;
   orders
     ..seedConfirmed(workspaceId, subjectId: 'c-1', lines: const [_line], orderedOn: DateTime(2026, 12, 18))
-    ..seedInvoicedLast(
-      workspaceId,
-      'INV-1',
-      payment: {'state': state, 'invoice_id': 'i1', 'paid_minor': 0, 'open_minor': 10000, 'collective': collective},
-    );
+    ..seedInvoicedLast(workspaceId, 'INV-1')
+    ..seedPaymentLast(workspaceId, {
+      'state': state,
+      'invoice_id': 'i1',
+      'paid_minor': 0,
+      'open_minor': 10000,
+      'collective': collective,
+    });
   router.go('/order/${orders.lastSeeded(workspaceId).id}');
   await settleDeposit(tester);
 }

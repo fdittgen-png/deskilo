@@ -580,8 +580,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
 
   /// The last order of [workspaceId], seeded confirmed and then invoiced as [number], with [paidMinor] of its invoice
   /// paid, [creditedMinor] of it credited, [givenUpMinor] of it given up, or the invoice cancelled ([voided]): what the order's payment reads, as the
-  /// server reads it from the invoice. [payment] is the whole answer instead, where the figures cannot say it: an invoice in a
-  /// collective one.
+  /// server reads it from the invoice.
   void seedInvoicedLast(
     String workspaceId,
     String number, {
@@ -589,17 +588,19 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     int creditedMinor = 0,
     int givenUpMinor = 0,
     bool voided = false,
-    Map<String, Object?>? payment,
   }) {
     _of(workspaceId).last
       ..invoice = (id: 'invoice-$number', number: number)
-      ..invoiced = payment
       ..status = OrderStatus.invoiced
       ..paidMinor = paidMinor
       ..creditedMinor = creditedMinor
       ..givenUpMinor = givenUpMinor
       ..invoiceVoided = voided;
   }
+
+  /// The last order of [workspaceId], invoiced, with [payment] as the whole answer of the server about its payment: for what the
+  /// figures of [seedInvoicedLast] cannot say, an invoice in a collective one.
+  void seedPaymentLast(String workspaceId, Map<String, Object?> payment) => _of(workspaceId).last.invoiced = payment;
 
   /// The last order of [workspaceId], seeded and then agreed to be paid by the method of this [wireName].
   void seedMethodLast(String workspaceId, String wireName) {
