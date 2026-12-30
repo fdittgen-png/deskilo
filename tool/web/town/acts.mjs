@@ -53,7 +53,7 @@ export const ACTS = {
     await join(context, who, plan.name, code, line.id);
     await letIn(context, await ownerOf(context, plan), plan, 1, line.id + '/in');
     if (plan.outfit.customers.some((c) => c.name === line.party)) {
-      await joinRecords(context, await ownerOf(context, plan), plan, who, { called: line.party, id: line.id + '/one' });
+      await joinRecords(context, await ownerOf(context, plan), who, line.id + '/one');
     }
   },
 

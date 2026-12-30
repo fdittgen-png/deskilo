@@ -127,40 +127,28 @@ export async function gather(context, owner, plan) {
 }
 
 /**
- * Has [owner] make one record of the two that the business of [plan] has of [who]: the customer from the file, whom it
- * calls [called], and the member who joined with the code. The member stays, because the sign-in belongs to that record;
- * the app joins a person with a person only, so the customer gets the name of one first.
+ * Has [owner] make one record of the two that the business has of [who], as the step [id]: the customer from the file and
+ * the member who joined with the code. The member stays, because the sign-in belongs to that record.
  */
-export async function joinRecords({ book, t }, owner, plan, who, { called = who.name, id = 'setup/' + plan.id + '/one/' + who.id } = {}) {
+export async function joinRecords({ book, t }, owner, who, id) {
   await book.once(id, {
     look: async () => null, // a customer who was joined already is no longer in the list, and the step says so
-    act: async () => {
-      await owner.step('writes "' + called + '" down as a person', async (app) => {
-        await open(app, [t('uxNavSales')], t('billingCustomersTitle'));
-        await app.tap(called, { exact: true });
-        await app.tap(t('taskWizardEdit'));
-        const [first, ...last] = who.name.split(' ');
-        await app.fill(t('billingCustomerCompany'), '');
-        await app.fill(t('personalInfoFirstName'), first);
-        await app.fill(t('billingCustomerLastName'), last.join(' '));
-        await app.tap(t('commonSave'));
-        await app.see(t('recordJoinOpen'));
-      });
-      return owner.step('joins the two records of "' + who.name + '"', async (app) => {
-        await app.tap(t('recordJoinOpen'));
-        await app.see(t('recordJoinSearch'));
-        await app.idle();
-        // the list says each member with their number, and the customer who is open is not in it
-        const row = (await app.words()).find((line) => line.startsWith('button: ' + who.name + ' ') && / · /.test(line));
-        const number = /M-\d+/.exec(row ?? '')?.[0];
-        if (!number) throw new Error('no member is called "' + who.name + '"');
-        await app.tap(number);
-        await app.see(t('recordJoinWhoStays'));
-        await app.tap(who.name + ', No. ' + number);
-        await app.tap(t('recordJoinDo'), { exact: true });
-        await app.idle();
-        return { number };
-      });
-    },
+    act: () => owner.step('joins the two records of "' + who.name + '"', async (app) => {
+      await open(app, [t('uxNavSales')], t('billingCustomersTitle'));
+      await app.tap(who.name, { exact: true });
+      await app.tap(t('recordJoinOpen'));
+      await app.see(t('recordJoinSearch'));
+      await app.idle();
+      // the list says each member with their number, and the customer who is open is not in it
+      const row = (await app.words()).find((line) => line.startsWith('button: ' + who.name + ' ') && / · /.test(line));
+      const number = /M-\d+/.exec(row ?? '')?.[0];
+      if (!number) throw new Error('no member is called "' + who.name + '"');
+      await app.tap(number);
+      await app.see(t('recordJoinWhoStays'));
+      await app.tap(who.name + ', No. ' + number);
+      await app.tap(t('recordJoinDo'), { exact: true });
+      await app.idle();
+      return { number };
+    }),
   });
 }
