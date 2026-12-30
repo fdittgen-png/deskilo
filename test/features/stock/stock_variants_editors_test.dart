@@ -19,9 +19,11 @@ import 'package:deskilo/features/stock/domain/stock_config_check.dart';
 import 'package:deskilo/features/stock/domain/stock_drafts.dart';
 import 'package:deskilo/features/stock/domain/stock_variants.dart';
 import 'package:deskilo/features/stock/presentation/stock_variants_draft.dart';
+import 'package:deskilo/features/stock/presentation/stock_variants_table.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo/l10n/app_localizations_de.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -160,6 +162,41 @@ void main() {
     expect(long.taken, 4);
     expect(long.left, ['B5', 'B6']);
   });
+
+  test('a refusal names the line that was sent, and the line of the list it is', () {
+    final draft = _draft(shirt);
+    draft.rows[0].active = false;
+    draft.rows[7].active = false;
+    draft.rows[8].active = false;
+    expect(draft.placeOf('variants[36].codes[0].code'), 'variants[39].code');
+    expect(draft.placeOf('variants[0].active'), 'variants[1].values');
+    expect(draft.placeOf('variants'), isNull);
+  });
+
+  for (final (width, scale) in [(390.0, 1.0), (390.0, 2.0), (768.0, 1.0), (1440.0, 1.0)]) {
+    testWidgets('the combinations fit in German at $width with text at $scale', (tester) async {
+      const stored = StockVariant(id: 'a', values: {'colour': 'colour1', 'size': 'size1', 'cloth': 'cloth1'}, priceCents: null, active: true, label: '', codes: [
+        StockCodeDraft(code: 'A', kind: 'own'),
+        StockCodeDraft(code: 'A-BOX', kind: 'own', unit: 'box'),
+      ]);
+      final draft = _draft(shirt, const [stored])
+        ..rows.first.active = false
+        ..rows[1].price.text = 'x';
+      addTearDown(draft.dispose);
+      await pumpApp(
+        tester,
+        Scaffold(body: SingleChildScrollView(child: StockVariantsTable(draft: draft, refresh: () {}))),
+        locale: const Locale('de'), size: Size(width, 900), textScale: scale,
+      );
+      expect(tester.takeException(), isNull);
+      final de = AppLocalizationsDe();
+      expect(find.text(de.stockVariantsGoesOff), findsOneWidget);
+      expect(find.byKey(const ValueKey('stock-variant-0-further-A-BOX')), findsOneWidget);
+      final tick = tester.getRect(find.byKey(const ValueKey('stock-variant-1-ticked'))), price = tester.getRect(find.byKey(const ValueKey('stock-variant-1-price')));
+      expect(price.top >= tick.bottom, width < 768, reason: 'under the name on a phone, beside it in a table');
+      expect(tick.height, greaterThanOrEqualTo(48));
+    });
+  }
 
   for (final (name, size) in [('phone', const Size(390, 844)), ('desk', const Size(1440, 900))]) {
     group('on a $name', () {
