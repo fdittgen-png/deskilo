@@ -42,7 +42,8 @@ insert into sorted values
    mcp_eligibility_grants.decided_at mcp_eligibility_requests.requested_at mcp_endpoint_probes.requested_at mcp_idempotency.created_at
    mcp_usage.created_at me_calendar_feeds.made_at member_badges.created_at member_notes.created_at membership_facts.received_at
    membership_snapshot_pages.received_at message_events.created_at message_reactions.created_at message_stars.created_at
-   national_channel_authorisations.recorded_at offices.created_at packages.created_at party_links.requested_at payment_credentials.updated_at
+   national_channel_authorisations.recorded_at offices.created_at packages.created_at party_links.requested_at payment_adjustments.first_reported_at
+   payment_adjustments.last_reported_at payment_credentials.updated_at
    payment_intents.created_at payment_reconciliation_runs.finished_at plan_images.created_at plans.created_at platform_access_log.at
    platform_admins.added_at presence.last_seen_at privacy_notice_acknowledgments.acknowledged_at privacy_notice_acknowledgments.created_at
    privacy_notices.created_at privacy_notices.published_at profiles.created_at profiles.updated_at provenance_envelopes.produced_at
