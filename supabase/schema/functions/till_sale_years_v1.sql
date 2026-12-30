@@ -21,7 +21,7 @@ begin
       union all
       select (select min(r.finalized_at) from public.counter_receipts r
                where r.workspace_id = p_workspace_id and r.state = 'finalized' and r.kind in ('sale', 'correction')
-                 and r.finalized_at >= (date_trunc('year', s.at at time zone v_tz) + interval '1 year') at time zone v_tz)
+                 and r.finalized_at >= (date_trunc('year', s.at at time zone v_tz) + make_interval(years => 1)) at time zone v_tz)
         from sold s where s.at is not null
     )
     select jsonb_agg(extract(year from s.at at time zone v_tz)::int order by s.at desc) from sold s where s.at is not null), '[]'::jsonb);

@@ -83909,9 +83909,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get vatReportTillUnnamed => 'Kasse';
-
-  @override
   String get vatReportTillUnread =>
       'Die Liste wurde nicht erstellt: Die Verkäufe an der Kasse konnten nicht gelesen werden, und ohne sie würde sie nicht zur Voranmeldung passen. Versuchen Sie es noch einmal.';
 

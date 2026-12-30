@@ -5,6 +5,8 @@
 import 'till_sales_left_out.dart';
 import 'till_vat_days.dart';
 
+export 'till_vat_days.dart';
+
 /// The days a return or a report covers, both included.
 typedef TillReturnPeriod = ({String workspaceId, DateTime from, DateTime to});
 

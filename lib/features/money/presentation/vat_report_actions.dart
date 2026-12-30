@@ -49,16 +49,24 @@ VatTaxPointBasis workspaceTaxPointBasis(
 
 /// The till of the period by day, as the return holds it. Null when it could not be read: the person of [context] is told so, and
 /// no list is made, since one without the till would not match the return.
-Future<TillVatDays?> _tillOrSay(BuildContext context, WidgetRef ref, DateTime start, DateTime end) async {
-  try {
-    // waited for: a business not known yet is no business without a till
-    final workspaceId = (await ref.read(currentWorkspaceProvider.future))!.id;
-    final reader = ref.read(tillVatDaysReaderProvider);
-    return await reader?.read((workspaceId: workspaceId, from: start, to: end)) ?? const TillVatDays();
-  } on Object catch (e, st) {
-    TraceLogger.instance.warn('money', 'the till could not be read for the VAT report', error: e, stackTrace: st);
-    if (context.mounted) AppSnack.error(context, context.l10n.vatReportTillUnread);
-    return null;
+class _TillOfReport {
+  const _TillOfReport(this.context, this.ref);
+
+  final BuildContext context;
+  final WidgetRef ref;
+
+  /// The days from [start] to [end], or null once the person was told.
+  Future<TillVatDays?> read(DateTime start, DateTime end) async {
+    try {
+      // waited for: a business not known yet is no business without a till
+      final workspaceId = (await ref.read(currentWorkspaceProvider.future))!.id;
+      final reader = ref.read(tillVatDaysReaderProvider);
+      return await reader?.read((workspaceId: workspaceId, from: start, to: end)) ?? const TillVatDays();
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'the till could not be read for the VAT report', error: e, stackTrace: st);
+      if (context.mounted) AppSnack.error(context, context.l10n.vatReportTillUnread);
+      return null;
+    }
   }
 }
 
@@ -89,7 +97,7 @@ List<String> _tillNotes(BuildContext context, VatReport report) {
 }
 
 /// Who bought at the till called [name], as the list says it.
-String _tillName(AppLocalizations l10n, String name) => name.isEmpty ? l10n.vatReportTillUnnamed : l10n.vatReportTill(name);
+String _tillName(AppLocalizations l10n, String name) => name.isEmpty ? l10n.tillTitle : l10n.vatReportTill(name);
 
 /// The category of the business of [ref] for a zero rate that names none.
 String _zeroCategory(WidgetRef ref) =>
@@ -242,7 +250,7 @@ Future<void> showVatReport(
       AppSnack.error(context, l10n.workspaceTaxContextNotReady);
       return;
     }
-    final till = await _tillOrSay(context, ref, start, end);
+    final till = await _TillOfReport(context, ref).read(start, end);
     if (till == null) return;
     final documents = await _loadVatReport(
       ref,
@@ -284,7 +292,7 @@ Future<void> saveVatReportCsv(
   final l10n = context.l10n;
   final currency = (await ref.read(currentWorkspaceProvider.future))?.currencyCode;
   if (currency == null || !context.mounted) return;
-  final till = await _tillOrSay(context, ref, start, end);
+  final till = await _TillOfReport(context, ref).read(start, end);
   if (till == null) return;
   final documents = await _loadVatReport(
     ref,

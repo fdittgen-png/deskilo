@@ -84101,9 +84101,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get vatReportTillUnnamed => 'Caisse';
-
-  @override
   String get vatReportTillUnread =>
       'La liste n’a pas été établie : les ventes à la caisse n’ont pas pu être lues et, sans elles, la liste ne correspondrait pas à la déclaration. Réessayez.';
 

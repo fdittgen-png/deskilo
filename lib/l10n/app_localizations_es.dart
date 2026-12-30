@@ -83647,9 +83647,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get vatReportTillUnnamed => 'Caja';
-
-  @override
   String get vatReportTillUnread =>
       'No se ha hecho la lista: no se han podido leer las ventas de la caja y, sin ellas, no coincidiría con la declaración. Inténtelo de nuevo.';
 

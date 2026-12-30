@@ -33,6 +33,7 @@ language sql stable security definer set search_path = public as $$
    group by 1, 2, 3, 4, 5, 6, 7, 8, 9;
 $$;
 
+-- restates 1499
 -- What the return takes of the till: the rows above that it does not leave out, one amount per day, rate and category.
 create or replace function public.till_vat_amounts(p_workspace_id uuid, p_from date, p_to date)
 returns table(tax_point date, percent numeric, category text, credit_note boolean, gross_cents bigint, net_cents bigint)
@@ -116,7 +117,7 @@ begin
       union all
       select (select min(r.finalized_at) from public.counter_receipts r
                where r.workspace_id = p_workspace_id and r.state = 'finalized' and r.kind in ('sale', 'correction')
-                 and r.finalized_at >= (date_trunc('year', s.at at time zone v_tz) + interval '1 year') at time zone v_tz)
+                 and r.finalized_at >= (date_trunc('year', s.at at time zone v_tz) + make_interval(years => 1)) at time zone v_tz)
         from sold s where s.at is not null
     )
     select jsonb_agg(extract(year from s.at at time zone v_tz)::int order by s.at desc) from sold s where s.at is not null), '[]'::jsonb);
@@ -124,6 +125,7 @@ end;
 $$;
 
 revoke execute on function public.till_vat_receipts(uuid, date, date) from public, anon, authenticated;
+revoke execute on function public.till_vat_amounts(uuid, date, date) from public, anon, authenticated;
 revoke execute on function public.till_vat_days_v1(uuid, date, date) from public, anon;
 grant execute on function public.till_vat_days_v1(uuid, date, date) to authenticated;
 revoke execute on function public.till_sale_years_v1(uuid) from public, anon;

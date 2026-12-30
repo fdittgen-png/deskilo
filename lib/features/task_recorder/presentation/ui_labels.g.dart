@@ -5744,7 +5744,6 @@ Map<String, _Getter> _part7() => {
   'vatDeclFilingDeclarant': (l) => l.vatDeclFilingDeclarant,
   'vatDeclVat': (l) => l.vatDeclVat,
   'vatGroupReduced': (l) => l.vatGroupReduced,
-  'vatReportTillUnnamed': (l) => l.vatReportTillUnnamed,
   'vatSaved': (l) => l.vatSaved,
   'visibilityProfession': (l) => l.visibilityProfession,
   'visibilitySpaceUnlisted': (l) => l.visibilitySpaceUnlisted,

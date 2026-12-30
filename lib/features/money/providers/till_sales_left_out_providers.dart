@@ -5,12 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/supabase_till_sales_left_out.dart';
 import '../domain/till_in_returns.dart';
 import '../domain/till_sales_left_out.dart';
-import '../domain/till_vat_days.dart';
 import 'credit_providers.dart';
 
 export '../domain/till_in_returns.dart';
 export '../domain/till_sales_left_out.dart';
-export '../domain/till_vat_days.dart';
 
 /// Who counts the till's sales of a period; the Demo counts its own till's.
 final tillSalesLeftOutReaderProvider = Provider<TillSalesLeftOutReader>(
@@ -72,10 +70,4 @@ final tillVatDaysReaderProvider = Provider<TillVatDaysReader?>(
     final TillSalesCounts counts => counts.byDay,
     _ => null,
   },
-);
-
-/// The years in which a business sold at its till, the newest first; none where nobody tells them.
-final tillSaleYearsProvider = FutureProvider.autoDispose.family<List<int>, String>(
-  (ref, workspaceId) async => await ref.watch(tillVatDaysReaderProvider)?.years(workspaceId) ?? const [],
-  name: 'tillSaleYearsProvider',
 );

@@ -108555,10 +108555,6 @@
       }
     }
   },
-  "vatReportTillUnnamed": "Till",
-  "@vatReportTillUnnamed": {
-    "description": "VAT report: who bought, for sales made without a named till"
-  },
   "vatReportTillUnread": "The list was not made: the sales at the till could not be read, and without them it would not match the return. Try again.",
   "@vatReportTillUnread": {
     "description": "Said instead of the VAT report when the sales at the till could not be read"

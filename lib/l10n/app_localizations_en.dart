@@ -83048,9 +83048,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get vatReportTillUnnamed => 'Till';
-
-  @override
   String get vatReportTillUnread =>
       'The list was not made: the sales at the till could not be read, and without them it would not match the return. Try again.';
 

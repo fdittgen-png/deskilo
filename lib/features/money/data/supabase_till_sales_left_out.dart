@@ -7,7 +7,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/data/released_call.dart';
 import '../domain/till_in_returns.dart';
 import '../domain/till_sales_left_out.dart';
-import '../domain/till_vat_days.dart';
 import 'supabase_till_in_returns.dart';
 import 'supabase_till_vat_days.dart';
 

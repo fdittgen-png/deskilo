@@ -83772,9 +83772,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get vatReportTillUnnamed => 'Cassa';
-
-  @override
   String get vatReportTillUnread =>
       'L’elenco non è stato creato: non è stato possibile leggere le vendite della cassa e, senza di esse, non corrisponderebbe alla dichiarazione. Riprovi.';
 

@@ -41516,10 +41516,6 @@
       }
     }
   },
-  "vatReportTillUnnamed": "Caja",
-  "@vatReportTillUnnamed": {
-    "description": "VAT report: who bought, for sales made without a named till"
-  },
   "vatReportTillUnread": "No se ha hecho la lista: no se han podido leer las ventas de la caja y, sin ellas, no coincidiría con la declaración. Inténtelo de nuevo.",
   "@vatReportTillUnread": {
     "description": "Said instead of the VAT report when the sales at the till could not be read"

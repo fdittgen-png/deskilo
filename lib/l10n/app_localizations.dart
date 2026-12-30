@@ -125863,12 +125863,6 @@ abstract class AppLocalizations {
   /// **'Till {name}'**
   String vatReportTill(String name);
 
-  /// VAT report: who bought, for sales made without a named till
-  ///
-  /// In en, this message translates to:
-  /// **'Till'**
-  String get vatReportTillUnnamed;
-
   /// Said instead of the VAT report when the sales at the till could not be read
   ///
   /// In en, this message translates to:

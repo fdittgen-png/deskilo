@@ -3,7 +3,6 @@
 // A till as the pages of the returns see it, scripted by a test.
 import 'package:deskilo/features/money/domain/till_in_returns.dart';
 import 'package:deskilo/features/money/domain/till_sales_left_out.dart';
-import 'package:deskilo/features/money/domain/till_vat_days.dart';
 
 /// A till with two sales that a declared return left out, until they are taken in.
 class FakeTill implements TillSalesCounts {

@@ -45,10 +45,6 @@
       }
     }
   },
-  "vatReportTillUnnamed": "Kasse",
-  "@vatReportTillUnnamed": {
-    "description": "VAT report: who bought, for sales made without a named till"
-  },
   "vatReportTillUnread": "Die Liste wurde nicht erstellt: Die Verkäufe an der Kasse konnten nicht gelesen werden, und ohne sie würde sie nicht zur Voranmeldung passen. Versuchen Sie es noch einmal.",
   "@vatReportTillUnread": {
     "description": "Said instead of the VAT report when the sales at the till could not be read"

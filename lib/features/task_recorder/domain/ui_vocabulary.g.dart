@@ -29199,7 +29199,6 @@ const Set<String> uiLabelKeys = {
   'vatReportCsv',
   'vatReportPdf',
   'vatReportPositions',
-  'vatReportTillUnnamed',
   'vatReportTillUnread',
   'vatReportTotals',
   'vatReturnChooseBox',
