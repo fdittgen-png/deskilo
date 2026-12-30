@@ -1,0 +1,117 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The windows of the people of the town: one browser, and for each person who does something a window of their own, in
+// which they stay signed in from one run to the next. No window reaches another machine.
+import { randomUUID } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { appDriver, serve } from '../app_driver.mjs';
+import { assertLocal } from '../walk/guard.mjs';
+import { Person } from '../walk/person.mjs';
+
+/** So many windows are open at once at most; whoever was away the longest makes room. */
+const MOST = 4;
+
+export class Windows {
+  /** The windows on the web app in [web], which works with the server [stack]. What they keep is put into [dir]. */
+  constructor({ stack, web, dir, executablePath }) {
+    Object.assign(this, { stack: { ...stack, api: assertLocal(stack.api) }, web, dir, executablePath });
+    this.open_ = new Map();
+  }
+
+  /** Starts the browser, with its profile in [dir] and never in that of the person at this computer. */
+  async start() {
+    const profile = path.join(this.dir, 'profile');
+    fs.mkdirSync(profile, { recursive: true });
+    process.env.TMPDIR = profile; // Playwright makes the folder of the profile here, and deletes it at the end
+    const { chromium } = await import('playwright');
+    this.host = await serve(this.web);
+    this.base = 'http://localhost:' + this.host.port;
+    this.browser = await chromium.launch({
+      ...(this.executablePath ? { executablePath: this.executablePath } : {}),
+      args: [
+        '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
+        // no name but those of this machine leads anywhere, whatever the page or the browser itself asks for
+        '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1 , EXCLUDE localhost',
+      ],
+    });
+    return this;
+  }
+
+  /** The file in which the sign-in and the place of [who] are kept between two windows. */
+  file(who) { return path.join(this.dir, 'people', who + '.json'); }
+
+  /** What is kept of [who]: {email, password, place, storage}. A person nobody saw yet gets a password now. */
+  known(who, email) {
+    const file = this.file(who);
+    if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
+    const person = { email, password: 'Town-' + randomUUID(), place: 'out', storage: [] };
+    this.keep(who, person);
+    return person;
+  }
+
+  /** Writes what is kept of [who]; only the person at this computer can read it. */
+  keep(who, person) {
+    fs.mkdirSync(path.dirname(this.file(who)), { recursive: true });
+    fs.writeFileSync(this.file(who), JSON.stringify(person), { mode: 0o600 });
+  }
+
+  /** The window of the person [who], whose address is [email]: the open one, or a new one with the sign-in they had. */
+  async of(who, email) {
+    const there = this.open_.get(who);
+    if (there) {
+      this.open_.delete(who); // to the end of the row: used last
+      this.open_.set(who, there);
+      return there.person;
+    }
+    while (this.open_.size >= MOST) await this.leave(this.open_.keys().next().value);
+    const known = this.known(who, email);
+    const context = await this.browser.newContext({
+      viewport: { width: 1440, height: 900 }, locale: 'en-US', serviceWorkers: 'block',
+      // the app is served on another port each time, and what the browser keeps belongs to the address
+      storageState: { cookies: [], origins: [{ origin: this.base, localStorage: known.storage }] },
+    });
+    await context.addInitScript(([api, anon]) => {
+      if (location.protocol === 'about:') return; // the empty page has no storage
+      localStorage.setItem('flutter.backend_supabase_url', JSON.stringify(api));
+      localStorage.setItem('flutter.backend_supabase_key', JSON.stringify(anon));
+    }, [this.stack.api, this.stack.anon]);
+    const page = await context.newPage();
+    const person = new Person({ who, ...known, app: appDriver(() => page) });
+    person.place = known.place;
+    person.listen(page, this.stack.api, { live: this.stack.live });
+    await page.goto(this.base + '/');
+    await page.waitForSelector('flt-semantics-placeholder', { state: 'attached', timeout: 60000 });
+    await person.app.showWords();
+    this.open_.set(who, { person, context, page });
+    return person;
+  }
+
+  /** Closes the window of [who] and keeps their sign-in. */
+  async leave(who) {
+    const { person, context } = this.open_.get(who);
+    this.open_.delete(who);
+    const { origins } = await context.storageState();
+    const storage = origins.find((o) => o.origin === this.base)?.localStorage ?? [];
+    this.keep(who, { email: person.email, password: person.password, place: person.place, storage });
+    await context.close();
+  }
+
+  /** The server that the window of [who] works with, as the page itself holds it. */
+  async server(who) {
+    return JSON.parse(await this.open_.get(who).page.evaluate(() => localStorage.getItem('flutter.backend_supabase_url')));
+  }
+
+  /** Takes a picture of the window of [who] into the file [to]. */
+  async picture(who, to) {
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    await this.open_.get(who)?.page.screenshot({ path: to });
+  }
+
+  /** Closes all windows, the browser and the little server of the app. */
+  async close() {
+    for (const who of [...this.open_.keys()]) await this.leave(who).catch(() => {});
+    await this.browser?.close();
+    this.host?.close();
+  }
+}

@@ -1,0 +1,130 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# The local test server of the town (README.md): a database with every migration of this working copy, on addresses of
+# this machine only, and the web app that is walked against it.
+#
+#   server.sh build         builds the web app into build/web
+#   server.sh start [NAME]  starts the virtual machine if it is off, then the stack NAME (one, or two for the move)
+#   server.sh status [NAME] what runs, on which addresses, and what it holds in memory and on disk
+#   server.sh stop [NAME]   stops the stack and keeps its data
+#   server.sh off           stops every stack and the virtual machine, and gives the memory back
+#   server.sh wipe NAME     deletes the data of the stack NAME, for a town from the beginning
+#
+# Nothing leaves this machine: mail is off, so an account needs no confirmation by mail, and the functions through which
+# payments, filings and accounting go out are not started. Nothing is downloaded either: a container image that is missing is named and the
+# start refused.
+# Exit: 0 done; 2 wrong call; 3 an image is missing; 4 an address is open to other machines; 75 no room now, try later.
+set -euo pipefail
+cd "$(dirname "$0")/../../.."
+REPO=$PWD
+TOOLS=${TOWN_LANE_TOOLS:-$HOME/.claude/lane-tools}
+COLIMA=${TOWN_COLIMA:-$HOME/.claude/hooks/guarded-colima.sh}
+PROFILE=${COLIMA_PROFILE:-deskilo-recovery}
+export DOCKER_HOST="unix://$HOME/.colima/$PROFILE/docker.sock"
+HELD=$REPO/build/town/holder.pid
+# What a walk through the screens does not need, and what could reach another machine.
+LEFT_OUT=mailpit,studio,imgproxy,edge-runtime,logflare,vector,postgres-meta,supavisor,realtime
+
+# The first port of the stack [name]; they are far from the usual ones, so that another stack of this repository is
+# never mistaken for the town.
+first_port() {
+  case "$1" in one) echo 55320 ;; two) echo 56320 ;; *) echo "no stack named $1: one or two" >&2; exit 2 ;; esac
+}
+
+# Writes the folder of the stack [name]: the configuration of the repository with a name and ports of its own, and copies
+# of the migrations and mails of this working copy; the CLI reads nothing outside the folder it is given.
+configure() {
+  local dir=$REPO/build/town/$1 p
+  p=$(first_port "$1")
+  mkdir -p "$dir/supabase"
+  rm -rf "$dir/supabase/migrations" "$dir/supabase/templates"
+  cp -R supabase/migrations supabase/templates "$dir/supabase/"
+  sed -e "s/^project_id = .*/project_id = \"deskilo-town-$1\"/" \
+    -e "s/= 54320$/= $p/" -e "s/= 54321$/= $((p + 1))/" -e "s/= 54322$/= $((p + 2))/" -e "s/= 54324$/= $((p + 4))/" \
+    -e 's/^enable_confirmations = true/enable_confirmations = false/' \
+    supabase/config.toml >"$dir/supabase/config.toml"
+  if grep -Eq '^(shadow_)?port = 543' "$dir/supabase/config.toml"; then echo "a port of $1 was not moved" >&2; exit 1; fi
+  echo "$dir"
+}
+
+machine_runs() { colima status -p "$PROFILE" >/dev/null 2>&1; }
+
+# Books the memory of the virtual machine for as long as it runs: a small process stands for it.
+hold() {
+  [ -f "$HELD" ] && kill -0 "$(cat "$HELD")" 2>/dev/null && return 0
+  mkdir -p "$(dirname "$HELD")"
+  nohup "$REPO/tool/web/town/server.sh" _hold >/dev/null 2>&1 &
+  echo $! >"$HELD"
+  python3 "$TOOLS/ram.py" take town 4500 "$(cat "$HELD")" "${TOWN_WAIT_S:-1800}" || { release; exit 75; }
+}
+release() { [ -f "$HELD" ] && kill "$(cat "$HELD")" 2>/dev/null; rm -f "$HELD"; }
+
+# The images that this version of the CLI starts, read out of the program itself: it would download a missing one unasked.
+images() {
+  local bin
+  bin=$(dirname "$(python3 -c 'import os,sys; print(os.path.realpath(sys.argv[1]))' "$(command -v supabase)")")
+  strings -n 8 "$bin"/supabase* | sed -nE 's/^FROM (.*) AS (pg|kong|postgrest|gotrue|storage)$/\1/p' | sort -u
+}
+
+# Refuses a start that would download something; an image counts by its own name and version, whatever mirror it is from.
+all_images() {
+  local missing=0 image there
+  there=$(docker images --format '{{.Repository}}:{{.Tag}}')
+  for image in $(images); do
+    grep -q "/${image#*/}$" <<<"$there" || { echo "missing image: $image" >&2; missing=1; }
+  done
+  [ $missing = 0 ] || { echo "nothing is downloaded without a yes: not started" >&2; exit 3; }
+}
+
+# Refuses a stack that another machine could reach: every address it listens on has to be one of this machine.
+only_here() {
+  local p open
+  p=$(first_port "$1")
+  open=$(lsof -nP -iTCP -sTCP:LISTEN | awk -v from="$p" -v to="$((p + 9))" \
+    '{n = split($9, a, ":"); if (a[n] >= from && a[n] <= to && $9 !~ /^(127\.0\.0\.1|\[::1\]):/) print $9}' | sort -u)
+  [ -z "$open" ] || { echo "open to other machines: $open" >&2; return 4; }
+}
+
+start() {
+  local dir from=$SECONDS
+  dir=$(configure "$1")
+  [ "$(df -g / | tail -1 | awk '{print $4}')" -ge 14 ] || { echo "less than 14 GB free: tidy up first" >&2; exit 75; }
+  hold
+  machine_runs || "$COLIMA" start || { release; exit 75; }
+  all_images
+  # A network of its own, whose ports are opened on 127.0.0.1 only: by default Docker opens them to the whole network.
+  docker network inspect "deskilo-town-$1" >/dev/null 2>&1 ||
+    docker network create -o com.docker.network.bridge.host_binding_ipv4=127.0.0.1 "deskilo-town-$1" >/dev/null
+  supabase start --network-id "deskilo-town-$1" --workdir "$dir" -x "$LEFT_OUT" >"$dir/start.log" 2>&1 || { tail -30 "$dir/start.log" >&2; exit 1; }
+  # a name for the data of this stack: the book of a run belongs to it (book.mjs)
+  [ -f "$dir/born" ] || python3 -c 'import uuid; print(uuid.uuid4())' >"$dir/born"
+  only_here "$1" || { supabase stop --workdir "$dir" >/dev/null 2>&1; exit 4; }
+  echo "stack $1 runs after $((SECONDS - from)) s"
+}
+
+status() {
+  local dir=$REPO/build/town/$1
+  machine_runs || { echo "the virtual machine is off"; return 0; }
+  supabase status --workdir "$dir" -o env 2>/dev/null | grep -E '^API_URL' || echo "stack $1 is off"
+  only_here "$1" && echo "on this machine only"
+  docker stats --no-stream --format '{{.Name}} {{.MemUsage}}' | grep -- "-town-$1\|_town" || true
+  docker system df | sed -n 1,5p
+}
+
+case "${1:-}" in
+  build) python3 "$TOOLS/ram.py" run town-web 4500 "${TOWN_WAIT_S:-1800}" -- \
+    flutter build web --profile --no-web-resources-cdn --pwa-strategy=none ;;
+  start) start "${2:-one}" ;;
+  status) status "${2:-one}" ;;
+  stop) supabase stop --workdir "$(configure "${2:-one}")" ;;
+  off)
+    for name in one two; do [ -d "build/town/$name" ] && supabase stop --workdir "build/town/$name" >/dev/null 2>&1 || true; done
+    "$COLIMA" stop || true
+    release || true ;;
+  wipe) [ -n "${2:-}" ] || { echo "which stack: one or two" >&2; exit 2; }
+    supabase stop --no-backup --workdir "$(configure "$2")"
+    rm -rf "build/town/$2/born" "build/town/$2/book.jsonl" "build/town/$2/people" ;;
+  _hold) while sleep 60; do :; done ;;
+  *) sed -n 5,14p "$0"; exit 2 ;;
+esac

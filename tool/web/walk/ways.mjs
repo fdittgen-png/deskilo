@@ -178,7 +178,7 @@ export async function enterBusiness(app, t, { timeout = 20000 } = {}) {
 }
 
 /** Opens [page] from the settings of the business. */
-async function openSetting(app, t, page) {
+export async function openSetting(app, t, page) {
   await app.tap(t('settingsTitle'));
   await app.idle();
   if (await app.has(t('uxSettingsSpace'))) await app.tap(t('uxSettingsSpace'));

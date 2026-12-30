@@ -1,0 +1,34 @@
+# A year in a small town
+
+A robot lives a scenario in the built web app: the businesses of a small town, day by day, on their chosen date. It works
+through the screens only. It calls no function of the server and writes nothing into the database; what a screen cannot do
+is counted and named, never passed over. It uses the parts of the walk (`tool/web/walk/README.md`), which checks every step
+for errors of the page and refused calls.
+
+The scenario and the plan for the setup are private files. They are named on the command line and never copied into the
+repository; the tests use a tiny town of their own.
+
+```
+tool/web/town/server.sh build                    # the web app, into build/web
+tool/web/town/server.sh start                    # the local server with every migration; "stop", "off", "wipe one"
+npm ci --prefix tool/web                         # Playwright, at the pinned version
+export BROWSER_EXECUTABLE="<a Chrome or Edge that is installed>"
+node tool/web/town/town.mjs count SCENARIO       # what each kind of line is, by kind and business
+node tool/web/town/town.mjs setup SCENARIO PLAN --only BA,MI
+```
+
+- **server.sh** books 4.5 GB for the virtual machine before it starts it, downloads nothing (a missing image is named and
+  the start refused), and stops a stack that another machine could reach. Mail, payments, filings and accounting are off.
+  The stack `two` has ports of its own for a later move from one server to another.
+- **reader.mjs** puts the lines of the scenario in the order of date and time over all businesses. `kinds.mjs` holds the
+  decision for each kind: a step on a screen, a figure to compare, a note, or not possible. A line that fits nothing stops it.
+- **book.mjs** keeps what is done by the ID of its line, with what the app gave for it, in `build/town/<stack>/book.jsonl`.
+  A stopped run goes on there. A step whose end is not known is looked for on the screen first.
+- **guard.mjs** asks the page after every change of business: the name ends in " UAT", the app marks the business as a test
+  one, and the server is this machine. The first no ends the run.
+- **windows.mjs** gives each person a window of their own, four at most at once, in a browser with a profile of its own
+  that reaches no other machine.
+- **setup.mjs** makes the accounts, the businesses and their functions, and chooses their date. The plan says what each
+  business is; its shape stands at the top of the file.
+- What stops a run lies in `build/town/<stack>/failures/` with the words and a picture of every window. A fault that does
+  not stop it is a line in `faults.txt`.

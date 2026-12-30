@@ -1,0 +1,89 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// Lives a year of a small town in the app, through its screens only. What it does and how to run it: README.md.
+//
+//   node tool/web/town/town.mjs count SCENARIO
+//   node tool/web/town/town.mjs setup SCENARIO PLAN [--only BA,MI] [--stack one] [--web build/web]
+//
+// SCENARIO and PLAN are private files; what the run keeps and what a failure leaves lies in build/town/<stack>.
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { assertLocal, failureReport, stackOf, wordsFrom } from '../walk/guard.mjs';
+import { Book } from './book.mjs';
+import { countTable, readFile, readScenario } from './reader.mjs';
+import { plannedBusinesses, setUp } from './setup.mjs';
+import { Windows } from './windows.mjs';
+
+const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+const argv = process.argv.slice(2);
+const opt = (name, otherwise) => { const i = argv.indexOf('--' + name); return i < 0 ? otherwise : argv[i + 1]; };
+
+/** The server of the stack whose folder is [dir], as server.sh started it: its addresses, and which town lives in it. */
+function townOf(dir) {
+  const machine = path.join(os.homedir(), '.colima', process.env.COLIMA_PROFILE ?? 'deskilo-recovery', 'docker.sock');
+  const said = execFileSync('supabase', ['status', '--workdir', dir, '-o', 'env'], {
+    encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], env: { ...process.env, DOCKER_HOST: 'unix://' + machine },
+  });
+  const { api, anon } = stackOf(said);
+  return { stack: { api: assertLocal(api), anon, live: false }, born: fs.readFileSync(path.join(dir, 'born'), 'utf8').trim() };
+}
+
+/**
+ * Runs [act] with all a step needs: the book, the windows, and the words of the app. What fails leaves its
+ * reason with the words and a picture of every open window behind; the book and the sign-ins are closed in any case.
+ */
+async function withTown(act) {
+  const dir = path.join(repo, 'build/town', opt('stack', 'one'));
+  const { stack, born } = townOf(dir);
+  const book = new Book(path.join(dir, 'book.jsonl'), born);
+  const windows = new Windows({ stack, web: path.resolve(repo, opt('web', 'build/web')), dir, executablePath: process.env.BROWSER_EXECUTABLE });
+  const t = wordsFrom(JSON.parse(fs.readFileSync(path.join(repo, 'lib/l10n/app_en.arb'), 'utf8')));
+  // What is wrong with the app and does not stop the run; the list grows from run to run.
+  const fault = (words) => {
+    fs.appendFileSync(path.join(dir, 'faults.txt'), words + '\n');
+    console.log('fault: ' + words);
+  };
+  try {
+    await windows.start();
+    await act({ book, windows, t, fault, log: console.log });
+  } catch (e) {
+    const at = path.join(dir, 'failures', new Date().toISOString().replaceAll(':', '-').slice(0, 19));
+    fs.mkdirSync(at, { recursive: true });
+    const pages = [];
+    for (const [who, { person }] of windows.open_) {
+      pages.push({ who, words: await person.app.words().catch(() => []), unseen: await person.app.unseen().catch(() => []) });
+      await windows.picture(who, path.join(at, who + '.png')).catch(() => {});
+    }
+    fs.writeFileSync(path.join(at, 'failure.txt'), failureReport('town', e.stack ?? e.message, pages));
+    throw new Error(e.message + '\nWhat the windows showed: ' + at);
+  } finally {
+    await windows.close();
+    book.close();
+  }
+}
+
+/** The commands, by their word on the command line. */
+const COMMANDS = {
+  /** Prints how many lines of the scenario are steps, figures, notes or not possible, by kind and by business. */
+  count: ([scenario]) => {
+    if (!scenario) throw new Error('count needs the file of the scenario');
+    console.log(countTable(readScenario(readFile(scenario))));
+  },
+  /** Sets up the businesses of the plan, or those of --only; what is done already is left alone. */
+  setup: async ([scenario, plan]) => {
+    if (!scenario || !plan) throw new Error('setup needs the file of the scenario and the file of the plan');
+    const planned = plannedBusinesses(readFile(scenario), readFile(plan), opt('only')?.split(','));
+    await withTown((context) => setUp(context, planned));
+  },
+};
+
+const [command, ...rest] = argv;
+if (!Object.hasOwn(COMMANDS, command ?? '')) {
+  console.error('a command is missing: ' + Object.keys(COMMANDS).join(', '));
+  process.exitCode = 2;
+} else {
+  Promise.resolve().then(() => COMMANDS[command](rest)).catch((e) => { console.error(e.message); process.exitCode ||= 1; });
+}

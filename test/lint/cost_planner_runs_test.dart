@@ -68,6 +68,8 @@ void main() {
     ('site_smoke_test.mjs', 7),
     ('check_files_test.mjs', 10),
     ('live_site_check_test.mjs', 4),
+    // Not a build: the robot that lives a year of a town in the app.
+    ('town/town_test.mjs', 9),
   ]) {
     test('the web builds side by side: $script', () {
       final node = Process.runSync('node', ['--version']);

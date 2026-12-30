@@ -1,0 +1,133 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// Tests the robot of the town without a browser: node --test tool/web/town/town_test.mjs. The scenario here is made up.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import { Book } from './book.mjs';
+import { assertTestBusiness, assertTestName } from './guard.mjs';
+import { count, countTable, readScenario } from './reader.mjs';
+
+const CALENDAR = ['ID', 'Date', 'Start', 'End', 'Space', 'Action', 'Party', 'Detail', 'Link', 'Qty', 'Unit', 'Resources', 'People and contacts'];
+
+/** A town of a baker (BA) and a mill (MI) with the given lines [id, date, start, business, kind, detail]. */
+const town = (lines) => ({
+  Workspaces: [['ID', 'Business'], [['BA', 'Baker UAT'], ['MI', 'Mill UAT']]],
+  Documents: [['ID', 'Seller'], [['F1', 'MI'], ['F2', 'BA'], ['F3', 'Paper shop']]],
+  Tickets: [['Receipt', 'Batch'], [['F2-01', 'F2'], ['F2-02', 'F2']]],
+  Time: [['Entry', 'Basis'], [['T1', 'Billable'], ['T2', 'Overhead']]],
+  Calendar: [CALENDAR, lines.map(([id, date, start, business, kind, detail = '']) =>
+    [id, date, start, '', business, kind, 'Ada', detail, '', 1, '', '', ''])],
+});
+
+test('the lines come in the order of date and time over all businesses, at the same minute in that of the file', () => {
+  const lines = readScenario(town([
+    ['E3', '2031-02-01', '08:00', 'BA', 'PO'], ['E1', '2031-01-31', '09:00', 'MI', 'Quote'],
+    ['E4', '2031-02-01', '08:00', 'MI', 'Quote'], ['E2', '2031-01-31', '23:59', 'BA', 'Count'],
+  ]));
+  assert.deepEqual(lines.map((l) => l.id), ['E1', 'E2', 'E3', 'E4']);
+});
+
+test('a document is an invoice, a bill of a supplier or the sum of the receipts of a day', () => {
+  const day = '2031-01-02';
+  const [sold, till, bought] = readScenario(town([
+    ['E1', day, '08:00', 'MI', 'Document', 'F1 · Flour'], ['E2', day, '08:01', 'BA', 'Document', 'F2 · Bread'],
+    ['E3', day, '08:02', 'BA', 'Document', 'F3 · Bags'],
+  ]));
+  assert.deepEqual([sold.as, sold.screen], ['step', 'invoices']);
+  assert.deepEqual([till.as, till.screen], ['figure', 'till']);
+  assert.deepEqual([bought.as, bought.screen], ['step', 'supplier bills']);
+});
+
+test('hours outside a project are a step with its detour named', () => {
+  const [billable, other] = readScenario(town([
+    ['E1', '2031-01-02', '08:00', 'BA', 'Time entry', 'T1 · x'], ['E2', '2031-01-02', '09:00', 'BA', 'Time entry', 'T2 · x'],
+  ]));
+  assert.equal(billable.instead, undefined);
+  assert.match(other.instead, /internal project/);
+});
+
+test('nothing is left over: the sorts add up to the number of lines, for each kind and business', () => {
+  const lines = readScenario(town([
+    ['E1', '2031-01-02', '08:00', 'BA', 'Pack'], ['E2', '2031-01-02', '09:00', 'MI', 'Quote'],
+    ['E3', '2031-01-02', '10:00', 'MI', 'Lease review'], ['E4', '2031-01-31', '22:00', 'BA', 'Reconcile'],
+  ]));
+  const { all, kinds, businesses } = count(lines);
+  assert.deepEqual(all, { all: 4, step: 1, figure: 1, note: 1, impossible: 1, detour: 0 });
+  for (const counts of [...kinds.values(), ...businesses.values()]) {
+    assert.equal(counts.step + counts.figure + counts.note + counts.impossible, counts.all);
+  }
+  assert.match(countTable(lines), /\nsum +4 +1 +1 +1 +1 +0$/);
+});
+
+test('what does not fit stops the reader, all of it at once', () => {
+  const broken = town([
+    ['E1', '2031-02-30', '08:00', 'BA', 'PO'], ['E1', '2031-01-02', '24:00', 'XX', 'Juggle'],
+  ]);
+  assert.throws(() => readScenario(broken), (e) => {
+    assert.deepEqual(e.message.split('\n').sort(), [
+      'E1: "2031-02-30" is no date', 'E1: "24:00" is no time', 'no business "XX"', 'no decision for the kind "Juggle"', 'the ID E1 is there twice',
+    ].sort());
+    return true;
+  });
+  assert.throws(() => readScenario(town([['E1', '2031-01-02', '08:00', 'BA', 'Document', 'F9 · x']])), /names nothing/);
+});
+
+/** An empty folder for the book of one test, which is deleted after it. */
+function folder(t) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'town-'));
+  t.after(() => fs.rmSync(dir, { recursive: true }));
+  return path.join(dir, 'book.jsonl');
+}
+
+test('a step that is done is never taken again, also not by the next run', async (t) => {
+  const file = folder(t);
+  let taken = 0;
+  const step = { act: async () => ({ number: 'INV-' + (++taken) }), look: async () => assert.fail('nothing to look for') };
+  const first = new Book(file, 'here');
+  assert.deepEqual(await first.once('E1', step), { number: 'INV-1' });
+  first.close();
+  const second = new Book(file, 'here');
+  assert.deepEqual(await second.once('E1', step), { number: 'INV-1' });
+  assert.equal(taken, 1);
+  second.close();
+});
+
+test('a step whose end is not known is looked for on the screen, and taken only when it is not there', async (t) => {
+  const file = folder(t);
+  const first = new Book(file, 'here');
+  for (const id of ['E1', 'E2']) await assert.rejects(first.once(id, { act: async () => { throw new Error('the page is gone'); } }), /gone/);
+  assert.equal(first.of('E1').state, 'failed');
+  first.close();
+  fs.appendFileSync(file, '{"id":"E3","sta'); // the run ended while it wrote
+  const second = new Book(file, 'here');
+  const never = async () => assert.fail('it is there already');
+  assert.deepEqual(await second.once('E1', { act: never, look: async () => ({ number: 'INV-7' }) }), { number: 'INV-7' });
+  assert.deepEqual(await second.once('E2', { act: async () => ({ number: 'INV-8' }), look: async () => null }), { number: 'INV-8' });
+  assert.equal(second.of('E3'), undefined);
+  second.close();
+  assert.equal(new Book(file, 'here').of('E1').found, true);
+});
+
+test('a book is of one town, and of one run at a time', (t) => {
+  const file = folder(t);
+  new Book(file, 'here').close();
+  assert.throws(() => new Book(file, 'there'), /another town/);
+  fs.writeFileSync(file + '.lock', String(process.ppid));
+  assert.throws(() => new Book(file, 'here'), /another run/);
+});
+
+test('the robot works on this machine and in a test business only', () => {
+  const page = { api: 'http://127.0.0.1:55321', words: ['Baker UAT', 'Test space: practice'], name: 'Baker UAT', mark: 'Test space' };
+  assertTestBusiness(page);
+  for (const [change, says] of [
+    [{ api: 'https://example.org' }, /not this machine/],
+    [{ api: 'http://127.0.0.1.example.org' }, /not this machine/],
+    [{ name: 'Baker', words: ['Baker', 'Test space'] }, /does not end in/],
+    [{ words: ['The Baker UAT', 'Test space'] }, /does not say that it is in/],
+    [{ words: ['Baker UAT'] }, /as a test one/],
+  ]) assert.throws(() => assertTestBusiness({ ...page, ...change }), says);
+  for (const name of ['UAT', ' UAT', 'BakerUAT', undefined]) assert.throws(() => assertTestName(name), /does not end in/);
+});
