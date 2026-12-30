@@ -462,7 +462,7 @@
       }
     }
   },
-  "accessRuleEvents": "You, the member who acted, and the admins.",
+  "accessRuleEvents": "You, the person who acted, whoever may see this kind of event by their role, and whoever decides on it.",
   "@accessRuleEvents": {
     "description": "#718/#719 - calendar hub"
   },

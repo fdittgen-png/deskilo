@@ -181,7 +181,7 @@
       }
     }
   },
-  "accessRuleEvents": "Lei, il membro che ha agito e gli admin.",
+  "accessRuleEvents": "Lei, la persona che ha agito, chi per il suo ruolo vede questo tipo di evento e chi decide in merito.",
   "@accessRuleEvents": {
     "description": "#718/#719 - calendar hub"
   },

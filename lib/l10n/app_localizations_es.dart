@@ -341,7 +341,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get accessRuleEvents => 'Usted, el miembro que actuó y los admins.';
+  String get accessRuleEvents =>
+      'Usted, la persona que actuó, quienes por su rol ven este tipo de evento y quienes deciden sobre él.';
 
   @override
   String accessRuleManagedProfile(String people) {

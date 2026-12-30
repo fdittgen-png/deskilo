@@ -677,7 +677,7 @@ abstract class AppLocalizations {
   /// #718/#719 - calendar hub
   ///
   /// In en, this message translates to:
-  /// **'You, the member who acted, and the admins.'**
+  /// **'You, the person who acted, whoever may see this kind of event by their role, and whoever decides on it.'**
   String get accessRuleEvents;
 
   /// #914 access rule: profile
