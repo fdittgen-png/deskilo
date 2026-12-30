@@ -100,7 +100,7 @@ begin
            valid_from = (p_entry ->> 'valid_from')::date,
            valid_until = (p_entry ->> 'valid_until')::date,
            dst_policy = coalesce(p_entry ->> 'dst_policy', 'earlier'),
-           retired_at = case when coalesce((p_entry ->> 'retired')::boolean, false) then coalesce(retired_at, now()) end,
+           retired_at = case when coalesce((p_entry ->> 'retired')::boolean, false) then coalesce(retired_at, public.business_now(p_workspace_id)) end,
            revision = revision + 1
      where id = p_entry_id
     returning * into e;

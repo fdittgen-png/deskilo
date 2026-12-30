@@ -15,7 +15,7 @@ begin
    where d.id = p_deposit;
   if p_amount > 0 then
     v_sources := v_sources || jsonb_build_array(jsonb_strip_nulls(jsonb_build_object('kind', p_kind, 'ref', p_ref,
-                   'amount_minor', p_amount, 'ledger_entry_id', p_ledger, 'at', now())));
+                   'amount_minor', p_amount, 'ledger_entry_id', p_ledger, 'at', public.business_now((select d.workspace_id from public.session_deposits d where d.id = p_deposit)))));
   end if;
   update public.session_deposits d
      set late_sources = coalesce(v_sources, '[]'::jsonb),

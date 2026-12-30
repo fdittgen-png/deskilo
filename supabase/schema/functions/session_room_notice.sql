@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.session_room_notice(p_reservation_id uuid, p_k
  SET search_path TO 'public'
 AS $function$
   insert into public.session_notices (workspace_id, kind, room_reservation_id, member_id, occasion, revision, due_at, facts)
-  select r.workspace_id, p_kind, r.id, m.id, k.number::text, k.number, now(),
+  select r.workspace_id, p_kind, r.id, m.id, k.number::text, k.number, public.business_now(r.workspace_id),
          jsonb_build_object('room_id', r.room_id, 'starts_at', r.starts_at, 'ends_at', r.ends_at)
     from public.session_room_reservations r
     join public.session_practitioners p on p.workspace_id = r.workspace_id and p.id = r.practitioner_id

@@ -43,7 +43,7 @@ begin
   end if;
 
   -- a started booking is being used where it is: its place is not changed under it
-  if v_res.status = 'checked_in' or (v_res.status = 'reserved' and v_res.starts_at <= now()) then
+  if v_res.status = 'checked_in' or (v_res.status = 'reserved' and v_res.starts_at <= public.business_now(v_res.workspace_id)) then
     raise exception 'a booking that has started keeps its place' using errcode = 'DKK43';
   end if;
   if v_res.status <> 'reserved' then

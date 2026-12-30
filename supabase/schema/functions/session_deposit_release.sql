@@ -14,12 +14,12 @@ begin
   if v_d.state <> 'held' then
     return;
   end if;
-  update public.payment_intents p set claim_withdrawn_at = now()
+  update public.payment_intents p set claim_withdrawn_at = public.business_now(v_d.workspace_id)
    where p.workspace_id = v_d.workspace_id and v_d.invoice_id = any (p.claimed_invoice_ids) and p.status = 'created'
      and p.claim_withdrawn_at is null;
   select m.* into v_actor from public.invoices i join public.members m on m.id = i.issuer_member_id where i.id = v_d.invoice_id;
   update public.session_deposits
-     set state = 'lapsed', lapsed_at = now(),
+     set state = 'lapsed', lapsed_at = public.business_now(v_d.workspace_id),
          credit_note_id = public.invoice_credit_note_whole_core(v_d.workspace_id, v_d.invoice_id, v_actor,
                             md5('session_deposit_lapse:' || v_d.id::text)::uuid)
    where id = v_d.id;

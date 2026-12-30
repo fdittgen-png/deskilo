@@ -31,15 +31,15 @@ begin
         status = 'completed'
     where workspace_id = p_workspace_id
       and status = 'reserved'
-      and ends_at < now();
+      and ends_at < public.business_now(p_workspace_id);
 
-  -- Forgot to leave: close at the reservation's own end, not at now() —
+  -- Forgot to leave: close at the reservation's own end, not at public.business_now(p_workspace_id) —
   -- the seat was only theirs until ends_at.
   update public.reservations
     set checked_out_at = ends_at,
         status = 'completed'
     where workspace_id = p_workspace_id
       and status = 'checked_in'
-      and ends_at < now();
+      and ends_at < public.business_now(p_workspace_id);
 end;
 $function$

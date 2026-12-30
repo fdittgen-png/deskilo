@@ -8,7 +8,8 @@ import 'dart:math';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../demo_money.dart';
-import 'demo_payment_apply.dart' show DemoInvoiceBalance, demoInvoiceBalance;
+import 'demo_payment_apply.dart' show DemoInvoiceBalance, demoInvoiceBalance, demoSettledByPayment;
+import 'demo_waiting_match.dart' show demoSettlementUnapproved;
 
 /// What became of one invoice, as `invoice_standing` answers it: the invoice that collects its money (null while it stands
 /// alone), the state in the word its order says, and what of its own amount was paid, is open and was given up. A part payment
@@ -42,7 +43,9 @@ DemoInvoiceStanding demoInvoiceStanding(DemoMoney money, Invoice invoice) {
   final asked = collector ?? invoice;
   final balance = demoInvoiceBalance(money, asked);
   final open = max(0, balance.total - balance.paid - balance.givenUp);
-  final state = _stateOf(asked, balance, open);
+  // where payments are approved, one that owes nothing is settled by its yes alone
+  final waits = open <= 0 && demoSettlementUnapproved(money, asked);
+  final state = waits && !asked.isVoided ? 'unpaid' : _stateOf(asked, balance, open);
   if (collector == null) {
     final counts = !invoice.isVoided;
     return (
@@ -63,6 +66,43 @@ DemoInvoiceStanding demoInvoiceStanding(DemoMoney money, Invoice invoice) {
     open: state == 'unpaid' || state == 'partly' ? own : 0,
     givenUp: state == 'given_up' ? own : 0,
     divided: state != 'partly' && (state != 'given_up' || balance.paid <= 0),
+  );
+}
+
+/// What the money of an invoice means for the thing it was written for, as `invoice_paid_answer` says it: whether it is paid
+/// [whole], whether its rest was given up, how many [cents] came in for it, and the moment a collective invoice was completed
+/// ([completedAt], null for one that stands alone or is not paid).
+typedef DemoPaidAnswer = ({bool collected, bool whole, bool givenUp, int cents, DateTime? completedAt});
+
+/// Whether [invoice] is paid in [money], by its own payment or by that of the collective invoice it was taken into: a pass, the
+/// deposit of an appointment, a place in a class, the work of a service and the VAT rate of a deposit ask here. A part payment
+/// of a collective invoice is no money of any single one, and an invoice its own credit notes cover was called off.
+DemoPaidAnswer demoPaidAnswer(DemoMoney money, Invoice invoice) {
+  final standing = demoInvoiceStanding(money, invoice);
+  final collector = standing.collector;
+  if (collector == null) {
+    final match = money.invoiceMatchesStore[invoice.id];
+    final counts = match != null && !match.pending;
+    return (
+      collected: false,
+      // credited after it was paid, it stays paid: what is paid back is a matter of the credit note
+      whole: counts && (match.paidCents >= invoice.totalCents || demoSettledByPayment(money, invoice)),
+      givenUp: counts && match.writeoffAt != null,
+      cents: counts ? match.paidCents : 0,
+      completedAt: null,
+    );
+  }
+  final notes = money.invoices.where((n) => n.creditOfInvoiceId == invoice.id && !n.isVoided && n.totalCents < 0);
+  final live = notes.fold(0, (sum, n) => sum - n.totalCents) < invoice.totalCents;
+  // a credit note in a collective invoice was taken off what the customer paid there
+  final takenOff = notes.where((n) => n.settledByInvoiceId != null).fold(0, (sum, n) => sum - n.totalCents);
+  final paid = standing.state == 'paid';
+  return (
+    collected: true,
+    whole: paid && live,
+    givenUp: standing.state == 'given_up' && live,
+    cents: paid ? max(0, invoice.totalCents - takenOff) : 0,
+    completedAt: paid ? money.invoiceMatchesStore[collector.id]?.matchedAt : null,
   );
 }
 

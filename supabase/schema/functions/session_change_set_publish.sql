@@ -110,7 +110,7 @@ begin
     -- whether the people moved or called off were told: not while the session notices are off
     'notified', public.feature_effective(p_workspace_id, 'sessionNotices'));
   update public.session_change_sets
-     set state = 'published', published_at = now(), published_request_id = p_request_id, publish_outcome = v_outcome,
+     set state = 'published', published_at = public.business_now(p_workspace_id), published_request_id = p_request_id, publish_outcome = v_outcome,
          revision = revision + 1
    where id = s.id;
   return v_outcome;

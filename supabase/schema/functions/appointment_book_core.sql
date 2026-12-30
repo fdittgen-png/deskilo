@@ -50,7 +50,7 @@ begin
                             'a deposit needs the invoices without a month and their credit notes');
     end if;
     -- the hold ends before the free cancellation does: a time held and let lapse costs what a late cancellation costs
-    v_hold_until := now() + make_interval(mins =>
+    v_hold_until := public.business_now(p_workspace_id) + make_interval(mins =>
                       (public.setting_value(p_workspace_id, 'sessions.appointment_hold_minutes') #>> '{}')::int);
     if v_hold_until > p_starts_at - make_interval(hours =>
                         (public.session_booking_rules(p_workspace_id, p_service_id) ->> 'cancel_hours')::int) then

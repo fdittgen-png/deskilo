@@ -10,17 +10,15 @@ insert into sorted values
   'book_periods.closed_at counter_journal_entries.occurred_at counter_payment_reversals.reversed_at counter_till_sessions.opened_at
    customer_order_invoicings.invoiced_at customer_quote_conversions.converted_at customer_quote_decisions.recorded_at customer_quote_deposits.asked_at event_decisions.decided_at events.created_at
    expense_occurrences.created_at goods_deliveries.delivered_at goods_home_vat_records.recorded_at goods_proof_records.recorded_at guest_passes.sold_at
-   interworkspace_changes.made_at interworkspace_orders.proposed_at invoice_dunning_holds.placed_at invoice_link_deliveries.delivered_at
+   guest_participations.requested_at interworkspace_changes.made_at interworkspace_orders.proposed_at invoice_dunning_holds.placed_at invoice_link_deliveries.delivered_at
    invoice_match_history.at invoice_match_payments.matched_at invoice_matches.matched_at invoice_reminders.sent_at invoices.issued_at
-   ledger_credit_moves.moved_at ledger_entries.created_at member_credit_uses.created_at member_credits.purchased_at price_negotiations.created_at
-   remote_orders.acted_at service_fulfilment_transitions.occurred_at setting_values.valid_from stock_repacks.made_at
-   vat_declarations.created_at'),
+   ledger_credit_moves.moved_at ledger_entries.created_at member_credit_uses.created_at member_credits.purchased_at member_term_changes.released_at members.joined_at price_negotiations.created_at
+   quota_extensions.created_at remote_orders.acted_at reservations.created_at service_fulfilment_transitions.occurred_at session_notices.due_at session_sale_allocations.written_at session_teacher_placements.placed_at session_withdrawal_notices.received_at
+   setting_values.valid_from stock_repacks.made_at usage_records.created_at vat_declarations.created_at'),
 -- set_tax_exemption_certificate always hands in the day of the business
 ('the business, always handed in', 'tax_exemption_certificates.valid_from'),
 ('the business, branch 4',
-  'analytics_history.since guest_participations.requested_at member_term_changes.released_at
-   members.joined_at quota_extensions.created_at reservations.created_at session_notices.due_at session_sale_allocations.written_at
-   session_teacher_placements.placed_at session_withdrawal_notices.received_at usage_records.created_at'),
+  'analytics_history.since'),
 ('evidence',
   'accessories.created_at account_badge_pins.pin_set_at account_conversations.updated_at account_group_members.joined_at
    account_group_messages.created_at account_groups.created_at account_groups.last_message_at account_messages.created_at
@@ -72,11 +70,12 @@ create function pg_temp.unsorted() returns text language sql as $f$ select coale
 select is(pg_temp.unsorted(), '', 'each column that fills in the time is sorted: name it here as evidence, or fill it with public.business_now(<business>) when it is a date of the business');
 select is((select coalesce(string_agg(col, ' ' order by col collate "C"), '') from known where col not in (select f.col from found f)), '', 'and a column that no longer does it has left the list');
 select is((select count(*)::int from known), (select count(distinct col)::int from known), 'no column is sorted twice');
-select cmp_ok((select count(*)::int from known where kind = 'the business, branch 4'), '<=', 11, 'the columns that wait for the date of the business only become fewer');
+select cmp_ok((select count(*)::int from known where kind = 'the business, branch 4'), '<=', 1, 'the columns that wait for the date of the business only become fewer');
 select is((select string_agg(col, ' ' order by col collate "C") from known where kind = 'the business, by its trigger'),
   (select string_agg(c.relname || '.' || a, ' ' order by (c.relname || '.' || a) collate "C") from pg_trigger t join pg_class c on c.oid = t.tgrelid,
-     regexp_split_to_table(rtrim(encode(t.tgargs, 'escape'), '\000'), '\\000') a where t.tgname = 'a0_business_time'),
+     regexp_split_to_table(rtrim(encode(t.tgargs, 'escape'), '\000'), '\\000') a where t.tgfoid = 'public.business_time_stamp'::regproc),
   'each of the columns has the trigger that puts the time of the business into it');
+-- a decision learns its business in a trigger from its event: only there the moment is asked for afterwards
 select is((select string_agg(c.relname, ' ' order by c.relname) from pg_class c where exists (select 1 from pg_trigger t where t.tgrelid = c.oid and t.tgname = 'a0_business_time')
    and (select min(t.tgname::text collate "C") from pg_trigger t where t.tgrelid = c.oid and not t.tgisinternal) <> 'a0_business_time'), null,
   'and it comes before every other trigger of its table, which read the date of the row');

@@ -15,7 +15,7 @@ begin
     -- nothing was taken from a pass: an invoice of the place alone is credited instead
     return public.session_place_invoice_back(p_workspace_id, p_booking_id);
   end if;
-  update public.session_entitlement_uses set state = 'given_back', given_back_at = now() where id = v_use.id;
+  update public.session_entitlement_uses set state = 'given_back', given_back_at = public.business_now(p_workspace_id) where id = v_use.id;
   -- what paid for the session comes back to it; its validity stays as it is
   update public.session_entitlements set sessions_left = sessions_left + v_use.units
    where id = v_use.entitlement_id and sessions_left is not null;

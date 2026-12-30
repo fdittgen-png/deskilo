@@ -38,7 +38,7 @@ begin
    where b.workspace_id = p_workspace_id and b.session_id = v_s.id and b.state in ('booked', 'held')
    order by b.created_datetime limit 1 for update;
   if v_s.id is null or v_s.origin <> 'appointment' or v_s.state not in ('scheduled', 'held_for_payment')
-     or v_s.starts_at <= now() or v_b.id is null then
+     or v_s.starts_at <= public.business_now(p_workspace_id) or v_b.id is null then
     perform public.refuse('DKO08', '{"reason": "not_movable"}'::jsonb, 'only an appointment still to come is reassigned');
   end if;
   select * into v_service from public.services s where s.workspace_id = p_workspace_id and s.id = v_s.service_id;
