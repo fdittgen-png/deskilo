@@ -39,8 +39,9 @@ const _askedByTwoParts = {'GET /rest/v1/installation_identity?select=installatio
 /// moved, which the app reads anyway to know its first page.
 const _requests = 34;
 
-/// The same on a server without the figures: every source reads its own list, after the one question that finds it out.
-const _requestsWithoutFigures = 50;
+/// The same on a server without the figures: every source reads its own list, after the one question that finds it out. The payments
+/// take a question more: that server does not know the records of each refund either.
+const _requestsWithoutFigures = 51;
 
 /// A server that has nothing waiting and notes every request. It holds its
 /// answers until [answerNext] hands them out, so no two arrive together.
@@ -71,15 +72,16 @@ class _Server {
       final turn = Completer<void>();
       _held.add(turn);
       await turn.future;
-      final waiting = request.url.path.endsWith('/workspace_waiting_v1');
+      // a server without the figures is older than the records of each refund too
+      final missing = !figures && (request.url.path.endsWith('/workspace_waiting_v1') || request.url.path.endsWith('/payment_adjustments_v1'));
       return http.Response(
         jsonEncode(switch (request.url.path.split('/').last) {
           'installation_identity' => {'installation_id': 'inst-1'},
           'workspace_waiting_v1' when figures => {'figures': <String, Object?>{}, 'failed': <String>[]},
-          'workspace_waiting_v1' => {'code': PgCode.pgrstFunctionNotFound, 'message': 'no such function'},
+          'workspace_waiting_v1' || 'payment_adjustments_v1' when missing => {'code': PgCode.pgrstFunctionNotFound, 'message': 'no such function'},
           _ => const <Object?>[],
         }),
-        waiting && !figures ? 404 : 200,
+        missing ? 404 : 200,
         headers: {'content-type': 'application/json', ...contentRange(0)},
         request: request,
       );
