@@ -13,7 +13,7 @@ import { daysOf, live, minuteOf, Tally } from './days.mjs';
 import { giveWay, overdue } from './others.mjs';
 import { fileOf, outfitOf } from './outfit.mjs';
 import { assertTestBusiness, assertTestName } from './guard.mjs';
-import { hoursOf, projectOf, typedLength } from './hours.mjs';
+import { hoursOf, projectOf, recordsHours, typedLength } from './hours.mjs';
 import { gather, personCalled, personIn } from './people.mjs';
 import { count, countTable, readScenario } from './reader.mjs';
 import { plannedBusinesses, setUp } from './setup.mjs';
@@ -322,7 +322,7 @@ test('a business that went on is brought back before a line of an earlier day is
 test('hours go to the project of their kind, and only for who is in its team', () => {
   const file = { ...town([]), People: [['ID', 'Name', 'Test email'], [['P1', 'Ada Moss', 'a@x.invalid'], ['P2', 'Bo Lind', 'b@x.invalid']]],
     Roles: [['Space', 'Person'], [['BA', 'Ada Moss'], ['BA', 'Bo Lind']]] };
-  const projects = [{ name: 'Mill', basis: ['Billable'], about: 'Mill', team: [] }, { name: 'House', basis: ['Payroll'], team: ['P2'] }];
+  const projects = [{ name: 'Mill', basis: ['Billable'], about: 'Mill', team: [], rate: '65' }, { name: 'House', basis: ['Payroll'], team: ['P2'], rate: '20' }];
   const plan = { id: 'BA', owner: { id: 'P1' }, outfit: { projects } };
   const line = (party, detail) => ({ id: 'U1', kind: 'Time entry', business: 'BA', party, detail, qty: 150 });
   assert.deepEqual(hoursOf(line('Bo', 'T1 · Payroll · Oven · clean')), { number: 'T1', basis: 'Payroll', work: 'Oven · clean', minutes: 150 });
@@ -455,4 +455,12 @@ test('the running town books 100 MB, and 1000 MB only before its browser opens a
   const script = fs.readFileSync(new URL('server.sh', import.meta.url), 'utf8');
   assert.match(script, /^ {2}settle\) book_again 100 ;;$/m);
   assert.match(script, /^ {2}resume\) book_again 1000 ;;$/m);
+});
+
+test('hours without a price have no way through the page of a project, which refuses them', () => {
+  const file = { People: [['ID', 'Name', 'Test email'], [['P001', 'Ada Moss', 'a@example.test']]], Roles: [['Person', 'Space'], [['Ada Moss', 'BA']]] };
+  const line = { detail: 'T1 · Payroll · Oven', qty: 30, party: 'Ada' };
+  const plan = (rate) => ({ id: 'BA', owner: { id: 'P001' }, outfit: { projects: [{ name: 'Oven', basis: ['Payroll'], team: [], rate }] } });
+  assert.ok(recordsHours({ file }, { line, plan: plan('65') }));
+  assert.ok(!recordsHours({ file }, { line, plan: plan(undefined) }));
 });

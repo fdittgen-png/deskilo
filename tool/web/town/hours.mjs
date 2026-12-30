@@ -25,11 +25,14 @@ export const typedLength = (minutes) => Math.floor(minutes / 60) + ':' + String(
 export const projectOf = (plan, line) => plan.outfit?.projects?.find((p) =>
   p.basis.includes(hoursOf(line).basis) && (!p.about || line.detail.includes(p.about)));
 
-/** Whether the hours of [line] have a project, and their person is in its team. */
+/**
+ * Whether the hours of [line] have a project with a price for the hour, and their person is in its team. The page of the
+ * project takes no hours without a price above zero, so work for the business itself has no way through it.
+ */
 export function recordsHours({ file }, { line, plan }) {
   const project = projectOf(plan, line);
   const who = project && personIn(file, plan.id, line.party)?.id;
-  return !!who && [plan.owner.id, ...project.team].includes(who);
+  return !!project?.rate && !!who && [plan.owner.id, ...project.team].includes(who);
 }
 
 /** Opens the list of the work of the project called [name]. */
@@ -111,7 +114,7 @@ export async function recordHours(context, { line, plan }) {
       await app.fill(t('projectsFieldWorkType'), number + ' ' + work);
       await app.fill(t('projectsFieldTime'), typedLength(minutes));
       await app.choose(t('projectsFieldWorker'), who.name);
-      if (rate) await app.fill(t('projectsFieldSellHourly'), rate); // work for the house itself has no price
+      await app.fill(t('projectsFieldSellHourly'), rate);
       await app.tap(t('commonSave'));
       await app.see(number + ' ');
       return { number };

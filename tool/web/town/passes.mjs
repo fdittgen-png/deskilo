@@ -61,7 +61,7 @@ export async function billPass(context, { line, plan, all }) {
   await sellPass(context, { line: passOf(all, line), plan });
   const owner = await ownerOf(context, plan);
   await book.once(line.id, {
-    look: async () => { throw new Error(line.id + ': it is not known whether the month of "' + who.name + '" was billed; look by hand'); },
+    look: async () => null, // the app bills a month only once and says so: taken again, this makes no second bill
     act: () => owner.step('bills the month of "' + who.name + '" with the pass (' + doc.ID + ')', async (app) => {
       await app.press('Escape');
       await open(app, [t('uxNavSales')], t('featureInvoicing'));

@@ -105,7 +105,6 @@ export async function sell(context, { line, plan }) {
 export async function closeDay(context, { line, plan }) {
   const { book, t, file } = context;
   const cents = Math.round(Number(line.qty) * 100);
-  const covers = table(file, 'Tickets').filter((one) => one.Space === plan.id && one.Date === line.date).reduce((sum, one) => sum + Number(one.Covers), 0);
   const { float } = plan.outfit.till;
   const owner = await ownerOf(context, plan);
   await book.once('till/' + plan.id + '/' + line.date + '/close', {
@@ -138,7 +137,7 @@ export async function closeDay(context, { line, plan }) {
       await app.idle();
       const words = (await app.words()).join('\n');
       if (!words.includes(euros(cents))) throw new Error('the report of the day does not say ' + euros(cents));
-      return { compared: { cents, covers } };
+      return { compared: { cents } };
     }),
   });
 }

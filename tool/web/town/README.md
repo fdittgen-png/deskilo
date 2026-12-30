@@ -42,8 +42,11 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
   day in as one statement; a payment has a way only once the book knows the number of its invoice.
 - **till.mjs** opens the till with its float, sells what each table had and takes the card, counts the drawer, closes the
   day and compares its report with the sum of the scenario. The till has no commissioning: the app only warns of it.
+- **passes.mjs** sells a pass and, where it is paid on the same day, issues the bill of the running month for it.
+- **stock.mjs** compares what is left of an item once the sales of the day are done.
 - **hours.mjs** makes the projects with their teams and records the hours of each person on them. A project needs a
-  customer, so work for the business itself is kept on one whose customer is the business.
+  customer, so work for the business itself is kept on one whose customer is the business. Its hours have no way yet: the
+  page of a project takes none without a price above zero.
 - What the town keeps lies in `~/.deskilo-town` (or `TOWN_HOME`), never in `build/`: the book and the sign-ins of the
   people cannot be made again, and without them the data on the server is of no use. After each run a copy of both goes
   to `kept/` there, and the last three stay; to go on from one, copy what is in it back to `<stack>/`.
