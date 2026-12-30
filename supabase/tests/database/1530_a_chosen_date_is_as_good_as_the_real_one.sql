@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- 1533: the same three months in two test businesses, from January to the night in March in which the clocks change. The second one
+-- 1530: the same three months in two test businesses, from January to the night in March in which the clocks change. The second one
 -- stands on a chosen date. The first one has a server that really is on those days: the clock of three_businesses.sql answers now().
 -- In the end every table of the two is compared. What still differs stands in a list with the branch that clears it, and the list
 -- only becomes shorter. The year lies far ahead so that the real date never comes between. Rolled back.

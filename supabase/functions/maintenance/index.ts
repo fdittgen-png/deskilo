@@ -155,6 +155,7 @@ async function stillToGo(
     const names = answer.error ? [] : ((answer.data ?? []) as string[]);
     return batch.filter((name) => names.includes(name));
   } catch {
+    // handled: no answer means none may go
     return [];
   }
 }
@@ -189,7 +190,7 @@ export async function removeOldRecordsFiles(
       try {
         error = (await service.storage.from(bucket).remove(batch)).error;
       } catch {
-        // stays "unreachable": the next night asks again
+        // handled: stays "unreachable", the next night asks again
       }
       if (error) {
         for (const item of batch) failures.push({ item, reason: "remove_failed" });
