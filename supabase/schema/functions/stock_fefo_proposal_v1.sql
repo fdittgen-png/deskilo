@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.stock_fefo_proposal_v1(p_workspace_id uuid, p_
  SET search_path TO 'public'
 AS $function$
 declare
-  v_today date := (now() at time zone coalesce(
+  v_today date := (public.business_now(p_workspace_id) at time zone coalesce(
     (select nullif(w.timezone, '') from public.workspaces w where w.id = p_workspace_id), 'UTC'))::date;
   v_left numeric := p_quantity;
   v_lots jsonb := '[]'::jsonb;

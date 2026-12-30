@@ -9,6 +9,6 @@ AS $function$
 declare v_id uuid;
 begin
   insert into public.events (workspace_id, type, action, actor_member_id, subject_member_id, payload, status, decided_at)
-  values (p_workspace_id, p_type, 'created', p_actor, p_subject, p_payload, 'applied', now()) returning id into v_id;
+  values (p_workspace_id, p_type, 'created', p_actor, p_subject, p_payload, 'applied', public.business_now(p_workspace_id)) returning id into v_id;
   return v_id;
 end $function$

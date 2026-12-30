@@ -33,7 +33,8 @@ begin
   case public.invoice_match_blocker(p_invoice_id)
     when 'unknown' then raise exception 'unknown invoice' using errcode = 'DKB02';
     when 'voided' then raise exception 'invoice is voided' using errcode = 'DKI03';
-    when 'settled' then raise exception 'invoice is settled' using errcode = 'DKI04';
+    when 'settled' then
+      perform public.refuse('DKI04', '{"reason": "settled"}'::jsonb || public.invoice_collective_json(p_invoice_id), 'invoice is settled');
     when 'matched' then raise exception 'invoice already matched' using errcode = 'DKI06';
     when 'nothing_due' then raise exception 'nothing is due on this invoice' using errcode = 'DKI06';
     else null;
@@ -151,7 +152,7 @@ begin
      || case when p_claim_source is null then '{}'::jsonb
              else jsonb_build_object('claim_source', p_claim_source) end,
      case when v_has_policy then 'pending' else 'confirmed' end,
-     case when v_has_policy then null else now() end)
+     case when v_has_policy then null else public.business_now(v_invoice.workspace_id) end)
   returning id into v_event_id;
 
   -- The junction row reserves the payment even while pending.
@@ -171,7 +172,7 @@ begin
             note = case when v_note = '' then note else v_note end,
             payment_ledger_id = p_payment_ledger_id,
             credit_ledger_id = coalesce(v_credit_id, credit_ledger_id),
-            matched_at = now(),
+            matched_at = public.business_now(v_invoice.workspace_id),
             by_name = v_actor_name
         where invoice_id = p_invoice_id;
     end if;

@@ -79,8 +79,8 @@ do $$ begin perform pg_temp.hold(717, 205, 601, 3, 4); end $$;   -- Dan's ten cl
 do $$ begin perform pg_temp.hold(718, 205, 603, 1, 2); end $$;   -- his trial ends in two; a freeze moves its end before the send
 
 -- ── queued once, for the passes near their end ─────────────────────────────────────────────────────────────────────
-select is(public.session_pass_endings_queue(), 4, 'the queue takes the four passes whose end is near');
-select is(public.session_pass_endings_queue(), 0, 'and run again it takes none');
+select is((public.session_pass_endings_queue() ->> 'queued')::int, 4, 'the queue takes the four passes whose end is near');
+select is((public.session_pass_endings_queue() ->> 'queued')::int, 0, 'and run again it takes none');
 select is(pg_temp.notices(711) || '/' || pg_temp.notices(714) || '/' || pg_temp.notices(717) || '/' || pg_temp.notices(718),
   'queued/queued/queued/queued', 'one notice for each, written once');
 select ok((select n.session_id is null and n.booking_id is null and n.member_id = pg_temp.u(202)
@@ -123,7 +123,7 @@ select is(pg_temp.notices(714) || '/' || pg_temp.notices(718), 'dropped:supersed
 
 -- ── a pass that ends today is still told; one already over is not ────────────────────────────────────────────────
 do $$ begin perform pg_temp.hold(719, 202, 602, 3, 0); end $$;
-select is(public.session_pass_endings_queue(), 1, 'a pass whose last day is today is queued');
+select is((public.session_pass_endings_queue() ->> 'queued')::int, 1, 'a pass whose last day is today is queued');
 update public.session_entitlements set valid_until = valid_from where id = pg_temp.u(719);
 update public.session_notices set occasion = 'u' || (public.workspace_today(pg_temp.u(101)) - 60)
  where entitlement_id = pg_temp.u(719);
@@ -133,7 +133,7 @@ select is(pg_temp.notices(719), 'dropped:lapsed', 'a pass already over is not to
 -- ── nothing while the business sells no passes ────────────────────────────────────────────────────────────────────
 update public.workspaces set feature_flags = feature_flags || '{"sessionPasses": false}' where id = pg_temp.u(101);
 do $$ begin perform pg_temp.hold(720, 202, 602, 3, 1); end $$;
-select is(public.session_pass_endings_queue(), 0, 'with passes off nothing is queued');
+select is((public.session_pass_endings_queue() ->> 'queued')::int, 0, 'with passes off nothing is queued');
 select is(jsonb_array_length(pg_temp.run_as(2, format('select public.session_notice_choices_v1(%L)::text', pg_temp.u(101)))::jsonb), 2,
   'and the end of a pass is not offered');
 

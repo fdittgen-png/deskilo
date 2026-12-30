@@ -38,7 +38,8 @@ begin
   select i.id,i.currency,i.id in (select invoice_id from ordered) of_order,coalesce(public.kpi_invoice_net(i.vat_totals),i.total_cents)
      +(select coalesce(sum(coalesce(public.kpi_invoice_net(c.vat_totals),c.total_cents)),0) from public.invoices c
        where c.workspace_id=w and c.credit_of_invoice_id=i.id and c.voided_at is null) net,
-    (select b.to_collect+b.given_up from public.invoice_balance(i.id) b) due,i.voided_at is null and i.settled_by_invoice_id is null and not exists(select
+    case when i.settled_by_invoice_id is null then (select b.to_collect+b.given_up from public.invoice_balance(i.id) b)
+     else (select b.open+b.given_up from public.invoice_standing(i.id) b) end due,i.voided_at is null and not exists(select
      from public.invoices c where c.workspace_id=w and c.credit_of_invoice_id=i.id and c.voided_at is null having -sum(c.total_cents)>=i.total_cents) stands
    from public.invoices i where i.workspace_id=w and i.id in (select issued_invoice_id from entry union select invoice_id from ordered)
  ), orders as (

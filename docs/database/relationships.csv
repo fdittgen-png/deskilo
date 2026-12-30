@@ -144,13 +144,11 @@ defined,public.billing_party_link_codes,workspace_id,public.workspaces,id,billin
 defined,public.billing_party_link_codes,workspace_id created_by,public.members,workspace_id id,billing_party_link_codes_workspace_id_created_by_fkey,SET NULL (created_by),NO ACTION,true
 defined,public.billing_party_link_codes,workspace_id revoked_by,public.members,workspace_id id,billing_party_link_codes_workspace_id_revoked_by_fkey,SET NULL (revoked_by),NO ACTION,true
 defined,public.billing_party_link_decisions,link_id,public.billing_party_links,id,billing_party_link_decisions_link_id_fkey,CASCADE,NO ACTION,true
-defined,public.billing_party_link_decisions,workspace_id,public.workspaces,id,billing_party_link_decisions_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.billing_party_link_decisions,workspace_id decided_by,public.members,workspace_id id,billing_party_link_decisions_workspace_id_decided_by_fkey,SET NULL (decided_by),NO ACTION,true
 defined,public.billing_party_link_decisions,workspace_id revoked_by,public.members,workspace_id id,billing_party_link_decisions_workspace_id_revoked_by_fkey,SET NULL (revoked_by),NO ACTION,true
 defined,public.billing_party_links,auto_accept_by,public.members,id,billing_party_links_auto_accept_by_fkey,SET NULL,NO ACTION,true
 defined,public.billing_party_links,requested_by,public.members,id,billing_party_links_requested_by_fkey,SET NULL,NO ACTION,true
 defined,public.billing_party_links,revoked_by,public.members,id,billing_party_links_revoked_by_fkey,SET NULL,NO ACTION,true
-defined,public.billing_party_links,target_workspace_id,public.workspaces,id,billing_party_links_target_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.billing_party_links,workspace_id,public.workspaces,id,billing_party_links_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.billing_party_links,workspace_id member_id,public.members,workspace_id id,billing_party_links_workspace_id_member_id_fkey,CASCADE,NO ACTION,true
 defined,public.billing_refusals,member_id,public.members,id,billing_refusals_member_id_fkey,CASCADE,NO ACTION,true
@@ -187,6 +185,7 @@ defined,public.business_move_undone,user_id,auth.users,id,business_move_undone_u
 defined,public.business_move_undone,workspace_id,public.workspaces,id,business_move_undone_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.business_move_undone,workspace_id member_id,public.members,workspace_id id,business_move_undone_member_of_business,CASCADE,NO ACTION,true
 defined,public.business_moves,workspace_id,public.workspaces,id,business_moves_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.business_old_records,departure_id,public.business_departures,id,business_old_records_departure_id_fkey,CASCADE,NO ACTION,true
 defined,public.business_outbox,workspace_id,public.workspaces,id,business_outbox_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.business_outbox,workspace_id link_id,public.remote_business_links,workspace_id link_id,business_outbox_workspace_id_link_id_fkey,CASCADE,NO ACTION,true
 defined,public.businesses_at_rest,workspace_id,public.workspaces,id,businesses_at_rest_workspace_id_fkey,CASCADE,NO ACTION,true
@@ -477,14 +476,10 @@ defined,public.interworkspace_changes,agreed_by,public.members,id,interworkspace
 defined,public.interworkspace_changes,answered_by,public.members,id,interworkspace_changes_answered_by_fkey,SET NULL,NO ACTION,true
 defined,public.interworkspace_changes,made_by,public.members,id,interworkspace_changes_made_by_fkey,SET NULL,NO ACTION,true
 defined,public.interworkspace_changes,order_id,public.interworkspace_orders,id,interworkspace_changes_order_id_fkey,CASCADE,NO ACTION,true
-defined,public.interworkspace_changes,workspace_id,public.workspaces,id,interworkspace_changes_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.interworkspace_deliveries,order_id,public.interworkspace_orders,id,interworkspace_deliveries_order_id_fkey,CASCADE,NO ACTION,true
-defined,public.interworkspace_deliveries,workspace_id,public.workspaces,id,interworkspace_deliveries_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.interworkspace_orders,answered_by,public.members,id,interworkspace_orders_answered_by_fkey,SET NULL,NO ACTION,true
-defined,public.interworkspace_orders,buyer_workspace_id,public.workspaces,id,interworkspace_orders_buyer_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.interworkspace_orders,proposed_by,public.members,id,interworkspace_orders_proposed_by_fkey,SET NULL,NO ACTION,true
 defined,public.interworkspace_orders,purchase_order_id,public.purchase_orders,id,interworkspace_orders_purchase_order_id_fkey,SET NULL,NO ACTION,true
-defined,public.interworkspace_orders,workspace_id,public.workspaces,id,interworkspace_orders_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.interworkspace_orders,workspace_id quote_id,public.customer_quotes,workspace_id id,interworkspace_orders_workspace_id_quote_id_fkey,SET NULL (quote_id),NO ACTION,true
 defined,public.interworkspace_orders,workspace_id sales_order_id,public.customer_orders,workspace_id id,interworkspace_orders_workspace_id_sales_order_id_fkey,SET NULL (sales_order_id),NO ACTION,true
 defined,public.invitations,member_id,public.members,id,invitations_member_id_fkey,CASCADE,NO ACTION,true
@@ -709,17 +704,17 @@ defined,public.outgoing_payments,workspace_id payee_supplier_id,public.suppliers
 defined,public.packages,vat_rate_id,public.vat_rates,id,packages_vat_rate_id_fkey,SET NULL,NO ACTION,true
 defined,public.packages,workspace_id,public.workspaces,id,packages_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.party_link_decisions,link_id,public.party_links,id,party_link_decisions_link_id_fkey,CASCADE,NO ACTION,true
-defined,public.party_link_decisions,workspace_id,public.workspaces,id,party_link_decisions_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.party_link_decisions,workspace_id decided_by,public.members,workspace_id id,party_link_decisions_workspace_id_decided_by_fkey,SET NULL (decided_by),NO ACTION,true
 defined,public.party_link_decisions,workspace_id revoked_by,public.members,workspace_id id,party_link_decisions_workspace_id_revoked_by_fkey,SET NULL (revoked_by),NO ACTION,true
 defined,public.party_links,auto_accept_by,public.members,id,party_links_auto_accept_by_fkey,SET NULL,NO ACTION,true
 defined,public.party_links,practitioner_id,public.session_practitioners,id,party_links_practitioner_id_fkey,CASCADE,NO ACTION,true
 defined,public.party_links,supplier_id,public.suppliers,id,party_links_supplier_id_fkey,CASCADE,NO ACTION,true
-defined,public.party_links,target_workspace_id,public.workspaces,id,party_links_target_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.party_links,workspace_id,public.workspaces,id,party_links_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.party_links,workspace_id hours_shared_by,public.members,workspace_id id,party_links_hours_shared_by_fk,SET NULL (hours_shared_by),NO ACTION,true
 defined,public.party_links,workspace_id requested_by,public.members,workspace_id id,party_links_workspace_id_requested_by_fkey,SET NULL (requested_by),NO ACTION,true
 defined,public.party_links,workspace_id revoked_by,public.members,workspace_id id,party_links_workspace_id_revoked_by_fkey,SET NULL (revoked_by),NO ACTION,true
+defined,public.payment_adjustments,workspace_id,public.workspaces,id,payment_adjustments_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.payment_adjustments,workspace_id intent_id,public.payment_intents,workspace_id id,payment_adjustments_workspace_id_intent_id_fkey,CASCADE,NO ACTION,true
 defined,public.payment_credentials,workspace_id,public.workspaces,id,payment_credentials_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.payment_intents,ledger_entry_id,public.ledger_entries,id,payment_intents_ledger_entry_id_fkey,NO ACTION,NO ACTION,true
 defined,public.payment_intents,member_id,public.members,id,payment_intents_member_id_fkey,CASCADE,NO ACTION,true
@@ -1473,6 +1468,8 @@ inferred,public.financial_command_receipts,event_id,public.events,id,,,,
 inferred,public.financial_command_receipts,invoice_id,public.invoices,id,,,,
 inferred,public.identity_status_assertions,event_id,public.events,id,,,,
 inferred,public.identity_status_outbox,event_id,public.events,id,,,,
+inferred,public.interworkspace_changes,workspace_id,public.workspaces,id,,,,
+inferred,public.interworkspace_deliveries,workspace_id,public.workspaces,id,,,,
 inferred,public.interworkspace_orders,party_link_id,public.party_links,id,,,,
 inferred,public.invoice_match_history,invoice_id,public.invoices,id,,,,
 inferred,public.mcp_usage,event_id,public.events,id,,,,

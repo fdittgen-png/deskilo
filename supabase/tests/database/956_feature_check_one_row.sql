@@ -229,9 +229,9 @@ grant execute on all functions in schema pg_temp to authenticated, service_role;
 
 -- ── the bodies ──
 select is((select string_agg(p.proname, ',' order by p.proname) from pg_proc p
-            where p.pronamespace = 'public'::regnamespace and p.proname in ('feature_raw', 'feature_effective_in', 'feature_available_in')
+            where p.pronamespace = 'public'::regnamespace and p.proname in ('feature_raw', 'feature_effective_in', 'feature_available_in_on')
               and p.prosrc !~ 'feature_registry\s*\(' and p.prosrc ~ '\mfeature_registry_entries\M'),
-  'feature_available_in,feature_effective_in,feature_raw', 'a check of one feature reads rows and never builds the whole document');
+  'feature_available_in_on,feature_effective_in,feature_raw', 'a check of one feature reads rows and never builds the whole document');
 select is((select string_agg(p.proname || ':' || (select count(*) from regexp_matches(p.prosrc, 'feature_registry\s*\(', 'g'))
                              || ':' || (p.prosrc ~ 'feature_raw\s*\('), ',' order by p.proname) from pg_proc p
             where p.pronamespace = 'public'::regnamespace and p.proname in ('resolved_feature_flags', 'imported_feature_flags')),

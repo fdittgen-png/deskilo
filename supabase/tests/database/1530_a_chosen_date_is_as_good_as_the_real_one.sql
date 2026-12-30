@@ -23,7 +23,7 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
 insert into public.workspaces (id, name, environment, country_code, currency_code, timezone, created_by, street, city, postal_code, vat_regime, vat_id, legal_id, vat_regime_confirmed_at, billing_rules, feature_flags)
 select pg_temp.u(100 + n), 'Same ' || n, 'dev', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '1 Synthetic Street', 'Capital', '1000', 'vat_registered', 'FR123456789', 'REG-FR', now(),
   '{"subscription_advance_days": 0, "usage_auto": false}',
-  '{"systemDate": true, "dunning": true, "paymentReminders": true, "accountingConnectors": true, "vatManagement": true, "vatDeclarations": true, "mtdSubmission": true, "accountingBook": true, "accountingPeriods": true, "invoicing": true, "moneyTab": true, "subscriptionInvoices": true, "expenses": true, "scheduledExpenses": true, "services": true}'
+  '{"systemDate": true, "dunning": true, "paymentReminders": true, "accountingConnectors": true, "vatManagement": true, "vatDeclarations": true, "mtdSubmission": true, "accountingBook": true, "accountingPeriods": true, "invoicing": true, "moneyTab": true, "subscriptionInvoices": true, "expenses": true, "scheduledExpenses": true, "services": true, "stockManagement": true, "stockTakeOut": true}'
   from generate_series(1, 4) n;
 update public.workspaces set vat_regime_confirmed_at = now() where id in (select pg_temp.u(100 + n) from generate_series(1, 4) n);
 insert into public.vat_rates (workspace_id, label, percent, category, is_default, active, valid_from)
@@ -147,17 +147,20 @@ create temp table answers (w int, step int generated always as identity, what te
 create function pg_temp.does(w int, p_user int, p_what text, p_sql text) returns void language sql as $f$
   insert into answers (w, what, answer) select w, p_what, case when v like 'ERR%' then v else 'done' end from pg_temp.as_(p_user, p_sql) v $f$;
 create function pg_temp.three_months(w int) returns void language plpgsql as $f$
-declare b uuid := pg_temp.u(100 + w); m uuid := pg_temp.u(202 + 10 * w);
+declare b uuid := pg_temp.u(100 + w); m uuid := pg_temp.u(202 + 10 * w); v_lines jsonb;
 begin
   perform pg_temp.to_(w, '2031-01-05T10:00');
   perform pg_temp.does(w, 1, 'an invoice of December', format('select public.create_invoice(%L, %L, ''2030-12'', null, false, ''subscription'', false)', b, m));
   update public.invoice_maturities set basis = 'document_term', due_on = '2031-01-10', terms_days = 0, evidence = 'synthetic' where workspace_id = b;
   perform pg_temp.does(w, 2, 'an expense in January', format('select public.submit_expense(%L, 1234, ''other'', ''Synthetic'')', b));
+  perform pg_temp.does(w, 0, 'goods come in', format('insert into public.services (workspace_id, name, price_cents, stock) values (%L, ''Synthetic goods'', 500, 10) returning id', b));
   perform pg_temp.to_(w, '2031-02-10T10:00');
+  v_lines := jsonb_build_array(jsonb_build_object('item_id', (select s.id from public.services s where s.workspace_id = b and s.name = 'Synthetic goods'),
+    'from', public.stock_place(b, 'warehouse'), 'location_id', public.stock_place(b, 'warehouse'), 'quantity', '3'));
+  perform pg_temp.does(w, 1, 'goods are used', format('select public.stock_consume_v1(%L, gen_random_uuid(), %L::jsonb)::text', b, v_lines));
+  perform pg_temp.does(w, 1, 'goods of tomorrow', format('select public.stock_consume_v1(%L, gen_random_uuid(), %L::jsonb, ''2031-02-11 10:00+01'')::text', b, v_lines));
+  perform pg_temp.does(w, 1, 'goods of the hour before', format('select public.stock_consume_v1(%L, gen_random_uuid(), %L::jsonb, ''2031-02-10 09:00+01'')::text', b, v_lines));
   perform pg_temp.does(w, 1, 'January is closed', format('select public.close_book_period_v1(%L, ''2031-01-01'', ''2031-01-31'')', b));
-  -- branch 2 lets a business on a chosen date close its month (close_book_period_v1 still asks the server); until then the month is closed for it
-  insert into public.book_periods (workspace_id, period_from, period_to, reason, closed_by_member_id)
-  select b, '2031-01-01', '2031-01-31', 'owner', pg_temp.u(201 + 10 * w) where not exists (select 1 from public.book_periods p where p.workspace_id = b);
   perform pg_temp.does(w, 1, 'February is not over', format('select public.close_book_period_v1(%L, ''2031-02-01'', ''2031-02-28'')', b));
   perform pg_temp.does(w, 1, 'a payment into closed January', format('select public.record_payment(%L, %L, 1000, '''', ''cash'', ''2031-01-15'')', b, m));
   perform pg_temp.does(w, 1, 'a payment of tomorrow', format('select public.record_payment(%L, %L, 1000, '''', ''cash'', ''2031-02-11'')', b, m));
@@ -191,6 +194,15 @@ begin
 end $do$;
 -- The number of a payment slip comes from one counter for all businesses.
 update raw set j = j #- '{legal_snapshot,qrr}' where tab = 'invoices';
+-- ── what still differs, and the branch that clears it ──
+-- 0: evidence of the real moment and counters of the whole server, which stay
+create temp table known (branch int, columns text);
+insert into known values
+(0, 'billing_runs.ran_at invoice_issue_notices.net_request_id invoice_issue_notices.queued_at invoice_maturities.created_at member_term_changes.seq provenance_envelopes.produced_at
+     realtime_deletions.id reminder_attempts.at reminder_attempts.created_at reminder_attempts.net_request_id reminder_intents.created_at reminder_intents.prepared_at services.created_at');
+create temp view listed as select branch, c as col from known, regexp_split_to_table(columns, '\s+') c;
+
+-- ── the rows of the two in one form ──
 -- An id is replaced by the table it leads to and the place of its row there; a moment is cut to its minute, a hash is only one.
 create temp table ids (id text primary key, name text);
 insert into ids select pg_temp.u(n)::text, 'person ' || n from generate_series(1, 4) n;
@@ -203,10 +215,11 @@ begin
   for m in select distinct x[1] from regexp_matches(p, '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}', 'g') x loop
     p := replace(p, m, coalesce((select i.name from ids i where i.id = m), 'an id'));
   end loop;
-  p := regexp_replace(p, '[0-9a-f]{40,}', 'a hash', 'g');
+  p := regexp_replace(p, '[0-9a-f]{32,}', 'a hash', 'g');
   return regexp_replace(p, '(\d{4}-\d\d-\d\d[T ]\d\d:\d\d):\d\d(\.\d+)?([+-]\d\d(:\d\d)?|Z)?', case when p_moments then '\1' else 'a moment' end, 'g');
 end $f$;
-with placed as (select j ->> 'id' as id, tab, dense_rank() over (partition by w, tab order by pg_temp.plain(j::text, false)) as place from raw where j ? 'id')
+-- The place comes from what must be the same: a counter of the whole server would sort 10 before 9 and change the places of two rows.
+with placed as (select j ->> 'id' as id, tab, dense_rank() over (partition by w, tab order by pg_temp.plain((j - array(select split_part(l.col, '.', 2) from listed l where split_part(l.col, '.', 1) = tab))::text, false)) as place from raw where j ? 'id')
 update ids i set name = p.tab || ' ' || p.place from placed p where p.id = i.id and i.name = p.tab;
 create temp table cells as
   select r.w, r.tab, r.n, r.tab || '.' || e.key as col, pg_temp.plain(e.value::text, true) as val from raw r, jsonb_each(r.j) e;
@@ -216,15 +229,7 @@ create temp table differs as
     full join (select col, string_agg(val, ' ' order by val collate "C") as v from cells where w = 2 group by 1) b on b.col = a.col
    where a.v is distinct from b.v;
 
--- ── what still differs, and the branch that clears it ──
--- 0: evidence of the real moment and counters of the whole server, which stay
-create temp table known (branch int, columns text);
-insert into known values
-(0, 'billing_runs.ran_at invoice_issue_notices.net_request_id invoice_issue_notices.queued_at invoice_maturities.created_at member_term_changes.seq provenance_envelopes.produced_at
-     realtime_deletions.id reminder_attempts.at reminder_attempts.created_at reminder_attempts.net_request_id reminder_intents.created_at reminder_intents.prepared_at'),
-(2, 'book_periods.closed_at events.created_at events.decided_at events.payload expense_occurrences.created_at
-     invoice_maturities.due_on invoices.issued_at provenance_envelopes.rule_revision purchase_documents.received_on');
-create temp view listed as select branch, c as col from known, regexp_split_to_table(columns, '\s+') c;
+-- ── the two beside each other ──
 select is((select coalesce(string_agg(col, ' ' order by col collate "C"), '') from differs where col not in (select l.col from listed l)), '',
   'a chosen date gives what the real one gives: a new difference is repaired with public.business_now(<business>), not listed');
 select is((select coalesce(string_agg(col, ' ' order by col collate "C"), '') from listed where col not in (select d.col from differs d)), '',
@@ -233,8 +238,8 @@ create temp view whole as select w, tab, jsonb_object_agg(col, val)::text as bod
 select is((select count(*)::int from ((select tab, body, count(*) from whole where w = 1 group by 1, 2 except select tab, body, count(*) from whole where w = 2 group by 1, 2)) x), 0,
   'each row as a whole is the same but for those columns');
 create temp view apart as select a.what from answers a join answers b on b.what = a.what and b.w = 2 where a.w = 1 and a.answer <> b.answer;
-select is((select string_agg(what, ', ' order by what) from apart), 'January is closed', 'each step has the same answer, the refusals too, but for the one that branch 2 clears');
-select is((select string_agg(what || ': ' || answer, ', ' order by step) from answers where w = 1 and answer like 'ERR%'), 'February is not over: ERR P0001 a period that has not ended cannot be closed, a payment into closed January: ERR DKB08 this payment is dated inside a closed period of the books: it is booked in the open period, a payment of tomorrow: ERR P0001 payment date is in the future',
+select is((select string_agg(what, ', ' order by what) from apart), null, 'each step has the same answer, the refusals too');
+select is((select string_agg(what || ': ' || answer, ', ' order by step) from answers where w = 1 and answer like 'ERR%'), 'goods of tomorrow: ERR DKG07 a command is not in the future, February is not over: ERR P0001 a period that has not ended cannot be closed, a payment into closed January: ERR DKB08 this payment is dated inside a closed period of the books: it is booked in the open period, a payment of tomorrow: ERR P0001 payment date is in the future',
   'on both sides a month that goes on is not closed, and nothing is booked into a closed one or on a day to come');
 -- what the months were for: the invoices, the expenses, the reminders and the end of a term are there
 select is((select concat_ws(' | ',
@@ -245,5 +250,7 @@ select is((select concat_ws(' | ',
   '2030-12, 2031-02 | 2031-02-01, 2031-03-01 | 1 2031-01-11, 2 2031-01-25, 3 2031-02-08 | applied 2031-02-20',
   'an invoice of a month, the rent of two, three reminders and the end of a term' || case w when 1 then ' on the days of the server' else ' on the chosen ones' end)
   from generate_series(1, 2) w;
+select is((select string_agg((occurred_at at time zone 'Europe/Paris')::date::text, ', ' order by occurred_at) from public.stock_movements where workspace_id = pg_temp.u(100 + w)),
+  '2031-01-05, 2031-02-10, 2031-02-10', 'goods come in and are used' || case w when 1 then ' on the days of the server' else ' on the chosen ones' end) from generate_series(1, 2) w;
 select * from finish();
 rollback;

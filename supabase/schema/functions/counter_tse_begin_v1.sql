@@ -82,10 +82,10 @@ begin
     insert into public.counter_tse_transactions (workspace_id, receipt_id, draft_revision, till_id, signed_data, started_at, tendered_at)
     values (p_workspace_id, p_receipt_id, v_rec.revision, v_till,
             jsonb_build_object('receipt_type', 'RECEIPT', 'amounts_per_vat_rate', v_vat, 'amounts_per_payment_type', v_pay,
-                               'tendered_minor', v_sum), now(), now())
+                               'tendered_minor', v_sum), now(), now()) -- real time: the signing unit has its own clock
     returning * into v_tx;
   else
-    update public.counter_tse_transactions set draft_revision = v_rec.revision, tendered_at = now(),
+    update public.counter_tse_transactions set draft_revision = v_rec.revision, tendered_at = now(), -- real time: the signing unit has its own clock
            signed_data = jsonb_build_object('receipt_type', 'RECEIPT', 'amounts_per_vat_rate', v_vat, 'amounts_per_payment_type', v_pay,
                                             'tendered_minor', v_sum)
      where id = v_tx.id returning * into v_tx;

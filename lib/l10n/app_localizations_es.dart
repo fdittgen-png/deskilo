@@ -341,7 +341,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get accessRuleEvents => 'Usted, el miembro que actuó y los admins.';
+  String get accessRuleEvents =>
+      'Usted, la persona que actuó, quienes por su rol ven este tipo de evento y quienes deciden sobre él.';
 
   @override
   String accessRuleManagedProfile(String people) {
@@ -16844,6 +16845,15 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String depositInCollective(String number) {
+    return 'Esta factura de anticipo está en la factura agrupada $number. El pago se pide y se registra allí.';
+  }
+
+  @override
+  String get depositInCollectiveUnnamed =>
+      'Esta factura de anticipo está en una factura agrupada. El pago se pide y se registra allí.';
+
+  @override
   String get deskCustomerBookingCancelled => 'Cancelada';
 
   @override
@@ -29978,6 +29988,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get instanceJobKindNoticeDelivery =>
       'Entrega de un mensaje sobre una clase';
+
+  @override
+  String get instanceJobKindPass => 'Bono de clases';
 
   @override
   String get instanceJobKindPerson => 'Cuenta';
@@ -43669,6 +43682,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get orderHistoryTitle => 'Historial';
 
   @override
+  String orderInCollective(String number) {
+    return 'Su factura está en la factura agrupada $number. El pago se pide y se registra allí.';
+  }
+
+  @override
+  String get orderInCollectiveUnnamed =>
+      'Su factura está en una factura agrupada. El pago se pide y se registra allí.';
+
+  @override
   String orderIncomplete(String missing) {
     return 'El pedido aún no está completo: $missing.';
   }
@@ -43765,6 +43787,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get orderPaymentBack => 'Volver al pedido';
 
   @override
+  String orderPaymentCollected(String number) {
+    return 'La factura de este pedido está en la factura agrupada $number. Registre el pago allí.';
+  }
+
+  @override
+  String get orderPaymentCollectedUnnamed =>
+      'La factura de este pedido está en una factura agrupada. Registre el pago allí.';
+
+  @override
   String orderPaymentGivenUp(String paid, String givenUp) {
     return '$paid pagados, $givenUp condonados';
   }
@@ -43790,6 +43821,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get orderPaymentNotRecorded => 'El pago no se ha registrado.';
+
+  @override
+  String get orderPaymentPartly => 'Pagada en parte';
+
+  @override
+  String get orderPaymentPartlyGivenUp => 'Pagada en parte, el resto condonado';
 
   @override
   String orderPaymentUnpaid(String amount) {

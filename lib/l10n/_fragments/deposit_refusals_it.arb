@@ -12,5 +12,18 @@
   "creditRefusedDepositLine": "Questa fattura detrae un acconto. Accrediti tutto ciò che è tornato in una sola nota di credito, insieme a tutte le righe dell’acconto. Se una nota di credito precedente ha già esaurito la fattura, annulli prima quella e la rifaccia con queste righe.",
   "creditRefusedDepositDeducted": "La fattura {number} detrae questo acconto. Accrediti prima la fattura {number}, poi questa.",
   "invoiceVoidDepositDeducted": "La fattura {number} detrae questo acconto, quindi questa non può essere segnata come errata. Accrediti prima la fattura {number}.",
-  "invoiceVoidCreditKept": "{number} tiene conto di questa nota di credito, quindi non può essere segnata come errata."
+  "invoiceVoidCreditKept": "{number} tiene conto di questa nota di credito, quindi non può essere segnata come errata.",
+  "depositInCollective": "Questa fattura di acconto è nella fattura raggruppata {number}. Il pagamento si chiede e si registra lì.",
+  "@depositInCollective": {
+    "description": "beside a deposit of a quote or an order: its invoice was taken into a collective invoice, whose number is a reference and arrives as printed; the button below opens it",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "depositInCollectiveUnnamed": "Questa fattura di acconto è in una fattura raggruppata. Il pagamento si chiede e si registra lì.",
+  "@depositInCollectiveUnnamed": {
+    "description": "the same for a reader who may not open the collective invoice, or when its number is unknown"
+  }
 }

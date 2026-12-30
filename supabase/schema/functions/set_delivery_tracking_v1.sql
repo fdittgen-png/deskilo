@@ -30,7 +30,7 @@ begin
   end if;
   if v_row.carrier_name is distinct from v_carrier or v_row.tracking_code is distinct from v_code then
     update public.goods_deliveries
-       set carrier_name = v_carrier, tracking_code = v_code, tracked_at = now(), tracked_by_member_id = v_actor.id
+       set carrier_name = v_carrier, tracking_code = v_code, tracked_at = public.business_now(p_workspace_id), tracked_by_member_id = v_actor.id
      where id = v_row.id;
   end if;
   perform public.interworkspace_tell_source(p_workspace_id, v_row.source_kind, v_row.source_id);

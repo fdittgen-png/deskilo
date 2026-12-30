@@ -31,7 +31,7 @@ begin
   -- against a concurrent sweep or a second admin; the state is read
   -- AFTER the lock, so a payment or hold that arrived meanwhile wins.
   perform 1 from public.invoices where id = p_invoice_id for update;
-  v_state := public.invoice_dunning_state_core(p_invoice_id, now());
+  v_state := public.invoice_dunning_state_core(p_invoice_id, public.business_now(v_invoice.workspace_id));
   if (v_state ->> 'collectible_cents')::int = 0 then
     perform public.refuse('DKI06', '{"reason": "nothing_due"}'::jsonb, 'nothing is outstanding on this invoice');
   end if;

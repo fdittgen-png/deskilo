@@ -49,7 +49,7 @@ begin
     update public.invoices set settled_by_invoice_id = null
       where settled_by_invoice_id = v_settlement;
     update public.invoices
-       set voided_at = now(), voided_by_name = 'validation'
+       set voided_at = public.business_now(v_event.workspace_id), voided_by_name = 'validation'
      where id = v_settlement and voided_at is null;
   end if;
 end;

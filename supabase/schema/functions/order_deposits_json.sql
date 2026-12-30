@@ -9,11 +9,11 @@ AS $function$
   select jsonb_build_object(
     'deposits', coalesce((select jsonb_agg(jsonb_build_object(
         'invoice_id', i.id, 'number', i.number, 'amount_minor', i.total_cents, 'vat_minor', i.total_cents - (select sum(public.invoice_line_net_cents(l)) from jsonb_array_elements(i.lines) l),
-        'due_minor', greatest(b.total - b.paid - b.given_up, 0), 'given_up_minor', b.given_up, 'from_payment', d.payment_ledger_id is not null,
-        'asked_on', (d.asked_at at time zone w.timezone)::date) order by d.asked_at, d.id)
+        'due_minor', b.open, 'given_up_minor', b.given_up, 'from_payment', d.payment_ledger_id is not null,
+        'asked_on', (d.asked_at at time zone w.timezone)::date) || jsonb_strip_nulls(jsonb_build_object('collective', public.invoice_collective_json(i.id))) order by d.asked_at, d.id)
       from public.order_deposits_standing(p_order.id, p_order.origin_quote_id) d
       join public.invoices i on i.id = d.invoice_id join public.workspaces w on w.id = d.workspace_id
-     cross join lateral public.invoice_balance(i.id) b), '[]'::jsonb),
+     cross join lateral public.invoice_standing(i.id) b), '[]'::jsonb),
     -- whether a payment that is confirmed now makes its deposit invoice: the page says so while one waits
     'deposits_apply', public.order_deposit_applies(p_order),
     'deposits_none_reason', public.order_deposit_none_reason(p_order.workspace_id, public.workspace_today(p_order.workspace_id)),

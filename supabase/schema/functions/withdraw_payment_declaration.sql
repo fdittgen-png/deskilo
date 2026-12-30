@@ -27,7 +27,7 @@ begin
   end if;
   update public.events
      set status = 'withdrawn',
-         decided_at = now(),
+         decided_at = public.business_now(v_event.workspace_id),
          payload = payload || jsonb_build_object('withdrawn_by', v_actor.id)
    where id = p_event;
 end;

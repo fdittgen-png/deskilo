@@ -67,6 +67,7 @@ final _kinds = <String, String Function(AppLocalizations)>{
   'membership_snapshot': (l10n) => l10n.instanceJobKindMembershipSnapshot,
   'notice': (l10n) => l10n.instanceJobKindNotice,
   'notice_delivery': (l10n) => l10n.instanceJobKindNoticeDelivery,
+  'pass': (l10n) => l10n.instanceJobKindPass,
   'person': (l10n) => l10n.instanceJobKindPerson,
   'place_purchase': (l10n) => l10n.instanceJobKindPlacePurchase,
   'reminder_attempt': (l10n) => l10n.instanceJobKindReminderAttempt,

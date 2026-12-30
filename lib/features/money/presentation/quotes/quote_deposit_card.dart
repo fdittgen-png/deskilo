@@ -12,6 +12,7 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/kit/kit_card.dart';
 import '../../domain/quote_deposit.dart';
+import '../widgets/collective_invoice_line.dart';
 import 'quote_text.dart';
 
 /// The deposit of a quote as one card below the document's own facts.
@@ -49,6 +50,13 @@ class QuoteDepositCard extends StatelessWidget {
               l10n.quoteDepositCredited(_depositMoney(context, deposit, deposit.creditedCents)),
               style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
             ),
+          if (deposit.collective case final collective?)
+            CollectiveInvoiceLine(
+              collective: collective,
+              said: (number) => number == null ? l10n.depositInCollectiveUnnamed : l10n.depositInCollective(number),
+              keys: '$keys-deposit',
+              onOpen: (page) => context.go(page),
+            ),
           TextButton(
             key: ValueKey('$keys-deposit-open'),
             onPressed: () => context.go(Routes.invoice(deposit.invoiceId)),
@@ -62,16 +70,19 @@ class QuoteDepositCard extends StatelessWidget {
   }
 }
 
-/// Whether the deposit was paid, in words; null for a state this app does not know, of which nothing is claimed.
+/// Whether the deposit was paid, in words; null for a state this app does not know, of which nothing is claimed. A part
+/// payment of the collective invoice it is in is said without an amount.
 String? depositPaymentWords(BuildContext context, QuoteDeposit deposit) {
   final l10n = context.l10n;
   return switch ((deposit.state, deposit.dueOn, deposit.paidOn)) {
     (QuoteDepositState.unpaid, final due?, _) => l10n.quoteDepositUnpaidDue(quoteDate(context, due)),
     (QuoteDepositState.unpaid, null, _) => l10n.quoteDepositUnpaid,
+    (QuoteDepositState.partly, _, _) when !deposit.amountsKnown => l10n.orderPaymentPartly,
     (QuoteDepositState.partly, _, _) => l10n.quoteDepositPartly(_depositMoney(context, deposit, deposit.dueCents)),
     (QuoteDepositState.awaitingApproval, _, _) => l10n.quoteDepositAwaiting,
     (QuoteDepositState.paid, _, final day?) => l10n.quoteDepositPaidOn(quoteDate(context, day)),
     (QuoteDepositState.paid, _, null) => l10n.quoteDepositPaid,
+    (QuoteDepositState.givenUp, _, _) when !deposit.amountsKnown => l10n.orderPaymentPartlyGivenUp,
     (QuoteDepositState.givenUp, _, _) => l10n.quoteDepositGivenUp(_depositMoney(context, deposit, deposit.givenUpCents)),
     (QuoteDepositState.unknown, _, _) => null,
   };

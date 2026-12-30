@@ -432,7 +432,7 @@ final class MyReservationsComposerProvider
 }
 
 String _$myReservationsComposerHash() =>
-    r'2e1e1526f5095248fbbd1efe22fab03650c41e2f';
+    r'deea855416761315069319e19d936bbbfe22aacc';
 
 /// The composition of one [MyReservationsQuery] (a window): every source's
 /// first page read through the bounded reads, each slot emitted as soon as

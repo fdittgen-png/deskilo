@@ -37,7 +37,7 @@ begin
     perform public.stock_config_refuse('to_location_id', 'same_site');
   end if;
   select jsonb_agg(l || jsonb_build_object('to', v_transit)) into v_lines from jsonb_array_elements(p_lines) l;
-  v_moves := public.stock_apply_lines(p_workspace_id, v_me, p_request_id, v_lines, 'transfer', now(), '{}'::jsonb, 'transfer_load');
+  v_moves := public.stock_apply_lines(p_workspace_id, v_me, p_request_id, v_lines, 'transfer', public.business_now(p_workspace_id), '{}'::jsonb, 'transfer_load');
   insert into public.stock_transfers (workspace_id, from_location_id, to_location_id, request_id, loaded_by)
   values (p_workspace_id, v_from, p_to_location_id, p_request_id, v_me)
   returning id into v_transfer;

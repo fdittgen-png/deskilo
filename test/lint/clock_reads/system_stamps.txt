@@ -17,7 +17,6 @@ bank_line_to_clarify | 1 | 2
 bank_statement_lines_v1 | 1 | -
 begin_invoice_email_v1 | 1 | -
 begin_purchase_order_send_v1 | 1 | -
-begin_reminder_email_v1 | 1 | -
 business_move_confirm | 1 | -
 business_move_undo_v1 | 2 | -
 business_old_records_go | 1 | -
@@ -44,7 +43,6 @@ counter_journal_unsigned_v1 | 1 | -
 counter_selling_place | 1 | -
 counter_tse_lifecycle_v1 | 1 | -
 counter_tse_registration_v1 | 3 | -
-counter_tse_sweep_v1 | 2 | -
 counter_tse_units | 1 | -
 customer_order_advances | 1 | -
 customer_order_events | 2 | 2

@@ -49,6 +49,7 @@ import '../orders/close_sales_rest.dart';
 import '../orders/counterpart_card.dart';
 import '../orders/counterpart_reason_shown.dart';
 import '../orders/order_advance_card.dart';
+import '../orders/order_collective_card.dart';
 import '../orders/order_dates_parts.dart';
 import '../orders/order_delivery_sheet.dart';
 import '../orders/order_deposits_card.dart';
@@ -422,6 +423,7 @@ class _Content extends ConsumerWidget {
             draftOpen: order.hasOpenChange || order.status == OrderStatus.draft,
           ),
           // what came in before the invoice, and its assignment once there is one
+          OrderCollectiveCard(payment: order.payment),
           OrderAdvanceCard(
             order: order,
             workspaceId: workspaceId,

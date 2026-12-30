@@ -68,7 +68,7 @@ begin
   -- detailed invoice is enough, and it names no customer.
   v_simplified := coalesce((select sum((t ->> 'gross_cents')::bigint)
                     from jsonb_array_elements(coalesce(p_vat_totals, '[]'::jsonb)) t), 0)
-        <= coalesce(public.tax_threshold_cents(v_cc, 'simplified_invoice'), -1);
+        <= coalesce(public.tax_threshold_cents_on(v_cc, 'simplified_invoice', public.business_country_day(p_workspace_id)), -1);
   -- #2359 — HMRC's number: GB or XI, then nine or twelve digits (or the
   -- GD/HA government and health codes). The Dart twin is `looksLikeEuVatId`.
   if v_cc = 'GB' and v_regime = 'vat_registered'
