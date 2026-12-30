@@ -183,7 +183,7 @@ List<Override> _overrides(
       myReservationsRepositoryProvider.overrideWithValue(hosts),
       myReservationActionsProvider.overrideWithValue(actions ?? _Actions(hosts)),
       myReservationsSourcesProvider.overrideWith((ref) async => sources),
-      clockProvider.overrideWithValue(FixedClock(kTestNow)),
+      clockProvider.overrideWithValue(FixedClock(kTestNow)), realClockProvider.overrideWithValue(FixedClock(kTestNow)),
       // #2553 C4: the guest visits beside the bookings; none here.
       myGuestVisitsProvider.overrideWith((ref) async => const []),
       appForegroundProvider.overrideWith(() => _Foreground(initial: foreground)),

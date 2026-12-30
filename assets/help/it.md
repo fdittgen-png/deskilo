@@ -7344,6 +7344,23 @@ Ha disegnato la piantina sopra una fotografia e vuole che la stanza si veda attr
 
 **Vedi anche:** [Disegnare stanze, scrivanie e posti](help:user.space.editor.rooms)
 
+### Impostare la data e l’ora di un’azienda di prova
+
+**Destinatari:** Proprietario
+
+Lei sceglie il giorno in cui si trova un’azienda di prova, per vedere una fine mese o un sollecito senza aspettare. Un’azienda reale ha sempre l’ora reale.
+
+1. Attivi **Data e ora di un’azienda di prova** nelle funzioni.
+2. Apra **Data e ora di questa azienda di prova** nelle impostazioni dell’azienda.
+3. Scelga una data e un’ora, oppure prema **Giorno dopo** o **Inizio del mese dopo**.
+4. Legga che cosa succederà e prema **Imposta questa data**. I giorni intermedi vengono percorsi uno dopo l’altro, ciascuno con i suoi lavori.
+5. Se un giorno si ferma, corregga la causa e prema **Riprova il giorno**.
+6. Prema **Torna all’ora reale** quando ha finito. Fatture e prenotazioni mantengono la loro data.
+
+Tutti nell’azienda vedono la data in cima a ogni pagina. Un’azienda che ha avuto una data scelta resta di prova.
+
+**Vedi anche:** [Disegnare stanze, scrivanie e posti](help:user.space.editor.rooms)
+
 ### Trasferire un’attività su un altro server
 
 **Destinatari:** Proprietario

@@ -7683,6 +7683,24 @@ Vous avez dessiné le plan sur une photo et voulez que la pièce apparaisse à t
 
 **Voir aussi:** [Dessiner pièces, tables et places](#dessiner-pièces-tables-et-places)
 
+<!-- anchor: user.workspace.settings.clock -->
+### Régler la date et l’heure d’une entreprise de test
+
+**Public:** Propriétaire
+
+Vous choisissez le jour où se trouve une entreprise de test, pour voir une fin de mois ou un rappel sans attendre. Une vraie entreprise est toujours à l’heure réelle.
+
+1. Activez **Date et heure d’une entreprise de test** dans les fonctions.
+2. Ouvrez **Date et heure de cette entreprise de test** dans les réglages de l’entreprise.
+3. Choisissez une date et une heure, ou appuyez sur **Jour suivant** ou **Début du mois suivant**.
+4. Lisez ce qui va se passer, puis appuyez sur **Appliquer cette date**. Les jours intermédiaires sont parcourus un par un, chacun avec ses tâches.
+5. Si un jour s’arrête, corrigez la cause et appuyez sur **Réessayer ce jour**.
+6. Appuyez sur **Revenir à l’heure réelle** à la fin. Les factures et les réservations gardent leur date.
+
+Tous ceux qui travaillent dans l’entreprise voient la date en haut de chaque page. Une entreprise qui a eu une date choisie reste une entreprise de test.
+
+**Voir aussi:** [Dessiner pièces, tables et places](#dessiner-pièces-tables-et-places)
+
 <!-- anchor: user.workspace.settings.move -->
 ### Déménager une entreprise vers un autre serveur
 

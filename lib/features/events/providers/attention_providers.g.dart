@@ -178,7 +178,7 @@ final class UpdatesSeenProvider
   }
 }
 
-String _$updatesSeenHash() => r'cbfeb72b576f8a53c33f1df7795381921e2d30b7';
+String _$updatesSeenHash() => r'c64f5eb50baf44e1c430d3d0645410b47d83a12a';
 
 /// Badges clear immediately; the currently visible feed retains its new rows.
 

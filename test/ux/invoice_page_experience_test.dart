@@ -116,7 +116,7 @@ Future<void> _pump(
     ),
     overrides: [
       joinedRecordsProvider.overrideWith((ref) async => JoinedRecords.none),
-      clockProvider.overrideWithValue(FixedClock(_now)),
+      clockProvider.overrideWithValue(FixedClock(_now)), realClockProvider.overrideWithValue(FixedClock(_now)),
       invoicesProvider.overrideWith(
         (ref) async => [_late, _declared, _paid, _cancelled, _replacement],
       ),
@@ -405,7 +405,7 @@ void main() {
         ),
       ),
       overrides: [
-        clockProvider.overrideWithValue(FixedClock(_now)),
+        clockProvider.overrideWithValue(FixedClock(_now)), realClockProvider.overrideWithValue(FixedClock(_now)),
         invoicesProvider.overrideWith((ref) async => [_late]),
         invoiceByIdProvider.overrideWith((ref, id) async => null),
       ],

@@ -54,7 +54,7 @@ class PersonalOverview extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n, format = ref.watch(personalFormatProvider);
-    final today = format.wall(ref.watch(clockProvider).now()), home = homeStateOf(ref);
+    final today = format.wall(ref.watch(realClockProvider).now()), home = homeStateOf(ref);
     final profile = ref.watch(myProfileProvider).value;
     final name = firstNameOf(firstName: profile?.identity.firstName, displayName: profile?.displayName);
     // the first visit replaces the sections; the steps that are left also end the usual page until all are done

@@ -147,6 +147,7 @@ const _keyed = {
   'memberAvatarProvider': 'the path of the photo',
   'planImageProvider': 'the id of the image',
   'sessionPlanDraftProvider': 'the id of the business',
+  'workspaceClockProvider': 'the id of the business',
   'sessionProductsProvider': 'the id of the business',
   'sessionRoomsProvider': 'the id of the business',
   'sessionTimetableBookedAheadProvider': 'the ids of the business and of the entry',

@@ -60,7 +60,7 @@ class _AvailabilitySearchScreenState
     _party.addListener(() => _edit(() {}));
     // tomorrow, so a search can start at once; the person changes it
     final tomorrow = addCalendarDays(
-      personalDateOf(ref.read(clockProvider).now()),
+      personalDateOf(ref.read(realClockProvider).now()),
       1,
     );
     _dates = DateTimeRange(start: tomorrow, end: tomorrow);
@@ -83,7 +83,7 @@ class _AvailabilitySearchScreenState
   }
 
   Future<void> _pickDates() async {
-    final today = personalDateOf(ref.read(clockProvider).now());
+    final today = personalDateOf(ref.read(realClockProvider).now());
     final picked = await showAppDateRangePicker(
       context: context,
       firstDate: today,
@@ -102,7 +102,7 @@ class _AvailabilitySearchScreenState
       _running = cancel;
       _result = null;
     });
-    final clock = ref.read(clockProvider);
+    final clock = ref.read(realClockProvider);
     final result = await searchAvailability(
       hosts: hosts,
       query: AvailabilityQuery(

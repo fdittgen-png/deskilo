@@ -66,7 +66,7 @@ class _CameraDialogState extends ConsumerState<_CameraDialog> {
   }
 
   void _onCode(String text) {
-    final now = ref.read(clockProvider).now();
+    final now = ref.read(realClockProvider).now();
     // the camera sees the same label in many frames: the same text within a moment is one read
     if (text == _lastCode && _lastAt != null && now.difference(_lastAt!) < AppDurations.scanRepeat) return;
     _lastCode = text;

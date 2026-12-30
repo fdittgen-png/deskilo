@@ -72,7 +72,7 @@ List<AttentionItem>? attentionItemsOf(
 /// What I owe, each invoice late on its own business's day (#3659); null before it is read. Me is production: the test
 /// documents of a development space never count.
 List<OwedDocument>? _owedDocuments(WidgetRef ref) {
-  final now = ref.watch(financeNowProvider);
+  final nowOf = ref.watch(financeNowOfProvider);
   final read = ref.watch(financeOverviewProvider).value;
   return read == null
       ? null
@@ -86,8 +86,8 @@ List<OwedDocument>? _owedDocuments(WidgetRef ref) {
               remainingCents: d.remainingCents,
               currency: d.currency,
               dueOn: d.dueOn,
-              overdue: d.overdueAt(now),
-              dueToday: d.dueTodayAt(now),
+              overdue: d.overdueAt(nowOf(d.networkId)),
+              dueToday: d.dueTodayAt(nowOf(d.networkId)),
             ),
         ];
 }
@@ -418,8 +418,8 @@ class FinanceGlance extends ConsumerWidget {
     if (data == null || owed.isEmpty) {
       return const SizedBox.shrink();
     }
-    final now = ref.watch(financeNowProvider);
-    final overdue = data.payable.where((i) => i.overdueAt(now)).length;
+    final nowOf = ref.watch(financeNowOfProvider);
+    final overdue = data.payable.where((i) => i.overdueAt(nowOf(i.networkId))).length;
     final scheme = Theme.of(context).colorScheme;
     final tone = overdue > 0 ? scheme.error : scheme.primary;
     final strong = Theme.of(context).textTheme.titleSmall?.strong;

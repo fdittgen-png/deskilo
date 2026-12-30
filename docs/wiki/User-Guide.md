@@ -7683,6 +7683,24 @@ You drew the plan over a photograph and want the room to show through the furnit
 
 **See also:** [Draw rooms, desks and seats](#draw-rooms-desks-and-seats)
 
+<!-- anchor: user.workspace.settings.clock -->
+### Set the date and time of a test business
+
+**Audience:** Owner
+
+You choose the day a test business stands on, to see a month end or a reminder without waiting for it. A real business always has real time.
+
+1. Switch on **Date and time of a test business** in the features.
+2. Open **Workspace**, **Business**, **Date and time of this test business**.
+3. Pick a date and a time, or press **Next day** or **Start of next month**.
+4. Read what will happen, then press **Set this date**. The days in between are run one after the other, each with its jobs.
+5. If a day stops, repair the cause and press **Try the day again**.
+6. Press **Back to real time** when you are done. Bills and bookings keep the date they have.
+
+Everybody in the business sees the date at the top of each page. A business that ever had a chosen date stays a test business.
+
+**See also:** [Draw rooms, desks and seats](#draw-rooms-desks-and-seats)
+
 <!-- anchor: user.workspace.settings.move -->
 ### Move a business to another server
 

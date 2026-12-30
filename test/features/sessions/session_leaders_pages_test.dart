@@ -148,7 +148,7 @@ Future<void> _openDirectory(WidgetTester tester, List<ClassListing> items, {Size
     const ClassDirectoryPanel(),
     overrides: [
       ...formatPinOverrides(),
-      clockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 12, 10, 9))),
+      clockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 12, 10, 9))), realClockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 12, 10, 9))),
       classDirectoryProvider.overrideWith((ref, _) => _Directory(items)),
     ],
     size: size,

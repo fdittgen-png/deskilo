@@ -63,7 +63,7 @@ void main() {
     final repo = _Windows();
     final c = ProviderContainer(
       overrides: [
-        clockProvider.overrideWithValue(clock),
+        clockProvider.overrideWithValue(clock), realClockProvider.overrideWithValue(clock),
         reservationRepositoryProvider.overrideWithValue(repo),
         currentWorkspaceProvider.overrideWith((ref) async => _ws),
         myMemberProvider.overrideWith((ref) async => _me),
@@ -84,7 +84,7 @@ void main() {
     final repo = _Windows();
     final c = ProviderContainer(
       overrides: [
-        clockProvider.overrideWithValue(_Clock()),
+        clockProvider.overrideWithValue(_Clock()), realClockProvider.overrideWithValue(_Clock()),
         reservationRepositoryProvider.overrideWithValue(repo),
         currentWorkspaceProvider.overrideWith((ref) async => _ws),
         myMemberProvider.overrideWith((ref) async => _me),

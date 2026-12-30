@@ -408,8 +408,14 @@ DateTime financeNow(Ref ref) {
   for (final zone in zones) {
     ref.watch(businessTodayProvider(zone));
   }
-  return ref.watch(clockProvider).now();
+  return ref.watch(realClockProvider).now();
 }
+
+/// The same moment for a business of the person, or the date chosen for it where it is a test business on another one.
+final financeNowOfProvider = Provider<DateTime Function(String businessId)>((ref) {
+  final now = ref.watch(financeNowProvider), nowOf = ref.watch(nowOfProvider), dated = ref.watch(datedBusinessesProvider);
+  return (id) => dated.containsKey(id) ? nowOf(id) : now;
+}, name: 'financeNowOfProvider');
 
 /// Development filtering uses the same qualified workspace identity as the
 /// personal rows; a local id on another host cannot hide real invoices.

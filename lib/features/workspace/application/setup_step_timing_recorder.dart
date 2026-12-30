@@ -57,7 +57,7 @@ class SetupStepTimingRecorder extends _$SetupStepTimingRecorder {
   /// The page of [step] in [workspaceId] opened now.
   void opened(String workspaceId, String step) {
     if (!ref.mounted || ref.read(recordingPrivacyProvider)) return;
-    final session = _Session(workspaceId, step, ref.read(clockProvider).now());
+    final session = _Session(workspaceId, step, ref.read(realClockProvider).now());
     _sessions[_key(workspaceId, step)] = session;
     final status = workspaceSetupStatusProvider(workspaceId);
     _readings[workspaceId] ??= ref.listen(status, (_, next) {
@@ -77,12 +77,12 @@ class SetupStepTimingRecorder extends _$SetupStepTimingRecorder {
   void closed(String workspaceId, String step) {
     final session = _sessions[_key(workspaceId, step)];
     if (session == null || !ref.mounted) return;
-    session.closedAt = ref.read(clockProvider).now();
+    session.closedAt = ref.read(realClockProvider).now();
   }
 
   /// The status of [workspaceId] was read: settles what it decides.
   void _read(String workspaceId, SetupStatus status) {
-    final now = ref.read(clockProvider).now();
+    final now = ref.read(realClockProvider).now();
     final repository = ref.read(localSetupRepositoryProvider);
     for (final session in [..._sessions.values]) {
       if (session.workspaceId != workspaceId) continue;

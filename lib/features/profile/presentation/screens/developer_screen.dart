@@ -55,9 +55,9 @@ class _DeveloperScreenState extends ConsumerState<DeveloperScreen> {
         'app: ${ref.read(appVersionProvider).value ?? 'unknown'}',
         'workspace: ${ref.read(currentWorkspaceProvider).value?.id ?? '-'}',
         'member: ${ref.read(myMemberProvider).value?.id ?? '-'}',
-        'exported: ${ref.read(clockProvider).now().toIso8601String()}',
+        'exported: ${ref.read(realClockProvider).now().toIso8601String()}',
       ]);
-      final stamp = DateFormat('yyyyMMdd-HHmm').format(ref.read(clockProvider).now());
+      final stamp = DateFormat('yyyyMMdd-HHmm').format(ref.read(realClockProvider).now());
       final path = await save(
         bytes: utf8.encode(content),
         fileName: 'deskilo-trace-$stamp.log',
@@ -114,11 +114,11 @@ class _DeveloperScreenState extends ConsumerState<DeveloperScreen> {
           for (final r in all)
             if (!mine || r.memberId == myMemberId) r,
         ],
-        generatedAt: ref.read(clockProvider).now(),
+        generatedAt: ref.read(realClockProvider).now(),
         workspaceId: workspace.id,
       );
       final stamp =
-          DateFormat('yyyyMMdd-HHmm').format(ref.read(clockProvider).now());
+          DateFormat('yyyyMMdd-HHmm').format(ref.read(realClockProvider).now());
       final path = await ref.read(fileSaverProvider)(
         bytes: utf8.encode(content),
         fileName: 'deskilo-reservations-$stamp.csv',

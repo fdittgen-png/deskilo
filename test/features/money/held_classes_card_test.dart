@@ -70,7 +70,7 @@ Future<void> _pump(WidgetTester tester, FakePartyLinkRepository links, Widget ch
     ProviderScope(
       overrides: [
         partyLinkRepositoryProvider.overrideWithValue(links),
-        clockProvider.overrideWithValue(FixedClock(_now)),
+        clockProvider.overrideWithValue(FixedClock(_now)), realClockProvider.overrideWithValue(FixedClock(_now)),
       ],
       child: MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,

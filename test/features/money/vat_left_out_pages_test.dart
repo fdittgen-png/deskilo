@@ -99,7 +99,7 @@ void main() {
           country: 'FR',
           dayOf: (d) => DateTime(d.year, d.month, d.day),
         )),
-        clockProvider.overrideWithValue(FixedClock(DateTime(2026, 6, 10))),
+        clockProvider.overrideWithValue(FixedClock(DateTime(2026, 6, 10))), realClockProvider.overrideWithValue(FixedClock(DateTime(2026, 6, 10))),
         enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.purchases}),
         enabledFeatureKeysProvider.overrideWithValue(const {accountingBookKey}),
         myPermissionsProvider.overrideWithValue(const {WorkspacePermission.viewFinances}),

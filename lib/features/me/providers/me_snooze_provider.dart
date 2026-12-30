@@ -15,6 +15,13 @@ import '../../../core/trace/trace_logger.dart';
 /// How long a snoozed row stays away: until the same time tomorrow.
 const Duration _snoozeFor = Duration(days: 1);
 
+/// The business of an item by whose day it comes back: that of a document; empty for what belongs to the person.
+String _businessOf(String key) => switch (key.split('|')) { ['document', final business, ...] => business, _ => '' };
+
+/// Whether an item hidden [until] then is away at [now]. Never for longer than it was asked for: a test business can go back to an
+/// earlier date.
+bool _hides(DateTime until, DateTime now) => until.isAfter(now) && !until.isAfter(now.add(_snoozeFor));
+
 /// The device's copy: item key → the instant (UTC, ISO 8601) it shows again.
 @visibleForTesting
 abstract class MeSnoozeStore {
@@ -49,11 +56,11 @@ class _MeSnoozeNotifier extends AsyncNotifier<Map<String, String>> {
   @override
   Future<Map<String, String>> build() async {
     try {
-      final now = ref.watch(clockProvider).now();
+      final nowOf = ref.watch(nowOfProvider);
       // A row whose day has passed is forgotten: the store never grows with old choices.
       return {
         for (final e in (await ref.watch(meSnoozeStoreProvider).read()).entries)
-          if (DateTime.tryParse(e.value)?.isAfter(now) ?? false) e.key: e.value,
+          if (DateTime.tryParse(e.value) case final until? when _hides(until, nowOf(_businessOf(e.key)))) e.key: e.value,
       };
     } on Object catch (e, st) {
       TraceLogger.instance.log(TraceLevel.debug, 'me', 'me_snooze: unreadable store shows everything', error: e, stackTrace: st);
@@ -63,7 +70,7 @@ class _MeSnoozeNotifier extends AsyncNotifier<Map<String, String>> {
 
   /// Hides [key] until the same time tomorrow.
   Future<void> snooze(String key) async =>
-      _set({...?state.value, key: ref.read(clockProvider).now().add(_snoozeFor).toUtc().toIso8601String()});
+      _set({...?state.value, key: ref.read(nowOfProvider)(_businessOf(key)).add(_snoozeFor).toUtc().toIso8601String()});
 
   /// Shows [key] again (Undo).
   Future<void> wake(String key) async => _set({...?state.value}..remove(key));

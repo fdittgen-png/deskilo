@@ -28,7 +28,7 @@ final Override boardInstallTargetFromApp = boardInstallTargetProvider.overrideWi
 final Override boardInstallerFromApp = boardInstallerProvider.overrideWith((ref) {
   final ports = usbSerialPorts();
   if (ports == null || ports is UsbSerialAccess) return null;
-  final clock = ref.watch(clockProvider);
+  final clock = ref.watch(realClockProvider);
   // #5125 -- the port is lent to the installer, released when it ends however it ends, and the board written is taken
   // on its link port as it starts, without a second Connect
   return BoardSetup(

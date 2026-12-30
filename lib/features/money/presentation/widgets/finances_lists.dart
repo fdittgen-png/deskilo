@@ -79,7 +79,7 @@ class FinancesEntries {
   const FinancesEntries({
     required this.mine,
     required this.tests,
-    required this.now,
+    required this.nowOf,
     required this.acts,
     required this.roomy,
     required this.partial,
@@ -89,7 +89,8 @@ class FinancesEntries {
   /// What the page keeps of my documents, and those of development spaces.
   final FinanceOverview mine;
   final FinanceOverview tests;
-  final DateTime now;
+  /// The present moment of a business: the date chosen for a test business, else real time.
+  final DateTime Function(String businessId) nowOf;
   final FinanceActs acts;
   final bool roomy;
 
@@ -102,7 +103,7 @@ class FinancesEntries {
     final l10n = context.l10n, open = newestFirst(mine.outstanding);
     final late = <FinanceInvoice>[], toPay = <FinanceInvoice>[], confirming = <FinanceInvoice>[], credit = <FinanceInvoice>[];
     for (final i in open) {
-      (i.isCreditNote ? credit : !i.toPay ? confirming : i.overdueAt(now) ? late : toPay).add(i);
+      (i.isCreditNote ? credit : !i.toPay ? confirming : i.overdueAt(nowOf(i.networkId)) ? late : toPay).add(i);
     }
     return [
       if (open.isEmpty)
@@ -173,7 +174,7 @@ class FinancesEntries {
   Widget _document(FinanceInvoice i, {bool isTest = false, bool dated = false}) => FinanceDocumentEntry(
     key: ValueKey((i.networkId, i.id)),
     invoice: i,
-    now: now,
+    now: nowOf(i.networkId),
     acts: acts,
     roomy: roomy,
     isTest: isTest,

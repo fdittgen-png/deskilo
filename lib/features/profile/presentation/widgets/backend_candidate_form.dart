@@ -441,7 +441,7 @@ class _BackendCandidateFormState extends ConsumerState<BackendCandidateForm> {
     // The candidate changed while this probe ran: its answer is about
     // something that is no longer on the form.
     if (generation != _generation) return;
-    final at = ref.read(clockProvider).now();
+    final at = ref.read(realClockProvider).now();
     setState(() {
       _testing = false;
       _verified = _Verified(fingerprint, report, at);
