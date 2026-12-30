@@ -8114,6 +8114,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billPackages => 'Day packages';
 
   @override
+  String billPartDocuments(String amount) {
+    return 'Still to pay on invoices: $amount';
+  }
+
+  @override
+  String billPartNotAssigned(String amount) {
+    return 'Payments and credits not used for an invoice yet: $amount';
+  }
+
+  @override
+  String billPartNotInvoiced(String amount) {
+    return 'Not invoiced yet: $amount';
+  }
+
+  @override
+  String billPartRefund(String amount) {
+    return 'To be paid back on credit notes: $amount';
+  }
+
+  @override
+  String get billPartUnread =>
+      'What was used this month and is not invoiced yet could not be read, so no amount is shown.';
+
+  @override
+  String billPartWaiting(String amount) {
+    return 'Paid and waiting for approval, still counted as to be paid: $amount';
+  }
+
+  @override
   String billParticipation(String pct) {
     return 'Participation $pct';
   }

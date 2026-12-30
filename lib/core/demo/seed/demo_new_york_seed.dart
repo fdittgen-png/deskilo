@@ -254,7 +254,8 @@ void seedDemoNewYorkSalesTax(
         memberId: buyer.id,
         kind: LedgerKind.charge,
         category: LedgerCategory.service,
-        amountCents: net + tax,
+        // As the server books it where the price is without its sales tax: the invoice adds the tax.
+        amountCents: net,
         description: 'Branded tote bag',
         period: period,
         createdAt: issued,

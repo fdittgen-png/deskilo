@@ -17,10 +17,12 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/overage_policy.dart';
 import '../../domain/bill_sections.dart';
 import '../../domain/invoice_line_text.dart';
+import '../../domain/month_parts.dart';
 import '../../domain/statement.dart';
 import '../invoice_status.dart';
 import '../period_label.dart';
 import '../report_strings_l10n.dart';
+import 'month_parts_note.dart';
 
 /// #510 — the month's invoice as the member reads it: number, state
 /// chip, total, what was paid and what remains. A NEGATIVE document is
@@ -125,10 +127,18 @@ class BillInvoiceCard extends StatelessWidget {
                   ),
                 ),
               ),
+            // What none of the documents holds is in the amount below them: named here, so the column adds up.
+            for (final (:kind, :cents) in [
+              if (settlement.unbilled case final part?) ...[
+                (kind: MonthPartKind.notInvoiced, cents: part.chargesCents),
+                (kind: MonthPartKind.notAssigned, cents: part.paymentsCents + part.creditsCents),
+              ],
+            ])
+              if (cents != 0) Text(monthPartWords(l10n, kind, money(cents))),
             BillLine(
               key: const ValueKey('bill-month-remaining'),
               label: l10n.billMonthRemaining,
-              value: money(settlement.monthRemainingCents),
+              value: switch (monthBalanceCents(0, settlement)) { final cents? => money(-cents), null => '—' },
               emphasized: true,
             ),
           ],

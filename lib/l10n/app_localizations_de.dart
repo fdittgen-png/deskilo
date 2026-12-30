@@ -8198,6 +8198,35 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billPackages => 'Tagespakete';
 
   @override
+  String billPartDocuments(String amount) {
+    return 'Auf Rechnungen noch zu zahlen: $amount';
+  }
+
+  @override
+  String billPartNotAssigned(String amount) {
+    return 'Zahlungen und Guthaben, die noch für keine Rechnung verwendet wurden: $amount';
+  }
+
+  @override
+  String billPartNotInvoiced(String amount) {
+    return 'Noch nicht berechnet: $amount';
+  }
+
+  @override
+  String billPartRefund(String amount) {
+    return 'Auf Gutschriften zurückzuzahlen: $amount';
+  }
+
+  @override
+  String get billPartUnread =>
+      'Was in diesem Monat genutzt und noch nicht berechnet wurde, konnte nicht gelesen werden. Deshalb wird kein Betrag angezeigt.';
+
+  @override
+  String billPartWaiting(String amount) {
+    return 'Bezahlt und wartet auf Genehmigung, zählt noch als zu zahlen: $amount';
+  }
+
+  @override
   String billParticipation(String pct) {
     return 'Beitrag $pct';
   }

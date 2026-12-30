@@ -8171,6 +8171,35 @@ class AppLocalizationsEs extends AppLocalizations {
   String get billPackages => 'Paquetes de días';
 
   @override
+  String billPartDocuments(String amount) {
+    return 'Pendiente de pago en facturas: $amount';
+  }
+
+  @override
+  String billPartNotAssigned(String amount) {
+    return 'Pagos y abonos aún no usados para una factura: $amount';
+  }
+
+  @override
+  String billPartNotInvoiced(String amount) {
+    return 'Aún sin facturar: $amount';
+  }
+
+  @override
+  String billPartRefund(String amount) {
+    return 'Por devolver en notas de crédito: $amount';
+  }
+
+  @override
+  String get billPartUnread =>
+      'No se ha podido leer lo que se ha usado este mes y aún no está facturado, por eso no se muestra ningún importe.';
+
+  @override
+  String billPartWaiting(String amount) {
+    return 'Pagado y pendiente de aprobación, todavía cuenta como por pagar: $amount';
+  }
+
+  @override
   String billParticipation(String pct) {
     return 'Participación $pct';
   }
