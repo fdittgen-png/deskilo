@@ -12,7 +12,7 @@ declare
   v_me uuid;
   v_size int;
   v_longest int;
-  v_query text := lower(btrim(coalesce(p_query, '')));
+  v_query text := public.fold_for_search(btrim(coalesce(p_query, '')));
   v_like text;
   v_fresh boolean;
   v_status text := 'ready';
@@ -39,7 +39,7 @@ begin
   -- Resolved once, before the rows: a missing registry row raises here.
   v_size := (public.setting_value(null::uuid, 'personal.message_directory_page_size') #>> '{}')::int;
   v_longest := (public.setting_value(null::uuid, 'personal.message_directory_query_length') #>> '{}')::int;
-  if length(v_query) > v_longest then
+  if length(btrim(coalesce(p_query, ''))) > v_longest then
     raise exception 'the search is longer than % characters', v_longest using errcode = '22023';
   end if;
   v_like := '%' || replace(replace(replace(v_query, '\', '\\'), '%', '\%'), '_', '\_') || '%';
@@ -59,7 +59,7 @@ begin
                -- the test side of a business whose live side I share: the same people, listed once
                and not r.live_side_listed
                and (p_after_key is null or r.network_id collate "C" > p_after_key collate "C")
-               and (v_query = '' or lower(coalesce(r.permitted_name, '')) like v_like escape '\')
+               and (v_query = '' or public.fold_for_search(coalesce(r.permitted_name, '')) like v_like escape '\')
              order by r.network_id collate "C"
              limit v_size + 1) x;
     select case when count(*) filter (where not r.fresh) = 0 then 'ready'
@@ -103,7 +103,7 @@ begin
                          and (p_after_key is null or c.id > p_after_key::uuid)) x
                where (x.v->>'can_message')::boolean
                  and (v_query = ''
-                      or lower(coalesce(x.v->'identity'->>'name', '')) like v_like escape '\')
+                      or public.fold_for_search(coalesce(x.v->'identity'->>'name', '')) like v_like escape '\')
                order by x.id
                limit v_size + 1) y;
     end if;
@@ -120,7 +120,7 @@ begin
               join public.account_group_members gm
                 on gm.group_id = g.id and gm.user_id = v_me and gm.left_at is null
              where (p_after_key is null or g.id > p_after_key::uuid)
-               and (v_query = '' or lower(g.title) like v_like escape '\')
+               and (v_query = '' or public.fold_for_search(g.title) like v_like escape '\')
              order by g.id
              limit v_size + 1) x;
   end if;
