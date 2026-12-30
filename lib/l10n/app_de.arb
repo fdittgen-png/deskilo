@@ -1360,6 +1360,7 @@
   "availabilitySearchStop": "Anhalten",
   "availabilitySearchTitle": "Verfügbarkeit suchen",
   "availabilityTitle": "Verfügbarkeit",
+  "availabilityWholeDayRule": "Ab dem {day} zählt ein Tag nach der gebuchten Zeit: Ein ganzer Tag verbraucht zwei halbe Tage.",
   "availabilityWorkEnd": "Tagesende",
   "availabilityWorkHoursDescription": "Die Halbtags- und Ganztagsfenster überall — Reservierungen, Check-in und Abrechnung — folgen diesen Zeiten.",
   "availabilityWorkHoursInvalid": "Es muss gelten: Beginn < Halbtagsgrenze < Ende.",

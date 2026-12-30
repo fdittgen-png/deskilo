@@ -950,6 +950,7 @@ Ha toccato un posto libero e la scheda si apre. Mostra ciò che sta per prenotar
 
 - Se il periodo scelto non è consentito, una riga rossa sotto il periodo ne spiega il motivo e **Prenota** resta in grigio.
 - Sotto la Sua scelta si legge che cosa usa questa prenotazione: mezze giornate del piano, per esempio «Nel piano: 13 di 46 mezze giornate usate», mezze giornate di un carnet, oppure l'importo di ciò che è fuori dal piano. Quando il piano non ne ammette altre, lo dice nello stesso punto, con il passo seguente. Se prenota per un'altra persona, il suo nome sta davanti. Una ripetizione lo dice per ogni mese.
+- Un giorno si conta in base al tempo prenotato. Usa due mezze giornate quando ci sono prenotazioni che iniziano al mattino e al pomeriggio, o quando il tempo prenotato passa da una metà all'altra ed è più lungo della metà più lunga della giornata di lavoro; altrimenti una. Con gli orari abituali, dalle 08:30 alle 17:30 usa due mezze giornate e dalle 11:30 alle 12:30 una.
 - Quando manca un dato, per esempio perché Lei non può vedere i carnet del membro, la scheda dice che l'importo si trova nell'estratto conto.
 - Se un'altra prenotazione segue sullo stesso posto, la scheda indica che il posto è prenotato da quell'ora e ferma la sua prenotazione lì.
 - Gli amministratori vedono **Prenota per** e, per bloccare un posto, **Gestisci risorsa**.
@@ -9055,6 +9056,7 @@ Noleggia attrezzatura insieme a un posto, come un monitor o una sedia, e applica
 **Da sapere**
 
 - L'elenco mostra ogni supplemento come importo «per mezza giornata», oppure **Nessun supplemento**.
+- Il supplemento si paga per ogni mezza giornata in cui il posto è usato: una giornata intera lo costa due volte.
 - Come i servizi, gli accessori si disattivano, non si eliminano mai.
 - La funzione deve essere attiva in [Funzionalità](#un-interruttore-di-funzionalità).
 

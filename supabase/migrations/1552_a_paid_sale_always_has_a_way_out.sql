@@ -1069,14 +1069,14 @@ declare
 begin
   v_def := pg_temp.place_replace(pg_get_functiondef('public.sell_credit(uuid, uuid, uuid)'::regprocedure),
     'insert into public\.ledger_entries[^;]*returning id into v_ledger;', E'if v_product.price_cents > 0 then\n  \\&\n  end if;');
-  if v_def is null then raise exception '1551: the place of sell_credit is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1552: the place of sell_credit is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   v_def := pg_temp.place_replace(pg_get_functiondef('public.buy_package(uuid, uuid)'::regprocedure),
     'insert into public\.quota_extensions',
     E'if v_unit <= 0 then\n    perform public.refuse(''DKG11'', ''{"field": "price", "reason": "package_no_price"}''::jsonb,'
       '\n                          ''a package without a price is not bought'');\n  end if;\n  \\&');
-  if v_def is null then raise exception '1551: the place of buy_package is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1552: the place of buy_package is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   v_def := pg_get_functiondef('public.session_entitlement_sell_core(uuid, uuid, uuid, uuid, text, public.members)'::regprocedure);
@@ -1107,7 +1107,7 @@ $o$, '');
     return jsonb_build_object('entitlement_id', v_e.id, 'invoice_id', null, 'state', v_e.state, 'replayed', false);
   end if;
   v_digits := public.currency_minor_digits(v_p.currency);$n$);
-  if v_def is null then raise exception '1551: an anchor of session_entitlement_sell_core is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1552: an anchor of session_entitlement_sell_core is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end $do$;
 
@@ -1116,4 +1116,4 @@ insert into public.member_column_decisions (table_name, column_name, decision, n
 select public.member_column_guards_set();
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1551);
+select public.set_deskilo_schema_version(1552);

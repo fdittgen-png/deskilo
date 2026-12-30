@@ -100,14 +100,15 @@ class PurchasePayablesView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          l10n.purchasesToPayIntro,
-          style: theme.textTheme.bodySmall?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
-        ),
-        const SizedBox(height: AppSpacing.md),
+        // the sentence speaks of members too: it stands where both are shown
         if (supplierId == null) ...[
+          Text(
+            l10n.purchasesToPayIntro,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
           Text(l10n.purchasesOwedMembers, style: theme.textTheme.titleSmall),
           list(ToPayList.open, CreditorKind.member),
           const SizedBox(height: AppSpacing.md),

@@ -165,7 +165,7 @@ final class WorkspaceContextProvider
   }
 }
 
-String _$workspaceContextHash() => r'93f9461327455ab4ec920221b698ae4cb6631aae';
+String _$workspaceContextHash() => r'bf36d8529932a7e201b237991de121416c6ce329';
 
 /// #2561 L4 -- the captured context as a synchronous reader may use it NOW:
 /// null while it is being captured for a new selection (the previous

@@ -963,5 +963,8 @@ const Map<String, Set<String>> _notExportedColumns = {
     // to-do of this space like the document language's, stamped by this
     // installation's clock; the regime itself is exported.
     'vat_regime_confirmed_at',
+    // The first day that is counted by the time booked on it: kept by the server for the months this business had before it; a copy
+    // begins with the rule.
+    'whole_day_counts_two_from',
   },
 };

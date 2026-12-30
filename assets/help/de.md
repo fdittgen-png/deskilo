@@ -910,6 +910,7 @@ Sie haben auf einen freien Platz getippt, und das Blatt öffnet sich. Es zeigt, 
 
 - Ist der gewählte Zeitraum nicht erlaubt, nennt eine rote Zeile unter dem Zeitraum den Grund, und **Reservieren** bleibt ausgegraut.
 - Unter Ihrer Wahl steht, was diese Buchung nutzt: halbe Tage des Tarifs, zum Beispiel „Im Tarif: 13 von 46 halben Tagen genutzt“, halbe Tage einer Mehrfachkarte oder der Betrag für das, was außerhalb des Tarifs liegt. Lässt der Tarif nichts mehr zu, steht es an derselben Stelle, mit dem nächsten Schritt. Buchen Sie für jemand anderen, steht dessen Name davor. Eine Wiederholung sagt es für jeden Monat.
+- Ein Tag zählt nach der Zeit, die an ihm gebucht ist. Er nutzt zwei halbe Tage, wenn Buchungen am Vormittag und am Nachmittag beginnen oder wenn die gebuchte Zeit von einer Hälfte in die andere reicht und länger ist als die längere Hälfte des Arbeitstags; sonst einen. Bei den üblichen Zeiten nutzt 08:30 bis 17:30 zwei halbe Tage und 11:30 bis 12:30 einen.
 - Fehlt eine Angabe, zum Beispiel weil Sie die Mehrfachkarten des Mitglieds nicht sehen dürfen, sagt das Blatt, dass der Betrag auf der Abrechnung steht.
 - Folgt auf demselben Platz eine weitere Buchung, sagt das Blatt, dass der Platz ab dieser Zeit reserviert ist, und beendet Ihre Buchung dort.
 - Administratoren sehen **Buchen für** und, um einen Platz zu sperren, **Ressource verwalten**.
@@ -8645,6 +8646,7 @@ Sie vermieten Ausstattung zu einem Platz, etwa einen Monitor oder einen Stuhl, u
 **Gut zu wissen**
 
 - Die Liste zeigt jeden Aufpreis als Betrag „pro halbem Tag“ oder **Kein Aufpreis**.
+- Der Aufpreis wird für jeden halben Tag berechnet, an dem der Platz genutzt wird: Ein ganzer Tag kostet ihn zweimal.
 - Wie Leistungen werden Zubehörteile deaktiviert, nie gelöscht.
 - Die Funktion muss unter [Funktionen](help:user.features.switch) eingeschaltet sein.
 
@@ -13137,6 +13139,8 @@ Der Demo-Space hat drei Gebührenbänder, in Euro und inklusive Umsatzsteuer. Di
 **Gut zu wissen**
 
 - Ein Preis von 0,00 bei Überschreitung bedeutet: Zusätzliche Halbtage kosten bei Abrechnung nach Verbrauch nichts.
+- Ein Tag zählt nach der Zeit, die an ihm gebucht ist. Er nutzt zwei halbe Tage, wenn Buchungen am Vormittag und am Nachmittag beginnen oder wenn die gebuchte Zeit von einer Hälfte in die andere reicht und länger ist als die längere Hälfte des Arbeitstags; sonst einen. Bei den üblichen Zeiten nutzt 08:30 bis 17:30 zwei halbe Tage und 11:30 bis 12:30 einen.
+- Ein Space, der schon lief, als sein Server diese Regel erhielt, zählt so ab dem ersten Tag des folgenden Monats. Die Monate davor behalten ihren Auszug und ihre Rechnung. Eine Buchung, die für einen späteren Monat schon besteht, bleibt, auch wenn der Monat nicht mehr in den Tarif passt: Sie lässt sich jederzeit kürzen, verschieben oder stornieren.
 - Der Kontoauszug, den ein Mitglied sieht, zeigt dieselben Zeilen: Gebühr, enthalten, genutzt, zusätzlich, Überschreitung.
 - Preise werden inklusive Umsatzsteuer angezeigt, wenn die Umsatzsteuer aktiv ist; die Steuer wird daraus herausgerechnet.
 - Wenn Sie mit einem Mitglied andere Bedingungen vereinbaren, lesen Sie [Preisverhandlung](help:setup.money.negotiation).

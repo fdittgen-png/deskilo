@@ -172,11 +172,18 @@ begin
   end if;
 
   select array_agg(e.id) into v_known from public.events e where e.reservation_id = v_res.id;
-  update public.reservations
-     set seat_id = p_seat_id, desk_id = p_desk_id, office_id = p_office_id, level_id = p_level_id,
-         starts_at = v_starts, ends_at = v_ends
-   where id = v_res.id;
-  perform public.assert_member_quota(v_res.member_id, v_starts);
+  declare
+    v_missing int := public.member_units_missing(v_res.member_id, v_starts);
+  begin
+    update public.reservations
+       set seat_id = p_seat_id, desk_id = p_desk_id, office_id = p_office_id, level_id = p_level_id,
+           starts_at = v_starts, ends_at = v_ends
+     where id = v_res.id;
+    -- a month already over its plan does not hold a change that uses no more than before
+    if public.member_units_missing(v_res.member_id, v_starts) > v_missing then
+      perform public.assert_member_quota(v_res.member_id, v_starts);
+    end if;
+  end;
 
   -- the history trigger records a change of the times; a change of the place alone is recorded here, so every move
   -- leaves one line

@@ -178,12 +178,12 @@ select is((public.member_statement(current_setting('t.m')::uuid, current_setting
 select is(public.member_quota_shortfall(current_setting('t.m')::uuid, (current_setting('t.day')::timestamp + interval '9 hours') at time zone 'Europe/Paris'),
   greatest(0, 1 - (public.member_statement(current_setting('t.m')::uuid, current_setting('t.period'))->>'included_half_days')::int),
   'E: and the quota check reads the same single half-day');
-select is((public.member_statement(current_setting('t.m')::uuid, current_setting('t.period'))->>'accessory_supplement_cents')::int, 500,
-  'E: the charger fee still rides the parking day, once (5.00), by the existing accessory path');
+select is((public.member_statement(current_setting('t.m')::uuid, current_setting('t.period'))->>'accessory_supplement_cents')::int, 1000,
+  'E: the charger fee rides the parking day, for each of its two half-days (5.00), by the existing accessory path');
 update public.reservations set status = 'cancelled' where id = '00000000-0000-4000-8000-0000002660e1';
 select is((public.member_statement(current_setting('t.m')::uuid, current_setting('t.period'))->>'used_half_days')::int, 0,
   'E: without the seat the room hour and the parking day use no seat half-day');
-select is((public.member_statement(current_setting('t.m')::uuid, current_setting('t.period'))->>'accessory_supplement_cents')::int, 500,
+select is((public.member_statement(current_setting('t.m')::uuid, current_setting('t.period'))->>'accessory_supplement_cents')::int, 1000,
   'E: and cancelling the seat leaves the parking fee as it was');
 
 -- ── F: authority ───────────────────────────────────────────────────────

@@ -950,6 +950,7 @@ Usted ha tocado una plaza libre y se abre la hoja. Muestra lo que va a reservar 
 
 - Si el periodo elegido no está permitido, una línea roja bajo el periodo explica por qué y **Reservar** permanece en gris.
 - Bajo su elección figura lo que usa esta reserva: medias jornadas del plan, por ejemplo «Dentro del plan: 13 de 46 medias jornadas usadas», medias jornadas de un bono, o el importe de lo que queda fuera del plan. Cuando el plan no admite más, se dice en el mismo lugar, con el paso siguiente. Si reserva para otra persona, su nombre va delante. Una repetición lo dice para cada mes.
+- Un día se cuenta por el tiempo reservado en él. Usa dos medias jornadas cuando hay reservas que empiezan por la mañana y por la tarde, o cuando el tiempo reservado pasa de una mitad a la otra y es más largo que la mitad más larga de la jornada; si no, una. Con el horario habitual, de 08:30 a 17:30 usa dos medias jornadas y de 11:30 a 12:30, una.
 - Cuando falta un dato, por ejemplo porque usted no puede ver los bonos del miembro, la hoja dice que el importe figura en el extracto.
 - Si otra reserva sigue en la misma plaza, la hoja indica que el asiento está reservado a partir de esa hora y detiene su reserva allí.
 - Los administradores ven **Reservar para** y, para bloquear una plaza, **Gestionar recurso**.
@@ -9055,6 +9056,7 @@ Alquila equipamiento junto con un puesto, como un monitor o una silla, y cobra u
 **Conviene saber**
 
 - La lista muestra cada suplemento como un importe «por media jornada», o **Sin suplemento**.
+- El suplemento se cobra por cada media jornada de uso del puesto: un día entero lo cuesta dos veces.
 - Igual que los servicios, los accesorios se desactivan, nunca se eliminan.
 - La función debe estar activada en [Funciones](#un-interruptor-de-función).
 

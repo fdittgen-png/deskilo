@@ -61,6 +61,26 @@ void main() {
     expect(byHalf.added(_at(10, 11), [_at(8, 9, usesHalfDays: false)]), 1, reason: 'a room uses no half-day');
   });
 
+  test('a day is counted by the time booked on it, in one piece or in two', () {
+    final rule = WorkspaceCalendar(
+      timezone: _calendar.timezone,
+      openWeekdays: _calendar.openWeekdays,
+      workHours: _calendar.workHours,
+      closures: const [],
+      wholeDayCountsTwoFrom: DateTime(2026, 5),
+    );
+    final byHalf = HalfDayCount(calendar: rule, byTheHour: false, outsideIsFree: false);
+    expect(byHalf.added(_at(8, 17), const []), 2);
+    expect(byHalf.added(_at(8, 17), [_at(9, 10)]), 1, reason: 'the morning is used already');
+    expect(byHalf.added(_at(11, 17), [_at(8, 11)]), 1, reason: 'the rest of the day adds the other half');
+    expect(byHalf.added(_at(11, 13), [_at(8, 9)]), 0, reason: 'three hours are no day, however far apart');
+    expect(HalfDayCount(calendar: rule, byTheHour: true, outsideIsFree: false).added(_at(8, 12), const []), 1);
+  });
+
+  test('where the server names no first day of the rule, a day counts the halves its bookings begin in', () {
+    expect(count(byTheHour: false).added(_at(8, 17), const []), 1);
+  });
+
   test('by the hour a day counts its hours, two half-days at most', () {
     final byHour = count(byTheHour: true);
     expect(byHour.added(_at(8, 11), const []), 1);

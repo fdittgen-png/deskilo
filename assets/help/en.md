@@ -910,6 +910,7 @@ You tapped a free place and the sheet opens. It shows what you are about to book
 
 - If the chosen period is not allowed, a line in red under the period says why and **Reserve** stays greyed out.
 - Under your choice stands what this booking uses: half-days of the plan, for example “Within the plan: 13 of 46 half-days used”, half-days of a carnet, or the amount for what lies outside the plan. When the plan refuses more, the same place says so and what to do next. When you book for somebody else, their name stands in front. A repeat says it for each month.
+- A day is counted by the time booked on it. It uses two half-days when bookings begin in the morning and in the afternoon, or when the time booked runs from one half into the other and is longer than the longer half of the working day; otherwise one. With the usual hours, 08:30 to 17:30 uses two half-days and 11:30 to 12:30 one.
 - Where a figure is missing, for example because you may not see the member's carnets, the sheet says that the charge stands on the statement.
 - If another booking follows on the same place, the sheet says that the seat is reserved from that time and stops your booking there.
 - Administrators see **Book for** and, for blocking a place, **Manage resource**.
@@ -8645,6 +8646,7 @@ You rent equipment with a place, such as a monitor or a chair, and charge a supp
 **Good to know**
 
 - The list shows each supplement as an amount "per half-day", or **No supplement**.
+- The supplement is charged for each half-day the place is used: a whole day costs it twice.
 - Like services, accessories are deactivated, never deleted.
 - The feature must be on in [Features](help:user.features.switch).
 
@@ -13137,6 +13139,8 @@ The demo space has three fee bands, in euros and VAT included. The figures are t
 **Good to know**
 
 - An overage price of 0.00 means extra half-days cost nothing under pay-as-you-go.
+- A day is counted by the time booked on it. It uses two half-days when bookings begin in the morning and in the afternoon, or when the time booked runs from one half into the other and is longer than the longer half of the working day; otherwise one. With the usual hours, 08:30 to 17:30 uses two half-days and 11:30 to 12:30 one.
+- A space that was already running when its server learned this rule counts this way from the first day of the following month. The months before it keep their statement and their invoice. A booking already made for a later month stays, even when the month no longer fits the plan: it can be shortened, moved or cancelled at any time.
 - The statement a member sees shows the same lines: fee, included, used, extra, overage.
 - Prices are shown including VAT when VAT is on; the tax is extracted from them.
 - If a member and you agree on other conditions, see [price negotiation](help:setup.money.negotiation).

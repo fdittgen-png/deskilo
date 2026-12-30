@@ -45,8 +45,9 @@ declare
   -- #446 working hours
   v_rules jsonb;
   v_gran text;
-  v_bound int;
   v_half_minutes numeric;
+  -- the first day that is counted by the time booked on it
+  v_two_from date;
   -- #1154 — the month's counting reservations, fetched once.
   v_month public.reservations[];
 begin
@@ -63,15 +64,13 @@ begin
                   array[1,2,3,4,5]),
          public.feature_effective_in(feature_flags, 'accessorySupplements'),
          accessory_supplements_since,
-         booking_rules
-    into v_tz, v_open, v_supp_on, v_supp_since, v_rules
+         booking_rules, whole_day_counts_two_from
+    into v_tz, v_open, v_supp_on, v_supp_since, v_rules, v_two_from
     from public.workspaces where id = v_member.workspace_id;
   -- #446: the half-day boundary and the hours-mode billing equivalents
   -- come from booking_rules; inconsistent values fall back to the
   -- defaults exactly like the client (WorkHours.fromRules).
   v_gran := v_rules->>'granularity';
-  v_bound := coalesce((v_rules->>'half_boundary_minutes')::int, 720);
-  if v_bound <= 0 or v_bound >= 1440 then v_bound := 720; end if;
   v_half_minutes := greatest(1, coalesce((v_rules->>'half_day_hours')::int, 4)) * 60.0;
   v_month_first := to_date(p_period || '-01', 'YYYY-MM-DD');
 
@@ -146,7 +145,9 @@ begin
     from public.reservations r
    where r.member_id = p_member_id
      and r.status in ('reserved','checked_in','completed')
-     and r.starts_at >= v_period_start and r.starts_at < v_period_end
+     -- by halves a booking belongs to the months of its days, by the hour to the one it begins in
+     and r.starts_at < v_period_end
+     and (r.starts_at >= v_period_start or (v_gran is distinct from 'hours' and r.ends_at > v_period_start))
      -- #624: outside-only bookings may be free or exempt
      and public.reservation_counts_for_usage(r, v_rules, v_tz);
 
@@ -207,18 +208,15 @@ begin
              coalesce(sum(pr.cents), 0)
       into v_supp_by_rate, v_supplement
       from (
-        select rate.percent, sum(rate.unit_cents)::int as cents
+        select rate.percent, sum(rate.unit_cents * hd.units)::int as cents
         from (
-          select distinct
-            r.seat_id,
-            date_trunc('day', r.starts_at at time zone v_tz)::date as day,
-            case when extract(hour from r.starts_at at time zone v_tz)::int * 60
-                    + extract(minute from r.starts_at at time zone v_tz)::int < v_bound
-               then 0 else 1 end as slot
+          select r.seat_id, public.day_half_days(d.day, v_two_from, v_rules, min(d.begins), max(d.begins), max(d.ends), sum(d.ends - d.begins)) as units
           from unnest(v_month) r
-      where true
-        and r.seat_id is not null
-            and r.starts_at >= greatest(v_period_start, v_supp_since)
+          cross join lateral public.booking_days(r.starts_at, r.ends_at, v_tz, v_two_from) d
+          where r.seat_id is not null
+            and d.day >= v_month_first and d.day < v_month_first + make_interval(months => 1)
+            and r.starts_at >= v_supp_since
+          group by r.seat_id, d.day
         ) hd
         join (
           select sa.seat_id,
@@ -251,18 +249,14 @@ begin
     ) hx
     join public.levels l on l.id = hx.level_id;
   else
-    select coalesce(sum(l.price_cents), 0) into v_level_supplement
+    select coalesce(sum(l.price_cents * lh.units), 0) into v_level_supplement
     from (
-      select distinct
-        r.level_id,
-        date_trunc('day', r.starts_at at time zone v_tz)::date as day,
-        case when extract(hour from r.starts_at at time zone v_tz)::int * 60
-                  + extract(minute from r.starts_at at time zone v_tz)::int < v_bound
-             then 0 else 1 end as slot
+      select r.level_id, public.day_half_days(d.day, v_two_from, v_rules, min(d.begins), max(d.begins), max(d.ends), sum(d.ends - d.begins)) as units
       from unnest(v_month) r
-      where true
-        and r.level_id is not null
-        and r.starts_at >= v_period_start
+      cross join lateral public.booking_days(r.starts_at, r.ends_at, v_tz, v_two_from) d
+      where r.level_id is not null
+        and d.day >= v_month_first and d.day < v_month_first + make_interval(months => 1)
+      group by r.level_id, d.day
     ) lh
     join public.levels l on l.id = lh.level_id;
   end if;
@@ -284,18 +278,14 @@ begin
     ) hx
     join public.offices o on o.id = hx.office_id;
   else
-    select coalesce(sum(o.price_cents), 0) into v_office_supplement
+    select coalesce(sum(o.price_cents * oh.units), 0) into v_office_supplement
     from (
-      select distinct
-        r.office_id,
-        date_trunc('day', r.starts_at at time zone v_tz)::date as day,
-        case when extract(hour from r.starts_at at time zone v_tz)::int * 60
-                  + extract(minute from r.starts_at at time zone v_tz)::int < v_bound
-             then 0 else 1 end as slot
+      select r.office_id, public.day_half_days(d.day, v_two_from, v_rules, min(d.begins), max(d.begins), max(d.ends), sum(d.ends - d.begins)) as units
       from unnest(v_month) r
-      where true
-        and r.office_id is not null
-        and r.starts_at >= v_period_start
+      cross join lateral public.booking_days(r.starts_at, r.ends_at, v_tz, v_two_from) d
+      where r.office_id is not null
+        and d.day >= v_month_first and d.day < v_month_first + make_interval(months => 1)
+      group by r.office_id, d.day
     ) oh
     join public.offices o on o.id = oh.office_id;
   end if;
@@ -317,18 +307,14 @@ begin
     ) hx
     join public.desks d on d.id = hx.desk_id;
   else
-    select coalesce(sum(d.price_cents), 0) into v_desk_supplement
+    select coalesce(sum(d.price_cents * dh.units), 0) into v_desk_supplement
     from (
-      select distinct
-        r.desk_id,
-        date_trunc('day', r.starts_at at time zone v_tz)::date as day,
-        case when extract(hour from r.starts_at at time zone v_tz)::int * 60
-                  + extract(minute from r.starts_at at time zone v_tz)::int < v_bound
-             then 0 else 1 end as slot
+      select r.desk_id, public.day_half_days(d.day, v_two_from, v_rules, min(d.begins), max(d.begins), max(d.ends), sum(d.ends - d.begins)) as units
       from unnest(v_month) r
-      where true
-        and r.desk_id is not null
-        and r.starts_at >= v_period_start
+      cross join lateral public.booking_days(r.starts_at, r.ends_at, v_tz, v_two_from) d
+      where r.desk_id is not null
+        and d.day >= v_month_first and d.day < v_month_first + make_interval(months => 1)
+      group by r.desk_id, d.day
     ) dh
     join public.desks d on d.id = dh.desk_id;
   end if;

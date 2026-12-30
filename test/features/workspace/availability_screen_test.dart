@@ -88,6 +88,29 @@ void main() {
     expect(selectedOf('Sun'), isFalse);
   });
 
+  testWidgets('the working hours name the day from which a whole day uses two half-days', (tester) async {
+    final row = find.byKey(const ValueKey('availability-whole-day-rule'));
+    final workspace = FakeWorkspaceRepository.withWorkspace();
+    workspace.workspaces[0] = workspace.workspaces[0].copyWith(wholeDayCountsTwoFrom: DateTime(2027, 2));
+    await pumpAvailability(tester, workspace: workspace);
+    expect(tester.widget<Text>(row).data, contains('Feb 1, 2027'));
+  });
+
+  testWidgets('a business that has the rule from its beginning, or books by the hour, reads no day', (tester) async {
+    final row = find.byKey(const ValueKey('availability-whole-day-rule'));
+    final since = FakeWorkspaceRepository.withWorkspace();
+    since.workspaces[0] = since.workspaces[0].copyWith(wholeDayCountsTwoFrom: DateTime(2000));
+    await pumpAvailability(tester, workspace: since);
+    expect(row, findsNothing);
+    await tester.pumpWidget(const SizedBox());
+
+    final hourly = FakeWorkspaceRepository.withWorkspace();
+    hourly.workspaces[0] = hourly.workspaces[0].copyWith(wholeDayCountsTwoFrom: DateTime(2027, 2));
+    hourly.bookingGranularities['ws-1'] = BookingGranularity.hours;
+    await pumpAvailability(tester, workspace: hourly);
+    expect(row, findsNothing);
+  });
+
   testWidgets('toggling a chip persists the new open-weekday set',
       (tester) async {
     final workspace = await pumpAvailability(tester);
