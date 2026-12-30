@@ -158,7 +158,7 @@ test('a payment below the edge of the statement is found, and one that failed on
   const words = ['F1 Ada €40.00'];
   const { seen, book, context } = scene(t, words, { 'bank/BA/2031-01-09': { lines: ['E4', 'E5', 'E6'] }, E3: {}, E5: {} });
   context.windows.scroll = async (who) => { seen.push(who + ' scrolls'); if (!words.includes('F3 Mill bankReviewSettles F3')) words.push('F3 Mill bankReviewSettles F3'); };
-  book.write('E6', { state: 'failed' });
+  book.write('gap/E6', { state: 'gap' });
   assert.deepEqual(await matchesMissed(context, PLAN, [lineOf('E4'), lineOf('E5'), lineOf('E6')], wayOf), ['E6 F3 of 2031-01-09 matched later']);
   assert.deepEqual([book.of('E6').state, seen.filter((one) => one === 'P9 scrolls').length], ['done', 1]);
 });

@@ -146,12 +146,16 @@ export async function putRight(context, plan, lines, kinds = KINDS, asOwner = ow
   return rows;
 }
 
+/** Whether [line] failed on its day: one that could not even look on the page has only its gap in the [book]. */
+export const missed = (book, line) => book.of(line.id)?.state === 'failed' || (book.of(line.id)?.state !== 'done' && !!book.of('gap/' + line.id));
+
 /** Matches the payments of [lines] that failed on their day, by their [way] (acts.mjs). Answers a row of words for each. */
 export async function matchesMissed(context, plan, lines, way) {
   const { book } = context, rows = [];
-  for (const line of lines.filter((one) => one.kind === 'Bank match' && book.of(one.id)?.state === 'failed')) {
-    const the = { line, plan, all: lines.filter((one) => one.date === line.date) };
-    await way(context, the)(context, the);
+  for (const line of lines.filter((one) => one.kind === 'Bank match' && missed(book, one))) {
+    const the = { line, plan, all: lines.filter((one) => one.date === line.date) }, act = way(context, the);
+    if (!act) continue; // what it pays is not there
+    await act(context, the);
     rows.push(line.id + ' ' + documentOf(context.file, line).ID + ' of ' + line.date + ' matched later');
   }
   return rows;

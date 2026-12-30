@@ -10,6 +10,7 @@
 // without a customer it is work for the business itself.
 import { addCustomer, open, typedDate } from '../walk/ways.mjs';
 import { wordsThrough } from './before.mjs';
+import { missed } from './corrections.mjs';
 import { personCalled, personIn } from './people.mjs';
 import { ownerOf } from './standing.mjs';
 import { Doubt } from './stops.mjs';
@@ -141,7 +142,7 @@ export async function recordHours(context, { line, plan }, asOwner = ownerOf) {
 /** Records those of [lines] that failed on their day, for that day. Answers a row of words for each. */
 export async function hoursMissed(context, plan, lines, asOwner = ownerOf) {
   const { book, file } = context, rows = [];
-  for (const line of lines.filter((one) => one.kind === 'Time entry' && book.of(one.id)?.state === 'failed' && recordsHours({ file }, { line: one, plan }))) {
+  for (const line of lines.filter((one) => one.kind === 'Time entry' && missed(book, one) && recordsHours({ file }, { line: one, plan }))) {
     await recordHours(context, { line, plan }, asOwner);
     rows.push(line.id + ' ' + hoursOf(line).number + ' of ' + line.date + ' recorded later');
   }
