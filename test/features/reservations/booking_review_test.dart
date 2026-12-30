@@ -119,10 +119,10 @@ void main() {
   testWidgets('a full day reads two half-days, a morning one', (tester) async {
     await openForInes(tester, halfDays: true);
     await tester.tap(find.text('Full day').last);
-    await tester.pumpAndSettle();
+    await tester.pump();
     expect(find.text('Ines — Uses 2 of 10 carnet half-days'), findsOneWidget);
     await tester.tap(find.text('Morning').last);
-    await tester.pumpAndSettle();
+    await tester.pump();
     expect(find.text('Ines — Uses 1 of 10 carnet half-days'), findsOneWidget);
   });
 

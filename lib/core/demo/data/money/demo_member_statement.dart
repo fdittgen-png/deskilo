@@ -9,8 +9,6 @@
 // Demo prices the accessories of a booked seat where the space has them, and
 // no other supplement. A month fully before the membership owes nothing.
 import 'package:deskilo/features/money/domain/statement.dart';
-import 'package:deskilo/features/reservations/domain/booking_use.dart';
-import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -27,6 +25,8 @@ import '../credit_repository.dart';
 import '../demo_member_months.dart';
 import '../demo_money.dart';
 import '../reservation_repository.dart';
+import '../reservations/demo_reservations_domain.dart'
+    show CountedBooking, HalfDayCount, Reservation, ReservationStatus;
 import '../workspace_repository.dart';
 import 'demo_charge_fixture.dart';
 
@@ -158,9 +158,14 @@ DemoStatementSource demoStatementSource(
         _accessoryCents(workspaces, accessories, workspaceId, period, counted(memberId)),
     // The month's live credit uses (0237 member_credit_uses_in_period).
     creditHalfDays: (memberId, period) {
+      bool inMonth(DateTime at) {
+        final start = tz.TZDateTime.from(at, zone);
+        return yearMonth(start.year, start.month) == period;
+      }
+
       final ids = {
         for (final r in held(memberId))
-          if (tz.TZDateTime.from(r.startsAt, zone) case final start when yearMonth(start.year, start.month) == period) r.id,
+          if (inMonth(r.startsAt)) r.id,
       };
       return (credits?.uses ?? const [])
           .where((u) => u.releasedAt == null && ids.contains(u.reservationId))

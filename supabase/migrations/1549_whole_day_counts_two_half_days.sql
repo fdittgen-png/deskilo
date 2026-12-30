@@ -10,6 +10,7 @@
 -- update, so no bill and no pass of a month before it changes; for one made later, from its beginning.
 
 -- ── the first day of the rule ───────────────────────────────────────────────────────────────────────────────────────
+-- audience: all row readers
 alter table public.workspaces add column whole_day_counts_two_from date not null default date '2000-01-01';
 comment on column public.workspaces.whole_day_counts_two_from is
   'The first day that is counted by the time booked on it, so that a whole day uses two half-days; always the first of a month, so a month has one rule. Kept by a trigger: nobody changes it.';
@@ -55,8 +56,8 @@ as $function$
          case when n = 0 then extract(epoch from b.s::time) / 60 else 0 end,
          case when b.s::date + n = b.e::date then extract(epoch from b.e::time) / 60 else 1440 end
     from (select p_from at time zone p_tz as s, p_to at time zone p_tz as e) b
-    cross join lateral generate_series(0, greatest(0, (b.e - interval '1 microsecond')::date - b.s::date)) n
-   -- before the first day of the rule a booking counts on the day it begins only
+    cross join lateral generate_series(0, greatest(0, b.e::date - b.s::date - (b.e::time = time '00:00')::int)) n
+   -- a booking until midnight does not touch the next day; before the first day of the rule one counts on the day it begins only
    where n = 0 or b.s::date + n >= p_two_from
 $function$;
 revoke execute on function public.booking_days(timestamptz, timestamptz, text, date) from public, anon, authenticated;
@@ -147,7 +148,7 @@ end
 $patch$;
 
 -- ── many months of many people ──────────────────────────────────────────────────────────────────────────────────────
--- restates 0791: 13 of 110 lines change
+-- restates 0791: 15 of 110 lines change
 create or replace function public.member_months_extra_half_days(p_workspace_id uuid, p_members uuid[], p_periods text[])
  RETURNS TABLE(member_id uuid, period text, extra_half_days integer)
  LANGUAGE plpgsql
@@ -223,8 +224,8 @@ begin
   open_days as (
     select f.first, count(*)::int as n
       from (select distinct mm.first from mem mm) f
-      cross join lateral generate_series(f.first, (f.first + interval '1 month' - interval '1 day')::date,
-                                         interval '1 day') d
+      cross join lateral generate_series(f.first, (f.first + make_interval(months => 1, days => -1))::date,
+                                         make_interval(days => 1)) d
      where extract(isodow from d)::int = any(v_open)
        and not exists (select 1 from public.closure_days cd
                         where cd.workspace_id = p_workspace_id and cd.day = d::date)
@@ -258,6 +259,7 @@ begin
     left join hours h on h.m = i.m and h.p = i.p;
 end;
 $function$;
+revoke execute on function public.member_months_extra_half_days(uuid, uuid[], text[]) from public, anon, authenticated;
 
 -- ── the statement: what a place or an accessory costs for each half-day follows the same halves ──────────────────────
 -- restates 1213: 32 of 370 lines change
@@ -631,6 +633,7 @@ begin
   );
 end;
 $function$;
+revoke execute on function public.member_statement(uuid, text) from public, anon;
 
 -- ── a booking of a month that is over ───────────────────────────────────────────────────────────────────────────────
 -- A booking made for a later month stays when the month no longer fits the plan. Its owner can move or shorten it, and

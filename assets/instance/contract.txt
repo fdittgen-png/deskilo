@@ -5960,7 +5960,7 @@ routine public.book_session_once(p_workspace_id uuid, p_request_id uuid, p_sessi
 routine public.book_write_gate(p_workspace_id uuid, p_issuer_site_id uuid) -> void | function | definer | stable | exec:service_role | body:8f1d77f94f98
 routine public.booking_change_grant(p_reservation_id uuid, OUT acting_member_id uuid) -> uuid | function | definer | stable | exec:service_role | body:235586f7293c
 routine public.booking_change_told(p_before reservations, p_actor uuid, p_known uuid[]) -> void | function | definer | volatile | exec:service_role | body:27cdd13a5cab
-routine public.booking_days(p_from timestamp with time zone, p_to timestamp with time zone, p_tz text, p_two_from date) -> TABLE(day date, begins numeric, ends numeric) | function | invoker | immutable | exec:service_role | body:581e41574396
+routine public.booking_days(p_from timestamp with time zone, p_to timestamp with time zone, p_tz text, p_two_from date) -> TABLE(day date, begins numeric, ends numeric) | function | invoker | immutable | exec:service_role | body:07d149814d87
 routine public.booking_event_visible(p_workspace uuid, p_reservation uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:4c0f3dfc2ca8
 routine public.booking_floors(p_workspace_id uuid, p_bookings uuid[]) -> TABLE(reservation_id uuid, day date, floor_id uuid, latest boolean) | function | definer | stable | exec:service_role | body:b38ccfce244c
 routine public.booking_place_hidden(p_member uuid, p_seat uuid, p_desk uuid, p_office uuid, p_level uuid) -> boolean | function | definer | stable | exec:service_role | body:22e679bc376e
@@ -7716,7 +7716,7 @@ routine public.member_left_requests_go_on() -> trigger | function | definer | vo
 routine public.member_may_give_role(p_giver uuid, p_role workspace_roles) -> boolean | function | definer | stable | exec:service_role | body:305038af0f51
 routine public.member_may_manage_profile(p_member members, p_target members) -> boolean | function | definer | stable | exec:service_role | body:dd67f1bd3fa1
 routine public.member_month_units(p_member_id uuid, p_period text, OUT period_start timestamp with time zone, OUT period_end timestamp with time zone, OUT open_days integer, OUT used_units integer, OUT included_units integer, OUT extended_units integer) -> record | function | definer | stable | exec:service_role | body:c7f986a9526b
-routine public.member_months_extra_half_days(p_workspace_id uuid, p_members uuid[], p_periods text[]) -> TABLE(member_id uuid, period text, extra_half_days integer) | function | definer | stable | exec:service_role | body:19d2063638b0
+routine public.member_months_extra_half_days(p_workspace_id uuid, p_members uuid[], p_periods text[]) -> TABLE(member_id uuid, period text, extra_half_days integer) | function | definer | stable | exec:service_role | body:64e595b86591
 routine public.member_name_readable(p_member members) -> boolean | function | definer | stable | exec:service_role | body:9a2302cabe1b
 routine public.member_not_joined() -> trigger | function | definer | volatile | exec:service_role | body:6eabd08d177b
 routine public.member_notes_announce_guard() -> trigger | function | definer | volatile | exec:authenticated,service_role | body:7358450eb8ce

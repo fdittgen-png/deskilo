@@ -1,0 +1,7 @@
+# Restates member_months_extra_half_days and member_statement from their snapshots (supabase/schema/functions,
+# pg_get_functiondef of the schema replayed up to 1547), which carry every patch at an anchor before. Compared line by line:
+# only the count of the halves of a day changed, in the one the half-days of a month, in the other the supplements of seats,
+# desks, offices and levels, and which bookings of a month are read for it; the count by the hour stands as it was. pgTAP
+# 1549_whole_day_money runs both beside each other and pins a month before the rule; 803, 425, 1454 run the earlier rules.
+member_months_extra_half_days@1549
+member_statement@1549

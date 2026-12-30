@@ -75,8 +75,8 @@ begin
   open_days as (
     select f.first, count(*)::int as n
       from (select distinct mm.first from mem mm) f
-      cross join lateral generate_series(f.first, (f.first + interval '1 month' - interval '1 day')::date,
-                                         interval '1 day') d
+      cross join lateral generate_series(f.first, (f.first + make_interval(months => 1, days => -1))::date,
+                                         make_interval(days => 1)) d
      where extract(isodow from d)::int = any(v_open)
        and not exists (select 1 from public.closure_days cd
                         where cd.workspace_id = p_workspace_id and cd.day = d::date)

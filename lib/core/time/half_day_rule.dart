@@ -38,7 +38,7 @@ class HalfDayRule {
     final parts = <DayPart>[];
     for (var day = first; !day.isAfter(last); day = DateTime(day.year, day.month, day.day + 1)) {
       final begins = day == first ? _clock(from) : Duration.zero;
-      final ends = day == last ? _clock(until) : const Duration(days: 1);
+      final ends = day == last ? _clock(until) : const Duration(hours: Duration.hoursPerDay);
       if (day != first && (ends == Duration.zero || !_holdsOn(day))) continue;
       parts.add((day: day, begins: begins, ends: ends));
     }
