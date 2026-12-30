@@ -30,6 +30,16 @@ Deno.test("an address that answers serves its dates as a calendar", async () => 
   assert(!text.includes(address), "the answer never repeats the address");
 });
 
+Deno.test("a date with a place says it before its business", () => {
+  const at = { start: "2026-05-13T07:00:00Z", end: "2026-05-13T08:30:00Z", title: "Site visit" };
+  const text = calendarText([
+    { uid: "1@deskilo.app", ...at, business: "Builders", place: "3 rue du Port" },
+    { uid: "2@deskilo.app", ...at, business: "Builders", place: null },
+  ], new Date("2026-05-12T10:00:00Z"));
+  assert(text.includes("LOCATION:3 rue du Port\\, Builders\r\n"));
+  assert(text.includes("LOCATION:Builders\r\n"));
+});
+
 Deno.test("a day without an hour is a date, whatever hour its business's midnight is", () => {
   const text = calendarText([
     { uid: "3@deskilo.app", start: "2026-10-24T22:00:00Z", day: "2026-10-25", all_day: true, title: "Fair", business: "Studio" },
