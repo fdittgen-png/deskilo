@@ -18,7 +18,7 @@ declare
 begin
   for p in
     select * from public.stock_count_plans pl
-     where pl.active and (p_workspace_id is null or pl.workspace_id = p_workspace_id)
+     where pl.active and case when p_workspace_id is null then public.business_job_serves(pl.workspace_id) else pl.workspace_id = p_workspace_id end
        and public.feature_effective(pl.workspace_id, 'stockCycleCounts')
      order by pl.workspace_id, pl.id
      for update skip locked
@@ -37,7 +37,7 @@ begin
         on conflict do nothing;
         get diagnostics v_lines = row_count;
         if v_lines = 0 then
-          update public.stock_count_tasks set state = 'complete', completed_at = public.business_now(v_ws) where id = v_task;
+          update public.stock_count_tasks set state = 'complete', completed_at = public.business_now(p.workspace_id) where id = v_task;
         end if;
       end if;
       -- the plan moves on: every n days from the due day (never into the past), or once
@@ -62,7 +62,7 @@ begin
     return v_n;
   end if;
   -- who is late is told business by business
-  for v_ws in select distinct t.workspace_id from public.stock_count_tasks t where t.state = 'open' order by 1
+  for v_ws in select distinct t.workspace_id from public.stock_count_tasks t where t.state = 'open' and public.business_job_serves(t.workspace_id) order by 1
   loop
     begin
       perform public.stock_cycle_counts_alert(v_ws);

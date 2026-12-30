@@ -43,7 +43,7 @@ begin
     raise exception 'the workspace has no currency' using errcode = '22023';
   end if;
   v_currency := upper(v_currency);
-  v_now_month := to_char(now() at time zone v_tz, 'YYYY-MM');
+  v_now_month := to_char(public.business_now(p_workspace_id) at time zone v_tz, 'YYYY-MM');
   v_start := to_date(p_from, 'YYYY-MM');
   v_cut := (to_date(p_to, 'YYYY-MM') + interval '1 month')::date - 1;
   v_method := coalesce(public.setting_value(p_workspace_id, 'purchase.item_cost_method') #>> '{}', 'average');
@@ -53,7 +53,7 @@ begin
   -- the period: its item (the line's own, else the supply its receipt
   -- restocked), units, cost and supplier.
   with raw as (
-    select l.id, l.created_datetime, d.supplier_id, upper(d.currency) as currency,
+    select l.id, coalesce(l.happened_at, l.created_datetime) as happened, d.supplier_id, upper(d.currency) as currency,
            coalesce(d.original_date, d.received_on) as dated,
            coalesce(l.service_id,
              (select s.id from public.services s
@@ -80,7 +80,7 @@ begin
   )
   select coalesce(jsonb_agg(jsonb_build_object(
            'item', r.item, 'supplier_id', r.supplier_id, 'currency', r.currency,
-           'dated', r.dated, 'created', r.created_datetime, 'qty', r.qty, 'cost', r.cost,
+           'dated', r.dated, 'created', r.happened, 'qty', r.qty, 'cost', r.cost,
            -- the same quantity in the unit of the stock; null when the unit does not convert to it
            'stocked', (select r.qty * f.num / f.den
                          from public.services s
@@ -293,6 +293,6 @@ begin
     'vendors', v_vendors,
     'quality', to_jsonb(array(select distinct q from unnest(v_quality) q order by q)),
     'reasons', to_jsonb(v_reasons),
-    'computed_at', now());
+    'computed_at', public.business_now(p_workspace_id));
 end
 $function$

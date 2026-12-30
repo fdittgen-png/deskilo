@@ -42,6 +42,7 @@ class FakeServiceFulfilmentRepository implements ServiceFulfilmentRepository {
     required this.quotes,
     required this.invoices,
     required this.matches,
+    this.paidInCollective,
     required this.hasCustomer,
     required this.actor,
     required this.clock,
@@ -52,6 +53,9 @@ class FakeServiceFulfilmentRepository implements ServiceFulfilmentRepository {
   final CustomerQuoteRepository quotes;
   final List<Invoice> Function() invoices;
   final Map<String, InvoiceMatch> Function() matches;
+
+  /// What came in for an invoice through the collective invoice it was taken into; null for one that stands alone.
+  final int? Function(Invoice invoice)? paidInCollective;
 
   /// Whether the business has this billing customer.
   final bool Function(String subjectId) hasCustomer;
@@ -461,7 +465,7 @@ class FakeServiceFulfilmentRepository implements ServiceFulfilmentRepository {
             'number': i.number,
             'total_cents': i.totalCents,
             'currency': i.currency,
-            'paid_cents': matches()[i.id]?.paidCents ?? 0,
+            'paid_cents': paidInCollective?.call(i) ?? matches()[i.id]?.paidCents ?? 0,
             'corrections': [
               for (final c in invoices().where(
                 (c) => c.replacesInvoiceId == i.id,

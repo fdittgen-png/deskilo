@@ -39,7 +39,7 @@ begin
     for v_booking, v_deadline in
       select b.id, b.cancel_deadline from public.session_entitlement_uses u join public.session_bookings b on b.id = u.booking_id
         join public.sessions s on s.id = b.session_id
-       where u.entitlement_id = v_n.entitlement_id and u.state = 'used' and b.state = 'booked' and s.starts_at > now()
+       where u.entitlement_id = v_n.entitlement_id and u.state = 'used' and b.state = 'booked' and s.starts_at > public.business_now(v_n.workspace_id)
        order by s.starts_at, b.id
     loop
       perform public.session_cancel_core(v_n.workspace_id, md5('session_withdrawal:' || v_booking::text)::uuid, v_booking);

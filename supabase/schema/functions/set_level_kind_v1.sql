@@ -21,7 +21,7 @@ begin
     if p_kind = 'external' and exists (
         select 1 from public.reservations v
          where v.workspace_id = p_workspace_id and v.status in ('reserved', 'checked_in')
-           and v.ends_at > now()
+           and v.ends_at > public.business_now(p_workspace_id)
            and coalesce(v.level_id, (select o.level_id from public.offices o where o.id =
                  coalesce(v.office_id, (select d.office_id from public.desks d where d.id =
                    coalesce(v.desk_id, (select s.desk_id from public.seats s where s.id = v.seat_id)))))) = l.id) then

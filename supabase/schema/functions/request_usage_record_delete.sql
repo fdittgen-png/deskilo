@@ -35,7 +35,7 @@ begin
        'counted_minutes', v_rec.counted_minutes,
        'reason', btrim(coalesce(p_reason, ''))),
      case when v_has_policy then 'pending' else 'confirmed' end,
-     case when v_has_policy then null else now() end)
+     case when v_has_policy then null else public.business_now(v_rec.workspace_id) end)
   returning id into v_event;
   if not v_has_policy then
     delete from public.usage_records where id = p_record_id;

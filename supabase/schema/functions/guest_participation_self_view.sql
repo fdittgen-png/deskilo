@@ -12,7 +12,7 @@ AS $function$
     'workspace_name', (select w.name from public.workspaces w where w.id = p.workspace_id),
     'site_id', p.site_id,
     'site_name', (select s.name from public.sites s where s.id = p.site_id),
-    'status', case when p.status in ('requested', 'confirmed') and p.ends_at < now()
+    'status', case when p.status in ('requested', 'confirmed') and p.ends_at < public.business_now(p.workspace_id)
                    then 'expired' else p.status end,
     'starts_at', p.starts_at,
     'ends_at', p.ends_at,

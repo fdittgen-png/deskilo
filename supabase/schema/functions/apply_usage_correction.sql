@@ -19,7 +19,7 @@ begin
      set counted_minutes = v_rec.actual_minutes,
          corrected_from_minutes = v_rec.counted_minutes,
          basis = 'corrected',
-         corrected_at = now(),
+         corrected_at = public.business_now(v_rec.workspace_id),
          corrected_event_id = p_event_id
    where id = p_record_id;
 

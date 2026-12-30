@@ -27,7 +27,7 @@ begin
     v_indemnity := public.session_deposit_indemnity_issue(v_d, v_actor);
   end if;
   update public.session_deposits
-     set outcome = v_treatment, outcome_at = now(), credit_note_id = coalesce(v_credit, credit_note_id),
+     set outcome = v_treatment, outcome_at = public.business_now(v_d.workspace_id), credit_note_id = coalesce(v_credit, credit_note_id),
          indemnity_invoice_id = v_indemnity
    where id = v_d.id;
   return v_treatment;

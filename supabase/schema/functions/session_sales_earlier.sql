@@ -24,8 +24,8 @@ begin
      from public.sessions s where s.state = 'cancelled' and s.course_series_id is not null;
   for r in
     select * from (
-      select u.created_datetime as at, 1 as step, u.id, u.workspace_id, null::uuid as invoice_id,
-             (e.sessions_left + sum(u.units) over (partition by u.entitlement_id order by u.created_datetime desc, u.id desc))::int as before
+      select coalesce(u.happened_at, u.created_datetime) as at, 1 as step, u.id, u.workspace_id, null::uuid as invoice_id,
+             (e.sessions_left + sum(u.units) over (partition by u.entitlement_id order by coalesce(u.happened_at, u.created_datetime) desc, u.id desc))::int as before
         from public.session_entitlement_uses u join public.session_entitlements e on e.id = u.entitlement_id
        where u.booking_id is not null and u.state = 'used'
       union all

@@ -21,9 +21,9 @@ begin
     perform public.refuse('DKO19', '{"reason": "kind"}'::jsonb, 'an absence is leave, sick or other');
   end if;
   perform public.session_timetable_lock(p_workspace_id);
-  select (now() at time zone w.timezone)::date into v_today from public.workspaces w where w.id = p_workspace_id;
+  select (public.business_now(p_workspace_id) at time zone w.timezone)::date into v_today from public.workspaces w where w.id = p_workspace_id;
   insert into public.member_absences (workspace_id, member_id, kind, state, starts_at, first_day, review_on, asked_by)
-  values (p_workspace_id, v_person, p_kind, 'in_force', now(), v_today,
+  values (p_workspace_id, v_person, p_kind, 'in_force', public.business_now(p_workspace_id), v_today,
           public.absence_next_open_day(p_workspace_id, v_today), v_me)
   returning id into v_id;
   return public.command_request_end(p_workspace_id, p_request_id, public.absence_answer(v_id));

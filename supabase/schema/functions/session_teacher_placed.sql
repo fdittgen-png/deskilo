@@ -15,10 +15,10 @@ begin
   end if;
   if tg_op <> 'DELETE' and new.role = 'teacher'
      and exists (select 1 from public.sessions s where s.id = new.session_id and s.origin = 'appointment') then
-    -- now() is the time of the transaction, as in a booking's created_datetime: a booking and the teacher it is made with
+    -- public.business_now(new.workspace_id) is the time of the transaction, as in a booking's created_datetime: a booking and the teacher it is made with
     -- have the same one
     insert into public.session_teacher_placements (workspace_id, session_id, practitioner_id, placed_by, placed_at)
-    values (new.workspace_id, new.session_id, new.practitioner_id, auth.uid(), now());
+    values (new.workspace_id, new.session_id, new.practitioner_id, auth.uid(), public.business_now(new.workspace_id));
   end if;
   return null;
 end;

@@ -28,10 +28,10 @@ begin
     perform public.refuse('DKO14', '{"reason": "not_held"}'::jsonb, 'this session is not held');
   end if;
   v_opens := public.session_check_in_opens_at(p_workspace_id, v_s.starts_at, p_via);
-  if now() < v_opens then
+  if public.business_now(p_workspace_id) < v_opens then
     perform public.refuse('DKO14', jsonb_build_object('reason', 'too_early', 'opens_at', v_opens), 'the check-in of this session is not open yet');
   end if;
-  if now() > v_s.ends_at + public.session_setting_minutes(p_workspace_id, 'sessions.attendance_close_minutes') then
+  if public.business_now(p_workspace_id) > v_s.ends_at + public.session_setting_minutes(p_workspace_id, 'sessions.attendance_close_minutes') then
     perform public.refuse('DKO14', '{"reason": "closed"}'::jsonb, 'the attendance of this session is closed');
   end if;
   if v_b.state = 'attended' then
@@ -46,13 +46,13 @@ begin
   if p_via = 'me' and v_b.state = 'no_show' then
     perform public.refuse('DKO14', '{"reason": "marked_absent"}'::jsonb, 'staff marked this place as not come');
   end if;
-  if p_via = 'me' and now() > v_s.ends_at then
+  if p_via = 'me' and public.business_now(p_workspace_id) > v_s.ends_at then
     perform public.refuse('DKO14', '{"reason": "closed"}'::jsonb, 'this session is over');
   end if;
   select m.id into v_me from public.members m
    where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
   update public.session_bookings
-     set state = 'attended', held_until = null, checked_in_at = now(), checked_in_by = v_me, checked_in_via = p_via
+     set state = 'attended', held_until = null, checked_in_at = public.business_now(p_workspace_id), checked_in_by = v_me, checked_in_via = p_via
    where id = v_b.id
   returning * into v_b;
   return public.session_request_end(p_workspace_id, p_request_id, jsonb_build_object('booking_id', v_b.id,

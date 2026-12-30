@@ -22,7 +22,7 @@ begin
       join public.members m on m.workspace_id = e.workspace_id and m.id = e.member_id
      where l.lead > 0
        and public.feature_effective(w.id, 'sessionNotices') and public.feature_effective(w.id, 'sessionPasses')
-       and not public.business_at_rest(w.id)
+       and not public.business_at_rest(w.id) and public.business_job_serves(w.id)
        and e.legacy is null and coalesce(e.sessions_left, 1) > 0
        and m.status = 'active' and m.user_id is not null
        and not exists (select 1 from public.session_notices n
@@ -36,7 +36,7 @@ begin
       insert into public.session_notices (workspace_id, kind, booking_id, session_id, entitlement_id, member_id, occasion,
                                           revision, due_at, facts)
       values (v_e.workspace_id, 'session_pass_ending', null, null, v_e.id, v_e.member_id, 'u' || v_e.valid_until, v_e.revision,
-              now(),
+              public.business_now(v_e.workspace_id),
               jsonb_build_object('pass', v_e.pass, 'valid_until', v_e.valid_until))
       on conflict do nothing;
       if found then v_queued := v_queued + 1; end if;

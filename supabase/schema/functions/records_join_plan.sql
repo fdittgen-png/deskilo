@@ -91,7 +91,7 @@ begin
       'invoices', case when public.may_view_member_finances(g.id)
                        then (select count(*) from public.invoices i where i.member_id = any (public.member_records(g.id))) end,
       'past_classes', (select count(*) from public.session_bookings b join public.sessions x on x.id = b.session_id
-                        where b.member_id = any (public.member_records(g.id)) and x.starts_at <= now())),
+                        where b.member_id = any (public.member_records(g.id)) and x.starts_at <= public.business_now(p_workspace))),
     'open', case when public.may_view_member_finances(g.id) then (select coalesce(jsonb_object_agg(o.currency, o.cents), '{}'::jsonb)
                from (select i.currency, sum(i.amount_cents) as cents
                        from public.customer_statement_items(p_workspace, g.id, 'infinity'::timestamptz) i group by i.currency) o) end,

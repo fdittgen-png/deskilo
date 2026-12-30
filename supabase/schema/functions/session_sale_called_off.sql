@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.session_sale_called_off(p_session_id uuid, p_at timestamp with time zone DEFAULT now())
+CREATE OR REPLACE FUNCTION public.session_sale_called_off(p_session_id uuid, p_at timestamp with time zone DEFAULT NULL::timestamp with time zone)
  RETURNS void
  LANGUAGE plpgsql
  SECURITY DEFINER

@@ -26,7 +26,7 @@ begin
       v_json := null;
       if not found then
         -- pg_net keeps an answer for six hours; one not there after an hour will not come
-        continue when v_a.at > now() - make_interval(hours => 1);
+        continue when v_a.at > now() - make_interval(hours => 1); -- real time: the sending by a provider
         v_outcome := 'unknown';
         v_detail := 'the push queue gave no answer within an hour; not sent again';
       elsif coalesce(v_resp.timed_out, false) or v_resp.status_code is null then
@@ -68,7 +68,7 @@ begin
          set state = case when v_outcome <> 'retryable' then v_outcome
                           when v_a.attempt < 3 then 'retry' else 'failed' end,
              next_attempt_at = case when v_outcome = 'retryable' and v_a.attempt < 3
-                                    then now() + make_interval(mins => 2 * v_a.attempt) end
+                                    then now() + make_interval(mins => 2 * v_a.attempt) end -- real time: the sending by a provider
        where id = v_d.id;
       v_count := v_count + 1;
     exception when others then

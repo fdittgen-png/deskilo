@@ -21,7 +21,7 @@ begin
     select * into strict b from public.session_bookings where workspace_id=p_workspace and session_id=p_id and id=p_cancel
       and member_id in (subject,guest) and state in ('booked','cancelled');
     if b.member_id=subject and not public.session_may_act_for(p_workspace,subject) then raise exception 'denied' using errcode='DKN01'; end if;
-    if not exists(select from public.sessions where id=p_id and state='scheduled' and starts_at>now() and public.feature_effective(p_workspace,'sessions'))
+    if not exists(select from public.sessions where id=p_id and state='scheduled' and starts_at>public.business_now(p_workspace) and public.feature_effective(p_workspace,'sessions'))
       then raise exception 'closed' using errcode='DKO08'; end if;
     perform public.session_cancel_core(p_workspace,gen_random_uuid(),b.id);
     return 'cancelled';

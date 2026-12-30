@@ -16,7 +16,7 @@ begin
   for v_res in
     select r.* from public.reservations r
      where r.workspace_id = p_workspace_id
-       and r.ends_at < now()
+       and r.ends_at < (select public.business_now(p_workspace_id))
        and r.status in ('reserved', 'checked_in', 'completed')
        and to_char(r.starts_at at time zone v_tz, 'YYYY-MM') = p_period
        and not exists (select 1 from public.usage_records u

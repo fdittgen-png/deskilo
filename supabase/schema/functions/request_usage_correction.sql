@@ -57,7 +57,7 @@ begin
        'to_minutes', v_rec.actual_minutes,
        'reason', btrim(coalesce(p_reason, ''))),
      case when v_has_policy then 'pending' else 'confirmed' end,
-     case when v_has_policy then null else now() end)
+     case when v_has_policy then null else public.business_now(v_rec.workspace_id) end)
   returning id into v_event;
 
   -- No rule: the correction stands at once. #840 keeps the actor out of

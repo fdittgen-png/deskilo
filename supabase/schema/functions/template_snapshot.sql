@@ -21,7 +21,7 @@ begin
       from public.workspaces w where w.id = p_workspace_id;
     v_country := coalesce(nullif(v_marker->>'country', ''), v_country);
     v_years := least(greatest(coalesce((v_marker->>'years')::int, 2), 1), 3);
-    v_year := extract(year from now() at time zone coalesce(nullif(v_tz, ''), 'UTC'))::int;
+    v_year := extract(year from public.business_now(p_workspace_id) at time zone coalesce(nullif(v_tz, ''), 'UTC'))::int;
     select coalesce(jsonb_agg(jsonb_build_object('day', h.day, 'reason', h.key) order by h.day), '[]'::jsonb)
       into v_days
       from generate_series(v_year, v_year + v_years - 1) y

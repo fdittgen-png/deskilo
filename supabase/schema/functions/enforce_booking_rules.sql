@@ -31,7 +31,7 @@ begin
   horizon := coalesce((rules->>'advance_horizon_days')::int, 90);
   min_min := coalesce((rules->>'min_duration_minutes')::int, 30);
   max_min := coalesce((rules->>'max_duration_minutes')::int, 1440);
-  if p_starts_at > now() + make_interval(days => horizon) then
+  if p_starts_at > public.business_now(p_workspace_id) + make_interval(days => horizon) then
     raise exception 'beyond the advance-booking horizon of % days', horizon using errcode = 'DKK08', detail = json_build_object('days', horizon)::text;
   end if;
   dur := extract(epoch from (p_ends_at - p_starts_at))::int / 60;
@@ -79,7 +79,7 @@ begin
   -- this morning's window at 15:00 records same-day attendance and
   -- stays legal.
   if ((p_ends_at - interval '1 second') at time zone tz)::date
-       < (now() at time zone tz)::date
+       < (public.business_now(p_workspace_id) at time zone tz)::date
      and coalesce(rules->>'allow_past_bookings', 'false') <> 'true' then
     raise exception 'the booking lies entirely in the past' using errcode = 'DKK11';
   end if;
@@ -90,7 +90,7 @@ begin
   -- passes, so the wall device finally obeys it too.
   if p_walk_up
      and (p_starts_at at time zone tz)::date
-         <> (now() at time zone tz)::date then
+         <> (public.business_now(p_workspace_id) at time zone tz)::date then
     raise exception 'a walk-up check-in must start today' using errcode = 'DKK12';
   end if;
 

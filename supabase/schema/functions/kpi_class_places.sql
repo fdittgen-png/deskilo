@@ -20,6 +20,6 @@ begin
     'value', v_taken, 'count', v_classes, 'places', v_places, 'days', v_days, 'currency', '',
     'quality', case when v_current then '[]'::jsonb else '["not_recorded"]'::jsonb end,
     'reasons', case when v_current then '[]'::jsonb else '["current_state"]'::jsonb end,
-    'computed_at', now());
+    'computed_at', public.business_now(p_workspace_id));
 end
 $function$

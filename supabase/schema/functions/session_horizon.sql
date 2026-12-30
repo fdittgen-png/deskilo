@@ -6,6 +6,6 @@ CREATE OR REPLACE FUNCTION public.session_horizon(p_workspace_id uuid)
  STABLE
  SET search_path TO 'public'
 AS $function$
-  select (now() at time zone w.timezone)::date + 7 * public.session_weeks_ahead(p_workspace_id)
+  select public.workspace_today(p_workspace_id) + 7 * public.session_weeks_ahead(p_workspace_id)
     from public.workspaces w where w.id = p_workspace_id
 $function$

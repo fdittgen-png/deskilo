@@ -170,9 +170,12 @@ void _refuseStaleRole(FakeWorkspaceRepository workspaces, WorkspaceEvent e) => w
 void _roleAgreed(FakeWorkspaceRepository workspaces, WorkspaceEvent e) => workspaces.roleChanges?.agreed(e);
 
 /// A payout of a credit note is paid once it is approved; a part that waited counts then, and goes when it is refused or
-/// taken back.
+/// taken back. A collective invoice that is refused lets its invoices go.
 void _refundDecided(DemoMoney money, WorkspaceEvent e, {required bool accepted}) {
   if (e.type == EventType.refund && accepted) demoRefundApproved(money, e.payload);
+  if (e.type == EventType.invoicePayment && e.payload['kind'] == 'settlement' && !accepted) {
+    demoSettlementRefused(money, e.payload);
+  }
   if (e.type == EventType.invoicePayment && e.payload['resolution'] == MatchResolution.refunded.wire) {
     demoRefundPartDecided(money, e.payload['invoice_id'], accepted: accepted);
   }

@@ -83,7 +83,7 @@ begin
               cross join lateral (values (m.to_location_id, 1), (m.from_location_id, -1)) x(place_id, sign)
               join public.stock_locations l on l.id = x.place_id
               join public.stock_location_kinds k on k.key = l.kind and not k.virtual
-             where 'goods' = any(v_open) and m.workspace_id = p_workspace_id and m.occurred_at <= now()) q
+             where 'goods' = any(v_open) and m.workspace_id = p_workspace_id and m.occurred_at <= (select public.business_now(p_workspace_id))) q
      group by q.item_id, q.variant_id, q.lot_id, q.place_id
   ), stands as materialized (
     select k.place_id, s.kind, s.id
@@ -199,6 +199,6 @@ begin
   return jsonb_build_object('from', p_from, 'to', p_to, 'timezone', v_tz, 'currency', v_currency,
     -- the period begins before the sites of the floors were kept: until then a floor counts at the site it had that day
     'taken_over_on', case when v_start < v_taken then v_taken end,
-    'not_over', v_to > now(), 'sites', v_sites, 'figures', v_figures, 'computed_at', now());
+    'not_over', v_to > (select public.business_now(p_workspace_id)), 'sites', v_sites, 'figures', v_figures, 'computed_at', (select public.business_now(p_workspace_id)));
 end;
 $function$

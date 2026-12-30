@@ -43,7 +43,7 @@ begin
   select * into v_b from public.session_bookings b where b.id = p_booking_id for update;
 
   if v_b.state <> 'booked' or v_b.enrolment_id is not null or v_from.origin = 'appointment' or v_from.state <> 'scheduled'
-     or v_from.starts_at <= now() then
+     or v_from.starts_at <= public.business_now(p_workspace_id) then
     perform public.refuse('DKO08', '{"reason": "not_movable"}'::jsonb, 'only a booked place in a class still to come is moved');
   end if;
   if v_to.id is null or v_to.id = v_from.id or v_to.service_id <> v_from.service_id or v_to.origin = 'appointment'
@@ -55,7 +55,7 @@ begin
     perform public.refuse('DKO08', '{"reason": "already_booked"}'::jsonb, 'this person is in that class already');
   end if;
   v_side := public.session_cancel_side(p_workspace_id, v_b.member_id);
-  if v_side = 'person' and v_b.cancel_deadline is not null and now() > v_b.cancel_deadline then
+  if v_side = 'person' and v_b.cancel_deadline is not null and public.business_now(p_workspace_id) > v_b.cancel_deadline then
     perform public.refuse('DKO08', '{"reason": "too_late"}'::jsonb, 'a place is moved only while its free cancellation lasts');
   end if;
   if v_side = 'person' and v_b.paid_kind = 'invoice' then
@@ -66,7 +66,7 @@ begin
   -- a refusal below takes all of it back
   select m.id into v_me from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid();
   update public.session_bookings
-     set state = 'cancelled', cancelled_at = now(), cancelled_by = v_me, cancelled_late = false, cancelled_side = v_side
+     set state = 'cancelled', cancelled_at = public.business_now(p_workspace_id), cancelled_by = v_me, cancelled_late = false, cancelled_side = v_side
    where id = v_b.id;
   perform public.session_entitlement_give_back(p_workspace_id, v_b.id);
   v_new := public.session_book_core(p_workspace_id, v_to.id, v_b.member_id, false,

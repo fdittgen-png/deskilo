@@ -24,7 +24,7 @@ insert into public.workspaces (id, name, environment, country_code, currency_cod
 select pg_temp.u(100 + n), 'Same ' || n, 'dev', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '1 Synthetic Street', 'Capital', '1000', 'vat_registered', 'FR123456789', 'REG-FR', now(),
   '{"subscription_advance_days": 0, "usage_auto": false}',
   '{"systemDate": true, "dunning": true, "paymentReminders": true, "accountingConnectors": true, "vatManagement": true, "vatDeclarations": true, "mtdSubmission": true, "accountingBook": true, "accountingPeriods": true, "invoicing": true, "moneyTab": true, "subscriptionInvoices": true, "expenses": true, "scheduledExpenses": true, "services": true, "stockManagement": true, "stockTakeOut": true, "standaloneInvoicing": true, "billingCustomers": true, "salesOrders": true, "goodsDelivery": true, "purchases": true, "purchaseOrders": true,
-    "counterReceipts": true, "counterTillSessions": true, "counterIscaFr": true, "stockReceiving": true}'
+    "counterReceipts": true, "counterTillSessions": true, "counterIscaFr": true, "stockReceiving": true, "workspaceOverview": true, "workspaceStatus": true, "capacityKpi": true, "multiSite": true, "purchaseAnalytics": true}'
   from generate_series(1, 4) n;
 update public.workspaces set vat_regime_confirmed_at = now() where id in (select pg_temp.u(100 + n) from generate_series(1, 4) n);
 insert into public.vat_rates (workspace_id, label, percent, category, is_default, active, valid_from)
@@ -233,6 +233,25 @@ begin
   perform pg_temp.reads(w, 'receipts in the books', 'select jsonb_agg(to_jsonb(s) order by s.number) from public.till_book_receipts($1, ''Europe/Paris'', ''2031-01-01'', ''2031-03-30'') s');
   perform pg_temp.reads(w, 'tax of the lots', 'select jsonb_agg(public.stock_lot_vat(l.id) order by l.id) from public.stock_lots l where l.workspace_id = $1');
 end $f$;
+-- Every figure of the business, those of a later migration too: by the months, by the days, and the lines of the overviews.
+create function pg_temp.all_figures(w int, p_from date, p_until date) returns void language plpgsql as $f$
+declare p record; v_when text := ' until ' || p_until;
+begin
+  for p in select f.proname as name, pg_get_function_identity_arguments(f.oid) as args from pg_proc f where f.pronamespace = 'public'::regnamespace
+             and f.prorettype = 'jsonb'::regtype and f.pronargs - f.pronargdefaults = 3 and (f.proname like 'kpi\_%' or f.proname = 'site_figures_v1') order by 1 loop
+    if p.args = 'p_workspace_id uuid, p_from text, p_to text' then
+      perform pg_temp.reads(w, p.name || v_when, format('select public.%I($1, %L, %L)', p.name, to_char(p_from, 'YYYY-MM'), to_char(p_until, 'YYYY-MM')));
+      perform pg_temp.reads(w, p.name || ' of the month' || v_when, format('select public.%I($1, %2$L, %2$L)', p.name, to_char(p_until, 'YYYY-MM')));
+    elsif p.args like 'p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_%' then
+      perform pg_temp.reads(w, p.name || v_when, format('select public.%I($1, %L, %L)', p.name, p_from::timestamp at time zone 'Europe/Paris', (p_until + 1)::timestamp at time zone 'Europe/Paris'));
+    end if;
+  end loop;
+  perform pg_temp.reads(w, 'line of the overview' || v_when, 'select x from jsonb_path_query(public.my_businesses_summary_v1(), ''$.** ? (@.workspace_id == $w)'', jsonb_build_object(''w'', $1)) x limit 1');
+  perform pg_temp.reads(w, 'what waits' || v_when, 'select public.workspace_waiting_v1($1)');
+  perform pg_temp.reads(w, 'first run' || v_when, 'select to_jsonb(public.business_first_run($1))');
+  perform pg_temp.reads(w, 'turnover' || v_when, format('select jsonb_agg(to_jsonb(t)) from public.small_business_turnover_of($1, %s) t', extract(year from p_until)));
+  perform pg_temp.reads(w, 'calendar' || v_when, format('select to_jsonb(public.calendar_items($1, %L, %L))', p_from, p_until + 30));
+end $f$;
 create function pg_temp.three_months(w int) returns void language plpgsql as $f$
 declare b uuid := pg_temp.u(100 + w); m uuid := pg_temp.u(202 + 10 * w); v_lines jsonb;
 begin
@@ -254,6 +273,7 @@ begin
   perform pg_temp.does(w, 1, 'a payment today', format('select public.record_payment(%L, %L, 1000, '''', ''cash'', ''2031-02-10'')', b, m));
   perform pg_temp.a_day_at_the_till(w, '2031-02-10');
   perform pg_temp.orders_go_out(w);
+  perform pg_temp.all_figures(w, '2031-01-01', '2031-02-10');
   perform pg_temp.to_(w, '2031-03-02T10:00');
   perform pg_temp.orders_come_in(w);
   perform pg_temp.to_(w, '2031-03-29T23:30');
@@ -261,6 +281,7 @@ begin
   perform pg_temp.to_(w, '2031-03-30T12:00');
   perform pg_temp.does(w, 4, 'an expense after the night of the clocks', format('select public.submit_expense(%L, 999, ''other'', ''Synthetic'')', b));
   perform pg_temp.all_pages(w);
+  perform pg_temp.all_figures(w, '2031-01-01', '2031-03-30');
 end $f$;
 
 select pg_temp.three_months(2);
@@ -324,6 +345,7 @@ create temp table differs as
    where a.v is distinct from b.v;
 
 -- ── the two beside each other ──
+select is((select string_agg(distinct split_part(page, ' ', 1) || ': ' || (answer #>> '{}'), ', ') from pages where answer #>> '{}' like 'ERR%' and answer #>> '{}' !~ '^ERR (0A000|DKN01|42501) .*(\moff\M|not enabled)'), null, 'every figure is answered but those whose function is off');
 select is((select coalesce(string_agg(col, ' ' order by col collate "C"), '') from differs where col not in (select l.col from listed l)), '',
   'a chosen date gives what the real one gives: a new difference is repaired with public.business_now(<business>), not listed');
 select is((select coalesce(string_agg(col, ' ' order by col collate "C"), '') from listed l where col not in (select d.col from differs d)

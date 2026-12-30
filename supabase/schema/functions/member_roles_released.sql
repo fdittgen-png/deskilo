@@ -14,7 +14,7 @@ declare
 begin
   select coalesce(jsonb_agg(jsonb_build_object('practitioner', p.id, 'name', p.display_name,
            'future', (select count(*) from public.sessions s join public.session_leaders l on l.session_id = s.id where l.practitioner_id = p.id
-                        and s.state = 'scheduled' and s.starts_at > now()))), '[]'::jsonb)
+                        and s.state = 'scheduled' and s.starts_at > public.business_now(new.workspace_id)))), '[]'::jsonb)
     into v_teachers
     from public.session_practitioners p
    where p.workspace_id = new.workspace_id and p.member_id = new.id and p.retired_at is null;

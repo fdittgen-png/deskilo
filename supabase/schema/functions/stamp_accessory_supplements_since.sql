@@ -3,6 +3,7 @@
 CREATE OR REPLACE FUNCTION public.stamp_accessory_supplements_since()
  RETURNS trigger
  LANGUAGE plpgsql
+ SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
 declare
@@ -10,7 +11,7 @@ declare
   v_new boolean := public.feature_effective_in(new.feature_flags, 'accessorySupplements');
 begin
   if v_new and not v_old then
-    new.accessory_supplements_since := now();
+    new.accessory_supplements_since := public.business_now(new.id);
   elsif v_old and not v_new then
     new.accessory_supplements_since := null;
   end if;

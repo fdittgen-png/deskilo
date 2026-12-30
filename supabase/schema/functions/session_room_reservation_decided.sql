@@ -13,7 +13,7 @@ begin
   update public.session_room_reservations
      set state = case when new.status = 'confirmed' then 'reserved' else 'cancelled' end,
          state_reason = case new.status when 'confirmed' then null when 'rejected' then 'declined' else 'lapsed' end,
-         cancelled_at = case when new.status = 'confirmed' then null else now() end
+         cancelled_at = case when new.status = 'confirmed' then null else public.business_now(new.workspace_id) end
    where workspace_id = new.workspace_id and event_id = new.id and state = 'requested';
   return new;
 end;

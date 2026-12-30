@@ -27,6 +27,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _ws = Workspace(
+  environment: 'prod', // a test business asks for its date as well, once it knows the person
   id: 'ws-a',
   name: 'ws-a',
   countryCode: 'DE',

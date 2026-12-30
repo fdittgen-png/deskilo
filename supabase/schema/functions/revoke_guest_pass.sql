@@ -49,7 +49,7 @@ begin
   for v_res in
     select r.* from public.reservations r
      where r.id = any (v_pass.reservation_ids) and r.workspace_id = p_workspace_id
-       and r.status = 'reserved' and r.starts_at > now()
+       and r.status = 'reserved' and r.starts_at > public.business_now(p_workspace_id)
      order by r.starts_at
      for update
   loop
@@ -66,7 +66,7 @@ begin
   end if;
 
   update public.guest_passes
-     set revoked_at = now(), revoked_by = auth.uid(), revoke_request_id = p_request_id,
+     set revoked_at = public.business_now(p_workspace_id), revoked_by = auth.uid(), revoke_request_id = p_request_id,
          revoked_reservation_ids = v_cancelled
    where id = v_pass.id
   returning * into v_pass;
