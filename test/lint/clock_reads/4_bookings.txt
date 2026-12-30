@@ -1,0 +1,22 @@
+# Bookings, guests and the kiosk. These functions of a business still ask the server for the time. Branch 4 puts them on business_now(<business>).
+# name | reads that belong to the business | reads that stay real (0: none)
+assert_reservation_limit | 1 | 0
+cancel_my_guest_visit | 2 | 0
+cancel_reservation | 1 | 0
+check_in_reservation | 8 | 0
+complete_check_out | 2 | 0
+create_reservation | 4 | 0
+decide_guest_visit | 1 | 0
+enforce_booking_rules | 3 | 0
+guest_participation_self_view | 1 | 0
+kiosk_act | 20 | 0
+move_reservation | 1 | 0
+request_guest_visit | 1 | 0
+request_reservation_deletion | 2 | 0
+revoke_guest_pass | 2 | 0
+set_level_kind_v1 | 1 | 0
+stamp_accessory_supplements_since | 1 | 0
+sweep_day_end | 2 | 0
+till_terminal_kiosk_v1 | 4 | 1
+till_terminal_seat_v1 | 4 | 1
+update_reservation | 1 | 0

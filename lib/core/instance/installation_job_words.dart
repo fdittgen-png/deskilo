@@ -44,6 +44,7 @@ final _titles = <String, String Function(AppLocalizations)>{
   'trace-timings-retention': (l10n) => l10n.instanceJobNameTraceTimingsRetention,
   'einvoice-receive': (l10n) => l10n.instanceJobNameEinvoiceReceive,
   'move-before': (l10n) => l10n.instanceJobNameMoveBefore,
+  'clock-days': (l10n) => l10n.instanceJobNameClockDays,
   'old-records': (l10n) => l10n.instanceJobNameOldRecords,
   'take-on-values': (l10n) => l10n.instanceJobNameTakeOnValues,
   'whatsapp-group-marks': (l10n) => l10n.instanceJobNameWhatsappGroupMarks,
