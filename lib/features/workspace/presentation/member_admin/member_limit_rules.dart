@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #825 — the rules of a member's booking caps, apart from their dialogs: the
-// presets offered, the custom count accepted, and what a pick means. Pure.
+// The rules of a member's booking caps, apart from their dialog: the presets offered, the number a field accepts, and
+// what the dialog answers. Pure.
 
 /// The open-reservation caps offered as chips (0044).
 const reservationLimitPresets = [1, 2, 3, 5, 10];
@@ -9,14 +9,33 @@ const reservationLimitPresets = [1, 2, 3, 5, 10];
 /// The simultaneous-booking caps offered as chips (#628, 0119).
 const simultaneousLimitPresets = [1, 2, 3, 5];
 
-/// What the dialog answers for "no limit" or "the workspace's default".
-const limitReset = -1;
+/// The smallest and the largest open-reservation cap the server stores.
+const reservationLimitRange = (min: 1, max: 100);
 
-/// A custom cap typed by the admin: a whole number from 1 to 100, else none.
+/// A cap typed by the admin: a whole number within [reservationLimitRange], else none.
 int? customLimitOf(String text) {
   final value = int.tryParse(text.trim());
-  return value == null || value < 1 || value > 100 ? null : value;
+  return value == null || value < reservationLimitRange.min || value > reservationLimitRange.max ? null : value;
 }
 
-/// The cap a pick sets: [limitReset] clears it (null), any other is the count.
-int? limitOfPick(int picked) => picked == limitReset ? null : picked;
+/// What the picker of a cap answers: left as it was, reset, or a number.
+sealed class MemberLimitPick {
+  const MemberLimitPick();
+}
+
+/// The dialog was closed without a choice.
+final class LimitCancelled extends MemberLimitPick {
+  const LimitCancelled();
+}
+
+/// The member has no cap of their own any more.
+final class LimitReset extends MemberLimitPick {
+  const LimitReset();
+}
+
+/// The member's cap is [value].
+final class LimitNumber extends MemberLimitPick {
+  const LimitNumber(this.value);
+
+  final int value;
+}
