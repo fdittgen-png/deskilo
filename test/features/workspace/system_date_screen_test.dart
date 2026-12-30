@@ -63,8 +63,7 @@ Future<void> _pump(WidgetTester tester, _Server server, Widget child, {bool narr
     child,
     locale: Locale(narrow ? 'de' : 'en'),
     overrides: [
-      ...standardTestOverrides(),
-      workspaceClockRepositoryProvider.overrideWithValue(server),
+      ...standardTestOverrides(workspaceClocks: server),
       workspaceClockProvider.overrideWith((ref, id) async => (clock: await server.read(id), heard: kTestNow)),
     ],
   );

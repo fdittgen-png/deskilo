@@ -6,6 +6,7 @@ import 'package:deskilo/app/attention_wiring.dart';
 import 'package:deskilo/app/country_coverage_wiring.dart';
 import 'package:deskilo/app/demo_business_move.dart';
 import 'package:deskilo/app/demo_old_records.dart';
+import 'package:deskilo/app/demo_workspace_clock.dart';
 import 'package:deskilo/app/feature_sheets_wiring.dart';
 import 'package:deskilo/app/member_roles_wiring.dart';
 import 'package:deskilo/app/opening_route.dart';
@@ -215,6 +216,7 @@ import 'package:deskilo/features/workspace/domain/kpi_items.dart';
 import 'package:deskilo/features/workspace/domain/kpi_projects.dart';
 import 'package:deskilo/features/workspace/domain/kpi_sales.dart';
 import 'package:deskilo/features/workspace/domain/kpi_vendors.dart';
+import 'package:deskilo/features/workspace/domain/workspace_clock.dart';
 import 'package:deskilo/features/workspace/domain/workspace_export_bundle.dart';
 import 'package:deskilo/features/workspace/domain/workspace_fields_repository.dart';
 import 'package:deskilo/features/workspace/domain/workspace_host.dart';
@@ -235,6 +237,7 @@ import 'package:deskilo/features/workspace/providers/sales_kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/template_search_providers.dart';
 import 'package:deskilo/features/workspace/providers/vendor_kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_application_providers.dart';
+import 'package:deskilo/features/workspace/providers/workspace_clock_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_fields_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_files_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_host_providers.dart';
@@ -321,6 +324,8 @@ List<Override> formatPinOverrides({String locale = 'en_GB'}) {
 }
 
 List<Override> standardTestOverrides({
+  // real time for every test business, unless a test about the chosen date brings its own
+  WorkspaceClockRepository? workspaceClocks,
   // none unless a test about them brings its own
   WhatsappGroupRepository? whatsappGroups,
   RecordJoinings? recordJoinings,
@@ -622,6 +627,11 @@ List<Override> standardTestOverrides({
     kioskCredentialStoreProvider.overrideWithValue(
       kioskCredentials ?? InMemoryKioskCredentialStore(),
     ),
+    // Every test business has real time; a test about the chosen date brings its own.
+    workspaceClockRepositoryProvider.overrideWith(
+      (ref) => workspaceClocks ?? DemoWorkspaceClockRepository(now: ref.watch(realClockProvider).now),
+    ),
+    clockHeaderProvider.overrideWithValue(null), // no server a call could tell its date to, as in the Demo
     // #1288 — the workspace's own questions, in memory.
     workspaceFieldsRepositoryProvider
         .overrideWithValue(fields ?? FakeWorkspaceFields()),
