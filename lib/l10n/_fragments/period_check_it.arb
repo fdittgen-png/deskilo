@@ -84,6 +84,6 @@
   "periodCheckTillTransitIn": "{what}: {amount} entrati in cassa attendono sul conto del denaro in transito.",
   "periodCheckTillTransitReasonHelp": "Scelga un conto per questo motivo nei motivi di contante. Vale dal giorno che Lei stabilisce.",
   "periodCheckTillTransitDepositHelp": "Apra la banca e abbini questo contante al movimento che lo ha portato.",
-  "periodCheckTillCards": "{count, plural, =1{Incassi con carta del {from}: la banca non ha ancora versato {amount}} other{Incassi con carta di {count} giorni dal {from} al {to}: la banca non ha ancora versato {amount}}}",
-  "periodCheckTillCardsHelp": "{days, plural, =1{È passato più di un giorno.} other{Sono passati più di {days} giorni.}} Apra la banca e abbini il movimento che ha pagato questi giorni. Se non c’è, chieda alla sua banca."
+  "periodCheckTillCards": "{count, plural, one{Incassi con carta del {from}: la banca non ha ancora versato {amount}} other{Incassi con carta di {count} giorni dal {from} al {to}: la banca non ha ancora versato {amount}}}",
+  "periodCheckTillCardsHelp": "{days, plural, one{È passato più di un giorno.} other{Sono passati più di {days} giorni.}} Apra la banca e abbini il movimento che ha pagato questi giorni. Se non c’è, chieda alla sua banca."
 }

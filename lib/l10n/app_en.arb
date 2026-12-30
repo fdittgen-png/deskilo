@@ -62211,7 +62211,7 @@
       }
     }
   },
-  "periodCheckTillCards": "{count, plural, =1{Card takings of {from}: the bank has not paid {amount} yet} other{Card takings of {count} days from {from} to {to}: the bank has not paid {amount} yet}}",
+  "periodCheckTillCards": "{count, plural, one{Card takings of {from}: the bank has not paid {amount} yet} other{Card takings of {count} days from {from} to {to}: the bank has not paid {amount} yet}}",
   "@periodCheckTillCards": {
     "description": "period check: card takings of the till that the bank has not paid; from and to are dates, amount is money with its currency",
     "placeholders": {
@@ -62229,7 +62229,7 @@
       }
     }
   },
-  "periodCheckTillCardsHelp": "{days, plural, =1{More than one day has passed.} other{More than {days} days have passed.}} Open the bank and match the movement that paid these days. If there is none, ask your bank.",
+  "periodCheckTillCardsHelp": "{days, plural, one{More than one day has passed.} other{More than {days} days have passed.}} Open the bank and match the movement that paid these days. If there is none, ask your bank.",
   "@periodCheckTillCardsHelp": {
     "description": "period check: under card takings of the till the bank has not paid; days is the number of the setting",
     "placeholders": {
