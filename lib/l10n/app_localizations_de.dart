@@ -22289,6 +22289,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Aus Rechnungen und Zahlungen rekonstruiert — DesKilo führt keine doppelte Buchführung, dies sind also nicht Ihre vollständigen Bücher. Ihre Steuerberatung ergänzt sie.';
 
   @override
+  String exportNoInvoiceInYear(String year) {
+    return '$year gibt es keine Rechnung. Diese Datei wird aus Rechnungen erstellt und enthielte keinen Verkauf an der Kasse.';
+  }
+
+  @override
   String get exportSheetNameAbout => 'Über diesen Export';
 
   @override
@@ -22522,6 +22527,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get exportSheetNameWorkspaceRoleMembers => 'Rolleninhaber';
+
+  @override
+  String get exportTillUnread =>
+      'Die Verkäufe an der Kasse konnten nicht gelesen werden. Ob es etwas zu exportieren gibt, ist deshalb nicht bekannt. Versuchen Sie es noch einmal.';
+
+  @override
+  String exportTillYearUnread(String year) {
+    return 'Die Verkäufe an der Kasse konnten nicht gelesen werden. Dies sind die Dateien für $year, das Jahr der letzten Rechnung. Ein späteres Jahr, in dem nur die Kasse verkauft hat, würde hier fehlen.';
+  }
 
   @override
   String get exportUncertifiedSoftware =>
@@ -27912,6 +27926,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get handoffSave => 'Datei und Bericht speichern';
+
+  @override
+  String handoffTillLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Zeilen für die Kasse',
+      one: '$count Zeile für die Kasse',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get handoffTitle => 'Vor dem Speichern';

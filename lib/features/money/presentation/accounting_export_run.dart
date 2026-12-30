@@ -37,6 +37,7 @@ import '../providers/book_period_providers.dart';
 import '../providers/book_profile_providers.dart';
 import '../providers/money_providers.dart';
 import '../providers/money_workspace_seam.dart' show Workspace;
+import '../providers/till_sales_left_out_providers.dart';
 import '../providers/vat_declaration_providers.dart';
 import 'accounting_export.dart';
 import 'accounting_export_accountant.dart';
@@ -56,6 +57,7 @@ import 'accounting_export_swiss.dart';
 import 'accounting_export_till_sales.dart';
 import 'accounting_export_xero.dart';
 import 'e_invoice_identity.dart';
+import 'export_without_invoices.dart';
 import 'export_year_books.dart';
 import 'invoice_actions.dart';
 import 'invoice_documents.dart';
@@ -73,6 +75,7 @@ class AccountingExportRun {
     required this.label,
     this.asked,
     this.reportMonth,
+    this.window,
   }) : l10n = context.l10n,
        association = ref.read(sellerIsAssociationProvider),
        _business = ref.read(currentWorkspaceProvider).value;
@@ -84,6 +87,12 @@ class AccountingExportRun {
 
   /// The format chosen before the run; null asks with the sheet.
   final AccountingFormat? asked;
+
+  /// The days the page narrowed [invoices] to, which the till is asked for as well; null is everything.
+  final ExportWindow? window;
+
+  /// How far the till reaches in [window].
+  late final TillReach till;
 
   /// The month chosen for the French sales report; none is the latest that has something to report.
   DateTime? reportMonth;
@@ -150,40 +159,48 @@ class AccountingExportRun {
   void askAgain() {
     if (!context.mounted) return;
     if (!stillTheSelectedSpace) return AppSnack.error(context, l10n.refusalChangedMeanwhile);
-    unawaited(exportAccountingFile(context, ref, invoices, label: label, format: format, reportMonth: reportMonth));
+    _again(format);
   }
+
+  /// The same export once more, for [chosen] or with the sheet.
+  void _again(AccountingFormat? chosen) =>
+      unawaited(exportAccountingFile(context, ref, invoices, label: label, format: chosen,
+          days: (window: window, reportMonth: reportMonth)));
 
   /// Gathers the books, asks which format and for its details, and
   /// exports.
   Future<void> start() async {
   if (_business == null) return;
-  if (invoices.isEmpty) {
-    AppSnack.info(context, l10n.invoiceAccountingExportEmpty);
-    return;
-  }
+  till = await readTillReach(ref.read(tillVatDaysReaderProvider), (workspaceId: workspace.id, window: window));
+  if (!context.mounted || !stillTheSelectedSpace) return;
+  final newest = exportYearOf(invoices, till.lastSale, window: window);
+  if (newest == null) return _sayNothingToExport();
+  year = newest;
   // #3850 no amount or date
   words = reportStringsOf(await l10nForLanguage(businessDocumentLocale(ref).language), formatLocale: null);
   // The books of one business are never written with another one's names and rules.
   if (!context.mounted || !stillTheSelectedSpace) return;
-  year = invoices
-      .map((invoice) => invoice.issuedAt.year)
-      .reduce((a, b) => a > b ? a : b);
-  company = sellerOf(invoices.last, workspace);
+  company = switch (invoices.lastOrNull) {
+    final last? => sellerOf(last, workspace),
+    null => workspaceParty(workspace),
+  };
   country = workspace.countryCode.toUpperCase();
   // Read once, before the sheet: every format and step states this reference.
   if (refusedForMissingReference()) return;
   final formats = exportFormatsOf(ref, country, reference: taxReference);
-  final refusals = asked == null ? await _refusals(formats) : const <String, FormatRefusal>{};
+  final said = asked == null ? await _said(formats) : (refusals: const <String, FormatRefusal>{}, notes: const <String, String>{});
   if (!context.mounted) return;
   // The page may be built again under the open sheet, so a way out of it goes through the router.
   final router = GoRouter.maybeOf(context);
   final chosen = asked ?? await showAccountingExportSheet(
     context,
     formats: formats,
-    refusals: refusals,
-    tillSales: (
-      files: ExportTillSales(workspaceId: workspace.id, year: year, invoices: invoices, formats: formats),
-      salesReport: SalesReportMonth(workspaceId: workspace.id, invoices: invoices, onMonth: (month) => reportMonth = month),
+    refusals: said.refusals,
+    tillSales: ExportSheetTill(
+      notes: said.notes,
+      files: _tillOfSheet(formats),
+      salesReport: SalesReportMonth(
+        workspaceId: workspace.id, invoices: invoices, lastTillSale: till.lastSale, onMonth: (month) => reportMonth = month),
     ),
     onFix: (fix) => unawaited(router?.push(fix.route!)),
     notices: [if (registeredSystemsFor(country, reference: taxReference) case final s when s.isNotEmpty) l10n.exportDenmarkRegisteredSystem(s.join(', ')),
@@ -213,7 +230,7 @@ class AccountingExportRun {
   // response (#831: settlements transparent in its matches), and for a
   // posted format its postings. Nothing below reads the period again.
   final read = await exportInputOrSay(context, () => ref.read(accountingExportSourceProvider).read(
-      formatId: format.id, workspaceId: workspace.id, country: country, year: year, invoices: invoices));
+      formatId: format.id, workspaceId: workspace.id, country: country, year: year, invoices: invoices, lastTillSale: till.lastSale));
   if (read == null || !context.mounted) return;
   books = read.books;
   posted = read.posted; archiveYears = read.archiveYears;
@@ -239,21 +256,60 @@ class AccountingExportRun {
   await _perform();
 }
 
-  /// Which of [formats] the books stop, and why. A read that fails refuses
+  /// Neither an invoice nor a sale at the till: nothing to export, or, where the till could not be read, that nobody knows, with a
+  /// way to try again.
+  void _sayNothingToExport() {
+    if (till.unread == null) return AppSnack.info(context, l10n.invoiceAccountingExportEmpty);
+    AppSnack.error(
+      context,
+      l10n.exportTillUnread,
+      action: SnackBarAction(key: const ValueKey('export-till-retry'), label: l10n.commonRetry, onPressed: () => _again(asked)),
+    );
+  }
+
+  /// What the sheet says of the till above [formats]: the sales they leave out, and first that its years could not be read, if so.
+  Widget _tillOfSheet(List<AccountingFormat> formats) => Builder(
+    builder: (sheet) => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (till.unread case final error?)
+          ExportTillUnread(
+            error: error,
+            year: year,
+            onRetry: () {
+              Navigator.of(sheet).pop();
+              _again(null);
+            },
+          ),
+        ExportTillSales(workspaceId: workspace.id, year: year, invoices: invoices, formats: formats, lastTillSale: till.lastSale),
+      ],
+    ),
+  );
+
+  /// What the rows of [formats] say: which the books stop, and which would hold no sale because the year has no invoice.
+  Future<({Map<String, FormatRefusal> refusals, Map<String, String> notes})> _said(List<AccountingFormat> formats) async {
+    final books = await _refusals(formats);
+    return saidWithoutInvoices(l10n, formats, books.refusals, invoices: invoices, year: year, hasLocalBook: books.hasLocalBook);
+  }
+
+  /// Which of [formats] the books stop, and why, and whether there is a book. A read that fails refuses
   /// nothing here: the export reads the books again and says its failure.
-  Future<Map<String, FormatRefusal>> _refusals(List<AccountingFormat> formats) async {
-    if (!featureOn(ref.read(enabledFeatureKeysProvider), accountingBookKey, byDefault: false)) return const {};
+  Future<({Map<String, FormatRefusal> refusals, bool hasLocalBook})> _refusals(List<AccountingFormat> formats) async {
+    const none = (refusals: <String, FormatRefusal>{}, hasLocalBook: false);
+    if (!featureOn(ref.read(enabledFeatureKeysProvider), accountingBookKey, byDefault: false)) return none;
     try {
       final profiles = await ref.read(bookProfilesProvider.future);
       final journal = await ref.read(accountingExportSourceProvider)
-          .check(workspaceId: workspace.id, year: year, invoices: invoices, profiles: profiles);
-      if (!context.mounted) return const {};
-      return formatRefusals(formats, journalRefusalOf(context, journal),
-          country: country, hasLocalBook: localBookOf(profiles, year) != null,
-          opens: (fix) => openExportFix(context, fix));
+          .check(workspaceId: workspace.id, year: year, invoices: invoices, profiles: profiles, lastTillSale: till.lastSale);
+      if (!context.mounted) return none;
+      final hasLocalBook = localBookOf(profiles, year) != null;
+      return (hasLocalBook: hasLocalBook, refusals: formatRefusals(formats, journalRefusalOf(context, journal),
+          country: country, hasLocalBook: hasLocalBook,
+          opens: (fix) => openExportFix(context, fix)));
     } on Exception catch (e, st) {
       TraceLogger.instance.warn('money', 'export check failed', error: e, stackTrace: st);
-      return const {};
+      return none;
     }
   }
 

@@ -2,12 +2,15 @@
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/trace/trace_logger.dart';
 import '../data/supabase_till_sales_left_out.dart';
 import '../domain/till_in_returns.dart';
+import '../domain/export_reach.dart';
 import '../domain/till_sales_left_out.dart';
 import 'credit_providers.dart';
 
 export '../domain/till_in_returns.dart';
+export '../domain/export_reach.dart';
 export '../domain/till_sales_left_out.dart';
 
 /// Who counts the till's sales of a period; the Demo counts its own till's.
@@ -71,3 +74,20 @@ final tillVatDaysReaderProvider = Provider<TillVatDaysReader?>(
     _ => null,
   },
 );
+
+/// How far the till reaches. It never fails: a reading that did is told in its answer, because the files of the invoices are made
+/// all the same.
+final tillReachProvider = FutureProvider.autoDispose.family<TillReach, TillReachScope>(
+  (ref, scope) => readTillReach(ref.watch(tillVatDaysReaderProvider), scope),
+  name: 'tillReachProvider',
+);
+
+/// The last sale of [scope] as [reader] tells it, or why it is not known.
+Future<TillReach> readTillReach(TillVatDaysReader? reader, TillReachScope scope) async {
+  try {
+    return TillReach(lastSale: await lastTillSale(reader, scope));
+  } on Object catch (e, st) {
+    TraceLogger.instance.warn('money', 'the last sale at the till could not be read', error: e, stackTrace: st);
+    return TillReach(unread: e);
+  }
+}

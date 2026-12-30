@@ -11368,6 +11368,7 @@
   "@exportNoCompleteBooks": {
     "description": "#1868 - accounting capability: no complete posted books"
   },
+  "exportNoInvoiceInYear": "{year} gibt es keine Rechnung. Diese Datei wird aus Rechnungen erstellt und enthielte keinen Verkauf an der Kasse.",
   "exportSheetNameAbout": "Über diesen Export",
   "exportSheetNameAssetValuationBatches": "Anlagenbewertungen",
   "exportSheetNameAssetValuationRows": "Bewertungszeilen",
@@ -11444,6 +11445,8 @@
   "exportSheetNameWorkspaceFieldDefinitions": "Fragen",
   "exportSheetNameWorkspaceFieldValues": "Antworten",
   "exportSheetNameWorkspaceRoleMembers": "Rolleninhaber",
+  "exportTillUnread": "Die Verkäufe an der Kasse konnten nicht gelesen werden. Ob es etwas zu exportieren gibt, ist deshalb nicht bekannt. Versuchen Sie es noch einmal.",
+  "exportTillYearUnread": "Die Verkäufe an der Kasse konnten nicht gelesen werden. Dies sind die Dateien für {year}, das Jahr der letzten Rechnung. Ein späteres Jahr, in dem nur die Kasse verkauft hat, würde hier fehlen.",
   "exportUncertifiedSoftware": "Nach der veröffentlichten Spezifikation erstellt, aber DesKilo ist in diesem Land keine zertifizierte Software — klären Sie mit Ihrer Steuerberatung, ob das für Sie Pflicht ist.",
   "@exportUncertifiedSoftware": {
     "description": "#669 - accounting export formats"
@@ -14273,6 +14276,7 @@
   "handoffPayments": "Bezahlt: {confirmed} bestätigt, {pending} ausstehend",
   "handoffRowMismatch": "Die Zeilen der Datei passen nicht zu den Belegen ({detail})",
   "handoffSave": "Datei und Bericht speichern",
+  "handoffTillLines": "{count, plural, one{{count} Zeile für die Kasse} other{{count} Zeilen für die Kasse}}",
   "handoffTitle": "Vor dem Speichern",
   "handoffTransfersQuoted": "Der Bericht zitiert die Übertragungsliste des Jahres: {files, plural, one{{files} ausgegebene Datei} other{{files} ausgegebene Dateien}} und {deliveries, plural, one{{deliveries} an eine Verbindung übermitteltes Dokument} other{{deliveries} an eine Verbindung übermittelte Dokumente}}, jeweils mit SHA-256",
   "handoffUnsupportedCurrency": "{number}: für ihre Währung ist keine geprüfte Zahl von Nachkommastellen hinterlegt",

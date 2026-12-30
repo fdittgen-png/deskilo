@@ -22251,6 +22251,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ricostruito da fatture e pagamenti — DesKilo non tiene una contabilità in partita doppia, quindi non sono i suoi libri completi. Il suo commercialista li completa.';
 
   @override
+  String exportNoInvoiceInYear(String year) {
+    return 'Nel $year non c’è nessuna fattura. Questo file è creato dalle fatture e non conterrebbe nessuna vendita alla cassa.';
+  }
+
+  @override
   String get exportSheetNameAbout => 'Informazioni sull\'esportazione';
 
   @override
@@ -22480,6 +22485,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get exportSheetNameWorkspaceRoleMembers => 'Titolari dei ruoli';
+
+  @override
+  String get exportTillUnread =>
+      'Non è stato possibile leggere le vendite alla cassa, quindi non si sa se c’è qualcosa da esportare. Riprovi.';
+
+  @override
+  String exportTillYearUnread(String year) {
+    return 'Non è stato possibile leggere le vendite alla cassa. Questi sono i file per il $year, l’anno dell’ultima fattura. Qui mancherebbe un anno successivo in cui ha venduto solo la cassa.';
+  }
 
   @override
   String get exportUncertifiedSoftware =>
@@ -27852,6 +27866,17 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get handoffSave => 'Salva file e rapporto';
+
+  @override
+  String handoffTillLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count righe per la cassa',
+      one: '$count riga per la cassa',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get handoffTitle => 'Prima di salvare';

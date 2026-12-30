@@ -33649,6 +33649,12 @@ abstract class AppLocalizations {
   /// **'Rebuilt from invoices and payments — DesKilo keeps no double-entry ledger, so this is not your complete books. Your accountant completes it.'**
   String get exportNoCompleteBooks;
 
+  /// Shown in the row of a file made from invoices, in a year in which only the till sold
+  ///
+  /// In en, this message translates to:
+  /// **'There is no invoice in {year}. This file is made from invoices and would hold none of the sales at the till.'**
+  String exportNoInvoiceInYear(String year);
+
   /// #3485 exportSheetName: the label for case 'about'.
   ///
   /// In en, this message translates to:
@@ -34104,6 +34110,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Role holders'**
   String get exportSheetNameWorkspaceRoleMembers;
+
+  /// Shown where a business without an invoice opens the accounting export and its till cannot be read; a button to try again follows
+  ///
+  /// In en, this message translates to:
+  /// **'The sales at the till could not be read, so it is not known whether there is anything to export. Try again.'**
+  String get exportTillUnread;
+
+  /// Shown above the files of the accounting export while nobody can say in which years the till sold; a button to try again follows
+  ///
+  /// In en, this message translates to:
+  /// **'The sales at the till could not be read. These are the files for {year}, the year of the latest invoice. A later year with sales at the till only would be missing here.'**
+  String exportTillYearUnread(String year);
 
   /// #669 - accounting export formats
   ///
@@ -42214,6 +42232,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save file and report'**
   String get handoffSave;
+
+  /// Shown before the accountant's list is saved: how many of its lines are closed days of the till, with their sum after it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} line for the till} other{{count} lines for the till}}'**
+  String handoffTillLines(int count);
 
   /// #1640 accountant_handoff
   ///

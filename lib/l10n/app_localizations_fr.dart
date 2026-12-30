@@ -22307,6 +22307,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Reconstitué à partir des factures et des paiements — DesKilo ne tient pas de comptabilité en partie double, ce ne sont donc pas vos livres complets. Votre comptable le complète.';
 
   @override
+  String exportNoInvoiceInYear(String year) {
+    return 'Il n’y a aucune facture en $year. Ce fichier est établi à partir des factures et ne contiendrait aucune vente à la caisse.';
+  }
+
+  @override
   String get exportSheetNameAbout => 'À propos de cet export';
 
   @override
@@ -22538,6 +22543,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get exportSheetNameWorkspaceRoleMembers => 'Titulaires des rôles';
+
+  @override
+  String get exportTillUnread =>
+      'Les ventes à la caisse n’ont pas pu être lues. On ne sait donc pas s’il y a quelque chose à exporter. Réessayez.';
+
+  @override
+  String exportTillYearUnread(String year) {
+    return 'Les ventes à la caisse n’ont pas pu être lues. Voici les fichiers de $year, l’année de la dernière facture. Une année plus récente où seule la caisse a vendu manquerait ici.';
+  }
 
   @override
   String get exportUncertifiedSoftware =>
@@ -27933,6 +27947,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get handoffSave => 'Enregistrer le fichier et le rapport';
+
+  @override
+  String handoffTillLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes pour la caisse',
+      one: '$count ligne pour la caisse',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get handoffTitle => 'Avant d’enregistrer';

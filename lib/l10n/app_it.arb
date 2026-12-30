@@ -11368,6 +11368,7 @@
   "@exportNoCompleteBooks": {
     "description": "#1868 - accounting capability: no complete posted books"
   },
+  "exportNoInvoiceInYear": "Nel {year} non c’è nessuna fattura. Questo file è creato dalle fatture e non conterrebbe nessuna vendita alla cassa.",
   "exportSheetNameAbout": "Informazioni sull'esportazione",
   "exportSheetNameAssetValuationBatches": "Valutazioni dei cespiti",
   "exportSheetNameAssetValuationRows": "Righe di valutazione",
@@ -11444,6 +11445,8 @@
   "exportSheetNameWorkspaceFieldDefinitions": "Domande",
   "exportSheetNameWorkspaceFieldValues": "Risposte",
   "exportSheetNameWorkspaceRoleMembers": "Titolari dei ruoli",
+  "exportTillUnread": "Non è stato possibile leggere le vendite alla cassa, quindi non si sa se c’è qualcosa da esportare. Riprovi.",
+  "exportTillYearUnread": "Non è stato possibile leggere le vendite alla cassa. Questi sono i file per il {year}, l’anno dell’ultima fattura. Qui mancherebbe un anno successivo in cui ha venduto solo la cassa.",
   "exportUncertifiedSoftware": "Prodotto secondo la specifica pubblicata, ma DesKilo non è software certificato in questo paese — verifichi con il suo commercialista se le è richiesto.",
   "@exportUncertifiedSoftware": {
     "description": "#669 - accounting export formats"
@@ -14273,6 +14276,7 @@
   "handoffPayments": "Pagato: {confirmed} confermato, {pending} in attesa",
   "handoffRowMismatch": "Le righe del file non corrispondono ai documenti ({detail})",
   "handoffSave": "Salva file e rapporto",
+  "handoffTillLines": "{count, plural, one{{count} riga per la cassa} other{{count} righe per la cassa}}",
   "handoffTitle": "Prima di salvare",
   "handoffTransfersQuoted": "Il rapporto riporta l'elenco dei trasferimenti dell'anno: {files, plural, one{{files} file consegnato} other{{files} file consegnati}} e {deliveries, plural, one{{deliveries} documento inviato} other{{deliveries} documenti inviati}} a una connessione, ciascuno con il suo SHA-256",
   "handoffUnsupportedCurrency": "{number}: la sua valuta non ha un numero di decimali verificato",
