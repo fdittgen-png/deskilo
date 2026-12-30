@@ -264,13 +264,14 @@ class _ToPayRowsState extends ConsumerState<_ToPayRows> {
     final asked = read(_pages);
     // while one page more is read, or when that failed, the rows before it stay
     final page = asked.value ?? (_pages > 1 ? read(_pages - 1).value : null);
-    final failure = asked.hasError
-        ? ReadFailureBanner(
-            error: asked.error!,
-            retryKey: ValueKey('payables-retry-$_name'),
-            onRetry: () => ref.invalidate(toPayProvider),
-          )
-        : null;
+    final failure = switch (asked.error) {
+      final error? => ReadFailureBanner(
+        error: error,
+        retryKey: ValueKey('payables-retry-$_name'),
+        onRetry: () => ref.invalidate(toPayProvider),
+      ),
+      null => null,
+    };
     // A failed read is said, never shown as nothing owed.
     if (page == null) return failure ?? const SizedBox(height: AppSpacing.xl, child: LoadingView());
     final all = page.totals.fold<int>(0, (sum, t) => sum + t.count);
@@ -287,7 +288,7 @@ class _ToPayRowsState extends ConsumerState<_ToPayRows> {
             Text(l10n.toPayShown(page.rows.length, all), key: ValueKey('payables-shown-$_name')),
           TextButton(
             key: ValueKey('payables-more-$_name'),
-            onPressed: asked.isLoading || asked.hasError ? null : () => setState(() => _pages++),
+            onPressed: asked.isLoading || failure != null ? null : () => setState(() => _pages++),
             child: Text(l10n.suppliersLoadMore),
           ),
         ],

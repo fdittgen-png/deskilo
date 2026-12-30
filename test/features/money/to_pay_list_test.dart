@@ -135,11 +135,11 @@ void main() {
   });
 
   testWidgets('every open bill is reached, the total is the one of all, and a page that fails takes nothing away', (tester) async {
-    final day = DateTime(2026, 12, 1);
+    final day = DateTime(2026, 12);
     final repo = _Asked()
       ..payables.addAll([
         for (var i = 10; i < 80; i++) _bill('o$i', due: i.isEven ? day : null),
-        _bill('held', due: DateTime(2026, 11, 1), state: ObligationState.held),
+        _bill('held', due: DateTime(2026, 11), state: ObligationState.held),
         _bill('gone', state: ObligationState.cancelled),
       ])
       ..noMore = true;

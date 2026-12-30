@@ -155,6 +155,7 @@ class SuppliersDesk extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               // what could not be read is said, never left blank like nothing owed
+              // #4414 kept: one cell of a row; the banner would stand in every row
               if (canOpen && balances.hasError) Text(l.toPayNotRead),
               for (final e in (open[s.id] ?? const <String, int>{}).entries)
                 if (e.value > 0)

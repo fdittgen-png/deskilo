@@ -124213,7 +124213,7 @@ abstract class AppLocalizations {
   /// **'Paid to {name}'**
   String toPayPaidTo(String name);
 
-  /// Above the button that loads more of a list: how many rows are shown and how many there are.
+  /// Above the button that loads more of a list: how many rows are shown and how many there are. The numbers are a place in the list, as in 'page 1 of 3', with no noun to agree with. [not a count: shown, total]
   ///
   /// In en, this message translates to:
   /// **'{shown} of {total} shown'**

@@ -34,6 +34,7 @@ mixin DemoToPay implements PurchaseRepository {
 
   /// Whether [o] stands on the list [question] names, and is owed to whom it names.
   static bool _belongs(PurchaseObligation o, ToPayQuestion question) =>
+      (question.kind == null || o.creditorKind == question.kind) &&
       o.state != ObligationState.cancelled &&
       (o.remainingCents == 0) == (question.list == ToPayList.paid) &&
       (question.supplierId == null || o.creditorId == question.supplierId);
