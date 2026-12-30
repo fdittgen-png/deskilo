@@ -34,7 +34,7 @@ begin
   -- a further part is dated now, so the aggregate never moves inside a closed period; with several parts no single
   -- ledger entry says what the aggregate says
   update public.invoice_matches m
-     set paid_cents = abs(m.paid_cents) + v_r.amount_cents, matched_at = now(), credit_ledger_id = null,
+     set paid_cents = abs(m.paid_cents) + v_r.amount_cents, matched_at = public.business_now(v_r.workspace_id), credit_ledger_id = null,
          note = case when v_r.note = '' then m.note else v_r.note end, by_name = v_r.by_name
    where m.invoice_id = v_r.invoice_id;
   if not found then

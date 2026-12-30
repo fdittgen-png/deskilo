@@ -35,6 +35,7 @@ import '../../features/workspace/domain/member_note.dart';
 import '../../features/workspace/presentation/kind_words.dart';
 import '../../features/workspace/providers/conversation_providers.dart';
 import '../../features/workspace/providers/my_business_kind_providers.dart';
+import '../../features/workspace/providers/workspace_clock_providers.dart' show workspaceClockProvider;
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../webmcp_confirmation_sheet.dart';
@@ -231,6 +232,7 @@ void _installWorkspaceAmbients(WidgetRef ref) {
   // and hours are not left standing for it.
   final calendar = ref.watch(readyWorkspaceContextProvider)?.calendar;
   WorkspaceTime.install(calendar?.timezone);
+  // The date somebody chose for a test business: the clock follows it by itself (system_date_wiring.dart).
 
   // The working day (#446) is ambient for the same reason as the
   // clock: the HalfDayWindows builders travel as function references.
@@ -261,18 +263,22 @@ void _scheduleCheckInReminders(WidgetRef ref, AppLocalizations l10n) {
   // (spec §4.3). Best-effort; failures never disturb the UI — but they
   // are traced rather than swallowed (#1094), and the whole body is
   // guarded because the two provider reads can fail too.
-  ref.listen(myUpcomingReservationsProvider, (_, next) async {
-    final upcoming = next.value;
+  Future<void> sync() async {
+    final upcoming = ref.read(myUpcomingReservationsProvider).value;
     if (upcoming == null) return;
     try {
       final member = await ref.read(myMemberProvider.future);
       if (member == null) return;
       final targets = await ref.read(targetNamesProvider.future);
+      // a date that cannot be read is thrown and traced below: the reminders then stay as they are
+      final date = await ref.read(workspaceClockProvider(member.workspaceId).future);
       final format = ref.read(appFormatProvider);
       final reminders = upcomingCheckInReminders(
-        reservations: upcoming,
+        // None for a business on a chosen date: the device rings by the real clock, so a booking of the chosen day would ring on
+        // another day than the one it is for, or never.
+        reservations: (date?.clock.dated ?? false) ? const [] : upcoming,
         myMemberId: member.id,
-        now: ref.read(clockProvider).now(),
+        now: ref.read(realClockProvider).now(),
         targetNames: targets,
         lookahead: ref.read(bookingWindowsProvider).reminderLookahead,
         before: ref.read(bookingWindowsProvider).reminderLead,
@@ -300,5 +306,12 @@ void _scheduleCheckInReminders(WidgetRef ref, AppLocalizations l10n) {
         stackTrace: st,
       );
     }
-  });
+  }
+
+  ref.listen(myUpcomingReservationsProvider, (_, _) => unawaited(sync()));
+  // also when the business is set to a date or goes back to real time, which takes the reminders away or brings them again
+  final id = ref.watch(currentWorkspaceProvider.select((w) => w.value?.id));
+  if (id != null) {
+    ref.listen(workspaceClockProvider(id).select((c) => c.value?.clock.dated ?? false), (_, _) => unawaited(sync()));
+  }
 }

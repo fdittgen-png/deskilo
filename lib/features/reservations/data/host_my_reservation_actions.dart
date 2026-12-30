@@ -11,6 +11,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/backend/business_date_gate.dart' show callsOfBusiness;
 import '../../../core/backend/context_clients.dart';
 import '../../../core/codes/pg_code.dart';
 import '../../../core/data/host_read_rpc.dart';
@@ -41,11 +42,11 @@ class HostMyReservationActions implements MyReservationActions {
 
   @override
   Future<void> cancel(MyReservationsSource source, MyReservationItem item) =>
-      _command(source, 'cancel_reservation', item.id);
+      callsOfBusiness(item.workspaceId, () => _command(source, 'cancel_reservation', item.id));
 
   @override
   Future<void> checkIn(MyReservationsSource source, MyReservationItem item) =>
-      _command(source, 'check_in_reservation', item.id);
+      callsOfBusiness(item.workspaceId, () => _command(source, 'check_in_reservation', item.id));
 
   Future<void> _command(
     MyReservationsSource source,

@@ -11,6 +11,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'demo_stock_config_commands.dart';
 import 'demo_stock_domain.dart';
 import 'demo_stock_ledger.dart';
+import 'till/demo_till_rules.dart' show demoTillUnstocked;
 
 class DemoStockRegistry implements StockRegistry {
   DemoStockRegistry(this._workspaceId, this._ledger, this._config);
@@ -91,7 +92,7 @@ class DemoStockRegistry implements StockRegistry {
           itemName: item.name,
           unit: item.unit,
           barcode: entry?.$1 ?? (made.contains(item.id) ? await _barcodeOf(item.id) : null),
-          priceCents: entry?.$2 ?? (made.contains(item.id) ? costs[item.id] : null),
+          priceCents: entry?.$2 ?? demoTillUnstocked[item.id] ?? (made.contains(item.id) ? costs[item.id] : null),
           cost: entry?.$3,
           costVisible: true,
           homeLocationId: home?.id,

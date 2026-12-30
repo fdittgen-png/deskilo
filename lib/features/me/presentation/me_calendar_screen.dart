@@ -21,6 +21,7 @@ import '../../../core/ui/board/board_file.dart';
 import '../../../core/ui/board/board_tools.dart';
 import '../../../core/ui/board/board_words.dart';
 import '../../../core/ui/board/board_zones.dart';
+import '../../../core/ui/me_kit/me_business_date.dart';
 import '../../../core/ui/me_kit/me_page.dart';
 import '../../../core/ui/me_kit/me_peek.dart';
 import '../../sessions/presentation/class_directory_panel.dart';
@@ -72,7 +73,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
     super.didChangeDependencies();
     final day = widget.day;
     _board ??= BoardController(
-      anchor: day == null ? _zone.wallOf(ref.read(clockProvider).now()).day : Day.fromDate(day),
+      anchor: day == null ? _zone.wallOf(ref.read(realClockProvider).now()).day : Day.fromDate(day),
       period: WindowClass.of(context).atLeast(WindowClass.expanded) ? BoardPeriod.week : BoardPeriod.day,
       firstWeekday: weekStartOf(personalFormatOf(context)),
     )..addListener(() => setState(() {}));
@@ -106,7 +107,14 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
         ? null
         : [
             for (final item in meCalendarShown(known, _business, _kinds))
-              if (meetings || item.kind != MeCalendarKind.meeting) meBoardItem(l10n, format, item, zones: zones),
+              if (meetings || item.kind != MeCalendarKind.meeting) 
+                meBoardItem(
+                  l10n,
+                  format,
+                  item,
+                  zones: zones,
+                  dateThere: businessDateWords(ref, l10n, format, item.businessId),
+                ),
           ];
     return MePage(
       title: l10n.meCalendarTitle,
@@ -169,7 +177,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
     final set = await showMeMeetingForm(
       context,
       ref.read(meMeetingCommandsProvider),
-      now: ref.read(clockProvider).now,
+      now: ref.read(realClockProvider).now,
       day: day.date,
     );
     if (set) ref.invalidate(meCalendarProvider);
@@ -177,7 +185,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
 
   /// A meeting drawn on a free time, or carried to another one.
   Future<ChangeResult<MeCalendarItem>> _apply(BoardChange<MeCalendarItem> change) async {
-    final commands = ref.read(meMeetingCommandsProvider), clock = ref.read(clockProvider);
+    final commands = ref.read(meMeetingCommandsProvider), clock = ref.read(realClockProvider);
     final l10n = context.l10n, to = change.after!, item = change.item?.data;
     final ChangeResult<MeCalendarItem> result;
     if (item == null) {
@@ -197,26 +205,30 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
   /// The dates on screen as a calendar file: it stays with the person. Requests and decisions stay out, as in the file
   /// other calendars subscribe to: they are nothing to keep free.
   Future<void> _save(List<BoardItem<MeCalendarItem>> items) {
-    final days = _board!.range;
+    final days = _board!.range, l10n = context.l10n, format = personalFormatOf(context), zones = ref.read(meCalendarZonesProvider);
     return saveBoardFile(
       context,
       ref,
       events: eventsOf(
-        [for (final item in items) if (!item.data.kind.onRequest) item],
+        // drawn anew without the date chosen for a business: it is true on the day the file is saved only
+        [
+          for (final item in items)
+            if (!item.data.kind.onRequest) meBoardItem(l10n, format, item.data, zones: zones),
+        ],
         days: days,
         zone: _zone,
         uid: (item) => meCalendarUid(item.data),
         place: (item) => [?item.data.place, item.data.business].join(', '),
       ),
       from: days.first,
-      name: context.l10n.meCalendarTitle,
+      name: l10n.meCalendarTitle,
     );
   }
 
   Future<void> _open(MeCalendarItem item) async {
     if (item.kind == MeCalendarKind.meeting) return showMeMeetingSheet(context, item.id);
     // #4921 S9 -- seen in Me's peek, as every Me item is; a class to come is changed or left there
-    final ahead = item.kind == MeCalendarKind.attendedClass && item.at.isAfter(ref.read(clockProvider).now());
+    final ahead = item.kind == MeCalendarKind.attendedClass && item.at.isAfter(ref.read(nowOfProvider)(item.businessId));
     await MePeek.show<void>(
       context,
       builder: (_) => ahead

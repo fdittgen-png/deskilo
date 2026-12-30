@@ -12,6 +12,7 @@
   "searchWordsSettingCounterFiscalYearStartMonth": "año fiscal, año contable",
   "searchWordsSettingSalesDeliveryCharges": "gastos de envío, portes, mensajería",
   "searchWordsSettingSalesDefaultDeliveryMode": "recogida en tienda, recoger, envío",
+  "searchWordsSettingSalesOpenOrdersPerConnection": "límite de pedidos, demasiados pedidos, pedidos de otros servidores, pedidos sin respuesta",
   "searchWordsSettingSalesPartialDelivery": "entrega parcial, pendiente de entrega, resto más tarde",
   "searchWordsSettingStockAllowNegative": "agotado, sin stock, sobreventa",
   "searchWordsSettingStockWeighedGoods": "balanza, báscula, pesar, a granel",
@@ -47,6 +48,10 @@
   "searchWordsFunctionCustomerQuotes": "cotización, estimación, anticipo, señal, arras, pago a cuenta",
   "searchWordsFunctionSalesOrders": "confirmación, encargo, reservar mercancía, venta al extranjero, venta sin IVA, entrega intracomunitaria, prueba del transporte, carta de porte",
   "searchWordsFunctionSupplyExpenses": "recibo, tique, reembolso",
+  "searchWordsFunctionSystemDate": "otro día, cambiar la fecha, poner el reloj, viaje en el tiempo, simular un mes, probar el mes que viene, fin de mes, fin de año, pasar los días, hoy es",
+  "@searchWordsFunctionSystemDate": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the date and time of a test business; words a person would type, not a translation"
+  },
   "searchWordsFunctionStockManagement": "inventario, almacén, productos, armario, trastero, entregado sin facturar, mercancía aún con el cliente, recibido de vuelta, mercancía de una factura anulada, mercancía de una rectificativa anulada, reabrir un pedido",
   "searchWordsFunctionStockReorder": "stock mínimo, agotado, reponer",
   "searchWordsFunctionCounterReceipts": "tienda, vender, caja registradora",

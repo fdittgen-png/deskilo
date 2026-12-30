@@ -210,7 +210,7 @@ final class MyReservationsWindowControllerProvider
 }
 
 String _$myReservationsWindowControllerHash() =>
-    r'c435e6caf6bb8e78e044f241df24e4752ed982e5';
+    r'da3ae25430a357d17550fc80a2f4698b0a0ce50a';
 
 /// The window a person starts with and the longest one they may ask for.
 
@@ -277,7 +277,7 @@ final class MyPastReservationsWindowControllerProvider
 }
 
 String _$myPastReservationsWindowControllerHash() =>
-    r'1b63cbb45d4863a5654d3dd91074a98e4afbe78b';
+    r'f7d32c8719ac727474ac21a3224e229ba1d33d4c';
 
 /// #2553 C3 -- the period of the Past tab: by default the days that end
 /// with today, read newest first; changed like the other.
@@ -432,7 +432,7 @@ final class MyReservationsComposerProvider
 }
 
 String _$myReservationsComposerHash() =>
-    r'b1e46516e697182259aa31e928e9a27693318e77';
+    r'deea855416761315069319e19d936bbbfe22aacc';
 
 /// The composition of one [MyReservationsQuery] (a window): every source's
 /// first page read through the bounded reads, each slot emitted as soon as

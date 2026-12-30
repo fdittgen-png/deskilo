@@ -38584,6 +38584,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meDataWorkspacesTitle => 'Your records in each business';
 
   @override
+  String meDateThere(String date) {
+    return 'Date there: $date';
+  }
+
+  @override
   String get meDemoSessionBadgeHint =>
       'You are exploring a demonstration business. Nothing here leaves this device.';
 
@@ -44333,6 +44338,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get otherOrderCheckEnded =>
       'The connection ended while the order was under way. Ask the other business whether they have the order before anything is sent again.';
+
+  @override
+  String get otherOrderCheckEnough =>
+      'The supplier takes no further order until some of the open ones are answered. You can send this one again later.';
 
   @override
   String get otherOrderCheckLines =>
@@ -60149,6 +60158,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchWordsFunctionSupplyExpenses => 'receipt, pay back';
 
   @override
+  String get searchWordsFunctionSystemDate =>
+      'another day, change the date, set the clock, time travel, simulate a month, try out next month, month end, year end, run days, today is';
+
+  @override
   String get searchWordsFunctionWorkingHours => 'opening hours, closed';
 
   @override
@@ -60269,6 +60282,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get searchWordsSettingSalesMaxOrderDiscountPercent =>
       'rebate, price reduction';
+
+  @override
+  String get searchWordsSettingSalesOpenOrdersPerConnection =>
+      'order limit, too many orders, orders from other servers, unanswered orders';
 
   @override
   String get searchWordsSettingSalesPartialDelivery => 'back order, rest later';
@@ -64786,6 +64803,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The largest discount, in percent, that may be given on a whole sales order. 100 sets no limit; 0 allows none. A larger one is refused, except the one an order was already confirmed with.';
 
   @override
+  String get settingHintSalesOpenOrdersPerConnection =>
+      'How many orders of one customer on another server may wait for your answer at the same time. When as many wait, the next one is not taken; the customer reads why and can send it again later. A lower number leaves the orders that wait as they are.';
+
+  @override
   String get settingHintSalesPartialDelivery =>
       'Off: an order leaves in one delivery with all that is left of it, unless its customer group, its customer, the order or one of its lines says otherwise.';
 
@@ -65607,6 +65628,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelSalesMaxOrderDiscount =>
       'Largest discount on an order';
+
+  @override
+  String get settingLabelSalesOpenOrdersPerConnection =>
+      'Open orders per connection';
 
   @override
   String get settingLabelSalesPartialDelivery => 'Deliver orders in parts';
@@ -73649,15 +73674,115 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockVariantPrice => 'Own price (optional)';
 
   @override
-  String get stockVariantsAdd => 'Add a variant';
+  String get stockVariantsFillCodes => 'Number the barcodes';
+
+  @override
+  String get stockVariantsFillPrices => 'Fill in price below';
+
+  @override
+  String stockVariantsFilled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines were filled in.',
+      one: 'One line was filled in.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockVariantsFurther => 'Further codes';
+
+  @override
+  String get stockVariantsGoesOff =>
+      'Is switched off when you save, not deleted. Its stock and its documents stay.';
 
   @override
   String get stockVariantsHint =>
       'A variant is one value of each dimension, such as red and size M. Stock is kept per variant.';
 
   @override
+  String stockVariantsMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count more lines',
+      one: 'Show one more line',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get stockVariantsNoDimensions =>
       'Add a dimension, such as colour or size, first.';
+
+  @override
+  String get stockVariantsNone =>
+      'Choose at least one value and tick at least one combination.';
+
+  @override
+  String get stockVariantsNothingToFill =>
+      'Nothing was filled in. Type a value into the first ticked line; the empty lines below take it.';
+
+  @override
+  String get stockVariantsOff => 'Switched off, not deleted';
+
+  @override
+  String get stockVariantsPasteCodes => 'Paste barcodes';
+
+  @override
+  String get stockVariantsPasteEmpty =>
+      'There is no text to paste. Copy the column in your spreadsheet first.';
+
+  @override
+  String stockVariantsPasteLeft(int count, String lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The list was too short for $count more lines: $lines.',
+      one: 'The list was too short for one more line: $lines.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockVariantsPastePrices => 'Paste prices';
+
+  @override
+  String stockVariantsPasteShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ticked lines got nothing.',
+      one: 'One ticked line got nothing.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockVariantsPasteWide =>
+      'Only the first two columns were taken, as price and barcode.';
+
+  @override
+  String stockVariantsPasted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines were pasted.',
+      one: 'One line was pasted.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stockVariantsTicked(String ticked, String all) {
+    return 'Ticked: $ticked of $all. Only the ticked combinations are made.';
+  }
+
+  @override
+  String stockVariantsTooMany(String combinations, String max) {
+    return 'These would be $combinations combinations. An item can have $max at most. Choose fewer values, or make two items, for example one for each cloth.';
+  }
 
   @override
   String get stockWhenLabel => 'When';
@@ -74753,6 +74878,188 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get symbolTitle => 'Letters';
+
+  @override
+  String get systemDateApply => 'Set this date';
+
+  @override
+  String systemDateBanner(String moment, String zone) {
+    return 'Chosen date: $moment · $zone';
+  }
+
+  @override
+  String get systemDateChange => 'Change';
+
+  @override
+  String get systemDateChanges => 'Changes of the date';
+
+  @override
+  String systemDateCode(String code) {
+    return 'Code for support: $code';
+  }
+
+  @override
+  String get systemDateDayItself => 'Begin the day';
+
+  @override
+  String get systemDateDays => 'Days and their jobs';
+
+  @override
+  String systemDateDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Done, $count made',
+      one: 'Done, one made',
+      zero: 'Done, nothing was due',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get systemDateFailed => 'Stopped';
+
+  @override
+  String get systemDateFirstHour => 'The first time';
+
+  @override
+  String get systemDateGoOn => 'Go on';
+
+  @override
+  String get systemDateInForce => 'Date in force';
+
+  @override
+  String get systemDateIntro =>
+      'Everything in this test business then happens on the day you choose, for everybody who works in it: bookings, bills, the till and the jobs of each day. No other business changes.';
+
+  @override
+  String get systemDateIsReal => 'This business has real time.';
+
+  @override
+  String systemDateLookAgain(String moment) {
+    return 'The date of this business is now $moment. Look again at what you have open, then save it. What you typed is still there.';
+  }
+
+  @override
+  String get systemDateLooked => 'I have looked';
+
+  @override
+  String get systemDateNew => 'New date';
+
+  @override
+  String get systemDateNextDay => 'Next day';
+
+  @override
+  String get systemDateNextMonth => 'Start of next month';
+
+  @override
+  String get systemDateNoChanges => 'The date was never changed.';
+
+  @override
+  String get systemDateNoDays => 'No day has been run yet.';
+
+  @override
+  String get systemDateNone =>
+      'This business has real time, and no date can be chosen for it.';
+
+  @override
+  String get systemDateNotOwner =>
+      'Only the owner of this business chooses its date.';
+
+  @override
+  String get systemDateOlder => 'An earlier run';
+
+  @override
+  String get systemDatePageTitle => 'Date and time of this test business';
+
+  @override
+  String systemDateProgress(String done, String total) {
+    return 'Day $done of $total';
+  }
+
+  @override
+  String systemDateReal(String moment) {
+    return 'Real time: $moment';
+  }
+
+  @override
+  String get systemDateRealWord => 'Real time';
+
+  @override
+  String get systemDateReset => 'Back to real time';
+
+  @override
+  String get systemDateRowHint =>
+      'Choose the day it stands on, or go back to real time';
+
+  @override
+  String get systemDateRunsOn => 'Runs on from there';
+
+  @override
+  String get systemDateRunsOnHint =>
+      'Off: the time stands still until you change it.';
+
+  @override
+  String get systemDateSecondHour => 'The second time';
+
+  @override
+  String get systemDateStop => 'Stop after this day';
+
+  @override
+  String systemDateStopped(String day, String job) {
+    return '$day could not be finished. This job stopped: $job. The business stands on the day before and nothing of that day was kept. Repair the cause, then try the day again.';
+  }
+
+  @override
+  String get systemDateTakenBack => 'Undone with the day';
+
+  @override
+  String get systemDateTryDay => 'Try the day again';
+
+  @override
+  String get systemDateUnread =>
+      'The date of this test business is not known yet. Nothing is saved until it is.';
+
+  @override
+  String systemDateWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days wait',
+      one: 'one day waits',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String systemDateWasChanged(String moment) {
+    return 'Changed on $moment, real time';
+  }
+
+  @override
+  String get systemDateWill => 'What will happen';
+
+  @override
+  String systemDateWillDays(int count, String jobs) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days are run',
+      one: 'One day is run',
+    );
+    return '$_temp0, each with its jobs: $jobs.';
+  }
+
+  @override
+  String get systemDateWillKeep =>
+      'When you go back, bills and bookings keep the date they have.';
+
+  @override
+  String get systemDateWillNone => 'No day is run, and nothing is made.';
+
+  @override
+  String get systemDateWillStay =>
+      'The business stays a test business for good. To begin for real, create a new one.';
 
   @override
   String get tabCalendar => 'Calendar';
@@ -79877,6 +80184,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillOfflineReasonClock => 'The device clock was ahead.';
+
+  @override
+  String get tillOfflineReasonDateSetBack =>
+      'The date of this business was set back after the sale.';
 
   @override
   String get tillOfflineReasonItem => 'The item is no longer sold.';

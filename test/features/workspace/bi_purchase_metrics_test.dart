@@ -133,7 +133,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         purchaseKpiRepositoryProvider.overrideWithValue(purchases),
-        clockProvider.overrideWithValue(FixedClock(DateTime(2026, 5, 2))),
+        clockProvider.overrideWithValue(FixedClock(DateTime(2026, 5, 2))), realClockProvider.overrideWithValue(FixedClock(DateTime(2026, 5, 2))),
       ],
     );
     addTearDown(container.dispose);
@@ -181,7 +181,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         costKpiRepositoryProvider.overrideWithValue(costs),
-        clockProvider.overrideWithValue(FixedClock(DateTime(2026, 5, 2))),
+        clockProvider.overrideWithValue(FixedClock(DateTime(2026, 5, 2))), realClockProvider.overrideWithValue(FixedClock(DateTime(2026, 5, 2))),
       ],
     );
     addTearDown(container.dispose);

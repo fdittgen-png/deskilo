@@ -204,6 +204,15 @@ void main() {
     expect(said, hasLength(RemoteOrderCheck.values.length));
   });
 
+  testWidgets('a supplier with enough open orders is said in words, and the same order is sent again', (tester) async {
+    final buyer = await _Buyer.withRounds((id) => [_round(id, RemoteOrderState.check, reason: RemoteOrderCheck.enoughOpenOrders)]);
+    await buyer.pump(tester);
+    expect(find.text('The supplier takes no further order until some of the open ones are answered. You can send this one again later.'), findsOneWidget);
+    await _tap(tester, 'remote-order-send');
+    _stands(_l10n.otherOrderSending);
+    expect(buyer.server.orders, hasLength(2));
+  });
+
   testWidgets('after a lost answer the second tap sends the same request, and there is one order', (tester) async {
     final buyer = await _Buyer.withRounds();
     buyer.server.refuseNext = const TransportFailure('lost');

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../backend/business_date_gate.dart';
 import '../backend/sent_requests.dart';
 import '../data/app_failure_from.dart';
 import '../failure/action_stopped.dart';
@@ -262,6 +263,7 @@ void _traceCaught(
 /// there says, or null for any other failure.
 String Function(AppLocalizations l10n)? _notReadyText(Object error) =>
     switch (error) {
+      BusinessDateUnknown() => (l10n) => l10n.systemDateUnread,
       WorkspaceContextNotReady() => (l10n) => l10n.workspaceTaxContextNotReady,
       ReferencedInvoiceUnknown() => (l10n) => l10n.invoiceCreditNoteCitedUnknown,
       // #4162 -- a line an e-invoice format cannot state yet: said, never generic

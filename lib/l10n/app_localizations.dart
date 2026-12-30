@@ -58962,6 +58962,12 @@ abstract class AppLocalizations {
   /// **'Your records in each business'**
   String get meDataWorkspacesTitle;
 
+  /// Me: on a line of a test business that stands on a chosen date, that date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date there: {date}'**
+  String meDateThere(String date);
+
   /// Me, a business card: hint of the badge on a demonstration business (#3555: Me says business; the workspace screens keep demoSessionBadgeHint)
   ///
   /// In en, this message translates to:
@@ -67648,6 +67654,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The connection ended while the order was under way. Ask the other business whether they have the order before anything is sent again.'**
   String get otherOrderCheckEnded;
+
+  /// please check: as many orders wait at the supplier as it takes at one time
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier takes no further order until some of the open ones are answered. You can send this one again later.'**
+  String get otherOrderCheckEnough;
 
   /// please check: too many lines for the other server
   ///
@@ -91301,6 +91313,12 @@ abstract class AppLocalizations {
   /// **'receipt, pay back'**
   String get searchWordsFunctionSupplyExpenses;
 
+  /// never shown: everyday words, separated by commas, that lead the search to the date and time of a test business; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'another day, change the date, set the clock, time travel, simulate a month, try out next month, month end, year end, run days, today is'**
+  String get searchWordsFunctionSystemDate;
+
   /// never shown: everyday words, separated by commas, that lead the search to the function "Working hours"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -91498,6 +91516,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'rebate, price reduction'**
   String get searchWordsSettingSalesMaxOrderDiscountPercent;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Open orders per connection"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'order limit, too many orders, orders from other servers, unanswered orders'**
+  String get searchWordsSettingSalesOpenOrdersPerConnection;
 
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Deliver orders in parts"; words a person would type, not a translation
   ///
@@ -98368,6 +98392,12 @@ abstract class AppLocalizations {
   /// **'The largest discount, in percent, that may be given on a whole sales order. 100 sets no limit; 0 allows none. A larger one is refused, except the one an order was already confirmed with.'**
   String get settingHintSalesMaxOrderDiscount;
 
+  /// what the setting sales.open_orders_per_connection does
+  ///
+  /// In en, this message translates to:
+  /// **'How many orders of one customer on another server may wait for your answer at the same time. When as many wait, the next one is not taken; the customer reads why and can send it again later. A lower number leaves the orders that wait as they are.'**
+  String get settingHintSalesOpenOrdersPerConnection;
+
   /// what the setting sales.partial_delivery does
   ///
   /// In en, this message translates to:
@@ -99693,6 +99723,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Largest discount on an order'**
   String get settingLabelSalesMaxOrderDiscount;
+
+  /// the name of the setting sales.open_orders_per_connection
+  ///
+  /// In en, this message translates to:
+  /// **'Open orders per connection'**
+  String get settingLabelSalesOpenOrdersPerConnection;
 
   /// the name of the setting sales.partial_delivery
   ///
@@ -112106,11 +112142,35 @@ abstract class AppLocalizations {
   /// **'Own price (optional)'**
   String get stockVariantPrice;
 
-  /// #4169 the stock editors: a label or message
+  /// Button above the list of combinations: the empty lines get the first barcode counted up by one each
   ///
   /// In en, this message translates to:
-  /// **'Add a variant'**
-  String get stockVariantsAdd;
+  /// **'Number the barcodes'**
+  String get stockVariantsFillCodes;
+
+  /// Button above the list of combinations: the first price is taken for the empty lines below it
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in price below'**
+  String get stockVariantsFillPrices;
+
+  /// Said after a column of the list of combinations was filled down
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One line was filled in.} other{{count} lines were filled in.}}'**
+  String stockVariantsFilled(int count);
+
+  /// Before the codes a combination of sizes and colours has beside the one in its line
+  ///
+  /// In en, this message translates to:
+  /// **'Further codes'**
+  String get stockVariantsFurther;
+
+  /// Under a stored combination of sizes and colours whose tick was taken away
+  ///
+  /// In en, this message translates to:
+  /// **'Is switched off when you save, not deleted. Its stock and its documents stay.'**
+  String get stockVariantsGoesOff;
 
   /// #4169 the stock editors: a label or message
   ///
@@ -112118,11 +112178,89 @@ abstract class AppLocalizations {
   /// **'A variant is one value of each dimension, such as red and size M. Stock is kept per variant.'**
   String get stockVariantsHint;
 
+  /// Button below the list of combinations: shows the next lines
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Show one more line} other{Show {count} more lines}}'**
+  String stockVariantsMore(int count);
+
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
   /// **'Add a dimension, such as colour or size, first.'**
   String get stockVariantsNoDimensions;
+
+  /// Said when an item is saved in sizes or colours and no combination is ticked
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one value and tick at least one combination.'**
+  String get stockVariantsNone;
+
+  /// Said when a column of the list of combinations could not be filled down, because no value is typed or no line below is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was filled in. Type a value into the first ticked line; the empty lines below take it.'**
+  String get stockVariantsNothingToFill;
+
+  /// Under a stored combination of sizes and colours that is not in use
+  ///
+  /// In en, this message translates to:
+  /// **'Switched off, not deleted'**
+  String get stockVariantsOff;
+
+  /// Button above the list of combinations: a column of barcodes copied from a spreadsheet is pasted into the ticked lines
+  ///
+  /// In en, this message translates to:
+  /// **'Paste barcodes'**
+  String get stockVariantsPasteCodes;
+
+  /// Said when paste is pressed above the list of combinations and nothing was copied
+  ///
+  /// In en, this message translates to:
+  /// **'There is no text to paste. Copy the column in your spreadsheet first.'**
+  String get stockVariantsPasteEmpty;
+
+  /// Follows how many lines were pasted: the pasted lines beyond the end of the list, which were not taken; lines names the first of them
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{The list was too short for one more line: {lines}.} other{The list was too short for {count} more lines: {lines}.}}'**
+  String stockVariantsPasteLeft(int count, String lines);
+
+  /// Button above the list of combinations: a column of prices copied from a spreadsheet is pasted into the ticked lines
+  ///
+  /// In en, this message translates to:
+  /// **'Paste prices'**
+  String get stockVariantsPastePrices;
+
+  /// Follows how many lines were pasted: fewer lines were pasted than the list has
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One ticked line got nothing.} other{{count} ticked lines got nothing.}}'**
+  String stockVariantsPasteShort(int count);
+
+  /// Follows how many lines were pasted: the pasted table had more than two columns
+  ///
+  /// In en, this message translates to:
+  /// **'Only the first two columns were taken, as price and barcode.'**
+  String get stockVariantsPasteWide;
+
+  /// Said after lines were pasted into the list of combinations
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One line was pasted.} other{{count} lines were pasted.}}'**
+  String stockVariantsPasted(int count);
+
+  /// Above the list of combinations of sizes and colours in the form of an item: how many are ticked, of how many; both arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Ticked: {ticked} of {all}. Only the ticked combinations are made.'**
+  String stockVariantsTicked(String ticked, String all);
+
+  /// Said in the form of an item before anything is sent, when the chosen sizes and colours have more combinations than an item can have; both numbers arrive formatted, and the first is always above the second
+  ///
+  /// In en, this message translates to:
+  /// **'These would be {combinations} combinations. An item can have {max} at most. Choose fewer values, or make two items, for example one for each cloth.'**
+  String stockVariantsTooMany(String combinations, String max);
 
   /// #4161 when a movement happened
   ///
@@ -113857,6 +113995,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Letters'**
   String get symbolTitle;
+
+  /// The page and the banner of the chosen date of a test business: Set this date
+  ///
+  /// In en, this message translates to:
+  /// **'Set this date'**
+  String get systemDateApply;
+
+  /// The page and the banner of the chosen date of a test business: Chosen date: {moment} · {zone}
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen date: {moment} · {zone}'**
+  String systemDateBanner(String moment, String zone);
+
+  /// The page and the banner of the chosen date of a test business: Change
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get systemDateChange;
+
+  /// The page and the banner of the chosen date of a test business: Changes of the date
+  ///
+  /// In en, this message translates to:
+  /// **'Changes of the date'**
+  String get systemDateChanges;
+
+  /// The page and the banner of the chosen date of a test business: Code for support: {code}
+  ///
+  /// In en, this message translates to:
+  /// **'Code for support: {code}'**
+  String systemDateCode(String code);
+
+  /// The page and the banner of the chosen date of a test business: Begin the day
+  ///
+  /// In en, this message translates to:
+  /// **'Begin the day'**
+  String get systemDateDayItself;
+
+  /// The page and the banner of the chosen date of a test business: Days and their jobs
+  ///
+  /// In en, this message translates to:
+  /// **'Days and their jobs'**
+  String get systemDateDays;
+
+  /// The page and the banner of the chosen date of a test business: {count, plural, =0{Done, nothing was due} one{Done, one made} other{Done, {count} made}}
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Done, nothing was due} one{Done, one made} other{Done, {count} made}}'**
+  String systemDateDone(int count);
+
+  /// The page and the banner of the chosen date of a test business: Stopped
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped'**
+  String get systemDateFailed;
+
+  /// The page and the banner of the chosen date of a test business: The first time
+  ///
+  /// In en, this message translates to:
+  /// **'The first time'**
+  String get systemDateFirstHour;
+
+  /// The page and the banner of the chosen date of a test business: Go on
+  ///
+  /// In en, this message translates to:
+  /// **'Go on'**
+  String get systemDateGoOn;
+
+  /// The page and the banner of the chosen date of a test business: Date in force
+  ///
+  /// In en, this message translates to:
+  /// **'Date in force'**
+  String get systemDateInForce;
+
+  /// The page and the banner of the chosen date of a test business: Everything in this test business then happens on the day you choose, for everybody who works in it: bookings, bills, the till and the jobs of each day. No other business changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in this test business then happens on the day you choose, for everybody who works in it: bookings, bills, the till and the jobs of each day. No other business changes.'**
+  String get systemDateIntro;
+
+  /// The page and the banner of the chosen date of a test business: This business has real time.
+  ///
+  /// In en, this message translates to:
+  /// **'This business has real time.'**
+  String get systemDateIsReal;
+
+  /// The page and the banner of the chosen date of a test business: The date of this business was changed. Look again at what you have open, then save it. What you typed is still there.
+  ///
+  /// In en, this message translates to:
+  /// **'The date of this business is now {moment}. Look again at what you have open, then save it. What you typed is still there.'**
+  String systemDateLookAgain(String moment);
+
+  /// The page and the banner of the chosen date of a test business: I have looked
+  ///
+  /// In en, this message translates to:
+  /// **'I have looked'**
+  String get systemDateLooked;
+
+  /// The page and the banner of the chosen date of a test business: New date
+  ///
+  /// In en, this message translates to:
+  /// **'New date'**
+  String get systemDateNew;
+
+  /// The page and the banner of the chosen date of a test business: Next day
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get systemDateNextDay;
+
+  /// The page and the banner of the chosen date of a test business: Start of next month
+  ///
+  /// In en, this message translates to:
+  /// **'Start of next month'**
+  String get systemDateNextMonth;
+
+  /// The page and the banner of the chosen date of a test business: The date was never changed.
+  ///
+  /// In en, this message translates to:
+  /// **'The date was never changed.'**
+  String get systemDateNoChanges;
+
+  /// The page and the banner of the chosen date of a test business: No day has been run yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No day has been run yet.'**
+  String get systemDateNoDays;
+
+  /// The page and the banner of the chosen date of a test business: This business has real time, and no date can be chosen for it.
+  ///
+  /// In en, this message translates to:
+  /// **'This business has real time, and no date can be chosen for it.'**
+  String get systemDateNone;
+
+  /// The page and the banner of the chosen date of a test business: Only the owner of this business chooses its date.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner of this business chooses its date.'**
+  String get systemDateNotOwner;
+
+  /// The page and the banner of the chosen date of a test business: An earlier run
+  ///
+  /// In en, this message translates to:
+  /// **'An earlier run'**
+  String get systemDateOlder;
+
+  /// The page and the banner of the chosen date of a test business: Date and time of this test business
+  ///
+  /// In en, this message translates to:
+  /// **'Date and time of this test business'**
+  String get systemDatePageTitle;
+
+  /// The page and the banner of the chosen date of a test business: Day {done} of {total}
+  ///
+  /// In en, this message translates to:
+  /// **'Day {done} of {total}'**
+  String systemDateProgress(String done, String total);
+
+  /// The page and the banner of the chosen date of a test business: Real time: {moment}
+  ///
+  /// In en, this message translates to:
+  /// **'Real time: {moment}'**
+  String systemDateReal(String moment);
+
+  /// The page and the banner of the chosen date of a test business: Real time
+  ///
+  /// In en, this message translates to:
+  /// **'Real time'**
+  String get systemDateRealWord;
+
+  /// The page and the banner of the chosen date of a test business: Back to real time
+  ///
+  /// In en, this message translates to:
+  /// **'Back to real time'**
+  String get systemDateReset;
+
+  /// The page and the banner of the chosen date of a test business: Choose the day it stands on, or go back to real time
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the day it stands on, or go back to real time'**
+  String get systemDateRowHint;
+
+  /// The page and the banner of the chosen date of a test business: Runs on from there
+  ///
+  /// In en, this message translates to:
+  /// **'Runs on from there'**
+  String get systemDateRunsOn;
+
+  /// The page and the banner of the chosen date of a test business: Off: the time stands still until you change it.
+  ///
+  /// In en, this message translates to:
+  /// **'Off: the time stands still until you change it.'**
+  String get systemDateRunsOnHint;
+
+  /// The page and the banner of the chosen date of a test business: The second time
+  ///
+  /// In en, this message translates to:
+  /// **'The second time'**
+  String get systemDateSecondHour;
+
+  /// The page and the banner of the chosen date of a test business: Stop after this day
+  ///
+  /// In en, this message translates to:
+  /// **'Stop after this day'**
+  String get systemDateStop;
+
+  /// The page and the banner of the chosen date of a test business: {day} could not be finished. This job stopped: {job}. The business stands on the day before and nothing of that day was kept. Repair the cause, then try the day again.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} could not be finished. This job stopped: {job}. The business stands on the day before and nothing of that day was kept. Repair the cause, then try the day again.'**
+  String systemDateStopped(String day, String job);
+
+  /// The page and the banner of the chosen date of a test business: Undone with the day
+  ///
+  /// In en, this message translates to:
+  /// **'Undone with the day'**
+  String get systemDateTakenBack;
+
+  /// The page and the banner of the chosen date of a test business: Try the day again
+  ///
+  /// In en, this message translates to:
+  /// **'Try the day again'**
+  String get systemDateTryDay;
+
+  /// The page and the banner of the chosen date of a test business: The date of this test business could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'The date of this test business is not known yet. Nothing is saved until it is.'**
+  String get systemDateUnread;
+
+  /// The page and the banner of the chosen date of a test business: {count, plural, one{one day waits} other{{count} days wait}}
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{one day waits} other{{count} days wait}}'**
+  String systemDateWaiting(int count);
+
+  /// The page and the banner of the chosen date of a test business: Changed on {moment}, real time
+  ///
+  /// In en, this message translates to:
+  /// **'Changed on {moment}, real time'**
+  String systemDateWasChanged(String moment);
+
+  /// The page and the banner of the chosen date of a test business: What will happen
+  ///
+  /// In en, this message translates to:
+  /// **'What will happen'**
+  String get systemDateWill;
+
+  /// The page and the banner of the chosen date of a test business: {count, plural, one{One day is run} other{{count} days are run}}, each with its jobs: {jobs}.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One day is run} other{{count} days are run}}, each with its jobs: {jobs}.'**
+  String systemDateWillDays(int count, String jobs);
+
+  /// The page and the banner of the chosen date of a test business: When you go back, bills and bookings keep the date they have.
+  ///
+  /// In en, this message translates to:
+  /// **'When you go back, bills and bookings keep the date they have.'**
+  String get systemDateWillKeep;
+
+  /// The page and the banner of the chosen date of a test business: No day is run, and nothing is made.
+  ///
+  /// In en, this message translates to:
+  /// **'No day is run, and nothing is made.'**
+  String get systemDateWillNone;
+
+  /// The page and the banner of the chosen date of a test business: The business stays a test business for good. To begin for real, create a new one.
+  ///
+  /// In en, this message translates to:
+  /// **'The business stays a test business for good. To begin for real, create a new one.'**
+  String get systemDateWillStay;
 
   /// Bottom-navigation label for the reservations calendar tab
   ///
@@ -121101,6 +121509,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The device clock was ahead.'**
   String get tillOfflineReasonClock;
+
+  /// Why the server refused an offline sale of a test business: its chosen date was set back after the sale
+  ///
+  /// In en, this message translates to:
+  /// **'The date of this business was set back after the sale.'**
+  String get tillOfflineReasonDateSetBack;
 
   /// #4373 why the server refused an offline sale: Item
   ///

@@ -164,7 +164,7 @@ begin
        to_char(v_line.value_date, 'YYYY-MM'), v_line.value_date)
     returning id into v_ledger;
     update public.bank_statement_lines
-       set payment_ledger_id = v_ledger, matched_by_member_id = v_me, matched_at = now()
+       set payment_ledger_id = v_ledger, matched_by_member_id = v_me, matched_at = public.business_now(v_ws)
      where id = p_line_id
     returning * into v_line;
     v_whole := true;
@@ -209,7 +209,7 @@ begin
       returning id into v_ledger;
       if v_line.payment_ledger_id is null then
         update public.bank_statement_lines
-           set payment_ledger_id = v_ledger, matched_by_member_id = v_me, matched_at = now()
+           set payment_ledger_id = v_ledger, matched_by_member_id = v_me, matched_at = public.business_now(v_ws)
          where id = p_line_id
         returning * into v_line;
       else
@@ -251,7 +251,7 @@ begin
                       where k.line_id = p_line_id and k.kind = 'declared' and k.payment_ledger_id = v_ledger
                         and not exists (select 1 from public.bank_line_unlinks u where u.link_id = k.id)) then
     update public.bank_statement_lines
-       set invoice_id = v_last, matched_by_member_id = v_me, matched_at = now()
+       set invoice_id = v_last, matched_by_member_id = v_me, matched_at = public.business_now(v_ws)
      where id = p_line_id;
   end if;
   select * into v_line from public.bank_statement_lines where id = p_line_id;

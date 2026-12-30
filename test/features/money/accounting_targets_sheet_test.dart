@@ -74,7 +74,7 @@ Future<void> _open(
       bookChartProvider.overrideWith((ref) async => (accounts: _accounts, mappings: _chartMappings)),
       vatRatesProvider.overrideWith((ref) async => _rates),
       suppliersProvider('ws-1').overrideWith((ref) async => const [Supplier(id: _supplierId, number: '1', name: 'Papeterie Lemaire')]),
-      clockProvider.overrideWithValue(FixedClock(_today)),
+      clockProvider.overrideWithValue(FixedClock(_today)), realClockProvider.overrideWithValue(FixedClock(_today)),
       testReadyWorkspaceContext(),
     ],
     child: const MaterialApp(

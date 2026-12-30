@@ -3,7 +3,7 @@
 -- person. The orders with other servers: every waiting one is in the list, the oldest first, and a document has its status
 -- however old it is. Each also after the right is taken away. Rolled back.
 begin;
-select plan(33);
+select plan(35);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00005757' || lpad(n::text, 4, '0'))::uuid;
@@ -105,7 +105,7 @@ insert into lists values
 create temp table counted (kind text references lists(kind), person int, rights text[]);
 insert into counted values
   ('requests', 3, '{viewFinances}'), ('joins', 3, '{manageMembers}'), ('links', 3, '{manageMembers}'),
-  ('invoices', 2, '{manageIntegrations,viewFinances}'), ('orders', 2, '{issueInvoices}'),
+  ('invoices', 2, '{approveExpenses,viewFinances}'), ('orders', 2, '{issueInvoices}'),
   ('other_servers.agree', 3, '{managePurchases}'), ('other_servers.agree', 3, '{manageBillingCustomers}'),
   ('other_servers.messages', 2, '{managePurchases}'), ('other_servers.messages', 2, '{manageBillingCustomers}'),
   ('other_servers.orders', 2, '{managePurchases}'), ('other_servers.orders', 2, '{issueInvoices}');
@@ -151,6 +151,42 @@ begin
 end $do$;
 select is((select string_agg(rights || ' ' || person || ' ' || kind || ' ' || said, '; ' order by rights, person, kind) from alone where split_part(said, ' ', 1) <> split_part(said, ' ', 2)), null,
           'no right alone counts something its list does not show');
+
+-- ── a received invoice file: counted in Me, shown under What needs you, and decided, by the same people ─────────────
+-- what What needs you counts of received invoices for person n
+create function pg_temp.needs(n int) returns int language sql as $f$
+  select coalesce(sum((p.value ->> 'count')::int), 0)::int
+    from jsonb_each(pg_temp.run_as(n, format('select (public.workspace_waiting_v1(%L, array[''eInvoiceInbox'', ''linkedInvoices'']) -> ''figures'')::text', pg_temp.u(101)))::jsonb) p;
+$f$;
+-- whether person n may decide about the file: the refusal without a reason comes after the question of the right
+create function pg_temp.may_decide(n int) returns boolean language plpgsql as $f$
+declare v text := 'decided'; v_file uuid := (select id from public.einvoice_inbox where workspace_id = pg_temp.u(101));
+begin
+  perform set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(n), 'role', 'authenticated', 'aal', 'aal2')::text, true);
+  begin
+    perform public.reject_einvoice(v_file, '');
+  exception when others then
+    v := sqlerrm;
+  end;
+  perform set_config('request.jwt.claims', '', true);
+  return v like '%needs a reason%' and pg_temp.run_as(n, format('select public.einvoice_inbox_entry_v1(%L)::text', v_file)) not like 'ERR %';
+end $f$;
+create temp table files (rights text, me int, needs int, decides boolean);
+do $do$
+declare a text[]; b text[]; c text[];
+begin
+  foreach a slice 1 in array array[['approveExpenses'], ['']] loop
+    foreach b slice 1 in array array[['viewFinances'], ['']] loop
+      foreach c slice 1 in array array[['manageIntegrations'], ['']] loop
+        perform pg_temp.may(variadic array_remove(a || b || c, ''));
+        insert into files values (array_to_string(array_remove(a || b || c, ''), '+'), coalesce(pg_temp.n_of(2, 'invoices'), 0), pg_temp.needs(2), pg_temp.may_decide(2));
+      end loop;
+    end loop;
+  end loop;
+end $do$;
+select is((select string_agg(format('%s: %s %s %s', rights, me, needs, decides), '; ' order by rights collate "C") from files where not (me = needs and (me = 1) = decides)), null,
+          'with each of the three rights, alone and together, the file is counted for whom it is shown and who decides about it');
+select is((select string_agg(rights, '; ' order by rights collate "C") from files where me = 1), 'approveExpenses+viewFinances; approveExpenses+viewFinances+manageIntegrations', 'who approves expenses and sees the finances; the connections to other systems change nothing');
 
 -- ── orders with other servers: who answers them ─────────────────────────────────────────────────────────────────────
 do $do$ begin perform pg_temp.may('issueInvoices'); end $do$;

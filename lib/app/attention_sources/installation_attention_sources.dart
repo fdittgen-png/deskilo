@@ -67,7 +67,7 @@ final _assistantAccessAttention = AttentionSource(
   ],
   lines: (ref) async {
     // The clock is watched before the first await, as every watch should be.
-    final now = ref.watch(clockProvider).now();
+    final now = ref.watch(realClockProvider).now();
     final scope = await ref.watch(currentMcpContextProvider.future);
     if (scope == null) return const [];
     final (status, capabilities) = await (

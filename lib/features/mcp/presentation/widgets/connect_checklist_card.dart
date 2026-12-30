@@ -48,7 +48,7 @@ class ConnectChecklistCard extends ConsumerWidget {
     final manages = ref
         .watch(myPermissionsProvider)
         .contains(WorkspacePermission.manageIntegrations);
-    final now = ref.watch(clockProvider).now();
+    final now = ref.watch(realClockProvider).now();
     return status.when(
       loading: () => const LoadingView(),
       error: (e, _) => ReadFailureBanner(

@@ -71,6 +71,7 @@ class StockItemFormDraft {
         );
         uses!.group?.saysReorder = () => uses!.isOn(StockItemUse.keep) && reorder.sites.isNotEmpty;
       }
+      uses!.itemPrice = () => fields.text(StockItemFormField.price);
       final group = uses?.group;
       if (group != null) _followGroup(group);
       final pricing = this.pricing = StockItemPriceDraft(
@@ -393,7 +394,7 @@ class StockItemFormDraft {
     if (e is! StockConfigRefused) return null;
     final barcode = fields.text(StockItemFormField.barcode).trim().isNotEmpty;
     if (part != null) {
-      if (uses?.placeOf(part, e.field, barcode: barcode) case final place?) return place;
+      if (uses?.placeOf(part, e.at ?? e.field, barcode: barcode) case final place?) return place;
     }
     if (e.reason == StockRefusal.priceMissing) return StockItemFormField.price;
     if (e.reason != StockRefusal.codeDuplicate) return null;

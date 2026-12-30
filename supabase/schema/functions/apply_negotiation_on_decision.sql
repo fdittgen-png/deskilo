@@ -17,7 +17,7 @@ begin
   if new.status = 'confirmed' then
     update public.price_negotiations set status = 'superseded'
      where member_id = new.subject_member_id and status = 'active';
-    update public.price_negotiations set status = 'active', decided_at = now()
+    update public.price_negotiations set status = 'active', decided_at = public.business_now(new.workspace_id)
      where event_id = new.id and status = 'pending'
      returning * into v_deal;
     -- #744 — the occupation is part of the deal: applied on validation,
@@ -53,7 +53,7 @@ begin
       end if;
     end if;
   elsif new.status in ('rejected', 'expired', 'withdrawn') then
-    update public.price_negotiations set status = 'rejected', decided_at = now()
+    update public.price_negotiations set status = 'rejected', decided_at = public.business_now(new.workspace_id)
      where event_id = new.id and status = 'pending';
   end if;
   return new;

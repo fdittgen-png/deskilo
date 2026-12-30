@@ -20080,6 +20080,7 @@
   "meDataWorkspacesEmpty": "Il Suo account non nomina ancora alcuna attività.",
   "meDataWorkspacesScope": "Ogni attività esporta ciò che conserva su di Lei — iscrizione, prenotazioni, conto e fatture — dal proprio server, un file per attività. La parte del Suo account personale è qui sopra.",
   "meDataWorkspacesTitle": "I Suoi dati in ogni attività",
+  "meDateThere": "Data lì: {date}",
   "meDemoSessionBadgeHint": "Sta esplorando un’attività dimostrativa. Nulla di tutto questo lascia questo dispositivo.",
   "meDockHello": "Ciao {name}",
   "meDockHelloNoName": "Ciao!",
@@ -22543,6 +22544,7 @@
   "otherOrderCheckCancelled": "Questo ordine era confermato e poi è stato annullato qui. L'altra azienda non lo viene a sapere da sola: la avvisi.",
   "otherOrderCheckCurrency": "Il fornitore accetta ordini in un'altra valuta. Cambi la valuta, oppure invii l'ordine in altro modo.",
   "otherOrderCheckEnded": "Il collegamento è terminato mentre l'ordine era in viaggio. Chieda all'altra azienda se ha l'ordine prima di inviare di nuovo.",
+  "otherOrderCheckEnough": "Il fornitore non accetta altri ordini finché non ha risposto ad alcuni di quelli in attesa. Può inviare questo di nuovo più tardi.",
   "otherOrderCheckLines": "L'altro server accetta meno righe per ordine. Lo divida in più ordini.",
   "otherOrderCheckMessage": "L'altro server non ha potuto leggere il messaggio. Chieda ai due gestori di confrontare le versioni e intanto chiarisca l'ordine con l'altra azienda.",
   "otherOrderCheckNotTaken": "L'altra azienda al momento non accetta ordini da altri server. Chieda di attivarlo, oppure invii l'ordine in altro modo.",
@@ -30319,6 +30321,10 @@
   "searchWordsFunctionStockReorder": "scorta minima, esaurito, rifornire",
   "searchWordsFunctionSubscriptionInvoices": "ricorrente, ogni mese, mensile",
   "searchWordsFunctionSupplyExpenses": "scontrino, ricevuta, rimborso",
+  "searchWordsFunctionSystemDate": "un altro giorno, cambiare la data, regolare l’orologio, viaggio nel tempo, simulare un mese, provare il mese prossimo, fine mese, fine anno, far passare i giorni, oggi è",
+  "@searchWordsFunctionSystemDate": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the date and time of a test business; words a person would type, not a translation"
+  },
   "searchWordsFunctionWorkingHours": "orari di apertura, aperto, chiuso",
   "searchWordsFunctionWorkspaceBranding": "logo, aspetto, grafica",
   "searchWordsMemberTime": "foglio ore, ore lavorate, registrare ore, le mie ore, cronometro, timer, avviare e fermare, prenotare una sala per un progetto, collegare una prenotazione",
@@ -30355,6 +30361,7 @@
   "searchWordsSettingSalesDefaultDeliveryMode": "ritiro in negozio, ritirare, spedizione",
   "searchWordsSettingSalesDeliveryCharges": "spese di spedizione, trasporto, corriere",
   "searchWordsSettingSalesMaxOrderDiscountPercent": "riduzione, ribasso, abbuono",
+  "searchWordsSettingSalesOpenOrdersPerConnection": "limite di ordini, troppi ordini, ordini da altri server, ordini senza risposta",
   "searchWordsSettingSalesPartialDelivery": "consegna parziale, resto dopo, arretrato",
   "searchWordsSettingSecurityBadgeLockoutFailures": "pin sbagliato, codice errato, bloccato",
   "searchWordsSettingSecurityBadgePinMinLength": "password, codice segreto",
@@ -32414,6 +32421,7 @@
   "@settingHintSalesMaxOrderDiscount": {
     "description": "what the setting sales.max_order_discount_percent does"
   },
+  "settingHintSalesOpenOrdersPerConnection": "Quanti ordini di un cliente su un altro server possono attendere la Sua risposta nello stesso momento. Quando attendono in tanti, il successivo non viene accettato; il cliente legge perché e può inviarlo di nuovo più tardi. Un numero più basso lascia come sono gli ordini in attesa.",
   "settingHintSalesPartialDelivery": "Disattivato: un ordine parte in una sola consegna con tutto ciò che resta, salvo che il gruppo di clienti, il cliente, l’ordine o una riga dicano altro.",
   "settingHintSecurityBadgeIdentifyPerSourceLimit": "Quante letture possono venire da un luogo nel periodo di blocco prima che la lettura chieda di attendere. Il limite può solo essere ridotto.",
   "settingHintSecurityBadgeIdentifyPerTagLimit": "Quante volte un badge può essere letto nel periodo di blocco prima che la lettura chieda di attendere. Il limite può solo essere ridotto.",
@@ -32830,6 +32838,7 @@
   "@settingLabelSalesMaxOrderDiscount": {
     "description": "the name of the setting sales.max_order_discount_percent"
   },
+  "settingLabelSalesOpenOrdersPerConnection": "Ordini in attesa per collegamento",
   "settingLabelSalesPartialDelivery": "Consegnare gli ordini in più volte",
   "settingLabelSecurityBadgeIdentifyPerSourceLimit": "Letture da un luogo",
   "settingLabelSecurityBadgeIdentifyPerTagLimit": "Letture di un badge",
@@ -36725,18 +36734,32 @@
   "@stockVariantPrice": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockVariantsAdd": "Aggiungere una variante",
-  "@stockVariantsAdd": {
-    "description": "#4169 the stock editors: a label or message"
-  },
+  "stockVariantsFillCodes": "Numera i codici a barre",
+  "stockVariantsFillPrices": "Copia il prezzo in basso",
+  "stockVariantsFilled": "{count, plural, one{È stata compilata una riga.} other{Sono state compilate {count} righe.}}",
+  "stockVariantsFurther": "Altri codici",
+  "stockVariantsGoesOff": "Viene disattivata al salvataggio, non eliminata. Le sue scorte e i suoi documenti restano.",
   "stockVariantsHint": "Una variante è un valore per ciascuna dimensione, ad esempio rosso e taglia M. La giacenza è tenuta per variante.",
   "@stockVariantsHint": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockVariantsMore": "{count, plural, one{Mostra un’altra riga} other{Mostra altre {count} righe}}",
   "stockVariantsNoDimensions": "Aggiungere prima una dimensione, come il colore o la taglia.",
   "@stockVariantsNoDimensions": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockVariantsNone": "Scelga almeno un valore e spunti almeno una combinazione.",
+  "stockVariantsNothingToFill": "Non è stato compilato nulla. Scriva un valore nella prima riga spuntata; le righe vuote sotto lo riprendono.",
+  "stockVariantsOff": "Disattivata, non eliminata",
+  "stockVariantsPasteCodes": "Incolla i codici a barre",
+  "stockVariantsPasteEmpty": "Non c’è testo da incollare. Copi prima la colonna nel suo foglio di calcolo.",
+  "stockVariantsPasteLeft": "{count, plural, one{L’elenco era troppo corto per un’altra riga: {lines}.} other{L’elenco era troppo corto per altre {count} righe: {lines}.}}",
+  "stockVariantsPastePrices": "Incolla i prezzi",
+  "stockVariantsPasteShort": "{count, plural, one{Una riga spuntata non ha ricevuto nulla.} other{{count} righe spuntate non hanno ricevuto nulla.}}",
+  "stockVariantsPasteWide": "Sono state riprese solo le prime due colonne, come prezzo e codice a barre.",
+  "stockVariantsPasted": "{count, plural, one{È stata incollata una riga.} other{Sono state incollate {count} righe.}}",
+  "stockVariantsTicked": "Spuntate: {ticked} su {all}. Vengono create solo le combinazioni spuntate.",
+  "stockVariantsTooMany": "Sarebbero {combinations} combinazioni. Un articolo può averne al massimo {max}. Scelga meno valori, oppure crei due articoli, per esempio uno per tessuto.",
   "stockWhenLabel": "Quando",
   "stockWhereIsAway": "Uscito o venuto dall'esterno",
   "stockWhereIsCameIn": "{quantity} entrato/i",
@@ -37555,6 +37578,51 @@
   "@symbolTitle": {
     "description": "workspace symbol"
   },
+  "systemDateApply": "Imposta questa data",
+  "systemDateBanner": "Data scelta: {moment} · {zone}",
+  "systemDateChange": "Cambia",
+  "systemDateChanges": "Modifiche della data",
+  "systemDateCode": "Codice per l’assistenza: {code}",
+  "systemDateDayItself": "Iniziare il giorno",
+  "systemDateDays": "Giorni e i loro lavori",
+  "systemDateDone": "{count, plural, =0{Fatto, nulla era dovuto} one{Fatto, uno creato} other{Fatto, {count} creati}}",
+  "systemDateFailed": "Fermato",
+  "systemDateFirstHour": "La prima volta",
+  "systemDateGoOn": "Continua",
+  "systemDateInForce": "Data in vigore",
+  "systemDateIntro": "Tutto in questa azienda di prova avviene allora nel giorno che sceglie, per tutti quelli che ci lavorano: prenotazioni, fatture, cassa e lavori di ogni giorno. Nessun’altra azienda cambia.",
+  "systemDateIsReal": "Questa azienda ha l’ora reale.",
+  "systemDateLookAgain": "La data di questa azienda è ora {moment}. Riguardi ciò che è aperto, poi salvi. Quello che ha scritto è ancora lì.",
+  "systemDateLooked": "Ho controllato",
+  "systemDateNew": "Nuova data",
+  "systemDateNextDay": "Giorno dopo",
+  "systemDateNextMonth": "Inizio del mese dopo",
+  "systemDateNoChanges": "La data non è mai stata cambiata.",
+  "systemDateNoDays": "Nessun giorno è ancora stato percorso.",
+  "systemDateNone": "Questa azienda ha l’ora reale e per essa non si può scegliere una data.",
+  "systemDateNotOwner": "Solo il titolare di questa azienda ne sceglie la data.",
+  "systemDateOlder": "Un passaggio precedente",
+  "systemDatePageTitle": "Data e ora di questa azienda di prova",
+  "systemDateProgress": "Giorno {done} di {total}",
+  "systemDateReal": "Ora reale: {moment}",
+  "systemDateRealWord": "Ora reale",
+  "systemDateReset": "Torna all’ora reale",
+  "systemDateRowHint": "Scelga il giorno in cui si trova o torni all’ora reale",
+  "systemDateRunsOn": "Prosegue da lì",
+  "systemDateRunsOnHint": "Disattivato: l’ora resta ferma finché non la cambia.",
+  "systemDateSecondHour": "La seconda volta",
+  "systemDateStop": "Ferma dopo questo giorno",
+  "systemDateStopped": "Il {day} non si è potuto finire. Questo lavoro si è fermato: {job}. L’azienda si trova al giorno prima e nulla di quel giorno è rimasto. Corregga la causa e riprovi il giorno.",
+  "systemDateTakenBack": "Annullato con il giorno",
+  "systemDateTryDay": "Riprova il giorno",
+  "systemDateUnread": "La data di questa azienda di prova non è ancora nota. Fino ad allora non si salva nulla.",
+  "systemDateWaiting": "{count, plural, one{un giorno in attesa} other{{count} giorni in attesa}}",
+  "systemDateWasChanged": "Cambiata il {moment}, ora reale",
+  "systemDateWill": "Che cosa succederà",
+  "systemDateWillDays": "{count, plural, one{Viene percorso un giorno} other{Vengono percorsi {count} giorni}}, ciascuno con i suoi lavori: {jobs}.",
+  "systemDateWillKeep": "Quando torna indietro, fatture e prenotazioni mantengono la loro data.",
+  "systemDateWillNone": "Nessun giorno viene percorso e non si crea nulla.",
+  "systemDateWillStay": "L’azienda resta un’azienda di prova per sempre. Per cominciare davvero, ne crei una nuova.",
   "tabCalendar": "Calendario",
   "tabEvents": "Eventi",
   "tabMoney": "Le mie finanze",
@@ -39570,6 +39638,7 @@
   "@tillOfflineReasonClock": {
     "description": "#4373 why the server refused an offline sale: Clock"
   },
+  "tillOfflineReasonDateSetBack": "La data di questa attività è stata riportata indietro dopo la vendita.",
   "tillOfflineReasonItem": "L'articolo non è più in vendita.",
   "@tillOfflineReasonItem": {
     "description": "#4373 why the server refused an offline sale: Item"

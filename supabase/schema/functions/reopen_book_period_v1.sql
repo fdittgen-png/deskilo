@@ -17,7 +17,7 @@ begin
   if p.id is null then raise exception 'unknown period'; end if;
   if p.reopened_at is not null then raise exception 'this period is already reopened'; end if;
   update public.book_periods
-     set reopened_at = now(), reopened_by_member_id = v_me, reopen_reason = left(v_reason, 300)
+     set reopened_at = public.business_now(p_workspace_id), reopened_by_member_id = v_me, reopen_reason = left(v_reason, 300)
    where id = p.id returning * into p;
   return public.book_period_json(p);
 end;

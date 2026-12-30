@@ -51538,6 +51538,15 @@
   "@meDataWorkspacesTitle": {
     "description": "#2557 C3 the per-workspace export card title."
   },
+  "meDateThere": "Date there: {date}",
+  "@meDateThere": {
+    "description": "Me: on a line of a test business that stands on a chosen date, that date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "meDemoSessionBadgeHint": "You are exploring a demonstration business. Nothing here leaves this device.",
   "@meDemoSessionBadgeHint": {
     "description": "Me, a business card: hint of the badge on a demonstration business (#3555: Me says business; the workspace screens keep demoSessionBadgeHint)"
@@ -59296,6 +59305,10 @@
   "otherOrderCheckEnded": "The connection ended while the order was under way. Ask the other business whether they have the order before anything is sent again.",
   "@otherOrderCheckEnded": {
     "description": "please check: the connection ended"
+  },
+  "otherOrderCheckEnough": "The supplier takes no further order until some of the open ones are answered. You can send this one again later.",
+  "@otherOrderCheckEnough": {
+    "description": "please check: as many orders wait at the supplier as it takes at one time"
   },
   "otherOrderCheckLines": "The other server takes fewer lines in one order. Split it into several orders.",
   "@otherOrderCheckLines": {
@@ -79487,6 +79500,10 @@
   "@searchWordsFunctionSupplyExpenses": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Supplies from expenses\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionSystemDate": "another day, change the date, set the clock, time travel, simulate a month, try out next month, month end, year end, run days, today is",
+  "@searchWordsFunctionSystemDate": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the date and time of a test business; words a person would type, not a translation"
+  },
   "searchWordsFunctionWorkingHours": "opening hours, closed",
   "@searchWordsFunctionWorkingHours": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Working hours\"; words a person would type, not a translation"
@@ -79618,6 +79635,10 @@
   "searchWordsSettingSalesMaxOrderDiscountPercent": "rebate, price reduction",
   "@searchWordsSettingSalesMaxOrderDiscountPercent": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Largest discount on an order (%)\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingSalesOpenOrdersPerConnection": "order limit, too many orders, orders from other servers, unanswered orders",
+  "@searchWordsSettingSalesOpenOrdersPerConnection": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Open orders per connection\"; words a person would type, not a translation"
   },
   "searchWordsSettingSalesPartialDelivery": "back order, rest later",
   "@searchWordsSettingSalesPartialDelivery": {
@@ -85494,6 +85515,10 @@
   "@settingHintSalesMaxOrderDiscount": {
     "description": "what the setting sales.max_order_discount_percent does"
   },
+  "settingHintSalesOpenOrdersPerConnection": "How many orders of one customer on another server may wait for your answer at the same time. When as many wait, the next one is not taken; the customer reads why and can send it again later. A lower number leaves the orders that wait as they are.",
+  "@settingHintSalesOpenOrdersPerConnection": {
+    "description": "what the setting sales.open_orders_per_connection does"
+  },
   "settingHintSalesPartialDelivery": "Off: an order leaves in one delivery with all that is left of it, unless its customer group, its customer, the order or one of its lines says otherwise.",
   "@settingHintSalesPartialDelivery": {
     "description": "what the setting sales.partial_delivery does"
@@ -86377,6 +86402,10 @@
   "settingLabelSalesMaxOrderDiscount": "Largest discount on an order",
   "@settingLabelSalesMaxOrderDiscount": {
     "description": "the name of the setting sales.max_order_discount_percent"
+  },
+  "settingLabelSalesOpenOrdersPerConnection": "Open orders per connection",
+  "@settingLabelSalesOpenOrdersPerConnection": {
+    "description": "the name of the setting sales.open_orders_per_connection"
   },
   "settingLabelSalesPartialDelivery": "Deliver orders in parts",
   "@settingLabelSalesPartialDelivery": {
@@ -96857,17 +96886,129 @@
   "@stockVariantPrice": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockVariantsAdd": "Add a variant",
-  "@stockVariantsAdd": {
-    "description": "#4169 the stock editors: a label or message"
+  "stockVariantsFillCodes": "Number the barcodes",
+  "@stockVariantsFillCodes": {
+    "description": "Button above the list of combinations: the empty lines get the first barcode counted up by one each"
+  },
+  "stockVariantsFillPrices": "Fill in price below",
+  "@stockVariantsFillPrices": {
+    "description": "Button above the list of combinations: the first price is taken for the empty lines below it"
+  },
+  "stockVariantsFilled": "{count, plural, one{One line was filled in.} other{{count} lines were filled in.}}",
+  "@stockVariantsFilled": {
+    "description": "Said after a column of the list of combinations was filled down",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockVariantsFurther": "Further codes",
+  "@stockVariantsFurther": {
+    "description": "Before the codes a combination of sizes and colours has beside the one in its line"
+  },
+  "stockVariantsGoesOff": "Is switched off when you save, not deleted. Its stock and its documents stay.",
+  "@stockVariantsGoesOff": {
+    "description": "Under a stored combination of sizes and colours whose tick was taken away"
   },
   "stockVariantsHint": "A variant is one value of each dimension, such as red and size M. Stock is kept per variant.",
   "@stockVariantsHint": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockVariantsMore": "{count, plural, one{Show one more line} other{Show {count} more lines}}",
+  "@stockVariantsMore": {
+    "description": "Button below the list of combinations: shows the next lines",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "stockVariantsNoDimensions": "Add a dimension, such as colour or size, first.",
   "@stockVariantsNoDimensions": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockVariantsNone": "Choose at least one value and tick at least one combination.",
+  "@stockVariantsNone": {
+    "description": "Said when an item is saved in sizes or colours and no combination is ticked"
+  },
+  "stockVariantsNothingToFill": "Nothing was filled in. Type a value into the first ticked line; the empty lines below take it.",
+  "@stockVariantsNothingToFill": {
+    "description": "Said when a column of the list of combinations could not be filled down, because no value is typed or no line below is empty"
+  },
+  "stockVariantsOff": "Switched off, not deleted",
+  "@stockVariantsOff": {
+    "description": "Under a stored combination of sizes and colours that is not in use"
+  },
+  "stockVariantsPasteCodes": "Paste barcodes",
+  "@stockVariantsPasteCodes": {
+    "description": "Button above the list of combinations: a column of barcodes copied from a spreadsheet is pasted into the ticked lines"
+  },
+  "stockVariantsPasteEmpty": "There is no text to paste. Copy the column in your spreadsheet first.",
+  "@stockVariantsPasteEmpty": {
+    "description": "Said when paste is pressed above the list of combinations and nothing was copied"
+  },
+  "stockVariantsPasteLeft": "{count, plural, one{The list was too short for one more line: {lines}.} other{The list was too short for {count} more lines: {lines}.}}",
+  "@stockVariantsPasteLeft": {
+    "description": "Follows how many lines were pasted: the pasted lines beyond the end of the list, which were not taken; lines names the first of them",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "lines": {
+        "type": "String"
+      }
+    }
+  },
+  "stockVariantsPastePrices": "Paste prices",
+  "@stockVariantsPastePrices": {
+    "description": "Button above the list of combinations: a column of prices copied from a spreadsheet is pasted into the ticked lines"
+  },
+  "stockVariantsPasteShort": "{count, plural, one{One ticked line got nothing.} other{{count} ticked lines got nothing.}}",
+  "@stockVariantsPasteShort": {
+    "description": "Follows how many lines were pasted: fewer lines were pasted than the list has",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockVariantsPasteWide": "Only the first two columns were taken, as price and barcode.",
+  "@stockVariantsPasteWide": {
+    "description": "Follows how many lines were pasted: the pasted table had more than two columns"
+  },
+  "stockVariantsPasted": "{count, plural, one{One line was pasted.} other{{count} lines were pasted.}}",
+  "@stockVariantsPasted": {
+    "description": "Said after lines were pasted into the list of combinations",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockVariantsTicked": "Ticked: {ticked} of {all}. Only the ticked combinations are made.",
+  "@stockVariantsTicked": {
+    "description": "Above the list of combinations of sizes and colours in the form of an item: how many are ticked, of how many; both arrive formatted",
+    "placeholders": {
+      "ticked": {
+        "type": "String"
+      },
+      "all": {
+        "type": "String"
+      }
+    }
+  },
+  "stockVariantsTooMany": "These would be {combinations} combinations. An item can have {max} at most. Choose fewer values, or make two items, for example one for each cloth.",
+  "@stockVariantsTooMany": {
+    "description": "Said in the form of an item before anything is sent, when the chosen sizes and colours have more combinations than an item can have; both numbers arrive formatted, and the first is always above the second",
+    "placeholders": {
+      "combinations": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
   },
   "stockWhenLabel": "When",
   "@stockWhenLabel": {
@@ -98318,6 +98459,248 @@
   "symbolTitle": "Letters",
   "@symbolTitle": {
     "description": "workspace symbol"
+  },
+  "systemDateApply": "Set this date",
+  "@systemDateApply": {
+    "description": "The page and the banner of the chosen date of a test business: Set this date"
+  },
+  "systemDateBanner": "Chosen date: {moment} · {zone}",
+  "@systemDateBanner": {
+    "description": "The page and the banner of the chosen date of a test business: Chosen date: {moment} · {zone}",
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      },
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "systemDateChange": "Change",
+  "@systemDateChange": {
+    "description": "The page and the banner of the chosen date of a test business: Change"
+  },
+  "systemDateChanges": "Changes of the date",
+  "@systemDateChanges": {
+    "description": "The page and the banner of the chosen date of a test business: Changes of the date"
+  },
+  "systemDateCode": "Code for support: {code}",
+  "@systemDateCode": {
+    "description": "The page and the banner of the chosen date of a test business: Code for support: {code}",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "systemDateDayItself": "Begin the day",
+  "@systemDateDayItself": {
+    "description": "The page and the banner of the chosen date of a test business: Begin the day"
+  },
+  "systemDateDays": "Days and their jobs",
+  "@systemDateDays": {
+    "description": "The page and the banner of the chosen date of a test business: Days and their jobs"
+  },
+  "systemDateDone": "{count, plural, =0{Done, nothing was due} one{Done, one made} other{Done, {count} made}}",
+  "@systemDateDone": {
+    "description": "The page and the banner of the chosen date of a test business: {count, plural, =0{Done, nothing was due} one{Done, one made} other{Done, {count} made}}",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "systemDateFailed": "Stopped",
+  "@systemDateFailed": {
+    "description": "The page and the banner of the chosen date of a test business: Stopped"
+  },
+  "systemDateFirstHour": "The first time",
+  "@systemDateFirstHour": {
+    "description": "The page and the banner of the chosen date of a test business: The first time"
+  },
+  "systemDateGoOn": "Go on",
+  "@systemDateGoOn": {
+    "description": "The page and the banner of the chosen date of a test business: Go on"
+  },
+  "systemDateInForce": "Date in force",
+  "@systemDateInForce": {
+    "description": "The page and the banner of the chosen date of a test business: Date in force"
+  },
+  "systemDateIntro": "Everything in this test business then happens on the day you choose, for everybody who works in it: bookings, bills, the till and the jobs of each day. No other business changes.",
+  "@systemDateIntro": {
+    "description": "The page and the banner of the chosen date of a test business: Everything in this test business then happens on the day you choose, for everybody who works in it: bookings, bills, the till and the jobs of each day. No other business changes."
+  },
+  "systemDateIsReal": "This business has real time.",
+  "@systemDateIsReal": {
+    "description": "The page and the banner of the chosen date of a test business: This business has real time."
+  },
+  "systemDateLookAgain": "The date of this business is now {moment}. Look again at what you have open, then save it. What you typed is still there.",
+  "@systemDateLookAgain": {
+    "description": "The page and the banner of the chosen date of a test business: The date of this business was changed. Look again at what you have open, then save it. What you typed is still there.",
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "systemDateLooked": "I have looked",
+  "@systemDateLooked": {
+    "description": "The page and the banner of the chosen date of a test business: I have looked"
+  },
+  "systemDateNew": "New date",
+  "@systemDateNew": {
+    "description": "The page and the banner of the chosen date of a test business: New date"
+  },
+  "systemDateNextDay": "Next day",
+  "@systemDateNextDay": {
+    "description": "The page and the banner of the chosen date of a test business: Next day"
+  },
+  "systemDateNextMonth": "Start of next month",
+  "@systemDateNextMonth": {
+    "description": "The page and the banner of the chosen date of a test business: Start of next month"
+  },
+  "systemDateNoChanges": "The date was never changed.",
+  "@systemDateNoChanges": {
+    "description": "The page and the banner of the chosen date of a test business: The date was never changed."
+  },
+  "systemDateNoDays": "No day has been run yet.",
+  "@systemDateNoDays": {
+    "description": "The page and the banner of the chosen date of a test business: No day has been run yet."
+  },
+  "systemDateNone": "This business has real time, and no date can be chosen for it.",
+  "@systemDateNone": {
+    "description": "The page and the banner of the chosen date of a test business: This business has real time, and no date can be chosen for it."
+  },
+  "systemDateNotOwner": "Only the owner of this business chooses its date.",
+  "@systemDateNotOwner": {
+    "description": "The page and the banner of the chosen date of a test business: Only the owner of this business chooses its date."
+  },
+  "systemDateOlder": "An earlier run",
+  "@systemDateOlder": {
+    "description": "The page and the banner of the chosen date of a test business: An earlier run"
+  },
+  "systemDatePageTitle": "Date and time of this test business",
+  "@systemDatePageTitle": {
+    "description": "The page and the banner of the chosen date of a test business: Date and time of this test business"
+  },
+  "systemDateProgress": "Day {done} of {total}",
+  "@systemDateProgress": {
+    "description": "The page and the banner of the chosen date of a test business: Day {done} of {total}",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "systemDateReal": "Real time: {moment}",
+  "@systemDateReal": {
+    "description": "The page and the banner of the chosen date of a test business: Real time: {moment}",
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "systemDateRealWord": "Real time",
+  "@systemDateRealWord": {
+    "description": "The page and the banner of the chosen date of a test business: Real time"
+  },
+  "systemDateReset": "Back to real time",
+  "@systemDateReset": {
+    "description": "The page and the banner of the chosen date of a test business: Back to real time"
+  },
+  "systemDateRowHint": "Choose the day it stands on, or go back to real time",
+  "@systemDateRowHint": {
+    "description": "The page and the banner of the chosen date of a test business: Choose the day it stands on, or go back to real time"
+  },
+  "systemDateRunsOn": "Runs on from there",
+  "@systemDateRunsOn": {
+    "description": "The page and the banner of the chosen date of a test business: Runs on from there"
+  },
+  "systemDateRunsOnHint": "Off: the time stands still until you change it.",
+  "@systemDateRunsOnHint": {
+    "description": "The page and the banner of the chosen date of a test business: Off: the time stands still until you change it."
+  },
+  "systemDateSecondHour": "The second time",
+  "@systemDateSecondHour": {
+    "description": "The page and the banner of the chosen date of a test business: The second time"
+  },
+  "systemDateStop": "Stop after this day",
+  "@systemDateStop": {
+    "description": "The page and the banner of the chosen date of a test business: Stop after this day"
+  },
+  "systemDateStopped": "{day} could not be finished. This job stopped: {job}. The business stands on the day before and nothing of that day was kept. Repair the cause, then try the day again.",
+  "@systemDateStopped": {
+    "description": "The page and the banner of the chosen date of a test business: {day} could not be finished. This job stopped: {job}. The business stands on the day before and nothing of that day was kept. Repair the cause, then try the day again.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "job": {
+        "type": "String"
+      }
+    }
+  },
+  "systemDateTakenBack": "Undone with the day",
+  "@systemDateTakenBack": {
+    "description": "The page and the banner of the chosen date of a test business: Undone with the day"
+  },
+  "systemDateTryDay": "Try the day again",
+  "@systemDateTryDay": {
+    "description": "The page and the banner of the chosen date of a test business: Try the day again"
+  },
+  "systemDateUnread": "The date of this test business is not known yet. Nothing is saved until it is.",
+  "@systemDateUnread": {
+    "description": "The page and the banner of the chosen date of a test business: The date of this test business could not be read."
+  },
+  "systemDateWaiting": "{count, plural, one{one day waits} other{{count} days wait}}",
+  "@systemDateWaiting": {
+    "description": "The page and the banner of the chosen date of a test business: {count, plural, one{one day waits} other{{count} days wait}}",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "systemDateWasChanged": "Changed on {moment}, real time",
+  "@systemDateWasChanged": {
+    "description": "The page and the banner of the chosen date of a test business: Changed on {moment}, real time",
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "systemDateWill": "What will happen",
+  "@systemDateWill": {
+    "description": "The page and the banner of the chosen date of a test business: What will happen"
+  },
+  "systemDateWillDays": "{count, plural, one{One day is run} other{{count} days are run}}, each with its jobs: {jobs}.",
+  "@systemDateWillDays": {
+    "description": "The page and the banner of the chosen date of a test business: {count, plural, one{One day is run} other{{count} days are run}}, each with its jobs: {jobs}.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "jobs": {
+        "type": "String"
+      }
+    }
+  },
+  "systemDateWillKeep": "When you go back, bills and bookings keep the date they have.",
+  "@systemDateWillKeep": {
+    "description": "The page and the banner of the chosen date of a test business: When you go back, bills and bookings keep the date they have."
+  },
+  "systemDateWillNone": "No day is run, and nothing is made.",
+  "@systemDateWillNone": {
+    "description": "The page and the banner of the chosen date of a test business: No day is run, and nothing is made."
+  },
+  "systemDateWillStay": "The business stays a test business for good. To begin for real, create a new one.",
+  "@systemDateWillStay": {
+    "description": "The page and the banner of the chosen date of a test business: The business stays a test business for good. To begin for real, create a new one."
   },
   "tabCalendar": "Calendar",
   "@tabCalendar": {
@@ -104506,6 +104889,10 @@
   "tillOfflineReasonClock": "The device clock was ahead.",
   "@tillOfflineReasonClock": {
     "description": "#4373 why the server refused an offline sale: Clock"
+  },
+  "tillOfflineReasonDateSetBack": "The date of this business was set back after the sale.",
+  "@tillOfflineReasonDateSetBack": {
+    "description": "Why the server refused an offline sale of a test business: its chosen date was set back after the sale"
   },
   "tillOfflineReasonItem": "The item is no longer sold.",
   "@tillOfflineReasonItem": {

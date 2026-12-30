@@ -56,7 +56,7 @@ begin
 
   update public.asset_valuation_batches
      set status = 'confirmed', revision = revision + 1, supersedes = p_supersedes, reason = v_reason,
-         reviewed_by_member_id = v_me, reviewed_at = now()
+         reviewed_by_member_id = v_me, reviewed_at = public.business_now(p_workspace_id)
    where id = b.id returning * into b;
 
   v_result := public.valuation_batch_json(b);

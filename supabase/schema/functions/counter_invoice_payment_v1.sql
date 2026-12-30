@@ -102,7 +102,7 @@ begin
   v_left := public.invoice_still_due_cents(p_invoice_id);
 
   v_frozen := jsonb_build_object(
-    'version', 1, 'kind', 'payment', 'number', v_number, 'currency', v_currency, 'issued_at', now(), 'tax_point', v_today,
+    'version', 1, 'kind', 'payment', 'number', v_number, 'currency', v_currency, 'issued_at', public.business_now(p_workspace_id), 'tax_point', v_today,
     'source', jsonb_build_object('kind', 'invoice', 'ref', v_inv.id),
     'settles', jsonb_build_object('invoice_id', v_inv.id, 'invoice_number', v_inv.number, 'due_before_minor', v_due::text,
                                   'paid_minor', p_amount_minor::text, 'due_after_minor', v_left::text, 'ledger_id', v_ledger,
@@ -120,13 +120,13 @@ begin
                                        frozen, total_minor, tax_minor, operation_id, fiscal_assumption, created_by_member_id,
                                        finalized_by_member_id, finalized_at, till_session_id)
   values (p_workspace_id, 'finalized', 'payment', v_currency, v_inv.member_id, 'invoice', v_inv.id::text, v_number,
-          v_frozen, p_amount_minor, 0, v_op.id, v_op.regime, v_me, v_me, now(), v_sess.id)
+          v_frozen, p_amount_minor, 0, v_op.id, v_op.regime, v_me, v_me, public.business_now(p_workspace_id), v_sess.id)
   returning id into v_receipt;
   for v_t in select value from jsonb_array_elements(p_tenders) loop
     v_part := v_part + 1;
     insert into public.counter_tenders (workspace_id, receipt_id, part, kind, amount_minor, state, request_id, resolved_at,
                                         recorded_by_member_id, cash_given_minor, change_minor)
-    values (p_workspace_id, v_receipt, v_part, v_t ->> 'kind', (v_t ->> 'amount_minor')::bigint, 'accepted', p_request_id, now(), v_me,
+    values (p_workspace_id, v_receipt, v_part, v_t ->> 'kind', (v_t ->> 'amount_minor')::bigint, 'accepted', p_request_id, public.business_now(p_workspace_id), v_me,
             (v_t ->> 'cash_given_minor')::bigint, (v_t ->> 'cash_given_minor')::bigint - (v_t ->> 'amount_minor')::bigint);
   end loop;
   return public.purchase_request_end(p_workspace_id, p_request_id, 'counter_invoice_payment', v_digest, jsonb_build_object(

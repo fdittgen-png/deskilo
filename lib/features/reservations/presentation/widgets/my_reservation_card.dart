@@ -58,7 +58,7 @@ class _Facts {
   _Facts(BuildContext context, WidgetRef ref, this.entry)
     : l10n = context.l10n,
       format = ref.watch(appFormatProvider),
-      now = ref.watch(clockProvider).now(),
+      now = ref.watch(nowOfProvider)(entry.item.workspaceId),
       _waiting = ref.watch(waitingBookingIdsProvider).contains(entry.item.id),
       hue = MeTokens.of(context).sourceHueOf(entry.item.workspaceId);
 

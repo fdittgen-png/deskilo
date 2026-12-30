@@ -68,7 +68,7 @@ begin
   end loop;
   v_required := v_tse or exists (select 1 from public.counter_evidence_kinds x where x.country_code = v_country and x.regime = v_regime);
   select * into v_ex from public.counter_exemptions x
-   where x.workspace_id = p_workspace_id and x.country_code = v_country and x.expires_at > now()
+   where x.workspace_id = p_workspace_id and x.country_code = v_country and x.expires_at > public.business_now(p_workspace_id)
    order by x.expires_at desc, x.id desc limit 1;
   if v_ex.id is null then
     select max(x.expires_at) into v_lapsed from public.counter_exemptions x

@@ -4194,6 +4194,7 @@ Necesita el derecho **Emitir facturas y conciliar pagos**, y tener activados **P
 - **Usted confirma lo que se pidió.** El texto, la cantidad y el precio quedan como los envió el comprador, sin descuento y sin los cargos que DesKilo añade otras veces por sí solo. Si debe valer otra cosa, rechace y diga qué puede ofrecer.
 - **Vender como está escrito** no une la línea a ningún artículo suyo; por eso sus existencias no la cuentan.
 - **Retirado.** Si el comprador retira el pedido antes de que usted responda, el borrador desaparece solo. Una vez confirmado, ninguna de las dos partes puede cambiar el pedido mientras dure la conexión.
+- **Cuántos pueden esperar.** La conexión de un cliente guarda hasta 200 pedidos pendientes, o el número que usted fije en **Dinero**, dentro de [Valores de los ajustes](https://fdittgen-png.github.io/deskilo/#/settings/values), como **Pedidos pendientes por conexión**. Cuando esperan tantos, el siguiente no se acepta: no se crea ningún borrador, y el cliente lee que puede enviarlo de nuevo más tarde. En cuanto usted confirma o rechaza uno, o el cliente retira uno, vuelve a haber sitio. Un pedido que hay que revisar cuenta hasta que su borrador se confirma o se quita.
 - **En la demo,** con la mirada de **Propietario**, un pedido de Atelier Lumi espera entre los pedidos de clientes, con una línea por elegir.
 
 **Véase también:** [En qué punto está un pedido a otro servidor](#en-qué-punto-está-un-pedido-a-otro-servidor) · [Cuando un pedido dice Revisar](#cuando-un-pedido-dice-revisar) · [Qué pasa entre dos servidores](#qué-pasa-entre-dos-servidores)
@@ -4215,6 +4216,7 @@ Ha ocurrido algo que ningún servidor puede decidir por usted. El pedido dice po
 | El proveedor acepta pedidos en otra moneda. | Cambie la moneda o envíe el pedido de otra forma. |
 | El otro servidor acepta menos líneas. | Divida el pedido en varios. |
 | El servidor del proveedor no pudo hacer un borrador. | Pregunte al proveedor qué falta allí y envíelo de nuevo. |
+| El proveedor no acepta más pedidos hasta que se respondan algunos de los pendientes. | Envíe el pedido de nuevo más tarde, o pregunte al proveedor. |
 | Una parte es una empresa real y la otra una de prueba. | Conéctese con la parte correcta de la otra empresa. |
 | El otro servidor no pudo leer el mensaje. | Pida a ambos operadores que comparen sus versiones y, mientras tanto, aclare el pedido directamente. |
 
@@ -5114,7 +5116,7 @@ Abra **Existencias → Artículos**. Cada artículo muestra su nombre, su precio
 
 Quiere cambiar una cosa de un artículo —su precio, su ubicación, su grupo— sin abrir su página.
 
-- **En un teléfono**, cada tarjeta termina con una fila de chips, cada uno un icono y una palabra: **Editar** (nombre, precio e IVA), **Ubicación**, **Grupo**, **Etiquetas**, **Variantes** y **Proveedores**. Deslice la fila de lado cuando no cabe. Un chip abre el mismo editor que la página del artículo; toque la tarjeta para abrir la página.
+- **En un teléfono**, cada tarjeta termina con una fila de chips, cada uno un icono y una palabra: **Editar** (nombre, precio e IVA), **Ubicación**, **Grupo**, **Etiquetas**, **Variantes** y **Proveedores**. Deslice la fila de lado cuando no cabe. **Editar**, **Grupo** y **Variantes** abren [el formulario del artículo](#nuevo-artículo-y-editar-el-artículo) en ese lugar; toque la tarjeta para abrir la página.
 - **En una tableta en horizontal o un ordenador**, marque la casilla al principio de una línea. La barra sobre la tabla nombra entonces el artículo y ofrece **Editar el artículo**, **Ubicación**, **Grupo**, **Etiquetas**, **Variantes**, **Artículos del proveedor** y **Abrir**. La casilla solo elige el artículo para la barra; un clic en cualquier otro punto de la línea abre el artículo junto a la lista. Las flechas recorren las líneas, Espacio marca una e Intro la abre; **Borrar la selección** quita la marca. Las mismas acciones están en el menú de cada línea: haga clic en sus tres puntos, o con el botón derecho en la línea.
 - Sin nada marcado, la barra dice *Marque un artículo para actuar sobre él* y ofrece **Añadir un artículo**. La búsqueda, la ubicación y *Sin ubicación habitual* están a su izquierda.
 
@@ -5139,14 +5141,14 @@ En un teléfono, toque la tarjeta de un artículo en **Existencias → Artículo
 - **Una tarjeta para cada uso**: **Vendo este artículo**, **Compro este artículo**, **Lo tengo en existencias**, **Tiene lotes o fecha de caducidad** y **En cajas o paquetes**. Cada una muestra lo que está guardado: el precio y la unidad de venta, la unidad de compra, la ubicación habitual y el punto de reposición, cada paquete con su precio y su código. Un uso que el artículo no tiene dice **No**. Bajo un valor que propone el grupo figura **Del grupo Bebidas** o **Valor propio**. **Cambiar** abre [el formulario del artículo](#nuevo-artículo-y-editar-el-artículo) en ese punto.
 - **Existencias**: lo que hay disponible y la ubicación habitual, del artículo o de cada variante, y **Dónde está**: las primeras ubicaciones que lo tienen (**Ver todas las ubicaciones** las muestra todas). **Cambiar la ubicación habitual** dice dónde va el artículo: su pasillo, estante o cajón. Es una indicación para colocar, contar y preparar: el stock puede estar en otro sitio, y cambiarla no mueve nada. Para un artículo se abre el formulario; para una sola talla, una ficha pequeña.
 - **Grupo y etiquetas**, donde el negocio los usa: el grupo del artículo. **Cambiar de grupo** abre el formulario en ese punto; **Etiqueta y valores del grupo** muestra qué más da el grupo y desde cuándo, como la etiqueta y su formato; **Editar etiquetas** vincula o retira sus etiquetas.
-- **En tallas o colores**: las tallas y los colores a la venta, con sus propios precios. **Cambiar** los añade o los cambia.
+- **En tallas o colores**: las tallas y los colores a la venta, con sus propios precios. **Cambiar** abre el formulario en ese lugar y añade más. Lea [Muchas tallas y colores a la vez](#muchas-tallas-y-colores-a-la-vez).
 - **Se compone de**, donde el negocio lo usa: los componentes de un plato o de un lote, y cuántos se pueden hacer todavía. **Cambiar** abre el formulario en ese punto, y **Editar los componentes** bajo una talla cambia los de esa talla. Lea [De qué se compone un artículo](#de-qué-se-compone-un-artículo).
 - **Artículos del proveedor**: los artículos de proveedores que designan este artículo. **Editar artículos del proveedor** asocia otro. Un artículo sin unidad propia sigue la unidad en la que el grupo de su artículo lo compra; la primera opción de la lista, **Del grupo del artículo**, vuelve al grupo. **Qué pedir** y el pedido borrador que se hace con la lista compran en esa unidad, en unidades enteras. El precio está en la moneda de los pedidos a ese proveedor, si no en la de su empresa; **Otra moneda** la cambia. La lista dice lo que cobra cada proveedor, por ejemplo **Atelier Plume · AP-204 · 215,00 € por pieza · 5 días**. **Dejar de usar este artículo** vale de inmediato, y **Deshacer** lo revierte: un artículo así figura en **Ya no se usan**, no propone precio ni pedido, y **Volver a usar este artículo** lo recupera.
 
 **Conviene saber**
 
 - **Editar el artículo** necesita el derecho de gestionar los servicios o el de gestionar las existencias; cualquier otra acción, el de gestionar las existencias. Quien solo puede ver las existencias lee el resumen, las existencias y las variantes, sin ninguna acción.
-- **Unidad de venta** y **Unidad de compra**, en el editor del artículo, son las unidades en las que empieza una línea. Si se dejan vacías, siguen al grupo del artículo en directo: el campo muestra *Grupo: <unidad>*. La que se elige es la del artículo, y **Usar la del grupo** la devuelve. La unidad de stock queda fija cuando el stock ya se ha movido en ella.
+- **Unidad de venta** y **Unidad de compra**, en el formulario del artículo, son las unidades en las que empieza una línea. Mientras el artículo no tenga una propia, cuenta siempre la de su grupo, y debajo pone **Del grupo Bebidas**. Si elige otra, pone **Valor propio**; **Usar el valor del grupo** la devuelve. La unidad de stock queda fija cuando el stock ya se ha movido en ella.
 - Las insignias de arriba dicen lo que aún le falta al artículo.
 - Tras guardar, la página muestra el nuevo valor enseguida, y la lista también.
 
@@ -5161,7 +5163,7 @@ Vende algo que usted mismo prepara, un plato o un lote de regalo, y quiere saber
 
 Abra el artículo en **Stock → Artículos** (requiere la función *De qué se compone un artículo*). La tarjeta **Se compone de** enumera sus componentes.
 
-1. Elija **Editar los componentes** y el primer **Componente**. Indique la **Cantidad** que entra en una unidad del artículo, su **Unidad** y la **Merma (%)**.
+1. Elija **Cambiar** en esa tarjeta. El formulario del artículo se abre en ese lugar. Elija el primer **Componente**. Indique la **Cantidad** que entra en una unidad del artículo, su **Unidad** y la **Merma (%)**.
 2. **Añadir un componente** añade el siguiente, **Quitar este componente** retira uno.
 3. Guarde. La tarjeta muestra los componentes y, por ejemplo, **Alcanza para 14**.
 
@@ -5191,6 +5193,8 @@ Abra el artículo en **Stock → Artículos** (requiere la función *De qué se 
 
 Quiere decir qué es un artículo, cuánto cuesta y si lo vende, lo compra o ambas cosas.
 
+<p><img src="images/user-stock-item-form.es.b976ef10c.jpg" width="560"></p>
+
 **Nuevo artículo** y **Editar el artículo** son un mismo formulario. Pide el nombre, si usted vende y compra el artículo, el **Precio con IVA** con el **Tipo de IVA** al lado, la unidad en que se **cuenta** el artículo, su código de barras y su ubicación habitual. Debajo del precio figura lo que queda antes del IVA, calculado mientras escribe; una empresa que no cobra IVA ve un precio y ningún tipo. Un artículo nuevo empieza con el tipo del último artículo creado y, si solo hay una ubicación, con esa.
 
 **Para qué es el artículo.** Dos interruptores lo dicen; en un artículo nuevo, ambos están activados.
@@ -5204,7 +5208,7 @@ Quiere decir qué es un artículo, cuánto cuesta y si lo vende, lo compra o amb
 - **Lo tengo en existencias**: su lugar fijo, y cuándo se vuelve a pedir.
 - **Tiene lotes o fecha de caducidad**: por lote o por fecha, y la duración.
 - **En cajas o paquetes**: cada paquete con su cantidad, su precio y su código.
-- **En tallas o colores**: una línea para cada talla o color.
+- **En tallas o colores**: una línea para cada talla o color, todas a la vez. Lea [Muchas tallas y colores a la vez](#muchas-tallas-y-colores-a-la-vez).
 - **Hecho de otros artículos**: qué lleva y cuánto.
 
 **El ejemplo.** Debajo de los usos está **Ejemplo**: lo que comprar y vender este artículo hace con las existencias y con el dinero, calculado con lo que hay en el formulario en ese momento. Con una unidad de compra llegan dos; sin ella llegan diez en la unidad en que se cuenta. Después se vende una pieza y uno de cada paquete, tres paquetes como máximo. Cada línea dice lo que queda en existencias y lo que paga el cliente. Un artículo en tallas muestra el ejemplo de una sola talla. En un artículo hecho de otros, el bloque enumera lo que sale de las existencias cuando se vende uno. El ejemplo no guarda nada ni mueve nada: eso solo lo hace **Guardar**. Se calcula de nuevo medio segundo después de su último cambio.
@@ -5243,6 +5247,34 @@ La caja solo vende piezas sueltas. Un paquete se vende en una factura y, si su e
 - **Quién puede cambiar qué.** El nombre, el precio, el tipo y la descripción requieren el derecho a gestionar los servicios; lo demás, el derecho a gestionar las existencias. Lo que usted no puede cambiar aparece en gris, con el derecho que hace falta.
 
 **Véase también:** [La página de un artículo](#la-página-de-un-artículo) · [El registro de artículos](#el-registro-de-artículos)
+
+<!-- anchor: user.money.stock.sizes -->
+### Muchas tallas y colores a la vez
+
+**Público:** Administrador/a · Propietario
+
+Usted vende una camisa en 4 colores, 5 tallas y 2 tejidos. Son 40 variantes, y las crea junto con el artículo en un solo formulario.
+
+<p><img src="images/user-stock-sizes.es.b976ef10c.jpg" width="560"></p>
+
+**Pasos**
+
+1. Abra **Existencias → Artículos** y elija **Añadir un artículo** y, si aparece una lista, **Crear un artículo nuevo**. Escriba el nombre y el precio que cuesta la mayoría de las camisas.
+2. Active **En tallas o colores**.
+3. Si todavía faltan el color, la talla o el tejido, elija **Gestionar las dimensiones** y después **Añadir una dimensión**. Escriba su nombre, por ejemplo Color, y cada color con **Añadir un valor**. Guarde y haga lo mismo con la talla y el tejido. Solo lo hace una vez: todos los demás artículos los ofrecen.
+4. Toque los 4 colores, las 5 tallas y los 2 tejidos. Debajo aparece una línea para cada combinación y, encima de las líneas, *Marcadas: 40 de 40*. Si una combinación no existe, quítele la marca.
+5. Si algunas cuestan más, escriba su propio precio. Un campo vacío muestra en gris el precio del artículo, y ese es el que cuenta. **Rellenar el precio hacia abajo** escribe el primer precio propio en las líneas vacías de debajo.
+6. Escriba un código de barras en la primera línea, por ejemplo CAMISA-001, y elija **Numerar los códigos de barras**. Las líneas de debajo reciben CAMISA-002, CAMISA-003, etcétera.
+7. Guarde. El artículo está en la lista, y cada una de sus 40 variantes tiene sus propias existencias.
+
+**Conviene saber**
+
+- **Desde una hoja de cálculo.** Si ya tiene los precios o los códigos de barras en una hoja de cálculo, copie allí la columna y elija **Pegar precios** o **Pegar códigos de barras**. Dos columnas juntas se leen como precio y código de barras. El formulario dice cuántas líneas se han rellenado.
+- **No se elimina nada.** Si quita la marca a una variante guardada, se desactiva al guardar. Sus existencias y sus documentos se conservan, y la marca la recupera. Más tarde añade una talla nueva en la página del artículo con **Cambiar**; las demás líneas quedan como están.
+- **Si algo se rechaza**, por ejemplo un código de barras que ya tiene otro artículo, el formulario sigue abierto y lo dice en la línea. Lo que usted ha escrito se conserva. Cambie la línea y guarde de nuevo.
+- Un artículo tiene 500 combinaciones como máximo. Si son más, cree dos artículos, por ejemplo uno por tejido.
+
+**Véase también:** [Nuevo artículo y Editar el artículo](#nuevo-artículo-y-editar-el-artículo) · [La página de un artículo](#la-página-de-un-artículo)
 
 <!-- anchor: user.money.stock.groups -->
 ### Grupos de artículos
@@ -7678,6 +7710,24 @@ Usted dibujó el plano sobre una fotografía y quiere que la sala se transparent
 
 - Baje la opacidad para que la foto de fondo de una planta se vea a través de las mesas.
 - Súbala al 100 % cuando los puestos importen más que la sala.
+
+**Véase también:** [Dibujar salas, mesas y asientos](#dibujar-salas-mesas-y-asientos)
+
+<!-- anchor: user.workspace.settings.clock -->
+### Poner la fecha y la hora de una empresa de prueba
+
+**Público:** Propietario
+
+Usted elige el día en que está una empresa de prueba, para ver un fin de mes o un recordatorio sin esperar. Una empresa real tiene siempre la hora real.
+
+1. Active **Fecha y hora de una empresa de prueba** en las funciones.
+2. Abra **Fecha y hora de esta empresa de prueba** en los ajustes de la empresa.
+3. Elija una fecha y una hora, o pulse **Día siguiente** o **Principio del mes siguiente**.
+4. Lea qué va a pasar y pulse **Poner esta fecha**. Los días intermedios se recorren uno tras otro, cada uno con sus tareas.
+5. Si un día se detiene, corrija la causa y pulse **Volver a intentar el día**.
+6. Pulse **Volver a la hora real** al terminar. Las facturas y las reservas conservan su fecha.
+
+Todos en la empresa ven la fecha en la parte superior de cada página. Una empresa que tuvo una fecha elegida sigue siendo de prueba.
 
 **Véase también:** [Dibujar salas, mesas y asientos](#dibujar-salas-mesas-y-asientos)
 

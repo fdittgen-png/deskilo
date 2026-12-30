@@ -73,15 +73,15 @@ void main() {
       HostSlot.firstPage(_a, MySessionsPage(items: [_item('b1', SessionBookingState.booked)], next: null, hasMore: false)),
       const HostSlot.failed(_b, HostReadRefused(HostReadFailure.unsupported)),
     ]);
-    final all = MySessionsSelection(composition, tab: MySessionsTab.upcoming, now: _now);
+    final all = MySessionsSelection(composition, tab: MySessionsTab.upcoming, nowOf: (_) => _now);
     expect([for (final e in all.entries) '${e.source}/${e.item.id}'], ['inst-a/b1']);
     expect(all.failed, isEmpty);
     expect(all.sourceOf('inst-a'), _a);
-    final alone = MySessionsSelection(composition, tab: MySessionsTab.upcoming, now: _now, source: 'inst-b');
+    final alone = MySessionsSelection(composition, tab: MySessionsTab.upcoming, nowOf: (_) => _now, source: 'inst-b');
     expect(alone.entries, isEmpty);
     final outage = MySessionsComposition(const [
       HostSlot.failed(_b, HostReadRefused(HostReadFailure.hostUnavailable)),
     ]);
-    expect(MySessionsSelection(outage, tab: MySessionsTab.past, now: _now).failed, hasLength(1));
+    expect(MySessionsSelection(outage, tab: MySessionsTab.past, nowOf: (_) => _now).failed, hasLength(1));
   });
 }

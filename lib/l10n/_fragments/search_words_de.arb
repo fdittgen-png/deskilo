@@ -12,6 +12,7 @@
   "searchWordsSettingCounterFiscalYearStartMonth": "wirtschaftsjahr, buchungsjahr, rechnungsjahr",
   "searchWordsSettingSalesDeliveryCharges": "versandkosten, lieferkosten, porto",
   "searchWordsSettingSalesDefaultDeliveryMode": "abholen, abholung, versand",
+  "searchWordsSettingSalesOpenOrdersPerConnection": "höchstzahl aufträge, zu viele bestellungen, bestellungen von anderen servern, unbeantwortete aufträge",
   "searchWordsSettingSalesPartialDelivery": "teillieferung, nachlieferung, rückstand",
   "searchWordsSettingStockAllowNegative": "ausverkauft, nicht auf lager, minus",
   "searchWordsSettingStockWeighedGoods": "waage, abwiegen, lose ware",
@@ -47,6 +48,10 @@
   "searchWordsFunctionCustomerQuotes": "kostenvoranschlag, offerte, preisangebot, anzahlung, vorauszahlung",
   "searchWordsFunctionSalesOrders": "auftragsbestätigung, bestellung, vorbestellung, ware ins ausland, ohne umsatzsteuer, innergemeinschaftliche lieferung, transportnachweis, frachtbrief",
   "searchWordsFunctionSupplyExpenses": "beleg, quittung, auslagen, erstatten",
+  "searchWordsFunctionSystemDate": "anderer Tag, Datum ändern, Uhr stellen, Zeitreise, Monat durchspielen, nächsten Monat ausprobieren, Monatsende, Jahresende, Tage laufen lassen, heute ist",
+  "@searchWordsFunctionSystemDate": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the date and time of a test business; words a person would type, not a translation"
+  },
   "searchWordsFunctionStockManagement": "inventar, inventur, produkte, schrank, lagerraum, geliefert, nicht berechnet, Ware noch beim Kunden, zurückerhalten, Ware einer stornierten Rechnung, Ware einer stornierten Gutschrift, Auftrag wieder öffnen",
   "searchWordsFunctionStockReorder": "nachbestellen, ausverkauft",
   "searchWordsFunctionCounterReceipts": "registrierkasse, laden, verkaufen, kassenbon",

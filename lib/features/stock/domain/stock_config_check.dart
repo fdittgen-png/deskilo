@@ -94,27 +94,6 @@ Map<String, StockRefusal> checkStockPlace({
   if (barcode.trim().length > 64) 'barcode': StockRefusal.codeMalformed,
 };
 
-/// The mistakes in the variants of one item that need no server to see: a
-/// variant with no value chosen, two with the same combination, a price
-/// below zero. Keyed by the server's field name; the value is its reason.
-Map<String, StockRefusal> checkStockVariants(List<({Map<String, String> values, int? priceCents})> variants) {
-  final errors = <String, StockRefusal>{};
-  final seen = <String>{};
-  for (var i = 0; i < variants.length; i++) {
-    final v = variants[i];
-    if (v.values.isEmpty) {
-      errors['variants[$i].values'] = StockRefusal.variantValuesMissing;
-      continue;
-    }
-    final canonical = (v.values.entries.toList()..sort((a, b) => a.key.compareTo(b.key)))
-        .map((e) => '${e.key}:${e.value}')
-        .join(',');
-    if (!seen.add(canonical)) errors['variants[$i].values'] = StockRefusal.variantCombinationDuplicate;
-    if ((v.priceCents ?? 0) < 0) errors['variants[$i].price_cents'] = StockRefusal.priceInvalid;
-  }
-  return errors;
-}
-
 /// #4403 -- what the server refuses of a place beyond its own fields: a code taken among its siblings (0836:499,
 /// 0855:140-145), a parent that is the place itself (0836:507), a level under the wrong level or under none, checked
 /// when the place is made or its kind or parent changes (0855:155-166), and a use that is not picking or reserve

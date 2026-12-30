@@ -34,7 +34,7 @@ declare
   v_issuer_name text;
   v_today date;
   v_signature text;
-  v_issued timestamptz := now();
+  v_issued timestamptz := public.business_now(p_workspace_id);
   v_dec constant text := '^[0-9]{1,12}(\.[0-9]{1,6})?$';
 begin
   v_digest := encode(sha256(convert_to((jsonb_build_object(

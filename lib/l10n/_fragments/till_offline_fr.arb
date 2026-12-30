@@ -121,6 +121,7 @@
   "@tillOfflineReasonBeforeSession": {
     "description": "#4373 why the server refused an offline sale: BeforeSession"
   },
+  "tillOfflineReasonDateSetBack": "La date de cette entreprise a été reculée après la vente.",
   "tillOfflineReasonClock": "L'horloge de l'appareil était en avance.",
   "@tillOfflineReasonClock": {
     "description": "#4373 why the server refused an offline sale: Clock"

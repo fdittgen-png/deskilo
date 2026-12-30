@@ -70,7 +70,7 @@ void main() {
     final clock = _Clock(DateTime.utc(2026, 11, 11, 22, 59, 59));
     final scheduler = _Scheduler();
     final container = ProviderContainer(overrides: [
-      clockProvider.overrideWithValue(clock),
+      clockProvider.overrideWithValue(clock), realClockProvider.overrideWithValue(clock),
       dayBoundarySchedulerProvider.overrideWithValue(scheduler),
     ]);
     addTearDown(container.dispose);
@@ -94,7 +94,7 @@ void main() {
   test('an unknown zone schedules nothing', () {
     final scheduler = _Scheduler();
     final container = ProviderContainer(overrides: [
-      clockProvider.overrideWithValue(_Clock(lateEvening)),
+      clockProvider.overrideWithValue(_Clock(lateEvening)), realClockProvider.overrideWithValue(_Clock(lateEvening)),
       dayBoundarySchedulerProvider.overrideWithValue(scheduler),
     ]);
     addTearDown(container.dispose);

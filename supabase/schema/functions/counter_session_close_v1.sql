@@ -59,7 +59,7 @@ begin
   end if;
   -- a second person where the business asks for one: the refusal says so without the figure
   v_second := public.counter_second_person(p_workspace_id, v_me, 'cash_difference', v_session.id, p_request_id, p_counted_minor, v_diff, p_approval_id);
-  update public.counter_till_sessions set state = 'closed', closed_by_member_id = v_me, closed_at = now(), counted_minor = p_counted_minor,
+  update public.counter_till_sessions set state = 'closed', closed_by_member_id = v_me, closed_at = public.business_now(p_workspace_id), counted_minor = p_counted_minor,
          counted_denominations = case when v_by_denomination then p_denominations end, expected_minor = (v_cash ->> 'expected_minor')::bigint,
          difference_minor = v_diff, difference_reason = nullif(btrim(coalesce(p_difference_reason, '')), ''), banked_minor = coalesce(p_banked_minor, 0),
          unresolved_card_minor = (v_cash ->> 'unresolved_card_minor')::bigint,

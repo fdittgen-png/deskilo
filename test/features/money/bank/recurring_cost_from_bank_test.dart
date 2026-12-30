@@ -82,7 +82,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          clockProvider.overrideWithValue(FixedClock(now)),
+          clockProvider.overrideWithValue(FixedClock(now)), realClockProvider.overrideWithValue(FixedClock(now)),
           enabledFeaturesSyncProvider.overrideWithValue(const {
             WorkspaceFeature.purchases,
             WorkspaceFeature.scheduledExpenses,

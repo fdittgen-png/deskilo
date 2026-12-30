@@ -9,7 +9,7 @@ AS $function$
   select coalesce(jsonb_agg(jsonb_build_object(
            'outage_id', o.id, 'till_id', o.till_id, 'started_at', o.started_at, 'reason', o.reason,
            'cutoff_at', o.started_at + c.cutoff, 'reopened_until', r.open_until,
-           'blocked', now() >= o.started_at + c.cutoff and (r.open_until is null or r.open_until <= now()))
+           'blocked', now() >= o.started_at + c.cutoff and (r.open_until is null or r.open_until <= now())) -- real time: an outage lasts real hours
            order by o.started_at), '[]'::jsonb)
     from public.counter_tse_outages o
     cross join (select public.counter_tse_outage_cutoff(p_workspace_id) as cutoff) c

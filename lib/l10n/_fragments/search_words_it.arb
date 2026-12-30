@@ -12,6 +12,7 @@
   "searchWordsSettingCounterFiscalYearStartMonth": "anno fiscale, anno contabile",
   "searchWordsSettingSalesDeliveryCharges": "spese di spedizione, trasporto, corriere",
   "searchWordsSettingSalesDefaultDeliveryMode": "ritiro in negozio, ritirare, spedizione",
+  "searchWordsSettingSalesOpenOrdersPerConnection": "limite di ordini, troppi ordini, ordini da altri server, ordini senza risposta",
   "searchWordsSettingSalesPartialDelivery": "consegna parziale, resto dopo, arretrato",
   "searchWordsSettingStockAllowNegative": "esaurito, non disponibile, sottozero",
   "searchWordsSettingStockWeighedGoods": "bilancia, pesare, chili, sfuso",
@@ -47,6 +48,10 @@
   "searchWordsFunctionCustomerQuotes": "stima, proposta, acconto, caparra, anticipo",
   "searchWordsFunctionSalesOrders": "ordinazione, prenotare merce, vendita all’estero, vendita senza IVA, cessione intracomunitaria, prova del trasporto, lettera di vettura",
   "searchWordsFunctionSupplyExpenses": "scontrino, ricevuta, rimborso",
+  "searchWordsFunctionSystemDate": "un altro giorno, cambiare la data, regolare l’orologio, viaggio nel tempo, simulare un mese, provare il mese prossimo, fine mese, fine anno, far passare i giorni, oggi è",
+  "@searchWordsFunctionSystemDate": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the date and time of a test business; words a person would type, not a translation"
+  },
   "searchWordsFunctionStockManagement": "inventario, giacenza, prodotti, armadio, ripostiglio, consegnato non fatturato, merce ancora dal cliente, ricevuto indietro, merce di una fattura annullata, merce di una nota di credito annullata, riaprire un ordine",
   "searchWordsFunctionStockReorder": "scorta minima, esaurito, rifornire",
   "searchWordsFunctionCounterReceipts": "negozio, vendere, registratore di cassa",

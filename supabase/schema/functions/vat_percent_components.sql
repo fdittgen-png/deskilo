@@ -11,8 +11,8 @@ AS $function$
    where t.domain = 'rate_component'
      and t.country = upper(btrim(coalesce(p_country, '')))
      and (t.value ->> 'percent')::numeric = p_percent
-     and t.valid_from <= current_date
-     and (t.valid_to is null or t.valid_to > current_date)
+     and t.valid_from <= current_date -- real time: no business is known
+     and (t.valid_to is null or t.valid_to > current_date) -- real time: no business is known
    order by t.valid_from desc
    limit 1;
 $function$

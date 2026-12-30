@@ -26,6 +26,7 @@ import '../features/profile/providers/presence_providers.dart';
 import '../features/task_recorder/presentation/recorder_gate.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/presentation/widgets/setup_return_bar.dart';
+import '../features/workspace/providers/workspace_clock_providers.dart' show clockHeaderProvider;
 import '../features/workspace/providers/workspace_providers.dart';
 import '../l10n/app_localizations.dart';
 import 'active_tax_reference.dart';
@@ -76,6 +77,7 @@ class DeskiloApp extends ConsumerWidget {
     // and foregrounded, pauses otherwise. Failures only hit the trace.
     ref
       ..watch(presenceBootstrapProvider)
+      ..watch(clockHeaderProvider) // here, as Me has a shell of its own and writes to test businesses too
       // #2478 — the VAT functions run on the installation's reference data.
       ..watch(activeTaxReferenceProvider)
       // #2559 C2 — a tapped notification opens only what it may.

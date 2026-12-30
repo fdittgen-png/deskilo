@@ -41,7 +41,7 @@ void main() {
 
   test('reading Finance preserves other categories and the visit unread rows', () async {
     final clock = _Clock(before);
-    final c = ProviderContainer(overrides: [clockProvider.overrideWithValue(clock)]);
+    final c = ProviderContainer(overrides: [clockProvider.overrideWithValue(clock), realClockProvider.overrideWithValue(clock)]);
     addTearDown(c.dispose);
     await c.read(updatesSeenProvider('filtered').future);
     clock.at = now;
@@ -54,7 +54,7 @@ void main() {
     await c.read(updatesSeenProvider('filtered').notifier)
         .markOpened(categories: {NotificationCategory.reservations}, newVisit: false);
     expect(c.read(updatesSeenProvider('filtered')).requireValue.visitFor(NotificationCategory.money), before);
-    final reloaded = ProviderContainer(overrides: [clockProvider.overrideWithValue(clock)]);
+    final reloaded = ProviderContainer(overrides: [clockProvider.overrideWithValue(clock), realClockProvider.overrideWithValue(clock)]);
     addTearDown(reloaded.dispose);
     final persisted = await reloaded.read(updatesSeenProvider('filtered').future);
     expect(persisted.seenFor(NotificationCategory.money), now);
@@ -63,7 +63,7 @@ void main() {
 
   test('a first visit establishes a baseline; a later visit keeps its new feed rows', () async {
     final clock = _Clock(before);
-    final c = ProviderContainer(overrides: [clockProvider.overrideWithValue(clock)]);
+    final c = ProviderContainer(overrides: [clockProvider.overrideWithValue(clock), realClockProvider.overrideWithValue(clock)]);
     addTearDown(c.dispose);
     expect((await c.read(updatesSeenProvider('person-server-space').future)).seenUntil, before);
     clock.at = now;
@@ -71,7 +71,7 @@ void main() {
     final opened = c.read(updatesSeenProvider('person-server-space')).requireValue;
     expect(opened.seenUntil, now);
     expect(opened.visitCutoff, before);
-    final reloaded = ProviderContainer(overrides: [clockProvider.overrideWithValue(clock)]);
+    final reloaded = ProviderContainer(overrides: [clockProvider.overrideWithValue(clock), realClockProvider.overrideWithValue(clock)]);
     addTearDown(reloaded.dispose);
     expect((await reloaded.read(updatesSeenProvider('person-server-space').future)).seenUntil, now);
     expect((await reloaded.read(updatesSeenProvider('another-person').future)).seenUntil, now);

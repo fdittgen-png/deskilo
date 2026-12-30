@@ -143,7 +143,7 @@ void main() {
         ],
       ),
       overrides: [
-        clockProvider.overrideWithValue(FixedClock(_now)),
+        clockProvider.overrideWithValue(FixedClock(_now)), realClockProvider.overrideWithValue(FixedClock(_now)),
         meCalendarRepositoryProvider.overrideWithValue(
           _Fixed([_visit, _due('Miete', 'due', 4000, 11), _due('Strom', 'waiting', null, 12), _due('Wasser', 'paid', null, 13)]),
         ),

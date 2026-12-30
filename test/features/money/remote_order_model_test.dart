@@ -87,6 +87,7 @@ void main() {
       }
     }
     expect(RemoteOrder.fromJson(_json('check', more: {'reason': 'later'})).reason, RemoteOrderCheck.unknown);
+    expect(RemoteOrder.fromJson(_json('check', more: {'reason': 'too_many_open_orders'})).reason, RemoteOrderCheck.enoughOpenOrders);
     expect(RemoteOrder.fromJson(_json('of_tomorrow')).state, RemoteOrderState.unknown);
   });
 

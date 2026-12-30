@@ -68,7 +68,7 @@ class MySessionsSelection {
   MySessionsSelection(
     MySessionsComposition composition, {
     required this.tab,
-    required DateTime now,
+    required DateTime Function(String businessId) nowOf,
     this.source,
     this.workspaceId,
   }) : slots = List.unmodifiable([
@@ -79,7 +79,7 @@ class MySessionsSelection {
         for (final e in composition.visible)
           if ((source == null || e.source == source) &&
               (workspaceId == null || e.item.workspaceId == workspaceId) &&
-              MySessionsTab.of(e.item, now) == tab)
+              MySessionsTab.of(e.item, nowOf(e.item.workspaceId)) == tab)
             e,
       ]);
 
