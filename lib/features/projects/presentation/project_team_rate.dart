@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // What an hour of a member on the team is invoiced at: said on their line of the project's page and set there. Until there is
-// a rate the member records no time. Whoever invoices the work puts themselves on a team with the same form.
+// a rate the member's time counts and is not billable. Whoever invoices the work puts themselves on a team with the same form.
 import 'dart:async';
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies, ExactDecimal;
