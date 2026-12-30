@@ -6003,7 +6003,7 @@ routine public.business_minute_job(p_job text) -> integer | function | definer |
 routine public.business_minute_jobs() -> TABLE(job text, place integer, every integer, minute integer) | function | invoker | immutable | exec:service_role | body:4fcb0eee7376
 routine public.business_minute_on(p_at timestamp with time zone, p_every integer, p_minute integer) -> timestamp with time zone | function | invoker | immutable | exec:service_role | body:a74a1a004083
 routine public.business_minute_run(p_workspace_id uuid, p_minute timestamp with time zone, p_at timestamp with time zone, p_stops boolean) -> jsonb | function | definer | volatile | exec:service_role | body:55b2085e672e
-routine public.business_minutes_run(p_workspace_id uuid, p_from timestamp with time zone, p_until timestamp with time zone, p_stops boolean, p_made jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:c0de1b9dfd1b
+routine public.business_minutes_run(p_workspace_id uuid, p_from timestamp with time zone, p_until timestamp with time zone, p_stops boolean, p_made jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:34b3d1a0572d
 routine public.business_minutes_tick() -> integer | function | definer | volatile | exec:service_role | body:7d1d6460b6a3
 routine public.business_moment_stamp() -> trigger | function | definer | volatile | exec:service_role | body:0e6ee4c04367
 routine public.business_move_agree_v1(p_workspace_id uuid, p_place jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:50a51cd2a0f0
@@ -6070,7 +6070,7 @@ routine public.business_moved_settled(o business_outbox, p_outcome text) -> json
 routine public.business_moved_tell(p_rooms uuid[], p_address text) -> void | function | definer | volatile | exec: | body:5b6e3aca89d5
 routine public.business_moved_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:a42925c73a0d
 routine public.business_name_kept(p_business uuid) -> text | function | definer | stable | exec: | body:75583b605a21
-routine public.business_next_minute(p_workspace_id uuid, p_after timestamp with time zone, p_until timestamp with time zone) -> timestamp with time zone | function | definer | stable | exec:service_role | body:35bd36d07b7d
+routine public.business_next_minute(p_workspace_id uuid, p_after timestamp with time zone, p_until timestamp with time zone) -> timestamp with time zone | function | definer | stable | exec:service_role | body:ba314f81fb95
 routine public.business_now(p_workspace_id uuid) -> timestamp with time zone | function | definer | stable | exec:service_role | body:d766ce78691f
 routine public.business_old_files(p_rooms uuid[]) -> TABLE(bucket text, name text) | function | definer | stable | exec: | body:423fd38b5491
 routine public.business_old_files_claim_v1(p_lease_seconds integer) -> TABLE(lease_token uuid, files jsonb) | function | definer | volatile | exec:service_role | body:df3c3da3ae1f
@@ -8744,7 +8744,7 @@ routine public.services_tax_guard() -> trigger | function | definer | volatile |
 routine public.services_units_known() -> trigger | function | definer | volatile | exec:service_role | body:1562e2ce330e
 routine public.services_value_changes() -> trigger | function | definer | volatile | exec:service_role | body:40570ec0481e
 routine public.session_appointment_times(p_workspace_id uuid, p_service_id uuid) -> TABLE(duration_minutes integer, buffer_before integer, buffer_after integer, step integer) | function | definer | stable | exec:service_role | body:bc92762fa9d8
-routine public.session_attendance_close_tick() -> integer | function | definer | volatile | exec:service_role | body:294b87fee5c3
+routine public.session_attendance_close_tick() -> integer | function | definer | volatile | exec:service_role | body:28daf95fa183
 routine public.session_book_core(p_workspace_id uuid, p_session_id uuid, p_member_id uuid, p_may_wait boolean, p_at_door boolean, p_hold_until timestamp with time zone, p_may_owe boolean) -> session_bookings | function | definer | volatile | exec:service_role | body:4630f0fc81aa
 routine public.session_book_for_client_options_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:2793ab19ac51
 routine public.session_book_for_client_options_v2(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3816b72ac5fa
@@ -8935,8 +8935,8 @@ routine public.session_notice_chooser(p_workspace_id uuid) -> uuid | function | 
 routine public.session_notice_drop_reason(p_n session_notices) -> text | function | definer | stable | exec:service_role | body:0fd2fb5ca585
 routine public.session_notice_push(p_delivery_id uuid) -> void | function | definer | volatile | exec:service_role | body:04b16aea067e
 routine public.session_notice_reconcile() -> integer | function | definer | volatile | exec:service_role | body:555d1445505f
-routine public.session_notices_dispatch(p_limit integer) -> jsonb | function | definer | volatile | exec:service_role | body:1b32b86c536b
-routine public.session_offers_tick() -> jsonb | function | definer | volatile | exec:service_role | body:2ea9a89cd917
+routine public.session_notices_dispatch(p_limit integer) -> jsonb | function | definer | volatile | exec:service_role | body:486f2865f2b2
+routine public.session_offers_tick() -> jsonb | function | definer | volatile | exec:service_role | body:258b839dc89c
 routine public.session_open_places_v1(p_workspace_id uuid) -> TABLE(currency text, places integer, open_minor bigint, oldest_session_id uuid, oldest_starts_at timestamp with time zone) | function | definer | stable | exec:authenticated,service_role | body:d0547d9cc1c1
 routine public.session_pass_ending_drop_reason(p_n session_notices) -> text | function | definer | stable | exec:service_role | body:cf091c970e86
 routine public.session_pass_endings_queue(p_limit integer) -> jsonb | function | definer | volatile | exec:service_role | body:49da7ccbe2b7

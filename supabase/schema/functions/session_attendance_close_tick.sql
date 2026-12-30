@@ -16,7 +16,7 @@ declare
 begin
   for v_s in
     select s.* from public.sessions s
-     where s.state = 'scheduled'
+     where s.state = 'scheduled' and s.ends_at < (select public.business_job_now())
        and s.ends_at + public.session_setting_minutes(s.workspace_id, 'sessions.attendance_close_minutes') < public.business_job_now() and public.business_job_serves(s.workspace_id)
      order by s.ends_at, s.id
      for update skip locked

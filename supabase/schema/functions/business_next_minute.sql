@@ -14,7 +14,7 @@ AS $function$
               from (select distinct s.service_id from public.sessions s, span where s.workspace_id = p_workspace_id and s.state = 'scheduled' and s.starts_at > low) x,
                    lateral (select public.session_booking_rules(p_workspace_id, x.service_id) offset 0) b(r)),
   due(job, at) as (
-    select 'deskilo-session-attendance', s.ends_at + public.session_setting_minutes(p_workspace_id, 'sessions.attendance_close_minutes')
+    select 'deskilo-session-attendance', s.ends_at + (select public.session_setting_minutes(p_workspace_id, 'sessions.attendance_close_minutes'))
       from public.sessions s, span where s.workspace_id = p_workspace_id and s.state = 'scheduled' and s.ends_at <= high
     union all select 'deskilo-session-offers', b.offered_until from public.session_bookings b where b.workspace_id = p_workspace_id and b.state = 'offered'
     union all select 'deskilo-session-offers', s.starts_at - r.before from public.sessions s join rules r on r.service_id = s.service_id and r.least_ > 0
@@ -23,7 +23,7 @@ AS $function$
     union all select 'deskilo-class-purchase-holds', d.hold_until from public.session_place_purchases d where d.workspace_id = p_workspace_id and d.state = 'held'
     union all select 'deskilo-session-join-requests', r.lapses_at from public.session_join_requests r where r.workspace_id = p_workspace_id and r.state = 'requested'
     union all select 'deskilo-session-notices', n.due_at from public.session_notices n where n.workspace_id = p_workspace_id and n.state = 'queued'
-    union all select 'deskilo-session-notices', s.starts_at - make_interval(mins => (public.setting_value(p_workspace_id, 'sessions.reminder_lead_minutes') #>> '{}')::integer)
+    union all select 'deskilo-session-notices', s.starts_at - (select make_interval(mins => (public.setting_value(p_workspace_id, 'sessions.reminder_lead_minutes') #>> '{}')::integer))
                 from public.sessions s, span where s.workspace_id = p_workspace_id and s.state = 'scheduled' and s.starts_at > low
     union all select 'deskilo-session-room-hire', x.ends_at from public.session_room_reservations x where x.workspace_id = p_workspace_id and x.state = 'reserved'
     -- with a new day: the timetable grows by one, a month of hire is over, a count falls due, a pass comes near its end

@@ -46,6 +46,8 @@ revoke execute on function public.business_job_for(), public.business_job_now(),
 
 -- ── 2. the nine jobs ─────────────────────────────────────────────────────────────────────────────────────────────────
 select pg_temp.patch('session_attendance_close_tick', array[
+  -- the setting is only asked for a class that is over
+  [$a$where s.state = 'scheduled'$a$, $a$where s.state = 'scheduled' and s.ends_at < (select public.business_job_now())$a$],
   [$a$'sessions.attendance_close_minutes') < now()$a$, $a$'sessions.attendance_close_minutes') < public.business_job_now() and public.business_job_serves(s.workspace_id)$a$],
   [$a$v_started timestamptz := clock_timestamp();$a$, $a$v_started timestamptz := clock_timestamp(); -- real time: how long the job took$a$]]);
 select pg_temp.patch('session_deposit_holds_tick', array[
@@ -63,7 +65,22 @@ select pg_temp.patch('session_offers_tick', array[
   [$a$b.offered_until <= now() for update$a$, $a$b.offered_until <= public.business_now(v_s.workspace_id) for update$a$],
   [$a$'cancelled', offered_until = null, cancelled_at = now()$a$, $a$'cancelled', offered_until = null, cancelled_at = public.business_now(v_s.workspace_id)$a$],
   [$a$cancelled_at = now()$a$, $a$cancelled_at = public.business_now(v_s.workspace_id)$a$],
-  [$a$s.starts_at > now() order by$a$, $a$s.starts_at > public.business_job_now() and public.business_job_serves(s.workspace_id) order by$a$],
+  [$a$s.starts_at > now() order by$a$, $a$s.starts_at > public.business_job_now() and public.business_job_serves(s.workspace_id)
+                and (v_one is null or s.service_id = any(v_watched) and s.starts_at <= v_until) order by$a$],
+  -- A run for one business comes many times a day: it reads the rules of each service once, and looks at the classes that have come so near.
+  [$a$  v_failures jsonb := '[]'::jsonb;
+begin
+$a$, $a$  v_failures jsonb := '[]'::jsonb;
+  v_one uuid := public.business_job_for();
+  v_watched uuid[];
+  v_until timestamptz;
+begin
+  if v_one is not null then
+    select array_agg(x.id), public.business_now(v_one) + make_interval(hours => max((x.rules ->> 'min_check_hours')::integer)) into v_watched, v_until
+      from (select v.id, public.session_booking_rules(v_one, v.id) as rules from public.services v where v.workspace_id = v_one offset 0) x
+     where (x.rules ->> 'min_participants')::integer > 0;
+  end if;
+$a$],
   [$a$or now() <$a$, $a$or public.business_now(v_s.workspace_id) <$a$],
   [$a$v_started timestamptz := clock_timestamp();$a$, $a$v_started timestamptz := clock_timestamp(); -- real time: how long the job took$a$]]);
 select pg_temp.patch('session_generate_ahead', array[
@@ -83,9 +100,20 @@ select pg_temp.patch('session_notices_dispatch', array[
   [$a$where d.state = 'retry' and d.next_attempt_at <= now()$a$, $a$where d.state = 'retry' and d.next_attempt_at <= now() -- real time: the sending by a provider
                 and public.business_job_for() is null$a$],
   [$a$set next_attempt_at = now() + make_interval(mins => 2 * greatest(v_d.attempts, 1))$a$, $a$set next_attempt_at = now() + make_interval(mins => 2 * greatest(v_d.attempts, 1)) -- real time: the sending by a provider$a$],
-  [$a$and s.starts_at > now()$a$, $a$and s.starts_at > public.business_job_now()$a$],
+  -- a run for one business only looks at the classes its own reminder has come to
+  [$a$  v_failures jsonb := '[]'::jsonb;
+begin
+$a$, $a$  v_failures jsonb := '[]'::jsonb;
+  v_one uuid := public.business_job_for();
+  v_tells boolean := v_one is null or public.feature_effective(v_one, 'sessionNotices');
+  v_remind_until timestamptz := public.business_job_now() + make_interval(mins => (public.setting_value(v_one, 'sessions.reminder_lead_minutes') #>> '{}')::integer);
+begin
+$a$],
+  [$a$and s.starts_at > now()$a$, $a$and s.starts_at > public.business_job_now()
+       and (v_one is null or s.workspace_id = v_one and s.starts_at <= v_remind_until)$a$],
   [$a$l.lead) <= now()$a$, $a$l.lead) <= public.business_job_now()$a$],
-  [$a$not public.business_at_rest(b.workspace_id)$a$, $a$not public.business_at_rest(b.workspace_id) and public.business_job_serves(b.workspace_id)$a$],
+  [$a$and public.feature_effective(b.workspace_id, 'sessionNotices') and not public.business_at_rest(b.workspace_id)$a$, $a$and case when v_one is null then public.feature_effective(b.workspace_id, 'sessionNotices') and not public.business_at_rest(b.workspace_id)
+                and public.business_job_serves(b.workspace_id) else v_tells end$a$],
   [$a$q.due_at <= now() and coalesce(q.tried_at, q.due_at) <= now()$a$, $a$q.due_at <= public.business_job_now() and coalesce(q.tried_at, q.due_at) <= public.business_job_now()$a$],
   [$a$not public.business_at_rest(q.workspace_id)$a$, $a$not public.business_at_rest(q.workspace_id) and public.business_job_serves(q.workspace_id)$a$],
   [$a$v_reason, decided_at = now()$a$, $a$v_reason, decided_at = public.business_now(v_n.workspace_id)$a$],
@@ -143,7 +171,7 @@ language sql stable security definer set search_path to 'public' as $function$
               from (select distinct s.service_id from public.sessions s, span where s.workspace_id = p_workspace_id and s.state = 'scheduled' and s.starts_at > low) x,
                    lateral (select public.session_booking_rules(p_workspace_id, x.service_id) offset 0) b(r)),
   due(job, at) as (
-    select 'deskilo-session-attendance', s.ends_at + public.session_setting_minutes(p_workspace_id, 'sessions.attendance_close_minutes')
+    select 'deskilo-session-attendance', s.ends_at + (select public.session_setting_minutes(p_workspace_id, 'sessions.attendance_close_minutes'))
       from public.sessions s, span where s.workspace_id = p_workspace_id and s.state = 'scheduled' and s.ends_at <= high
     union all select 'deskilo-session-offers', b.offered_until from public.session_bookings b where b.workspace_id = p_workspace_id and b.state = 'offered'
     union all select 'deskilo-session-offers', s.starts_at - r.before from public.sessions s join rules r on r.service_id = s.service_id and r.least_ > 0
@@ -152,7 +180,7 @@ language sql stable security definer set search_path to 'public' as $function$
     union all select 'deskilo-class-purchase-holds', d.hold_until from public.session_place_purchases d where d.workspace_id = p_workspace_id and d.state = 'held'
     union all select 'deskilo-session-join-requests', r.lapses_at from public.session_join_requests r where r.workspace_id = p_workspace_id and r.state = 'requested'
     union all select 'deskilo-session-notices', n.due_at from public.session_notices n where n.workspace_id = p_workspace_id and n.state = 'queued'
-    union all select 'deskilo-session-notices', s.starts_at - make_interval(mins => (public.setting_value(p_workspace_id, 'sessions.reminder_lead_minutes') #>> '{}')::integer)
+    union all select 'deskilo-session-notices', s.starts_at - (select make_interval(mins => (public.setting_value(p_workspace_id, 'sessions.reminder_lead_minutes') #>> '{}')::integer))
                 from public.sessions s, span where s.workspace_id = p_workspace_id and s.state = 'scheduled' and s.starts_at > low
     union all select 'deskilo-session-room-hire', x.ends_at from public.session_room_reservations x where x.workspace_id = p_workspace_id and x.state = 'reserved'
     -- with a new day: the timetable grows by one, a month of hire is over, a count falls due, a pass comes near its end
@@ -235,8 +263,9 @@ begin
     v_at := case when v_again then v_at + interval '1 minute' else public.business_next_minute(p_workspace_id, v_at, p_until) end;
     exit when v_at is null or v_at > p_until;
     v_now := public.business_minute_run(p_workspace_id, v_at, v_at, p_stops);
-    -- the timetable counts each entry it looked at, also when nothing was new
-    v_again := v_now - 'deskilo-sessions-ahead' <> '{}'::jsonb;
+    -- The timetable counts each entry it looked at, also when nothing was new. A notice that is told makes nothing else due, but a run
+    -- of them ends at two hundred.
+    v_again := v_now - 'deskilo-sessions-ahead' - 'deskilo-session-notices' <> '{}'::jsonb or (v_now ->> 'deskilo-session-notices')::integer >= 200;
     select p_made || coalesce(jsonb_object_agg(e.key, e.value::integer + coalesce((p_made ->> e.key)::integer, 0)), '{}') into p_made from jsonb_each_text(v_now) e;
   end loop;
   return p_made;

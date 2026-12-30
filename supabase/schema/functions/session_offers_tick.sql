@@ -16,7 +16,15 @@ declare
   v_n int;
   v_started timestamptz := clock_timestamp(); -- real time: how long the job took
   v_failures jsonb := '[]'::jsonb;
+  v_one uuid := public.business_job_for();
+  v_watched uuid[];
+  v_until timestamptz;
 begin
+  if v_one is not null then
+    select array_agg(x.id), public.business_now(v_one) + make_interval(hours => max((x.rules ->> 'min_check_hours')::integer)) into v_watched, v_until
+      from (select v.id, public.session_booking_rules(v_one, v.id) as rules from public.services v where v.workspace_id = v_one offset 0) x
+     where (x.rules ->> 'min_participants')::integer > 0;
+  end if;
   for v_s in select s.* from public.sessions s
               where s.state = 'scheduled'
                 and exists (select 1 from public.session_bookings b where b.session_id = s.id and b.state = 'offered'
@@ -43,7 +51,8 @@ begin
       v_failures := v_failures || public.maintenance_failure('session', v_id::text, sqlstate);
     end;
   end loop;
-  for v_s in select s.* from public.sessions s where s.state = 'scheduled' and s.starts_at > public.business_job_now() and public.business_job_serves(s.workspace_id) order by s.id
+  for v_s in select s.* from public.sessions s where s.state = 'scheduled' and s.starts_at > public.business_job_now() and public.business_job_serves(s.workspace_id)
+                and (v_one is null or s.service_id = any(v_watched) and s.starts_at <= v_until) order by s.id
   loop
     v_id := v_s.id;
     begin

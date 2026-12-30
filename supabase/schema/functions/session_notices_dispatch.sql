@@ -23,6 +23,9 @@ declare
   v_dropped int := 0;
   v_started timestamptz := clock_timestamp(); -- real time: how long the job took
   v_failures jsonb := '[]'::jsonb;
+  v_one uuid := public.business_job_for();
+  v_tells boolean := v_one is null or public.feature_effective(v_one, 'sessionNotices');
+  v_remind_until timestamptz := public.business_job_now() + make_interval(mins => (public.setting_value(v_one, 'sessions.reminder_lead_minutes') #>> '{}')::integer);
 begin
   v_answers := case when public.business_job_for() is null then public.session_notice_answers() else '{"answered": 0, "failures": []}'::jsonb end;
   v_answered := (v_answers ->> 'answered')::int;
@@ -72,12 +75,14 @@ begin
      cross join lateral (select (public.setting_value(b.workspace_id, 'sessions.reminder_lead_minutes') #>> '{}')::int as lead) l
      where b.state = 'booked' and s.state = 'scheduled'
        and s.starts_at > public.business_job_now()
+       and (v_one is null or s.workspace_id = v_one and s.starts_at <= v_remind_until)
        and l.lead > 0 and s.starts_at - make_interval(mins => l.lead) <= public.business_job_now()
        and b.created_datetime < s.starts_at - make_interval(mins => l.lead)
        and not exists (select 1 from public.session_notices n
                         where n.workspace_id = b.workspace_id and n.booking_id = b.id and n.kind = 'session_reminder'
                           and n.occasion = public.session_reminder_occasion(s))
-       and public.feature_effective(b.workspace_id, 'sessionNotices') and not public.business_at_rest(b.workspace_id) and public.business_job_serves(b.workspace_id)
+       and case when v_one is null then public.feature_effective(b.workspace_id, 'sessionNotices') and not public.business_at_rest(b.workspace_id)
+                and public.business_job_serves(b.workspace_id) else v_tells end
      order by s.starts_at
   loop
     exit when v_reminders >= p_limit;
