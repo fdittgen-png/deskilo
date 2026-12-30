@@ -7,6 +7,8 @@ import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_organisation_overview.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/seed/demo_organisation_seed.dart';
+import 'package:deskilo/core/demo/seed/demo_remote_order_seed.dart' show demoRemoteOrders;
+import 'package:deskilo/features/me/domain/my_waiting.dart' show OtherServersPart;
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -24,6 +26,16 @@ void main() {
     final house = overview.houses.firstWhere((h) => h.workspaceId == demoMilanSpaceId);
     expect(milan.overdueMinor, house.overdue?.minor, reason: 'one figure, read the same way');
     expect(milan.overdueCount, greaterThan(0), reason: 'Milan has an invoice overdue');
+  });
+
+  test('what waits with other servers is told by its parts, as the lists of the business show it', () async {
+    final fixture = DemoFixture.build();
+    final row = (await DemoMyWaiting(fixture).read()).firstWhere((r) => r.workspaceId == demoFirstSpaceId);
+    final waits = [for (final o in await demoRemoteOrders(fixture).of(demoFirstSpaceId)) if (o.waitsForUs) o];
+    expect(waits, isNotEmpty);
+    final orders = row.otherServers.firstWhere((p) => p.part == OtherServersPart.orders);
+    expect(orders.count, waits.length);
+    expect(row.rest + row.otherServers.fold(0, (sum, p) => sum + p.count), row.count);
   });
 
   test('something waits for the owner in two businesses or more, each with its time', () async {

@@ -14,11 +14,13 @@ import 'instance_capacity.dart';
 import 'instance_trace_report.dart';
 import 'instance_trace_timings.dart';
 import 'linked_servers.dart';
+import 'operator_old_records.dart';
 
 export '../../../core/instance/instance_jobs.dart';
 export 'business_rest.dart';
 export 'instance_capacity.dart';
 export 'linked_servers.dart';
+export 'operator_old_records.dart';
 
 /// What the signed-in person is for the installation.
 enum InstanceRole { owner, delegate }
@@ -178,6 +180,12 @@ abstract interface class InstanceRepository {
 
   /// Wakes the business [id] and its test room.
   Future<void> wakeBusiness(String id);
+
+  /// The businesses that moved away with their old records, for the operator only; null from a server that does not say it yet.
+  Future<List<OperatorOldRecords>?> oldRecords();
+
+  /// Asks the owner of the business [id] about its old records from now on, after a no as well. Only the owner answers.
+  Future<void> askOldRecords(String id);
 
   /// A pass with which the tool on the command line acts for the operator for 15 minutes. Needs the second factor.
   Future<String> movePass();

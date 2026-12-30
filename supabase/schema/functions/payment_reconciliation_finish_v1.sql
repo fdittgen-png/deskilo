@@ -68,7 +68,8 @@ begin
       and not exists (select 1 from jsonb_array_elements(v_unreadable) u where u ->> 'intent' = i.id::text);
   delete from public.payment_reconciliation_checks c
    using public.payment_intents i
-   where c.intent_id = i.id and c.workspace_id = p_workspace_id and i.status <> 'created';
+   where c.intent_id = i.id and c.workspace_id = p_workspace_id and i.status <> 'created'
+     and not exists (select 1 from public.payment_adjustments a where a.intent_id = i.id and a.state = 'open');
   insert into public.payment_reconciliation_runs
     (workspace_id, started_at, read_count, settled_count, ended_count, left_count,
      abandoned_count, unreadable_count, unreadable, malformed)

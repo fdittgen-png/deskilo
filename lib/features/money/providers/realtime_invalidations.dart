@@ -129,7 +129,7 @@ final moneyInvalidations = [
   // a change of the document itself.
   InvalidationContribution(
     const ['remote_orders', 'remote_business_links', 'purchase_orders', 'customer_orders'],
-    [remoteOrdersProvider, remoteOrderProvider],
+    [remoteOrdersProvider, remoteOrdersOfDocumentsProvider, remoteOrderProvider],
   ),
   InvalidationContribution(const ['number_sequences'], [numberSequencesProvider]),
   InvalidationContribution(const ['suppliers'], [suppliersProvider, supplierReviewsProvider, supplierBankHistoryProvider]),

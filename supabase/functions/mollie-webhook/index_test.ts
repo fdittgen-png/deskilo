@@ -77,10 +77,9 @@ Deno.test("a payment whose intent waits for it: Mollie asked with the business's
   const f = fake();
   const { status, asked } = await call(f, `?intent=${INTENT}`);
   assertEquals(status, 200);
-  assertEquals(asked, [{
-    url: "https://api.mollie.com/v2/payments/tr_late",
-    auth: `Bearer ${KEY}`,
-  }]);
+  // the payment, then its two lists, each with the business's own key
+  assertEquals(asked.map((a) => a.url.replace(/^https:\/\/api\.mollie\.com\/v2\/payments\/|\?.*$/g, "")), ["tr_late", "tr_late/refunds", "tr_late/chargebacks"]);
+  assertEquals(asked.every((a) => a.url.startsWith("https://api.mollie.com/") && a.auth === `Bearer ${KEY}`), true);
   assertEquals(f.rows[0].order_id, "tr_late");
   assertEquals(settled(f), [["mollie", "tr_late"]]);
 });
@@ -201,4 +200,70 @@ Deno.test("a business that has left: the notice is kept and accepted, nothing is
   assertEquals((await call(f, `?intent=${INTENT}`)).status, 200);
   assertEquals(asked.map(([name, args]) => [name, args.p_number, args.p_kind, args.p_intent]), [["payment_late_note_v1", "tr_late", "payment", INTENT]]);
   assertEquals(JSON.stringify(f.rows), before);
+});
+
+/** Mollie's answers for the payment: itself with its running totals, and its two
+ * lists; a number is a status without a body. */
+function lists(refunds: unknown[] | number, chargebacks: unknown[] | number, totals: Record<string, unknown> = {}) {
+  const page = (name: string, of: unknown[] | number) => typeof of === "number" ? new Response("", { status: of }) : Response.json({ _embedded: { [name]: of }, _links: { next: null } });
+  let asked = 0;
+  // asked in this order on every report: the payment, its refunds, its chargebacks
+  return () => Promise.resolve([
+    () => Response.json({ ...payment({ reference: "PAY-2026-0001", deskilo_intent: INTENT }), ...totals }),
+    () => page("refunds", refunds),
+    () => page("chargebacks", chargebacks),
+  ][asked++ % 3]());
+}
+const eur = (value: string) => ({ value, currency: "EUR" });
+const refund = (id: string, value: string, status = "refunded") => ({ id, status, amount: eur(value), createdAt: "2026-12-01T10:00:00+00:00" });
+
+Deno.test("a refund before its payment is kept, and the payment is there too", async () => {
+  // Mollie tells of the refund first; the payment's own report never came
+  const f = fake();
+  assertEquals((await call(f, `?intent=${INTENT}`, lists([refund("re_1", "2.00")], [], { amountRefunded: eur("2.00") }))).status, 200);
+  assertEquals(f.rpcCalls.map((c) => c.name), ["settle_online_payment", "payment_adjustment_put_v1"]);
+  assertEquals([f.kept(), f.rows[0].status], [["refund re_1 done 200 EUR"], "reversed"]);
+});
+
+Deno.test("two refunds are two records, and the same report twice changes nothing", async () => {
+  const f = fake({ rows: waiting("tr_late") });
+  const both = lists([refund("re_2", "3.00"), refund("re_1", "2.00")], [], { amountRefunded: eur("5.00") });
+  for (let i = 0; i < 2; i++) assertEquals((await call(f, "", both)).status, 200);
+  assertEquals(f.kept(), ["refund re_2 done 300 EUR", "refund re_1 done 200 EUR"]);
+});
+
+Deno.test("a refund that fails afterwards: the payment stands again", async () => {
+  const f = fake({ rows: waiting("tr_late") });
+  await call(f, "", lists([refund("re_1", "2.00", "processing")], []));
+  assertEquals(f.rows[0].status, "reversed");
+  assertEquals((await call(f, "", lists([refund("re_1", "2.00", "failed")], []))).status, 200);
+  assertEquals([f.kept(), f.rows[0].status], [["refund re_1 failed 200 EUR"], "captured"]);
+});
+
+Deno.test("a chargeback holds the payment until Mollie says that it was reversed: then it is won", async () => {
+  const f = fake({ rows: waiting("tr_late") });
+  const chargeback = { id: "chb_1", amount: eur("12.50"), createdAt: "2026-12-01T10:00:00+00:00" };
+  await call(f, "", lists([], [chargeback], { amountChargedBack: eur("12.50") }));
+  assertEquals([f.kept(), f.rows[0].status], [["dispute chb_1 open 1250 EUR"], "reversed"]);
+  await call(f, "", lists([], [{ ...chargeback, reversedAt: "2026-12-09T10:00:00+00:00" }]));
+  assertEquals([f.kept(), f.rows[0].status], [["dispute chb_1 won 1250 EUR"], "captured"]);
+});
+
+Deno.test("lists Mollie refuses for good: each running total is kept without a number", async () => {
+  const f = fake({ rows: waiting("tr_late") });
+  assertEquals((await call(f, "", lists(403, 403, { amountRefunded: eur("2.00"), amountChargedBack: eur("1.00") }))).status, 200);
+  assertEquals([f.kept(), f.rows[0].status], [["dispute - open ?", "refund - done ?"], "reversed"]);
+});
+
+Deno.test("a list that cannot be read now: the payment is settled, and Mollie reports again", async () => {
+  const f = fake({ rows: waiting("tr_late") });
+  assertEquals((await call(f, "", lists(503, []))).status, 500);
+  assertEquals([f.kept(), f.rows[0].status], [[], "captured"]);
+  assertEquals((await call(f, "", lists([refund("re_1", "2.00")], []))).status, 200);
+  assertEquals(f.kept(), ["refund re_1 done 200 EUR"]);
+});
+
+Deno.test("a record that is not kept is asked for again", async () => {
+  const f = fake({ rows: waiting("tr_late"), rpcErrors: { payment_adjustment_put_v1: atRest } });
+  assertEquals((await call(f, "", lists([refund("re_1", "2.00")], []))).status, 500);
 });

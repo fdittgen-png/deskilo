@@ -329,8 +329,8 @@ String _attentionTitle(AppLocalizations l10n, Attention item, AppFormat format) 
       AttentionAction.answerOtherServerOrder => l10n.attentionOtherServerOrder(item.business),
       AttentionAction.checkOtherServerOrder => l10n.attentionOtherServerOrderCheck(item.business),
       AttentionAction.setLinkLimit => l10n.attentionLinkLimit(item.business),
-      AttentionAction.renewAssistantAccess =>
-        l10n.attentionRenewAssistantAccess,
+      AttentionAction.answerOldRecords => l10n.attentionOldRecords(item.business),
+      AttentionAction.renewAssistantAccess => l10n.attentionRenewAssistantAccess,
       AttentionAction.takeOfferedPlaces =>
         l10n.attentionTakeOfferedPlaces(item.count),
       AttentionAction.checkLostBookings =>
@@ -488,7 +488,7 @@ String _usualRoute(AttentionAction action) => switch (action) {
       AttentionAction.takeOutOfGroup => '/workspace-settings',
       AttentionAction.agreeToOtherServer || AttentionAction.checkOtherServerMessage || AttentionAction.askMovedPartner || AttentionAction.invitePartnerAgain || AttentionAction.setLinkLimit => '/settings/customer-links',
       AttentionAction.answerOtherServerOrder || AttentionAction.checkOtherServerOrder => Routes.moneyOrders,
-      AttentionAction.renewAssistantAccess => '/assistants/connect',
+      AttentionAction.renewAssistantAccess => '/assistants/connect', AttentionAction.answerOldRecords => Routes.oldRecords,
       AttentionAction.takeOfferedPlaces => Routes.sessionBooking,
       AttentionAction.checkLostBookings => Routes.reserve,
       // The person's own pages: their sources name the address the personal

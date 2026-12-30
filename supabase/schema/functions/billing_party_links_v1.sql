@@ -17,7 +17,7 @@ begin
              'business', case when l.state = 'confirmed' then w.name end) || public.interworkspace_auto_said(l.auto_accept, l.auto_accept_since, l.auto_accept_by)
                || public.interworkspace_limit_said(l.auto_limit_percent, l.auto_limit_cents, l.auto_limit_notice)
            order by l.requested_at desc, l.id)
-      from public.billing_party_links l join public.workspaces w on w.id = l.target_workspace_id
+      from public.billing_party_links l left join public.workspaces w on w.id = l.target_workspace_id
      where l.workspace_id = p_workspace_id), '[]'::jsonb);
 end;
 $function$

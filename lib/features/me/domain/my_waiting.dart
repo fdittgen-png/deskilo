@@ -9,29 +9,79 @@ import '../../../core/text/collation.dart';
 import '../../workspace/domain/workspace.dart';
 import 'space_pairs.dart';
 
+/// What of the businesses on other servers waits: a connection to agree to, a connection to look at because a message did not
+/// arrive or the business moved, or an order to answer or to look at. The names are the server's.
+enum OtherServersPart { agree, messages, orders }
+
+/// The side a business has towards one on another server: it buys there, or it sells there.
+enum OtherServersSide { buyer, seller }
+
+/// One part of what waits of businesses on other servers, which the person may act on.
+@immutable
+class OtherServersWaiting {
+  const OtherServersWaiting({required this.part, required this.count, this.since, this.side, this.record});
+
+  /// The part [part] as the server counts it in [r].
+  factory OtherServersWaiting.fromJson(OtherServersPart part, JsonReader r) => OtherServersWaiting(
+    part: part,
+    count: r.integer('count'),
+    since: r.dateTimeOrNull('since'),
+    side: OtherServersSide.values.asNameMap()[r.stringOrNull('side')],
+    record: r.stringOrNull('record'),
+  );
+
+  final OtherServersPart part;
+  final int count;
+
+  /// When the oldest of them began to wait; null when the server gave no time.
+  final DateTime? since;
+
+  /// The side all of them are on; null when they are on both.
+  final OtherServersSide? side;
+
+  /// The one supplier or customer, or the one order, all of them are about; null when there are several.
+  final String? record;
+}
+
 /// What waits for the person in one business, on one side of it.
 @immutable
 class BusinessWaiting {
-  const BusinessWaiting({required this.workspaceId, this.count = 0, this.since, this.partial = false});
+  const BusinessWaiting({
+    required this.workspaceId,
+    this.count = 0,
+    this.since,
+    this.partial = false,
+    this.otherServers = const [],
+    this._restSince,
+  });
 
   /// One row of `my_waiting_v1`: its lists added up, the oldest of their times kept. A list the person may not open is
-  /// not in the row.
+  /// not in the row. What waits of other servers is also told by its parts; a server from before them gives the sum alone.
   factory BusinessWaiting.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'my_waiting_v1');
     var count = 0;
-    DateTime? since;
+    DateTime? since, restSince;
+    DateTime? older(DateTime? a, DateTime? b) => a == null || b != null && b.isBefore(a) ? b : a;
+    final servers = r.objectOrNull('other_servers');
+    final parts = [
+      for (final part in OtherServersPart.values)
+        if (servers?.objectOrNull(part.name) case final said?) OtherServersWaiting.fromJson(part, said),
+    ];
     for (final kind in const ['requests', 'joins', 'links', 'invoices', 'orders', 'other_servers']) {
       final list = r.objectOrNull(kind);
       if (list == null) continue;
       count += list.integer('count');
       final at = list.dateTimeOrNull('since');
-      if (at != null && (since?.isAfter(at) ?? true)) since = at;
+      since = older(since, at);
+      if (kind != 'other_servers') restSince = older(restSince, at);
     }
     return BusinessWaiting(
       workspaceId: r.string('workspace_id'),
       count: count,
       since: since,
       partial: r.strings('failed').isNotEmpty,
+      otherServers: [for (final p in parts) if (p.count > 0) p],
+      restSince: restSince,
     );
   }
 
@@ -45,6 +95,16 @@ class BusinessWaiting {
 
   /// True when a list of this business could not be read: [count] is then what is known, not everything.
   final bool partial;
+
+  /// What of [count] is about businesses on other servers, part by part; empty where nothing is, or an older server does not say.
+  final List<OtherServersWaiting> otherServers;
+  final DateTime? _restSince;
+
+  /// What waits beside [otherServers].
+  int get rest => otherServers.fold(count, (left, part) => left - part.count);
+
+  /// When the oldest of [rest] began to wait.
+  DateTime? get restSince => otherServers.isEmpty ? since : _restSince;
 }
 
 /// Where a person's waiting things are read, across their businesses. The Demo and the tests answer it from memory.

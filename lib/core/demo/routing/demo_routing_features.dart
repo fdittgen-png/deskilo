@@ -8,6 +8,9 @@ export 'package:deskilo/features/me/providers/me_providers.dart'
     show
         BusinessWaiting,
         MyWaitingPort,
+        OtherServersPart,
+        OtherServersSide,
+        OtherServersWaiting,
         linkedMeRepositoryProvider,
         meCalendarFeedRepositoryProvider,
         meCalendarRepositoryProvider,

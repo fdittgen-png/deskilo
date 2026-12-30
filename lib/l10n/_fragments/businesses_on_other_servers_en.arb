@@ -443,5 +443,32 @@
   "attentionOtherServerMessage": "A message to a business on another server did not arrive",
   "@attentionOtherServerMessage": {
     "description": "a message to a business on another server did not arrive"
+  },
+  "meNeedsServersAgree": "{count, plural, one{{count} connection with another server to agree to} other{{count} connections with other servers to agree to}}",
+  "@meNeedsServersAgree": {
+    "description": "a line of a business on Me, under Needs you: connections with businesses on other servers the person has to agree to; opens the customer, the supplier or their list",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "meNeedsServersMessages": "{count, plural, one{{count} connection with another server to look at} other{{count} connections with other servers to look at}}",
+  "@meNeedsServersMessages": {
+    "description": "a line of a business on Me, under Needs you: connections with businesses on other servers to look at: a message did not arrive, or the business moved; opens the customer, the supplier or their list",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "meNeedsServersOrders": "{count, plural, one{{count} order with another server to answer or look at} other{{count} orders with other servers to answer or look at}}",
+  "@meNeedsServersOrders": {
+    "description": "a line of a business on Me, under Needs you: orders with businesses on other servers to answer or to look at; opens the order or the list of orders",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

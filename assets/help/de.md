@@ -7379,6 +7379,29 @@ Ein Betrieb kann auf einen anderen DesKilo-Server umziehen. Öffnen Sie ihn dana
 
 Der Inhaber findet dort auch den Weg zu **Umzug auf einen anderen Server**.
 
+Stimmt der Inhaber zu, dass die alten Daten gelöscht werden, nennt die Seite den Tag. Gehen Sie vorher auf den neuen Server: Danach gilt Ihr Code nicht mehr.
+
+### Alte Daten auf diesem Server
+
+**Zielgruppe:** Inhaber
+
+Ihr Betrieb ist umgezogen, und seine alten Daten liegen noch auf dem alten Server. Sie entscheiden, ob sie gelöscht werden. Ohne Ihr Ja bleiben sie.
+
+1. Öffnen Sie auf dem alten Server **Was auf Sie wartet** und drücken Sie die Zeile zu den alten Daten. Sie kommt einige Tage, bevor der Server Sie fragt.
+2. Bietet die Seite eine Datei an, drücken Sie **Datei speichern** oder **Ich brauche sie nicht**. In der Datei steht, was nur der alte Server weiß: wer welchen Datensatz gelesen hat, und Zahlungen, die spät kamen.
+3. Lesen Sie, was geht und was bleibt. Die Seite nennt neben Ihrem Betrieb den Server. Drücken Sie **Ja, löschen** oder **Nein, behalten**.
+4. Für ein Ja geben Sie den Namen des Betriebs ein und bestätigen mit Ihrem zweiten Faktor.
+
+**Gut zu wissen**
+
+- Der Betreiber des Servers legt fest, nach wie vielen Tagen Sie gefragt werden. Am Anfang sind es 30.
+- Die alten Daten werden sieben Tage nach Ihrem Ja gelöscht, in der Nacht. Bis dahin behalten Sie sie mit **Mein Ja zurücknehmen**.
+- Nach einem Nein bleiben sie, und Sie werden später wieder gefragt.
+- Was gelöscht ist, lässt sich nicht zurückholen. Der alte Server behält den Namen des Betriebs, wo er jetzt ist und den Tag des Umzugs. Partner dort behalten die Bestellungen, die sie mit Ihnen teilen.
+- Sobald das Löschen beginnt, gelten die Codes des alten Servers nicht mehr. Sehen Sie vor Ihrem Ja auf dem neuen Server nach, wer noch nicht gekommen ist.
+
+**Siehe auch:** [Wenn Ihr Betrieb umgezogen ist](help:user.workspace.moved)
+
 ### Ich war schon Mitglied
 
 **Zielgruppe:** Alle
@@ -8584,7 +8607,7 @@ Sie möchten, dass Mitglieder eine offene Rechnung online auf Ihr eigenes Anbiet
 
 Die Schlüssel stammen aus dem eigenen Dashboard des Anbieters: **Client-ID**, **Secret**, **Umgebung**, **Webhook-ID** und **Rückkehr-URL** für PayPal; **Secret Key**, **Webhook-Signaturgeheimnis** und **Rückkehr-URL** für Stripe; **API-Schlüssel** und **Rückkehr-URL** für Mollie und Wero. Halten Sie Test- und Live-Schlüssel getrennt: Alle Schlüssel, die Sie eingeben, müssen zum selben Modus gehören.
 
-Ein echter Bereich nimmt Zahlungen nur mit Live-Schlüsseln an: Mit Testschlüsseln wird die Online-Zahlung eines Mitglieds abgelehnt. Für Stripe hört der Webhook-Endpunkt auch auf **charge.dispute.created** und **charge.refunded**: Eine Zahlung, die der Anbieter rückgängig macht (eine Erstattung oder ein Widerspruch), wird dann als rückgängig gemacht markiert, und Sie berichtigen den Saldo des Mitglieds. Solange niemand, der die Finanzen sieht, sie unter **Vom Anbieter rückgängig gemacht** auf dem Zahlungsbildschirm als **Angesehen** markiert hat, nennt die Übersicht, wie viele Rückbuchungen warten.
+Ein echter Bereich nimmt Zahlungen nur mit Live-Schlüsseln an: Mit Testschlüsseln wird die Online-Zahlung eines Mitglieds abgelehnt. Für Stripe hört der Webhook-Endpunkt auch auf **charge.dispute.created** und **charge.refunded**: Eine Zahlung, die der Anbieter rückgängig macht (eine Erstattung oder ein Widerspruch), wird dann als rückgängig gemacht markiert, und Sie berichtigen den Saldo des Mitglieds. Wählen Sie dort auch **refund.created**, **refund.updated**, **refund.failed**, **charge.dispute.updated**, **charge.dispute.closed**, **charge.dispute.funds_withdrawn** und **charge.dispute.funds_reinstated**: Dann wird jede Erstattung und jeder Widerspruch mit dem eigenen Betrag festgehalten, und eine Zahlung gilt wieder, wenn die Erstattung fehlschlug oder der Widerspruch gewonnen wurde. Ein Endpunkt, der nur die ersten beiden sendet, arbeitet weiter. Solange niemand, der die Finanzen sieht, sie unter **Vom Anbieter rückgängig gemacht** auf dem Zahlungsbildschirm als **Angesehen** markiert hat, nennt die Übersicht, wie viele Rückbuchungen warten.
 
 Eine Installation, die Zahlungen nur probt, kann `DESKILO_ALLOW_TEST_PAYMENTS=true` in der Umgebung ihrer Funktionen setzen: Dann werden Bestellungen mit Testschlüsseln eröffnet und Ereignisse im Testmodus verarbeitet; auf einer Installation, die echte Zahlungen annimmt, darf diese Einstellung nie gesetzt sein.
 
@@ -11750,6 +11773,15 @@ Auf der Seite **Umzug auf einen anderen Server** sieht der Inhaber die Personen 
 4. Erstellen Sie einen neuen Code für die richtige Person. Die alten Codes dieses Mitgliedseintrags gelten nie wieder, und das Persönliche vom alten Server kommt nie mehr.
 
 **Jemand anderes hat den Code dieser Person** bei einem Namen heißt: Ein anderes Konto hat den richtigen Code des alten Servers eingegeben. Fragen Sie nach, wer gekommen ist, und beenden Sie die Mitgliedschaft, wenn es die falsche Person war.
+
+**Die alten Daten auf dem alten Server**
+
+Nach dem Umzug bleiben die Daten auf dem alten Server, bis der Inhaber zustimmt, dass sie gelöscht werden. Unter **Diagnose**, **Betriebe** findet der Betreiber die Liste **Weggezogene Betriebe**: wann jeder umgezogen ist, wie groß die letzte Kopie war, wie weit die Frage ist und was im Weg steht. **Den Inhaber erneut fragen** lässt die Frage jetzt kommen. Nur der Inhaber kann Ja sagen, und kein Knopf löscht hier etwas.
+
+**Wenn Sie eine Sicherung des alten Servers zurückspielen**
+
+- Ein weggezogener Betrieb kann wieder hier sein. **Sicherheitsprüfung starten** sagt dann **Ein weggezogener Betrieb ist wieder hier** und nennt die Adresse, unter der er jetzt zu Hause ist. Der Server legt ihn in der folgenden Nacht zur Ruhe und fragt den Inhaber neu. Auch die Liste nennt ihn.
+- Eine Sicherung von vor dem Umzug weiß nichts vom Umzug. Legen Sie den Betrieb selbst zur Ruhe, bevor Sie jemanden hineinlassen.
 
 **Siehe auch:** [Die Schritte des Inhabers](help:user.workspace.settings.move)
 

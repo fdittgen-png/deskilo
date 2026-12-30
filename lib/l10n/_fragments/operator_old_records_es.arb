@@ -1,0 +1,21 @@
+{
+  "operatorRecordsTitle": "Negocios que se han mudado",
+  "operatorRecordsText": "Sus datos antiguos siguen en este servidor hasta que el propietario del negocio acepte que se borren. Solo el propietario puede decir que sí.",
+  "operatorRecordsEmpty": "Ningún negocio se ha mudado de este servidor.",
+  "operatorRecordsMoved": "En {address} desde el {date}.",
+  "operatorRecordsSize": "Última copia: {rows} registros, {files} archivos.",
+  "operatorRecordsWaits": "Se preguntará al propietario el {date}.",
+  "operatorRecordsAsked": "Se pregunta al propietario desde el {date} y aún no ha respondido.",
+  "operatorRecordsAgreed": "El propietario ha aceptado. Los datos se borran a partir del {date}.",
+  "operatorRecordsRuns": "Los datos se están borrando: {rows} registros borrados.",
+  "operatorRecordsFiles": "Los {rows} registros están borrados. Se están borrando los archivos.",
+  "operatorRecordsDone": "Todo se borró el {date}.",
+  "operatorRecordsUndecided": "Todavía no se borra nada: esta versión del servidor no sabe qué hacer con {what}. Actualice el servidor; si sigue igual, comunique estos nombres.",
+  "operatorRecordsFileLeft": "Un archivo aún no se ha podido borrar. El servidor lo intenta de nuevo por sí solo.",
+  "operatorRecordsBusy": "Los datos estaban en uso. El servidor lo intenta de nuevo por sí solo.",
+  "operatorRecordsStopped": "El borrado se ha detenido. El servidor lo intenta de nuevo por sí solo; si sigue igual, comunique este código: {what}",
+  "operatorRecordsAsk": "Preguntar de nuevo al propietario",
+  "operatorRecordsAskedNow": "Desde ahora se pregunta al propietario de {business}.",
+  "operatorRecordsNotAsked": "No se ha preguntado al propietario. Inténtelo de nuevo.",
+  "operatorRecordsBack": "El negocio está de nuevo aquí. No se borra nada más de él y sus archivos se quedan."
+}

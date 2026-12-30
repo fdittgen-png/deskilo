@@ -1,14 +1,36 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// What the check of the installation found about the jobs of the database, in the reader's language. The jobs are named as
-// the page Diagnostics names them.
+// What the check of the installation found about the jobs of the database, and about a business that moved and is here again, in the
+// reader's language. The jobs are named as the page Diagnostics names them.
+import 'package:flutter/foundation.dart' show visibleForTesting;
+
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/instance/doctor_finding.dart';
 import '../../../../core/instance/installation_job_words.dart';
 import '../../../../core/instance/instance_jobs_check.dart';
+import '../../../../core/privacy/recording_privacy.dart';
 import '../../../../l10n/app_localizations.dart';
 
+/// [finding] for a page that is filmed: a business that came back is under an invented name and address. The others name no business.
+DoctorFinding filmedDoctorFinding(DoctorFinding finding) {
+  if (finding.words != DoctorWords.movedBack) return finding;
+  final [name, address, atRest] = finding.facts;
+  return DoctorFinding.typed(finding.level, DoctorWords.movedBack, facts: [recordingName('$name', '$name'), recordingReference('$address'), atRest]);
+}
+
+/// The title of a finding about what the database says of itself: its jobs, or a business that a restored backup brought back.
+String doctorDatabaseTitle(AppLocalizations l10n, DoctorFinding finding) =>
+    finding.words == DoctorWords.jobs ? doctorJobsTitle(l10n, finding) : l10n.instanceDoctorMovedBackTitle;
+
+/// What such a finding says. A business that came back is named with its address now, and whether it is at rest here already.
+String doctorDatabaseDetail(AppLocalizations l10n, DoctorFinding finding, AppFormat format) {
+  if (finding.words == DoctorWords.jobs) return _doctorJobsDetail(l10n, finding, format);
+  final [name, address, atRest] = finding.facts;
+  return atRest == true ? l10n.instanceDoctorMovedBackDetail('$name', '$address') : l10n.instanceDoctorMovedBackOpenDetail('$name', '$address');
+}
+
 /// The title of a finding about the jobs.
+@visibleForTesting
 String doctorJobsTitle(AppLocalizations l10n, DoctorFinding finding) {
   final count = finding.count ?? 0;
   return switch (finding.facts[0] as JobCheck) {
@@ -24,7 +46,7 @@ String doctorJobsTitle(AppLocalizations l10n, DoctorFinding finding) {
 }
 
 /// What such a finding says: which jobs it is about, and what to do. [format] writes the time as the reader does.
-String doctorJobsDetail(AppLocalizations l10n, DoctorFinding finding, AppFormat format) {
+String _doctorJobsDetail(AppLocalizations l10n, DoctorFinding finding, AppFormat format) {
   final facts = finding.facts;
   final names = [for (final name in facts[1] as List<String>) installationJobTitle(l10n, name)].join('; ');
   return switch (facts[0] as JobCheck) {
