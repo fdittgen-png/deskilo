@@ -3043,8 +3043,8 @@ constraint profiles.profiles_whatsapp_typed_check CHECK ((char_length(whatsapp_t
 constraint profiles.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint project_entries.project_entries_bill_fkey FOREIGN KEY (bill) REFERENCES purchase_documents(id)
 constraint project_entries.project_entries_billable_kind CHECK ((billable OR (kind = ANY (ARRAY['Time'::text, 'Sale'::text]))))
+constraint project_entries.project_entries_billed_price CHECK (((sell IS NOT NULL) OR (kind <> ALL (ARRAY['Time'::text, 'Sale'::text])) OR ((kind = 'Time'::text) AND (NOT billable))))
 constraint project_entries.project_entries_check CHECK (((place IS NULL) OR ((kind = 'Event'::text) AND ((char_length(place) >= 1) AND (char_length(place) <= 120)))))
-constraint project_entries.project_entries_check1 CHECK (((kind <> ALL (ARRAY['Time'::text, 'Sale'::text])) OR (sell IS NOT NULL)))
 constraint project_entries.project_entries_check5 CHECK (((kind <> ALL (ARRAY['Partner'::text, 'Event'::text])) OR (cost IS NULL)))
 constraint project_entries.project_entries_cost_check CHECK ((cost > (0)::numeric))
 constraint project_entries.project_entries_cost_net_check CHECK ((cost_net > (0)::numeric))
@@ -8151,9 +8151,9 @@ routine public.project_documents(w uuid, project uuid) -> jsonb | function | inv
 routine public.project_draft_answer(w uuid, draft uuid) -> jsonb | function | invoker | stable | exec:service_role | body:d402eb62a42d
 routine public.project_entry_booking(w uuid, booking uuid, at_time timestamp with time zone, minutes integer) -> jsonb | function | invoker | stable | exec:service_role | body:bad4cd730a64
 routine public.project_entry_state(w uuid, only_project uuid) -> TABLE(entry uuid, state text) | function | invoker | stable | exec:service_role | body:aa81f20bc54d
-routine public.project_fields_check(w uuid, op text, data jsonb) -> void | function | invoker | stable | exec:service_role | body:44cf1e6b3587
+routine public.project_fields_check(w uuid, op text, data jsonb) -> void | function | invoker | stable | exec:service_role | body:75b9632bc87c
 routine public.project_invoice_entries(w uuid, op text, data jsonb, p freelance_projects, buys boolean) -> jsonb | function | invoker | volatile | exec:service_role | body:2122cc36894d
-routine public.project_member_time(w uuid, op text, data jsonb) -> jsonb | function | invoker | volatile | exec:service_role | body:99283ed8c022
+routine public.project_member_time(w uuid, op text, data jsonb) -> jsonb | function | invoker | volatile | exec:service_role | body:445e21ce424e
 routine public.project_milestone_bills(m project_milestones, kind text, extra boolean) -> boolean | function | invoker | immutable | exec:service_role | body:dce4c5d6789e
 routine public.project_milestone_changes_kept() -> trigger | function | invoker | volatile | exec:service_role | body:cc20ade4341e
 routine public.project_milestone_check(w uuid, data jsonb) -> void | function | invoker | stable | exec:service_role | body:ce23c32caaee
@@ -8170,8 +8170,8 @@ routine public.project_overview(w uuid, project uuid) -> jsonb | function | invo
 routine public.project_own_work(p_member_id uuid) -> SETOF project_entries | function | definer | stable | exec:service_role | body:92d7e6efa652
 routine public.project_own_work_closed(p_member_id uuid) -> text | function | definer | stable | exec:service_role | body:9b7165e463c9
 routine public.project_schedule_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:52c0ea5daab5
-routine public.project_set_milestone(w uuid, data jsonb, buys boolean) -> jsonb | function | invoker | volatile | exec:service_role | body:39532c415177
-routine public.project_work_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3fce656edf09
+routine public.project_set_milestone(w uuid, data jsonb, buys boolean) -> jsonb | function | invoker | volatile | exec:service_role | body:bf32f7025f58
+routine public.project_work_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:23a7fe2d7ec2
 routine public.propose_counterpart_v1(p_workspace_id uuid, p_kind text, p_document_id uuid, p_partner_id uuid, p_revision integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ed77a6c554e6
 routine public.propose_price_negotiation(p_member_id uuid, p_fee_cents integer, p_overage_fee_cents integer, p_discount_percent numeric, p_note text, p_valid_from date, p_subscription_pct integer, p_items jsonb) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:a0edc643602e
 routine public.protect_enrolled_installation() -> trigger | function | invoker | volatile | exec: | body:1bfa66ade934
