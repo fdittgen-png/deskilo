@@ -23,16 +23,16 @@ select coalesce(p_member.workspace_id = p_group.workspace_id and p_member.status
     else exists (
       select 1 from public.sessions s join public.services v on v.id = s.service_id
         -- a date, a place or an enrolment that was given up after p_since still counts: its row was changed then
-        cross join lateral (select p_since < now() as looks_back) l
+        cross join lateral (select p_since < public.business_now(p_group.workspace_id) as looks_back, public.workspace_was_dated(p_group.workspace_id) as dated) l
        where s.workspace_id = p_group.workspace_id and s.ends_at > p_since
-         and (s.state in ('draft', 'scheduled', 'completed') or (l.looks_back and s.modified_datetime > p_since))
+         and (s.state in ('draft', 'scheduled', 'completed') or (l.looks_back and (l.dated or s.modified_datetime > p_since)))
          and case p_group.audience when 'class' then s.service_id = p_group.service_id
                                    when 'course' then s.course_series_id = p_group.course_series_id
                                    else v.category_id = p_group.category_id end
          and (public.session_leads(s.id, p_member.id)
               -- a place, not a wish for one: neither the waiting list, nor an offered or unpaid place, nor a cancelled one
               or exists (select 1 from public.session_bookings b where b.session_id = s.id and b.member_id = p_member.id
-                            and (b.state in ('booked', 'attended', 'no_show') or (l.looks_back and b.modified_datetime > p_since)))
+                            and (b.state in ('booked', 'attended', 'no_show') or (l.looks_back and case when l.dated then coalesce(b.cancelled_at, 'infinity') else b.modified_datetime end > p_since)))
               or exists (select 1 from public.session_enrolments e where e.course_series_id = s.course_series_id and e.member_id = p_member.id
-                            and (e.state = 'active' or (l.looks_back and e.modified_datetime > p_since))))) end
+                            and (e.state = 'active' or (l.looks_back and case when l.dated then coalesce(e.cancelled_at, 'infinity') else e.modified_datetime end > p_since))))) end
 $function$

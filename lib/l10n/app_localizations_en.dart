@@ -27784,6 +27784,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Enter the place of the delivery term, for example Lyon, on one line of at most 80 characters.';
 
   @override
+  String heldClassesChosenDate(String teacher) {
+    return 'No hours of $teacher: this customer is a test business with a chosen date. A real business receives nothing from it.';
+  }
+
+  @override
   String heldClassesNoEngagement(String teacher) {
     return 'No hours of $teacher: this customer has no engagement that runs through your business. Ask the customer to add it.';
   }
@@ -45320,6 +45325,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String partyLinkEndAsk(String name) {
     return 'End the link of $name to its business?';
+  }
+
+  @override
+  String partyLinkHoursChosenDate(String business) {
+    return '$business reads no hours: your business is a test with a chosen date, and a real business receives nothing from it.';
   }
 
   @override

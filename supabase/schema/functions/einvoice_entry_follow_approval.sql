@@ -22,7 +22,7 @@ begin
       perform public.refuse('DKD01', jsonb_build_object('state', v_entry.status, 'inbox_id', v_entry.id),
                             'the invoice of this purchase was already decided');
     end if;
-    update public.einvoice_inbox set status = 'matched', decided_by = new.decided_by_member_id, decided_at = now()
+    update public.einvoice_inbox set status = 'matched', decided_by = new.decided_by_member_id, decided_at = public.business_now(new.workspace_id)
      where id = v_entry.id and status = 'received'
        and not exists (select 1 from public.purchase_sources s
                         where s.purchase_id = new.id and s.source_kind = 'inbox' and s.source_id = v_entry.id and s.linked_after_draft);

@@ -27961,6 +27961,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Indique el lugar de la condición de entrega, por ejemplo Lyon, en una línea de 80 caracteres como máximo.';
 
   @override
+  String heldClassesChosenDate(String teacher) {
+    return 'Ninguna hora de $teacher: este cliente es una empresa de prueba con una fecha elegida. Una empresa real no recibe nada de ella.';
+  }
+
+  @override
   String heldClassesNoEngagement(String teacher) {
     return 'Ninguna hora de $teacher: en este cliente ningún vínculo de trabajo pasa por su empresa. Pida al cliente que lo añada.';
   }
@@ -45614,6 +45619,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String partyLinkEndAsk(String name) {
     return '¿Terminar el vínculo de $name con su empresa?';
+  }
+
+  @override
+  String partyLinkHoursChosenDate(String business) {
+    return '$business no lee ninguna hora: su empresa es de prueba y tiene una fecha elegida, y una empresa real no recibe nada de ella.';
   }
 
   @override

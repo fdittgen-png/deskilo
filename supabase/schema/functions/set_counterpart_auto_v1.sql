@@ -39,7 +39,7 @@ begin
       v_since := v_was.since;
     else
       v_by := v_me;
-      v_since := now();
+      v_since := public.business_now(p_workspace_id);
     end if;
   end if;
   if v_side = 'seller' then

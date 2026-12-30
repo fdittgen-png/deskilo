@@ -47,6 +47,9 @@ class FakePartyLinkRepository implements PartyLinkRepository, FakeLinkSide {
   /// The engagements of a teacher that run through a supplier of the host.
   List<FakeTeacherEngagement> Function(String host, String practitionerId) engagementsOf = (_, _) => const [];
 
+  /// Whether a host is a test business that had a chosen date while the other business is a real one.
+  bool Function(String host, String? target) datedBesideReal = (_, _) => false;
+
   /// A name the [subjectNames] do not hold (the Demo reads its teachers and suppliers as they are).
   String? Function(String subjectId) nameOf = (_) => null;
 
@@ -191,6 +194,7 @@ class FakePartyLinkRepository implements PartyLinkRepository, FakeLinkSide {
   /// What is missing at [host] before an hour of [link] belongs to its business, as the server says it.
   HoursMissing? _missing(String host, PartyLink link) {
     if (!link.hoursShared || link.state != BillingPartyLinkState.confirmed) return null;
+    if (datedBesideReal(host, link.targetWorkspaceId)) return HoursMissing.chosenDate;
     if (_engagedThrough(host, link).isNotEmpty) return null;
     return engagementsOf(host, link.subjectId).isEmpty ? HoursMissing.engagement : HoursMissing.supplierLink;
   }
@@ -423,10 +427,12 @@ class FakePartyLinkRepository implements PartyLinkRepository, FakeLinkSide {
           linkId: link.id,
           teacher: _nameOf(link.subjectId) ?? '',
           sharedFrom: link.hoursSharedFrom,
-          engagementMissing: _missing(hostWorkspaceId, link) != null,
+          engagementMissing: !const {null, HoursMissing.chosenDate}.contains(_missing(hostWorkspaceId, link)),
+          chosenDate: _missing(hostWorkspaceId, link) == HoursMissing.chosenDate,
           classes: [
             for (final (:supplierId, held: c) in classesOf(link.subjectId))
-              if (!c.day.isBefore(from) &&
+              if (!datedBesideReal(hostWorkspaceId, workspaceId) &&
+                  !c.day.isBefore(from) &&
                   !c.day.isAfter(to) &&
                   !c.endsAt.isAfter(_clock()) &&
                   _heldFor(hostWorkspaceId, link, supplierId, c.day))
