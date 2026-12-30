@@ -36,5 +36,39 @@
         "type": "String"
       }
     }
+  },
+  "orderInCollective": "Sa facture est dans la facture regroupée {number}. Le paiement y est demandé et enregistré.",
+  "@orderInCollective": {
+    "description": "on the page of an order: its invoice was taken into a collective invoice, whose number arrives as printed; the button below opens it",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderInCollectiveUnnamed": "Sa facture est dans une facture regroupée. Le paiement y est demandé et enregistré.",
+  "@orderInCollectiveUnnamed": {
+    "description": "the same for a reader who may not open the collective invoice, or when its number is unknown"
+  },
+  "orderPaymentPartly": "Payée en partie",
+  "@orderPaymentPartly": {
+    "description": "the payment of an order whose invoice is in a collective invoice that is partly paid; no amount, for the part is not divided among the invoices in it"
+  },
+  "orderPaymentPartlyGivenUp": "Payée en partie, le reste abandonné",
+  "@orderPaymentPartlyGivenUp": {
+    "description": "the payment of an order whose invoice is in a collective invoice that was partly paid and whose rest was given up; no amount, for neither is divided"
+  },
+  "orderPaymentCollected": "La facture de cette commande est dans la facture regroupée {number}. Enregistrez le paiement sur celle-ci.",
+  "@orderPaymentCollected": {
+    "description": "Refusal DKQ03: a payment was entered on an order whose invoice is in a collective invoice, whose number arrives as printed",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderPaymentCollectedUnnamed": "La facture de cette commande est dans une facture regroupée. Enregistrez le paiement sur celle-ci.",
+  "@orderPaymentCollectedUnnamed": {
+    "description": "the same refusal when the number of the collective invoice did not arrive"
   }
 }

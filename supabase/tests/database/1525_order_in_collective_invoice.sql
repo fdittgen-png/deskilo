@@ -234,6 +234,7 @@ do $s$ begin set local session_replication_role = replica; update public.invoice
 select is((select count(*)::int from public.invoice_standing(pg_temp.inv('d'))), 1, 'a circle ends');
 do $s$ begin set local session_replication_role = replica; update public.invoices set settled_by_invoice_id = null where id = pg_temp.inv('t'); end $s$;
 select is((select state from public.invoice_standing(pg_temp.inv('d'))), 'void', 'a collective invoice that is void says void');
+set local session_replication_role = origin;
 select is(has_function_privilege('authenticated', 'public.invoice_standing(uuid)', 'execute')
        or has_function_privilege('authenticated', 'public.invoice_collective_json(uuid)', 'execute'), false, 'nobody asks for the reading itself');
 

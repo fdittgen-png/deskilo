@@ -65928,6 +65928,18 @@ abstract class AppLocalizations {
   /// **'History'**
   String get orderHistoryTitle;
 
+  /// on the page of an order: its invoice was taken into a collective invoice, whose number arrives as printed; the button below opens it
+  ///
+  /// In en, this message translates to:
+  /// **'Its invoice is in collective invoice {number}. The payment is asked and recorded there.'**
+  String orderInCollective(String number);
+
+  /// the same for a reader who may not open the collective invoice, or when its number is unknown
+  ///
+  /// In en, this message translates to:
+  /// **'Its invoice is in a collective invoice. The payment is asked and recorded there.'**
+  String get orderInCollectiveUnnamed;
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:
@@ -66072,6 +66084,18 @@ abstract class AppLocalizations {
   /// **'Back to the order'**
   String get orderPaymentBack;
 
+  /// Refusal DKQ03: a payment was entered on an order whose invoice is in a collective invoice, whose number arrives as printed
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice of this order is in collective invoice {number}. Record the payment there.'**
+  String orderPaymentCollected(String number);
+
+  /// the same refusal when the number of the collective invoice did not arrive
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice of this order is in a collective invoice. Record the payment there.'**
+  String get orderPaymentCollectedUnnamed;
+
   /// an invoiced order whose invoice was paid in part and the rest given up: what was paid and what was given up, as money
   ///
   /// In en, this message translates to:
@@ -66113,6 +66137,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The payment was not recorded.'**
   String get orderPaymentNotRecorded;
+
+  /// the payment of an order whose invoice is in a collective invoice that is partly paid; no amount, for the part is not divided among the invoices in it
+  ///
+  /// In en, this message translates to:
+  /// **'Partly paid'**
+  String get orderPaymentPartly;
+
+  /// the payment of an order whose invoice is in a collective invoice that was partly paid and whose rest was given up; no amount, for neither is divided
+  ///
+  /// In en, this message translates to:
+  /// **'Partly paid, the rest given up'**
+  String get orderPaymentPartlyGivenUp;
 
   /// the chip of an invoiced order whose invoice nothing was paid on yet, with the amount still open, such as Unpaid · €345.60 open; the amount arrives formatted, in the order's currency
   ///

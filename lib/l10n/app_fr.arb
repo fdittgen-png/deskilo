@@ -22097,6 +22097,19 @@
   },
   "orderHistoryEarlier": "Afficher les précédents",
   "orderHistoryTitle": "Historique",
+  "orderInCollective": "Sa facture est dans la facture regroupée {number}. Le paiement y est demandé et enregistré.",
+  "@orderInCollective": {
+    "description": "on the page of an order: its invoice was taken into a collective invoice, whose number arrives as printed; the button below opens it",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderInCollectiveUnnamed": "Sa facture est dans une facture regroupée. Le paiement y est demandé et enregistré.",
+  "@orderInCollectiveUnnamed": {
+    "description": "the same for a reader who may not open the collective invoice, or when its number is unknown"
+  },
   "orderIncomplete": "La commande n'est pas encore complète : {missing}.",
   "orderInvoice": "Facturer cette commande",
   "@orderInvoice": {
@@ -22147,6 +22160,19 @@
   "orderPageTitle": "Commande {number}",
   "orderPaymentAlreadySent": "La réponse au premier paiement envoyé s'est perdue, et il est peut-être déjà enregistré. Rien de plus n'a été enregistré maintenant. Revenez à la commande et regardez ses paiements avant d'en enregistrer un autre.",
   "orderPaymentBack": "Revenir à la commande",
+  "orderPaymentCollected": "La facture de cette commande est dans la facture regroupée {number}. Enregistrez le paiement sur celle-ci.",
+  "@orderPaymentCollected": {
+    "description": "Refusal DKQ03: a payment was entered on an order whose invoice is in a collective invoice, whose number arrives as printed",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderPaymentCollectedUnnamed": "La facture de cette commande est dans une facture regroupée. Enregistrez le paiement sur celle-ci.",
+  "@orderPaymentCollectedUnnamed": {
+    "description": "the same refusal when the number of the collective invoice did not arrive"
+  },
   "orderPaymentGivenUp": "{paid} payés, {givenUp} abandonnés",
   "@orderPaymentGivenUp": {
     "description": "an invoiced order whose invoice was paid in part and the rest given up: what was paid and what was given up, as money",
@@ -22165,6 +22191,14 @@
   "orderPaymentMethodLine": "Moyen de paiement : {method}",
   "orderPaymentMethodNone": "Aucun",
   "orderPaymentNotRecorded": "Le paiement n'a pas été enregistré.",
+  "orderPaymentPartly": "Payée en partie",
+  "@orderPaymentPartly": {
+    "description": "the payment of an order whose invoice is in a collective invoice that is partly paid; no amount, for the part is not divided among the invoices in it"
+  },
+  "orderPaymentPartlyGivenUp": "Payée en partie, le reste abandonné",
+  "@orderPaymentPartlyGivenUp": {
+    "description": "the payment of an order whose invoice is in a collective invoice that was partly paid and whose rest was given up; no amount, for neither is divided"
+  },
   "orderPaymentUnpaid": "Non payée · {amount} restant",
   "orderPaymentUnreached": "La réponse n'est pas revenue : on ne sait pas si le paiement a été enregistré. Appuyez de nouveau sur le bouton sans rien changer : le même paiement n'est jamais enregistré deux fois. Ou revenez à la commande pour voir où elle en est.",
   "orderPaymentVoid": "Facture annulée",

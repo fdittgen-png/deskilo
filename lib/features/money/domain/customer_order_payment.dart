@@ -6,6 +6,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
+import 'order_collective.dart';
 import 'order_deposit.dart';
 
 import 'payment_method.dart';
@@ -109,6 +110,7 @@ class OrderPayment {
     this.advancePendingMinor = 0,
     this.advances = const [],
     this.deposits,
+    this.collective,
   });
 
   /// Reads the `payment` of an order; none (a server before the payment state) is [OrderPayment.none].
@@ -126,6 +128,7 @@ class OrderPayment {
       advancePendingMinor: r.intOrNull('advance_pending_minor') ?? 0,
       advances: [for (final a in r.list('advances')) OrderAdvance.fromJson(JsonReader.of(a, context: 'advances'))],
       deposits: OrderDeposits.maybeFromJson(r),
+      collective: OrderCollective.maybeFromJson(r.objectOrNull('collective')),
     );
   }
 
@@ -157,6 +160,12 @@ class OrderPayment {
 
   /// The deposit invoices of the order; null from a server that does not know them.
   final OrderDeposits? deposits;
+
+  /// The collective invoice the order's invoice was taken into, whose state [state] is; null while it stands alone.
+  final OrderCollective? collective;
+
+  /// Whether [paidMinor], [openMinor] and [givenUpMinor] say what became of this order's own amount.
+  bool get amountsKnown => collective?.divided ?? true;
 
   /// What was paid or asked in advance, each amount once: the deposits that stand and the payments without one.
   int get prepaidMinor => (deposits?.totalMinor ?? 0) + advanceMinor + advancePendingMinor;

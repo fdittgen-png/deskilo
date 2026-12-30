@@ -36,5 +36,39 @@
         "type": "String"
       }
     }
+  },
+  "orderInCollective": "Die Rechnung steckt in der Sammelrechnung {number}. Die Zahlung wird dort verlangt und erfasst.",
+  "@orderInCollective": {
+    "description": "on the page of an order: its invoice was taken into a collective invoice, whose number arrives as printed; the button below opens it",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderInCollectiveUnnamed": "Die Rechnung steckt in einer Sammelrechnung. Die Zahlung wird dort verlangt und erfasst.",
+  "@orderInCollectiveUnnamed": {
+    "description": "the same for a reader who may not open the collective invoice, or when its number is unknown"
+  },
+  "orderPaymentPartly": "Teilweise bezahlt",
+  "@orderPaymentPartly": {
+    "description": "the payment of an order whose invoice is in a collective invoice that is partly paid; no amount, for the part is not divided among the invoices in it"
+  },
+  "orderPaymentPartlyGivenUp": "Teilweise bezahlt, der Rest erlassen",
+  "@orderPaymentPartlyGivenUp": {
+    "description": "the payment of an order whose invoice is in a collective invoice that was partly paid and whose rest was given up; no amount, for neither is divided"
+  },
+  "orderPaymentCollected": "Die Rechnung dieses Auftrags steckt in der Sammelrechnung {number}. Erfassen Sie die Zahlung dort.",
+  "@orderPaymentCollected": {
+    "description": "Refusal DKQ03: a payment was entered on an order whose invoice is in a collective invoice, whose number arrives as printed",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderPaymentCollectedUnnamed": "Die Rechnung dieses Auftrags steckt in einer Sammelrechnung. Erfassen Sie die Zahlung dort.",
+  "@orderPaymentCollectedUnnamed": {
+    "description": "the same refusal when the number of the collective invoice did not arrive"
   }
 }

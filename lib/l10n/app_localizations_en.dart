@@ -43071,6 +43071,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderHistoryTitle => 'History';
 
   @override
+  String orderInCollective(String number) {
+    return 'Its invoice is in collective invoice $number. The payment is asked and recorded there.';
+  }
+
+  @override
+  String get orderInCollectiveUnnamed =>
+      'Its invoice is in a collective invoice. The payment is asked and recorded there.';
+
+  @override
   String orderIncomplete(String missing) {
     return 'The order is not complete yet: $missing.';
   }
@@ -43166,6 +43175,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderPaymentBack => 'Back to the order';
 
   @override
+  String orderPaymentCollected(String number) {
+    return 'The invoice of this order is in collective invoice $number. Record the payment there.';
+  }
+
+  @override
+  String get orderPaymentCollectedUnnamed =>
+      'The invoice of this order is in a collective invoice. Record the payment there.';
+
+  @override
   String orderPaymentGivenUp(String paid, String givenUp) {
     return '$paid paid, $givenUp given up';
   }
@@ -43191,6 +43209,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orderPaymentNotRecorded => 'The payment was not recorded.';
+
+  @override
+  String get orderPaymentPartly => 'Partly paid';
+
+  @override
+  String get orderPaymentPartlyGivenUp => 'Partly paid, the rest given up';
 
   @override
   String orderPaymentUnpaid(String amount) {
