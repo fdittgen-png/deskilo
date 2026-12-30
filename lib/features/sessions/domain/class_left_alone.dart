@@ -80,116 +80,133 @@ class ClassLeftAlone {
   int get following => times.length - staying.length;
 }
 
-/// The times of [change]'s class among [sessions] that start after [now] with the old places or room, and the changes that
-/// bring them along; [roomId] is the room they go to, null while none is chosen (the room then stays out of the changes).
-ClassLeftAlone classLeftAlone(
-  ClassChange change, {
-  required List<PlannedSession> sessions,
-  required List<TimetableEntry> entries,
-  required List<SessionRoom> rooms,
-  required WorkspaceCalendar calendar,
-  required DateTime now,
-  String? roomId,
-}) {
-  final byId = {
-    for (final e in entries)
+/// The timetable as the server answered it: its sessions, entries and rooms at the moment [now] of [calendar].
+typedef TimetableRead = ({
+  List<PlannedSession> sessions,
+  List<TimetableEntry> entries,
+  List<SessionRoom> rooms,
+  WorkspaceCalendar calendar,
+  DateTime now,
+});
+
+/// The times of [change]'s class in [read] that are still to come with the old places or room, and the changes that bring
+/// them along; [roomId] is the room they go to, null while none is chosen (the room then stays out of the changes).
+ClassLeftAlone classLeftAlone(ClassChange change, TimetableRead read, {String? roomId}) {
+  final entries = {
+    for (final e in read.entries)
       if (!e.retired) e.id: e,
   };
   final planned = [
-    for (final s in sessions)
-      if (s.serviceId == change.serviceId &&
-          s.state == PlannedSessionState.scheduled &&
-          s.startsAt.isAfter(now) &&
-          s.recurrenceDate != null &&
-          byId.containsKey(s.entryId))
-        s,
+    for (final s in read.sessions)
+      if (s.serviceId == change.serviceId && _toCome(s, read.now) && entries.containsKey(s.entryId)) s,
   ];
-  bool old(PlannedSession s) => change.oldPlaces(s.capacity) || change.oldRoom(s.roomId, rooms);
+  bool old(PlannedSession s) => change.oldPlaces(s.capacity) || change.oldRoom(s.roomId, read.rooms);
+  bool stays(PlannedSession s) => change.oldPlaces(s.capacity) && s.placesTaken > change.placesNow!;
   final times = planned.where(old).toList()..sort((a, b) => a.startsAt.compareTo(b.startsAt));
-  final staying = [
-    for (final s in times)
-      if (change.oldPlaces(s.capacity) && s.placesTaken > change.placesNow!) s,
-  ];
-  final left = {for (final s in staying) s.id};
-  final changes = <PlanChange>[];
-  for (final entry in byId.values) {
-    final own = [for (final s in planned) if (s.entryId == entry.id) s];
-    final follow = [for (final s in own) if (old(s) && !left.contains(s.id)) s];
-    if (follow.isEmpty) continue;
-    changes.addAll(_changesOf(change, entry, own, follow, rooms: rooms, calendar: calendar, roomId: roomId));
-  }
-  return ClassLeftAlone(times: times, staying: staying, changes: changes);
+  return ClassLeftAlone(
+    times: times,
+    staying: times.where(stays).toList(),
+    changes: [
+      for (final entry in entries.values)
+        ..._EntryFollows(change, read, roomId, entry, [
+          for (final s in planned) if (s.entryId == entry.id) (session: s, follows: old(s) && !stays(s)),
+        ]).changes,
+    ],
+  );
 }
 
-/// The changes of one [entry]. Moving people to another room moves every booked time of the entry that stands otherwise
-/// than the entry, so those that are not to follow are first written down as they stand, and so is one that keeps the old places. Other
-/// places alone tell nobody.
-List<PlanChange> _changesOf(
-  ClassChange change,
-  TimetableEntry entry,
-  List<PlannedSession> own,
-  List<PlannedSession> follow, {
-  required List<SessionRoom> rooms,
-  required WorkspaceCalendar calendar,
-  required String? roomId,
-}) {
-  final draft = entry.draft;
-  bool toRoom(String? id) => roomId != null && change.oldRoom(id, rooms);
-  final places = change.oldPlaces(entry.capacity) ? change.placesNow! : entry.capacity;
-  final room = toRoom(entry.roomId) ? roomId : entry.roomId;
-  final moving = follow.any((s) => toRoom(s.roomId));
-  final following = {for (final s in follow) s.id};
+/// Whether [s] takes place after [now] and the timetable made it.
+bool _toCome(PlannedSession s, DateTime now) =>
+    s.state == PlannedSessionState.scheduled && s.startsAt.isAfter(now) && s.recurrenceDate != null;
 
-  /// The date of [s] with [capacity] places in [at], and all else as it stands.
-  DatePlanned date(PlannedSession s, {required int capacity, required String? at, BookedAnswer booked = BookedAnswer.keep}) {
-    final on = s.recurrenceDate!, stand = standOf(s, calendar), usual = DateStand.of(draft, on, null);
+/// The changes that bring the times of one [entry] along. Moving people to another room moves every booked time of the
+/// entry that stands otherwise than the entry, so those that are not to follow are first written down as they stand, and so
+/// is one that keeps the old places. Other places alone tell nobody.
+class _EntryFollows {
+  _EntryFollows(this.change, this.read, this.roomId, this.entry, this.own);
+
+  final ClassChange change;
+  final TimetableRead read;
+  final String? roomId;
+  final TimetableEntry entry;
+
+  /// The planned times of the entry still to come, and whether each is to follow.
+  final List<({PlannedSession session, bool follows})> own;
+
+  late final Iterable<PlannedSession> _follow = own.where((s) => s.follows).map((s) => s.session);
+
+  /// Whether times go to another room, so that the people booked are told.
+  late final bool _moving = _follow.any((s) => _room(s.roomId) != s.roomId);
+
+  late final bool _entryChanges = _places(entry.capacity) != entry.capacity || _room(entry.roomId) != entry.roomId;
+
+  /// The places that [capacity] becomes.
+  int _places(int capacity) => change.oldPlaces(capacity) ? change.placesNow! : capacity;
+
+  /// The room that [id] becomes.
+  String? _room(String? id) => roomId != null && change.oldRoom(id, read.rooms) ? roomId : id;
+
+  /// Whether [s] stands as its entry says.
+  bool _asEntry(PlannedSession s) => s.capacity == entry.capacity && standOf(s, read.calendar) == _usual(s);
+
+  /// Where the entry has the date of [s].
+  DateStand _usual(PlannedSession s) => DateStand.of(entry.draft, s.recurrenceDate!, null);
+
+  BookedAnswer get _booked => _moving ? BookedAnswer.move : BookedAnswer.keep;
+
+  /// All of them in the order they are published; none when no time is to follow.
+  List<PlanChange> get changes => _follow.isEmpty
+      ? const []
+      : [
+          for (final s in own)
+            if (!s.follows && _isWrittenDown(s.session)) _date(s.session, s.session.capacity, s.session.roomId, BookedAnswer.keep),
+          for (final s in _follow)
+            if (_needsItsOwn(s)) _date(s, _places(s.capacity), _room(s.roomId), _booked),
+          if (_entryChanges && _follow.any(_asEntry)) _entry(),
+        ];
+
+  /// Whether [s], which stays, would otherwise be carried along by the changes of the entry.
+  bool _isWrittenDown(PlannedSession s) =>
+      s.booked > 0 && (_moving ? _entryChanges || !_asEntry(s) : _entryChanges && s.capacity == entry.capacity);
+
+  /// Whether [s] does not follow its entry: it stands otherwise, or is booked and takes its new places by itself.
+  bool _needsItsOwn(PlannedSession s) {
+    if (_places(s.capacity) == s.capacity && _room(s.roomId) == s.roomId) return false;
+    return !_asEntry(s) || (!_moving && s.booked > 0);
+  }
+
+  /// The date of [s] with [capacity] places in the room [at], and all else as it stands.
+  DatePlanned _date(PlannedSession s, int capacity, String? at, BookedAnswer booked) {
+    final stand = standOf(s, read.calendar), usual = _usual(s);
     final lead = stand.practitionerId == usual.practitionerId ? null : stand.practitionerId;
     final places = DateOwn(capacity: capacity);
     return DatePlanned(
       entryId: entry.id,
       expectedRevision: entry.revision,
-      recurrenceDate: on,
+      recurrenceDate: s.recurrenceDate!,
       booked: booked,
       change: !stand.sameTime(usual)
           ? DateMoved(date: stand.day, startMinute: stand.minute, practitionerId: lead, roomId: at, own: places)
-          : lead != null || moving || at != usual.roomId
+          : lead != null || _moving || at != usual.roomId
           ? DateRestaffed(practitionerId: lead, roomId: at, own: places)
           : DatePlacesSet(capacity),
     );
   }
 
-  bool asEntry(PlannedSession s) =>
-      s.capacity == entry.capacity && standOf(s, calendar) == DateStand.of(draft, s.recurrenceDate!, null);
-  final entryChanges = places != entry.capacity || room != entry.roomId;
-  return [
-    for (final s in own)
-      if (s.booked > 0 && !following.contains(s.id) && (moving || (entryChanges && s.capacity == entry.capacity)))
-        if (entryChanges || !asEntry(s)) date(s, capacity: s.capacity, at: s.roomId),
-    for (final s in follow)
-      // a booked time takes its new places by itself; so does one that stands otherwise than its entry
-      if (!asEntry(s) || (!moving && s.booked > 0 && places != entry.capacity))
-        if (change.oldPlaces(s.capacity) || toRoom(s.roomId))
-          date(
-            s,
-            capacity: change.oldPlaces(s.capacity) ? change.placesNow! : s.capacity,
-            at: toRoom(s.roomId) ? roomId : s.roomId,
-            booked: moving ? BookedAnswer.move : BookedAnswer.keep,
-          ),
-    if (entryChanges && follow.any(asEntry))
-      EntryPlanned(
-        draft.copyWith(
-          capacity: places,
-          slot: (
-            weekday: entry.weekday,
-            startMinute: entry.startMinute,
-            durationMinutes: entry.durationMinutes,
-            practitionerId: entry.practitionerId,
-            roomId: room,
-          ),
-        ),
-        entryId: entry.id,
-        expectedRevision: entry.revision,
-        booked: moving ? BookedAnswer.move : BookedAnswer.keep,
+  /// The entry itself with the new places and room.
+  EntryPlanned _entry() => EntryPlanned(
+    entry.draft.copyWith(
+      capacity: _places(entry.capacity),
+      slot: (
+        weekday: entry.weekday,
+        startMinute: entry.startMinute,
+        durationMinutes: entry.durationMinutes,
+        practitionerId: entry.practitionerId,
+        roomId: _room(entry.roomId),
       ),
-  ];
+    ),
+    entryId: entry.id,
+    expectedRevision: entry.revision,
+    booked: _booked,
+  );
 }

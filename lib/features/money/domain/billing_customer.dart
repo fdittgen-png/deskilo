@@ -10,11 +10,11 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../core/failure/app_failure.dart';
 import '../../../core/parties/customer_capacity.dart';
-import '../../profile/domain/personal_info.dart';
 import 'customer_address.dart';
 import 'customer_group.dart';
 import 'customer_vat_number.dart';
 import 'former_member_facts.dart';
+import 'invoice_client_block.dart' show nameOnInvoice;
 import 'payment_method.dart';
 import 'sales_policy.dart';
 
@@ -200,7 +200,7 @@ class BillingParty {
 
   /// The company, else the person with the family name in capitals: every list writes a customer as the invoice does.
   String get displayName =>
-      PersonalInfo(firstName: draft.firstName, lastName: draft.lastName, company: draft.company).fullName;
+      nameOnInvoice(firstName: draft.firstName, lastName: draft.lastName, company: draft.company);
 }
 
 /// A problem a form shows under its own field.

@@ -71,11 +71,7 @@ class ClassLeftAloneCommands {
     return (
       left: classLeftAlone(
         change,
-        sessions: sessions,
-        entries: entries,
-        rooms: rooms,
-        calendar: calendar,
-        now: now,
+        (sessions: sessions, entries: entries, rooms: rooms, calendar: calendar, now: now),
         roomId: roomId,
       ),
       rooms: [

@@ -2,6 +2,7 @@
 //
 // A class whose usual places or kind of room changed: how many planned times keep the old ones, who of them stays since
 // more people are booked than fit, and what the yes brings along. Read and published in the timetable the Demo keeps.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/time/work_hours.dart';
 import 'package:deskilo/core/time/workspace_calendar.dart';
 import 'package:deskilo/features/sessions/application/class_left_alone_commands.dart';
@@ -15,7 +16,7 @@ import 'package:deskilo/features/sessions/domain/session_resources.dart';
 import 'package:deskilo/features/sessions/domain/session_timetable.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
-import 'package:timezone/data/latest.dart' as tzdata;
+import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 const _ws = 'ws-1';
@@ -176,7 +177,7 @@ void main() {
     studio.drafts.before = () =>
         studio.timetable.saveEntry(_ws, entry.draft, id: entry.id, expectedRevision: entry.revision).then((_) {});
     final refused = await studio.commands.follow(_ws, fewer, studio.calendar);
-    expect((refused.followed, refused.refusal?.code, refused.lost, refused.stands), (0, 'DKO05', false, false));
+    expect((refused.followed, refused.refusal?.code, refused.lost, refused.stands), (0, DkCode.dko05, false, false));
     expect(await studio.places(), [12, 12, 12, 12]);
     expect((await studio.drafts.draft(_ws))?.id, mine.id);
 
