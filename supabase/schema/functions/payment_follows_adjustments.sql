@@ -28,6 +28,8 @@ begin
   elsif v_status = 'reversed' and v_cause.id is null then
     update public.payment_intents set status = 'captured' where id = p_intent_id returning status into v_status;
   end if;
+  -- a further refund or dispute waits for a person: released apps list the payment again
+  perform public.payment_reversal_mark_follows(p_intent_id, false);
   return v_status;
 end;
 $function$

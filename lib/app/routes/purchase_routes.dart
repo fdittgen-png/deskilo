@@ -9,6 +9,8 @@ import 'package:schedule_board/schedule_board.dart' show Day;
 import '../../core/navigation/list_detail_route.dart';
 import '../../core/navigation/routes.dart';
 import '../../core/ui/board/board_zones.dart' show BoardDay;
+import '../../features/money/presentation/online_payments/online_payment_page.dart';
+import '../../features/money/presentation/online_payments/reported_payments_page.dart';
 import '../../features/money/presentation/screens/bank_accounts_screen.dart';
 import '../../features/money/presentation/screens/bank_statements_screen.dart';
 import '../../features/money/presentation/screens/expense_categories_screen.dart';
@@ -118,6 +120,7 @@ List<RouteBase> purchaseRoutes(RouteEnv env) {
         to: state.uri.queryParameters['to'],
       ),
     ),
+    ..._onlinePaymentRoutes(env),
     // The original short link goes through the canonical route's guards.
     GoRoute(
       path: '/suppliers',
@@ -310,3 +313,22 @@ List<RouteBase> _moneyMasterDataRoutes(RouteEnv env) {
     ),
   ];
 }
+
+/// What a provider reported about the online payments afterwards: the list, and the page of one, which is the customer's
+/// too.
+List<RouteBase> _onlinePaymentRoutes(RouteEnv env) => [
+  GoRoute(
+    path: '/money/online-payments',
+    redirect: env.guard(
+      const RouteAccess(features: [WorkspaceFeature.moneyTab], to: '/money'),
+    ),
+    builder: (context, state) => const ReportedPaymentsPage(),
+  ),
+  GoRoute(
+    path: '/money/online-payments/:id',
+    redirect: env.guard(
+      const RouteAccess(features: [WorkspaceFeature.moneyTab], to: '/money'),
+    ),
+    builder: (context, state) => OnlinePaymentPage.at(state.uri),
+  ),
+];

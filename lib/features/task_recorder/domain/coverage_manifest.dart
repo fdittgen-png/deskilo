@@ -21,7 +21,7 @@ enum CoverageStatus { recorded, recorder, excluded, planned }
 /// they mean.
 enum RecordKind {
   absence, bill, booking, conversation, count, customer, engagement, file, invoice, item, level, member, movement, order, organisation,
-  place, plan, project, purchaseOrder, quote, recurringCost, report, request, session, step, supplier, till, vatReturn, whatsappGroup,
+  payment, place, plan, project, purchaseOrder, quote, recurringCost, report, request, session, step, supplier, till, vatReturn, whatsappGroup,
 }
 
 class RouteCoverage {
@@ -278,6 +278,8 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/money/purchase-orders/:id/edit', CoverageStatus.planned, owner: '#1884', record: RecordKind.purchaseOrder),
   RouteCoverage('/suppliers', CoverageStatus.planned, owner: '#1884', title: 'bookRoleSuppliers'),
   RouteCoverage('/money/payments', CoverageStatus.planned, owner: '#1884', title: 'recordedPaymentsTitle'),
+  RouteCoverage('/money/online-payments', CoverageStatus.planned, owner: '#1884', title: 'payRecordListTitle'),
+  RouteCoverage('/money/online-payments/:id', CoverageStatus.planned, owner: '#1884', record: RecordKind.payment),
   RouteCoverage('/money/sales', CoverageStatus.planned, owner: '#1884', title: 'accountingJournalSales'),
   RouteCoverage('/money/cash', CoverageStatus.planned, owner: '#1884', title: 'hubCashTitle'),
   RouteCoverage('/money/accounting', CoverageStatus.planned, owner: '#1884', title: 'hubAccountingTitle'),

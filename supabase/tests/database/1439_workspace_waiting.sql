@@ -78,6 +78,12 @@ begin
   perform pg_temp.put('payment_intents', w || jsonb_build_object('provider', 'stripe', 'period', '2026-12', 'status', 'reversed',
     'reversed_at', '2026-12-05T10:00:00Z', 'reversal_reviewed_at', case when n = 3 then now() end))
     from generate_series(1, 3) n;
+  -- each reversed payment has the record of its refund; the third one was looked at
+  insert into public.payment_adjustments (workspace_id, intent_id, provider, kind, state, occurred_at)
+  select i.workspace_id, i.id, i.provider, 'refund', 'done', i.reversed_at from public.payment_intents i where i.workspace_id = ws and i.status = 'reversed';
+  insert into public.payment_adjustment_answers (workspace_id, adjustment_id, position, what, turns)
+  select a.workspace_id, a.id, 1, 'earlier_app', 0 from public.payment_adjustments a join public.payment_intents i on i.id = a.intent_id
+   where i.reversal_reviewed_at is not null and i.workspace_id = ws;
   perform pg_temp.put('provider_settlement_reviews', w || jsonb_build_object('provider', 'stripe', 'settlement_id', 's' || n,
     'reason', 'costs_changed') || case when n = 2 then '{"handled_at": "2026-12-05T10:00:00Z", "handled_note": "done"}' else '{}'::jsonb end)
     from generate_series(1, 2) n;
@@ -150,7 +156,7 @@ end $$;
 create temp table single (source text primary key, asks text not null);
 insert into single values
   ('members', $q$select count(*) from public.members where workspace_id = %1$L and status = 'pending'$q$),
-  ('reversals', $q$select count(*) from public.payment_intents where workspace_id = %1$L and status = 'reversed' and reversal_reviewed_at is null$q$),
+  ('reversals', $q$select count(*) from public.payment_adjustments a where a.workspace_id = %1$L and public.payment_adjustment_waits(a)$q$),
   ('purchaseApprovals', $q$select public.purchase_approval_page_v1(%1$L) ->> 'count'$q$),
   ('settlementReviews', $q$select count(*) from public.provider_settlement_reviews where workspace_id = %1$L and handled_at is null$q$),
   -- the entries of the inbox, the purchase each is the evidence of, and the state of that purchase: three reads of the app

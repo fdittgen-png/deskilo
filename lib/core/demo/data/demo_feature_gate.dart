@@ -74,6 +74,22 @@ class DemoMoneyFunctions {
   bool isOn(WorkspaceFeature feature, String workspaceId) =>
       demoFeatureRefusal(_state, feature, workspaceId: workspaceId) == null;
 
+  /// The rights that read and give the answers about a payment a provider gave back.
+  static const _paymentRights = [WorkspacePermission.viewFinances, WorkspacePermission.issueInvoices];
+
+  /// Whether the person of the Demo answers for the payments of [workspaceId].
+  bool answersForPayments(String workspaceId) {
+    final space = _state.target(workspaceId);
+    return space != null && effectivePermissions(_state.myMember, space).any(_paymentRights.contains);
+  }
+
+  /// The record of the person of the Demo in the business that is open.
+  String get myMemberId => _state.myMember.id;
+
+  /// Refuses whoever does not answer for the payments of [workspaceId].
+  void requirePayments(String workspaceId) =>
+      require(WorkspaceFeature.moneyTab, workspaceId, oneOf: _paymentRights);
+
   /// Refuses while [feature] is off in [workspaceId]; whoever holds none of [oneOf] hears that first.
   void require(
     WorkspaceFeature feature,
