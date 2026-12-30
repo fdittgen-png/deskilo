@@ -163,6 +163,8 @@ create function pg_temp.feed(n int) returns jsonb language sql as $$ select publ
 create function pg_temp.fed(n int) returns text[] language sql as $$
   select coalesce(array_agg(i ->> 'title' order by (i ->> 'title') collate "C"), '{}') from jsonb_array_elements(pg_temp.feed(n)) i where i ->> 'kind' = 'project'
 $$;
+-- the project ends within both periods again: the address reaches further ahead than the calendar asked for here
+update public.freelance_projects set ends = pg_temp.d(20) where id = pg_temp.u(401);
 select is(pg_temp.fed(2), pg_temp.projects(2), 'the address gives the same work');
 select is(pg_temp.fed(3), pg_temp.projects(3), 'and to who reads the book the same as the calendar');
 select is((select i ->> 'uid' from jsonb_array_elements(pg_temp.feed(3)) i where i ->> 'title' = 'Site visit'),
