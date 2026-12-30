@@ -8,6 +8,7 @@ import '../book_profile_repository.dart' show demoDayOf, demoTaxReference;
 import '../demo_money.dart';
 import '../demo_workspace_domain.dart';
 import 'demo_book_matches.dart';
+import 'demo_invoice_standing.dart' show demoPaidAnswer;
 import 'demo_payment_apply.dart' show demoSettledCents;
 import 'standalone/demo_deposit_rate_pairs.dart';
 
@@ -215,7 +216,10 @@ class DemoTaxReporting implements TaxReportingRepository {
     } else {
       final paid = {
         for (final i in _m.invoices)
-          if (_m.invoiceMatchesStore.containsKey(i.id) && demoSettledCents(_m, i) >= i.totalCents) i.id,
+          if (_m.invoiceMatchesStore.containsKey(i.id)
+              ? demoSettledCents(_m, i) >= i.totalCents
+              : demoPaidAnswer(_m, i).completedAt != null)
+            i.id,
       };
       _m.formerVatPercents.addAll(demoFormerPercents(_m.vatRates, stored, List.of(_m.formerVatPercents), paid));
       _m.vatRates = stored;
