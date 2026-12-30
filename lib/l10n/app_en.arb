@@ -17953,6 +17953,18 @@
       }
     }
   },
+  "consumptionBilledAlready": "{month} is billed already. This goes onto the bill for {next}.",
+  "@consumptionBilledAlready": {
+    "description": "Under the month of a service, before it is saved: the bill of that month is made already. Month names with their year.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
   "consumptionChooseService": "Choose a service",
   "@consumptionChooseService": {
     "description": "The button of the sheet that adds a service, switched off, while none is chosen; also the hint in the list of services."
@@ -17968,6 +17980,18 @@
   "consumptionRecorded": "Consumption recorded — waiting for confirmation.",
   "@consumptionRecorded": {
     "description": "Snackbar after submitting; the charge stays pending until confirmed"
+  },
+  "consumptionRecordedLaterBill": "Recorded, waiting for confirmation. {month} is billed already, so this goes onto the bill for {next}.",
+  "@consumptionRecordedLaterBill": {
+    "description": "Said after a service was filed for a month that has its bill; the months arrive formatted.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
   },
   "consumptionRefusedInactive": "This service is no longer offered. Nothing was recorded.",
   "@consumptionRefusedInactive": {
@@ -28623,6 +28647,18 @@
         "type": "int"
       },
       "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "eventServiceLaterBill": "taken on {day}, on the bill for {month}",
+  "@eventServiceLaterBill": {
+    "description": "Behind a recorded service in the list of entries, when the bill of its own month had gone out: its day and the month that bills it.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "month": {
         "type": "String"
       }
     }
@@ -49790,6 +49826,79 @@
       }
     }
   },
+  "looseChargeCheck": "To be checked: look at the bill of that month first.",
+  "@looseChargeCheck": {
+    "description": "Under a charge that the bill of its month may hold in other words."
+  },
+  "looseChargeClosed": "The books of that day are closed. Reopen them to put this onto the next bill.",
+  "@looseChargeClosed": {
+    "description": "Under a charge whose month is closed in the books."
+  },
+  "looseChargeLeft": "No later bill comes for this person. Correct the last bill to add it.",
+  "@looseChargeLeft": {
+    "description": "Under a charge of somebody who gets no later bill."
+  },
+  "looseChargeLine": "{member}: {what}, {day}, {amount}",
+  "@looseChargeLine": {
+    "description": "One charge of the card: person, what, day, amount; the day and the amount arrive formatted.",
+    "placeholders": {
+      "member": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "looseChargeMove": "Put on the bill for {month}",
+  "@looseChargeMove": {
+    "description": "Button on one charge: puts it onto the next bill, whose month it names.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "looseChargesIntro": "These were accepted, but the bill of their month does not hold them. Nothing moves until you put it onto the next bill.",
+  "@looseChargesIntro": {
+    "description": "What the card lists and that nothing is moved by itself."
+  },
+  "looseChargesMoveAll": "{count, plural, one{Put 1 on the next bill} other{Put all {count} on the next bill}}",
+  "@looseChargesMoveAll": {
+    "description": "Button for all charges that are surely on no bill.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "looseChargesMoved": "{count, plural, one{1 goes onto the next bill.} other{{count} go onto the next bill.}}",
+  "@looseChargesMoved": {
+    "description": "Said after the action.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "looseChargesNoneMoved": "Nothing was moved: the list has changed.",
+  "@looseChargesNoneMoved": {
+    "description": "Said when the list changed in between and nothing was left to move."
+  },
+  "looseChargesNotMoved": "This could not be put onto the next bill. Please try again.",
+  "@looseChargesNotMoved": {
+    "description": "The action failed without a known reason."
+  },
+  "looseChargesTitle": "On no bill yet",
+  "@looseChargesTitle": {
+    "description": "Title of the card on the invoicing page: accepted charges that no bill holds."
+  },
   "mailAddressEnterAction": "Enter the e-mail address",
   "@mailAddressEnterAction": {
     "description": "Invoice page: opens the customer's record, where the missing e-mail address is entered"
@@ -54356,10 +54465,6 @@
   "@memberTimeNoRate": {
     "description": "Time of members on projects: memberTimeNoRate."
   },
-  "memberTimeNoRateOwn": "Your time has no rate on this project yet. Set what an hour of yours is invoiced at, then save again.",
-  "@memberTimeNoRateOwn": {
-    "description": "Time of members on projects: memberTimeNoRateOwn."
-  },
   "memberTimeNoneHow": "Record the time you worked on a project. Here you then see whether it was accepted.",
   "@memberTimeNoneHow": {
     "description": "Time of members on projects: memberTimeNoneHow."
@@ -54371,6 +54476,10 @@
   "memberTimeNoneOpenHow": "Create a project. Then add yourself to it and record your time here.",
   "@memberTimeNoneOpenHow": {
     "description": "Time of members on projects: memberTimeNoneOpenHow."
+  },
+  "memberTimeNotBillable": "Without a rate on this project, this time is recorded as not billable.",
+  "@memberTimeNotBillable": {
+    "description": "Under the project in the form of a member's own time: they have no rate there, so the time is recorded but nobody is billed for it."
   },
   "memberTimeNotSaved": "Nothing was changed. Please try again.",
   "@memberTimeNotSaved": {
@@ -66775,7 +66884,7 @@
   "@projectTeamNoRate": {
     "description": "Time of members on projects: projectTeamNoRate."
   },
-  "projectTeamNoRateYet": "No rate: this member cannot record time yet",
+  "projectTeamNoRateYet": "No rate: time counts but is not billable",
   "@projectTeamNoRateYet": {
     "description": "Time of members on projects: projectTeamNoRateYet."
   },
@@ -67669,6 +67778,10 @@
   "@projectsLogTime": {
     "description": "Button that turns a scheduled event into billable time."
   },
+  "projectsMakeBillable": "Make billable",
+  "@projectsMakeBillable": {
+    "description": "Title of the small form that asks for the price of time that had none, so that it can be invoiced."
+  },
   "projectsMargin": "Margin",
   "@projectsMargin": {
     "description": "The sales of a project less its costs."
@@ -67755,6 +67868,10 @@
   "@projectsNotBillable": {
     "description": "How far a time or a sale of a project is, and the button that says so: nobody is billed for it."
   },
+  "projectsNotBillableHelp": "No price is needed. The time counts in the hours and the cost, and goes on no invoice.",
+  "@projectsNotBillableHelp": {
+    "description": "Under the switch \"Not billable\" in the form of time on a project."
+  },
   "projectsOfPlanned": "of {planned} planned",
   "@projectsOfPlanned": {
     "description": "Under the time recorded on a project: the planned hours.",
@@ -67823,6 +67940,10 @@
         "type": "String"
       }
     }
+  },
+  "projectsPricedMeanwhile": "This time was given a price meanwhile. The page shows how it stands now.",
+  "@projectsPricedMeanwhile": {
+    "description": "In the small form that asks for the price of time: somebody else gave it one while the form was open."
   },
   "projectsRate": "{label} · {rate}/h",
   "@projectsRate": {
@@ -107519,6 +107640,86 @@
       },
       "second": {
         "type": "String"
+      }
+    }
+  },
+  "toPayNotRead": "Not read",
+  "@toPayNotRead": {
+    "description": "In the column of what a supplier is still owed when the amount could not be read."
+  },
+  "toPayOfWhole": "of {amount}",
+  "@toPayOfWhole": {
+    "description": "Below what is left of a purchase paid in part: its whole amount, which arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€120.00"
+      }
+    }
+  },
+  "toPayPaidEmpty": "Nothing has been paid yet.",
+  "@toPayPaidEmpty": {
+    "description": "Below that heading when no purchase is paid."
+  },
+  "toPayPaidHeading": "Paid",
+  "@toPayPaidHeading": {
+    "description": "Heading of the purchases nothing is left to pay of; it is closed at first."
+  },
+  "toPayPaidTo": "Paid to {name}",
+  "@toPayPaidTo": {
+    "description": "Title of a paid purchase: the supplier or member who got the money.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Office Supplies Ltd"
+      }
+    }
+  },
+  "toPayShown": "{shown} of {total} shown",
+  "@toPayShown": {
+    "description": "Above the button that loads more of a list: how many rows are shown and how many there are. The numbers are a place in the list, as in 'page 1 of 3', with no noun to agree with. [not a count: shown, total]",
+    "placeholders": {
+      "shown": {
+        "type": "int",
+        "example": "50"
+      },
+      "total": {
+        "type": "int",
+        "example": "73"
+      }
+    }
+  },
+  "toPayTotal": "Still to pay: {amount}",
+  "@toPayTotal": {
+    "description": "What all open purchases of one kind of creditor and one currency leave to pay together, below the heading of the group. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€47.00"
+      }
+    }
+  },
+  "toPayTotalHeld": "Still to pay: {amount}, {held} of it on hold",
+  "@toPayTotalHeld": {
+    "description": "The same total when a part of it is on hold and cannot be paid yet. Both amounts arrive formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€47.00"
+      },
+      "held": {
+        "type": "String",
+        "example": "€7.00"
+      }
+    }
+  },
+  "toPayTotalUnknown": "Total in {currency} not known: an amount could not be read",
+  "@toPayTotalUnknown": {
+    "description": "Instead of the total of one currency when the amount of a purchase in it is not known.",
+    "placeholders": {
+      "currency": {
+        "type": "String",
+        "example": "EUR"
       }
     }
   },

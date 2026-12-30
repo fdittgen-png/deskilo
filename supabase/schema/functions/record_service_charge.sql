@@ -11,6 +11,7 @@ declare
   v_service public.services;
   v_unit int;
   v_period text;
+  v_bill text;
   v_event_id uuid;
   v_vat numeric;
   -- the business's day, read once: month and rate are of the same one
@@ -60,6 +61,9 @@ begin
     v_vat := 0;
   end if;
 
+  -- the month whose bill will take it; the acceptance asks again
+  v_bill := public.member_open_charge_period(p_subject_member_id, v_period);
+
   insert into public.events
     (workspace_id, type, action, actor_member_id, subject_member_id, payload, status)
   values (
@@ -72,8 +76,9 @@ begin
       'quantity', p_quantity,
       'amount_cents', v_unit * p_quantity,
       'vat_percent', v_vat,
-      'period', v_period
-    ),
+      'period', v_bill,
+      'day', v_day
+    ) || case when v_bill <> v_period then jsonb_build_object('wanted_period', v_period) else '{}'::jsonb end,
     'pending'
   ) returning id into v_event_id;
   return v_event_id;

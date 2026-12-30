@@ -117,7 +117,7 @@ class OrderedNamesTable<T> extends StatelessWidget {
           label: l10n.expenseCategoryName,
           flex: 4,
           hideable: false,
-          sortKey: (r) => of(r).name.toLowerCase(),
+          sortKey: (r) => of(r).name,
           cell: (_, r) => Text(of(r).name, key: ValueKey('$prefix-open-${of(r).id}'), overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(id: 'state', label: l10n.masterListState, flex: 2, cell: (_, r) => Text(state(r))),

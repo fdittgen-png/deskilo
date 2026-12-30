@@ -6,7 +6,7 @@
 // same draft and none is made twice.
 import 'dart:async';
 
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies, ExactDecimal;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -39,6 +39,7 @@ import 'project_contacts.dart';
 import 'project_entry_line.dart';
 import 'project_invoice_lines.dart';
 import 'project_people_shown.dart';
+import 'project_price_form.dart';
 import 'project_words.dart';
 
 /// Where the person goes on to from the choice; the page opens it once the task is closed.
@@ -190,11 +191,15 @@ class _InvoiceFormState extends ConsumerState<_InvoiceForm> {
     Navigator.pop(context);
   }
 
-  /// Says that [entry] is billable, and ticks it once the project was read again.
+  /// Says that [entry] is billable, and ticks it once the project was read again. Time without a price is asked for it first.
   Future<void> _makeBillable(ProjectEntry entry) async {
     if (_busy) return;
     final l10n = context.l10n;
     _wanted = entry.id;
+    if (entry.unpriced) {
+      if (!await openProjectPrice(context, widget.workspaceId, entry)) _wanted = null;
+      return;
+    }
     _show(busy: true);
     final problem = await guardSave(
       domain: 'projects',
@@ -344,7 +349,10 @@ class _InvoiceFormState extends ConsumerState<_InvoiceForm> {
     Widget offered(ProjectEntry e) => ProjectChoiceLine(
       entry: e,
       line: line(e),
-      amount: projectMoney(format, projectEntryTotal(e, e.sell ?? ExactDecimal.parse('0'), digits)),
+      amount: switch (e.sell) {
+        final price? => projectMoney(format, projectEntryTotal(e, price, digits)),
+        null => '',
+      },
       ticked: choice.ticked.contains(e.id),
       onTick: () => _tick(_choice.toggled(e.id)),
     );

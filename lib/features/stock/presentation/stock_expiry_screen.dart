@@ -227,7 +227,7 @@ class _Rows extends StatelessWidget {
                 sortKey: (e) => item(e.$2),
               ),
               RecordColumn(id: 'lot', label: l10n.stockColLot, flex: 2, cell: (context, e) => Text(lot(e.$2))),
-              RecordColumn(id: 'place', label: l10n.stockExpiryPlace, flex: 2, cell: (context, e) => Text(place(e.$2)), sortKey: (e) => place(e.$2)),
+              RecordColumn(id: 'place', label: l10n.stockExpiryPlace, flex: 2, cell: (context, e) => Text(place(e.$2)), sortKey: (e) => place(e.$2), sortsAsWritten: true),
               RecordColumn(id: 'quantity', label: l10n.standaloneInvoiceLineQuantity, numeric: true, cell: (context, e) => Text(quantity(e.$2))),
               RecordColumn(id: 'expires', label: l10n.stockColExpires, cell: (context, e) => days(e.$2), sortKey: (e) => e.$2.days),
             ],

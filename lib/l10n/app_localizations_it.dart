@@ -13692,6 +13692,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String consumptionBilledAlready(String month, String next) {
+    return 'Già fatturato: $month. Questo andrà sulla fattura di $next.';
+  }
+
+  @override
   String get consumptionChooseService => 'Scelga un servizio';
 
   @override
@@ -13703,6 +13708,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get consumptionRecorded =>
       'Consumo registrato — in attesa di conferma.';
+
+  @override
+  String consumptionRecordedLaterBill(String month, String next) {
+    return 'Registrato, in attesa di conferma. Già fatturato: $month. Questo andrà sulla fattura di $next.';
+  }
 
   @override
   String get consumptionRefusedInactive =>
@@ -21296,6 +21306,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String eventServiceChargeTitle(String name, int quantity, String amount) {
     return '$name ×$quantity — $amount';
+  }
+
+  @override
+  String eventServiceLaterBill(String day, String month) {
+    return 'preso il $day, sulla fattura di $month';
   }
 
   @override
@@ -37493,6 +37508,70 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get looseChargeCheck =>
+      'Da controllare: guardi prima la fattura di quel mese.';
+
+  @override
+  String get looseChargeClosed =>
+      'La contabilità di quel giorno è chiusa. La riapra per mettere questo sulla prossima fattura.';
+
+  @override
+  String get looseChargeLeft =>
+      'Per questa persona non arriveranno altre fatture. Corregga l’ultima fattura per aggiungerlo.';
+
+  @override
+  String looseChargeLine(
+    String member,
+    String what,
+    String day,
+    String amount,
+  ) {
+    return '$member: $what, $day, $amount';
+  }
+
+  @override
+  String looseChargeMove(String month) {
+    return 'Metti sulla fattura di $month';
+  }
+
+  @override
+  String get looseChargesIntro =>
+      'Questi importi sono accettati, ma la fattura del loro mese non li contiene. Nulla cambia finché Lei non li mette sulla prossima fattura.';
+
+  @override
+  String looseChargesMoveAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Metti tutti i $count sulla prossima fattura',
+      one: 'Metti 1 sulla prossima fattura',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String looseChargesMoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count andranno sulla prossima fattura.',
+      one: '1 andrà sulla prossima fattura.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get looseChargesNoneMoved =>
+      'Non è stato spostato nulla: l’elenco è cambiato.';
+
+  @override
+  String get looseChargesNotMoved =>
+      'Non è stato possibile metterlo sulla prossima fattura. Riprovi.';
+
+  @override
+  String get looseChargesTitle => 'Ancora su nessuna fattura';
+
+  @override
   String get mailAddressEnterAction => 'Inserisci l\'indirizzo e-mail';
 
   @override
@@ -40958,10 +41037,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non può ancora registrare tempo su questo progetto. Chi segue il progetto deve prima inserire la Sua tariffa.';
 
   @override
-  String get memberTimeNoRateOwn =>
-      'Il Suo tempo non ha ancora una tariffa su questo progetto. Indichi a quale tariffa viene fatturata una Sua ora, poi salvi di nuovo.';
-
-  @override
   String get memberTimeNoneHow =>
       'Registri il tempo che ha lavorato a un progetto. Qui vedrà poi se è stato accettato.';
 
@@ -40971,6 +41046,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get memberTimeNoneOpenHow =>
       'Crei un progetto. Poi si aggiunga al progetto e registri qui il Suo tempo.';
+
+  @override
+  String get memberTimeNotBillable =>
+      'Senza tariffa su questo progetto, questo tempo viene registrato come non fatturabile.';
 
   @override
   String get memberTimeNotSaved => 'Non è stato modificato nulla. Riprovi.';
@@ -50455,7 +50534,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get projectTeamNoRateYet =>
-      'Nessuna tariffa: questo membro non può ancora registrare tempo';
+      'Nessuna tariffa: il tempo conta, ma non è fatturabile';
 
   @override
   String projectTeamRate(String rate) {
@@ -51128,6 +51207,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get projectsLogTime => 'Registrare come tempo fatturabile';
 
   @override
+  String get projectsMakeBillable => 'Rendere fatturabile';
+
+  @override
   String get projectsMargin => 'Margine';
 
   @override
@@ -51180,6 +51262,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get projectsNotBillable => 'Non fatturabile';
+
+  @override
+  String get projectsNotBillableHelp =>
+      'Non serve un prezzo. Il tempo conta nelle ore e nei costi e non va su nessuna fattura.';
 
   @override
   String projectsOfPlanned(String planned) {
@@ -51236,6 +51322,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String projectsPeriod(String starts, String ends) {
     return '$starts – $ends';
   }
+
+  @override
+  String get projectsPricedMeanwhile =>
+      'Questo tempo ha ricevuto un prezzo nel frattempo. La pagina mostra come sta ora.';
 
   @override
   String projectsRate(String label, String rate) {
@@ -82880,6 +82970,45 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String titleDashDetail(String first, String second) {
     return '$first — $second';
+  }
+
+  @override
+  String get toPayNotRead => 'Non letto';
+
+  @override
+  String toPayOfWhole(String amount) {
+    return 'su $amount';
+  }
+
+  @override
+  String get toPayPaidEmpty => 'Non è ancora stato pagato nulla.';
+
+  @override
+  String get toPayPaidHeading => 'Pagato';
+
+  @override
+  String toPayPaidTo(String name) {
+    return 'Pagato a $name';
+  }
+
+  @override
+  String toPayShown(int shown, int total) {
+    return '$shown di $total mostrati';
+  }
+
+  @override
+  String toPayTotal(String amount) {
+    return 'Ancora da pagare: $amount';
+  }
+
+  @override
+  String toPayTotalHeld(String amount, String held) {
+    return 'Ancora da pagare: $amount, di cui $held in sospeso';
+  }
+
+  @override
+  String toPayTotalUnknown(String currency) {
+    return 'Totale in $currency sconosciuto: un importo non è leggibile';
   }
 
   @override

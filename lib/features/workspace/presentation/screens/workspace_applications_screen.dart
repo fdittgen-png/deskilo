@@ -86,7 +86,7 @@ class _ApplicationsState extends ConsumerState<WorkspaceApplicationsScreen> {
                         label: l10n.applicationsColumnWorkspace,
                         flex: 3,
                         hideable: false,
-                        sortKey: (a) => a.workspaceName.toLowerCase(),
+                        sortKey: (a) => a.workspaceName,
                         cell: (_, a) => Text(
                           a.workspaceName,
                           key: ValueKey('application-${a.id}'),

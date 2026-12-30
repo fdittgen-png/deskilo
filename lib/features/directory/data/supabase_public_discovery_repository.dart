@@ -12,6 +12,7 @@ import '../../../core/public_network/public_network_codec.dart';
 import '../../../core/public_network/public_network_negotiator.dart';
 import '../../../core/public_network/public_network_operations.dart';
 import '../../../core/public_network/public_network_spec.dart';
+import '../../../core/text/collation.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/discovery_paging.dart';
 import '../domain/public_workspace.dart';
@@ -41,6 +42,10 @@ class SupabasePublicDiscoveryRepository implements PublicDiscoveryRepository {
   /// #2832 — the capability a source advertises when it can narrow its
   /// search by published amenities and accessibility facts.
   static const profileFacets = 'profile_facets';
+
+  /// The capability a source advertises when its cards are found by folded
+  /// words: small letters, without accents.
+  static const foldedSearch = 'folded_search';
 
   /// The directory's origin and publishable key: #2561 L3 — the personal
   /// home the installation declares, resolved at each read.
@@ -90,6 +95,17 @@ class SupabasePublicDiscoveryRepository implements PublicDiscoveryRepository {
     httpClient: OriginOnlyClient(url, transport()),
     authOptions: const AuthClientOptions(autoRefreshToken: false),
   );
+
+  /// The pattern that finds [typed] in what a card of [source] is searched in, or null when nothing is typed. The words go
+  /// folded only to a source that keeps them so; another is sent them as typed, which is what it can find. A percent sign,
+  /// an underscore and a backslash are letters.
+  Future<String?> _pattern(DirectorySource source, String typed) async {
+    final words = typed.trim();
+    if (words.isEmpty) return null;
+    final folds = await negotiator.advertises(source.origin, source.key, foldedSearch);
+    final letters = (folds ? foldForSearch(words) : words).replaceAllMapped(RegExp(r'[\\%_]'), (sign) => r'\' '${sign[0]}');
+    return '%$letters%';
+  }
 
   PostgrestTransformBuilder<PostgrestList> _ordered(
     PostgrestTransformBuilder<PostgrestList> query,
@@ -215,6 +231,7 @@ class SupabasePublicDiscoveryRepository implements PublicDiscoveryRepository {
       page,
     );
     final size = list.pageSize!;
+    final pattern = await _pattern(source, query);
     final client = _anonymous(source.origin, source.key);
     try {
       final rpc = list.rpc;
@@ -231,12 +248,7 @@ class SupabasePublicDiscoveryRepository implements PublicDiscoveryRepository {
       if (accessibility.isNotEmpty) {
         request = request.filter('document->accessibility', 'cs', jsonEncode(accessibility));
       }
-      if (query.trim().isNotEmpty) {
-        request = request.ilike(
-          'search_text',
-          '%${query.trim().replaceAll('%', '\\%').replaceAll('_', '\\_')}%',
-        );
-      }
+      if (pattern != null) request = request.ilike('search_text', pattern);
       final rows = await _read(
         _ordered(rpc == null ? request : request.select(list.selectClause), list)
             .range(page * size, page * size + size - 1),

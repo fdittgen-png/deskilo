@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- 1554: a pass follows the invoice it was sold with. Cancelled as a whole -- voided, or credited up to its total in one note or in several --
+-- 1556: a pass follows the invoice it was sold with. Cancelled as a whole -- voided, or credited up to its total in one note or in several --
 -- the pass is no longer valid and no longer waits; what was visited with it stays, and so do the places booked with it. Credited in part
 -- nothing changes. A credit note that is voided gives the pass back, unless the customer withdrew or the hold of the place ran out. A pass
 -- sold at the desk is due as the terms of payment of the customer, else of the business, say; a place bought online the same day. Rolled back.
@@ -268,7 +268,7 @@ do $$ begin perform pg_temp.void((pg_temp.pass(1007)).source_invoice_id); perfor
 update public.session_entitlements set state = 'pending' where request_id = pg_temp.u(1007);
 insert into public.businesses_at_rest (workspace_id, reason) values (pg_temp.u(101), 'other');
 do $$ begin perform set_config('deskilo.at_rest', '', true), set_config('deskilo.rest_lets', '', true); end $$;
--- BEGIN UPGRADE 1554_classes_and_memberships_say_what_is_true.sql
+-- BEGIN UPGRADE 1556_classes_and_memberships_say_what_is_true.sql
 do $repair$
 declare
   v_lets text := coalesce(current_setting('deskilo.rest_lets', true), '');

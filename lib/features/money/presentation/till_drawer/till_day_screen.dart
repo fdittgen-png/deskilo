@@ -207,6 +207,7 @@ class _Closes extends ConsumerWidget {
                     label: l10n.invoiceRegisterNumber,
                     cell: (context, r) => Text(r.number, key: ValueKey('day-row-${r.id}')),
                     sortKey: (r) => r.number,
+                    sortsAsWritten: true,
                   ),
                   RecordColumn(
                     id: 'day',

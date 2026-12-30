@@ -9,6 +9,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
 import '../domain/personal_message_directory.dart';
 
@@ -92,12 +93,13 @@ class SupabasePersonalMessageDirectoryRepository
   Future<DirectoryPage<DirectoryGroup>> groups({String? after}) =>
       _page(DirectorySection.groups, DirectoryGroup.decode, after: after);
 
-  /// The SQLSTATEs the reader raises on purpose, and PostgREST's answer
-  /// for a function it does not know. Anything else is not a refusal.
+  /// The codes the reader raises on purpose, those of an older home
+  /// included, and PostgREST's answer for a function it does not know.
+  /// Anything else is not a refusal.
   static DirectoryFailure? _refusalOf(PostgrestException e) => switch (e.code) {
     PgCode.pgrstFunctionNotFound || PgCode.undefinedFunction => DirectoryFailure.unsupported,
-    PgCode.insufficientPrivilege => DirectoryFailure.forbidden,
-    PgCode.invalidParameterValue => DirectoryFailure.invalid,
+    DkCode.dkn01 || PgCode.insufficientPrivilege => DirectoryFailure.forbidden,
+    DkCode.dkn02 || PgCode.invalidParameterValue => DirectoryFailure.invalid,
     _ => null,
   };
 }

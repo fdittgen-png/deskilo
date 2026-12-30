@@ -95,9 +95,13 @@ final class _Owed extends _Proof {
 
 /// Every migration from [_floor] on that changes a master's shape and writes its rows, and what proves it.
 const Map<String, _Proof> _shapeChanges = {
+  // the words a public page is found by get their form without accents, on the pages that exist too
+  '1555_search_without_accents.sql': _Fixture(
+    'supabase/tests/database/search_without_accents.sql',
+  ),
   // a pass whose invoice was cancelled as a whole ends, also in a business at rest
-  '1554_classes_and_memberships_say_what_is_true.sql': _Fixture(
-    'supabase/tests/database/1554_classes_and_memberships.sql',
+  '1556_classes_and_memberships_say_what_is_true.sql': _Fixture(
+    'supabase/tests/database/1556_classes_and_memberships.sql',
   ),
   // a business that exists gets the first day of its next month as the first one counted by the time booked on it
   '1551_whole_day_counts_two_half_days.sql': _Fixture(

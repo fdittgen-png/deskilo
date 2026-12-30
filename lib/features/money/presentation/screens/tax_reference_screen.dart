@@ -142,7 +142,7 @@ class _TaxReferenceScreenState extends ConsumerState<TaxReferenceScreen> {
                     cell: (_, r) => Text(value(r), key: ValueKey('tax-reference-${id(r)}')),
                   ),
                   RecordColumn(id: 'country', label: l10n.workspaceCountryLabel, sortKey: (r) => r.country, cell: (_, r) => Text(r.country)),
-                  RecordColumn(id: 'key', label: l10n.taxRefColumnKey, flex: 2, sortKey: (r) => r.key, cell: (_, r) => Text(r.key)),
+                  RecordColumn(id: 'key', label: l10n.taxRefColumnKey, flex: 2, sortKey: (r) => r.key, sortsAsWritten: true, cell: (_, r) => Text(r.key)),
                   RecordColumn(
                     id: 'from',
                     label: l10n.taxRefValidFrom,

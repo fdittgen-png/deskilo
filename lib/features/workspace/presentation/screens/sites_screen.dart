@@ -90,7 +90,7 @@ class SitesScreen extends ConsumerWidget {
           label: l10n.siteName,
           flex: 2,
           hideable: false,
-          sortKey: (s) => s.name.toLowerCase(),
+          sortKey: (s) => s.name,
           cell: (_, s) => Text(s.name, key: ValueKey('site-${s.id}'), overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(id: 'address', label: l10n.addressTitle, flex: 4, cell: (_, s) => Text(address(s))),

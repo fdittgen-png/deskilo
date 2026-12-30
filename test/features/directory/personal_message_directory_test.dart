@@ -7,6 +7,7 @@
 // answer (pgTAP 274).
 import 'dart:convert';
 
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/features/directory/data/supabase_personal_message_directory_repository.dart';
 import 'package:deskilo/features/directory/domain/personal_message_directory.dart';
@@ -144,6 +145,9 @@ void main() {
     final adapter = _adapter(home);
     for (final (status, code, failure) in [
       (404, PgCode.pgrstFunctionNotFound, DirectoryFailure.unsupported),
+      // a home of today, then one from before its refusals had codes of their own
+      (400, DkCode.dkn01, DirectoryFailure.forbidden),
+      (400, DkCode.dkn02, DirectoryFailure.invalid),
       (403, PgCode.insufficientPrivilege, DirectoryFailure.forbidden),
       (400, PgCode.invalidParameterValue, DirectoryFailure.invalid),
     ]) {

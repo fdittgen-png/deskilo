@@ -99,20 +99,21 @@ class OrderBacklogView extends ConsumerWidget {
       flex: 2,
       hideable: false,
       sortKey: (b) => b.reference,
+      sortsAsWritten: true,
       cell: (_, b) => Text(b.reference),
     ),
     RecordColumn(
       id: 'customer',
       label: l10n.invoicingColCustomer,
       flex: 4,
-      sortKey: (b) => customer(b).toLowerCase(),
+      sortKey: (b) => customer(b),
       cell: (_, b) => Text(customer(b), overflow: TextOverflow.ellipsis),
     ),
     RecordColumn(
       id: 'line',
       label: l10n.ordersRemainingLine,
       flex: 4,
-      sortKey: (b) => b.description.toLowerCase(),
+      sortKey: (b) => b.description,
       cell: (_, b) => Text(b.description, overflow: TextOverflow.ellipsis),
     ),
     RecordColumn(
