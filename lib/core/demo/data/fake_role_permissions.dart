@@ -9,11 +9,35 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
 import 'demo_feature_gate.dart';
+import 'demo_role_changes.dart';
 import 'demo_workspace_domain.dart';
 import 'fake_workspace_state.dart';
 
 mixin FakeRolePermissions on FakeWorkspaceState
     implements RolePermissionRepository {
+  /// What the server does around a change of a role's rights; the Demo wires it, a test that wires none keeps each change at once.
+  DemoRoleChanges? roleChanges;
+
+  /// The rights kept for [role] in [workspaceId], or its usual ones while nothing is kept.
+  List<String> storedRights(String workspaceId, String role) {
+    final kept = target(workspaceId)?.rolePermissions[role] as List<Object?>?;
+    return [
+      if (kept != null)
+        for (final p in kept) '$p'
+      else
+        for (final r in PermissionRole.values)
+          if (r.wireName == role)
+            for (final p in defaultPermissionsFor(r)) p.wireName,
+    ];
+  }
+
+  /// Keeps [rights] for [role] in [workspaceId].
+  void keepRights(String workspaceId, String role, List<String> rights) {
+    final i = workspaces.indexWhere((w) => w.id == workspaceId);
+    if (i < 0) return;
+    workspaces[i] = workspaces[i].copyWith(rolePermissions: {...workspaces[i].rolePermissions, role: rights});
+  }
+
   @override
   Future<void> setRolePermissions(
     String workspaceId,
@@ -31,11 +55,10 @@ mixin FakeRolePermissions on FakeWorkspaceState
           message: 'only role managers may edit permissions', code: DkCode.dkn01);
     }
     demoRequireFeature(this, WorkspaceFeature.roleManagement, workspaceId: workspaceId);
-    final i = workspaces.indexWhere((w) => w.id == workspaceId);
-    if (i < 0) return;
-    workspaces[i] = workspaces[i].copyWith(
-      rolePermissions: {...workspaces[i].rolePermissions, role: permissions},
-    );
+    if (roleChanges case final changes? when changes.workspaceId == workspaceId) {
+      changes.baseRole(role, now: storedRights(workspaceId, role), after: permissions);
+    }
+    keepRights(workspaceId, role, permissions);
   }
 
   /// Mirrors `set_role_permission`: one permission, merged into the list
@@ -56,23 +79,13 @@ mixin FakeRolePermissions on FakeWorkspaceState
           message: 'only role managers may edit permissions', code: DkCode.dkn01);
     }
     demoRequireFeature(this, WorkspaceFeature.roleManagement, workspaceId: workspaceId);
-    final i = workspaces.indexWhere((w) => w.id == workspaceId);
-    if (i < 0) return;
-    // rolePermissions is Map<String, dynamic>; strict-casts (#1060)
-    // refuses to spread a dynamic, and the stored value is a JSON list.
-    final stored = workspaces[i].rolePermissions[role] as List<Object?>?;
-    final current = <String>[
-      if (stored != null)
-        for (final p in stored) '$p'
-      else
-        for (final r in PermissionRole.values)
-          if (r.wireName == role)
-            for (final p in defaultPermissionsFor(r)) p.wireName,
-    ]..remove(permission);
-    if (enabled) current.add(permission);
-    current.sort();
-    workspaces[i] = workspaces[i].copyWith(
-      rolePermissions: {...workspaces[i].rolePermissions, role: current},
-    );
+    final now = storedRights(workspaceId, role);
+    final next = [...now]..remove(permission);
+    if (enabled) next.add(permission);
+    next.sort();
+    if (roleChanges case final changes? when changes.workspaceId == workspaceId) {
+      changes.baseRole(role, now: now, after: next, permission: permission);
+    }
+    keepRights(workspaceId, role, next);
   }
 }

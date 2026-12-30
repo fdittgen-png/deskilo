@@ -4,8 +4,6 @@
 // Demo environment can run the real app against it. The suite reaches it
 // through the same import as before.
 
-import 'package:deskilo/features/workspace/domain/member.dart';
-import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_repository.dart';
 
 import 'demo_workspace_domain.dart';

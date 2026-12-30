@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 527,
-            "columns": 8550,
+            "tables": 531,
+            "columns": 8609,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1454
+            "foreignKeys": 1465
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "16262628bf6dfac30a61d8ceff4ad1a58acb17508e7eb6f1cf2b07595b273ea0",
+        "checksum": "c888c674a2b342af3b12398e389d6f04a47d47950013bf1fa159351cfa904103",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1512,
+        "schemaMarker": 1519,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -16291,6 +16291,439 @@
         },
         {
             "kind": "table",
+            "name": "business_late_payments",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "provider",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "number",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "kind",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "by_itself",
+                    "type": "boolean",
+                    "comment": "Whether the new server asks the provider for it and books it; the others are compared by hand.",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "arrived_on",
+                    "type": "date",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                }
+            ],
+            "comment": "Old server: what a provider said of a payment after the business had left, once each: provider, number, kind and day, never a person.",
+            "indexes": [
+                {
+                    "name": "business_late_payments_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX business_late_payments_pkey ON public.business_late_payments USING btree (id)"
+                },
+                {
+                    "name": "business_late_payments_workspace_id_provider_number_kind_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX business_late_payments_workspace_id_provider_number_kind_key ON public.business_late_payments USING btree (workspace_id, provider, number, kind)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "business_late_payments_kind_check",
+                    "type": "check",
+                    "columns": [
+                        "kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((kind = ANY (ARRAY['payment'::text, 'refund'::text, 'chargeback'::text, 'payout'::text])))"
+                },
+                {
+                    "name": "business_late_payments_number_check",
+                    "type": "check",
+                    "columns": [
+                        "number"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((char_length(number) >= 1) AND (char_length(number) <= 200)))"
+                },
+                {
+                    "name": "business_late_payments_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "business_late_payments_provider_check",
+                    "type": "check",
+                    "columns": [
+                        "provider"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((provider ~ '^[a-z]{1,20}$'::text))"
+                },
+                {
+                    "name": "business_late_payments_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "business_late_payments_workspace_id_provider_number_kind_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "provider",
+                        "number",
+                        "kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, provider, number, kind)"
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "business_move_before",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "member_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "user_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "came_at",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "member",
+                    "type": "jsonb",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "identity",
+                    "type": "jsonb",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "profile",
+                    "type": "jsonb",
+                    "comment": "The fields the coming filled in the profile of the person: for each the value before and the one filled in.",
+                    "default": "'{}'::jsonb",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                }
+            ],
+            "comment": "New server: what a member record held before somebody came for it with a code of a move, for thirty days, so that the owner can undo it.",
+            "indexes": [
+                {
+                    "name": "business_move_before_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX business_move_before_pkey ON public.business_move_before USING btree (member_id)"
+                },
+                {
+                    "name": "business_move_before_user",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX business_move_before_user ON public.business_move_before USING btree (user_id)"
+                },
+                {
+                    "name": "business_move_before_workspace",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX business_move_before_workspace ON public.business_move_before USING btree (workspace_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "business_move_before_member_of_business",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "member_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "business_move_before_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "member_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (member_id)"
+                },
+                {
+                    "name": "business_move_before_user_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "user_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "users",
+                        "schema": "auth",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "business_move_before_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "business_move_codes",
             "schema": "public",
             "columns": [
@@ -16449,6 +16882,296 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((modified_datetime >= created_datetime))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "business_move_owner_codes",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "member_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "code_print",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "good_until",
+                    "type": "timestamp with time zone",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "used_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "used_by",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "ended_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "ended_how",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                }
+            ],
+            "comment": "New server: the codes an owner gave to let somebody in without the code of the old server. Only the SHA-256 is kept, and what became of each.",
+            "indexes": [
+                {
+                    "name": "business_move_owner_codes_code_print_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX business_move_owner_codes_code_print_key ON public.business_move_owner_codes USING btree (code_print)"
+                },
+                {
+                    "name": "business_move_owner_codes_member",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX business_move_owner_codes_member ON public.business_move_owner_codes USING btree (member_id)"
+                },
+                {
+                    "name": "business_move_owner_codes_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX business_move_owner_codes_pkey ON public.business_move_owner_codes USING btree (id)"
+                },
+                {
+                    "name": "business_move_owner_codes_user",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX business_move_owner_codes_user ON public.business_move_owner_codes USING btree (used_by)"
+                },
+                {
+                    "name": "business_move_owner_codes_workspace",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX business_move_owner_codes_workspace ON public.business_move_owner_codes USING btree (workspace_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "business_move_owner_codes_code_print_check",
+                    "type": "check",
+                    "columns": [
+                        "code_print"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((code_print ~ '^[0-9a-f]{64}$'::text))"
+                },
+                {
+                    "name": "business_move_owner_codes_code_print_key",
+                    "type": "unique",
+                    "columns": [
+                        "code_print"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (code_print)"
+                },
+                {
+                    "name": "business_move_owner_codes_ended",
+                    "type": "check",
+                    "columns": [
+                        "ended_at",
+                        "ended_how"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((ended_at IS NULL) = (ended_how IS NULL)))"
+                },
+                {
+                    "name": "business_move_owner_codes_ended_how_check",
+                    "type": "check",
+                    "columns": [
+                        "ended_how"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((ended_how = ANY (ARRAY['replaced'::text, 'taken'::text, 'undone'::text])))"
+                },
+                {
+                    "name": "business_move_owner_codes_member_of_business",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "member_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "business_move_owner_codes_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "business_move_owner_codes_used_by_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "used_by"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (used_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+                    "references": {
+                        "table": "users",
+                        "schema": "auth",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "business_move_owner_codes_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
                 }
             ]
         },
@@ -16714,6 +17437,274 @@
         },
         {
             "kind": "table",
+            "name": "business_move_undone",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "member_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "user_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 4
+                },
+                {
+                    "name": "ended_by",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 5
+                },
+                {
+                    "name": "ended_at",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "reason",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                }
+            ],
+            "comment": "New server: the memberships an owner ended because a wrong person had come, with the reason in words. The owner reads it, and the person that it happened.",
+            "indexes": [
+                {
+                    "name": "business_move_undone_by",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX business_move_undone_by ON public.business_move_undone USING btree (ended_by)"
+                },
+                {
+                    "name": "business_move_undone_member",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX business_move_undone_member ON public.business_move_undone USING btree (member_id)"
+                },
+                {
+                    "name": "business_move_undone_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX business_move_undone_pkey ON public.business_move_undone USING btree (id)"
+                },
+                {
+                    "name": "business_move_undone_user",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX business_move_undone_user ON public.business_move_undone USING btree (user_id)"
+                },
+                {
+                    "name": "business_move_undone_workspace",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX business_move_undone_workspace ON public.business_move_undone USING btree (workspace_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "business_move_undone_ended_by_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "ended_by"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (ended_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+                    "references": {
+                        "table": "users",
+                        "schema": "auth",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "business_move_undone_member_of_business",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "member_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "business_move_undone_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "business_move_undone_reason_check",
+                    "type": "check",
+                    "columns": [
+                        "reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(reason) <= 500))"
+                },
+                {
+                    "name": "business_move_undone_user_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "user_id"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL",
+                    "references": {
+                        "table": "users",
+                        "schema": "auth",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "business_move_undone_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "business_moves",
             "schema": "public",
             "columns": [
@@ -16801,6 +17792,13 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 13
+                },
+                {
+                    "name": "connections",
+                    "type": "jsonb",
+                    "comment": "What the business was connected to on the server it came from, as numbers; empty when the copy did not say it.",
+                    "notNull": false,
+                    "position": 14
                 }
             ],
             "comment": "The moves that brought a business here, the oldest first: from which server, when, and the fingerprint of the copy. One row a room.",
@@ -16821,6 +17819,17 @@
                 }
             ],
             "constraints": [
+                {
+                    "name": "business_moves_connections_check",
+                    "type": "check",
+                    "columns": [
+                        "connections"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((jsonb_typeof(connections) = 'array'::text))"
+                },
                 {
                     "name": "business_moves_copy_fingerprint_check",
                     "type": "check",
@@ -72672,6 +73681,20 @@
                     "type": "timestamp with time zone",
                     "notNull": false,
                     "position": 16
+                },
+                {
+                    "name": "other_at",
+                    "type": "timestamp with time zone",
+                    "comment": "When somebody else gave the code of this person while an account the owner had let in held the record: a sign that a wrong person came.",
+                    "notNull": false,
+                    "position": 17
+                },
+                {
+                    "name": "undone_at",
+                    "type": "timestamp with time zone",
+                    "comment": "When the owner ended the membership that somebody took: from then on the code opens nothing.",
+                    "notNull": false,
+                    "position": 18
                 }
             ],
             "comment": "The sign-ins of the old server that the records of a business name, and who each is here once the person has confirmed it. No signed-in person reads it.",
@@ -95115,6 +96138,20 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 40
+                },
+                {
+                    "name": "moved_to",
+                    "type": "text",
+                    "comment": "Where the other business says it is now. Text for a person: nothing is ever sent there before both agreed to new keys.",
+                    "notNull": false,
+                    "position": 41
+                },
+                {
+                    "name": "moved_said_at",
+                    "type": "timestamp with time zone",
+                    "comment": "When the other business said so; gone when both agreed again.",
+                    "notNull": false,
+                    "position": 42
                 }
             ],
             "comment": "A link of a supplier or a customer to a business on another server; the other server holds its own row under the same id.",
@@ -95197,6 +96234,29 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "UNIQUE (id)"
+                },
+                {
+                    "name": "remote_business_links_moved",
+                    "type": "check",
+                    "columns": [
+                        "moved_to",
+                        "moved_said_at"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((moved_to IS NULL) = (moved_said_at IS NULL)))"
+                },
+                {
+                    "name": "remote_business_links_moved_to_check",
+                    "type": "check",
+                    "columns": [
+                        "moved_to"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((moved_to IS NULL) OR server_origin_valid(moved_to)))"
                 },
                 {
                     "name": "remote_business_links_peer_country_check",

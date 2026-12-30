@@ -1271,7 +1271,9 @@ Un administrateur ne détient pas **Gérer les rôles et permissions**, **Config
 - Par défaut, un administrateur peut lire toutes les finances et les données personnelles de chaque membre. Si vos administrateurs sont bénévoles, demandez-vous si c’est souhaitable.
 - **Les admins émettent des factures** (une fonctionnalité, désactivée par défaut, sous **Factures**) donne aux administrateurs **Émettre les factures et rapprocher les paiements** quoi que dise la matrice. Préférez la case de la matrice, ou un rôle à vous, qui est plus précis.
 - Décocher une permission la retire partout à la fois ; le serveur la vérifie, pas seulement le menu.
-- Chaque changement de la matrice est enregistré comme un événement. La fonctionnalité **Gestion des rôles** n’affiche que l’écran ; désactivée, la matrice que vous avez enregistrée continue de s’appliquer, vous ne pouvez simplement plus la modifier.
+- Chaque changement de la matrice, et de ce qu’un rôle à vous peut faire, est enregistré : qui a changé quel rôle, ce qui a été ajouté et ce qui a été retiré. La fonctionnalité **Gestion des rôles** n’affiche que l’écran ; désactivée, la matrice que vous avez enregistrée continue de s’appliquer, vous ne pouvez simplement plus la modifier.
+- Un propriétaire ou un copropriétaire peut donner toutes les permissions à un rôle. Toute autre personne qui gère les rôles ne donne que ce qu’elle a elle-même, et jamais le droit de gérer les rôles. Une permission qu’elle n’a pas est verrouillée et dit pourquoi ; si elle est cochée, elle peut la retirer, mais pas la remettre.
+- Si une deuxième personne doit donner son accord d’abord, ajoutez une règle pour **Changement de la matrice des permissions** dans les règles de validation. Un changement attend alors, même s’il arrive avec une configuration importée.
 
 **Résultat** Une matrice que vous savez expliquer en une phrase par rôle.
 

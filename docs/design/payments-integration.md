@@ -201,7 +201,11 @@ Nothing in the app — only server config:
 
 1. A **PayPal business account** and a REST app (Developer Dashboard) →
    `client_id` + `secret`; a **webhook** subscribed to
-   `PAYMENT.CAPTURE.COMPLETED` → `webhook_id`.
+   `PAYMENT.CAPTURE.COMPLETED` → `webhook_id`, and for refunds and disputes to
+   `PAYMENT.CAPTURE.REFUNDED`, `PAYMENT.CAPTURE.REVERSED`,
+   `PAYMENT.REFUND.PENDING`, `PAYMENT.REFUND.FAILED`,
+   `CUSTOMER.DISPUTE.CREATED`, `CUSTOMER.DISPUTE.UPDATED` and
+   `CUSTOMER.DISPUTE.RESOLVED`.
 2. Set Edge-Function secrets:
    ```bash
    supabase secrets set \

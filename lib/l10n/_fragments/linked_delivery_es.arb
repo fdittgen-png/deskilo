@@ -13,5 +13,5 @@
   "linkedDeliveryToNone": "A ninguna de ellas",
   "linkedDeliveryChoose": "No entregada: elija en la factura a qué empresa va",
   "linkedDeliveryOther": "No entregada: la factura pertenece a {business} y no va a ninguna otra empresa",
-  "linkedDeliveryEnded": "No va a {business}: el vínculo ha terminado"
+  "linkedDeliveryEnded": "No va a {business}: el vínculo ha terminado. Envíela por otro medio, por ejemplo como PDF."
 }

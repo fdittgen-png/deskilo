@@ -101,7 +101,7 @@ const Map<WorkspaceFeature, WhenOff> whenOffSpace = {
     "the business's colour in the themes and rooms, and the page that sets it",
   ),
   WorkspaceFeature.customRoles: Refuses(
-    ['set_workspace_role'],
+    ['request_workspace_role'],
     'the roles the business defined, with every permission they added',
   ),
   WorkspaceFeature.customFields: Refuses(

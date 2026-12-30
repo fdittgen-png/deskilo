@@ -37,7 +37,21 @@ PurchaseOrder _order(int n) => PurchaseOrder(id: 'po-$n', reference: 'PO-$n', su
     state: PurchaseOrderState.draft, currency: 'EUR', revision: 1, lines: const []);
 
 /// Shows the list of [side]: two orders, the first of which stands with the other server as [remote] says.
-Future<void> _pump(WidgetTester tester, RemoteSide side, {required List<RemoteOrder> remote, bool on = true, Size size = const Size(1200, 900),
+/// A server whose list of orders is full of others, and which answers for the documents it is asked about.
+class _LongAgo extends FakeRemoteOrders {
+  _LongAgo(this.old) : super(now: () => _now);
+
+  final RemoteOrder old;
+  final List<List<String>> asked = [];
+
+  @override
+  Future<List<RemoteOrder>> ofDocuments(String workspaceId, List<String> documentIds) async {
+    asked.add(documentIds);
+    return [if (documentIds.contains(old.documentId)) old];
+  }
+}
+
+Future<void> _pump(WidgetTester tester, RemoteSide side, {List<RemoteOrder> remote = const [], FakeRemoteOrders? server, bool on = true, Size size = const Size(1200, 900),
     double textScale = 1, Locale? locale}) async {
   tester.platformDispatcher.textScaleFactorTestValue = textScale;
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
@@ -54,7 +68,7 @@ Future<void> _pump(WidgetTester tester, RemoteSide side, {required List<RemoteOr
     size: size,
     locale: locale,
     overrides: [
-      ...standardTestOverrides(remoteOrders: FakeRemoteOrders(now: () => _now, orders: remote)),
+      ...standardTestOverrides(remoteOrders: server ?? FakeRemoteOrders(now: () => _now, orders: remote)),
       purchaseOrdersProvider.overrideWith((ref, ws) async => [_order(1), _order(2)]),
       customerOrderRepositoryProvider.overrideWithValue(sales),
       billingCustomersReadableProvider.overrideWithValue(true),
@@ -94,6 +108,13 @@ void main() {
         expect(tester.takeException(), isNull);
       });
     }
+
+    testWidgets('the ${side.name}\'s list asks for the documents it shows, so an old one has its status', (tester) async {
+      final server = _LongAgo(_remote(side, id, RemoteOrderState.confirmed));
+      await _pump(tester, side, server: server);
+      expect(server.asked.last, side == RemoteSide.buyer ? ['po-1', 'po-2'] : ['order-1', 'order-2']);
+      expect(find.byKey(ValueKey('remote-order-chip-$id')), findsOneWidget);
+    });
 
     testWidgets('the ${side.name}\'s list says nothing without such an order, and nothing with the function off', (tester) async {
       for (final (remote, on) in [(const <RemoteOrder>[], true), ([_remote(side, id, RemoteOrderState.declined)], false)]) {

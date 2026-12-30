@@ -618,14 +618,38 @@ Un’azienda collegata che La rifornisce Le invia la sua fattura direttamente. N
 
 **Da sapere**
 
-- **Da controllare** nomina ciò che va guardato: c’è già un’altra fattura con questo numero, il numero fiscale non è quello che ha registrato, o la fattura è arrivata due volte con conti di pagamento diversi. Può comunque registrare la fattura.
+- **Da controllare** nomina ciò che va guardato: c’è già un’altra fattura con questo numero (se è quasi uguale, viene indicato che cosa cambia), il numero fiscale non è quello che ha registrato, o la fattura è arrivata due volte con conti di pagamento diversi. Può comunque registrare la fattura.
 - **Conto nuovo.** L’app dice **Conto nuovo. Chieda a … prima di pagare** con il nome dell’azienda quando non ha ancora deciso su nessuna fattura di questa azienda con questo conto. Chieda per una via che già conosce, non con i dati della fattura. **Scrivere** invia un messaggio all’azienda: la fattura resta aperta come l’ha lasciata, e **Apri la conversazione** La porta lì. La scheda del fornitore non viene modificata. L’avviso si trova anche sulla pagina dell’acquisto finché non è approvato o rifiutato.
 - **Una nota di credito** si apre con la fattura che corregge. Se l’app non trova una Sua fattura approvata, la scelga sotto **Quale fattura corregge?**. Poi la salvi come in [Registrare la nota di credito di un fornitore](help:user.money.purchases.credit-note).
 - **Si registra una volta.** Se qualcuno è stato più veloce, l’app lo dice e apre quella bozza.
 - **Senza il diritto di registrare acquisti** (**Registrare le fatture dei fornitori**) può leggere la fattura, e la registra chi gestisce gli acquisti. Per vederla Le serve **Consultare le finanze dello spazio**.
-- Nulla viene approvato, contabilizzato o pagato da solo, e il venditore non viene a sapere che cosa Lei fa della fattura.
+- Nulla viene approvato, contabilizzato o pagato da solo. Il venditore non viene a sapere che cosa Lei fa della fattura, a meno che Lei attivi che venga avvisato di un rifiuto: veda [Rifiutare una fattura e avvisare il fornitore](help:user.money.purchases.refusal).
 
 **Vedere anche:** [Inviare una fattura direttamente a un’azienda collegata](help:user.money.invoices.linked) · [Lavorare con un’azienda collegata](help:user.money.customers.link) · [Una fattura fornitore, dalla registrazione all'approvazione](help:user.money.purchases.bills)
+
+<!-- anchor: user.money.purchases.refusal -->
+### Rifiutare una fattura e avvisare il fornitore
+
+**Destinatari:** Amministratore · Proprietario
+
+Una fattura di un’azienda collegata è sbagliata, e il fornitore deve poter leggere perché senza una Sua telefonata. Se ne occupa un interruttore nel collegamento. All’inizio è disattivato.
+
+**Passaggi**
+
+1. Apra il fornitore e scelga **Gestire** in **Azienda collegata**.
+2. Attivi **Avvisare … quando rifiuta una fattura**; vi compare il nome del fornitore.
+3. Se una fattura è sbagliata, apra **Fatture elettroniche ricevute** da [Contabilità e IVA](app:/money/accounting), la cerchi in **Fatture dei fornitori** e tocchi **Respingi**.
+4. Scriva il **Motivo**. Prima del pulsante legge **Il fornitore leggerà questo motivo.** Poi tocchi **Respingi**.
+
+**Da sapere**
+
+- **Che cosa legge il fornitore.** Il Suo motivo e il giorno, e se una fattura è stata aperta. Non si dice mai altro: né chi l’ha rifiutata, né se una fattura è registrata o pagata.
+- **Da quando vale.** Da quando lo attiva. Ciò che ha rifiutato prima non viene detto, e il fornitore sa se una fattura è stata aperta solo per quelle che arrivano dopo. Un rifiuto che è stato detto resta al fornitore, anche se Lei lo disattiva o se il collegamento termina.
+- **Finché è disattivato,** il fornitore legge **Consegnata** per ogni fattura, che Lei l’abbia aperta, rifiutata o nessuna delle due cose.
+- **Rifiuti prima di registrare.** Una fattura che è già un Suo acquisto non si può più respingere lì, e un rifiuto non si può ritirare. Il fornitore corregge una fattura rifiutata con una nota di credito e ne invia una nuova.
+- **Chi può farlo.** Le servono **Approvare le spese** e **Consultare le finanze dello spazio**. L’interruttore c’è solo dove la Sua azienda ha **Fatture elettroniche ricevute**, cioè con **Fatture** e **Recapito delle fatture al cliente** nelle [Funzionalità](app:/features). Se è già attivo, resta finché Lei non lo disattiva. Per un’azienda su un altro server questo interruttore non esiste.
+
+**Vedi anche:** [Una fattura di un’azienda collegata](help:user.money.purchases.linked) · [Fatture elettroniche ricevute](help:user.money.einvoice.received) · [Lavorare con un’azienda collegata](help:user.money.customers.link)
 
 <!-- anchor: user.money.purchases.category -->
 ### La categoria di una fattura fornitore
@@ -1265,6 +1289,7 @@ Quando un Suo cliente, fornitore o insegnante è un’azienda che usa anch’ess
 - **Scrivere.** **Scrivere** nella scheda invia un messaggio alla persona che ha accettato il collegamento. C’è anche nel menu di una fattura, di un ordine o di una fattura fornitore; il messaggio inizia allora con il numero del documento.
 - **Affari con questo cliente.** La scheda di un cliente mostra **Deve** (quanto resta, prima dei pagamenti non ancora abbinati), **Ordini aperti** (bozze e confermati) e **Nuovo**, che inizia un preventivo, un ordine o una fattura per quel cliente.
 - **Ordini di un’azienda collegata.** Nel collegamento di un cliente o di un fornitore, un interruttore riprende automaticamente ciò che quell’azienda invia sugli ordini. All’inizio è disattivato: veda [Riprendere automaticamente ciò che invia un’azienda collegata](help:user.money.orders.automatic).
+- **Fatture rifiutate.** Nel collegamento di un fornitore, un secondo interruttore avvisa quell’azienda quando Lei rifiuta una sua fattura, e le dice perché. All’inizio è disattivato: veda [Rifiutare una fattura e avvisare il fornitore](help:user.money.purchases.refusal).
 - **Che cosa noleggia.** Se un’azienda La tiene come cliente collegato, **Aziende collegate** mostra in **Che cosa noleggia dalle aziende collegate** ogni posto prenotato come noleggio o con un addebito di noleggio, l’orario e quanto addebitato, dal giorno in cui il collegamento è stato confermato. Per leggerlo serve il permesso di gestire gli acquisti.
 - Chiedere richiede il permesso di gestire i clienti fatturati per un cliente, gli acquisti per un fornitore e i servizi per un insegnante.
 - Un codice errato, usato, scaduto o revocato è rifiutato con le stesse parole. Chiedere di nuovo dopo una risposta persa chiede una volta sola; dopo un rifiuto usi un codice nuovo.
@@ -1557,10 +1582,35 @@ Il suo cliente è un’azienda collegata e la sua fattura deve arrivarci senza p
 - **La nota di credito segue la sua fattura.** Va all’azienda che ha la fattura, e l’app non lo chiede di nuovo.
 - **Quando il collegamento è terminato.** L’azienda conserva la fattura che ha. Una nota di credito su quella fattura dice **Non va a …: il collegamento è terminato**, con il nome dell’azienda, e non va a nessun’altra. La invii in PDF.
 - **Più fatture insieme.** Ogni cliente ha la sua riga, e le fatture vengono consegnate una dopo l’altra. Quelle non consegnate vengono nominate.
-- Lei vede che la fattura è stata consegnata e nient’altro: se l’altra azienda l’ha letta, approvata o pagata, glielo dice lei stessa.
+- Sotto **Consegnata a** poche parole dicono che ne è stato della fattura: veda [Che ne è stato di una fattura inviata](help:user.money.invoices.became). Se è approvata o pagata, glielo dice l’altra azienda stessa.
 - La riga manca finché il collegamento attende la sua risposta. Una fattura annullata non si può inviare.
 
 **Vedere anche:** [Lavorare con un’azienda collegata](help:user.money.customers.link) · [Una fattura cliente senza mese](help:user.money.invoices.standalone) · [Una fattura di un’azienda collegata](help:user.money.purchases.linked)
+
+<!-- anchor: user.money.invoices.became -->
+### Che ne è stato di una fattura inviata
+
+**Destinatari:** Amministratore · Proprietario
+
+Ha inviato una fattura a un’azienda collegata e vuole sapere se è arrivata e se l’azienda la accetta.
+
+**Passaggi**
+
+1. Apra la fattura. Sotto **Consegnata a**, con il nome e il giorno, sta una di queste tre indicazioni:
+   - **Consegnata**: l’azienda ha la fattura. Non si dice altro.
+   - **Non ancora aperta da nessuno**: la fattura è lì e finora nessuno l’ha aperta.
+   - **Rifiutata**, con il giorno: l’azienda non accetta la fattura. Il motivo che indica sta sotto.
+2. Se la fattura è stata rifiutata e l’azienda ha ragione, la corregga: scelga **Altro** → **Correzioni** → **Emetta una nota di credito** e accrediti l’intera fattura (veda [Note di credito](help:user.money.invoices.credit-note)). La nota di credito va alla stessa azienda.
+3. Scriva una nuova fattura con i dati giusti. Viene consegnata come ogni altra.
+
+**Da sapere**
+
+- **Nessuna delle tre indicazioni dice che la fattura è pagata.** I pagamenti li vede solo nella Sua azienda.
+- **Consegnata** non dice altro che questo. Lo legge anche quando l’azienda non Le dice di più, perfino se ha aperto o rifiutato la fattura. Lo decide l’altra azienda nel suo collegamento con Lei.
+- **Un rifiuto non cambia nulla da solo.** La fattura resta emessa e aperta finché Lei non la corregge.
+- **Quando il collegamento è terminato,** continua a leggere un rifiuto che è stato detto prima. Una nota di credito dice allora **Non va a …: il collegamento è terminato**, con il nome dell’azienda. La invii in altro modo: la apra, salvi il PDF e lo trasmetta Lei.
+
+**Vedi anche:** [Inviare una fattura direttamente a un’azienda collegata](help:user.money.invoices.linked) · [Note di credito](help:user.money.invoices.credit-note) · [Rifiutare una fattura e avvisare il fornitore](help:user.money.purchases.refusal)
 
 <!-- anchor: user.money.invoices.standalone -->
 ### Una fattura cliente senza mese
@@ -2459,6 +2509,18 @@ Lei vuole dire che cos’è un articolo, quanto costa e se lo vende, lo acquista
 - **In scatole o confezioni**: ogni confezione con la sua quantità, il suo prezzo e il suo codice.
 - **In taglie o colori**: una riga per ogni taglia o colore.
 - **Fatto di altri articoli**: che cosa contiene e quanto.
+
+**L’esempio.** Sotto gli usi si trova **Esempio**: che cosa fanno al magazzino e al denaro l’acquisto e la vendita di questo articolo, calcolato da ciò che c’è nel modulo in quel momento. Con un’unità di acquisto ne arrivano due; senza, ne arrivano dieci nell’unità in cui si conta. Poi si vende un pezzo e uno di ogni confezione, al massimo tre confezioni. Ogni riga dice che cosa resta in magazzino e che cosa paga il cliente. Un articolo in taglie mostra l’esempio per una sola taglia. Per un articolo fatto di altri, il blocco elenca che cosa esce dal magazzino quando se ne vende uno. L’esempio non salva nulla e non sposta nulla: lo fa solo **Salva**. Viene ricalcolato mezzo secondo dopo la Sua ultima modifica.
+
+- **Guadagnato IVA esclusa** è ciò che paga il cliente senza IVA, meno ciò che paga Lei. Compare solo quando il prezzo di acquisto è noto, e solo per le persone che possono vedere le finanze. Un’azienda che non applica l’IVA legge **Guadagnato**.
+- **Una confezione costa più dei suoi pezzi uno per uno**: controlli il prezzo della confezione.
+- **Ci perde denaro**: il prezzo IVA esclusa è sotto il prezzo di acquisto. Anche questo compare solo per le persone che possono vedere le finanze.
+- **Non è un numero intero**: la confezione contiene una parte dell’unità in cui conta, per esempio un terzo di rotolo, e il magazzino può mostrare molti decimali.
+- **Oggi in offerta**: l’esempio usa il prezzo dell’offerta.
+
+Nessuno di questi avvisi La ferma: può salvare l’articolo lo stesso. Se l’esempio non può essere calcolato, tocchi **Riprova**. Se un campo non si può leggere, il blocco lo nomina.
+
+La cassa vende solo pezzi singoli. Una confezione si vende su una fattura e, se la Sua azienda ha una cassa, la riga della confezione lo dice.
 
 **Il gruppo.** Scelga il **Gruppo** dell’articolo e ciò che dice il gruppo va nei campi: come si distingue la merce, la durata, l’unità, l’aliquota IVA, l’unità di vendita e, per un nuovo articolo, il posto abituale. Se il gruppo non dice nulla, vale il gruppo superiore. Sotto un campo così c’è **Dal gruppo Bevande**. Se cambia il valore, la riga dice **Valore proprio**; **Usa il valore del gruppo** lo riporta indietro. Ciò che ha scritto prima di scegliere il gruppo resta. Ciò che il gruppo dà senza un campo in questo modulo è elencato sotto di esso.
 

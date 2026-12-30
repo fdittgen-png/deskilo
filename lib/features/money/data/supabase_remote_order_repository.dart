@@ -27,6 +27,27 @@ class SupabaseRemoteOrderRepository implements RemoteOrderRepository {
     }
   }
 
+  /// How many documents the server answers for in one call.
+  static const _documentsAtOnce = 200;
+
+  @override
+  Future<List<RemoteOrder>> ofDocuments(String workspaceId, List<String> documentIds) async {
+    try {
+      final answers = await Future.wait([
+        for (var at = 0; at < documentIds.length; at += _documentsAtOnce)
+          _client.rpc<List<Object?>>(
+            'remote_orders_v1',
+            params: {'p_workspace_id': workspaceId, 'p_documents': documentIds.skip(at).take(_documentsAtOnce).toList()},
+          ),
+      ]);
+      return [for (final rows in answers) for (final row in rows) RemoteOrder.fromJson(row)];
+    } catch (e, st) {
+      // a server from before the question about documents still has its list
+      if (e is PostgrestException && isMissingFunction(e)) return of(workspaceId);
+      Error.throwWithStackTrace(e, st);
+    }
+  }
+
   @override
   Future<void> send(String purchaseOrderId, String requestId) => _client.rpc<Object?>(
     'remote_order_send_v1',

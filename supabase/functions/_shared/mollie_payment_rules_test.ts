@@ -3,7 +3,7 @@
 // #3905 -- a Mollie payment credits a ledger only in live mode, under a live
 // key; a paid payment shown charged back or refunded is a reversal.
 import { assertEquals } from "jsr:@std/assert@1";
-import { type Intent, mismatch, reversalOf } from "./mollie_payment_rules.ts";
+import { type Intent, mismatch, reversalsOf } from "./mollie_payment_rules.ts";
 
 const intent: Intent = {
   workspace_id: "ws-1",
@@ -39,10 +39,12 @@ Deno.test("the other checks still hold", () => {
 });
 
 Deno.test("a charged-back or refunded payment is a reversal; an untouched one is not", () => {
-  assertEquals(reversalOf(payment({ amountChargedBack: { value: "12.00", currency: "EUR" } })), "chargeback 12.00 EUR");
-  assertEquals(reversalOf(payment({ amountRefunded: { value: "5.00", currency: "EUR" } })), "refund 5.00 EUR");
-  assertEquals(reversalOf(payment({ amountRefunded: { value: "0.00", currency: "EUR" } })), null);
-  assertEquals(reversalOf(payment()), null);
+  const refunded = { amountRefunded: { value: "5.00", currency: "EUR" } };
+  assertEquals(reversalsOf(payment({ ...refunded, amountChargedBack: { value: "12.00", currency: "EUR" } })),
+    [{ kind: "dispute", reason: "chargeback 12.00 EUR" }, { kind: "refund", reason: "refund 5.00 EUR" }]);
+  assertEquals(reversalsOf(payment(refunded)), [{ kind: "refund", reason: "refund 5.00 EUR" }]);
+  assertEquals(reversalsOf(payment({ amountRefunded: { value: "0.00", currency: "EUR" } })), []);
+  assertEquals(reversalsOf(payment()), []);
 });
 
 Deno.test("with test payments on, a test-mode payment under a test key is the intent's", () => {

@@ -2315,11 +2315,13 @@ Usted quiere saber quién puede leer qué sobre usted, y quién ha mirado realme
 
 1. Abra [Privacidad y datos](app:/privacy).
 2. Toque **Quién puede ver mis datos**. Si pertenece a varios negocios, abra **Privacidad y datos** desde Yo y elija allí primero el negocio: el panel lo nombra y responde por él, sea cual sea el que está abierto.
-3. Lea la regla de cada categoría, las personas que nombra hoy y **Quién accedió a sus datos**.
+3. Lea cada línea: de qué trata y, por su nombre, las personas que hoy pueden leerlo además de usted. **Solo usted.** significa que nadie más puede. **Empleo y remuneración**, **Expedientes de clientes** y **Documentos de facturación: acceso concedido** aparecen solo cuando le conciernen.
+4. Debajo, lea **Quién accedió a sus datos**. Si el negocio usa asistentes, **Asistentes y aplicaciones conectadas** abre la página con los que usted ha conectado.
 
 **Conviene saber**
 
 - Sus datos nunca se rastrean ni se venden. Los roles deciden quién los lee, y el servidor lo hace cumplir.
+- Los nombres son los de hoy: un rol nuevo o una cita posterior puede añadir a alguien.
 - La hoja enuncia la regla; no hay nada que activar en ella. Para elegir lo que ven los demás miembros de su perfil, use [Quién me ve](help:user.privacy.audiences).
 
 **Véase también:** [Quién me ve](help:user.privacy.audiences) · [Tus datos, tus derechos](help:user.privacy.consent)
@@ -3166,14 +3168,37 @@ Una empresa vinculada que le suministra le envía su factura directamente. Nadie
 
 **Conviene saber**
 
-- **Por comprobar** nombra lo que hay que mirar: ya hay otra factura con este número, el número fiscal no es el que tiene registrado, o la factura llegó dos veces con cuentas de pago distintas. Aun así puede registrar la factura.
+- **Por comprobar** nombra lo que hay que mirar: ya hay otra factura con este número (si es casi igual, se nombra lo que difiere), el número fiscal no es el que tiene registrado, o la factura llegó dos veces con cuentas de pago distintas. Aun así puede registrar la factura.
 - **Cuenta nueva.** La aplicación dice **Cuenta nueva. Pregunte a … antes de pagar** con el nombre de la empresa cuando todavía no ha decidido sobre ninguna factura de esta empresa con esta cuenta. Pregunte por un medio que ya conozca, no con los datos de la factura. **Escribir** envía un mensaje a la empresa: la factura sigue abierta como la dejó, y **Abrir la conversación** le lleva allí. La ficha del proveedor no se modifica. El aviso está también en la página de la compra hasta que se aprueba o se rechaza.
 - **Una nota de abono** se abre con la factura que corrige. Si la aplicación no encuentra ninguna factura suya aprobada, elíjala en **¿Qué factura corrige?**. Guárdela después como en [Registrar el abono de un proveedor](help:user.money.purchases.credit-note).
 - **Se registra una vez.** Si alguien fue más rápido, la aplicación lo dice y abre ese borrador.
 - **Sin el derecho a registrar compras** (**Registrar facturas de proveedor**) puede leer la factura, y la registra quien gestiona las compras. Para verla necesita **Ver las finanzas del espacio**.
-- Nada se aprueba, se contabiliza ni se paga solo, y el vendedor no se entera de lo que usted hace con la factura.
+- Nada se aprueba, se contabiliza ni se paga solo. El vendedor no se entera de lo que usted hace con la factura, salvo que active que se le avise de un rechazo: vea [Rechazar una factura y avisar al proveedor](help:user.money.purchases.refusal).
 
 **Véase también:** [Enviar una factura directamente a una empresa vinculada](help:user.money.invoices.linked) · [Trabajar con una empresa vinculada](help:user.money.customers.link) · [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills)
+
+### Rechazar una factura y avisar al proveedor
+
+**Público:** Administrador/a · Propietario
+
+Una factura de una empresa vinculada está mal, y el proveedor debe leer por qué sin que usted lo llame. Un interruptor en el vínculo se encarga de ello. Está desactivado al principio.
+
+**Pasos**
+
+1. Abra el proveedor y elija **Gestionar** en **Empresa vinculada**.
+2. Active **Avisar a … cuando rechace una factura**; en él figura el nombre del proveedor.
+3. Si una factura está mal, abra **Facturas electrónicas recibidas** desde [Contabilidad e IVA](app:/money/accounting), búsquela en **Facturas de proveedores** y pulse **Rechazar**.
+4. Escriba el **Motivo**. Antes del botón lee **El proveedor leerá este motivo.** Después pulse **Rechazar**.
+
+**Conviene saber**
+
+- **Lo que lee el proveedor.** Su motivo y el día, y si una factura se ha abierto. Nunca se dice nada más: ni quién la rechazó, ni si una factura está contabilizada o pagada.
+- **Desde cuándo vale.** Desde que lo activa. Lo que rechazó antes no se dice, y el proveedor solo sabe si se ha abierto una factura de las que llegan después. Un rechazo que se dijo permanece en el proveedor, también si usted lo desactiva o el vínculo termina.
+- **Mientras está desactivado,** el proveedor lee **Entregada** en cada factura, tanto si usted la ha abierto o rechazado como si no.
+- **Rechace antes de registrar.** Una factura que ya es una compra suya no se puede rechazar allí, y un rechazo no se puede retirar. El proveedor corrige una factura rechazada con una factura rectificativa y envía una nueva.
+- **Quién puede hacerlo.** Necesita **Aprobar gastos** y **Ver las finanzas del espacio**. El interruptor solo está donde su empresa tiene **Facturas electrónicas recibidas**, es decir, con **Facturas** y **Entrega de facturas al cliente** en [Funciones](app:/features). Si ya está activado, permanece hasta que usted lo desactive. Para una empresa en otro servidor no existe este interruptor.
+
+**Véase también:** [Una factura de una empresa vinculada](help:user.money.purchases.linked) · [Facturas electrónicas recibidas](help:user.money.einvoice.received) · [Trabajar con una empresa vinculada](help:user.money.customers.link)
 
 ### La categoría de una factura de proveedor
 
@@ -3787,6 +3812,7 @@ Cuando un cliente, un proveedor o un profesor suyo es una empresa que también u
 - **Escribir.** **Escribir** en la ficha envía un mensaje a la persona que aceptó el vínculo. También está en el menú de una factura, un pedido o una factura de proveedor; el mensaje empieza entonces con el número del documento.
 - **Negocios con este cliente.** La ficha de un cliente muestra **Debe** (lo pendiente, antes de los pagos aún sin asignar), **Pedidos abiertos** (borradores y confirmados) y **Nuevo**, que empieza un presupuesto, un pedido o una factura para ese cliente.
 - **Pedidos de una empresa vinculada.** En el vínculo de un cliente o de un proveedor, un interruptor incorpora automáticamente lo que esa empresa envía sobre pedidos. Está desactivado al principio: vea [Incorporar automáticamente lo que envía una empresa vinculada](help:user.money.orders.automatic).
+- **Facturas rechazadas.** En el vínculo de un proveedor, un segundo interruptor avisa a esa empresa cuando usted rechaza una de sus facturas, y le dice por qué. Está desactivado al principio: vea [Rechazar una factura y avisar al proveedor](help:user.money.purchases.refusal).
 - **Lo que alquila.** Si una empresa le tiene como cliente vinculado, **Empresas vinculadas** muestra en **Lo que alquila a empresas vinculadas** cada lugar reservado en alquiler o con un cargo de alquiler, el horario y lo cobrado, desde el día en que se confirmó el vínculo. Para leerlo necesita el permiso de gestionar compras.
 - Solicitar requiere el permiso de gestionar clientes facturados para un cliente, compras para un proveedor y servicios para un profesor.
 - Un código mal escrito, usado, caducado o revocado se rechaza con las mismas palabras. Repetir la solicitud tras una respuesta perdida pregunta una sola vez; después de un rechazo, use un código nuevo.
@@ -4068,10 +4094,34 @@ Su cliente es una empresa vinculada y quiere que su factura llegue allí sin pas
 - **El abono sigue a su factura.** Va a la empresa que tiene la factura, y la aplicación no vuelve a preguntar.
 - **Cuando el vínculo ha terminado.** La empresa conserva la factura que tiene. Un abono de esa factura dice **No va a …: el vínculo ha terminado**, con el nombre de la empresa, y no va a ninguna otra. Envíelo en PDF.
 - **Varias facturas a la vez.** Cada cliente tiene su propia línea, y las facturas se entregan una tras otra. Las que no se entregaron se nombran.
-- Usted ve que la factura se entregó y nada más: si la otra empresa la ha leído, aprobado o pagado, se lo dice ella misma.
+- Debajo de **Entregada a**, unas palabras dicen qué ha sido de la factura: vea [Qué ha sido de una factura enviada](help:user.money.invoices.became). Si está aprobada o pagada, se lo dice la otra empresa misma.
 - La línea falta mientras el vínculo espera su respuesta. Una factura anulada no se puede enviar.
 
 **Véase también:** [Trabajar con una empresa vinculada](help:user.money.customers.link) · [Una factura de cliente sin mes](help:user.money.invoices.standalone) · [Una factura de una empresa vinculada](help:user.money.purchases.linked)
+
+### Qué ha sido de una factura enviada
+
+**Público:** Administrador/a · Propietario
+
+Usted ha enviado una factura a una empresa vinculada y quiere saber si ha llegado y si la empresa la acepta.
+
+**Pasos**
+
+1. Abra la factura. Debajo de **Entregada a**, con el nombre y el día, figura una de estas tres indicaciones:
+   - **Entregada**: la empresa tiene la factura. No se dice más.
+   - **Nadie la ha abierto todavía**: la factura está allí y nadie la ha abierto hasta ahora.
+   - **Rechazada**, con el día: la empresa no acepta la factura. El motivo que da figura debajo.
+2. Si la factura fue rechazada y la empresa tiene razón, corríjala: elija **Más** → **Correcciones** → **Emitir una factura rectificativa** y abone la factura entera (vea [Facturas rectificativas](help:user.money.invoices.credit-note)). La rectificativa va a la misma empresa.
+3. Escriba una factura nueva con los datos correctos. Se entrega como cualquier otra.
+
+**Conviene saber**
+
+- **Ninguna de las tres indicaciones dice que la factura esté pagada.** Los pagos los ve solo en su propia empresa.
+- **Entregada** no dice más que eso. También lo lee cuando la empresa no le cuenta más, aunque haya abierto o rechazado la factura. Eso lo decide la otra empresa en su vínculo con usted.
+- **Un rechazo no cambia nada por sí solo.** La factura sigue emitida y abierta hasta que usted la corrija.
+- **Cuando el vínculo ha terminado,** sigue leyendo un rechazo que se dijo antes. Una factura rectificativa dice entonces **No va a …: el vínculo ha terminado**, con el nombre de la empresa. Envíela por otro medio: ábrala, guarde el PDF y hágalo llegar usted.
+
+**Véase también:** [Enviar una factura directamente a una empresa vinculada](help:user.money.invoices.linked) · [Facturas rectificativas](help:user.money.invoices.credit-note) · [Rechazar una factura y avisar al proveedor](help:user.money.purchases.refusal)
 
 ### Una factura de cliente sin mes
 
@@ -4939,6 +4989,18 @@ Quiere decir qué es un artículo, cuánto cuesta y si lo vende, lo compra o amb
 - **En cajas o paquetes**: cada paquete con su cantidad, su precio y su código.
 - **En tallas o colores**: una línea para cada talla o color.
 - **Hecho de otros artículos**: qué lleva y cuánto.
+
+**El ejemplo.** Debajo de los usos está **Ejemplo**: lo que comprar y vender este artículo hace con las existencias y con el dinero, calculado con lo que hay en el formulario en ese momento. Con una unidad de compra llegan dos; sin ella llegan diez en la unidad en que se cuenta. Después se vende una pieza y uno de cada paquete, tres paquetes como máximo. Cada línea dice lo que queda en existencias y lo que paga el cliente. Un artículo en tallas muestra el ejemplo de una sola talla. En un artículo hecho de otros, el bloque enumera lo que sale de las existencias cuando se vende uno. El ejemplo no guarda nada ni mueve nada: eso solo lo hace **Guardar**. Se calcula de nuevo medio segundo después de su último cambio.
+
+- **Ganado antes del IVA** es lo que paga el cliente sin IVA, menos lo que paga usted. Solo aparece cuando se conoce el precio de compra, y solo para las personas que pueden ver las finanzas. Una empresa que no cobra IVA lee **Ganado**.
+- **Un paquete cuesta más que sus piezas una por una**: revise el precio del paquete.
+- **Pierde dinero con él**: el precio antes del IVA está por debajo del precio de compra. También esto aparece solo para las personas que pueden ver las finanzas.
+- **No es un número entero**: el paquete contiene una parte de la unidad en que cuenta, por ejemplo un tercio de rollo, y las existencias pueden mostrar muchos decimales.
+- **Hoy está en oferta**: el ejemplo usa el precio de la oferta.
+
+Ninguno de estos avisos le detiene: puede guardar el artículo de todos modos. Si el ejemplo no se puede calcular, toque **Reintentar**. Si un campo no se puede leer, el bloque lo nombra.
+
+La caja solo vende piezas sueltas. Un paquete se vende en una factura y, si su empresa tiene caja, la línea del paquete lo dice.
 
 **El grupo.** Elija el **Grupo** del artículo y lo que dice el grupo pasa a los campos: cómo se distingue la mercancía, la duración, la unidad, el tipo de IVA, la unidad de venta y, en un artículo nuevo, su ubicación habitual. Si el grupo no dice nada, cuenta el grupo superior. Debajo de ese campo pone **Del grupo Bebidas**. Si cambia el valor, pone **Valor propio**; **Usar el valor del grupo** lo devuelve. Lo que escribió antes de elegir el grupo se conserva. Lo que el grupo aporta sin un campo en este formulario aparece debajo de él.
 
@@ -7019,6 +7081,7 @@ Su negocio tiene sedes en el extranjero, en otro país o en otra moneda. Cada un
 - En Mis lugares, las casas aparecen juntas bajo el nombre de la organización: primero la sede y después por país.
 - Dentro de una casa, toque el nombre del negocio arriba para pasar a otra casa de la organización.
 - Los importes en monedas distintas se muestran uno al lado del otro y nunca se suman.
+- **Vista general** pone las cifras de las casas una al lado de otra. Cuando hay más de una casa, debajo de **Totales por moneda** se lee: **Incluye lo que estas empresas se han facturado entre sí.** Si una casa factura algo a otra, ese importe está en el total y no se descuenta.
 - La sede sale la última: saque primero las demás casas.
 - Solo un propietario del negocio y de la sede puede cambiar la organización.
 
@@ -8521,7 +8584,7 @@ Quiere que los miembros paguen en línea una factura pendiente, en su propia cue
 
 Las claves proceden del propio panel del proveedor: **Client ID**, **Secreto**, **Entorno**, **ID de webhook** y **URL de retorno** para PayPal; **Clave secreta**, **Secreto de firma del webhook** y **URL de retorno** para Stripe; **Clave API** y **URL de retorno** para Mollie y Wero. Mantenga separadas las claves de prueba y las reales: todas las claves que introduzca deben pertenecer al mismo modo.
 
-Un espacio real cobra solo con claves reales: con claves de prueba, el pago en línea de un miembro se rechaza. Para Stripe, el punto de conexión del webhook también escucha **charge.dispute.created** y **charge.refunded**: un pago que el proveedor revierte (un reembolso o una disputa) queda marcado como revertido, y usted corrige el saldo del miembro. Mientras nadie que vea las finanzas la marque como **Revisado** en **Revertidos por el proveedor** en la pantalla de pagos, el resumen indica cuántas reversiones esperan.
+Un espacio real cobra solo con claves reales: con claves de prueba, el pago en línea de un miembro se rechaza. Para Stripe, el punto de conexión del webhook también escucha **charge.dispute.created** y **charge.refunded**: un pago que el proveedor revierte (un reembolso o una disputa) queda marcado como revertido, y usted corrige el saldo del miembro. Elija también **refund.created**, **refund.updated**, **refund.failed**, **charge.dispute.updated**, **charge.dispute.closed**, **charge.dispute.funds_withdrawn** y **charge.dispute.funds_reinstated**: cada reembolso y cada disputa se conserva entonces con su propio importe, y un pago vuelve a ser válido cuando su reembolso falló o su disputa se ganó. Un punto de conexión que solo envía los dos primeros sigue funcionando. Mientras nadie que vea las finanzas la marque como **Revisado** en **Revertidos por el proveedor** en la pantalla de pagos, el resumen indica cuántas reversiones esperan.
 
 Una instalación que solo ensaya los pagos puede definir `DESKILO_ALLOW_TEST_PAYMENTS=true` en el entorno de sus funciones: los pedidos se abren entonces con claves de prueba y se procesan los eventos en modo de prueba; nunca debe definirse en una instalación que cobra pagos reales.
 
@@ -9548,10 +9611,11 @@ Encuentra las facturas electrónicas de sus proveedores en un solo lugar y decid
 
 **Conviene saber**
 
-- Una factura dirigida a otra empresa se aparta, igual que una que ya está aquí: el mismo proveedor, el mismo número. Espera ahí hasta que una persona decida.
+- Una factura dirigida a otra empresa se aparta, igual que una que ya está aquí: la misma otra vez, o una cuyo número registró usted mismo con una factura de este proveedor. Espera ahí hasta que una persona decida.
+- **El mismo número, pero no la misma.** Dos facturas pueden tener el mismo número, el mismo día y el mismo total y aun así ser distintas, por ejemplo en el vencimiento, las líneas o los datos bancarios. La segunda dice entonces **El mismo número que la factura del …, pero …** y nombra lo que difiere. No se ha apartado nada: las dos están aquí, y una persona decide cuál vale.
 - Un archivo que no se puede leer se queda ahí con su motivo: un PDF sin datos de factura, un archivo dañado, totales que no cuadran. Guarde el archivo e introduzca la factura a mano.
 - Un PDF puede ocupar 10 MB como máximo. Si añade otra vez el mismo PDF, no se guarda dos veces.
-- Su proveedor no sabe por DesKilo que usted ha rechazado una factura. Rechácela también en su plataforma.
+- Un proveedor que es una empresa vinculada solo se entera de su rechazo si usted lo ha activado: vea [Rechazar una factura y avisar al proveedor](help:user.money.purchases.refusal). Cualquier otro proveedor no se entera por DesKilo. Rechace la factura también en su plataforma.
 - Quien ve las finanzas puede leer esta página sin ocuparse de las conexiones. Para archivar, conciliar y rechazar hace falta también el permiso **Aprobar gastos**: lo que ha llegado espera hasta que alguien con los dos abra la página.
 
 **Véase también:** [Recibir las facturas electrónicas de sus proveedores](help:user.money.einvoice.receive) · [La plataforma de facturación electrónica](help:user.money.einvoice.overview)
@@ -12506,7 +12570,9 @@ Un administrador no tiene **Gestionar roles y permisos**, **Configurar reglas de
 - Por defecto, un administrador puede leer todas las finanzas y los datos personales de todos los miembros. Si sus administradores son voluntarios, piense si deberían poder.
 - **Los admins emiten facturas** (una función, desactivada por defecto, bajo **Facturas**) da a los administradores **Emitir facturas y conciliar pagos** diga lo que diga la matriz. Es preferible la marca en la matriz, o un rol propio, que es más preciso.
 - Desmarcar un permiso lo retira en todas partes a la vez; lo comprueba el servidor, no solo el menú.
-- Cada cambio de la matriz queda registrado como un evento. La función **Gestión de roles** solo muestra la pantalla; desactivada, la matriz que guardó sigue aplicándose, solo que no se puede editar.
+- Cada cambio de la matriz, y de lo que puede hacer un rol propio, queda registrado: quién cambió qué rol, qué se añadió y qué se quitó. La función **Gestión de roles** solo muestra la pantalla; desactivada, la matriz que guardó sigue aplicándose, solo que no se puede editar.
+- Un propietario o copropietario puede dar a un rol todos los permisos. Cualquier otra persona que gestione los roles da solo lo que ella misma tiene, y nunca el derecho a gestionar roles. Un permiso que no tiene está bloqueado y dice por qué; si está marcado, puede quitarlo, pero no volver a ponerlo.
+- Si antes debe estar de acuerdo una segunda persona, añada una regla para **Cambio de la matriz de permisos** en las reglas de validación. El cambio espera entonces, también el que llega con una configuración importada.
 
 **Resultado** Una matriz que puede explicar en una frase por rol.
 

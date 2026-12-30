@@ -12,6 +12,7 @@ import 'link_auto_accept.dart';
 export 'business_link.dart';
 export 'link_auto_accept.dart';
 export 'linked_invoice_delivery.dart';
+export 'supplier_told.dart';
 
 /// One of the seller's links, as the seller reads it.
 class BillingPartyLink {

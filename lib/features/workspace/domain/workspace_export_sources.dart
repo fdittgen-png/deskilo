@@ -451,6 +451,8 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('item_variants'),
   ExportSource.everyColumn('item_variant_values'),
   ExportSource.everyColumn('supplier_item_mappings'),
+  // Each refund and each dispute a payment provider reported.
+  ExportSource.everyColumn('payment_adjustments'),
   // #4171 — what was put away from a delivery.
   ExportSource.everyColumn('stock_receipt_allocations'),
   // #4184, #4185, #4367, #4476 — the counter: receipts, lines, tenders, refunds, tills, sessions, cash entries, day closes, copies.

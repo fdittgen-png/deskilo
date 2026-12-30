@@ -6,7 +6,6 @@ import 'dart:async';
 
 import 'package:deskilo/features/workspace/domain/feature_flags_write.dart';
 import 'package:deskilo/features/workspace/domain/membership_repository.dart';
-import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_identity_repository.dart';
 import 'package:deskilo/features/workspace/domain/workspace_lifecycle_repository.dart';
 import 'package:deskilo/features/workspace/domain/workspace_overview.dart';

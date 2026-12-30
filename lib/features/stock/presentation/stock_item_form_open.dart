@@ -75,12 +75,16 @@ Future<StockItemUsesSetup> _usesOf(BuildContext context, String workspaceId, {St
   final held = container.read(myPermissionsProvider);
   // the two rights the server asks for before a price moves
   final mayPrices = held.contains(WorkspacePermission.manageServices) && held.contains(WorkspacePermission.viewFinances);
+  // a business without groups needs the settings too: they say what unit and VAT the item is bought with
+  final settings = itemId == null || (groups == null && !mayPrices)
+      ? null
+      : StockFormRead(() => StockReads(commands, groups: container.read(itemGroupsProvider)).settingsInForce(workspaceId, itemId));
+  final costs = itemId == null || !mayPrices ? null : StockFormRead(() => StockReads(commands).articlesOf(workspaceId, itemId));
   final group = groups == null
       ? null
       : StockItemGroupSetup(
           groups: StockFormRead(() => StockReads(commands, groups: groups).itemGroups(workspaceId)),
-          effective: itemId == null ? null : StockFormRead(() => StockReads(commands, groups: groups).settingsInForce(workspaceId, itemId)),
-          costs: itemId == null || !mayPrices ? null : StockFormRead(() => StockReads(commands).articlesOf(workspaceId, itemId)),
+          effective: settings,
           mayPrices: mayPrices,
           move: itemId == null ? null : (to) => StockReads(commands, groups: groups).groupMove(workspaceId, itemId, to),
         );
@@ -88,7 +92,7 @@ Future<StockItemUsesSetup> _usesOf(BuildContext context, String workspaceId, {St
   final reorder = !features.contains(WorkspaceFeature.stockReorder) || !held.contains(WorkspacePermission.manageStock)
       ? null
       : StockFormRead(() => itemId == null ? Future.value(const <StockReorderPoint>[]) : container.read(stockReorderProvider).points(workspaceId));
-  await Future.wait([?variants?.read(), ?made?.read(), ?group?.read(), ?reorder?.read()]);
+  await Future.wait([?variants?.read(), ?made?.read(), if (group != null) group.read() else ?settings?.read(), ?costs?.read(), ?reorder?.read()]);
   return StockItemUsesSetup(
     container: container,
     commands: commands,
@@ -101,6 +105,8 @@ Future<StockItemUsesSetup> _usesOf(BuildContext context, String workspaceId, {St
     compositions: made,
     group: group,
     reorder: reorder,
+    settings: settings,
+    costs: costs,
   );
 }
 
@@ -108,6 +114,9 @@ Future<StockItemUsesSetup> _usesOf(BuildContext context, String workspaceId, {St
 Future<void> Function(String itemId) _holderOf(BuildContext context, WidgetRef ref, String workspaceId) => (itemId) async {
   if (context.mounted) await StockItemForms.openItem(context, ref, workspaceId: workspaceId, itemId: itemId);
 };
+
+/// Whether the business sells at the till.
+bool _tillOn(WidgetRef ref) => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterReceipts);
 
 /// Says that the form could not be opened, and answers that nothing was saved.
 bool _notRead(BuildContext context) {
@@ -151,6 +160,8 @@ abstract final class StockItemForms {
             chargesVat: chargesVat,
             lastRate: lastRate,
             uses: uses,
+            example: uses.example,
+            tillOn: _tillOn(ref),
           ),
           onOpenItem: _holderOf(context, ref, workspaceId),
         );
@@ -216,6 +227,8 @@ abstract final class StockItemForms {
             mayServices: held.contains(WorkspacePermission.manageServices),
             mayStock: mayStock,
             uses: uses,
+            example: uses?.example,
+            tillOn: _tillOn(ref),
             at: at,
           ),
           start: start,

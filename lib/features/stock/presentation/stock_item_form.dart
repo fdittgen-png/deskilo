@@ -26,6 +26,7 @@ import '../../../l10n/app_localizations.dart';
 import '../application/stock_item_save.dart';
 import '../domain/item_groups.dart';
 import '../domain/stock_config.dart';
+import 'stock_item_example.dart';
 import 'stock_item_form_at.dart';
 import 'stock_item_form_draft.dart';
 import 'stock_item_form_fields.dart';
@@ -167,6 +168,7 @@ extension _ItemFormFields on StockItemFormDraft {
         if (uses case final uses?) ...[
           const FormGap(),
           StockItemUsesSection(uses: uses, trade: _uses(context, refresh), home: [..._home(l10n, refresh), if (uses.reorder case final reorder?) StockItemReorderFields(draft: reorder, separator: setup.separator, enabled: setup.mayStock, refresh: refresh)], enabled: setup.mayStock, refresh: refresh, opening: opening),
+          if (setup.example case final ask?) StockItemExample(form: this, ask: ask),
         ] else
           ..._home(l10n, refresh),
       ],

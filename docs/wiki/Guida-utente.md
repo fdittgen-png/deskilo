@@ -2416,11 +2416,13 @@ Vuole sapere chi può leggere che cosa su di Lei, e chi ha effettivamente guarda
 
 1. Apra [Privacy e dati](https://fdittgen-png.github.io/deskilo/#/privacy).
 2. Tocchi **Chi può vedere i miei dati**. Se appartiene a più attività, apra **Privacy e dati** da Io e scelga prima lì l'attività: il pannello la nomina e risponde per essa, qualunque sia quella aperta.
-3. Legga la regola per ogni categoria, le persone che indica oggi, e **Chi ha consultato i suoi dati**.
+3. Legga ogni riga: di che cosa si tratta e, per nome, le persone che oggi possono leggerlo oltre a Lei. **Solo Lei.** significa che nessun altro può farlo. **Impiego e retribuzione**, **Schede clienti** e **Documenti di fatturazione: accessi concessi** compaiono solo quando La riguardano.
+4. Sotto, legga **Chi ha consultato i suoi dati**. Se l'attività usa assistenti, **Assistenti e app collegate** apre la pagina con quelli che ha collegato.
 
 **Da sapere**
 
 - I suoi dati non vengono mai tracciati né venduti. I ruoli decidono chi li legge, e il server lo fa rispettare.
+- I nomi sono quelli di oggi: un nuovo ruolo o un appuntamento successivo può aggiungere qualcuno.
 - La scheda enuncia la regola; non c'è nulla da attivare. Per scegliere che cosa gli altri membri vedono del suo profilo, usi [Chi mi vede](#scegliere-chi-mi-vede).
 
 **Vedi anche:** [Chi mi vede](#scegliere-chi-mi-vede) · [I suoi dati, i suoi diritti](#i-suoi-dati-i-suoi-diritti)
@@ -3309,14 +3311,38 @@ Un’azienda collegata che La rifornisce Le invia la sua fattura direttamente. N
 
 **Da sapere**
 
-- **Da controllare** nomina ciò che va guardato: c’è già un’altra fattura con questo numero, il numero fiscale non è quello che ha registrato, o la fattura è arrivata due volte con conti di pagamento diversi. Può comunque registrare la fattura.
+- **Da controllare** nomina ciò che va guardato: c’è già un’altra fattura con questo numero (se è quasi uguale, viene indicato che cosa cambia), il numero fiscale non è quello che ha registrato, o la fattura è arrivata due volte con conti di pagamento diversi. Può comunque registrare la fattura.
 - **Conto nuovo.** L’app dice **Conto nuovo. Chieda a … prima di pagare** con il nome dell’azienda quando non ha ancora deciso su nessuna fattura di questa azienda con questo conto. Chieda per una via che già conosce, non con i dati della fattura. **Scrivere** invia un messaggio all’azienda: la fattura resta aperta come l’ha lasciata, e **Apri la conversazione** La porta lì. La scheda del fornitore non viene modificata. L’avviso si trova anche sulla pagina dell’acquisto finché non è approvato o rifiutato.
 - **Una nota di credito** si apre con la fattura che corregge. Se l’app non trova una Sua fattura approvata, la scelga sotto **Quale fattura corregge?**. Poi la salvi come in [Registrare la nota di credito di un fornitore](#registrare-la-nota-di-credito-di-un-fornitore).
 - **Si registra una volta.** Se qualcuno è stato più veloce, l’app lo dice e apre quella bozza.
 - **Senza il diritto di registrare acquisti** (**Registrare le fatture dei fornitori**) può leggere la fattura, e la registra chi gestisce gli acquisti. Per vederla Le serve **Consultare le finanze dello spazio**.
-- Nulla viene approvato, contabilizzato o pagato da solo, e il venditore non viene a sapere che cosa Lei fa della fattura.
+- Nulla viene approvato, contabilizzato o pagato da solo. Il venditore non viene a sapere che cosa Lei fa della fattura, a meno che Lei attivi che venga avvisato di un rifiuto: veda [Rifiutare una fattura e avvisare il fornitore](#rifiutare-una-fattura-e-avvisare-il-fornitore).
 
 **Vedere anche:** [Inviare una fattura direttamente a un’azienda collegata](#inviare-una-fattura-direttamente-a-unazienda-collegata) · [Lavorare con un’azienda collegata](#lavorare-con-unazienda-collegata) · [Una fattura fornitore, dalla registrazione all'approvazione](#una-fattura-fornitore-dalla-registrazione-allapprovazione)
+
+<!-- anchor: user.money.purchases.refusal -->
+### Rifiutare una fattura e avvisare il fornitore
+
+**Destinatari:** Amministratore · Proprietario
+
+Una fattura di un’azienda collegata è sbagliata, e il fornitore deve poter leggere perché senza una Sua telefonata. Se ne occupa un interruttore nel collegamento. All’inizio è disattivato.
+
+**Passaggi**
+
+1. Apra il fornitore e scelga **Gestire** in **Azienda collegata**.
+2. Attivi **Avvisare … quando rifiuta una fattura**; vi compare il nome del fornitore.
+3. Se una fattura è sbagliata, apra **Fatture elettroniche ricevute** da [Contabilità e IVA](https://fdittgen-png.github.io/deskilo/#/money/accounting), la cerchi in **Fatture dei fornitori** e tocchi **Respingi**.
+4. Scriva il **Motivo**. Prima del pulsante legge **Il fornitore leggerà questo motivo.** Poi tocchi **Respingi**.
+
+**Da sapere**
+
+- **Che cosa legge il fornitore.** Il Suo motivo e il giorno, e se una fattura è stata aperta. Non si dice mai altro: né chi l’ha rifiutata, né se una fattura è registrata o pagata.
+- **Da quando vale.** Da quando lo attiva. Ciò che ha rifiutato prima non viene detto, e il fornitore sa se una fattura è stata aperta solo per quelle che arrivano dopo. Un rifiuto che è stato detto resta al fornitore, anche se Lei lo disattiva o se il collegamento termina.
+- **Finché è disattivato,** il fornitore legge **Consegnata** per ogni fattura, che Lei l’abbia aperta, rifiutata o nessuna delle due cose.
+- **Rifiuti prima di registrare.** Una fattura che è già un Suo acquisto non si può più respingere lì, e un rifiuto non si può ritirare. Il fornitore corregge una fattura rifiutata con una nota di credito e ne invia una nuova.
+- **Chi può farlo.** Le servono **Approvare le spese** e **Consultare le finanze dello spazio**. L’interruttore c’è solo dove la Sua azienda ha **Fatture elettroniche ricevute**, cioè con **Fatture** e **Recapito delle fatture al cliente** nelle [Funzionalità](https://fdittgen-png.github.io/deskilo/#/features). Se è già attivo, resta finché Lei non lo disattiva. Per un’azienda su un altro server questo interruttore non esiste.
+
+**Vedi anche:** [Una fattura di un’azienda collegata](#una-fattura-di-unazienda-collegata) · [Fatture elettroniche ricevute](#fatture-elettroniche-ricevute) · [Lavorare con un’azienda collegata](#lavorare-con-unazienda-collegata)
 
 <!-- anchor: user.money.purchases.category -->
 ### La categoria di una fattura fornitore
@@ -3956,6 +3982,7 @@ Quando un Suo cliente, fornitore o insegnante è un’azienda che usa anch’ess
 - **Scrivere.** **Scrivere** nella scheda invia un messaggio alla persona che ha accettato il collegamento. C’è anche nel menu di una fattura, di un ordine o di una fattura fornitore; il messaggio inizia allora con il numero del documento.
 - **Affari con questo cliente.** La scheda di un cliente mostra **Deve** (quanto resta, prima dei pagamenti non ancora abbinati), **Ordini aperti** (bozze e confermati) e **Nuovo**, che inizia un preventivo, un ordine o una fattura per quel cliente.
 - **Ordini di un’azienda collegata.** Nel collegamento di un cliente o di un fornitore, un interruttore riprende automaticamente ciò che quell’azienda invia sugli ordini. All’inizio è disattivato: veda [Riprendere automaticamente ciò che invia un’azienda collegata](#riprendere-automaticamente-ciò-che-invia-unazienda-collegata).
+- **Fatture rifiutate.** Nel collegamento di un fornitore, un secondo interruttore avvisa quell’azienda quando Lei rifiuta una sua fattura, e le dice perché. All’inizio è disattivato: veda [Rifiutare una fattura e avvisare il fornitore](#rifiutare-una-fattura-e-avvisare-il-fornitore).
 - **Che cosa noleggia.** Se un’azienda La tiene come cliente collegato, **Aziende collegate** mostra in **Che cosa noleggia dalle aziende collegate** ogni posto prenotato come noleggio o con un addebito di noleggio, l’orario e quanto addebitato, dal giorno in cui il collegamento è stato confermato. Per leggerlo serve il permesso di gestire gli acquisti.
 - Chiedere richiede il permesso di gestire i clienti fatturati per un cliente, gli acquisti per un fornitore e i servizi per un insegnante.
 - Un codice errato, usato, scaduto o revocato è rifiutato con le stesse parole. Chiedere di nuovo dopo una risposta persa chiede una volta sola; dopo un rifiuto usi un codice nuovo.
@@ -4248,10 +4275,35 @@ Il suo cliente è un’azienda collegata e la sua fattura deve arrivarci senza p
 - **La nota di credito segue la sua fattura.** Va all’azienda che ha la fattura, e l’app non lo chiede di nuovo.
 - **Quando il collegamento è terminato.** L’azienda conserva la fattura che ha. Una nota di credito su quella fattura dice **Non va a …: il collegamento è terminato**, con il nome dell’azienda, e non va a nessun’altra. La invii in PDF.
 - **Più fatture insieme.** Ogni cliente ha la sua riga, e le fatture vengono consegnate una dopo l’altra. Quelle non consegnate vengono nominate.
-- Lei vede che la fattura è stata consegnata e nient’altro: se l’altra azienda l’ha letta, approvata o pagata, glielo dice lei stessa.
+- Sotto **Consegnata a** poche parole dicono che ne è stato della fattura: veda [Che ne è stato di una fattura inviata](#che-ne-è-stato-di-una-fattura-inviata). Se è approvata o pagata, glielo dice l’altra azienda stessa.
 - La riga manca finché il collegamento attende la sua risposta. Una fattura annullata non si può inviare.
 
 **Vedere anche:** [Lavorare con un’azienda collegata](#lavorare-con-unazienda-collegata) · [Una fattura cliente senza mese](#una-fattura-cliente-senza-mese) · [Una fattura di un’azienda collegata](#una-fattura-di-unazienda-collegata)
+
+<!-- anchor: user.money.invoices.became -->
+### Che ne è stato di una fattura inviata
+
+**Destinatari:** Amministratore · Proprietario
+
+Ha inviato una fattura a un’azienda collegata e vuole sapere se è arrivata e se l’azienda la accetta.
+
+**Passaggi**
+
+1. Apra la fattura. Sotto **Consegnata a**, con il nome e il giorno, sta una di queste tre indicazioni:
+   - **Consegnata**: l’azienda ha la fattura. Non si dice altro.
+   - **Non ancora aperta da nessuno**: la fattura è lì e finora nessuno l’ha aperta.
+   - **Rifiutata**, con il giorno: l’azienda non accetta la fattura. Il motivo che indica sta sotto.
+2. Se la fattura è stata rifiutata e l’azienda ha ragione, la corregga: scelga **Altro** → **Correzioni** → **Emetta una nota di credito** e accrediti l’intera fattura (veda [Note di credito](#note-di-credito)). La nota di credito va alla stessa azienda.
+3. Scriva una nuova fattura con i dati giusti. Viene consegnata come ogni altra.
+
+**Da sapere**
+
+- **Nessuna delle tre indicazioni dice che la fattura è pagata.** I pagamenti li vede solo nella Sua azienda.
+- **Consegnata** non dice altro che questo. Lo legge anche quando l’azienda non Le dice di più, perfino se ha aperto o rifiutato la fattura. Lo decide l’altra azienda nel suo collegamento con Lei.
+- **Un rifiuto non cambia nulla da solo.** La fattura resta emessa e aperta finché Lei non la corregge.
+- **Quando il collegamento è terminato,** continua a leggere un rifiuto che è stato detto prima. Una nota di credito dice allora **Non va a …: il collegamento è terminato**, con il nome dell’azienda. La invii in altro modo: la apra, salvi il PDF e lo trasmetta Lei.
+
+**Vedi anche:** [Inviare una fattura direttamente a un’azienda collegata](#inviare-una-fattura-direttamente-a-unazienda-collegata) · [Note di credito](#note-di-credito) · [Rifiutare una fattura e avvisare il fornitore](#rifiutare-una-fattura-e-avvisare-il-fornitore)
 
 <!-- anchor: user.money.invoices.standalone -->
 ### Una fattura cliente senza mese
@@ -5150,6 +5202,18 @@ Lei vuole dire che cos’è un articolo, quanto costa e se lo vende, lo acquista
 - **In scatole o confezioni**: ogni confezione con la sua quantità, il suo prezzo e il suo codice.
 - **In taglie o colori**: una riga per ogni taglia o colore.
 - **Fatto di altri articoli**: che cosa contiene e quanto.
+
+**L’esempio.** Sotto gli usi si trova **Esempio**: che cosa fanno al magazzino e al denaro l’acquisto e la vendita di questo articolo, calcolato da ciò che c’è nel modulo in quel momento. Con un’unità di acquisto ne arrivano due; senza, ne arrivano dieci nell’unità in cui si conta. Poi si vende un pezzo e uno di ogni confezione, al massimo tre confezioni. Ogni riga dice che cosa resta in magazzino e che cosa paga il cliente. Un articolo in taglie mostra l’esempio per una sola taglia. Per un articolo fatto di altri, il blocco elenca che cosa esce dal magazzino quando se ne vende uno. L’esempio non salva nulla e non sposta nulla: lo fa solo **Salva**. Viene ricalcolato mezzo secondo dopo la Sua ultima modifica.
+
+- **Guadagnato IVA esclusa** è ciò che paga il cliente senza IVA, meno ciò che paga Lei. Compare solo quando il prezzo di acquisto è noto, e solo per le persone che possono vedere le finanze. Un’azienda che non applica l’IVA legge **Guadagnato**.
+- **Una confezione costa più dei suoi pezzi uno per uno**: controlli il prezzo della confezione.
+- **Ci perde denaro**: il prezzo IVA esclusa è sotto il prezzo di acquisto. Anche questo compare solo per le persone che possono vedere le finanze.
+- **Non è un numero intero**: la confezione contiene una parte dell’unità in cui conta, per esempio un terzo di rotolo, e il magazzino può mostrare molti decimali.
+- **Oggi in offerta**: l’esempio usa il prezzo dell’offerta.
+
+Nessuno di questi avvisi La ferma: può salvare l’articolo lo stesso. Se l’esempio non può essere calcolato, tocchi **Riprova**. Se un campo non si può leggere, il blocco lo nomina.
+
+La cassa vende solo pezzi singoli. Una confezione si vende su una fattura e, se la Sua azienda ha una cassa, la riga della confezione lo dice.
 
 **Il gruppo.** Scelga il **Gruppo** dell’articolo e ciò che dice il gruppo va nei campi: come si distingue la merce, la durata, l’unità, l’aliquota IVA, l’unità di vendita e, per un nuovo articolo, il posto abituale. Se il gruppo non dice nulla, vale il gruppo superiore. Sotto un campo così c’è **Dal gruppo Bevande**. Se cambia il valore, la riga dice **Valore proprio**; **Usa il valore del gruppo** lo riporta indietro. Ciò che ha scritto prima di scegliere il gruppo resta. Ciò che il gruppo dà senza un campo in questo modulo è elencato sotto di esso.
 
@@ -7345,6 +7409,7 @@ La Sua attività ha sedi all'estero, in un altro paese o in un'altra valuta. Ogn
 - Nella pagina I miei posti, le case sono raggruppate sotto il nome dell'organizzazione: prima la sede, poi per paese.
 - Dentro una casa, tocchi il nome dell'attività in alto per passare a un'altra casa dell'organizzazione.
 - Gli importi in valute diverse sono mostrati uno accanto all'altro e mai sommati.
+- **Panoramica** mette i dati delle case uno accanto all’altro. Quando c’è più di una casa, sotto **Totali per valuta** si legge: **Comprende ciò che queste aziende si sono fatturate tra loro.** Se una casa fattura qualcosa a un’altra, quell’importo è nel totale e non viene tolto.
 - La sede esce per ultima: tolga prima le altre case.
 - Solo un titolare dell'attività e della sede può modificare l'organizzazione.
 
@@ -8928,7 +8993,7 @@ Vuole che i membri paghino online un conto aperto, sul Suo account presso il for
 
 Le chiavi provengono dalla dashboard del fornitore: **Client ID**, **Secret**, **Ambiente**, **ID webhook** e **URL di ritorno** per PayPal; **Chiave segreta**, **Segreto di firma webhook** e **URL di ritorno** per Stripe; **Chiave API** e **URL di ritorno** per Mollie e Wero. Tenga separate le chiavi di prova e quelle reali: tutte le chiavi che inserisce devono appartenere alla stessa modalità.
 
-Uno spazio reale incassa solo con chiavi reali: con chiavi di prova, il pagamento online di un membro viene rifiutato. Per Stripe, l'endpoint del webhook ascolta anche **charge.dispute.created** e **charge.refunded**: un pagamento che il fornitore storna (un rimborso o una contestazione) viene allora segnato come stornato, e lei corregge il saldo del membro. Finché nessuno che vede le finanze lo segna come **Esaminato** sotto **Stornati dal fornitore** nella schermata dei pagamenti, la panoramica indica quanti storni attendono.
+Uno spazio reale incassa solo con chiavi reali: con chiavi di prova, il pagamento online di un membro viene rifiutato. Per Stripe, l'endpoint del webhook ascolta anche **charge.dispute.created** e **charge.refunded**: un pagamento che il fornitore storna (un rimborso o una contestazione) viene allora segnato come stornato, e lei corregge il saldo del membro. Scelga anche **refund.created**, **refund.updated**, **refund.failed**, **charge.dispute.updated**, **charge.dispute.closed**, **charge.dispute.funds_withdrawn** e **charge.dispute.funds_reinstated**: ogni rimborso e ogni contestazione viene allora conservato con il proprio importo, e un pagamento torna valido quando il suo rimborso non è riuscito o la sua contestazione è stata vinta. Un endpoint che invia solo i primi due continua a funzionare. Finché nessuno che vede le finanze lo segna come **Esaminato** sotto **Stornati dal fornitore** nella schermata dei pagamenti, la panoramica indica quanti storni attendono.
 
 Un'installazione che si limita a provare i pagamenti può impostare `DESKILO_ALLOW_TEST_PAYMENTS=true` nell'ambiente delle sue funzioni: gli ordini si aprono allora con chiavi di prova e gli eventi in modalità di prova vengono elaborati; non deve mai essere impostato su un'installazione che incassa pagamenti reali.
 
@@ -10006,10 +10071,11 @@ Trova le fatture elettroniche dei Suoi fornitori in un solo posto e decide su og
 
 **Da sapere**
 
-- Una fattura indirizzata a un'altra azienda viene messa da parte, come una già presente: lo stesso fornitore, lo stesso numero. Aspetta lì finché una persona non decide.
+- Una fattura indirizzata a un'altra azienda viene messa da parte, come una già presente: la stessa ancora una volta, o una il cui numero ha registrato Lei con una fattura di questo fornitore. Aspetta lì finché una persona non decide.
+- **Stesso numero, ma non la stessa.** Due fatture possono avere lo stesso numero, lo stesso giorno e lo stesso totale e differire comunque, per esempio nella scadenza, nelle righe o nelle coordinate bancarie. La seconda dice allora **Stesso numero della fattura del …, ma …** e indica che cosa cambia. Nulla è stato messo da parte: tutte e due stanno qui, e una persona decide quale vale.
 - Un file che non si può leggere resta lì con il suo motivo: un PDF senza dati di fattura, un file danneggiato, totali che non tornano. Salvi il file e inserisca la fattura a mano.
 - Un PDF può occupare al massimo 10 MB. Se aggiunge di nuovo lo stesso PDF, non viene salvato due volte.
-- Il Suo fornitore non viene a sapere da DesKilo che ha respinto una fattura. La rifiuti anche sulla Sua piattaforma.
+- Un fornitore che è un’azienda collegata viene a sapere del Suo rifiuto solo se Lei lo ha attivato: veda [Rifiutare una fattura e avvisare il fornitore](#rifiutare-una-fattura-e-avvisare-il-fornitore). Ogni altro fornitore non lo viene a sapere da DesKilo. Rifiuti la fattura anche sulla Sua piattaforma.
 - Chi vede le finanze può leggere questa pagina senza occuparsi delle connessioni. Per archiviare, abbinare e respingere serve anche il permesso **Approvare le spese**: ciò che è arrivato aspetta finché qualcuno con entrambi non apre la pagina.
 
 **Vedi anche:** [Ricevere le fatture elettroniche dei Suoi fornitori](#ricevere-le-fatture-elettroniche-dei-suoi-fornitori) · [La piattaforma di fatturazione elettronica](#la-piattaforma-di-fatturazione-elettronica)

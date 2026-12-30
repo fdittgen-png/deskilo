@@ -19,11 +19,12 @@ Future<void> _settle(WidgetTester tester) async {
   }
 }
 
-/// The card's key names the business qualified by its installation.
+/// The card's key names the business qualified by its installation; the button that shows a hidden amount has a key of its own.
 final _card = find.byWidgetPredicate(
   (w) =>
       w.key is ValueKey<String> &&
       (w.key! as ValueKey<String>).value.startsWith('billed-open-') &&
+      !(w.key! as ValueKey<String>).value.startsWith('billed-open-show-') &&
       (w.key! as ValueKey<String>).value.endsWith(
         'ws-10-kessler-customer-lindner',
       ),
@@ -55,11 +56,11 @@ Future<void> walkLindnerReads(WidgetTester tester, Size size) async {
   expect(
     find.descendant(
       of: card,
-      matching: find.text(AppLocalizationsEn().billingAccessGroupSettled, skipOffstage: false),
+      matching: find.textContaining(AppLocalizationsEn().billingAccessGroupOpen(size.width > 1000 ? '€15.00' : ''), skipOffstage: false),
       skipOffstage: false,
     ),
     findsOneWidget,
-    reason: 'the EUR 108.00 is paid: nothing of it is open',
+    reason: 'the EUR 15.00 her practice refused is open, the EUR 108.00 is paid; a phone hides the amount',
   );
   expect(
     find.byKey(

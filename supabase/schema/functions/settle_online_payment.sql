@@ -44,5 +44,6 @@ begin
              v_intent.member_id, v_intent.id, v_intent.currency)
      where public.payment_intents.id = v_intent.id;
   end if;
+  perform public.payment_follows_adjustments(v_intent.id);
 end;
 $function$

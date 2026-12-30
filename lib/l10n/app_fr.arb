@@ -107,7 +107,40 @@
   "absenceWithdraw": "Retirer",
   "absenceWithdrawLead": "Vous n’êtes plus absent ces jours-là.",
   "absenceWithdrawn": "C’est retiré.",
+  "accessAssistants": "Assistants et applications connectées",
+  "@accessAssistants": {
+    "description": "a line of the panel Who can see my data that opens the page of the assistants and apps the reader connected"
+  },
+  "accessAssistantsHint": "Voyez ceux que vous avez connectés.",
+  "@accessAssistantsHint": {
+    "description": "under the line that opens the page of assistants and connected apps"
+  },
+  "accessBesidesYou": "En dehors de vous : {people}.",
+  "@accessBesidesYou": {
+    "description": "under a kind of data in the panel Who can see my data: the people who can read it besides the reader, by name",
+    "placeholders": {
+      "people": {
+        "type": "String"
+      }
+    }
+  },
+  "accessKindClientRecords": "Dossiers clients",
+  "@accessKindClientRecords": {
+    "description": "title of a line in the panel Who can see my data: the records kept about the reader as a client"
+  },
   "accessKindNegotiations": "Négociations tarifaires",
+  "accessKindOutside": "Documents de facturation : accès accordés",
+  "@accessKindOutside": {
+    "description": "title of a line in the panel Who can see my data: billing documents to which somebody was given access of their own"
+  },
+  "accessKindPay": "Emploi et rémunération",
+  "@accessKindPay": {
+    "description": "title of a line in the panel Who can see my data: employment and pay"
+  },
+  "accessKindPersonal": "Informations personnelles",
+  "@accessKindPersonal": {
+    "description": "title of a line in the panel Who can see my data: address, contact details, birthday"
+  },
   "accessKindProfile": "votre fiche",
   "@accessKindProfile": {
     "description": "#914 managed profile access: accessKindProfile"
@@ -135,22 +168,22 @@
   "@accessLogTitle": {
     "description": "#718/#719 - calendar hub"
   },
-  "accessNobodyElse": "personne d'autre",
-  "@accessNobodyElse": {
-    "description": "#718/#719 - calendar hub"
+  "accessOnlyYou": "Vous seulement.",
+  "@accessOnlyYou": {
+    "description": "under a kind of data in the panel Who can see my data: nobody but the reader can read it"
+  },
+  "accessRuleClientRecords": "Les dossiers tenus à votre sujet en tant que client. {who} Un rendez-vous ultérieur peut ajouter quelqu'un.",
+  "@accessRuleClientRecords": {
+    "description": "what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou), then that the list can grow",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
   },
   "accessRuleEvents": "Vous, le membre qui a agi, et les admins.",
   "@accessRuleEvents": {
     "description": "#718/#719 - calendar hub"
-  },
-  "accessRuleFinances": "Vous, et ceux qui ont la permission finances : {people}.",
-  "@accessRuleFinances": {
-    "description": "#718/#719 - calendar hub",
-    "placeholders": {
-      "people": {
-        "type": "String"
-      }
-    }
   },
   "accessRuleManagedProfile": "Tant que ce profil était géré pour vous : {people}. Chaque consultation ou modification par l'un d'eux figure ci-dessous.",
   "@accessRuleManagedProfile": {
@@ -165,10 +198,33 @@
   "@accessRuleMessages": {
     "description": "#718/#719 - calendar hub"
   },
-  "accessRuleNegotiations": "Vous, les propriétaires et les admins finances : {people}. Chaque consultation par quelqu'un d'autre est journalisée ci-dessous.",
-  "accessRuleReminders": "Vous seulement.",
-  "@accessRuleReminders": {
-    "description": "#718/#719 - calendar hub"
+  "accessRuleNegotiations": "{who} Chaque consultation par quelqu'un d'autre est journalisée ci-dessous.",
+  "accessRuleOutside": "Ont reçu un accès à vos documents de facturation : {people}.",
+  "@accessRuleOutside": {
+    "description": "the people who were given access to the reader's billing documents, by name",
+    "placeholders": {
+      "people": {
+        "type": "String"
+      }
+    }
+  },
+  "accessRulePay": "Les conditions de votre emploi et votre rémunération. {who}",
+  "@accessRulePay": {
+    "description": "what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou)",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "accessRulePersonal": "Votre adresse, vos coordonnées ou votre anniversaire. {who}",
+  "@accessRulePersonal": {
+    "description": "what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou)",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
   },
   "accessRuleReservations": "Tous les membres de l'espace — le plan montre l'occupation à tout le monde.",
   "@accessRuleReservations": {
@@ -6405,6 +6461,7 @@
   "configurationLeftUnlinked": "Ce à quoi il se rapporte n'est pas arrivé ; choisissez-le ici :",
   "configurationLeftValue": "La valeur n'est pas admise ici, donc cela reste tel quel :",
   "configurationLeftVatRate": "Cette entreprise n'a pas ce taux de taxe ; choisissez-en un ici :",
+  "configurationLeftWaits": "Attend l'accord d'une deuxième personne :",
   "configurationNamesAPerson": "{part}, {field} : un texte nomme une personne ou contient une adresse, un numéro ou un compte. Retirez-le à cet endroit, puis enregistrez à nouveau.",
   "configurationNamesAPersonHere": "{field} : ce texte nomme une personne ou contient une adresse, un numéro ou un compte. Retirez-le ci-dessus, puis enregistrez à nouveau.",
   "configurationPreviewStays": "Ce que cette entreprise a sous le même nom reste tel quel. Vous lisez ensuite ce qui n'est pas arrivé.",
@@ -9192,6 +9249,10 @@
   "@eInvoiceContactPhoneField": {
     "description": "#2358 field: seller contact telephone"
   },
+  "eInvoiceDiffersDue": "à payer le {day} au lieu du {before}",
+  "eInvoiceDiffersDueOther": "avec une autre échéance",
+  "eInvoiceDiffersLines": "avec d’autres lignes",
+  "eInvoiceDiffersPayTo": "avec d’autres coordonnées bancaires",
   "eInvoiceDocumentUnconfirmed": "La plateforme n'a pas encore confirmé ce document. Interrogez-la de nouveau plus tard.",
   "eInvoiceDraftAct": "Créer l'achat",
   "eInvoiceDraftAlreadyLinked": "Cette facture est déjà le justificatif d'un autre achat.",
@@ -9529,6 +9590,7 @@
   "eInvoiceResolveRejected": "La plateforme a refusé l'envoi",
   "eInvoiceResolveSubmit": "Consigner",
   "eInvoiceResolveTitle": "Régler cet envoi",
+  "eInvoiceSameNumberBut": "Même numéro que la facture du {day}, mais {differences}",
   "eInvoiceSendTodayAccount": "le compte bancaire de l'entreprise",
   "@eInvoiceSendTodayAccount": {
     "description": "#4120 a value sent as today’s: the bank account"
@@ -10701,6 +10763,7 @@
   },
   "eventReservationModified": "{actor} a modifié la réservation de {target}",
   "eventReservationMovedBy": "{actor} a modifié une réservation : {before} devient {after}",
+  "eventRoleDefined": "{actor} crée le rôle {role}",
   "eventRoleDemote": "{actor} demande à retirer le rôle Administrateur·rice",
   "eventRoleGiven": "{actor} attribue le rôle {role} à {member}",
   "@eventRoleGiven": {
@@ -10717,7 +10780,12 @@
       }
     }
   },
+  "eventRoleInUse": "Le rôle est de nouveau en usage.",
   "eventRolePromote": "{actor} demande à attribuer le rôle Administrateur·rice",
+  "eventRolePutAside": "Le rôle n'est plus en usage.",
+  "eventRoleRightsAdded": "Ajouté : {rights}",
+  "eventRoleRightsChanged": "{actor} modifie ce que le rôle {role} peut faire",
+  "eventRoleRightsTaken": "Retiré : {rights}",
   "eventRoleSupplier": "{count, plural, one{{count} fiche fournisseur} other{{count} fiches fournisseur}}",
   "eventRoleTakenBack": "{actor} retire le rôle {role} à {member}",
   "@eventRoleTakenBack": {
@@ -14329,6 +14397,7 @@
   "helpTopicScheduledExpenses": "Dépenses programmées",
   "helpTopicServer": "votre propre serveur",
   "helpTopicSettings": "Réglages et profil",
+  "helpTopicSupplierTold": "Ce qu’un fournisseur apprend",
   "helpTopicTrace": "Le journal",
   "helpTopicTwoRecords": "Deux fiches d’une même personne",
   "helpTopicVat": "TVA",
@@ -19169,6 +19238,13 @@
   "linkedAccountsSectionLinked": "Connexions liées",
   "linkedAccountsTitle": "Comptes liés",
   "linkedAccountsUnlink": "Délier",
+  "linkedBecameHandedOver": "Remise",
+  "linkedBecameHandedOverHint": "{business} a la facture. Rien de plus n’est dit ici.",
+  "linkedBecameRefused": "Refusée",
+  "linkedBecameRefusedHint": "{business} n’accepte pas cette facture et donne ce motif :",
+  "linkedBecameRefusedOn": "Refusée · {day}",
+  "linkedBecameUnopened": "Ouverte par personne pour l’instant",
+  "linkedBecameUnopenedHint": "La facture est dans la boîte de réception de {business} et personne ne l’y a ouverte jusqu’ici.",
   "linkedBusinessAgain": "Confirmer à nouveau",
   "linkedBusinessAskCustomer": "{business} souhaite vous ajouter comme fournisseur. Elle achète chez vous : l’ajouter à vos clients ?",
   "linkedBusinessAskSupplier": "{business} souhaite vous ajouter comme client. Vous achetez chez elle : l’ajouter à vos fournisseurs ?",
@@ -19208,7 +19284,7 @@
   "linkedDeliveryChoose": "Non remise : choisissez sur la facture à quelle entreprise elle va",
   "linkedDeliveryCopy": "Non remise : une entreprise réelle et une entreprise de test n’échangent pas de factures",
   "linkedDeliveryCount": "{done, plural, =0{Aucune facture remise} one{{done} facture remise} other{{done} factures remises}}",
-  "linkedDeliveryEnded": "Ne va pas à {business} : la liaison a pris fin",
+  "linkedDeliveryEnded": "Ne va pas à {business} : la liaison a pris fin. Envoyez-la autrement, par exemple en PDF.",
   "linkedDeliveryNoLink": "Non remise : les deux entreprises ne sont pas liées dans les deux sens",
   "linkedDeliveryNoPurchases": "{business} ne reçoit pas de factures ici",
   "linkedDeliveryNotDelivered": "Non remise",
@@ -20300,6 +20376,9 @@
   "meNeedsBusinessesToday": "depuis aujourd'hui",
   "meNeedsBusinessesUnavailable": "Ce qui attend dans vos entreprises n'a pas pu être lu.",
   "meNeedsBusinessesYesterday": "depuis hier",
+  "meNeedsServersAgree": "{count, plural, one{{count} connexion avec un autre serveur à accepter} other{{count} connexions avec d’autres serveurs à accepter}}",
+  "meNeedsServersMessages": "{count, plural, one{{count} connexion avec un autre serveur à vérifier} other{{count} connexions avec d’autres serveurs à vérifier}}",
+  "meNeedsServersOrders": "{count, plural, one{{count} commande avec un autre serveur à traiter ou à vérifier} other{{count} commandes avec d’autres serveurs à traiter ou à vérifier}}",
   "meNeedsVerbOpen": "Ouvrir",
   "meNeedsVerbPay": "Payer",
   "meNeedsVerbReply": "Répondre",
@@ -22284,6 +22363,7 @@
   "organisationName": "Nom de l’organisation",
   "organisationNone": "Cette entreprise n’est dans aucune organisation. Une entreprise dans un autre pays ou une autre devise est une maison à part entière dans l’organisation de sa tête.",
   "organisationOverviewAsOf": "{amount}, à {time}",
+  "organisationOverviewBetween": "Comprend ce que ces entreprises se sont facturé entre elles.",
   "organisationOverviewCardLine": "{label} : {amount}",
   "organisationOverviewCountry": "Pays",
   "organisationOverviewCurrency": "Devise",
@@ -26842,6 +26922,9 @@
   "@refusalRetentionHold": {
     "description": "#4534 privacy records: refusalRetentionHold"
   },
+  "refusalRightsNotHandedOn": "Vous ne pouvez donner à un rôle que les permissions que vous avez vous-même. Rien n'a été modifié.",
+  "refusalRoleAskerMayNoLonger": "La personne qui a fait cette demande ne peut plus donner ces permissions. Rien n'a été modifié ; vous pouvez refuser la demande.",
+  "refusalRoleChangedSince": "Le rôle a changé depuis cette demande. Rien n'a été modifié ; refusez la demande et refaites-la.",
   "refusalRosterNothingOpen": "Rien n'est dû pour cette place.",
   "refusalRosterPlaceSettled": "Cette place a été réglée autrement entre-temps. Rien n'a été facturé.",
   "refusalRosterPurchaseRunning": "Cette place est en cours de paiement en ligne. Attendez la fin de ce paiement.",
@@ -29318,6 +29401,7 @@
       }
     }
   },
+  "roleActiveLocked": "Ce rôle contient des permissions que vous n'avez pas : vous ne pouvez pas le remettre en usage.",
   "roleAdmin": "Administrateur·rice",
   "@roleAdmin": {
     "description": "Role label (#513)"
@@ -29380,6 +29464,7 @@
   "@roleEditorNotYourself": {
     "description": "#1528 the roles of a space: roleEditorNotYourself"
   },
+  "roleEditorOwnersOnly": "Seul un propriétaire ou un copropriétaire modifie ce rôle. Vous voyez ici ce qu'il ajoute et qui le détient.",
   "roleEditorPermissions": "Ce qu'il ajoute",
   "@roleEditorPermissions": {
     "description": "#1528 the roles of a space: roleEditorPermissions"
@@ -29434,6 +29519,11 @@
   "@roleRenameAdministrator": {
     "description": "#2085 giving roles: roleRenameAdministrator"
   },
+  "roleRightLockedOff": "Vous n'avez pas vous-même cette permission : vous ne pouvez pas la donner à un rôle.",
+  "roleRightLockedOn": "Vous n'avez pas vous-même cette permission. Vous pouvez la retirer, mais pas la remettre.",
+  "roleRightTakeAway": "Retirer",
+  "roleRightTakeAwayBody": "Vous n'avez pas vous-même cette permission : vous ne pourrez pas la remettre. Un propriétaire le peut.",
+  "roleRightTakeAwayTitle": "Retirer « {right} » ?",
   "roleTakeBackFailed": "Le rôle n'a pas été retiré.",
   "@roleTakeBackFailed": {
     "description": "#2085 giving roles: roleTakeBackFailed"
@@ -35084,6 +35174,32 @@
   "stockItemEditHome": "Changer l’emplacement de rangement",
   "stockItemEditSuppliers": "Modifier les articles fournisseur",
   "stockItemEditTags": "Modifier les puces",
+  "stockItemExampleArrives": "{count, plural, one{{count} × {what} arrive} other{{count} × {what} arrivent}} : {stock} en stock",
+  "stockItemExampleEarned": "Gagné hors TVA : {amount}",
+  "stockItemExampleEarnedNoVat": "Gagné : {amount}",
+  "stockItemExampleFailed": "L’exemple n’a pas pu être calculé. Vous pouvez quand même enregistrer l’article.",
+  "stockItemExampleFieldCost": "Prix d’achat",
+  "stockItemExampleFieldOther": "Un champ de ce formulaire",
+  "stockItemExampleFieldPack": "Contenu ou prix d’un lot",
+  "stockItemExampleFieldPart": "Un article qui le compose",
+  "stockItemExampleFieldSize": "Prix d’une taille ou d’une couleur",
+  "stockItemExampleOneSize": "L’exemple vaut pour une taille ou une couleur, à son propre prix si elle en a un.",
+  "stockItemExamplePack": "{unit} de {holds}",
+  "stockItemExamplePackDearer": "1 × {unit} coûte {amount}. À l’unité, son contenu coûte {other}, donc moins. Vous pouvez quand même enregistrer.",
+  "stockItemExampleParts": "Quand un article est vendu, ceci sort du stock :",
+  "stockItemExamplePromotion": "Cet article est en promotion aujourd’hui, et l’exemple utilise ce prix. Vous pouvez quand même enregistrer.",
+  "stockItemExampleRemainder": "1 × {unit} vaut {fraction} × {counted}, pas un nombre entier : le stock peut afficher de longues décimales. Vous pouvez quand même enregistrer.",
+  "stockItemExampleSold": "Vente de 1 × {what} : reste {stock}, {amount}",
+  "stockItemExampleSoldInvoice": "Vente de 1 × {what} sur une facture : reste {stock}, {amount}",
+  "stockItemExampleSoldInvoiceMoney": "Vente de 1 × {what} sur une facture : {amount}",
+  "stockItemExampleSoldInvoiceStock": "Vente de 1 × {what} sur une facture : reste {stock}",
+  "stockItemExampleSoldMoney": "Vente de 1 × {what} : {amount}",
+  "stockItemExampleSoldStock": "Vente de 1 × {what} : reste {stock}",
+  "stockItemExampleTitle": "Exemple",
+  "stockItemExampleUnderCost": "1 × {unit} rapporte {amount} hors TVA, mais vous coûte {other} : vous perdez de l’argent. Vous pouvez quand même enregistrer.",
+  "stockItemExampleUnderCostNoVat": "1 × {unit} rapporte {amount}, mais vous coûte {other} : vous perdez de l’argent. Vous pouvez quand même enregistrer.",
+  "stockItemExampleUnreadable": "Pas encore d’exemple, car ceci est illisible : {fields}",
+  "stockItemExampleWaiting": "L’exemple est en cours de recalcul",
   "stockItemFactBarcode": "Code-barres",
   "stockItemFactCost": "Dernier coût connu",
   "stockItemFactVat": "TVA",
@@ -37010,6 +37126,11 @@
   "@supplierTermsTitle": {
     "description": "#4518 supplier contacts: supplierTermsTitle"
   },
+  "supplierToldBefore": "Le fournisseur lira ce motif.",
+  "supplierToldChanged": "Rien n’a été refusé : le fait que le fournisseur lise le motif vient de changer. Choisissez de nouveau Rejeter.",
+  "supplierToldHint": "{business} lit alors le motif que vous donnez et le jour, et si une facture a été ouverte. Rien d’autre n’est dit : ni qui a refusé, ni si une facture est comptabilisée ou payée. Cela vaut à partir de l’activation.",
+  "supplierToldNotYours": "C’est réglé par la personne qui traite les factures reçues.",
+  "supplierToldSwitch": "Prévenir {business} quand vous refusez une facture",
   "suppliersAdd": "Ajouter un fournisseur",
   "@suppliersAdd": {
     "description": "#2567 suppliers"

@@ -25,7 +25,7 @@ class StockItemPriceProposal extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final costs = draft.group.setup.costs;
+    final costs = draft.costs;
     final proposal = draft.proposal;
     final small = Theme.of(context).textTheme.bodySmall;
     return Column(

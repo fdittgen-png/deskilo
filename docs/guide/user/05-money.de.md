@@ -618,14 +618,38 @@ Ein verknüpftes Unternehmen, das Sie beliefert, sendet Ihnen seine Rechnung dir
 
 **Gut zu wissen**
 
-- **Zu prüfen** nennt, worauf Sie achten sollten: Eine andere Rechnung mit dieser Nummer ist da, die Steuernummer ist nicht die erfasste, oder die Rechnung kam zweimal mit verschiedenen Konten für die Zahlung. Übernehmen können Sie die Rechnung trotzdem.
+- **Zu prüfen** nennt, worauf Sie achten sollten: Eine andere Rechnung mit dieser Nummer ist da (ist sie fast gleich, steht dabei, was abweicht), die Steuernummer ist nicht die erfasste, oder die Rechnung kam zweimal mit verschiedenen Konten für die Zahlung. Übernehmen können Sie die Rechnung trotzdem.
 - **Neues Konto.** Die App sagt **Neues Konto. Fragen Sie …, bevor Sie zahlen** mit dem Namen des Unternehmens, wenn Sie noch über keine Rechnung dieses Unternehmens mit diesem Konto entschieden haben. Fragen Sie auf einem Weg, den Sie schon kennen, nicht mit den Angaben auf der Rechnung. **Schreiben** sendet dem Unternehmen eine Nachricht: Die Rechnung bleibt offen, wie Sie sie verlassen haben, und **Zur Unterhaltung** bringt Sie dorthin. Der Datensatz des Lieferanten wird nicht geändert. Der Hinweis steht auch auf der Seite des Einkaufs, bis er genehmigt oder abgelehnt ist.
 - **Eine Gutschrift** öffnet sich mit der Rechnung, die sie berichtigt. Findet die App keine genehmigte Rechnung bei Ihnen, wählen Sie sie unter **Welche Rechnung berichtigt sie?**. Speichern Sie sie dann wie in [Die Gutschrift eines Lieferanten erfassen](help:user.money.purchases.credit-note).
 - **Einmal übernommen.** War jemand schneller, sagt die App es und öffnet diesen Entwurf.
 - **Ohne das Recht, Einkäufe zu erfassen** (**Lieferantenrechnungen erfassen**), können Sie die Rechnung lesen, und wer die Einkäufe verwaltet, übernimmt sie. Um sie überhaupt zu sehen, brauchen Sie **Workspace-Finanzen einsehen**.
-- Nichts wird von selbst genehmigt, gebucht oder bezahlt, und der Verkäufer erfährt nicht, was Sie mit der Rechnung tun.
+- Nichts wird von selbst genehmigt, gebucht oder bezahlt. Der Verkäufer erfährt nicht, was Sie mit der Rechnung tun, außer Sie schalten ein, dass er von einer Ablehnung erfährt: siehe [Eine Rechnung ablehnen und es dem Lieferanten sagen](help:user.money.purchases.refusal).
 
 **Siehe auch:** [Eine Rechnung direkt an ein verknüpftes Unternehmen senden](help:user.money.invoices.linked) · [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link) · [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](help:user.money.purchases.bills)
+
+<!-- anchor: user.money.purchases.refusal -->
+### Eine Rechnung ablehnen und es dem Lieferanten sagen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Eine Rechnung eines verknüpften Unternehmens stimmt nicht, und der Lieferant soll den Grund lesen, ohne dass Sie anrufen. Ein Schalter an der Verknüpfung erledigt das. Er ist anfangs ausgeschaltet.
+
+**Schritte**
+
+1. Öffnen Sie den Lieferanten und wählen Sie **Verwalten** unter **Verknüpftes Unternehmen**.
+2. Schalten Sie **… sagen, wenn Sie eine Rechnung ablehnen** ein; der Name des Lieferanten steht darin.
+3. Stimmt eine Rechnung nicht, öffnen Sie **Empfangene E-Rechnungen** über [Buchhaltung & MwSt](app:/money/accounting), suchen Sie sie unter **Lieferantenrechnungen** und tippen Sie auf **Ablehnen**.
+4. Schreiben Sie den **Grund**. Vor der Schaltfläche lesen Sie **Der Lieferant wird diesen Grund lesen.** Tippen Sie dann auf **Ablehnen**.
+
+**Gut zu wissen**
+
+- **Was der Lieferant liest.** Ihren Grund und den Tag, und ob eine Rechnung geöffnet wurde. Sonst wird nie etwas gesagt: nicht, wer sie abgelehnt hat, und nicht, ob eine Rechnung gebucht oder bezahlt ist.
+- **Ab wann es gilt.** Ab dem Einschalten. Was Sie vorher abgelehnt haben, bleibt ungesagt, und ob eine Rechnung geöffnet wurde, erfährt der Lieferant nur von denen, die danach eintreffen. Eine Ablehnung, die gesagt wurde, bleibt beim Lieferanten, auch wenn Sie ausschalten oder die Verknüpfung endet.
+- **Solange es ausgeschaltet ist,** liest der Lieferant bei jeder Rechnung **Übergeben**, ob Sie sie geöffnet, abgelehnt oder nichts davon getan haben.
+- **Lehnen Sie ab, bevor Sie übernehmen.** Eine Rechnung, die schon ein Einkauf bei Ihnen ist, lässt sich dort nicht mehr ablehnen, und eine Ablehnung lässt sich nicht zurücknehmen. Der Lieferant korrigiert eine abgelehnte Rechnung mit einer Gutschrift und sendet eine neue.
+- **Wer es darf.** Sie brauchen **Ausgaben genehmigen** und **Workspace-Finanzen einsehen**. Der Schalter ist nur da, wo Ihr Unternehmen **Empfangene E-Rechnungen** hat, also mit **Rechnungen** und **E-Rechnungszustellung an Kunden** in den [Funktionen](app:/features). Ist er schon eingeschaltet, bleibt er, bis Sie ihn ausschalten. Für ein Unternehmen auf einem anderen Server gibt es diesen Schalter nicht.
+
+**Siehe auch:** [Eine Rechnung eines verknüpften Unternehmens](help:user.money.purchases.linked) · [Empfangene E-Rechnungen](help:user.money.einvoice.received) · [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link)
 
 <!-- anchor: user.money.purchases.category -->
 ### Die Kategorie einer Lieferantenrechnung
@@ -1265,6 +1289,7 @@ Wenn ein Kunde, ein Lieferant oder eine Lehrkraft von Ihnen ein Unternehmen ist,
 - **Schreiben.** **Schreiben** im Datensatz schickt eine Nachricht an die Person, die der Verknüpfung zugestimmt hat. Auch das Menü einer Rechnung, eines Auftrags oder einer Lieferantenrechnung hat es; die Nachricht beginnt dann mit der Nummer des Dokuments.
 - **Geschäfte mit diesem Kunden.** Der Datensatz eines Kunden zeigt **Schuldet** (noch offen, vor nicht zugeordneten Zahlungen), **Offene Aufträge** (Entwürfe und bestätigte) und **Neu**; damit beginnen Sie ein Angebot, einen Auftrag oder eine Rechnung für diesen Kunden.
 - **Bestellungen eines verknüpften Unternehmens.** An der Verknüpfung eines Kunden oder Lieferanten übernimmt ein Schalter von selbst, was dieses Unternehmen zu Bestellungen sendet. Er ist anfangs ausgeschaltet: siehe [Von selbst übernehmen, was ein verbundener Betrieb sendet](help:user.money.orders.automatic).
+- **Abgelehnte Rechnungen.** An der Verknüpfung eines Lieferanten sagt ein zweiter Schalter diesem Unternehmen, wenn Sie eine seiner Rechnungen ablehnen, und warum. Er ist anfangs ausgeschaltet: siehe [Eine Rechnung ablehnen und es dem Lieferanten sagen](help:user.money.purchases.refusal).
 - **Was Sie mieten.** Führt ein Unternehmen Sie als verknüpften Kunden, zeigt **Verknüpfte Unternehmen** unter **Was Sie bei verknüpften Unternehmen mieten** jeden Platz, der als Vermietung gebucht ist oder für den Miete berechnet wurde, mit der Zeit und dem Betrag, ab dem Tag, an dem die Verknüpfung bestätigt wurde. Dafür brauchen Sie das Recht, Einkäufe zu verwalten.
 - Zum Anfragen brauchen Sie für einen Kunden das Recht, Rechnungskunden zu verwalten, für einen Lieferanten das für Einkäufe und für eine Lehrkraft das für Leistungen.
 - Ein vertippter, benutzter, abgelaufener oder widerrufener Code wird mit denselben Worten abgelehnt. Eine erneute Anfrage nach einer verlorenen Antwort fragt nur einmal; nach einer Ablehnung nehmen Sie einen neuen Code.
@@ -1557,10 +1582,35 @@ Ihr Kunde ist ein verknüpftes Unternehmen, und Ihre Rechnung soll dort ohne Umw
 - **Die Gutschrift folgt ihrer Rechnung.** Sie geht an das Unternehmen, das die Rechnung hat, und die App fragt nicht noch einmal.
 - **Wenn die Verknüpfung beendet ist.** Das Unternehmen behält die Rechnung, die es hat. Eine Gutschrift dazu sagt **Geht nicht an …: Die Verknüpfung ist beendet**, mit dem Namen des Unternehmens, und geht an kein anderes. Senden Sie sie als PDF.
 - **Mehrere Rechnungen auf einmal.** Jeder Kunde hat seine eigene Zeile, und die Rechnungen werden nacheinander zugestellt. Nicht zugestellte werden genannt.
-- Sie sehen, dass die Rechnung zugestellt wurde, und sonst nichts: Ob das andere Unternehmen sie gelesen, genehmigt oder bezahlt hat, sagt es Ihnen selbst.
+- Unter **Zugestellt an** sagt ein Wort, was aus der Rechnung geworden ist: siehe [Was aus einer gesendeten Rechnung geworden ist](help:user.money.invoices.became). Ob sie genehmigt oder bezahlt ist, sagt Ihnen das andere Unternehmen selbst.
 - Die Zeile fehlt, solange die Verknüpfung auf ihre Antwort wartet. Eine stornierte Rechnung kann nicht gesendet werden.
 
 **Siehe auch:** [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link) · [Eine Kundenrechnung ohne Monat](help:user.money.invoices.standalone) · [Eine Rechnung eines verknüpften Unternehmens](help:user.money.purchases.linked)
+
+<!-- anchor: user.money.invoices.became -->
+### Was aus einer gesendeten Rechnung geworden ist
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie haben eine Rechnung an ein verknüpftes Unternehmen gesendet und möchten wissen, ob sie angekommen ist und ob das Unternehmen sie annimmt.
+
+**Schritte**
+
+1. Öffnen Sie die Rechnung. Unter **Zugestellt an**, mit dem Namen und dem Tag, steht eines von drei Worten:
+   - **Übergeben**: Das Unternehmen hat die Rechnung. Mehr wird nicht gesagt.
+   - **Noch von niemandem geöffnet**: Die Rechnung liegt dort, und bisher hat sie niemand geöffnet.
+   - **Abgelehnt**, mit dem Tag: Das Unternehmen nimmt die Rechnung nicht an. Der Grund, den es nennt, steht darunter.
+2. Wurde die Rechnung abgelehnt und hat das Unternehmen recht, korrigieren Sie sie: Wählen Sie **Mehr** → **Korrekturen** → **Gutschrift ausstellen** und nehmen Sie die ganze Rechnung zurück (siehe [Gutschriften](help:user.money.invoices.credit-note)). Die Gutschrift geht an dasselbe Unternehmen.
+3. Schreiben Sie eine neue Rechnung mit den richtigen Angaben. Sie wird zugestellt wie jede andere.
+
+**Gut zu wissen**
+
+- **Keines der drei Worte sagt, dass die Rechnung bezahlt ist.** Zahlungen sehen Sie nur in Ihrem eigenen Unternehmen.
+- **Übergeben** sagt nicht mehr als das. Sie lesen es auch, wenn das Unternehmen Ihnen nicht mehr sagt, selbst wenn es die Rechnung geöffnet oder abgelehnt hat. Das entscheidet das andere Unternehmen an seiner Verknüpfung mit Ihnen.
+- **Eine Ablehnung ändert von selbst nichts.** Die Rechnung bleibt ausgestellt und offen, bis Sie sie korrigieren.
+- **Wenn die Verknüpfung beendet ist,** lesen Sie eine vorher gesagte Ablehnung weiter. Eine Gutschrift sagt dann **Geht nicht an …: Die Verknüpfung ist beendet**, mit dem Namen des Unternehmens. Senden Sie sie auf einem anderen Weg: Öffnen Sie sie, speichern Sie das PDF und geben Sie es selbst weiter.
+
+**Siehe auch:** [Eine Rechnung direkt an ein verknüpftes Unternehmen senden](help:user.money.invoices.linked) · [Gutschriften](help:user.money.invoices.credit-note) · [Eine Rechnung ablehnen und es dem Lieferanten sagen](help:user.money.purchases.refusal)
 
 <!-- anchor: user.money.invoices.standalone -->
 ### Eine Kundenrechnung ohne Monat
@@ -2459,6 +2509,18 @@ Sie möchten festlegen, was ein Artikel ist, was er kostet und ob Sie ihn verkau
 - **In Kisten oder Packungen**: jede Packung mit ihrer Menge, ihrem Preis und ihrem Code.
 - **In Größen oder Farben**: eine Zeile für jede Größe oder Farbe.
 - **Aus anderen Artikeln gemacht**: was hineinkommt und wie viel.
+
+**Das Beispiel.** Unter den Verwendungen steht **Beispiel**: was Einkauf und Verkauf dieses Artikels mit dem Bestand und dem Geld machen, ausgerechnet aus dem, was gerade im Formular steht. Mit einer Einkaufseinheit kommen zwei davon an, ohne eine kommen zehn in der Einheit an, in der gezählt wird. Dann wird ein Stück verkauft und je eine Packung, höchstens drei Packungen. Jede Zeile sagt, was im Bestand bleibt und was der Kunde zahlt. Ein Artikel in Größen zeigt das Beispiel für eine Größe. Bei einem Artikel, der aus anderen gemacht ist, listet der Block auf, was beim Verkauf vom Bestand abgeht. Das Beispiel speichert nichts und bewegt nichts: Das tut erst **Speichern**. Es wird eine halbe Sekunde nach Ihrer letzten Änderung neu ausgerechnet.
+
+- **Verdient vor MwSt.** ist, was der Kunde ohne MwSt. zahlt, abzüglich dessen, was Sie zahlen. Es steht nur da, wenn der Einkaufspreis bekannt ist, und nur für Personen, die die Finanzen sehen dürfen. Ein Unternehmen, das keine MwSt. berechnet, liest **Verdient**.
+- **Eine Packung kostet mehr als ihre Stücke einzeln**: Prüfen Sie den Preis der Packung.
+- **Sie verlieren Geld damit**: Der Preis vor MwSt. liegt unter dem Einkaufspreis. Auch das steht nur für Personen da, die die Finanzen sehen dürfen.
+- **Keine ganze Zahl**: Die Packung enthält einen Teil der Einheit, in der Sie zählen, zum Beispiel ein Drittel einer Rolle. Der Bestand kann dann viele Nachkommastellen zeigen.
+- **Heute im Angebot**: Das Beispiel rechnet mit dem Angebotspreis.
+
+Keiner dieser Hinweise hält Sie auf: Sie können den Artikel trotzdem speichern. Lässt sich das Beispiel nicht ausrechnen, tippen Sie auf **Erneut versuchen**. Lässt sich ein Feld nicht lesen, nennt der Block es.
+
+Die Kasse verkauft nur einzelne Stücke. Eine Packung wird auf einer Rechnung verkauft, und wo Ihr Unternehmen eine Kasse hat, sagt die Zeile der Packung das.
 
 **Die Gruppe.** Wählen Sie die **Gruppe** des Artikels, dann kommt in die Felder, was die Gruppe vorgibt: wie die Ware unterschieden wird, die Haltbarkeit, die Einheit, der Steuersatz, die Verkaufseinheit und bei einem neuen Artikel der Stammplatz. Sagt die Gruppe nichts, gilt die Gruppe darüber. Unter einem solchen Feld steht **Von Getränke**. Ändern Sie den Wert, steht dort **Eigener Wert**; **Wert der Gruppe verwenden** nimmt es zurück. Was Sie vor der Wahl der Gruppe eingegeben haben, bleibt. Was die Gruppe ohne ein Feld in diesem Formular vorgibt, steht unter ihr.
 

@@ -7,6 +7,10 @@ abstract final class AppDurations {
   /// Typing in a search field: the query runs once the person pauses.
   static const Duration searchDebounce = Duration(milliseconds: 300);
 
+  /// The pause after the last key before the example in the form of an item is worked out: longer than for a search,
+  /// because half a price would give a wrong example.
+  static const Duration exampleDebounce = Duration(milliseconds: 500);
+
   /// A burst of realtime changes: one refresh after it settles.
   static const Duration realtimeDebounce = Duration(milliseconds: 300);
 

@@ -287,7 +287,7 @@ void main() {
     final notes = await openInvoice(tester, links: [linkTo('c-1', 'Bureau Nord')]);
     notes.lost = false;
     await check(tester);
-    expect(find.text('Does not go to Bureau Sud: the link has ended'), findsOneWidget);
+    expect(find.text('Does not go to Bureau Sud: the link has ended. Send it another way, for example as a PDF.'), findsOneWidget);
     expect(find.textContaining('Bureau Nord'), findsNothing);
     await _press(tester, 'invoice-credit-submit');
     expect(find.text('Credit note AV-1 issued.'), findsOneWidget);

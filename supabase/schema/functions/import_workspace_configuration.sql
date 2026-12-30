@@ -104,7 +104,6 @@ begin
     billing_rules = case when v_ws ? 'billing_rules' then v_ws->'billing_rules' else w.billing_rules end,
     dunning_rules = case when v_ws ? 'dunning_rules' then v_ws->'dunning_rules' else w.dunning_rules end,
     invoice_legal = case when v_ws ? 'invoice_legal' then v_ws->'invoice_legal' else w.invoice_legal end,
-    role_permissions = case when v_ws ? 'role_permissions' then public.guarded_role_permissions(p_workspace_id, v_ws->'role_permissions', w.role_permissions) else w.role_permissions end,
     invoice_pdf_template = case when v_ws ? 'invoice_pdf_template' then v_ws->'invoice_pdf_template' else w.invoice_pdf_template end,
     payment_instructions = case when v_ws ? 'payment_instructions' then v_ws->'payment_instructions' else w.payment_instructions end,
     lexicon = case when v_ws ? 'lexicon' then public.imported_lexicon(w.lexicon, v_ws->'lexicon', p_mode) else w.lexicon end,
@@ -216,9 +215,11 @@ begin
                         where e.value->>'name' = c.name);
   end if;
 
+  if v_ws ? 'role_permissions' then
+    v_fence := jsonb_set(v_fence, '{refused}', (v_fence->'refused') || public.role_matrix_import(p_workspace_id, v_ws->'role_permissions'));
+  end if;
   if v_t ? 'workspace_roles' then
-    perform public.workspace_roles_import(
-      p_workspace_id, v_t->'workspace_roles', p_mode);
+    v_fence := jsonb_set(v_fence, '{refused}', (v_fence->'refused') || public.workspace_roles_import(p_workspace_id, v_t->'workspace_roles', p_mode));
   end if;
 
   if v_t ? 'workspace_field_definitions' then

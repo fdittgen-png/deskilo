@@ -590,11 +590,53 @@ abstract class AppLocalizations {
   /// **'It is withdrawn.'**
   String get absenceWithdrawn;
 
+  /// a line of the panel Who can see my data that opens the page of the assistants and apps the reader connected
+  ///
+  /// In en, this message translates to:
+  /// **'Assistants and connected apps'**
+  String get accessAssistants;
+
+  /// under the line that opens the page of assistants and connected apps
+  ///
+  /// In en, this message translates to:
+  /// **'See the ones you have connected.'**
+  String get accessAssistantsHint;
+
+  /// under a kind of data in the panel Who can see my data: the people who can read it besides the reader, by name
+  ///
+  /// In en, this message translates to:
+  /// **'Besides you: {people}.'**
+  String accessBesidesYou(String people);
+
+  /// title of a line in the panel Who can see my data: the records kept about the reader as a client
+  ///
+  /// In en, this message translates to:
+  /// **'Client records'**
+  String get accessKindClientRecords;
+
   /// Shown as a title in access sheet (calendar), and 1 other place.
   ///
   /// In en, this message translates to:
   /// **'Price negotiations'**
   String get accessKindNegotiations;
+
+  /// title of a line in the panel Who can see my data: billing documents to which somebody was given access of their own
+  ///
+  /// In en, this message translates to:
+  /// **'Billing documents: access given'**
+  String get accessKindOutside;
+
+  /// title of a line in the panel Who can see my data: employment and pay
+  ///
+  /// In en, this message translates to:
+  /// **'Employment and pay'**
+  String get accessKindPay;
+
+  /// title of a line in the panel Who can see my data: address, contact details, birthday
+  ///
+  /// In en, this message translates to:
+  /// **'Personal details'**
+  String get accessKindPersonal;
 
   /// #914 managed profile access: accessKindProfile
   ///
@@ -620,23 +662,23 @@ abstract class AppLocalizations {
   /// **'Who accessed your data'**
   String get accessLogTitle;
 
-  /// #718/#719 - calendar hub
+  /// under a kind of data in the panel Who can see my data: nobody but the reader can read it
   ///
   /// In en, this message translates to:
-  /// **'nobody else'**
-  String get accessNobodyElse;
+  /// **'Only you.'**
+  String get accessOnlyYou;
+
+  /// what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou), then that the list can grow
+  ///
+  /// In en, this message translates to:
+  /// **'The records kept about you as a client. {who} A later appointment can add somebody.'**
+  String accessRuleClientRecords(String who);
 
   /// #718/#719 - calendar hub
   ///
   /// In en, this message translates to:
   /// **'You, the member who acted, and the admins.'**
   String get accessRuleEvents;
-
-  /// #718/#719 - calendar hub
-  ///
-  /// In en, this message translates to:
-  /// **'You, and those with the finance permission: {people}.'**
-  String accessRuleFinances(String people);
 
   /// #914 access rule: profile
   ///
@@ -653,14 +695,26 @@ abstract class AppLocalizations {
   /// Shown as the line under a title in access sheet (calendar). Placeholders: {people} (String).
   ///
   /// In en, this message translates to:
-  /// **'You, the owners and the finance admins: {people}. Every read by someone else is on the record below.'**
-  String accessRuleNegotiations(String people);
+  /// **'{who} Every read by someone else is on the record below.'**
+  String accessRuleNegotiations(String who);
 
-  /// #718/#719 - calendar hub
+  /// the people who were given access to the reader's billing documents, by name
   ///
   /// In en, this message translates to:
-  /// **'Only you.'**
-  String get accessRuleReminders;
+  /// **'Given access to your billing documents: {people}.'**
+  String accessRuleOutside(String people);
+
+  /// what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou)
+  ///
+  /// In en, this message translates to:
+  /// **'The terms of your employment and your pay. {who}'**
+  String accessRulePay(String who);
+
+  /// what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou)
+  ///
+  /// In en, this message translates to:
+  /// **'Your address, contact details or birthday. {who}'**
+  String accessRulePersonal(String who);
 
   /// #718/#719 - calendar hub
   ///
@@ -19498,6 +19552,12 @@ abstract class AppLocalizations {
   /// **'This business has no such tax rate; choose one here:'**
   String get configurationLeftVatRate;
 
+  /// Over the parts of a setup that wait for a second person
+  ///
+  /// In en, this message translates to:
+  /// **'Waits for a second person to agree:'**
+  String get configurationLeftWaits;
+
   /// A save is refused because a text of a part names a person
   ///
   /// In en, this message translates to:
@@ -27852,6 +27912,30 @@ abstract class AppLocalizations {
   /// **'Invoicing contact telephone'**
   String get eInvoiceContactPhoneField;
 
+  /// A part of eInvoiceSameNumberBut.
+  ///
+  /// In en, this message translates to:
+  /// **'due on {day} instead of {before}'**
+  String eInvoiceDiffersDue(String day, String before);
+
+  /// A part of eInvoiceSameNumberBut, where one of the two names no due date.
+  ///
+  /// In en, this message translates to:
+  /// **'with another due date'**
+  String get eInvoiceDiffersDueOther;
+
+  /// A part of eInvoiceSameNumberBut: other positions or quantities.
+  ///
+  /// In en, this message translates to:
+  /// **'with other lines'**
+  String get eInvoiceDiffersLines;
+
+  /// A part of eInvoiceSameNumberBut: another account to pay to.
+  ///
+  /// In en, this message translates to:
+  /// **'with other bank details'**
+  String get eInvoiceDiffersPayTo;
+
   /// #3881 under a document the national platform took but has not confirmed yet
   ///
   /// In en, this message translates to:
@@ -28451,6 +28535,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settle this submission'**
   String get eInvoiceResolveTitle;
+
+  /// In the inbox: a second invoice with one number, date and total; differences is a list of the texts eInvoiceDiffers…, joined by commas.
+  ///
+  /// In en, this message translates to:
+  /// **'Same number as the invoice of {day}, but {differences}'**
+  String eInvoiceSameNumberBut(String day, String differences);
 
   /// #4120 a value sent as today’s: the bank account
   ///
@@ -31543,6 +31633,12 @@ abstract class AppLocalizations {
   /// **'{actor} changed a booking: {before} is now {after}'**
   String eventReservationMovedBy(String actor, String before, String after);
 
+  /// An entry: a new role of the business
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} sets up the role {role}'**
+  String eventRoleDefined(String actor, String role);
+
   /// Feed line of a role-change event that removes admin
   ///
   /// In en, this message translates to:
@@ -31555,11 +31651,41 @@ abstract class AppLocalizations {
   /// **'{actor} gives the role {role} to {member}'**
   String eventRoleGiven(String actor, String role, String member);
 
+  /// Under the entry of a role that was put aside and is used again
+  ///
+  /// In en, this message translates to:
+  /// **'The role is in use again.'**
+  String get eventRoleInUse;
+
   /// Feed line of a role-change event that grants admin
   ///
   /// In en, this message translates to:
   /// **'{actor} asks to give the Administrator role'**
   String eventRolePromote(String actor);
+
+  /// Under the entry of a role that was put aside
+  ///
+  /// In en, this message translates to:
+  /// **'The role is no longer in use.'**
+  String get eventRolePutAside;
+
+  /// Under the entry of a role: the permissions added, by name
+  ///
+  /// In en, this message translates to:
+  /// **'Added: {rights}'**
+  String eventRoleRightsAdded(String rights);
+
+  /// An entry: the rights of a role
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} changes what the role {role} may do'**
+  String eventRoleRightsChanged(String actor, String role);
+
+  /// Under the entry of a role: the permissions taken away, by name
+  ///
+  /// In en, this message translates to:
+  /// **'Taken away: {rights}'**
+  String eventRoleRightsTaken(String rights);
 
   /// #3855/#4690 the events feed: the supplier records left without their person (a count: the names are for those who manage purchases)
   ///
@@ -42754,6 +42880,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings & profile'**
   String get helpTopicSettings;
+
+  /// The name of the help symbol at the switch that tells a supplier of a refused invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'What a supplier is told'**
+  String get helpTopicSupplierTold;
 
   /// Shown as the topic of a help symbol in developer screen (profile).
   ///
@@ -55110,6 +55242,48 @@ abstract class AppLocalizations {
   /// **'Unlink'**
   String get linkedAccountsUnlink;
 
+  /// What became of a delivered invoice, for the seller: no more is told. Never says paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Handed over'**
+  String get linkedBecameHandedOver;
+
+  /// Explains Handed over.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} has the invoice. More is not told here.'**
+  String linkedBecameHandedOverHint(String business);
+
+  /// What became of a delivered invoice, for the seller, without a day.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused'**
+  String get linkedBecameRefused;
+
+  /// Above the reason, which the other business wrote.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} does not take this invoice and gives this reason:'**
+  String linkedBecameRefusedHint(String business);
+
+  /// The same with the day of the refusal.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused · {day}'**
+  String linkedBecameRefusedOn(String day);
+
+  /// What became of a delivered invoice, for the seller.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened by nobody yet'**
+  String get linkedBecameUnopened;
+
+  /// Explains Opened by nobody yet.
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice is in the inbox of {business}, and nobody there has opened it so far.'**
+  String linkedBecameUnopenedHint(String business);
+
   /// Button after a record was not made: tries with the choice shown.
   ///
   /// In en, this message translates to:
@@ -55347,7 +55521,7 @@ abstract class AppLocalizations {
   /// Of a credit note: its invoice is at this business, and the two are linked no more.
   ///
   /// In en, this message translates to:
-  /// **'Does not go to {business}: the link has ended'**
+  /// **'Does not go to {business}: the link has ended. Send it another way, for example as a PDF.'**
   String linkedDeliveryEnded(String business);
 
   /// Why an invoice was not delivered.
@@ -59615,6 +59789,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'since yesterday'**
   String get meNeedsBusinessesYesterday;
+
+  /// a line of a business on Me, under Needs you: connections with businesses on other servers the person has to agree to; opens the customer, the supplier or their list
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} connection with another server to agree to} other{{count} connections with other servers to agree to}}'**
+  String meNeedsServersAgree(int count);
+
+  /// a line of a business on Me, under Needs you: connections with businesses on other servers to look at: a message did not arrive, or the business moved; opens the customer, the supplier or their list
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} connection with another server to look at} other{{count} connections with other servers to look at}}'**
+  String meNeedsServersMessages(int count);
+
+  /// a line of a business on Me, under Needs you: orders with businesses on other servers to answer or to look at; opens the order or the list of orders
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} order with another server to answer or look at} other{{count} orders with other servers to answer or look at}}'**
+  String meNeedsServersOrders(int count);
 
   /// The button on a Needs-you row for a business in which something waits: opens that business on its list of what needs the person.
   ///
@@ -66767,6 +66959,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{amount}, as of {time}'**
   String organisationOverviewAsOf(String amount, String time);
+
+  /// Below the totals of an organisation with more than one business.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes what these businesses invoiced to each other.'**
+  String get organisationOverviewBetween;
 
   /// #4007 One line of a house's card on a phone: a figure's name and its amount in the house's currency
   ///
@@ -83167,6 +83365,24 @@ abstract class AppLocalizations {
   /// **'This hold was not placed: its issuer, its class of record or its reason was refused.'**
   String get refusalRetentionHold;
 
+  /// The server refuses a change of a role that adds a permission the person does not hold
+  ///
+  /// In en, this message translates to:
+  /// **'You can only give a role the permissions you hold yourself. Nothing was changed.'**
+  String get refusalRightsNotHandedOn;
+
+  /// A waiting change of a role is not agreed to: the person who asked may no longer make it
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever asked for this may no longer give these permissions. Nothing was changed; you can refuse the request.'**
+  String get refusalRoleAskerMayNoLonger;
+
+  /// A waiting change of a role is not agreed to: the role has changed since
+  ///
+  /// In en, this message translates to:
+  /// **'The role has changed since this was asked for. Nothing was changed; refuse the request and ask again.'**
+  String get refusalRoleChangedSince;
+
   /// refusal DKO14 nothing_open
   ///
   /// In en, this message translates to:
@@ -88487,6 +88703,12 @@ abstract class AppLocalizations {
   /// **'Refused: {reason}'**
   String rightsStatusRefused(String reason);
 
+  /// Under the switch of a role that the reader may not put in use
+  ///
+  /// In en, this message translates to:
+  /// **'This role holds permissions you do not hold yourself, so you cannot put it in use.'**
+  String get roleActiveLocked;
+
   /// Role label (#513)
   ///
   /// In en, this message translates to:
@@ -88564,6 +88786,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You cannot give a role to yourself.'**
   String get roleEditorNotYourself;
+
+  /// Over a role of the business opened by somebody who may give it but not change it
+  ///
+  /// In en, this message translates to:
+  /// **'Only an owner or a co-owner changes this role. Here you see what it adds and who holds it.'**
+  String get roleEditorOwnersOnly;
 
   /// #1528 the roles of a space: roleEditorPermissions
   ///
@@ -88654,6 +88882,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rename'**
   String get roleRenameAdministrator;
+
+  /// Under a permission that is off and that the reader may not give to a role
+  ///
+  /// In en, this message translates to:
+  /// **'You do not hold this permission yourself, so you cannot give it to a role.'**
+  String get roleRightLockedOff;
+
+  /// Under a permission that is on and that the reader may only take away
+  ///
+  /// In en, this message translates to:
+  /// **'You do not hold this permission yourself. You can take it away, but you cannot put it back.'**
+  String get roleRightLockedOn;
+
+  /// The button that takes the permission away
+  ///
+  /// In en, this message translates to:
+  /// **'Take away'**
+  String get roleRightTakeAway;
+
+  /// Why it is asked
+  ///
+  /// In en, this message translates to:
+  /// **'You do not hold this permission yourself, so you cannot put it back. An owner can.'**
+  String get roleRightTakeAwayBody;
+
+  /// Asked before a permission is taken away that the reader cannot put back
+  ///
+  /// In en, this message translates to:
+  /// **'Take away “{right}”?'**
+  String roleRightTakeAwayTitle(String right);
 
   /// #2085 giving roles: roleTakeBackFailed
   ///
@@ -107559,6 +107817,170 @@ abstract class AppLocalizations {
   /// **'Edit tags'**
   String get stockItemEditTags;
 
+  /// The first line of the example: count of a unit or pack (what) arrive, and what is in stock then with its unit, as in: 2 × box of 12 arrive: 24 bottle in stock
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} × {what} arrives} other{{count} × {what} arrive}}: {stock} in stock'**
+  String stockItemExampleArrives(int count, String what, String stock);
+
+  /// Under a line about one sold: the price before VAT less the buying price; can be negative. The amount arrives formatted, with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'Earned before VAT: {amount}'**
+  String stockItemExampleEarned(String amount);
+
+  /// Under a line about one sold in a business that charges no VAT: the price less the buying price; can be negative. The amount arrives formatted, with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'Earned: {amount}'**
+  String stockItemExampleEarnedNoVat(String amount);
+
+  /// Said in place of the example when it could not be worked out; a button to try again stands below
+  ///
+  /// In en, this message translates to:
+  /// **'The example could not be worked out. You can save the item all the same.'**
+  String get stockItemExampleFailed;
+
+  /// What the example calls the buying price when it cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'Buying price'**
+  String get stockItemExampleFieldCost;
+
+  /// What the example calls a field that cannot be read and that this version of the app has no name for
+  ///
+  /// In en, this message translates to:
+  /// **'A field of this form'**
+  String get stockItemExampleFieldOther;
+
+  /// What the example calls a pack whose content, unit or price cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'What a pack holds or costs'**
+  String get stockItemExampleFieldPack;
+
+  /// What the example calls an item this one is made of, when its amount cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'An item it is made of'**
+  String get stockItemExampleFieldPart;
+
+  /// What the example calls the price of a size or colour that cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'Price of a size or colour'**
+  String get stockItemExampleFieldSize;
+
+  /// Under the example of an item that comes in sizes or colours
+  ///
+  /// In en, this message translates to:
+  /// **'The example is for one size or colour, at its own price if it has one.'**
+  String get stockItemExampleOneSize;
+
+  /// A pack with what it holds, as in: box of 12. It stands inside the sentence about goods that arrive
+  ///
+  /// In en, this message translates to:
+  /// **'{unit} of {holds}'**
+  String stockItemExamplePack(String unit, String holds);
+
+  /// A hint: a pack costs more than the pieces in it bought one by one (other); saving is still possible. The amounts arrive formatted, with their currency
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {unit} costs {amount}. Its pieces one by one cost {other}, which is less. You can save it all the same.'**
+  String stockItemExamplePackDearer(String unit, String amount, String other);
+
+  /// Above the list of the items that leave the stock when one of an item made of others is sold
+  ///
+  /// In en, this message translates to:
+  /// **'When one is sold, this leaves the stock:'**
+  String get stockItemExampleParts;
+
+  /// A hint: the item has a special offer today and the example counts its price; saving is still possible
+  ///
+  /// In en, this message translates to:
+  /// **'This item is on special offer today, and the example uses that price. You can save it all the same.'**
+  String get stockItemExamplePromotion;
+
+  /// A hint: a pack holds no whole number of the counted unit, as in: 1 × carton is 1/3 of: roll; saving is still possible
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {unit} is {fraction} × {counted}, not a whole number: the stock can show long decimals. You can save it all the same.'**
+  String stockItemExampleRemainder(
+    String unit,
+    String fraction,
+    String counted,
+  );
+
+  /// A line of the example: one unit or pack is sold, what is left in stock with its unit, and what the customer pays. The amount arrives formatted, with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {what} is sold: {stock} left, {amount}'**
+  String stockItemExampleSold(String what, String stock, String amount);
+
+  /// As the line about one sold, for a pack in a business with a till: the till sells single pieces only, a pack is sold on an invoice. The amount arrives formatted, with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {what} is sold on an invoice: {stock} left, {amount}'**
+  String stockItemExampleSoldInvoice(String what, String stock, String amount);
+
+  /// As the line about one pack sold on an invoice, without a stock. The amount arrives formatted, with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {what} is sold on an invoice: {amount}'**
+  String stockItemExampleSoldInvoiceMoney(String what, String amount);
+
+  /// One pack is sold on an invoice, because the till sells single pieces only, and the money is not known. The stock arrives with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {what} is sold on an invoice: {stock} left'**
+  String stockItemExampleSoldInvoiceStock(String what, String stock);
+
+  /// A line of the example for something without a stock: one is sold and what the customer pays. The amount arrives formatted, with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {what} is sold: {amount}'**
+  String stockItemExampleSoldMoney(String what, String amount);
+
+  /// One is sold and the money is not known, as in: 1 × piece is sold: 23 pieces left. The stock arrives with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {what} is sold: {stock} left'**
+  String stockItemExampleSoldStock(String what, String stock);
+
+  /// The heading of the block in the form of an item that shows with an example what buying and selling it does
+  ///
+  /// In en, this message translates to:
+  /// **'Example'**
+  String get stockItemExampleTitle;
+
+  /// A hint: what is left of the price before VAT (amount) is less than the buying price (other); saving is still possible. The amounts arrive formatted, with their currency
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {unit} brings in {amount} before VAT, but costs you {other}: you lose money on it. You can save it all the same.'**
+  String stockItemExampleUnderCost(String unit, String amount, String other);
+
+  /// A hint in a business that charges no VAT: the price (amount) is less than the buying price (other); saving is still possible. The amounts arrive formatted, with their currency
+  ///
+  /// In en, this message translates to:
+  /// **'1 × {unit} brings in {amount}, but costs you {other}: you lose money on it. You can save it all the same.'**
+  String stockItemExampleUnderCostNoVat(
+    String unit,
+    String amount,
+    String other,
+  );
+
+  /// Said in place of the example while fields of the form hold something that is no number; fields names them
+  ///
+  /// In en, this message translates to:
+  /// **'No example yet, because this cannot be read: {fields}'**
+  String stockItemExampleUnreadable(String fields);
+
+  /// Read out for the small sign beside the heading of the example while a newer example is worked out
+  ///
+  /// In en, this message translates to:
+  /// **'The example is being worked out again'**
+  String get stockItemExampleWaiting;
+
   /// #4480 the page of one stock item: the label above one of its facts
   ///
   /// In en, this message translates to:
@@ -112481,6 +112903,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Terms agreed with this supplier'**
   String get supplierTermsTitle;
+
+  /// In the dialog that rejects an invoice of a linked supplier, before the button.
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier will read this reason.'**
+  String get supplierToldBefore;
+
+  /// The setting changed between opening the dialog and pressing the button; nothing happened.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was refused: whether the supplier reads the reason has just changed. Choose Reject again.'**
+  String get supplierToldChanged;
+
+  /// Below the switch: what the supplier reads and what it never reads.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} then reads the reason you give and the day, and whether an invoice was opened. Nothing else is told: not who refused, nor whether an invoice is booked or paid. It counts from the moment you switch it on.'**
+  String supplierToldHint(String business);
+
+  /// Below the switch, for a person who may read but not set it.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever answers the inbox of bills sets this.'**
+  String get supplierToldNotYours;
+
+  /// The switch at the link with a supplier; off from the start.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell {business} when you refuse an invoice'**
+  String supplierToldSwitch(String business);
 
   /// #2567 suppliers
   ///
