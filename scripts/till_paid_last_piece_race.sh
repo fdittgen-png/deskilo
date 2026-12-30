@@ -77,7 +77,6 @@ below_zero() {
 }
 # what a receipt's sale took from the main store
 took() { q "select to_char(coalesce(sum(abs(quantity)), 0), 'FM0.000') from public.stock_movements where counter_receipt_id = '$1' and reason = 'sale'"; }
-moved() { q "select count(*) from public.stock_movements where counter_receipt_id = '$1'"; }
 numbered() { q "select (number is not null)::text from public.counter_receipts where id = '$1'"; }
 expect "the fixture: exactly one mug on hand" "$(on_hand)" "1.000"
 # pay RECEIPT: the card is asked for the whole sale and accepted
