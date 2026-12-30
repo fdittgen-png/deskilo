@@ -5,6 +5,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
+import '../../../core/validation/pending_validation.dart';
 import '../domain/workspace_permission.dart';
 import '../domain/workspace_role.dart';
 import '../domain/workspace_roles_repository.dart';
@@ -76,8 +77,18 @@ class SupabaseWorkspaceRoles implements WorkspaceRolesRepository {
   }
 
   @override
+  Future<Set<WorkspacePermission>> fetchRightsIMayGive(String workspaceId) async {
+    final names = await _client.rpc<Object?>('role_rights_i_may_give', params: {'p_workspace_id': workspaceId});
+    return {
+      for (final name in names as List)
+        for (final p in WorkspacePermission.values)
+          if (p.wireName == '$name') p,
+    };
+  }
+
+  @override
   Future<String> setRole(String workspaceId, WorkspaceRole role) async {
-    final id = await _client.rpc<dynamic>('set_workspace_role', params: {
+    final answer = await _client.rpc<Object?>('request_workspace_role', params: {
       'p_workspace_id': workspaceId,
       'p_key': role.key,
       'p_permissions': [for (final p in role.permissions) p.wireName],
@@ -85,7 +96,7 @@ class SupabaseWorkspaceRoles implements WorkspaceRolesRepository {
       'p_sort_order': role.sortOrder,
       'p_active': role.active,
     });
-    return '$id';
+    return applyOrPending(answer, idKey: 'role_id');
   }
 
   @override

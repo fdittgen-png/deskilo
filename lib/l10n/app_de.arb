@@ -6462,6 +6462,7 @@
   "configurationLeftUnlinked": "Worauf es sich bezieht, ist nicht angekommen; wählen Sie es hier:",
   "configurationLeftValue": "Der Wert ist hier nicht erlaubt, deshalb bleibt es, wie es ist:",
   "configurationLeftVatRate": "Dieses Unternehmen hat diesen Steuersatz nicht; wählen Sie hier einen:",
+  "configurationLeftWaits": "Wartet auf die Zustimmung einer zweiten Person:",
   "configurationNamesAPerson": "{part}, {field}: Ein Text nennt eine Person oder enthält eine Adresse, eine Nummer oder ein Konto. Nehmen Sie es dort heraus und speichern Sie dann noch einmal.",
   "configurationNamesAPersonHere": "{field}: Dieser Text nennt eine Person oder enthält eine Adresse, eine Nummer oder ein Konto. Nehmen Sie es oben heraus und speichern Sie dann noch einmal.",
   "configurationPreviewStays": "Was dieses Unternehmen unter demselben Namen hat, bleibt, wie es ist. Danach lesen Sie, was nicht angekommen ist.",
@@ -9249,6 +9250,10 @@
   "@eInvoiceContactPhoneField": {
     "description": "#2358 field: seller contact telephone"
   },
+  "eInvoiceDiffersDue": "fällig am {day} statt am {before}",
+  "eInvoiceDiffersDueOther": "mit anderer Fälligkeit",
+  "eInvoiceDiffersLines": "mit anderen Positionen",
+  "eInvoiceDiffersPayTo": "mit anderer Bankverbindung",
   "eInvoiceDocumentUnconfirmed": "Die Plattform hat dieses Dokument noch nicht bestätigt. Fragen Sie später erneut nach.",
   "eInvoiceDraftAct": "Einkauf anlegen",
   "eInvoiceDraftAlreadyLinked": "Diese Rechnung ist bereits der Beleg eines anderen Einkaufs.",
@@ -9586,6 +9591,7 @@
   "eInvoiceResolveRejected": "Die Plattform hat den Upload abgelehnt",
   "eInvoiceResolveSubmit": "Festhalten",
   "eInvoiceResolveTitle": "Diese Übermittlung klären",
+  "eInvoiceSameNumberBut": "Gleiche Nummer wie die Rechnung vom {day}, aber {differences}",
   "eInvoiceSendTodayAccount": "das Bankkonto des Betriebs",
   "@eInvoiceSendTodayAccount": {
     "description": "#4120 a value sent as today’s: the bank account"
@@ -10758,6 +10764,7 @@
   },
   "eventReservationModified": "{actor} hat die Reservierung von {target} geändert",
   "eventReservationMovedBy": "{actor} hat eine Buchung geändert: {before} ist jetzt {after}",
+  "eventRoleDefined": "{actor} legt die Rolle {role} an",
   "eventRoleDemote": "{actor} beantragt, die Rolle Administrator:in zu entziehen",
   "eventRoleGiven": "{actor} gibt {member} die Rolle {role}",
   "@eventRoleGiven": {
@@ -10774,7 +10781,12 @@
       }
     }
   },
+  "eventRoleInUse": "Die Rolle ist wieder in Gebrauch.",
   "eventRolePromote": "{actor} beantragt die Rolle Administrator:in",
+  "eventRolePutAside": "Die Rolle ist nicht mehr in Gebrauch.",
+  "eventRoleRightsAdded": "Hinzugefügt: {rights}",
+  "eventRoleRightsChanged": "{actor} ändert, was die Rolle {role} darf",
+  "eventRoleRightsTaken": "Weggenommen: {rights}",
   "eventRoleSupplier": "{count, plural, one{{count} Lieferantendatensatz} other{{count} Lieferantendatensätze}}",
   "eventRoleTakenBack": "{actor} entzieht {member} die Rolle {role}",
   "@eventRoleTakenBack": {
@@ -14384,6 +14396,7 @@
   "helpTopicScheduledExpenses": "Geplante Ausgaben",
   "helpTopicServer": "eigener Server",
   "helpTopicSettings": "Einstellungen & Profil",
+  "helpTopicSupplierTold": "Was ein Lieferant erfährt",
   "helpTopicTrace": "Das Protokoll",
   "helpTopicTwoRecords": "Zwei Einträge einer Person",
   "helpTopicVat": "MwSt",
@@ -19228,6 +19241,13 @@
   "linkedAccountsSectionLinked": "Verknüpfte Anmeldungen",
   "linkedAccountsTitle": "Verknüpfte Konten",
   "linkedAccountsUnlink": "Trennen",
+  "linkedBecameHandedOver": "Übergeben",
+  "linkedBecameHandedOverHint": "{business} hat die Rechnung. Mehr wird hier nicht gesagt.",
+  "linkedBecameRefused": "Abgelehnt",
+  "linkedBecameRefusedHint": "{business} nimmt diese Rechnung nicht an und nennt diesen Grund:",
+  "linkedBecameRefusedOn": "Abgelehnt · {day}",
+  "linkedBecameUnopened": "Noch von niemandem geöffnet",
+  "linkedBecameUnopenedHint": "Die Rechnung liegt im Eingang von {business}, und dort hat sie bisher niemand geöffnet.",
   "linkedBusinessAgain": "Erneut bestätigen",
   "linkedBusinessAskCustomer": "{business} möchte Sie als Lieferanten hinzufügen. Das Unternehmen kauft bei Ihnen ein: Möchten Sie es zu Ihren Kunden hinzufügen?",
   "linkedBusinessAskSupplier": "{business} möchte Sie als Kunden hinzufügen. Sie kaufen dort ein: Möchten Sie das Unternehmen zu Ihren Lieferanten hinzufügen?",
@@ -19267,7 +19287,7 @@
   "linkedDeliveryChoose": "Nicht zugestellt: Auf der Rechnung wählen, an welchen Betrieb sie geht",
   "linkedDeliveryCopy": "Nicht zugestellt: Ein echter Betrieb und ein Testbetrieb tauschen keine Rechnungen aus",
   "linkedDeliveryCount": "{done, plural, =0{Keine Rechnung zugestellt} one{{done} Rechnung zugestellt} other{{done} Rechnungen zugestellt}}",
-  "linkedDeliveryEnded": "Geht nicht an {business}: Die Verknüpfung ist beendet",
+  "linkedDeliveryEnded": "Geht nicht an {business}: Die Verknüpfung ist beendet. Senden Sie sie auf einem anderen Weg, zum Beispiel als PDF.",
   "linkedDeliveryNoLink": "Nicht zugestellt: Die beiden Betriebe sind nicht in beide Richtungen verknüpft",
   "linkedDeliveryNoPurchases": "{business} nimmt hier keine Rechnungen an",
   "linkedDeliveryNotDelivered": "Nicht zugestellt",
@@ -22395,6 +22415,7 @@
   "organisationName": "Name der Organisation",
   "organisationNone": "Dieses Unternehmen gehört zu keiner Organisation. Ein Unternehmen in einem anderen Land oder einer anderen Währung ist ein eigenes Haus in der Organisation seines Hauptsitzes.",
   "organisationOverviewAsOf": "{amount}, Stand {time}",
+  "organisationOverviewBetween": "Enthält, was diese Unternehmen einander berechnet haben.",
   "organisationOverviewCardLine": "{label}: {amount}",
   "organisationOverviewCountry": "Land",
   "organisationOverviewCurrency": "Währung",
@@ -26945,6 +26966,9 @@
   "@refusalRetentionHold": {
     "description": "#4534 privacy records: refusalRetentionHold"
   },
+  "refusalRightsNotHandedOn": "Sie können einer Rolle nur Rechte geben, die Sie selbst haben. Es wurde nichts geändert.",
+  "refusalRoleAskerMayNoLonger": "Wer das beantragt hat, darf diese Rechte nicht mehr vergeben. Es wurde nichts geändert; Sie können den Antrag ablehnen.",
+  "refusalRoleChangedSince": "Die Rolle hat sich seit diesem Antrag geändert. Es wurde nichts geändert; lehnen Sie den Antrag ab und stellen Sie ihn neu.",
   "refusalRosterNothingOpen": "Für diesen Platz ist nichts offen.",
   "refusalRosterPlaceSettled": "Dieser Platz wurde inzwischen anders bezahlt. Es wurde nichts berechnet.",
   "refusalRosterPurchaseRunning": "Dieser Platz wird gerade online bezahlt. Warten Sie, bis diese Zahlung beendet ist.",
@@ -29421,6 +29445,7 @@
       }
     }
   },
+  "roleActiveLocked": "Diese Rolle enthält Rechte, die Sie selbst nicht haben. Sie können sie deshalb nicht in Gebrauch nehmen.",
   "roleAdmin": "Administrator:in",
   "@roleAdmin": {
     "description": "Role label (#513)"
@@ -29483,6 +29508,7 @@
   "@roleEditorNotYourself": {
     "description": "#1528 the roles of a space: roleEditorNotYourself"
   },
+  "roleEditorOwnersOnly": "Nur ein Inhaber oder Mitinhaber ändert diese Rolle. Sie sehen hier, was sie ergänzt und wer sie hat.",
   "roleEditorPermissions": "Was sie ergänzt",
   "@roleEditorPermissions": {
     "description": "#1528 the roles of a space: roleEditorPermissions"
@@ -29537,6 +29563,11 @@
   "@roleRenameAdministrator": {
     "description": "#2085 giving roles: roleRenameAdministrator"
   },
+  "roleRightLockedOff": "Sie haben dieses Recht selbst nicht, deshalb können Sie es keiner Rolle geben.",
+  "roleRightLockedOn": "Sie haben dieses Recht selbst nicht. Sie können es wegnehmen, aber nicht zurückgeben.",
+  "roleRightTakeAway": "Wegnehmen",
+  "roleRightTakeAwayBody": "Sie haben dieses Recht selbst nicht und können es deshalb nicht zurückgeben. Ein Inhaber kann es.",
+  "roleRightTakeAwayTitle": "„{right}“ wegnehmen?",
   "roleTakeBackFailed": "Die Rolle wurde nicht entzogen.",
   "@roleTakeBackFailed": {
     "description": "#2085 giving roles: roleTakeBackFailed"
@@ -37116,6 +37147,11 @@
   "@supplierTermsTitle": {
     "description": "#4518 supplier contacts: supplierTermsTitle"
   },
+  "supplierToldBefore": "Der Lieferant wird diesen Grund lesen.",
+  "supplierToldChanged": "Nichts wurde abgelehnt: Ob der Lieferant den Grund liest, hat sich gerade geändert. Wählen Sie noch einmal Ablehnen.",
+  "supplierToldHint": "{business} liest dann Ihren Grund und den Tag, und ob eine Rechnung geöffnet wurde. Sonst wird nichts gesagt: nicht, wer abgelehnt hat, und nicht, ob eine Rechnung gebucht oder bezahlt ist. Es gilt ab dem Einschalten.",
+  "supplierToldNotYours": "Das stellt ein, wer den Rechnungseingang bearbeitet.",
+  "supplierToldSwitch": "{business} sagen, wenn Sie eine Rechnung ablehnen",
   "suppliersAdd": "Lieferant hinzufügen",
   "@suppliersAdd": {
     "description": "#2567 suppliers"

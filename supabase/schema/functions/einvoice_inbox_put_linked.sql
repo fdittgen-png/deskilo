@@ -43,6 +43,7 @@ begin
   for v_entry in
   select e.* from public.einvoice_inbox_same_number(p_buyer, v_doc, v_supplier.id) e
    where e.source_invoice_id is null and public.einvoice_inbox_same_content(e, v_doc)
+     and not public.einvoice_inbox_differs(e, p_invoice.due_on, null, v_lines, v_pay_to, false) && '{due_date,lines}'
      and (e.supplier_id = v_supplier.id
           or e.supplier_id is null and public.supplier_record_has_tax_number(p_buyer, v_supplier.id, e.supplier_vat_id))
    order by e.id
@@ -71,12 +72,13 @@ begin
   insert into public.einvoice_inbox
     (workspace_id, origin, source_invoice_id, link_id, lines, pay_to, credited_number, credited_invoice_id, order_reference, document_type,
      invoice_number, issue_date, due_date, currency, supplier_name, supplier_vat_id, supplier_id, net_cents, tax_cents,
-     gross_cents, check_reasons)
+     gross_cents, same_number_as, check_reasons)
   values
     (p_buyer, 'linked', p_invoice.id, p_link_id, v_lines, v_pay_to, v_credited.number, v_credited.id, v_order, v_doc ->> 'document_type',
      p_invoice.number, (v_doc ->> 'issue_date')::date, p_invoice.due_on, p_invoice.currency,
      left(coalesce(nullif(p_invoice.parties #>> '{seller,name}', ''), p_invoice.workspace_name), 300),
      left(v_doc ->> 'supplier_vat_id', 40), v_supplier.id, v_net, v_gross - v_net, v_gross,
+     public.einvoice_same_number_as(p_buyer, v_doc, v_supplier.id, p_invoice.due_on, null, v_lines, v_pay_to),
      array_remove(array[
        case when exists (select 1 from public.einvoice_inbox_same_number(p_buyer, v_doc, v_supplier.id)) then 'same_number' end,
        case when v_other_tax_number then 'tax_number' end,

@@ -46,6 +46,9 @@ enum ConfigurationRefusalCode {
   /// A configuration does not carry it.
   notCarried('not_carried'),
 
+  /// It arrives once a second person has agreed.
+  waits('waits'),
+
   /// A code of a newer server: told in one general sentence.
   unknown('');
 
@@ -78,8 +81,8 @@ class ConfigurationRefusal {
   final String name;
   final String field;
 
-  /// Whether the row arrived and only waits for something said here, such as its price: nothing was refused then.
-  bool get isToDo => code == ConfigurationRefusalCode.price;
+  /// Whether the row arrived and only waits for something said here, such as its price or a yes: nothing was refused then.
+  bool get isToDo => code == ConfigurationRefusalCode.price || code == ConfigurationRefusalCode.waits;
 
   /// Whether it says which two currencies or countries differ, which has a sentence of its own.
   bool get statesBothSides => source.isNotEmpty && target.isNotEmpty;

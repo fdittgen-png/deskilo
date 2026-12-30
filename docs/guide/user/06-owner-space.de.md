@@ -1552,6 +1552,7 @@ Ihr Unternehmen hat Standorte im Ausland, in einem anderen Land oder einer ander
 - In Meine Orte stehen die Häuser zusammen unter dem Namen der Organisation: zuerst der Hauptsitz, dann nach Land.
 - In einem Haus tippen Sie oben auf den Namen des Unternehmens, um in ein anderes Haus der Organisation zu wechseln.
 - Beträge in verschiedenen Währungen stehen nebeneinander und werden nie addiert.
+- **Übersicht** stellt die Zahlen der Häuser nebeneinander. Bei mehr als einem Haus steht unter **Summen je Währung**: **Enthält, was diese Unternehmen einander berechnet haben.** Berechnet ein Haus einem anderen etwas, steckt dieser Betrag in der Summe und wird nicht herausgerechnet.
 - Der Hauptsitz geht zuletzt: Nehmen Sie zuerst die anderen Häuser heraus.
 - Nur ein Inhaber des Unternehmens und des Hauptsitzes darf die Organisation ändern.
 

@@ -1552,6 +1552,7 @@ Su negocio tiene sedes en el extranjero, en otro país o en otra moneda. Cada un
 - En Mis lugares, las casas aparecen juntas bajo el nombre de la organización: primero la sede y después por país.
 - Dentro de una casa, toque el nombre del negocio arriba para pasar a otra casa de la organización.
 - Los importes en monedas distintas se muestran uno al lado del otro y nunca se suman.
+- **Vista general** pone las cifras de las casas una al lado de otra. Cuando hay más de una casa, debajo de **Totales por moneda** se lee: **Incluye lo que estas empresas se han facturado entre sí.** Si una casa factura algo a otra, ese importe está en el total y no se descuenta.
 - La sede sale la última: saque primero las demás casas.
 - Solo un propietario del negocio y de la sede puede cambiar la organización.
 

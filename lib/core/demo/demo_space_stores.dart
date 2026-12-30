@@ -81,6 +81,7 @@ import 'seed/demo_studio_activities.dart' show demoStudioTutorSupplier;
 import 'seed/demo_studio_fees.dart' show seedStudioFeeBill;
 import 'seed/demo_studio_former_customer.dart' show seedStudioBillingCustomers;
 import 'seed/demo_studio_history_money.dart' show demoStudioHistoryOf;
+import 'seed/demo_supplier_told_seed.dart' show demoSupplierToldBook;
 import 'seed/demo_take_on_seed.dart' show demoPracticeSuppliers;
 import 'seed/demo_trade_city_seed.dart';
 import 'seed/demo_valuation_seed.dart';
@@ -130,6 +131,7 @@ class DemoSpaceStores {
     buying.inbox
       ..ownNumbers = own
       ..gates = (() => demoInboxGates(fixture, key.id))
+      ..onOpened = demoSupplierToldBook(fixture).opened
       ..orderNamed = ((supplier, said) => demoOrderNamed(orders.orders, supplier, said));
     if (key == DemoSpaceKey.practice) seedDemoLindnerDelivery(fixture, buying.inbox);
     if (key != DemoSpaceKey.home) return;

@@ -52,6 +52,20 @@ enum InboxCheck {
   static InboxCheck of(String word) => values.firstWhere((v) => v.wire == word, orElse: () => unknown);
 }
 
+/// The earlier invoice with the same number, date and totals an entry is not a copy of: its days, as `yyyy-mm-dd`, and what
+/// differs from it (`due_date`, `lines`, `pay_to`).
+typedef SameNumberAs = ({String issueDate, String? dueDate, Set<String> differs});
+
+/// Reads `same_number_as` of the row [r]; null where nothing is named.
+SameNumberAs? _sameNumberOf(JsonReader r) => switch (r.objectOrNull('same_number_as')) {
+  final other? => (
+    issueDate: other.stringOr('issue_date'),
+    dueDate: other.stringOrNull('due_date'),
+    differs: other.strings('differs').toSet(),
+  ),
+  null => null,
+};
+
 /// Whether [documentType] is a credit note's (UNTDID 381 or 384), not an invoice's.
 bool isCreditNoteType(String documentType) => documentType == '381' || documentType == '384';
 
@@ -78,6 +92,7 @@ class InboxDocument {
     this.isFile = true,
     this.checkReasons = const [],
     this.origins = const {InboxOrigin.file},
+    this.sameNumberAs,
   });
 
   /// Reads a row of the inbox. A server without the linked channel gives neither its origin nor what is to be checked.
@@ -106,6 +121,7 @@ class InboxDocument {
       isDelivered: delivered,
       isFile: origin != 'linked',
       checkReasons: [for (final word in r.strings('check_reasons')) InboxCheck.of(word)],
+      sameNumberAs: _sameNumberOf(r),
       origins: origin == null ? const {} : {if (delivered) InboxOrigin.linked, if (hasFile) InboxOrigin.file},
     );
   }
@@ -146,6 +162,9 @@ class InboxDocument {
   /// What a person should look at before it is taken over; it blocks nothing.
   final List<InboxCheck> checkReasons;
 
+  /// What it has the number, date and totals of without being the same; null where there is none.
+  final SameNumberAs? sameNumberAs;
+
   /// Where it came from, both ways where it came both ways; empty where the server does not say.
   final Set<InboxOrigin> origins;
 
@@ -177,6 +196,7 @@ class InboxDocument {
     isFile: isFile,
     checkReasons: checkReasons,
     origins: origins,
+    sameNumberAs: sameNumberAs,
   );
 }
 
