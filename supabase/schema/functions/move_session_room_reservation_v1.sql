@@ -67,7 +67,7 @@ begin
     perform public.session_room_notice(v_r.id, 'session_room_moved', v_me);
   end if;
   -- nobody decides on the time it left; untied first, so that this does not cancel the reservation
-  update public.events set status = 'expired', decided_at = now() where id = v_r.event_id and status = 'pending';
+  update public.events set status = 'expired', decided_at = public.business_now(p_workspace_id) where id = v_r.event_id and status = 'pending';
   if v_waits then
     perform public.session_room_reservation_ask(v_r.id, p_request_id, v_me);
   end if;

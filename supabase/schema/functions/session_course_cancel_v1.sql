@@ -30,13 +30,13 @@ begin
   end if;
   perform pg_advisory_xact_lock(hashtextextended('session_member:' || v_e.member_id::text, 0));
   perform 1 from public.sessions s
-   where s.workspace_id = p_workspace_id and s.state = 'scheduled' and s.starts_at > now()
+   where s.workspace_id = p_workspace_id and s.state = 'scheduled' and s.starts_at > public.business_now(p_workspace_id)
      and s.id in (select b.session_id from public.session_bookings b where b.enrolment_id = v_e.id and b.state <> 'cancelled')
    order by s.starts_at, s.id for update;
   select array_agg(l.id) into v_ids
     from (select b.id from public.session_bookings b
             join public.sessions s on s.workspace_id = b.workspace_id and s.id = b.session_id
-           where b.enrolment_id = v_e.id and b.state in ('booked', 'waiting', 'offered', 'held') and s.starts_at > now()
+           where b.enrolment_id = v_e.id and b.state in ('booked', 'waiting', 'offered', 'held') and s.starts_at > public.business_now(p_workspace_id)
            order by s.starts_at, b.id for update of b) l;
   -- ended first: the places given up below find it so, and none of them ends it by itself
   perform public.session_enrolment_end(v_e.id, public.session_cancel_side(p_workspace_id, v_e.member_id));

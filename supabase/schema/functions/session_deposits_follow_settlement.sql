@@ -23,7 +23,7 @@ begin
     if found and exists (select 1 from public.session_bookings b where b.id = v_d.booking_id and b.state = 'held') then
       update public.sessions set state = 'scheduled', hold_until = null where id = v_d.session_id;
       update public.session_bookings set state = 'booked', held_until = null where id = v_d.booking_id;
-      update public.session_deposits set state = 'paid', settled_at = now() where id = v_d.id;
+      update public.session_deposits set state = 'paid', settled_at = public.business_now(v_d.workspace_id) where id = v_d.id;
     end if;
   elsif v_d.state = 'lapsed' then
     perform public.session_deposit_late(v_d.id, 'match', p_invoice_id,

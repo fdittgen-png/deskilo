@@ -16,7 +16,7 @@ begin
   select count(*) into v_active from public.reservations r
     where r.member_id = p_member and not r.rented
       and r.status in ('reserved', 'checked_in')
-      and r.ends_at > now();
+      and r.ends_at > public.business_now(r.workspace_id);
   if v_active > v_limit then
     -- the client pins the substring 'reservation limit'
     raise exception 'reservation limit reached — at most % open reservations',

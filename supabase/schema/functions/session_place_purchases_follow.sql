@@ -18,7 +18,7 @@ begin
   end if;
   select * into v_m from public.invoice_matches m where m.invoice_id = p_invoice_id;
   select i.total_cents into v_total from public.invoices i where i.id = p_invoice_id;
-  if v_pp.state = 'held' and v_pp.hold_until > now() and v_m.status = 'confirmed'
+  if v_pp.state = 'held' and v_pp.hold_until > public.business_now(v_pp.workspace_id) and v_m.status = 'confirmed'
      and (v_m.paid_cents >= v_total or v_m.writeoff_at is not null
           or public.invoice_settled_by_payment(p_invoice_id)) then
     select * into v_b from public.session_bookings b where b.id = v_pp.booking_id and b.state = 'held' for update;
@@ -26,7 +26,7 @@ begin
       begin
         update public.session_bookings set state = 'booked', held_until = null where id = v_b.id;
         -- paid first: the pass counts only once its purchase is paid, so it is activated now and then used here
-        update public.session_place_purchases set state = 'paid', settled_at = now() where id = v_pp.id;
+        update public.session_place_purchases set state = 'paid', settled_at = public.business_now(v_pp.workspace_id) where id = v_pp.id;
         perform public.session_entitlements_follow_settlement(v_pp.workspace_id, p_invoice_id);
         perform public.session_entitlement_take(v_pp.workspace_id, v_b.id);
       exception when sqlstate 'DKO03' then

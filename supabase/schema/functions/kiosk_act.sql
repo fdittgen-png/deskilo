@@ -101,14 +101,14 @@ begin
       select r.* into v_res from public.reservations r
         where r.member_id = v_subject.id and r.level_id = p_level_id
           and r.status = 'reserved'
-          and r.ends_at > now()
+          and r.ends_at > public.business_now(p_workspace_id)
           -- #573: the 15-minute leeway (0077/#430) OR the reservation's
           -- own workspace day under day-based/hours granularity — being
           -- early on your own slot's day is presence.
-          and (r.starts_at - make_interval(mins => (public.setting_value(p_workspace_id, 'booking.check_in_leeway_minutes') #>> '{}')::int) <= now()
+          and (r.starts_at - make_interval(mins => (public.setting_value(p_workspace_id, 'booking.check_in_leeway_minutes') #>> '{}')::int) <= public.business_now(p_workspace_id)
                or (v_gran in ('half_day','full_day','hours')
                    and (r.starts_at at time zone v_tz)::date
-                       = (now() at time zone v_tz)::date))
+                       = (public.business_now(p_workspace_id) at time zone v_tz)::date))
         order by r.starts_at limit 1;
       if v_res.id is not null then
         -- One place (#430, mirroring check_in_reservation): stale
@@ -118,16 +118,16 @@ begin
         update public.reservations
           set status = 'completed', checked_out_at = ends_at
           where member_id = v_subject.id and id <> v_res.id
-            and status = 'checked_in' and ends_at <= now();
+            and status = 'checked_in' and ends_at <= public.business_now(p_workspace_id);
         if (
           select count(*) from public.reservations r2
           where r2.member_id = v_subject.id and r2.id <> v_res.id
-            and r2.status = 'checked_in' and r2.ends_at > now() and not r2.rented and not v_res.rented
+            and r2.status = 'checked_in' and r2.ends_at > public.business_now(p_workspace_id) and not r2.rented and not v_res.rented
         ) >= public.member_simultaneous_allowance(v_subject.id) then
           raise exception 'already checked in elsewhere' using errcode = 'DKK20';
         end if;
         update public.reservations
-          set status = 'checked_in', checked_in_at = now()
+          set status = 'checked_in', checked_in_at = public.business_now(p_workspace_id)
           where id = v_res.id;
         return jsonb_build_object('action', 'check_in', 'reservation_id', v_res.id);
       end if;
@@ -149,7 +149,7 @@ begin
         values (
           p_workspace_id, p_level_id, v_subject.id, v_starts, v_ends,
           case when p_action = 'check_in' then 'checked_in' else 'reserved' end,
-          case when p_action = 'check_in' then now() end
+          case when p_action = 'check_in' then public.business_now(p_workspace_id) end
         )
         returning id into v_id;
         exit;
@@ -161,8 +161,8 @@ begin
           or sqlstate 'DKK13' or sqlstate 'DKK15' or sqlstate 'DKK16' or sqlstate 'DKK19' or sqlstate 'DKK26' or sqlstate 'DKK37'
           or exclusion_violation then
         if v_attempt = 1 and v_snapped
-           and v_starts < now() and now() < v_ends then
-          v_starts := now();
+           and v_starts < public.business_now(p_workspace_id) and public.business_now(p_workspace_id) < v_ends then
+          v_starts := public.business_now(p_workspace_id);
         else
           raise;
         end if;
@@ -195,12 +195,12 @@ begin
     select r.* into v_res from public.reservations r
       where r.member_id = v_subject.id and r.seat_id = p_seat_id
         and r.status = 'reserved'
-        and r.ends_at > now()
+        and r.ends_at > public.business_now(p_workspace_id)
         -- #573: leeway OR same workspace day, as on the level path.
-        and (r.starts_at - make_interval(mins => (public.setting_value(p_workspace_id, 'booking.check_in_leeway_minutes') #>> '{}')::int) <= now()
+        and (r.starts_at - make_interval(mins => (public.setting_value(p_workspace_id, 'booking.check_in_leeway_minutes') #>> '{}')::int) <= public.business_now(p_workspace_id)
              or (v_gran in ('half_day','full_day','hours')
                  and (r.starts_at at time zone v_tz)::date
-                     = (now() at time zone v_tz)::date))
+                     = (public.business_now(p_workspace_id) at time zone v_tz)::date))
       order by r.starts_at limit 1;
     if v_res.id is not null then
       -- One place (#430) + the #628 allowance: same guards as the
@@ -208,16 +208,16 @@ begin
       update public.reservations
         set status = 'completed', checked_out_at = ends_at
         where member_id = v_subject.id and id <> v_res.id
-          and status = 'checked_in' and ends_at <= now();
+          and status = 'checked_in' and ends_at <= public.business_now(p_workspace_id);
       if (
         select count(*) from public.reservations r2
         where r2.member_id = v_subject.id and r2.id <> v_res.id
-          and r2.status = 'checked_in' and r2.ends_at > now() and not r2.rented and not v_res.rented
+          and r2.status = 'checked_in' and r2.ends_at > public.business_now(p_workspace_id) and not r2.rented and not v_res.rented
       ) >= public.member_simultaneous_allowance(v_subject.id) then
         raise exception 'already checked in elsewhere' using errcode = 'DKK20';
       end if;
       update public.reservations
-        set status = 'checked_in', checked_in_at = now()
+        set status = 'checked_in', checked_in_at = public.business_now(p_workspace_id)
         where id = v_res.id;
       return jsonb_build_object('action', 'check_in', 'reservation_id', v_res.id);
     end if;
@@ -238,7 +238,7 @@ begin
       values (
         p_workspace_id, p_seat_id, v_subject.id, v_starts, v_ends,
         case when p_action = 'check_in' then 'checked_in' else 'reserved' end,
-        case when p_action = 'check_in' then now() end
+        case when p_action = 'check_in' then public.business_now(p_workspace_id) end
       )
       returning id into v_id;
       exit;
@@ -250,8 +250,8 @@ begin
         or sqlstate 'DKK13' or sqlstate 'DKK15' or sqlstate 'DKK16' or sqlstate 'DKK19' or sqlstate 'DKK26' or sqlstate 'DKK37'
         or exclusion_violation then
       if v_attempt = 1 and v_snapped
-         and v_starts < now() and now() < v_ends then
-        v_starts := now();
+         and v_starts < public.business_now(p_workspace_id) and public.business_now(p_workspace_id) < v_ends then
+        v_starts := public.business_now(p_workspace_id);
       else
         raise;
       end if;

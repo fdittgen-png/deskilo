@@ -31,13 +31,13 @@ begin
     perform public.refuse('DKO17', jsonb_build_object('reason', 'not_live', 'state', v_r.state),
       'this reservation no longer holds the room');
   end if;
-  if v_r.ends_at <= now() then
+  if v_r.ends_at <= public.business_now(v_r.workspace_id) then
     perform public.refuse('DKO17', '{"reason": "over"}'::jsonb, 'this reservation is over');
   end if;
   -- one that still waits for its approval is moved or withdrawn at any time
   if not p_any and v_r.state = 'reserved' then
     v_hours := (public.session_room_reserve_rules(v_r.workspace_id, v_r.room_id) ->> 'cancel_hours')::int;
-    if now() > v_r.starts_at - make_interval(hours => v_hours) then
+    if public.business_now(v_r.workspace_id) > v_r.starts_at - make_interval(hours => v_hours) then
       perform public.refuse('DKO17', jsonb_build_object('reason', 'cancel_closed', 'hours', v_hours),
         'it is too late to give this reservation up');
     end if;

@@ -34,11 +34,11 @@ begin
    where s.workspace_id = p_workspace_id and s.room_id = v_r.room_id and public.session_state_occupies(s.state)
      and s.occupied && v_r.occupied;
   update public.session_room_reservations
-     set state = 'cancelled', state_reason = 'cancelled', cancelled_at = now(), cancelled_by = v_me
+     set state = 'cancelled', state_reason = 'cancelled', cancelled_at = public.business_now(p_workspace_id), cancelled_by = v_me
    where id = v_r.id;
   v_owed := public.session_room_hire_cancelled(v_r, v_me);
   -- nobody decides on a reservation withdrawn
-  update public.events set status = 'expired', decided_at = now() where id = v_r.event_id and status = 'pending';
+  update public.events set status = 'expired', decided_at = public.business_now(p_workspace_id) where id = v_r.event_id and status = 'pending';
   return public.session_request_end(p_workspace_id, p_request_id, jsonb_build_object('reservation_id', v_r.id,
     'state', 'cancelled', 'sessions_left', v_left, 'late_charge', v_owed, 'replayed', false));
 end;

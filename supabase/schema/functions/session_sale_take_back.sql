@@ -25,7 +25,7 @@ begin
   loop
     exit when v_over <= 0;
     perform public.session_sale_row(p_workspace_id, a.source, p_entitlement_id, a.invoice_id, a.use_id, a.booking_id, 'refund',
-                                    -least(a.worth, v_over), a.currency, a.basis, least(p_until, now()));
+                                    -least(a.worth, v_over), a.currency, a.basis, least(p_until, public.business_now(p_workspace_id)));
     v_over := v_over - least(a.worth, v_over);
   end loop;
 end

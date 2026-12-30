@@ -26,12 +26,12 @@ begin
   select m.id into v_me from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid();
   if v_d.reconcile_state = 'open' then
     update public.session_deposits
-       set reconcile_state = p_outcome, reconciled_by = v_me, reconciled_at = now(), reconcile_note = nullif(btrim(p_note), '')
+       set reconcile_state = p_outcome, reconciled_by = v_me, reconciled_at = public.business_now(p_workspace_id), reconcile_note = nullif(btrim(p_note), '')
      where id = v_d.id
     returning * into v_d;
   elsif v_pp.reconcile_state = 'open' then
     update public.session_place_purchases
-       set reconcile_state = p_outcome, reconciled_by = v_me, reconciled_at = now(), reconcile_note = nullif(btrim(p_note), '')
+       set reconcile_state = p_outcome, reconciled_by = v_me, reconciled_at = public.business_now(p_workspace_id), reconcile_note = nullif(btrim(p_note), '')
      where id = v_pp.id
     returning * into v_pp;
   end if;

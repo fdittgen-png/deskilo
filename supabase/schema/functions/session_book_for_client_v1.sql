@@ -44,7 +44,7 @@ begin
     'member_id', v_member,
     'person', (select public.session_person_name(m)
                  from public.members m where m.id = v_member and public.session_bookable(p_workspace_id, m.id)),
-    'check_in_open', now() >= public.session_check_in_opens_at(p_workspace_id, v_s.starts_at, 'roster'),
+    'check_in_open', public.business_now(p_workspace_id) >= public.session_check_in_opens_at(p_workspace_id, v_s.starts_at, 'roster'),
     'replayed', false));
 end;
 $function$

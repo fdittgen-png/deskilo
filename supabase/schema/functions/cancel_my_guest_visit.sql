@@ -13,12 +13,12 @@ begin
   select * into v from public.guest_participations
    where id = p_id and guest_user_id = auth.uid() for update;
   if v.id is null then raise exception 'unknown visit' using errcode = '42501'; end if;
-  if v.status not in ('requested', 'confirmed') or v.ends_at <= now() then
+  if v.status not in ('requested', 'confirmed') or v.ends_at <= public.business_now(v.workspace_id) then
     return jsonb_build_object('status', 'unchanged', 'current',
       (public.guest_participation_self_view(v))->>'status', 'revision', v.revision);
   end if;
   update public.guest_participations
-     set status = 'cancelled', cancelled_at = now(), revision = revision + 1
+     set status = 'cancelled', cancelled_at = public.business_now(v.workspace_id), revision = revision + 1
    where id = v.id
   returning * into v;
   insert into public.guest_participation_audit (participation_id, action, actor_user_id)

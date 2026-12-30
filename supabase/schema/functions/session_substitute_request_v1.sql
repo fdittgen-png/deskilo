@@ -38,7 +38,7 @@ begin
     perform public.refuse('DKO14', jsonb_build_object('reason', 'not_scheduled', 'state', v_s.state),
       'this session is no longer planned');
   end if;
-  if v_s.starts_at <= now() then
+  if v_s.starts_at <= public.business_now(p_workspace_id) then
     perform public.refuse('DKO14', '{"reason": "started"}'::jsonb, 'this session has already started');
   end if;
   insert into public.events (workspace_id, type, action, actor_member_id, subject_member_id, payload, status)

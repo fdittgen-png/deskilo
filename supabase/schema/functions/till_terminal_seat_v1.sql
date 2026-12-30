@@ -33,7 +33,7 @@ begin
   elsif v_row.purpose <> 'seat_display' then
     return jsonb_build_object('ok', false, 'reason', 'purpose_other');
   end if;
-  update public.till_terminals set last_seen_at = now() where id = v_row.id;
+  update public.till_terminals set last_seen_at = now() where id = v_row.id; -- real time: when the device was last heard
   v_name := public.till_terminal_place_name(v_row.workspace_id, v_row.place_kind, v_row.place_id);
   if v_name is null then
     return jsonb_build_object('ok', true, 'place', null);
@@ -55,14 +55,14 @@ begin
   end case;
   with held as (
     select r.starts_at, r.ends_at from public.reservations r
-     where r.workspace_id = v_row.workspace_id and r.status in ('reserved', 'checked_in') and r.ends_at > now()
-       and r.starts_at < (((now() at time zone v_tz)::date + 1)::timestamp at time zone v_tz)
+     where r.workspace_id = v_row.workspace_id and r.status in ('reserved', 'checked_in') and r.ends_at > public.business_now(v_row.workspace_id)
+       and r.starts_at < (((public.business_now(v_row.workspace_id) at time zone v_tz)::date + 1)::timestamp at time zone v_tz)
        and (r.seat_id = v_seat or r.desk_id = v_desk or r.office_id = v_office or r.level_id = v_level))
   select
     (select jsonb_build_object('from', to_char(h.starts_at at time zone v_tz, 'HH24:MI'), 'to', to_char(h.ends_at at time zone v_tz, 'HH24:MI'))
-       from held h where h.starts_at <= now() order by h.ends_at desc limit 1),
+       from held h where h.starts_at <= public.business_now(v_row.workspace_id) order by h.ends_at desc limit 1),
     (select jsonb_build_object('from', to_char(h.starts_at at time zone v_tz, 'HH24:MI'), 'to', to_char(h.ends_at at time zone v_tz, 'HH24:MI'))
-       from held h where h.starts_at > now() order by h.starts_at limit 1)
+       from held h where h.starts_at > public.business_now(v_row.workspace_id) order by h.starts_at limit 1)
     into v_now, v_next;
   return jsonb_build_object('ok', true,
     'place', jsonb_build_object('kind', v_row.place_kind, 'id', v_row.place_id, 'name', v_name, 'workspace_id', v_row.workspace_id),

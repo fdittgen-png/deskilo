@@ -26,7 +26,7 @@ begin
   if v_res.status not in ('reserved','checked_in','completed') then
     raise exception 'nothing to delete';
   end if;
-  if v_res.status = 'reserved' and v_res.starts_at > now() then
+  if v_res.status = 'reserved' and v_res.starts_at > public.business_now(v_res.workspace_id) then
     raise exception 'cancel directly — this booking has not started';
   end if;
   -- #629 — the owner-configured auto-validation exception, decided
@@ -75,7 +75,7 @@ begin
            then jsonb_build_object('auto_validated', true)
            else '{}'::jsonb end,
     case when v_auto then 'confirmed' else 'pending' end,
-    case when v_auto then now() end
+    case when v_auto then public.business_now(v_res.workspace_id) end
   )
   returning id into v_id;
 

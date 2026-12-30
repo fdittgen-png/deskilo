@@ -42,7 +42,7 @@ begin
                       order by s.starts_at, s.id)
                  from public.sessions s join public.services sv on sv.id = s.service_id
                  cross join lateral (select (s.starts_at at time zone v_tz)::date as day) d
-                where s.workspace_id = p_host_workspace_id and s.state = 'completed' and s.ends_at <= now()
+                where s.workspace_id = p_host_workspace_id and s.state = 'completed' and s.ends_at <= public.business_now(p_host_workspace_id)
                   and d.day between greatest(p_from, h.since) and p_to
                   and exists (select 1 from public.session_given_by(s.id) g join engaged e on e.link_id = h.id and e.engagement_id = g.engagement_id
                                where g.practitioner_id = h.practitioner_id and daterange(e.valid_from, e.valid_until, '[)') @> d.day)), '[]'::jsonb))

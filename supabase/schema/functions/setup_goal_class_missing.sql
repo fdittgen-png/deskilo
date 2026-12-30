@@ -21,8 +21,8 @@ begin
      cross join lateral (select public.session_booking_rules(p_workspace_id, sv.id) as v offset 0) rules
       join public.sessions s on s.workspace_id = sv.workspace_id and s.service_id = sv.id
      where sv.workspace_id = p_workspace_id and s.state = 'scheduled' and s.origin <> 'appointment'
-       and now() >= s.starts_at - make_interval(days => (rules.v ->> 'opens_days')::int)
-       and now() < s.starts_at - make_interval(mins => (rules.v ->> 'closes_minutes')::int)
+       and public.business_now(p_workspace_id) >= s.starts_at - make_interval(days => (rules.v ->> 'opens_days')::int)
+       and public.business_now(p_workspace_id) < s.starts_at - make_interval(mins => (rules.v ->> 'closes_minutes')::int)
        and not (s.left_course_booked and s.course_series_id is null and s.offered_price_minor is null
                 and coalesce(sv.price_cents, 0) > 0)
   loop

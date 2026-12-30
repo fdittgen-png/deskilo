@@ -15,9 +15,9 @@ begin
   -- The completed row must still describe a forward-running presence: an
   -- early same-day check-in (0113) can sit BEFORE starts_at, and that
   -- widening stays. What is gone is the narrowing of ends_at.
-  v_start := case when v_res.rented then v_res.starts_at else least(v_res.starts_at, coalesce(v_res.checked_in_at, now())) end;
+  v_start := case when v_res.rented then v_res.starts_at else least(v_res.starts_at, coalesce(v_res.checked_in_at, public.business_now(v_res.workspace_id))) end;
   update public.reservations
-     set status = 'completed', checked_out_at = now(), starts_at = v_start
+     set status = 'completed', checked_out_at = public.business_now(v_res.workspace_id), starts_at = v_start
    where id = p_reservation_id;
 end;
 $function$

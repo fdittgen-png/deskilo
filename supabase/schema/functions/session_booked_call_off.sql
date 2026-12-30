@@ -17,7 +17,7 @@ begin
   loop
     update public.session_bookings
        set state = 'cancelled', waiting_position = null, offered_until = null, held_until = null,
-           cancelled_at = now(), cancelled_late = false
+           cancelled_at = public.business_now(p_s.workspace_id), cancelled_late = false
      where id = v_b.id;
     perform public.session_entitlement_give_back(p_s.workspace_id, v_b.id);
     perform public.session_enrolment_follow(v_b.enrolment_id, 'business');

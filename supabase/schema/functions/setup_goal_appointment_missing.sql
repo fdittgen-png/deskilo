@@ -29,7 +29,7 @@ begin
            and not exists (select 1 from public.session_rooms r
                             where r.workspace_id = p_workspace_id and r.retired_at is null
                               and (s.room_kind is null or lower(btrim(r.kind)) = lower(btrim(s.room_kind)))) then 3
-      when jsonb_array_length(public.session_next_free_times(p_workspace_id, s.id, null, now(), 1)) = 0 then 4
+      when jsonb_array_length(public.session_next_free_times(p_workspace_id, s.id, null, public.business_now(p_workspace_id), 1)) = 0 then 4
       else 5 end;
     v_best := greatest(v_best, v_rank);
     exit when v_best = 5;
