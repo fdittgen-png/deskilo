@@ -977,6 +977,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get acctKindSupplierPayment => 'Zahlung an einen Lieferanten';
 
   @override
+  String get acctKindTillCards => 'Kartenzahlungen auf der Bank';
+
+  @override
   String get acctKindTillCorrection => 'Korrektur an der Kasse';
 
   @override
@@ -5276,6 +5279,76 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankTakeBackTitle => 'Diese Zahlung zurücknehmen?';
 
   @override
+  String get bankTillCardsBody =>
+      'Wählen Sie die Tage, deren Kartenumsätze die Bank mit dieser Bewegung bezahlt hat. Nichts wird ein zweites Mal als Ertrag gezählt.';
+
+  @override
+  String get bankTillCardsCharge => 'Gebühr der Bank';
+
+  @override
+  String bankTillCardsDay(String till, String day) {
+    return 'Kartenumsatz $till, $day';
+  }
+
+  @override
+  String bankTillCardsDayOnly(String day) {
+    return 'Kartenumsatz, $day';
+  }
+
+  @override
+  String bankTillCardsFee(String amount) {
+    return 'Die Bank hat $amount als Gebühr behalten';
+  }
+
+  @override
+  String get bankTillCardsFits =>
+      'Vorschlag: Diese Tage passen genau zum Betrag';
+
+  @override
+  String get bankTillCardsMatch => 'Diese Tage als bezahlt markieren';
+
+  @override
+  String get bankTillCardsMatched =>
+      'Die Kartenumsätze sind als bezahlt markiert.';
+
+  @override
+  String bankTillCardsOver(String amount) {
+    return 'Die Bank hat $amount mehr bezahlt als diese Tage. Wählen Sie einen weiteren Tag, oder brechen Sie ab und buchen Sie die Bewegung anders.';
+  }
+
+  @override
+  String get bankTillCardsRefunds => 'Es wurde mehr zurückgezahlt als verkauft';
+
+  @override
+  String bankTillCardsRest(String amount) {
+    return 'Der Rest von $amount kommt noch';
+  }
+
+  @override
+  String bankTillCardsShort(String amount) {
+    return 'Die Bank hat $amount weniger bezahlt. Was ist die Differenz?';
+  }
+
+  @override
+  String bankTillCardsSum(String chosen, String paid) {
+    return 'Gewählt: $chosen · Von der Bank bezahlt: $paid';
+  }
+
+  @override
+  String get bankTillCardsTakeBack => 'Zurücknehmen';
+
+  @override
+  String get bankTillCardsTakeBackBody =>
+      'Wenn Sie dies zurücknehmen, sind die Bewegung und alle ihre Tage wieder offen, und die Gebühr entfällt. Das Zurücknehmen bleibt festgehalten.';
+
+  @override
+  String get bankTillCardsTakenBack =>
+      'Zurückgenommen. Die Bewegung und ihre Tage sind wieder offen.';
+
+  @override
+  String get bankTillCardsTitle => 'Kartenumsätze der Kasse';
+
+  @override
   String bankTillDeposit(String till, String day) {
     return 'Bargeld aus $till, $day';
   }
@@ -5419,11 +5492,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biAfterDepreciationDefinition =>
-      'Fakturiert abzüglich erfasster Betriebskosten, abzüglich der bilanziellen Abschreibungen derselben Monate. Nur angezeigt, wenn diese Abschreibungen bekannt sind.';
+      'Verkäufe abzüglich erfasster Betriebskosten, abzüglich der bilanziellen Abschreibungen derselben Monate. Nur angezeigt, wenn diese Abschreibungen bekannt sind.';
 
   @override
   String get biAfterDepreciationTitle =>
-      'Fakturiert abzüglich Betriebskosten und Abschreibungen';
+      'Verkäufe abzüglich Betriebskosten und Abschreibungen';
 
   @override
   String biAllocationBasis(String direct, String shared, String unallocated) {
@@ -5814,7 +5887,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biContributionDefinition =>
-      'Die fakturierten Verkäufe der Monate, netto (Gutschriften werden abgezogen), abzüglich des erfassten Betriebsaufwands derselben Monate.';
+      'Was in den Monaten verkauft wurde, netto (Gutschriften und Korrekturen werden abgezogen), abzüglich des erfassten Betriebsaufwands derselben Monate.';
 
   @override
   String get biContributionNotProfit =>
@@ -5822,7 +5895,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biContributionTitle =>
-      'Fakturiert abzüglich erfasstem Betriebsaufwand';
+      'Verkäufe abzüglich erfasstem Betriebsaufwand';
 
   @override
   String get biCostsOperatingDefinition =>
@@ -6620,6 +6693,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get biEditorWidth => 'Breite';
 
   @override
+  String biEstimateInvoicesOnly(String estimate) {
+    return '$estimate Nur aus Rechnungen hochgerechnet.';
+  }
+
+  @override
+  String biEstimateWithTill(String estimate) {
+    return '$estimate Aus den Rechnungen und den Verkäufen an der Kasse hochgerechnet.';
+  }
+
+  @override
   String get biEvolutionTitle => 'Entwicklung';
 
   @override
@@ -6994,6 +7077,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get biOpenSource => 'Quelle öffnen';
 
   @override
+  String biPaceInvoicesOnly(String change) {
+    return '$change (nur Rechnungen)';
+  }
+
+  @override
   String biPaceVsPrevious(String change) {
     return 'Bei diesem Tempo $change gg. Vorperiode';
   }
@@ -7001,6 +7089,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String biPaceVsYearAgo(String change) {
     return 'Bei diesem Tempo $change gg. Vorjahr';
+  }
+
+  @override
+  String biPaceWithTill(String change) {
+    return '$change (Rechnungen und Kasse)';
   }
 
   @override
@@ -7432,6 +7525,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get biRunningLabel => 'laufend';
 
   @override
+  String get biSalesInvoicesOnly =>
+      'Die Verkäufe darin sind nur die Rechnungen.';
+
+  @override
   String get biSalesKindAccessories => 'Zuschläge';
 
   @override
@@ -7536,6 +7633,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biSalesServiceTitle => 'Umsatz nach Leistung';
+
+  @override
+  String get biSalesTillCurrency =>
+      'Ein Beleg der Kasse lautet auf eine andere Währung; Beträge in verschiedenen Währungen werden nicht addiert, daher wird keiner angezeigt.';
+
+  @override
+  String get biSalesTillLines =>
+      'Die Positionen eines Belegs der Kasse fehlen oder ergeben nicht seine Summe. Was ohne Steuer verkauft wurde, lässt sich daraus nicht lesen, daher wird kein Betrag angezeigt.';
+
+  @override
+  String get biSalesWithTill =>
+      'Die Verkäufe darin sind die Rechnungen und die Verkäufe an der Kasse, abzüglich Korrekturen. Eine an der Kasse bezahlte Rechnung zählt einmal, als Rechnung.';
 
   @override
   String get biSeatCentre => 'der gesamten Platzzeit';
@@ -22507,6 +22616,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Aus der Kasse bezahlte Rechnungen';
 
   @override
+  String get exportSheetNameTillCardMatches => 'Kartenzahlungen auf der Bank';
+
+  @override
   String get exportSheetNameTillDepositMatches => 'Kassengeld auf der Bank';
 
   @override
@@ -28353,6 +28465,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get helpTopicBookingLimits => 'Buchungsgrenzen';
+
+  @override
+  String get helpTopicCardSales => 'Kartenumsätze der Kasse';
 
   @override
   String get helpTopicDeployment => 'Deployen';
@@ -47274,6 +47389,35 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String periodCheckTillCards(
+    int count,
+    String amount,
+    String from,
+    String to,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Kartenzahlungen von $count Tagen vom $from bis $to: Die Bank hat $amount noch nicht ausgezahlt',
+      one:
+          'Kartenzahlungen vom $from: Die Bank hat $amount noch nicht ausgezahlt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodCheckTillCardsHelp(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Es sind mehr als $days Tage vergangen.',
+      one: 'Es ist mehr als ein Tag vergangen.',
+    );
+    return '$_temp0 Öffnen Sie die Bank und ordnen Sie die Bewegung zu, die diese Tage bezahlt hat. Gibt es keine, fragen Sie Ihre Bank.';
+  }
+
+  @override
   String periodCheckTillDayOpen(
     int count,
     String day,
@@ -56962,6 +57106,50 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Bewegung liegt in einem abgeschlossenen Buchungszeitraum und kann der Gutschrift nicht zugeordnet werden. Nichts wurde geändert; nur der Inhaber kann den Zeitraum wieder öffnen.';
 
   @override
+  String get refusalTillCardsChanged =>
+      'Diese Tage haben sich inzwischen geändert, oder jemand hat sie schon als bezahlt markiert. Prüfen Sie die Liste und wählen Sie neu.';
+
+  @override
+  String get refusalTillCardsClosedPeriod =>
+      'Die Bewegung liegt in einem abgeschlossenen Zeitraum der Bücher. Das lässt sich erst ändern, wenn der Inhaber den Zeitraum wieder öffnet.';
+
+  @override
+  String get refusalTillCardsCurrency =>
+      'Die Bewegung hat eine andere Währung als die Kasse. Buchen Sie sie anders.';
+
+  @override
+  String get refusalTillCardsDifference =>
+      'Die Bank hat weniger bezahlt als diese Tage. Geben Sie an, ob die Differenz ihre Gebühr ist oder noch kommt.';
+
+  @override
+  String get refusalTillCardsMoneyOut =>
+      'Geld, das vom Konto abging, kann keine Kartenumsätze bezahlen. Buchen Sie diese Bewegung als Kosten.';
+
+  @override
+  String get refusalTillCardsNoCharges =>
+      'Die Kategorie „Bankspesen“ ist nicht in Gebrauch. Nehmen Sie sie bei den Kostenkategorien wieder in Gebrauch und versuchen Sie es dann erneut.';
+
+  @override
+  String get refusalTillCardsNoDays =>
+      'Wählen Sie mindestens einen Tag mit Kartenumsätzen.';
+
+  @override
+  String get refusalTillCardsNotOpen =>
+      'Jemand hat über diese Bewegung schon entschieden. Öffnen Sie sie in der Liste erneut, um das Ergebnis zu sehen.';
+
+  @override
+  String get refusalTillCardsNothing =>
+      'Diese Bewegung trägt keine Kartenumsätze mehr. Vielleicht hat sie schon jemand zurückgenommen.';
+
+  @override
+  String get refusalTillCardsSupplierRefund =>
+      'Diese Bewegung ist die Erstattung eines Lieferanten. Machen Sie das zuerst rückgängig.';
+
+  @override
+  String get refusalTillCardsTooMuch =>
+      'Die Bank hat mehr bezahlt als diese Tage. Wählen Sie einen weiteren Tag, oder buchen Sie die Bewegung anders.';
+
+  @override
   String get refusalTillDepositClosedPeriod =>
       'Die Bewegung liegt in einem abgeschlossenen Zeitraum der Bücher. Die Zuordnung lässt sich erst ändern, wenn der Inhaber den Zeitraum wieder öffnet.';
 
@@ -61096,6 +61284,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchWordsPageItems =>
       'nicht zu verkaufen, unverkäuflich, nur einkaufen, ich verkaufe das, ich kaufe das ein, kostenlos, gratis, geschenk, zugabe, verbrauchsmaterial';
+
+  @override
+  String get searchWordsSettingBankCardDaysUnpaid =>
+      'kartenterminal, girocard, ec-karte, terminal';
 
   @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>
@@ -65260,6 +65452,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die höchste Zeilenzahl eines Stapels der Bewertungen Ihres Steuerberaters, eine je Anlage. Eine größere Datei wird ganz abgelehnt; teilen Sie sie vor dem Import.';
 
   @override
+  String get settingHintBankCardDaysOffered =>
+      'Wie viele Tage vor einer Bankbewegung die Kartenzahlungen der Kasse liegen dürfen, die zur Auswahl stehen.';
+
+  @override
+  String get settingHintBankCardDaysUnpaid =>
+      'Nach wie vielen Tagen die Prüfung des Monats Kartenzahlungen der Kasse nennt, die die Bank noch nicht ausgezahlt hat.';
+
+  @override
   String get settingHintBankImportMaxBytes =>
       'Eine größere Datei wird vollständig abgelehnt, bevor sie gelesen wird.';
 
@@ -66138,6 +66338,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingLabelAssetsValuationMaxRows => 'Bewertungszeilen je Stapel';
+
+  @override
+  String get settingLabelBankCardDaysOffered =>
+      'Eine Bankbewegung kann Kartenzahlungen bezahlen aus den letzten';
+
+  @override
+  String get settingLabelBankCardDaysUnpaid =>
+      'Kartenzahlungen der Kasse sind überfällig nach';
 
   @override
   String get settingLabelBankImportMaxBytes => 'Größte Kontoauszugsdatei';

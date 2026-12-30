@@ -236,6 +236,8 @@ class CostSummaryKpi {
     required this.quality,
     required this.reasons,
     required this.computedAt,
+    this.tillCounted = false,
+    this.tillNetSalesMinor,
   });
 
   final String fromMonth;
@@ -245,8 +247,19 @@ class CostSummaryKpi {
 
   /// Null while the equipment register is off: unavailable, never 0.
   final int? acquisitionsMinor;
+
+  /// What was sold in the months, net: the invoices, and the till's sales
+  /// where [tillCounted]. Null where a receipt could not be counted.
   final int? netSalesMinor;
   final int? contributionMinor;
+
+  /// Whether [netSalesMinor] holds what the till sold. False for a business
+  /// that never sold at one, and for a server that counts invoices only.
+  final bool tillCounted;
+
+  /// The till's part of [netSalesMinor], less its corrections; null where it
+  /// is unknown, or not counted.
+  final int? tillNetSalesMinor;
 
   /// Lines nobody classified (left out), and operating lines whose
   /// recoverable share is not qualified (counted at their gross).
@@ -288,6 +301,11 @@ CostSummaryKpi costSummaryFromJson(Map<String, Object?> json) {
   final costs = exactMinor(r.raw('operating_costs_minor'));
   final sales = exactMinor(r.raw('net_sales_minor'));
   final contribution = exactMinor(r.raw('contribution_minor'));
+  final tillCounted = json.containsKey('till_net_sales_minor');
+  final till = exactMinor(r.raw('till_net_sales_minor'));
+  // A receipt that cannot be counted leaves the sales empty on purpose, with
+  // its reason: they are unknown, and the costs beside them stay known.
+  final salesUnknown = tillCounted && r.raw('till_net_sales_minor') == null;
   // Each of these may be null on purpose (unknown); only a present value
   // that cannot travel exactly is inexact.
   final optional = {
@@ -305,8 +323,8 @@ CostSummaryKpi costSummaryFromJson(Map<String, Object?> json) {
   int? opt(String key) => exactMinor(optional[key]);
   final inexact =
       costs == null ||
-      sales == null ||
-      contribution == null ||
+      (!salesUnknown &&
+          (sales == null || contribution == null || (tillCounted && till == null))) ||
       optional.entries.any((e) => e.value != null && opt(e.key) == null);
   final currency = r.stringOr('currency');
   return CostSummaryKpi(
@@ -317,6 +335,8 @@ CostSummaryKpi costSummaryFromJson(Map<String, Object?> json) {
     acquisitionsMinor: opt('acquisitions_minor'),
     netSalesMinor: sales,
     contributionMinor: contribution,
+    tillCounted: tillCounted,
+    tillNetSalesMinor: till,
     unresolvedLines: r.integer('unresolved_lines'),
     unqualifiedLines: r.integer('unqualified_lines'),
     bookDepreciationMinor: opt('book_depreciation_minor'),

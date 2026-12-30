@@ -27,7 +27,7 @@ class BankCandidatesPane extends StatelessWidget {
   final List<OpenInvoice> open;
 
   /// Opens the review with what was pressed, or with [ends] the ends that are no invoice; null while a decision is sent.
-  final void Function({String? proposed, SupplierRefund? credit, TillDeposit? deposit, bool ends})? onDecide;
+  final void Function({String? proposed, SupplierRefund? credit, TillDeposit? deposit, bool ends, bool cards})? onDecide;
 
   @override
   Widget build(BuildContext context) {
@@ -54,6 +54,16 @@ class BankCandidatesPane extends StatelessWidget {
             deposit: deposit,
             currency: item.line.currency,
             onChosen: decide == null ? null : () => decide(deposit: deposit),
+          ),
+        // The days of card sales that make exactly the movement; any other choice waits among the ends.
+        if (item.line.tillMoney.cards.exactly(item.line.leftBesideTillCents) case final days when days.isNotEmpty)
+          ListTile(
+            key: const ValueKey('bank-cards-suggested'),
+            leading: const Icon(Icons.credit_card),
+            title: Text(l10n.bankTillCardsTitle),
+            subtitle: Text(l10n.bankTillCardsFits),
+            trailing: Text(money(item.line.leftBesideTillCents)),
+            onTap: decide == null ? null : () => decide(cards: true),
           ),
         // Money in that pays no invoice: a customer's payment, a payout, set aside.
         if (item.line.status == BankLineStatus.open)

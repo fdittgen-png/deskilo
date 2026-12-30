@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Two sessions at once on the money of the till, against a real server: two movements for one deposit, and one paid-out
-# settled twice. The first holds its lock, the second waits and is refused. Usage as scripts/supplier_refund_race.sh.
+# Two sessions at once on the money of the till, against a real server: two movements for one deposit, two movements for the
+# card takings of one day, and one paid-out settled twice. The first holds its lock, the second waits and is refused. Usage as scripts/supplier_refund_race.sh.
 set -euo pipefail
 url=${1:?usage: till_money_race.sh DATABASE_URL}
 uid() { uuidgen | tr 'A-Z' 'a-z'; }
@@ -51,19 +51,31 @@ insert into public.bank_statements (workspace_id, format, account, currency, sou
 values (:'ws', 'camt053', 'FR7630006000011234567890189', 'EUR', repeat('5', 64), current_date - 9, current_date) returning id as st \gset
 insert into public.bank_statement_lines (statement_id, workspace_id, account, position, booking_date, value_date, amount_cents, currency, transaction_id, line_hash)
 select :'st', :'ws', 'FR7630006000011234567890189', n, current_date - 1, current_date - 1, 9759, 'EUR', 'T' || n, repeat(n::text, 64) from generate_series(1, 2) n;
+insert into public.bank_statement_lines (statement_id, workspace_id, account, position, booking_date, value_date, amount_cents, currency, transaction_id, line_hash)
+select :'st', :'ws', 'FR7630006000011234567890189', n, current_date - 1, current_date - 1, 4200, 'EUR', 'T' || n, repeat(n::text, 64) from generate_series(3, 4) n;
+insert into public.counter_receipts (workspace_id, state, kind, currency, number, frozen, total_minor, tax_minor, operation_id, finalized_at, till_session_id)
+values (:'ws', 'finalized', 'sale', 'EUR', 'R1', '{}', 4200, 700, (select o.id from public.counter_country_operations o order by o.id limit 1), now() - make_interval(days => 2), :'session') returning id as receipt \gset
+insert into public.counter_tenders (workspace_id, receipt_id, part, kind, amount_minor, provider_key, state, request_id)
+values (:'ws', :'receipt', 1, 'card', 4200, 'T-1', 'accepted', gen_random_uuid());
+select id as c1 from public.bank_statement_lines where statement_id = :'st' and position = 3 \gset
+select id as c2 from public.bank_statement_lines where statement_id = :'st' and position = 4 \gset
 select id as l1 from public.bank_statement_lines where statement_id = :'st' and position = 1 \gset
 select id as l2 from public.bank_statement_lines where statement_id = :'st' and position = 2 \gset
-\echo :ws :session :entry :l1 :l2
+\echo :ws :session :entry :l1 :l2 :c1 :c2
 SQL
 )
-read -r ws session entry l1 l2 <<<"$fixture"
-for v in "$ws" "$session" "$entry" "$l1" "$l2"; do
+read -r ws session entry l1 l2 c1 c2 <<<"$fixture"
+for v in "$ws" "$session" "$entry" "$l1" "$l2" "$c1" "$c2"; do
   [[ "$v" =~ ^[0-9a-f-]{36}$ ]] || { echo "::error::fixture incomplete: '$fixture'" >&2; exit 1; }
 done
 . "$(dirname "${BASH_SOURCE[0]}")/lib/race.sh"
 as_owner="select set_config('request.jwt.claims', '{\"sub\":\"$owner\",\"role\":\"authenticated\",\"aal\":\"aal2\"}', true); set local role authenticated;"
 # deposit LINE: that movement matched to the one deposit
 deposit() { echo "$as_owner select 'used' from (select public.match_bank_line_till_deposit_v1('$1', '$session', '$(uid)')) x;"; }
+# The day as both people see it, before either of them writes
+card_day=$(q "select public.till_cards_open('$ws')")
+# cards LINE: that movement matched to the card takings of the one day
+cards() { echo "$as_owner select 'used' from (select public.match_bank_line_till_cards_v1('$1', '$card_day', null, false, '$(uid)')) x;"; }
 # settle: the paid-out recorded for its bill
 settle() { echo "$as_owner select 'used' from (select public.till_bill_settle_v1('$entry', '$(uid)')) x;"; }
 # until_done MESSAGE COMMAND...: waits for the command to succeed, and fails the script when it never does
@@ -105,6 +117,8 @@ SQL
 
 race "$(deposit "$l1")" "$(deposit "$l2")" nothing_left
 expect "the deposit is answered once" "$(q "select count(*) || '/' || public.till_deposit_left('$session') from public.till_deposit_matches where session_id = '$session'")" "1/0"
+race "$(cards "$c1")" "$(cards "$c2")" changed
+expect "the card takings are paid once" "$(q "select count(*) || '/' || sum(amount_cents) from public.till_card_matches where workspace_id = '$ws'")" "1/4200"
 race "$(settle)" "$(settle)" already_recorded
 expect "the bill is paid once" "$(q "select count(*) || '/' || sum(p.amount_cents) from public.till_bill_payments b join public.outgoing_payments p on p.id = b.outgoing_payment_id where b.cash_entry_id = '$entry'")" "1/3500"
-echo "till money race: a deposit and a paid-out used by two sessions at once are used exactly once"
+echo "till money race: a deposit, the card takings of a day and a paid-out used by two sessions at once are used exactly once"

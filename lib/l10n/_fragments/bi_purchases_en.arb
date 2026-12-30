@@ -102,11 +102,11 @@
   "@biAssetsRegisterOff": {
     "description": "#2582 cost figures"
   },
-  "biContributionTitle": "Invoiced less recorded operating costs",
+  "biContributionTitle": "Sales less recorded operating costs",
   "@biContributionTitle": {
     "description": "#2582 cost figures"
   },
-  "biContributionDefinition": "The invoiced sales of the months, net of their tax (credit notes subtract), less the recorded operating costs of the same months.",
+  "biContributionDefinition": "What was sold in the months, net of tax (credit notes and corrections subtract), less the recorded operating costs of the same months.",
   "@biContributionDefinition": {
     "description": "#2582 cost figures"
   },
@@ -148,11 +148,11 @@
   "@biDepreciationIncomplete": {
     "description": "#2582 purchase analytics"
   },
-  "biAfterDepreciationTitle": "Invoiced less operating costs and depreciation",
+  "biAfterDepreciationTitle": "Sales less operating costs and depreciation",
   "@biAfterDepreciationTitle": {
     "description": "#2582 purchase analytics"
   },
-  "biAfterDepreciationDefinition": "Invoiced less recorded operating costs, less the book depreciation of the same months. Shown only when that depreciation is known.",
+  "biAfterDepreciationDefinition": "Sales less recorded operating costs, less the book depreciation of the same months. Shown only when that depreciation is known.",
   "@biAfterDepreciationDefinition": {
     "description": "#2582 purchase analytics"
   },

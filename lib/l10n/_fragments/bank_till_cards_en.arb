@@ -1,0 +1,160 @@
+{
+  "@@locale": "en",
+  "helpTopicCardSales": "Card sales of the till",
+  "@helpTopicCardSales": {
+    "description": "Topic of the help symbol on the page of the card sales of the till: the heading of its guide section"
+  },
+  "bankTillCardsTitle": "Card sales of the till",
+  "@bankTillCardsTitle": {
+    "description": "Title of the page that asks which days of card sales a bank movement paid."
+  },
+  "bankTillCardsBody": "Choose the days whose card sales the bank paid with this movement. Nothing is counted as income a second time.",
+  "@bankTillCardsBody": {
+    "description": "Explains on that page what choosing days does."
+  },
+  "bankTillCardsDay": "Card sales {till}, {day}",
+  "@bankTillCardsDay": {
+    "description": "One day of card sales at one till, in a list and as the status of a movement. till is the name of the till, day the business day.",
+    "placeholders": {
+      "till": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bankTillCardsDayOnly": "Card sales, {day}",
+  "@bankTillCardsDayOnly": {
+    "description": "One day of card sales made without a named till. day is the business day.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bankTillCardsRefunds": "More was given back than sold",
+  "@bankTillCardsRefunds": {
+    "description": "Below a day of card sales whose amount is below zero."
+  },
+  "bankTillCardsFits": "Suggested: these days fit the amount exactly",
+  "@bankTillCardsFits": {
+    "description": "Above the days that are chosen already because their sum is exactly the movement."
+  },
+  "bankTillCardsSum": "Chosen: {chosen} · Paid by the bank: {paid}",
+  "@bankTillCardsSum": {
+    "description": "The sum of the chosen days beside the amount of the movement. chosen and paid are amounts of money, already formatted.",
+    "placeholders": {
+      "chosen": {
+        "type": "String"
+      },
+      "paid": {
+        "type": "String"
+      }
+    }
+  },
+  "bankTillCardsShort": "The bank paid {amount} less. What is the difference?",
+  "@bankTillCardsShort": {
+    "description": "Asks what the difference is when the bank paid less than the chosen days. amount is an amount of money, already formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankTillCardsFee": "The bank kept {amount} as its charge",
+  "@bankTillCardsFee": {
+    "description": "First answer to that question. amount is an amount of money, already formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankTillCardsRest": "The rest of {amount} is still to come",
+  "@bankTillCardsRest": {
+    "description": "Second answer to that question: a later movement brings the difference. amount is an amount of money, already formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankTillCardsOver": "The bank paid {amount} more than these days. Choose a further day, or cancel and book the movement another way.",
+  "@bankTillCardsOver": {
+    "description": "Says that the bank paid more than the chosen days and what to do. amount is an amount of money, already formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankTillCardsMatch": "Mark these days as paid",
+  "@bankTillCardsMatch": {
+    "description": "Button: the bank paid the chosen days with this movement."
+  },
+  "bankTillCardsMatched": "The card sales are marked as paid.",
+  "@bankTillCardsMatched": {
+    "description": "Said once the days are closed with the movement."
+  },
+  "bankTillCardsCharge": "Charge of the bank",
+  "@bankTillCardsCharge": {
+    "description": "Row below the paid days: what the bank kept of the money."
+  },
+  "bankTillCardsTakeBack": "Take back",
+  "@bankTillCardsTakeBack": {
+    "description": "Button that takes back which days a movement paid."
+  },
+  "bankTillCardsTakeBackBody": "If you take this back, the movement and all its days are open again, and the charge is removed. The taking back stays on record.",
+  "@bankTillCardsTakeBackBody": {
+    "description": "Explains what taking back does."
+  },
+  "bankTillCardsTakenBack": "Taken back. The movement and its days are open again.",
+  "@bankTillCardsTakenBack": {
+    "description": "Said once the days of a movement are taken back."
+  },
+  "refusalTillCardsChanged": "These days changed meanwhile, or somebody already marked them as paid. Check the list and choose again.",
+  "@refusalTillCardsChanged": {
+    "description": "Refusal: the card sales of a chosen day changed, or somebody closed them."
+  },
+  "refusalTillCardsTooMuch": "The bank paid more than these days. Choose a further day, or book the movement another way.",
+  "@refusalTillCardsTooMuch": {
+    "description": "Refusal: the movement brought more than the chosen days."
+  },
+  "refusalTillCardsDifference": "The bank paid less than these days. Say whether the difference is its charge or is still to come.",
+  "@refusalTillCardsDifference": {
+    "description": "Refusal: the movement brought less and nobody said why."
+  },
+  "refusalTillCardsNoDays": "Choose at least one day of card sales.",
+  "@refusalTillCardsNoDays": {
+    "description": "Refusal: no day was chosen."
+  },
+  "refusalTillCardsNoCharges": "The category \"Bank charges\" is not in use. Take it into use in the cost categories, then try again.",
+  "@refusalTillCardsNoCharges": {
+    "description": "Refusal: the cost category for bank charges is not in use."
+  },
+  "refusalTillCardsCurrency": "The movement is in another currency than the till. Book it another way.",
+  "@refusalTillCardsCurrency": {
+    "description": "Refusal: the movement is in another currency than the tills."
+  },
+  "refusalTillCardsMoneyOut": "Money that left the account cannot pay card sales. Book this movement as a cost.",
+  "@refusalTillCardsMoneyOut": {
+    "description": "Refusal: money that left the account pays no card sales."
+  },
+  "refusalTillCardsClosedPeriod": "The movement is dated in a closed period of the books. This can only change once the owner reopens that period.",
+  "@refusalTillCardsClosedPeriod": {
+    "description": "Refusal: the bank movement is dated in a closed period."
+  },
+  "refusalTillCardsNotOpen": "Somebody already decided this movement. Open it again in the list to see what it became.",
+  "@refusalTillCardsNotOpen": {
+    "description": "Refusal: somebody else decided the movement meanwhile."
+  },
+  "refusalTillCardsSupplierRefund": "This movement is the refund of a supplier. Undo that first.",
+  "@refusalTillCardsSupplierRefund": {
+    "description": "Refusal: the movement is matched to the refund of a supplier."
+  },
+  "refusalTillCardsNothing": "This movement carries no card sales any more. Somebody may have taken them back already.",
+  "@refusalTillCardsNothing": {
+    "description": "Refusal: the movement carries no card sales any more."
+  }
+}

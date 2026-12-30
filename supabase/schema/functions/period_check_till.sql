@@ -47,6 +47,7 @@ begin
   if v_two is not null or v_transit is not null then
     p_section := p_section || jsonb_build_object('known', (p_section -> 'known') || coalesce(v_two, '[]') || coalesce(v_transit, '[]'));
   end if;
-  return p_section;
+  return p_section || jsonb_build_object('known', (p_section -> 'known')
+    || public.period_check_cards(p_workspace_id, p_issuer_site_id, v_unassigned, p_to));
 end;
 $function$

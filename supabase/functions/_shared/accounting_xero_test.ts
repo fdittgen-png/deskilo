@@ -652,3 +652,22 @@ Deno.test("the till's money at the bank and a bill paid from the drawer reach Xe
   assert(reason.includes("clearing:cash_deposit"), reason);
   assertEquals(bank.held.ManualJournals.length, 1);
 });
+
+/** What the bank paid for card sales at the till: the takings leave the card receipts; the charge is an entry of its own. */
+const cardTakings = posting("till_cards", "88888888-8888-4888-8888-888888888888", "Z801", "2026-03-16", [
+  line("bank", null, 42000, 0),
+  line("card_receipts", null, 0, 42000),
+]);
+
+Deno.test("card takings paid by the bank are refused in words where the bank is a bank account, as cash of a till is", async () => {
+  const bank = organisation();
+  const held = new Log();
+  const onBank: AccountingMap[] = [
+    ...matchedMaps.map((m) => m.key === "bank" ? { ...m, remoteCode: "090" } : m).filter((m) => m.key !== "card_receipts"),
+    { kind: "account", key: "card_receipts", remoteId: "", remoteCode: "096" },
+  ];
+  assertEquals((await run(bank, held, [cardTakings], { maps: onBank })).statuses, ["failed"]);
+  const reason = [...held.rows.values()][0].error;
+  assert(reason.includes("Enter this money in Xero by hand") && reason.includes("card_receipts"), reason);
+  assertEquals(writes(bank).length, 0);
+});

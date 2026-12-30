@@ -173,17 +173,24 @@ String _carriedLabel(
     ? _tillDepositLabel(l10n, line, money: money, date: date)
     : _supplierRefundLabel(l10n, line, money);
 
-/// Cash of a till: which closings, what is still free of the movement, and the income booked beside it.
+/// The card sales of [day] as every list names them: the till, where there is one, and the day.
+String bankCardDayName(AppLocalizations l10n, TillCardDay day, String Function(DateTime day) date) =>
+    day.till.isEmpty ? l10n.bankTillCardsDayOnly(date(day.day)) : l10n.bankTillCardsDay(day.till, date(day.day));
+
+/// Money of a till: the closings whose cash it is and the days of card sales it paid, what is still free of the movement, and the income booked beside it.
 String _tillDepositLabel(
   AppLocalizations l10n,
   StoredBankLine line, {
   required String Function(int cents)? money,
   required String Function(DateTime day)? date,
 }) => [
-  if (date == null)
-    l10n.bankTillDepositUndated
-  else
+  if (date == null) ...[
+    if (line.tillMoney.carriesCash) l10n.bankTillDepositUndated,
+    if (line.tillMoney.cards.carries) l10n.bankTillCardsTitle,
+  ] else ...[
     for (final d in line.tillMoney.deposits) l10n.bankTillDeposit(d.till, date(d.day)),
+    for (final d in line.tillMoney.cards.days) bankCardDayName(l10n, d, date),
+  ],
   for (final e in line.booked.entries) bankEntryName(l10n, e),
   if (line.leftBesideTillCents > 0 && money != null)
     l10n.bankLineLeftToMap(money(line.leftBesideTillCents), money(line.amountCents)),
