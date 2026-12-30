@@ -75,6 +75,10 @@ class ProjectEditorState {
   /// What a sale is of; empty for every other kind.
   final goods = ProjectGoods();
 
+  /// Whether the time is written down as work nobody is billed for: it then has no price. What was typed as one stays in its
+  /// field, for when this is taken back.
+  bool notBillable = false;
+
   /// The milestone the entry is for: at first the one of the event that becomes time.
   late final milestone = ProjectMilestonePick(request.event?.milestone);
   DateTime day;
@@ -227,6 +231,9 @@ class ProjectEditorState {
   /// Time and sales carry the customer's price; their supplier is optional.
   bool get sold => kind == ProjectKind.time || kind == ProjectKind.sale;
 
+  /// Whether the form asks for the price now.
+  bool get priced => sold && !notBillable;
+
   /// Every kind but a project and an event names a supplier.
   bool get supplied => kind != ProjectKind.project && kind != ProjectKind.event;
 
@@ -348,7 +355,7 @@ class ProjectEditorState {
     if (timed && readProjectMinutes(fields.text(ProjectField.minutes)) == null) {
       errors[ProjectField.minutes] = l10n.projectsTimeUnread;
     }
-    if (sold) check(ProjectField.sell, decimals: decimals);
+    if (priced) check(ProjectField.sell, decimals: decimals);
     if (counted) check(ProjectField.quantity, optional: true, decimals: _quantityDecimals);
     errors.addAll(_nobodyChosen(l10n, worker));
     if (costed) check(ProjectField.cost, optional: supplier == null, decimals: decimals);
@@ -374,6 +381,7 @@ class ProjectEditorState {
     final key = misplaced ? ProjectField.supply : projectFieldRefused(refusal?.field);
     if (refusal == null || key == null) return const {};
     if (key == ProjectField.worker && worker?.shown != true) return const {};
+    if (key == ProjectField.sell && !priced) return const {};
     final text = projectRefusalText(l10n, key, refusal, kind: kind, decimals: decimals);
     return text == null ? const {} : {key: text};
   }
@@ -423,7 +431,8 @@ class ProjectEditorState {
     atTime: start,
     minutes: timed ? readProjectMinutes(fields.text(ProjectField.minutes))! : 1,
     supplier: worker?.byMember ?? false ? null : supplier,
-    sell: _amount(ProjectField.sell),
+    sell: priced ? _amount(ProjectField.sell) : null,
+    billable: !notBillable,
     costNet: supplier == null ? null : _amount(ProjectField.cost),
     doer: worker?.doer,
     quantity: counted ? _amount(ProjectField.quantity) : null,
