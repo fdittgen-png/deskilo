@@ -16,7 +16,9 @@ AS $function$
                union all
                select y.matched_at, y.payment_ledger_id from public.invoice_matches y
                 where y.invoice_id = i.id and not exists (select 1 from public.invoice_match_payments x where x.invoice_id = i.id)) m
-         left join public.ledger_entries le on le.id = m.payment_ledger_id) paid
+         left join public.ledger_entries le on le.id = m.payment_ledger_id
+       union all
+       select a.completed_on from public.invoice_paid_answer(i.id) a where a.collected) paid
      where i.id = p_invoice_id and p.standard = 'receipt' and coalesce(i.legal_snapshot ->> 'vat_exigibility', 'payment') <> 'invoice'
        and paid.day > p_day and public.vat_rate_percent_at(p_rate_id, paid.day) <> p_percent)
 $function$

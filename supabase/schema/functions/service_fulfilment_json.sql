@@ -20,8 +20,9 @@ AS $function$
       from public.customer_quotes q where f.source_kind = 'quote' and q.id = f.source_id),
     'invoices', coalesce((select jsonb_agg(jsonb_build_object(
         'invoice_id', i.id, 'number', i.number, 'total_cents', i.total_cents, 'currency', i.currency,
-        'paid_cents', coalesce((select m.paid_cents from public.invoice_matches m
-                                 where m.invoice_id = i.id order by m.matched_at desc limit 1), 0),
+        'paid_cents', case when i.settled_by_invoice_id is not null then (select a.cents from public.invoice_paid_answer(i.id) a)
+                           else coalesce((select m.paid_cents from public.invoice_matches m
+                                 where m.invoice_id = i.id order by m.matched_at desc limit 1), 0) end,
         'corrections', coalesce((select jsonb_agg(jsonb_build_object(
             'invoice_id', c.id, 'number', c.number, 'total_cents', c.total_cents) order by c.issued_at)
           from public.invoices c where c.replaces_invoice_id = i.id), '[]'::jsonb))

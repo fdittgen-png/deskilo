@@ -6,14 +6,20 @@ CREATE OR REPLACE FUNCTION public.session_place_purchases_on_settlement()
  SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
+declare
+  v_id uuid;
 begin
   if tg_op in ('UPDATE', 'DELETE') then
-    perform public.session_place_purchases_follow(old.invoice_id);
+    for v_id in select x from public.invoices_collected_by(old.invoice_id) x loop
+      perform public.session_place_purchases_follow(v_id);
+    end loop;
   end if;
   if tg_op in ('INSERT', 'UPDATE') and (tg_op = 'INSERT' or new.invoice_id is distinct from old.invoice_id
                                         or new.status is distinct from old.status or new.paid_cents is distinct from old.paid_cents
                                         or new.writeoff_at is distinct from old.writeoff_at) then
-    perform public.session_place_purchases_follow(new.invoice_id);
+    for v_id in select x from public.invoices_collected_by(new.invoice_id) x loop
+      perform public.session_place_purchases_follow(v_id);
+    end loop;
   end if;
   return null;
 end;
