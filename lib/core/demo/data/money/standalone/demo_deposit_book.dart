@@ -4,8 +4,6 @@
 // it stands and is paid, what the final invoice takes off, and which document keeps which. The Demo's twin of the
 // server's quote_deposit_standing, quote_deposit_json, standalone_invoice_deposit_lines, deposit_deducted_by,
 // credit_note_lacks_deposit_line and credit_note_kept_by.
-import 'dart:math';
-
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
@@ -13,6 +11,7 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import '../../../../documents/deposit_wording.dart';
 import '../../../demo_workspace_context.dart';
 import '../../demo_line_prices.dart';
+import '../demo_invoice_standing.dart';
 import '../demo_payment_apply.dart';
 import 'demo_deposit_rate_pairs.dart';
 import 'demo_standalone_book.dart';
@@ -145,24 +144,21 @@ class DemoDepositBook {
     );
   }
 
-  /// What no confirmed payment covers of deposit [invoice] and nobody gave up; a payment that waits is still in it.
-  int _unpaidOf(Invoice invoice) {
-    final balance = demoInvoiceBalance(_b.money, invoice);
-    return max(0, balance.total - balance.paid - balance.givenUp);
-  }
-
   /// What the order says of its deposit [d], by the names of order_deposits_json on the server.
   Map<String, Object?> sayOfOrder(DemoAskedDeposit d) {
     final invoice = invoiceOf(d);
+    final standing = demoInvoiceStanding(_b.money, invoice);
     return {
       'invoice_id': invoice.id,
       'number': invoice.number,
       'amount_minor': invoice.totalCents,
       'vat_minor': vatOf(d.lines),
-      'due_minor': _unpaidOf(invoice),
-      'given_up_minor': demoInvoiceBalance(_b.money, invoice).givenUp,
+      // a payment that waits for its approval is still in what is due
+      'due_minor': standing.open,
+      'given_up_minor': standing.givenUp,
       'from_payment': d.paymentId != null,
       'asked_on': isoDay(d.askedOn),
+      'collective': ?demoCollectiveJson(standing),
     };
   }
 
@@ -174,8 +170,9 @@ class DemoDepositBook {
     final invoice = _invoice(d.invoiceId)!;
     final credited = invoice.totalCents - _left(invoice);
     final net = d.lines.fold(0, (sum, l) => sum + _sumsOf(l).net);
-    final due = _unpaidOf(invoice);
-    final givenUp = demoInvoiceBalance(money, invoice).givenUp;
+    final stands = demoInvoiceStanding(money, invoice);
+    // what waits and what was paid is read on the invoice that collects the money
+    final collects = stands.collector ?? invoice;
     return {
       'invoice_id': d.invoiceId,
       'number': invoice.number,
@@ -185,13 +182,13 @@ class DemoDepositBook {
       'vat_minor': d.amountCents - net,
       'currency': invoice.currency,
       'credited_minor': credited,
-      'due_minor': due,
-      'given_up_minor': givenUp,
-      'state': switch (due) {
-        <= 0 when givenUp > 0 => 'given_up',
+      'due_minor': stands.open,
+      'given_up_minor': stands.givenUp,
+      'state': switch (stands.open) {
+        <= 0 when stands.givenUp > 0 => 'given_up',
         <= 0 => 'paid',
-        _ when demoStillDue(money, invoice) <= 0 => 'awaiting_approval',
-        _ when due < d.amountCents - credited => 'partly',
+        _ when demoStillDue(money, collects) <= 0 => 'awaiting_approval',
+        _ when stands.open < d.amountCents - credited || stands.state == 'partly' => 'partly',
         _ => 'unpaid',
       },
       'asked_on': isoDay(d.askedOn),
@@ -199,12 +196,13 @@ class DemoDepositBook {
         final day? => isoDay(day),
         null => null,
       },
-      'paid_on': due > 0
+      'paid_on': stands.open > 0
           ? null
-          : switch (money.invoiceMatchesStore[d.invoiceId]?.matchedAt) {
+          : switch (money.invoiceMatchesStore[collects.id]?.matchedAt) {
               final day? => isoDay(day),
               null => null,
             },
+      'collective': ?demoCollectiveJson(stands),
     };
   }
 
@@ -255,7 +253,7 @@ class DemoDepositBook {
   ) {
     rateEdited.remove(draftId);
     final deposits = standingOf(orderId: finalOfOrder[draftId], quoteId: finalOf[draftId]);
-    if (deposits.any((d) => demoSettledCents(_b.money, invoiceOf(d)) < invoiceOf(d).totalCents)) {
+    if (deposits.any((d) => demoInvoiceStanding(_b.money, invoiceOf(d)).open > 0)) {
       return (lines: const [], missing: const ['deposit_unpaid']);
     }
     final off = <Map<String, Object?>>[];

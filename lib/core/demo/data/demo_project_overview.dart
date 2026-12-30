@@ -8,7 +8,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactDecima
 import '../../format/decimal_input.dart';
 import 'demo_money.dart';
 import 'demo_project_documents.dart' show DemoProjectBooks;
-import 'money/demo_payment_apply.dart' show demoStillDue;
+import 'money/demo_invoice_standing.dart' show demoProjectDue;
 import 'money/standalone/demo_standalone_domain.dart' show StandaloneInvoiceCommands;
 
 /// How far a time or a sale is, in the server's words.
@@ -151,15 +151,14 @@ Map<String, Object?> _costsOf(
   };
 }
 
-/// How the invoice [id] of [money] stands: voided, replaced by a settlement or credited in full it stands no longer.
+/// How the invoice [id] of [money] stands: voided or credited in full it stands no longer; in a collective invoice it does.
 _Issued _issued(DemoMoney money, String id) {
   final Invoice invoice = money.invoices.firstWhere((i) => i.id == id);
   final credits = money.invoices.where((c) => c.creditOfInvoiceId == id && !c.isVoided);
   final credited = credits.fold(0, (sum, c) => sum - c.totalCents);
   final stands = !invoice.isVoided &&
-      invoice.settledByInvoiceId == null &&
       (credits.isEmpty || credited < invoice.totalCents);
-  return (stands: stands, due: demoStillDue(money, invoice));
+  return (stands: stands, due: demoProjectDue(money, invoice));
 }
 
 /// The server's word for [spent] against [budget], both in minor units; null without a budget.

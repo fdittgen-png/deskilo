@@ -22,7 +22,9 @@ begin
     perform public.refuse('DKL17', '{"reason": "key_replaced"}'::jsonb, 'this signature was made with a key replaced since');
   end if;
   update public.counter_journal_entries
-     set signature = p_signature, signature_algo = 1, key_id = v_key, signed_at = now()
+     set signature = p_signature, signature_algo = 1, key_id = v_key, signed_at = now() -- real time: when it was signed
    where id = p_entry_id and signature = '';
+  -- signed now or by another run: it waits no longer
+  delete from public.counter_journal_tries where entry_id = p_entry_id;
 end;
 $function$

@@ -2,12 +2,15 @@
 //
 // Why the rest of a quote cannot be invoiced yet because of its deposit: the deposit invoice named, how its payment
 // stands, and for who may issue invoices the ways out.
+import 'dart:async';
+
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/list_detail_route.dart' show visitRecordOver;
 import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -20,6 +23,7 @@ import '../invoicing/credit_notes_off_seam.dart';
 import '../invoicing/invoice_credit_note_sheet.dart';
 import '../invoicing/invoice_payment_sheet.dart';
 import '../invoicing/invoicing_reads.dart' show paymentFormWaysProvider;
+import '../widgets/collective_invoice_line.dart';
 
 /// What [deposit] holds up on the sheet that invoices the rest, with the ways out.
 class QuoteDepositHold extends ConsumerWidget {
@@ -60,6 +64,13 @@ class QuoteDepositHold extends ConsumerWidget {
       spacing: AppSpacing.sm,
       children: [
         Text(_words(context, l10n)),
+        if (deposit.collective case final collective? when hold == DepositHold.unpaid)
+          CollectiveInvoiceLine(
+            collective: collective,
+            said: (number) => number == null ? l10n.depositInCollectiveUnnamed : l10n.depositInCollective(number),
+            keys: '$keys-deposit',
+            onOpen: enabled ? (page) => unawaited(_take(ref, () => visitRecordOver(context, page))) : null,
+          ),
         if (mayIssue && invoice != null && invoices != null) ...[
           if (_paymentMissing)
             OutlinedButton(
@@ -78,9 +89,10 @@ class QuoteDepositHold extends ConsumerWidget {
     );
   }
 
-  /// Whether a payment can be recorded: money is due that nobody has recorded yet.
+  /// Whether a payment can be recorded on the deposit invoice: money is due that nobody has recorded yet, and no collective
+  /// invoice takes it.
   bool get _paymentMissing =>
-      hold == DepositHold.unpaid && (deposit.state == QuoteDepositState.unpaid || deposit.state == QuoteDepositState.partly);
+      hold == DepositHold.unpaid && deposit.collective == null && (deposit.state == QuoteDepositState.unpaid || deposit.state == QuoteDepositState.partly);
 
   /// Whether cancelling the deposit invoice frees the rest; one that was paid meanwhile holds nothing up any more.
   bool get _cancelHelps => hold == DepositHold.exceeds || deposit.state != QuoteDepositState.paid;
@@ -95,6 +107,7 @@ class QuoteDepositHold extends ConsumerWidget {
     );
     return switch (deposit.state) {
       QuoteDepositState.unpaid => l10n.depositHoldUnpaid(deposit.number, due),
+      QuoteDepositState.partly when !deposit.amountsKnown => l10n.depositHoldCheckAgain(deposit.number),
       QuoteDepositState.partly => l10n.depositHoldPartly(deposit.number, due),
       QuoteDepositState.awaitingApproval => l10n.depositHoldAwaiting(deposit.number),
       // paid between the check and this reading, or a word of a newer server

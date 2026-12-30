@@ -12,5 +12,18 @@
   "creditRefusedDepositLine": "Esta factura descuenta un anticipo. Abone todo lo que se devolvió en una sola rectificativa, junto con todas las líneas del anticipo. Si una rectificativa anterior ya agotó la factura, anule primero esa y hágala de nuevo con esas líneas.",
   "creditRefusedDepositDeducted": "La factura {number} descuenta este anticipo. Abone primero la factura {number} y después esta.",
   "invoiceVoidDepositDeducted": "La factura {number} descuenta este anticipo, así que esta no puede marcarse como errónea. Abone primero la factura {number}.",
-  "invoiceVoidCreditKept": "{number} cuenta con esta rectificativa, así que no puede marcarse como errónea."
+  "invoiceVoidCreditKept": "{number} cuenta con esta rectificativa, así que no puede marcarse como errónea.",
+  "depositInCollective": "Esta factura de anticipo está en la factura agrupada {number}. El pago se pide y se registra allí.",
+  "@depositInCollective": {
+    "description": "beside a deposit of a quote or an order: its invoice was taken into a collective invoice, whose number is a reference and arrives as printed; the button below opens it",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "depositInCollectiveUnnamed": "Esta factura de anticipo está en una factura agrupada. El pago se pide y se registra allí.",
+  "@depositInCollectiveUnnamed": {
+    "description": "the same for a reader who may not open the collective invoice, or when its number is unknown"
+  }
 }
