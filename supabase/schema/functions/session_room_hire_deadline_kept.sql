@@ -8,7 +8,7 @@ CREATE OR REPLACE FUNCTION public.session_room_hire_deadline_kept(p_r session_ro
 AS $function$
   select coalesce(p_r.hire_deadline_kept,
                   (select h.cancel_until from public.session_room_hires h
-                    where h.reservation_id = p_r.id and h.superseded_at is null and h.cancel_until < now()
+                    where h.reservation_id = p_r.id and h.superseded_at is null and h.cancel_until < public.business_now(h.workspace_id)
                       and p_r.state = 'reserved'))
    where public.session_room_hire_by_practitioner(p_r.workspace_id, p_r.practitioner_id, p_me)
 $function$

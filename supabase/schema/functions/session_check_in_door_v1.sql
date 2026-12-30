@@ -29,8 +29,8 @@ begin
   select b.id into v_booking from public.session_bookings b join public.sessions s on s.id = b.session_id
    where b.workspace_id = p_workspace_id and b.member_id = v_member
      and b.state in ('booked', 'held', 'no_show', 'attended') and s.state = 'scheduled'
-     and now() between s.starts_at - v_opens and s.ends_at + v_closes
-   order by (b.state = 'attended'), abs(extract(epoch from (s.starts_at - now()))), s.id
+     and public.business_now(p_workspace_id) between s.starts_at - v_opens and s.ends_at + v_closes
+   order by (b.state = 'attended'), abs(extract(epoch from (s.starts_at - public.business_now(p_workspace_id)))), s.id
    limit 1;
   if v_booking is null then
     perform public.refuse('DKO14', '{"reason": "no_booking"}'::jsonb, 'no place booked in a session now');

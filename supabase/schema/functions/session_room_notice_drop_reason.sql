@@ -23,6 +23,6 @@ begin
                   where p.workspace_id = v_r.workspace_id and p.id = v_r.practitioner_id and p.member_id = p_n.member_id) then
     return 'no_recipient';
   end if;
-  return case when v_r.ends_at <= now() then 'lapsed' end;
+  return case when v_r.ends_at <= public.business_now(p_n.workspace_id) then 'lapsed' end;
 end;
 $function$

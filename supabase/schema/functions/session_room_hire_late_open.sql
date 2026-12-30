@@ -11,6 +11,6 @@ begin
   return exists (
     select 1 from public.session_room_hires h join public.session_practitioners p on p.id = h.practitioner_id
      where h.reservation_id = p_reservation_id and h.superseded_at is null and p.member_id = p_me
-       and h.starts_at > now() and public.session_room_hire_on(h.workspace_id));
+       and h.starts_at > public.business_now(h.workspace_id) and public.session_room_hire_on(h.workspace_id));
 end;
 $function$

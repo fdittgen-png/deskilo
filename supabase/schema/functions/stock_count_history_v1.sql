@@ -11,7 +11,7 @@ begin
   return coalesce((
     select jsonb_agg(jsonb_build_object('item_id', h.item_id, 'location_id', h.location_id, 'last_counted_at', h.last_at,
       'counts', h.n, 'exact', h.exact) order by h.item_id, h.location_id)
-      from (select c.item_id, c.location_id, max(c.created_datetime) as last_at, count(*) as n,
+      from (select c.item_id, c.location_id, max(coalesce(c.happened_at, c.created_datetime)) as last_at, count(*) as n,
                    count(*) filter (where c.observed_quantity = c.baseline_quantity) as exact
               from public.stock_counts c
              where c.workspace_id = p_workspace_id and c.state <> 'cancelled'

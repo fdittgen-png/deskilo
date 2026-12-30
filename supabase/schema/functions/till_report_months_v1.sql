@@ -22,7 +22,7 @@ begin
         from sold s where s.at is not null
     ), days as (
       select (s.at at time zone v_tz)::date as day from sold s where s.at is not null
-      union select (f.created_datetime at time zone v_tz)::date from public.counter_refunds f where f.workspace_id = p_workspace_id
+      union select (coalesce(f.happened_at, f.created_datetime) at time zone v_tz)::date from public.counter_refunds f where f.workspace_id = p_workspace_id
     )
     select jsonb_agg(m.first order by m.first desc)
       from (select distinct date_trunc('month', d.day)::date as first from days d where not public.till_day_undeclared(p_workspace_id, d.day)) m), '[]'::jsonb);

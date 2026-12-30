@@ -26,7 +26,7 @@ begin
       'this request was already answered or withdrawn');
   end if;
   update public.session_join_requests
-     set state = 'withdrawn', decided_at = now(),
+     set state = 'withdrawn', decided_at = public.business_now(p_workspace_id),
          decided_by = (select m.id from public.members m
                         where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active')
    where id = v_r.id

@@ -21,7 +21,7 @@ AS $function$
   ), ran as materialized (
     -- the days a session can hold entries of
     select s.id, s.day_close_id, least((s.opened_at at time zone p_tz)::date, c.business_date) as first_day,
-           greatest((c.created_datetime at time zone p_tz)::date, c.business_date) as last_day, c.created_datetime as closed_at
+           greatest((coalesce(c.happened_at, c.created_datetime) at time zone p_tz)::date, c.business_date) as last_day, coalesce(c.happened_at, c.created_datetime) as closed_at
       from public.counter_till_sessions s join public.counter_day_closes c on c.workspace_id = s.workspace_id and c.id = s.day_close_id
      where s.workspace_id = p_workspace_id
   ), closes as materialized (
@@ -46,6 +46,6 @@ AS $function$
     left join public.counter_day_closes c on c.workspace_id = r.workspace_id and c.id = s.day_close_id
     cross join lateral (select (r.finalized_at at time zone p_tz)::date as day,
                                ((coalesce(o.finalized_at, r.finalized_at) at time zone p_tz)::date + 1)::timestamp at time zone p_tz as over) d
-    cross join lateral (select case when s.id is not null then c.created_datetime when d.over <= public.business_now(p_workspace_id) then d.over end as at) f
+    cross join lateral (select case when s.id is not null then coalesce(c.happened_at, c.created_datetime) when d.over <= public.business_now(p_workspace_id) then d.over end as at) f
    where r.kind in ('sale', 'correction');
 $function$

@@ -18,12 +18,12 @@ begin
   select r.rules ->> 'late_cost' into v_late_cost from public.session_course_series c
     join public.session_rule_versions r on r.workspace_id = c.workspace_id and r.service_id = c.service_id
    where c.id = v_e.course_series_id and r.version = v_e.rule_version;
-  v_late := p_side = 'person' and coalesce(now() > v_e.cancel_deadline, false);
+  v_late := p_side = 'person' and coalesce(public.business_now(v_e.workspace_id) > v_e.cancel_deadline, false);
   update public.session_enrolments
-     set state = 'cancelled', cancelled_at = now(), cancelled_side = p_side, cancelled_late = v_late,
+     set state = 'cancelled', cancelled_at = public.business_now(v_e.workspace_id), cancelled_side = p_side, cancelled_late = v_late,
          cancelled_by = (select m.id from public.members m where m.workspace_id = v_e.workspace_id and m.user_id = auth.uid()),
          price_kept = p_side = 'person' and v_e.price_minor is not null
-           and (now() >= v_e.first_starts_at or (v_late and coalesce(v_late_cost, 'credit') <> 'nothing'))
+           and (public.business_now(v_e.workspace_id) >= v_e.first_starts_at or (v_late and coalesce(v_late_cost, 'credit') <> 'nothing'))
    where id = v_e.id
   returning * into v_e;
   if not v_e.price_kept then

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# A collective invoice paid from two connections at the same moment. pgTAP 1539 runs in one transaction and cannot show it; here each
+# A collective invoice paid from two connections at the same moment. pgTAP 1541 runs in one transaction and cannot show it; here each
 # side is its own psql process on CI's disposable database.
 #   (L) the collective invoice is paid and the transaction stays open; the hold of an appointment in it ends meanwhile. The run that
 #       ends holds WAITS, then finds the deposit paid: the appointment is confirmed, nothing is credited;

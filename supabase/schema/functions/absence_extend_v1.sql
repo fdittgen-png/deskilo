@@ -23,11 +23,11 @@ begin
   perform public.session_timetable_lock(p_workspace_id);
   select * into a from public.member_absences x where x.id = a.id for update;
   if a.state = 'in_force' then
-    if p_until is null or p_until <= (now() at time zone v_zone)::date then
+    if p_until is null or p_until <= (public.business_now(p_workspace_id) at time zone v_zone)::date then
       perform public.refuse('DKO19', '{"reason": "earlier"}'::jsonb, 'the next look is on a day to come');
     end if;
     update public.member_absences set review_on = p_until where id = a.id;
-  elsif a.state = 'approved' and a.ends_at > now() then
+  elsif a.state = 'approved' and a.ends_at > public.business_now(p_workspace_id) then
     if v_end is null or v_end <= a.ends_at then
       perform public.refuse('DKO19', '{"reason": "earlier"}'::jsonb, 'a longer absence ends later');
     end if;

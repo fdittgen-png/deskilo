@@ -41,7 +41,7 @@ begin
       a.starts_at := v_middle;
     end if;
   end if;
-  if a.ends_at <= now() then
+  if a.ends_at <= public.business_now(p_workspace_id) then
     perform public.refuse('DKO19', '{"reason": "past"}'::jsonb, 'this time is over');
   end if;
   insert into public.member_absences (workspace_id, member_id, kind, state, starts_at, ends_at, first_day, last_day, asked_by)

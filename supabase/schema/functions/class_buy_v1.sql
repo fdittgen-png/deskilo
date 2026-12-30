@@ -107,7 +107,7 @@ begin
   v_wait := (public.session_rule_setting(p_workspace, 'sessions.class_rehold_cooldown_minutes') #>> '{}')::int;
   if v_wait > 0 and exists (select 1 from public.session_place_purchases pp join public.session_bookings b on b.id = pp.booking_id
                              where pp.workspace_id = p_workspace and pp.state = 'lapsed' and b.member_id = v_who.id
-                               and pp.lapsed_at > now() - make_interval(mins => v_wait)) then
+                               and pp.lapsed_at > public.business_now(p_workspace) - make_interval(mins => v_wait)) then
     perform public.refuse('DKO08', jsonb_build_object('reason', 'purchase_cooldown', 'minutes', v_wait),
                           'this person let a held place go a moment ago');
   end if;
@@ -174,13 +174,13 @@ begin
       'billing_access:' || p_workspace::text || ':' || v_who.id::text || ':' || actor::text, 0));
     insert into public.billing_access_grants (workspace_id, financial_subject_id, request_id, inviter_user_id,
                                               principal_user_id, accepted_at)
-    select p_workspace, v_who.id, gen_random_uuid(), actor, actor, now()
+    select p_workspace, v_who.id, gen_random_uuid(), actor, actor, now() -- real time: a link of access
      where not exists (select 1 from public.billing_access_grants g
                         where g.workspace_id = p_workspace and g.financial_subject_id = v_who.id
                           and g.principal_user_id = actor and g.revoked_at is null);
   end if;
   -- held until the hold time ends, at most until the class starts
-  v_hold := least(now() + make_interval(mins => (public.session_rule_setting(p_workspace, 'sessions.appointment_hold_minutes')
+  v_hold := least(public.business_now(p_workspace) + make_interval(mins => (public.session_rule_setting(p_workspace, 'sessions.appointment_hold_minutes')
                                                  #>> '{}')::int), v_s.starts_at);
   v_b := public.session_book_core(p_workspace, v_s.id, v_who.id, false, false, v_hold);
   -- the sale's invoice is issued on the buyer's action, its issuer the buyer: nothing here waits on a payment provider,

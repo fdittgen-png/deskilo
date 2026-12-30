@@ -24,11 +24,15 @@ declare
   v_code text;
   v_message text;
   v_tries jsonb;
+  v_minutes jsonb := '{}';
+  v_from timestamptz;
+  v_detail text;
 begin
   perform public.workspace_clock_hold(p_workspace_id);
   select * into c from public.workspace_clocks w where w.workspace_id = p_workspace_id for update;
   if c.chosen_at is null or public.workspace_clock_days_open(c) = 0 then return; end if;
   v_day := (c.stands_at at time zone v_zone)::date + 1;
+  v_from := coalesce(c.jobs_at, c.stands_at);
   if c.arrived then
     -- It runs on and passed midnight: the new day begins at its midnight, reached at the real moment that belongs to it.
     v_stands := v_day::timestamp at time zone v_zone;
@@ -40,7 +44,7 @@ begin
     v_arrived := false;
   end if;
   begin
-    update public.workspace_clocks w set stands_at = v_stands, moved_at = v_moved, arrived = v_arrived where w.workspace_id = p_workspace_id;
+    update public.workspace_clocks w set stands_at = v_stands, moved_at = v_moved, arrived = v_arrived, jobs_at = date_trunc('minute', v_stands) where w.workspace_id = p_workspace_id;
     -- As at night: the jobs run for nobody. Who pressed the button is not the one who issues.
     perform set_config('request.jwt.claims', '', true), set_config('request.jwt.claim.sub', '', true);
     for v_job in
@@ -52,7 +56,10 @@ begin
       -- The moment this job has on that day of the business; nothing is dated after the moment the business then stands on.
       select x.at into v_at from (select ((v_day + n) + v_job.at_utc) at time zone 'UTC' as at from generate_series(-1, 1) n) x
        where (x.at at time zone v_zone)::date = v_day order by x.at limit 1;
-      v_at := least(coalesce(v_at, v_stands), v_stands) + v_job.place * make_interval(secs => 0.001);
+      v_at := least(coalesce(v_at, v_stands), v_stands);
+      v_minutes := public.business_minutes_run(p_workspace_id, v_from, v_at, true, v_minutes);
+      v_from := greatest(v_from, v_at);
+      v_at := v_at + v_job.place * make_interval(secs => 0.001);
       perform public.business_clock_remember(p_workspace_id, v_at);
       v_started := clock_timestamp();
       v_row := null;
@@ -62,10 +69,23 @@ begin
       v_row.made := v_made; v_row.outcome := 'done'; v_row.finished_at := clock_timestamp();
       v_ran := v_ran || v_row;
     end loop;
+    v_minutes := public.business_minutes_run(p_workspace_id, v_from, v_stands, true, v_minutes);
+    -- a job by the minute or the hour has one line for the day, when it had something to do
+    for v_job in select o.job, o.place, (v_minutes ->> o.job)::integer as made from public.business_minute_jobs() o where v_minutes ? o.job order by o.place loop
+      v_row := null;
+      v_row.workspace_id := p_workspace_id; v_row.day := v_day; v_row.job := v_job.job; v_row.place := 10 + v_job.place; v_row.made := v_job.made;
+      v_row.business_at := v_stands; v_row.started_at := v_moved; v_row.outcome := 'done';
+      v_row.finished_at := clock_timestamp(); -- real time: when the run was through with it
+      v_ran := v_ran || v_row;
+    end loop;
   exception when others then
     -- Another run was met, or the server ends: nothing is said about the day, the next call makes it.
     if public.billing_run_collided(sqlstate) or public.maintenance_run_ends(sqlstate) then raise; end if;
-    get stacked diagnostics v_code = returned_sqlstate, v_message = message_text;
+    get stacked diagnostics v_code = returned_sqlstate, v_message = message_text, v_detail = pg_exception_detail;
+    if v_code = 'DKT06' and v_detail like '{%' and v_detail::jsonb ? 'job' then
+      v_row := null; v_row.workspace_id := p_workspace_id; v_row.day := v_day; v_row.job := v_detail::jsonb ->> 'job'; v_row.place := 10 + (v_detail::jsonb ->> 'place')::integer;
+      v_row.business_at := (v_detail::jsonb ->> 'at')::timestamptz; v_row.started_at := v_moved; v_code := v_detail::jsonb ->> 'code';
+    end if;
     for i in 1 .. cardinality(v_ran) loop v_ran[i].outcome := 'taken_back'; end loop;
     if v_row.job is null then v_row.workspace_id := p_workspace_id; v_row.day := v_day; v_row.job := 'day'; v_row.place := 0;
       v_row.business_at := v_stands; v_row.started_at := v_moved; end if;

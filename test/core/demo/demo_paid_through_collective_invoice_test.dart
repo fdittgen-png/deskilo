@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// What is paid through a collective invoice counts as paid in the Demo, by the answers of the server (pgTAP 1537): an appointment
+// What is paid through a collective invoice counts as paid in the Demo, by the answers of the server (pgTAP 1541): an appointment
 // with a deposit is booked and a pass counts once the collective invoice is paid whole, a part of it changes nothing, a rest that was
 // given up counts for a pass and never for an appointment, and a payment that is taken back is gone for each invoice in it.
 import 'package:deskilo/core/demo/data/decision_effects.dart';

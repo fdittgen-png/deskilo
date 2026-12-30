@@ -16,7 +16,7 @@ declare
   v_issuer_name text;
   v_number text;
   v_id uuid := gen_random_uuid();
-  v_issued timestamptz := now();
+  v_issued timestamptz := public.business_now(p_deposit.workspace_id);
   v_signature text;
   v_amount bigint := p_deposit.amount_minor;
 begin

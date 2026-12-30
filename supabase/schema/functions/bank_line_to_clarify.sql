@@ -6,7 +6,7 @@ CREATE OR REPLACE FUNCTION public.bank_line_to_clarify(l bank_statement_lines)
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  select jsonb_build_object('note', c.note, 'day', public.book_local_day(c.workspace_id, c.created_datetime),
+  select jsonb_build_object('note', c.note, 'day', public.book_local_day(c.workspace_id, coalesce(c.happened_at, c.created_datetime)),
                             'by', public.bank_line_by_name(c.actor_member_id))
     from public.bank_line_closures c
    where c.id = l.clarify_id and l.state = 'open' and public.bank_line_left_cents(l) > 0;

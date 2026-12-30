@@ -18,7 +18,7 @@ begin
             'join_request_id', p_r.id, 'session_id', p_r.session_id, 'course_series_id', p_r.course_series_id,
             'service', (select v.name from public.services v where v.workspace_id = p_r.workspace_id and v.id = v_s.service_id),
             'starts_at', v_s.starts_at, 'state', p_r.state, 'outcome', p_r.outcome, 'reason', p_r.decline_reason)),
-          case p_r.state when 'accepted' then 'confirmed' when 'declined' then 'rejected' else 'expired' end, now())
+          case p_r.state when 'accepted' then 'confirmed' when 'declined' then 'rejected' else 'expired' end, public.business_now(p_r.workspace_id))
   returning id into v_event;
   insert into public.event_decisions (event_id, member_id, decision, decided_by_system)
   values (v_event, p_decider, case when p_r.state = 'accepted' then 'accept' else 'reject' end, p_decider is null);

@@ -29,7 +29,7 @@ begin
       cross join lateral (select public.session_engagements_in_force(s.workspace_id, l.practitioner_id, s.service_id,
                                    (s.starts_at at time zone w.timezone)::date) as in_force) f
       left join public.session_practitioner_engagements held on held.id = l.engagement_id
-     where s.workspace_id = p_workspace_id and s.starts_at > now() and s.state in ('draft', 'scheduled', 'held_for_payment')
+     where s.workspace_id = p_workspace_id and s.starts_at > public.business_now(p_workspace_id) and s.state in ('draft', 'scheduled', 'held_for_payment')
        -- a practitioner who has stated how they work: one kept from before with "not stated" alone waits for nothing
        and exists (select 1 from public.session_practitioner_engagements st
                     where st.practitioner_id = l.practitioner_id and st.kind <> 'unstated')

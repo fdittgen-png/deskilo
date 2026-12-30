@@ -175,7 +175,7 @@ begin
     return;
   end if;
   select * into v_a from public.invoice_paid_answer(p_invoice_id);
-  if v_pp.state = 'held' and v_pp.hold_until > now() -- real time: the hold is written and ended by the server's clock, and all three move together
+  if v_pp.state = 'held' and v_pp.hold_until > public.business_now(v_pp.workspace_id)
      and (v_a.whole or v_a.given_up) then
     select * into v_b from public.session_bookings b where b.id = v_pp.booking_id and b.state = 'held' for update;
     if v_b.id is not null then
@@ -373,8 +373,8 @@ begin
                  and case when e.product ->> 'validity_days' is null then e.valid_until
                           else coalesce(a.completed_on + (e.product ->> 'validity_days')::int - 1, e.valid_until) end
                      < public.workspace_today(i.workspace_id)) as pass,
-             exists (select 1 from public.session_deposits d where d.invoice_id = i.id and d.state = 'held' and d.hold_until > now())
-               or exists (select 1 from public.session_place_purchases d where d.invoice_id = i.id and d.state = 'held' and d.hold_until > now()) as place
+             exists (select 1 from public.session_deposits d where d.invoice_id = i.id and d.state = 'held' and d.hold_until > public.business_now(i.workspace_id))
+               or exists (select 1 from public.session_place_purchases d where d.invoice_id = i.id and d.state = 'held' and d.hold_until > public.business_now(i.workspace_id)) as place
         from public.invoices i cross join lateral public.invoice_paid_answer(i.id) a
        where i.settled_by_invoice_id is not null and (a.whole or a.given_up)
          and (exists (select 1 from public.session_entitlements e where e.source_invoice_id = i.id)
@@ -409,4 +409,4 @@ begin
 end
 $do$;
 
-select public.set_deskilo_schema_version(1539);
+select public.set_deskilo_schema_version(1541);

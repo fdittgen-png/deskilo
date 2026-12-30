@@ -32,7 +32,7 @@ begin
       cross join lateral (select x.* from public.session_join_request_sessions(r) x limit 1) s
      where r.workspace_id = p_workspace_id
        and (p_session_id is null or s.id = p_session_id or r.session_id = p_session_id)
-       and case when p_mine then (r.member_id = v_me or r.requested_by = v_me) and s.starts_at > now()
+       and case when p_mine then (r.member_id = v_me or r.requested_by = v_me) and s.starts_at > public.business_now(p_workspace_id)
                 else r.state = 'requested' and public.session_join_decider(r) end), '[]'::jsonb);
 end;
 $function$

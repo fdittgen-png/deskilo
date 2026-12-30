@@ -99,13 +99,13 @@ begin
                         where rc.ledger_reversal_id = le.id
                           and public.reservation_charge_month_invoice(rc, p_cutoff) is null)
        and not exists (select 1 from public.ledger_credit_moves cm
-                        where cm.from_credit_id = le.id and cm.created_datetime < p_cutoff)
+                        where cm.from_credit_id = le.id and cm.moved_at < p_cutoff)
        and not exists (select 1 from public.ledger_credit_moves cm
-                        where cm.reversal_ledger_id = le.id and cm.created_datetime < p_cutoff)
+                        where cm.reversal_ledger_id = le.id and cm.moved_at < p_cutoff)
        and not exists (select 1 from public.counter_payment_reversals pr
                         where pr.payment_ledger_id = le.id and pr.reversed_at < p_cutoff)
        and not exists (select 1 from public.bank_line_payment_reversals br
-                        where br.payment_ledger_id = le.id and br.created_datetime < p_cutoff)
+                        where br.payment_ledger_id = le.id and coalesce(br.happened_at, br.created_datetime) < p_cutoff)
        and not exists (select 1 from public.invoices i
                         where le.allocation_mode = 'legacy' and i.workspace_id = p_workspace_id and i.member_id = le.member_id
                           and i.period = le.period and i.issued_at > le.created_at

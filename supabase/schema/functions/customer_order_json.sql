@@ -27,7 +27,7 @@ AS $function$
     -- a confirmed order whose amendment is open: the confirmed revision still holds, the change waits
     'has_open_change', o.status = 'confirmed' and exists (
       select 1 from public.customer_order_revisions d where d.order_id = o.id and d.status = 'draft'),
-    'created_at', o.created_datetime,
+    'created_at', coalesce(o.happened_at, o.created_datetime),
     'revisions', coalesce((select jsonb_agg(jsonb_build_object(
         'revision', r.revision, 'status', r.status, 'draft_version', r.draft_version,
         'ordered_on', r.ordered_on, 'requested_on', r.requested_on,

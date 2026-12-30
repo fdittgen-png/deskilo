@@ -27,7 +27,7 @@ begin
   if v_s.state <> 'scheduled' then
     perform public.refuse('DKO14', '{"reason": "closed"}'::jsonb, 'the attendance of this session is closed');
   end if;
-  if now() < v_s.starts_at then
+  if public.business_now(p_workspace_id) < v_s.starts_at then
     perform public.refuse('DKO14', '{"reason": "too_early"}'::jsonb, 'nobody is marked absent before the start');
   end if;
   v_state := case when p_came then 'booked' else 'no_show' end;

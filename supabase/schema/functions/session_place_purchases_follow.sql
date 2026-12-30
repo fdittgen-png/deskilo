@@ -16,7 +16,7 @@ begin
     return;
   end if;
   select * into v_a from public.invoice_paid_answer(p_invoice_id);
-  if v_pp.state = 'held' and v_pp.hold_until > now() -- real time: the hold is written and ended by the server's clock, and all three move together
+  if v_pp.state = 'held' and v_pp.hold_until > public.business_now(v_pp.workspace_id)
      and (v_a.whole or v_a.given_up) then
     select * into v_b from public.session_bookings b where b.id = v_pp.booking_id and b.state = 'held' for update;
     if v_b.id is not null then

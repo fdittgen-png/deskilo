@@ -23,7 +23,7 @@ begin
   -- all sessions first, in one order: two enrolments into one course wait for each other at its first session
   select array_agg(l.id order by l.starts_at, l.id) into v_ids
     from (select s.id, s.starts_at from public.sessions s
-           where s.workspace_id = p_workspace_id and s.course_series_id = v_c.id and s.state = 'scheduled' and s.starts_at > now()
+           where s.workspace_id = p_workspace_id and s.course_series_id = v_c.id and s.state = 'scheduled' and s.starts_at > public.business_now(p_workspace_id)
            order by s.starts_at, s.id for update) l;
   if v_ids is null then
     perform public.refuse('DKO08', '{"reason": "not_bookable"}'::jsonb, 'this course has no session to book');
@@ -48,15 +48,15 @@ begin
   -- the booking window is that of the first session to come: judged on each, a long course could never be booked
   select * into v_first from public.sessions s where s.id = v_ids[1];
   v_version := public.session_rule_version(p_workspace_id, v_c.service_id);
-  if now() < v_first.starts_at - make_interval(days => (v_version.rules ->> 'opens_days')::int) then
+  if public.business_now(p_workspace_id) < v_first.starts_at - make_interval(days => (v_version.rules ->> 'opens_days')::int) then
     perform public.refuse('DKO08', jsonb_build_object('reason', 'not_open',
       'opens_at', v_first.starts_at - make_interval(days => (v_version.rules ->> 'opens_days')::int)), 'booking is not open yet');
   end if;
-  if now() >= v_first.starts_at - make_interval(mins => (v_version.rules ->> 'closes_minutes')::int) then
+  if public.business_now(p_workspace_id) >= v_first.starts_at - make_interval(mins => (v_version.rules ->> 'closes_minutes')::int) then
     perform public.refuse('DKO08', '{"reason": "closed"}'::jsonb, 'booking this course is closed');
   end if;
   -- an enrolment with no place left holds nothing and ends here
-  update public.session_enrolments e set state = 'cancelled', cancelled_at = now(), cancelled_late = false, price_kept = false
+  update public.session_enrolments e set state = 'cancelled', cancelled_at = public.business_now(p_workspace_id), cancelled_late = false, price_kept = false
    where e.workspace_id = p_workspace_id and e.course_series_id = v_c.id and e.member_id = p_member_id and e.state = 'active';
   insert into public.session_enrolments (workspace_id, course_series_id, member_id, price_minor, currency, rule_version,
                                          first_starts_at, cancel_deadline)
@@ -82,12 +82,12 @@ begin
       -- waiting is given up for the place that is free
       if v_b.id is not null then
         update public.session_bookings
-           set state = 'cancelled', waiting_position = null, cancelled_at = now(), cancelled_late = false, cancelled_side = 'person'
+           set state = 'cancelled', waiting_position = null, cancelled_at = public.business_now(p_workspace_id), cancelled_late = false, cancelled_side = 'person'
          where id = v_b.id;
       end if;
       v_b := public.session_book_core(p_workspace_id, v_id, p_member_id, false);
     elsif v_b.state = 'offered' then
-      if now() > v_b.offered_until then
+      if public.business_now(p_workspace_id) > v_b.offered_until then
         perform public.refuse('DKO08', jsonb_build_object('reason', 'offer_expired', 'starts_at',
           (select s.starts_at from public.sessions s where s.id = v_id)), 'the place held for this person has gone');
       end if;
