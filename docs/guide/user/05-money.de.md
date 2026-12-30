@@ -1055,7 +1055,7 @@ Die Bank Ihres Kartengeräts zahlt die Kartenumsätze einige Tage später aus, o
 4. Hat die Bank weniger bezahlt, sagen Sie, was die Differenz ist. **Die Bank hat 4,37 € als Gebühr behalten** bucht sie als **Bankspesen**. **Der Rest von 4,37 € kommt noch** lässt sie am letzten Tag offen, für eine spätere Bewegung.
 5. Tippen Sie auf **Diese Tage als bezahlt markieren**.
 
-<!-- image: user-money-bank-cards -->
+<p><img src="images/user-money-bank-cards--f.de.jpg" width="280"></p>
 
 **Gut zu wissen**
 

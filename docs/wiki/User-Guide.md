@@ -3750,7 +3750,7 @@ The bank of your card terminal pays the card sales some days later, several days
 4. If the bank paid less, say what the difference is. **The bank kept €4.37 as its charge** books it as **Bank charges**. **The rest of €4.37 is still to come** leaves it open on the last day, for a later movement.
 5. Tap **Mark these days as paid**.
 
-<!-- image: user-money-bank-cards -->
+<p><img src="images/user-money-bank-cards--f.en.b7e3474ee.jpg" width="280"></p>
 
 **Good to know**
 

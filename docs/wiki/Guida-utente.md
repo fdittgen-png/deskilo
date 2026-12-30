@@ -3750,7 +3750,7 @@ La banca del Suo terminale paga le vendite con carta qualche giorno dopo, spesso
 4. Se la banca ha pagato meno, indichi a cosa è dovuta la differenza. **La banca ha trattenuto 4,37 € di commissioni** la registra come **Spese bancarie**. **Il resto di 4,37 € deve ancora arrivare** la lascia aperta sull'ultimo giorno, per un movimento successivo.
 5. Tocchi **Segna questi giorni come pagati**.
 
-<!-- image: user-money-bank-cards -->
+<p><img src="images/user-money-bank-cards--f.it.b7e3474ee.jpg" width="280"></p>
 
 **Da sapere**
 

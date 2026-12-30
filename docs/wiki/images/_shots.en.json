@@ -1302,6 +1302,20 @@
    "shows": "user-money-alerts"
   },
   {
+   "id": "user-money-bank-cards",
+   "lang": "en",
+   "file": "user-money-bank-cards.en.b7e3474ee.jpg",
+   "parts": [
+    "user-money-bank-cards--f.en.b7e3474ee.jpg"
+   ],
+   "persona": "owner",
+   "view": "phone",
+   "build": "7e3474ee",
+   "version": "1.0.3+4",
+   "taken": "2026-12-30",
+   "shows": "The weekend's card sales chosen for the bank's payment of the Monday, the difference said to be its charge."
+  },
+  {
    "id": "user-money-bank-clarify",
    "lang": "en",
    "file": "user-money-bank-clarify.en.b7eabd466.jpg",

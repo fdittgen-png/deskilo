@@ -3591,7 +3591,7 @@ La banque de votre terminal verse les ventes par carte quelques jours plus tard,
 4. Si la banque a versé moins, dites à quoi correspond la différence. **La banque a retenu 4,37 € de frais** la comptabilise en **Frais bancaires**. **Le reste de 4,37 € doit encore arriver** la laisse ouverte sur le dernier jour, pour un mouvement suivant.
 5. Touchez **Marquer ces jours comme payés**.
 
-<!-- image: user-money-bank-cards -->
+![](assets/help/images/user-money-bank-cards--f.fr.b7e3474ee.jpg)
 
 **Bon à savoir**
 

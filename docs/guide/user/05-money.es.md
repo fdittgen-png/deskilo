@@ -1055,7 +1055,7 @@ El banco de su terminal paga las ventas con tarjeta unos días después, a menud
 4. Si el banco pagó menos, indique a qué se debe la diferencia. **El banco se quedó 4,37 € como comisión** la registra como **Comisiones bancarias**. **El resto de 4,37 € aún está por llegar** la deja abierta en el último día, para un movimiento posterior.
 5. Toque **Marcar estos días como pagados**.
 
-<!-- image: user-money-bank-cards -->
+<p><img src="images/user-money-bank-cards--f.es.jpg" width="280"></p>
 
 **Conviene saber**
 
