@@ -16,7 +16,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   final fixture = DemoFixture.build(now: DateTime(2026, 11, 15, 10));
   final money = fixture.milan.money;
-  final drafts = DemoInvoiceIssueDrafts(money.invoiceQueries);
+  final drafts = DemoInvoiceIssueDrafts(money.invoiceQueries, transmissions: money.eInvoices);
   Future<List<String>> missing(String memberId) =>
       money.invoiceQueries.invoiceIssueReadiness(
         workspaceId: demoMilanSpaceId,
@@ -79,4 +79,16 @@ void main() {
       expect(gaps, isEmpty);
     },
   );
+
+  test('the check says whether the house has a platform that sends, also where an essential is missing', () async {
+    final house = DemoFixture.build(now: DateTime(2026, 11, 15, 10)).milan.money;
+    final checks = DemoInvoiceIssueDrafts(house.invoiceQueries, transmissions: house.eInvoices);
+    Future<List<bool?>> said() async => [
+      for (final memberId in ['it-member-1', 'it-member-3'])
+        (await checks.issueDraft(workspaceId: demoMilanSpaceId, memberId: memberId, period: '2026-10')).sendingInUse,
+    ];
+    expect(await said(), [true, true]);
+    await house.eInvoices.clearEInvoiceCredentials(demoMilanSpaceId);
+    expect(await said(), [false, false]);
+  });
 }

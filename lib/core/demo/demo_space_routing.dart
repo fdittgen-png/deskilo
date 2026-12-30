@@ -248,7 +248,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     // #4105 — the Demo's dry run: the essentials, and the parties an issue
     // would store where the space knows them (Milan).
     invoiceIssueDraftsProvider.overrideWith(
-      (ref) => DemoInvoiceIssueDrafts(ref.watch(invoiceQueriesProvider)),
+      (ref) => DemoInvoiceIssueDrafts(ref.watch(invoiceQueriesProvider), transmissions: ref.watch(eInvoiceTransmissionsProvider)),
     ),
     ...demoMoneyPortOverrides(money, stocks, (ws) => demoSpaceRentals(fixture, DemoSpaceKey.of(ws)).lines(ws)),
     ...demoStockPortOverrides(stocks),

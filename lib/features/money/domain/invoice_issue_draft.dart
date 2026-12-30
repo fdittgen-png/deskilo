@@ -16,9 +16,9 @@ const IssueJudgement noJudgement = (missing: <String>[], gaps: <ChannelGap>[]);
 
 /// The dry run of one issue.
 class IssueDraft {
-  const IssueDraft({this.missing = const [], this.seller, this.buyer});
+  const IssueDraft({this.missing = const [], this.seller, this.buyer, this.sendingInUse});
 
-  /// Reads the server's answer (`invoice_issue_draft`, 0792).
+  /// Reads the server's answer (`invoice_issue_draft`, 0792). A server before 1553 says nothing of the sending platform.
   factory IssueDraft.fromAnswer(Object? answer) {
     final map = answer is Map ? answer : const <String, Object?>{};
     final parties = map['parties'];
@@ -32,6 +32,10 @@ class IssueDraft {
       buyer: parties is Map && parties['buyer'] is Map
           ? InvoiceParty.fromSnapshot(parties['buyer'] as Map)
           : null,
+      sendingInUse: switch (map['sending_in_use']) {
+        final bool said => said,
+        _ => null,
+      },
     );
   }
 
@@ -41,6 +45,10 @@ class IssueDraft {
   /// The parties the invoice would store; null while something is missing.
   final InvoiceParty? seller;
   final InvoiceParty? buyer;
+
+  /// Whether the business has a platform that sends its bills, the only thing whoever issues hears of it. Null where the
+  /// server did not say: that is not known, never a no.
+  final bool? sendingInUse;
 }
 
 /// The dry run of an issue, with the parties it would store.
