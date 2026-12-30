@@ -129,7 +129,7 @@ Future<Map<String, TakeOnRecord>> _customers(Ref ref, TakeOnRecordsKey key) asyn
   // the customers may fail first: then nobody waits for the members any more
   final members = key.numbered ? (ref.watch(workspaceMembersProvider.future)..ignore()) : null;
   final parties = await read;
-  final numbers = {for (final member in await members ?? const <Member>[]) member.id: member.memberNumber};
+  final numbers = {for (final member in (await members ?? const <Member>[]).withCustomers) member.id: member.memberNumber};
   return {
     for (final party in parties) party.subjectId: (number: numbers[party.subjectId] ?? '', name: party.displayName),
   };

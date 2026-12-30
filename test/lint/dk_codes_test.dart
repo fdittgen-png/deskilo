@@ -42,7 +42,8 @@ const _notForTheApp = <String, String>{
   'DKU01':
       'a guard no screen offers: a billing customer is never given a '
       'booking, badge, role, plan, door or community place; the tables '
-      'and members refuse it (0821)',
+      'and members refuse it (0821); the page of a customer offers no hand over, '
+      'pause or subscription, only the way to make them a member',
   'DKQ09':
       'a guard no screen offers: the invoice draft of a quote changes and '
       'issues only through the quote, never in the invoice editor (0828)',

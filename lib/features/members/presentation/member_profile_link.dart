@@ -39,7 +39,7 @@ Future<void> openMemberProfile(
   required String memberId,
 }) async {
   final members = ref.read(workspaceMembersProvider).value ?? const <Member>[];
-  final member = members.where((m) => m.id == memberId).firstOrNull;
+  final member = members.withCustomers.where((m) => m.id == memberId).firstOrNull;
   if (member == null) return;
   // #825 — one page per person when its flag is on.
   if (ref

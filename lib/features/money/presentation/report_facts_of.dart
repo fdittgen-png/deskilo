@@ -234,7 +234,7 @@ InvoicePrintPeople invoicePrintPeopleOf(WidgetRef ref, Invoice invoice) {
   return InvoicePrintPeople(
     issuedBy: ref.read(memberProfilesReadAsSentProvider).value?[issuer?.userId]?.identity.personName ?? '',
     // the members of the business leave out its customers, who are billed only
-    customerIsMember: members.withJoined.any((m) => m.id == invoice.memberId),
+    customerIsMember: members.withJoined.any((m) => m.id == invoice.memberId && !m.isOnlyCustomer),
   );
 }
 

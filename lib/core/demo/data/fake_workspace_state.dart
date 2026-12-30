@@ -26,6 +26,29 @@ import 'package:deskilo/features/workspace/domain/workspace_template.dart';
 
 import 'demo_workspace_domain.dart' show WorkspacePermission;
 
+/// The row the server keeps among the members of [workspaceId] for [id], who is only a customer: no account, no role and
+/// no share of a membership.
+Member customerOnlyRow(
+  String id,
+  String workspaceId, {
+  String? capacity,
+  String? paymentMethod,
+  bool oneTime = false,
+}) =>
+    Member(
+      id: id,
+      workspaceId: workspaceId,
+      userId: '',
+      isAdmin: false,
+      isOwner: false,
+      status: MemberStatus.customer,
+      subscriptionPct: 0,
+      origin: MemberOrigin.delegated,
+      customerCapacity: capacity,
+      defaultPaymentMethod: paymentMethod,
+      oneTime: oneTime,
+    );
+
 abstract class FakeWorkspaceState {
   FakeWorkspaceState({
     List<Workspace>? workspaces,
@@ -71,6 +94,10 @@ abstract class FakeWorkspaceState {
   /// The rights the signed-in person holds, by their role and by the roles of the business. Wired by the Demo; without it
   /// no right is asked.
   Set<WorkspacePermission> Function()? heldRights;
+
+  /// The rows of those who are only a customer of a business, as the server keeps them among its members. Wired by the
+  /// customers of the Demo; without it the business has none.
+  Iterable<Member> Function(String workspaceId) customerRows = (_) => const [];
 
   /// The row of [memberId] as it is now; null for whoever is not among the members.
   Member? memberRow(String memberId) => [myMember, ...otherMembers].where((m) => m.id == memberId).firstOrNull;

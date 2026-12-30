@@ -129,7 +129,7 @@ void main() {
         reservationsShard,
       );
       expect(shardOf('test/ux/desk_guard_more_pages_2_test.dart'), gate2Shard);
-      expect(shardOf('test/ux/role_walk_new_test.dart'), moneyShard);
+      expect(shardOf('test/ux/role_walk_new_test.dart'), gate2Shard);
       expect(shardOf('test/ux/demo_new_walk_test.dart'), gateShard);
       expect(shardOf('test/ux/nested_new_test.dart'), gateShard);
       expect(shardOf('test/ux/invoicing_new_test.dart'), gateShard);
@@ -150,6 +150,13 @@ void main() {
       );
       expect(shardOf('test/features/me/a_test.dart'), money2Shard);
       expect(shardOf('test/features/auth/a_test.dart'), money2Shard);
+      for (final folder in ['sessions', 'stock']) {
+        expect(
+          shardOf('test/features/$folder/sub/new_test.dart'),
+          reservationsShard,
+        );
+        expect(shardOf('test/features/${folder}_extra/a_test.dart'), restShard);
+      }
       expect(shardOf('test/features/events/a_test.dart'), restShard);
       expect(shardOf('test/core/a_test.dart'), coreShard);
       expect(shardOf('test/core/demo/demo_g_test.dart'), coreShard);

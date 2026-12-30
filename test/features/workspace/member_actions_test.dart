@@ -87,6 +87,15 @@ void main() {
     });
   });
 
+  test('who is only a customer is offered no action of a member, whoever looks', () {
+    final customer = _member(status: MemberStatus.customer, userId: '');
+    for (final surface in MemberActionSurface.values) {
+      for (final me in [_owner, _admin, _plain]) {
+        expect(memberActionsOn(surface, _facts(customer, me: me, rights: WorkspacePermission.values.toSet())), isEmpty);
+      }
+    }
+  });
+
   test('a join is decided by who administers, never by oneself', () {
     final pending = _member(status: MemberStatus.pending);
     const decision = [MemberAction.approveJoin, MemberAction.rejectJoin];

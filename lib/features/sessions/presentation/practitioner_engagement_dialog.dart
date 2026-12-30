@@ -18,9 +18,10 @@ import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../money/providers/supplier_providers.dart' show suppliersProvider;
+import '../../workspace/domain/member.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart'
-    show enabledFeaturesSyncProvider, joinedRecordsProvider, memberNamesProvider;
+    show JoinedBeside, enabledFeaturesSyncProvider, joinedRecordsProvider, memberNamesProvider, workspaceMembersProvider;
 import '../domain/practitioner_engagements.dart';
 import 'practitioner_engagement_words.dart';
 
@@ -215,7 +216,10 @@ class _EngagementDialogState extends ConsumerState<_EngagementDialog> {
     final names =
         ref.watch(memberNamesProvider).value ?? const <String, String>{}; // empty-ok: no name read offers no member to link, and the add is refused as unlinked
     final joined = ref.watch(joinedRecordsProvider).settled ?? JoinedRecords.none; // empty-ok: the server engages nobody under one
-    final members = names.entries.where((m) => !joined.isJoined(m.key)).toList()
+    final customers = {
+      for (final m in ref.watch(workspaceMembersProvider).value?.onlyCustomers ?? const <Member>[]) m.id, // empty-ok: the server engages no customer
+    };
+    final members = names.entries.where((m) => !joined.isJoined(m.key) && !customers.contains(m.key)).toList()
       ..sort((a, b) => compareNames(a.value, b.value));
     return AppDropdownField<String>(
       key: const ValueKey('practitioner-engagement-member'),
