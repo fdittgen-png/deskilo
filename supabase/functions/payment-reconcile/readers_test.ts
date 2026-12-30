@@ -6,6 +6,7 @@
 import { assertEquals } from "jsr:@std/assert@1";
 import {
   clientFingerprint,
+  type Decision,
   type OpenIntent,
   readMollie,
   readPaypal,
@@ -38,7 +39,12 @@ function provider(
     headers.push(Object.fromEntries(new Headers(init?.headers).entries()));
     const key = Object.keys(answers).find((k) => url.includes(k));
     // An array answers in turn: the same URL read twice.
-    const found = key ? answers[key] : new Response("", { status: 500 });
+    // a list of refunds or disputes no test names is an empty one
+    const found = key
+      ? answers[key]
+      : /\/v1\/(refunds|disputes|customer\/disputes)\?/.test(url)
+      ? Response.json({ data: [], items: [] })
+      : new Response("", { status: 500 });
     const a = Array.isArray(found)
       ? (found.length > 1 ? found.shift()! : found[0])
       : found;
@@ -123,21 +129,23 @@ Deno.test("Stripe: a delayed payment that failed ends; one still on its way is l
   });
 });
 
-Deno.test("Stripe: a paid session already refunded or disputed is named, never settled as a payment", async () => {
+Deno.test("Stripe: a paid session already refunded or disputed is settled with what went back of it", async () => {
+  const back = (kind: "refund" | "dispute", reason: string) => ({ reading: { list: [], complete: ["refund", "dispute"] }, sums: [{ kind, reason }] });
   const refunded = pi({
     latest_charge: { refunded: false, amount_refunded: 500, disputed: false },
   });
   const disputed = pi({
     latest_charge: { refunded: false, amount_refunded: 0, disputed: true },
   });
+  const paid = { kind: "settle", captureId: "pi_1", fee: null };
   assertEquals(await stripeRead(session({}), refunded), {
-    kind: "unreadable",
-    reason: "unexpected_answer",
-  });
+    ...paid,
+    back: back("refund", "charge.refunded"),
+  } as unknown as Decision);
   assertEquals(await stripeRead(session({}), disputed), {
-    kind: "unreadable",
-    reason: "unexpected_answer",
-  });
+    ...paid,
+    back: back("dispute", "charge.dispute.created"),
+  } as unknown as Decision);
 });
 
 Deno.test("Stripe: what does not match or cannot be read is named and left", async () => {
@@ -219,7 +227,7 @@ Deno.test("Mollie: a paid payment settles, a failed, canceled or expired one end
   });
 });
 
-Deno.test("Mollie: a mismatch, a test payment where tests are off, a reversal or a lost connection is named and left", async () => {
+Deno.test("Mollie: a mismatch, a test payment where tests are off or a lost connection is named and left; a refunded one settles with it", async () => {
   assertEquals(
     await mollieRead(molliePayment({ metadata: { reference: "PAY-OTHER" } })),
     { kind: "unreadable", reason: "mismatch" },
@@ -232,7 +240,14 @@ Deno.test("Mollie: a mismatch, a test payment where tests are off, a reversal or
     await mollieRead(
       molliePayment({ amountRefunded: { value: "5.00", currency: "EUR" } }),
     ),
-    { kind: "unreadable", reason: "unexpected_answer" },
+    {
+      kind: "settle",
+      captureId: "tr_1",
+      back: {
+        reading: { list: [], complete: [] },
+        sums: [{ kind: "refund", reason: "refund 5.00 EUR" }],
+      },
+    },
   );
   assertEquals(await mollieRead(new TypeError("reset")), {
     kind: "unreadable",

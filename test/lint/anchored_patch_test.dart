@@ -599,7 +599,6 @@ const _foundWhenWidened = {
   'mcp_target@0804',
   'mcp_target@0809',
   'open_payment_intent@0797',
-  'settle_online_payment@0797',
 };
 
 /// A function whose generator restates it whole every time it changes (`tool/build_template_field_registry_sql.dart`):
