@@ -159,6 +159,13 @@ Future<void> _tap(WidgetTester tester, Finder what) async {
 }
 
 void main() {
+  testWidgets('a membership begins on the day of the business, not on the day of the device', (tester) async {
+    // 00:10 on New Year's Day in Paris is still the old year in UTC and further west
+    await _pump(tester, member: _anna.copyWith(joinedAt: DateTime.utc(2026, 12, 31, 23, 10)));
+    final line = find.descendant(of: _section, matching: find.byKey(const ValueKey('person-role-member')));
+    expect(find.descendant(of: line, matching: find.textContaining('2027')), findsOneWidget);
+  });
+
   testWidgets('a member becomes a teacher without a name being typed', (tester) async {
     final stores = await _pump(tester);
     expect(_section, findsOneWidget);

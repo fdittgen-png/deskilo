@@ -10694,6 +10694,7 @@
   "eventLineForSubject": "{line} per {name}",
   "eventLineRepeated": "{line} ×{count}",
   "eventMemberAbsenceLine": "{person} sarà assente",
+  "eventMemberJoinOf": "Nuovo membro: {name}",
   "eventMemberRolesLeft": "{actor} se n'è andato: {roles}. Restano senza questa persona.",
   "eventOpenSource": "Apri il documento di acquisto",
   "eventOrderOpenAgain": "L’ordine {number} è di nuovo aperto",
