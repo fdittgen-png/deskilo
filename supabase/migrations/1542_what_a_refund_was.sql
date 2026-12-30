@@ -2,7 +2,7 @@
 -- risk: additive
 -- apps: additive
 -- (one table, payment_adjustment_answers; two functions for the app, payment_adjustments_v1 and payment_adjustment_say_v1; a count column on the
---  records of the provider)
+--  records of the provider, and triggers that write the row of a payment again with each record and each answer)
 -- An app of the last release goes on as before: it reads how many wait under the same name, and marks a payment as looked at. That mark now also
 -- says of each record of the payment that it was looked at there.
 --
