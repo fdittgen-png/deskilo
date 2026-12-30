@@ -1,10 +1,10 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- 1556: a period of the books is closed once its last day is over in the time zone of the business. Four businesses, two on real time
+-- A period of the books is closed once its last day is over in the time zone of the business. Four businesses, two on real time
 -- and two on a chosen date, one of each behind and one ahead of the time of the server: at 23:59 of the last day the server is
 -- already in the next day or still in this one. Filing a VAT return closes its period too and follows the same rule. Rolled back.
 begin;
 select plan(25);
-create function pg_temp.u(n int) returns uuid language sql immutable as $f$ select ('15560000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid $f$;
+create function pg_temp.u(n int) returns uuid language sql immutable as $f$ select ('0e2ded00-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid $f$;
 -- what the owner gets from a call, or the code of its refusal with its reason and the first day it names
 create function pg_temp.owner(p_sql text) returns text language plpgsql as $f$
 declare v text; d text;

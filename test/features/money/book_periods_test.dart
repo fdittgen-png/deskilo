@@ -51,21 +51,33 @@ Matcher _refusal(String detail) => throwsA(isA<PostgrestException>()
     .having((e) => e.code, 'code', DkCode.dkb09)
     .having((e) => e.details, 'details', contains(detail)));
 
-/// Opens the sheet of an owner on [repo] and taps "Close a period".
-Future<void> _openClosing(WidgetTester tester, FakeBookPeriodRepository repo) async {
+/// Shows the periods of [repo], to the owner unless told otherwise.
+Future<void> _show(WidgetTester tester, FakeBookPeriodRepository repo, {bool isOwner = true, Locale? locale}) async {
   await tester.pumpWidget(_app(
-    const BookPeriodsView(workspaceId: 'ws', isOwner: true),
+    BookPeriodsView(workspaceId: 'ws', isOwner: isOwner),
     [bookPeriodRepositoryProvider.overrideWithValue(repo)],
+    locale: locale,
   ));
   await tester.pumpAndSettle();
-  await tester.tap(find.byKey(const ValueKey('book-period-close')));
+}
+
+/// Scrolls to what is keyed [key], taps it and waits until what it opens stands.
+Future<void> _tap(WidgetTester tester, String key) async {
+  await Scrollable.ensureVisible(tester.element(find.byKey(ValueKey(key))));
+  await tester.pump();
+  await tester.tap(find.byKey(ValueKey(key)));
   await tester.pumpAndSettle();
+}
+
+/// Opens the sheet of an owner on [repo] and taps "Close a period".
+Future<void> _openClosing(WidgetTester tester, FakeBookPeriodRepository repo) async {
+  await _show(tester, repo);
+  await _tap(tester, 'book-period-close');
 }
 
 /// The calendar opened by the button keyed [key].
 Future<CalendarDatePicker> _calendar(WidgetTester tester, String key) async {
-  await tester.tap(find.byKey(ValueKey(key)));
-  await tester.pumpAndSettle();
+  await _tap(tester, key);
   return tester.widget<CalendarDatePicker>(find.byType(CalendarDatePicker));
 }
 
@@ -164,11 +176,7 @@ void main() {
   testWidgets('the sheet lists the closed year and its export; only an owner is offered the doors', (tester) async {
     final repo = seedDemoBookPeriods(_today);
     Future<void> open({required bool owner}) async {
-      await tester.pumpWidget(_app(
-        BookPeriodsView(workspaceId: 'ws', isOwner: owner),
-        [bookPeriodRepositoryProvider.overrideWithValue(repo)],
-      ));
-      await tester.pumpAndSettle();
+      await _show(tester, repo, isOwner: owner);
     }
 
     await open(owner: false);
@@ -185,36 +193,23 @@ void main() {
 
   testWidgets('reopening: no reason sends nothing, a reason reopens', (tester) async {
     final repo = seedDemoBookPeriods(_today);
-    await tester.pumpWidget(_app(
-      const BookPeriodsView(workspaceId: 'ws', isOwner: true),
-      [bookPeriodRepositoryProvider.overrideWithValue(repo)],
-    ));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('book-period-reopen-demo-period-last-year')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('book-period-reopen-save')));
-    await tester.pumpAndSettle();
+    await _show(tester, repo);
+    await _tap(tester, 'book-period-reopen-demo-period-last-year');
+    await _tap(tester, 'book-period-reopen-save');
     expect(find.byKey(const ValueKey('book-period-reopen-invalid')), findsOneWidget);
     expect(repo.periods.single.closed, isTrue);
 
     await tester.enterText(find.byKey(const ValueKey('book-period-reason')), 'Error found');
-    await tester.tap(find.byKey(const ValueKey('book-period-reopen-save')));
-    await tester.pumpAndSettle();
+    await _tap(tester, 'book-period-reopen-save');
     expect(repo.periods.single.closed, isFalse);
     expect(repo.periods.single.reopenReason, 'Error found');
   });
 
   testWidgets('closing: no days sends nothing', (tester) async {
     final repo = seedDemoBookPeriods(_today);
-    await tester.pumpWidget(_app(
-      const BookPeriodsView(workspaceId: 'ws', isOwner: true),
-      [bookPeriodRepositoryProvider.overrideWithValue(repo)],
-    ));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('book-period-close')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('book-period-close-save')));
-    await tester.pumpAndSettle();
+    await _show(tester, repo);
+    await _tap(tester, 'book-period-close');
+    await _tap(tester, 'book-period-close-save');
     expect(find.byKey(const ValueKey('book-period-invalid')), findsOneWidget);
     expect(repo.periods, hasLength(1));
   });
@@ -234,13 +229,11 @@ void main() {
     expect(last.initialDate, DateTime(2026, 9, 30));
     expect(last.lastDate, DateTime(2026, 10, 17));
     await _takeDay(tester);
-    await tester.tap(find.byKey(const ValueKey('book-period-close-save')));
-    await tester.pumpAndSettle();
+    await _tap(tester, 'book-period-close-save');
     expect(find.byType(AlertDialog), findsNothing);
     expect((repo.periods.last.from, repo.periods.last.to), (DateTime(2026, 9), DateTime(2026, 9, 30)));
     // what is closed now moves the proposal on
-    await tester.tap(find.byKey(const ValueKey('book-period-close')));
-    await tester.pumpAndSettle();
+    await _tap(tester, 'book-period-close');
     expect((await _calendar(tester, 'book-period-from')).initialDate, DateTime(2026, 10));
   });
 
@@ -263,16 +256,10 @@ void main() {
   });
 
   testWidgets('closed up to yesterday: no calendar, but the day from which something can be closed', (tester) async {
-    await tester.pumpWidget(_app(
-      const BookPeriodsView(workspaceId: 'ws', isOwner: true),
-      [
-        bookPeriodRepositoryProvider.overrideWithValue(FakeBookPeriodRepository(
-          today: _today,
-          periods: [_closed(DateTime(2026), DateTime(2026, 10, 17))],
-        )),
-      ],
+    await _show(tester, FakeBookPeriodRepository(
+      today: _today,
+      periods: [_closed(DateTime(2026), DateTime(2026, 10, 17))],
     ));
-    await tester.pumpAndSettle();
     expect(tester.widget<FilledButton>(find.byKey(const ValueKey('book-period-close'))).onPressed, isNull);
     expect(
       tester.widget<Text>(find.byKey(const ValueKey('book-period-nothing-yet'))).data,
@@ -289,8 +276,7 @@ void main() {
     await _takeDay(tester);
     await _calendar(tester, 'book-period-to');
     await _takeDay(tester);
-    await tester.tap(find.byKey(const ValueKey('book-period-close-save')));
-    await tester.pumpAndSettle();
+    await _tap(tester, 'book-period-close-save');
     expect(find.text(AppLocalizationsEn().refusalBookPeriodNotOver('Oct 1, 2026')), findsOneWidget);
     expect(find.text('Last day: Sep 30, 2026'), findsOneWidget);
     expect(repo.periods, isEmpty);
@@ -304,17 +290,9 @@ void main() {
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     for (final to in [DateTime(2026, 10, 17), DateTime(2026, 8, 31)]) {
-      await tester.pumpWidget(_app(
-        const BookPeriodsView(workspaceId: 'ws', isOwner: true),
-        [bookPeriodRepositoryProvider.overrideWithValue(FakeBookPeriodRepository(today: _today, periods: [_closed(DateTime(2026), to)]))],
-        locale: const Locale('de'),
-      ));
-      await tester.pumpAndSettle();
+      await _show(tester, FakeBookPeriodRepository(today: _today, periods: [_closed(DateTime(2026), to)]), locale: const Locale('de'));
     }
-    await tester.ensureVisible(find.byKey(const ValueKey('book-period-close')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('book-period-close')));
-    await tester.pumpAndSettle();
+    await _tap(tester, 'book-period-close');
     expect(find.byKey(const ValueKey('book-period-close-body')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

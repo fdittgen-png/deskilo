@@ -218,6 +218,10 @@ create or replace function pg_temp.filed_late() returns void language plpgsql as
 declare r record;
 begin
   update public.workspaces set vat_regime = 'vat_registered' where id = pg_temp.u(10);
+  -- December is filed in January, once it is over: filing closes its period
+  update public.workspaces set feature_flags = feature_flags || '{"systemDate": true}' where id = pg_temp.u(10);
+  insert into public.workspace_clocks (workspace_id, chosen_at, stands_at, set_by) values (pg_temp.u(10), '2027-01-05 10:00+01', '2027-01-05 10:00+01', pg_temp.u(1));
+  perform set_config('deskilo.clock', '', true);
   for r in select * from (values ('2026-11-01'::date, '2026-11-30'::date), ('2026-12-01', '2026-12-31')) x(a, b) loop
     perform pg_temp.command(format('select public.save_vat_declaration(%L, %L, %L)::text', pg_temp.u(10), r.a, r.b));
     perform pg_temp.command(format('select public.mark_vat_declaration_submitted(%L, ''manual'', ''N'')::text',
