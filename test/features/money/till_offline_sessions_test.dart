@@ -6,6 +6,7 @@
 // loops).
 import 'dart:async';
 
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/money/domain/till_offline.dart';
 import 'package:deskilo/features/money/domain/till_offline_queue.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -128,7 +129,7 @@ void main() {
     await q.record(basket: basket, cashGivenMinor: 120, now: chosen.add(const Duration(minutes: 5)));
     // the date is set back meanwhile, so that the first call is refused as a whole: it carried an older date
     final sent = <List<OfflineSale>>[];
-    final port = _Port()..fail['A'] = const PostgrestException(message: 'another date', code: 'DKT03');
+    final port = _Port()..fail['A'] = const PostgrestException(message: 'another date', code: DkCode.dkt03);
     final first = await q.sync(port, workspaceId: 'w', minorDigits: 2);
     expect(of(first, 'A').kept, 1, reason: 'the sale stays on the device');
     port

@@ -9,8 +9,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/time/clock.dart' show businessHadDateProvider;
 import '../../../../core/ui/async_read_body.dart';
-import '../../../workspace/providers/workspace_clock_providers.dart' show businessHadDateProvider;
 import '../../domain/till_offline.dart' show OfflineList;
 import '../../providers/till_providers.dart';
 import '../till_text.dart';

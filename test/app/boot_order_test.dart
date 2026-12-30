@@ -125,7 +125,7 @@ void main() {
         clockProvider.overrideWithValue(FixedClock(DateTime.utc(2027, 3, 2, 9))),
         levelsProvider.overrideWith((ref) async => const []),
         reservationsForDayProvider.overrideWith((ref, day) async {
-          warmed = '$day';
+          warmed = day.toString();
           return const [];
         }),
         myMemberProvider.overrideWith((ref) async => null),

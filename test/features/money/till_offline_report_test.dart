@@ -2,11 +2,11 @@
 //
 // #4941 -- the reconnect report names each session apart: two sessions each with a refused sale 1, one with a missing number and a
 // failed send, are shown under their own heading, so nothing of one is read as the other's.
+import 'package:deskilo/core/time/clock.dart' show businessHadDateProvider;
 import 'package:deskilo/features/money/domain/till_offline.dart';
 import 'package:deskilo/features/money/domain/till_offline_queue.dart';
 import 'package:deskilo/features/money/presentation/till_offline_mode.dart';
 import 'package:deskilo/features/money/presentation/till_offline_report.dart';
-import 'package:deskilo/features/workspace/providers/workspace_clock_providers.dart' show businessHadDateProvider;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

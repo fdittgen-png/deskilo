@@ -56,7 +56,9 @@ void main() {
         currentWorkspaceProvider.overrideWith((ref) async => selected),
       ],
     );
-    container.listen(clockHeaderProvider, (_, _) {});
+    container
+      ..listen(clockHeaderProvider, (_, _) {})
+      ..listen(selectedWorkspaceHostProvider, (_, _) {}); // a selection belongs to a session, which is read first
     addTearDown(container.dispose);
     addTearDown(client.dispose);
   });
@@ -120,7 +122,6 @@ void main() {
 
   test('a test business on a linked server is asked about too', () async {
     clocks.revisions['far'] = 2;
-    container.listen(selectedWorkspaceHostProvider, (_, _) {}); // the selection belongs to a session, which is read first
     await pumpEventQueue();
     container.read(selectedWorkspaceHostProvider.notifier).select('far', 'https://other.example');
     expect(await saidIn(_test('far')), 'far:2');

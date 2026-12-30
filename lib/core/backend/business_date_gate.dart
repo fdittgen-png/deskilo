@@ -113,9 +113,13 @@ class BusinessDateGate {
     }
     final Object? words;
     try {
-      words = jsonDecode(body?.call() ?? 'null');
-    } on FormatException {
-      return null; // trace-exempt: a call without words, or with a file, names no business
+      final said = body?.call() ?? '';
+      if (said.isEmpty) return null;
+      words = jsonDecode(said);
+    } on FormatException catch (error, st) {
+      // what is no list of values, a file for example, names no business; the call goes on as it is
+      TraceLogger.instance.log(TraceLevel.debug, 'workspace', 'a call whose business cannot be read', error: error.message, stackTrace: st);
+      return null;
     }
     final row = words is List ? words.firstOrNull : words;
     if (row is! Map) return null;

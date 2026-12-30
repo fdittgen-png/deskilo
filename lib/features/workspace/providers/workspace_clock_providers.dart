@@ -47,12 +47,6 @@ final workspaceClockProvider = FutureProvider.family<({WorkspaceClock clock, Dat
   }
 }, name: 'workspaceClockProvider');
 
-/// Whether the selected business ever had a chosen date, also after it went back to real time; false while it is not known.
-final businessHadDateProvider = Provider<bool>((ref) {
-  final id = ref.watch(currentWorkspaceProvider.select((w) => w.value?.id));
-  return id != null && (ref.watch(workspaceClockProvider(id)).value?.clock.revision ?? 0) > 0;
-}, name: 'businessHadDateProvider');
-
 /// Whether the page of the date is open to the person in this business: only to who may choose it, in a test business alone, while
 /// the feature is on; with a date in force it stays, so that the way back to real time is never shut.
 final systemDateOfferedProvider = Provider.family<bool, String>((ref, workspaceId) {
@@ -90,7 +84,7 @@ BusinessMoment? businessMomentOf(WorkspaceClock clock, DateTime heard) {
 
 /// Tells the place where calls leave which businesses of the person are tests, so that a write to one that is not selected, as Me
 /// makes them, says the date of that one. The date is asked for when such a call is made, never before.
-final businessDatesOfCallsProvider = Provider<void>((ref) {
+final _businessDatesOfCallsProvider = Provider<void>((ref) {
   final tests = ref.watch(testBusinessIdsProvider);
   void readAgain() {
     for (final id in tests) {
@@ -113,7 +107,7 @@ final businessDatesOfCallsProvider = Provider<void>((ref) {
 /// Puts the date in view on every call to the server of the selected business, once that business ever had one; the server refuses
 /// a call made with an older date. While the date of a test business is not known, a call that may write waits for it. It goes on the calls of the database alone: the functions of the server read no such header.
 final clockHeaderProvider = Provider<void>((ref) {
-  ref.watch(businessDatesOfCallsProvider);
+  ref.watch(_businessDatesOfCallsProvider);
   final (id, test) = ref.watch(currentWorkspaceProvider.select((w) => (w.value?.id, w.value?.isDevelopment ?? false)));
   if (id == null || !test) return;
   final (known, unread, revision) = ref.watch(
