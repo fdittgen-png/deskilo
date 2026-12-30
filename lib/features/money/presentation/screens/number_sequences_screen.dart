@@ -27,7 +27,6 @@ import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/unsaved_changes_guard.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../workspace/providers/business_date_provider.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../providers/money_providers.dart';
 import 'money_view_data.dart';
