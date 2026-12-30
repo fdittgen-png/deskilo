@@ -30,7 +30,9 @@ import '../features/take_on/providers/take_on_providers.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/presentation/widgets/report_pages.dart';
+import '../features/workspace/providers/workspace_clock_providers.dart' show systemDateOfferedProvider;
 import '../features/workspace/providers/workspace_providers.dart';
+import '../l10n/app_localizations.dart';
 import 'create_actions.dart';
 import 'master_data/master_data_kinds.dart';
 import 'search_customer_source.dart';
@@ -218,6 +220,7 @@ List<SearchOffer> _pages(BuildContext context, WidgetRef ref, GoRouter router) {
       ),
     );
   }
+  fixed.addAll(_datePage(l10n, ref, router));
   // a page under Master data, with no entry of its own in the menu
   if (ref.watch(takeOnKindsProvider).isNotEmpty) {
     fixed.add(
@@ -235,6 +238,25 @@ List<SearchOffer> _pages(BuildContext context, WidgetRef ref, GoRouter router) {
     );
   }
   return fixed;
+}
+
+/// The page of the date of a test business, which opens from the settings of the business; nothing where it is not open to the person.
+List<SearchOffer> _datePage(AppLocalizations l10n, WidgetRef ref, GoRouter router) {
+  final id = ref.watch(currentWorkspaceProvider.select((w) => w.value?.id));
+  if (id == null || !ref.watch(systemDateOfferedProvider(id))) return const [];
+  return [
+    SearchOffer(
+      SearchResult(
+        id: 'page:system-date',
+        kind: SearchKind.page,
+        source: 'pages',
+        title: l10n.systemDatePageTitle,
+        where: '${l10n.searchKindPage} · ${l10n.workspaceSettingsTitle}',
+      ),
+      () => unawaited(router.push(Routes.systemDate)),
+      words: l10n.searchWordsFunctionSystemDate,
+    ),
+  ];
 }
 
 /// What the person may create (createActions), from a new invoice to an invitation: each where its form opens.

@@ -1334,6 +1334,11 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     'and its development twin',
     (w) => w.f.workspaces.workspaces.any((x) => x.environment == 'dev'),
   ),
+  WorkspaceFeature.systemDate: _state(
+    _owner,
+    'the test side of the first business can be set to another date, which its owner may choose',
+    (w) => w.f.workspaces.workspaces.any((x) => x.id == 'ws-1-dev' && x.environment == 'dev'),
+  ),
   WorkspaceFeature.deployments: _state(
     _owner,
     'three deployments, one '

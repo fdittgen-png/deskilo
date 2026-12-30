@@ -2,15 +2,16 @@
 //
 // Which calls say the date in view: those made with a test business selected, never those with a real one.
 import 'package:deskilo/core/backend/business_date_gate.dart';
-import 'package:deskilo/core/codes/dk_code.dart';
-import 'package:deskilo/core/time/clock_doubt.dart';
-import 'package:deskilo/core/trace/guarded.dart';
+import 'package:deskilo/core/backend/context_client_providers.dart';
+import 'package:deskilo/core/backend/own_writes.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_clock.dart';
 import 'package:deskilo/features/workspace/providers/workspace_clock_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../helpers/test_clock.dart';
@@ -54,7 +55,9 @@ void main() {
         myWorkspacesProvider.overrideWith((ref) async => [_real, _test('a'), _test('b')]),
         currentWorkspaceProvider.overrideWith((ref) async => selected),
       ],
-    )..listen(clockHeaderProvider, (_, _) {});
+    )
+      ..listen(clockHeaderProvider, (_, _) {})
+      ..listen(selectedWorkspaceHostProvider, (_, _) {}); // a selection belongs to a session, which is read first
     addTearDown(container.dispose);
     addTearDown(client.dispose);
   });
@@ -93,12 +96,33 @@ void main() {
     expect(await saidIn(_test('a')), 'a:5');
   });
 
-  test('a call refused for an old date asks for the date again', () async {
-    final before = clockDoubts.value;
-    await guardSave(
-      domain: 'test', message: 'an old date', problem: (_) => 'refused',
-      action: () async => throw const PostgrestException(message: 'changed', code: DkCode.dkt03),
+  test('a write to a test business that is not selected says its own date, read when it is made, and again after a refusal', () async {
+    final sent = <String?>[];
+    final calls = OwnWritesClient(MockClient((request) async {
+      sent.add(request.headers[clockHeader]);
+      return http.Response('{}', sent.length == 1 ? 409 : 200);
+    }));
+    Future<void> book(String business) => calls.post(
+      Uri.parse('https://host.example/rest/v1/rpc/book_session_once'), headers: {...client.rest.headers}, body: '{"p_workspace_id":"$business"}',
     );
-    expect(clockDoubts.value, before + 1);
+    clocks.revisions
+      ..['a'] = 3
+      ..['b'] = 5;
+    await saidIn(_test('a'));
+    expect(clocks.asked, ['a']);
+    await book('b');
+    clocks.revisions['b'] = 6; // the owner had chosen another date meanwhile
+    await book('b');
+    await book('real');
+    expect(sent, ['b:5', 'b:6', null]);
+    container.dispose();
+    expect(businessDateGate.hold('POST', Uri.parse('https://host.example/rest/v1/rpc/x'), {}, body: () => '{"p_workspace_id":"b"}'), isNull);
+  });
+
+  test('a test business on a linked server is asked about too', () async {
+    clocks.revisions['far'] = 2;
+    await pumpEventQueue();
+    container.read(selectedWorkspaceHostProvider.notifier).select('far', 'https://other.example');
+    expect(await saidIn(_test('far')), 'far:2');
   });
 }

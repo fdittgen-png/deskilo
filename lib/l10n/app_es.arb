@@ -30321,6 +30321,10 @@
   "searchWordsFunctionStockReorder": "stock mínimo, agotado, reponer",
   "searchWordsFunctionSubscriptionInvoices": "recurrente, cada mes, mensual",
   "searchWordsFunctionSupplyExpenses": "recibo, tique, reembolso",
+  "searchWordsFunctionSystemDate": "otro día, cambiar la fecha, poner el reloj, viaje en el tiempo, simular un mes, probar el mes que viene, fin de mes, fin de año, pasar los días, hoy es",
+  "@searchWordsFunctionSystemDate": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the date and time of a test business; words a person would type, not a translation"
+  },
   "searchWordsFunctionWorkingHours": "horario de apertura, abierto, cerrado",
   "searchWordsFunctionWorkspaceBranding": "logotipo, aspecto, diseño",
   "searchWordsMemberTime": "hoja de horas, horas trabajadas, registrar horas, mis horas, cronómetro, temporizador, iniciar y detener, reservar una sala para un proyecto, vincular una reserva",
@@ -39634,6 +39638,7 @@
   "@tillOfflineReasonClock": {
     "description": "#4373 why the server refused an offline sale: Clock"
   },
+  "tillOfflineReasonDateSetBack": "La fecha de esta empresa se atrasó después de la venta.",
   "tillOfflineReasonItem": "El artículo ya no se vende.",
   "@tillOfflineReasonItem": {
     "description": "#4373 why the server refused an offline sale: Item"

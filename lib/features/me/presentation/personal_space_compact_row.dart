@@ -7,8 +7,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/ui/me_kit/me_business_date.dart';
 import '../../../core/ui/me_kit/me_entry.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../l10n/app_localizations.dart';
@@ -59,7 +61,14 @@ class PersonalSpaceCompactRow extends ConsumerWidget {
         standing: pending ? MeStanding.waiting : MeStanding.settled,
         face: BusinessFace(id: id, name: name, here: entry.ref.hostedHere),
         corner: waiting == 0 ? null : PlaceWaiting(key: ValueKey('my-space-waiting-$id'), waiting),
-        lines: [Text(stand(l10n, entry, member))],
+        lines: [
+          Text(
+            [
+              stand(l10n, entry, member),
+              ?businessDateWords(ref, l10n, ref.watch(personalFormatProvider), local?.id ?? ''),
+            ].join(' · '),
+          ),
+        ],
         // the test side of a business is entered, never booked from here
         button: open && !entry.isTest
             ? FilledButton.tonal(

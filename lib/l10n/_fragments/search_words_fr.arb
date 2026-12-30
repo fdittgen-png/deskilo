@@ -48,6 +48,10 @@
   "searchWordsFunctionCustomerQuotes": "estimation, proposition, acompte, arrhes, avance",
   "searchWordsFunctionSalesOrders": "bon de commande, confirmation, précommande, vente à l’étranger, vente sans TVA, livraison intracommunautaire, preuve du transport, lettre de voiture",
   "searchWordsFunctionSupplyExpenses": "reçu, note de frais, rembourser",
+  "searchWordsFunctionSystemDate": "un autre jour, changer la date, régler l’horloge, voyage dans le temps, simuler un mois, essayer le mois prochain, fin de mois, fin d’année, faire passer les jours, aujourd’hui",
+  "@searchWordsFunctionSystemDate": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the date and time of a test business; words a person would type, not a translation"
+  },
   "searchWordsFunctionStockManagement": "inventaire, entrepôt, produits, placard, réserve, livré non facturé, marchandise encore chez le client, reçu en retour, marchandise d’une facture annulée, marchandise d’un avoir annulé, rouvrir une commande",
   "searchWordsFunctionStockReorder": "rupture, réassort",
   "searchWordsFunctionCounterReceipts": "boutique, magasin, vendre, caisse enregistreuse",

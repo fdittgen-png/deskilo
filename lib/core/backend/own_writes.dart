@@ -43,8 +43,10 @@ class OwnWritesClient extends http.BaseClient {
 
   @override
   Future<http.StreamedResponse> send(http.BaseRequest request) async {
-    if (businessDateGate.hold(request.method, request.url, request.headers) case final date?) await date;
-    return ownWrites.tell(request.method, request.url, inner.send(request));
+    if (holdForBusinessDate(request) case final date?) await date;
+    final answer = await ownWrites.tell(request.method, request.url, inner.send(request));
+    hearBusinessDate(request, answer);
+    return answer;
   }
 
   @override

@@ -2,6 +2,7 @@
 //
 // #4941 -- the reconnect report names each session apart: two sessions each with a refused sale 1, one with a missing number and a
 // failed send, are shown under their own heading, so nothing of one is read as the other's.
+import 'package:deskilo/core/time/clock.dart' show businessHadDateProvider;
 import 'package:deskilo/features/money/domain/till_offline.dart';
 import 'package:deskilo/features/money/domain/till_offline_queue.dart';
 import 'package:deskilo/features/money/presentation/till_offline_mode.dart';
@@ -16,17 +17,28 @@ OfflineSaleResult _refused(String id) => OfflineSaleResult(seq: 1, requestId: id
 void main() {
   final t0 = DateTime.utc(2026, 11, 24, 7);
 
-  Future<void> open(WidgetTester tester, OfflineReport report) async {
+  /// Shows [report], in a business that [hadDate] when it once had a chosen date.
+  Future<void> open(WidgetTester tester, OfflineReport report, {bool hadDate = false}) async {
     await pumpApp(
       tester,
       Builder(builder: (c) => TextButton(onPressed: () => showOfflineReport(c, report), child: const Text('open'))),
       locale: const Locale('en'),
+      overrides: [businessHadDateProvider.overrideWithValue(hadDate)],
     );
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
   }
 
   Finder inSession(int i, String key) => find.descendant(of: find.byKey(ValueKey('till-offline-session-$i')), matching: find.byKey(ValueKey(key)));
+
+  testWidgets('a sale made before the date was set back says so; in a real business the reason is the clock of the device', (tester) async {
+    const refused = OfflineSaleResult(seq: 1, requestId: 'a1', accepted: false, reason: 'clock', number: '', replayed: false);
+    for (final (hadDate, said) in [(true, 'The date of this business was set back after the sale.'), (false, 'The device clock was ahead.')]) {
+      await open(tester, OfflineReport(sessions: [OfflineSessionSync(sessionId: 'A', offlineSince: t0, results: const [refused])]), hadDate: hadDate);
+      expect(tester.widget<Text>(find.byKey(const ValueKey('till-offline-refused-1'))).data, contains(said));
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
+  });
 
   testWidgets('two sessions are reported apart, each under its own heading', (tester) async {
     await open(
