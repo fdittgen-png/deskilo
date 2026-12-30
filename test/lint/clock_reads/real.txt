@@ -333,7 +333,6 @@ supplier_tax_identifier | 2
 supplier_value_changes | 1
 system_columns_stamp | 3
 take_on_apply_v1 | 1
-take_on_rows_refill | 1
 take_on_take_back | 1
 take_on_values_purge | 2
 till_terminal_approve_v1 | 2

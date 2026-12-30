@@ -9598,7 +9598,7 @@ routine public.take_on_request(p_row take_on_rows, p_step text) -> uuid | functi
 routine public.take_on_right_guard(p_workspace uuid, p_kind text) -> void | function | definer | volatile | exec:service_role | body:bc0e73570b55
 routine public.take_on_row_marks(p_row take_on_rows) -> jsonb | function | definer | stable | exec:service_role | body:13e608272905
 routine public.take_on_row_remarks_follow() -> trigger | function | definer | volatile | exec:service_role | body:f6da65077a88
-routine public.take_on_rows_refill(p_batch take_on_batches, p_rows jsonb) -> void | function | definer | volatile | exec:service_role | body:92cd82ce5b7c
+routine public.take_on_rows_refill(p_batch take_on_batches, p_rows jsonb) -> void | function | definer | volatile | exec:service_role | body:c6711a7ba521
 routine public.take_on_rows_store(p_batch take_on_batches, p_rows jsonb) -> void | function | definer | volatile | exec:service_role | body:0fd49db74a85
 routine public.take_on_run(p_row take_on_rows, p_keep boolean, OUT made uuid, OUT refusal jsonb) -> record | function | definer | volatile | exec:service_role | body:4baeb5f8f7b0
 routine public.take_on_stage_v1(p_workspace uuid, p_request_id uuid, p_kind text, p_file_name text, p_sha256 text, p_rows jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a7db55949ae0
@@ -9609,7 +9609,8 @@ routine public.take_on_use_word(p_table text) -> text | function | invoker | imm
 routine public.take_on_uses(p_workspace uuid, p_kind text, p_ids uuid[]) -> TABLE(record_id uuid, used_by text) | function | definer | stable | exec:service_role | body:90acca82c8ad
 routine public.take_on_values_erase(p_workspace_id uuid, p_member uuid) -> void | function | definer | volatile | exec:service_role | body:d98ed1ec9e39
 routine public.take_on_values_guard(p_batch uuid) -> void | function | definer | volatile | exec:service_role | body:c2db551646d3
-routine public.take_on_values_purge() -> integer | function | definer | volatile | exec:service_role | body:5a4fba40e17d
+routine public.take_on_values_purge() -> integer | function | definer | volatile | exec:service_role | body:2ff216b27f84
+routine public.take_on_values_since() -> trigger | function | definer | volatile | exec:service_role | body:61b39c5bebab
 routine public.take_on_vat_rate(p_workspace uuid, p_text text) -> uuid | function | definer | stable | exec:service_role | body:29a30c3dc193
 routine public.take_on_withdrawn(p_workspace uuid, p_kind text, p_ids uuid[]) -> SETOF uuid | function | definer | stable | exec:service_role | body:930bceec5efe
 routine public.take_on_write(p_row take_on_rows) -> uuid | function | definer | volatile | exec:service_role | body:e9b3afe3278e
@@ -12718,6 +12719,8 @@ trigger suppliers.zy_rest_insert CREATE TRIGGER zy_rest_insert BEFORE INSERT ON 
 trigger suppliers.zy_rest_truncate CREATE TRIGGER zy_rest_truncate BEFORE TRUNCATE ON public.suppliers FOR EACH STATEMENT EXECUTE FUNCTION business_rest_guard_truncate()
 trigger suppliers.zy_rest_update CREATE TRIGGER zy_rest_update BEFORE UPDATE ON public.suppliers FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND ((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (new.workspace_id)::text) OR (old.workspace_id IS DISTINCT FROM new.workspace_id)))) EXECUTE FUNCTION business_rest_guard()
 trigger suppliers.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.suppliers FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger take_on_batches.a0_business_time CREATE TRIGGER a0_business_time BEFORE INSERT ON public.take_on_batches FOR EACH ROW WHEN ((COALESCE(current_setting('deskilo.clock'::text, true), ''::text) <> '-'::text)) EXECUTE FUNCTION business_time_stamp('brought_at')
+trigger take_on_batches.a1_values_since CREATE TRIGGER a1_values_since BEFORE INSERT OR UPDATE OF brought_at ON public.take_on_batches FOR EACH ROW WHEN ((COALESCE(current_setting('deskilo.clock'::text, true), ''::text) <> '-'::text)) EXECUTE FUNCTION take_on_values_since()
 trigger take_on_batches.zy_rest_delete CREATE TRIGGER zy_rest_delete BEFORE DELETE ON public.take_on_batches FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND (current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (old.workspace_id)::text))) EXECUTE FUNCTION business_rest_guard()
 trigger take_on_batches.zy_rest_insert CREATE TRIGGER zy_rest_insert BEFORE INSERT ON public.take_on_batches FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND (current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (new.workspace_id)::text))) EXECUTE FUNCTION business_rest_guard()
 trigger take_on_batches.zy_rest_truncate CREATE TRIGGER zy_rest_truncate BEFORE TRUNCATE ON public.take_on_batches FOR EACH STATEMENT EXECUTE FUNCTION business_rest_guard_truncate()

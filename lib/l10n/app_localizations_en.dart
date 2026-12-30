@@ -75295,7 +75295,43 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get systemDateWhyApproval =>
+      'Issuing needs an approval here. Allow the owner to issue without one, or issue the invoice by hand, then try the day again.';
+
+  @override
+  String get systemDateWhyBusiness =>
+      'Details of the business are missing on the invoice. Complete its address and tax data, then try the day again.';
+
+  @override
+  String get systemDateWhyClosed =>
+      'Issuing invoices is switched off for this business. Switch it on under Features, then try the day again.';
+
+  @override
+  String get systemDateWhyCustomer =>
+      'Details of a customer are missing on the invoice. Complete the address and tax data of that customer, then try the day again.';
+
+  @override
+  String get systemDateWhyFault =>
+      'This is a fault of the server, not of your data. Try the day again; if it stops once more, give the code to support.';
+
+  @override
+  String get systemDateWhyInvoice =>
+      'Details are missing on an invoice of this day. The list of invoices not issued by themselves names them. Complete them, then try the day again.';
+
+  @override
+  String get systemDateWhyRule =>
+      'A rule of the app refused what the job wanted to write. Look at what is due on that day, change it, then try the day again.';
+
+  @override
+  String get systemDateWhyVat =>
+      'The VAT number of a customer is not checked yet. Check it on the customer’s page, then try the day again.';
+
+  @override
   String get systemDateWill => 'What will happen';
+
+  @override
+  String get systemDateWillBefore =>
+      'For the days before the business was created, lists stay empty and figures show nothing or zero.';
 
   @override
   String systemDateWillDays(int count, String jobs) {

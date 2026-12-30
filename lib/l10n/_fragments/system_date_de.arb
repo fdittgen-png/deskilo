@@ -60,5 +60,14 @@
   "systemDateUnread": "Das Datum dieses Testbetriebs ist noch nicht bekannt. Bis dahin wird nichts gespeichert.",
   "systemDateLookAgain": "Das Datum dieses Betriebs ist jetzt {moment}. Sehen Sie Offenes noch einmal an, dann speichern Sie. Ihre Eingaben sind noch da.",
   "systemDateLooked": "Angesehen",
-  "meDateThere": "Datum dort: {date}"
+  "meDateThere": "Datum dort: {date}",
+  "systemDateWhyApproval": "Das Ausstellen braucht hier eine Freigabe. Erlauben Sie der Inhaberin oder dem Inhaber das Ausstellen ohne Freigabe oder stellen Sie die Rechnung von Hand aus. Versuchen Sie den Tag dann noch einmal.",
+  "systemDateWhyClosed": "Das Ausstellen von Rechnungen ist für diesen Betrieb ausgeschaltet. Schalten Sie es unter Funktionen ein und versuchen Sie den Tag dann noch einmal.",
+  "systemDateWhyBusiness": "Auf der Rechnung fehlen Angaben zum Betrieb. Ergänzen Sie Adresse und Steuerdaten und versuchen Sie den Tag dann noch einmal.",
+  "systemDateWhyCustomer": "Auf der Rechnung fehlen Angaben zu einem Kunden. Ergänzen Sie dessen Adresse und Steuerdaten und versuchen Sie den Tag dann noch einmal.",
+  "systemDateWhyVat": "Die Umsatzsteuer-ID eines Kunden ist noch nicht geprüft. Prüfen Sie sie auf der Seite des Kunden und versuchen Sie den Tag dann noch einmal.",
+  "systemDateWhyInvoice": "Auf einer Rechnung dieses Tages fehlen Angaben. Die Liste der nicht von selbst ausgestellten Rechnungen nennt sie. Ergänzen Sie sie und versuchen Sie den Tag dann noch einmal.",
+  "systemDateWhyRule": "Eine Regel der App hat abgelehnt, was die Aufgabe schreiben wollte. Sehen Sie nach, was an diesem Tag fällig ist, ändern Sie es und versuchen Sie den Tag dann noch einmal.",
+  "systemDateWhyFault": "Das ist ein Fehler des Servers, nicht Ihrer Daten. Versuchen Sie den Tag noch einmal. Hält er wieder an, geben Sie den Code dem Support.",
+  "systemDateWillBefore": "Für die Tage, bevor der Betrieb angelegt wurde, bleiben Listen leer, und Zahlen zeigen nichts oder null."
 }
