@@ -40,8 +40,12 @@ final workspaceClockProvider = FutureProvider.family<({WorkspaceClock clock, Dat
 
 /// The days, jobs and changes of a chosen date, read again after each change.
 final clockHistoryProvider = FutureProvider.autoDispose.family<ClockHistory, String>((ref, workspaceId) async {
-  ref.watch(workspaceClockProvider(workspaceId));
-  return ref.watch(workspaceClockRepositoryProvider).history(workspaceId);
+  final server = ref.watch(workspaceClockRepositoryProvider);
+  await ref.watch(workspaceClockProvider(workspaceId).future);
+  if (!ref.mounted) return const ClockHistory();
+  // The clock is known here, the header that follows it perhaps not yet: reading it brings it up to date before the call leaves.
+  ref.read(clockHeaderProvider);
+  return server.history(workspaceId);
 }, name: 'clockHistoryProvider');
 
 /// The moment a [clock] heard at [heard] stands on, for the clock of the app; null: real time. While days wait the date does not run.

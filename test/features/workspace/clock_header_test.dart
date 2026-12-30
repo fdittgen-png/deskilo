@@ -5,6 +5,7 @@ import 'package:deskilo/core/backend/business_date_gate.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/time/clock_doubt.dart';
 import 'package:deskilo/core/trace/guarded.dart';
+import 'package:deskilo/features/workspace/application/system_date_commands.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_clock.dart';
 import 'package:deskilo/features/workspace/providers/workspace_clock_providers.dart';
@@ -26,12 +27,41 @@ class _Clocks implements WorkspaceClockRepository {
   final asked = <String>[];
   bool down = false;
 
+  /// What each call after a change said about the date it was made with.
+  final said = <String?>[];
+
+  /// The client whose header is looked at.
+  late SupabaseClient client;
+
   @override
   Future<WorkspaceClock> read(String id) async {
     asked.add(id);
     if (down) throw const PostgrestException(message: 'down', code: '57014');
     return WorkspaceClock(workspaceId: id, revision: revisions[id] ?? 0, timezone: 'Europe/Paris', now: kTestNow, realNow: kTestNow);
   }
+
+  @override
+  Future<ClockHistory> history(String id) async {
+    said.add(client.rest.headers[clockHeader]);
+    return const ClockHistory();
+  }
+
+  @override
+  Future<WorkspaceClock> choose(String id, DateTime local, {required int revision, bool runs = false, ClockHour? hour}) async {
+    revisions[id] = revision + 1;
+    return _stands(id, daysLeft: 1);
+  }
+
+  @override
+  Future<WorkspaceClock> runDay(String id) async {
+    said.add(client.rest.headers[clockHeader]);
+    return _stands(id);
+  }
+
+  /// The clock of [id] with [daysLeft] days that wait.
+  WorkspaceClock _stands(String id, {int daysLeft = 0}) => WorkspaceClock(
+    workspaceId: id, revision: revisions[id] ?? 0, timezone: 'Europe/Paris', now: kTestNow, realNow: kTestNow, daysLeft: daysLeft,
+  );
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -46,6 +76,7 @@ void main() {
     selected = _real;
     clocks = _Clocks();
     client = SupabaseClient('https://host.example', 'key', authOptions: const AuthClientOptions(autoRefreshToken: false));
+    clocks.client = client;
     container = ProviderContainer(
       retry: (_, _) => null,
       overrides: [
@@ -76,6 +107,26 @@ void main() {
     expect(await saidIn(_test('a')), 'a:4');
     expect(await saidIn(_test('b')), isNull); // it never had a date
     expect(await saidIn(_real), isNull);
+  });
+
+  test('the days are read with the date as it is after the change, not as it was before', () async {
+    clocks.revisions['a'] = 3;
+    await saidIn(_test('a'));
+    container.listen(clockHistoryProvider('a'), (_, _) {});
+    await container.read(clockHistoryProvider('a').future);
+    clocks.revisions['a'] = 4;
+    container.invalidate(workspaceClockProvider('a'));
+    await container.read(clockHistoryProvider('a').future);
+    await pumpEventQueue();
+    expect(clocks.said, ['a:3', 'a:4'], reason: 'the server refuses a call that says the date before the change');
+  });
+
+  test('the first day after a change is run with the new date', () async {
+    clocks.revisions['a'] = 3;
+    await saidIn(_test('a'));
+    container.listen(systemDateCommandsProvider('a'), (_, _) {});
+    await container.read(systemDateCommandsProvider('a').notifier).choose(DateTime.utc(2027, 1, 31, 16, 30), revision: 3, runs: false);
+    expect(clocks.said, ['a:4']);
   });
 
   test('a real business says nothing and is not asked about', () async {
