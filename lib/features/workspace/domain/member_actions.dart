@@ -138,7 +138,7 @@ bool _offers(MemberAction action, MemberActionFacts f) => switch (action) {
   MemberAction.kioskToggle => _kioskToggle(f),
   MemberAction.kioskSelfRevert => f.isSelf && f.member.isKiosk,
   MemberAction.addRole => f.on(WorkspaceFeature.roleAssignment) && f.givesThemARole,
-  MemberAction.subscription => f.managesMembers && !f.member.isKiosk,
+  MemberAction.subscription => f.managesMembers && !f.member.isKiosk && !f.member.isOnlyCustomer,
   MemberAction.pauseOrReactivate => _pauseOrReactivate(f),
   MemberAction.overage ||
   MemberAction.makeAdminOrMember ||

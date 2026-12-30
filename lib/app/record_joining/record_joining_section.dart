@@ -55,7 +55,7 @@ class RecordJoiningSection extends ConsumerWidget {
   /// Opens the record [id]: beside the customers when this one is read there, else on the page of the member it is.
   Future<void> _open(BuildContext context, WidgetRef ref, String id) async {
     final parties = ref.read(billingCustomersWithOneTimeProvider(who.workspaceId)).settled;
-    final isMember = ref.read(workspaceMembersProvider).settled?.any((m) => m.id == id) ?? false;
+    final isMember = ref.read(workspaceMembersProvider).settled?.withCustomers.any((m) => m.id == id) ?? false;
     if (customer != null && (parties?.any((p) => p.subjectId == id) ?? false)) {
       context.go(Routes.moneyCustomer(id));
     } else if (isMember) {
