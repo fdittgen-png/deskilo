@@ -8,6 +8,7 @@
 #   server.sh start [NAME]  starts the virtual machine if it is off, then the stack NAME (one, or two for the move)
 #   server.sh status [NAME] what runs, on which addresses, and what it holds in memory and on disk
 #   server.sh stop [NAME]   stops the stack and keeps its data
+#   server.sh settle        books only what the running town may still take; town.mjs calls it once its browser is open
 #   server.sh off           stops every stack and the virtual machine, and gives the memory back
 #   server.sh wipe NAME     deletes the data of the stack NAME, for a town from the beginning
 #
@@ -50,13 +51,21 @@ configure() {
 
 machine_runs() { colima status -p "$PROFILE" >/dev/null 2>&1; }
 
-# Books the memory of the virtual machine for as long as it runs: a small process stands for it.
+# Books [mb] for as long as the virtual machine runs: a small process stands for it. The machine is no child of that
+# process, so what it uses already counts as taken twice, in the booking and in the free memory: see settle.
 hold() {
   [ -f "$HELD" ] && kill -0 "$(cat "$HELD")" 2>/dev/null && return 0
   mkdir -p "$(dirname "$HELD")"
   nohup "$REPO/tool/web/town/server.sh" _hold >/dev/null 2>&1 &
   echo $! >"$HELD"
-  python3 "$TOOLS/ram.py" take town 4500 "$(cat "$HELD")" "${TOWN_WAIT_S:-1800}" || { release; exit 75; }
+  python3 "$TOOLS/ram.py" take town "$1" "$(cat "$HELD")" "${TOWN_WAIT_S:-1800}" || { release; exit 75; }
+}
+# Changes the booking of the running town to what it may still take. The old one goes first: with it in place the jobs
+# that wait would keep this one waiting behind them.
+settle() {
+  machine_runs || { echo "the virtual machine is off" >&2; exit 1; }
+  release || true
+  hold 1000
 }
 release() { [ -f "$HELD" ] && kill "$(cat "$HELD")" 2>/dev/null; rm -f "$HELD"; }
 
@@ -90,7 +99,7 @@ start() {
   local dir from=$SECONDS
   dir=$(configure "$1")
   [ "$(df -g / | tail -1 | awk '{print $4}')" -ge 14 ] || { echo "less than 14 GB free: tidy up first" >&2; exit 75; }
-  hold
+  hold 4500
   machine_runs || "$COLIMA" start || { release; exit 75; }
   all_images
   # A network of its own, whose ports are opened on 127.0.0.1 only: by default Docker opens them to the whole network.
@@ -118,6 +127,7 @@ case "${1:-}" in
   start) start "${2:-one}" ;;
   status) status "${2:-one}" ;;
   stop) supabase stop --workdir "$(configure "${2:-one}")" ;;
+  settle) settle ;;
   off)
     for name in one two; do [ -d "build/town/$name" ] && supabase stop --workdir "build/town/$name" >/dev/null 2>&1 || true; done
     "$COLIMA" stop || true

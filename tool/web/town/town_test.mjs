@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { Book } from './book.mjs';
+import { overdue } from './others.mjs';
 import { fileOf, outfitOf } from './outfit.mjs';
 import { assertTestBusiness, assertTestName } from './guard.mjs';
 import { count, countTable, readScenario } from './reader.mjs';
@@ -147,4 +148,13 @@ test('a file for the app has a number for each record and quotes a name that hol
   const t = (key) => key;
   assert.equal(fileOf('customers', [{ name: 'Ada' }, { name: 'Bo, "the" baker' }], t),
     'takeOnColumnKey,exportColumnNameCompany\nC001,Ada\nC002,"Bo, ""the"" baker"\n');
+});
+
+test('the town makes room for a job that has waited too long, sooner for one that a person waits for', () => {
+  const status = [
+    'free 4071 MB, level 77 %, booked 6800 of 7000 MB', '  runs  analyze 3600 MB (now 555), 717 s, pid 1, w1.noindex',
+    '  waits tests-long 4500 MB (now 16), 301 s, pid 2, w2.noindex', '  waits rules 1200 MB (now 16), 301 s, pid 3, w3.noindex',
+    '  waits pgtap 1500 MB (now 16), 601 s, pid 4, w4.noindex',
+  ].join('\n');
+  assert.deepEqual(overdue(status), [{ name: 'tests-long', seconds: 301 }, { name: 'pgtap', seconds: 601 }]);
 });

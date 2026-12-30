@@ -8,9 +8,15 @@
 //    "leaveOut": ["Walk-ins"], "items": {"Lamp": "65"}}
 //
 // A business that charges no VAT has "answer" in its identity, the key of its answer on the page, and no "vatId".
+// and for a business that gives classes, "on" being the hours of each one in the week:
+//
+//   {"studio": {"teacher": "Ada Moss", "room": "Studio", "places": "10",
+//    "classes": [{"name": "Yoga", "price": "18.00", "minutes": "60", "on": [{"weekday": "Tuesday", "minute": 1110}]}],
+//    "products": [{"name": "Month", "kind": "sessionProductKindMembership", "price": "89.00"}]}}
+//
 // "leaveOut" are names that stand for no customer or supplier, "items" the price of each item with VAT in it. What the
 // app can read from a file is handed over as one; a person with sixty customers would do the same.
-import { open, SAVE, readStatement, typeBankAccount, typeIdentity } from '../walk/ways.mjs';
+import { open, pickTime, SAVE, readStatement, typeBankAccount, typeIdentity } from '../walk/ways.mjs';
 import { table } from './reader.mjs';
 
 /** What the business [plan] is fitted out with: its outfit in the plan with the names that [scenario] has for it. */
@@ -81,10 +87,75 @@ async function bring({ book, t }, person, id, kind, records) {
   });
 }
 
+/** Sets up what a business with classes offers: the classes, who gives them and where, their hours, and what is sold for them. */
+async function openStudio({ book, t }, person, id, { teacher, room, places, classes, products = [] }) {
+  const inClasses = [t('featureSessionsTitle')];
+  const inSetup = [...inClasses, t('navLevelSetup')];
+  const once = (what, words, act) => book.once(id + '/' + what, { look: async () => null, act: () => person.step(words, act) });
+  for (const one of classes) {
+    await once('class/' + one.name, 'offers "' + one.name + '" as a class', async (app) => {
+      await open(app, [t('uxNavSales'), t('navLevelSetup')], t('servicesTitle'));
+      await app.tap(t('servicesNew'));
+      await app.fill(t('servicesName'), one.name);
+      // the choice before the numbers: the fields of a class unfold with it (walk/journeys/studio.mjs)
+      await app.choose(t('servicesOfferedAs'), t('servicesOfferedClass'));
+      await app.fill(t('servicesPrice'), one.price);
+      await app.fill(t('servicesDuration'), one.minutes);
+      await app.fill(t('servicesUsualCapacity'), places);
+      await app.tap(t('commonSave'));
+      await app.see(one.name);
+    });
+  }
+  await once('teacher', 'adds a teacher', async (app) => {
+    await open(app, inSetup, t('sessionPractitionersTitle'));
+    await app.tap(t('sessionPractitionerAdd'));
+    await app.fill(t('sessionPractitionerName'), teacher);
+    for (const { name } of classes) await app.tap(name);
+    await app.tap(SAVE);
+    await app.see(teacher);
+  });
+  await once('room', 'adds a room', async (app) => {
+    await open(app, inSetup, t('sessionRoomsTitle'));
+    await app.tap(t('sessionRoomAdd'));
+    await app.fill(t('servicesName'), room);
+    await app.fill(t('sessionRoomCapacity'), places);
+    await app.tap(SAVE);
+    await app.see(room);
+  });
+  for (const { name, kind, price } of products) {
+    await once('product/' + name, 'sells "' + name + '" from now on', async (app) => {
+      await open(app, inSetup, t('sessionProductsTitle'));
+      await app.tap(t('sessionProductAdd'));
+      await app.tap(t(kind));
+      await app.fill(t('servicesName'), name);
+      await app.fill(t('servicesPrice'), price);
+      await app.tap(SAVE);
+      await app.see(name);
+    });
+  }
+  for (const { name, minutes, on } of classes) {
+    for (const { weekday, minute } of on) {
+      await once('hours/' + name + '/' + weekday + '/' + minute, 'puts "' + name + '" on the timetable of each ' + weekday, async (app) => {
+        await open(app, inClasses, t('sessionTimetableTitle'));
+        await app.tap(t('sessionTimetableAdd'));
+        await app.tap(name);
+        await app.see(room); // the only teacher and the only room are chosen already
+        await app.tap(weekday);
+        await app.tap(t('sessionTimetableStartTime'));
+        await pickTime(app, minute);
+        await app.fill(t('sessionTimetableDuration'), minutes);
+        await app.tap(SAVE);
+        const said = await app.see('Saved: '); // "Saved: 8 sessions for the coming weeks."
+        return { said: said.text };
+      });
+    }
+  }
+}
+
 /** Fits the business of [plan] out through [person], who owns it and stands in it. */
 export async function fitOut(context, person, plan) {
   const { book, t } = context;
-  const { identity, bank, opening, customers, suppliers, items } = plan.outfit;
+  const { identity, bank, opening, customers, suppliers, items, studio } = plan.outfit;
   const id = 'setup/' + plan.id;
   if (identity) {
     await book.once(id + '/identity', {
@@ -113,4 +184,5 @@ export async function fitOut(context, person, plan) {
   await bring(context, person, id, 'customers', customers);
   await bring(context, person, id, 'suppliers', suppliers);
   await bring(context, person, id, 'items', items);
+  if (studio) await openStudio(context, person, id, studio);
 }
