@@ -6,23 +6,27 @@
 import { open } from '../walk/ways.mjs';
 import { ownerOf } from './standing.mjs';
 import { table } from './reader.mjs';
+import { Difference } from './stops.mjs';
 import { euros } from './trade.mjs';
 
 /** What the pages of the business [id] have to say at the end of [date], in cents, by the lines that [book] has as done. */
 export function figuresOf(file, book, id, date) {
   const documents = new Map(table(file, 'Documents').map((d) => [d.ID, d]));
   const batches = new Set((file.Tickets ? table(file, 'Tickets') : []).map((one) => one.Batch)); // the till has a report of its own
+  const settled = new Set(table(file, 'Calendar').filter((row) => row.Space === id && row.Action === 'Settlement').map((row) => /^F\d+/.exec(row.Detail)?.[0]));
   const documentLine = new Map(table(file, 'Calendar').filter((row) => row.Space === id && row.Action === 'Document').map((row) => [/^F\d+/.exec(row.Detail)?.[0], row.ID]));
   const sum = { invoiced: 0, received: 0, owed: 0, toPay: 0, open: [] };
   for (const row of table(file, 'Calendar')) {
-    if (row.Space !== id || row.Date > date || !['Document', 'Supplier bill', 'Settlement'].includes(row.Action)) continue;
+    if (row.Space !== id || row.Date > date || !['Document', 'Supplier bill', 'Settlement', 'Bank match'].includes(row.Action)) continue;
     const doc = documents.get(/^F\d+/.exec(row.Detail)?.[0]);
+    // between two businesses of the town only the seller has a line for the payment: for the buyer the match stands for it
+    if (row.Action === 'Bank match' && (doc?.Buyer !== id || settled.has(doc.ID))) continue;
     if (!doc || doc.CCY !== 'EUR' || batches.has(doc.ID)) continue;
     if (book.of(row.ID)?.state !== 'done') { sum.open.push(row.ID); continue; }
     const sold = documentLine.get(doc.ID); // a pass on its month counts with the bill of that month, and its payment with the match
     if (sold && book.of(sold)?.gave?.onMonth && !book.of(sold).gave.number) { sum.open.push(row.ID); continue; }
     const cents = Math.round(Number(doc.EUR) * 100);
-    const paid = row.Action === 'Settlement';
+    const paid = row.Action === 'Settlement' || row.Action === 'Bank match';
     const thisMonth = row.Date.slice(0, 7) === date.slice(0, 7);
     if (doc.Seller === id) {
       sum.owed += paid ? -cents : cents;
@@ -42,6 +46,14 @@ export const centsBelow = (words, heading, paid = 'Paid on') => (words.some((lin
   ? words.slice(words.findIndex((line) => line.endsWith(heading)) + 1).filter((line) => !line.includes(paid)) : words.filter((line) => / shown .*Total/.test(line)))
   .flatMap((line) => line.match(/€[\d,]+\.\d\d/g)?.slice(-1) ?? [])
   .reduce((sum, amount) => sum + Math.round(Number(amount.replace(/[€,]/g, '')) * 100), 0);
+
+/** What [book] says of the comparison of the business [id] on [date]: "equal", with how many lines were left out, or "-". */
+export function comparedOn(book, id, date) {
+  const key = 'compared/' + id + '/' + date;
+  const last = [...book.entries].filter(([one, { state }]) => (one === key || one.startsWith(key + '/')) && state === 'done').at(-1);
+  const without = /\/without (\d+)/.exec(last?.[0] ?? '')?.[1];
+  return last ? 'equal' + (without ? ' -' + without : '') : '-';
+}
 
 /** Reads the figures of [date] on the pages of the business of [plan] and compares them; a difference stops the run. */
 export async function compareDay(context, { plan, date }) {
@@ -76,7 +88,7 @@ export async function compareDay(context, { plan, date }) {
         if (owed !== due.toPay) wrong.push('owed to suppliers is not ' + euros(due.toPay) + ' but ' + euros(owed) + ' in: ' + words.filter((w) => w.includes('€') || w.endsWith(t('purchasesOwedSuppliers'))).join('; '));
       }
       await app.press('Escape'); // what is still to pay lies over the page, and would cover what comes next
-      if (wrong.length) throw new Error(wrong.join('; '));
+      if (wrong.length) throw new Difference(wrong.join('; '));
       return { compared: due };
     }),
   });

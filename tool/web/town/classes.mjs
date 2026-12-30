@@ -9,6 +9,7 @@ import { personCalled } from './people.mjs';
 import { table } from './reader.mjs';
 import { openAccount } from './setup.mjs';
 import { ownerOf } from './standing.mjs';
+import { Difference } from './stops.mjs';
 import { documentOf } from './trade.mjs';
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -231,7 +232,7 @@ export async function readRoster(context, { line, plan, all }) {
       await app.idle();
       await app.sleep(1500);
       const room = line.detail.split(' · ')[1], shown = await app.words();
-      if (!shown.some((words) => words.includes(room))) throw new Error('the page of "' + one.name + '" does not name "' + room + '": ' + shown.join('; '));
+      if (!shown.some((words) => words.includes(room))) throw new Difference('the page of "' + one.name + '" does not name "' + room + '": ' + shown.join('; '));
       const rows = new Set();
       let came = [];
       for (let i = 0; i < 6 && came.length < due.length; i++) {
@@ -239,8 +240,8 @@ export async function readRoster(context, { line, plan, all }) {
         for (const words of await app.words()) if (words.includes(t('sessionRosterStateAttended'))) rows.add(words);
         came = due.filter((who) => [...rows].some((words) => sameName(who, words)));
       }
-      if (came.length !== due.length) throw new Error(due.length + ' of the file came, and the roster says so of ' + came.length + ': ' + [...rows].join('; '));
-      if (places.booked !== due.length) throw new Error(due.length + ' booked by the file, ' + places.booked + ' by the roster');
+      if (came.length !== due.length) throw new Difference(due.length + ' of the file came, and the roster says so of ' + came.length + ': ' + [...rows].join('; '));
+      if (places.booked !== due.length) throw new Difference(due.length + ' booked by the file, ' + places.booked + ' by the roster');
       return { compared: { came: came.length, room, ...places } };
     }),
   });
@@ -270,7 +271,7 @@ export async function compareMemberships(context, { plan, date }) {
         const valid = await soon(app, (words) => holding([who], doc.Description, words, t('deskCustomersPending', { name: doc.Description })).length);
         if (!valid) missing.push(who);
       }
-      if (missing.length) throw new Error('paid and not valid: ' + missing.join(', '));
+      if (missing.length) throw new Difference('paid and not valid: ' + missing.join(', '));
       return { compared: { valid: paid.length } };
     }),
   });

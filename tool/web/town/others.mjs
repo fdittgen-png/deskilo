@@ -3,14 +3,35 @@
 // The town shares its computer: between two lines of a day the robot looks who waits for memory. When somebody has waited
 // too long it closes its browser and gives its booking back, and goes on when they run and there is a place again.
 import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { Shortage } from './stops.mjs';
 
 /** How many seconds a job may wait before the town makes room. */
 const PATIENCE = 300;
 /** So many seconds the town stays away at most before it takes its place in the row again. */
 const AWAY = 1800;
+
+/** So many GB have to be free on the disk before a day begins: the data of the server, the pictures and the others need them. */
+const DISK = 10;
+/** The pressure on the memory at which the system begins to end programs, by its own count: 1 is none, 2 a warning. */
+const CRITICAL = 4;
+
+/** The GB that are free on the disk of [dir]. */
+const freeOn = (dir) => { const { bavail, bsize } = fs.statfsSync(dir); return bavail * bsize / 1e9; };
+
+/** The pressure on the memory as this system says it, or 0 where it does not. */
+function pressureNow() {
+  try { return Number(execFileSync('sysctl', ['-n', 'kern.memorystatus_vm_pressure_level'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })); } catch { return 0; }
+}
+
+/** Ends the run where the disk of [dir] or the memory is too short to live one more day. */
+export function enough(dir, { free = freeOn, pressure = pressureNow } = {}) {
+  if (free(dir) < DISK) throw new Shortage('only ' + free(dir).toFixed(1) + ' GB are free on the disk, and a day needs ' + DISK);
+  if (pressure() >= CRITICAL) throw new Shortage('the memory of this computer is short');
+}
 
 /** The jobs in [status], as "ram.py status" prints it, that have waited too long: {name, seconds} each. */
 export function overdue(status) {

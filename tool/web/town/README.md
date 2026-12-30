@@ -54,8 +54,14 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
 - **plans.mjs** compares the half-days of a member's plan for the month, on the member's own page, with the days of the file.
 - **tabs.mjs** puts what a member takes now and pays later on their month, for the amount of the file; the app takes it from
   the stock, and **stock.mjs** compares what is left at the end of the day.
-- **days.mjs** lives the days in order, one business after the other, and counts the kinds of line that have no way yet;
-  **acts.mjs** holds the way of each kind, and says for which of its lines there is one.
+- **days.mjs** lives a span of days with one command, in the order of the scenario: the date is chosen, each line done by the
+  person it belongs to, the figures compared, a copy of the book kept. A line that fails is tried once more in new windows and
+  then becomes a gap with its reason; so does each line that builds on it (**needs.mjs**). **acts.mjs** holds the way of each
+  kind, and says for which of its lines there is one. Started again, the run goes on where it stopped; what failed stays a gap until
+  `--retry` asks for it.
+- **stops.mjs** names the few things that end a run: a figure that differs from the scenario (it is read twice), an invoice, a bill, a
+  statement or a payment that nobody can explain, a page outside the test business, the third failure of one kind of line, and too
+  little disk or memory. **span.mjs** is the table at the end, printed also when a run stops: day, lines done of those due, figures, minutes, gaps.
 - **trade.mjs** orders goods, takes them in, records and approves the bills, issues invoices, and reads the payments of a
   day in as one statement, those to suppliers as money out; a payment has a way only once the book knows its invoice or its
   bill. The sure matches are confirmed at once, a supplier's bill is paid with its own movement.

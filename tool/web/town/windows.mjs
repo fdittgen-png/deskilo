@@ -143,6 +143,12 @@ export class Windows {
     await this.open_.get(who)?.page.screenshot({ path: to });
   }
 
+  /** Closes the browser with all that hangs in it and opens another; the people come back with their sign-ins. */
+  async renew() {
+    await this.close();
+    await this.start();
+  }
+
   /** Closes all windows, the browser and the little server of the app. */
   async close() {
     for (const who of [...this.open_.keys()]) await this.leave(who).catch(() => {});

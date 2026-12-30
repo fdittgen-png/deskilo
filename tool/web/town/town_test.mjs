@@ -9,7 +9,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { ACTS, isDone, wayOf } from './acts.mjs';
 import { Book, homeOf, keepCopy } from './book.mjs';
-import { daysOf, live, minuteOf, Tally } from './days.mjs';
+import { daysOf, live, minuteOf } from './days.mjs';
 import { giveWay, overdue } from './others.mjs';
 import { fileOf, outfitOf } from './outfit.mjs';
 import { assertTestBusiness, assertTestName } from './guard.mjs';
@@ -208,9 +208,9 @@ test('the days are lived one after the other, in each the businesses in the orde
 test('a kind without a way is counted and named, and no business is opened for it', async () => {
   const days = daysOf(readScenario(town([['E1', '2031-01-02', '08:00', 'BA', 'PO'], ['E2', '2031-01-02', '09:00', 'BA', 'Quote']])), { from: '2031-01-01', to: '2031-01-31' });
   const book = { of: (id) => (id === 'E2' ? { state: 'done' } : undefined) }; // what is done already is not done again
-  const tally = await live({ book, log: assert.fail }, [{ id: 'BA' }], days, { Quote: assert.fail });
-  assert.match(String(tally), /^PO +done 0, no way yet 1\nQuote +done 1, no way yet 0$/);
-  assert.equal(String(new Tally()), '');
+  const table = await live({ book, log: () => {}, giveWay: assert.fail }, [{ id: 'BA' }], days, { Quote: assert.fail });
+  assert.match(String(table), /^2031-01-02  BA +1 of 2 .* without a way: 1 PO\nin all: 1 of 2 lines done/);
+  assert.equal(String(await live({ book, log: assert.fail }, [], [])), 'no line is due');
 });
 
 test('goods are ordered at the price before VAT of their bill, and only what the book knows an invoice of is paid', () => {

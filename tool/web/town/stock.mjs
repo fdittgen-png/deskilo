@@ -5,23 +5,33 @@
 import { open } from '../walk/ways.mjs';
 import { ownerOf } from './standing.mjs';
 import { table } from './reader.mjs';
+import { Difference } from './stops.mjs';
 import { ticketOf } from './till.mjs';
 
 /** Whether [line] is what the sales at the till of [plan] take from the stock of the thing sold there. */
 export const takenBySales = (_, { line, plan }) =>
   line.detail === 'Issue' && !!plan.outfit?.till && line.party === plan.outfit.till.item;
 
-/** What of [item] the business [id] has to hold at the end of [date], after all that came and went by the scenario. */
-export const heldAfter = (file, id, item, date) => table(file, 'Calendar')
-  .filter((row) => row.Space === id && row.Action === 'Stock' && row.Party === item && row.Date <= date)
-  .reduce((sum, row) => sum + Number(row.Qty), 0);
+/**
+ * What of [item] the business [id] has to hold at the end of [date], after all that came and went by the scenario. With
+ * the [book], what a tab took that nobody put on a month is left out, and what came in or went on an earlier day without being done.
+ */
+export function heldAfter(file, id, item, date, book) {
+  const rows = table(file, 'Calendar').filter((row) => row.Space === id && row.Date <= date);
+  const isDone = (row) => book.of(row.ID)?.state === 'done';
+  const moved = (row) => {
+    if (!book) return true;
+    const tab = row.Detail === 'Issue' && rows.find((one) => one.Action === 'Tab' && one.Link === row.Link && one.Start === row.Start && one.Date === row.Date);
+    return tab ? isDone(tab) : (row.Detail === 'Issue' && row.Date === date) || isDone(row);
+  };
+  return rows.filter((row) => row.Action === 'Stock' && row.Party === item && moved(row)).reduce((sum, row) => sum + Number(row.Qty), 0);
+}
 
 /** Compares what the list of the items holds of the thing in [line] with the scenario. */
 export async function checkStock(context, { line, plan, all }) {
   const { book, t, file } = context;
-  const sales = all.filter((l) => l.kind === 'Tab' || ticketOf(file, l));
-  if (sales.some((l) => book.of(l.id)?.state !== 'done')) throw new Error(line.id + ': the sales of the day are not all done');
-  const held = heldAfter(file, plan.id, line.party, line.date);
+  if (all.filter((l) => ticketOf(file, l)).some((l) => book.of(l.id)?.state !== 'done')) throw new Error(line.id + ': the sales of the day are not all done');
+  const held = heldAfter(file, plan.id, line.party, line.date, book);
   const owner = await ownerOf(context, plan);
   await book.once(line.id, {
     look: async () => null,
@@ -30,7 +40,7 @@ export async function checkStock(context, { line, plan, all }) {
       await open(app, [t('permModuleStock')], t('stockItemsTitle'));
       await app.idle();
       const row = (await app.words()).find((words) => words.includes(line.party));
-      if (!new RegExp('(^|[^\\d.,-])' + held + '($|[^\\d.,])').test(row ?? '')) throw new Error('the list says "' + row + '" and not ' + held);
+      if (!new RegExp('(^|[^\\d.,-])' + held + '($|[^\\d.,])').test(row ?? '')) throw new Difference('the list says "' + row + '" and not ' + held);
       return { compared: { held } };
     }),
   });

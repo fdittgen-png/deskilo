@@ -11,11 +11,15 @@ import { KINDS } from './kinds.mjs';
 /** What a line can be; the counts have a column for each. */
 export const SORTS = ['step', 'figure', 'note', 'impossible'];
 
-/** The rows of the table [name] of [file] as records, by the names of the columns. */
+/** The records of each table that was asked for: a year has many thousand rows, and each line of a day asks for them several times. */
+const RECORDS = new WeakMap();
+
+/** The rows of the table [name] of [file] as records, by the names of the columns; nobody may change them. */
 export function table(file, name) {
   if (!Array.isArray(file[name])) throw new Error('the scenario has no table "' + name + '"');
   const [columns, rows] = file[name];
-  return rows.map((row) => Object.fromEntries(columns.map((column, i) => [column, row[i]])));
+  if (!RECORDS.has(rows)) RECORDS.set(rows, rows.map((row) => Object.fromEntries(columns.map((column, i) => [column, row[i]]))));
+  return RECORDS.get(rows);
 }
 
 /** The number of a document or of an entry at the beginning of a detail: "F1" in "F1 · Flour". */

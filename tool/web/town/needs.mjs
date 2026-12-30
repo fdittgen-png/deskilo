@@ -1,0 +1,58 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// Which lines of the scenario a line builds on. Where one of them is not done, the line itself cannot be: nobody comes in
+// at a desk that is not reserved, and a payment settles no invoice that was never issued.
+import { deskIn } from './bookings.mjs';
+import { classIn } from './classes.mjs';
+import { billsMonth } from './months.mjs';
+import { table } from './reader.mjs';
+import { closesTill, ticketOf } from './till.mjs';
+import { documentOf, invoicedBy } from './trade.mjs';
+
+/** What only a member can do or be charged for, so they have to have joined first. */
+const OF_MEMBERS = new Set(['Reservation', 'Check-in', 'Attendance', 'Tab', 'Entitlement']);
+
+/** The lines of the business [id] in the scenario, whatever their day. */
+const rowsOf = (file, id) => (file?.Calendar ? table(file, 'Calendar').filter((row) => row.Space === id) : []);
+
+/** The number of the document that [detail] begins with, or undefined. */
+const numberIn = (detail) => /^F\d+/.exec(detail ?? '')?.[0];
+
+/** What each kind builds on, as IDs; [all] are the lines of the day and [rows] those of the business. */
+const NEEDS = {
+  'Check-in': (_, { line, all }) => all.filter((l) => l.kind === 'Reservation' && l.link === line.link && deskIn(l.detail)?.desk === deskIn(line.detail)?.desk).map((l) => l.id),
+  Attendance: (_, { line, plan }, rows) => {
+    const one = classIn(plan, line);
+    return one ? rows.filter((row) => row.Action === 'Reservation' && row.Party === line.party && row.Detail === one.name + ' · ' + one.date).map((row) => row.ID) : [];
+  },
+  Yoga: (_, { line, all }) => all.filter((l) => l.kind === 'Attendance' && l.link === line.link).map((l) => l.id),
+  Stock: ({ file }, { line, plan, all }) => {
+    if (line.detail === 'Receipt') return all.filter((l) => l.kind === 'PO' && l.link === line.link).map((l) => l.id);
+    if (line.detail !== 'Issue') return [];
+    if (line.party === plan.outfit?.till?.item) return all.filter((l) => ticketOf(file, l)).map((l) => l.id);
+    return all.filter((l) => l.kind === 'Tab' && l.link === line.link && l.start === line.start).map((l) => l.id);
+  },
+  Document: (context, { line, plan, all }, rows) => {
+    if (/ × \d+$/.test(documentOf(context.file, line)?.Description ?? '')) return all.filter((l) => l.link === line.link && (l.kind === 'PO' || (l.kind === 'Stock' && l.detail === 'Receipt'))).map((l) => l.id);
+    if (closesTill(context, { line, plan })) return all.filter((l) => ticketOf(context.file, l)).map((l) => l.id);
+    // the button of the bill says its amount, and what a member took in the month is a part of it
+    return billsMonth(context, { line, plan }) ? rows.filter((row) => row.Action === 'Tab' && row.Party === line.party && row.Date.slice(0, 7) === line.date.slice(0, 7)).map((row) => row.ID) : [];
+  },
+  Settlement: ({ file }, { line, plan }) => [invoicedBy(file, plan, line)?.id].filter(Boolean),
+  'Bank match': (context, { line, plan }, rows) => {
+    const paid = rows.find((row) => row.Action === 'Settlement' && numberIn(row.Detail) === numberIn(line.detail))?.ID;
+    const document = invoicedBy(context.file, plan, line)?.id;
+    const month = document && context.book.of(document)?.gave?.onMonth; // a pass on its month: the bill of that month settles it
+    const bill = month && rows.find((row) => row.Action === 'Document' && row.Party === line.party && row.Date.slice(0, 7) === month && billsMonth(context, { line: { ...line, detail: row.Detail }, plan }))?.ID;
+    return [document, paid, bill].filter(Boolean);
+  },
+};
+
+/** The IDs of the lines that the line of [the] builds on, those of other days too. */
+export function needsOf(context, the) {
+  const { line, plan } = the, all = the.all ?? [];
+  const rows = rowsOf(context.file, plan?.id);
+  const joins = OF_MEMBERS.has(line.kind) ? rows.filter((row) => row.Action === 'Join' && row.Party === line.party).map((row) => row.ID) : [];
+  const own = Object.hasOwn(NEEDS, line.kind) ? NEEDS[line.kind](context, { ...the, all }, rows) : [];
+  return [...new Set([...joins, ...own])].filter((id) => id !== line.id);
+}

@@ -11,6 +11,7 @@ import { ACTS, wayOf } from './acts.mjs';
 import { numbersOf, statementsIn } from './before.mjs';
 import { Book } from './book.mjs';
 import { holding, roomOf } from './classes.mjs';
+import { figuresOf } from './compare.mjs';
 import { live } from './days.mjs';
 
 const PLAN = { id: 'BA', name: 'The hall UAT', owner: { id: 'P9', name: 'Bo Reed', email: 'bo@town.invalid' }, outfit: { studio: {
@@ -96,6 +97,26 @@ test('a payment to a supplier is money out on the statement, has a way once its 
   const paid = scene(t, ['button: €620.00 · F3 Mill bankReviewSettles F3'], done);
   await paid.run('E6');
   assert.ok(!paid.seen.some((one) => one.includes('bankOutConfirmBill')) && paid.book.of('E6').found);
+});
+
+test('a payment between two businesses of the town, for which the buyer has no line, comes with the match and pays the bill', async (t) => {
+  const file = { ...FILE, Calendar: [FILE.Calendar[0], [...FILE.Calendar[1].filter(([id]) => id !== 'E5')]] };
+  const { seen, context } = scene(t, ['button: €620.00 · F3 Mill'], { E3: { bill: 'F3' } });
+  context.file = file;
+  const the = { line: lineOf('E6'), plan: PLAN, all: [lineOf('E6')] };
+  await wayOf(context, the, ACTS)(context, the);
+  assert.deepEqual(context.book.of('bank/BA/2031-01-09').gave, { lines: ['E6'] });
+  assert.ok(seen.includes('taps bankOutConfirmBill €620.00 F3'), seen.join('; '));
+  const figures = (done) => figuresOf(file, { of: (id) => (done.includes(id) ? { state: 'done' } : undefined) }, 'BA', '2031-01-09');
+  assert.deepEqual([figures(['E3']).toPay, figures(['E3', 'E6']).toPay], [62000, 0]);
+  assert.ok(figures(['E3']).open.includes('E6'));
+});
+
+test('the hire of a room is an invoice with a line of text, like a lease', () => {
+  const Documents = [FILE.Documents[0], [['F7', 'BA', 'Shop', 'Workshop room', 'EUR', 70, 'F7'], ['F8', 'BA', 'Shop', 'Salon · 8 classes × 32', 'EUR', 256, 'F8'], ['F9', 'BA', 'Shop', 'Lamp × 2', 'EUR', 9, 'F9']]];
+  const way = (detail) => wayOf({ file: { ...FILE, Documents }, book: { of: () => undefined } }, { line: { ...lineOf('E1'), detail }, plan: PLAN, all: [] }, ACTS);
+  assert.ok(way('F7 · Workshop room') && way('F8 · Salon · 8 classes × 32'));
+  assert.equal(way('F9 · Lamp × 2'), null);
 });
 
 test('the scenario says in which room a class of one day is, and a membership that waits for its payment is not valid', () => {

@@ -7,6 +7,7 @@ import { broughtBefore, doubtful, numbersOf, throughStatements } from './before.
 import { personIn } from './people.mjs';
 import { table } from './reader.mjs';
 import { ownerOf } from './standing.mjs';
+import { Doubt } from './stops.mjs';
 
 /** The number of an order or of an invoice in the words of a page. */
 const NUMBER = /\b[A-Z]{2,}-\d{4}-\d+\b/;
@@ -52,7 +53,7 @@ async function fillDue(app, t, doc) {
 const orderOf = (all, line) => all.find((l) => l.kind === 'PO' && l.link === line.link);
 
 /** What a step asks when nobody knows whether it was done: a second bill or invoice would be worse than a stop. */
-const byHand = (line) => async () => { throw new Error(line.id + ': it is not known whether this was done; look at the pages by hand'); };
+const byHand = (line) => async () => { throw new Doubt(line.id + ': it is not known whether this was done; look at the pages by hand'); };
 
 /** Opens the page of the order [number] from the list of the orders. */
 async function openOrder(app, t, number) {
@@ -138,7 +139,7 @@ export async function bill(context, { line, plan, all }) {
       await app.idle();
       const row = (await app.words()).find((words) => words.startsWith('button: ') && words.includes(' ' + doc.ID + ' '));
       if (!row) return null;
-      if (!row.includes(t('purchasesStateApproved')) && !row.includes(t('cashHubToPay'))) throw new Error('the bill ' + doc.ID + ' is there and not approved yet; look by hand');
+      if (!row.includes(t('purchasesStateApproved')) && !row.includes(t('cashHubToPay'))) throw new Doubt('the bill ' + doc.ID + ' is there and not approved yet; look by hand');
       return { bill: doc.ID };
     }),
     act: async () => {
@@ -242,7 +243,7 @@ export async function invoice(context, { line, plan }) {
 export const euros = (cents) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(cents / 100);
 
 /** The line that made the invoice, or brought the bill, which [line] pays. */
-const invoicedBy = (file, plan, line) => table(file, 'Calendar')
+export const invoicedBy = (file, plan, line) => table(file, 'Calendar')
   .map((row) => ({ id: row.ID, business: row.Space, kind: row.Action, detail: row.Detail }))
   .find((l) => ['Document', 'Supplier bill'].includes(l.kind) && l.business === plan.id && l.detail.startsWith(documentOf(file, line).ID));
 
@@ -263,16 +264,20 @@ export function paysSupplier({ book, file }, { line, plan }) {
   return doc?.Buyer === plan.id && doc.CCY === 'EUR' && book.of(invoicedBy(file, plan, line)?.id)?.state === 'done';
 }
 
+/** Whether the match of [line] stands for the payment too: between two businesses of the town only the seller has a line for that. */
+const isBuyersOnly = (file, { line, plan }) => line.kind === 'Bank match' && documentOf(file, line)?.Buyer === plan.id
+  && !table(file, 'Calendar').some((row) => row.Space === plan.id && row.Action === 'Settlement' && row.Detail.startsWith(documentOf(file, line).ID));
+
 /** Whether the bank has [line] on the statement of its day: the payment of a customer, or one to a supplier. */
-export const onStatement = (context, the) => pays(context, the) || paysSupplier(context, the);
+export const onStatement = (context, the) => (the.line.kind === 'Bank match' ? isBuyersOnly(context.file, the) && paysSupplier(context, the) : pays(context, the) || paysSupplier(context, the));
 
 /** What the bank says of a payment by or to [party] for [doc], by the ID of the scenario; a bill has it as its number too. */
 export const payment = (doc, party) => doc.ID + ' ' + party;
 
-/** The payments of the day come as one statement: the first line of them brings it, the others are on it. */
-export async function settle(context, { line, plan, all }) {
+/** Reads the payments of the day of [line] in as one statement, once, and answers its ID in the book; [line] has to be on it. */
+async function bringStatement(context, { line, plan, all }) {
   const { book, t, file } = context;
-  const payments = all.filter((l) => l.kind === 'Settlement' && onStatement(context, { line: l, plan }));
+  const payments = all.filter((l) => ['Settlement', 'Bank match'].includes(l.kind) && onStatement(context, { line: l, plan }));
   const id = 'bank/' + plan.id + '/' + line.date;
   const gave = { lines: payments.map((l) => l.id) };
   await book.once(id, {
@@ -290,7 +295,13 @@ export async function settle(context, { line, plan, all }) {
     },
   });
   if (!book.of(id).gave.lines.includes(line.id)) throw new Error(line.id + ': its payment is not on the statement of the day');
-  await book.once(line.id, { look: async () => null, act: async () => ({ by: id }) });
+  return id;
+}
+
+/** The payments of the day come as one statement: the first line of them brings it, the others are on it. */
+export async function settle(context, the) {
+  const id = await bringStatement(context, the);
+  await context.book.once(the.line.id, { look: async () => null, act: async () => ({ by: id }) });
 }
 
 /** Confirms that the payments of the day settle their invoices, all of them at once. */
@@ -303,10 +314,15 @@ export async function match(context, { line, plan, all }) {
   await book.once(id, {
     first: true,
     look: async (known) => {
-      if (known) return byHand(line)();
-      const words = await (await ownerOf(context, plan)).step('looks whether a payment is matched already', (app) => app.words());
-      const one = sure.find((l) => words.some((said) => said.includes(settled(l))));
-      return one ? doubtful(one, 'its payment is matched already') : null;
+      const words = await (await ownerOf(context, plan)).step('looks whether a payment is matched already', async (app) => {
+        // a run that was stopped, or a window that is new, does not stand on the statement any more
+        await throughStatements(app, t, (all) => all.some((one) => one.includes(payment(documentOf(file, sure[0]), sure[0].party))));
+        return app.words();
+      });
+      const there = sure.filter((l) => words.some((said) => said.includes(settled(l))));
+      if (known && there.length === sure.length) return { lines: sure.map((l) => l.id) };
+      if (known && !words.some((said) => said.includes(t('bankSureConfirm', { count: sure.length, total: euros(cents) })))) return byHand(line)();
+      return there.length ? doubtful(there[0], 'its payment is matched already') : null;
     },
     act: async () => {
       const owner = await ownerOf(context, plan);
@@ -325,8 +341,9 @@ export async function match(context, { line, plan, all }) {
 }
 
 /** Confirms that the payment on the bank account pays the supplier's bill of [line], the whole of it. */
-export async function matchSupplier(context, { line, plan }) {
-  const { book, t, file } = context;
+export async function matchSupplier(context, the) {
+  const { line, plan } = the, { book, t, file } = context;
+  if (isBuyersOnly(file, the)) await bringStatement(context, the);
   const doc = documentOf(file, line), text = payment(doc, line.party);
   const settles = t('bankReviewSettles', { numbers: doc.ID });
   const owner = await ownerOf(context, plan);

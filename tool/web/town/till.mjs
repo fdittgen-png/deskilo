@@ -13,6 +13,7 @@
 import { open, SAVE } from '../walk/ways.mjs';
 import { ownerOf } from './standing.mjs';
 import { table } from './reader.mjs';
+import { Difference } from './stops.mjs';
 import { euros } from './trade.mjs';
 
 /** The ticket of the scenario that [line], a receipt, names: {number, covers, cents}, or undefined. */
@@ -161,7 +162,7 @@ export async function closeDay(context, { line, plan }) {
       await app.tap(t('tillDayOpen'));
       await app.idle();
       const words = (await app.words()).join('\n');
-      if (!words.includes(euros(cents))) throw new Error('the report of the day does not say ' + euros(cents));
+      if (!words.includes(euros(cents))) throw new Difference('the report of the day does not say ' + euros(cents));
       return { compared: { cents } };
     }),
   });

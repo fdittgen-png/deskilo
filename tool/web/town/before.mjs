@@ -4,6 +4,7 @@
 // sale, bill or payment would be worse than a stop, so whatever it finds and cannot tell for its own ends the run.
 import { open } from '../walk/ways.mjs';
 import { table } from './reader.mjs';
+import { Doubt } from './stops.mjs';
 
 /** The numbers of the invoices that the book has for the business of [plan]: each business counts from 1, so those of another one say nothing here. */
 export function numbersOf({ book, file }, plan) {
@@ -13,7 +14,7 @@ export function numbersOf({ book, file }, plan) {
 
 /** Ends the run at [line]: [what] is there, and neither the book nor the page says that this line made it. */
 export function doubtful(line, what) {
-  throw new Error(line.id + ': ' + what + ', and it is not known who made it; look at the pages by hand');
+  throw new Doubt(line.id + ': ' + what + ', and it is not known who made it; look at the pages by hand');
 }
 
 /** The statements among [words] of the page of the bank, as {title, nth}: two of the same days have the same title, and nth tells them apart. */

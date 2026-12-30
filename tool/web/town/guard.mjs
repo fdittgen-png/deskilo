@@ -3,6 +3,7 @@
 // Where the robot may work: on the server of this machine, in a business that is a test one and says so in its name. It
 // asks the page before every run and after every change of business, and stops at the first no.
 import { assertLocal } from '../walk/guard.mjs';
+import { Refusal } from './stops.mjs';
 
 /** The end of the name of every business of the town. */
 export const SUFFIX = ' UAT';
@@ -30,5 +31,5 @@ export function assertTestBusiness({ api, words, name, mark }) {
     wrong.push('refused: the page does not say that it is in "' + name + '"');
   }
   if (!words.some((line) => line.includes(mark))) wrong.push('refused: the page does not mark this business as a test one');
-  if (wrong.length) throw new Error(wrong.join('\n'));
+  if (wrong.length) throw new Refusal(wrong.join('\n'));
 }

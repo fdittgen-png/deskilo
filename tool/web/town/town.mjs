@@ -4,7 +4,7 @@
 //
 //   node tool/web/town/town.mjs count SCENARIO
 //   node tool/web/town/town.mjs setup SCENARIO PLAN [--only BA,MI] [--stack one] [--web build/web]
-//   node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05 [--only BA,MI]
+//   node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05 [--only BA,MI] [--retry]
 //
 // SCENARIO and PLAN are private files; what the run keeps and what a failure leaves lies in ~/.deskilo-town/<stack>.
 import { execFileSync } from 'node:child_process';
@@ -16,7 +16,7 @@ import { assertLocal, failureReport, stackOf, wordsFrom } from '../walk/guard.mj
 import { Book, homeOf, keepCopy } from './book.mjs';
 import { againstFile } from './compare.mjs';
 import { daysOf, live } from './days.mjs';
-import { giveWay } from './others.mjs';
+import { enough, giveWay } from './others.mjs';
 import { countTable, readFile, readScenario } from './reader.mjs';
 import { plannedBusinesses, setUp } from './setup.mjs';
 import { Windows } from './windows.mjs';
@@ -33,6 +33,19 @@ function townOf(dir) {
   });
   const { api, anon } = stackOf(said);
   return { stack: { api: assertLocal(api), anon, live: false }, born: fs.readFileSync(path.join(dir, 'born'), 'utf8').trim() };
+}
+
+/** Writes what went wrong with [e] into a folder of its own in [dir], with the words and a picture of every open window, and answers it. */
+async function keepFailure(windows, dir, e) {
+  const at = path.join(dir, 'failures', new Date().toISOString().replaceAll(':', '-').slice(0, 19));
+  fs.mkdirSync(at, { recursive: true });
+  const pages = [];
+  for (const [who, { person }] of windows.open_) {
+    pages.push({ who, words: await person.app.words().catch(() => []), unseen: await person.app.unseen().catch(() => []) });
+    await windows.picture(who, path.join(at, who + '.png')).catch(() => {});
+  }
+  fs.writeFileSync(path.join(at, 'failure.txt'), failureReport('town', e.stack ?? e.message, pages));
+  return at;
 }
 
 /**
@@ -53,17 +66,11 @@ async function withTown(act) {
   try {
     await windows.start();
     execFileSync(path.join(repo, 'tool/web/town/server.sh'), ['settle'], { stdio: 'inherit' });
-    await act({ book, windows, t, fault, log: console.log, giveWay: () => giveWay({ windows, log: console.log }) });
+    await act({ book, windows, t, fault, log: console.log, giveWay: () => giveWay({ windows, log: console.log }), enough: () => enough(dir),
+      save: () => keepCopy(homeOf(process.env), opt('stack', 'one')), keep: async (e) => console.log('failed: ' + e.message.split('\n')[0] + '\n  ' + await keepFailure(windows, dir, e)) });
   } catch (e) {
-    const at = path.join(dir, 'failures', new Date().toISOString().replaceAll(':', '-').slice(0, 19));
-    fs.mkdirSync(at, { recursive: true });
-    const pages = [];
-    for (const [who, { person }] of windows.open_) {
-      pages.push({ who, words: await person.app.words().catch(() => []), unseen: await person.app.unseen().catch(() => []) });
-      await windows.picture(who, path.join(at, who + '.png')).catch(() => {});
-    }
-    fs.writeFileSync(path.join(at, 'failure.txt'), failureReport('town', e.stack ?? e.message, pages));
-    throw new Error(e.message + '\nWhat the windows showed: ' + at);
+    if (e.report) console.log('the table so far:\n' + e.report);
+    throw new Error('stopped: ' + e.message + '\nWhat the windows showed: ' + await keepFailure(windows, dir, e));
   } finally {
     await windows.close();
     book.close();
@@ -93,13 +100,16 @@ const COMMANDS = {
       for (const { id, date } of days) console.log(againstFile(file, book, id, date));
     } finally { book.close(); }
   },
-  /** Lives the days from --from to --to in the businesses of the plan, or in those of --only, and says what is still open. */
+  /**
+   * Lives the days from --from to --to in the businesses of the plan, or in those of --only, and prints the table of them.
+   * --again compares the figures of the last day anew; --retry tries once more what failed in an earlier run.
+   */
   live: async ([scenario, plan]) => {
     const [from, to, only] = [opt('from'), opt('to'), opt('only')?.split(',')];
     if (!scenario || !plan || !from || !to) throw new Error('live needs the scenario, the plan, --from and --to');
     const file = readFile(scenario);
     const planned = plannedBusinesses(file, readFile(plan), only);
-    await withTown(async (context) => console.log(String(await live({ ...context, file, again: argv.includes('--again') }, planned, daysOf(readScenario(file), { from, to, only })))));
+    await withTown(async (context) => console.log(String(await live({ ...context, file, again: argv.includes('--again'), retry: argv.includes('--retry') }, planned, daysOf(readScenario(file), { from, to, only })))));
   },
 };
 

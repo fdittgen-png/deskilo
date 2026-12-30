@@ -11,6 +11,7 @@ import { doubtful, numbersOf, throughStatements } from './before.mjs';
 import { personCalled } from './people.mjs';
 import { billOfMember, passOf, sellPass } from './passes.mjs';
 import { ownerOf } from './standing.mjs';
+import { Doubt } from './stops.mjs';
 import { chargeService } from './tabs.mjs';
 import { documentOf, euros, invoice, payment } from './trade.mjs';
 
@@ -110,7 +111,7 @@ async function settlePart(context, { plan, pass, number, party }) {
   const { book, t } = context;
   const owner = await ownerOf(context, plan);
   await book.once(pass.match, {
-    look: async () => { throw new Error(pass.match + ': it is not known whether this was matched; look by hand'); },
+    look: async () => { throw new Doubt(pass.match + ': it is not known whether this was matched; look by hand'); },
     act: async () => {
       await startOver(owner, t); // the page of the bank does not know the new bill yet
       return owner.step('matches the payment of "' + party + '" with ' + number, async (app) => {

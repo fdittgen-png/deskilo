@@ -12,6 +12,7 @@ import { Book } from './book.mjs';
 import { figuresOf } from './compare.mjs';
 import { earlyBill } from './months.mjs';
 import { readScenario } from './reader.mjs';
+import { Doubt, stopIn } from './stops.mjs';
 
 /** The name of the bill that the app of these tests gives. */
 const BILL = 'INV-2031-0007';
@@ -35,11 +36,11 @@ Object.assign(TOWN, { Tickets: [['Space', 'Date', 'Batch', 'Receipt'], []], Time
 const PLAN = { id: 'BA', name: 'Baker UAT', owner: { id: 'P1' }, outfit: { rules: { parking: 'Parking', passes: [{ name: '10 half-days', halfDays: '10', price: '120' }] } } };
 
 /** The town with a book and one window, whose page knows the bill and the payment; what is typed and pressed is in [seen]. */
-function scene(t) {
+function scene(t, { there = [], pass = false } = {}) {
   const seen = [];
   const words = ['Invoice ' + BILL, 'Ada Moss €127.00', 'Ada Moss €7.00', '€7.00', 'button: Account · 1 movement, 1 to do'];
-  const app = new Proxy({ words: async () => words.filter((one) => !one.startsWith('Ada Moss') || seen.some((did) => did.includes('Issue'))), // no bill before one is issued
-    has: async () => false }, {
+  const app = new Proxy({ words: async () => words.filter((one) => !one.startsWith('Ada Moss') || seen.some((did) => did.includes('Issue'))).concat(there), // no bill before one is issued
+    has: async (what) => pass && what.startsWith('carnetBalance') }, {
     get: (known, name) => (name === 'then' ? undefined : known[name] ?? (async (...what) => { seen.push([name, ...what.filter((w) => typeof w === 'string')].join(' ')); })),
   });
   const person = { place: 'business', inside: 'Baker UAT', who: 'P1', step: (_, act) => act(app) };
@@ -88,4 +89,26 @@ test('where the month was billed early, its end goes onto an invoice of its own 
   assert.ok(seen.some((one) => one.startsWith('fill standaloneInvoiceLineDescription F2 ')));
   assert.ok(!seen.some((one) => /invoiceIssueAmount|memberPageAddService/.test(one)));
   assert.deepEqual(book.of('E5').gave, { number: BILL });
+});
+
+test('before a pass is sold: one that is still whole, and that no line of the book sold, ends the run', async (t) => {
+  const strange = scene(t, { pass: true });
+  await assert.rejects(strange.live('E1'), (e) => stopIn(e) instanceof Doubt && /E2: "Ada Moss" has a pass that is still whole, and it is not known who made it/.test(e.message));
+  assert.ok(!strange.seen.some((one) => one.startsWith('tap carnetSell')), 'nothing is sold');
+  const own = scene(t, { pass: true });
+  own.book.write('E2', { state: 'started' }); // a run was stopped while it sold this one
+  await own.live('E1');
+  assert.ok(own.book.of('E2').found);
+  assert.ok(!own.seen.some((one) => one.startsWith('tap carnetSell')));
+});
+
+test('before a month is billed: a bill of the member that the book does not know ends the run, and nothing is issued', async (t) => {
+  const strange = scene(t, { there: ['Ada Moss €7.00 paid'] });
+  await assert.rejects(strange.live('E5'), (e) => stopIn(e) instanceof Doubt && /E5: "Ada Moss" has the bill INV-2031-0007, and it is not known who made it/.test(e.message));
+  assert.ok(!strange.seen.some((one) => one.includes('invoiceIssueAmount')), 'no second bill');
+  const own = scene(t, { there: ['Ada Moss €7.00 paid'] });
+  own.book.write('E5', { state: 'started' }); // a run was stopped while it billed this month
+  await own.live('E5');
+  assert.deepEqual([own.book.of('E5').gave, own.book.of('E5').found], [{ number: BILL }, true]);
+  assert.ok(!own.seen.some((one) => one.includes('invoiceIssueAmount')));
 });
