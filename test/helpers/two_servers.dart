@@ -149,6 +149,9 @@ class PlayedPush implements PushConnector {
     _renewed(token);
     return true;
   }
+
+  @override
+  Future<void> renewAddress() async => renew('$token again');
 }
 
 /// The device's answer to "no push here", kept in memory.

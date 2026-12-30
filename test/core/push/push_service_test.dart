@@ -51,6 +51,9 @@ class FakePushConnector implements PushConnector {
     if (allowed) registered = true;
     return allowed;
   }
+
+  @override
+  Future<void> renewAddress() async {}
 }
 
 class FakePushEndpointRepository implements PushEndpointRepository {
@@ -92,7 +95,7 @@ class FakePushEndpointRepository implements PushEndpointRepository {
         },
         remove: repository.removeEndpoint,
       ),
-    ]),
+    ], renewAddress: connector.renewAddress),
     notifications: notifications,
     texts: PushTexts(
       title: 'DesKilo',

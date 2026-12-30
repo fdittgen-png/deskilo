@@ -31,10 +31,16 @@ class PushServer {
 /// start, the next address of the device or the next change of the servers. What is asked of ONE server runs one after the
 /// other, so a take-off never overtakes the registration it is meant to undo.
 class PushRegistration {
-  PushRegistration(this._servers);
+  PushRegistration(this._servers, {required this._renewAddress});
 
   /// The servers of the person as they are now, the own one first.
   final Future<List<PushServer>> Function() _servers;
+
+  /// Gives up the device's address for another one: what a server still sends to the old one arrives nowhere.
+  final Future<void> Function() _renewAddress;
+
+  /// Whether a server may still hold the address of somebody who left, because giving it up failed too.
+  bool _stale = false;
 
   String? _endpoint;
 
@@ -51,7 +57,7 @@ class PushRegistration {
     _endpoint = endpoint;
     await _each((server) async {
       await _register(server, endpoint, again: server.source.isEmpty);
-      if (before != null) await _ask(server, 'push endpoint removal failed', () => server.remove(before));
+      if (before != null && !_leaving) await _ask(server, 'push endpoint removal failed', () => server.remove(before));
     });
   }
 
@@ -62,20 +68,23 @@ class PushRegistration {
     await _each((server) => _register(server, endpoint));
   }
 
-  /// Somebody is signed in: the servers are those of this account from now on.
-  Future<void> signedIn() {
+  /// Somebody is signed in: the servers are those of this account from now on. An address the person before could not take
+  /// off everywhere is given up first.
+  Future<void> signedIn() async {
+    if (_stale) await _giveUpAddress();
     _leaving = false;
-    return serversChanged();
+    await serversChanged();
   }
 
   /// Takes the device off the server [source] and then ends the connection with [disconnect], while its session still
-  /// stands. The connection ends also when that server does not answer.
+  /// stands. The connection ends also when that server does not answer; then the device takes another address.
   Future<void> leave(String source, Future<void> Function() disconnect) => _inTurn(source, () async {
     final endpoint = _endpoint;
+    var takenOff = true;
     if (endpoint != null) {
       for (final server in await _known()) {
         if (server.source != source) continue;
-        await _ask(server, 'push endpoint removal failed', () => server.remove(endpoint), limit: NetTimeouts.leaving);
+        takenOff = await _ask(server, 'push endpoint removal failed', () => server.remove(endpoint), limit: NetTimeouts.leaving);
       }
     }
     _held.remove(source);
@@ -85,19 +94,40 @@ class PushRegistration {
       ended = true;
     } finally {
       // the connection still stands, so the device goes back on it
-      if (!ended) unawaited(serversChanged());
+      if (!ended) {
+        unawaited(serversChanged());
+      } else if (!takenOff) {
+        unawaited(_giveUpAddress());
+      }
     }
   });
 
   /// Takes the device off every server while the sessions still stand. The device keeps its address: whoever signs in next
-  /// is registered with it. The person leaves also when a server does not answer in time.
+  /// is registered with it. The person leaves also when a server does not answer in time; then the device takes another
+  /// address.
   Future<void> signingOut() async {
     _leaving = true;
+    var takenOff = false;
     try {
       // one limit for all of it: a server may still owe the answer to what was asked before
-      await _takeOffEverywhere(_endpoint).timeout(NetTimeouts.leaving);
+      takenOff = await _takeOffEverywhere(_endpoint).timeout(NetTimeouts.leaving);
     } on TimeoutException catch (e, st) {
       TraceLogger.instance.warn('push', 'a server did not answer before the sign-out', error: e.runtimeType, stackTrace: st);
+    }
+    if (!takenOff) unawaited(_giveUpAddress());
+  }
+
+  /// Gives up the device's address, so that a server which could not be told sends to nobody. The next one is registered
+  /// like every new address; when this fails, it is tried again before the next person is registered.
+  Future<void> _giveUpAddress() async {
+    final old = _endpoint;
+    _stale = true;
+    try {
+      await _renewAddress().timeout(NetTimeouts.request);
+      _stale = false;
+      if (_endpoint == old) _endpoint = null;
+    } on Object catch (e, st) {
+      TraceLogger.instance.error('push', 'the address of this device was not given up', error: e.runtimeType, stackTrace: st);
     }
   }
 
@@ -108,13 +138,16 @@ class PushRegistration {
     await _takeOffEverywhere(endpoint);
   }
 
-  /// Asks every server to forget [endpoint]; nothing is asked of a device that never had one.
-  Future<void> _takeOffEverywhere(String? endpoint) async {
-    if (endpoint == null) return;
+  /// Asks every server to forget [endpoint], and says whether each of them did; nothing is asked of a device that never had
+  /// one.
+  Future<bool> _takeOffEverywhere(String? endpoint) async {
+    if (endpoint == null) return true;
+    var all = true;
     await _each((server) async {
       _held.remove(server.source);
-      await _ask(server, 'push endpoint removal failed', () => server.remove(endpoint));
+      if (!await _ask(server, 'push endpoint removal failed', () => server.remove(endpoint))) all = false;
     });
+    return all;
   }
 
   /// Saves [endpoint] at [server] unless it already holds it for this account; [again] saves it all the same.
@@ -156,9 +189,9 @@ class PushRegistration {
     }
   }
 
-  /// One question to one server, given up after [limit]. A failure is written down by its kind alone: neither the server nor the device nor a member
+  /// One question to one server, given up after [limit]; true when it was answered. A failure is written down by its kind alone: neither the server nor the device nor a member
   /// is named.
-  Future<void> _ask(
+  Future<bool> _ask(
     PushServer server,
     String failed,
     Future<void> Function() question, {
@@ -166,8 +199,10 @@ class PushRegistration {
   }) async {
     try {
       await question().timeout(limit);
+      return true;
     } on Object catch (e, st) {
       TraceLogger.instance.error('push', failed, error: e.runtimeType, stackTrace: st);
+      return false;
     }
   }
 }

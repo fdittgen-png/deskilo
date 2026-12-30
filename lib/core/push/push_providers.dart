@@ -127,7 +127,7 @@ PushRegistration pushRegistration(Ref ref) => PushRegistration(() async {
     TraceLogger.instance.warn('push', 'the connected servers were not read', error: e.runtimeType, stackTrace: st);
     return [home];
   }
-});
+}, renewAddress: () => ref.read(pushConnectorProvider).renewAddress());
 
 /// Starts the push pipeline once per app run (#72/#428). Watched from
 /// the shell; a missing distributor or platform just means local-only.

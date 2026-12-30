@@ -19,7 +19,7 @@ import 'push_connector.dart';
 /// OS displays the function's generic English text (never personal
 /// data, 0012 doctrine).
 class FirebasePushConnector implements PushConnector {
-  FirebasePushConnector({this.onWarn, this.tokenSource, this.permission});
+  FirebasePushConnector({this.onWarn, this.tokenSource, this.permission, this.tokenDropper});
 
   final PushWarn? onWarn;
 
@@ -34,6 +34,10 @@ class FirebasePushConnector implements PushConnector {
   /// with a [tokenSource] and no [permission] the test path counts as
   /// allowed.
   final Future<bool> Function({required bool ask})? permission;
+
+  /// Deletes the device token. Null in the app — Firebase does; a test
+  /// injects one, as with [tokenSource].
+  final Future<void> Function()? tokenDropper;
 
   void Function(String url)? _onNewEndpoint;
 
@@ -80,6 +84,13 @@ class FirebasePushConnector implements PushConnector {
     final token = await _readToken();
     if (token != null) publishToken(token);
     return true;
+  }
+
+  @override
+  Future<void> renewAddress() async {
+    if (_onNewEndpoint == null) return; // never started: there is no token
+    await (tokenDropper ?? FirebaseMessaging.instance.deleteToken)();
+    await register();
   }
 
   /// #2559 C2 — the system prompt is the person's deliberate choice: a

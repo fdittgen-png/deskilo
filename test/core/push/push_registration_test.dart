@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // A person who leaves waits a few seconds at most for a server that does not answer, whether they sign out or end the
-// connection to it, and also when that server still owes the answer to the registration before.
+// connection to it. A server that could not be told holds an address that reaches nobody: the device takes another one.
 import 'dart:async';
 
 import 'package:deskilo/core/net/net_timeouts.dart';
@@ -16,30 +16,99 @@ PushServer _silent(String source) => PushServer(
   remove: (_) => Completer<void>().future,
 );
 
+/// A server that answers at once and keeps what it is told in [held].
+PushServer _answering(String source, Set<String> held) => PushServer(
+  source: source,
+  account: 'account',
+  register: (endpoint) async {
+    held.add(endpoint);
+    return true;
+  },
+  remove: (endpoint) async => held.remove(endpoint),
+);
+
 void main() {
-  testWidgets('signing out goes on although a server stays silent', (tester) async {
-    final registration = PushRegistration(() async => [_silent(''), _silent('far')]);
+  testWidgets('signing out goes on although a server stays silent, and the device gives up its address', (tester) async {
+    var renewed = 0;
+    final registration = PushRegistration(() async => [_silent(''), _silent('far')], renewAddress: () async => renewed++);
     unawaited(registration.endpointIs('fcm:first'));
     await tester.pump();
     var left = false;
     unawaited(registration.signingOut().then((_) => left = true));
     await tester.pump(NetTimeouts.leaving - const Duration(milliseconds: 1));
-    expect(left, isFalse);
+    expect((left, renewed), (false, 0));
     await tester.pump(const Duration(milliseconds: 1));
-    expect(left, isTrue);
+    expect((left, renewed), (true, 1));
     // what was asked before ends by itself
     await tester.pump(NetTimeouts.request * 2);
+    expect(renewed, 1);
   });
 
-  testWidgets('a connection ends although its server stays silent', (tester) async {
-    final registration = PushRegistration(() async => [_silent('far')]);
+  testWidgets('a connection ends although its server stays silent, and the others get the new address', (tester) async {
+    final home = <String>{};
+    var connected = true;
+    late final PushRegistration registration;
+    registration = PushRegistration(
+      () async => [_answering('', home), if (connected) _silent('far')],
+      renewAddress: () async => unawaited(registration.endpointIs('fcm:second')),
+    );
     unawaited(registration.endpointIs('fcm:first'));
     await tester.pump(NetTimeouts.request);
-    var ended = false;
-    unawaited(registration.leave('far', () async => ended = true));
+    expect(home, {'fcm:first'});
+    unawaited(registration.leave('far', () async => connected = false));
     await tester.pump(NetTimeouts.leaving - const Duration(milliseconds: 1));
-    expect(ended, isFalse);
+    expect(connected, isTrue);
     await tester.pump(const Duration(milliseconds: 1));
-    expect(ended, isTrue);
+    expect(connected, isFalse);
+    await tester.pump();
+    expect(home, {'fcm:second'});
+  });
+
+  test('the address stays when every server took the device off', () async {
+    final home = <String>{}, far = <String>{};
+    var renewed = 0;
+    final registration = PushRegistration(
+      () async => [_answering('', home), _answering('far', far)],
+      renewAddress: () async => renewed++,
+    );
+    await registration.endpointIs('fcm:first');
+    await registration.signingOut();
+    expect([home, far, renewed], [<String>{}, <String>{}, 0]);
+    await registration.signedIn();
+    expect([home, far, renewed], [{'fcm:first'}, {'fcm:first'}, 0]);
+  });
+
+  test('an address that could not be given up is given up before the next person is registered', () async {
+    final home = <String>{};
+    var offline = false, renewed = 0;
+    late final PushRegistration registration;
+    registration = PushRegistration(
+      () async => [
+        PushServer(
+          source: '',
+          account: 'account',
+          register: (endpoint) async {
+            home.add(endpoint);
+            return true;
+          },
+          remove: (endpoint) async => offline ? throw StateError('offline') : home.remove(endpoint),
+        ),
+      ],
+      renewAddress: () async {
+        if (offline) throw StateError('offline');
+        renewed++;
+        unawaited(registration.endpointIs('fcm:second'));
+      },
+    );
+    await registration.endpointIs('fcm:first');
+    offline = true;
+    await registration.signingOut();
+    await pumpEventQueue();
+    expect([home, renewed], [{'fcm:first'}, 0]);
+    offline = false;
+    home.clear(); // the row of the person before is theirs; what counts is what the next one gets
+    await registration.signedIn();
+    await pumpEventQueue();
+    expect([home, renewed], [{'fcm:second'}, 1]);
   });
 }

@@ -147,6 +147,10 @@ class DemoPushConnector implements PushConnector {
     registerCalls++;
     return false;
   }
+
+  /// A Demo session has no address to give up.
+  @override
+  Future<void> renewAddress() async {}
 }
 
 /// #1564 — the server-side endpoint registry, in memory.

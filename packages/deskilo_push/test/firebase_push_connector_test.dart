@@ -57,6 +57,25 @@ void main() {
     expect(endpoints.single.substring(4), 'initial-device-token');
   });
 
+  test('a given up address is deleted before the next one is asked for', () async {
+    final steps = <String>[];
+    final connector = FirebasePushConnector(
+      tokenSource: () async => 'next-device-token',
+      tokenDropper: () async => steps.add('deleted'),
+    )..wireEndpointsForTest(steps.add);
+
+    await connector.renewAddress();
+
+    expect(steps, <String>['deleted', 'fcm:next-device-token']);
+  });
+
+  test('a device that never had an address gives up none', () async {
+    var deleted = 0;
+    await FirebasePushConnector(tokenDropper: () async => deleted++).renewAddress();
+
+    expect(deleted, 0);
+  });
+
   test('no token, no endpoint — and nothing thrown', () async {
     final endpoints = <String>[];
     final connector = FirebasePushConnector(tokenSource: () async => null)
