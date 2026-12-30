@@ -2,6 +2,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../auth/providers/auth_providers.dart';
+import '../../workspace/providers/business_server_providers.dart';
 import '../domain/account_group.dart';
 import '../domain/group_details.dart';
 import '../domain/message_marks.dart';
@@ -29,19 +30,19 @@ final starredMessagesProvider =
   return ref.watch(messengerRepositoryProvider()).starred();
 }, name: 'starredMessagesProvider');
 
-/// A group's description and announcement-only switch (0383).
+/// A group's description and announcement-only switch, from the server of the open business.
 final conversationDetailsProvider = FutureProvider.autoDispose
     .family<ConversationDetails, String>((ref, id) {
   if (ref.watch(authStateProvider).value == null) {
     return Future.value(ConversationDetails.none);
   }
-  return ref.watch(messengerActionsProvider()).conversationDetails(id);
+  return ref.watch(messengerActionsProvider(source: ref.watch(openBusinessSourceProvider))).conversationDetails(id);
 }, name: 'conversationDetailsProvider');
 
-/// Who a message of mine reached (0383).
+/// Who a message of mine reached, from the server of the open business.
 final messageReachProvider =
     FutureProvider.autoDispose.family<MessageReach, String>((ref, id) =>
-        ref.watch(messengerActionsProvider()).messageReach(id), name: 'messageReachProvider');
+        ref.watch(messengerActionsProvider(source: ref.watch(openBusinessSourceProvider))).messageReach(id), name: 'messageReachProvider');
 
 /// A group of people: its title, description, switches and my role (0384).
 final accountGroupInfoProvider =

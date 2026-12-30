@@ -78,7 +78,7 @@ class _SetupPublicPageStepState extends ConsumerState<SetupPublicPageStep> {
   late Future<OwnPublicPage> _read = _readPage();
 
   Future<OwnPublicPage> _readPage() =>
-      ref.read(publicationActionsProvider).ownPage(widget.workspaceId);
+      ref.read(publicationActionsProvider(widget.workspaceId)).ownPage(widget.workspaceId);
   final _controllers = {
     for (final field in _edited) field: TextEditingController(),
   };
@@ -152,7 +152,7 @@ class _SetupPublicPageStepState extends ConsumerState<SetupPublicPageStep> {
       message: 'setup public page save failed',
       errorText: l10n.portalActionFailed,
       action: () async => saved = await ref
-          .read(publicationActionsProvider)
+          .read(publicationActionsProvider(widget.workspaceId))
           .savePage(
             widget.workspaceId,
             document,

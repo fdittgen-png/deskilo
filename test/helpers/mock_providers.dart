@@ -43,7 +43,7 @@ import 'package:deskilo/core/demo/data/connected_installations.dart';
 import 'package:deskilo/core/demo/data/demo_kiosk_devices.dart';
 import 'package:deskilo/core/demo/data/demo_record_joinings.dart';
 import 'package:deskilo/core/demo/data/demo_sessions.dart';
-import 'package:deskilo/core/demo/data/device_prefs.dart' show InMemoryMainActivityFirstStore;
+import 'package:deskilo/core/demo/data/device_prefs.dart' show InMemoryMainActivityFirstStore, InMemoryPushAddressStore;
 import 'package:deskilo/core/demo/data/fake_organisation_repository.dart';
 import 'package:deskilo/core/demo/data/fake_party_links.dart';
 import 'package:deskilo/core/demo/data/fake_remote_links.dart';
@@ -96,6 +96,7 @@ import 'package:deskilo/core/notifications/notification_providers.dart';
 import 'package:deskilo/core/notifications/notification_service.dart';
 import 'package:deskilo/core/parties/record_joining.dart';
 import 'package:deskilo/core/privacy/switcher_cover.dart';
+import 'package:deskilo/core/push/push_address_store.dart';
 import 'package:deskilo/core/realtime/realtime_providers.dart';
 import 'package:deskilo/core/realtime/realtime_sync.dart';
 import 'package:deskilo/core/scan/front_camera.dart';
@@ -685,7 +686,7 @@ List<Override> standardTestOverrides({
       workspaceHostRepositoryProvider
           .overrideWithValue(workspaceHosts ?? const LocalOnlyWorkspaceHostRepository()),
       publicDiscoveryRepositoryProvider.overrideWith((ref)=>directoryFake),
-      publicationRepositoryProvider.overrideWith((ref)=>directoryFake),
+      publicationRepositoryProvider.overrideWith((ref, _)=>directoryFake),
       directoryParticipantRepositoryProvider.overrideWith((ref)=>directoryFake),
       // #1823 — the account layer, in memory; the account is the session's.
       meRepositoryProvider.overrideWith((ref) => meFake),
@@ -897,6 +898,7 @@ List<Override> standardTestOverrides({
     nfcUidReaderProvider.overrideWithValue(nfc ?? FakeNfcUidReader()),
     frontCameraStoreProvider
         .overrideWithValue(frontCamera ?? InMemoryFrontCameraStore()),
+    pushAddressStoreProvider.overrideWithValue(InMemoryPushAddressStore()),
     // #780 — which Supabase instance the device talks to: in-memory in
     // tests, so no SharedPreferences channel and no real endpoint.
     backendSettingsStoreProvider

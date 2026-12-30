@@ -379,7 +379,7 @@ final class WorkspaceEmblemOfProvider
   }
 }
 
-String _$workspaceEmblemOfHash() => r'88bea37160caa14a3147b29649e16784215b59db';
+String _$workspaceEmblemOfHash() => r'a5aa4217dfb02066c30f60ee16ee47aa8efb6e99';
 
 /// One workspace's emblem, or null when it has none. Which business is meant is no matter of taste, so the picture
 /// needs no switch: colours, pattern and palettes keep theirs. Kept alive and keyed, so the drawer and the switcher share

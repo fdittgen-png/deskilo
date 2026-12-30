@@ -1152,6 +1152,7 @@ const Set<String> uiKeys = {
   'business-rest-put',
   'business-rest-reasons',
   'business-rest-save',
+  'business-server-retry',
   'business-wake-ask',
   'business-wake-cancel',
   'business-wake-confirm',
