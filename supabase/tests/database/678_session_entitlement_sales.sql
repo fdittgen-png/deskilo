@@ -153,7 +153,7 @@ values (pg_temp.u(702), pg_temp.u(101), pg_temp.u(203), pg_temp.u(201), 'AV-3635
         'Studio Est', 'Owner', 'sig', null, 'full', 'standalone', public.workspace_today(pg_temp.u(101)),
         public.workspace_today(pg_temp.u(101)), pg_temp.f(current_setting('t.s4'), 'invoice_id')::uuid);
 select pg_temp.match(pg_temp.f(current_setting('t.s4'), 'invoice_id'), 4000, 'confirmed');
-select is(pg_temp.state_of(pg_temp.f(current_setting('t.s4'), 'entitlement_id')), 'pending', 'credited in full, a part approved afterwards buys no pass');
+select is(pg_temp.state_of(pg_temp.f(current_setting('t.s4'), 'entitlement_id')), 'revoked', 'credited in full, the pass has ended: a part approved afterwards buys none');
 select is(public.invoice_settled_by_payment(pg_temp.f(current_setting('t.s4'), 'invoice_id')::uuid)::text || ' '
             || public.invoice_settled_by_payment(pg_temp.f(current_setting('t.s3'), 'invoice_id')::uuid)::text, 'false true',
           'the sale credited in part and paid is settled by its payment, this one is not');

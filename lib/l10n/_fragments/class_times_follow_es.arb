@@ -1,0 +1,21 @@
+{
+  "@@locale": "es",
+  "classFollowTitle": "Sesiones previstas de {service}",
+  "classFollowCount": "{count, plural, one{1 sesión por venir conserva lo que se planificó.} other{{count} sesiones por venir conservan lo que se planificó.}}",
+  "classFollowPlaces": "Plazas: {before} antes, {now} ahora.",
+  "classFollowRoomKind": "Tipo de sala ahora: {kind}.",
+  "classFollowStaying": "{count, plural, one{1 de ellas se queda como está, porque hay más plazas ocupadas que las que hay ahora:} other{{count} de ellas se quedan como están, porque hay más plazas ocupadas que las que hay ahora:}}",
+  "classFollowStayingRow": "{when}: {count, plural, one{1 plaza ocupada} other{{count} plazas ocupadas}}",
+  "classFollowRoom": "Sala nueva",
+  "classFollowRoomChoice": "{room}, {places, plural, one{1 plaza} other{{places} plazas}}",
+  "classFollowRoomMissing": "Elija la sala de estas sesiones.",
+  "classFollowNoRoom": "Todavía no hay ninguna sala de este tipo. Hasta entonces, las sesiones conservan su sala.",
+  "classFollowTells": "Las personas inscritas pasan a la sala nueva y reciben un aviso.",
+  "classFollowTellsNobody": "El día, la hora y la sala siguen igual, así que no se avisa a nadie.",
+  "classFollowAct": "{count, plural, one{Cambiar 1 sesión} other{Cambiar {count} sesiones}}",
+  "classFollowDone": "{count, plural, =0{Ya no quedaba nada que cambiar.} one{1 sesión prevista sigue el cambio.} other{{count} sesiones previstas siguen el cambio.}}",
+  "classFollowLost": "No llegó ninguna respuesta. Pulse de nuevo: nada se cambia dos veces.",
+  "classFollowRefused": "{reason} No se cambió ninguna sesión prevista.",
+  "classFollowStands": "{reason} No se cambió ninguna sesión prevista. Los cambios esperan como borrador en el calendario de clases.",
+  "classFollowUnread": "No se pudieron leer las sesiones previstas de {service}. Conservan las plazas y la sala con las que se planificaron."
+}

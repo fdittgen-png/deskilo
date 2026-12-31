@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The desk's four tasks in memory, for the Demo and the tests, as the server does them, over the one store of what each
-// person holds. A sale writes an invoice and its pass counts from the day that invoice is paid; it is refused while the
-// invoices to customers are switched off. A freeze moves the end by as many days, a use is given back once, and a
+// person holds. A sale writes an invoice and its pass counts from the day that invoice is paid, or at once where it is sold
+// to be paid later; it ends with a cancelled invoice, and is refused while the invoices to customers are switched off. A freeze moves the end by as many days, a use is given back once, and a
 // request sent again after a lost answer is answered once.
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
@@ -26,8 +26,9 @@ typedef PassInvoice = Future<String> Function(
 /// What decides the tasks the caller may run: whether the session passes are on, and the caller's rights.
 typedef DeskTaskRights = ({bool passesOn, Set<WorkspacePermission> held});
 
-/// A pass sold: the invoice that pays for it, and the days it is valid from its payment (null: no end).
-typedef _Sale = ({String invoiceId, int? days});
+/// A pass sold: the invoice that pays for it, the days it is valid from its payment (null: no end), and whether it was sold
+/// valid at once and paid later.
+typedef _Sale = ({String invoiceId, int? days, bool onCredit});
 
 /// Where a held thing stands and the days it is valid, set together (no last day: no end).
 typedef _Standing = ({HeldState state, DateTime from, DateTime? until});
@@ -56,6 +57,9 @@ class InMemorySessionDeskTasks implements DeskTasksPort, HeldPasses {
   PassInvoice invoice;
   DateTime Function() today;
   bool Function(String invoiceId) paid;
+
+  /// Whether an invoice was cancelled as a whole, which ends its pass (null: none ever is).
+  bool Function(String invoiceId)? cancelled;
   List<HeldEntitlement> Function(String memberId, DateTime today)? seed;
   Future<DeskTaskRights> Function()? rights;
   bool Function(String sessionId, String memberId)? upcoming;
@@ -64,6 +68,9 @@ class InMemorySessionDeskTasks implements DeskTasksPort, HeldPasses {
   /// What each member holds, by member id, and the sale behind each pass sold.
   final Map<String, List<HeldEntitlement>> _held = {};
   final Map<String, _Sale> _sales = {};
+
+  /// The passes that ended because their invoice was cancelled: they are given back when it stands again.
+  final Set<String> _ended = {};
 
   /// The session each use paid for, where it is known, and the uses given back.
   final Map<String, String> _sessionOf = {};
@@ -148,15 +155,27 @@ class InMemorySessionDeskTasks implements DeskTasksPort, HeldPasses {
       ? e
       : _with(e, uses: [for (final (i, day) in e.usedOn.indexed) HeldUse(id: '${e.id}-use-${i + 1}', day: day)]);
 
-  /// The sold pass [e] as its invoice stands: valid from the day it is paid, and waiting again when that payment is
-  /// taken back before a session was used.
+  /// The sold pass [e] as its invoice stands: no longer valid once that is cancelled, and given back when it stands again.
   HeldEntitlement _followed(HeldEntitlement e, _Sale sale) {
+    HeldEntitlement standing(HeldState state) => _with(e, stands: (state: state, from: e.validFrom, until: e.validUntil));
+    if (cancelled?.call(sale.invoiceId) ?? false) {
+      if (e.state == HeldState.revoked) return e;
+      _ended.add(e.id);
+      return standing(HeldState.revoked);
+    }
+    if (!_ended.remove(e.id)) return _asPaid(e, sale);
+    return _asPaid(standing(sale.onCredit || e.uses.isNotEmpty ? HeldState.active : HeldState.pending), sale);
+  }
+
+  /// The sold pass [e] as its payment stands: valid from the day it is paid, and waiting again when that payment is taken
+  /// back before a session was used. One sold on credit never waits.
+  HeldEntitlement _asPaid(HeldEntitlement e, _Sale sale) {
     final settled = paid(sale.invoiceId);
     if (settled && e.state == HeldState.pending) {
       final from = today();
       return _with(e, stands: (state: HeldState.active, from: from, until: _lastDay(from, sale.days)));
     }
-    if (settled || e.state != HeldState.active || e.uses.isNotEmpty) return e;
+    if (settled || sale.onCredit || e.state != HeldState.active || e.uses.isNotEmpty) return e;
     return _with(e, stands: (state: HeldState.pending, from: e.validFrom, until: e.validUntil));
   }
 
@@ -166,10 +185,15 @@ class InMemorySessionDeskTasks implements DeskTasksPort, HeldPasses {
     required String requestId,
     required String holderId,
     required String productId,
+    String? creditReason,
   }) async {
     await _mayRun(DeskTask.sell);
     if (_replayed(DeskTask.sell, requestId, '$holderId|$productId')) return;
     final product = await _product(workspaceId, productId);
+    if (creditReason != null) {
+      if (!((await rights?.call())?.held.contains(WorkspacePermission.manageBilling) ?? true)) throw _refused(DkCode.dkn01, '');
+      _reasonGiven(creditReason, code: DkCode.dko07, missing: 'credit_reason');
+    }
     // a pass without a price is handed out at once, without an invoice of zero
     if (product.priceMinor == 0) {
       _give(requestId, holderId, product, HeldState.active);
@@ -178,8 +202,9 @@ class InMemorySessionDeskTasks implements DeskTasksPort, HeldPasses {
     }
     if (!invoicesOn()) throw _refused(DkCode.dki01, 'invoice_feature_disabled');
     final id = await invoice(workspaceId, requestId: requestId, holderId: holderId, product: product);
-    _give(requestId, holderId, product, HeldState.pending);
-    _sales['demo-given-$requestId'] = (invoiceId: id, days: product.validityDays);
+    final onCredit = creditReason != null;
+    _give(requestId, holderId, product, onCredit ? HeldState.active : HeldState.pending);
+    _sales['demo-given-$requestId'] = (invoiceId: id, days: product.validityDays, onCredit: onCredit);
     _answered['${DeskTask.sell.name}|$requestId'] = '$holderId|$productId';
   }
 

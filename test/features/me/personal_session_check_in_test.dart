@@ -10,6 +10,7 @@ import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/data/host_read.dart' show PersonalSource;
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:deskilo/features/reservations/domain/my_reservations.dart';
+import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
 import 'package:deskilo/features/sessions/data/in_memory_my_sessions.dart';
 import 'package:deskilo/features/sessions/domain/my_sessions.dart';
@@ -28,14 +29,18 @@ const _a = MyReservationsSource(installationId: 'inst-a', workspaceIds: ['ws-1']
 
 const _limits = MyReservationsLimits(windowDays: 7, maxDays: 60, concurrency: 4, timeout: Duration(seconds: 12));
 
-/// No place bookings on the host: Up next is the class.
-class _NoPlaces implements MyReservationsRepository, MyReservationActions {
+/// The place bookings of the host; with none, Next up is the class.
+class _Places implements MyReservationsRepository, MyReservationActions {
+  _Places(this.items);
+
+  final List<MyReservationItem> items;
+
   @override
   Future<MyReservationsLimits> limits() async => _limits;
 
   @override
   Future<MyReservationsPage> page(MyReservationsSource source, MyReservationsQuery query) async =>
-      MyReservationsPage(source: source.installationId, items: const [], next: null, hasMore: false);
+      MyReservationsPage(source: source.installationId, items: items, next: null, hasMore: false);
 
   @override
   Future<MyReservationItem> view(MyReservationsSource source, MyReservationItem item) async => item;
@@ -68,7 +73,22 @@ class _Host implements SessionBookingPort {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-MySessionItem _class({required bool open, List<SessionLeader> leaders = const []}) => MySessionItem(
+/// A desk held from now for two hours.
+final _desk = MyReservationItem(
+  id: 'desk-now',
+  workspaceId: 'ws-1',
+  workspaceName: 'Pézenas',
+  placeKind: MyReservationPlaceKind.desk,
+  placeId: 'desk-1',
+  placeLabel: 'Desk 1',
+  startsAt: kTestNow,
+  endsAt: kTestNow.add(const Duration(hours: 2)),
+  status: ReservationStatus.reserved,
+  checkedInAt: null,
+  checkedOutAt: null,
+);
+
+MySessionItem _class({required bool open, List<SessionLeader> leaders = const [], int begins = 10}) => MySessionItem(
   id: 'booking-yoga',
   workspaceId: 'ws-1',
   workspaceName: 'Pézenas',
@@ -77,8 +97,8 @@ MySessionItem _class({required bool open, List<SessionLeader> leaders = const []
   serviceName: 'Yoga Flow',
   practitionerName: 'Inès Morel',
   roomName: 'Studio Lumière',
-  startsAt: kTestNow.add(const Duration(minutes: 10)),
-  endsAt: kTestNow.add(const Duration(minutes: 70)),
+  startsAt: kTestNow.add(Duration(minutes: begins)),
+  endsAt: kTestNow.add(Duration(minutes: begins + 60)),
   state: SessionBookingState.booked,
   stateWire: 'booked',
   canCheckIn: open,
@@ -92,10 +112,12 @@ Future<(_Host, List<String>)> _pump(
   WidgetTester tester, {
   bool open = true,
   List<SessionLeader> leaders = const [],
+  List<MyReservationItem> desks = const [],
+  int begins = 10,
 }) async {
   final host = _Host();
   final hosts = <String>[];
-  final places = _NoPlaces();
+  final places = _Places(desks);
   final router = await pumpMeApp(
     tester,
     workspace: twoSpaces(),
@@ -108,7 +130,7 @@ Future<(_Host, List<String>)> _pump(
       mySessionsSourcesProvider.overrideWith((ref) async => const <PersonalSource>[_a]),
       mySessionsLimitsProvider.overrideWith((ref) async => _limits),
       mySessionsRepositoryProvider.overrideWithValue(
-        InMemoryMySessions(items: () => [_class(open: open, leaders: leaders)], zoneOf: (_) => null),
+        InMemoryMySessions(items: () => [_class(open: open, leaders: leaders, begins: begins)], zoneOf: (_) => null),
       ),
       mySessionBookingPortProvider.overrideWith((ref, source) {
         hosts.add(source.installationId);
@@ -147,6 +169,22 @@ void main() {
     await _tapAction(tester);
     expect(host.calls, ['ws-1 booking-yoga']);
     expect(hosts.toSet(), {'inst-a'});
+    expect(find.text('Checked in.'), findsOneWidget);
+  });
+
+  testWidgets('a class that has begun says "In progress" and offers Check in', (tester) async {
+    await _pump(tester, begins: -5);
+    expect(find.text('In progress'), findsOneWidget);
+    expect(find.text('Checked in'), findsNothing);
+    expect(find.descendant(of: _key('me-overview-next-action'), matching: find.text('Check in')), findsOneWidget);
+  });
+
+  testWidgets('a class can be checked in to while a desk of the same hour is next', (tester) async {
+    final (host, _) = await _pump(tester, desks: [_desk]);
+    expect(find.text('Desk 1'), findsOneWidget, reason: 'the desk comes first');
+    await tapIn(tester, 'me-home-list', _key('me-overview-next-action-booking-yoga'));
+    await tester.pumpAndSettle();
+    expect(host.calls, ['ws-1 booking-yoga']);
     expect(find.text('Checked in.'), findsOneWidget);
   });
 

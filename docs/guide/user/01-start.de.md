@@ -332,7 +332,7 @@ Sie möchten an einer Stelle sehen, was als Nächstes kommt, was auf Sie wartet 
 
 **Gut zu wissen**
 
-- Solange ein Betrieb das Einchecken geöffnet hat, finden Sie **Einchecken** bei der Buchung oder beim Kurs unter **Als Nächstes**. Lehnt der Betrieb ab (zu früh, oder das Team hat Sie als nicht erschienen vermerkt), nennt die Meldung den Grund.
+- Solange ein Betrieb das Einchecken geöffnet hat, finden Sie **Einchecken** bei der Buchung oder beim Kurs unter **Als Nächstes**. Lehnt der Betrieb ab (zu früh, oder das Team hat Sie als nicht erschienen vermerkt), nennt die Meldung den Grund. Ein Kurs, der begonnen hat, steht als **Läuft gerade** da, bis Sie eingecheckt sind, und sein **Einchecken** steht auch dann dort, wenn eine andere Buchung derselben Stunde zuerst kommt.
 - Gehören Sie zu mehreren Betrieben, nennt **Wartet auf Sie** auch jeden Betrieb, in dem etwas auf Sie wartet: wie viel zu entscheiden ist und seit wann. **Öffnen** führt zur Liste dieses Betriebs. Ein Testbetrieb ist so benannt und steht zuletzt.
 - Die Zahl bei einem Ort zählt, was dort auf Sie wartet. Ein Ort, an dem Ihre Anfrage noch offen ist, zeigt **Anfrage gesendet · wartet auf eine Antwort** statt Ihrer Rolle.
 - Ein Ort auf einem anderen Server steht unter dem Namen dieses Servers und öffnet sich auf ihm, mit Ihrem dortigen Konto.

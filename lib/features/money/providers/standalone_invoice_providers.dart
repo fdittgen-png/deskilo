@@ -12,12 +12,14 @@ import '../data/supabase_standalone_invoice_commands.dart';
 import '../domain/invoice_goods.dart';
 import '../domain/invoice_services.dart';
 import '../domain/item_offer.dart';
+import '../domain/payment_term_profile.dart' show offeredDueOn, profileInForce;
 import '../domain/service_item.dart';
 import '../domain/standalone_invoice.dart';
 import 'business_day_provider.dart';
 import 'credit_providers.dart' show moneyClientProvider;
 import 'money_providers.dart' show dunningRulesProvider;
 import 'money_queries_providers.dart';
+import 'payment_term_profile_providers.dart' show documentPaymentTermProfilesProvider, paymentTermProfileRepositoryProvider;
 
 /// #4165 -- what a person does to a standalone draft. The Demo overrides it.
 final standaloneInvoiceCommandsProvider = Provider<StandaloneInvoiceCommands>(
@@ -106,3 +108,19 @@ final creditNoteIssuanceProvider = Provider<CreditNoteIssuance>(
 final invoiceDueDaysProvider = Provider<int>(
   (ref) => ref.watch(dunningRulesProvider).value?.firstAfterDays ?? SettingDefaults.dunningFirstAfterDays,
 );
+
+/// Says the day a document of a customer is due under the terms of payment in force.
+typedef TermsDueOn = Future<DateTime> Function(String workspaceId, String memberId, DateTime day);
+
+/// The day an invoice made on a day is due: after the customer's own terms of payment, else those of the business, and
+/// within the year a document allows, as `invoice_terms_due` and the sale of a pass say it on the server. The profiles are
+/// awaited, so the day is right also where nothing has read them yet.
+final termsDueOnProvider = Provider<TermsDueOn>((ref) => (workspaceId, memberId, day) async {
+  final profiles = await ref.read(documentPaymentTermProfilesProvider.future);
+  final own = profiles.isEmpty
+      ? null
+      : await ref.read(paymentTermProfileRepositoryProvider).memberProfileId(workspaceId, memberId);
+  final due = offeredDueOn(day, profileInForce(profiles, own), days: ref.read(invoiceDueDaysProvider));
+  final last = DateTime(day.year, day.month, day.day + 365);
+  return due.isAfter(last) ? last : due;
+});
