@@ -2874,18 +2874,19 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String attentionStoppedTransfer(String number) {
-    return 'Beleg $number ist nicht in der Buchhaltung angekommen, dort fehlt er. Übertragen Sie ihn noch einmal.';
+  String attentionStoppedTransfer(String number, String year) {
+    return 'Beleg $number aus $year ist nicht in der Buchhaltung angekommen, dort fehlt er. Übertragen Sie ihn noch einmal.';
   }
 
   @override
-  String attentionStoppedTransfers(int count) {
+  String attentionStoppedTransfers(int count, String year) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other:
-          '$count Belege sind nicht in der Buchhaltung angekommen, dort fehlen sie. Übertragen Sie sie noch einmal.',
-      one: '1 Beleg ist nicht in der Buchhaltung angekommen, dort fehlt er. Übertragen Sie ihn noch einmal.',
+          '$count Belege aus $year sind nicht in der Buchhaltung angekommen, dort fehlen sie. Übertragen Sie sie noch einmal.',
+      one:
+          '1 Beleg aus $year ist nicht in der Buchhaltung angekommen, dort fehlt er. Übertragen Sie ihn noch einmal.',
     );
     return '$_temp0';
   }

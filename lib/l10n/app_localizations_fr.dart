@@ -2882,19 +2882,19 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String attentionStoppedTransfer(String number) {
-    return 'Le document $number n’est pas arrivé dans la comptabilité, où il manque. Transférez-le à nouveau.';
+  String attentionStoppedTransfer(String number, String year) {
+    return 'Le document $number de $year n’est pas arrivé dans la comptabilité, où il manque. Transférez-le à nouveau.';
   }
 
   @override
-  String attentionStoppedTransfers(int count) {
+  String attentionStoppedTransfers(int count, String year) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other:
-          '$count documents ne sont pas arrivés dans la comptabilité, où ils manquent. Transférez-les à nouveau.',
+          '$count documents de $year ne sont pas arrivés dans la comptabilité, où ils manquent. Transférez-les à nouveau.',
       one:
-          '$count document n’est pas arrivé dans la comptabilité, où il manque. Transférez-le à nouveau.',
+          '$count document de $year n’est pas arrivé dans la comptabilité, où il manque. Transférez-le à nouveau.',
     );
     return '$_temp0';
   }

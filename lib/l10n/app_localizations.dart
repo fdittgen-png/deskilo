@@ -4120,17 +4120,17 @@ abstract class AppLocalizations {
   /// **'A sale of {amount} that was not finished is still open at the signing service. It is tried again when a till session is closed.'**
   String attentionStoppedSignatureLeft(String amount);
 
-  /// Line of What needs you: the accounting program refused one document; the line opens the accounting page; number is the reference of the document.
+  /// Line of What needs you: the accounting program refused one document; the line opens the accounting page; number is the reference of the document, year the year whose transfers show it.
   ///
   /// In en, this message translates to:
-  /// **'Document {number} did not reach the accounting, so the books there are incomplete. Deliver it again.'**
-  String attentionStoppedTransfer(String number);
+  /// **'Document {number} from {year} did not reach the accounting, so the books there are incomplete. Deliver it again.'**
+  String attentionStoppedTransfer(String number, String year);
 
-  /// Line of What needs you: the accounting program refused documents; the line opens the accounting page.
+  /// Line of What needs you: the accounting program refused documents of one year; the line opens the accounting page; year is the year whose transfers show them.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{1 document did not reach the accounting, so the books there are incomplete. Deliver it again.} other{{count} documents did not reach the accounting, so the books there are incomplete. Deliver them again.}}'**
-  String attentionStoppedTransfers(int count);
+  /// **'{count, plural, one{1 document from {year} did not reach the accounting, so the books there are incomplete. Deliver it again.} other{{count} documents from {year} did not reach the accounting, so the books there are incomplete. Deliver them again.}}'**
+  String attentionStoppedTransfers(int count, String year);
 
   /// Line of What needs you: nobody knows whether one document is correct in the accounting: no answer, or the copy there differs; the line opens the accounting page; number is the reference of the document, year the year whose transfers show it.
   ///

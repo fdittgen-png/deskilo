@@ -2848,18 +2848,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String attentionStoppedTransfer(String number) {
-    return 'Document $number did not reach the accounting, so the books there are incomplete. Deliver it again.';
+  String attentionStoppedTransfer(String number, String year) {
+    return 'Document $number from $year did not reach the accounting, so the books there are incomplete. Deliver it again.';
   }
 
   @override
-  String attentionStoppedTransfers(int count) {
+  String attentionStoppedTransfers(int count, String year) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other:
-          '$count documents did not reach the accounting, so the books there are incomplete. Deliver them again.',
-      one: '1 document did not reach the accounting, so the books there are incomplete. Deliver it again.',
+          '$count documents from $year did not reach the accounting, so the books there are incomplete. Deliver them again.',
+      one:
+          '1 document from $year did not reach the accounting, so the books there are incomplete. Deliver it again.',
     );
     return '$_temp0';
   }
