@@ -7,7 +7,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 import '../../../core/data/released_call.dart';
 import '../domain/stopped_outside.dart';
 
-/// Reads `stopped_outside_v1`, once for the sources that ask together, and `instance_refused_statuses_v1`. A server that has not taken the migration yet has no such read,
+/// Reads `stopped_outside_v1`, once for the sources that ask together, and what other servers refused. A server that has not taken the migration yet has no such read,
 /// and then there is nothing to tell; any other failure is thrown, so that the list says the part could not be read.
 class SupabaseStoppedOutside implements StoppedOutsideRepository {
   SupabaseStoppedOutside(this._client);
@@ -46,10 +46,19 @@ class SupabaseStoppedOutside implements StoppedOutsideRepository {
   );
 
   @override
-  Future<List<RefusedStatuses>> refused() => callOrReleased(
+  Future<List<RefusedStatuses>> refused() async {
+    final said = await Future.wait([
+      _refused('instance_refused_statuses_v1', RefusedStatuses.fromJson),
+      _refused('instance_refused_memberships_v1', RefusedStatuses.membership),
+    ]);
+    return [...said.first, ...said.last];
+  }
+
+  /// The rows of one [function] that says what was refused.
+  Future<List<RefusedStatuses>> _refused(String function, RefusedStatuses Function(JsonReader) read) => callOrReleased(
     _client,
-    function: 'instance_refused_statuses_v1',
-    call: () async => _rows(await _client.rpc<Object?>('instance_refused_statuses_v1'), RefusedStatuses.fromJson),
+    function: function,
+    call: () async => _rows(await _client.rpc<Object?>(function), read),
     released: () async => const [],
   );
 

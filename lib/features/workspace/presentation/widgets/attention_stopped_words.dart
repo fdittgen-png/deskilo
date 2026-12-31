@@ -22,13 +22,36 @@ String attentionStoppedTitle(AppLocalizations l10n, Attention item, AppFormat fo
       StoppedKind.order => l10n.attentionStoppedOrder(item.number),
       _ => l10n.attentionStoppedInvoice(item.number, amount),
     },
-    AttentionAction.tellClassYourself => l10n.attentionStoppedNotice(item.count),
+    AttentionAction.tellClassYourself => _noticeTitle(l10n, what, item.count),
+    // the record of either is the year of its documents, the one the page has to show
+    AttentionAction.deliverToAccountingAgain when what == StoppedKind.unclear =>
+      item.number.isEmpty
+          ? l10n.attentionStoppedUnclears(item.count, item.record ?? '')
+          : l10n.attentionStoppedUnclear(item.number, item.record ?? ''),
     AttentionAction.deliverToAccountingAgain =>
-      item.number.isEmpty ? l10n.attentionStoppedTransfers(item.count) : l10n.attentionStoppedTransfer(item.number),
-    _ => refusedStatusTitle(l10n, item.business, item.count, again: item.subject != refusedPastItsTime),
+      item.number.isEmpty
+          ? l10n.attentionStoppedTransfers(item.count, item.record ?? '')
+          : l10n.attentionStoppedTransfer(item.number, item.record ?? ''),
+    _ => _refusedTitle(l10n, item.subject, item.business, item.count),
   };
 }
 
-/// What [server] refused, and what is left to do: ask and send again while [again], after that only ask.
-String refusedStatusTitle(AppLocalizations l10n, String server, int count, {required bool again}) =>
-    again ? l10n.attentionRefusedStatus(server, count) : l10n.attentionRefusedStatusLate(server, count);
+/// What [server] refused, by the [subject] of the line, and what is left to do: ask and send again while its time lasts, after that
+/// only ask.
+String _refusedTitle(AppLocalizations l10n, String subject, String server, int count) => switch (subject) {
+  refusedMemberships => l10n.attentionRefusedMembership(server, count),
+  refusedEndedMemberships => l10n.attentionRefusedEndedMembership(server, count),
+  refusedPastItsTime => l10n.attentionRefusedStatusLate(server, count),
+  _ => l10n.attentionRefusedStatus(server, count),
+};
+
+/// Who is to be told of what by hand, by the kind of the notice that did not arrive.
+String _noticeTitle(AppLocalizations l10n, StoppedKind? what, int count) => switch (what) {
+  StoppedKind.passNotice => l10n.attentionStoppedPassNotice(count),
+  StoppedKind.roomNotice => l10n.attentionStoppedRoomNotice(count),
+  _ => l10n.attentionStoppedNotice(count),
+};
+
+/// The sentence of what one server [refused], as What needs you says it.
+String refusedStatusTitle(AppLocalizations l10n, RefusedStatuses refused) =>
+    _refusedTitle(l10n, refused.subject, refused.server, refused.count);

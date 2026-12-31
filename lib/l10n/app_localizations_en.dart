@@ -2629,6 +2629,32 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String attentionRefusedEndedMembership(String server, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$server refused the messages that $count memberships here have ended, and they are not sent again. Ask its operator to end them there, then mark them as settled.',
+      one:
+          '$server refused the message that a membership here has ended, and it is not sent again. Ask its operator to end it there, then mark it as settled.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionRefusedMembership(String server, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$server refused $count memberships from this server. They are sent again by themselves every few minutes. Ask its operator why.',
+      one:
+          '$server refused a membership from this server. It is sent again by itself every few minutes. Ask its operator why.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionRefusedStatus(String server, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2783,8 +2809,32 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String attentionStoppedPassNotice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count people may not know that their pass is ending. Tell them yourself.',
+      one: '1 person may not know that their pass is ending. Tell them yourself.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionStoppedReminder(String number, String amount) {
     return 'Not known whether the reminder for invoice $number ($amount) was sent. Ask the customer and say whether it arrived.';
+  }
+
+  @override
+  String attentionStoppedRoomNotice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count people may not know that a room was reserved for them or moved. Tell them yourself.',
+      one: '1 person may not know that a room was reserved for them or moved. Tell them yourself.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2798,18 +2848,37 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String attentionStoppedTransfer(String number) {
-    return 'Document $number did not reach the accounting, so the books there are incomplete. Deliver it again.';
+  String attentionStoppedTransfer(String number, String year) {
+    return 'Document $number from $year did not reach the accounting, so the books there are incomplete. Deliver it again.';
   }
 
   @override
-  String attentionStoppedTransfers(int count) {
+  String attentionStoppedTransfers(int count, String year) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other:
-          '$count documents did not reach the accounting, so the books there are incomplete. Deliver them again.',
-      one: '1 document did not reach the accounting, so the books there are incomplete. Deliver it again.',
+          '$count documents from $year did not reach the accounting, so the books there are incomplete. Deliver them again.',
+      one:
+          '1 document from $year did not reach the accounting, so the books there are incomplete. Deliver it again.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionStoppedUnclear(String number, String year) {
+    return 'It is not certain that document $number from $year is correct in the accounting. Deliver it again: that looks there first and creates nothing twice.';
+  }
+
+  @override
+  String attentionStoppedUnclears(int count, String year) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'It is not certain that $count documents from $year are correct in the accounting. Deliver them again: that looks there first and creates nothing twice.',
+      one:
+          'It is not certain that 1 document from $year is correct in the accounting. Deliver it again: that looks there first and creates nothing twice.',
     );
     return '$_temp0';
   }
@@ -2901,6 +2970,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'accountingTransfers':
           'The transfers to the accounting could not be read',
       'other': 'The messages to joined servers could not be read',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String attentionUnreadUntold(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'accountingUnclear':
+          'The transfers without a clear outcome could not be read',
+      'passNotices': 'The notices of the passes could not be read',
+      'other': 'The notices of the rooms could not be read',
     });
     return '$_temp0';
   }
@@ -67452,6 +67532,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsWorkspaceTitle => 'Settings values';
+
+  @override
+  String settledEndedMembershipsLine(String server, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ended memberships',
+      one: 'one ended membership',
+    );
+    return '$server: $_temp0';
+  }
+
+  @override
+  String settledMembershipsLine(String server, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count memberships',
+      one: 'one membership',
+    );
+    return '$server: $_temp0';
+  }
+
+  @override
+  String settledMembershipsMeaning(String server) {
+    return 'This records that you settled it with the operator of $server. The line goes. The memberships are still sent by themselves.';
+  }
 
   @override
   String get settledStatusesBefore =>

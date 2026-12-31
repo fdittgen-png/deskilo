@@ -58,6 +58,31 @@ final stoppedOutsideAttentionSources = [
     permissions: const {WorkspacePermission.manageBilling, WorkspacePermission.viewFinances},
     route: (_) => Routes.moneyAccounting,
   ),
+  _stopped(
+    StoppedSource.accountingUnclear,
+    action: AttentionAction.deliverToAccountingAgain,
+    features: const [WorkspaceFeature.accountingConnectors, WorkspaceFeature.moneyTab],
+    permissions: const {WorkspacePermission.manageBilling, WorkspacePermission.viewFinances},
+    route: (_) => Routes.moneyAccounting,
+  ),
+  _stopped(
+    StoppedSource.passNotices,
+    action: AttentionAction.tellClassYourself,
+    features: const [WorkspaceFeature.sessions, WorkspaceFeature.sessionNotices, WorkspaceFeature.sessionPasses],
+    permissions: const {WorkspacePermission.viewRoster},
+    // the studio's customers, each with the passes they hold
+    route: (_) => Routes.sessionCustomers,
+    kind: AttentionKind.person,
+  ),
+  _stopped(
+    StoppedSource.roomNotices,
+    action: AttentionAction.tellClassYourself,
+    features: const [WorkspaceFeature.sessions, WorkspaceFeature.sessionNotices],
+    permissions: const {WorkspacePermission.viewRoster},
+    // the roster shows the rooms held on its day; the page of the rooms themselves is for who plans the services
+    route: (row) => Uri(path: Routes.sessionRoster, queryParameters: {if (row.target.isNotEmpty) 'day': row.target}).toString(),
+    kind: AttentionKind.person,
+  ),
   _refusedStatusesAttention,
 ];
 
@@ -99,7 +124,7 @@ AttentionSource _stopped(
   },
 );
 
-/// The joined servers that refused a status message for good, one line each, for the operator of the server alone.
+/// The servers that refused a status message or a membership for good, one line for each and its kind, for the operator of the server alone.
 final _refusedStatusesAttention = AttentionSource(
   id: 'refusedStatuses',
   reads: [instanceResponsiblesProvider, refusedStatusesProvider],
@@ -109,7 +134,7 @@ final _refusedStatusesAttention = AttentionSource(
       for (final server in await ref.watch(refusedStatusesProvider.future))
         Attention(
           kind: AttentionKind.instance,
-          subject: server.again ? 'refusedStatuses' : refusedPastItsTime,
+          subject: server.subject,
           action: AttentionAction.askServerOperator,
           record: server.id,
           waitingSince: server.since,
