@@ -4,6 +4,7 @@
 // the accessibility matrix, the locale walk and the other suites that
 // reuse it import this helper instead of a whole test file.
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/bill_sections.dart';
 import 'package:deskilo/features/money/domain/money_face.dart';
 import 'package:flutter/material.dart';
@@ -26,6 +27,9 @@ Future<DemoMoney> pumpFaces(
   Size size = const Size(800, 1400),
   List<Override> extraOverrides = const [],
 
+  /// The present moment; null keeps the one every test has.
+  Clock? clock,
+
   /// The scope's retry policy for a failed read; null keeps Riverpod's own.
   Duration? Function(int retryCount, Object error)? retry,
 }) async {
@@ -43,7 +47,7 @@ Future<DemoMoney> pumpFaces(
   await tester.pumpWidget(
     ProviderScope(
       retry: retry,
-      overrides: standardTestOverrides(money: money, workspace: workspace).followedBy(extraOverrides).toList(),
+      overrides: standardTestOverrides(money: money, workspace: workspace, clock: clock).followedBy(extraOverrides).toList(),
       child: const DeskiloApp(),
     ),
   );
