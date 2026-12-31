@@ -25,6 +25,7 @@ Read the first row and the row of your change, not the whole file.
 | The look of navigation: lists, rows, chevrons | [The trailing chevron means one thing](#the-trailing-chevron-means-one-thing-1182) · [Code health: measure, never regress](#code-health-measure-never-regress-2491) |
 | Joining, conversations, servers, houses | [Joining by invitation has no feature flag](#joining-by-invitation-has-no-feature-flag-1652) · [A person's own conversations have no feature flag; a space's do](#a-persons-own-conversations-have-no-feature-flag-a-spaces-do-1824) · [Connecting another server with your identity has no feature flag](#connecting-another-server-with-your-identity-has-no-feature-flag-1834) · [Seeing an organisation's houses has no feature flag; managing one does](#seeing-an-organisations-houses-has-no-feature-flag-managing-one-does-4006) |
 | An assistant tool | [Agent tooling (MCP)](#agent-tooling-mcp) · [Data integrity: a read, an edit and a failure mean one thing each](#data-integrity-a-read-an-edit-and-a-failure-mean-one-thing-each-4489) |
+| A call to another server, an e-mail or a push | [Ways out of DesKilo](domain/WAYS_OUT.md): the row to write or to correct · [Coding rules](#coding-rules) |
 | Before a merge or a closure | [Before a merge: evidence, not claims](#before-a-merge-evidence-not-claims-3717) · [Ready, Done and closure](#ready-done-and-closure) · [Git rules](#git-rules) |
 
 ## HARD RULES

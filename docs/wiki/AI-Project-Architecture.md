@@ -113,6 +113,7 @@ MERISE-Light contributes two useful questions: **what business things and relati
 | Change | Smallest useful model |
 |---|---|
 | Simple or static rule | A row in [INVARIANTS.md](https://github.com/fdittgen-png/deskilo/blob/master/docs/domain/INVARIANTS.md), naming enforcement and test. |
+| Something sent to another server, or asked of one | A row in [WAYS_OUT.md](https://github.com/fdittgen-png/deskilo/blob/master/docs/domain/WAYS_OUT.md), naming its state, what makes a repetition harmless, who tries again and who is told. |
 | Identity, relationship or cardinality | State the business identity and answer cardinality questions in words, qualified at creation versus in retained history. |
 | Complex lifecycle, retry, concurrency or recovery | A short contract page with concepts, relationships, states, invariants, processing, evidence, decisions and stop condition. |
 | Presentation-only change on an unchanged rule | Cite the relevant rule and explain why it remains unchanged; no ceremonial model rewrite. |
