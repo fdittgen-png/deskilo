@@ -53430,6 +53430,43 @@ class AppLocalizationsEn extends AppLocalizations {
       'You record this answer as the issuer. It is not the customer\'s signature, and it invoices nothing.';
 
   @override
+  String get quoteKeptByDelivery =>
+      'Goods were delivered from this quote. Invoice it, or take the goods back first.';
+
+  @override
+  String get quoteKeptByDeposit =>
+      'A deposit was asked on this quote. Write a credit note for the deposit invoice first.';
+
+  @override
+  String get quoteKeptByDraft =>
+      'This quote has an unfinished invoice. It would be deleted with it.';
+
+  @override
+  String get quoteKeptByInvoice =>
+      'An invoice was issued from this quote. It stays as it is.';
+
+  @override
+  String get quoteKeptByOrder =>
+      'An order made from this quote still stands. Cancel the order first.';
+
+  @override
+  String get quoteKeptByPartnerOrder =>
+      'The linked business still holds an order from this quote. It has to cancel that order first.';
+
+  @override
+  String get quoteKeptByService =>
+      'A service from this quote is under way or done. Cancel the service first, or invoice the quote.';
+
+  @override
+  String get quoteKeptOpenDeposit => 'Open the deposit invoice';
+
+  @override
+  String get quoteKeptOpenService => 'Open the service';
+
+  @override
+  String get quoteKeptShowDeliveries => 'See the deliveries';
+
+  @override
   String quoteLineComesTo(String line, String amount) {
     return '$line = $amount';
   }
@@ -53527,6 +53564,37 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get quoteSetAsideAction => 'Set aside';
+
+  @override
+  String get quoteSetAsideDraftBody =>
+      'This quote has an unfinished invoice. If you set the quote aside, the unfinished invoice is deleted with it.';
+
+  @override
+  String get quoteSetAsideDraftDelete => 'Delete it and set aside';
+
+  @override
+  String get quoteSetAsideDraftKeep => 'Keep both';
+
+  @override
+  String get quoteSetAsideDraftTitle => 'Delete the unfinished invoice too?';
+
+  @override
+  String get quoteSetAsideIntro =>
+      'The customer accepted this quote, but nothing will come of it. It then becomes no order and no invoice. This cannot be undone.';
+
+  @override
+  String quoteSetAsideOn(String date, String reason) {
+    return 'Set aside on $date: $reason';
+  }
+
+  @override
+  String get quoteSetAsideReason => 'Reason';
+
+  @override
+  String get quoteSetAsideReasonNeeded => 'Say why, in at most 500 characters.';
+
+  @override
   String get quoteSourceEmail => 'By e-mail';
 
   @override
@@ -53563,6 +53631,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quoteStatusSent => 'Sent';
+
+  @override
+  String get quoteStatusSetAside => 'Set aside';
 
   @override
   String get quoteTotal => 'Total';
@@ -61042,7 +61113,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomerQuotes =>
-      'estimate, deposit, down payment, prepayment';
+      'estimate, deposit, down payment, prepayment, set aside, lost quote';
 
   @override
   String get searchWordsFunctionDataTakeOn =>

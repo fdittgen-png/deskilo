@@ -154,7 +154,7 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
       'amend_customer_quote_v1', 'cancel_customer_quote_v1', 'convert_customer_quote_v1',
       'discard_customer_quote_draft_v1', 'issue_quote_deposit_v1', 'prepare_quote_conversion_v1',
       'prepare_quote_deposit_v1', 'record_customer_quote_decision_v1',
-      'save_customer_quote_draft_v1', 'send_customer_quote_v1',
+      'save_customer_quote_draft_v1', 'send_customer_quote_v1', 'set_aside_customer_quote_v1',
     ],
     'the quotes with their pages, search and menu entry, and asking for a deposit; a deposit asked before stays on its '
     'order and is deducted from the invoice of that order',

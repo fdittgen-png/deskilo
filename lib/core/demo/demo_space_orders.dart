@@ -30,6 +30,7 @@ import 'dataset/demo_cast.dart';
 import 'demo_fixture.dart';
 import 'demo_names.dart';
 import 'demo_space_goods_abroad.dart' show askAboutGoodsAbroad;
+import 'demo_space_quote_keepers.dart';
 import 'demo_spaces.dart';
 import 'seed/demo_customer_code_seed.dart';
 import 'seed/demo_customer_quote_seed.dart' show demoQuoteWithOrder;
@@ -83,7 +84,8 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
             .holds(workspaceId, SalesPolicyScope.customer, subjectId));
       quotes
         ..orderOf = orders.orderOfQuote
-        ..inForceOfQuote = orders.inForceOfQuote;
+        ..inForceOfQuote = orders.inForceOfQuote
+        ..keptElsewhere = (_, quoteId) => demoQuoteKeptElsewhere(fixture, key, quoteId);
       orders.depositOf = quotes.depositOf;
       // how the goods of the space's quotes and orders change hands, and the addresses its customers have
       final customers = fixture.stores.at(key).billingCustomers;
