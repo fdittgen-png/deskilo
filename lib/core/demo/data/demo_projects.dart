@@ -269,7 +269,14 @@ _Row _read(
   ({bool buys, String? zone, int? Function(_Row e) netOf}) reader,
 ) {
   final whole = op == 'list';
-  final listed = _listed(book, sales, bookings, buys: reader.buys, states: !whole || data['states'] == true, netOf: whole ? null : reader.netOf);
+  final listed = _listed(
+    book,
+    sales,
+    bookings,
+    buys: reader.buys,
+    states: !whole || data['states'] == true,
+    netOf: whole ? null : reader.netOf,
+  );
   return whole ? listed : demoProjectPart(listed, op, data, buys: reader.buys, zone: reader.zone);
 }
 
@@ -348,13 +355,14 @@ _Row _overview(DemoProjectBooks kept, DemoFixture? visit, String w, {required bo
 );
 
 /// What the entry [e] of the [book] of the business [w] of [visit], whose price has the VAT in it, comes to before VAT.
-int? _netOf(_Book book, DemoFixture? visit, String w, _Row e, StandaloneInvoiceCommands Function() sales) => demoProjectSalesNet(
-  w,
-  book.projects.firstWhere((p) => p['id'] == e['project']),
-  e,
-  currency: _currencyOf(visit, w) ?? 'EUR',
-  sales: sales(),
-);
+int? _netOf(_Book book, DemoFixture? visit, String w, _Row e, StandaloneInvoiceCommands Function() sales) =>
+    demoProjectSalesNet(
+      w,
+      book.projects.firstWhere((p) => p['id'] == e['project']),
+      e,
+      currency: _currencyOf(visit, w) ?? 'EUR',
+      sales: sales(),
+    );
 
 /// What belongs to the project [id] of the [book] beside its work: of the [records] of the business [w] of [visit] what
 /// names the project, and the invoices its work went on in [sales]. A project the book does not have is refused.

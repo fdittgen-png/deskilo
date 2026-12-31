@@ -250,14 +250,14 @@ class ProjectSaleTotal extends StatelessWidget {
           Text(l10n.projectsPerUnit, style: theme.textTheme.bodySmall),
         if (quantity != null && price != null)
           Text(
-            [
-              l10n.projectsEntrySale(
-                projectQuantityText(l10n, format, quantity, editor.goods.unit),
-                projectMoney(format, price),
-                projectMoney(format, projectQuantityAmount(price, quantity, editor.decimals)),
-              ),
-              if (editor.sellGross) l10n.standaloneInvoiceLineGrossMark,
-            ].join(' '),
+            switch (l10n.projectsEntrySale(
+              projectQuantityText(l10n, format, quantity, editor.goods.unit),
+              projectMoney(format, price),
+              projectMoney(format, projectQuantityAmount(price, quantity, editor.decimals)),
+            )) {
+              final sale when editor.sellGross => l10n.projectsSaleGross(sale),
+              final sale => sale,
+            },
             key: const ValueKey('project-sale-total'),
           ),
       ],

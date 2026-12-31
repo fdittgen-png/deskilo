@@ -146,6 +146,7 @@ void main() {
     await _work(tester, door);
     await _press(tester, 'project-entry-billable-t-1');
     await _type(tester, 'project-price-field', '60');
+    expect(find.byType(ProjectPriceVatSwitch), findsOneWidget);
     await _press(tester, 'project-price-gross');
     await _press(tester, 'project-price-save');
     final sent = door.callsOf('set_billable').single.$2;

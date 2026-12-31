@@ -377,7 +377,7 @@ class ProjectRepository {
       place: r.stringOrNull('place'),
       supplier: r.stringOrNull('supplier'),
       sell: _amount(r, 'sell'),
-      sellGross: r.json['sell_gross'] == true,
+      sellGross: r.isTrue('sell_gross'),
       sellNet: r.intOrNull('sell_net'),
       cost: _amount(r, 'cost'),
       costNet: _amount(r, 'cost_net'),

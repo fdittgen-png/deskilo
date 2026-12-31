@@ -71,6 +71,7 @@
   "projectsMinutes": "{minutes} min",
   "projectsFieldSell": "Preis ohne MwSt.",
   "projectsFieldSellHourly": "Preis ohne MwSt. / h",
+  "projectsSaleGross": "{amount} inkl. MwSt.",
   "projectsFieldSellGross": "Preis inkl. MwSt.",
   "projectsFieldSellHourlyGross": "Preis inkl. MwSt. / h",
   "projectsFieldCost": "Kosten ohne MwSt.",

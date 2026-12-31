@@ -77754,6 +77754,12 @@ abstract class AppLocalizations {
   /// **'Runs until {day}'**
   String projectsRunsUntil(String day);
 
+  /// An amount or a sum of a time or a sale whose price has the VAT in it; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} incl. VAT'**
+  String projectsSaleGross(String amount);
+
   /// Sales of a project on an invoice that is not paid in full.
   ///
   /// In en, this message translates to:

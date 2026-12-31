@@ -51702,6 +51702,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String projectsSaleGross(String amount) {
+    return '$amount TVA comprise';
+  }
+
+  @override
   String get projectsSalesInvoiced => 'Facturé, non payé';
 
   @override

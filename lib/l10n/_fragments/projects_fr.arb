@@ -71,6 +71,7 @@
   "projectsMinutes": "{minutes} min",
   "projectsFieldSell": "Prix HT",
   "projectsFieldSellHourly": "Prix HT / h",
+  "projectsSaleGross": "{amount} TVA comprise",
   "projectsFieldSellGross": "Prix TTC",
   "projectsFieldSellHourlyGross": "Prix TTC / h",
   "projectsFieldCost": "Coût HT",

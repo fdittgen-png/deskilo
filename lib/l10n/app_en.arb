@@ -68265,6 +68265,15 @@
       }
     }
   },
+  "projectsSaleGross": "{amount} incl. VAT",
+  "@projectsSaleGross": {
+    "description": "An amount or a sum of a time or a sale whose price has the VAT in it; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "projectsSalesInvoiced": "Invoiced, not paid",
   "@projectsSalesInvoiced": {
     "description": "Sales of a project on an invoice that is not paid in full."

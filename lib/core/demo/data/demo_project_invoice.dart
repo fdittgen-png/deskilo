@@ -172,7 +172,8 @@ class DemoProjectInvoicing {
   }
 
   /// Says of [e] whether it is billable, as [data] does; whether it was so already. Work on a document is refused. Time
-  /// without a price takes the one of [data] when it becomes billable, with whether the VAT is in it; the price an entry has is not changed.
+  /// without a price takes the one of [data] when it becomes billable, with whether the VAT is in it; the price an entry
+  /// has is not changed.
   bool setBillable(DemoProjectRow e, DemoProjectRow data) {
     final state = stateOf(e), billable = data['billable'] as bool?;
     if (state == null) throw demoProjectRefused('id', 'not_billable_kind');
@@ -341,7 +342,8 @@ class DemoProjectInvoicing {
     final net = e['cost_net'] != null, rate = _documents.vatPercent;
     final asked = demoProjectAmount(e, net ? 'cost_net' : 'cost', _decimals);
     final tax = !net || rate == 0 ? null : (asked * rate / 100).round();
-    return PurchaseLineDraft(grossCents: asked + (tax ?? 0), taxCents: tax, description: demoProjectLineText(_project, e));
+    final said = demoProjectLineText(_project, e);
+    return PurchaseLineDraft(grossCents: asked + (tax ?? 0), taxCents: tax, description: said);
   }
 
   /// The decimals of the business's currency; two while it is not known.

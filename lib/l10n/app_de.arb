@@ -25175,6 +25175,7 @@
   "projectsReviewInvoice": "Rechnung prüfen",
   "projectsRunsOpen": "Läuft, offenes Ende",
   "projectsRunsUntil": "Läuft bis {day}",
+  "projectsSaleGross": "{amount} inkl. MwSt.",
   "projectsSalesInvoiced": "Berechnet, nicht bezahlt",
   "projectsSalesOnDraft": "Auf einem Entwurf",
   "projectsSalesOrdersInvoiced": "Kundenaufträge, berechnet",

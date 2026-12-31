@@ -25175,6 +25175,7 @@
   "projectsReviewInvoice": "Revisar factura",
   "projectsRunsOpen": "En curso, sin fecha de fin",
   "projectsRunsUntil": "En curso hasta el {day}",
+  "projectsSaleGross": "{amount} IVA incluido",
   "projectsSalesInvoiced": "Facturado, sin pagar",
   "projectsSalesOnDraft": "En un borrador",
   "projectsSalesOrdersInvoiced": "Pedidos de clientes, facturado",

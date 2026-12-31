@@ -51642,6 +51642,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String projectsSaleGross(String amount) {
+    return '$amount inkl. MwSt.';
+  }
+
+  @override
   String get projectsSalesInvoiced => 'Berechnet, nicht bezahlt';
 
   @override

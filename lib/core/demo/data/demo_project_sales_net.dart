@@ -1,14 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The line an entry of a Demo project is on a sales draft, and what an entry with the VAT in its price comes to before VAT:
-// what that very line does on an invoice, at the rate and for the customer it would be issued to.
+// The line an entry of a Demo project is on a sales draft, and what an entry with the VAT in its price comes to before
+// VAT: what that very line does on an invoice, at the rate and for the customer it would be issued to.
 import 'demo_money.dart';
 import 'demo_project_overview.dart' show demoProjectQuantity;
 import 'money/standalone/demo_standalone_domain.dart' show StandaloneInvoiceCommands, StandaloneLine;
 import 'money/standalone/demo_standalone_rules.dart' show demoLineAmounts;
 
 /// What a line of the entry [e] of [project] is called on every document.
-String demoProjectLineText(Map<String, Object?> project, Map<String, Object?> e) => '${project['title']} · ${e['label']}';
+String demoProjectLineText(Map<String, Object?> project, Map<String, Object?> e) =>
+    '${project['title']} · ${e['label']}';
 
 /// The id of the line of the entry [e] on its draft.
 String demoProjectLineId(Map<String, Object?> e) => 'project-line-${e['id']}';
@@ -36,8 +37,8 @@ StandaloneLine demoProjectLine(Map<String, Object?> project, Map<String, Object?
   ).withPlace(project['place_country'] as String?, owes: project['place_vat_reviewed'] == true);
 }
 
-/// What the entry [e] of [project], whose price has the VAT in it, comes to before VAT in the smallest unit of [currency], when
-/// the business [w] invoices it through [sales]; null where that cannot be reckoned.
+/// What the entry [e] of [project], whose price has the VAT in it, comes to before VAT in the smallest unit of [currency],
+/// when the business [w] invoices it through [sales]; null where that cannot be reckoned.
 int? demoProjectSalesNet(
   String w,
   Map<String, Object?> project,

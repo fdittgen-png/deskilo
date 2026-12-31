@@ -370,6 +370,15 @@
   "@projectsFieldSellHourly": {
     "description": "What the customer pays for an hour, before VAT"
   },
+  "projectsSaleGross": "{amount} incl. VAT",
+  "@projectsSaleGross": {
+    "description": "An amount or a sum of a time or a sale whose price has the VAT in it; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "projectsFieldSellGross": "Price incl. VAT",
   "@projectsFieldSellGross": {
     "description": "What the customer pays for a sale on a project, with the VAT in it; also the heading of a column of such prices"

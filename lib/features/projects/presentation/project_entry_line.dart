@@ -34,7 +34,7 @@ String projectEntryLine(
   final digits = Currencies.minorDigits(format.currencyCode);
   String total(ExactDecimal price) => projectMoney(format, projectEntryTotal(e, price, digits));
   // a price with the VAT in it says so beside its amount
-  String said(String sale) => e.sellGross ? '$sale ${l10n.standaloneInvoiceLineGrossMark}' : sale;
+  String said(String sale) => e.sellGross ? l10n.projectsSaleGross(sale) : sale;
   final time = e.timed ? projectTimeText(l10n, format, e.minutes) : null;
   final cost = switch ((e.costNet, e.cost)) {
     (final net?, _) => l10n.projectsEntryCost(total(net)),

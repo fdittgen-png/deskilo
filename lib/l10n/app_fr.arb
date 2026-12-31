@@ -25175,6 +25175,7 @@
   "projectsReviewInvoice": "Vérifier la facture",
   "projectsRunsOpen": "En cours, sans date de fin",
   "projectsRunsUntil": "En cours jusqu’au {day}",
+  "projectsSaleGross": "{amount} TVA comprise",
   "projectsSalesInvoiced": "Facturé, non payé",
   "projectsSalesOnDraft": "Sur un brouillon",
   "projectsSalesOrdersInvoiced": "Commandes clients, facturé",
