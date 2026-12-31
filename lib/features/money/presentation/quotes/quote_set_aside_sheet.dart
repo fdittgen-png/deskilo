@@ -48,7 +48,7 @@ Future<void> showQuoteSetAside(
         _ => null,
       };
       if (!dropDrafts && refused?.kept == QuoteKeptBy.draft && ref.context.mounted) {
-        if (await _askAboutDraft(ref.context)) return send(dropDrafts: true);
+        if (await askAboutUnfinishedInvoice(ref.context)) return send(dropDrafts: true);
       }
       return switch (outcome) {
         CommandDone() => null,
@@ -122,7 +122,7 @@ FieldErrors _reasonErrors(AppLocalizations l10n, String reason) =>
     };
 
 /// Whether the unfinished invoice of the quote goes with it; no when the question is closed without an answer.
-Future<bool> _askAboutDraft(BuildContext context) async {
+Future<bool> askAboutUnfinishedInvoice(BuildContext context) async {
   final l10n = context.l10n;
   final agreed = await showAppDialog<bool>(
     context: context,

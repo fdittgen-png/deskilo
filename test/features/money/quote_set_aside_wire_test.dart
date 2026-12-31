@@ -28,7 +28,7 @@ CustomerQuoteCommands _over(Object? answer, {int status = 200, List<(String, Obj
 /// The refusal with [code] and [details], as the command gives it on.
 Future<QuoteRefusal> _refusal(String code, String? details) async {
   final outcome = await _over({'message': 'no', 'code': code, 'details': details}, status: 400).setAside('w-1', 'q-1', reason: 'x');
-  return ((outcome as CommandRefused).refusal as Refusal).cause! as QuoteRefusal;
+  return (outcome as CommandRefused).refusal.cause! as QuoteRefusal;
 }
 
 /// A quote as the server answers it, with what [more] adds.

@@ -132,7 +132,7 @@ Future<FakeCustomerQuoteRepository> _open(
   return quotes;
 }
 
-/// Opens the form from More.
+/// Opens the form (showQuoteSetAside) from More, as a person does.
 Future<void> _openForm(WidgetTester tester) async {
   await tester.tap(find.byKey(const ValueKey('quote-more')));
   await _settle(tester);
@@ -213,6 +213,7 @@ void main() {
       await _openForm(tester);
       quotes.failNext = draft;
       await _submit(tester, 'No longer wanted');
+      // the question of askAboutUnfinishedInvoice
       expect(find.text(_en.quoteSetAsideDraftBody), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('quote-set-aside-draft-no')));
       await _settle(tester);
