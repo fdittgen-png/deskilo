@@ -18,7 +18,7 @@ AS $function$
       from rule cross join lateral (
         select i.*, 'sold' as state from public.small_business_sold(p_workspace_id, p_year) i where rule.counts_on = 'issued'
         union all
-        select p.* from public.small_business_sold_when_paid(p_workspace_id, p_year) p where rule.counts_on <> 'issued') s
+        select p.* from public.small_business_sold_when_paid(p_workspace_id, p_year, rule.counts_on) p where rule.counts_on <> 'issued') s
   ), run as materialized (
     select s.day, sum(s.goods + s.services) over w as everything, sum(s.services) over w as services, bool_or(s.goods > 0) over w as with_goods,
            sum(case when s.kind = 'invoice' then s.goods + s.services else 0 end) over w as inv_everything,

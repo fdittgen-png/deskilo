@@ -34492,7 +34492,7 @@
   "@sitesSubtitle": {
     "description": "#945 sites: sitesSubtitle"
   },
-  "smallBusinessCountedOn": "{day, select, paid{Aquí una factura cuenta el día en que se paga.} other{Aquí una factura cuenta el día en que se emite.}}",
+  "smallBusinessCountedOn": "{day, select, paid{Aquí una factura cuenta el día en que se paga.} taxDue{Aquí un servicio cuenta el día en que se paga, o el día de su factura si usted eligió eso para su IVA. Los bienes cuentan el día en que se entregan.} other{Aquí una factura cuenta el día en que se emite.}}",
   "smallBusinessEndedOnDay": "{measures, select, services{Su volumen de negocio de servicios en {year} fue de {turnover} sin IVA. El {day} superó el límite de {limit} para servicios.} other{Su volumen de negocio en {year} fue de {turnover} sin IVA. El {day} superó el límite de {limit}.}} La franquicia para pequeñas empresas ha terminado, pero su empresa sigue configurada aquí como exenta.",
   "smallBusinessEndedWithYear": "{measures, select, services{Su volumen de negocio de servicios en {year} fue de {turnover} sin IVA. El {day} superó el límite de {limit} para servicios.} other{Su volumen de negocio en {year} fue de {turnover} sin IVA. El {day} superó el límite de {limit}.}} La franquicia para pequeñas empresas terminó con ese año, pero su empresa sigue configurada aquí como exenta.",
   "smallBusinessHelpTitle": "El límite de las pequeñas empresas",

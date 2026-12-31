@@ -2,22 +2,32 @@
 //
 // Where the law counts money received, an invoice counts for the limit for small businesses on the day it is paid: the app's
 // twin of the server's small_business_sold_when_paid, on the cases of pgTAP 1562, with the same figures.
+import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/accounting_view.dart';
 import 'package:deskilo/features/money/domain/small_business_paid.dart';
 import 'package:deskilo/features/money/domain/small_business_threshold.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'goods_due_fixture.dart';
+
 /// One line of an invoice: what it costs, and whether it sells goods.
 InvoiceLine _line(int cents, {bool goods = false}) =>
     InvoiceLine(label: 'Sold', amountCents: cents, sells: goods ? 'goods' : 'service');
 
 /// An invoice issued on [on]; with [groups] it asks for those invoices together.
-Invoice _invoice(String id, DateTime on, List<InvoiceLine> lines, {List<Invoice> groups = const [], String currency = 'EUR'}) {
+Invoice _invoice(String id, DateTime on, List<InvoiceLine> lines, {
+  List<Invoice> groups = const [],
+  String currency = 'EUR',
+  String? exigibility,
+}) {
   final total = lines.fold(0, (sum, l) => sum + l.amountCents);
   return Invoice(
     id: id, workspaceId: 'ws-1', memberId: 'm', number: id, issuedAt: on, period: '', title: id, lines: lines, totalCents: total,
     currency: currency, memberName: '', memberAddress: '', workspaceName: '', workspaceAddress: '', issuerName: '', signature: '',
+    legalSnapshot: exigibility == null
+        ? null
+        : {'vat_exigibility': exigibility, 'seller_country': 'FR', if (exigibility == 'payment') 'vat_exigibility_goods': 'delivery'},
     kind: groups.isEmpty ? InvoiceKind.full : InvoiceKind.settlement,
     settles: [for (final g in groups) SettledSource(invoiceId: g.id, number: g.number, totalCents: g.totalCents)],
     vatTotals: [InvoiceVatTotal(percent: 0, category: 'E', grossCents: total, netCents: total, vatCents: 0)],
@@ -26,6 +36,11 @@ Invoice _invoice(String id, DateTime on, List<InvoiceLine> lines, {List<Invoice>
 
 /// The books of a business: its invoices with what came in for them.
 class _Books {
+  _Books({this.countedOn = CountedOn.paid, this.option});
+
+  /// Which day counts, and what the business chose for its VAT.
+  final CountedOn countedOn;
+  final VatTaxPointOption? option;
   final _invoices = <Invoice>[];
   final _matches = <String, InvoiceMatch>{};
   final _payments = <String, List<TaxPointPayment>>{};
@@ -62,7 +77,12 @@ class _Books {
         matches: view.matches,
         instalments: accountingInstalments(_invoices, _matches, _payments),
         givenUp: invoicesGivenUp(_invoices, _matches),
+        dueBy: (i) {
+          final basis = vatTaxPointBasis('FR', option, reference: ActiveTaxReference.current);
+          return declaredBasisOf(i, basis, reference: ActiveTaxReference.current).rule;
+        },
       ),
+      countedOn: countedOn,
       year: year,
       currency: 'EUR',
       dayOf: (at) => DateTime(at.year, at.month, at.day),
@@ -148,9 +168,52 @@ void main() {
     expect([for (final s in books.read(2026).sold) (s.day, s.services)], unorderedEquals([(DateTime(2026, 2), 600), (DateTime(2026, 2, 5), 300)]));
   });
 
-  test('the data says which day counts: Germany the money, a country without the row the day of issue', () {
+  group('where an invoice counts on the day its VAT falls due', () {
+    _Books french({VatTaxPointOption? option}) => _Books(countedOn: CountedOn.taxDue, option: option);
+
+    test('a service counts when it is paid, each part on its day', () {
+      final books = french()
+        ..add(
+          _invoice('F1', DateTime(2025, 12), [_line(10000)], exigibility: 'payment'),
+          payments: [(DateTime(2025, 12, 31), 4000), (DateTime(2026, 1, 2), 6000)],
+        );
+      expect(books.sums(2025), (4000, 0, 4000, 6000, 1));
+      expect(books.sums(2026), (6000, 0, 6000, 0, 0));
+    });
+
+    test('a business that chose invoices counts them the day they are issued, and waits for nothing', () {
+      final books = french(option: VatTaxPointOption.invoice)
+        ..add(_invoice('F1', DateTime(2025, 12, 31), [_line(10000)]), payments: [(DateTime(2026, 1, 2), 10000)])
+        ..add(_invoice('F2', DateTime(2025, 12, 30), [_line(-500)]));
+      expect(books.sums(2025), (9500, 0, 9500, 0, 0));
+      expect(books.sums(2026), (0, 0, 0, 0, 0));
+    });
+
+    test('what an invoice says stays true when the business chooses again', () {
+      final books = french(option: VatTaxPointOption.invoice)
+        ..add(_invoice('F1', DateTime(2025, 12, 31), [_line(700)], exigibility: 'payment'), payments: [(DateTime(2026, 1, 2), 700)]);
+      expect(books.sums(2026), (700, 0, 700, 0, 0));
+      final before = french()
+        ..add(_invoice('F1', DateTime(2025, 12, 31), [_line(700)], exigibility: 'invoice'), payments: [(DateTime(2026, 1, 2), 700)]);
+      expect(before.sums(2025), (700, 0, 700, 0, 0));
+    });
+
+    test('goods count on the day of their delivery, the services beside them when they are paid', () {
+      final books = french()
+        ..add(
+          _invoice('F1', DateTime(2026, 1, 5), [dueLine('goods', 3000, 0, '2025-12-20'), _line(1000)], exigibility: 'payment'),
+          payments: [(DateTime(2026, 1, 10), 2000)],
+        )
+        ..add(_invoice('F2', DateTime(2026, 1, 6), [dueLine('goods', 800, 0, null)], exigibility: 'payment'));
+      expect(books.sums(2025), (3000, 3000, 0, 0, 0));
+      expect(books.sums(2026), (1300, 800, 500, 500, 1), reason: 'half of the money pays half of the service');
+    });
+  });
+
+  test('the data says which day counts: Germany the money, France the day the VAT falls due, a country without the row the day of issue', () {
     expect(countedOnOf('DE', asOf: '2026-06-01'), CountedOn.paid);
     expect(countedOnOf('DE', asOf: '2024-12-31'), CountedOn.issued);
+    expect(countedOnOf('FR', asOf: '2026-06-01'), CountedOn.taxDue);
     for (final country in ['AT', 'CH', '']) {
       expect(countedOnOf(country, asOf: '2026-06-01'), CountedOn.issued, reason: country);
     }

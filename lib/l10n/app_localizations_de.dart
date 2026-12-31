@@ -70765,6 +70765,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String smallBusinessCountedOn(String day) {
     String _temp0 = intl.Intl.selectLogic(day, {
       'paid': 'Eine Rechnung zählt hier am Tag ihrer Zahlung.',
+      'taxDue': 'Eine Dienstleistung zählt hier am Tag ihrer Zahlung, oder am Tag ihrer Rechnung, wenn Sie das für Ihre Umsatzsteuer gewählt haben. Waren zählen am Tag ihrer Lieferung.',
       'other': 'Eine Rechnung zählt hier am Tag ihrer Ausstellung.',
     });
     return '$_temp0';

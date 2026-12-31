@@ -14,7 +14,7 @@
   "smallBusinessTillNewsRead": "He leído esto",
   "smallBusinessUnknown": "Su volumen de negocio para el límite de pequeñas empresas no se conoce, porque no se pudo leer.",
   "smallBusinessHelpTitle": "El límite de las pequeñas empresas",
-  "smallBusinessCountedOn": "{day, select, paid{Aquí una factura cuenta el día en que se paga.} other{Aquí una factura cuenta el día en que se emite.}}",
+  "smallBusinessCountedOn": "{day, select, paid{Aquí una factura cuenta el día en que se paga.} taxDue{Aquí un servicio cuenta el día en que se paga, o el día de su factura si usted eligió eso para su IVA. Los bienes cuentan el día en que se entregan.} other{Aquí una factura cuenta el día en que se emite.}}",
   "smallBusinessUnpaid": "Aún sin pagar: {amount} de {count, plural, one{1 factura} other{{count} facturas}}. Este importe cuenta cuando llega el dinero.",
   "smallBusinessToGiveBack": "Queda por devolver: {amount}. Este importe se resta cuando usted lo devuelve.",
   "smallBusinessUndated": "Pagado, pero sin día de pago registrado: {documents}{more, plural, =0{} one{ y 1 más} other{ y {more} más}}. Estos importes faltan en su volumen de negocio de {year}."

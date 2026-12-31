@@ -70889,6 +70889,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String smallBusinessCountedOn(String day) {
     String _temp0 = intl.Intl.selectLogic(day, {
       'paid': 'Ici, une facture compte le jour où elle est payée.',
+      'taxDue': 'Ici, un service compte le jour où il est payé, ou le jour de sa facture si vous avez choisi cela pour votre TVA. Les biens comptent le jour de leur livraison.',
       'other': 'Ici, une facture compte le jour où elle est émise.',
     });
     return '$_temp0';

@@ -337,8 +337,9 @@ Una empresa por debajo del límite de las pequeñas empresas no cobra IVA. DesKi
 - Las facturas que no dicen si vendieron bienes o un servicio cuentan como servicios. La comida consumida en el local y el alojamiento cuentan con los bienes en Francia, pero la aplicación no los reconoce.
 - Las facturas y los tiques en otra moneda se nombran y no cuentan. La venta de equipo que usted utilizaba cuenta aquí, aunque la ley francesa la excluye: réstela usted.
 - En Alemania una factura cuenta el día en que se paga, y un pago parcial cuenta por su parte. Una factura rectificativa se resta cuando usted devuelve el dinero. Lo facturado y aún sin pagar aparece junto al volumen de negocio con su suma y todavía no cuenta.
-- Si una factura en Alemania consta como pagada pero nadie registró el día, el aviso la nombra y no la cuenta.
-- En Francia y en todos los demás países, la aplicación cuenta una factura el día en que se emite.
+- Si una factura en Alemania o en Francia consta como pagada pero nadie registró el día, el aviso la nombra y no la cuenta.
+- En Francia cuenta el día en que el IVA sería exigible. Un servicio cuenta el día en que se paga, o el día de su factura si usted eligió eso para su IVA. Los bienes cuentan el día en que se entregan, o el día de la factura si no indica un día de entrega.
+- En todos los demás países, la aplicación cuenta una factura el día en que se emite.
 - En Francia, en el año en que empieza, los límites se reducen a los días que quedan del año. La aplicación no conoce su primer día de actividad y muestra los límites completos.
 - La aplicación nunca cambia por sí misma su ajuste de IVA y no decide qué venta es la primera con IVA. Pregunte a su oficina de impuestos.
 

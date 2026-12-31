@@ -10,6 +10,8 @@
 --     return. A country without that row counts by the day of issue, and its answer stays the same to the byte.
 --   * Where money received counts, the days and the shares are those of the VAT return on receipts (vat_return_parts). A pgTAP file holds
 --     both against each other.
+--   * Where the day counts on which the VAT falls due, it is again the day of the return: goods on their delivery, an invoice of a business
+--     that chose invoices when it is issued, and everything else when the money comes in.
 --   * What was invoiced and not yet paid stands beside the turnover, and money whose day nobody recorded is named, never guessed.
 
 -- ── 1. the day that counts ───────────────────────────────────────────────
@@ -17,15 +19,17 @@
 insert into public.tax_reference
   (domain, country, key, valid_from, value, source, confirmed)
 values
-('tax_point', 'DE', 'small_business', '2025-01-01', '{"standard":"receipt","invoice_option":false,"cash_option":false,"cash_backstop":"none"}'::jsonb, '§ 19 (2) UStG, gesetze-im-internet.de: the turnover of a small business is what it received, for goods and services alike', true)
+('tax_point', 'DE', 'small_business', '2025-01-01', '{"standard":"receipt","invoice_option":false,"cash_option":false,"cash_backstop":"none"}'::jsonb, '§ 19 (2) UStG, gesetze-im-internet.de: the turnover of a small business is what it received, for goods and services alike', true),
+('tax_point', 'FR', 'small_business', '2025-01-01', '{"standard":"receipt","invoice_option":true,"cash_option":false,"cash_backstop":"none","goods":"delivery"}'::jsonb, 'BOI-TVA-DECLA-40-10-10 of 1 July 2026, § 130 to 295: the turnover is made of the sales whose VAT has fallen due, a service when it is paid, or invoiced where the seller chose that, goods on their day in the return. Not confirmed by a professional', false)
 on conflict (domain, country, key, valid_from) do nothing;
 -- END GENERATED SEED
 
--- Which day an invoice counts on for the limit for small businesses in [p_country] on the day [p_on]: 'issued' or 'paid'. Only the
--- country's own row speaks; without one it is the day of issue.
+-- Which day an invoice counts on for the limit for small businesses in [p_country] on the day [p_on]: 'issued', 'paid', or 'tax_due'
+-- where a business may choose invoices or goods have a day of their own. Only the country's own row speaks; without one it is the day of issue.
 create function public.small_business_day_rule(p_country text, p_on date)
 returns text language sql stable security definer set search_path = public as $fn$
-  select coalesce((select case t.value ->> 'standard' when 'receipt' then 'paid' else 'issued' end
+  select coalesce((select case when t.value ->> 'standard' is distinct from 'receipt' then 'issued'
+                               when coalesce((t.value ->> 'invoice_option')::boolean, false) or t.value ->> 'goods' = 'delivery' then 'tax_due' else 'paid' end
                      from public.tax_reference t
                     where t.domain = 'tax_point' and t.key = 'small_business' and t.country = upper(btrim(coalesce(p_country, '')))
                       and t.valid_from <= p_on and (t.valid_to is null or t.valid_to > p_on)), 'issued');
@@ -169,18 +173,59 @@ $fn$;
 revoke execute on function public.invoice_money_in(uuid) from public, anon, authenticated;
 grant execute on function public.invoice_money_in(uuid) to service_role;
 
+-- The goods of an invoice whose VAT falls due with their delivery, per day, as vat_return_parts dates them: [goods] of [net] is what was sold as
+-- goods, [unsaid] what does not say. No row where the invoice has one rule for everything it holds.
+create function public.invoice_goods_due_days(p_lines jsonb, p_snapshot jsonb, p_issued date, p_credit boolean)
+returns table (due_on date, gross bigint, net bigint, goods bigint, unsaid bigint)
+-- without the number of rows the planner expects a thousand days of each invoice and takes seven times as long over the whole answer
+language sql stable security definer rows 1 set search_path = public as $fn$
+  with lines_of as materialized (
+    -- materials of work abroad are part of that work
+    select l, coalesce(l ->> 'vat_category', '') = 'K' as in_union from jsonb_array_elements(case when jsonb_typeof(p_lines) = 'array' then p_lines else '[]'::jsonb end) l
+     where not public.invoice_line_abroad(l)
+  ), last_day as (
+    -- the last day the goods name themselves is that of goods without one; the day of goods sold inside the Union is theirs alone
+    select coalesce(nullif(max(g.due_on), '-infinity'), p_issued) as d
+      from public.vat_goods_due((select jsonb_agg(x.l) from lines_of x where not x.in_union), '-infinity', false) g
+  )
+  select g.due_on, sum(g.gross_cents)::bigint, sum(g.net_cents)::bigint, coalesce(sum(g.net_cents) filter (where k.sold = 'goods'), 0)::bigint,
+         coalesce(sum(g.net_cents) filter (where k.sold not in ('goods', 'service')), 0)::bigint
+    from lines_of x cross join last_day
+    cross join lateral public.vat_goods_due(jsonb_build_array(x.l), case when p_credit then p_issued else last_day.d end, p_credit) g
+    cross join lateral (select coalesce(public.sold_line_kind(x.l), 'general') as sold) k
+   where x.in_union or coalesce(p_snapshot ->> 'vat_exigibility_goods' = 'delivery', false)
+   group by 1;
+$fn$;
+revoke execute on function public.invoice_goods_due_days(jsonb, jsonb, date, boolean) from public, anon, authenticated;
+grant execute on function public.invoice_goods_due_days(jsonb, jsonb, date, boolean) to service_role;
+
 -- What a business sold in the year [p_year] where an invoice counts when its money comes in: the rows of small_business_sold, one for each
 -- part of an invoice that was paid in the year. [state] says what a row is: 'sold', 'unpaid' for what stands open at the end of the year, or
--- today, and 'undated' for money without a day, named in each year it can belong to.
-create function public.small_business_sold_when_paid(p_workspace_id uuid, p_year integer)
+-- today, and 'undated' for money without a day, named in each year it can belong to. With [p_rule] 'tax_due' the goods of an invoice stand on the
+-- day of their delivery, an invoice that is due when it is issued on that day, and the money pays the rest.
+create function public.small_business_sold_when_paid(p_workspace_id uuid, p_year integer, p_rule text default 'paid')
 returns table (sold_at timestamptz, day date, kind text, number text, currency text, counted boolean, goods bigint, services bigint, unsaid bigint, unread bigint,
                foreign_minor bigint, state text)
 language sql stable security definer set search_path = public as $fn$
   with ws as (
     select w.id, coalesce(nullif(w.timezone, ''), 'UTC') as tz, upper(w.currency_code) as currency,
            make_date(p_year, 1, 1)::timestamp at time zone coalesce(nullif(w.timezone, ''), 'UTC') as since,
-           make_date(p_year + 1, 1, 1)::timestamp at time zone coalesce(nullif(w.timezone, ''), 'UTC') as until
+           make_date(p_year + 1, 1, 1)::timestamp at time zone coalesce(nullif(w.timezone, ''), 'UTC') as until,
+           upper(btrim(coalesce(w.country_code, ''))) as country,
+           -- what the return dates the invoices of this business by today
+           case when p_rule = 'tax_due' then (select b.rule from public.vat_tax_point_basis_on(upper(btrim(coalesce(w.country_code, ''))),
+             case when w.invoice_legal ->> 'vat_tax_point' in ('standard', 'invoice', 'cash') then w.invoice_legal ->> 'vat_tax_point'
+                  when w.invoice_legal ->> 'vat_exigibility' = 'invoice' then 'invoice' when w.invoice_legal ->> 'vat_exigibility' = 'payment' then 'cash' end,
+             public.business_country_day(w.id)) b) end as basis
       from public.workspaces w where w.id = p_workspace_id
+  ), delivered as materialized (
+    select i.id, g.* from ws join public.invoices i on i.workspace_id = ws.id and i.voided_at is null and i.kind <> 'settlement'
+     cross join lateral public.invoice_goods_due_days(i.lines, i.legal_snapshot, (i.issued_at at time zone ws.tz)::date, i.total_cents < 0 or i.credit_of_invoice_id is not null) g
+     where p_rule = 'tax_due'
+       -- most invoices sell no goods: they are not taken apart line by line
+       and (i.legal_snapshot ->> 'vat_exigibility_goods' = 'delivery'
+            and jsonb_path_exists(i.lines, '$[*].commercial ? (@.supply == "goods" || @.deposit.for == "goods" || @.charge.with == "goods")')
+            or jsonb_path_exists(i.lines, '$[*].vat_category ? (@ == "K")'))
   ), money as materialized (
     select m.* from public.invoice_money_in(p_workspace_id) m
   ), reached as (
@@ -188,13 +233,25 @@ language sql stable security definer set search_path = public as $fn$
            sum(m.cents) filter (where m.paid_at < ws.since) as before, sum(m.cents) filter (where m.paid_at is null or m.paid_at < ws.until) as by_end
       from money m cross join ws group by 1
   ), docs as materialized (
-    select i.id, i.issued_at, i.number, upper(coalesce(i.currency, ws.currency)) as currency, sign(s.gross)::int as sign, abs(s.gross) as size, s.net, s.goods, s.unsaid,
-           least(coalesce(r.by_end, 0), abs(s.gross)) as got
+    select i.id, i.issued_at, i.number, upper(coalesce(i.currency, ws.currency)) as currency, sign(s.gross)::int as sign, abs(s.gross) as size,
+           s.gross - coalesce(g.gross, 0) as rest, s.net - coalesce(g.net, 0) as net, s.goods - coalesce(g.goods, 0) as goods, s.unsaid - coalesce(g.unsaid, 0) as unsaid,
+           b.at_issue, case when b.at_issue then abs(s.gross) else least(coalesce(r.by_end, 0), abs(s.gross)) end as got,
+           -- whether anything is left for the money
+           g.id is null or s.gross <> g.gross or s.net <> g.net as waits
       from ws
       join public.invoices i on i.workspace_id = ws.id and i.voided_at is null and i.kind <> 'settlement'
       left join reached r on r.invoice_id = i.id
+      left join (select v.id, sum(v.gross)::bigint as gross, sum(v.net)::bigint as net, sum(v.goods)::bigint as goods, sum(v.unsaid)::bigint as unsaid
+                   from delivered v group by 1) g on g.id = i.id
       cross join lateral public.small_business_split(i.lines, i.vat_totals, i.total_cents) s
-     where r.touched or (i.issued_at < ws.until and (i.issued_at >= ws.since or coalesce(r.before, 0) < abs(i.total_cents)))
+      cross join lateral (select p_rule = 'tax_due' and case
+             -- a deposit is dated by its money alone, and what the invoice printed wins over what the business chose since
+             when case when jsonb_path_exists(i.lines, '$[*].commercial.deposit.role ? (@ == "asked")')
+                       then public.deposit_vat_on_receipt(coalesce(nullif(i.legal_snapshot ->> 'seller_country', ''), ws.country)) end then false
+             when i.legal_snapshot ->> 'vat_exigibility' = 'payment' then false
+             when i.legal_snapshot ->> 'vat_exigibility' = 'invoice' then true
+             else ws.basis <> 'receipt' end as at_issue) b
+     where g.id is not null or r.touched or (i.issued_at < ws.until and (i.issued_at >= ws.since or coalesce(r.before, 0) < abs(i.total_cents)))
   ), given_up as (
     select m.invoice_id from public.invoice_matches m where m.workspace_id = p_workspace_id and m.writeoff_at is not null
     union
@@ -204,11 +261,11 @@ language sql stable security definer set search_path = public as $fn$
   ), parts as (
     -- never more than the invoice; money without a day comes last
     select m.invoice_id, m.paid_at as at, m.by_at, least(sum(m.cents) over w - m.cents, d.size) as since_cents, least(sum(m.cents) over w, d.size) as to_cents, d.size
-      from money m join docs d on d.id = m.invoice_id and d.size > 0
+      from money m join docs d on d.id = m.invoice_id and d.size > 0 and d.waits and not d.at_issue
     window w as (partition by m.invoice_id order by m.paid_at nulls last, m.n rows between unbounded preceding and current row)
     union all
-    -- nothing to pay: settled by itself on the day it was issued
-    select d.id, d.issued_at, d.issued_at, 0, 1, 1 from docs d where d.size = 0
+    -- nothing to pay, or due when it is issued: settled by itself on that day
+    select d.id, d.issued_at, d.issued_at, 0, 1, 1 from docs d where (d.size = 0 or d.at_issue) and d.waits
   ), rows_of as (
     select p.invoice_id, p.at, p.since_cents, p.to_cents, p.size, 'sold' as state from parts p cross join ws where p.at >= ws.since and p.at < ws.until and p.to_cents > p.since_cents
     union all
@@ -216,25 +273,30 @@ language sql stable security definer set search_path = public as $fn$
      where p.at is null and p.to_cents > p.since_cents and p.by_at >= ws.since and d.issued_at < ws.until
     union all
     select d.id, d.issued_at, d.got, d.size, d.size, 'unpaid' from docs d cross join ws
-     where d.issued_at < ws.until and d.size > d.got and not exists (select 1 from given_up g where g.invoice_id = d.id)
+     where d.issued_at < ws.until and d.size > d.got and d.waits and not exists (select 1 from given_up g where g.invoice_id = d.id)
   )
   -- the part of each amount is what is reached with this money less what was reached before it, so the last part takes the rest
   select x.at, (x.at at time zone ws.tz)::date, 'invoice', d.number, d.currency, c.own and x.state = 'sold',
-         a.goods, a.net - a.goods, a.unsaid, case when x.state = 'undated' and c.own then d.sign * (x.to_cents - x.since_cents) else 0 end::bigint,
-         case when c.own then 0 else d.sign * (x.to_cents - x.since_cents) end::bigint, case when c.own then x.state else 'sold' end
+         a.goods, a.net - a.goods, a.unsaid, case when x.state = 'undated' and c.own then a.asked else 0 end::bigint,
+         case when c.own then 0 else a.asked end::bigint, case when c.own then x.state else 'sold' end
     from rows_of x join docs d on d.id = x.invoice_id cross join ws
     cross join lateral (select d.currency = ws.currency as own) c
     cross join lateral (select (round(d.net::numeric * x.to_cents / x.size) - round(d.net::numeric * x.since_cents / x.size))::bigint as net,
                                (round(d.goods::numeric * x.to_cents / x.size) - round(d.goods::numeric * x.since_cents / x.size))::bigint as goods,
-                               (round(d.unsaid::numeric * x.to_cents / x.size) - round(d.unsaid::numeric * x.since_cents / x.size))::bigint as unsaid) a
+                               (round(d.unsaid::numeric * x.to_cents / x.size) - round(d.unsaid::numeric * x.since_cents / x.size))::bigint as unsaid,
+                               round(d.rest::numeric * (x.to_cents - x.since_cents) / x.size)::bigint as asked) a
    -- what stands open in another currency is named once, in the year it was issued
    where c.own or x.state = 'sold' or d.issued_at >= ws.since
+  union all
+  select v.due_on::timestamp at time zone ws.tz, v.due_on, 'invoice', d.number, d.currency, d.currency = ws.currency, v.goods, v.net - v.goods, v.unsaid, 0::bigint,
+         case when d.currency = ws.currency then 0 else v.gross end::bigint, 'sold'
+    from ws cross join delivered v join docs d on d.id = v.id where v.due_on >= make_date(p_year, 1, 1) and v.due_on < make_date(p_year + 1, 1, 1)
   union all
   select t.sold_at, (t.sold_at at time zone ws.tz)::date, t.kind, t.number, t.currency, t.currency = ws.currency, t.goods, t.services, 0::bigint, t.unsaid, t.total_minor, 'sold'
     from ws cross join lateral public.till_sold(ws.id, ws.since, ws.until) t;
 $fn$;
-revoke execute on function public.small_business_sold_when_paid(uuid, integer) from public, anon, authenticated;
-grant execute on function public.small_business_sold_when_paid(uuid, integer) to service_role;
+revoke execute on function public.small_business_sold_when_paid(uuid, integer, text) from public, anon, authenticated;
+grant execute on function public.small_business_sold_when_paid(uuid, integer, text) to service_role;
 
 -- ── 4. the answer ────────────────────────────────────────────────────────
 -- restates 1503
@@ -256,7 +318,7 @@ AS $function$
       from rule cross join lateral (
         select i.*, 'sold' as state from public.small_business_sold(p_workspace_id, p_year) i where rule.counts_on = 'issued'
         union all
-        select p.* from public.small_business_sold_when_paid(p_workspace_id, p_year) p where rule.counts_on <> 'issued') s
+        select p.* from public.small_business_sold_when_paid(p_workspace_id, p_year, rule.counts_on) p where rule.counts_on <> 'issued') s
   ), run as materialized (
     select s.day, sum(s.goods + s.services) over w as everything, sum(s.services) over w as services, bool_or(s.goods > 0) over w as with_goods,
            sum(case when s.kind = 'invoice' then s.goods + s.services else 0 end) over w as inv_everything,

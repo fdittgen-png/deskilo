@@ -13,12 +13,14 @@ import 'small_business_turnover.dart';
 export 'small_business_turnover.dart';
 
 /// The invoices of a business with what came in for them, a grouping resolved into the invoices it asks for
-/// (`accountingView`, `accountingInstalments`). [givenUp] are the ids of the invoices whose rest nobody waits for.
+/// (`accountingView`, `accountingInstalments`). [givenUp] are the ids of the invoices whose rest nobody waits for, [dueBy]
+/// says by which day the VAT return of the business takes an invoice.
 typedef InvoicesWithMoney = ({
   Iterable<Invoice> invoices,
   Map<String, InvoiceMatch> matches,
   Map<String, List<TaxPointPayment>> instalments,
   Set<String> givenUp,
+  VatTaxPointRule Function(Invoice) dueBy,
 });
 
 /// The ids of the [invoices] whose rest was given up, those of a grouping given up among them; [matches] as they are kept.
@@ -39,9 +41,10 @@ SmallBusinessTurnover smallBusinessTurnoverOfBooks({
 }) {
   SmallBusinessTurnover turnover(Iterable<SoldDocument> invoices) =>
       smallBusinessTurnoverOf(ask: ask, sold: [...invoices, ...till], asOf: asOf, told: told);
-  if (countedOnOf(ask.country, asOf: asOf) == CountedOn.issued) return turnover(soldByInvoice(books.invoices, dayOf));
-  final paid = PaidInvoices.of(books, year: ask.year, currency: ask.currency, dayOf: dayOf);
-  return turnover(paid.sold).countedWhenPaid(paid.open);
+  final countedOn = countedOnOf(ask.country, asOf: asOf);
+  if (countedOn == CountedOn.issued) return turnover(soldByInvoice(books.invoices, dayOf));
+  final paid = PaidInvoices.of(books, year: ask.year, currency: ask.currency, dayOf: dayOf, countedOn: countedOn);
+  return turnover(paid.sold).countedWhenPaid(paid.open, countedOn);
 }
 
 /// What of the invoices came in, up to the end of one year.
@@ -56,57 +59,136 @@ class PaidInvoices {
   /// What the year leaves out: open at its end, or paid while no payment says on which day.
   final OpenInvoices open;
 
-  /// Reads [books] for [year] of a business that keeps its books in [currency], on its days by [dayOf].
+  /// Reads [books] for [year] of a business that keeps its books in [currency], on its days by [dayOf]. Where the day of the VAT
+  /// counts, goods count on their delivery and an invoice due when it is issued on that day, as the return has them.
   factory PaidInvoices.of(
     InvoicesWithMoney books, {
     required int year,
     required String currency,
     required DateTime Function(DateTime) dayOf,
+    CountedOn countedOn = CountedOn.paid,
   }) {
-    final sold = <SoldDocument>[];
-    final undated = <({DateTime at, NotCountedDocument document})>[];
-    var unpaid = 0;
-    var count = 0;
+    final reading = _Reading(books, year: year, currency: currency, dayOf: dayOf, countedOn: countedOn);
     for (final i in books.invoices) {
-      if (i.isVoided || i.kind == InvoiceKind.settlement) continue;
-      final money = _MoneyOf(i, books.matches[i.id], books.instalments[i.id] ?? const []);
-      final own = i.currency.toUpperCase() == currency.toUpperCase();
-      final issued = dayOf(i.issuedAt);
-      for (final p in money.parts) {
-        sold.add(money.part(from: p.from, to: p.to, at: p.at, day: dayOf(p.at)));
-      }
-      if (!own) {
-        if (money.dated < money.size) sold.add(money.part(from: money.dated, to: money.size, at: i.issuedAt, day: issued));
-        continue;
-      }
-      if (issued.year > year) continue;
-      if (money.undated > 0 && dayOf(money.latest!).year >= year) {
-        undated.add((
-          at: i.issuedAt,
-          document: (number: i.number, currency: i.currency, amountMinor: i.totalCents < 0 ? -money.undated : money.undated),
-        ));
-      }
-      // what counts as paid without a day is not waited for either
-      final got = min<int>(
-        money.size,
-        money.undated + money.parts.where((p) => dayOf(p.at).year <= year).fold(0, (sum, p) => sum + p.to - p.from),
-      );
-      if (got >= money.size || books.givenUp.contains(i.id)) continue;
-      final rest = money.part(from: got, to: money.size, at: i.issuedAt, day: issued);
-      unpaid += rest.goods + rest.services;
-      count++;
+      if (!i.isVoided && i.kind != InvoiceKind.settlement) reading.add(i);
     }
-    undated.sort((a, b) => a.at.compareTo(b.at));
+    reading.undated.sort((a, b) => a.at.compareTo(b.at));
     return PaidInvoices._(
-      sold: sold,
-      open: (unpaidMinor: unpaid, unpaidCount: count, undated: [for (final u in undated) u.document]),
+      sold: reading.sold,
+      open: (
+        unpaidMinor: reading.unpaidMinor,
+        unpaidCount: reading.unpaidCount,
+        undated: [for (final u in reading.undated) u.document],
+      ),
     );
   }
 }
 
+/// Reads the invoices of [books] one after the other and keeps what [PaidInvoices] says of them.
+class _Reading {
+  _Reading(this.books, {required this.year, required this.currency, required this.dayOf, required this.countedOn});
+
+  final InvoicesWithMoney books;
+  final int year;
+  final String currency;
+  final DateTime Function(DateTime) dayOf;
+  final CountedOn countedOn;
+
+  final sold = <SoldDocument>[];
+  final undated = <({DateTime at, NotCountedDocument document})>[];
+  int unpaidMinor = 0;
+  int unpaidCount = 0;
+
+  /// Takes in [i]: what does not wait for the money on its own day, the rest by its payments.
+  void add(Invoice i) {
+    final issued = dayOf(i.issuedAt);
+    final rest = countedOn == CountedOn.taxDue ? _withoutMoney(i, issued) : _RestOf(i, const []);
+    if (rest == null) return;
+    final money = _MoneyOf(i, rest, books.matches[i.id], books.instalments[i.id] ?? const []);
+    for (final p in money.parts) {
+      sold.add(money.part(from: p.from, to: p.to, at: p.at, day: dayOf(p.at)));
+    }
+    if (i.currency.toUpperCase() == currency.toUpperCase()) {
+      if (issued.year <= year) _addOpen(i, money, issued);
+    } else if (money.dated < money.size) {
+      sold.add(money.part(from: money.dated, to: money.size, at: i.issuedAt, day: issued));
+    }
+  }
+
+  /// Counts what of [i] has the day of its VAT without any money, as the return has it: goods on their delivery, and an
+  /// invoice that is due when it is issued. What is left waits for the money; null when that is nothing.
+  _RestOf? _withoutMoney(Invoice i, DateTime issued) {
+    final goods = _deliveredOf(i, issued);
+    for (final g in goods) {
+      sold.add(_document(i, soldSplitOfLines([g.line]), at: g.on, day: g.on));
+    }
+    if (goods.isNotEmpty && goods.length == i.lines.length) return null;
+    final rest = _RestOf(i, [for (final g in goods) g.line]);
+    if (books.dueBy(i) == VatTaxPointRule.receipt) return rest;
+    sold.add(_document(i, rest.amounts, at: i.issuedAt, day: issued));
+    return null;
+  }
+
+  /// Says what of [i] came in on a day nobody recorded, and what is open at the end of the year.
+  void _addOpen(Invoice i, _MoneyOf money, DateTime issued) {
+    if (money.undated > 0 && dayOf(money.latest!).year >= year) {
+      undated.add((
+        at: i.issuedAt,
+        document: (number: i.number, currency: i.currency, amountMinor: money.undatedRest),
+      ));
+    }
+    // what counts as paid without a day is not waited for either
+    final got = money.undated + money.parts.where((p) => dayOf(p.at).year <= year).fold<int>(0, (sum, p) => sum + p.to - p.from);
+    if (got >= money.size || books.givenUp.contains(i.id)) return;
+    final open = money.part(from: got, to: money.size, at: i.issuedAt, day: issued);
+    unpaidMinor += open.goods + open.services;
+    unpaidCount++;
+  }
+}
+
+/// The lines of [invoice] whose VAT falls due with a delivery, each with its day, as the return takes them.
+List<({InvoiceLine line, DateTime on})> _deliveredOf(Invoice invoice, DateTime issued) => [
+  for (final g in invoice.goodsDays(issued))
+    if (invoice.datesGoodsApart || g.line.sellsInsideUnion) g,
+];
+
+/// [amounts] of [invoice] as one document of the turnover.
+SoldDocument _document(Invoice invoice, SoldAmounts amounts, {required DateTime at, required DateTime day}) => (
+  at: at,
+  day: day,
+  till: false,
+  kind: 'invoice',
+  number: invoice.number,
+  currency: invoice.currency,
+  goods: amounts.goods,
+  services: amounts.services,
+  unsaid: amounts.unsaid,
+);
+
+/// What of an invoice waits for its money: all of it but the lines [delivered].
+class _RestOf {
+  _RestOf(Invoice invoice, List<InvoiceLine> delivered) {
+    final all = soldSplitOf(invoice);
+    final gone = soldSplitOfLines(delivered);
+    amounts = (goods: all.goods - gone.goods, services: all.services - gone.services, unsaid: all.unsaid - gone.unsaid);
+    final total = invoice.lines.isEmpty ? invoice.totalCents : invoice.lines.fold(0, (sum, l) => sum + l.amountCents);
+    size = total.abs();
+    cents = total - delivered.fold(0, (sum, l) => sum + l.amountCents);
+  }
+
+  late final SoldAmounts amounts;
+
+  /// The sum of the whole invoice without its sign: what the money is measured against, also where goods left it, because
+  /// half of the money pays half of the services.
+  late final int size;
+
+  /// What the invoice asks for the rest, with its sign.
+  late final int cents;
+}
+
 /// The money of one invoice, measured on the sum of its lines: never more than that.
 class _MoneyOf {
-  _MoneyOf(this.invoice, InvoiceMatch? match, List<TaxPointPayment> instalments) {
+  _MoneyOf(this.invoice, this.rest, InvoiceMatch? match, List<TaxPointPayment> instalments) {
     final came = paymentsOf(match, instalments).where((p) => p.cents > 0).toList()..sort((a, b) => a.on.compareTo(b.on));
     if (size == 0) {
       // settled by itself on the day it was issued
@@ -127,9 +209,10 @@ class _MoneyOf {
 
   final Invoice invoice;
 
-  /// What the money is measured against.
-  late final int size = (invoice.lines.isEmpty ? invoice.totalCents : invoice.lines.fold(0, (sum, l) => sum + l.amountCents)).abs();
-  late final _split = soldSplitOf(invoice);
+  /// What the money pays, beside goods that counted on their delivery.
+  final _RestOf rest;
+
+  int get size => rest.size;
 
   /// The payments, each from what was reached before it to what is reached with it.
   final List<({DateTime at, int from, int to})> parts = [];
@@ -141,21 +224,19 @@ class _MoneyOf {
   int undated = 0;
   DateTime? latest;
 
+  /// What [undated] pays of the rest, below zero for a credit note.
+  int get undatedRest => (rest.cents * undated / size).round();
+
   /// What the money between [from] and [to] pays of the invoice. Each amount is what is reached at the end less what was
   /// reached before, so the parts add up to the invoice to the cent.
   SoldDocument part({required int from, required int to, required DateTime at, required DateTime day}) {
     int share(int whole) => size == 0 ? whole : (whole * to / size).round() - (whole * from / size).round();
-    final goods = share(_split.goods);
-    return (
+    final goods = share(rest.amounts.goods);
+    return _document(
+      invoice,
+      (goods: goods, services: share(rest.amounts.goods + rest.amounts.services) - goods, unsaid: share(rest.amounts.unsaid)),
       at: at,
       day: day,
-      till: false,
-      kind: 'invoice',
-      number: invoice.number,
-      currency: invoice.currency,
-      goods: goods,
-      services: share(_split.goods + _split.services) - goods,
-      unsaid: share(_split.unsaid),
     );
   }
 }

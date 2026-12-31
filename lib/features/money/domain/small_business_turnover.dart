@@ -115,15 +115,15 @@ class SmallBusinessTurnover {
   /// How many invoices [unpaidMinor] is made of.
   final int unpaidCount;
 
-  /// This turnover where an invoice counts when it is paid, with what it therefore leaves out.
-  SmallBusinessTurnover countedWhenPaid(OpenInvoices open) => SmallBusinessTurnover(
+  /// This turnover where money received counts, by the rule [countedOn], with what it therefore leaves out.
+  SmallBusinessTurnover countedWhenPaid(OpenInvoices open, CountedOn countedOn) => SmallBusinessTurnover(
     year: year,
     turnoverMinor: turnoverMinor,
     limits: limits,
     unsaidMinor: unsaidMinor,
     notCounted: notCounted,
     tillCounted: tillCounted,
-    countedOn: CountedOn.paid,
+    countedOn: countedOn,
     unpaidMinor: open.unpaidMinor,
     unpaidCount: open.unpaidCount,
     undated: open.undated,
@@ -168,17 +168,26 @@ SoldDocument _soldOn(Invoice i, DateTime day) {
   );
 }
 
-/// The net of [i] as the limit takes it: goods, services, and the part of the services whose lines do not say what they sold.
-({int goods, int services, int unsaid}) soldSplitOf(Invoice i) {
+/// What was sold, net: goods, services, and the part of the services whose lines do not say what they sold.
+typedef SoldAmounts = ({int goods, int services, int unsaid});
+
+/// The net of [i] as the limit takes it.
+SoldAmounts soldSplitOf(Invoice i) {
   // a credit note without its tax totals counts what it gives back
   final net = i.vatTotals.isEmpty && i.totalCents < 0 ? i.totalCents : i.netCents;
-  final kinds = [for (final l in i.lines) (goods: _soldGoods(l), net: l.authoritativeNetCents)];
+  return soldSplitOfLines(i.lines, net: net);
+}
+
+/// The net of [lines] by what they sold; [net] is what the document says they come to, else their sum.
+SoldAmounts soldSplitOfLines(List<InvoiceLine> lines, {int? net}) {
+  final kinds = [for (final l in lines) (goods: _soldGoods(l), net: l.authoritativeNetCents)];
+  final whole = net ?? kinds.fold<int>(0, (a, k) => a + k.net);
   int sum({required bool goods}) => kinds.where((k) => k.goods == goods).fold(0, (a, k) => a + k.net);
-  final goods = kinds.isNotEmpty && kinds.every((k) => k.goods ?? false) ? net : sum(goods: true);
+  final goods = kinds.isNotEmpty && kinds.every((k) => k.goods ?? false) ? whole : sum(goods: true);
   return (
     goods: goods,
-    services: net - goods,
-    unsaid: kinds.isEmpty || kinds.any((k) => k.goods == null) ? net - goods - sum(goods: false) : 0,
+    services: whole - goods,
+    unsaid: kinds.isEmpty || kinds.any((k) => k.goods == null) ? whole - goods - sum(goods: false) : 0,
   );
 }
 

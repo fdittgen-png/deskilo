@@ -9581,8 +9581,9 @@ Un’impresa sotto il limite delle piccole imprese non applica l’IVA. DesKilo 
 - Le fatture che non dicono se hanno venduto beni o un servizio contano come servizi. I pasti consumati sul posto e l’alloggio contano con i beni in Francia, ma l’app non li riconosce.
 - Le fatture e gli scontrini in un’altra valuta sono nominati e non contano. La vendita di attrezzature che Lei utilizzava conta qui, anche se la legge francese la esclude: la sottragga Lei.
 - In Germania una fattura conta il giorno in cui è pagata, e un pagamento parziale conta per la sua parte. Una nota di credito è sottratta quando Lei restituisce il denaro. Ciò che è fatturato e non ancora pagato sta accanto al fatturato con la sua somma e non conta ancora.
-- Se una fattura in Germania risulta pagata ma nessuno ha registrato il giorno, l’avviso la nomina e non la conta.
-- In Francia e in ogni altro paese l’app conta una fattura il giorno in cui è emessa.
+- Se una fattura in Germania o in Francia risulta pagata ma nessuno ha registrato il giorno, l’avviso la nomina e non la conta.
+- In Francia conta il giorno in cui l’IVA sarebbe esigibile. Un servizio conta il giorno in cui è pagato, o il giorno della sua fattura se Lei ha scelto così per la Sua IVA. I beni contano il giorno in cui sono consegnati, o il giorno della fattura se non indica un giorno di consegna.
+- In ogni altro paese l’app conta una fattura il giorno in cui è emessa.
 - In Francia, nell’anno in cui inizia, i limiti sono ridotti ai giorni che restano dell’anno. L’app non conosce il Suo primo giorno di attività e mostra i limiti interi.
 - L’app non cambia mai da sola la Sua impostazione dell’IVA e non decide quale vendita sia la prima con l’IVA. Chieda all’ufficio delle imposte.
 

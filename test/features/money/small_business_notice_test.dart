@@ -169,6 +169,9 @@ void main() {
     await pump(tester, reader: server..unpaid = (-6000, 1));
     expect(said(tester, counted), contains('Still to be given back: €60.00.'));
     await tester.pumpWidget(const SizedBox());
+    await pump(tester, reader: server..countedOn = CountedOn.taxDue..unpaid = (50000, 1));
+    expect(said(tester, counted), allOf(contains('Goods count on the day they are delivered.'), contains('€500.00 from 1 invoice.')));
+    await tester.pumpWidget(const SizedBox());
     await pump(tester, reader: _Server(running: [_byTill]));
     expect(said(tester, counted), 'An invoice counts here on the day it is issued.');
   });
@@ -329,7 +332,8 @@ void main() {
     });
 
     test('that names a day this release does not know keeps its turnover', () {
-      expect([for (final w in ['', 'issued', 'paid', 'new_word']) CountedOn.fromWire(w).name], ['issued', 'issued', 'paid', 'unknown']);
+      expect([for (final w in ['', 'issued', 'paid', 'tax_due', 'new_word']) CountedOn.fromWire(w).name],
+        ['issued', 'issued', 'paid', 'taxDue', 'unknown']);
     });
 
     test('of an earlier release has no answer, and a refusal is not taken for that', () async {

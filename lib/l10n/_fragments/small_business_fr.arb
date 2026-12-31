@@ -14,7 +14,7 @@
   "smallBusinessTillNewsRead": "J’ai lu ceci",
   "smallBusinessUnknown": "Votre chiffre d’affaires pour la limite de la franchise n’est pas connu, car il n’a pas pu être lu.",
   "smallBusinessHelpTitle": "La limite des petites entreprises",
-  "smallBusinessCountedOn": "{day, select, paid{Ici, une facture compte le jour où elle est payée.} other{Ici, une facture compte le jour où elle est émise.}}",
+  "smallBusinessCountedOn": "{day, select, paid{Ici, une facture compte le jour où elle est payée.} taxDue{Ici, un service compte le jour où il est payé, ou le jour de sa facture si vous avez choisi cela pour votre TVA. Les biens comptent le jour de leur livraison.} other{Ici, une facture compte le jour où elle est émise.}}",
   "smallBusinessUnpaid": "Pas encore payé : {amount} sur {count, plural, one{{count} facture} other{{count} factures}}. Ce montant compte quand l’argent arrive.",
   "smallBusinessToGiveBack": "Reste à rembourser : {amount}. Ce montant est déduit quand vous le remboursez.",
   "smallBusinessUndated": "Payé, mais sans jour de paiement enregistré : {documents}{more, plural, =0{} one{ et 1 autre} other{ et {more} autres}}. Ces montants manquent dans votre chiffre d’affaires de {year}."

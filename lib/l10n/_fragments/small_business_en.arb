@@ -177,7 +177,7 @@
   "@smallBusinessHelpTitle": {
     "description": "The name of the guide's section behind the question mark beside the notice"
   },
-  "smallBusinessCountedOn": "{day, select, paid{An invoice counts here on the day it is paid.} other{An invoice counts here on the day it is issued.}}",
+  "smallBusinessCountedOn": "{day, select, paid{An invoice counts here on the day it is paid.} taxDue{Here a service counts on the day it is paid, or on the day of its invoice if you chose that for your VAT. Goods count on the day they are delivered.} other{An invoice counts here on the day it is issued.}}",
   "@smallBusinessCountedOn": {
     "description": "One sentence on which day an invoice counts for the limit for small businesses; it depends on the law of the country",
     "placeholders": {

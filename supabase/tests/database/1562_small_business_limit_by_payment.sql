@@ -284,7 +284,7 @@ select ok(not (pg_temp.answer(103) ? 'counts_on'), 'and nothing beside it');
 
 -- ── nobody but the server reads the parts ────────────────────────────────
 select is((select count(*) from unnest(array['public.small_business_day_rule(text, date)', 'public.small_business_split(jsonb, jsonb, bigint)', 'public.invoice_money_in(uuid)',
-                                             'public.small_business_sold_when_paid(uuid, integer)', 'public.small_business_sold(uuid, integer)']) f
+                                             'public.small_business_sold_when_paid(uuid, integer, text)', 'public.small_business_sold(uuid, integer)']) f
              cross join unnest(array['anon', 'authenticated']) r where has_function_privilege(r, f, 'execute')), 0::bigint, 'the helpers are closed to apps');
 
 select * from finish();

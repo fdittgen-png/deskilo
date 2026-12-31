@@ -34492,7 +34492,7 @@
   "@sitesSubtitle": {
     "description": "#945 sites: sitesSubtitle"
   },
-  "smallBusinessCountedOn": "{day, select, paid{Eine Rechnung zählt hier am Tag ihrer Zahlung.} other{Eine Rechnung zählt hier am Tag ihrer Ausstellung.}}",
+  "smallBusinessCountedOn": "{day, select, paid{Eine Rechnung zählt hier am Tag ihrer Zahlung.} taxDue{Eine Dienstleistung zählt hier am Tag ihrer Zahlung, oder am Tag ihrer Rechnung, wenn Sie das für Ihre Umsatzsteuer gewählt haben. Waren zählen am Tag ihrer Lieferung.} other{Eine Rechnung zählt hier am Tag ihrer Ausstellung.}}",
   "smallBusinessEndedOnDay": "{measures, select, services{Ihr Umsatz mit Dienstleistungen betrug {year} {turnover} ohne Umsatzsteuer. Am {day} hat er die Grenze von {limit} für Dienstleistungen überschritten.} other{Ihr Umsatz betrug {year} {turnover} ohne Umsatzsteuer. Am {day} hat er die Grenze von {limit} überschritten.}} Die Befreiung für Kleinunternehmer ist beendet, Ihr Betrieb ist hier aber noch als befreit eingestellt.",
   "smallBusinessEndedWithYear": "{measures, select, services{Ihr Umsatz mit Dienstleistungen betrug {year} {turnover} ohne Umsatzsteuer. Am {day} hat er die Grenze von {limit} für Dienstleistungen überschritten.} other{Ihr Umsatz betrug {year} {turnover} ohne Umsatzsteuer. Am {day} hat er die Grenze von {limit} überschritten.}} Die Befreiung für Kleinunternehmer endete mit jenem Jahr, Ihr Betrieb ist hier aber noch als befreit eingestellt.",
   "smallBusinessHelpTitle": "Die Grenze für Kleinunternehmer",

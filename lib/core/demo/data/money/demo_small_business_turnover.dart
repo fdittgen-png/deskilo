@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 
 import '../../../../features/money/domain/small_business_paid.dart';
-import '../book_profile_repository.dart' show demoDayOf;
+import '../book_profile_repository.dart' show demoDayOf, demoTaxReference;
 import '../demo_money.dart';
 import 'demo_book_matches.dart';
 
@@ -32,6 +33,7 @@ class DemoSmallBusinessTurnover implements SmallBusinessTurnoverReader {
         matches: books.matches,
         instalments: books.instalments,
         givenUp: invoicesGivenUp(_money.invoices, demoBookMatches(_money)),
+        dueBy: (i) => declaredBasisOf(i, _money.vatReturnBasis, reference: demoTaxReference()).rule,
       ),
       till: [
         if (_money.till() case final till?)

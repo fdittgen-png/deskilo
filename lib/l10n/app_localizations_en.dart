@@ -70061,6 +70061,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String smallBusinessCountedOn(String day) {
     String _temp0 = intl.Intl.selectLogic(day, {
       'paid': 'An invoice counts here on the day it is paid.',
+      'taxDue': 'Here a service counts on the day it is paid, or on the day of its invoice if you chose that for your VAT. Goods count on the day they are delivered.',
       'other': 'An invoice counts here on the day it is issued.',
     });
     return '$_temp0';

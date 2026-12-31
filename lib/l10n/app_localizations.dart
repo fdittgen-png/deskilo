@@ -106591,7 +106591,7 @@ abstract class AppLocalizations {
   /// One sentence on which day an invoice counts for the limit for small businesses; it depends on the law of the country
   ///
   /// In en, this message translates to:
-  /// **'{day, select, paid{An invoice counts here on the day it is paid.} other{An invoice counts here on the day it is issued.}}'**
+  /// **'{day, select, paid{An invoice counts here on the day it is paid.} taxDue{Here a service counts on the day it is paid, or on the day of its invoice if you chose that for your VAT. Goods count on the day they are delivered.} other{An invoice counts here on the day it is issued.}}'**
   String smallBusinessCountedOn(String day);
 
   /// The year before passed the limit that ends the exemption at once

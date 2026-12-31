@@ -14,7 +14,7 @@
   "smallBusinessTillNewsRead": "Ich habe das gelesen",
   "smallBusinessUnknown": "Ihr Umsatz für die Kleinunternehmergrenze ist nicht bekannt, weil er nicht gelesen werden konnte.",
   "smallBusinessHelpTitle": "Die Grenze für Kleinunternehmer",
-  "smallBusinessCountedOn": "{day, select, paid{Eine Rechnung zählt hier am Tag ihrer Zahlung.} other{Eine Rechnung zählt hier am Tag ihrer Ausstellung.}}",
+  "smallBusinessCountedOn": "{day, select, paid{Eine Rechnung zählt hier am Tag ihrer Zahlung.} taxDue{Eine Dienstleistung zählt hier am Tag ihrer Zahlung, oder am Tag ihrer Rechnung, wenn Sie das für Ihre Umsatzsteuer gewählt haben. Waren zählen am Tag ihrer Lieferung.} other{Eine Rechnung zählt hier am Tag ihrer Ausstellung.}}",
   "smallBusinessUnpaid": "Noch nicht bezahlt: {amount} aus {count, plural, one{1 Rechnung} other{{count} Rechnungen}}. Der Betrag zählt, sobald das Geld eingeht.",
   "smallBusinessToGiveBack": "Noch zurückzuzahlen: {amount}. Der Betrag wird abgezogen, sobald Sie ihn zurückzahlen.",
   "smallBusinessUndated": "Bezahlt, aber ohne festgehaltenen Zahlungstag: {documents}{more, plural, =0{} one{ und 1 weitere} other{ und {more} weitere}}. Diese Beträge fehlen in Ihrem Umsatz {year}."

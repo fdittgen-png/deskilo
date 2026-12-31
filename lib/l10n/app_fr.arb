@@ -34492,7 +34492,7 @@
   "@sitesSubtitle": {
     "description": "#945 sites: sitesSubtitle"
   },
-  "smallBusinessCountedOn": "{day, select, paid{Ici, une facture compte le jour où elle est payée.} other{Ici, une facture compte le jour où elle est émise.}}",
+  "smallBusinessCountedOn": "{day, select, paid{Ici, une facture compte le jour où elle est payée.} taxDue{Ici, un service compte le jour où il est payé, ou le jour de sa facture si vous avez choisi cela pour votre TVA. Les biens comptent le jour de leur livraison.} other{Ici, une facture compte le jour où elle est émise.}}",
   "smallBusinessEndedOnDay": "{measures, select, services{Votre chiffre d’affaires de services a été en {year} de {turnover} hors TVA. Le {day}, il a dépassé la limite de {limit} pour les services.} other{Votre chiffre d’affaires a été en {year} de {turnover} hors TVA. Le {day}, il a dépassé la limite de {limit}.}} La franchise en base de TVA a pris fin, mais votre entreprise est encore réglée ici comme exonérée.",
   "smallBusinessEndedWithYear": "{measures, select, services{Votre chiffre d’affaires de services a été en {year} de {turnover} hors TVA. Le {day}, il a dépassé la limite de {limit} pour les services.} other{Votre chiffre d’affaires a été en {year} de {turnover} hors TVA. Le {day}, il a dépassé la limite de {limit}.}} La franchise en base de TVA a pris fin avec cette année-là, mais votre entreprise est encore réglée ici comme exonérée.",
   "smallBusinessHelpTitle": "La limite des petites entreprises",
