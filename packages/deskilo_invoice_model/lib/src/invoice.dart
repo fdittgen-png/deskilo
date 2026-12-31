@@ -448,32 +448,34 @@ sealed class Invoice with _$Invoice implements SystemStamped {
       for (final total in (row['vat_totals'] as List? ?? const []))
         InvoiceVatTotal.fromJson(total as Map),
     ],
-    sellerParty: switch ((row['parties'] as Map?)?['seller']) {
-      final Map<dynamic, dynamic> seller => InvoiceParty.fromSnapshot(seller),
-      _ => null,
-    },
-    buyerParty: switch ((row['parties'] as Map?)?['buyer']) {
-      final Map<dynamic, dynamic> buyer => InvoiceParty.fromSnapshot(buyer),
-      _ => null,
-    },
+    sellerParty: _partyOf(row['parties'], 'seller'),
+    buyerParty: _partyOf(row['parties'], 'buyer'),
     correctionReason:
         (row['parties'] as Map?)?['correction_reason'] as String? ?? '',
-    attendance: [
-      for (final entry
-          in ((row['details'] as Map?)?['attendance'] as List? ?? const []))
-        InvoiceAttendance(
-          startsAt: (entry as Map)['starts_at'] as String? ?? '',
-          endsAt: entry['ends_at'] as String? ?? '',
-          space: entry['space'] as String? ?? '',
-          site: entry['site'] as String? ?? '',
-          status: entry['status'] as String? ?? '',
-        ),
-    ],
+    attendance: _attendanceOf(row['details']),
   );
 }
 
 /// The day [moment] falls on, date-only, on the clock it carries.
 DateTime _dayOf(DateTime moment) => DateTime(moment.year, moment.month, moment.day);
+
+/// The party the [parties] of an invoice keep under [role]; null when they name none.
+InvoiceParty? _partyOf(Object? parties, String role) => switch ((parties as Map?)?[role]) {
+  final Map<dynamic, dynamic> party => InvoiceParty.fromSnapshot(party),
+  _ => null,
+};
+
+/// The attendance in the [details] an invoice froze; empty for a compact one.
+List<InvoiceAttendance> _attendanceOf(Object? details) => [
+  for (final entry in ((details as Map?)?['attendance'] as List? ?? const []))
+    InvoiceAttendance(
+      startsAt: (entry as Map)['starts_at'] as String? ?? '',
+      endsAt: entry['ends_at'] as String? ?? '',
+      space: entry['space'] as String? ?? '',
+      site: entry['site'] as String? ?? '',
+      status: entry['status'] as String? ?? '',
+    ),
+];
 
 /// The delivery term the [parties] of an invoice keep, its code and place as entered; '' when they name none.
 String _deliveryTermOf(Object? parties) => switch (parties) {
