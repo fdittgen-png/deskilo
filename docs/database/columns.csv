@@ -5045,6 +5045,7 @@ public,project_entries,table,30,event,uuid,false,,,,false,,The request of the la
 public,project_entries,table,31,reservation,uuid,false,,,,false,public.reservations.id,"The booking of a place this event was made of, or the time made of that event; the booking lives on without it."
 public,project_entries,table,32,milestone,uuid,false,,,,false,public.project_milestones.id,The milestone of the same project this work is for.
 public,project_entries,table,33,place,text,false,,,,false,,"Where an event takes place, as it was typed; empty where nobody said it, and on every other kind of entry."
+public,project_entries,table,34,sell_gross,boolean,true,false,,,false,,"Whether the price ""sell"" has the VAT in it; without it the price is one before VAT."
 public,project_milestone_changes,table,1,workspace_id,uuid,true,,,,false,public.project_milestones.workspace_id,
 public,project_milestone_changes,table,2,milestone,uuid,true,,,,true,public.project_milestones.id,
 public,project_milestone_changes,table,3,revision,integer,true,,,,true,,
