@@ -61,7 +61,7 @@ Vous voulez qu'une équipe puisse prendre un étage complet pour une journée.
 **Bon à savoir**
 
 - Le bouton de couches est plein quand l'étage est réservable en entier.
-- Réserver un étage, un bureau ou une table en entier demande aussi la fonctionnalité **Réservations de table, bureau et niveau**. Chaque membre doit avoir le droit de réserver un niveau ; les administrateurs l'ont automatiquement. Voir [Un interrupteur de fonctionnalité](help:user.features.switch).
+- Réserver un étage, un bureau ou une table en entier demande aussi la fonctionnalité **Réservations de table, bureau et niveau**. Chaque membre doit avoir le droit de réserver un niveau ; les administrateurs l'ont automatiquement. Voir [Un interrupteur de fonctionnalité](help:user.features.switch). Tant que la fonction est désactivée, l'interrupteur le dit, avec **Activer** pour qui peut activer les fonctions.
 
 **Voir aussi:** [Propriétés d'un bureau ou d'une table](help:user.space.editor.office)
 

@@ -302,6 +302,7 @@ Il vous faut toute la table, toute la salle ou tout l'étage, pour une réunion 
 
 - Un membre a besoin du droit de réserver des espaces entiers ; les propriétaires et les administrateurs l'ont. Sans lui, la feuille indique **Vous n'êtes pas autorisé à réserver une table, un bureau ou un niveau entier.**
 - Un espace entier ne peut pas être réservé tant qu'une de ses places est prise sur cette période, et aucune place ne peut être réservée tant que sa table, sa salle ou son niveau est réservé en entier.
+- **Arrivée** figure sur la fiche dès que la période indiquée a commencé. Pour une période à venir, il n'y a que **Réserver**.
 - Lorsque le propriétaire exige une approbation, la réservation d'un espace entier bloque l'espace immédiatement et attend les validateurs ; s'ils la rejettent, elle est annulée.
 
 **Voir aussi:** [Quand une réservation attend une confirmation](help:user.reserve.awaiting) · [Scanner un code d'espace](help:user.reserve.scan)

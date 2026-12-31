@@ -61,7 +61,7 @@ Vuole che una squadra possa prendere un piano completo per un giorno.
 **Da sapere**
 
 - Il pulsante dei livelli è pieno quando il piano è prenotabile per intero.
-- Prenotare un intero piano, ufficio o scrivania richiede anche la funzionalità **Prenotazioni di tavolo, ufficio e piano**. Ogni membro deve avere il diritto di prenotare un piano; gli amministratori lo hanno automaticamente. Vedi [Un interruttore di funzionalità](help:user.features.switch).
+- Prenotare un intero piano, ufficio o scrivania richiede anche la funzionalità **Prenotazioni di tavolo, ufficio e piano**. Ogni membro deve avere il diritto di prenotare un piano; gli amministratori lo hanno automaticamente. Vedi [Un interruttore di funzionalità](help:user.features.switch). Finché la funzione è disattivata, l'interruttore lo dice, con **Attivare** per chi può attivare le funzioni.
 
 **Vedi anche:** [Proprietà di uffici e scrivanie](help:user.space.editor.office)
 

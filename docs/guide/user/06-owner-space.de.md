@@ -61,7 +61,7 @@ Sie möchten, dass ein Team für einen Tag eine komplette Etage übernehmen kann
 **Gut zu wissen**
 
 - Die Ebenen-Schaltfläche ist gefüllt, wenn die Etage als Ganzes buchbar ist.
-- Eine ganze Etage, ein ganzes Büro oder einen ganzen Tisch zu buchen, setzt außerdem die Funktion **Tisch-, Büro- & Etagen-Reservierungen** voraus. Jedes Mitglied braucht das Recht, Etagen zu reservieren; Administratoren haben es automatisch. Siehe [Ein Funktionsschalter](help:user.features.switch).
+- Eine ganze Etage, ein ganzes Büro oder einen ganzen Tisch zu buchen, setzt außerdem die Funktion **Tisch-, Büro- & Etagen-Reservierungen** voraus. Jedes Mitglied braucht das Recht, Etagen zu reservieren; Administratoren haben es automatisch. Siehe [Ein Funktionsschalter](help:user.features.switch). Solange die Funktion ausgeschaltet ist, sagt der Schalter das, mit **Einschalten** für alle, die Funktionen einschalten dürfen.
 
 **Siehe auch:** [Eigenschaften von Büro und Tisch](help:user.space.editor.office)
 

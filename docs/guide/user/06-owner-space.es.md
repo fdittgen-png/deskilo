@@ -61,7 +61,7 @@ Usted quiere que un equipo pueda ocupar una planta completa durante un día.
 **Conviene saber**
 
 - El botón de capas aparece relleno cuando la planta es reservable por completo.
-- Reservar una planta, oficina o mesa entera exige además la función **Reservas de mesa, oficina y planta**. Cada miembro necesita el derecho de reservar plantas; los administradores lo tienen automáticamente. Véase [Un interruptor de función](help:user.features.switch).
+- Reservar una planta, oficina o mesa entera exige además la función **Reservas de mesa, oficina y planta**. Cada miembro necesita el derecho de reservar plantas; los administradores lo tienen automáticamente. Véase [Un interruptor de función](help:user.features.switch). Mientras la función está desactivada, el interruptor lo dice, con **Activar** para quien puede activar funciones.
 
 **Véase también:** [Propiedades de oficinas y mesas](help:user.space.editor.office)
 
