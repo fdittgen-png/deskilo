@@ -79201,6 +79201,12 @@ abstract class AppLocalizations {
   /// **'The supplier\'s price is {price}. This order is in {currency}: the price is not converted.'**
   String purchaseOrderPriceElsewhere(String price, String currency);
 
+  /// A price of an order line beside others that have the VAT in them: this one is before VAT; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} before VAT'**
+  String purchaseOrderPriceNet(String amount);
+
   /// #3307 purchase orders
   ///
   /// In en, this message translates to:
@@ -92606,7 +92612,7 @@ abstract class AppLocalizations {
   /// never shown: everyday words, separated by commas, that lead the search to the function "Order from suppliers"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
-  /// **'buy, reorder'**
+  /// **'buy, reorder, price with VAT, gross price'**
   String get searchWordsFunctionPurchaseOrders;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Role management"; words a person would type, not a translation
@@ -106624,6 +106630,17 @@ abstract class AppLocalizations {
   /// **'Addresses, the levels at each, and who calls which home'**
   String get sitesSubtitle;
 
+  /// Names the invoices of which a part counts in no year for the limit: up to three with that part before VAT, how many more there are, and the sum of all of them when there is more than one
+  ///
+  /// In en, this message translates to:
+  /// **'These amounts count in no year, because the rule changed between the two years: {documents}{more, plural, =0{} one{ and 1 more} other{ and {more} more}}{count, plural, =0{} one{} other{, {total} together}}. The goods were delivered, or the money came in, before the year of the invoice. Ask your accountant in which year they belong.'**
+  String smallBusinessBetweenRules(
+    String documents,
+    int more,
+    int count,
+    String total,
+  );
+
   /// One sentence on which day an invoice counts for the limit for small businesses; it depends on the law of the country
   ///
   /// In en, this message translates to:
@@ -106713,6 +106730,12 @@ abstract class AppLocalizations {
     String day,
     String limit,
   );
+
+  /// What the notice says about the day an invoice counts on, followed by the word that nobody has confirmed that rule
+  ///
+  /// In en, this message translates to:
+  /// **'{message} This rule has not been confirmed by a tax professional yet.'**
+  String smallBusinessRuleUnconfirmed(String message);
 
   /// Told once: only the sales of the till took the turnover past this limit
   ///

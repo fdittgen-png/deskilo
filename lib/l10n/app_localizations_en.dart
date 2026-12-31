@@ -52116,6 +52116,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String purchaseOrderPriceNet(String amount) {
+    return '$amount before VAT';
+  }
+
+  @override
   String get purchaseOrderPrint => 'Print';
 
   @override
@@ -61126,7 +61131,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchWordsFunctionPublicHolidays => 'bank holiday, closed days';
 
   @override
-  String get searchWordsFunctionPurchaseOrders => 'buy, reorder';
+  String get searchWordsFunctionPurchaseOrders =>
+      'buy, reorder, price with VAT, gross price';
 
   @override
   String get searchWordsFunctionRoleManagement =>
@@ -70095,6 +70101,30 @@ class AppLocalizationsEn extends AppLocalizations {
       'Addresses, the levels at each, and who calls which home';
 
   @override
+  String smallBusinessBetweenRules(
+    String documents,
+    int more,
+    int count,
+    String total,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: ' and $more more',
+      one: ' and 1 more',
+      zero: '',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: ', $total together',
+      one: '',
+      zero: '',
+    );
+    return 'These amounts count in no year, because the rule changed between the two years: $documents$_temp0$_temp1. The goods were delivered, or the money came in, before the year of the invoice. Ask your accountant in which year they belong.';
+  }
+
+  @override
   String smallBusinessCountedOn(String day) {
     String _temp0 = intl.Intl.selectLogic(day, {
       'paid': 'An invoice counts here on the day it is paid.',
@@ -70218,6 +70248,11 @@ class AppLocalizationsEn extends AppLocalizations {
           'Your turnover this year is $turnover without VAT. On $day it passed the limit of $limit.',
     });
     return '$_temp0 The exemption for small businesses ends with this year: charge VAT from the new year.';
+  }
+
+  @override
+  String smallBusinessRuleUnconfirmed(String message) {
+    return '$message This rule has not been confirmed by a tax professional yet.';
   }
 
   @override

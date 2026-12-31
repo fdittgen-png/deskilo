@@ -60,6 +60,7 @@ Invoice dueInvoice(
   List<InvoiceLine> lines, {
   Map<String, Object?> legal = goodsApart,
   String? credits,
+  String currency = 'EUR',
 }) {
   final rates = {for (final l in lines) l.vatPercent}.toList()..sort((a, b) => b.compareTo(a));
   return Invoice(
@@ -83,7 +84,7 @@ Invoice dueInvoice(
         ),
     ],
     totalCents: lines.fold(0, (s, l) => s + l.amountCents),
-    currency: 'EUR',
+    currency: currency,
     memberName: 'M',
     memberAddress: '',
     workspaceName: 'W',

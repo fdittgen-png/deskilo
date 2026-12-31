@@ -111,7 +111,7 @@ void main() {
       final ended = <Map<String, Object?>>[];
       repo
         ..varianceTolerancePercent = 0
-        ..orderOfBill = ((id) => id == 'b1' ? (orderId: 'o1', acceptedCents: accepted, currency: 'EUR') : null)
+        ..orderOfBill = ((id) => id == 'b1' ? (orderId: 'o1', acceptedCents: accepted, acceptedGrossCents: null, currency: 'EUR') : null)
         ..onHoldEnded = ((_, payload) => ended.add(payload))
         ..add(_bill())
         ..add(_note());

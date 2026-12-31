@@ -213,16 +213,16 @@ select is((select concat_ws(' ', c.terms_before #>> '{lines,0,unit_price_cents}'
 create or replace function pg_temp.pushes(p_k text, p_sql text) returns text language plpgsql as $f$
 begin execute replace(p_sql, '?', quote_literal((pg_temp.row_of(p_k)).purchase_order_id)); return 'written'; exception when others then return sqlstate || ' ' || sqlerrm; end $f$;
 do $do$ begin perform set_config('deskilo.interworkspace_change', (pg_temp.change('a', 'seller', 1)).id::text, true); end $do$;
-select is(pg_temp.pushes('a', 'update public.purchase_order_lines set quantity = 9 where order_id = ?'), 'P0001 the lines of a sent purchase order are frozen', 'after the write the door is shut in the same transaction');
+select is(pg_temp.pushes('a', 'update public.purchase_order_lines set quantity = 9 where order_id = ?'), 'DKG32 the lines of a sent purchase order are frozen', 'after the write the door is shut in the same transaction');
 select is(pg_temp.pushes('a', 'update public.purchase_orders set expected_on = ''2030-01-01'' where id = ?'), 'P0001 only a draft purchase order is edited', 'for the day too');
 do $do$ begin perform pg_temp.must(pg_temp.sets('a', 1, '{"unit_price": "85"}')); perform set_config('deskilo.interworkspace_change', (pg_temp.change('a', 'seller')).id::text, true); end $do$;
-select is(pg_temp.pushes('a', 'update public.purchase_order_lines set quantity = 9 where order_id = ?'), 'P0001 the lines of a sent purchase order are frozen', 'the setting set by hand opens nothing, also while a change waits');
+select is(pg_temp.pushes('a', 'update public.purchase_order_lines set quantity = 9 where order_id = ?'), 'DKG32 the lines of a sent purchase order are frozen', 'the setting set by hand opens nothing, also while a change waits');
 do $do$ begin update public.interworkspace_changes set applying_xact = pg_current_xact_id() where id = (pg_temp.change('a', 'seller')).id; end $do$;
 select is(pg_temp.pushes('a', 'update public.purchase_orders set supplier_id = ' || quote_literal(pg_temp.u(404)) || ' where id = ?'), 'P0001 only a draft purchase order is edited', 'open, it moves no supplier');
 select is(pg_temp.pushes('a', 'update public.purchase_orders set currency = ''CHF'' where id = ?'), 'P0001 only a draft purchase order is edited', 'no currency');
 select is(pg_temp.pushes('a', 'update public.purchase_orders set note = ''x'' where id = ?'), 'P0001 only a draft purchase order is edited', 'no note');
 select is(pg_temp.pushes('a', 'update public.purchase_orders set number = 99 where id = ?'), 'P0001 a purchase order keeps its space and its number', 'no number');
-select is(pg_temp.pushes('a', 'update public.purchase_order_lines set received_quantity = 1, quantity = 9 where order_id = ?'), 'P0001 the lines of a sent purchase order are frozen', 'nothing of what was received');
+select is(pg_temp.pushes('a', 'update public.purchase_order_lines set received_quantity = 1, quantity = 9 where order_id = ?'), 'DKG32 the lines of a sent purchase order are frozen', 'nothing of what was received');
 do $do$ begin update public.interworkspace_changes set applying_xact = null where id = (pg_temp.change('a', 'seller')).id; perform set_config('deskilo.interworkspace_change', '', true); end $do$;
 select is(pg_temp.as_user(2, 'select public.interworkspace_into_purchase_order(null, null, null, null, null)::text'), 'ERR 42501', 'and nobody calls the function that opens it');
 select is(pg_temp.as_user(2, format('select public.save_purchase_order_v1(%L, gen_random_uuid(), 3, %L)::text', pg_temp.u(102), jsonb_build_object('order_id', (pg_temp.row_of('a')).purchase_order_id, 'supplier_id', pg_temp.u(401),
@@ -374,7 +374,7 @@ do $do$ begin perform pg_temp.must(pg_temp.as_user(2, format('select public.mark
   update public.interworkspace_changes set applying_xact = pg_current_xact_id() where id = (pg_temp.change('u', 'seller')).id; perform set_config('deskilo.interworkspace_change', (pg_temp.change('u', 'seller')).id::text, true); end $do$;
 create or replace function pg_temp.pushes_alone() returns text language plpgsql as $f$
 begin update public.purchase_order_lines set quantity = 9 where order_id = (select id from t where k = 'alone'); return 'written'; exception when others then return sqlstate; end $f$;
-select is(pg_temp.pushes_alone(), 'P0001', 'a change opens the order it belongs to and no other');
+select is(pg_temp.pushes_alone(), 'DKG32', 'a change opens the order it belongs to and no other');
 do $do$ begin update public.interworkspace_changes set applying_xact = null where id = (pg_temp.change('u', 'seller')).id; perform set_config('deskilo.interworkspace_change', '', true); end $do$;
 -- what leaves for the other side
 select ok(not exists (select 1 from unnest(array[pg_temp.u(202), pg_temp.u(401), pg_temp.u(941), (pg_temp.row_of('e')).purchase_order_id]) x where pg_temp.reads(1, 101, 'e')::text like '%' || x || '%'),
