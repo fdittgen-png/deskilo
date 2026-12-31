@@ -282,7 +282,7 @@ void main() {
       ]),
     );
     expect(find.textContaining('Number sequences, Invoices: numbers issued here show more of the date'), findsOneWidget);
-    expect(find.textContaining('Number sequences, Quotes: in the configuration the numbers start again'), findsOneWidget);
+    expect(find.textContaining('Number sequences, Quotations: in the configuration the numbers start again'), findsOneWidget);
     expect(
       find.descendant(of: find.byKey(const ValueKey('template-group-pricing_credits')), matching: find.byType(CheckboxListTile)),
       findsNothing,

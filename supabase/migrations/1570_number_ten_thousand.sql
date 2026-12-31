@@ -17,6 +17,14 @@ create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new 
   select case when (length(p_def) - length(replace(p_def, p_old, ''))) = length(p_old) then replace(p_def, p_old, p_new) end
 $fn$;
 
+-- the text p_def with the one place that p_pattern names replaced by p_new, whatever its blanks; null unless it is there exactly once
+create or replace function pg_temp.place_replace(p_def text, p_pattern text, p_new text) returns text language plpgsql as $fn$
+begin
+  if (select count(*) from regexp_matches(p_def, p_pattern, 'gi')) is distinct from 1 then return null; end if;
+  return regexp_replace(p_def, p_pattern, p_new, 'i');
+end;
+$fn$;
+
 -- restates 1533
 create or replace function public.number_sequence_format(p_workspace_id uuid, p_seq public.number_sequences, p_value bigint, p_at timestamptz default null)
 returns text language sql stable as $function$
@@ -47,9 +55,9 @@ begin
   if v_def is null then raise exception 'stock_trace_step is not as expected' using errcode = 'DKN02'; end if;
   execute v_def;
 
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.configuration_change_set(uuid, jsonb, text[], text)'::regprocedure),
-    $a$    v_out := v_out || jsonb_build_object('key', v_e->>'key', 'kind', v_e->>'kind',$a$,
-    $a$    -- a number series that could issue a number twice is refused by the import: said here, before anybody applies it
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.configuration_change_set(uuid, jsonb, text[], text)'::regprocedure),
+    $a$v_out\s*:=\s*v_out\s*\|\|\s*jsonb_build_object\(\s*'key',\s*v_e->>'key',\s*'kind',\s*v_e->>'kind',$a$,
+    $a$-- a number series that could issue a number twice is refused by the import: said here, before anybody applies it
     if (v_e->'tables') ? 'number_sequences' then
       select coalesce(jsonb_agg(i.value || case
                when i.value->>'op' = 'remove' then '{}'::jsonb
