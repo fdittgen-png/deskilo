@@ -4,6 +4,7 @@
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/capitalize.dart';
 import '../../../core/i18n/fact_line.dart';
+import '../../../core/l10n/closure_reason_words.dart';
 import '../../../core/l10n/names_joined.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/configuration_brings.dart';
@@ -54,7 +55,7 @@ List<BroughtPart> configurationBringsWords(AppLocalizations l10n, AppFormat form
         lines: [
           if (brings.holidayYears > 0) (name: l10n.configurationBringsHolidays(brings.holidayYears), detail: ''),
           for (final (:day, :name) in brings.closures)
-            if (name.isEmpty) (name: format.isoDay(day), detail: '') else (name: name, detail: format.isoDay(day)),
+            if (name.isEmpty) (name: format.isoDay(day), detail: '') else (name: closureReasonText(l10n, name), detail: format.isoDay(day)),
         ],
       ),
     if (brings.functions > 0)

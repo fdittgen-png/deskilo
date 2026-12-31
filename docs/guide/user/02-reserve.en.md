@@ -302,6 +302,7 @@ You need the whole table, the whole room or the whole floor, for a meeting or a 
 
 - A member needs the right to book whole spaces; owners and administrators have it. Without it the sheet says **You are not allowed to reserve a whole desk, office or level.**
 - A whole space cannot be booked while one of its places is taken in that period, and no place can be booked while its table, room or level is booked as a whole.
+- **Check in** stands on the sheet once the period it names has begun. For a period still to come there is only **Reserve**.
 - Where the owner asks for approval, a whole-space booking blocks the space at once and waits for the validators; if they reject it, it is cancelled.
 
 **See also:** [When a booking is awaiting confirmation](help:user.reserve.awaiting) · [Scan a space code](help:user.reserve.scan)

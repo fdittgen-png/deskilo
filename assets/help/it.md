@@ -960,6 +960,7 @@ Ha bisogno dell'intero tavolo, dell'intera sala o dell'intero piano, per una riu
 
 - Un membro ha bisogno del diritto di prenotare spazi interi; i proprietari e gli amministratori ce l'hanno. Senza di esso la scheda indica **Non è autorizzato a prenotare un tavolo, ufficio o piano intero.**
 - Uno spazio intero non può essere prenotato se uno dei suoi posti è occupato in quel periodo, e nessun posto può essere prenotato mentre il suo tavolo, la sua sala o il suo piano sono prenotati per intero.
+- **Check-in** compare sulla scheda quando il periodo indicato è iniziato. Per un periodo che deve ancora venire c'è solo **Prenota**.
 - Dove il proprietario richiede un'approvazione, la prenotazione di uno spazio intero blocca subito lo spazio e attende i convalidatori; se la rifiutano, viene annullata.
 
 **Vedi anche:** [Quando una prenotazione è in attesa di conferma](help:user.reserve.awaiting) · [Scansionare un codice spazio](help:user.reserve.scan)
@@ -5733,7 +5734,7 @@ Vuole che una squadra possa prendere un piano completo per un giorno.
 **Da sapere**
 
 - Il pulsante dei livelli è pieno quando il piano è prenotabile per intero.
-- Prenotare un intero piano, ufficio o scrivania richiede anche la funzionalità **Prenotazioni di tavolo, ufficio e piano**. Ogni membro deve avere il diritto di prenotare un piano; gli amministratori lo hanno automaticamente. Vedi [Un interruttore di funzionalità](help:user.features.switch).
+- Prenotare un intero piano, ufficio o scrivania richiede anche la funzionalità **Prenotazioni di tavolo, ufficio e piano**. Ogni membro deve avere il diritto di prenotare un piano; gli amministratori lo hanno automaticamente. Vedi [Un interruttore di funzionalità](help:user.features.switch). Finché la funzione è disattivata, l'interruttore lo dice, con **Attivare** per chi può attivare le funzioni.
 
 **Vedi anche:** [Proprietà di uffici e scrivanie](help:user.space.editor.office)
 
@@ -12069,6 +12070,7 @@ Vuole che lo spazio sia chiuso nei giorni festivi, senza che nessuno li prenoti 
 
 - Esistono elenchi di giorni festivi integrati per la Francia e la Germania. Per gli altri paesi attivi *Giorni festivi* e *Importa i giorni festivi* (dati aperti, serve una connessione). Non viene creato nulla prima che Lei confermi.
 - Una prenotazione in un giorno di chiusura viene rifiutata, e la planimetria mostra il giorno come chiuso con il suo motivo.
+- Un giorno già chiuso resta com'è: se lo aggiunge di nuovo, l'app lo dice, e **Aggiungi i giorni festivi** indica quanti giorni ha creato e quanti c'erano già. Ognuno legge i nomi dei giorni festivi nella propria lingua.
 - I mesi già fatturati vengono saltati, quindi aggiunga i giorni di chiusura prima della chiusura del mese.
 
 **Vedi anche:** [Giorni di chiusura](help:user.workspace.availability.closure-days) · [Giorni festivi](help:user.workspace.availability.public-holidays)

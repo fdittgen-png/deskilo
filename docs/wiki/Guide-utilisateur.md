@@ -1002,6 +1002,7 @@ Il vous faut toute la table, toute la salle ou tout l'étage, pour une réunion 
 
 - Un membre a besoin du droit de réserver des espaces entiers ; les propriétaires et les administrateurs l'ont. Sans lui, la feuille indique **Vous n'êtes pas autorisé à réserver une table, un bureau ou un niveau entier.**
 - Un espace entier ne peut pas être réservé tant qu'une de ses places est prise sur cette période, et aucune place ne peut être réservée tant que sa table, sa salle ou son niveau est réservé en entier.
+- **Arrivée** figure sur la fiche dès que la période indiquée a commencé. Pour une période à venir, il n'y a que **Réserver**.
 - Lorsque le propriétaire exige une approbation, la réservation d'un espace entier bloque l'espace immédiatement et attend les validateurs ; s'ils la rejettent, elle est annulée.
 
 **Voir aussi:** [Quand une réservation attend une confirmation](#quand-une-réservation-attend-une-confirmation) · [Scanner un code d'espace](#scanner-un-code-despace)
@@ -5997,7 +5998,7 @@ Vous voulez qu'une équipe puisse prendre un étage complet pour une journée.
 **Bon à savoir**
 
 - Le bouton de couches est plein quand l'étage est réservable en entier.
-- Réserver un étage, un bureau ou une table en entier demande aussi la fonctionnalité **Réservations de table, bureau et niveau**. Chaque membre doit avoir le droit de réserver un niveau ; les administrateurs l'ont automatiquement. Voir [Un interrupteur de fonctionnalité](#un-interrupteur-de-fonctionnalité).
+- Réserver un étage, un bureau ou une table en entier demande aussi la fonctionnalité **Réservations de table, bureau et niveau**. Chaque membre doit avoir le droit de réserver un niveau ; les administrateurs l'ont automatiquement. Voir [Un interrupteur de fonctionnalité](#un-interrupteur-de-fonctionnalité). Tant que la fonction est désactivée, l'interrupteur le dit, avec **Activer** pour qui peut activer les fonctions.
 
 **Voir aussi:** [Propriétés d'un bureau ou d'une table](#nommer-un-bureau-ou-une-table-et-y-mettre-un-prix)
 

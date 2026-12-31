@@ -4444,6 +4444,12 @@ abstract class AppLocalizations {
   /// **'Closure days'**
   String get availabilityClosureDays;
 
+  /// adding a closure day on a day that is one already; the date is written out
+  ///
+  /// In en, this message translates to:
+  /// **'{date} is already a closure day.'**
+  String availabilityClosureExists(String date);
+
   /// Shown as a title in availability sections (workspace).
   ///
   /// In en, this message translates to:
@@ -78089,6 +78095,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{1 closure day created} other{{count} closure days created}}'**
   String publicHolidaysCreated(int count);
+
+  /// after adding the public holidays: how many closure days were made and how many of the year were there before and are left as they are
+  ///
+  /// In en, this message translates to:
+  /// **'{created, plural, one{1 closure day created.} other{{created} closure days created.}} {left, plural, one{1 was there already and stays as it is.} other{{left} were there already and stay as they are.}}'**
+  String publicHolidaysCreatedAndLeft(int created, int left);
+
+  /// adding the public holidays was refused because somebody made one of the days a closure day meanwhile; the list below is read again
+  ///
+  /// In en, this message translates to:
+  /// **'One of these days has just become a closure day. Look at the list again.'**
+  String get publicHolidaysJustAdded;
 
   /// #1274 this date's month already carries an invoice
   ///

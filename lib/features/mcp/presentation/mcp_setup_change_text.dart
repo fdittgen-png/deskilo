@@ -8,6 +8,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../core/i18n/app_format.dart';
+import '../../../core/l10n/closure_reason_words.dart';
 import '../../../core/l10n/number_journal_labels.dart';
 import '../../../core/l10n/payment_instructions_labels.dart';
 import '../../../l10n/app_localizations.dart';
@@ -61,7 +62,7 @@ class McpSetupChangeText {
     McpSetupKind.closureDays =>
       '${target['reason'] ?? ''}'.isEmpty
           ? ''
-          : _l10n.mcpConfirmClosureReason('${target['reason']}'),
+          : _l10n.mcpConfirmClosureReason(closureReasonText(_l10n, '${target['reason']}')),
     McpSetupKind.unknown => null,
   };
 
