@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The registers of Spain and Italy hold what the till sold: the answer of the server and the return of the same month are read
-// from the proof of the server function (supabase/tests/database/1560_receipts_as_issued.sql), so book and return are compared
+// from the proof of the server function (supabase/tests/database/1561_receipts_as_issued.sql), so book and return are compared
 // with the same receipts the database was asked about. The month holds two series, two rates and a zero rate, a correction, a sale
 // after midnight, a sale in another currency, a receipt without lines, and the invoice F-1 that was paid at the till.
 import 'dart:convert' show jsonDecode, utf8;
@@ -21,7 +21,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:xml/xml.dart';
 
-const _proof = 'supabase/tests/database/1560_receipts_as_issued.sql';
+const _proof = 'supabase/tests/database/1561_receipts_as_issued.sql';
 
 /// The text of the proof between the mark [from] and the mark [to], without the quotes of SQL.
 Object? _pinned(String from, String to) {

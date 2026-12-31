@@ -24,7 +24,7 @@ const _till = 'counterReceipts';
 
 /// The receipts of March 2026 as the server answers them.
 TillIssued _march() {
-  final text = File('supabase/tests/database/1560_receipts_as_issued.sql').readAsStringSync();
+  final text = File('supabase/tests/database/1561_receipts_as_issued.sql').readAsStringSync();
   final answer = text.split('-- MONTH\n')[1].split('-- END OF MONTH')[0].trim();
   return tillIssuedOf(jsonDecode(answer.substring(1, answer.length - 1)));
 }
