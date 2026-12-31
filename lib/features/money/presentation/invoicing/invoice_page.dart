@@ -30,7 +30,9 @@ import '../../../../l10n/app_localizations.dart';
 import '../../application/invoice_detail_facts.dart';
 import '../../application/receivables.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/money_workspace_seam.dart' show mayIssueInvoicesProvider;
 import '../invoice_email_actions.dart';
+import '../invoice_goods_delivery.dart';
 import '../invoice_status.dart';
 import '../widgets/goods_proofs_card.dart';
 import '../widgets/invoice_detail_sheet.dart' as sheet show InvoiceAction;
@@ -122,6 +124,16 @@ class InvoicePage extends ConsumerWidget {
       invoice,
     ),
   };
+
+  /// What was invoiced, and for goods what became of them: when and how they are delivered, what is left to deliver, and
+  /// the proofs that they left the country.
+  List<Widget> _linesAndGoods(WidgetRef ref, Invoice invoice) => [
+    InvoiceLinesCard(invoice: invoice),
+    InvoiceDeliveryTermLine(invoice: invoice),
+    InvoiceHomeVatLines(invoice: invoice),
+    InvoiceGoodsDelivery(invoice: invoice, mayIssue: ref.watch(mayIssueInvoicesProvider), asCard: true),
+    GoodsProofsCard(invoice: invoice),
+  ];
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -261,10 +273,7 @@ class InvoicePage extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.md),
           ],
-          InvoiceLinesCard(invoice: invoice),
-          InvoiceDeliveryTermLine(invoice: invoice),
-          InvoiceHomeVatLines(invoice: invoice),
-          GoodsProofsCard(invoice: invoice),
+          ..._linesAndGoods(ref, invoice),
           const SizedBox(height: AppSpacing.md),
           InvoicePdfCard(invoice: invoice),
         ],
