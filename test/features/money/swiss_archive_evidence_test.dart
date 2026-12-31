@@ -156,8 +156,11 @@ void main() {
       invoices: const [],
       matches: const {},
       timezone: 'Europe/Zurich',
-      exports: await commands.exportLog('ws', 2026),
-      memberNames: const {'m-owner': 'Flo Owner'},
+      acts: (
+        exports: await commands.exportLog('ws', 2026),
+        decidedAlone: const [],
+        memberNames: const {'m-owner': 'Flo Owner'},
+      ),
     );
     expect(
       [for (final e in events) (e.kind, e.reference, e.actor, e.time)],

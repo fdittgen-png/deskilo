@@ -256,8 +256,7 @@ extension GermanAccountingExports on AccountingExportRun {
               matches: matches,
               timezone: workspace.timezone,
               ledger: ledger,
-              decidedAlone: alone,
-              memberNames: memberNames,
+              acts: (exports: const [], decidedAlone: alone, memberNames: memberNames),
             ),
             taxRates: [
               for (final row in reference.where(TaxDomain.rate))

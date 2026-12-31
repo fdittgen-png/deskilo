@@ -139,6 +139,39 @@ List<AuditEvent> _paymentEvents(Invoice invoice, InvoiceMatch match, String? tim
   ];
 }
 
+/// #2377 — every file handed out is an access to the books (GeBüV art. 8):
+/// who made it, when, which format and its digest. The archive is its own
+/// kind, so a download of the whole year reads apart from one file.
+AuditEvent _exportEvent(BookExport e, Map<String, String> memberNames, String? timezone) => AuditEvent(
+  at: onBusinessClock(e.exportedAt, timezone),
+  kind: e.formatId == _archiveFormatId ? 'archive' : 'export',
+  reference: e.formatId,
+  description: 'sha256 ${e.sha256}',
+  amountCents: 0,
+  actor: memberNames[e.exportedByMemberId] ?? e.exportedByMemberId ?? '',
+  status: e.closedPeriod ? 'closed' : 'open',
+);
+
+/// One movement of a member's account.
+AuditEvent _ledgerEvent(LedgerEntry entry, String? timezone) => AuditEvent(
+  // `occurredOn` is what HAPPENED (0070): a transfer made on the 3rd and
+  // recorded on the 26th belongs on the 3rd, or the trail disagrees
+  // with the bank statement it will be read beside.
+  at: switch (entry.occurredOn) {
+    final day? => startOfBusinessDay(day, timezone),
+    null => onBusinessClock(entry.createdAt, timezone),
+  },
+  kind: entry.category.name,
+  reference: entry.id,
+  description: entry.description,
+  // The sign already carries the direction: a credit reduces what
+  // is owed. Re-deriving it from `kind` here would be a second
+  // opinion about something the ledger already decided.
+  amountCents: entry.amountCents,
+  counterparty: entry.memberId,
+  status: entry.kind.name,
+);
+
 /// A refund or a cash difference at the till that the only holder of the right decided alone: who, how much and above
 /// which limit. Money given back is negative; a difference keeps its sign.
 AuditEvent _decidedAloneEvent(TillDecidedAlone d, Map<String, String> memberNames, String? timezone) {
@@ -157,6 +190,14 @@ AuditEvent _decidedAloneEvent(TillDecidedAlone d, Map<String, String> memberName
   );
 }
 
+/// What a member did beside the documents: the files handed out, what was
+/// decided alone at the till, and the names of those who did it.
+typedef AuditedActs = ({
+  List<BookExport> exports,
+  List<TillDecidedAlone> decidedAlone,
+  Map<String, String> memberNames,
+});
+
 /// Flattens invoices, settlements and ledger movements into one ordered
 /// trail, on the clock of the business in [timezone]: an invoice carries
 /// that clock already, every other moment is put on it.
@@ -165,28 +206,12 @@ List<AuditEvent> buildAuditEvents({
   required Map<String, InvoiceMatch> matches,
   required String? timezone,
   List<LedgerEntry> ledger = const [],
-  List<BookExport> exports = const [],
-  List<TillDecidedAlone> decidedAlone = const [],
-  Map<String, String> memberNames = const {},
+  AuditedActs acts = (exports: const [], decidedAlone: const [], memberNames: const {}),
 }) {
-  final events = <AuditEvent>[];
-
-  // #2377 — every file handed out is an access to the books (GeBüV art. 8):
-  // who made it, when, which format and its digest. The archive is its own
-  // kind, so a download of the whole year reads apart from one file.
-  for (final e in exports) {
-    events.add(AuditEvent(
-      at: onBusinessClock(e.exportedAt, timezone),
-      kind: e.formatId == _archiveFormatId ? 'archive' : 'export',
-      reference: e.formatId,
-      description: 'sha256 ${e.sha256}',
-      amountCents: 0,
-      actor: memberNames[e.exportedByMemberId] ?? e.exportedByMemberId ?? '',
-      status: e.closedPeriod ? 'closed' : 'open',
-    ));
-  }
-
-  events.addAll(decidedAlone.map((d) => _decidedAloneEvent(d, memberNames, timezone)));
+  final events = <AuditEvent>[
+    for (final e in acts.exports) _exportEvent(e, acts.memberNames, timezone),
+    for (final d in acts.decidedAlone) _decidedAloneEvent(d, acts.memberNames, timezone),
+  ];
 
   for (final invoice in invoices) {
     // #2365 — a credit note charges nothing (`chargesCents` is the
@@ -244,30 +269,10 @@ List<AuditEvent> buildAuditEvents({
     }
   }
 
-  for (final entry in ledger) {
-    events.add(AuditEvent(
-      // `occurredOn` is what HAPPENED (0070): a transfer made on the 3rd and
-      // recorded on the 26th belongs on the 3rd, or the trail disagrees
-      // with the bank statement it will be read beside.
-      at: switch (entry.occurredOn) {
-        final day? => startOfBusinessDay(day, timezone),
-        null => onBusinessClock(entry.createdAt, timezone),
-      },
-      kind: entry.category.name,
-      reference: entry.id,
-      description: entry.description,
-      // The sign already carries the direction: a credit reduces what
-      // is owed. Re-deriving it from `kind` here would be a second
-      // opinion about something the ledger already decided.
-      amountCents: entry.amountCents,
-      counterparty: entry.memberId,
-      status: entry.kind.name,
-    ));
-  }
-
   // Chronological. A trail out of order is a list.
-  events.sort((a, b) => a.at.compareTo(b.at));
-  return events;
+  return events
+    ..addAll(ledger.map((e) => _ledgerEvent(e, timezone)))
+    ..sort((a, b) => a.at.compareTo(b.at));
 }
 
 /// [currencyCode] — the workspace's currency, which sets the amounts' digits.

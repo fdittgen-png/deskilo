@@ -134,9 +134,7 @@ extension ArchiveAccountingExports on AccountingExportRun {
       matches: matches,
       timezone: workspace.timezone,
       ledger: ledger,
-      exports: exports,
-      decidedAlone: alone,
-      memberNames: memberNames,
+      acts: (exports: exports, decidedAlone: alone, memberNames: memberNames),
     );
     files.addAll(
       await readableHandover(vouchers: vouchers, auditEvents: events),
@@ -204,9 +202,7 @@ extension ArchiveAccountingExports on AccountingExportRun {
               matches: matches,
               timezone: workspace.timezone,
               ledger: ledger,
-              exports: exports,
-              decidedAlone: alone,
-              memberNames: memberNames,
+              acts: (exports: exports, decidedAlone: alone, memberNames: memberNames),
             ),
           ),
           named('audit trail'),

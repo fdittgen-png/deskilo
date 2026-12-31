@@ -62,17 +62,20 @@ List<AuditEvent> _trail(InvoiceDayCase c, InvoiceMatch match) => buildAuditEvent
   matches: {match.invoiceId: match},
   timezone: c.zone,
   ledger: _ledger(c),
-  exports: [
-    BookExport(
-      id: 'x', formatId: 'fec', from: DateTime(2026), to: DateTime(2026, 12, 31), sha256: 'f', byteCount: 1, rowCount: 1,
-      documentCount: 1, closedPeriod: false, exportedAt: _after(c, 3),
-    ),
-  ],
-  decidedAlone: [
-    TillDecidedAlone(
-      at: _after(c, 4), action: TillSecondPersonAction.refund, reference: 'T-1', amountMinor: 1, currency: 'EUR', memberId: 'm-1',
-    ),
-  ],
+  acts: (
+    exports: [
+      BookExport(
+        id: 'x', formatId: 'fec', from: DateTime(2026), to: DateTime(2026, 12, 31), sha256: 'f', byteCount: 1, rowCount: 1,
+        documentCount: 1, closedPeriod: false, exportedAt: _after(c, 3),
+      ),
+    ],
+    decidedAlone: [
+      TillDecidedAlone(
+        at: _after(c, 4), action: TillSecondPersonAction.refund, reference: 'T-1', amountMinor: 1, currency: 'EUR', memberId: 'm-1',
+      ),
+    ],
+    memberNames: const {},
+  ),
 );
 
 /// The rows of [file] in the package of the tax office, cell by cell.
