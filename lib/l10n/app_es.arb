@@ -3592,7 +3592,7 @@
   "biFinanceCurrencyMix": "Este periodo contiene importes en otra moneda; monedas distintas no se suman, así que no se muestra ninguno.",
   "biFinanceInvoiced": "Facturado",
   "biFinanceInvoicedBasis": "{count, plural, one{De 1 factura; abonos {credit}, mostrados aparte} other{De {count} facturas; abonos {credit}, mostrados aparte}}",
-  "biFinanceInvoicedDefinition": "Facturas de estos meses, sin las anuladas ni las liquidaciones (una liquidación agrupa facturas ya contadas); solo totales positivos.",
+  "biFinanceInvoicedDefinition": "Facturas de estos meses, sin las anuladas ni las liquidaciones (una liquidación agrupa facturas ya contadas), cada una en su mes de facturación o, si no tiene, en el mes en que se emitió; un abono cuenta en el mes en que se emitió; solo totales positivos.",
   "biFinanceInvoicedZero": "Medido: no se facturó nada.",
   "biFinanceLastChange": "Último cambio en la fuente: {date}",
   "biFinanceNotExact": "Un importe es demasiado grande para mostrarlo con exactitud, así que no se muestra.",

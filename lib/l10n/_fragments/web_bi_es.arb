@@ -108,7 +108,7 @@
   "biFinancePartial": "El periodo no ha terminado: estas cifras aún cambiarán.",
   "biFinanceInvoicedZero": "Medido: no se facturó nada.",
   "biFinanceCollectedZero": "Medido: no se cobró nada.",
-  "biFinanceInvoicedDefinition": "Facturas de estos meses, sin las anuladas ni las liquidaciones (una liquidación agrupa facturas ya contadas); solo totales positivos.",
+  "biFinanceInvoicedDefinition": "Facturas de estos meses, sin las anuladas ni las liquidaciones (una liquidación agrupa facturas ya contadas), cada una en su mes de facturación o, si no tiene, en el mes en que se emitió; un abono cuenta en el mes en que se emitió; solo totales positivos.",
   "biFinanceCollectedDefinition": "Pagos conciliados con facturas, según el mes de la conciliación en la hora del espacio.",
   "biFinanceNotProfit": "No es un beneficio: esta cifra no incluye costes y las dos cifras no se restan entre sí.",
   "biFinanceSameAsReport": "Las mismas reglas que el informe de estado del espacio, calculadas una vez en el servidor.",

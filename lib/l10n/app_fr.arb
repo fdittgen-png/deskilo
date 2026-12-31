@@ -3592,7 +3592,7 @@
   "biFinanceCurrencyMix": "Cette période contient des montants dans une autre devise ; des devises différentes ne s’additionnent pas, aucun montant n’est donc affiché.",
   "biFinanceInvoiced": "Facturé",
   "biFinanceInvoicedBasis": "{count, plural, one{Sur {count} facture ; avoirs {credit}, montrés à part} other{Sur {count} factures ; avoirs {credit}, montrés à part}}",
-  "biFinanceInvoicedDefinition": "Factures de ces mois, hors factures annulées et règlements groupés (un règlement regroupe des factures déjà comptées) ; totaux positifs seulement.",
+  "biFinanceInvoicedDefinition": "Factures de ces mois, hors factures annulées et règlements groupés (un règlement regroupe des factures déjà comptées), chacune dans son mois de facturation ou, si elle n’en a pas, dans le mois de son émission ; un avoir compte dans le mois de son émission ; totaux positifs seulement.",
   "biFinanceInvoicedZero": "Mesuré : rien n’a été facturé.",
   "biFinanceLastChange": "Dernière modification de la source : {date}",
   "biFinanceNotExact": "Un montant est trop grand pour être affiché exactement ; il n’est donc pas affiché.",

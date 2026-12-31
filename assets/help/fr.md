@@ -9919,6 +9919,7 @@ Vous ouvrez la facturation et voyez ce qu'on vous doit, ce qu'il reste à faire 
 
 - Un client dont des locations jusqu’à aujourd’hui ne sont sur aucune facture a sa propre entrée sous **À faire** : son nom, le nombre de locations, le montant et **Facturer**. Le bouton ouvre une nouvelle facture avec ces locations ; la page du client montre la même ligne. Les dates suivantes d’une location répétée attendent que leur jour soit venu.
 - Une facture qui n’a pas été émise d’elle-même a une entrée sous **À faire** ; les dépenses prévues et les passages qui n’ont pas abouti en ont une seconde. **Voir les raisons** ouvre la liste : le client, le mois, la raison et un bouton. **Ouvrir le client** mène à l’adresse manquante ; de retour dans la liste, touchez **Émettre**. La ligne disparaît dès que la facture existe. Voir [Calendrier de facturation](help:user.money.billing.schedule).
+- **Facturé en** compte les mêmes factures que la vue d’ensemble, l’analyse de l’activité et le registre, et déduit les avoirs émis dans le mois : une facture compte dans son mois de facturation et, si elle n’en a pas, dans le mois de son émission. Le registre ouvert depuis un chiffre montre les factures qui le composent.
 - Un avoir que l'entreprise doit n'est jamais compté dans ce qu'on vous doit : il attend dans **Rembourser les avoirs**.
 - Chaque statut est un mot autant qu'une couleur : **Échéance aujourd’hui**, **Paiement reçu · à rapprocher**, **En attente de la confirmation du client**, **Suspendue**. Une facture est en retard à partir du lendemain de son échéance : c’est seulement alors qu’elle compte les jours de retard et qu’une relance est proposée.
 - Vos propres factures sont dans vos finances, sous **Mes propres factures**.
@@ -10689,6 +10690,7 @@ Vous regardez comment l'espace se porte.
 **Bon à savoir**
 
 - Vous ne voyez que les analyses que vous avez le droit de lire.
+- « Facturé » est tout ce que l’entreprise a facturé. Une facture compte dans son mois de facturation ; une facture sans mois de facturation, comme une facture isolée ou celle d’une commande, dans le mois de son émission. Un avoir compte dans le mois de son émission et figure à côté du chiffre. Une facture annulée et son avoir ne comptent pas.
 - « Encaissé » désigne les paiements rapprochés des factures. Ce n'est pas un bénéfice : aucun coût n'entre dans le chiffre.
 - Ce que vous avez vendu à la caisse figure sur une ligne à part sous **Facturé**, corrections déduites, et ce que la caisse a encaissé sous **Encaissé**. Ni l’un ni l’autre n’est ajouté au chiffre. Une facture payée à la caisse est dans **Encaissé** et pas dans la ligne.
 - La période en cours est partielle ; ses chiffres changent encore.

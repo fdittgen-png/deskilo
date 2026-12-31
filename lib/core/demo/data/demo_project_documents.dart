@@ -5,6 +5,7 @@
 // purchase orders and bills, each once.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show Invoice;
 
+import '../../../features/money/domain/invoiced_months.dart';
 import '../seed/purchasing/demo_purchasing_domain.dart';
 import 'demo_money.dart';
 import 'demo_orders_domain.dart' show CustomerOrder, OrderStatus;
@@ -164,11 +165,8 @@ class DemoProjectBooks {
     return (net: net, elsewhere: elsewhere);
   }
 
-  /// The day [i] counts on: the first of the month it is for, else the day it was issued.
-  String _invoiceDay(Invoice i) => switch (i.period) {
-    final month? when month.isNotEmpty => '$month-01',
-    _ => dayOf(i.issuedAt),
-  };
+  /// The day [i] counts on: the first of the month it counts in ([countedMonthOf]).
+  String _invoiceDay(Invoice i) => '${countedMonthOf(i, wall: (at) => DateTime.parse(dayOf(at)))}-01';
 
   /// The date of the bill [b]: its own, else the day it came.
   String _billDay(PurchaseSummary b) => switch (b.originalDate) {

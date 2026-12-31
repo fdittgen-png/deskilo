@@ -127,7 +127,8 @@ const seatUtilisationKpi = KpiDefinition(
 );
 
 /// #1924 — what was invoiced over whole workspace months: invoices of
-/// the months, non-void, settlements left out (they regroup invoices
+/// the months (the billing month, else the month of issue; a credit note by
+/// the month it was issued), non-void, settlements left out (they regroup invoices
 /// already counted), positive totals. Credit notes are named beside it,
 /// never netted silently. Not a profit: no cost is in it.
 @visibleForTesting
@@ -136,8 +137,8 @@ const invoicedKpi = KpiDefinition(
   version: 1,
   unit: 'currency_minor',
   timeBasis:
-      'the invoice\'s month (YYYY-MM), whole months [from, to] on the '
-      'workspace calendar',
+      'the invoice\'s billing month (YYYY-MM), else the month it was issued '
+      'on the workspace clock, whole months [from, to]',
   dateBasis: KpiDateBasis.invoiceMonth,
   coverage: KpiCoverage.currentRecords,
   dimensions: [],

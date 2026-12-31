@@ -1147,6 +1147,7 @@ Abre la facturación y ve lo que le deben, lo que queda por hacer y las facturas
 
 - Un cliente con alquileres hasta hoy que no están en ninguna factura tiene su propia entrada en **Pendiente**: su nombre, el número de alquileres, el importe y **Facturar**. El botón abre una factura nueva con esos alquileres; la página del cliente muestra la misma línea. Las fechas posteriores de un alquiler repetido esperan hasta que llega su día.
 - Una factura que no se emitió por sí sola tiene una entrada en **Pendiente**; los gastos previstos y las ejecuciones que no se completaron tienen otra. **Ver los motivos** abre la lista: el cliente, el mes, el motivo y un botón. **Abrir cliente** lleva a la dirección que falta; de vuelta en la lista, pulse **Emitir**. La línea desaparece en cuanto existe la factura. Consulte [Calendario de facturación](help:user.money.billing.schedule).
+- **Facturado en** cuenta las mismas facturas que el resumen, el análisis del negocio y el registro, y descuenta las notas de crédito emitidas en el mes: una factura cuenta en su mes de facturación y, si no tiene, en el mes en que se emitió. El registro abierto desde una cifra muestra las facturas que la forman.
 - Una nota de crédito que la empresa debe nunca cuenta como lo que le deben: espera en **Pagar reembolsos**.
 - Cada estado es una palabra además de un color: **Vence hoy**, **Pago recibido · por conciliar**, **Esperando la confirmación del cliente**, **En pausa**. Una factura está en retraso a partir del día siguiente a su vencimiento: solo entonces cuenta los días de retraso y se ofrece un recordatorio.
 - Sus propias facturas están en sus finanzas, en **Mis propias facturas**.
@@ -1987,6 +1988,7 @@ Observa cómo rinde el espacio.
 **Conviene saber**
 
 - Solo ve los análisis que tiene permiso para leer.
+- Facturado es todo lo que la empresa ha facturado. Una factura cuenta en su mes de facturación; una sin mes de facturación, como una factura suelta o la de un pedido, en el mes en que se emitió. Una nota de crédito cuenta en el mes en que se emitió y aparece junto a la cifra. Una factura anulada y su nota de crédito no cuentan.
 - Cobrado son los pagos conciliados con facturas. No es un beneficio: en la cifra no entra ningún coste.
 - Lo que usted vendió en caja está en una línea propia bajo **Facturado**, con las correcciones descontadas, y lo que la caja cobró, bajo **Cobrado**. Ninguno de los dos se suma a la cifra. Una factura pagada en caja está en **Cobrado** y no en la línea.
 - El periodo actual es parcial; sus cifras todavía cambian.
