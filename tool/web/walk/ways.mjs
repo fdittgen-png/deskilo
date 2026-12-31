@@ -11,8 +11,8 @@ export const MORE = 'More';
 
 // The same words by the language of a journey, with those of the clock that Flutter opens to choose a time.
 const OWN = {
-  en: { save: SAVE, more: MORE, typeTime: 'Switch to text input mode', hour: 'Hour', minute: 'Minute' },
-  fr: { save: 'Enregistrer', more: 'Plus', typeTime: 'Passer au mode de saisie au format texte', hour: 'Heure', minute: 'Minute' },
+  en: { save: SAVE, more: MORE, digits: 'Switch to text input mode', hour: 'Hour', minute: 'Minute' },
+  fr: { save: 'Enregistrer', more: 'Plus', digits: 'Passer au mode de saisie au format texte', hour: 'Heure', minute: 'Minute' },
 };
 
 /** The word [key] of Flutter in the language of [t], the words of the journey; without them in English. */
@@ -440,7 +440,7 @@ export const typedDate = (date) => date.split('-').reverse().join('/');
 
 /** Sets the open time picker to [minute] of the day; its words are Flutter's own, in the language of [t]. */
 export async function pickTime(app, minute, t) {
-  await app.tap(own(t, 'typeTime'));
+  await app.tap(own(t, 'digits'));
   const hour = Math.floor(minute / 60);
   const twelve = await app.has('AM');
   await app.fill(own(t, 'hour'), String(twelve ? hour % 12 || 12 : hour));
