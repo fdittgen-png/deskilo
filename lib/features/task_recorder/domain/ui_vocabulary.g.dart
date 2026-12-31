@@ -6584,6 +6584,7 @@ const Set<String> uiKeys = {
   'sales-report-months-reading',
   'sales-report-months-refused',
   'sales-report-months-retry',
+  'sales-tax-period',
   'sales-tax-worksheet-csv',
   'sample-data-card',
   'sample-data-clear',
