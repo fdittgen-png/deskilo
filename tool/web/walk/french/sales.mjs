@@ -12,10 +12,10 @@ const COWORKERS = {
   'Chloé Vidal': { firstName: 'Chloé', lastName: 'Vidal', street: '4 place des Tapis', postalCode: '69004', city: 'Lyon' },
 };
 
-/** The two businesses that rent the room. Their VAT numbers are those the other journeys use, which the app takes. */
+/** The two businesses that rent the room. Their VAT numbers are made up; their check digits are right, so the app takes them. */
 const ROOM_CUSTOMERS = {
-  F5: { name: 'Studio Halte', street: '30 cours Gambetta', postalCode: '69007', city: 'Lyon', vatId: 'FR96552100554' },
-  F6: { name: 'Éditions Marge', street: '2 rue Mercière', postalCode: '69002', city: 'Lyon', vatId: 'FR82542065479' },
+  F5: { name: 'Studio Halte', street: '30 cours Gambetta', postalCode: '69007', city: 'Lyon', vatId: 'FR77999999923' },
+  F6: { name: 'Éditions Marge', street: '2 rue Mercière', postalCode: '69002', city: 'Lyon', vatId: 'FR04999999931' },
 };
 
 /** What the invoice says for the line of the paper list. */
