@@ -41,7 +41,9 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
 - **bookings.mjs** has the members reserve a desk for the hours of their check-in and come in at it, each in a window of their own.
   A day with a check-in is lived at the time of the first one (**moments.mjs**): the app takes nobody in much earlier. Leaving
   is no step: the app ends the stay with the booking. The owner reserves a room that is booked as one in their own name for
-  whoever hires it, since a booking is for a member; the plan names "featureLevelBooking" among the functions then. Half-days of a pass have no way: the app counts a whole day in one booking as one.
+  whoever hires it, since a booking is for a member; the plan names "featureLevelBooking" among the functions then. **passes.mjs** sells a pass and compares
+  what is left of it; "wholeDayCountsTwoFrom" in the rules is the day from which the business counts a whole day as two, and
+  before it a pass whose count differs for that reason alone is a gap that says so (`Explained` in **stops.mjs**), not a failure.
 - **classes.mjs** has the members book a place in a class and come in to it on their own page of today; whoever has another
   booking at that time is checked in by the teacher. The teacher reads on the roster who came, and the owner sells a
   membership or a pass at the desk, which issues its invoice. Where the scenario has a class in another room than the
@@ -69,7 +71,9 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
   then becomes a gap with its reason; so does each line that builds on it (**needs.mjs**). **acts.mjs** holds the way of each
   kind, and says for which of its lines there is one. Started again, the run goes on where it stopped; what failed stays a gap until
   `--retry` asks for it.
-- **night.mjs** lives a month of several businesses with nobody looking on: `town.mjs night SCENARIO PLAN --month 2031-01 --only BA,MI`,
+- **reminders.mjs** shares the reminder that is due from the queue of the invoicing, each level after the one before, and
+  reads it on the invoice. A window of the robot has no share sheet, so the app keeps the letter as a download.
+- **night.mjs** lives a month, or several in their order (`--month 2031-01,2031-02`), of several businesses with nobody looking on: `town.mjs night SCENARIO PLAN --month 2031-01 --only BA,MI`,
   in that order, each to its close on the first day of the next month. What stops one business ends that one only, with its line and a
   picture; the next begins in new windows. Too little memory or disk, and a page outside of a test business, end the night. Its report lies in
   `~/.deskilo-town/<stack>/night/` and is written anew after each business. When a job waits for memory between two of them, the town
@@ -119,7 +123,11 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
 - **customers.mjs** writes the country into the record of who buys goods, which their VAT asks for: that of the business, for a business of the same
   town and for whoever fetches the goods at the counter.
 - **returns.mjs** credits a customer the whole invoice that a "Credit note" of the scenario names, pays the money back on it ("Refund"), and records
-  the credit note of a supplier. A closed month takes none of them. Money that a supplier sends back has no way yet.
+  the credit note of a supplier. A closed month takes none of them. **moneyback.mjs** reads the money of a credit note in on the bank, what went
+  out and what a supplier pays back, and matches it with its note.
+- **shelves.mjs** moves goods between the places of the plan ("shelves": {"kiosk": "Kiosk"}), throws goods away with their cause
+  and counts them. **goodsback.mjs** takes goods of a customer back over the movement by which they left.
+- An order that names its goods in words only gets the item by a second revision (`nameGoods` in **quotes.mjs**) before they leave.
 - Whoever stands under "leaveOut" is no supplier: money that goes to them, such as wages, is a gap, and the month closes without it. The owner can
   open the month again.
 - **hours.mjs** makes the projects with their teams and records the hours of each person on them. A project needs a

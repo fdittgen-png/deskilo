@@ -10,8 +10,8 @@ import { openStock, routeOf } from './shelves.mjs';
 import { ownerOf } from './standing.mjs';
 import { Explained } from './stops.mjs';
 
-/** The lines of the scenario [file] with the link of [line], in its business. */
-const linked = (file, line) => table(file, 'Calendar').filter((row) => row.Space === line.business && row.Link === line.link);
+/** The lines of the scenario [file] with the link of [line], in its business; none for a line without a link. */
+const linked = (file, line) => (!line.link ? [] : table(file, 'Calendar').filter((row) => row.Space === line.business && row.Link === line.link));
 
 /** The line that handed over what [line] brings back, with its ID and its day, or undefined. */
 export const leftWith = (file, { line, plan }) => linked(file, line)

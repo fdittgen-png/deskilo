@@ -147,10 +147,13 @@ export async function moveGoods(context, { line, plan }, asOwner = ownerOf) {
   });
 }
 
+/** What the app calls the cause of a loss that the scenario begins its words with. */
+const CAUSES = { Damaged: 'stockLossCauseDamaged', Expired: 'stockLossCauseExpired', Missing: 'stockLossCauseMissing', Spoiled: 'stockLossCauseSpoiled' };
+
 /** Takes what [line] throws away out of the stock, as a loss with its cause and the words of the scenario as the note. */
 export async function discard(context, { line, plan }, asOwner = ownerOf) {
   const { book, t } = context, quantity = Math.abs(Number(line.qty));
-  const cause = 'stockLossCause' + line.detail.split(' ')[0];
+  const cause = CAUSES[line.detail.split(' ')[0]] ?? 'stockLossCauseOther'; // the note keeps the words in any case
   const owner = await asOwner(context, plan);
   await book.once(line.id, {
     look: (known) => owner.step('looks whether "' + line.party + '" was thrown away', async (app) => (went(line, known, await inAll(app, t, line.party), -quantity) ? { quantity } : null)),
