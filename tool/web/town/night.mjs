@@ -15,15 +15,18 @@ const forAll = (e) => { const stop = stopIn(e); return stop instanceof Refusal |
 /** What the report calls the four figures. */
 const FIGURES = { invoiced: 'invoiced', received: 'received', owed: 'owed by customers', toPay: 'owed to suppliers' };
 
-/** One business in the report: its [rows] of the table (span.mjs), what of the file it has, and the [stop] that ended it, if any. */
-function chapter({ book, file }, plan, { days, to }, rows, stop) {
+/** The line that closes the last month of [days], or undefined. */
+const lockOf = (days) => days.flatMap(({ lines }) => lines).filter((line) => line.kind === 'Lock').at(-1);
+
+/** One business in the report, under its name: its [rows] of the table (span.mjs), what of the file it has, and the [stop] that ended it, if any. */
+function chapter({ book, file }, plan, { name: title, days, to }, rows, stop) {
   const sum = (of) => rows.reduce((all, row) => all + of(row), 0);
   const due = days.reduce((all, { lines }) => all + lines.length, 0);
-  const lock = days.flatMap(({ lines }) => lines).filter((line) => line.kind === 'Lock').at(-1);
+  const lock = lockOf(days);
   const whole = figuresOf(file, { of: () => ({ state: 'done' }) }, plan.id, to), done = figuresOf(file, book, plan.id, to);
   const [names, last] = [Object.entries(FIGURES), rows.at(-1)];
   return [
-    plan.id + ': ' + rows.filter((row) => !row.stopped).length + ' of ' + days.length + ' days, ' + sum((row) => row.done) + ' of ' + due + ' lines, '
+    title + ': ' + rows.filter((row) => !row.stopped).length + ' of ' + days.length + ' days, ' + sum((row) => row.done) + ' of ' + due + ' lines, '
       + (lock && book.of(lock.id)?.state === 'done' ? 'closed' : 'not closed') + ', ' + sum((row) => row.minutes).toFixed(0) + ' min',
     ...(stop ? ['  stopped' + (last ? ' on ' + last.date : '') + (stop.line ? ' at ' + stop.line : '') + ': ' + firstLine(stop), '  picture: ' + stop.picture] : []),
     '  gaps: ' + (counted(rows.flatMap((row) => row.gaps.map(({ line }) => line.kind))) || 'none'),
@@ -33,19 +36,30 @@ function chapter({ book, file }, plan, { days, to }, rows, stop) {
   ];
 }
 
+/** Whether the last month of [days] is closed, or has no line that closes it. */
+const isShut = (book, days) => { const lock = lockOf(days); return !lock || book.of(lock.id)?.state === 'done'; };
+
 /**
- * Lives the days of [lines] from [from] to [to] in each of [plans], in their order, and hands the report to [write] after each.
- * Between two of them [leaveRoom] gives the memory back when somebody waits for it. Answers the report.
+ * Lives the [months], each [from, to], one after the other: in each the days of [lines] in every one of [plans], in their
+ * order, so that no business is a month ahead of those it trades with. Whoever stopped, or did not close a month, goes on with
+ * no later one. The report goes to [write] after each; between two of them [leaveRoom] gives the memory back when somebody
+ * waits for it. Answers the report.
  */
-export async function liveNight(context, plans, lines, { from, to, write, leaveRoom = async () => {}, acts }) {
+export async function liveNight(context, plans, lines, { months, write, leaveRoom = async () => {}, acts }) {
   const { windows, log } = context, chapters = [];
   const say = (now) => {
     const words = [...chapters.flat(), now].join('\n') + '\n';
     write(words);
     return words;
   };
-  for (const [i, plan] of plans.entries()) {
-    say(plan.id + ' is being lived since ' + new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Paris' }) + ', time of Paris; after it: ' + (plans.slice(i + 1).map((one) => one.id).join(', ') || 'none'));
+  const turns = months.flatMap(([from, to]) => plans.map((plan) => ({ plan, from, to, name: plan.id + (months.length > 1 ? ' ' + from.slice(0, 7) : '') })));
+  const open = new Map(); // who is not closed, with the month
+  for (const [i, { plan, from, to, name }] of turns.entries()) {
+    if (open.has(plan.id)) {
+      chapters.push([name + ': not begun, ' + open.get(plan.id) + ' is not closed']);
+      continue;
+    }
+    say(name + ' is being lived since ' + new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Paris' }) + ', time of Paris; after it: ' + (turns.slice(i + 1).map((one) => one.name).join(', ') || 'none'));
     if (i) await leaveRoom();
     const days = daysOf(lines, { from, to, only: [plan.id] });
     let report, stop;
@@ -54,9 +68,10 @@ export async function liveNight(context, plans, lines, { from, to, write, leaveR
     } catch (e) {
       [report, stop] = [e.report ?? { rows: [] }, e];
       stop.picture = await context.picture(e);
-      log(plan.id + ' stopped: ' + firstLine(e));
+      log(name + ' stopped: ' + firstLine(e));
     }
-    chapters.push(chapter(context, plan, { days, to }, report.rows, stop));
+    chapters.push(chapter(context, plan, { name, days, to }, report.rows, stop));
+    if (stop || !isShut(context.book, days)) open.set(plan.id, from.slice(0, 7));
     log(chapters.at(-1).join('\n'));
     if (stop && forAll(stop)) return say('ended here: this stop holds for every business');
     if (stop) await windows.renew(); // what hung in the windows of this one is no matter of the next

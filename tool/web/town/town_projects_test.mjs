@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { wayOf } from './acts.mjs';
 import { needsOf } from './needs.mjs';
-import { acceptPhase, assign, beginPhase, compareSheet, compareSum, finish, onceEach, planHours, workIn } from './projects.mjs';
+import { acceptPhase, assign, beginPhase, compareSheet, compareSum, finish, onceEach, planHours, sheetsHours, sumsHours, workIn } from './projects.mjs';
 import { Difference, stopIn } from './stops.mjs';
 
 const CALENDAR = ['ID', 'Date', 'Space', 'Action', 'Party', 'Detail', 'Link', 'Qty'];
@@ -68,6 +68,22 @@ function barn({ work = [], loses = false, today = '6 Jan 2031' } = {}) {
   const t = (key, values) => (key === 'projectsOfPlanned' ? 'of ' + values.planned + ' planned' : key);
   return { taps, work, book, context: { book, t, file, windows: { scroll: async () => {} } }, ways: { asOwner: async () => owner, again: async () => { loaded++; } }, loads: () => loaded };
 }
+
+test('private hours are summed up on the project that takes their kind, also where the link names no project', async () => {
+  const rows = [['2031-01-06', 'AT', 'Bo', 180, 'S2', 'T3', 'Private']];
+  const own = { ...file, Time: [['Date', 'Space', 'Person', 'Minutes', 'Source', 'Entry', 'Basis'], rows], Calendar: [CALENDAR, [['H3', '2031-01-06', 'AT', 'Time entry', 'Bo', 'T3 · Private · North', 'Bo01', 180]]] };
+  const house = { ...plan, outfit: { projects: [{ name: 'Barn', basis: ['Private'], team: ['P5'] }] } };
+  const sum = line('S2', 'Private time summary', 'North · remote', { party: 'Bo', link: 'Bo01', qty: 3 });
+  const sheet = line('S9', 'Timesheet', 'Approved minutes · Private', { party: 'Bo', link: 'AT01', qty: 180, date: '2031-01-31' });
+  assert.ok(sumsHours({ file: own }, { line: sum, plan: house }) && sheetsHours({ file: own }, { line: sheet, plan: house }));
+  assert.equal(wayOf({ file: own }, { line: sum, plan: house }), compareSum);
+  assert.equal(wayOf({ file: own }, { line: sheet, plan }), null, 'the plan has no project for private hours');
+  assert.deepEqual(needsOf({ file: own, book: { of: () => undefined } }, { line: sum, plan: house, all: [] }), ['H3']);
+  const { context, ways } = barn({ work: ['group: projectsKindTime · T3 North 6 Jan 2031 · 3 h · Bo High projectsNotBillable'] });
+  await compareSum({ ...context, file: own }, { line: sum, plan: house }, ways);
+  await compareSheet({ ...context, file: own }, { line: sheet, plan: house }, ways);
+  assert.deepEqual([context.book.of('S2').gave, context.book.of('S9').gave], [{ compared: { minutes: 180 } }, { compared: { minutes: 180 } }]);
+});
 
 test('a row says what was done, on which day, for how long and by whom', () => {
   const [time, event] = workIn(['group: Time · T7 Brief · Barn01-01 · walls 27 Jan 2031 · 2 h 30 min × €65.00 = €162.50 · Ada Low To invoice', 'button: Time',

@@ -11,6 +11,7 @@
 import { checkBusiness, describeBusiness, findFeature, MORE, openSetting, pickTime, typedDate } from '../walk/ways.mjs';
 import { assertTestBusiness, assertTestName } from './guard.mjs';
 import { startProjects } from './hours.mjs';
+import { makeShelves } from './shelves.mjs';
 import { fitOut, outfitOf } from './outfit.mjs';
 import { gather, peopleOf } from './people.mjs';
 import { table } from './reader.mjs';
@@ -196,20 +197,23 @@ export async function chooseDate(context, person, plan, { date, minute, id = 'se
   const { book, t } = context;
   await book.once(id, {
     look: async () => null, // the same moment chosen twice changes nothing
-    act: () => person.step('chooses ' + date, async (app) => {
-      await openDatePage(app, t);
-      await app.fill(t('systemDateNew'), typedDate(date));
-      await app.press('Tab');
-      const time = (await app.words()).map((line) => /^(?:button: )?(\d\d?:\d\d(?: [AP]M)?)$/.exec(line)?.[1]).find(Boolean); // it says only the time
-      if (!time) throw new Error('the page has no button for the time');
-      await app.tap(time, { exact: true });
-      await pickTime(app, minute);
-      await app.set(t('systemDateRunsOn'), false); // the time stands still until the next step moves it
-      await app.tap(t('systemDateApply'));
-      await app.idle();
-      // a jump over several days runs every one of them, and the page has the new date only then
-      await until(app, async () => !await waitingDays(app, t), 'days still wait after ' + date + ' was chosen');
-    }),
+    act: async () => {
+      await person.step('chooses ' + date, async (app) => {
+        await openDatePage(app, t);
+        await app.fill(t('systemDateNew'), typedDate(date));
+        await app.press('Tab');
+        const time = (await app.words()).map((line) => /^(?:button: )?(\d\d?:\d\d(?: [AP]M)?)$/.exec(line)?.[1]).find(Boolean); // it says only the time
+        if (!time) throw new Error('the page has no button for the time');
+        await app.tap(time, { exact: true });
+        await pickTime(app, minute);
+        await app.set(t('systemDateRunsOn'), false); // the time stands still until the next step moves it
+        await app.tap(t('systemDateApply'));
+        await app.idle();
+        // a jump over several days runs every one of them, and the page has the new date only then
+        await until(app, async () => !await waitingDays(app, t), 'days still wait after ' + date + ' was chosen');
+      });
+      return { minute };
+    },
   });
   // Outside the entry of the book: a window that is opened by a later run is new and has the date already.
   await context.windows.loadAgain();
@@ -255,6 +259,7 @@ export async function setUp(context, plans) {
     if (plan.outfit?.places) await drawPlaces(started, person, plan);
     await gather(started, person, plan);
     // the window of the owner may have been closed while the others joined
+    if (plan.outfit?.shelves) await makeShelves(started, await ownerOf(started, plan), plan);
     if (plan.outfit?.projects) await startProjects(started, await ownerOf(started, plan), plan);
     context.log(plan.id + ' is set up');
   }

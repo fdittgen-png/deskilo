@@ -104,17 +104,19 @@ async function orderThere(app, t, book, all, supplier) {
 }
 
 /** Orders the goods of [line] at their supplier and marks the order as sent. */
-export async function order(context, { line, plan, all }) {
+export async function order(context, { line, plan, all }, asOwner = ownerOf) {
   const { book, t, file } = context;
-  const goods = goodsOf(file, line);
-  const owner = await ownerOf(context, plan);
+  const goods = goodsOf(file, line), supplier = listedAs(file, goods.supplier);
+  const owner = await asOwner(context, plan);
   await book.once(line.id, {
-    look: () => owner.step('looks whether the order is there', (app) => orderThere(app, t, book, all, goods.supplier)),
-    act: () => owner.step('orders ' + goods.quantity + ' of "' + goods.item + '" at "' + goods.supplier + '"', async (app) => {
+    look: () => owner.step('looks whether the order is there', (app) => orderThere(app, t, book, all, supplier)),
+    act: () => owner.step('orders ' + goods.quantity + ' of "' + goods.item + '" at "' + supplier + '"', async (app) => {
       await open(app, [t('navPurchasesGroup')], t('purchaseOrdersTitle'));
       await app.tap(t('purchaseOrderNew'));
-      await app.choose(t('purchaseOrderSupplier'), goods.supplier);
-      await app.choose(t('purchaseOrderItem'), goods.item, { nth: -1 });
+      await app.choose(t('purchaseOrderSupplier'), supplier);
+      // what the business does not sell itself is no item of its list: a meal for its people is ordered in words
+      if (plan.outfit.items?.some(({ name }) => name === goods.item)) await app.choose(t('purchaseOrderItem'), goods.item, { nth: -1 });
+      else await app.fill(t('purchaseOrderDescription'), line.detail, { nth: -1 });
       await app.fill(t('purchasesQuantity'), goods.quantity, { nth: -1 });
       // the field says which price it asks for: who charges no VAT is asked for the one with tax in it
       await app.fill(t(plan.outfit.identity?.vatId ? 'purchaseOrderColumnPrice' : 'purchaseOrderColumnPriceWithTax'), priceOf(goods, plan), { nth: -1 });

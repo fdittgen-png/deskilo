@@ -26,7 +26,7 @@ const FILE = { Workspaces: [['ID', 'Business'], Object.entries(NAMES)],
   Calendar: [['ID', 'Date', 'Start', 'Space', 'Action', 'Party', 'Detail', 'Qty'], ROWS] };
 
 /** A night over the three businesses; [ways] says for some lines what happens instead of being written down as done. */
-function night(ways = {}) {
+function night(ways = {}, file = FILE) {
   const entries = new Map(), taken = [], reports = [], said = [];
   const book = { entries, of: (id) => entries.get(id), write: (id, entry) => entries.set(id, { ...entries.get(id), ...entry }),
     async once(id, { act }) { if (this.of(id)?.state !== 'done') this.write(id, { state: 'done', gave: await act() ?? {} }); return this.of(id).gave; } };
@@ -43,10 +43,17 @@ function night(ways = {}) {
     book.write(line.id, { state: 'done', gave: {} });
   };
   const later = Object.assign((context, the) => act(context, the), { nextDay: true });
-  const context = { book, windows, file: FILE, t: (key) => key, log: (words) => said.push(words), giveWay: async () => {}, picture: async () => { taken.push('picture'); return '/failures/1'; } };
-  const run = (more = {}) => liveNight(context, PLANS, readScenario(FILE), { from: '2031-01-01', to: '2031-01-31', write: (words) => reports.push(words), acts: { Document: act, Close: later, Lock: later }, ...more });
+  const context = { book, windows, file, t: (key) => key, log: (words) => said.push(words), giveWay: async () => {}, picture: async () => { taken.push('picture'); return '/failures/1'; } };
+  const run = (more = {}) => liveNight(context, PLANS, readScenario(file), { months: [['2031-01-01', '2031-01-31']], write: (words) => reports.push(words), acts: { Document: act, 'Check-in': act, Close: later, Lock: later }, ...more });
   return { run, taken, reports, context, book };
 }
+/** The same three businesses with a February behind their January; each has somebody who comes in on its first morning. */
+const TWO_MONTHS = { ...FILE, Calendar: [FILE.Calendar[0], [...ROWS, ...IDS.flatMap((id) => [
+  [id + 5, '2031-02-01', '08:30', id, 'Check-in', 'Bo', 'Floor 1 · desk 1', 1],
+  [id + 6, '2031-02-28', '09:00', id, 'Close', 'Bo', 'close', 0],
+  [id + 7, '2031-02-28', '18:00', id, 'Lock', 'Bo', 'lock', 0],
+])]] };
+
 /** The part of the report [words] about the business [id]. */
 const about = (words, id) => new RegExp('^' + id + ': .*(?:\\n  .*)*', 'm').exec(words)?.[0] ?? '';
 
@@ -62,6 +69,21 @@ test('one of three stops at a figure that differs, with its line and a picture; 
   assert.ok(taken.indexOf('picture') < taken.lastIndexOf('new windows') && taken.lastIndexOf('new windows') < taken.indexOf('CA2'), 'the picture is taken before the windows are new');
   assert.match(reports[0], /^AA is being lived since .*; after it: BA, CA\n$/); // whoever looks in between sees where it is
   assert.equal(reports.at(-1), report);
+});
+
+test('two months are lived one after the other: each business is closed first, and whoever is not goes no further', async () => {
+  const { run, taken, book } = night({ BA2: () => { throw new Difference('the page says 99.00'); } }, TWO_MONTHS);
+  const report = await run({ months: [['2031-01-01', '2031-01-31'], ['2031-02-01', '2031-02-28']] });
+  const lines = taken.filter((one) => /^[ABC]A\d$/.test(one));
+  assert.deepEqual(lines, ['AA2', 'AA3', 'AA4', 'BA2', 'BA2', 'CA2', 'CA3', 'CA4', 'AA5', 'AA6', 'AA7', 'CA5', 'CA6', 'CA7']);
+  assert.match(about(report, 'AA 2031-01'), /, closed, /);
+  assert.match(about(report, 'AA 2031-02'), /^AA 2031-02: 2 of 2 days, 3 of 3 lines, closed, /);
+  assert.match(about(report, 'BA 2031-02'), /^BA 2031-02: not begun, 2031-01 is not closed$/);
+  assert.match(about(report, 'CA 2031-02'), /, closed, /);
+  assert.ok(report.endsWith('\nended\n'));
+  // the close of January stands on the first minute of 1 February, and nobody comes in at that hour
+  const mornings = [...book.entries].filter(([key]) => key.startsWith('day/AA/2031-02-01')).map(([, { gave }]) => gave?.minute);
+  assert.equal(mornings.at(-1), 510);
 });
 
 test('the memory goes back between two businesses only, and a page outside of them ends the night', async () => {

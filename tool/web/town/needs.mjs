@@ -25,6 +25,12 @@ const rowsOf = (file, id) => (file?.Calendar ? table(file, 'Calendar').filter((r
 /** The number of the document that [detail] begins with, or undefined. */
 const numberIn = (detail) => /^F\d+/.exec(detail ?? '')?.[0];
 
+/** The time entries that a sum of hours is made of: it is compared once each of them is on the page. */
+const entriesOf = ({ file }, { line }, rows) => {
+  const numbers = new Set(summedBy(file, line).map((entry) => entry.Entry));
+  return rows.filter((row) => row.Action === 'Time entry' && numbers.has(hoursOf({ detail: row.Detail }).number)).map((row) => row.ID);
+};
+
 /** What each kind builds on, as IDs; [all] are the lines of the day and [rows] those of the business. */
 const NEEDS = {
   Close: (_, { all }) => closingNeeds.Close(all),
@@ -60,11 +66,13 @@ const NEEDS = {
   // the piece of work was given to somebody before it is ready, and the phase began before its customer accepts it
   Deliverable: (_, { line }, rows) => rows.filter((row) => row.Action === 'Assign' && row.Link === line.link && row.Detail.startsWith(pieceOf(line) + ' ')).map((row) => row.ID),
   Milestone: ({ file }, the) => [phaseOf(file, the)?.ID].filter(Boolean),
-  // a sum is compared once each of its entries is on the page
-  'Time summary': ({ file }, { line }, rows) => {
-    const numbers = new Set(summedBy(file, line).map((entry) => entry.Entry));
-    return rows.filter((row) => row.Action === 'Time entry' && numbers.has(hoursOf({ detail: row.Detail }).number)).map((row) => row.ID);
-  },
+  'Time summary': entriesOf,
+  'Private time summary': entriesOf,
+  // half-days leave a pass that was sold before, for a desk that is reserved
+  Pass: (_, { line, all }, rows) => (Number(line.qty) > 0 ? [] : [
+    ...rows.filter((row) => row.Action === 'Pass' && row.Party === line.party && Number(row.Qty) > 0 && row.Date <= line.date).slice(-1).map((row) => row.ID),
+    ...all.filter((l) => l.kind === 'Reservation' && l.link === line.link && deskIn(l.detail)).map((l) => l.id),
+  ]),
   Timesheet: (_, { line }, rows) => rows.filter((row) => row.Action === 'Time entry' && row.Party === line.party && row.Date.slice(0, 7) === line.date.slice(0, 7) && row.Date <= line.date).map((row) => row.ID),
   'Credit note': ({ file }, { line, plan }) => [invoicedBy(file, plan, { detail: creditOf(file, line)?.corrects })?.id].filter(Boolean),
   Refund: ({ file }, the) => [creditFor(file, the)].filter(Boolean),

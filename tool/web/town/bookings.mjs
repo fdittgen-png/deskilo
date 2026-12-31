@@ -20,13 +20,10 @@ const isDrawn = (plan, at) => !!plan.outfit?.places?.some(({ floor, rooms }) => 
 /** The check-in of the day among [all] that belongs to [line]; it says from when to when the desk is used. */
 const dayOf = (all, line) => all.find((l) => l.kind === 'Check-in' && l.link === line.link && deskIn(l.detail)?.desk === deskIn(line.detail)?.desk);
 
-/** Whether whoever comes with [line] pays with half-days of a pass: the app takes one for a whole day and not two. */
-const usesPass = (all, line) => all.some((l) => l.kind === 'Pass' && l.link === line.link && Number(l.qty) < 0);
-
 /** Whether [line] is a desk for the same day that the app can book or take in. */
 export function booksDesk(_, { line, plan, all }) {
   const at = deskIn(line.detail);
-  return !!at && isDrawn(plan, at) && !!dayOf(all, line) && !usesPass(all, line);
+  return !!at && isDrawn(plan, at) && !!dayOf(all, line);
 }
 
 /** Opens the list of the places for [person], on the floor called [floor]. */

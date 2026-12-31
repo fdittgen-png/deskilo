@@ -16,6 +16,22 @@ import { Difference } from './stops.mjs';
 /** The project of [plan] that the link of [line] names, or undefined. */
 export const projectAt = (plan, line) => plan.outfit?.projects?.find((p) => p.name === line.link?.replace(/[0-9]+$/, ''));
 
+/** The time entries of the scenario [file] that the sum of [line] is made of. */
+export const summedBy = (file, line) => table(file, 'Time').filter((row) => row.Source === line.id);
+
+/** The project whose hours [line] sums up: that of its link, else the one that takes the kind of hours its entries have; or undefined. */
+export const projectSummed = (file, plan, line) => projectAt(plan, line)
+  ?? plan.outfit?.projects?.find((p) => summedBy(file, line).some((row) => p.basis?.includes(row.Basis)));
+
+/** Whether [line] sums up hours that a project of the plan holds. */
+export const sumsHours = ({ file }, { line, plan }) => summedBy(file, line).length > 0 && !!projectSummed(file, plan, line);
+
+/** Whether the plan has a project for each hour that the person of [line] has in the month of its sheet. */
+export function sheetsHours({ file }, { line, plan }) {
+  const rows = table(file, 'Time').filter((row) => row.Space === line.business && row.Person === line.party && row.Date.slice(0, 7) === line.date.slice(0, 7));
+  return rows.length > 0 && rows.every((row) => plan.outfit?.projects?.some((p) => p.basis?.includes(row.Basis)));
+}
+
 /** Whether [line] belongs to a project of the plan. */
 export const ofProject = (_, { line, plan }) => !!projectAt(plan, line);
 
@@ -248,16 +264,13 @@ async function timesOf(context, owner, plan, name) {
   return kept.get(key);
 }
 
-/** The time entries of the scenario [file] that the sum of [line] is made of. */
-export const summedBy = (file, line) => table(file, 'Time').filter((row) => row.Source === line.id);
-
 /** Compares the sum of [line] with its entries on the page of the project: each stands there once, on its day, with its person. */
 export async function compareSum(context, { line, plan }, { asOwner = ownerOf } = {}) {
   const { book, file } = context, owner = await asOwner(context, plan);
   await book.once(line.id, {
     look: async () => null, // it only reads
     act: async () => {
-      const times = await timesOf(context, owner, plan, projectAt(plan, line).name), who = nameOn(file, plan, line);
+      const times = await timesOf(context, owner, plan, projectSummed(file, plan, line).name), who = nameOn(file, plan, line);
       const found = summedBy(file, line).map(({ Entry }) => times.filter((one) => one.label.startsWith(Entry + ' ') && one.day === line.date && one.rest.includes(who)));
       const minutes = found.flat().reduce((sum, one) => sum + one.minutes, 0), due = Number(line.qty) * 60;
       if (found.some((rows) => rows.length !== 1) || minutes !== due) {

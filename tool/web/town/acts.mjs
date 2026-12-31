@@ -8,7 +8,7 @@ import { ownerOf } from './standing.mjs';
 import { joinsWithShare, setShare } from './fees.mjs';
 import { recordHours, recordsHours } from './hours.mjs';
 import { billMonth, billsMonth, chargePass } from './months.mjs';
-import { billsPass, manageMember, sellPass } from './passes.mjs';
+import { billsPass, compareLeft, manageMember, sellPass, usesPass } from './passes.mjs';
 import { bringCards, matchCards, paysCards } from './cards.mjs';
 import { deliver, delivers, takenByOrder } from './deliveries.mjs';
 import { credit, creditedBySupplier, creditsCustomer, payBack, paysBack, takeSupplierCredit } from './returns.mjs';
@@ -21,7 +21,8 @@ import { bookForClient, booksLesson, comeToLesson, holdsLesson, sellsTicket } fr
 import { comparePlan, readsPlan } from './plans.mjs';
 import { putOnTab, putsOnTab, takenByTab } from './tabs.mjs';
 import { closeDay, closesTill, sell, sellsAtTill } from './till.mjs';
-import { acceptPhase, assign, beginPhase, compareSheet, compareSum, finish, givesToOne, ofProject, phaseOf, planHours, summedBy } from './projects.mjs';
+import { acceptPhase, assign, beginPhase, compareSheet, compareSum, finish, givesToOne, ofProject, phaseOf, planHours, sheetsHours, sumsHours } from './projects.mjs';
+import { countGoods, countsGoods, discard, discards, moveGoods, movesGoods } from './shelves.mjs';
 import { bill, documentOf, euros, fromStock, goodsOf, invoice, match, matches, matchSupplier, ofNoSupplier, onStatement, order, paysSupplier, receive, settle } from './trade.mjs';
 
 /** Whether [line] is the bill of a supplier, of a business of the town or of one outside. */
@@ -57,7 +58,10 @@ export const ACTS = {
   'Credit note': [{ can: creditsCustomer, act: credit }, { can: creditedBySupplier, act: takeSupplierCredit }],
   Refund: [{ can: paysBack, act: payBack }],
   PO: [{ can: ({ file }, { line }) => !!goodsOf(file, line), act: order }],
-  Stock: [{ can: ({ file }, { line }) => line.detail === 'Receipt' && !!goodsOf(file, line), act: receive }, { can: takenBySales, act: checkStock }, { can: takenByTab, act: checkStock }, { can: takenByOrder, act: checkStock }],
+  Stock: [{ can: ({ file }, { line }) => line.detail === 'Receipt' && !!goodsOf(file, line), act: receive }, { can: takenBySales, act: checkStock }, { can: takenByTab, act: checkStock }, { can: takenByOrder, act: checkStock }, { can: discards, act: discard }],
+  Transfer: [{ can: movesGoods, act: moveGoods }],
+  Count: [{ can: countsGoods, act: countGoods }],
+  Order: [{ can: ({ file }, { line }) => !!goodsOf(file, line), act: order }],
   Document: [{ can: buys, act: bill }, { can: invoices, act: invoice }, { can: ({ file }, the) => !!fromStock(file, the), act: invoice }, { can: sellsTicket, act: invoice }, { can: billsProject, act: billProject }, { can: sellsProduct, act: sellProduct }, { can: billsPass, act: chargePass }, { can: billsMonth, act: billMonth }, { can: closesTill, act: closeDay }],
   'Time entry': [{ can: recordsHours, act: recordHours }],
   Baseline: [{ can: ofProject, act: planHours }],
@@ -65,8 +69,9 @@ export const ACTS = {
   Assign: [{ can: givesToOne, act: assign }],
   Deliverable: [{ can: ofProject, act: finish }],
   Milestone: [{ can: ({ file }, the) => ofProject(null, the) && !!phaseOf(file, the), act: acceptPhase }],
-  'Time summary': [{ can: ({ file }, the) => ofProject(null, the) && summedBy(file, the.line).length > 0, act: compareSum }],
-  Timesheet: [{ can: (_, { plan }) => !!plan.outfit?.projects && !!plan.outfit.projects.some((p) => p.customer), act: compareSheet }],
+  'Time summary': [{ can: sumsHours, act: compareSum }],
+  'Private time summary': [{ can: sumsHours, act: compareSum }],
+  Timesheet: [{ can: sheetsHours, act: compareSheet }],
   Receipt: [{ can: sellsAtTill, act: sell }],
   Reservation: [{ can: booksDesk, act: reserveDesk }, { can: isOfClass, act: bookPlace }],
   Yoga: [{ can: isOfClass, act: readRoster }],
@@ -112,8 +117,8 @@ export const ACTS = {
     await setShare(context, await ownerOf(context, plan), plan, who, line.id + '/share', manageMember);
   },
 
-  /** The owner sells the member the pass with as many half-days as the line says; its document may have sold it already. Half-days used have no way yet. */
-  Pass: [{ can: (_, { line }) => Number(line.qty) > 0, act: sellPass }],
+  /** The owner sells the member the pass with as many half-days as the line says; its document may have sold it already. Half-days used are compared. */
+  Pass: [{ can: (_, { line }) => Number(line.qty) > 0, act: sellPass }, { can: usesPass, act: compareLeft }],
 };
 /** It only reads, whatever date the business stands on: nobody goes back to the first day for it. */
 ACTS.Opening.anyDay = true;

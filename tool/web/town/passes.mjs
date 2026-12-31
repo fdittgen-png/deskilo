@@ -6,6 +6,7 @@ import { doubtful } from './before.mjs';
 import { personCalled } from './people.mjs';
 import { table } from './reader.mjs';
 import { ownerOf } from './standing.mjs';
+import { Difference } from './stops.mjs';
 import { documentOf, euros, numberShown } from './trade.mjs';
 
 /** Opens what the owner may do for the member called [name]: their page, from the list of the members. */
@@ -48,6 +49,28 @@ export async function sellPass(context, { line, plan }) {
     }),
   });
 }
+
+/** Whether [line] takes half-days from a pass of its member. */
+export const usesPass = (_, { line }) => line.kind === 'Pass' && Number(line.qty) < 0;
+
+/** Reads on the page of the member that the pass has as many half-days left as the scenario says after [line]. */
+export async function compareLeft(context, { line, plan }, asOwner = ownerOf) {
+  const { book, t, file } = context;
+  const who = personCalled(file, plan.id, line.party);
+  const due = table(file, 'Calendar').filter((row) => row.Action === 'Pass' && row.Space === plan.id && row.Party === line.party && row.Date <= line.date)
+    .reduce((sum, row) => sum + Number(row.Qty), 0);
+  const owner = await asOwner(context, plan);
+  await book.once(line.id, {
+    look: async () => null, // it only reads: the booking of the day took them
+    act: () => owner.step('reads that "' + who.name + '" has ' + due + ' half-days left', async (app) => {
+      await manageMember(app, t, who.name);
+      if (!await app.has(t('carnetBalance', { count: due }))) throw new Difference(line.id + ': the page of "' + who.name + '" does not say "' + t('carnetBalance', { count: due }) + '"');
+      return { compared: { halfDays: due } };
+    }),
+  });
+}
+/** The desk of the day is reserved after the hour that this line has in the scenario. */
+compareLeft.last = true;
 
 /** The number of the bill over [cents] on the page of the customer [name], opened from the list of invoices, or null. */
 export async function billOfMember(app, t, name, cents) {

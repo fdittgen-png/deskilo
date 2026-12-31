@@ -6,7 +6,7 @@
 import { ACTS, isDone, wayOf } from './acts.mjs';
 import { compareMemberships, compareUses } from './classes.mjs';
 import { compareDay, comparedOn } from './compare.mjs';
-import { minuteOf, momentOf, standsOn } from './moments.mjs';
+import { awaitsPeople, minuteOf, minuteOn, momentOf, standsOn } from './moments.mjs';
 import { needsOf } from './needs.mjs';
 import { chooseDate, enter, openAccount } from './setup.mjs';
 import { firstLine, Report } from './span.mjs';
@@ -118,7 +118,9 @@ class Day {
     await enter(owner, context, plan.name);
     // One moment for the whole day: each choice of a time is a page of its own, and no line needs a minute of its own.
     const needsDay = todo.some((line) => { const act = this.way(line); return act && !act.anyDay; });
-    if (!needsDay || standsOn(book, plan.id) === date) return;
+    // the close of the month before left the business on the first minute of this day, when nobody can come in yet
+    const tooEarly = awaitsPeople(todo) && (minuteOn(book, plan.id) ?? -1) < momentOf(todo);
+    if (!needsDay || (standsOn(book, plan.id) === date && !tooEarly)) return;
     await chooseDate(context, owner, plan, { date, minute: momentOf(todo), id: choiceOf(book, plan.id, date) });
   }
 

@@ -9,7 +9,7 @@
 //   node tool/web/town/town.mjs hours SCENARIO PLAN --to 2031-01-31 --only BA [--stack one]
 //   node tool/web/town/town.mjs reopen SCENARIO PLAN --month 2031-01 --only BA --reason WORDS [--stack one]
 //   node tool/web/town/town.mjs figures SCENARIO PLAN --on 2031-01-31 --only BA,MI [--stack one]
-//   node tool/web/town/town.mjs night SCENARIO PLAN --month 2031-01 --only BA,MI [--stack one]
+//   node tool/web/town/town.mjs night SCENARIO PLAN --month 2031-01,2031-02 --only BA,MI [--stack one]
 //   node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05 [--only BA,MI] [--retry] [--then 2031-02-01]
 //
 // SCENARIO and PLAN are private files; what the run keeps and what a failure leaves lies in ~/.deskilo-town/<stack>.
@@ -158,12 +158,12 @@ const COMMANDS = {
   },
   /**
    * Lives the month of --month in the businesses of --only, one after the other in that order, with nobody looking on: each to its close
-   * on the first day after it. The report is a file of its own in the folder "night" of the stack, written anew after each business.
+   * on the first day after it. Several months, "2031-01,2031-02", are lived one after the other. The report is a file of its own in the folder "night" of the stack, written anew after each business.
    */
   night: async ([scenario, plan]) => {
-    const [month, only] = [opt('month'), opt('only')?.split(',')];
+    const [month, only] = [opt('month'), opt('only')?.split(',')]; // several months are given as 2031-01,2031-02
     if (!scenario || !plan || !month || !only) throw new Error('night needs the scenario, the plan, --month and --only');
-    const file = readFile(scenario), [from, to] = monthOf(month + '-01');
+    const file = readFile(scenario), months = month.split(',').toSorted().map((one) => monthOf(one + '-01'));
     const planned = plannedBusinesses(file, readFile(plan), only).toSorted((a, b) => only.indexOf(a.id) - only.indexOf(b.id));
     for (const one of planned) provePrices(file, one);
     const report = path.join(homeOf(process.env), opt('stack', 'one'), 'night', month + '-' + new Date().toISOString().replaceAll(':', '-').slice(0, 19) + '.txt');
@@ -171,7 +171,7 @@ const COMMANDS = {
     console.log('process ' + process.pid + ', the report: ' + report);
     fs.writeFileSync(report, 'not begun yet\n');
     try {
-      await withTown((context) => liveNight({ ...context, file }, planned, readScenario(file), { from, to,
+      await withTown((context) => liveNight({ ...context, file }, planned, readScenario(file), { months,
         write: (words) => fs.writeFileSync(report, words), leaveRoom: () => leaveRoom({ windows: context.windows, log: console.log }) }));
     } catch (e) { // from outside of a business: the report says it too, since nobody looks at the window of the command
       fs.appendFileSync(report, 'the night ended before its end: ' + e.message + '\n');

@@ -8,6 +8,8 @@ import { againstFile, centsBelow, figuresOf } from './compare.mjs';
 import { deskIn } from './bookings.mjs';
 import { bandIn, shareIn } from './fees.mjs';
 import { momentOf } from './moments.mjs';
+import { compareLeft, sellPass } from './passes.mjs';
+import { Difference } from './stops.mjs';
 import { isClosed, newYear } from './openings.mjs';
 import { isIn, partOf } from './places.mjs';
 import { includedIn } from './plans.mjs';
@@ -66,9 +68,21 @@ test('what is owed to suppliers is read below its heading, or in the total of a 
   assert.equal(centsBelow(['group: 2 shown Total of the rows shown €1,413.80', 'button: Mill €163.80 €163.80'], 'Owed to suppliers'), 141380);
 });
 
-test('half-days that a member uses are no pass to sell', () => {
-  assert.equal(wayOf({}, { line: { kind: 'Pass', qty: '-2' } }), null);
-  assert.ok(wayOf({}, { line: { kind: 'Pass', qty: '10' } }));
+test('half-days that a member uses are read from the pass, and are no pass to sell', async () => {
+  const line = { id: 'E3', business: 'BA', date: '2031-01-05', party: 'Ada', kind: 'Pass', qty: '-2' };
+  assert.equal(wayOf({}, { line }), compareLeft);
+  assert.equal(wayOf({}, { line: { ...line, qty: '10' } }), sellPass);
+  const file = { People: [['ID', 'Name'], [['P2', 'Ada Low']]], Roles: [['Space', 'Person', 'Role'], [['BA', 'Ada Low', 'Member']]],
+    Calendar: [['ID', 'Date', 'Space', 'Action', 'Party', 'Qty'], [['E1', '2031-01-01', 'BA', 'Pass', 'Ada', 10], ['E3', '2031-01-05', 'BA', 'Pass', 'Ada', -2], ['E9', '2031-01-07', 'BA', 'Pass', 'Ada', -2]]] };
+  const read = async (left) => {
+    let kept;
+    const app = new Proxy({ has: async (words) => words === 'carnetBalance ' + left }, { get: (own, name) => (name === 'then' ? undefined : own[name] ?? (async () => {})) });
+    const context = { file, t: (key, values) => (values ? key + ' ' + values.count : key), book: { once: async (_, { act }) => { kept = await act(); } } };
+    await compareLeft(context, { line, plan: { id: 'BA' } }, async () => ({ step: (_, act) => act(app) }));
+    return kept;
+  };
+  assert.deepEqual(await read(8), { compared: { halfDays: 8 } });
+  await assert.rejects(read(9), Difference);
 });
 
 test('members are let book on the step that the guide of the setup has under "Later"', async () => {
@@ -124,11 +138,11 @@ test('a desk is reserved for the hours of its check-in, and only where the plan 
   assert.equal(wayOf({}, { line: { ...line, detail: 'Prepaid desk · 2031-01-12' }, plan, all: [line, comes] }), null, 'no desk is named');
 });
 
-test('a desk that is paid with half-days of a pass has no way yet', () => {
+test('a whole day at a desk that is paid with half-days of a pass is reserved like any other', () => {
   const plan = { id: 'BA', outfit: { places: [{ floor: 'Floor 1', rooms: [{ name: 'Hall', desks: ['Desk 3'] }] }] } };
   const line = { kind: 'Reservation', detail: 'Floor 1 · desk 3 · A1', link: 'Ada1' };
   const comes = { ...line, kind: 'Check-in', start: '08:30', end: '17:30' };
-  assert.equal(wayOf({}, { line, plan, all: [line, comes, { kind: 'Pass', link: 'Ada1', qty: '-2' }] }), null);
+  assert.ok(wayOf({}, { line, plan, all: [line, comes, { kind: 'Pass', link: 'Ada1', qty: '-2' }] }));
 });
 
 test('a day is lived when its first person comes in, and else at its first line', () => {
