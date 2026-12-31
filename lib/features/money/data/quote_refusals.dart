@@ -7,6 +7,8 @@ import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
 import '../../../core/failure/app_failure.dart';
 import '../domain/customer_quote.dart';
+import '../domain/quote_kept_by.dart';
+import 'refusal_facts.dart';
 
 /// Runs [body] and types the server's refusals by code: DKQ02 stale, DKQ03 state, DKQ06 and
 /// DKI01 an incomplete quote (the detail names the facts), DKQ10 switched off,
@@ -37,15 +39,14 @@ Future<T> asQuoteRefusal<T>(
     };
     if (kind == null) rethrow;
     final detail = e.details?.toString() ?? '';
-    // these two read the detail whole; every other refusal lists facts in it
-    final whole = kind == QuoteRefusalKind.needsReview || kind == QuoteRefusalKind.kept;
     Error.throwWithStackTrace(
       QuoteRefusal(
         kind,
-        missing: detail.isEmpty || whole
+        missing: detail.isEmpty || kind == QuoteRefusalKind.needsReview || kind == QuoteRefusalKind.kept
             ? const []
             : detail.split(','),
-        detail: whole ? detail : '',
+        detail: kind == QuoteRefusalKind.needsReview ? detail : '',
+        kept: kind == QuoteRefusalKind.kept ? QuoteKeptBy.of(refusalFacts(e.details)?.stringOrNull('reason')) : null,
       ),
       st,
     );

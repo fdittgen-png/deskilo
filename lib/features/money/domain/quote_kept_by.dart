@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // What was made from an accepted quote and keeps it from being set aside, as the server names it.
-import 'dart:convert';
 
 /// What stands in the way of setting a quote aside, by the server's own word ([wire]).
 enum QuoteKeptBy {
@@ -20,15 +19,6 @@ enum QuoteKeptBy {
   /// The word of the server's refusal.
   final String wire;
 
-  /// Reads the detail of the refusal; null when it names nothing this app knows.
-  static QuoteKeptBy? read(String detail) {
-    final Object? said;
-    try {
-      said = jsonDecode(detail);
-    } on FormatException {
-      return null;
-    }
-    final reason = said is Map ? said['reason'] : null;
-    return values.where((v) => v.wire == reason).firstOrNull;
-  }
+  /// The reason the server calls [wire]; null when it names nothing this app knows.
+  static QuoteKeptBy? of(String? wire) => values.where((v) => v.wire == wire).firstOrNull;
 }

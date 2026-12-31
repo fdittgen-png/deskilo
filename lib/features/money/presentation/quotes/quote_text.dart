@@ -93,12 +93,12 @@ String quoteRefusalText(AppLocalizations l10n, QuoteRefusal refusal, {AppFormat 
       QuoteRefusalKind.pricesChanged => linePricesRefusalText(l10n, refusal.missing, format),
       QuoteRefusalKind.featureOff => l10n.quoteFeatureOff,
       QuoteRefusalKind.notAllowed => l10n.quoteNotAllowedAction,
-      QuoteRefusalKind.kept => quoteKeptText(l10n, QuoteKeptBy.read(refusal.detail)),
+      QuoteRefusalKind.kept => _keptText(l10n, refusal.kept),
       QuoteRefusalKind.other => causeUnknown(l10n, l10n.quoteNotChanged),
     };
 
 /// What keeps an accepted quote from being set aside, and what to do about it first.
-String quoteKeptText(AppLocalizations l10n, QuoteKeptBy? kept) => switch (kept) {
+String _keptText(AppLocalizations l10n, QuoteKeptBy? kept) => switch (kept) {
       QuoteKeptBy.order => l10n.quoteKeptByOrder,
       QuoteKeptBy.invoice => l10n.quoteKeptByInvoice,
       QuoteKeptBy.deposit => l10n.quoteKeptByDeposit,

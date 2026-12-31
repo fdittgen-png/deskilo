@@ -17,6 +17,7 @@ create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new 
   select case when (length(p_def) - length(replace(p_def, p_old, ''))) = length(p_old) then replace(p_def, p_old, p_new) end
 $fn$;
 
+-- audience: all row readers (whoever reads a quote reads that it was set aside, when, why and by whom)
 alter table public.customer_quotes
   add column set_aside_at timestamptz,
   add column set_aside_reason text,

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The refusal to set a quote aside: typed from the server's code, and in words that name what comes first.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/money/data/quote_refusals.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/domain/quote_kept_by.dart';
@@ -17,7 +18,7 @@ void main() {
       final refusal = await asQuoteRefusal<void>(
         () async => throw PostgrestException(
           message: 'kept',
-          code: 'DKQ26',
+          code: DkCode.dkq26,
           details: '{"reason": "${kept.wire}", "number": "R-1"}',
         ),
       ).then<QuoteRefusal?>((_) => null, onError: (Object e) => e as QuoteRefusal);
@@ -31,8 +32,8 @@ void main() {
   });
 
   test('a reason this app does not know is the general refusal', () {
-    expect(QuoteKeptBy.read('{"reason": "something_new"}'), isNull);
-    expect(QuoteKeptBy.read('no json'), isNull);
-    expect(quoteKeptText(AppLocalizationsEn(), null), AppLocalizationsEn().quoteStateRefused);
+    expect(QuoteKeptBy.of('something_new'), isNull);
+    final l10n = AppLocalizationsEn();
+    expect(quoteRefusalText(l10n, const QuoteRefusal(QuoteRefusalKind.kept)), l10n.quoteStateRefused);
   });
 }

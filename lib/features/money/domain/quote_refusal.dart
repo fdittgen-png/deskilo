@@ -2,6 +2,7 @@
 //
 // What the server refuses of a customer quote, by its own codes. Split from customer_quote.dart, which exports it.
 import '../../../core/failure/app_failure.dart';
+import 'quote_kept_by.dart';
 
 /// What the server refused, by its own code (DKQ01-DKQ10, DKN01, DKI01...).
 enum QuoteRefusalKind {
@@ -38,13 +39,16 @@ enum QuoteRefusalKind {
 }
 
 class QuoteRefusal implements TypedRefusal {
-  const QuoteRefusal(this.kind, {this.missing = const [], this.detail = ''});
+  const QuoteRefusal(this.kind, {this.missing = const [], this.detail = '', this.kept});
 
   final QuoteRefusalKind kind;
 
   /// What the server attached: for [QuoteRefusalKind.needsReview] the digest of
   /// the invoice that would be issued now.
   final String detail;
+
+  /// What keeps the quote from being set aside, for [QuoteRefusalKind.kept]; null when this app does not know it.
+  final QuoteKeptBy? kept;
 
   /// The facts the server named (`valid_until`, `line_1_quantity`...), if any.
   final List<String> missing;
