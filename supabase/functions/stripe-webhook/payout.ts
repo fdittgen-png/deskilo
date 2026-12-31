@@ -17,7 +17,7 @@
 // `has_more`/`starting_after`) -- field names as documented, not verified
 // against a live account.
 import { chosenDateStop } from "../_shared/chosen_date.ts";
-import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
+import type { SupabaseClient } from "npm:@supabase/supabase-js@2.121.0";
 import { tookLate } from "../_shared/late_payment.ts";
 import { describeError, logLine } from "../_shared/log.ts";
 

@@ -101,7 +101,8 @@ start_handler() {
   STRIPE_API_BASE="http://127.0.0.1:$STUB_PORT" \
   PAYPAL_API_BASE="http://127.0.0.1:18997" MOLLIE_API_BASE="http://127.0.0.1:18996" \
   DESKILO_ALLOW_TEST_PAYMENTS="$1" \
-    deno run --allow-net --allow-env --allow-read --allow-import \
+    deno run --lock=supabase/functions/deno.lock --frozen \
+      --allow-net --allow-env --allow-read --allow-import \
     supabase/functions/create-payment-order/index.ts > "$WORK/fn.log" 2>&1 &
   FN_PID=$!
   for _ in $(seq 1 90); do

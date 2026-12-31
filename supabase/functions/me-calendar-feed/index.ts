@@ -3,7 +3,7 @@
 // #4735 M2 -- me-calendar-feed: verify_jwt OFF, because a calendar client sends no token; the address in the path is the
 // authority, and only me_calendar_feed_read_v1 knows it (as a hash). The decisions are in handler.ts.
 import { env as readEnv, KEYS } from "../_shared/config.ts";
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 import { describeError, logLine } from "../_shared/log.ts";
 import { guard } from "../_shared/serve.ts";
 import { type Feed, handle } from "./handler.ts";

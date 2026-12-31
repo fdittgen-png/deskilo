@@ -22,7 +22,7 @@
 
 import { env as readEnv, KEYS } from "../_shared/config.ts";
 import { refuseDelegated } from "../_shared/delegated.ts";
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 import { CORS, preflight } from "../_shared/cors.ts";
 import { ORDER_ADAPTERS } from "./adapters.ts";
 import { effectiveConfig, missingFields, refusesTestCredentials, REQUIRED } from "./config.ts";

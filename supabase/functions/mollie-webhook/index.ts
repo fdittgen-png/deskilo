@@ -29,7 +29,7 @@
 import { chosenDateStop } from "../_shared/chosen_date.ts";
 import { env as readEnv, KEYS } from "../_shared/config.ts";
 import { configOf } from "../_shared/webhook_guard.ts";
-import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2";
+import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2.121.0";
 import { mollieApi } from "../_shared/providers.ts";
 import { type Intent, mismatch, reversalsOf } from "../_shared/mollie_payment_rules.ts";
 import { readMollieAdjustments } from "../_shared/mollie_adjustments.ts";

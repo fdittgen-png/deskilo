@@ -17,7 +17,7 @@
 // a retry of a refused event as refused, never as delivered (#2563).
 
 import { env as readEnv, KEYS } from "../_shared/config.ts";
-import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2";
+import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2.121.0";
 import { describeError, logLine } from "../_shared/log.ts";
 import { base64, envelopeOf, signedPath } from "../_shared/envelope.ts";
 import { ok } from "../_shared/respond.ts";

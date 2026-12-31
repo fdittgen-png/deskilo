@@ -1012,7 +1012,7 @@ Run the lint folder yourself: `flutter test test/lint`. Rules of the road: [Impl
 Workflow names carry their group (`workflow_naming_test`): CI, Nightly, Release, Publish, Status, Tools.
 
 <details>
-<summary><b>All 18 workflows</b></summary>
+<summary><b>The main workflows</b></summary>
 
 | Workflow | File | Trigger | What it does |
 |---|---|---|---|
@@ -1022,7 +1022,7 @@ Workflow names carry their group (`workflow_naming_test`): CI, Nightly, Release,
 | CI · Dictionary refresh | `dictionary-refresh.yml` | push to master, nightly | regenerates the data dictionary from the migration replay |
 | Nightly · Browser walk | `browser-walk.yml` | nightly, manual | test businesses trade in a real browser: figures, words, form sizes and refused answers are checked |
 | Nightly · Journey latency benchmark | `perf-bench.yml` | nightly | gates the shape (round trips, elements, frames) of the user journeys |
-| Release · Train (all platforms) | `release-train.yml` | manual | one commit to every store (legs: resolve, android, apple, macos, windows, web, report) |
+| Release · Train (all platforms) | `release-train.yml` | manual | one commit to every store (legs: resolve, android, apple, macos, windows, web, report; the list of parts beside them) |
 | Release · Play track upload | `play-internal.yml` | nightly, manual, called by the train | signed AAB to a Play track |
 | Release · iOS TestFlight build | `ios-testflight.yml` | manual, called by the train | build, upload, optional external distribution |
 | Release · macOS DMG | `macos-app.yml` | manual, PR/push (paths), called by the train | notarised disk image |
@@ -1031,6 +1031,7 @@ Workflow names carry their group (`workflow_naming_test`): CI, Nightly, Release,
 | Publish · Edge functions | `edge-functions.yml` | pull request (paths), manual | typecheck, and deploy on request |
 | Publish · F-Droid release APKs | `fdroid-release.yml` | manual | the signed libre APKs F-Droid reproduces against |
 | Publish · Play Store listing | `play-listing.yml` | manual | store texts and graphics |
+| Status · Known weaknesses of parts | `known-weaknesses.yml` | nightly, manual | asks the public database osv.dev about the packages from pub.dev and npm that ship |
 | Status · Instance doctor | `instance-doctor.yml` | nightly, manual | examines a project for drift against the repository |
 | Status · Play track availability | `play-availability.yml` | manual | what Play actually serves, per track |
 | Tools · Add iOS TestFlight tester | `ios-testers.yml` | manual | invite a tester or create the external group |

@@ -4,7 +4,7 @@
 // functions (enrollment, lease request and resolve); a cashier's authorization and every command go to the database as
 // the cashier, with the installation's public key and their own access token, never as the service role.
 import { env as readEnv, KEYS } from "../_shared/config.ts";
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 import { guard } from "../_shared/serve.ts";
 import { budget, handle, type RestCall, type Verified } from "./handler.ts";
 import type { TseCall } from "./tse.ts";

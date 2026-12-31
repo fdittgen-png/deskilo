@@ -15,7 +15,7 @@
 // replaced meanwhile is refused and signed again on the next run; a second run over the same entry changes nothing.
 // An entry that could not be signed is marked (counter_journal_tried_v1): its next turn comes after those that wait. No
 // signature depends on an earlier one, so a later entry may be signed first. A business without a usable key marks none.
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 import { env as readEnv, KEYS } from "../_shared/config.ts";
 import { refuseDelegated } from "../_shared/delegated.ts";
 import { describeError, logLine } from "../_shared/log.ts";

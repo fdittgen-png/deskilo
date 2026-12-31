@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+name: Status · Known weaknesses of parts
+
+# #5874 -- once a day, the public database of weaknesses (osv.dev) is asked about what ships: the packages from pub.dev and npm
+# in the lock files of the app and of the server functions (tool/parts_list.dart). What it cannot be asked about, such as the
+# till's firmware, stands on the page of the run.
+#
+# What is new opens one issue that says "an entry to read" and names the run; the entries stand on the page of the run. It is
+# told once. An entry that does not concern DesKilo is set aside with its reason and a day to look again in
+# docs/security/parts_set_aside.json. A private advisory cannot be opened from here: the token of a run has no such right.
+#
+# Red means "not asked": the database, or the list of what was told, did not answer. It stops no batch.
+on:
+  schedule:
+    - cron: '20 5 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: known-weaknesses
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  ask:
+    name: ask about the parts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write # the one issue
+    env:
+      TITLE: An entry to read about a part of DesKilo
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1
+        with:
+          sdk: "3.13.4" # the Dart of Flutter 3.47.5 (#3473; pinned by workflow_pins_test)
+          cache: false # the repository's cache is kept for the packages and Gradle
+
+      # Only what this check wrote itself counts as told: anybody can write a comment or an issue here.
+      - name: Read what was told before
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/issues?creator=github-actions%5Bbot%5D&state=all&per_page=100" \
+            --jq '.[] | select(.title == env.TITLE) | .body' > "$RUNNER_TEMP/told.md"
+
+      - name: Ask the database
+        run: >
+          dart tool/parts_list.dart ask
+          --told "$RUNNER_TEMP/told.md" --news "$RUNNER_TEMP/news.md"
+          --run "[run $GITHUB_RUN_NUMBER of \"$GITHUB_WORKFLOW\"]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"
+          >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Tell what is new
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ ! -f "$RUNNER_TEMP/news.md" ]; then echo "nothing new"; exit 0; fi
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$RUNNER_TEMP/news.md"

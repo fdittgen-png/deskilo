@@ -8,7 +8,7 @@
 // that knows no body whether to come again: 2xx done, 401, 423 and 5xx later, any other 4xx never.
 
 import { env as readEnv, KEYS } from "../_shared/config.ts";
-import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
+import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.121.0";
 import { readBoundedBytes } from "../_shared/body.ts";
 import { base64, envelopeOf, signedPath } from "../_shared/envelope.ts";
 import { describeError, logLine } from "../_shared/log.ts";

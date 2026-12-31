@@ -15,7 +15,7 @@
 import { env as readEnv, KEYS } from "../_shared/config.ts";
 import { mayTriggerPush } from "./push_caller.ts";
 import { refuseDelegated } from "../_shared/delegated.ts";
-import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
+import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.121.0";
 import { logLine } from "../_shared/log.ts";
 
 // Built on first use (not at import), so the helpers can be tested.
