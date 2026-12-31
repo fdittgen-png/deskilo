@@ -53874,6 +53874,43 @@ class AppLocalizationsEs extends AppLocalizations {
       'Usted registra esta respuesta como emisor. No es la firma del cliente y no factura nada.';
 
   @override
+  String get quoteKeptByDelivery =>
+      'Se entregaron mercancías con este presupuesto. Factúralo o recoge primero las mercancías.';
+
+  @override
+  String get quoteKeptByDeposit =>
+      'Se pidió un anticipo sobre este presupuesto. Haz primero una nota de crédito de la factura de anticipo.';
+
+  @override
+  String get quoteKeptByDraft =>
+      'Este presupuesto tiene una factura sin terminar. Se eliminaría con él.';
+
+  @override
+  String get quoteKeptByInvoice =>
+      'Se emitió una factura con este presupuesto. Se queda como está.';
+
+  @override
+  String get quoteKeptByOrder =>
+      'Un pedido hecho con este presupuesto sigue vigente. Cancela primero el pedido.';
+
+  @override
+  String get quoteKeptByPartnerOrder =>
+      'La empresa vinculada aún tiene un pedido de este presupuesto. Primero debe cancelarlo.';
+
+  @override
+  String get quoteKeptByService =>
+      'Un servicio de este presupuesto está en curso o terminado. Cancela primero el servicio o factura el presupuesto.';
+
+  @override
+  String get quoteKeptOpenDeposit => 'Abrir la factura de anticipo';
+
+  @override
+  String get quoteKeptOpenService => 'Abrir el servicio';
+
+  @override
+  String get quoteKeptShowDeliveries => 'Ver las entregas';
+
+  @override
   String quoteLineComesTo(String line, String amount) {
     return '$line = $amount';
   }
@@ -53972,6 +54009,39 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get quoteSetAsideAction => 'Archivar';
+
+  @override
+  String get quoteSetAsideDraftBody =>
+      'Este presupuesto tiene una factura sin terminar. Si archiva el presupuesto, la factura sin terminar se elimina con él.';
+
+  @override
+  String get quoteSetAsideDraftDelete => 'Eliminar y archivar';
+
+  @override
+  String get quoteSetAsideDraftKeep => 'Conservar ambos';
+
+  @override
+  String get quoteSetAsideDraftTitle =>
+      '¿Eliminar también la factura sin terminar?';
+
+  @override
+  String get quoteSetAsideIntro =>
+      'El cliente aceptó este presupuesto, pero no saldrá adelante. Ya no será pedido ni factura. No se puede deshacer.';
+
+  @override
+  String quoteSetAsideOn(String date, String reason) {
+    return 'Archivado el $date: $reason';
+  }
+
+  @override
+  String get quoteSetAsideReason => 'Motivo';
+
+  @override
+  String get quoteSetAsideReasonNeeded =>
+      'Indique el motivo, con 500 caracteres como máximo.';
+
+  @override
   String get quoteSourceEmail => 'Por correo electrónico';
 
   @override
@@ -54008,6 +54078,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get quoteStatusSent => 'Enviado';
+
+  @override
+  String get quoteStatusSetAside => 'Archivado';
 
   @override
   String get quoteTotal => 'Total';
@@ -61552,7 +61625,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomerQuotes =>
-      'cotización, estimación, anticipo, señal, arras, pago a cuenta';
+      'cotización, estimación, anticipo, señal, arras, pago a cuenta, archivar, presupuesto perdido';
 
   @override
   String get searchWordsFunctionDataTakeOn =>

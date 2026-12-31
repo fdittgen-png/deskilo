@@ -7,6 +7,7 @@ import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
 import '../../../core/failure/app_failure.dart';
 import '../domain/customer_quote.dart';
+import 'refusal_facts.dart';
 
 /// Runs [body] and types the server's refusals by code: DKQ02 stale, DKQ03 state, DKQ06 and
 /// DKI01 an incomplete quote (the detail names the facts), DKQ10 switched off,
@@ -28,6 +29,7 @@ Future<T> asQuoteRefusal<T>(
       DkCode.dkq03 || DkCode.dkq05 => QuoteRefusalKind.state,
       DkCode.dkq04 => QuoteRefusalKind.expired,
       DkCode.dkq08 => QuoteRefusalKind.needsReview,
+      DkCode.dkq26 => QuoteRefusalKind.kept,
       DkCode.dkq06 || DkCode.dki01 || DkCode.dkq17 => QuoteRefusalKind.incomplete,
       DkCode.dkq10 => QuoteRefusalKind.featureOff,
       DkCode.dkq13 => QuoteRefusalKind.pricesChanged,
@@ -36,13 +38,20 @@ Future<T> asQuoteRefusal<T>(
     };
     if (kind == null) rethrow;
     final detail = e.details?.toString() ?? '';
+    final facts = kind == QuoteRefusalKind.kept ? refusalFacts(e.details) : null;
+    final kept = QuoteKeptBy.of(facts?.stringOrNull('reason'));
     Error.throwWithStackTrace(
       QuoteRefusal(
         kind,
-        missing: detail.isEmpty || kind == QuoteRefusalKind.needsReview
+        missing: detail.isEmpty || kind == QuoteRefusalKind.needsReview || kind == QuoteRefusalKind.kept
             ? const []
             : detail.split(','),
         detail: kind == QuoteRefusalKind.needsReview ? detail : '',
+        kept: kept,
+        keptId: switch (kept?.idKey) {
+          final key? => facts?.stringOrNull(key),
+          null => null,
+        },
       ),
       st,
     );

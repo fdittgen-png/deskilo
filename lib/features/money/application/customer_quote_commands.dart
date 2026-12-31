@@ -136,6 +136,18 @@ class CustomerQuoteCommands {
   Future<CommandOutcome<void>> cancel(String workspaceId, String quoteId) =>
       _run('quote not cancelled', () => _repository.cancel(workspaceId, quoteId));
 
+  /// Sets an accepted quote aside for [reason]; [dropDrafts] only where the person said that its unfinished invoice goes too.
+  /// A lost answer is asked again by the person: the server answers the same request twice without a second change.
+  Future<CommandOutcome<void>> setAside(
+    String workspaceId,
+    String quoteId, {
+    required String reason,
+    bool dropDrafts = false,
+  }) => _run(
+    'quote not set aside',
+    () => _repository.setAside(workspaceId, quoteId, reason: reason, dropDrafts: dropDrafts),
+  );
+
   Future<CommandOutcome<void>> discardDraft(
     String workspaceId,
     String quoteId,

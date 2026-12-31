@@ -69,6 +69,16 @@ class FakeServiceFulfilmentRepository implements ServiceFulfilmentRepository {
   Future<void>? _seeding;
   var _inSeed = false;
 
+  /// The service opened from the quote [quoteId] that was not cancelled; null without one.
+  Future<String?> openFromQuote(String quoteId) async {
+    await _ready();
+    return _items
+        .where((e) => e.source.key.kind == CommercialSourceKind.quote && e.source.key.id == quoteId)
+        .where((e) => e.state != FulfilmentState.cancelled)
+        .firstOrNull
+        ?.id;
+  }
+
   Future<void> _ready() async {
     final make = seed;
     if (make == null || _inSeed) {

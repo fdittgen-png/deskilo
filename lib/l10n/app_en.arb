@@ -71542,6 +71542,46 @@
   "@quoteIssuerRecordsNote": {
     "description": "customer quotes: the answer and the conversion (#4166)"
   },
+  "quoteKeptByDelivery": "Goods were delivered from this quote. Invoice it, or take the goods back first.",
+  "@quoteKeptByDelivery": {
+    "description": "Shown when an accepted quote cannot be set aside: goods were delivered from it. No placeholders."
+  },
+  "quoteKeptByDeposit": "A deposit was asked on this quote. Write a credit note for the deposit invoice first.",
+  "@quoteKeptByDeposit": {
+    "description": "Shown when an accepted quote cannot be set aside: a deposit was asked or paid on it. No placeholders."
+  },
+  "quoteKeptByDraft": "This quote has an unfinished invoice. It would be deleted with it.",
+  "@quoteKeptByDraft": {
+    "description": "Shown when an accepted quote cannot be set aside: an unfinished invoice of it exists, which can be deleted with it. No placeholders."
+  },
+  "quoteKeptByInvoice": "An invoice was issued from this quote. It stays as it is.",
+  "@quoteKeptByInvoice": {
+    "description": "Shown when an accepted quote cannot be set aside: an invoice was issued from it. No placeholders."
+  },
+  "quoteKeptByOrder": "An order made from this quote still stands. Cancel the order first.",
+  "@quoteKeptByOrder": {
+    "description": "Shown when an accepted quote cannot be set aside: an order made from it stands. No placeholders."
+  },
+  "quoteKeptByPartnerOrder": "The linked business still holds an order from this quote. It has to cancel that order first.",
+  "@quoteKeptByPartnerOrder": {
+    "description": "Shown when an accepted quote cannot be set aside: the linked business holds an order from it. No placeholders."
+  },
+  "quoteKeptByService": "A service from this quote is under way or done. Cancel the service first, or invoice the quote.",
+  "@quoteKeptByService": {
+    "description": "Shown when an accepted quote cannot be set aside: a service from it was begun or done. No placeholders."
+  },
+  "quoteKeptOpenDeposit": "Open the deposit invoice",
+  "@quoteKeptOpenDeposit": {
+    "description": "Button to the invoice of a deposit that keeps a quote from being set aside. No placeholders."
+  },
+  "quoteKeptOpenService": "Open the service",
+  "@quoteKeptOpenService": {
+    "description": "Button to the service that keeps a quote from being set aside. No placeholders."
+  },
+  "quoteKeptShowDeliveries": "See the deliveries",
+  "@quoteKeptShowDeliveries": {
+    "description": "Button to the deliveries that keep a quote from being set aside. No placeholders."
+  },
   "quoteLineComesTo": "{line} = {amount}",
   "@quoteLineComesTo": {
     "description": "#4817 the editor: one line as entered and what it comes to before VAT (the amount arrives formatted)",
@@ -71710,6 +71750,50 @@
       }
     }
   },
+  "quoteSetAsideAction": "Set aside",
+  "@quoteSetAsideAction": {
+    "description": "Button and form title: sets an accepted quote aside, because nothing will come of it. No placeholders."
+  },
+  "quoteSetAsideDraftBody": "This quote has an unfinished invoice. If you set the quote aside, the unfinished invoice is deleted with it.",
+  "@quoteSetAsideDraftBody": {
+    "description": "The question whether the unfinished invoice of a quote is deleted with it. No placeholders."
+  },
+  "quoteSetAsideDraftDelete": "Delete it and set aside",
+  "@quoteSetAsideDraftDelete": {
+    "description": "Answers yes: the unfinished invoice is deleted and the quote set aside. No placeholders."
+  },
+  "quoteSetAsideDraftKeep": "Keep both",
+  "@quoteSetAsideDraftKeep": {
+    "description": "Answers no: the quote and its unfinished invoice stay. No placeholders."
+  },
+  "quoteSetAsideDraftTitle": "Delete the unfinished invoice too?",
+  "@quoteSetAsideDraftTitle": {
+    "description": "Title of the question whether the unfinished invoice of a quote is deleted with it. No placeholders."
+  },
+  "quoteSetAsideIntro": "The customer accepted this quote, but nothing will come of it. It then becomes no order and no invoice. This cannot be undone.",
+  "@quoteSetAsideIntro": {
+    "description": "Explains above the form what setting an accepted quote aside does. No placeholders."
+  },
+  "quoteSetAsideOn": "Set aside on {date}: {reason}",
+  "@quoteSetAsideOn": {
+    "description": "On the page of a quote: when and why it was set aside. {date}: the day; {reason}: the words the business typed.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteSetAsideReason": "Reason",
+  "@quoteSetAsideReason": {
+    "description": "Label of the field for the reason a quote is set aside. No placeholders."
+  },
+  "quoteSetAsideReasonNeeded": "Say why, in at most 500 characters.",
+  "@quoteSetAsideReasonNeeded": {
+    "description": "Shown under the reason when it is empty or longer than 500 characters. No placeholders."
+  },
   "quoteSourceEmail": "By e-mail",
   "@quoteSourceEmail": {
     "description": "customer quotes: the answer and the conversion (#4166)"
@@ -71757,6 +71841,10 @@
   "quoteStatusSent": "Sent",
   "@quoteStatusSent": {
     "description": "customer quotes: the quotes list, editor and detail (#4166)"
+  },
+  "quoteStatusSetAside": "Set aside",
+  "@quoteStatusSetAside": {
+    "description": "The state of an accepted quote the business set aside, in lists and on its page. No placeholders."
   },
   "quoteTotal": "Total",
   "@quoteTotal": {
@@ -80897,7 +80985,7 @@
   "@searchWordsFunctionCustomerItemCodes": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Customers' own codes\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionCustomerQuotes": "estimate, deposit, down payment, prepayment",
+  "searchWordsFunctionCustomerQuotes": "estimate, deposit, down payment, prepayment, set aside, lost quote",
   "@searchWordsFunctionCustomerQuotes": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Customer quotes\"; words a person would type, not a translation"
   },
