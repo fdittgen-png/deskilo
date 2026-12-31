@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- 1563: an order whose price has the VAT in it goes to a linked business of the same server. The seller's order has the price as it was typed
+-- 1564: an order whose price has the VAT in it goes to a linked business of the same server. The seller's order has the price as it was typed
 -- where its VAT rate is the one of the buyer's line, else the price before VAT; both stay equal through every change, delivery and bill.
 begin;
 select plan(31);

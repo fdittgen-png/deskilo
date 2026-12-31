@@ -13,7 +13,7 @@ import 'purchase_order_form.dart';
 
 /// The schema from which a server keeps that the VAT is in the price of an order line: the number of the migration that brought it.
 @visibleForTesting
-const int orderPriceWithVatSince = 1563;
+const int orderPriceWithVatSince = 1564;
 
 /// Whether the server keeps that the VAT is in a price: by its schema, or because [order] has such a price. False while neither is
 /// known: then nothing is asked and nothing is sent.

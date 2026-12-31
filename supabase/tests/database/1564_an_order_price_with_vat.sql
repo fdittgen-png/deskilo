@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- 1563: the price of a line of a purchase order may have the VAT in it. The line keeps the price as typed, its amount before VAT is the one
+-- 1564: the price of a line of a purchase order may have the VAT in it. The line keeps the price as typed, its amount before VAT is the one
 -- an invoice line of that price has, and a supplier's bill of the same amount with VAT agrees with the order.
 begin;
 select plan(22);

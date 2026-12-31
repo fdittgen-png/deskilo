@@ -81,7 +81,8 @@ class PurchaseOrderPrint {
       ),
       issued: (on: ref.read(clockProvider).now(), by: letterhead.name, chargesVat: ref.read(businessChargesVatProvider)),
       contactName: contact?.name ?? '',
-      letterhead: letterhead.data,    );
+      letterhead: letterhead.data,
+    );
     return (
       letter: prepareLetter(
         context,
