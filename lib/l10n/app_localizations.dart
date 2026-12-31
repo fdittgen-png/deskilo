@@ -81619,12 +81619,6 @@ abstract class AppLocalizations {
   /// **'Set aside'**
   String get quoteSetAsideAction;
 
-  /// On the page of a quote: why it was set aside. {reason}: the words the business typed.
-  ///
-  /// In en, this message translates to:
-  /// **'Reason: {reason}'**
-  String quoteSetAsideBecause(String reason);
-
   /// The question whether the unfinished invoice of a quote is deleted with it. No placeholders.
   ///
   /// In en, this message translates to:
@@ -81655,11 +81649,11 @@ abstract class AppLocalizations {
   /// **'The customer accepted this quote, but nothing will come of it. It then becomes no order and no invoice. This cannot be undone.'**
   String get quoteSetAsideIntro;
 
-  /// On the page of a quote: when it was set aside. {date}: the day.
+  /// On the page of a quote: when and why it was set aside. {date}: the day; {reason}: the words the business typed.
   ///
   /// In en, this message translates to:
-  /// **'Set aside on {date}'**
-  String quoteSetAsideOn(String date);
+  /// **'Set aside on {date}: {reason}'**
+  String quoteSetAsideOn(String date, String reason);
 
   /// Label of the field for the reason a quote is set aside. No placeholders.
   ///

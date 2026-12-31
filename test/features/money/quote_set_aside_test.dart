@@ -10,7 +10,6 @@ import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/ui/kit/status_chip.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
-import 'package:deskilo/features/money/domain/quote_kept_by.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/presentation/quotes/quote_text.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quote_screen.dart';
@@ -168,7 +167,7 @@ void main() {
       expect(find.widgetWithText(StatusChip, _en.quoteStatusSetAside), findsOneWidget);
       expect(find.widgetWithText(StatusChip, _en.quoteStatusCancelled), findsNothing);
       expect(find.byKey(const ValueKey('quote-set-aside-on')), findsOneWidget);
-      expect(find.text(_en.quoteSetAsideBecause('The customer moved away')), findsOneWidget);
+      expect(find.textContaining('The customer moved away'), findsOneWidget);
       for (final gone in ['quote-make-order', 'quote-convert', 'quote-ask-deposit', 'quote-set-aside', 'quote-more']) {
         expect(find.byKey(ValueKey(gone)), findsNothing, reason: gone);
       }

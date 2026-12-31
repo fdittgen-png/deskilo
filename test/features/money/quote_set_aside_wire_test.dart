@@ -9,7 +9,6 @@ import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/money/application/customer_quote_commands.dart';
 import 'package:deskilo/features/money/data/supabase_customer_quote_repository.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
-import 'package:deskilo/features/money/domain/quote_kept_by.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';

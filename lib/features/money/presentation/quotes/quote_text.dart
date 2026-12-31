@@ -16,7 +16,6 @@ import '../../application/receivables.dart' show InvoiceStatusKind;
 import '../../domain/billing_customer.dart';
 import '../../domain/customer_quote.dart';
 import '../../domain/order_next_step.dart';
-import '../../domain/quote_kept_by.dart';
 import '../../domain/standalone_invoice.dart'
     show StandaloneLine, lineUnitComposerHour, lineUnitDay, lineUnitFlatRate, lineUnitHalfDay, lineUnitHour, lineUnitJob, lineUnitMonth, lineUnitPiece, lineUnitWeek, lineUnitYear;
 import '../invoicing/invoicing_words.dart' show statusToneOf;

@@ -7,7 +7,6 @@ import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
 import '../../../core/failure/app_failure.dart';
 import '../domain/customer_quote.dart';
-import '../domain/quote_kept_by.dart';
 import 'refusal_facts.dart';
 
 /// Runs [body] and types the server's refusals by code: DKQ02 stale, DKQ03 state, DKQ06 and

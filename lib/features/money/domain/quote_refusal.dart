@@ -4,6 +4,8 @@
 import '../../../core/failure/app_failure.dart';
 import 'quote_kept_by.dart';
 
+export 'quote_kept_by.dart';
+
 /// What the server refused, by its own code (DKQ01-DKQ10, DKN01, DKI01...).
 enum QuoteRefusalKind {
   /// DKQ26: something made from an accepted quote still stands; the detail names it.

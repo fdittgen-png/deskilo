@@ -53992,11 +53992,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get quoteSetAsideAction => 'Accantona';
 
   @override
-  String quoteSetAsideBecause(String reason) {
-    return 'Motivo: $reason';
-  }
-
-  @override
   String get quoteSetAsideDraftBody =>
       'Questo preventivo ha una fattura non finita. Se si accantona il preventivo, la fattura non finita viene eliminata con esso.';
 
@@ -54015,8 +54010,8 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il cliente ha accettato questo preventivo, ma non avrà seguito. Non diventerà né ordine né fattura. L’operazione non si può annullare.';
 
   @override
-  String quoteSetAsideOn(String date) {
-    return 'Accantonato il $date';
+  String quoteSetAsideOn(String date, String reason) {
+    return 'Accantonato il $date: $reason';
   }
 
   @override

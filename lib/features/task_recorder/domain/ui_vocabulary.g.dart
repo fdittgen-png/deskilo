@@ -5995,7 +5995,6 @@ const Set<String> uiKeys = {
   'quote-send-question',
   'quote-sent-as',
   'quote-set-aside',
-  'quote-set-aside-because',
   'quote-set-aside-draft',
   'quote-set-aside-draft-no',
   'quote-set-aside-draft-yes',

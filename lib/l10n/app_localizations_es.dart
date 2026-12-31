@@ -53895,11 +53895,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get quoteSetAsideAction => 'Archivar';
 
   @override
-  String quoteSetAsideBecause(String reason) {
-    return 'Motivo: $reason';
-  }
-
-  @override
   String get quoteSetAsideDraftBody =>
       'Este presupuesto tiene una factura sin terminar. Si archiva el presupuesto, la factura sin terminar se elimina con él.';
 
@@ -53918,8 +53913,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'El cliente aceptó este presupuesto, pero no saldrá adelante. Ya no será pedido ni factura. No se puede deshacer.';
 
   @override
-  String quoteSetAsideOn(String date) {
-    return 'Archivado el $date';
+  String quoteSetAsideOn(String date, String reason) {
+    return 'Archivado el $date: $reason';
   }
 
   @override

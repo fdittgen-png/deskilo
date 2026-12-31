@@ -4,7 +4,6 @@
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/money/data/quote_refusals.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
-import 'package:deskilo/features/money/domain/quote_kept_by.dart';
 import 'package:deskilo/features/money/presentation/quotes/quote_text.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter_test/flutter_test.dart';

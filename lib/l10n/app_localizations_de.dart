@@ -54073,11 +54073,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quoteSetAsideAction => 'Zurücklegen';
 
   @override
-  String quoteSetAsideBecause(String reason) {
-    return 'Grund: $reason';
-  }
-
-  @override
   String get quoteSetAsideDraftBody =>
       'Zu diesem Angebot gibt es eine unfertige Rechnung. Wenn Sie das Angebot zurücklegen, wird die unfertige Rechnung mit gelöscht.';
 
@@ -54095,8 +54090,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Kunde hat dieses Angebot angenommen, aber es wird nichts daraus. Es wird dann weder Auftrag noch Rechnung. Das lässt sich nicht rückgängig machen.';
 
   @override
-  String quoteSetAsideOn(String date) {
-    return 'Zurückgelegt am $date';
+  String quoteSetAsideOn(String date, String reason) {
+    return 'Zurückgelegt am $date: $reason';
   }
 
   @override

@@ -53551,11 +53551,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quoteSetAsideAction => 'Set aside';
 
   @override
-  String quoteSetAsideBecause(String reason) {
-    return 'Reason: $reason';
-  }
-
-  @override
   String get quoteSetAsideDraftBody =>
       'This quote has an unfinished invoice. If you set the quote aside, the unfinished invoice is deleted with it.';
 
@@ -53573,8 +53568,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'The customer accepted this quote, but nothing will come of it. It then becomes no order and no invoice. This cannot be undone.';
 
   @override
-  String quoteSetAsideOn(String date) {
-    return 'Set aside on $date';
+  String quoteSetAsideOn(String date, String reason) {
+    return 'Set aside on $date: $reason';
   }
 
   @override

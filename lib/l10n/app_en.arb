@@ -71592,15 +71592,6 @@
   "@quoteSetAsideAction": {
     "description": "Button and form title: sets an accepted quote aside, because nothing will come of it. No placeholders."
   },
-  "quoteSetAsideBecause": "Reason: {reason}",
-  "@quoteSetAsideBecause": {
-    "description": "On the page of a quote: why it was set aside. {reason}: the words the business typed.",
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
   "quoteSetAsideDraftBody": "This quote has an unfinished invoice. If you set the quote aside, the unfinished invoice is deleted with it.",
   "@quoteSetAsideDraftBody": {
     "description": "The question whether the unfinished invoice of a quote is deleted with it. No placeholders."
@@ -71621,11 +71612,14 @@
   "@quoteSetAsideIntro": {
     "description": "Explains above the form what setting an accepted quote aside does. No placeholders."
   },
-  "quoteSetAsideOn": "Set aside on {date}",
+  "quoteSetAsideOn": "Set aside on {date}: {reason}",
   "@quoteSetAsideOn": {
-    "description": "On the page of a quote: when it was set aside. {date}: the day.",
+    "description": "On the page of a quote: when and why it was set aside. {date}: the day; {reason}: the words the business typed.",
     "placeholders": {
       "date": {
+        "type": "String"
+      },
+      "reason": {
         "type": "String"
       }
     }

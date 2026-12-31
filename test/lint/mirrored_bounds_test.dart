@@ -103,6 +103,7 @@ const _mirrors = <Mirror>[
   Mirror('TextLimits.lotCode (0747)', _text, 'lotCode', r"lot_code text not null default '' check \(char_length\(lot_code\) <= (\d+)\)", migration: '0747'),
   Mirror('TextLimits.dunningHoldNote (0331)', _text, 'dunningHoldNote', r"note text not null default '' check \(char_length\(note\) <= (\d+)\)", migration: '0331'),
   Mirror('TextLimits.refundNote (0181)', _text, 'refundNote', r"'note', left\(coalesce\(p_note, ''\), (\d+)\)", migration: '0181'),
+  Mirror('TextLimits.quoteSetAsideReason (1564)', _text, 'quoteSetAsideReason', r'char_length\(set_aside_reason\) between 1 and (\d+)', migration: '1564'),
   Mirror('TextLimits.salesOrderCancelReason (1115)', _text, 'salesOrderCancelReason', r"cancel_reason text not null default '' check \(char_length\(cancel_reason\) <= (\d+)\)", migration: '1115'),
   Mirror('TextLimits.writeOffReason (0144)', _text, 'writeOffReason', r"'reason', left\(coalesce\(p_reason, ''\), (\d+)\)", migration: '0144'),
   Mirror('TextLimits.vatExemptionReason (0182)', _text, 'vatExemptionReason', r"vat_exemption_reason = left\(coalesce\(p_reason, ''\), (\d+)\)", migration: '0182'),

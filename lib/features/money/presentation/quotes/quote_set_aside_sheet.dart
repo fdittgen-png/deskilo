@@ -13,10 +13,12 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/customer_quote.dart';
-import '../../domain/quote_kept_by.dart';
 import '../../providers/customer_quote_providers.dart';
 import '../screens/money_view_data.dart';
 import 'quote_text.dart';
+
+/// The one field of the form.
+const _reason = 'reason';
 
 /// Asks why the accepted quote [quoteId] is set aside and sets it aside. When something made from it stands in the way, the
 /// form says so and its button leads there; deliveries stand on the quote's own page, where [showDeliveries] goes to them.
@@ -27,6 +29,7 @@ Future<void> showQuoteSetAside(
   required VoidCallback showDeliveries,
 }) async {
   final l10n = context.l10n;
+  final router = GoRouter.of(context);
   final reason = FormControllers();
   QuoteRefusal? refused;
   VoidCallback? leave;
@@ -35,7 +38,7 @@ Future<void> showQuoteSetAside(
     Future<String?> send({bool dropDrafts = false}) async {
       final outcome = await ref
           .read(customerQuoteCommandProvider)
-          .setAside(workspaceId, quoteId, reason: reason.values['reason']!, dropDrafts: dropDrafts);
+          .setAside(workspaceId, quoteId, reason: reason.values[_reason]!, dropDrafts: dropDrafts);
       // also after a refusal: what stands in the way may be new to the page
       ref
         ..invalidate(customerQuotesProvider(workspaceId))
@@ -61,9 +64,9 @@ Future<void> showQuoteSetAside(
       submitLabel: l10n.quoteSetAsideAction,
       submitKey: const ValueKey('quote-set-aside-submit'),
       onDispose: reason.dispose,
-      validate: () => _reasonErrors(l10n, reason.values['reason']!),
-      refusedFields: () => refused?.missing.contains('reason') ?? false
-          ? {'reason': l10n.quoteSetAsideReasonNeeded}
+      validate: () => _reasonErrors(l10n, reason.values[_reason]!),
+      refusedFields: () => refused?.missing.contains(_reason) ?? false
+          ? {_reason: l10n.quoteSetAsideReasonNeeded}
           : const {},
       onSubmit: send,
       remedy: () {
@@ -74,7 +77,7 @@ Future<void> showQuoteSetAside(
           key: const ValueKey('quote-set-aside-way'),
           run: () async {
             final address = way.address;
-            leave = address == null ? showDeliveries : () => context.go(address);
+            leave = address == null ? showDeliveries : () => router.go(address);
             Navigator.of(ref.context).pop(false);
             return null;
           },
@@ -85,8 +88,8 @@ Future<void> showQuoteSetAside(
         const FormGap(),
         AppTextField(
           key: const ValueKey('quote-set-aside-reason'),
-          controller: reason['reason'],
-          fieldKey: 'reason',
+          controller: reason[_reason],
+          fieldKey: _reason,
           label: l10n.quoteSetAsideReason,
           maxLength: TextLimits.quoteSetAsideReason,
         ),
@@ -99,7 +102,7 @@ Future<void> showQuoteSetAside(
 /// What is wrong with the reason, checked as the server does: 1 to 500 characters.
 FieldErrors _reasonErrors(AppLocalizations l10n, String reason) =>
     reason.isEmpty || reason.runes.length > TextLimits.quoteSetAsideReason
-    ? {'reason': l10n.quoteSetAsideReasonNeeded}
+    ? {_reason: l10n.quoteSetAsideReasonNeeded}
     : const {};
 
 /// Where to look at what [refused] names: the words of its button and the address of the page, null for the quote's own.

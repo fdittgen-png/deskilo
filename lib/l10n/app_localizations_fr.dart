@@ -54132,11 +54132,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get quoteSetAsideAction => 'Classer sans suite';
 
   @override
-  String quoteSetAsideBecause(String reason) {
-    return 'Motif : $reason';
-  }
-
-  @override
   String get quoteSetAsideDraftBody =>
       'Ce devis a une facture inachevée. Si vous classez le devis sans suite, la facture inachevée est supprimée avec lui.';
 
@@ -54155,8 +54150,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le client a accepté ce devis, mais il n’aura pas de suite. Il ne donnera alors ni commande ni facture. Cette action est définitive.';
 
   @override
-  String quoteSetAsideOn(String date) {
-    return 'Classé sans suite le $date';
+  String quoteSetAsideOn(String date, String reason) {
+    return 'Classé sans suite le $date : $reason';
   }
 
   @override
