@@ -57,19 +57,19 @@ const _withoutRequestId = <String, String>{
   'request_invoice_issue': _toDo,
   'request_invoice_void': _toDo,
   'request_invoice_writeoff': _refusedByState, // an invoice already cancelled or mapped is refused
-  'request_payment_term_profile_change': _toDo,
-  'request_payment_terms_change': _toDo,
+  'request_payment_term_profile_change': _refusedByState, // the request before it expires, so one waits
+  'request_payment_terms_change': _refusedByState, // the request before it expires, so one waits
   'request_quota_extension': _toDo,
   'request_refund': _toDo,
-  'request_reservation_deletion': _toDo,
+  'request_reservation_deletion': _refusedByState, // the request before it expires, so one waits
   'request_role_change': _toDo,
   'request_subscription_change': _toDo,
   'request_usage_correction': _refusedByState, // a correction already requested is refused
   'request_usage_record_delete': _toDo,
   'respond_to_event': _refusedByState, // an event already decided is refused
-  'supplier_party_link_v1': _toDo,
-  'supplier_party_unlink_v1': _toDo,
-  'sweep_payment_reminders': _toDo,
+  'supplier_party_link_v1': _refusedByState, // a link that stands changes nothing
+  'supplier_party_unlink_v1': _refusedByState, // a supplier without a link changes nothing
+  'sweep_payment_reminders': _refusedByState, // a level already sent is not sent again
 };
 
 final _rpcCall = RegExp(r"\.rpc(?:<[^>]*>)?\(\s*'([a-z0-9_]+)'");
