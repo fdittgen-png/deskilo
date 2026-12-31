@@ -105,7 +105,8 @@ select public.use_catalogue_put_holding(pg_temp.ws(), pg_temp.me(),
   (select e.product_id from public.session_entitlements e
     where e.legacy ->> 'table' = 'member_credits' and e.legacy ->> 'id' = pg_temp.carnet('Lasting')),
   '{"table": "p2b_probe", "id": "granted"}'::jsonb, 1,
-  -- from the first day of that month on: later than the carnets on every day of the year, so they go first
+  -- from the first of that month: on the last day of a month the carnets start on the day before it, and with one start for both
+  -- chance would say which is spent first
   current_setting('deskilo.uc.base')::date, null);
 select pg_temp.act_as('00000000-0000-4000-8000-000000004718');
 select pg_temp.book(5), pg_temp.book(6), pg_temp.book(7), pg_temp.book(8);

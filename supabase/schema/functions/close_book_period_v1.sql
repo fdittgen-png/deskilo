@@ -12,14 +12,16 @@ declare
 begin
   v_me := public.book_actor(p_workspace_id, true);
   perform pg_advisory_xact_lock(hashtext('book-periods:' || p_workspace_id));
-  if p_from is null or p_to is null or p_to < p_from then raise exception 'the period ends before it starts'; end if;
-  if p_to > public.book_local_day(p_workspace_id, public.business_now(p_workspace_id)) then
-    raise exception 'a period that has not ended cannot be closed';
+  if p_from is null or p_to is null or p_to < p_from then
+    perform public.refuse('DKB09', '{"reason": "backwards"}'::jsonb, 'the period ends before it starts');
+  end if;
+  if p_to >= public.workspace_today(p_workspace_id) then
+    perform public.refuse('DKB09', jsonb_build_object('reason', 'not_over', 'from', p_to + 1), 'a period that has not ended cannot be closed');
   end if;
   if exists (select 1 from public.book_periods x
               where x.workspace_id = p_workspace_id and x.reopened_at is null
                 and daterange(x.period_from, x.period_to, '[]') && daterange(p_from, p_to, '[]')) then
-    raise exception 'part of this period is already closed';
+    perform public.refuse('DKB09', '{"reason": "overlap"}'::jsonb, 'part of this period is already closed');
   end if;
   insert into public.book_periods (workspace_id, period_from, period_to, reason, closed_by_member_id)
   values (p_workspace_id, p_from, p_to, 'owner', v_me) returning * into p;

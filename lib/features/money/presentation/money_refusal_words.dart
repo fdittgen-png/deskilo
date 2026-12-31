@@ -3,13 +3,16 @@
 // #4413 -- the bank statement codes (0603, 0650, 0657, 0660) and the
 // accounting connection codes (#2370) with their words, registered with the
 // core table (lib/core/trace/feature_refusals.dart) at start.
+
 import '../../../core/codes/dk_code.dart';
+import '../../../core/i18n/app_format.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/bank/bank_recorded_for_from_json.dart';
 import '../domain/bank/supplier_refund_refusal_from_json.dart';
 import '../domain/bank/till_cards_refusal_from_json.dart';
 import '../domain/bank/till_deposit_refusal_from_json.dart';
+import '../domain/book_period_refusal_from_json.dart';
 import '../domain/purchase_match.dart';
 import '../domain/purchase_refusal_from_json.dart';
 import 'own_decision_words.dart';
@@ -20,6 +23,7 @@ void registerMoneyRefusals() {
   FeatureRefusals.register(_supplierRefundWords);
   FeatureRefusals.register(_tillDepositWords);
   FeatureRefusals.register(_tillCardsWords);
+  FeatureRefusals.register(_bookPeriodWords);
   FeatureRefusals.register(_moneyWords, filmed: _filmedMoneyWords);
   FeatureRefusals.register(_receivingWords);
 }
@@ -84,6 +88,18 @@ String _boundMatchWords(AppLocalizations l10n, String? details) => switch (bankR
   null => l10n.refusalBankMatchBeyondLink,
   '' => l10n.refusalBankRecordedForOther,
   final customer => l10n.refusalBankRecordedFor(customer),
+};
+
+/// Why a period of the books was not closed, or a return whose filing would close one not filed, and from which day it can
+/// be; null for every other code.
+String? _bookPeriodWords(AppLocalizations l10n, String code, String? details) => switch (code == DkCode.dkb09 ? bookPeriodRefusalFromJson(details) : null) {
+  null when code != DkCode.dkb09 => null,
+  (:final from?, overlap: _, :final ofReturn) => switch (AppFormat(locale: l10n.localeName, currencyCode: '').dates(DateShape.date).format(from)) {
+    final day when ofReturn => l10n.refusalBookPeriodReturnNotOver(day),
+    final day => l10n.refusalBookPeriodNotOver(day),
+  },
+  (from: null, overlap: true, ofReturn: _) => l10n.refusalBookPeriodOverlap,
+  _ => l10n.bookPeriodsRefused,
 };
 
 String? _moneyWords(AppLocalizations l10n, String code, String? details) =>

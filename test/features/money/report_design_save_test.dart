@@ -134,13 +134,16 @@ void main() {
     expect(money.pdfTemplate.hasBands, isFalse);
   });
 
-  testWidgets('two people change the same document: the later one wins, and nothing else is lost', (tester) async {
+  testWidgets('two people change the same document: the second is asked, and nothing else is lost', (tester) async {
     await pump(tester, template: const InvoicePdfTemplate(header: 'Before', texts: {'a': '1', 'b': '2'}));
     await type(tester, 'Mine');
     // this page does not hear of it
     money.pdfTemplate = money.pdfTemplate.copyWith(
         invoice: const ReportBands(header: 'Theirs'), statement: const ReportBands(body: 'S'), texts: {'a': '9'});
     await tap(tester, 'invoice-template-save');
+    expect(money.pdfTemplate.header, 'Theirs');
+    await tap(tester, 'design-moved-mine-design::invoice');
+    await tap(tester, 'design-moved-submit');
 
     expect(money.pdfTemplate.header, 'Mine');
     expect(money.pdfTemplate.statement.body, 'S');
@@ -278,14 +281,16 @@ void main() {
 
   test('the look of the invoice goes over what is stored now', () async {
     money = _Money()..pdfTemplate = const InvoicePdfTemplate(header: 'Old', statement: ReportBands(body: 'S'));
-    await SaveInvoiceLook(SaveDesigns(money.reportTemplates)).apply('ws-1', const ReportBands(header: 'Look'));
+    await SaveInvoiceLook(SaveDesigns(money.reportTemplates))
+        .apply('ws-1', const ReportBands(header: 'Look'), opened: const InvoicePdfTemplate(header: 'Old'));
     expect(money.pdfTemplate.header, 'Look');
     expect(money.pdfTemplate.statement.body, 'S');
   });
 
   test('a change that changes nothing writes nothing', () async {
     money = _Money();
-    await SaveDesigns(money.reportTemplates)('ws-1', (stored) => stored);
+    await SaveDesigns(money.reportTemplates)(
+        'ws-1', DesignEdit(opened: money.pdfTemplate, parts: {SaveInvoiceLook.invoice}, change: (stored) => stored));
     expect(money.reportTemplates.writes, 0);
   });
 }

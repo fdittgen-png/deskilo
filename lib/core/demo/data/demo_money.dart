@@ -20,6 +20,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 
+import '../../failure/saved_as_seen.dart' show ChangeNotes;
 import '../../time/calendar_days.dart';
 import '../demo_names.dart';
 import '../demo_space_ids.dart';
@@ -291,6 +292,9 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
 
   /// #454 — per-workspace invoice-PDF template.
   InvoicePdfTemplate pdfTemplate = InvoicePdfTemplate.empty;
+
+  /// Who changed which part of [pdfTemplate] and when, by the id of the part, as far as it is known.
+  final ChangeNotes designNotes = {};
 
   /// #472 — per-workspace dunning policy.
   DunningRules dunningRules = DunningRules.defaults;

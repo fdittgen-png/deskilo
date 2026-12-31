@@ -7,6 +7,8 @@ import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_house_reveal.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
+import 'package:deskilo/features/money/application/save_designs.dart';
+import 'package:deskilo/features/money/application/save_invoice_look.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
@@ -90,6 +92,8 @@ final Map<WorkspaceFeature, Map<String, _Act>> _refused = {
   WorkspaceFeature.invoicePdfTemplate: {
     'set_invoice_pdf_template with new words': _done((d) => d.money.reportTemplates.setInvoicePdfTemplate(
         'ws-1', d.money.pdfTemplate.copyWith(invoice: const ReportBands(header: 'Words nobody stored')))),
+    'set_invoice_pdf_template_v2 with new words': _done((d) => SaveInvoiceLook(SaveDesigns(d.money.reportTemplates))
+        .apply('ws-1', const ReportBands(header: 'Words nobody stored'), opened: d.money.pdfTemplate)),
   },
   WorkspaceFeature.einvoiceCustomerDelivery: {
     'set_einvoice_credentials with the customers\' service': _done(
