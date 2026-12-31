@@ -7,12 +7,14 @@
 //   node --test tool/web/versioned_build_test.mjs
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
-import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {test} from 'node:test';
 import vm from 'node:vm';
+import {gunzipSync} from 'node:zlib';
 
 const script = fileURLToPath(new URL('./versioned_build.mjs', import.meta.url));
 const sha = '15ea3c2c99' + 'a'.repeat(30);
@@ -115,6 +117,49 @@ test('the loader is given whole addresses under the base of the page', () => wit
   assert.equal(config.canvasKitBaseUrl, `https://example.org/deskilo/b/${sha}/canvaskit/`);
   assert.equal(settings(dir, 'http://127.0.0.1:8080/').assetBase, `http://127.0.0.1:8080/b/${sha}/`);
 }));
+
+test('the start file says how large the files of the start are, unpacked, before the loader begins', () =>
+  withBuild({'canvaskit/chromium/canvaskit.js': 'small engine', 'canvaskit/chromium/canvaskit.wasm': 'small'}, (dir) => {
+    assert.equal(run(dir).status, 0);
+    let sizes;
+    const flutter = {loader: {load: () => { sizes = flutter.deskiloSizes; }}};
+    vm.runInNewContext(readFileSync(join(dir, 'flutter_bootstrap.js'), 'utf8'),
+      {_flutter: flutter, document: {baseURI: 'https://example.org/'}, URL});
+    assert.deepEqual({...sizes}, {
+      'main.dart.js': 3, 'canvaskit/canvaskit.js': 6, 'canvaskit/canvaskit.wasm': 12,
+      'canvaskit/chromium/canvaskit.js': 12, 'canvaskit/chromium/canvaskit.wasm': 5,
+    });
+  }));
+
+/// What the build of this repository has beside the plain one: a start file that waits for what arrives, and a policy.
+const counting = {
+  'flutter_bootstrap.js': bootstrap.replace('_flutter.loader.load();', 'window.deskiloBootStatus?.page?.follow(_flutter);\n_flutter.loader.load();'),
+  'index.html': `<base href="/deskilo/"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'">`,
+};
+
+test('the program also lies there in packed pieces that make it whole, and the page may run just this text', () => {
+  const program = 'x'.repeat(1 << 20) + 'y'.repeat((1 << 20) + 7);
+  withBuild({...counting, 'main.dart.js': program}, (dir) => {
+    const r = run(dir);
+    assert.equal(r.status, 0, r.stderr);
+    const pieces = join(dir, 'b', sha, 'main.dart.js.pieces');
+    assert.deepEqual(readdirSync(pieces).sort(), ['0.bin', '1.bin', '2.bin']);
+    assert.equal([0, 1, 2].map((n) => gunzipSync(readFileSync(join(pieces, `${n}.bin`))).toString()).join('') === program, true);
+    assert.match(readFileSync(join(dir, 'flutter_bootstrap.js'), 'utf8'), /_flutter\.deskiloPiece = 1048576;/);
+    const sum = createHash('sha256').update(program).digest('base64');
+    assert.ok(readFileSync(join(dir, 'index.html'), 'utf8').includes(`script-src 'self' 'wasm-unsafe-eval' 'sha256-${sum}'; style-src 'self'`));
+  });
+});
+
+test('a build of an earlier commit gets no pieces and keeps its page', () => withBuild({}, (dir) => {
+  assert.equal(run(dir).status, 0);
+  assert.equal(existsSync(join(dir, 'b', sha, 'main.dart.js.pieces')), false);
+  assert.match(readFileSync(join(dir, 'flutter_bootstrap.js'), 'utf8'), /_flutter\.deskiloPiece = 0;/);
+}));
+
+test('it stops when the page does not say which scripts it runs', () => {
+  stops({...counting, 'index.html': plain['index.html']}, /script-src 'self' 'wasm-unsafe-eval' exactly once in index\.html/);
+});
 
 test('it stops when the call of the loader is not there exactly once', () => {
   stops({'flutter_bootstrap.js': bootstrap.replace('_flutter.loader.load();', '')}, /_flutter\.loader\.load\(\).*found it 0 times/);
