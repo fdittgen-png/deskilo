@@ -161,4 +161,4 @@ final class VatRegisterFilesProvider
   }
 }
 
-String _$vatRegisterFilesHash() => r'5ca3729130bfe0244dd62a9f62ec2ab8fd9ed1ad';
+String _$vatRegisterFilesHash() => r'53244310eb242434be58d158607a0af8296d35eb';

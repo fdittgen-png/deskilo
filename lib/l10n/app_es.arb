@@ -41817,6 +41817,9 @@
   "@vatRegisterEsSii": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterEsSii"
   },
+  "vatRegisterItCorrispettivi": "Ventas de la caja por día (CSV)",
+  "vatRegisterItCorrispettiviEmpty": "La caja no ha vendido nada en este periodo.",
+  "vatRegisterItCorrispettiviNote": "Las ventas de la caja para sus libros y para compararlas con lo que la caja ha transmitido. Su asesor le dirá si su empresa todavía tiene que llevar un registro así.",
   "vatRegisterItRegistro": "Registro de facturas emitidas (CSV)",
   "@vatRegisterItRegistro": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterItRegistro"
@@ -41825,6 +41828,9 @@
   "@vatRegisterNif": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterNif"
   },
+  "vatRegisterNotInFile": "No está en este archivo",
+  "vatRegisterTillOffUnread": "La caja está desactivada y no se ha podido leer si vendió algo en este periodo. Si fue así, esas ventas faltan en este archivo.",
+  "vatRegisterTillUnread": "No se ha guardado el archivo: no se han podido leer las ventas de la caja y, sin ellas, no coincidiría con la declaración. Inténtelo de nuevo.",
   "vatReportByRate": "Totales por tipo",
   "@vatReportByRate": {
     "description": "#878 VAT review / report: vatReportByRate"

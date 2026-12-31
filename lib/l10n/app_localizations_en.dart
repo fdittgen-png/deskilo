@@ -84156,11 +84156,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vatRegisterEsSii => 'SII: issued invoices (XML)';
 
   @override
+  String get vatRegisterItCorrispettivi => 'Takings of the till by day (CSV)';
+
+  @override
+  String get vatRegisterItCorrispettiviEmpty =>
+      'The till sold nothing in this period.';
+
+  @override
+  String get vatRegisterItCorrispettiviNote =>
+      'The takings of the till for your books, to compare with what the till transmitted. Whether your business still has to keep such a register, your adviser can tell you.';
+
+  @override
   String get vatRegisterItRegistro => 'Register of issued invoices (CSV)';
 
   @override
   String get vatRegisterNif =>
       'Enter the NIF of the workspace as its VAT number (nine characters, ES first if you like): the file names it.';
+
+  @override
+  String get vatRegisterNotInFile => 'Not in this file';
+
+  @override
+  String get vatRegisterTillOffUnread =>
+      'The till is switched off, and it could not be read whether it sold anything in this period. If it did, those sales are missing from this file.';
+
+  @override
+  String get vatRegisterTillUnread =>
+      'The file was not saved: the sales at the till could not be read, and without them it would not match the return. Try again.';
 
   @override
   String get vatReportByRate => 'Totals per rate';

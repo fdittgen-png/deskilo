@@ -45,6 +45,8 @@ EsOperation esOperationOf(String category, String buyerCountry, {SupplyNature na
         exemption: '',
         key: '01',
       ),
+      // the word of the return for a reverse charge at home: a sale at the till names no buyer who could tell it from one abroad
+      'domestic_reverse' => (qualification: 'S2', exemption: '', key: '01'),
       // exempt under art. 20 (interior operations)
       'E' => (qualification: '', exemption: 'E1', key: '01'),
       // an export, exempt under art. 21
@@ -70,7 +72,20 @@ List<RegisterDocument> registerDocuments(
 }) => [
   for (final i in invoices)
     if (!i.voided && !i.periodDay.isBefore(from) && i.periodDay.isBefore(to)) i,
-]..sort((a, b) => a.issuedAt.compareTo(b.issuedAt));
+].._sortByDay();
+
+extension on List<RegisterDocument> {
+  /// Sorts by the day of issue. The receipts of one day keep the order they came in, which is that of their numbers; a sort by
+  /// the day alone may mix them.
+  void _sortByDay() {
+    if (every((d) => d.receipts == null)) return sort((a, b) => a.issuedAt.compareTo(b.issuedAt));
+    final place = {for (final (i, d) in indexed) d: i};
+    sort((a, b) {
+      final byDay = a.issuedAt.compareTo(b.issuedAt);
+      return byDay != 0 ? byDay : place[a]!.compareTo(place[b]!);
+    });
+  }
+}
 
 /// How the buyer of [invoice] is identified: the AEAT's type (blank for a
 /// Spanish NIF, 02 an EU VAT number, 06 another document), its country and
@@ -97,8 +112,13 @@ List<RegisterDocument> registerDocuments(
   return (type: '06', country: country, id: raw);
 }
 
-/// The name of [invoice]'s buyer: the company, else the person.
+/// What stands for the buyer of a simplified invoice that names nobody, whose tax number then stays empty: the design of the
+/// AEAT for the libros registro (LSIJ), under the column "Nombre Destinatario".
+const esFinalConsumer = 'VENTAS A CONSUMIDOR FINAL';
+
+/// The name of [invoice]'s buyer: the company, else the person; the receipts of a till name nobody.
 String buyerNameOf(RegisterDocument invoice) {
+  if (invoice.receipts != null) return esFinalConsumer;
   final buyer = invoice.buyerParty;
   if (buyer == null) return invoice.memberName;
   return buyer.company.isNotEmpty ? buyer.company : buyer.name;
@@ -106,11 +126,16 @@ String buyerNameOf(RegisterDocument invoice) {
 
 /// The tipo de factura (validation 9): F1 with an identified buyer, F2
 /// without; a credit note takes its rectification reason (R1-R4, R5 when
-/// the buyer is not identified), R4 ("resto") where none was frozen.
+/// the buyer is not identified), R4 ("resto") where none was frozen. The
+/// receipts of a till are simplified invoices: F4 for a run of them, F2 for
+/// one, R5 for a correction.
 String esInvoiceTypeOf(
   RegisterDocument invoice, {
   required RegisterContext context,
 }) {
+  if (invoice.receipts case final receipts?) {
+    return receipts.isCorrection ? 'R5' : (receipts.count > 1 ? 'F4' : 'F2');
+  }
   final identified = esBuyerIdOf(invoice, context: context).id.isNotEmpty;
   if (!invoice.isCreditNote) return identified ? 'F1' : 'F2';
   if (!identified) return 'R5';
@@ -249,7 +274,8 @@ List<Object?> _line(
     if (invoice.operationOn case final on?) dmy(on) else null,
     null, // serie: the number carries it
     invoice.number,
-    null,
+    // the last number of a run, for the numbers of a summary entry
+    if (invoice.receipts case final receipts? when receipts.count > 1) receipts.last else null,
     buyer.type,
     buyer.country,
     buyer.id,

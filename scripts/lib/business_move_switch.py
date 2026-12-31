@@ -75,6 +75,7 @@ def end_last(db, move, print_of_copy, rows, files):
     """The last copy lies whole in its folder: only from now on this server can let go."""
     step(db, f"business_move_copied({literal(move['business'])}, {literal(move['place'])}, {literal(move['release'])}, {literal(print_of_copy)}, {rows}, {files})")
     print(f"This is the last copy, for the place {move['place']}. Every older copy is worthless now.")
+    print('This server must stand at the newest version before "release": what has left rests here for good. If it does not, wake the business, update, begin again.')
 
 
 def figures(manifest):

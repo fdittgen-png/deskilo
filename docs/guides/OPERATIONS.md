@@ -207,6 +207,11 @@ python3 -B scripts/business_move.py clear-files ~/moves/house                   
 You can put one business to rest: everything in it can be read, and nothing can be changed until you wake it. Before a move that
 is what makes the last copy complete. Its test room rests with it; the other businesses on the server work on.
 
+**Update the server before you put a business to rest**, and for a move the other server too: both need the same version.
+A server that a business leaves must stand at the newest version before step 6 of the move, so update it before step 3: a business that
+has left rests there for good, and no later update can wake it.
+See "An update stops with DKR24" below.
+
 Only the operator can do it, with the second factor, in the app: **Diagnostics, Businesses, At rest**.
 
 1. Ask the owner for the number of the business. It stands in the app under Workspace, Business, with a button that copies it.
@@ -382,6 +387,26 @@ process of the database, each waiting for a table the other one held. It runs as
 one transaction, so it has changed nothing: start the same migration again, then
 go on with the next. If it stops the same way again, look for the other process
 in the database log, where the lines after the error name both.
+
+### An update stops with DKR24
+
+The migration writes to a business that is at rest, and the server refused it
+as a whole: nothing of it is half done, and the migrations before it stay. The
+server works on with the version it has. From 1560 on a migration writes to the
+businesses at rest too, or its file says why not. For one that stops, look
+under **Diagnostics, Businesses, At rest** why each business rests:
+
+- **It moves to another server, or another reason**: press "Wake", start the same
+  migration again, go on with the next ones, then put the business to rest
+  again. While it is awake its people can write. A last copy made before can
+  never start after that: take it away on the new server with `hand-back`, update
+  that server too, and go on from step 2 of the move.
+- **It arrived from another server** and has not started: it has no "Wake". Finish
+  its move, or take the copy away (`hand-back`, or `clear` for a rehearsal), then
+  start the migration again.
+- **It has left this server**: it has no "Wake" either and rests for good. Leave
+  the server at its version, change no row and no trigger by hand, and report the
+  number of the migration: it needs a correction in a new version.
 
 ## MCP: controlled activation, rollback and recovery (#1633)
 

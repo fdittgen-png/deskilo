@@ -94,5 +94,11 @@
   "vatRegister347Sii": "Un espace qui tient ses livres de TVA via le SII ne dépose pas de modelo 347 : l’AEAT détient déjà ses factures.",
   "@vatRegister347Sii": {
     "description": "#2363 VAT registers (ES, IT): vatRegister347Sii"
-  }
+  },
+  "vatRegisterItCorrispettivi": "Recettes de la caisse par jour (CSV)",
+  "vatRegisterItCorrispettiviNote": "Les recettes de la caisse pour votre comptabilité et pour les comparer avec ce que la caisse a transmis. Votre conseil vous dira si votre entreprise doit encore tenir un tel registre.",
+  "vatRegisterItCorrispettiviEmpty": "La caisse n’a rien vendu pendant cette période.",
+  "vatRegisterTillUnread": "Le fichier n’a pas été enregistré : les ventes à la caisse n’ont pas pu être lues et, sans elles, il ne correspondrait pas à la déclaration. Réessayez.",
+  "vatRegisterTillOffUnread": "La caisse est désactivée, et il n’a pas été possible de savoir si elle a vendu pendant cette période. Si c’est le cas, ces ventes manquent dans ce fichier.",
+  "vatRegisterNotInFile": "Absent de ce fichier"
 }
