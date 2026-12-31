@@ -6,6 +6,8 @@ import { deskIn } from './bookings.mjs';
 import { classIn } from './classes.mjs';
 import { closingNeeds } from './closing.mjs';
 import { soldFor } from './deliveries.mjs';
+import { broughtBy, leftWith } from './goodsback.mjs';
+import { lineOfNote } from './moneyback.mjs';
 import { bookingsOf, lessonIn } from './lessons.mjs';
 import { billsMonth } from './months.mjs';
 import { hoursOf } from './hours.mjs';
@@ -51,6 +53,8 @@ const NEEDS = {
   Yoga: (_, { line, all }) => all.filter((l) => l.kind === 'Attendance' && l.link === line.link).map((l) => l.id),
   Stock: ({ file }, { line, plan, all }) => {
     if (line.detail === 'Receipt') return all.filter((l) => l.kind === 'PO' && l.link === line.link).map((l) => l.id);
+    const left = leftWith(file, { line, plan });
+    if (left && /^Return to/.test(line.detail)) return [left.ID]; // what comes back went out first
     if (line.detail !== 'Issue') return [];
     if (line.party === plan.outfit?.till?.item) return all.filter((l) => ticketOf(file, l) || (l.kind === 'Delivery' && soldFor(file, { line: l, plan })?.item === line.party)).map((l) => l.id);
     const isOfIt = (l) => l.link === line.link && (['Pickup', 'Delivery'].includes(l.kind) || (l.kind === 'Tab' && l.start === line.start));
@@ -75,11 +79,15 @@ const NEEDS = {
   ]),
   Timesheet: (_, { line }, rows) => rows.filter((row) => row.Action === 'Time entry' && row.Party === line.party && row.Date.slice(0, 7) === line.date.slice(0, 7) && row.Date <= line.date).map((row) => row.ID),
   'Credit note': ({ file }, { line, plan }) => [invoicedBy(file, plan, { detail: creditOf(file, line)?.corrects })?.id].filter(Boolean),
-  Refund: ({ file }, the) => [creditFor(file, the)].filter(Boolean),
+  Refund: ({ file }, the) => [creditFor(file, the) ?? lineOfNote(file, the, 'Credit note')].filter(Boolean),
+  Inspection: ({ file }, { line }) => [broughtBy(file, line)?.ID].filter(Boolean),
+  Transfer: ({ file }, { line }) => [broughtBy(file, line)?.ID].filter(Boolean),
   Pickup: ({ file }, the) => [soldFor(file, the)?.id].filter(Boolean),
   'Sales order': ({ file }, { line }) => [quoteFor(file, line)].filter(Boolean),
   Settlement: ({ file }, { line, plan }) => [invoicedBy(file, plan, line)?.id].filter(Boolean),
   'Bank match': (context, { line, plan }, rows) => {
+    const note = lineOfNote(context.file, { line, plan }, 'Refund');
+    if (note) return [note];
     const paid = rows.find((row) => row.Action === 'Settlement' && numberIn(row.Detail) === numberIn(line.detail))?.ID;
     const document = invoicedBy(context.file, plan, line)?.id;
     const month = document && context.book.of(document)?.gave?.onMonth; // a pass on its month: the bill of that month settles it

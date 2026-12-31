@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { wayOf } from './acts.mjs';
 import { deliver } from './deliveries.mjs';
 import { needsOf } from './needs.mjs';
-import { sendQuote } from './quotes.mjs';
+import { nameGoods, sendQuote } from './quotes.mjs';
 import { checkStock } from './stock.mjs';
 import { fromStock, invoice } from './trade.mjs';
 
@@ -101,8 +101,33 @@ const lamps = { ...plan, id: 'LA', name: 'Lamps UAT', functions: ['featureCustom
 const shopLines = shop.Calendar[1].map(([id, date, start, business, kind, party, detail, link, qty]) => ({ id, date, start, business, kind, party, detail, link, qty }));
 const shopLine = (id) => shopLines.find((one) => one.id === id);
 
+test('a confirmed order that was written in words gets its item by a revision over the same amount, once', async () => {
+  const done = new Map([['Q2', { state: 'done', gave: { number: 'SO-1' } }]]);
+  const book = { entries: done, of: (id) => done.get(id), once: async (id, { look, act }) => { if (id in book.kept) return; book.kept[id] = await look() ?? await act(); }, kept: {} };
+  const context = { file: shop, t: (key) => key, book }, seen = [];
+  let revised = false, begun = false;
+  const page = { words: async () => ['Order SO-1', 'Total', '€65.00', ...(revised ? ['button: goodsDeliverAction · 1 of 1 left'] : [])],
+    has: async () => false, reaches: async (words) => (words === 'salesGoOnEditing' ? begun : words !== 'standaloneInvoiceLineGoods' || seen.includes('tap lineMore')), sleep: async () => {} };
+  const app = new Proxy(page, { get: (own, name) => (name === 'then' ? undefined : own[name] ?? (async (...what) => { seen.push([name, ...what.filter((one) => typeof one === 'string')].join(' ')); if (what[0] === 'orderConfirm') revised = true; })) });
+  const asOwner = async () => ({ step: (_, act) => act(app) }), the = { line: shopLine('Q4'), plan: lamps, order: 'Q2' };
+  await nameGoods(context, the, asOwner);
+  assert.ok(seen.indexOf('tap quoteAmend') < seen.indexOf('choose standaloneInvoiceLineGoods Lamp') && seen.indexOf('fill standaloneInvoiceLinePrice 65.00') < seen.indexOf('tap orderConfirm'), seen.join('\n'));
+  assert.ok(seen.includes('tap lineMore'), 'a line that is filled folds what it is sold from');
+  assert.deepEqual(book.kept['Q2/goods'], { goods: 'Lamp' });
+  delete book.kept['Q2/goods'], seen.length = 0;
+  await nameGoods(context, the, asOwner); // the book lost it: the page has it
+  assert.ok(!seen.includes('tap quoteAmend'));
+  delete book.kept['Q2/goods'], revised = false, begun = true;
+  await nameGoods(context, the, asOwner); // a run was stopped in the editor
+  assert.ok(seen.includes('tap salesGoOnEditing') && !seen.includes('tap quoteAmend'));
+  done.set('Q1', { gave: { number: 'QU-1', goods: 'Lamp' } }), seen.length = 0;
+  delete book.kept['Q2/goods'];
+  await nameGoods(context, the, asOwner);
+  assert.deepEqual(seen, [], 'the quote had the item from the beginning');
+});
+
 test('what a customer fetches is on the quote as an item of the stock, and leaves with the pickup of the order', async () => {
-  const book = { entries: new Map(), of: () => ({ gave: { number: 'SO-1' } }), once: (_, { act }) => act() }, context = { file: shop, t: (key) => key, book };
+  const book = { entries: new Map(), of: () => ({ gave: { number: 'SO-1', goods: 'Lamp' } }), once: (_, { act }) => act() }, context = { file: shop, t: (key) => key, book };
   const the = (id) => ({ line: shopLine(id), plan: lamps, all: shopLines });
   assert.equal(wayOf(context, the('Q4')), deliver);
   assert.equal(wayOf(context, the('Q3')), checkStock);

@@ -3,7 +3,7 @@
 // Goods that leave on a delivery of their own: the business sells them on an invoice or on an order, and they go out of the stock when they are
 // handed over. The scenario says so with a line of its own, by a courier or at a counter.
 import { open } from '../walk/ways.mjs';
-import { goodsOffered, offerOf } from './quotes.mjs';
+import { goodsOffered, nameGoods, offerOf } from './quotes.mjs';
 import { table } from './reader.mjs';
 import { ownerOf } from './standing.mjs';
 import { fromStock, openInvoices } from './trade.mjs';
@@ -55,6 +55,7 @@ const SHOW = {
 export async function deliver(context, { line, plan }, asOwner = ownerOf) {
   const { book, t, file } = context, goods = soldFor(file, { line, plan });
   const { number } = book.of(goods.id).gave;
+  if (goods.on === 'order') await nameGoods(context, { line, plan, order: goods.id }, asOwner);
   const owner = await asOwner(context, plan);
   /** Opens the document, and answers its button for what is still to be delivered, or null when all is gone; an order has "Deliver · 1 of 1 left" there. */
   const waits = async (app) => {

@@ -39,7 +39,7 @@ export const discards = (_, { line }) => line.kind === 'Stock' && Number(line.qt
 export const countsGoods = (_, { line, plan }) => !!plan.outfit?.items?.some(({ name }) => name === line.party);
 
 /** Opens [page] of the stock, by the key of its title. */
-async function openStock(app, t, page) {
+export async function openStock(app, t, page) {
   await app.press('Escape');
   await open(app, [t('permModuleStock')], t(page));
   await app.idle();

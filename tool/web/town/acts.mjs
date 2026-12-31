@@ -22,6 +22,8 @@ import { comparePlan, readsPlan } from './plans.mjs';
 import { putOnTab, putsOnTab, takenByTab } from './tabs.mjs';
 import { closeDay, closesTill, sell, sellsAtTill } from './till.mjs';
 import { acceptPhase, assign, beginPhase, compareSheet, compareSum, finish, givesToOne, ofProject, phaseOf, planHours, sheetsHours, sumsHours } from './projects.mjs';
+import { bringBack, comesBack, looksAt, readCondition } from './goodsback.mjs';
+import { bringRefund, comesFromSupplier, matchesNote, matchNote } from './moneyback.mjs';
 import { countGoods, countsGoods, discard, discards, moveGoods, movesGoods } from './shelves.mjs';
 import { bill, documentOf, euros, fromStock, goodsOf, invoice, match, matches, matchSupplier, ofNoSupplier, onStatement, order, paysSupplier, receive, settle } from './trade.mjs';
 
@@ -56,9 +58,10 @@ export const ACTS = {
   Delivery: [{ can: delivers, act: deliver }],
   Pickup: [{ can: delivers, act: deliver }],
   'Credit note': [{ can: creditsCustomer, act: credit }, { can: creditedBySupplier, act: takeSupplierCredit }],
-  Refund: [{ can: paysBack, act: payBack }],
+  Refund: [{ can: paysBack, act: payBack }, { can: comesFromSupplier, act: bringRefund }],
   PO: [{ can: ({ file }, { line }) => !!goodsOf(file, line), act: order }],
-  Stock: [{ can: ({ file }, { line }) => line.detail === 'Receipt' && !!goodsOf(file, line), act: receive }, { can: takenBySales, act: checkStock }, { can: takenByTab, act: checkStock }, { can: takenByOrder, act: checkStock }, { can: discards, act: discard }],
+  Stock: [{ can: ({ file }, { line }) => line.detail === 'Receipt' && !!goodsOf(file, line), act: receive }, { can: takenBySales, act: checkStock }, { can: takenByTab, act: checkStock }, { can: takenByOrder, act: checkStock }, { can: discards, act: discard }, { can: comesBack, act: bringBack }],
+  Inspection: [{ can: looksAt, act: readCondition }],
   Transfer: [{ can: movesGoods, act: moveGoods }],
   Count: [{ can: countsGoods, act: countGoods }],
   Order: [{ can: ({ file }, { line }) => !!goodsOf(file, line), act: order }],
@@ -88,7 +91,7 @@ export const ACTS = {
   Tab: [{ can: putsOnTab, act: putOnTab }],
   'Supplier bill': [{ can: buys, act: bill }],
   Settlement: [{ can: paysCards, act: bringCards }, { can: onStatement, act: settle }],
-  'Bank match': [{ can: paysCards, act: matchCards }, { can: matches, act: match }, { can: paysSupplier, act: matchSupplier }],
+  'Bank match': [{ can: paysCards, act: matchCards }, { can: matches, act: match }, { can: paysSupplier, act: matchSupplier }, { can: matchesNote, act: matchNote }],
   ...CLOSING,
 
   /** The balance at the beginning came with the setup, as the first statement of the bank: the page has to show its amount. */

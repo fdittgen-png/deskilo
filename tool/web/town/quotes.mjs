@@ -69,6 +69,67 @@ async function madeBefore(app, t, title, line, cents, known) {
   return { number: NUMBER.exec(row)[0] };
 }
 
+/** Fills the one line of a quote or an order with [offer]; [goods] is the item of the stock that it sells, or undefined. */
+async function fillOffer(app, t, { offer, goods, plan }) {
+  if (goods && await app.reaches(t('handoverField'), { timeout: 3000 })) await app.choose(t('handoverField'), t('handoverModePickup')); // else the delivery asks for an address
+  if (goods) await app.choose(t('standaloneInvoiceLineGoods'), goods, { nth: -1 }); // first: the item brings its own name, unit and price
+  await app.fill(t('standaloneInvoiceLineDescription'), offer.text, { nth: -1 });
+  await app.fill(t('standaloneInvoiceLineQuantity'), offer.quantity, { nth: -1 });
+  if (!goods) await app.choose(t('standaloneInvoiceLineUnit'), t(offer.unit), { nth: -1 });
+  await app.fill(t('standaloneInvoiceLinePrice'), offer.price, { nth: -1 });
+  await priceWithVat(app, t, plan);
+}
+
+/**
+ * Gives the confirmed order of the line with the ID [order] its item of the stock, when it was written in words alone: a
+ * confirmed order never changes, so this is its next revision, over the same amount. One that names its goods is left alone.
+ */
+export async function nameGoods(context, { line, plan, order }, asOwner = ownerOf) {
+  const { book, t, file } = context, { number } = book.of(order).gave;
+  const row = table(file, 'Calendar').find((one) => one.ID === quoteFor(file, line));
+  if (!row || book.of(row.ID)?.gave?.goods) return;
+  const asked = { business: plan.id, link: row.Link, detail: row.Detail, qty: row.Qty }, offer = offerOf(file, asked), goods = goodsOffered(file, asked, plan);
+  const owner = await asOwner(context, plan);
+  await giveCountry(context, owner, plan, { id: line.party, name: line.party });
+  /** Opens the order in the list. */
+  const show = async (app) => {
+    await open(app, [t('uxNavSales')], t('ordersTitle'));
+    await app.tap(number);
+    await app.see(t('orderStatusConfirmed'));
+  };
+  /** Whether the page has goods, delivered or not; it says so a moment after it says the rest. */
+  const hasGoods = async (app) => {
+    const names = ['button: ' + t('goodsDeliverAction'), t('goodsDeliveredTitle')];
+    for (let i = 0; i < 8; i++) {
+      if ((await app.words()).some((one) => names.some((name) => one === name || one.startsWith(name + ' · ')))) return true;
+      await app.sleep(500);
+    }
+    return false;
+  };
+  await book.once(order + '/goods', {
+    first: true,
+    look: () => owner.step('looks whether ' + number + ' names its goods', async (app) => {
+      await show(app);
+      return await hasGoods(app) ? { goods } : null;
+    }),
+    act: () => owner.step('names "' + goods + '" on ' + number, async (app) => {
+      await show(app);
+      if (await app.reaches(t('salesGoOnEditing'), { timeout: 3000 })) await app.tap(t('salesGoOnEditing')); // a revision that was begun
+      else {
+        await app.tap('More', { exact: true });
+        await app.tap(t('quoteAmend'), { exact: true });
+      }
+      await app.see(t('standaloneInvoiceLineDescription'));
+      if (!await app.reaches(t('standaloneInvoiceLineGoods'), { timeout: 3000 })) await app.tap(t('lineMore')); // a line that is filled folds it
+      await fillOffer(app, t, { offer, goods, plan });
+      await app.tap(t('orderConfirm'));
+      if (!await hasGoods(app)) throw new Error(number + ' has no goods after its revision');
+      sameTotal(line, number, totalIn(await app.words()), centsOf(offer));
+      return { goods };
+    }),
+  });
+}
+
 /** Writes the quote of [line] to its customer and sends it; [asOwner] stands in for the owner's window in a test. */
 export async function sendQuote(context, { line, plan }, asOwner = ownerOf) {
   const { book, t, file } = context, offer = offerOf(file, line), goods = goodsOffered(file, line, plan);
@@ -81,19 +142,13 @@ export async function sendQuote(context, { line, plan }, asOwner = ownerOf) {
       await open(app, [t('uxNavSales')], t('quotesTitle'));
       await app.tap(t('quotesNew'));
       await app.choose(t('invoicingColCustomer'), line.party);
-      if (goods && await app.reaches(t('handoverField'), { timeout: 3000 })) await app.choose(t('handoverField'), t('handoverModePickup')); // else the delivery asks for an address
-      if (goods) await app.choose(t('standaloneInvoiceLineGoods'), goods, { nth: -1 }); // first: the item brings its own name, unit and price
-      await app.fill(t('standaloneInvoiceLineDescription'), offer.text, { nth: -1 });
-      await app.fill(t('standaloneInvoiceLineQuantity'), offer.quantity, { nth: -1 });
-      if (!goods) await app.choose(t('standaloneInvoiceLineUnit'), t(offer.unit), { nth: -1 });
-      await app.fill(t('standaloneInvoiceLinePrice'), offer.price, { nth: -1 });
-      await priceWithVat(app, t, plan);
+      await fillOffer(app, t, { offer, goods, plan });
       await app.tap(t('quoteSend'));
       await app.see(t('quoteRecordAnswer'));
       noVatOnTop(await app.words(), centsOf(offer));
       const number = await newNumber(app, numbersOf(context, plan)); // the list beside it has those of before
       sameTotal(line, number, totalIn(await app.words()), centsOf(offer));
-      return { number };
+      return { number, ...(goods ? { goods } : {}) };
     }),
   });
 }

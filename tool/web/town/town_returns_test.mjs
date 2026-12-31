@@ -6,6 +6,7 @@ import { test } from 'node:test';
 import { wayOf } from './acts.mjs';
 import { figuresOf } from './compare.mjs';
 import { needsOf } from './needs.mjs';
+import { bringRefund } from './moneyback.mjs';
 import { credit, creditOf, payBack, takeSupplierCredit } from './returns.mjs';
 import { bill } from './trade.mjs';
 
@@ -42,8 +43,9 @@ async function doneBy(act, id, words, step = 'act') {
 test('a credit note belongs to the document that it corrects, and waits for it', () => {
   assert.deepEqual([creditOf(file, the('A4').line).corrects, creditOf(file, the('A4').line).cents, creditOf(file, the('A1').line)], ['F1', 6500, undefined]);
   const context = { file, book: { of: () => undefined } };
-  assert.deepEqual(['A4', 'A5', 'A6', 'A7'].map((id) => wayOf(context, the(id))), [credit, takeSupplierCredit, payBack, null], 'money that a supplier sends back has no way yet');
+  assert.deepEqual(['A4', 'A5', 'A6', 'A7'].map((id) => wayOf(context, the(id))), [credit, takeSupplierCredit, payBack, bringRefund]);
   assert.deepEqual(['A4', 'A5', 'A6'].map((id) => needsOf(context, the(id))), [['A1'], ['A2'], ['A4']]);
+  assert.deepEqual(needsOf(context, the('A7')), ['A5'], 'a supplier pays back what his credit note says');
 });
 
 test('the customer is credited the whole invoice only for the amount of the scenario, with what they said as the reason', async () => {
