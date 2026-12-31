@@ -59,8 +59,8 @@ create function pg_temp.line(p_price text, p_rate int, p_id int) returns jsonb l
     'unit_price', p_price, 'basis', 'net', 'supply', 'general', 'base_quantity', '1', 'vat_rate_id', pg_temp.u(p_rate),
     'unit', jsonb_build_object('code', 'piece', 'label', 'pc', 'un_ece_code', 'H87'))
 $$;
--- an accepted quote of business ws with these lines
-create function pg_temp.quote(n int, ws int, p_lines jsonb) returns text language plpgsql as $f$
+-- a quote of business ws with these lines, accepted unless it still waits for its answer
+create function pg_temp.quote(n int, ws int, p_lines jsonb, p_accepted boolean default true) returns text language plpgsql as $f$
 declare v_customer text; v_q text;
 begin
   v_customer := pg_temp.as_user(n, format(
@@ -70,6 +70,7 @@ begin
     $s$select public.save_customer_quote_draft_v1(%L, null, null, %L, null, null, 'BUYER-1', 'PO-77', '', %L::jsonb)::text$s$,
     pg_temp.u(ws), v_customer, p_lines::text))::jsonb ->> 'quote_id';
   perform pg_temp.as_user(n, format($s$select public.send_customer_quote_v1(%L, %L, 1, 1)::text$s$, pg_temp.u(ws), v_q));
+  if not p_accepted then return v_q; end if;
   perform pg_temp.as_user(n, format(
     $s$select public.record_customer_quote_decision_v1(%L, %L, 1, 'accepted', pg_temp.today(), 'email', 'mail')::text$s$,
     pg_temp.u(ws), v_q));
@@ -98,10 +99,10 @@ create function pg_temp.credit(p_invoice text, p_quantity text, p_request int) r
     (select jsonb_agg(jsonb_build_object('line_id', l #>> '{commercial,line_id}', 'quantity', p_quantity)) from jsonb_array_elements(i.lines) l)))
     from public.invoices i where i.id = p_invoice::uuid
 $$;
-create function pg_temp.new_quote() returns text language sql as $$
+create function pg_temp.new_quote(p_accepted boolean default true) returns text language sql as $$
   select pg_temp.quote(1, 101, jsonb_build_array(jsonb_build_object('description', 'Linen apron', 'quantity', '3', 'unit_price', '40', 'basis', 'net',
     'supply', 'general', 'base_quantity', '1', 'vat_rate_id', pg_temp.u(301),
-    'unit', jsonb_build_object('code', 'piece', 'label', 'pc', 'un_ece_code', 'C62'))))
+    'unit', jsonb_build_object('code', 'piece', 'label', 'pc', 'un_ece_code', 'C62'))), p_accepted)
 $$;
 create function pg_temp.aside(n int, p_quote text, p_reason text, p_drop boolean default false) returns text language sql as $$
   select pg_temp.as_user(n, format($s$select public.set_aside_customer_quote_v1(%L, %L, %L, %L)::text$s$, pg_temp.u(101), p_quote, p_reason, p_drop))
@@ -201,8 +202,13 @@ select pg_temp.u(101), 'quote', q.id, gen_random_uuid(), q.subject_member_id, '{
 select is(pg_temp.kept(pg_temp.aside(1, current_setting('q.service'), 'Too late')), 'service', 'so does a service that was begun');
 
 -- ── what counts ──
-select is(pg_temp.as_user(1, format($s$select public.kpi_open_quotes(%L, pg_temp.today(), pg_temp.today())::text$s$, pg_temp.u(101))) like 'ERR%'
-  or (select count(*) from public.customer_quotes where workspace_id = pg_temp.u(101) and status = 'sent') = 0, true, 'no quote set aside counts as open');
+-- one quote waits for its answer: it is the only one counted, so a quote set aside that counted would make it more
+update public.workspaces set feature_flags = feature_flags || '{"workspaceOverview": true}' where id = pg_temp.u(101);
+do $$ begin perform set_config('q.sent', pg_temp.new_quote(false), false); end $$;
+-- the overview calls it for the person, who has no right to call it alone
+select set_config('request.jwt.claims', json_build_object('sub', pg_temp.u(1), 'role', 'authenticated')::text, true) is not null as setup;
+select is(public.kpi_open_quotes(pg_temp.u(101), to_char(pg_temp.today(), 'YYYY-MM'), to_char(pg_temp.today(), 'YYYY-MM')) ->> 'value',
+  '1', 'the figure of the open quotes counts the one that waits and none that was set aside');
 select throws_ok(format($s$update public.customer_quotes set status = 'accepted' where id = %L$s$, current_setting('q.free')), '23514', null,
   'a quote set aside is never accepted again');
 select * from finish();

@@ -53998,7 +53998,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get quoteSetAsideDraftBody =>
-      'Questo preventivo ha una fattura non finita. Se accantonate il preventivo, la fattura non finita viene eliminata con esso.';
+      'Questo preventivo ha una fattura non finita. Se si accantona il preventivo, la fattura non finita viene eliminata con esso.';
 
   @override
   String get quoteSetAsideDraftDelete => 'Elimina e accantona';
@@ -54024,7 +54024,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get quoteSetAsideReasonNeeded =>
-      'Indicate il motivo, in 500 caratteri al massimo.';
+      'Indicare il motivo, in 500 caratteri al massimo.';
 
   @override
   String get quoteSourceEmail => 'Per e-mail';
@@ -61601,7 +61601,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomerQuotes =>
-      'stima, proposta, acconto, caparra, anticipo';
+      'stima, proposta, acconto, caparra, anticipo, accantonare, preventivo perso';
 
   @override
   String get searchWordsFunctionDataTakeOn =>

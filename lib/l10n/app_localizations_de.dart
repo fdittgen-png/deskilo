@@ -54079,7 +54079,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get quoteSetAsideDraftBody =>
-      'Zu diesem Angebot gibt es eine unfertige Rechnung. Wenn ihr das Angebot zurücklegt, wird die unfertige Rechnung mit gelöscht.';
+      'Zu diesem Angebot gibt es eine unfertige Rechnung. Wenn Sie das Angebot zurücklegen, wird die unfertige Rechnung mit gelöscht.';
 
   @override
   String get quoteSetAsideDraftDelete => 'Löschen und zurücklegen';
@@ -54104,7 +54104,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get quoteSetAsideReasonNeeded =>
-      'Nennt den Grund, mit höchstens 500 Zeichen.';
+      'Nennen Sie den Grund, mit höchstens 500 Zeichen.';
 
   @override
   String get quoteSourceEmail => 'Per E-Mail';
@@ -61696,7 +61696,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomerQuotes =>
-      'kostenvoranschlag, offerte, preisangebot, anzahlung, vorauszahlung';
+      'kostenvoranschlag, offerte, preisangebot, anzahlung, vorauszahlung, zurücklegen, geplatztes angebot';
 
   @override
   String get searchWordsFunctionDataTakeOn =>

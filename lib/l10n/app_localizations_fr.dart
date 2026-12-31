@@ -61765,7 +61765,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomerQuotes =>
-      'estimation, proposition, acompte, arrhes, avance';
+      'estimation, proposition, acompte, arrhes, avance, classer sans suite, devis perdu';
 
   @override
   String get searchWordsFunctionDataTakeOn =>

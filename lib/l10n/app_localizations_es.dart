@@ -61497,7 +61497,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomerQuotes =>
-      'cotización, estimación, anticipo, señal, arras, pago a cuenta';
+      'cotización, estimación, anticipo, señal, arras, pago a cuenta, archivar, presupuesto perdido';
 
   @override
   String get searchWordsFunctionDataTakeOn =>

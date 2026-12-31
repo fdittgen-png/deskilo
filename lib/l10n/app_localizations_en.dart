@@ -61102,7 +61102,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomerQuotes =>
-      'estimate, deposit, down payment, prepayment';
+      'estimate, deposit, down payment, prepayment, set aside, lost quote';
 
   @override
   String get searchWordsFunctionDataTakeOn =>
