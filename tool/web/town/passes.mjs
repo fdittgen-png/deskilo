@@ -6,7 +6,7 @@ import { doubtful } from './before.mjs';
 import { personCalled } from './people.mjs';
 import { table } from './reader.mjs';
 import { ownerOf } from './standing.mjs';
-import { Difference } from './stops.mjs';
+import { Difference, Explained } from './stops.mjs';
 import { documentOf, euros, numberShown } from './trade.mjs';
 
 /** Opens what the owner may do for the member called [name]: their page, from the list of the members. */
@@ -21,6 +21,9 @@ export async function manageMember(app, t, name) {
   await app.idle();
 }
 
+/** How the page of a member names a pass with [count] half-days left: one button with what it is and, on its next line, how many. */
+const passWith = (t, count) => t('carnetsTitle') + '\n' + t('carnetBalance', { count });
+
 /** Sells the member the pass with as many half-days as [line] says. */
 export async function sellPass(context, { line, plan }) {
   const { book, t } = context;
@@ -28,7 +31,7 @@ export async function sellPass(context, { line, plan }) {
   if (!pass) throw new Error(line.id + ': no pass has ' + line.qty + ' half-days');
   const who = personCalled(context.file, plan.id, line.party);
   const owner = await ownerOf(context, plan);
-  const left = t('carnetBalance', { count: Number(line.qty) });
+  const left = passWith(t, Number(line.qty));
   const earlier = table(context.file, 'Calendar').some((row) => row.Action === 'Pass' && row.Space === plan.id && row.Party === line.party && row.ID !== line.id && book.of(row.ID)?.state === 'done');
   await book.once(line.id, {
     first: true,
@@ -53,19 +56,30 @@ export async function sellPass(context, { line, plan }) {
 /** Whether [line] takes half-days from a pass of its member. */
 export const usesPass = (_, { line }) => line.kind === 'Pass' && Number(line.qty) < 0;
 
+/**
+ * How many half-days of the [debits] of a pass the app leaves on it although the scenario takes them: a business that was
+ * there when the app learned to count a whole day as two half-days counts it as one up to the day [from] of the plan.
+ */
+export const keptByRule = (debits, from) => !from ? 0
+  : debits.filter((row) => row.Date < from && Number(row.Qty) < -1).reduce((sum, row) => sum - Number(row.Qty) - 1, 0);
+
 /** Reads on the page of the member that the pass has as many half-days left as the scenario says after [line]. */
 export async function compareLeft(context, { line, plan }, asOwner = ownerOf) {
   const { book, t, file } = context;
   const who = personCalled(file, plan.id, line.party);
-  const due = table(file, 'Calendar').filter((row) => row.Action === 'Pass' && row.Space === plan.id && row.Party === line.party && row.Date <= line.date)
-    .reduce((sum, row) => sum + Number(row.Qty), 0);
+  const rows = table(file, 'Calendar').filter((row) => row.Action === 'Pass' && row.Space === plan.id && row.Party === line.party && row.Date <= line.date);
+  const from = plan.outfit?.rules?.wholeDayCountsTwoFrom, kept = keptByRule(rows, from);
+  const due = rows.reduce((sum, row) => sum + Number(row.Qty), kept);
   const owner = await asOwner(context, plan);
   await book.once(line.id, {
     look: async () => null, // it only reads: the booking of the day took them
     act: () => owner.step('reads that "' + who.name + '" has ' + due + ' half-days left', async (app) => {
       await manageMember(app, t, who.name);
-      if (!await app.has(t('carnetBalance', { count: due }))) throw new Difference(line.id + ': the page of "' + who.name + '" does not say "' + t('carnetBalance', { count: due }) + '"');
-      return { compared: { halfDays: due } };
+      // what is left is read after the page itself is there
+      if (!await app.reaches(passWith(t, due))) throw new Difference(line.id + ': the page of "' + who.name + '" does not say "' + t('carnetBalance', { count: due }) + '"');
+      // what the page says is explained, and it is still not what the file says: the line stays open
+      if (kept && line.date < from) throw new Explained(due + ' half-days are left and ' + (due - kept) + ' by the file: up to ' + from + ' this business counts a whole day as one half-day');
+      return { compared: { halfDays: due, ...(kept ? { more: kept } : {}) } };
     }),
   });
 }

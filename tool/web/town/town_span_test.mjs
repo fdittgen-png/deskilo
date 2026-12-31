@@ -15,7 +15,7 @@ import { needsOf } from './needs.mjs';
 import { enough } from './others.mjs';
 import { readScenario } from './reader.mjs';
 import { heldAfter } from './stock.mjs';
-import { Difference, Doubt, Refusal, stopIn } from './stops.mjs';
+import { Difference, Doubt, Explained, Refusal, stopIn } from './stops.mjs';
 
 const PLAN = { id: 'BA', name: 'The hall UAT', owner: { id: 'P9', name: 'Bo Reed', email: 'bo@town.invalid' }, outfit: {
   items: [{ name: 'Juice', price: '2.00' }], places: [{ floor: 'Floor 1', rooms: [{ name: 'Hall', desks: ['Desk 1', 'Desk 2'] }] }],
@@ -136,6 +136,15 @@ test('the third failure of one kind ends the run', async (t) => {
   assert.ok(!taken.includes('R4'));
 });
 
+test('a reading that the plan explains is a gap at once, however many there are of its kind', async (t) => {
+  const rows = [1, 2, 3, 4].map((nth) => ['R' + nth, '2031-01-08', '1' + nth + ':00', '', 'BA', 'Room', 'Cy', 'Choir', 'Cy' + nth, 1]);
+  const known = () => { throw new StepFailure('P9', 'reads', '9', new Explained('9 are left and 8 by the file')); };
+  const { taken, run } = scene(t, { rows, ways: { R1: known, R2: known, R3: known, R4: known } });
+  const { rows: [day] } = await run();
+  assert.deepEqual(taken.filter((one) => !/^E/.test(one)), ['R1', 'R2', 'R3', 'R4'], 'and no new windows');
+  assert.match(day.reasons.join('; '), /R4 Room failed: 9 are left and 8 by the file/);
+});
+
 test('a day begins only when the disk and the memory have room for it', async (t) => {
   const { taken, run } = scene(t, { more: { enough: () => enough('/', { free: () => 9.4, pressure: () => 1 }) } });
   await assert.rejects(run(), /only 9.4 GB are free on the disk/);
@@ -195,4 +204,10 @@ test('a day that was chosen before is chosen anew, the morning on which a month 
   book.entries.set('day/BA/2031-03-01', { state: 'done' });
   assert.equal(choiceOf(book, 'BA', '2031-03-01'), 'day/BA/2031-03-01/1');
   assert.equal(choiceOf(book, 'BA', '2031-03-02'), 'day/BA/2031-03-02');
+  // a number was left out: the count of the entries would name one that is done, and the day would not be chosen at all
+  book.entries.set('day/BA/2031-03-01/1', {})
+    .set('day/BA/2031-03-01/3', {});
+  assert.equal(choiceOf(book, 'BA', '2031-03-01'), 'day/BA/2031-03-01/4');
+  book.entries.set('day/BA/2031-03-01/again 2031', {});
+  assert.equal(choiceOf(book, 'BA', '2031-03-01'), 'day/BA/2031-03-01/4');
 });

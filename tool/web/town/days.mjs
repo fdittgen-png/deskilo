@@ -10,7 +10,7 @@ import { awaitsPeople, minuteOf, minuteOn, momentOf, standsOn } from './moments.
 import { needsOf } from './needs.mjs';
 import { chooseDate, enter, openAccount } from './setup.mjs';
 import { firstLine, Report } from './span.mjs';
-import { Difference, Stop, stopIn } from './stops.mjs';
+import { Difference, explainedIn, Stop, stopIn } from './stops.mjs';
 
 export { minuteOf, standsOn };
 
@@ -35,8 +35,11 @@ export function daysOf(lines, { from, to, only }) {
  * it again under an entry of its own, since a step that the book has is not taken twice.
  */
 export function choiceOf(book, id, date) {
-  const key = 'day/' + id + '/' + date, before = [...book.entries.keys()].filter((one) => one.startsWith(key)).length;
-  return key + (before ? '/' + before : '');
+  const key = 'day/' + id + '/' + date;
+  if (!book.entries.has(key)) return key;
+  let next = 1; // a number may have been left out, so the first free one is looked for behind the highest
+  for (const one of book.entries.keys()) if (one.startsWith(key + '/')) next = Math.max(next, Number(one.slice(key.length + 1)) + 1 || 0);
+  return key + '/' + next;
 }
 
 /** So many lines of one kind may fail in a run: then it is the way that is wrong, or the app, and not the line. */
@@ -54,6 +57,7 @@ async function twice(context, act) {
       return null;
     } catch (e) {
       const stop = stopIn(e);
+      if (explainedIn(e)) return explainedIn(e);
       if (stop && (again || !(stop instanceof Difference))) throw e;
       await context.keep?.(e);
       await context.windows.renew();
@@ -139,7 +143,7 @@ class Day {
         if (!e) continue;
         this.tried.add(line.id);
         context.book.write('gap/' + line.id, { state: 'gap', reason: firstLine(e) });
-        this.count(line.kind, e);
+        if (!explainedIn(e)) this.count(line.kind, e);
       } catch (stop) { // whoever reads the end of the run wants to know at which line it was
         throw Object.assign(stop, { line: line.id + ' ' + line.kind });
       }

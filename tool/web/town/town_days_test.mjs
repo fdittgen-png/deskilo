@@ -74,15 +74,19 @@ test('half-days that a member uses are read from the pass, and are no pass to se
   assert.equal(wayOf({}, { line: { ...line, qty: '10' } }), sellPass);
   const file = { People: [['ID', 'Name'], [['P2', 'Ada Low']]], Roles: [['Space', 'Person', 'Role'], [['BA', 'Ada Low', 'Member']]],
     Calendar: [['ID', 'Date', 'Space', 'Action', 'Party', 'Qty'], [['E1', '2031-01-01', 'BA', 'Pass', 'Ada', 10], ['E3', '2031-01-05', 'BA', 'Pass', 'Ada', -2], ['E9', '2031-01-07', 'BA', 'Pass', 'Ada', -2]]] };
-  const read = async (left) => {
+  const read = async (left, on = line, wholeDayCountsTwoFrom) => {
     let kept;
-    const app = new Proxy({ has: async (words) => words === 'carnetBalance ' + left }, { get: (own, name) => (name === 'then' ? undefined : own[name] ?? (async () => {})) });
+    const app = new Proxy({ reaches: async (words) => words === 'carnetsTitle\ncarnetBalance ' + left }, { get: (own, name) => (name === 'then' ? undefined : own[name] ?? (async () => {})) });
     const context = { file, t: (key, values) => (values ? key + ' ' + values.count : key), book: { once: async (_, { act }) => { kept = await act(); } } };
-    await compareLeft(context, { line, plan: { id: 'BA' } }, async () => ({ step: (_, act) => act(app) }));
+    await compareLeft(context, { line: on, plan: { id: 'BA', outfit: { rules: { wholeDayCountsTwoFrom } } } }, async () => ({ step: (_, act) => act(app) }));
     return kept;
   };
   assert.deepEqual(await read(8), { compared: { halfDays: 8 } });
   await assert.rejects(read(9), Difference);
+  // a whole day that the app counted as one: the line of that day stays open with the reason, a later one has what was kept
+  await assert.rejects(read(9, line, '2031-01-06'), /9 half-days are left and 8 by the file/);
+  await assert.rejects(read(8, line, '2031-01-06'), Difference);
+  assert.deepEqual(await read(7, { ...line, id: 'E9', date: '2031-01-07' }, '2031-01-06'), { compared: { halfDays: 7, more: 1 } });
 });
 
 test('members are let book on the step that the guide of the setup has under "Later"', async () => {

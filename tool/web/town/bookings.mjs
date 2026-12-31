@@ -56,6 +56,8 @@ async function openDesk(app, t, at) {
   await app.tap(t('editorSeatNameNumbered', { number: 1 }), { under: at.desk });
   await app.idle();
   await app.sleep(800);
+  // no form opens on a day on which nobody can book, and the place is not theirs for it
+  if ((await app.words()).some((words) => words.includes(t('planClosedDay')))) throw new Error('"' + at.desk + '" cannot be reserved: ' + t('planClosedDay'));
   return !(await app.words()).some((words) => words.startsWith('button: ' + t('planUntilLabel'))); // the form of a new booking asks for its end
 }
 

@@ -12,16 +12,19 @@ import { Difference } from './stops.mjs';
 /** The code of the main store, as the app makes it with the first goods. */
 const MAIN = 'MAIN';
 
+/** The address of the place with [code]: every place of the plan lies inside the main store. */
+const addressOf = (code) => MAIN + '-' + code;
+
 /** The code that the robot gives the place called [name]: "Pickup shelf" is PICKUP. */
 export const codeOfPlace = (name) => name.split(' ')[0].toUpperCase();
 
-/** The places of a move, as [line] says them: {from, to} with their codes; a word that the plan does not know is the main store. */
+/** The places of a move, as [line] says them: {from, to} with their addresses; a word that the plan does not know is the main store. */
 export function routeOf(plan, line) {
   const words = line.detail.split(' · ')[0].split(' → ');
   if (words.length !== 2) return null;
   const [from, to] = words.map((word) => {
     const known = Object.entries(plan.outfit?.shelves ?? {}).find(([key]) => key.toLowerCase() === word.toLowerCase());
-    return known ? codeOfPlace(known[1]) : MAIN;
+    return known ? addressOf(codeOfPlace(known[1])) : MAIN;
   });
   return from === to ? null : { from, to };
 }
@@ -74,22 +77,47 @@ async function openPlaces(app, t) {
   await app.idle();
 }
 
-/** What the list "On hand" of [words] says of [item] by the code of the place: a Map of quantities. */
+/** What the list "On hand" of [words] says of [item] by the address of the place: a Map of quantities. */
 export function heldAt(words, item) {
   const held = new Map();
   for (const one of words) {
     const plain = one.replace(/\s+/g, ' ');
     if (!plain.includes(item)) continue;
     const place = /\b(MAIN(?:-[A-Z]+)*)\b/.exec(plain)?.[1], quantity = /(?:^|\s)(-?\d+)(?:\s|$)/.exec(plain.replace(place ?? '', ''))?.[1];
-    if (place && quantity !== undefined) held.set(place.split('-').at(-1), Number(quantity));
+    if (place && quantity !== undefined) held.set(place, Number(quantity));
   }
   return held;
 }
 
-/** Reads on the page what there is of [item], by place. */
+/** Reads on the page what there is of [item], by place. The page has the name of its group in the menu, which stands above it. */
 async function readHeld(app, t, item) {
-  await openStock(app, t, 'permModuleStock');
+  await openStock(app, t, 'stockItemsTitle'); // so that the group is unfolded
+  await app.tap(t('permModuleStock'), { exact: true, nth: 1 });
+  await app.idle();
+  await app.see(t('stockTabOnHand'));
   return heldAt(await app.words(), item);
+}
+
+/** How many of [item] the page has at all places together. */
+const inAll = async (app, t, item) => [...(await readHeld(app, t, item)).values()].reduce((a, b) => a + b, 0);
+
+/** Sends the form of the stock with its button [name], and reads what the app says when it lies on a day of a closed month. */
+async function send(app, t, name) {
+  await app.tap(t(name), { exact: true, nth: -1 });
+  await app.idle();
+  const refused = t('refusalBooksClosedPeriodDated');
+  if ((await app.words()).some((words) => words.includes(refused))) throw new Error(refused);
+}
+
+/**
+ * Whether the goods of [line] went although the step broke off: [now] is what the page has, [known] the book with what it
+ * had before. True, or false when nothing went; anything else is for a person to look at.
+ */
+export function went(line, known, now, change) {
+  const before = known?.before ?? (now === 0 && change > 0 ? 0 : undefined); // a place that has none got none
+  if (before !== undefined && now - before === change) return true;
+  if (before !== undefined && now === before) return false;
+  throw new Error(line.id + ': it is not known whether these goods were moved; look at the movements by hand');
 }
 
 /** Moves the goods of [line] from one place to the other; the places of the plan are of one site, so they are there at once. */
@@ -97,18 +125,21 @@ export async function moveGoods(context, { line, plan }, asOwner = ownerOf) {
   const { book, t } = context, { from, to } = routeOf(plan, line), quantity = Number(line.qty);
   const owner = await asOwner(context, plan);
   await book.once(line.id, {
-    look: async () => { throw new Error(line.id + ': it is not known whether these goods were moved; look at the movements by hand'); },
+    look: (known) => owner.step('looks whether "' + line.party + '" was moved', async (app) => {
+      const now = (await readHeld(app, t, line.party)).get(to) ?? 0;
+      return went(line, known, now, quantity) ? { from, to, quantity } : null;
+    }),
     act: () => owner.step('moves ' + quantity + ' "' + line.party + '" from ' + from + ' to ' + to, async (app) => {
       const before = await readHeld(app, t, line.party);
       if ((before.get(from) ?? 0) < quantity) throw new Error(from + ' holds ' + (before.get(from) ?? 0) + ' "' + line.party + '" and not ' + quantity);
+      book.write(line.id, { state: 'started', before: before.get(to) ?? 0 });
       await openStock(app, t, 'stockTransfersTitle');
       await app.tap(t('stockMoveOpen'));
       await app.choose(t('expenseSupplyItem'), line.party);
       await app.choose(t('stockMoveFrom'), from);
       await app.choose(t('stockTransferReceiveTo'), to);
       await app.fill(t('purchasesQuantity'), String(quantity));
-      await app.tap(t('stockMoveSubmit'), { exact: true, nth: -1 });
-      await app.idle();
+      await send(app, t, 'stockMoveSubmit');
       const after = await readHeld(app, t, line.party);
       if ((after.get(to) ?? 0) - (before.get(to) ?? 0) !== quantity) throw new Error(to + ' does not hold ' + quantity + ' more "' + line.party + '"');
       return { from, to, quantity };
@@ -122,10 +153,12 @@ export async function discard(context, { line, plan }, asOwner = ownerOf) {
   const cause = 'stockLossCause' + line.detail.split(' ')[0];
   const owner = await asOwner(context, plan);
   await book.once(line.id, {
-    look: async () => { throw new Error(line.id + ': it is not known whether this was taken out; look at the movements by hand'); },
+    look: (known) => owner.step('looks whether "' + line.party + '" was thrown away', async (app) => (went(line, known, await inAll(app, t, line.party), -quantity) ? { quantity } : null)),
     act: () => owner.step('throws away ' + quantity + ' "' + line.party + '"', async (app) => {
-      const before = [...(await readHeld(app, t, line.party)).values()].reduce((a, b) => a + b, 0);
+      const before = await inAll(app, t, line.party);
+      book.write(line.id, { state: 'started', before });
       await openStock(app, t, 'stockTransfersTitle');
+      if (!await app.has(t('stockTakeOutOpen'))) await app.tap('More', { exact: true }); // a narrow bar keeps it there
       await app.tap(t('stockTakeOutOpen'));
       await app.tap(t('stockTakeOutLoss'));
       await app.choose(t('expenseSupplyItem'), line.party);
@@ -133,9 +166,8 @@ export async function discard(context, { line, plan }, asOwner = ownerOf) {
       await app.fill(t('purchasesQuantity'), String(quantity));
       await app.choose(t('stockLossCauseLabel'), t(cause));
       await app.fill(t('stockLossNoteLabel'), line.detail);
-      await app.tap(t('stockTakeOutSubmit'), { exact: true, nth: -1 });
-      await app.idle();
-      const after = [...(await readHeld(app, t, line.party)).values()].reduce((a, b) => a + b, 0);
+      await send(app, t, 'stockTakeOutSubmit');
+      const after = await inAll(app, t, line.party);
       if (before - after !== quantity) throw new Error('the stock went from ' + before + ' to ' + after + ' "' + line.party + '"');
       return { quantity };
     }),
@@ -158,10 +190,9 @@ export async function countGoods(context, { line, plan }, asOwner = ownerOf) {
         await openStock(app, t, 'stockCountsTitle');
         await app.tap(t('stockCountsOpen'), { exact: true });
         await app.choose(t('stockCountsItem'), line.party);
-        await app.choose(t('stockCountsPlace'), place);
+        await app.choose(t('stockCountsPlace'), place.split('-').at(-1)); // this list has the code of the place alone, before its name
         await app.fill(t('stockCycleLineCounted'), String(quantity));
-        await app.tap(t('stockCountsSubmit'), { exact: true, nth: -1 });
-        await app.idle();
+        await send(app, t, 'stockCountsSubmit');
         if (await app.has(t('stockCountsApply'))) await app.tap(t('stockCountsApply'), { exact: true, nth: 0 });
         await app.idle();
       }

@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { wayOf } from './acts.mjs';
-import { codeOfPlace, countGoods, discard, heldAt, makeShelves, moveGoods, routeOf } from './shelves.mjs';
+import { codeOfPlace, countGoods, discard, heldAt, makeShelves, moveGoods, routeOf, went } from './shelves.mjs';
 import { Difference, stopIn } from './stops.mjs';
 import { order } from './trade.mjs';
 
@@ -15,29 +15,33 @@ const move = line('T1', 'Transfer', 'Store → bar · internal only', 3);
 const waste = line('W1', 'Stock', 'Damaged can · discard', -1);
 const count = line('C1', 'Count', 'Physical count · variance zero', 8);
 
-/** A stock with [held] by place; [deaf] is a page that takes what is typed and changes nothing. */
-function stock(held, { deaf = false } = {}) {
-  const typed = {}, counts = [], known = new Map();
+/** A stock with [held] by place; [deaf] is a page that takes what is typed and changes nothing, [closed] one that says why. */
+function stock(held, { deaf = false, closed = false } = {}) {
+  const typed = {}, counts = [], known = new Map(), page = { closed };
+  let refused = [];
   const app = new Proxy({
-    words: async () => Object.entries(held).map(([place, quantity]) => 'row: Cola ' + place + ' ' + quantity + ' pcs'),
+    words: async () => refused.concat(Object.entries(held).map(([place, quantity]) => 'row: Cola ' + place + ' ' + quantity + ' pcs')),
     has: async (words) => words === 'stockCountsApply',
     fill: async (label, value) => { typed[label] = value; }, choose: async (label, value) => { typed[label] = value; },
     tap: async (words) => {
       const quantity = Number(typed.purchasesQuantity);
+      if (/Submit$/.test(words)) refused = page.closed ? ['refusalBooksClosedPeriodDated'] : [];
+      if (refused.length) return;
       if (words === 'stockCountsSubmit') counts.push(typed.stockCountsPlace + ' ' + typed.stockCycleLineCounted);
       if (deaf) return;
-      if (words === 'stockMoveSubmit') { held[typed.stockMoveFrom] -= quantity; held['MAIN-' + typed.stockTransferReceiveTo] = (held['MAIN-' + typed.stockTransferReceiveTo] ?? 0) + quantity; }
+      if (words === 'stockMoveSubmit') { held[typed.stockMoveFrom] -= quantity; held[typed.stockTransferReceiveTo] = (held[typed.stockTransferReceiveTo] ?? 0) + quantity; }
       if (words === 'stockTakeOutSubmit') held[typed.stockMoveFrom] -= quantity;
     },
   }, { get: (own, name) => (name === 'then' ? undefined : own[name] ?? (async () => {})) });
-  const book = { of: (id) => known.get(id), once: async (id, { act }) => { known.set(id, { state: 'done', gave: await act() }); } };
+  const book = { of: (id) => known.get(id), write: (id, entry) => known.set(id, { ...known.get(id), ...entry }),
+    once: async (id, { look, act }) => { const gave = (known.has(id) && await look(known.get(id))) || await act(); book.write(id, { state: 'done', gave }); } };
   const file = { Calendar: [['ID', 'Date', 'Space', 'Action', 'Party', 'Detail', 'Qty'], []] };
-  return { typed, counts, held, book, context: { book, file, t: (key) => key }, asOwner: async () => ({ step: (_, act) => act(app) }) };
+  return { page, typed, counts, held, book, context: { book, file, t: (key) => key }, asOwner: async () => ({ step: (_, act) => act(app) }) };
 }
 
 test('goods go to the place that the plan has for the word of the scenario, and any other word is the main store', async () => {
-  assert.deepEqual(routeOf(plan, move), { from: 'MAIN', to: 'BAR' });
-  assert.deepEqual(routeOf(plan, line('T2', 'Transfer', 'Back room → bar', 1)), { from: 'BACK', to: 'BAR' });
+  assert.deepEqual(routeOf(plan, move), { from: 'MAIN', to: 'MAIN-BAR' });
+  assert.deepEqual(routeOf(plan, line('T2', 'Transfer', 'Back room → bar', 1)), { from: 'MAIN-BACK', to: 'MAIN-BAR' });
   assert.equal(wayOf({}, { line: line('T3', 'Transfer', 'Store → attic', 1), plan }), null, 'the plan has no attic');
   assert.equal(wayOf({}, { line: move, plan }), moveGoods);
   const { context, asOwner, held } = stock({ MAIN: 9 });
@@ -47,10 +51,25 @@ test('goods go to the place that the plan has for the word of the scenario, and 
 
 test('a move that the page does not show, or that the store cannot give, is no move', async () => {
   const deaf = stock({ MAIN: 9 }, { deaf: true });
-  await assert.rejects(moveGoods(deaf.context, { line: move, plan }, deaf.asOwner), /BAR does not hold 3 more/);
+  await assert.rejects(moveGoods(deaf.context, { line: move, plan }, deaf.asOwner), /MAIN-BAR does not hold 3 more/);
   const empty = stock({ MAIN: 2 });
   await assert.rejects(moveGoods(empty.context, { line: move, plan }, empty.asOwner), /MAIN holds 2 "Cola" and not 3/);
   assert.deepEqual(empty.held, { MAIN: 2 });
+});
+
+test('a move into a closed month is refused with the words of the app, and is made once when the month is open', async () => {
+  const { page, context, asOwner, held, book } = stock({ MAIN: 9 }, { closed: true });
+  await assert.rejects(moveGoods(context, { line: move, plan }, asOwner), /refusalBooksClosedPeriodDated/);
+  assert.deepEqual([held, book.of('T1').before], [{ MAIN: 9 }, 0]);
+  page.closed = false;
+  await moveGoods(context, { line: move, plan }, asOwner);
+  assert.deepEqual(held, { MAIN: 6, 'MAIN-BAR': 3 });
+  book.write('T1', { state: 'failed' }); // the step broke off after the goods had gone
+  await moveGoods(context, { line: move, plan }, asOwner);
+  assert.deepEqual(held, { MAIN: 6, 'MAIN-BAR': 3 }, 'they do not go twice');
+  assert.throws(() => went(move, { before: 0 }, 2, 3), /not known/);
+  assert.throws(() => went(move, {}, 4, 3), /not known/);
+  assert.equal(went(waste, { before: 9 }, 8, -1), true);
 });
 
 test('what is thrown away leaves the stock as a loss with its cause', async () => {
@@ -76,7 +95,7 @@ test('the count goes over every place, and another number in all than the scenar
 });
 
 test('a place is read by its whole address, and each is made once inside the main store', async () => {
-  assert.deepEqual([...heldAt(['Cola MAIN-BAR 3 pcs', 'Cola MAIN 5 pcs', 'Tea MAIN 7 pcs'], 'Cola')], [['BAR', 3], ['MAIN', 5]]);
+  assert.deepEqual([...heldAt(['button: Cola MAIN-BAR · Lot 3 pieces', 'button: Cola MAIN · Lot 5 pieces', 'button: Tea MAIN · Lot 7 pieces'], 'Cola')], [['MAIN-BAR', 3], ['MAIN', 5]]);
   assert.equal(codeOfPlace('Back room'), 'BACK');
   const made = [], typed = {};
   const app = new Proxy({ fill: async (label, value) => { typed[label] = value; }, choose: async (label, value) => { typed[label] = value; }, tap: async (words) => { if (words === 'stockEditSave') made.push({ ...typed }); } },

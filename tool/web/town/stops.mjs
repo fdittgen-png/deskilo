@@ -21,11 +21,20 @@ export class Refusal extends Stop {}
 /** This computer has too little memory or disk left. */
 export class Shortage extends Stop {}
 
-/** The Stop that [e] is or comes from, since a step wraps what goes wrong in it, or null. */
-export function stopIn(e) {
-  for (let one = e; one; one = one.cause) if (one instanceof Stop) return one;
+/** What a page says was read whole, and the plan says why it is not what the file has: a gap at once, and no failure. */
+export class Explained extends Error {}
+
+/** The [Kind] of error that [e] is or comes from, since a step wraps what goes wrong in it, or null. */
+function inside(e, Kind) {
+  for (let one = e; one; one = one.cause) if (one instanceof Kind) return one;
   return null;
 }
+
+/** The Stop that [e] is or comes from, or null. */
+export const stopIn = (e) => inside(e, Stop);
+
+/** The Explained that [e] is or comes from, or null. */
+export const explainedIn = (e) => inside(e, Explained);
 
 /**
  * Runs [act] until it ends or somebody ends this program with a signal: then a Stop, so that the windows are closed and
