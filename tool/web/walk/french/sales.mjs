@@ -1,0 +1,53 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The French month: what the business sells. The amounts come from french_month.mjs, never from the app.
+import { SALES, totalsOf } from '../french_month.mjs';
+import { addCustomer, invoiceDirectly, invoiceNumber, shownDay } from '../ways.mjs';
+
+/** The people who rent a place by the month, by the name french_month.mjs gives them. The addresses are made up. */
+const COWORKERS = {
+  'Ana Morel': { firstName: 'Ana', lastName: 'Morel', street: '8 rue des Canuts', postalCode: '69004', city: 'Lyon' },
+  'Basile Roche': { firstName: 'Basile', lastName: 'Roche', street: '21 montée du Gourguillon', postalCode: '69005', city: 'Lyon' },
+  'Chloé Vidal': { firstName: 'Chloé', lastName: 'Vidal', street: '4 place des Tapis', postalCode: '69004', city: 'Lyon' },
+};
+
+/** What the invoice says for the line of the paper list. */
+const WORDS = {
+  'month, full': 'Place de travail, février 2027, temps plein',
+  'month, half': 'Place de travail, février 2027, mi-temps',
+};
+
+/** [cents] as a person in France types them: 24000 is "240,00". */
+export const typedAmount = (cents) => (cents / 100).toFixed(2).replace('.', ',');
+
+/** Adds the three people the first invoices go to. */
+export async function addCoworkers(owner, t) {
+  for (const customer of Object.values(COWORKERS)) await addCustomer(owner, t, customer);
+}
+
+/**
+ * Issues the invoice [key] of french_month.mjs, such as "F1", as the [nth] of the business, on the day the business is at.
+ * Net, VAT, total and the amount left open are compared with the paper, and the day on the invoice with that day.
+ */
+export async function issueSale(owner, t, key, nth) {
+  const sale = SALES[key];
+  await invoiceDirectly(owner, t, {
+    customer: sale.who,
+    lines: sale.lines.map(([what, , , cents]) => ({ text: WORDS[what], quantity: '1', price: typedAmount(cents) })),
+    number: invoiceNumber(nth, t), ...totalsOf(sale),
+  });
+  await owner.step('sees on ' + key + ' the day the business is at', async (app) => {
+    const day = shownDay(t.day, t.language);
+    const banner = t('systemDateBanner').split('{moment}')[0]; // it names the day on every page, so it proves nothing here
+    const words = (await app.words()).filter((line) => !line.includes(banner));
+    if (words.some((line) => line.includes(day))) return;
+    const dates = words.join(' ').match(/\d{1,2} \p{L}+\.? \d{4}/gu) ?? [];
+    throw Object.assign(new Error('expected ' + day + ', seen ' + (dates.join(', ') || 'no date')), { expected: day, seen: dates.join(', ') });
+  });
+}
+
+/** 1 February: the invoices F1 to F3 for the month. */
+export async function sellTheMonth(owner, t) {
+  await addCoworkers(owner, t);
+  for (const [i, key] of ['F1', 'F2', 'F3'].entries()) await issueSale(owner, t, key, i + 1);
+}

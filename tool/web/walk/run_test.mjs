@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { amountText, appDriver, centsAfter, centsBefore, centsIn, controlOf, esc, fieldsOf, fileOf, serve, unseenOf, wordsOf } from '../app_driver.mjs';
+import { issueSale } from './french/sales.mjs';
 import { askedOf, countOf, heaviest, together } from './calls.mjs';
 import { assertLocal, endOf, failureReport, faultsOf, fixedWords, messageIn, stackOf, verdictOf, wordsFrom } from './guard.mjs';
 import { BANK, BILLS, LEFT, ONLINE, RESULTS, SALES, totalsOf, workOut } from './french_month.mjs';
@@ -16,7 +17,10 @@ import { Person } from './person.mjs';
 import { measureForm, sizeFaults, sizeLines, sizesVerdict } from './sizes.mjs';
 import { lineOf, redOf, resultIn, tableOf } from './summary.mjs';
 import { ALLOWED, sumOf, taskLines, turnsVerdict } from './turns.mjs';
-import { arrive, costOf, createBusiness, describeBusiness, enterBusiness, own, visitOverview } from './ways.mjs';
+import {
+  arrive, chooseDay, clock, costOf, createBusiness, describeBusiness, enterBusiness, invoiceNumber, nameColumns, own, registerForVat,
+  shownDay, typeCustomer, visitOverview,
+} from './ways.mjs';
 
 const run = path.join(path.dirname(fileURLToPath(import.meta.url)), 'run.mjs');
 let passed = 0;
@@ -786,6 +790,78 @@ await test('a French journey has the words of the app and of Flutter in French',
   const t = wordsFrom({ left: '{n, plural, one{{n} facture} other{{n} factures}}' }, 'fr');
   assert.deepEqual([0, 1, 2].map((n) => t('left', { n })), ['0 facture', '1 facture', '2 factures']);
   assert.deepEqual([own(t, 'save'), own(t, 'more'), own(undefined, 'save')], ['Enregistrer', 'Plus', 'Save']);
+});
+
+/** A page that notes what is typed into it, answers [says] as its words, and lets every other turn pass. */
+function noting(says = () => []) {
+  const typed = {};
+  const uploads = [];
+  const app = new Proxy({
+    fill: async (label, value) => { typed[label] = value; },
+    upload: async (_, name, text) => { uploads.push(text); },
+    words: async () => says(),
+    has: async () => true,
+    held: async () => 'France',
+  }, { get: (own, name) => (name === 'then' ? undefined : own[name] ?? (async () => {})) });
+  return { app, typed, uploads, person: { step: (_, act) => act(app) } };
+}
+
+/** The words of the app in French, as a journey gets them. */
+const inFrench = () => wordsFrom(JSON.parse(fs.readFileSync(path.resolve(path.dirname(run), '../../../lib/l10n/app_fr.arb'), 'utf8')), 'fr');
+
+await test('a journey is at the day chosen for its business, and at the real one without', async () => {
+  const late = new Date('2026-12-31T23:30:00Z'); // the new year has begun in Paris
+  assert.equal(clock(late).date, '2027-01-01');
+  const { date, year, weekday, minute } = clock(late, '2027-02-01');
+  assert.deepEqual({ date, year, weekday, minute }, { date: '2027-02-01', year: '2027', weekday: 'Monday', minute: 30 });
+  assert.equal(invoiceNumber(2, { day: '2031-05-01' }), 'INV-2031-0002');
+  assert.equal(invoiceNumber(2), 'INV-' + clock().year + '-0002');
+  const t = inFrench();
+  t.day = '2027-02-03';
+  const { app, uploads } = noting();
+  await nameColumns(app, t, [{ amount: '288.00', text: 'F1' }]);
+  assert.match(uploads[0], /^2027-02-03,288\.00,F1$/m);
+});
+
+await test('the date of a business is chosen once the page says it, and a day that stopped is told', async () => {
+  const t = inFrench();
+  assert.equal(shownDay('2027-02-01', 'fr'), '1 févr. 2027');
+  assert.equal(shownDay('2027-02-01'), 'Feb 1, 2027');
+  const there = noting(() => ['Date choisie : 1 févr. 2027, 14:05 · Europe/Paris']);
+  await chooseDay(there.person, t, '2027-02-01');
+  assert.equal(there.typed[t('systemDateNew')], '01/02/2027');
+  assert.equal(t.day, '2027-02-01');
+  const stopped = noting(() => ['La journée du 3 févr. 2027 n’a pas pu être terminée. Cette tâche s’est arrêtée : relances.']);
+  await assert.rejects(chooseDay(stopped.person, t, '2027-02-04'), /3 févr\. 2027 n’a pas pu être terminée/);
+  assert.equal(t.day, '2027-02-01');
+});
+
+await test('a business states the address its journey names, and a customer who is a person has two names', async () => {
+  const t = inFrench();
+  const { person, app, typed } = noting();
+  await registerForVat(person, t, { street: '3 quai des Tanneurs', postalCode: '69001', city: 'Lyon' });
+  assert.equal(typed[t('legalIdentityCity')], 'Lyon');
+  assert.equal(typed[t('legalIdentityVatId')], 'FR44732829320');
+  await registerForVat(person, t);
+  assert.equal(typed[t('legalIdentityCity')], 'Strasbourg');
+  await typeCustomer(app, t, { firstName: 'Ana', lastName: 'Morel', street: '1 rue', postalCode: '69001', city: 'Lyon' });
+  assert.deepEqual([typed[t('personalInfoFirstName')], typed[t('billingCustomerLastName')]], ['Ana', 'Morel']);
+  assert.equal(typed[t('billingCustomerCompany')], undefined);
+});
+
+await test('the first invoices of the French month are typed as in France, at the figures of the paper', async () => {
+  const t = inFrench();
+  t.day = '2027-02-01';
+  let words = [];
+  const { person, typed } = noting(() => words);
+  const compared = [];
+  person.expectAmount = async (_, cents) => { compared.push(cents); };
+  words = [t('systemDateBanner', { moment: '1 févr. 2027, 09:00', zone: 'Europe/Paris' }), 'Date : 1 févr. 2027'];
+  await issueSale(person, t, 'F3', 3);
+  assert.equal(typed[t('standaloneInvoiceLinePrice')], '130,00');
+  assert.deepEqual(compared, [13000, 2600, 15600, 15600]);
+  words = [words[0], 'Date : 31 déc. 2026'];
+  await assert.rejects(issueSale(person, t, 'F3', 3), /expected 1 févr\. 2027, seen 31 déc\. 2026/);
 });
 
 await test('the French month on paper comes to its figures from its documents and its bank account', () => {
