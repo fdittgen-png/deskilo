@@ -124,7 +124,8 @@ export async function recordHours(context, { line, plan }, asOwner = ownerOf) {
   await book.once(line.id, {
     look: () => owner.step('looks whether ' + number + ' is there', async (app) => (there(await workOf(app, t, name, scroll, there)) ? { number } : null)),
     act: () => owner.step('records ' + typedLength(minutes) + ' of ' + who.name + ' (' + number + ')', async (app) => {
-      if (!await app.has(t('projectsAddKind', { kind: t('projectsKindTime') }))) await openWork(app, t, name);
+      // the button is the same on every project: without its name the hours would go to the one that was open before
+      if (!(await app.words()).includes(name) || !await app.has(t('projectsAddKind', { kind: t('projectsKindTime') }))) await openWork(app, t, name);
       await scroll(-100000); // the buttons stand at the top, and the list where it was read last
       await app.tap(t('projectsAddKind', { kind: t('projectsKindTime') }));
       await app.fill(t('projectsFieldWorkType'), number + ' ' + work);

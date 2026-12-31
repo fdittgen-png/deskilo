@@ -14,7 +14,7 @@ const line = (id, number, qty = 30) => ({ id, kind: 'Time entry', business: 'AT'
 
 /** A project that has [entries], four of them in view; a new one goes to its end, below the edge. */
 function office(entries) {
-  let top = 0, typed = {};
+  let top = 0, typed = {}, inside; // inside: the project whose work is open
   const known = new Map(), taps = [];
   const book = {
     entries: known, of: (id) => known.get(id), write: (id, entry) => known.set(id, { ...known.get(id), ...entry }),
@@ -25,20 +25,22 @@ function office(entries) {
       return gave;
     },
   };
-  const seen = () => entries.slice(top, top + 4);
+  const work = () => entries.filter((one) => (one.project ?? inside) === inside);
+  const seen = () => work().slice(top, top + 4);
   const app = {
-    has: async () => true,
+    has: async () => !!inside,
     tap: async (words, { beside } = {}) => {
       taps.push(words);
+      if (['Barn', 'Office'].includes(words)) inside = words;
       if (words === 'projectsAddKind') assert.equal(top, 0, 'the buttons stand at the top of the list');
       // as in the driver: a row out of view is taken for the whole list, and its first button is another entry's
       if (beside) (seen().find((one) => beside.endsWith(one.number + ' ') && !one.off) ?? seen().find((one) => !one.off)).off = true;
-      if (words === 'commonSave') entries.push({ number: typed.projectsFieldWorkType.split(' ')[0], minutes: 30 });
+      if (words === 'commonSave') entries.push({ number: typed.projectsFieldWorkType.split(' ')[0], minutes: 30, project: inside });
     },
     set: async (label, on) => { taps.push(label + ' ' + on); }, fill: async (label, value) => { typed[label] = value; if (label === 'sessionHoursExceptionDate') taps.push(value); }, choose: async () => {}, idle: async () => {}, sleep: async () => {}, press: async () => {}, see: async () => {},
     words: async () => {
-      const minutes = entries.filter((one) => !one.off).reduce((sum, one) => sum + one.minutes, 0);
-      return ['Billable hours ' + Math.floor(minutes / 60) + ' h ' + minutes % 60 + ' min', ...seen().map((one) => 'group: projectsKindTime · ' + one.number + ' Brief')];
+      const minutes = work().filter((one) => !one.off).reduce((sum, one) => sum + one.minutes, 0);
+      return ['Billable hours ' + Math.floor(minutes / 60) + ' h ' + minutes % 60 + ' min', ...(inside ? [inside] : []), ...seen().map((one) => 'group: projectsKindTime · ' + one.number + ' Brief')];
     },
   };
   const owner = { who: 'P4', place: 'business', inside: 'Atelier', step: (_, act) => act(app) };
@@ -97,6 +99,14 @@ test('an entry at the end of a long list is found', async () => {
   book.write('U1', { state: 'failed' });
   await recordHours(context, { line: line('U1', 'T1'), plan }, asOwner);
   assert.equal(entries.length, 61, 'it is not recorded again');
+});
+
+test('hours go to their own project, also when the work of another one is still open', async () => {
+  const { context, entries, asOwner } = office([]);
+  const both = { ...plan, outfit: { projects: [...plan.outfit.projects, { name: 'Office', basis: ['Overhead'], team: [] }] } };
+  await recordHours(context, { line: { ...line('U1', 'T1'), detail: 'T1 · Overhead · Accounts' }, plan: both }, asOwner);
+  await recordHours(context, { line: line('U2', 'T2'), plan: both }, asOwner);
+  assert.deepEqual(entries.map((one) => one.number + ' ' + one.project), ['T1 Office', 'T2 Barn']);
 });
 
 test('hours of the house are not billable and get no price; each day that is over gets its own later', async () => {
