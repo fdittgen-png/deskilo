@@ -71,7 +71,7 @@ List<RegisterDocument> registerDocuments(
   required DateTime to,
 }) => [
   for (final i in invoices)
-    if (!i.voided && !i.periodDay.isBefore(from) && i.periodDay.isBefore(to)) i,
+    if (!i.voided && i.standsIn(from, to)) i,
 ].._sortByDay();
 
 extension on List<RegisterDocument> {

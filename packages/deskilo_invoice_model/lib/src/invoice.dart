@@ -398,6 +398,13 @@ sealed class Invoice with _$Invoice implements SystemStamped {
   /// booking date) is compared with this one: compared with the moment it would be read on the device's clock.
   DateTime get issuedOn => _dayOf(issuedAt);
 
+  /// Whether it was issued in the days from [from] up to and without [to]: calendar days, on whatever clock they are given.
+  bool issuedWithin(DateTime from, DateTime to) {
+    DateTime day(DateTime d) => DateTime.utc(d.year, d.month, d.day);
+    final on = day(issuedAt);
+    return !on.isBefore(day(from)) && on.isBefore(day(to));
+  }
+
   /// The calendar day it was cancelled on, as [issuedOn]; null while it stands.
   DateTime? get voidedOn => switch (voidedAt) {
         null => null,

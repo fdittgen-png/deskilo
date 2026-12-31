@@ -72,7 +72,7 @@ List<Invoice> registeredInvoices(
   required DateTime to,
 }) => [
   for (final i in invoices)
-    if (!i.isVoided && !i.issuedOn.isBefore(from) && i.issuedOn.isBefore(to)) i,
+    if (!i.isVoided && i.issuedWithin(from, to)) i,
 ]..sort((a, b) => a.issuedAt.compareTo(b.issuedAt));
 
 String _buyerName(Invoice invoice) {
