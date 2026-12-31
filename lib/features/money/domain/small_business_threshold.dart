@@ -110,14 +110,17 @@ enum CountedOn {
 /// The key of the tax point that says which day counts for the limit; the policy for the VAT return has another.
 const _countedOnKey = 'small_business';
 
+/// A country's rule for the day an invoice counts on, and whether a professional has confirmed it.
+typedef CountedOnRule = ({CountedOn countedOn, bool confirmed});
+
 /// Which day counts in [country] on the day [asOf]: only its own row says so. The twin of the server's small_business_day_rule.
-// each year takes the rule of its own last day, so where a rule changes an invoice can stand in both years
-CountedOn countedOnOf(String country, {String? asOf, TaxReferenceSet? reference}) {
+// each year takes the rule of its own last day, so where a rule changes an invoice can stand in both years, or its goods in none
+CountedOnRule countedOnOf(String country, {String? asOf, TaxReferenceSet? reference}) {
   for (final row in (reference ?? ActiveTaxReference.current).ownRows(TaxDomain.taxPoint, country, asOf: asOf)) {
     if (row.key != _countedOnKey) continue;
     if (row.value case TaxPointValue(standard: 'receipt', :final invoiceOption, :final goods)) {
-      return invoiceOption || goods == 'delivery' ? CountedOn.taxDue : CountedOn.paid;
+      return (countedOn: invoiceOption || goods == 'delivery' ? CountedOn.taxDue : CountedOn.paid, confirmed: row.confirmed);
     }
   }
-  return CountedOn.issued;
+  return (countedOn: CountedOn.issued, confirmed: true);
 }

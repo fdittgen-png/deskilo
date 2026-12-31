@@ -211,12 +211,12 @@ void main() {
   });
 
   test('the data says which day counts: Germany the money, France the day the VAT falls due, a country without the row the day of issue', () {
-    expect(countedOnOf('DE', asOf: '2026-06-01'), CountedOn.paid);
-    expect(countedOnOf('DE', asOf: '2024-12-31'), CountedOn.issued);
-    expect(countedOnOf('FR', asOf: '2026-07-01'), CountedOn.taxDue);
-    expect(countedOnOf('FR', asOf: '2026-06-30'), CountedOn.issued);
+    expect(countedOnOf('DE', asOf: '2026-06-01').countedOn, CountedOn.paid);
+    expect(countedOnOf('DE', asOf: '2024-12-31').countedOn, CountedOn.issued);
+    expect(countedOnOf('FR', asOf: '2026-07-01').countedOn, CountedOn.taxDue);
+    expect(countedOnOf('FR', asOf: '2026-06-30').countedOn, CountedOn.issued);
     for (final country in ['AT', 'CH', '']) {
-      expect(countedOnOf(country, asOf: '2026-06-01'), CountedOn.issued, reason: country);
+      expect(countedOnOf(country, asOf: '2026-06-01').countedOn, CountedOn.issued, reason: country);
     }
   });
 }

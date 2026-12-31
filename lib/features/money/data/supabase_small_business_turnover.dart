@@ -42,6 +42,7 @@ SmallBusinessTurnover _turnoverFrom(Object? answer) {
     ))
       if (n.undated == undated) n.document,
   ];
+  final currency = row.string('currency');
   return SmallBusinessTurnover(
     year: row.integer('year'),
     turnoverMinor: row.integer('turnover_minor'),
@@ -63,6 +64,11 @@ SmallBusinessTurnover _turnoverFrom(Object? answer) {
     ),
     // a server of before says none of these where it counts by the day of issue
     countedOn: CountedOn.fromWire(row.stringOr('counts_on')),
+    countedOnConfirmed: row.boolOrNull('counts_on_confirmed') ?? true,
+    betweenRules: row.objects(
+      'between_rules',
+      (b) => (number: b.string('number'), currency: currency, amountMinor: b.integer('amount_minor')),
+    ),
     unpaidMinor: row.intOrNull('unpaid_minor') ?? 0,
     unpaidCount: row.intOrNull('unpaid_count') ?? 0,
     notCounted: named(undated: false),

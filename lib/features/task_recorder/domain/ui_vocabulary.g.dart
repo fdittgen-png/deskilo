@@ -7296,6 +7296,7 @@ const Set<String> uiKeys = {
   'sites-levels-failed',
   'sites-none',
   'slot-minutes',
+  'small-business-between-rules',
   'small-business-counted-on',
   'small-business-not-counted',
   'small-business-notice',
