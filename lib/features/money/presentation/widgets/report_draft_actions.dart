@@ -11,7 +11,8 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/language_words.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../application/save_designs.dart' show DesignChange;
+import '../../application/save_designs.dart' show DesignChange, DesignEdit;
+import '../../domain/design_part.dart';
 import '../../domain/invoice_pdf_template.dart';
 import '../../domain/report_kind.dart';
 import '../../domain/report_template_assembly.dart';
@@ -64,8 +65,9 @@ mixin ReportDraftActions on ConsumerState<ReportTemplateEditor> {
   bool _layoutInPlace = false;
 
   /// The designs as they were when the page opened. What somebody else stores meanwhile reaches the page as another
-  /// `widget.initial`; compared with that one, a document nobody touched here would look like a change.
-  late final InvoicePdfTemplate _openedWith = widget.initial;
+  /// `widget.initial`; compared with that one, a document nobody touched here would look like a change. A part changes
+  /// only when the person was told of what is stored now and decided about it, or saved it.
+  late InvoicePdfTemplate _openedWith = widget.initial;
 
   /// Whether the fields have been filled for the first time.
   bool _opened = false;
@@ -316,6 +318,54 @@ mixin ReportDraftActions on ConsumerState<ReportTemplateEditor> {
           reminderLevels: maxLevels,
         );
   }
+
+  /// What was changed on this page with the parts it touches and what the page showed of them, for a save.
+  DesignEdit editorEdit(int maxLevels) {
+    final (:bands, :layouts) = editorChanged(maxLevels);
+    return DesignEdit(
+      opened: _openedWith,
+      change: editorChange(maxLevels),
+      parts: {
+        for (final key in {...bands.keys, ...layouts.keys}) DesignPart.ofDraftKey(key),
+        for (final MapEntry(key: lang, value: draft) in editorTextDrafts.entries)
+          for (final key in textChanges(_openedTextsOf(lang), draft).keys) DesignPart.text(lang, key),
+      },
+    );
+  }
+
+  /// From now on [part] counts as seen as [stored], what somebody else made of it. The draft of this page stays, and
+  /// the next save puts it over that version.
+  void editorSaw(DesignPart part, Object? stored) => _openedWith = part.put(_openedWith, stored);
+
+  /// Puts what [part] counts as seen as into the draft, as a step that can be undone. A text has no steps: its panel
+  /// shows the other one.
+  void editorTakeSeen(DesignPart part) {
+    switch (part.sort) {
+      case DesignPartSort.document:
+        _histories
+            .putIfAbsent(part.draftKey, () => ReportEditHistory(editorStoredDraft(part.lang, part.name)))
+            .push(editorStoredDraft(part.lang, part.name), at: ref.read(clockProvider).now(), step: true);
+      case DesignPartSort.text:
+        final seen = part.of(_openedWith);
+        editorTextDrafts[part.lang] = {
+          for (final MapEntry(:key, :value) in editorTextsFor(part.lang).entries)
+            if (key != part.name) key: value,
+          if (seen is String) part.name: seen,
+        };
+        editorTextsEpoch++;
+      case DesignPartSort.addressWindow:
+        break; // another page moves it
+    }
+  }
+
+  /// Everything on this page is stored now and counts as seen; the page goes on from there.
+  void editorKeptOpen() {
+    _openedWith = editorAssemble(editorReminderLevels);
+    editorDirty = false;
+  }
+
+  /// Draws the open draft anew, after drafts were exchanged.
+  void editorRedraw() => _show(editorHistory.current);
 
   /// The bands and the layouts by [reportDraftKey] that say something else than when the page opened; empty ones were
   /// taken away.

@@ -9833,8 +9833,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookPeriodsClose => 'Close a period';
 
   @override
-  String get bookPeriodsCloseBody =>
-      'Choose the first and the last day. A period that has not ended cannot be closed.';
+  String bookPeriodsCloseBody(String day) {
+    return 'Choose the first and the last day. A period that has not ended cannot be closed: $day is the last day you can choose.';
+  }
 
   @override
   String get bookPeriodsClosedOwner => 'Closed by an owner';
@@ -9870,6 +9871,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookPeriodsNoExports => 'No export yet.';
+
+  @override
+  String bookPeriodsNothingYet(String day) {
+    return 'Every day that is over is closed already. The next period can be closed from $day on.';
+  }
 
   @override
   String get bookPeriodsReason => 'Why it is reopened';
@@ -16965,6 +16971,52 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get depositInCollectiveUnnamed =>
       'This deposit invoice is in a collective invoice. The payment is asked and recorded there.';
+
+  @override
+  String get designMovedChoose =>
+      'Choose one of the two versions for each entry first.';
+
+  @override
+  String designMovedInLanguage(String name, String language) {
+    return '$name, $language';
+  }
+
+  @override
+  String get designMovedIntro =>
+      'Nothing is saved yet. Choose which version stands.';
+
+  @override
+  String get designMovedLook => 'Look at the other version';
+
+  @override
+  String get designMovedMine => 'Take mine';
+
+  @override
+  String designMovedOther(String value) {
+    return 'The other version: $value';
+  }
+
+  @override
+  String get designMovedSubmit => 'Save this way';
+
+  @override
+  String get designMovedTaken =>
+      'Saved. The other version is on the page now; Undo brings yours back.';
+
+  @override
+  String get designMovedTakenText =>
+      'Saved. The other version is on the page now.';
+
+  @override
+  String designMovedText(String key) {
+    return 'Text “$key”';
+  }
+
+  @override
+  String get designMovedTheirs => 'Take theirs';
+
+  @override
+  String get designMovedUnknown => 'It has changed since you opened this page.';
 
   @override
   String get deskCustomerBookingCancelled => 'Cancelled';
@@ -55182,6 +55234,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'This payment is recorded for another customer. Take it back first.';
 
   @override
+  String refusalBookPeriodNotOver(String day) {
+    return 'This period has not ended. You can close it from $day on.';
+  }
+
+  @override
+  String get refusalBookPeriodOverlap =>
+      'Part of this period is already closed. Choose days that no closed period holds.';
+
+  @override
+  String refusalBookPeriodReturnNotOver(String day) {
+    return 'The period of this return has not ended. Filing it closes the period, so you can mark it as filed from $day on.';
+  }
+
+  @override
   String get refusalBooksClosedPeriodDated =>
       'This date lies inside a closed period of the books: nothing was recorded. A date in the open period is possible; only the owner can reopen the period.';
 
@@ -67701,6 +67767,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get setupGrowDocumentsOwn =>
       'Your invoices are printed with your own design.';
+
+  @override
+  String setupGrowDocumentsReplacedBy(String name, String date) {
+    return 'It replaced the design that $name saved on $date.';
+  }
+
+  @override
+  String get setupGrowDocumentsReplacedOther =>
+      'It replaced a design that was saved while this page was open.';
 
   @override
   String get setupGrowDocumentsReplaces =>
