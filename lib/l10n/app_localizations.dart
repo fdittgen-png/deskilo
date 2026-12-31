@@ -53414,7 +53414,7 @@ abstract class AppLocalizations {
   /// **'Loading this part of DesKilo…'**
   String get laterPartLoading;
 
-  /// #5830 The same, with how much of it has arrived.
+  /// #5830 The same, with how much of it has arrived. [not a count: percent]
   ///
   /// In en, this message translates to:
   /// **'Loading this part of DesKilo… {percent}%'**

@@ -6,7 +6,7 @@
   },
   "laterPartShare": "Loading this part of DesKilo… {percent}%",
   "@laterPartShare": {
-    "description": "#5830 The same, with how much of it has arrived.",
+    "description": "#5830 The same, with how much of it has arrived. [not a count: percent]",
     "placeholders": {
       "percent": {
         "type": "int"

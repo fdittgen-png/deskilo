@@ -53,16 +53,16 @@ void main() {
     final r = Process.runSync('node', ['tool/web/boot_status_test.mjs']);
     final out = '${r.stdout}${r.stderr}'.trim();
     expect(r.exitCode, 0, reason: out);
-    expect(out, contains('boot status: 23 cases passed'));
+    expect(out, contains('boot status: 30 cases passed'));
   });
 
   // The scripts that lay out the published web builds, each with the number of
   // cases it has today: one that no longer runs is seen.
   for (final (script, cases) in const [
-    ('versioned_build_test.mjs', 11),
+    ('versioned_build_test.mjs', 12),
     ('build_layout_test.mjs', 4),
     ('earlier_builds_test.mjs', 10),
-    ('demo_smoke_test.mjs', 13),
+    ('demo_smoke_test.mjs', 15),
     ('versioned_entry_test.mjs', 3),
     ('site_builder_test.mjs', 13),
     ('site_smoke_test.mjs', 7),
