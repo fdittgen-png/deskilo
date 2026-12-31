@@ -55,6 +55,9 @@ Future<void> initializeApp({
   await stages.attachCallback(dispatch, guard, secrets);
 }
 
+/// Whether somebody is signed in on this device, once the app is initialised and before there is a provider to ask.
+bool isSignedInHere() => Supabase.instance.client.auth.currentSession != null;
+
 /// #2343 — true when this build ships no default server and the device
 /// has not chosen one yet: the first start must ask before anything is
 /// contacted.

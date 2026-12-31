@@ -5,15 +5,13 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 
 import 'app/app_initializer.dart';
 import 'app/bootstrap.dart';
 import 'app/front_door.dart';
 import 'app/opening_route.dart';
 import 'app/whole_app_gate.dart';
-import 'core/demo/demo_reload_marker.dart';
-import 'core/demo/demo_reload_storage.dart';
+import 'core/demo/demo_reload_marker_provider.dart';
 import 'core/files/file_saver.dart';
 import 'core/l10n/app_language.dart' show fetchFirstLanguage;
 import 'core/locale/locale_controller.dart' show languageChosenHere;
@@ -101,8 +99,8 @@ Future<void> main() async {
         opensOnSignIn(
           asked,
           page: Uri.base,
-          signedIn: Supabase.instance.client.auth.currentSession != null,
-          inDemo: needsDemoReloadEntry(createDemoReloadMarker()?.read() ?? DemoReloadMarkerState.absent, asked),
+          signedIn: isSignedInHere(),
+          inDemo: demoVisitGoesOn(asked),
         );
     if (signIn || (kIsWeb && aPageIsShown)) {
       return openFrontDoor(asked: asked, signIn: signIn, open: openAppAt);

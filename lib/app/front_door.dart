@@ -20,7 +20,7 @@ import '../core/cache/read_retry.dart';
 import '../core/l10n/app_language.dart';
 import '../core/l10n/context_l10n.dart';
 import '../core/locale/locale_controller.dart';
-import '../core/navigation/routes.dart' show kHomeAddress;
+import '../core/navigation/routes.dart';
 import '../core/theme/theme_controller.dart';
 import '../core/trace/trace_logger.dart';
 import '../core/trace/trace_provider_observer.dart';
@@ -62,6 +62,7 @@ void openFrontDoor({required Uri asked, required bool signIn, required ValueChan
 );
 
 /// The sign-in, until the whole app is needed.
+@visibleForTesting
 class FrontDoor extends ConsumerStatefulWidget {
   const FrontDoor({required this.asked, required this.open, this.signIn = true, super.key});
 
@@ -177,7 +178,7 @@ class _DemoOffer extends StatelessWidget {
     key: const Key('demo-entry'),
     icon: const Icon(Icons.play_circle_outline),
     label: Text(context.l10n.demoEntryAction),
-    onPressed: () => context.push('/demo'),
+    onPressed: () => context.push(Routes.demo),
   );
 }
 

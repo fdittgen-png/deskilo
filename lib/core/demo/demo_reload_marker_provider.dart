@@ -8,3 +8,7 @@ import 'demo_reload_storage.dart';
 final demoReloadMarkerProvider = Provider<DemoReloadMarker?>(
   (ref) => createDemoReloadMarker(),
 );
+
+/// Whether a visit to the Demo goes on when the app opens at [route], asked before there is a provider.
+bool demoVisitGoesOn(Uri route) =>
+    needsDemoReloadEntry(createDemoReloadMarker()?.read() ?? DemoReloadMarkerState.absent, route);

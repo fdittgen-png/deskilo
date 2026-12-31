@@ -3164,6 +3164,7 @@ const Set<String> uiKeys = {
   'forward-target-sheet-retry',
   'french-platform-open',
   'french-platform-price',
+  'front-door',
   'front-door-failed',
   'front-door-loading',
   'front-door-retry',
