@@ -336,7 +336,10 @@ Une entreprise sous le seuil des petites entreprises ne facture pas la TVA. DesK
 - En France, une entreprise qui vend des biens a deux paires de limites : tout ce qu’elle vend face aux limites des biens, et ses services seuls face aux limites des services. Sans vente de biens, seules les limites des services s’appliquent.
 - Les factures qui ne disent pas si elles portent sur des biens ou un service comptent comme services. Les repas pris sur place et l’hébergement comptent avec les biens en France, mais l’app ne les reconnaît pas.
 - Les factures et les tickets dans une autre monnaie sont nommés et ne comptent pas. La vente de matériel que vous utilisiez compte ici, alors que la loi française l’écarte : déduisez-la vous-même.
-- Le droit allemand compte selon le jour du paiement, alors que l’app compte les factures selon leur jour d’émission.
+- En Allemagne, une facture compte le jour où elle est payée, et un paiement partiel compte pour sa part. Un avoir est déduit quand vous rendez l’argent. Ce qui est facturé et pas encore payé figure à côté du chiffre d’affaires avec son montant et ne compte pas encore.
+- Si une facture en Allemagne ou en France est marquée comme payée sans que le jour ait été enregistré, l’avis la nomme et ne la compte pas.
+- En France, une nouvelle règle vaut depuis le 1er juillet 2026, et l’app l’applique à 2026 et à chaque année suivante : c’est le jour où la TVA serait exigible qui compte. Un service compte le jour où il est payé, ou le jour de sa facture si vous avez choisi cela pour votre TVA. Les biens comptent le jour de leur livraison, ou le jour de la facture si elle n’indique pas de jour de livraison.
+- Pour 2025 et les années précédentes en France, et dans tous les autres pays, l’app compte une facture le jour où elle est émise. En France, une facture de service émise en décembre 2025 et payée en janvier 2026 compte donc dans les deux années.
 - En France, l’année où vous commencez, les limites sont réduites aux jours restants de l’année. L’app ne connaît pas votre premier jour d’activité et montre les limites entières.
 - L’app ne change jamais votre réglage de TVA d’elle-même et ne décide pas quelle vente est la première avec TVA. Demandez à votre service des impôts.
 

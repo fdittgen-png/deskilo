@@ -56,7 +56,6 @@ class SmallBusinessNotice extends ConsumerWidget {
     final standing = read.settled;
     if (standing == null) return const SizedBox.shrink();
     final running = standing.running;
-    final format = appFormatOf(context);
     final alerts = smallBusinessAlerts(standing);
     final sellsAtTill = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterTillSessions);
     final news = smallBusinessTillNews(standing);
@@ -68,6 +67,13 @@ class SmallBusinessNotice extends ConsumerWidget {
           text: _alertText(context, alert),
           severity: alert.limit.ends ? InlineBannerSeverity.error : InlineBannerSeverity.info,
         ),
+      if ((alerts.isNotEmpty || running.unpaidMatters) && running.countedOn != CountedOn.unknown)
+        InlineBanner(
+          key: const ValueKey('small-business-counted-on'),
+          icon: Icons.event_available_outlined,
+          text: _countedOnText(context, running),
+          severity: InlineBannerSeverity.info,
+        ),
       if (news.isNotEmpty) _TillNews(news: news, country: country, currency: currency),
       if (running.notCounted.isNotEmpty)
         InlineBanner(
@@ -75,11 +81,19 @@ class SmallBusinessNotice extends ConsumerWidget {
           icon: Icons.info_outline,
           text: l10n.smallBusinessNotCounted(
             '${running.year}',
-            [
-              for (final d in running.notCounted.take(_named))
-                '${d.number} (${format.moneyIn(d.currency).formatMinor(d.amountMinor)})',
-            ].join(', '),
+            _namesOf(context, running.notCounted),
             running.notCounted.skip(_named).length,
+          ),
+          severity: InlineBannerSeverity.info,
+        ),
+      if (running.undated.isNotEmpty)
+        InlineBanner(
+          key: const ValueKey('small-business-undated'),
+          icon: Icons.event_busy_outlined,
+          text: l10n.smallBusinessUndated(
+            _namesOf(context, running.undated),
+            running.undated.skip(_named).length,
+            '${running.year}',
           ),
           severity: InlineBannerSeverity.info,
         ),
@@ -91,6 +105,26 @@ class SmallBusinessNotice extends ConsumerWidget {
           severity: InlineBannerSeverity.info,
         ),
     ]);
+  }
+
+  /// The first of [documents] with their amounts, each in its own currency.
+  String _namesOf(BuildContext context, List<NotCountedDocument> documents) {
+    final format = appFormatOf(context);
+    return [
+      for (final d in documents.take(_named)) '${d.number} (${format.moneyIn(d.currency).formatMinor(d.amountMinor)})',
+    ].join(', ');
+  }
+
+  /// On which day an invoice counts here, and what of [running] waits for its money: the turnover is smaller by it.
+  String _countedOnText(BuildContext context, SmallBusinessTurnover running) {
+    final l10n = context.l10n;
+    final money = appFormatOf(context).moneyIn(currency);
+    final open = running.unpaidMinor;
+    return [
+      l10n.smallBusinessCountedOn(running.countedOn.name),
+      if (open > 0) l10n.smallBusinessUnpaid(money.formatMinor(open), running.unpaidCount),
+      if (open < 0) l10n.smallBusinessToGiveBack(money.formatMinor(-open)),
+    ].join(' ');
   }
 
   /// What [alert] says: the turnover, the limit and the day, then the part of the till and what no invoice says.

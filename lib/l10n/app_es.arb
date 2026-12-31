@@ -34520,6 +34520,7 @@
   "@sitesSubtitle": {
     "description": "#945 sites: sitesSubtitle"
   },
+  "smallBusinessCountedOn": "{day, select, paid{Aquí una factura cuenta el día en que se paga.} taxDue{Aquí un servicio cuenta el día en que se paga, o el día de su factura si usted eligió eso para su IVA. Los bienes cuentan el día en que se entregan.} other{Aquí una factura cuenta el día en que se emite.}}",
   "smallBusinessEndedOnDay": "{measures, select, services{Su volumen de negocio de servicios en {year} fue de {turnover} sin IVA. El {day} superó el límite de {limit} para servicios.} other{Su volumen de negocio en {year} fue de {turnover} sin IVA. El {day} superó el límite de {limit}.}} La franquicia para pequeñas empresas ha terminado, pero su empresa sigue configurada aquí como exenta.",
   "smallBusinessEndedWithYear": "{measures, select, services{Su volumen de negocio de servicios en {year} fue de {turnover} sin IVA. El {day} superó el límite de {limit} para servicios.} other{Su volumen de negocio en {year} fue de {turnover} sin IVA. El {day} superó el límite de {limit}.}} La franquicia para pequeñas empresas terminó con ese año, pero su empresa sigue configurada aquí como exenta.",
   "smallBusinessHelpTitle": "El límite de las pequeñas empresas",
@@ -34533,7 +34534,10 @@
   "smallBusinessTillNewsRead": "He leído esto",
   "smallBusinessTillNotCounted": "El volumen de negocio para el límite de pequeñas empresas aún no incluye las ventas de la caja.",
   "smallBusinessTillPart": "De ello, {amount} vienen de la caja.",
+  "smallBusinessToGiveBack": "Queda por devolver: {amount}. Este importe se resta cuando usted lo devuelve.",
+  "smallBusinessUndated": "Pagado, pero sin día de pago registrado: {documents}{more, plural, =0{} one{ y 1 más} other{ y {more} más}}. Estos importes faltan en su volumen de negocio de {year}.",
   "smallBusinessUnknown": "Su volumen de negocio para el límite de pequeñas empresas no se conoce, porque no se pudo leer.",
+  "smallBusinessUnpaid": "Aún sin pagar: {amount} de {count, plural, one{1 factura} other{{count} facturas}}. Este importe cuenta cuando llega el dinero.",
   "smallBusinessUnsaid": "{amount} cuentan como servicios porque las facturas no dicen qué se vendió.",
   "soleDecisionWhat": "{what, select, billApproved{Factura aprobada} billRejected{Factura rechazada} holdReleased{Factura retenida liberada} creditApplied{Nota de crédito aplicada} billWithdrawn{Documento retirado en favor de la factura} claimOffset{Reembolso propio compensado} claimPaid{Reembolso propio pagado} paymentReversed{Pago del reembolso propio anulado} billPaid{Factura pagada} billTaxStated{IVA de una factura indicado} requestAccepted{Solicitud propia aceptada} requestDeclined{Solicitud propia rechazada} tillRefund{Dinero devuelto en la caja} cashDifference{Caja cerrada con una diferencia} other{Decidido}}",
   "spaceAlreadyCheckedInHere": "Ya ha fichado aquí. Elija « Fichar la salida » para dejar la plaza.",

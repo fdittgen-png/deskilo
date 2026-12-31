@@ -106624,6 +106624,12 @@ abstract class AppLocalizations {
   /// **'Addresses, the levels at each, and who calls which home'**
   String get sitesSubtitle;
 
+  /// One sentence on which day an invoice counts for the limit for small businesses; it depends on the law of the country
+  ///
+  /// In en, this message translates to:
+  /// **'{day, select, paid{An invoice counts here on the day it is paid.} taxDue{Here a service counts on the day it is paid, or on the day of its invoice if you chose that for your VAT. Goods count on the day they are delivered.} other{An invoice counts here on the day it is issued.}}'**
+  String smallBusinessCountedOn(String day);
+
   /// The year before passed the limit that ends the exemption at once
   ///
   /// In en, this message translates to:
@@ -106732,11 +106738,29 @@ abstract class AppLocalizations {
   /// **'{amount} of it comes from the till.'**
   String smallBusinessTillPart(String amount);
 
+  /// The same where the open credit notes are more than the open invoices. {amount} arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Still to be given back: {amount}. It is taken off when you pay it back.'**
+  String smallBusinessToGiveBack(String amount);
+
+  /// Names the invoices that are marked as paid while no day of payment is recorded, so that they count in no year
+  ///
+  /// In en, this message translates to:
+  /// **'Paid, but nobody recorded the day: {documents}{more, plural, =0{} one{ and 1 more} other{ and {more} more}}. These amounts are not in your turnover of {year}.'**
+  String smallBusinessUndated(String documents, int more, String year);
+
   /// The turnover could not be read; a button Try again stands beside it
   ///
   /// In en, this message translates to:
   /// **'Your turnover for the small-business limit is not known, because it could not be read.'**
   String get smallBusinessUnknown;
+
+  /// Beside the turnover where an invoice counts when it is paid: what is invoiced and still open, without VAT. {amount} arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet paid: {amount} from {count, plural, one{1 invoice} other{{count} invoices}}. It counts when the money comes in.'**
+  String smallBusinessUnpaid(String amount, int count);
 
   /// The part of the services whose invoices do not say goods or services; the amount arrives formatted with its currency
   ///
