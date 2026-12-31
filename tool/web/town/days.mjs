@@ -30,6 +30,15 @@ export function daysOf(lines, { from, to, only }) {
   return [...days.values()];
 }
 
+/**
+ * The entry of [book] for choosing [date] in the business [id]: whoever comes back to a day, or to the morning after it, chooses
+ * it again under an entry of its own, since a step that the book has is not taken twice.
+ */
+export function choiceOf(book, id, date) {
+  const key = 'day/' + id + '/' + date, before = [...book.entries.keys()].filter((one) => one.startsWith(key)).length;
+  return key + (before ? '/' + before : '');
+}
+
 /** So many lines of one kind may fail in a run: then it is the way that is wrong, or the app, and not the line. */
 const FAILURES = 3;
 
@@ -110,9 +119,7 @@ class Day {
     // One moment for the whole day: each choice of a time is a page of its own, and no line needs a minute of its own.
     const needsDay = todo.some((line) => { const act = this.way(line); return act && !act.anyDay; });
     if (!needsDay || standsOn(book, plan.id) === date) return;
-    // who comes back to an earlier day chooses it again, under an entry of its own
-    const before = [...book.entries.keys()].filter((key) => key.startsWith('day/' + plan.id + '/' + date)).length;
-    await chooseDate(context, owner, plan, { date, minute: momentOf(todo), id: 'day/' + plan.id + '/' + date + (before ? '/' + before : '') });
+    await chooseDate(context, owner, plan, { date, minute: momentOf(todo), id: choiceOf(book, plan.id, date) });
   }
 
   /** Takes each of [todo] whose turn has come; one that fails is written down as a gap, and later runs leave it alone. */
@@ -148,7 +155,7 @@ class Day {
     const next = new Date(Date.parse(date) + 86400000).toISOString().slice(0, 10);
     const owner = await openAccount(context, plan.owner);
     await enter(owner, context, plan.name);
-    if (standsOn(context.book, plan.id) !== next) await chooseDate(context, owner, plan, { date: next, minute: 0, id: 'day/' + plan.id + '/' + next });
+    if (standsOn(context.book, plan.id) !== next) await chooseDate(context, owner, plan, { date: next, minute: 0, id: choiceOf(context.book, plan.id, next) });
     await this.take(todo);
   }
 

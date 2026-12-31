@@ -9,7 +9,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { StepFailure } from '../walk/person.mjs';
 import { Book } from './book.mjs';
-import { daysOf, live } from './days.mjs';
+import { choiceOf, daysOf, live } from './days.mjs';
 import { standsOn } from './moments.mjs';
 import { needsOf } from './needs.mjs';
 import { enough } from './others.mjs';
@@ -187,4 +187,12 @@ test('the stock is compared without what a tab took that is on no month', () => 
 test('a stop is found behind the step in which it came, and nothing else is one', () => {
   assert.equal(stopIn(new StepFailure('P1', 'taps', 'a window closed', new Error('a window closed'))), null);
   assert.ok(stopIn(new StepFailure('P1', 'reads', 'x', new Difference('x'))) instanceof Difference);
+});
+
+test('a day that was chosen before is chosen anew, the morning on which a month is closed a second time too', () => {
+  const book = { entries: new Map() };
+  assert.equal(choiceOf(book, 'BA', '2031-03-01'), 'day/BA/2031-03-01');
+  book.entries.set('day/BA/2031-03-01', { state: 'done' });
+  assert.equal(choiceOf(book, 'BA', '2031-03-01'), 'day/BA/2031-03-01/1');
+  assert.equal(choiceOf(book, 'BA', '2031-03-02'), 'day/BA/2031-03-02');
 });
