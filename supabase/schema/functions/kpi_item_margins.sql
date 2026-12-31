@@ -70,7 +70,9 @@ begin
            case when l.service_id is not null then nullif(btrim(l.unit), '') end as bought_in,
            case when l.net_cents is null then l.gross_cents
                 when l.nonrecoverable_tax_cents is null then l.net_cents + l.tax_cents
-                else l.net_cents + l.nonrecoverable_tax_cents end::bigint as cost
+                else l.net_cents + l.nonrecoverable_tax_cents end::bigint
+             -- a price that was credited is not what the item cost
+             - case when d.kind = 'bill' and l.service_id is not null then public.purchase_line_price_credit(l.id, v_cut, v_tz) else 0 end as cost
       from public.purchase_lines l
       join public.purchase_documents d on d.id = l.purchase_id and d.workspace_id = l.workspace_id
      where l.workspace_id = p_workspace_id and d.state = 'approved'

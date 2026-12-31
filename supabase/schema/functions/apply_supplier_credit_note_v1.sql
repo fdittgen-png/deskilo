@@ -24,6 +24,7 @@ declare
   v_expected bigint;
   v_result jsonb;
   v_rule text;
+  v_left bigint;
 begin
   if auth.uid() is null then perform public.refuse('DKN01', null, 'not signed in'); end if;
   select m.id into v_me from public.members m
@@ -87,6 +88,24 @@ begin
   if v_noted + v_amount > o.amount_cents then
     perform public.refuse('DKG11', jsonb_build_object('field', 'lines', 'reason', 'too_much', 'left_cents', o.amount_cents - v_noted),
       'the credit note is larger than its bill, with the notes before it');
+  end if;
+  -- a price is credited at most for what is left of the goods the line names: their item, or their words where they have none
+  select min(g.billed - g.noted) into v_left
+    from (select distinct l.service_id, case when l.service_id is null then lower(btrim(l.description)) end as words
+            from public.purchase_lines l where l.purchase_id = d.id and l.price_only) k
+   cross join lateral (
+     select coalesce(sum(x.gross_cents) filter (where n.id = b.id), 0) as billed,
+            coalesce(sum(x.gross_cents) filter (where n.id not in (b.id, d.id)), 0) as noted,
+            coalesce(sum(x.gross_cents) filter (where n.id = d.id), 0) as asked
+       from public.purchase_documents n join public.purchase_lines x on x.purchase_id = n.id
+      where n.workspace_id = p_workspace_id
+        and (n.id in (b.id, d.id) or n.original_document_id = b.id and n.kind = 'credit_note' and n.state = 'approved')
+        and x.service_id is not distinct from k.service_id
+        and (k.words is null or lower(btrim(x.description)) = k.words)) g
+   where g.noted + g.asked > g.billed;
+  if v_left is not null then
+    perform public.refuse('DKG11', jsonb_build_object('field', 'lines', 'reason', 'too_much', 'left_cents', greatest(v_left, 0)),
+      'the credit is larger than what is left of the line it corrects');
   end if;
   -- up to what remains it settles the bill; the supplier owes the rest
   v_settles := least(v_amount, greatest(o.amount_cents - v_paid, 0));
