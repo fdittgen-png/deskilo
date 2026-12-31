@@ -12,6 +12,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'lint_sources.dart';
+
 /// The tables whose rows or figures are money, stock, a place or an entitlement, or a request or draft that becomes one.
 ///
 /// Left out: the stores of request ids (command_request, purchase_requests, session_requests, reservation_requests),
@@ -160,20 +162,19 @@ Set<String> _namedByServer() {
   final scheduled = RegExp(r'cron\.schedule\((.{0,400}?)\)\s*;', dotAll: true);
   final started = RegExp(r'public\.([a-z0-9_]+)\(');
   return {
-    for (final f in Directory('supabase/functions').listSync(recursive: true).whereType<File>())
-      if (f.path.endsWith('.ts') && !f.path.contains('test'))
+    for (final f in filesWithExtension('supabase/functions', '.ts', recursive: true))
+      if (!f.path.contains('test'))
         for (final m in quoted.allMatches(f.readAsStringSync())) m[1]!,
-    for (final f in Directory('supabase/migrations').listSync().whereType<File>())
-      if (f.path.endsWith('.sql'))
-        for (final m in scheduled.allMatches(f.readAsStringSync()))
-          for (final s in started.allMatches(m[1]!)) s[1]!,
+    for (final f in sqlFiles('supabase/migrations'))
+      for (final m in scheduled.allMatches(f.readAsStringSync()))
+        for (final s in started.allMatches(m[1]!)) s[1]!,
   };
 }
 
 /// The snapshot of every function, by its name.
 Map<String, String> _snapshots() => {
-  for (final f in Directory('supabase/schema/functions').listSync().whereType<File>())
-    if (f.path.endsWith('.sql')) f.uri.pathSegments.last.replaceFirst('.sql', ''): f.readAsStringSync(),
+  for (final f in sqlFiles('supabase/schema/functions'))
+    f.uri.pathSegments.last.replaceFirst('.sql', ''): f.readAsStringSync(),
 };
 
 void main() {
