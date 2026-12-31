@@ -57,6 +57,19 @@ void main() {
     expect(sunday.nextBoundary, DateTime.utc(2027, 3, 28, 22));
   });
 
+  test('a moment on the clock of a business stays that moment and reads as the business\'s day and hour', () {
+    for (final (zone, day, hour) in [('Europe/Zurich', 12, 0), ('America/Los_Angeles', 11, 15)]) {
+      final there = onBusinessClock(lateEvening, zone);
+      expect(there.isAtSameMomentAs(lateEvening), isTrue, reason: zone);
+      expect((there.year, there.month, there.day, there.hour, there.minute), (2026, 11, day, hour, 30), reason: zone);
+    }
+    // read in UTC when the zone is not known, never on the device's clock
+    for (final zone in [null, '', 'Mars/Olympus']) {
+      final there = onBusinessClock(lateEvening, zone);
+      expect((there.isUtc, there.day, there.hour), (true, 11, 23), reason: '$zone');
+    }
+  });
+
   test('a missing or unknown zone is an unknown day, never the device\'s',
       () {
     expect(businessTodayAt(lateEvening, null), isA<UnknownBusinessDay>());

@@ -546,7 +546,7 @@ final _fixtures = <String, _Fixture>{
           {'label': 'Mugs', 'amount_cents': 3000, 'commercial': {'schema_version': 1, 'version': 1, 'supply': 'goods', 'line_id': 'l-1', 'tax_facts': {
             'free_of_vat': {'kind': 'union', 'from': 'FR', 'to': 'DE', 'sender': 'business', 'delivered_on': '2026-01-20'}}}},
         ],
-      })]),
+      }, clock: (at) => at)]),
       goodsProofsMissingProvider.overrideWith(
         (ref, id) async => [
           for (var i = 0; i < n; i++)

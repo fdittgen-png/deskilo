@@ -394,13 +394,25 @@ sealed class Invoice with _$Invoice implements SystemStamped {
   /// only, every operation happens on the settlement.
   bool get isFolded => settledByInvoiceId != null && !isVoided;
 
-  factory Invoice.fromRow(Map<String, dynamic> row) => Invoice(
+  /// The calendar day it was issued on, date-only, on the clock [issuedAt] carries. A day (the first of a period, a
+  /// booking date) is compared with this one: compared with the moment it would be read on the device's clock.
+  DateTime get issuedOn => _dayOf(issuedAt);
+
+  /// The calendar day it was cancelled on, as [issuedOn]; null while it stands.
+  DateTime? get voidedOn => switch (voidedAt) {
+        null => null,
+        final at => _dayOf(at),
+      };
+
+  /// The invoice of a stored [row]. [clock] puts a moment on the clock of the business that issued it: the server keeps
+  /// moments, and every paper, e-invoice and export reads the day of an invoice off [issuedAt] and [voidedAt].
+  factory Invoice.fromRow(Map<String, dynamic> row, {required DateTime Function(DateTime moment) clock}) => Invoice(
     system: SystemColumns.fromRow(row),
     id: row['id'] as String,
     workspaceId: row['workspace_id'] as String,
     memberId: row['member_id'] as String,
     number: row['number'] as String,
-    issuedAt: DateTime.parse(row['issued_at'] as String).toLocal(),
+    issuedAt: clock(DateTime.parse(row['issued_at'] as String)),
     period: row['period'] as String?,
     title: row['title'] as String,
     lines: [for (final line in (row['lines'] as List? ?? const [])) invoiceLineFromSnapshot(line as Map)],
@@ -424,7 +436,7 @@ sealed class Invoice with _$Invoice implements SystemStamped {
     workspaceAddress: row['workspace_address'] as String? ?? '',
     issuerName: row['issuer_name'] as String? ?? '', issuerMemberId: row['issuer_member_id'] as String?,
     signature: row['signature'] as String,
-    voidedAt: row['voided_at'] == null ? null : DateTime.parse(row['voided_at'] as String).toLocal(),
+    voidedAt: row['voided_at'] == null ? null : clock(DateTime.parse(row['voided_at'] as String)),
     voidedByName: row['voided_by_name'] as String? ?? '',
     replacesInvoiceId: row['replaces_invoice_id'] as String?,
     replacesNumber: row['replaces_number'] as String? ?? '',
@@ -459,6 +471,9 @@ sealed class Invoice with _$Invoice implements SystemStamped {
     ],
   );
 }
+
+/// The day [moment] falls on, date-only, on the clock it carries.
+DateTime _dayOf(DateTime moment) => DateTime(moment.year, moment.month, moment.day);
 
 /// The delivery term the [parties] of an invoice keep, its code and place as entered; '' when they name none.
 String _deliveryTermOf(Object? parties) => switch (parties) {
