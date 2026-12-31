@@ -91,7 +91,8 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
   compared with the scenario the moment it is made, and another one ends the run before the next line.
 - **corrections.mjs** puts right what went out with another total: `town.mjs correct SCENARIO PLAN --only BA` cancels the invoice or
   the order on its page, on the day on which the business stands, and makes it again. The book keeps the wrong one, and
-  `against` names it beside the figures. A quote that the customer accepted has no way back in the app and stays.
+  `against` names it beside the figures. A quote that the customer accepted stays beside the new one; `town.mjs aside SCENARIO PLAN --only BA`
+  sets it aside on its page when its total is not that of the scenario, since that cannot be undone.
 - **before.mjs** is what a step that sells, bills or pays looks for first, also when the book knows nothing of it: what it
   made before, in this business and by its own ID. An invoice, a bill or half a statement that nobody can explain ends the
   run. The till has no such look: a receipt names no ID, so a sale whose end is not known is looked at by hand.

@@ -5,6 +5,7 @@
 //   node tool/web/town/town.mjs count SCENARIO
 //   node tool/web/town/town.mjs prices SCENARIO
 //   node tool/web/town/town.mjs correct SCENARIO PLAN --only BA [--stack one]
+//   node tool/web/town/town.mjs aside SCENARIO PLAN --only BA [--stack one]
 //   node tool/web/town/town.mjs setup SCENARIO PLAN [--only BA,MI] [--stack one] [--web build/web]
 //   node tool/web/town/town.mjs hours SCENARIO PLAN --to 2031-01-31 --only BA [--stack one]
 //   node tool/web/town/town.mjs reopen SCENARIO PLAN --month 2031-01 --only BA --reason WORDS [--stack one]
@@ -117,8 +118,21 @@ const COMMANDS = {
         await context.windows.only(one.owner.id);
         await enter(await openAccount(context, one.owner), context, one.name);
         const own = lines.filter((line) => line.business === one.id), full = { ...context, file };
-        const rows = [...await putRight(full, one, own), ...await setAsideWrong(full, one, own), ...await hoursOnce(full, one, own), ...await hoursMissed(full, one, own), ...await matchesMissed(full, one, own, wayOf)];
+        const rows = [...await putRight(full, one, own), ...await hoursOnce(full, one, own), ...await hoursMissed(full, one, own), ...await matchesMissed(full, one, own, wayOf)];
         console.log(one.id + ': ' + (rows.join('\n  ') || 'nothing to put right'));
+      }
+    });
+  },
+  /** Sets the accepted quotes at a wrong price of the businesses of --only aside, which putting them right had to leave. */
+  aside: async ([scenario, plan]) => {
+    if (!scenario || !plan || !opt('only')) throw new Error('aside needs the scenario, the plan and --only');
+    const file = readFile(scenario), lines = readScenario(file);
+    await withTown(async (context) => {
+      for (const one of plannedBusinesses(file, readFile(plan), opt('only').split(','))) {
+        await context.windows.only(one.owner.id);
+        await enter(await openAccount(context, one.owner), context, one.name);
+        const rows = await setAsideWrong({ ...context, file }, one, lines.filter((line) => line.business === one.id));
+        console.log(one.id + ': ' + (rows.join('\n  ') || 'no quote to set aside'));
       }
     });
   },

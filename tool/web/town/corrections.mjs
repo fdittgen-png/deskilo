@@ -164,12 +164,12 @@ export async function setAsideWrong(context, plan, lines, asOwner = ownerOf, kin
       await kind.show(app, t, { number: was.number });
       return ownWords(await app.words()).some((words) => words.includes(t('quoteStatusSetAside')));
     };
-    await book.once(id, {
+    const once = book.once(id, {
       look: () => owner.step('looks whether ' + was.number + ' is set aside', async (app) => (await isAside(app) ? { number: was.number } : null)),
       act: () => owner.step('sets ' + was.number + ' aside', async (app) => {
         await kind.show(app, t, { number: was.number });
         const seen = await kind.total(app);
-        if (!seen || seen === due) return { number: was.number, kept: seen ?? 'no total' };
+        if (!seen || seen === due) return { number: was.number, kept: 'its total is ' + (seen ? 'right' : 'not there') };
         await app.tap(MORE, { exact: true, nth: -1 });
         await app.tap(t('quoteSetAsideAction'));
         await app.fill(t('quoteSetAsideReason'), REASON);
@@ -179,8 +179,15 @@ export async function setAsideWrong(context, plan, lines, asOwner = ownerOf, kin
         return { number: was.number, cents: seen };
       }),
     });
+    try {
+      await once;
+    } catch (e) { // the app refuses while an order made from it stands: the next quote is no matter of that
+      rows.push(line.id + ' ' + was.number + ' stays: ' + e.message.split('\n')[0]);
+      await context.windows.renew();
+      continue;
+    }
     const { kept } = book.of(id).gave;
-    rows.push(line.id + ' ' + was.number + (kept === undefined ? ' set aside' : ' stays: its total is ' + (kept === due ? 'right' : kept)));
+    rows.push(line.id + ' ' + was.number + (kept === undefined ? ' set aside' : ' stays: ' + kept));
   }
   return rows;
 }
