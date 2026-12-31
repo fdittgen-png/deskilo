@@ -602,7 +602,7 @@ Vous voulez choisir quand partent les deux factures automatiques : l'abonnement 
 - Chaque moitié demande que sa fonctionnalité soit activée dans [Fonctionnalités](help:user.features.switch) : « Factures d'abonnement » et « Factures de fin de mois ».
 - La facture d'abonnement peut donc porter sur un mois qui n'a pas encore commencé.
 - Les factures partent la nuit, d’elles-mêmes. Une nuit où le passage n’a pas eu lieu est rattrapée tant que le mois dure. Rien n’est émis pour les mois d’avant : facturez-les vous-même dans [L'écran Facturation](help:user.invoicing.hub).
-- Sous les jours, vous lisez quand le dernier passage a eu lieu, combien de factures il a émises et combien il n’a pas pu émettre. Touchez ce nombre, ou **Voir les raisons**, pour voir pour qui et pourquoi. Le passage suivant réessaie.
+- Sous les jours, vous lisez quand le dernier passage a eu lieu, combien de factures il a émises et combien il n’a pas pu émettre. Touchez ce nombre, ou **Voir les raisons**, pour voir pour qui et pourquoi. Le jour est celui de votre entreprise, aussi dans une entreprise de test à une date choisie. Le passage suivant réessaie.
 - La même liste nomme les dépenses prévues qui n’ont pas été saisies et les passages qui ont échoué. Vous ne voyez les dépenses prévues que si vous pouvez voir les dépenses.
 
 **Voir aussi:** [Règles de rappel](help:user.money.reminders.rules) · [Paliers tarifaires](help:user.money.billing.fee-bands)

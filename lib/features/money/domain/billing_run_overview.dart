@@ -94,8 +94,9 @@ class NotIssued {
   String get id => '${kind.name}-$subjectId-$period';
 }
 
-/// When the last run was and how many invoices it issued and could not issue that day.
-typedef BillingRun = ({DateTime ranAt, int issued, int notIssued});
+/// When the last run was and how many invoices it issued and could not issue that day. [day] is the one the business had
+/// then, as the invoices of that run carry it; [ranAt] is real time, which a business on a chosen date does not follow.
+typedef BillingRun = ({DateTime ranAt, DateTime? day, int issued, int notIssued});
 
 /// The last run and everything the runs could not make.
 class BillingRunOverview {
@@ -116,7 +117,7 @@ class BillingRunOverview {
     return BillingRunOverview(
       lastRun: run == null
           ? null
-          : (ranAt: run.dateTime('ran_at'), issued: run.integer('issued'), notIssued: run.integer('not_issued')),
+          : (ranAt: run.dateTime('ran_at'), day: run.dateTimeOrNull('looked_through'), issued: run.integer('issued'), notIssued: run.integer('not_issued')),
       notIssued: rows('not_issued'),
       expenses: rows('expenses'),
       failedRuns: rows('failed_runs'),

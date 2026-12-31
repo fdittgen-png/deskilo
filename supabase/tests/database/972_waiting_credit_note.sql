@@ -46,7 +46,7 @@ begin
   -- p1, p3, p4: 150.00 each; p2a 40.00, a first part; p2b 110.00, 50.00 above the rest.
   for i in 1..5 loop
     insert into public.ledger_entries (workspace_id, member_id, kind, category, amount_cents, description, period)
-    values (ws, m_p, 'credit', 'payment', (array[15000, 4000, 11000, 15000, 15000])[i], 'Payment ' || i, to_char(now(), 'YYYY-MM'))
+    values (ws, m_p, 'credit', 'payment', (array[15000, 4000, 11000, 15000, 15000])[i], 'Payment ' || i, to_char(now() at time zone 'Europe/Paris', 'YYYY-MM'))
     returning id into x;
     perform set_config('wc.' || (array['p1', 'p2a', 'p2b', 'p3', 'p4'])[i], x::text, false);
   end loop;
@@ -146,21 +146,21 @@ select throws_ok(format('delete from public.ledger_entries where id = %L', pg_te
 select is(pg_temp.match(pg_temp.v('c3'), 'i4', 'under_accepted'), 'done', 'the approved credit pays another invoice');
 
 insert into public.ledger_entries (workspace_id, member_id, kind, category, amount_cents, description, period)
-values (pg_temp.v('ws')::uuid, pg_temp.v('payer')::uuid, 'credit', 'adjustment', 700, 'A free credit', to_char(now(), 'YYYY-MM'));
+values (pg_temp.v('ws')::uuid, pg_temp.v('payer')::uuid, 'credit', 'adjustment', 700, 'A free credit', to_char(now() at time zone 'Europe/Paris', 'YYYY-MM'));
 select throws_ok($t$delete from public.ledger_entries where description = 'A free credit'$t$, 'P0001', null,
   'nor a credit no match made');
 
 -- ── a credit an older version booked: taken off the month, and used while it waited ──
 select is(pg_temp.match(pg_temp.v('p4'), 'i5', 'exact', 10000), 'done', 'a match waits');
 insert into public.ledger_entries (workspace_id, member_id, kind, category, amount_cents, description, period, allocation_mode)
-values (pg_temp.v('ws')::uuid, pg_temp.v('payer')::uuid, 'credit', 'adjustment', 5000, 'Credit note WC-5', to_char(now(), 'YYYY-MM'), 'legacy');
+values (pg_temp.v('ws')::uuid, pg_temp.v('payer')::uuid, 'credit', 'adjustment', 5000, 'Credit note WC-5', to_char(now() at time zone 'Europe/Paris', 'YYYY-MM'), 'legacy');
 select set_config('wc.c5', (select id from public.ledger_entries where description = 'Credit note WC-5')::text, false);
 select set_config('wc.e5', (pg_temp.part(pg_temp.v('p4'), 'i5')).event_id::text, false);
-select is(jsonb_path_exists(public.invoice_lines_for(pg_temp.v('payer')::uuid, to_char(now(), 'YYYY-MM')), '$[*] ? (@.label == "Credit note WC-5")'),
+select is(jsonb_path_exists(public.invoice_lines_for(pg_temp.v('payer')::uuid, to_char(now() at time zone 'Europe/Paris', 'YYYY-MM')), '$[*] ? (@.label == "Credit note WC-5")'),
   true, 'a credit no match made is a line of the next invoice');
 update public.invoice_match_payments set credit_ledger_id = pg_temp.v('c5')::uuid, resolution = 'over_credit_note'
  where event_id = pg_temp.v('e5')::uuid;
-select is(jsonb_path_exists(public.invoice_lines_for(pg_temp.v('payer')::uuid, to_char(now(), 'YYYY-MM')), '$[*] ? (@.label == "Credit note WC-5")'),
+select is(jsonb_path_exists(public.invoice_lines_for(pg_temp.v('payer')::uuid, to_char(now() at time zone 'Europe/Paris', 'YYYY-MM')), '$[*] ? (@.label == "Credit note WC-5")'),
   false, 'the credit of a waiting match is not');
 insert into public.invoice_match_payments (workspace_id, invoice_id, payment_ledger_id, amount_cents, resolution)
 values (pg_temp.v('ws')::uuid, pg_temp.v('i6')::uuid, pg_temp.v('c5')::uuid, 5000, 'under_accepted');

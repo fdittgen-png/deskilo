@@ -357,7 +357,7 @@ select is((select count(*)::int from ((select tab, body, count(*) from whole whe
   'each row as a whole is the same but for those columns');
 create temp view apart as select a.what from answers a join answers b on b.what = a.what and b.w = 2 where a.w = 1 and a.answer <> b.answer;
 select is((select string_agg(what, ', ' order by what) from apart), null, 'each step has the same answer, the refusals too');
-select is((select string_agg(what || ': ' || answer, ', ' order by step) from answers where w = 1 and answer like 'ERR%'), 'goods of tomorrow: ERR DKG07 a command is not in the future, February is not over: ERR P0001 a period that has not ended cannot be closed, a payment into closed January: ERR DKB08 this payment is dated inside a closed period of the books: it is booked in the open period, a payment of tomorrow: ERR P0001 payment date is in the future',
+select is((select string_agg(what || ': ' || answer, ', ' order by step) from answers where w = 1 and answer like 'ERR%'), 'goods of tomorrow: ERR DKG07 a command is not in the future, February is not over: ERR DKB09 a period that has not ended cannot be closed not_over, a payment into closed January: ERR DKB08 this payment is dated inside a closed period of the books: it is booked in the open period, a payment of tomorrow: ERR P0001 payment date is in the future',
   'on both sides a month that goes on is not closed, and nothing is booked into a closed one or on a day to come');
 -- what the months were for: the invoices, the expenses, the reminders and the end of a term are there
 select is((select concat_ws(' | ',

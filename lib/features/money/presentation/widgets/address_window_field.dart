@@ -13,6 +13,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/address_window.dart';
 import '../../providers/money_providers.dart';
 
@@ -45,11 +46,6 @@ class AddressWindowField extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final resolved = addressWindowForCountry(countryCode);
-    String labelOf(AddressWindow window) => switch (window) {
-          AddressWindow.left => l10n.addressWindowLeft,
-          AddressWindow.right => l10n.addressWindowRight,
-          AddressWindow.off => l10n.addressWindowOff,
-        };
     // The field names itself and says what it decides; a stand-in keeps the heading above it.
     final shown = standIn;
     if (shown == null) {
@@ -59,8 +55,8 @@ class AddressWindowField extends StatelessWidget {
         helper: l10n.addressWindowSubtitle,
         value: value == null ? '' : addressWindowWire(value!),
         items: [
-          ('', l10n.titleDashDetail(l10n.addressWindowCountry, labelOf(resolved))),
-          for (final window in AddressWindow.values) (addressWindowWire(window), labelOf(window)),
+          ('', l10n.titleDashDetail(l10n.addressWindowCountry, addressWindowLabel(l10n, resolved))),
+          for (final window in AddressWindow.values) (addressWindowWire(window), addressWindowLabel(l10n, window)),
         ],
         onChanged: (wire) => onChanged(
             wire == null || wire.isEmpty ? null : addressWindowFromWire(wire)),
@@ -114,3 +110,11 @@ class StoredAddressWindowField extends ConsumerWidget {
     );
   }
 }
+
+/// The words for [window]; null follows the country.
+String addressWindowLabel(AppLocalizations l10n, AddressWindow? window) => switch (window) {
+  AddressWindow.left => l10n.addressWindowLeft,
+  AddressWindow.right => l10n.addressWindowRight,
+  AddressWindow.off => l10n.addressWindowOff,
+  null => l10n.addressWindowCountry,
+};

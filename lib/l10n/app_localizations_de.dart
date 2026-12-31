@@ -9931,8 +9931,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bookPeriodsClose => 'Periode abschließen';
 
   @override
-  String get bookPeriodsCloseBody =>
-      'Wählen Sie den ersten und den letzten Tag. Eine Periode, die noch nicht zu Ende ist, kann nicht abgeschlossen werden.';
+  String bookPeriodsCloseBody(String day) {
+    return 'Wählen Sie den ersten und den letzten Tag. Eine Periode, die noch nicht zu Ende ist, kann nicht abgeschlossen werden: Der letzte wählbare Tag ist der $day.';
+  }
 
   @override
   String get bookPeriodsClosedOwner => 'Von einem Eigentümer abgeschlossen';
@@ -9969,6 +9970,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bookPeriodsNoExports => 'Noch kein Export.';
+
+  @override
+  String bookPeriodsNothingYet(String day) {
+    return 'Alle vergangenen Tage sind schon abgeschlossen. Die nächste Periode können Sie ab dem $day abschließen.';
+  }
 
   @override
   String get bookPeriodsReason => 'Warum sie wieder geöffnet wird';
@@ -17240,6 +17246,53 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get depositInCollectiveUnnamed =>
       'Diese Anzahlungsrechnung steckt in einer Sammelrechnung. Die Zahlung wird dort verlangt und erfasst.';
+
+  @override
+  String get designMovedChoose =>
+      'Wählen Sie zuerst für jeden Eintrag eine der beiden Fassungen.';
+
+  @override
+  String designMovedInLanguage(String name, String language) {
+    return '$name, $language';
+  }
+
+  @override
+  String get designMovedIntro =>
+      'Es ist noch nichts gespeichert. Wählen Sie, welche Fassung gelten soll.';
+
+  @override
+  String get designMovedLook => 'Andere Fassung ansehen';
+
+  @override
+  String get designMovedMine => 'Meine nehmen';
+
+  @override
+  String designMovedOther(String value) {
+    return 'Die andere Fassung: $value';
+  }
+
+  @override
+  String get designMovedSubmit => 'So speichern';
+
+  @override
+  String get designMovedTaken =>
+      'Gespeichert. Auf der Seite steht jetzt die andere Fassung; mit „Rückgängig“ holen Sie Ihre zurück.';
+
+  @override
+  String get designMovedTakenText =>
+      'Gespeichert. Auf der Seite steht jetzt die andere Fassung.';
+
+  @override
+  String designMovedText(String key) {
+    return 'Text „$key“';
+  }
+
+  @override
+  String get designMovedTheirs => 'Die andere nehmen';
+
+  @override
+  String get designMovedUnknown =>
+      'Seit Sie diese Seite geöffnet haben, wurde das geändert.';
 
   @override
   String get deskCustomerBookingCancelled => 'Storniert';
@@ -55844,6 +55897,20 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Zahlung ist für einen anderen Kunden erfasst. Nehmen Sie sie zuerst zurück.';
 
   @override
+  String refusalBookPeriodNotOver(String day) {
+    return 'Diese Periode ist noch nicht zu Ende. Sie können sie ab dem $day abschließen.';
+  }
+
+  @override
+  String get refusalBookPeriodOverlap =>
+      'Ein Teil dieser Periode ist schon abgeschlossen. Wählen Sie Tage, die in keiner abgeschlossenen Periode liegen.';
+
+  @override
+  String refusalBookPeriodReturnNotOver(String day) {
+    return 'Der Zeitraum dieser Erklärung ist noch nicht zu Ende. Mit der Abgabe wird die Periode abgeschlossen; Sie können sie deshalb ab dem $day als abgegeben markieren.';
+  }
+
+  @override
   String get refusalBooksClosedPeriodDated =>
       'Dieses Datum liegt in einem abgeschlossenen Buchungszeitraum: Es wurde nichts erfasst. Ein Datum im offenen Zeitraum ist möglich; nur der Inhaber kann den Zeitraum wieder öffnen.';
 
@@ -68505,6 +68572,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get setupGrowDocumentsOwn =>
       'Ihre Rechnungen werden mit Ihrem eigenen Design gedruckt.';
+
+  @override
+  String setupGrowDocumentsReplacedBy(String name, String date) {
+    return 'Er ersetzt das Design, das $name am $date gespeichert hat.';
+  }
+
+  @override
+  String get setupGrowDocumentsReplacedOther =>
+      'Er ersetzt ein Design, das gespeichert wurde, während diese Seite offen war.';
 
   @override
   String get setupGrowDocumentsReplaces =>

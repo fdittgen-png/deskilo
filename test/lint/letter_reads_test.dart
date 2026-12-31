@@ -41,6 +41,9 @@ const _gatherers = {
   // Built only from remindInvoice (invoice_followup_actions.dart).
   'lib/features/money/presentation/invoice_reminder_letter.dart':
       'remindInvoice reads the template with readPolicy',
+  // Draws the designs it is handed, never the stored ones: the open draft, and a version the save named.
+  'lib/features/money/presentation/widgets/design_draft_letter.dart':
+      'its callers hand over the designs they hold',
   // Shows nothing until the watched template holds a value.
   'lib/features/money/presentation/widgets/setup_sample_invoice.dart':
       'watches invoicePdfTemplateProvider and waits for its value',

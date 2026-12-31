@@ -67,6 +67,7 @@ scripts/supplier_credit_race.sh
 scripts/supplier_refund_race.sh
 scripts/till_money_race.sh
 scripts/supplier_seen_race.sh
+scripts/document_designs_race.sh
 scripts/whatsapp_groups_race.sh
 scripts/business_link_code_race.sh
 scripts/business_exchange_check.sh

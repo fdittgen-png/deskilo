@@ -602,7 +602,7 @@ Vuole scegliere quando partono le due fatture automatiche: l'abbonamento prima d
 - Ciascuna metà richiede che la sua funzione sia attivata in [Funzionalità](help:user.features.switch): «Fatture di abbonamento» e «Fatture di fine mese».
 - La fattura di abbonamento può quindi riferirsi a un mese non ancora iniziato.
 - Le fatture partono di notte, da sole. Una notte in cui l’esecuzione non ha avuto luogo viene recuperata finché dura il mese. Per i mesi precedenti non viene emesso nulla: li fatturi Lei in [La schermata Fatturazione](help:user.invoicing.hub).
-- Sotto i giorni legge quando è avvenuta l’ultima esecuzione, quante fatture ha emesso e quante no. Tocchi quel numero, o **Mostra i motivi**, per vedere per chi e perché. L’esecuzione successiva riprova.
+- Sotto i giorni legge quando è avvenuta l’ultima esecuzione, quante fatture ha emesso e quante no. Tocchi quel numero, o **Mostra i motivi**, per vedere per chi e perché. Il giorno è quello della Sua attività, anche in un’attività di prova con una data scelta. L’esecuzione successiva riprova.
 - Lo stesso elenco nomina le spese previste non registrate e le esecuzioni non riuscite. Vede le spese previste solo se può vedere le spese.
 
 **Vedi anche:** [Regole di sollecito](help:user.money.reminders.rules) · [Fasce tariffarie](help:user.money.billing.fee-bands)

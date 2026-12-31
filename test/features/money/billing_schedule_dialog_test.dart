@@ -30,8 +30,8 @@ const _expense = NotIssued(
 );
 
 /// The last run of 29 December, noon UTC, which was the 30th in the business.
-BillingRun _run({int issued = 2, int notIssued = 0}) =>
-    (ranAt: DateTime.utc(2026, 12, 29, 12), issued: issued, notIssued: notIssued);
+BillingRun _run({int issued = 2, int notIssued = 0, DateTime? day}) =>
+    (ranAt: DateTime.utc(2026, 12, 29, 12), day: day, issued: issued, notIssued: notIssued);
 
 /// Opens the dialog in a business thirteen hours ahead of UTC, on the instant of its last run.
 Future<void> _open(
@@ -83,6 +83,23 @@ void main() {
     // 29 December is over there, so the next day is the one for February
     expect(_text(tester, 'billing-when-line'), 'Issued on Jan 29 for February');
     expect(_link, findsNothing);
+  });
+
+  testWidgets('the day of the last run is the one the business had, not the real one of the server', (tester) async {
+    // a test business on a chosen date: the run of its 1 February took place on the real 29 December
+    final overview = BillingRunOverview.fromJson(const {
+      'last_run': {'looked_through': '2027-02-01', 'ran_at': '2026-12-29T12:00:00Z', 'issued': 2, 'not_issued': 0},
+    });
+    await _open(tester, () => overview);
+    expect(_text(tester, 'billing-last-run'), _en.billingLastRun('Feb 1', 2));
+  });
+
+  testWidgets('a run whose day is not known shows the day of its real moment', (tester) async {
+    final overview = BillingRunOverview.fromJson(const {
+      'last_run': {'ran_at': '2026-12-29T12:00:00Z', 'issued': 2, 'not_issued': 0},
+    });
+    await _open(tester, () => overview);
+    expect(_text(tester, 'billing-last-run'), _en.billingLastRun('Dec 30', 2));
   });
 
   testWidgets('0 days reads as the first of the month', (tester) async {
