@@ -180,6 +180,8 @@ class ProjectEntry {
     this.place,
     this.supplier,
     this.sell,
+    this.sellGross = false,
+    this.sellNet,
     this.cost,
     this.costNet,
     this.invoice,
@@ -238,8 +240,15 @@ class ProjectEntry {
   final String? place;
   final String? supplier;
 
-  /// The customer's price before VAT: per hour for time, for one unit of a sale.
+  /// The customer's price as it was typed: per hour for time, for one unit of a sale. It is one before VAT unless [sellGross].
   final ExactDecimal? sell;
+
+  /// Whether [sell] has the VAT in it.
+  final bool sellGross;
+
+  /// What an entry with [sellGross] comes to before VAT, in the smallest unit of the business's money, as the server reckons
+  /// the line of its invoice; null for a price before VAT, and where the server did not say it.
+  final int? sellNet;
 
   /// What the supplier asks, per hour for time and for one unit of a sale: [costNet] before VAT, or [cost] with VAT on an entry from before.
   final ExactDecimal? cost, costNet;

@@ -23,7 +23,7 @@ Uint8List projectWorkCsv(
   required List<(String, String)> head,
   required ProjectWorkWords words,
 }) {
-  final columns = projectWorkColumns(milestones: milestones, seesCost: report.seesCost);
+  final columns = projectWorkColumns(milestones: milestones, seesCost: report.seesCost, pricesWithVat: report.pricesWithVat);
   final lines = [
     for (final (name, value) in head) '${csvCell(name)},${csvCell(value)}',
     '',
@@ -45,7 +45,9 @@ String _cell(ProjectEntry e, ProjectWorkColumn column, int digits, String curren
     ProjectWorkColumn.milestone => csvCell(words.milestoneOf(e)),
     ProjectWorkColumn.minutes => e.timed ? '${e.minutes}' : '',
     ProjectWorkColumn.quantity => csvCell(words.quantityOf(e)),
-    ProjectWorkColumn.price => e.sell == null ? '' : _price(e.sell!, currency),
+    // a price with the VAT in it beside the others would be read as one before VAT
+    ProjectWorkColumn.price => e.sell == null || e.sellGross ? '' : _price(e.sell!, currency),
+    ProjectWorkColumn.priceWithVat => e.sell == null || !e.sellGross ? '' : _price(e.sell!, currency),
     ProjectWorkColumn.net => amount(projectEntryNet(e, digits)),
     ProjectWorkColumn.state => csvCell(words.stateOf(e)),
     ProjectWorkColumn.supplier => csvCell(words.supplierOf(e)),

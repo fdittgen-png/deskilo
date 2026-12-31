@@ -22,12 +22,15 @@ typedef DemoOrderGoods = ({
 });
 
 /// What [quantity] costs at [unitPriceMinor] each, in the money of the business: the order's own, or by [rate] from the
-/// order's. Null when the rate cannot be read.
-int? demoOrderPriceMinor(ExactQuantity quantity, int unitPriceMinor, {String? rate}) {
+/// order's. A price with VAT of [vatInPrice] percent in it counts without it: the VAT leaves the amount, in the one
+/// rounding at the end. Null when the rate cannot be read.
+int? demoOrderPriceMinor(ExactQuantity quantity, int unitPriceMinor, {String? rate, double vatInPrice = 0}) {
   final by = rate == null ? ExactQuantity.parse('1') : ExactQuantity.tryParse(rate).value;
   if (by == null) return null;
   final one = BigInt.from(10).pow(exactQuantityScale * 2);
-  return _rounded(quantity.micro * by.micro * BigInt.from(unitPriceMinor), one).toInt();
+  final hundred = ExactQuantity.parse('100').micro;
+  final withVat = hundred + ExactQuantity.parse('$vatInPrice').micro;
+  return _rounded(quantity.micro * by.micro * BigInt.from(unitPriceMinor) * hundred, one * withVat).toInt();
 }
 
 /// The cost of the goods of one space of the Demo.

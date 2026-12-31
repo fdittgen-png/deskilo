@@ -306,7 +306,10 @@ class _InvoiceFormState extends ConsumerState<_InvoiceForm> {
       onSubmit: _create,
       pinned: (context) => ProjectChoiceFoot(
         problem: _problem,
-        total: projectMoney(format, _choice.total(digits)),
+        total: switch (_choice.total(digits)) {
+          final total? => projectMoney(format, total),
+          null => l10n.stockPutAwayCostUnknown,
+        },
         serviceDay: _choice.serviceDay,
         servedLater: _choice.servedLater,
         bills: [if (buys) for (final b in _choice.bills(digits)) bill(b)],
@@ -349,8 +352,9 @@ class _InvoiceFormState extends ConsumerState<_InvoiceForm> {
     Widget offered(ProjectEntry e) => ProjectChoiceLine(
       entry: e,
       line: line(e),
-      amount: switch (e.sell) {
-        final price? => projectMoney(format, projectEntryTotal(e, price, digits)),
+      // under a sum before VAT; the line itself says the price as it was typed
+      amount: switch (projectEntrySales(e, digits)) {
+        final net? => projectMoney(format, net),
         null => '',
       },
       ticked: choice.ticked.contains(e.id),

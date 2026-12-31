@@ -51312,7 +51312,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectsFieldSell => 'Precio sin IVA';
 
   @override
+  String get projectsFieldSellGross => 'Precio con IVA';
+
+  @override
   String get projectsFieldSellHourly => 'Precio sin IVA / h';
+
+  @override
+  String get projectsFieldSellHourlyGross => 'Precio con IVA / h';
 
   @override
   String get projectsFieldStart => 'Inicio';
@@ -51575,6 +51581,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String projectsRunsUntil(String day) {
     return 'En curso hasta el $day';
+  }
+
+  @override
+  String projectsSaleGross(String amount) {
+    return '$amount IVA incluido';
   }
 
   @override
@@ -52539,6 +52550,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String purchaseOrderPriceElsewhere(String price, String currency) {
     return 'El precio del proveedor es $price. Este pedido está en $currency: el precio no se convierte.';
+  }
+
+  @override
+  String purchaseOrderPriceNet(String amount) {
+    return '$amount sin IVA';
   }
 
   @override
@@ -61627,7 +61643,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'feriado, puente, navidad, cerrado';
 
   @override
-  String get searchWordsFunctionPurchaseOrders => 'comprar, compra, reponer';
+  String get searchWordsFunctionPurchaseOrders =>
+      'comprar, compra, reponer, precio con IVA';
 
   @override
   String get searchWordsFunctionRoleManagement =>
@@ -61663,7 +61680,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStandaloneInvoicing =>
-      'margen por proyecto, horas por proyecto, rentabilidad de proyectos';
+      'margen por proyecto, horas por proyecto, rentabilidad de proyectos, precio con IVA, precio bruto';
 
   @override
   String get searchWordsFunctionStockManagement =>
@@ -70747,6 +70764,40 @@ class AppLocalizationsEs extends AppLocalizations {
       'Direcciones, las plantas de cada una y la sede de cada socio';
 
   @override
+  String smallBusinessBetweenRules(
+    String documents,
+    int more,
+    int count,
+    String total,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: ' y $more más',
+      one: ' y 1 más',
+      zero: '',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: ', $total en total',
+      one: '',
+      zero: '',
+    );
+    return 'Estos importes no cuentan en ningún año, porque la regla cambió entre los dos años: $documents$_temp0$_temp1. Los bienes se entregaron, o el dinero llegó, antes del año de la factura. Pregunte a su asesor fiscal a qué año pertenecen.';
+  }
+
+  @override
+  String smallBusinessCountedOn(String day) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      'paid': 'Aquí una factura cuenta el día en que se paga.',
+      'taxDue': 'Aquí un servicio cuenta el día en que se paga, o el día de su factura si usted eligió eso para su IVA. Los bienes cuentan el día en que se entregan.',
+      'other': 'Aquí una factura cuenta el día en que se emite.',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String smallBusinessEndedOnDay(
     String measures,
     String year,
@@ -70863,6 +70914,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String smallBusinessRuleUnconfirmed(String message) {
+    return '$message Un profesional fiscal todavía no ha confirmado esta regla.';
+  }
+
+  @override
   String smallBusinessTillNews(String limit, String day) {
     return 'Las ventas de la caja cuentan ahora para el límite de pequeñas empresas. Con ellas, su volumen de negocio superó $limit el $day.';
   }
@@ -70880,8 +70936,36 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String smallBusinessToGiveBack(String amount) {
+    return 'Queda por devolver: $amount. Este importe se resta cuando usted lo devuelve.';
+  }
+
+  @override
+  String smallBusinessUndated(String documents, int more, String year) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: ' y $more más',
+      one: ' y 1 más',
+      zero: '',
+    );
+    return 'Pagado, pero sin día de pago registrado: $documents$_temp0. Estos importes faltan en su volumen de negocio de $year.';
+  }
+
+  @override
   String get smallBusinessUnknown =>
       'Su volumen de negocio para el límite de pequeñas empresas no se conoce, porque no se pudo leer.';
+
+  @override
+  String smallBusinessUnpaid(String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count facturas',
+      one: '1 factura',
+    );
+    return 'Aún sin pagar: $amount de $_temp0. Este importe cuenta cuando llega el dinero.';
+  }
 
   @override
   String smallBusinessUnsaid(String amount) {

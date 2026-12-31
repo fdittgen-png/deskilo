@@ -13,5 +13,11 @@
   "smallBusinessTillNews": "Die Verkäufe der Kasse zählen jetzt für die Kleinunternehmergrenze mit. Mit ihnen hat Ihr Umsatz am {day} die Grenze von {limit} überschritten.",
   "smallBusinessTillNewsRead": "Ich habe das gelesen",
   "smallBusinessUnknown": "Ihr Umsatz für die Kleinunternehmergrenze ist nicht bekannt, weil er nicht gelesen werden konnte.",
-  "smallBusinessHelpTitle": "Die Grenze für Kleinunternehmer"
+  "smallBusinessHelpTitle": "Die Grenze für Kleinunternehmer",
+  "smallBusinessCountedOn": "{day, select, paid{Eine Rechnung zählt hier am Tag ihrer Zahlung.} taxDue{Eine Dienstleistung zählt hier am Tag ihrer Zahlung, oder am Tag ihrer Rechnung, wenn Sie das für Ihre Umsatzsteuer gewählt haben. Waren zählen am Tag ihrer Lieferung.} other{Eine Rechnung zählt hier am Tag ihrer Ausstellung.}}",
+  "smallBusinessUnpaid": "Noch nicht bezahlt: {amount} aus {count, plural, one{1 Rechnung} other{{count} Rechnungen}}. Der Betrag zählt, sobald das Geld eingeht.",
+  "smallBusinessToGiveBack": "Noch zurückzuzahlen: {amount}. Der Betrag wird abgezogen, sobald Sie ihn zurückzahlen.",
+  "smallBusinessUndated": "Bezahlt, aber ohne festgehaltenen Zahlungstag: {documents}{more, plural, =0{} one{ und 1 weitere} other{ und {more} weitere}}. Diese Beträge fehlen in Ihrem Umsatz {year}.",
+  "smallBusinessBetweenRules": "Diese Beträge zählen in keinem Jahr, weil sich die Regel zwischen den beiden Jahren geändert hat: {documents}{more, plural, =0{} one{ und 1 weitere} other{ und {more} weitere}}{count, plural, =0{} one{} other{, zusammen {total}}}. Die Waren wurden vor dem Jahr der Rechnung geliefert, oder das Geld ging vorher ein. Fragen Sie Ihre Steuerberatung, in welches Jahr sie gehören.",
+  "smallBusinessRuleUnconfirmed": "{message} Diese Regel ist noch nicht von einer Steuerberatung bestätigt."
 }

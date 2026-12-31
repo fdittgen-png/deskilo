@@ -9,6 +9,8 @@ import 'counterpart_shipment.dart';
 import 'counterpart_sync.dart';
 import 'link_auto_accept.dart';
 import 'order_line_variant.dart';
+import 'purchase_line_amounts.dart';
+import 'purchase_match.dart' show orderQuantityOf;
 
 export 'counterpart_shipment.dart';
 export 'counterpart_sync.dart';
@@ -78,6 +80,7 @@ class CounterpartLine {
     this.unitCode = '',
     this.articleCode = '',
     this.priced = true,
+    this.priceWithVat,
     this.match,
   });
 
@@ -91,6 +94,10 @@ class CounterpartLine {
       quantity: num.parse('${r.raw('quantity')}'),
       unitPriceCents: r.intOrNull('unit_price_cents') ?? 0,
       priced: r.intOrNull('unit_price_cents') != null,
+      priceWithVat: switch (r.objectOrNull('price_with_vat')) {
+        final p? => (cents: p.integer('cents'), percent: double.parse('${p.raw('percent')}')), // the terms say it as text
+        null => null,
+      },
       unit: r.objectOrNull('unit')?.stringOrNull('label') ?? '',
       unitCode: r.objectOrNull('unit')?.stringOrNull('code') ?? '',
       articleCode: r.stringOrNull('article_code')?.trim() ?? '',
@@ -101,7 +108,11 @@ class CounterpartLine {
   final String id;
   final String description;
   final num quantity;
+  /// The price of one before VAT, in whole cents: what every server says.
   final int unitPriceCents;
+
+  /// The price as it was typed with the VAT in it, and the percent of that VAT; null where the price is one before VAT.
+  final ({int cents, double percent})? priceWithVat;
 
   /// The unit as the sender names it; empty for none.
   final String unit;
@@ -118,8 +129,21 @@ class CounterpartLine {
   /// The id of the line of the reader's own document this one belongs to; null for none.
   final String? match;
 
-  /// The line's net amount.
-  int get netCents => (quantity * unitPriceCents).round();
+  /// The line's amount before VAT: of a price with VAT the VAT leaves the amount, not the price of one.
+  int get netCents => purchaseLineAmounts(
+    quantity: orderQuantityOf(quantity),
+    unitPriceCents: priceWithVat?.cents ?? unitPriceCents,
+    percent: priceWithVat?.percent,
+    priceGross: priceWithVat != null,
+  ).netCents;
+
+  /// Whether the price is the one of [other], as the server compares two lines: before VAT, and with VAT where both say it. Where only one
+  /// says it, the lines come to the same amount before VAT but for the cent of one rounding.
+  bool samePrice(CounterpartLine other) =>
+      unitPriceCents == other.unitPriceCents &&
+      ((priceWithVat == null) == (other.priceWithVat == null)
+          ? priceWithVat == other.priceWithVat
+          : (netCents - other.netCents).abs() <= 1);
 }
 
 /// The terms the two businesses share: nothing else of a document passes between them.

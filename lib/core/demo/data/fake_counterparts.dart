@@ -677,4 +677,4 @@ class FakeCounterpartRepository implements CounterpartRepository {
 }
 
 /// Everything a line says, to tell two versions of it apart.
-Object _said(CounterpartLine l) => (l.description, l.quantity, l.unit, l.unitPriceCents, l.articleCode);
+Object _said(CounterpartLine l) => (l.description, l.quantity, l.unit, l.unitPriceCents, l.priceWithVat, l.articleCode);

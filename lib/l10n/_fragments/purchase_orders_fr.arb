@@ -15,6 +15,7 @@
   "purchaseOrderFreeText": "Texte libre",
   "purchaseOrderDescription": "Ce qui est commandé",
   "purchaseOrderUnit": "Unité (p. ex. carton)",
+  "purchaseOrderPriceNet": "{amount} hors TVA",
   "purchaseOrderUnitPrice": "Prix unitaire HT",
   "purchaseOrderVatRate": "Taux de TVA (%)",
   "purchaseOrderAddLine": "Ajouter une ligne",

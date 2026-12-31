@@ -42,6 +42,7 @@ class LineStart {
     this.articleRead = false,
     this.remembers = true,
     this.describes,
+    this.priceGross = false,
   });
 
   static const none = LineStart();
@@ -81,55 +82,51 @@ class LineStart {
   /// Whether the person opened the description of a line that names an item, or closed it; null while they did neither.
   final bool? describes;
 
+  /// Whether the VAT is in the price of the line; it counts only while the line has a VAT rate.
+  final bool priceGross;
+
   /// The line after the person picked a rate, or "No VAT".
-  LineStart decided() => _with(vatDecided: true, vatProposed: null);
+  LineStart decided() => _with(vat: (decided: true, proposed: null));
 
   /// The line under the proposed rate [rateId]; null leaves it undecided.
-  LineStart proposedVat(String? rateId) => _with(vatDecided: rateId != null, vatProposed: rateId);
+  LineStart proposedVat(String? rateId) => _with(vat: (decided: rateId != null, proposed: rateId));
 
   /// The line whose description was given as [text] from its item.
-  LineStart described(String? text) => LineStart(
-    price: price,
-    lead: lead,
-    elsewhere: elsewhere,
-    description: text,
-    vatDecided: vatDecided,
-    statedVat: statedVat,
-    vatProposed: vatProposed,
-    article: article,
-    articleRead: articleRead,
-    remembers: remembers,
-    describes: describes,
-  );
+  LineStart described(String? text) => _with(description: () => text);
+
+  /// The line whose price has the VAT in it, or not.
+  LineStart pricedWithVat({required bool gross}) => _with(priceGross: gross);
 
   /// The line whose supplier's article was read as [terms].
-  LineStart ofArticle(SupplierItemTerms? terms) => _with(vatDecided: vatDecided, vatProposed: vatProposed, article: () => terms);
+  LineStart ofArticle(SupplierItemTerms? terms) => _with(article: () => terms);
 
   /// The line whose new price is to be remembered for the supplier, or not.
-  LineStart remembering({required bool on}) => _with(vatDecided: vatDecided, vatProposed: vatProposed, remembers: on);
+  LineStart remembering({required bool on}) => _with(remembers: on);
 
   /// The line with its description open, or closed.
-  LineStart describing({required bool open}) => _with(vatDecided: vatDecided, vatProposed: vatProposed, describes: open);
+  LineStart describing({required bool open}) => _with(describes: open);
 
   /// The same start with other parts.
   LineStart _with({
-    required bool vatDecided,
-    required String? vatProposed,
+    ({bool decided, String? proposed})? vat,
     SupplierItemTerms? Function()? article,
     bool? remembers,
     bool? describes,
+    String? Function()? description,
+    bool? priceGross,
   }) => LineStart(
     price: price,
     lead: lead,
     elsewhere: elsewhere,
-    description: description,
-    vatDecided: vatDecided,
+    description: description == null ? this.description : description(),
+    vatDecided: vat == null ? vatDecided : vat.decided,
     statedVat: statedVat,
-    vatProposed: vatProposed,
+    vatProposed: vat == null ? vatProposed : vat.proposed,
     article: article == null ? this.article : article(),
     articleRead: article != null || articleRead,
     remembers: remembers ?? this.remembers,
     describes: describes ?? this.describes,
+    priceGross: priceGross ?? this.priceGross,
   );
 }
 
@@ -140,7 +137,7 @@ class PurchaseOrderStarts {
   PurchaseOrderStarts.of(PurchaseOrder? order, int lines)
     : stored = order != null,
       given = order == null || order.recipientEmail.isEmpty ? null : (supplierId: order.supplierId, sent: order.recipientEmail),
-      _lines = List.generate(lines, (i) => order == null ? LineStart.none : LineStart(vatDecided: true, statedVat: order.lines[i].statesVat));
+      _lines = List.generate(lines, (i) => order == null ? LineStart.none : LineStart(vatDecided: true, statedVat: order.lines[i].statesVat, priceGross: order.lines[i].priceGross));
 
   /// Whether the order was saved before: then it keeps its address when another supplier is chosen.
   final bool stored;
@@ -184,7 +181,9 @@ class PurchaseOrderStarts {
 
   LineStart operator [](int i) => _lines[i];
   void operator []=(int i, LineStart start) => _lines[i] = start;
-  void add() => _lines.add(LineStart.none);
+
+  /// Adds a line at the end that has the choice of the line before it: whether the VAT is in its price.
+  void add() => _lines.add(LineStart(priceGross: _lines.lastOrNull?.priceGross ?? false));
   void removeLast() => _lines.removeLast();
   Iterable<int?> get leads => [for (final s in _lines) s.lead];
 }
@@ -317,6 +316,8 @@ void _startLine(OrderStartScope scope, int i, SupplierItemTerms? terms, Supplier
     articleRead: scope.itemIds[i] != null,
     remembers: starts[i].remembers,
     describes: starts[i].describes,
+    // what the supplier's article holds is a price before VAT
+    priceGross: text == null && starts[i].priceGross,
   );
 }
 

@@ -38,6 +38,7 @@ class DemoProjectBooks {
     required this.sales,
     required this.currency,
     required this.dayOf,
+    this.netOf,
   });
 
   /// The project as its book keeps it.
@@ -58,6 +59,9 @@ class DemoProjectBooks {
 
   /// The day a moment falls on in the business, `yyyy-mm-dd`.
   final String Function(DateTime at) dayOf;
+
+  /// What an entry with the VAT in its price comes to before VAT; null where nobody asks for the sales.
+  final int? Function(Map<String, Object?> e)? netOf;
 
   late final _orders = [
     for (final o in records.orders)

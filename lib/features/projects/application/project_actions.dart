@@ -84,8 +84,14 @@ class ProjectActions {
   }) => _repository.invoice(workspace, project, requestId: requestId, entries: entries, bills: bills);
 
   /// Says whether anybody is billed for the time or the sale [entry].
-  Future<void> setBillable(String workspace, ProjectEntry entry, {required bool billable, String? sell}) =>
-      _repository.setBillable(workspace, entry, billable: billable, sell: sell);
+  /// With [sellGross] the price [sell] it gets has the VAT in it.
+  Future<void> setBillable(
+    String workspace,
+    ProjectEntry entry, {
+    required bool billable,
+    String? sell,
+    bool sellGross = false,
+  }) => _repository.setBillable(workspace, entry, billable: billable, sell: sell, sellGross: sellGross);
 
   /// Closes [project]. Null once it is closed; else nothing was changed, and this is the work that is left to invoice.
   Future<ProjectStaysOpen?> close(String workspace, String project) async {

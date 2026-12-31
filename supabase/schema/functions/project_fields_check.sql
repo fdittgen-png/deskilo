@@ -28,6 +28,7 @@ begin
   when entry and (data->>'billable')::boolean is false and data->>'sell' is not null then '{"field": "sell", "reason": "unexpected"}'
   when entry and (data->>'billable')::boolean is false and (data->>'extra')::boolean then '{"field": "extra", "reason": "unexpected"}'
   when entry and data->>'kind' in ('Time','Sale') and data->>'sell' is null and (data->>'billable')::boolean is not false then '{"field": "sell", "reason": "missing"}'
+  when entry and (data->>'sell_gross')::boolean and (data->>'sell' is null or data->>'kind' not in ('Time','Sale')) then '{"field": "sell_gross", "reason": "unexpected"}'
   when entry and data->>'supplier' is null and (data->>'kind'='Purchase' or data->>'kind'='Partner' and data->>'worker' is null) then '{"field": "supplier", "reason": "missing"}'
   when entry and data->>'kind'='Time' and data->>'supplier' is null and data ? 'worker' and data->>'worker' is null then '{"field": "worker", "reason": "missing"}'
   when entry and data->>'kind' in ('Sale','Purchase') and data->>'worker' is not null then '{"field": "worker", "reason": "unexpected"}'
