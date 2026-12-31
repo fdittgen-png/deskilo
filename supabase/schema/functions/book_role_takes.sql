@@ -6,5 +6,7 @@ CREATE OR REPLACE FUNCTION public.book_role_takes(p_role text, p_type text)
  IMMUTABLE
  SET search_path TO 'public'
 AS $function$
-  select case when p_role ~ '^cash_reason:[A-Za-z0-9_.-]{1,40}$' then p_type <> 'income' else p_type = public.book_role_account_type(p_role) end;
+  select case when p_role ~ '^cash_reason:[A-Za-z0-9_.-]{1,40}$' then p_type <> 'income'
+              -- capital, or what the business owes its partners; ':-' is how the books ask for the role itself
+              when p_role ~ '^own_money(:(in|out|-))?$' then p_type in ('equity', 'liability') else p_type = public.book_role_account_type(p_role) end;
 $function$
