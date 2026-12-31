@@ -1405,6 +1405,8 @@ constraint customer_quote_revisions.system_columns_order CHECK ((modified_dateti
 constraint customer_quote_revisions.system_company_present CHECK ((company_id IS NOT NULL))
 constraint customer_quotes.customer_quotes_check CHECK (((status = 'draft'::text) OR (reference IS NOT NULL)))
 constraint customer_quotes.customer_quotes_pkey PRIMARY KEY (id)
+constraint customer_quotes.customer_quotes_set_aside CHECK ((((set_aside_at IS NULL) = (set_aside_reason IS NULL)) AND ((set_aside_at IS NULL) OR (status = 'cancelled'::text))))
+constraint customer_quotes.customer_quotes_set_aside_reason CHECK (((char_length(set_aside_reason) >= 1) AND (char_length(set_aside_reason) <= 500)))
 constraint customer_quotes.customer_quotes_status_check CHECK ((status = ANY (ARRAY['draft'::text, 'sent'::text, 'accepted'::text, 'declined'::text, 'cancelled'::text, 'converted'::text])))
 constraint customer_quotes.customer_quotes_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint customer_quotes.customer_quotes_workspace_id_id_key UNIQUE (workspace_id, id)
@@ -6647,7 +6649,8 @@ routine public.customer_quote_decide(p_workspace_id uuid, p_quote_id uuid, p_rev
 routine public.customer_quote_dry_run(p_workspace uuid, p_actor members, p_subject uuid, p_lines jsonb, p_on date, p_abroad jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:a01ae2464a42
 routine public.customer_quote_frozen() -> trigger | function | invoker | volatile | exec:service_role | body:a7af5988fd9e
 routine public.customer_quote_header_clean(p_workspace_id uuid, p_header jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:911d2d8c6ea6
-routine public.customer_quote_json(q customer_quotes) -> jsonb | function | definer | stable | exec:service_role | body:1e179968b398
+routine public.customer_quote_json(q customer_quotes) -> jsonb | function | definer | stable | exec:service_role | body:1f08fd4dd096
+routine public.customer_quote_kept_by(p_quote customer_quotes) -> jsonb | function | definer | stable | exec:service_role | body:4cc3d401a86d
 routine public.customer_quote_line_clean(p_line jsonb, p_index integer) -> jsonb | function | invoker | stable | exec:service_role | body:4b88fe57235a
 routine public.customer_quote_lines_clean(p_lines jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:07ce631a5a1c
 routine public.customer_quote_v1(p_workspace_id uuid, p_quote_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:20334cce7f88
@@ -7977,7 +7980,7 @@ routine public.open_claim_invoices(p_workspace uuid) -> TABLE(invoice_id uuid, r
 routine public.open_hmrc_connection_v1(p_workspace_id uuid, p_issuer_site_id uuid, p_display_name text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3cc8f4152d4a
 routine public.open_linked_business_conversation_v1(p_link_id uuid, p_body text, p_expected_account uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:397a8a43d7d4
 routine public.open_payment_intent(p_workspace_id uuid, p_member_id uuid, p_provider text, p_period text, p_amount_cents integer, p_currency text, p_request_id uuid, p_invoice_ids uuid[]) -> TABLE(id uuid, reference text, status text, order_id text, created_at timestamp with time zone, reused boolean) | function | definer | volatile | exec:authenticated,service_role | body:628dad665ba7
-routine public.open_service_fulfilment_v1(p_workspace_id uuid, p_request_id uuid, p_source jsonb, p_scope jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8775ca2fb96b
+routine public.open_service_fulfilment_v1(p_workspace_id uuid, p_request_id uuid, p_source jsonb, p_scope jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d4e1157b4ef3
 routine public.open_standalone_payment_intent_v1(p_workspace_id uuid, p_financial_subject_id uuid, p_provider text, p_amount_cents integer, p_currency text, p_request_id uuid, p_invoice_ids uuid[]) -> TABLE(id uuid, reference text, status text, order_id text, created_at timestamp with time zone, reused boolean) | function | definer | volatile | exec:authenticated,service_role | body:8257bee14f67
 routine public.operator_activate_mcp_runtime(p_installation_id uuid, p_epoch integer, p_fingerprint text) -> jsonb | function | definer | volatile | exec:service_role | body:8d021c2c8498
 routine public.operator_approve_mcp_client(p_client_id text, p_name text, p_active boolean) -> jsonb | function | definer | volatile | exec:service_role | body:7edcf1c6a5bc
@@ -9230,6 +9233,7 @@ routine public.set_accounting_credentials_leased(p_connection_id uuid, p_holder 
 routine public.set_accounting_journals(p_workspace_id uuid, p_journals jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:91aeb273d290
 routine public.set_accounting_token_v1(p_connection_id uuid, p_token text, p_remote_tenant_id text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:629cbab79411
 routine public.set_aside_bank_line_v1(p_line_id uuid, p_kind text, p_note text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2660f1cbbcab
+routine public.set_aside_customer_quote_v1(p_workspace_id uuid, p_quote_id uuid, p_reason text, p_drop_drafts boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b63cc41a14b4
 routine public.set_badge_auth_enabled(p_badge_id uuid, p_enabled boolean) -> void | function | definer | volatile | exec:authenticated,service_role | body:66404c65dd51
 routine public.set_badge_pin(p_pin text) -> void | function | definer | volatile | exec:authenticated,service_role | body:4c71a08327d0
 routine public.set_billing_rule(p_workspace_id uuid, p_key text, p_value jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:eac7205668c2

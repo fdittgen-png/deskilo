@@ -8,6 +8,8 @@ CREATE OR REPLACE FUNCTION public.customer_quote_json(q customer_quotes)
 AS $function$
   select jsonb_build_object(
     'quote_id', q.id, 'subject_id', q.subject_member_id, 'reference', q.reference, 'status', q.status,
+    -- an accepted quote that was set aside: when and why; null for every other
+    'set_aside', case when q.set_aside_at is not null then jsonb_build_object('at', q.set_aside_at, 'reason', q.set_aside_reason) end,
     -- the deposit that stands on it, null without one
     'deposit', public.quote_deposit_json(q.id),
     -- derived, never stored: an unaccepted offer past its validity on the business clock

@@ -4,7 +4,7 @@
 -- Sessions of the seller, the buyer, a person of the buyer without the right to purchase, an assistant and a third business.
 -- Rolled back.
 begin;
-select plan(161);
+select plan(165);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8001-%s', lpad((n + 509400000)::text, 12, '0'))::uuid
@@ -388,6 +388,16 @@ select is(pg_temp.said('i') || ' ' || pg_temp.stands('i'), 'seller 1 cancel pend
 select is(pg_temp.reads(2, 102, 'i') #>> '{changes,0,reason}', 'No oak left', 'with what the seller said about it');
 select is(pg_temp.answer(2, 102, 'i', 'seller')::jsonb ->> 'sync_state', 'in_sync', 'it accepts');
 select ok(pg_temp.bought('i') like 'cancelled%' and pg_temp.said('i') = 'seller 1 cancel applied', 'its order is cancelled by its own command, with no echo');
+-- the seller sets a quote aside that the buyer accepted, without an order of its own
+do $do$ begin perform pg_temp.joined('aside', jsonb_build_array(pg_temp.line(58, 'Lamp', '1', '20')), false, false); end $do$;
+create or replace function pg_temp.aside() returns text language sql as $f$
+  select pg_temp.as_user(1, format('select public.set_aside_customer_quote_v1(%L, %L, %L)::text', pg_temp.u(101), (pg_temp.row_of('aside')).quote_id, 'It came to nothing'))
+$f$;
+select is((select p.state from public.purchase_orders p where p.id = (pg_temp.row_of('aside')).purchase_order_id), 'sent', 'the buyer accepted a quote and holds its order');
+select alike(pg_temp.aside(), 'ERR DKQ26%"partner_order"}%', 'while that order stands the seller does not set the quote aside, and reads no number of it');
+do $do$ begin perform pg_temp.must(pg_temp.buyer_does('aside', 'cancel_purchase_order_v1', 'Not needed')); end $do$;
+select is(pg_temp.aside()::jsonb ->> 'status', 'cancelled', 'after the buyer cancelled it the seller sets the quote aside');
+select is((select p.state from public.purchase_orders p where p.id = (pg_temp.row_of('aside')).purchase_order_id), 'cancelled', 'and the buyer''s order stays cancelled');
 do $do$ begin perform pg_temp.joined('j', jsonb_build_array(pg_temp.line(52, 'Lamp', '1', '20'))); perform pg_temp.must(pg_temp.buyer_does('j', 'cancel_purchase_order_v1', 'Not needed')); end $do$;
 select is(pg_temp.said('j') || ' ' || pg_temp.stands('j'), 'buyer 1 cancel pending pending_seller', 'the buyer cancels: the seller is asked');
 select is(pg_temp.answer(1, 101, 'j', 'buyer')::jsonb ->> 'sync_state' || ' ' || pg_temp.sold('j') || ' ' || pg_temp.said('j'), 'in_sync cancelled: confirmed Lamp 1 20 buyer 1 cancel applied', 'and its order is cancelled too');

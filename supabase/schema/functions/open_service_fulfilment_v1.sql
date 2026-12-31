@@ -57,6 +57,10 @@ begin
     if v_kind = 'invoice' then
       perform 1 from public.invoices i where i.id = v_id and i.workspace_id = p_workspace_id for no key update;
     end if;
+    -- the quote cannot be set aside while a service is opened from it
+    if v_kind = 'quote' then
+      perform 1 from public.customer_quotes q where q.id = v_id and q.workspace_id = p_workspace_id for share;
+    end if;
     v_src := public.service_fulfilment_source(p_workspace_id, v_kind, v_id, v_line);
   else
     raise exception 'unknown kind of source' using errcode = 'DKF06', detail = 'kind';
