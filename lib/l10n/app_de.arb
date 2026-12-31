@@ -30291,6 +30291,7 @@
   "salesRevisionTotal": "Revision {revision}: {total} inkl. MwSt.",
   "salesRevisionTotalPlain": "Revision {revision}: {total}",
   "salesStillToDeliver": "{left} von {ordered} noch zu liefern",
+  "salesTaxTillReason": "Die Sales-Tax-Meldung enthält nichts von der Kasse: Ein Bon sagt nicht, für welchen Bundesstaat und welche Steuerbehörde seine Steuer ist.",
   "salesTaxWorksheetCsv": "Sales-Tax-Arbeitsblatt (CSV)",
   "@salesTaxWorksheetCsv": {
     "description": "#2362 sales tax: salesTaxWorksheetCsv"

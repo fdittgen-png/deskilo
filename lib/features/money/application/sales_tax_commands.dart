@@ -13,12 +13,14 @@ class SalesTaxCommands {
   final SalesTaxRepository _repository;
 
   /// The worksheet of `[start, end]` as CSV text in [currency]'s grain, or
-  /// null when the period has nothing to state.
+  /// null when the period has nothing to state. [notes] stand under its rows:
+  /// what the reader has to know beside the figures.
   Future<String?> worksheetCsv({
     required String workspaceId,
     required String currency,
     required DateTime start,
     required DateTime end,
+    List<String> notes = const [],
   }) async {
     final rows = await _repository.fetchReturn(
       workspaceId,
@@ -31,6 +33,7 @@ class SalesTaxCommands {
       start: start,
       end: end,
       currency: currency,
+      notes: notes,
     );
   }
 

@@ -30291,6 +30291,7 @@
   "salesRevisionTotal": "Révision {revision} : {total} TTC",
   "salesRevisionTotalPlain": "Révision {revision} : {total}",
   "salesStillToDeliver": "{left} sur {ordered} encore à livrer",
+  "salesTaxTillReason": "La déclaration de taxe de vente ne contient rien de la caisse : un ticket n’indique pas à quel État ni à quelle administration fiscale revient sa taxe.",
   "salesTaxWorksheetCsv": "Feuille de taxe de vente (CSV)",
   "@salesTaxWorksheetCsv": {
     "description": "#2362 sales tax: salesTaxWorksheetCsv"

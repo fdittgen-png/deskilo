@@ -30291,6 +30291,7 @@
   "salesRevisionTotal": "Revisión {revision}: {total} IVA incluido",
   "salesRevisionTotalPlain": "Revisión {revision}: {total}",
   "salesStillToDeliver": "{left} de {ordered} aún por entregar",
+  "salesTaxTillReason": "La declaración del impuesto sobre las ventas no contiene nada de la caja: un recibo no indica a qué estado ni a qué autoridad fiscal corresponde su impuesto.",
   "salesTaxWorksheetCsv": "Hoja del impuesto sobre las ventas (CSV)",
   "@salesTaxWorksheetCsv": {
     "description": "#2362 sales tax: salesTaxWorksheetCsv"

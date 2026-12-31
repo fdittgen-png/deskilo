@@ -24520,6 +24520,7 @@ const Set<String> uiLabelKeys = {
   'salesReportMonth',
   'salesReportMonthHelp',
   'salesReportMonthsReading',
+  'salesTaxTillReason',
   'salesTaxWorksheetCsv',
   'salesTaxWorksheetEmpty',
   'sampleDataClear',

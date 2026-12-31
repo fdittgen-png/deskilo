@@ -37,7 +37,15 @@ List<String> tillSalesLeftOutSentences(
 /// The sales at the till that [period] leaves out. Nothing where there are none; while they are read, and when they cannot
 /// be read, it says that instead of standing empty. A business without a till is not told that its sales are being counted.
 class TillSalesLeftOutSection extends ConsumerWidget {
-  const TillSalesLeftOutSection({required this.period, this.heading, this.books = false, this.documents = false, this.counted, super.key});
+  const TillSalesLeftOutSection({
+    required this.period,
+    this.heading,
+    this.books = false,
+    this.documents = false,
+    this.counted,
+    this.reason,
+    super.key,
+  });
 
   final TillSalesPeriod period;
 
@@ -53,6 +61,9 @@ class TillSalesLeftOutSection extends ConsumerWidget {
 
   /// Which period the line is about, where the page around it does not say it.
   final String? heading;
+
+  /// Why the page cannot hold them, said after the numbers; null where the page needs no reason.
+  final String? reason;
 
   /// The way to the day reports; null where the person or the business has no such page.
   VoidCallback? _dayReports(BuildContext context, WidgetRef ref) {
@@ -96,6 +107,7 @@ class TillSalesLeftOutSection extends ConsumerWidget {
     final open = _dayReports(context, ref);
     return _framed(context, const ValueKey('till-sales-left-out'), [
       for (final sentence in tillSalesLeftOutSentences(l10n, left, appFormatOf(context).moneyIn)) Text(sentence),
+      if (reason case final reason?) Text(reason),
       if (open != null)
         Align(
           alignment: AlignmentDirectional.centerStart,
