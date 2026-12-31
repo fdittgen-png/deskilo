@@ -1,8 +1,8 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
 -- apps: additive
--- (one more key in what a request may say of a time or a sale, "sell_gross", and two in what an entry with such a price answers, "sell_gross" and
---  "sell_net". An app of the last release sends none and its prices stay prices before VAT)
+-- (one more key in what a request may say of a time or a sale, "sell_gross", and in what an entry answers: "sell_gross" and, where the VAT is in the
+--  price, "sell_net". An app of the last release sends none and its prices stay prices before VAT)
 -- audience: all row readers (no app role reads project_entries itself, project_work_v1 answers for it)
 --
 -- The price of an hour or a sale on a project may have the VAT in it.
@@ -16,9 +16,7 @@
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
 returns text language plpgsql as $f$
 begin
-  if p_def is null or (length(p_def) - length(replace(p_def, p_old, ''))) / length(p_old) <> 1 then
-    raise exception 'the anchor does not stand exactly once: %', p_old;
-  end if;
+  if p_def is null or (length(p_def) - length(replace(p_def, p_old, ''))) / length(p_old) <> 1 then return null; end if;
   return replace(p_def, p_old, p_new);
 end;
 $f$;
