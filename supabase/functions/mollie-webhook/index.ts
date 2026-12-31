@@ -163,8 +163,9 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
     return respond("config_unavailable", 500);
   }
   if (!key) {
+    // Nothing was read: Mollie sends it again, and once the key is back it is booked.
     logLine("info", FN, "not_configured_for_workspace", { workspace_id: intent.workspace_id });
-    return respond("not_configured", 200);
+    return respond("not_configured", 503);
   }
   // With a chosen date a live key asks nobody; the provider sends its message again, and in real time it is taken.
   if (await chosenDateStop(FN, admin, intent.workspace_id, settleProvider)) return respond("chosen_date", 503);

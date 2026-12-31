@@ -10,7 +10,10 @@
 // nobody here knows yet is placed by the business whose own webhook verifies
 // the message: that business asks PayPal for the capture's order. No business is
 // asked for a message that lacks a part of its signature or names no capture.
-// When PayPal does not name an order it is asked to deliver again (503).
+// When PayPal does not name an order it is asked to deliver again (503). So it is
+// while the access of the payment's business is missing, and when nobody verifies
+// a message while the access of a business is missing or refused: it may be for
+// that one.
 //
 // However a payment was found, it is the one the message is about only when it
 // has the order and the capture the message and PayPal name. A message no business
@@ -23,7 +26,7 @@
 import { chosenDateStop } from "../_shared/chosen_date.ts";
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { captureIdOf, disputedCaptures, isDisputeEvent, processesEvents, REFUND_EVENTS, relatedOrderOf, reversalReason } from "./event_rules.ts";
-import { carriesSignature, type PaypalConfig, paypalConfig, PaypalUnanswered, verifyMessage, withEnvironment } from "./account.ts";
+import { carriesSignature, lacksAccess, type PaypalConfig, paypalConfig, PaypalUnanswered, verifyMessage, withEnvironment } from "./account.ts";
 import { AdjustmentsUnread, keepReport, type KeptPayment, readJson, readOver } from "../_shared/payment_adjustments.ts";
 import { paypalDispute, paypalRefund, readPaypalAdjustments } from "../_shared/paypal_adjustments.ts";
 import { tookLate } from "../_shared/late_payment.ts";
@@ -54,6 +57,10 @@ const ACCOUNTS_LIMIT_MS = 30_000;
 
 /** The accounts could not all be asked in time, and none had verified yet. */
 class AccountsNotAllAsked extends Error {}
+
+/** Nobody verified the message, and an account that could not be asked for want
+ * of a working access may be the one it is for. */
+class AccessMissing extends Error {}
 
 const respond = (body: string, status: number) => new Response(body, { status });
 
@@ -117,9 +124,14 @@ async function verifier(event: Row, headers: Headers, deps: ReversalDeps): Promi
   const stored = (data ?? []) as Array<{ workspace_id: string; config: Record<string, string> | null }>;
   // each account once, with the businesses that hold it; the installation's own belongs to none
   const accounts = new Map<string, { cfg: PaypalConfig; holders: Array<string | null> }>();
+  let missing = false;
   for (const one of [...stored, { workspace_id: null, config: {} }]) {
     const cfg = withEnvironment(one.config ?? {}, deps.env);
-    if (!cfg.webhook_id || !cfg.client_id) continue;
+    if (lacksAccess(cfg)) {
+      // the installation needs none of its own where businesses have theirs
+      if (one.workspace_id || stored.length === 0) missing = true;
+      continue;
+    }
     const name = `${cfg.webhook_id} ${cfg.client_id}`;
     accounts.set(name, { cfg, holders: [...accounts.get(name)?.holders ?? [], one.workspace_id] });
   }
@@ -139,14 +151,16 @@ async function verifier(event: Row, headers: Headers, deps: ReversalDeps): Promi
       const { token, status } = await verifyMessage(cfg, headers, event, deps.fetch, left);
       if (status === "SUCCESS") return { cfg, token };
     } catch (e) {
-      // An account PayPal refuses verifies nothing; one that cannot be asked now may.
+      // An account whose question PayPal refuses verifies nothing; one that cannot be asked now, or whose access is refused, may.
       logLine("info", FN, "reversal_account_did_not_verify", { error: describeError(e) });
-      if (!(e instanceof PaypalUnanswered && e.refused)) unasked = e;
+      if (e instanceof PaypalUnanswered && e.accessRefused) missing = true;
+      else if (!(e instanceof PaypalUnanswered && e.refused)) unasked = e;
     }
   }
   if (unasked) throw left() <= 0 ? new AccountsNotAllAsked("accounts not all asked in time") : unasked;
   // one that rests may be the one the message is for: it comes again
   if (rests) throw new AccountsNotAllAsked("an account rests on a chosen date");
+  if (missing) throw new AccessMissing("an account has no working access");
   return null;
 }
 
@@ -183,9 +197,9 @@ export async function handleReversal(event: Row, headers: Headers, deps: Reversa
       // With a chosen date a live access asks nobody, not even whether the message is genuine; PayPal sends it again.
       if (await chosenDateStop(FN, deps.admin, payment.workspace_id, "paypal")) return respond("chosen_date", 503);
       const cfg = await paypalConfig(deps.admin, payment.workspace_id, deps.env);
-      if (!cfg.webhook_id || !cfg.client_id) {
+      if (lacksAccess(cfg)) {
         logLine("info", FN, "not_configured_for_workspace", { detail: payment.workspace_id });
-        return respond("not_configured", 200);
+        return respond("not_configured", 503);
       }
       const { token, status } = await verifyMessage(cfg, headers, event, deps.fetch);
       if (status !== "SUCCESS") {
@@ -204,6 +218,7 @@ export async function handleReversal(event: Row, headers: Headers, deps: Reversa
   } catch (e) {
     logLine("error", FN, "reversal_not_verified_now", { error: describeError(e) });
     if (e instanceof AccountsNotAllAsked) return respond("not_ready", 503);
+    if (e instanceof AccessMissing) return respond("not_configured", 503);
     return respond("verification_error", 500);
   }
   if (!account) {
