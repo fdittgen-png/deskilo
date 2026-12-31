@@ -29,11 +29,10 @@ class DemoInvoiceMail implements InvoiceMail {
     letter: letter,
   );
 
-  // Every e-mail of the outbox is accepted: none is left to decide.
   @override
   Future<InvoiceMailSend> resolve(
     String workspaceId,
     String attemptId, {
     required bool delivered,
-  }) => _outbox.resolveInvoice(attemptId);
+  }) => _outbox.resolveInvoice(attemptId, delivered: delivered);
 }

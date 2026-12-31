@@ -49,9 +49,7 @@ void main() {
     await tester.pumpWidget(UncontrolledProviderScope(container: journey.root, child: const DeskiloRoot()));
     await _settle(tester);
     final app = ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)));
-    app.read(routerProvider).go(Routes.installationDiagnostics);
-    await _settle(tester);
-    await tester.tap(find.byKey(const ValueKey('diagnostics-tab-businesses')));
+    app.read(routerProvider).go(Routes.installationBusinesses);
     await _settle(tester);
     expect(find.byKey(const ValueKey('instance-capacity-bar')), findsOneWidget);
     expect(find.textContaining('12'), findsWidgets);
