@@ -184,7 +184,7 @@ void main() {
     expect((after.countedOn, after.turnoverMinor, after.unpaidMinor), (CountedOn.taxDue, 3500, 0));
   });
 
-  test('goods delivered under the old rule and invoiced under the new one are named, as on the server (pgTAP 1564)', () async {
+  test('goods delivered under the old rule and invoiced under the new one are named, as on the server (pgTAP 1565)', () async {
     final books = french(null, [
       dueInvoice('F3001', DateTime(2026, 1, 5), [dueLine('goods', 3000, 0, '2025-12-20'), service(1000)]),
       dueInvoice('F3002', DateTime(2026, 1, 6), [dueLine('goods', 500, 0, '2024-11-30'), dueLine('goods', 200, 0, '2026-01-02')]),
@@ -206,7 +206,7 @@ void main() {
     expect((germany.countedOnConfirmed, germany.betweenRules.length), (true, 0));
   });
 
-  test('money that came in under the old rule is named once with the goods, and nothing is lost (pgTAP 1564)', () async {
+  test('money that came in under the old rule is named once with the goods, and nothing is lost (pgTAP 1565)', () async {
     final lille = french(null, [
       dueInvoice('F3401', DateTime(2026, 1, 5), [
         dueLine('goods', 3000, 0, '2025-12-20'),
