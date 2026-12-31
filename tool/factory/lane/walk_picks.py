@@ -4,7 +4,7 @@
 
 The journeys (tool/web/walk/journeys/*.mjs) name everything on the screen by the key of its text: t('stockItemsTitle'). A
 change that takes a line with such a key out of a file of lib/, or gives the key other words, can stop a journey, and the
-walk itself runs only at night. One line per journey: its name, a tab, the keys.
+walk itself runs only at night. So can a change of the creation of a business and of what lies around every page. One line per journey: its name, a tab, the keys.
 
 Usage: walk_picks.py BASE [HEAD]     (inside the working copy, work committed)
 """
@@ -92,9 +92,27 @@ CREATION = re.compile(r'^lib/features/workspace/(domain/(business_start\w*|ready
                       r'presentation/(.*/)?(onboarding\w*|start_plan_card|template_picker)|'
                       r'presentation/screens/onboarding/\w+)\.dart$')
 creation = sorted(p.rsplit('/', 1)[-1] for p in git('diff', '--name-only', '-M', base, head).split('\n') if CREATION.match(p))
+# What lies around every page can stop any journey and takes no word away either. lib/app/app.dart puts these parts around
+# the pages, so it is asked which of the changed files hold one; two long journeys through many forms then run.
+APP = 'lib/app/app.dart'
+WIDGET = re.compile(r'^class (\w+)(?:<[^{]*?>)? extends \w*Widget\b', re.M)
+
+
+def around_every_page():
+    """The changed files of lib/ that hold a part which the app puts around every page, and the file that does so."""
+    frame, found = git('show', head + ':' + APP), []
+    for path in git('diff', '--name-only', '-M', base, head, '--', 'lib', ':!lib/l10n', ':!*.g.dart').split('\n'):
+        if path == APP or path and any(re.search(r'\b' + w + r'\(', frame) for w in WIDGET.findall(git('show', head + ':' + path))):
+            found.append(path.rsplit('/', 1)[-1])
+    return sorted(found)
+
+
+around = around_every_page()
 for name, used in sorted(all_journeys.items()):
     hit = [k + '(' + ','.join(sorted(p.rsplit('/', 1)[-1] for p in gone[k])) + ')' for k in sorted(gone) if k in used]
     if creation and name in ('start', 'approve'):
         hit.append('creation(' + ','.join(creation) + ')')
+    if around and name in ('supply', 'books'):
+        hit.append('around every page(' + ','.join(around) + ')')
     if hit:
         print(name + '\t' + ' '.join(hit))

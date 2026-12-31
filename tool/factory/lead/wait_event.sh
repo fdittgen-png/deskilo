@@ -42,7 +42,7 @@ end=$(( $(date +%s) + ${WAIT_MAX:-55} * 60 )); i=0
 while :; do
   out=$(new "$LOG" "$S/log_cursor.txt" | grep -vE '^[0-9]{2}:[0-9]{2} Lead:|NOT BLOCKED' | grep -E "$QPAT"; new "$AO" "$S/autopilot_cursor.txt" | grep -E "$APAT" | sed 's/^/AUTOPILOT /')
   # 23 Dec: the browser walk of each batch (walk_batch.sh, started by the autopilot) ends in a log of its own
-  w=$(new "$WALK" "$S/walk_cursor.txt" 2>/dev/null | grep -E 'WALK (GREEN|RED|NO VERDICT)'); [ -n "$w" ] && { out="$out
+  w=$(new "$WALK" "$S/walk_cursor.txt" 2>/dev/null | grep -E '(WALK|DAYS) (GREEN|RED|NO VERDICT)'); [ -n "$w" ] && { out="$out
 $w"; [ "${DRY:-0}" = 1 ] || wc -l < "$WALK" | tr -d ' ' > "$S/walk_cursor.txt"; }
   for d in merge_queue autopilot; do pgrep -f "bash .*/$d.sh" >/dev/null || out="$out
 DAEMON DOWN $d.sh"; done
