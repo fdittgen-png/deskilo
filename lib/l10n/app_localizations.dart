@@ -18581,6 +18581,114 @@ abstract class AppLocalizations {
   /// **'No class matches these filters.'**
   String get classFilterNone;
 
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Change 1 time} other{Change {count} times}}'**
+  String classFollowAct(int count);
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 planned time still to come keeps what it was planned with.} other{{count} planned times still to come keep what they were planned with.}}'**
+  String classFollowCount(int count);
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{There was nothing left to change.} one{1 planned time follows the change.} other{{count} planned times follow the change.}}'**
+  String classFollowDone(int count);
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came back. Press again: nothing is changed twice.'**
+  String get classFollowLost;
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'There is no room of this kind yet. Until there is one, the times keep their room.'**
+  String get classFollowNoRoom;
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'Places: {before} before, {now} now.'**
+  String classFollowPlaces(String before, String now);
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} No planned time was changed.'**
+  String classFollowRefused(String reason);
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'New room'**
+  String get classFollowRoom;
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'{room}, {places, plural, one{1 place} other{{places} places}}'**
+  String classFollowRoomChoice(String room, int places);
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'Kind of room now: {kind}.'**
+  String classFollowRoomKind(String kind);
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the room these times go to.'**
+  String get classFollowRoomMissing;
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} No planned time was changed. The changes wait as a draft in the classes calendar.'**
+  String classFollowStands(String reason);
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 of them stays as it is, because more places are taken than there are now:} other{{count} of them stay as they are, because more places are taken than there are now:}}'**
+  String classFollowStaying(int count);
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'{when}: {count, plural, one{1 place taken} other{{count} places taken}}'**
+  String classFollowStayingRow(String when, int count);
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'The people booked move into the new room and are told.'**
+  String get classFollowTells;
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'Day, time and room stay the same, so nobody is told.'**
+  String get classFollowTellsNobody;
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'Planned times of {service}'**
+  String classFollowTitle(String service);
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'The planned times of {service} could not be read. They keep the places and room they were planned with.'**
+  String classFollowUnread(String service);
+
   /// calendar: a weekly class that has not begun, beside its name
   ///
   /// In en, this message translates to:
@@ -59394,6 +59502,12 @@ abstract class AppLocalizations {
   /// **'The calendar on {date}'**
   String meCommandOpenDay(String date);
 
+  /// Me Next up: the state of a class or an appointment that has begun and the person is not checked in to
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get meCommitmentBegun;
+
   /// #3634 Me Next up: the state chip of a class still to come that the person holds a place in
   ///
   /// In en, this message translates to:
@@ -92498,7 +92612,7 @@ abstract class AppLocalizations {
   /// never shown: everyday words, separated by commas, that lead the search to the function "Session passes"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
-  /// **'punch card, credits, ten classes'**
+  /// **'punch card, credits, ten classes, paid later, on account'**
   String get searchWordsFunctionSessionPasses;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Room hire"; words a person would type, not a translation
@@ -92938,6 +93052,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Seat {seat} today'**
   String seatDayTitle(String seat);
+
+  /// the sale of a pass: a switch, the pass is valid at once and its invoice is paid later
+  ///
+  /// In en, this message translates to:
+  /// **'Valid at once, paid later'**
+  String get sellPassPaidLater;
+
+  /// the sale of a pass: what the switch does, and that a reason is asked for
+  ///
+  /// In en, this message translates to:
+  /// **'The pass counts from today, before its invoice is paid. Say why: the reason is kept with the pass.'**
+  String get sellPassPaidLaterHint;
+
+  /// the sale of a pass: what the sale does while the pass is valid at once and paid later
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice is issued for the chosen product. The pass is valid at once, and its invoice is paid later.'**
+  String get sellPassPaidLaterNote;
 
   /// The short sheet that asks what the business's invoices must state: sellerFactsAnswerRequired
   ///
@@ -95331,7 +95463,7 @@ abstract class AppLocalizations {
   /// #3633 what I hold
   ///
   /// In en, this message translates to:
-  /// **'Withdrawn by the business'**
+  /// **'No longer valid'**
   String get sessionHeldRevoked;
 
   /// #3633 what I hold

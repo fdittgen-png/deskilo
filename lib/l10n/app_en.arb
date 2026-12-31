@@ -16628,6 +16628,147 @@
   "@classFilterNone": {
     "description": "#3634 the class list when no class matches the chosen filters."
   },
+  "classFollowAct": "{count, plural, one{Change 1 time} other{Change {count} times}}",
+  "@classFollowAct": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "classFollowCount": "{count, plural, one{1 planned time still to come keeps what it was planned with.} other{{count} planned times still to come keep what they were planned with.}}",
+  "@classFollowCount": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "classFollowDone": "{count, plural, =0{There was nothing left to change.} one{1 planned time follows the change.} other{{count} planned times follow the change.}}",
+  "@classFollowDone": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "classFollowLost": "No answer came back. Press again: nothing is changed twice.",
+  "@classFollowLost": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come"
+  },
+  "classFollowNoRoom": "There is no room of this kind yet. Until there is one, the times keep their room.",
+  "@classFollowNoRoom": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come"
+  },
+  "classFollowPlaces": "Places: {before} before, {now} now.",
+  "@classFollowPlaces": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come",
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      }
+    }
+  },
+  "classFollowRefused": "{reason} No planned time was changed.",
+  "@classFollowRefused": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "classFollowRoom": "New room",
+  "@classFollowRoom": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come"
+  },
+  "classFollowRoomChoice": "{room}, {places, plural, one{1 place} other{{places} places}}",
+  "@classFollowRoomChoice": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come",
+    "placeholders": {
+      "room": {
+        "type": "String"
+      },
+      "places": {
+        "type": "int"
+      }
+    }
+  },
+  "classFollowRoomKind": "Kind of room now: {kind}.",
+  "@classFollowRoomKind": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "classFollowRoomMissing": "Choose the room these times go to.",
+  "@classFollowRoomMissing": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come"
+  },
+  "classFollowStands": "{reason} No planned time was changed. The changes wait as a draft in the classes calendar.",
+  "@classFollowStands": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "classFollowStaying": "{count, plural, one{1 of them stays as it is, because more places are taken than there are now:} other{{count} of them stay as they are, because more places are taken than there are now:}}",
+  "@classFollowStaying": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "classFollowStayingRow": "{when}: {count, plural, one{1 place taken} other{{count} places taken}}",
+  "@classFollowStayingRow": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "classFollowTells": "The people booked move into the new room and are told.",
+  "@classFollowTells": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come"
+  },
+  "classFollowTellsNobody": "Day, time and room stay the same, so nobody is told.",
+  "@classFollowTellsNobody": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come"
+  },
+  "classFollowTitle": "Planned times of {service}",
+  "@classFollowTitle": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "classFollowUnread": "The planned times of {service} could not be read. They keep the places and room they were planned with.",
+  "@classFollowUnread": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
   "classFrom": "from {date}",
   "@classFrom": {
     "description": "calendar: a weekly class that has not begun, beside its name",
@@ -52064,6 +52205,10 @@
       }
     }
   },
+  "meCommitmentBegun": "In progress",
+  "@meCommitmentBegun": {
+    "description": "Me Next up: the state of a class or an appointment that has begun and the person is not checked in to"
+  },
   "meCommitmentBooked": "Booked",
   "@meCommitmentBooked": {
     "description": "#3634 Me Next up: the state chip of a class still to come that the person holds a place in"
@@ -80684,7 +80829,7 @@
   "@searchWordsFunctionSessionAppointments": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Appointments\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionSessionPasses": "punch card, credits, ten classes",
+  "searchWordsFunctionSessionPasses": "punch card, credits, ten classes, paid later, on account",
   "@searchWordsFunctionSessionPasses": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Session passes\"; words a person would type, not a translation"
   },
@@ -80984,6 +81129,18 @@
         "type": "String"
       }
     }
+  },
+  "sellPassPaidLater": "Valid at once, paid later",
+  "@sellPassPaidLater": {
+    "description": "the sale of a pass: a switch, the pass is valid at once and its invoice is paid later"
+  },
+  "sellPassPaidLaterHint": "The pass counts from today, before its invoice is paid. Say why: the reason is kept with the pass.",
+  "@sellPassPaidLaterHint": {
+    "description": "the sale of a pass: what the switch does, and that a reason is asked for"
+  },
+  "sellPassPaidLaterNote": "An invoice is issued for the chosen product. The pass is valid at once, and its invoice is paid later.",
+  "@sellPassPaidLaterNote": {
+    "description": "the sale of a pass: what the sale does while the pass is valid at once and paid later"
   },
   "sellerFactsAnswerRequired": "Choose one of the three answers.",
   "@sellerFactsAnswerRequired": {
@@ -83101,7 +83258,7 @@
   "@sessionHeldPending": {
     "description": "#3633 what I hold"
   },
-  "sessionHeldRevoked": "Withdrawn by the business",
+  "sessionHeldRevoked": "No longer valid",
   "@sessionHeldRevoked": {
     "description": "#3633 what I hold"
   },

@@ -34,7 +34,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('record-join-confirm')));
     await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 2));
     expect(find.textContaining('2 passes move.'), findsOneWidget);
-    expect(find.text(_en.recordJoinedLine('Anna Berg, No. 12')), findsOneWidget);
+    expect(find.text(_en.recordJoinedLine('Anna BERG, No. 12')), findsOneWidget);
     expect(find.textContaining('by Flo'), findsOneWidget);
   });
 

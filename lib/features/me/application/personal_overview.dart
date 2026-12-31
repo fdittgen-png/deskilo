@@ -24,7 +24,12 @@ class NextCommitment {
     required this.reading,
     required this.complete,
     required this.failed,
+    this.alsoOpen = const [],
   });
+
+  /// The classes and appointments beside [commitment] whose check-in is open now, the soonest first: the person can be
+  /// expected in two places in the same hour.
+  final List<PersonalCommitment> alsoOpen;
 
   /// The earliest own commitment that is still to come and stands — neither
   /// cancelled, released nor over; null while none was found.
@@ -91,6 +96,7 @@ NextCommitment nextCommitmentOf(
   ];
   return NextCommitment(
     commitment: commitment,
+    alsoOpen: _openBeside(commitment, sessions, at),
     reading: composition.reading || (sessions?.reading ?? false),
     complete: slots.every((s) => s.state == HostSlotState.read && !s.hasMore),
     // A host that failed for both lists is named once.
@@ -102,6 +108,22 @@ NextCommitment nextCommitmentOf(
         CommitmentSourceFailure(sourceId: s.installationId, labels: s.source.labels),
     ],
   );
+}
+
+/// The classes and appointments of [sessions] beside [next] that stand and can be checked in to at the moment [at] their
+/// business, the soonest first.
+List<PersonalCommitment> _openBeside(
+  PersonalCommitment? next,
+  MySessionsComposition? sessions,
+  DateTime Function(String businessId) at,
+) {
+  Duration ahead(PersonalCommitment c) => c.startsAt.difference(at(c.businessId));
+  return [
+    for (final e in sessions?.visible ?? const <HostEntry<MySessionItem>>[])
+      if (commitmentOfSession(e.item, now: at(e.item.workspaceId), source: e.source, zone: e.zone) case final c?
+          when c.stands && c.canCheckIn && (c.id != next?.id || c.source != next?.source))
+        c,
+  ]..sort((a, b) => ahead(a).compareTo(ahead(b)));
 }
 
 class OwedDocument {
