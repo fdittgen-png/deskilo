@@ -19,6 +19,9 @@ export const projectAt = (plan, line) => plan.outfit?.projects?.find((p) => p.na
 /** Whether [line] belongs to a project of the plan. */
 export const ofProject = (_, { line, plan }) => !!projectAt(plan, line);
 
+/** Whether [line] gives a piece of work of a project to one person: an event has no place for a second one. */
+export const givesToOne = (_, the) => ofProject(_, the) && !the.line.party.includes(' + ');
+
 /** The number of the piece of work that [line] is about: "Barn01-02". */
 export const pieceOf = (line) => line.detail.split(' · ')[0];
 
@@ -224,6 +227,13 @@ export async function acceptPhase(context, { line, plan }, { asOwner = ownerOf, 
   });
 }
 
+/**
+ * [times] without the second of two entries of the same hours: it was taken off the invoices when it was found, and the
+ * page keeps it with the words [off] (hoursOnce in hours.mjs).
+ */
+export const onceEach = (times, off) => times.filter((one) => !one.rest.endsWith(off)
+  || !times.some((other) => other !== one && other.label === one.label && other.day === one.day && !other.rest.endsWith(off)));
+
 /** All times of the project called [name], read once in a run from the top of its work to the end. */
 async function timesOf(context, owner, plan, name) {
   const kept = (context.times ??= new Map()), key = plan.id + '/' + name, { t } = context;
@@ -232,7 +242,7 @@ async function timesOf(context, owner, plan, name) {
       await openProject(app, t, name, 'projectsTabWork');
       const scroll = (by) => context.windows.scroll(owner.who, by);
       await scroll(-100000);
-      return workIn(await wordsThrough(app, scroll, () => false)).filter((one) => one.kind === t('projectsKindTime'));
+      return onceEach(workIn(await wordsThrough(app, scroll, () => false)).filter((one) => one.kind === t('projectsKindTime')), t('projectsNotBillable'));
     }));
   }
   return kept.get(key);

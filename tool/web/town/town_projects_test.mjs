@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { wayOf } from './acts.mjs';
 import { needsOf } from './needs.mjs';
-import { acceptPhase, assign, beginPhase, compareSheet, compareSum, finish, planHours, workIn } from './projects.mjs';
+import { acceptPhase, assign, beginPhase, compareSheet, compareSum, finish, onceEach, planHours, workIn } from './projects.mjs';
 import { Difference, stopIn } from './stops.mjs';
 
 const CALENDAR = ['ID', 'Date', 'Space', 'Action', 'Party', 'Detail', 'Link', 'Qty'];
@@ -142,8 +142,15 @@ test('a piece is ready after it was given, a phase accepted after it began, a su
   assert.deepEqual(of(line('X1', 'Timesheet', 'Approved minutes', { date: '2031-01-31', qty: 180 })), ['H1', 'H2']);
 });
 
-test('a line of no project of the plan has no way', () => {
+test('hours that stand twice since a run recorded them again count once, those of the house as they are', () => {
+  const row = (label, state) => ({ kind: 'Time', label, day: '2031-01-06', minutes: 30, rest: '30 min · Ada Low ' + state });
+  const [kept, second, house] = [row('T1 Brief', 'To invoice'), row('T1 Brief', 'Not billable'), row('T3 Accounts', 'Not billable')];
+  assert.deepEqual(onceEach([kept, second, house], 'Not billable'), [kept, house]);
+});
+
+test('a line of no project of the plan has no way, nor has one for two people', () => {
   const book = { of: () => undefined };
+  assert.equal(wayOf({ file, book }, { line: { ...piece, party: 'Ada + Bo' }, plan }), null);
   assert.equal(wayOf({ file, book }, { line: { ...piece, link: 'Shed01' }, plan }), null);
   assert.equal(wayOf({ file, book }, { line: piece, plan }), assign);
 });
