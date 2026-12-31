@@ -7,6 +7,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader, clockFromMinutes, isoDay;
 import 'package:meta/meta.dart';
 
+import 'class_begun.dart';
 import 'session_leaders.dart';
 import 'session_timetable.dart';
 
@@ -261,11 +262,12 @@ class PlanPublished {
     this.moved = const [],
     this.calledOff = const [],
     this.notGiven = const [],
+    this.begun = const [],
     this.notified = true,
   });
 
   /// session_change_set_publish's answer; a server before 1167 names no moved or called-off session, and an older one
-  /// than this app no date it could not make so.
+  /// than this app no date it could not make so and no class that has begun.
   factory PlanPublished.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'session_change_set_publish');
     List<KeptSession> listed(String key) => [
@@ -281,6 +283,15 @@ class PlanPublished {
         for (final date in r.list('not_given').map((d) => JsonReader.of(d, context: 'session_change_set_publish.not_given')))
           (serviceId: date.string('service_id'), day: DateTime.parse(date.string('day'))),
       ],
+      begun: [
+        for (final one in r.list('begun').map((b) => JsonReader.of(b, context: 'session_change_set_publish.begun')))
+          (
+            sessionId: one.stringOrNull('session_id'),
+            serviceId: one.string('service_id'),
+            startsAt: one.dateTime('starts_at'),
+            reason: BegunReason.of(one.string('reason')),
+          ),
+      ],
       notified: r.boolOr('notified', fallback: true),
     );
   }
@@ -290,6 +301,9 @@ class PlanPublished {
   final List<KeptSession> moved;
   final List<KeptSession> calledOff;
   final List<DateNotGiven> notGiven;
+
+  /// The classes the changes left as they were because they have begun, or because their new hour is over.
+  final List<BegunClass> begun;
 
   /// #3636 -- whether the people moved or called off were told: not while the session notices are off (13 Dec).
   final bool notified;

@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 
 import '../../../core/time/workspace_calendar.dart';
+import 'class_begun.dart';
 import 'session_change_set.dart';
 import 'session_date_statement.dart';
 import 'session_leaders.dart';
@@ -17,7 +18,7 @@ import 'session_timetable.dart';
 typedef ClassAhead = ({PlannedSession session, int? position});
 
 /// What reading the draft takes: the timetable, the names of its classes and how many people each room holds, the days
-/// read ([from] to [last], dates only) and the business's calendar.
+/// read ([from] to [last], dates only), the instant it is ([now]) and the business's calendar.
 typedef PlanFacts = ({
   Map<String, TimetableEntry> entries,
   Map<String, String> services,
@@ -25,11 +26,12 @@ typedef PlanFacts = ({
   DateTime from,
   DateTime last,
   DateTime today,
+  DateTime now,
   WorkspaceCalendar calendar,
 });
 
 /// [sessions] with every one of [changes] where it will stand: a class carried on is there at once, not after Publish.
-/// What somebody booked and the draft leaves as it was stays where it is.
+/// What has begun stays where it is, and so does what somebody booked and the draft leaves as it was.
 List<ClassAhead> classesAhead(List<PlannedSession> sessions, List<PlanChange> changes, PlanFacts facts) {
   var ahead = _published(sessions);
   for (final (position, change) in changes.indexed) {
@@ -56,6 +58,77 @@ Set<int> changesTouchingBooked(List<PlannedSession> sessions, List<PlanChange> c
     ahead = _with(ahead, change, position, earlier, facts);
   }
   return touching;
+}
+
+/// A class of today that a draft would change and that stays as it is, and why.
+typedef ClassStays = ({PlannedSession session, BegunReason reason});
+
+/// [facts] as they are at [now].
+PlanFacts factsAt(PlanFacts facts, DateTime now) => (
+  entries: facts.entries,
+  services: facts.services,
+  capacities: facts.capacities,
+  from: facts.from,
+  last: facts.last,
+  today: facts.today,
+  now: now,
+  calendar: facts.calendar,
+);
+
+/// The classes of today that [changes] would make others and that stay as they are, in the order they start: they have
+/// begun, or their new hour is over. A class the changes leave the same is not among them, nor one they call off by hand.
+List<ClassStays> classesStaying(List<PlannedSession> sessions, List<PlanChange> changes, PlanFacts facts) {
+  final staying = <String, ClassStays>{};
+  // as if nothing had begun: what each change would make of the classes by itself
+  final before = factsAt(facts, DateTime.utc(0));
+  var ahead = _published(sessions);
+  for (final (position, change) in changes.indexed) {
+    final earlier = changes.take(position);
+    final carried = change.withBooked(change.removes ? BookedAnswer.cancel : BookedAnswer.move);
+    final asked = {for (final (:session, position: _) in _with(ahead, carried, position, earlier, before)) session.id: session};
+    for (final (:session, position: _) in ahead) {
+      final wanted = asked[session.id];
+      if (wanted == null || session.state != PlannedSessionState.scheduled || !_isChanged(session, wanted)) continue;
+      if (facts.calendar.dateOf(session.startsAt) != facts.today) continue;
+      if (hasBegun(session.startsAt, facts.now)) {
+        staying[session.id] = (session: session, reason: BegunReason.hasBegun);
+      } else if (!wanted.state.isOff && hasBegun(wanted.startsAt, facts.now)) {
+        staying[session.id] = (session: session, reason: BegunReason.hourOver);
+      }
+    }
+    ahead = _with(ahead, change, position, earlier, facts);
+  }
+  final off = {for (final (:session, position: _) in ahead) if (session.state.isOff) session.id};
+  return [
+    for (final stays in staying.values)
+      if (!off.contains(stays.session.id)) stays,
+  ]..sort((a, b) => a.session.startsAt.compareTo(b.session.startsAt));
+}
+
+/// Whether [after] is not all that [before] was, its places and everybody who leads it among it.
+bool _isChanged(PlannedSession before, PlannedSession after) =>
+    _isAnother(before, after) || after.capacity != before.capacity ||
+    // read without them, a class is led by its teacher alone
+    !sameLeaders(after.leaders.ledBy(after.practitionerId), before.leaders.ledBy(before.practitionerId));
+
+/// What is said of the new class [entries] (one draft for each of its days) when its hour today is over: the first day it
+/// is given, null where none follows. Null as a whole while today's hour is to come, or today is none of its days.
+({DateTime? first})? hourOverToday(List<TimetableEntryDraft> entries, PlanFacts facts) {
+  // a year holds a later date of every class that has one, over all closed days
+  final until = DateTime(facts.today.year + 1, facts.today.month, facts.today.day);
+  final given = [
+    for (final entry in entries)
+      ...occurrencesOf(
+        entry,
+        location: facts.calendar.location,
+        from: facts.today,
+        until: until,
+        closed: {for (final closure in facts.calendar.closures) closure.day},
+        courseSize: entry.course?.occurrences,
+      ),
+  ]..sort((a, b) => a.startsAt.compareTo(b.startsAt));
+  if (!given.any((date) => date.recurrenceDate == facts.today && hasBegun(date.startsAt, facts.now))) return null;
+  return (first: given.where((date) => !hasBegun(date.startsAt, facts.now)).firstOrNull?.recurrenceDate);
 }
 
 bool _isAnother(PlannedSession before, PlannedSession after) =>
@@ -120,8 +193,11 @@ List<ClassAhead> _withDate(
   final leaders = own == null ? null : own.leaders ?? _leadersOf(usual, change.entryId, facts);
   final places = own == null ? null : own.capacity ?? usual.capacity;
   bool isIt(PlannedSession session) => session.entryId == change.entryId && session.recurrenceDate == on;
-  // other places and other people beside the teacher reach who booked too
+  final isOver = hasBegun(classInstantOf(at, facts.calendar), facts.now);
+  // what has begun goes only when this date is called off by hand; other places and other people beside the teacher reach
+  // who booked too
   bool stays(PlannedSession session) =>
+      change.change is! DateCancelled && (isOver || hasBegun(session.startsAt, facts.now)) ||
       _stays(session, change) &&
       dateTouchesPeople(change.change, entry: usual, recurrenceDate: on, now: standOf(session, facts.calendar));
   return [
@@ -136,7 +212,7 @@ List<ClassAhead> _withDate(
       else
         known,
     // a date brought into these days from a week that is not read
-    if (change.change is DateMoved && !ahead.any((known) => isIt(known.session)))
+    if (change.change is DateMoved && !isOver && !ahead.any((known) => isIt(known.session)))
       (session: _made(change, usual, on, at, position, facts), position: position),
   ];
 }
@@ -151,19 +227,32 @@ List<ClassAhead> _withEntry(
   final id = change.entryId, after = change.entry, first = change.from ?? facts.today;
   // a change that says nothing of the course leaves it as it is
   final course = after.course ?? facts.entries[id]?.course;
-  final dates = after.retired ? const <DateTime>[] : _datesOf(after, facts, from: first, sessions: course?.occurrences);
+  // a class given before its day was closed is one of its course all the same
+  final given = {
+    for (final (:session, position: _) in ahead)
+      if (id != null && session.entryId == id && !session.state.isOff && hasBegun(session.startsAt, facts.now))
+        ?session.recurrenceDate,
+  };
+  final dates = after.retired
+      ? const <DateTime>[]
+      : _datesOf(after, facts, from: first, given: given, sessions: course?.occurrences);
   final next = <ClassAhead>[], met = <DateTime>{};
   for (final known in ahead) {
     final session = known.session, on = session.recurrenceDate;
     if (id == null || session.entryId != id || on == null || on.isBefore(first)) {
       next.add(known);
-    } else if (_stays(session, change)) {
+    } else if (hasBegun(session.startsAt, facts.now) || _stays(session, change)) {
       next.add(known);
       met.add(on);
     } else if (dates.contains(on)) {
       // what a date had of its own it keeps; the one the change was made on keeps only its places
       final usual = before(on), begins = on == change.from;
       final at = DateStand.of(after, on, usual == null || begins ? null : _ownOf(session, usual, on, facts));
+      met.add(on);
+      if (hasBegun(classInstantOf(at, facts.calendar), facts.now)) {
+        next.add(known);
+        continue;
+      }
       next.add((
         session: _placed(
           session,
@@ -175,13 +264,13 @@ List<ClassAhead> _withEntry(
         ),
         position: position,
       ));
-      met.add(on);
     } else {
       next.add((session: _off(session), position: position));
     }
   }
   for (final on in dates.where((date) => !met.contains(date))) {
     final at = DateStand.of(after, on, null);
+    if (hasBegun(classInstantOf(at, facts.calendar), facts.now)) continue;
     next.add((session: _made(change, after, on, at, position, facts), position: position));
   }
   return next;
@@ -190,14 +279,24 @@ List<ClassAhead> _withEntry(
 /// What somebody booked and the draft does not touch.
 bool _stays(PlannedSession session, PlanChange change) => session.booked > 0 && change.booked == BookedAnswer.keep;
 
-/// The dates of [entry] in the days read, from [from] on; a course has so many [sessions], counted from its first.
-List<DateTime> _datesOf(TimetableEntryDraft entry, PlanFacts facts, {required DateTime from, int? sessions}) => [
+/// The dates of [entry] in the days read, from [from] on, none on a closed day but those [given] already; a course has so
+/// many [sessions], counted from its first.
+List<DateTime> _datesOf(
+  TimetableEntryDraft entry,
+  PlanFacts facts, {
+  required DateTime from,
+  required Set<DateTime> given,
+  int? sessions,
+}) => [
   for (final date in occurrencesOf(
     entry,
     location: facts.calendar.location,
     from: facts.from.isBefore(from) ? from : facts.from,
     until: facts.last,
-    closed: {for (final closure in facts.calendar.closures) closure.day},
+    closed: {
+      for (final closure in facts.calendar.closures)
+        if (!given.contains(closure.day)) closure.day,
+    },
     courseSize: sessions,
   ))
     date.recurrenceDate,

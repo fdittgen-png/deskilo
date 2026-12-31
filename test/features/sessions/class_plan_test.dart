@@ -94,6 +94,7 @@ PlanFacts _facts({TimetableEntry? entry, DateTime? from, DateTime? last}) => (
   from: from ?? DateTime(2026, 5, 11),
   last: last ?? DateTime(2026, 6, 14),
   today: DateTime(2026, 5, 13),
+  now: _calendar.at(2026, 5, 13, 9),
   calendar: _calendar,
 );
 
