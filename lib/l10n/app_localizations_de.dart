@@ -51374,7 +51374,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsFieldSell => 'Preis ohne MwSt.';
 
   @override
+  String get projectsFieldSellGross => 'Preis inkl. MwSt.';
+
+  @override
   String get projectsFieldSellHourly => 'Preis ohne MwSt. / h';
+
+  @override
+  String get projectsFieldSellHourlyGross => 'Preis inkl. MwSt. / h';
 
   @override
   String get projectsFieldStart => 'Beginn';
@@ -51638,6 +51644,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String projectsRunsUntil(String day) {
     return 'Läuft bis $day';
+  }
+
+  @override
+  String projectsSaleGross(String amount) {
+    return '$amount inkl. MwSt.';
   }
 
   @override
@@ -61750,7 +61761,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStandaloneInvoicing =>
-      'Marge pro Projekt, Stunden pro Projekt, Projektergebnis';
+      'Marge pro Projekt, Stunden pro Projekt, Projektergebnis, Preis mit MwSt., Bruttopreis';
 
   @override
   String get searchWordsFunctionStockManagement =>

@@ -20,10 +20,11 @@ begin
  if p.id is null then perform public.refuse('DKG11', '{"field": "project", "reason": "unknown"}'::jsonb, 'unknown project'); end if;
  with entry as (
   -- an amount is the one its line on a draft comes to: hours to six places times the price, rounded once
-  select x.*,s.state,round(q.qty*x.sell*minor)::bigint sale,round(q.qty*x.cost_net*minor)::bigint net_cost,case when s.state='invoiced' then d.issued_invoice_id end issued_invoice_id
+  select x.*,s.state,case when x.sell_gross then v.net else round(q.qty*x.sell*minor)::bigint end sale,round(q.qty*x.cost_net*minor)::bigint net_cost,case when s.state='invoiced' then d.issued_invoice_id end issued_invoice_id
    from public.project_entries x
    cross join lateral (select case when x.kind='Time' then round(x.minutes/60.0,6) else coalesce(x.quantity,1) end qty) q
    left join public.project_entry_state(w,p.id) s on s.entry=x.id
+   left join public.project_sales_net(w,array(select g from public.project_entries g where g.workspace_id=w and g.project=p.id and g.sell_gross)) v on v.entry=x.id
    left join public.standalone_invoice_drafts d on d.workspace_id=w and d.id=x.invoice
    where x.workspace_id=w and x.project=p.id and x.review is null
  ), ordered as materialized (

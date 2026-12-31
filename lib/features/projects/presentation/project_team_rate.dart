@@ -77,6 +77,7 @@ Future<void> openProjectTeamRate(BuildContext context, String workspaceId, Proje
     submit: null,
     help: context.l10n.projectTeamRateHelp,
     needed: false,
+    vat: null,
   ),
   stands: entry.sell,
   save: (actions, sell) => actions.rate(workspaceId, entry, sell),
@@ -94,6 +95,7 @@ Future<bool> openOwnRate(BuildContext context, String workspaceId, ProjectEntry 
         submit: null,
         help: context.l10n.projectTeamRateHelp,
         needed: true,
+        vat: null,
       ),
       stands: entry.sell,
       save: (actions, sell) => actions.rate(workspaceId, entry, sell),
@@ -111,6 +113,7 @@ Future<bool> openAddMe(BuildContext context, String workspaceId, MemberProject p
       submit: l10n.memberTimeAddMe,
       help: l10n.projectTeamRateHelp,
       needed: true,
+      vat: null,
     ),
     requestId: filing.id,
     save: (actions, sell) => actions.add(

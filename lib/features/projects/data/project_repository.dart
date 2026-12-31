@@ -143,6 +143,8 @@ class ProjectRepository {
     'minutes': d.minutes,
     'supplier': d.supplier,
     'sell': d.billable ? d.sell : null,
+    // said only where it is so: a server of before knows no such price
+    if (d.billable && d.sell != null && d.sellGross) 'sell_gross': true,
     // said only where it is not: a server of before takes the rest as it always did
     if (!d.billable) 'billable': false,
     'cost_net': d.costNet,
@@ -231,9 +233,20 @@ class ProjectRepository {
   }
 
   /// Says that the time or the sale [entry] is [billable], or that nobody is billed for it. The server refuses it once the
-  /// entry is on a draft. Time without a price needs [sell], as decimal text, to become billable.
-  Future<void> setBillable(String workspace, ProjectEntry entry, {required bool billable, String? sell}) =>
-      _send(workspace, 'set_billable', {..._key(entry), 'billable': billable, 'sell': ?sell});
+  /// entry is on a draft. Time without a price needs [sell], as decimal text, to become billable; with [sellGross] that price
+  /// has the VAT in it.
+  Future<void> setBillable(
+    String workspace,
+    ProjectEntry entry, {
+    required bool billable,
+    String? sell,
+    bool sellGross = false,
+  }) => _send(workspace, 'set_billable', {
+    ..._key(entry),
+    'billable': billable,
+    'sell': ?sell,
+    if (sell != null && sellGross) 'sell_gross': true,
+  });
 
   /// Closes [project] today, by the business's calendar. The server refuses it while work is still to be invoiced.
   Future<void> close(String workspace, String project) => _send(workspace, 'close_project', {'project': project});
@@ -364,6 +377,8 @@ class ProjectRepository {
       place: r.stringOrNull('place'),
       supplier: r.stringOrNull('supplier'),
       sell: _amount(r, 'sell'),
+      sellGross: r.isTrue('sell_gross'),
+      sellNet: r.intOrNull('sell_net'),
       cost: _amount(r, 'cost'),
       costNet: _amount(r, 'cost_net'),
       invoice: r.stringOrNull('invoice'),

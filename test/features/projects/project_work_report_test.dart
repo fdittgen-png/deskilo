@@ -125,7 +125,7 @@ void main() {
     expect(totals.laterMinutes, 60);
 
     final choice = ProjectInvoiceChoice.of(entries, today: _today);
-    expect(totals.net, projectAmountUnits(choice.total(2), 2).toInt());
+    expect(totals.net, projectAmountUnits(choice.total(2)!, 2).toInt());
     final ready = _report(entries, filter: const ProjectWorkFilter(state: ProjectEntryState.ready));
     expect(ready.totals.net, overview.sales.ready);
   });

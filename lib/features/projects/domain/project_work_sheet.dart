@@ -27,7 +27,7 @@ class ProjectWorkTable {
     required ProjectWorkWords words,
     required ProjectWorkFormats formats,
   }) {
-    final columns = projectWorkColumns(milestones: milestones, seesCost: report.seesCost);
+    final columns = projectWorkColumns(milestones: milestones, seesCost: report.seesCost, pricesWithVat: report.pricesWithVat);
     return ProjectWorkTable(
       columns: columns,
       headings: [for (final column in columns) words.titleOf(column)],
@@ -53,6 +53,11 @@ class ProjectWorkTable {
   ) {
     /// [minor] as an amount; empty for none.
     String amount(int? minor) => minor == null ? '' : formats.money(minor);
+    /// The price as it was typed, under the heading that says whether the VAT is in it.
+    String price({required bool gross}) => switch (e.sell) {
+      final typed? when e.sellGross == gross => formats.price(typed),
+      _ => '',
+    };
     return switch (column) {
       ProjectWorkColumn.day => formats.day(e.day),
       ProjectWorkColumn.kind => words.kindOf(e),
@@ -61,10 +66,8 @@ class ProjectWorkTable {
       ProjectWorkColumn.milestone => words.milestoneOf(e),
       ProjectWorkColumn.minutes => e.timed ? formats.time(e.minutes) : '',
       ProjectWorkColumn.quantity => words.quantityOf(e),
-      ProjectWorkColumn.price => switch (e.sell) {
-        final price? => formats.price(price),
-        null => '',
-      },
+      ProjectWorkColumn.price => price(gross: false),
+      ProjectWorkColumn.priceWithVat => price(gross: true),
       ProjectWorkColumn.net => amount(projectEntryNet(e, digits)),
       ProjectWorkColumn.state => words.stateOf(e),
       ProjectWorkColumn.supplier => words.supplierOf(e),

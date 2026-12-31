@@ -79,6 +79,9 @@ class ProjectEditorState {
   /// field, for when this is taken back.
   bool notBillable = false;
 
+  /// Whether the VAT is in the price.
+  bool sellGross = false;
+
   /// The milestone the entry is for: at first the one of the event that becomes time.
   late final milestone = ProjectMilestonePick(request.event?.milestone);
   DateTime day;
@@ -276,13 +279,21 @@ class ProjectEditorState {
     if (id != null) startQuantity();
   }
 
-  /// Puts [price] into its field, empty for none, unless the person typed one; [unread] when it could not be read.
-  void fillPrice(ExactDecimal? price, {bool unread = false}) {
+  /// Puts [price] into its field, empty for none, unless the person typed one; [gross] when it has the VAT in it, and
+  /// [unread] when it could not be read.
+  void fillPrice(ExactDecimal? price, {bool gross = false, bool unread = false}) {
     goods
       ..asked += 1
       ..priceUnread = unread;
     if (priceIsTyped) return;
     fields[ProjectField.sell].text = goods.filledPrice = _amountInput(price);
+    sellGross = gross;
+  }
+
+  /// Takes the person's word that the VAT is in the price, or that it is not: the price in the field is then theirs.
+  void sayGross({required bool gross}) {
+    sellGross = gross;
+    goods.filledPrice = '';
   }
 
   /// One of it, while no quantity is typed.
@@ -432,6 +443,7 @@ class ProjectEditorState {
     minutes: timed ? readProjectMinutes(fields.text(ProjectField.minutes))! : 1,
     supplier: worker?.byMember ?? false ? null : supplier,
     sell: priced ? _amount(ProjectField.sell) : null,
+    sellGross: priced && sellGross,
     billable: !notBillable,
     costNet: supplier == null ? null : _amount(ProjectField.cost),
     doer: worker?.doer,
