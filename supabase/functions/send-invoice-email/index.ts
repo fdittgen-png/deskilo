@@ -1,56 +1,41 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// send-invoice-email (#3673) — e-mails an issued invoice to its customer
-// through the business's own Resend sender (0724).
+// send-invoice-email — e-mails an issued invoice to its customer through the
+// business's own Resend sender.
 //
 // The CLIENT builds the invoice with the same builder share and download
 // use, in the customer's document language, and posts the bytes, the
-// subject and the text here with that language; this function holds the
-// key and does the sending. It writes no words of its own but "[Test]"
-// before the subject of a mail from the test side of a business, which the
-// database addressed to its sender. The key never
-// reaches a phone: it lives in Vault and only the service role reads it
-// (`business_mail_key_resolved`).
+// subject and the text here with that language. The function writes no words
+// of its own but "[Test]" before the subject of a mail from the test side of
+// a business, which the database addressed to its sender. The key never
+// reaches a phone: it lives in Vault and only the service role reads it.
 //
-// Durable fencing, in this order (0730):
-//   1. `begin_invoice_email_v1`, with the CALLER's token, decides who may
-//      send (a native session that issues invoices, the invoiceEmail
-//      feature, an invoice of the space that is not voided, the sender
-//      configured, the customer's address on file) and opens the attempt:
-//      the first e-mail of an invoice leaves once; "send again" is its own
-//      deliberate attempt. A pending or unconfirmed earlier attempt refuses
-//      a new one; the same attempt id replays it, and the answer says
-//      whether it may still be sent (the opening call, or a young replay).
-//      An older pending attempt is never sent again: a person decides it.
-//   2. Resend is called with the attempt id as its idempotency key.
-//   3. `finish_invoice_email` (service role) records what came back:
-//      accepted, refused (its reason) or unconfirmed — a timeout, a 5xx, an
-//      unreadable receipt. Nothing else is recorded: no event and no push
-//      (the customer was told of the invoice when it was issued).
-//
-// An attempt this function opened is always finished, whatever happens
-// after the call; a failure to record it leaves it pending, which blocks a
-// second send just the same.
-//
-// Order of deployment: 0729 and 0730 before this function.
+// The course (opening the attempt, sending, recording) is the one of
+// `_shared/mail_send.ts`. The invoice's own:
+//   - `begin_invoice_email_v1` decides who may send: a native session that
+//     issues invoices, the invoiceEmail feature, an invoice of the space that
+//     is not voided, the sender configured, the customer's address on file.
+//     The first e-mail of an invoice leaves once; "send again" is its own
+//     deliberate attempt.
+//   - `finish_invoice_email` records the outcome and nothing else: no event
+//     and no push (the customer was told of the invoice when it was issued).
 
-import { env as readEnv, KEYS } from "../_shared/config.ts";
-import { createClient } from "npm:@supabase/supabase-js@2";
-import { type OrderMailResult, sendOrderViaResend } from "../_shared/resend.ts";
-import { logLine } from "../_shared/log.ts";
-import { ok, refuse, refuseDb } from "../_shared/respond.ts";
-import { openMailRequest, outcomeOf, subjectOf } from "../_shared/mail_send.ts";
+import {
+  type MailDeps,
+  mailDeps,
+  type MailDocument,
+  sendDocument,
+} from "../_shared/mail_send.ts";
 import { guard } from "../_shared/serve.ts";
-import { MAIL_BODY_MAX_BYTES } from "../_shared/limits.ts";
 
-const FN = "send-invoice-email";
-
-/** The most a request body may weigh (_shared/limits.ts). */
-export const MAX_BODY_BYTES = MAIL_BODY_MAX_BYTES;
+export type { Db } from "../_shared/mail_send.ts";
+/** The most a request body may weigh. */
+export { MAIL_BODY_MAX_BYTES as MAX_BODY_BYTES } from "../_shared/limits.ts";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const LANGUAGES = new Set(["en", "fr", "de", "es", "it"]);
 
+/** The body of a request, once it is read. */
 export type SendRequest = {
   workspace_id: string;
   invoice_id: string;
@@ -96,136 +81,34 @@ export function parseSendRequest(
   };
 }
 
-export type Db = {
-  rpc: (
-    fn: string,
-    args: Record<string, unknown>,
-  ) => PromiseLike<{ data: unknown; error: unknown }>;
-};
-
-export type Deps = {
-  /** A client bound to the caller's own token. */
-  caller: (authorization: string) => Db;
-  /** The service role, for the key and the outcome only. */
-  service: () => Db;
-  /** Sends one mail; the Resend transport in production. */
-  send?: typeof sendOrderViaResend;
-};
-
-
-type Attempt = {
-  id: string;
-  state: string;
-  recipient: string;
-  sendable: boolean;
-};
-
-function attemptOf(data: unknown): Attempt | null {
-  if (typeof data !== "object" || data === null) return null;
-  const d = data as Record<string, unknown>;
-  return typeof d.id === "string" && typeof d.state === "string" &&
-      typeof d.recipient === "string"
-    ? {
-      id: d.id,
-      state: d.state,
-      recipient: d.recipient,
-      sendable: d.sendable === true,
-    }
-    : null;
-}
-
-export async function handle(req: Request, deps: Deps): Promise<Response> {
-  // #5160 — the opening the three mail senders share: the body read no
-  // further than MAX_BODY_BYTES, every refusal before any call.
-  const opened = await openMailRequest(req, parseSendRequest, MAX_BODY_BYTES);
-  if (opened instanceof Response) return opened;
-  const { authorization, parsed } = opened;
-
-  // 1. Who may send, decided by the database with the caller's token.
-  const begun = await deps.caller(authorization).rpc(
-    "begin_invoice_email_v1",
-    {
-      p_workspace_id: parsed.workspace_id,
-      p_invoice_id: parsed.invoice_id,
-      p_kind: parsed.kind,
-      p_language: parsed.language,
-      p_attempt_id: parsed.attempt_id,
-    },
-  );
-  if (begun.error) {
-    const e = begun.error as { code?: string; message?: string };
-    const status = e.code === "42501"
-      ? 403
-      : e.code === "55000" || e.code === "40001"
-      ? 409
-      : 400;
-    return refuseDb(e, status);
-  }
-  const attempt = attemptOf(begun.data);
-  if (!attempt) return refuse("no attempt", 500);
-  // A replayed attempt that already has its outcome is answered as it is:
-  // never sent a second time.
-  if (attempt.state !== "pending") return ok(begun.data);
-  // A pending attempt is sent by the call that opened it or a young replay
-  // only; an older one may have left: a person decides it.
-  if (!attempt.sendable) {
-    return ok({
-      error:
-        "an earlier e-mail of this invoice has no confirmed outcome: decide it by hand",
-      code: "55000",
-    }, 409);
-  }
-
-  const service = deps.service();
-  const config = await service.rpc("business_mail_key_resolved", {
+/** An invoice on the shared course. */
+const INVOICE: MailDocument<SendRequest> = {
+  fn: "send-invoice-email",
+  parse: parseSendRequest,
+  functions: {
+    begin: "begin_invoice_email_v1",
+    key: "business_mail_key_resolved",
+    finish: "finish_invoice_email",
+  },
+  beginArgs: (parsed) => ({
     p_workspace_id: parsed.workspace_id,
-  });
-  const c = (config.data ?? {}) as Record<string, unknown>;
-  let result: OrderMailResult;
-  if (
-    config.error || typeof c.api_key !== "string" ||
-    typeof c.sender_email !== "string"
-  ) {
-    result = { kind: "refused", reason: "mail_not_configured" };
-  } else {
-    const name = typeof c.sender_name === "string" ? c.sender_name.trim() : "";
-    result = await (deps.send ?? sendOrderViaResend)({
-      apiKey: c.api_key,
-      sender: c.sender_email,
-      senderName: name,
-      recipient: attempt.recipient,
-      subject: subjectOf(begun.data, parsed.subject),
-      text: parsed.text,
-      pdfBase64: parsed.pdf_base64,
-      fileName: parsed.file_name,
-      attemptId: parsed.attempt_id.replace(/-/g, ""),
-      kind: "invoice",
-    });
-  }
-  // 3. The outcome, recorded whatever it is.
-  const finished = await service.rpc("finish_invoice_email", {
+    p_invoice_id: parsed.invoice_id,
+    p_kind: parsed.kind,
+    p_language: parsed.language,
     p_attempt_id: parsed.attempt_id,
-    ...outcomeOf(result),
-  });
-  if (finished.error) {
-    logLine("error", FN, "outcome_not_recorded");
-    return ok({
-      error: "the outcome could not be recorded",
-      state: "pending",
-    }, 502);
-  }
-  return ok(finished.data);
+  }),
+  kind: "invoice",
+  undecided:
+    "an earlier e-mail of this invoice has no confirmed outcome: decide it by hand",
+  notNow: ["55000", "40001"],
+};
+
+/** Answers one request to send. */
+export function handle(req: Request, deps: MailDeps): Promise<Response> {
+  return sendDocument(req, deps, INVOICE);
 }
 
 if (import.meta.main) {
-  const url = readEnv(KEYS.supabaseUrl)!;
-  const deps: Deps = {
-    caller: (authorization) =>
-      createClient(url, readEnv(KEYS.supabaseAnonKey)!, {
-        global: { headers: { Authorization: authorization } },
-      }),
-    service: () =>
-      createClient(url, readEnv(KEYS.supabaseServiceRoleKey)!),
-  };
-  Deno.serve(guard(FN, (req) => handle(req, deps)));
+  const deps = mailDeps();
+  Deno.serve(guard(INVOICE.fn, (req) => handle(req, deps)));
 }

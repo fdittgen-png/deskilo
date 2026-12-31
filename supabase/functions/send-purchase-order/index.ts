@@ -1,47 +1,34 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// send-purchase-order (#3307) — e-mails a purchase order's PDF to its
-// supplier through the space's own Resend sender.
+// send-purchase-order — e-mails a purchase order to its supplier through the
+// space's own Resend sender.
 //
 // The CLIENT builds the PDF with the same report system that prints it and
-// posts the bytes here; this function holds the key and does the sending.
-// The key never reaches a phone: it lives in Vault and only the service
-// role reads it (`purchase_order_mail_key_resolved`).
+// posts the bytes here. The key never reaches a phone: it lives in Vault and
+// only the service role reads it.
 //
-// Durable fencing, in this order:
-//   1. `begin_purchase_order_send_v1`, with the CALLER's token, decides who
-//      may send (managePurchases, the flags, a draft that names its
-//      recipient, the mail configured) and opens the attempt. A pending or
-//      unconfirmed earlier attempt refuses a new one; the same attempt id
-//      replays it, and the answer says whether it may still be sent: by the
-//      call that opened it, or by a young replay (#3774). An older pending
-//      attempt is never sent again: a person decides it.
-//   2. Resend is called with the attempt id as its idempotency key.
-//   3. `finish_purchase_order_send` (service role) records what came back:
-//      accepted (the order is sent, by e-mail), refused (its reason), or
-//      unconfirmed — a timeout, a 5xx, an unreadable receipt. Unconfirmed is
-//      never retried here: a person decides it in the app.
-//
-// An attempt this function opened is always finished, whatever happens
-// after the call; a failure to record it leaves it pending, which blocks a
-// second send just the same.
+// The course (opening the attempt, sending, recording) is the one of
+// `_shared/mail_send.ts`. The order's own:
+//   - `begin_purchase_order_send_v1` decides who may send: managePurchases,
+//     the flags, a draft that names its recipient, the mail configured.
+//   - `finish_purchase_order_send` marks the order as sent, by e-mail, when
+//     it was accepted.
 
-import { env as readEnv, KEYS } from "../_shared/config.ts";
-import { createClient } from "npm:@supabase/supabase-js@2";
-import { type OrderMailResult, sendOrderViaResend } from "../_shared/resend.ts";
-import { logLine } from "../_shared/log.ts";
-import { ok, refuse, refuseDb } from "../_shared/respond.ts";
-import { openMailRequest, outcomeOf, subjectOf } from "../_shared/mail_send.ts";
+import {
+  type MailDeps,
+  mailDeps,
+  type MailDocument,
+  sendDocument,
+} from "../_shared/mail_send.ts";
 import { guard } from "../_shared/serve.ts";
-import { MAIL_BODY_MAX_BYTES } from "../_shared/limits.ts";
 
-const FN = "send-purchase-order";
-
-/** The most a request body may weigh (_shared/limits.ts). */
-export const MAX_BODY_BYTES = MAIL_BODY_MAX_BYTES;
+export type { Db } from "../_shared/mail_send.ts";
+/** The most a request body may weigh. */
+export { MAIL_BODY_MAX_BYTES as MAX_BODY_BYTES } from "../_shared/limits.ts";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+/** The body of a request, once it is read. */
 export type SendRequest = {
   workspace_id: string;
   order_id: string;
@@ -85,130 +72,33 @@ export function parseSendRequest(
   };
 }
 
-export type Db = {
-  rpc: (
-    fn: string,
-    args: Record<string, unknown>,
-  ) => PromiseLike<{ data: unknown; error: unknown }>;
-};
-
-export type Deps = {
-  /** A client bound to the caller's own token. */
-  caller: (authorization: string) => Db;
-  /** The service role, for the key and the outcome only. */
-  service: () => Db;
-  /** Sends one mail; the Resend transport in production. */
-  send?: typeof sendOrderViaResend;
-};
-
-
-type Attempt = {
-  id: string;
-  state: string;
-  recipient: string;
-  sendable: boolean;
-};
-
-function attemptOf(data: unknown): Attempt | null {
-  if (typeof data !== "object" || data === null) return null;
-  const d = data as Record<string, unknown>;
-  return typeof d.id === "string" && typeof d.state === "string" &&
-      typeof d.recipient === "string"
-    ? {
-      id: d.id,
-      state: d.state,
-      recipient: d.recipient,
-      sendable: d.sendable === true,
-    }
-    : null;
-}
-
-export async function handle(req: Request, deps: Deps): Promise<Response> {
-  // #5160 — the opening the three mail senders share: the body read no
-  // further than MAX_BODY_BYTES, every refusal before any call.
-  const opened = await openMailRequest(req, parseSendRequest, MAX_BODY_BYTES);
-  if (opened instanceof Response) return opened;
-  const { authorization, parsed } = opened;
-
-  // 1. Who may send, decided by the database with the caller's token.
-  const begun = await deps.caller(authorization).rpc(
-    "begin_purchase_order_send_v1",
-    {
-      p_workspace_id: parsed.workspace_id,
-      p_order_id: parsed.order_id,
-      p_revision: parsed.revision,
-      p_attempt_id: parsed.attempt_id,
-    },
-  );
-  if (begun.error) {
-    const e = begun.error as { code?: string; message?: string };
-    const status = e.code === "42501" ? 403 : e.code === "55000" ? 409 : 400;
-    return refuseDb(e, status);
-  }
-  const attempt = attemptOf(begun.data);
-  if (!attempt) return refuse("no attempt", 500);
-  // A replayed attempt that already has its outcome is answered as it is:
-  // never sent a second time.
-  if (attempt.state !== "pending") return ok(begun.data);
-  // #3774 — a pending attempt is sent by the call that opened it or a young
-  // replay only; an older one may have left: a person decides it.
-  if (!attempt.sendable) {
-    return ok({
-      error:
-        "an earlier send of this order has no confirmed outcome: decide it by hand",
-      code: "55000",
-    }, 409);
-  }
-
-  const service = deps.service();
-  const config = await service.rpc("purchase_order_mail_key_resolved", {
+/** A purchase order on the shared course. */
+const PURCHASE_ORDER: MailDocument<SendRequest> = {
+  fn: "send-purchase-order",
+  parse: parseSendRequest,
+  functions: {
+    begin: "begin_purchase_order_send_v1",
+    key: "purchase_order_mail_key_resolved",
+    finish: "finish_purchase_order_send",
+  },
+  beginArgs: (parsed) => ({
     p_workspace_id: parsed.workspace_id,
-  });
-  const c = (config.data ?? {}) as Record<string, unknown>;
-  let result: OrderMailResult;
-  if (
-    config.error || typeof c.api_key !== "string" ||
-    typeof c.sender_email !== "string"
-  ) {
-    result = { kind: "refused", reason: "mail_not_configured" };
-  } else {
-    const name = typeof c.sender_name === "string" ? c.sender_name.trim() : "";
-    result = await (deps.send ?? sendOrderViaResend)({
-      apiKey: c.api_key,
-      sender: c.sender_email,
-      senderName: name,
-      recipient: attempt.recipient,
-      subject: subjectOf(begun.data, parsed.subject),
-      text: parsed.text,
-      pdfBase64: parsed.pdf_base64,
-      fileName: parsed.file_name,
-      attemptId: parsed.attempt_id.replace(/-/g, ""),
-    });
-  }
-  // 3. The outcome, recorded whatever it is.
-  const finished = await service.rpc("finish_purchase_order_send", {
+    p_order_id: parsed.order_id,
+    p_revision: parsed.revision,
     p_attempt_id: parsed.attempt_id,
-    ...outcomeOf(result),
-  });
-  if (finished.error) {
-    logLine("error", FN, "outcome_not_recorded");
-    return ok({
-      error: "the outcome could not be recorded",
-      state: "pending",
-    }, 502);
-  }
-  return ok(finished.data);
+  }),
+  kind: "purchase-order",
+  undecided:
+    "an earlier send of this order has no confirmed outcome: decide it by hand",
+  notNow: ["55000"],
+};
+
+/** Answers one request to send. */
+export function handle(req: Request, deps: MailDeps): Promise<Response> {
+  return sendDocument(req, deps, PURCHASE_ORDER);
 }
 
 if (import.meta.main) {
-  const url = readEnv(KEYS.supabaseUrl)!;
-  const deps: Deps = {
-    caller: (authorization) =>
-      createClient(url, readEnv(KEYS.supabaseAnonKey)!, {
-        global: { headers: { Authorization: authorization } },
-      }),
-    service: () =>
-      createClient(url, readEnv(KEYS.supabaseServiceRoleKey)!),
-  };
-  Deno.serve(guard(FN, (req) => handle(req, deps)));
+  const deps = mailDeps();
+  Deno.serve(guard(PURCHASE_ORDER.fn, (req) => handle(req, deps)));
 }
