@@ -68,6 +68,7 @@
   "@salesTaxWorksheetEmpty": {
     "description": "#2362 sales tax: salesTaxWorksheetEmpty"
   },
+  "salesTaxTillReason": "La dichiarazione della sales tax non contiene nulla della cassa: uno scontrino non indica a quale stato né a quale autorità fiscale spetta la sua imposta.",
   "taxCertTitle": "Certificati di esenzione",
   "@taxCertTitle": {
     "description": "#2362 sales tax: taxCertTitle"

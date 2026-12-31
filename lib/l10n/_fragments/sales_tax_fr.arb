@@ -68,6 +68,7 @@
   "@salesTaxWorksheetEmpty": {
     "description": "#2362 sales tax: salesTaxWorksheetEmpty"
   },
+  "salesTaxTillReason": "La déclaration de taxe de vente ne contient rien de la caisse : un ticket n’indique pas à quel État ni à quelle administration fiscale revient sa taxe.",
   "taxCertTitle": "Certificats d'exonération",
   "@taxCertTitle": {
     "description": "#2362 sales tax: taxCertTitle"

@@ -14471,6 +14471,7 @@ Map<String, _Getter> _part19() => {
   'rightsKindPortability': (l) => l.rightsKindPortability,
   'rolesOwnRolesLink': (l) => l.rolesOwnRolesLink,
   'roomRentLevelRefused': (l) => l.roomRentLevelRefused,
+  'salesTaxTillReason': (l) => l.salesTaxTillReason,
   'scanCameraWebUnavailable': (l) => l.scanCameraWebUnavailable,
   'scanJoinHelp': (l) => l.scanJoinHelp,
   'scheduleBusinessHint': (l) => l.scheduleBusinessHint,
