@@ -89,6 +89,11 @@ tz.TZDateTime onBusinessClock(DateTime instant, String? timezone) => tz.TZDateTi
   },
 );
 
+/// The moment the calendar day [day] begins at for the business in [timezone], on its clock: a day has no zone, so its year,
+/// month and day are taken as they are read. A day of the business can then stand in order with what happened to it.
+tz.TZDateTime startOfBusinessDay(DateTime day, String? timezone) =>
+    tz.TZDateTime(onBusinessClock(day, timezone).location, day.year, day.month, day.day);
+
 /// The business day at [now] in [timezone] (an IANA name).
 BusinessToday businessTodayAt(DateTime now, String? timezone) {
   final tz.Location location;

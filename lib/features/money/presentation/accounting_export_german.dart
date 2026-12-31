@@ -254,6 +254,7 @@ extension GermanAccountingExports on AccountingExportRun {
             auditEvents: buildAuditEvents(
               invoices: exported,
               matches: matches,
+              timezone: workspace.timezone,
               ledger: ledger,
               decidedAlone: alone,
               memberNames: memberNames,

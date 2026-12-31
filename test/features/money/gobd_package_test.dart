@@ -110,6 +110,7 @@ Map<String, List<int>> _package({Map<String, InvoiceMatch>? matches, PurchaseWit
       auditEvents: buildAuditEvents(
         invoices: invoices,
         matches: matches ?? SeededExportYear.acceptanceMatches,
+        timezone: 'Europe/Berlin',
         ledger: SeededExportYear.ledger,
       ),
       taxRates: [

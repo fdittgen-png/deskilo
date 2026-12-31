@@ -372,7 +372,7 @@ void main() {
     final refund = entry(const {'what': 'till_refund', 'amount_cents': 6000, 'currency': 'EUR', 'reference': 'T-0012', 'limit_cents': 5000})!;
     final short = entry(const {'what': 'cash_difference', 'amount_cents': -700, 'currency': 'EUR', 'reference': 'Front'})!;
     expect(entry(const {'what': 'bill_paid', 'amount_cents': 6000}), isNull, reason: 'another decision taken alone is not the till\'s');
-    final trail = buildAuditEvents(invoices: const [], matches: const {}, decidedAlone: [refund, short], memberNames: const {'m-1': 'Olive Owner'});
+    final trail = buildAuditEvents(invoices: const [], matches: const {}, timezone: 'Europe/Paris', decidedAlone: [refund, short], memberNames: const {'m-1': 'Olive Owner'});
     expect([for (final e in trail) e.amountCents], [-6000, -700]);
     expect({for (final e in trail) (e.kind, e.actor)}, {('decided_alone', 'Olive Owner')});
     expect(trail.first.description, contains('50.00'));

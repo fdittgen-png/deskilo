@@ -70,6 +70,20 @@ void main() {
     }
   });
 
+  test('a calendar day begins at the first moment it has for the business, and stays that day', () {
+    for (final (zone, day, moment, hour) in [
+      ('Europe/Zurich', DateTime(2026, 11, 11), DateTime.utc(2026, 11, 10, 23), 0),
+      ('America/Los_Angeles', DateTime(2026, 11, 11), DateTime.utc(2026, 11, 11, 8), 0),
+      // the clock goes from midnight to one there: the day has no midnight
+      ('Asia/Beirut', DateTime(2026, 3, 29), DateTime.utc(2026, 3, 28, 22), 1),
+      (null, DateTime(2026, 11, 11), DateTime.utc(2026, 11, 11), 0),
+    ]) {
+      final start = startOfBusinessDay(day, zone);
+      expect(start.isAtSameMomentAs(moment), isTrue, reason: '$zone: $start');
+      expect((start.year, start.month, start.day, start.hour), (day.year, day.month, day.day, hour), reason: '$zone');
+    }
+  });
+
   test('a missing or unknown zone is an unknown day, never the device\'s',
       () {
     expect(businessTodayAt(lateEvening, null), isA<UnknownBusinessDay>());
