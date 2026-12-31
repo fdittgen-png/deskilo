@@ -97,7 +97,7 @@ Widget g() => Column(spacing: 12, children: [
 
   test('the fields without a gap in lib/ only fall', () {
     final found = [
-      for (final f in handWrittenDartFiles('lib'))
+      for (final f in appAndPackageFiles())
         ...fieldsWithoutGap(
           f.path.replaceAll(r'\', '/'),
           f.readAsStringSync(),

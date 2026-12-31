@@ -21,7 +21,7 @@ void main() {
   test('every horizontal chip row fades at the edge it continues past',
       () {
     final offenders = <String>[];
-    for (final file in handWrittenDartFiles('lib')) {
+    for (final file in appAndPackageFiles()) {
       final path = file.path;
       if (_exempt.containsKey(path)) continue;
       if (_cutRow(file.readAsStringSync())) offenders.add(path);

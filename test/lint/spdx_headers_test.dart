@@ -27,6 +27,7 @@ const _licence = 'AGPL-3.0-or-later';
 /// Trees whose hand-written sources must carry the header.
 const _roots = [
   'lib',
+  'packages',
   'test',
   'tool',
   'tools',
@@ -55,6 +56,8 @@ const _alsoCheck = [
 // #4746: the one exemption (docs/decisions/0004-mit-license.md) was stale --
 // no scanned tree holds a Markdown file -- and is gone; the list was to shrink.
 
+const _foreign = {'node_modules', '.dart_tool', 'build'};
+
 bool _generated(String path) =>
     isGenerated(path) || path.contains('/app_localizations');
 
@@ -70,8 +73,8 @@ void main() {
       final files = dir
           .listSync(recursive: true)
           .whereType<File>()
-          // Installed dependencies retain their upstream licences.
-          .where((f) => !f.uri.pathSegments.contains('node_modules'))
+          // Installed dependencies retain their upstream licences, and a build folder is nobody's source.
+          .where((f) => !_foreign.any(f.uri.pathSegments.contains))
           .where((f) => _extensions.any(f.path.endsWith))
           .where((f) => !_generated(f.path));
 

@@ -39,7 +39,7 @@ const _allowed = {
 void main() {
   test('every sign-out goes through signOutAndForget', () {
     final offenders = <String>[];
-    for (final file in handWrittenDartFiles('lib')) {
+    for (final file in appAndPackageFiles()) {
       final path = file.path;
       if (_allowed.contains(path)) continue;
       final lines = file.readAsLinesSync();
@@ -100,7 +100,7 @@ void main() {
     // A repository that constructs a `FileCacheStore` of its own would
     // walk straight around that.
     final offenders = scanLines(
-      handWrittenDartFiles('lib'),
+      appAndPackageFiles(),
       (line) => line.contains('FileCacheStore('),
     ).where((v) => !v.startsWith('lib/core/cache/')).toList();
     expect(offenders, isEmpty,

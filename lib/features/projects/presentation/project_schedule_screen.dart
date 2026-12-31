@@ -150,6 +150,7 @@ class _ProjectScheduleScreenState extends ConsumerState<ProjectScheduleScreen> {
     final controller = _controller ??= BoardController(
       anchor: schedule.starts,
       form: WindowClass.of(context).atLeast(WindowClass.medium) ? BoardForm.resources : BoardForm.list,
+      firstWeekday: board.options.firstWeekday,
     );
     return AppBoardScope(
       zone: board.zone,

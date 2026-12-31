@@ -233,10 +233,10 @@ One user account can belong to several workspaces; the app scopes everything to 
 |---|---|---|
 | UI framework | Flutter 3.47.5 stable, Material 3 via `flex_color_scheme` ^8.1.0 | One codebase for Android, iOS, macOS, Windows, web (0001) |
 | State | **Riverpod 3 with codegen** — `flutter_riverpod` ^3.4.3, `riverpod_annotation` ^4.0.2 | Compile-safe providers, no manual wiring (0001) |
-| Models | `freezed` ^4.0.2 + `json_serializable` ^6.9.0 | Value semantics, exhaustive `sealed` matching |
+| Models | `freezed` ^4.0.2; rows are read by hand (`fromRow`) | Value semantics, exhaustive `sealed` matching |
 | Routing | `go_router` ^17.3.0 with a `StatefulShellRoute` bottom-nav shell | Declarative redirects encode role/feature gating |
 | Backend client | `supabase_flutter` ^2.15.4 (PostgREST + GoTrue); `dio` ^5.10.0 for raw HTTP | Multi-user source of truth (0002) |
-| Local storage | `hive` ^2.2.3 (encrypted) + `shared_preferences` ^2.5.5 | Offline read cache, active-workspace choice |
+| Local storage | JSON files of our own under `path_provider`'s support directory (`lib/core/cache/cache_store.dart`, none on the web) + `shared_preferences` ^2.5.5 | Offline read cache, active-workspace choice |
 | i18n | ARB via `intl` ^0.20.2, EN canonical + FR/DE/ES/IT | Lint- and CI-enforced (0007) |
 | QR | `qr_flutter` ^4.1.0 (render) + `flutter_zxing` ^2.3.0 (scan) | Libre, GMS-free (0003) |
 | NFC | `nfc_manager` ^4.2.1 behind an injectable `NfcUidReader` seam | Android-only, degrades gracefully |
@@ -248,7 +248,7 @@ One user account can belong to several workspaces; the app scopes everything to 
 | Help rendering | `markdown_widget` ^2.3.2+8 |
 | Time | `timezone` ^0.11.1 |
 
-**Dev dependencies:** `flutter_lints` ^6.0.0, `build_runner` ^2.4.15, `freezed`, `json_serializable`, `riverpod_generator` ^4.0.2, `riverpod_lint` ^3.1.3, `mocktail` ^1.0.4, `integration_test`, `flutter_launcher_icons` ^0.14.4, `visibility_detector` ^0.4.0+2.
+**Dev dependencies:** `flutter_lints` ^6.0.0, `build_runner` ^2.4.15, `freezed`, `riverpod_generator` ^4.0.2, `riverpod_lint` ^3.1.3, `integration_test`, `flutter_launcher_icons` ^0.14.4, `visibility_detector` ^0.4.0+2.
 
 ### Layout — feature-first with a strict `core/`
 
@@ -715,7 +715,7 @@ flutter test integration_test -d <device>   # on-device e2e
 - **Producer + consumer ship together** — never merge the reader half of a feature without the writer.
 - If a fix adds an affordance (button, banner), **a test must tap it**.
 - **Structural widget tests only** — no platform-baselined golden PNGs.
-- **Fakes over mocks** for the service layer; `mocktail` only for widget-level callbacks.
+- **Fakes over mocks**: a callback is a closure that notes what it was called with; no mocking package is installed.
 - Accessibility assertions (`meetsGuideline(androidTapTargetGuideline)`) on interactive screens — every new tappable affordance needs a big-enough target *and its own test that taps it*.
 
 ### The fake seam

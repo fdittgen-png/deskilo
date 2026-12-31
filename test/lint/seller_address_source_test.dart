@@ -22,7 +22,7 @@ final _read = RegExp(r'\b(workspace|liveWorkspace|space|business|ws|w)[?!]?\.add
 void main() {
   test('only the seller address builder reads the free address text of a business', () {
     final found = <String>[];
-    for (final file in handWrittenDartFiles('lib')) {
+    for (final file in appAndPackageFiles()) {
       final path = file.path;
       // the demo plays the server, which freezes the free text on an invoice
       if (path.startsWith('lib/core/demo/') || _readers.contains(path)) continue;

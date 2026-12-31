@@ -24,7 +24,7 @@ const _reviewed = {
 void main() {
   test('only reviewed files read the built-in platform defaults; an installation flag reads the installation', () {
     final readers = <String>{
-      for (final f in handWrittenDartFiles('lib'))
+      for (final f in appAndPackageFiles())
         if (f.readAsStringSync().contains('platformFeaturesOnByDefault'))
           f.path,
     };

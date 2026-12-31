@@ -81,7 +81,7 @@ void main() {
     expect(plainDialogs(['return Dialog(child: c);', 'Dialog.fullscreen(']), ['1: Dialog', '2: Dialog.fullscreen']);
     expect(plainDialogs(['AppDialog(child: c)', 'AlertDialog(title: t)', 'showDialog(context: c)', 'is Dialog)']), isEmpty);
     final found = [
-      for (final f in handWrittenDartFiles('lib'))
+      for (final f in appAndPackageFiles())
         if (f.path.replaceAll(r'\', '/') != _dialog)
           for (final hit in plainDialogs(codeLines(f))) '${f.path}:$hit',
     ];
@@ -107,7 +107,7 @@ void main() {
   });
 
   test('no file but the listed ones has a popup route, and those go through openModal', () {
-    final code = {for (final f in handWrittenDartFiles('lib')) f.path.replaceAll(r'\', '/'): codeLines(f)};
+    final code = {for (final f in appAndPackageFiles()) f.path.replaceAll(r'\', '/'): codeLines(f)};
     expect(
       [
         for (final MapEntry(key: path, value: lines) in code.entries)
@@ -131,7 +131,7 @@ void main() {
 
   test('no file but the gates calls a modal opener of Flutter, and they only through openModal', () {
     final found = [
-      for (final f in handWrittenDartFiles('lib'))
+      for (final f in appAndPackageFiles())
         if (_gates.contains(f.path.replaceAll(r'\', '/')))
           for (final hit in ungated(codeLines(f))) '${f.path}:$hit'
         else

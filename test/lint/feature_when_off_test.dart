@@ -158,7 +158,7 @@ void main() {
 
   test('a switch without a visible effect has a gate in the app or on the server', () {
     final sources = {
-      for (final f in handWrittenDartFiles('lib')) f.path: f.readAsStringSync(),
+      for (final f in appAndPackageFiles()) f.path: f.readAsStringSync(),
     };
     final seen = _nothingSeen();
     expect(seen.length, greaterThan(50), reason: 'the golden file is read');

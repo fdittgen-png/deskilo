@@ -48,7 +48,7 @@ const _sharedTableBudget = 0;
 const _sharedBucketBudget = 0;
 
 Map<String, String> _libSources() => {
-  for (final f in handWrittenDartFiles('lib'))
+  for (final f in appAndPackageFiles())
     f.path: f.readAsStringSync(),
 };
 

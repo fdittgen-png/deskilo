@@ -530,14 +530,14 @@ For a narrow documentation correction, several planning/writing/checking respons
 
 ## The stack at a glance
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="images/diagram-tech-stack-dark.svg"><img src="images/diagram-tech-stack-light.svg" alt="The dependency stack by layer. UI: Flutter with Material 3, go_router, flutter_map, markdown_widget, QR, scanner and NFC packages. State and models: Riverpod 3, freezed, json_annotation, intl, five ARB languages. Data and documents: supabase_flutter, dio, hive, shared_preferences, pdf, liquify, xml, archive, crypto. Backend: Postgres with row-level security, numbered migrations, edge functions, the instance bundle. Tooling: build_runner, the generators, riverpod_lint, mocktail and lint gates." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/diagram-tech-stack-dark.svg"><img src="images/diagram-tech-stack-light.svg" alt="The dependency stack by layer. UI: Flutter with Material 3, go_router, flutter_map, markdown_widget, QR, scanner and NFC packages. State and models: Riverpod 3, freezed, intl, five ARB languages. Data and documents: supabase_flutter, dio, shared_preferences, pdf, liquify, xml, archive, crypto. Backend: Postgres with row-level security, numbered migrations, edge functions, the instance bundle. Tooling: build_runner, the generators, riverpod_lint and lint gates." width="100%"></picture>
 
 ## The dependencies, and why each is there
 
-`pubspec.yaml` declares 40 runtime entries (counting the two SDK ones and the local `deskilo_push`) and 15 development entries. Two local packages live in `packages/`: `deskilo_push` (Firebase Cloud Messaging, store builds) and `deskilo_push_foss` (the same interface with no Google dependency).
+`pubspec.yaml` declares them. One that no file imports is refused, but for the few that only run at a build (`test/lint/declared_packages_test.dart`). The packages under `packages/` are the app's own; two of them are the two builds of push: `deskilo_push` (Firebase Cloud Messaging, store builds) and `deskilo_push_foss` (the same interface with no Google dependency).
 
 <details>
-<summary><b>Runtime dependencies (40)</b></summary>
+<summary><b>Runtime dependencies</b></summary>
 
 | Package | Version | Why it is here |
 |---|---|---|
@@ -545,11 +545,9 @@ For a narrow documentation correction, several planning/writing/checking respons
 | `flutter_riverpod` | ^3.4.3 | state; every provider is a seam a test can override |
 | `riverpod_annotation` | ^4.0.2 | annotations read by the generator |
 | `freezed_annotation` | ^3.0.0 | immutable models with value equality |
-| `json_annotation` | ^4.9.0 | JSON mapping annotations |
 | `meta` | any | `@immutable`, `@visibleForTesting` |
 | `go_router` | ^17.3.0 | one route registry; gated routes redirect on their feature flag |
 | `flex_color_scheme` | ^8.1.0 | Material 3 theme, light and dark, from one seed |
-| `hive`, `hive_flutter` | ^2.2.3, ^1.1.0 | the offline read cache |
 | `shared_preferences` | ^2.5.5 | per-device choices: active workspace, dismissed hints |
 | `flutter_secure_storage` | 11.2.0 | secrets and session material on the device |
 | `dio` | ^5.10.0 | HTTP beyond Supabase |
@@ -579,7 +577,7 @@ For a narrow documentation correction, several planning/writing/checking respons
 </details>
 
 <details>
-<summary><b>Development dependencies (15)</b></summary>
+<summary><b>Development dependencies</b></summary>
 
 | Package | Version | Why it is here |
 |---|---|---|
@@ -587,8 +585,7 @@ For a narrow documentation correction, several planning/writing/checking respons
 | `flutter_lints` | ^6.0.0 | the base analyzer rule set |
 | `riverpod_lint` | ^3.1.3 | provider rules, run by `dart analyze` (CI uses it) |
 | `build_runner` | ^2.4.15 | code generation |
-| `freezed`, `json_serializable`, `riverpod_generator` | ^4.0.2, ^6.9.0, ^4.0.2 | the generators behind the annotations |
-| `mocktail` | ^1.0.4 | the few mocks a fake cannot replace |
+| `freezed`, `riverpod_generator` | ^4.0.2, ^4.0.2 | the generators behind the annotations |
 | `leak_tracker_flutter_testing` | ^3.0.10 | leak detection in widget tests |
 | `markdown`, `yaml` | ^7.3.1, ^3.1.3 | the guide and documentation tools read Markdown and YAML |
 | `image` | ^4.9.2 | the screenshot pipeline |

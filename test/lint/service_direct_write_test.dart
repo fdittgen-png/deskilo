@@ -20,7 +20,7 @@ Iterable<Match> _writes(String source) => _write.allMatches(source);
 void main() {
   test('nothing in the app writes an item directly but the save of a server that cannot compare yet', () {
     final found = {
-      for (final file in handWrittenDartFiles('lib'))
+      for (final file in appAndPackageFiles())
         if (_writes(file.readAsStringSync()).length case final count when count > 0) file.path.replaceAll(r'\', '/'): count,
     };
     expect(found, {_released: 1}, reason: 'change an item through CommercialTermsRepository.updateService');

@@ -235,7 +235,7 @@ Widget codeText(String id, TextEditingController c) => AppTextField(key: ValueKe
   });
 
   test('no controlled field is free text in lib; the counted ones only fall', () {
-    final dart = handWrittenDartFiles('lib').toList();
+    final dart = appAndPackageFiles().toList();
     final public = {
       for (final f in dart)
         ...textFieldHelpers(f.readAsStringSync()).where((name) => !name.startsWith('_')),

@@ -50,7 +50,7 @@ void main() {
 
   test('no new free unit or VAT rate text input; the ones still typed only fall', () {
     final typed = <String>{};
-    for (final f in handWrittenDartFiles('lib')) {
+    for (final f in appAndPackageFiles()) {
       final path = f.path.replaceAll(r'\', '/');
       if (_editors.contains(path)) continue;
       typed.addAll(typedUnitOrRate(path, f.readAsStringSync()));

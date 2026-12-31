@@ -8,6 +8,7 @@
 // `foldForSearch` instead of lower-casing, so `cafe` finds `Café`.
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../tool/lib_roots.dart';
 import 'literal_ratchet.dart';
 
 final _kinds = [
@@ -45,9 +46,11 @@ final _search = LiteralKind(
   RegExp(r'toLowerCase\(\)\s*\.contains\('),
 );
 
+final _roots = ['lib', ...packageLibRoots()];
+
 void main() {
   test('no client-side name sort uses compareTo on a name', () {
-    final files = filesUnder(['lib'])
+    final files = filesUnder(_roots)
         .where((f) => !f.path.startsWith('lib/core/text/'));
     final kinds = _kinds;
     final counted = countLiterals(files, kinds);
@@ -72,7 +75,7 @@ void main() {
   // Exempt: lib/core/backend matches a server's English error text, and the
   // Demo's fakes answer as the server's own search does.
   test('a search folds case and accents (#4428)', () {
-    final files = filesUnder(['lib']).where(
+    final files = filesUnder(_roots).where(
       (f) =>
           !f.path.startsWith('lib/core/backend/') &&
           !f.path.startsWith('lib/core/demo/') &&

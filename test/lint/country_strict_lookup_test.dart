@@ -39,7 +39,7 @@ void main() {
 
   test('no file under lib/ looks a country up with a fallback of its own', () {
     final offenders = [
-      for (final f in handWrittenDartFiles('lib'))
+      for (final f in appAndPackageFiles())
         if (_path(f) != _catalogue)
           if (RegExp(r'CountryCatalog\s*\.\s*(byCode|countries\s*\.\s*firstWhere)').hasMatch(_code(f)))
             _path(f),
@@ -49,7 +49,7 @@ void main() {
 
   test('the configured default country is read for the onboarding suggestion only', () {
     final offenders = [
-      for (final f in handWrittenDartFiles('lib'))
+      for (final f in appAndPackageFiles())
         if (!_defaultCountryReaders.contains(_path(f)))
           if (RegExp(r'localeDefaultCountry|regionDefaultsProvider\)\s*\.\s*country\b|locale\.default_country')
               .hasMatch(_code(f)))
