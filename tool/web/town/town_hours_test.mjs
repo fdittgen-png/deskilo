@@ -7,13 +7,14 @@ import { test } from 'node:test';
 import { typedDate } from '../walk/ways.mjs';
 import { correctedIn } from './corrections.mjs';
 import { billableIn, hoursMissed, hoursOnce, notYet, recordHours } from './hours.mjs';
+import { Doubt, stopIn } from './stops.mjs';
 
 const file = { People: [['ID', 'Name'], [['P4', 'Ada Low']]], Roles: [['Space', 'Person', 'Role'], [['AT', 'Ada Low', 'Owner']]] };
 const plan = { id: 'AT', owner: { id: 'P4', name: 'Ada Low' }, outfit: { projects: [{ name: 'Barn', basis: ['Billable'], customer: 'Mill', rate: '65', team: [] }] } };
 const line = (id, number, qty = 30) => ({ id, kind: 'Time entry', business: 'AT', date: '2031-01-06', party: 'Ada', detail: number + ' · Billable · Brief', qty });
 
 /** A project that has [entries], four of them in view; a new one goes to its end, below the edge. */
-function office(entries) {
+function office(entries, savesTo) {
   let top = 0, typed = {}, inside; // inside: the project whose work is open
   const known = new Map(), taps = [];
   const book = {
@@ -35,7 +36,7 @@ function office(entries) {
       if (words === 'projectsAddKind') assert.equal(top, 0, 'the buttons stand at the top of the list');
       // as in the driver: a row out of view is taken for the whole list, and its first button is another entry's
       if (beside) (seen().find((one) => beside.endsWith(one.number + ' ') && !one.off) ?? seen().find((one) => !one.off)).off = true;
-      if (words === 'commonSave') entries.push({ number: typed.projectsFieldWorkType.split(' ')[0], minutes: 30, project: inside });
+      if (words === 'commonSave') entries.push({ number: typed.projectsFieldWorkType.split(' ')[0], minutes: 30, project: inside = savesTo ?? inside });
     },
     set: async (label, on) => { taps.push(label + ' ' + on); }, fill: async (label, value) => { typed[label] = value; if (label === 'sessionHoursExceptionDate') taps.push(value); }, choose: async () => {}, idle: async () => {}, sleep: async () => {}, press: async () => {}, see: async () => {},
     words: async () => {
@@ -107,6 +108,11 @@ test('hours go to their own project, also when the work of another one is still 
   await recordHours(context, { line: { ...line('U1', 'T1'), detail: 'T1 · Overhead · Accounts' }, plan: both }, asOwner);
   await recordHours(context, { line: line('U2', 'T2'), plan: both }, asOwner);
   assert.deepEqual(entries.map((one) => one.number + ' ' + one.project), ['T1 Office', 'T2 Barn']);
+});
+
+test('hours that the page saved to another project than their own end the run', async () => {
+  const { context, asOwner } = office([], 'Office');
+  await assert.rejects(recordHours(context, { line: line('U1', 'T1'), plan }, asOwner), (e) => stopIn(e) instanceof Doubt);
 });
 
 test('hours of the house are not billable and get no price; each day that is over gets its own later', async () => {

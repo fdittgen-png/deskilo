@@ -136,6 +136,9 @@ export async function recordHours(context, { line, plan }, asOwner = ownerOf) {
       else await app.set(t('projectsNotBillable'), true);
       await app.tap(t('commonSave'));
       await app.idle();
+      // the page after the saving names the project the hours went to; another one is not to be found out weeks later
+      await scroll(-100000);
+      if (!(await app.words()).includes(name)) throw new Doubt(line.id + ': after ' + number + ' was saved the page is not the project "' + name + '"; look by hand where it went');
       if (!there(await app.words()) && !there(await workOf(app, t, name, scroll, there))) throw new Error('the project "' + name + '" does not show ' + number);
       return { number };
     }),
