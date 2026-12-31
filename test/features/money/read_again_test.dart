@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #5851 -- a page that is read again under the person who looks at it keeps what they typed, ticked and unfolded.
+import 'dart:async';
+
 import 'package:deskilo/features/money/domain/customer_order.dart';
-import 'package:deskilo/features/money/domain/customer_order_status.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/purchase_approval_reads.dart';
-import 'package:deskilo/features/money/presentation/screens/purchase_approvals_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/purchase_approvals_desk.dart';
+import 'package:deskilo/features/money/presentation/screens/purchase_approvals_screen.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
@@ -48,15 +49,16 @@ void main() {
       await tester.tap(rejectButton);
       await tester.pumpAndSettle();
       await tester.enterText(find.byKey(const ValueKey('purchase-reject-reason')), 'Two desks are missing');
-      business.takes = const Duration(milliseconds: 100);
+      final held = business.held = Completer<void>();
       reads
         ..invalidate(purchaseDecisionProvider)
         ..invalidate(purchaseDetailProvider)
         ..invalidate(purchaseApprovalDetailProvider);
-      await tester.pump(const Duration(milliseconds: 10));
+      await tester.pump();
+      await tester.pump();
       expect(approveButton, findsNothing, reason: 'what may no longer hold is not offered');
+      held.complete();
       await tester.pumpAndSettle();
-      business.takes = Duration.zero;
       await tester.tap(find.byKey(const ValueKey('purchase-reject-confirm')));
       await tester.pumpAndSettle();
       expect(business.state, PurchaseState.rejected);
@@ -65,6 +67,7 @@ void main() {
 
   testWidgets('the queue stays in its place while it is read again, and nothing is mixed from two readings', (tester) async {
     var version = 'v1';
+    Completer<void>? held;
     PurchaseSummary bill(String id) => PurchaseSummary(
       id: id,
       kind: PurchaseKind.bill,
@@ -79,7 +82,7 @@ void main() {
         overrides: [
           purchaseApprovalPageProvider.overrideWith((ref, key) async {
             final said = version;
-            await Future<void>.delayed(const Duration(milliseconds: 100));
+            await held?.future;
             return PurchaseApprovalPage(rows: [bill(said)], count: 1, version: said);
           }),
           purchasesProvider.overrideWith((ref, id) async => const []),
@@ -95,10 +98,13 @@ void main() {
     final table = find.byType(PurchaseApprovalsTable);
     final before = tester.element(table);
     version = 'v2';
+    final answer = held = Completer<void>();
     ProviderScope.containerOf(before).invalidate(purchaseApprovalPageProvider);
-    await tester.pump(const Duration(milliseconds: 10));
+    await tester.pump();
+    await tester.pump();
     expect(tester.element(table), same(before));
     expect(tester.widget<PurchaseApprovalsTable>(table).docs.single.id, 'v1');
+    answer.complete();
     await tester.pumpAndSettle();
     expect(tester.element(table), same(before));
     expect(tester.widget<PurchaseApprovalsTable>(table).docs.single.id, 'v2');

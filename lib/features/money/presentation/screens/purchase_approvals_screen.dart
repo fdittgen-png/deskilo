@@ -166,6 +166,7 @@ class _PurchaseApprovalsViewState extends ConsumerState<PurchaseApprovalsView> {
     if (pages.any((p) => p.isLoading)) {
       // pages of two readings are never put together
       return switch (_shown) {
+        // #4414 kept: only the progress is shown here, the failure below
         final shown? when pages.every((p) => p.hasValue && !p.hasError && !p.isReloading) => _bills(shown.docs, shown.next),
         _ => const LoadingView(),
       };
@@ -239,6 +240,7 @@ class _VisiblePendingReceipts extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final receipts = ref.watch(purchasesProvider(workspaceId));
+    // #4414 kept: only the progress is shown here, the failure below
     if (receipts.isLoading && (!receipts.hasValue || receipts.hasError)) return const LoadingView();
     // #4414 kept: beside the bills' failure it names the receipts read
     if (receipts.hasError) {

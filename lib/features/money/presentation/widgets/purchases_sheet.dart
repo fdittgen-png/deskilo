@@ -318,7 +318,8 @@ class _ApprovalPurchaseDetailView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final key = (workspaceId: workspaceId, purchaseId: purchaseId);
     final result = ref.watch(purchaseApprovalDetailProvider(key));
-    // read again, the page stays: the reason for a rejection may be typed over it, and its section asks before it decides
+    // read again, the page stays: the reason for a rejection may be typed over it, and its section asks before it decides;
+    // #4414 kept: only the progress is shown here, the failure below
     if (result.isLoading && (!result.hasValue || result.hasError)) {
       return SheetShell(
         title: context.l10n.purchasesTitle,

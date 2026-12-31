@@ -22,7 +22,6 @@ import 'former_member_providers.dart';
 import 'goods_abroad_providers.dart' show goodsAbroadFactsProvider, goodsFormReadsProvider;
 import 'goods_proof_providers.dart';
 import 'goods_with_customer_providers.dart';
-import 'linked_invoice_providers.dart' show linkedCustomersProvider;
 import 'money_providers.dart';
 import 'month_bills_provider.dart';
 import 'order_payments_left_out_providers.dart';

@@ -11314,6 +11314,7 @@ const List<String> uiKeyPatterns = [
   'stock-plan-place-{}',
   'stock-point-{}',
   'stock-receive-{}',
+  'stock-reorder-of-{}',
   'stock-reversal-{}',
   'stock-scan-place-{}',
   'stock-tag-retire-{}',

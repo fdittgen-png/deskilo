@@ -99961,7 +99961,7 @@ abstract class AppLocalizations {
   /// #3098 settings: Setting hint.
   ///
   /// In en, this message translates to:
-  /// **'Minutes the app must have been out of sight (in the background, a hidden tab, a sleeping kiosk) before it re-reads everything it shows when it comes back. Switching windows never re-reads; a lost live connection always does.'**
+  /// **'Minutes the app must have been out of sight (in the background, a hidden tab, a sleeping kiosk) before it re-reads everything it shows when it comes back. Switching windows never re-reads; a lost live connection always does. A list without live updates, such as the purchase orders or the bank movements, is also read again when you open its page and it is older than this.'**
   String get settingHintPresenceResyncAfterAwayMinutes;
 
   /// Shown as the text in settings labels (workspace).

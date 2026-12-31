@@ -2,6 +2,8 @@
 //
 // A business for the tests of decisions on one's own: Olga works in it, Marc may join her, and one bill of Olga's over
 // 2,664.00 waits. Its page is opened as the approvals queue or the purchases page opens it.
+import 'dart:async';
+
 import 'package:deskilo/core/demo/data/purchase_approval_reads.dart';
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/core/demo/data/settings_repository.dart';
@@ -85,11 +87,11 @@ class OwnBusiness implements PurchaseDecisionReads {
   /// Fails the read of what can be decided.
   bool failing = false;
 
-  /// How long the server takes to answer.
-  Duration takes = Duration.zero;
+  /// Holds back the server's answers until it completes.
+  Completer<void>? held;
 
   Future<int> limit() async {
-    if (takes > Duration.zero) await Future<void>.delayed(takes);
+    await held?.future;
     return ((await settings.load('ws')).effective[ownLimit.key]! as num).toInt();
   }
 

@@ -89,6 +89,7 @@ final InvalidationRegistry realtimeInvalidationRegistry = InvalidationRegistry([
 
 /// #5851 -- read again only when somebody asks, or saves: the server writes down who reads a client's records, and a finished
 /// check of a period runs again at this sign.
+@visibleForTesting
 final Set<ProviderOrFamily> readsOnlyWhenAsked = {clientRecordsOfProvider, clientRecordProvider, periodCheckChangeProvider};
 
 /// #5851 -- the reads of the tables no feed reports on: they are as new as their last reading, so they go by their age.

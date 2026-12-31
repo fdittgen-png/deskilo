@@ -66593,7 +66593,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingHintPresenceResyncAfterAwayMinutes =>
-      'Minuti in cui l\'app deve essere rimasta fuori vista (in background, una scheda nascosta, un chiosco in standby) prima di rileggere tutto ciò che mostra al ritorno. Cambiare finestra non rilegge mai; una connessione in diretta persa rilegge sempre.';
+      'Minuti in cui l\'app deve essere rimasta fuori vista (in background, una scheda nascosta, un chiosco in standby) prima di rileggere tutto ciò che mostra al ritorno. Cambiare finestra non rilegge mai; una connessione in diretta persa rilegge sempre. Un elenco senza aggiornamento in diretta, come gli ordini di acquisto o i movimenti bancari, viene riletto anche quando si apre la sua pagina ed è più vecchio.';
 
   @override
   String get settingHintPrivacyMemberSelfService =>
