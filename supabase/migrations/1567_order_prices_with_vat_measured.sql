@@ -1,5 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
+-- apps: additive
 --
 -- How an order with VAT in its prices is measured.
 --
@@ -51,6 +52,7 @@ language sql stable security definer set search_path to 'public' as $function$
    cross join lateral (select greatest(public.purchase_order_expected_cents(d.order_id) - s.net_before, 0)::bigint as net,
                               case when a.gross is not null then greatest(a.gross - s.gross_before, 0) end as gross) x;
 $function$;
+revoke execute on function public.purchase_variance(uuid) from public, anon, authenticated;
 
 do $patch$
 declare v_def text;
