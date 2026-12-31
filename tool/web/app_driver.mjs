@@ -45,8 +45,18 @@ export async function serve(root) {
 // not a rate (20.00%).
 const AMOUNT = /(?<![\d.,])([-−]\s?)?(?:[€$£]\s?)?([-−]\s?)?(?<![\d.,])(\d{1,3}(?:,\d{3})+|\d+)\.(\d{2})(?!\d|[.,]\d|\s?%)/;
 
-/** The first amount in [text] as cents, or null. */
-export function centsIn(text) {
+// The same as the French app writes it: 3 736,80 €, with a narrow or a fixed space between the thousands. An ordinary
+// space is none of them, or the number of a paper in front of its amount would become part of it.
+const AMOUNT_FR = /(?<![\d.,])([-−]\s?)?(?<![\d.,])(\d{1,3}(?:[\u{202f}\xa0]\d{3})+|\d+),(\d{2})(?!\d|[.,]\d|\s?%)/u;
+
+/** The first amount in [text] as cents, or null. [lang] says how it is written: as in English, or as in French ("fr"). */
+export function centsIn(text, lang = 'en') {
+  if (lang === 'fr') {
+    const f = AMOUNT_FR.exec(text);
+    if (!f) return null;
+    const cents = Number(f[2].replace(/\D/g, '')) * 100 + Number(f[3]);
+    return f[1] ? -cents : cents;
+  }
   const m = AMOUNT.exec(text);
   if (!m) return null;
   const cents = Number(m[3].replaceAll(',', '')) * 100 + Number(m[4]);
@@ -54,16 +64,16 @@ export function centsIn(text) {
 }
 
 /** The first amount that follows [label] in [text] as cents, or null. */
-export function centsAfter(text, label) {
+export function centsAfter(text, label, lang = 'en') {
   const at = text.toLowerCase().indexOf(label.toLowerCase());
-  return at < 0 ? null : centsIn(text.slice(at + label.length));
+  return at < 0 ? null : centsIn(text.slice(at + label.length), lang);
 }
 
 /** The last amount in [text] before [label] as cents, or null. */
-export function centsBefore(text, label) {
+export function centsBefore(text, label, lang = 'en') {
   const at = text.toLowerCase().indexOf(label.toLowerCase());
-  const amounts = at < 0 ? null : text.slice(0, at).match(new RegExp(AMOUNT.source, 'g'));
-  return amounts ? centsIn(amounts.at(-1)) : null;
+  const amounts = at < 0 ? null : text.slice(0, at).match(new RegExp((lang === 'fr' ? AMOUNT_FR : AMOUNT).source, 'gu'));
+  return amounts ? centsIn(amounts.at(-1), lang) : null;
 }
 
 /** Cents as the app writes them: 373680 is 3,736.80. */
@@ -540,22 +550,22 @@ export function appDriver(current, { lang = 'en', txt = (s) => s, did = async ()
     return until(async () => {
       const all = await nodes();
       const named = saying(all, label);
-      if (before) return named.map((n) => centsBefore(n.text, label)).find((cents) => cents != null) ?? null;
+      if (before) return named.map((n) => centsBefore(n.text, label, lang)).find((cents) => cents != null) ?? null;
       if (after) {
         const rest = (n) => n.text.slice(n.text.toLowerCase().indexOf(after.toLowerCase()) + after.length);
         return named.filter((n) => n.text.toLowerCase().includes(after.toLowerCase()))
-          .map((n) => centsAfter(rest(n), label)).find((cents) => cents != null) ?? null;
+          .map((n) => centsAfter(rest(n), label, lang)).find((cents) => cents != null) ?? null;
       }
       for (const n of named) {
-        const cents = centsAfter(n.text, label);
+        const cents = centsAfter(n.text, label, lang);
         if (cents != null) return cents;
       }
       for (const n of named) {
         const middle = n.y + n.height / 2;
         const right = all
-          .filter((o) => o.x >= n.x + n.width - 1 && o.y <= middle && o.y + o.height >= middle && centsIn(o.text) != null)
+          .filter((o) => o.x >= n.x + n.width - 1 && o.y <= middle && o.y + o.height >= middle && centsIn(o.text, lang) != null)
           .sort((a, b) => a.x - b.x || a.text.length - b.text.length)[0];
-        if (right) return centsIn(right.text);
+        if (right) return centsIn(right.text, lang);
       }
       return null;
     }, 'no amount beside "' + label + '"', timeout);

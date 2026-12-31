@@ -75,10 +75,10 @@ async function load(page, app, base) {
  * Opens a window of its own for the person [who] with the sign-in [login]: a context pointed at the local server before
  * the first page. With [tablet] it says that it is one.
  */
-async function open(browser, stack, base, { who, login, tablet = false }) {
+async function open(browser, stack, base, { who, login, language = 'en', tablet = false }) {
   const { width, height } = SIZES.at(-1);
   const context = await browser.newContext({
-    viewport: { width, height }, locale: 'en-US', serviceWorkers: 'block',
+    viewport: { width, height }, locale: LOCALES[language], serviceWorkers: 'block',
     ...(tablet ? { userAgent: TABLET.agent(browser.version()) } : {}),
   });
   await context.addInitScript(([api, anon, platform]) => {
@@ -89,7 +89,7 @@ async function open(browser, stack, base, { who, login, tablet = false }) {
   }, [stack.api, stack.anon, tablet ? TABLET.platform : null]);
   await context.tracing.start({ screenshots: true, snapshots: true });
   const page = await context.newPage();
-  const person = new Person({ who, ...login, app: appDriver(() => page, { did: (turn) => person.did(turn) }) });
+  const person = new Person({ who, ...login, app: appDriver(() => page, { lang: language, did: (turn) => person.did(turn) }) });
   person.listen(page, stack.api, { live: stack.live });
   await load(page, person.app, base);
   return { person, context, page };
@@ -122,6 +122,15 @@ function measuring(person, t, base, measured, openTablet) {
     met.seconds = Math.round((Date.now() - from) / 1000);
     measured.push(met);
   };
+}
+
+// What the browser says its language is; the app follows it.
+const LOCALES = { en: 'en-US', fr: 'fr-FR' };
+
+/** The words of the app in [language], the one a journey is walked in: English unless it says so. */
+function wordsIn(language = 'en') {
+  if (!LOCALES[language]) throw new Error('no journey is walked in "' + language + '"');
+  return wordsFrom(JSON.parse(fs.readFileSync(path.join(repo, 'lib/l10n/app_' + language + '.arb'), 'utf8')), language);
 }
 
 /** How many steps may fail before a journey that goes on after a failure ends all the same. */
@@ -182,10 +191,10 @@ async function walk(browser, stack, base, journey, words, { out, goOn }) {
   try {
     for (const who of journey.people) {
       const login = await account(stack, who, journey.name);
-      const one = await open(browser, stack, base, { who, login });
+      const one = await open(browser, stack, base, { who, login, language: words.language });
       opened.push(one);
       one.person.sizes = measuring(one.person, words, base, measured, async () => {
-        const second = await open(browser, stack, base, { who: who + '-tablet', login, tablet: true });
+        const second = await open(browser, stack, base, { who: who + '-tablet', login, language: words.language, tablet: true });
         tablets.push(second);
         // the picture and the words of a form that could not be measured; the trace has the rest
         second.keep = async (form) => {
@@ -239,8 +248,6 @@ async function main() {
   for (const f of files) {
     if (!only.length || only.includes(path.basename(f, '.mjs'))) journeys.push((await import('./journeys/' + f)).default);
   }
-  const arb = JSON.parse(fs.readFileSync(path.join(repo, 'lib/l10n/app_en.arb'), 'utf8'));
-  const words = wordsFrom(arb);
 
   // Loaded only now: a refused server or a missing build is said without a browser installed.
   const { chromium } = await import('playwright');
@@ -253,6 +260,7 @@ async function main() {
   let failed = 0;
   for (const journey of journeys) {
     const from = Date.now();
+    const words = wordsIn(journey.language);
     const end = await walk(browser, stack, 'http://localhost:' + host.port + '/', journey, words, { out, goOn: argv.includes('--go-on') });
     const seconds = Math.round((Date.now() - from) / 1000);
     if (end.red) failed++;

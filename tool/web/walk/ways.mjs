@@ -9,6 +9,15 @@ import { fixedWords } from './guard.mjs';
 export const SAVE = 'Save';
 export const MORE = 'More';
 
+// The same words by the language of a journey, with those of the clock that Flutter opens to choose a time.
+const OWN = {
+  en: { save: SAVE, more: MORE, typeTime: 'Switch to text input mode', hour: 'Hour', minute: 'Minute' },
+  fr: { save: 'Enregistrer', more: 'Plus', typeTime: 'Passer au mode de saisie au format texte', hour: 'Heure', minute: 'Minute' },
+};
+
+/** The word [key] of Flutter in the language of [t], the words of the journey; without them in English. */
+export const own = (t, key) => OWN[t?.language ?? 'en'][key];
+
 /** Types the address and the password of [person] on the page for signing in. */
 export async function typeLogin(app, t, person) {
   await app.see(t('authEmailLabel'));
@@ -309,7 +318,7 @@ export async function typeSupplier(app, t, name) {
 export async function addSupplier(person, t, name) {
   await person.step('adds the supplier "' + name + '"', async (app) => {
     await typeSupplier(app, t, name);
-    await app.tap(SAVE);
+    await app.tap(own(t, 'save'));
     await app.see(t('suppliersSaved'));
     await app.see(name);
   });
@@ -391,7 +400,7 @@ export async function invoiceByQuote(person, t, { customer, lines, total }) {
  * follows is the check of its amounts.
  */
 export async function typeCredit(app, t, { text, quantity }) {
-  await app.tap(MORE, { nth: -1 }); // the list of invoices beside it has one of its own, further up
+  await app.tap(own(t, 'more'), { nth: -1 }); // the list of invoices beside it has one of its own, further up
   await app.tap(t('invoiceCreditNoteAction'));
   await app.fill(text + ':', quantity); // "Ergonomic chair: up to 6 piece"
   await app.choose(t('creditReasonLabel'), t('creditReasonWrongItem'));
@@ -429,13 +438,13 @@ export function clock(at = new Date()) {
 /** [date], such as "2026-12-22", as it is typed in a French business: the day first. */
 export const typedDate = (date) => date.split('-').reverse().join('/');
 
-/** Sets the open time picker to [minute] of the day; its words are Flutter's own. */
-export async function pickTime(app, minute) {
-  await app.tap('Switch to text input mode');
+/** Sets the open time picker to [minute] of the day; its words are Flutter's own, in the language of [t]. */
+export async function pickTime(app, minute, t) {
+  await app.tap(own(t, 'typeTime'));
   const hour = Math.floor(minute / 60);
   const twelve = await app.has('AM');
-  await app.fill('Hour', String(twelve ? hour % 12 || 12 : hour));
-  await app.fill('Minute', String(minute % 60).padStart(2, '0'));
+  await app.fill(own(t, 'hour'), String(twelve ? hour % 12 || 12 : hour));
+  await app.fill(own(t, 'minute'), String(minute % 60).padStart(2, '0'));
   if (twelve) await app.tap(hour < 12 ? 'AM' : 'PM');
   await app.tap('OK');
 }
@@ -462,7 +471,7 @@ export async function typeBankAccount(app, t) {
 export async function addBankAccount(person, t) {
   await person.step('adds the bank account', async (app) => {
     await typeBankAccount(app, t);
-    await app.tap(SAVE);
+    await app.tap(own(t, 'save'));
     await app.see('Current account');
   });
 }

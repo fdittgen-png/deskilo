@@ -10,12 +10,13 @@ import { fileURLToPath } from 'node:url';
 import { amountText, appDriver, centsAfter, centsBefore, centsIn, controlOf, esc, fieldsOf, fileOf, serve, unseenOf, wordsOf } from '../app_driver.mjs';
 import { askedOf, countOf, heaviest, together } from './calls.mjs';
 import { assertLocal, endOf, failureReport, faultsOf, fixedWords, messageIn, stackOf, verdictOf, wordsFrom } from './guard.mjs';
+import { BANK, BILLS, LEFT, ONLINE, RESULTS, SALES, totalsOf, workOut } from './french_month.mjs';
 import { bringItems } from './journeys/trade.mjs';
 import { Person } from './person.mjs';
 import { measureForm, sizeFaults, sizeLines, sizesVerdict } from './sizes.mjs';
 import { lineOf, redOf, resultIn, tableOf } from './summary.mjs';
 import { ALLOWED, sumOf, taskLines, turnsVerdict } from './turns.mjs';
-import { arrive, costOf, createBusiness, describeBusiness, enterBusiness, visitOverview } from './ways.mjs';
+import { arrive, costOf, createBusiness, describeBusiness, enterBusiness, own, visitOverview } from './ways.mjs';
 
 const run = path.join(path.dirname(fileURLToPath(import.meta.url)), 'run.mjs');
 let passed = 0;
@@ -769,6 +770,37 @@ await test('the cost of a task turns a journey red, and the table of the night s
 
 await test('every task that may cost something belongs to a journey that is still there', async () => {
   for (const name of Object.keys(ALLOWED)) assert.equal((await import('./journeys/' + name + '.mjs')).default.name, name);
+});
+
+await test('an amount is read as the French app writes it, and the number of a paper is no part of it', () => {
+  const [thin, fixed] = [0x202f, 0xa0].map((code) => String.fromCharCode(code));
+  for (const [text, cents] of [
+    ['1' + thin + '330,80' + fixed + '€', 133080], ['Total : 60,14 €', 6014], ['-84,40 €', -8440], ['F-2027-0009 241,00 €', 24100],
+    ['F9 241,00 €', 24100], ['TVA 20,00 %', null], ['01/02/2027', null], ['3,736.80', null],
+  ]) assert.equal(centsIn(text, 'fr'), cents, text);
+  assert.equal(centsAfter('HT 100,00 € TVA 20,00 € TTC 120,00 €', 'TVA', 'fr'), 2000);
+  assert.equal(centsBefore('déjà 5,00 €, 1' + thin + '000,00 € restent dus', 'restent dus', 'fr'), 100000);
+});
+
+await test('a French journey has the words of the app and of Flutter in French', () => {
+  const t = wordsFrom({ left: '{n, plural, one{{n} facture} other{{n} factures}}' }, 'fr');
+  assert.deepEqual([0, 1, 2].map((n) => t('left', { n })), ['0 facture', '1 facture', '2 factures']);
+  assert.deepEqual([own(t, 'save'), own(t, 'more'), own(undefined, 'save')], ['Enregistrer', 'Plus', 'Save']);
+});
+
+await test('the French month on paper comes to its figures from its documents and its bank account', () => {
+  assert.deepEqual([Object.keys(SALES).length, Object.keys(BILLS).length, BANK.length], [13, 6, 20]);
+  assert.deepEqual(workOut(), RESULTS);
+  const all = (amounts) => Object.values(amounts).reduce((a, b) => a + b, 0);
+  // everything invoiced is paid, open or given up; the payouts lack the fees, and nobody knows what the 45.00 pay
+  const fromCustomers = BANK.filter(({ text }) => /F\d|A\d/.test(text)).reduce((a, { amount }) => a + amount, RESULTS.fees);
+  assert.equal(fromCustomers + all(LEFT.customers) + all(LEFT.givenUp), RESULTS.sales.gross);
+  const toSuppliers = BANK.filter(({ text }) => /^B\d/.test(text)).reduce((a, { amount }) => a - amount, 0);
+  assert.equal(toSuppliers + all(LEFT.suppliers), RESULTS.bills.gross);
+  assert.deepEqual([totalsOf(SALES.F6).gross - 4000, totalsOf(SALES.F10).gross], [LEFT.customers.F6, LEFT.customers.F10]);
+  for (const [number, paid] of Object.entries(ONLINE)) assert.equal(paid, totalsOf(SALES[number]).gross, number);
+  const { books, mugs, value } = LEFT.stock;
+  assert.equal(books.count * books.each + mugs.count * mugs.each, value);
 });
 
 console.log('browser walk: ' + passed + ' cases passed');

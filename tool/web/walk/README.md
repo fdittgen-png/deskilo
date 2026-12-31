@@ -71,6 +71,8 @@ are no fault of the step (`journeys/trouble.mjs`).
   that saves the form, and use the same function in both.
 - `t(key, {name: value})` gives the English words of the app (`lib/l10n/app_en.arb`).
 - A control that cannot be found has no accessible name. That is a fault of the app: file it, add no test id.
+- A journey with `language: 'fr'` is walked in the French app: `t` gives its French words, amounts are read as it writes them
+  (1 330,80 €), and `own(t, 'save')` of `ways.mjs` is the word Flutter brings itself.
 - `t` also fills in a plural: `t('deskCustomersSessionsLeft', { name: 'Pass', left: 9 })`.
 - A button that asks for a file gets one with `app.upload(t('takeOnChoose'), 'items.csv', text, { under: t('takeOnKindItems') })`:
   a table as text. `under` names the heading of the card whose button is meant, where several cards have the same one.
