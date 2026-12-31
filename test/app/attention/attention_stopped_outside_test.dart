@@ -104,7 +104,7 @@ void main() {
 
   test('a transfer and a notice that are still tried raise none', () async {
     for (final source in [StoppedSource.accountingTransfers, StoppedSource.classNotices]) {
-      expect(await lines(of(_fact(source, 'x', tries: true))), isEmpty);
+      expect(await lines(of(_fact(source, 'unknown', tries: true))), isEmpty);
     }
   });
 

@@ -11,8 +11,8 @@ const stoppedAnswerAfter = Duration(minutes: 15);
 enum StoppedSource { cardPayments, tillSignatures, invoiceMails, orderMails, classNotices, accountingTransfers }
 
 /// What a row is within its source: asked for or without a known outcome, left by the sweep, or which document. The name is what
-/// the server calls it; [other] is a word this app does not know yet.
-enum StoppedKind { requested, unknown, left, invoice, reminder, order, notice, transfer, other }
+/// the server calls it; [unknown] is an outcome nobody knows, and also a word this app does not know yet.
+enum StoppedKind { requested, unknown, left, invoice, reminder, order, notice, transfer }
 
 /// One thing that stopped, or several of one cause.
 class StoppedOutside {
@@ -29,7 +29,7 @@ class StoppedOutside {
 
   /// One row of `stopped_outside_v1`.
   factory StoppedOutside.fromJson(JsonReader r) => StoppedOutside(
-    what: StoppedKind.values.asNameMap()[r.string('what')] ?? StoppedKind.other,
+    what: StoppedKind.values.asNameMap()[r.string('what')] ?? StoppedKind.unknown,
     since: r.dateTimeOrNull('since'),
     label: r.stringOr('label'),
     minor: r.intOrNull('minor'),

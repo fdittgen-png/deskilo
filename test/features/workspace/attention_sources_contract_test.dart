@@ -144,7 +144,7 @@ FakeStoppedOutside _stoppedOutside(StoppedSource source, int n) => FakeStoppedOu
       (source: source, row: StoppedOutside(what: StoppedKind.transfer, since: _since(n - 1), count: n), open: true, tries: false)
     else if (source != StoppedSource.accountingTransfers)
       for (var i = 0; i < n; i++)
-        (source: source, row: StoppedOutside(what: StoppedKind.other, since: _since(i), id: 'x-$i', target: 't-$i'), open: true, tries: false),
+        (source: source, row: StoppedOutside(what: StoppedKind.unknown, since: _since(i), id: 'x-$i', target: 't-$i'), open: true, tries: false),
   ],
 );
 
