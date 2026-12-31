@@ -68,7 +68,7 @@ class FakeStoppedOutside implements StoppedOutsideRepository {
     servers = [for (final s in servers) if (!done.contains(s)) s];
     settledOnes.insertAll(0, [
       for (final s in done)
-        SettledStatuses(server: s.server, count: s.count, note: kept, who: 'Ada Lindqvist', at: now()),
+        SettledStatuses(server: s.server, count: s.count, note: kept, kind: s.kind, who: 'Ada Lindqvist', at: now()),
     ]);
     return done.fold<int>(0, (a, s) => a + s.count);
   }

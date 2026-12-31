@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/features/workspace/data/supabase_stopped_outside.dart';
 import 'package:deskilo/features/workspace/domain/stopped_outside.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -43,6 +44,22 @@ void main() {
     expect(mails, isEmpty);
     await repository.of('ws-1', StoppedSource.cardPayments);
     expect(asked, hasLength(2), reason: 'a later question is a request of its own');
+  });
+
+  test('a refused membership is read apart from an ended one, and what was settled by its kind', () {
+    Map<String, Object?> row({required bool ended}) => {
+      'server': 'https://home.example', 'ended': ended, 'since': '2026-12-10T08:00:00Z', 'count': 2, 'messages': ['r-1', 'r-2'],
+    };
+    final [goesOn, ended] = [
+      for (final e in [false, true]) RefusedStatuses.membership(JsonReader.of(row(ended: e), context: 'test')),
+    ];
+    expect((goesOn.kind, goesOn.count, goesOn.again), (RefusedKind.membership, 2, false));
+    expect(goesOn.messages, ['r-1', 'r-2']);
+    expect((ended.kind, ended.since), (RefusedKind.endedMembership, DateTime.utc(2026, 12, 10, 8)));
+    RefusedKind settled(String? kind) => SettledStatuses.fromJson(
+      JsonReader.of({'server': 'https://home.example', 'count': 1, 'note': 'x', 'kind': ?kind}, context: 'test'),
+    ).kind;
+    expect([settled('endedMembership'), settled(null)], [RefusedKind.endedMembership, RefusedKind.status]);
   });
 
   test('a server without the read has nothing to tell', () async {

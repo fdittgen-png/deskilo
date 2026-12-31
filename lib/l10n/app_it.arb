@@ -1173,6 +1173,8 @@
   "@attentionReconnectAccounting": {
     "description": "What needs you: the line for accounting connections that need signing in again"
   },
+  "attentionRefusedEndedMembership": "{count, plural, one{{server} ha rifiutato il messaggio che un’iscrizione di qui è terminata, e non viene inviato di nuovo. Chieda al suo gestore di terminarla lì, poi lo segni come risolto.} other{{server} ha rifiutato i messaggi che {count} iscrizioni di qui sono terminate, e non vengono inviati di nuovo. Chieda al suo gestore di terminarle lì, poi li segni come risolti.}}",
+  "attentionRefusedMembership": "{count, plural, one{{server} ha rifiutato un’iscrizione di questo server. Viene inviata di nuovo da sola ogni pochi minuti. Chieda il motivo al suo gestore.} other{{server} ha rifiutato {count} iscrizioni di questo server. Vengono inviate di nuovo da sole ogni pochi minuti. Chieda il motivo al suo gestore.}}",
   "attentionRefusedStatus": "{count, plural, one{{server} ha rifiutato un messaggio sullo stato di un account. Chieda il motivo al suo gestore, poi lo invii di nuovo.} other{{server} ha rifiutato {count} messaggi sullo stato di account. Chieda il motivo al suo gestore, poi li invii di nuovo.}}",
   "attentionRefusedStatusLate": "{count, plural, one{{server} ha rifiutato un messaggio sullo stato di un account e non può più essere inviato. Informi il suo gestore, poi lo segni come risolto.} other{{server} ha rifiutato {count} messaggi sullo stato di account e non possono più essere inviati. Informi il suo gestore, poi li segni come risolti.}}",
   "attentionRejectedEInvoices": "{count, plural, one{Correggere 1 fattura elettronica respinta} other{Correggere {count} fatture elettroniche respinte}}",
@@ -1211,11 +1213,15 @@
   "attentionStoppedInvoice": "Non si sa se la fattura {number} ({amount}) sia stata inviata. Chieda al cliente e indichi se è arrivata.",
   "attentionStoppedNotice": "{count, plural, one{1 persona forse non sa che cosa è cambiato in un corso. La avvisi Lei.} other{{count} persone forse non sanno che cosa è cambiato in un corso. Le avvisi Lei.}}",
   "attentionStoppedOrder": "Non si sa se l’ordine {number} sia stato inviato. Chieda al fornitore e indichi se è arrivato.",
+  "attentionStoppedPassNotice": "{count, plural, one{Forse 1 persona non sa che il suo carnet sta per scadere. La avvisi Lei.} other{Forse {count} persone non sanno che il loro carnet sta per scadere. Le avvisi Lei.}}",
   "attentionStoppedReminder": "Non si sa se il sollecito per la fattura {number} ({amount}) sia stato inviato. Chieda al cliente e indichi se è arrivato.",
+  "attentionStoppedRoomNotice": "{count, plural, one{Forse 1 persona non sa che una sala è stata riservata per lei o spostata. La avvisi Lei.} other{Forse {count} persone non sanno che una sala è stata riservata per loro o spostata. Le avvisi Lei.}}",
   "attentionStoppedSignature": "La vendita di {amount} non è firmata e non può ancora essere conclusa. Registri di nuovo il pagamento alla cassa.",
   "attentionStoppedSignatureLeft": "Una vendita di {amount} non conclusa è ancora aperta presso il servizio di firma. Si riprova alla chiusura di una sessione di cassa.",
   "attentionStoppedTransfer": "Il documento {number} non è arrivato in contabilità, dove manca. Lo trasferisca di nuovo.",
   "attentionStoppedTransfers": "{count, plural, one{1 documento non è arrivato in contabilità, dove manca. Lo trasferisca di nuovo.} other{{count} documenti non sono arrivati in contabilità, dove mancano. Li trasferisca di nuovo.}}",
+  "attentionStoppedUnclear": "Non è certo che il documento {number} del {year} sia corretto nella contabilità. Lo trasferisca di nuovo: prima si guarda lì e nulla viene creato due volte.",
+  "attentionStoppedUnclears": "{count, plural, one{Non è certo che 1 documento del {year} sia corretto nella contabilità. Lo trasferisca di nuovo: prima si guarda lì e nulla viene creato due volte.} other{Non è certo che {count} documenti del {year} siano corretti nella contabilità. Li trasferisca di nuovo: prima si guarda lì e nulla viene creato due volte.}}",
   "attentionSummary": "{count, plural, one{1 cosa la aspetta} other{{count} cose la aspettano}}",
   "attentionSummaryUnread": "{count, plural, one{Non è stato possibile leggere 1 parte: potrebbe mancare qualcosa} other{Non è stato possibile leggere {count} parti: potrebbe mancare qualcosa}}",
   "attentionTakeOfferedPlaces": "{count, plural, one{Prendere {count} posto a lezione offerto a lei prima che l’offerta scada} other{Prendere {count} posti a lezione offerti a lei prima che le offerte scadano}}",
@@ -1237,6 +1243,7 @@
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
   },
   "attentionUnreadStopped": "{part, select, cardPayments{Impossibile leggere i pagamenti con carta senza risposta} tillSignatures{Impossibile leggere le firme delle vendite} invoiceMails{Impossibile leggere le fatture e i solleciti inviati} orderMails{Impossibile leggere gli ordini inviati} classNotices{Impossibile leggere gli avvisi dei corsi} accountingTransfers{Impossibile leggere i trasferimenti in contabilità} other{Impossibile leggere i messaggi ai server collegati}}",
+  "attentionUnreadUntold": "{part, select, accountingUnclear{Non è stato possibile leggere i trasferimenti senza un esito chiaro} passNotices{Non è stato possibile leggere gli avvisi dei carnet} other{Non è stato possibile leggere gli avvisi delle sale}}",
   "attentionUnreadWork": "{part, select, stockLow{Non è stato possibile leggere gli articoli da riordinare} stockCounts{Non è stato possibile leggere i conteggi da approvare} stockCountTasks{Non è stato possibile leggere i conteggi ciclici in scadenza} stockTransfers{Non è stato possibile leggere i trasferimenti in arrivo} rightsRequests{Non è stato possibile leggere le richieste sui dati personali} linkRequests{Non è stato possibile leggere le richieste di collegamento} assistantAccess{Non è stato possibile leggere il Suo accesso agli assistenti} other{Non è stato possibile leggere una parte di questo elenco}}",
   "@attentionUnreadWork": {
     "description": "What needs you: a row saying that one part of the list (stock, people or assistant work) could not be read; part is the source's id"
@@ -33645,6 +33652,9 @@
   "@settingsWorkspaceTitle": {
     "description": "#2484 settings: Title of the workspace settings editor section."
   },
+  "settledEndedMembershipsLine": "{server}: {count, plural, one{un’iscrizione terminata} other{{count} iscrizioni terminate}}",
+  "settledMembershipsLine": "{server}: {count, plural, one{un’iscrizione} other{{count} iscrizioni}}",
+  "settledMembershipsMeaning": "Questo annota che Lei ha chiarito con il gestore di {server}. La riga scompare. Le iscrizioni continuano a essere inviate da sole.",
   "settledStatusesBefore": "Era già risolto. La prima nota resta.",
   "settledStatusesDone": "Annotato come risolto.",
   "settledStatusesLine": "{server}: {count, plural, one{un messaggio} other{{count} messaggi}}",

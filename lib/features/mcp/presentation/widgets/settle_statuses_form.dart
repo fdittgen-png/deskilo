@@ -61,7 +61,11 @@ class _SettleStatusesFormState extends ConsumerState<SettleStatusesForm> {
       validate: () => {if (_note.isEmpty) _noteField: l10n.settledStatusesNoteMissing},
       onSubmit: _settle,
       builder: (context, _) => [
-        Text(l10n.settledStatusesMeaning(widget.server.server)),
+        Text(
+          widget.server.kind == RefusedKind.membership
+              ? l10n.settledMembershipsMeaning(widget.server.server)
+              : l10n.settledStatusesMeaning(widget.server.server),
+        ),
         const FormGap(),
         AppTextField(
           key: const ValueKey('settle-statuses-note'),

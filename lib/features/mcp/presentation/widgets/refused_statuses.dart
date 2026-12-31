@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The joined servers that refused a status message for good, for the operator of this one: which, since when, what to do, the button
+// The servers that refused a status message or a membership for good, for the operator of this one: which, since when, what to do, the button
 // that sends the same message again and the one that records it as settled in another way, and what was settled last.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14,6 +14,7 @@ import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/stopped_outside.dart';
 import '../../../workspace/presentation/widgets/attention_stopped_words.dart';
 import '../../../workspace/providers/stopped_outside_providers.dart';
@@ -91,7 +92,7 @@ class _RefusedStatusesPartState extends ConsumerState<RefusedStatusesPart> {
       ListTile(
         key: ValueKey('refused-statuses-${server.id}'),
         contentPadding: EdgeInsets.zero,
-        title: Text(refusedStatusTitle(l10n, server.server, server.count, again: server.again)),
+        title: Text(refusedStatusTitle(l10n, server)),
         subtitle: switch (server.since) {
           final since? => Text(l10n.attentionWaitingSince(format.dates(DateShape.date).format(format.wall(since)))),
           null => null,
@@ -121,6 +122,13 @@ class _RefusedStatusesPartState extends ConsumerState<RefusedStatusesPart> {
   }
 }
 
+/// Which server and how many, in the words of its kind.
+String _settledTitle(AppLocalizations l10n, SettledStatuses one) => switch (one.kind) {
+  RefusedKind.status => l10n.settledStatusesLine(one.server, one.count),
+  RefusedKind.membership => l10n.settledMembershipsLine(one.server, one.count),
+  RefusedKind.endedMembership => l10n.settledEndedMembershipsLine(one.server, one.count),
+};
+
 /// What was settled last with other servers: which server, how many messages, the note, when and by whom. Nothing while none was.
 class _SettledStatusesList extends ConsumerWidget {
   const _SettledStatusesList();
@@ -140,7 +148,7 @@ class _SettledStatusesList extends ConsumerWidget {
           for (final one in settled)
             ListTile(
               contentPadding: EdgeInsets.zero,
-              title: Text(l10n.settledStatusesLine(one.server, one.count)),
+              title: Text(_settledTitle(l10n, one)),
               subtitle: Text(
                 [
                   one.note,

@@ -182,10 +182,10 @@ enum AttentionAction {
   /// Say whether an e-mail arrived; [Attention.subject] is what it carried and [Attention.number] names the document.
   sayWhetherMailArrived,
 
-  /// Tell the people of a class yourself what a notice did not; [Attention.count] how many.
+  /// Tell people yourself what a notice did not, about a class, a pass or a room; [Attention.count] how many.
   tellClassYourself,
 
-  /// Deliver the documents the accounting refused again; [Attention.number] names the one, when it is one.
+  /// Deliver again the documents the accounting refused, or may not have right; [Attention.number] names the one, when it is one.
   deliverToAccountingAgain,
 
   /// Ask the operator of a joined server that refused status messages; [Attention.business] is its address.

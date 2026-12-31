@@ -2649,6 +2649,32 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String attentionRefusedEndedMembership(String server, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$server ha rifiutato i messaggi che $count iscrizioni di qui sono terminate, e non vengono inviati di nuovo. Chieda al suo gestore di terminarle lì, poi li segni come risolti.',
+      one:
+          '$server ha rifiutato il messaggio che un’iscrizione di qui è terminata, e non viene inviato di nuovo. Chieda al suo gestore di terminarla lì, poi lo segni come risolto.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionRefusedMembership(String server, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$server ha rifiutato $count iscrizioni di questo server. Vengono inviate di nuovo da sole ogni pochi minuti. Chieda il motivo al suo gestore.',
+      one:
+          '$server ha rifiutato un’iscrizione di questo server. Viene inviata di nuovo da sola ogni pochi minuti. Chieda il motivo al suo gestore.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionRefusedStatus(String server, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2803,8 +2829,32 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String attentionStoppedPassNotice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Forse $count persone non sanno che il loro carnet sta per scadere. Le avvisi Lei.',
+      one: 'Forse 1 persona non sa che il suo carnet sta per scadere. La avvisi Lei.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionStoppedReminder(String number, String amount) {
     return 'Non si sa se il sollecito per la fattura $number ($amount) sia stato inviato. Chieda al cliente e indichi se è arrivato.';
+  }
+
+  @override
+  String attentionStoppedRoomNotice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Forse $count persone non sanno che una sala è stata riservata per loro o spostata. Le avvisi Lei.',
+      one: 'Forse 1 persona non sa che una sala è stata riservata per lei o spostata. La avvisi Lei.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2830,6 +2880,24 @@ class AppLocalizationsIt extends AppLocalizations {
       other:
           '$count documenti non sono arrivati in contabilità, dove mancano. Li trasferisca di nuovo.',
       one: '1 documento non è arrivato in contabilità, dove manca. Lo trasferisca di nuovo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionStoppedUnclear(String number, String year) {
+    return 'Non è certo che il documento $number del $year sia corretto nella contabilità. Lo trasferisca di nuovo: prima si guarda lì e nulla viene creato due volte.';
+  }
+
+  @override
+  String attentionStoppedUnclears(int count, String year) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Non è certo che $count documenti del $year siano corretti nella contabilità. Li trasferisca di nuovo: prima si guarda lì e nulla viene creato due volte.',
+      one:
+          'Non è certo che 1 documento del $year sia corretto nella contabilità. Lo trasferisca di nuovo: prima si guarda lì e nulla viene creato due volte.',
     );
     return '$_temp0';
   }
@@ -2929,6 +2997,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'accountingTransfers':
           'Impossibile leggere i trasferimenti in contabilità',
       'other': 'Impossibile leggere i messaggi ai server collegati',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String attentionUnreadUntold(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'accountingUnclear':
+          'Non è stato possibile leggere i trasferimenti senza un esito chiaro',
+      'passNotices': 'Non è stato possibile leggere gli avvisi dei carnet',
+      'other': 'Non è stato possibile leggere gli avvisi delle sale',
     });
     return '$_temp0';
   }
@@ -68036,6 +68115,33 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingsWorkspaceTitle => 'Valori delle impostazioni';
+
+  @override
+  String settledEndedMembershipsLine(String server, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count iscrizioni terminate',
+      one: 'un’iscrizione terminata',
+    );
+    return '$server: $_temp0';
+  }
+
+  @override
+  String settledMembershipsLine(String server, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count iscrizioni',
+      one: 'un’iscrizione',
+    );
+    return '$server: $_temp0';
+  }
+
+  @override
+  String settledMembershipsMeaning(String server) {
+    return 'Questo annota che Lei ha chiarito con il gestore di $server. La riga scompare. Le iscrizioni continuano a essere inviate da sole.';
+  }
 
   @override
   String get settledStatusesBefore => 'Era già risolto. La prima nota resta.';

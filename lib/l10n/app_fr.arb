@@ -1173,6 +1173,8 @@
   "@attentionReconnectAccounting": {
     "description": "What needs you: the line for accounting connections that need signing in again"
   },
+  "attentionRefusedEndedMembership": "{count, plural, one{{server} a refusé le message disant qu’une adhésion d’ici est terminée, et il n’est pas renvoyé. Demandez à son exploitant d’y mettre fin là-bas, puis marquez-le comme réglé.} other{{server} a refusé les messages disant que {count} adhésions d’ici sont terminées, et ils ne sont pas renvoyés. Demandez à son exploitant d’y mettre fin là-bas, puis marquez-les comme réglés.}}",
+  "attentionRefusedMembership": "{count, plural, one{{server} a refusé une adhésion de ce serveur. Elle est renvoyée d’elle-même toutes les quelques minutes. Demandez pourquoi à son exploitant.} other{{server} a refusé {count} adhésions de ce serveur. Elles sont renvoyées d’elles-mêmes toutes les quelques minutes. Demandez pourquoi à son exploitant.}}",
   "attentionRefusedStatus": "{count, plural, one{{server} a refusé {count} message sur l’état d’un compte. Demandez pourquoi à son exploitant, puis renvoyez-le.} other{{server} a refusé {count} messages sur l’état de comptes. Demandez pourquoi à son exploitant, puis renvoyez-les.}}",
   "attentionRefusedStatusLate": "{count, plural, one{{server} a refusé {count} message sur l’état d’un compte, et il ne peut plus être envoyé. Informez son exploitant, puis marquez-le comme réglé.} other{{server} a refusé {count} messages sur l’état de comptes, et ils ne peuvent plus être envoyés. Informez son exploitant, puis marquez-les comme réglés.}}",
   "attentionRejectedEInvoices": "{count, plural, one{Corriger {count} facture électronique rejetée} other{Corriger {count} factures électroniques rejetées}}",
@@ -1211,11 +1213,15 @@
   "attentionStoppedInvoice": "On ne sait pas si la facture {number} ({amount}) a été envoyée. Demandez au client et indiquez si elle est arrivée.",
   "attentionStoppedNotice": "{count, plural, one{{count} personne ne sait peut-être pas ce qui a changé pour un cours. Prévenez-la vous-même.} other{{count} personnes ne savent peut-être pas ce qui a changé pour un cours. Prévenez-les vous-même.}}",
   "attentionStoppedOrder": "On ne sait pas si la commande {number} a été envoyée. Demandez au fournisseur et indiquez si elle est arrivée.",
+  "attentionStoppedPassNotice": "{count, plural, one{1 personne ne sait peut-être pas que sa carte se termine bientôt. Prévenez-la vous-même.} other{{count} personnes ne savent peut-être pas que leur carte se termine bientôt. Prévenez-les vous-même.}}",
   "attentionStoppedReminder": "On ne sait pas si la relance de la facture {number} ({amount}) a été envoyée. Demandez au client et indiquez si elle est arrivée.",
+  "attentionStoppedRoomNotice": "{count, plural, one{1 personne ne sait peut-être pas qu’une salle a été réservée pour elle ou déplacée. Prévenez-la vous-même.} other{{count} personnes ne savent peut-être pas qu’une salle a été réservée pour elles ou déplacée. Prévenez-les vous-même.}}",
   "attentionStoppedSignature": "La vente de {amount} n’est pas signée et ne peut pas encore être terminée. Reprenez le paiement à la caisse.",
   "attentionStoppedSignatureLeft": "Une vente de {amount} non terminée est encore ouverte auprès du service de signature. Un nouvel essai a lieu à la clôture d’une session de caisse.",
   "attentionStoppedTransfer": "Le document {number} n’est pas arrivé dans la comptabilité, où il manque. Transférez-le à nouveau.",
   "attentionStoppedTransfers": "{count, plural, one{{count} document n’est pas arrivé dans la comptabilité, où il manque. Transférez-le à nouveau.} other{{count} documents ne sont pas arrivés dans la comptabilité, où ils manquent. Transférez-les à nouveau.}}",
+  "attentionStoppedUnclear": "Il n’est pas certain que le document {number} de {year} soit correct dans la comptabilité. Transférez-le à nouveau : la comptabilité est d’abord consultée et rien n’est créé deux fois.",
+  "attentionStoppedUnclears": "{count, plural, one{Il n’est pas certain que 1 document de {year} soit correct dans la comptabilité. Transférez-le à nouveau : la comptabilité est d’abord consultée et rien n’est créé deux fois.} other{Il n’est pas certain que {count} documents de {year} soient corrects dans la comptabilité. Transférez-les à nouveau : la comptabilité est d’abord consultée et rien n’est créé deux fois.}}",
   "attentionSummary": "{count, plural, one{{count} chose vous attend} other{{count} choses vous attendent}}",
   "attentionSummaryUnread": "{count, plural, one{{count} partie n’a pas pu être lue : il peut manquer quelque chose} other{{count} parties n’ont pas pu être lues : il peut manquer quelque chose}}",
   "attentionTakeOfferedPlaces": "{count, plural, one{Prendre {count} place de cours qui vous est proposée avant la fin de l’offre} other{Prendre {count} places de cours qui vous sont proposées avant la fin des offres}}",
@@ -1237,6 +1243,7 @@
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
   },
   "attentionUnreadStopped": "{part, select, cardPayments{Les paiements par carte sans réponse n’ont pas pu être lus} tillSignatures{Les signatures des ventes n’ont pas pu être lues} invoiceMails{Les factures et relances envoyées n’ont pas pu être lues} orderMails{Les commandes envoyées n’ont pas pu être lues} classNotices{Les avis des cours n’ont pas pu être lus} accountingTransfers{Les transferts vers la comptabilité n’ont pas pu être lus} other{Les messages aux serveurs reliés n’ont pas pu être lus}}",
+  "attentionUnreadUntold": "{part, select, accountingUnclear{Les transferts sans résultat clair n’ont pas pu être lus} passNotices{Les avis des cartes n’ont pas pu être lus} other{Les avis des salles n’ont pas pu être lus}}",
   "attentionUnreadWork": "{part, select, stockLow{Les articles à commander n’ont pas pu être lus} stockCounts{Les inventaires à approuver n’ont pas pu être lus} stockCountTasks{Les comptages tournants dus n’ont pas pu être lus} stockTransfers{Les transferts en route n’ont pas pu être lus} rightsRequests{Les demandes sur les données personnelles n’ont pas pu être lues} linkRequests{Les demandes de liaison n’ont pas pu être lues} assistantAccess{Votre accès aux assistants n’a pas pu être lu} other{Une partie de cette liste n’a pas pu être lue}}",
   "@attentionUnreadWork": {
     "description": "What needs you: a row saying that one part of the list (stock, people or assistant work) could not be read; part is the source's id"
@@ -33645,6 +33652,9 @@
   "@settingsWorkspaceTitle": {
     "description": "#2484 settings: Title of the workspace settings editor section."
   },
+  "settledEndedMembershipsLine": "{server} : {count, plural, one{une adhésion terminée} other{{count} adhésions terminées}}",
+  "settledMembershipsLine": "{server} : {count, plural, one{une adhésion} other{{count} adhésions}}",
+  "settledMembershipsMeaning": "Ceci note que vous avez réglé la question avec l’exploitant de {server}. La ligne disparaît. Les adhésions sont toujours envoyées d’elles-mêmes.",
   "settledStatusesBefore": "C’était déjà réglé. La première note reste.",
   "settledStatusesDone": "Noté comme réglé.",
   "settledStatusesLine": "{server} : {count, plural, one{{count} message} other{{count} messages}}",

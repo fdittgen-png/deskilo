@@ -3976,6 +3976,18 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Sign in again to 1 accounting connection} other{Sign in again to {count} accounting connections}}'**
   String attentionReconnectAccounting(int count);
 
+  /// Line of What needs you for the operator, and title on the server page: the home server refused the message that memberships ended; it is sent only once.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{server} refused the message that a membership here has ended, and it is not sent again. Ask its operator to end it there, then mark it as settled.} other{{server} refused the messages that {count} memberships here have ended, and they are not sent again. Ask its operator to end them there, then mark them as settled.}}'**
+  String attentionRefusedEndedMembership(String server, int count);
+
+  /// Line of What needs you for the operator, and title on the server page: the home server refused memberships that go on; they are sent again by themselves.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{server} refused a membership from this server. It is sent again by itself every few minutes. Ask its operator why.} other{{server} refused {count} memberships from this server. They are sent again by themselves every few minutes. Ask its operator why.}}'**
+  String attentionRefusedMembership(String server, int count);
+
   /// Line of What needs you for the operator, and title on the server page: a joined server refused messages about the status of an account.
   ///
   /// In en, this message translates to:
@@ -4078,11 +4090,23 @@ abstract class AppLocalizations {
   /// **'Not known whether purchase order {number} was sent. Ask the supplier and say whether it arrived.'**
   String attentionStoppedOrder(String number);
 
+  /// Line of What needs you: the push notice that a pass is ending did not arrive or nobody knows; the line opens the customers of the studio.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 person may not know that their pass is ending. Tell them yourself.} other{{count} people may not know that their pass is ending. Tell them yourself.}}'**
+  String attentionStoppedPassNotice(int count);
+
   /// Line of What needs you: nobody knows whether the e-mail with a payment reminder was sent; the line opens the invoice; number is the reference of the document, amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'Not known whether the reminder for invoice {number} ({amount}) was sent. Ask the customer and say whether it arrived.'**
   String attentionStoppedReminder(String number, String amount);
+
+  /// Line of What needs you: the push notice that a room was reserved for a teacher, or moved, did not arrive or nobody knows; the line opens the day of the room.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 person may not know that a room was reserved for them or moved. Tell them yourself.} other{{count} people may not know that a room was reserved for them or moved. Tell them yourself.}}'**
+  String attentionStoppedRoomNotice(int count);
 
   /// Line of What needs you: the signing service gave no answer for a sale; the line opens the receipts of the till; amount arrives formatted.
   ///
@@ -4107,6 +4131,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{1 document did not reach the accounting, so the books there are incomplete. Deliver it again.} other{{count} documents did not reach the accounting, so the books there are incomplete. Deliver them again.}}'**
   String attentionStoppedTransfers(int count);
+
+  /// Line of What needs you: nobody knows whether one document is correct in the accounting: no answer, or the copy there differs; the line opens the accounting page; number is the reference of the document, year the year whose transfers show it.
+  ///
+  /// In en, this message translates to:
+  /// **'It is not certain that document {number} from {year} is correct in the accounting. Deliver it again: that looks there first and creates nothing twice.'**
+  String attentionStoppedUnclear(String number, String year);
+
+  /// Line of What needs you: nobody knows whether documents of one year are correct in the accounting; the line opens the accounting page; year is the year whose transfers show them.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{It is not certain that 1 document from {year} is correct in the accounting. Deliver it again: that looks there first and creates nothing twice.} other{It is not certain that {count} documents from {year} are correct in the accounting. Deliver them again: that looks there first and creates nothing twice.}}'**
+  String attentionStoppedUnclears(int count, String year);
 
   /// What needs you: the line above the list, how many lines of work wait for the person
   ///
@@ -4149,6 +4185,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{part, select, cardPayments{The card payments without an answer could not be read} tillSignatures{The signatures of the sales could not be read} invoiceMails{The sent invoices and reminders could not be read} orderMails{The sent purchase orders could not be read} classNotices{The notices of the classes could not be read} accountingTransfers{The transfers to the accounting could not be read} other{The messages to joined servers could not be read}}'**
   String attentionUnreadStopped(String part);
+
+  /// Line of What needs you: which part of the work that stopped outside DesKilo could not be read: unclear transfers to the accounting, notices of passes, or those of rooms.
+  ///
+  /// In en, this message translates to:
+  /// **'{part, select, accountingUnclear{The transfers without a clear outcome could not be read} passNotices{The notices of the passes could not be read} other{The notices of the rooms could not be read}}'**
+  String attentionUnreadUntold(String part);
 
   /// What needs you: a row saying that one part of the list (stock, people or assistant work) could not be read; part is the source's id
   ///
@@ -102351,6 +102393,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings values'**
   String get settingsWorkspaceTitle;
+
+  /// Title of one entry in the list of what was settled: the server and how many refused messages about ended memberships.
+  ///
+  /// In en, this message translates to:
+  /// **'{server}: {count, plural, one{one ended membership} other{{count} ended memberships}}'**
+  String settledEndedMembershipsLine(String server, int count);
+
+  /// Title of one entry in the list of what was settled: the server and how many refused memberships.
+  ///
+  /// In en, this message translates to:
+  /// **'{server}: {count, plural, one{one membership} other{{count} memberships}}'**
+  String settledMembershipsLine(String server, int count);
+
+  /// First text of the form that records refused memberships as settled, which are still sent by themselves: what it means.
+  ///
+  /// In en, this message translates to:
+  /// **'This records that you settled it with the operator of {server}. The line goes. The memberships are still sent by themselves.'**
+  String settledMembershipsMeaning(String server);
 
   /// Notice where another operator had settled the messages already.
   ///
