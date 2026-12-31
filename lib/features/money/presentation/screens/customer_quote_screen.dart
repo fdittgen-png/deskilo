@@ -209,8 +209,8 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
   }
 
   /// The corrections of the quote, behind More: a first draft is discarded,
-  /// a sent quote is amended (another revision, opened in the editor) or cancelled, an accepted one is set aside. Nothing, not even the heading, when
-  /// there is nothing to correct.
+  /// a sent quote is amended (another revision, opened in the editor) or cancelled, an accepted one is set aside.
+  /// Nothing, not even the heading, when there is nothing to correct.
   List<PageMoreEntry> _corrections(String workspaceId, CustomerQuote quote) {
     final l10n = context.l10n;
     final draft = quote.draft;
