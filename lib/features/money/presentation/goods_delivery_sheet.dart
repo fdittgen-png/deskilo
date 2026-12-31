@@ -215,8 +215,13 @@ class _DeliveryForm {
     final typed = outcome;
     if (typed.empty) return l10n.goodsDeliverNothing;
     if (!typed.ok) return null; // the fields say it
-    // the deliveries, the order, the list of orders and its counts change together
-    final saves = SavedTables(ref, const ['goods_deliveries']);
+    // the deliveries, the order, the list of orders and its counts change together, and the goods leave the stock; an
+    // invoice's page and the list it was opened from are read again with them
+    final saves = SavedTables(ref, [
+      'goods_deliveries',
+      'stock_movements',
+      if (document.source == GoodsDeliverySource.invoice) 'invoices',
+    ]);
     // one place for every address: what was said in the sheet, however many of the deliveries are made already
     final placeId = _when.placeFor(_facts(ref), _leaving)?.id;
     try {

@@ -30,7 +30,9 @@ import '../../../../l10n/app_localizations.dart';
 import '../../application/invoice_detail_facts.dart';
 import '../../application/receivables.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/money_workspace_seam.dart' show mayIssueInvoicesProvider;
 import '../invoice_email_actions.dart';
+import '../invoice_goods_delivery.dart';
 import '../invoice_status.dart';
 import '../widgets/goods_proofs_card.dart';
 import '../widgets/invoice_detail_sheet.dart' as sheet show InvoiceAction;
@@ -264,6 +266,7 @@ class InvoicePage extends ConsumerWidget {
           InvoiceLinesCard(invoice: invoice),
           InvoiceDeliveryTermLine(invoice: invoice),
           InvoiceHomeVatLines(invoice: invoice),
+          InvoiceGoodsDelivery(invoice: invoice, mayIssue: ref.watch(mayIssueInvoicesProvider), asCard: true),
           GoodsProofsCard(invoice: invoice),
           const SizedBox(height: AppSpacing.md),
           InvoicePdfCard(invoice: invoice),
