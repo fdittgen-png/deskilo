@@ -106,16 +106,6 @@ class SupabaseInvoiceCommands implements InvoiceCommands {
   }
 
   @override
-  Future<void> settleCreditInvoice(String invoiceId, {String note = ''}) async {
-    // #982 — through the refund policy.
-    final answer = await _client.rpc<dynamic>(
-      'request_refund',
-      params: {'p_invoice_id': invoiceId, 'p_note': note},
-    );
-    applyOrPendingVoid(answer);
-  }
-
-  @override
   Future<String> settleInvoices({
     required String workspaceId,
     required String memberId,

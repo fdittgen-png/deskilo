@@ -82,6 +82,15 @@
   "@quotaRequestPending": {
     "description": "Snackbar after a quota-extension request was submitted"
   },
+  "quotaRequestWaiting": "{halfDays, plural, one{You already asked for 1 extra half-day in this month, and it waits for validation. What you send now comes on top.} other{You already asked for {halfDays} extra half-days in this month, and they wait for validation. What you send now comes on top.}}",
+  "@quotaRequestWaiting": {
+    "description": "In the request sheet, above the number: what the person already asked for in the month and nobody decided yet",
+    "placeholders": {
+      "halfDays": {
+        "type": "int"
+      }
+    }
+  },
   "memberReservationLimitTooltip": "Reservation limit",
   "@memberReservationLimitTooltip": {
     "description": "Tooltip of the members-screen button opening the simultaneous-reservations cap dialog (0044)"

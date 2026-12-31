@@ -53399,6 +53399,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quotaRequestTitle => 'Request extra half-days';
 
   @override
+  String quotaRequestWaiting(int halfDays) {
+    String _temp0 = intl.Intl.pluralLogic(
+      halfDays,
+      locale: localeName,
+      other:
+          'You already asked for $halfDays extra half-days in this month, and they wait for validation. What you send now comes on top.',
+      one: 'You already asked for 1 extra half-day in this month, and it waits for validation. What you send now comes on top.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get quoteAmend => 'Amend';
 
   @override
@@ -59411,6 +59423,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get requestSubjectLeft =>
       'The person it is about was not asked: they had left.';
+
+  @override
+  String get requestUnanswered =>
+      'The answer did not arrive, so your request may already be recorded. Send it again as it is: it is recorded only once.';
 
   @override
   String get requestWithdraw => 'Withdraw';

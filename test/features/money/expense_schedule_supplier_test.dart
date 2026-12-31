@@ -9,6 +9,7 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/demo/data/supplier_repository.dart';
 import 'package:deskilo/features/money/application/schedule_expense.dart';
 import 'package:deskilo/features/money/domain/expense_schedule.dart';
+import 'package:deskilo/features/money/domain/expense_schedule_draft.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:flutter/material.dart';
@@ -157,11 +158,14 @@ void main() {
     final command = ExpenseSchedules(money.expenses);
     expect(
       await command.schedule(
-        workspaceId: 'ws-1',
-        title: '',
-        amountCents: 100,
-        startsOn: DateTime.utc(2026, 11),
-        unit: ScheduleUnit.month,
+        'ws-1',
+        ExpenseScheduleDraft(
+          title: '',
+          amountCents: 100,
+          startsOn: DateTime.utc(2026, 11),
+          unit: ScheduleUnit.month,
+        ),
+        requestId: 'rent',
         details: const ScheduleDetails(supplierId: 'sup-acme'),
       ),
       isFalse,
@@ -169,11 +173,14 @@ void main() {
     expect(money.expenseScheduleSuppliers, isEmpty);
     expect(
       await command.schedule(
-        workspaceId: 'ws-1',
-        title: 'Rent',
-        amountCents: 80000,
-        startsOn: DateTime.utc(2026, 11),
-        unit: ScheduleUnit.month,
+        'ws-1',
+        ExpenseScheduleDraft(
+          title: 'Rent',
+          amountCents: 80000,
+          startsOn: DateTime.utc(2026, 11),
+          unit: ScheduleUnit.month,
+        ),
+        requestId: 'rent',
         details: const ScheduleDetails(supplierId: 'sup-acme'),
       ),
       isTrue,

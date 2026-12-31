@@ -330,6 +330,7 @@
   "schedulePaysSupplier": "zahlt an {supplier}",
   "scheduleMissingFields": "Name und Betrag sind nötig.",
   "schedulePending": "Geplant — wartet auf die Bestätigung der Validierer.",
+  "requestUnanswered": "Die Antwort ist nicht angekommen, Ihre Anfrage kann also schon erfasst sein. Senden Sie sie unverändert erneut: Sie wird nur einmal erfasst.",
   "scheduleStatusPending": "Wartet auf Validierung",
   "scheduleStatusActive": "Aktiv",
   "scheduleStatusRejected": "Abgelehnt",

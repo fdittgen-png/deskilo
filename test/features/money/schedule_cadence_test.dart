@@ -7,6 +7,7 @@
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/application/schedule_expense.dart';
 import 'package:deskilo/features/money/domain/expense_schedule.dart';
+import 'package:deskilo/features/money/domain/expense_schedule_draft.dart';
 import 'package:deskilo/features/money/domain/schedule_cadence.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -77,13 +78,16 @@ void main() {
     final money = DemoMoney();
     final command = ExpenseSchedules(DemoExpenses(money));
     Future<bool> schedule(int every, int? count) => command.schedule(
-      workspaceId: 'ws-1',
-      title: 'Internet',
-      amountCents: 3999,
-      startsOn: DateTime(2026, 1, 31),
-      unit: ScheduleUnit.month,
-      every: every,
-      repeatCount: count,
+      'ws-1',
+      ExpenseScheduleDraft(
+        title: 'Internet',
+        amountCents: 3999,
+        startsOn: DateTime(2026, 1, 31),
+        unit: ScheduleUnit.month,
+        every: every,
+        repeatCount: count,
+      ),
+      requestId: 'internet',
     );
     expect(await schedule(0, null), isFalse);
     expect(await schedule(366, null), isFalse);

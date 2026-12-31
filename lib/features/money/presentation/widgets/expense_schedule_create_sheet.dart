@@ -24,10 +24,11 @@ import '../../../../l10n/app_localizations.dart';
 import '../../application/schedule_expense.dart';
 import '../../domain/business_contract.dart';
 import '../../domain/expense_schedule.dart';
+import '../../domain/expense_schedule_draft.dart';
 import '../../domain/schedule_cadence.dart';
 import '../../providers/expense_schedule_providers.dart';
 import '../../providers/money_providers.dart';
-import 'expense_schedule_refresh.dart';
+import 'expense_schedule_sending.dart';
 import 'expense_schedule_texts.dart';
 import 'expense_vat_fields.dart';
 import 'schedule_cadence_preview.dart';
@@ -83,6 +84,9 @@ class _ScheduleDraft {
   /// One id per content: a repeated send of the same entries is the same request, changed entries are another one.
   String requestId = newRequestId();
   String? _sent;
+
+  /// How a person's own expense is sent, and what is said of it while its answer is missing.
+  final sending = ExpenseScheduleSending();
 
   final everyFocus = FocusNode();
   final timesFocus = FocusNode();
@@ -142,33 +146,23 @@ class _ScheduleDraft {
       AppSnack.error(context, vatProblem);
       return false;
     }
-    final ok = await runGuarded(
-      context,
-      domain: 'money',
-      message: 'create expense schedule failed',
-      errorText: l10n.workspaceGenericError,
-      action: () => ref
-          .read(expenseScheduleCommandProvider)
-          .schedule(
-            workspaceId: workspaceId,
-            title: title.text,
-            amountCents: cents,
-            startsOn: startsOn,
-            unit: unit,
-            every: every,
-            repeatCount: timesRead.value,
-            endsOn: endsOn,
-            details: ScheduleDetails(
-              description: description.text.trim(),
-              vat: vat.payload(appFormatOf(context).locale),
-              supplierId: supplierId,
-            ),
-          ),
+    final draft = ExpenseScheduleDraft(
+      title: title.text,
+      amountCents: cents,
+      startsOn: startsOn,
+      unit: unit,
+      every: every,
+      repeatCount: timesRead.value,
+      endsOn: endsOn,
+      description: description.text.trim(),
     );
-    if (!ok || !context.mounted) return false;
-    AppSnack.success(context, l10n.schedulePending);
-    refreshExpenseDecisions(ref);
-    return true;
+    return sending.send(
+      context,
+      ref,
+      workspaceId,
+      draft,
+      details: ScheduleDetails(vat: vat.payload(appFormatOf(context).locale), supplierId: supplierId),
+    );
   }
 
   /// #5203 -- the submitted form as a contract the business pays itself: refused with the reason when it lacks its
@@ -261,6 +255,7 @@ Future<bool> showCreateExpenseScheduleSheet(
             alignment: Alignment.centerRight,
             child: draft.help(l10n),
           ),
+          ...draft.sending.note(l10n),
           AppTextField(
             key: const ValueKey('schedule-title'),
             controller: draft.title,
@@ -317,8 +312,8 @@ Future<bool> showCreateExpenseScheduleSheet(
   );
   while (true) {
     if (await ask() != true || !context.mounted) return false;
-    if (draft.payer == SchedulePayer.person) return draft.create(context, ref, workspaceId, vat);
-    if (await draft.contract(context, ref, workspaceId)) return true;
+    final person = draft.payer == SchedulePayer.person;
+    if (await (person ? draft.create(context, ref, workspaceId, vat) : draft.contract(context, ref, workspaceId))) return true;
     if (!context.mounted) return false;
     // refused or not reached: the form comes back with everything that was typed
   }

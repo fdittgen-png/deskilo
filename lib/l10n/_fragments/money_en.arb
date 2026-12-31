@@ -729,6 +729,10 @@
   "@schedulePending": {
     "description": "Shown as a text in expense schedule sheet (money)."
   },
+  "requestUnanswered": "The answer did not arrive, so your request may already be recorded. Send it again as it is: it is recorded only once.",
+  "@requestUnanswered": {
+    "description": "In the form of a request (a recurring expense, more half days) whose answer was lost: it may stand, and sending it again files it once"
+  },
   "scheduleStatusPending": "Awaiting validation",
   "@scheduleStatusPending": {
     "description": "Shown as a text in expense schedule sheet (money)."

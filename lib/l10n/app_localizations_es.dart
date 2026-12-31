@@ -53742,6 +53742,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get quotaRequestTitle => 'Solicitar medias jornadas extra';
 
   @override
+  String quotaRequestWaiting(int halfDays) {
+    String _temp0 = intl.Intl.pluralLogic(
+      halfDays,
+      locale: localeName,
+      other:
+          'Ya ha solicitado $halfDays medias jornadas extra para este mes y están pendientes de validación. Lo que envíe ahora se suma.',
+      one: 'Ya ha solicitado 1 media jornada extra para este mes y está pendiente de validación. Lo que envíe ahora se suma.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get quoteAmend => 'Modificar';
 
   @override
@@ -59789,6 +59801,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get requestSubjectLeft =>
       'No se preguntó a la persona a la que se refiere: ya se había ido.';
+
+  @override
+  String get requestUnanswered =>
+      'La respuesta no ha llegado: puede que su solicitud ya esté registrada. Envíela de nuevo tal como está: se registra una sola vez.';
 
   @override
   String get requestWithdraw => 'Retirar';

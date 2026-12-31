@@ -16,6 +16,7 @@
 // reached the repository only because the widget remembered to return.
 // Here the COMMAND refuses, so the write cannot happen without the
 // reason whatever a future caller forgets.
+import '../../../core/backend/sent_requests.dart';
 import '../../../core/codes/dk_code.dart';
 import '../../../core/data/server_error.dart';
 import '../domain/business_contract.dart';
@@ -81,12 +82,10 @@ bool canEndSchedule(ScheduleStatus status) =>
 bool isSchedulable({required String title, required int? amountCents}) =>
     title.trim().isNotEmpty && amountCents != null && amountCents > 0;
 
-/// What a schedule carries beside its amount and its rule: the note, the
-/// VAT every occurrence carries, and the supplier it pays.
+/// What is written on a schedule once it exists: the VAT every occurrence
+/// carries, and the supplier it pays.
 class ScheduleDetails {
-  const ScheduleDetails({this.description = '', this.vat, this.supplierId});
-
-  final String description;
+  const ScheduleDetails({this.vat, this.supplierId});
 
   /// {percent, deductible_pct, asset}; null: no VAT is recorded.
   final Map<String, Object?>? vat;
@@ -97,9 +96,9 @@ class ScheduleDetails {
 
 /// A schedule the command writes: a name, an amount above zero, and (#5217) an interval and a count inside the
 /// server's bounds, refused here before anything is written.
-bool _writable(String title, int? amountCents, int every, int? repeatCount) =>
-    isSchedulable(title: title, amountCents: amountCents) &&
-    isScheduleCadence(every: every, repeatCount: repeatCount);
+bool _writable(ExpenseScheduleDraft draft) =>
+    isSchedulable(title: draft.title, amountCents: draft.amountCents) &&
+    isScheduleCadence(every: draft.every, repeatCount: draft.repeatCount);
 
 /// Recurring expenses, as the decisions behind them.
 class ExpenseSchedules {
@@ -108,38 +107,24 @@ class ExpenseSchedules {
   final ExpenseRepository _money;
 
   /// Schedules a recurring expense; false when it was refused and
-  /// NOTHING was written.
-  Future<bool> schedule({
-    required String workspaceId,
-    required String title,
-    required int? amountCents,
-    required DateTime startsOn,
-    required ScheduleUnit unit,
-    int every = 1,
-    int? repeatCount,
-    DateTime? endsOn,
+  /// NOTHING was written. Sent again under its [requestId] it is the same
+  /// schedule, and what was missing of its details is written.
+  Future<bool> schedule(
+    String workspaceId,
+    ExpenseScheduleDraft draft, {
+    required String requestId,
     ScheduleDetails details = const ScheduleDetails(),
   }) async {
-    if (!_writable(title, amountCents, every, repeatCount)) return false;
-    final id = await _money.createExpenseSchedule(
-      workspaceId: workspaceId,
-      title: title.trim(),
-      amountCents: amountCents!,
-      startsOn: startsOn,
-      unit: unit,
-      every: every,
-      repeatCount: repeatCount,
-      endsOn: endsOn,
-      description: details.description,
-    );
+    if (!_writable(draft)) return false;
+    final id = await _money.createExpenseSchedule(workspaceId, draft, requestId: requestId);
     // #2357 — the VAT every occurrence carries.
     final vat = details.vat;
-    if (vat != null) await _money.setExpenseScheduleVat(id, vat);
+    if (vat != null) await afterFirstWrite(() => _money.setExpenseScheduleVat(id, vat));
     // The supplier is named on the schedule that now exists, so a refused
     // schedule never names one.
     final supplierId = details.supplierId;
     if (supplierId != null) {
-      await _money.setExpenseScheduleSupplier(id, supplierId);
+      await afterFirstWrite(() => _money.setExpenseScheduleSupplier(id, supplierId));
     }
     return true;
   }

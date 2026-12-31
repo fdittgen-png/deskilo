@@ -330,6 +330,7 @@
   "schedulePaysSupplier": "paga a {supplier}",
   "scheduleMissingFields": "Se necesitan el nombre y el importe.",
   "schedulePending": "Programado — a la espera de la confirmación de los validadores.",
+  "requestUnanswered": "La respuesta no ha llegado: puede que su solicitud ya esté registrada. Envíela de nuevo tal como está: se registra una sola vez.",
   "scheduleStatusPending": "Pendiente de validación",
   "scheduleStatusActive": "Activa",
   "scheduleStatusRejected": "Rechazada",

@@ -71327,6 +71327,15 @@
   "@quotaRequestTitle": {
     "description": "Title of the quota-extension request sheet"
   },
+  "quotaRequestWaiting": "{halfDays, plural, one{You already asked for 1 extra half-day in this month, and it waits for validation. What you send now comes on top.} other{You already asked for {halfDays} extra half-days in this month, and they wait for validation. What you send now comes on top.}}",
+  "@quotaRequestWaiting": {
+    "description": "In the request sheet, above the number: what the person already asked for in the month and nobody decided yet",
+    "placeholders": {
+      "halfDays": {
+        "type": "int"
+      }
+    }
+  },
   "quoteAmend": "Amend",
   "@quoteAmend": {
     "description": "customer quotes: the quotes list, editor and detail (#4166)"
@@ -78537,6 +78546,10 @@
   "requestSubjectLeft": "The person it is about was not asked: they had left.",
   "@requestSubjectLeft": {
     "description": "Under the decisions of a request: the person it is about had left the workspace and was not asked"
+  },
+  "requestUnanswered": "The answer did not arrive, so your request may already be recorded. Send it again as it is: it is recorded only once.",
+  "@requestUnanswered": {
+    "description": "In the form of a request (a recurring expense, more half days) whose answer was lost: it may stand, and sending it again files it once"
   },
   "requestWithdraw": "Withdraw",
   "@requestWithdraw": {

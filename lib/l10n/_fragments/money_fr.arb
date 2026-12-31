@@ -330,6 +330,7 @@
   "schedulePaysSupplier": "paie {supplier}",
   "scheduleMissingFields": "Le nom et le montant sont requis.",
   "schedulePending": "Programmé — en attente de la confirmation des validateurs.",
+  "requestUnanswered": "La réponse n’est pas arrivée : votre demande est peut-être déjà enregistrée. Renvoyez-la telle quelle : elle n’est enregistrée qu’une fois.",
   "scheduleStatusPending": "En attente de validation",
   "scheduleStatusActive": "Active",
   "scheduleStatusRejected": "Rejetée",

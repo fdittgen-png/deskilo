@@ -81205,6 +81205,12 @@ abstract class AppLocalizations {
   /// **'Request extra half-days'**
   String get quotaRequestTitle;
 
+  /// In the request sheet, above the number: what the person already asked for in the month and nobody decided yet
+  ///
+  /// In en, this message translates to:
+  /// **'{halfDays, plural, one{You already asked for 1 extra half-day in this month, and it waits for validation. What you send now comes on top.} other{You already asked for {halfDays} extra half-days in this month, and they wait for validation. What you send now comes on top.}}'**
+  String quotaRequestWaiting(int halfDays);
+
   /// customer quotes: the quotes list, editor and detail (#4166)
   ///
   /// In en, this message translates to:
@@ -89950,6 +89956,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The person it is about was not asked: they had left.'**
   String get requestSubjectLeft;
+
+  /// In the form of a request (a recurring expense, more half days) whose answer was lost: it may stand, and sending it again files it once
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not arrive, so your request may already be recorded. Send it again as it is: it is recorded only once.'**
+  String get requestUnanswered;
 
   /// Button: takes one's own waiting request back
   ///

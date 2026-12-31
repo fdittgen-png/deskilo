@@ -12,6 +12,7 @@ import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import '../../codes/sole_decision_kind.dart';
 import '../../text/text_limits.dart';
+import 'demo_answered_requests.dart';
 import 'demo_workspace_domain.dart';
 import 'event_visibility.dart';
 import 'fixture_clock.dart';
@@ -70,6 +71,9 @@ class FakeEventRepository implements EventRepository {
 
   final events = <WorkspaceEvent>[];
   final decisions = <EventDecision>[];
+
+  /// The requests for more half days, by the id each was sent under.
+  final _quotaRequests = DemoAnsweredRequests();
 
   /// #3291 — what the space's other stores do once an event is decided,
   /// the effects respond_to_event applies (0101); none for the suite.
@@ -824,11 +828,14 @@ class FakeEventRepository implements EventRepository {
   @override
   Future<String> requestQuotaExtension(
     String workspaceId, {
+    required String requestId,
     required String period,
     required int halfDays,
   }) async {
-    // Mirrors request_quota_extension (0031): a pending self-initiated
-    // 'quota' event that validators decide.
+    final content = (respondingMemberId, period, halfDays);
+    if (_quotaRequests.answerTo(requestId, content) case final known?) return known;
+    // Mirrors request_quota_extension: a pending self-initiated 'quota'
+    // event that validators decide, one per request id.
     final event = WorkspaceEvent(
       id: 'quota-${_nextEventId++}',
       workspaceId: workspaceId,
@@ -841,7 +848,7 @@ class FakeEventRepository implements EventRepository {
       createdAt: _clock(),
     );
     events.add(event);
-    return event.id;
+    return _quotaRequests.keep(requestId, content, event.id);
   }
 
   @override

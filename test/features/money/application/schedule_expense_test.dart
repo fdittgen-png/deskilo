@@ -6,6 +6,7 @@
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/application/schedule_expense.dart';
 import 'package:deskilo/features/money/domain/expense_schedule.dart';
+import 'package:deskilo/features/money/domain/expense_schedule_draft.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 ExpenseOccurrence _occurrence({
@@ -149,9 +150,12 @@ Future<bool> _schedules(
   required int? cents,
 }) =>
     ExpenseSchedules(repo.expenses).schedule(
-      workspaceId: 'ws-1',
-      title: title,
-      amountCents: cents,
-      startsOn: DateTime.utc(2026, 9),
-      unit: ScheduleUnit.month,
+      'ws-1',
+      ExpenseScheduleDraft(
+        title: title,
+        amountCents: cents,
+        startsOn: DateTime.utc(2026, 9),
+        unit: ScheduleUnit.month,
+      ),
+      requestId: 'internet',
     );

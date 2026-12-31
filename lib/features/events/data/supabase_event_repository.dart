@@ -154,6 +154,7 @@ class SupabaseEventRepository with SupabaseStuckDecisions implements EventReposi
   @override
   Future<String> requestQuotaExtension(
     String workspaceId, {
+    required String requestId,
     required String period,
     required int halfDays,
   }) async {
@@ -162,6 +163,7 @@ class SupabaseEventRepository with SupabaseStuckDecisions implements EventReposi
       'p_workspace_id': workspaceId,
       'p_period': period,
       'p_half_days': halfDays,
+      'p_request_id': requestId,
     });
     return result as String;
   }
