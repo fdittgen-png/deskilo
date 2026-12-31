@@ -6,7 +6,7 @@ import { open } from '../walk/ways.mjs';
 import { goodsOffered, nameGoods, offerOf } from './quotes.mjs';
 import { table } from './reader.mjs';
 import { ownerOf } from './standing.mjs';
-import { fromStock, openInvoices } from './trade.mjs';
+import { documentOf, fromStock, openInvoices } from './trade.mjs';
 
 /**
  * The line of the scenario [file] whose document sells the goods that [line] hands over, as {id, on, item, quantity} with on "invoice" or "order",
@@ -27,6 +27,15 @@ export function soldFor(file, { line, plan }) {
 
 /** Whether [line] hands over goods of the stock that a document of the business sells. */
 export const delivers = ({ file }, the) => !!soldFor(file, the);
+
+/**
+ * Whether [line] is the invoice for the pieces that an order of the business sells from its stock, as "2 lamps" for an order of two. The
+ * goods leave on the order, so the invoice is one in words and takes nothing out a second time.
+ */
+export const billsOrder = ({ file }, { line, plan }) => {
+  const doc = documentOf(file, line), pieces = /^(\d+) /.exec(doc?.Description ?? '')?.[1];
+  return doc?.Seller === plan.id && !!pieces && soldFor(file, { line: { ...line, qty: pieces }, plan })?.on === 'order';
+};
 
 /** Whether [line] says what the goods handed over on an order took from the stock, so that it is a figure and no step. */
 export const takenByOrder = ({ file }, { line, plan }) => line.detail === 'Issue' && !!file?.Calendar

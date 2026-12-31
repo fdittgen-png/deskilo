@@ -37,9 +37,10 @@ async function openQueue(app, t) {
 /** Whether the page of the invoice [number] has a reminder of [level] in its history. */
 async function isRecorded(app, t, number, level) {
   await openDocument(app, t, number);
-  const said = t('reminderHistoryLine', { level, origin: '\n', date: '' }).split('\n')[0].trim(); // with its dot: "Reminder 2 due" stands there before it is shared
+  // the list of the reminders and the story of the invoice each say it; "Reminder 2 due" stands there before it is shared
+  const said = [t('reminderHistoryLine', { level, origin: '\n', date: '' }).split('\n')[0].trim(), t('invoicePageStoryReminder', { level })];
   for (let i = 0; i < 10; i++) {
-    if ((await app.words()).some((one) => one.includes(said))) return true;
+    if ((await app.words()).some((one) => said.some((words) => one.includes(words)))) return true;
     await app.sleep(300);
   }
   return false;
@@ -57,6 +58,8 @@ export async function remind(context, { line, plan }, asOwner = ownerOf) {
       if (at < 0) throw new Error(number + ' is not among the reminders to share');
       const share = 'button: ' + t('reminderQueueShare');
       await app.tap(t('reminderQueueShare'), { exact: true, nth: words.slice(0, at).filter((one) => one === share).length }); // each line has its own
+      await app.idle();
+      if (await app.has(t('reminderQueueDone'))) await app.tap(t('reminderQueueDone'), { exact: true }); // after the last one the result lies over the invoices
       await app.idle();
       if (!await isRecorded(app, t, number, level)) throw new Error('the invoice ' + number + ' does not say that reminder ' + level + ' was shared');
       return { level };

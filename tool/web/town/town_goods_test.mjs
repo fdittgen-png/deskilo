@@ -145,3 +145,16 @@ test('what a customer fetches is on the quote as an item of the stock, and leave
     assert.equal(typed.some((one) => one.startsWith('choose standaloneInvoiceLineUnit')), !goods);
   }
 });
+
+test('the invoice for the pieces that an order sells from the stock has a way, one for another number of them has none', () => {
+  const file = {
+    Documents: [['ID', 'Seller', 'Buyer', 'EUR', 'CCY', 'Description'], [['F1', 'BA', 'Ada', 540, 'EUR', '2 lamps'], ['F2', 'BA', 'Ada', 540, 'EUR', '3 lamps']]],
+    Calendar: [['ID', 'Space', 'Link', 'Action', 'Party', 'Detail', 'Qty'], [['E1', 'BA', 'L1', 'Quote', 'Ada', 'Lamps for the hall', 540], ['E2', 'BA', 'L1', 'Sales order', 'Ada', 'Approved', 2],
+      ['E3', 'BA', 'L1', 'Stock', 'Lamp', 'Issue', -2], ['E4', 'BA', 'L1', 'Delivery', 'Ada', 'Lamp', 2]]],
+  };
+  const plan = { id: 'BA', outfit: { fromStock: { 'Lamps for the hall': 'Lamp' } } };
+  const bill = (doc, of = plan) => wayOf({ file }, { line: { id: 'E5', kind: 'Document', business: 'BA', link: 'L1', party: 'Ada', detail: doc + ' · lamps', qty: '540' }, plan: of });
+  assert.equal(bill('F1'), invoice);
+  assert.equal(bill('F2'), null);
+  assert.equal(bill('F1', { id: 'BA', outfit: {} }), null, 'the plan names no goods behind the words');
+});

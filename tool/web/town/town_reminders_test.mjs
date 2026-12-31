@@ -31,7 +31,7 @@ async function doneBy(act, id, says, step = 'act') {
     get: (own, name) => (name === 'then' ? undefined : own[name] ?? (async (...what) => { seen.push([name, ...what.map((w) => (typeof w === 'string' ? w : JSON.stringify(w)))].join(' ')); })),
   });
   const context = {
-    file, t: (key, { level, origin, date } = {}) => (key === 'reminderHistoryLine' ? 'Reminder ' + level + ' · ' + origin + ' · ' + date : key),
+    file, t: (key, { level, origin, date } = {}) => (key === 'reminderHistoryLine' ? 'Reminder ' + level + ' · ' + origin + ' · ' + date : key === 'invoicePageStoryReminder' ? 'Reminder ' + level + ' sent' : key),
     book: { of: () => ({ state: 'done', gave: { number: 'INV-1' } }), once: async (one, all) => { if (one === id) kept.gave = await all[step](); } },
   };
   await act(context, the(id), async () => ({ who: 'P1', step: (_, does) => does(app) }));
@@ -52,6 +52,15 @@ test('the line of the invoice itself is shared, not one with a longer number, an
   const { seen, gave } = await doneBy(remind, 'R2', (s) => (s.some((one) => one.startsWith('tap reminderQueueShare')) ? ['Reminder 2 · Shared by hand · 15 Feb 2031'] : queue));
   assert.ok(seen.includes('tap reminderQueueShare {"exact":true,"nth":1}'), seen.join('\n'));
   assert.deepEqual(gave, { level: 2 });
+});
+
+test('after the last reminder of the queue its result is closed, and the story of the invoice says the level', async () => {
+  const told = 'WHAT HAPPENED Due date 7 Feb Reminder 1 sent 9 Feb Waiting for payment Today';
+  const { seen, gave } = await doneBy(remind, 'R1', (s) => (s.some((one) => one.startsWith('tap reminderQueueDone')) ? [told] : s.some((one) => one.startsWith('tap reminderQueueShare')) ? ['1 reminder shared', 'button: reminderQueueDone'] : queue));
+  assert.ok(seen.includes('tap reminderQueueDone {"exact":true}'), seen.join('\n'));
+  assert.deepEqual(gave, { level: 1 });
+  assert.deepEqual((await doneBy(remind, 'R1', () => [told], 'look')).gave, { level: 1 });
+  assert.equal((await doneBy(remind, 'R2', () => [told], 'look')).gave, null);
 });
 
 test('a reminder that the page does not record is refused, and one that is not due yet too', async () => {
