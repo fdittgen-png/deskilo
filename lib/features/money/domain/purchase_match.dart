@@ -92,7 +92,7 @@ ReceiptLineProblem? receiptLineProblem({
   return null;
 }
 
-/// One order line as the match reads it: what was accepted, at what unit price (minor units, before VAT).
+/// One order line as the match reads it: what was accepted, at what unit price (minor units).
 typedef AcceptedLine = ({ExactQuantity accepted, int unitPriceCents});
 
 final BigInt _micro = BigInt.from(10).pow(exactQuantityScale);
@@ -100,10 +100,14 @@ final BigInt _micro = BigInt.from(10).pow(exactQuantityScale);
 /// What the accepted goods come to at the ordered prices, before VAT: each line rounded to the minor unit, half away
 /// from zero as the server's `round(numeric)`, from the exact quantity. Rejected goods are never counted.
 int acceptedGoodsCents(Iterable<AcceptedLine> lines) => lines.fold(0, (sum, l) {
-  final product = l.accepted.micro * BigInt.from(l.unitPriceCents);
-  final rounded = (product.abs() * BigInt.two + _micro) ~/ (_micro * BigInt.two);
-  return sum + (product.isNegative ? -rounded : rounded).toInt();
+  return sum + roundedHalfUp(l.accepted.micro * BigInt.from(l.unitPriceCents), _micro);
 });
+
+/// [value] over [divisor] as a whole number, half away from zero as the server's `round(numeric)`.
+int roundedHalfUp(BigInt value, BigInt divisor) {
+  final rounded = (value.abs() * BigInt.two + divisor) ~/ (divisor * BigInt.two);
+  return (value.isNegative ? -rounded : rounded).toInt();
+}
 
 /// What a supplier bill is matched against: what the accepted goods come to, less what the order's earlier approved
 /// bills already charged ([billedBeforeCents]); never below zero.

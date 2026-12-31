@@ -10,6 +10,6 @@ AS $function$
      and p_sales ->> 'wanted_on' is not distinct from p_purchase ->> 'wanted_on'
      and not exists (select 1 from public.interworkspace_paired(p_order.line_matches, p_sales, p_purchase) x
        where x.sale is null or x.purchase is null or (x.sale ->> 'quantity')::numeric <> (x.purchase ->> 'quantity')::numeric
-          or x.sale ->> 'unit_price_cents' is distinct from x.purchase ->> 'unit_price_cents'
+          or not public.interworkspace_same_price(x.sale, x.purchase)
           or not public.interworkspace_same_thing(p_order, x.sale, x.purchase));
 $function$
