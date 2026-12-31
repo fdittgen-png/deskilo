@@ -135,6 +135,10 @@ class QuoteSummaryCard extends StatelessWidget {
             ),
           if (quote.decision?.evidence case final note? when note.isNotEmpty)
             Text(l10n.quoteDecisionNote(note), key: const ValueKey('quote-decision-note'), style: quiet),
+          if (quote.setAside case final aside?) ...[
+            Text(l10n.quoteSetAsideOn(appFormatOf(context).date(aside.at)), key: const ValueKey('quote-set-aside-on')),
+            Text(l10n.quoteSetAsideBecause(aside.reason), key: const ValueKey('quote-set-aside-because')),
+          ],
           // while an amendment is written the page is about the draft, which does change
           if (quote.current != null && quote.reference != null && quote.amendment == null)
             Text(

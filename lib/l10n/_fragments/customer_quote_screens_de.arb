@@ -56,5 +56,19 @@
   "quoteKeptByDelivery": "Aus diesem Angebot wurde Ware geliefert. Zuerst die Rechnung stellen oder die Ware zurücknehmen.",
   "quoteKeptByService": "Eine Leistung aus diesem Angebot läuft oder ist erbracht. Zuerst die Leistung stornieren oder das Angebot abrechnen.",
   "quoteKeptByPartnerOrder": "Das verbundene Unternehmen hat noch eine Bestellung aus diesem Angebot. Es muss sie zuerst stornieren.",
-  "quoteKeptByDraft": "Zu diesem Angebot gibt es eine unfertige Rechnung. Sie würde mit ihm gelöscht."
+  "quoteKeptByDraft": "Zu diesem Angebot gibt es eine unfertige Rechnung. Sie würde mit ihm gelöscht.",
+  "quoteStatusSetAside": "Zurückgelegt",
+  "quoteSetAsideAction": "Zurücklegen",
+  "quoteSetAsideIntro": "Der Kunde hat dieses Angebot angenommen, aber es wird nichts daraus. Es wird dann weder Auftrag noch Rechnung. Das lässt sich nicht rückgängig machen.",
+  "quoteSetAsideReason": "Grund",
+  "quoteSetAsideReasonNeeded": "Nennt den Grund, mit höchstens 500 Zeichen.",
+  "quoteSetAsideOn": "Zurückgelegt am {date}",
+  "quoteSetAsideBecause": "Grund: {reason}",
+  "quoteSetAsideDraftTitle": "Auch die unfertige Rechnung löschen?",
+  "quoteSetAsideDraftBody": "Zu diesem Angebot gibt es eine unfertige Rechnung. Wenn ihr das Angebot zurücklegt, wird die unfertige Rechnung mit gelöscht.",
+  "quoteSetAsideDraftKeep": "Beides behalten",
+  "quoteSetAsideDraftDelete": "Löschen und zurücklegen",
+  "quoteKeptOpenDeposit": "Anzahlungsrechnung öffnen",
+  "quoteKeptOpenService": "Leistung öffnen",
+  "quoteKeptShowDeliveries": "Lieferungen ansehen"
 }

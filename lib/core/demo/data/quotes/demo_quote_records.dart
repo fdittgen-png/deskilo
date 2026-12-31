@@ -16,6 +16,9 @@ class DemoQuote {
   QuoteStatus status = QuoteStatus.draft;
   final List<DemoQuoteRevision> revisions = [];
   QuoteDecision? decision;
+
+  /// When and why it was set aside, once it was.
+  QuoteSetAside? setAside;
   String? invoiceId;
   String? invoiceNumber;
 

@@ -56,5 +56,19 @@
   "quoteKeptByDelivery": "Se entregaron mercancías con este presupuesto. Factúralo o recoge primero las mercancías.",
   "quoteKeptByService": "Un servicio de este presupuesto está en curso o terminado. Cancela primero el servicio o factura el presupuesto.",
   "quoteKeptByPartnerOrder": "La empresa vinculada aún tiene un pedido de este presupuesto. Primero debe cancelarlo.",
-  "quoteKeptByDraft": "Este presupuesto tiene una factura sin terminar. Se eliminaría con él."
+  "quoteKeptByDraft": "Este presupuesto tiene una factura sin terminar. Se eliminaría con él.",
+  "quoteStatusSetAside": "Archivado",
+  "quoteSetAsideAction": "Archivar",
+  "quoteSetAsideIntro": "El cliente aceptó este presupuesto, pero no saldrá adelante. Ya no será pedido ni factura. No se puede deshacer.",
+  "quoteSetAsideReason": "Motivo",
+  "quoteSetAsideReasonNeeded": "Indique el motivo, con 500 caracteres como máximo.",
+  "quoteSetAsideOn": "Archivado el {date}",
+  "quoteSetAsideBecause": "Motivo: {reason}",
+  "quoteSetAsideDraftTitle": "¿Eliminar también la factura sin terminar?",
+  "quoteSetAsideDraftBody": "Este presupuesto tiene una factura sin terminar. Si archiva el presupuesto, la factura sin terminar se elimina con él.",
+  "quoteSetAsideDraftKeep": "Conservar ambos",
+  "quoteSetAsideDraftDelete": "Eliminar y archivar",
+  "quoteKeptOpenDeposit": "Abrir la factura de anticipo",
+  "quoteKeptOpenService": "Abrir el servicio",
+  "quoteKeptShowDeliveries": "Ver las entregas"
 }

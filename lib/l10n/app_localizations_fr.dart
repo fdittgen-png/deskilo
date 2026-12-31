@@ -54022,6 +54022,15 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une prestation issue de ce devis est en cours ou terminée. Annulez d’abord la prestation ou facturez le devis.';
 
   @override
+  String get quoteKeptOpenDeposit => 'Ouvrir la facture d’acompte';
+
+  @override
+  String get quoteKeptOpenService => 'Ouvrir la prestation';
+
+  @override
+  String get quoteKeptShowDeliveries => 'Voir les livraisons';
+
+  @override
   String quoteLineComesTo(String line, String amount) {
     return '$line = $amount';
   }
@@ -54120,6 +54129,44 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get quoteSetAsideAction => 'Classer sans suite';
+
+  @override
+  String quoteSetAsideBecause(String reason) {
+    return 'Motif : $reason';
+  }
+
+  @override
+  String get quoteSetAsideDraftBody =>
+      'Ce devis a une facture inachevée. Si vous classez le devis sans suite, la facture inachevée est supprimée avec lui.';
+
+  @override
+  String get quoteSetAsideDraftDelete => 'Supprimer et classer';
+
+  @override
+  String get quoteSetAsideDraftKeep => 'Garder les deux';
+
+  @override
+  String get quoteSetAsideDraftTitle =>
+      'Supprimer aussi la facture inachevée ?';
+
+  @override
+  String get quoteSetAsideIntro =>
+      'Le client a accepté ce devis, mais il n’aura pas de suite. Il ne donnera alors ni commande ni facture. Cette action est définitive.';
+
+  @override
+  String quoteSetAsideOn(String date) {
+    return 'Classé sans suite le $date';
+  }
+
+  @override
+  String get quoteSetAsideReason => 'Motif';
+
+  @override
+  String get quoteSetAsideReasonNeeded =>
+      'Indiquez le motif, en 500 caractères au plus.';
+
+  @override
   String get quoteSourceEmail => 'Par e-mail';
 
   @override
@@ -54156,6 +54203,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get quoteStatusSent => 'Envoyé';
+
+  @override
+  String get quoteStatusSetAside => 'Classé sans suite';
 
   @override
   String get quoteTotal => 'Total';

@@ -35,3 +35,18 @@ class QuoteDecision {
   /// Whether a person of the business recorded the answer; false when the linked customer gave it itself.
   final bool recordedByIssuer;
 }
+
+/// When and why the business set an accepted quote aside: nothing comes of it any more.
+@immutable
+class QuoteSetAside {
+  const QuoteSetAside({required this.at, required this.reason});
+
+  /// Reads the `set_aside` of a quote as the server answers it.
+  factory QuoteSetAside.fromJson(JsonReader r) =>
+      QuoteSetAside(at: DateTime.parse(r.string('at')), reason: r.string('reason'));
+
+  final DateTime at;
+
+  /// The words of the business.
+  final String reason;
+}

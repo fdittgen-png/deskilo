@@ -31,7 +31,8 @@ String _statusLabel(AppLocalizations l10n, CustomerQuote q) {
     QuoteStatus.sent => l10n.quoteStatusSent,
     QuoteStatus.accepted => l10n.quoteStatusAccepted,
     QuoteStatus.declined => l10n.quoteStatusDeclined,
-    QuoteStatus.cancelled => l10n.quoteStatusCancelled,
+    // the customer had accepted it: that is not a sent quote the business took back
+    QuoteStatus.cancelled => q.setAside == null ? l10n.quoteStatusCancelled : l10n.quoteStatusSetAside,
     QuoteStatus.converted => l10n.quoteStatusConverted,
   };
 }

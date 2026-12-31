@@ -39,7 +39,7 @@ enum QuoteRefusalKind {
 }
 
 class QuoteRefusal implements TypedRefusal {
-  const QuoteRefusal(this.kind, {this.missing = const [], this.detail = '', this.kept});
+  const QuoteRefusal(this.kind, {this.missing = const [], this.detail = '', this.kept, this.keptId});
 
   final QuoteRefusalKind kind;
 
@@ -49,6 +49,9 @@ class QuoteRefusal implements TypedRefusal {
 
   /// What keeps the quote from being set aside, for [QuoteRefusalKind.kept]; null when this app does not know it.
   final QuoteKeptBy? kept;
+
+  /// The order, invoice, delivery or service [kept] speaks of; null where there is no page to open.
+  final String? keptId;
 
   /// The facts the server named (`valid_until`, `line_1_quantity`...), if any.
   final List<String> missing;

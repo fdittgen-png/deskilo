@@ -16,6 +16,7 @@ import 'quotes/demo_quote_decisions.dart';
 import 'quotes/demo_quote_deposits.dart';
 import 'quotes/demo_quote_drafting.dart';
 import 'quotes/demo_quote_seeds.dart';
+import 'quotes/demo_quote_set_aside.dart';
 import 'quotes/demo_quotes_domain.dart';
 
 class FakeCustomerQuoteRepository extends DemoQuoteBook
@@ -35,6 +36,12 @@ class FakeCustomerQuoteRepository extends DemoQuoteBook
 
   /// The deposits of these quotes, asked and issued through the space's money.
   late final deposits = DemoQuoteDeposits(this);
+
+  late final _settingAside = DemoQuoteSettingAside(
+    this,
+    depositDraftOf: deposits.draftOf,
+    forgetDepositDraft: deposits.forgetDraft,
+  );
 
   /// #4623 SO2 -- what an order takes from the accepted quote [quoteId]: null unless it is accepted and not invoiced.
   DemoQuoteForOrder? forOrder(String workspaceId, String quoteId) =>
@@ -236,6 +243,12 @@ class FakeCustomerQuoteRepository extends DemoQuoteBook
   Future<void> cancel(String workspaceId, String quoteId) async {
     check('cancel', write: true);
     _drafting.cancel(workspaceId, quoteId);
+  }
+
+  @override
+  Future<void> setAside(String workspaceId, String quoteId, {required String reason, required bool dropDrafts}) async {
+    check(dropDrafts ? 'setAside with drafts' : 'setAside', write: true);
+    await _settingAside.setAside(workspaceId, quoteId, reason, dropDrafts: dropDrafts);
   }
 
   @override

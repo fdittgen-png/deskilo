@@ -53442,6 +53442,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'A service from this quote is under way or done. Cancel the service first, or invoice the quote.';
 
   @override
+  String get quoteKeptOpenDeposit => 'Open the deposit invoice';
+
+  @override
+  String get quoteKeptOpenService => 'Open the service';
+
+  @override
+  String get quoteKeptShowDeliveries => 'See the deliveries';
+
+  @override
   String quoteLineComesTo(String line, String amount) {
     return '$line = $amount';
   }
@@ -53539,6 +53548,42 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get quoteSetAsideAction => 'Set aside';
+
+  @override
+  String quoteSetAsideBecause(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get quoteSetAsideDraftBody =>
+      'This quote has an unfinished invoice. If you set the quote aside, the unfinished invoice is deleted with it.';
+
+  @override
+  String get quoteSetAsideDraftDelete => 'Delete it and set aside';
+
+  @override
+  String get quoteSetAsideDraftKeep => 'Keep both';
+
+  @override
+  String get quoteSetAsideDraftTitle => 'Delete the unfinished invoice too?';
+
+  @override
+  String get quoteSetAsideIntro =>
+      'The customer accepted this quote, but nothing will come of it. It then becomes no order and no invoice. This cannot be undone.';
+
+  @override
+  String quoteSetAsideOn(String date) {
+    return 'Set aside on $date';
+  }
+
+  @override
+  String get quoteSetAsideReason => 'Reason';
+
+  @override
+  String get quoteSetAsideReasonNeeded => 'Say why, in at most 500 characters.';
+
+  @override
   String get quoteSourceEmail => 'By e-mail';
 
   @override
@@ -53575,6 +53620,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quoteStatusSent => 'Sent';
+
+  @override
+  String get quoteStatusSetAside => 'Set aside';
 
   @override
   String get quoteTotal => 'Total';

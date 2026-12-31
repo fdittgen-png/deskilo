@@ -39,6 +39,8 @@ Future<T> asQuoteRefusal<T>(
     };
     if (kind == null) rethrow;
     final detail = e.details?.toString() ?? '';
+    final facts = kind == QuoteRefusalKind.kept ? refusalFacts(e.details) : null;
+    final kept = QuoteKeptBy.of(facts?.stringOrNull('reason'));
     Error.throwWithStackTrace(
       QuoteRefusal(
         kind,
@@ -46,7 +48,11 @@ Future<T> asQuoteRefusal<T>(
             ? const []
             : detail.split(','),
         detail: kind == QuoteRefusalKind.needsReview ? detail : '',
-        kept: kind == QuoteRefusalKind.kept ? QuoteKeptBy.of(refusalFacts(e.details)?.stringOrNull('reason')) : null,
+        kept: kept,
+        keptId: switch (kept?.idKey) {
+          final key? => facts?.stringOrNull(key),
+          null => null,
+        },
       ),
       st,
     );

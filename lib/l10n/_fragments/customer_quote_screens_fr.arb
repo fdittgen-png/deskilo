@@ -56,5 +56,19 @@
   "quoteKeptByDelivery": "Des marchandises ont été livrées à partir de ce devis. Facturez-le ou reprenez d’abord les marchandises.",
   "quoteKeptByService": "Une prestation issue de ce devis est en cours ou terminée. Annulez d’abord la prestation ou facturez le devis.",
   "quoteKeptByPartnerOrder": "L’entreprise liée a encore une commande issue de ce devis. Elle doit d’abord l’annuler.",
-  "quoteKeptByDraft": "Ce devis a une facture inachevée. Elle serait supprimée avec lui."
+  "quoteKeptByDraft": "Ce devis a une facture inachevée. Elle serait supprimée avec lui.",
+  "quoteStatusSetAside": "Classé sans suite",
+  "quoteSetAsideAction": "Classer sans suite",
+  "quoteSetAsideIntro": "Le client a accepté ce devis, mais il n’aura pas de suite. Il ne donnera alors ni commande ni facture. Cette action est définitive.",
+  "quoteSetAsideReason": "Motif",
+  "quoteSetAsideReasonNeeded": "Indiquez le motif, en 500 caractères au plus.",
+  "quoteSetAsideOn": "Classé sans suite le {date}",
+  "quoteSetAsideBecause": "Motif : {reason}",
+  "quoteSetAsideDraftTitle": "Supprimer aussi la facture inachevée ?",
+  "quoteSetAsideDraftBody": "Ce devis a une facture inachevée. Si vous classez le devis sans suite, la facture inachevée est supprimée avec lui.",
+  "quoteSetAsideDraftKeep": "Garder les deux",
+  "quoteSetAsideDraftDelete": "Supprimer et classer",
+  "quoteKeptOpenDeposit": "Ouvrir la facture d’acompte",
+  "quoteKeptOpenService": "Ouvrir la prestation",
+  "quoteKeptShowDeliveries": "Voir les livraisons"
 }

@@ -81451,6 +81451,24 @@ abstract class AppLocalizations {
   /// **'A service from this quote is under way or done. Cancel the service first, or invoice the quote.'**
   String get quoteKeptByService;
 
+  /// Button to the invoice of a deposit that keeps a quote from being set aside. No placeholders.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the deposit invoice'**
+  String get quoteKeptOpenDeposit;
+
+  /// Button to the service that keeps a quote from being set aside. No placeholders.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the service'**
+  String get quoteKeptOpenService;
+
+  /// Button to the deliveries that keep a quote from being set aside. No placeholders.
+  ///
+  /// In en, this message translates to:
+  /// **'See the deliveries'**
+  String get quoteKeptShowDeliveries;
+
   /// #4817 the editor: one line as entered and what it comes to before VAT (the amount arrives formatted)
   ///
   /// In en, this message translates to:
@@ -81595,6 +81613,66 @@ abstract class AppLocalizations {
   /// **'Sent as {reference}. This revision never changes.'**
   String quoteSentAs(String reference);
 
+  /// Button and form title: sets an accepted quote aside, because nothing will come of it. No placeholders.
+  ///
+  /// In en, this message translates to:
+  /// **'Set aside'**
+  String get quoteSetAsideAction;
+
+  /// On the page of a quote: why it was set aside. {reason}: the words the business typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String quoteSetAsideBecause(String reason);
+
+  /// The question whether the unfinished invoice of a quote is deleted with it. No placeholders.
+  ///
+  /// In en, this message translates to:
+  /// **'This quote has an unfinished invoice. If you set the quote aside, the unfinished invoice is deleted with it.'**
+  String get quoteSetAsideDraftBody;
+
+  /// Answers yes: the unfinished invoice is deleted and the quote set aside. No placeholders.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete it and set aside'**
+  String get quoteSetAsideDraftDelete;
+
+  /// Answers no: the quote and its unfinished invoice stay. No placeholders.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep both'**
+  String get quoteSetAsideDraftKeep;
+
+  /// Title of the question whether the unfinished invoice of a quote is deleted with it. No placeholders.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the unfinished invoice too?'**
+  String get quoteSetAsideDraftTitle;
+
+  /// Explains above the form what setting an accepted quote aside does. No placeholders.
+  ///
+  /// In en, this message translates to:
+  /// **'The customer accepted this quote, but nothing will come of it. It then becomes no order and no invoice. This cannot be undone.'**
+  String get quoteSetAsideIntro;
+
+  /// On the page of a quote: when it was set aside. {date}: the day.
+  ///
+  /// In en, this message translates to:
+  /// **'Set aside on {date}'**
+  String quoteSetAsideOn(String date);
+
+  /// Label of the field for the reason a quote is set aside. No placeholders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get quoteSetAsideReason;
+
+  /// Shown under the reason when it is empty or longer than 500 characters. No placeholders.
+  ///
+  /// In en, this message translates to:
+  /// **'Say why, in at most 500 characters.'**
+  String get quoteSetAsideReasonNeeded;
+
   /// customer quotes: the answer and the conversion (#4166)
   ///
   /// In en, this message translates to:
@@ -81666,6 +81744,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sent'**
   String get quoteStatusSent;
+
+  /// The state of an accepted quote the business set aside, in lists and on its page. No placeholders.
+  ///
+  /// In en, this message translates to:
+  /// **'Set aside'**
+  String get quoteStatusSetAside;
 
   /// customer quotes: the quotes list, editor and detail (#4166)
   ///

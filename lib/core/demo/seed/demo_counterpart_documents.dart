@@ -111,6 +111,12 @@ class DemoSharedDocuments implements SharedOrderDocuments {
   PurchaseOrder? _purchase(SharedOrderRow row) =>
       _purchases(row).orders.byId(row.documents[CounterpartKind.purchaseOrder]);
 
+  /// Whether the buyer of [row] has an order from it that it did not cancel.
+  bool buyerHoldsOrder(SharedOrderRow row) => switch (_purchase(row)?.state) {
+    null || PurchaseOrderState.cancelled => false,
+    _ => true,
+  };
+
   /// The currency [order] is in: its own, or the seller's.
   String _currencyOf(SharedOrderRow row, CustomerOrder order) =>
       order.current?.header.currency ?? demoBusiness(_fixture, row.seller).currencyCode;

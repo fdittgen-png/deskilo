@@ -193,6 +193,8 @@ class CustomerQuote {
     required this.invoiceId,
     this.order,
     this.deposit,
+    this.setAside,
+    this.serverSetsAside = false,
   });
 
   factory CustomerQuote.fromJson(Object? raw) {
@@ -221,6 +223,11 @@ class CustomerQuote {
         null => null,
       },
       deposit: QuoteDeposit.maybeFromJson(r.objectOrNull('deposit')),
+      setAside: switch (r.objectOrNull('set_aside')) {
+        final aside? => QuoteSetAside.fromJson(aside),
+        null => null,
+      },
+      serverSetsAside: r.json.containsKey('set_aside'),
     );
   }
 
@@ -246,6 +253,15 @@ class CustomerQuote {
 
   /// The deposit that stands on it: its invoice is neither void nor credited in full.
   final QuoteDeposit? deposit;
+
+  /// When and why the business set it aside; null for every other quote.
+  final QuoteSetAside? setAside;
+
+  /// Whether the server can set a quote aside: an older one never names it.
+  final bool serverSetsAside;
+
+  /// Whether the page offers to set it aside. What was made from it is no reason to hide that: the refusal says it.
+  bool get canBeSetAside => serverSetsAside && status == QuoteStatus.accepted;
 
   /// Whether the quote is invoiced from its order: it has one that was not cancelled.
   bool get invoicedFromOrder => order != null && !order!.cancelled;
@@ -427,6 +443,10 @@ abstract interface class CustomerQuoteRepository {
   });
 
   Future<void> cancel(String workspaceId, String quoteId);
+
+  /// Sets an accepted quote aside for [reason]. [dropDrafts] deletes its unfinished invoice with it, which the person was
+  /// asked for. The same request again changes nothing.
+  Future<void> setAside(String workspaceId, String quoteId, {required String reason, required bool dropDrafts});
 
   /// Discards a working draft that was never sent.
   Future<void> discardDraft(String workspaceId, String quoteId);

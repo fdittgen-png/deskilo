@@ -56,5 +56,19 @@
   "quoteKeptByDelivery": "Con questo preventivo sono state consegnate merci. Fatturalo o riprendi prima le merci.",
   "quoteKeptByService": "Un servizio di questo preventivo è in corso o concluso. Annulla prima il servizio o fattura il preventivo.",
   "quoteKeptByPartnerOrder": "L’azienda collegata ha ancora un ordine da questo preventivo. Deve prima annullarlo.",
-  "quoteKeptByDraft": "Questo preventivo ha una fattura non finita. Verrebbe eliminata con esso."
+  "quoteKeptByDraft": "Questo preventivo ha una fattura non finita. Verrebbe eliminata con esso.",
+  "quoteStatusSetAside": "Accantonato",
+  "quoteSetAsideAction": "Accantona",
+  "quoteSetAsideIntro": "Il cliente ha accettato questo preventivo, ma non avrà seguito. Non diventerà né ordine né fattura. L’operazione non si può annullare.",
+  "quoteSetAsideReason": "Motivo",
+  "quoteSetAsideReasonNeeded": "Indicate il motivo, in 500 caratteri al massimo.",
+  "quoteSetAsideOn": "Accantonato il {date}",
+  "quoteSetAsideBecause": "Motivo: {reason}",
+  "quoteSetAsideDraftTitle": "Eliminare anche la fattura non finita?",
+  "quoteSetAsideDraftBody": "Questo preventivo ha una fattura non finita. Se accantonate il preventivo, la fattura non finita viene eliminata con esso.",
+  "quoteSetAsideDraftKeep": "Tieni entrambi",
+  "quoteSetAsideDraftDelete": "Elimina e accantona",
+  "quoteKeptOpenDeposit": "Apri la fattura d’acconto",
+  "quoteKeptOpenService": "Apri il servizio",
+  "quoteKeptShowDeliveries": "Vedi le consegne"
 }

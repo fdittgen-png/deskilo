@@ -19,11 +19,12 @@ void main() {
         () async => throw PostgrestException(
           message: 'kept',
           code: DkCode.dkq26,
-          details: '{"reason": "${kept.wire}", "number": "R-1"}',
+          details: '{"reason": "${kept.wire}", "number": "R-1"${kept.idKey == null ? '' : ', "${kept.idKey}": "x-1"'}}',
         ),
       ).then<QuoteRefusal?>((_) => null, onError: (Object e) => e as QuoteRefusal);
       expect(refusal!.kind, QuoteRefusalKind.kept);
       expect(refusal.missing, isEmpty);
+      expect(refusal.keptId, kept.idKey == null ? null : 'x-1', reason: 'the page to open for ${kept.wire}');
       said.add(quoteRefusalText(l10n, refusal));
     }
     expect(said, hasLength(QuoteKeptBy.values.length));

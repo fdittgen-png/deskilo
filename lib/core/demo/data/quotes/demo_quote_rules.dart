@@ -81,6 +81,10 @@ CustomerQuote demoQuoteView(
       },
       null => null,
     },
+    'set_aside': switch (q.setAside) {
+      final aside? => {'at': aside.at.toIso8601String(), 'reason': aside.reason},
+      null => null,
+    },
     'conversion': q.invoiceId == null ? null : {'invoice_id': q.invoiceId},
   });
 }

@@ -53963,6 +53963,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Leistung aus diesem Angebot läuft oder ist erbracht. Zuerst die Leistung stornieren oder das Angebot abrechnen.';
 
   @override
+  String get quoteKeptOpenDeposit => 'Anzahlungsrechnung öffnen';
+
+  @override
+  String get quoteKeptOpenService => 'Leistung öffnen';
+
+  @override
+  String get quoteKeptShowDeliveries => 'Lieferungen ansehen';
+
+  @override
   String quoteLineComesTo(String line, String amount) {
     return '$line = $amount';
   }
@@ -54061,6 +54070,43 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get quoteSetAsideAction => 'Zurücklegen';
+
+  @override
+  String quoteSetAsideBecause(String reason) {
+    return 'Grund: $reason';
+  }
+
+  @override
+  String get quoteSetAsideDraftBody =>
+      'Zu diesem Angebot gibt es eine unfertige Rechnung. Wenn ihr das Angebot zurücklegt, wird die unfertige Rechnung mit gelöscht.';
+
+  @override
+  String get quoteSetAsideDraftDelete => 'Löschen und zurücklegen';
+
+  @override
+  String get quoteSetAsideDraftKeep => 'Beides behalten';
+
+  @override
+  String get quoteSetAsideDraftTitle => 'Auch die unfertige Rechnung löschen?';
+
+  @override
+  String get quoteSetAsideIntro =>
+      'Der Kunde hat dieses Angebot angenommen, aber es wird nichts daraus. Es wird dann weder Auftrag noch Rechnung. Das lässt sich nicht rückgängig machen.';
+
+  @override
+  String quoteSetAsideOn(String date) {
+    return 'Zurückgelegt am $date';
+  }
+
+  @override
+  String get quoteSetAsideReason => 'Grund';
+
+  @override
+  String get quoteSetAsideReasonNeeded =>
+      'Nennt den Grund, mit höchstens 500 Zeichen.';
+
+  @override
   String get quoteSourceEmail => 'Per E-Mail';
 
   @override
@@ -54097,6 +54143,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get quoteStatusSent => 'Gesendet';
+
+  @override
+  String get quoteStatusSetAside => 'Zurückgelegt';
 
   @override
   String get quoteTotal => 'Gesamt';

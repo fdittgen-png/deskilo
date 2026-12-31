@@ -6,8 +6,10 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/codes/dk_code.dart';
 import '../domain/customer_quote.dart';
 import 'quote_refusals.dart';
+import 'refusal_facts.dart';
 import 'supabase_standalone_invoice_commands.dart' show setDocumentPaymentTermsRpc;
 
 class SupabaseCustomerQuoteRepository implements CustomerQuoteRepository {
@@ -186,6 +188,26 @@ class SupabaseCustomerQuoteRepository implements CustomerQuoteRepository {
         'cancel_customer_quote_v1',
         params: {'p_workspace_id': workspaceId, 'p_quote_id': quoteId},
       ),
+    );
+  }
+
+  @override
+  Future<void> setAside(String workspaceId, String quoteId, {required String reason, required bool dropDrafts}) async {
+    await asQuoteRefusal(
+      () => _client.rpc<Object?>(
+        'set_aside_customer_quote_v1',
+        params: {
+          'p_workspace_id': workspaceId,
+          'p_quote_id': quoteId,
+          'p_reason': reason,
+          'p_drop_drafts': dropDrafts,
+        },
+      ),
+      // the refusal of a reason names its field in an object, not in the list of missing parts of a quote
+      own: (code, details) => switch (code == DkCode.dkq06 ? refusalFacts(details)?.stringOrNull('field') : null) {
+        final field? => QuoteRefusal(QuoteRefusalKind.incomplete, missing: [field]),
+        null => null,
+      },
     );
   }
 

@@ -53785,6 +53785,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un servicio de este presupuesto está en curso o terminado. Cancela primero el servicio o factura el presupuesto.';
 
   @override
+  String get quoteKeptOpenDeposit => 'Abrir la factura de anticipo';
+
+  @override
+  String get quoteKeptOpenService => 'Abrir el servicio';
+
+  @override
+  String get quoteKeptShowDeliveries => 'Ver las entregas';
+
+  @override
   String quoteLineComesTo(String line, String amount) {
     return '$line = $amount';
   }
@@ -53883,6 +53892,44 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get quoteSetAsideAction => 'Archivar';
+
+  @override
+  String quoteSetAsideBecause(String reason) {
+    return 'Motivo: $reason';
+  }
+
+  @override
+  String get quoteSetAsideDraftBody =>
+      'Este presupuesto tiene una factura sin terminar. Si archiva el presupuesto, la factura sin terminar se elimina con él.';
+
+  @override
+  String get quoteSetAsideDraftDelete => 'Eliminar y archivar';
+
+  @override
+  String get quoteSetAsideDraftKeep => 'Conservar ambos';
+
+  @override
+  String get quoteSetAsideDraftTitle =>
+      '¿Eliminar también la factura sin terminar?';
+
+  @override
+  String get quoteSetAsideIntro =>
+      'El cliente aceptó este presupuesto, pero no saldrá adelante. Ya no será pedido ni factura. No se puede deshacer.';
+
+  @override
+  String quoteSetAsideOn(String date) {
+    return 'Archivado el $date';
+  }
+
+  @override
+  String get quoteSetAsideReason => 'Motivo';
+
+  @override
+  String get quoteSetAsideReasonNeeded =>
+      'Indique el motivo, con 500 caracteres como máximo.';
+
+  @override
   String get quoteSourceEmail => 'Por correo electrónico';
 
   @override
@@ -53919,6 +53966,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get quoteStatusSent => 'Enviado';
+
+  @override
+  String get quoteStatusSetAside => 'Archivado';
 
   @override
   String get quoteTotal => 'Total';

@@ -132,6 +132,10 @@ class DemoQuoteBook {
   ({List<StandaloneLine> lines, List<Map<String, Object?>> frozen})? Function(String workspaceId, String quoteId)
   inForceOfQuote = (_, _) => null;
 
+  /// The goods, the service or the order of the linked business that stands from a quote, as the refusal that names it; unset
+  /// (the widget tests), nothing does.
+  Future<QuoteRefusal?> Function(String workspaceId, String quoteId) keptElsewhere = (_, _) async => null;
+
   /// What the deposit that stands on [quoteId] says, from the space's money; null without one.
   Map<String, Object?>? depositOf(String? quoteId) => switch (invoicing) {
     final DemoStandaloneInvoiceCommands commands => commands.deposits.say(quoteId),

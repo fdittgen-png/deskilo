@@ -46,6 +46,7 @@ import '../quotes/quote_decision_sheet.dart';
 import '../quotes/quote_deposit_sheet.dart';
 import '../quotes/quote_page_content.dart';
 import '../quotes/quote_send_question.dart';
+import '../quotes/quote_set_aside_sheet.dart';
 import '../quotes/quote_text.dart';
 import '../standalone/line_asks.dart';
 import '../widgets/linked_business_write.dart';
@@ -66,6 +67,29 @@ class CustomerQuoteScreen extends ConsumerStatefulWidget {
 class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
   bool _busy = false;
   String? _said;
+
+  /// The page's own scrolling and its deliveries, for the way from a refusal to them.
+  final _scroll = ScrollController();
+  final _deliveries = GlobalKey();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  /// Brings the deliveries of the quote into view. The list builds its cards only near the window, so it goes on a window at
+  /// a time until they are there.
+  Future<void> _showDeliveries() async {
+    while (mounted && _deliveries.currentContext == null && _scroll.hasClients) {
+      final at = _scroll.position;
+      if (at.pixels >= at.maxScrollExtent) return;
+      _scroll.jumpTo((at.pixels + at.viewportDimension).clamp(0, at.maxScrollExtent));
+      await WidgetsBinding.instance.endOfFrame;
+    }
+    final section = _deliveries.currentContext;
+    if (section != null && section.mounted) await Scrollable.ensureVisible(section);
+  }
 
   /// The facts the last refusal named; the business's own can be entered from here.
   List<String> _missing = const [];
@@ -185,7 +209,7 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
   }
 
   /// The corrections of the quote, behind More: a first draft is discarded,
-  /// a sent quote is amended (another revision, opened in the editor) or cancelled. Nothing, not even the heading, when
+  /// a sent quote is amended (another revision, opened in the editor) or cancelled, an accepted one is set aside. Nothing, not even the heading, when
   /// there is nothing to correct.
   List<PageMoreEntry> _corrections(String workspaceId, CustomerQuote quote) {
     final l10n = context.l10n;
@@ -213,6 +237,17 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
           onSelected: () => unawaited(_run(workspaceId, (c) => c.cancel(workspaceId, quote.id))),
         ),
       ],
+      if (quote.canBeSetAside)
+        PageMoreEntry(
+          key: const ValueKey('quote-set-aside'),
+          label: l10n.quoteSetAsideAction,
+          onSelected: () => unawaited(showQuoteSetAside(
+            context,
+            workspaceId: workspaceId,
+            quoteId: quote.id,
+            showDeliveries: () => unawaited(_showDeliveries()),
+          )),
+        ),
     ];
     if (entries.isEmpty) return entries;
     return [
@@ -354,6 +389,8 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
               said: _said,
               missing: _missing,
               asksForPart: _asksForPart,
+              scroll: _scroll,
+              deliveriesKey: _deliveries,
               // entered: the refusal no longer holds, and the quote can be sent again
               onFilled: () {
                 if (!mounted) return;
