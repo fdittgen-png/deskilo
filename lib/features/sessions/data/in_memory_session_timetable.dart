@@ -226,12 +226,12 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
       leaders: leadersOfEntry(entry),
       capacity: entry.capacity,
       maxLeaders: maxLeaders(workspaceId),
-      date: on == null ? null : dateLeadersOf(entry, _dates[entryId]?[on], booked: _placesTaken(entryId, on)),
+      date: on == null ? null : dateLeadersOf(entry, _dates[entryId]?[on], booked: placesTaken(entryId, on)),
     );
   }
 
   /// How many places of [date] are taken.
-  int _placesTaken(String entryId, DateTime date) =>
+  int placesTaken(String entryId, DateTime date) =>
       (booked[entryId] ?? const <DateTime>{}).contains(date) ? placesBooked?.call(entryId, date) ?? 1 : 0;
 
   @override
@@ -456,7 +456,7 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
       );
     }
     // the places of a date are never fewer than those taken; a date called off has none
-    final taken = _placesTaken(entryId, recurrenceDate);
+    final taken = placesTaken(entryId, recurrenceDate);
     if (kept is! DateCancelled && (kept?.own?.capacity ?? entry.capacity) < taken) {
       throw leaderRefused(SessionLeaderRefusal(SessionLeaderRefusalReason.placesBooked, taken));
     }

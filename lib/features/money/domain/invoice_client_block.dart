@@ -6,6 +6,10 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../profile/domain/personal_info.dart';
 
+/// The name an invoice prints for a customer: the company, else the first name and the LAST NAME in capitals.
+String nameOnInvoice({required String firstName, required String lastName, required String company}) =>
+    PersonalInfo(firstName: firstName, lastName: lastName, company: company).fullName;
+
 /// The client's postal block as the document prints it — one line per
 /// element, the same renderer as the profile form and the SQL twin
 /// (#886) — from the frozen buyer party (0069) or the flat snapshot on

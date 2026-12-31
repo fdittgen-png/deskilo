@@ -14,7 +14,7 @@ import 'project_walk_kit.dart';
 const _customer = 'Lindner Beratung';
 
 /// A customer who is a private person.
-const _private = 'Chiara Bernard';
+const _private = 'Chiara BERNARD';
 
 /// Files the project [title] that supplies [supply], sells [work] on it for 1,000 and has its draft checked. The work is for
 /// [customer], on a building in [country] where that is another one than at home; such a draft is asked about first, so it is

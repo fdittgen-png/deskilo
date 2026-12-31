@@ -385,7 +385,7 @@ void main() {
     await _open(tester, const Size(390, 844), record: 'c-2');
     expect(
       tester.widget<Text>(_key('billing-customer-title')).data,
-      'Mara Weiss',
+      'Mara WEISS',
     );
     expect(_key('billing-customer-close'), findsNothing);
     expect(_key('billing-customer-row-c-2'), findsNothing);
