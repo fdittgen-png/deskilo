@@ -83,7 +83,7 @@ List<String> seamViolations(String path, String source) {
 void main() {
   test('nothing in the first download imports the Demo directly', () {
     final found = <String>[];
-    for (final file in handWrittenDartFiles('lib')) {
+    for (final file in appAndPackageFiles()) {
       final path = file.path.replaceAll(r'\', '/');
       found.addAll(seamViolations(path, file.readAsStringSync()));
     }

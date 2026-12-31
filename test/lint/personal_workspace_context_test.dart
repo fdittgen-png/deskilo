@@ -107,7 +107,7 @@ const _budget = 0;
 bool _names(String line) => line.contains(_singleton);
 
 void main() {
-  final files = handWrittenDartFiles('lib').toList();
+  final files = appAndPackageFiles().toList();
 
   test('migrated consumers do not name the process-wide client', () {
     expect(staleEntries(_clean), isEmpty, reason: 'a moved or deleted consumer leaves the list (#4746)');

@@ -176,7 +176,7 @@ Do not run the whole preflight by default; the project skill defines the affecte
 
 | Layer | Where | Notes |
 |---|---|---|
-| Unit | `test/core`, `test/features/*/domain`, `test/property` | pure Dart, fakes over mocks; `mocktail` only for widget callbacks |
+| Unit | `test/core`, `test/features/*/domain`, `test/property` | pure Dart, fakes over mocks |
 | Widget | `test/features`, `test/app`, `test/a11y` | whole `DeskiloApp` under `ProviderScope(overrides: standardTestOverrides(...))`; structural assertions, no golden images; fakes live in `test/helpers/` |
 | Lint ratchets | `test/lint` | strings, layering, dead code, public surface, registries, workflow names, drift. A ratchet counts the thing, so a partial win shows |
 | pgTAP | `supabase/tests/database` | RLS, definer guards, triggers, invariants, proved in the database |

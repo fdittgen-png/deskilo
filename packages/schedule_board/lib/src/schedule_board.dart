@@ -67,6 +67,7 @@ class ScheduleBoard<T> extends StatefulWidget {
 
 class _ScheduleBoardState<T> extends State<ScheduleBoard<T>> {
   /// Under this width a board is a phone's: a strip of days above it, a month of dots with the day's list below.
+  // content-fit: seven columns of a week side by side, each with its name
   static const double _narrow = 600;
 
   /// The width a place needs to stand as a column beside others instead of as a row.

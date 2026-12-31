@@ -18,6 +18,7 @@
 // nothing. Those are the exemptions below, each with its reason.
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../tool/lib_roots.dart';
 import 'lint_sources.dart';
 
 /// Where a day-Duration is measuring a span rather than naming a date.
@@ -31,13 +32,17 @@ const Map<String, String> _exempt = {
       'the half-open end of a period query',
   'lib/features/money/domain/report_data_letters.dart':
       'weekday NAMES from a Monday — the labels, not a date',
+  'packages/deskilo_task_recording/lib/task_recording.dart':
+      'how long a recording is kept — a window, not a date',
+  'packages/schedule_board/lib/src/surface.dart':
+      'whether an item is as long as a day — a length, not a date',
 };
 
 void main() {
   test('no printed or chased date is built from a day-Duration', () {
     final offenders = <String>[];
     for (final file in handWrittenDartFilesIn(
-      ['lib/features/money', 'lib/features/workspace/domain'],
+      ['lib/features/money', 'lib/features/workspace/domain', ...packageLibRoots()],
     )) {
       if (_exempt.containsKey(file.path)) continue;
       final lines = file.readAsLinesSync();

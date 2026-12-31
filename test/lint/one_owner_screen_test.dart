@@ -23,7 +23,7 @@ const _owners = {
 void main() {
   test('only the two editors save payment instructions', () {
     final users = <String>[];
-    for (final f in handWrittenDartFiles('lib')) {
+    for (final f in appAndPackageFiles()) {
       final path = f.path.replaceAll(r'\', '/');
       if (_owners.contains(path)) continue;
       if (f.readAsStringSync().contains('savePaymentInstructionsProvider')) {

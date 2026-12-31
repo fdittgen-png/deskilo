@@ -91,7 +91,7 @@ void main() {
       ...raisedIn(f.readAsStringSync()),
   };
   final read = <String>{
-    for (final f in handWrittenDartFiles('lib'))
+    for (final f in appAndPackageFiles())
       // the generated constants file names every code: it is no reader (#4417)
       if (!f.path.endsWith('lib/core/codes/dk_code.dart'))
         ...readIn(f.readAsStringSync()),

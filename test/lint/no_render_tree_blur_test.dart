@@ -21,7 +21,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'lint_sources.dart';
 
 /// Every hand-written Dart file under `lib/`.
-Iterable<File> _sources() => handWrittenDartFiles('lib');
+Iterable<File> _sources() => appAndPackageFiles();
 
 /// What the old mechanism was made of, and why each is refused.
 const Map<String, String> _retired = {

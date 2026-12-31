@@ -43,7 +43,7 @@ void main() {
   test('every help symbol names the object it sits beside', () {
     final naked = <String>[];
     var total = 0;
-    for (final file in handWrittenDartFiles('lib')) {
+    for (final file in appAndPackageFiles()) {
       // The widgets themselves declare the parameter; they are not sites.
       if (file.path.contains('lib/core/help/') ||
           file.path == 'lib/core/ui/help_row.dart') {

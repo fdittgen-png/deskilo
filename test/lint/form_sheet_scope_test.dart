@@ -106,7 +106,7 @@ int pageContextsInSheets(String source) => pageScopeInSheets(source).contexts;
 
 /// Every hand-written file outside the kit, counted once: path -> both counts.
 Map<String, ({int refs, int contexts})> _scan() => {
-  for (final f in handWrittenDartFiles('lib'))
+  for (final f in appAndPackageFiles())
     if (!f.path.startsWith('lib/core/ui/'))
       if (pageScopeInSheets(f.readAsStringSync()) case final n
           when n.refs + n.contexts > 0)
@@ -139,7 +139,7 @@ void main() {
 
   test('a class that keeps the page does not go through it while its task is open', () {
     final found = openTasksThroughThePage({
-      for (final f in handWrittenDartFiles('lib'))
+      for (final f in appAndPackageFiles())
         if (!f.path.startsWith('lib/core/ui/')) f.path: f.readAsStringSync(),
     });
     expect({for (final e in found.entries) if (!_keepsThePage.containsKey(e.key)) e.key: e.value}, isEmpty,

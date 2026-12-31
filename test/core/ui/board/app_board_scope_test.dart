@@ -63,6 +63,33 @@ void main() {
     expect(height(), greaterThanOrEqualTo(KitMetrics.minTarget));
   });
 
+  // #5858 -- the board opened Flutter's picker itself: twice for a double click, and with the week of the language.
+  testWidgets('a double click on the days of a board opens one date picker', (tester) async {
+    final controller = BoardController(anchor: Day.of(2026, 2, 3));
+    await pumpApp(
+      tester,
+      AppBoardScope(
+        zone: const UtcZone(),
+        child: Align(alignment: Alignment.topCenter, child: BoardToolbar<String>(controller: controller)),
+      ),
+      size: _desk,
+      overrides: standardTestOverrides(),
+    );
+    final days = tester.widget<TextButton>(
+      find.ancestor(of: find.textContaining('2026'), matching: find.byType(TextButton)).first,
+    );
+    days.onPressed!();
+    days.onPressed!();
+    await tester.pumpAndSettle();
+    expect(find.byType(DatePickerDialog), findsOneWidget);
+
+    await tester.tap(find.text('20'));
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(find.byType(DatePickerDialog), findsNothing);
+    expect(controller.anchor, Day.of(2026, 2, 20));
+  });
+
   testWidgets('a phone is touched before anything touched it', (tester) async {
     final height = await _pump(tester, _phone, compact: true);
     expect(height(), greaterThanOrEqualTo(KitMetrics.minTarget));

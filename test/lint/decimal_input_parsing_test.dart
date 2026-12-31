@@ -10,7 +10,7 @@ import 'lint_sources.dart';
 
 void main() {
   test('no screen or application file parses a typed decimal by hand', () {
-    final files = handWrittenDartFiles('lib').where(
+    final files = appAndPackageFiles().where(
       (f) => RegExp(r'^lib/features/[^/]+/(presentation|application)/')
           .hasMatch(f.path),
     );
@@ -32,7 +32,7 @@ void main() {
   // digits and a dot be typed (a comma keyboard cannot type its decimal at all).
   test('no screen, application or domain file reads a decimal comma by hand', () {
     // a domain parser of what a person typed (a rate, a factor) is in scope too
-    final files = handWrittenDartFiles('lib').where(
+    final files = appAndPackageFiles().where(
       (f) =>
           RegExp(r'^lib/features/[^/]+/(presentation|application|domain)/')
               .hasMatch(f.path),
@@ -57,7 +57,7 @@ void main() {
 
   test('the old amount parser is gone', () {
     final hits = scanLines(
-      handWrittenDartFiles('lib'),
+      appAndPackageFiles(),
       (line) => line.contains('parseCentsInput'),
     );
     expect(hits, isEmpty, reason: hits.join('\n'));

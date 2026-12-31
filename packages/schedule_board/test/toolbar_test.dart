@@ -157,6 +157,37 @@ void main() {
     expect(controller.period, BoardPeriod.month);
   });
 
+  testWidgets('a tap on the days asks the host for one, and goes there', (tester) async {
+    final controller = week(), asked = <Day>[];
+    Day? answer;
+    await pumpBoard(
+      tester,
+      _line(controller),
+      size: const Size(1200, 400),
+      pickDay: (context, from) async {
+        asked.add(from);
+        return answer;
+      },
+    );
+    Future<void> tapDays(String name) async {
+      await tester.tap(find.widgetWithText(TextButton, name));
+      await tester.pump();
+    }
+
+    await tapDays('Feb 2 –\nFeb 8, 2026');
+    expect(asked, [tuesday]);
+    expect(controller.anchor, tuesday, reason: 'no day was chosen');
+    answer = Day.of(2026, 5, 20);
+    await tapDays('Feb 2 –\nFeb 8, 2026');
+    expect(controller.anchor, answer);
+  });
+
+  testWidgets('a host without a way to pick a day has days that are read and not pressed', (tester) async {
+    await pumpBoard(tester, _line(week()), size: const Size(1200, 400), pickDay: null);
+    expect(find.text('Feb 2 –\nFeb 8, 2026'), findsOneWidget);
+    expect(find.widgetWithText(TextButton, 'Feb 2 –\nFeb 8, 2026'), findsNothing);
+  });
+
   testWidgets('a week that stands for every week offers no other days', (tester) async {
     final controller = BoardController.everyWeek();
     await pumpBoard(tester, _line(controller), size: const Size(1200, 400));

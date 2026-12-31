@@ -14,6 +14,8 @@
 
 import 'dart:io';
 
+import '../../tool/lib_roots.dart';
+
 /// True for files produced by codegen — never hand-edited, never linted.
 bool isGenerated(String path) =>
     path.replaceAll('\\', '/').contains('/.dart_tool/') ||
@@ -31,6 +33,12 @@ Iterable<File> handWrittenDartFiles(String root) =>
 
 Iterable<File> handWrittenDartFilesIn(List<String> roots) =>
     roots.expand(handWrittenDartFiles);
+
+/// #5858 -- every hand-written `.dart` file of the app: `lib/` and the `lib/`
+/// of each package under `packages/`. What a rule of the project reads; one
+/// that reads `lib/` alone says why in `rules_read_packages_test.dart`.
+Iterable<File> appAndPackageFiles() =>
+    handWrittenDartFilesIn(['lib', ...packageLibRoots()]);
 
 /// The `.sql` files directly under [root] (migrations, database tests),
 /// sorted by path so a lint reads them in numbered order. [recursive]

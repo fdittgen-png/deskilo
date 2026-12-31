@@ -39,7 +39,7 @@ WaysOutSources _repository() {
       ).allMatches(database['scheduled_jobs'] ?? ''))
         m.group(1)!,
     },
-    appFiles: {for (final f in handWrittenDartFiles('lib')) f.path},
+    appFiles: {for (final f in appAndPackageFiles()) f.path},
   );
 }
 

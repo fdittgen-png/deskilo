@@ -26,11 +26,13 @@ import 'dart:io';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../tool/lib_roots.dart';
 import 'lint_sources.dart';
 
 /// The roots whose text files are read, with the extensions read in each.
-const _textRoots = <(String, List<String>)>[
+final _textRoots = <(String, List<String>)>[
   ('lib', ['.dart']),
+  for (final root in packageLibRoots()) (root, ['.dart']),
   ('tool', ['.dart', '.mjs', '.js']),
   ('web', ['.js', '.mjs', '.html']),
   ('supabase/functions', ['.ts']),

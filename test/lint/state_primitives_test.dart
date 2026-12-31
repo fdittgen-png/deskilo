@@ -59,7 +59,7 @@ void main() {
     // above would read as progress. Counting both sides makes that
     // visible.
     var primitives = 0;
-    for (final file in handWrittenDartFiles('lib')) {
+    for (final file in appAndPackageFiles()) {
       final source = file.readAsStringSync();
       for (final primitive in _primitives) {
         primitives += primitive.allMatches(source).length;

@@ -9,7 +9,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'literal_ratchet.dart';
+import 'lint_sources.dart';
 
 /// The text fields a lock can sit on.
 const _fields = {
@@ -58,8 +58,7 @@ List<(int, bool)> locksIn(String text) => [
 
 void main() {
   final found = [
-    for (final f in filesUnder(['lib']))
-      if (!f.path.endsWith('.g.dart'))
+    for (final f in appAndPackageFiles())
         for (final (line, why) in locksIn(File(f.path).readAsStringSync()))
           (f.path, line, why),
   ];
