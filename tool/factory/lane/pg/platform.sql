@@ -60,6 +60,10 @@ alter table storage.buckets enable row level security; alter table storage.objec
 create function storage.foldername(name text) returns text[] language plpgsql immutable as $f$ declare _parts text[]; begin select string_to_array(name, '/') into _parts; return _parts[1:array_length(_parts, 1) - 1]; end $f$;
 create function storage.filename(name text) returns text language plpgsql as $f$ declare _parts text[]; begin select string_to_array(name, '/') into _parts; return _parts[array_length(_parts, 1)]; end $f$;
 create function storage.extension(name text) returns text language plpgsql as $f$ begin return reverse(split_part(reverse(storage.filename(name)), '.', 1)); end $f$;
+-- The hosted storage lets nobody delete a row of a file by a plain statement: only its own service may, or a transaction that says so.
+create function storage.protect_delete() returns trigger language plpgsql as $f$ begin if coalesce(current_setting('storage.allow_delete_query', true), 'false') <> 'true' then raise exception 'Direct deletion from storage tables is not allowed. Use the Storage API instead.' using errcode = '42501'; end if; return null; end $f$;
+create trigger protect_buckets_delete before delete on storage.buckets for each statement execute function storage.protect_delete();
+create trigger protect_objects_delete before delete on storage.objects for each statement execute function storage.protect_delete();
 grant all on all tables in schema storage to anon, authenticated, service_role, postgres; grant execute on all functions in schema storage to public;
 
 create schema vault; grant usage on schema vault to service_role;

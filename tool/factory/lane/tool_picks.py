@@ -17,6 +17,11 @@ The data of the Demo is the exception: tests of every area count with it, so a t
 lib/core/demo/data runs wherever it stands (26 Dec 2026: with one item more in the Demo's shop a walk at the till no
 longer found its key, and only the merge run said so; about 30 files more for an item that changes the Demo).
 
+A feature's file is often tested in the folder of another feature. A test that imports it, or imports a file that imports
+it, is named when at most 30 tests do so; what more of them reach is common ground and has the picks by area (30 Dec 2026:
+lib/features/workspace/domain/member_actions.dart is tested in test/features/members, and only the merge run said so.
+Over 46 merged items this names one file more in the middle and 15 at the most).
+
 Usage: tool_picks.py <file with the changed paths, one per line>     (inside the worktree)
 """
 import collections, os, re, subprocess, sys
@@ -71,6 +76,42 @@ def reached(start, along=('tool/', 'scripts/', 'test/')):
 
 tests = reached(changed | {os.path.dirname(c) + '/' for c in changed})
 tests |= {f for f in reached(sources, along='test/') if not f.startswith('test/tool/')}
-for f in sorted(tests | demo_tests):
+
+
+def importers(changed_file, most=30):
+    """The tests that import [changed_file] or a file that imports it; only the direct ones, or none, above [most]."""
+    def users_of(files):
+        """The files of the app and the tests that import one of [files]; a helper of the tests counts as its tests."""
+        seen, todo, app_files, found = set(files), list(files), set(), set()
+        while todo:
+            for user in app_users[todo.pop()] - seen:
+                seen.add(user)
+                if user.startswith('lib/'):
+                    app_files.add(user)
+                elif user.endswith('_test.dart'):
+                    found.add(user)
+                else:
+                    todo.append(user)
+        return app_files, found
+    direct, near = users_of({changed_file})
+    both = near | users_of(direct)[1]
+    return both if len(both) <= most else near if len(near) <= most else set()
+
+
+features = [s for s in sources if s.startswith('lib/features/')]
+app_users = collections.defaultdict(set)  # a file of the app -> the files that import or export it
+if features:
+    any_import = re.compile(r"""^\s*(?:import|export|part)\s+['"]([^'"]+\.dart)['"]""", re.M)
+    app = subprocess.run(['git', 'ls-files', 'lib', 'test'], capture_output=True, text=True).stdout.split('\n')
+    for f in app:
+        if not f.endswith('.dart') or not os.path.isfile(f):
+            continue
+        for target in any_import.findall(open(f, encoding='utf-8', errors='replace').read()):
+            if target.startswith('package:deskilo/'):
+                app_users['lib/' + target[len('package:deskilo/'):]].add(f)
+            elif ':' not in target:
+                app_users[os.path.normpath(os.path.join(os.path.dirname(f), target))].add(f)
+near_tests = {t for s in features for t in importers(s)}
+for f in sorted(tests | demo_tests | near_tests):
     if f.startswith('test/') and f.endswith('_test.dart') and not f.startswith(('test/lint/', 'test/i18n/')):
         print(f)

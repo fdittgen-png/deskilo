@@ -28,6 +28,8 @@ import contextlib, datetime, glob, hashlib, json, os, re, shutil, subprocess, sy
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = HERE + '/pg/work.mjs'
+# Seconds one test file may take: three times the slowest one (264, 202 s on 30 Dec 2026). A file without an end held every lane up for 87 minutes that day.
+FILE_LIMIT = float(os.environ.get('DB_FILE_LIMIT', 610))
 CACHE = os.environ.get('DB_CACHE', os.path.expanduser('~/.claude/cache/pg'))
 KEEP = 4
 # One file that takes three minutes here and reads code, not data. It runs here when a new migration names the table it is about
@@ -87,7 +89,7 @@ def own_folder():
 def base_of(ref):
     """The database of every migration of a commit, built once and kept."""
     tree = git('rev-parse', ref + ':supabase/migrations').strip()
-    made = hashlib.sha1(b''.join(open(HERE + '/pg/' + f, 'rb').read() for f in ('platform.sql', 'work.mjs', *(os.path.relpath(p, HERE + '/pg') for p in sorted(glob.glob(HERE + '/pg/extension/*')))))).hexdigest()
+    made = platform_hash()
     home = f'{CACHE}/{tree[:12]}-{made[:8]}'
     if os.path.isdir(home): os.utime(home); return home
     if not lock(CACHE + '/build.lock', 240): return None
@@ -143,9 +145,14 @@ def processes():
     return max(1, min(2, (int(level[1]) - 46) // 4)) if level else 1
 
 
+def platform_hash():
+    """The files that stand in for the hosted platform, as one hash: a change of them makes a new database and a new proof."""
+    return hashlib.sha1(b''.join(open(HERE + '/pg/' + f, 'rb').read() for f in ('platform.sql', 'work.mjs', *(os.path.relpath(p, HERE + '/pg') for p in sorted(glob.glob(HERE + '/pg/extension/*')))))).hexdigest()
+
+
 def fingerprint(files):
-    """What the suite's answer depends on: every migration and every test file."""
-    h = hashlib.sha1()
+    """What the suite's answer depends on: the stand-in of the platform, every migration and every test file."""
+    h = hashlib.sha1(platform_hash().encode())
     for f in sorted(glob.glob('supabase/migrations/*.sql')) + sorted(files): h.update(os.path.basename(f).encode()); h.update(open(f, 'rb').read())
     return h.hexdigest()
 
@@ -159,20 +166,35 @@ def tests(data, tmp, files):
         least = min(parts, key=lambda p: p[0]); least[0] += took.get(os.path.basename(f), 400); least[1].append(f)
     # The one memory budget of this Mac: without room there is no verdict, and the caller says so.
     if subprocess.run(['python3', HERE + '/ram.py', 'take', 'pgtap', str(750 * len(parts)), str(os.getpid()), '900']).returncode: return {}
-    running = []
-    for i, (_, fs) in enumerate(parts):
-        clone(data, f'{tmp}/t{i}')
-        running.append(subprocess.Popen(['node', WORK, 'test', f'{tmp}/t{i}', f'{tmp}/r{i}.json', *fs], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
+    found, endless, running = {}, {}, {}
+    def begin(i, fs):
+        # A database of its own each time: a worker that was ended may leave its files half written.
+        at = f'{tmp}/t{i}.{len(fs)}'; clone(data, at); out = f'{tmp}/r{i}.{len(fs)}.json'
+        running[i] = [subprocess.Popen(['node', WORK, 'test', at, out, *fs], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL), out, fs, 0, time.time()]
+    def answers(out):
+        try: return json.load(open(out))
+        except (OSError, ValueError): return {}
     try:
-        for p in running: p.wait()
+        for i, (_, fs) in enumerate(parts): begin(i, fs)
+        while running:
+            time.sleep(0.5)
+            for i, (p, out, fs, known, since) in list(running.items()):
+                over = p.poll() is not None; have = answers(out)
+                if over: found.update(have); del running[i]; continue
+                # The worker writes its answers after each file, so the first file without one is the file at work.
+                if len(have) > known: running[i][3:] = [len(have), time.time()]; continue
+                if time.time() - since < FILE_LIMIT: continue
+                p.kill(); p.wait(); have = answers(out); found.update(have); del running[i]
+                rest = [f for f in fs if f not in have]
+                if rest:
+                    # What ran before it in the same database may be the reason, so the order is kept.
+                    order = f'{CACHE}/no-end-{os.path.basename(rest[0])}.txt'; open(order, 'w').write('\n'.join(os.path.basename(f) for f in fs if f in have) + '\n')
+                    endless[rest[0]] = {'ran': 0, 'plan': None, 'bad': [], 'error': f'no end after {FILE_LIMIT / 60:.0f} minutes; the files before it, in order: {order}', 'ms': 0}
+                    if rest[1:]: begin(i, rest[1:])
     finally:
-        for p in running:
+        for p, *_ in running.values():
             if p.poll() is None: p.kill()
-    found = {}
-    for i in range(len(parts)):
-        try: found.update(json.load(open(f'{tmp}/r{i}.json')))
-        except (OSError, ValueError): pass
-    took.update({os.path.basename(f): r['ms'] for f, r in found.items()})
+    took.update({os.path.basename(f): r['ms'] for f, r in found.items()}); found.update(endless)
     json.dump(took, open(CACHE + '/ms.json', 'w'))
     return found
 
@@ -204,14 +226,33 @@ def at_other_hours(data, tmp, files):
     except (OSError, ValueError): pass
     when = moments(datetime.datetime.now(datetime.timezone.utc).date())
     when = when[::1 + sum(took.get(os.path.basename(f), 400) for f in files) * len(when) // 240000]
-    start = time.time(); clone(data, tmp + '/h'); node('hours', tmp + '/h', tmp + '/h.json', ','.join(when), *files)
-    try: found = json.load(open(tmp + '/h.json'))
-    except (OSError, ValueError): print('db: no answer for the other hours'); return 0
-    reds = 0
+    start = time.time(); reds, left, found = 0, list(files), {}
+    while left:
+        at = f'{tmp}/h{len(left)}'; clone(data, at); out = at + '.json'
+        p = subprocess.Popen(['node', WORK, 'hours', at, out, ','.join(when), *left], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        known, since, stuck = -1, time.time(), None
+        try:
+            while p.poll() is None and not stuck:
+                time.sleep(0.5)
+                try: have = json.load(open(out))
+                except (OSError, ValueError): have = {}
+                count = sum(len(r) for r in have.values())
+                if count > known: known, since = count, time.time()
+                elif time.time() - since >= FILE_LIMIT:
+                    # The worker goes round by moments: the first pair without an answer is the one at work.
+                    stuck = next(((m, f) for m in ['fresh', *when] for f in left if m not in have.get(f, {})), None)
+        finally:
+            if p.poll() is None: p.kill(); p.wait()
+        if not stuck:
+            try: found = json.load(open(out))
+            except (OSError, ValueError): print('db: no answer for the other hours'); return reds
+            break
+        moment, f = stuck; reds += 1; left.remove(f)
+        print(f"RED {os.path.basename(f)}: no end after {FILE_LIMIT / 60:.0f} minutes " + ('when every call is the first of its connection' if moment == 'fresh' else f'at another hour (UTC: {moment[5:16].replace("T", " ")})'))
     def details(r, f):
         for b in wrong(r, f)[0][:3]: print('  ' + re.sub(r'\n#?\s*', ' | ', b)[:400])
         if r['error']: print('  ' + r['error'][:400])
-    for f in files:
+    for f in left:
         first = found.get(f, {}).pop('fresh', None)
         if first and not fine(first, f):
             reds += 1; print(f"RED {os.path.basename(f)} when every call is the first of its connection (a plan of an earlier call hides it else): ran {first['ran']} of {first['plan']}")
