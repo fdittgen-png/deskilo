@@ -143,7 +143,7 @@ class SettledStatuses {
     required this.server,
     required this.count,
     required this.note,
-    this.kind = RefusedKind.status,
+    this.kind,
     this.who,
     this.at,
   });
@@ -153,7 +153,7 @@ class SettledStatuses {
     server: r.string('server'),
     count: r.integer('count'),
     note: r.string('note'),
-    kind: RefusedKind.values.asNameMap()[r.stringOr('kind')] ?? RefusedKind.status,
+    kind: RefusedKind.values.asNameMap()[r.stringOr('kind')],
     who: r.stringOrNull('who'),
     at: r.dateTimeOrNull('at'),
   );
@@ -161,7 +161,9 @@ class SettledStatuses {
   /// The address of the server.
   final String server;
   final int count;
-  final RefusedKind kind;
+
+  /// What was refused; null where the server does not say, or says a word this app does not know.
+  final RefusedKind? kind;
 
   /// With whom and how, in the words of the operator.
   final String note;

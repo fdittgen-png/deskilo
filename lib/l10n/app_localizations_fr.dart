@@ -2667,7 +2667,7 @@ class AppLocalizationsFr extends AppLocalizations {
       other:
           '$server a refusé les messages disant que $count adhésions d’ici sont terminées, et ils ne sont pas renvoyés. Demandez à son exploitant d’y mettre fin là-bas, puis marquez-les comme réglés.',
       one:
-          '$server a refusé le message disant qu’une adhésion d’ici est terminée, et il n’est pas renvoyé. Demandez à son exploitant d’y mettre fin là-bas, puis marquez-le comme réglé.',
+          '$server a refusé le message disant que $count adhésion d’ici est terminée, et il n’est pas renvoyé. Demandez à son exploitant d’y mettre fin là-bas, puis marquez-le comme réglé.',
     );
     return '$_temp0';
   }
@@ -2680,7 +2680,7 @@ class AppLocalizationsFr extends AppLocalizations {
       other:
           '$server a refusé $count adhésions de ce serveur. Elles sont renvoyées d’elles-mêmes toutes les quelques minutes. Demandez pourquoi à son exploitant.',
       one:
-          '$server a refusé une adhésion de ce serveur. Elle est renvoyée d’elle-même toutes les quelques minutes. Demandez pourquoi à son exploitant.',
+          '$server a refusé $count adhésion de ce serveur. Elle est renvoyée d’elle-même toutes les quelques minutes. Demandez pourquoi à son exploitant.',
     );
     return '$_temp0';
   }
@@ -2847,7 +2847,8 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           '$count personnes ne savent peut-être pas que leur carte se termine bientôt. Prévenez-les vous-même.',
-      one: '1 personne ne sait peut-être pas que sa carte se termine bientôt. Prévenez-la vous-même.',
+      one:
+          '$count personne ne sait peut-être pas que sa carte se termine bientôt. Prévenez-la vous-même.',
     );
     return '$_temp0';
   }
@@ -2864,7 +2865,8 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           '$count personnes ne savent peut-être pas qu’une salle a été réservée pour elles ou déplacée. Prévenez-les vous-même.',
-      one: '1 personne ne sait peut-être pas qu’une salle a été réservée pour elle ou déplacée. Prévenez-la vous-même.',
+      one:
+          '$count personne ne sait peut-être pas qu’une salle a été réservée pour elle ou déplacée. Prévenez-la vous-même.',
     );
     return '$_temp0';
   }
@@ -2910,7 +2912,7 @@ class AppLocalizationsFr extends AppLocalizations {
       other:
           'Il n’est pas certain que $count documents de $year soient corrects dans la comptabilité. Transférez-les à nouveau : la comptabilité est d’abord consultée et rien n’est créé deux fois.',
       one:
-          'Il n’est pas certain que 1 document de $year soit correct dans la comptabilité. Transférez-le à nouveau : la comptabilité est d’abord consultée et rien n’est créé deux fois.',
+          'Il n’est pas certain que $count document de $year soit correct dans la comptabilité. Transférez-le à nouveau : la comptabilité est d’abord consultée et rien n’est créé deux fois.',
     );
     return '$_temp0';
   }
@@ -68312,7 +68314,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count adhésions terminées',
-      one: 'une adhésion terminée',
+      one: '$count adhésion terminée',
     );
     return '$server : $_temp0';
   }
@@ -68323,7 +68325,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count adhésions',
-      one: 'une adhésion',
+      one: '$count adhésion',
     );
     return '$server : $_temp0';
   }

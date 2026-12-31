@@ -56,10 +56,10 @@ void main() {
     expect((goesOn.kind, goesOn.count, goesOn.again), (RefusedKind.membership, 2, false));
     expect(goesOn.messages, ['r-1', 'r-2']);
     expect((ended.kind, ended.since), (RefusedKind.endedMembership, DateTime.utc(2026, 12, 10, 8)));
-    RefusedKind settled(String? kind) => SettledStatuses.fromJson(
+    RefusedKind? settled(String? kind) => SettledStatuses.fromJson(
       JsonReader.of({'server': 'https://home.example', 'count': 1, 'note': 'x', 'kind': ?kind}, context: 'test'),
     ).kind;
-    expect([settled('endedMembership'), settled(null)], [RefusedKind.endedMembership, RefusedKind.status]);
+    expect([settled('endedMembership'), settled(null)], [RefusedKind.endedMembership, null]);
   });
 
   test('a server without the read has nothing to tell', () async {

@@ -124,7 +124,7 @@ class _RefusedStatusesPartState extends ConsumerState<RefusedStatusesPart> {
 
 /// Which server and how many, in the words of its kind.
 String _settledTitle(AppLocalizations l10n, SettledStatuses one) => switch (one.kind) {
-  RefusedKind.status => l10n.settledStatusesLine(one.server, one.count),
+  RefusedKind.status || null => l10n.settledStatusesLine(one.server, one.count),
   RefusedKind.membership => l10n.settledMembershipsLine(one.server, one.count),
   RefusedKind.endedMembership => l10n.settledEndedMembershipsLine(one.server, one.count),
 };
