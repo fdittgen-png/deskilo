@@ -71001,6 +71001,30 @@ class AppLocalizationsFr extends AppLocalizations {
       'Adresses, étages de chaque site, et site de rattachement de chacun';
 
   @override
+  String smallBusinessBetweenRules(
+    String documents,
+    int more,
+    int count,
+    String total,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: ' et $more autres',
+      one: ' et 1 autre',
+      zero: '',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: ', $total au total',
+      one: '',
+      zero: '',
+    );
+    return 'Ces montants ne comptent dans aucune année, car la règle a changé entre les deux années : $documents$_temp0$_temp1. Les biens ont été livrés, ou l’argent est arrivé, avant l’année de la facture. Demandez à votre comptable à quelle année ils appartiennent.';
+  }
+
+  @override
   String smallBusinessCountedOn(String day) {
     String _temp0 = intl.Intl.selectLogic(day, {
       'paid': 'Ici, une facture compte le jour où elle est payée.',
@@ -71124,6 +71148,11 @@ class AppLocalizationsFr extends AppLocalizations {
           'Votre chiffre d’affaires est cette année de $turnover hors TVA. Le $day, il a dépassé la limite de $limit.',
     });
     return '$_temp0 La franchise en base de TVA prend fin avec cette année : facturez la TVA dès la nouvelle année.';
+  }
+
+  @override
+  String smallBusinessRuleUnconfirmed(String message) {
+    return '$message Cette règle n’a pas encore été confirmée par un professionnel de la fiscalité.';
   }
 
   @override
