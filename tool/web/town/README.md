@@ -126,6 +126,11 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
   customer, so work for the business itself is kept on one whose customer is the business. A project without a "rate" in the plan takes
   hours that are not billable: the app asks for no price then. `town.mjs hours SCENARIO PLAN --to 2031-01-31 --only BA` records what had no
   way on its day, each entry for its own day, whatever day the business stands on.
+- **projects.mjs** lives the work of a project beside its hours: the authorized hours are its planned hours, a phase is a milestone with
+  its day and its hours as weight, accepted by the customer at its end, and a piece of work is an event with who does it, marked
+  as done on the day it is ready. The function "Project milestones" has to be in the plan. The sums of hours are compared with
+  the entries on the page. Reviews, risks, requests for a change, the answer of a customer to one, and hours for a phase have no way.
+  `live ... --then 2031-02-01` brings a business forward again that went back to days of its past for what it had left out.
 - What the town keeps lies in `~/.deskilo-town` (or `TOWN_HOME`), never in `build/`: the book and the sign-ins of the
   people cannot be made again, and without them the data on the server is of no use. After each run a copy of both goes
   to `kept/` there, and the last three stay; to go on from one, copy what is in it back to `<stack>/`.

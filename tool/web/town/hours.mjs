@@ -36,13 +36,16 @@ export function recordsHours({ file }, { line, plan }) {
   return !!project && !!who && [plan.owner.id, ...project.team].includes(who);
 }
 
-/** Opens the list of the work of the project called [name]. */
-async function openWork(app, t, name) {
+/** Opens the project called [name] on the tab with the key [tab]. */
+export async function openProject(app, t, name, tab) {
   await open(app, [t('uxNavSales')], t('projectsMenu'));
   await app.tap(name);
-  await app.tap(t('projectsTabWork'));
+  await app.tap(t(tab));
   await app.idle();
 }
+
+/** Opens the list of the work of the project called [name]. */
+const openWork = (app, t, name) => openProject(app, t, name, 'projectsTabWork');
 
 /** Makes the projects of the business of [plan] through [person], who owns it, each with its team; who works alone has none. */
 export async function startProjects({ book, t }, person, plan) {

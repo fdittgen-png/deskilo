@@ -208,6 +208,14 @@ class Day {
   }
 }
 
+/** Brings the business of [plan] to the first minute of [date], where it stood before it went back to days of its past. */
+export async function standOn(context, plan, date) {
+  await context.windows.only(plan.owner.id);
+  const owner = await openAccount(context, plan.owner);
+  await enter(owner, context, plan.name);
+  if (standsOn(context.book, plan.id) !== date) await chooseDate(context, owner, plan, { date, minute: 0, id: choiceOf(context.book, plan.id, date) });
+}
+
 /**
  * Lives the [days] of daysOf in the businesses of [plans] and answers the table of them (span.mjs). What is done already,
  * the book knows, and what failed in an earlier run stays a gap. What ends the run carries the table so far as "report".

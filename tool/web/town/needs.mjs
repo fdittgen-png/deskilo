@@ -8,6 +8,8 @@ import { closingNeeds } from './closing.mjs';
 import { soldFor } from './deliveries.mjs';
 import { bookingsOf, lessonIn } from './lessons.mjs';
 import { billsMonth } from './months.mjs';
+import { hoursOf } from './hours.mjs';
+import { phaseOf, pieceOf, summedBy } from './projects.mjs';
 import { quoteFor } from './quotes.mjs';
 import { table } from './reader.mjs';
 import { creditFor, creditOf } from './returns.mjs';
@@ -55,6 +57,15 @@ const NEEDS = {
     return billsMonth(context, { line, plan }) ? rows.filter((row) => row.Action === 'Tab' && row.Party === line.party && row.Date.slice(0, 7) === line.date.slice(0, 7)).map((row) => row.ID) : [];
   },
   Delivery: ({ file }, the) => [soldFor(file, the)?.id].filter(Boolean),
+  // the piece of work was given to somebody before it is ready, and the phase began before its customer accepts it
+  Deliverable: (_, { line }, rows) => rows.filter((row) => row.Action === 'Assign' && row.Link === line.link && row.Detail.startsWith(pieceOf(line) + ' ')).map((row) => row.ID),
+  Milestone: ({ file }, the) => [phaseOf(file, the)?.ID].filter(Boolean),
+  // a sum is compared once each of its entries is on the page
+  'Time summary': ({ file }, { line }, rows) => {
+    const numbers = new Set(summedBy(file, line).map((entry) => entry.Entry));
+    return rows.filter((row) => row.Action === 'Time entry' && numbers.has(hoursOf({ detail: row.Detail }).number)).map((row) => row.ID);
+  },
+  Timesheet: (_, { line }, rows) => rows.filter((row) => row.Action === 'Time entry' && row.Party === line.party && row.Date.slice(0, 7) === line.date.slice(0, 7) && row.Date <= line.date).map((row) => row.ID),
   'Credit note': ({ file }, { line, plan }) => [invoicedBy(file, plan, { detail: creditOf(file, line)?.corrects })?.id].filter(Boolean),
   Refund: ({ file }, the) => [creditFor(file, the)].filter(Boolean),
   Pickup: ({ file }, the) => [soldFor(file, the)?.id].filter(Boolean),

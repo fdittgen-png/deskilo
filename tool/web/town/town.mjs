@@ -10,7 +10,7 @@
 //   node tool/web/town/town.mjs reopen SCENARIO PLAN --month 2031-01 --only BA --reason WORDS [--stack one]
 //   node tool/web/town/town.mjs figures SCENARIO PLAN --on 2031-01-31 --only BA,MI [--stack one]
 //   node tool/web/town/town.mjs night SCENARIO PLAN --month 2031-01 --only BA,MI [--stack one]
-//   node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05 [--only BA,MI] [--retry]
+//   node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05 [--only BA,MI] [--retry] [--then 2031-02-01]
 //
 // SCENARIO and PLAN are private files; what the run keeps and what a failure leaves lies in ~/.deskilo-town/<stack>.
 import { execFileSync } from 'node:child_process';
@@ -25,7 +25,7 @@ import { figuresAgain } from './again.mjs';
 import { monthOf, openMonth } from './closing.mjs';
 import { againstFile } from './compare.mjs';
 import { matchesMissed, putRight } from './corrections.mjs';
-import { daysOf, live } from './days.mjs';
+import { daysOf, live, standOn } from './days.mjs';
 import { hoursMissed, hoursOnce, notYet } from './hours.mjs';
 import { liveNight } from './night.mjs';
 import { enough, giveWay, leaveRoom } from './others.mjs';
@@ -195,7 +195,8 @@ const COMMANDS = {
   },
   /**
    * Lives the days from --from to --to in the businesses of the plan, or in those of --only, and prints the table of them.
-   * --again compares the figures of the last day anew; --retry tries once more what failed in an earlier run.
+   * --again compares the figures of the last day anew; --retry tries once more what failed in an earlier run; --then is the
+   * day on which each business stands afterwards, for one that has gone on and comes back for what it left out.
    */
   live: async ([scenario, plan]) => {
     const [from, to, only] = [opt('from'), opt('to'), opt('only')?.split(',')];
@@ -203,7 +204,10 @@ const COMMANDS = {
     const file = readFile(scenario);
     const planned = plannedBusinesses(file, readFile(plan), only);
     for (const one of planned) provePrices(file, one);
-    await withTown(async (context) => console.log(String(await live({ ...context, file, again: argv.includes('--again'), retry: argv.includes('--retry') }, planned, daysOf(readScenario(file), { from, to, only })))));
+    await withTown(async (context) => {
+      console.log(String(await live({ ...context, file, again: argv.includes('--again'), retry: argv.includes('--retry') }, planned, daysOf(readScenario(file), { from, to, only }))));
+      if (opt('then')) for (const one of planned) await standOn(context, one, opt('then'));
+    });
   },
 };
 

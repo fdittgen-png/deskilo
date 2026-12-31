@@ -21,6 +21,7 @@ import { bookForClient, booksLesson, comeToLesson, holdsLesson, sellsTicket } fr
 import { comparePlan, readsPlan } from './plans.mjs';
 import { putOnTab, putsOnTab, takenByTab } from './tabs.mjs';
 import { closeDay, closesTill, sell, sellsAtTill } from './till.mjs';
+import { acceptPhase, assign, beginPhase, compareSheet, compareSum, finish, ofProject, phaseOf, planHours, summedBy } from './projects.mjs';
 import { bill, documentOf, euros, fromStock, goodsOf, invoice, match, matches, matchSupplier, ofNoSupplier, onStatement, order, paysSupplier, receive, settle } from './trade.mjs';
 
 /** Whether [line] is the bill of a supplier, of a business of the town or of one outside. */
@@ -59,6 +60,13 @@ export const ACTS = {
   Stock: [{ can: ({ file }, { line }) => line.detail === 'Receipt' && !!goodsOf(file, line), act: receive }, { can: takenBySales, act: checkStock }, { can: takenByTab, act: checkStock }, { can: takenByOrder, act: checkStock }],
   Document: [{ can: buys, act: bill }, { can: invoices, act: invoice }, { can: ({ file }, the) => !!fromStock(file, the), act: invoice }, { can: sellsTicket, act: invoice }, { can: billsProject, act: billProject }, { can: sellsProduct, act: sellProduct }, { can: billsPass, act: chargePass }, { can: billsMonth, act: billMonth }, { can: closesTill, act: closeDay }],
   'Time entry': [{ can: recordsHours, act: recordHours }],
+  Baseline: [{ can: ofProject, act: planHours }],
+  Kickoff: [{ can: ofProject, act: beginPhase }],
+  Assign: [{ can: ofProject, act: assign }],
+  Deliverable: [{ can: ofProject, act: finish }],
+  Milestone: [{ can: ({ file }, the) => ofProject(null, the) && !!phaseOf(file, the), act: acceptPhase }],
+  'Time summary': [{ can: ({ file }, the) => ofProject(null, the) && summedBy(file, the.line).length > 0, act: compareSum }],
+  Timesheet: [{ can: (_, { plan }) => !!plan.outfit?.projects && !!plan.outfit.projects.some((p) => p.customer), act: compareSheet }],
   Receipt: [{ can: sellsAtTill, act: sell }],
   Reservation: [{ can: booksDesk, act: reserveDesk }, { can: isOfClass, act: bookPlace }],
   Yoga: [{ can: isOfClass, act: readRoster }],
