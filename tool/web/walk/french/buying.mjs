@@ -149,7 +149,7 @@ export async function creditThePrice(owner, t) {
   await owner.expectAmount(t('labelWithValue', { label: t('purchasesTotal'), value: '' }).trim(), credit);
   await owner.step('records and applies it', async (app) => {
     await app.tap(t('supplierCreditNoteSaveApply'));
-    await app.see(t('purchaseEntryAdd')); // the open form hides the page under it
+    await app.see(t('supplierCreditNoteCorrects', { reference: REFERENCES.B3 })); // the page of the credit note opens
   });
   await startOver(owner, t);
   await owner.step('sees that B3 is no longer held and what is left to pay', async (app) => {

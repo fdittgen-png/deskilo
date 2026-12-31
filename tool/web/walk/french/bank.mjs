@@ -140,7 +140,8 @@ async function setAside(owner, t, what, { cents, kind, note }) {
     await app.choose(t('bankSetAsideKindLabel'), t(kind));
     await app.fill(t('bankSetAsideNoteLabel'), note);
     await app.tap(t('bankSetAsideAction'));
-    await app.see(t('bankLineSetAside', { kind: t(kind) }));
+    // what is still to be clarified stays on the list with its note; anything else is said to be set aside
+    await app.see(kind === 'bankSetAsideKindToClarify' ? note : t('bankLineSetAside', { kind: t(kind) }));
   });
 }
 
