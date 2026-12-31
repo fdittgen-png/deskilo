@@ -3928,6 +3928,15 @@
   "@availabilityClosureDays": {
     "description": "Section header above the list of one-off closure days"
   },
+  "availabilityClosureExists": "{date} is already a closure day.",
+  "@availabilityClosureExists": {
+    "description": "adding a closure day on a day that is one already; the date is written out",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "availabilityFullDayHours": "Hours billed as a full day",
   "@availabilityFullDayHours": {
     "description": "Shown as a title in availability sections (workspace)."
@@ -68424,6 +68433,22 @@
         "type": "int"
       }
     }
+  },
+  "publicHolidaysCreatedAndLeft": "{created, plural, one{1 closure day created.} other{{created} closure days created.}} {left, plural, one{1 was there already and stays as it is.} other{{left} were there already and stay as they are.}}",
+  "@publicHolidaysCreatedAndLeft": {
+    "description": "after adding the public holidays: how many closure days were made and how many of the year were there before and are left as they are",
+    "placeholders": {
+      "created": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "publicHolidaysJustAdded": "One of these days has just become a closure day. Look at the list again.",
+  "@publicHolidaysJustAdded": {
+    "description": "adding the public holidays was refused because somebody made one of the days a closure day meanwhile; the list below is read again"
   },
   "publicHolidaysLocked": "Invoiced month — not created",
   "@publicHolidaysLocked": {

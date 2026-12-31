@@ -7,7 +7,9 @@ import 'package:intl/intl.dart';
 
 import '../../../core/i18n/rate_format.dart';
 import '../../../core/jurisdiction/installed_postal_layouts.dart';
+import '../../../core/l10n/closure_reason_words.dart';
 import '../../../core/time/work_hours.dart';
+import '../../../l10n/app_localizations.dart';
 import '../domain/closure_day.dart';
 import '../domain/site.dart';
 
@@ -20,15 +22,15 @@ String configOpenDays(String? locale, Iterable<int> openWeekdays) {
       .join(', ');
 }
 
-/// One line per closure: its day, and its reason when it has one.
-List<String> configClosures(String? locale, List<ClosureDay> closures) {
+/// One line per closure: its day, and its reason in the words of [l10n] when it has one.
+List<String> configClosures(AppLocalizations l10n, String? locale, List<ClosureDay> closures) {
   final format = DateFormat.yMMMd(locale);
   return [
     for (final c in closures)
       if (c.reason.trim().isEmpty)
         format.format(c.day)
       else
-        '${format.format(c.day)} — ${c.reason}',
+        '${format.format(c.day)} — ${closureReasonText(l10n, c.reason)}',
   ];
 }
 

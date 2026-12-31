@@ -3072,6 +3072,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get availabilityClosureDays => 'Días de cierre';
 
   @override
+  String availabilityClosureExists(String date) {
+    return 'El $date ya es un día de cierre.';
+  }
+
+  @override
   String get availabilityFullDayHours =>
       'Horas facturadas como jornada completa';
 
@@ -51585,6 +51590,27 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String publicHolidaysCreatedAndLeft(int created, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      created,
+      locale: localeName,
+      other: '$created días de cierre creados.',
+      one: '1 día de cierre creado.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left ya existían y se quedan como están.',
+      one: '1 ya existía y se queda como está.',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String get publicHolidaysJustAdded =>
+      'Uno de estos días acaba de convertirse en día de cierre. Mire la lista de nuevo.';
 
   @override
   String get publicHolidaysLocked => 'Mes facturado: no se crea';

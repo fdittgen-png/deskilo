@@ -1321,6 +1321,15 @@
   "availabilityApartResource": "sin comparar: no se indica qué se ofrece",
   "availabilityApartUnit": "sin comparar: no se indica la unidad",
   "availabilityClosureDays": "Días de cierre",
+  "availabilityClosureExists": "El {date} ya es un día de cierre.",
+  "@availabilityClosureExists": {
+    "description": "adding a closure day on a day that is one already; the date is written out",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "availabilityFullDayHours": "Horas facturadas como jornada completa",
   "availabilityGranularity15": "Franjas de 15 minutos",
   "availabilityGranularity30": "Franjas de 30 minutos",
@@ -25230,6 +25239,22 @@
         "type": "int"
       }
     }
+  },
+  "publicHolidaysCreatedAndLeft": "{created, plural, one{1 día de cierre creado.} other{{created} días de cierre creados.}} {left, plural, one{1 ya existía y se queda como está.} other{{left} ya existían y se quedan como están.}}",
+  "@publicHolidaysCreatedAndLeft": {
+    "description": "after adding the public holidays: how many closure days were made and how many of the year were there before and are left as they are",
+    "placeholders": {
+      "created": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "publicHolidaysJustAdded": "Uno de estos días acaba de convertirse en día de cierre. Mire la lista de nuevo.",
+  "@publicHolidaysJustAdded": {
+    "description": "adding the public holidays was refused because somebody made one of the days a closure day meanwhile; the list below is read again"
   },
   "publicHolidaysLocked": "Mes facturado: no se crea",
   "@publicHolidaysLocked": {

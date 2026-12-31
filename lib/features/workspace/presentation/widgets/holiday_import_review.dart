@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/l10n/closure_reason_words.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -24,7 +25,7 @@ String? holidayOriginLabel(HolidayVerdict v, AppLocalizations l10n) =>
       HolidayOrigin.local => l10n.holidayImportOriginLocal,
       HolidayOrigin.same => l10n.holidayImportOriginSame,
       HolidayOrigin.changed => l10n.holidayImportOriginChanged(
-        v.previous ?? '',
+        closureReasonText(l10n, v.previous ?? ''),
       ),
       HolidayOrigin.other => l10n.holidayImportOriginOther,
     };
@@ -66,7 +67,7 @@ class HolidayImportReview extends StatelessWidget {
     final date = appFormatOf(context).dates(DateShape.longDate);
     final v = verdict;
     final last = v?.lastRefreshedAt;
-    String line(HolidayNamedDay d) => '${date.format(d.day)} · ${d.key}';
+    String line(HolidayNamedDay d) => '${date.format(d.day)} · ${closureReasonText(context.l10n, d.key)}';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,

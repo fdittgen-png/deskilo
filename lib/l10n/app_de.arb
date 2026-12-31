@@ -1321,6 +1321,15 @@
   "availabilityApartResource": "nicht verglichen: das Angebot ist nicht angegeben",
   "availabilityApartUnit": "nicht verglichen: keine Einheit angegeben",
   "availabilityClosureDays": "Schließtage",
+  "availabilityClosureExists": "{date} ist bereits ein Schließtag.",
+  "@availabilityClosureExists": {
+    "description": "adding a closure day on a day that is one already; the date is written out",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "availabilityFullDayHours": "Stunden, die als ganzer Tag gelten",
   "availabilityGranularity15": "15-Minuten-Slots",
   "availabilityGranularity30": "30-Minuten-Slots",
@@ -25230,6 +25239,22 @@
         "type": "int"
       }
     }
+  },
+  "publicHolidaysCreatedAndLeft": "{created, plural, one{1 Schließtag erstellt.} other{{created} Schließtage erstellt.}} {left, plural, one{1 war schon da und bleibt, wie er ist.} other{{left} waren schon da und bleiben, wie sie sind.}}",
+  "@publicHolidaysCreatedAndLeft": {
+    "description": "after adding the public holidays: how many closure days were made and how many of the year were there before and are left as they are",
+    "placeholders": {
+      "created": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "publicHolidaysJustAdded": "Einer dieser Tage ist gerade ein Schließtag geworden. Sehen Sie sich die Liste noch einmal an.",
+  "@publicHolidaysJustAdded": {
+    "description": "adding the public holidays was refused because somebody made one of the days a closure day meanwhile; the list below is read again"
   },
   "publicHolidaysLocked": "Abgerechneter Monat — nicht erstellt",
   "@publicHolidaysLocked": {

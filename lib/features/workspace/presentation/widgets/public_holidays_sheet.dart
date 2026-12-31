@@ -11,8 +11,11 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/codes/pg_code.dart';
+import '../../../../core/data/server_error.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/l10n/closure_reason_words.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
@@ -20,33 +23,9 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/loading_view.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../application/generate_public_holidays.dart';
 import '../../domain/public_holidays.dart';
 import '../../providers/workspace_providers.dart';
-
-/// The localized name of a holiday the SERVER named. The key travels
-/// between the two sides; the word never does.
-String _holidayName(AppLocalizations l10n, String key) =>
-    switch (_Holiday.values.asNameMap()[key]) {
-      _Holiday.newYear => l10n.holidayNewYear,
-      _Holiday.easterMonday => l10n.holidayEasterMonday,
-      _Holiday.labourDay => l10n.holidayLabourDay,
-      _Holiday.victory1945 => l10n.holidayVictory1945,
-      _Holiday.ascension => l10n.holidayAscension,
-      _Holiday.whitMonday => l10n.holidayWhitMonday,
-      _Holiday.nationalDay => l10n.holidayNationalDay,
-      _Holiday.assumption => l10n.holidayAssumption,
-      _Holiday.allSaints => l10n.holidayAllSaints,
-      _Holiday.armistice => l10n.holidayArmistice,
-      _Holiday.christmas => l10n.holidayChristmas,
-      _Holiday.goodFriday => l10n.holidayGoodFriday,
-      _Holiday.germanUnity => l10n.holidayGermanUnity,
-      _Holiday.boxingDay => l10n.holidayBoxingDay,
-      // A key this build does not know is shown as itself rather than
-      // hidden: a newer server may name a day this client has no word for.
-      null => key,
-    };
 
 Future<void> showPublicHolidaysSheet(
   BuildContext context,
@@ -121,9 +100,11 @@ class _PublicHolidaysSheetState extends ConsumerState<_PublicHolidaysSheet> {
       );
       ref.invalidate(workspaceContextProvider); // #2561 L4: the calendar is the context's
       if (!mounted) return;
+      // the days that were there before are left as they are: the person reads how many of each
+      final left = result.days.where((d) => d.present).length;
       AppSnack.success(
         context,
-        l10n.publicHolidaysCreated(result.created),
+        left == 0 ? l10n.publicHolidaysCreated(result.created) : l10n.publicHolidaysCreatedAndLeft(result.created, left),
       );
       Navigator.of(context).pop();
     } on Object catch (e, st) {
@@ -132,6 +113,13 @@ class _PublicHolidaysSheetState extends ConsumerState<_PublicHolidaysSheet> {
           error: e, stackTrace: st);
       if (!mounted) return;
       setState(() => _busy = false);
+      if (serverErrorCode(e) == PgCode.uniqueViolation) {
+        // somebody made one of the days a closure day meanwhile: the list is read again
+        ref.invalidate(workspaceContextProvider);
+        AppSnack.error(context, l10n.publicHolidaysJustAdded);
+        unawaited(_load());
+        return;
+      }
       AppSnack.error(
         context,
         l10n.workspaceGenericError,
@@ -218,7 +206,7 @@ class _PublicHolidaysSheetState extends ConsumerState<_PublicHolidaysSheet> {
                               : d.present
                                   ? Icons.check
                                   : Icons.event_busy_outlined),
-                          title: Text(_holidayName(l10n, d.key)),
+                          title: Text(closureReasonText(l10n, d.key)),
                           subtitle: Text(appFormatOf(context).dates(DateShape.longDate).format(d.day)),
                           trailing: d.locked
                               ? Text(l10n.publicHolidaysLocked)
@@ -245,22 +233,4 @@ class _PublicHolidaysSheetState extends ConsumerState<_PublicHolidaysSheet> {
       ),
     );
   }
-}
-
-/// #4418 -- the holidays the server names by key; the key is the name.
-enum _Holiday {
-  newYear,
-  easterMonday,
-  labourDay,
-  victory1945,
-  ascension,
-  whitMonday,
-  nationalDay,
-  assumption,
-  allSaints,
-  armistice,
-  christmas,
-  goodFriday,
-  germanUnity,
-  boxingDay,
 }

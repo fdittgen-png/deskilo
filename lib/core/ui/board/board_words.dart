@@ -7,6 +7,7 @@ import 'package:schedule_board/schedule_board.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../i18n/app_format.dart';
 import '../../i18n/format_controller.dart';
+import '../../l10n/closure_reason_words.dart';
 import '../../l10n/context_l10n.dart';
 import 'board_zones.dart' show BoardDay;
 
@@ -41,7 +42,7 @@ class AppBoardWords extends BoardWords {
   @override
   String get nothing => l10n.meCalendarEmpty;
   @override
-  String closedOn(String reason) => reason.isEmpty ? l10n.calendarClosedDay : l10n.calendarClosedDayReason(reason);
+  String closedOn(String reason) => reason.isEmpty ? l10n.calendarClosedDay : l10n.calendarClosedDayReason(closureReasonText(l10n, reason));
   @override
   String nextOn(Day day) => l10n.boardNextOn(this.day(day));
   @override
