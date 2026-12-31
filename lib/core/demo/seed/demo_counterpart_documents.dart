@@ -2,7 +2,6 @@
 //
 // The two documents of a shared order in the Demo: the seller's sales order and the buyer's purchase order, read live from
 // the stores of their businesses and written there with the businesses' own commands.
-import '../../../features/money/domain/purchase_line_amounts.dart';
 import '../../codes/dk_code.dart';
 import '../data/demo_orders_domain.dart';
 import '../data/demo_workspace_domain.dart';
@@ -54,8 +53,8 @@ List<CounterpartLine> demoSoldLines(List<StandaloneLine> lines) => [
     },
 ];
 
-/// The line [make] builds from the price before VAT and the one with VAT, of the price [cents] that has the VAT of [percent] in it; a
-/// price before VAT where that is null.
+/// The line [make] builds from the price before VAT and the one with VAT, of the price [cents] that has the VAT of
+/// [percent] in it; a price before VAT where that is null.
 CounterpartLine _pricedLine(
   int cents,
   double? percent,
@@ -77,7 +76,9 @@ CounterpartTerms demoPurchaseTerms(PurchaseOrder order) => demoSharedTerms(
           (before, withVat) => CounterpartLine(
             id: '${l.lineNo}',
             description: l.text,
-            quantity: order.state == PurchaseOrderState.closed ? num.parse(l.receivedQuantity.text) : _whole(l.quantity),
+            quantity: order.state == PurchaseOrderState.closed
+                ? num.parse(l.receivedQuantity.text)
+                : _whole(l.quantity),
             unit: l.unit,
             unitPriceCents: before,
             priceWithVat: withVat,
@@ -104,14 +105,20 @@ StandaloneLine demoLineToSell(CounterpartLine l) => StandaloneLine(
   _ => (price: _decimal(l.unitPriceCents), gross: false),
 };
 
-/// The price a line of the buyer has after [sale]: its own as typed while it is the same, else the seller's, with VAT where the rate is
-/// the one of the line; a new line takes the seller's rate with it.
+/// The price a line of the buyer has after [sale]: its own as typed while it is the same, else the seller's, with VAT
+/// where the rate is the one of the line; a new line takes the seller's rate with it.
 ({int cents, bool gross, double? percent}) _buyerPrice(CounterpartLine sale, PurchaseOrderLine? was) {
   if (was != null) {
     final own = _pricedLine(
       was.unitPriceCents,
       was.priceGross ? was.vatRatePercent : null,
-      (before, withVat) => CounterpartLine(id: '', description: '', quantity: sale.quantity, unitPriceCents: before, priceWithVat: withVat),
+      (before, withVat) => CounterpartLine(
+        id: '',
+        description: '',
+        quantity: sale.quantity,
+        unitPriceCents: before,
+        priceWithVat: withVat,
+      ),
     );
     if (sale.samePrice(own)) return (cents: was.unitPriceCents, gross: was.priceGross, percent: was.vatRatePercent);
   }

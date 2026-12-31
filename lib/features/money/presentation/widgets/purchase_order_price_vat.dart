@@ -7,8 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/form_choice_controls.dart';
-import '../../../workspace/providers/workspace_schema_providers.dart';
 import '../../domain/purchase_order.dart';
+import '../screens/money_view_data.dart' show MoneyViewData;
 import 'purchase_order_form.dart';
 
 /// The schema from which a server keeps that the VAT is in the price of an order line: the number of the migration that brought it.
@@ -18,7 +18,7 @@ const int orderPriceWithVatSince = 1563;
 /// Whether the server keeps that the VAT is in a price: by its schema, or because [order] has such a price. False while neither is
 /// known: then nothing is asked and nothing is sent.
 bool watchOrderPriceWithVat(WidgetRef ref, PurchaseOrder? order) =>
-    (ref.watch(currentWorkspaceSchemaProvider) ?? 0) >= orderPriceWithVatSince || (order?.lines.any((l) => l.priceGross) ?? false);
+    (MoneyViewData.serverSchema(ref) ?? 0) >= orderPriceWithVatSince || (order?.lines.any((l) => l.priceGross) ?? false);
 
 /// What the form of an order says of the VAT in the prices of its lines.
 extension PurchaseOrderPriceVat on PurchaseOrderForm {

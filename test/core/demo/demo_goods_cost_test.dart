@@ -102,4 +102,12 @@ void main() {
     expect(demoOrderPriceMinor(ExactQuantity.parse('12'), 635, rate: '0.5'), 3810);
     expect(demoOrderPriceMinor(ExactQuantity.parse('12'), 635, rate: 'x'), isNull);
   });
+
+  test('goods are worth the amount before VAT: the VAT leaves a price that has it, in the one rounding at the end', () {
+    int? worth(String quantity, int each, {String? rate}) =>
+        demoOrderPriceMinor(ExactQuantity.parse(quantity), each, rate: rate, vatInPrice: 20);
+    expect(worth('2', 17000), 28333);
+    expect(worth('3', 1), 3, reason: '2.5 cents, half away from zero, and not three prices of 1 cent each');
+    expect(worth('2', 17000, rate: '0.5'), 14167);
+  });
 }

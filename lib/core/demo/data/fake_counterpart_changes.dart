@@ -189,7 +189,8 @@ class FakeCounterpartChanges {
     if (terms != null) ...[
       terms.currency,
       terms.wantedOn,
-      for (final l in terms.lines) (l.id, l.description, l.quantity, l.unit, l.priced ? (l.unitPriceCents, l.priceWithVat) : null),
+      for (final l in terms.lines)
+        (l.id, l.description, l.quantity, l.unit, l.priced ? (l.unitPriceCents, l.priceWithVat) : null),
     ],
   ].join('|');
 

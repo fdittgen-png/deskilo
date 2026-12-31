@@ -79183,7 +79183,7 @@ abstract class AppLocalizations {
   /// **'The supplier\'s price is {price}. This order is in {currency}: the price is not converted.'**
   String purchaseOrderPriceElsewhere(String price, String currency);
 
-  /// A price of an order line beside others that have the VAT in them: this one is before VAT
+  /// A price of an order line beside others that have the VAT in them: this one is before VAT; the amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'{amount} before VAT'**

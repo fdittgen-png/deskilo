@@ -7,8 +7,8 @@ import 'demo_purchase_book.dart';
 import 'demo_purchase_rules.dart';
 import 'demo_purchases_domain.dart';
 
-/// The order a Demo bill charges: its id, what its accepted goods come to before VAT and, where every price of them has the VAT in
-/// it, with VAT, and its currency.
+/// The order a Demo bill charges: its id, what its accepted goods come to before VAT and, where every price of them has
+/// the VAT in it, with VAT, and its currency.
 typedef DemoBillOrder = ({String orderId, int acceptedCents, int? acceptedGrossCents, String currency});
 
 /// The comparison of the Demo's bills with the goods their orders accepted.

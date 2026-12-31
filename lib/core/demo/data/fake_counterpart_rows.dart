@@ -192,7 +192,12 @@ List<PairedLines> pairedLines(Map<String, String> matches, CounterpartTerms? sal
 bool sameWords(CounterpartLine a, CounterpartLine b) => a.description == b.description && a.unit == b.unit;
 
 /// [line] with what is given here in place of its own; [pricedAs] is the line whose price it gets.
-CounterpartLine lineWith(CounterpartLine line, {String? match, num? quantity, CounterpartLine? pricedAs}) => CounterpartLine(
+CounterpartLine lineWith(
+  CounterpartLine line, {
+  String? match,
+  num? quantity,
+  CounterpartLine? pricedAs,
+}) => CounterpartLine(
   id: line.id,
   description: line.description,
   quantity: quantity ?? line.quantity,

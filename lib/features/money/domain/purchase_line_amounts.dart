@@ -14,9 +14,6 @@ import 'purchase_match.dart';
 /// An amount before VAT and the same amount with it, in minor units.
 typedef LineAmounts = ({int netCents, int grossCents});
 
-/// A VAT percent is reckoned with in millionths of a percent: more digits than a rate has.
-const int _percentScale = 1000000;
-
 /// What [quantity] at [unitPriceCents] comes to under the VAT of [percent], none where it is null. The price is one before VAT;
 /// with [priceGross] it has the VAT in it, and the VAT leaves the amount, not the price of one.
 LineAmounts purchaseLineAmounts({
@@ -33,8 +30,6 @@ LineAmounts purchaseLineAmounts({
 LineAmounts lineAmountsFrom(int amount, {required double? percent, required bool gross}) =>
     gross ? (netCents: vatSplit(amount, percent ?? 0).netCents, grossCents: amount) : (netCents: amount, grossCents: amount + _vatOn(amount, percent));
 
-/// The VAT of [percent] on [netCents], half away from zero; 0 without a percent.
-int _vatOn(int netCents, double? percent) => roundedHalfUp(
-  BigInt.from(netCents) * BigInt.from(((percent ?? 0) * _percentScale).round()),
-  BigInt.from(100 * _percentScale),
-);
+/// The VAT of [percent] on [netCents], half away from zero; 0 without a percent. The percent is read exactly, as a quantity is.
+int _vatOn(int netCents, double? percent) =>
+    roundedHalfUp(BigInt.from(netCents) * orderQuantityOf(percent ?? 0).micro, orderQuantityOf(100).micro);

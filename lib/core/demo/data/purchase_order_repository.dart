@@ -440,7 +440,8 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     return id;
   }
 
-  /// Whether [l], which says nothing of it, keeps the VAT in its price: a line of the order as it [was] has the same words, price and rate.
+  /// Whether [l], which says nothing of it, keeps the VAT in its price: a line of the order as it [was] has the same
+  /// words, price and rate.
   static bool _keepsGross(PurchaseOrder? was, PurchaseOrderLineDraft l) =>
       was?.lines.any(
         (w) =>
@@ -469,7 +470,8 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
         throw demoFieldRefused('lines[$i].unit_price_cents', 'missing', 'a line has a unit price');
       }
       if ((l.priceGross ?? false) && l.vatRatePercent == null) {
-        throw demoFieldRefused('lines[$i].price_gross', 'unexpected', 'a price with VAT in it needs the rate of the line');
+        const why = 'a price with VAT in it needs the rate of the line';
+        throw demoFieldRefused('lines[$i].price_gross', 'unexpected', why);
       }
     }
   }
