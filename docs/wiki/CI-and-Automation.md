@@ -383,6 +383,13 @@ The package of www.deskilo.org has the same folders. Its host lets browsers keep
 
 Before a build is published, `tool/web/demo_smoke.mjs` opens the Demo in it: every business with each of its people (`tool/web/demo_links.json`), at the width of a phone and of a computer. It also keeps one tab open while its server changes to the site after a publication, and opens the help there. An error of the page, a failed request, a refused load or a page that does not come within 60 seconds stops the publication.
 
+#### What a browser fetches, and when
+
+- **The first download** holds the start, the sign-in and English. `lib/main.dart` reaches the rest of the app only through `lib/app/whole_app_gate.dart`, which fetches it as a part of its own behind the sign-in; the in-app help, the task recorder, the Demo and every other language are parts of their own. `test/app/front_door_test.dart` reads the imports and names the way by which a page would come back into the first download.
+- **Whoever is signed in, or opens a page for everybody, waits for the whole app**, in the same page of the browser. It is not smaller than before; it only no longer stands before the sign-in.
+- **The page counts what arrives** (`web/boot_status.js`): it shows the share, says after 20 seconds without a byte that the start failed, and goes on from the last whole piece when somebody presses **Try again**. For that `tool/web/versioned_build.mjs` lays every file of the program above 1 MB down in packed pieces beside it (`<file>.pieces/`), adds the digest of each such file to the content policy of `index.html`, and writes the sizes and the names of the app's files into `flutter_bootstrap.js`.
+- `tool/web/slow_start_probe.mjs` opens the build on a line of 1.5 Mbit/s, on one that breaks and comes back, on one that stays broken, before and behind the sign-in, and with a program that is missing or ends with an error. `tool/web/first_load_trace.mjs` measures the first download and what follows it; the ceilings stand in `tool/web/size_budget.json`.
+
 ### Credentials and permissions
 
 Validation should be understood separately from delivery configuration. The workflow files state the exact secret names and conditions; values never belong in documentation or logs.

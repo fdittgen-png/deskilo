@@ -31,9 +31,10 @@ void main() {
     expect(entry.stack, isNotNull);
   });
 
-  test('main.dart installs the observer on the root ProviderScope', () {
-    final main = File('lib/main.dart').readAsStringSync();
-    // #4731: other observers may stand beside it (the form timings'), the trace's comes first
-    expect(main, contains(RegExp(r'observers: const \[TraceProviderObserver\(\)[,\]]')));
+  test('the app and the sign-in in front of it install the observer on their root ProviderScope', () {
+    for (final root in ['lib/app/whole_app.dart', 'lib/app/front_door.dart']) {
+      // #4731: other observers may stand beside it (the form timings'), the trace's comes first
+      expect(File(root).readAsStringSync(), contains(RegExp(r'observers: const \[TraceProviderObserver\(\)[,\]]')), reason: root);
+    }
   });
 }

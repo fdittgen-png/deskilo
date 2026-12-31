@@ -10,6 +10,7 @@
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/entry_intent.dart';
 import 'package:deskilo/app/entry_intents.dart';
+import 'package:deskilo/app/opening_route.dart';
 import 'package:deskilo/core/storage/entry_intent_store.dart';
 import 'package:deskilo/features/auth/domain/auth_outcome.dart';
 import 'package:deskilo/features/profile/domain/profile.dart';
@@ -32,6 +33,7 @@ Future<GoRouter> pumpApp(
   FakeProfileRepository? profile,
   FakeWorkspaceRepository? workspace,
   Override? me,
+  Uri? handedOver,
 }) async {
   tester.view.physicalSize = const Size(800, 1600);
   tester.view.devicePixelRatio = 1;
@@ -48,7 +50,7 @@ Future<GoRouter> pumpApp(
         workspace: workspace,
         entryIntent: store,
         opensOnPlan: false,
-      ), me ?? newMe()],
+      ), me ?? newMe(), handedOverRouteProvider.overrideWithValue(handedOver)],
       child: const DeskiloApp(),
     ),
   );
@@ -142,6 +144,30 @@ void main() {
       expect(container.read(entryIntentsProvider), isNull);
     });
   }
+
+  testWidgets('the app the web sign-in hands over to opens at that address, by way of the consent, and spends the draft',
+      (tester) async {
+    final store = InMemoryEntryIntentStore(EntryIntentDraft(
+      intent: const EntryIntent.openValidated('d1', '/money'),
+      installation: kDefaultInstallation,
+      userId: null,
+      expiresAt: kTestNow.add(const Duration(hours: 1)),
+    ).encode());
+    final router = await pumpApp(
+      tester,
+      auth: FakeAuthRepository.signedIn(),
+      store: store,
+      profile: FakeProfileRepository(profiles: [const Profile(id: 'user-1', displayName: 'Flo')], accepted: false),
+      handedOver: Uri.parse('/money'),
+    );
+    expect(location(router), '/consent');
+    await tester.tap(find.byKey(const ValueKey('consent-checkbox')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('consent-accept')));
+    await tester.pumpAndSettle();
+    expect(location(router), '/money');
+    expect(store.value, isNull);
+  });
 
   testWidgets('a restart resumes the draft; an expired one is dropped',
       (tester) async {

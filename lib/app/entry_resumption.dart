@@ -6,6 +6,7 @@
 // membership, a workspace, an MFA decision or a grant.
 import 'dart:async';
 
+import 'package:flutter/widgets.dart' show Router;
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -31,10 +32,16 @@ import 'routes/me_adapters.dart' show arrivedAt;
 /// page a new completer, so an awaited `push` never answered once a
 /// refresh had run. Restored from the live list, a refresh that leaves
 /// the person where they are keeps the stack as it is, answers included.
+///
+/// #5830 — and it takes the place of the page in the browser's history. Told
+/// as a page of its own, every question left one more entry of the same page,
+/// and Back seemed to do nothing until they were used up.
 void reaskRedirect(GoRouter router) {
   final config = router.routerDelegate.currentConfiguration;
   if (config.isEmpty) return router.refresh();
-  router.restore(config);
+  final context = router.routerDelegate.navigatorKey.currentContext;
+  if (context == null) return router.restore(config);
+  Router.neglect(context, () => router.restore(config));
 }
 
 /// A signed-out person's request is kept as the place to come back to —
