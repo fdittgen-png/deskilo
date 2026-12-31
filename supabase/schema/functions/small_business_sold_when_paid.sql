@@ -11,6 +11,8 @@ AS $function$
            make_date(p_year, 1, 1)::timestamp at time zone coalesce(nullif(w.timezone, ''), 'UTC') as since,
            make_date(p_year + 1, 1, 1)::timestamp at time zone coalesce(nullif(w.timezone, ''), 'UTC') as until,
            upper(btrim(coalesce(w.country_code, ''))) as country,
+           -- the rule the year before was counted by: that of its last day
+           p_rule = 'tax_due' and public.small_business_day_rule(w.country_code, make_date(p_year - 1, 12, 31)) = 'issued' as turned,
            -- what the return dates the invoices of this business by today
            case when p_rule = 'tax_due' then (select b.rule from public.vat_tax_point_basis_on(upper(btrim(coalesce(w.country_code, ''))),
              case when w.invoice_legal ->> 'vat_tax_point' in ('standard', 'invoice', 'cash') then w.invoice_legal ->> 'vat_tax_point'
@@ -90,6 +92,13 @@ AS $function$
   select v.due_on::timestamp at time zone ws.tz, v.due_on, 'invoice', d.number, d.currency, d.currency = ws.currency, v.goods, v.net - v.goods, v.unsaid, 0::bigint,
          case when d.currency = ws.currency then 0 else v.gross end::bigint, 'sold'
     from ws cross join delivered v join docs d on d.id = v.id where v.due_on >= make_date(p_year, 1, 1) and v.due_on < make_date(p_year + 1, 1, 1)
+  union all
+  -- goods delivered before a year that has a new rule and invoiced in it: the old rule asked for the invoice, the new one asks for the delivery
+  select d.issued_at, (d.issued_at at time zone ws.tz)::date, 'invoice', d.number, d.currency, false, sum(v.goods)::bigint, sum(v.net - v.goods)::bigint, sum(v.unsaid)::bigint,
+         0::bigint, 0::bigint, 'between'
+    from ws join delivered v on ws.turned and v.due_on < make_date(p_year, 1, 1)
+    join docs d on d.id = v.id and d.currency = ws.currency and d.issued_at >= ws.since and d.issued_at < ws.until
+   group by d.id, d.issued_at, d.number, d.currency, ws.tz having sum(v.net) <> 0
   union all
   select t.sold_at, (t.sold_at at time zone ws.tz)::date, t.kind, t.number, t.currency, t.currency = ws.currency, t.goods, t.services, 0::bigint, t.unsaid, t.total_minor, 'sold'
     from ws cross join lateral public.till_sold(ws.id, ws.since, ws.until) t;

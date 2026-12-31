@@ -68,6 +68,12 @@ AS $function$
     -- where the day of issue counts, the answer is the one it always was
     || case when rule.counts_on = 'issued' then '{}'::jsonb
             else (select jsonb_build_object('counts_on', rule.counts_on, 'unpaid_minor', coalesce(sum(s.goods + s.services), 0), 'unpaid_count', count(*))
-                    from sold s where s.state = 'unpaid') end
+                    from sold s where s.state = 'unpaid')
+              || (select jsonb_build_object(
+                    'counts_on_confirmed', exists (select 1 from public.tax_reference t where t.domain = 'tax_point' and t.key = 'small_business' and t.country = ws.country
+                                                     and t.valid_from <= ws.on_day and (t.valid_to is null or t.valid_to > ws.on_day) and t.confirmed),
+                    'between_rules', coalesce(jsonb_agg(jsonb_build_object('number', s.number, 'day', s.day, 'amount_minor', s.goods + s.services) order by s.n), '[]'::jsonb),
+                    'between_rules_minor', coalesce(sum(s.goods + s.services), 0))
+                    from sold s where s.state = 'between') end
     from ws cross join rule cross join sums;
 $function$

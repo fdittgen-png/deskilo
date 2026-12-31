@@ -157,8 +157,8 @@ insert into public.counter_receipt_lines(workspace_id, receipt_id, line_no, quan
 select pg_temp.u(107), pg_temp.u(1400 + n), 1, 1, '{"vat_percent": 0, "commercial": {"supply": "goods"}}', cents, 0, cents from (values (1, 600000), (2, 50)) r(n, cents);
 select is(pg_temp.sums(107) || ' till ' || (pg_temp.answer(107)->>'till_minor'), '2600050 50 2600000 open 0 0 till 50', 'an invoice paid at the till counts once, and a sale at the till as before');
 select is((select string_agg(k, ' ' order by k collate "C") from jsonb_object_keys(pg_temp.answer(107)) k),
-  'counts_on currency goods_minor limits not_counted services_minor till_goods_minor till_minor till_services_minor turnover_minor unpaid_count unpaid_minor unsaid_minor version year',
-  'every key of before is there, with three beside them');
+  'between_rules between_rules_minor counts_on counts_on_confirmed currency goods_minor limits not_counted services_minor till_goods_minor till_minor till_services_minor turnover_minor unpaid_count unpaid_minor unsaid_minor version year',
+  'every key of before is there, with six beside them');
 
 -- ── a country without the row: the answer of before ──────────────────────
 -- both functions as they stood before the day of payment
