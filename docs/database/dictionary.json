@@ -4,13 +4,13 @@
             "enums": 0,
             "views": 0,
             "tables": 542,
-            "columns": 8837,
+            "columns": 8840,
             "domains": 0,
             "partitions": 0,
             "foreignKeys": 1491
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "2cb97dfd1ed25778845a6419710c2b0fda16bd553c48d0c364bfc91443f47ad2",
+        "checksum": "896f2dc23756d0b6148a4071887230259dc7a8bac042ac95ed48362949a93989",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1565,
+        "schemaMarker": 1566,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -38852,6 +38852,27 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 11
+                },
+                {
+                    "name": "set_aside_at",
+                    "type": "timestamp with time zone",
+                    "comment": "When an accepted quote was set aside; null for every other quote.",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "set_aside_reason",
+                    "type": "text",
+                    "comment": "Why an accepted quote was set aside, in the words of the business.",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "set_aside_by_member_id",
+                    "type": "uuid",
+                    "comment": "The member who set the quote aside: an account of what happened, kept as it was, so it is no foreign key.",
+                    "notNull": false,
+                    "position": 14
                 }
             ],
             "indexes": [
@@ -38907,6 +38928,30 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "customer_quotes_set_aside",
+                    "type": "check",
+                    "columns": [
+                        "set_aside_at",
+                        "set_aside_reason",
+                        "status"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((((set_aside_at IS NULL) = (set_aside_reason IS NULL)) AND ((set_aside_at IS NULL) OR (status = 'cancelled'::text))))"
+                },
+                {
+                    "name": "customer_quotes_set_aside_reason",
+                    "type": "check",
+                    "columns": [
+                        "set_aside_reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((char_length(set_aside_reason) >= 1) AND (char_length(set_aside_reason) <= 500)))"
                 },
                 {
                     "name": "customer_quotes_status_check",
