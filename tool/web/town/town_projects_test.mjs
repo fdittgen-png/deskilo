@@ -92,7 +92,7 @@ test('a tap is no proof: what the page does not show afterwards is not done', as
   await assert.rejects(planHours(lost.context, { line: line('B1', 'Baseline', 'Q1', { qty: 410 }), plan }, lost.ways), /does not say "of 410 h planned"/);
   assert.equal(lost.book.of('A1'), undefined);
   const other = barn({ work: ['group: projectsKindEvent · Barn01-01 · walls · draft 6 Jan 2031 · 6 h · Bo High Planned'] });
-  await assert.rejects(assign(other.context, { line: piece, plan }, other.ways), /already, and not as the line says/);
+  await assert.rejects(assign(other.context, { line: piece, plan }, other.ways), /shows "Barn01-01" 2 times/);
 });
 
 test('a stopped run finds the piece that it gave and marks it as done once, on its own day', async () => {

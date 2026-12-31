@@ -49,23 +49,31 @@ export function workIn(words) {
   });
 }
 
-/** Opens the work of the project of [line] and answers the row of the piece of work [line] is about, or undefined. */
-const findEvent = ({ t, windows }, owner, { line, plan }) => owner.step('looks for "' + pieceOf(line) + '"', async (app) => {
+/**
+ * Opens the work of the project of [line] and answers the rows of the piece of work [line] is about. Only the events are
+ * shown for it: the times of a month would hide it far below. The filter stands above the list, behind its button.
+ */
+const findEvents = ({ t, windows }, owner, { line, plan }) => owner.step('looks for "' + pieceOf(line) + '"', async (app) => {
   await openProject(app, t, projectAt(plan, line).name, 'projectsTabWork');
-  await app.choose(t('myReservationsColumnKind'), t('projectsKindEvent')); // the times of a month would hide it far below
-  await app.idle();
   const rows = (words) => workIn(words).filter((one) => one.kind === t('projectsKindEvent') && one.label.startsWith(pieceOf(line) + ' '));
   const scroll = (by) => windows.scroll(owner.who, by);
   await scroll(-100000);
-  return rows(await wordsThrough(app, scroll, (words) => rows(words).length > 0))[0];
+  if (!(await app.words()).includes('button: ' + t('projectWorkFilters', { count: 1 }))) { // it may be set from the look before
+    await app.tap(t('projectWorkFilters', { count: 0 }), { exact: true, nth: -1 });
+    await app.choose(t('myReservationsColumnKind'), t('projectsKindEvent'));
+    await app.tap(t('commonClose'), { exact: true, nth: -1 });
+    await app.idle();
+  }
+  return rows(await wordsThrough(app, scroll, (words) => rows(words).length > 0));
 });
 
 /** Who is named on the page as the one who does the work of [line]; a business of one person names nobody. */
 const nameOn = (file, plan, line) => (plan.members?.length ? personCalled(file, plan.id, line.party).name : '');
 
-/** What is not as [line] says on [row], the event of an assignment: its day, its length, or who does it. */
-function assignedWrong(file, { line, plan }, row) {
+/** What is not as [line] says on [rows], the event of an assignment: its day, its length, or who does it; there is one. */
+function assignedWrong(file, { line, plan }, [row, ...more]) {
   if (!row) return ['the project does not show "' + pieceOf(line) + '"'];
+  if (more.length) return ['the project shows "' + pieceOf(line) + '" ' + (more.length + 1) + ' times'];
   const wrong = [], minutes = Number(line.qty) * 60, who = nameOn(file, plan, line);
   if (row.label !== eventName(line)) wrong.push('is called "' + row.label + '"');
   if (row.day !== line.date) wrong.push('stands on ' + row.day + ', not on ' + line.date);
@@ -76,15 +84,16 @@ function assignedWrong(file, { line, plan }, row) {
 
 /** Gives the piece of work of [line] to its person: an event of the project with its day, its planned hours and who does it. */
 export async function assign(context, { line, plan }, { asOwner = ownerOf, again = startOver } = {}) {
-  const { book, t, file } = context, the = { line, plan }, owner = await asOwner(context, plan);
+  const { book, t, file, windows } = context, the = { line, plan }, owner = await asOwner(context, plan);
   await book.once(line.id, {
     look: async () => {
-      const row = await findEvent(context, owner, the);
-      return row && !assignedWrong(file, the, row).length ? { event: row.label } : null;
+      const rows = await findEvents(context, owner, the);
+      return assignedWrong(file, the, rows).length ? null : { event: rows[0].label };
     },
     act: async () => {
-      if (await findEvent(context, owner, the)) throw new Error(line.id + ': the project shows "' + pieceOf(line) + '" already, and not as the line says');
       await owner.step('gives "' + eventName(line) + '" to ' + line.party, async (app) => {
+        await openProject(app, t, projectAt(plan, line).name, 'projectsTabWork');
+        await windows.scroll(owner.who, -100000); // the buttons stand at the top
         await app.tap(t('projectsAddKind', { kind: t('projectsKindEvent') }));
         await app.fill(t('projectsFieldName'), eventName(line));
         if (plan.members?.length) await app.choose(t('projectsFieldWorker'), nameOn(file, plan, line));
@@ -94,7 +103,7 @@ export async function assign(context, { line, plan }, { asOwner = ownerOf, again
         await app.idle();
       });
       await again(owner, t);
-      const wrong = assignedWrong(file, the, await findEvent(context, owner, the));
+      const wrong = assignedWrong(file, the, await findEvents(context, owner, the));
       if (wrong.length) throw new Error(line.id + ': ' + wrong.join('; '));
       return { event: eventName(line) };
     },
@@ -110,16 +119,16 @@ export async function finish(context, { line, plan }, { asOwner = ownerOf, again
     return said && isoOf(said);
   };
   await book.once(line.id, {
-    look: async () => { const day = doneOn(await findEvent(context, owner, the)); return day === line.date ? { day } : null; },
+    look: async () => { const day = doneOn((await findEvents(context, owner, the))[0]); return day === line.date ? { day } : null; },
     act: async () => {
-      const row = await findEvent(context, owner, the);
+      const [row] = await findEvents(context, owner, the);
       if (!row || doneOn(row)) throw new Error(line.id + ': "' + pieceOf(line) + '" ' + (row ? 'was done on ' + doneOn(row) : 'is not on the page of the project'));
       await owner.step('marks "' + pieceOf(line) + '" as done', async (app) => {
         await app.tap(t('boardPlanDone'), { beside: t('projectsKindEvent') + ' · ' + pieceOf(line) + ' ' });
         await app.idle();
       });
       await again(owner, t);
-      const day = doneOn(await findEvent(context, owner, the));
+      const day = doneOn((await findEvents(context, owner, the))[0]);
       if (day !== line.date) throw new Error(line.id + ': "' + pieceOf(line) + '" ' + (day ? 'was done on ' + day + ', not on ' + line.date : 'is not marked as done'));
       return { day };
     },
