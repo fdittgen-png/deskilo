@@ -13,5 +13,9 @@
   "smallBusinessTillNews": "Le vendite della cassa contano ora per il limite delle piccole imprese. Con esse, il Suo fatturato ha superato {limit} il {day}.",
   "smallBusinessTillNewsRead": "Ho letto questo",
   "smallBusinessUnknown": "Il Suo fatturato per il limite delle piccole imprese non è noto, perché non è stato possibile leggerlo.",
-  "smallBusinessHelpTitle": "Il limite delle piccole imprese"
+  "smallBusinessHelpTitle": "Il limite delle piccole imprese",
+  "smallBusinessCountedOn": "{day, select, paid{Qui una fattura conta il giorno in cui è pagata.} taxDue{Qui un servizio conta il giorno in cui è pagato, o il giorno della sua fattura se Lei ha scelto così per la Sua IVA. I beni contano il giorno in cui sono consegnati.} other{Qui una fattura conta il giorno in cui è emessa.}}",
+  "smallBusinessUnpaid": "Non ancora pagato: {amount} da {count, plural, one{1 fattura} other{{count} fatture}}. L’importo conta quando arriva il denaro.",
+  "smallBusinessToGiveBack": "Ancora da restituire: {amount}. L’importo è sottratto quando Lei lo restituisce.",
+  "smallBusinessUndated": "Pagato, ma senza giorno di pagamento registrato: {documents}{more, plural, =0{} one{ e 1 altro} other{ e altri {more}}}. Questi importi mancano nel Suo fatturato del {year}."
 }

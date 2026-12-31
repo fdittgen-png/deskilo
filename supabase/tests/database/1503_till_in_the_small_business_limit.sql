@@ -32,9 +32,11 @@ begin
          (l->>0)::bigint, 0, (l->>0)::bigint
     from jsonb_array_elements(p_lines) with ordinality x(l, n);
 end $$;
--- an invoice with its lines, each amount with what it says it sold
+-- an invoice with its lines, each amount with what it says it sold, paid at the moment it was issued: this file is about the till, and the day
+-- of payment has a file of its own
 create function pg_temp.invoice(p_ws int, p_id int, p_at timestamptz, p_lines jsonb, p_kind text default 'full', p_voided boolean default false,
-                                p_currency text default 'EUR') returns void language sql as $$
+                                p_currency text default 'EUR') returns void language plpgsql as $$
+begin
   insert into public.invoices(id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name, workspace_name,
                               issuer_name, signature, kind, period, issued_at, vat_totals, voided_at)
   select pg_temp.u(p_id), pg_temp.u(p_ws), pg_temp.u(100 + p_ws), pg_temp.u(100 + p_ws), 'F' || p_id, 'Sold',
@@ -44,7 +46,12 @@ create function pg_temp.invoice(p_ws int, p_id int, p_at timestamptz, p_lines js
          sum((l->>0)::bigint), p_currency, 'M', 'W', 'M', 's', p_kind, null, p_at,
          jsonb_build_array(jsonb_build_object('percent', 0, 'category', 'E', 'gross_cents', sum((l->>0)::bigint), 'net_cents', sum((l->>0)::bigint), 'vat_cents', 0)),
          case when p_voided then p_at end
-    from jsonb_array_elements(p_lines) l $$;
+    from jsonb_array_elements(p_lines) l;
+  set local session_replication_role = replica;
+  insert into public.invoice_matches(company_id, workspace_id, invoice_id, paid_cents, resolution, status, matched_at)
+  select i.company_id, i.workspace_id, i.id, abs(i.total_cents), 'exact', 'confirmed', p_at from public.invoices i where i.id = pg_temp.u(p_id);
+  set local session_replication_role = origin;
+end $$;
 create function pg_temp.answer(p_ws int, p_year int default 2026) returns jsonb language sql as $$
   select public.small_business_turnover_v1(pg_temp.u(p_ws), p_year) $$;
 -- the sums of a year: everything, goods, services, and of these the till
