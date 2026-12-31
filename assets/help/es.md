@@ -960,6 +960,7 @@ Usted necesita la mesa entera, la sala entera o toda la planta, para una reunió
 
 - Un miembro necesita el derecho a reservar espacios enteros; los propietarios y los administradores lo tienen. Sin él, la hoja dice **No tiene permiso para reservar una mesa, oficina o planta entera.**
 - Un espacio entero no se puede reservar mientras una de sus plazas esté ocupada en ese periodo, y ninguna plaza se puede reservar mientras su mesa, sala o planta esté reservada como un todo.
+- **Registrarse** aparece en la hoja en cuanto ha empezado el periodo indicado. Para un periodo que aún no ha llegado solo está **Reservar**.
 - Cuando el propietario pide aprobación, la reserva de un espacio entero bloquea el espacio de inmediato y espera a los validadores; si la rechazan, se cancela.
 
 **Véase también:** [Cuando una reserva está pendiente de confirmación](help:user.reserve.awaiting) · [Escanear un código de espacio](help:user.reserve.scan)
@@ -5733,7 +5734,7 @@ Usted quiere que un equipo pueda ocupar una planta completa durante un día.
 **Conviene saber**
 
 - El botón de capas aparece relleno cuando la planta es reservable por completo.
-- Reservar una planta, oficina o mesa entera exige además la función **Reservas de mesa, oficina y planta**. Cada miembro necesita el derecho de reservar plantas; los administradores lo tienen automáticamente. Véase [Un interruptor de función](help:user.features.switch).
+- Reservar una planta, oficina o mesa entera exige además la función **Reservas de mesa, oficina y planta**. Cada miembro necesita el derecho de reservar plantas; los administradores lo tienen automáticamente. Véase [Un interruptor de función](help:user.features.switch). Mientras la función está desactivada, el interruptor lo dice, con **Activar** para quien puede activar funciones.
 
 **Véase también:** [Propiedades de oficinas y mesas](help:user.space.editor.office)
 
@@ -12060,6 +12061,7 @@ Usted quiere que el espacio cierre los días festivos sin que nadie los reserve 
 
 - Hay listas de días festivos incluidas para Francia y Alemania. Para otros países, active *Días festivos* e *Importar días festivos* (datos abiertos, requiere conexión). No se crea nada antes de que usted lo confirme.
 - Se rechaza una reserva en un día de cierre, y el plano muestra el día como cerrado con su motivo.
+- Un día que ya está cerrado se queda como está: si lo añade otra vez, la aplicación lo dice, y **Añadir días festivos** indica cuántos días se han creado y cuántos ya existían. Cada persona lee los nombres de los días festivos en su idioma.
 - Los meses ya facturados se omiten, así que añada los días de cierre antes de que el mes se cierre.
 
 **Véase también:** [Días de cierre](help:user.workspace.availability.closure-days) · [Días festivos](help:user.workspace.availability.public-holidays)
