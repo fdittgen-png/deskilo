@@ -19,6 +19,11 @@ enum BookPeriodReason {
       values.firstWhere((v) => v.wire == s, orElse: () => owner);
 }
 
+/// Whether a period whose last day is [to] is over on [businessDay], the day of the business: on the last day itself a
+/// payment can still come in.
+bool bookPeriodIsOver(DateTime to, DateTime businessDay) =>
+    DateTime.utc(to.year, to.month, to.day).isBefore(DateTime.utc(businessDay.year, businessDay.month, businessDay.day));
+
 class BookPeriod {
   const BookPeriod({
     required this.id,

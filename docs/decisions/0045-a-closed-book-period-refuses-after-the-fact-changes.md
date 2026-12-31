@@ -18,7 +18,13 @@ was filed, and the accountant needs to know which file was handed over when.
    invoice issued inside it, and inserting or changing a payment match (or its
    write-off) dated inside it. The wording names the remedy: a credit note in
    the open period. Day = the workspace-local day.
-3. **A period that has not ended cannot be closed.**
+3. **A period that has not ended cannot be closed.** It has ended when its last
+   day is before today of the space (`workspace_today`, a chosen date
+   included): on the last day itself a payment can still come in. The refusal
+   (`DKB09`) names the first day on which it works. Filing a VAT return by hand
+   follows the same rule where it closes the period; a return the tax authority
+   took itself is recorded whatever the day, because its receipt must not be
+   lost.
 4. **The guards hold regardless of the flag.** `accountingPeriods` (platform,
    off, under `accountingBook`) gates closing, reopening, the log and the
    automatic close; a period that was closed stays closed if the flag is

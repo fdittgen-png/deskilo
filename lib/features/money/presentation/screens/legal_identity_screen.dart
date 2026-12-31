@@ -30,6 +30,7 @@ import '../books/books_link_tile.dart';
 import '../invoice_actions.dart' show watchWorkspaceTaxReference, workspaceTaxReference;
 import '../widgets/address_window_field.dart';
 import '../widgets/canada_tax_fields.dart';
+import '../widgets/design_moved_question.dart';
 import '../widgets/einvoice_identity_fields.dart';
 import '../widgets/legal_identity_sections.dart';
 import '../widgets/legal_identity_vat_fields.dart';
@@ -179,21 +180,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
       return;
     }
     setState(() => _saving = true);
-    final layout = ref.read(invoicePdfTemplateProvider).value;
-    final saved = await runGuarded(
-      context,
-      domain: 'money',
-      message: 'legal identity save failed',
-      errorText: l10n.workspaceGenericError,
-      // The ORDER is the decision and it lives in the command (#1449):
-      // the template first, because a stray window is cosmetic and a
-      // stray identity is an invoice that contradicts itself.
-      action: () => ref.read(legalIdentityProvider).save(
-            _request((id: workspace.id, countryCode: workspace.countryCode, currencyCode: workspace.currencyCode), _window == null ? layout?.addressWindow : _window!.window),
-            currentTemplate: layout,
-            usualRates: usualVatRatesOf(ref, workspace.countryCode),
-          ),
-    );
+    final saved = await _store((id: workspace.id, countryCode: workspace.countryCode, currencyCode: workspace.currencyCode));
     if (!mounted) return;
     setState(() => _saving = false);
     if (!saved) return;
@@ -204,6 +191,39 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
       context,
       l10n.legalIdentitySaved,
     );
+  }
+
+  /// Takes [window] as the place of the recipient; null follows the country.
+  void _choose(AddressWindow? window) => setState(() => _window = (window: window));
+
+  /// Saves the fields for [business]; true once they are stored. When somebody else moved the window of the envelope since
+  /// the page showed it, the person is asked which one stands, and nothing is stored before that.
+  Future<bool> _store(_Business business) async {
+    var layout = ref.read(invoicePdfTemplateProvider).value;
+    while (true) {
+      var moved = const <MovedDesign>[];
+      final saved = await runGuarded(
+        context,
+        domain: 'money',
+        message: 'legal identity save failed',
+        errorText: context.l10n.workspaceGenericError,
+        // The ORDER is the decision and it lives in the command (#1449):
+        // the template first, because a stray window is cosmetic and a
+        // stray identity is an invoice that contradicts itself.
+        action: () async => moved = await movedDesignsOf(() => ref.read(legalIdentityProvider).save(
+              _request(business, _window == null ? layout?.addressWindow : _window!.window),
+              currentTemplate: layout,
+              usualRates: usualVatRatesOf(ref, business.countryCode),
+            )),
+      );
+      if (!saved || !mounted) return false;
+      final (:part, :value) = moved.firstOrNull ?? (part: null, value: null);
+      if (part == null || layout == null) return true;
+      final answers = await askAboutMovedDesigns(context, moved, look: (_, _) async {});
+      if (answers == null || !mounted) return false;
+      final seen = layout = part.put(layout, value?.now);
+      if (answers[part] == DesignAnswer.theirs) _choose(seen.addressWindow);
+    }
   }
 
   /// The saved identity into the fields, once: later builds keep what the
@@ -391,7 +411,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
                 key: const ValueKey('legal-identity-address-window-field'),
                 choice: _window,
                 countryCode: countryCode,
-                onChanged: (window) => setState(() => _window = (window: window)),
+                onChanged: _choose,
               ),
             ],
           ),

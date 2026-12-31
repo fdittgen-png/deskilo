@@ -2,7 +2,6 @@
 lib/app/desk_members/member_change_task.dart: 2
 lib/app/desk_members/member_desk_providers.dart: 1
 lib/features/members/presentation/widgets/privacy_admin_sheets.dart: 3
-lib/features/money/application/book_period_commands.dart: 1
 lib/features/money/domain/einvoice_mandates.dart: 1
 lib/features/money/domain/invoicing_wizard.dart: 3
 lib/features/money/presentation/customer_statement_period_print.dart: 2
@@ -16,7 +15,6 @@ lib/features/money/presentation/screens/workspace_status_screen.dart: 2
 lib/features/money/presentation/widgets/accounting_delivery_actions.dart: 1
 lib/features/money/presentation/widgets/accounting_transfers_list.dart: 1
 lib/features/money/presentation/widgets/billing_rules_dialog.dart: 2
-lib/features/money/presentation/widgets/book_periods_sheet.dart: 4
 lib/features/money/presentation/widgets/book_profile_sheet.dart: 1
 lib/features/money/presentation/widgets/equipment_dialogs.dart: 4
 lib/features/money/presentation/widgets/member_tax_certificates.dart: 1

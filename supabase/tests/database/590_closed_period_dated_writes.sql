@@ -146,8 +146,11 @@ select is(pg_temp.out_payment('2026-02-01'), 'no refusal', 'one dated in the ope
 select is(pg_temp.reopen(current_setting('t.y2025')), 'the accountant found an error', 'the owner reopens 2025');
 select unalike(pg_temp.goods('move', 502, pg_temp.line(3, 'SUPPLIER', 'MAIN'), timestamptz '2025-06-16 10:00+02'), 'ERR%',
   'the receipt refused before is taken now, under the same request id');
-select is(pg_temp.close(public.workspace_today(pg_temp.u(101)), public.workspace_today(pg_temp.u(101)))::jsonb ->> 'reason', 'owner',
-  'a period that ends today can be closed today');
+select is(left(pg_temp.close(public.workspace_today(pg_temp.u(101)), public.workspace_today(pg_temp.u(101))), 9), 'ERR DKB09',
+  'a period that ends today is not closed today: it is not over');
+-- books may still hold a period closed while its last day ran
+insert into public.book_periods (workspace_id, period_from, period_to, reason)
+select pg_temp.u(101), d, d, 'owner' from (select public.workspace_today(pg_temp.u(101)) as d) today;
 select is(public.book_period_closed(pg_temp.u(101), public.workspace_today(pg_temp.u(101)))::text
           || ' ' || (pg_temp.goods('move', 507, pg_temp.line(1, 'SUPPLIER', 'MAIN')) <> 'ERR DKB08')::text
           || ' ' || (left(pg_temp.pay(null, '2026-03'), 3) <> 'ERR')::text,

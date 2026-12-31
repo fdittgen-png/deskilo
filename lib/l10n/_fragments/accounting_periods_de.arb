@@ -19,9 +19,45 @@
   "@bookPeriodsClose": {
     "description": "#2365 accounting periods"
   },
-  "bookPeriodsCloseBody": "Wählen Sie den ersten und den letzten Tag. Eine Periode, die noch nicht zu Ende ist, kann nicht abgeschlossen werden.",
+  "bookPeriodsCloseBody": "Wählen Sie den ersten und den letzten Tag. Eine Periode, die noch nicht zu Ende ist, kann nicht abgeschlossen werden: Der letzte wählbare Tag ist der {day}.",
   "@bookPeriodsCloseBody": {
-    "description": "#2365 accounting periods"
+    "description": "Closing a period of the books: what to choose; day is yesterday, the last day a period can end on",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bookPeriodsNothingYet": "Alle vergangenen Tage sind schon abgeschlossen. Die nächste Periode können Sie ab dem {day} abschließen.",
+  "@bookPeriodsNothingYet": {
+    "description": "Said instead of offering days when every day that is over is closed already; day is the first day on which something can be closed again",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalBookPeriodNotOver": "Diese Periode ist noch nicht zu Ende. Sie können sie ab dem {day} abschließen.",
+  "@refusalBookPeriodNotOver": {
+    "description": "Refusal DKB09, not_over: the last day of the period to close is today or later; day is the first day on which it can be closed",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalBookPeriodReturnNotOver": "Der Zeitraum dieser Erklärung ist noch nicht zu Ende. Mit der Abgabe wird die Periode abgeschlossen; Sie können sie deshalb ab dem {day} als abgegeben markieren.",
+  "@refusalBookPeriodReturnNotOver": {
+    "description": "Refusal DKB09, not_over of a return: a VAT return closes its period where periods are kept; day is the first day on which it can be filed",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalBookPeriodOverlap": "Ein Teil dieser Periode ist schon abgeschlossen. Wählen Sie Tage, die in keiner abgeschlossenen Periode liegen.",
+  "@refusalBookPeriodOverlap": {
+    "description": "Refusal DKB09, overlap: a day of the period to close is closed already"
   },
   "bookPeriodsFrom": "Erster Tag",
   "@bookPeriodsFrom": {

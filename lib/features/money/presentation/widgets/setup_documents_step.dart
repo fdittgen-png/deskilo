@@ -12,6 +12,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/failure/moved_value.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/realtime/saved_to.dart';
@@ -23,11 +25,14 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/setup_step_layout.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../../l10n/dictionary_labels.dart';
 import '../../application/save_invoice_look.dart';
 import '../../domain/invoice_pdf_template.dart';
 import '../../providers/money_providers.dart';
 import '../report_defaults.dart';
+import 'design_draft_letter.dart';
+import 'design_moved_question.dart';
 import 'report_editor_dialogs.dart';
 import 'setup_sample_invoice.dart';
 
@@ -98,22 +103,52 @@ class _DocumentsPageState extends ConsumerState<_DocumentsPage> {
     final l10n = context.l10n;
     _busy.value = true;
     final saves = SavedTables(ref, const ['workspaces']);
-    final ok = await runGuarded(
-      context,
-      domain: 'money',
-      message: 'setup invoice look failed',
-      errorText: l10n.setupGrowSaveFailed,
-      action: () => ref
-          .read(saveInvoiceLookProvider)
-          .apply(widget.workspaceId, look.bands),
-    );
+    final outcome = await _replace(look.bands);
     unawaited(saves.refresh());
     if (!mounted) return;
     _busy.value = false;
-    if (!ok) return;
+    if (outcome == null) return;
     _look.value = null;
-    AppSnack.success(context, l10n.setupGrowDocumentsSaved);
+    if (outcome.keptTheirs) return;
+    AppSnack.success(context, [l10n.setupGrowDocumentsSaved, ?_replaced(l10n, outcome.over)].join(' '));
   }
+
+  /// Saves [look] as the invoice's design, asking as often as somebody else changed the invoice since it was shown. Answers
+  /// the version it went over, if there was one, or that the other version was kept; null when nothing was decided.
+  Future<({MovedValue? over, bool keptTheirs})?> _replace(ReportBands look) async {
+    var opened = widget.stored;
+    MovedValue? over;
+    while (true) {
+      var moved = const <MovedDesign>[];
+      final ok = await runGuarded(
+        context,
+        domain: 'money',
+        message: 'setup invoice look failed',
+        errorText: context.l10n.setupGrowSaveFailed,
+        action: () async => moved = await movedDesignsOf(
+          () => ref.read(saveInvoiceLookProvider).apply(widget.workspaceId, look, opened: opened),
+        ),
+      );
+      if (!ok || !mounted) return null;
+      if (moved.isEmpty) return (over: over, keptTheirs: false);
+      final answers = await askAboutMovedDesigns(
+        context,
+        moved,
+        look: (part, stored) async => preparePartLetter(context, ref, part, part.put(opened, stored))?.show(context, ref),
+      );
+      if (answers == null || !mounted) return null;
+      if (answers.containsValue(DesignAnswer.theirs)) return (over: null, keptTheirs: true);
+      over = moved.single.value;
+      opened = moved.single.part.put(opened, over.now);
+    }
+  }
+
+  /// What the look went [over], when somebody else saved it while this page was open; null when nobody did.
+  String? _replaced(AppLocalizations l10n, MovedValue? over) => switch ((over, over?.changedBy, over?.changedAt)) {
+    (null, _, _) => null,
+    (_, final by?, final at?) => l10n.setupGrowDocumentsReplacedBy(by, appFormatOf(context).dateTime(at)),
+    _ => l10n.setupGrowDocumentsReplacedOther,
+  };
 
   @override
   Widget build(BuildContext context) {
