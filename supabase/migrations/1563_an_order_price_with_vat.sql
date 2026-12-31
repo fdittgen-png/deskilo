@@ -35,6 +35,7 @@ language sql immutable set search_path to 'public' as $function$
 $function$;
 revoke execute on function public.purchase_order_line_amounts(public.purchase_order_lines, numeric) from public, anon, authenticated;
 
+-- restates 1152
 create or replace function public.purchase_order_expected_cents(p_order_id uuid)
 returns bigint language sql stable security definer set search_path to 'public' as $function$
   select coalesce(sum((public.purchase_order_line_amounts(l, l.received_quantity)).net), 0)::bigint
@@ -181,6 +182,7 @@ begin
 end;
 $function$;
 
+-- restates 0681
 CREATE OR REPLACE FUNCTION public.purchase_order_lines_guard()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -202,7 +204,8 @@ begin
     return new;
   end if;
   if public.interworkspace_line_moves(tg_op, old, new) then return coalesce(new, old); end if;
-  raise exception 'the lines of a sent purchase order are frozen';
+  raise exception 'the lines of a sent purchase order are frozen' using errcode = 'DKG32',
+    detail = jsonb_build_object('reason', 'not_draft', 'state', v_state)::text;
 end;
 $function$;
 revoke execute on function public.purchase_order_expected_cents(uuid) from public, anon;

@@ -101,7 +101,7 @@ select is(pg_temp.bill((select j from o where name = 'two'), '{34000}', '{5667}'
 select is(pg_temp.bill((select j from o where name = 'two'), '{17000,17000}', '{2833,2833}'), 'true 28333', 'also with the tax rounded for each piece');
 select is(pg_temp.bill((select j from o where name = 'two'), '{34001}', '{5667}'), 'false 28333', 'a bill of 340.01 does not');
 select throws_ok($$ update public.purchase_order_lines set price_gross = false where order_id = (select (j ->> 'id')::uuid from o where name = 'two') $$,
-  'P0001', 'the lines of a sent purchase order are frozen', 'the choice of a sent order does not change');
+  'DKG32', null, 'the choice of a sent order does not change');
 
 -- odd amounts and quantities: the amounts are those of an invoice line
 insert into o select 'odd', pg_temp.lines(jsonb_build_array(pg_temp.line('Oil', 1.333, 999, '{"vat_rate_percent": 5.5, "price_gross": true}'),

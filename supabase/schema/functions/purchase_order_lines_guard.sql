@@ -21,6 +21,7 @@ begin
     return new;
   end if;
   if public.interworkspace_line_moves(tg_op, old, new) then return coalesce(new, old); end if;
-  raise exception 'the lines of a sent purchase order are frozen';
+  raise exception 'the lines of a sent purchase order are frozen' using errcode = 'DKG32',
+    detail = jsonb_build_object('reason', 'not_draft', 'state', v_state)::text;
 end;
 $function$

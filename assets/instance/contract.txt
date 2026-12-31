@@ -8344,7 +8344,7 @@ routine public.purchase_order_goods_again_v1(p_workspace_id uuid, p_order_id uui
 routine public.purchase_order_json(p_order uuid) -> jsonb | function | definer | stable | exec:service_role | body:21fcb131829e
 routine public.purchase_order_line_amounts(l purchase_order_lines, p_quantity numeric, OUT net bigint, OUT gross bigint) -> record | function | invoker | immutable | exec:service_role | body:a2ae91569b8f
 routine public.purchase_order_line_bill(p_order_id uuid, p_line_no integer) -> text | function | definer | stable | exec:service_role | body:c27daaa8002a
-routine public.purchase_order_lines_guard() -> trigger | function | invoker | volatile | exec:service_role | body:124adf5dcff9
+routine public.purchase_order_lines_guard() -> trigger | function | invoker | volatile | exec:service_role | body:6842ddd5beeb
 routine public.purchase_order_lines_scale() -> trigger | function | invoker | volatile | exec:service_role | body:ad9cf283566e
 routine public.purchase_order_mail_key_resolved(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:9945d8c406f3
 routine public.purchase_order_mail_secret_name(p_workspace_id uuid) -> text | function | invoker | immutable | exec:service_role | body:54410aed101e

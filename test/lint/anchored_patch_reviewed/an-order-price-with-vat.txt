@@ -1,4 +1,7 @@
 # Restates interworkspace_into_purchase_order from its snapshot (supabase/schema/functions, pg_get_functiondef of the schema replayed
 # up to 1561), which carries the patches of 1506 for the variant of a line. The new body differs from it only where the price of a
 # line is written or compared. pgTAP 1418_partner_order_changes runs it with prices before VAT.
+# purchase_order_lines_guard likewise: it keeps the variant of a line and the changes a linked business may make, compares the new column
+# too, and refuses with a code. pgTAP 1563 and 1418 run it.
 interworkspace_into_purchase_order@1563
+purchase_order_lines_guard@1563
