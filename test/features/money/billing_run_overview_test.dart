@@ -54,6 +54,7 @@ void main() {
       'failed_runs': [_json('invoice_run', 'server_fault', detail: ['fault'], member: null)],
     });
     expect(read.lastRun?.issued, 2);
+    expect(read.lastRun?.day, DateTime(2026, 10, 30));
     expect(read.notIssued.first.detail, ['buyer_address']);
     expect(read.notIssued.last.kind, NotIssuedKind.unknown);
     expect(read.notIssued.last.reason, NotIssuedReason.unknown);

@@ -5,6 +5,7 @@ import '../../../core/backend/connected_installation_providers.dart';
 import '../../../core/backend/context_client_providers.dart';
 import '../../../core/backend/personal_home_providers.dart';
 import '../../auth/providers/auth_providers.dart';
+import '../../workspace/providers/business_server_providers.dart';
 import '../application/directory_actions.dart';
 import '../application/place_at_address.dart';
 import '../data/supabase_account_contact_repository.dart';
@@ -25,10 +26,10 @@ part 'directory_providers.g.dart';
 DirectoryActions directoryActions(Ref ref) =>
     DirectoryActions(ref.watch(directoryParticipantRepositoryProvider));
 
-/// #1847 — the owner's publication editor (management).
+/// #1847 — the owner's publication editor (management) of [workspace].
 @riverpod
-PublicationActions publicationActions(Ref ref) =>
-    PublicationActions(ref.watch(publicationRepositoryProvider));
+PublicationActions publicationActions(Ref ref, String workspace) =>
+    PublicationActions(ref.watch(publicationRepositoryProvider(workspace)));
 @riverpod
 AccountContactActions accountContactActions(Ref ref, {String source = ''}) =>
     AccountContactActions(
@@ -51,10 +52,11 @@ PublicDiscoveryRepository publicDiscoveryRepository(Ref ref) =>
       transport: ref.watch(publicTransportProvider),
     );
 
+/// The public page of [workspace], on the server the business lives on.
 @riverpod
-PublicationRepository publicationRepository(Ref ref) {
+PublicationRepository publicationRepository(Ref ref, String workspace) {
   ref.watch(authStateProvider);
-  return SupabasePublicationRepository(ref.watch(personalClientProvider));
+  return SupabasePublicationRepository(ref.watch(businessClientProvider(workspace)));
 }
 
 @riverpod
@@ -100,12 +102,19 @@ AccountContactRepository accountContactRepository(
 @riverpod
 Future<bool> contactAvailability(Ref ref, {String source = ''}) =>
     ref.watch(accountContactRepositoryProvider(source: source)).availability();
+
+/// Whether I am shown as an administrator of [workspace], asked on its own server.
 @riverpod
-Future<bool> adminVisibility(Ref ref, String workspace) =>
-    ref.watch(accountContactRepositoryProvider()).adminVisibility(workspace);
+Future<bool> adminVisibility(Ref ref, String workspace) => ref
+    .watch(accountContactRepositoryProvider(source: ref.watch(businessSourceProvider(workspace))))
+    .adminVisibility(workspace);
+
+/// Whether [member] of the open business is employed there, asked on the server of that business.
 @riverpod
-Future<bool> employmentStatus(Ref ref, String member) =>
-    ref.watch(accountContactRepositoryProvider()).employment(member);
+Future<bool> employmentStatus(Ref ref, String member) => ref
+    .watch(accountContactRepositoryProvider(source: ref.watch(openBusinessSourceProvider)))
+    .employment(member);
+
 @riverpod
 Future<List<AccountPersonRow>> accountContacts(
   Ref ref,

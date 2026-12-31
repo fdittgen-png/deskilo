@@ -4,13 +4,13 @@
             "enums": 0,
             "views": 0,
             "tables": 540,
-            "columns": 8796,
+            "columns": 8797,
             "domains": 0,
             "partitions": 0,
             "foreignKeys": 1477
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "95820ed32032d34e1f1278b211f72fc62ebe00c1ca2b795bfbe8dc7fc2e6ae81",
+        "checksum": "a9adf25c67199954974c8b91996470b4c4af35417ce43aa4a76b304eaf0d3350",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1550,
+        "schemaMarker": 1551,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -154784,6 +154784,14 @@
                     "comment": "Since when the business was live for the first time; empty for a side that only ever was a test side. Kept by a trigger, never emptied.",
                     "notNull": false,
                     "position": 54
+                },
+                {
+                    "name": "whole_day_counts_two_from",
+                    "type": "date",
+                    "comment": "The first day that is counted by the time booked on it, so that a whole day uses two half-days; always the first of a month, so a month has one rule. Kept by a trigger: nobody changes it.",
+                    "default": "'2000-01-01'::date",
+                    "notNull": true,
+                    "position": 55
                 }
             ],
             "indexes": [

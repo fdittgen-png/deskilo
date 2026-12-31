@@ -9,10 +9,14 @@ import '../../../../features/money/domain/invoice_issue_draft.dart';
 import '../../../../features/money/domain/invoice_queries.dart';
 import 'demo_invoice_queries.dart';
 
+/// The Demo's check of a bill before it is issued.
 class DemoInvoiceIssueDrafts implements InvoiceIssueDrafts {
-  const DemoInvoiceIssueDrafts(this.queries);
+  const DemoInvoiceIssueDrafts(this.queries, {required this.sends});
 
   final InvoiceQueries queries;
+
+  /// Whether a business of the Demo has a platform that sends its bills.
+  final Future<bool> Function(String workspaceId) sends;
 
   @override
   Future<IssueDraft> issueDraft({
@@ -39,6 +43,7 @@ class DemoInvoiceIssueDrafts implements InvoiceIssueDrafts {
       missing: missing,
       seller: parties?.seller,
       buyer: parties?.buyer,
+      sendingInUse: await sends(workspaceId),
     );
   }
 }

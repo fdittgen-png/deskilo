@@ -245,11 +245,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     ),
     // #3060 F5 — the register a plain member reads is their own invoices, as on the server.
     invoiceQueriesProvider.overrideWith((ref) => money(ref).invoiceQueries..ownOnlyFor = () => _ownInvoicesOf(ref)),
-    // #4105 — the Demo's dry run: the essentials, and the parties an issue
-    // would store where the space knows them (Milan).
-    invoiceIssueDraftsProvider.overrideWith(
-      (ref) => DemoInvoiceIssueDrafts(ref.watch(invoiceQueriesProvider)),
-    ),
+    invoiceIssueDraftsProvider.overrideWith(_issueDrafts),
     ...demoMoneyPortOverrides(money, stocks, (ws) => demoSpaceRentals(fixture, DemoSpaceKey.of(ws)).lines(ws)),
     ...demoStockPortOverrides(stocks),
     // #2585
@@ -302,3 +298,10 @@ Future<String?> _ownInvoicesOf(Ref ref) async {
   }
   return ref.read(myMemberProvider).value?.id ?? '';
 }
+
+/// #4105 — the Demo's dry run of an issue: the essentials, the parties an issue would store where the space knows them
+/// (Milan), and whether the space has a platform that sends its bills.
+DemoInvoiceIssueDrafts _issueDrafts(Ref ref) => DemoInvoiceIssueDrafts(
+  ref.watch(invoiceQueriesProvider),
+  sends: (ws) async => (await ref.read(eInvoiceTransmissionsProvider).fetchEInvoiceStatus(ws)).configured,
+);

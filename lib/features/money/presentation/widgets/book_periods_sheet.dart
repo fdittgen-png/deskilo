@@ -7,9 +7,9 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/fact_line.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -18,7 +18,9 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
+import '../../domain/book_period_days.dart';
 import '../../providers/book_period_providers.dart';
+import '../../providers/business_day_provider.dart';
 import 'premises_lease_dialogs.dart';
 
 Future<void> showBookPeriodsSheet(
@@ -81,6 +83,11 @@ class BookPeriodsView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final overview = ref.watch(bookPeriodsProvider(workspaceId));
+    final periods = overview.settled?.periods;
+    // what can be closed follows from what is closed already: before that is read there is nothing to propose
+    final days = periods == null
+        ? null
+        : BookPeriodDays.of(periods, ref.watch(businessDayProvider));
     return SheetShell(
       title: l10n.bookPeriodsTitle,
       children: [
@@ -90,14 +97,21 @@ class BookPeriodsView extends ConsumerWidget {
             alignment: Alignment.centerLeft,
             child: FilledButton.icon(
               key: const ValueKey('book-period-close'),
-              onPressed: () => _change(
-                context,
-                ref,
-                () => _showCloseDialog(context, workspaceId),
-              ),
+              onPressed: days == null || days.nothingToClose
+                  ? null
+                  : () => _change(
+                      context,
+                      ref,
+                      () => _showCloseDialog(context, workspaceId, days),
+                    ),
               icon: const Icon(Icons.lock_outline),
               label: Text(l10n.bookPeriodsClose),
             ),
+          ),
+        if (isOwner && days != null && days.nothingToClose)
+          Text(
+            l10n.bookPeriodsNothingYet(appFormatOf(context).dates(DateShape.date).format(days.closableFrom)),
+            key: const ValueKey('book-period-nothing-yet'),
           ),
         overview.when(
           loading: () => const LoadingView(),
@@ -175,17 +189,21 @@ class BookPeriodsView extends ConsumerWidget {
   }
 }
 
-/// Closes a period of the books: its first and last day, both before today.
-Future<bool?> _showCloseDialog(BuildContext context, String workspaceId) =>
+/// Closes a period of the books: its first and last day, both before today, proposed by [days].
+Future<bool?> _showCloseDialog(BuildContext context, String workspaceId, BookPeriodDays days) =>
     showAppDialog<bool>(
       context: context,
-      builder: (_) => _CloseDialog(workspaceId: workspaceId),
+      builder: (_) => _CloseDialog(workspaceId: workspaceId, days: days),
     );
 
+/// Asks for the two days of the period to close.
 class _CloseDialog extends ConsumerStatefulWidget {
-  const _CloseDialog({required this.workspaceId});
+  const _CloseDialog({required this.workspaceId, required this.days});
 
   final String workspaceId;
+
+  /// The days the period can take, where at least one can still be chosen.
+  final BookPeriodDays days;
 
   @override
   ConsumerState<_CloseDialog> createState() => _CloseDialogState();
@@ -197,6 +215,12 @@ class _CloseDialogState extends ConsumerState<_CloseDialog> {
   var _invalid = false;
 
   void _edit(VoidCallback change) => setState(change);
+
+  /// Takes [day] as the first one; a last day before it is asked for again.
+  void _startsOn(DateTime day) => _edit(() {
+    _from = day;
+    if (_to?.isBefore(day) ?? false) _to = null;
+  });
 
   Future<void> _save() async {
     final from = _from;
@@ -216,7 +240,12 @@ class _CloseDialogState extends ConsumerState<_CloseDialog> {
         accepted =
             await ref
                 .read(bookPeriodCommandProvider)
-                .close(widget.workspaceId, from, to, ref.read(clockProvider).now()) !=
+                .close(
+                  widget.workspaceId,
+                  from,
+                  to,
+                  ref.read(businessDayProvider),
+                ) !=
             null;
       },
     );
@@ -230,7 +259,8 @@ class _CloseDialogState extends ConsumerState<_CloseDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final now = ref.read(clockProvider).now();
+    final BookPeriodDays(:proposed, :last) = widget.days;
+    final earliest = DateTime(last.year - 20);
     return AlertDialog(
       title: Text(l10n.bookPeriodsClose),
       content: SingleChildScrollView(
@@ -238,21 +268,26 @@ class _CloseDialogState extends ConsumerState<_CloseDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l10n.bookPeriodsCloseBody),
+            Text(
+              l10n.bookPeriodsCloseBody(appFormatOf(context).dates(DateShape.date).format(last)),
+              key: const ValueKey('book-period-close-body'),
+            ),
             LeaseDateButton(
               fieldKey: 'book-period-from',
               label: l10n.bookPeriodsFrom,
               value: _from,
-              first: DateTime(now.year - 20),
-              last: now,
-              onPicked: (d) => _edit(() => _from = d),
+              first: earliest,
+              last: last,
+              opensAt: proposed,
+              onPicked: _startsOn,
             ),
             LeaseDateButton(
               fieldKey: 'book-period-to',
               label: l10n.bookPeriodsTo,
               value: _to,
-              first: _from ?? DateTime(now.year - 20),
-              last: now,
+              first: _from ?? earliest,
+              last: last,
+              opensAt: widget.days.lastDayFor(_from ?? proposed),
               onPicked: (d) => _edit(() => _to = d),
             ),
             if (_invalid)

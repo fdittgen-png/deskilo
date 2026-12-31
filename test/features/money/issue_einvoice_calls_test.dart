@@ -75,8 +75,11 @@ class _Server {
 
 /// The dry run of each issue: nothing missing, sold from [country].
 class _Drafts implements InvoiceIssueDrafts {
-  const _Drafts(this.country);
+  const _Drafts(this.country, {this.sending});
   final String country;
+
+  /// What the server says of the business's sending platform; null is a server of before, which says nothing of it.
+  final bool? sending;
 
   @override
   Future<IssueDraft> issueDraft({
@@ -86,10 +89,14 @@ class _Drafts implements InvoiceIssueDrafts {
     InvoiceKind kind = InvoiceKind.full,
     String? replacesId,
     String correctionReason = '',
-  }) async => IssueDraft(
-    seller: InvoiceParty(name: 'Hof', country: country),
-    buyer: InvoiceParty(name: memberId, country: country),
-  );
+  }) async => IssueDraft.fromAnswer({
+    'missing': const <String>[],
+    'parties': {
+      'seller': {'name': 'Hof', 'country': country},
+      'buyer': {'name': memberId, 'country': country},
+    },
+    'sending_in_use': ?sending,
+  });
 }
 
 /// The context of a business whose tax reference is read.
@@ -135,8 +142,9 @@ List<Override> _app(
   Set<WorkspacePermission> rights = _owner,
   String country = 'FR',
   String most = '',
+  bool? sending,
 }) => [
-  invoiceIssueDraftsProvider.overrideWithValue(_Drafts(country)),
+  invoiceIssueDraftsProvider.overrideWithValue(_Drafts(country, sending: sending)),
   eInvoiceTransmissionsProvider.overrideWithValue(SupabaseEInvoiceTransmissions(server.client)),
   currentWorkspaceProvider.overrideWith((ref) async => _business(country, most)),
   workspaceMembersProvider.overrideWith((ref) async => await members()),
@@ -145,7 +153,8 @@ List<Override> _app(
 ];
 
 /// Judges the bills of a month one after the other, each customer with what they said of themselves ([customers]), and
-/// answers the judgements. [members] stands for the read of the customers where a test makes it fail or wait.
+/// answers the judgements. [members] stands for the read of the customers where a test makes it fail or wait; [sending]
+/// is what the server's check says of the sending platform.
 Future<List<IssueJudgement>> _judgeMonth(
   WidgetTester tester,
   _Server server,
@@ -154,6 +163,7 @@ Future<List<IssueJudgement>> _judgeMonth(
   String country = 'FR',
   String most = '',
   FutureOr<List<Member>> Function()? members,
+  bool? sending,
 }) async {
   late WidgetRef captured;
   await _connect(tester, server);
@@ -166,6 +176,7 @@ Future<List<IssueJudgement>> _judgeMonth(
         rights: rights,
         country: country,
         most: most,
+        sending: sending,
       ),
       child: Consumer(
         builder: (context, ref, _) {
@@ -264,7 +275,34 @@ void main() {
     expect(judged.single.gaps, isNotEmpty);
   });
 
-  testWidgets('who issues without the right to the platform is not refused by the database: the service answers, once', (tester) async {
+  testWidgets('who issues without the right to the platform, sending off: no bill asks the service', (tester) async {
+    final server = _Server(stored: false);
+    final judged = await _judgeMonth(tester, server, {'ada': 'business', 'bert': null}, rights: _issuer, sending: false);
+    expect(server.service, isEmpty);
+    expect(server.database, isEmpty, reason: 'the check of the bill said it: no second question');
+    expect([for (final j in judged) j.missing], everyElement(isEmpty));
+    expect([for (final j in judged) j.gaps], everyElement(isEmpty));
+  });
+
+  testWidgets('who issues without the right to the platform, sending on: asked for once, and its gaps are told', (tester) async {
+    final server = _Server();
+    final judged = await _judgeMonth(tester, server, {'ada': 'business', 'bert': 'business'}, rights: _issuer, sending: true);
+    expect(server.service, ['config']);
+    expect(server.database, isEmpty);
+    expect([for (final j in judged) j.gaps], everyElement(contains(ChannelGap.buyerEndpoint)));
+  });
+
+  testWidgets('who may set up the platform reads whether one is stored, as before, whatever the check says', (tester) async {
+    for (final on in [true, false]) {
+      final server = _Server(stored: on);
+      await _judgeMonth(tester, server, {'ada': 'business', 'bert': 'business'}, sending: on);
+      expect(server.database, ['einvoice_status']);
+      expect(server.service, on ? ['config'] : isEmpty);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('a server of before says nothing of the platform: who may not set it up asks the service, once', (tester) async {
     final server = _Server(stored: false);
     await _judgeMonth(tester, server, {'ada': 'business', 'bert': 'business'}, rights: _issuer);
     expect(server.database, isEmpty);
@@ -280,8 +318,8 @@ void main() {
   });
 
   group('on the page that invoices the month', () {
-    /// Opens the page for two customers who said to be [capacity].
-    Future<void> open(WidgetTester tester, _Server server, String capacity) async {
+    /// Opens the page for two customers who said to be [capacity]; [sending] is what the check says of the platform.
+    Future<void> open(WidgetTester tester, _Server server, String capacity, {bool? sending}) async {
       await _connect(tester, server);
       await pumpApp(
         tester,
@@ -303,13 +341,21 @@ void main() {
             );
           },
         ),
-        overrides: _app(server, members: () => [_customer('ada', capacity), _customer('bert', capacity)], rights: _issuer),
+        overrides: _app(server, members: () => [_customer('ada', capacity), _customer('bert', capacity)], rights: _issuer, sending: sending),
       );
     }
 
     testWidgets('two private persons are checked and offered to issue with no call', (tester) async {
       final server = _Server();
       await open(tester, server, 'consumer');
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Issue 2 invoices'), findsOneWidget);
+      expect(server.service, isEmpty);
+    });
+
+    testWidgets('two businesses are checked and offered to issue with no call where sending is off', (tester) async {
+      final server = _Server(stored: false);
+      await open(tester, server, 'business', sending: false);
       await tester.pumpAndSettle();
       expect(find.textContaining('Issue 2 invoices'), findsOneWidget);
       expect(server.service, isEmpty);

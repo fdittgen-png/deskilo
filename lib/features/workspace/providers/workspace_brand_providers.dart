@@ -16,6 +16,7 @@ import '../application/workspace_colours.dart';
 import '../domain/workspace_branding.dart';
 import '../domain/workspace_feature.dart';
 import 'active_workspace_providers.dart';
+import 'business_server_providers.dart';
 import 'workspace_core_providers.dart';
 
 part 'workspace_brand_providers.g.dart';
@@ -104,8 +105,9 @@ List<Color> workspaceOfficePalette(Ref ref) {
 /// one download per space rather than one per widget.
 @Riverpod(keepAlive: true)
 Future<Uint8List?> workspaceEmblemOf(Ref ref, String workspaceId) async {
-  // read where the list of the person's businesses is, not where the open one happens to be
-  final repository = ref.watch(workspaceListRepositoryProvider);
+  // read where the list of the person's businesses is; only the open one on another server is asked there
+  final elsewhere = ref.watch(businessSourceProvider(workspaceId)).isNotEmpty;
+  final repository = ref.watch(elsewhere ? workspaceRepositoryProvider : workspaceListRepositoryProvider);
   return repository.fetchWorkspaceEmblem(workspaceId);
 }
 
