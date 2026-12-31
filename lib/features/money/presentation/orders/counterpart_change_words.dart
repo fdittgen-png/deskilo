@@ -45,6 +45,12 @@ List<String> counterpartTermsWords(
   return words.isEmpty ? [l10n.counterpartSameTerms] : words;
 }
 
+/// The price of one of [line] as its business typed it: with the words that say so where the VAT is in it.
+String counterpartPriceText(AppLocalizations l10n, MoneyFormat money, CounterpartLine line) => switch (line.priceWithVat) {
+  final price? => l10n.rosterPriceVat(money.formatMinor(price.cents)),
+  null => money.formatMinor(line.unitPriceCents),
+};
+
 /// What is different in one line, from [before] to [now]; a detail the page does not show is said as such.
 List<String> _lineWords(
   AppLocalizations l10n,
@@ -58,11 +64,11 @@ List<String> _lineWords(
     if (before.description != now.description) l10n.counterpartWordsChanged(now.description, before.description),
     if (before.quantity != now.quantity || before.unit != now.unit)
       l10n.counterpartQuantityChanged(now.description, quantity(now), quantity(before)),
-    if (before.unitPriceCents != now.unitPriceCents && before.priced && now.priced)
+    if (!before.samePrice(now) && before.priced && now.priced)
       l10n.counterpartPriceChanged(
         now.description,
-        money.formatMinor(now.unitPriceCents),
-        money.formatMinor(before.unitPriceCents),
+        counterpartPriceText(l10n, money, now),
+        counterpartPriceText(l10n, money, before),
       ),
   ];
   return words.isEmpty ? [l10n.counterpartLineChanged(now.description)] : words;

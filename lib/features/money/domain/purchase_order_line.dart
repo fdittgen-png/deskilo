@@ -8,16 +8,19 @@ library;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'order_line_variant.dart';
+import 'purchase_line_amounts.dart';
 import 'purchase_match.dart';
 
 /// One line: a catalogue item or free text, how many, in what unit, at what
-/// unit price (minor units, before VAT) and VAT rate.
+/// unit price (minor units, before VAT unless [priceGross]) and VAT rate.
 class PurchaseOrderLine {
   PurchaseOrderLine({
     required this.lineNo,
     required this.description,
     required this.quantity,
     required this.unitPriceCents,
+    this.priceGross = false,
+    this.saidAmounts,
     this.serviceId,
     this.variantId,
     this.variant = '',
@@ -44,6 +47,11 @@ class PurchaseOrderLine {
       quantity: r.doubleOrNull('quantity') ?? 0,
       unit: r.stringOr('unit'),
       unitPriceCents: r.integer('unit_price_cents'),
+      priceGross: r.boolOr('price_gross', fallback: false),
+      saidAmounts: switch ((r.intOrNull('net_cents'), r.intOrNull('gross_cents'))) {
+        (final net?, final gross?) => (netCents: net, grossCents: gross),
+        _ => null,
+      },
       vatRatePercent: r.doubleOrNull('vat_rate_percent'),
       vatRateId: r.stringOrNull('vat_rate_id'),
       sellerShipsOn: DateTime.tryParse(r.stringOr('seller_ships_on')),
@@ -69,6 +77,12 @@ class PurchaseOrderLine {
   final double quantity;
   final String unit;
   final int unitPriceCents;
+
+  /// Whether the VAT is in [unitPriceCents]; else it is a price before VAT.
+  final bool priceGross;
+
+  /// What the server says the line comes to; null from a server that says only its price, and then the app reckons it.
+  final LineAmounts? saidAmounts;
 
   /// Null when the order does not state it.
   final double? vatRatePercent;
@@ -101,15 +115,16 @@ class PurchaseOrderLine {
   /// #4963 -- what was ordered, exactly: what a delivery is checked against (purchase_match.dart).
   ExactQuantity get ordered => orderQuantityOf(quantity);
 
-  /// The line before VAT, rounded to the minor unit.
-  int get netCents => (quantity * unitPriceCents).round();
+  /// What the whole line comes to, before VAT and with it.
+  LineAmounts get amounts => saidAmounts ?? amountsOf(ordered);
 
-  /// What the match reads of the line: its accepted goods at the ordered price (#4968, purchase_match.dart).
-  AcceptedLine get accepted => (accepted: receivedQuantity, unitPriceCents: unitPriceCents);
+  /// What [part] of the line comes to at its price.
+  LineAmounts amountsOf(ExactQuantity part) =>
+      purchaseLineAmounts(quantity: part, unitPriceCents: unitPriceCents, percent: vatRatePercent, priceGross: priceGross);
+
+  /// The line before VAT.
+  int get netCents => amounts.netCents;
 
   /// Its VAT at the stated rate; 0 when none is stated.
-  int get vatCents => vatOn(netCents);
-
-  /// The VAT of [net], a part of the line, at the stated rate; 0 when none is stated.
-  int vatOn(int net) => ((net * (vatRatePercent ?? 0)) / 100).round();
+  int get vatCents => amounts.grossCents - amounts.netCents;
 }

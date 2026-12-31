@@ -11,7 +11,7 @@ Future<FakePurchaseRepository> demoWithHeldBill({bool second = false, int limitU
   return FakePurchaseRepository(actor: () => 'me')
     ..varianceTolerancePercent = 0
     // 35 bags at 18.50 and the delivery
-    ..orderOfBill = ((id) => id == 'bill-1' ? (orderId: noteOrder.id, acceptedCents: 35 * 1850 + 1273, currency: 'EUR') : null)
+    ..orderOfBill = ((id) => id == 'bill-1' ? (orderId: noteOrder.id, acceptedCents: 35 * 1850 + 1273, acceptedGrossCents: null, currency: 'EUR') : null)
     ..decisionFacts = ((_) async => (
       people: [
         (id: 'me', name: 'Ada', rights: {if (decides) 'approveExpenses', 'managePurchases'}),

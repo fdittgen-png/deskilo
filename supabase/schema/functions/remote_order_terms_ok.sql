@@ -18,6 +18,7 @@ AS $function$
              and coalesce(jsonb_typeof(e -> 'description'), 'string') = 'string' and coalesce(jsonb_typeof(e -> 'article_code'), 'string') = 'string'
              and coalesce(e ->> 'quantity', '') ~ '^[0-9]{1,9}([.][0-9]{1,9})?$' and (e ->> 'quantity') ~ '[1-9]'
              and coalesce(e ->> 'unit_price_cents', '') ~ '^[0-9]{1,12}$'
+             and (e -> 'price_with_vat' is null or coalesce(e #>> '{price_with_vat,cents}', '') ~ '^[0-9]{1,12}$' and coalesce(e #>> '{price_with_vat,percent}', '') ~ '^[0-9]{1,3}([.][0-9]{1,4})?$')
              and length(coalesce(e ->> 'article_code', '')) <= 200 and length(coalesce(e ->> 'buyer_code', '')) <= 200
              and (e -> 'unit' is null or length(coalesce(e #>> '{unit,code}', '')) between 1 and 20 and length(coalesce(e #>> '{unit,label}', '')) <= 100), false))
             from jsonb_array_elements(p_terms -> 'lines') e) end

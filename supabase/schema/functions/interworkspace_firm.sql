@@ -29,7 +29,7 @@ begin
     state := case v_purchase.state when 'draft' then 'draft' when 'cancelled' then 'cancelled' else 'stands' end;
     terms := public.interworkspace_purchase_terms(v_purchase);
     if v_purchase.closed_at is not null then
-      terms := terms || (select jsonb_build_object('net_cents', sum(round(l.received_quantity * l.unit_price_cents))::bigint,
+      terms := terms || (select jsonb_build_object('net_cents', sum((public.purchase_order_line_amounts(l, l.received_quantity)).net)::bigint,
           'lines', jsonb_agg(x.e || jsonb_build_object('quantity', trim_scale(l.received_quantity)::text) order by x.i))
         from jsonb_array_elements(terms -> 'lines') with ordinality x(e, i)
         join public.purchase_order_lines l on l.id = (x.e ->> 'id')::uuid and l.received_quantity > 0);

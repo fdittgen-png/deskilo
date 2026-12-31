@@ -31,6 +31,7 @@ import '../../providers/supplier_item_terms_provider.dart';
 import '../screens/money_view_data.dart';
 import 'line_unit_picker.dart' show unitIsListed;
 import 'master_data_pickers.dart';
+import 'purchase_order_price_vat.dart';
 import 'purchase_order_project.dart';
 import 'purchase_order_starts.dart';
 
@@ -121,6 +122,9 @@ class PurchaseOrderForm {
   /// Whether the business charges VAT; true while that is not known, so that nothing is decided for the person.
   bool _chargesVat = true;
 
+  /// Whether the server keeps that the VAT is in a price (see [PurchaseOrderPriceVat]).
+  bool keepsPriceWithVat = false;
+
   /// The last check's problems, for the fields that are not text fields
   /// (the supplier picker reads its own here).
   FieldErrors shown = const {};
@@ -210,6 +214,7 @@ class PurchaseOrderForm {
                 allowNegative: false,
               ).minor ??
               -1,
+          priceGross: saidGross(i),
           vatRatePercent: asksVat(i) ? vatPercents[i] : null,
           vatRateId: asksVat(i) ? vatRateIds[i] : null,
           vatDecided: !asksVat(i) || starts[i].vatDecided,
@@ -284,6 +289,7 @@ class PurchaseOrderForm {
   void watch(WidgetRef ref) {
     _watchLines();
     _chargesVat = ref.watch(businessChargesVatProvider);
+    keepsPriceWithVat = watchOrderPriceWithVat(ref, order);
     offersRemembering = ref.watch(agreedArticleSaverProvider) != null;
     _unitOffers = [
       for (final id in itemIds)
@@ -368,10 +374,11 @@ class PurchaseOrderForm {
     _bump();
   }
 
-  /// Puts line [i] under the [rate] the person picked; null is "No VAT".
+  /// Puts line [i] under the [rate] the person picked; null is "No VAT", and then no VAT is in its price.
   void pickVat(int i, VatRate? rate) {
     _setVat(i, rate);
     starts[i] = starts[i].decided();
+    if (!asksGross(i)) starts[i] = starts[i].pricedWithVat(gross: false);
   }
 
   /// Puts line [i] in the unit [code].
@@ -381,12 +388,9 @@ class PurchaseOrderForm {
     _bump();
   }
 
-  /// The most lines one order takes.
-  static const int _linesMax = 200;
+  bool get takesMoreLines => lines < PurchaseOrderLimits.maxLines;
 
-  bool get takesMoreLines => lines < _linesMax;
-
-  /// Adds an empty line at the end.
+  /// Adds an empty line at the end; whether the VAT is in its price is taken over from the line before it.
   void addLine() {
     lines++;
     itemIds.add(null);
@@ -429,8 +433,10 @@ class PurchaseOrderForm {
     return starts[i].describes ?? fields['desc-$i'].text != (starts[i].description ?? _itemOf(itemIds[i]!)?.name);
   }
 
-  /// What line [i] comes to at its price, as it is typed: before VAT where it has a rate to pick, else what is paid.
-  int netOf(int i, String locale) => draft(locale).lines[i].netCents;
+  /// What line [i] comes to at its price, as it is typed: before VAT where that is a price before VAT, else what is paid.
+  int totalOf(int i, String locale) => switch (draft(locale).lines[i].amounts) {
+    final a => isGross(i) ? a.grossCents : a.netCents,
+  };
 
   /// Whether the person may write supplier articles here.
   bool offersRemembering = false;
@@ -445,17 +451,18 @@ class PurchaseOrderForm {
     // an item that is not kept in stock has no article
     if (offer == null || offer.loading || offer.inventoryUnit == null) return null;
     final line = draft(locale).lines[i];
-    if (line.unitPriceCents < 0) return null;
+    final price = articlePriceOf(line);
+    if (price == null) return null;
     final terms = starts[i].article;
     final articleUnit = terms?.purchaseUnit ?? offer.startUnit ?? offer.inventoryUnit;
-    final differs = differsFromArticle(terms: terms, articleUnit: articleUnit, priceCents: line.unitPriceCents, unit: line.unit, orderCurrency: currency);
+    final differs = differsFromArticle(terms: terms, articleUnit: articleUnit, priceCents: price, unit: line.unit, orderCurrency: currency);
     if (!differs) return null;
     return (
       supplierId: supplier,
       itemId: itemId,
       itemName: _itemOf(itemId)?.name ?? line.description,
       unit: line.unit.isEmpty || line.unit == articleUnit ? null : line.unit,
-      netPriceCents: line.unitPriceCents,
+      netPriceCents: price,
       currency: currency,
     );
   }

@@ -14,13 +14,14 @@ begin
   -- After the draft, only what was received moves (the goods receipt).
   if tg_op = 'UPDATE'
      and (new.order_id, new.line_no, new.service_id, new.variant_id, new.description, new.quantity, new.unit,
-          new.unit_price_cents, new.vat_rate_percent)
+          new.unit_price_cents, new.price_gross, new.vat_rate_percent)
          is not distinct from
          (old.order_id, old.line_no, old.service_id, old.variant_id, old.description, old.quantity, old.unit,
-          old.unit_price_cents, old.vat_rate_percent) then
+          old.unit_price_cents, old.price_gross, old.vat_rate_percent) then
     return new;
   end if;
   if public.interworkspace_line_moves(tg_op, old, new) then return coalesce(new, old); end if;
-  raise exception 'the lines of a sent purchase order are frozen';
+  raise exception 'the lines of a sent purchase order are frozen' using errcode = 'DKG32',
+    detail = jsonb_build_object('reason', 'not_draft', 'state', v_state)::text;
 end;
 $function$

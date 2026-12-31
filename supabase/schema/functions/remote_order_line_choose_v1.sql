@@ -32,6 +32,7 @@ begin
     || jsonb_strip_nulls(jsonb_build_object('supply', case when v_item.stockable then 'goods' else coalesce(v_item.supply_class, 'general') end,
          case when v_item.stockable then 'item_id' else 'service_id' end, v_item.id, 'variant_id', p_variant_id,
          'vat_rate_id', (select v.id from public.vat_rates v where v.id = v_item.vat_rate_id and v.active)));
+  v_line := v_line || public.interworkspace_sales_price(r.workspace_id, v_customer, v_line, (select e from jsonb_array_elements(r.terms -> 'lines') e where e ->> 'id' = p_line_id));
   v_rev := public.remote_order_draft_plain(p_sales_order_id);
   if not exists (select 1 from jsonb_array_elements(v_rev.lines) e where e ->> 'line_id' = p_line_id) then
     perform public.refuse('DKR21', '{"problem": "draft"}', 'the draft has not the lines of the order any more');
