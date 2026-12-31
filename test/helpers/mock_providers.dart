@@ -238,12 +238,12 @@ import 'package:deskilo/features/workspace/providers/local_setup_providers.dart'
 import 'package:deskilo/features/workspace/providers/organisation_providers.dart';
 import 'package:deskilo/features/workspace/providers/project_kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/sales_kpi_providers.dart';
+import 'package:deskilo/features/workspace/providers/stopped_outside_providers.dart';
 import 'package:deskilo/features/workspace/providers/template_search_providers.dart';
 import 'package:deskilo/features/workspace/providers/vendor_kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_application_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_clock_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_fields_providers.dart';
-import 'package:deskilo/features/workspace/providers/stopped_outside_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_files_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_host_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';

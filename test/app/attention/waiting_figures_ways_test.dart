@@ -5,7 +5,6 @@
 // rows beside them that nobody has to act on.
 import 'dart:convert';
 
-import 'package:deskilo/app/attention_writes.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/workspace/domain/attention.dart';
@@ -21,7 +20,7 @@ import 'waiting_figures_app.dart';
 typedef _Row = Map<String, Object?>;
 
 /// The sources a server without the figures has a list for. It knows no limit of a link, so it has no notice about one.
-final _sources = attentionWrites.keys.toSet().difference({'supplierLinkLimits', 'customerLinkLimits'});
+final _sources = sourcesWithFigure.difference({'supplierLinkLimits', 'customerLinkLimits'});
 
 /// What the server holds when [n] things wait at each source, by the table or the function the app reads. A table gives only
 /// the rows its read selects.
