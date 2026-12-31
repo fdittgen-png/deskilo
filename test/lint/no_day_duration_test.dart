@@ -13,6 +13,11 @@
 // go through the `DateTime` constructor, which normalises out-of-range
 // components using calendar arithmetic and cannot drift.
 //
+// The end of a day in a booking is such a date too: midnight of the next
+// calendar day, which is 23 or 25 hours on when the clock changes. A test
+// that books on such a night sees a wrong one only on a machine whose own
+// zone changes its clock; this rule sees it on every machine.
+//
 // A `Duration` in days is still right for a WINDOW — "look 60 days
 // ahead", "a picker's first date" — where an hour either way changes
 // nothing. Those are the exemptions below, each with its reason.
@@ -31,20 +36,24 @@ const Map<String, String> _exempt = {
       'the half-open end of a period query',
   'lib/features/money/domain/report_data_letters.dart':
       'weekday NAMES from a Monday — the labels, not a date',
+  'lib/features/reservations/domain/booking_gate.dart':
+      'how far ahead a booking may lie, counted from this moment',
+  'lib/features/reservations/domain/check_in_reminders.dart':
+      'how far ahead a device plans its reminders',
 };
 
 void main() {
-  test('no printed or chased date is built from a day-Duration', () {
+  test('no printed, booked or chased date is built from a day-Duration', () {
     final offenders = <String>[];
     for (final file in handWrittenDartFilesIn(
-      ['lib/features/money', 'lib/features/workspace/domain'],
+      ['lib/features/money', 'lib/features/workspace/domain', 'lib/features/reservations/domain'],
     )) {
       if (_exempt.containsKey(file.path)) continue;
       final lines = file.readAsLinesSync();
       for (var i = 0; i < lines.length; i++) {
         final line = lines[i];
         if (line.contains('//')) continue;
-        if (RegExp(r'Duration\(days:').hasMatch(line)) {
+        if (RegExp(r'Duration\((days:|hours: 24\b)').hasMatch(line)) {
           offenders.add('${file.path}:${i + 1}: ${line.trim()}');
         }
       }
