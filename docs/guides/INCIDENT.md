@@ -43,6 +43,8 @@ which key it was, renew them all, from the top.
 | **The key for Firebase**: `FCM_SERVICE_ACCOUNT` | sending notifications to the devices | Google Cloud console, **IAM & Admin**, **Service Accounts**, **Keys**: add a key, delete the old one | enter the new one: [push-setup.md](push-setup.md) |
 | **The key of the till boards**: `EMBEDDED_TILL_TOKEN_KEY` | the sign-ins of the cashiers on the boards, together with the database | [Till boards](OPERATIONS.md#till-boards-the-cashiers-key-4454) | each cashier authorizes their board again |
 | **A key of a payment provider**: that of a business, or that of the whole server (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `PAYPAL_SECRET`, `MOLLIE_API_KEY`) | the account of the business at the provider | at the provider: make a new key, delete the old one | the owner enters it under **Online payments**; that of the server goes into the secrets of the functions. Read the refunds and payouts of the last weeks at the provider, and tell the provider |
+| **The secret of this server at an accounting system or at HMRC**: `ACCOUNTING_<TARGET>_CLIENT_SECRET`, one for each system | the sign-in of this server there, for every business that sends its books to it | your developer account at that system: make a new one, delete the old one | enter it in the secrets of the functions. A business that is refused there afterwards connects again under **Accounting systems** |
+| **A secret in the sign-in settings**: the password of the e-mail server, the secret for signing in with Google, Apple or Microsoft | sending e-mails in your name; the sign-in over that service | at that service | enter it in the dashboard under **Authentication**, and sign in once yourself |
 | **A key of another service of a business** | its account at that service | at that service | the owner enters it again under **E-mail sending**, **Accounting systems** or **E-invoicing platform** |
 | **The account of a person** | what that person may see and do | "A person" below | |
 | **A computer, a telephone, a tablet** | what was signed in or stored on it | "A lost device" below | |
@@ -86,8 +88,19 @@ select vault.update_secret((select id from vault.secrets where name = 'NAME IN T
    assistants they connected.
 4. An owner or an administrator of a business: look in **Events** at which rights, members, bank details and keys were changed
    lately.
-5. An administrator of the installation: `dart run tool/instance.dart db-admins --ref PROJECT-REF list` shows them all, and
-   `dart run tool/instance.dart db-admins --ref PROJECT-REF revoke --email ADDRESS --apply` ends the right of one.
+5. Somebody who answers for the installation. There are two lists, so look at both:
+   - **The owner and the delegates** stand in the app under **Settings**, **Instance owner**. The owner ends a delegate there:
+     **Withdraw the delegation**. If the owner has to go, these lines in the **SQL Editor** end the role and name the next one, who
+     then signs in and presses **Take ownership** in the same place. Note the day and the reason beside the traces.
+
+     ```sql
+     delete from public.platform_admins where user_id = (select id from auth.users where email = 'OLD ADDRESS');
+     select public.operator_record_instance_owner_claim('NEW ADDRESS');
+     ```
+
+   - **The database administrators**: `dart run tool/instance.dart db-admins --ref PROJECT-REF list` shows them, and
+     `dart run tool/instance.dart db-admins --ref PROJECT-REF revoke --email ADDRESS --apply` ends the right of one. It refuses for
+     the last one: name another one first (`grant` instead of `revoke`), and until then ban the account as in 2.
 
 ### A lost device
 

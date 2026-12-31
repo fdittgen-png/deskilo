@@ -25,6 +25,12 @@ Set<String> keysOfNobody(Set<String> keys, Iterable<String> code, String jobs) =
     if (!jobs.contains('`$key`') && !code.any((text) => RegExp('\\b$key\\b').hasMatch(text))) key,
 };
 
+/// The secrets the [functions] read from their environment, by name. One that is put together out of parts counts with its last part.
+Set<String> secretsRead(Iterable<String> functions) => {
+  for (final text in functions)
+    for (final m in RegExp(r'"([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*_(?:SECRET|KEY|TOKEN|ACCOUNT|PASSWORD))"').allMatches(text)) m[1]!,
+};
+
 /// The anchors of the headings of a guide, as GitHub makes them.
 Set<String> _anchors(String text) => {
   for (final m in RegExp(r'^#+ (.+)$', multiLine: true).allMatches(text))
@@ -55,6 +61,20 @@ void main() {
     );
   });
 
+  test('each secret the functions read is on the page or in the table of the jobs', () {
+    final jobs = operations.split('| Job | Function to deliver |').last.split('\n## ').first;
+    final read = secretsRead([
+      for (final f in filesWithExtension('supabase/functions', '.ts', recursive: true))
+        if (!f.path.endsWith('_test.ts')) f.readAsStringSync(),
+    ]);
+    expect(read, containsAll(['SUPABASE_SERVICE_ROLE_KEY', 'MAINTENANCE_SECRET', 'FCM_SERVICE_ACCOUNT', 'CLIENT_SECRET']));
+    expect([
+      for (final key in read)
+        if (!RegExp('`[A-Z_<>]*$key`').hasMatch('$page\n$jobs')) key,
+    ], isEmpty, reason: 'whoever does not know which key got out renews them all from this page');
+    expect(secretsRead(['env("A_NEW_SECRET") ?? env("A_URL"); // `NOT_A_KEY`']), {'A_NEW_SECRET'});
+  });
+
   test('the runbook leads to the page, and each link of the page leads somewhere', () {
     expect(operations.split('\n## Disaster runbook\n').last.split('\n## ').first, contains('](INCIDENT.md)'));
     final broken = <String>[];
@@ -83,11 +103,18 @@ void main() {
       l10n.privacyAdminTitle,
       l10n.privacyAdminIncidentTitle,
       l10n.featureMemberDataExportTitle,
+      l10n.settingsTitle,
+      l10n.instanceOwnerTitle,
+      l10n.instanceDelegateWithdraw,
+      l10n.instanceClaimButton,
     ];
-    final flat = page.replaceAll(RegExp(r'\s+'), ' ');
-    expect([
+    List<String> missing(String text, List<String> words) => [
       for (final word in words)
-        if (!flat.contains('**$word**')) word,
-    ], isEmpty);
+        if (!text.replaceAll(RegExp(r'\s+'), ' ').contains('**$word**')) word,
+    ];
+    expect(missing(page, words), isEmpty);
+    // The way back of a backup ends in the same place: the roles of the installation are in none.
+    final restore = operations.split('\n## Restore\n').last.split('\n## ').first;
+    expect(missing(restore, [l10n.settingsTitle, l10n.instanceOwnerTitle, l10n.instanceClaimButton]), isEmpty);
   });
 }
