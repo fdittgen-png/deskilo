@@ -95,6 +95,15 @@ Future<List<Map<String, String>>> _libro(VatRegisterFiles files) async {
   ];
 }
 
+/// Whether this machine has xmllint.
+bool _hasXmllint() {
+  try {
+    return Process.runSync('xmllint', ['--version']).exitCode == 0;
+  } on ProcessException {
+    return false;
+  }
+}
+
 /// An amount in major units as cents.
 int _cents(String? major) => (double.parse(major!) * 100).round();
 
@@ -194,7 +203,7 @@ void main() {
       '--nonet', '--noout', '--schema', 'test/fixtures/vat_filing/es_sii/SuministroLR.xsd', message.path, //
     ]);
     expect(said.exitCode, 0, reason: '${said.stderr}');
-  });
+  }, skip: _hasXmllint() ? false : 'xmllint is not installed; the samples of vat_registers_es_it_test.dart are read in CI');
 
   test('the 347 of the year is the one without a till, and asks for none', () async {
     final files = _files('ES', sold: (_, _) => throw StateError('no answer'));
