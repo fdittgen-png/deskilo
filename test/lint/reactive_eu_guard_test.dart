@@ -12,7 +12,7 @@ void main() {
   test('no build method reads workspaceIsEu once', () {
     final inBuild = <String>[];
     final member = RegExp(r'^  [A-Za-z@].*[({]\s*$|^  [A-Za-z].*\(.*');
-    for (final f in handWrittenDartFiles('lib')) {
+    for (final f in appAndPackageFiles()) {
       final lines = f.readAsLinesSync();
       for (var i = 0; i < lines.length; i++) {
         if (!RegExp(r'(?<!watch)workspaceIsEu\(', caseSensitive: false)

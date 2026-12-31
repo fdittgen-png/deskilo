@@ -83,7 +83,7 @@ String _code(String source) =>
 
 void main() {
   final sources = {
-    for (final f in handWrittenDartFiles('lib'))
+    for (final f in appAndPackageFiles())
       if (!f.path.contains('lib/core/ui/place_choice/')) f.path.replaceAll('\\', '/'): _code(f.readAsStringSync()),
   };
 

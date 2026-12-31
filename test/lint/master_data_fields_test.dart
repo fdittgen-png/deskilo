@@ -49,7 +49,7 @@ Iterable<String> _identitiesAt(String text, int open) {
 void main() {
   test('no free-text field names master data (ceiling 0, two-sided)', () {
     final found = <String>[];
-    for (final file in handWrittenDartFiles('lib')) {
+    for (final file in appAndPackageFiles()) {
       final text = file.readAsStringSync();
       for (final m in _widget.allMatches(text)) {
         final ids = _identitiesAt(text, m.end - 1).toList();
@@ -72,7 +72,7 @@ void main() {
           'guesses a code (#3563):\n${found.join('\n')}',
     );
     for (final id in _allowed.keys) {
-      final still = handWrittenDartFiles('lib').any(
+      final still = appAndPackageFiles().any(
         (f) => File(f.path).readAsStringSync().contains(id),
       );
       expect(still, isTrue, reason: '$id no longer exists: drop its entry');

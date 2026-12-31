@@ -77,7 +77,7 @@ final _install = RegExp(r'\b(WorkspaceTime|WorkHours|ActiveTaxReference)\.instal
 
 void main() {
   final files = [
-    for (final f in handWrittenDartFiles('lib'))
+    for (final f in appAndPackageFiles())
       if (!_definitions.contains(f.path) && !_allowed.containsKey(f.path)) f,
   ];
 

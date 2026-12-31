@@ -14,7 +14,7 @@ import 'lint_sources.dart';
 /// that holds its arguments (the next 900 characters, which comfortably
 /// covers the longest of them).
 Iterable<({String file, int offset, String body})> _chips() sync* {
-  for (final file in handWrittenDartFiles('lib')) {
+  for (final file in appAndPackageFiles()) {
     final src = file.readAsStringSync();
     for (final m in RegExp(r'(ChoiceChip|FilterChip)\(').allMatches(src)) {
       final end = (m.start + 900).clamp(0, src.length);

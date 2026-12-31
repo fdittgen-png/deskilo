@@ -17,7 +17,7 @@ const _harmless = {
 List<String> _found(String source) => ReadingScan({'a.dart': source}).findings();
 
 void main() {
-  final sources = {for (final file in handWrittenDartFiles('lib')) file.path: file.readAsStringSync()};
+  final sources = {for (final file in appAndPackageFiles()) file.path: file.readAsStringSync()};
 
   test('no reading asks for more after a wait', () {
     expect(

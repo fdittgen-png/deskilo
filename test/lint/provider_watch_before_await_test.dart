@@ -66,7 +66,7 @@ const _perRow = <String>{};
 void main() {
   test('no overriding closure watches after its first await', () {
     final offenders = [
-      for (final file in handWrittenDartFiles('lib'))
+      for (final file in appAndPackageFiles())
         for (final name in overridesWatchingLate(file.readAsStringSync())) '${file.path}: $name',
     ];
     expect(offenders, unorderedEquals(_perRow), reason: 'watch everything before the first await and await the futures afterwards.');
@@ -96,7 +96,7 @@ final a = [
 
   test('no provider watches after an await', () {
     final offenders = <String>[];
-    for (final file in handWrittenDartFiles('lib')) {
+    for (final file in appAndPackageFiles()) {
       // Comments out first: a line explaining this very rule contains
       // both words, and a scanner that reads prose reports the
       // explanation as the defect.

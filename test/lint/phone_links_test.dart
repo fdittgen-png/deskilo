@@ -19,7 +19,7 @@ final _link = RegExp(r"""wa\.me|scheme:\s*'(?:sms|tel)'|['"](?:sms|tel):""");
 void main() {
   test('no wa.me, sms: or tel: link is built outside the phone helper', () {
     final outside = [
-      for (final f in handWrittenDartFiles('lib'))
+      for (final f in appAndPackageFiles())
         if (f.path.replaceAll(r'\', '/') case final path
             when !path.endsWith(_helper) && !path.contains('/l10n/'))
           for (final (i, line) in File(path).readAsLinesSync().indexed)

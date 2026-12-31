@@ -47,7 +47,7 @@ void main() {
 
   test('outside the kit, no chip without an action', () {
     final offenders = <String>[];
-    for (final file in handWrittenDartFiles('lib')) {
+    for (final file in appAndPackageFiles()) {
       final path = file.path.replaceAll(r'\', '/');
       if (path.startsWith(_kit)) continue;
       for (final at in actionlessChips(file.readAsStringSync())) {

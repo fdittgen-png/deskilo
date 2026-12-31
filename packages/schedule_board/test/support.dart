@@ -37,7 +37,9 @@ BoardItem<String> item(
 
 final weekdays = OpenHours.same(const [1, 2, 3, 4, 5], from: 8 * 60, to: 18 * 60);
 
-/// A board in an app of [size], with its clock at [clock].
+Future<Day?> _chooseNone(BuildContext context, Day from) async => null;
+
+/// A board in an app of [size], with its clock at [clock]; [pickDay] is null for a host that picks no day.
 Future<void> pumpBoard(
   WidgetTester tester,
   Widget board, {
@@ -48,6 +50,7 @@ Future<void> pumpBoard(
   bool still = false,
   DateTime? clock,
   BoardWords Function(BuildContext context)? words,
+  Future<Day?> Function(BuildContext context, Day from)? pickDay = _chooseNone,
 }) async {
   tester.view
     ..physicalSize = size
@@ -64,6 +67,7 @@ Future<void> pumpBoard(
           child: BoardScope(
             words: words,
             now: () => clock ?? now,
+            pickDay: pickDay,
             child: Scaffold(body: board),
           ),
         ),

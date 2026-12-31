@@ -20,7 +20,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'lint_sources.dart';
 
 /// Measured after the money module's dates and amounts moved (#3612).
-const int _pickerOnlyDateCeiling = 8;
+const int _pickerOnlyDateCeiling = 9; // #5858 the days of a board: its package opened Flutter's own picker and was not counted (8 -> 9)
 const int _numericWithoutFormatterCeiling = 54; // the lease's months, deposit and amount take digits only (55 -> 54); the amount of a validation rule is the kit's amount field (56 -> 55); the recorder's capture, which only asks whether a field is numeric, is in its package (57 -> 56); a carnet and a service are chosen, their month is stepped, and the prices of a member are rows of one field (61 -> 57); the arrived quantity of a delivery takes digits only (62 -> 61); #5419 the service's price is the kit's amount field (63 -> 62); #5227 the tax reference threshold and its stamp-duty charge are the kit's amount fields (65 -> 63); #4795 slice 6 the accessory's supplement is the kit's amount field (66 -> 65); #4689 the pricing page's amounts and numbers are the kit's fields with their formatters, in tasks (74 -> 66); #4659 the change by law's new rate is the kit's field with its formatter (75 -> 74); #4501 the Italian declarant role is picked (76 -> 75)
 
 const _dateField = 'lib/core/ui/date_field.dart';
@@ -33,12 +33,13 @@ final _picker = RegExp(r'\bshowAppDatePicker\(');
 
 /// The entry point itself defines the call it is counted by.
 const _pickerEntryPoint = 'lib/core/ui/app_date_picker.dart';
+// a keyboard that is only compared with, as the recorder does, is no field
 final _numericKeyboard = RegExp(
-  r'TextInputType\.(number\b|numberWithOptions\()',
+  r'(?<!== )TextInputType\.(number\b|numberWithOptions\()',
 );
 
 List<File> _lib(String except) =>
-    handWrittenDartFiles('lib').where((f) => f.path != except).toList();
+    appAndPackageFiles().where((f) => f.path != except).toList();
 
 /// The lines of [file] that are code, comment lines blanked so the line
 /// numbers stay.

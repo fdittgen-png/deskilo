@@ -36,7 +36,7 @@ const _ceilings = {
 void main() {
   test('the SDK exception types are named in data layers only, or within the falling ceilings', () {
     final found = <String, List<String>>{};
-    for (final f in handWrittenDartFiles('lib')) {
+    for (final f in appAndPackageFiles()) {
       final path = f.path.replaceAll(r'\', '/');
       if (namesSdkOutsideData(path, f.readAsStringSync())) {
         found.putIfAbsent(layerOf(path), () => []).add(path);

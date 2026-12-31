@@ -19,7 +19,7 @@ void main() {
       ...meShellScaffolds,
     };
     final pages = {
-      for (final f in handWrittenDartFiles('lib'))
+      for (final f in appAndPackageFiles())
         if (f.path.replaceAll(r'\', '/') case final path
             when path.startsWith(meOwn) || isOf(meHanded, path) || isOf(meShared, path) && !path.startsWith('lib/core/'))
           if (_page.hasMatch(f.readAsStringSync())) f.uri.pathSegments.last: path,

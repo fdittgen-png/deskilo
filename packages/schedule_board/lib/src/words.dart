@@ -125,12 +125,23 @@ class BoardWords {
 
 /// The words, the clock and the present moment of the boards below it. A host mounts one above its pages.
 class BoardScope extends InheritedWidget {
-  const BoardScope({required super.child, this.words, this.zone = const UtcZone(), this.now = DateTime.now, super.key});
+  const BoardScope({
+    required super.child,
+    this.words,
+    this.zone = const UtcZone(),
+    this.now = DateTime.now,
+    this.pickDay,
+    super.key,
+  });
 
   /// Null for the English ones.
   final BoardWords Function(BuildContext context)? words;
   final BoardZone zone;
   final DateTime Function() now;
+
+  /// Asks a person for a day, from the one shown: the host's own calendar, with its week and its way to open a window
+  /// once. Null where it has none; then the days of a board are read and not pressed.
+  final Future<Day?> Function(BuildContext context, Day from)? pickDay;
 
   static BoardScope? _of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<BoardScope>();
 
@@ -141,11 +152,13 @@ class BoardScope extends InheritedWidget {
 
   static DateTime nowOf(BuildContext context) => (_of(context)?.now ?? DateTime.now)();
 
+  static Future<Day?> Function(BuildContext context, Day from)? pickDayOf(BuildContext context) => _of(context)?.pickDay;
+
   static Day todayOf(BuildContext context) => zoneOf(context).wallOf(nowOf(context)).day;
 
   @override
   bool updateShouldNotify(BoardScope oldWidget) =>
-      oldWidget.words != words || oldWidget.zone != zone || oldWidget.now != now;
+      oldWidget.words != words || oldWidget.zone != zone || oldWidget.now != now || oldWidget.pickDay != pickDay;
 }
 
 /// The words of the scope for [placement].

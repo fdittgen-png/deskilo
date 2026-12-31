@@ -205,7 +205,7 @@ void main() {
 
   test('no form is a dialog of its own, except those of the list, which only shrinks', () {
     final found = {
-      for (final f in handWrittenDartFiles('lib'))
+      for (final f in appAndPackageFiles())
         if (f.readAsStringSync() case final source when source.contains('AlertDialog'))
           if (formDialogs(source) case final n when n > 0) f.path.replaceAll(r'\', '/'): n,
     };

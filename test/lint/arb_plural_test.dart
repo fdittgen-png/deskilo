@@ -205,7 +205,7 @@ void main() {
     );
     final found = <String>[];
     final listed = <String>{};
-    for (final f in handWrittenDartFiles('lib')) {
+    for (final f in appAndPackageFiles()) {
       final path = f.path.replaceAll(r'\', '/');
       final text = File(f.path).readAsStringSync();
       for (final m in choice.allMatches(text)) {

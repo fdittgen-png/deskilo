@@ -40,7 +40,7 @@ Map<String, String?> _definedSeams() {
   final mayDefine = RegExp(r'From[A-Z]\w*\s*=');
   final definition = RegExp(r'\b([a-z]\w*From[A-Z]\w*)\s*=(?:\s*(\w+Provider)\s*\.override)?');
   final out = <String, String?>{};
-  for (final f in handWrittenDartFiles('lib')) {
+  for (final f in appAndPackageFiles()) {
     final text = f.readAsStringSync();
     if (!text.contains(mayDefine)) continue;
     for (final m in definition.allMatches(text)) {

@@ -4,3 +4,7 @@ ceiling|lib/core/demo/data/fake_service_fulfilments.dart|1
 ceiling|lib/core/diagnostics/support_bundle.dart|1
 ceiling|lib/features/money/domain/purchase_order.dart|1
 ceiling|lib/features/reservations/domain/refusal_detail_from_json.dart|1
+duration|packages/deskilo_task_recording/lib/task_recording.dart|2
+duration|packages/schedule_board/lib/src/ground.dart|1
+duration|packages/schedule_board/lib/src/surface.dart|1
+maxLength|packages/deskilo_accounting_interchange/lib/src/sage.dart|1
