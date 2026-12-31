@@ -208,6 +208,8 @@ You can put one business to rest: everything in it can be read, and nothing can 
 is what makes the last copy complete. Its test room rests with it; the other businesses on the server work on.
 
 **Update the server before you put a business to rest**, and for a move the other server too: both need the same version.
+A server that a business leaves must stand at the newest version before step 6 of the move, so update it before step 3: a business that
+has left rests there for good, and no later update can wake it.
 See "An update stops with DKR24" below.
 
 Only the operator can do it, with the second factor, in the app: **Diagnostics, Businesses, At rest**.

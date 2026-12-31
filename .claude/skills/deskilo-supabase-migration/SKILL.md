@@ -64,6 +64,8 @@ last release does after the change. Rules: AGENT_RULES, "Every migration ends wi
   `pg_temp.anchor_replace(def, old, new)` (0227/0230; returns NULL on a miss —
   raise then). The pgTAP file must EXECUTE every branch the patch touches (reference.md).
 - An applied file is never rewritten: a later fix is a new migration.
+- A statement that writes rows of a business stands between `select public.rest_lets_migration();` and
+  `select public.rest_lets_nobody();` (`perform` in a do block), or carries `-- rest: <reason>` (1560, lint `migration_rest_test`).
 - A file that changes a master's shape and carries its rows has a kept upgrade fixture: a pgTAP file with
   the old shape's rows (a word typed twice, a blank, a value no record matches), the file's own upgrade text
   between `-- BEGIN UPGRADE <file>` / `-- END UPGRADE`, and nothing-lost assertions (#4540, lint
