@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The operator sends a refused status message again: the same one, once, also when the button is tapped twice.
+// The operator sends a refused status message again: the same one, once, also when the button is tapped twice. Or records that it was
+// settled with the operator of the other server: a note is required, nothing is sent, and the page keeps what was settled.
 import 'dart:async';
 
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/fake_stopped_outside.dart';
 import 'package:deskilo/core/demo/data/mcp_admin_repository.dart';
+import 'package:deskilo/core/trace/refusal_text.dart';
 import 'package:deskilo/features/mcp/presentation/diagnostics_screen.dart';
 import 'package:deskilo/features/mcp/presentation/widgets/refused_statuses.dart';
 import 'package:deskilo/features/workspace/domain/stopped_outside.dart';
@@ -18,6 +20,9 @@ import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
 const _again = ValueKey('refused-statuses-again-s-1');
+const _settle = ValueKey('refused-statuses-settle-s-1');
+const _note = ValueKey('settle-statuses-note');
+const _save = ValueKey('settle-statuses-save');
 
 /// Refuses to send while [refuses].
 class _Server extends FakeStoppedOutside {
@@ -25,7 +30,7 @@ class _Server extends FakeStoppedOutside {
     : super(
         now: DateTime.now,
         servers: [
-          RefusedStatuses(id: 's-1', server: 'https://partner.example', count: 1, again: inTime, since: DateTime.utc(2026, 12)),
+          RefusedStatuses(id: 's-1', server: 'https://partner.example', count: 1, again: inTime, since: DateTime.utc(2026, 12), messages: const ['m-1']),
         ],
       );
 
@@ -33,6 +38,15 @@ class _Server extends FakeStoppedOutside {
 
   /// How often it was asked to send, whatever it answered.
   int asked = 0;
+
+  /// The notes it was asked to keep, whatever it answered.
+  final notes = <String>[];
+
+  @override
+  Future<int> settle(List<String> messages, String note) {
+    notes.add(note);
+    return super.settle(messages, note);
+  }
 
   /// Where set, the answer waits for it, as over a slow line.
   Completer<void>? answers;
@@ -104,5 +118,62 @@ void main() {
     await tester.tap(find.byKey(_again));
     await tester.pumpAndSettle();
     expect(server.sentAgain, ['s-1']);
+  });
+
+  testWidgets('settled with its operator: the note is required, nothing is sent, and the page keeps it', (tester) async {
+    final server = _Server(inTime: false);
+    await _open(tester, server);
+    expect(find.text(l10n.settledStatusesTitle), findsNothing);
+    await tester.tap(find.byKey(_settle));
+    await tester.pumpAndSettle();
+    expect(find.text(l10n.settledStatusesMeaning('https://partner.example')), findsOneWidget);
+    expect(find.text(l10n.settledStatusesNoteHelp), findsOneWidget);
+
+    await tester.enterText(find.byKey(_note), '   ');
+    await tester.tap(find.byKey(_save));
+    await tester.pumpAndSettle();
+    expect(find.text(l10n.settledStatusesNoteMissing), findsOneWidget);
+    expect(server.notes, isEmpty, reason: 'blanks do not reach the server');
+
+    await tester.enterText(find.byKey(_note), ' by telephone ');
+    await tester.tap(find.byKey(_save));
+    await tester.tap(find.byKey(_save));
+    await tester.pumpAndSettle();
+    expect(server.notes, ['by telephone']);
+    expect(server.sentAgain, isEmpty);
+    expect(find.byKey(const ValueKey('refused-statuses-s-1')), findsNothing);
+    expect(find.text(l10n.settledStatusesLine('https://partner.example', 1)), findsOneWidget);
+    expect(find.textContaining(RegExp(r'^by telephone\n.*Ada Lindqvist$')), findsOneWidget);
+    expect(find.text(l10n.settledStatusesDone), findsOneWidget);
+  });
+
+  testWidgets('one a second operator settled meanwhile keeps its first note', (tester) async {
+    final server = _Server(inTime: true);
+    await _open(tester, server);
+    await tester.tap(find.byKey(_settle));
+    await tester.pumpAndSettle();
+    await server.settle(['m-1'], 'by letter');
+    await tester.enterText(find.byKey(_note), 'by telephone');
+    await tester.tap(find.byKey(_save));
+    await tester.pumpAndSettle();
+    expect(find.text(l10n.settledStatusesBefore), findsOneWidget);
+    expect(find.textContaining('by letter'), findsOneWidget);
+    expect(find.textContaining('by telephone'), findsNothing);
+  });
+
+  test('the refusals of a note are said in words', () async {
+    final server = _Server(inTime: true);
+    Future<String?> said(String note) async {
+      try {
+        await server.settle(['m-1'], note);
+      } on PostgrestException catch (e) {
+        return knownRefusalText(l10n, e);
+      }
+      return null;
+    }
+
+    expect(await said(' '), l10n.settledStatusesNoteMissing);
+    expect(await said('x' * (settledNoteLength + 1)), l10n.refusalRestNote);
+    expect(server.servers, hasLength(1), reason: 'a refusal settles nothing');
   });
 }

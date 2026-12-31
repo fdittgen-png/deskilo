@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The joined servers that refused a status message for good, for the operator of this one: which, since when, what to do, and the
-// button that sends the same message again.
+// The joined servers that refused a status message for good, for the operator of this one: which, since when, what to do, the button
+// that sends the same message again and the one that records it as settled in another way, and what was settled last.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -11,14 +11,16 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/refusal_text.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../workspace/domain/stopped_outside.dart';
 import '../../../workspace/presentation/widgets/attention_stopped_words.dart';
 import '../../../workspace/providers/stopped_outside_providers.dart';
 import 'second_factor_sheet.dart';
+import 'settle_statuses_form.dart';
 
-/// The list of them, in the section of the other servers; nothing while none refused.
+/// The list of them and of the settled ones, in the section of the other servers; nothing while there are none.
 class RefusedStatusesPart extends ConsumerStatefulWidget {
   const RefusedStatusesPart({super.key});
 
@@ -52,39 +54,100 @@ class _RefusedStatusesPartState extends ConsumerState<RefusedStatusesPart> {
     }
   }
 
+  /// Asks for the second factor, then with whom and how the messages of [server] were settled, and says what came of it.
+  Future<void> _settle(RefusedStatuses server) async {
+    if (!await SecondFactorSheet.ask(context, ref) || !mounted) return;
+    int? settled;
+    await showTask<bool>(
+      context,
+      size: TaskSize.short,
+      builder: (_) => SettleStatusesForm(server: server, onSettled: (count) => settled = count),
+    );
+    if (!mounted || settled == null) return;
+    AppSnack.info(context, settled == 0 ? context.l10n.settledStatusesBefore : context.l10n.settledStatusesDone);
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      AsyncReadBody<List<RefusedStatuses>>.part(
+        value: ref.watch(refusedStatusesProvider),
+        onRetry: () => ref.invalidate(refusedStatusesProvider),
+        data: (servers) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [for (final server in servers) ..._refused(context, server)],
+        ),
+      ),
+      const _SettledStatusesList(),
+    ],
+  );
+
+  /// The line of [server] and what the operator can do about it.
+  List<Widget> _refused(BuildContext context, RefusedStatuses server) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
-    return AsyncReadBody<List<RefusedStatuses>>.part(
-      value: ref.watch(refusedStatusesProvider),
-      onRetry: () => ref.invalidate(refusedStatusesProvider),
-      data: (servers) => Column(
+    return [
+      ListTile(
+        key: ValueKey('refused-statuses-${server.id}'),
+        contentPadding: EdgeInsets.zero,
+        title: Text(refusedStatusTitle(l10n, server.server, server.count, again: server.again)),
+        subtitle: switch (server.since) {
+          final since? => Text(l10n.attentionWaitingSince(format.dates(DateShape.date).format(format.wall(since)))),
+          null => null,
+        },
+      ),
+      Padding(
+        padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+        child: Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          children: [
+            if (server.again)
+              OutlinedButton(
+                key: ValueKey('refused-statuses-again-${server.id}'),
+                onPressed: _sending == null ? () => _again(server) : null,
+                child: Text(l10n.refusedStatusesAgain),
+              ),
+            OutlinedButton(
+              key: ValueKey('refused-statuses-settle-${server.id}'),
+              onPressed: _sending == null ? () => _settle(server) : null,
+              child: Text(l10n.settledStatusesSettle),
+            ),
+          ],
+        ),
+      ),
+    ];
+  }
+}
+
+/// What was settled last with other servers: which server, how many messages, the note, when and by whom. Nothing while none was.
+class _SettledStatusesList extends ConsumerWidget {
+  const _SettledStatusesList();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final format = appFormatOf(context);
+    return AsyncReadBody<List<SettledStatuses>>.part(
+      value: ref.watch(settledStatusesProvider),
+      onRetry: () => ref.invalidate(settledStatusesProvider),
+      data: (settled) => Column(
+        key: const ValueKey('settled-statuses'),
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (final server in servers)
+          if (settled.isNotEmpty) Text(l10n.settledStatusesTitle, style: Theme.of(context).textTheme.titleSmall),
+          for (final one in settled)
             ListTile(
-              key: ValueKey('refused-statuses-${server.id}'),
               contentPadding: EdgeInsets.zero,
-              title: Text(refusedStatusTitle(l10n, server.server, server.count, again: server.again)),
-              subtitle: switch (server.since) {
-                final since? => Text(l10n.attentionWaitingSince(format.dates(DateShape.date).format(format.wall(since)))),
-                null => null,
-              },
-            ),
-          for (final server in servers)
-            if (server.again)
-              Padding(
-                padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                child: Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: OutlinedButton(
-                    key: ValueKey('refused-statuses-again-${server.id}'),
-                    onPressed: _sending == null ? () => _again(server) : null,
-                    child: Text(l10n.refusedStatusesAgain),
-                  ),
-                ),
+              title: Text(l10n.settledStatusesLine(one.server, one.count)),
+              subtitle: Text(
+                [
+                  one.note,
+                  [if (one.at case final at?) format.dates(DateShape.date).format(format.wall(at)), ?one.who].join(' · '),
+                ].join('\n'),
               ),
+            ),
         ],
       ),
     );

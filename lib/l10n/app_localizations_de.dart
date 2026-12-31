@@ -2672,9 +2672,9 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$server hat $count Nachrichten über den Stand von Konten abgelehnt, und die Zeit zum Senden ist vorbei. Fragen Sie den Betreiber, was fehlt.',
+          '$server hat $count Nachrichten über den Stand von Konten abgelehnt, und sie können nicht mehr gesendet werden. Sagen Sie es dem Betreiber und vermerken Sie es dann als geklärt.',
       one:
-          '$server hat eine Nachricht über den Stand eines Kontos abgelehnt, und die Zeit zum Senden ist vorbei. Fragen Sie den Betreiber, was fehlt.',
+          '$server hat eine Nachricht über den Stand eines Kontos abgelehnt, und sie kann nicht mehr gesendet werden. Sagen Sie es dem Betreiber und vermerken Sie es dann als geklärt.',
     );
     return '$_temp0';
   }
@@ -68037,6 +68037,50 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsWorkspaceTitle => 'Einstellungswerte';
+
+  @override
+  String get settledStatusesBefore =>
+      'Das war schon geklärt. Die erste Notiz bleibt.';
+
+  @override
+  String get settledStatusesDone => 'Als geklärt festgehalten.';
+
+  @override
+  String settledStatusesLine(String server, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Nachrichten',
+      one: 'eine Nachricht',
+    );
+    return '$server: $_temp0';
+  }
+
+  @override
+  String settledStatusesMeaning(String server) {
+    return 'Damit halten Sie fest, dass Sie es dem Betreiber von $server auf anderem Weg gesagt haben. Von hier wird nichts gesendet, und die Zeile verschwindet.';
+  }
+
+  @override
+  String get settledStatusesNotDone =>
+      'Es wurde nicht festgehalten. Versuchen Sie es noch einmal.';
+
+  @override
+  String get settledStatusesNote => 'Mit wem und wie';
+
+  @override
+  String get settledStatusesNoteHelp =>
+      'Zum Beispiel: telefonisch mit dem Betreiber. Schreiben Sie weder Namen noch Adresse der Person, der das Konto gehört.';
+
+  @override
+  String get settledStatusesNoteMissing =>
+      'Schreiben Sie, mit wem und wie es geklärt wurde.';
+
+  @override
+  String get settledStatusesSettle => 'Mit dem Betreiber geklärt';
+
+  @override
+  String get settledStatusesTitle => 'Mit anderen Servern geklärt';
 
   @override
   String get settlementAction => 'Zu einer Rechnung zusammenfassen';

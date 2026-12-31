@@ -3985,7 +3985,7 @@ abstract class AppLocalizations {
   /// Line of What needs you for the operator, and title on the server page: a joined server refused messages about the status of an account, and they can no longer be sent.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{{server} refused a message about the status of an account, and the time to send it is over. Ask its operator what is missing.} other{{server} refused {count} messages about the status of accounts, and the time to send them is over. Ask its operator what is missing.}}'**
+  /// **'{count, plural, one{{server} refused a message about the status of an account, and it can no longer be sent. Tell its operator, then mark it as settled.} other{{server} refused {count} messages about the status of accounts, and they can no longer be sent. Tell its operator, then mark them as settled.}}'**
   String attentionRefusedStatusLate(String server, int count);
 
   /// What needs you: the line for e-invoices the platform rejected
@@ -102207,6 +102207,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings values'**
   String get settingsWorkspaceTitle;
+
+  /// Notice where another operator had settled the messages already.
+  ///
+  /// In en, this message translates to:
+  /// **'This was settled before. The first note stays.'**
+  String get settledStatusesBefore;
+
+  /// Notice after the operator recorded refused messages as settled.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded as settled.'**
+  String get settledStatusesDone;
+
+  /// Title of one entry in the list of settled messages: the server and how many messages.
+  ///
+  /// In en, this message translates to:
+  /// **'{server}: {count, plural, one{one message} other{{count} messages}}'**
+  String settledStatusesLine(String server, int count);
+
+  /// First text of the form that records refused messages as settled: what it means.
+  ///
+  /// In en, this message translates to:
+  /// **'This records that you told the operator of {server} in another way. Nothing is sent from here, and the line goes.'**
+  String settledStatusesMeaning(String server);
+
+  /// Said when recording refused messages as settled did not work.
+  ///
+  /// In en, this message translates to:
+  /// **'It was not recorded. Try once more.'**
+  String get settledStatusesNotDone;
+
+  /// Label of the required note: with whom at the other server it was settled, and how.
+  ///
+  /// In en, this message translates to:
+  /// **'With whom and how'**
+  String get settledStatusesNote;
+
+  /// Help under the note.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: by telephone with its operator. Do not write the name or the address of the person the account belongs to.'**
+  String get settledStatusesNoteHelp;
+
+  /// Said where the note is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Write with whom and how it was settled.'**
+  String get settledStatusesNoteMissing;
+
+  /// Button for the operator, title and button of the form: the refused messages were settled with the operator of the other server in another way; nothing is sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled with its operator'**
+  String get settledStatusesSettle;
+
+  /// Heading of the short list of refused messages that operators settled.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled with other servers'**
+  String get settledStatusesTitle;
 
   /// Shown as a text in invoices screen (money), and 2 other places.
   ///

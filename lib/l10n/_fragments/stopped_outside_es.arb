@@ -9,10 +9,20 @@
   "attentionStoppedTransfer": "El documento {number} no llegó a la contabilidad y allí falta. Vuelva a transferirlo.",
   "attentionStoppedTransfers": "{count, plural, one{1 documento no llegó a la contabilidad y allí falta. Vuelva a transferirlo.} other{{count} documentos no llegaron a la contabilidad y allí faltan. Vuelva a transferirlos.}}",
   "attentionRefusedStatus": "{count, plural, one{{server} rechazó un mensaje sobre el estado de una cuenta. Pregunte el motivo a su operador y envíelo de nuevo.} other{{server} rechazó {count} mensajes sobre el estado de cuentas. Pregunte el motivo a su operador y envíelos de nuevo.}}",
-  "attentionRefusedStatusLate": "{count, plural, one{{server} rechazó un mensaje sobre el estado de una cuenta y el plazo para enviarlo ha terminado. Pregunte a su operador qué falta.} other{{server} rechazó {count} mensajes sobre el estado de cuentas y el plazo para enviarlos ha terminado. Pregunte a su operador qué falta.}}",
+  "attentionRefusedStatusLate": "{count, plural, one{{server} rechazó un mensaje sobre el estado de una cuenta y ya no se puede enviar. Informe a su operador y márquelo después como resuelto.} other{{server} rechazó {count} mensajes sobre el estado de cuentas y ya no se pueden enviar. Informe a su operador y márquelos después como resueltos.}}",
   "attentionUnreadStopped": "{part, select, cardPayments{No se pudieron leer los pagos con tarjeta sin respuesta} tillSignatures{No se pudieron leer las firmas de las ventas} invoiceMails{No se pudieron leer las facturas y los recordatorios enviados} orderMails{No se pudieron leer los pedidos enviados} classNotices{No se pudieron leer los avisos de las clases} accountingTransfers{No se pudieron leer las transferencias a la contabilidad} other{No se pudieron leer los mensajes a los servidores conectados}}",
   "refusedStatusesAgain": "Enviar de nuevo",
   "refusedStatusesSent": "El mismo mensaje sale de nuevo hacia {server} en un minuto.",
   "refusedStatusesLate": "El plazo en que el otro servidor acepta este mensaje ha terminado y ya no se puede enviar.",
-  "refusedStatusesNotSent": "El mensaje no se envió de nuevo. Inténtelo otra vez."
+  "refusedStatusesNotSent": "El mensaje no se envió de nuevo. Inténtelo otra vez.",
+  "settledStatusesSettle": "Resuelto con su operador",
+  "settledStatusesMeaning": "Así queda anotado que usted informó al operador de {server} por otra vía. Desde aquí no se envía nada, y la línea desaparece.",
+  "settledStatusesNote": "Con quién y cómo",
+  "settledStatusesNoteHelp": "Por ejemplo: por teléfono con su operador. No escriba el nombre ni la dirección de la persona a la que pertenece la cuenta.",
+  "settledStatusesNoteMissing": "Escriba con quién y cómo se resolvió.",
+  "settledStatusesNotDone": "No se anotó. Inténtelo de nuevo.",
+  "settledStatusesDone": "Anotado como resuelto.",
+  "settledStatusesBefore": "Ya estaba resuelto. La primera nota se conserva.",
+  "settledStatusesTitle": "Resuelto con otros servidores",
+  "settledStatusesLine": "{server}: {count, plural, one{un mensaje} other{{count} mensajes}}"
 }

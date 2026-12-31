@@ -12,6 +12,9 @@
 --     and since when. It names no person.
 --   * instance_refused_statuses_again_v1 puts the refused messages for one server back in the queue as they are. A message is only
 --     accepted until its own time ends, so one past it stays as it is and is counted as late.
+--   * instance_refused_statuses_settle_v1 records that the operator settled refused messages with the operator of the other server: a
+--     note, who and when, on the message itself. It sends nothing, the message stays refused, and a second time changes nothing.
+--     instance_settled_statuses_v1 lists them. It names no person either.
 
 -- ── what stopped halfway in a business ──────────────────────────────────────────────────────────────────────
 -- The things of one source that wait for a person, the oldest first: what it is, since when, the document and the amount where there is
@@ -120,7 +123,19 @@ grant execute on function public.stopped_outside_v1(uuid, text[]) to authenticat
 comment on function public.stopped_outside_v1(uuid, text[]) is 'What stopped halfway outside DesKilo in the named sources of a business, for whoever may act on them.';
 
 -- ── what a joined server refused ────────────────────────────────────────────────────────────────────────────
--- The refused messages that still say the newest about a person to a server that is joined.
+-- An operator may settle a refused message with the operator of the other server: when, who and how. The message stays refused.
+alter table public.identity_status_outbox
+  add column if not exists handled_at timestamptz,
+  add column if not exists handled_by uuid references auth.users(id) on delete set null,
+  add column if not exists handled_note text;
+alter table public.identity_status_outbox drop constraint if exists identity_status_outbox_handled_check;
+alter table public.identity_status_outbox add constraint identity_status_outbox_handled_check
+  check ((handled_at is null) = (handled_note is null) and char_length(handled_note) between 1 and 500);
+comment on column public.identity_status_outbox.handled_at is 'When an operator settled the refused message in another way; null while it waits or was never refused.';
+comment on column public.identity_status_outbox.handled_by is 'The operator who settled it; null once that account is gone.';
+comment on column public.identity_status_outbox.handled_note is 'With whom and how it was settled, in the words of the operator.';
+
+-- The refused messages that still say the newest about a person to a server that is joined, and that no operator has settled.
 create or replace function public.identity_status_refused_now()
  RETURNS SETOF public.identity_status_outbox
  LANGUAGE sql
@@ -130,13 +145,13 @@ AS $function$
   select o.*
     from public.identity_status_outbox o
     join public.enrolled_installations e on e.installation_id = o.target_installation_id and e.enabled
-   where o.state = 'refused'
+   where o.state = 'refused' and o.handled_at is null
      and not exists (select 1 from public.identity_status_outbox n
                       where n.target_installation_id = o.target_installation_id and n.issuer = o.issuer
                         and n.subject = o.subject and n.revision > o.revision and n.state <> 'expired');
 $function$;
 revoke execute on function public.identity_status_refused_now() from public, anon, authenticated;
-comment on function public.identity_status_refused_now() is 'The refused status messages that no newer one replaced, for servers that are joined.';
+comment on function public.identity_status_refused_now() is 'The refused status messages that no newer one replaced and no operator settled, for servers that are joined.';
 
 -- Whether a message can still be accepted: its own time must last until the queue has sent it and the answer is here.
 create or replace function public.identity_status_in_time(p_valid_until timestamptz)
@@ -150,7 +165,8 @@ $function$;
 revoke execute on function public.identity_status_in_time(timestamptz) from public, anon, authenticated;
 comment on function public.identity_status_in_time(timestamptz) is 'Whether a status message sent now arrives within its own time.';
 
--- For the operator: each joined server that refused, since when, how many, and whether they can be sent again.
+-- For the operator: each joined server that refused, since when, how many, whether they can be sent again, and the ids of the messages,
+-- so that settling them means the ones that were shown.
 create or replace function public.instance_refused_statuses_v1()
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -160,9 +176,9 @@ AS $function$
 begin
   perform public.instance_operator_require(false);
   return coalesce((select jsonb_agg(jsonb_build_object('id', x.installation_id, 'server', x.origin, 'since', x.since,
-                                                       'count', x.count, 'again', x.again) order by x.since, x.origin collate "C")
+                                                       'count', x.count, 'again', x.again, 'messages', x.messages) order by x.since, x.origin collate "C")
     from (select e.installation_id, e.origin, min(coalesce(o.last_attempt_at, o.issued_at)) as since, count(*) as count,
-                 bool_or(public.identity_status_in_time(o.valid_until)) as again
+                 bool_or(public.identity_status_in_time(o.valid_until)) as again, jsonb_agg(o.event_id order by o.revision) as messages
             from public.identity_status_refused_now() o
             join public.enrolled_installations e on e.installation_id = o.target_installation_id
            group by e.installation_id, e.origin) x), '[]'::jsonb);
@@ -198,5 +214,62 @@ $function$;
 revoke execute on function public.instance_refused_statuses_again_v1(uuid) from public, anon;
 grant execute on function public.instance_refused_statuses_again_v1(uuid) to authenticated;
 comment on function public.instance_refused_statuses_again_v1(uuid) is 'Sends the refused status messages for one joined server again, as they are; the operator only.';
+
+-- The operator settled refused messages with the operator of the other server, in another way than by this queue: the note says with
+-- whom and how. Nothing is sent. One that is settled already keeps its first note, also when two operators do it at the same time.
+create or replace function public.instance_refused_statuses_settle_v1(p_messages uuid[], p_note text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_note text := regexp_replace(coalesce(p_note, ''), '^\s+|\s+$', '', 'g');
+  v_settled int;
+begin
+  perform public.instance_operator_require(true);
+  if v_note = '' then
+    perform public.refuse('DKN02', jsonb_build_object('reason', 'settle_note_missing'), 'a note is required');
+  end if;
+  if char_length(v_note) > 500 then
+    perform public.refuse('DKN02', jsonb_build_object('reason', 'settle_note_too_long'), 'the note has at most 500 characters');
+  end if;
+  update public.identity_status_outbox o
+     set handled_at = now(), handled_by = auth.uid(), handled_note = v_note -- real time: when the operator settled it
+   where o.event_id = any(p_messages) and o.state = 'refused' and o.handled_at is null;
+  get diagnostics v_settled = row_count;
+  return jsonb_build_object('settled', v_settled);
+end;
+$function$;
+revoke execute on function public.instance_refused_statuses_settle_v1(uuid[], text) from public, anon;
+grant execute on function public.instance_refused_statuses_settle_v1(uuid[], text) to authenticated;
+comment on function public.instance_refused_statuses_settle_v1(uuid[], text) is 'Records that refused status messages were settled with the operator of the other server; sends nothing; the operator only.';
+
+-- For the operator: what was settled last, the newest first: the server, how many messages, the note, who and when.
+create or replace function public.instance_settled_statuses_v1()
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+begin
+  perform public.instance_operator_require(false);
+  return coalesce((select jsonb_agg(jsonb_build_object('server', x.origin, 'count', x.count, 'note', x.handled_note, 'at', x.handled_at,
+      'who', coalesce(nullif(public.profile_full_name(p), ''), nullif(p.display_name, ''), split_part(u.email, '@', 1)))
+      order by x.handled_at desc, x.origin collate "C")
+    from (select e.origin, o.handled_note, o.handled_at, o.handled_by, count(*) as count
+            from public.identity_status_outbox o
+            join public.enrolled_installations e on e.installation_id = o.target_installation_id
+           where o.handled_at is not null
+           group by e.origin, o.handled_note, o.handled_at, o.handled_by
+           order by o.handled_at desc, e.origin collate "C"
+           limit 20) x
+    left join auth.users u on u.id = x.handled_by
+    left join public.profiles p on p.id = x.handled_by), '[]'::jsonb);
+end;
+$function$;
+revoke execute on function public.instance_settled_statuses_v1() from public, anon;
+grant execute on function public.instance_settled_statuses_v1() to authenticated;
+comment on function public.instance_settled_statuses_v1() is 'The refused status messages that operators settled, with note, name and time, for the operator; it names no person the messages are about.';
 
 select public.set_deskilo_schema_version(1566);

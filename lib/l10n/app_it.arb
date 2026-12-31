@@ -1174,7 +1174,7 @@
     "description": "What needs you: the line for accounting connections that need signing in again"
   },
   "attentionRefusedStatus": "{count, plural, one{{server} ha rifiutato un messaggio sullo stato di un account. Chieda il motivo al suo gestore, poi lo invii di nuovo.} other{{server} ha rifiutato {count} messaggi sullo stato di account. Chieda il motivo al suo gestore, poi li invii di nuovo.}}",
-  "attentionRefusedStatusLate": "{count, plural, one{{server} ha rifiutato un messaggio sullo stato di un account e il tempo per inviarlo è finito. Chieda al suo gestore che cosa manca.} other{{server} ha rifiutato {count} messaggi sullo stato di account e il tempo per inviarli è finito. Chieda al suo gestore che cosa manca.}}",
+  "attentionRefusedStatusLate": "{count, plural, one{{server} ha rifiutato un messaggio sullo stato di un account e non può più essere inviato. Informi il suo gestore, poi lo segni come risolto.} other{{server} ha rifiutato {count} messaggi sullo stato di account e non possono più essere inviati. Informi il suo gestore, poi li segni come risolti.}}",
   "attentionRejectedEInvoices": "{count, plural, one{Correggere 1 fattura elettronica respinta} other{Correggere {count} fatture elettroniche respinte}}",
   "@attentionRejectedEInvoices": {
     "description": "What needs you: the line for e-invoices the platform rejected"
@@ -33621,6 +33621,16 @@
   "@settingsWorkspaceTitle": {
     "description": "#2484 settings: Title of the workspace settings editor section."
   },
+  "settledStatusesBefore": "Era già risolto. La prima nota resta.",
+  "settledStatusesDone": "Annotato come risolto.",
+  "settledStatusesLine": "{server}: {count, plural, one{un messaggio} other{{count} messaggi}}",
+  "settledStatusesMeaning": "Così resta annotato che Lei ha informato il gestore di {server} per un’altra via. Da qui non viene inviato nulla, e la riga scompare.",
+  "settledStatusesNotDone": "Non è stato annotato. Riprovi.",
+  "settledStatusesNote": "Con chi e come",
+  "settledStatusesNoteHelp": "Per esempio: al telefono con il suo gestore. Non scriva il nome né l’indirizzo della persona a cui appartiene l’account.",
+  "settledStatusesNoteMissing": "Scriva con chi e come è stato risolto.",
+  "settledStatusesSettle": "Risolto con il suo gestore",
+  "settledStatusesTitle": "Risolto con altri server",
   "settlementAction": "Raggruppa in una fattura",
   "settlementAnnexAlone": "Solo questa fattura",
   "settlementAnnexBody": "{count, plural, one{La fattura che questa sostituisce può seguirla, su pagine proprie e timbrata come raggruppata.} other{Le {count} fatture che questa sostituisce possono seguirla, ognuna su pagine proprie e timbrata come raggruppata.}}",

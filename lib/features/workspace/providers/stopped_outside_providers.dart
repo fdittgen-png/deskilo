@@ -37,3 +37,21 @@ final sendStatusesAgainProvider = Provider<Future<StatusesAgain> Function(String
     return said;
   },
 );
+
+/// What the operators settled with other servers last, for the operator.
+final settledStatusesProvider = FutureProvider.autoDispose<List<SettledStatuses>>(
+  (ref) => ref.watch(stoppedOutsideRepositoryProvider).settled(),
+  retry: (_, _) => null,
+  name: 'settledStatusesProvider',
+);
+
+/// Records that messages were settled with the operator of the other server, and reads both lists anew.
+final settleStatusesProvider = Provider<Future<int> Function(List<String> messages, String note)>(
+  (ref) => (messages, note) async {
+    final settled = await ref.read(stoppedOutsideRepositoryProvider).settle(messages, note);
+    ref
+      ..invalidate(refusedStatusesProvider)
+      ..invalidate(settledStatusesProvider);
+    return settled;
+  },
+);

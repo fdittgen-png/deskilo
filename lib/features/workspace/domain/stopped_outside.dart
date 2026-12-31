@@ -64,7 +64,7 @@ class StoppedOutside {
 
 /// A joined server that refused status messages for good. It names no person.
 class RefusedStatuses {
-  const RefusedStatuses({required this.id, required this.server, required this.count, required this.again, this.since});
+  const RefusedStatuses({required this.id, required this.server, required this.count, required this.again, this.since, this.messages = const []});
 
   /// One row of `instance_refused_statuses_v1`.
   factory RefusedStatuses.fromJson(JsonReader r) => RefusedStatuses(
@@ -73,6 +73,7 @@ class RefusedStatuses {
     count: r.integer('count'),
     again: r.isTrue('again'),
     since: r.dateTimeOrNull('since'),
+    messages: r.strings('messages'),
   );
 
   final String id;
@@ -84,7 +85,38 @@ class RefusedStatuses {
   /// Whether one of them is still within its time, so that the server can accept it.
   final bool again;
   final DateTime? since;
+
+  /// The ids of the messages, so that settling them means the ones that were shown.
+  final List<String> messages;
 }
+
+/// Refused messages that an operator settled with the operator of the other server: how many, the note, who and when.
+class SettledStatuses {
+  const SettledStatuses({required this.server, required this.count, required this.note, this.who, this.at});
+
+  /// One row of `instance_settled_statuses_v1`.
+  factory SettledStatuses.fromJson(JsonReader r) => SettledStatuses(
+    server: r.string('server'),
+    count: r.integer('count'),
+    note: r.string('note'),
+    who: r.stringOrNull('who'),
+    at: r.dateTimeOrNull('at'),
+  );
+
+  /// The address of the server.
+  final String server;
+  final int count;
+
+  /// With whom and how, in the words of the operator.
+  final String note;
+
+  /// The name of the operator; null once the account is gone.
+  final String? who;
+  final DateTime? at;
+}
+
+/// The longest note the server keeps about settled messages.
+const settledNoteLength = 500;
 
 /// The subject of a line about a server whose refused messages are all past their time, so that nothing can be sent again.
 const refusedPastItsTime = 'refusedPastItsTime';
@@ -92,7 +124,7 @@ const refusedPastItsTime = 'refusedPastItsTime';
 /// What sending again came to: how many went, and how many are past their time and stay as they are.
 typedef StatusesAgain = ({int again, int late});
 
-/// Reads what stopped outside, and sends a refused status message again.
+/// Reads what stopped outside, sends a refused status message again, and records that one was settled.
 abstract interface class StoppedOutsideRepository {
   /// What waits in [source] of the business [workspaceId]; none where the server has no such read.
   Future<List<StoppedOutside>> of(String workspaceId, StoppedSource source);
@@ -102,4 +134,11 @@ abstract interface class StoppedOutsideRepository {
 
   /// Sends the refused messages for the server [id] again, the same ones.
   Future<StatusesAgain> sendAgain(String id);
+
+  /// Records that [messages] were settled with the operator of the other server, with a [note] of with whom and how. Sends nothing.
+  /// Answers how many it settled; one that was settled before keeps its note.
+  Future<int> settle(List<String> messages, String note);
+
+  /// What was settled last, the newest first, for the operator; none where the server has no such read.
+  Future<List<SettledStatuses>> settled();
 }

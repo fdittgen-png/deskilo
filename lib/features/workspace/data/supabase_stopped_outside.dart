@@ -62,6 +62,20 @@ class SupabaseStoppedOutside implements StoppedOutsideRepository {
     return (again: said.integer('again'), late: said.integer('late'));
   }
 
+  @override
+  Future<int> settle(List<String> messages, String note) async => JsonReader.of(
+    await _client.rpc<Object?>('instance_refused_statuses_settle_v1', params: {'p_messages': messages, 'p_note': note}),
+    context: 'instance_refused_statuses_settle_v1',
+  ).integer('settled');
+
+  @override
+  Future<List<SettledStatuses>> settled() => callOrReleased(
+    _client,
+    function: 'instance_settled_statuses_v1',
+    call: () async => _rows(await _client.rpc<Object?>('instance_settled_statuses_v1'), SettledStatuses.fromJson),
+    released: () async => const [],
+  );
+
   /// Each row of the list [said].
   static List<T> _rows<T>(Object? said, T Function(JsonReader) read) => [
     for (final row in said! as List) read(JsonReader.of(row, context: 'stopped outside')),

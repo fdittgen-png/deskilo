@@ -1174,7 +1174,7 @@
     "description": "What needs you: the line for accounting connections that need signing in again"
   },
   "attentionRefusedStatus": "{count, plural, one{{server} hat eine Nachricht über den Stand eines Kontos abgelehnt. Fragen Sie den Betreiber nach dem Grund und senden Sie sie noch einmal.} other{{server} hat {count} Nachrichten über den Stand von Konten abgelehnt. Fragen Sie den Betreiber nach dem Grund und senden Sie sie noch einmal.}}",
-  "attentionRefusedStatusLate": "{count, plural, one{{server} hat eine Nachricht über den Stand eines Kontos abgelehnt, und die Zeit zum Senden ist vorbei. Fragen Sie den Betreiber, was fehlt.} other{{server} hat {count} Nachrichten über den Stand von Konten abgelehnt, und die Zeit zum Senden ist vorbei. Fragen Sie den Betreiber, was fehlt.}}",
+  "attentionRefusedStatusLate": "{count, plural, one{{server} hat eine Nachricht über den Stand eines Kontos abgelehnt, und sie kann nicht mehr gesendet werden. Sagen Sie es dem Betreiber und vermerken Sie es dann als geklärt.} other{{server} hat {count} Nachrichten über den Stand von Konten abgelehnt, und sie können nicht mehr gesendet werden. Sagen Sie es dem Betreiber und vermerken Sie es dann als geklärt.}}",
   "attentionRejectedEInvoices": "{count, plural, one{1 abgelehnte E-Rechnung korrigieren} other{{count} abgelehnte E-Rechnungen korrigieren}}",
   "@attentionRejectedEInvoices": {
     "description": "What needs you: the line for e-invoices the platform rejected"
@@ -33621,6 +33621,16 @@
   "@settingsWorkspaceTitle": {
     "description": "#2484 settings: Title of the workspace settings editor section."
   },
+  "settledStatusesBefore": "Das war schon geklärt. Die erste Notiz bleibt.",
+  "settledStatusesDone": "Als geklärt festgehalten.",
+  "settledStatusesLine": "{server}: {count, plural, one{eine Nachricht} other{{count} Nachrichten}}",
+  "settledStatusesMeaning": "Damit halten Sie fest, dass Sie es dem Betreiber von {server} auf anderem Weg gesagt haben. Von hier wird nichts gesendet, und die Zeile verschwindet.",
+  "settledStatusesNotDone": "Es wurde nicht festgehalten. Versuchen Sie es noch einmal.",
+  "settledStatusesNote": "Mit wem und wie",
+  "settledStatusesNoteHelp": "Zum Beispiel: telefonisch mit dem Betreiber. Schreiben Sie weder Namen noch Adresse der Person, der das Konto gehört.",
+  "settledStatusesNoteMissing": "Schreiben Sie, mit wem und wie es geklärt wurde.",
+  "settledStatusesSettle": "Mit dem Betreiber geklärt",
+  "settledStatusesTitle": "Mit anderen Servern geklärt",
   "settlementAction": "Zu einer Rechnung zusammenfassen",
   "settlementAnnexAlone": "Nur diese Rechnung",
   "settlementAnnexBody": "{count, plural, one{Die Rechnung, die diese ersetzt, kann ihr folgen, auf eigenen Seiten und als zusammengefasst gestempelt.} other{Die {count} Rechnungen, die diese ersetzt, können ihr folgen, jede auf eigenen Seiten und als zusammengefasst gestempelt.}}",

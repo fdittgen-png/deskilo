@@ -2647,9 +2647,9 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$server refused $count messages about the status of accounts, and the time to send them is over. Ask its operator what is missing.',
+          '$server refused $count messages about the status of accounts, and they can no longer be sent. Tell its operator, then mark them as settled.',
       one:
-          '$server refused a message about the status of an account, and the time to send it is over. Ask its operator what is missing.',
+          '$server refused a message about the status of an account, and it can no longer be sent. Tell its operator, then mark it as settled.',
     );
     return '$_temp0';
   }
@@ -67364,6 +67364,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsWorkspaceTitle => 'Settings values';
+
+  @override
+  String get settledStatusesBefore =>
+      'This was settled before. The first note stays.';
+
+  @override
+  String get settledStatusesDone => 'Recorded as settled.';
+
+  @override
+  String settledStatusesLine(String server, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages',
+      one: 'one message',
+    );
+    return '$server: $_temp0';
+  }
+
+  @override
+  String settledStatusesMeaning(String server) {
+    return 'This records that you told the operator of $server in another way. Nothing is sent from here, and the line goes.';
+  }
+
+  @override
+  String get settledStatusesNotDone => 'It was not recorded. Try once more.';
+
+  @override
+  String get settledStatusesNote => 'With whom and how';
+
+  @override
+  String get settledStatusesNoteHelp =>
+      'For example: by telephone with its operator. Do not write the name or the address of the person the account belongs to.';
+
+  @override
+  String get settledStatusesNoteMissing =>
+      'Write with whom and how it was settled.';
+
+  @override
+  String get settledStatusesSettle => 'Settled with its operator';
+
+  @override
+  String get settledStatusesTitle => 'Settled with other servers';
 
   @override
   String get settlementAction => 'Regroup into one invoice';

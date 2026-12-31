@@ -1862,6 +1862,8 @@ constraint identity_status_assertions.identity_status_assertions_status_check CH
 constraint identity_status_assertions.identity_status_assertions_subject_check CHECK (((length(subject) >= 1) AND (length(subject) <= 255)))
 constraint identity_status_assertions.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint identity_status_outbox.identity_status_outbox_check CHECK ((valid_until > issued_at))
+constraint identity_status_outbox.identity_status_outbox_handled_by_fkey FOREIGN KEY (handled_by) REFERENCES auth.users(id) ON DELETE SET NULL
+constraint identity_status_outbox.identity_status_outbox_handled_check CHECK ((((handled_at IS NULL) = (handled_note IS NULL)) AND ((char_length(handled_note) >= 1) AND (char_length(handled_note) <= 500))))
 constraint identity_status_outbox.identity_status_outbox_pkey PRIMARY KEY (event_id)
 constraint identity_status_outbox.identity_status_outbox_revision_check CHECK ((revision > 0))
 constraint identity_status_outbox.identity_status_outbox_state_check CHECK ((state = ANY (ARRAY['pending'::text, 'sent'::text, 'delivered'::text, 'refused'::text, 'expired'::text])))
@@ -7075,7 +7077,7 @@ routine public.identity_status_issue_one(p_subject text, p_status text, p_target
 routine public.identity_status_linked_targets(p_user uuid) -> SETOF uuid | function | definer | stable | exec: | body:c186af7603f1
 routine public.identity_status_on_account_change() -> trigger | function | definer | volatile | exec: | body:e2b19e7c50c1
 routine public.identity_status_on_binding() -> trigger | function | definer | volatile | exec: | body:3ec1d3fd26e9
-routine public.identity_status_refused_now() -> SETOF identity_status_outbox | function | invoker | stable | exec:service_role | body:0c0b2add720d
+routine public.identity_status_refused_now() -> SETOF identity_status_outbox | function | invoker | stable | exec:service_role | body:344864970e25
 routine public.identity_status_reissue() -> integer | function | definer | volatile | exec: | body:46d2384c0df6
 routine public.import_bank_statement_v1(p_workspace_id uuid, p_statement jsonb, p_lines jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0c7884b1300e
 routine public.import_bank_statement_v2(p_workspace_id uuid, p_bank_account_id uuid, p_statement jsonb, p_lines jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e53b67f01d04
@@ -7122,7 +7124,8 @@ routine public.instance_operator_require(p_change boolean) -> void | function | 
 routine public.instance_own_origin() -> text | function | definer | stable | exec:service_role | body:05cbeb1dbbe7
 routine public.instance_probe_mcp_endpoint() -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:803cb87aa178
 routine public.instance_refused_statuses_again_v1(p_installation_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a511f472ac7d
-routine public.instance_refused_statuses_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:9e8294acce93
+routine public.instance_refused_statuses_settle_v1(p_messages uuid[], p_note text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:81c09e4b2dd6
+routine public.instance_refused_statuses_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:def8e7f0c487
 routine public.instance_responsibles() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:360149335b84
 routine public.instance_revoke_database_admin(p_target uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:39e95453cd3d
 routine public.instance_set_caller_address_header(p_header text) -> text | function | definer | volatile | exec:authenticated,service_role | body:8919dc62c99b
@@ -7130,6 +7133,7 @@ routine public.instance_set_mcp_client(p_client_id text, p_active boolean) -> js
 routine public.instance_set_mcp_endpoint(p_url text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d917d45a5261
 routine public.instance_set_mcp_loopback_clients(p_enabled boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a9abc223f17d
 routine public.instance_set_mcp_runtime(p_enabled boolean, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:00484ee8582c
+routine public.instance_settled_statuses_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7b724e317ee3
 routine public.instance_trace_reports_v1(p_limit integer, p_before timestamp with time zone) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:976c6994dbb2
 routine public.instance_trace_timings_v1(p_from timestamp with time zone, p_to timestamp with time zone, p_route text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:dedc2ec9777b
 routine public.interworkspace_accept(p_row interworkspace_orders, p_me uuid, p_version integer, p_request_id uuid, p_automatic boolean) -> jsonb | function | definer | volatile | exec:service_role | body:b40b60511446

@@ -9,10 +9,20 @@
   "attentionStoppedTransfer": "Le document {number} n’est pas arrivé dans la comptabilité, où il manque. Transférez-le à nouveau.",
   "attentionStoppedTransfers": "{count, plural, one{{count} document n’est pas arrivé dans la comptabilité, où il manque. Transférez-le à nouveau.} other{{count} documents ne sont pas arrivés dans la comptabilité, où ils manquent. Transférez-les à nouveau.}}",
   "attentionRefusedStatus": "{count, plural, one{{server} a refusé {count} message sur l’état d’un compte. Demandez pourquoi à son exploitant, puis renvoyez-le.} other{{server} a refusé {count} messages sur l’état de comptes. Demandez pourquoi à son exploitant, puis renvoyez-les.}}",
-  "attentionRefusedStatusLate": "{count, plural, one{{server} a refusé {count} message sur l’état d’un compte, et le délai pour l’envoyer est passé. Demandez à son exploitant ce qui manque.} other{{server} a refusé {count} messages sur l’état de comptes, et le délai pour les envoyer est passé. Demandez à son exploitant ce qui manque.}}",
+  "attentionRefusedStatusLate": "{count, plural, one{{server} a refusé {count} message sur l’état d’un compte, et il ne peut plus être envoyé. Informez son exploitant, puis marquez-le comme réglé.} other{{server} a refusé {count} messages sur l’état de comptes, et ils ne peuvent plus être envoyés. Informez son exploitant, puis marquez-les comme réglés.}}",
   "attentionUnreadStopped": "{part, select, cardPayments{Les paiements par carte sans réponse n’ont pas pu être lus} tillSignatures{Les signatures des ventes n’ont pas pu être lues} invoiceMails{Les factures et relances envoyées n’ont pas pu être lues} orderMails{Les commandes envoyées n’ont pas pu être lues} classNotices{Les avis des cours n’ont pas pu être lus} accountingTransfers{Les transferts vers la comptabilité n’ont pas pu être lus} other{Les messages aux serveurs reliés n’ont pas pu être lus}}",
   "refusedStatusesAgain": "Renvoyer",
   "refusedStatusesSent": "Le même message repart vers {server} d’ici une minute.",
   "refusedStatusesLate": "Le délai pendant lequel l’autre serveur accepte ce message est passé, il ne peut plus être envoyé.",
-  "refusedStatusesNotSent": "Le message n’a pas été renvoyé. Réessayez."
+  "refusedStatusesNotSent": "Le message n’a pas été renvoyé. Réessayez.",
+  "settledStatusesSettle": "Réglé avec son exploitant",
+  "settledStatusesMeaning": "Vous notez ainsi que vous avez informé l’exploitant de {server} par un autre moyen. Rien n’est envoyé d’ici, et la ligne disparaît.",
+  "settledStatusesNote": "Avec qui et comment",
+  "settledStatusesNoteHelp": "Par exemple : par téléphone avec son exploitant. N’écrivez ni le nom ni l’adresse de la personne à qui appartient le compte.",
+  "settledStatusesNoteMissing": "Écrivez avec qui et comment cela a été réglé.",
+  "settledStatusesNotDone": "Cela n’a pas été noté. Réessayez.",
+  "settledStatusesDone": "Noté comme réglé.",
+  "settledStatusesBefore": "C’était déjà réglé. La première note reste.",
+  "settledStatusesTitle": "Réglé avec d’autres serveurs",
+  "settledStatusesLine": "{server} : {count, plural, one{{count} message} other{{count} messages}}"
 }

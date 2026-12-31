@@ -222,5 +222,5 @@ const attentionWrites = <String, Set<String>>{
   'accountingTransfers': {
     'accounting-connect', 'accounting_deliveries', 'record_accounting_delivery', 'record_file_deliveries_v1',
   },
-  'refusedStatuses': {'identity_status_outbox', 'instance_refused_statuses_again_v1'},
+  'refusedStatuses': {'identity_status_outbox', 'instance_refused_statuses_again_v1', 'instance_refused_statuses_settle_v1'},
 };

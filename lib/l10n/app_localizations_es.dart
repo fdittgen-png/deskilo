@@ -2664,9 +2664,9 @@ class AppLocalizationsEs extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$server rechazó $count mensajes sobre el estado de cuentas y el plazo para enviarlos ha terminado. Pregunte a su operador qué falta.',
+          '$server rechazó $count mensajes sobre el estado de cuentas y ya no se pueden enviar. Informe a su operador y márquelos después como resueltos.',
       one:
-          '$server rechazó un mensaje sobre el estado de una cuenta y el plazo para enviarlo ha terminado. Pregunte a su operador qué falta.',
+          '$server rechazó un mensaje sobre el estado de una cuenta y ya no se puede enviar. Informe a su operador y márquelo después como resuelto.',
     );
     return '$_temp0';
   }
@@ -67843,6 +67843,49 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsWorkspaceTitle => 'Valores de los ajustes';
+
+  @override
+  String get settledStatusesBefore =>
+      'Ya estaba resuelto. La primera nota se conserva.';
+
+  @override
+  String get settledStatusesDone => 'Anotado como resuelto.';
+
+  @override
+  String settledStatusesLine(String server, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mensajes',
+      one: 'un mensaje',
+    );
+    return '$server: $_temp0';
+  }
+
+  @override
+  String settledStatusesMeaning(String server) {
+    return 'Así queda anotado que usted informó al operador de $server por otra vía. Desde aquí no se envía nada, y la línea desaparece.';
+  }
+
+  @override
+  String get settledStatusesNotDone => 'No se anotó. Inténtelo de nuevo.';
+
+  @override
+  String get settledStatusesNote => 'Con quién y cómo';
+
+  @override
+  String get settledStatusesNoteHelp =>
+      'Por ejemplo: por teléfono con su operador. No escriba el nombre ni la dirección de la persona a la que pertenece la cuenta.';
+
+  @override
+  String get settledStatusesNoteMissing =>
+      'Escriba con quién y cómo se resolvió.';
+
+  @override
+  String get settledStatusesSettle => 'Resuelto con su operador';
+
+  @override
+  String get settledStatusesTitle => 'Resuelto con otros servidores';
 
   @override
   String get settlementAction => 'Agrupar en una factura';

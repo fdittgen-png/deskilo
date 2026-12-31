@@ -3506,7 +3506,7 @@
       }
     }
   },
-  "attentionRefusedStatusLate": "{count, plural, one{{server} refused a message about the status of an account, and the time to send it is over. Ask its operator what is missing.} other{{server} refused {count} messages about the status of accounts, and the time to send them is over. Ask its operator what is missing.}}",
+  "attentionRefusedStatusLate": "{count, plural, one{{server} refused a message about the status of an account, and it can no longer be sent. Tell its operator, then mark it as settled.} other{{server} refused {count} messages about the status of accounts, and they can no longer be sent. Tell its operator, then mark them as settled.}}",
   "@attentionRefusedStatusLate": {
     "description": "Line of What needs you for the operator, and title on the server page: a joined server refused messages about the status of an account, and they can no longer be sent.",
     "placeholders": {
@@ -88696,6 +88696,62 @@
   "settingsWorkspaceTitle": "Settings values",
   "@settingsWorkspaceTitle": {
     "description": "#2484 settings: Title of the workspace settings editor section."
+  },
+  "settledStatusesBefore": "This was settled before. The first note stays.",
+  "@settledStatusesBefore": {
+    "description": "Notice where another operator had settled the messages already."
+  },
+  "settledStatusesDone": "Recorded as settled.",
+  "@settledStatusesDone": {
+    "description": "Notice after the operator recorded refused messages as settled."
+  },
+  "settledStatusesLine": "{server}: {count, plural, one{one message} other{{count} messages}}",
+  "@settledStatusesLine": {
+    "description": "Title of one entry in the list of settled messages: the server and how many messages.",
+    "placeholders": {
+      "server": {
+        "type": "String",
+        "example": "https://partner.example"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "settledStatusesMeaning": "This records that you told the operator of {server} in another way. Nothing is sent from here, and the line goes.",
+  "@settledStatusesMeaning": {
+    "description": "First text of the form that records refused messages as settled: what it means.",
+    "placeholders": {
+      "server": {
+        "type": "String",
+        "example": "https://partner.example"
+      }
+    }
+  },
+  "settledStatusesNotDone": "It was not recorded. Try once more.",
+  "@settledStatusesNotDone": {
+    "description": "Said when recording refused messages as settled did not work."
+  },
+  "settledStatusesNote": "With whom and how",
+  "@settledStatusesNote": {
+    "description": "Label of the required note: with whom at the other server it was settled, and how."
+  },
+  "settledStatusesNoteHelp": "For example: by telephone with its operator. Do not write the name or the address of the person the account belongs to.",
+  "@settledStatusesNoteHelp": {
+    "description": "Help under the note."
+  },
+  "settledStatusesNoteMissing": "Write with whom and how it was settled.",
+  "@settledStatusesNoteMissing": {
+    "description": "Said where the note is empty."
+  },
+  "settledStatusesSettle": "Settled with its operator",
+  "@settledStatusesSettle": {
+    "description": "Button for the operator, title and button of the form: the refused messages were settled with the operator of the other server in another way; nothing is sent."
+  },
+  "settledStatusesTitle": "Settled with other servers",
+  "@settledStatusesTitle": {
+    "description": "Heading of the short list of refused messages that operators settled."
   },
   "settlementAction": "Regroup into one invoice",
   "@settlementAction": {
