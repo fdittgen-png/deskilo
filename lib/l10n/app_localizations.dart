@@ -3982,6 +3982,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{{server} refused a message about the status of an account. Ask its operator why, then send it again.} other{{server} refused {count} messages about the status of accounts. Ask its operator why, then send them again.}}'**
   String attentionRefusedStatus(String server, int count);
 
+  /// Line of What needs you for the operator, and title on the server page: a joined server refused messages about the status of an account, and they can no longer be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{server} refused a message about the status of an account, and the time to send it is over. Ask its operator what is missing.} other{{server} refused {count} messages about the status of accounts, and the time to send them is over. Ask its operator what is missing.}}'**
+  String attentionRefusedStatusLate(String server, int count);
+
   /// What needs you: the line for e-invoices the platform rejected
   ///
   /// In en, this message translates to:

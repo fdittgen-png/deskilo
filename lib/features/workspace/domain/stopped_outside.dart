@@ -86,6 +86,9 @@ class RefusedStatuses {
   final DateTime? since;
 }
 
+/// The subject of a line about a server whose refused messages are all past their time, so that nothing can be sent again.
+const refusedPastItsTime = 'refusedPastItsTime';
+
 /// What sending again came to: how many went, and how many are past their time and stay as they are.
 typedef StatusesAgain = ({int again, int late});
 

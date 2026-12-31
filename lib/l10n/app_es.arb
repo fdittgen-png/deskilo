@@ -1174,6 +1174,7 @@
     "description": "What needs you: the line for accounting connections that need signing in again"
   },
   "attentionRefusedStatus": "{count, plural, one{{server} rechazó un mensaje sobre el estado de una cuenta. Pregunte el motivo a su operador y envíelo de nuevo.} other{{server} rechazó {count} mensajes sobre el estado de cuentas. Pregunte el motivo a su operador y envíelos de nuevo.}}",
+  "attentionRefusedStatusLate": "{count, plural, one{{server} rechazó un mensaje sobre el estado de una cuenta y el plazo para enviarlo ha terminado. Pregunte a su operador qué falta.} other{{server} rechazó {count} mensajes sobre el estado de cuentas y el plazo para enviarlos ha terminado. Pregunte a su operador qué falta.}}",
   "attentionRejectedEInvoices": "{count, plural, one{Corregir 1 factura electrónica rechazada} other{Corregir {count} facturas electrónicas rechazadas}}",
   "@attentionRejectedEInvoices": {
     "description": "What needs you: the line for e-invoices the platform rejected"

@@ -2662,6 +2662,19 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String attentionRefusedStatusLate(String server, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$server ha rifiutato $count messaggi sullo stato di account e il tempo per inviarli è finito. Chieda al suo gestore che cosa manca.',
+      one:
+          '$server ha rifiutato un messaggio sullo stato di un account e il tempo per inviarlo è finito. Chieda al suo gestore che cosa manca.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionRejectedEInvoices(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

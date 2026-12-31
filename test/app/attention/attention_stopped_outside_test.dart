@@ -128,6 +128,20 @@ void main() {
     expect(await lines(sent, role: InstanceRole.owner), isEmpty);
   });
 
+  test('past the time of the message the line no longer says to send it again', () async {
+    final l10n = AppLocalizationsEn();
+    Future<String> said({required bool again}) async => attentionStoppedTitle(
+      l10n,
+      (await lines(
+        FakeStoppedOutside(now: () => _now, servers: [RefusedStatuses(id: 's-1', server: 'https://partner.example', count: 1, again: again, since: _now)]),
+        role: InstanceRole.owner,
+      )).single,
+      const AppFormat(locale: 'en_GB', currencyCode: 'EUR'),
+    );
+    expect(await said(again: true), contains('send it again'));
+    expect(await said(again: false), allOf(contains('time to send it is over'), contains('what is missing'), isNot(contains('send it again'))));
+  });
+
   test('a line says what happened, which amount or document, and what it means', () async {
     final l10n = AppLocalizationsEn();
     Future<String> said(StoppedSource source, String what) async =>

@@ -14,6 +14,7 @@ import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../workspace/domain/stopped_outside.dart';
+import '../../../workspace/presentation/widgets/attention_stopped_words.dart';
 import '../../../workspace/providers/stopped_outside_providers.dart';
 import 'second_factor_sheet.dart';
 
@@ -65,14 +66,11 @@ class _RefusedStatusesPartState extends ConsumerState<RefusedStatusesPart> {
             ListTile(
               key: ValueKey('refused-statuses-${server.id}'),
               contentPadding: EdgeInsets.zero,
-              title: Text(l10n.attentionRefusedStatus(server.server, server.count)),
-              subtitle: Text(
-                [
-                  if (server.since case final since?)
-                    l10n.attentionWaitingSince(format.dates(DateShape.date).format(format.wall(since))),
-                  if (!server.again) l10n.refusedStatusesLate,
-                ].join(' · '),
-              ),
+              title: Text(refusedStatusTitle(l10n, server.server, server.count, again: server.again)),
+              subtitle: switch (server.since) {
+                final since? => Text(l10n.attentionWaitingSince(format.dates(DateShape.date).format(format.wall(since)))),
+                null => null,
+              },
             ),
           for (final server in servers)
             if (server.again)

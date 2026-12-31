@@ -109,7 +109,7 @@ final _refusedStatusesAttention = AttentionSource(
       for (final server in await ref.watch(refusedStatusesProvider.future))
         Attention(
           kind: AttentionKind.instance,
-          subject: 'refusedStatuses',
+          subject: server.again ? 'refusedStatuses' : refusedPastItsTime,
           action: AttentionAction.askServerOperator,
           record: server.id,
           waitingSince: server.since,

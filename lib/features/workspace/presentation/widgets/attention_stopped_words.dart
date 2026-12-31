@@ -25,6 +25,10 @@ String attentionStoppedTitle(AppLocalizations l10n, Attention item, AppFormat fo
     AttentionAction.tellClassYourself => l10n.attentionStoppedNotice(item.count),
     AttentionAction.deliverToAccountingAgain =>
       item.number.isEmpty ? l10n.attentionStoppedTransfers(item.count) : l10n.attentionStoppedTransfer(item.number),
-    _ => l10n.attentionRefusedStatus(item.business, item.count),
+    _ => refusedStatusTitle(l10n, item.business, item.count, again: item.subject != refusedPastItsTime),
   };
 }
+
+/// What [server] refused, and what is left to do: ask and send again while [again], after that only ask.
+String refusedStatusTitle(AppLocalizations l10n, String server, int count, {required bool again}) =>
+    again ? l10n.attentionRefusedStatus(server, count) : l10n.attentionRefusedStatusLate(server, count);

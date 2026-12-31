@@ -111,6 +111,20 @@
       }
     }
   },
+  "attentionRefusedStatusLate": "{count, plural, one{{server} refused a message about the status of an account, and the time to send it is over. Ask its operator what is missing.} other{{server} refused {count} messages about the status of accounts, and the time to send them is over. Ask its operator what is missing.}}",
+  "@attentionRefusedStatusLate": {
+    "description": "Line of What needs you for the operator, and title on the server page: a joined server refused messages about the status of an account, and they can no longer be sent.",
+    "placeholders": {
+      "server": {
+        "type": "String",
+        "example": "https://partner.example"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
   "attentionUnreadStopped": "{part, select, cardPayments{The card payments without an answer could not be read} tillSignatures{The signatures of the sales could not be read} invoiceMails{The sent invoices and reminders could not be read} orderMails{The sent purchase orders could not be read} classNotices{The notices of the classes could not be read} accountingTransfers{The transfers to the accounting could not be read} other{The messages to joined servers could not be read}}",
   "@attentionUnreadStopped": {
     "description": "Line of What needs you: which part of the work that stopped outside DesKilo could not be read.",

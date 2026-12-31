@@ -3506,6 +3506,20 @@
       }
     }
   },
+  "attentionRefusedStatusLate": "{count, plural, one{{server} refused a message about the status of an account, and the time to send it is over. Ask its operator what is missing.} other{{server} refused {count} messages about the status of accounts, and the time to send them is over. Ask its operator what is missing.}}",
+  "@attentionRefusedStatusLate": {
+    "description": "Line of What needs you for the operator, and title on the server page: a joined server refused messages about the status of an account, and they can no longer be sent.",
+    "placeholders": {
+      "server": {
+        "type": "String",
+        "example": "https://partner.example"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
   "attentionRejectedEInvoices": "{count, plural, one{Correct 1 rejected e-invoice} other{Correct {count} rejected e-invoices}}",
   "@attentionRejectedEInvoices": {
     "description": "What needs you: the line for e-invoices the platform rejected",

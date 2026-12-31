@@ -72,7 +72,8 @@ void main() {
   testWidgets('one past its time has no button and says why', (tester) async {
     await _open(tester, _Server(inTime: false));
     expect(find.byKey(_again), findsNothing);
-    expect(find.textContaining(l10n.refusedStatusesLate), findsOneWidget);
+    expect(find.text(l10n.attentionRefusedStatusLate('https://partner.example', 1)), findsOneWidget);
+    expect(find.textContaining('send it again'), findsNothing, reason: 'no promise of a button that is not there');
   });
 
   testWidgets('a failed sending says so and can be tried again', (tester) async {
