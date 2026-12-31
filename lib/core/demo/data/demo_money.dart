@@ -583,6 +583,10 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
   /// leaves those of the business beside it as they are.
   final Map<String, List<VatRate>> vatRatesOfCreated = {};
 
+  /// The rates that were taken off the list of a business, by its id, as the server keeps them: one that is added again is
+  /// the one it was.
+  final Map<String, List<VatRate>> vatRatesOff = {};
+
   /// The functions of the business, asked before something new is written; the Demo wires it once the space is seeded, a
   /// test that wires none has every function.
   DemoMoneyFunctions? functions;
