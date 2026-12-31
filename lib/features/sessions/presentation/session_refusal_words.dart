@@ -18,6 +18,7 @@ import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/session_refusal_reads.dart' show saleInvoicesOffReason;
 import '../domain/session_booking_refusal.dart';
+import '../domain/session_desk_tasks.dart' show deskTaskReasonMax;
 import '../domain/session_join_requests.dart' show declineReasonMax;
 import '../domain/session_refusal.dart';
 import '../domain/session_roster_refusal.dart';
@@ -47,18 +48,23 @@ String? _feeWords(AppLocalizations l10n, String code, String? details) =>
 String? _absenceWords(AppLocalizations l10n, String code, String? details) =>
     code == DkCode.dko19 ? absenceRefusalWords(l10n, details) : null;
 
+/// The words for a sale, or a pass handed out, that the server refuses.
+String _passSaleWords(AppLocalizations l10n, String? details) => switch (_reasonOf(details)) {
+  _saleCurrency => l10n.refusalSessionSaleCurrency,
+  _creditReason || _grantReason => l10n.refusalSessionSaleReason,
+  // the longest reason the server keeps with a pass
+  _reasonTooLong => l10n.deskTaskReasonTooLong(deskTaskReasonMax),
+  _holderRequired => l10n.refusalSessionSaleHolder, // #4578: a pass rung up at the till without a customer
+  _wholeUnits => l10n.refusalSessionSaleWhole,
+  _ => l10n.refusalSessionSaleRefused,
+};
+
 String? _sessionWords(AppLocalizations l10n, String code, String? details) => switch (code) {
   // who leads a class, or its places on one date; any other rule of the model after them
   DkCode.dko01 => sessionLeaderRefusalWords(l10n, details) ?? _ruleWords(l10n, details),
   DkCode.dko02 => _takenWords(l10n, details),
   DkCode.dko03 => l10n.refusalSessionNothingToTake,
-  DkCode.dko07 => switch (_reasonOf(details)) {
-    _saleCurrency => l10n.refusalSessionSaleCurrency,
-    _creditReason || _grantReason => l10n.refusalSessionSaleReason,
-    _holderRequired => l10n.refusalSessionSaleHolder, // #4578: a pass rung up at the till without a customer
-    _wholeUnits => l10n.refusalSessionSaleWhole,
-    _ => l10n.refusalSessionSaleRefused,
-  },
+  DkCode.dko07 => _passSaleWords(l10n, details),
   DkCode.dko04 => _holdingWords(l10n, details),
   DkCode.dko05 => l10n.refusalSessionEntryChanged,
   // #3636 (1167): a class taken off the timetable cannot move with its people
@@ -314,6 +320,7 @@ const _giveBackShape = 'give_back_shape';
 // the reasons of a refused sale or grant 1075 raises
 const _saleCurrency = 'currency';
 const _creditReason = 'credit_reason';
+const _reasonTooLong = 'reason_too_long';
 const _grantReason = 'grant_reason';
 // #4578 -- the counter's (1077)
 const _holderRequired = 'holder_required';

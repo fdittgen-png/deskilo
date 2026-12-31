@@ -50,6 +50,10 @@
   "@meCommitmentBooked": {
     "description": "#3634 Me Next up: the state chip of a class still to come that the person holds a place in"
   },
+  "meCommitmentBegun": "In progress",
+  "@meCommitmentBegun": {
+    "description": "Me Next up: the state of a class or an appointment that has begun and the person is not checked in to"
+  },
   "meCommitmentCancelBy": "Free cancellation until {time}",
   "@meCommitmentCancelBy": {
     "description": "#3634 Me Next up: until when a class can be cancelled without losing what paid it (a day and time in the business's zone)",

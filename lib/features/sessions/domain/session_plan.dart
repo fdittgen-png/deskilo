@@ -47,8 +47,9 @@ class PlannedSession {
     this.entryId,
     this.recurrenceDate,
     this.booked = 0,
+    int? placesTaken,
     this.leaders = const [],
-  });
+  }) : placesTaken = placesTaken ?? booked;
 
   final String id;
   final String serviceId;
@@ -80,6 +81,9 @@ class PlannedSession {
   /// #3636 -- how many people hold a place in it (a booking not cancelled, as session_generate counts them): a change to
   /// a booked session asks what becomes of them.
   final int booked;
+
+  /// How many of its places are taken, as session_places_taken counts them: somebody who only waits takes none.
+  final int placesTaken;
 }
 
 /// What the planner's columns are.

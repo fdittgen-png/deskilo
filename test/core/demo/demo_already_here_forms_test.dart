@@ -50,7 +50,7 @@ void main() {
     await pressKey(tester, 'billing-customer-add');
     await leaveField(tester, 'billing-customer-email', 'hanna.weiss@example.test');
     expect(find.text('Probably the same'), findsOneWidget);
-    expect(find.textContaining('Hanna Weiss is here already: customer'), findsOneWidget);
+    expect(find.textContaining('Hanna WEISS is here already: customer'), findsOneWidget);
     await pressKey(tester, 'already-here-take-$_hanna');
     expect(_key('billing-customer-save'), findsNothing);
     expect(await _customers(demo), before);
@@ -62,7 +62,7 @@ void main() {
     expect(find.text('Probably the same'), findsOneWidget);
     await pressKey(tester, 'already-here-take-$_hanna');
     expect(_key('personal-info-email'), findsNothing);
-    expect(find.textContaining('Hanna Weiss'), findsWidgets);
+    expect(find.textContaining('Hanna WEISS'), findsWidgets);
   });
 
   testWidgets('a new client at the desk: the name alone is said, and she can be taken', (tester) async {
@@ -72,10 +72,10 @@ void main() {
     await tester.enterText(find.widgetWithText(TextField, 'Last name'), 'Weiss');
     FocusManager.instance.primaryFocus?.unfocus();
     await tester.pumpAndSettle();
-    expect(find.textContaining('Hanna Weiss is here already'), findsOneWidget);
+    expect(find.textContaining('Hanna WEISS is here already'), findsOneWidget);
     expect(_key('already-here-other-$_hanna'), findsNothing);
     await pressKey(tester, 'already-here-take-$_hanna');
-    expect(find.text('Client: Hanna Weiss'), findsOneWidget);
+    expect(find.text('Client: Hanna WEISS'), findsOneWidget);
   });
 
   testWidgets('a new teacher: the name of Tom Vidal finds him, and taking him opens his own sheet', (tester) async {

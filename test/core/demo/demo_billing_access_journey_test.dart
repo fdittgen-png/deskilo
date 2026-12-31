@@ -62,7 +62,7 @@ void main() {
       'demo-customer-weiss',
       'demo-customer-nordlicht',
     ]);
-    expect(groups.map((g) => g.billedAs), ['Hanna Weiss', 'Nordlicht GmbH']);
+    expect(groups.map((g) => g.billedAs), ['Hanna WEISS', 'Nordlicht GmbH']);
     expect(groups.map((g) => g.workspaceId).toSet(), {demoFirstSpaceId});
     expect(groups.map((g) => g.openByCurrency.keys.single).toSet(), {'EUR'});
     expect(groups.last.openByCurrency, {'EUR': 180000});

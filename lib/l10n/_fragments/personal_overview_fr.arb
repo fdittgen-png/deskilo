@@ -8,6 +8,7 @@
   "meOverviewNextZone": "Heures en {zone}",
   "meCommitmentKindSession": "Cours",
   "meCommitmentBooked": "Réservé",
+  "meCommitmentBegun": "En cours",
   "meCommitmentCancelBy": "Annulation sans frais jusqu’à {time}",
   "meWaitingTitle": "En attente d’une place",
   "meWaitingPosition": "N° {position} sur la liste d’attente",

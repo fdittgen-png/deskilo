@@ -206,13 +206,16 @@ class _NextBody extends ConsumerWidget {
         if (next.reading)
           const SectionLoading(key: ValueKey('me-overview-next-loading'))
         else if (commitment != null)
-          _Commitment(
-            commitment: commitment,
-            format: format,
-            checkIn: checkIn,
-            now: nowOf(commitment.businessId),
-            dateThere: businessDateWords(ref, l10n, format, commitment.businessId),
-          )
+          // the next one, and below it each other class that can be checked in to now
+          for (final c in [commitment, ...next.alsoOpen])
+            _Commitment(
+              commitment: c,
+              format: format,
+              checkIn: checkIn,
+              now: nowOf(c.businessId),
+              dateThere: businessDateWords(ref, l10n, format, c.businessId),
+              leads: identical(c, commitment),
+            )
         else if (next.complete)
           const _NothingBooked(key: ValueKey('me-overview-next-none'))
         else if (next.failed.isEmpty)
@@ -242,8 +245,11 @@ class _Commitment extends StatelessWidget {
     required this.checkIn,
     required this.now,
     this.dateThere,
+    this.leads = true,
   });
 
+  /// Whether it is the next one; false for a class of the same hour below it.
+  final bool leads;
   final PersonalCommitment commitment;
   final AppFormat format;
   final DateTime now;
@@ -279,11 +285,11 @@ class _Commitment extends StatelessWidget {
               runSpacing: MeSpace.s2,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                _NextAction(commitment: c, checkIn: checkIn),
+                _NextAction(commitment: c, checkIn: checkIn, id: leads ? '' : '-${c.id}'),
                 // the booking itself, beside the action where that is not already it
                 if (c.canCheckIn)
                   TextButton(
-                    key: const ValueKey('me-overview-next-details'),
+                    key: ValueKey('me-overview-next-details${leads ? '' : '-${c.id}'}'),
                     onPressed: () => context.go(_detailsOf(c)),
                     child: Text(context.l10n.bookingOpenDetails),
                   ),
@@ -371,8 +377,10 @@ class _State extends StatelessWidget {
 /// The one filled action of Next up: "Check in" while the window is open
 /// (and it checks in), else "Details" (the booking, in My reservations).
 class _NextAction extends StatefulWidget {
-  const _NextAction({required this.commitment, required this.checkIn});
+  const _NextAction({required this.commitment, required this.checkIn, required this.id});
 
+  /// What the key of the button ends with, so that each of several is found.
+  final String id;
   final PersonalCommitment commitment;
   final Future<String?> Function(PersonalCommitment c) checkIn;
 
@@ -402,7 +410,7 @@ class _NextActionState extends State<_NextAction> {
     // #3635 -- a class is checked in from here too, while its host opens the check-in.
     final open = widget.commitment.canCheckIn;
     return FilledButton(
-      key: const ValueKey('me-overview-next-action'),
+      key: ValueKey('me-overview-next-action${widget.id}'),
       onPressed: _busy
           ? null
           : open

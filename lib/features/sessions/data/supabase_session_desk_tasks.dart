@@ -14,14 +14,15 @@ class SupabaseDeskTasks implements DeskTasksPort {
 
   final SupabaseClient _client;
 
-  /// Sold `settled`: the pass waits for its invoice to be paid. A sale on credit is the billing's decision, not the
-  /// desk's.
+  /// Sold `settled` the pass waits for its invoice to be paid; with [creditReason] it is sold on credit and valid at once,
+  /// which the server allows whoever manages the billing.
   @override
   Future<void> sell(
     String workspaceId, {
     required String requestId,
     required String holderId,
     required String productId,
+    String? creditReason,
   }) => _client.rpc<Object?>(
     'session_entitlement_sell_v1',
     params: {
@@ -29,8 +30,8 @@ class SupabaseDeskTasks implements DeskTasksPort {
       'p_request_id': requestId,
       'p_holder': holderId,
       'p_product_id': productId,
-      'p_policy': 'settled',
-      'p_reason': null,
+      'p_policy': creditReason == null ? 'settled' : 'credit',
+      'p_reason': creditReason?.trim(),
     },
   );
 

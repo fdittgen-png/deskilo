@@ -37,12 +37,12 @@ void main() {
     final customers = await container.read(billingCustomersProvider(id).future);
     expect(customers.map((c) => c.displayName), [
       'Atelier Lumi',
-      'Hanna Weiss',
+      'Hanna WEISS',
       'Nordlicht GmbH',
       'Kessler Conseil',
       // one person with two records, for a visitor to join
-      'Margaux Delorme',
-      'Margaux Delorme',
+      'Margaux DELORME',
+      'Margaux DELORME',
     ]);
     expect(customers.every((c) => c.status == 'customer'), isTrue);
     final members = await container.read(workspaceMembersProvider.future);

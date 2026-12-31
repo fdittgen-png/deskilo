@@ -198,6 +198,9 @@ class SupabaseSessionBooking implements SessionBookingPort {
 /// #4837 -- the most sessions one read of the planner takes: far above a busy month; past it the read fails, never cut short.
 const _planRowCap = 50000;
 
+/// The states of a booking that takes a place, as session_places_taken names them.
+const _placeTakingStates = {'booked', 'held', 'offered', 'attended'};
+
 /// #3636 -- the planner's week: every member reads the business's sessions (sessions_select), the planner's route asks
 /// the right to manage the services. Drafts are left out. #4837 -- a month is read whole, page by page in a stable order
 /// ([fetchAllPages]): the server answers at most its own page size per request, so one request could cut a busy month short.
@@ -252,6 +255,10 @@ PlannedSession plannedSessionOf(Map<String, Object?> row) {
     booked: [
       for (final b in r.list('session_bookings'))
         if (JsonReader.of(b, context: 'session_bookings').stringOrNull('state') != 'cancelled') b,
+    ].length,
+    placesTaken: [
+      for (final b in r.list('session_bookings'))
+        if (_placeTakingStates.contains(JsonReader.of(b, context: 'session_bookings').stringOrNull('state'))) b,
     ].length,
     recurrenceDate: switch (r.stringOrNull('recurrence_date')) {
       final d? => DateTime.parse(d),

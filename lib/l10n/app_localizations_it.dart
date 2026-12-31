@@ -12663,6 +12663,127 @@ class AppLocalizationsIt extends AppLocalizations {
   String get classFilterNone => 'Nessun corso corrisponde a questi filtri.';
 
   @override
+  String classFollowAct(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Modifica $count sessioni',
+      one: 'Modifica 1 sessione',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classFollowCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count sessioni future mantengono ciò con cui sono state pianificate.',
+      one: '1 sessione futura mantiene ciò con cui è stata pianificata.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classFollowDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessioni previste seguono la modifica.',
+      one: '1 sessione prevista segue la modifica.',
+      zero: 'Non c’era più nulla da modificare.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get classFollowLost =>
+      'Non è arrivata alcuna risposta. Prema di nuovo: nulla viene modificato due volte.';
+
+  @override
+  String get classFollowNoRoom =>
+      'Non c’è ancora una sala di questo tipo. Fino ad allora le sessioni mantengono la loro sala.';
+
+  @override
+  String classFollowPlaces(String before, String now) {
+    return 'Posti: prima $before, ora $now.';
+  }
+
+  @override
+  String classFollowRefused(String reason) {
+    return '$reason Nessuna sessione prevista è stata modificata.';
+  }
+
+  @override
+  String get classFollowRoom => 'Nuova sala';
+
+  @override
+  String classFollowRoomChoice(String room, int places) {
+    String _temp0 = intl.Intl.pluralLogic(
+      places,
+      locale: localeName,
+      other: '$places posti',
+      one: '1 posto',
+    );
+    return '$room, $_temp0';
+  }
+
+  @override
+  String classFollowRoomKind(String kind) {
+    return 'Tipo di sala ora: $kind.';
+  }
+
+  @override
+  String get classFollowRoomMissing => 'Scelga la sala per queste sessioni.';
+
+  @override
+  String classFollowStands(String reason) {
+    return '$reason Nessuna sessione prevista è stata modificata. Le modifiche attendono come bozza nel calendario dei corsi.';
+  }
+
+  @override
+  String classFollowStaying(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count di queste restano come sono, perché i posti occupati sono più di quelli che ci sono ora:',
+      one: '1 di queste resta com’è, perché i posti occupati sono più di quelli che ci sono ora:',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classFollowStayingRow(String when, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count posti occupati',
+      one: '1 posto occupato',
+    );
+    return '$when: $_temp0';
+  }
+
+  @override
+  String get classFollowTells =>
+      'Le persone iscritte passano nella nuova sala e vengono avvisate.';
+
+  @override
+  String get classFollowTellsNobody =>
+      'Giorno, ora e sala restano uguali, quindi nessuno viene avvisato.';
+
+  @override
+  String classFollowTitle(String service) {
+    return 'Sessioni previste di $service';
+  }
+
+  @override
+  String classFollowUnread(String service) {
+    return 'Non è stato possibile leggere le sessioni previste di $service. Mantengono i posti e la sala con cui sono state pianificate.';
+  }
+
+  @override
   String classFrom(String date) {
     return 'dal $date';
   }
@@ -39247,6 +39368,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get meCommitmentBegun => 'In corso';
+
+  @override
   String get meCommitmentBooked => 'Prenotata';
 
   @override
@@ -61483,7 +61607,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionSessionPasses =>
-      'tessera, dieci lezioni, crediti, pacchetto';
+      'tessera, dieci lezioni, crediti, pacchetto, pagare più tardi, a credito';
 
   @override
   String get searchWordsFunctionSessionRoomHire =>
@@ -61768,6 +61892,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String seatDayTitle(String seat) {
     return 'Postazione $seat oggi';
   }
+
+  @override
+  String get sellPassPaidLater => 'Valida subito, pagata più tardi';
+
+  @override
+  String get sellPassPaidLaterHint =>
+      'La tessera vale da oggi, prima che la sua fattura sia pagata. Indica il motivo: resta registrato con la tessera.';
+
+  @override
+  String get sellPassPaidLaterNote =>
+      'Viene emessa una fattura per il prodotto scelto. La tessera è valida subito e la sua fattura viene pagata più tardi.';
 
   @override
   String get sellerFactsAnswerRequired => 'Scelga una delle tre risposte.';
@@ -63371,7 +63506,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionHeldPending => 'In attesa del pagamento';
 
   @override
-  String get sessionHeldRevoked => 'Ritirato dall\'attività';
+  String get sessionHeldRevoked => 'Non più valido';
 
   @override
   String sessionHeldUntil(String date) {
