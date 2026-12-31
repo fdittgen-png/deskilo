@@ -46,6 +46,7 @@ String _columnTitle(AppLocalizations l10n, ProjectWorkColumn column) => switch (
   ProjectWorkColumn.minutes => l10n.projectWorkMinutes,
   ProjectWorkColumn.quantity => l10n.purchasesQuantity,
   ProjectWorkColumn.price => l10n.projectWorkPrice,
+  ProjectWorkColumn.priceWithVat => l10n.projectsFieldSellGross,
   ProjectWorkColumn.net => l10n.projectWorkNet,
   ProjectWorkColumn.state => l10n.projectMilestoneColumnState,
   ProjectWorkColumn.supplier => l10n.purchasesSupplier,

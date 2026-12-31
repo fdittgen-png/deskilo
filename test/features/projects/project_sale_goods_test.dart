@@ -14,12 +14,14 @@ import 'package:deskilo/features/money/providers/credit_providers.dart' show bus
 import 'package:deskilo/features/money/providers/line_price_provider.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart' show vatRatesProvider;
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
+import 'package:deskilo/features/projects/presentation/project_price_vat.dart';
 import 'package:deskilo/features/projects/providers/project_providers.dart' show ProjectRow;
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_config_commands.dart';
 import 'package:deskilo/features/stock/domain/stock_variants.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart' show stockConfigCommandsProvider;
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/providers/workspace_schema_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show ProviderScope;
@@ -78,6 +80,7 @@ Future<void> _open(
   _Prices? prices,
   bool stock = true,
   bool chargesVat = true,
+  int? schema = projectPriceWithVatSince,
   _Stock? goods,
 }) async {
   await pumpProjects(
@@ -89,6 +92,7 @@ Future<void> _open(
     more: [
       invoiceGoodsCatalogueProvider.overrideWithValue(goods ?? _Stock()),
       businessChargesVatProvider.overrideWithValue(chargesVat),
+      currentWorkspaceSchemaProvider.overrideWithValue(schema),
       linePriceReaderProvider.overrideWithValue(prices ?? _Prices()),
       vatRatesProvider.overrideWith(
         (ref) async => const [VatRate(id: 'r-20', label: 'Standard', percent: 20, isDefault: true)],
@@ -137,25 +141,34 @@ Future<List<ProjectRow>> _save(WidgetTester tester, FakeProjectDoor door) async 
 
 void main() {
   for (final size in const [Size(390, 844), Size(1440, 900)]) {
-    testWidgets('${size.width.toInt()}: an item fills the name, the unit and the price before VAT', (tester) async {
+    testWidgets('${size.width.toInt()}: an item fills the name, the unit and the price with its VAT', (tester) async {
       final door = FakeProjectDoor(), prices = _Prices();
       await _open(tester, door, size: size, prices: prices);
       await _pick(tester, 'project-field-item', 'Oak chair');
       expect(_held(tester, 'label'), 'Oak chair');
-      expect(_held(tester, 'sell'), '120', reason: '144.00 with 20 % VAT');
+      expect(_held(tester, 'sell'), '144', reason: 'as the item is priced, with 20 % VAT in it');
       expect(_held(tester, 'quantity'), '1');
       expect(prices.asked.single.memberId, 'c-1');
       expect(find.text('Price and cost are for one unit.'), findsOneWidget);
       await _type(tester, 'quantity', '4');
-      expect(find.textContaining('€480.00'), findsOneWidget);
+      expect(find.textContaining('€576.00 ${en.standaloneInvoiceLineGrossMark}'), findsOneWidget);
       expect(tester.takeException(), isNull);
       final sent = (await _save(tester, door)).single;
       expect(
-        [sent['item'], sent['quantity'], sent['unit'], sent['sell'], sent['label']],
-        ['chair', '4', 'piece', '120', 'Oak chair'],
+        [sent['item'], sent['quantity'], sent['unit'], sent['sell'], sent['sell_gross'], sent['label']],
+        ['chair', '4', 'piece', '144', true, 'Oak chair'],
       );
     });
   }
+
+  testWidgets('on a server that keeps no price with VAT in it an item fills the price before VAT', (tester) async {
+    final door = FakeProjectDoor();
+    await _open(tester, door, schema: projectPriceWithVatSince - 1);
+    await _pick(tester, 'project-field-item', 'Oak chair');
+    expect(_held(tester, 'sell'), '120', reason: '144.00 with 20 % VAT');
+    final sent = (await _save(tester, door)).single;
+    expect((sent['sell'], sent.containsKey('sell_gross')), ('120', false));
+  });
 
   testWidgets('what the person typed stays, and what an item filled in goes with it', (tester) async {
     final door = FakeProjectDoor();
@@ -178,7 +191,7 @@ void main() {
     prices.price = '168.00';
     await _type(tester, 'day', '01/15/2027');
     expect(prices.asked.skip(first).map((q) => q.onDate), [DateTime(2027, 1, 15)]);
-    expect(_held(tester, 'sell'), '140', reason: '168.00 with 20 % VAT');
+    expect(_held(tester, 'sell'), '168');
     await _type(tester, 'sell', '99');
     await _type(tester, 'day', '01/16/2027');
     expect(_held(tester, 'sell'), '99');

@@ -77359,11 +77359,23 @@ abstract class AppLocalizations {
   /// **'Price before VAT'**
   String get projectsFieldSell;
 
+  /// What the customer pays for a sale on a project, with the VAT in it; also the heading of a column of such prices
+  ///
+  /// In en, this message translates to:
+  /// **'Price incl. VAT'**
+  String get projectsFieldSellGross;
+
   /// What the customer pays for an hour, before VAT
   ///
   /// In en, this message translates to:
   /// **'Price before VAT / h'**
   String get projectsFieldSellHourly;
+
+  /// What the customer pays for an hour, with the VAT in it
+  ///
+  /// In en, this message translates to:
+  /// **'Price incl. VAT / h'**
+  String get projectsFieldSellHourlyGross;
 
   /// The first day of a project
   ///
@@ -77747,6 +77759,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Runs until {day}'**
   String projectsRunsUntil(String day);
+
+  /// An amount or a sum of a time or a sale whose price has the VAT in it; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} incl. VAT'**
+  String projectsSaleGross(String amount);
 
   /// Sales of a project on an invoice that is not paid in full.
   ///
@@ -92648,7 +92666,7 @@ abstract class AppLocalizations {
   /// Words a person may type to find the function of the customers' projects and invoices; never shown
   ///
   /// In en, this message translates to:
-  /// **'margin per project, hours per project, project profit'**
+  /// **'margin per project, hours per project, project profit, price including VAT, gross price'**
   String get searchWordsFunctionStandaloneInvoicing;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Stock: items, places, deliveries, moves"; words a person would type, not a translation

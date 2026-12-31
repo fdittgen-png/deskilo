@@ -51431,7 +51431,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectsFieldSell => 'Prix HT';
 
   @override
+  String get projectsFieldSellGross => 'Prix TTC';
+
+  @override
   String get projectsFieldSellHourly => 'Prix HT / h';
+
+  @override
+  String get projectsFieldSellHourlyGross => 'Prix TTC / h';
 
   @override
   String get projectsFieldStart => 'Début';
@@ -51698,6 +51704,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String projectsRunsUntil(String day) {
     return 'En cours jusqu’au $day';
+  }
+
+  @override
+  String projectsSaleGross(String amount) {
+    return '$amount TVA comprise';
   }
 
   @override
@@ -61821,7 +61832,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStandaloneInvoicing =>
-      'marge par projet, heures par projet, rentabilité des projets';
+      'marge par projet, heures par projet, rentabilité des projets, prix TTC, prix TVA comprise';
 
   @override
   String get searchWordsFunctionStockManagement =>

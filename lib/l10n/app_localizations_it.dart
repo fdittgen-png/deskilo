@@ -51303,7 +51303,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get projectsFieldSell => 'Prezzo IVA esclusa';
 
   @override
+  String get projectsFieldSellGross => 'Prezzo IVA inclusa';
+
+  @override
   String get projectsFieldSellHourly => 'Prezzo IVA esclusa / h';
+
+  @override
+  String get projectsFieldSellHourlyGross => 'Prezzo IVA inclusa / h';
 
   @override
   String get projectsFieldStart => 'Inizio';
@@ -51566,6 +51572,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String projectsRunsUntil(String day) {
     return 'In corso fino al $day';
+  }
+
+  @override
+  String projectsSaleGross(String amount) {
+    return '$amount IVA inclusa';
   }
 
   @override
@@ -61658,7 +61669,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStandaloneInvoicing =>
-      'margine per progetto, ore per progetto, redditività dei progetti';
+      'margine per progetto, ore per progetto, redditività dei progetti, prezzo IVA inclusa, prezzo lordo';
 
   @override
   String get searchWordsFunctionStockManagement =>
