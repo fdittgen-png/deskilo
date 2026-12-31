@@ -4,13 +4,13 @@
             "enums": 0,
             "views": 0,
             "tables": 542,
-            "columns": 8836,
+            "columns": 8837,
             "domains": 0,
             "partitions": 0,
             "foreignKeys": 1491
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "c77d0f08a3a01def366fac1eac8632e8c41868a8f87c5590f3ef7ac478afa07e",
+        "checksum": "2cb97dfd1ed25778845a6419710c2b0fda16bd553c48d0c364bfc91443f47ad2",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1563,
+        "schemaMarker": 1565,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -92387,6 +92387,14 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 22
+                },
+                {
+                    "name": "price_gross",
+                    "type": "boolean",
+                    "comment": "Whether unit_price_cents has the VAT in it; without it the price is one before VAT.",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 23
                 }
             ],
             "indexes": [
@@ -92506,6 +92514,18 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "purchase_order_lines_price_gross",
+                    "type": "check",
+                    "columns": [
+                        "price_gross",
+                        "vat_rate_percent"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((NOT price_gross) OR (vat_rate_percent IS NOT NULL)))"
                 },
                 {
                     "name": "purchase_order_lines_quantity_check",

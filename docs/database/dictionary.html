@@ -20,10 +20,10 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <table><tbody>
 <tr><th>Source</th><td>PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay</td></tr>
 <tr><th>Application schema</th><td>public</td></tr>
-<tr><th>Schema marker (last migration)</th><td>1563</td></tr>
+<tr><th>Schema marker (last migration)</th><td>1565</td></tr>
 <tr><th>PostgreSQL major version</th><td>17</td></tr>
-<tr><th>Counts</th><td>0 enums, 0 views, 542 tables, 8836 columns, 0 domains, 0 partitions, 1491 foreignKeys</td></tr>
-<tr><th>Catalogue checksum (sha-256)</th><td>c77d0f08a3a01def366fac1eac8632e8c41868a8f87c5590f3ef7ac478afa07e</td></tr>
+<tr><th>Counts</th><td>0 enums, 0 views, 542 tables, 8837 columns, 0 domains, 0 partitions, 1491 foreignKeys</td></tr>
+<tr><th>Catalogue checksum (sha-256)</th><td>2cb97dfd1ed25778845a6419710c2b0fda16bd553c48d0c364bfc91443f47ad2</td></tr>
 <tr><th>Not in this document</th><td>pg_catalog; information_schema; pg_toast; objects owned by an extension; managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations; row values, function bodies, view definitions</td></tr>
 </tbody></table>
 <input id="q" type="search" placeholder="Search tables and columns" aria-label="Search tables and columns"></header><main>
@@ -15763,7 +15763,7 @@ END)))</code></td></tr>
 </tbody></table>
 <p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="68" viewBox="0 0 720 68" aria-label="Relations of public.purchase_order_counters"><rect x="245.0" y="22.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="39.0" font-size="12" fill="currentColor">public.purchase_order_counters</text><a href="#t-public__workspaces"><rect x="485.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="37.0" font-size="12" fill="currentColor">public.workspaces</text></a><line x1="485.0" y1="32.0" x2="475.0" y2="34.0" stroke="currentColor" opacity="0.4"/></svg>
 </section>
-<section class="obj" id="t-public__purchase_order_lines" data-s="public.purchase_order_lines table  id uuid workspace_id uuid order_id uuid line_no integer service_id uuid description text quantity numeric unit text unit_price_cents bigint vat_rate_percent numeric received_quantity numeric created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid vat_rate_id uuid rejected_quantity numeric seller_ships_on date replaced_quantity numeric variant_id uuid">
+<section class="obj" id="t-public__purchase_order_lines" data-s="public.purchase_order_lines table  id uuid workspace_id uuid order_id uuid line_no integer service_id uuid description text quantity numeric unit text unit_price_cents bigint vat_rate_percent numeric received_quantity numeric created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid vat_rate_id uuid rejected_quantity numeric seller_ships_on date replaced_quantity numeric variant_id uuid price_gross boolean">
 <h2>public.purchase_order_lines <span class="kind">table</span></h2>
 <table><thead><tr><th>#</th><th>Column</th><th>Type</th><th>Null</th><th>Default / generated</th><th>Comment</th></tr></thead><tbody>
 <tr id="c-public__purchase_order_lines__id"><td>1</td><td><code>id</code></td><td>uuid</td><td>NOT NULL</td><td><code>gen_random_uuid()</code></td><td></td></tr>
@@ -15788,6 +15788,7 @@ END)))</code></td></tr>
 <tr id="c-public__purchase_order_lines__seller_ships_on"><td>20</td><td><code>seller_ships_on</code></td><td>date</td><td>null</td><td><code></code></td><td>The day the linked seller says it ships this line. Told by the seller, never typed here.</td></tr>
 <tr id="c-public__purchase_order_lines__replaced_quantity"><td>21</td><td><code>replaced_quantity</code></td><td>numeric</td><td>NOT NULL</td><td><code>0</code></td><td>How much of what was refused is sent again. It is open on the order until it arrives. Told by the linked supplier, or said by the buyer when the order is not linked.</td></tr>
 <tr id="c-public__purchase_order_lines__variant_id"><td>22</td><td><code>variant_id</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__purchase_order_lines__price_gross"><td>23</td><td><code>price_gross</code></td><td>boolean</td><td>NOT NULL</td><td><code>false</code></td><td>Whether unit_price_cents has the VAT in it; without it the price is one before VAT.</td></tr>
 </tbody></table>
 <h3>Constraints</h3><table><tbody>
 <tr><td><code>purchase_order_lines_check</code></td><td>check</td><td><code>CHECK (((service_id IS NOT NULL) OR (btrim(description) &lt;&gt; ''::text)))</code></td></tr>
@@ -15796,6 +15797,7 @@ END)))</code></td></tr>
 <tr><td><code>purchase_order_lines_order_id_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (order_id) REFERENCES purchase_orders(id) ON DELETE CASCADE</code></td></tr>
 <tr><td><code>purchase_order_lines_order_id_line_no_key</code></td><td>unique</td><td><code>UNIQUE (order_id, line_no)</code></td></tr>
 <tr><td><code>purchase_order_lines_pkey</code></td><td>primary key</td><td><code>PRIMARY KEY (id)</code></td></tr>
+<tr><td><code>purchase_order_lines_price_gross</code></td><td>check</td><td><code>CHECK (((NOT price_gross) OR (vat_rate_percent IS NOT NULL)))</code></td></tr>
 <tr><td><code>purchase_order_lines_quantity_check</code></td><td>check</td><td><code>CHECK (((quantity &gt; (0)::numeric) AND (quantity &lt;= (1000000)::numeric)))</code></td></tr>
 <tr><td><code>purchase_order_lines_received_quantity_check</code></td><td>check</td><td><code>CHECK ((received_quantity &gt;= (0)::numeric))</code></td></tr>
 <tr><td><code>purchase_order_lines_rejected_quantity_check</code></td><td>check</td><td><code>CHECK ((rejected_quantity &gt;= (0)::numeric))</code></td></tr>
