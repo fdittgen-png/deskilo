@@ -6,7 +6,9 @@
 // start has failed after twenty seconds without one, when the server refuses a
 // file and when the program ends with an error, each said in its own words.
 // What arrived before the line broke is not fetched again, the program starts
-// once, and a click meant for "Try again" never reaches the app.
+// once, and a click meant for "Try again" never reaches the app. A part of the
+// program that comes later is counted the same way, for the page before the
+// first frame and for the app after it.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -43,7 +45,7 @@ const base = 'https://example.org/app/';
 const ids = ['boot-status', 'boot-status-text', 'boot-status-bar', 'boot-status-progress', 'boot-status-retry'];
 
 /// A page of the status box and a window whose events and clock the test runs.
-function page({ languages = ['en-GB'], saved = null, online = true, storage = true, fetch } = {}) {
+function page({ languages = ['en-GB'], saved = null, online = true, storage = true, signedInBefore = false, fetch } = {}) {
   const listeners = {};
   const timers = [];
   const element = (id) => ({
@@ -61,7 +63,10 @@ function page({ languages = ['en-GB'], saved = null, online = true, storage = tr
   body.children.push(els['boot-status']);
   let reloads = 0;
   const appended = [];
-  class Head { append(tag) { appended.push(tag); } }
+  const kept = new Map(signedInBefore ? [['deskilo.start_needs_app', '1']] : []);
+  const heard = [];
+  // A script of the page runs when it is added: one with a text at once, one with an address a moment later.
+  class Head { append(tag) { appended.push(tag); if (tag.onload) setImmediate(() => (tag.src.includes('broken') ? tag.onerror() : tag.onload())); } }
   let watch;
   const later = (fn, ms, every) => { timers.push({ fn, ms, every, live: true }); return timers.length - 1; };
   const win = {
@@ -69,9 +74,13 @@ function page({ languages = ['en-GB'], saved = null, online = true, storage = tr
     localStorage: {
       getItem(k) {
         if (!storage) throw new Error('refused');
-        return k === 'flutter.locale_override' ? saved : null;
+        return k === 'flutter.locale_override' ? saved : kept.get(k) ?? null;
       },
+      setItem(k, v) { kept.set(k, v); },
+      removeItem(k) { kept.delete(k); },
     },
+    CustomEvent: class { constructor(type, init) { Object.assign(this, { type, ...init }); } },
+    dispatchEvent(event) { heard.push(event.detail); },
     location: { reload() { reloads++; } },
     fetch, URL, Promise, AbortController, TextDecoder, DecompressionStream, Intl,
     PerformanceObserver: class { constructor(fn) { watch = fn; } observe() {} },
@@ -87,7 +96,7 @@ function page({ languages = ['en-GB'], saved = null, online = true, storage = tr
   win.window = win;
   vm.runInNewContext(code, { window: win, globalThis: win, Uint8Array });
   const p = {
-    win, els, body, listeners, appended, status: win.deskiloBootStatus.page,
+    win, els, body, listeners, appended, heard, kept, status: win.deskiloBootStatus.page,
     text: () => els['boot-status-text'].textContent,
     state: () => els['boot-status'].getAttribute('data-state'),
     said: () => (els['boot-status-progress'].hidden ? null : els['boot-status-progress'].textContent),
@@ -111,6 +120,12 @@ function page({ languages = ['en-GB'], saved = null, online = true, storage = tr
 const mb = 1 << 20;
 const program = Buffer.from(Array.from({ length: 3 * mb + 5 }, (_, i) => 97 + (i * 7 + (i >> 9)) % 26));
 const engine = { 'canvaskit/canvaskit.js': 40, 'canvaskit/canvaskit.wasm': 60 };
+
+/// The later parts that hold the whole app: a large one, which has pieces, and a small one.
+const large = 'main.dart.js_2.part.js';
+const small = 'main.dart.js_1.part.js';
+const parts = { [large]: 2 * mb, [small]: 1000 };
+const app = Buffer.from(Array.from({ length: 2 * mb }, (_, i) => 65 + (i * 5 + (i >> 8)) % 26));
 
 /// A server of the start's files the test feeds by hand: `lines` holds the
 /// requests, each with `send`, `end` and `cut`.
@@ -144,7 +159,7 @@ function server({ stored = true, sizes = true } = {}) {
       },
     },
   };
-  if (sizes) Object.assign(flutter, { deskiloSizes: { 'main.dart.js': program.length, ...engine }, deskiloPiece: mb });
+  if (sizes) Object.assign(flutter, { deskiloSizes: { 'main.dart.js': program.length, ...engine, ...parts }, deskiloPiece: mb, deskiloApp: Object.keys(parts) });
   const asked = (path) => lines.filter((l) => l.path === path);
   return { fetch, flutter, lines, loads, asked, last: (path) => asked(path).at(-1) };
 }
@@ -484,6 +499,156 @@ await t('the loader is told the engine the page fetched', async () => {
   s.last('main.dart.js').end();
   await settle();
   assert.equal(s.loads[0].config.canvasKitVariant, 'full');
+});
+
+/// The program arrives whole and starts.
+async function programStarts({ p, s }) {
+  await engineArrives(s);
+  s.last('main.dart.js').ok();
+  s.last('main.dart.js').send(program);
+  s.last('main.dart.js').end();
+  await until(() => p.appended.length);
+}
+
+/// The program asks for the later parts [names], as dart2js does; `ends` holds what it was answered.
+function asks(p, names = [small, large]) {
+  const ends = [];
+  const ask = () => p.win.dartDeferredLibraryMultiLoader(names.map((name) => base + name), () => ends.push('there'), (error) => ends.push(error.message), 'whole', 'normal');
+  ask();
+  return { ends, ask };
+}
+
+/// The part [name] arrives whole, or its bytes up to [length].
+async function partArrives(s, name, length) {
+  const text = name === large ? app : Buffer.alloc(parts[name], 'b');
+  s.last(name).ok();
+  s.last(name).send(text.subarray(0, length));
+  if (length === undefined) s.last(name).end();
+  await settle();
+}
+
+await t('before the first frame the whole app counts with the start, and the next start counts it from its beginning', async () => {
+  const one = await starting();
+  await programStarts(one);
+  assert.equal(one.p.said(), null);
+  const { ends } = asks(one.p);
+  await settle();
+  assert.equal(one.p.said(), 'Loading 59%', 'the program is there, the app is not');
+  await partArrives(one.s, small);
+  await partArrives(one.s, large);
+  await until(() => ends.length);
+  assert.deepEqual(ends, ['there']);
+  assert.deepEqual(one.p.appended.slice(1).map((tag) => tag.src).sort(), [base + small, base + large]);
+  one.p.win.dispatch('flutter-first-frame');
+  assert.equal(one.p.kept.get('deskilo.start_needs_app'), '1');
+  assert.deepEqual(one.p.heard, [], 'the page said it, not the app');
+
+  const two = await starting({ signedInBefore: true });
+  assert.equal(two.s.asked(large).length, 1, 'beside the program');
+  await programStarts(two);
+  assert.equal(two.p.said(), 'Loading 59%');
+  await partArrives(two.s, small);
+  await partArrives(two.s, large);
+  const second = asks(two.p);
+  await until(() => second.ends.length);
+  assert.deepEqual(second.ends, ['there']);
+  assert.equal(two.s.asked(large).length, 1, 'fetched once');
+});
+
+await t('a start that needed only the sign-in is told so to the next one', async () => {
+  const { p, s } = await starting({ signedInBefore: true });
+  await programStarts({ p, s });
+  p.win.dispatch('flutter-first-frame');
+  assert.equal(p.kept.has('deskilo.start_needs_app'), false);
+  const refused = page({ storage: false });
+  refused.win.dispatch('flutter-first-frame');
+  assert.equal(refused.body.children.length, 0, 'storage refused: nothing stops');
+});
+
+await t('behind the sign-in the app hears each per cent once, and the page says nothing', async () => {
+  const { p, s } = await starting();
+  await programStarts({ p, s });
+  p.win.dispatch('flutter-first-frame');
+  const { ends } = asks(p);
+  await partArrives(s, small);
+  await partArrives(s, large, mb);
+  s.last(large).send(app.subarray(mb, mb + 10));
+  await settle();
+  s.last(large).send(app.subarray(mb + 10));
+  s.last(large).end();
+  await until(() => ends.length);
+  assert.deepEqual(p.heard, [0, 50, 100, null]);
+  assert.deepEqual(ends, ['there']);
+  assert.equal(p.kept.has('deskilo.start_needs_app'), false);
+});
+
+await t('a part of which nothing arrives for twenty seconds has failed, and asked again it goes on with what is there', async () => {
+  const { p, s } = await starting({}, { stored: false });
+  await programStarts({ p, s });
+  p.win.dispatch('flutter-first-frame');
+  await p.quiet(60);
+  const { ends, ask } = asks(p, [large]);
+  await partArrives(s, large, mb + 4);
+  await p.quiet(10);
+  p.resource();
+  await p.quiet(10);
+  assert.deepEqual(ends, []);
+  // What else the browser reports, this very request as a failed one among it, is no byte of the part.
+  // The program asks three more times at once when it hears of a failure.
+  await p.quiet(1);
+  assert.deepEqual(ends, ['nothing has arrived']);
+  assert.equal(s.asked(large)[0].aborted, true);
+  ask();
+  await settle();
+  assert.equal(s.asked(large).length, 1, 'not from its beginning');
+  assert.equal(p.heard.at(-1), 50, 'what arrived counts');
+  const line = s.last(`${large}.pieces/1.bin`);
+  line.ok({});
+  line.send(gzipSync(app.subarray(mb)));
+  line.end();
+  await until(() => ends.length === 2);
+  assert.equal(ends[1], 'there');
+  assert.equal(p.appended.at(-1).textContent === app.toString('latin1'), true, 'the whole part, in order');
+});
+
+await t('a program that asks again while it hears of the failure gets the same answer', async () => {
+  const { p, s } = await starting();
+  await programStarts({ p, s });
+  p.win.dispatch('flutter-first-frame');
+  const ends = [];
+  const ask = () => p.win.dartDeferredLibraryMultiLoader([base + small], () => ends.push('there'), (error) => { ends.push(error.message); if (ends.length < 4) ask(); }, 'whole', 'normal');
+  ask();
+  s.last(small).status(404, {});
+  await settle();
+  assert.deepEqual(ends, Array(4).fill(`the server did not hand out ${small}`));
+  assert.equal(s.asked(small).length, 1);
+});
+
+await t('a part the server refuses or that does not run before the first frame is said by the page', async () => {
+  const { p, s } = await starting({ languages: ['it'] });
+  await programStarts({ p, s });
+  asks(p);
+  s.last(small).status(404, {});
+  await settle();
+  assert.equal(p.text(), 'Non è stato possibile avviare DesKilo: il server non ha fornito uno dei suoi file.');
+  await p.retry();
+  assert.equal(p.reloads(), 1);
+});
+
+await t('before the first frame "Try again" goes on with a part that stopped, in the same page', async () => {
+  const { p, s } = await starting();
+  await programStarts({ p, s });
+  const { ends } = asks(p, [large]);
+  await partArrives(s, large, 100);
+  await p.quiet(21);
+  assert.match(p.text(), /nothing has arrived for 20 seconds/);
+  const asked = s.asked(large).length;
+  await p.retry();
+  assert.equal(p.reloads(), 0);
+  assert.equal(s.asked(large).length, asked + 1);
+  await partArrives(s, large);
+  await until(() => ends.length);
+  assert.deepEqual(ends, ['there']);
 });
 
 await t('the script reads no address, logs nothing and sends nothing', () => {

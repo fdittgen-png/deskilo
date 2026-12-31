@@ -66,7 +66,7 @@ void main() {
       final router = GoRouter(
         initialLocation: '/auth',
         routes: [
-          GoRoute(path: '/auth', builder: (_, state) => const AuthScreen()),
+          GoRoute(path: '/auth', builder: (_, state) => const AuthScreen(demoEntry: SizedBox.shrink())),
           GoRoute(
             path: '/discover',
             builder: (_, state) => const DirectoryScreen(),

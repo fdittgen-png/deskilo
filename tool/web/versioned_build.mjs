@@ -3,12 +3,14 @@
 // not take away the parts an open tab still asks for: the program with its
 // parts, the assets and the engine move to b/<commit>/, and the start file
 // tells Flutter's loader that folder. index.html and its base address stay.
-// The start file also learns how large the files of the start are, unpacked:
-// a server that packs them does not say it, and the page says how far it is.
-// The program is also laid down in small packed pieces, for a line that broke
-// in the middle of it (web/boot_status.js). A page that puts it together runs
-// it as a text of its own, so the content policy of index.html gets the
-// checksum of the program: this one text and no other.
+// The start file also learns how large the files of the program and of the
+// engine are, unpacked: a server that packs them does not say it, and the page
+// says how far it is. It learns as well which parts hold the whole app, which
+// somebody who is signed in needs from the start.
+// Every large file of the program is also laid down in small packed pieces, for
+// a line that broke in the middle of it (web/boot_status.js). A page that puts
+// one together runs it as a text of its own, so the content policy of
+// index.html gets the checksums of these files: these texts and no others.
 //
 //   node tool/web/versioned_build.mjs --dir build/web --build <commit>
 //
@@ -38,59 +40,75 @@ const copiedToRoot = [
 /// read beside its assets first, and stays its own.
 const copiedToFolder = ['version.json'];
 
-/// The files of the start, of which a browser asks for one kind of engine.
-const ofTheStart = ['main.dart.js', ...['canvaskit/', 'canvaskit/chromium/']
-  .flatMap((folder) => [`${folder}canvaskit.js`, `${folder}canvaskit.wasm`])];
+/// The files of the engine, of which a browser asks for one kind.
+const ofTheEngine = ['canvaskit/', 'canvaskit/chromium/']
+  .flatMap((folder) => [`${folder}canvaskit.js`, `${folder}canvaskit.wasm`]);
 
-/// How many bytes of the program one piece holds, unpacked: about a quarter
-/// of a megabyte on the line.
+/// How many bytes of a file of the program one piece holds, unpacked: about a
+/// quarter of a megabyte on the line. A smaller file has no pieces.
 const pieceBytes = 1 << 20;
 
-/// The scripts the entry page allows, before the checksum of the program.
+/// The name under which the program asks for the whole app: the prefix of its
+/// deferred import (lib/app/whole_app_gate.dart).
+const wholeApp = 'whole';
+
+/// The scripts the entry page allows, before the checksums of the program.
 const allowed = "script-src 'self' 'wasm-unsafe-eval'";
 
-/// The size of each file of the start that is in [dir], by its name.
-async function sizesOf(dir) {
+/// The size of each file of [names] that is in [dir], by its name.
+async function sizesOf(dir, names) {
   const sizes = {};
-  for (const name of ofTheStart) if (await exists(join(dir, name))) sizes[name] = (await stat(join(dir, name))).size;
+  for (const name of names) if (await exists(join(dir, name))) sizes[name] = (await stat(join(dir, name))).size;
   return sizes;
+}
+
+/// The files that hold the whole app, as the [program] lists them for itself.
+function partsOfTheApp(program) {
+  const libraries = /deferredLibraryParts:\{([^}]*)\}/.exec(program)?.[1] ?? '';
+  const files = /deferredPartUris:(\[[^\]]*\])/.exec(program)?.[1];
+  const own = new RegExp(`(?:^|,)${wholeApp}:\\[([\\d,]*)\\]`).exec(libraries)?.[1];
+  if (!own || !files) {
+    throw new Error(`looked in main.dart.js for the parts of the library ${wholeApp} and did not find them: ` +
+      'dart2js lists them differently now, or the import in lib/app/whole_app_gate.dart has another name');
+  }
+  const names = JSON.parse(files);
+  return own.split(',').map((at) => names[Number(at)]);
 }
 
 /// Whether there is a file or folder at [path].
 const exists = (path) => stat(path).then(() => true, () => false);
 
-/// The start file [text] with the loader sent to [folder], and the [sizes] of
-/// the files of the start and of a [piece] for the page's own status. The addresses are
-/// made whole against the base address of the page: a deep link finds the
+/// The start file [text] with the loader sent to [folder], and what the page's
+/// own status [knows] of the build. The addresses are made whole against the base address of the page: a deep link finds the
 /// build too, and the plugin that reads the version accepts only whole ones.
-function withFolder(text, folder, sizes, piece) {
+function withFolder(text, folder, knows) {
   const calls = text.split('_flutter.loader.load(').length - 1;
-  const known = text.split(loaderCall).length - 1;
-  if (calls !== 1 || known !== 1) {
+  const found = text.split(loaderCall).length - 1;
+  if (calls !== 1 || found !== 1) {
     throw new Error(`looked for the call ${loaderCall} exactly once in ${bootstrap} and found it ` +
-      `${known === 0 ? 0 : calls} times: Flutter writes this file differently now`);
+      `${found === 0 ? 0 : calls} times: Flutter writes this file differently now`);
   }
   const address = (path) => `new URL(${JSON.stringify(path)}, document.baseURI).href`;
-  return text.replace(loaderCall, () => `_flutter.deskiloSizes = ${JSON.stringify(sizes)};
-_flutter.deskiloPiece = ${piece};
-_flutter.loader.load({config: {
+  const known = Object.entries(knows).map(([name, value]) => `_flutter.${name} = ${JSON.stringify(value)};\n`).join('');
+  return text.replace(loaderCall, () => `${known}_flutter.loader.load({config: {
   entrypointBaseUrl: ${address(folder)},
   assetBase: ${address(folder)},
   canvasKitBaseUrl: ${address(folder + 'canvaskit/')},
 }});`);
 }
 
-/// The entry page [html], which also runs the text [program].
-function withProgram(html, program) {
+/// The entry page [html], which also runs each of [texts].
+function withTexts(html, texts) {
   if (html.split(allowed).length !== 2) throw new Error(`looked for ${allowed} exactly once in index.html and did not find it so`);
-  return html.replace(allowed, () => `${allowed} 'sha256-${createHash('sha256').update(program).digest('base64')}'`);
+  const sums = texts.map((text) => ` 'sha256-${createHash('sha256').update(text).digest('base64')}'`);
+  return html.replace(allowed, () => allowed + sums.join(''));
 }
 
-/// Lays the text [program] down in packed pieces in [folder].
-async function layPieces(program, folder) {
+/// Lays [text] down in packed pieces in [folder].
+async function layPieces(text, folder) {
   await mkdir(folder, {recursive: true});
-  for (let at = 0; at < program.length; at += pieceBytes) {
-    await writeFile(join(folder, `${at / pieceBytes}.bin`), gzipSync(program.subarray(at, at + pieceBytes), {level: 9}));
+  for (let at = 0; at < text.length; at += pieceBytes) {
+    await writeFile(join(folder, `${at / pieceBytes}.bin`), gzipSync(text.subarray(at, at + pieceBytes), {level: 9}));
   }
 }
 
@@ -105,20 +123,25 @@ async function version(dir, commit) {
     }
   }
   const made = await readFile(join(dir, bootstrap), 'utf8');
-  // A build of an earlier commit has a page that knows nothing of pieces.
+  const parts = (await readdir(dir)).filter((name) => name.startsWith('main.dart.js'));
+  const scripts = parts.filter((name) => name.endsWith('.js'));
+  const sizes = await sizesOf(dir, [...scripts, ...ofTheEngine]);
+  // A build of an earlier commit has a page that counts nothing.
   const counts = made.includes('deskiloBootStatus');
-  const start = withFolder(made, folder, await sizesOf(dir), counts ? pieceBytes : 0);
-  const program = await readFile(join(dir, 'main.dart.js'));
-  const page = counts ? withProgram(await readFile(join(dir, 'index.html'), 'utf8'), program) : null;
+  const inPieces = counts ? scripts.filter((name) => sizes[name] > pieceBytes) : [];
+  const texts = await Promise.all(inPieces.map((name) => readFile(join(dir, name))));
+  const start = withFolder(made, folder, counts ? {
+    deskiloSizes: sizes, deskiloPiece: pieceBytes, deskiloApp: partsOfTheApp(await readFile(join(dir, 'main.dart.js'), 'utf8')),
+  } : {});
+  const page = counts ? withTexts(await readFile(join(dir, 'index.html'), 'utf8'), texts) : null;
 
   await mkdir(target, {recursive: true});
-  const parts = (await readdir(dir)).filter((name) => name.startsWith('main.dart.js'));
   for (const name of [...parts, 'assets', 'canvaskit']) await rename(join(dir, name), join(target, name));
   for (const path of copiedToRoot) await copy(join(target, path), join(dir, path));
   for (const path of copiedToFolder) await copy(join(dir, path), join(target, path));
   await writeFile(join(dir, bootstrap), start);
   if (page !== null) {
-    await layPieces(program, join(target, 'main.dart.js.pieces'));
+    for (const [at, name] of inPieces.entries()) await layPieces(texts[at], join(target, `${name}.pieces`));
     await writeFile(join(dir, 'index.html'), page);
   }
   console.log(`${folder}: ${parts.length} program files, the assets and the engine`);

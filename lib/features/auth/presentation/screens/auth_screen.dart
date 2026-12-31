@@ -5,7 +5,6 @@ import 'package:supabase_flutter/supabase_flutter.dart' show AuthException;
 
 import '../../../../app/entry_intent.dart';
 import '../../../../app/entry_intents.dart';
-import '../../../../core/demo/presentation/demo_entry_sheet.dart';
 import '../../../../core/instance/instance_builder.dart' show InstanceAuthConfig;
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/nfc/nfc_uid_reader.dart';
@@ -29,7 +28,10 @@ import '../widgets/verification_pending_view.dart';
 /// Email + password sign-in / sign-up. Navigation after success is handled
 /// by the router's auth redirect, not by this screen.
 class AuthScreen extends ConsumerStatefulWidget {
-  const AuthScreen({super.key});
+  const AuthScreen({required this.demoEntry, super.key});
+
+  /// The offer of the Demo, from whoever opens this page.
+  final Widget demoEntry;
 
   @override
   ConsumerState<AuthScreen> createState() => _AuthScreenState();
@@ -247,7 +249,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
             const SizedBox(height: AppSpacing.md),
             // #1379 — no account is needed to look around, so the
             // offer sits beside the two that do need one.
-            const DemoEntryButton(),
+            widget.demoEntry,
             ..._modeToggle(l10n),
             AuthSecondaryLinks(
               busy: _busy,

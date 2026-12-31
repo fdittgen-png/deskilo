@@ -35735,6 +35735,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Acomptes payés après la fin de leur réservation';
 
   @override
+  String get laterPartLoading => 'Chargement de cette partie de DesKilo…';
+
+  @override
+  String laterPartShare(int percent) {
+    return 'Chargement de cette partie de DesKilo… $percent %';
+  }
+
+  @override
   String get leaseActivate => 'Activer le bail';
 
   @override

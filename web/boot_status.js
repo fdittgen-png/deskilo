@@ -18,6 +18,9 @@
 // as in a private window, so that nothing travels twice. A build without
 // pieces fetches the broken file once more.
 //
+// A part of the program that comes later is fetched the same way: the app is told
+// how much of it is there, and when it does not come (lib/core/browser).
+//
 // It logs nothing and sends nothing. tool/web/boot_status_test.mjs holds its
 // contract, tool/web/slow_start_probe.mjs tries it in a browser.
 (function (root) {
@@ -156,7 +159,10 @@
 
     // loading: the page works; failed: it says why not; done: the app is there.
     var state = 'loading';
-    var files = [];
+    var files = []; // what the page waits for before the first frame
+    var byUrl = {}; // every file this page has asked for, also after the first frame
+    var sizes = {}; // the size of each file of the build, by its name
+    var piece = 0; // how many bytes one piece holds; 0 where there are none
     var started = false; // whether Flutter's loader was let go, which happens once
     var quiet = 0; // seconds in which nothing arrived although the page was free to see it
     var arrivedNow = false;
@@ -165,20 +171,32 @@
     var patience = QUIET_SECONDS;
     var failure = null; // why the page last said that the start failed
     var letGo = null;
+    var ofTheApp = []; // the names of the parts that hold the whole app
+    var waits = []; // the parts of the program the running program waits for
+    var telling = null; // the failure the program is being told of
+    var told = null; // the share of them the app heard last
+    var needsTheApp = false; // whether this start fetched the whole app before the first frame
 
     function put(sentence, n) { return sentence.replace('{n}', n); }
 
-    /// How much is there: a share where the size of every file is known, else
-    /// the amount; never a guessed share.
-    function show() {
+    /// How much of [some] files is there, from 0 to 1; null where a size is
+    /// not known: never a guessed share.
+    function shareOf(some) {
       var got = 0;
       var all = 0;
-      files.forEach(function (f) {
+      some.forEach(function (f) {
         got += f.got;
         all = f.size && all !== null ? all + f.size : null;
       });
-      var busy = state === 'loading' && !started && got > 0;
-      var share = busy && all && got <= all ? Math.floor(got / all * 100) : null;
+      return all && got <= all ? got / all : null;
+    }
+
+    /// Says how much is there: a share, else the amount.
+    function show() {
+      var got = files.reduce(function (sum, f) { return sum + f.got; }, 0);
+      var busy = state === 'loading' && got > 0 && files.some(function (f) { return !f.there; });
+      var share = busy ? shareOf(files) : null;
+      if (share !== null) share = Math.floor(share * 100);
       progress.hidden = !busy;
       bar.hidden = share === null;
       if (share !== null) bar.value = share;
@@ -225,7 +243,8 @@
       if (state === 'done') return;
       var asked = state === 'failed';
       state = 'done';
-      win.clearInterval(clock);
+      quiet = 0;
+      if (!needsTheApp) neededTheApp(false);
       if (!asked) return remove();
       box.setAttribute('data-state', 'gone');
       box.setAttribute('aria-hidden', 'true');
@@ -235,22 +254,62 @@
 
     /// Once a second. A page that was too busy to look counts one second, not
     /// the time it was busy. While nothing comes it asks anew by itself: a
-    /// request on a line that died never ends.
-    var clock = win.setInterval(function () {
+    /// request on a line that died never ends. Once the app is there it is the
+    /// app that says it when a part of it does not come.
+    function second() {
       ticks++;
       quiet = arrivedNow ? 0 : quiet + 1;
       arrivedNow = false;
+      if (state === 'done') {
+        if (quiet >= QUIET_SECONDS) waits.slice().forEach(function (wait) { wait.end(new Error('nothing has arrived')); });
+        if (!waits.length) clock = win.clearInterval(clock);
+        return;
+      }
       if (saidError && quiet >= QUIET_AFTER_ERROR) fail('program');
       else if (quiet >= patience) fail('silent');
-      if (state === 'failed' && failure === 'silent' && !started && quiet > 0 && quiet % QUIET_SECONDS === 0) again();
-    }, 1000);
+      if (state === 'failed' && failure === 'silent' && quiet > 0 && quiet % QUIET_SECONDS === 0) again();
+    }
+    var clock = win.setInterval(second, 1000);
 
-    /// Adds what arrived of [file]; the program's bytes stay here as well.
+    /// The file [name] of the build at [url], asked for once by this page.
+    function fileAt(name, url, keep) {
+      if (byUrl[url]) return byUrl[url];
+      var size = sizes[name] || 0;
+      return byUrl[url] = {
+        name: name, url: url, size: size, piece: piece, kept: keep && piece && size > piece ? [] : null,
+        got: 0, turn: 0, breaks: 0, asked: false, there: false, refused: false, ran: false, then: []
+      };
+    }
+
+    /// Calls [then] once [file] is there or was refused, and asks for it.
+    function want(file, then) {
+      if (file.there) return then();
+      file.then.push(then);
+      if (!file.asked) receive(file);
+    }
+
+    /// [file] is there or was refused.
+    function settled(file) {
+      file.then.splice(0).forEach(function (then) { then(); });
+    }
+
+    /// Nobody waits for [file] any more. What has arrived of it stays.
+    function leave(file) {
+      if (file.there) return;
+      file.turn++;
+      file.stop();
+      file.then = [];
+      file.asked = file.refused = false;
+      file.breaks = 0;
+    }
+
+    /// Adds what arrived of [file]; the bytes of the program stay here as well.
     function add(file, bytes) {
       file.got += bytes.length;
       if (file.kept) file.kept.push(bytes);
       arrived();
       show();
+      tell();
     }
 
     /// Takes [file] back to its first [length] bytes, or to nothing where
@@ -282,7 +341,8 @@
     function receive(file) {
       var stop = win.AbortController ? new win.AbortController() : null;
       var turn = ++file.turn;
-      var mine = function () { return file.turn === turn && state !== 'done'; };
+      var mine = function () { return file.turn === turn; };
+      file.asked = true;
       file.stop = function () { if (stop) stop.abort(); };
       var piece = nextPiece(file);
       file.inPieces = Boolean(piece);
@@ -290,8 +350,10 @@
       win.fetch(piece ? piece.url : file.url, stop ? { signal: stop.signal } : {}).then(function (answer) {
         // A server that sends its start page for a missing file has not got it.
         if (!answer.ok || /^text\/html/i.test(answer.headers.get('content-type') || '')) {
-          if (mine()) { file.turn++; fail('refused'); }
-          return;
+          if (!mine()) return;
+          file.turn++;
+          file.refused = true;
+          return settled(file);
         }
         if (!file.size && !answer.headers.get('content-encoding')) file.size = Number(answer.headers.get('content-length')) || 0;
         var finished = function () {
@@ -300,7 +362,8 @@
           file.breaks = 0;
           if (piece && piece.end < file.size) return receive(file);
           file.there = true;
-          startWhenAllThere();
+          show();
+          settled(file);
         };
         if (!answer.body || !answer.body.getReader) {
           return answer.arrayBuffer().then(function (bytes) {
@@ -335,9 +398,18 @@
       });
     }
 
-    /// The program put together from its pieces, as the script Flutter's
-    /// loader is about to add. It answers with the address of the file: the
-    /// program finds its later parts beside it.
+    /// Whether the browser kept [file] itself, so that a script tag finds it.
+    function stored(file) {
+      if (file.inPieces) return win.Promise.resolve(false);
+      return win.fetch(file.url, { cache: 'only-if-cached', mode: 'same-origin' }).then(function (answer) {
+        if (answer.body) answer.body.cancel();
+        return answer.ok;
+      }).catch(function () { return false; });
+    }
+
+    /// [file] put together from its bytes, as the script that was about to be
+    /// added. It answers with the address of the file: the program finds its
+    /// later parts beside it.
     function putTogether(file) {
       var decoder = new win.TextDecoder();
       var script = doc.createElement('script');
@@ -348,30 +420,125 @@
 
     /// The program starts once, when every file of the start is there: from
     /// the browser's store, else from what this page put together.
-    function startWhenAllThere() {
-      if (started || !files.every(function (f) { return f.there; })) return;
+    function startWhenAllThere(ofTheStart) {
+      if (started) return;
+      if (ofTheStart.some(function (f) { return f.refused; })) return fail('refused');
+      if (!ofTheStart.every(function (f) { return f.there; })) return;
       started = true;
       show();
-      var program = files[0];
-      var begin = function (stored) {
-        if (!stored && program.kept) {
+      var program = ofTheStart[0];
+      stored(program).then(function (kept) {
+        if (!kept && program.kept) {
           var script = putTogether(program);
           doc.head.append = function (asked) {
             delete doc.head.append;
             doc.head.append(asked.src === program.url ? script : asked);
           };
-        } else if (!stored) {
+        } else if (!kept) {
           // It travels a second time, which nobody can count: it gets twice the time the first took.
           patience = QUIET_SECONDS + 2 * ticks;
         }
         program.kept = null;
         letGo();
+      });
+    }
+
+    /// Runs the part [file] of the program, then calls [then] with an error or none.
+    function run(file, then) {
+      stored(file).then(function (kept) {
+        var script;
+        if (!kept && file.kept) {
+          script = putTogether(file);
+          file.kept = null;
+          file.ran = true;
+          doc.head.append(script);
+          return then();
+        }
+        file.kept = null;
+        script = doc.createElement('script');
+        script.src = file.url;
+        script.onload = function () { file.ran = true; then(); };
+        script.onerror = function () { file.there = false; file.got = 0; then(new Error(file.name + ' did not run')); };
+        doc.head.append(script);
+      });
+    }
+
+    /// Whether the last start in this browser needed the whole app, as it does
+    /// for somebody who is signed in. Said once [now] is known.
+    function neededTheApp(now) {
+      try {
+        if (now === undefined) return win.localStorage.getItem('deskilo.start_needs_app') === '1';
+        if (now) win.localStorage.setItem('deskilo.start_needs_app', '1');
+        else win.localStorage.removeItem('deskilo.start_needs_app');
+      } catch (e) { /* storage refused: the next start counts the app when the program asks for it */ }
+      return false;
+    }
+
+    /// Tells the app, once it runs, how much of the parts it waits for is
+    /// there: each per cent once, null where that is not known.
+    function tell() {
+      if (state !== 'done') return;
+      var some = [];
+      waits.forEach(function (wait) { some = some.concat(wait.files.filter(function (file) { return some.indexOf(file) < 0; })); });
+      var share = some.length ? shareOf(some) : null;
+      if (share !== null) share = Math.floor(share * 100);
+      if (share === told) return;
+      told = share;
+      win.dispatchEvent(new win.CustomEvent('deskilo-part', { detail: share }));
+    }
+
+    /// How the program fetches its later parts: dart2js calls it with the
+    /// addresses of all parts of one library. Before the first frame the page
+    /// counts them with the files of the start, and says it when they do not
+    /// come. After it the app is told how much is there and, after
+    /// [QUIET_SECONDS] without a byte or for a file the server refuses, that
+    /// it failed. Asked again, the page goes on with what has arrived.
+    function fetchParts(urls, success, failed) {
+      // The program asks three more times at once when it hears of a failure: these get the same answer.
+      if (telling) return failed(telling);
+      var wanted = urls.map(function (url) {
+        var name = String(url).replace(/^.*\//, '');
+        return fileAt(name, String(url), true);
+      });
+      var left = wanted.length;
+      var over = false;
+      var wait = {
+        files: wanted,
+        end: function (error) {
+          if (over) return;
+          over = true;
+          waits.splice(waits.indexOf(wait), 1);
+          tell();
+          if (!error) return success();
+          if (state !== 'done') return fail('refused');
+          wanted.forEach(leave);
+          telling = error;
+          try { failed(error); } finally { telling = null; }
+        }
       };
-      if (program.inPieces) return begin(false);
-      win.fetch(program.url, { cache: 'only-if-cached', mode: 'same-origin' }).then(function (answer) {
-        if (answer.body) answer.body.cancel();
-        return answer.ok;
-      }).catch(function () { return false; }).then(begin);
+      if (!left) return success();
+      waits.push(wait);
+      if (state !== 'done') {
+        wanted.forEach(function (file) { if (files.indexOf(file) < 0) files.push(file); });
+        if (wanted.some(function (file) { return ofTheApp.indexOf(file.name) >= 0; })) neededTheApp(needsTheApp = true);
+      } else if (!clock) {
+        quiet = 0;
+        clock = win.setInterval(second, 1000);
+      }
+      var one = function (error) {
+        if (error) wait.end(error);
+        else if (!--left) wait.end();
+      };
+      wanted.forEach(function (file) {
+        want(file, function () {
+          if (over) return;
+          if (file.refused) one(new Error('the server did not hand out ' + file.name));
+          else if (file.ran) one();
+          else run(file, one);
+        });
+      });
+      show();
+      tell();
     }
 
     /// Lets Flutter's loader begin when what it needs has arrived. Called by
@@ -383,31 +550,29 @@
         var given = Object.assign({}, options);
         given.config = Object.assign({}, given.config);
         given.config.canvasKitVariant = given.config.canvasKitVariant || engineVariant(win);
-        files = filesOfStart(win, doc, flutter, given.config);
-        if (!files.length) return load(options);
-        var sizes = flutter.deskiloSizes || {};
-        var piece = win.DecompressionStream && win.TextDecoder ? flutter.deskiloPiece || 0 : 0;
+        var known = filesOfStart(win, doc, flutter, given.config);
+        if (!known.length) return load(options);
+        sizes = flutter.deskiloSizes || {};
+        piece = win.DecompressionStream && win.TextDecoder ? flutter.deskiloPiece || 0 : 0;
+        ofTheApp = flutter.deskiloApp || [];
         return new win.Promise(function (resolve) {
           letGo = function () { resolve(load(given)); };
-          files.forEach(function (file, at) {
-            file.size = sizes[file.name] || 0;
-            file.piece = piece;
-            file.kept = at === 0 && piece && file.size ? [] : null;
-            file.got = 0;
-            file.turn = 0;
-            file.breaks = 0;
-            file.there = false;
-          });
-          files.forEach(receive);
+          var first = known.map(function (f, at) { return fileAt(f.name, f.url, at === 0); });
+          // Somebody who was signed in the last time needs the whole app: it is counted, and fetched, from the beginning.
+          var later = neededTheApp() ? ofTheApp.map(function (name) { return fileAt(name, new win.URL(name, first[0].url).href, true); }) : [];
+          files = first.concat(later);
+          win.dartDeferredLibraryMultiLoader = fetchParts;
+          first.forEach(function (file) { want(file, function () { startWhenAllThere(first); }); });
+          later.forEach(function (file) { want(file, function () { if (file.refused) fail('refused'); }); });
         });
       };
     }
 
     retry.addEventListener('click', function () {
       if (state !== 'failed') return;
-      // Only a new page helps once the program runs, or where the server has
+      // Only a new page helps once the whole program runs, or where the server has
       // another build by now. What arrived whole is not fetched again.
-      if (started || failure !== 'silent' || !files.length) {
+      if ((started && !waits.length) || failure !== 'silent' || !files.length) {
         retry.disabled = true;
         win.location.reload();
         return;
@@ -417,7 +582,7 @@
       show();
     });
     // The line is back: nobody has to press anything.
-    win.addEventListener('online', function () { if (state === 'failed' && failure === 'silent' && !started) again(); });
+    win.addEventListener('online', function () { if (state === 'failed' && failure === 'silent') again(); });
     win.addEventListener('flutter-first-frame', done);
 
     // A script of the start that cannot be fetched: its error does not bubble,
@@ -445,10 +610,12 @@
     }, true);
 
     // The program's own scripts, letters and lists count as well: they arrive
-    // after Flutter's loader was let go.
+    // after Flutter's loader was let go. While the program waits for a part of
+    // itself only the bytes of that part count: a request that failed is told
+    // here too, and the app has others under way.
     if (win.PerformanceObserver) {
       try {
-        new win.PerformanceObserver(function () { if (started || !files.length) arrived(); }).observe({ type: 'resource' });
+        new win.PerformanceObserver(function () { if ((started && !waits.length) || !files.length) arrived(); }).observe({ type: 'resource' });
       } catch (e) { /* an old browser: the seconds without a byte count alone */ }
     }
     return { state: function () { return state; }, follow: follow };

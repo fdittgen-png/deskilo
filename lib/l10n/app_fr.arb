@@ -18219,6 +18219,8 @@
   "lateDepositSettled": "Noté",
   "lateDepositsIntro": "Ces rendez-vous n’ont pas été maintenus : l’argent reste un crédit du client jusqu’à ce que vous indiquiez s’il a été remboursé ou s’il est gardé en crédit.",
   "lateDepositsTitle": "Acomptes payés après la fin de leur réservation",
+  "laterPartLoading": "Chargement de cette partie de DesKilo…",
+  "laterPartShare": "Chargement de cette partie de DesKilo… {percent} %",
   "leaseActivate": "Activer le bail",
   "leaseAdd": "Ajouter un bail",
   "@leaseAdd": {

@@ -118,47 +118,74 @@ test('the loader is given whole addresses under the base of the page', () => wit
   assert.equal(settings(dir, 'http://127.0.0.1:8080/').assetBase, `http://127.0.0.1:8080/b/${sha}/`);
 }));
 
-test('the start file says how large the files of the start are, unpacked, before the loader begins', () =>
-  withBuild({'canvaskit/chromium/canvaskit.js': 'small engine', 'canvaskit/chromium/canvaskit.wasm': 'small'}, (dir) => {
-    assert.equal(run(dir).status, 0);
-    let sizes;
-    const flutter = {loader: {load: () => { sizes = flutter.deskiloSizes; }}};
-    vm.runInNewContext(readFileSync(join(dir, 'flutter_bootstrap.js'), 'utf8'),
-      {_flutter: flutter, document: {baseURI: 'https://example.org/'}, URL});
-    assert.deepEqual({...sizes}, {
-      'main.dart.js': 3, 'canvaskit/canvaskit.js': 6, 'canvaskit/canvaskit.wasm': 12,
-      'canvaskit/chromium/canvaskit.js': 12, 'canvaskit/chromium/canvaskit.wasm': 5,
-    });
-  }));
+/// How dart2js lists the later parts of a program.
+const parts = 'deferredLibraryParts:{runtime:[0],whole:[1,0],screen:[2]},' +
+  'deferredPartUris:["main.dart.js_1.part.js","main.dart.js_3.part.js","main.dart.js_12.part.js"],';
 
-/// What the build of this repository has beside the plain one: a start file that waits for what arrives, and a policy.
+/// What the build of this repository has beside the plain one: a start file that waits for what arrives, a policy, and
+/// the whole app as a later part.
 const counting = {
   'flutter_bootstrap.js': bootstrap.replace('_flutter.loader.load();', 'window.deskiloBootStatus?.page?.follow(_flutter);\n_flutter.loader.load();'),
   'index.html': `<base href="/deskilo/"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'">`,
+  'main.dart.js': parts,
+  'main.dart.js_3.part.js': 'the app',
 };
 
-test('the program also lies there in packed pieces that make it whole, and the page may run just this text', () => {
-  const program = 'x'.repeat(1 << 20) + 'y'.repeat((1 << 20) + 7);
-  withBuild({...counting, 'main.dart.js': program}, (dir) => {
+/// What the start file of [dir] says of the build before the loader begins.
+function known(dir) {
+  let said;
+  const flutter = {loader: {load: () => { said = JSON.parse(JSON.stringify(flutter)); }}};
+  vm.runInNewContext(readFileSync(join(dir, 'flutter_bootstrap.js'), 'utf8'),
+    {window: {}, _flutter: flutter, document: {baseURI: 'https://example.org/'}, URL});
+  return said;
+}
+
+test('the start file says how large the files are, unpacked, and which of them hold the whole app', () =>
+  withBuild({...counting, 'canvaskit/chromium/canvaskit.js': 'small engine', 'canvaskit/chromium/canvaskit.wasm': 'small'}, (dir) => {
     const r = run(dir);
     assert.equal(r.status, 0, r.stderr);
-    const pieces = join(dir, 'b', sha, 'main.dart.js.pieces');
-    assert.deepEqual(readdirSync(pieces).sort(), ['0.bin', '1.bin', '2.bin']);
-    assert.equal([0, 1, 2].map((n) => gunzipSync(readFileSync(join(pieces, `${n}.bin`))).toString()).join('') === program, true);
-    assert.match(readFileSync(join(dir, 'flutter_bootstrap.js'), 'utf8'), /_flutter\.deskiloPiece = 1048576;/);
-    const sum = createHash('sha256').update(program).digest('base64');
-    assert.ok(readFileSync(join(dir, 'index.html'), 'utf8').includes(`script-src 'self' 'wasm-unsafe-eval' 'sha256-${sum}'; style-src 'self'`));
+    assert.deepEqual(known(dir).deskiloSizes, {
+      'main.dart.js': parts.length, 'main.dart.js_1.part.js': 4, 'main.dart.js_12.part.js': 4, 'main.dart.js_3.part.js': 7,
+      'canvaskit/canvaskit.js': 6, 'canvaskit/canvaskit.wasm': 12,
+      'canvaskit/chromium/canvaskit.js': 12, 'canvaskit/chromium/canvaskit.wasm': 5,
+    });
+    assert.deepEqual(known(dir).deskiloApp, ['main.dart.js_3.part.js', 'main.dart.js_1.part.js']);
+  }));
+
+test('a large file of the program also lies there in packed pieces that make it whole, and the page may run just these texts', () => {
+  const mb = 1 << 20;
+  const program = parts + 'x'.repeat(mb) + 'y'.repeat(mb);
+  const app = 'z'.repeat(mb + 1);
+  withBuild({...counting, 'main.dart.js': program, 'main.dart.js_3.part.js': app, 'main.dart.js_1.part.js': 'w'.repeat(mb), 'main.dart.js.map': 'm'.repeat(2 * mb)}, (dir) => {
+    const r = run(dir);
+    assert.equal(r.status, 0, r.stderr);
+    const folder = join(dir, 'b', sha);
+    assert.deepEqual(readdirSync(folder).filter((name) => name.endsWith('.pieces')).sort(), ['main.dart.js.pieces', 'main.dart.js_3.part.js.pieces']);
+    for (const [name, text, count] of [['main.dart.js', program, 3], ['main.dart.js_3.part.js', app, 2]]) {
+      const pieces = join(folder, `${name}.pieces`);
+      assert.equal(readdirSync(pieces).length, count);
+      const whole = Array.from({length: count}, (_, n) => gunzipSync(readFileSync(join(pieces, `${n}.bin`))).toString()).join('');
+      assert.equal(whole === text, true, name);
+    }
+    assert.equal(known(dir).deskiloPiece, mb);
+    const sum = (text) => `'sha256-${createHash('sha256').update(text).digest('base64')}'`;
+    assert.ok(readFileSync(join(dir, 'index.html'), 'utf8').includes(`script-src 'self' 'wasm-unsafe-eval' ${sum(program)} ${sum(app)}; style-src 'self'`));
   });
 });
 
-test('a build of an earlier commit gets no pieces and keeps its page', () => withBuild({}, (dir) => {
+test('a build of an earlier commit gets no pieces and keeps its page', () => withBuild({'main.dart.js': 'x'.repeat(2 << 20)}, (dir) => {
   assert.equal(run(dir).status, 0);
   assert.equal(existsSync(join(dir, 'b', sha, 'main.dart.js.pieces')), false);
-  assert.match(readFileSync(join(dir, 'flutter_bootstrap.js'), 'utf8'), /_flutter\.deskiloPiece = 0;/);
+  assert.equal(known(dir).deskiloPiece, undefined);
 }));
 
 test('it stops when the page does not say which scripts it runs', () => {
   stops({...counting, 'index.html': plain['index.html']}, /script-src 'self' 'wasm-unsafe-eval' exactly once in index\.html/);
+});
+
+test('it stops when the program does not list the whole app as a later part', () => {
+  stops({...counting, 'main.dart.js': 'app'}, /parts of the library whole/);
+  stops({...counting, 'main.dart.js': parts.replace('whole:', 'other:')}, /lib\/app\/whole_app_gate\.dart/);
 });
 
 test('it stops when the call of the loader is not there exactly once', () => {

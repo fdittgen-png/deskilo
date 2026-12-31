@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/demo/demo_link.dart';
 import '../../core/demo/presentation/demo_entry_screen.dart';
+import '../../core/demo/presentation/demo_entry_sheet.dart';
 import '../../features/auth/presentation/screens/auth_screen.dart';
 import '../../features/auth/presentation/screens/linked_accounts_screen.dart';
 import '../route_env.dart';
@@ -17,7 +18,7 @@ List<RouteBase> authRoutes(RouteEnv env) {
   return [
     // `/auth?demo=1&...` is redirected to `/demo` by the route policy, so
     // this screen is only ever the sign-in.
-    GoRoute(path: '/auth', builder: (_, s) => const AuthScreen()),
+    GoRoute(path: '/auth', builder: (_, s) => const AuthScreen(demoEntry: DemoEntryButton())),
     // #3235 — the demo's neutral public entry, signed in or not.
     GoRoute(
       path: '/demo',

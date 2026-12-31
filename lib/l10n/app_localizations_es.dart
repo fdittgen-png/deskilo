@@ -35584,6 +35584,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get lateDepositsTitle => 'Anticipos pagados tras terminar su reserva';
 
   @override
+  String get laterPartLoading => 'Cargando esta parte de DesKilo…';
+
+  @override
+  String laterPartShare(int percent) {
+    return 'Cargando esta parte de DesKilo… $percent %';
+  }
+
+  @override
   String get leaseActivate => 'Activar el contrato';
 
   @override

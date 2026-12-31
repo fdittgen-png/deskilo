@@ -848,7 +848,7 @@ Run the lint folder yourself: `flutter test test/lint`. Rules of the road: [Impl
 | `definer_event_readers` | every server function that reads events, bookings or places follows their reading rules or is listed with what it returns |
 | `demo_deferred_seam` | the Demo's code and seed data are a deferred library on the web |
 | `demo_fakes_ratchet` | a Demo fake finds a row by id with `DemoTable.indexOfId` / `byId` and replays a request with `Replay` |
-| `demo_seams` | The Demo runs in its own root container (DemoWorkspace), so a seam the app wires in main.dart reaches no Demo screen unless the Demo wires it too |
+| `demo_seams` | The Demo runs in its own root container (DemoWorkspace), so a seam the app wires in whole_app.dart reaches no Demo screen unless the Demo wires it too |
 | `demo_session_reads` | the Demo's session provider lives above the Demo's own container and builds the whole Demo dataset wherever it is first read |
 | `desk_entry_ratchet` | A date is typed or picked, and an amount accepts only an amount |
 | `desk_measure_guarded` | a route measured for the desk (any measure but `framed`) is a page someone has looked at on the desk |

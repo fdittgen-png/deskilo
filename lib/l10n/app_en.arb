@@ -47122,6 +47122,19 @@
   "@lateDepositsTitle": {
     "description": "#3637 the card of deposits paid after their hold ended"
   },
+  "laterPartLoading": "Loading this part of DesKilo…",
+  "@laterPartLoading": {
+    "description": "#5830 A part of the web app that is fetched when it is opened: it is on its way."
+  },
+  "laterPartShare": "Loading this part of DesKilo… {percent}%",
+  "@laterPartShare": {
+    "description": "#5830 The same, with how much of it has arrived.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "leaseActivate": "Activate lease",
   "@leaseActivate": {
     "description": "Recording and showing a premises lease: \"Activate lease\""
