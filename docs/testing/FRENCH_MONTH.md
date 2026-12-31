@@ -192,6 +192,16 @@ saves it; the walk reads it again and keeps it with the run (`browser-walk-trace
 The bank's account in the file is not the balance of the bank: three movements are set aside, and the 2.57 the provider kept of F7
 and F8 are missing as a cost. These lines are the accountant's work at the end of the month.
 
+Three differences between the paper and the books stay open, each with an issue of its own to be done before the real month:
+
+| What | On paper | In the books | Issue |
+|---|---|---|---|
+| The supplier's credit B3c, for the price alone | 5.00 before VAT, no goods | the same amount, as 0.385 of a book taken back | #5844 |
+| Own money put in on 1 February | 5,000.00 on the bank account | nothing | #5845 |
+| Fees of the payment provider | 5.16 | 2.59; the 2.57 of F7 and F8 are missing | #5846 |
+
+The 45.00 of M. Lambert are no difference: nobody knows yet what they are, on paper either.
+
 **Open, for a person:** the tax office's own program, "Test Compta Demat", has not read the file. Take the file named
 `…FEC20271231.txt` out of the run and have that program check it. The two checks here do not replace it.
 
@@ -213,8 +223,7 @@ What was found on the way:
 - Own money put in has no end of its own at the bank: it is set aside as Privé, which books nothing.
 - The walk has no way to read a PDF. F1 and A1 are compared with the words of the page: number, amounts before VAT, VAT and total, for
   F1 the day as well. Whether the printed papers carry the VAT number, the rate and, on A1, the number of F2 is for a person to look at.
-- The comparison of a bill with its order says "10 piece" in the French app, where other pages say "10 pièces"
-  (`lib/features/money/presentation/widgets/purchase_line_match_section.dart`, line 119: the code of the unit and not its word).
+- The comparison of a bill with its order showed the code of the unit, "10 piece". It says "10 pièces" now, as the other pages do.
 
 ## Questions for the accountant
 

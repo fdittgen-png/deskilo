@@ -12,7 +12,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/features/enabled_feature_keys.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
-import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -115,9 +114,10 @@ class PurchaseLineMatchView extends StatelessWidget {
     LineMatchSkip.unit => l10n.purchaseMatchSkipUnit,
   };
 
-  Widget _line(AppLocalizations l10n, MoneyFormat money, LineComparison c) {
-    final unit = c.line.unit.isEmpty ? '' : ' ${c.line.unit}';
-    String measured(ExactQuantity x) => '${x.text}$unit';
+  /// One compared line: its quantities with the word of their unit, and what differs from the order.
+  Widget _line(AppLocalizations l10n, AppFormat format, LineComparison c) {
+    final money = format.moneyIn(currency);
+    String measured(ExactQuantity x) => purchaseQuantityInUnit(l10n, format, x, c.line.unit);
     final no = c.line.lineNo;
     return ListTile(
       key: ValueKey('purchase-match-line-$no'),
@@ -178,7 +178,8 @@ class PurchaseLineMatchView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final money = appFormatOf(context).moneyIn(currency);
+    final format = appFormatOf(context);
+    final money = format.moneyIn(currency);
     final c = view.comparison;
     return Column(
       key: const ValueKey('purchase-line-match'),
@@ -189,7 +190,7 @@ class PurchaseLineMatchView extends StatelessWidget {
         if (c.whole case final why?)
           Text(l10n.purchaseMatchWhole(_reason(l10n, why)), key: ValueKey('purchase-match-skip-${why.name}'))
         else ...[
-          for (final l in c.lines) _line(l10n, money, l),
+          for (final l in c.lines) _line(l10n, format, l),
           for (final (i, s) in c.notCompared.indexed)
             Text(
               l10n.purchaseMatchNotCompared(s.line.description, _reason(l10n, s.why)),
