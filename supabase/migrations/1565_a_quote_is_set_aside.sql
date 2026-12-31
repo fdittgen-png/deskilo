@@ -154,4 +154,9 @@ begin
 end
 $patch$;
 
+-- what becomes of the new column when two records of one person are joined
+insert into public.member_column_decisions (table_name, column_name, decision, new_row_when, reason) values
+('customer_quotes', 'set_aside_by_member_id', 'stays', null, 'says who did it, not whose it is');
+select public.member_column_guards_set();
+
 select public.set_deskilo_schema_version(1565);
