@@ -206,6 +206,42 @@ void main() {
     expect((germany.countedOnConfirmed, germany.betweenRules.length), (true, 0));
   });
 
+  test('money that came in under the old rule is named once with the goods, and nothing is lost (pgTAP 1564)', () async {
+    final lille = french(null, [
+      dueInvoice('F3401', DateTime(2026, 1, 5), [
+        dueLine('goods', 3000, 0, '2025-12-20'),
+        dueLine('goods', 500, 0, '2026-01-04'),
+        service(1000),
+      ]),
+      dueInvoice('F3402', DateTime(2026, 1, 6), [service(600)], legal: byInvoices),
+      dueInvoice('F3403', DateTime(2026, 1, 7), [service(700)]),
+      dueInvoice('F3404', DateTime(2027, 1, 2), [service(800)]),
+    ])
+      ..pay('F3401', [(DateTime(2025, 12, 28), 1500), (DateTime(2026, 1, 8), 3000)])
+      ..pay('F3402', [(DateTime(2025, 12, 28), 600)])
+      ..pay('F3404', [(DateTime(2026, 12, 20), 800)]);
+    // confirmed in December, while no payment says when
+    lille.money.invoiceMatchesStore['F3403'] = InvoiceMatch(
+      invoiceId: 'F3403', paidCents: 700, resolution: 'exact', matchedAt: DateTime(2025, 12, 30),
+    );
+    final year = await lille.answer(2026, country: 'FR');
+    expect(year.betweenRules, [
+      (number: 'F3401', currency: 'EUR', amountMinor: 3333),
+      (number: 'F3403', currency: 'EUR', amountMinor: 700),
+    ]);
+    expect(year.turnoverMinor + year.betweenRulesMinor, 4500 + 600 + 700 + 800);
+    expect((year.turnoverMinor, year.unpaidMinor), (2567, 0));
+    expect((await lille.answer(2027, country: 'FR')).betweenRules, isEmpty);
+
+    final bonn = _Books()
+      ..issue('F3501', DateTime(2025, 1, 5), goods: 600, services: [400])
+      ..pay('F3501', [(DateTime(2024, 12, 20), 400), (DateTime(2025, 1, 10), 600)]);
+    final turn = await bonn.answer(2025);
+    expect(turn.turnoverMinor, 600);
+    expect(turn.betweenRules, [(number: 'F3501', currency: 'EUR', amountMinor: 400)]);
+    expect((await bonn.answer(2026)).betweenRules, isEmpty);
+  });
+
   test('a limit passed by what was invoiced is not passed before the money is there', () async {
     final books = _Books()..issue('F1', DateTime(2026, 3), services: [2600000]);
     final open = await books.answer(2026);

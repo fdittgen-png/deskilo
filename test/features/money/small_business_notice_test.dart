@@ -200,11 +200,11 @@ void main() {
         'Paid, but nobody recorded the day: R-7 (€400.00). These amounts are not in your turnover of ${kTestNow.year}.');
   });
 
-  testWidgets('goods between two rules are named without a limit that is near, in the year after too', (tester) async {
+  testWidgets('what falls between two rules is named without a limit that is near, in the year after too', (tester) async {
     const between = ValueKey('small-business-between-rules');
     const goods = (number: 'F-12', currency: 'EUR', amountMinor: 30000);
-    const one = 'These goods count in no year, because the rule changed between the year of their delivery and the year of their invoice: '
-        'F-12 (€300.00). Ask your accountant in which year they belong.';
+    const one = 'These amounts count in no year, because the rule changed between the two years: F-12 (€300.00). '
+        'The goods were delivered, or the money came in, before the year of the invoice. Ask your accountant in which year they belong.';
     for (final year in [kTestNow.year, kTestNow.year - 1]) {
       await pump(tester, reader: _Server(running: [])..between = {year: const [goods]});
       expect(said(tester, between), one);
@@ -214,7 +214,7 @@ void main() {
     await pump(tester, reader: _Server(running: [])
       ..confirmed = false
       ..between = {kTestNow.year: const [goods, goods, goods, goods, goods]});
-    expect(said(tester, between), allOf(contains('F-12 (€300.00) and 2 more, €1,500.00 together. Ask'), endsWith(unconfirmed)));
+    expect(said(tester, between), allOf(contains('F-12 (€300.00) and 2 more, €1,500.00 together. The goods'), endsWith(unconfirmed)));
     await tester.pumpWidget(const SizedBox());
     await pump(tester, reader: _Server(running: []));
     expect(find.byKey(between), findsNothing);

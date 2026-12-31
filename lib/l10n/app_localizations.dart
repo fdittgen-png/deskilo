@@ -106624,10 +106624,10 @@ abstract class AppLocalizations {
   /// **'Addresses, the levels at each, and who calls which home'**
   String get sitesSubtitle;
 
-  /// Names the invoices with goods that count in no year for the limit: up to three with the amount of these goods before VAT, how many more there are, and the sum of all of them when there is more than one
+  /// Names the invoices of which a part counts in no year for the limit: up to three with that part before VAT, how many more there are, and the sum of all of them when there is more than one
   ///
   /// In en, this message translates to:
-  /// **'These goods count in no year, because the rule changed between the year of their delivery and the year of their invoice: {documents}{more, plural, =0{} one{ and 1 more} other{ and {more} more}}{count, plural, =0{} one{} other{, {total} together}}. Ask your accountant in which year they belong.'**
+  /// **'These amounts count in no year, because the rule changed between the two years: {documents}{more, plural, =0{} one{ and 1 more} other{ and {more} more}}{count, plural, =0{} one{} other{, {total} together}}. The goods were delivered, or the money came in, before the year of the invoice. Ask your accountant in which year they belong.'**
   String smallBusinessBetweenRules(
     String documents,
     int more,

@@ -72,8 +72,10 @@ AS $function$
               || (select jsonb_build_object(
                     'counts_on_confirmed', exists (select 1 from public.tax_reference t where t.domain = 'tax_point' and t.key = 'small_business' and t.country = ws.country
                                                      and t.valid_from <= ws.on_day and (t.valid_to is null or t.valid_to > ws.on_day) and t.confirmed),
-                    'between_rules', coalesce(jsonb_agg(jsonb_build_object('number', s.number, 'day', s.day, 'amount_minor', s.goods + s.services) order by s.n), '[]'::jsonb),
-                    'between_rules_minor', coalesce(sum(s.goods + s.services), 0))
-                    from sold s where s.state = 'between') end
+                    'between_rules', coalesce(jsonb_agg(jsonb_build_object('number', b.number, 'day', b.day, 'amount_minor', b.missing) order by b.n), '[]'::jsonb),
+                    'between_rules_minor', coalesce(sum(b.missing), 0))
+                    -- an invoice stands once, with its goods and its money together
+                    from (select s.number, s.day, min(s.n) as n, sum(s.goods + s.services) as missing from sold s where s.state = 'between'
+                           group by s.sold_at, s.number, s.day having sum(s.goods + s.services) <> 0) b) end
     from ws cross join rule cross join sums;
 $function$

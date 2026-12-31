@@ -68,7 +68,8 @@ class PaidInvoices {
 
   /// Reads [books] for [year] of a business that keeps its books in [currency], on its days by [dayOf]. Where the day of the VAT
   /// counts, goods count on their delivery and an invoice due when it is issued on that day, as the return has them.
-  /// [countedBefore] is the rule of the year before: goods delivered under one by the day of issue can be in neither year.
+  /// [countedBefore] is the rule of the year before: what was delivered or paid under one by the day of issue can be in neither
+  /// year.
   factory PaidInvoices.of(
     InvoicesWithMoney books, {
     required int year,
@@ -120,7 +121,16 @@ class _Reading {
 
   final sold = <SoldDocument>[];
   final undated = <_Named>[];
-  final betweenRules = <_Named>[];
+
+  /// What no year counts of each invoice, net.
+  final _between = Map<Invoice, int>.identity();
+
+  /// The invoices with something in [_between], each once with all that is missing of it.
+  List<_Named> get betweenRules => [
+    for (final MapEntry(key: i, value: net) in _between.entries)
+      if (net != 0) (at: i.issuedAt, document: (number: i.number, currency: i.currency, amountMinor: net)),
+  ];
+
   int unpaidMinor = 0;
   int unpaidCount = 0;
 
@@ -133,6 +143,7 @@ class _Reading {
     for (final p in money.parts) {
       sold.add(money.part(from: p.from, to: p.to, at: p.at, day: dayOf(p.at)));
     }
+    if (_losesBefore(i, issued)) _addBetween(i, _paidBefore(i, money).map((d) => d.goods + d.services));
     if (i.currency.toUpperCase() == currency.toUpperCase()) {
       if (issued.year <= year) _addOpen(i, money, issued);
     } else if (money.dated < money.size) {
@@ -147,7 +158,12 @@ class _Reading {
     for (final g in goods) {
       sold.add(_document(i, soldSplitOfLines([g.line]), at: g.on, day: g.on));
     }
-    if (turned && issued.year == year && i.currency.toUpperCase() == currency.toUpperCase()) _addBetween(i, goods);
+    if (_losesBefore(i, issued)) {
+      _addBetween(i, [
+        for (final g in goods)
+          if (g.on.year < year) g.line.authoritativeNetCents,
+      ]);
+    }
     if (goods.isNotEmpty && goods.length == i.lines.length) return null;
     final rest = _RestOf(i, [for (final g in goods) g.line]);
     if (books.dueBy(i) == VatTaxPointRule.receipt) return rest;
@@ -155,13 +171,21 @@ class _Reading {
     return null;
   }
 
-  /// Names those of the [goods] of [i], an invoice of this year, that were delivered before it: the old rule asked for the
-  /// day of the invoice, this one asks for the day of delivery.
-  void _addBetween(Invoice i, List<({InvoiceLine line, DateTime on})> goods) {
-    final net = goods.where((g) => g.on.year < year).fold(0, (sum, g) => sum + g.line.authoritativeNetCents);
-    if (net == 0) return;
-    betweenRules.add((at: i.issuedAt, document: (number: i.number, currency: i.currency, amountMinor: net)));
-  }
+  /// Whether what was delivered or paid before [year] of [i], issued on [issued], is in no year: the old rule asked for the day
+  /// of the invoice, which is of this year, and this one asks for a day before it.
+  bool _losesBefore(Invoice i, DateTime issued) =>
+      turned && issued.year == year && i.currency.toUpperCase() == currency.toUpperCase();
+
+  /// Adds the [nets] to what is missing of [i].
+  void _addBetween(Invoice i, Iterable<int> nets) => _between[i] = nets.fold(_between[i] ?? 0, (sum, net) => sum + net);
+
+  /// The [money] of [i] that came in before [year], also where only the day of its confirmation is known.
+  Iterable<SoldDocument> _paidBefore(Invoice i, _MoneyOf money) => [
+    for (final p in money.parts)
+      if (dayOf(p.at).year < year) money.part(from: p.from, to: p.to, at: p.at, day: dayOf(p.at)),
+    if (money.undated > 0 && dayOf(money.latest!).year < year)
+      money.part(from: money.dated, to: money.dated + money.undated, at: i.issuedAt, day: dayOf(money.latest!)),
+  ];
 
   /// Says what of [i] came in on a day nobody recorded, and what is open at the end of the year.
   void _addOpen(Invoice i, _MoneyOf money, DateTime issued) {

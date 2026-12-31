@@ -70115,7 +70115,7 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '',
       zero: '',
     );
-    return 'These goods count in no year, because the rule changed between the year of their delivery and the year of their invoice: $documents$_temp0$_temp1. Ask your accountant in which year they belong.';
+    return 'These amounts count in no year, because the rule changed between the two years: $documents$_temp0$_temp1. The goods were delivered, or the money came in, before the year of the invoice. Ask your accountant in which year they belong.';
   }
 
   @override

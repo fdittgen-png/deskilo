@@ -70618,7 +70618,7 @@ class AppLocalizationsEs extends AppLocalizations {
       one: '',
       zero: '',
     );
-    return 'Estos bienes no cuentan en ningún año, porque la regla cambió entre el año de su entrega y el de su factura: $documents$_temp0$_temp1. Pregunte a su asesor fiscal a qué año pertenecen.';
+    return 'Estos importes no cuentan en ningún año, porque la regla cambió entre los dos años: $documents$_temp0$_temp1. Los bienes se entregaron, o el dinero llegó, antes del año de la factura. Pregunte a su asesor fiscal a qué año pertenecen.';
   }
 
   @override

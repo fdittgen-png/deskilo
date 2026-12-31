@@ -70819,7 +70819,7 @@ class AppLocalizationsDe extends AppLocalizations {
       one: '',
       zero: '',
     );
-    return 'Diese Waren zählen in keinem Jahr, weil sich die Regel zwischen dem Jahr ihrer Lieferung und dem Jahr ihrer Rechnung geändert hat: $documents$_temp0$_temp1. Fragen Sie Ihre Steuerberatung, in welches Jahr sie gehören.';
+    return 'Diese Beträge zählen in keinem Jahr, weil sich die Regel zwischen den beiden Jahren geändert hat: $documents$_temp0$_temp1. Die Waren wurden vor dem Jahr der Rechnung geliefert, oder das Geld ging vorher ein. Fragen Sie Ihre Steuerberatung, in welches Jahr sie gehören.';
   }
 
   @override

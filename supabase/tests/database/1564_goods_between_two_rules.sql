@@ -1,8 +1,9 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- Goods that no year counts for the limit for small businesses: delivered under a rule that asks for the day of the invoice, and invoiced in
--- the first year of a rule that asks for the day of delivery. Lyon sells goods and services, Nice inside the Union; Bremen and Graz have no such turn.
+-- What no year counts for the limit for small businesses: goods delivered, or money that came in, under a rule that asks for the day of the
+-- invoice, for an invoice of the first year of a rule that asks for the day of delivery or of payment. Lyon sells goods and services, Nice inside
+-- the Union, Lille and Bonn are paid before they invoice; Bremen looks at a year without a turn, Graz has no rule.
 begin;
-select plan(16);
+select plan(24);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid $$;
@@ -10,9 +11,9 @@ insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_co
 values (pg_temp.u(1),'00000000-0000-0000-0000-000000000000','authenticated','authenticated','1@paidlimit.test','',now(),now(),now());
 insert into public.workspaces(id,name,country_code,currency_code,timezone,created_by,environment,vat_regime,feature_flags,invoice_legal)
 select pg_temp.u(n), name, country, 'EUR', 'Europe/Paris', pg_temp.u(1), 'prod', 'exempt', '{"moneyTab":true,"services":true,"invoicing":true}', '{}'::jsonb
-  from (values (121, 'Lyon', 'FR'), (122, 'Bremen', 'DE'), (123, 'Graz', 'AT'), (124, 'Nice', 'FR')) w(n, name, country);
+  from (values (121, 'Lyon', 'FR'), (122, 'Bremen', 'DE'), (123, 'Graz', 'AT'), (124, 'Nice', 'FR'), (125, 'Lille', 'FR'), (126, 'Bonn', 'DE')) w(n, name, country);
 insert into public.members(id,workspace_id,user_id,is_owner,is_admin,status)
-select pg_temp.u(100 + n), pg_temp.u(n), pg_temp.u(1), true, true, 'active' from generate_series(121, 124) n;
+select pg_temp.u(100 + n), pg_temp.u(n), pg_temp.u(1), true, true, 'active' from generate_series(121, 126) n;
 select set_config('request.jwt.claims', json_build_object('sub', pg_temp.u(1), 'role', 'authenticated')::text, true);
 
 -- an invoice: each line is [cents, commercial facts, category of its VAT]; [p_says] is what it states of its VAT, 'payment' with goods at their delivery;
@@ -68,6 +69,26 @@ select pg_temp.invoice(121, 3008, '2027-01-04 10:00+01', '[[40, {"supply": "good
 select is(pg_temp.between(121, 2027), '- = 0', 'a later turn of the year has one rule on both sides, so nothing falls between');
 select pg_temp.invoice(124, 3101, '2026-01-20 10:00+01', '[[900, {"supply": "goods", "tax_facts": {"free_of_vat": {"day": "2025-12-15"}}}, "K"], [800, {"supply": "goods", "tax_facts": {"free_of_vat": {"day": "2026-01-15"}}}, "K"]]', 'invoice');
 select is(pg_temp.between(124), 'F3101 900 = 900', 'goods sold inside the Union have their own day, also where the invoice is due when it is issued');
+
+-- ── money that came in before the invoice ────────────────────────────────
+select pg_temp.invoice(125, 3401, '2026-01-05 10:00+01', '[[3000, {"supply": "goods", "tax_facts": {"tax_point": "2025-12-20"}}], [500, {"supply": "goods", "tax_facts": {"tax_point": "2026-01-04"}}], [1000, {"supply": "general", "sells": "service"}]]');
+select pg_temp.paid(125, 3401, '[["2025-12-28 10:00+01", 1500], ["2026-01-08 10:00+01", 3000]]');
+select is(pg_temp.between(125), 'F3401 3333 = 3333', 'an invoice stands once, with its goods of December and the third of the service that was paid in December');
+select is(pg_temp.sums(125, 2025) || ' | ' || pg_temp.sums(125), '0 0 0 open | 1167 500 667 open 0 0', 'the year has the rest');
+select is((pg_temp.answer(125)->>'turnover_minor')::int + (pg_temp.answer(125)->>'between_rules_minor')::int, 4500, 'what counts and what is named come to the net of the invoice');
+select pg_temp.invoice(125, 3402, '2026-01-06 10:00+01', '[[600, {"supply": "general", "sells": "service"}]]', 'invoice');
+select pg_temp.paid(125, 3402, '[["2025-12-28 10:00+01", 600]]');
+select is(pg_temp.between(125) || ' | ' || pg_temp.sums(125), 'F3401 3333 = 3333 | 1767 500 1267 open 0 0', 'an invoice that is due when it is issued loses nothing');
+select pg_temp.invoice(125, 3403, '2026-01-07 10:00+01', '[[700, {"supply": "general", "sells": "service"}]]');
+select pg_temp.paid(125, 3403, '[["2025-12-30 10:00+01", 0]]', 700);
+select is(pg_temp.between(125) || ' | ' || pg_temp.sums(125), 'F3401 3333, F3403 700 = 4033 | 1767 500 1267 open 0 0', 'money without a day that was confirmed before the year came in before it');
+select pg_temp.invoice(125, 3404, '2027-01-02 10:00+01', '[[800, {"supply": "general", "sells": "service"}]]');
+select pg_temp.paid(125, 3404, '[["2026-12-20 10:00+01", 800]]');
+select is(pg_temp.between(125, 2027) || ' | ' || pg_temp.sums(125), '- = 0 | 2567 500 2067 open 0 0', 'without a turn the money counts in the year it came in');
+select pg_temp.invoice(126, 3501, '2025-01-05 10:00+01', '[[600, {"supply": "goods"}], [400, {"supply": "general", "sells": "service"}]]');
+select pg_temp.paid(126, 3501, '[["2024-12-20 10:00+01", 400], ["2025-01-10 10:00+01", 600]]');
+select is(pg_temp.between(126, 2025) || ' | ' || pg_temp.sums(126, 2025), 'F3501 400 = 400 | 600 360 240 open 0 0', 'where a rule turns to the day of payment, the money of before is named');
+select is(pg_temp.between(126) || ' | ' || pg_temp.sums(126, 2024), '- = 0 | 0 0 0 open', 'in that year alone');
 
 -- ── whether the rule is confirmed ────────────────────────────────────────
 select is(pg_temp.answer(121)->'counts_on_confirmed', 'false'::jsonb, 'the rule of France is not confirmed');

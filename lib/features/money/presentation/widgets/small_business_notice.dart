@@ -122,7 +122,7 @@ class SmallBusinessNotice extends ConsumerWidget {
     ].join(', ');
   }
 
-  /// The goods that count in no year, of both years of [standing]: the turnover of the year before still decides about this one.
+  /// What counts in no year, of both years of [standing]: the turnover of the year before still decides about this one.
   String _betweenRulesText(BuildContext context, SmallBusinessStanding standing) {
     final l10n = context.l10n;
     final years = [standing.before, standing.running].where((y) => y.betweenRules.isNotEmpty);

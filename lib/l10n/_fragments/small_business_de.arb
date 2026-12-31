@@ -18,6 +18,6 @@
   "smallBusinessUnpaid": "Noch nicht bezahlt: {amount} aus {count, plural, one{1 Rechnung} other{{count} Rechnungen}}. Der Betrag zählt, sobald das Geld eingeht.",
   "smallBusinessToGiveBack": "Noch zurückzuzahlen: {amount}. Der Betrag wird abgezogen, sobald Sie ihn zurückzahlen.",
   "smallBusinessUndated": "Bezahlt, aber ohne festgehaltenen Zahlungstag: {documents}{more, plural, =0{} one{ und 1 weitere} other{ und {more} weitere}}. Diese Beträge fehlen in Ihrem Umsatz {year}.",
-  "smallBusinessBetweenRules": "Diese Waren zählen in keinem Jahr, weil sich die Regel zwischen dem Jahr ihrer Lieferung und dem Jahr ihrer Rechnung geändert hat: {documents}{more, plural, =0{} one{ und 1 weitere} other{ und {more} weitere}}{count, plural, =0{} one{} other{, zusammen {total}}}. Fragen Sie Ihre Steuerberatung, in welches Jahr sie gehören.",
+  "smallBusinessBetweenRules": "Diese Beträge zählen in keinem Jahr, weil sich die Regel zwischen den beiden Jahren geändert hat: {documents}{more, plural, =0{} one{ und 1 weitere} other{ und {more} weitere}}{count, plural, =0{} one{} other{, zusammen {total}}}. Die Waren wurden vor dem Jahr der Rechnung geliefert, oder das Geld ging vorher ein. Fragen Sie Ihre Steuerberatung, in welches Jahr sie gehören.",
   "smallBusinessRuleUnconfirmed": "{message} Diese Regel ist noch nicht von einer Steuerberatung bestätigt."
 }

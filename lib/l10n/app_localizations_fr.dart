@@ -70943,7 +70943,7 @@ class AppLocalizationsFr extends AppLocalizations {
       one: '',
       zero: '',
     );
-    return 'Ces biens ne comptent dans aucune année, car la règle a changé entre l’année de leur livraison et celle de leur facture : $documents$_temp0$_temp1. Demandez à votre comptable à quelle année ils appartiennent.';
+    return 'Ces montants ne comptent dans aucune année, car la règle a changé entre les deux années : $documents$_temp0$_temp1. Les biens ont été livrés, ou l’argent est arrivé, avant l’année de la facture. Demandez à votre comptable à quelle année ils appartiennent.';
   }
 
   @override

@@ -27,7 +27,7 @@ typedef SoldDocument = ({DateTime at, DateTime day, bool till, String kind, Stri
 typedef NotCountedDocument = ({String number, String currency, int amountMinor});
 
 /// What a year leaves out where an invoice counts when it is paid: the net still open at its end with the number of
-/// invoices, those that are paid while nobody recorded on which day, and goods that fall between two rules.
+/// invoices, those that are paid while nobody recorded on which day, and those of which a part falls between two rules.
 typedef OpenInvoices = ({int unpaidMinor, int unpaidCount, List<NotCountedDocument> undated, List<NotCountedDocument> betweenRules});
 
 /// One limit with what was sold against it.
@@ -114,8 +114,8 @@ class SmallBusinessTurnover {
   /// Whether a professional has confirmed the rule that says so.
   final bool countedOnConfirmed;
 
-  /// The invoices of this year with goods that no year counts: delivered under a rule that asked for the day of the invoice,
-  /// invoiced under this one, which asks for the day of delivery. Each has the net of these goods alone.
+  /// The invoices of this year of which a part counts in no year: goods delivered, or money that came in, under a rule that
+  /// asked for the day of the invoice, while this one asks for the day of delivery or of payment. Each has the net of that part.
   final List<NotCountedDocument> betweenRules;
 
   /// The sum of [betweenRules], in the currency of the business.

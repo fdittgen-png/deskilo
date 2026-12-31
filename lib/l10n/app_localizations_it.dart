@@ -70722,7 +70722,7 @@ class AppLocalizationsIt extends AppLocalizations {
       one: '',
       zero: '',
     );
-    return 'Questi beni non contano in nessun anno, perché la regola è cambiata tra l’anno della loro consegna e quello della loro fattura: $documents$_temp0$_temp1. Chieda al Suo commercialista a quale anno appartengono.';
+    return 'Questi importi non contano in nessun anno, perché la regola è cambiata tra i due anni: $documents$_temp0$_temp1. I beni sono stati consegnati, o il denaro è arrivato, prima dell’anno della fattura. Chieda al Suo commercialista a quale anno appartengono.';
   }
 
   @override
