@@ -213,7 +213,6 @@ void main() {
       await _openForm(tester);
       quotes.failNext = draft;
       await _submit(tester, 'No longer wanted');
-      // the question of askAboutUnfinishedInvoice
       expect(find.text(_en.quoteSetAsideDraftBody), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('quote-set-aside-draft-no')));
       await _settle(tester);
