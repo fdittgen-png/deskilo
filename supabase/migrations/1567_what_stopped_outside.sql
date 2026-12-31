@@ -273,4 +273,4 @@ revoke execute on function public.instance_settled_statuses_v1() from public, an
 grant execute on function public.instance_settled_statuses_v1() to authenticated;
 comment on function public.instance_settled_statuses_v1() is 'The refused status messages that operators settled, with note, name and time, for the operator; it names no person the messages are about.';
 
-select public.set_deskilo_schema_version(1566);
+select public.set_deskilo_schema_version(1567);

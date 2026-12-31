@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- What stopped halfway outside DesKilo (1566): who is told of it, from when on, until when; and a refused status message that the
+-- What stopped halfway outside DesKilo (1567): who is told of it, from when on, until when; and a refused status message that the
 -- operator sends again as it is. Rolled back.
 begin;
 select plan(47);
