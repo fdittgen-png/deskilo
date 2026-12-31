@@ -107,7 +107,8 @@ begin
   end if;
   update public.session_timetable_entries set revision = revision + 1 where id = e.id returning * into e;
 
-  v_result := public.session_generate(e.id, public.session_horizon(p_workspace_id), coalesce(p_booked, 'keep'));
+  v_result := public.session_generate(e.id, public.session_horizon(p_workspace_id), coalesce(p_booked, 'keep'),
+                                     case when v_kind = 'cancelled' then p_recurrence_date end);
   -- more places than before go to the people waiting first
   if coalesce(v_capacity, e.capacity) > s.capacity then
     while public.session_promote_first(p_workspace_id, s.id) is not null loop

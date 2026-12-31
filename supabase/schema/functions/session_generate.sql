@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.session_generate(p_entry_id uuid, p_until date, p_booked text DEFAULT 'keep'::text)
+CREATE OR REPLACE FUNCTION public.session_generate(p_entry_id uuid, p_until date, p_booked text DEFAULT 'keep'::text, p_by_hand date DEFAULT NULL::date)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -100,8 +100,9 @@ begin
         end if;
 
         if v_closed or x.kind = 'cancelled' then
-          -- a day closed after its class began closes the next one; a date called off by hand is called off
-          if s.state = 'scheduled' and s.starts_at <= v_now and x.kind is distinct from 'cancelled' then
+          -- a day closed after its class began closes the next one; only the act that calls this date off takes a begun class
+          if s.state = 'scheduled' and s.starts_at <= v_now
+             and (x.kind is distinct from 'cancelled' or p_by_hand is distinct from v_day) then
             v_begun := v_begun || jsonb_build_object('session_id', s.id, 'date', (s.starts_at at time zone v_zone)::date,
                                                      'starts_at', s.starts_at, 'reason', 'has_begun');
           elsif s.id is not null and s.state = 'scheduled' then

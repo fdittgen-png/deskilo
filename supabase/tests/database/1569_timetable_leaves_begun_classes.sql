@@ -5,7 +5,7 @@
 -- dates to come follow. A class still to come is not moved to an hour that is over, and none is made for one. The answer names each
 -- class that stays, and why. One date of its own is refused in both cases before anything is written. Rolled back.
 begin;
-select plan(59);
+select plan(63);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00001569' || lpad(n::text, 4, '0'))::uuid;
@@ -291,5 +291,12 @@ select is(pg_temp.publish(pg_temp.dated(705, pg_temp.d(), '{"kind": "cancelled"}
           pg_temp.id(705)::text, 'whoever plans can say in the evening that the class of this morning was not given');
 select is(pg_temp.class(705), 'cancelled exception 12.03. 08:30 T5 R5 12 1500 r1 cancelled/unpaid/given_back,cancelled/unpaid/given_back',
           'its two people get back what paid for it');
+-- called off by hand with its people kept, and the weekly class changed after that
+select is(pg_temp.publish(pg_temp.dated(703, pg_temp.d(), '{"kind": "cancelled"}', 'keep'))::jsonb -> 'called_off', '[]',
+          'called off with the booked ones kept, a class with people stays');
+insert into kept values ('after', pg_temp.publish(pg_temp.entry(703, '{"starts_local": "11:00"}', 'cancel')));
+select is(pg_temp.class(703), pg_temp.kept('class 3'), 'a later change of the timetable does not call it off');
+select is(pg_temp.begun(pg_temp.kept('after')), '703 2031-03-12 10:00 has_begun', 'and names it');
+select is(pg_temp.hour(703, pg_temp.d(1)), 'scheduled 19.03. 11:00', 'the dates to come follow');
 select * from finish();
 rollback;

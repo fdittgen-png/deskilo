@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
 -- apps: additive
--- (three functions restated or patched with their parameters unchanged; the answers gain one field, "begun")
+-- (three functions restated or patched; what an app calls keeps its parameters, the answers gain one field, "begun")
 --
 -- The timetable writes the classes to come.
 --
@@ -13,7 +13,8 @@
 --     when none was made), date, starts_at, and reason, "has_begun" or "hour_over". That none was made is said by the first run
 --     of a new entry only. Publishing a draft hands the list on, each class once and with its service_id.
 --   * One date of its own (session_exception_save): a class that has begun refuses it (DKO01 class_begun), and so does a date that
---     would come to an hour that is over (DKO01 hour_over), before anything is written. Calling a date off is judged by neither.
+--     would come to an hour that is over (DKO01 hour_over), before anything is written. Calling a date off is judged by neither: a class that has begun is called off by that one act
+--     (session_generate gets its date in p_by_hand), never by a change of the timetable or a run that follows.
 
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
 returns text language plpgsql as $f$
@@ -28,7 +29,8 @@ revoke execute on function pg_temp.anchor_replace(text, text, text) from public,
 -- Writes the sessions of a timetable entry up to a day, as the entry and its exceptions stand, and says what it did with
 -- each. A session that has begun stays as it is.
 -- restates 1394: 44 of 276 lines change
-CREATE OR REPLACE FUNCTION public.session_generate(p_entry_id uuid, p_until date, p_booked text DEFAULT 'keep'::text)
+drop function public.session_generate(uuid, date, text);
+CREATE OR REPLACE FUNCTION public.session_generate(p_entry_id uuid, p_until date, p_booked text DEFAULT 'keep'::text, p_by_hand date DEFAULT NULL::date)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -128,8 +130,9 @@ begin
         end if;
 
         if v_closed or x.kind = 'cancelled' then
-          -- a day closed after its class began closes the next one; a date called off by hand is called off
-          if s.state = 'scheduled' and s.starts_at <= v_now and x.kind is distinct from 'cancelled' then
+          -- a day closed after its class began closes the next one; only the act that calls this date off takes a begun class
+          if s.state = 'scheduled' and s.starts_at <= v_now
+             and (x.kind is distinct from 'cancelled' or p_by_hand is distinct from v_day) then
             v_begun := v_begun || jsonb_build_object('session_id', s.id, 'date', (s.starts_at at time zone v_zone)::date,
                                                      'starts_at', s.starts_at, 'reason', 'has_begun');
           elsif s.id is not null and s.state = 'scheduled' then
@@ -304,8 +307,8 @@ begin
                             'moved', to_jsonb(v_moved), 'called_off', to_jsonb(v_called_off), 'begun', v_begun);
 end;
 $function$;
-revoke execute on function public.session_generate(uuid, date, text) from public, anon, authenticated;
-comment on function public.session_generate(uuid, date, text) is 'Writes the sessions of a timetable entry up to a day, as the entry and its exceptions stand; one that has begun stays as it is';
+revoke execute on function public.session_generate(uuid, date, text, date) from public, anon, authenticated;
+comment on function public.session_generate(uuid, date, text, date) is 'Writes the sessions of a timetable entry up to a day, as the entry and its exceptions stand; one that has begun stays as it is, unless its date is being called off by hand';
 
 -- ── one date of its own ───────────────────────────────────────────────────────────────────────────────────────────────
 -- Changes, moves, calls off or puts back one date of an entry: asked first whether that date can still change.
@@ -331,6 +334,9 @@ $o$, $n$    raise exception 'the business is closed that day' using errcode = 'D
     end if;
   end if;
 $n$);
+  v_def := pg_temp.anchor_replace(v_def, $o$public.session_horizon(p_workspace_id), coalesce(p_booked, 'keep'));$o$,
+    $n$public.session_horizon(p_workspace_id), coalesce(p_booked, 'keep'),
+                                     case when v_kind = 'cancelled' then p_recurrence_date end);$n$);
   if v_def is null then
     raise exception 'an anchor of session_exception_save is not found exactly once' using errcode = 'P0001';
   end if;
