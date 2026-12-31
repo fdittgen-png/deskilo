@@ -2,7 +2,7 @@
 -- 1563: the price of a line of a purchase order may have the VAT in it. The line keeps the price as typed, its amount before VAT is the one
 -- an invoice line of that price has, and a supplier's bill of the same amount with VAT agrees with the order.
 begin;
-select plan(20);
+select plan(22);
 
 insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_confirmed_at,created_at,updated_at)
 select ('00000000-0000-4000-8000-0000058142'||suffix)::uuid,'00000000-0000-0000-0000-000000000000',
@@ -125,6 +125,16 @@ select is(pg_temp.bill((select j from o where name = 'old'), '{40800}', '{0}'), 
 select throws_ok($$ select pg_temp.lines(jsonb_build_array(pg_temp.line('Cup', 2, 17000, '{"price_gross": true}'))) $$, 'DKG11', null, 'a line without a rate has no VAT in its price');
 select is((select j #>> '{lines,0,net_cents}' from (select pg_temp.lines(jsonb_build_array(pg_temp.line('Cup', 2, 17000, '{}'))) j) x), '34000', 'a line without a rate is asked before VAT');
 select is((select count(*) from public.purchase_order_lines where price_gross and vat_rate_percent is null), 0::bigint, 'no line has VAT in its price without a rate');
+
+-- the export of the business, and its copy on the way to another server
+select ok((select exists (select from jsonb_array_elements(e -> 'rows') r, jsonb_array_elements_text(e -> 'columns') with ordinality c (name, at)
+    where c.name = 'price_gross' and r -> (c.at::int - 1) = 'true')
+  from jsonb_array_elements(pg_temp.as_user('a1', format('select public.export_workspace_records(%L)', pg_temp.u('b1')))) e where e ->> 'table' = 'purchase_order_lines'),
+  'the export of the business says which prices have the VAT in them');
+-- the copy and the move ask the catalogue for the columns of a table that travels, and leave out one the server works out itself
+select is((select jsonb_build_array(pg_catalog.format_type(a.atttypid, a.atttypmod), a.attnotnull, a.attgenerated <> '') from pg_catalog.pg_attribute a
+    where a.attrelid = 'public.purchase_order_lines'::regclass and a.attname = 'price_gross' and not a.attisdropped), '["boolean", true, false]'::jsonb,
+  'the copy and the move of a business take the choice along');
 
 select * from finish();
 rollback;
