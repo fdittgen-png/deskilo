@@ -559,6 +559,9 @@ are the binding.
 
 ## Disaster runbook
 
+**"A key got out", "somebody was in an account", "my computer is gone".** One page says what to do
+first, in five steps: [A key got out, or somebody got in](INCIDENT.md).
+
 **"Nobody can sign in."** Run the doctor. If it says the Site URL is
 `localhost`, that is the whole answer: `instance.dart auth --ref <ref>`.
 If it says accounts are stuck, they are people who tried and will not try
