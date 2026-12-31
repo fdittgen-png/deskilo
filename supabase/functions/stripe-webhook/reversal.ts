@@ -7,7 +7,8 @@
 //
 // The event names a payment intent, not the checkout session, so the session is
 // found with the key of a workspace whose OWN webhook secret signed the event
-// (as for a payout, payout.ts). Every such workspace is tried in turn (two may
+// (as for a payout, payout.ts): a secret and a key count together, from one
+// source. Every such workspace is tried in turn (two may
 // share one Stripe account), then the installation's own secret and key.
 //
 // With the same key the payment's refunds and disputes are read whole, whatever
@@ -19,6 +20,13 @@
 // Only "no such session" is acknowledged and recorded as nothing. A test-mode
 // event records nothing.
 //
+// A report is kept on a payment only by the access of the payment's own business:
+// it signed the event, or it holds the key that found the payment. While that
+// access is missing or only half there, or its key does not find the payment, the
+// event comes again (503); with a whole access that did not report it, the event
+// is refused (400). One that nobody's secret signed, of a payment we do not know,
+// is not ours only when every business has its secret.
+//
 // spec: docs.stripe.com "Types of events" (`refund.*`, `charge.refunded`,
 // `charge.dispute.*`), "Refund object", "Dispute object", "Charge object"
 // (`amount_refunded`, `currency`, `payment_intent`), "List all Checkout
@@ -26,6 +34,7 @@
 // verified against a live account.
 import { chosenDateStop } from "../_shared/chosen_date.ts";
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
+import { accessOf, installationAccess, ownAccess, secretMissing, storesAccess } from "./access.ts";
 import { toMajor } from "../_shared/money.ts";
 import { allowsTestPayments } from "../_shared/test_payments.ts";
 import { tookLate } from "../_shared/late_payment.ts";
@@ -112,6 +121,42 @@ async function sessionOf(deps: ReversalDeps, key: string, paymentIntent: string)
     : null;
 }
 
+/** A business and what it stored of its access. */
+type Business = { workspace_id: string; config: Row | null };
+/** A key whose own signing secret signed the event; the installation's belongs
+ * to no workspace. */
+type Signer = { workspaceId: string | null; key: string };
+
+/** What [workspaceId] stored of its access, or null. */
+const storedBy = (businesses: Business[], workspaceId: string): Row | null =>
+  businesses.find((b) => b.workspace_id === workspaceId)?.config ?? null;
+
+/** The key with which the business [workspaceId] reports its payment, which the
+ * key [foundWith] found: the key of its access, its own or, when it stored
+ * nothing, the installation's from [env], if that access is among the [signed]
+ * ones or has the same key. Null when its access did not report it. */
+function reportingKey(workspaceId: string, foundWith: string, signed: Signer[], businesses: Business[], env: ReversalDeps["env"]): string | null {
+  const stored = storedBy(businesses, workspaceId);
+  const holder = storesAccess(stored) ? workspaceId : null;
+  const own = signed.find((s) => s.workspaceId === holder)?.key;
+  if (own) return own;
+  return accessOf(stored, env).key === foundWith ? foundWith : null;
+}
+
+/** What an event is answered that was not signed by the access of the business of
+ * the [known] payment: it is refused, or comes again while that access is
+ * missing. Of a payment we do not know it is not ours, unless a signing secret of
+ * one of [businesses] is missing. */
+function notReported(known: { workspace_id: string } | null, businesses: Business[], env: ReversalDeps["env"]): Response {
+  const access = known && accessOf(storedBy(businesses, known.workspace_id), env);
+  if (access ? !access.secret || !access.key : secretMissing(businesses, env)) {
+    logLine("info", FN, "reversal_not_configured_for_a_workspace");
+    return new Response("not_configured", { status: 503 });
+  }
+  logLine(known ? "error" : "info", FN, known ? "signature_verification_failed" : "reversal_no_workspace_signed_it_ignoring");
+  return known ? new Response("verification_failed", { status: 400 }) : new Response("ok", { status: 200 });
+}
+
 /** Keeps the refunds and disputes of the payment [event] names. [verify] says whether a secret signed the
  * event. Answers like the rest of the webhook: 2xx handled or not ours, 5xx
  * retry. */
@@ -130,20 +175,17 @@ export async function handleReversal(
     return new Response("not_ready", { status: 500 });
   }
   // Every key whose secret signed the event, the installation's own last.
-  const signed: Array<{ workspaceId: string | null; key: string }> = [];
+  const signed: Signer[] = [];
+  const businesses = (data ?? []) as Business[];
   const candidates = [
-    ...((data ?? []) as Array<{ workspace_id: string; config: Row | null }>).map((row) => ({
-      workspaceId: row.workspace_id as string | null,
-      config: (row.config ?? {}) as Record<string, string>,
-    })),
-    { workspaceId: null, config: { webhook_secret: deps.env("STRIPE_WEBHOOK_SECRET") ?? "", secret_key: deps.env("STRIPE_SECRET_KEY") ?? "" } },
+    ...businesses.map((row) => ({ workspaceId: row.workspace_id as string | null, ...ownAccess(row.config) })),
+    { workspaceId: null, ...installationAccess(deps.env) },
   ];
-  for (const { workspaceId, config } of candidates) {
-    if (config.webhook_secret && config.secret_key && (await verify(config.webhook_secret))) signed.push({ workspaceId, key: config.secret_key });
-  }
-  if (signed.length === 0) {
-    logLine("info", FN, "reversal_no_workspace_signed_it_ignoring");
-    return new Response("ok", { status: 200 });
+  let withoutKey = false;
+  for (const { workspaceId, secret, key } of candidates) {
+    if (!secret || !(await verify(secret))) continue;
+    if (key) signed.push({ workspaceId, key });
+    else withoutKey = true;
   }
   if (ignoresTestEvent(event, deps.env)) {
     logLine("info", FN, "reversal_test_event_ignored");
@@ -154,6 +196,19 @@ export async function handleReversal(
   if (!paymentIntent) {
     logLine("info", FN, "reversal_no_payment_intent_ignoring");
     return new Response("ok", { status: 200 });
+  }
+  if (signed.length === 0 && withoutKey) {
+    logLine("info", FN, "reversal_no_api_key_for_a_workspace");
+    return new Response("not_configured", { status: 503 });
+  }
+  const byColumn = (column: string, value: string) =>
+    admin.from("payment_intents").select("id, provider, order_id, workspace_id").eq("provider", "stripe").eq(column, value)
+      .maybeSingle<KeptPayment & { workspace_id: string }>();
+  if (signed.length === 0) {
+    const known = await byColumn("capture_id", paymentIntent);
+    if (!known.error) return notReported(known.data, businesses, deps.env);
+    logLine("error", FN, "reversal_intent_lookup_failed");
+    return new Response("not_ready", { status: 500 });
   }
   // A key only businesses with a chosen date hold asks nobody. Another business may share it and stand in real time.
   const keys: string[] = [];
@@ -183,15 +238,23 @@ export async function handleReversal(
     if (unread) return new Response("session_read_failed", { status: 500 });
     // it may be a payment of the business that was not asked for: Stripe sends it again
     if (rests) return new Response("chosen_date", { status: 503 });
+    const known = await byColumn("capture_id", paymentIntent);
+    if (known.error) {
+      logLine("error", FN, "reversal_intent_lookup_failed");
+      return new Response("not_ready", { status: 500 });
+    }
+    // A payment recorded here has a session: a key of its business that does not find it is of another account of Stripe.
+    // And a business that signed the event but has no key could not be asked.
+    if (withoutKey || (known.data && reportingKey(known.data.workspace_id, "", signed, businesses, deps.env))) {
+      logLine("error", FN, "reversal_key_missing_or_of_another_account");
+      return new Response("not_configured", { status: 503 });
+    }
+    if (known.data) return notReported(known.data, businesses, deps.env);
     logLine("info", FN, "reversal_no_session_of_ours_ignoring");
     return new Response("ok", { status: 200 });
   }
   const carries = REVERSALS[String(event.type)];
   const kind = carries === "dispute" ? "chargeback" : "refund";
-  if (await tookLate(admin, FN, { provider: "stripe", number: session.id, kind })) return new Response("ok", { status: 200 });
-  const byColumn = (column: string, value: string) =>
-    admin.from("payment_intents").select("id, provider, order_id, workspace_id").eq("provider", "stripe").eq(column, value)
-      .maybeSingle<KeptPayment & { workspace_id: string }>();
   let found = await byColumn("order_id", session.id);
   // An attempt whose order request got no certain answer does not know its
   // session yet: the payment's own notice places it, and this one comes again.
@@ -208,11 +271,15 @@ export async function handleReversal(
     logLine("info", FN, waiting?.data ? "reversal_session_not_placed_yet_retry" : "reversal_unknown_session_ignoring", { session: session.id });
     return waiting?.data ? new Response("not_ready", { status: 503 }) : new Response("ok", { status: 200 });
   }
+  const key = reportingKey(payment.workspace_id, sessionKey, signed, businesses, deps.env);
+  if (!key) return notReported(payment, businesses, deps.env);
+  // Kept only once the payment's own business has reported it. A business that has left still has the payment here.
+  if (await tookLate(admin, FN, { provider: "stripe", number: session.id, kind })) return new Response("ok", { status: 200 });
   // found over the key of another business: its own stands on a chosen date all the same
   if (await chosenDateStop(FN, admin, payment.workspace_id, "stripe")) return new Response("chosen_date", { status: 503 });
   let reading;
   try {
-    reading = await readStripeAdjustments(deps.fetch, stripeApi(deps.env), sessionKey, paymentIntent);
+    reading = await readStripeAdjustments(deps.fetch, stripeApi(deps.env), key, paymentIntent);
   } catch (e) {
     logLine("error", FN, "reversal_lists_read_failed", { error: describeError(e) });
     return new Response("lists_read_failed", { status: 500 });

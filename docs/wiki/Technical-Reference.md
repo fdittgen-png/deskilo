@@ -634,7 +634,7 @@ More on how the pieces fit: [Architecture](Architecture).
 | `vies-check` | asks the EU VIES service whether a VAT number is valid |
 | `accounting-connect` | signs an issuer in to an accounting system (OAuth code exchange, refresh); the tokens go to Vault, never to the client |
 | `deskilo-mcp` | the Model Context Protocol endpoint: the same processes, roles and approvals as the app |
-| `stripe-webhook`, `mollie-webhook`, `paypal-webhook` | payment confirmations, authenticated by the provider's own signature or by fetching the object back |
+| `stripe-webhook`, `mollie-webhook`, `paypal-webhook` | payment confirmations, authenticated by the provider's own signature or by fetching the object back; while the access to the provider is missing they answer 503, so the provider sends the message again |
 
 User-facing and system functions refuse a delegated (MCP) token before any privileged work. Shared helpers (`_shared`): CORS, delegated-token refusal, a local JWT check, the money boundary (`money.ts`, the TypeScript twin of `accounting_amount.dart`), payment providers, place images, MCP contract validation.
 
