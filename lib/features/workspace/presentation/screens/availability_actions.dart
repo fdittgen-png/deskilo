@@ -5,8 +5,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/codes/pg_code.dart';
-import '../../../../core/data/server_error.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -20,6 +18,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../application/closure_day_refusal.dart';
 import '../../application/generate_public_holidays.dart';
 import '../../domain/booking_granularity.dart';
 import '../../domain/booking_policies.dart';
@@ -269,13 +268,13 @@ class AvailabilityActions {
         stackTrace: st,
       );
       if (!context.mounted) return;
-      if (serverErrorCode(e) == PgCode.uniqueViolation) {
+      if (closedAlready(e)) {
         // the day may be closed since the list was read: it is read again beside the words
         AppSnack.error(
           context,
           l10n.availabilityClosureExists(appFormatOf(context).dates(DateShape.longDate).format(day)),
         );
-        ref.invalidate(workspaceContextProvider);
+        unawaited(savedTo(ref, const ['closure_days']));
         return;
       }
       _showGenericError(l10n);

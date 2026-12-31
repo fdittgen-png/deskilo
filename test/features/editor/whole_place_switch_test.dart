@@ -95,7 +95,6 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await tester.pumpAndSettle();
     await tapRowAction(tester, 'editor-level', 'booking', plans.levels.single.id);
-    await tester.pumpAndSettle();
     expect(_off, findsNothing);
     await tester.ensureVisible(find.byKey(const ValueKey('level-bookable-switch')));
     await tester.tap(find.byKey(const ValueKey('level-bookable-switch')));
@@ -122,7 +121,7 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(_off, findsOneWidget);
       await tester.ensureVisible(find.byKey(const ValueKey('space-properties-sheet-save-office')));
-      await tester.pumpAndSettle();
+      await tester.pump();
       expect(find.byKey(const ValueKey('space-properties-sheet-save-office')).hitTestable(), findsOneWidget);
     });
   }

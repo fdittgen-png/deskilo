@@ -11,18 +11,18 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/codes/pg_code.dart';
-import '../../../../core/data/server_error.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/closure_reason_words.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../application/closure_day_refusal.dart';
 import '../../application/generate_public_holidays.dart';
 import '../../domain/public_holidays.dart';
 import '../../providers/workspace_providers.dart';
@@ -113,9 +113,9 @@ class _PublicHolidaysSheetState extends ConsumerState<_PublicHolidaysSheet> {
           error: e, stackTrace: st);
       if (!mounted) return;
       setState(() => _busy = false);
-      if (serverErrorCode(e) == PgCode.uniqueViolation) {
+      if (closedAlready(e)) {
         // somebody made one of the days a closure day meanwhile: the list is read again
-        ref.invalidate(workspaceContextProvider);
+        unawaited(savedTo(ref, const ['closure_days']));
         AppSnack.error(context, l10n.publicHolidaysJustAdded);
         unawaited(_load());
         return;

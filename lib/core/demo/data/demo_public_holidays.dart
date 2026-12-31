@@ -2,7 +2,6 @@
 //
 // The public holidays of a year as the Demo's server reckons them: the days and keys of `public_holidays`.
 import 'package:deskilo/core/codes/pg_code.dart';
-import 'package:deskilo/features/workspace/domain/public_holidays.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 /// Easter Sunday of [year], by the calendar's own reckoning (the Gregorian computus).
@@ -17,7 +16,7 @@ DateTime easterSunday(int year) {
 
 /// The public holidays of [country] in [year], none of them locked or there yet; a country without rules is refused, as
 /// the server refuses it.
-List<HolidayDay> demoPublicHolidays(String country, int year) {
+List<({DateTime day, String key, bool locked, bool present})> demoPublicHolidays(String country, int year) {
   final easter = easterSunday(year);
   DateTime fromEaster(int days) => DateTime(year, easter.month, easter.day + days);
   final days = switch (country.toUpperCase()) {
