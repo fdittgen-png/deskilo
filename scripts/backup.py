@@ -14,7 +14,7 @@ folder when a table differs or when the run breaks off. Which tables stay behind
 
 in writes only into an installation without a business and without an account, made by the migrations of the same version. It writes in
 one transaction, or nothing, and keeps it only when every table has the rows of the backup. No trigger runs meanwhile. What belongs to
-the new installation itself stays: its identity, its administrators, the address of its functions.
+the new installation itself stays: its identity, who answers for it, the list of its decisions, the address of its functions.
 
 Not in it: the files, the functions, the secrets of the Vault, sessions and second factors. docs/guides/OPERATIONS.md says how each
 comes back.
@@ -36,7 +36,7 @@ import time
 
 sys.path.append(str(Path(__file__).resolve().parent / 'recovery'))
 
-from authority import ACCOUNTS, dump_selection, travels  # noqa: E402
+from authority import ACCOUNTS, counters_that_stay, dump_selection, travels  # noqa: E402
 from lib.backup_file import FORMAT, MANIFEST, ROWS, Rows, opened, statement  # noqa: E402
 from lib.business_copy import READ_ONLY, CannotLook, Database, Refused, exit_of, literal, new_folder, quoted, stop_cleanly  # noqa: E402
 from lib.business_move_in import WRITE, switch_triggers_off  # noqa: E402
@@ -51,6 +51,10 @@ FACTS = """select jsonb_build_object(
   'businesses', (select count(*) from public.workspaces),
   'accounts', (select count(*) from auth.users),
   'tables', (select jsonb_agg(relname order by relname) from pg_catalog.pg_class where relnamespace = 'public'::regnamespace and relkind = 'r'),
+  'counters', (select coalesce(jsonb_object_agg(s.relname, t.relname), '{}') from pg_catalog.pg_class s
+    left join pg_catalog.pg_depend d on d.classid = 'pg_catalog.pg_class'::regclass and d.objid = s.oid and d.deptype in ('a', 'i')
+      and d.refclassid = 'pg_catalog.pg_class'::regclass
+    left join pg_catalog.pg_class t on t.oid = d.refobjid where s.relnamespace = 'public'::regnamespace and s.relkind = 'S'),
   'files', (select coalesce(jsonb_object_agg(b.id, (select count(*) from storage.objects o where o.bucket_id = b.id)), '{}') from storage.buckets b),
   'rules', (select coalesce(jsonb_agg(r order by r), '[]') from (
     select 'the trigger ' || tgname || ' on auth.users' from pg_catalog.pg_trigger where tgrelid = 'auth.users'::regclass and not tgisinternal
@@ -110,12 +114,13 @@ def pg_dump(db, major):
     return ['docker', 'run', '--rm', '--network', 'host', *handed, *mounted, IMAGE, 'pg_dump']
 
 
-def write_rows(command, env, snapshot, path):
-    """Runs pg_dump over the [snapshot] into [path]. What it says about a failure is not repeated: it names the server."""
+def write_rows(command, env, snapshot, counters, path):
+    """Runs pg_dump over the [snapshot] of a database with these [counters] into [path]. What it says about a failure is not repeated: it
+    names the server."""
     with path.open('xb') as file:
         try:
             child = subprocess.Popen([*command, '--data-only', '--no-owner', '--no-privileges', '--quote-all-identifiers', '--encoding=UTF8',
-                                      f'--snapshot={snapshot}', *dump_selection()],
+                                      f'--snapshot={snapshot}', *dump_selection(counters)],
                                      env=env, stdin=subprocess.DEVNULL, stdout=file, stderr=subprocess.DEVNULL)
         except OSError as e:
             raise CannotLook(f'pg_dump did not start: {type(e).__name__}') from None
@@ -145,7 +150,7 @@ def out(db, path):
             talk.ask(READ_ONLY + 'set local idle_in_transaction_session_timeout = 0;')
             known = facts(talk)
             there = counted(talk, travelling(known))
-            write_rows(pg_dump(db, known['postgres']), db.env, talk.ask('select pg_export_snapshot();')[0], folder / ROWS)
+            write_rows(pg_dump(db, known['postgres']), db.env, talk.ask('select pg_export_snapshot();')[0], known['counters'], folder / ROWS)
         rows = Rows(folder / ROWS)
         held = rows.counts()
         gaps = [f'{table}: {there.get(table, 0)} rows in the database, {held.get(table, 0)} in the file'
@@ -159,6 +164,7 @@ def out(db, path):
     print(f"The backup is whole: {known['businesses']} business(es), {known['accounts']} account(s), {sum(there.values())} rows of "
           f"{sum(map(bool, there.values()))} tables, version {known['schema']}, {size} bytes, {time.monotonic() - start:.1f} s: {path}")
     say_files(known, 'not in it: copy them now, as docs/guides/OPERATIONS.md says')
+    print('What else is not in it, and who sets it anew after a restore: docs/guides/OPERATIONS.md, "What is in it, and what is not".')
     print('The folder holds personal data in plain text and is readable by you only. Pack it, and keep it where the server cannot take it along.')
 
 
@@ -187,6 +193,8 @@ def bring(db, path):
         reasons = list(unfit(manifest, known))
         tables = travelling(known)
         reasons += [f'{table} does not travel, and the file has rows for it' for table in rows.counts() if table not in tables]
+        staying = counters_that_stay(known['counters'])
+        reasons += [f'the counter {name} does not travel, and the file has a value for it' for name, *_ in rows.counters if name in staying]
         if reasons:
             raise Refused(*reasons, 'nothing was written')
         own = its_own(talk, known)

@@ -34,6 +34,15 @@ String _section(String guide, String heading) {
   return end < 0 ? rest : rest.substring(0, end);
 }
 
+/// What each bucket takes, from the [migrations] in their order: the last one that names the kinds counts.
+Map<String, List<String>> kindsOfBuckets(Iterable<String> migrations) => {
+  for (final sql in migrations)
+    for (final m in RegExp(r'(?:insert into|update) storage\.buckets\b[^;]*allowed_mime_types[^;]*;').allMatches(sql))
+      for (final bucket in InstanceDoctor.expectedBuckets)
+        if (m[0]!.contains("'$bucket'"))
+          bucket: [for (final kind in RegExp(r"'(\w+/[\w.+-]+)'").allMatches(m[0]!)) kind[1]!],
+};
+
 /// The commands of a [section]: the lines inside its code blocks.
 List<String> _commands(String section) => [
   for (final m in RegExp(r'^```\w*\n(.*?)^```', multiLine: true, dotAll: true).allMatches(section))
@@ -85,21 +94,52 @@ void main() {
     expect(File('scripts/restore_check.sh').readAsStringSync(), allOf(contains(r'backup out '), contains(r'backup in ')));
   });
 
-  test('the files of every bucket are copied out and brought back to the same place', () {
-    final copies = RegExp(r'supabase storage cp --experimental -r --project-ref \S+ (\S+) (\S+)$');
-    List<(String, String)> places(String heading) {
+  test('the files of every bucket are copied out and brought back to the same place, as the kind the bucket takes', () {
+    final copies = RegExp(r'supabase storage cp --experimental -r(?: --content-type (\S+))? --project-ref \S+ (\S+) (\S+)$');
+    List<(String?, String, String)> places(String heading) {
       final commands = _commands(_section(guide, heading)).where((c) => c.contains('storage cp')).toList();
       return [
         for (final command in commands)
-          if (copies.firstMatch(command) case final m?) (m[1]!, m[2]!) else fail('not a form that was tried: $command'),
+          if (copies.firstMatch(command) case final m?) (m[1], m[2]!, m[3]!) else fail('not a form that was tried: $command'),
       ];
     }
 
+    final kinds = kindsOfBuckets(sqlFiles('supabase/migrations').map((f) => f.readAsStringSync()));
+    expect(kinds.keys.toSet(), InstanceDoctor.expectedBuckets.toSet());
+    expect(kinds['bank-statements'], ['application/octet-stream']);
     final out = places('## Backup');
     // With two slashes the name of the bucket counts as nothing, and every bucket is copied.
-    expect(out.map((c) => c.$1).toSet(), {for (final bucket in InstanceDoctor.expectedBuckets) 'ss:///$bucket'});
-    final folder = out.map((c) => c.$2).toSet().single;
-    // The folder keeps its name at the other end, so it goes to the top and not into the bucket.
-    expect(places('## Restore').toSet(), {for (final bucket in InstanceDoctor.expectedBuckets) ('$folder/$bucket', 'ss:///')});
+    expect(out.map((c) => c.$2).toSet(), {for (final bucket in InstanceDoctor.expectedBuckets) 'ss:///$bucket'});
+    final folder = out.map((c) => c.$3).toSet().single;
+    // The folder keeps its name at the other end, so it goes to the top and not into the bucket. The CLI guesses the kind of a file from
+    // its content, and a statement is a text to it: a bucket that takes one kind only needs that kind said, or it refuses the file.
+    expect(places('## Restore').toSet(), {
+      for (final bucket in InstanceDoctor.expectedBuckets)
+        (kinds[bucket]!.length == 1 ? kinds[bucket]!.single : null, '$folder/$bucket', 'ss:///'),
+    });
+  });
+
+  test('a packed backup is opened before the folder goes, and unpacked before it is brought back', () {
+    final packing = _commands(_section(guide, '## Backup')).where((c) => RegExp(r'\bage\b|^rm ').hasMatch(c)).toList();
+    expect(packing, [
+      matches(r'^tar -c -C ~/backups \S+ \| age -r .+ > ~/backups/\S+\.tar\.age$'),
+      matches(r'^age -d -i \S+ ~/backups/\S+\.tar\.age \| tar -t$'),
+      startsWith('rm -r ~/backups/'),
+    ], reason: 'the archive goes beside the folder, never into the checkout');
+    final restore = _commands(_section(guide, '## Restore'));
+    final opened = restore.indexWhere((c) => RegExp(r'^age -d -i \S+ ~/backups/\S+\.tar\.age \| tar -x -C ~/backups$').hasMatch(c));
+    expect(opened, isNonNegative);
+    expect(opened, lessThan(restore.indexWhere((c) => c.contains('backup.py in '))));
+  });
+
+  test('the guide names every table that stays behind', () {
+    final excluded = File('scripts/recovery/authority.py').readAsStringSync().split('EXCLUDED = [').last.split(']').first;
+    final tables = [for (final m in RegExp(r"'([\w*]+)'").allMatches(excluded)) m[1]!];
+    expect(tables, containsAll(['installation_identity', 'platform_access_log', 'workspace_mcp_*']));
+    final table = _section(guide, '### What is in it, and what is not').split('\n').where((l) => l.startsWith('| ')).join('\n');
+    expect([
+      for (final name in tables)
+        if (!table.contains('`$name`')) name,
+    ], isEmpty, reason: 'say in the table what is missing after a restore, and who sets it anew');
   });
 }

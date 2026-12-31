@@ -5,11 +5,14 @@ from runtime import Refused
 
 # These are authority/configuration, not the synthetic business fixture.
 # push_config is the address and the key of the installation's own functions:
-# the row of another one would send its calls there.
+# the row of another one would send its calls there. instance_owner_claims says
+# who may take the ownership of this installation, and is written before the rows
+# of a backup come; instance_delegates says who acts for its owner.
 EXCLUDED = ['installation_identity', 'identity_authority', 'identity_bindings',
             'identity_federation_clients',
             'database_administrators', 'database_authority_audit',
-            'platform_admins', 'platform_access_log', 'push_config', 'mcp_*', 'workspace_mcp_*']
+            'platform_admins', 'instance_owner_claims', 'instance_delegates',
+            'platform_access_log', 'push_config', 'mcp_*', 'workspace_mcp_*']
 # Accounts and how they sign in; never sessions, tokens or second factors.
 ACCOUNTS = ['auth.users', 'auth.identities']
 SETTINGS = ('mcp_limits', 'mcp_disclosure_maximum', 'mcp_installation_settings')
@@ -20,10 +23,16 @@ def travels(name):
     return not any(fnmatchcase(name, pattern) for pattern in EXCLUDED)
 
 
-def dump_selection():
-    """The arguments of pg_dump that choose exactly the rows of a backup."""
+def counters_that_stay(owners):
+    """Of the counters [owners], each with the table it belongs to or None, those whose table is in no backup. pg_dump takes a counter for
+    itself; set in another installation, it would give the next row there a number that is used."""
+    return sorted(name for name, table in owners.items() if not travels(table or name))
+
+
+def dump_selection(owners):
+    """The arguments of pg_dump that choose exactly the rows of a backup, out of a database with the counters [owners]."""
     return (['--table=public.*'] + ['--table=' + name for name in ACCOUNTS]
-            + ['--exclude-table-data=public.' + name for name in EXCLUDED])
+            + ['--exclude-table-data=public.' + name for name in [*EXCLUDED, *counters_that_stay(owners)]])
 
 
 def identity(stack):
@@ -39,7 +48,7 @@ def configuration(stack):
 def no_authority(stack):
     tables = stack.sql("select tablename from pg_tables where schemaname='public' "
         "and (tablename like 'mcp_%' or tablename like 'workspace_mcp_%' or "
-        "tablename in ('identity_bindings','identity_authority','identity_federation_clients','database_administrators','platform_admins')) "
+        "tablename in ('identity_bindings','identity_authority','identity_federation_clients','database_administrators','platform_admins','instance_delegates')) "
         "and tablename <> 'mcp_runtime';").splitlines()
     for table in tables:
         if not table.replace('_', '').isalnum():

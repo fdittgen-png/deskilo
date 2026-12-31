@@ -70,10 +70,19 @@ supabase storage cp --experimental -r --project-ref PROJECT-REF ss:///invoice-or
 find ~/backups/2026-12-31/files -type f | wc -l
 ```
 
+Then pack it, for a key of your own. The second line lists what is in the archive. Only when it lists `rows.sql`, `manifest.json` and
+the files, delete the folder with the third.
+
+```bash
+tar -c -C ~/backups 2026-12-31 | age -r YOUR-PUBLIC-KEY > ~/backups/2026-12-31.tar.age
+age -d -i KEY-FILE ~/backups/2026-12-31.tar.age | tar -t
+rm -r ~/backups/2026-12-31
+```
+
 - **The address**: the "Session pooler" ends in port 5432 and works from everywhere. The direct connection often needs IPv6. The
   "Transaction pooler", port 6543, does not work here. A sign such as `@`, `/` or `#` in the password is written as `%40`, `%2F` or
   `%23`. Put `?sslmode=require` at the end.
-- **Exit 0: the backup is whole.** The script counts every table in the database and again in the file. 1: a table differs or
+- **Exit 0: the backup is whole.** The script counts every table that is in a backup, in the database and again in the file. 1: a table differs or
   something does not fit, and the lines say what. 2: it could not do it. After 1 and 2 there is no folder, because half a backup is
   none.
 - It changes nothing in the database, and people work on meanwhile. What they save after its first second is in the next backup.
@@ -84,9 +93,9 @@ find ~/backups/2026-12-31/files -type f | wc -l
 - **The folder holds personal data in plain text**: names, addresses, bookings, invoices, bank statements, the scrambled passwords
   of the accounts, and the keys with which the businesses reach their payment providers. Only your user can read it, and only the
   person who runs the server may. Never put it into a mail, a chat, a repository or a shared drive.
-- **Pack it at once** with [age](https://age-encryption.org) for a key of your own (you install it yourself), and delete the folder:
-  `tar -c -C ~/backups 2026-12-31 | age -r <your public key> > 2026-12-31.tar.age`, then `rm -r ~/backups/2026-12-31`. Keep the
-  private key of age somewhere else than the backups. Without it nobody opens them, you neither.
+- **Pack it at once.** The program is [age](https://age-encryption.org); you install it yourself. `age-keygen -o KEY-FILE` makes your
+  key, once, and prints the public key. Keep a second copy of `KEY-FILE`, and keep it somewhere else than the backups. Without it
+  nobody opens them, you neither.
 - **Keep it where the server cannot take it along**: not in the account at Supabase, and not only on the computer you work with.
 - Delete backups you no longer need. A person whose data was erased is still in an old one.
 
@@ -102,7 +111,7 @@ no backup.** Make a new one today. The script refuses such a file and says so.
 | Accounts: the e-mail address, the password (scrambled), the profile | yes, `out` | brought back by `in`: people sign in with the password they have |
 | Files of the four buckets `avatars`, `floor-plans`, `bank-statements`, `invoice-originals` | yes, the four copy commands | brought back by the four copy commands |
 | Tables, functions of the database, rights, triggers on the accounts and rules on the files | no | made again by the migrations: `create` runs them |
-| Server functions (Edge Functions) and their address | no | made again: `create` delivers them from the checkout |
+| Server functions (Edge Functions) and their address (`push_config`) | no | made again: `create` delivers them from the checkout |
 | Jobs | no | made again by the migrations ([The jobs of the installation](#the-jobs-of-the-installation)) |
 | The address of the server, where it stands elsewhere: the apps, tablets and till boards, the notices of Stripe and PayPal, calendars people subscribed to | no | a person sets the new address, or pairs the device again |
 | Secrets of the server functions, and their second place in the Vault | no | set anew by the person who runs the server |
@@ -110,7 +119,10 @@ no backup.** Make a new one today. The script refuses such a file and says so.
 | The key that signs the journal of the tills | no | made anew after the line under "Restore". The signatures it gave stay valid |
 | Sign-in settings: addresses, e-mail server, texts of the e-mails | no | the addresses by `auth`, the rest by a person in the dashboard |
 | Sessions and second factors | no, on purpose | everybody signs in again, and sets the second factor up again |
-| What belongs to the installation itself: its identity, its administrators and the list of their decisions, the MCP settings, connected assistants | no, on purpose | the new installation has its own. A person names the administrators, and each person allows their assistant again |
+| Who answers for the installation: its owner and the delegates (`platform_admins`, `instance_owner_claims`, `instance_delegates`), the database administrators (`database_administrators`) | no, on purpose | the person who runs the server names them again: 10 under "Restore" |
+| The list of the decisions about the installation (`database_authority_audit`), and the record of who looked up the owners of a business for the platform (`platform_access_log`), which those owners can read | no, on purpose | both stay in the old project. Export them there in the SQL Editor before you delete it |
+| The identity of the installation (`installation_identity`), and what confirms the identity of people in it (`identity_authority`, `identity_bindings`, `identity_federation_clients`) | no, on purpose | the new installation has its own. The person who runs the server sets the rest up again, and each person confirms their identity again |
+| Assistants: their settings and connections (`mcp_*`), and what each business lets them do (`workspace_mcp_*`) | no, on purpose | they are off. After the person who runs the server has set them up, the owner of each business decides anew under **Assistant access**, and each person connects their assistant again |
 
 ## Restore
 
@@ -119,6 +131,8 @@ of the backup**: `manifest.json` names it under `schema`, and it is the number o
 refuses every other version. Update the server afterwards, when everything works.
 
 ```bash
+# Unpack the backup, on a computer that only you use.
+age -d -i KEY-FILE ~/backups/2026-12-31.tar.age | tar -x -C ~/backups
 read -rs SUPABASE_ACCESS_TOKEN && export SUPABASE_ACCESS_TOKEN
 # Prints the password of the new database: keep it. The last lines name the new project.
 dart run tool/instance.dart create --org ORG-ID --name deskilo-restore
@@ -127,8 +141,8 @@ read -rs BACKUP_DATABASE_URL && export BACKUP_DATABASE_URL
 python3 -B scripts/backup.py in ~/backups/2026-12-31
 supabase storage cp --experimental -r --project-ref NEW-REF ~/backups/2026-12-31/files/avatars ss:///
 supabase storage cp --experimental -r --project-ref NEW-REF ~/backups/2026-12-31/files/floor-plans ss:///
-supabase storage cp --experimental -r --project-ref NEW-REF ~/backups/2026-12-31/files/bank-statements ss:///
-supabase storage cp --experimental -r --project-ref NEW-REF ~/backups/2026-12-31/files/invoice-originals ss:///
+supabase storage cp --experimental -r --content-type application/octet-stream --project-ref NEW-REF ~/backups/2026-12-31/files/bank-statements ss:///
+supabase storage cp --experimental -r --content-type application/pdf --project-ref NEW-REF ~/backups/2026-12-31/files/invoice-originals ss:///
 dart run tool/instance.dart auth --ref NEW-REF
 dart run tool/instance.dart doctor --ref NEW-REF
 ```
@@ -144,12 +158,20 @@ dart run tool/instance.dart doctor --ref NEW-REF
    everything in one go or nothing, and keeps it only when every table has the rows of the backup. Exit 0: it is in. 1: no, and the
    lines say why. 2: it could not do it. After 1 and 2 nothing was written, and you can call it again. If the connection breaks at
    the very end, the script cannot know: then it asks you to call it again, and that call says whether the businesses are there.
-3. **The files**: their folders keep their names, so the three slashes at the end stay without the name of a bucket.
+3. **The files**: their folders keep their names, so the three slashes at the end stay without the name of a bucket. The bank
+   statements and the invoices need the `--content-type` as it stands there. Without it the bucket refuses the first statement, and
+   the command stops. If a command stopped, call it again: it writes the same files once more. **Then compare the numbers** with
+   those `in` said, with this line in the SQL Editor. A bucket without a file has no line.
+
+   ```sql
+   select bucket_id, count(*) from storage.objects group by bucket_id;
+   ```
+
 4. **`auth` is not optional**, and it is the step people forget. A project carries Supabase's own Site URL, `http://localhost:3000`,
    until somebody sets it, and every confirmation e-mail then points at a server nobody runs. If your app has an address of its own,
    add `--site-url https://...`.
-5. **Set the secrets anew**: those of the functions and the Vault ("The jobs of the installation" has the list), the server for the
-   e-mails, and the first administrator (`dart run tool/instance.dart db-admins`).
+5. **Set the secrets anew**: those of the functions and the Vault ("The jobs of the installation" has the list), and the server for
+   the e-mails.
 6. **The key of the till journal** is made anew by its job after this line in the SQL Editor:
 
    ```sql
@@ -160,7 +182,21 @@ dart run tool/instance.dart doctor --ref NEW-REF
    agree.
 8. Do again what was ended after the backup, as the next section says. Then start the jobs again; the line stands under [The jobs of
    the installation](#the-jobs-of-the-installation).
-9. Point the app at the new project, and check that somebody can sign in before you tell anybody that it works.
+9. Point the app at the new project, and check that somebody can sign in before you tell anybody that it works. Then delete the
+   unpacked folder: `rm -r ~/backups/2026-12-31`.
+10. **Name the people who answer for the installation.** None of them came along, and they have to be able to sign in first.
+    - **The owner of the installation.** Say in the SQL Editor who it is, with the address that person signs in with:
+
+      ```sql
+      select public.operator_record_instance_owner_claim('ADDRESS');
+      ```
+
+      The person signs in, opens **Instance owner** under **Settings** and presses **Take ownership**. In the same place they name
+      their delegates again.
+    - **The database administrators**, only when people here use assistants. First set the assistants up
+      ([MCP](#mcp-controlled-activation-rollback-and-recovery-1633)). Then each administrator signs in and confirms their identity
+      for assistants in the app. Only then this works; before, the command refuses:
+      `dart run tool/instance.dart db-admins --ref NEW-REF grant --email ADDRESS --apply`
 
 **Try it before you need it**: once a year, and after every change of how you make backups. Bring your own last backup into a new
 project, note how long it took, and delete the project and the folder afterwards. Leave the jobs stopped and enter no secret there,
@@ -173,11 +209,12 @@ the match that settle it, an item with its movements, a purchase order with its 
 It calls `out`, then `in` with a new installation made by the migrations, and the copy has to prove itself: a backup of the copy is
 the backup it came from, line for line, `reconcile_workspace()` says the same before and after, every stock balance is the sum of
 its movements, no record belongs to a record of the other workspace (`scripts/links_of_a_business.py`), a new account gets its
-profile, and a stranger gets no file. A file without rows, a backup of another version and an installation that is not whole have to
-be refused. Then the drill damages the copy on purpose: it deletes a row, breaks a match, changes a movement and gives a reservation
-a seat of the other workspace. All four have to be caught, because a drill that has only ever passed cannot be told apart from one
-that does not look. Its last line states the seconds and bytes: they are those of the small seed on a CI machine, not of your
-database. What CI cannot rehearse is what touches a real project: the files and the `auth` step. Read those twice on the day.
+profile, a stranger gets no file, and the owner named in the new installation before the rows came can take its ownership. A file
+without rows, a backup of another version and an installation that is not whole have to be refused. Then the drill damages the copy
+on purpose: it deletes a row, breaks a match, changes a movement and gives a reservation a seat of the other workspace. All four
+have to be caught, because a drill that has only ever passed cannot be told apart from one that does not look. Its last line states
+the seconds and bytes: they are those of the small seed on a CI machine, not of your database. What CI cannot rehearse is what
+touches a real project: the files and the `auth` step. Read those twice on the day.
 
 ### What a restore does not undo
 

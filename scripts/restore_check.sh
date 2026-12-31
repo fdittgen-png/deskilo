@@ -21,7 +21,8 @@
 #   * a new account gets its profile, and a stranger sees no file: the
 #     triggers on auth.users and the rules of storage.objects are in no
 #     backup, they come from the migrations;
-#   * what belongs to the new installation is still its own.
+#   * what belongs to the new installation is still its own, and the owner
+#     named in it before the rows came takes the ownership.
 #
 # What `in` has to refuse, before and after: the file of the CLI's default
 # dump, which holds the schema and not one row; an installation of another
@@ -186,8 +187,22 @@ admin "$COPY_DB" -c "begin; set local client_min_messages = warning; set local s
   delete from public.push_config;
   insert into public.push_config (id, functions_url, anon_key) values (true, 'https://new.example.org/functions/v1', 'its own');
   commit;" >/dev/null || fail "could not empty the new installation"
-# What the installation calls its own: who it is and where its functions are.
-own() { "$1" -At -v ON_ERROR_STOP=1 -c "select i.installation_id || ' ' || p.functions_url from public.installation_identity i, public.push_config p"; }
+# What an operator does in it before the rows come: says who may take the
+# ownership, and what the installation is for. The second is an entry in the
+# list of its decisions, so its counter is ahead of the one of the old one.
+admin "$COPY_DB" -c "update public.installation_identity set roles = array['personal_home', 'workspace_host'];
+  select public.operator_record_instance_owner_claim('restore-a@deskilo.test');
+  select public.operator_set_installation_roles(array['workspace_host'])" >/dev/null \
+  || fail "could not name the owner of the new installation"
+# What the installation calls its own: who it is, where its functions are, who
+# may take the ownership, and where the list of its decisions goes on.
+own() {
+  "$1" -At -v ON_ERROR_STOP=1 -c "
+    select i.installation_id || ' ' || p.functions_url
+        || ' owner: ' || (select coalesce(string_agg(email, ' '), 'nobody') from public.instance_owner_claims)
+        || ' list: ' || (select concat_ws(' ', last_value, is_called) from public.database_authority_audit_id_seq)
+      from public.installation_identity i, public.push_config p"
+}
 OWN="$(own copy)" || fail "could not ask the new installation who it is"
 [ "$OWN" != "$(own src)" ] || fail "the new installation is the old one, so it cannot show that it stays itself"
 
@@ -230,7 +245,8 @@ backup out "$WORK/again" "$COPY_DB"
 # The word pg_dump keeps psql from reading commands with is another one each time.
 diff <(grep -av '^\\\(un\)\?restrict ' "$BACKUP/rows.sql") <(grep -av '^\\\(un\)\?restrict ' "$WORK/again/rows.sql") >/dev/null \
   || fail "a backup of the copy is not the backup it came from"
-[ "$(own copy)" = "$OWN" ] || fail "the new installation took over what belongs to the old one"
+NOW="$(own copy)" || fail "could not ask the restored installation who it is"
+[ "$NOW" = "$OWN" ] || fail "the new installation took over what belongs to the old one: [$NOW] was [$OWN]"
 backup in "$BACKUP" "$COPY_DB"
 [ "$code" = 1 ] && [[ "$said" == *"only into a new installation"* ]] || fail "a second in was not refused: exit $code: $said"
 
@@ -261,6 +277,16 @@ MIGRATED="$(copy -qAt -v ON_ERROR_STOP=1 -c "begin;
   rollback;" | grep -v '^f$' | tr '\n' ' ')" || fail "could not ask as a new account"
 [ "$MIGRATED" = "profile 1 owner 1 stranger 0 " ] || fail "a new account, its profile and the files: $MIGRATED"
 echo "new account in the copy: $MIGRATED"
+# The one named before the rows came is an account of the backup, and takes the
+# ownership: the next entry in the list, under a number of its own. Undone too.
+CLAIMED="$(copy -qAt -v ON_ERROR_STOP=1 -c "begin;
+  select set_config('request.jwt.claims', json_build_object('sub', id, 'role', 'authenticated')::text, true) is null
+    from auth.users where email = 'restore-a@deskilo.test';
+  set local role authenticated;
+  select public.claim_instance_ownership() ->> 'status';
+  rollback;" | grep -v '^f$')" || fail "nobody can take the ownership of the restored installation"
+[ "$CLAIMED" = "claimed" ] || fail "the ownership of the restored installation: $CLAIMED"
+echo "ownership of the copy: $CLAIMED by the one named before the rows came"
 CHECK_SECONDS=$SECONDS
 CHECK_BYTES="$(copy -At -c "select pg_database_size(current_database())")" || fail "could not measure the copy"
 

@@ -90,7 +90,8 @@ const _rows = {
 const _counts = {'auth.users': 1, 'auth.identities': 0, 'public.workspaces': 2, 'public.invoices': 3};
 const _facts = {
   'postgres': 17, 'at': '2026-12-31T08:00:00+00:00', 'schema': 1569, 'businesses': 2, 'accounts': 1,
-  'tables': ['invoices', 'push_config', 'workspaces'], 'files': {'avatars': 4, 'floor-plans': 0},
+  'tables': ['invoices', 'push_config', 'workspaces'],
+  'counters': {'events_seq': 'invoices', 'numbers_seq': null, 'push_config_seq': 'push_config'}, 'files': {'avatars': 4, 'floor-plans': 0},
   'rules': ['the bucket avatars', 'the trigger on_auth_user_created on auth.users'],
 };
 final _new = <String, Object>{..._facts, 'businesses': 0, 'accounts': 0};
@@ -146,8 +147,8 @@ void main() {
       expect(manifest['schema'], 1569);
       expect(asked(), contains('read only'));
       final dump = made.calls.singleWhere((c) => c.startsWith('pg_dump --data-only'));
-      expect(dump, allOf(contains('--snapshot=00000003-1'), contains('--table=auth.users'), contains('--exclude-table-data=public.push_config')));
-      expect(dump, isNot(contains('sessions')));
+      expect(dump, allOf(contains('--snapshot=00000003-1'), contains('--table=auth.users'), contains('--exclude-table-data=public.push_config '), contains('--exclude-table-data=public.push_config_seq')));
+      expect(dump, allOf(isNot(contains('sessions')), isNot(contains('events_seq')), isNot(contains('numbers_seq'))));
     });
 
     test('ends with an error and keeps no folder when a table that holds rows is empty or short in the file', () async {
@@ -233,6 +234,7 @@ void main() {
         ({..._new, 'schema': 1570}, 'version 1569 and this installation of version 1570'),
         ({..._new, 'rules': ['the bucket avatars']}, 'is missing: the trigger on_auth_user_created on auth.users'),
         ({..._new, 'tables': ['push_config', 'workspaces']}, 'public.invoices does not travel'),
+        ({..._new, 'counters': {'events_seq': 'push_config'}}, 'the counter events_seq does not travel'),
       ]) {
         ended(await run(['in', folder()], facts: facts), 1, contains(words));
         expect(asked(), allOf(isNot(contains('truncate')), isNot(contains('copy ')), isNot(contains('commit;'))), reason: words);

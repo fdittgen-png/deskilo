@@ -10,7 +10,7 @@ from unittest.mock import patch
 import zipfile
 
 from application import main
-from authority import dump_selection, no_authority, retained_target_identity, travels
+from authority import counters_that_stay, dump_selection, no_authority, retained_target_identity, travels
 from runtime import Refused, Stack, command, validate_paths
 from reporting import public_json
 from verify import objects_from_zip
@@ -35,7 +35,7 @@ class RecoveryGuards(unittest.TestCase):
 
     def test_real_authority_and_enabled_runtime_still_refuse(self):
         for table in ['mcp_connections', 'mcp_eligibility_grants',
-                      'identity_bindings', 'database_administrators', 'platform_admins']:
+                      'identity_bindings', 'database_administrators', 'platform_admins', 'instance_delegates']:
             class GrantedStack:
                 def sql(self, query):
                     return table if query.startswith('select tablename') else '1'
@@ -51,11 +51,19 @@ class RecoveryGuards(unittest.TestCase):
         tables = ['workspaces', 'members', 'invoices', 'installation_identity', 'identity_bindings',
                   'push_config', 'mcp_runtime', 'mcp_limits', 'mcp_disclosure_maximum',
                   'mcp_installation_settings', 'mcp_connections', 'workspace_mcp_policies',
-                  'database_administrators']
+                  'database_administrators', 'platform_admins', 'instance_owner_claims', 'instance_delegates']
         self.assertEqual([name for name in tables if travels(name)], ['workspaces', 'members', 'invoices'])
 
+    def test_a_counter_stays_behind_with_the_table_it_belongs_to(self):
+        owners = {'database_authority_audit_id_seq': 'database_authority_audit', 'mcp_endpoint_probes_id_seq': 'mcp_endpoint_probes',
+                  'invoice_match_history_seq_seq': 'invoice_match_history', 'invoice_qrr_seq': None}
+        self.assertEqual(counters_that_stay(owners), ['database_authority_audit_id_seq', 'mcp_endpoint_probes_id_seq'])
+        chosen = dump_selection(owners)
+        self.assertIn('--exclude-table-data=public.database_authority_audit_id_seq', chosen)
+        self.assertNotIn('--exclude-table-data=public.invoice_qrr_seq', chosen)
+
     def test_the_dump_takes_the_accounts_and_never_their_sessions(self):
-        chosen = dump_selection()
+        chosen = dump_selection({})
         self.assertEqual([a for a in chosen if a.startswith('--table=')],
                          ['--table=public.*', '--table=auth.users', '--table=auth.identities'])
         for name in ['installation_identity', 'push_config', 'mcp_*', 'platform_admins']:
