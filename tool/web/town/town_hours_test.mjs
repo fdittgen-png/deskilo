@@ -92,6 +92,13 @@ test('the billable hours are read with and without minutes', () => {
   assert.throws(() => billableIn(['Hours 3 h']), /does not say its billable hours/);
 });
 
+test('an entry at the end of a long list is found', async () => {
+  const { context, entries, asOwner, book } = office([...others(60), { number: 'T1', minutes: 30 }]);
+  book.write('U1', { state: 'failed' });
+  await recordHours(context, { line: line('U1', 'T1'), plan }, asOwner);
+  assert.equal(entries.length, 61, 'it is not recorded again');
+});
+
 test('hours of the house are not billable and get no price; each day that is over gets its own later', async () => {
   const { context, entries, asOwner, book, taps } = office([]);
   const house = { ...plan, outfit: { projects: [{ name: 'Office', basis: ['Overhead'], team: [] }] } };

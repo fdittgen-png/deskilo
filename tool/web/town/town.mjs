@@ -6,7 +6,7 @@
 //   node tool/web/town/town.mjs prices SCENARIO
 //   node tool/web/town/town.mjs correct SCENARIO PLAN --only BA [--stack one]
 //   node tool/web/town/town.mjs setup SCENARIO PLAN [--only BA,MI] [--stack one] [--web build/web]
-//   node tool/web/town/town.mjs hours SCENARIO PLAN --only BA [--stack one]
+//   node tool/web/town/town.mjs hours SCENARIO PLAN --to 2031-01-31 --only BA [--stack one]
 //   node tool/web/town/town.mjs figures SCENARIO PLAN --on 2031-01-31 --only BA,MI [--stack one]
 //   node tool/web/town/town.mjs night SCENARIO PLAN --month 2031-01 --only BA,MI [--stack one]
 //   node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05 [--only BA,MI] [--retry]
@@ -122,17 +122,17 @@ const COMMANDS = {
     });
   },
   /**
-   * Records the hours of the businesses of --only that had no way on their day, each entry for its own day, whatever day
+   * Records the hours up to --to of the businesses of --only that had no way on their day, each entry for its own day, whatever day
    * they stand on by now; those of a project without a rate are not billable.
    */
   hours: async ([scenario, plan]) => {
-    if (!scenario || !plan || !opt('only')) throw new Error('hours needs the scenario, the plan and --only');
+    if (!scenario || !plan || !opt('only') || !opt('to')) throw new Error('hours needs the scenario, the plan, --to and --only');
     const file = readFile(scenario), lines = readScenario(file);
     await withTown(async (context) => {
       for (const one of plannedBusinesses(file, readFile(plan), opt('only').split(','))) {
         await context.giveWay();
         await context.windows.only(one.owner.id);
-        const rows = await hoursMissed({ ...context, file }, one, lines.filter((line) => line.business === one.id), ownerOf, notYet);
+        const rows = await hoursMissed({ ...context, file }, one, lines.filter((line) => line.business === one.id && line.date <= opt('to')), ownerOf, notYet);
         console.log(one.id + ': ' + rows.length + ' entries recorded for their own day');
       }
     });

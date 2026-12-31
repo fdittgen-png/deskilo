@@ -111,7 +111,7 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
 - **stock.mjs** compares what is left of an item once the sales and the tabs of the day are done.
 - **hours.mjs** makes the projects with their teams and records the hours of each person on them. A project needs a
   customer, so work for the business itself is kept on one whose customer is the business. A project without a "rate" in the plan takes
-  hours that are not billable: the app asks for no price then. `town.mjs hours SCENARIO PLAN --only BA` records what had no
+  hours that are not billable: the app asks for no price then. `town.mjs hours SCENARIO PLAN --to 2031-01-31 --only BA` records what had no
   way on its day, each entry for its own day, whatever day the business stands on.
 - What the town keeps lies in `~/.deskilo-town` (or `TOWN_HOME`), never in `build/`: the book and the sign-ins of the
   people cannot be made again, and without them the data on the server is of no use. After each run a copy of both goes

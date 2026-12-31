@@ -25,14 +25,17 @@ export function statementsIn(words) {
 
 /**
  * All words of a page that is longer than its window, read downwards with [scroll] until [there] says that it has what
- * is looked for, or the end is reached.
+ * is looked for, or the end is reached: twice in a row nothing new. A list that is cut short would say of an entry that it is
+ * missing, and it would be entered again.
  */
 export async function wordsThrough(app, scroll, there) {
   const seen = new Set(await app.words());
-  for (let i = 0; i < 8 && !there([...seen]); i++) {
+  for (let still = 0; still < 2 && !there([...seen]);) {
     await scroll();
     await app.sleep(500);
+    const before = seen.size;
     for (const words of await app.words()) seen.add(words);
+    still = seen.size === before ? still + 1 : 0;
   }
   return [...seen];
 }
