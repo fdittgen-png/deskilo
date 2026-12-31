@@ -123,7 +123,8 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
 - **deliveries.mjs** hands over goods that an invoice sells from the stock: "fromStock": {"Lunch": "Roll"} in the plan says that "Lunch × 5" on an
   invoice is five rolls. The invoice names the item and the price of one; the goods leave with the line "Delivery" of the scenario, and the stock is
   compared after it. A thing that a customer fetches at the counter ("Pickup") is on their quote as an item of the stock and leaves on the page of the
-  order; what a supplier sends to the customer himself has no "Stock · Issue" in the scenario, stays free text, and its delivery has no way.
+  order; what a supplier sends to the customer himself has no "Stock · Issue" in the scenario, stays free text, and its delivery has no way. Pieces that an order sells ("2 lamps") leave on the order, and their invoice is one in words
+  beside it; the business needs "featureGoodsDeliveryTitle" among its functions, or the page of the order offers no delivery.
 - **customers.mjs** writes the country into the record of who buys goods, which their VAT asks for: that of the business, for a business of the same
   town and for whoever fetches the goods at the counter.
 - **returns.mjs** credits a customer the whole invoice that a "Credit note" of the scenario names, pays the money back on it ("Refund"), and records

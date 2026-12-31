@@ -262,6 +262,9 @@ export async function matchesMissed(context, plan, lines, way) {
   return rows;
 }
 
+/** Whether the accepted quote that the correction [key] of the [book] had to leave was set aside later. */
+const isSetAside = (book, key) => { const later = book.of(key.replace('corrected/', 'aside/')); return later?.state === 'done' && later.gave.kept === undefined; };
+
 /** What the book has of corrections in the business [id], a row of words each: a comparison names them beside its figures. */
 export const correctedIn = (book, id) => [...(book.entries ?? [])].filter(([key, { state }]) => key.startsWith('corrected/' + id + '/') && state === 'done')
-  .map(([key, { gave }]) => key.split('/')[2] + ' ' + gave.number + (gave.twice ? ' was recorded twice, one of them is not billable' : ' ' + euros(gave.cents ?? 0) + (gave.stays ? ' stays' : ' cancelled') + ', now ' + (book.of(key.split('/')[2])?.gave?.number ?? 'not made again')));
+  .map(([key, { gave }]) => key.split('/')[2] + ' ' + gave.number + (gave.twice ? ' was recorded twice, one of them is not billable' : ' ' + euros(gave.cents ?? 0) + (isSetAside(book, key) ? ' set aside' : gave.stays ? ' stays' : ' cancelled') + ', now ' + (book.of(key.split('/')[2])?.gave?.number ?? 'not made again')));

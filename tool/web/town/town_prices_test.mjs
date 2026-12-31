@@ -78,6 +78,10 @@ test('what differs is cancelled, the order before its quote, and made again; the
   assert.equal((await run()).length, 3);
   assert.deepEqual(said, ['cancels NR-2', 'cancels NR-1', 'cancels NR-3', 'makes E1', 'makes E2', 'makes E3']);
   assert.deepEqual(correctedIn(book, 'AR'), ['E1 NR-1 €21.60 stays, now NEW-E1', 'E2 NR-2 €21.60 cancelled, now NEW-E2', 'E3 NR-3 €21.60 cancelled, now NEW-E3']);
+  book.write('aside/AR/E1', { state: 'done', gave: { number: 'NR-1', cents: 2160 } });
+  assert.equal(correctedIn(book, 'AR')[0], 'E1 NR-1 €21.60 set aside, now NEW-E1');
+  book.write('aside/AR/E1', { state: 'done', gave: { number: 'NR-1', kept: 'its total is right' } });
+  assert.equal(correctedIn(book, 'AR')[0], 'E1 NR-1 €21.60 stays, now NEW-E1');
   assert.deepEqual(await run(), [], 'a second run finds nothing any more');
 });
 
