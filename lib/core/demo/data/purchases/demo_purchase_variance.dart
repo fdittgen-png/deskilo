@@ -8,8 +8,14 @@ import 'demo_purchase_rules.dart';
 import 'demo_purchases_domain.dart';
 
 /// The order a Demo bill charges: its id, what its accepted goods come to before VAT and, where every price of them has
-/// the VAT in it, with VAT, and its currency.
-typedef DemoBillOrder = ({String orderId, int acceptedCents, int? acceptedGrossCents, String currency});
+/// the VAT in it, with VAT, how many of its lines have accepted goods, and its currency.
+typedef DemoBillOrder = ({
+  String orderId,
+  int acceptedCents,
+  int? acceptedGrossCents,
+  int acceptedLines,
+  String currency,
+});
 
 /// The comparison of the Demo's bills with the goods their orders accepted.
 mixin DemoPurchaseVariance on DemoPurchaseBook {
@@ -25,6 +31,10 @@ mixin DemoPurchaseVariance on DemoPurchaseBook {
 
   /// The same with tax.
   int _billedGrossCents(PurchaseDetail d) => _less(d, (l) => l.grossCents);
+
+  /// How many lines the bill [d] and its credit notes have.
+  int _lineCount(PurchaseDetail d) =>
+      demoNotesOf(this, d.summary.id).fold(d.lines.length, (sum, note) => sum + note.lines.length);
 
   /// The sum of [amount] over the lines of the bill [d], less its credit notes.
   int _less(PurchaseDetail d, int Function(PurchaseLine line) amount) {
@@ -50,13 +60,16 @@ mixin DemoPurchaseVariance on DemoPurchaseBook {
       billedBeforeCents: others.fold(0, (sum, d) => sum + _billedNetCents(d)),
     );
     final bill = held[i];
-    bool agrees(int billed, int expected) => !varianceHeld(
+    bool agrees(int billed, int expected, {int roundingCents = 0}) => !varianceHeld(
       billedNetCents: billed,
       expectedCents: expected,
       tolerancePercent: varianceTolerancePercent,
       sameCurrency: bill.summary.currency.isEmpty || bill.summary.currency == order.currency,
+      roundingCents: roundingCents,
     );
-    // where every price has the VAT in it, the amount with VAT agrees as well as the one before it
+    // where every price has the VAT in it, the amount with VAT agrees as well as the one before it; before VAT the two
+    // are then apart by the rounding of each line, or the bill has another rate of VAT
+    final rounding = order.acceptedLines + _lineCount(bill) + others.fold<int>(0, (sum, d) => sum + _lineCount(d));
     final withVat = switch (order.acceptedGrossCents) {
       final gross? => expectedPayableCents(
         acceptedCents: gross,
@@ -65,7 +78,11 @@ mixin DemoPurchaseVariance on DemoPurchaseBook {
       null => null,
     };
     return (
-      agrees: agrees(_billedNetCents(bill), expected) || (withVat != null && agrees(_billedGrossCents(bill), withVat)),
+      agrees:
+          agrees(_billedNetCents(bill), expected) ||
+          (withVat != null &&
+              agrees(_billedGrossCents(bill), withVat) &&
+              agrees(_billedNetCents(bill), expected, roundingCents: rounding)),
       expectedCents: expected,
     );
   }
