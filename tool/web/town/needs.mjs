@@ -11,6 +11,7 @@ import { lineOfNote } from './moneyback.mjs';
 import { bookingsOf, lessonIn } from './lessons.mjs';
 import { billsMonth } from './months.mjs';
 import { hoursOf } from './hours.mjs';
+import { invoicesOrder, orderBilledBy } from './orderbills.mjs';
 import { phaseOf, pieceOf, summedBy } from './projects.mjs';
 import { quoteFor } from './quotes.mjs';
 import { table } from './reader.mjs';
@@ -62,6 +63,7 @@ const NEEDS = {
     return all.filter(isOfIt).map((l) => l.id);
   },
   Document: (context, { line, plan, all }, rows) => {
+    if (invoicesOrder(context, { line, plan })) return [orderBilledBy(context.file, { line, plan }).ID]; // its page makes the invoice
     if (/ × \d+$/.test(documentOf(context.file, line)?.Description ?? '') && !fromStock(context.file, { line, plan })) return all.filter((l) => l.link === line.link && (l.kind === 'PO' || (l.kind === 'Stock' && l.detail === 'Receipt'))).map((l) => l.id);
     if (closesTill(context, { line, plan })) return all.filter((l) => ticketOf(context.file, l)).map((l) => l.id);
     // the button of the bill says its amount, and what a member took in the month is a part of it

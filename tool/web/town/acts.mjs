@@ -11,6 +11,7 @@ import { billMonth, billsMonth, chargePass } from './months.mjs';
 import { billsPass, compareLeft, manageMember, sellPass, usesPass } from './passes.mjs';
 import { bringCards, matchCards, paysCards } from './cards.mjs';
 import { billsOrder, deliver, delivers, takenByOrder } from './deliveries.mjs';
+import { invoiceOrder, invoicesOrder } from './orderbills.mjs';
 import { credit, creditedBySupplier, creditsCustomer, payBack, paysBack, takeSupplierCredit } from './returns.mjs';
 import { checkStock, takenBySales } from './stock.mjs';
 import { booksDesk, booksRoom, comeIn, reserveDesk, reserveRoom } from './bookings.mjs';
@@ -66,7 +67,7 @@ export const ACTS = {
   Transfer: [{ can: movesGoods, act: moveGoods }],
   Count: [{ can: countsGoods, act: countGoods }],
   Order: [{ can: ({ file }, { line }) => !!goodsOf(file, line), act: order }],
-  Document: [{ can: buys, act: bill }, { can: invoices, act: invoice }, { can: ({ file }, the) => !!fromStock(file, the), act: invoice }, { can: billsOrder, act: invoice }, { can: sellsTicket, act: invoice }, { can: billsProject, act: billProject }, { can: sellsProduct, act: sellProduct }, { can: billsPass, act: chargePass }, { can: billsMonth, act: billMonth }, { can: closesTill, act: closeDay }],
+  Document: [{ can: buys, act: bill }, { can: invoicesOrder, act: invoiceOrder }, { can: invoices, act: invoice }, { can: ({ file }, the) => !!fromStock(file, the), act: invoice }, { can: billsOrder, act: invoice }, { can: sellsTicket, act: invoice }, { can: billsProject, act: billProject }, { can: sellsProduct, act: sellProduct }, { can: billsPass, act: chargePass }, { can: billsMonth, act: billMonth }, { can: closesTill, act: closeDay }],
   'Time entry': [{ can: recordsHours, act: recordHours }],
   Baseline: [{ can: ofProject, act: planHours }],
   Kickoff: [{ can: ofProject, act: beginPhase }],
