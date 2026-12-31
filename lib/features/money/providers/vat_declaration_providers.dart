@@ -98,7 +98,11 @@ VatRegisterTill? _registerTill(Ref ref) {
   // features not known yet are no space without a till
   final inUse = featureOn(ref.watch(enabledFeatureKeysProvider), _tillKey, byDefault: true);
   if (!inUse && !workspace.featureFlags.containsKey(_tillKey)) return null;
-  return (read: (from, to) => reader.issued((workspaceId: workspace.id, from: from, to: to)), inUse: inUse);
+  return (
+    workspaceId: workspace.id,
+    read: (from, to) => reader.issued((workspaceId: workspace.id, from: from, to: to)),
+    inUse: inUse,
+  );
 }
 
 /// The registers and the annual summary of a Spanish or an Italian space,

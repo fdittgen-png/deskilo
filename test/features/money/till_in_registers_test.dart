@@ -73,7 +73,7 @@ VatRegisterFiles _files(String country, {Future<TillIssued> Function(DateTime fr
   invoices: () async => [_invoice],
   declarations: () async => const [],
   reference: ActiveTaxReference.current,
-  till: sold == null ? null : (read: sold, inUse: true),
+  till: sold == null ? null : (workspaceId: 'ws-1', read: sold, inUse: true),
 );
 
 final _start = DateTime(2026, 3), _end = DateTime(2026, 3, 31);

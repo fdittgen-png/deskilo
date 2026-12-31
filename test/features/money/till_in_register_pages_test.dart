@@ -105,6 +105,7 @@ void main() {
     await open(tester, 'ES', selling: true);
     await press(tester, 'vat-register-es-sii');
     expect(saved, isEmpty);
+    expect(find.byType(VatRegisterNotInFileDialog), findsOneWidget);
     expect(find.textContaining('1 sale at the till'), findsOneWidget);
     expect(find.textContaining('6.05'), findsOneWidget);
     expect(find.textContaining('B-0012'), findsOneWidget);
@@ -186,6 +187,16 @@ void main() {
     await open(tester, 'IT', selling: null);
     expect(find.byKey(const ValueKey('vat-register-it-registro')), findsOneWidget);
     expect(find.byKey(const ValueKey('vat-register-it-corrispettivi')), findsNothing);
+  });
+
+  testWidgets('an Italian till that is switched off keeps its file for a period it sold in', (tester) async {
+    final button = find.byKey(const ValueKey('vat-register-it-corrispettivi'));
+    till.inside.held = const TillInReturns(currency: 'EUR', sales: 2, salesMinor: 1613);
+    await open(tester, 'IT', selling: false);
+    expect(button, findsOneWidget);
+  });
+
+  testWidgets('an Italian till that is switched off and sold nothing is offered no file', (tester) async {
     await open(tester, 'IT', selling: false);
     expect(find.byKey(const ValueKey('vat-register-it-corrispettivi')), findsNothing);
   });

@@ -149,7 +149,7 @@ void main() {
       till: till,
     );
     final golden = File('test/parity/golden/es_register/sii_year.xml').readAsStringSync();
-    for (final till in [null, (read: (DateTime from, DateTime to) async => const TillIssued(), inUse: true)]) {
+    for (final till in [null, (workspaceId: 'ws-1', read: (DateTime from, DateTime to) async => const TillIssued(), inUse: true)]) {
       final message = await files(till).esSii(start: DateTime.utc(2026), end: DateTime.utc(2026, 12, 31));
       expect(utf8.decode(message!.bytes).trimRight(), golden.trimRight(), reason: till == null ? 'none' : 'empty');
     }

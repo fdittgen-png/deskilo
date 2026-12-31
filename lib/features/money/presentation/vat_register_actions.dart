@@ -19,7 +19,6 @@ import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../workspace/providers/workspace_providers.dart';
 import '../application/vat_register_files.dart';
 import '../domain/vat_filing_terms.dart';
 import '../domain/vat_registers.dart';
@@ -153,15 +152,13 @@ class VatCountryRegisters extends ConsumerWidget {
   }
 
   /// Whether there are takings to save a file of: the space sells at a till, or a till that is switched off by now sold in the
-  /// period. Where that cannot be read the button stays, and says so when it is pressed.
+  /// period. Where that cannot be read the page says so above, and the button stays.
   bool _hasTakings(WidgetRef ref) {
     final till = ref.watch(vatRegisterFilesProvider).till;
     if (till == null || till.inUse) return till != null;
-    final workspaceId = ref.watch(currentWorkspaceProvider).settled?.id;
-    if (workspaceId == null) return false;
-    final read = ref.watch(tillInReturnsProvider((workspaceId: workspaceId, from: start, to: end)));
-    final held = read.settled?.till;
-    return read.hasError || (held != null && (held.sales > 0 || held.corrections > 0));
+    final read = ref.watch(tillInReturnsProvider((workspaceId: till.workspaceId, from: start, to: end)));
+    if (read.settled case (till: final held)) return held != null && (held.sales > 0 || held.corrections > 0);
+    return !read.isLoading;
   }
 
   Future<void> _esLibro(BuildContext context, WidgetRef ref) async {
@@ -289,7 +286,7 @@ class VatCountryRegisters extends ConsumerWidget {
       return;
     }
     if (notes.isNotEmpty) {
-      final save = await showAppDialog<bool>(context: context, builder: (context) => _NotInFileDialog(notes: notes));
+      final save = await showAppDialog<bool>(context: context, builder: (context) => VatRegisterNotInFileDialog(notes: notes));
       if (save != true || !context.mounted) return;
     }
     await savePdfToDownloads(
@@ -302,8 +299,8 @@ class VatCountryRegisters extends ConsumerWidget {
 }
 
 /// Says what a register does not hold before it is saved: [notes], one paragraph each. True when the person saves it.
-class _NotInFileDialog extends StatelessWidget {
-  const _NotInFileDialog({required this.notes});
+class VatRegisterNotInFileDialog extends StatelessWidget {
+  const VatRegisterNotInFileDialog({required this.notes});
 
   final List<String> notes;
 

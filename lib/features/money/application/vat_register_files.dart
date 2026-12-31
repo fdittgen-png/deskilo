@@ -25,8 +25,8 @@ import 'jurisdiction/register_context_builder.dart';
 
 typedef VatRegisterFile = ({String fileName, Uint8List bytes});
 
-/// The till of the space: who reads its receipts of a period, and whether the space sells at one today.
-typedef VatRegisterTill = ({Future<TillIssued> Function(DateTime from, DateTime to) read, bool inUse});
+/// The till of the space [workspaceId]: who reads its receipts of a period, and whether the space sells at one today.
+typedef VatRegisterTill = ({String workspaceId, Future<TillIssued> Function(DateTime from, DateTime to) read, bool inUse});
 
 /// Writes the registers of the space from what it issued. A file that takes the till is never written without it: it reads
 /// the till itself where nobody hands it one, and a reading that fails ends in that failure.
