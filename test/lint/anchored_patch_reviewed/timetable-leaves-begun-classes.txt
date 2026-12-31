@@ -1,0 +1,6 @@
+# restates session_generate (1394, 1539) and session_change_set_publish (1167, 1331, 1354, 1539) from their snapshots
+# (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry every patch; against them the change is what
+# happens to a class that has begun and to an hour that is over, and the field "begun" of both answers. pgTAP 1569 runs both, 674,
+# 692, 760, 973 and 983 the rest of them.
+session_generate@1569
+session_change_set_publish@1569

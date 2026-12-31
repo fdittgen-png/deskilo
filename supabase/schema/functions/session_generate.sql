@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.session_generate(p_entry_id uuid, p_until date, p_booked text DEFAULT 'keep'::text)
+CREATE OR REPLACE FUNCTION public.session_generate(p_entry_id uuid, p_until date, p_booked text DEFAULT 'keep'::text, p_by_hand date DEFAULT NULL::date)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -36,6 +36,9 @@ declare
   v_entry_leaders jsonb;
   v_leaders jsonb;
   v_capacity int;
+  v_now timestamptz;
+  v_begun jsonb := '[]'::jsonb;
+  v_first boolean;
 begin
   perform public.session_timetable_lock((select t.workspace_id from public.session_timetable_entries t where t.id = p_entry_id));
   perform pg_advisory_xact_lock(hashtextextended('session_entry:' || p_entry_id::text, 0));
@@ -50,7 +53,10 @@ begin
   perform public.session_entries_lock(array[e.id]);
   v_entry_leaders := public.session_entry_leaders_list(e.id);
   select w0.timezone into v_zone from public.workspaces w0 where w0.id = e.workspace_id;
-  v_today := (public.business_now(e.workspace_id) at time zone v_zone)::date;
+  v_now := public.business_now(e.workspace_id);
+  v_today := (v_now at time zone v_zone)::date;
+  -- the first run of a new entry: only its answer says that today's hour is over, no later one says it again
+  v_first := e.revision = 1 and not exists (select 1 from public.sessions t where t.entry_id = e.id);
   if e.course_series_id is not null then
     select cs.occurrences into v_cap from public.session_course_series cs where cs.id = e.course_series_id;
   end if;
@@ -73,7 +79,10 @@ begin
     v_day := v_start + ((e.weekday - extract(isodow from v_start)::int + 7) % 7);
     while v_day <= least(coalesce(e.valid_until, p_until), p_until) loop
       v_closed := exists (select 1 from public.closure_days c where c.workspace_id = e.workspace_id and c.day = v_day);
-      if not v_closed then
+      -- a session given before the day was closed is one of the course
+      if not v_closed or exists (select 1 from public.sessions t
+           where t.entry_id = e.id and t.recurrence_date = v_day and t.occurrence_index = 0 and t.starts_at <= v_now
+             and t.state not in ('cancelled', 'expired')) then
         v_count := v_count + 1;
       end if;
       exit when v_cap is not null and v_count > v_cap;
@@ -91,7 +100,12 @@ begin
         end if;
 
         if v_closed or x.kind = 'cancelled' then
-          if s.id is not null and s.state = 'scheduled' then
+          -- a day closed after its class began closes the next one; only the act that calls this date off takes a begun class
+          if s.state = 'scheduled' and s.starts_at <= v_now
+             and (x.kind is distinct from 'cancelled' or p_by_hand is distinct from v_day) then
+            v_begun := v_begun || jsonb_build_object('session_id', s.id, 'date', (s.starts_at at time zone v_zone)::date,
+                                                     'starts_at', s.starts_at, 'reason', 'has_begun');
+          elsif s.id is not null and s.state = 'scheduled' then
             if v_booked and p_booked = 'keep' then
               v_affected := v_affected || s.id;
             elsif v_booked and p_booked = 'move' then
@@ -115,10 +129,14 @@ begin
           v_capacity := coalesce(x.capacity, e.capacity);
           v_room := coalesce(x.room_id, e.room_id);
           select * into w from public.session_wall_instant(v_on, v_at, v_zone, e.dst_policy);
-          -- the course follows the entry as the service does; a session that has begun stays in what it was given as
-          v_series := case when greatest(s.starts_at, w.instant) > public.business_now(e.workspace_id) then e.course_series_id else s.course_series_id end;
+          -- the course follows the entry as the service does
+          v_series := e.course_series_id;
           begin
-            if s.id is null then
+            if s.id is null and w.instant <= v_now then
+              if v_first then
+                v_begun := v_begun || jsonb_build_object('session_id', null, 'date', v_on, 'starts_at', w.instant, 'reason', 'hour_over');
+              end if;
+            elsif s.id is null then
               insert into public.sessions (workspace_id, service_id, practitioner_id, room_id, course_series_id, starts_at,
                                            ends_at, buffer_before_minutes, buffer_after_minutes, occupied, capacity, origin,
                                            state, entry_id, recurrence_date, occurrence_index, entry_revision, wall_note)
@@ -132,6 +150,18 @@ begin
                 perform public.session_leaders_write(s.id, v_leaders);
               end if;
               v_made := v_made + 1;
+            elsif s.starts_at <= v_now or w.instant <= v_now then
+              -- a class that has begun was given as it stands, and one to come does not go to an hour that is over: it is
+              -- named when the timetable says something else by now
+              if s.state = 'scheduled'
+                 and ((s.starts_at, s.ends_at, s.practitioner_id, s.room_id, s.service_id, s.capacity, s.buffer_before_minutes,
+                       s.buffer_after_minutes)
+                      is distinct from (w.instant, w.instant + make_interval(mins => e.duration_minutes), v_practitioner, v_room,
+                                        e.service_id, v_capacity, e.buffer_before_minutes, e.buffer_after_minutes)
+                      or public.session_leaders_list(s.id) is distinct from v_leaders) then
+                v_begun := v_begun || jsonb_build_object('session_id', s.id, 'date', (s.starts_at at time zone v_zone)::date,
+                  'starts_at', s.starts_at, 'reason', case when s.starts_at <= v_now then 'has_begun' else 'hour_over' end);
+              end if;
             elsif s.state = 'scheduled' or (s.state = 'cancelled' and s.state_reason in ('closed', 'exception', 'entry_changed'))
             then
               if s.starts_at is distinct from w.instant
@@ -197,11 +227,17 @@ begin
     end loop;
   end if;
 
-  -- the entry's later sessions it no longer makes (retired, shortened, moved to another weekday, a course already whole)
+  -- the entry's later sessions it no longer makes (retired, shortened, moved to another weekday, a course already whole); one
+  -- that has begun was given all the same
+  v_begun := v_begun || (select coalesce(jsonb_agg(jsonb_build_object('session_id', t.id, 'date', (t.starts_at at time zone v_zone)::date,
+                                                     'starts_at', t.starts_at, 'reason', 'has_begun') order by t.starts_at), '[]')
+                           from public.sessions t
+                          where t.entry_id = e.id and t.recurrence_date >= v_today and t.recurrence_date <= p_until
+                            and t.state = 'scheduled' and t.starts_at <= v_now and not (t.recurrence_date = any (v_seen)));
   for s in
     select * from public.sessions t
      where t.entry_id = e.id and t.recurrence_date >= v_today and t.recurrence_date <= p_until
-       and t.state = 'scheduled' and not (t.recurrence_date = any (v_seen))
+       and t.state = 'scheduled' and t.starts_at > v_now and not (t.recurrence_date = any (v_seen))
   loop
     if exists (select 1 from public.session_bookings b where b.session_id = s.id and b.state <> 'cancelled') then
       if p_booked = 'keep' then
@@ -238,6 +274,6 @@ begin
 
   return jsonb_build_object('made', v_made, 'changed', v_changed, 'cancelled', v_cancelled,
                             'affected', to_jsonb(v_affected), 'skipped', v_skipped,
-                            'moved', to_jsonb(v_moved), 'called_off', to_jsonb(v_called_off));
+                            'moved', to_jsonb(v_moved), 'called_off', to_jsonb(v_called_off), 'begun', v_begun);
 end;
 $function$
