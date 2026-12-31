@@ -70,6 +70,9 @@ ExactDecimal projectAmountSum(List<ExactDecimal> amounts) {
   return _decimal(amounts.fold(BigInt.zero, (sum, a) => sum + projectAmountUnits(a, scale)), scale);
 }
 
+/// [minor] of the smallest unit of a currency with [digits] decimals as an amount; it is not negative.
+ExactDecimal projectAmountOfMinor(int minor, int digits) => _decimal(BigInt.from(minor), digits);
+
 /// How many decimals of an hour an invoice line holds.
 const _hourDecimals = 6;
 

@@ -114,6 +114,15 @@ int projectEntryMinor(ProjectEntry entry, ExactDecimal price, int digits) => swi
   _ => projectMinorOf(price, digits, count: BigInt.one, parts: BigInt.one),
 };
 
+/// What [entry] sells for before VAT, in a currency with [digits] decimals: a price with the VAT in it comes to what the
+/// server says its invoice line does. Null without a price, and where the server did not say it.
+ExactDecimal? projectEntrySales(ProjectEntry entry, int digits) => switch ((entry.sell, entry.sellNet)) {
+  (null, _) => null,
+  (final price?, _) when !entry.sellGross => projectEntryTotal(entry, price, digits),
+  (_, final net?) => projectAmountOfMinor(net, digits),
+  _ => null,
+};
+
 /// The hourly rates already used on [entries], one per kind of work (the
 /// newest entry's that has a price): offered again when time is logged.
 List<ProjectEntry> projectRates(List<ProjectEntry> entries) => {
