@@ -57,6 +57,7 @@ async function openShop(seller, t) {
   // With the shop came its stock and its counts, invoices, credit notes and VAT; with two answers quotes, orders, delivery.
   await registerForVat(seller, t);
   await addCustomer(seller, t, {
+    byLetters: true,
     name: CUSTOMER, street: '5 rue de Rivoli', postalCode: '75004', city: 'Paris', vatId: 'FR96552100554',
   });
   await seller.measure('Stock item', { fill: (app) => typeItem(app, t, GOODS[0]), button: t('stockEditSave') });

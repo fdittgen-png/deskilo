@@ -272,9 +272,9 @@ export async function registerWhileInvoicing(person, t) {
 
 /**
  * Types a customer, a business named [name] with an address in France and, for one with a VAT number, [vatId]. They are
- * no member and have no account.
+ * no member and have no account. With [byLetters] the country is emptied and typed anew, key by key.
  */
-export async function typeCustomer(app, t, { name, street, postalCode, city, vatId }) {
+export async function typeCustomer(app, t, { name, street, postalCode, city, vatId, byLetters = false }) {
   await open(app, [t('uxNavSales')], t('billingCustomersTitle'));
   await app.tap(t('billingCustomersAdd'));
   await app.fill(t('billingCustomerCompany'), name);
@@ -286,7 +286,19 @@ export async function typeCustomer(app, t, { name, street, postalCode, city, vat
   await app.press('Tab');
   const country = await app.held();
   if (!country.startsWith(t('countryNameFR'))) throw new Error('the country is "' + country + '", not that of the business');
+  if (byLetters) await retypeCountry(app, t('countryNameFR'));
   if (vatId) await app.fill(t('billingCustomerVatId'), vatId);
+}
+
+/**
+ * Empties the country the cursor is in and types [country] key by key, as a person does. The list closes first and opens
+ * anew over the empty field: the cursor has to stay in the field for that, or the letters arrive nowhere.
+ */
+async function retypeCountry(app, country) {
+  for (const key of ['Escape', 'ControlOrMeta+A', 'Backspace', ...country]) await app.press(key);
+  const typed = await app.held();
+  if (typed !== country) throw new Error('of the country "' + country + '" the field holds "' + typed + '"');
+  await app.press('Tab'); // takes the marked entry
 }
 
 /** Adds the customer that typeCustomer types. */
