@@ -157,6 +157,29 @@ async function lockMonth(context, { line, plan }) {
 }
 lockMonth.nextDay = true;
 
+/**
+ * Opens the month of [line], its lock, again on the page, with [reason]. The book forgets the lock, so that the next run
+ * closes the month again. Answers what the sheet of the periods says then.
+ */
+export async function openMonth(context, { line, plan }, reason) {
+  const { book, t } = context, owner = await ownerOf(context, plan), reopened = t('bookPeriodsReopened', { reason });
+  const of = (words) => words.filter((one) => /bookPeriods|\d{4}|: /.test(one) && !one.startsWith('button')).slice(0, 12);
+  if (book.of(line.id)?.state !== 'done') throw new Error(line.id + ': the month is not closed in the book');
+  return owner.step('opens the month again: ' + reason, async (app) => {
+    await openPeriods(app, t);
+    if (!(await app.words()).some((one) => one.includes(reopened))) {
+      await app.tap(t('bookPeriodsReopen'));
+      await app.fill(t('bookPeriodsReason'), reason);
+      await app.tap(t('bookPeriodsReopen'), { nth: -1 }); // the button of the question says the same as the one that opened it
+      await app.see(reopened);
+    }
+    const said = of(await app.words());
+    await app.press('Escape');
+    book.write(line.id, { state: 'undone', reason });
+    return said;
+  });
+}
+
 /** Reads on the page of the accounting that no movement of the bank waits for a person. */
 const noneWaits = reads('reads that no line of the bank waits', async (app, { t }) => {
   await open(app, [t('uxNavFinance')], t('hubAccountingTitle'));

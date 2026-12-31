@@ -9,6 +9,7 @@ import { joinsWithShare, setShare } from './fees.mjs';
 import { recordHours, recordsHours } from './hours.mjs';
 import { billMonth, billsMonth, chargePass } from './months.mjs';
 import { billsPass, manageMember, sellPass } from './passes.mjs';
+import { bringCards, matchCards, paysCards } from './cards.mjs';
 import { deliver, delivers, takenByOrder } from './deliveries.mjs';
 import { credit, creditedBySupplier, creditsCustomer, payBack, paysBack, takeSupplierCredit } from './returns.mjs';
 import { checkStock, takenBySales } from './stock.mjs';
@@ -73,8 +74,8 @@ export const ACTS = {
   Entitlement: [{ can: readsPlan, act: comparePlan }],
   Tab: [{ can: putsOnTab, act: putOnTab }],
   'Supplier bill': [{ can: buys, act: bill }],
-  Settlement: [{ can: onStatement, act: settle }],
-  'Bank match': [{ can: matches, act: match }, { can: paysSupplier, act: matchSupplier }],
+  Settlement: [{ can: paysCards, act: bringCards }, { can: onStatement, act: settle }],
+  'Bank match': [{ can: paysCards, act: matchCards }, { can: matches, act: match }, { can: paysSupplier, act: matchSupplier }],
   ...CLOSING,
 
   /** The balance at the beginning came with the setup, as the first statement of the bank: the page has to show its amount. */

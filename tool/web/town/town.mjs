@@ -7,6 +7,7 @@
 //   node tool/web/town/town.mjs correct SCENARIO PLAN --only BA [--stack one]
 //   node tool/web/town/town.mjs setup SCENARIO PLAN [--only BA,MI] [--stack one] [--web build/web]
 //   node tool/web/town/town.mjs hours SCENARIO PLAN --to 2031-01-31 --only BA [--stack one]
+//   node tool/web/town/town.mjs reopen SCENARIO PLAN --month 2031-01 --only BA --reason WORDS [--stack one]
 //   node tool/web/town/town.mjs figures SCENARIO PLAN --on 2031-01-31 --only BA,MI [--stack one]
 //   node tool/web/town/town.mjs night SCENARIO PLAN --month 2031-01 --only BA,MI [--stack one]
 //   node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05 [--only BA,MI] [--retry]
@@ -21,7 +22,7 @@ import { assertLocal, failureReport, stackOf, wordsFrom } from '../walk/guard.mj
 import { Book, homeOf, keepCopy } from './book.mjs';
 import { wayOf } from './acts.mjs';
 import { figuresAgain } from './again.mjs';
-import { monthOf } from './closing.mjs';
+import { monthOf, openMonth } from './closing.mjs';
 import { againstFile } from './compare.mjs';
 import { matchesMissed, putRight } from './corrections.mjs';
 import { daysOf, live } from './days.mjs';
@@ -134,6 +135,18 @@ const COMMANDS = {
         await context.windows.only(one.owner.id);
         const rows = await hoursMissed({ ...context, file }, one, lines.filter((line) => line.business === one.id && line.date <= opt('to')), ownerOf, notYet);
         console.log(one.id + ': ' + rows.length + ' entries recorded for their own day');
+      }
+    });
+  },
+  /** Opens the closed month --month again on the page of the businesses of --only, with --reason; `live` up to its last day closes it again. */
+  reopen: async ([scenario, plan]) => {
+    if (!scenario || !plan || !opt('month') || !opt('only') || !opt('reason')) throw new Error('reopen needs the scenario, the plan, --month, --only and --reason');
+    const file = readFile(scenario), lines = readScenario(file);
+    await withTown(async (context) => {
+      for (const one of plannedBusinesses(file, readFile(plan), opt('only').split(','))) {
+        await context.windows.only(one.owner.id);
+        const lock = lines.find((line) => line.business === one.id && line.kind === 'Lock' && line.date.startsWith(opt('month')));
+        console.log(one.id + ': ' + (await openMonth({ ...context, file }, { line: lock, plan: one }, opt('reason'))).join('\n  '));
       }
     });
   },

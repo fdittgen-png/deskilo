@@ -108,6 +108,9 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
   bank still has to match, each on its page, walks the month-close wizard to its end, and closes the month in the books. The
   lock waits for every bill of its day. Both are done on the first minute of the next day: a month is closed when its last day is over. It needs "Accounting periods" among the functions of the plan.
   The first balance of the account is set aside with its reason before, since the books have no opening entry for it.
+- **cards.mjs** reads the card sales of a day in as one payment of the bank and says on that movement which day of the till it pays. Both can be done
+  later, on whatever day the business stands, while the month is open. `town.mjs reopen SCENARIO PLAN --month 2031-01 --only BA --reason WORDS`
+  opens a closed month again on the page, with its reason; `live` up to the last day of the month closes it again.
 - **stock.mjs** compares what is left of an item once the sales and the tabs of the day are done.
 - **deliveries.mjs** hands over goods that an invoice sells from the stock: "fromStock": {"Lunch": "Roll"} in the plan says that "Lunch × 5" on an
   invoice is five rolls. The invoice names the item and the price of one; the goods leave with the line "Delivery" of the scenario, and the stock is
