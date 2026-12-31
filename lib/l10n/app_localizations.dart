@@ -65958,7 +65958,7 @@ abstract class AppLocalizations {
   /// **'VAT declarations'**
   String get numberSequenceJournalVatDeclaration;
 
-  /// Under the next number of a series once nine tenths of the numbers with its digits are used; number is the first longer one, such as 10000
+  /// Under the next number of a series once nine tenths of the numbers with its digits are used; number is the first longer one and arrives formatted, such as 10000
   ///
   /// In en, this message translates to:
   /// **'From {number} on, numbers are one digit longer.'**

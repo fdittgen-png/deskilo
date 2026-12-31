@@ -57877,7 +57877,7 @@
   },
   "numberSequenceLonger": "From {number} on, numbers are one digit longer.",
   "@numberSequenceLonger": {
-    "description": "Under the next number of a series once nine tenths of the numbers with its digits are used; number is the first longer one, such as 10000",
+    "description": "Under the next number of a series once nine tenths of the numbers with its digits are used; number is the first longer one and arrives formatted, such as 10000",
     "placeholders": {
       "number": {
         "type": "String"

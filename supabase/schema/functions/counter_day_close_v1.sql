@@ -22,7 +22,7 @@ declare
 begin
   v_me := public.counter_finance_actor(p_workspace_id);
   if p_request_id is null or p_business_date is null then
-    raise exception 'a day is closed with a request id and its date' using errcode = '22023';
+    raise exception 'a day is closed with a request id and its date' using errcode = 'DKN02';
   end if;
   v_today := public.workspace_today(p_workspace_id);
   if p_business_date > v_today then

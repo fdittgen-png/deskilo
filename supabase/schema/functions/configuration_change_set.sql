@@ -23,7 +23,7 @@ declare
   v_has_default boolean;
 begin
   if p_mode not in ('mirror', 'merge') then
-    raise exception 'unknown change-set mode %', p_mode;
+    raise exception 'unknown change-set mode %', p_mode using errcode = 'DKN02';
   end if;
   v_dst := public.export_entities(p_to, p_entities);
   v_has_default := exists (select 1 from jsonb_array_elements(coalesce(v_dst->'tables'->'vat_rates', '[]'::jsonb)) d
