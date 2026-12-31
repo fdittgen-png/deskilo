@@ -13760,6 +13760,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Konfiguration trägt das nicht, deshalb bleibt es, wie es ist:';
 
   @override
+  String get configurationLeftNumberDate =>
+      'Die hier vergebenen Nummern zeigen mehr vom Datum als die Konfiguration, eine könnte also doppelt vorkommen. Geben Sie diesen Serien hier zuerst ein anderes Präfix; bis dahin wird nichts übernommen:';
+
+  @override
+  String get configurationLeftNumberPair =>
+      'In der Konfiguration beginnen diese Nummern öfter neu, als sie ihr Datum zeigen, eine könnte also doppelt vorkommen. Es wird nichts übernommen:';
+
+  @override
   String get configurationLeftOther => 'Das ist nicht angekommen.';
 
   @override
@@ -13840,6 +13848,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String configurationRowKeptHere(String part) {
     return '$part: Was dieses Unternehmen selbst angegeben hat, bleibt, wie es ist.';
+  }
+
+  @override
+  String configurationRowNumberDate(String part, String name) {
+    return '$part, $name: Die hier vergebenen Nummern zeigen mehr vom Datum als die Konfiguration, eine Nummer könnte also doppelt vorkommen. Geben Sie dieser Serie hier zuerst ein anderes Präfix; bis dahin wird diese Gruppe nicht angewendet.';
+  }
+
+  @override
+  String configurationRowNumberPair(String part, String name) {
+    return '$part, $name: In der Konfiguration beginnen die Nummern öfter neu, als sie ihr Datum zeigen, eine Nummer könnte also doppelt vorkommen. Diese Gruppe wird nicht angewendet.';
   }
 
   @override
@@ -43725,6 +43743,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get numberSequenceJournalVatDeclaration => 'USt-Voranmeldungen';
+
+  @override
+  String numberSequenceLonger(String number) {
+    return 'Ab $number haben die Nummern eine Stelle mehr.';
+  }
 
   @override
   String get numberSequenceNext => 'Nächste Nummer';

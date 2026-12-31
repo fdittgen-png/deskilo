@@ -6591,6 +6591,8 @@
   "configurationLeftFeature": "Cette entreprise n'utilise pas la fonction concernée, donc ce n'est pas arrivé :",
   "configurationLeftKeptHere": "Cette entreprise l'a indiqué elle-même, et le garde :",
   "configurationLeftNotCarried": "Une configuration ne transporte pas ceci, donc cela reste tel quel :",
+  "configurationLeftNumberDate": "Les numéros attribués ici montrent davantage de la date que la configuration, l’un d’eux pourrait donc revenir deux fois. Donnez d’abord ici un autre préfixe à ces séries ; d’ici là, rien n’est repris :",
+  "configurationLeftNumberPair": "Dans la configuration, ces numéros recommencent plus souvent qu’ils n’affichent leur date, l’un d’eux pourrait donc revenir deux fois. Rien n’est repris :",
   "configurationLeftOther": "Ceci n'est pas arrivé.",
   "configurationLeftPermission": "Vous ne pouvez pas modifier ceci, donc cela reste tel quel :",
   "configurationLeftPrice": "La configuration n'indique pas de prix ; donnez-en un ici :",
@@ -6610,6 +6612,8 @@
   "configurationRowChangedHere": "{part} : « {name} » a été modifié ici. Ceci reste tel quel : {fields}.",
   "configurationRowClash": "{part} : « {name} » reste tel quel. Cette entreprise a le sien sous ce nom.",
   "configurationRowKeptHere": "{part} : ce que cette entreprise a indiqué elle-même reste tel quel.",
+  "configurationRowNumberDate": "{part}, {name} : les numéros attribués ici montrent davantage de la date que la configuration, un numéro pourrait donc revenir deux fois. Donnez d’abord ici un autre préfixe à cette série ; d’ici là, ce groupe n’est pas appliqué.",
+  "configurationRowNumberPair": "{part}, {name} : dans la configuration, les numéros recommencent plus souvent qu’ils n’affichent leur date, un numéro pourrait donc revenir deux fois. Ce groupe n’est pas appliqué.",
   "configurationRowOther": "{part} : « {name} » est à vérifier.",
   "configurationStillToDo": "Encore à faire ici",
   "configureWorkspaceTitle": "Configurer l’espace",
@@ -22091,6 +22095,7 @@
   "@numberSequenceJournalVatDeclaration": {
     "description": "#928 number-sequence adopters: numberSequenceJournalVatDeclaration"
   },
+  "numberSequenceLonger": "À partir de {number}, les numéros ont un chiffre de plus.",
   "numberSequenceNext": "Prochain numéro",
   "@numberSequenceNext": {
     "description": "#925 number sequences: numberSequenceNext"

@@ -6672,7 +6672,7 @@ Les données de base sont les listes avec lesquelles votre entreprise est config
 
 **Intervenants** : voir [Intervenants](#intervenants).
 
-**Séquences de numérotation** : comment chaque journal numérote ses documents (préfixe, date, chiffres, remise à zéro du compteur), quand la fonction **Séquences de numérotation** est active et que vous avez **Gérer les tarifs et règles de facturation**. La carte ouvre [Séquences de numérotation](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences).
+**Séquences de numérotation** : comment chaque journal numérote ses documents (préfixe, date, chiffres, remise à zéro du compteur), quand la fonction **Séquences de numérotation** est active et que vous avez **Gérer les tarifs et règles de facturation**. La carte ouvre [Séquences de numérotation](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences). Quand une série a presque épuisé ses chiffres, sa carte dit à partir de quel numéro il y en a un de plus.
 
 **Politiques de conservation** et **Stockages de données**, quand l’entreprise tient ses registres de confidentialité (voir [Registres de confidentialité](#registres-de-confidentialité)).
 
