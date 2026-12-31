@@ -23,7 +23,7 @@ final bookStartProvider = FutureProvider.autoDispose
   final features = await ref.watch(enabledFeaturesProvider.future);
   final invoices = await invoicesRead;
   final profiles = await profilesRead;
-  final days = [for (final i in invoices) i.issuedAt];
+  final days = [for (final i in invoices) i.issuedOn];
   // Without the feature nothing is closed: the server refuses to list periods then.
   final closed = features.contains(WorkspaceFeature.accountingPeriods)
       ? (await ref.watch(bookPeriodsProvider(scope.workspaceId).future)).periods

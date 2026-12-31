@@ -112,8 +112,11 @@ class RegisterDocument {
   /// The day the return states the tax of a deposit on, where it is not the day of the document; null for every other document.
   final DateTime? vatFallsDueOn;
 
-  /// The day that decides which period of a register the document stands in.
-  DateTime get periodDay => vatFallsDueOn ?? issuedAt;
+  /// The day it was issued on, date-only, on the clock [issuedAt] carries.
+  DateTime get issuedOn => DateTime(issuedAt.year, issuedAt.month, issuedAt.day);
+
+  /// The day that decides which period of a register the document stands in, date-only.
+  DateTime get periodDay => vatFallsDueOn ?? issuedOn;
 
   /// A negative total is a credit note.
   bool get isCreditNote => totalCents < 0;

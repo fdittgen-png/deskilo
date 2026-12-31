@@ -13,7 +13,6 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/state/settled_value.dart';
-import '../../../core/time/workspace_time.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/dropdown_field.dart';
@@ -178,8 +177,7 @@ class _SalesReportMonthState extends ConsumerState<SalesReportMonth> {
 /// The days of the month [chosen] for the French sales report; where the business has nothing to report yet, the month of
 /// the latest of [invoices], or of the till's [lastTillSale] without one. An export has one of the three.
 ({DateTime from, DateTime to}) salesReportMonth(DateTime? chosen, List<Invoice> invoices, {DateTime? lastTillSale}) {
-  final issued = latestOf(invoices.map((i) => i.issuedAt));
-  final day = chosen ?? (issued == null ? lastTillSale! : WorkspaceTime.dateOf(issued));
+  final day = chosen ?? latestOf(invoices.map((i) => i.issuedOn)) ?? lastTillSale!;
   return (from: DateTime(day.year, day.month), to: DateTime(day.year, day.month + 1, 0));
 }
 

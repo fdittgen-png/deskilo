@@ -34,8 +34,8 @@ class AccountingExportsScreen extends ConsumerWidget {
   ) => [
     for (final i in invoices)
       if (!i.isVoided &&
-          !i.issuedAt.isBefore(from) &&
-          i.issuedAt.isBefore(addCalendarDays(to, 1)))
+          !i.issuedOn.isBefore(from) &&
+          i.issuedOn.isBefore(addCalendarDays(to, 1)))
         i,
   ];
 
