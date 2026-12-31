@@ -12,6 +12,7 @@ In questo capitolo:
 - La Sua identità legale e le domande da portare al commercialista
 - Fatturazione manuale o automatica, solleciti e IVA in breve
 - Le decisioni economiche che non si possono annullare e come provarle senza rischi
+- Un mese reale dal primo all'ultimo giorno, e come tornare al sistema precedente
 
 <!-- anchor: setup.money.decide -->
 ### Decida prima: i membri pagano e chi emette le fatture
@@ -417,3 +418,86 @@ Prova una volta l'intera routine economica, senza nulla di reale in gioco.
 Un primo mese già visto e un elenco di domande risolte prima che costino qualcosa.
 
 **Vedi anche:** [I due ambienti](help:user.advanced.environments) · [Esportazioni contabili](help:user.invoicing.accounting-export)
+
+<!-- anchor: setup.money.real-month -->
+### Un mese reale, dal primo all'ultimo giorno
+
+**Destinatari:** Proprietario · Amministratore fatturazione
+
+Lei gestisce la Sua attività con DesKilo per un mese intero e vuole sapere che cosa fare in quale giorno. Non serve conoscere la contabilità. Che cosa deve fare la Sua attività glielo dice il commercialista.
+
+Le pagine per la banca, gli acquisti e il magazzino ci sono quando le loro funzioni sono attive: vedi [Funzionalità](help:user.features.switch). Provi prima il mese in uno spazio di prova, come in [una prova sicura](help:setup.money.dry-run).
+
+<!-- anchor: setup.money.real-month.before -->
+#### Prima del primo giorno
+
+Una fattura non cambia più una volta emessa. Perciò queste cose vengono prima:
+
+1. Inserisca l'indirizzo e la partita IVA della Sua attività in [Identità legale e fatturazione elettronica](app:/legal-identity).
+2. Se applica l'IVA, prepari le Sue aliquote: vedi [Impostare le aliquote](help:user.money.vat.rates).
+3. Apra i Suoi articoli uno per uno e guardi l'aliquota IVA di ciascuno. Un nuovo articolo comincia con l'aliquota dell'ultimo articolo creato. Se era un libro con un'aliquota ridotta, anche la tazza creata dopo comincia con l'aliquota ridotta.
+4. Aggiunga il Suo conto bancario: vedi [Conti bancari](help:user.money.bank.accounts).
+5. Guardi il **Prossimo numero** delle Sue fatture in [Serie di numerazione](app:/settings/number-sequences). La pagina non ha un campo per un altro numero iniziale. Se prima faceva le fatture con un altro programma, inserisca un **Prefisso** che lì non ha mai usato. Così nessun numero esiste due volte.
+
+<!-- anchor: setup.money.real-month.day -->
+#### Ogni giorno
+
+- *Vende qualcosa.* Faccia la fattura lo stesso giorno. Per la merce, scelga l'articolo sotto **Venduto dalle scorte**: esce così dal magazzino con la fattura. Vedi [Una fattura cliente senza mese](help:user.money.invoices.standalone).
+- *Un cliente paga con la carta* e il Suo fornitore di pagamenti non è collegato a DesKilo. Lasci aperta la fattura finché il denaro del fornitore non è sul Suo estratto conto. Lì salda la fattura e registra la commissione del fornitore in un solo passaggio. Se prima tocca **Pagamento ricevuto** sulla fattura, la commissione non viene registrata con essa.
+- *Arriva della merce.* Registri la consegna sul suo ordine, poi la fattura del fornitore. Vedi [Registrare una consegna](help:user.money.purchases.delivery).
+- *Torna della merce.* Apra la fattura, tocchi **Altro**, poi **Emetta una nota di credito**, e indichi dove va la merce. Vedi [Note di credito](help:user.money.invoices.credit-note).
+
+<!-- anchor: setup.money.real-month.week -->
+#### Ogni settimana
+
+1. Scarichi dalla Sua banca il file con i movimenti. Apra [Estratti conto](app:/money/bank) e tocchi **Importa un estratto**.
+2. Scorra i movimenti finché ognuno non ha il suo posto. Il denaro in entrata paga una fattura aperta, quello in uscita la fattura di un fornitore. Tutto il resto è sotto **Non è una fattura**, per esempio le spese bancarie. Vedi [Assegnare i movimenti bancari](help:user.money.bank.lines).
+3. Se un fornitore di pagamenti ha trattenuto la sua commissione, scelga le fatture che quel denaro paga. Poi spunti la riga che indica la commissione, per esempio **La banca ha trattenuto una commissione di 2,59 €**.
+4. Se non sa che cosa sia un movimento, lo metta da parte come **Da chiarire** e si informi.
+5. Apra [Fatturazione](app:/invoices) e guardi **Aperte**. Solleciti chi è in ritardo: vedi [Condividere i solleciti](help:user.invoicing.reminders).
+6. Guardi **Da pagare** in [Acquisti](app:/money/purchases) e paghi presso la Sua banca ciò che è in scadenza. Il pagamento compare sul Suo prossimo estratto conto, e lì lo assegna alla fattura.
+
+> **Attenzione** Un movimento messo da parte non è nei libri. Vale per ogni tipo, anche per **Privato**. Il commercialista deve saperlo.
+
+<!-- anchor: setup.money.real-month.end -->
+#### Alla fine del mese
+
+1. Importi l'ultimo estratto conto. Il **Saldo finale** che DesKilo mostra prima dell'importazione deve essere quello indicato dalla Sua banca.
+2. Legga che cosa Le devono ancora i clienti e che cosa Lei deve ancora ai fornitori. Confronti entrambi con le Sue carte.
+3. Conti il magazzino e lo confronti con [il valore del magazzino](help:user.money.stock.value). Se una cifra è sbagliata, la corregga con un conteggio: vedi [Resi, correzioni e conteggi](help:user.money.stock.reversals).
+4. Faccia controllare il mese a DesKilo: vedi [Il periodo quadra?](help:user.money.accounting.period-check).
+5. Apra [Dichiarazione IVA](app:/vat-declarations), scelga il mese e tocchi **Prepara**. Legga l'IVA sulle vendite, l'IVA da detrarre e l'importo da pagare, e li confronti con le Sue fatture e con quelle dei fornitori. DesKilo non invia nulla all'amministrazione fiscale.
+6. Apra [Contabilità](app:/money/accounting/chart), vada a **Registri ed esportazione** e crei il file contabile. Contiene l'anno fino a oggi, non solo il mese. La prima volta la pagina Le pone alcune domande: vedi [La contabilità](help:user.invoicing.chart-of-accounts).
+
+*Solo in Francia:* il file contabile si chiama FEC. L'IVA sui beni conta nel giorno della consegna, quella sui servizi nel giorno in cui il cliente paga, salvo che Lei abbia scelto diversamente. Perciò l'IVA di un mese può differire da quella delle sue fatture: vedi [Beni e servizi in Francia](help:user.money.vat.due-goods).
+
+<!-- anchor: setup.money.real-month.accountant -->
+#### Che cosa riceve il commercialista
+
+- Il file contabile.
+- Le Sue fatture e quelle dei fornitori. Una fattura di un fornitore inserita a mano contiene le cifre e non la carta: consegni anche la carta o il PDF.
+- Gli estratti conto: **Scarica il file originale** si trova accanto a ciascuno.
+- L'elenco dei movimenti messi da parte. È nel **Rapporto di riconciliazione bancaria**, che apre da ogni estratto conto.
+
+Due cose DesKilo non le registra; se ne occupa il commercialista:
+
+- il denaro proprio che Lei versa nell'attività;
+- le commissioni trattenute da un fornitore di pagamenti, quando ha messo da parte il suo versamento.
+
+Chieda al commercialista ogni quanto desidera ricevere tutto questo e se manca qualcosa.
+
+<!-- anchor: setup.money.real-month.back -->
+#### Se torna al sistema precedente
+
+1. Scelga l'ultimo giorno con DesKilo, meglio l'ultimo giorno di un mese. Il sistema precedente riprende dal giorno dopo. Chieda al commercialista se quel giorno va bene.
+2. Disattivi ciò che parte da solo: **Emetti automaticamente** nel [Calendario di fatturazione](help:user.money.billing.schedule) e [Solleciti automatici](help:user.money.reminders.automatic).
+3. Concluda il mese come descritto sopra, con il file contabile.
+4. Nel [Registro fatture](app:/invoice-register), tocchi **Esportazione contabile** e salvi l'**Archivio dell'esercizio (zip)**. Contiene le Sue fatture in PDF, il loro elenco e i rapporti sui Suoi estratti conto.
+5. Salvi gli altri dati con **Esporta i dati (Excel)**: vedi [Esportare i dati](help:user.workspace.export.excel). Le fatture dei fornitori inserite a mano ci sono con le loro cifre. Scarichi anche i file della banca.
+6. Inserisca nel sistema precedente ciò che i clienti Le devono ancora e ciò che Lei deve ancora, ogni importo con il numero che ha già.
+
+Le fatture emesse restano in DesKilo e conservano il loro numero. Non le rifaccia nel sistema precedente: il cliente avrebbe due fatture per una sola vendita. Se una è sbagliata, la corregga in DesKilo con una nota di credito.
+
+> **Attenzione** L'archivio dell'esercizio e il file contabile contengono un solo anno: l'ultimo con una fattura o una vendita in cassa. Salvi entrambi prima della prima fattura di un nuovo anno.
+
+**Vedi anche:** [Che cosa consegna al commercialista](help:setup.reports.accountant) · [Ciò che non si può annullare](help:setup.money.permanent) · [Esportazioni contabili](help:user.invoicing.accounting-export)

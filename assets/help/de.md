@@ -13049,6 +13049,7 @@ In diesem Kapitel:
 - Ihre rechtliche Identität und die Fragen für Ihren Steuerberater
 - Rechnungen von Hand oder automatisch, Mahnungen und Umsatzsteuer im Überblick
 - Die Geldentscheidungen, die sich nicht mehr zurücknehmen lassen, und wie Sie gefahrlos üben
+- Ein echter Monat vom ersten bis zum letzten Tag und der Weg zurück zu Ihrem alten System
 
 ### Zuerst entscheiden: Zahlen die Mitglieder, und wer stellt die Rechnungen aus?
 
@@ -13440,6 +13441,82 @@ Sie üben die gesamte Geldroutine einmal durch, ohne dass etwas Echtes auf dem S
 Ein erster Monat, den Sie schon gesehen haben, und eine Liste von Fragen, die beantwortet sind, bevor sie etwas kosten.
 
 **Siehe auch:** [Die zwei Umgebungen](help:user.advanced.environments) · [Buchhaltungsexporte](help:user.invoicing.accounting-export)
+
+### Ein echter Monat, vom ersten bis zum letzten Tag
+
+**Zielgruppe:** Inhaber · Abrechnungsadministrator:in
+
+Sie führen Ihren Betrieb einen ganzen Monat lang mit DesKilo und möchten wissen, was an welchem Tag zu tun ist. Kenntnisse in Buchführung brauchen Sie dafür nicht. Was Ihr eigener Betrieb tun muss, sagt Ihnen Ihr Steuerberater.
+
+Die Seiten für Bank, Einkauf und Lager sind da, sobald ihre Funktionen eingeschaltet sind: siehe [Funktionen](help:user.features.switch). Üben Sie den Monat zuerst in einem Test-Space, wie in [einem gefahrlosen Probelauf](help:setup.money.dry-run).
+
+#### Vor dem ersten Tag
+
+Eine Rechnung ändert sich nicht mehr, sobald sie ausgestellt ist. Deshalb kommt das hier zuerst:
+
+1. Tragen Sie Adresse und Umsatzsteuer-ID Ihres Betriebs unter [Rechtliche Identität & E-Rechnung](app:/legal-identity) ein.
+2. Wenn Sie Umsatzsteuer berechnen, legen Sie Ihre Sätze an: siehe [Die Sätze festlegen](help:user.money.vat.rates).
+3. Öffnen Sie Ihre Artikel einzeln und sehen Sie sich bei jedem den Steuersatz an. Ein neuer Artikel beginnt mit dem Satz des zuletzt angelegten Artikels. War das ein Buch mit niedrigem Satz, beginnt auch die Tasse danach mit dem niedrigen Satz.
+4. Fügen Sie Ihr Bankkonto hinzu: siehe [Bankkonten](help:user.money.bank.accounts).
+5. Sehen Sie sich unter [Nummernkreise](app:/settings/number-sequences) die **Nächste Nummer** für Ihre Rechnungen an. Die Seite hat kein Feld für eine andere Startnummer. Haben Sie vorher mit einem anderen Programm Rechnungen geschrieben, geben Sie ein **Präfix** ein, das Sie dort nie verwendet haben. Dann gibt es keine Nummer zweimal.
+
+#### Jeden Tag
+
+- *Sie verkaufen etwas.* Schreiben Sie die Rechnung am selben Tag. Bei Waren wählen Sie den Artikel unter **Aus dem Bestand verkauft**: Dann verlassen sie das Lager mit der Rechnung. Siehe [Eine Kundenrechnung ohne Monat](help:user.money.invoices.standalone).
+- *Jemand zahlt mit Karte*, und Ihr Zahlungsanbieter ist nicht mit DesKilo verbunden. Lassen Sie die Rechnung offen, bis das Geld des Anbieters auf Ihrem Kontoauszug steht. Dort bezahlen Sie die Rechnung und buchen die Gebühr des Anbieters in einem Schritt. Tippen Sie schon vorher auf der Rechnung auf **Zahlung erhalten**, wird die Gebühr nicht mitgebucht.
+- *Ware kommt an.* Erfassen Sie die Lieferung an ihrer Bestellung, danach die Rechnung des Lieferanten. Siehe [Eine Lieferung erfassen](help:user.money.purchases.delivery).
+- *Ware kommt zurück.* Öffnen Sie die Rechnung, tippen Sie auf **Mehr**, dann auf **Gutschrift ausstellen**, und geben Sie an, wohin die Ware kommt. Siehe [Gutschriften](help:user.money.invoices.credit-note).
+
+#### Jede Woche
+
+1. Laden Sie bei Ihrer Bank die Datei mit Ihren Bewegungen herunter. Öffnen Sie [Kontoauszüge](app:/money/bank) und tippen Sie auf **Auszug importieren**.
+2. Gehen Sie die Bewegungen durch, bis jede ihren Platz hat. Ein Geldeingang bezahlt eine offene Rechnung, ein Geldausgang die Rechnung eines Lieferanten. Alles andere finden Sie unter **Keine Rechnung**, zum Beispiel Bankgebühren. Siehe [Bankbewegungen zuordnen](help:user.money.bank.lines).
+3. Hat ein Zahlungsanbieter seine Gebühr einbehalten, wählen Sie die Rechnungen, für die das Geld ist. Setzen Sie dann den Haken bei der Zeile, die die Gebühr nennt, zum Beispiel **Die Bank hat eine Gebühr von 2,59 € einbehalten**.
+4. Wissen Sie nicht, was eine Bewegung ist, legen Sie sie als **Zu klären** beiseite und fragen Sie nach.
+5. Öffnen Sie [Rechnungsstellung](app:/invoices) und sehen Sie unter **Offen** nach. Erinnern Sie, wer im Rückstand ist: siehe [Mahnungen teilen](help:user.invoicing.reminders).
+6. Sehen Sie unter [Einkäufe](app:/money/purchases) bei **Zu zahlen** nach und bezahlen Sie bei Ihrer Bank, was fällig ist. Die Zahlung steht auf Ihrem nächsten Kontoauszug, und dort ordnen Sie sie der Rechnung zu.
+
+> **Achtung** Eine Bewegung, die beiseitegelegt ist, steht nicht in den Büchern. Das gilt für jede Art, auch für **Privat**. Ihr Steuerberater muss davon wissen.
+
+#### Am Ende des Monats
+
+1. Importieren Sie den letzten Kontoauszug. Der **Endsaldo**, den DesKilo vor dem Import zeigt, muss der sein, den Ihre Bank nennt.
+2. Lesen Sie, was Kunden Ihnen noch schulden und was Sie Lieferanten noch schulden. Vergleichen Sie beides mit Ihren Unterlagen.
+3. Zählen Sie Ihren Bestand und vergleichen Sie ihn mit [dem Lagerwert](help:user.money.stock.value). Stimmt eine Zahl nicht, berichtigen Sie sie mit einer Zählung: siehe [Rückgaben, Korrekturen und Zählungen](help:user.money.stock.reversals).
+4. Lassen Sie DesKilo den Monat prüfen: siehe [Geht der Zeitraum auf?](help:user.money.accounting.period-check).
+5. Öffnen Sie [Umsatzsteuer-Voranmeldung](app:/vat-declarations), wählen Sie den Monat und tippen Sie auf **Vorbereiten**. Lesen Sie die Umsatzsteuer auf Ihre Verkäufe, die abziehbare Vorsteuer und den Betrag, der zu zahlen ist, und vergleichen Sie sie mit Ihren Rechnungen und denen Ihrer Lieferanten. DesKilo schickt nichts an das Finanzamt.
+6. Öffnen Sie [Buchhaltung](app:/money/accounting/chart), gehen Sie zu **Journale und Export** und erstellen Sie die Datei für die Buchhaltung. Sie enthält das Jahr bis heute, nicht nur den Monat. Beim ersten Mal stellt die Seite einige Fragen: siehe [Die Buchhaltung](help:user.invoicing.chart-of-accounts).
+
+*Nur in Frankreich:* Die Datei für die Buchhaltung heißt FEC. Die Umsatzsteuer auf Waren zählt am Tag der Lieferung, die auf Dienstleistungen am Tag der Zahlung, sofern Sie nichts anderes gewählt haben. Die Umsatzsteuer eines Monats kann deshalb von der seiner Rechnungen abweichen: siehe [Waren und Dienstleistungen in Frankreich](help:user.money.vat.due-goods).
+
+#### Was Ihr Steuerberater bekommt
+
+- Die Datei für die Buchhaltung.
+- Ihre Rechnungen und die Ihrer Lieferanten. Eine Lieferantenrechnung, die Sie eingetippt haben, enthält die Zahlen und nicht das Papier: Geben Sie auch das Papier oder das PDF mit.
+- Die Kontoauszüge: Neben jedem steht **Originaldatei herunterladen**.
+- Die Liste der Bewegungen, die Sie beiseitegelegt haben. Sie steht im **Bankabstimmungsbericht**, den Sie bei jedem Kontoauszug öffnen.
+
+Zwei Dinge bucht DesKilo nicht, das übernimmt Ihr Steuerberater:
+
+- eigenes Geld, das Sie in den Betrieb eingelegt haben;
+- Gebühren, die ein Zahlungsanbieter einbehalten hat, wenn Sie seine Auszahlung beiseitegelegt haben.
+
+Fragen Sie Ihren Steuerberater, wie oft er das alles haben möchte und ob etwas fehlt.
+
+#### Wenn Sie zu Ihrem alten System zurückgehen
+
+1. Wählen Sie den letzten Tag mit DesKilo, am besten den letzten Tag eines Monats. Das alte System macht am Tag danach weiter. Fragen Sie Ihren Steuerberater, ob der Tag passt.
+2. Schalten Sie ab, was von selbst läuft: **Automatisch erstellen** im [Rechnungsplan](help:user.money.billing.schedule) und [Automatische Mahnungen](help:user.money.reminders.automatic).
+3. Schließen Sie den Monat ab wie oben beschrieben, mit der Datei für die Buchhaltung.
+4. Tippen Sie im [Rechnungsregister](app:/invoice-register) auf **Buchhaltungsexport** und speichern Sie das **Jahresarchiv (zip)**. Es enthält Ihre Rechnungen als PDF, ihre Liste und die Berichte zu Ihren Kontoauszügen.
+5. Speichern Sie Ihre übrigen Daten mit **Daten exportieren (Excel)**: siehe [Die Daten exportieren](help:user.workspace.export.excel). Eingetippte Lieferantenrechnungen stehen darin mit ihren Zahlen. Laden Sie auch die Dateien der Bank herunter.
+6. Tragen Sie im alten System ein, was Kunden Ihnen noch schulden und was Sie noch schulden, jeweils mit der Nummer, die es schon hat.
+
+Die ausgestellten Rechnungen bleiben in DesKilo und behalten ihre Nummern. Schreiben Sie sie im alten System nicht noch einmal: Ihr Kunde hätte sonst zwei Rechnungen für einen Verkauf. Ist eine davon falsch, berichtigen Sie sie in DesKilo mit einer Gutschrift.
+
+> **Achtung** Das Jahresarchiv und die Datei für die Buchhaltung enthalten ein einziges Jahr: das letzte mit einer Rechnung oder einem Verkauf an der Kasse. Speichern Sie beide vor der ersten Rechnung eines neuen Jahres.
+
+**Siehe auch:** [Was Sie Ihrem Steuerberater übergeben](help:setup.reports.accountant) · [Was sich nicht rückgängig machen lässt](help:setup.money.permanent) · [Buchhaltungsexporte](help:user.invoicing.accounting-export)
 
 ## Menschen informieren
 
