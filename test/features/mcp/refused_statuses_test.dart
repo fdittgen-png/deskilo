@@ -27,11 +27,11 @@ const _save = ValueKey('settle-statuses-save');
 
 /// Refuses to send while [refuses].
 class _Server extends FakeStoppedOutside {
-  _Server({required bool inTime})
+  _Server({required bool inTime, ServerMessageKind kind = ServerMessageKind.status})
     : super(
         now: DateTime.now,
         servers: [
-          RefusedStatuses(id: 's-1', server: 'https://partner.example', count: 1, again: inTime, since: DateTime.utc(2026, 12), messages: const ['m-1']),
+          RefusedStatuses(id: 's-1', server: 'https://partner.example', count: 1, again: inTime, kind: kind, since: DateTime.utc(2026, 12), messages: const ['m-1']),
         ],
       );
 
@@ -150,6 +150,24 @@ void main() {
     expect(find.byType(SettleStatusesForm), findsNothing);
     expect(find.text(l10n.settledStatusesDone), findsOneWidget);
   });
+
+  for (final (kind, says, meaning, kept) in [
+    (ServerMessageKind.membership, 'sent again by itself', l10n.settledMembershipsMeaning, l10n.settledMembershipsLine),
+    (ServerMessageKind.endedMembership, 'not sent again', l10n.settledStatusesMeaning, l10n.settledEndedMembershipsLine),
+  ]) {
+    testWidgets('a refused ${kind.name} has no button to send, and settled the list says what it was', (tester) async {
+      final server = _Server(inTime: false, kind: kind);
+      await _open(tester, server);
+      expect(find.textContaining(says), findsOneWidget);
+      expect(find.text(l10n.refusedStatusesAgain), findsNothing);
+      await _tap(tester, _settle);
+      expect(find.text(meaning('https://partner.example')), findsOneWidget);
+      await tester.enterText(find.byKey(_note), 'by telephone');
+      await _tap(tester, _save);
+      expect(find.byKey(const ValueKey('refused-statuses-s-1')), findsNothing);
+      expect(find.text(kept('https://partner.example', 1)), findsOneWidget);
+    });
+  }
 
   testWidgets('one a second operator settled meanwhile keeps its first note', (tester) async {
     final server = _Server(inTime: true);

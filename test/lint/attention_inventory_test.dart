@@ -72,6 +72,7 @@ final Map<String, _Row> _inventory = {
   'M15': _in('invoiceMails'),
   'M16': _in('orderMails'),
   'M17': _in('accountingTransfers'),
+  'M18': _in('accountingUnclear'),
   // Stock.
   'S1': _in('stockLow'),
   'S2': _in('stockCounts'),
@@ -101,6 +102,9 @@ final Map<String, _Row> _inventory = {
   'P5': _in('openSessions'),
   // A notice about a class that did not arrive.
   'P6': _in('classNotices'),
+  // One about a pass that ends, and one about a room.
+  'P7': _in('passNotices'),
+  'P8': _in('roomNotices'),
   // Installation and assistant.
   'I1': _out(
     'while the schema is behind, the schema gate sends every route but the '

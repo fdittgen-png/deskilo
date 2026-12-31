@@ -9,6 +9,7 @@ AS $function$
 declare
   v_note text := regexp_replace(coalesce(p_note, ''), '^\s+|\s+$', '', 'g');
   v_settled int;
+  v_memberships int;
 begin
   perform public.instance_operator_require(true);
   if v_note = '' then
@@ -21,6 +22,10 @@ begin
      set handled_at = now(), handled_by = auth.uid(), handled_note = v_note -- real time: when the operator settled it
    where o.event_id = any(p_messages) and o.state = 'refused' and o.handled_at is null;
   get diagnostics v_settled = row_count;
-  return jsonb_build_object('settled', v_settled);
+  update public.membership_fact_state s
+     set handled_at = now(), handled_by = auth.uid(), handled_note = v_note -- real time: when the operator settled it
+   where s.refusal_id = any(p_messages) and s.handled_at is null;
+  get diagnostics v_memberships = row_count;
+  return jsonb_build_object('settled', v_settled + v_memberships);
 end;
 $function$

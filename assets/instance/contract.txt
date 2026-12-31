@@ -2608,8 +2608,11 @@ constraint membership_fact_outbox.membership_fact_outbox_state_check CHECK ((sta
 constraint membership_fact_outbox.membership_fact_outbox_status_check CHECK ((status = ANY (ARRAY['active'::text, 'paused'::text, 'pending'::text, 'exited'::text, 'tombstone'::text])))
 constraint membership_fact_outbox.membership_fact_outbox_subject_check CHECK (((length(subject) >= 1) AND (length(subject) <= 255)))
 constraint membership_fact_outbox.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint membership_fact_state.membership_fact_state_handled_by_fkey FOREIGN KEY (handled_by) REFERENCES auth.users(id) ON DELETE SET NULL
+constraint membership_fact_state.membership_fact_state_handled_check CHECK ((((handled_at IS NULL) = (handled_note IS NULL)) AND ((handled_at IS NULL) OR (refused_at IS NOT NULL)) AND ((char_length(handled_note) >= 1) AND (char_length(handled_note) <= 500))))
 constraint membership_fact_state.membership_fact_state_network_id_check CHECK ((network_id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'::text))
 constraint membership_fact_state.membership_fact_state_pkey PRIMARY KEY (issuer, subject, network_id)
+constraint membership_fact_state.membership_fact_state_refused_check CHECK ((((refused_at IS NULL) = (refused_by_installation_id IS NULL)) AND ((refused_at IS NULL) = (refusal_id IS NULL))))
 constraint membership_fact_state.membership_fact_state_revision_check CHECK ((revision > 0))
 constraint membership_fact_state.membership_fact_state_status_check CHECK ((status = ANY (ARRAY['active'::text, 'paused'::text, 'pending'::text, 'exited'::text, 'tombstone'::text])))
 constraint membership_fact_state.membership_fact_state_subject_check CHECK (((length(subject) >= 1) AND (length(subject) <= 255)))
@@ -7128,8 +7131,9 @@ routine public.instance_notify_operators(p_kind text, p_subject text, p_payload 
 routine public.instance_operator_require(p_change boolean) -> void | function | definer | stable | exec:service_role | body:3e1d8bca1f4c
 routine public.instance_own_origin() -> text | function | definer | stable | exec:service_role | body:05cbeb1dbbe7
 routine public.instance_probe_mcp_endpoint() -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:803cb87aa178
+routine public.instance_refused_memberships_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:dd9da9010523
 routine public.instance_refused_statuses_again_v1(p_installation_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a511f472ac7d
-routine public.instance_refused_statuses_settle_v1(p_messages uuid[], p_note text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:81c09e4b2dd6
+routine public.instance_refused_statuses_settle_v1(p_messages uuid[], p_note text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:801558ae0331
 routine public.instance_refused_statuses_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:def8e7f0c487
 routine public.instance_responsibles() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:360149335b84
 routine public.instance_revoke_database_admin(p_target uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:39e95453cd3d
@@ -7138,7 +7142,7 @@ routine public.instance_set_mcp_client(p_client_id text, p_active boolean) -> js
 routine public.instance_set_mcp_endpoint(p_url text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d917d45a5261
 routine public.instance_set_mcp_loopback_clients(p_enabled boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a9abc223f17d
 routine public.instance_set_mcp_runtime(p_enabled boolean, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:00484ee8582c
-routine public.instance_settled_statuses_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7b724e317ee3
+routine public.instance_settled_statuses_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:334e77a91021
 routine public.instance_trace_reports_v1(p_limit integer, p_before timestamp with time zone) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:976c6994dbb2
 routine public.instance_trace_timings_v1(p_from timestamp with time zone, p_to timestamp with time zone, p_route text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:dedc2ec9777b
 routine public.interworkspace_accept(p_row interworkspace_orders, p_me uuid, p_version integer, p_request_id uuid, p_automatic boolean) -> jsonb | function | definer | volatile | exec:service_role | body:ea596c27c881
@@ -7873,10 +7877,11 @@ routine public.members_term_history() -> trigger | function | definer | volatile
 routine public.members_terms_by_command() -> trigger | function | invoker | volatile | exec:service_role | body:fde6083608c7
 routine public.members_vies_guard() -> trigger | function | definer | volatile | exec:service_role | body:9a473e9c6b36
 routine public.members_zero_subscription_guard() -> trigger | function | invoker | volatile | exec:service_role | body:c6c375c30e6f
+routine public.membership_fact_answered(p_event uuid) -> void | function | definer | volatile | exec: | body:916411a7ae90
 routine public.membership_fact_apply(p_body jsonb, p_source uuid, p_event uuid, p_request_ts bigint) -> text | function | definer | volatile | exec: | body:5e49fde06bf7
 routine public.membership_fact_backlog() -> text | function | definer | stable | exec: | body:0c0116bef6f6
 routine public.membership_fact_directory_changed() -> trigger | function | definer | volatile | exec: | body:a3ca5d260025
-routine public.membership_fact_drain() -> jsonb | function | definer | volatile | exec: | body:b1e2dfb8df1a
+routine public.membership_fact_drain() -> jsonb | function | definer | volatile | exec: | body:40c5fc04eb20
 routine public.membership_fact_drain_batch() -> integer | function | definer | stable | exec: | body:7d97336f1ede
 routine public.membership_fact_enqueue(p_state membership_fact_state) -> integer | function | definer | volatile | exec: | body:0e3b1e089008
 routine public.membership_fact_home() -> TABLE(home_installation_id uuid, home_origin text, home_key text) | function | definer | stable | exec: | body:4ddaaae4e1e7
@@ -7885,6 +7890,7 @@ routine public.membership_fact_on_binding_change() -> trigger | function | defin
 routine public.membership_fact_on_member_change() -> trigger | function | definer | volatile | exec: | body:865c3b9b8a98
 routine public.membership_fact_produce(p_workspace uuid, p_user uuid) -> integer | function | definer | volatile | exec: | body:4e50714a9b15
 routine public.membership_fact_reconcile() -> jsonb | function | definer | volatile | exec: | body:c2e608591dde
+routine public.membership_fact_refusal_ends() -> trigger | function | invoker | volatile | exec: | body:ca23ed230e94
 routine public.membership_snapshot_apply(p_body jsonb, p_source uuid, p_event uuid, p_request_ts bigint) -> text | function | definer | volatile | exec: | body:e9ae4b827a82
 routine public.membership_snapshot_digest(p_entries jsonb) -> text | function | invoker | stable | exec: | body:8611fd1e0d7c
 routine public.membership_snapshot_drain() -> jsonb | function | definer | volatile | exec: | body:010bb3f1d2eb
@@ -9616,7 +9622,7 @@ routine public.stock_valuation_v1(p_workspace_id uuid, p_at timestamp with time 
 routine public.stock_value_at_v1(p_workspace_id uuid, p_at timestamp with time zone) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:2a8ddb3b734c
 routine public.stock_variant_label(p_variant_id uuid) -> text | function | definer | stable | exec:service_role | body:3c5414fbb3c4
 routine public.stock_where_is_v1(p_workspace_id uuid, p_item_id uuid, p_lot_id uuid, p_at timestamp with time zone) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:09d5b035b946
-routine public.stopped_outside_of(p_workspace_id uuid, p_source text) -> jsonb | function | definer | stable | exec:service_role | body:7f9879d9dd0e
+routine public.stopped_outside_of(p_workspace_id uuid, p_source text) -> jsonb | function | definer | stable | exec:service_role | body:1d4721a40bca
 routine public.stopped_outside_v1(p_workspace_id uuid, p_sources text[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:45844e9c67fa
 routine public.storage_path_columns() -> TABLE(table_name text, column_name text, bucket text) | function | invoker | immutable | exec:service_role | body:cb1fa37f6288
 routine public.store_invoice_original(p_invoice_id uuid, p_pdf_sha256 text, p_xml text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:516b15a47957
@@ -11575,6 +11581,7 @@ trigger members.zy_rest_truncate CREATE TRIGGER zy_rest_truncate BEFORE TRUNCATE
 trigger members.zy_rest_update CREATE TRIGGER zy_rest_update BEFORE UPDATE ON public.members FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND ((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (new.workspace_id)::text) OR (old.workspace_id IS DISTINCT FROM new.workspace_id)))) EXECUTE FUNCTION business_rest_guard()
 trigger members.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.members FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger membership_fact_outbox.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.membership_fact_outbox FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger membership_fact_state.membership_fact_refusal_ends CREATE TRIGGER membership_fact_refusal_ends BEFORE UPDATE ON public.membership_fact_state FOR EACH ROW WHEN ((new.revision IS DISTINCT FROM old.revision)) EXECUTE FUNCTION membership_fact_refusal_ends()
 trigger membership_fact_state.protect_membership_fact CREATE TRIGGER protect_membership_fact BEFORE DELETE OR UPDATE ON public.membership_fact_state FOR EACH ROW EXECUTE FUNCTION protect_membership_fact()
 trigger membership_fact_state.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.membership_fact_state FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger membership_facts.protect_membership_fact CREATE TRIGGER protect_membership_fact BEFORE UPDATE ON public.membership_facts FOR EACH ROW EXECUTE FUNCTION protect_membership_fact()

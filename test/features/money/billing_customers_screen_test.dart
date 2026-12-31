@@ -136,6 +136,9 @@ void main() {
     expect(find.byKey(const ValueKey('billing-customer-region')), findsNothing);
     await tester.enterText(find.byKey(const ValueKey('billing-customer-country')), 'Ital');
     await tester.pump(const Duration(seconds: 1));
+    // the form was still sliding in as the list opened: the app asks for one more frame, which puts the list beside the field
+    expect(tester.binding.hasScheduledFrame, isTrue);
+    await tester.pump();
     await tester.tap(find.textContaining('Italy').last);
     await tester.pump(const Duration(seconds: 1));
     expect(find.byKey(const ValueKey('billing-customer-region')), findsOneWidget);

@@ -87,6 +87,9 @@ void main() {
     (StoppedSource.orderMails, 'order', AttentionAction.sayWhetherMailArrived, '/money/purchase-orders/order/t-1', WorkspacePermission.managePurchases),
     (StoppedSource.classNotices, 'notice', AttentionAction.tellClassYourself, '/sessions/roster/t-1', WorkspacePermission.viewRoster),
     (StoppedSource.accountingTransfers, 'transfer', AttentionAction.deliverToAccountingAgain, '/money/accounting', WorkspacePermission.manageBilling),
+    (StoppedSource.accountingUnclear, 'unclear', AttentionAction.deliverToAccountingAgain, '/money/accounting', WorkspacePermission.viewFinances),
+    (StoppedSource.passNotices, 'passNotice', AttentionAction.tellClassYourself, '/sessions/customers', WorkspacePermission.viewRoster),
+    (StoppedSource.roomNotices, 'roomNotice', AttentionAction.tellClassYourself, '/sessions/roster?day=t-1', WorkspacePermission.viewRoster),
   ]) {
     test('${source.name} ($what): a line for who may act, none without the right, gone once solved', () async {
       final line = (await lines(of(_fact(source, what)))).single;
@@ -148,6 +151,24 @@ void main() {
         attentionStoppedTitle(l10n, (await lines(of(_fact(source, what)))).single, const AppFormat(locale: 'en_GB', currencyCode: 'EUR'));
     expect(await said(StoppedSource.cardPayments, 'unknown'), allOf(contains('24.00'), contains('no receipt yet')));
     expect(await said(StoppedSource.invoiceMails, 'invoice'), contains('Not known whether invoice F-12'));
-    expect(await said(StoppedSource.accountingTransfers, 'transfer'), contains('Document F-12'));
+    expect(await said(StoppedSource.accountingTransfers, 'transfer'), contains('Document F-12 from x-1 did not reach'));
+    expect(await said(StoppedSource.accountingUnclear, 'unclear'), allOf(contains('not certain that document F-12'), contains('creates nothing twice')));
+    expect(await said(StoppedSource.passNotices, 'passNotice'), contains('their pass is ending'));
+    expect(await said(StoppedSource.roomNotices, 'roomNotice'), contains('a room was reserved for them or moved'));
+  });
+
+  test('a refused membership says that it is sent again by itself, an ended one what is left to do', () async {
+    Future<Attention> line(ServerMessageKind kind) async => (await lines(
+      FakeStoppedOutside(
+        now: () => _now,
+        servers: [RefusedStatuses(id: kind.name, server: 'https://home.example', count: 2, again: false, kind: kind, since: _now)],
+      ),
+      role: InstanceRole.owner,
+    )).single;
+    Future<String> said(ServerMessageKind kind) async =>
+        attentionStoppedTitle(AppLocalizationsEn(), await line(kind), const AppFormat(locale: 'en_GB', currencyCode: 'EUR'));
+    expect((await line(ServerMessageKind.membership)).waitingSince, _now);
+    expect(await said(ServerMessageKind.membership), allOf(contains('https://home.example refused 2 memberships'), contains('sent again by themselves')));
+    expect(await said(ServerMessageKind.endedMembership), allOf(contains('not sent again'), contains('mark them as settled')));
   });
 }
