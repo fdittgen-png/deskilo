@@ -48,6 +48,7 @@ import 'package:deskilo/core/demo/data/fake_organisation_repository.dart';
 import 'package:deskilo/core/demo/data/fake_party_links.dart';
 import 'package:deskilo/core/demo/data/fake_remote_links.dart';
 import 'package:deskilo/core/demo/data/fake_remote_orders.dart';
+import 'package:deskilo/core/demo/data/fake_stopped_outside.dart';
 import 'package:deskilo/core/demo/data/fake_workspace_templates.dart';
 import 'package:deskilo/core/demo/data/finance_kpi_repository.dart'
     show DemoRecordedPaymentsRepository;
@@ -237,6 +238,7 @@ import 'package:deskilo/features/workspace/providers/local_setup_providers.dart'
 import 'package:deskilo/features/workspace/providers/organisation_providers.dart';
 import 'package:deskilo/features/workspace/providers/project_kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/sales_kpi_providers.dart';
+import 'package:deskilo/features/workspace/providers/stopped_outside_providers.dart';
 import 'package:deskilo/features/workspace/providers/template_search_providers.dart';
 import 'package:deskilo/features/workspace/providers/vendor_kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_application_providers.dart';
@@ -434,6 +436,7 @@ List<Override> standardTestOverrides({
   FakeMcpAdminRepository? mcpAdmin,
   FakeMcpOnboardingRepository? mcpOnboarding,
   FakeInstanceRepository? instance,
+  FakeStoppedOutside? stoppedOutside,
   FakeBusinessMoveRepository? businessMove,
   FakeOldRecordsRepository? oldRecords,
   bool severalMoveServers = false,
@@ -733,6 +736,7 @@ List<Override> standardTestOverrides({
     mcpOnboardingRepositoryProvider
         .overrideWithValue(mcpOnboarding ?? FakeMcpOnboardingRepository()),
     instanceRepositoryProvider.overrideWithValue(instance ?? FakeInstanceRepository()),
+    stoppedOutsideRepositoryProvider.overrideWithValue(stoppedOutside ?? FakeStoppedOutside(now: DateTime.now)),
     businessMoveRepositoryProvider.overrideWithValue(businessMove ?? FakeBusinessMoveRepository()),
     // a test with several servers names the clients and the pool itself
     if (!severalMoveServers) oneMoveServer(),

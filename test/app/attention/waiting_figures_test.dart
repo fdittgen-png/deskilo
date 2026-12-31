@@ -165,9 +165,9 @@ void main() {
     final server = _Server();
     final lines = await linesBySource(openWaiting(server.client));
 
-    expect(server.reads, [attentionWrites.keys.toSet()]);
+    expect(server.reads, [sourcesWithFigure]);
     expect(server.others, 0);
-    expect(lines.keys.toSet(), attentionWrites.keys.toSet());
+    expect(lines.keys.toSet(), sourcesWithFigure);
     for (final MapEntry(key: source, value: (route, count)) in _lines.entries) {
       expect((lines[source]!.route, lines[source]!.count), (route, count), reason: source);
     }
@@ -186,7 +186,7 @@ void main() {
     final container = openWaiting(server.client);
     final lines = await container.read(attentionProvider.future);
     expect(unreadPartsOf(lines).map((l) => l.subject), ['stockLow']);
-    expect(lines, hasLength(attentionWrites.length));
+    expect(lines, hasLength(sourcesWithFigure.length));
 
     server
       ..failed.clear()
@@ -201,7 +201,7 @@ void main() {
 
   test('a server that cannot be reached is every part not read, never nothing to do', () async {
     final lines = await openWaiting((_Server()..gone = true).client).read(attentionProvider.future);
-    expect(unreadPartsOf(lines), hasLength(attentionWrites.length));
+    expect(unreadPartsOf(lines), hasLength(sourcesWithFigure.length));
   });
 
   test('a server without the figures is asked once in a session', () async {
@@ -221,7 +221,7 @@ void main() {
     final server = _Server();
     final container = openWaiting(server.client, filmed: true);
     final lines = await container.read(attentionProvider.future);
-    expect(server.reads, [attentionWrites.keys.toSet().difference({'linkedInvoices'})]);
+    expect(server.reads, [sourcesWithFigure.difference({'linkedInvoices'})]);
     expect(lines.where((l) => l.document?.sender == 'Sender'), isEmpty);
   });
 
@@ -254,7 +254,7 @@ void main() {
         ..listen(attentionMenuCountProvider, (_, _) {});
       await container.read(attentionProvider.future);
       await waitingSettled();
-      expect(container.read(attentionMenuCountProvider), attentionWrites.length);
+      expect(container.read(attentionMenuCountProvider), sourcesWithFigure.length);
 
       server
         ..waits = theirs
@@ -264,7 +264,7 @@ void main() {
       expect(container.read(shownAttentionProvider).value, isNull);
       expect(container.read(attentionMenuCountProvider), 0);
       await waitingSettled();
-      expect(server.reads, [attentionWrites.keys.toSet()], reason: 'every figure is asked for the new account, once');
+      expect(server.reads, [sourcesWithFigure], reason: 'every figure is asked for the new account, once');
       expect(container.read(shownAttentionProvider).value?.map((l) => l.route), ['/members/m-9']);
       expect(container.read(attentionMenuCountProvider), 1);
     });
@@ -300,7 +300,7 @@ void main() {
       expect(byTable['payment_intents'], {'reversals'});
       expect(byTable['ledger_entries'], {'bankLines'});
       expect(byTable['events'], {'stockLow'});
-      expect(byTable[kResyncSignal], attentionWrites.keys.toSet());
+      expect(byTable[kResyncSignal], sourcesWithFigure);
       for (final MapEntry(key: table, value: sources) in byTable.entries) {
         server.reads.clear();
         container.invalidate(attentionChangeProvider(table));
@@ -314,10 +314,11 @@ void main() {
       final container = openWaiting(server.client);
       await container.read(attentionProvider.future);
       for (final MapEntry(key: source, value: writes) in attentionWrites.entries) {
+        if (!sourcesWithFigure.contains(source)) continue;
         // the write that names the fewest sources is this source's own
         Set<String> touchedBy(String w) => {
           for (final MapEntry(:key, :value) in attentionWrites.entries)
-            if (value.contains(w)) key,
+            if (sourcesWithFigure.contains(key) && value.contains(w)) key,
         };
         final own = writes.reduce((a, b) => touchedBy(b).length < touchedBy(a).length ? b : a);
         server.reads.clear();

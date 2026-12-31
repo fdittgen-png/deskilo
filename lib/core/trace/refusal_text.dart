@@ -16,6 +16,7 @@ import 'named_component.dart';
 import 'other_server_refusals.dart';
 import 'refusal_action.dart';
 import 'role_refusals.dart';
+import 'settled_status_refusals.dart';
 
 /// #1305 S2 — the refusals every surface can meet, whatever it was doing.
 ///
@@ -326,6 +327,7 @@ String? _topicText(AppLocalizations l10n, Object error) =>
     componentRefusalText(l10n, error) ??
     otherServerRefusalText(l10n, error) ??
     businessRestRefusalText(l10n, error) ??
+    settledStatusRefusalText(l10n, error) ??
     chosenDateRefusalText(l10n, error) ??
     roleRefusalText(l10n, error);
 

@@ -64,6 +64,19 @@ begin
         'over', case when abs(v_now - v_was) * 100 > v_was * v_percent then 'percent' else 'cents' end);
     end if;
   end loop;
+  -- a price with VAT in it by itself as well, in what the quantity first sent comes to: before VAT, and with it where both say one
+  for x in select c.now, k.was as amount_was, k.now as amount_now, (c.was ->> 'quantity')::numeric as pieces
+             from public.interworkspace_compared(p_order, v_first_side, v_first, p_side, p_terms) c
+            cross join lateral (values
+              (1, public.interworkspace_line_net(c.was), public.interworkspace_line_net(c.now || jsonb_build_object('quantity', c.was -> 'quantity'))),
+              (2, (c.was #>> '{price_with_vat,cents}')::numeric * (c.was ->> 'quantity')::numeric, (c.now #>> '{price_with_vat,cents}')::numeric * (c.was ->> 'quantity')::numeric)) k(n, was, now)
+            where (c.was ? 'price_with_vat' or c.now ? 'price_with_vat') and k.was is not null and k.now is not null order by k.n loop
+    if abs(x.amount_now - x.amount_was) * 100 > x.amount_was * v_percent or abs(x.amount_now - x.amount_was) > v_cents then
+      return v_limit || jsonb_build_object('asks', 'price', 'line', x.now ->> 'description',
+        'was', round(x.amount_was / nullif(x.pieces, 0)), 'now', round(x.amount_now / nullif(x.pieces, 0)),
+        'over', case when abs(x.amount_now - x.amount_was) * 100 > x.amount_was * v_percent then 'percent' else 'cents' end);
+    end if;
+  end loop;
   return v_limit;
 -- terms that are not written as terms are nothing to measure by
 exception when data_exception then

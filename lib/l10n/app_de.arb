@@ -1173,6 +1173,8 @@
   "@attentionReconnectAccounting": {
     "description": "What needs you: the line for accounting connections that need signing in again"
   },
+  "attentionRefusedStatus": "{count, plural, one{{server} hat eine Nachricht über den Stand eines Kontos abgelehnt. Fragen Sie den Betreiber nach dem Grund und senden Sie sie noch einmal.} other{{server} hat {count} Nachrichten über den Stand von Konten abgelehnt. Fragen Sie den Betreiber nach dem Grund und senden Sie sie noch einmal.}}",
+  "attentionRefusedStatusLate": "{count, plural, one{{server} hat eine Nachricht über den Stand eines Kontos abgelehnt, und sie kann nicht mehr gesendet werden. Sagen Sie es dem Betreiber und vermerken Sie es dann als geklärt.} other{{server} hat {count} Nachrichten über den Stand von Konten abgelehnt, und sie können nicht mehr gesendet werden. Sagen Sie es dem Betreiber und vermerken Sie es dann als geklärt.}}",
   "attentionRejectedEInvoices": "{count, plural, one{1 abgelehnte E-Rechnung korrigieren} other{{count} abgelehnte E-Rechnungen korrigieren}}",
   "@attentionRejectedEInvoices": {
     "description": "What needs you: the line for e-invoices the platform rejected"
@@ -1205,6 +1207,15 @@
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand"
   },
+  "attentionStoppedCard": "Kartenzahlung über {amount} ohne Antwort, der Verkauf hat noch keinen Beleg. Sehen Sie am Terminal nach und halten Sie fest, was es sagt.",
+  "attentionStoppedInvoice": "Nicht bekannt, ob Rechnung {number} ({amount}) versendet wurde. Fragen Sie den Kunden und geben Sie an, ob sie ankam.",
+  "attentionStoppedNotice": "{count, plural, one{1 Person weiß vielleicht nicht, was sich bei einem Kurs geändert hat. Sagen Sie es ihr selbst.} other{{count} Personen wissen vielleicht nicht, was sich bei einem Kurs geändert hat. Sagen Sie es ihnen selbst.}}",
+  "attentionStoppedOrder": "Nicht bekannt, ob Bestellung {number} versendet wurde. Fragen Sie den Lieferanten und geben Sie an, ob sie ankam.",
+  "attentionStoppedReminder": "Nicht bekannt, ob die Mahnung zu Rechnung {number} ({amount}) versendet wurde. Fragen Sie den Kunden und geben Sie an, ob sie ankam.",
+  "attentionStoppedSignature": "Der Verkauf über {amount} ist nicht signiert und kann noch nicht abgeschlossen werden. Nehmen Sie die Zahlung an der Kasse noch einmal auf.",
+  "attentionStoppedSignatureLeft": "Ein nicht abgeschlossener Verkauf über {amount} ist beim Signaturdienst noch offen. Der nächste Kassenabschluss versucht es wieder.",
+  "attentionStoppedTransfer": "Beleg {number} ist nicht in der Buchhaltung angekommen, dort fehlt er. Übertragen Sie ihn noch einmal.",
+  "attentionStoppedTransfers": "{count, plural, one{1 Beleg ist nicht in der Buchhaltung angekommen, dort fehlt er. Übertragen Sie ihn noch einmal.} other{{count} Belege sind nicht in der Buchhaltung angekommen, dort fehlen sie. Übertragen Sie sie noch einmal.}}",
   "attentionSummary": "{count, plural, one{1 Sache wartet auf Sie} other{{count} Sachen warten auf Sie}}",
   "attentionSummaryUnread": "{count, plural, one{1 Teil konnte nicht gelesen werden, es kann also etwas fehlen} other{{count} Teile konnten nicht gelesen werden, es kann also etwas fehlen}}",
   "attentionTakeOfferedPlaces": "{count, plural, one{{count} angebotenen Kursplatz annehmen, bevor das Angebot endet} other{{count} angebotene Kursplätze annehmen, bevor die Angebote enden}}",
@@ -1225,6 +1236,7 @@
   "@attentionUnreadMoney": {
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
   },
+  "attentionUnreadStopped": "{part, select, cardPayments{Die Kartenzahlungen ohne Antwort konnten nicht gelesen werden} tillSignatures{Die Signaturen der Verkäufe konnten nicht gelesen werden} invoiceMails{Die versendeten Rechnungen und Mahnungen konnten nicht gelesen werden} orderMails{Die versendeten Bestellungen konnten nicht gelesen werden} classNotices{Die Nachrichten zu den Kursen konnten nicht gelesen werden} accountingTransfers{Die Übertragungen in die Buchhaltung konnten nicht gelesen werden} other{Die Nachrichten an verbundene Server konnten nicht gelesen werden}}",
   "attentionUnreadWork": "{part, select, stockLow{Die nachzubestellenden Artikel konnten nicht gelesen werden} stockCounts{Die zu genehmigenden Zählungen konnten nicht gelesen werden} stockCountTasks{Die fälligen Stichtagszählungen konnten nicht gelesen werden} stockTransfers{Die Umlagerungen unterwegs konnten nicht gelesen werden} rightsRequests{Die Anfragen zu personenbezogenen Daten konnten nicht gelesen werden} linkRequests{Die Verknüpfungsanfragen konnten nicht gelesen werden} assistantAccess{Ihr Assistentenzugang konnte nicht gelesen werden} other{Ein Teil dieser Liste konnte nicht gelesen werden}}",
   "@attentionUnreadWork": {
     "description": "What needs you: a row saying that one part of the list (stock, people or assistant work) could not be read; part is the source's id"
@@ -27740,6 +27752,10 @@
   "@refusalWriteoffPaymentWaits": {
     "description": "Refusal DKI17, also shown on the invoice's page: the rest of an invoice cannot be given up while a payment of it waits for its approval"
   },
+  "refusedStatusesAgain": "Noch einmal senden",
+  "refusedStatusesLate": "Die Zeit, in der der andere Server diese Nachricht annimmt, ist vorbei. Sie kann nicht mehr gesendet werden.",
+  "refusedStatusesNotSent": "Die Nachricht wurde nicht noch einmal gesendet. Versuchen Sie es noch einmal.",
+  "refusedStatusesSent": "Dieselbe Nachricht geht innerhalb einer Minute noch einmal an {server}.",
   "regionalClock": "Uhr",
   "@regionalClock": {
     "description": "#711 - globalization"
@@ -33629,6 +33645,16 @@
   "@settingsWorkspaceTitle": {
     "description": "#2484 settings: Title of the workspace settings editor section."
   },
+  "settledStatusesBefore": "Das war schon geklärt. Die erste Notiz bleibt.",
+  "settledStatusesDone": "Als geklärt festgehalten.",
+  "settledStatusesLine": "{server}: {count, plural, one{eine Nachricht} other{{count} Nachrichten}}",
+  "settledStatusesMeaning": "Damit halten Sie fest, dass Sie es dem Betreiber von {server} auf anderem Weg gesagt haben. Von hier wird nichts gesendet, und die Zeile verschwindet.",
+  "settledStatusesNotDone": "Es wurde nicht festgehalten. Versuchen Sie es noch einmal.",
+  "settledStatusesNote": "Mit wem und wie",
+  "settledStatusesNoteHelp": "Zum Beispiel: telefonisch mit dem Betreiber. Schreiben Sie weder Namen noch Adresse der Person, der das Konto gehört.",
+  "settledStatusesNoteMissing": "Schreiben Sie, mit wem und wie es geklärt wurde.",
+  "settledStatusesSettle": "Mit dem Betreiber geklärt",
+  "settledStatusesTitle": "Mit anderen Servern geklärt",
   "settlementAction": "Zu einer Rechnung zusammenfassen",
   "settlementAnnexAlone": "Nur diese Rechnung",
   "settlementAnnexBody": "{count, plural, one{Die Rechnung, die diese ersetzt, kann ihr folgen, auf eigenen Seiten und als zusammengefasst gestempelt.} other{Die {count} Rechnungen, die diese ersetzt, können ihr folgen, jede auf eigenen Seiten und als zusammengefasst gestempelt.}}",
