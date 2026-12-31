@@ -159,6 +159,23 @@ begin
       end loop;
     end if;
 
+    -- a number series that could issue a number twice is refused by the import: said here, before anybody applies it
+    if (v_e->'tables') ? 'number_sequences' then
+      select coalesce(jsonb_agg(i.value || case
+               when i.value->>'op' = 'remove' then '{}'::jsonb
+               when not public.number_sequence_pair_valid(i.value#>>'{after,date_part}', i.value#>>'{after,reset}')
+                 then '{"attention": true, "reason": "number_pair"}'::jsonb
+               when q.next_value > 1
+                    and public.number_sequence_date_rank(coalesce(i.value#>>'{after,date_part}', q.date_part)) < public.number_sequence_date_rank(q.date_part)
+                    and coalesce(i.value#>>'{after,prefix}', q.prefix) = q.prefix
+                    and coalesce(i.value#>>'{after,suffix}', q.suffix) = q.suffix
+                 then '{"attention": true, "reason": "number_date"}'::jsonb
+               else '{}'::jsonb end order by i.ord), '[]'::jsonb)
+        into v_items
+        from jsonb_array_elements(v_items) with ordinality i(value, ord)
+        left join public.number_sequences q on q.workspace_id = p_to and q.journal = i.value#>>'{after,journal}';
+    end if;
+
     v_out := v_out || jsonb_build_object('key', v_e->>'key', 'kind', v_e->>'kind',
       'group', v_e->>'group', 'merge_policy', v_e->>'merge_policy', 'items', v_items);
   end loop;

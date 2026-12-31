@@ -2,7 +2,10 @@
 //
 // The words for the rows of a saved configuration: what a part, a row and a field are called, and why a row did not
 // arrive or stays as it is. Read by the preview, by the answer after it and by the save.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show NumberJournal;
+
 import '../../../core/failure/problem_report.dart';
+import '../../../core/l10n/number_journal_labels.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/configuration_field.dart';
@@ -30,12 +33,13 @@ String configurationFieldName(AppLocalizations l10n, ConfigurationField field) =
   ConfigurationField.unknown => l10n.configurationFieldOther,
 };
 
-/// The name a person knows for the row [name] of the part [entity]: a setting and a kind of business have words of
-/// their own, any other row carries its name.
+/// The name a person knows for the row [name] of the part [entity]: a setting, a kind of business and a number series
+/// have words of their own, any other row carries its name.
 String _rowName(AppLocalizations l10n, String entity, String name) =>
     switch (DeploymentEntity.fromWire(entity)) {
       DeploymentEntity.businessKinds => businessKindLabel(l10n, name) ?? name,
       DeploymentEntity.businessSettings => settingLabel(l10n, name),
+      DeploymentEntity.numberSequences => numberJournalLabel(l10n, NumberJournal.fromWire(name)),
       _ => name,
     };
 
@@ -51,6 +55,8 @@ String configurationRowSentence(AppLocalizations l10n, TemplateRowNote note) {
       {for (final f in note.fields) configurationFieldName(l10n, ConfigurationField.fromWire(f))}.join(', '),
     ),
     TemplateRowReason.keptHere => l10n.configurationRowKeptHere(part),
+    TemplateRowReason.numberDate => l10n.configurationRowNumberDate(part, name),
+    TemplateRowReason.numberPair => l10n.configurationRowNumberPair(part, name),
     TemplateRowReason.unknown => l10n.configurationRowOther(part, name),
   };
 }
@@ -60,6 +66,8 @@ String configurationReasonTitle(AppLocalizations l10n, ConfigurationRefusalCode 
   ConfigurationRefusalCode.clash => l10n.configurationLeftClash,
   ConfigurationRefusalCode.changedHere => l10n.configurationLeftChangedHere,
   ConfigurationRefusalCode.keptHere => l10n.configurationLeftKeptHere,
+  ConfigurationRefusalCode.numberDate => l10n.configurationLeftNumberDate,
+  ConfigurationRefusalCode.numberPair => l10n.configurationLeftNumberPair,
   ConfigurationRefusalCode.unknownHere => l10n.configurationLeftUnknownHere,
   ConfigurationRefusalCode.currency => l10n.configurationLeftCurrency,
   ConfigurationRefusalCode.price => l10n.configurationLeftPrice,
@@ -83,6 +91,7 @@ String? _completedAt(ConfigurationRefusalCode code, String entity) => switch (co
     DeploymentEntity.passes => Routes.sessionProducts,
     _ => null,
   },
+  ConfigurationRefusalCode.numberDate => Routes.settingsNumberSequences,
   _ => null,
 };
 

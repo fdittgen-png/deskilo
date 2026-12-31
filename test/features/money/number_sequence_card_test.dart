@@ -72,4 +72,18 @@ void main() {
     expect(find.byKey(const ValueKey('number-sequence-no-reference')), findsNothing,
         reason: 'shortened, the reference fits again');
   });
+
+  testWidgets('a series that has used nine tenths of its digits says from which number on they are longer', (tester) async {
+    const hint = ValueKey('number-sequence-longer-invoice');
+    NumberSequence at(int next) => NumberSequence.defaultsFor('invoice').copyWith(stored: true, nextValue: next);
+    for (final (next, said) in [(9000, false), (9001, true), (9999, true), (10000, false)]) {
+      await tester.pumpWidget(const SizedBox());
+      await _pumpCard(tester, at(next));
+      expect(find.byKey(hint), said ? findsOneWidget : findsNothing, reason: 'next is $next');
+    }
+    await tester.pumpWidget(const SizedBox());
+    await _pumpCard(tester, at(9999));
+    expect(find.text('From 10000 on, numbers are one digit longer.'), findsOneWidget);
+    expect(at(10000).format(10000, DateTime(2026)), 'INV-2026-10000');
+  });
 }

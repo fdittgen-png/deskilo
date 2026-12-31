@@ -149,6 +149,16 @@ class NumberSequence {
     NumberReset.monthly => 'monthly',
   };
 
+  /// The first number with one digit more than [digits], said once nine tenths of the numbers with [digits] are used;
+  /// null before that, and once the series is past it.
+  int? get longerFrom {
+    var first = 1;
+    for (var i = 0; i < digits; i++) {
+      first *= 10;
+    }
+    return nextValue < first && nextValue * 10 > first * 9 ? first : null;
+  }
+
   /// What [value] would read, on [at] — mirrors `number_sequence_format`
   /// for the live preview while the owner types; the server's own
   /// preview is the truth once saved.

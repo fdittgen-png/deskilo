@@ -135,5 +135,6 @@ String deploymentEntityName(AppLocalizations l10n, String key) =>
       DeploymentEntity.sessionSettings => l10n.deployEntitySessionSettings,
       DeploymentEntity.priceRules => l10n.deployEntityPriceRules,
       DeploymentEntity.spaceRental => l10n.deployEntitySpaceRental,
+      DeploymentEntity.numberSequences => l10n.numberSequencesTitle,
       DeploymentEntity.unknown => key,
     };
