@@ -109,6 +109,9 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
   lock waits for every bill of its day. Both are done on the first minute of the next day: a month is closed when its last day is over. It needs "Accounting periods" among the functions of the plan.
   The first balance of the account is set aside with its reason before, since the books have no opening entry for it.
 - **stock.mjs** compares what is left of an item once the sales and the tabs of the day are done.
+- **deliveries.mjs** hands over goods that an invoice sells from the stock: "fromStock": {"Lunch": "Roll"} in the plan says that "Lunch × 5" on an
+  invoice is five rolls. The invoice names the item and the price of one; the goods leave with the line "Delivery" of the scenario, and the stock is
+  compared after it. Before the first such invoice the customer record gets its postal code, city and country, which the VAT of goods asks for.
 - **hours.mjs** makes the projects with their teams and records the hours of each person on them. A project needs a
   customer, so work for the business itself is kept on one whose customer is the business. A project without a "rate" in the plan takes
   hours that are not billable: the app asks for no price then. `town.mjs hours SCENARIO PLAN --to 2031-01-31 --only BA` records what had no

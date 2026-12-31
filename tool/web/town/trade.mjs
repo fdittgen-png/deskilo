@@ -46,6 +46,18 @@ export function goodsOf(file, line) {
   return bill && { supplier: bill.Seller, item: bill.Description.split(' × ')[0], quantity, gross: Number(bill.EUR), number: bill.ID };
 }
 
+/**
+ * What the invoice of [line] takes from the stock: {item, quantity, price} with the price of one piece, or undefined. The plan
+ * says under "fromStock" which item stands behind a word of the scenario, as {"Lunch": "Meal kit"}: the app takes the goods
+ * out with the invoice, so nobody has to take them out once more.
+ */
+export function fromStock(file, { line, plan }) {
+  const doc = documentOf(file, line), [, word, quantity] = /^(.+) × (\d+)$/.exec(doc?.Description ?? '') ?? [];
+  if (doc?.Seller !== plan.id || !Object.hasOwn(plan.outfit?.fromStock ?? {}, word)) return undefined;
+  const cents = Number(doc.EUR) * 100 / Number(quantity);
+  return Math.abs(cents - Math.round(cents)) > 1e-6 ? undefined : { item: plan.outfit.fromStock[word], quantity, price: (Math.round(cents) / 100).toFixed(2) };
+}
+
 /** The price of one piece without VAT, as an order asks for it; who charges no VAT orders at the whole price. */
 export function priceOf({ gross, quantity }, plan) {
   const net = gross / Number(quantity) / (plan.outfit.identity?.vatId ? USUAL_RATE : 1);
@@ -211,6 +223,35 @@ export const openInvoices = (app, t) => open(app, [t('uxNavSales')], t('featureI
 /** The name that the customer of the document [doc] has in the lists of the business of [plan]. */
 export const customerOf = (file, plan, doc) => personIn(file, plan.id, doc.Buyer)?.name ?? listedAs(file, doc.Buyer);
 
+/**
+ * Writes the town and the country of [customer], the buyer of [doc], into their record: it decides the VAT of goods, and no invoice for them
+ * goes out without it. Only of a business of the same town is it known: it lies where the one of [plan] does.
+ */
+async function giveCountry({ book, t, file }, owner, plan, doc, customer) {
+  const [city, postalCode] = table(file, 'Workspaces').find((w) => w.ID === doc.Buyer)?.Area?.split(' · ') ?? [];
+  if (!postalCode) throw new Error('the scenario does not say in which country "' + doc.Buyer + '" is');
+  await book.once('setup/' + plan.id + '/country/' + doc.Buyer, {
+    look: async () => null, // the same country once more changes nothing
+    act: () => owner.step('writes down the country of "' + customer + '"', async (app) => {
+      await open(app, [t('uxNavSales')], t('billingCustomersTitle'));
+      await app.idle();
+      await app.tap(customer);
+      await app.idle();
+      await app.tap(t('taskWizardEdit'));
+      await app.sleep(1000);
+      await app.fill(t('personalInfoPostalCode'), postalCode);
+      await app.fill(t('billingCustomerCity'), city);
+      // from there, and picked from the list: while the page gives its words to a screen reader, an empty field for a country
+      // loses the cursor when its list opens, so nothing can be typed into it
+      await app.press('Tab');
+      await app.tap(t(plan.country) + ' · ' + plan.country.slice(-2));
+      await app.tap(t('commonSave'));
+      await app.idle();
+      return { country: plan.country };
+    }),
+  });
+}
+
 /** Issues the invoice that [line] names to its customer; the number of the scenario stands in its text. */
 export async function invoice(context, { line, plan }) {
   const { book, t, file } = context;
@@ -218,7 +259,8 @@ export async function invoice(context, { line, plan }) {
   const customer = customerOf(file, plan, doc);
   const owner = await ownerOf(context, plan);
   const listed = (app) => openInvoices(app, t);
-  const known = numbersOf(context, plan), due = Math.round(Number(doc.EUR) * 100);
+  const known = numbersOf(context, plan), due = Math.round(Number(doc.EUR) * 100), goods = fromStock(file, { line, plan });
+  if (goods) await giveCountry(context, owner, plan, doc, customer);
   await book.once(line.id, {
     first: true,
     look: () => owner.step('looks whether the invoice ' + doc.ID + ' is there', async (app) => {
@@ -248,10 +290,11 @@ export async function invoice(context, { line, plan }) {
       await app.idle();
       if (await app.has(t('invoiceNewGoodsOrServices'))) await app.tap(t('invoiceNewGoodsOrServices')); // asked only when a month can be billed too
       await app.choose(t('invoicingColCustomer'), customer);
+      if (goods) await app.choose(t('standaloneInvoiceLineGoods'), goods.item, { nth: -1 }); // first: the item brings its own name, unit and price
       await app.fill(t('standaloneInvoiceLineDescription'), doc.ID + ' ' + doc.Description, { nth: -1 });
-      await app.fill(t('standaloneInvoiceLineQuantity'), '1', { nth: -1 });
-      await app.choose(t('standaloneInvoiceLineUnit'), t('standaloneUnitPiece'), { nth: -1 });
-      await app.fill(t('standaloneInvoiceLinePrice'), Number(doc.EUR).toFixed(2), { nth: -1 });
+      await app.fill(t('standaloneInvoiceLineQuantity'), goods?.quantity ?? '1', { nth: -1 });
+      if (!goods) await app.choose(t('standaloneInvoiceLineUnit'), t('standaloneUnitPiece'), { nth: -1 });
+      await app.fill(t('standaloneInvoiceLinePrice'), goods?.price ?? Number(doc.EUR).toFixed(2), { nth: -1 });
       await priceWithVat(app, t, plan);
       if (doc.Due) await app.fill(t('standaloneInvoiceDueDate'), typedDate(doc.Due)); // the scenario has days of its own for some
       await app.tap(t('standaloneInvoicePreview'));

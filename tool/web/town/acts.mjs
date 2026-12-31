@@ -9,6 +9,7 @@ import { joinsWithShare, setShare } from './fees.mjs';
 import { recordHours, recordsHours } from './hours.mjs';
 import { billMonth, billsMonth, chargePass } from './months.mjs';
 import { billsPass, manageMember, sellPass } from './passes.mjs';
+import { deliver, delivers } from './deliveries.mjs';
 import { checkStock, takenBySales } from './stock.mjs';
 import { booksDesk, booksRoom, comeIn, reserveDesk, reserveRoom } from './bookings.mjs';
 import { bookPlace, comeToClass, isOfClass, readRoster, sellProduct, sellsProduct } from './classes.mjs';
@@ -18,7 +19,7 @@ import { bookForClient, booksLesson, comeToLesson, holdsLesson, sellsTicket } fr
 import { comparePlan, readsPlan } from './plans.mjs';
 import { putOnTab, putsOnTab, takenByTab } from './tabs.mjs';
 import { closeDay, closesTill, sell, sellsAtTill } from './till.mjs';
-import { bill, documentOf, euros, goodsOf, invoice, match, matches, matchSupplier, onStatement, order, paysSupplier, receive, settle } from './trade.mjs';
+import { bill, documentOf, euros, fromStock, goodsOf, invoice, match, matches, matchSupplier, onStatement, order, paysSupplier, receive, settle } from './trade.mjs';
 
 /** Whether [line] is the bill of a supplier, of the business of [plan] or of one that is not in the town. */
 const buys = ({ file }, { line, plan }) => documentOf(file, line)?.Buyer === plan.id;
@@ -48,9 +49,10 @@ const isCustomer = ({ line, plan }) => !!plan.outfit?.customers?.some((c) => c.n
 
 /** Each kind that has a way, with what is done for one of its lines: one act, or the first of several that can do it. */
 export const ACTS = {
+  Delivery: [{ can: delivers, act: deliver }],
   PO: [{ can: ({ file }, { line }) => !!goodsOf(file, line), act: order }],
   Stock: [{ can: ({ file }, { line }) => line.detail === 'Receipt' && !!goodsOf(file, line), act: receive }, { can: takenBySales, act: checkStock }, { can: takenByTab, act: checkStock }],
-  Document: [{ can: buys, act: bill }, { can: invoices, act: invoice }, { can: sellsTicket, act: invoice }, { can: billsProject, act: billProject }, { can: sellsProduct, act: sellProduct }, { can: billsPass, act: chargePass }, { can: billsMonth, act: billMonth }, { can: closesTill, act: closeDay }],
+  Document: [{ can: buys, act: bill }, { can: invoices, act: invoice }, { can: ({ file }, the) => !!fromStock(file, the), act: invoice }, { can: sellsTicket, act: invoice }, { can: billsProject, act: billProject }, { can: sellsProduct, act: sellProduct }, { can: billsPass, act: chargePass }, { can: billsMonth, act: billMonth }, { can: closesTill, act: closeDay }],
   'Time entry': [{ can: recordsHours, act: recordHours }],
   Receipt: [{ can: sellsAtTill, act: sell }],
   Reservation: [{ can: booksDesk, act: reserveDesk }, { can: isOfClass, act: bookPlace }],

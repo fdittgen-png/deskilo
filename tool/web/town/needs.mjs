@@ -5,12 +5,13 @@
 import { deskIn } from './bookings.mjs';
 import { classIn } from './classes.mjs';
 import { closingNeeds } from './closing.mjs';
+import { soldFor } from './deliveries.mjs';
 import { bookingsOf, lessonIn } from './lessons.mjs';
 import { billsMonth } from './months.mjs';
 import { quoteFor } from './quotes.mjs';
 import { table } from './reader.mjs';
 import { closesTill, ticketOf } from './till.mjs';
-import { documentOf, invoicedBy } from './trade.mjs';
+import { documentOf, fromStock, invoicedBy } from './trade.mjs';
 
 /** What only a member can do or be charged for, so they have to have joined first. */
 const OF_MEMBERS = new Set(['Reservation', 'Check-in', 'Attendance', 'Tab', 'Entitlement']);
@@ -41,15 +42,16 @@ const NEEDS = {
   Stock: ({ file }, { line, plan, all }) => {
     if (line.detail === 'Receipt') return all.filter((l) => l.kind === 'PO' && l.link === line.link).map((l) => l.id);
     if (line.detail !== 'Issue') return [];
-    if (line.party === plan.outfit?.till?.item) return all.filter((l) => ticketOf(file, l)).map((l) => l.id);
+    if (line.party === plan.outfit?.till?.item) return all.filter((l) => ticketOf(file, l) || (l.kind === 'Delivery' && soldFor(file, { line: l, plan })?.item === line.party)).map((l) => l.id);
     return all.filter((l) => l.kind === 'Tab' && l.link === line.link && l.start === line.start).map((l) => l.id);
   },
   Document: (context, { line, plan, all }, rows) => {
-    if (/ × \d+$/.test(documentOf(context.file, line)?.Description ?? '')) return all.filter((l) => l.link === line.link && (l.kind === 'PO' || (l.kind === 'Stock' && l.detail === 'Receipt'))).map((l) => l.id);
+    if (/ × \d+$/.test(documentOf(context.file, line)?.Description ?? '') && !fromStock(context.file, { line, plan })) return all.filter((l) => l.link === line.link && (l.kind === 'PO' || (l.kind === 'Stock' && l.detail === 'Receipt'))).map((l) => l.id);
     if (closesTill(context, { line, plan })) return all.filter((l) => ticketOf(context.file, l)).map((l) => l.id);
     // the button of the bill says its amount, and what a member took in the month is a part of it
     return billsMonth(context, { line, plan }) ? rows.filter((row) => row.Action === 'Tab' && row.Party === line.party && row.Date.slice(0, 7) === line.date.slice(0, 7)).map((row) => row.ID) : [];
   },
+  Delivery: ({ file }, the) => [soldFor(file, the)?.id].filter(Boolean),
   'Sales order': ({ file }, { line }) => [quoteFor(file, line)].filter(Boolean),
   Settlement: ({ file }, { line, plan }) => [invoicedBy(file, plan, line)?.id].filter(Boolean),
   'Bank match': (context, { line, plan }, rows) => {
