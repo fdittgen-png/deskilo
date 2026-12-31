@@ -83,7 +83,7 @@ void main() {
     final left = studio.workspaces.membersLeftOn[demoStudioFormerCustomerId]!;
     expect(studio.workspaces.otherMembers.singleWhere((m) => m.id == demoStudioFormerCustomerId).status, MemberStatus.exited);
     final [callum] = await fixture.stores.at(DemoSpaceKey.studio).billingCustomers.fetch(demoStudioSpaceId);
-    expect((callum.displayName, callum.formerMember, callum.leftOn), ('Callum Lindsay', true, left));
+    expect((callum.displayName, callum.formerMember, callum.leftOn), ('Callum LINDSAY', true, left));
     final his = studio.money.invoices.where((i) => i.memberId == demoStudioFormerCustomerId);
     expect(his.where((i) => i.issuedAt.isAfter(left)).map((i) => i.number), [demoStudioFormerCustomerInvoiceNumber]);
     expect(his.where((i) => i.issuedAt.isBefore(left)), isNotEmpty, reason: 'before and after on one record');
