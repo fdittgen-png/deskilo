@@ -7069,11 +7069,13 @@ routine public.identity_provider_issuer(p_provider text) -> text | function | de
 routine public.identity_status_apply(p_body jsonb, p_source uuid, p_event uuid, p_request_ts bigint) -> text | function | definer | volatile | exec: | body:0ae14a9b118d
 routine public.identity_status_drain() -> jsonb | function | definer | volatile | exec: | body:a29488498a70
 routine public.identity_status_enforce(p_issuer text, p_subject text) -> integer | function | definer | volatile | exec: | body:11fa051386fe
+routine public.identity_status_in_time(p_valid_until timestamp with time zone) -> boolean | function | invoker | stable | exec:service_role | body:47996860da10
 routine public.identity_status_issue(p_user uuid, p_status text) -> integer | function | definer | volatile | exec: | body:a88a61387f1f
 routine public.identity_status_issue_one(p_subject text, p_status text, p_target uuid) -> integer | function | definer | volatile | exec: | body:f5f6839ef0b5
 routine public.identity_status_linked_targets(p_user uuid) -> SETOF uuid | function | definer | stable | exec: | body:c186af7603f1
 routine public.identity_status_on_account_change() -> trigger | function | definer | volatile | exec: | body:e2b19e7c50c1
 routine public.identity_status_on_binding() -> trigger | function | definer | volatile | exec: | body:3ec1d3fd26e9
+routine public.identity_status_refused_now() -> SETOF identity_status_outbox | function | invoker | stable | exec:service_role | body:0c0b2add720d
 routine public.identity_status_reissue() -> integer | function | definer | volatile | exec: | body:46d2384c0df6
 routine public.import_bank_statement_v1(p_workspace_id uuid, p_statement jsonb, p_lines jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0c7884b1300e
 routine public.import_bank_statement_v2(p_workspace_id uuid, p_bank_account_id uuid, p_statement jsonb, p_lines jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e53b67f01d04
@@ -7119,6 +7121,8 @@ routine public.instance_notify_operators(p_kind text, p_subject text, p_payload 
 routine public.instance_operator_require(p_change boolean) -> void | function | definer | stable | exec:service_role | body:3e1d8bca1f4c
 routine public.instance_own_origin() -> text | function | definer | stable | exec:service_role | body:05cbeb1dbbe7
 routine public.instance_probe_mcp_endpoint() -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:803cb87aa178
+routine public.instance_refused_statuses_again_v1(p_installation_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a511f472ac7d
+routine public.instance_refused_statuses_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:9e8294acce93
 routine public.instance_responsibles() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:360149335b84
 routine public.instance_revoke_database_admin(p_target uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:39e95453cd3d
 routine public.instance_set_caller_address_header(p_header text) -> text | function | definer | volatile | exec:authenticated,service_role | body:8919dc62c99b
@@ -9587,6 +9591,7 @@ routine public.stock_valuation_v1(p_workspace_id uuid, p_at timestamp with time 
 routine public.stock_value_at_v1(p_workspace_id uuid, p_at timestamp with time zone) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:2a8ddb3b734c
 routine public.stock_variant_label(p_variant_id uuid) -> text | function | definer | stable | exec:service_role | body:3c5414fbb3c4
 routine public.stock_where_is_v1(p_workspace_id uuid, p_item_id uuid, p_lot_id uuid, p_at timestamp with time zone) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:09d5b035b946
+routine public.stopped_outside_v1(p_workspace_id uuid, p_source text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:49f0430f3def
 routine public.storage_path_columns() -> TABLE(table_name text, column_name text, bucket text) | function | invoker | immutable | exec:service_role | body:cb1fa37f6288
 routine public.store_invoice_original(p_invoice_id uuid, p_pdf_sha256 text, p_xml text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:516b15a47957
 routine public.store_setting(p_workspace uuid, p_key text, p_value jsonb, p_note text, p_by uuid) -> boolean | function | definer | volatile | exec:service_role | body:419fbcd53d8e
