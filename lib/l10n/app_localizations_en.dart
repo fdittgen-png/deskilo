@@ -60543,6 +60543,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get salesTaxTillReason =>
+      'The sales tax return holds nothing of the till: a receipt does not say for which state and which tax authority its tax is.';
+
+  @override
   String get salesTaxWorksheetCsv => 'Sales tax worksheet (CSV)';
 
   @override
