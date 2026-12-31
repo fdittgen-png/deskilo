@@ -174,6 +174,7 @@ class LineComparison {
     required this.proposed,
     required this.proposedNetCents,
     this.proposedGrossCents,
+    this.proposedParts = 1,
     this.pendingElsewhere,
   });
 
@@ -191,6 +192,9 @@ class LineComparison {
 
   /// The same with VAT, where the bill may agree with the order by that amount as well; null where it may not.
   final int? proposedGrossCents;
+
+  /// How many lines of the bill charge it: each may round its tax by itself.
+  final int proposedParts;
 
   /// What other bills awaiting approval charge of the line: the same goods may be claimed twice.
   final ExactQuantity? pendingElsewhere;
@@ -211,10 +215,10 @@ class LineComparison {
 
   LineAmounts get _expected => line.amountsOf(_min(proposed, available));
 
-  /// Whether the bill charges no more than [ordered] with VAT, where that amount counts: how the supplier rounded the tax of the line
-  /// makes no difference then.
+  /// Whether the bill charges [ordered] with VAT, where that amount counts: how the supplier rounded the tax makes no difference then.
+  /// Before VAT it is apart by no more than such rounding, a cent for each line: beyond that the bill has another rate of VAT.
   bool _agreesWithVat(LineAmounts ordered) => switch (proposedGrossCents) {
-    final gross? => gross == ordered.grossCents,
+    final gross? => gross == ordered.grossCents && (proposedNetCents - ordered.netCents).abs() <= proposedParts + 1,
     null => false,
   };
 
@@ -387,7 +391,7 @@ BillComparison compareBill({
   final lines = of.order.lines;
   final (:before, :pending) = _billedByLine(of, billId: billId, unitStep: unitStep);
   final withVat = of.order.acceptedGrossCents != null;
-  final charged = <int, ({ExactQuantity q, int net, int gross})>{};
+  final charged = <int, ({ExactQuantity q, int net, int gross, int parts})>{};
   final skipped = <({MatchBillLine line, LineMatchSkip why})>[];
   for (final l in proposed) {
     final a = _allocate(l, lines, unitStep: unitStep);
@@ -396,7 +400,7 @@ BillComparison compareBill({
       continue;
     }
     final was = charged[a.line!.lineNo];
-    charged[a.line!.lineNo] = (q: (was?.q ?? ExactQuantity.zero) + a.quantity, net: (was?.net ?? 0) + l.netCents, gross: (was?.gross ?? 0) + l.grossCents);
+    charged[a.line!.lineNo] = (q: (was?.q ?? ExactQuantity.zero) + a.quantity, net: (was?.net ?? 0) + l.netCents, gross: (was?.gross ?? 0) + l.grossCents, parts: (was?.parts ?? 0) + 1);
   }
   return BillComparison(
     lines: [
@@ -409,6 +413,7 @@ BillComparison compareBill({
             proposed: c.q,
             proposedNetCents: c.net,
             proposedGrossCents: withVat ? c.gross : null,
+            proposedParts: c.parts,
             pendingElsewhere: pending[o.lineNo],
           ),
     ],
