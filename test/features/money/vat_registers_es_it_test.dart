@@ -15,6 +15,7 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/files/file_saver.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/application/vat_register_files.dart';
+import 'package:deskilo/features/money/domain/till_issued.dart';
 import 'package:deskilo/features/money/domain/vat_filing_files.dart';
 import 'package:deskilo/features/money/domain/vat_register_it.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
@@ -267,6 +268,51 @@ void main() {
       );
       expect(await files.esSii(start: DateTime(2026, 7), end: end), isNull);
     });
+  });
+
+  test('the SII message of a till holds a run and a correction, and is a sample for the schema', () async {
+    TillIssuedEntry entry(String number, String last, {required int receipts, required int net, String reverses = ''}) => TillIssuedEntry(
+      day: DateTime(2026, 7, 3),
+      number: number,
+      last: last,
+      receipts: receipts,
+      currency: 'EUR',
+      reverses: reverses,
+      reversedOn: reverses.isEmpty ? null : DateTime(2026, 7, 2),
+      rates: [(percent: 21, category: 'S', netCents: net, grossCents: net * 121 ~/ 100)],
+    );
+    final file = await VatRegisterFiles(
+      party: const VatFilingParty(
+        countryCode: 'ES',
+        name: 'Tienda',
+        street: '',
+        postalCode: '',
+        city: '',
+        vatId: 'ESB12345678',
+        legalId: '',
+      ),
+      invoices: () async => const [],
+      declarations: () async => const [],
+      reference: ActiveTaxReference.current,
+      till: (
+        workspaceId: 'ws-1',
+        read: (_, _) async => TillIssued(
+          entries: [
+            entry('A-1', 'A-3', receipts: 3, net: 30000),
+            entry('A-4', 'A-4', receipts: 1, net: -10000, reverses: 'A-0'),
+          ],
+        ),
+        inUse: true,
+      ),
+    ).esSii(start: DateTime(2026, 7), end: DateTime(2026, 7, 31));
+    final xml = utf8.decode(file!.bytes);
+    final dir = Platform.environment['VAT_FILING_SAMPLES_DIR'];
+    if (dir != null && dir.isNotEmpty) {
+      File('$dir/es_sii_till.xml')
+        ..parent.createSync(recursive: true)
+        ..writeAsStringSync(xml);
+    }
+    expect([for (final t in XmlDocument.parse(xml).findAllElements('sii:TipoFactura')) t.innerText], ['F4', 'R5']);
   });
 
   test('a monthly filer\'s libro names the month', () {

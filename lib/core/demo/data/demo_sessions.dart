@@ -54,6 +54,7 @@ import '../routing/demo_routing_features.dart'
         myMemberProvider,
         myPermissionsProvider,
         myProfileProvider,
+        termsDueOnProvider,
         workspaceMembersProvider;
 import '../seed/demo_class_bookings.dart';
 import '../seed/demo_course_features.dart';
@@ -411,6 +412,7 @@ List<Override> _demoDeskOverrides(DemoMoney Function(Ref ref) money) => [
           currency: product.currency,
           serviceId: product.catalogueItemId ?? '',
         ),
+        dueOn: await ref.read(termsDueOnProvider)(ws, holderId, demoDateOf(books.clock())),
       );
       noteDemoPassSale(books, id, counted: product.sessions != null);
       // the server tells an open app of a new invoice; here nobody else does
@@ -864,6 +866,7 @@ InMemorySessionDeskTasks _demoDeskStore(Ref ref, DemoMoney books, Future<String>
   bool invoicesOn() => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.standaloneInvoicing);
   DateTime today() => demoDateOf(books.clock());
   bool paid(String invoiceId) => _demoInvoicePaid(books, invoiceId);
+  bool cancelled(String invoiceId) => _demoInvoiceCancelled(books, invoiceId);
   final history = demoStudioHistoryOf(books);
   var store = _deskStores[books];
   if (store == null) {
@@ -885,6 +888,7 @@ InMemorySessionDeskTasks _demoDeskStore(Ref ref, DemoMoney books, Future<String>
     ..products = products
     ..invoicesOn = invoicesOn
     ..invoice = invoice
+    ..cancelled = cancelled
     ..seed = ((memberId, day) => history != null && history.customers.any((c) => c.id == memberId)
         ? demoStudioHeldBy(history, memberId)
         : demoHeldBy(memberId, day, made: [
@@ -966,6 +970,17 @@ Future<List<SessionClient>> _demoCustomersFound(Ref ref, String workspaceId) asy
   if (!rights.contains(WorkspacePermission.bookOwnAppointments)) return const [];
   final own = await _demoOwnClients(ref, _demoRosterOf(ref), workspaceId);
   return [for (final c in people) if (own?.people.containsKey(c.memberId) ?? false) c];
+}
+
+/// Whether the invoice [id] is cancelled as a whole in [books]: voided, or its credit notes that stand add up to its total.
+bool _demoInvoiceCancelled(DemoMoney books, String id) {
+  final invoice = books.invoices.where((i) => i.id == id).firstOrNull;
+  if (invoice == null) return false;
+  if (invoice.isVoided) return true;
+  final credited = books.invoices
+      .where((n) => n.creditOfInvoiceId == id && !n.isVoided)
+      .fold(0, (sum, n) => sum - n.totalCents);
+  return credited > 0 && credited >= invoice.totalCents;
 }
 
 /// Whether the invoice [id] is paid in [books], as the server asks before a pass counts: by a confirmed payment of its

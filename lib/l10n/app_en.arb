@@ -3928,6 +3928,15 @@
   "@availabilityClosureDays": {
     "description": "Section header above the list of one-off closure days"
   },
+  "availabilityClosureExists": "{date} is already a closure day.",
+  "@availabilityClosureExists": {
+    "description": "adding a closure day on a day that is one already; the date is written out",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "availabilityFullDayHours": "Hours billed as a full day",
   "@availabilityFullDayHours": {
     "description": "Shown as a title in availability sections (workspace)."
@@ -13099,9 +13108,14 @@
   "@bookPeriodsClose": {
     "description": "#2365 accounting periods"
   },
-  "bookPeriodsCloseBody": "Choose the first and the last day. A period that has not ended cannot be closed.",
+  "bookPeriodsCloseBody": "Choose the first and the last day. A period that has not ended cannot be closed: {day} is the last day you can choose.",
   "@bookPeriodsCloseBody": {
-    "description": "#2365 accounting periods"
+    "description": "Closing a period of the books: what to choose; day is yesterday, the last day a period can end on",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   },
   "bookPeriodsClosedOwner": "Closed by an owner",
   "@bookPeriodsClosedOwner": {
@@ -13153,6 +13167,15 @@
   "bookPeriodsNoExports": "No export yet.",
   "@bookPeriodsNoExports": {
     "description": "#2365 accounting periods"
+  },
+  "bookPeriodsNothingYet": "Every day that is over is closed already. The next period can be closed from {day} on.",
+  "@bookPeriodsNothingYet": {
+    "description": "Said instead of offering days when every day that is over is closed already; day is the first day on which something can be closed again",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   },
   "bookPeriodsReason": "Why it is reopened",
   "@bookPeriodsReason": {
@@ -16604,6 +16627,147 @@
   "classFilterNone": "No class matches these filters.",
   "@classFilterNone": {
     "description": "#3634 the class list when no class matches the chosen filters."
+  },
+  "classFollowAct": "{count, plural, one{Change 1 time} other{Change {count} times}}",
+  "@classFollowAct": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "classFollowCount": "{count, plural, one{1 planned time still to come keeps what it was planned with.} other{{count} planned times still to come keep what they were planned with.}}",
+  "@classFollowCount": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "classFollowDone": "{count, plural, =0{There was nothing left to change.} one{1 planned time follows the change.} other{{count} planned times follow the change.}}",
+  "@classFollowDone": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "classFollowLost": "No answer came back. Press again: nothing is changed twice.",
+  "@classFollowLost": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come"
+  },
+  "classFollowNoRoom": "There is no room of this kind yet. Until there is one, the times keep their room.",
+  "@classFollowNoRoom": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come"
+  },
+  "classFollowPlaces": "Places: {before} before, {now} now.",
+  "@classFollowPlaces": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come",
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      }
+    }
+  },
+  "classFollowRefused": "{reason} No planned time was changed.",
+  "@classFollowRefused": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "classFollowRoom": "New room",
+  "@classFollowRoom": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come"
+  },
+  "classFollowRoomChoice": "{room}, {places, plural, one{1 place} other{{places} places}}",
+  "@classFollowRoomChoice": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come",
+    "placeholders": {
+      "room": {
+        "type": "String"
+      },
+      "places": {
+        "type": "int"
+      }
+    }
+  },
+  "classFollowRoomKind": "Kind of room now: {kind}.",
+  "@classFollowRoomKind": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "classFollowRoomMissing": "Choose the room these times go to.",
+  "@classFollowRoomMissing": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come"
+  },
+  "classFollowStands": "{reason} No planned time was changed. The changes wait as a draft in the classes calendar.",
+  "@classFollowStands": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "classFollowStaying": "{count, plural, one{1 of them stays as it is, because more places are taken than there are now:} other{{count} of them stay as they are, because more places are taken than there are now:}}",
+  "@classFollowStaying": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "classFollowStayingRow": "{when}: {count, plural, one{1 place taken} other{{count} places taken}}",
+  "@classFollowStayingRow": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "classFollowTells": "The people booked move into the new room and are told.",
+  "@classFollowTells": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come"
+  },
+  "classFollowTellsNobody": "Day, time and room stay the same, so nobody is told.",
+  "@classFollowTellsNobody": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come"
+  },
+  "classFollowTitle": "Planned times of {service}",
+  "@classFollowTitle": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "classFollowUnread": "The planned times of {service} could not be read. They keep the places and room they were planned with.",
+  "@classFollowUnread": {
+    "description": "After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
   },
   "classFrom": "from {date}",
   "@classFrom": {
@@ -22944,6 +23108,72 @@
   "depositInCollectiveUnnamed": "This deposit invoice is in a collective invoice. The payment is asked and recorded there.",
   "@depositInCollectiveUnnamed": {
     "description": "the same for a reader who may not open the collective invoice, or when its number is unknown"
+  },
+  "designMovedChoose": "Choose one of the two versions for each entry first.",
+  "@designMovedChoose": {
+    "description": "Above the button when a version is still to be chosen."
+  },
+  "designMovedInLanguage": "{name}, {language}",
+  "@designMovedInLanguage": {
+    "description": "A document or a text of the business in one language, as a heading.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "designMovedIntro": "Nothing is saved yet. Choose which version stands.",
+  "@designMovedIntro": {
+    "description": "In the question after somebody else saved the same printed document: what it asks."
+  },
+  "designMovedLook": "Look at the other version",
+  "@designMovedLook": {
+    "description": "Button: show the document as somebody else saved it."
+  },
+  "designMovedMine": "Take mine",
+  "@designMovedMine": {
+    "description": "Choice: the version of the reader replaces the one somebody else saved."
+  },
+  "designMovedOther": "The other version: {value}",
+  "@designMovedOther": {
+    "description": "What somebody else saved for a text or for the address window.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "designMovedSubmit": "Save this way",
+  "@designMovedSubmit": {
+    "description": "Button: save with the versions chosen above."
+  },
+  "designMovedTaken": "Saved. The other version is on the page now; Undo brings yours back.",
+  "@designMovedTaken": {
+    "description": "After saving in the designer when the reader took a version somebody else saved."
+  },
+  "designMovedTakenText": "Saved. The other version is on the page now.",
+  "@designMovedTakenText": {
+    "description": "Like designMovedTaken, when a text was taken, which Undo does not bring back."
+  },
+  "designMovedText": "Text “{key}”",
+  "@designMovedText": {
+    "description": "Heading of one of the owner's own texts for documents; key is the name the owner gave it.",
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "designMovedTheirs": "Take theirs",
+  "@designMovedTheirs": {
+    "description": "Choice: the version somebody else saved stays."
+  },
+  "designMovedUnknown": "It has changed since you opened this page.",
+  "@designMovedUnknown": {
+    "description": "About a document that somebody else saved, when it is not known who and when."
   },
   "deskCustomerBookingCancelled": "Cancelled",
   "@deskCustomerBookingCancelled": {
@@ -51975,6 +52205,10 @@
       }
     }
   },
+  "meCommitmentBegun": "In progress",
+  "@meCommitmentBegun": {
+    "description": "Me Next up: the state of a class or an appointment that has begun and the person is not checked in to"
+  },
   "meCommitmentBooked": "Booked",
   "@meCommitmentBooked": {
     "description": "#3634 Me Next up: the state chip of a class still to come that the person holds a place in"
@@ -68345,6 +68579,22 @@
       }
     }
   },
+  "publicHolidaysCreatedAndLeft": "{created, plural, one{1 closure day created.} other{{created} closure days created.}} {left, plural, one{1 was there already and stays as it is.} other{{left} were there already and stay as they are.}}",
+  "@publicHolidaysCreatedAndLeft": {
+    "description": "after adding the public holidays: how many closure days were made and how many of the year were there before and are left as they are",
+    "placeholders": {
+      "created": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "publicHolidaysJustAdded": "One of these days has just become a closure day. Look at the list again.",
+  "@publicHolidaysJustAdded": {
+    "description": "adding the public holidays was refused because somebody made one of the days a closure day meanwhile; the list below is read again"
+  },
   "publicHolidaysLocked": "Invoiced month — not created",
   "@publicHolidaysLocked": {
     "description": "#1274 this date's month already carries an invoice"
@@ -73492,6 +73742,28 @@
   "refusalBankRecordedForOther": "This payment is recorded for another customer. Take it back first.",
   "@refusalBankRecordedForOther": {
     "description": "The same refusal when the customer has no name on record."
+  },
+  "refusalBookPeriodNotOver": "This period has not ended. You can close it from {day} on.",
+  "@refusalBookPeriodNotOver": {
+    "description": "Refusal DKB09, not_over: the last day of the period to close is today or later; day is the first day on which it can be closed",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalBookPeriodOverlap": "Part of this period is already closed. Choose days that no closed period holds.",
+  "@refusalBookPeriodOverlap": {
+    "description": "Refusal DKB09, overlap: a day of the period to close is closed already"
+  },
+  "refusalBookPeriodReturnNotOver": "The period of this return has not ended. Filing it closes the period, so you can mark it as filed from {day} on.",
+  "@refusalBookPeriodReturnNotOver": {
+    "description": "Refusal DKB09, not_over of a return: a VAT return closes its period where periods are kept; day is the first day on which it can be filed",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   },
   "refusalBooksClosedPeriodDated": "This date lies inside a closed period of the books: nothing was recorded. A date in the open period is possible; only the owner can reopen the period.",
   "@refusalBooksClosedPeriodDated": {
@@ -79877,6 +80149,10 @@
       }
     }
   },
+  "salesTaxTillReason": "The sales tax return holds nothing of the till: a receipt does not say for which state and which tax authority its tax is.",
+  "@salesTaxTillReason": {
+    "description": "After the number and sum of the sales at the till that the US sales tax return leaves out, on its page and in its file: why it cannot hold them"
+  },
   "salesTaxWorksheetCsv": "Sales tax worksheet (CSV)",
   "@salesTaxWorksheetCsv": {
     "description": "#2362 sales tax: salesTaxWorksheetCsv"
@@ -80557,7 +80833,7 @@
   "@searchWordsFunctionSessionAppointments": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Appointments\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionSessionPasses": "punch card, credits, ten classes",
+  "searchWordsFunctionSessionPasses": "punch card, credits, ten classes, paid later, on account",
   "@searchWordsFunctionSessionPasses": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Session passes\"; words a person would type, not a translation"
   },
@@ -80857,6 +81133,18 @@
         "type": "String"
       }
     }
+  },
+  "sellPassPaidLater": "Valid at once, paid later",
+  "@sellPassPaidLater": {
+    "description": "the sale of a pass: a switch, the pass is valid at once and its invoice is paid later"
+  },
+  "sellPassPaidLaterHint": "The pass counts from today, before its invoice is paid. Say why: the reason is kept with the pass.",
+  "@sellPassPaidLaterHint": {
+    "description": "the sale of a pass: what the switch does, and that a reason is asked for"
+  },
+  "sellPassPaidLaterNote": "An invoice is issued for the chosen product. The pass is valid at once, and its invoice is paid later.",
+  "@sellPassPaidLaterNote": {
+    "description": "the sale of a pass: what the sale does while the pass is valid at once and paid later"
   },
   "sellerFactsAnswerRequired": "Choose one of the three answers.",
   "@sellerFactsAnswerRequired": {
@@ -82974,7 +83262,7 @@
   "@sessionHeldPending": {
     "description": "#3633 what I hold"
   },
-  "sessionHeldRevoked": "Withdrawn by the business",
+  "sessionHeldRevoked": "No longer valid",
   "@sessionHeldRevoked": {
     "description": "#3633 what I hold"
   },
@@ -89061,6 +89349,22 @@
   "setupGrowDocumentsOwn": "Your invoices are printed with your own design.",
   "@setupGrowDocumentsOwn": {
     "description": "#2875 setup grow steps: setupGrowDocumentsOwn"
+  },
+  "setupGrowDocumentsReplacedBy": "It replaced the design that {name} saved on {date}.",
+  "@setupGrowDocumentsReplacedBy": {
+    "description": "After setupGrowDocumentsSaved, when somebody else had saved the invoice design meanwhile.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "setupGrowDocumentsReplacedOther": "It replaced a design that was saved while this page was open.",
+  "@setupGrowDocumentsReplacedOther": {
+    "description": "After setupGrowDocumentsSaved, when it is not known who saved the invoice design meanwhile."
   },
   "setupGrowDocumentsReplaces": "Choosing a look replaces your own invoice design.",
   "@setupGrowDocumentsReplaces": {
@@ -109806,6 +110110,18 @@
   "@vatRegisterEsSii": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterEsSii"
   },
+  "vatRegisterItCorrispettivi": "Takings of the till by day (CSV)",
+  "@vatRegisterItCorrispettivi": {
+    "description": "Button beside an Italian VAT return: saves what the till sold, by day and rate"
+  },
+  "vatRegisterItCorrispettiviEmpty": "The till sold nothing in this period.",
+  "@vatRegisterItCorrispettiviEmpty": {
+    "description": "Shown when that file would hold nothing"
+  },
+  "vatRegisterItCorrispettiviNote": "The takings of the till for your books, to compare with what the till transmitted. Whether your business still has to keep such a register, your adviser can tell you.",
+  "@vatRegisterItCorrispettiviNote": {
+    "description": "One sentence under that button: what the file is, and that the adviser says whether such a register is still a duty"
+  },
   "vatRegisterItRegistro": "Register of issued invoices (CSV)",
   "@vatRegisterItRegistro": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterItRegistro"
@@ -109813,6 +110129,18 @@
   "vatRegisterNif": "Enter the NIF of the workspace as its VAT number (nine characters, ES first if you like): the file names it.",
   "@vatRegisterNif": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterNif"
+  },
+  "vatRegisterNotInFile": "Not in this file",
+  "@vatRegisterNotInFile": {
+    "description": "Title of the dialog that names, before a register is saved, what of the till it does not hold"
+  },
+  "vatRegisterTillOffUnread": "The till is switched off, and it could not be read whether it sold anything in this period. If it did, those sales are missing from this file.",
+  "@vatRegisterTillOffUnread": {
+    "description": "Shown before a register is saved when the till is switched off and its past sales could not be read"
+  },
+  "vatRegisterTillUnread": "The file was not saved: the sales at the till could not be read, and without them it would not match the return. Try again.",
+  "@vatRegisterTillUnread": {
+    "description": "Shown when a register of issued invoices (Spain) or the takings (Italy) cannot be made because the till did not answer"
   },
   "vatReportByRate": "Totals per rate",
   "@vatReportByRate": {

@@ -109,6 +109,9 @@ class _DemoTillVatDays implements TillVatDaysReader {
   Future<TillVatDays> read(TillReturnPeriod period) async => _figures.vatDays(period.from, period.to);
 
   @override
+  Future<TillIssued> issued(TillReturnPeriod period) async => _figures.issued(period.from, period.to);
+
+  @override
   Future<List<int>> years(String workspaceId) async =>
       {for (final m in _figures.months) m.year}.toList()..sort((a, b) => b.compareTo(a));
 }

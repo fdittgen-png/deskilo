@@ -1321,6 +1321,15 @@
   "availabilityApartResource": "non confrontato: non è indicato cosa si offre",
   "availabilityApartUnit": "non confrontato: nessuna unità indicata",
   "availabilityClosureDays": "Giorni di chiusura",
+  "availabilityClosureExists": "{date} è già un giorno di chiusura.",
+  "@availabilityClosureExists": {
+    "description": "adding a closure day on a day that is one already; the date is written out",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "availabilityFullDayHours": "Ore fatturate come giornata intera",
   "availabilityGranularity15": "Slot di 15 minuti",
   "availabilityGranularity30": "Slot di 30 minuti",
@@ -4875,9 +4884,14 @@
   "@bookPeriodsClose": {
     "description": "#2365 accounting periods"
   },
-  "bookPeriodsCloseBody": "Scelga il primo e l'ultimo giorno. Un periodo non ancora terminato non può essere chiuso.",
+  "bookPeriodsCloseBody": "Scelga il primo e l’ultimo giorno. Un periodo non ancora terminato non può essere chiuso: l’ultimo giorno che può scegliere è il {day}.",
   "@bookPeriodsCloseBody": {
-    "description": "#2365 accounting periods"
+    "description": "Closing a period of the books: what to choose; day is yesterday, the last day a period can end on",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   },
   "bookPeriodsClosedOwner": "Chiuso da un proprietario",
   "@bookPeriodsClosedOwner": {
@@ -4929,6 +4943,15 @@
   "bookPeriodsNoExports": "Ancora nessuna esportazione.",
   "@bookPeriodsNoExports": {
     "description": "#2365 accounting periods"
+  },
+  "bookPeriodsNothingYet": "Tutti i giorni passati sono già chiusi. Potrà chiudere il prossimo periodo a partire dal {day}.",
+  "@bookPeriodsNothingYet": {
+    "description": "Said instead of offering days when every day that is over is closed already; day is the first day on which something can be closed again",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   },
   "bookPeriodsReason": "Perché viene riaperto",
   "@bookPeriodsReason": {
@@ -6212,6 +6235,24 @@
   "classDraftReview": "Rivedi",
   "classFilterChosen": "{filter}: {value}",
   "classFilterNone": "Nessun corso corrisponde a questi filtri.",
+  "classFollowAct": "{count, plural, one{Modifica 1 sessione} other{Modifica {count} sessioni}}",
+  "classFollowCount": "{count, plural, one{1 sessione futura mantiene ciò con cui è stata pianificata.} other{{count} sessioni future mantengono ciò con cui sono state pianificate.}}",
+  "classFollowDone": "{count, plural, =0{Non c’era più nulla da modificare.} one{1 sessione prevista segue la modifica.} other{{count} sessioni previste seguono la modifica.}}",
+  "classFollowLost": "Non è arrivata alcuna risposta. Prema di nuovo: nulla viene modificato due volte.",
+  "classFollowNoRoom": "Non c’è ancora una sala di questo tipo. Fino ad allora le sessioni mantengono la loro sala.",
+  "classFollowPlaces": "Posti: prima {before}, ora {now}.",
+  "classFollowRefused": "{reason} Nessuna sessione prevista è stata modificata.",
+  "classFollowRoom": "Nuova sala",
+  "classFollowRoomChoice": "{room}, {places, plural, one{1 posto} other{{places} posti}}",
+  "classFollowRoomKind": "Tipo di sala ora: {kind}.",
+  "classFollowRoomMissing": "Scelga la sala per queste sessioni.",
+  "classFollowStands": "{reason} Nessuna sessione prevista è stata modificata. Le modifiche attendono come bozza nel calendario dei corsi.",
+  "classFollowStaying": "{count, plural, one{1 di queste resta com’è, perché i posti occupati sono più di quelli che ci sono ora:} other{{count} di queste restano come sono, perché i posti occupati sono più di quelli che ci sono ora:}}",
+  "classFollowStayingRow": "{when}: {count, plural, one{1 posto occupato} other{{count} posti occupati}}",
+  "classFollowTells": "Le persone iscritte passano nella nuova sala e vengono avvisate.",
+  "classFollowTellsNobody": "Giorno, ora e sala restano uguali, quindi nessuno viene avvisato.",
+  "classFollowTitle": "Sessioni previste di {service}",
+  "classFollowUnread": "Non è stato possibile leggere le sessioni previste di {service}. Mantengono i posti e la sala con cui sono state pianificate.",
   "classFrom": "dal {date}",
   "classMoveHere": "Scegli questa",
   "classMoveKeep": "Mantieni questa data",
@@ -8598,6 +8639,18 @@
   "@depositInCollectiveUnnamed": {
     "description": "the same for a reader who may not open the collective invoice, or when its number is unknown"
   },
+  "designMovedChoose": "Scelga prima una delle due versioni per ogni voce.",
+  "designMovedInLanguage": "{name}, {language}",
+  "designMovedIntro": "Non è ancora stato salvato nulla. Scelga quale versione resta.",
+  "designMovedLook": "Guardare l’altra versione",
+  "designMovedMine": "Prendere la mia",
+  "designMovedOther": "L’altra versione: {value}",
+  "designMovedSubmit": "Salvare così",
+  "designMovedTaken": "Salvato. Ora sulla pagina c’è l’altra versione; «Annulla» riporta la Sua.",
+  "designMovedTakenText": "Salvato. Ora sulla pagina c’è l’altra versione.",
+  "designMovedText": "Testo «{key}»",
+  "designMovedTheirs": "Prendere l’altra",
+  "designMovedUnknown": "È cambiato da quando Lei ha aperto questa pagina.",
   "deskCustomerBookingCancelled": "Annullata",
   "deskCustomerBookingCancelledLate": "Annullata in ritardo",
   "deskCustomerBookingUnnamed": "Sessione",
@@ -20181,6 +20234,7 @@
   "meCommandNoSuchDay": "«{text}» non è un giorno del calendario: controlli il giorno e il mese",
   "meCommandNone": "Nessun risultato per «{query}»",
   "meCommandOpenDay": "Il calendario al {date}",
+  "meCommitmentBegun": "In corso",
   "meCommitmentBooked": "Prenotata",
   "meCommitmentCancelBy": "Cancellazione gratuita fino alle {time}",
   "meCommitmentKindAppointment": "Appuntamento",
@@ -25205,6 +25259,22 @@
       }
     }
   },
+  "publicHolidaysCreatedAndLeft": "{created, plural, one{1 giorno di chiusura creato.} other{{created} giorni di chiusura creati.}} {left, plural, one{1 c’era già e resta com’è.} other{{left} c’erano già e restano come sono.}}",
+  "@publicHolidaysCreatedAndLeft": {
+    "description": "after adding the public holidays: how many closure days were made and how many of the year were there before and are left as they are",
+    "placeholders": {
+      "created": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "publicHolidaysJustAdded": "Uno di questi giorni è appena diventato un giorno di chiusura. Guardi di nuovo l’elenco.",
+  "@publicHolidaysJustAdded": {
+    "description": "adding the public holidays was refused because somebody made one of the days a closure day meanwhile; the list below is read again"
+  },
   "publicHolidaysLocked": "Mese fatturato — non creato",
   "@publicHolidaysLocked": {
     "description": "#1274 this date's month already carries an invoice"
@@ -27030,6 +27100,28 @@
   },
   "refusalBankRecordedFor": "Questo pagamento è registrato per {customer}. Lo annulli prima.",
   "refusalBankRecordedForOther": "Questo pagamento è registrato per un altro cliente. Lo annulli prima.",
+  "refusalBookPeriodNotOver": "Questo periodo non è ancora terminato. Potrà chiuderlo a partire dal {day}.",
+  "@refusalBookPeriodNotOver": {
+    "description": "Refusal DKB09, not_over: the last day of the period to close is today or later; day is the first day on which it can be closed",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalBookPeriodOverlap": "Una parte di questo periodo è già chiusa. Scelga giorni che non rientrano in alcun periodo chiuso.",
+  "@refusalBookPeriodOverlap": {
+    "description": "Refusal DKB09, overlap: a day of the period to close is closed already"
+  },
+  "refusalBookPeriodReturnNotOver": "Il periodo di questa dichiarazione non è ancora terminato. La presentazione chiude il periodo: potrà segnarla come presentata a partire dal {day}.",
+  "@refusalBookPeriodReturnNotOver": {
+    "description": "Refusal DKB09, not_over of a return: a VAT return closes its period where periods are kept; day is the first day on which it can be filed",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
   "refusalBooksClosedPeriodDated": "Questa data è compresa in un periodo contabile chiuso: nulla è stato registrato. È possibile una data del periodo aperto; solo il proprietario può riaprire il periodo.",
   "@refusalBooksClosedPeriodDated": {
     "description": "#4492 Refusal DKB08: a goods movement or a payment is dated inside a closed period of the books."
@@ -30291,6 +30383,7 @@
   "salesRevisionTotal": "Revisione {revision}: {total} IVA inclusa",
   "salesRevisionTotalPlain": "Revisione {revision}: {total}",
   "salesStillToDeliver": "{left} di {ordered} ancora da consegnare",
+  "salesTaxTillReason": "La dichiarazione della sales tax non contiene nulla della cassa: uno scontrino non indica a quale stato né a quale autorità fiscale spetta la sua imposta.",
   "salesTaxWorksheetCsv": "Foglio della sales tax (CSV)",
   "@salesTaxWorksheetCsv": {
     "description": "#2362 sales tax: salesTaxWorksheetCsv"
@@ -30542,7 +30635,7 @@
   "searchWordsFunctionSalesOrders": "ordinazione, prenotare merce, vendita all’estero, vendita senza IVA, cessione intracomunitaria, prova del trasporto, lettera di vettura",
   "searchWordsFunctionScheduledExpenses": "abbonamento, internet, telefono, assicurazione, bolletta ricorrente",
   "searchWordsFunctionSessionAppointments": "consulenza, trattamento, visita",
-  "searchWordsFunctionSessionPasses": "tessera, dieci lezioni, crediti, pacchetto",
+  "searchWordsFunctionSessionPasses": "tessera, dieci lezioni, crediti, pacchetto, pagare più tardi, a credito",
   "searchWordsFunctionSessionRoomHire": "affittare una sala, affitto, studio",
   "searchWordsFunctionSessions": "orario, yoga, palestra, insegnante, istruttore",
   "searchWordsFunctionSpaceRental": "affittare una sala, affittare, noleggiare",
@@ -30660,6 +30753,9 @@
       }
     }
   },
+  "sellPassPaidLater": "Valida subito, pagata più tardi",
+  "sellPassPaidLaterHint": "La tessera vale da oggi, prima che la sua fattura sia pagata. Indica il motivo: resta registrato con la tessera.",
+  "sellPassPaidLaterNote": "Viene emessa una fattura per il prodotto scelto. La tessera è valida subito e la sua fattura viene pagata più tardi.",
   "sellerFactsAnswerRequired": "Scelga una delle tre risposte.",
   "sellerFactsEnter": "Inserirlo ora",
   "sellerFactsIntro": "Viene chiesto solo ciò che manca ancora. Salvi e tornerà al Suo documento.",
@@ -31312,7 +31408,7 @@
   "@sessionHeldPending": {
     "description": "#3633 what I hold"
   },
-  "sessionHeldRevoked": "Ritirato dall'attività",
+  "sessionHeldRevoked": "Non più valido",
   "@sessionHeldRevoked": {
     "description": "#3633 what I hold"
   },
@@ -33726,6 +33822,8 @@
   "setupGrowDocumentsLayout": "La Sua fattura ha un layout posizionato: la pagina stampata lo segue, questo esempio ne mostra il contenuto.",
   "setupGrowDocumentsOpenDesigner": "Apri l'editor dei documenti",
   "setupGrowDocumentsOwn": "Le Sue fatture vengono stampate con il Suo design.",
+  "setupGrowDocumentsReplacedBy": "Ha sostituito il design che {name} ha salvato il {date}.",
+  "setupGrowDocumentsReplacedOther": "Ha sostituito un design salvato mentre questa pagina era aperta.",
   "setupGrowDocumentsReplaces": "Scegliere uno stile sostituisce il Suo design della fattura.",
   "setupGrowDocumentsSaved": "Lo stile delle fatture è stato salvato.",
   "setupGrowEinvoicingChannel": "Qui ogni fattura passa per la piattaforma nazionale del paese: il server emette fatture reali quando l'operatore dell'installazione ha registrato l'autorizzazione di produzione.",
@@ -41744,6 +41842,9 @@
   "@vatRegisterEsSii": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterEsSii"
   },
+  "vatRegisterItCorrispettivi": "Corrispettivi della cassa per giorno (CSV)",
+  "vatRegisterItCorrispettiviEmpty": "La cassa non ha venduto nulla in questo periodo.",
+  "vatRegisterItCorrispettiviNote": "Gli incassi della cassa per la Sua contabilità e per il confronto con quanto la cassa ha trasmesso. Se la Sua attività debba ancora tenere un registro simile, lo dice il Suo consulente.",
   "vatRegisterItRegistro": "Registro delle fatture emesse (CSV)",
   "@vatRegisterItRegistro": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterItRegistro"
@@ -41752,6 +41853,9 @@
   "@vatRegisterNif": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterNif"
   },
+  "vatRegisterNotInFile": "Non compreso in questo file",
+  "vatRegisterTillOffUnread": "La cassa è disattivata e non è stato possibile leggere se ha venduto qualcosa in questo periodo. In tal caso quelle vendite mancano in questo file.",
+  "vatRegisterTillUnread": "Il file non è stato salvato: non è stato possibile leggere le vendite della cassa e, senza di esse, non corrisponderebbe alla dichiarazione. Riprovi.",
   "vatReportByRate": "Totali per aliquota",
   "@vatReportByRate": {
     "description": "#878 VAT review / report: vatReportByRate"

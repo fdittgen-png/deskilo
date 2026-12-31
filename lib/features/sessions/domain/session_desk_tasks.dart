@@ -80,12 +80,13 @@ typedef DeskGiveBackDone = ({int? sessionsLeft, bool replayed});
 /// Where the desk's tasks are sent: the server, or a fake in the tests. Each call carries the request id of its intent;
 /// the same id with the same content is answered once, never done twice.
 abstract interface class DeskTasksPort {
-  /// Sells [productId] to [holderId], paid when its invoice is settled.
+  /// Sells [productId] to [holderId]: valid when its invoice is paid, or at once, paid later, for [creditReason].
   Future<void> sell(
     String workspaceId, {
     required String requestId,
     required String holderId,
     required String productId,
+    String? creditReason,
   });
 
   /// Grants [productId] to [holderId] for free, for [reason].

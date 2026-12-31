@@ -160,6 +160,8 @@ const _keyed = {
 const _keepsTheOneBefore = {
   'calendarFilesProvider': 'the command that writes a calendar file: it holds no answer, it reads the names when the file is saved',
   'personalSettingsProvider': 'the language and the theme the person chose: the app would jump to the defaults and back',
+  'homePushAllowedProvider': 'whether the own server gets this device: opening a business on another server changes nothing of it',
+  'pushWantedProvider': 'whether the device needs the push transport at all: it holds nothing of a business',
   'pushBootstrapProvider': 'the push service of the device, started once per run: it holds nothing of a business',
 };
 

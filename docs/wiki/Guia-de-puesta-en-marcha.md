@@ -564,6 +564,7 @@ Usted quiere que el espacio cierre los días festivos sin que nadie los reserve 
 
 - Hay listas de días festivos incluidas para Francia y Alemania. Para otros países, active *Días festivos* e *Importar días festivos* (datos abiertos, requiere conexión). No se crea nada antes de que usted lo confirme.
 - Se rechaza una reserva en un día de cierre, y el plano muestra el día como cerrado con su motivo.
+- Un día que ya está cerrado se queda como está: si lo añade otra vez, la aplicación lo dice, y **Añadir días festivos** indica cuántos días se han creado y cuántos ya existían. Cada persona lee los nombres de los días festivos en su idioma.
 - Los meses ya facturados se omiten, así que añada los días de cierre antes de que el mes se cierre.
 
 **Véase también:** [Días de cierre](Guia-de-usuario#días-de-cierre) · [Días festivos](Guia-de-usuario#días-festivos)
@@ -2236,7 +2237,7 @@ Un documento es una página hecha de **bandas**. La *cabecera* lleva su membrete
 
 El diseñador se abre con lo que se imprime hoy. Un documento que nadie ha diseñado muestra el diseño estándar, y una línea encima lo dice. Su primer cambio se añade a ese diseño y lo convierte en el suyo; hasta entonces no se guarda nada. Un idioma sin diseño propio muestra del mismo modo el del idioma predeterminado, y una proforma el de la factura. Cuando la carta estándar imprime un documento, su primer cambio sustituye la carta. **Restablecer al modelo por defecto** retira su propio diseño: el documento vuelve al estándar y un idioma, al idioma predeterminado. Solo pregunta si hay un diseño propio que perder, y Deshacer lo recupera.
 
-Dos personas pueden trabajar en los diseños al mismo tiempo. Guardar cambia solo lo que usted ha cambiado: lo que otra persona guardó mientras su página estaba abierta se conserva. Si las dos cambiaron el mismo documento en el mismo idioma, vale lo último que se guardó. Si no se pueden leer los diseños guardados, no se guarda nada y su trabajo sigue abierto en la página.
+Dos personas pueden trabajar en los diseños al mismo tiempo. Guardar cambia solo lo que usted ha cambiado: lo que otra persona guardó mientras su página estaba abierta se conserva. Si las dos cambiaron el mismo documento en el mismo idioma, a la que guarda en segundo lugar se le pregunta antes de guardar nada. La pregunta dice quién guardó la otra versión y cuándo, si se sabe. **Ver la otra versión** la muestra. **Tomar la mía** guarda la versión de usted en su lugar. **Tomar la otra** conserva la otra y la pone en su página, donde Deshacer recupera la suya. Cerrar la pregunta no cambia nada. Si no se pueden leer los diseños guardados, no se guarda nada y su trabajo sigue abierto en la página.
 
 Antes de guardar, el diseñador imprime como prueba cada diseño que usted ha cambiado: con su documento más reciente de ese tipo, si lo hay, con un ejemplo que tiene todos los campos llenos y sin datos. Si uno no se puede imprimir, no se guarda nada. El mensaje nombra el documento, el idioma, el lugar y la causa, y se abre ese documento. Un diseño que usted no ha cambiado no se comprueba y nunca le impide guardar. Las imágenes no forman parte de la prueba.
 

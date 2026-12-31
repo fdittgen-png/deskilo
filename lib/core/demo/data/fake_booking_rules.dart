@@ -6,6 +6,7 @@
 // `FakeWorkspaceRepository`; its state fields keep their names, so no test
 // changes.
 import 'dart:async';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/time/work_hours.dart';
 import 'package:deskilo/features/workspace/domain/booking_granularity.dart';
 import 'package:deskilo/features/workspace/domain/booking_policies.dart';
@@ -14,8 +15,10 @@ import 'package:deskilo/features/workspace/domain/closure_day.dart';
 import 'package:deskilo/features/workspace/domain/public_holidays.dart';
 import 'package:deskilo/features/workspace/domain/work_hours_provenance.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import 'demo_feature_gate.dart';
+import 'demo_public_holidays.dart';
 import 'demo_workspace_domain.dart';
 import 'fake_workspace_state.dart';
 import 'fixture_clock.dart';
@@ -53,7 +56,8 @@ mixin FakeBookingRules on FakeWorkspaceState implements BookingRulesRepository {
 
   /// #1274 — what `generate_closure_days` hands back. Tests seed this;
   /// the fake never recomputes the calendar.
-  HolidayGeneration holidayGeneration = HolidayGeneration.empty;
+  /// Null for the calendar of the country asked for, as the server reckons it.
+  HolidayGeneration? holidayGeneration;
 
   /// Every generate call, in order, so a test can prove a preview did
   /// not write and an apply did.
@@ -195,6 +199,10 @@ mixin FakeBookingRules on FakeWorkspaceState implements BookingRulesRepository {
     DateTime day,
     String reason,
   ) async {
+    // unique (workspace_id, day) of closure_days
+    if (_closureOn(workspaceId, day) != null) {
+      throw const PostgrestException(message: 'a closure day exists on that day', code: PgCode.uniqueViolation);
+    }
     final closure = ClosureDay(
       id: 'closure-${nextId++}',
       workspaceId: workspaceId,
@@ -218,29 +226,22 @@ mixin FakeBookingRules on FakeWorkspaceState implements BookingRulesRepository {
     bool apply = false,
   }) async {
     holidayCalls.add((country: country, year: year, apply: apply));
-    if (!apply) {
-      return HolidayGeneration(
-        days: holidayGeneration.days,
-        lockedMonths: holidayGeneration.lockedMonths,
-        created: 0,
-      );
-    }
-    _requireRules(WorkspaceFeature.publicHolidays, workspaceId);
-    var created = 0;
-    for (final d in holidayGeneration.creatable) {
-      closureDays.add(ClosureDay(
-        id: 'closure-${nextId++}',
-        workspaceId: workspaceId,
-        day: d.day,
-        reason: d.key,
-      ));
-      created++;
-    }
-    return HolidayGeneration(
-      days: holidayGeneration.days,
-      lockedMonths: holidayGeneration.lockedMonths,
-      created: created,
+    final seeded = holidayGeneration;
+    final calendar = HolidayGeneration(
+      days: [
+        for (final d in seeded?.days ?? demoPublicHolidays(country, year))
+          (day: d.day, key: d.key, locked: d.locked, present: d.present || _closureOn(workspaceId, d.day) != null),
+      ],
+      lockedMonths: seeded?.lockedMonths ?? const [],
+      created: 0,
     );
+    if (!apply) return calendar;
+    _requireRules(WorkspaceFeature.publicHolidays, workspaceId);
+    final created = calendar.creatable.toList();
+    for (final d in created) {
+      closureDays.add(ClosureDay(id: 'closure-${nextId++}', workspaceId: workspaceId, day: d.day, reason: d.key));
+    }
+    return HolidayGeneration(days: calendar.days, lockedMonths: calendar.lockedMonths, created: created.length);
   }
 
   @override

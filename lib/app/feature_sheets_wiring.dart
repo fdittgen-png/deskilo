@@ -41,6 +41,7 @@ import '../features/money/presentation/widgets/money_settings_rows.dart';
 import '../features/money/providers/agreed_articles_provider.dart' show agreedArticleSaverProvider;
 import '../features/money/providers/billing_customer_names.dart';
 import '../features/money/providers/book_profile_providers.dart' show holdRetentionPoliciesProvider;
+import '../features/money/providers/class_times_follow_provider.dart';
 import '../features/money/providers/customer_order_providers.dart'
     show orderProjectChoicesProvider, orderProjectsReadAgainProvider, orderServerSchemaProvider;
 import '../features/money/providers/expense_category_providers.dart';
@@ -80,6 +81,7 @@ import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/presentation/widgets/installation_features_sheet.dart';
 import '../features/workspace/presentation/widgets/setting_edit_sheet.dart';
+import '../features/workspace/presentation/widgets/switched_off_notice.dart';
 import '../features/workspace/providers/allocation_categories_provider.dart';
 import '../features/workspace/providers/business_kind_providers.dart' show placesInUseProvider;
 import '../features/workspace/providers/setting_places_provider.dart';
@@ -87,6 +89,7 @@ import '../features/workspace/providers/setting_services_provider.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import '../features/workspace/providers/workspace_schema_providers.dart';
 import 'billing_place_tariffs.dart';
+import 'calendar/class_times_follow_sheet.dart';
 import 'credit_note_switch_on.dart';
 import 'device_erasure_wiring.dart';
 import 'goods_leave_from.dart';
@@ -243,6 +246,10 @@ final List<Override> featureSheetsFromApp = [
             onServiceSettings: onServiceSettings,
           ),
   ),
+  // the planned times a changed class leaves alone are said in the planner's sheet (money never imports the sessions)
+  classTimesFollowProvider.overrideWith(
+    (ref) => ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessions) ? offerTimesLeftAlone : null,
+  ),
   // a new item from an order to a supplier is made in the same form; the server asks for both rights
   newGoodsFormProvider.overrideWith((ref) {
     final held = ref.watch(myPermissionsProvider);
@@ -368,6 +375,7 @@ final List<Override> featureSheetsFromApp = [
   // what a lease and a place say of each other
   ...leasePlacesFromApp,
   ...placeUsesFromApp,
+  functionOffNoticeFromWorkspace,
   // #4498 — the names of the sites, for a lease form (the money feature reads no more of the workspace than it has to).
   leaseSiteNamesProvider.overrideWith((ref) => {for (final s in ref.watch(sitesProvider).value ?? const <Site>[]) s.id: s.name}), // empty-ok: no sites read yet means no names to show
   // #4294 — the names the low-stock notice of the inbox reads (events never import the stock).

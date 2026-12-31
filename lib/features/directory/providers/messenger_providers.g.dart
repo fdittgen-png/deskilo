@@ -653,12 +653,12 @@ final class HostRosterFamily extends $Family
   String toString() => r'hostRosterProvider';
 }
 
-/// The space's Inquiries view: what outside people wrote to it.
+/// The space's Inquiries view: what outside people wrote to it, on its own server.
 
 @ProviderFor(workspaceInquiries)
 final workspaceInquiriesProvider = WorkspaceInquiriesFamily._();
 
-/// The space's Inquiries view: what outside people wrote to it.
+/// The space's Inquiries view: what outside people wrote to it, on its own server.
 
 final class WorkspaceInquiriesProvider
     extends
@@ -670,7 +670,7 @@ final class WorkspaceInquiriesProvider
     with
         $FutureModifier<List<InquirySummary>>,
         $FutureProvider<List<InquirySummary>> {
-  /// The space's Inquiries view: what outside people wrote to it.
+  /// The space's Inquiries view: what outside people wrote to it, on its own server.
   WorkspaceInquiriesProvider._({
     required WorkspaceInquiriesFamily super.from,
     required String super.argument,
@@ -716,9 +716,9 @@ final class WorkspaceInquiriesProvider
 }
 
 String _$workspaceInquiriesHash() =>
-    r'5d852c3940c310b65733b5137a5c7dbdc57bd9d7';
+    r'4e58585f699813568b3c5a7aa397d5f4b5029905';
 
-/// The space's Inquiries view: what outside people wrote to it.
+/// The space's Inquiries view: what outside people wrote to it, on its own server.
 
 final class WorkspaceInquiriesFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<List<InquirySummary>>, String> {
@@ -731,7 +731,7 @@ final class WorkspaceInquiriesFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// The space's Inquiries view: what outside people wrote to it.
+  /// The space's Inquiries view: what outside people wrote to it, on its own server.
 
   WorkspaceInquiriesProvider call(String workspace) =>
       WorkspaceInquiriesProvider._(argument: workspace, from: this);

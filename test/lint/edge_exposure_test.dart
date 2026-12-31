@@ -34,9 +34,13 @@ void main() {
         source = handler.readAsStringSync();
         serveMarker = 'export async function handle(';
       }
-      // #5160 — the mail senders open through the shared opening, whose
-      // first act is the guard (held by the test below).
-      final marker = source.contains('openMailRequest(req') ? 'openMailRequest(req' : 'refuseDelegated(req';
+      // The mail senders only hand their document to the shared course, whose
+      // first act is the opening with the guard (held by the test below).
+      final marker = source.contains('sendDocument(req') ? 'sendDocument(req' : 'refuseDelegated(req';
+      if (marker == 'sendDocument(req') {
+        expect(_firstPrivileged(source), source.length,
+            reason: '${entry.key} does privileged work beside the shared course');
+      }
       final guard = source.indexOf(marker);
       expect(guard, greaterThan(0), reason: '${entry.key} never refuses a delegated token');
       final serve = source.indexOf(serveMarker);
@@ -53,6 +57,11 @@ void main() {
     expect(guard, greaterThan(0));
     expect(guard, lessThan(open.indexOf('readBoundedText(')));
     expect(guard, lessThan(_firstPrivileged(open)));
+    final course = source.substring(source.indexOf('export async function sendDocument'));
+    final opening = course.indexOf('openMailRequest(req');
+    expect(opening, greaterThan(0));
+    expect(opening, lessThan(_firstPrivileged(course)));
+    expect(opening, lessThan(course.indexOf('deps.')));
   });
 
   test('the MCP endpoint accepts only delegated tokens and never the service role', () {

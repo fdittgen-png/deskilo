@@ -227,27 +227,28 @@ class _LevelCanvasScreenState extends ConsumerState<LevelCanvasScreen> {
         // tools, which says what you CAN do and never what to do first.
         if (plan.offices.isEmpty && plan.images.isEmpty && _tool == null)
           Positioned.fill(
+            key: const ValueKey('canvas-empty-floor'),
             child: EditorEmptyFloor(
               onStart: () => setState(() => _tool = EditorTool.office),
             ),
           ),
-        // The armed tool, said out loud, with the way out beside it.
+        // The armed tool, said out loud, with the way out beside it: at the top, clear of the zoom buttons.
         if (_tool case final tool?)
           Positioned(
+            key: const ValueKey('canvas-tool-hint'),
             left: 0,
             right: 0,
-            bottom: 0,
+            top: 0,
             child: Align(
-              alignment: Alignment.bottomCenter,
-              child: EditorToolHint(
-                tool: tool,
-                onCancel: () => setState(() => _tool = null),
-              ),
+              alignment: Alignment.topCenter,
+              child: EditorToolHint(tool: tool, onCancel: () => setState(() => _tool = null)),
             ),
           ),
         // Zoom buttons + draggable scrollbars share the viewer's controller,
         // and the plan auto-fits to the screen on open / level switch.
+        // The key keeps them the same controls when a layer before them comes or goes: new ones would fit the plan again.
         Positioned.fill(
+          key: const ValueKey('canvas-controls'),
           child: CanvasControls(
             controller: _viewTransform,
             contentSize: const Size(

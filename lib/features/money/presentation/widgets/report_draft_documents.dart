@@ -14,10 +14,9 @@ import '../../../../core/share/file_sharer.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../domain/design_part.dart';
 import '../../domain/invoice_pdf_template.dart';
-import '../../domain/invoice_report.dart';
 import '../../domain/report_kind.dart';
-import '../../domain/report_layout/layout_render.dart';
 import '../../domain/report_template_assembly.dart' show reportDraftKey, reportTemplateLanguages;
 import '../../providers/money_providers.dart';
 import '../../providers/money_workspace_seam.dart' show currentWorkspaceProvider;
@@ -26,17 +25,12 @@ import '../document_pictures.dart';
 import '../invoice_actions.dart';
 import '../invoice_documents.dart';
 import '../prepared_letter.dart';
-import '../printed_design.dart';
 import '../report_defaults.dart';
 import '../report_facts_of.dart' show invoicePrintPeopleOf;
-import '../report_kind_labels.dart';
 import '../report_layout_actions.dart';
-import 'report_band_words.dart';
+import 'design_draft_letter.dart';
 import 'report_draft_actions.dart';
 import 'template_live_data.dart';
-
-/// The open draft as a document, and whether sample data fills it.
-typedef _DraftDocument = ({PreparedLetter letter, bool simulated});
 
 /// Shows and prints what the open draft makes of its document.
 mixin ReportDraftDocuments on ReportDraftActions {
@@ -118,54 +112,20 @@ mixin ReportDraftDocuments on ReportDraftActions {
     ));
   }
 
-  /// The open draft as the document it prints. A design that cannot be filled answers null, once the person was told
-  /// why: in the designer the reason is worth more than the design that would print instead.
-  _DraftDocument? _prepare() {
-    final words = editorWords;
-    final live = liveReportData(context, ref, editorDoc);
-    final data = withOwnerTexts(live ?? sampleReportData(words), editorCurrentTexts);
-    final design = workspaceDesignOf(ref, editorDoc,
-        language: editorLang, l10n: words, draft: editorAssemble(editorReminderLevels));
-    final refusal = _refusalOf(design, data);
-    if (refusal != null) {
-      AppSnack.error(context, context.l10n.reportDesignerError(refusal));
-      return null;
-    }
-    final BandDesign(:bands, :shipped) = design.onBands;
-    final report = renderReportBands(bands: bands, data: data) ?? renderReportBands(bands: shipped, data: data)!;
-    // One word runs across a page: that nothing of a development business is real comes before what fills the page.
-    final development = developmentMark(context, ref);
-    final sample = live == null ? words.setupGrowSampleNumber : '';
-    return (
-      simulated: live == null,
-      letter: PreparedLetter(
-        kind: editorDoc,
-        title: reportKindLabel(words, editorKind),
-        data: data,
-        design: design,
-        report: report.numberedFor(editorDoc),
-        pageLabel: words.invoicePdfPage,
-        paper: kindPaperOf(ref, editorDoc, reminderLevels: editorReminderLevels),
-        watermark: development.isEmpty ? sample : development,
-      ),
-    );
-  }
+  /// The open draft as the document it prints; null once the person was told why it cannot be filled.
+  DesignLetter? _prepare() => prepareDesignLetter(context, ref, (
+        lang: editorLang,
+        doc: editorDoc,
+        template: editorAssemble(editorReminderLevels),
+        texts: editorCurrentTexts,
+        reminderLevels: editorReminderLevels,
+      ));
 
-  /// Why [design] cannot be filled with [data], or null when it can.
-  String? _refusalOf(PrintedDesign design, Map<String, Object?> data) {
-    switch (design) {
-      case BandDesign(:final bands):
-        final fault = reportBandsError(bands: bands, data: data);
-        return fault == null ? null : reportBandFaultText(fault, context.l10n);
-      case LayoutDesign(:final xml):
-        try {
-          renderLayoutDocument(xml, data);
-          return null;
-        } on LayoutException catch (e, st) {
-          traceRefusedDesign('report draft for $editorDoc', e, st, instead: 'saying why');
-          return layoutRefusalText(e);
-        }
-    }
+  /// Shows the document of [part] as it prints with what is [stored] of it, which somebody else saved, beside everything
+  /// else as this page has it.
+  Future<void> editorLookAt(DesignPart part, Object? stored) async {
+    final designs = part.put(editorAssemble(editorReminderLevels), stored);
+    await preparePartLetter(context, ref, part, designs, reminderLevels: editorReminderLevels)?.show(context, ref);
   }
 
   /// Every design changed here with what it is tried on: the newest document of its kind where there is one, the sample

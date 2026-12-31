@@ -99,6 +99,10 @@ const Map<String, _Proof> _shapeChanges = {
   '1555_search_without_accents.sql': _Fixture(
     'supabase/tests/database/search_without_accents.sql',
   ),
+  // a pass whose invoice was cancelled as a whole ends, also in a business at rest
+  '1559_classes_and_memberships_say_what_is_true.sql': _Fixture(
+    'supabase/tests/database/1559_classes_and_memberships.sql',
+  ),
   // a business that exists gets the first day of its next month as the first one counted by the time booked on it
   '1551_whole_day_counts_two_half_days.sql': _Fixture(
     'supabase/tests/database/1551_whole_day_money.sql',

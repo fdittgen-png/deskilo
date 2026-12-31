@@ -1,0 +1,17 @@
+{
+  "@@locale": "it",
+  "designMovedIntro": "Non è ancora stato salvato nulla. Scelga quale versione resta.",
+  "designMovedInLanguage": "{name}, {language}",
+  "designMovedText": "Testo «{key}»",
+  "designMovedUnknown": "È cambiato da quando Lei ha aperto questa pagina.",
+  "designMovedLook": "Guardare l’altra versione",
+  "designMovedOther": "L’altra versione: {value}",
+  "designMovedMine": "Prendere la mia",
+  "designMovedTheirs": "Prendere l’altra",
+  "designMovedSubmit": "Salvare così",
+  "designMovedChoose": "Scelga prima una delle due versioni per ogni voce.",
+  "designMovedTaken": "Salvato. Ora sulla pagina c’è l’altra versione; «Annulla» riporta la Sua.",
+  "designMovedTakenText": "Salvato. Ora sulla pagina c’è l’altra versione.",
+  "setupGrowDocumentsReplacedBy": "Ha sostituito il design che {name} ha salvato il {date}.",
+  "setupGrowDocumentsReplacedOther": "Ha sostituito un design salvato mentre questa pagina era aperta."
+}

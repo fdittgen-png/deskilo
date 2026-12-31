@@ -12,10 +12,12 @@ import '../../../../core/demo/demo_entry.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
@@ -152,6 +154,13 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
     }
   }
 
+  /// The invitation the QR carries: it names the server it leads to.
+  /// Null while the code or that server is not known.
+  static String? _payloadOf(String? code, InviteRole role, AsyncValue<BackendEndpoint> server) {
+    final target = server.settled;
+    return code == null || target == null ? null : InviteUriCodec.encode(code: code, role: role, target: target);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -170,14 +179,9 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
     final isAdminInvite = _role == InviteRole.admin && isOwner;
     final demo = ref.watch(demoEntryProvider);
     final code = isAdminInvite ? _adminCode : workspace.inviteCode;
-    final payload = code == null
-        ? null
-        : InviteUriCodec.encode(
-            code: code,
-            role: isAdminInvite ? InviteRole.admin : InviteRole.user,
-            // #1652 — the QR names the server it was issued on.
-            target: ref.watch(activeBackendProvider).value,
-          );
+    // the server the business lives on; until it is known there is no code to show
+    final server = ref.watch(businessServerProvider(workspace.id));
+    final payload = _payloadOf(code, isAdminInvite ? InviteRole.admin : InviteRole.user, server);
 
     return Scaffold(
       appBar: pageBar(context,
@@ -238,19 +242,7 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
               if (code == null || payload == null) ...[
                 // Admin segment while the personal code is minted (or
                 // after a failed mint — the retry button re-mints).
-                SizedBox(
-                  height: 240,
-                  child: Center(
-                    child: _minting
-                        ? const LoadingView()
-                        : OutlinedButton.icon(
-                            key: const ValueKey('admin-invite-retry'),
-                            onPressed: _mintAdminCode,
-                            icon: const Icon(Icons.refresh),
-                            label: Text(l10n.inviteAdminNewCode),
-                          ),
-                  ),
-                ),
+                _WithoutCode(business: workspace.id, server: server, minting: _minting, onMint: _mintAdminCode), // recorder-key-exempt: its buttons carry admin-invite-retry and business-server-retry
               ] else ...[
               _CodeImage(demo: demo, payload: payload),
               const SizedBox(height: AppSpacing.xl),
@@ -394,4 +386,36 @@ class _ShareImageButton extends StatelessWidget {
           icon: const Icon(Icons.image_outlined),
           label: Text(context.l10n.workspaceCodeSharePng),
         );
+}
+
+/// What stands in the place of the QR while there is none: why the server of
+/// the business is not known, the wait for it or for the personal code, or the
+/// way to ask for that code again.
+class _WithoutCode extends ConsumerWidget {
+  const _WithoutCode({required this.business, required this.server, required this.minting, required this.onMint});
+
+  final String business;
+  final AsyncValue<BackendEndpoint> server;
+  final bool minting;
+  final VoidCallback onMint;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => SizedBox(
+    height: 240,
+    child: Center(
+      child: AsyncReadBody.part(
+        value: server,
+        retryKey: const ValueKey('business-server-retry'),
+        onRetry: () => readBusinessServerAgain(ref, business),
+        data: (_) => minting
+            ? const LoadingView()
+            : OutlinedButton.icon(
+                key: const ValueKey('admin-invite-retry'),
+                onPressed: onMint,
+                icon: const Icon(Icons.refresh),
+                label: Text(context.l10n.inviteAdminNewCode),
+              ),
+      ),
+    ),
+  );
 }

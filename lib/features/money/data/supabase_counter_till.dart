@@ -24,12 +24,20 @@ const String counterReceiptsTable = 'counter_receipts';
 const String tseFunction = 'counter-tse-de';
 
 class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort, TillStockPort, TillDiscountApprovalPort, TillSaleCancelPort {
-  SupabaseCounterTill(this._client, {this.release});
+  SupabaseCounterTill(this._client, {this.release, this.signsSales});
 
   final SupabaseClient _client;
 
   /// #4932 -- the release this app runs, which the commissioning of a release is checked against.
   final Future<String> Function()? release;
+
+  /// The rule by which an emptied basket is told to the signing service, the one of the close ([mayHoldAtTse]); without
+  /// one it always is.
+  final SignsSales? signsSales;
+
+  /// The sales whose draft named a transaction at the TSE, as long as this till runs: theirs is cancelled whatever
+  /// [signsSales] says by then.
+  final _startedAtTse = <String>{};
 
   Future<Object?> _call(String fn, Map<String, Object?> params) async {
     try {
@@ -142,14 +150,20 @@ class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort, TillS
       out = await _call('counter_receipt_draft_v1', params);
     }
     final started = tseSyncOf(out);
-    if (started != null) unawaited(askTseLifecycle(_client, workspaceId, started, TseLifecycleAction.sync));
+    if (started != null) {
+      _startedAtTse.add(started);
+      unawaited(askTseLifecycle(_client, workspaceId, started, TseLifecycleAction.sync));
+    }
     return TillDraft.fromJson(out);
   }
 
-  /// #4931 -- the basket emptied: the sale's TSE transaction is cancelled with that reason.
+  /// #4931 -- the basket emptied: the sale's TSE transaction is cancelled with that reason. A sale whose draft named none is
+  /// told only where the close of the session would sweep: a business that signs no sales is asked nothing.
   @override
-  Future<void> emptied(String workspaceId, String receiptId) =>
-      askTseLifecycle(_client, workspaceId, receiptId, TseLifecycleAction.emptied);
+  Future<void> emptied(String workspaceId, String receiptId) async {
+    if (!_startedAtTse.remove(receiptId) && !mayHoldAtTse(signsSales, workspaceId)) return;
+    await askTseLifecycle(_client, workspaceId, receiptId, TseLifecycleAction.emptied);
+  }
 
   static List<Map<String, Object?>> _withIds(List<TillLine> lines, List<String>? ids) => [
     for (var i = 0; i < lines.length; i++) {...lines[i].toJson(), 'line_id': ?ids?[i]},

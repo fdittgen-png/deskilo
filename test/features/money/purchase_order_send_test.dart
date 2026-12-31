@@ -417,6 +417,19 @@ void _undecided() {
     const other = FunctionException(status: 502);
     expect(SupabasePurchaseOrderRepository.sendFailureOf(other), same(other));
   });
+
+  test('a 409 for an order that changed meanwhile is no e-mail to decide; one that names no code is', () {
+    expect(
+      SupabasePurchaseOrderRepository.sendFailureOf(
+        const FunctionException(status: 409, details: {'error': 'refused', 'code': PgCode.serializationFailure}),
+      ),
+      isA<PurchaseOrderSendOvertaken>(),
+    );
+    expect(
+      SupabasePurchaseOrderRepository.sendFailureOf(const FunctionException(status: 409)),
+      isA<PurchaseOrderSendUndecided>(),
+    );
+  });
 }
 
 /// #3842 — the orders at their addresses: an order's actions are in its

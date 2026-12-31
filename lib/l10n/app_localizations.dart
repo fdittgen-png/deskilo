@@ -4444,6 +4444,12 @@ abstract class AppLocalizations {
   /// **'Closure days'**
   String get availabilityClosureDays;
 
+  /// adding a closure day on a day that is one already; the date is written out
+  ///
+  /// In en, this message translates to:
+  /// **'{date} is already a closure day.'**
+  String availabilityClosureExists(String date);
+
   /// Shown as a title in availability sections (workspace).
   ///
   /// In en, this message translates to:
@@ -14521,11 +14527,11 @@ abstract class AppLocalizations {
   /// **'Close a period'**
   String get bookPeriodsClose;
 
-  /// #2365 accounting periods
+  /// Closing a period of the books: what to choose; day is yesterday, the last day a period can end on
   ///
   /// In en, this message translates to:
-  /// **'Choose the first and the last day. A period that has not ended cannot be closed.'**
-  String get bookPeriodsCloseBody;
+  /// **'Choose the first and the last day. A period that has not ended cannot be closed: {day} is the last day you can choose.'**
+  String bookPeriodsCloseBody(String day);
 
   /// #2365 accounting periods
   ///
@@ -14586,6 +14592,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No export yet.'**
   String get bookPeriodsNoExports;
+
+  /// Said instead of offering days when every day that is over is closed already; day is the first day on which something can be closed again
+  ///
+  /// In en, this message translates to:
+  /// **'Every day that is over is closed already. The next period can be closed from {day} on.'**
+  String bookPeriodsNothingYet(String day);
 
   /// #2365 accounting periods
   ///
@@ -18568,6 +18580,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No class matches these filters.'**
   String get classFilterNone;
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Change 1 time} other{Change {count} times}}'**
+  String classFollowAct(int count);
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 planned time still to come keeps what it was planned with.} other{{count} planned times still to come keep what they were planned with.}}'**
+  String classFollowCount(int count);
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{There was nothing left to change.} one{1 planned time follows the change.} other{{count} planned times follow the change.}}'**
+  String classFollowDone(int count);
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came back. Press again: nothing is changed twice.'**
+  String get classFollowLost;
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'There is no room of this kind yet. Until there is one, the times keep their room.'**
+  String get classFollowNoRoom;
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'Places: {before} before, {now} now.'**
+  String classFollowPlaces(String before, String now);
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} No planned time was changed.'**
+  String classFollowRefused(String reason);
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'New room'**
+  String get classFollowRoom;
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'{room}, {places, plural, one{1 place} other{{places} places}}'**
+  String classFollowRoomChoice(String room, int places);
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'Kind of room now: {kind}.'**
+  String classFollowRoomKind(String kind);
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the room these times go to.'**
+  String get classFollowRoomMissing;
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} No planned time was changed. The changes wait as a draft in the classes calendar.'**
+  String classFollowStands(String reason);
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 of them stays as it is, because more places are taken than there are now:} other{{count} of them stay as they are, because more places are taken than there are now:}}'**
+  String classFollowStaying(int count);
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'{when}: {count, plural, one{1 place taken} other{{count} places taken}}'**
+  String classFollowStayingRow(String when, int count);
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'The people booked move into the new room and are told.'**
+  String get classFollowTells;
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'Day, time and room stay the same, so nobody is told.'**
+  String get classFollowTellsNobody;
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'Planned times of {service}'**
+  String classFollowTitle(String service);
+
+  /// After a class was saved with other usual places or another kind of room: the sheet about its planned times still to come
+  ///
+  /// In en, this message translates to:
+  /// **'The planned times of {service} could not be read. They keep the places and room they were planned with.'**
+  String classFollowUnread(String service);
 
   /// calendar: a weekly class that has not begun, beside its name
   ///
@@ -25510,6 +25630,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This deposit invoice is in a collective invoice. The payment is asked and recorded there.'**
   String get depositInCollectiveUnnamed;
+
+  /// Above the button when a version is still to be chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one of the two versions for each entry first.'**
+  String get designMovedChoose;
+
+  /// A document or a text of the business in one language, as a heading.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {language}'**
+  String designMovedInLanguage(String name, String language);
+
+  /// In the question after somebody else saved the same printed document: what it asks.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is saved yet. Choose which version stands.'**
+  String get designMovedIntro;
+
+  /// Button: show the document as somebody else saved it.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the other version'**
+  String get designMovedLook;
+
+  /// Choice: the version of the reader replaces the one somebody else saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Take mine'**
+  String get designMovedMine;
+
+  /// What somebody else saved for a text or for the address window.
+  ///
+  /// In en, this message translates to:
+  /// **'The other version: {value}'**
+  String designMovedOther(String value);
+
+  /// Button: save with the versions chosen above.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this way'**
+  String get designMovedSubmit;
+
+  /// After saving in the designer when the reader took a version somebody else saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. The other version is on the page now; Undo brings yours back.'**
+  String get designMovedTaken;
+
+  /// Like designMovedTaken, when a text was taken, which Undo does not bring back.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. The other version is on the page now.'**
+  String get designMovedTakenText;
+
+  /// Heading of one of the owner's own texts for documents; key is the name the owner gave it.
+  ///
+  /// In en, this message translates to:
+  /// **'Text “{key}”'**
+  String designMovedText(String key);
+
+  /// Choice: the version somebody else saved stays.
+  ///
+  /// In en, this message translates to:
+  /// **'Take theirs'**
+  String get designMovedTheirs;
+
+  /// About a document that somebody else saved, when it is not known who and when.
+  ///
+  /// In en, this message translates to:
+  /// **'It has changed since you opened this page.'**
+  String get designMovedUnknown;
 
   /// the customer's pane: a booking that was cancelled in time
   ///
@@ -59310,6 +59502,12 @@ abstract class AppLocalizations {
   /// **'The calendar on {date}'**
   String meCommandOpenDay(String date);
 
+  /// Me Next up: the state of a class or an appointment that has begun and the person is not checked in to
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get meCommitmentBegun;
+
   /// #3634 Me Next up: the state chip of a class still to come that the person holds a place in
   ///
   /// In en, this message translates to:
@@ -77898,6 +78096,18 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 closure day created} other{{count} closure days created}}'**
   String publicHolidaysCreated(int count);
 
+  /// after adding the public holidays: how many closure days were made and how many of the year were there before and are left as they are
+  ///
+  /// In en, this message translates to:
+  /// **'{created, plural, one{1 closure day created.} other{{created} closure days created.}} {left, plural, one{1 was there already and stays as it is.} other{{left} were there already and stay as they are.}}'**
+  String publicHolidaysCreatedAndLeft(int created, int left);
+
+  /// adding the public holidays was refused because somebody made one of the days a closure day meanwhile; the list below is read again
+  ///
+  /// In en, this message translates to:
+  /// **'One of these days has just become a closure day. Look at the list again.'**
+  String get publicHolidaysJustAdded;
+
   /// #1274 this date's month already carries an invoice
   ///
   /// In en, this message translates to:
@@ -83844,6 +84054,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This payment is recorded for another customer. Take it back first.'**
   String get refusalBankRecordedForOther;
+
+  /// Refusal DKB09, not_over: the last day of the period to close is today or later; day is the first day on which it can be closed
+  ///
+  /// In en, this message translates to:
+  /// **'This period has not ended. You can close it from {day} on.'**
+  String refusalBookPeriodNotOver(String day);
+
+  /// Refusal DKB09, overlap: a day of the period to close is closed already
+  ///
+  /// In en, this message translates to:
+  /// **'Part of this period is already closed. Choose days that no closed period holds.'**
+  String get refusalBookPeriodOverlap;
+
+  /// Refusal DKB09, not_over of a return: a VAT return closes its period where periods are kept; day is the first day on which it can be filed
+  ///
+  /// In en, this message translates to:
+  /// **'The period of this return has not ended. Filing it closes the period, so you can mark it as filed from {day} on.'**
+  String refusalBookPeriodReturnNotOver(String day);
 
   /// #4492 Refusal DKB08: a goods movement or a payment is dated inside a closed period of the books.
   ///
@@ -91523,6 +91751,12 @@ abstract class AppLocalizations {
   /// **'{left} of {ordered} still to deliver'**
   String salesStillToDeliver(String left, String ordered);
 
+  /// After the number and sum of the sales at the till that the US sales tax return leaves out, on its page and in its file: why it cannot hold them
+  ///
+  /// In en, this message translates to:
+  /// **'The sales tax return holds nothing of the till: a receipt does not say for which state and which tax authority its tax is.'**
+  String get salesTaxTillReason;
+
   /// #2362 sales tax: salesTaxWorksheetCsv
   ///
   /// In en, this message translates to:
@@ -92384,7 +92618,7 @@ abstract class AppLocalizations {
   /// never shown: everyday words, separated by commas, that lead the search to the function "Session passes"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
-  /// **'punch card, credits, ten classes'**
+  /// **'punch card, credits, ten classes, paid later, on account'**
   String get searchWordsFunctionSessionPasses;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Room hire"; words a person would type, not a translation
@@ -92824,6 +93058,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Seat {seat} today'**
   String seatDayTitle(String seat);
+
+  /// the sale of a pass: a switch, the pass is valid at once and its invoice is paid later
+  ///
+  /// In en, this message translates to:
+  /// **'Valid at once, paid later'**
+  String get sellPassPaidLater;
+
+  /// the sale of a pass: what the switch does, and that a reason is asked for
+  ///
+  /// In en, this message translates to:
+  /// **'The pass counts from today, before its invoice is paid. Say why: the reason is kept with the pass.'**
+  String get sellPassPaidLaterHint;
+
+  /// the sale of a pass: what the sale does while the pass is valid at once and paid later
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice is issued for the chosen product. The pass is valid at once, and its invoice is paid later.'**
+  String get sellPassPaidLaterNote;
 
   /// The short sheet that asks what the business's invoices must state: sellerFactsAnswerRequired
   ///
@@ -95217,7 +95469,7 @@ abstract class AppLocalizations {
   /// #3633 what I hold
   ///
   /// In en, this message translates to:
-  /// **'Withdrawn by the business'**
+  /// **'No longer valid'**
   String get sessionHeldRevoked;
 
   /// #3633 what I hold
@@ -102831,6 +103083,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your invoices are printed with your own design.'**
   String get setupGrowDocumentsOwn;
+
+  /// After setupGrowDocumentsSaved, when somebody else had saved the invoice design meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'It replaced the design that {name} saved on {date}.'**
+  String setupGrowDocumentsReplacedBy(String name, String date);
+
+  /// After setupGrowDocumentsSaved, when it is not known who saved the invoice design meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'It replaced a design that was saved while this page was open.'**
+  String get setupGrowDocumentsReplacedOther;
 
   /// #2875 setup grow steps: setupGrowDocumentsReplaces
   ///
@@ -127129,6 +127393,24 @@ abstract class AppLocalizations {
   /// **'SII: issued invoices (XML)'**
   String get vatRegisterEsSii;
 
+  /// Button beside an Italian VAT return: saves what the till sold, by day and rate
+  ///
+  /// In en, this message translates to:
+  /// **'Takings of the till by day (CSV)'**
+  String get vatRegisterItCorrispettivi;
+
+  /// Shown when that file would hold nothing
+  ///
+  /// In en, this message translates to:
+  /// **'The till sold nothing in this period.'**
+  String get vatRegisterItCorrispettiviEmpty;
+
+  /// One sentence under that button: what the file is, and that the adviser says whether such a register is still a duty
+  ///
+  /// In en, this message translates to:
+  /// **'The takings of the till for your books, to compare with what the till transmitted. Whether your business still has to keep such a register, your adviser can tell you.'**
+  String get vatRegisterItCorrispettiviNote;
+
   /// #2363 VAT registers (ES, IT): vatRegisterItRegistro
   ///
   /// In en, this message translates to:
@@ -127140,6 +127422,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter the NIF of the workspace as its VAT number (nine characters, ES first if you like): the file names it.'**
   String get vatRegisterNif;
+
+  /// Title of the dialog that names, before a register is saved, what of the till it does not hold
+  ///
+  /// In en, this message translates to:
+  /// **'Not in this file'**
+  String get vatRegisterNotInFile;
+
+  /// Shown before a register is saved when the till is switched off and its past sales could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The till is switched off, and it could not be read whether it sold anything in this period. If it did, those sales are missing from this file.'**
+  String get vatRegisterTillOffUnread;
+
+  /// Shown when a register of issued invoices (Spain) or the takings (Italy) cannot be made because the till did not answer
+  ///
+  /// In en, this message translates to:
+  /// **'The file was not saved: the sales at the till could not be read, and without them it would not match the return. Try again.'**
+  String get vatRegisterTillUnread;
 
   /// #878 VAT review / report: vatReportByRate
   ///

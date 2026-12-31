@@ -60,7 +60,7 @@ class PurchaseOrderSendActions extends ConsumerWidget {
     ).mail(workspaceId: workspaceId, order: toSend, letterhead: letterhead);
     if (mail == null || !context.mounted) return;
     PurchaseOrderSend? sent;
-    var undecided = false;
+    String? held;
     await runGuarded(
       context,
       domain: 'money',
@@ -79,14 +79,23 @@ class PurchaseOrderSendActions extends ConsumerWidget {
             error: e,
             stackTrace: st,
           );
-          undecided = true;
+          held = l10n.purchaseOrderSendDecideFirst;
+        } on PurchaseOrderSendOvertaken catch (e, st) {
+          // Nothing was sent: the order is read again, and a person sends it.
+          TraceLogger.instance.warn(
+            'money',
+            'purchase order e-mail overtaken by another change',
+            error: e,
+            stackTrace: st,
+          );
+          held = l10n.refusalChangedMeanwhile;
         }
       },
     );
     if (!context.mounted) return;
-    if (undecided) {
+    if (held case final why?) {
       ref.invalidate(purchaseOrderSendsProvider(workspaceId));
-      AppSnack.error(context, l10n.purchaseOrderSendDecideFirst);
+      AppSnack.error(context, why);
       return;
     }
     switch (sent) {

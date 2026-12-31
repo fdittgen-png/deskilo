@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/data/read_to_end.dart';
+import '../../../core/features/enabled_feature_keys.dart';
 import '../../../core/files/file_saver.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/time/clock.dart';
@@ -17,6 +18,7 @@ import '../domain/accounting_view.dart';
 import '../domain/vat_filing_files.dart';
 import '../domain/vat_return_documents.dart';
 import 'money_providers.dart';
+import 'till_sales_left_out_providers.dart';
 
 export 'vat_filing_profile_providers.dart' show vatFilerSourcesProvider;
 
@@ -84,6 +86,25 @@ SaveVatFilingFile saveVatFilingFile(Ref ref) {
   );
 }
 
+/// The function that sells at a till, by its name on the server.
+const String _tillKey = 'counterReceipts';
+
+/// The till for the registers. Null for a space that never switched one on, since nothing is asked for it that could fail. A
+/// till that is switched off is told as such: what it sold before still belongs into the registers.
+VatRegisterTill? _registerTill(Ref ref) {
+  final reader = ref.watch(tillVatDaysReaderProvider);
+  final workspace = ref.watch(currentWorkspaceProvider).value;
+  if (reader == null || workspace == null) return null;
+  // features not known yet are no space without a till
+  final inUse = featureOn(ref.watch(enabledFeatureKeysProvider), _tillKey, byDefault: true);
+  if (!inUse && !workspace.featureFlags.containsKey(_tillKey)) return null;
+  return (
+    workspaceId: workspace.id,
+    read: (from, to) => reader.issued((workspaceId: workspace.id, from: from, to: to)),
+    inUse: inUse,
+  );
+}
+
 /// The registers and the annual summary of a Spanish or an Italian space,
 /// read from the issued documents and the returns when a file is asked for.
 @riverpod
@@ -92,6 +113,7 @@ VatRegisterFiles vatRegisterFiles(Ref ref) => VatRegisterFiles(
   invoices: () => ref.read(invoicesProvider.future),
   declarations: () => ref.read(vatDeclarationsProvider.future),
   taxPoints: () => ref.read(vatTaxPointsTodayProvider.future),
+  till: _registerTill(ref),
   reference: ref.watch(readyWorkspaceContextProvider)?.taxReference.set,
   monthly: switch (ref.watch(currentWorkspaceProvider).value) {
     final w? =>

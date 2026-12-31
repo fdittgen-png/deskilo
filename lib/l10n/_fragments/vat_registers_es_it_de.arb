@@ -94,5 +94,11 @@
   "vatRegister347Sii": "Ein Space, der seine USt-Bücher über SII führt, gibt kein Modelo 347 ab: die AEAT hat seine Rechnungen bereits.",
   "@vatRegister347Sii": {
     "description": "#2363 VAT registers (ES, IT): vatRegister347Sii"
-  }
+  },
+  "vatRegisterItCorrispettivi": "Tageseinnahmen der Kasse (CSV)",
+  "vatRegisterItCorrispettiviNote": "Die Einnahmen der Kasse für Ihre Bücher und zum Vergleich mit dem, was die Kasse übermittelt hat. Ob Ihr Unternehmen ein solches Register noch führen muss, sagt Ihnen Ihre Beraterin oder Ihr Berater.",
+  "vatRegisterItCorrispettiviEmpty": "Die Kasse hat in diesem Zeitraum nichts verkauft.",
+  "vatRegisterTillUnread": "Die Datei wurde nicht gespeichert: Die Verkäufe an der Kasse konnten nicht gelesen werden, und ohne sie würde sie nicht zur Voranmeldung passen. Versuchen Sie es noch einmal.",
+  "vatRegisterTillOffUnread": "Die Kasse ist ausgeschaltet, und es konnte nicht gelesen werden, ob sie in diesem Zeitraum etwas verkauft hat. Falls ja, fehlen diese Verkäufe in dieser Datei.",
+  "vatRegisterNotInFile": "Nicht in dieser Datei"
 }

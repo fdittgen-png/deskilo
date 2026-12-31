@@ -5,12 +5,13 @@
 // filing contract: Spain (the libro, the SII message, the modelo 347), Italy
 // (the registro delle fatture emesse) and nobody else, in the order the
 // declarations screen lists them. The move must change none of these answers.
+// The takings of an Italian till came later, beside the registro.
 import 'package:deskilo/features/money/domain/vat_registers.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _expected = <String, List<VatRegisterKind>>{
   'ES': [VatRegisterKind.esLibro, VatRegisterKind.esSii, VatRegisterKind.es347],
-  'IT': [VatRegisterKind.itRegistro],
+  'IT': [VatRegisterKind.itRegistro, VatRegisterKind.itCorrispettivi],
   'FR': [],
   'DE': [],
   'CH': [],

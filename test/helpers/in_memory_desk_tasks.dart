@@ -31,7 +31,8 @@ class InMemoryDeskTasks implements DeskTasksPort {
     required String requestId,
     required String holderId,
     required String productId,
-  }) async => _keep(DeskTask.sell, requestId, {'holder': holderId, 'product': productId});
+    String? creditReason,
+  }) async => _keep(DeskTask.sell, requestId, {'holder': holderId, 'product': productId, 'credit': ?creditReason});
 
   @override
   Future<void> grant(

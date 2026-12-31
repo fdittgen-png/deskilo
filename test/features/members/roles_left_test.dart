@@ -178,7 +178,7 @@ void main() {
       expect(before, containsAll(<String>['customer', 'supplier', 'teacher', 'employed']));
       await _tap(tester, _key('billing-customer-row-anna'));
       await _tap(tester, _key('billing-customer-archive'));
-      expect(find.text(_en.billingCustomerArchiveAsk('Anna Berg')), findsOneWidget);
+      expect(find.text(_en.billingCustomerArchiveAsk('Anna BERG')), findsOneWidget);
       expect(_stays('supplier'), findsOneWidget);
       await _tap(tester, _key('end-role-confirm'));
       expect(await bench.roles(), before.difference({'customer'}));

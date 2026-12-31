@@ -3080,6 +3080,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get availabilityClosureDays => 'Giorni di chiusura';
 
   @override
+  String availabilityClosureExists(String date) {
+    return '$date è già un giorno di chiusura.';
+  }
+
+  @override
   String get availabilityFullDayHours => 'Ore fatturate come giornata intera';
 
   @override
@@ -9907,8 +9912,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bookPeriodsClose => 'Chiudere un periodo';
 
   @override
-  String get bookPeriodsCloseBody =>
-      'Scelga il primo e l\'ultimo giorno. Un periodo non ancora terminato non può essere chiuso.';
+  String bookPeriodsCloseBody(String day) {
+    return 'Scelga il primo e l’ultimo giorno. Un periodo non ancora terminato non può essere chiuso: l’ultimo giorno che può scegliere è il $day.';
+  }
 
   @override
   String get bookPeriodsClosedOwner => 'Chiuso da un proprietario';
@@ -9944,6 +9950,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bookPeriodsNoExports => 'Ancora nessuna esportazione.';
+
+  @override
+  String bookPeriodsNothingYet(String day) {
+    return 'Tutti i giorni passati sono già chiusi. Potrà chiudere il prossimo periodo a partire dal $day.';
+  }
 
   @override
   String get bookPeriodsReason => 'Perché viene riaperto';
@@ -12655,6 +12666,127 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get classFilterNone => 'Nessun corso corrisponde a questi filtri.';
+
+  @override
+  String classFollowAct(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Modifica $count sessioni',
+      one: 'Modifica 1 sessione',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classFollowCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count sessioni future mantengono ciò con cui sono state pianificate.',
+      one: '1 sessione futura mantiene ciò con cui è stata pianificata.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classFollowDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessioni previste seguono la modifica.',
+      one: '1 sessione prevista segue la modifica.',
+      zero: 'Non c’era più nulla da modificare.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get classFollowLost =>
+      'Non è arrivata alcuna risposta. Prema di nuovo: nulla viene modificato due volte.';
+
+  @override
+  String get classFollowNoRoom =>
+      'Non c’è ancora una sala di questo tipo. Fino ad allora le sessioni mantengono la loro sala.';
+
+  @override
+  String classFollowPlaces(String before, String now) {
+    return 'Posti: prima $before, ora $now.';
+  }
+
+  @override
+  String classFollowRefused(String reason) {
+    return '$reason Nessuna sessione prevista è stata modificata.';
+  }
+
+  @override
+  String get classFollowRoom => 'Nuova sala';
+
+  @override
+  String classFollowRoomChoice(String room, int places) {
+    String _temp0 = intl.Intl.pluralLogic(
+      places,
+      locale: localeName,
+      other: '$places posti',
+      one: '1 posto',
+    );
+    return '$room, $_temp0';
+  }
+
+  @override
+  String classFollowRoomKind(String kind) {
+    return 'Tipo di sala ora: $kind.';
+  }
+
+  @override
+  String get classFollowRoomMissing => 'Scelga la sala per queste sessioni.';
+
+  @override
+  String classFollowStands(String reason) {
+    return '$reason Nessuna sessione prevista è stata modificata. Le modifiche attendono come bozza nel calendario dei corsi.';
+  }
+
+  @override
+  String classFollowStaying(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count di queste restano come sono, perché i posti occupati sono più di quelli che ci sono ora:',
+      one: '1 di queste resta com’è, perché i posti occupati sono più di quelli che ci sono ora:',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classFollowStayingRow(String when, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count posti occupati',
+      one: '1 posto occupato',
+    );
+    return '$when: $_temp0';
+  }
+
+  @override
+  String get classFollowTells =>
+      'Le persone iscritte passano nella nuova sala e vengono avvisate.';
+
+  @override
+  String get classFollowTellsNobody =>
+      'Giorno, ora e sala restano uguali, quindi nessuno viene avvisato.';
+
+  @override
+  String classFollowTitle(String service) {
+    return 'Sessioni previste di $service';
+  }
+
+  @override
+  String classFollowUnread(String service) {
+    return 'Non è stato possibile leggere le sessioni previste di $service. Mantengono i posti e la sala con cui sono state pianificate.';
+  }
 
   @override
   String classFrom(String date) {
@@ -17091,6 +17223,53 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get depositInCollectiveUnnamed =>
       'Questa fattura di acconto è in una fattura raggruppata. Il pagamento si chiede e si registra lì.';
+
+  @override
+  String get designMovedChoose =>
+      'Scelga prima una delle due versioni per ogni voce.';
+
+  @override
+  String designMovedInLanguage(String name, String language) {
+    return '$name, $language';
+  }
+
+  @override
+  String get designMovedIntro =>
+      'Non è ancora stato salvato nulla. Scelga quale versione resta.';
+
+  @override
+  String get designMovedLook => 'Guardare l’altra versione';
+
+  @override
+  String get designMovedMine => 'Prendere la mia';
+
+  @override
+  String designMovedOther(String value) {
+    return 'L’altra versione: $value';
+  }
+
+  @override
+  String get designMovedSubmit => 'Salvare così';
+
+  @override
+  String get designMovedTaken =>
+      'Salvato. Ora sulla pagina c’è l’altra versione; «Annulla» riporta la Sua.';
+
+  @override
+  String get designMovedTakenText =>
+      'Salvato. Ora sulla pagina c’è l’altra versione.';
+
+  @override
+  String designMovedText(String key) {
+    return 'Testo «$key»';
+  }
+
+  @override
+  String get designMovedTheirs => 'Prendere l’altra';
+
+  @override
+  String get designMovedUnknown =>
+      'È cambiato da quando Lei ha aperto questa pagina.';
 
   @override
   String get deskCustomerBookingCancelled => 'Annullata';
@@ -39194,6 +39373,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get meCommitmentBegun => 'In corso';
+
+  @override
   String get meCommitmentBooked => 'Prenotata';
 
   @override
@@ -51626,6 +51808,27 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String publicHolidaysCreatedAndLeft(int created, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      created,
+      locale: localeName,
+      other: '$created giorni di chiusura creati.',
+      one: '1 giorno di chiusura creato.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left c’erano già e restano come sono.',
+      one: '1 c’era già e resta com’è.',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String get publicHolidaysJustAdded =>
+      'Uno di questi giorni è appena diventato un giorno di chiusura. Guardi di nuovo l’elenco.';
+
+  @override
   String get publicHolidaysLocked => 'Mese fatturato — non creato';
 
   @override
@@ -55629,6 +55832,20 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalBankRecordedForOther =>
       'Questo pagamento è registrato per un altro cliente. Lo annulli prima.';
+
+  @override
+  String refusalBookPeriodNotOver(String day) {
+    return 'Questo periodo non è ancora terminato. Potrà chiuderlo a partire dal $day.';
+  }
+
+  @override
+  String get refusalBookPeriodOverlap =>
+      'Una parte di questo periodo è già chiusa. Scelga giorni che non rientrano in alcun periodo chiuso.';
+
+  @override
+  String refusalBookPeriodReturnNotOver(String day) {
+    return 'Il periodo di questa dichiarazione non è ancora terminato. La presentazione chiude il periodo: potrà segnarla come presentata a partire dal $day.';
+  }
 
   @override
   String get refusalBooksClosedPeriodDated =>
@@ -60841,6 +61058,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get salesTaxTillReason =>
+      'La dichiarazione della sales tax non contiene nulla della cassa: uno scontrino non indica a quale stato né a quale autorità fiscale spetta la sua imposta.';
+
+  @override
   String get salesTaxWorksheetCsv => 'Foglio della sales tax (CSV)';
 
   @override
@@ -61416,7 +61637,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionSessionPasses =>
-      'tessera, dieci lezioni, crediti, pacchetto';
+      'tessera, dieci lezioni, crediti, pacchetto, pagare più tardi, a credito';
 
   @override
   String get searchWordsFunctionSessionRoomHire =>
@@ -61701,6 +61922,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String seatDayTitle(String seat) {
     return 'Postazione $seat oggi';
   }
+
+  @override
+  String get sellPassPaidLater => 'Valida subito, pagata più tardi';
+
+  @override
+  String get sellPassPaidLaterHint =>
+      'La tessera vale da oggi, prima che la sua fattura sia pagata. Indica il motivo: resta registrato con la tessera.';
+
+  @override
+  String get sellPassPaidLaterNote =>
+      'Viene emessa una fattura per il prodotto scelto. La tessera è valida subito e la sua fattura viene pagata più tardi.';
 
   @override
   String get sellerFactsAnswerRequired => 'Scelga una delle tre risposte.';
@@ -63304,7 +63536,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionHeldPending => 'In attesa del pagamento';
 
   @override
-  String get sessionHeldRevoked => 'Ritirato dall\'attività';
+  String get sessionHeldRevoked => 'Non più valido';
 
   @override
   String sessionHeldUntil(String date) {
@@ -68284,6 +68516,15 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get setupGrowDocumentsOwn =>
       'Le Sue fatture vengono stampate con il Suo design.';
+
+  @override
+  String setupGrowDocumentsReplacedBy(String name, String date) {
+    return 'Ha sostituito il design che $name ha salvato il $date.';
+  }
+
+  @override
+  String get setupGrowDocumentsReplacedOther =>
+      'Ha sostituito un design salvato mentre questa pagina era aperta.';
 
   @override
   String get setupGrowDocumentsReplaces =>
@@ -84677,11 +84918,34 @@ class AppLocalizationsIt extends AppLocalizations {
   String get vatRegisterEsSii => 'SII: fatture emesse (XML)';
 
   @override
+  String get vatRegisterItCorrispettivi =>
+      'Corrispettivi della cassa per giorno (CSV)';
+
+  @override
+  String get vatRegisterItCorrispettiviEmpty =>
+      'La cassa non ha venduto nulla in questo periodo.';
+
+  @override
+  String get vatRegisterItCorrispettiviNote =>
+      'Gli incassi della cassa per la Sua contabilità e per il confronto con quanto la cassa ha trasmesso. Se la Sua attività debba ancora tenere un registro simile, lo dice il Suo consulente.';
+
+  @override
   String get vatRegisterItRegistro => 'Registro delle fatture emesse (CSV)';
 
   @override
   String get vatRegisterNif =>
       'Inserisca il NIF dello spazio come partita IVA (nove caratteri, con ES davanti se desidera): il file lo indica.';
+
+  @override
+  String get vatRegisterNotInFile => 'Non compreso in questo file';
+
+  @override
+  String get vatRegisterTillOffUnread =>
+      'La cassa è disattivata e non è stato possibile leggere se ha venduto qualcosa in questo periodo. In tal caso quelle vendite mancano in questo file.';
+
+  @override
+  String get vatRegisterTillUnread =>
+      'Il file non è stato salvato: non è stato possibile leggere le vendite della cassa e, senza di esse, non corrisponderebbe alla dichiarazione. Riprovi.';
 
   @override
   String get vatReportByRate => 'Totali per aliquota';

@@ -94,10 +94,13 @@ List<TillSalesLeftOut> tillSumsOf(Iterable<TillVatDay> days) {
   return [for (final c in sums.keys.toList()..sort()) sums[c]!];
 }
 
-/// Reads the till day by day, and in which years it sold.
+/// Reads the till day by day and receipt by receipt, and in which years it sold.
 abstract interface class TillVatDaysReader {
   /// The till in [period]. Throws where it sold and the server cannot tell it by day, so that no list is made without it.
   Future<TillVatDays> read(TillReturnPeriod period);
+
+  /// The receipts of [period] as issued. Throws as [read] does.
+  Future<TillIssued> issued(TillReturnPeriod period);
 
   /// The years with a sale at the till, the newest first.
   Future<List<int>> years(String workspaceId);

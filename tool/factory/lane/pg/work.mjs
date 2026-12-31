@@ -41,7 +41,7 @@ if (job === 'snap') {
 }
 // One pgTAP file: how many checks ran, how many it announced, which were red and what stopped it.
 async function runFile(f, fresh = false) {
-    const t0 = Date.now(); const said = []; let error = null;
+    const t0 = Date.now(); const said = []; const bare = []; let error = null;
     await db.exec('discard all').catch(() => {});
     await db.exec(PATH);
     const text = readFileSync(f, 'utf8');
@@ -49,12 +49,18 @@ async function runFile(f, fresh = false) {
       // The plan an earlier call left answers for a later one that would fail on a connection of its own.
       if (fresh) await db.exec('discard plans').catch(() => {});
       try {
-        for (const r of await db.exec(s.sql)) for (const row of r.rows) for (const v of Object.values(row)) if (typeof v === 'string' && /^(ok |not ok |#|\d+\.\.\d+)/m.test(v)) said.push(v);
+        for (const r of await db.exec(s.sql)) for (const row of r.rows) {
+          // pg_prove counts every line that begins with ok as a check, also the answer of a preparing step.
+          const first = Object.values(row)[0];
+          if (typeof first === 'string' && /^(not )?ok\b(?! \d)/m.test(first)) bare.push(s.line);
+          for (const v of Object.values(row)) if (typeof v === 'string' && /^(ok |not ok |#|\d+\.\.\d+)/m.test(v)) said.push(v);
+        }
       } catch (e) { error = 'line ' + (s.line + (e.position ? lineAt(s.sql.trimStart(), e.position) - 1 : 0)) + ': ' + e.code + ' ' + e.message + where(e); break; }
     }
     await db.exec('rollback').catch(() => {});
     const all = said.join('\n'); const plan = /^1\.\.(\d+)/m.exec(all);
     const bad = all.split(/^(?=ok |not ok )/m).filter((x) => x.startsWith('not ok') && !/# TODO/i.test(x)).map((x) => x.trim());
+    for (const l of bare) bad.push(`line ${l}: answers with a bare ok, which CI counts as a check of its own: let the step say another word, or make it a check`);
     return { ran: (all.match(/^(not )?ok \d+/gm) ?? []).length, plan: plan ? Number(plan[1]) : null, bad, error, ms: Date.now() - t0 };
 }
 if (job === 'test') {
@@ -64,11 +70,11 @@ if (job === 'test') {
 if (job === 'hours') {
   // Postgres asks Date.now() for its clock, so moving that one function moves now() and everything counted from it.
   const [out, moments, ...files] = rest; const result = {}; const now = Date.now;
-  for (const f of files) result[f] = { fresh: await runFile(f, true) };
+  const said = () => writeFileSync(out, JSON.stringify(result));
+  for (const f of files) { result[f] = { fresh: await runFile(f, true) }; said(); }
   for (const m of moments.split(',')) {
     const ahead = Date.parse(m) - now(); Date.now = () => now() + ahead;
-    for (const f of files) (result[f] ??= {})[m] = await runFile(f);
-    writeFileSync(out, JSON.stringify(result));
+    for (const f of files) { (result[f] ??= {})[m] = await runFile(f); said(); }
   }
 }
 await db.close(); process.exit(0);

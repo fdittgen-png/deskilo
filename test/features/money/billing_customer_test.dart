@@ -80,7 +80,7 @@ void main() {
       });
       expect(p.revision, 3);
       expect(p.capacity, 'consumer');
-      expect(p.displayName, 'Hanna Weiss');
+      expect(p.displayName, 'Hanna WEISS');
       expect(
         BillingParty.fromJson({'subject_id': 'm2', 'revision': 1, 'company': 'Lumi'})
             .displayName,

@@ -14,15 +14,14 @@ class BookPeriodCommands {
 
   final BookPeriodRepository _repository;
 
-  /// A period that ends before it starts, or that has not ended, is not sent.
+  /// A period that ends before it starts, or whose last day is not before [today] of the business, is not sent.
   Future<BookPeriod?> close(
     String workspaceId,
     DateTime from,
     DateTime to,
     DateTime today,
   ) async {
-    final lastDay = DateTime(today.year, today.month, today.day);
-    if (to.isBefore(from) || to.isAfter(lastDay)) return null;
+    if (to.isBefore(from) || !bookPeriodIsOver(to, today)) return null;
     return _repository.close(workspaceId, from, to);
   }
 

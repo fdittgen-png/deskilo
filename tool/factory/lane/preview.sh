@@ -107,6 +107,11 @@ fi
 if ! ex=$(python3 "$T/export_look.py" "$mb" "$sha" 2>/dev/null) && [ -n "$ex" ]; then
   echo "preview: the analyzer will refuse these imports; nothing dispatched. Remove them, commit, run this again:" >&2; echo "$ex" | head -30 >&2; exit 1
 fi
+# The rule of the server functions' own workflow, which no merge run starts: a catch says what happened.
+if grep -q '^supabase/functions/' "$work/changed" && command -v deno > /dev/null; then
+  deno run -A supabase/functions/_shared/catch_check.ts > "$work/catch" 2>&1 \
+    || { tail -12 "$work/catch" >&2; echo "preview: red by a catch of a server function that says nothing; nothing dispatched" >&2; exit 1; }
+fi
 if gl=$(command -v gitleaks); then
   # 22 Dec: the item's own commits only (0.1 s). The scan of the whole tree took 37 s and four cores before every check, for
   # files int has had scanned already; CI still scans the whole tree of every item.

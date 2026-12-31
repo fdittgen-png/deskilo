@@ -185,7 +185,7 @@ class WorkspaceSettingsReports {
             members: configMembers,
             featureGroups: configFeatureGroups(l10n, features),
             openDaysLabel: configOpenDays(locale, openWeekdays),
-            closureLabels: configClosures(locale, closures),
+            closureLabels: configClosures(l10n, locale, closures),
             workingHoursLabel: extras.hours,
             vatRates: extras.vatRates,
             sites: extras.sites,

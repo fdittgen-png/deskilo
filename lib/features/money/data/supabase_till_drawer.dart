@@ -7,7 +7,7 @@ import '../../../core/data/paged_fetch.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/till_day.dart';
 import '../domain/till_drawer.dart';
-import 'tse_lifecycle.dart' show sweepTse;
+import 'tse_lifecycle.dart' show SignsSales, mayHoldAtTse, sweepTse;
 import 'tse_signed_command.dart';
 
 /// #4367 -- the till sessions' commands and the table reads behind the port. A refusal is thrown as the server sent it
@@ -23,20 +23,8 @@ class SupabaseTillDrawer implements TillDrawerPort {
   /// #4932 -- the release this app runs: a session opens for it, and keeps it.
   final Future<String> Function()? release;
 
-  /// Whether the tills of a business may hold sales for the signing service. True as long as nobody knows better: an
-  /// open transaction nobody cancels is worse than one call too many.
-  final bool Function(String workspaceId)? signsSales;
-
-  /// Whether a close in [workspaceId] is followed by the sweep. An answer that fails counts as unknown, so it is: the
-  /// session is closed by then, and a failure here must not read as a failed close.
-  bool _sweepsAfterClose(String workspaceId) {
-    try {
-      return signsSales?.call(workspaceId) ?? true;
-    } on Object catch (e, stack) {
-      TraceLogger.instance.warn('money', 'whether the till signs its sales was not known', error: e, stackTrace: stack);
-      return true;
-    }
-  }
+  /// The rule by which a close is followed by the sweep ([mayHoldAtTse]); without one it always is.
+  final SignsSales? signsSales;
 
   Future<Object?> _call(String fn, Map<String, Object?> params) async {
     try {
@@ -184,7 +172,7 @@ class SupabaseTillDrawer implements TillDrawerPort {
           'p_unsent_minor': unsent.minor,
         },
       }));
-    if (_sweepsAfterClose(workspaceId)) unawaited(sweepTse(_client, workspaceId));
+    if (mayHoldAtTse(signsSales, workspaceId)) unawaited(sweepTse(_client, workspaceId));
     return closed;
   }
 

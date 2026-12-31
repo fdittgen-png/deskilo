@@ -12,6 +12,7 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:meta/meta.dart';
 
 import '../../domain/supply_nature.dart';
+import '../../domain/till_issued.dart';
 import '../../domain/vat_filing_files.dart' show VatFilingParty;
 
 /// The day the return states each deposit invoice of [invoices], and each credit note of one, on, by its id, read from the
@@ -89,6 +90,29 @@ List<RegisterDocument> registerDocumentsOf(Iterable<Invoice> invoices, Iterable<
           ),
   ];
 }
+
+/// The register's view of the receipts [till] holds: the ones the return counts, no other. The tax of each rate is what its
+/// receipts froze.
+List<RegisterDocument> registerReceiptsOf(TillIssued till) => [
+  for (final e in till.inReturn)
+    RegisterDocument(
+      number: e.number,
+      issuedAt: e.day,
+      currency: e.currency,
+      totalCents: e.grossCents,
+      receipts: RegisterReceipts(last: e.last, count: e.receipts, corrects: e.reverses, correctedOn: e.reversedOn),
+      vatTotals: [
+        for (final r in e.rates)
+          RegisterVatLine(
+            percent: r.percent,
+            category: r.category,
+            grossCents: r.grossCents,
+            netCents: r.netCents,
+            vatCents: r.grossCents - r.netCents,
+          ),
+      ],
+    ),
+];
 
 /// The context of a register of the space [party] keeps, for `[from, to)`.
 /// [thresholdKey] names the `threshold` row of the party's country to read,

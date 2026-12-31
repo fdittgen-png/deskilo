@@ -88,7 +88,7 @@ Future<void> walkKessler(WidgetTester tester, Size size) async {
   // order were received, all in the business's own euros
   await _settle(tester);
   await _settle(tester);
-  expect(_text('Chiara Bernard'), isTrue);
+  expect(_text('Chiara BERNARD'), isTrue);
   expect(_text('€60.00'), isTrue);
   expect(_text('€1,908.00'), isTrue);
 

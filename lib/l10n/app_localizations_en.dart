@@ -3041,6 +3041,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get availabilityClosureDays => 'Closure days';
 
   @override
+  String availabilityClosureExists(String date) {
+    return '$date is already a closure day.';
+  }
+
+  @override
   String get availabilityFullDayHours => 'Hours billed as a full day';
 
   @override
@@ -9833,8 +9838,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookPeriodsClose => 'Close a period';
 
   @override
-  String get bookPeriodsCloseBody =>
-      'Choose the first and the last day. A period that has not ended cannot be closed.';
+  String bookPeriodsCloseBody(String day) {
+    return 'Choose the first and the last day. A period that has not ended cannot be closed: $day is the last day you can choose.';
+  }
 
   @override
   String get bookPeriodsClosedOwner => 'Closed by an owner';
@@ -9870,6 +9876,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookPeriodsNoExports => 'No export yet.';
+
+  @override
+  String bookPeriodsNothingYet(String day) {
+    return 'Every day that is over is closed already. The next period can be closed from $day on.';
+  }
 
   @override
   String get bookPeriodsReason => 'Why it is reopened';
@@ -12559,6 +12570,127 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get classFilterNone => 'No class matches these filters.';
+
+  @override
+  String classFollowAct(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Change $count times',
+      one: 'Change 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classFollowCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count planned times still to come keep what they were planned with.',
+      one: '1 planned time still to come keeps what it was planned with.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classFollowDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count planned times follow the change.',
+      one: '1 planned time follows the change.',
+      zero: 'There was nothing left to change.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get classFollowLost =>
+      'No answer came back. Press again: nothing is changed twice.';
+
+  @override
+  String get classFollowNoRoom =>
+      'There is no room of this kind yet. Until there is one, the times keep their room.';
+
+  @override
+  String classFollowPlaces(String before, String now) {
+    return 'Places: $before before, $now now.';
+  }
+
+  @override
+  String classFollowRefused(String reason) {
+    return '$reason No planned time was changed.';
+  }
+
+  @override
+  String get classFollowRoom => 'New room';
+
+  @override
+  String classFollowRoomChoice(String room, int places) {
+    String _temp0 = intl.Intl.pluralLogic(
+      places,
+      locale: localeName,
+      other: '$places places',
+      one: '1 place',
+    );
+    return '$room, $_temp0';
+  }
+
+  @override
+  String classFollowRoomKind(String kind) {
+    return 'Kind of room now: $kind.';
+  }
+
+  @override
+  String get classFollowRoomMissing => 'Choose the room these times go to.';
+
+  @override
+  String classFollowStands(String reason) {
+    return '$reason No planned time was changed. The changes wait as a draft in the classes calendar.';
+  }
+
+  @override
+  String classFollowStaying(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count of them stay as they are, because more places are taken than there are now:',
+      one: '1 of them stays as it is, because more places are taken than there are now:',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classFollowStayingRow(String when, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places taken',
+      one: '1 place taken',
+    );
+    return '$when: $_temp0';
+  }
+
+  @override
+  String get classFollowTells =>
+      'The people booked move into the new room and are told.';
+
+  @override
+  String get classFollowTellsNobody =>
+      'Day, time and room stay the same, so nobody is told.';
+
+  @override
+  String classFollowTitle(String service) {
+    return 'Planned times of $service';
+  }
+
+  @override
+  String classFollowUnread(String service) {
+    return 'The planned times of $service could not be read. They keep the places and room they were planned with.';
+  }
 
   @override
   String classFrom(String date) {
@@ -16965,6 +17097,52 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get depositInCollectiveUnnamed =>
       'This deposit invoice is in a collective invoice. The payment is asked and recorded there.';
+
+  @override
+  String get designMovedChoose =>
+      'Choose one of the two versions for each entry first.';
+
+  @override
+  String designMovedInLanguage(String name, String language) {
+    return '$name, $language';
+  }
+
+  @override
+  String get designMovedIntro =>
+      'Nothing is saved yet. Choose which version stands.';
+
+  @override
+  String get designMovedLook => 'Look at the other version';
+
+  @override
+  String get designMovedMine => 'Take mine';
+
+  @override
+  String designMovedOther(String value) {
+    return 'The other version: $value';
+  }
+
+  @override
+  String get designMovedSubmit => 'Save this way';
+
+  @override
+  String get designMovedTaken =>
+      'Saved. The other version is on the page now; Undo brings yours back.';
+
+  @override
+  String get designMovedTakenText =>
+      'Saved. The other version is on the page now.';
+
+  @override
+  String designMovedText(String key) {
+    return 'Text “$key”';
+  }
+
+  @override
+  String get designMovedTheirs => 'Take theirs';
+
+  @override
+  String get designMovedUnknown => 'It has changed since you opened this page.';
 
   @override
   String get deskCustomerBookingCancelled => 'Cancelled';
@@ -38860,6 +39038,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get meCommitmentBegun => 'In progress';
+
+  @override
   String get meCommitmentBooked => 'Booked';
 
   @override
@@ -51204,6 +51385,27 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String publicHolidaysCreatedAndLeft(int created, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      created,
+      locale: localeName,
+      other: '$created closure days created.',
+      one: '1 closure day created.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left were there already and stay as they are.',
+      one: '1 was there already and stays as it is.',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String get publicHolidaysJustAdded =>
+      'One of these days has just become a closure day. Look at the list again.';
+
+  @override
   String get publicHolidaysLocked => 'Invoiced month — not created';
 
   @override
@@ -55180,6 +55382,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalBankRecordedForOther =>
       'This payment is recorded for another customer. Take it back first.';
+
+  @override
+  String refusalBookPeriodNotOver(String day) {
+    return 'This period has not ended. You can close it from $day on.';
+  }
+
+  @override
+  String get refusalBookPeriodOverlap =>
+      'Part of this period is already closed. Choose days that no closed period holds.';
+
+  @override
+  String refusalBookPeriodReturnNotOver(String day) {
+    return 'The period of this return has not ended. Filing it closes the period, so you can mark it as filed from $day on.';
+  }
 
   @override
   String get refusalBooksClosedPeriodDated =>
@@ -60353,6 +60569,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get salesTaxTillReason =>
+      'The sales tax return holds nothing of the till: a receipt does not say for which state and which tax authority its tax is.';
+
+  @override
   String get salesTaxWorksheetCsv => 'Sales tax worksheet (CSV)';
 
   @override
@@ -60915,7 +61135,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionSessionPasses =>
-      'punch card, credits, ten classes';
+      'punch card, credits, ten classes, paid later, on account';
 
   @override
   String get searchWordsFunctionSessionRoomHire => 'rent a room';
@@ -61179,6 +61399,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String seatDayTitle(String seat) {
     return 'Seat $seat today';
   }
+
+  @override
+  String get sellPassPaidLater => 'Valid at once, paid later';
+
+  @override
+  String get sellPassPaidLaterHint =>
+      'The pass counts from today, before its invoice is paid. Say why: the reason is kept with the pass.';
+
+  @override
+  String get sellPassPaidLaterNote =>
+      'An invoice is issued for the chosen product. The pass is valid at once, and its invoice is paid later.';
 
   @override
   String get sellerFactsAnswerRequired => 'Choose one of the three answers.';
@@ -62770,7 +63001,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionHeldPending => 'Waiting for its payment';
 
   @override
-  String get sessionHeldRevoked => 'Withdrawn by the business';
+  String get sessionHeldRevoked => 'No longer valid';
 
   @override
   String sessionHeldUntil(String date) {
@@ -67697,6 +67928,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get setupGrowDocumentsOwn =>
       'Your invoices are printed with your own design.';
+
+  @override
+  String setupGrowDocumentsReplacedBy(String name, String date) {
+    return 'It replaced the design that $name saved on $date.';
+  }
+
+  @override
+  String get setupGrowDocumentsReplacedOther =>
+      'It replaced a design that was saved while this page was open.';
 
   @override
   String get setupGrowDocumentsReplaces =>
@@ -83942,11 +84182,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vatRegisterEsSii => 'SII: issued invoices (XML)';
 
   @override
+  String get vatRegisterItCorrispettivi => 'Takings of the till by day (CSV)';
+
+  @override
+  String get vatRegisterItCorrispettiviEmpty =>
+      'The till sold nothing in this period.';
+
+  @override
+  String get vatRegisterItCorrispettiviNote =>
+      'The takings of the till for your books, to compare with what the till transmitted. Whether your business still has to keep such a register, your adviser can tell you.';
+
+  @override
   String get vatRegisterItRegistro => 'Register of issued invoices (CSV)';
 
   @override
   String get vatRegisterNif =>
       'Enter the NIF of the workspace as its VAT number (nine characters, ES first if you like): the file names it.';
+
+  @override
+  String get vatRegisterNotInFile => 'Not in this file';
+
+  @override
+  String get vatRegisterTillOffUnread =>
+      'The till is switched off, and it could not be read whether it sold anything in this period. If it did, those sales are missing from this file.';
+
+  @override
+  String get vatRegisterTillUnread =>
+      'The file was not saved: the sales at the till could not be read, and without them it would not match the return. Try again.';
 
   @override
   String get vatReportByRate => 'Totals per rate';

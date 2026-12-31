@@ -672,6 +672,13 @@ DemoRecordJoinings _spaceRecordJoinings(
   String nameOf(String workspaceId, String id) =>
       customers.of(workspaceId).where((p) => p.subjectId == id).firstOrNull?.displayName ??
       space.workspaces.memberNames[id] ?? '';
+  // the lists of a class name a person as the desk does; the family name in capitals belongs to what is billed
+  String listedAs(String workspaceId, String id) {
+    final record = customers.of(workspaceId).where((p) => p.subjectId == id).firstOrNull;
+    if (record == null || record.draft.company.trim().isNotEmpty) return nameOf(workspaceId, id);
+    return '${record.draft.firstName.trim()} ${record.draft.lastName.trim()}'.trim();
+  }
+
   final functions = DemoMoneyFunctions(space.workspaces);
   final into = space.workspaces.joinedInto;
   final book = demoClassesOf(space.money).book;
@@ -682,14 +689,14 @@ DemoRecordJoinings _spaceRecordJoinings(
         kind: 'bookings',
         table: 'session_bookings',
         ahead: (_, id) => book.bookingsAheadOf(id),
-        move: (workspaceId, row, to) => book.moveBooking(row, to, nameOf(workspaceId, to)),
+        move: (workspaceId, row, to) => book.moveBooking(row, to, listedAs(workspaceId, to)),
         stands: (_, row) => book.bookingStands(row),
       ),
       DemoJoinPart(
         kind: 'courses',
         table: 'session_enrolments',
         ahead: (_, id) => book.courses?.aheadOf(id) ?? const [],
-        move: (workspaceId, row, to) => book.courses?.moveEnrolment(row, to, nameOf(workspaceId, to)),
+        move: (workspaceId, row, to) => book.courses?.moveEnrolment(row, to, listedAs(workspaceId, to)),
         stands: (_, row) => book.courses?.enrolmentStands(row) ?? '',
       ),
       DemoJoinPart(
@@ -763,8 +770,9 @@ DemoRecordJoinings _spaceRecordJoinings(
       into[goes] = stays;
       book.keepAsItIs(goes);
       // a customer is named by their billing record, which no list shows any more: what was written before keeps the name
-      final party = customers.of(workspaceId).where((p) => p.subjectId == goes).firstOrNull;
-      if (party != null) space.workspaces.memberNames = {...space.workspaces.memberNames, goes: party.displayName};
+      if (customers.of(workspaceId).any((p) => p.subjectId == goes)) {
+        space.workspaces.memberNames = {...space.workspaces.memberNames, goes: listedAs(workspaceId, goes)};
+      }
     },
     billed: (workspaceId, id) => customers.of(workspaceId).any((p) => p.subjectId == id),
     enter: (workspaceId, id, numbers) => demoEnterNumbers(space.workspaces, customers, workspaceId, id, numbers),

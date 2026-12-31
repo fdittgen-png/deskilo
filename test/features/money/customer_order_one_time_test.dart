@@ -338,12 +338,12 @@ void main() {
     );
     expect(find.byKey(const ValueKey('order-one-time-card')), findsOneWidget);
     // the order names its customer, though the customer list leaves it out
-    expect(find.text('Jeanne Martin'), findsWidgets);
+    expect(find.text('Jeanne MARTIN'), findsWidgets);
     await _tap(tester, 'order-one-time-keep');
     expect(find.text(_en.orderOneTimeKept), findsOneWidget);
     expect(
       [for (final c in await setup.customers.fetch(setup.workspaceId)) c.displayName],
-      ['Atelier Lumi', 'Jeanne Martin'],
+      ['Atelier Lumi', 'Jeanne MARTIN'],
     );
     expect(find.byKey(const ValueKey('order-one-time-keep')), findsNothing);
   });

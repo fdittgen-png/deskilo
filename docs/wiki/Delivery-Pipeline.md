@@ -79,8 +79,8 @@ A background script watches the READY refs and needs no session. It looks for a 
 A background script runs the pipeline without waiting for anyone:
 
 1. It opens a batch PR (`milestone/v3-rN`) from the filled int branch after ten items, 150 minutes after the first one, or after 45 minutes in which nothing is on its way, and starts `int/v3-r(N+1)` at the same sha for later READYs.
-2. It starts the browser walk of the batch beside it: the real app, built from the batch, on made-up data. Nothing waits for the walk; its red goes to the owner of the page.
-3. It watches the PR until every check on its head finishes, and squash-merges at the checked head. The issues of the batch close.
+2. It starts the browser walk of the batch beside it: the real app, built from the batch, on made-up data. Nothing waits for the walk; its red goes to the owner of the page. Beside it `batch_generated.sh` runs every generator on the batch and names a generated file that is out of date; it commits nothing.
+3. It watches the PR until every check on its head finishes, and squash-merges at the checked head. Until version 4 it does not wait for the installer jobs of macOS and Windows once every other check has passed and the walk of the batch is green; an installer job that failed still stops the merge. The issues of the batch close.
 4. It runs the after-merge steps: the batch's migrations go to the dev project in number order, Pages publish, the batch's branches are deleted, the next int branch is bridged onto master, and it takes the refreshed data dictionary if it already holds something.
 5. If a job only hit its time limit or a fault of its runner, it reruns that job once and writes down which words of the log said so. If an after-merge step stays undone after three tries, it names the step and goes on collecting; the next merge into master waits until the Lead has looked and removed `autopilot_incomplete`. A real red waits for a new commit; a failed merge or a migration that cannot be applied stops it. The Lead routes the red to its owner, puts the fix on the PR head, and starts the autopilot again at the same batch if it had stopped.
 

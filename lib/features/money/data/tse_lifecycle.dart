@@ -23,6 +23,21 @@ enum TseLifecycleAction {
   emptied,
 }
 
+/// Whether the tills of a business may hold sales for the signing service.
+typedef SignsSales = bool Function(String workspaceId);
+
+/// Whether the signing service is told of what a till of [workspaceId] left open, by the business's rule [signsSales]: the
+/// one answer the close of a session and an emptied basket share. True as long as nobody knows better, also where the rule
+/// fails: an open transaction nobody cancels is worse than one call too many, and neither step may fail for it.
+bool mayHoldAtTse(SignsSales? signsSales, String workspaceId) {
+  try {
+    return signsSales?.call(workspaceId) ?? true;
+  } on Object catch (e, stack) {
+    TraceLogger.instance.warn('money', 'whether the till signs its sales was not known', error: e, stackTrace: stack);
+    return true;
+  }
+}
+
 /// The sale whose transaction a draft's answer asks to sync (its `tse` block); null when the draft names none (no TSE
 /// applies, or before #4931).
 String? tseSyncOf(Object? draft) {

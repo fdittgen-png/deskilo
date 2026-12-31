@@ -6,6 +6,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/codes/pg_code.dart';
 import '../../../core/data/paged_fetch.dart';
 import '../../../core/data/server_names.dart';
 import '../domain/purchase_order.dart';
@@ -192,11 +193,15 @@ class SupabasePurchaseOrderRepository implements PurchaseOrderRepository {
     return PurchaseOrderSend.fromJson(response.data);
   }
 
-  /// #3774 — the function's 409: an earlier send has no confirmed outcome,
-  /// and nothing was sent; any other failure as it came.
+  /// The function's 409, where nothing was sent: the order changed meanwhile
+  /// (the database's code for it), else an earlier send has no confirmed
+  /// outcome. Any other failure as it came.
   @visibleForTesting
-  static Object sendFailureOf(FunctionException e) =>
-      e.status == 409 ? const PurchaseOrderSendUndecided() : e;
+  static Object sendFailureOf(FunctionException e) => switch (e) {
+    FunctionException(status: 409, details: {'code': PgCode.serializationFailure}) => const PurchaseOrderSendOvertaken(),
+    FunctionException(status: 409) => const PurchaseOrderSendUndecided(),
+    _ => e,
+  };
 
   @override
   Future<PurchaseOrderSend> resolveSend(

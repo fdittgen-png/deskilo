@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/guarded.dart';
+import '../../../core/ui/async_read_body.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../providers/directory_providers.dart';
 
@@ -17,6 +18,9 @@ class AdminVisibilityTile extends ConsumerWidget {
     }
     final l = context.l10n;
     final visible = ref.watch(adminVisibilityProvider(member.workspaceId));
+    if (visible.hasError) {
+      return ReadFailureBanner(error: visible.error!, onRetry: () => ref.invalidate(adminVisibilityProvider(member.workspaceId)));
+    }
     return SwitchListTile(
       key: const ValueKey('admin-visibility-tile-portal-admin-visible'),
       contentPadding: EdgeInsets.zero,
@@ -31,7 +35,7 @@ class AdminVisibilityTile extends ConsumerWidget {
                 errorText:
                     l.portalActionFailed,
                 action: () => ref
-                    .read(accountContactActionsProvider())
+                    .read(accountContactActionsProvider(source: ref.read(businessSourceProvider(member.workspaceId))))
                     .adminVisibility(member.workspaceId, visible: v),
               );
               if (ok && context.mounted) {

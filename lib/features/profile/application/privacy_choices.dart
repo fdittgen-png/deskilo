@@ -25,13 +25,15 @@ Future<void> acknowledgeSpaceNotice(
     ..invalidate(privacyNoticesProvider);
 }
 
-/// Off: the server forgets this device first, then the choice is stored,
+/// Off: every server forgets this device first, then the choice is stored,
 /// so nothing registers again on the next start. On: the push pipeline
 /// starts again by itself, and — the person's deliberate choice (#2559
 /// C2) — the system may ask whether notifications are allowed.
 Future<void> setPushOnThisDevice(WidgetRef ref, {required bool on}) async {
   if (!on) {
-    await ref.read(pushBootstrapProvider).value?.optOut();
+    final service = ref.read(pushBootstrapProvider).value;
+    // without a running service the device may still be registered from before push was switched off in the business
+    await (service?.optOut() ?? ref.read(pushRegistrationProvider).forget());
   }
   await ref.read(pushOptedOutProvider.notifier).set(optedOut: !on);
   if (on) await allowNotifications(ref);

@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:typed_data';
 
+import '../../../core/failure/saved_as_seen.dart';
 import 'invoice_pdf_template.dart';
+
+// a save names its parts by the ids of these
+export 'design_part.dart' show DesignPart, withChangedParts;
 
 /// #2591 C2 — the report template and the image library it references:
 /// what the preview, the editor and the PDF renderer read and what the
@@ -12,8 +16,20 @@ abstract interface class ReportTemplateRepository {
   /// column holds no keys.
   Future<InvoicePdfTemplate> fetchInvoicePdfTemplate(String workspaceId);
 
+  /// Stores the parts [changes] names, by the id of each DesignPart, all of
+  /// them or none, and leaves the rest of the designs as it is. When one is no
+  /// longer what was shown a ValuesChangedMeanwhile names it and nothing is
+  /// stored. The same right as [setInvoicePdfTemplate]; a server from before
+  /// this save gets [whole], the designs with these parts, the way of then.
+  Future<void> saveDesignParts(
+    String workspaceId,
+    SeenChanges changes, {
+    required InvoicePdfTemplate whole,
+  });
+
   /// Replaces the invoice-PDF template wholesale, through the
-  /// `designDocuments` matrix on the server (#982).
+  /// `designDocuments` matrix on the server (#982): the save of the apps
+  /// released before [saveDesignParts].
   Future<void> setInvoicePdfTemplate(
     String workspaceId,
     InvoicePdfTemplate template,
