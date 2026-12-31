@@ -216,6 +216,16 @@ void main() {
         _mapAt(scan, 'env')['SCAN_HEAD'],
         r'${{ github.event.pull_request.head.sha }}',
       );
+      // what a batch leaves out is asked of the host, for a branch of this
+      // repository only, and with rights that read
+      expect(_mapAt(scan, 'env')['SCAN_BRANCH'], r'${{ github.head_ref }}');
+      expect(
+        _mapAt(scan, 'env')['SCAN_REPOSITORY'],
+        r'${{ github.event.pull_request.head.repo.full_name }}',
+      );
+      expect(_mapAt(_job('quality', 'secrets'), 'permissions').values.toSet(), {
+        'read',
+      });
       expect(
         scan['run'],
         allOf(
@@ -230,6 +240,19 @@ void main() {
       );
     },
   );
+
+  test('the whole history is scanned once a week, and nothing waits for it', () {
+    final workflow = _workflow('secret-history');
+    expect(
+      File('.github/workflows/secret-history.yml').readAsStringSync(),
+      matches(RegExp(r"schedule:\n\s+- cron: '\d+ \d+ \* \* \d'")),
+    );
+    final triggers = (workflow['on'] ?? workflow[true]) as YamlMap;
+    expect(triggers.keys, unorderedEquals(['schedule', 'workflow_dispatch']));
+    final steps = _steps('secret-history', 'history');
+    expect(_mapAt(steps.first, 'with')['fetch-depth'], 0);
+    expect(steps.last['run'], contains('scripts/secret_scan.sh --history'));
+  });
 
   test('action update automation has a bounded PR queue', () {
     final config =
