@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- An accepted quote is set aside with a reason (1565), as the real roles: allowed while nothing made from it stands, refused with an
+-- An accepted quote is set aside with a reason (1566), as the real roles: allowed while nothing made from it stands, refused with an
 -- order, an invoice, an unfinished invoice, a deposit, a delivery or a service, allowed again when that is gone; a second press answers
 -- the same; no order, invoice or deposit comes out of it afterwards. The quote a linked business accepted is in 1004. Rolled back.
 begin;
