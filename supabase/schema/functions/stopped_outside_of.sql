@@ -77,14 +77,15 @@ begin
            and exists (select 1 from public.push_config)
          group by s.id order by min(d.modified_datetime), s.id limit c_named) x; -- real time: when it left DesKilo
     when 'accountingTransfers' then
-      -- a connection that does not stand has its own line, and its transfers wait for it. One fault usually stops many: one line.
-      select jsonb_agg(to_jsonb(x)) into v_said from (
-        select 'transfer' as what, min(d.modified_datetime) as since, count(*) as count, -- real time: when it left DesKilo
+      -- a connection that does not stand has its own line, and its transfers wait for it. One fault usually stops many: one line
+      -- for each year, with the year as its id, because the page shows the transfers of one year.
+      select jsonb_agg(to_jsonb(x) order by x.since, x.id) into v_said from (
+        select to_char(d.event_date, 'YYYY') as id, 'transfer' as what, min(d.modified_datetime) as since, count(*) as count, -- real time: when it left DesKilo
                case when count(*) = 1 then min(d.document_number) end as label
           from public.accounting_deliveries d
           join public.accounting_connections c on c.id = d.connection_id and c.workspace_id = d.workspace_id
          where d.workspace_id = p_workspace_id and d.status = 'failed' and c.status = 'connected' and c.revoked_at is null
-        having count(*) > 0) x;
+         group by to_char(d.event_date, 'YYYY')) x;
     when 'accountingUnclear' then
       -- no answer, a copy that differs or several copies; and a run that broke off after sending. The page shows the transfers of one
       -- year, so each year is a line of its own, with the year as its id.
