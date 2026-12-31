@@ -13,6 +13,7 @@ import '../core/demo/demo_reload_marker.dart';
 import '../core/demo/demo_reload_marker_provider.dart';
 import '../core/navigation/routes.dart' show kHomeAddress;
 import '../core/observe/task_observer.dart' show taskObserver;
+import '../core/realtime/old_reads.dart';
 import '../core/trace/trace_place.dart';
 import '../features/auth/providers/auth_providers.dart';
 import '../features/kiosk/providers/kiosk_mode.dart';
@@ -188,6 +189,7 @@ GoRouter router(Ref ref) {
     spendOnArrival(router, ref);
     keeper.arrive(router.state.uri);
     followFormatSurface(router, ref);
+    ref.read(oldReadsProvider).pageShown(); // #5851
   }
   router.routerDelegate.addListener(arrived);
   ref.onDispose(() => router.routerDelegate.removeListener(arrived));

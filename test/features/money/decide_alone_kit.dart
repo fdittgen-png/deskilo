@@ -85,7 +85,13 @@ class OwnBusiness implements PurchaseDecisionReads {
   /// Fails the read of what can be decided.
   bool failing = false;
 
-  Future<int> limit() async => ((await settings.load('ws')).effective[ownLimit.key]! as num).toInt();
+  /// How long the server takes to answer.
+  Duration takes = Duration.zero;
+
+  Future<int> limit() async {
+    if (takes > Duration.zero) await Future<void>.delayed(takes);
+    return ((await settings.load('ws')).effective[ownLimit.key]! as num).toInt();
+  }
 
   @override
   Future<PurchaseDecisionState> decision(String workspaceId, String purchaseId) async =>

@@ -37,6 +37,21 @@ Widget _rows(List<String> rows) => rows.isEmpty
     : Column(children: [for (final r in rows) Text(r)]);
 
 void main() {
+  testWidgets('a refresh that failed leaves what was typed in the content', (tester) async {
+    Widget body(AsyncValue<int> value, {bool failed = false}) => AsyncReadBody<int>.part(
+      value: value,
+      onRetry: () {},
+      failureKey: failed ? const ValueKey('failed') : null,
+      data: (_) => const TextField(),
+    );
+    await _pump(tester, body(const AsyncData(1)));
+    await tester.enterText(find.byType(TextField), '12 chairs');
+    final refused = AsyncError<int>(StateError('no answer'), StackTrace.empty).copyWithPrevious(const AsyncData(1));
+    await _pump(tester, body(refused, failed: true));
+    expect(find.byKey(const ValueKey('failed')), findsOneWidget);
+    expect(find.text('12 chairs'), findsOneWidget);
+  });
+
   for (final part in [false, true]) {
     final where = part ? 'a part of a scrolling page' : 'a page';
     Widget answer(

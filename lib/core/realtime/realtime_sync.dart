@@ -27,8 +27,9 @@ abstract class RealtimeSync {
 }
 
 /// The tables the app renders — one `postgres_changes` binding each.
-/// Must stay a subset of what 0080 publishes.
-@visibleForTesting
+/// Must stay a subset of what 0080 publishes. A table that is not here costs no
+/// message to anybody: its lists are read again after a break and when their
+/// page is opened (#5851).
 const realtimeTables = [
   'reservations',
   'members',
