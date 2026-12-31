@@ -9,6 +9,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/me_kit/me_entry.dart';
 import '../../../../core/ui/me_kit/me_face.dart';
 import '../../../../core/ui/me_kit/me_tokens.dart';
+import '../../../../core/ui/offer_autocomplete.dart';
 import '../../domain/messenger.dart';
 import '../../domain/recipient_search.dart';
 import '../../providers/directory_providers.dart';
@@ -104,7 +105,7 @@ class _TypeaheadState extends ConsumerState<RecipientTypeahead> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     _all = _load();
-    return RawAutocomplete<Recipient>(
+    return OfferAutocomplete<Recipient>(
       key: const ValueKey('recipient-typeahead'),
       textEditingController: widget.controller,
       focusNode: _focus,

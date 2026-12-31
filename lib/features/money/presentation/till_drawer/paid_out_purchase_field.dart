@@ -10,6 +10,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/offer_autocomplete.dart';
 import '../../domain/purchase.dart';
 import '../../domain/till_drawer_rules.dart';
 
@@ -62,7 +63,7 @@ class _PaidOutPurchaseFieldState extends State<PaidOutPurchaseField> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return RawAutocomplete<PurchaseSummary>(
+    return OfferAutocomplete<PurchaseSummary>(
       key: const ValueKey('drawer-entry-purchase-search'),
       textEditingController: _text,
       focusNode: _focus,
