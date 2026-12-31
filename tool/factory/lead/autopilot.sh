@@ -78,6 +78,8 @@ open_pr() { # $1 = batch
   log "OPENED batch $k PR #$PR at ${h:0:10}; int/v3-r$((k+1)) started"
   # 23 Dec (coordinator): a browser walk of this batch, beside the PR; nothing waits for it. Its last line says GREEN or RED
   bash "$S/walk_batch.sh" "$k" "$h" >> "$S/walk_batch.log" 2>&1 &
+  # says in the log whether a generated file of this batch is out of date; nothing waits for it, the Lead repairs it
+  bash "$S/batch_generated.sh" "$k" 2>&1 &
   echo "$PR" > "$S/autopilot_pr_r$k"
 }
 while :; do
@@ -97,7 +99,7 @@ while :; do
   fi
   [ "$meta" = "false $owner" ] && [ "$head" = "$trusted" ] || { log "UNTRUSTED batch $N PR #$PR: $meta, head ${head:0:10}, int ${trusted:0:10}"; exit 1; }
   log "watching batch $N PR #$PR at ${head:0:10}"
-  bash "$S/watch_pr.sh" "$PR" > "$S/autopilot_watch_r$N.log" 2>&1; w=$?
+  bash "$S/watch_pr.sh" "$PR" "$N" > "$S/autopilot_watch_r$N.log" 2>&1; w=$?
   if [ "$w" = 1 ] && [ ! -e "$S/autopilot_rerun_r$N" ]; then
     run=$(gh pr checks "$PR" --json link,state --jq '[.[]|select(.state=="FAILURE")|.link]|first' | grep -oE "runs/[0-9]+" | cut -d/ -f2)
     # 9 Dec: the runner's Docker port clash (address already in use / container networking) is infrastructure, too
