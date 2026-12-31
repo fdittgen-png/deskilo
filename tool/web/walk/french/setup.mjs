@@ -13,6 +13,14 @@ export const february = (day) => '2027-02-' + String(day).padStart(2, '0');
 const ADDRESS = { vatId: 'FR53999999915', street: '3 quai des Tanneurs', postalCode: '69001', city: 'Lyon' };
 
 /**
+ * Refuses a walk on the real day [today], such as "2027-03-02", once the month has begun: a business made then is younger
+ * than the days it is put at, and its figures would say nothing.
+ */
+export function refuseOnceBegun(today) {
+  if (today > february(1)) throw new Error('the French month is February 2027 and can be walked until ' + february(1) + '; today is ' + today + ', so its days have to be moved to a later year first');
+}
+
+/**
  * Makes the business in the app, a coworking space with a room, switches on what the month needs, puts it at 1 February
  * and states its identity and its VAT number.
  */

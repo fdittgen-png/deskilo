@@ -188,6 +188,11 @@ async function walk(browser, stack, base, journey, words, { out, goOn }) {
     fs.writeFileSync(path.join(dir, 'failure' + nth + '.txt'), failureReport(journey.name, failures.at(-1).text, pages));
     if (failures.length === ENOUGH) throw new Error('enough steps failed');
   };
+  /** Keeps a file the app made, under its [name], with what the run leaves; only the last part of the name counts. */
+  const keep = (name, text) => {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, path.basename(name)), text);
+  };
   try {
     for (const who of journey.people) {
       const login = await account(stack, who, journey.name);
@@ -207,7 +212,7 @@ async function walk(browser, stack, base, journey, words, { out, goOn }) {
       });
     }
     if (goOn) for (const { person } of opened) person.goOn = goingOn(person, words, report);
-    await journey.run({ t: words, live: stack.live, ...Object.fromEntries(opened.map((o) => [o.person.who, o.person])) });
+    await journey.run({ t: words, live: stack.live, keep, ...Object.fromEntries(opened.map((o) => [o.person.who, o.person])) });
   } catch (e) {
     if (failures.length < ENOUGH) await report(e);
   }

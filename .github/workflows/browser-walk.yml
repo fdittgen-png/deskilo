@@ -135,7 +135,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
           overwrite: true
-      # Only a journey that failed leaves a folder: its traces, pictures, calls and words.
+      # A journey that failed leaves its traces, pictures, calls and words; the French month also the accounting file it had made.
       - uses: actions/upload-artifact@v7
         if: always()
         with:

@@ -10,7 +10,10 @@ import { fileURLToPath } from 'node:url';
 import { amountText, appDriver, centsAfter, centsBefore, centsIn, controlOf, esc, fieldsOf, fileOf, rowsOf, serve, unseenOf, wordsOf } from '../app_driver.mjs';
 import { openingOf, paidBetween, paidByTenth, receivedBy, SAYS, statementOf } from './french/bank.mjs';
 import { orderedOf, orderOf, PRICE_CREDIT, stockOf } from './french/buying.mjs';
+import { checkFec, FEC_COLUMNS, readFec } from './french/fec.mjs';
+import { BOOKS, outputOf } from './french/month_end.mjs';
 import { CREDITS, creditOf, GOODS, issueSale, numberOf, wordsOfLine } from './french/sales.mjs';
+import { refuseOnceBegun } from './french/setup.mjs';
 import { askedOf, countOf, heaviest, together } from './calls.mjs';
 import { assertLocal, endOf, failureReport, faultsOf, fixedWords, messageIn, stackOf, verdictOf, wordsFrom } from './guard.mjs';
 import { BANK, BILLS, LEFT, ONLINE, RESULTS, SALES, totalsOf, workOut } from './french_month.mjs';
@@ -20,7 +23,7 @@ import { measureForm, sizeFaults, sizeLines, sizesVerdict } from './sizes.mjs';
 import { lineOf, redOf, resultIn, tableOf } from './summary.mjs';
 import { ALLOWED, sumOf, taskLines, turnsVerdict } from './turns.mjs';
 import {
-  arrive, chooseDay, clock, costOf, createBusiness, describeBusiness, enterBusiness, invoiceNumber, money, nameColumns, own, registerForVat,
+  arrive, chooseDay, clock, costOf, createBusiness, describeBusiness, enterBusiness, invoiceNumber, money, nameColumns, own, payBack, registerForVat,
   shownDay, typeCustomer, visitOverview,
 } from './ways.mjs';
 
@@ -984,6 +987,64 @@ await test('the second statement of the French month begins where the first one 
 
 await test('what customers paid counts whole, what the provider kept of it included', () => {
   assert.deepEqual([receivedBy(10), receivedBy(19)], [83200, 130120]);
+});
+
+await test('the third statement of the French month ends at the balance of the paper', () => {
+  const lines = paidBetween(20, 28);
+  assert.deepEqual([lines.length, openingOf(lines)], [8, 525084]);
+  const xml = statementOf(lines, { account: 'Compte courant', opening: openingOf(lines), nth: 3 });
+  assert.match(xml, /<Cd>CLBD<\/Cd>.*?<Amt Ccy="EUR">5299\.14<\/Amt>/s);
+  for (const { text } of lines) assert.ok(SAYS[text], text);
+  assert.equal(receivedBy(28), 152420);
+});
+
+await test('a credit note is paid back in parts, each on its own earlier day', async () => {
+  const typed = [];
+  const see = [];
+  const t = inFrench();
+  await payBack(someone({
+    tap: async () => {}, see: async (words) => { see.push(words); }, fill: async (label, value) => { typed.push([label, value]); },
+  }), t, { number: 'INV-2027-0012', cents: 4000, owed: 8440, day: '2027-02-22' });
+  assert.deepEqual(typed, [[t('payBackAmount'), '40,00'], [t('payBackDay'), '22/02/2027']]);
+  assert.ok(see.includes(t('payBackIntro', { amount: money(8440, 'fr') })));
+});
+
+await test('the French month is refused once its first day is over', () => {
+  refuseOnceBegun('2026-12-31');
+  refuseOnceBegun('2027-02-01');
+  assert.throws(() => refuseOnceBegun('2027-02-02'), /can be walked until 2027-02-01/);
+});
+
+await test('the VAT return and the books of the French month follow from its papers', () => {
+  assert.deepEqual(outputOf(), { net: 105916, vat: 18864 });
+  assert.equal(outputOf().vat - RESULTS.vat.deducted, RESULTS.vat.toPay);
+  // the statement, less the own money and the unknown 45.00, with the fees of payout 2 that no movement carries
+  assert.deepEqual(BOOKS, { sales: 113000, vatOnSales: 20280, purchases: 86000, vatDeducted: 12850, givenUp: 500, fees: 1459, bank: 25671 });
+});
+
+await test('an accounting file is added up by account, and an entry that does not balance is named', () => {
+  const row = (entry, account, debit, credit) => FEC_COLUMNS.map((name) => ({
+    JournalCode: 'VE', EcritureNum: entry, EcritureDate: '20270201', CompteNum: account, Debit: debit, Credit: credit,
+  }[name] ?? '')).join('\t');
+  const fileOf = (...rows) => String.fromCharCode(0xFEFF) + [FEC_COLUMNS.join('\t'), ...rows].join('\r\n');
+  const good = readFec(fileOf(row('1', '411000', '288,00', '0,00'), row('1', '706000', '0,00', '240,00'), row('1', '445740', '0,00', '48,00')));
+  assert.deepEqual([good.length, good[0].debit, good[2].account], [3, 28800, '445740']);
+  const { unbalanced, sums } = checkFec(good);
+  assert.deepEqual([unbalanced, sums.sales, sums.vatOnSales, sums.bank], [[], 24000, 4800, 0]);
+  assert.deepEqual(checkFec(readFec(fileOf(row('7', '512000', '1,00', '0,00')))).unbalanced, ['VE 7']);
+  assert.throws(() => readFec('JournalCode\tJournalLib\n'), /columns/);
+});
+
+await test('a file the app makes is read under the name it is saved with', async () => {
+  const at = path.join(fs.mkdtempSync(path.join(path.dirname(run), '.kept-')), 'x');
+  fs.writeFileSync(at, 'a\tb');
+  try {
+    const app = appDriver(() => ({
+      waitForEvent: async (event) => { assert.equal(event, 'download'); return { suggestedFilename: () => '999999915FEC20271231.txt', path: async () => at }; },
+      evaluate: async () => [{ text: 'Export', role: 'button', taps: true, wide: false, shown: true, x: 20, y: 300, width: 200, height: 48 }], waitForTimeout: async () => {}, mouse: { click: async () => {} },
+    }));
+    assert.deepEqual(await app.download('Export'), { name: '999999915FEC20271231.txt', text: 'a\tb' });
+  } finally { fs.rmSync(path.dirname(at), { recursive: true }); }
 });
 
 console.log('browser walk: ' + passed + ' cases passed');

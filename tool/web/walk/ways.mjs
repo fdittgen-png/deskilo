@@ -509,14 +509,19 @@ export async function creditInvoice(person, t, { text, quantity, why, net, vat, 
   });
 }
 
-/** Pays the customer back what the credit note [number] owes, the whole [cents] today. The invoice it belongs to is open. */
-export async function payBack(person, t, { number, cents }) {
+/**
+ * Pays the customer back [cents] of what the credit note [number] still owes, which is [owed]: the whole of it unless
+ * said otherwise, today or on the earlier [day], such as "2027-02-20". The invoice it belongs to is open.
+ */
+export async function payBack(person, t, { number, cents, owed = cents, day }) {
   const amount = money(cents, t.language);
-  await person.step('pays the customer back, the whole amount today', async (app) => {
+  await person.step('pays the customer back, ' + (cents === owed ? 'all that is owed' : 'a part') + (day ? ' on ' + day : ' today'), async (app) => {
     await app.tap(number);
     await app.see(t('invoicePageNowRefund'));
     await app.tap(t('payBackAction'));
-    await app.see(t('payBackIntro', { amount }));
+    await app.see(t('payBackIntro', { amount: money(owed, t.language) }));
+    if (cents !== owed) await app.fill(t('payBackAmount'), (cents / 100).toFixed(2).replace('.', t.language === 'fr' ? ',' : '.'));
+    if (day) await app.fill(t('payBackDay'), typedDate(day));
     await app.tap(t('payBackAction')); // the form's own button says the same
     await app.see(t('payBackDone', { amount }));
   });

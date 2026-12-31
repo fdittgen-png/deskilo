@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The French month: the bank. Its statements, up to 10 and to 19 February, come as files of the bank (ISO 20022, camt.053),
+// The French month: the bank. Its statements, up to 10, 19 and 28 February, come as files of the bank (ISO 20022, camt.053),
 // which state each movement on its own day and the balance before and after; then every movement is given its end.
-import { BANK, BILLS, ONLINE, SALES, totalsOf } from '../french_month.mjs';
+import { BANK, BILLS, LEFT, ONLINE, SALES, totalsOf } from '../french_month.mjs';
 import { fixedWords } from '../guard.mjs';
 import { money, open, reference, startOver } from '../ways.mjs';
 import { REFERENCES } from './buying.mjs';
@@ -18,6 +18,14 @@ const BACK = 'A1 paid back';
 const RENT = 'B0, the rent';
 const PART = 'F4, a part';
 const OWN_MONEY = 'own money put in';
+const REST = 'F4, another part; the last 5.00 are given up';
+const CARD_BACK = 'the provider takes the refund of F8';
+const BACK_1 = 'A3 paid back, part 1';
+const BACK_2 = 'A3 paid back, part 2';
+const UNKNOWN = 'M. Lambert, whom nobody knows';
+const B3_PAID = 'B3 less its credit';
+const F6_PART = 'F6, a part';
+const CHARGES = 'charges of the bank';
 const PROVIDER = 'Paiement en ligne Rhône';
 
 /** What a customer writes who names the invoice [key]: its number and the reference made of it. */
@@ -37,6 +45,14 @@ export const SAYS = {
   [BACK]: [SALES.A1.who, 'Remboursement ' + numberOf('A1')],
   B2: [BILLS.B2.who, REFERENCES.B2],
   F9: [SALES.F9.who, naming('F9')],
+  [REST]: [SALES.F4.who, 'Solde ' + numberOf('F4')],
+  [CARD_BACK]: [PROVIDER, 'Remboursement ' + numberOf('A2')],
+  [BACK_1]: [SALES.A3.who, 'Remboursement ' + numberOf('A3')],
+  [UNKNOWN]: ['M. Lambert', 'Merci'],
+  [B3_PAID]: [BILLS.B3.who, REFERENCES.B3],
+  [F6_PART]: [SALES.F6.who, 'Acompte ' + numberOf('F6')],
+  [BACK_2]: [SALES.A3.who, 'Remboursement ' + numberOf('A3')],
+  [CHARGES]: ['Banque du Rhône', 'Frais de tenue de compte, février'],
 };
 
 const sum = (list) => list.reduce((all, one) => all + one, 0);
@@ -102,9 +118,8 @@ async function readFile(owner, t, lines, nth) {
 /** Opens the movement of [cents]; its row starts with the amount and the day. */
 const openMovement = (app, t, cents) => app.tap(money(cents, t.language) + ' ·');
 
-/** Pays the bill [key] with the movement that left the account for it, and reads that nothing of it stays open. */
-async function payBill(owner, t, key) {
-  const { gross } = totalsOf(BILLS[key]);
+/** Pays the bill [key] with the movement of [gross], its total unless a credit was taken off, and reads that nothing of it stays open. */
+async function payBill(owner, t, key, { gross } = totalsOf(BILLS[key])) {
   const confirm = t('bankOutConfirmBill', { amount: money(gross, t.language), number: REFERENCES[key] });
   await owner.step('finds the bill ' + key + ' for its movement', async (app) => {
     await openMovement(app, t, -gross);
@@ -116,6 +131,27 @@ async function payBill(owner, t, key) {
   await owner.step('confirms that ' + key + ' is paid', async (app) => {
     await app.tap(confirm);
     await app.see(t('bankReviewSettles', { numbers: REFERENCES[key] }));
+  });
+}
+
+/** Takes the movement of [cents] as a part of the invoice [key], of which [rest] then stays open. */
+async function takePart(owner, t, key, { cents, rest }) {
+  await owner.step('takes the part of ' + key, async (app) => {
+    await openMovement(app, t, cents);
+    await app.tap(numberOf(key));
+    await app.see(t('bankReviewRestOpen', { amount: money(rest, t.language) }));
+    await app.tap(t('bankReviewConfirmPartial', { amount: money(cents, t.language) }));
+    await app.see(t('bankLineMatched', { number: numberOf(key) }));
+  });
+}
+
+/** Finds the money of the credit note [key] that went back: its movement of [cents] names it, so the refund recorded for it is chosen. */
+async function findRefund(owner, t, key, cents) {
+  await owner.step('finds the ' + money(cents, t.language) + ' paid back for ' + key, async (app) => {
+    await openMovement(app, t, -cents);
+    await app.see(t('bankSplitReviewTitle'));
+    await app.tap(t('bankOutConfirmRefund', { amount: money(cents, t.language), number: numberOf(key) }));
+    await app.see(t('bankLineRefund', { number: numberOf(key) }));
   });
 }
 
@@ -167,13 +203,7 @@ export async function settleByTenth(owner, t) {
   });
   await payBill(owner, t, 'B0');
   await payBill(owner, t, 'B1');
-  await owner.step('takes the part of F4', async (app) => {
-    await openMovement(app, t, paid[PART]);
-    await app.tap(numberOf('F4'));
-    await app.see(t('bankReviewRestOpen', { amount: say(totalsOf(SALES.F4).gross - paid[PART]) }));
-    await app.tap(t('bankReviewConfirmPartial', { amount: say(paid[PART]) }));
-    await app.see(t('bankLineMatched', { number: numberOf('F4') }));
-  });
+  await takePart(owner, t, 'F4', { cents: paid[PART], rest: totalsOf(SALES.F4).gross - paid[PART] });
   // it is no income, so it pays nothing
   await setAside(owner, t, 'the own money', {
     cents: paid[OWN_MONEY], kind: 'bankSetAsideKindPrivate', note: 'Apport de la propriétaire',
@@ -188,18 +218,39 @@ export async function settleByNineteenth(owner, t) {
   await readFile(owner, t, lines, 2);
   await confirmSure(owner, t, ['F5', 'F9'], paid);
   await payBill(owner, t, 'B2');
-  await owner.step('finds what was paid back to ' + SALES.A1.who, async (app) => {
-    await openMovement(app, t, paid[BACK]);
-    await app.see(t('bankSplitReviewTitle')); // the bank's text names the credit note, so its refund is chosen
-    await app.tap(t('bankOutConfirmRefund', { amount: money(-paid[BACK], t.language), number: numberOf('A1') }));
-    await app.see(t('bankLineRefund', { number: numberOf('A1') }));
-  });
+  await findRefund(owner, t, 'A1', -paid[BACK]);
   // F7 and F8 were recorded as paid on their own days, and F8 was credited before this money came. No payment recorded by
   // hand can be found for a movement that came in, so the payout and its fee stay to be clarified.
   await setAside(owner, t, 'the payout for F7 and F8', {
     cents: paid[PAYOUT_2], kind: 'bankSetAsideKindToClarify',
     note: 'Versement pour ' + numberOf('F7') + ' et ' + numberOf('F8') + ', frais retenus : ' + money(ONLINE.F7 + ONLINE.F8 - paid[PAYOUT_2], t.language),
   });
+}
+
+/**
+ * 28 February: reads the statement of 20 to 28 February, which ends at the balance of the paper, and gives each of its
+ * eight movements its end. The money nobody knows stays to be clarified, beside the payout of the 16th.
+ */
+export async function settleByMonthEnd(owner, t) {
+  const lines = paidBetween(20, 28);
+  const paid = amountsOf(lines);
+  await startOver(owner, t);
+  await readFile(owner, t, lines, 3);
+  await takePart(owner, t, 'F4', { cents: paid[REST], rest: LEFT.givenUp.F4 });
+  await takePart(owner, t, 'F6', { cents: paid[F6_PART], rest: LEFT.customers.F6 });
+  await findRefund(owner, t, 'A2', -paid[CARD_BACK]);
+  await findRefund(owner, t, 'A3', -paid[BACK_1]);
+  await findRefund(owner, t, 'A3', -paid[BACK_2]);
+  await payBill(owner, t, 'B3', { gross: -paid[B3_PAID] });
+  await owner.step('books the charges of the bank as a cost without VAT', async (app) => {
+    const what = t('expenseCategoryBankCharges');
+    await openMovement(app, t, paid[CHARGES]);
+    await app.tap(t('bankNotInvoice'));
+    await app.tap(t('bankEndsBook', { amount: money(-paid[CHARGES], t.language), what }));
+    await app.see(t('bankLineBookedAs', { what }));
+  });
+  await setAside(owner, t, 'the money of M. Lambert', { cents: paid[UNKNOWN], kind: 'bankSetAsideKindToClarify', note: 'M. Lambert, inconnu' });
+  await owner.step('sees two movements still to be clarified', (app) => app.see(t('bankReportToClarify', { count: 2 })));
 }
 
 /** Compares what customers paid in February up to [day] with the paper. */
@@ -225,9 +276,12 @@ export async function expectOpenByTenth(owner, t) {
   await owner.expectAmount(settled, totalsOf(SALES.F4).gross - part);
 }
 
-/** Compares what customers still owe on 19 February with the paper: the rest of F4 and all of F6. */
-export async function expectOpenByNineteenth(owner, t) {
-  const owed = totalsOf(SALES.F4).gross - BANK.find(({ text }) => text === PART).amount + totalsOf(SALES.F6).gross;
-  await expectReceived(owner, t, 19);
-  await owner.step('reads what customers still owe', (app) => app.see(money(owed, t.language)));
+/** Compares what is open at the end of the month with the paper: what customers paid and still owe, and what the supplier waits for. */
+export async function expectOpenAtMonthEnd(owner, t) {
+  await expectReceived(owner, t, 28);
+  await owner.step('reads what customers still owe', (app) => app.see(money(sum(Object.values(LEFT.customers)), t.language)));
+  await owner.step('reads what the supplier waits for', async (app) => {
+    await open(app, [t('navPurchasesGroup')], t('hubPurchasesTitle'));
+    await app.see(money(LEFT.suppliers.B4, t.language));
+  });
 }

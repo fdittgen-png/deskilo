@@ -9,7 +9,7 @@ import { addItem, addSupplier, approveBill, findFeature, money, open, orderItem,
 import { GOODS, typedAmount } from './sales.mjs';
 
 /** The number on the paper of each bill; the bank names it when the bill is paid. */
-export const REFERENCES = { B0: 'LOYER-2027-02', B1: 'QUAI-1041', B2: 'QUAI-1057', B3: 'QUAI-1063', B3c: 'QUAI-AV-07' };
+export const REFERENCES = { B0: 'LOYER-2027-02', B1: 'QUAI-1041', B2: 'QUAI-1057', B3: 'QUAI-1063', B3c: 'QUAI-AV-07', B4: 'QUAI-1071' };
 
 /**
  * How much of a book the credit for the price of B3 is typed as. The form for a supplier's credit note takes a quantity of

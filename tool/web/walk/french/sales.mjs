@@ -134,8 +134,11 @@ export async function creditSale(owner, t, key) {
   });
 }
 
-/** Records today that the customer got back what the credit note [key] owes. */
-export async function payCreditBack(owner, t, key) {
+/**
+ * Records that the customer got back what the credit note [key] owes: all of it today, or [cents] of what is still [owed] on
+ * the earlier [day] of February.
+ */
+export async function payCreditBack(owner, t, key, { cents = creditOf(key).gross, owed = creditOf(key).gross, day } = {}) {
   await openPaid(owner, t, CREDITS[key].of, numberOf(key));
-  await payBack(owner, t, { number: numberOf(key), cents: creditOf(key).gross });
+  await payBack(owner, t, { number: numberOf(key), cents, owed, day: day && february(day) });
 }

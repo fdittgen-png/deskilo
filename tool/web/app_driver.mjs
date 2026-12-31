@@ -540,6 +540,15 @@ export function appDriver(current, { lang = 'en', txt = (s) => s, did = async ()
     return controlOf(await nodes(), words, { below, opens }).some((n) => name.test(n.text));
   }
 
+  /** Taps [words], which saves a file, and answers its [name] and the [text] in it; [which] of them: controlOf. */
+  async function download(words, which = {}) {
+    const saved = current().waitForEvent('download', { timeout: 60000 });
+    saved.catch(() => {}); // when the tap fails its own error is the one to report
+    await tap(words, which);
+    const file = await saved;
+    return { name: file.suggestedFilename(), text: fs.readFileSync(await file.path(), 'utf8') };
+  }
+
   /** Taps [words], which asks for a file, and hands over one named [name] that holds [text]; [which] of them: controlOf. */
   async function upload(words, name, text, which = {}) {
     const asked = current().waitForEvent('filechooser', { timeout: 30000 });
@@ -659,6 +668,6 @@ export function appDriver(current, { lang = 'en', txt = (s) => s, did = async ()
     await idle();
   }
 
-  return { sleep, showWords, locate, click, fill, settle, see, tap, choose, set, has, upload, amount, rows, idle, words, unseen, held, press, reload,
+  return { sleep, showWords, locate, click, fill, settle, see, tap, choose, set, has, upload, download, amount, rows, idle, words, unseen, held, press, reload,
     busy, typedIn, reaches, layout, scroll, resize, view };
 }
