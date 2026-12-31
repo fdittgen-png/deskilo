@@ -37,11 +37,11 @@ export async function issueSale(owner, t, key, nth) {
     number: invoiceNumber(nth, t), ...totalsOf(sale),
   });
   await owner.step('sees on ' + key + ' the day the business is at', async (app) => {
-    const day = shownDay(t.day, t.language);
+    const day = shownDay(t.day, t.language).replace(/ \d{4}$/, ''); // the page says a day of this year without its year
     const banner = t('systemDateBanner').split('{moment}')[0]; // it names the day on every page, so it proves nothing here
     const words = (await app.words()).filter((line) => !line.includes(banner));
-    if (words.some((line) => line.includes(day))) return;
-    const dates = words.join(' ').match(/\d{1,2} \p{L}+\.? \d{4}/gu) ?? [];
+    if (words.some((line) => line.split(day).slice(0, -1).some((before) => !/\d$/.test(before)))) return; // 1 February is not the 11th
+    const dates = words.join(' ').match(/\d{1,2} \p{L}+\./gu) ?? [];
     throw Object.assign(new Error('expected ' + day + ', seen ' + (dates.join(', ') || 'no date')), { expected: day, seen: dates.join(', ') });
   });
 }

@@ -4,8 +4,9 @@
 An invented business, "Atelier des Deux Rives" in Lyon, registered for VAT and without a till, goes through February 2027.
 Its figures were worked out on paper first and are compared with what the app says. People, papers and amounts are made up.
 
-**State: the paper is finished, the walk through the screens has not been taken.** No figure below has been read from a
-screen, a printed paper, a VAT return or an accounting file yet.
+**State: the paper is finished; the walk through the screens has begun.** The business is set up, stands at 1 February and
+has issued F1 to F3; what they come to before VAT, their VAT and their totals were read from the screens as they stand
+here. No other figure below has been read from a screen, a printed paper, a VAT return or an accounting file yet.
 
 The figures stand in `tool/web/walk/french_month.mjs`; `node tool/web/walk/run_test.mjs` works them out from the documents and
 the bank account and compares them. A figure is not changed because the app says another one.
