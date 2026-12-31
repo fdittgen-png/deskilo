@@ -17,7 +17,7 @@ Manifest `2026-11-05.1`. Four things are kept apart: whether the code is **shipp
 | [accounting.export](#accountingexport) | shipped | gated | gated | — | — | — |
 | [einvoice.generate](#einvoicegenerate) | shipped | gated | — | — | — | — |
 | [einvoice.transmit](#einvoicetransmit) | shipped | gated | gated | — | — | — |
-| [recovery.database_restore](#recoverydatabase_restore) | shipped | — | gated | — | — | — |
+| [recovery.database_restore](#recoverydatabase_restore) | shipped | gated | gated | — | — | — |
 | [recovery.storage_auth](#recoverystorage_auth) | shipped | gated | — | — | — | — |
 | [demo](#demo) | shipped | gated | — | — | — | — |
 | [mcp.read](#mcpread) | shipped | gated | gated | — | — | — |
@@ -196,11 +196,12 @@ With a platform configured, the app selects the supported document and destinati
 
 ## recovery.database_restore
 
-A dump of the public and auth schemas restores into a fresh database with equal counts and a clean reconciliation.
+An operator writes the rows and the accounts of an installation to a folder, and brings them into a new installation with equal counts and a clean reconciliation.
 
 - **Code:** shipped
-- **Needs:** Someone responsible for taking and keeping the dumps, per the operations guide.
-- **Limits:** The default CI drill restores public and auth database schemas and checks counts, tenant separation and reconciliation, including deliberate damage. It does not restore Storage objects or prove the Auth service configuration; the separate application rehearsal is recovery.storage_auth.
+- **Needs:** Someone responsible for taking and keeping the backups, per the operations guide. The way back needs an installation without a business, made by the migrations of the same version.
+- **Limits:** The default CI drill calls scripts/backup.py out and in, and checks counts, tenant separation and reconciliation, including deliberate damage. The backup holds no files of Storage, no secrets of the Vault and no sessions, and the drill does not prove the Auth service configuration; the separate application rehearsal is recovery.storage_auth.
+- `unit` · **gated** · [`test/tool/backup_test.dart`](../../test/tool/backup_test.dart)
 - `local_integration` · **gated** · [`scripts/restore_check.sh`](../../scripts/restore_check.sh)
 - `local_integration` · **gated** · `Restore drill` row of the [quality report](../../.github/quality-manifest.psv)
 
