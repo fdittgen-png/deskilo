@@ -66,6 +66,7 @@ begin
                                                     then 'timeout' else 'http_' || v_code end)
            where event_id = v_row.event_id;
         end if;
+        perform public.membership_fact_answered(v_row.event_id);
         v_settled := v_settled + 1;
       exception when others then
         if public.maintenance_run_ends(sqlstate) then raise; end if;

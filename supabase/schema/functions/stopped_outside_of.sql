@@ -17,7 +17,10 @@ declare
     when 'invoiceMails' then '{issueInvoices}'
     when 'orderMails' then '{managePurchases}'
     when 'classNotices' then '{viewRoster}'
-    when 'accountingTransfers' then '{manageBilling,viewFinances}' end;
+    when 'accountingTransfers' then '{manageBilling,viewFinances}'
+    when 'accountingUnclear' then '{manageBilling,viewFinances}'
+    when 'passNotices' then '{viewRoster}'
+    when 'roomNotices' then '{viewRoster}' end;
   v_said jsonb;
 begin
   if public.mcp_is_delegated() or v_needs is null
@@ -81,6 +84,47 @@ begin
           from public.accounting_deliveries d
           join public.accounting_connections c on c.id = d.connection_id and c.workspace_id = d.workspace_id
          where d.workspace_id = p_workspace_id and d.status = 'failed' and c.status = 'connected' and c.revoked_at is null
+        having count(*) > 0) x;
+    when 'accountingUnclear' then
+      -- no answer, a copy that differs or several copies; and a run that broke off after sending. The page shows the transfers of one
+      -- year, so each year is a line of its own, with the year as its id.
+      select jsonb_agg(to_jsonb(x) order by x.since, x.id) into v_said from (
+        select to_char(d.event_date, 'YYYY') as id, 'unclear' as what, min(coalesce(d.sent_at, d.created_datetime)) as since, count(*) as count, -- real time: when it left DesKilo
+               case when count(*) = 1 then min(d.document_number collate "C") end as label
+          from public.accounting_deliveries d
+          join public.accounting_connections c on c.id = d.connection_id and c.workspace_id = d.workspace_id
+         where d.workspace_id = p_workspace_id and c.status = 'connected' and c.revoked_at is null
+           and (d.status = 'conflict'
+                or (d.status = 'sent' and coalesce(d.sent_at, d.created_datetime) <= now() - c_answer_after)) -- real time: the answer of an accounting program
+         group by to_char(d.event_date, 'YYYY')) x;
+    when 'passNotices' then
+      -- the passes that still run are found first, and only their notices are asked whether they are still true
+      select jsonb_agg(to_jsonb(x)) into v_said from (
+        select 'passNotice' as what, min(f.since) as since, count(distinct f.member_id) as count
+          from (select n as notice, d.modified_datetime as since, d.member_id -- real time: when it left DesKilo
+                  from public.session_notice_deliveries d
+                  join public.session_notices n on n.id = d.notice_id and n.workspace_id = d.workspace_id
+                  join public.session_entitlements e on e.id = n.entitlement_id and e.workspace_id = n.workspace_id
+                 where d.workspace_id = p_workspace_id and d.kind = 'session_pass_ending' and d.state in ('failed', 'unknown')
+                   and e.state = 'active' and e.valid_until >= (select public.workspace_today(p_workspace_id))
+                   and exists (select 1 from public.push_config)
+                offset 0) f
+         where public.session_notice_drop_reason(f.notice) is null
+        having count(*) > 0) x;
+    when 'roomNotices' then
+      -- the page shows the rooms of one day: the line opens the first day on which one of them is held
+      select jsonb_agg(to_jsonb(x)) into v_said from (
+        select 'roomNotice' as what, min(f.since) as since, count(distinct f.member_id) as count,
+               to_char(min(f.starts_at) at time zone (select w.timezone from public.workspaces w where w.id = p_workspace_id), 'YYYY-MM-DD') as target
+          from (select n as notice, d.modified_datetime as since, d.member_id, r.starts_at -- real time: when it left DesKilo
+                  from public.session_notice_deliveries d
+                  join public.session_notices n on n.id = d.notice_id and n.workspace_id = d.workspace_id
+                  join public.session_room_reservations r on r.id = n.room_reservation_id and r.workspace_id = n.workspace_id
+                 where d.workspace_id = p_workspace_id and d.kind in ('session_room_reserved', 'session_room_moved') and d.state in ('failed', 'unknown')
+                   and r.state <> 'cancelled' and r.ends_at > (select public.business_now(p_workspace_id))
+                   and exists (select 1 from public.push_config)
+                offset 0) f
+         where public.session_notice_drop_reason(f.notice) is null
         having count(*) > 0) x;
   end case;
   return coalesce(v_said, '[]'::jsonb);
