@@ -25,15 +25,17 @@ begin
     v_qty := (v_in ->> 'quantity')::numeric;
     v_net := (v_said #>> '{amounts,net_minor}')::bigint;
     v_cents := case when v_in ->> 'basis' = 'net' and (v_in ->> 'base_quantity')::numeric = 1 then (v_in ->> 'unit_price')::numeric * 100 end;
-    if v_cents is null or v_cents <> trunc(v_cents) or round(v_qty * v_cents) <> v_net then v_cents := v_net / v_qty; end if;
-    if v_cents is null or v_cents < 0 or v_cents <> trunc(v_cents) or round(v_qty * v_cents) <> v_net then
+    if public.interworkspace_price_with_vat(v_in, v_said) is not null then
+      v_cents := public.interworkspace_line_net(jsonb_build_object('quantity', '1', 'price_with_vat', public.interworkspace_price_with_vat(v_in, v_said)));
+    elsif v_cents is null or v_cents <> trunc(v_cents) or round(v_qty * v_cents) <> v_net then v_cents := v_net / v_qty; end if;
+    if v_cents is null or v_cents < 0 or v_cents <> trunc(v_cents) or round(v_qty * v_cents) <> v_net and public.interworkspace_price_with_vat(v_in, v_said) is null then
       raise exception 'line % has no price in whole cents that gives its total', n using errcode = 'DKQ19', detail = 'line_' || n || '_price';
     end if;
     v_total := v_total + v_net;
     v_out := v_out || jsonb_build_array(jsonb_strip_nulls(jsonb_build_object(
       'id', v_in ->> 'line_id', 'description', v_in ->> 'description', 'quantity', v_in ->> 'quantity',
       'unit', case when v_in ? 'unit' then jsonb_build_object('code', v_in #>> '{unit,code}', 'label', v_in #>> '{unit,label}') end,
-      'unit_price_cents', v_cents::bigint,
+      'unit_price_cents', v_cents::bigint, 'price_with_vat', public.interworkspace_price_with_vat(v_in, v_said),
       'variant', public.stock_variant_label((v_in ->> 'variant_id')::uuid),
       'article_code', public.interworkspace_seller_code(p_workspace_id, (v_in ->> 'item_id')::uuid, (v_in ->> 'variant_id')::uuid),
       'service', case when v_in ->> 'service_id' is not null or v_in ->> 'supply' = 'property' or jsonb_typeof(v_in -> 'charge') = 'object'

@@ -10690,6 +10690,7 @@ const List<String> uiKeyPatterns = [
   'purchase-order-goods-none-{}',
   'purchase-order-goods-{}',
   'purchase-order-goods-{}-{}',
+  'purchase-order-gross-{}',
   'purchase-order-item-new-{}',
   'purchase-order-item-{}',
   'purchase-order-last-paid-{}',

@@ -41,7 +41,7 @@ void main() {
     testWidgets('after an approval, goods accepted for ${accepted ?? 'no order'}: "$notice"', (tester) async {
       final business = OwnBusiness();
       if (accepted != null) {
-        business.purchases.orderOfBill = (_) => (orderId: 'order', acceptedCents: accepted, currency: 'EUR');
+        business.purchases.orderOfBill = (_) => (orderId: 'order', acceptedCents: accepted, acceptedGrossCents: null, currency: 'EUR');
       }
       await business.open(tester, Entrance.page);
       await tester.tap(approveButton);
