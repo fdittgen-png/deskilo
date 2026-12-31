@@ -88,6 +88,10 @@ begin
            where l.id = v_line;
         end if;
       end if;
+      -- a price with VAT under a rate the line does not have, that no price a piece before VAT comes to: the seller is told, and says one
+      if x.sale ? 'price_with_vat' and not (select public.interworkspace_same_price(x.sale, public.interworkspace_line_price(l, x.sale ->> 'quantity')) from public.purchase_order_lines l where l.id = v_line) then
+        raise exception 'the line cannot come to the amount of the seller' using errcode = 'check_violation';
+      end if;
       v_matches := v_matches || jsonb_build_object(x.sale ->> 'id', v_line);
     end loop;
     update public.purchase_orders o set expected_on = (p_terms ->> 'wanted_on')::date, revision = o.revision + 1,

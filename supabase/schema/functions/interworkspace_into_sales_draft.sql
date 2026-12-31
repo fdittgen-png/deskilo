@@ -33,7 +33,7 @@ begin
   -- a confirmed line without a price in whole cents has no terms to compare: its words and its id still tell it
   v_now := coalesce(v_now, jsonb_build_object('lines', (select jsonb_agg(e || jsonb_build_object('id', e -> 'line_id')) from jsonb_array_elements(v_rev.lines) e)));
   select jsonb_agg(case when own.e is null then public.interworkspace_sales_line(v_sale.workspace_id, v_sale.subject_member_id, w.e)
-      when not another.variant and public.interworkspace_same_text(x.sale, w.e) and (w.e ->> 'unit_price_cents' is null or public.interworkspace_same_price(w.e, x.sale))
+      when not another.variant and public.interworkspace_same_text(x.sale, w.e) and (w.e ->> 'unit_price_cents' is null or public.interworkspace_same_price(w.e, x.sale || jsonb_build_object('quantity', w.e -> 'quantity')))
         then own.e || jsonb_build_object('quantity', w.e -> 'quantity')
       -- the price is chosen by the rate the line keeps, not by the one of the item
       else (select m.line || public.interworkspace_sales_price(v_sale.workspace_id, v_sale.subject_member_id, m.line, w.e) from (select public.interworkspace_sales_line(v_sale.workspace_id, v_sale.subject_member_id, w.e)

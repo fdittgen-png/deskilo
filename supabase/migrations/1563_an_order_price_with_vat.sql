@@ -14,8 +14,8 @@
 --     rounds the tax of each line makes no difference then.
 --   * A linked business is told the price before VAT, in whole cents, as every server reads it, and beside it the price as typed with its rate
 --     ("price_with_vat"). A server that knows the word gives its order that price where its own VAT rate is the same; else, and on a server of
---     before, the order has the price before VAT. The two orders are equal as long as the price before VAT is, so the cent that a rounded
---     price a piece can add holds up nobody. A price with VAT of the seller comes to the buyer the same way.
+--     before, the order has the price before VAT. Two orders agree when their lines come to the same amount: the cent of one rounding
+--     holds up nobody, a larger difference is a change that somebody confirms. A price with VAT of the seller comes to the buyer the same way.
 
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
 returns text language plpgsql as $f$
@@ -86,9 +86,13 @@ returns numeric language sql immutable set search_path to '' as $function$
 $function$;
 create function public.interworkspace_same_price(p_a jsonb, p_b jsonb)
 returns boolean language sql immutable set search_path to '' as $function$
-  -- the price before VAT is the same, and where both say one with VAT, that too; a side that says none has nothing against it
+  -- the price before VAT is the same, and where both say one with VAT, that too. Where only one says it, the lines come to the same amount
+  -- before VAT, but for the cent of one rounding: over many pieces the rounded price a piece is another amount
   select p_a ->> 'unit_price_cents' is not distinct from p_b ->> 'unit_price_cents'
-     and coalesce(p_a -> 'price_with_vat' = p_b -> 'price_with_vat', true)
+     and case when p_a -> 'price_with_vat' is null and p_b -> 'price_with_vat' is null then true
+              when p_a -> 'price_with_vat' is null or p_b -> 'price_with_vat' is null
+                then coalesce(abs(public.interworkspace_line_net(p_a) - public.interworkspace_line_net(p_b)) <= 1, false)
+              else p_a -> 'price_with_vat' = p_b -> 'price_with_vat' end
 $function$;
 create function public.interworkspace_price_with_vat(p_line jsonb, p_said jsonb)
 returns jsonb language sql immutable set search_path to '' as $function$
@@ -119,13 +123,18 @@ returns uuid language sql stable security definer set search_path to '' as $func
    where r.workspace_id = p_workspace_id and r.active and r.percent = (p_line #>> '{price_with_vat,percent}')::numeric
    order by s.id is null, r.is_default desc, r.id limit 1
 $function$;
+create function public.interworkspace_line_price(l public.purchase_order_lines, p_quantity text)
+returns jsonb language sql immutable set search_path to '' as $function$
+  -- the price of a line of the buyer as the terms say it, at this quantity
+  select jsonb_strip_nulls(jsonb_build_object('quantity', p_quantity, 'unit_price_cents', (public.purchase_order_line_amounts(l, 1)).net,
+    'price_with_vat', case when l.price_gross then jsonb_build_object('cents', l.unit_price_cents, 'percent', trim_scale(l.vat_rate_percent)::text) end))
+$function$;
 create function public.interworkspace_purchase_price(l public.purchase_order_lines, p_sale jsonb, out cents bigint, out gross boolean)
 language sql immutable set search_path to '' as $function$
   -- the price a line of the buyer has after the seller's: its own while the two are the same, else the seller's, with VAT where the rate is the line's
   select case when x.same then l.unit_price_cents when x.gross then (p_sale #>> '{price_with_vat,cents}')::bigint else (p_sale ->> 'unit_price_cents')::bigint end,
          case when x.same then l.price_gross else x.gross end
-    from (select public.interworkspace_same_price(p_sale, jsonb_strip_nulls(jsonb_build_object('unit_price_cents', (public.purchase_order_line_amounts(l, 1)).net,
-                   'price_with_vat', case when l.price_gross then jsonb_build_object('cents', l.unit_price_cents, 'percent', trim_scale(l.vat_rate_percent)::text) end))) as same,
+    from (select public.interworkspace_same_price(p_sale, public.interworkspace_line_price(l, p_sale ->> 'quantity')) as same,
                  coalesce((p_sale #>> '{price_with_vat,percent}')::numeric = l.vat_rate_percent, false) as gross) x
 $function$;
 revoke execute on function public.interworkspace_line_net(jsonb) from public, anon, authenticated;
@@ -133,9 +142,10 @@ revoke execute on function public.interworkspace_same_price(jsonb, jsonb) from p
 revoke execute on function public.interworkspace_price_with_vat(jsonb, jsonb) from public, anon, authenticated;
 revoke execute on function public.interworkspace_sales_price(uuid, uuid, jsonb, jsonb) from public, anon, authenticated;
 revoke execute on function public.interworkspace_buyer_rate(uuid, uuid, jsonb) from public, anon, authenticated;
+revoke execute on function public.interworkspace_line_price(public.purchase_order_lines, text) from public, anon, authenticated;
 revoke execute on function public.interworkspace_purchase_price(public.purchase_order_lines, jsonb) from public, anon, authenticated;
 
--- restates 1437: 14 of 105 lines change
+-- restates 1437: 19 of 113 lines change
 CREATE OR REPLACE FUNCTION public.interworkspace_into_purchase_order(p_order interworkspace_orders, p_change_id uuid, p_terms jsonb, p_by uuid, p_request_id uuid, OUT refusal text, OUT detail jsonb)
  RETURNS record
  LANGUAGE plpgsql
@@ -223,6 +233,10 @@ begin
               vat_rate_percent = case when k.gross_rate is null then coalesce(k.percent, l.vat_rate_percent) else (x.sale #>> '{price_with_vat,percent}')::numeric end
            where l.id = v_line;
         end if;
+      end if;
+      -- a price with VAT under a rate the line does not have, that no price a piece before VAT comes to: the seller is told, and says one
+      if x.sale ? 'price_with_vat' and not (select public.interworkspace_same_price(x.sale, public.interworkspace_line_price(l, x.sale ->> 'quantity')) from public.purchase_order_lines l where l.id = v_line) then
+        raise exception 'the line cannot come to the amount of the seller' using errcode = 'check_violation';
       end if;
       v_matches := v_matches || jsonb_build_object(x.sale ->> 'id', v_line);
     end loop;
@@ -344,7 +358,7 @@ $n$),
     $a$w.e ->> 'unit_price_cents' = x.sale ->> 'unit_price_cents')
         then own.e || jsonb_build_object('quantity', w.e -> 'quantity')
       else public.interworkspace_sales_line($a$,
-    $n$public.interworkspace_same_price(w.e, x.sale))
+    $n$public.interworkspace_same_price(w.e, x.sale || jsonb_build_object('quantity', w.e -> 'quantity')))
         then own.e || jsonb_build_object('quantity', w.e -> 'quantity')
       -- the price is chosen by the rate the line keeps, not by the one of the item
       else (select m.line || public.interworkspace_sales_price(v_sale.workspace_id, v_sale.subject_member_id, m.line, w.e) from (select public.interworkspace_sales_line($n$),
@@ -364,7 +378,7 @@ $n$);
   execute pg_temp.anchor_replace(pg_get_functiondef('public.remote_order_draft_same(remote_orders,customer_order_revisions)'::regprocedure),
     $a$(d ->> 'unit_price')::numeric = (t ->> 'unit_price_cents')::numeric / 100
              and coalesce(d ->> 'basis', 'net') = 'net'$a$,
-    $n$case when coalesce(d ->> 'basis', 'net') = 'net' then (d ->> 'unit_price')::numeric = (t ->> 'unit_price_cents')::numeric / 100
+    $n$case when coalesce(d ->> 'basis', 'net') = 'net' then public.interworkspace_same_price(t, jsonb_build_object('quantity', t ->> 'quantity', 'unit_price_cents', trim_scale((d ->> 'unit_price')::numeric * 100)::text))
                   -- a price with VAT is the one that was sent, under the rate it was sent with
                   else (select p.price ->> 'basis' = d ->> 'basis' and (p.price ->> 'unit_price')::numeric = (d ->> 'unit_price')::numeric from public.remote_business_links l
                          cross join lateral public.interworkspace_sales_price(o.workspace_id, l.member_id, d, t) p(price) where l.link_id = o.link_id) end$n$);
@@ -379,10 +393,11 @@ $n$);
   execute pg_temp.anchor_replace(pg_get_functiondef('public.interworkspace_accept(interworkspace_orders,uuid,integer,uuid,boolean)'::regprocedure),
     $a$    if (select sum(round(l.quantity * l.unit_price_cents)) from public.purchase_order_lines l where l.order_id = v_made)
        is distinct from (p_row.payload ->> 'net_cents')::numeric then$a$,
-    $n$    -- a buyer without the seller's rate has the price before VAT a piece, whose lines may come to another cent
+    $n$    -- a buyer without the seller's rate has the price before VAT a piece, as long as its lines come to the same amount but for a cent
     if coalesce((select sum((public.purchase_order_line_amounts(l, l.quantity)).net) from public.purchase_order_lines l where l.order_id = v_made)
-         not in ((p_row.payload ->> 'net_cents')::numeric, (select sum(case when public.interworkspace_buyer_rate(v_mine, null, e) is null then public.interworkspace_line_net(e - 'price_with_vat')
-                    else public.interworkspace_line_net(e) end) from jsonb_array_elements(p_row.payload -> 'lines') e)), true) then$n$);
+         not in ((p_row.payload ->> 'net_cents')::numeric, (select sum(public.interworkspace_line_net(case when public.interworkspace_buyer_rate(v_mine, null, e) is null then e - 'price_with_vat' else e end))
+                   from jsonb_array_elements(p_row.payload -> 'lines') e)), true)
+       or exists (select 1 from jsonb_array_elements(p_row.payload -> 'lines') e where public.interworkspace_buyer_rate(v_mine, null, e) is null and not public.interworkspace_same_price(e, e - 'price_with_vat')) then$n$);
   execute pg_temp.anchor_replace(pg_temp.anchor_replace(pg_get_functiondef('public.interworkspace_weigh(interworkspace_orders,text,jsonb,jsonb)'::regprocedure),
     $a$,several_codes,code_of_item}'$a$,
     $n$,several_codes,code_of_item,price_with_vat}'$n$),

@@ -45,10 +45,11 @@ begin
     if p_row.origin = 'quote' then
       update public.purchase_orders set state = 'sent', sent_at = public.business_now(p_row.buyer_workspace_id), sent_via = 'linked', revision = revision + 1 where id = v_made;
     end if;
-    -- a buyer without the seller's rate has the price before VAT a piece, whose lines may come to another cent
+    -- a buyer without the seller's rate has the price before VAT a piece, as long as its lines come to the same amount but for a cent
     if coalesce((select sum((public.purchase_order_line_amounts(l, l.quantity)).net) from public.purchase_order_lines l where l.order_id = v_made)
-         not in ((p_row.payload ->> 'net_cents')::numeric, (select sum(case when public.interworkspace_buyer_rate(v_mine, null, e) is null then public.interworkspace_line_net(e - 'price_with_vat')
-                    else public.interworkspace_line_net(e) end) from jsonb_array_elements(p_row.payload -> 'lines') e)), true) then
+         not in ((p_row.payload ->> 'net_cents')::numeric, (select sum(public.interworkspace_line_net(case when public.interworkspace_buyer_rate(v_mine, null, e) is null then e - 'price_with_vat' else e end))
+                   from jsonb_array_elements(p_row.payload -> 'lines') e)), true)
+       or exists (select 1 from jsonb_array_elements(p_row.payload -> 'lines') e where public.interworkspace_buyer_rate(v_mine, null, e) is null and not public.interworkspace_same_price(e, e - 'price_with_vat')) then
       raise exception 'the order does not give the total of the terms' using errcode = 'DKQ19', detail = 'document';
     end if;
   end if;

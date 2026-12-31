@@ -2,7 +2,7 @@
 -- 1563: an order whose price has the VAT in it goes from one server to another. Beside the price before VAT, which every server reads, it says the
 -- price as it was typed; the seller's draft has that price where its VAT rate is the same.
 begin;
-select plan(15);
+select plan(17);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8492-%s', lpad(n::text, 12, '0'))::uuid
@@ -159,6 +159,10 @@ select is(pg_temp.confirmed(306), 'confirmed', 'and is confirmed');
 do $do$ begin perform pg_temp.place(307, 8, jsonb_build_array(pg_temp.gross('ONE')));
   update public.customer_order_revisions r set lines = jsonb_set(r.lines, '{0,vat_rate_id}', to_jsonb(pg_temp.u(70)::text)) where r.order_id = pg_temp.sale(307); end $do$;
 select is(left(pg_temp.confirmed(307), 9), 'ERR DKR21', 'a draft with another rate under the price with VAT is not the order as it was sent');
+do $do$ begin perform pg_temp.place(308, 9, jsonb_build_array(pg_temp.gross('ONE', '{"cents": 2, "percent": "7"}', '{"unit_price_cents": 2, "quantity": "1000"}'))); end $do$;
+select is(pg_temp.draft(308) || ' ' || left(pg_temp.confirmed(308), 9), '1000 0.02 net ERR DKR21', 'over many pieces the price before VAT is another amount, and nobody confirms it by the way');
+do $do$ begin update public.customer_order_revisions r set lines = jsonb_set(jsonb_set(r.lines, '{0,vat_rate_id}', to_jsonb(pg_temp.u(70)::text)), '{0,basis}', '"gross"') where r.order_id = pg_temp.sale(308); end $do$;
+select is(pg_temp.confirmed(308), 'confirmed', 'with the rate and the price as they were sent it is confirmed');
 
 select * from finish();
 rollback;
