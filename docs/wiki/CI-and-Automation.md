@@ -175,7 +175,7 @@ The work runs as five parallel jobs, each on a replayed stack of its own: the di
 | Payments | The actual payment handler admits the member's intent and refuses unauthorized callers |
 | Payment settlement | Stripe, PayPal, Mollie, and Wero handlers exercise signatures, identity/amount checks, retries, duplicate or concurrent delivery, and reconciliation |
 | MCP token containment | A delegated token is constrained to the MCP facade through real PostgREST; native sessions retain their own behavior |
-| Restore drill | Seed, dump, restore into a fresh database, compare counts, reconcile, and count the rows that belong to a record of another business |
+| Restore drill | Seed, make a backup and bring it into a new installation with `scripts/backup.py`, compare every table, reconcile, and count the rows that belong to a record of another business |
 | MCP races | Concurrent booking, void, subscription, and member decisions preserve their idempotency and authorization rules |
 | Posted documents | Every write tried on the posted rows the pgTAP suite makes: the owner and a delegated token change nothing; what the server's role can still change is listed with its reason (`scripts/posted_documents_check.sh`) |
 | Instance lifecycle | Empty installation, interruption/resume, upgrade, foreign-table refusal, migration markers, and doctor isolation |

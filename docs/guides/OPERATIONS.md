@@ -39,92 +39,168 @@ pgTAP suite, so the doctor asks them of the live project instead.
 
 ## Backup
 
-**What Supabase does for you.** Every paid project takes a daily physical backup with point-in-time recovery on the
-higher plans. Check which you have — on the free plan there is **no** automatic backup, and the rest of this section is
-not optional.
+**What we aim at: at most one day of data is lost, and the server works again within one working day.** This is a target for the
+shared server, not a promise to a customer. So the last backup is never older than a day. The invoices in it are accounting records
+that the law wants kept (see `PRIVACY.md`): a lost month is a legal problem, not only a nuisance.
 
-**What to take yourself.** A logical dump is the one that survives the project being deleted, the plan lapsing, or a
-decision to move host:
+1. **The operator's console first.** It is a program of its own, beside this repository. It makes a complete and encrypted backup
+   every day. Look every day whether the last one is from today or yesterday: do not wait for a message that it stopped.
+2. **The script second**, below: when you have no console, when the console did not run, and before a step you do not trust.
+3. **The copies of Supabase help only inside the project.** A paid plan keeps one a day for some days, the free plan keeps none.
+   They are deleted together with the project, and the files are in none of them.
 
-```bash
-# The whole thing: schema, data, roles.
-supabase db dump --db-url "$DB_URL" --file deskilo-$(date +%F).sql
+### By hand
 
-# Data only, if you already keep the schema in git (you do — supabase/migrations).
-supabase db dump --db-url "$DB_URL" --data-only --file deskilo-data-$(date +%F).sql
-```
-
-Storage objects are **not** in a database dump. They live in four buckets: pictures of people, floor plans with other
-pictures and report designs, bank statements, and invoices as they were issued. Copy them separately:
+`scripts/backup.py` writes the whole installation to a folder and brings such a folder into a new installation. You need a checkout
+of this repository, Python 3, `psql` and the Supabase CLI. You also need `pg_dump`, not older than the database, which is Postgres
+17. When yours is older or missing, the script takes the one in the database image of the Supabase CLI: then Docker has to run.
 
 ```bash
-supabase storage cp -r ss://avatars ./backup/avatars
-supabase storage cp -r ss://floor-plans ./backup/floor-plans
-supabase storage cp -r ss://bank-statements ./backup/bank-statements
-supabase storage cp -r ss://invoice-originals ./backup/invoice-originals
+# The address of the database, in the environment only: dashboard, Connect, "Session pooler", with the password of the database in it.
+read -rs BACKUP_DATABASE_URL && export BACKUP_DATABASE_URL
+mkdir -p ~/backups
+python3 -B scripts/backup.py out ~/backups/2026-12-31
+# The files, into the same folder. The token is a personal access token of your account at Supabase.
+read -rs SUPABASE_ACCESS_TOKEN && export SUPABASE_ACCESS_TOKEN
+mkdir ~/backups/2026-12-31/files
+supabase storage cp --experimental -r --project-ref PROJECT-REF ss:///avatars ~/backups/2026-12-31/files
+supabase storage cp --experimental -r --project-ref PROJECT-REF ss:///floor-plans ~/backups/2026-12-31/files
+supabase storage cp --experimental -r --project-ref PROJECT-REF ss:///bank-statements ~/backups/2026-12-31/files
+supabase storage cp --experimental -r --project-ref PROJECT-REF ss:///invoice-originals ~/backups/2026-12-31/files
+find ~/backups/2026-12-31/files -type f | wc -l
 ```
 
-**Keep the dump somewhere the project cannot take with it.** A backup in the same account as the thing it backs up is a
-copy, not a backup.
+- **The address**: the "Session pooler" ends in port 5432 and works from everywhere. The direct connection often needs IPv6. The
+  "Transaction pooler", port 6543, does not work here. A sign such as `@`, `/` or `#` in the password is written as `%40`, `%2F` or
+  `%23`. Put `?sslmode=require` at the end.
+- **Exit 0: the backup is whole.** The script counts every table in the database and again in the file. 1: a table differs or
+  something does not fit, and the lines say what. 2: it could not do it. After 1 and 2 there is no folder, because half a backup is
+  none.
+- It changes nothing in the database, and people work on meanwhile. What they save after its first second is in the next backup.
+- **The files**: `out` says how many files each bucket holds. The last command counts what arrived: the same number, or a few more
+  when somebody added one meanwhile. Write the three slashes after `ss:`. With two, the name of the bucket counts for nothing.
+- `manifest.json` says when the backup was made, of which version, and how many rows each table has. Note the release of your server
+  beside it: the way back needs a checkout of that version.
+- **The folder holds personal data in plain text**: names, addresses, bookings, invoices, bank statements, the scrambled passwords
+  of the accounts, and the keys with which the businesses reach their payment providers. Only your user can read it, and only the
+  person who runs the server may. Never put it into a mail, a chat, a repository or a shared drive.
+- **Pack it at once** with [age](https://age-encryption.org) for a key of your own (you install it yourself), and delete the folder:
+  `tar -c -C ~/backups 2026-12-31 | age -r <your public key> > 2026-12-31.tar.age`, then `rm -r ~/backups/2026-12-31`. Keep the
+  private key of age somewhere else than the backups. Without it nobody opens them, you neither.
+- **Keep it where the server cannot take it along**: not in the account at Supabase, and not only on the computer you work with.
+- Delete backups you no longer need. A person whose data was erased is still in an old one.
 
-**How often.** The invoices are accounting records with a statutory retention (see `PRIVACY.md`), so treat a lost month
-as a legal problem and not merely an inconvenience. Daily is the floor.
+**If you made backups by an older text of this page, look into the file now.** Its first command wrote the tables without a single
+row. This line counts the places where rows begin: `grep -cE '^(COPY|INSERT INTO) ' FILE`. **0 means: the file holds no data and is
+no backup.** Make a new one today. The script refuses such a file and says so.
+
+### What is in it, and what is not
+
+| | In the backup | On the way back |
+|---|---|---|
+| Rows of every business: members, bookings, invoices, the ledger, stock, settings, Events, keys of the payment providers | yes, `out` | brought back by `in` |
+| Accounts: the e-mail address, the password (scrambled), the profile | yes, `out` | brought back by `in`: people sign in with the password they have |
+| Files of the four buckets `avatars`, `floor-plans`, `bank-statements`, `invoice-originals` | yes, the four copy commands | brought back by the four copy commands |
+| Tables, functions of the database, rights, triggers on the accounts and rules on the files | no | made again by the migrations: `create` runs them |
+| Server functions (Edge Functions) and their address | no | made again: `create` delivers them from the checkout |
+| Jobs | no | made again by the migrations ([The jobs of the installation](#the-jobs-of-the-installation)) |
+| The address of the server, where it stands elsewhere: the apps, tablets and till boards, the notices of Stripe and PayPal, calendars people subscribed to | no | a person sets the new address, or pairs the device again |
+| Secrets of the server functions, and their second place in the Vault | no | set anew by the person who runs the server |
+| Secrets of the businesses in the Vault: accounting system, e-invoicing, e-mail sending, TSE, businesses on other servers | no | set anew by the owner of the business. The app may still show them as set |
+| The key that signs the journal of the tills | no | made anew after the line under "Restore". The signatures it gave stay valid |
+| Sign-in settings: addresses, e-mail server, texts of the e-mails | no | the addresses by `auth`, the rest by a person in the dashboard |
+| Sessions and second factors | no, on purpose | everybody signs in again, and sets the second factor up again |
+| What belongs to the installation itself: its identity, its administrators and the list of their decisions, the MCP settings, connected assistants | no, on purpose | the new installation has its own. A person names the administrators, and each person allows their assistant again |
 
 ## Restore
 
-Into a **new** project, always. Restoring over a live one turns a recoverable problem into two.
+Into a **new** project, always. Restoring over a live one turns a recoverable problem into two. Work in a checkout of **the version
+of the backup**: `manifest.json` names it under `schema`, and it is the number of the last file in `supabase/migrations`. The script
+refuses every other version. Update the server afterwards, when everything works.
 
 ```bash
-dart run tool/instance.dart create --token "$SUPABASE_ACCESS_TOKEN" \
-  --org <org> --name deskilo-restore
-psql "$NEW_DB_URL" -v ON_ERROR_STOP=1 -f deskilo-<date>.sql
-supabase storage cp -r ./backup/avatars ss://avatars
-supabase storage cp -r ./backup/floor-plans ss://floor-plans
-supabase storage cp -r ./backup/bank-statements ss://bank-statements
-supabase storage cp -r ./backup/invoice-originals ss://invoice-originals
-dart run tool/instance.dart auth --token "$SUPABASE_ACCESS_TOKEN" --ref <new ref>
-dart run tool/instance.dart doctor --token "$SUPABASE_ACCESS_TOKEN" --ref <new ref>
+read -rs SUPABASE_ACCESS_TOKEN && export SUPABASE_ACCESS_TOKEN
+# Prints the password of the new database: keep it. The last lines name the new project.
+dart run tool/instance.dart create --org ORG-ID --name deskilo-restore
+# Stop its jobs now: 1 below. Then the address of the NEW database.
+read -rs BACKUP_DATABASE_URL && export BACKUP_DATABASE_URL
+python3 -B scripts/backup.py in ~/backups/2026-12-31
+supabase storage cp --experimental -r --project-ref NEW-REF ~/backups/2026-12-31/files/avatars ss:///
+supabase storage cp --experimental -r --project-ref NEW-REF ~/backups/2026-12-31/files/floor-plans ss:///
+supabase storage cp --experimental -r --project-ref NEW-REF ~/backups/2026-12-31/files/bank-statements ss:///
+supabase storage cp --experimental -r --project-ref NEW-REF ~/backups/2026-12-31/files/invoice-originals ss:///
+dart run tool/instance.dart auth --ref NEW-REF
+dart run tool/instance.dart doctor --ref NEW-REF
 ```
 
-The `auth` step is not optional and is the one people forget: a project created from a dump carries Supabase's default
-Site URL, `http://localhost:3000`, and every confirmation mail it sends then points at a server nobody runs. That is
-#1050, and it cost three people their sign-up before #1075 built the doctor that catches it.
+1. **Before `in`, stop the jobs** with this line in the **SQL Editor** of the new project. With the rows they would begin to work at
+   once, and send and invoice what the old server has done already:
 
-Then point the app at the new project and check somebody can sign in before you tell anybody it is fixed.
+   ```sql
+   select cron.alter_job(jobid, active := false) from cron.job where jobname like 'deskilo-%';
+   ```
 
-**This procedure is executed whenever a change touches the database.** It used to be a procedure nobody had ever run —
-written down, plausible, and unproven, which is the state every backup is in until the first restore. The `quality ·
-database` job now runs `scripts/restore_check.sh`; a change that does not touch the database stands that job down, and
-the drill with it. The drill seeds `supabase/restore/seed.sql` — two workspaces, a floor plan in each, bookings across
-two months, an invoice with the ledger row and the match that settle it, an item with its movements, a purchase order
-with its receipt and bill, a delivery and a closed till day — dumps the database, restores it into a fresh one, and then
-makes the copy prove itself: equal row counts per table, `reconcile_workspace()` clean for both workspaces, every stock
-balance equal to the sum of its movements, and no record that belongs to a record of the other workspace
-(`scripts/links_of_a_business.py`). Then it damages the copy on purpose — deletes a row, breaks a match, changes a
-movement, gives a reservation a seat of the other workspace — and requires all four to be caught, because a drill that
-has only ever passed cannot be told apart from one that does not look. Its last line states the seconds and bytes of the
-dump, the load and the check: they are those of the small seed on a CI machine, not of your database. What CI cannot
-rehearse is the part above that touches a real project — storage and the `auth` step — so read those twice on the day
-(#1310).
+2. **Nobody signs up before `in`.** The script writes only into an installation without a business and without an account. It writes
+   everything in one go or nothing, and keeps it only when every table has the rows of the backup. Exit 0: it is in. 1: no, and the
+   lines say why. 2: it could not do it. After 1 and 2 nothing was written, and you can call it again. If the connection breaks at
+   the very end, the script cannot know: then it asks you to call it again, and that call says whether the businesses are there.
+3. **The files**: their folders keep their names, so the three slashes at the end stay without the name of a bucket.
+4. **`auth` is not optional**, and it is the step people forget. A project carries Supabase's own Site URL, `http://localhost:3000`,
+   until somebody sets it, and every confirmation e-mail then points at a server nobody runs. If your app has an address of its own,
+   add `--site-url https://...`.
+5. **Set the secrets anew**: those of the functions and the Vault ("The jobs of the installation" has the list), the server for the
+   e-mails, and the first administrator (`dart run tool/instance.dart db-admins`).
+6. **The key of the till journal** is made anew by its job after this line in the SQL Editor:
+
+   ```sql
+   update public.counter_journal_keys set retired_at = now() where retired_at is null;
+   ```
+
+7. Compare the money: "A workspace's data looks wrong" in the disaster runbook has the statement. No rows means that the books
+   agree.
+8. Do again what was ended after the backup, as the next section says. Then start the jobs again; the line stands under [The jobs of
+   the installation](#the-jobs-of-the-installation).
+9. Point the app at the new project, and check that somebody can sign in before you tell anybody that it works.
+
+**Try it before you need it**: once a year, and after every change of how you make backups. Bring your own last backup into a new
+project, note how long it took, and delete the project and the folder afterwards. Leave the jobs stopped and enter no secret there,
+so that nobody gets an e-mail from it.
+
+**A test does the same with the same script.** The `quality · database` job runs `scripts/restore_check.sh` whenever a change
+touches the database; a change that does not touch it stands that job down, and the drill with it. The drill seeds
+`supabase/restore/seed.sql`: two workspaces, a floor plan in each, bookings across two months, an invoice with the ledger row and
+the match that settle it, an item with its movements, a purchase order with its receipt and bill, a delivery and a closed till day.
+It calls `out`, then `in` with a new installation made by the migrations, and the copy has to prove itself: a backup of the copy is
+the backup it came from, line for line, `reconcile_workspace()` says the same before and after, every stock balance is the sum of
+its movements, no record belongs to a record of the other workspace (`scripts/links_of_a_business.py`), a new account gets its
+profile, and a stranger gets no file. A file without rows, a backup of another version and an installation that is not whole have to
+be refused. Then the drill damages the copy on purpose: it deletes a row, breaks a match, changes a movement and gives a reservation
+a seat of the other workspace. All four have to be caught, because a drill that has only ever passed cannot be told apart from one
+that does not look. Its last line states the seconds and bytes: they are those of the small seed on a CI machine, not of your
+database. What CI cannot rehearse is what touches a real project: the files and the `auth` step. Read those twice on the day.
 
 ### What a restore does not undo
 
-The copy is the business as it was at the moment of the backup. Whatever was **ended** after that moment is alive again
-in it:
+The copy is the business as it was at the moment of the backup. **What came after it is missing**: bookings, payments, invoices. The
+copy would give the number of an invoice that was sent after the backup a second time. So before anybody invoices, the owner
+compares the last invoice they sent with **Next number** under **Number sequences**. When that number is used already, they choose
+another prefix or suffix there and ask their tax adviser what else has to be done.
+
+Whatever was **ended** after that moment is alive again in it:
 
 - a right or a role taken back, a member who left, an administrator removed;
 - a record disposed of or anonymised;
-- a connection ended: an assistant, a linked installation, a provider key
-  that was replaced;
+- a connection to another business that was ended, a key of a payment provider that was replaced;
+- a password that somebody changed: the older one is good again;
 - **a business that left this server**: the copy has it as it was before, awake, while it works on its new server. Run
   `python3 -B scripts/business_move.py left` against the copy before anybody signs in. It compares the copy with your own file
   `~/.deskilo/businesses-that-left.json` and names each business you have to put to rest at once.
 
-Two lists say what that was. `database_authority_audit` holds the decisions about the installation: its administrators,
-its keys, its connections. The activity log of each workspace (the **Events** tab, table `events`) holds what was
-decided inside the business. Read both in the **old** project, or in a later export of it, from the time of the backup
-on: the lists inside the copy stop at the backup, like everything else in it. If neither can be read, ask the owner of
-each business what was ended since then.
+Two lists say what that was. `database_authority_audit` holds the decisions about the installation: its administrators, its keys, its
+connections. It belongs to the installation and is in no backup. The activity log of each workspace (the **Events** tab, table
+`events`) holds what was decided inside the business; in the copy it stops at the backup, like everything else in it. So read both in
+the **old** project, from the time of the backup on. If it cannot be read any more, ask the owner of each business what was ended since
+then.
 
 The person who runs the installation makes the list; the owner of each business confirms the part that concerns their
 business. **Access opens only after every line has been done again** — right taken back, record disposed of, connection
@@ -132,7 +208,7 @@ ended. Until then the app keeps pointing at the old address and nobody signs in 
 it. Keep the list with the date of the restore.
 
 **Local application rehearsal (#1974).** `scripts/restore_check.sh --application` also exercises native Auth and private
-Storage against two fresh disposable local Supabase stacks. Supply distinct, nonexistent absolute directories with
+Storage, with the same `out` and `in` between two fresh disposable local Supabase stacks. Supply distinct, nonexistent absolute directories with
 `--source` and `--target`, acknowledge `--disposable`, and use `--apply` to execute (otherwise it only validates the
 plan). `--report` names a new file for the nonsecret result. Existing projects are refused; cleanup removes only the
 stacks created by this run.
@@ -339,7 +415,7 @@ So a rollback is one of three things, in order of preference:
 2. **Point-in-time recovery**, if the plan has it and the damage is
    recent and data-shaped rather than schema-shaped.
 3. **Restore into a new project** as above, and repoint the app. Anything
-   written since the dump is gone; know how much that is before you
+   written since the backup is gone; know how much that is before you
    start.
 
 **The app rolls back independently of the schema.** Every release is a
@@ -377,8 +453,8 @@ tags (#1312):
 
 Before upgrading a customer instance, read the tags of the migrations it is
 missing — `grep -h '^-- risk:' supabase/migrations/0NNN_*.sql` over the
-range after its `deskilo_schema_version()`. A `destructive` one means the
-dump in *Backup* above, taken and verified, before anything runs. The
+range after its `deskilo_schema_version()`. A `destructive` one means a
+backup as described above, taken and verified, before anything runs. The
 forward-fix rule still holds; the tag only tells you which upgrades need a
 backup you have actually restored once.
 
@@ -490,10 +566,14 @@ again unprompted — fix the cause, then tell them.
 
 **"A workspace's data looks wrong."** Do not start by writing SQL. Run
 the reconciliation first — it compares invoices, the ledger and the
-payments and names what disagrees:
+payments and names what disagrees. It answers only somebody who may see the finances, so in the
+**SQL Editor** ask it in the name of the owner:
 
 ```sql
-select * from public.reconcile_workspace('<workspace id>');
+with owner as materialized (
+  select workspace_id, set_config('request.jwt.claims', json_build_object('sub', user_id, 'role', 'authenticated')::text, true)
+  from public.members where workspace_id = '<workspace id>' and is_owner and status = 'active' limit 1)
+select r.* from owner, public.reconcile_workspace(owner.workspace_id) r;
 ```
 
 No rows means the money agrees with itself and the problem is elsewhere.
@@ -504,7 +584,7 @@ accounting record survives most mistakes by construction. Reservations
 and plan objects can go; those come back from a restore.
 
 **"The project is gone."** Restore, above. This is the scenario your
-off-account dump exists for, and the only one you cannot improvise.
+own backup exists for, and the only one you cannot improvise.
 
 ## The recovery e-mail's language (#3812)
 

@@ -14,8 +14,7 @@ import time
 
 from runtime import CLI, Refused, Stack, command, private_file, validate_paths
 from verify import financial_snapshot, objects_from_zip, upload, verify_objects, negative_objects, expect_failure
-from authority import (configuration, dump_exclusions, identity, no_authority,
-                       restore_table_list, retained_target_identity)
+from authority import configuration, identity, no_authority, retained_target_identity
 from reporting import Timings, environment, public_json
 
 REPO = Path(__file__).resolve().parents[2]
@@ -23,6 +22,12 @@ SECRET_KEYS = ['ANON_KEY', 'SERVICE_ROLE_KEY', 'JWT_SECRET', 'SECRET_KEY',
                'S3_PROTOCOL_ACCESS_KEY_SECRET']
 DATABASE_TESTS = ['12_storage_tenancy.sql', '20_money_invariants.sql',
                   '22_reconciliation.sql', '23_domain_invariants.sql', '28_schema_version.sql']
+
+
+def backup(step, stack, folder):
+    # The commands of the operations guide, against one of the two stacks.
+    command(['python3', '-B', str(REPO / 'scripts/backup.py'), step, str(folder), '--psql',
+             ' '.join(stack.db + ['psql', '-U', 'postgres', '-d', 'postgres'])], timeout=600)
 
 
 def run(args):
@@ -128,12 +133,7 @@ def run(args):
                        "endpoint_url='https://source-recovery.invalid/mcp';")
             # Recover synthetic accounts and identities, never active sessions,
             # refresh tokens, MFA/OAuth configuration or external credentials.
-            dump = command(source.db + ['pg_dump', '-U', 'postgres', '-d', 'postgres',
-                '--data-only', '--disable-triggers', '--no-owner', '--no-privileges',
-                '--table=public.*', '--table=auth.users', '--table=auth.identities'] + dump_exclusions())
-            if not dump:
-                raise Refused('database_backup_empty')
-            private_file(artifacts / 'database.sql', dump)
+            backup('out', source, artifacts / 'backup')
             timings.finish(phase)
             source.close()
             phase = 'target_start'
@@ -146,10 +146,7 @@ def run(args):
             no_authority(target)
             target_configuration = configuration(target)
             phase = 'database_restore'
-            tables = restore_table_list(target)
-            target.sql('truncate ' + tables + ' cascade;')
-            command(target.db + ['psql', '-U', 'supabase_admin', '-d', 'postgres', '-q',
-                '--single-transaction', '-v', 'ON_ERROR_STOP=1'], data=dump)
+            backup('in', target, artifacts / 'backup')
             if financial_snapshot(target) != before:
                 raise Refused('financial_snapshot_mismatch')
             retained_target_identity(target, source_id, target_id, target_configuration)

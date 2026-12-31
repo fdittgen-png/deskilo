@@ -4,15 +4,26 @@ from fnmatch import fnmatchcase
 from runtime import Refused
 
 # These are authority/configuration, not the synthetic business fixture.
+# push_config is the address and the key of the installation's own functions:
+# the row of another one would send its calls there.
 EXCLUDED = ['installation_identity', 'identity_authority', 'identity_bindings',
             'identity_federation_clients',
             'database_administrators', 'database_authority_audit',
-            'platform_admins', 'platform_access_log', 'mcp_*', 'workspace_mcp_*']
+            'platform_admins', 'platform_access_log', 'push_config', 'mcp_*', 'workspace_mcp_*']
+# Accounts and how they sign in; never sessions, tokens or second factors.
+ACCOUNTS = ['auth.users', 'auth.identities']
 SETTINGS = ('mcp_limits', 'mcp_disclosure_maximum', 'mcp_installation_settings')
 
 
-def dump_exclusions():
-    return ['--exclude-table-data=public.' + name for name in EXCLUDED]
+def travels(name):
+    """Whether the rows of the public table [name] are in a backup."""
+    return not any(fnmatchcase(name, pattern) for pattern in EXCLUDED)
+
+
+def dump_selection():
+    """The arguments of pg_dump that choose exactly the rows of a backup."""
+    return (['--table=public.*'] + ['--table=' + name for name in ACCOUNTS]
+            + ['--exclude-table-data=public.' + name for name in EXCLUDED])
 
 
 def identity(stack):
@@ -23,17 +34,6 @@ def configuration(stack):
     return {table: stack.sql(f'select coalesce(jsonb_agg(to_jsonb(t) order by singleton), '
                             f"'[]'::jsonb) from public.\"{table}\" t;")
             for table in SETTINGS}
-
-
-def restore_table_list(stack):
-    # Restore and dump share the same exclusions: fresh target settings
-    # must neither be replaced by source settings nor erased by TRUNCATE.
-    tables = stack.sql("select tablename from pg_tables where schemaname='public' order by tablename;").splitlines()
-    if any(not name.replace('_', '').isalnum() for name in tables):
-        raise Refused('restore_catalog_invalid')
-    restored = [f'public."{name}"' for name in tables
-                if not any(fnmatchcase(name, pattern) for pattern in EXCLUDED)]
-    return ','.join(restored + ['auth.users', 'auth.identities'])
 
 
 def no_authority(stack):
