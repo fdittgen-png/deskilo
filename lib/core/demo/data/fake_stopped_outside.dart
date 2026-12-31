@@ -1,19 +1,25 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// What stopped outside in the Demo and in tests, by the server's rules. Nothing leaves the Demo, so a visit begins with none.
+// What stopped outside in the Demo and in tests, by the server's rules. Nothing leaves the Demo, so a visit begins with none but the
+// one invoice e-mail its outbox holds without an answer.
 import '../../../features/workspace/domain/stopped_outside.dart';
+import '../demo_space_ids.dart';
+import 'money/demo_outbox.dart';
 
 /// One thing on its way out: until [open] is false it waits, and [tries] says that it is still tried by itself.
 typedef OutsideFact = ({StoppedSource source, StoppedOutside row, bool open, bool tries});
 
 /// Holds what is on its way and answers as the server does.
 class FakeStoppedOutside implements StoppedOutsideRepository {
-  FakeStoppedOutside({required this.now, this.facts = const [], this.servers = const []});
+  FakeStoppedOutside({required this.now, this.facts = const [], this.servers = const [], this.mails});
 
   /// The real time.
   final DateTime Function() now;
   List<OutsideFact> facts;
   List<RefusedStatuses> servers;
+
+  /// The invoice e-mails of a business that nobody can confirm, where an outbox holds them.
+  final List<StoppedOutside> Function(String workspaceId)? mails;
 
   /// The servers the messages were sent to again, in order.
   final sentAgain = <String>[];
@@ -22,6 +28,7 @@ class FakeStoppedOutside implements StoppedOutsideRepository {
   Future<List<StoppedOutside>> of(String workspaceId, StoppedSource source) async => [
     for (final f in facts)
       if (f.source == source && f.open && !f.tries && _late(f)) f.row,
+    if (source == StoppedSource.invoiceMails) ...?mails?.call(workspaceId),
   ];
 
   /// Whether the answer of [f] is overdue; only a card payment and a signature are waited for.
@@ -42,4 +49,26 @@ class FakeStoppedOutside implements StoppedOutsideRepository {
     sentAgain.addAll([for (final s in go) s.id]);
     return (again: go.fold(0, (a, s) => a + s.count), late: of.where((s) => !s.again).fold(0, (a, s) => a + s.count));
   }
+}
+
+/// What stopped outside in the Demo: the invoice e-mails of [outbox] without an answer, in the first business. [changed] is told
+/// when the visitor has said whether one arrived.
+FakeStoppedOutside demoStoppedOutside(DemoOutbox outbox, void Function() changed) {
+  outbox.onDecided = changed;
+  return FakeStoppedOutside(
+    now: DateTime.now,
+    mails: (workspaceId) => [
+      if (workspaceId == demoFirstSpaceId)
+        for (final (:mail, :number, :minor, :currency) in outbox.unconfirmedInvoices)
+          StoppedOutside(
+            what: StoppedKind.invoice,
+            since: mail.at,
+            label: number,
+            minor: minor,
+            currency: currency,
+            target: mail.invoiceId,
+            id: mail.attemptId,
+          ),
+    ],
+  );
 }
