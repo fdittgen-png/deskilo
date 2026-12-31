@@ -52545,6 +52545,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String purchaseOrderPriceNet(String amount) {
+    return '$amount senza IVA';
+  }
+
+  @override
   String get purchaseOrderPrint => 'Stampa';
 
   @override
@@ -61702,7 +61707,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionPurchaseOrders =>
-      'comprare, acquisto, riordinare';
+      'comprare, acquisto, riordinare, prezzo con IVA';
 
   @override
   String get searchWordsFunctionRoleManagement => 'diritti, permessi, chi può';

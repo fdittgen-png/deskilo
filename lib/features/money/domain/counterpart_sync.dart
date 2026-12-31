@@ -120,6 +120,7 @@ CounterpartTerms counterpartOnOwnLines(CounterpartTerms terms) => CounterpartTer
         unitCode: l.unitCode,
         articleCode: l.articleCode,
         priced: l.priced,
+        priceWithVat: l.priceWithVat,
       ),
   ],
 );
@@ -132,7 +133,7 @@ CounterpartChange counterpartDifference(CounterpartTerms was, CounterpartTerms n
       a.description == b.description &&
       a.quantity == b.quantity &&
       a.unit == b.unit &&
-      (a.unitPriceCents == b.unitPriceCents || !a.priced || !b.priced);
+      (a.samePrice(b) || !a.priced || !b.priced);
   return (
     netCentsBefore: was.netCents,
     dates: was.wantedOn != now.wantedOn,

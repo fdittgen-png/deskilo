@@ -179,7 +179,7 @@
   "@searchWordsFunctionPremisesLease": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Premises lease\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionPurchaseOrders": "buy, reorder",
+  "searchWordsFunctionPurchaseOrders": "buy, reorder, price with VAT, gross price",
   "@searchWordsFunctionPurchaseOrders": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Order from suppliers\"; words a person would type, not a translation"
   },

@@ -119,7 +119,7 @@ select ok(pg_temp.err('a1', pg_temp.save('a1', gen_random_uuid(), 3,
   'a sent order is not edited');
 reset role;
 select throws_ok(format($q$update public.purchase_order_lines set quantity = 1 where order_id = %L$q$,
-    current_setting('t.o1')::jsonb ->> 'id'), 'P0001', 'the lines of a sent purchase order are frozen',
+    current_setting('t.o1')::jsonb ->> 'id'), 'DKG32', 'the lines of a sent purchase order are frozen',
   'its lines are frozen, whoever writes');
 set local role authenticated;
 

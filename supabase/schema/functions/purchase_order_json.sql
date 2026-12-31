@@ -17,7 +17,8 @@ AS $function$
     'accepted_cents', public.purchase_order_expected_cents(o.id),
     'lines', coalesce((select jsonb_agg(jsonb_build_object(
                'line_no', l.line_no, 'service_id', l.service_id, 'variant_id', l.variant_id, 'variant', public.stock_variant_label(l.variant_id), 'description', l.description,
-               'quantity', l.quantity, 'unit', l.unit, 'unit_price_cents', l.unit_price_cents,
+               'quantity', l.quantity, 'unit', l.unit, 'unit_price_cents', l.unit_price_cents, 'price_gross', l.price_gross,
+               'net_cents', (public.purchase_order_line_amounts(l, l.quantity)).net, 'gross_cents', (public.purchase_order_line_amounts(l, l.quantity)).gross,
                'vat_rate_percent', l.vat_rate_percent, 'received_quantity', l.received_quantity,
                'rejected_quantity', l.rejected_quantity, 'replaced_quantity', l.replaced_quantity, 'seller_ships_on', l.seller_ships_on,
                -- the name of the variant goes with the order: nothing is left to say in the text

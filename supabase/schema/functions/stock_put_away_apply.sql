@@ -238,7 +238,7 @@ begin
       'i', i, 'key', v_key, 'receipt_line_id', v_rl.id, 'order_line_id', v_ol.id, 'item_id', v_item.id,
       'variant_id', v_var, 'unit', v_eunit, 'entered', v_entered, 'entered_line', v_el, 'inv', v_inv, 'num', v_fac.num, 'den', v_fac.den,
       'location_id', v_loc, 'line_text', coalesce(nullif(v_ol.description, ''), v_item.name),
-      'unit_price_cents', v_ol.unit_price_cents, 'units', e -> 'units'));
+      'unit_price_cents', v_ol.unit_price_cents, 'price_vat', case when v_ol.price_gross then v_ol.vat_rate_percent else 0 end, 'units', e -> 'units'));
   end loop;
 
   -- one new lot per group: its quantity and (for the order price) its cost
@@ -259,9 +259,10 @@ begin
       v_rate := case when v_order.currency <> v_wscur then (v_cost ->> 'source_rate')::numeric end;
       -- the line price is in the order currency's minor units: the cost is in the business's,
       -- by the rate between the currencies' major units and each one's own number of minor digits
-      v_total := round((select min((x ->> 'unit_price_cents')::numeric) from jsonb_array_elements(v_plan) x where x ->> 'key' = g.key)
-                       * v_gentered * coalesce(v_rate, 1)
-                       * power(10::numeric, public.currency_minor_digits(v_wscur) - public.currency_minor_digits(v_order.currency)));
+      -- goods are worth the amount before VAT: the VAT leaves a price that has it, in the one rounding at the end
+      v_total := round((select (x ->> 'unit_price_cents')::numeric * v_gentered * coalesce(v_rate, 1) * power(10::numeric, public.currency_minor_digits(v_wscur) - public.currency_minor_digits(v_order.currency)) * 100 / (100 + (x ->> 'price_vat')::numeric)
+                          from jsonb_array_elements(v_plan) x where x ->> 'key' = g.key
+                         order by (x ->> 'unit_price_cents')::numeric * 100 / (100 + (x ->> 'price_vat')::numeric) limit 1));
       v_cur := case when v_order.currency <> v_wscur then v_order.currency end;
       v_src := 'order_price';
     else

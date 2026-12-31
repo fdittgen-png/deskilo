@@ -21,6 +21,7 @@ import '../screens/money_view_data.dart';
 import 'line_unit_picker.dart';
 import 'master_data_pickers.dart';
 import 'purchase_order_form.dart';
+import 'purchase_order_price_vat.dart';
 import 'purchase_order_variant_field.dart';
 import 'service_sheet.dart';
 
@@ -120,12 +121,12 @@ class PurchaseOrderLineFields {
     },
   );
 
-  /// The price of one unit: before VAT where the line has a rate to pick, else what is paid.
+  /// The price of one unit: before VAT where the line has a rate to pick and its VAT is not in the price, else what is paid.
   Widget price(BuildContext context) => AppAmountField(
     key: ValueKey('purchase-order-price-$index'),
     controller: form.fields['price-$index'],
     fieldKey: 'price-$index',
-    label: asksVat ? context.l10n.purchaseOrderColumnPrice : context.l10n.purchaseOrderColumnPriceWithTax,
+    label: asksVat && !form.isGross(index) ? context.l10n.purchaseOrderColumnPrice : context.l10n.purchaseOrderColumnPriceWithTax,
     helper: switch (form.starts[index].elsewhere) {
       final other? => context.l10n.purchaseOrderPriceElsewhere(
         appFormatOf(context).moneyIn(other.currency).formatMinor(other.cents),
@@ -168,7 +169,7 @@ class PurchaseOrderLineFields {
           FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
-              format.moneyIn(form.currency).formatMinor(form.netOf(index, format.locale)),
+              format.moneyIn(form.currency).formatMinor(form.totalOf(index, format.locale)),
               key: ValueKey('purchase-order-total-$index'),
               style: texts.bodyLarge,
             ),
@@ -191,13 +192,15 @@ class PurchaseOrderLineFields {
           },
         );
 
-  /// What stands under the fields: what was last paid, whether the price is remembered, and the description.
+  /// What stands under the fields: whether the VAT is in the price, what was last paid, whether the price is remembered, and the
+  /// description.
   Widget notes(BuildContext context) {
     final named = form.itemIds[index] != null;
     final open = form.showsDescription(index);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        PurchaseOrderPriceVatSwitch(form: form, index: index, refresh: refresh),
         if (named)
           Wrap(
             spacing: AppSpacing.md,

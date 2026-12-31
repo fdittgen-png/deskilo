@@ -52452,6 +52452,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String purchaseOrderPriceNet(String amount) {
+    return '$amount sin IVA';
+  }
+
+  @override
   String get purchaseOrderPrint => 'Imprimir';
 
   @override
@@ -61594,7 +61599,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'feriado, puente, navidad, cerrado';
 
   @override
-  String get searchWordsFunctionPurchaseOrders => 'comprar, compra, reponer';
+  String get searchWordsFunctionPurchaseOrders =>
+      'comprar, compra, reponer, precio con IVA';
 
   @override
   String get searchWordsFunctionRoleManagement =>
