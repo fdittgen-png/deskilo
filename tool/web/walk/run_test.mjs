@@ -7,10 +7,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { amountText, appDriver, centsAfter, centsBefore, centsIn, controlOf, esc, fieldsOf, fileOf, serve, unseenOf, wordsOf } from '../app_driver.mjs';
-import { paidByTenth, SAYS, statementOf } from './french/bank.mjs';
-import { GOODS, orderOf } from './french/buying.mjs';
-import { issueSale, wordsOfLine } from './french/sales.mjs';
+import { amountText, appDriver, centsAfter, centsBefore, centsIn, controlOf, esc, fieldsOf, fileOf, rowsOf, serve, unseenOf, wordsOf } from '../app_driver.mjs';
+import { openingOf, paidBetween, paidByTenth, receivedBy, SAYS, statementOf } from './french/bank.mjs';
+import { orderedOf, orderOf, PRICE_CREDIT, stockOf } from './french/buying.mjs';
+import { CREDITS, creditOf, GOODS, issueSale, numberOf, wordsOfLine } from './french/sales.mjs';
 import { askedOf, countOf, heaviest, together } from './calls.mjs';
 import { assertLocal, endOf, failureReport, faultsOf, fixedWords, messageIn, stackOf, verdictOf, wordsFrom } from './guard.mjs';
 import { BANK, BILLS, LEFT, ONLINE, RESULTS, SALES, totalsOf, workOut } from './french_month.mjs';
@@ -859,11 +859,11 @@ await test('the first invoices of the French month are typed as in France, at th
   const compared = [];
   person.expectAmount = async (_, cents) => { compared.push(cents); };
   words = [t('systemDateBanner', { moment: '1 févr. 2027, 09:00', zone: 'Europe/Paris' }), 'Date : 1 févr. 2027'];
-  await issueSale(person, t, 'F3', 3);
+  await issueSale(person, t, 'F3');
   assert.equal(typed[t('standaloneInvoiceLinePrice')], '130,00');
   assert.deepEqual(compared, [13000, 2600, 15600, 15600]);
   words = [words[0], 'Date : 31 déc. 2026'];
-  await assert.rejects(issueSale(person, t, 'F3', 3), /expected 1 févr\., seen 31 déc\./);
+  await assert.rejects(issueSale(person, t, 'F3'), /expected 1 févr\., seen 31 déc\./);
 });
 
 await test('the French month on paper comes to its figures from its documents and its bank account', () => {
@@ -921,6 +921,69 @@ await test('an amount is looked for as the app writes it in the language of the 
   const said = t('invoicePagePartSettled', { settled: money(10000, 'fr'), open: money(18800, 'fr') });
   const label = fixedWords(t('invoicePagePartSettled'));
   assert.deepEqual([centsBefore(said, label, 'fr'), centsAfter(said, label, 'fr')], [10000, 18800]);
+});
+
+await test('goods are typed on an invoice of the French month as pieces of their item, at the price of the paper', async () => {
+  const [books, mugs] = SALES.F7.lines.map(wordsOfLine);
+  assert.deepEqual(books, { text: GOODS.book.name, goods: GOODS.book.name, quantity: '2', price: '20,00' });
+  assert.deepEqual([mugs.goods, mugs.quantity, mugs.price], [GOODS.mug.name, '3', '10,00']);
+  assert.equal(wordsOfLine(SALES.F9.lines[1]).goods, undefined); // the room is no goods
+  const t = inFrench();
+  t.day = '2027-02-11';
+  const { person, app, typed } = noting(() => ['Date : 11 févr. 2027']);
+  const chosen = [];
+  const listen = new Proxy(app, { get: (own, name) => (name === 'choose' ? async (_, what) => { chosen.push(what); } : own[name]) });
+  person.step = (_, act) => act(listen);
+  person.expectAmount = async () => {};
+  await issueSale(person, t, 'F7');
+  assert.deepEqual(chosen, ['Ana Morel', GOODS.book.name, GOODS.mug.name]); // an item brings its unit and its rate along
+  assert.equal(typed[t('standaloneInvoiceLinePrice')], '10,00');
+});
+
+await test('the papers of the French month are numbered in one row, credit notes along with invoices', () => {
+  assert.deepEqual(['F1', 'F7', 'F8', 'A1', 'A2', 'F9', 'A3', 'F10'].map(numberOf),
+    [1, 7, 8, 9, 10, 11, 12, 13].map((nth) => 'INV-2027-' + String(nth).padStart(4, '0')));
+});
+
+await test('what is credited in the French month comes to the credit notes of the paper', () => {
+  for (const [key, { of, quantity }] of Object.entries(CREDITS)) {
+    const [what, kind, rate, cents] = SALES[of].lines[0];
+    const part = Number(quantity.replace(',', '.')) / Number(wordsOfLine(SALES[of].lines[0]).quantity);
+    assert.deepEqual(totalsOf({ lines: [[what, kind, rate, -cents * part]] }), totalsOf(SALES[key]), key);
+  }
+  assert.deepEqual(creditOf('A1'), { net: 12000, vat: 2400, gross: 14400 });
+});
+
+await test('what the supplier takes back of the price comes to his credit note, though it is typed as a part of a book', () => {
+  const { gross } = totalsOf(BILLS.B3);
+  assert.equal(Math.round(gross * Number(PRICE_CREDIT.replace(',', '.')) / 5), -totalsOf(BILLS.B3c).gross);
+  assert.equal(orderedOf('B3'), 6330); // the order names 12.00, the bill 13.00
+  assert.equal(orderedOf('B1'), totalsOf(BILLS.B1).gross);
+});
+
+await test('two deliveries of the same goods are counted both, though their rows say the same', () => {
+  const row = (text, more) => ({ text, role: 'button', whole: true, x: 0, y: 0, width: 9, height: 9, ...more });
+  const book = GOODS.book.name + '\n10 pièces\n120,00\xa0€';
+  const all = [row(book), row(book, { y: 9 }), row(GOODS.mug.name + '\n7 pièces\n28,00\xa0€'), row(book, { whole: false }),
+    row('Livraison : ' + GOODS.book.name), row(GOODS.book.name, { role: '' })];
+  assert.deepEqual(rowsOf(all, GOODS.book.name), [book, book]);
+  assert.deepEqual(stockOf(rowsOf(all, GOODS.book.name), GOODS.book.name, 'fr'), { count: 20, value: 24000 });
+  assert.deepEqual(stockOf(rowsOf(all, GOODS.mug.name), GOODS.mug.name, 'fr'), { count: 7, value: 2800 });
+  assert.deepEqual(stockOf([], GOODS.mug.name, 'fr'), { count: 0, value: 0 });
+});
+
+await test('the second statement of the French month begins where the first one ended', () => {
+  const lines = paidBetween(11, 19);
+  assert.deepEqual([lines.length, openingOf(lines)], [5, 505481]);
+  const xml = statementOf(lines, { account: 'Compte courant', opening: openingOf(lines), nth: 2 });
+  assert.match(xml, /<Cd>OPBD<\/Cd>.*?<Amt Ccy="EUR">5054\.81<\/Amt>/s);
+  assert.match(xml, /<Cd>CLBD<\/Cd>.*?<Amt Ccy="EUR">5250\.84<\/Amt>/s);
+  assert.notEqual(/<MsgId>.*?<\/MsgId>/.exec(xml)[0], /<MsgId>.*?<\/MsgId>/.exec(statementOf(paidByTenth(), { account: 'x' }))[0]);
+  for (const { text } of lines) assert.ok(SAYS[text], text);
+});
+
+await test('what customers paid counts whole, what the provider kept of it included', () => {
+  assert.deepEqual([receivedBy(10), receivedBy(19)], [83200, 130120]);
 });
 
 console.log('browser walk: ' + passed + ' cases passed');

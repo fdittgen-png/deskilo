@@ -4,10 +4,10 @@
 An invented business, "Atelier des Deux Rives" in Lyon, registered for VAT and without a till, goes through February 2027.
 Its figures were worked out on paper first and are compared with what the app says. People, papers and amounts are made up.
 
-**State: the paper is finished; the walk through the screens goes from 1 to 10 February.** Read from the screens as they stand
-here: the set-up, 1 February, and F1 to F3 with their amounts before VAT, their VAT and their totals. The steps from F4 to
-10 February are written and have not been walked yet. No figure has been read from a printed paper, a VAT return or an
-accounting file yet.
+**State: the paper is finished; the walk through the screens goes from 1 to 19 February.** Read from the screens and equal to
+the paper: F1 to F6 (F5 and F6 without their VAT, where the walk read a wrong amount), the rent B0, the payments of 1 to 10 February and the bank's balance of 5,054.81 on the 10th. The value of
+the stock, the bill B1 with its VAT of 20 % on the mugs, and every step from 11 February on are written and have not been walked
+yet. No figure has been read from a printed paper, a VAT return or an accounting file yet.
 
 The figures stand in `tool/web/walk/french_month.mjs`; `node tool/web/walk/run_test.mjs` works them out from the documents and
 the bank account and compares them. A figure is not changed because the app says another one.
@@ -105,21 +105,11 @@ Walked:
 |---|---|---|---|
 | 1 | makes the business and chooses its day | the set-up; Réglages, the page for the date | the date on every page: 1 févr. 2027 |
 | 1 | states address and VAT number | Finances, identity and VAT | the usual rates are in place |
-| 1 | issues F1 to F3 | Ventes, Factures, Plus | before VAT, VAT, total, open amount, day |
-
-Written, not walked yet:
-
-| February | Step | Where | Read |
-|---|---|---|---|
-| 1 | issues F4 | as F1 | as F1 |
+| 1 | issues F1 to F4 | Ventes, Factures, Plus | before VAT, VAT, total, open amount, day |
 | 1 | adds the bank account | Finances, bank statements, Comptes bancaires | its name in the list |
 | 1 | types B0 and approves it alone | Achats, Ajouter un achat / une dépense, Pas encore payé | VAT 100.00, total 600.00 |
-| 2 | adds the book at 5.5 % and the mug at 20 % | Stock, the items | their names in the list |
-| 2 | orders and receives B1, records its bill from the order | Achats, the orders | total 174.60 on the order and on the bill |
-| 2 | looks at the stock | Stock, Valeur du stock | 10 books 120.00, 10 mugs 40.00, together 160.00 |
-| 5 | issues F5: 3 hours at 25.00 | as F1 | as F1 |
-| 9 | issues F6: 4 hours at 25.00 | as F1 | as F1 |
-| 9 | orders and receives B2, records its bill | as B1 | total 126.60; 20 books 240.00, 10 mugs 40.00 |
+| 5, 9 | issues F5 and F6: 3 and 4 hours at 25.00 | as F1 | before VAT, total, open amount, day |
+| 9 | orders and receives B2, records its bill from the order | Achats, the orders | total 126.60 on the order and on the bill |
 | 10 | reads the statement of the bank in | Finances, bank statements, Importer un relevé | the closing balance: 5,054.81 |
 | 10 | confirms F1 and F2 together | the statement | both are settled |
 | 10 | pays F3 with the payout of 153.41 | the statement, the tick for a fee that was kept | the fee: 2.59; F3 is settled |
@@ -127,6 +117,29 @@ Written, not walked yet:
 | 10 | takes the part of F4 | the statement | 100.00 paid, 188.00 open |
 | 10 | sets the own money aside as Privé | the statement, Pas une facture | the movement needs nothing more |
 | 10 | looks at what came in | Ventes, Factures | 832.00 received in February |
+
+Written, not walked yet:
+
+| February | Step | Where | Read |
+|---|---|---|---|
+| 2 | adds the book at 5.5 % and the mug at 20 %, each with its rate named | Stock, Articles | their names in the list |
+| 2 | orders and receives B1, records its bill from the order | Achats, the orders | total 174.60 on the order and on the bill |
+| 2, 9 | looks at the stock | Stock, Rapports, Valeur du stock | 10 books and 10 mugs, 160.00; then 20 books, 280.00 |
+| 5, 9 | reads the VAT of F5 and F6 | the check of the invoice | 15.00 and 20.00 |
+| 11 | issues F7: goods, chosen under Vendu depuis le stock | the details of the line | 70.00, 8.20, 78.20; 18 books and 7 mugs left, 244.00 |
+| 11, 13 | records that F7 and F8 were paid by card | the invoice, Paiement reçu | paid in full |
+| 13 | issues F8: 2 hours at 25.00 | as F1 | as F1 |
+| 14 | credits half of F2 to Basile (A1) | the invoice, Plus, Émettre un avoir | 120.00, 24.00, to pay back 144.00 |
+| 15 | credits F8 (A2) | as A1 | 50.00, 10.00, to pay back 60.00 |
+| 16 | pays A1 back | the credit note, Rembourser | 144.00 |
+| 16 | issues F9: 10 books and an hour of the room | as F7 | 225.00, 16.00, 241.00 |
+| 16 | orders and receives B3, types its bill at 68.58 | the order | VAT 3.58; held, as 60.00 before VAT was accepted; 13 books and 7 mugs, 184.00 |
+| 19 | reads the second statement in | as on the 10th | the closing balance: 5,250.84 |
+| 19 | confirms F5 and F9 together, pays B2, finds the money paid back for A1 | the statement | all are settled |
+| 19 | sets the payout for F7 and F8 aside as À éclaircir | the statement, Pas une facture | see "What was found" |
+| 19 | credits 4 books of F9 (A3), which go back to their place | as A1 | 80.00, 4.40, to pay back 84.40; 17 books and 7 mugs, 232.00 |
+| 19 | records the supplier's credit B3c and applies it | Achats, Ajouter, Avoir d'un fournisseur | 5.28; 63.30 left of B3, no longer held |
+| 19 | looks at what came in and what is open | Ventes, Factures | 1,301.20 received in February; 308.00 open: F4 188.00, F6 120.00 |
 
 How the days and the money are taken:
 
@@ -136,7 +149,28 @@ How the days and the money are taken:
   the missing 2.59 are booked as a bank charge the bank kept. What the provider itself reports is no part of this walk.
 - A movement that is set aside is in no account of the books. The own money of 5,000.00 is on the statement and in its balance;
   how it comes into the accounting file is looked at with that file.
+- The money of 11 to 19 February is in a second file, which begins with the 5,054.81 of the first one.
+- What F7 and F8 brought is recorded by hand on the day the customer paid, as a payment by card. So F8 is paid when it is
+  credited, and the app says that its 60.00 are to be paid back.
+- Basile's half month goes back as a credit note for 0.5 of the one month on F2, with the reason in words of its own. F2 has one
+  line, and the credit note keeps its rate and names the invoice it corrects. He has no contract in the app that could end.
+- A3 is issued after F9 is found on the statement: F9 was paid on the 18th, the books come back on the 19th.
 - The bills B1 and B2 show their total; what they come to before VAT is read from the value of the stock.
+
+What a person has to look at:
+
+- A new item begins with the VAT rate of the item made last. After a book at 5.5 % the mug starts at 5.5 % as well, and its order
+  comes to 168.80 instead of 174.60. The rate is to be chosen for every item.
+
+What was found on the way:
+
+- The form for a supplier's credit note takes back a quantity of goods and has no field for an amount
+  (`lib/features/money/domain/supplier_credit_note.dart`, `byAmount`). A credit for the price alone, as B3c, has no way of its own.
+  The walk types 0.385 of a book, which comes to the 5.28 of the paper; the quantity is not true, as no book goes back.
+- A payout of a provider that is not connected cannot be found for payments recorded by hand. The movement of 135.63 is set aside
+  to be clarified, and the fees in it, 2.57, are not in the books yet.
+- The comparison of a bill with its order says "10 piece" in the French app, where other pages say "10 pièces"
+  (`lib/features/money/presentation/widgets/purchase_line_match_section.dart`, line 119: the code of the unit and not its word).
 
 ## Questions for the accountant
 

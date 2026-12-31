@@ -392,7 +392,7 @@ export async function priceBeforeVat(app, t) {
 
 /**
  * Types [lines] into the paper that is open. A line is {text, quantity, price}: so many pieces, or of the unit whose key it names as [unit], with the price before VAT
- * as the language of [t] writes it, at the usual rate. [verb] names the steps: "offers" for a quote, "writes" for an invoice.
+ * as the language of [t] writes it, at the usual rate. Goods name their item as [goods], which brings its unit and its rate. [verb] names the steps: "offers" for a quote, "writes" for an invoice.
  */
 async function typeLines(person, t, lines, verb) {
   for (const [i, line] of lines.entries()) {
@@ -400,6 +400,14 @@ async function typeLines(person, t, lines, verb) {
       if (i > 0) await app.tap(t('standaloneInvoiceAddLine'));
       await app.fill(t('standaloneInvoiceLineDescription'), line.text, { nth: -1 });
       await app.fill(t('standaloneInvoiceLineQuantity'), line.quantity, { nth: -1 });
+      if (line.goods) {
+        await app.tap(t('lineMore'), { nth: -1 });
+        await app.choose(t('standaloneInvoiceLineGoods'), line.goods, { nth: -1 });
+        await app.idle(); // the item fills its list price in, with VAT; the price typed next replaces it
+        await app.set(t('standaloneInvoiceLineGross'), false, { nth: -1 });
+        await app.fill(t('standaloneInvoiceLinePrice'), line.price, { nth: -1 });
+        return;
+      }
       await app.choose(t('standaloneInvoiceLineUnit'), t(line.unit ?? 'standaloneUnitPiece'), { nth: -1 });
       await app.fill(t('standaloneInvoiceLinePrice'), line.price, { nth: -1 });
       await priceBeforeVat(app, t);
@@ -425,7 +433,8 @@ export async function invoiceDirectly(person, t, { customer, lines, net, vat, gr
     await app.see(t('standaloneInvoicePreviewTotal'));
   });
   await person.expectAmount(t('standaloneInvoicePreviewNet'), net);
-  await person.expectAmount(t('standaloneInvoicePreviewTax'), vat);
+  // a customer's VAT number stands above the lines and is no amount: what follows the sum before VAT counts
+  await person.expectAmount(t('standaloneInvoicePreviewTax'), vat, { after: t('standaloneInvoicePreviewNet') });
   // the lines above it have a column of the same name
   await person.expectAmount(t('standaloneInvoicePreviewTotal'), gross, { after: t('standaloneInvoicePreviewTax') });
   await person.step('issues the invoice', async (app) => {
@@ -469,30 +478,47 @@ export async function invoiceByQuote(person, t, { customer, lines, total }) {
 }
 
 /**
- * Opens the form for a credit note on the invoice that is open, types [quantity] at the line [text] and says why. What
- * follows is the check of its amounts.
+ * Opens the form for a credit note on the invoice that is open, types [quantity] at the line [text] and says why: in the
+ * words of [why], else that it was the wrong item. What follows is the check of its amounts.
  */
-export async function typeCredit(app, t, { text, quantity }) {
+export async function typeCredit(app, t, { text, quantity, why }) {
   await app.tap(own(t, 'more'), { nth: -1 }); // the list of invoices beside it has one of its own, further up
   await app.tap(t('invoiceCreditNoteAction'));
-  await app.fill(text + ':', quantity); // "Ergonomic chair: up to 6 piece"
-  await app.choose(t('creditReasonLabel'), t('creditReasonWrongItem'));
+  await app.fill(t('invoiceCreditNoteLineLabel', { line: text, left: '' }).trim(), quantity); // "Ergonomic chair: up to 6 piece"
+  await app.choose(t('creditReasonLabel'), t(why ? 'creditReasonOther' : 'creditReasonWrongItem'));
+  if (why) await app.fill(t('creditReasonNote'), why);
 }
 
 /**
  * Credits [quantity] of the line [text] on the invoice that is open. The check says [cents] under [label], which is what
- * is to be paid back or still to be paid; then the credit note is issued, and the app says [issued].
+ * is to be paid back or still to be paid; then the credit note is issued, and the app says [issued]. [why] is the reason in
+ * a person's own words; with [net] and [vat] the check's amounts before VAT and of VAT are compared as well.
  */
-export async function creditInvoice(person, t, { text, quantity, label, cents, issued }) {
+export async function creditInvoice(person, t, { text, quantity, why, net, vat, label, cents, issued }) {
   await person.step('checks a credit note for ' + quantity + ' of "' + text + '"', async (app) => {
-    await typeCredit(app, t, { text, quantity });
+    await typeCredit(app, t, { text, quantity, why });
     await app.tap(t('creditCheckAction'));
     await app.see(label);
   });
+  if (net != null) await person.expectAmount(t('standaloneInvoicePreviewNet'), net);
+  if (vat != null) await person.expectAmount(t('billingVatColumn'), vat);
   await person.expectAmount(label, cents);
   await person.step('issues the credit note', async (app) => {
     await app.tap(t('invoiceCreditNoteSubmit'));
     await app.see(issued);
+  });
+}
+
+/** Pays the customer back what the credit note [number] owes, the whole [cents] today. The invoice it belongs to is open. */
+export async function payBack(person, t, { number, cents }) {
+  const amount = money(cents, t.language);
+  await person.step('pays the customer back, the whole amount today', async (app) => {
+    await app.tap(number);
+    await app.see(t('invoicePageNowRefund'));
+    await app.tap(t('payBackAction'));
+    await app.see(t('payBackIntro', { amount }));
+    await app.tap(t('payBackAction')); // the form's own button says the same
+    await app.see(t('payBackDone', { amount }));
   });
 }
 

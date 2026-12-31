@@ -132,6 +132,16 @@ export function controlOf(all, words, { beside, below, under, nth, exact, opens,
   return [];
 }
 
+/**
+ * The words of every row among [all] that can be opened and begins with [words], from the top down. Two rows may say the
+ * same, so each is in the answer, which wordsOf says once.
+ */
+export function rowsOf(all, words) {
+  const lc = words.toLowerCase();
+  return all.filter((n) => n.whole && !n.typed && CONTROLS.has(n.role) && n.text.trim().toLowerCase().startsWith(lc))
+    .sort((a, b) => a.y - b.y).map((n) => n.text.trim());
+}
+
 /** The one of [nodes] at place [nth] from the top, or from the end when [nth] is negative; none when there is none. */
 function pick(nodes, nth) {
   const one = [...nodes].sort((a, b) => a.y - b.y || a.x - b.x).at(nth);
@@ -541,6 +551,9 @@ export function appDriver(current, { lang = 'en', txt = (s) => s, did = async ()
   /** What the page says now, line by line and without what stands in its fields; for the report of a failed step. */
   const words = async () => wordsOf(await nodes());
 
+  /** The words of every row that begins with [words]: rowsOf. */
+  const rows = async (words) => rowsOf(await nodes(), words);
+
   /**
    * The amount that belongs to [label], as cents: after it in the same words, else the nearest one to its right. With
    * [before] the one that stands before it in the same words ("177.60 already settled"). With [after] only what is said
@@ -646,6 +659,6 @@ export function appDriver(current, { lang = 'en', txt = (s) => s, did = async ()
     await idle();
   }
 
-  return { sleep, showWords, locate, click, fill, settle, see, tap, choose, set, has, upload, amount, idle, words, unseen, held, press, reload,
+  return { sleep, showWords, locate, click, fill, settle, see, tap, choose, set, has, upload, amount, rows, idle, words, unseen, held, press, reload,
     busy, typedIn, reaches, layout, scroll, resize, view };
 }
