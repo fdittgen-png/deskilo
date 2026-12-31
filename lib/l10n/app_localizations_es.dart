@@ -70598,6 +70598,29 @@ class AppLocalizationsEs extends AppLocalizations {
       'Direcciones, las plantas de cada una y la sede de cada socio';
 
   @override
+  String smallBusinessBetweenRules(
+    String documents,
+    int more,
+    int count,
+    String total,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: ' y $more más',
+      one: ' y 1 más',
+      zero: '',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: ', $total en total',
+      one: '',
+    );
+    return 'Estos bienes no cuentan en ningún año, porque la regla cambió entre el año de su entrega y el de su factura: $documents$_temp0$_temp1. Pregunte a su asesor fiscal a qué año pertenecen.';
+  }
+
+  @override
   String smallBusinessCountedOn(String day) {
     String _temp0 = intl.Intl.selectLogic(day, {
       'paid': 'Aquí una factura cuenta el día en que se paga.',
@@ -70721,6 +70744,11 @@ class AppLocalizationsEs extends AppLocalizations {
           'Su volumen de negocio este año es de $turnover sin IVA. El $day superó el límite de $limit.',
     });
     return '$_temp0 La franquicia para pequeñas empresas termina con este año: cobre el IVA desde el año nuevo.';
+  }
+
+  @override
+  String smallBusinessRuleUnconfirmed(String message) {
+    return '$message Un profesional fiscal todavía no ha confirmado esta regla.';
   }
 
   @override

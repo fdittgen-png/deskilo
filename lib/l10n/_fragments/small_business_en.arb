@@ -228,5 +228,38 @@
         "example": "2026"
       }
     }
+  },
+  "smallBusinessBetweenRules": "These goods count in no year, because the rule changed between the year of their delivery and the year of their invoice: {documents}{more, plural, =0{} one{ and 1 more} other{ and {more} more}}{count, plural, one{} other{, {total} together}}. Ask your accountant in which year they belong.",
+  "@smallBusinessBetweenRules": {
+    "description": "Names the invoices with goods that count in no year for the limit: up to three with the amount of these goods before VAT, how many more there are, and the sum of all of them when there is more than one",
+    "placeholders": {
+      "documents": {
+        "type": "String",
+        "example": "F-12 (€300.00)"
+      },
+      "more": {
+        "type": "int",
+        "example": "2"
+      },
+      "count": {
+        "type": "int",
+        "example": "5"
+      },
+      "total": {
+        "type": "String",
+        "description": "The sum of all of them; arrives formatted",
+        "example": "€1,500.00"
+      }
+    }
+  },
+  "smallBusinessRuleUnconfirmed": "{message} This rule has not been confirmed by a tax professional yet.",
+  "@smallBusinessRuleUnconfirmed": {
+    "description": "What the notice says about the day an invoice counts on, followed by the word that nobody has confirmed that rule",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "An invoice counts here on the day it is paid."
+      }
+    }
   }
 }

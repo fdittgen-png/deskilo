@@ -70799,6 +70799,29 @@ class AppLocalizationsDe extends AppLocalizations {
       'Adressen, die Ebenen je Standort, und wer wo zu Hause ist';
 
   @override
+  String smallBusinessBetweenRules(
+    String documents,
+    int more,
+    int count,
+    String total,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: ' und $more weitere',
+      one: ' und 1 weitere',
+      zero: '',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: ', zusammen $total',
+      one: '',
+    );
+    return 'Diese Waren zählen in keinem Jahr, weil sich die Regel zwischen dem Jahr ihrer Lieferung und dem Jahr ihrer Rechnung geändert hat: $documents$_temp0$_temp1. Fragen Sie Ihre Steuerberatung, in welches Jahr sie gehören.';
+  }
+
+  @override
   String smallBusinessCountedOn(String day) {
     String _temp0 = intl.Intl.selectLogic(day, {
       'paid': 'Eine Rechnung zählt hier am Tag ihrer Zahlung.',
@@ -70922,6 +70945,11 @@ class AppLocalizationsDe extends AppLocalizations {
           'Ihr Umsatz beträgt in diesem Jahr $turnover ohne Umsatzsteuer. Am $day hat er die Grenze von $limit überschritten.',
     });
     return '$_temp0 Die Befreiung für Kleinunternehmer endet mit diesem Jahr: Berechnen Sie ab dem neuen Jahr Umsatzsteuer.';
+  }
+
+  @override
+  String smallBusinessRuleUnconfirmed(String message) {
+    return '$message Diese Regel ist noch nicht von einer Steuerberatung bestätigt.';
   }
 
   @override

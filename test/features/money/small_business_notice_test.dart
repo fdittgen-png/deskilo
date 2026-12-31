@@ -40,6 +40,10 @@ class _Server implements SmallBusinessTurnoverReader {
   CountedOn countedOn = CountedOn.issued;
   (int, int) unpaid = (0, 0);
   List<NotCountedDocument> undated = const [];
+
+  /// Whether the rule of the day is confirmed, and what falls between two rules in each year.
+  bool confirmed = true;
+  Map<int, List<NotCountedDocument>> between = const {};
   bool refuses = false;
   final told = <String>{};
 
@@ -55,6 +59,8 @@ class _Server implements SmallBusinessTurnoverReader {
       unpaidMinor: ask.year == kTestNow.year ? unpaid.$1 : 0,
       unpaidCount: ask.year == kTestNow.year ? unpaid.$2 : 0,
       undated: ask.year == kTestNow.year ? undated : const [],
+      countedOnConfirmed: confirmed,
+      betweenRules: between[ask.year] ?? const [],
       notCounted: ask.year == kTestNow.year ? const [(number: 'R-9', currency: 'USD', amountMinor: 12000)] : const [],
       limits: [
         for (final l in limits ?? const <SmallBusinessLimit>[])
@@ -152,6 +158,7 @@ void main() {
   }
 
   const counted = ValueKey('small-business-counted-on');
+  const unconfirmed = 'This rule has not been confirmed by a tax professional yet.';
 
   /// What the banner [key] says; empty without it.
   String said(WidgetTester tester, Key key) => tester
@@ -191,6 +198,35 @@ void main() {
     await pump(tester, reader: _Server(running: [])..undated = const [(number: 'R-7', currency: 'EUR', amountMinor: 40000)]);
     expect(said(tester, const ValueKey('small-business-undated')),
         'Paid, but nobody recorded the day: R-7 (€400.00). These amounts are not in your turnover of ${kTestNow.year}.');
+  });
+
+  testWidgets('goods between two rules are named without a limit that is near, in the year after too', (tester) async {
+    const between = ValueKey('small-business-between-rules');
+    const goods = (number: 'F-12', currency: 'EUR', amountMinor: 30000);
+    const one = 'These goods count in no year, because the rule changed between the year of their delivery and the year of their invoice: '
+        'F-12 (€300.00). Ask your accountant in which year they belong.';
+    for (final year in [kTestNow.year, kTestNow.year - 1]) {
+      await pump(tester, reader: _Server(running: [])..between = {year: const [goods]});
+      expect(said(tester, between), one);
+      expect(find.byKey(counted), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    }
+    await pump(tester, reader: _Server(running: [])
+      ..confirmed = false
+      ..between = {kTestNow.year: const [goods, goods, goods, goods, goods]});
+    expect(said(tester, between), allOf(contains('F-12 (€300.00) and 2 more, €1,500.00 together. Ask'), endsWith(unconfirmed)));
+    await tester.pumpWidget(const SizedBox());
+    await pump(tester, reader: _Server(running: []));
+    expect(find.byKey(between), findsNothing);
+  });
+
+  testWidgets('the day that counts says so where its rule is not confirmed', (tester) async {
+    final server = _Server(running: [_byTill])..countedOn = CountedOn.taxDue;
+    await pump(tester, reader: server..confirmed = false);
+    expect(said(tester, counted), endsWith('Goods count on the day they are delivered. $unconfirmed'));
+    await tester.pumpWidget(const SizedBox());
+    await pump(tester, reader: server..confirmed = true);
+    expect(said(tester, counted), isNot(contains(unconfirmed)));
   });
 
   testWidgets('what the till changed is told until somebody has read it, then never again', (tester) async {
@@ -306,6 +342,7 @@ void main() {
       expect((limit.passedOn, limit.passedByTill, limit.servicesOnly), (DateTime(2026, 8, 5), true, false));
       expect(t.notCounted.single, (number: 'R-9', currency: 'USD', amountMinor: 900));
       expect((t.countedOn, t.unpaidMinor, t.unpaidCount, t.undated.length), (CountedOn.issued, 0, 0, 0), reason: 'a server that says none of it');
+      expect((t.countedOnConfirmed, t.betweenRules.length), (true, 0), reason: 'nor this');
       await reader.tellTill(ask, limit.key);
       expect(asked.last, 'small_business_till_told_v1 {"p_workspace_id":"ws-1","p_year":2026,"p_limit_key":"small_business_next_year"}');
     });
@@ -315,7 +352,8 @@ void main() {
         (r) => http.Response(
           jsonEncode({
             'version': 1, 'year': 2026, 'currency': 'EUR', 'turnover_minor': 100, 'unsaid_minor': 0, 'limits': <Object>[],
-            'counts_on': 'paid', 'unpaid_minor': 500, 'unpaid_count': 2,
+            'counts_on': 'paid', 'unpaid_minor': 500, 'unpaid_count': 2, 'counts_on_confirmed': false,
+            'between_rules': [{'number': 'F-12', 'amount_minor': 300}, {'number': 'F-13', 'amount_minor': 200}], 'between_rules_minor': 500,
             'not_counted': [
               {'kind': 'invoice', 'number': 'R-7', 'day': '2026-04-01', 'currency': 'EUR', 'amount_minor': 400, 'reason': 'payment_day'},
             ],
@@ -328,6 +366,9 @@ void main() {
       final t = (await reader.read(ask))!;
       expect((t.countedOn, t.unpaidMinor, t.unpaidCount), (CountedOn.paid, 500, 2));
       expect(t.undated, [(number: 'R-7', currency: 'EUR', amountMinor: 400)]);
+      expect(t.countedOnConfirmed, isFalse);
+      expect(t.betweenRules.last, (number: 'F-13', currency: 'EUR', amountMinor: 200));
+      expect(t.betweenRulesMinor, 500);
       expect(t.notCounted, isEmpty);
     });
 

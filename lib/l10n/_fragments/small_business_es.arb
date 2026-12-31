@@ -17,5 +17,7 @@
   "smallBusinessCountedOn": "{day, select, paid{Aquí una factura cuenta el día en que se paga.} taxDue{Aquí un servicio cuenta el día en que se paga, o el día de su factura si usted eligió eso para su IVA. Los bienes cuentan el día en que se entregan.} other{Aquí una factura cuenta el día en que se emite.}}",
   "smallBusinessUnpaid": "Aún sin pagar: {amount} de {count, plural, one{1 factura} other{{count} facturas}}. Este importe cuenta cuando llega el dinero.",
   "smallBusinessToGiveBack": "Queda por devolver: {amount}. Este importe se resta cuando usted lo devuelve.",
-  "smallBusinessUndated": "Pagado, pero sin día de pago registrado: {documents}{more, plural, =0{} one{ y 1 más} other{ y {more} más}}. Estos importes faltan en su volumen de negocio de {year}."
+  "smallBusinessUndated": "Pagado, pero sin día de pago registrado: {documents}{more, plural, =0{} one{ y 1 más} other{ y {more} más}}. Estos importes faltan en su volumen de negocio de {year}.",
+  "smallBusinessBetweenRules": "Estos bienes no cuentan en ningún año, porque la regla cambió entre el año de su entrega y el de su factura: {documents}{more, plural, =0{} one{ y 1 más} other{ y {more} más}}{count, plural, one{} other{, {total} en total}}. Pregunte a su asesor fiscal a qué año pertenecen.",
+  "smallBusinessRuleUnconfirmed": "{message} Un profesional fiscal todavía no ha confirmado esta regla."
 }

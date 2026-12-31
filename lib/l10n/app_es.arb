@@ -34520,6 +34520,7 @@
   "@sitesSubtitle": {
     "description": "#945 sites: sitesSubtitle"
   },
+  "smallBusinessBetweenRules": "Estos bienes no cuentan en ningún año, porque la regla cambió entre el año de su entrega y el de su factura: {documents}{more, plural, =0{} one{ y 1 más} other{ y {more} más}}{count, plural, one{} other{, {total} en total}}. Pregunte a su asesor fiscal a qué año pertenecen.",
   "smallBusinessCountedOn": "{day, select, paid{Aquí una factura cuenta el día en que se paga.} taxDue{Aquí un servicio cuenta el día en que se paga, o el día de su factura si usted eligió eso para su IVA. Los bienes cuentan el día en que se entregan.} other{Aquí una factura cuenta el día en que se emite.}}",
   "smallBusinessEndedOnDay": "{measures, select, services{Su volumen de negocio de servicios en {year} fue de {turnover} sin IVA. El {day} superó el límite de {limit} para servicios.} other{Su volumen de negocio en {year} fue de {turnover} sin IVA. El {day} superó el límite de {limit}.}} La franquicia para pequeñas empresas ha terminado, pero su empresa sigue configurada aquí como exenta.",
   "smallBusinessEndedWithYear": "{measures, select, services{Su volumen de negocio de servicios en {year} fue de {turnover} sin IVA. El {day} superó el límite de {limit} para servicios.} other{Su volumen de negocio en {year} fue de {turnover} sin IVA. El {day} superó el límite de {limit}.}} La franquicia para pequeñas empresas terminó con ese año, pero su empresa sigue configurada aquí como exenta.",
@@ -34530,6 +34531,7 @@
   "smallBusinessNotCounted": "Fuera de su volumen de negocio de {year}: {documents}{more, plural, =0{} one{ y 1 más} other{ y {more} más}}. Estos documentos están en otra moneda o no dicen qué se vendió.",
   "smallBusinessPassedImmediate": "{measures, select, services{Su volumen de negocio de servicios este año es de {turnover} sin IVA. El {day} superó el límite de {limit} para servicios.} other{Su volumen de negocio este año es de {turnover} sin IVA. El {day} superó el límite de {limit}.}} Con ello terminó la franquicia para pequeñas empresas. Pregunte a su oficina de impuestos desde qué venta cobra el IVA.",
   "smallBusinessPassedNextYear": "{measures, select, services{Su volumen de negocio de servicios este año es de {turnover} sin IVA. El {day} superó el límite de {limit} para servicios.} other{Su volumen de negocio este año es de {turnover} sin IVA. El {day} superó el límite de {limit}.}} La franquicia para pequeñas empresas termina con este año: cobre el IVA desde el año nuevo.",
+  "smallBusinessRuleUnconfirmed": "{message} Un profesional fiscal todavía no ha confirmado esta regla.",
   "smallBusinessTillNews": "Las ventas de la caja cuentan ahora para el límite de pequeñas empresas. Con ellas, su volumen de negocio superó {limit} el {day}.",
   "smallBusinessTillNewsRead": "He leído esto",
   "smallBusinessTillNotCounted": "El volumen de negocio para el límite de pequeñas empresas aún no incluye las ventas de la caja.",

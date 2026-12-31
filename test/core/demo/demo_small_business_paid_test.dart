@@ -184,6 +184,28 @@ void main() {
     expect((after.countedOn, after.turnoverMinor, after.unpaidMinor), (CountedOn.taxDue, 3500, 0));
   });
 
+  test('goods delivered under the old rule and invoiced under the new one are named, as on the server (pgTAP 1564)', () async {
+    final books = french(null, [
+      dueInvoice('F3001', DateTime(2026, 1, 5), [dueLine('goods', 3000, 0, '2025-12-20'), service(1000)]),
+      dueInvoice('F3002', DateTime(2026, 1, 6), [dueLine('goods', 500, 0, '2024-11-30'), dueLine('goods', 200, 0, '2026-01-02')]),
+      dueInvoice('F3003', DateTime(2025, 12, 30), [dueLine('goods', 70, 0, '2025-12-28')]),
+      dueInvoice('F3004', DateTime(2026, 2), [dueLine('goods', 80, 0, '2026-01-30')]),
+      dueInvoice('F3006', DateTime(2026, 1, 20), [dueLine('goods', -3000, 0, '2025-12-20')], credits: 'F3001'),
+      dueInvoice('F3007', DateTime(2026, 1, 21), [dueLine('goods', 600, 0, '2025-12-20')], currency: 'USD'),
+      dueInvoice('F3008', DateTime(2027, 1, 4), [dueLine('goods', 40, 0, '2026-12-28')]),
+    ])..pay('F3001', [(DateTime(2026, 1, 10), 4000)]);
+    final years = [for (final year in [2025, 2026, 2027]) await books.answer(year, country: 'FR')];
+    expect([for (final t in years) t.betweenRules], [
+      isEmpty,
+      [(number: 'F3001', currency: 'EUR', amountMinor: 3000), (number: 'F3002', currency: 'EUR', amountMinor: 500)],
+      isEmpty,
+    ]);
+    expect(years[1].betweenRulesMinor, 3500);
+    expect([for (final t in years) t.countedOnConfirmed], [true, false, false]);
+    final germany = await books.answer(2026);
+    expect((germany.countedOnConfirmed, germany.betweenRules.length), (true, 0));
+  });
+
   test('a limit passed by what was invoiced is not passed before the money is there', () async {
     final books = _Books()..issue('F1', DateTime(2026, 3), services: [2600000]);
     final open = await books.answer(2026);

@@ -41,10 +41,17 @@ SmallBusinessTurnover smallBusinessTurnoverOfBooks({
 }) {
   SmallBusinessTurnover turnover(Iterable<SoldDocument> invoices) =>
       smallBusinessTurnoverOf(ask: ask, sold: [...invoices, ...till], asOf: asOf, told: told);
-  final countedOn = countedOnOf(ask.country, asOf: asOf);
-  if (countedOn == CountedOn.issued) return turnover(soldByInvoice(books.invoices, dayOf));
-  final paid = PaidInvoices.of(books, year: ask.year, currency: ask.currency, dayOf: dayOf, countedOn: countedOn);
-  return turnover(paid.sold).countedWhenPaid(paid.open, countedOn);
+  final rule = countedOnOf(ask.country, asOf: asOf);
+  if (rule.countedOn == CountedOn.issued) return turnover(soldByInvoice(books.invoices, dayOf));
+  final paid = PaidInvoices.of(
+    books,
+    year: ask.year,
+    currency: ask.currency,
+    dayOf: dayOf,
+    countedOn: rule.countedOn,
+    countedBefore: countedOnOf(ask.country, asOf: '${ask.year - 1}-12-31').countedOn,
+  );
+  return turnover(paid.sold).countedWhenPaid(paid.open, rule);
 }
 
 /// What of the invoices came in, up to the end of one year.
@@ -56,37 +63,51 @@ class PaidInvoices {
   /// issue, because no sum takes it and it has to be named.
   final List<SoldDocument> sold;
 
-  /// What the year leaves out: open at its end, or paid while no payment says on which day.
+  /// What the year leaves out: open at its end, paid while no payment says on which day, or fallen between two rules.
   final OpenInvoices open;
 
   /// Reads [books] for [year] of a business that keeps its books in [currency], on its days by [dayOf]. Where the day of the VAT
   /// counts, goods count on their delivery and an invoice due when it is issued on that day, as the return has them.
+  /// [countedBefore] is the rule of the year before: goods delivered under one by the day of issue can be in neither year.
   factory PaidInvoices.of(
     InvoicesWithMoney books, {
     required int year,
     required String currency,
     required DateTime Function(DateTime) dayOf,
     CountedOn countedOn = CountedOn.paid,
+    CountedOn? countedBefore,
   }) {
-    final reading = _Reading(books, year: year, currency: currency, dayOf: dayOf, countedOn: countedOn);
+    final reading = _Reading(
+      books,
+      year: year,
+      currency: currency,
+      dayOf: dayOf,
+      countedOn: countedOn,
+      turned: countedBefore == CountedOn.issued,
+    );
     for (final i in books.invoices) {
       if (!i.isVoided && i.kind != InvoiceKind.settlement) reading.add(i);
     }
-    reading.undated.sort((a, b) => a.at.compareTo(b.at));
+    List<NotCountedDocument> inOrder(List<_Named> named) =>
+        [for (final n in named..sort((a, b) => a.at.compareTo(b.at))) n.document];
     return PaidInvoices._(
       sold: reading.sold,
       open: (
         unpaidMinor: reading.unpaidMinor,
         unpaidCount: reading.unpaidCount,
-        undated: [for (final u in reading.undated) u.document],
+        undated: inOrder(reading.undated),
+        betweenRules: inOrder(reading.betweenRules),
       ),
     );
   }
 }
 
+/// A document to be named, with the time that gives it its place in the list.
+typedef _Named = ({DateTime at, NotCountedDocument document});
+
 /// Reads the invoices of [books] one after the other and keeps what [PaidInvoices] says of them.
 class _Reading {
-  _Reading(this.books, {required this.year, required this.currency, required this.dayOf, required this.countedOn});
+  _Reading(this.books, {required this.year, required this.currency, required this.dayOf, required this.countedOn, required this.turned});
 
   final InvoicesWithMoney books;
   final int year;
@@ -94,8 +115,12 @@ class _Reading {
   final DateTime Function(DateTime) dayOf;
   final CountedOn countedOn;
 
+  /// Whether [countedOn] is new in [year], and the year before counted by the day of issue.
+  final bool turned;
+
   final sold = <SoldDocument>[];
-  final undated = <({DateTime at, NotCountedDocument document})>[];
+  final undated = <_Named>[];
+  final betweenRules = <_Named>[];
   int unpaidMinor = 0;
   int unpaidCount = 0;
 
@@ -122,11 +147,20 @@ class _Reading {
     for (final g in goods) {
       sold.add(_document(i, soldSplitOfLines([g.line]), at: g.on, day: g.on));
     }
+    if (turned && issued.year == year && i.currency.toUpperCase() == currency.toUpperCase()) _addBetween(i, goods);
     if (goods.isNotEmpty && goods.length == i.lines.length) return null;
     final rest = _RestOf(i, [for (final g in goods) g.line]);
     if (books.dueBy(i) == VatTaxPointRule.receipt) return rest;
     sold.add(_document(i, rest.amounts, at: i.issuedAt, day: issued));
     return null;
+  }
+
+  /// Names those of the [goods] of [i], an invoice of this year, that were delivered before it: the old rule asked for the
+  /// day of the invoice, this one asks for the day of delivery.
+  void _addBetween(Invoice i, List<({InvoiceLine line, DateTime on})> goods) {
+    final net = goods.where((g) => g.on.year < year).fold(0, (sum, g) => sum + g.line.authoritativeNetCents);
+    if (net == 0) return;
+    betweenRules.add((at: i.issuedAt, document: (number: i.number, currency: i.currency, amountMinor: net)));
   }
 
   /// Says what of [i] came in on a day nobody recorded, and what is open at the end of the year.

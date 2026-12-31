@@ -34520,6 +34520,7 @@
   "@sitesSubtitle": {
     "description": "#945 sites: sitesSubtitle"
   },
+  "smallBusinessBetweenRules": "Questi beni non contano in nessun anno, perché la regola è cambiata tra l’anno della loro consegna e quello della loro fattura: {documents}{more, plural, =0{} one{ e 1 altro} other{ e altri {more}}}{count, plural, one{} other{, {total} in tutto}}. Chieda al Suo commercialista a quale anno appartengono.",
   "smallBusinessCountedOn": "{day, select, paid{Qui una fattura conta il giorno in cui è pagata.} taxDue{Qui un servizio conta il giorno in cui è pagato, o il giorno della sua fattura se Lei ha scelto così per la Sua IVA. I beni contano il giorno in cui sono consegnati.} other{Qui una fattura conta il giorno in cui è emessa.}}",
   "smallBusinessEndedOnDay": "{measures, select, services{Il Suo fatturato di servizi nel {year} è stato di {turnover} senza IVA. Il {day} ha superato il limite di {limit} per i servizi.} other{Il Suo fatturato nel {year} è stato di {turnover} senza IVA. Il {day} ha superato il limite di {limit}.}} Il regime delle piccole imprese è terminato, ma la Sua impresa risulta qui ancora esente.",
   "smallBusinessEndedWithYear": "{measures, select, services{Il Suo fatturato di servizi nel {year} è stato di {turnover} senza IVA. Il {day} ha superato il limite di {limit} per i servizi.} other{Il Suo fatturato nel {year} è stato di {turnover} senza IVA. Il {day} ha superato il limite di {limit}.}} Il regime delle piccole imprese è terminato con quell’anno, ma la Sua impresa risulta qui ancora esente.",
@@ -34530,6 +34531,7 @@
   "smallBusinessNotCounted": "Fuori dal Suo fatturato del {year}: {documents}{more, plural, =0{} one{ e 1 altro} other{ e altri {more}}}. Questi documenti sono in un’altra valuta o non dicono che cosa è stato venduto.",
   "smallBusinessPassedImmediate": "{measures, select, services{Il Suo fatturato di servizi quest’anno è di {turnover} senza IVA. Il {day} ha superato il limite di {limit} per i servizi.} other{Il Suo fatturato quest’anno è di {turnover} senza IVA. Il {day} ha superato il limite di {limit}.}} Il regime delle piccole imprese è così terminato. Chieda all’ufficio delle imposte da quale vendita applicare l’IVA.",
   "smallBusinessPassedNextYear": "{measures, select, services{Il Suo fatturato di servizi quest’anno è di {turnover} senza IVA. Il {day} ha superato il limite di {limit} per i servizi.} other{Il Suo fatturato quest’anno è di {turnover} senza IVA. Il {day} ha superato il limite di {limit}.}} Il regime delle piccole imprese termina con quest’anno: applichi l’IVA dal nuovo anno.",
+  "smallBusinessRuleUnconfirmed": "{message} Questa regola non è ancora stata confermata da un professionista fiscale.",
   "smallBusinessTillNews": "Le vendite della cassa contano ora per il limite delle piccole imprese. Con esse, il Suo fatturato ha superato {limit} il {day}.",
   "smallBusinessTillNewsRead": "Ho letto questo",
   "smallBusinessTillNotCounted": "Il fatturato per il limite delle piccole imprese non comprende ancora le vendite della cassa.",

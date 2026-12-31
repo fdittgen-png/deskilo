@@ -106624,6 +106624,17 @@ abstract class AppLocalizations {
   /// **'Addresses, the levels at each, and who calls which home'**
   String get sitesSubtitle;
 
+  /// Names the invoices with goods that count in no year for the limit: up to three with the amount of these goods before VAT, how many more there are, and the sum of all of them when there is more than one
+  ///
+  /// In en, this message translates to:
+  /// **'These goods count in no year, because the rule changed between the year of their delivery and the year of their invoice: {documents}{more, plural, =0{} one{ and 1 more} other{ and {more} more}}{count, plural, one{} other{, {total} together}}. Ask your accountant in which year they belong.'**
+  String smallBusinessBetweenRules(
+    String documents,
+    int more,
+    int count,
+    String total,
+  );
+
   /// One sentence on which day an invoice counts for the limit for small businesses; it depends on the law of the country
   ///
   /// In en, this message translates to:
@@ -106713,6 +106724,12 @@ abstract class AppLocalizations {
     String day,
     String limit,
   );
+
+  /// What the notice says about the day an invoice counts on, followed by the word that nobody has confirmed that rule
+  ///
+  /// In en, this message translates to:
+  /// **'{message} This rule has not been confirmed by a tax professional yet.'**
+  String smallBusinessRuleUnconfirmed(String message);
 
   /// Told once: only the sales of the till took the turnover past this limit
   ///

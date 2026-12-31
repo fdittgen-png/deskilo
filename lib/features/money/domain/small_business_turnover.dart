@@ -27,8 +27,8 @@ typedef SoldDocument = ({DateTime at, DateTime day, bool till, String kind, Stri
 typedef NotCountedDocument = ({String number, String currency, int amountMinor});
 
 /// What a year leaves out where an invoice counts when it is paid: the net still open at its end with the number of
-/// invoices, and those that are paid while nobody recorded on which day.
-typedef OpenInvoices = ({int unpaidMinor, int unpaidCount, List<NotCountedDocument> undated});
+/// invoices, those that are paid while nobody recorded on which day, and goods that fall between two rules.
+typedef OpenInvoices = ({int unpaidMinor, int unpaidCount, List<NotCountedDocument> undated, List<NotCountedDocument> betweenRules});
 
 /// One limit with what was sold against it.
 class SmallBusinessLimit {
@@ -90,6 +90,8 @@ class SmallBusinessTurnover {
     this.notCounted = const [],
     this.undated = const [],
     this.countedOn = CountedOn.issued,
+    this.countedOnConfirmed = true,
+    this.betweenRules = const [],
     this.unpaidMinor = 0,
     this.unpaidCount = 0,
     this.tillCounted = true,
@@ -109,21 +111,33 @@ class SmallBusinessTurnover {
   /// Which day an invoice counts on here.
   final CountedOn countedOn;
 
+  /// Whether a professional has confirmed the rule that says so.
+  final bool countedOnConfirmed;
+
+  /// The invoices of this year with goods that no year counts: delivered under a rule that asked for the day of the invoice,
+  /// invoiced under this one, which asks for the day of delivery. Each has the net of these goods alone.
+  final List<NotCountedDocument> betweenRules;
+
+  /// The sum of [betweenRules], in the currency of the business.
+  int get betweenRulesMinor => betweenRules.fold(0, (sum, d) => sum + d.amountMinor);
+
   /// What is invoiced and not yet paid, net, where an invoice counts when it is paid; below zero where more is to be given back.
   final int unpaidMinor;
 
   /// How many invoices [unpaidMinor] is made of.
   final int unpaidCount;
 
-  /// This turnover where money received counts, by the rule [countedOn], with what it therefore leaves out.
-  SmallBusinessTurnover countedWhenPaid(OpenInvoices open, CountedOn countedOn) => SmallBusinessTurnover(
+  /// This turnover where money received counts, by [rule], with what it therefore leaves out.
+  SmallBusinessTurnover countedWhenPaid(OpenInvoices open, CountedOnRule rule) => SmallBusinessTurnover(
     year: year,
     turnoverMinor: turnoverMinor,
     limits: limits,
     unsaidMinor: unsaidMinor,
     notCounted: notCounted,
     tillCounted: tillCounted,
-    countedOn: countedOn,
+    countedOn: rule.countedOn,
+    countedOnConfirmed: rule.confirmed,
+    betweenRules: open.betweenRules,
     unpaidMinor: open.unpaidMinor,
     unpaidCount: open.unpaidCount,
     undated: open.undated,

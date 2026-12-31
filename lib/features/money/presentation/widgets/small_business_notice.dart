@@ -97,6 +97,13 @@ class SmallBusinessNotice extends ConsumerWidget {
           ),
           severity: InlineBannerSeverity.info,
         ),
+      if (standing.running.betweenRules.isNotEmpty || standing.before.betweenRules.isNotEmpty)
+        InlineBanner(
+          key: const ValueKey('small-business-between-rules'),
+          icon: Icons.event_busy_outlined,
+          text: _betweenRulesText(context, standing),
+          severity: InlineBannerSeverity.info,
+        ),
       if (!running.tillCounted && sellsAtTill)
         InlineBanner(
           key: const ValueKey('small-business-till-not-counted'),
@@ -115,13 +122,29 @@ class SmallBusinessNotice extends ConsumerWidget {
     ].join(', ');
   }
 
-  /// On which day an invoice counts here, and what of [running] waits for its money: the turnover is smaller by it.
+  /// The goods that count in no year, of both years of [standing]: the turnover of the year before still decides about this one.
+  String _betweenRulesText(BuildContext context, SmallBusinessStanding standing) {
+    final l10n = context.l10n;
+    final years = [standing.before, standing.running].where((y) => y.betweenRules.isNotEmpty);
+    final documents = [for (final y in years) ...y.betweenRules];
+    final sum = years.fold(0, (total, y) => total + y.betweenRulesMinor);
+    final text = l10n.smallBusinessBetweenRules(
+      _namesOf(context, documents),
+      documents.skip(_named).length,
+      documents.length,
+      appFormatOf(context).moneyIn(currency).formatMinor(sum),
+    );
+    return years.every((y) => y.countedOnConfirmed) ? text : l10n.smallBusinessRuleUnconfirmed(text);
+  }
+
+  /// On which day an invoice counts here, whether that rule is confirmed, and what of [running] waits for its money: the turnover is smaller by it.
   String _countedOnText(BuildContext context, SmallBusinessTurnover running) {
     final l10n = context.l10n;
     final money = appFormatOf(context).moneyIn(currency);
     final open = running.unpaidMinor;
+    final day = l10n.smallBusinessCountedOn(running.countedOn.name);
     return [
-      l10n.smallBusinessCountedOn(running.countedOn.name),
+      if (running.countedOnConfirmed) day else l10n.smallBusinessRuleUnconfirmed(day),
       if (open > 0) l10n.smallBusinessUnpaid(money.formatMinor(open), running.unpaidCount),
       if (open < 0) l10n.smallBusinessToGiveBack(money.formatMinor(-open)),
     ].join(' ');
