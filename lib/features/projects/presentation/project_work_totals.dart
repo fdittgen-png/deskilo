@@ -11,18 +11,22 @@ import '../../../l10n/app_localizations.dart';
 import '../domain/project_work_report.dart';
 import 'project_time_words.dart';
 
+/// [net] as money, or that it is not known.
+String _netText(AppLocalizations l10n, AppFormat format, int? net) =>
+    net == null ? l10n.stockPutAwayCostUnknown : format.money(net);
+
 /// The figures of [totals], a name and a figure each; the cost only for who may read it.
 List<(String, String)> projectWorkFigures(AppLocalizations l10n, AppFormat format, ProjectWorkTotals totals) => [
   (l10n.dataReportColumnHours, projectTimeText(l10n, format, totals.minutes)),
   (l10n.projectWorkBillableHours, projectTimeText(l10n, format, totals.billableMinutes)),
-  (l10n.projectWorkNet, format.money(totals.net)),
+  (l10n.projectWorkNet, _netText(l10n, format, totals.net)),
   if (totals.cost case final cost?) (l10n.projectWorkCost, format.money(cost)),
 ];
 
 /// What the figures of [totals] leave out, a sentence each: work of a later day, and costs typed with VAT.
 List<String> projectWorkLeftOut(AppLocalizations l10n, AppFormat format, ProjectWorkTotals totals) => [
   if (totals.later > 0)
-    l10n.projectWorkLater(projectTimeText(l10n, format, totals.laterMinutes), format.money(totals.laterNet)),
+    l10n.projectWorkLater(projectTimeText(l10n, format, totals.laterMinutes), _netText(l10n, format, totals.laterNet)),
   if (totals.costsWithVat > 0) l10n.projectsCostsWithVat(totals.costsWithVat),
 ];
 

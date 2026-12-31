@@ -120,11 +120,12 @@ class ProjectInvoiceChoice {
   ProjectInvoiceChoice onto(List<ProjectEntry> entries, {required String today}) =>
       ProjectInvoiceChoice._over(entries, today: today, ticks: ticked);
 
-  /// What the ticked lines come to before VAT, in a currency with [digits] decimals.
-  ExactDecimal total(int digits) => projectAmountSum([
-    for (final e in chosen)
-      if (e.sell case final price?) projectEntryTotal(e, price, digits),
-  ]);
+  /// What the ticked lines come to before VAT, in a currency with [digits] decimals; null while one of them has a price whose
+  /// amount before VAT is not known.
+  ExactDecimal? total(int digits) {
+    final amounts = [for (final e in chosen) if (e.sell != null) projectEntrySales(e, digits)];
+    return amounts.contains(null) ? null : projectAmountSum(amounts.nonNulls.toList());
+  }
 
   /// The latest day of the ticked work, which is the service date of the invoice; null while nothing is ticked.
   String? get serviceDay => chosen.map((e) => e.day).fold(null, (a, b) => a == null || b.compareTo(a) > 0 ? b : a);

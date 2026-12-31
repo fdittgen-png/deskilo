@@ -228,6 +228,7 @@ class ProjectEntryDraft {
     this.atTime,
     this.supplier,
     this.sell,
+    this.sellGross = false,
     this.billable = true,
     this.costNet,
     this.doer,
@@ -246,6 +247,9 @@ class ProjectEntryDraft {
   final int minutes;
   final DateTime? atTime;
   final String? supplier, sell;
+
+  /// Whether [sell] has the VAT in it.
+  final bool sellGross;
 
   /// Whether somebody is billed for it. Time the business works for itself is not: it is filed without its price.
   final bool billable;
@@ -282,6 +286,7 @@ class ProjectEntryDraft {
     atTime: atTime,
     supplier: supplier,
     sell: sell,
+    sellGross: sellGross,
     billable: billable,
     costNet: costNet,
     doer: doer,

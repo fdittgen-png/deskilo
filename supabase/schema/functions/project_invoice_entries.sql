@@ -67,7 +67,7 @@ begin
   select (select jsonb_agg(distinct first_day order by first_day) from percent where rate in (select rate from percent group by rate having count(percent)>1)),
     jsonb_agg(jsonb_strip_nulls(jsonb_build_object('line_id',e.line,'description',p.title||' · '||e.label,
      'quantity',(case when e.kind='Time' then round(e.minutes/60.0,6) else coalesce(e.quantity,1) end)::text,
-     'unit_price',round(e.sell,greatest(digits,scale(trim_scale(e.sell))))::text,'basis','net','base_quantity','1',
+     'unit_price',round(e.sell,greatest(digits,scale(trim_scale(e.sell))))::text,'basis',case when e.sell_gross then 'gross' else 'net' end,'base_quantity','1',
      'supply',case when e.item is null then coalesce(p.supply,'general') else 'goods' end,
      'place_country',case when e.item is null then abroad end,'place_vat_reviewed',case when e.item is null and abroad is not null then coalesce(p.place_vat_reviewed,false) end,
      'sells',case when e.kind='Time' or e.id=public.project_milestone_line_id(e.milestone) then 'service' end,'item_id',e.item,'variant_id',e.variant,'vat_rate_id',e.rate,

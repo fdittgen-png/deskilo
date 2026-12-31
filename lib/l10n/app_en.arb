@@ -67897,9 +67897,17 @@
   "@projectsFieldSell": {
     "description": "What the customer pays for a sale on a project, before VAT"
   },
+  "projectsFieldSellGross": "Price incl. VAT",
+  "@projectsFieldSellGross": {
+    "description": "What the customer pays for a sale on a project, with the VAT in it; also the heading of a column of such prices"
+  },
   "projectsFieldSellHourly": "Price before VAT / h",
   "@projectsFieldSellHourly": {
     "description": "What the customer pays for an hour, before VAT"
+  },
+  "projectsFieldSellHourlyGross": "Price incl. VAT / h",
+  "@projectsFieldSellHourlyGross": {
+    "description": "What the customer pays for an hour, with the VAT in it"
   },
   "projectsFieldStart": "Start",
   "@projectsFieldStart": {
@@ -68262,6 +68270,15 @@
     "description": "State of a running project with a last day.",
     "placeholders": {
       "day": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsSaleGross": "{amount} incl. VAT",
+  "@projectsSaleGross": {
+    "description": "An amount or a sum of a time or a sale whose price has the VAT in it; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
         "type": "String"
       }
     }
@@ -80849,7 +80866,7 @@
   "@searchWordsFunctionSpaceRental": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Renting out spaces\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionStandaloneInvoicing": "margin per project, hours per project, project profit",
+  "searchWordsFunctionStandaloneInvoicing": "margin per project, hours per project, project profit, price including VAT, gross price",
   "@searchWordsFunctionStandaloneInvoicing": {
     "description": "Words a person may type to find the function of the customers' projects and invoices; never shown"
   },

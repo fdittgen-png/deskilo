@@ -17,5 +17,5 @@
   "biEditorBasisWorkDay": "secondo il giorno del lavoro",
   "biEditorBasisInvoiceAndWorkDay": "secondo il mese della fattura, costi secondo il giorno del lavoro",
   "biEditorUnitTime": "Ore e minuti",
-  "searchWordsFunctionStandaloneInvoicing": "margine per progetto, ore per progetto, redditività dei progetti"
+  "searchWordsFunctionStandaloneInvoicing": "margine per progetto, ore per progetto, redditività dei progetti, prezzo IVA inclusa, prezzo lordo"
 }
