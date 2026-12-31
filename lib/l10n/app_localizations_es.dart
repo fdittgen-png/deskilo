@@ -60957,6 +60957,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get salesTaxTillReason =>
+      'La declaración del impuesto sobre las ventas no contiene nada de la caja: un recibo no indica a qué estado ni a qué autoridad fiscal corresponde su impuesto.';
+
+  @override
   String get salesTaxWorksheetCsv => 'Hoja del impuesto sobre las ventas (CSV)';
 
   @override

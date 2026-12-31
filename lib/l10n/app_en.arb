@@ -80149,6 +80149,10 @@
       }
     }
   },
+  "salesTaxTillReason": "The sales tax return holds nothing of the till: a receipt does not say for which state and which tax authority its tax is.",
+  "@salesTaxTillReason": {
+    "description": "After the number and sum of the sales at the till that the US sales tax return leaves out, on its page and in its file: why it cannot hold them"
+  },
   "salesTaxWorksheetCsv": "Sales tax worksheet (CSV)",
   "@salesTaxWorksheetCsv": {
     "description": "#2362 sales tax: salesTaxWorksheetCsv"

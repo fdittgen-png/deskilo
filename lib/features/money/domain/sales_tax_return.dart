@@ -83,12 +83,14 @@ class SalesTaxReturnRow {
 /// The worksheet as a CSV for the owner to key into the state portal:
 /// `period_start, period_end, state, line, level, jurisdiction, rate_percent,
 /// sales, tax, invoices` -- amounts with a dot, never quoted, in the grain of
-/// [currency] (dollars by default).
+/// [currency] (dollars by default). [notes] stand under the rows, one cell each
+/// behind a `#`, as in the VAT report's file.
 String salesTaxWorksheetCsv(
   List<SalesTaxReturnRow> rows, {
   required DateTime start,
   required DateTime end,
   String currency = 'USD',
+  List<String> notes = const [],
 }) {
   final out = StringBuffer(
     'period_start,period_end,state,line,level,jurisdiction,rate_percent,sales,tax,invoices\r\n',
@@ -107,6 +109,9 @@ String salesTaxWorksheetCsv(
       '${r.invoiceCount}',
     ];
     out.write('${cells.join(',')}\r\n');
+  }
+  for (final note in notes) {
+    out.write('${csvCell('# $note')}\r\n');
   }
   return out.toString();
 }

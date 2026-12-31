@@ -30383,6 +30383,7 @@
   "salesRevisionTotal": "Revisione {revision}: {total} IVA inclusa",
   "salesRevisionTotalPlain": "Revisione {revision}: {total}",
   "salesStillToDeliver": "{left} di {ordered} ancora da consegnare",
+  "salesTaxTillReason": "La dichiarazione della sales tax non contiene nulla della cassa: uno scontrino non indica a quale stato né a quale autorità fiscale spetta la sua imposta.",
   "salesTaxWorksheetCsv": "Foglio della sales tax (CSV)",
   "@salesTaxWorksheetCsv": {
     "description": "#2362 sales tax: salesTaxWorksheetCsv"

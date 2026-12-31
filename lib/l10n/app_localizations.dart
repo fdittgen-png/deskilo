@@ -91751,6 +91751,12 @@ abstract class AppLocalizations {
   /// **'{left} of {ordered} still to deliver'**
   String salesStillToDeliver(String left, String ordered);
 
+  /// After the number and sum of the sales at the till that the US sales tax return leaves out, on its page and in its file: why it cannot hold them
+  ///
+  /// In en, this message translates to:
+  /// **'The sales tax return holds nothing of the till: a receipt does not say for which state and which tax authority its tax is.'**
+  String get salesTaxTillReason;
+
   /// #2362 sales tax: salesTaxWorksheetCsv
   ///
   /// In en, this message translates to:

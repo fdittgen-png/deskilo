@@ -6,9 +6,9 @@
 -- nonprofit certificate. The summary states, per state and jurisdiction, the
 -- taxed sales and the tax collected, the sales a certificate exempted and what
 -- is outside the tax -- and nothing of another space, another period or a
--- voided invoice. Rolled back.
+-- voided invoice. What the till sold is in none of it and is counted beside it. Rolled back.
 begin;
-select plan(14);
+select plan(16);
 
 alter table public.ledger_entries disable trigger ledger_entries_supply_class;
 delete from public.tax_reference where domain = 'issuing_gate' and country = 'US';
@@ -103,6 +103,19 @@ select is((select sum(tax_cents)::int from public.sales_tax_return(current_setti
           (select sum((t ->> 'vat_cents')::int)::int from public.invoices i, jsonb_array_elements(i.vat_totals) t
             where i.workspace_id = current_setting('us.ws')::uuid),
           'the jurisdictions add up to the tax of the invoices');
+
+-- the till: a sale that stays, a sale taken back so that an invoice could be written for it, and the payment of that invoice
+insert into public.counter_receipts(workspace_id, state, kind, currency, corrects_receipt_id, number, frozen, total_minor, tax_minor, operation_id, finalized_at)
+select current_setting('us.ws')::uuid, 'finalized', x.kind, 'USD', null, x.number, '{}', x.minor, 0,
+       (select o.id from public.counter_country_operations o order by o.id limit 1), now()
+  from (values ('sale', 'T1', 6000), ('sale', 'T2', 10888), ('payment', 'T4', 10888)) x(kind, number, minor);
+insert into public.counter_receipts(workspace_id, state, kind, currency, corrects_receipt_id, number, frozen, total_minor, tax_minor, operation_id, finalized_at)
+select r.workspace_id, 'finalized', 'correction', 'USD', r.id, 'T3', '{}', r.total_minor, 0, r.operation_id, now()
+  from public.counter_receipts r where r.workspace_id = current_setting('us.ws')::uuid and r.number = 'T2';
+select is((select concat_ws(' ', t.currency, t.sale_count, t.sale_minor, t.correction_count, t.correction_minor)
+             from public.till_sales_not_in_documents_v1(current_setting('us.ws')::uuid, current_date - 1, current_date + 1) t),
+          'USD 2 16888 1 10888', 'the sales and the correction are counted beside the return, the invoice paid at the till is not');
+select is(pg_temp.line('NY', 'taxable'), '10000/888/1', 'the return holds the invoice and nothing of the till');
 
 -- a voided invoice leaves the summary
 alter table public.invoices disable trigger invoices_no_mutation;

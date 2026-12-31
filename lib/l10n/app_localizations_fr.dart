@@ -61219,6 +61219,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get salesTaxTillReason =>
+      'La déclaration de taxe de vente ne contient rien de la caisse : un ticket n’indique pas à quel État ni à quelle administration fiscale revient sa taxe.';
+
+  @override
   String get salesTaxWorksheetCsv => 'Feuille de taxe de vente (CSV)';
 
   @override

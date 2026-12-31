@@ -61058,6 +61058,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get salesTaxTillReason =>
+      'La dichiarazione della sales tax non contiene nulla della cassa: uno scontrino non indica a quale stato né a quale autorità fiscale spetta la sua imposta.';
+
+  @override
   String get salesTaxWorksheetCsv => 'Foglio della sales tax (CSV)';
 
   @override
