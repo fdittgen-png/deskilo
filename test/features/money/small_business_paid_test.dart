@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Where the law counts money received, an invoice counts for the limit for small businesses on the day it is paid: the app's
-// twin of the server's small_business_sold_when_paid, on the cases of pgTAP 1562, with the same figures.
+// twin of the server's small_business_sold_when_paid, on the cases of pgTAP 1563, with the same figures.
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/accounting_view.dart';
 import 'package:deskilo/features/money/domain/small_business_paid.dart';

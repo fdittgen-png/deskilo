@@ -377,4 +377,4 @@ revoke execute on function public.small_business_sold(uuid, integer) from public
 revoke execute on function public.invoice_payment_shares(uuid) from public, anon, authenticated;
 revoke execute on function public.small_business_turnover_of(uuid, integer) from public, anon, authenticated;
 
-select public.set_deskilo_schema_version(1562);
+select public.set_deskilo_schema_version(1563);

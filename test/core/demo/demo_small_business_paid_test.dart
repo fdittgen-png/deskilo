@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// Where the law counts money received, the Demo gives the figures of the server (pgTAP 1562, its workspace 101) for the same
+// Where the law counts money received, the Demo gives the figures of the server (pgTAP 1563, its workspace 101) for the same
 // invoices and payments, and those of its own VAT return on receipts.
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/money/demo_book_matches.dart';
@@ -118,7 +118,7 @@ void main() {
     }
   });
 
-  /// The French invoices of the server's test (1562_small_business_limit_by_tax_point.sql) in a Demo on [option].
+  /// The French invoices of the server's test (1563_small_business_limit_by_tax_point.sql) in a Demo on [option].
   _Books french(VatTaxPointOption? option, List<Invoice> invoices) {
     final books = _Books(today: 2027);
     books.money.vatReturnBasis = vatTaxPointBasis('FR', option, reference: ActiveTaxReference.current);
