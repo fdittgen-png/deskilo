@@ -2,7 +2,7 @@
 -- The day an invoice counts on for the limit for small businesses. Bonn (Germany) counts by the money that came in, on the days of the VAT
 -- return on receipts; Linz (Austria) and Bern (no row at all) by the day of issue, with the answer of before. Hamburg keeps its clock in Auckland.
 begin;
-select plan(31);
+select plan(34);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid $$;
@@ -12,9 +12,9 @@ insert into public.workspaces(id,name,country_code,currency_code,timezone,create
 select pg_temp.u(n), name, country, cur, tz, pg_temp.u(1), 'prod', 'exempt', '{"moneyTab":true,"services":true,"invoicing":true,"counterReceipts":true}', legal::jsonb
   from (values (101,'Bonn','DE','EUR','Europe/Berlin','{"vat_tax_point": "cash", "vat_exigibility": "payment"}'), (102,'Hamburg','DE','EUR','Pacific/Auckland','{}'), (103,'Linz','AT','EUR','Europe/Vienna','{}'),
                (104,'Bern','CH','CHF','Europe/Zurich','{}'), (105,'Ulm','DE','EUR','Europe/Berlin','{}'), (106,'Celle','DE','EUR','Europe/Berlin','{}'),
-               (107,'Fulda','DE','EUR','Europe/Berlin','{}')) w(n, name, country, cur, tz, legal);
+               (107,'Fulda','DE','EUR','Europe/Berlin','{}'), (108,'Lille','FR','EUR','Europe/Paris','{}')) w(n, name, country, cur, tz, legal);
 insert into public.members(id,workspace_id,user_id,is_owner,is_admin,status)
-select pg_temp.u(100 + n), pg_temp.u(n), pg_temp.u(1), true, true, 'active' from generate_series(101, 107) n;
+select pg_temp.u(100 + n), pg_temp.u(n), pg_temp.u(1), true, true, 'active' from generate_series(101, 108) n;
 select set_config('request.jwt.claims', json_build_object('sub', pg_temp.u(1), 'role', 'authenticated')::text, true);
 
 -- an invoice with its lines, each amount with what it says it sold; a grouping names the invoices it asks for together
@@ -281,6 +281,14 @@ select is((select string_agg(concat_ws(' ', a->>'turnover_minor', jsonb_array_le
 select is((select count(*) from (values (103), (104)) x(w) cross join (values (2025), (2026)) z(y)
             where pg_temp.answer(w, y)::text is distinct from pg_temp.answer_before(pg_temp.u(w), y)::text), 0::bigint, 'with the answer of before, to the byte');
 select ok(not (pg_temp.answer(103) ? 'counts_on'), 'and nothing beside it');
+
+-- ── France: the rule holds from 1 July 2026, so for the year 2026, and the year before keeps its own ──
+select pg_temp.invoice(108, 1701, '2025-12-20 10:00+01', '[[3500, "service"]]');
+select pg_temp.paid(108, 1701, '[["2026-01-05 10:00+01", 3500]]');
+select pg_temp.invoice(108, 1702, '2025-11-01 10:00+01', '[[700, "goods"]]', null, 'EUR', '{"seller_country": "FR", "vat_exigibility": "payment", "vat_exigibility_goods": "delivery"}');
+select is(pg_temp.answer(108, 2025)->>'turnover_minor', '4200', '2025 counts by the day of issue');
+select is(pg_temp.answer(108, 2025)::text, pg_temp.answer_before(pg_temp.u(108), 2025)::text, 'with the answer of before, to the byte');
+select is((pg_temp.answer(108)->>'counts_on') || ' ' || pg_temp.sums(108), 'tax_due 3500 0 3500 open 0 0', 'issued in December 2025 and paid in January 2026, the service stands in both years');
 
 -- ── nobody but the server reads the parts ────────────────────────────────
 select is((select count(*) from unnest(array['public.small_business_day_rule(text, date)', 'public.small_business_split(jsonb, jsonb, bigint)', 'public.invoice_money_in(uuid)',

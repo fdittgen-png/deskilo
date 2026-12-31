@@ -174,46 +174,47 @@ void main() {
     test('a service counts when it is paid, each part on its day', () {
       final books = french()
         ..add(
-          _invoice('F1', DateTime(2025, 12), [_line(10000)], exigibility: 'payment'),
-          payments: [(DateTime(2025, 12, 31), 4000), (DateTime(2026, 1, 2), 6000)],
+          _invoice('F1', DateTime(2026, 12), [_line(10000)], exigibility: 'payment'),
+          payments: [(DateTime(2026, 12, 31), 4000), (DateTime(2027, 1, 2), 6000)],
         );
-      expect(books.sums(2025), (4000, 0, 4000, 6000, 1));
-      expect(books.sums(2026), (6000, 0, 6000, 0, 0));
+      expect(books.sums(2026), (4000, 0, 4000, 6000, 1));
+      expect(books.sums(2027), (6000, 0, 6000, 0, 0));
     });
 
     test('a business that chose invoices counts them the day they are issued, and waits for nothing', () {
       final books = french(option: VatTaxPointOption.invoice)
-        ..add(_invoice('F1', DateTime(2025, 12, 31), [_line(10000)]), payments: [(DateTime(2026, 1, 2), 10000)])
-        ..add(_invoice('F2', DateTime(2025, 12, 30), [_line(-500)]));
-      expect(books.sums(2025), (9500, 0, 9500, 0, 0));
-      expect(books.sums(2026), (0, 0, 0, 0, 0));
+        ..add(_invoice('F1', DateTime(2026, 12, 31), [_line(10000)]), payments: [(DateTime(2027, 1, 2), 10000)])
+        ..add(_invoice('F2', DateTime(2026, 12, 30), [_line(-500)]));
+      expect(books.sums(2026), (9500, 0, 9500, 0, 0));
+      expect(books.sums(2027), (0, 0, 0, 0, 0));
     });
 
     test('what an invoice says stays true when the business chooses again', () {
       final books = french(option: VatTaxPointOption.invoice)
-        ..add(_invoice('F1', DateTime(2025, 12, 31), [_line(700)], exigibility: 'payment'), payments: [(DateTime(2026, 1, 2), 700)]);
-      expect(books.sums(2026), (700, 0, 700, 0, 0));
+        ..add(_invoice('F1', DateTime(2026, 12, 31), [_line(700)], exigibility: 'payment'), payments: [(DateTime(2027, 1, 2), 700)]);
+      expect(books.sums(2027), (700, 0, 700, 0, 0));
       final before = french()
-        ..add(_invoice('F1', DateTime(2025, 12, 31), [_line(700)], exigibility: 'invoice'), payments: [(DateTime(2026, 1, 2), 700)]);
-      expect(before.sums(2025), (700, 0, 700, 0, 0));
+        ..add(_invoice('F1', DateTime(2026, 12, 31), [_line(700)], exigibility: 'invoice'), payments: [(DateTime(2027, 1, 2), 700)]);
+      expect(before.sums(2026), (700, 0, 700, 0, 0));
     });
 
     test('goods count on the day of their delivery, the services beside them when they are paid', () {
       final books = french()
         ..add(
-          _invoice('F1', DateTime(2026, 1, 5), [dueLine('goods', 3000, 0, '2025-12-20'), _line(1000)], exigibility: 'payment'),
-          payments: [(DateTime(2026, 1, 10), 2000)],
+          _invoice('F1', DateTime(2027, 1, 5), [dueLine('goods', 3000, 0, '2026-12-20'), _line(1000)], exigibility: 'payment'),
+          payments: [(DateTime(2027, 1, 10), 2000)],
         )
-        ..add(_invoice('F2', DateTime(2026, 1, 6), [dueLine('goods', 800, 0, null)], exigibility: 'payment'));
-      expect(books.sums(2025), (3000, 3000, 0, 0, 0));
-      expect(books.sums(2026), (1300, 800, 500, 500, 1), reason: 'half of the money pays half of the service');
+        ..add(_invoice('F2', DateTime(2027, 1, 6), [dueLine('goods', 800, 0, null)], exigibility: 'payment'));
+      expect(books.sums(2026), (3000, 3000, 0, 0, 0));
+      expect(books.sums(2027), (1300, 800, 500, 500, 1), reason: 'half of the money pays half of the service');
     });
   });
 
   test('the data says which day counts: Germany the money, France the day the VAT falls due, a country without the row the day of issue', () {
     expect(countedOnOf('DE', asOf: '2026-06-01'), CountedOn.paid);
     expect(countedOnOf('DE', asOf: '2024-12-31'), CountedOn.issued);
-    expect(countedOnOf('FR', asOf: '2026-06-01'), CountedOn.taxDue);
+    expect(countedOnOf('FR', asOf: '2026-07-01'), CountedOn.taxDue);
+    expect(countedOnOf('FR', asOf: '2026-06-30'), CountedOn.issued);
     for (final country in ['AT', 'CH', '']) {
       expect(countedOnOf(country, asOf: '2026-06-01'), CountedOn.issued, reason: country);
     }

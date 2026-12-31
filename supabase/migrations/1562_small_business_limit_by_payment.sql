@@ -20,12 +20,13 @@ insert into public.tax_reference
   (domain, country, key, valid_from, value, source, confirmed)
 values
 ('tax_point', 'DE', 'small_business', '2025-01-01', '{"standard":"receipt","invoice_option":false,"cash_option":false,"cash_backstop":"none"}'::jsonb, '§ 19 (2) UStG, gesetze-im-internet.de: the turnover of a small business is what it received, for goods and services alike', true),
-('tax_point', 'FR', 'small_business', '2025-01-01', '{"standard":"receipt","invoice_option":true,"cash_option":false,"cash_backstop":"none","goods":"delivery"}'::jsonb, 'BOI-TVA-DECLA-40-10-10 of 1 July 2026, § 130 to 295: the turnover is made of the sales whose VAT has fallen due, a service when it is paid, or invoiced where the seller chose that, goods on their day in the return. Not confirmed by a professional', false)
+('tax_point', 'FR', 'small_business', '2026-07-01', '{"standard":"receipt","invoice_option":true,"cash_option":false,"cash_backstop":"none","goods":"delivery"}'::jsonb, 'BOI-TVA-DECLA-40-10-10 of 1 July 2026, § 180, read in a reprint: the turnover is made of the sales whose VAT has fallen due. That a service falls due with its payment, or its invoice where the seller chose that, and goods on their day is the rule of the return. Not confirmed by a professional', false)
 on conflict (domain, country, key, valid_from) do nothing;
 -- END GENERATED SEED
 
 -- Which day an invoice counts on for the limit for small businesses in [p_country] on the day [p_on]: 'issued', 'paid', or 'tax_due'
 -- where a business may choose invoices or goods have a day of their own. Only the country's own row speaks; without one it is the day of issue.
+-- A year takes the rule of its last day (the running one of today), so where a rule changes an invoice can stand in two years, or a delivery in none.
 create function public.small_business_day_rule(p_country text, p_on date)
 returns text language sql stable security definer set search_path = public as $fn$
   select coalesce((select case when t.value ->> 'standard' is distinct from 'receipt' then 'issued'

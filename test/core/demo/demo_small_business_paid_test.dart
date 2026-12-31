@@ -18,7 +18,10 @@ import '../../features/money/goods_due_fixture.dart';
 
 /// The Demo's money with invoices and what came in for them.
 class _Books {
-  final money = DemoMoney(clock: () => DateTime(2026, 6, 1, 12));
+  /// The books as they stand in June of [today].
+  _Books({int today = 2026}) : money = DemoMoney(clock: () => DateTime(today, 6, 1, 12));
+
+  final DemoMoney money;
 
   /// Issues [id] on [on] for [services] and [goods]; with [groups] it asks for those invoices together.
   void issue(String id, DateTime on, {List<int> services = const [], int goods = 0, List<String> groups = const []}) {
@@ -117,7 +120,7 @@ void main() {
 
   /// The French invoices of the server's test (1562_small_business_limit_by_tax_point.sql) in a Demo on [option].
   _Books french(VatTaxPointOption? option, List<Invoice> invoices) {
-    final books = _Books();
+    final books = _Books(today: 2027);
     books.money.vatReturnBasis = vatTaxPointBasis('FR', option, reference: ActiveTaxReference.current);
     books.money.invoices.addAll(invoices);
     return books;
@@ -128,46 +131,57 @@ void main() {
 
   /// The turnover, its open part and the number of open invoices in 2025 and in 2026.
   Future<List<(int, int, int)>> yearsOf(_Books books) async => [
-    for (final year in [2025, 2026])
+    for (final year in [2026, 2027])
       if (await books.answer(year, country: 'FR') case final t) (t.turnoverMinor, t.unpaidMinor, t.unpaidCount),
   ];
 
   test('France: a service when it is paid, goods on their delivery, with the figures of the server and of the return', () async {
     final books = french(null, [
-      dueInvoice('F2001', DateTime(2025, 12), [service(10000)]),
-      dueInvoice('F2004', DateTime(2025, 12, 31), [service(600)], legal: byInvoices),
-      dueInvoice('F2002', DateTime(2026, 1, 5), [dueLine('goods', 3000, 0, '2025-12-20'), service(1000)]),
-      dueInvoice('F2003', DateTime(2026, 1, 6), [dueLine('goods', 800, 0, null)]),
+      dueInvoice('F2001', DateTime(2026, 12), [service(10000)]),
+      dueInvoice('F2004', DateTime(2026, 12, 31), [service(600)], legal: byInvoices),
+      dueInvoice('F2002', DateTime(2027, 1, 5), [dueLine('goods', 3000, 0, '2026-12-20'), service(1000)]),
+      dueInvoice('F2003', DateTime(2027, 1, 6), [dueLine('goods', 800, 0, null)]),
     ])
-      ..pay('F2001', [(DateTime(2025, 12, 31, 23, 30), 4000), (DateTime(2026, 1, 2), 6000)])
-      ..pay('F2002', [(DateTime(2026, 1, 10), 2000)]);
+      ..pay('F2001', [(DateTime(2026, 12, 31, 23, 30), 4000), (DateTime(2027, 1, 2), 6000)])
+      ..pay('F2002', [(DateTime(2027, 1, 10), 2000)]);
     expect(await yearsOf(books), [(7600, 6000, 1), (7300, 500, 1)]);
-    expect((await books.answer(2026, country: 'FR')).countedOn, CountedOn.taxDue);
-    expect([for (final year in [2025, 2026]) returned(books, year)], [7600, 7300]);
+    expect((await books.answer(2027, country: 'FR')).countedOn, CountedOn.taxDue);
+    expect([for (final year in [2026, 2027]) returned(books, year)], [7600, 7300]);
   });
 
   test('France: a business that chose invoices counts a service when it is invoiced', () async {
     final books = french(VatTaxPointOption.invoice, [
-      dueInvoice('F2101', DateTime(2025, 12, 31), [service(10000)], legal: byInvoices),
-      dueInvoice('F2103', DateTime(2025, 12, 30), [service(-500)], legal: const {'seller_country': 'FR'}),
-      dueInvoice('F2102', DateTime(2025, 12, 31), [service(700)]),
-      dueInvoice('F2104', DateTime(2025, 12, 29), [service(300)], legal: byInvoices),
+      dueInvoice('F2101', DateTime(2026, 12, 31), [service(10000)], legal: byInvoices),
+      dueInvoice('F2103', DateTime(2026, 12, 30), [service(-500)], legal: const {'seller_country': 'FR'}),
+      dueInvoice('F2102', DateTime(2026, 12, 31), [service(700)]),
+      dueInvoice('F2104', DateTime(2026, 12, 29), [service(300)], legal: byInvoices),
     ])
-      ..pay('F2101', [(DateTime(2026, 1, 2), 10000)])
-      ..pay('F2102', [(DateTime(2026, 1, 2), 700)])
-      ..pay('F2104', [(DateTime(2026, 1, 3), 300)]);
+      ..pay('F2101', [(DateTime(2027, 1, 2), 10000)])
+      ..pay('F2102', [(DateTime(2027, 1, 2), 700)])
+      ..pay('F2104', [(DateTime(2027, 1, 3), 300)]);
     expect(await yearsOf(books), [(9800, 700, 1), (700, 0, 0)]);
-    expect([for (final year in [2025, 2026]) returned(books, year)], [9800, 700]);
+    expect([for (final year in [2026, 2027]) returned(books, year)], [9800, 700]);
   });
 
   test('France: only the part of the service in money without a day is named', () async {
     final books = french(null, [
-      dueInvoice('F2201', DateTime(2026, 2), [dueLine('goods', 1000, 0, null), service(1000)]),
-    ])..pay('F2201', [(DateTime(2026, 2, 5), 400)]);
+      dueInvoice('F2201', DateTime(2027, 2), [dueLine('goods', 1000, 0, null), service(1000)]),
+    ])..pay('F2201', [(DateTime(2027, 2, 5), 400)]);
     books.money.invoiceMatchesStore['F2201'] = books.money.invoiceMatchesStore['F2201']!.copyWith(paidCents: 1000);
-    final t = await books.answer(2026, country: 'FR');
+    final t = await books.answer(2027, country: 'FR');
     expect((t.turnoverMinor, t.unpaidMinor, t.unpaidCount), (1200, 500, 1));
     expect(t.undated, [(number: 'F2201', currency: 'EUR', amountMinor: 300)]);
+  });
+
+  test('France: each year has its own rule, so an invoice of December 2025 paid in January 2026 stands in both', () async {
+    final books = french(null, [
+      dueInvoice('F1701', DateTime(2025, 12, 20), [service(3500)]),
+      dueInvoice('F1702', DateTime(2025, 11), [dueLine('goods', 700, 0, null)]),
+    ])..pay('F1701', [(DateTime(2026, 1, 5), 3500)]);
+    final before = await books.answer(2025, country: 'FR');
+    final after = await books.answer(2026, country: 'FR');
+    expect((before.countedOn, before.turnoverMinor, before.unpaidMinor), (CountedOn.issued, 4200, 0));
+    expect((after.countedOn, after.turnoverMinor, after.unpaidMinor), (CountedOn.taxDue, 3500, 0));
   });
 
   test('a limit passed by what was invoiced is not passed before the money is there', () async {

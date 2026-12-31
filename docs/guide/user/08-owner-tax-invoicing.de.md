@@ -338,8 +338,8 @@ Ein Betrieb unter der Grenze für Kleinunternehmer berechnet keine Umsatzsteuer.
 - Rechnungen und Belege in einer anderen Währung werden genannt und nicht mitgezählt. Der Verkauf von Betriebsausstattung zählt hier mit, obwohl das französische Recht ihn ausnimmt: Ziehen Sie ihn selbst ab.
 - In Deutschland zählt eine Rechnung am Tag ihrer Zahlung, eine Teilzahlung mit ihrem Anteil. Eine Gutschrift wird abgezogen, wenn Sie das Geld zurückgeben. Was berechnet und noch nicht bezahlt ist, steht mit seiner Summe neben dem Umsatz und zählt noch nicht.
 - Ist eine Rechnung in Deutschland oder in Frankreich als bezahlt vermerkt, aber kein Zahlungstag festgehalten, nennt der Hinweis sie und zählt sie nicht mit.
-- In Frankreich zählt der Tag, an dem die Umsatzsteuer fällig würde. Eine Dienstleistung zählt am Tag ihrer Zahlung, oder am Tag ihrer Rechnung, wenn Sie das für Ihre Umsatzsteuer gewählt haben. Waren zählen am Tag ihrer Lieferung, oder am Tag der Rechnung, wenn sie keinen Liefertag nennt.
-- In jedem anderen Land zählt die App eine Rechnung am Tag ihrer Ausstellung.
+- In Frankreich gilt seit dem 1. Juli 2026 eine neue Regel, und die App wendet sie für 2026 und jedes spätere Jahr an: Es zählt der Tag, an dem die Umsatzsteuer fällig würde. Eine Dienstleistung zählt am Tag ihrer Zahlung, oder am Tag ihrer Rechnung, wenn Sie das für Ihre Umsatzsteuer gewählt haben. Waren zählen am Tag ihrer Lieferung, oder am Tag der Rechnung, wenn sie keinen Liefertag nennt.
+- Für 2025 und frühere Jahre in Frankreich und in jedem anderen Land zählt die App eine Rechnung am Tag ihrer Ausstellung. Eine Rechnung für eine Dienstleistung in Frankreich, die im Dezember 2025 ausgestellt und im Januar 2026 bezahlt wurde, zählt deshalb in beiden Jahren.
 - In Frankreich sind die Grenzen im Jahr der Gründung auf die restlichen Tage des Jahres gekürzt. Die App kennt Ihren ersten Geschäftstag nicht und zeigt die vollen Grenzen.
 - Die App ändert Ihre Einstellung zur Umsatzsteuer nie von selbst und entscheidet nicht, welcher Verkauf der erste mit Umsatzsteuer ist. Fragen Sie Ihr Finanzamt.
 

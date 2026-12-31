@@ -111,6 +111,7 @@ enum CountedOn {
 const _countedOnKey = 'small_business';
 
 /// Which day counts in [country] on the day [asOf]: only its own row says so. The twin of the server's small_business_day_rule.
+// each year takes the rule of its own last day, so where a rule changes an invoice can stand in both years
 CountedOn countedOnOf(String country, {String? asOf, TaxReferenceSet? reference}) {
   for (final row in (reference ?? ActiveTaxReference.current).ownRows(TaxDomain.taxPoint, country, asOf: asOf)) {
     if (row.key != _countedOnKey) continue;
