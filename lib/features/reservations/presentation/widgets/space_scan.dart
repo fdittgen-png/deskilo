@@ -196,12 +196,16 @@ class _SpaceSheet extends ConsumerStatefulWidget {
 class _SpaceSheetState extends ConsumerState<_SpaceSheet> {
   bool _busy = false;
 
-  ({DateTime start, DateTime end}) get _window => walkUpWindow(
-        ref.read(bookingGranularityProvider).value ??
-            BookingGranularity.flexible,
-        ref.read(clockProvider).now(),
-        windows: ref.read(bookingWindowsProvider),
-      );
+  /// The time this sheet says, asks about and books: the one the opener chose while it is not over, else from now on.
+  ({DateTime start, DateTime end}) get _window {
+    final now = ref.read(clockProvider).now();
+    if (widget.initialWindow case final chosen? when chosen.end.isAfter(now)) return chosen;
+    return walkUpWindow(
+      ref.read(bookingGranularityProvider).value ?? BookingGranularity.flexible,
+      now,
+      windows: ref.read(bookingWindowsProvider),
+    );
+  }
 
   void _setBusy(bool busy) => setState(() => _busy = busy);
 
@@ -420,6 +424,7 @@ class _SpaceSheetState extends ConsumerState<_SpaceSheet> {
             title: title,
             myId: me?.id,
             busy: _busy,
+            begun: !window.start.isAfter(ref.read(clockProvider).now()),
             onCheckInExisting: _checkInExisting,
             onCheckOutExisting: _checkOutExisting,
             onCheckInNow: () => _booking.create(space.ids, checkIn: true),
@@ -429,14 +434,14 @@ class _SpaceSheetState extends ConsumerState<_SpaceSheet> {
               knownPrice: priceLine,
               levelName: level?.name,
               subjects: _subjectOptions(l10n, granted: granted),
-              initial: widget.initialWindow ?? _window,
+              initial: window,
             ),
           ).children(context),
         // #4690, #4720 -- renting the place out to a customer or a member: a level, an office, a table or a seat
         SpaceRentOutButton(
           place: _rentalPlace(),
           title: title,
-          initial: widget.initialWindow ?? _window,
+          initial: window,
           business: (
             id: workspace?.id ?? '',
             name: workspace?.name ?? '',
