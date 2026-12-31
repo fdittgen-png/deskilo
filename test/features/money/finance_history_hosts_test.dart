@@ -335,14 +335,14 @@ void main() {
         rows.first,
         'number,workspace,issued_at,due_on,state,currency,total,paid,'
         'remaining,reminders,invoice_id,record,source,paid_at,payment_id,'
-        'description,installation_id,workspace_id',
+        'description,installation_id,workspace_id,issued_on',
       );
       expect(rows, hasLength(4));
-      expect(rows[1], endsWith(',"b1",invoice,"Lyon",,,,"inst-b","ws-Lyon"'));
+      expect(rows[1], endsWith(',"b1",invoice,"Lyon",,,,"inst-b","ws-Lyon",2026-09-01'));
       expect(
         rows[2],
         '"R-new","Lyon",,,"confirmed","CHF",,80.00,,,,payment,"Lyon",'
-        '2026-09-28T00:00:00.000Z,"new","Card","inst-b","ws-Lyon"',
+        '2026-09-28T00:00:00.000Z,"new","Card","inst-b","ws-Lyon",',
       );
       expect(rows[3], contains(',"KWD",,1.234,'));
     });
@@ -370,7 +370,7 @@ void main() {
       expect(rows[2], startsWith('"\'=HYPERLINK(""http://evil"")",'));
       expect(
         rows[2],
-        endsWith(',payment,"home",2026-09-01T00:00:00.000Z,"x","\'+1 row","inst-home","ws-Office A"'),
+        endsWith(',payment,"home",2026-09-01T00:00:00.000Z,"x","\'+1 row","inst-home","ws-Office A",'),
       );
     });
 
