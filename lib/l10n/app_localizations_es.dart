@@ -51211,7 +51211,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectsFieldSell => 'Precio sin IVA';
 
   @override
+  String get projectsFieldSellGross => 'Precio con IVA';
+
+  @override
   String get projectsFieldSellHourly => 'Precio sin IVA / h';
+
+  @override
+  String get projectsFieldSellHourlyGross => 'Precio con IVA / h';
 
   @override
   String get projectsFieldStart => 'Inicio';
@@ -51474,6 +51480,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String projectsRunsUntil(String day) {
     return 'En curso hasta el $day';
+  }
+
+  @override
+  String projectsSaleGross(String amount) {
+    return '$amount IVA incluido';
   }
 
   @override
@@ -52438,6 +52449,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String purchaseOrderPriceElsewhere(String price, String currency) {
     return 'El precio del proveedor es $price. Este pedido está en $currency: el precio no se convierte.';
+  }
+
+  @override
+  String purchaseOrderPriceNet(String amount) {
+    return '$amount sin IVA';
   }
 
   @override
@@ -53757,6 +53773,43 @@ class AppLocalizationsEs extends AppLocalizations {
       'Usted registra esta respuesta como emisor. No es la firma del cliente y no factura nada.';
 
   @override
+  String get quoteKeptByDelivery =>
+      'Se entregaron mercancías con este presupuesto. Factúralo o recoge primero las mercancías.';
+
+  @override
+  String get quoteKeptByDeposit =>
+      'Se pidió un anticipo sobre este presupuesto. Haz primero una nota de crédito de la factura de anticipo.';
+
+  @override
+  String get quoteKeptByDraft =>
+      'Este presupuesto tiene una factura sin terminar. Se eliminaría con él.';
+
+  @override
+  String get quoteKeptByInvoice =>
+      'Se emitió una factura con este presupuesto. Se queda como está.';
+
+  @override
+  String get quoteKeptByOrder =>
+      'Un pedido hecho con este presupuesto sigue vigente. Cancela primero el pedido.';
+
+  @override
+  String get quoteKeptByPartnerOrder =>
+      'La empresa vinculada aún tiene un pedido de este presupuesto. Primero debe cancelarlo.';
+
+  @override
+  String get quoteKeptByService =>
+      'Un servicio de este presupuesto está en curso o terminado. Cancela primero el servicio o factura el presupuesto.';
+
+  @override
+  String get quoteKeptOpenDeposit => 'Abrir la factura de anticipo';
+
+  @override
+  String get quoteKeptOpenService => 'Abrir el servicio';
+
+  @override
+  String get quoteKeptShowDeliveries => 'Ver las entregas';
+
+  @override
   String quoteLineComesTo(String line, String amount) {
     return '$line = $amount';
   }
@@ -53855,6 +53908,39 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get quoteSetAsideAction => 'Archivar';
+
+  @override
+  String get quoteSetAsideDraftBody =>
+      'Este presupuesto tiene una factura sin terminar. Si archiva el presupuesto, la factura sin terminar se elimina con él.';
+
+  @override
+  String get quoteSetAsideDraftDelete => 'Eliminar y archivar';
+
+  @override
+  String get quoteSetAsideDraftKeep => 'Conservar ambos';
+
+  @override
+  String get quoteSetAsideDraftTitle =>
+      '¿Eliminar también la factura sin terminar?';
+
+  @override
+  String get quoteSetAsideIntro =>
+      'El cliente aceptó este presupuesto, pero no saldrá adelante. Ya no será pedido ni factura. No se puede deshacer.';
+
+  @override
+  String quoteSetAsideOn(String date, String reason) {
+    return 'Archivado el $date: $reason';
+  }
+
+  @override
+  String get quoteSetAsideReason => 'Motivo';
+
+  @override
+  String get quoteSetAsideReasonNeeded =>
+      'Indique el motivo, con 500 caracteres como máximo.';
+
+  @override
   String get quoteSourceEmail => 'Por correo electrónico';
 
   @override
@@ -53891,6 +53977,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get quoteStatusSent => 'Enviado';
+
+  @override
+  String get quoteStatusSetAside => 'Archivado';
 
   @override
   String get quoteTotal => 'Total';
@@ -61419,7 +61508,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomerQuotes =>
-      'cotización, estimación, anticipo, señal, arras, pago a cuenta';
+      'cotización, estimación, anticipo, señal, arras, pago a cuenta, archivar, presupuesto perdido';
 
   @override
   String get searchWordsFunctionDataTakeOn =>
@@ -61510,7 +61599,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'feriado, puente, navidad, cerrado';
 
   @override
-  String get searchWordsFunctionPurchaseOrders => 'comprar, compra, reponer';
+  String get searchWordsFunctionPurchaseOrders =>
+      'comprar, compra, reponer, precio con IVA';
 
   @override
   String get searchWordsFunctionRoleManagement =>
@@ -61546,7 +61636,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStandaloneInvoicing =>
-      'margen por proyecto, horas por proyecto, rentabilidad de proyectos';
+      'margen por proyecto, horas por proyecto, rentabilidad de proyectos, precio con IVA, precio bruto';
 
   @override
   String get searchWordsFunctionStockManagement =>
@@ -70587,6 +70677,40 @@ class AppLocalizationsEs extends AppLocalizations {
       'Direcciones, las plantas de cada una y la sede de cada socio';
 
   @override
+  String smallBusinessBetweenRules(
+    String documents,
+    int more,
+    int count,
+    String total,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: ' y $more más',
+      one: ' y 1 más',
+      zero: '',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: ', $total en total',
+      one: '',
+      zero: '',
+    );
+    return 'Estos importes no cuentan en ningún año, porque la regla cambió entre los dos años: $documents$_temp0$_temp1. Los bienes se entregaron, o el dinero llegó, antes del año de la factura. Pregunte a su asesor fiscal a qué año pertenecen.';
+  }
+
+  @override
+  String smallBusinessCountedOn(String day) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      'paid': 'Aquí una factura cuenta el día en que se paga.',
+      'taxDue': 'Aquí un servicio cuenta el día en que se paga, o el día de su factura si usted eligió eso para su IVA. Los bienes cuentan el día en que se entregan.',
+      'other': 'Aquí una factura cuenta el día en que se emite.',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String smallBusinessEndedOnDay(
     String measures,
     String year,
@@ -70703,6 +70827,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String smallBusinessRuleUnconfirmed(String message) {
+    return '$message Un profesional fiscal todavía no ha confirmado esta regla.';
+  }
+
+  @override
   String smallBusinessTillNews(String limit, String day) {
     return 'Las ventas de la caja cuentan ahora para el límite de pequeñas empresas. Con ellas, su volumen de negocio superó $limit el $day.';
   }
@@ -70720,8 +70849,36 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String smallBusinessToGiveBack(String amount) {
+    return 'Queda por devolver: $amount. Este importe se resta cuando usted lo devuelve.';
+  }
+
+  @override
+  String smallBusinessUndated(String documents, int more, String year) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: ' y $more más',
+      one: ' y 1 más',
+      zero: '',
+    );
+    return 'Pagado, pero sin día de pago registrado: $documents$_temp0. Estos importes faltan en su volumen de negocio de $year.';
+  }
+
+  @override
   String get smallBusinessUnknown =>
       'Su volumen de negocio para el límite de pequeñas empresas no se conoce, porque no se pudo leer.';
+
+  @override
+  String smallBusinessUnpaid(String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count facturas',
+      one: '1 factura',
+    );
+    return 'Aún sin pagar: $amount de $_temp0. Este importe cuenta cuando llega el dinero.';
+  }
 
   @override
   String smallBusinessUnsaid(String amount) {

@@ -51431,7 +51431,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectsFieldSell => 'Prix HT';
 
   @override
+  String get projectsFieldSellGross => 'Prix TTC';
+
+  @override
   String get projectsFieldSellHourly => 'Prix HT / h';
+
+  @override
+  String get projectsFieldSellHourlyGross => 'Prix TTC / h';
 
   @override
   String get projectsFieldStart => 'Début';
@@ -51698,6 +51704,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String projectsRunsUntil(String day) {
     return 'En cours jusqu’au $day';
+  }
+
+  @override
+  String projectsSaleGross(String amount) {
+    return '$amount TVA comprise';
   }
 
   @override
@@ -52670,6 +52681,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String purchaseOrderPriceElsewhere(String price, String currency) {
     return 'Le prix du fournisseur est de $price. Cette commande est en $currency : le prix n\'est pas converti.';
+  }
+
+  @override
+  String purchaseOrderPriceNet(String amount) {
+    return '$amount hors TVA';
   }
 
   @override
@@ -53994,6 +54010,43 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous enregistrez cette réponse comme émetteur. Ce n\'est pas la signature du client, et elle ne facture rien.';
 
   @override
+  String get quoteKeptByDelivery =>
+      'Des marchandises ont été livrées à partir de ce devis. Facturez-le ou reprenez d’abord les marchandises.';
+
+  @override
+  String get quoteKeptByDeposit =>
+      'Un acompte a été demandé sur ce devis. Établissez d’abord un avoir pour la facture d’acompte.';
+
+  @override
+  String get quoteKeptByDraft =>
+      'Ce devis a une facture inachevée. Elle serait supprimée avec lui.';
+
+  @override
+  String get quoteKeptByInvoice =>
+      'Une facture a été émise à partir de ce devis. Il reste tel quel.';
+
+  @override
+  String get quoteKeptByOrder =>
+      'Une commande issue de ce devis est encore en cours. Annulez d’abord la commande.';
+
+  @override
+  String get quoteKeptByPartnerOrder =>
+      'L’entreprise liée a encore une commande issue de ce devis. Elle doit d’abord l’annuler.';
+
+  @override
+  String get quoteKeptByService =>
+      'Une prestation issue de ce devis est en cours ou terminée. Annulez d’abord la prestation ou facturez le devis.';
+
+  @override
+  String get quoteKeptOpenDeposit => 'Ouvrir la facture d’acompte';
+
+  @override
+  String get quoteKeptOpenService => 'Ouvrir la prestation';
+
+  @override
+  String get quoteKeptShowDeliveries => 'Voir les livraisons';
+
+  @override
   String quoteLineComesTo(String line, String amount) {
     return '$line = $amount';
   }
@@ -54092,6 +54145,39 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get quoteSetAsideAction => 'Classer sans suite';
+
+  @override
+  String get quoteSetAsideDraftBody =>
+      'Ce devis a une facture inachevée. Si vous classez le devis sans suite, la facture inachevée est supprimée avec lui.';
+
+  @override
+  String get quoteSetAsideDraftDelete => 'Supprimer et classer';
+
+  @override
+  String get quoteSetAsideDraftKeep => 'Garder les deux';
+
+  @override
+  String get quoteSetAsideDraftTitle =>
+      'Supprimer aussi la facture inachevée ?';
+
+  @override
+  String get quoteSetAsideIntro =>
+      'Le client a accepté ce devis, mais il n’aura pas de suite. Il ne donnera alors ni commande ni facture. Cette action est définitive.';
+
+  @override
+  String quoteSetAsideOn(String date, String reason) {
+    return 'Classé sans suite le $date : $reason';
+  }
+
+  @override
+  String get quoteSetAsideReason => 'Motif';
+
+  @override
+  String get quoteSetAsideReasonNeeded =>
+      'Indiquez le motif, en 500 caractères au plus.';
+
+  @override
   String get quoteSourceEmail => 'Par e-mail';
 
   @override
@@ -54128,6 +54214,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get quoteStatusSent => 'Envoyé';
+
+  @override
+  String get quoteStatusSetAside => 'Classé sans suite';
 
   @override
   String get quoteTotal => 'Total';
@@ -61687,7 +61776,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomerQuotes =>
-      'estimation, proposition, acompte, arrhes, avance';
+      'estimation, proposition, acompte, arrhes, avance, classer sans suite, devis perdu';
 
   @override
   String get searchWordsFunctionDataTakeOn =>
@@ -61781,7 +61870,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get searchWordsFunctionPublicHolidays => 'fermé, congés, pont, noël';
 
   @override
-  String get searchWordsFunctionPurchaseOrders => 'acheter, achat';
+  String get searchWordsFunctionPurchaseOrders => 'acheter, achat, prix TTC';
 
   @override
   String get searchWordsFunctionRoleManagement =>
@@ -61816,7 +61905,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStandaloneInvoicing =>
-      'marge par projet, heures par projet, rentabilité des projets';
+      'marge par projet, heures par projet, rentabilité des projets, prix TTC, prix TVA comprise';
 
   @override
   String get searchWordsFunctionStockManagement =>
@@ -70912,6 +71001,40 @@ class AppLocalizationsFr extends AppLocalizations {
       'Adresses, étages de chaque site, et site de rattachement de chacun';
 
   @override
+  String smallBusinessBetweenRules(
+    String documents,
+    int more,
+    int count,
+    String total,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: ' et $more autres',
+      one: ' et 1 autre',
+      zero: '',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: ', $total au total',
+      one: '',
+      zero: '',
+    );
+    return 'Ces montants ne comptent dans aucune année, car la règle a changé entre les deux années : $documents$_temp0$_temp1. Les biens ont été livrés, ou l’argent est arrivé, avant l’année de la facture. Demandez à votre comptable à quelle année ils appartiennent.';
+  }
+
+  @override
+  String smallBusinessCountedOn(String day) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      'paid': 'Ici, une facture compte le jour où elle est payée.',
+      'taxDue': 'Ici, un service compte le jour où il est payé, ou le jour de sa facture si vous avez choisi cela pour votre TVA. Les biens comptent le jour de leur livraison.',
+      'other': 'Ici, une facture compte le jour où elle est émise.',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String smallBusinessEndedOnDay(
     String measures,
     String year,
@@ -71028,6 +71151,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String smallBusinessRuleUnconfirmed(String message) {
+    return '$message Cette règle n’a pas encore été confirmée par un professionnel de la fiscalité.';
+  }
+
+  @override
   String smallBusinessTillNews(String limit, String day) {
     return 'Les ventes de la caisse comptent maintenant pour la limite de la franchise. Avec elles, votre chiffre d’affaires a dépassé $limit le $day.';
   }
@@ -71045,8 +71173,36 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String smallBusinessToGiveBack(String amount) {
+    return 'Reste à rembourser : $amount. Ce montant est déduit quand vous le remboursez.';
+  }
+
+  @override
+  String smallBusinessUndated(String documents, int more, String year) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: ' et $more autres',
+      one: ' et 1 autre',
+      zero: '',
+    );
+    return 'Payé, mais sans jour de paiement enregistré : $documents$_temp0. Ces montants manquent dans votre chiffre d’affaires de $year.';
+  }
+
+  @override
   String get smallBusinessUnknown =>
       'Votre chiffre d’affaires pour la limite de la franchise n’est pas connu, car il n’a pas pu être lu.';
+
+  @override
+  String smallBusinessUnpaid(String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count factures',
+      one: '$count facture',
+    );
+    return 'Pas encore payé : $amount sur $_temp0. Ce montant compte quand l’argent arrive.';
+  }
 
   @override
   String smallBusinessUnsaid(String amount) {

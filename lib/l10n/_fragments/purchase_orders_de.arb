@@ -15,6 +15,7 @@
   "purchaseOrderFreeText": "Freier Text",
   "purchaseOrderDescription": "Was bestellt wird",
   "purchaseOrderUnit": "Einheit (z. B. Karton)",
+  "purchaseOrderPriceNet": "{amount} ohne MwSt.",
   "purchaseOrderUnitPrice": "Stückpreis netto",
   "purchaseOrderVatRate": "USt-Satz (%)",
   "purchaseOrderAddLine": "Position hinzufügen",

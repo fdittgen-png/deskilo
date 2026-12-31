@@ -149,6 +149,12 @@ class DemoQuoteDeposits implements QuoteDepositPort {
   final DemoQuoteBook _b;
   final Map<String, _Prepared> _open = {};
 
+  /// The draft a deposit of [quoteId] was prepared with and not issued; null without one.
+  String? draftOf(String quoteId) => _open[quoteId]?.draftId;
+
+  /// Lets go of that draft: its quote was set aside.
+  void forgetDraft(String quoteId) => _open.remove(quoteId);
+
   /// Whether what is asked now happened before the visitor came.
   bool _past = false;
 

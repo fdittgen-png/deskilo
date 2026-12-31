@@ -153,12 +153,12 @@ begin
   -- a worker who left may stay on the time their event becomes
   if wid is not null and wid is distinct from e.worker and not employed then perform public.refuse('DKG11', '{"field": "worker", "reason": "unknown"}'::jsonb, 'unknown worker'); end if;
   if data->>'kind' in ('Time','Event') and sid is null and not data ? 'worker' then wid:=coalesce(e.worker,(booked->>'member')::uuid,case when not me.is_kiosk then me.id end); end if;
-  insert into public.project_entries(id,workspace_id,project,kind,label,supplier,worker,day,at_time,minutes,sell,cost,cost_net,quantity,unit,item,variant,reservation,milestone,billable,place)
+  insert into public.project_entries(id,workspace_id,project,kind,label,supplier,worker,day,at_time,minutes,sell,cost,cost_net,quantity,unit,item,variant,reservation,milestone,sell_gross,billable,place)
    values(key_id,w,p.id,data->>'kind',data->>'label',sid,wid,(data->>'day')::date,(data->>'at_time')::timestamptz,
     (data->>'minutes')::int,(data->>'sell')::numeric,(data->>'cost')::numeric,(data->>'cost_net')::numeric,(data->>'quantity')::numeric,
     -- the unit the price was said for stays, also when the item gets another one
     coalesce(nullif(btrim(data->>'unit'),''),(select i.inventory_unit from public.services i where i.workspace_id=w and i.id=(data->>'item')::uuid)),
-    (data->>'item')::uuid,(data->>'variant')::uuid,(booked->>'reservation')::uuid,mark.id,
+    (data->>'item')::uuid,(data->>'variant')::uuid,(booked->>'reservation')::uuid,mark.id,coalesce((data->>'sell_gross')::boolean,false),
     (data->>'billable')::boolean is not false and public.project_milestone_bills(mark,data->>'kind',(data->>'extra')::boolean),nullif(btrim(data->>'place'),''))
    on conflict do nothing returning * into e;
   if e.id is null then perform public.refuse('DKG30', null, 'this id already holds another entry'); end if;
@@ -210,13 +210,15 @@ begin
   if state is null then perform public.refuse('DKG11', '{"field": "id", "reason": "not_billable_kind"}'::jsonb, 'only time and sales are invoiced'); end if;
   if data->>'billable' is null then perform public.refuse('DKG11', '{"field": "billable", "reason": "missing"}'::jsonb, 'billable or not is required'); end if;
   -- a price is given once, with the word that makes time billable; the price an entry has is changed by nobody here
-  if data->>'sell' is not null and (not (data->>'billable')::boolean or e.sell is not null and (not e.billable or e.sell<>(data->>'sell')::numeric)) then
+  if (data->>'sell' is not null or e.sell is not null and (data->>'sell_gross')::boolean) and (not (data->>'billable')::boolean or e.sell is not null
+    and (not e.billable or e.sell<>(data->>'sell')::numeric or e.sell_gross<>coalesce((data->>'sell_gross')::boolean,false))) then
    perform public.refuse('DKG11', '{"field": "sell", "reason": "unexpected"}'::jsonb, 'no price is expected here');
   end if;
   if e.billable=(data->>'billable')::boolean then return '{"replayed": true}'; end if;
   if state in ('in_review','invoiced') then perform public.refuse('DKG11', jsonb_build_object('field','id','reason','not_ready','state',state), 'the work is on an invoice or its draft'); end if;
-  if e.sell is null then perform public.project_fields_check(w,'add',jsonb_build_object('kind',e.kind,'label',e.label,'day',e.day,'minutes',e.minutes,'sell',data->'sell')); end if;
-  update public.project_entries set billable=not e.billable,sell=coalesce(e.sell,(data->>'sell')::numeric) where id=e.id; return '{}';
+  if e.sell is null then perform public.project_fields_check(w,'add',jsonb_build_object('kind',e.kind,'label',e.label,'day',e.day,'minutes',e.minutes,'sell',data->'sell','sell_gross',data->'sell_gross')); end if;
+  update public.project_entries set billable=not e.billable,sell=coalesce(e.sell,(data->>'sell')::numeric),
+   sell_gross=case when e.sell is null then coalesce((data->>'sell_gross')::boolean,false) else e.sell_gross end where id=e.id; return '{}';
  end if;
  if op='remove' then perform public.project_milestone_line_kept(e); end if;
  if op='remove' and e.bill is null and coalesce(state,'ready') in ('ready','not_billable','returned') then

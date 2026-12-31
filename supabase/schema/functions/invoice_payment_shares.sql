@@ -6,12 +6,5 @@ CREATE OR REPLACE FUNCTION public.invoice_payment_shares(p_workspace_id uuid)
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  select x.payer_id, x.grouped, x.invoice_id, x.pos,
-         row_number() over (partition by x.payer_id, x.invoice_id order by x.pos), x.cents, x.over_cents, x.paid_at, x.moved_money, x.payment_ledger_id
-    from (select t.payer_id, t.grouped, t.invoice_id, s."position" as pos, s.paid_at, s.moved_money, s.payment_ledger_id,
-                 case when t.grouped then greatest(least(s.to_cents, t.to_cents) - greatest(s.from_cents, t.from_cents), 0) else s.cents end as cents,
-                 case when t.grouped and t.is_last then greatest(s.to_cents - greatest(s.from_cents, t.to_cents), 0) else 0 end as over_cents
-            from public.invoice_standing_payments(p_workspace_id) s
-            join public.invoice_payment_targets(p_workspace_id) t on t.payer_id = s.invoice_id) x
-   where x.cents <> 0 or x.over_cents <> 0;
+  select * from public.invoice_payment_shares_of(p_workspace_id, null);
 $function$

@@ -5,13 +5,19 @@
 import 'project.dart';
 
 /// The columns of the report, in their order.
-enum ProjectWorkColumn { day, kind, description, person, milestone, minutes, quantity, price, net, state, supplier, cost, costWithVat }
+enum ProjectWorkColumn { day, kind, description, person, milestone, minutes, quantity, price, priceWithVat, net, state, supplier, cost, costWithVat }
 
 /// The columns a person reads: those of the [milestones] while the business has them, those of the costs when [seesCost].
-List<ProjectWorkColumn> projectWorkColumns({required bool milestones, required bool seesCost}) => [
+/// A price with the VAT in it has its column only where there is one ([pricesWithVat]).
+List<ProjectWorkColumn> projectWorkColumns({
+  required bool milestones,
+  required bool seesCost,
+  bool pricesWithVat = false,
+}) => [
   for (final column in ProjectWorkColumn.values)
     if (switch (column) {
       ProjectWorkColumn.milestone => milestones,
+      ProjectWorkColumn.priceWithVat => pricesWithVat,
       ProjectWorkColumn.supplier || ProjectWorkColumn.cost || ProjectWorkColumn.costWithVat => seesCost,
       _ => true,
     })

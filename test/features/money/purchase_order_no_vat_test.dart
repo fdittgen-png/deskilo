@@ -330,7 +330,7 @@ void main() {
         final data = purchaseOrderReportData(
           order(percent: percent),
           supplier: null,
-          format: (money: (m) => '$m', date: (d) => '$d', quantity: (q) => '$q'),
+          format: (money: (m) => '$m', date: (d) => '$d', quantity: (q) => '$q', priced: (a, {required gross}) => a),
           issued: (on: _today, by: 'Bar', chargesVat: chargesVat),
         );
         final body = Template.parse(defaultBandsForDoc('purchase_order', AppLocalizationsEn()).body, data: data).render();

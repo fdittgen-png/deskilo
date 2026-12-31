@@ -50881,7 +50881,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsFieldSell => 'Price before VAT';
 
   @override
+  String get projectsFieldSellGross => 'Price incl. VAT';
+
+  @override
   String get projectsFieldSellHourly => 'Price before VAT / h';
+
+  @override
+  String get projectsFieldSellHourlyGross => 'Price incl. VAT / h';
 
   @override
   String get projectsFieldStart => 'Start';
@@ -51144,6 +51150,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String projectsRunsUntil(String day) {
     return 'Runs until $day';
+  }
+
+  @override
+  String projectsSaleGross(String amount) {
+    return '$amount incl. VAT';
   }
 
   @override
@@ -52102,6 +52113,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String purchaseOrderPriceElsewhere(String price, String currency) {
     return 'The supplier\'s price is $price. This order is in $currency: the price is not converted.';
+  }
+
+  @override
+  String purchaseOrderPriceNet(String amount) {
+    return '$amount before VAT';
   }
 
   @override
@@ -53414,6 +53430,43 @@ class AppLocalizationsEn extends AppLocalizations {
       'You record this answer as the issuer. It is not the customer\'s signature, and it invoices nothing.';
 
   @override
+  String get quoteKeptByDelivery =>
+      'Goods were delivered from this quote. Invoice it, or take the goods back first.';
+
+  @override
+  String get quoteKeptByDeposit =>
+      'A deposit was asked on this quote. Write a credit note for the deposit invoice first.';
+
+  @override
+  String get quoteKeptByDraft =>
+      'This quote has an unfinished invoice. It would be deleted with it.';
+
+  @override
+  String get quoteKeptByInvoice =>
+      'An invoice was issued from this quote. It stays as it is.';
+
+  @override
+  String get quoteKeptByOrder =>
+      'An order made from this quote still stands. Cancel the order first.';
+
+  @override
+  String get quoteKeptByPartnerOrder =>
+      'The linked business still holds an order from this quote. It has to cancel that order first.';
+
+  @override
+  String get quoteKeptByService =>
+      'A service from this quote is under way or done. Cancel the service first, or invoice the quote.';
+
+  @override
+  String get quoteKeptOpenDeposit => 'Open the deposit invoice';
+
+  @override
+  String get quoteKeptOpenService => 'Open the service';
+
+  @override
+  String get quoteKeptShowDeliveries => 'See the deliveries';
+
+  @override
   String quoteLineComesTo(String line, String amount) {
     return '$line = $amount';
   }
@@ -53511,6 +53564,37 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get quoteSetAsideAction => 'Set aside';
+
+  @override
+  String get quoteSetAsideDraftBody =>
+      'This quote has an unfinished invoice. If you set the quote aside, the unfinished invoice is deleted with it.';
+
+  @override
+  String get quoteSetAsideDraftDelete => 'Delete it and set aside';
+
+  @override
+  String get quoteSetAsideDraftKeep => 'Keep both';
+
+  @override
+  String get quoteSetAsideDraftTitle => 'Delete the unfinished invoice too?';
+
+  @override
+  String get quoteSetAsideIntro =>
+      'The customer accepted this quote, but nothing will come of it. It then becomes no order and no invoice. This cannot be undone.';
+
+  @override
+  String quoteSetAsideOn(String date, String reason) {
+    return 'Set aside on $date: $reason';
+  }
+
+  @override
+  String get quoteSetAsideReason => 'Reason';
+
+  @override
+  String get quoteSetAsideReasonNeeded => 'Say why, in at most 500 characters.';
+
+  @override
   String get quoteSourceEmail => 'By e-mail';
 
   @override
@@ -53547,6 +53631,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quoteStatusSent => 'Sent';
+
+  @override
+  String get quoteStatusSetAside => 'Set aside';
 
   @override
   String get quoteTotal => 'Total';
@@ -61026,7 +61113,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomerQuotes =>
-      'estimate, deposit, down payment, prepayment';
+      'estimate, deposit, down payment, prepayment, set aside, lost quote';
 
   @override
   String get searchWordsFunctionDataTakeOn =>
@@ -61115,7 +61202,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchWordsFunctionPublicHolidays => 'bank holiday, closed days';
 
   @override
-  String get searchWordsFunctionPurchaseOrders => 'buy, reorder';
+  String get searchWordsFunctionPurchaseOrders =>
+      'buy, reorder, price with VAT, gross price';
 
   @override
   String get searchWordsFunctionRoleManagement =>
@@ -61149,7 +61237,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStandaloneInvoicing =>
-      'margin per project, hours per project, project profit';
+      'margin per project, hours per project, project profit, price including VAT, gross price';
 
   @override
   String get searchWordsFunctionStockManagement =>
@@ -70084,6 +70172,40 @@ class AppLocalizationsEn extends AppLocalizations {
       'Addresses, the levels at each, and who calls which home';
 
   @override
+  String smallBusinessBetweenRules(
+    String documents,
+    int more,
+    int count,
+    String total,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: ' and $more more',
+      one: ' and 1 more',
+      zero: '',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: ', $total together',
+      one: '',
+      zero: '',
+    );
+    return 'These amounts count in no year, because the rule changed between the two years: $documents$_temp0$_temp1. The goods were delivered, or the money came in, before the year of the invoice. Ask your accountant in which year they belong.';
+  }
+
+  @override
+  String smallBusinessCountedOn(String day) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      'paid': 'An invoice counts here on the day it is paid.',
+      'taxDue': 'Here a service counts on the day it is paid, or on the day of its invoice if you chose that for your VAT. Goods count on the day they are delivered.',
+      'other': 'An invoice counts here on the day it is issued.',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String smallBusinessEndedOnDay(
     String measures,
     String year,
@@ -70200,6 +70322,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String smallBusinessRuleUnconfirmed(String message) {
+    return '$message This rule has not been confirmed by a tax professional yet.';
+  }
+
+  @override
   String smallBusinessTillNews(String limit, String day) {
     return 'The sales of the till now count towards the small-business limit. With them, your turnover passed $limit on $day.';
   }
@@ -70217,8 +70344,36 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String smallBusinessToGiveBack(String amount) {
+    return 'Still to be given back: $amount. It is taken off when you pay it back.';
+  }
+
+  @override
+  String smallBusinessUndated(String documents, int more, String year) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: ' and $more more',
+      one: ' and 1 more',
+      zero: '',
+    );
+    return 'Paid, but nobody recorded the day: $documents$_temp0. These amounts are not in your turnover of $year.';
+  }
+
+  @override
   String get smallBusinessUnknown =>
       'Your turnover for the small-business limit is not known, because it could not be read.';
+
+  @override
+  String smallBusinessUnpaid(String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invoices',
+      one: '1 invoice',
+    );
+    return 'Not yet paid: $amount from $_temp0. It counts when the money comes in.';
+  }
 
   @override
   String smallBusinessUnsaid(String amount) {

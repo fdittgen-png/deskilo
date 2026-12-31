@@ -20,10 +20,10 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <table><tbody>
 <tr><th>Source</th><td>PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay</td></tr>
 <tr><th>Application schema</th><td>public</td></tr>
-<tr><th>Schema marker (last migration)</th><td>1555</td></tr>
+<tr><th>Schema marker (last migration)</th><td>1563</td></tr>
 <tr><th>PostgreSQL major version</th><td>17</td></tr>
-<tr><th>Counts</th><td>0 enums, 0 views, 542 tables, 8835 columns, 0 domains, 0 partitions, 1491 foreignKeys</td></tr>
-<tr><th>Catalogue checksum (sha-256)</th><td>5b775933a5b6756eb20aea84ebc531a6cbe124006c6ea7abcf1efb0abf4e48c8</td></tr>
+<tr><th>Counts</th><td>0 enums, 0 views, 542 tables, 8836 columns, 0 domains, 0 partitions, 1491 foreignKeys</td></tr>
+<tr><th>Catalogue checksum (sha-256)</th><td>c77d0f08a3a01def366fac1eac8632e8c41868a8f87c5590f3ef7ac478afa07e</td></tr>
 <tr><th>Not in this document</th><td>pg_catalog; information_schema; pg_toast; objects owned by an extension; managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations; row values, function bodies, view definitions</td></tr>
 </tbody></table>
 <input id="q" type="search" placeholder="Search tables and columns" aria-label="Search tables and columns"></header><main>
@@ -14803,7 +14803,7 @@ END, last_name, company, vat_id, legal_id, email, phone, postal_code, country_co
 </tbody></table>
 <p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="124" viewBox="0 0 720 124" aria-label="Relations of public.profiles"><rect x="245.0" y="50.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="67.0" font-size="12" fill="currentColor">public.profiles</text><rect x="485.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="37.0" font-size="12" fill="currentColor">auth.users</text><line x1="485.0" y1="32.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__directory_people"><rect x="485.0" y="48.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="65.0" font-size="12" fill="currentColor">public.directory_people</text></a><line x1="485.0" y1="60.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__workspaces"><rect x="485.0" y="76.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="93.0" font-size="12" fill="currentColor">public.workspaces</text></a><line x1="485.0" y1="88.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/></svg>
 </section>
-<section class="obj" id="t-public__project_entries" data-s="public.project_entries table  id uuid workspace_id uuid project uuid kind text label text supplier uuid day date at_time timestamp with time zone minutes integer sell numeric(14,4) cost numeric(14,4) invoice uuid bill uuid created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid cost_net numeric(14,4) worker uuid done_on date billable boolean invoice_line uuid quantity numeric unit text item uuid variant uuid review text event uuid reservation uuid milestone uuid place text">
+<section class="obj" id="t-public__project_entries" data-s="public.project_entries table  id uuid workspace_id uuid project uuid kind text label text supplier uuid day date at_time timestamp with time zone minutes integer sell numeric(14,4) cost numeric(14,4) invoice uuid bill uuid created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid cost_net numeric(14,4) worker uuid done_on date billable boolean invoice_line uuid quantity numeric unit text item uuid variant uuid review text event uuid reservation uuid milestone uuid place text sell_gross boolean">
 <h2>public.project_entries <span class="kind">table</span></h2>
 <table><thead><tr><th>#</th><th>Column</th><th>Type</th><th>Null</th><th>Default / generated</th><th>Comment</th></tr></thead><tbody>
 <tr id="c-public__project_entries__id"><td>1</td><td><code>id</code></td><td>uuid</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
@@ -14839,6 +14839,7 @@ END, last_name, company, vat_id, legal_id, email, phone, postal_code, country_co
 <tr id="c-public__project_entries__reservation"><td>31</td><td><code>reservation</code></td><td>uuid</td><td>null</td><td><code></code></td><td>The booking of a place this event was made of, or the time made of that event; the booking lives on without it.</td></tr>
 <tr id="c-public__project_entries__milestone"><td>32</td><td><code>milestone</code></td><td>uuid</td><td>null</td><td><code></code></td><td>The milestone of the same project this work is for.</td></tr>
 <tr id="c-public__project_entries__place"><td>33</td><td><code>place</code></td><td>text</td><td>null</td><td><code></code></td><td>Where an event takes place, as it was typed; empty where nobody said it, and on every other kind of entry.</td></tr>
+<tr id="c-public__project_entries__sell_gross"><td>34</td><td><code>sell_gross</code></td><td>boolean</td><td>NOT NULL</td><td><code>false</code></td><td>Whether the price &quot;sell&quot; has the VAT in it; without it the price is one before VAT.</td></tr>
 </tbody></table>
 <h3>Constraints</h3><table><tbody>
 <tr><td><code>project_entries_bill_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (bill) REFERENCES purchase_documents(id)</code></td></tr>
@@ -14874,6 +14875,7 @@ END)))</code></td></tr>
 <tr><td><code>project_entries_reservation_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (reservation) REFERENCES reservations(id) ON DELETE SET NULL</code></td></tr>
 <tr><td><code>project_entries_review</code></td><td>check</td><td><code>CHECK (((review IS NULL) OR ((review = ANY (ARRAY['awaiting'::text, 'returned'::text])) AND (kind = 'Time'::text) AND (worker IS NOT NULL))))</code></td></tr>
 <tr><td><code>project_entries_sell_check</code></td><td>check</td><td><code>CHECK ((sell &gt; (0)::numeric))</code></td></tr>
+<tr><td><code>project_entries_sell_gross</code></td><td>check</td><td><code>CHECK (((NOT sell_gross) OR ((sell IS NOT NULL) AND (kind = ANY (ARRAY['Time'::text, 'Sale'::text])))))</code></td></tr>
 <tr><td><code>project_entries_unit</code></td><td>check</td><td><code>CHECK (((char_length(btrim(unit)) &gt;= 1) AND (char_length(btrim(unit)) &lt;= 20)))</code></td></tr>
 <tr><td><code>project_entries_variant_item</code></td><td>check</td><td><code>CHECK (((variant IS NULL) OR (item IS NOT NULL)))</code></td></tr>
 <tr><td><code>project_entries_workspace_id_item_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (workspace_id, item) REFERENCES services(workspace_id, id)</code></td></tr>

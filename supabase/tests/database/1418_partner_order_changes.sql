@@ -4,7 +4,7 @@
 -- Sessions of the seller, the buyer, a person of the buyer without the right to purchase, an assistant and a third business.
 -- Rolled back.
 begin;
-select plan(161);
+select plan(165);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8001-%s', lpad((n + 509400000)::text, 12, '0'))::uuid
@@ -213,16 +213,16 @@ select is((select concat_ws(' ', c.terms_before #>> '{lines,0,unit_price_cents}'
 create or replace function pg_temp.pushes(p_k text, p_sql text) returns text language plpgsql as $f$
 begin execute replace(p_sql, '?', quote_literal((pg_temp.row_of(p_k)).purchase_order_id)); return 'written'; exception when others then return sqlstate || ' ' || sqlerrm; end $f$;
 do $do$ begin perform set_config('deskilo.interworkspace_change', (pg_temp.change('a', 'seller', 1)).id::text, true); end $do$;
-select is(pg_temp.pushes('a', 'update public.purchase_order_lines set quantity = 9 where order_id = ?'), 'P0001 the lines of a sent purchase order are frozen', 'after the write the door is shut in the same transaction');
+select is(pg_temp.pushes('a', 'update public.purchase_order_lines set quantity = 9 where order_id = ?'), 'DKG32 the lines of a sent purchase order are frozen', 'after the write the door is shut in the same transaction');
 select is(pg_temp.pushes('a', 'update public.purchase_orders set expected_on = ''2030-01-01'' where id = ?'), 'P0001 only a draft purchase order is edited', 'for the day too');
 do $do$ begin perform pg_temp.must(pg_temp.sets('a', 1, '{"unit_price": "85"}')); perform set_config('deskilo.interworkspace_change', (pg_temp.change('a', 'seller')).id::text, true); end $do$;
-select is(pg_temp.pushes('a', 'update public.purchase_order_lines set quantity = 9 where order_id = ?'), 'P0001 the lines of a sent purchase order are frozen', 'the setting set by hand opens nothing, also while a change waits');
+select is(pg_temp.pushes('a', 'update public.purchase_order_lines set quantity = 9 where order_id = ?'), 'DKG32 the lines of a sent purchase order are frozen', 'the setting set by hand opens nothing, also while a change waits');
 do $do$ begin update public.interworkspace_changes set applying_xact = pg_current_xact_id() where id = (pg_temp.change('a', 'seller')).id; end $do$;
 select is(pg_temp.pushes('a', 'update public.purchase_orders set supplier_id = ' || quote_literal(pg_temp.u(404)) || ' where id = ?'), 'P0001 only a draft purchase order is edited', 'open, it moves no supplier');
 select is(pg_temp.pushes('a', 'update public.purchase_orders set currency = ''CHF'' where id = ?'), 'P0001 only a draft purchase order is edited', 'no currency');
 select is(pg_temp.pushes('a', 'update public.purchase_orders set note = ''x'' where id = ?'), 'P0001 only a draft purchase order is edited', 'no note');
 select is(pg_temp.pushes('a', 'update public.purchase_orders set number = 99 where id = ?'), 'P0001 a purchase order keeps its space and its number', 'no number');
-select is(pg_temp.pushes('a', 'update public.purchase_order_lines set received_quantity = 1, quantity = 9 where order_id = ?'), 'P0001 the lines of a sent purchase order are frozen', 'nothing of what was received');
+select is(pg_temp.pushes('a', 'update public.purchase_order_lines set received_quantity = 1, quantity = 9 where order_id = ?'), 'DKG32 the lines of a sent purchase order are frozen', 'nothing of what was received');
 do $do$ begin update public.interworkspace_changes set applying_xact = null where id = (pg_temp.change('a', 'seller')).id; perform set_config('deskilo.interworkspace_change', '', true); end $do$;
 select is(pg_temp.as_user(2, 'select public.interworkspace_into_purchase_order(null, null, null, null, null)::text'), 'ERR 42501', 'and nobody calls the function that opens it');
 select is(pg_temp.as_user(2, format('select public.save_purchase_order_v1(%L, gen_random_uuid(), 3, %L)::text', pg_temp.u(102), jsonb_build_object('order_id', (pg_temp.row_of('a')).purchase_order_id, 'supplier_id', pg_temp.u(401),
@@ -374,7 +374,7 @@ do $do$ begin perform pg_temp.must(pg_temp.as_user(2, format('select public.mark
   update public.interworkspace_changes set applying_xact = pg_current_xact_id() where id = (pg_temp.change('u', 'seller')).id; perform set_config('deskilo.interworkspace_change', (pg_temp.change('u', 'seller')).id::text, true); end $do$;
 create or replace function pg_temp.pushes_alone() returns text language plpgsql as $f$
 begin update public.purchase_order_lines set quantity = 9 where order_id = (select id from t where k = 'alone'); return 'written'; exception when others then return sqlstate; end $f$;
-select is(pg_temp.pushes_alone(), 'P0001', 'a change opens the order it belongs to and no other');
+select is(pg_temp.pushes_alone(), 'DKG32', 'a change opens the order it belongs to and no other');
 do $do$ begin update public.interworkspace_changes set applying_xact = null where id = (pg_temp.change('u', 'seller')).id; perform set_config('deskilo.interworkspace_change', '', true); end $do$;
 -- what leaves for the other side
 select ok(not exists (select 1 from unnest(array[pg_temp.u(202), pg_temp.u(401), pg_temp.u(941), (pg_temp.row_of('e')).purchase_order_id]) x where pg_temp.reads(1, 101, 'e')::text like '%' || x || '%'),
@@ -388,6 +388,16 @@ select is(pg_temp.said('i') || ' ' || pg_temp.stands('i'), 'seller 1 cancel pend
 select is(pg_temp.reads(2, 102, 'i') #>> '{changes,0,reason}', 'No oak left', 'with what the seller said about it');
 select is(pg_temp.answer(2, 102, 'i', 'seller')::jsonb ->> 'sync_state', 'in_sync', 'it accepts');
 select ok(pg_temp.bought('i') like 'cancelled%' and pg_temp.said('i') = 'seller 1 cancel applied', 'its order is cancelled by its own command, with no echo');
+-- the seller sets a quote aside that the buyer accepted, without an order of its own
+do $do$ begin perform pg_temp.joined('aside', jsonb_build_array(pg_temp.line(58, 'Lamp', '1', '20')), false, false); end $do$;
+create or replace function pg_temp.aside() returns text language sql as $f$
+  select pg_temp.as_user(1, format('select public.set_aside_customer_quote_v1(%L, %L, %L)::text', pg_temp.u(101), (pg_temp.row_of('aside')).quote_id, 'It came to nothing'))
+$f$;
+select is((select p.state from public.purchase_orders p where p.id = (pg_temp.row_of('aside')).purchase_order_id), 'sent', 'the buyer accepted a quote and holds its order');
+select alike(pg_temp.aside(), 'ERR DKQ26%"partner_order"}%', 'while that order stands the seller does not set the quote aside, and reads no number of it');
+do $do$ begin perform pg_temp.must(pg_temp.buyer_does('aside', 'cancel_purchase_order_v1', 'Not needed')); end $do$;
+select is(pg_temp.aside()::jsonb ->> 'status', 'cancelled', 'after the buyer cancelled it the seller sets the quote aside');
+select is((select p.state from public.purchase_orders p where p.id = (pg_temp.row_of('aside')).purchase_order_id), 'cancelled', 'and the buyer''s order stays cancelled');
 do $do$ begin perform pg_temp.joined('j', jsonb_build_array(pg_temp.line(52, 'Lamp', '1', '20'))); perform pg_temp.must(pg_temp.buyer_does('j', 'cancel_purchase_order_v1', 'Not needed')); end $do$;
 select is(pg_temp.said('j') || ' ' || pg_temp.stands('j'), 'buyer 1 cancel pending pending_seller', 'the buyer cancels: the seller is asked');
 select is(pg_temp.answer(1, 101, 'j', 'buyer')::jsonb ->> 'sync_state' || ' ' || pg_temp.sold('j') || ' ' || pg_temp.said('j'), 'in_sync cancelled: confirmed Lamp 1 20 buyer 1 cancel applied', 'and its order is cancelled too');

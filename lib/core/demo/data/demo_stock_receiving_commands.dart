@@ -175,7 +175,14 @@ class DemoStockReceivingCommands implements StockReceivingCommands {
     final counted = each == null
         ? row.inventoryQuantity
         : row.inventoryQuantity.scaled(each.den, each.num, round: true).value;
-    final net = counted == null ? null : demoOrderPriceMinor(counted, line.unitPriceCents, rate: said.sourceRate);
+    final net = counted == null
+        ? null
+        : demoOrderPriceMinor(
+            counted,
+            line.unitPriceCents,
+            rate: said.sourceRate,
+            vatInPrice: line.priceGross ? line.vatRatePercent ?? 0 : 0,
+          );
     if (net == null) return;
     atOrderPrice.add((
       movementId: movementId,

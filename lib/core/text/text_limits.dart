@@ -63,6 +63,9 @@ abstract final class TextLimits {
   /// The note of a refund request (request_refund).
   static const int refundNote = 300;
 
+  /// Why an accepted quote was set aside (customer_quotes.set_aside_reason).
+  static const int quoteSetAsideReason = 500;
+
   /// Why a sales order was cancelled (customer_orders.cancel_reason).
   static const int salesOrderCancelReason = 500;
 

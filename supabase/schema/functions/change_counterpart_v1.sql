@@ -83,7 +83,7 @@ begin
     update public.interworkspace_changes c set state = 'superseded', answered_at = public.business_now(p_workspace_id) where c.order_id = o.id and c.side = 'buyer' and c.state = 'pending';
   else
     v_change := public.interworkspace_say(o, 'buyer', 'revise', v_wish || case when (select bool_and(x.l ? 'unit_price_cents') from jsonb_array_elements(v_lines) x(l))
-      then jsonb_build_object('net_cents', (select sum(round((x.l ->> 'quantity')::numeric * (x.l ->> 'unit_price_cents')::bigint))::bigint from jsonb_array_elements(v_lines) x(l)))
+      then jsonb_build_object('net_cents', (select sum(public.interworkspace_line_net(x.l))::bigint from jsonb_array_elements(v_lines) x(l)))
       else '{}' end, '', v_own.me, p_request_id);
   end if;
   perform public.interworkspace_settle(o.id);
