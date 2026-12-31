@@ -49,5 +49,12 @@
   "quoteReferenceLine": "Referencia del cliente: {value}",
   "quoteOrderLine": "Número de pedido: {value}",
   "quoteRevisionLine": "Revisión {revision} · {status}",
-  "quoteNotChanged": "El presupuesto no se ha modificado."
+  "quoteNotChanged": "El presupuesto no se ha modificado.",
+  "quoteKeptByOrder": "Un pedido hecho con este presupuesto sigue vigente. Cancela primero el pedido.",
+  "quoteKeptByInvoice": "Se emitió una factura con este presupuesto. Se queda como está.",
+  "quoteKeptByDeposit": "Se pidió un anticipo sobre este presupuesto. Haz primero una nota de crédito de la factura de anticipo.",
+  "quoteKeptByDelivery": "Se entregaron mercancías con este presupuesto. Factúralo o recoge primero las mercancías.",
+  "quoteKeptByService": "Un servicio de este presupuesto está en curso o terminado. Cancela primero el servicio o factura el presupuesto.",
+  "quoteKeptByPartnerOrder": "La empresa vinculada aún tiene un pedido de este presupuesto. Primero debe cancelarlo.",
+  "quoteKeptByDraft": "Este presupuesto tiene una factura sin terminar. Se eliminaría con él."
 }

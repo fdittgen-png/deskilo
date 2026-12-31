@@ -53854,6 +53854,34 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa risposta viene registrata dall\'emittente. Non è la firma del cliente e non fattura nulla.';
 
   @override
+  String get quoteKeptByDelivery =>
+      'Con questo preventivo sono state consegnate merci. Fatturalo o riprendi prima le merci.';
+
+  @override
+  String get quoteKeptByDeposit =>
+      'Su questo preventivo è stato chiesto un acconto. Emetti prima una nota di credito per la fattura di acconto.';
+
+  @override
+  String get quoteKeptByDraft =>
+      'Questo preventivo ha una fattura non finita. Verrebbe eliminata con esso.';
+
+  @override
+  String get quoteKeptByInvoice =>
+      'Da questo preventivo è stata emessa una fattura. Resta com’è.';
+
+  @override
+  String get quoteKeptByOrder =>
+      'Un ordine nato da questo preventivo è ancora valido. Annulla prima l’ordine.';
+
+  @override
+  String get quoteKeptByPartnerOrder =>
+      'L’azienda collegata ha ancora un ordine da questo preventivo. Deve prima annullarlo.';
+
+  @override
+  String get quoteKeptByService =>
+      'Un servizio di questo preventivo è in corso o concluso. Annulla prima il servizio o fattura il preventivo.';
+
+  @override
   String quoteLineComesTo(String line, String amount) {
     return '$line = $amount';
   }

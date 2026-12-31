@@ -49,5 +49,12 @@
   "quoteReferenceLine": "Riferimento del cliente: {value}",
   "quoteOrderLine": "Numero d'ordine: {value}",
   "quoteRevisionLine": "Revisione {revision} · {status}",
-  "quoteNotChanged": "Il preventivo non è stato modificato."
+  "quoteNotChanged": "Il preventivo non è stato modificato.",
+  "quoteKeptByOrder": "Un ordine nato da questo preventivo è ancora valido. Annulla prima l’ordine.",
+  "quoteKeptByInvoice": "Da questo preventivo è stata emessa una fattura. Resta com’è.",
+  "quoteKeptByDeposit": "Su questo preventivo è stato chiesto un acconto. Emetti prima una nota di credito per la fattura di acconto.",
+  "quoteKeptByDelivery": "Con questo preventivo sono state consegnate merci. Fatturalo o riprendi prima le merci.",
+  "quoteKeptByService": "Un servizio di questo preventivo è in corso o concluso. Annulla prima il servizio o fattura il preventivo.",
+  "quoteKeptByPartnerOrder": "L’azienda collegata ha ancora un ordine da questo preventivo. Deve prima annullarlo.",
+  "quoteKeptByDraft": "Questo preventivo ha una fattura non finita. Verrebbe eliminata con esso."
 }

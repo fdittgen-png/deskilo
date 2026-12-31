@@ -53994,6 +53994,34 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous enregistrez cette réponse comme émetteur. Ce n\'est pas la signature du client, et elle ne facture rien.';
 
   @override
+  String get quoteKeptByDelivery =>
+      'Des marchandises ont été livrées à partir de ce devis. Facturez-le ou reprenez d’abord les marchandises.';
+
+  @override
+  String get quoteKeptByDeposit =>
+      'Un acompte a été demandé sur ce devis. Établissez d’abord un avoir pour la facture d’acompte.';
+
+  @override
+  String get quoteKeptByDraft =>
+      'Ce devis a une facture inachevée. Elle serait supprimée avec lui.';
+
+  @override
+  String get quoteKeptByInvoice =>
+      'Une facture a été émise à partir de ce devis. Il reste tel quel.';
+
+  @override
+  String get quoteKeptByOrder =>
+      'Une commande issue de ce devis est encore en cours. Annulez d’abord la commande.';
+
+  @override
+  String get quoteKeptByPartnerOrder =>
+      'L’entreprise liée a encore une commande issue de ce devis. Elle doit d’abord l’annuler.';
+
+  @override
+  String get quoteKeptByService =>
+      'Une prestation issue de ce devis est en cours ou terminée. Annulez d’abord la prestation ou facturez le devis.';
+
+  @override
   String quoteLineComesTo(String line, String amount) {
     return '$line = $amount';
   }

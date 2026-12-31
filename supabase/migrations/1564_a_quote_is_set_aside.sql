@@ -135,7 +135,7 @@ begin
     $a$'reference', q.reference, 'status', q.status,
     -- an accepted quote that was set aside: when and why; null for every other
     'set_aside', case when q.set_aside_at is not null then jsonb_build_object('at', q.set_aside_at, 'reason', q.set_aside_reason) end,$a$);
-  if v_def is null then raise exception 'customer_quote_json is not as expected'; end if;
+  if v_def is null then raise exception 'customer_quote_json is not as expected' using errcode = 'DKN02'; end if;
   execute v_def;
   -- a service opened from a quote waits for the quote's row, as an order does
   v_def := pg_temp.anchor_replace(pg_get_functiondef((select p.oid from pg_proc p where p.pronamespace = 'public'::regnamespace
@@ -148,7 +148,7 @@ begin
     end if;
     v_src := public.service_fulfilment_source(p_workspace_id, v_kind, v_id, v_line);
   else$a$);
-  if v_def is null then raise exception 'open_service_fulfilment_v1 is not as expected'; end if;
+  if v_def is null then raise exception 'open_service_fulfilment_v1 is not as expected' using errcode = 'DKN02'; end if;
   execute v_def;
 end
 $patch$;

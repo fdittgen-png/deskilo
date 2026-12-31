@@ -28,6 +28,7 @@ Future<T> asQuoteRefusal<T>(
       DkCode.dkq03 || DkCode.dkq05 => QuoteRefusalKind.state,
       DkCode.dkq04 => QuoteRefusalKind.expired,
       DkCode.dkq08 => QuoteRefusalKind.needsReview,
+      DkCode.dkq26 => QuoteRefusalKind.kept,
       DkCode.dkq06 || DkCode.dki01 || DkCode.dkq17 => QuoteRefusalKind.incomplete,
       DkCode.dkq10 => QuoteRefusalKind.featureOff,
       DkCode.dkq13 => QuoteRefusalKind.pricesChanged,
@@ -36,13 +37,15 @@ Future<T> asQuoteRefusal<T>(
     };
     if (kind == null) rethrow;
     final detail = e.details?.toString() ?? '';
+    // these two read the detail whole; every other refusal lists facts in it
+    final whole = kind == QuoteRefusalKind.needsReview || kind == QuoteRefusalKind.kept;
     Error.throwWithStackTrace(
       QuoteRefusal(
         kind,
-        missing: detail.isEmpty || kind == QuoteRefusalKind.needsReview
+        missing: detail.isEmpty || whole
             ? const []
             : detail.split(','),
-        detail: kind == QuoteRefusalKind.needsReview ? detail : '',
+        detail: whole ? detail : '',
       ),
       st,
     );

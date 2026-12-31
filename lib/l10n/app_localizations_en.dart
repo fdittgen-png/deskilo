@@ -53414,6 +53414,34 @@ class AppLocalizationsEn extends AppLocalizations {
       'You record this answer as the issuer. It is not the customer\'s signature, and it invoices nothing.';
 
   @override
+  String get quoteKeptByDelivery =>
+      'Goods were delivered from this quote. Invoice it, or take the goods back first.';
+
+  @override
+  String get quoteKeptByDeposit =>
+      'A deposit was asked on this quote. Write a credit note for the deposit invoice first.';
+
+  @override
+  String get quoteKeptByDraft =>
+      'This quote has an unfinished invoice. It would be deleted with it.';
+
+  @override
+  String get quoteKeptByInvoice =>
+      'An invoice was issued from this quote. It stays as it is.';
+
+  @override
+  String get quoteKeptByOrder =>
+      'An order made from this quote still stands. Cancel the order first.';
+
+  @override
+  String get quoteKeptByPartnerOrder =>
+      'The linked business still holds an order from this quote. It has to cancel that order first.';
+
+  @override
+  String get quoteKeptByService =>
+      'A service from this quote is under way or done. Cancel the service first, or invoice the quote.';
+
+  @override
   String quoteLineComesTo(String line, String amount) {
     return '$line = $amount';
   }

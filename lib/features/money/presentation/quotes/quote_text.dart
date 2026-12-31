@@ -16,6 +16,7 @@ import '../../application/receivables.dart' show InvoiceStatusKind;
 import '../../domain/billing_customer.dart';
 import '../../domain/customer_quote.dart';
 import '../../domain/order_next_step.dart';
+import '../../domain/quote_kept_by.dart';
 import '../../domain/standalone_invoice.dart'
     show StandaloneLine, lineUnitComposerHour, lineUnitDay, lineUnitFlatRate, lineUnitHalfDay, lineUnitHour, lineUnitJob, lineUnitMonth, lineUnitPiece, lineUnitWeek, lineUnitYear;
 import '../invoicing/invoicing_words.dart' show statusToneOf;
@@ -92,7 +93,20 @@ String quoteRefusalText(AppLocalizations l10n, QuoteRefusal refusal, {AppFormat 
       QuoteRefusalKind.pricesChanged => linePricesRefusalText(l10n, refusal.missing, format),
       QuoteRefusalKind.featureOff => l10n.quoteFeatureOff,
       QuoteRefusalKind.notAllowed => l10n.quoteNotAllowedAction,
+      QuoteRefusalKind.kept => quoteKeptText(l10n, QuoteKeptBy.read(refusal.detail)),
       QuoteRefusalKind.other => causeUnknown(l10n, l10n.quoteNotChanged),
+    };
+
+/// What keeps an accepted quote from being set aside, and what to do about it first.
+String quoteKeptText(AppLocalizations l10n, QuoteKeptBy? kept) => switch (kept) {
+      QuoteKeptBy.order => l10n.quoteKeptByOrder,
+      QuoteKeptBy.invoice => l10n.quoteKeptByInvoice,
+      QuoteKeptBy.deposit => l10n.quoteKeptByDeposit,
+      QuoteKeptBy.delivery => l10n.quoteKeptByDelivery,
+      QuoteKeptBy.service => l10n.quoteKeptByService,
+      QuoteKeptBy.partnerOrder => l10n.quoteKeptByPartnerOrder,
+      QuoteKeptBy.draft => l10n.quoteKeptByDraft,
+      null => l10n.quoteStateRefused,
     };
 
 /// The facts an incomplete quote lacks, as the server's stable keys; empty for any other refusal.

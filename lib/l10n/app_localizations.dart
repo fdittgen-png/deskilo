@@ -81409,6 +81409,48 @@ abstract class AppLocalizations {
   /// **'You record this answer as the issuer. It is not the customer\'s signature, and it invoices nothing.'**
   String get quoteIssuerRecordsNote;
 
+  /// Shown when an accepted quote cannot be set aside: goods were delivered from it. No placeholders.
+  ///
+  /// In en, this message translates to:
+  /// **'Goods were delivered from this quote. Invoice it, or take the goods back first.'**
+  String get quoteKeptByDelivery;
+
+  /// Shown when an accepted quote cannot be set aside: a deposit was asked or paid on it. No placeholders.
+  ///
+  /// In en, this message translates to:
+  /// **'A deposit was asked on this quote. Write a credit note for the deposit invoice first.'**
+  String get quoteKeptByDeposit;
+
+  /// Shown when an accepted quote cannot be set aside: an unfinished invoice of it exists, which can be deleted with it. No placeholders.
+  ///
+  /// In en, this message translates to:
+  /// **'This quote has an unfinished invoice. It would be deleted with it.'**
+  String get quoteKeptByDraft;
+
+  /// Shown when an accepted quote cannot be set aside: an invoice was issued from it. No placeholders.
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice was issued from this quote. It stays as it is.'**
+  String get quoteKeptByInvoice;
+
+  /// Shown when an accepted quote cannot be set aside: an order made from it stands. No placeholders.
+  ///
+  /// In en, this message translates to:
+  /// **'An order made from this quote still stands. Cancel the order first.'**
+  String get quoteKeptByOrder;
+
+  /// Shown when an accepted quote cannot be set aside: the linked business holds an order from it. No placeholders.
+  ///
+  /// In en, this message translates to:
+  /// **'The linked business still holds an order from this quote. It has to cancel that order first.'**
+  String get quoteKeptByPartnerOrder;
+
+  /// Shown when an accepted quote cannot be set aside: a service from it was begun or done. No placeholders.
+  ///
+  /// In en, this message translates to:
+  /// **'A service from this quote is under way or done. Cancel the service first, or invoice the quote.'**
+  String get quoteKeptByService;
+
   /// #4817 the editor: one line as entered and what it comes to before VAT (the amount arrives formatted)
   ///
   /// In en, this message translates to:

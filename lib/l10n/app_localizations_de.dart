@@ -53935,6 +53935,34 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sie halten diese Antwort als Aussteller fest. Sie ist nicht die Unterschrift des Kunden und berechnet nichts.';
 
   @override
+  String get quoteKeptByDelivery =>
+      'Aus diesem Angebot wurde Ware geliefert. Zuerst die Rechnung stellen oder die Ware zurücknehmen.';
+
+  @override
+  String get quoteKeptByDeposit =>
+      'Zu diesem Angebot wurde eine Anzahlung verlangt. Zuerst eine Gutschrift zur Anzahlungsrechnung schreiben.';
+
+  @override
+  String get quoteKeptByDraft =>
+      'Zu diesem Angebot gibt es eine unfertige Rechnung. Sie würde mit ihm gelöscht.';
+
+  @override
+  String get quoteKeptByInvoice =>
+      'Aus diesem Angebot wurde eine Rechnung ausgestellt. Es bleibt, wie es ist.';
+
+  @override
+  String get quoteKeptByOrder =>
+      'Aus diesem Angebot gibt es noch einen Auftrag. Zuerst den Auftrag stornieren.';
+
+  @override
+  String get quoteKeptByPartnerOrder =>
+      'Das verbundene Unternehmen hat noch eine Bestellung aus diesem Angebot. Es muss sie zuerst stornieren.';
+
+  @override
+  String get quoteKeptByService =>
+      'Eine Leistung aus diesem Angebot läuft oder ist erbracht. Zuerst die Leistung stornieren oder das Angebot abrechnen.';
+
+  @override
   String quoteLineComesTo(String line, String amount) {
     return '$line = $amount';
   }

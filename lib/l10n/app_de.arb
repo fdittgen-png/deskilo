@@ -26563,6 +26563,13 @@
   "quoteFieldValidUntil": "Gültig bis",
   "quoteIncomplete": "Das Angebot ist noch nicht vollständig: {missing}.",
   "quoteIssuerRecordsNote": "Sie halten diese Antwort als Aussteller fest. Sie ist nicht die Unterschrift des Kunden und berechnet nichts.",
+  "quoteKeptByDelivery": "Aus diesem Angebot wurde Ware geliefert. Zuerst die Rechnung stellen oder die Ware zurücknehmen.",
+  "quoteKeptByDeposit": "Zu diesem Angebot wurde eine Anzahlung verlangt. Zuerst eine Gutschrift zur Anzahlungsrechnung schreiben.",
+  "quoteKeptByDraft": "Zu diesem Angebot gibt es eine unfertige Rechnung. Sie würde mit ihm gelöscht.",
+  "quoteKeptByInvoice": "Aus diesem Angebot wurde eine Rechnung ausgestellt. Es bleibt, wie es ist.",
+  "quoteKeptByOrder": "Aus diesem Angebot gibt es noch einen Auftrag. Zuerst den Auftrag stornieren.",
+  "quoteKeptByPartnerOrder": "Das verbundene Unternehmen hat noch eine Bestellung aus diesem Angebot. Es muss sie zuerst stornieren.",
+  "quoteKeptByService": "Eine Leistung aus diesem Angebot läuft oder ist erbracht. Zuerst die Leistung stornieren oder das Angebot abrechnen.",
   "quoteLineComesTo": "{line} = {amount}",
   "quoteLineDateSetByQuote": "Vom gewünschten Tag des Angebots vorgegeben: diesen Tag leeren, um jeder Position ihren eigenen zu geben",
   "@quoteLineDateSetByQuote": {

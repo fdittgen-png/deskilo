@@ -276,5 +276,19 @@
   "quoteNotChanged": "The quote was not changed.",
   "@quoteNotChanged": {
     "description": "The server refused a change of a quote for a reason the app does not know. Followed by the sentence that the cause is not known."
-  }
+  },
+  "quoteKeptByOrder": "An order made from this quote still stands. Cancel the order first.",
+  "@quoteKeptByOrder": {"description": "Shown when an accepted quote cannot be set aside: an order made from it stands. No placeholders."},
+  "quoteKeptByInvoice": "An invoice was issued from this quote. It stays as it is.",
+  "@quoteKeptByInvoice": {"description": "Shown when an accepted quote cannot be set aside: an invoice was issued from it. No placeholders."},
+  "quoteKeptByDeposit": "A deposit was asked on this quote. Write a credit note for the deposit invoice first.",
+  "@quoteKeptByDeposit": {"description": "Shown when an accepted quote cannot be set aside: a deposit was asked or paid on it. No placeholders."},
+  "quoteKeptByDelivery": "Goods were delivered from this quote. Invoice it, or take the goods back first.",
+  "@quoteKeptByDelivery": {"description": "Shown when an accepted quote cannot be set aside: goods were delivered from it. No placeholders."},
+  "quoteKeptByService": "A service from this quote is under way or done. Cancel the service first, or invoice the quote.",
+  "@quoteKeptByService": {"description": "Shown when an accepted quote cannot be set aside: a service from it was begun or done. No placeholders."},
+  "quoteKeptByPartnerOrder": "The linked business still holds an order from this quote. It has to cancel that order first.",
+  "@quoteKeptByPartnerOrder": {"description": "Shown when an accepted quote cannot be set aside: the linked business holds an order from it. No placeholders."},
+  "quoteKeptByDraft": "This quote has an unfinished invoice. It would be deleted with it.",
+  "@quoteKeptByDraft": {"description": "Shown when an accepted quote cannot be set aside: an unfinished invoice of it exists, which can be deleted with it. No placeholders."}
 }

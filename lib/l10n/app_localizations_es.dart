@@ -53757,6 +53757,34 @@ class AppLocalizationsEs extends AppLocalizations {
       'Usted registra esta respuesta como emisor. No es la firma del cliente y no factura nada.';
 
   @override
+  String get quoteKeptByDelivery =>
+      'Se entregaron mercancías con este presupuesto. Factúralo o recoge primero las mercancías.';
+
+  @override
+  String get quoteKeptByDeposit =>
+      'Se pidió un anticipo sobre este presupuesto. Haz primero una nota de crédito de la factura de anticipo.';
+
+  @override
+  String get quoteKeptByDraft =>
+      'Este presupuesto tiene una factura sin terminar. Se eliminaría con él.';
+
+  @override
+  String get quoteKeptByInvoice =>
+      'Se emitió una factura con este presupuesto. Se queda como está.';
+
+  @override
+  String get quoteKeptByOrder =>
+      'Un pedido hecho con este presupuesto sigue vigente. Cancela primero el pedido.';
+
+  @override
+  String get quoteKeptByPartnerOrder =>
+      'La empresa vinculada aún tiene un pedido de este presupuesto. Primero debe cancelarlo.';
+
+  @override
+  String get quoteKeptByService =>
+      'Un servicio de este presupuesto está en curso o terminado. Cancela primero el servicio o factura el presupuesto.';
+
+  @override
   String quoteLineComesTo(String line, String amount) {
     return '$line = $amount';
   }

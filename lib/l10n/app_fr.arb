@@ -26563,6 +26563,13 @@
   "quoteFieldValidUntil": "Valable jusqu'au",
   "quoteIncomplete": "Le devis n'est pas encore complet : {missing}.",
   "quoteIssuerRecordsNote": "Vous enregistrez cette réponse comme émetteur. Ce n'est pas la signature du client, et elle ne facture rien.",
+  "quoteKeptByDelivery": "Des marchandises ont été livrées à partir de ce devis. Facturez-le ou reprenez d’abord les marchandises.",
+  "quoteKeptByDeposit": "Un acompte a été demandé sur ce devis. Établissez d’abord un avoir pour la facture d’acompte.",
+  "quoteKeptByDraft": "Ce devis a une facture inachevée. Elle serait supprimée avec lui.",
+  "quoteKeptByInvoice": "Une facture a été émise à partir de ce devis. Il reste tel quel.",
+  "quoteKeptByOrder": "Une commande issue de ce devis est encore en cours. Annulez d’abord la commande.",
+  "quoteKeptByPartnerOrder": "L’entreprise liée a encore une commande issue de ce devis. Elle doit d’abord l’annuler.",
+  "quoteKeptByService": "Une prestation issue de ce devis est en cours ou terminée. Annulez d’abord la prestation ou facturez le devis.",
   "quoteLineComesTo": "{line} = {amount}",
   "quoteLineDateSetByQuote": "Fixé par la date souhaitée du devis : effacez-la pour donner à chaque ligne la sienne",
   "@quoteLineDateSetByQuote": {

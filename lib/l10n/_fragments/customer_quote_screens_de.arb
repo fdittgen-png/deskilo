@@ -49,5 +49,12 @@
   "quoteReferenceLine": "Referenz des Kunden: {value}",
   "quoteOrderLine": "Bestellnummer: {value}",
   "quoteRevisionLine": "Revision {revision} · {status}",
-  "quoteNotChanged": "Das Angebot wurde nicht geändert."
+  "quoteNotChanged": "Das Angebot wurde nicht geändert.",
+  "quoteKeptByOrder": "Aus diesem Angebot gibt es noch einen Auftrag. Zuerst den Auftrag stornieren.",
+  "quoteKeptByInvoice": "Aus diesem Angebot wurde eine Rechnung ausgestellt. Es bleibt, wie es ist.",
+  "quoteKeptByDeposit": "Zu diesem Angebot wurde eine Anzahlung verlangt. Zuerst eine Gutschrift zur Anzahlungsrechnung schreiben.",
+  "quoteKeptByDelivery": "Aus diesem Angebot wurde Ware geliefert. Zuerst die Rechnung stellen oder die Ware zurücknehmen.",
+  "quoteKeptByService": "Eine Leistung aus diesem Angebot läuft oder ist erbracht. Zuerst die Leistung stornieren oder das Angebot abrechnen.",
+  "quoteKeptByPartnerOrder": "Das verbundene Unternehmen hat noch eine Bestellung aus diesem Angebot. Es muss sie zuerst stornieren.",
+  "quoteKeptByDraft": "Zu diesem Angebot gibt es eine unfertige Rechnung. Sie würde mit ihm gelöscht."
 }
